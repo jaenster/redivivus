@@ -910,61 +910,41 @@ void __fastcall ITEMMODE_RemoveItemStates(D2UnitStrc * pOwner, D2UnitStrc * pIte
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001b6b17
 void __fastcall ITEMMODE_UnequipItemStats(::SGAMEDATA * pGame, D2UnitStrc * pItem, D2UnitStrc * pUnit, int32_t nEquipState, int32_t bUpdateResourceStats) {
-    BOOL bIsBroken;
-    D2UnitStrc* pOffhandOwner;
-    if (!(pUnit && pItem && pItem->eUnitType == UNIT_ITEM)) {
+    if (!pUnit || !pItem || pItem->eUnitType != UNIT_ITEM) {
       return;
     }
-    if (pUnit->eUnitType == UNIT_PLAYER) {
-      bIsBroken = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody);
-      if (bIsBroken) {
-        return;
-      }
+    if (pUnit->eUnitType == UNIT_PLAYER && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody)) {
+      return;
     }
 
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, pItem->nUnitGUID);
-    D2UnitStrc* pItemOwner = D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pItem, nullptr);
-    if (pUnit != pItemOwner) {
+    if (pUnit != D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pItem, nullptr)) {
       return;
     }
-
-    int nSetItemQuality = D2Common::ITEMS::Items::GetItemQuality(pItem);
-    if (nSetItemQuality == 5) {
+    if (D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_SET) {
       D2Common::ITEM_ProcessSetItemEquip(pUnit, pItem, 1, 0);
     }
 
-    const eD2UnitType eUnitType = pUnit ? pUnit->eUnitType : UNIT_COUNT;
-    pItemOwner = 0;
+    const eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+    D2UnitStrc* pOffhandWeapon = 0;
     if (eUnitType == UNIT_PLAYER) {
-      pItemOwner = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
+      pOffhandWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
     }
-
-    bIsBroken = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x3d8, ".\\ITEMS\\ItemMode.cpp");
-    if (!bIsBroken || nEquipState) {
+    if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x3d8, ".\\ITEMS\\ItemMode.cpp") || nEquipState) {
       D2Common::Stats::StatsEx::STATLIST_RemoveFromOwnerAndRecalc(pUnit, pItem);
     }
-
-    bIsBroken = D2Common::Units::CanDualWield(pUnit);
-    if (bIsBroken && pItemOwner) {
-      uint32_t bIsWeapon;
-      bIsWeapon = D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Weapon);
-      if (bIsWeapon && pItemOwner != pItem) {
-        bIsBroken = D2Common::ITEMS::Items::CheckItemFlag(pItemOwner, ITEMFLAG_BROKEN, 0x3e6, ".\\ITEMS\\ItemMode.cpp");
-        if (!bIsBroken || nEquipState) {
-          pOffhandOwner = D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pItemOwner, nullptr);
-          if (pOffhandOwner) {
-            D2Common::Stats::StatsEx::STATLIST_SetItemStatActive(pUnit, pItemOwner, 1);
-          }
+    if (D2Common::Units::CanDualWield(pUnit) && pOffhandWeapon && D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Weapon) && pOffhandWeapon != pItem) {
+      if (!D2Common::ITEMS::Items::CheckItemFlag(pOffhandWeapon, ITEMFLAG_BROKEN, 0x3e6, ".\\ITEMS\\ItemMode.cpp") || nEquipState) {
+        if (D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pOffhandWeapon, nullptr)) {
+          D2Common::Stats::StatsEx::STATLIST_SetItemStatActive(pUnit, pOffhandWeapon, 1);
         }
       }
     }
 
     ITEMMODE_RemoveItemStates(pUnit, pItem);
-    if (!bUpdateResourceStats) {
-      return;
+    if (bUpdateResourceStats) {
+      D2Common::Stats::StatsEx::UpdateResourceStats(pUnit);
     }
-
-    D2Common::Stats::StatsEx::UpdateResourceStats(pUnit);
 }
 
 // Handles a player picking up a gold pile (pUnit=gold item, pUnit2=player). Computes how much gold fits under the player's inventory cap; if the pile has an owner, delegates to ChangeGoldForPlayer; if the player is in a party, splits via PARTY_SplitGoldToPartyMembers; otherwise credits directly via STATLIST_AddUnitStat. Removes the gold item from the room and deletes it. If the pile overflowed the cap, spawns the remainder as a new gold pile and plays a pickup sound (0x17).

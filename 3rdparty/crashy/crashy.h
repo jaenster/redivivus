@@ -52,8 +52,6 @@ uint32_t __stdcall isDebuggerPresent();
 // process exits with 0xFFFFFFFF. The convention is __fastcall with that argument explicit.
 // @abi __fastcall(UINT uExitCode @ECX) -> BOOL.
 void __fastcall SYSTEM_Win32TerminateProcess(uint32_t uExitCode);
-// NOTE: Return type changed void→char (1 callers, MEDIUM confidence)
-char __stdcall SYSTEM_CaptureThreadContext(LPCVOID * pnStackTop, DWORD dwThreadId, int * pStackSize, LPCVOID * ppEsp);
 DWORD __stdcall ILT_GetCurrentThreadId();
 void __stdcall thunk_InitializeDebugSubsystem();
 void __fastcall SYSTEM_SetGlobalString(char * szText);

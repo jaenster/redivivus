@@ -4,138 +4,138 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5474 = &DRLGOUTPLACE_GetRoadPresetId; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5475 = &DRLGOUTPLACE_GetAdjacentRoadPresetId; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5476 = &SetBlankBorderGridCells; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5477 = &SetOutGridLinkFlags; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5478 = &PlaceAct1245OutdoorBorders; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5479 = &DRLGOUTPLACE_CalcEdgeBorderCoords; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5480 = &DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5481 = &DRLGOUTPLACE_CalcCornerBorderCoords; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5482 = &fpLDE1; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5483 = &fpLDE2; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5484 = &fpLevelDataEntry; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5485 = &fpLDE4; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5486 = &fpLDE3; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5487 = &fpLDE5; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5488 = &DRLGPLACE_Adjacent2DirRandom; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5489 = &DRLGPLACE_Adjacent8DirAligned; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5490 = &DRLGPLACE_Adjacent4DirMirrored; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5491 = &DRLGPLACE_ACT1_ValidatePlacementList1; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5492 = &DRLGPLACE_ACT1_ValidatePlacementList2WithGap; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5493 = &DRLGPLACE_ACT2_ValidatePlacementList1; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5494 = &DRLGPLACE_ACT2_ValidatePlacementList2; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5495 = &DRLGPLACE_ACT5_ValidatePlacementList3; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5496 = &DRLGPLACE_ACT4_ValidatePlacementList1; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5497 = &DRLGPLACE_ACT4_ValidatePlacementList2; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5498 = &ACT1_fpLevelDataFn2_A; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5499 = &DRLGLEVEL_ParseLevelData; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5500 = &DRLGACT_SetWarpConnectionsBetweenTwoAreas; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5501 = &DRLGLEVEL_AllocOrthForAdjacentLevel; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5502 = &DRLGLEVEL_AllocDrlgLevelFromLevelIdToLevelId; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5503 = &DRLGActMisc_InitAct1; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5504 = &DRLGActMisc_InitAct2; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5505 = &DRLGOUTPLACE_CalcSubLevelPlacement; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5506 = &Unreferenced_00677870; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5507 = &DRLGLEVEL_FixDrlgLevelForSpiderForest; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5508 = &DRLGLEVEL_FixDrlgLevelForLowerKurast; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5509 = &DRLGActMisc_InitAct3; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5510 = &DRLGActMisc_InitAct4; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5511 = &DRLGActMisc_InitAct5; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5512 = &DRLGACTMISC_AllocDrlgLevelForAct; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5513 = &DRLGOUTROOM_CreateOutdoorRoomEx; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5514 = &BuildKurast; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5515 = &BuildTravincal; }
-namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5516 = &InitAct3OutdoorLevel; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5553 = &DRLGOUTPLACE_GetRoadPresetId; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5554 = &DRLGOUTPLACE_GetAdjacentRoadPresetId; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5555 = &SetBlankBorderGridCells; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5556 = &SetOutGridLinkFlags; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5557 = &PlaceAct1245OutdoorBorders; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5558 = &DRLGOUTPLACE_CalcEdgeBorderCoords; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5559 = &DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5560 = &DRLGOUTPLACE_CalcCornerBorderCoords; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5561 = &fpLDE1; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5562 = &fpLDE2; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5563 = &fpLevelDataEntry; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5564 = &fpLDE4; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5565 = &fpLDE3; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5566 = &fpLDE5; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5567 = &DRLGPLACE_Adjacent2DirRandom; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5568 = &DRLGPLACE_Adjacent8DirAligned; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5569 = &DRLGPLACE_Adjacent4DirMirrored; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5570 = &DRLGPLACE_ACT1_ValidatePlacementList1; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5571 = &DRLGPLACE_ACT1_ValidatePlacementList2WithGap; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5572 = &DRLGPLACE_ACT2_ValidatePlacementList1; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5573 = &DRLGPLACE_ACT2_ValidatePlacementList2; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5574 = &DRLGPLACE_ACT5_ValidatePlacementList3; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5575 = &DRLGPLACE_ACT4_ValidatePlacementList1; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5576 = &DRLGPLACE_ACT4_ValidatePlacementList2; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5577 = &ACT1_fpLevelDataFn2_A; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5578 = &DRLGLEVEL_ParseLevelData; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5579 = &DRLGACT_SetWarpConnectionsBetweenTwoAreas; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5580 = &DRLGLEVEL_AllocOrthForAdjacentLevel; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5581 = &DRLGLEVEL_AllocDrlgLevelFromLevelIdToLevelId; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5582 = &DRLGActMisc_InitAct1; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5583 = &DRLGActMisc_InitAct2; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5584 = &DRLGOUTPLACE_CalcSubLevelPlacement; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5585 = &Unreferenced_00677870; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5586 = &DRLGLEVEL_FixDrlgLevelForSpiderForest; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5587 = &DRLGLEVEL_FixDrlgLevelForLowerKurast; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5588 = &DRLGActMisc_InitAct3; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5589 = &DRLGActMisc_InitAct4; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5590 = &DRLGActMisc_InitAct5; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5591 = &DRLGACTMISC_AllocDrlgLevelForAct; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5592 = &DRLGOUTROOM_CreateOutdoorRoomEx; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5593 = &BuildKurast; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5594 = &BuildTravincal; }
+namespace D2Common::Drlg::OutPlace { constexpr auto d2lua_ov_5595 = &InitAct3OutdoorLevel; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGOUTPLACE_GetRoadPresetId", ::D2Common::Drlg::OutPlace::d2lua_ov_5474, "nnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGOUTPLACE_GetAdjacentRoadPresetId", ::D2Common::Drlg::OutPlace::d2lua_ov_5475, "nnnnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.SetBlankBorderGridCells", ::D2Common::Drlg::OutPlace::d2lua_ov_5476, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.SetOutGridLinkFlags", ::D2Common::Drlg::OutPlace::d2lua_ov_5477, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.PlaceAct1245OutdoorBorders", ::D2Common::Drlg::OutPlace::d2lua_ov_5478, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTPLACE_CalcEdgeBorderCoords", ::D2Common::Drlg::d2lua_ov_5479, "vppnn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped", ::D2Common::Drlg::d2lua_ov_5480, "vppnn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTPLACE_CalcCornerBorderCoords", ::D2Common::Drlg::d2lua_ov_5481, "vppnn");
-D2LUA_OV_CHECK("D2Common.Drlg.fpLDE1", ::D2Common::Drlg::d2lua_ov_5482, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.fpLDE2", ::D2Common::Drlg::d2lua_ov_5483, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.fpLevelDataEntry", ::D2Common::Drlg::d2lua_ov_5484, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.fpLDE4", ::D2Common::Drlg::d2lua_ov_5485, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.fpLDE3", ::D2Common::Drlg::d2lua_ov_5486, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.fpLDE5", ::D2Common::Drlg::d2lua_ov_5487, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_Adjacent2DirRandom", ::D2Common::Drlg::d2lua_ov_5488, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_Adjacent8DirAligned", ::D2Common::Drlg::d2lua_ov_5489, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_Adjacent4DirMirrored", ::D2Common::Drlg::d2lua_ov_5490, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_ACT1_ValidatePlacementList1", ::D2Common::Drlg::d2lua_ov_5491, "npn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_ACT1_ValidatePlacementList2WithGap", ::D2Common::Drlg::d2lua_ov_5492, "npn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_ACT2_ValidatePlacementList1", ::D2Common::Drlg::d2lua_ov_5493, "npn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_ACT2_ValidatePlacementList2", ::D2Common::Drlg::d2lua_ov_5494, "npn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_ACT5_ValidatePlacementList3", ::D2Common::Drlg::d2lua_ov_5495, "npn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_ACT4_ValidatePlacementList1", ::D2Common::Drlg::d2lua_ov_5496, "npn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_ACT4_ValidatePlacementList2", ::D2Common::Drlg::d2lua_ov_5497, "npn");
-D2LUA_OV_CHECK("D2Common.Drlg.ACT1_fpLevelDataFn2_A", ::D2Common::Drlg::d2lua_ov_5498, "vpnp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGLEVEL_ParseLevelData", ::D2Common::Drlg::OutPlace::d2lua_ov_5499, "vpppp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGACT_SetWarpConnectionsBetweenTwoAreas", ::D2Common::Drlg::OutPlace::d2lua_ov_5500, "vpnn");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGLEVEL_AllocOrthForAdjacentLevel", ::D2Common::Drlg::OutPlace::d2lua_ov_5501, "vpn");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGLEVEL_AllocDrlgLevelFromLevelIdToLevelId", ::D2Common::Drlg::OutPlace::d2lua_ov_5502, "vpnn");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGActMisc_InitAct1", ::D2Common::Drlg::OutPlace::d2lua_ov_5503, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGActMisc_InitAct2", ::D2Common::Drlg::OutPlace::d2lua_ov_5504, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGOUTPLACE_CalcSubLevelPlacement", ::D2Common::Drlg::OutPlace::d2lua_ov_5505, "vnnppn");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.Unreferenced_00677870", ::D2Common::Drlg::OutPlace::d2lua_ov_5506, "npp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGLEVEL_FixDrlgLevelForSpiderForest", ::D2Common::Drlg::OutPlace::d2lua_ov_5507, "pp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGLEVEL_FixDrlgLevelForLowerKurast", ::D2Common::Drlg::OutPlace::d2lua_ov_5508, "pp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGActMisc_InitAct3", ::D2Common::Drlg::OutPlace::d2lua_ov_5509, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGActMisc_InitAct4", ::D2Common::Drlg::OutPlace::d2lua_ov_5510, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGActMisc_InitAct5", ::D2Common::Drlg::OutPlace::d2lua_ov_5511, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGACTMISC_AllocDrlgLevelForAct", ::D2Common::Drlg::OutPlace::d2lua_ov_5512, "vpn");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGOUTROOM_CreateOutdoorRoomEx", ::D2Common::Drlg::OutPlace::d2lua_ov_5513, "ppnnnnnnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.BuildKurast", ::D2Common::Drlg::OutPlace::d2lua_ov_5514, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.BuildTravincal", ::D2Common::Drlg::OutPlace::d2lua_ov_5515, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.InitAct3OutdoorLevel", ::D2Common::Drlg::OutPlace::d2lua_ov_5516, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGOUTPLACE_GetRoadPresetId", ::D2Common::Drlg::OutPlace::d2lua_ov_5553, "nnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGOUTPLACE_GetAdjacentRoadPresetId", ::D2Common::Drlg::OutPlace::d2lua_ov_5554, "nnnnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.SetBlankBorderGridCells", ::D2Common::Drlg::OutPlace::d2lua_ov_5555, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.SetOutGridLinkFlags", ::D2Common::Drlg::OutPlace::d2lua_ov_5556, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.PlaceAct1245OutdoorBorders", ::D2Common::Drlg::OutPlace::d2lua_ov_5557, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTPLACE_CalcEdgeBorderCoords", ::D2Common::Drlg::d2lua_ov_5558, "vppnn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped", ::D2Common::Drlg::d2lua_ov_5559, "vppnn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTPLACE_CalcCornerBorderCoords", ::D2Common::Drlg::d2lua_ov_5560, "vppnn");
+D2LUA_OV_CHECK("D2Common.Drlg.fpLDE1", ::D2Common::Drlg::d2lua_ov_5561, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.fpLDE2", ::D2Common::Drlg::d2lua_ov_5562, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.fpLevelDataEntry", ::D2Common::Drlg::d2lua_ov_5563, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.fpLDE4", ::D2Common::Drlg::d2lua_ov_5564, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.fpLDE3", ::D2Common::Drlg::d2lua_ov_5565, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.fpLDE5", ::D2Common::Drlg::d2lua_ov_5566, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_Adjacent2DirRandom", ::D2Common::Drlg::d2lua_ov_5567, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_Adjacent8DirAligned", ::D2Common::Drlg::d2lua_ov_5568, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_Adjacent4DirMirrored", ::D2Common::Drlg::d2lua_ov_5569, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_ACT1_ValidatePlacementList1", ::D2Common::Drlg::d2lua_ov_5570, "npn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_ACT1_ValidatePlacementList2WithGap", ::D2Common::Drlg::d2lua_ov_5571, "npn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_ACT2_ValidatePlacementList1", ::D2Common::Drlg::d2lua_ov_5572, "npn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_ACT2_ValidatePlacementList2", ::D2Common::Drlg::d2lua_ov_5573, "npn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_ACT5_ValidatePlacementList3", ::D2Common::Drlg::d2lua_ov_5574, "npn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_ACT4_ValidatePlacementList1", ::D2Common::Drlg::d2lua_ov_5575, "npn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_ACT4_ValidatePlacementList2", ::D2Common::Drlg::d2lua_ov_5576, "npn");
+D2LUA_OV_CHECK("D2Common.Drlg.ACT1_fpLevelDataFn2_A", ::D2Common::Drlg::d2lua_ov_5577, "vpnp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGLEVEL_ParseLevelData", ::D2Common::Drlg::OutPlace::d2lua_ov_5578, "vpppp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGACT_SetWarpConnectionsBetweenTwoAreas", ::D2Common::Drlg::OutPlace::d2lua_ov_5579, "vpnn");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGLEVEL_AllocOrthForAdjacentLevel", ::D2Common::Drlg::OutPlace::d2lua_ov_5580, "vpn");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGLEVEL_AllocDrlgLevelFromLevelIdToLevelId", ::D2Common::Drlg::OutPlace::d2lua_ov_5581, "vpnn");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGActMisc_InitAct1", ::D2Common::Drlg::OutPlace::d2lua_ov_5582, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGActMisc_InitAct2", ::D2Common::Drlg::OutPlace::d2lua_ov_5583, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGOUTPLACE_CalcSubLevelPlacement", ::D2Common::Drlg::OutPlace::d2lua_ov_5584, "vnnppn");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.Unreferenced_00677870", ::D2Common::Drlg::OutPlace::d2lua_ov_5585, "npp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGLEVEL_FixDrlgLevelForSpiderForest", ::D2Common::Drlg::OutPlace::d2lua_ov_5586, "pp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGLEVEL_FixDrlgLevelForLowerKurast", ::D2Common::Drlg::OutPlace::d2lua_ov_5587, "pp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGActMisc_InitAct3", ::D2Common::Drlg::OutPlace::d2lua_ov_5588, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGActMisc_InitAct4", ::D2Common::Drlg::OutPlace::d2lua_ov_5589, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGActMisc_InitAct5", ::D2Common::Drlg::OutPlace::d2lua_ov_5590, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGACTMISC_AllocDrlgLevelForAct", ::D2Common::Drlg::OutPlace::d2lua_ov_5591, "vpn");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.DRLGOUTROOM_CreateOutdoorRoomEx", ::D2Common::Drlg::OutPlace::d2lua_ov_5592, "ppnnnnnnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.BuildKurast", ::D2Common::Drlg::OutPlace::d2lua_ov_5593, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.BuildTravincal", ::D2Common::Drlg::OutPlace::d2lua_ov_5594, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutPlace.InitAct3OutdoorLevel", ::D2Common::Drlg::OutPlace::d2lua_ov_5595, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5474, "D2Common.Drlg.OutPlace.DRLGOUTPLACE_GetRoadPresetId", ::D2Common::Drlg::OutPlace::d2lua_ov_5474, 6, "nnnn", ""),
-    D2LUA_OV(5475, "D2Common.Drlg.OutPlace.DRLGOUTPLACE_GetAdjacentRoadPresetId", ::D2Common::Drlg::OutPlace::d2lua_ov_5475, 6, "nnnnnn", ""),
-    D2LUA_OV(5476, "D2Common.Drlg.OutPlace.SetBlankBorderGridCells", ::D2Common::Drlg::OutPlace::d2lua_ov_5476, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5477, "D2Common.Drlg.OutPlace.SetOutGridLinkFlags", ::D2Common::Drlg::OutPlace::d2lua_ov_5477, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5478, "D2Common.Drlg.OutPlace.PlaceAct1245OutdoorBorders", ::D2Common::Drlg::OutPlace::d2lua_ov_5478, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5479, "D2Common.Drlg.DRLGOUTPLACE_CalcEdgeBorderCoords", ::D2Common::Drlg::d2lua_ov_5479, 6, "vppnn", "D2DrlgCoordsStrc|D2DrlgCoordsStrc"),
-    D2LUA_OV(5480, "D2Common.Drlg.DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped", ::D2Common::Drlg::d2lua_ov_5480, 6, "vppnn", "D2DrlgCoordsStrc|D2DrlgCoordsStrc"),
-    D2LUA_OV(5481, "D2Common.Drlg.DRLGOUTPLACE_CalcCornerBorderCoords", ::D2Common::Drlg::d2lua_ov_5481, 6, "vppnn", "D2DrlgCoordsStrc|D2DrlgCoordsStrc"),
-    D2LUA_OV(5482, "D2Common.Drlg.fpLDE1", ::D2Common::Drlg::d2lua_ov_5482, 6, "np", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(5483, "D2Common.Drlg.fpLDE2", ::D2Common::Drlg::d2lua_ov_5483, 6, "np", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(5484, "D2Common.Drlg.fpLevelDataEntry", ::D2Common::Drlg::d2lua_ov_5484, 6, "np", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(5485, "D2Common.Drlg.fpLDE4", ::D2Common::Drlg::d2lua_ov_5485, 6, "np", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(5486, "D2Common.Drlg.fpLDE3", ::D2Common::Drlg::d2lua_ov_5486, 6, "np", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(5487, "D2Common.Drlg.fpLDE5", ::D2Common::Drlg::d2lua_ov_5487, 6, "np", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(5488, "D2Common.Drlg.DRLGPLACE_Adjacent2DirRandom", ::D2Common::Drlg::d2lua_ov_5488, 6, "np", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(5489, "D2Common.Drlg.DRLGPLACE_Adjacent8DirAligned", ::D2Common::Drlg::d2lua_ov_5489, 6, "np", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(5490, "D2Common.Drlg.DRLGPLACE_Adjacent4DirMirrored", ::D2Common::Drlg::d2lua_ov_5490, 6, "np", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(5491, "D2Common.Drlg.DRLGPLACE_ACT1_ValidatePlacementList1", ::D2Common::Drlg::d2lua_ov_5491, 6, "npn", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(5492, "D2Common.Drlg.DRLGPLACE_ACT1_ValidatePlacementList2WithGap", ::D2Common::Drlg::d2lua_ov_5492, 6, "npn", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(5493, "D2Common.Drlg.DRLGPLACE_ACT2_ValidatePlacementList1", ::D2Common::Drlg::d2lua_ov_5493, 6, "npn", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(5494, "D2Common.Drlg.DRLGPLACE_ACT2_ValidatePlacementList2", ::D2Common::Drlg::d2lua_ov_5494, 6, "npn", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(5495, "D2Common.Drlg.DRLGPLACE_ACT5_ValidatePlacementList3", ::D2Common::Drlg::d2lua_ov_5495, 6, "npn", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(5496, "D2Common.Drlg.DRLGPLACE_ACT4_ValidatePlacementList1", ::D2Common::Drlg::d2lua_ov_5496, 6, "npn", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(5497, "D2Common.Drlg.DRLGPLACE_ACT4_ValidatePlacementList2", ::D2Common::Drlg::d2lua_ov_5497, 6, "npn", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(5498, "D2Common.Drlg.ACT1_fpLevelDataFn2_A", ::D2Common::Drlg::d2lua_ov_5498, 6, "vpnp", "D2DrlgLevelStrc|int"),
-    D2LUA_OV(5499, "D2Common.Drlg.OutPlace.DRLGLEVEL_ParseLevelData", ::D2Common::Drlg::OutPlace::d2lua_ov_5499, 6, "vpppp", "D2DrlgLevelDataList|fpLevelDataFn1|fpLevelDataFn2|D2DrlgStrc"),
-    D2LUA_OV(5500, "D2Common.Drlg.OutPlace.DRLGACT_SetWarpConnectionsBetweenTwoAreas", ::D2Common::Drlg::OutPlace::d2lua_ov_5500, 6, "vpnn", "D2DrlgStrc"),
-    D2LUA_OV(5501, "D2Common.Drlg.OutPlace.DRLGLEVEL_AllocOrthForAdjacentLevel", ::D2Common::Drlg::OutPlace::d2lua_ov_5501, 6, "vpn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5502, "D2Common.Drlg.OutPlace.DRLGLEVEL_AllocDrlgLevelFromLevelIdToLevelId", ::D2Common::Drlg::OutPlace::d2lua_ov_5502, 6, "vpnn", "D2DrlgStrc"),
-    D2LUA_OV(5503, "D2Common.Drlg.OutPlace.DRLGActMisc_InitAct1", ::D2Common::Drlg::OutPlace::d2lua_ov_5503, 6, "vp", "D2DrlgStrc"),
-    D2LUA_OV(5504, "D2Common.Drlg.OutPlace.DRLGActMisc_InitAct2", ::D2Common::Drlg::OutPlace::d2lua_ov_5504, 6, "vp", "D2DrlgStrc"),
-    D2LUA_OV(5505, "D2Common.Drlg.OutPlace.DRLGOUTPLACE_CalcSubLevelPlacement", ::D2Common::Drlg::OutPlace::d2lua_ov_5505, 6, "vnnppn", "D2DrlgSubLevelPlaceStrc|D2DrlgSubLevelPlaceStrc"),
-    D2LUA_OV(5506, "D2Common.Drlg.OutPlace.Unreferenced_00677870", ::D2Common::Drlg::OutPlace::d2lua_ov_5506, 6, "npp", "void|void"),
-    D2LUA_OV(5507, "D2Common.Drlg.OutPlace.DRLGLEVEL_FixDrlgLevelForSpiderForest", ::D2Common::Drlg::OutPlace::d2lua_ov_5507, 6, "pp", "D2DrlgLevelStrc|D2DrlgLevelStrc"),
-    D2LUA_OV(5508, "D2Common.Drlg.OutPlace.DRLGLEVEL_FixDrlgLevelForLowerKurast", ::D2Common::Drlg::OutPlace::d2lua_ov_5508, 6, "pp", "D2DrlgLevelStrc|D2DrlgLevelStrc"),
-    D2LUA_OV(5509, "D2Common.Drlg.OutPlace.DRLGActMisc_InitAct3", ::D2Common::Drlg::OutPlace::d2lua_ov_5509, 6, "vp", "D2DrlgStrc"),
-    D2LUA_OV(5510, "D2Common.Drlg.OutPlace.DRLGActMisc_InitAct4", ::D2Common::Drlg::OutPlace::d2lua_ov_5510, 6, "vp", "D2DrlgStrc"),
-    D2LUA_OV(5511, "D2Common.Drlg.OutPlace.DRLGActMisc_InitAct5", ::D2Common::Drlg::OutPlace::d2lua_ov_5511, 6, "vp", "D2DrlgStrc"),
-    D2LUA_OV(5512, "D2Common.Drlg.OutPlace.DRLGACTMISC_AllocDrlgLevelForAct", ::D2Common::Drlg::OutPlace::d2lua_ov_5512, 6, "vpn", "D2DrlgStrc"),
-    D2LUA_OV(5513, "D2Common.Drlg.OutPlace.DRLGOUTROOM_CreateOutdoorRoomEx", ::D2Common::Drlg::OutPlace::d2lua_ov_5513, 6, "ppnnnnnnnn", "D2RoomExStrc|D2DrlgLevelStrc"),
-    D2LUA_OV(5514, "D2Common.Drlg.OutPlace.BuildKurast", ::D2Common::Drlg::OutPlace::d2lua_ov_5514, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5515, "D2Common.Drlg.OutPlace.BuildTravincal", ::D2Common::Drlg::OutPlace::d2lua_ov_5515, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5516, "D2Common.Drlg.OutPlace.InitAct3OutdoorLevel", ::D2Common::Drlg::OutPlace::d2lua_ov_5516, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5553, "D2Common.Drlg.OutPlace.DRLGOUTPLACE_GetRoadPresetId", ::D2Common::Drlg::OutPlace::d2lua_ov_5553, 6, "nnnn", ""),
+    D2LUA_OV(5554, "D2Common.Drlg.OutPlace.DRLGOUTPLACE_GetAdjacentRoadPresetId", ::D2Common::Drlg::OutPlace::d2lua_ov_5554, 6, "nnnnnn", ""),
+    D2LUA_OV(5555, "D2Common.Drlg.OutPlace.SetBlankBorderGridCells", ::D2Common::Drlg::OutPlace::d2lua_ov_5555, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5556, "D2Common.Drlg.OutPlace.SetOutGridLinkFlags", ::D2Common::Drlg::OutPlace::d2lua_ov_5556, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5557, "D2Common.Drlg.OutPlace.PlaceAct1245OutdoorBorders", ::D2Common::Drlg::OutPlace::d2lua_ov_5557, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5558, "D2Common.Drlg.DRLGOUTPLACE_CalcEdgeBorderCoords", ::D2Common::Drlg::d2lua_ov_5558, 6, "vppnn", "D2DrlgCoordsStrc|D2DrlgCoordsStrc"),
+    D2LUA_OV(5559, "D2Common.Drlg.DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped", ::D2Common::Drlg::d2lua_ov_5559, 6, "vppnn", "D2DrlgCoordsStrc|D2DrlgCoordsStrc"),
+    D2LUA_OV(5560, "D2Common.Drlg.DRLGOUTPLACE_CalcCornerBorderCoords", ::D2Common::Drlg::d2lua_ov_5560, 6, "vppnn", "D2DrlgCoordsStrc|D2DrlgCoordsStrc"),
+    D2LUA_OV(5561, "D2Common.Drlg.fpLDE1", ::D2Common::Drlg::d2lua_ov_5561, 6, "np", "D2DrlgLevelPlacementStrc"),
+    D2LUA_OV(5562, "D2Common.Drlg.fpLDE2", ::D2Common::Drlg::d2lua_ov_5562, 6, "np", "D2DrlgLevelPlacementStrc"),
+    D2LUA_OV(5563, "D2Common.Drlg.fpLevelDataEntry", ::D2Common::Drlg::d2lua_ov_5563, 6, "np", "D2DrlgLevelPlacementStrc"),
+    D2LUA_OV(5564, "D2Common.Drlg.fpLDE4", ::D2Common::Drlg::d2lua_ov_5564, 6, "np", "D2DrlgLevelPlacementStrc"),
+    D2LUA_OV(5565, "D2Common.Drlg.fpLDE3", ::D2Common::Drlg::d2lua_ov_5565, 6, "np", "D2DrlgLevelPlacementStrc"),
+    D2LUA_OV(5566, "D2Common.Drlg.fpLDE5", ::D2Common::Drlg::d2lua_ov_5566, 6, "np", "D2DrlgLevelPlacementStrc"),
+    D2LUA_OV(5567, "D2Common.Drlg.DRLGPLACE_Adjacent2DirRandom", ::D2Common::Drlg::d2lua_ov_5567, 6, "np", "D2DrlgLevelPlacementStrc"),
+    D2LUA_OV(5568, "D2Common.Drlg.DRLGPLACE_Adjacent8DirAligned", ::D2Common::Drlg::d2lua_ov_5568, 6, "np", "D2DrlgLevelPlacementStrc"),
+    D2LUA_OV(5569, "D2Common.Drlg.DRLGPLACE_Adjacent4DirMirrored", ::D2Common::Drlg::d2lua_ov_5569, 6, "np", "D2DrlgLevelPlacementStrc"),
+    D2LUA_OV(5570, "D2Common.Drlg.DRLGPLACE_ACT1_ValidatePlacementList1", ::D2Common::Drlg::d2lua_ov_5570, 6, "npn", "D2DrlgLevelPlacementStrc"),
+    D2LUA_OV(5571, "D2Common.Drlg.DRLGPLACE_ACT1_ValidatePlacementList2WithGap", ::D2Common::Drlg::d2lua_ov_5571, 6, "npn", "D2DrlgLevelPlacementStrc"),
+    D2LUA_OV(5572, "D2Common.Drlg.DRLGPLACE_ACT2_ValidatePlacementList1", ::D2Common::Drlg::d2lua_ov_5572, 6, "npn", "D2DrlgLevelPlacementStrc"),
+    D2LUA_OV(5573, "D2Common.Drlg.DRLGPLACE_ACT2_ValidatePlacementList2", ::D2Common::Drlg::d2lua_ov_5573, 6, "npn", "D2DrlgLevelPlacementStrc"),
+    D2LUA_OV(5574, "D2Common.Drlg.DRLGPLACE_ACT5_ValidatePlacementList3", ::D2Common::Drlg::d2lua_ov_5574, 6, "npn", "D2DrlgLevelPlacementStrc"),
+    D2LUA_OV(5575, "D2Common.Drlg.DRLGPLACE_ACT4_ValidatePlacementList1", ::D2Common::Drlg::d2lua_ov_5575, 6, "npn", "D2DrlgLevelPlacementStrc"),
+    D2LUA_OV(5576, "D2Common.Drlg.DRLGPLACE_ACT4_ValidatePlacementList2", ::D2Common::Drlg::d2lua_ov_5576, 6, "npn", "D2DrlgLevelPlacementStrc"),
+    D2LUA_OV(5577, "D2Common.Drlg.ACT1_fpLevelDataFn2_A", ::D2Common::Drlg::d2lua_ov_5577, 6, "vpnp", "D2DrlgLevelStrc|int"),
+    D2LUA_OV(5578, "D2Common.Drlg.OutPlace.DRLGLEVEL_ParseLevelData", ::D2Common::Drlg::OutPlace::d2lua_ov_5578, 6, "vpppp", "D2DrlgLevelDataList|fpLevelDataFn1|fpLevelDataFn2|D2DrlgStrc"),
+    D2LUA_OV(5579, "D2Common.Drlg.OutPlace.DRLGACT_SetWarpConnectionsBetweenTwoAreas", ::D2Common::Drlg::OutPlace::d2lua_ov_5579, 6, "vpnn", "D2DrlgStrc"),
+    D2LUA_OV(5580, "D2Common.Drlg.OutPlace.DRLGLEVEL_AllocOrthForAdjacentLevel", ::D2Common::Drlg::OutPlace::d2lua_ov_5580, 6, "vpn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5581, "D2Common.Drlg.OutPlace.DRLGLEVEL_AllocDrlgLevelFromLevelIdToLevelId", ::D2Common::Drlg::OutPlace::d2lua_ov_5581, 6, "vpnn", "D2DrlgStrc"),
+    D2LUA_OV(5582, "D2Common.Drlg.OutPlace.DRLGActMisc_InitAct1", ::D2Common::Drlg::OutPlace::d2lua_ov_5582, 6, "vp", "D2DrlgStrc"),
+    D2LUA_OV(5583, "D2Common.Drlg.OutPlace.DRLGActMisc_InitAct2", ::D2Common::Drlg::OutPlace::d2lua_ov_5583, 6, "vp", "D2DrlgStrc"),
+    D2LUA_OV(5584, "D2Common.Drlg.OutPlace.DRLGOUTPLACE_CalcSubLevelPlacement", ::D2Common::Drlg::OutPlace::d2lua_ov_5584, 6, "vnnppn", "D2DrlgSubLevelPlaceStrc|D2DrlgSubLevelPlaceStrc"),
+    D2LUA_OV(5585, "D2Common.Drlg.OutPlace.Unreferenced_00677870", ::D2Common::Drlg::OutPlace::d2lua_ov_5585, 6, "npp", "void|void"),
+    D2LUA_OV(5586, "D2Common.Drlg.OutPlace.DRLGLEVEL_FixDrlgLevelForSpiderForest", ::D2Common::Drlg::OutPlace::d2lua_ov_5586, 6, "pp", "D2DrlgLevelStrc|D2DrlgLevelStrc"),
+    D2LUA_OV(5587, "D2Common.Drlg.OutPlace.DRLGLEVEL_FixDrlgLevelForLowerKurast", ::D2Common::Drlg::OutPlace::d2lua_ov_5587, 6, "pp", "D2DrlgLevelStrc|D2DrlgLevelStrc"),
+    D2LUA_OV(5588, "D2Common.Drlg.OutPlace.DRLGActMisc_InitAct3", ::D2Common::Drlg::OutPlace::d2lua_ov_5588, 6, "vp", "D2DrlgStrc"),
+    D2LUA_OV(5589, "D2Common.Drlg.OutPlace.DRLGActMisc_InitAct4", ::D2Common::Drlg::OutPlace::d2lua_ov_5589, 6, "vp", "D2DrlgStrc"),
+    D2LUA_OV(5590, "D2Common.Drlg.OutPlace.DRLGActMisc_InitAct5", ::D2Common::Drlg::OutPlace::d2lua_ov_5590, 6, "vp", "D2DrlgStrc"),
+    D2LUA_OV(5591, "D2Common.Drlg.OutPlace.DRLGACTMISC_AllocDrlgLevelForAct", ::D2Common::Drlg::OutPlace::d2lua_ov_5591, 6, "vpn", "D2DrlgStrc"),
+    D2LUA_OV(5592, "D2Common.Drlg.OutPlace.DRLGOUTROOM_CreateOutdoorRoomEx", ::D2Common::Drlg::OutPlace::d2lua_ov_5592, 6, "ppnnnnnnnn", "D2RoomExStrc|D2DrlgLevelStrc"),
+    D2LUA_OV(5593, "D2Common.Drlg.OutPlace.BuildKurast", ::D2Common::Drlg::OutPlace::d2lua_ov_5593, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5594, "D2Common.Drlg.OutPlace.BuildTravincal", ::D2Common::Drlg::OutPlace::d2lua_ov_5594, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5595, "D2Common.Drlg.OutPlace.InitAct3OutdoorLevel", ::D2Common::Drlg::OutPlace::d2lua_ov_5595, 6, "vp", "D2DrlgLevelStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_OutPlace = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

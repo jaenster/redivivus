@@ -4,75 +4,75 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1953 = &Skills_CltDoFunc_BaalCorpseExplosion; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1954 = &SKILLSCLT_CreateMultiMissileDirected; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1955 = &Skills_CltDoFunc_MultiMissileDirected; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1956 = &Skills_CltDoFunc_DualMissileWithZ; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1957 = &Skills_CltDoFunc_DualMissileAtCoords; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1958 = &Skills_CltStFunc_CheckTargetIsMonsterOrPlayer; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1959 = &SKILLSCLT_CreateMissileWithGfx; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1960 = &Skills_CltDoFunc_AuraLevel_MissileAtTarget; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1961 = &SKILLSCLT_SetMissilePathAndCalc; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1962 = &SKILLSCLT_CltCreateMissileAtTarget; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1963 = &SKILLSCLT_SetMissilePathExtended; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1964 = &SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1965 = &Skills_CltDoFunc_AuraLevel_MissilesOnTargetVelocity; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1966 = &Skills_CltDoFunc_AuraLevel_CltCreateMissileAtTarget; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1967 = &SKILLS_CltDoFunc_AuraLevelMissileAtTarget_ExtendedPath; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1968 = &Skills_CltDoFunc_AuraState_OverlayOnTarget; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1969 = &Skills_CltDoFunc_AuraState_OverlayOnCaster; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1970 = &SKILLSCLT_CreateProjectileMissile; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1971 = &Skills_CltDoFunc_AuraLevel_CastAttackAtCoords; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1972 = &Skills_CltDoFunc_AuraLevel_ProjectileMissile; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1973 = &SKILLSCLT_ValidateSkillAndMissile; }
-namespace D2Client::SKILLS { constexpr auto d2lua_ov_1974 = &SKILLSCLT_CalcChargeSkillDuration; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2032 = &Skills_CltDoFunc_BaalCorpseExplosion; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2033 = &SKILLSCLT_CreateMultiMissileDirected; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2034 = &Skills_CltDoFunc_MultiMissileDirected; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2035 = &Skills_CltDoFunc_DualMissileWithZ; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2036 = &Skills_CltDoFunc_DualMissileAtCoords; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2037 = &Skills_CltStFunc_CheckTargetIsMonsterOrPlayer; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2038 = &SKILLSCLT_CreateMissileWithGfx; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2039 = &Skills_CltDoFunc_AuraLevel_MissileAtTarget; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2040 = &SKILLSCLT_SetMissilePathAndCalc; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2041 = &SKILLSCLT_CltCreateMissileAtTarget; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2042 = &SKILLSCLT_SetMissilePathExtended; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2043 = &SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2044 = &Skills_CltDoFunc_AuraLevel_MissilesOnTargetVelocity; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2045 = &Skills_CltDoFunc_AuraLevel_CltCreateMissileAtTarget; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2046 = &SKILLS_CltDoFunc_AuraLevelMissileAtTarget_ExtendedPath; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2047 = &Skills_CltDoFunc_AuraState_OverlayOnTarget; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2048 = &Skills_CltDoFunc_AuraState_OverlayOnCaster; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2049 = &SKILLSCLT_CreateProjectileMissile; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2050 = &Skills_CltDoFunc_AuraLevel_CastAttackAtCoords; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2051 = &Skills_CltDoFunc_AuraLevel_ProjectileMissile; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2052 = &SKILLSCLT_ValidateSkillAndMissile; }
+namespace D2Client::SKILLS { constexpr auto d2lua_ov_2053 = &SKILLSCLT_CalcChargeSkillDuration; }
 
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_BaalCorpseExplosion", ::D2Client::SKILLS::d2lua_ov_1953, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SKILLSCLT_CreateMultiMissileDirected", ::D2Client::SKILLS::d2lua_ov_1954, "vpnnw");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_MultiMissileDirected", ::D2Client::SKILLS::d2lua_ov_1955, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_DualMissileWithZ", ::D2Client::SKILLS::d2lua_ov_1956, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_DualMissileAtCoords", ::D2Client::SKILLS::d2lua_ov_1957, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltStFunc_CheckTargetIsMonsterOrPlayer", ::D2Client::SKILLS::d2lua_ov_1958, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SKILLSCLT_CreateMissileWithGfx", ::D2Client::SKILLS::d2lua_ov_1959, "vwnnnnnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_MissileAtTarget", ::D2Client::SKILLS::d2lua_ov_1960, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SKILLSCLT_SetMissilePathAndCalc", ::D2Client::SKILLS::d2lua_ov_1961, "vwn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SKILLSCLT_CltCreateMissileAtTarget", ::D2Client::SKILLS::d2lua_ov_1962, "vnnwnnnnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SKILLSCLT_SetMissilePathExtended", ::D2Client::SKILLS::d2lua_ov_1963, "vwn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath", ::D2Client::SKILLS::d2lua_ov_1964, "vnnwnnnnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_MissilesOnTargetVelocity", ::D2Client::SKILLS::d2lua_ov_1965, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_CltCreateMissileAtTarget", ::D2Client::SKILLS::d2lua_ov_1966, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SKILLS_CltDoFunc_AuraLevelMissileAtTarget_ExtendedPath", ::D2Client::SKILLS::d2lua_ov_1967, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_AuraState_OverlayOnTarget", ::D2Client::SKILLS::d2lua_ov_1968, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_AuraState_OverlayOnCaster", ::D2Client::SKILLS::d2lua_ov_1969, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SKILLSCLT_CreateProjectileMissile", ::D2Client::SKILLS::d2lua_ov_1970, "vnnwnnnnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_CastAttackAtCoords", ::D2Client::SKILLS::d2lua_ov_1971, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_ProjectileMissile", ::D2Client::SKILLS::d2lua_ov_1972, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SKILLSCLT_ValidateSkillAndMissile", ::D2Client::SKILLS::d2lua_ov_1973, "nwnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SKILLSCLT_CalcChargeSkillDuration", ::D2Client::SKILLS::d2lua_ov_1974, "nwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_BaalCorpseExplosion", ::D2Client::SKILLS::d2lua_ov_2032, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SKILLSCLT_CreateMultiMissileDirected", ::D2Client::SKILLS::d2lua_ov_2033, "vpnnw");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_MultiMissileDirected", ::D2Client::SKILLS::d2lua_ov_2034, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_DualMissileWithZ", ::D2Client::SKILLS::d2lua_ov_2035, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_DualMissileAtCoords", ::D2Client::SKILLS::d2lua_ov_2036, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltStFunc_CheckTargetIsMonsterOrPlayer", ::D2Client::SKILLS::d2lua_ov_2037, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SKILLSCLT_CreateMissileWithGfx", ::D2Client::SKILLS::d2lua_ov_2038, "vwnnnnnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_MissileAtTarget", ::D2Client::SKILLS::d2lua_ov_2039, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SKILLSCLT_SetMissilePathAndCalc", ::D2Client::SKILLS::d2lua_ov_2040, "vwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SKILLSCLT_CltCreateMissileAtTarget", ::D2Client::SKILLS::d2lua_ov_2041, "vnnwnnnnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SKILLSCLT_SetMissilePathExtended", ::D2Client::SKILLS::d2lua_ov_2042, "vwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath", ::D2Client::SKILLS::d2lua_ov_2043, "vnnwnnnnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_MissilesOnTargetVelocity", ::D2Client::SKILLS::d2lua_ov_2044, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_CltCreateMissileAtTarget", ::D2Client::SKILLS::d2lua_ov_2045, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SKILLS_CltDoFunc_AuraLevelMissileAtTarget_ExtendedPath", ::D2Client::SKILLS::d2lua_ov_2046, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_AuraState_OverlayOnTarget", ::D2Client::SKILLS::d2lua_ov_2047, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_AuraState_OverlayOnCaster", ::D2Client::SKILLS::d2lua_ov_2048, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SKILLSCLT_CreateProjectileMissile", ::D2Client::SKILLS::d2lua_ov_2049, "vnnwnnnnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_CastAttackAtCoords", ::D2Client::SKILLS::d2lua_ov_2050, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_ProjectileMissile", ::D2Client::SKILLS::d2lua_ov_2051, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SKILLSCLT_ValidateSkillAndMissile", ::D2Client::SKILLS::d2lua_ov_2052, "nwnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SKILLSCLT_CalcChargeSkillDuration", ::D2Client::SKILLS::d2lua_ov_2053, "nwn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1953, "D2Client.SKILLS.Skills_CltDoFunc_BaalCorpseExplosion", ::D2Client::SKILLS::d2lua_ov_1953, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(1954, "D2Client.SKILLS.SKILLSCLT_CreateMultiMissileDirected", ::D2Client::SKILLS::d2lua_ov_1954, 4, "vpnnw", "D2SkillsTxt|D2UnitStrc"),
-    D2LUA_OV(1955, "D2Client.SKILLS.Skills_CltDoFunc_MultiMissileDirected", ::D2Client::SKILLS::d2lua_ov_1955, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(1956, "D2Client.SKILLS.Skills_CltDoFunc_DualMissileWithZ", ::D2Client::SKILLS::d2lua_ov_1956, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(1957, "D2Client.SKILLS.Skills_CltDoFunc_DualMissileAtCoords", ::D2Client::SKILLS::d2lua_ov_1957, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(1958, "D2Client.SKILLS.Skills_CltStFunc_CheckTargetIsMonsterOrPlayer", ::D2Client::SKILLS::d2lua_ov_1958, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(1959, "D2Client.SKILLS.SKILLSCLT_CreateMissileWithGfx", ::D2Client::SKILLS::d2lua_ov_1959, 4, "vwnnnnnnn", "D2UnitStrc"),
-    D2LUA_OV(1960, "D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_MissileAtTarget", ::D2Client::SKILLS::d2lua_ov_1960, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(1961, "D2Client.SKILLS.SKILLSCLT_SetMissilePathAndCalc", ::D2Client::SKILLS::d2lua_ov_1961, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(1962, "D2Client.SKILLS.SKILLSCLT_CltCreateMissileAtTarget", ::D2Client::SKILLS::d2lua_ov_1962, 4, "vnnwnnnnnn", "D2UnitStrc"),
-    D2LUA_OV(1963, "D2Client.SKILLS.SKILLSCLT_SetMissilePathExtended", ::D2Client::SKILLS::d2lua_ov_1963, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(1964, "D2Client.SKILLS.SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath", ::D2Client::SKILLS::d2lua_ov_1964, 4, "vnnwnnnnnn", "D2UnitStrc"),
-    D2LUA_OV(1965, "D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_MissilesOnTargetVelocity", ::D2Client::SKILLS::d2lua_ov_1965, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(1966, "D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_CltCreateMissileAtTarget", ::D2Client::SKILLS::d2lua_ov_1966, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(1967, "D2Client.SKILLS.SKILLS_CltDoFunc_AuraLevelMissileAtTarget_ExtendedPath", ::D2Client::SKILLS::d2lua_ov_1967, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(1968, "D2Client.SKILLS.Skills_CltDoFunc_AuraState_OverlayOnTarget", ::D2Client::SKILLS::d2lua_ov_1968, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(1969, "D2Client.SKILLS.Skills_CltDoFunc_AuraState_OverlayOnCaster", ::D2Client::SKILLS::d2lua_ov_1969, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(1970, "D2Client.SKILLS.SKILLSCLT_CreateProjectileMissile", ::D2Client::SKILLS::d2lua_ov_1970, 4, "vnnwnnnnnn", "D2UnitStrc"),
-    D2LUA_OV(1971, "D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_CastAttackAtCoords", ::D2Client::SKILLS::d2lua_ov_1971, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(1972, "D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_ProjectileMissile", ::D2Client::SKILLS::d2lua_ov_1972, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(1973, "D2Client.SKILLS.SKILLSCLT_ValidateSkillAndMissile", ::D2Client::SKILLS::d2lua_ov_1973, 4, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(1974, "D2Client.SKILLS.SKILLSCLT_CalcChargeSkillDuration", ::D2Client::SKILLS::d2lua_ov_1974, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(2032, "D2Client.SKILLS.Skills_CltDoFunc_BaalCorpseExplosion", ::D2Client::SKILLS::d2lua_ov_2032, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2033, "D2Client.SKILLS.SKILLSCLT_CreateMultiMissileDirected", ::D2Client::SKILLS::d2lua_ov_2033, 4, "vpnnw", "D2SkillsTxt|D2UnitStrc"),
+    D2LUA_OV(2034, "D2Client.SKILLS.Skills_CltDoFunc_MultiMissileDirected", ::D2Client::SKILLS::d2lua_ov_2034, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2035, "D2Client.SKILLS.Skills_CltDoFunc_DualMissileWithZ", ::D2Client::SKILLS::d2lua_ov_2035, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2036, "D2Client.SKILLS.Skills_CltDoFunc_DualMissileAtCoords", ::D2Client::SKILLS::d2lua_ov_2036, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2037, "D2Client.SKILLS.Skills_CltStFunc_CheckTargetIsMonsterOrPlayer", ::D2Client::SKILLS::d2lua_ov_2037, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2038, "D2Client.SKILLS.SKILLSCLT_CreateMissileWithGfx", ::D2Client::SKILLS::d2lua_ov_2038, 4, "vwnnnnnnn", "D2UnitStrc"),
+    D2LUA_OV(2039, "D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_MissileAtTarget", ::D2Client::SKILLS::d2lua_ov_2039, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2040, "D2Client.SKILLS.SKILLSCLT_SetMissilePathAndCalc", ::D2Client::SKILLS::d2lua_ov_2040, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(2041, "D2Client.SKILLS.SKILLSCLT_CltCreateMissileAtTarget", ::D2Client::SKILLS::d2lua_ov_2041, 4, "vnnwnnnnnn", "D2UnitStrc"),
+    D2LUA_OV(2042, "D2Client.SKILLS.SKILLSCLT_SetMissilePathExtended", ::D2Client::SKILLS::d2lua_ov_2042, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(2043, "D2Client.SKILLS.SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath", ::D2Client::SKILLS::d2lua_ov_2043, 4, "vnnwnnnnnn", "D2UnitStrc"),
+    D2LUA_OV(2044, "D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_MissilesOnTargetVelocity", ::D2Client::SKILLS::d2lua_ov_2044, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2045, "D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_CltCreateMissileAtTarget", ::D2Client::SKILLS::d2lua_ov_2045, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2046, "D2Client.SKILLS.SKILLS_CltDoFunc_AuraLevelMissileAtTarget_ExtendedPath", ::D2Client::SKILLS::d2lua_ov_2046, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2047, "D2Client.SKILLS.Skills_CltDoFunc_AuraState_OverlayOnTarget", ::D2Client::SKILLS::d2lua_ov_2047, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2048, "D2Client.SKILLS.Skills_CltDoFunc_AuraState_OverlayOnCaster", ::D2Client::SKILLS::d2lua_ov_2048, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2049, "D2Client.SKILLS.SKILLSCLT_CreateProjectileMissile", ::D2Client::SKILLS::d2lua_ov_2049, 4, "vnnwnnnnnn", "D2UnitStrc"),
+    D2LUA_OV(2050, "D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_CastAttackAtCoords", ::D2Client::SKILLS::d2lua_ov_2050, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2051, "D2Client.SKILLS.Skills_CltDoFunc_AuraLevel_ProjectileMissile", ::D2Client::SKILLS::d2lua_ov_2051, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2052, "D2Client.SKILLS.SKILLSCLT_ValidateSkillAndMissile", ::D2Client::SKILLS::d2lua_ov_2052, 4, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(2053, "D2Client.SKILLS.SKILLSCLT_CalcChargeSkillDuration", ::D2Client::SKILLS::d2lua_ov_2053, 4, "nwn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_SKILLS = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

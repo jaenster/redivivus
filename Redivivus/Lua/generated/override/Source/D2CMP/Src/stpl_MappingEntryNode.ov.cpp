@@ -4,12 +4,12 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-constexpr auto d2lua_ov_764 = static_cast<void (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)()>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::Clear_Unref_00604070);
+constexpr auto d2lua_ov_843 = static_cast<void (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)()>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::Clear_Unref_00604070);
 
-D2LUA_OV_CHECK("D2CMP.TSHashTable_MappingEntryNode_HASHKEY_STRI.Clear_Unref_00604070", ::d2lua_ov_764, "vp");
+D2LUA_OV_CHECK("D2CMP.TSHashTable_MappingEntryNode_HASHKEY_STRI.Clear_Unref_00604070", ::d2lua_ov_843, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(764, "D2CMP.TSHashTable_MappingEntryNode_HASHKEY_STRI.Clear_Unref_00604070", ::d2lua_ov_764, 6, "vp", "TSHashTable_MappingEntryNode_HASHKEY_STRI"),
+    D2LUA_OV(843, "D2CMP.TSHashTable_MappingEntryNode_HASHKEY_STRI.Clear_Unref_00604070", ::d2lua_ov_843, 6, "vp", "TSHashTable_MappingEntryNode_HASHKEY_STRI"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_stpl_MappingEntryNode = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

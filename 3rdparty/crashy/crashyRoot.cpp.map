@@ -70,6 +70,232 @@
       ]
     },
     {
+      "name": "Report",
+      "address": "00401070",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401070"
+        }
+      ],
+      "namespace": "Report",
+      "calledFunctions": [
+        "Constructor"
+      ],
+      "usedTypes": [
+        "Report"
+      ],
+      "dh": "dbeb0f8e",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ]
+      ]
+    },
+    {
+      "name": "`scalar deleting dtor`",
+      "address": "00401090",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401090"
+        }
+      ],
+      "namespace": "Report",
+      "calledFunctions": [
+        "ScalarDeletingDestructor",
+        "fclose",
+        "MISC_OperatorDeleteShim"
+      ],
+      "usedTypes": [
+        "Report",
+        "uint32_t"
+      ],
+      "dh": "b7737b2f",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ],
+        [
+          "nFlags",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "~Report",
+      "address": "004010d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004010d0"
+        }
+      ],
+      "namespace": "Report",
+      "calledFunctions": [
+        "Destructor",
+        "fclose"
+      ],
+      "usedTypes": [
+        "Report"
+      ],
+      "dh": "a2503255",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ]
+      ]
+    },
+    {
+      "name": "Open",
+      "address": "00401100",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401100"
+        }
+      ],
+      "namespace": "Report",
+      "calledFunctions": [
+        "Open",
+        "_time64",
+        "_localtime64_s",
+        "FILETOOLS_GetTempPath_UTF8",
+        "STRING_AppendBlizzardErrorSubfolderToPath",
+        "STRING_FormatVarArgs",
+        "FILETOOLS_CreateFolder_UTF8",
+        "FILETOOLS_OpenFile_WriteMode_UTF8"
+      ],
+      "usedTypes": [
+        "FILE",
+        "Report",
+        "__time64_t",
+        "int8_t"
+      ],
+      "dh": "ffcfc44c",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ],
+        [
+          "szFileName",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Close",
+      "address": "004011f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004011f0"
+        }
+      ],
+      "namespace": "Report",
+      "calledFunctions": [
+        "Close",
+        "fclose"
+      ],
+      "usedTypes": [
+        "Report",
+        "int8_t"
+      ],
+      "dh": "d6c55b8c",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ]
+      ]
+    },
+    {
+      "name": "IsOpen",
+      "address": "00401210",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401210"
+        }
+      ],
+      "namespace": "Report",
+      "calledFunctions": [
+        "IsOpen"
+      ],
+      "usedTypes": [
+        "Report"
+      ],
+      "dh": "610c43b5",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ]
+      ]
+    },
+    {
+      "name": "AddAttachment",
+      "address": "00401220",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401220"
+        }
+      ],
+      "namespace": "Report",
+      "calledFunctions": [
+        "AddAttachment",
+        "__security_check_cookie",
+        "FILETOOLS_ExtractFilename",
+        "FILETOOLS_CopyFile_UTF8"
+      ],
+      "usedTypes": [
+        "Report",
+        "char[1024]",
+        "int8_t",
+        "uint32_t"
+      ],
+      "dh": "bdc0e3e7",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4"
+        ],
+        [
+          "szPath",
+          "Stack[0x4]:4"
+        ],
+        [
+          "bCopyToReportDir",
+          "Stack[0x8]:1"
+        ]
+      ]
+    },
+    {
+      "name": "Printf",
+      "address": "00401380",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401380"
+        }
+      ],
+      "namespace": "Report",
+      "calledFunctions": [
+        "Printf",
+        "vfprintf"
+      ],
+      "usedTypes": [
+        "Report",
+        "int32_t"
+      ],
+      "dh": "0a043940"
+    },
+    {
       "name": "isDebuggerPresent",
       "address": "004013a0",
       "lines": [
@@ -408,6 +634,2359 @@
         "LeaveCriticalSection_System"
       ],
       "dh": "edccac54"
+    },
+    {
+      "name": "DebugThread",
+      "address": "00401a70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401a70"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "DebugThread"
+      ],
+      "usedTypes": [
+        "EH4_EXCEPTION_REGISTRATION",
+        "THREADNAME_INFO"
+      ],
+      "dh": "cac4e6d0"
+    },
+    {
+      "name": "DEBUG_LoadDbgHelp64Apis",
+      "address": "00401b00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401b00"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "DEBUG_LoadDbgHelp64Apis"
+      ],
+      "dh": "f71367be"
+    },
+    {
+      "name": "Unreferenced_00401c80",
+      "address": "00401c80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401c80"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "Unreferenced_00401c80"
+      ],
+      "dh": "55595b0a"
+    },
+    {
+      "name": "InitializeDebugSymbols",
+      "address": "00401cb0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401cb0"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "InitializeDebugSymbols",
+        "__security_check_cookie",
+        "strrchr",
+        "strncpy_s"
+      ],
+      "dh": "71ae2bb6"
+    },
+    {
+      "name": "Unreferenced_00401dd0",
+      "address": "00401dd0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401dd0"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "Unreferenced_00401dd0"
+      ],
+      "dh": "27315543"
+    },
+    {
+      "name": "GetModuleInfoForAddress",
+      "address": "00401df0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401df0"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "GetModuleInfoForAddress",
+        "DEBUG_LoadDbgHelp64Apis",
+        "InitializeDebugSymbols",
+        "memset",
+        "strncpy_s",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "IMAGEHLP_MODULE",
+        "pfnEHHandlerRoutine",
+        "pfnSymGetModuleInfo64",
+        "uint32_t"
+      ],
+      "dh": "6e7a617a",
+      "paramStorage": [
+        [
+          "dwQueryAddr",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pdwModuleBase",
+          "EDI:4"
+        ],
+        [
+          "szModuleName",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
+      "name": "GetSymbolNameForAddress",
+      "address": "00401f10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401f10"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "GetSymbolNameForAddress",
+        "DEBUG_LoadDbgHelp64Apis",
+        "InitializeDebugSymbols",
+        "memset",
+        "strncpy_s",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "D2ImagehlpSymbol64BufStrc",
+        "IMAGEHLP_MODULE",
+        "pfnEHHandlerRoutine",
+        "uint32_t"
+      ],
+      "dh": "8f1ba7a0",
+      "paramStorage": [
+        [
+          "dwQueryAddr",
+          "EDI:4"
+        ],
+        [
+          "szSymbolName",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pdwSymDisplacement",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "GetSourceLineForAddress",
+      "address": "004020d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004020d0"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "GetSourceLineForAddress",
+        "DEBUG_LoadDbgHelp64Apis",
+        "InitializeDebugSymbols",
+        "strncpy_s"
+      ],
+      "usedTypes": [
+        "IMAGEHLP_LINE",
+        "pfnEHHandlerRoutine",
+        "uint32_t"
+      ],
+      "dh": "e7b21ce5",
+      "paramStorage": [
+        [
+          "dwQueryAddr",
+          "Stack[0x4]:4"
+        ],
+        [
+          "szFileName",
+          "EDI:4"
+        ],
+        [
+          "pdwLineNumber",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
+      "name": "EnumerateLoadedModules",
+      "address": "004021d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004021d0"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "EnumerateLoadedModules",
+        "DEBUG_LoadDbgHelp64Apis"
+      ],
+      "usedTypes": [
+        "pfnEHHandlerRoutine"
+      ],
+      "dh": "d7204888",
+      "paramStorage": [
+        [
+          "pfnModuleCallback",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pUserContext",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SetSymbolSearchPath",
+      "address": "00402280",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402280"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "SetSymbolSearchPath",
+        "strncpy_s",
+        "DEBUG_LoadDbgHelp64Apis",
+        "InitializeDebugSymbols"
+      ],
+      "usedTypes": [
+        "pfnEHHandlerRoutine"
+      ],
+      "dh": "3357f5f1",
+      "paramStorage": [
+        [
+          "szSearchPath",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "FindSymbolFile",
+      "address": "00402380",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402380"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "FindSymbolFile",
+        "DEBUG_LoadDbgHelp64Apis",
+        "InitializeDebugSymbols"
+      ],
+      "usedTypes": [
+        "pfnEHHandlerRoutine",
+        "uint32_t"
+      ],
+      "dh": "4aabc780",
+      "paramStorage": [
+        [
+          "pfnFindCallback",
+          "ECX:4"
+        ],
+        [
+          "szSearchPath",
+          "Stack[0x4]:4"
+        ],
+        [
+          "szFileName",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nId",
+          "Stack[0xc]:4"
+        ],
+        [
+          "dwTimestamp",
+          "Stack[0x10]:4"
+        ],
+        [
+          "nThree",
+          "Stack[0x14]:4"
+        ],
+        [
+          "dwFlags",
+          "Stack[0x18]:4"
+        ],
+        [
+          "szFoundFile",
+          "Stack[0x1c]:4"
+        ],
+        [
+          "pUserContext",
+          "Stack[0x20]:4"
+        ]
+      ]
+    },
+    {
+      "name": "LoadModuleSymbols",
+      "address": "00402460",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402460"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "LoadModuleSymbols",
+        "DEBUG_LoadDbgHelp64Apis",
+        "InitializeDebugSymbols"
+      ],
+      "usedTypes": [
+        "pfnEHHandlerRoutine",
+        "uint32_t"
+      ],
+      "dh": "49d139f0",
+      "paramStorage": [
+        [
+          "hFile",
+          "Stack[0x4]:4"
+        ],
+        [
+          "szImageName",
+          "Stack[0x8]:4"
+        ],
+        [
+          "szModuleName",
+          "Stack[0xc]:4"
+        ],
+        [
+          "dwBaseOfDll",
+          "Stack[0x10]:4"
+        ],
+        [
+          "dwSizeOfDll",
+          "Stack[0x14]:4"
+        ],
+        [
+          "dwBaseHigh",
+          "Stack[0x18]:4"
+        ]
+      ]
+    },
+    {
+      "name": "UnloadModuleSymbols",
+      "address": "00402530",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402530"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "UnloadModuleSymbols",
+        "DEBUG_LoadDbgHelp64Apis",
+        "InitializeDebugSymbols"
+      ],
+      "usedTypes": [
+        "pfnEHHandlerRoutine",
+        "uint32_t"
+      ],
+      "dh": "86edbf70",
+      "paramStorage": [
+        [
+          "dwBaseOfDll",
+          "Stack[0x4]:4"
+        ],
+        [
+          "dwBaseHigh",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "WalkStackFrame",
+      "address": "004025f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004025f0"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "WalkStackFrame",
+        "DEBUG_LoadDbgHelp64Apis",
+        "InitializeDebugSymbols"
+      ],
+      "usedTypes": [
+        "pfnEHHandlerRoutine"
+      ],
+      "dh": "24b8646d",
+      "paramStorage": [
+        [
+          "hThread",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pStackFrame",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pContextRecord",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "WriteCrashDumpViaThread",
+      "address": "004026d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004026d0"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "WriteCrashDumpViaThread"
+      ],
+      "usedTypes": [
+        "D2CrashDumpRequestStrc",
+        "MINIDUMP_EXCEPTION_INFORMATION",
+        "_EXCEPTION_POINTERS *",
+        "pfnEHHandlerRoutine",
+        "uint32_t"
+      ],
+      "dh": "715ae0e4"
+    },
+    {
+      "name": "DEBUG_CrashDumpRequestThreadProc",
+      "address": "004027c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004027c0"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "DEBUG_CrashDumpRequestThreadProc",
+        "DebugThread",
+        "WriteCrashDumpViaThread",
+        "SetEvent"
+      ],
+      "dh": "7b7220cc",
+      "paramStorage": [
+        [
+          "lpThreadParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "CrashDumpWriterThread",
+      "address": "00402820",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402820"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "CrashDumpWriterThread",
+        "__security_check_cookie",
+        "DEBUG_LoadDbgHelp64Apis",
+        "SetEvent"
+      ],
+      "usedTypes": [
+        "D2CrashDumpRequestStrc",
+        "WCHAR",
+        "_EXCEPTION_POINTERS",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "b451183d",
+      "paramStorage": [
+        [
+          "szDumpPath",
+          "ECX:4"
+        ],
+        [
+          "pExceptionPtrs",
+          "EDX:4"
+        ],
+        [
+          "nEventHandle",
+          "Stack[0x4]:4"
+        ],
+        [
+          "dwThreadId",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "InitializeDebugSubsystem",
+      "address": "00402980",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402980"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "InitializeDebugSubsystem"
+      ],
+      "dh": "79516405"
+    },
+    {
+      "name": "ShutdownDebugSubsystem",
+      "address": "004029f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004029f0"
+        }
+      ],
+      "namespace": "Fog::Debug"
+    },
+    {
+      "name": "DEBUG_GetDbgHelpModuleRange",
+      "address": "00402a90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402a90"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "DEBUG_GetDbgHelpModuleRange"
+      ],
+      "usedTypes": [
+        "_MODULEINFO"
+      ],
+      "dh": "98dcda0f",
+      "paramStorage": [
+        [
+          "ppBaseOfDll",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pdwSizeOfImage",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "CleanupDebugSymbols",
+      "address": "00402ae0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402ae0"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "CleanupDebugSymbols"
+      ],
+      "usedTypes": [
+        "pfnEHHandlerRoutine"
+      ],
+      "dh": "257d6566"
+    },
+    {
+      "name": "DEBUG_SetCurrentProcessHandle",
+      "address": "00402b50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402b50"
+        }
+      ],
+      "namespace": "Fog::Debug"
+    },
+    {
+      "name": "ZeroStruct36Bytes",
+      "address": "00402b60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402b60"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "ZeroStruct36Bytes"
+      ],
+      "dh": "c815976c",
+      "paramStorage": [
+        [
+          "pStruct",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "ZeroStruct16Bytes",
+      "address": "00402b80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402b80"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "ZeroStruct16Bytes"
+      ],
+      "dh": "9bd7853a",
+      "paramStorage": [
+        [
+          "pStruct",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "ZeroStruct16BytesDuplicate",
+      "address": "00402ba0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402ba0"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "ZeroStruct16BytesDuplicate"
+      ],
+      "dh": "e5d5ef96",
+      "paramStorage": [
+        [
+          "pStruct",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "SKILLSTXT_ZeroOutFields",
+      "address": "00402bc0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402bc0"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "SKILLSTXT_ZeroOutFields"
+      ],
+      "usedTypes": [
+        "D2SkillsTxt"
+      ],
+      "dh": "6ce55a66",
+      "paramStorage": [
+        [
+          "pSkillsTxt",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "CompareUintDescending",
+      "address": "00402c10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402c10"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "CompareUintDescending"
+      ],
+      "dh": "45ef80b3",
+      "paramStorage": [
+        [
+          "pLeft",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pRight",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Unreferenced_00402c30",
+      "address": "00402c30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402c30"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "Unreferenced_00402c30"
+      ],
+      "usedTypes": [
+        "D2FogDebugModuleEntryStrc",
+        "D2FogDebugModuleTableStrc"
+      ],
+      "dh": "10c4a823",
+      "paramStorage": [
+        [
+          "pSrcEntry",
+          "ECX:4"
+        ],
+        [
+          "pTable",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "FormatModuleDebugString",
+      "address": "00402c60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402c60"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "FormatModuleDebugString",
+        "__snprintf_s",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "D2FogDebugModuleEntryStrc",
+        "uint32_t"
+      ],
+      "dh": "ac5e55d4",
+      "paramStorage": [
+        [
+          "szText",
+          "EDI:4"
+        ],
+        [
+          "pModule",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
+      "name": "FormatAddressDebugString",
+      "address": "00402d60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402d60"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "FormatAddressDebugString",
+        "__snprintf_s",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "D2CrashFrameStrc",
+        "uint32_t"
+      ],
+      "dh": "7edbf882",
+      "paramStorage": [
+        [
+          "pAddrInfo",
+          "ECX:4"
+        ],
+        [
+          "pSymInfo",
+          "EDX:4"
+        ],
+        [
+          "szOutput",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "EnumerateAndDumpAllFunctions",
+      "address": "00402ee0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402ee0"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "EnumerateAndDumpAllFunctions",
+        "InitializeDebugInfoTable",
+        "DEBUG_EnumerateModulesViaPsapi",
+        "DEBUG_EnumerateModulesViaToolhelp32",
+        "DEBUG_EnumerateModulesViaPEB",
+        "qsort",
+        "FormatModuleDebugString",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "D2FogDebugModuleEntryStrc",
+        "D2FogDebugModuleTableStrc",
+        "Report",
+        "fnCrashOutputLine",
+        "uint32_t"
+      ],
+      "dh": "22408e30",
+      "paramStorage": [
+        [
+          "pOutputCallback",
+          "ECX:4"
+        ],
+        [
+          "pReport",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "InitializeDebugInfoTable",
+      "address": "00402fe0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402fe0"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "InitializeDebugInfoTable"
+      ],
+      "usedTypes": [
+        "D2FogDebugModuleEntryStrc",
+        "D2FogDebugModuleTableStrc",
+        "uint16_t",
+        "uint8_t"
+      ],
+      "dh": "8378b94e",
+      "paramStorage": [
+        [
+          "pTable",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "CONTAINER_InitializeBuffer",
+      "address": "00403040",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00403040"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "CONTAINER_InitializeBuffer"
+      ],
+      "usedTypes": [
+        "CONTAINER_TypeInitialValue",
+        "int32_t"
+      ],
+      "dh": "466756ff",
+      "paramStorage": [
+        [
+          "pBuffer",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nTypeSize",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nBufferSize",
+          "Stack[0xc]:4"
+        ],
+        [
+          "fpInitValueCallback",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
+      "name": "CRASH_DumpThreadContext",
+      "address": "00403070",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00403070"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "CRASH_DumpThreadContext",
+        "DEBUG_UnwindStackFrames",
+        "CRASH_FormatStackTrace"
+      ],
+      "usedTypes": [
+        "D2CrashFrameStrc",
+        "Report",
+        "fnCrashOutputLine",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "852f149b",
+      "paramStorage": [
+        [
+          "dwThreadId",
+          "ECX:4"
+        ],
+        [
+          "pContext",
+          "EDX:4"
+        ],
+        [
+          "pOutputCallback",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pReport",
+          "Stack[0x8]:4"
+        ],
+        [
+          "bIncludeThreadName",
+          "Stack[0xc]:1"
+        ],
+        [
+          "bIncludeStackInfo",
+          "Stack[0x10]:1"
+        ],
+        [
+          "nMaxFrames",
+          "Stack[0x14]:4"
+        ]
+      ]
+    },
+    {
+      "name": "CRASH_FormatStackTrace",
+      "address": "00403100",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00403100"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "CRASH_FormatStackTrace",
+        "strncpy_s",
+        "SYSTEM_CaptureThreadContext",
+        "__snprintf_s",
+        "DEBUG_FormatAddressInfo",
+        "FormatAddressDebugString",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "D2CrashFrameStrc",
+        "Report",
+        "fnCrashOutputLine",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "459cc8d0",
+      "paramStorage": [
+        [
+          "dwThreadId",
+          "ECX:4"
+        ],
+        [
+          "aFrameAddrs",
+          "EDX:4"
+        ],
+        [
+          "nNumFrames",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pOutputCallback",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pReport",
+          "Stack[0xc]:4"
+        ],
+        [
+          "bIncludeThreadName",
+          "Stack[0x10]:1"
+        ],
+        [
+          "bIncludeStackInfo",
+          "Stack[0x14]:1"
+        ]
+      ]
+    },
+    {
+      "name": "CRASH_DumpRegisters",
+      "address": "004032f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004032f0"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "CRASH_DumpRegisters",
+        "DEBUG_CaptureThreadContext",
+        "__snprintf_s",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "CONTEXT",
+        "CRASH_DumpRegisters_Slotm6e",
+        "Report",
+        "fnCrashOutputLine",
+        "uint32_t"
+      ],
+      "dh": "b296e3a4",
+      "paramStorage": [
+        [
+          "dwThreadId",
+          "ECX:4"
+        ],
+        [
+          "pOutputCallback",
+          "EDX:4"
+        ],
+        [
+          "pReport",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "CRASH_EnumerateThreads",
+      "address": "00403a20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00403a20"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "CRASH_EnumerateThreads",
+        "CRASH_DumpThreadContext"
+      ],
+      "usedTypes": [
+        "Report",
+        "THREADENTRY",
+        "fnCrashOutputLine",
+        "uint32_t"
+      ],
+      "dh": "aef6e267",
+      "paramStorage": [
+        [
+          "pOutputCallback",
+          "ECX:4"
+        ],
+        [
+          "pReport",
+          "EDX:4"
+        ],
+        [
+          "dwSkipThreadId",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "CRASH_GetExceptionName",
+      "address": "00403ac0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00403ac0"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "CRASH_GetExceptionName",
+        "strncpy_s"
+      ],
+      "dh": "59d466d7",
+      "paramStorage": [
+        [
+          "szText",
+          "EDI:4"
+        ],
+        [
+          "dwExceptionCode",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
+      "name": "ERRORMANAGER_UnhandledExceptionFilter",
+      "address": "00403e90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00403e90"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "ERRORMANAGER_UnhandledExceptionFilter",
+        "CRASH_GetExceptionName",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "D2CrashReportStrc",
+        "_EXCEPTION_POINTERS",
+        "uint32_t"
+      ],
+      "dh": "89aa9c8b",
+      "paramStorage": [
+        [
+          "pExceptionPointers",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "CRASH_SetExceptionHandler",
+      "address": "00403f60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00403f60"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "CRASH_SetExceptionHandler"
+      ],
+      "usedTypes": [
+        "pfnFogExceptionFilter"
+      ],
+      "dh": "70320148",
+      "paramStorage": [
+        [
+          "pfnFilter",
+          "ECX:4"
+        ],
+        [
+          "pContext",
+          "EDX:4"
+        ],
+        [
+          "nUnused",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "FILETOOLS_ExtractDirectory",
+      "address": "00403fa0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00403fa0"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "FILETOOLS_ExtractDirectory",
+        "strrchr",
+        "STRING_CopyStringBounded"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "978916cf",
+      "paramStorage": [
+        [
+          "szDest",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nDestSize",
+          "EBX:4"
+        ],
+        [
+          "szSrcPath",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "FILETOOLS_ExtractFilename",
+      "address": "00404010",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404010"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "FILETOOLS_ExtractFilename",
+        "strrchr"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "1f4f4c14",
+      "paramStorage": [
+        [
+          "szDest",
+          "Stack[0x4]:4"
+        ],
+        [
+          "szSrcPath",
+          "EAX:4"
+        ],
+        [
+          "nDestSize",
+          "EBX:4"
+        ]
+      ]
+    },
+    {
+      "name": "STRING_AppendBlizzardErrorSubfolderToPath",
+      "address": "004040b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004040b0"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "STRING_AppendBlizzardErrorSubfolderToPath",
+        "STRING_CopyStringBounded"
+      ],
+      "dh": "241329e7",
+      "paramStorage": [
+        [
+          "szPath",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "Unreferenced_00404100",
+      "address": "00404100",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404100"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "Unreferenced_00404100",
+        "wcsrchr"
+      ],
+      "usedTypes": [
+        "wchar_t"
+      ],
+      "dh": "9f32c9bf",
+      "paramStorage": [
+        [
+          "szString",
+          "ECX:4"
+        ],
+        [
+          "wChar",
+          "AX:2"
+        ]
+      ]
+    },
+    {
+      "name": "STRING_CopyStringBounded",
+      "address": "00404110",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404110"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "STRING_CopyStringBounded"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "d7b8b7d4",
+      "paramStorage": [
+        [
+          "nDestSize",
+          "ECX:4"
+        ],
+        [
+          "szDest",
+          "EDX:4"
+        ],
+        [
+          "szSrc",
+          "EDI:4"
+        ]
+      ]
+    },
+    {
+      "name": "STRING_AppendStringToString",
+      "address": "00404150",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404150"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "STRING_AppendStringToString"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "49aa5334",
+      "paramStorage": [
+        [
+          "szDest",
+          "ECX:4"
+        ],
+        [
+          "nDestSize",
+          "EAX:4"
+        ],
+        [
+          "szSrc",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "STRING_FormatVaList",
+      "address": "004041d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004041d0"
+        }
+      ],
+      "namespace": "Fog::File"
+    },
+    {
+      "name": "STRING_FormatVarArgs",
+      "address": "004041f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004041f0"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "STRING_FormatVarArgs",
+        "_vsnprintf"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "8a3d49ff"
+    },
+    {
+      "name": "FILETOOLS_StartApplicationWithCommandLine_UTF8",
+      "address": "00404210",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404210"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "FILETOOLS_StartApplicationWithCommandLine_UTF8",
+        "memset",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "WCHAR",
+        "_PROCESS_INFORMATION",
+        "_STARTUPINFOW",
+        "uint32_t"
+      ],
+      "dh": "8ac80b94",
+      "paramStorage": [
+        [
+          "lpApplicationName",
+          "ECX:4"
+        ],
+        [
+          "szCommandLine",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "FILETOOLS_CheckIfFileExists_UTF8",
+      "address": "00404330",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404330"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "FILETOOLS_CheckIfFileExists_UTF8",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "WCHAR",
+        "_WIN32_FIND_DATAW",
+        "uint32_t"
+      ],
+      "dh": "c8e1d2e7",
+      "paramStorage": [
+        [
+          "lpMultiByteStr",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "FILETOOLS_OpenFile_WriteMode_UTF8",
+      "address": "004043c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004043c0"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "FILETOOLS_OpenFile_WriteMode_UTF8",
+        "_wfopen",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "FILE",
+        "WCHAR",
+        "uint32_t"
+      ],
+      "dh": "74cb3998",
+      "paramStorage": [
+        [
+          "lpMultiByteStr",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "FILETOOLS_CopyFile_UTF8",
+      "address": "00404450",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404450"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "FILETOOLS_CopyFile_UTF8",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "WCHAR",
+        "uint32_t"
+      ],
+      "dh": "c39105b8",
+      "paramStorage": [
+        [
+          "szSrcPath",
+          "Stack[0x4]:4"
+        ],
+        [
+          "szDestPath",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
+      "name": "FILETOOLS_GetTempPath_UTF8",
+      "address": "004044f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004044f0"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "FILETOOLS_GetTempPath_UTF8",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "WCHAR",
+        "uint32_t"
+      ],
+      "dh": "73c9e4ff",
+      "paramStorage": [
+        [
+          "szDest",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
+      "name": "FILETOOLS_CreateDirectoryW",
+      "address": "00404560",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404560"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "FILETOOLS_CreateDirectoryW",
+        "wcsrchr"
+      ],
+      "dh": "edf6d86f",
+      "paramStorage": [
+        [
+          "lpPathName",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "FILETOOLS_CreateFolder_UTF8",
+      "address": "004045f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004045f0"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "FILETOOLS_CreateFolder_UTF8",
+        "__security_check_cookie",
+        "FILETOOLS_CreateDirectoryW"
+      ],
+      "usedTypes": [
+        "WCHAR",
+        "uint32_t"
+      ],
+      "dh": "8c994949",
+      "paramStorage": [
+        [
+          "szPathName",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "DEBUG_CaptureThreadContext",
+      "address": "00404660",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404660"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "DEBUG_CaptureThreadContext"
+      ],
+      "usedTypes": [
+        "LPCONTEXT",
+        "uint32_t"
+      ],
+      "dh": "6cc62a72",
+      "paramStorage": [
+        [
+          "dwThreadId",
+          "ECX:4"
+        ],
+        [
+          "pContext",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "Unreferenced_004046d0",
+      "address": "004046d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004046d0"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "Unreferenced_004046d0"
+      ],
+      "dh": "2b0249ad"
+    },
+    {
+      "name": "DEBUG_GetFileNamePart",
+      "address": "004046e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004046e0"
+        }
+      ],
+      "namespace": "Fog::Engine::Application"
+    },
+    {
+      "name": "DEBUG_GetPEImageType",
+      "address": "00404730",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404730"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_GetPEImageType"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "31f4d202",
+      "paramStorage": [
+        [
+          "nMagic",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DEBUG_IsValidDosHeader",
+      "address": "00404760",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404760"
+        }
+      ],
+      "namespace": "Fog::Engine::Application"
+    },
+    {
+      "name": "DEBUG_IsValidNtHeaders",
+      "address": "00404780",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404780"
+        }
+      ],
+      "namespace": "Fog::Engine::Application"
+    },
+    {
+      "name": "DEBUG_ParsePEDebugDirectory",
+      "address": "004047d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004047d0"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_ParsePEDebugDirectory"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "ce3ee64b",
+      "paramStorage": [
+        [
+          "pnSize",
+          "EDX:4"
+        ],
+        [
+          "pnRVA",
+          "ESI:4"
+        ],
+        [
+          "pOptHeader",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DEBUG_IsValidDebugDirectorySize",
+      "address": "00404850",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404850"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_IsValidDebugDirectorySize"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "fa654950",
+      "paramStorage": [
+        [
+          "nDirSize",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "DEBUG_SetNB10Signature",
+      "address": "00404860",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404860"
+        }
+      ],
+      "namespace": "Fog::Engine::Application"
+    },
+    {
+      "name": "DEBUG_SetRSDSSignature",
+      "address": "00404890",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404890"
+        }
+      ],
+      "namespace": "Fog::Engine::Application"
+    },
+    {
+      "name": "DEBUG_ParseDebugInfoFromMemory",
+      "address": "004048c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004048c0"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_ParseDebugInfoFromMemory",
+        "DEBUG_ParseNB01DebugInfo",
+        "DEBUG_ParseRSDSDebugInfo"
+      ],
+      "usedTypes": [
+        "D2FogDebugModuleEntryStrc",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "5d865809",
+      "paramStorage": [
+        [
+          "nDataSize",
+          "EAX:4"
+        ],
+        [
+          "pDebugData",
+          "EDX:4"
+        ],
+        [
+          "pModuleInfoOut",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DEBUG_ParseDebugDataDirectory",
+      "address": "00404900",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404900"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_ParseDebugDataDirectory",
+        "DEBUG_ParseNB01DebugInfo",
+        "DEBUG_ParseRSDSDebugInfo"
+      ],
+      "usedTypes": [
+        "CV_INFO_PDB70",
+        "D2FogDebugModuleEntryStrc",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "ea7e47c8",
+      "paramStorage": [
+        [
+          "nCount",
+          "ECX:4"
+        ],
+        [
+          "nBaseAddress",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pDirEntries",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pOutput",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DEBUG_ParseModuleHeaders",
+      "address": "004049a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004049a0"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_ParseModuleHeaders",
+        "DEBUG_GetPEImageType",
+        "DEBUG_ParsePEDebugDirectory",
+        "DEBUG_ParseDebugDataDirectory"
+      ],
+      "usedTypes": [
+        "D2FogDebugModuleEntryStrc",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "f1dc63f0",
+      "paramStorage": [
+        [
+          "ppModuleBase",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pModuleBase",
+          "EDI:4"
+        ]
+      ]
+    },
+    {
+      "name": "DEBUG_AddModuleToList",
+      "address": "00404ab0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404ab0"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_AddModuleToList",
+        "strrchr",
+        "DEBUG_ParseModuleHeaders",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "D2DebugModuleInfo",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "96ef6c3d",
+      "paramStorage": [
+        [
+          "pModuleList",
+          "Stack[0x4]:4"
+        ],
+        [
+          "szModulePath",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nPathLength",
+          "Stack[0xc]:4"
+        ],
+        [
+          "pModuleBase",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DEBUG_EnumerateModulesViaPsapi",
+      "address": "00404c60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404c60"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_EnumerateModulesViaPsapi",
+        "DEBUG_AddModuleToList",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "WCHAR",
+        "pfnEnumProcessModules",
+        "pfnGetModuleBaseNameW",
+        "pfnGetModuleInformation",
+        "uint32_t"
+      ],
+      "dh": "42d74364",
+      "paramStorage": [
+        [
+          "pModuleList",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "DEBUG_EnumerateModulesViaToolhelp32",
+      "address": "00404dc0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404dc0"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_EnumerateModulesViaToolhelp32",
+        "DEBUG_AddModuleToList",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "MODULEENTRY32W"
+      ],
+      "dh": "12231ce6",
+      "paramStorage": [
+        [
+          "pModuleList",
+          "EDI:4"
+        ]
+      ]
+    },
+    {
+      "name": "DEBUG_EnumerateModulesViaPEB",
+      "address": "00404e60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404e60"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_EnumerateModulesViaPEB",
+        "DEBUG_AddModuleToList"
+      ],
+      "usedTypes": [
+        "EH4_EXCEPTION_REGISTRATION"
+      ],
+      "dh": "d25c2857",
+      "paramStorage": [
+        [
+          "pModuleList",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DEBUG_EnumerateModules",
+      "address": "00404f20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404f20"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_EnumerateModules",
+        "DEBUG_EnumerateModulesViaPsapi",
+        "DEBUG_EnumerateModulesViaToolhelp32",
+        "DEBUG_EnumerateModulesViaPEB"
+      ],
+      "dh": "8a7aa04e",
+      "paramStorage": [
+        [
+          "pModuleList",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DEBUG_ExtractDebugDirectory64",
+      "address": "00404f40",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404f40"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_ExtractDebugDirectory64"
+      ],
+      "usedTypes": [
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "e99bc65a",
+      "paramStorage": [
+        [
+          "dwParam",
+          "ECX:4"
+        ],
+        [
+          "pnRVA",
+          "EDX:4"
+        ],
+        [
+          "pnSize",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pOptHeader",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DEBUG_ExtractDebugDirectory32",
+      "address": "00404f60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404f60"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_ExtractDebugDirectory32"
+      ],
+      "usedTypes": [
+        "IMAGE_OPTIONAL_HEADER32",
+        "uint32_t"
+      ],
+      "dh": "c93f1949",
+      "paramStorage": [
+        [
+          "dwUnused",
+          "ECX:4"
+        ],
+        [
+          "pnRVA",
+          "EDX:4"
+        ],
+        [
+          "pnSize",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pOptHeader",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DEBUG_ParseNB01DebugInfo",
+      "address": "00404f80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404f80"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_ParseNB01DebugInfo",
+        "strncpy_s"
+      ],
+      "usedTypes": [
+        "CV_INFO_PDB20",
+        "D2FogDebugModuleEntryStrc",
+        "uint8_t"
+      ],
+      "dh": "47b00a97",
+      "paramStorage": [
+        [
+          "pDebugRecord",
+          "EDI:4"
+        ],
+        [
+          "pModuleInfo",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
+      "name": "DEBUG_ParseRSDSDebugInfo",
+      "address": "00404ff0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404ff0"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_ParseRSDSDebugInfo",
+        "strncpy_s"
+      ],
+      "usedTypes": [
+        "CV_INFO_PDB70",
+        "D2FogDebugModuleEntryStrc",
+        "uint8_t"
+      ],
+      "dh": "5d5585ef",
+      "paramStorage": [
+        [
+          "pDebugRecord",
+          "EDI:4"
+        ],
+        [
+          "pModuleInfo",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
+      "name": "DEBUG_UnwindStackFrames",
+      "address": "00405060",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00405060"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_UnwindStackFrames",
+        "SYSTEM_CaptureThreadContext",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "CONTEXT",
+        "D2CrashFrameStrc",
+        "EH4_EXCEPTION_REGISTRATION",
+        "uint32_t"
+      ],
+      "dh": "ac2432e9",
+      "paramStorage": [
+        [
+          "pContext",
+          "ECX:4"
+        ],
+        [
+          "dwThreadId",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pFrameArray",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nSkipFrames",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "DEBUG_FormatAddressInfo",
+      "address": "00405250",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00405250"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_FormatAddressInfo",
+        "GetModuleInfoForAddress",
+        "strrchr",
+        "strncpy_s",
+        "GetSymbolNameForAddress",
+        "GetSourceLineForAddress",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "84f1360b",
+      "paramStorage": [
+        [
+          "nAddress",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pOutput",
+          "EBX:4"
+        ]
+      ]
+    },
+    {
+      "name": "_ehhandler$?CleanupDebugSymbols@Debug@Fog@@YGXXZ",
+      "address": "006ca575",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca575"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?WriteCrashDumpViaThread@Debug@Fog@@YGXXZ",
+      "address": "006ca595",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca595"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?EnumerateLoadedModules@Debug@Fog@@YG_NPAX0@Z",
+      "address": "006ca5b5",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca5b5"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?WalkStackFrame@Debug@Fog@@YG_NPAX00@Z",
+      "address": "006ca5d5",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca5d5"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?UnloadModuleSymbols@Debug@Fog@@YGIII@Z",
+      "address": "006ca5f5",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca5f5"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?LoadModuleSymbols@Debug@Fog@@YGHPAXPAD1III@Z",
+      "address": "006ca615",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca615"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?FindSymbolFile@Debug@Fog@@YIHPAXHPAD10III10@Z",
+      "address": "006ca635",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca635"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z",
+      "address": "006ca655",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca655"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z",
+      "address": "006ca675",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca675"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z",
+      "address": "006ca695",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca695"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z",
+      "address": "006ca6c5",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca6c5"
+        }
+      ],
+      "namespace": ""
     },
     {
       "name": "SetCurrentThreadId",

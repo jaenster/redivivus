@@ -84,7 +84,7 @@ struct _WIN32_FIND_DATAW {
 
 #endif // _WIN32
 
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 union CRASH_DumpRegisters_Slotm6e0 {
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
 
@@ -99,7 +99,6 @@ namespace Fog::File {
 void __stdcall CONTAINER_InitializeBuffer(void * pBuffer, int32_t nTypeSize, int32_t nBufferSize, CONTAINER_TypeInitialValue fpInitValueCallback);
 bool __stdcall FILETOOLS_ExtractFilename(char * szDest, char * szSrcPath, uint32_t nDestSize);
 bool __fastcall STRING_AppendBlizzardErrorSubfolderToPath(int nUnused, char * szPath);
-size_t __stdcall STRING_AppendStringToString(char * szDest, int32_t nDestSize, char * szSrc);
 // Convention __cdecl_ediesi: the destination and its size arrive in EDI/ESI, the format and its arguments on the stack. A model, not custom storage, because the decompiler drops custom register parameters at a varargs call site.
 int STRING_FormatVarArgs(char * szDest, int32_t nDestSize, char * szFormat, ...);
 bool __fastcall FILETOOLS_StartApplicationWithCommandLine_UTF8(LPCSTR lpApplicationName, LPCSTR szCommandLine);
@@ -110,7 +109,7 @@ bool __stdcall FILETOOLS_CopyFile_UTF8(LPCSTR szSrcPath, LPCSTR szDestPath);
 bool FILETOOLS_GetTempPath_UTF8(LPSTR szDest);
 bool __stdcall FILETOOLS_CreateFolder_UTF8(LPCSTR szPathName);
 // Module-private: no other module references these
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 void __fastcall CRASH_DumpRegisters(DWORD dwThreadId, fnCrashOutputLine pOutputCallback, ::Report * pReport);
 void __fastcall CRASH_EnumerateThreads(fnCrashOutputLine pOutputCallback, ::Report * pReport, DWORD dwSkipThreadId);
 // FOG top-level unhandled-exception filter (SetUnhandledExceptionFilter target) — shows the Blizzard "application encountered an unexpected error" crash dialog.

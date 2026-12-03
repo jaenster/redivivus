@@ -4,457 +4,457 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12948 = &RENDERING_ToggleCurrentEngineFlags; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12949 = &D2GFX_GetPerspectiveCapable_ForPerspectiveItem; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12950 = &D2GFX_CheckGamma_ForGammaItem; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13027 = &RENDERING_ToggleCurrentEngineFlags; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13028 = &D2GFX_GetPerspectiveCapable_ForPerspectiveItem; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13029 = &D2GFX_CheckGamma_ForGammaItem; }
 #if D2_MAC_CARBON
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12951 = &thunk_D2GFX_ResetViewport; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13030 = &thunk_D2GFX_ResetViewport; }
 #endif
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12952 = &Unreferenced_004f5040; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13031 = &Unreferenced_004f5040; }
 #if D2_MAC_CARBON
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12953 = &D2GFX_Release; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13032 = &D2GFX_Release; }
 #endif
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12954 = &D2GFX_GetRendererMode; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12955 = &D2GFX_GetWindowed; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12956 = &D2GFX_GetResolutionMode; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12957 = &D2GFX_GetPerspectiveCapable; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12958 = &D2GFX_GetFixAspect; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12959 = &D2GFX_SetPerspectiveCapable; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12960 = &IsWindowMode; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12961 = &D2GFX_IsPerspectiveActive; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12962 = &D2GFX_SetPerspective; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12963 = &D2GFX_GetBlendedShadows; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12964 = &D2GFX_SetBlendedShadows; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12965 = &D2GFX_GetLowQuality; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12966 = &D2GFX_SetLowQuality; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12967 = &D2GFX_SetGamma; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12968 = &D2GFX_CheckGamma; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12969 = &D2GFX_EnableVSync; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12970 = &D2GFX_DisableFixAspect; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12971 = &D2GFX_GetRenderStatistics; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12972 = &D2GFX_SetOverlayMode; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12973 = &D2GFX_SetOption; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12974 = &D2GFX_Initialize; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12975 = &RENDERER_TogglePerspective; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12976 = &RENDERER_ToggleBlendedShadows; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12977 = &D2GFX_ToggleLowQuality; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13033 = &D2GFX_GetRendererMode; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13034 = &D2GFX_GetWindowed; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13035 = &D2GFX_GetResolutionMode; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13036 = &D2GFX_GetPerspectiveCapable; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13037 = &D2GFX_GetFixAspect; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13038 = &D2GFX_SetPerspectiveCapable; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13039 = &IsWindowMode; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13040 = &D2GFX_IsPerspectiveActive; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13041 = &D2GFX_SetPerspective; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13042 = &D2GFX_GetBlendedShadows; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13043 = &D2GFX_SetBlendedShadows; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13044 = &D2GFX_GetLowQuality; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13045 = &D2GFX_SetLowQuality; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13046 = &D2GFX_SetGamma; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13047 = &D2GFX_CheckGamma; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13048 = &D2GFX_EnableVSync; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13049 = &D2GFX_DisableFixAspect; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13050 = &D2GFX_GetRenderStatistics; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13051 = &D2GFX_SetOverlayMode; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13052 = &D2GFX_SetOption; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13053 = &D2GFX_Initialize; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13054 = &RENDERER_TogglePerspective; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13055 = &RENDERER_ToggleBlendedShadows; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13056 = &D2GFX_ToggleLowQuality; }
 #if D2_OS_MAC
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12978 = &HideOSCursor; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13057 = &HideOSCursor; }
 #endif
 #if D2_OS_MAC
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12979 = &ShowOSCursor; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13058 = &ShowOSCursor; }
 #endif
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12980 = &D2GFX_GetWindowSizeByResolutionMode; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13059 = &D2GFX_GetWindowSizeByResolutionMode; }
 #if D2_MAC_CARBON
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12981 = &D2GFX_CreateWindow; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13060 = &D2GFX_CreateWindow; }
 #endif
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12982 = &D2GFX_DestroyWindow; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12983 = &D2GFX_OnActivationChange; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12984 = &GetHwnd; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12985 = &D2GFX_GetScreenSize; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13061 = &D2GFX_DestroyWindow; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13062 = &D2GFX_OnActivationChange; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13063 = &GetHwnd; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13064 = &D2GFX_GetScreenSize; }
 #if D2_OS_MAC
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12986 = &UpdateOSCursorVisibilty; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13065 = &UpdateOSCursorVisibilty; }
 #endif
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12987 = &IsFullscreen; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12988 = &D2GFX_ActivateWindow; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13066 = &IsFullscreen; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13067 = &D2GFX_ActivateWindow; }
 #if D2_OS_MAC
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12989 = &D2GFX_ResizeWindow; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13068 = &D2GFX_ResizeWindow; }
 #endif
 #if !D2_MAC_CARBON
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12990 = &D2GFX_UpdateWindowSize; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13069 = &D2GFX_UpdateWindowSize; }
 #endif
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12991 = &D2GFX_ClearCaches; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12992 = &D2GFX_BeginCutScene; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12993 = &D2GFX_PlayCutScene; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12994 = &D2GFX_CheckCutScene; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12995 = &D2GFX_DecodeSmacker; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12996 = &D2GFX_PlayerSmacker; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12997 = &D2GFX_CloseSmacker; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13070 = &D2GFX_ClearCaches; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13071 = &D2GFX_BeginCutScene; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13072 = &D2GFX_PlayCutScene; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13073 = &D2GFX_CheckCutScene; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13074 = &D2GFX_DecodeSmacker; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13075 = &D2GFX_PlayerSmacker; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13076 = &D2GFX_CloseSmacker; }
 #if defined(_WIN32)
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12998 = &DRAW_HideTaskbarAppBars; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13077 = &DRAW_HideTaskbarAppBars; }
 #endif
 #if defined(_WIN32)
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_12999 = &D2GFX_ResetViewport; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13078 = &D2GFX_ResetViewport; }
 #endif
 #if !D2_MAC_CARBON
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13000 = &D2GFX_EndCutScene; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13079 = &D2GFX_EndCutScene; }
 #endif
 #if D2_MAC_CARBON
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13001 = &D2GFX_EndCutSceneReturnSceneState; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13080 = &D2GFX_EndCutSceneReturnSceneState; }
 #endif
 #if D2_MAC_CARBON
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13002 = static_cast<void (__stdcall *)(int32_t)>(&EndCutScene); }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13081 = static_cast<void (__stdcall *)(int32_t)>(&EndCutScene); }
 #endif
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13003 = &D2GFX_BeginScene; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13004 = &D2GFX_GetPerformanceFrequency; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13005 = &D2GFX_CalculateGammaRamp; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13006 = &D2GFX_EndScene; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13007 = &D2GFX_GetBackBuffer; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13008 = &D2GFX_IsWindowActive; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13009 = &D2GFX_DrawRect; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13010 = &D2GFX_DrawRectEx; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13011 = &D2GFX_DrawSolidRect; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13012 = &D2GFX_DrawSolidSquare; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13013 = &D2GFX_DrawSolidRectEx; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13014 = &D2GFX_DrawSolidRectAlpha; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13015 = &D2GFX_DrawLine; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13016 = &D2GFX_ClearScreen; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13017 = &D2GFX_SetPalette; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13018 = &D2GFX_SetPaletteTable; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13019 = &D2GFX_SetGlobalLight; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13020 = &D2GFX_DrawPerspectiveImage; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13021 = &D2GFX_DrawImage; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13022 = &D2GFX_DrawShiftedImage; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13023 = &D2GFX_DrawVerticalCropImage; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13024 = &D2GFX_DrawSprite6; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13025 = &D2GFX_DrawShadow; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13026 = &D2GFX_DrawImageColoredShape; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13027 = &D2GFX_DebugFillBackBuffer; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13028 = &D2GFX_UpdateScaleFactor; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13029 = &D2GFX_GetScaleFactor; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13030 = &D2GFX_SetDefaultScaleFactor; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13031 = &Unreferenced_004f6610; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13032 = &Unreferenced_004f6640; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13033 = &D2GFX_SetPerspectiveScale; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13034 = &D2GFX_IsInPerspectiveBounds; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13035 = &D2GFX_AdjustPerspectivePosition; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13036 = &D2GFX_PerspecitveScalePosition; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13037 = &D2GFX_SetDefaultPerspectiveFactor; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13039 = &D2GFX_DrawLight; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13040 = &D2GFX_DrawGroundTile; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13041 = &D2GFX_DrawWallTile; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13042 = &D2GFX_DrawTransWallTile; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13043 = &D2GFX_DrawShadowTile; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13044 = &D2GFX_DrawTileSimple; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13045 = &D2GFX_DrawTileAdvanced; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13046 = &D2GFX_DrawWallTileBasic; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13047 = &D2GFX_DrawWallTileWithPerspective; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13048 = &D2GFX_DrawGroundTileBasic; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13049 = &D2GFX_DrawGroundTileWithPerspective; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13050 = &D2GFX_InitializeLineBuffer; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13051 = &D2GFX_FillYBufferFast; }
-namespace D2gfx { constexpr auto d2lua_ov_13052 = &D2GFX_ClearYBuffer; }
-namespace D2gfx { constexpr auto d2lua_ov_13053 = static_cast<void (__fastcall *)(uint8_t *, int32_t, int32_t)>(&fpDrawVisTile); }
-namespace D2gfx { constexpr auto d2lua_ov_13054 = &DRAW_DrawWallTileWithLighting; }
-namespace D2gfx { constexpr auto d2lua_ov_13055 = &fpDrawWallTile; }
-namespace D2gfx { constexpr auto d2lua_ov_13056 = &fpDrawBlendedVisTile; }
-namespace D2gfx { constexpr auto d2lua_ov_13057 = &fpDrawRoofTile; }
-namespace D2gfx { constexpr auto d2lua_ov_13058 = &D2GFXHELPER_DrawGroundTileDispatch1; }
-namespace D2gfx { constexpr auto d2lua_ov_13059 = &D2GFXHELPER_DrawGroundTileDispatch2; }
-namespace D2gfx { constexpr auto d2lua_ov_13060 = &D2GFXHELPER_DrawGroundTileWithLight; }
-namespace D2gfx { constexpr auto d2lua_ov_13061 = &D2GFXHELPER_DrawGroundTileWithPerspectiveLight; }
-namespace D2gfx { constexpr auto d2lua_ov_13062 = &fpDrawGroundTile; }
-namespace D2gfx { constexpr auto d2lua_ov_13063 = &D2GFX_SetupRenderFunctions; }
-namespace D2gfx { constexpr auto d2lua_ov_13064 = &Unreferenced_004f8dd0; }
-namespace D2gfx { constexpr auto d2lua_ov_13065 = &fpFillYBufferTable; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13066 = &PALETTE_InitColorLookupTables; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13067 = &Unreferenced_004f8e90; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13068 = &D2GFX_InitializeWindowSize; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13069 = &StaticInit_gpszWindowClassName; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13070 = &StaticInit_szWindowClassName; }
-namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13071 = &StaticInit_gpszWindowTitle; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13082 = &D2GFX_BeginScene; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13083 = &D2GFX_GetPerformanceFrequency; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13084 = &D2GFX_CalculateGammaRamp; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13085 = &D2GFX_EndScene; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13086 = &D2GFX_GetBackBuffer; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13087 = &D2GFX_IsWindowActive; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13088 = &D2GFX_DrawRect; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13089 = &D2GFX_DrawRectEx; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13090 = &D2GFX_DrawSolidRect; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13091 = &D2GFX_DrawSolidSquare; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13092 = &D2GFX_DrawSolidRectEx; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13093 = &D2GFX_DrawSolidRectAlpha; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13094 = &D2GFX_DrawLine; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13095 = &D2GFX_ClearScreen; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13096 = &D2GFX_SetPalette; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13097 = &D2GFX_SetPaletteTable; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13098 = &D2GFX_SetGlobalLight; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13099 = &D2GFX_DrawPerspectiveImage; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13100 = &D2GFX_DrawImage; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13101 = &D2GFX_DrawShiftedImage; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13102 = &D2GFX_DrawVerticalCropImage; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13103 = &D2GFX_DrawSprite6; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13104 = &D2GFX_DrawShadow; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13105 = &D2GFX_DrawImageColoredShape; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13106 = &D2GFX_DebugFillBackBuffer; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13107 = &D2GFX_UpdateScaleFactor; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13108 = &D2GFX_GetScaleFactor; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13109 = &D2GFX_SetDefaultScaleFactor; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13110 = &Unreferenced_004f6610; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13111 = &Unreferenced_004f6640; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13112 = &D2GFX_SetPerspectiveScale; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13113 = &D2GFX_IsInPerspectiveBounds; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13114 = &D2GFX_AdjustPerspectivePosition; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13115 = &D2GFX_PerspecitveScalePosition; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13116 = &D2GFX_SetDefaultPerspectiveFactor; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13118 = &D2GFX_DrawLight; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13119 = &D2GFX_DrawGroundTile; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13120 = &D2GFX_DrawWallTile; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13121 = &D2GFX_DrawTransWallTile; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13122 = &D2GFX_DrawShadowTile; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13123 = &D2GFX_DrawTileSimple; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13124 = &D2GFX_DrawTileAdvanced; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13125 = &D2GFX_DrawWallTileBasic; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13126 = &D2GFX_DrawWallTileWithPerspective; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13127 = &D2GFX_DrawGroundTileBasic; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13128 = &D2GFX_DrawGroundTileWithPerspective; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13129 = &D2GFX_InitializeLineBuffer; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13130 = &D2GFX_FillYBufferFast; }
+namespace D2gfx { constexpr auto d2lua_ov_13131 = &D2GFX_ClearYBuffer; }
+namespace D2gfx { constexpr auto d2lua_ov_13132 = static_cast<void (__fastcall *)(uint8_t *, int32_t, int32_t)>(&fpDrawVisTile); }
+namespace D2gfx { constexpr auto d2lua_ov_13133 = &DRAW_DrawWallTileWithLighting; }
+namespace D2gfx { constexpr auto d2lua_ov_13134 = &fpDrawWallTile; }
+namespace D2gfx { constexpr auto d2lua_ov_13135 = &fpDrawBlendedVisTile; }
+namespace D2gfx { constexpr auto d2lua_ov_13136 = &fpDrawRoofTile; }
+namespace D2gfx { constexpr auto d2lua_ov_13137 = &D2GFXHELPER_DrawGroundTileDispatch1; }
+namespace D2gfx { constexpr auto d2lua_ov_13138 = &D2GFXHELPER_DrawGroundTileDispatch2; }
+namespace D2gfx { constexpr auto d2lua_ov_13139 = &D2GFXHELPER_DrawGroundTileWithLight; }
+namespace D2gfx { constexpr auto d2lua_ov_13140 = &D2GFXHELPER_DrawGroundTileWithPerspectiveLight; }
+namespace D2gfx { constexpr auto d2lua_ov_13141 = &fpDrawGroundTile; }
+namespace D2gfx { constexpr auto d2lua_ov_13142 = &D2GFX_SetupRenderFunctions; }
+namespace D2gfx { constexpr auto d2lua_ov_13143 = &Unreferenced_004f8dd0; }
+namespace D2gfx { constexpr auto d2lua_ov_13144 = &fpFillYBufferTable; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13145 = &PALETTE_InitColorLookupTables; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13146 = &Unreferenced_004f8e90; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13147 = &D2GFX_InitializeWindowSize; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13148 = &StaticInit_gpszWindowClassName; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13149 = &StaticInit_szWindowClassName; }
+namespace D2gfx::D2GFX { constexpr auto d2lua_ov_13150 = &StaticInit_gpszWindowTitle; }
 
-D2LUA_OV_CHECK("D2gfx.D2GFX.RENDERING_ToggleCurrentEngineFlags", ::D2gfx::D2GFX::d2lua_ov_12948, "v");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetPerspectiveCapable_ForPerspectiveItem", ::D2gfx::D2GFX::d2lua_ov_12949, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_CheckGamma_ForGammaItem", ::D2gfx::D2GFX::d2lua_ov_12950, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.RENDERING_ToggleCurrentEngineFlags", ::D2gfx::D2GFX::d2lua_ov_13027, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetPerspectiveCapable_ForPerspectiveItem", ::D2gfx::D2GFX::d2lua_ov_13028, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_CheckGamma_ForGammaItem", ::D2gfx::D2GFX::d2lua_ov_13029, "n");
 #if D2_MAC_CARBON
-D2LUA_OV_CHECK("D2gfx.D2GFX.thunk_D2GFX_ResetViewport", ::D2gfx::D2GFX::d2lua_ov_12951, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.thunk_D2GFX_ResetViewport", ::D2gfx::D2GFX::d2lua_ov_13030, "v");
 #endif
-D2LUA_OV_CHECK("D2gfx.D2GFX.Unreferenced_004f5040", ::D2gfx::D2GFX::d2lua_ov_12952, "nnnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.Unreferenced_004f5040", ::D2gfx::D2GFX::d2lua_ov_13031, "nnnn");
 #if D2_MAC_CARBON
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_Release", ::D2gfx::D2GFX::d2lua_ov_12953, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_Release", ::D2gfx::D2GFX::d2lua_ov_13032, "n");
 #endif
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetRendererMode", ::D2gfx::D2GFX::d2lua_ov_12954, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetWindowed", ::D2gfx::D2GFX::d2lua_ov_12955, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetResolutionMode", ::D2gfx::D2GFX::d2lua_ov_12956, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetPerspectiveCapable", ::D2gfx::D2GFX::d2lua_ov_12957, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetFixAspect", ::D2gfx::D2GFX::d2lua_ov_12958, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetPerspectiveCapable", ::D2gfx::D2GFX::d2lua_ov_12959, "vn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.IsWindowMode", ::D2gfx::D2GFX::d2lua_ov_12960, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_IsPerspectiveActive", ::D2gfx::D2GFX::d2lua_ov_12961, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetPerspective", ::D2gfx::D2GFX::d2lua_ov_12962, "vn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetBlendedShadows", ::D2gfx::D2GFX::d2lua_ov_12963, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetBlendedShadows", ::D2gfx::D2GFX::d2lua_ov_12964, "vn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetLowQuality", ::D2gfx::D2GFX::d2lua_ov_12965, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetLowQuality", ::D2gfx::D2GFX::d2lua_ov_12966, "vn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetGamma", ::D2gfx::D2GFX::d2lua_ov_12967, "vn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_CheckGamma", ::D2gfx::D2GFX::d2lua_ov_12968, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_EnableVSync", ::D2gfx::D2GFX::d2lua_ov_12969, "v");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DisableFixAspect", ::D2gfx::D2GFX::d2lua_ov_12970, "v");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetRenderStatistics", ::D2gfx::D2GFX::d2lua_ov_12971, "p");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetOverlayMode", ::D2gfx::D2GFX::d2lua_ov_12972, "vn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetOption", ::D2gfx::D2GFX::d2lua_ov_12973, "nnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_Initialize", ::D2gfx::D2GFX::d2lua_ov_12974, "nppnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.RENDERER_TogglePerspective", ::D2gfx::D2GFX::d2lua_ov_12975, "v");
-D2LUA_OV_CHECK("D2gfx.D2GFX.RENDERER_ToggleBlendedShadows", ::D2gfx::D2GFX::d2lua_ov_12976, "v");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_ToggleLowQuality", ::D2gfx::D2GFX::d2lua_ov_12977, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetRendererMode", ::D2gfx::D2GFX::d2lua_ov_13033, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetWindowed", ::D2gfx::D2GFX::d2lua_ov_13034, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetResolutionMode", ::D2gfx::D2GFX::d2lua_ov_13035, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetPerspectiveCapable", ::D2gfx::D2GFX::d2lua_ov_13036, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetFixAspect", ::D2gfx::D2GFX::d2lua_ov_13037, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetPerspectiveCapable", ::D2gfx::D2GFX::d2lua_ov_13038, "vn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.IsWindowMode", ::D2gfx::D2GFX::d2lua_ov_13039, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_IsPerspectiveActive", ::D2gfx::D2GFX::d2lua_ov_13040, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetPerspective", ::D2gfx::D2GFX::d2lua_ov_13041, "vn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetBlendedShadows", ::D2gfx::D2GFX::d2lua_ov_13042, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetBlendedShadows", ::D2gfx::D2GFX::d2lua_ov_13043, "vn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetLowQuality", ::D2gfx::D2GFX::d2lua_ov_13044, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetLowQuality", ::D2gfx::D2GFX::d2lua_ov_13045, "vn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetGamma", ::D2gfx::D2GFX::d2lua_ov_13046, "vn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_CheckGamma", ::D2gfx::D2GFX::d2lua_ov_13047, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_EnableVSync", ::D2gfx::D2GFX::d2lua_ov_13048, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DisableFixAspect", ::D2gfx::D2GFX::d2lua_ov_13049, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetRenderStatistics", ::D2gfx::D2GFX::d2lua_ov_13050, "p");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetOverlayMode", ::D2gfx::D2GFX::d2lua_ov_13051, "vn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetOption", ::D2gfx::D2GFX::d2lua_ov_13052, "nnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_Initialize", ::D2gfx::D2GFX::d2lua_ov_13053, "nppnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.RENDERER_TogglePerspective", ::D2gfx::D2GFX::d2lua_ov_13054, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.RENDERER_ToggleBlendedShadows", ::D2gfx::D2GFX::d2lua_ov_13055, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_ToggleLowQuality", ::D2gfx::D2GFX::d2lua_ov_13056, "n");
 #if D2_OS_MAC
-D2LUA_OV_CHECK("D2gfx.D2GFX.HideOSCursor", ::D2gfx::D2GFX::d2lua_ov_12978, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.HideOSCursor", ::D2gfx::D2GFX::d2lua_ov_13057, "v");
 #endif
 #if D2_OS_MAC
-D2LUA_OV_CHECK("D2gfx.D2GFX.ShowOSCursor", ::D2gfx::D2GFX::d2lua_ov_12979, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.ShowOSCursor", ::D2gfx::D2GFX::d2lua_ov_13058, "v");
 #endif
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetWindowSizeByResolutionMode", ::D2gfx::D2GFX::d2lua_ov_12980, "vnpp");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetWindowSizeByResolutionMode", ::D2gfx::D2GFX::d2lua_ov_13059, "vnpp");
 #if D2_MAC_CARBON
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_CreateWindow", ::D2gfx::D2GFX::d2lua_ov_12981, "nnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_CreateWindow", ::D2gfx::D2GFX::d2lua_ov_13060, "nnn");
 #endif
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DestroyWindow", ::D2gfx::D2GFX::d2lua_ov_12982, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_OnActivationChange", ::D2gfx::D2GFX::d2lua_ov_12983, "vn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.GetHwnd", ::D2gfx::D2GFX::d2lua_ov_12984, "p");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetScreenSize", ::D2gfx::D2GFX::d2lua_ov_12985, "npp");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DestroyWindow", ::D2gfx::D2GFX::d2lua_ov_13061, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_OnActivationChange", ::D2gfx::D2GFX::d2lua_ov_13062, "vn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.GetHwnd", ::D2gfx::D2GFX::d2lua_ov_13063, "p");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetScreenSize", ::D2gfx::D2GFX::d2lua_ov_13064, "npp");
 #if D2_OS_MAC
-D2LUA_OV_CHECK("D2gfx.D2GFX.UpdateOSCursorVisibilty", ::D2gfx::D2GFX::d2lua_ov_12986, "vn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.UpdateOSCursorVisibilty", ::D2gfx::D2GFX::d2lua_ov_13065, "vn");
 #endif
-D2LUA_OV_CHECK("D2gfx.D2GFX.IsFullscreen", ::D2gfx::D2GFX::d2lua_ov_12987, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_ActivateWindow", ::D2gfx::D2GFX::d2lua_ov_12988, "nn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.IsFullscreen", ::D2gfx::D2GFX::d2lua_ov_13066, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_ActivateWindow", ::D2gfx::D2GFX::d2lua_ov_13067, "nn");
 #if D2_OS_MAC
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_ResizeWindow", ::D2gfx::D2GFX::d2lua_ov_12989, "nnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_ResizeWindow", ::D2gfx::D2GFX::d2lua_ov_13068, "nnn");
 #endif
 #if !D2_MAC_CARBON
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_UpdateWindowSize", ::D2gfx::D2GFX::d2lua_ov_12990, "nn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_UpdateWindowSize", ::D2gfx::D2GFX::d2lua_ov_13069, "nn");
 #endif
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_ClearCaches", ::D2gfx::D2GFX::d2lua_ov_12991, "v");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_BeginCutScene", ::D2gfx::D2GFX::d2lua_ov_12992, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_PlayCutScene", ::D2gfx::D2GFX::d2lua_ov_12993, "vpnp");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_CheckCutScene", ::D2gfx::D2GFX::d2lua_ov_12994, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DecodeSmacker", ::D2gfx::D2GFX::d2lua_ov_12995, "vppn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_PlayerSmacker", ::D2gfx::D2GFX::d2lua_ov_12996, "vp");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_CloseSmacker", ::D2gfx::D2GFX::d2lua_ov_12997, "vp");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_ClearCaches", ::D2gfx::D2GFX::d2lua_ov_13070, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_BeginCutScene", ::D2gfx::D2GFX::d2lua_ov_13071, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_PlayCutScene", ::D2gfx::D2GFX::d2lua_ov_13072, "vpnp");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_CheckCutScene", ::D2gfx::D2GFX::d2lua_ov_13073, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DecodeSmacker", ::D2gfx::D2GFX::d2lua_ov_13074, "vppn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_PlayerSmacker", ::D2gfx::D2GFX::d2lua_ov_13075, "vp");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_CloseSmacker", ::D2gfx::D2GFX::d2lua_ov_13076, "vp");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("D2gfx.D2GFX.DRAW_HideTaskbarAppBars", ::D2gfx::D2GFX::d2lua_ov_12998, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.DRAW_HideTaskbarAppBars", ::D2gfx::D2GFX::d2lua_ov_13077, "v");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_ResetViewport", ::D2gfx::D2GFX::d2lua_ov_12999, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_ResetViewport", ::D2gfx::D2GFX::d2lua_ov_13078, "v");
 #endif
 #if !D2_MAC_CARBON
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_EndCutScene", ::D2gfx::D2GFX::d2lua_ov_13000, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_EndCutScene", ::D2gfx::D2GFX::d2lua_ov_13079, "v");
 #endif
 #if D2_MAC_CARBON
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_EndCutSceneReturnSceneState", ::D2gfx::D2GFX::d2lua_ov_13001, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_EndCutSceneReturnSceneState", ::D2gfx::D2GFX::d2lua_ov_13080, "n");
 #endif
 #if D2_MAC_CARBON
-D2LUA_OV_CHECK("D2gfx.D2GFX.EndCutScene", ::D2gfx::D2GFX::d2lua_ov_13002, "vn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.EndCutScene", ::D2gfx::D2GFX::d2lua_ov_13081, "vn");
 #endif
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_BeginScene", ::D2gfx::D2GFX::d2lua_ov_13003, "nnnnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetPerformanceFrequency", ::D2gfx::D2GFX::d2lua_ov_13004, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_CalculateGammaRamp", ::D2gfx::D2GFX::d2lua_ov_13005, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_EndScene", ::D2gfx::D2GFX::d2lua_ov_13006, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetBackBuffer", ::D2gfx::D2GFX::d2lua_ov_13007, "np");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_IsWindowActive", ::D2gfx::D2GFX::d2lua_ov_13008, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawRect", ::D2gfx::D2GFX::d2lua_ov_13009, "vpn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawRectEx", ::D2gfx::D2GFX::d2lua_ov_13010, "vpn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawSolidRect", ::D2gfx::D2GFX::d2lua_ov_13011, "vpn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawSolidSquare", ::D2gfx::D2GFX::d2lua_ov_13012, "vpnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawSolidRectEx", ::D2gfx::D2GFX::d2lua_ov_13013, "vnnnnnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawSolidRectAlpha", ::D2gfx::D2GFX::d2lua_ov_13014, "vnnnnnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawLine", ::D2gfx::D2GFX::d2lua_ov_13015, "vnnnnnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_ClearScreen", ::D2gfx::D2GFX::d2lua_ov_13016, "vn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetPalette", ::D2gfx::D2GFX::d2lua_ov_13017, "vp");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetPaletteTable", ::D2gfx::D2GFX::d2lua_ov_13018, "vp");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetGlobalLight", ::D2gfx::D2GFX::d2lua_ov_13019, "vnnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawPerspectiveImage", ::D2gfx::D2GFX::d2lua_ov_13020, "vpnnnnnp");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawImage", ::D2gfx::D2GFX::d2lua_ov_13021, "npnnnnp");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawShiftedImage", ::D2gfx::D2GFX::d2lua_ov_13022, "vpnnnnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawVerticalCropImage", ::D2gfx::D2GFX::d2lua_ov_13023, "vpnnnnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawSprite6", ::D2gfx::D2GFX::d2lua_ov_13024, "vpnnpn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawShadow", ::D2gfx::D2GFX::d2lua_ov_13025, "vpnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawImageColoredShape", ::D2gfx::D2GFX::d2lua_ov_13026, "vpnnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DebugFillBackBuffer", ::D2gfx::D2GFX::d2lua_ov_13027, "vnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_UpdateScaleFactor", ::D2gfx::D2GFX::d2lua_ov_13028, "v");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetScaleFactor", ::D2gfx::D2GFX::d2lua_ov_13029, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetDefaultScaleFactor", ::D2gfx::D2GFX::d2lua_ov_13030, "v");
-D2LUA_OV_CHECK("D2gfx.D2GFX.Unreferenced_004f6610", ::D2gfx::D2GFX::d2lua_ov_13031, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.Unreferenced_004f6640", ::D2gfx::D2GFX::d2lua_ov_13032, "n");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetPerspectiveScale", ::D2gfx::D2GFX::d2lua_ov_13033, "vnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_IsInPerspectiveBounds", ::D2gfx::D2GFX::d2lua_ov_13034, "nnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_AdjustPerspectivePosition", ::D2gfx::D2GFX::d2lua_ov_13035, "vnnnpp");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_PerspecitveScalePosition", ::D2gfx::D2GFX::d2lua_ov_13036, "vnnnppn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetDefaultPerspectiveFactor", ::D2gfx::D2GFX::d2lua_ov_13037, "v");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawLight", ::D2gfx::D2GFX::d2lua_ov_13039, "vppnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawGroundTile", ::D2gfx::D2GFX::d2lua_ov_13040, "vppnnnnnnp");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawWallTile", ::D2gfx::D2GFX::d2lua_ov_13041, "npnnpn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawTransWallTile", ::D2gfx::D2GFX::d2lua_ov_13042, "npnnpnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawShadowTile", ::D2gfx::D2GFX::d2lua_ov_13043, "npnnnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawTileSimple", ::D2gfx::D2GFX::d2lua_ov_13044, "vppp");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawTileAdvanced", ::D2gfx::D2GFX::d2lua_ov_13045, "vppnnnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawWallTileBasic", ::D2gfx::D2GFX::d2lua_ov_13046, "vpppn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawWallTileWithPerspective", ::D2gfx::D2GFX::d2lua_ov_13047, "vppnnnnnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawGroundTileBasic", ::D2gfx::D2GFX::d2lua_ov_13048, "vnnpppn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawGroundTileWithPerspective", ::D2gfx::D2GFX::d2lua_ov_13049, "vnnppnnnnnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_InitializeLineBuffer", ::D2gfx::D2GFX::d2lua_ov_13050, "v");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_FillYBufferFast", ::D2gfx::D2GFX::d2lua_ov_13051, "vnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX_ClearYBuffer", ::D2gfx::d2lua_ov_13052, "v");
-D2LUA_OV_CHECK("D2gfx.fpDrawVisTile", ::D2gfx::d2lua_ov_13053, "vpnn");
-D2LUA_OV_CHECK("D2gfx.DRAW_DrawWallTileWithLighting", ::D2gfx::d2lua_ov_13054, "vpnnn");
-D2LUA_OV_CHECK("D2gfx.fpDrawWallTile", ::D2gfx::d2lua_ov_13055, "vpnnp");
-D2LUA_OV_CHECK("D2gfx.fpDrawBlendedVisTile", ::D2gfx::d2lua_ov_13056, "vpnnn");
-D2LUA_OV_CHECK("D2gfx.fpDrawRoofTile", ::D2gfx::d2lua_ov_13057, "vpnnpn");
-D2LUA_OV_CHECK("D2gfx.D2GFXHELPER_DrawGroundTileDispatch1", ::D2gfx::d2lua_ov_13058, "vppn");
-D2LUA_OV_CHECK("D2gfx.D2GFXHELPER_DrawGroundTileDispatch2", ::D2gfx::d2lua_ov_13059, "vppp");
-D2LUA_OV_CHECK("D2gfx.D2GFXHELPER_DrawGroundTileWithLight", ::D2gfx::d2lua_ov_13060, "vpnnpn");
-D2LUA_OV_CHECK("D2gfx.D2GFXHELPER_DrawGroundTileWithPerspectiveLight", ::D2gfx::d2lua_ov_13061, "vpnnpp");
-D2LUA_OV_CHECK("D2gfx.fpDrawGroundTile", ::D2gfx::d2lua_ov_13062, "npnnp");
-D2LUA_OV_CHECK("D2gfx.D2GFX_SetupRenderFunctions", ::D2gfx::d2lua_ov_13063, "v");
-D2LUA_OV_CHECK("D2gfx.Unreferenced_004f8dd0", ::D2gfx::d2lua_ov_13064, "v");
-D2LUA_OV_CHECK("D2gfx.fpFillYBufferTable", ::D2gfx::d2lua_ov_13065, "vpnnn");
-D2LUA_OV_CHECK("D2gfx.D2GFX.PALETTE_InitColorLookupTables", ::D2gfx::D2GFX::d2lua_ov_13066, "vp");
-D2LUA_OV_CHECK("D2gfx.D2GFX.Unreferenced_004f8e90", ::D2gfx::D2GFX::d2lua_ov_13067, "v");
-D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_InitializeWindowSize", ::D2gfx::D2GFX::d2lua_ov_13068, "v");
-D2LUA_OV_CHECK("D2gfx.D2GFX.StaticInit_gpszWindowClassName", ::D2gfx::D2GFX::d2lua_ov_13069, "v");
-D2LUA_OV_CHECK("D2gfx.D2GFX.StaticInit_szWindowClassName", ::D2gfx::D2GFX::d2lua_ov_13070, "v");
-D2LUA_OV_CHECK("D2gfx.D2GFX.StaticInit_gpszWindowTitle", ::D2gfx::D2GFX::d2lua_ov_13071, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_BeginScene", ::D2gfx::D2GFX::d2lua_ov_13082, "nnnnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetPerformanceFrequency", ::D2gfx::D2GFX::d2lua_ov_13083, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_CalculateGammaRamp", ::D2gfx::D2GFX::d2lua_ov_13084, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_EndScene", ::D2gfx::D2GFX::d2lua_ov_13085, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetBackBuffer", ::D2gfx::D2GFX::d2lua_ov_13086, "np");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_IsWindowActive", ::D2gfx::D2GFX::d2lua_ov_13087, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawRect", ::D2gfx::D2GFX::d2lua_ov_13088, "vpn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawRectEx", ::D2gfx::D2GFX::d2lua_ov_13089, "vpn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawSolidRect", ::D2gfx::D2GFX::d2lua_ov_13090, "vpn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawSolidSquare", ::D2gfx::D2GFX::d2lua_ov_13091, "vpnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawSolidRectEx", ::D2gfx::D2GFX::d2lua_ov_13092, "vnnnnnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawSolidRectAlpha", ::D2gfx::D2GFX::d2lua_ov_13093, "vnnnnnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawLine", ::D2gfx::D2GFX::d2lua_ov_13094, "vnnnnnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_ClearScreen", ::D2gfx::D2GFX::d2lua_ov_13095, "vn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetPalette", ::D2gfx::D2GFX::d2lua_ov_13096, "vp");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetPaletteTable", ::D2gfx::D2GFX::d2lua_ov_13097, "vp");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetGlobalLight", ::D2gfx::D2GFX::d2lua_ov_13098, "vnnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawPerspectiveImage", ::D2gfx::D2GFX::d2lua_ov_13099, "vpnnnnnp");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawImage", ::D2gfx::D2GFX::d2lua_ov_13100, "npnnnnp");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawShiftedImage", ::D2gfx::D2GFX::d2lua_ov_13101, "vpnnnnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawVerticalCropImage", ::D2gfx::D2GFX::d2lua_ov_13102, "vpnnnnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawSprite6", ::D2gfx::D2GFX::d2lua_ov_13103, "vpnnpn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawShadow", ::D2gfx::D2GFX::d2lua_ov_13104, "vpnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawImageColoredShape", ::D2gfx::D2GFX::d2lua_ov_13105, "vpnnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DebugFillBackBuffer", ::D2gfx::D2GFX::d2lua_ov_13106, "vnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_UpdateScaleFactor", ::D2gfx::D2GFX::d2lua_ov_13107, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_GetScaleFactor", ::D2gfx::D2GFX::d2lua_ov_13108, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetDefaultScaleFactor", ::D2gfx::D2GFX::d2lua_ov_13109, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.Unreferenced_004f6610", ::D2gfx::D2GFX::d2lua_ov_13110, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.Unreferenced_004f6640", ::D2gfx::D2GFX::d2lua_ov_13111, "n");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetPerspectiveScale", ::D2gfx::D2GFX::d2lua_ov_13112, "vnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_IsInPerspectiveBounds", ::D2gfx::D2GFX::d2lua_ov_13113, "nnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_AdjustPerspectivePosition", ::D2gfx::D2GFX::d2lua_ov_13114, "vnnnpp");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_PerspecitveScalePosition", ::D2gfx::D2GFX::d2lua_ov_13115, "vnnnppn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_SetDefaultPerspectiveFactor", ::D2gfx::D2GFX::d2lua_ov_13116, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawLight", ::D2gfx::D2GFX::d2lua_ov_13118, "vppnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawGroundTile", ::D2gfx::D2GFX::d2lua_ov_13119, "vppnnnnnnp");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawWallTile", ::D2gfx::D2GFX::d2lua_ov_13120, "npnnpn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawTransWallTile", ::D2gfx::D2GFX::d2lua_ov_13121, "npnnpnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawShadowTile", ::D2gfx::D2GFX::d2lua_ov_13122, "npnnnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawTileSimple", ::D2gfx::D2GFX::d2lua_ov_13123, "vppp");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawTileAdvanced", ::D2gfx::D2GFX::d2lua_ov_13124, "vppnnnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawWallTileBasic", ::D2gfx::D2GFX::d2lua_ov_13125, "vpppn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawWallTileWithPerspective", ::D2gfx::D2GFX::d2lua_ov_13126, "vppnnnnnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawGroundTileBasic", ::D2gfx::D2GFX::d2lua_ov_13127, "vnnpppn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_DrawGroundTileWithPerspective", ::D2gfx::D2GFX::d2lua_ov_13128, "vnnppnnnnnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_InitializeLineBuffer", ::D2gfx::D2GFX::d2lua_ov_13129, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_FillYBufferFast", ::D2gfx::D2GFX::d2lua_ov_13130, "vnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX_ClearYBuffer", ::D2gfx::d2lua_ov_13131, "v");
+D2LUA_OV_CHECK("D2gfx.fpDrawVisTile", ::D2gfx::d2lua_ov_13132, "vpnn");
+D2LUA_OV_CHECK("D2gfx.DRAW_DrawWallTileWithLighting", ::D2gfx::d2lua_ov_13133, "vpnnn");
+D2LUA_OV_CHECK("D2gfx.fpDrawWallTile", ::D2gfx::d2lua_ov_13134, "vpnnp");
+D2LUA_OV_CHECK("D2gfx.fpDrawBlendedVisTile", ::D2gfx::d2lua_ov_13135, "vpnnn");
+D2LUA_OV_CHECK("D2gfx.fpDrawRoofTile", ::D2gfx::d2lua_ov_13136, "vpnnpn");
+D2LUA_OV_CHECK("D2gfx.D2GFXHELPER_DrawGroundTileDispatch1", ::D2gfx::d2lua_ov_13137, "vppn");
+D2LUA_OV_CHECK("D2gfx.D2GFXHELPER_DrawGroundTileDispatch2", ::D2gfx::d2lua_ov_13138, "vppp");
+D2LUA_OV_CHECK("D2gfx.D2GFXHELPER_DrawGroundTileWithLight", ::D2gfx::d2lua_ov_13139, "vpnnpn");
+D2LUA_OV_CHECK("D2gfx.D2GFXHELPER_DrawGroundTileWithPerspectiveLight", ::D2gfx::d2lua_ov_13140, "vpnnpp");
+D2LUA_OV_CHECK("D2gfx.fpDrawGroundTile", ::D2gfx::d2lua_ov_13141, "npnnp");
+D2LUA_OV_CHECK("D2gfx.D2GFX_SetupRenderFunctions", ::D2gfx::d2lua_ov_13142, "v");
+D2LUA_OV_CHECK("D2gfx.Unreferenced_004f8dd0", ::D2gfx::d2lua_ov_13143, "v");
+D2LUA_OV_CHECK("D2gfx.fpFillYBufferTable", ::D2gfx::d2lua_ov_13144, "vpnnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX.PALETTE_InitColorLookupTables", ::D2gfx::D2GFX::d2lua_ov_13145, "vp");
+D2LUA_OV_CHECK("D2gfx.D2GFX.Unreferenced_004f8e90", ::D2gfx::D2GFX::d2lua_ov_13146, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.D2GFX_InitializeWindowSize", ::D2gfx::D2GFX::d2lua_ov_13147, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.StaticInit_gpszWindowClassName", ::D2gfx::D2GFX::d2lua_ov_13148, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.StaticInit_szWindowClassName", ::D2gfx::D2GFX::d2lua_ov_13149, "v");
+D2LUA_OV_CHECK("D2gfx.D2GFX.StaticInit_gpszWindowTitle", ::D2gfx::D2GFX::d2lua_ov_13150, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12948, "D2gfx.D2GFX.RENDERING_ToggleCurrentEngineFlags", ::D2gfx::D2GFX::d2lua_ov_12948, 4, "v", ""),
-    D2LUA_OV(12949, "D2gfx.D2GFX.D2GFX_GetPerspectiveCapable_ForPerspectiveItem", ::D2gfx::D2GFX::d2lua_ov_12949, 4, "n", ""),
-    D2LUA_OV(12950, "D2gfx.D2GFX.D2GFX_CheckGamma_ForGammaItem", ::D2gfx::D2GFX::d2lua_ov_12950, 4, "n", ""),
+    D2LUA_OV(13027, "D2gfx.D2GFX.RENDERING_ToggleCurrentEngineFlags", ::D2gfx::D2GFX::d2lua_ov_13027, 4, "v", ""),
+    D2LUA_OV(13028, "D2gfx.D2GFX.D2GFX_GetPerspectiveCapable_ForPerspectiveItem", ::D2gfx::D2GFX::d2lua_ov_13028, 4, "n", ""),
+    D2LUA_OV(13029, "D2gfx.D2GFX.D2GFX_CheckGamma_ForGammaItem", ::D2gfx::D2GFX::d2lua_ov_13029, 4, "n", ""),
 #if D2_MAC_CARBON
-    D2LUA_OV(12951, "D2gfx.D2GFX.thunk_D2GFX_ResetViewport", ::D2gfx::D2GFX::d2lua_ov_12951, 4, "v", ""),
+    D2LUA_OV(13030, "D2gfx.D2GFX.thunk_D2GFX_ResetViewport", ::D2gfx::D2GFX::d2lua_ov_13030, 4, "v", ""),
 #endif
-    D2LUA_OV(12952, "D2gfx.D2GFX.Unreferenced_004f5040", ::D2gfx::D2GFX::d2lua_ov_12952, 4, "nnnn", ""),
+    D2LUA_OV(13031, "D2gfx.D2GFX.Unreferenced_004f5040", ::D2gfx::D2GFX::d2lua_ov_13031, 4, "nnnn", ""),
 #if D2_MAC_CARBON
-    D2LUA_OV(12953, "D2gfx.D2GFX.D2GFX_Release", ::D2gfx::D2GFX::d2lua_ov_12953, 4, "n", ""),
+    D2LUA_OV(13032, "D2gfx.D2GFX.D2GFX_Release", ::D2gfx::D2GFX::d2lua_ov_13032, 4, "n", ""),
 #endif
-    D2LUA_OV(12954, "D2gfx.D2GFX.D2GFX_GetRendererMode", ::D2gfx::D2GFX::d2lua_ov_12954, 4, "n", ""),
-    D2LUA_OV(12955, "D2gfx.D2GFX.D2GFX_GetWindowed", ::D2gfx::D2GFX::d2lua_ov_12955, 4, "n", ""),
-    D2LUA_OV(12956, "D2gfx.D2GFX.D2GFX_GetResolutionMode", ::D2gfx::D2GFX::d2lua_ov_12956, 4, "n", ""),
-    D2LUA_OV(12957, "D2gfx.D2GFX.D2GFX_GetPerspectiveCapable", ::D2gfx::D2GFX::d2lua_ov_12957, 4, "n", ""),
-    D2LUA_OV(12958, "D2gfx.D2GFX.D2GFX_GetFixAspect", ::D2gfx::D2GFX::d2lua_ov_12958, 4, "n", ""),
-    D2LUA_OV(12959, "D2gfx.D2GFX.D2GFX_SetPerspectiveCapable", ::D2gfx::D2GFX::d2lua_ov_12959, 4, "vn", ""),
-    D2LUA_OV(12960, "D2gfx.D2GFX.IsWindowMode", ::D2gfx::D2GFX::d2lua_ov_12960, 4, "n", ""),
-    D2LUA_OV(12961, "D2gfx.D2GFX.D2GFX_IsPerspectiveActive", ::D2gfx::D2GFX::d2lua_ov_12961, 4, "n", ""),
-    D2LUA_OV(12962, "D2gfx.D2GFX.D2GFX_SetPerspective", ::D2gfx::D2GFX::d2lua_ov_12962, 4, "vn", ""),
-    D2LUA_OV(12963, "D2gfx.D2GFX.D2GFX_GetBlendedShadows", ::D2gfx::D2GFX::d2lua_ov_12963, 4, "n", ""),
-    D2LUA_OV(12964, "D2gfx.D2GFX.D2GFX_SetBlendedShadows", ::D2gfx::D2GFX::d2lua_ov_12964, 4, "vn", ""),
-    D2LUA_OV(12965, "D2gfx.D2GFX.D2GFX_GetLowQuality", ::D2gfx::D2GFX::d2lua_ov_12965, 4, "n", ""),
-    D2LUA_OV(12966, "D2gfx.D2GFX.D2GFX_SetLowQuality", ::D2gfx::D2GFX::d2lua_ov_12966, 4, "vn", ""),
-    D2LUA_OV(12967, "D2gfx.D2GFX.D2GFX_SetGamma", ::D2gfx::D2GFX::d2lua_ov_12967, 4, "vn", ""),
-    D2LUA_OV(12968, "D2gfx.D2GFX.D2GFX_CheckGamma", ::D2gfx::D2GFX::d2lua_ov_12968, 4, "n", ""),
-    D2LUA_OV(12969, "D2gfx.D2GFX.D2GFX_EnableVSync", ::D2gfx::D2GFX::d2lua_ov_12969, 4, "v", ""),
-    D2LUA_OV(12970, "D2gfx.D2GFX.D2GFX_DisableFixAspect", ::D2gfx::D2GFX::d2lua_ov_12970, 4, "v", ""),
-    D2LUA_OV(12971, "D2gfx.D2GFX.D2GFX_GetRenderStatistics", ::D2gfx::D2GFX::d2lua_ov_12971, 4, "p", "DWORD"),
-    D2LUA_OV(12972, "D2gfx.D2GFX.D2GFX_SetOverlayMode", ::D2gfx::D2GFX::d2lua_ov_12972, 4, "vn", ""),
-    D2LUA_OV(12973, "D2gfx.D2GFX.D2GFX_SetOption", ::D2gfx::D2GFX::d2lua_ov_12973, 4, "nnn", ""),
-    D2LUA_OV(12974, "D2gfx.D2GFX.D2GFX_Initialize", ::D2gfx::D2GFX::d2lua_ov_12974, 4, "nppnn", "HINSTANCE|WNDPROC"),
-    D2LUA_OV(12975, "D2gfx.D2GFX.RENDERER_TogglePerspective", ::D2gfx::D2GFX::d2lua_ov_12975, 4, "v", ""),
-    D2LUA_OV(12976, "D2gfx.D2GFX.RENDERER_ToggleBlendedShadows", ::D2gfx::D2GFX::d2lua_ov_12976, 4, "v", ""),
-    D2LUA_OV(12977, "D2gfx.D2GFX.D2GFX_ToggleLowQuality", ::D2gfx::D2GFX::d2lua_ov_12977, 4, "n", ""),
+    D2LUA_OV(13033, "D2gfx.D2GFX.D2GFX_GetRendererMode", ::D2gfx::D2GFX::d2lua_ov_13033, 4, "n", ""),
+    D2LUA_OV(13034, "D2gfx.D2GFX.D2GFX_GetWindowed", ::D2gfx::D2GFX::d2lua_ov_13034, 4, "n", ""),
+    D2LUA_OV(13035, "D2gfx.D2GFX.D2GFX_GetResolutionMode", ::D2gfx::D2GFX::d2lua_ov_13035, 4, "n", ""),
+    D2LUA_OV(13036, "D2gfx.D2GFX.D2GFX_GetPerspectiveCapable", ::D2gfx::D2GFX::d2lua_ov_13036, 4, "n", ""),
+    D2LUA_OV(13037, "D2gfx.D2GFX.D2GFX_GetFixAspect", ::D2gfx::D2GFX::d2lua_ov_13037, 4, "n", ""),
+    D2LUA_OV(13038, "D2gfx.D2GFX.D2GFX_SetPerspectiveCapable", ::D2gfx::D2GFX::d2lua_ov_13038, 4, "vn", ""),
+    D2LUA_OV(13039, "D2gfx.D2GFX.IsWindowMode", ::D2gfx::D2GFX::d2lua_ov_13039, 4, "n", ""),
+    D2LUA_OV(13040, "D2gfx.D2GFX.D2GFX_IsPerspectiveActive", ::D2gfx::D2GFX::d2lua_ov_13040, 4, "n", ""),
+    D2LUA_OV(13041, "D2gfx.D2GFX.D2GFX_SetPerspective", ::D2gfx::D2GFX::d2lua_ov_13041, 4, "vn", ""),
+    D2LUA_OV(13042, "D2gfx.D2GFX.D2GFX_GetBlendedShadows", ::D2gfx::D2GFX::d2lua_ov_13042, 4, "n", ""),
+    D2LUA_OV(13043, "D2gfx.D2GFX.D2GFX_SetBlendedShadows", ::D2gfx::D2GFX::d2lua_ov_13043, 4, "vn", ""),
+    D2LUA_OV(13044, "D2gfx.D2GFX.D2GFX_GetLowQuality", ::D2gfx::D2GFX::d2lua_ov_13044, 4, "n", ""),
+    D2LUA_OV(13045, "D2gfx.D2GFX.D2GFX_SetLowQuality", ::D2gfx::D2GFX::d2lua_ov_13045, 4, "vn", ""),
+    D2LUA_OV(13046, "D2gfx.D2GFX.D2GFX_SetGamma", ::D2gfx::D2GFX::d2lua_ov_13046, 4, "vn", ""),
+    D2LUA_OV(13047, "D2gfx.D2GFX.D2GFX_CheckGamma", ::D2gfx::D2GFX::d2lua_ov_13047, 4, "n", ""),
+    D2LUA_OV(13048, "D2gfx.D2GFX.D2GFX_EnableVSync", ::D2gfx::D2GFX::d2lua_ov_13048, 4, "v", ""),
+    D2LUA_OV(13049, "D2gfx.D2GFX.D2GFX_DisableFixAspect", ::D2gfx::D2GFX::d2lua_ov_13049, 4, "v", ""),
+    D2LUA_OV(13050, "D2gfx.D2GFX.D2GFX_GetRenderStatistics", ::D2gfx::D2GFX::d2lua_ov_13050, 4, "p", "DWORD"),
+    D2LUA_OV(13051, "D2gfx.D2GFX.D2GFX_SetOverlayMode", ::D2gfx::D2GFX::d2lua_ov_13051, 4, "vn", ""),
+    D2LUA_OV(13052, "D2gfx.D2GFX.D2GFX_SetOption", ::D2gfx::D2GFX::d2lua_ov_13052, 4, "nnn", ""),
+    D2LUA_OV(13053, "D2gfx.D2GFX.D2GFX_Initialize", ::D2gfx::D2GFX::d2lua_ov_13053, 4, "nppnn", "HINSTANCE|WNDPROC"),
+    D2LUA_OV(13054, "D2gfx.D2GFX.RENDERER_TogglePerspective", ::D2gfx::D2GFX::d2lua_ov_13054, 4, "v", ""),
+    D2LUA_OV(13055, "D2gfx.D2GFX.RENDERER_ToggleBlendedShadows", ::D2gfx::D2GFX::d2lua_ov_13055, 4, "v", ""),
+    D2LUA_OV(13056, "D2gfx.D2GFX.D2GFX_ToggleLowQuality", ::D2gfx::D2GFX::d2lua_ov_13056, 4, "n", ""),
 #if D2_OS_MAC
-    D2LUA_OV(12978, "D2gfx.D2GFX.HideOSCursor", ::D2gfx::D2GFX::d2lua_ov_12978, 4, "v", ""),
+    D2LUA_OV(13057, "D2gfx.D2GFX.HideOSCursor", ::D2gfx::D2GFX::d2lua_ov_13057, 4, "v", ""),
 #endif
 #if D2_OS_MAC
-    D2LUA_OV(12979, "D2gfx.D2GFX.ShowOSCursor", ::D2gfx::D2GFX::d2lua_ov_12979, 4, "v", ""),
+    D2LUA_OV(13058, "D2gfx.D2GFX.ShowOSCursor", ::D2gfx::D2GFX::d2lua_ov_13058, 4, "v", ""),
 #endif
-    D2LUA_OV(12980, "D2gfx.D2GFX.D2GFX_GetWindowSizeByResolutionMode", ::D2gfx::D2GFX::d2lua_ov_12980, 4, "vnpp", "int|int"),
+    D2LUA_OV(13059, "D2gfx.D2GFX.D2GFX_GetWindowSizeByResolutionMode", ::D2gfx::D2GFX::d2lua_ov_13059, 4, "vnpp", "int|int"),
 #if D2_MAC_CARBON
-    D2LUA_OV(12981, "D2gfx.D2GFX.D2GFX_CreateWindow", ::D2gfx::D2GFX::d2lua_ov_12981, 4, "nnn", ""),
+    D2LUA_OV(13060, "D2gfx.D2GFX.D2GFX_CreateWindow", ::D2gfx::D2GFX::d2lua_ov_13060, 4, "nnn", ""),
 #endif
-    D2LUA_OV(12982, "D2gfx.D2GFX.D2GFX_DestroyWindow", ::D2gfx::D2GFX::d2lua_ov_12982, 4, "n", ""),
-    D2LUA_OV(12983, "D2gfx.D2GFX.D2GFX_OnActivationChange", ::D2gfx::D2GFX::d2lua_ov_12983, 4, "vn", ""),
-    D2LUA_OV(12984, "D2gfx.D2GFX.GetHwnd", ::D2gfx::D2GFX::d2lua_ov_12984, 4, "p", "HWND"),
-    D2LUA_OV(12985, "D2gfx.D2GFX.D2GFX_GetScreenSize", ::D2gfx::D2GFX::d2lua_ov_12985, 4, "npp", "int|int"),
+    D2LUA_OV(13061, "D2gfx.D2GFX.D2GFX_DestroyWindow", ::D2gfx::D2GFX::d2lua_ov_13061, 4, "n", ""),
+    D2LUA_OV(13062, "D2gfx.D2GFX.D2GFX_OnActivationChange", ::D2gfx::D2GFX::d2lua_ov_13062, 4, "vn", ""),
+    D2LUA_OV(13063, "D2gfx.D2GFX.GetHwnd", ::D2gfx::D2GFX::d2lua_ov_13063, 4, "p", "HWND"),
+    D2LUA_OV(13064, "D2gfx.D2GFX.D2GFX_GetScreenSize", ::D2gfx::D2GFX::d2lua_ov_13064, 4, "npp", "int|int"),
 #if D2_OS_MAC
-    D2LUA_OV(12986, "D2gfx.D2GFX.UpdateOSCursorVisibilty", ::D2gfx::D2GFX::d2lua_ov_12986, 4, "vn", ""),
+    D2LUA_OV(13065, "D2gfx.D2GFX.UpdateOSCursorVisibilty", ::D2gfx::D2GFX::d2lua_ov_13065, 4, "vn", ""),
 #endif
-    D2LUA_OV(12987, "D2gfx.D2GFX.IsFullscreen", ::D2gfx::D2GFX::d2lua_ov_12987, 4, "n", ""),
-    D2LUA_OV(12988, "D2gfx.D2GFX.D2GFX_ActivateWindow", ::D2gfx::D2GFX::d2lua_ov_12988, 4, "nn", ""),
+    D2LUA_OV(13066, "D2gfx.D2GFX.IsFullscreen", ::D2gfx::D2GFX::d2lua_ov_13066, 4, "n", ""),
+    D2LUA_OV(13067, "D2gfx.D2GFX.D2GFX_ActivateWindow", ::D2gfx::D2GFX::d2lua_ov_13067, 4, "nn", ""),
 #if D2_OS_MAC
-    D2LUA_OV(12989, "D2gfx.D2GFX.D2GFX_ResizeWindow", ::D2gfx::D2GFX::d2lua_ov_12989, 4, "nnn", ""),
+    D2LUA_OV(13068, "D2gfx.D2GFX.D2GFX_ResizeWindow", ::D2gfx::D2GFX::d2lua_ov_13068, 4, "nnn", ""),
 #endif
 #if !D2_MAC_CARBON
-    D2LUA_OV(12990, "D2gfx.D2GFX.D2GFX_UpdateWindowSize", ::D2gfx::D2GFX::d2lua_ov_12990, 4, "nn", ""),
+    D2LUA_OV(13069, "D2gfx.D2GFX.D2GFX_UpdateWindowSize", ::D2gfx::D2GFX::d2lua_ov_13069, 4, "nn", ""),
 #endif
-    D2LUA_OV(12991, "D2gfx.D2GFX.D2GFX_ClearCaches", ::D2gfx::D2GFX::d2lua_ov_12991, 4, "v", ""),
-    D2LUA_OV(12992, "D2gfx.D2GFX.D2GFX_BeginCutScene", ::D2gfx::D2GFX::d2lua_ov_12992, 4, "n", ""),
-    D2LUA_OV(12993, "D2gfx.D2GFX.D2GFX_PlayCutScene", ::D2gfx::D2GFX::d2lua_ov_12993, 4, "vpnp", "char|void"),
-    D2LUA_OV(12994, "D2gfx.D2GFX.D2GFX_CheckCutScene", ::D2gfx::D2GFX::d2lua_ov_12994, 4, "n", ""),
-    D2LUA_OV(12995, "D2gfx.D2GFX.D2GFX_DecodeSmacker", ::D2gfx::D2GFX::d2lua_ov_12995, 4, "vppn", "char|D2SmackerContextStrc"),
-    D2LUA_OV(12996, "D2gfx.D2GFX.D2GFX_PlayerSmacker", ::D2gfx::D2GFX::d2lua_ov_12996, 4, "vp", "D2SmackerContextStrc"),
-    D2LUA_OV(12997, "D2gfx.D2GFX.D2GFX_CloseSmacker", ::D2gfx::D2GFX::d2lua_ov_12997, 4, "vp", "D2SmackerContextStrc"),
+    D2LUA_OV(13070, "D2gfx.D2GFX.D2GFX_ClearCaches", ::D2gfx::D2GFX::d2lua_ov_13070, 4, "v", ""),
+    D2LUA_OV(13071, "D2gfx.D2GFX.D2GFX_BeginCutScene", ::D2gfx::D2GFX::d2lua_ov_13071, 4, "n", ""),
+    D2LUA_OV(13072, "D2gfx.D2GFX.D2GFX_PlayCutScene", ::D2gfx::D2GFX::d2lua_ov_13072, 4, "vpnp", "char|void"),
+    D2LUA_OV(13073, "D2gfx.D2GFX.D2GFX_CheckCutScene", ::D2gfx::D2GFX::d2lua_ov_13073, 4, "n", ""),
+    D2LUA_OV(13074, "D2gfx.D2GFX.D2GFX_DecodeSmacker", ::D2gfx::D2GFX::d2lua_ov_13074, 4, "vppn", "char|D2SmackerContextStrc"),
+    D2LUA_OV(13075, "D2gfx.D2GFX.D2GFX_PlayerSmacker", ::D2gfx::D2GFX::d2lua_ov_13075, 4, "vp", "D2SmackerContextStrc"),
+    D2LUA_OV(13076, "D2gfx.D2GFX.D2GFX_CloseSmacker", ::D2gfx::D2GFX::d2lua_ov_13076, 4, "vp", "D2SmackerContextStrc"),
 #if defined(_WIN32)
-    D2LUA_OV(12998, "D2gfx.D2GFX.DRAW_HideTaskbarAppBars", ::D2gfx::D2GFX::d2lua_ov_12998, 4, "v", ""),
+    D2LUA_OV(13077, "D2gfx.D2GFX.DRAW_HideTaskbarAppBars", ::D2gfx::D2GFX::d2lua_ov_13077, 4, "v", ""),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(12999, "D2gfx.D2GFX.D2GFX_ResetViewport", ::D2gfx::D2GFX::d2lua_ov_12999, 4, "v", ""),
+    D2LUA_OV(13078, "D2gfx.D2GFX.D2GFX_ResetViewport", ::D2gfx::D2GFX::d2lua_ov_13078, 4, "v", ""),
 #endif
 #if !D2_MAC_CARBON
-    D2LUA_OV(13000, "D2gfx.D2GFX.D2GFX_EndCutScene", ::D2gfx::D2GFX::d2lua_ov_13000, 4, "v", ""),
+    D2LUA_OV(13079, "D2gfx.D2GFX.D2GFX_EndCutScene", ::D2gfx::D2GFX::d2lua_ov_13079, 4, "v", ""),
 #endif
 #if D2_MAC_CARBON
-    D2LUA_OV(13001, "D2gfx.D2GFX.D2GFX_EndCutSceneReturnSceneState", ::D2gfx::D2GFX::d2lua_ov_13001, 4, "n", ""),
+    D2LUA_OV(13080, "D2gfx.D2GFX.D2GFX_EndCutSceneReturnSceneState", ::D2gfx::D2GFX::d2lua_ov_13080, 4, "n", ""),
 #endif
 #if D2_MAC_CARBON
-    D2LUA_OV(13002, "D2gfx.D2GFX.EndCutScene", ::D2gfx::D2GFX::d2lua_ov_13002, 4, "vn", ""),
+    D2LUA_OV(13081, "D2gfx.D2GFX.EndCutScene", ::D2gfx::D2GFX::d2lua_ov_13081, 4, "vn", ""),
 #endif
-    D2LUA_OV(13003, "D2gfx.D2GFX.D2GFX_BeginScene", ::D2gfx::D2GFX::d2lua_ov_13003, 4, "nnnnn", ""),
-    D2LUA_OV(13004, "D2gfx.D2GFX.D2GFX_GetPerformanceFrequency", ::D2gfx::D2GFX::d2lua_ov_13004, 4, "n", ""),
-    D2LUA_OV(13005, "D2gfx.D2GFX.D2GFX_CalculateGammaRamp", ::D2gfx::D2GFX::d2lua_ov_13005, 4, "n", ""),
-    D2LUA_OV(13006, "D2gfx.D2GFX.D2GFX_EndScene", ::D2gfx::D2GFX::d2lua_ov_13006, 4, "n", ""),
-    D2LUA_OV(13007, "D2gfx.D2GFX.D2GFX_GetBackBuffer", ::D2gfx::D2GFX::d2lua_ov_13007, 4, "np", "BYTE"),
-    D2LUA_OV(13008, "D2gfx.D2GFX.D2GFX_IsWindowActive", ::D2gfx::D2GFX::d2lua_ov_13008, 4, "n", ""),
-    D2LUA_OV(13009, "D2gfx.D2GFX.D2GFX_DrawRect", ::D2gfx::D2GFX::d2lua_ov_13009, 4, "vpn", "RECT"),
-    D2LUA_OV(13010, "D2gfx.D2GFX.D2GFX_DrawRectEx", ::D2gfx::D2GFX::d2lua_ov_13010, 4, "vpn", "RECT"),
-    D2LUA_OV(13011, "D2gfx.D2GFX.D2GFX_DrawSolidRect", ::D2gfx::D2GFX::d2lua_ov_13011, 4, "vpn", "RECT"),
-    D2LUA_OV(13012, "D2gfx.D2GFX.D2GFX_DrawSolidSquare", ::D2gfx::D2GFX::d2lua_ov_13012, 4, "vpnn", "POINT"),
-    D2LUA_OV(13013, "D2gfx.D2GFX.D2GFX_DrawSolidRectEx", ::D2gfx::D2GFX::d2lua_ov_13013, 4, "vnnnnnn", ""),
-    D2LUA_OV(13014, "D2gfx.D2GFX.D2GFX_DrawSolidRectAlpha", ::D2gfx::D2GFX::d2lua_ov_13014, 4, "vnnnnnn", ""),
-    D2LUA_OV(13015, "D2gfx.D2GFX.D2GFX_DrawLine", ::D2gfx::D2GFX::d2lua_ov_13015, 4, "vnnnnnn", ""),
-    D2LUA_OV(13016, "D2gfx.D2GFX.D2GFX_ClearScreen", ::D2gfx::D2GFX::d2lua_ov_13016, 4, "vn", ""),
-    D2LUA_OV(13017, "D2gfx.D2GFX.D2GFX_SetPalette", ::D2gfx::D2GFX::d2lua_ov_13017, 4, "vp", "LPPALETTEENTRY"),
-    D2LUA_OV(13018, "D2gfx.D2GFX.D2GFX_SetPaletteTable", ::D2gfx::D2GFX::d2lua_ov_13018, 4, "vp", "BYTE"),
-    D2LUA_OV(13019, "D2gfx.D2GFX.D2GFX_SetGlobalLight", ::D2gfx::D2GFX::d2lua_ov_13019, 4, "vnnn", ""),
-    D2LUA_OV(13020, "D2gfx.D2GFX.D2GFX_DrawPerspectiveImage", ::D2gfx::D2GFX::d2lua_ov_13020, 4, "vpnnnnnp", "D2GfxDataStrc|BYTE"),
-    D2LUA_OV(13021, "D2gfx.D2GFX.D2GFX_DrawImage", ::D2gfx::D2GFX::d2lua_ov_13021, 4, "npnnnnp", "D2GfxDataStrc|D2GamePalShiftGreenBloodStrc"),
-    D2LUA_OV(13022, "D2gfx.D2GFX.D2GFX_DrawShiftedImage", ::D2gfx::D2GFX::d2lua_ov_13022, 4, "vpnnnnn", "D2GfxDataStrc"),
-    D2LUA_OV(13023, "D2gfx.D2GFX.D2GFX_DrawVerticalCropImage", ::D2gfx::D2GFX::d2lua_ov_13023, 4, "vpnnnnn", "D2GfxDataStrc"),
-    D2LUA_OV(13024, "D2gfx.D2GFX.D2GFX_DrawSprite6", ::D2gfx::D2GFX::d2lua_ov_13024, 4, "vpnnpn", "D2GfxDataStrc|D2GfxTileRectStrc"),
-    D2LUA_OV(13025, "D2gfx.D2GFX.D2GFX_DrawShadow", ::D2gfx::D2GFX::d2lua_ov_13025, 4, "vpnn", "D2GfxDataStrc"),
-    D2LUA_OV(13026, "D2gfx.D2GFX.D2GFX_DrawImageColoredShape", ::D2gfx::D2GFX::d2lua_ov_13026, 4, "vpnnn", "D2GfxDataStrc"),
-    D2LUA_OV(13027, "D2gfx.D2GFX.D2GFX_DebugFillBackBuffer", ::D2gfx::D2GFX::d2lua_ov_13027, 4, "vnn", ""),
-    D2LUA_OV(13028, "D2gfx.D2GFX.D2GFX_UpdateScaleFactor", ::D2gfx::D2GFX::d2lua_ov_13028, 4, "v", ""),
-    D2LUA_OV(13029, "D2gfx.D2GFX.D2GFX_GetScaleFactor", ::D2gfx::D2GFX::d2lua_ov_13029, 4, "n", ""),
-    D2LUA_OV(13030, "D2gfx.D2GFX.D2GFX_SetDefaultScaleFactor", ::D2gfx::D2GFX::d2lua_ov_13030, 4, "v", ""),
-    D2LUA_OV(13031, "D2gfx.D2GFX.Unreferenced_004f6610", ::D2gfx::D2GFX::d2lua_ov_13031, 4, "n", ""),
-    D2LUA_OV(13032, "D2gfx.D2GFX.Unreferenced_004f6640", ::D2gfx::D2GFX::d2lua_ov_13032, 4, "n", ""),
-    D2LUA_OV(13033, "D2gfx.D2GFX.D2GFX_SetPerspectiveScale", ::D2gfx::D2GFX::d2lua_ov_13033, 4, "vnn", ""),
-    D2LUA_OV(13034, "D2gfx.D2GFX.D2GFX_IsInPerspectiveBounds", ::D2gfx::D2GFX::d2lua_ov_13034, 4, "nnn", ""),
-    D2LUA_OV(13035, "D2gfx.D2GFX.D2GFX_AdjustPerspectivePosition", ::D2gfx::D2GFX::d2lua_ov_13035, 4, "vnnnpp", "int|int"),
-    D2LUA_OV(13036, "D2gfx.D2GFX.D2GFX_PerspecitveScalePosition", ::D2gfx::D2GFX::d2lua_ov_13036, 4, "vnnnppn", "int|int"),
-    D2LUA_OV(13037, "D2gfx.D2GFX.D2GFX_SetDefaultPerspectiveFactor", ::D2gfx::D2GFX::d2lua_ov_13037, 4, "v", ""),
-    D2LUA_OV_REFUSED(13038, "D2gfx.D2GFX.D2GFX_DrawString", nullptr, 4, "vnnp", 1),
-    D2LUA_OV(13039, "D2gfx.D2GFX.D2GFX_DrawLight", ::D2gfx::D2GFX::d2lua_ov_13039, 4, "vppnn", "DWORD|DWORD"),
-    D2LUA_OV(13040, "D2gfx.D2GFX.D2GFX_DrawGroundTile", ::D2gfx::D2GFX::d2lua_ov_13040, 4, "vppnnnnnnp", "D2TileLibraryEntryStrc|D2GfxLightExStrc|void"),
-    D2LUA_OV(13041, "D2gfx.D2GFX.D2GFX_DrawWallTile", ::D2gfx::D2GFX::d2lua_ov_13041, 4, "npnnpn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
-    D2LUA_OV(13042, "D2gfx.D2GFX.D2GFX_DrawTransWallTile", ::D2gfx::D2GFX::d2lua_ov_13042, 4, "npnnpnn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
-    D2LUA_OV(13043, "D2gfx.D2GFX.D2GFX_DrawShadowTile", ::D2gfx::D2GFX::d2lua_ov_13043, 4, "npnnnn", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(13044, "D2gfx.D2GFX.D2GFX_DrawTileSimple", ::D2gfx::D2GFX::d2lua_ov_13044, 4, "vppp", "uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(13045, "D2gfx.D2GFX.D2GFX_DrawTileAdvanced", ::D2gfx::D2GFX::d2lua_ov_13045, 4, "vppnnnn", "uint8_t|uint8_t"),
-    D2LUA_OV(13046, "D2gfx.D2GFX.D2GFX_DrawWallTileBasic", ::D2gfx::D2GFX::d2lua_ov_13046, 4, "vpppn", "uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(13047, "D2gfx.D2GFX.D2GFX_DrawWallTileWithPerspective", ::D2gfx::D2GFX::d2lua_ov_13047, 4, "vppnnnnnn", "uint8_t|uint8_t"),
-    D2LUA_OV(13048, "D2gfx.D2GFX.D2GFX_DrawGroundTileBasic", ::D2gfx::D2GFX::d2lua_ov_13048, 4, "vnnpppn", "uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(13049, "D2gfx.D2GFX.D2GFX_DrawGroundTileWithPerspective", ::D2gfx::D2GFX::d2lua_ov_13049, 4, "vnnppnnnnnn", "uint8_t|uint8_t"),
-    D2LUA_OV(13050, "D2gfx.D2GFX.D2GFX_InitializeLineBuffer", ::D2gfx::D2GFX::d2lua_ov_13050, 4, "v", ""),
-    D2LUA_OV(13051, "D2gfx.D2GFX.D2GFX_FillYBufferFast", ::D2gfx::D2GFX::d2lua_ov_13051, 4, "vnn", ""),
-    D2LUA_OV(13052, "D2gfx.D2GFX_ClearYBuffer", ::D2gfx::d2lua_ov_13052, 4, "v", ""),
-    D2LUA_OV(13053, "D2gfx.fpDrawVisTile", ::D2gfx::d2lua_ov_13053, 4, "vpnn", "uint8_t"),
-    D2LUA_OV(13054, "D2gfx.DRAW_DrawWallTileWithLighting", ::D2gfx::d2lua_ov_13054, 4, "vpnnn", "uint8_t"),
-    D2LUA_OV(13055, "D2gfx.fpDrawWallTile", ::D2gfx::d2lua_ov_13055, 4, "vpnnp", "uint8_t|int32_t"),
-    D2LUA_OV(13056, "D2gfx.fpDrawBlendedVisTile", ::D2gfx::d2lua_ov_13056, 4, "vpnnn", "uint8_t"),
-    D2LUA_OV(13057, "D2gfx.fpDrawRoofTile", ::D2gfx::d2lua_ov_13057, 4, "vpnnpn", "uint8_t|int"),
-    D2LUA_OV(13058, "D2gfx.D2GFXHELPER_DrawGroundTileDispatch1", ::D2gfx::d2lua_ov_13058, 4, "vppn", "D2GroundSubTileStrc|uint8_t"),
-    D2LUA_OV(13059, "D2gfx.D2GFXHELPER_DrawGroundTileDispatch2", ::D2gfx::d2lua_ov_13059, 4, "vppp", "D2GroundSubTileStrc|uint8_t|int"),
-    D2LUA_OV(13060, "D2gfx.D2GFXHELPER_DrawGroundTileWithLight", ::D2gfx::d2lua_ov_13060, 4, "vpnnpn", "D2GroundSubTileStrc|uint8_t"),
-    D2LUA_OV(13061, "D2gfx.D2GFXHELPER_DrawGroundTileWithPerspectiveLight", ::D2gfx::d2lua_ov_13061, 4, "vpnnpp", "D2GroundSubTileStrc|uint8_t|int"),
-    D2LUA_OV(13062, "D2gfx.fpDrawGroundTile", ::D2gfx::d2lua_ov_13062, 4, "npnnp", "D2TileLibraryEntryStrc|D2GfxLightExStrc"),
-    D2LUA_OV(13063, "D2gfx.D2GFX_SetupRenderFunctions", ::D2gfx::d2lua_ov_13063, 4, "v", ""),
-    D2LUA_OV(13064, "D2gfx.Unreferenced_004f8dd0", ::D2gfx::d2lua_ov_13064, 4, "v", ""),
-    D2LUA_OV(13065, "D2gfx.fpFillYBufferTable", ::D2gfx::d2lua_ov_13065, 4, "vpnnn", "void"),
-    D2LUA_OV(13066, "D2gfx.D2GFX.PALETTE_InitColorLookupTables", ::D2gfx::D2GFX::d2lua_ov_13066, 4, "vp", "BYTE"),
-    D2LUA_OV(13067, "D2gfx.D2GFX.Unreferenced_004f8e90", ::D2gfx::D2GFX::d2lua_ov_13067, 4, "v", ""),
-    D2LUA_OV(13068, "D2gfx.D2GFX.D2GFX_InitializeWindowSize", ::D2gfx::D2GFX::d2lua_ov_13068, 4, "v", ""),
-    D2LUA_OV(13069, "D2gfx.D2GFX.StaticInit_gpszWindowClassName", ::D2gfx::D2GFX::d2lua_ov_13069, 4, "v", ""),
-    D2LUA_OV(13070, "D2gfx.D2GFX.StaticInit_szWindowClassName", ::D2gfx::D2GFX::d2lua_ov_13070, 4, "v", ""),
-    D2LUA_OV(13071, "D2gfx.D2GFX.StaticInit_gpszWindowTitle", ::D2gfx::D2GFX::d2lua_ov_13071, 4, "v", ""),
+    D2LUA_OV(13082, "D2gfx.D2GFX.D2GFX_BeginScene", ::D2gfx::D2GFX::d2lua_ov_13082, 4, "nnnnn", ""),
+    D2LUA_OV(13083, "D2gfx.D2GFX.D2GFX_GetPerformanceFrequency", ::D2gfx::D2GFX::d2lua_ov_13083, 4, "n", ""),
+    D2LUA_OV(13084, "D2gfx.D2GFX.D2GFX_CalculateGammaRamp", ::D2gfx::D2GFX::d2lua_ov_13084, 4, "n", ""),
+    D2LUA_OV(13085, "D2gfx.D2GFX.D2GFX_EndScene", ::D2gfx::D2GFX::d2lua_ov_13085, 4, "n", ""),
+    D2LUA_OV(13086, "D2gfx.D2GFX.D2GFX_GetBackBuffer", ::D2gfx::D2GFX::d2lua_ov_13086, 4, "np", "BYTE"),
+    D2LUA_OV(13087, "D2gfx.D2GFX.D2GFX_IsWindowActive", ::D2gfx::D2GFX::d2lua_ov_13087, 4, "n", ""),
+    D2LUA_OV(13088, "D2gfx.D2GFX.D2GFX_DrawRect", ::D2gfx::D2GFX::d2lua_ov_13088, 4, "vpn", "RECT"),
+    D2LUA_OV(13089, "D2gfx.D2GFX.D2GFX_DrawRectEx", ::D2gfx::D2GFX::d2lua_ov_13089, 4, "vpn", "RECT"),
+    D2LUA_OV(13090, "D2gfx.D2GFX.D2GFX_DrawSolidRect", ::D2gfx::D2GFX::d2lua_ov_13090, 4, "vpn", "RECT"),
+    D2LUA_OV(13091, "D2gfx.D2GFX.D2GFX_DrawSolidSquare", ::D2gfx::D2GFX::d2lua_ov_13091, 4, "vpnn", "POINT"),
+    D2LUA_OV(13092, "D2gfx.D2GFX.D2GFX_DrawSolidRectEx", ::D2gfx::D2GFX::d2lua_ov_13092, 4, "vnnnnnn", ""),
+    D2LUA_OV(13093, "D2gfx.D2GFX.D2GFX_DrawSolidRectAlpha", ::D2gfx::D2GFX::d2lua_ov_13093, 4, "vnnnnnn", ""),
+    D2LUA_OV(13094, "D2gfx.D2GFX.D2GFX_DrawLine", ::D2gfx::D2GFX::d2lua_ov_13094, 4, "vnnnnnn", ""),
+    D2LUA_OV(13095, "D2gfx.D2GFX.D2GFX_ClearScreen", ::D2gfx::D2GFX::d2lua_ov_13095, 4, "vn", ""),
+    D2LUA_OV(13096, "D2gfx.D2GFX.D2GFX_SetPalette", ::D2gfx::D2GFX::d2lua_ov_13096, 4, "vp", "LPPALETTEENTRY"),
+    D2LUA_OV(13097, "D2gfx.D2GFX.D2GFX_SetPaletteTable", ::D2gfx::D2GFX::d2lua_ov_13097, 4, "vp", "BYTE"),
+    D2LUA_OV(13098, "D2gfx.D2GFX.D2GFX_SetGlobalLight", ::D2gfx::D2GFX::d2lua_ov_13098, 4, "vnnn", ""),
+    D2LUA_OV(13099, "D2gfx.D2GFX.D2GFX_DrawPerspectiveImage", ::D2gfx::D2GFX::d2lua_ov_13099, 4, "vpnnnnnp", "D2GfxDataStrc|BYTE"),
+    D2LUA_OV(13100, "D2gfx.D2GFX.D2GFX_DrawImage", ::D2gfx::D2GFX::d2lua_ov_13100, 4, "npnnnnp", "D2GfxDataStrc|D2GamePalShiftGreenBloodStrc"),
+    D2LUA_OV(13101, "D2gfx.D2GFX.D2GFX_DrawShiftedImage", ::D2gfx::D2GFX::d2lua_ov_13101, 4, "vpnnnnn", "D2GfxDataStrc"),
+    D2LUA_OV(13102, "D2gfx.D2GFX.D2GFX_DrawVerticalCropImage", ::D2gfx::D2GFX::d2lua_ov_13102, 4, "vpnnnnn", "D2GfxDataStrc"),
+    D2LUA_OV(13103, "D2gfx.D2GFX.D2GFX_DrawSprite6", ::D2gfx::D2GFX::d2lua_ov_13103, 4, "vpnnpn", "D2GfxDataStrc|D2GfxTileRectStrc"),
+    D2LUA_OV(13104, "D2gfx.D2GFX.D2GFX_DrawShadow", ::D2gfx::D2GFX::d2lua_ov_13104, 4, "vpnn", "D2GfxDataStrc"),
+    D2LUA_OV(13105, "D2gfx.D2GFX.D2GFX_DrawImageColoredShape", ::D2gfx::D2GFX::d2lua_ov_13105, 4, "vpnnn", "D2GfxDataStrc"),
+    D2LUA_OV(13106, "D2gfx.D2GFX.D2GFX_DebugFillBackBuffer", ::D2gfx::D2GFX::d2lua_ov_13106, 4, "vnn", ""),
+    D2LUA_OV(13107, "D2gfx.D2GFX.D2GFX_UpdateScaleFactor", ::D2gfx::D2GFX::d2lua_ov_13107, 4, "v", ""),
+    D2LUA_OV(13108, "D2gfx.D2GFX.D2GFX_GetScaleFactor", ::D2gfx::D2GFX::d2lua_ov_13108, 4, "n", ""),
+    D2LUA_OV(13109, "D2gfx.D2GFX.D2GFX_SetDefaultScaleFactor", ::D2gfx::D2GFX::d2lua_ov_13109, 4, "v", ""),
+    D2LUA_OV(13110, "D2gfx.D2GFX.Unreferenced_004f6610", ::D2gfx::D2GFX::d2lua_ov_13110, 4, "n", ""),
+    D2LUA_OV(13111, "D2gfx.D2GFX.Unreferenced_004f6640", ::D2gfx::D2GFX::d2lua_ov_13111, 4, "n", ""),
+    D2LUA_OV(13112, "D2gfx.D2GFX.D2GFX_SetPerspectiveScale", ::D2gfx::D2GFX::d2lua_ov_13112, 4, "vnn", ""),
+    D2LUA_OV(13113, "D2gfx.D2GFX.D2GFX_IsInPerspectiveBounds", ::D2gfx::D2GFX::d2lua_ov_13113, 4, "nnn", ""),
+    D2LUA_OV(13114, "D2gfx.D2GFX.D2GFX_AdjustPerspectivePosition", ::D2gfx::D2GFX::d2lua_ov_13114, 4, "vnnnpp", "int|int"),
+    D2LUA_OV(13115, "D2gfx.D2GFX.D2GFX_PerspecitveScalePosition", ::D2gfx::D2GFX::d2lua_ov_13115, 4, "vnnnppn", "int|int"),
+    D2LUA_OV(13116, "D2gfx.D2GFX.D2GFX_SetDefaultPerspectiveFactor", ::D2gfx::D2GFX::d2lua_ov_13116, 4, "v", ""),
+    D2LUA_OV_REFUSED(13117, "D2gfx.D2GFX.D2GFX_DrawString", nullptr, 4, "vnnp", 1),
+    D2LUA_OV(13118, "D2gfx.D2GFX.D2GFX_DrawLight", ::D2gfx::D2GFX::d2lua_ov_13118, 4, "vppnn", "DWORD|DWORD"),
+    D2LUA_OV(13119, "D2gfx.D2GFX.D2GFX_DrawGroundTile", ::D2gfx::D2GFX::d2lua_ov_13119, 4, "vppnnnnnnp", "D2TileLibraryEntryStrc|D2GfxLightExStrc|void"),
+    D2LUA_OV(13120, "D2gfx.D2GFX.D2GFX_DrawWallTile", ::D2gfx::D2GFX::d2lua_ov_13120, 4, "npnnpn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
+    D2LUA_OV(13121, "D2gfx.D2GFX.D2GFX_DrawTransWallTile", ::D2gfx::D2GFX::d2lua_ov_13121, 4, "npnnpnn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
+    D2LUA_OV(13122, "D2gfx.D2GFX.D2GFX_DrawShadowTile", ::D2gfx::D2GFX::d2lua_ov_13122, 4, "npnnnn", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(13123, "D2gfx.D2GFX.D2GFX_DrawTileSimple", ::D2gfx::D2GFX::d2lua_ov_13123, 4, "vppp", "uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(13124, "D2gfx.D2GFX.D2GFX_DrawTileAdvanced", ::D2gfx::D2GFX::d2lua_ov_13124, 4, "vppnnnn", "uint8_t|uint8_t"),
+    D2LUA_OV(13125, "D2gfx.D2GFX.D2GFX_DrawWallTileBasic", ::D2gfx::D2GFX::d2lua_ov_13125, 4, "vpppn", "uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(13126, "D2gfx.D2GFX.D2GFX_DrawWallTileWithPerspective", ::D2gfx::D2GFX::d2lua_ov_13126, 4, "vppnnnnnn", "uint8_t|uint8_t"),
+    D2LUA_OV(13127, "D2gfx.D2GFX.D2GFX_DrawGroundTileBasic", ::D2gfx::D2GFX::d2lua_ov_13127, 4, "vnnpppn", "uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(13128, "D2gfx.D2GFX.D2GFX_DrawGroundTileWithPerspective", ::D2gfx::D2GFX::d2lua_ov_13128, 4, "vnnppnnnnnn", "uint8_t|uint8_t"),
+    D2LUA_OV(13129, "D2gfx.D2GFX.D2GFX_InitializeLineBuffer", ::D2gfx::D2GFX::d2lua_ov_13129, 4, "v", ""),
+    D2LUA_OV(13130, "D2gfx.D2GFX.D2GFX_FillYBufferFast", ::D2gfx::D2GFX::d2lua_ov_13130, 4, "vnn", ""),
+    D2LUA_OV(13131, "D2gfx.D2GFX_ClearYBuffer", ::D2gfx::d2lua_ov_13131, 4, "v", ""),
+    D2LUA_OV(13132, "D2gfx.fpDrawVisTile", ::D2gfx::d2lua_ov_13132, 4, "vpnn", "uint8_t"),
+    D2LUA_OV(13133, "D2gfx.DRAW_DrawWallTileWithLighting", ::D2gfx::d2lua_ov_13133, 4, "vpnnn", "uint8_t"),
+    D2LUA_OV(13134, "D2gfx.fpDrawWallTile", ::D2gfx::d2lua_ov_13134, 4, "vpnnp", "uint8_t|int32_t"),
+    D2LUA_OV(13135, "D2gfx.fpDrawBlendedVisTile", ::D2gfx::d2lua_ov_13135, 4, "vpnnn", "uint8_t"),
+    D2LUA_OV(13136, "D2gfx.fpDrawRoofTile", ::D2gfx::d2lua_ov_13136, 4, "vpnnpn", "uint8_t|int"),
+    D2LUA_OV(13137, "D2gfx.D2GFXHELPER_DrawGroundTileDispatch1", ::D2gfx::d2lua_ov_13137, 4, "vppn", "D2GroundSubTileStrc|uint8_t"),
+    D2LUA_OV(13138, "D2gfx.D2GFXHELPER_DrawGroundTileDispatch2", ::D2gfx::d2lua_ov_13138, 4, "vppp", "D2GroundSubTileStrc|uint8_t|int"),
+    D2LUA_OV(13139, "D2gfx.D2GFXHELPER_DrawGroundTileWithLight", ::D2gfx::d2lua_ov_13139, 4, "vpnnpn", "D2GroundSubTileStrc|uint8_t"),
+    D2LUA_OV(13140, "D2gfx.D2GFXHELPER_DrawGroundTileWithPerspectiveLight", ::D2gfx::d2lua_ov_13140, 4, "vpnnpp", "D2GroundSubTileStrc|uint8_t|int"),
+    D2LUA_OV(13141, "D2gfx.fpDrawGroundTile", ::D2gfx::d2lua_ov_13141, 4, "npnnp", "D2TileLibraryEntryStrc|D2GfxLightExStrc"),
+    D2LUA_OV(13142, "D2gfx.D2GFX_SetupRenderFunctions", ::D2gfx::d2lua_ov_13142, 4, "v", ""),
+    D2LUA_OV(13143, "D2gfx.Unreferenced_004f8dd0", ::D2gfx::d2lua_ov_13143, 4, "v", ""),
+    D2LUA_OV(13144, "D2gfx.fpFillYBufferTable", ::D2gfx::d2lua_ov_13144, 4, "vpnnn", "void"),
+    D2LUA_OV(13145, "D2gfx.D2GFX.PALETTE_InitColorLookupTables", ::D2gfx::D2GFX::d2lua_ov_13145, 4, "vp", "BYTE"),
+    D2LUA_OV(13146, "D2gfx.D2GFX.Unreferenced_004f8e90", ::D2gfx::D2GFX::d2lua_ov_13146, 4, "v", ""),
+    D2LUA_OV(13147, "D2gfx.D2GFX.D2GFX_InitializeWindowSize", ::D2gfx::D2GFX::d2lua_ov_13147, 4, "v", ""),
+    D2LUA_OV(13148, "D2gfx.D2GFX.StaticInit_gpszWindowClassName", ::D2gfx::D2GFX::d2lua_ov_13148, 4, "v", ""),
+    D2LUA_OV(13149, "D2gfx.D2GFX.StaticInit_szWindowClassName", ::D2gfx::D2GFX::d2lua_ov_13149, 4, "v", ""),
+    D2LUA_OV(13150, "D2gfx.D2GFX.StaticInit_gpszWindowTitle", ::D2gfx::D2GFX::d2lua_ov_13150, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2gfx_Src_D2GFX = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

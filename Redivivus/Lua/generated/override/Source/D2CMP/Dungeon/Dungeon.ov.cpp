@@ -4,45 +4,45 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_418 = &TILEPROJECT_AllocSlot; }
-namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_419 = &TILEPROJECT_FreeSlot; }
-namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_420 = &TILEPROJECT_LookupTilesInAllProjects; }
-namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_421 = &GetOrientation; }
-namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_422 = &GetIndex; }
-namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_423 = &TILEPROJECT_GetTileCount; }
-namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_424 = &TILEPROJECT_GetTileDataPtr; }
-namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_425 = &TILEPROJECT_GetAnimatedTileDataPtr; }
-namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_426 = &GetSubIndex; }
-namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_427 = &TILEPROJECT_GetTileOrientationIndex; }
-namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_428 = &TILEPROJECT_GetRoofHeightIndex; }
-namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_429 = &TILE_GetTileFlags; }
+namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_497 = &TILEPROJECT_AllocSlot; }
+namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_498 = &TILEPROJECT_FreeSlot; }
+namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_499 = &TILEPROJECT_LookupTilesInAllProjects; }
+namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_500 = &GetOrientation; }
+namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_501 = &GetIndex; }
+namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_502 = &TILEPROJECT_GetTileCount; }
+namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_503 = &TILEPROJECT_GetTileDataPtr; }
+namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_504 = &TILEPROJECT_GetAnimatedTileDataPtr; }
+namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_505 = &GetSubIndex; }
+namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_506 = &TILEPROJECT_GetTileOrientationIndex; }
+namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_507 = &TILEPROJECT_GetRoofHeightIndex; }
+namespace D2CMP::DUNGEON::Dungeon { constexpr auto d2lua_ov_508 = &TILE_GetTileFlags; }
 
-D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.TILEPROJECT_AllocSlot", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_418, "ppp");
-D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.TILEPROJECT_FreeSlot", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_419, "vpp");
-D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.TILEPROJECT_LookupTilesInAllProjects", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_420, "npnnnpn");
-D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.GetOrientation", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_421, "np");
-D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.GetIndex", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_422, "np");
-D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetTileCount", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_423, "np");
-D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetTileDataPtr", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_424, "np");
-D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetAnimatedTileDataPtr", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_425, "np");
-D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.GetSubIndex", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_426, "np");
-D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetTileOrientationIndex", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_427, "np");
-D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetRoofHeightIndex", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_428, "np");
-D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.TILE_GetTileFlags", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_429, "pp");
+D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.TILEPROJECT_AllocSlot", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_497, "ppp");
+D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.TILEPROJECT_FreeSlot", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_498, "vpp");
+D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.TILEPROJECT_LookupTilesInAllProjects", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_499, "npnnnpn");
+D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.GetOrientation", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_500, "np");
+D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.GetIndex", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_501, "np");
+D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetTileCount", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_502, "np");
+D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetTileDataPtr", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_503, "np");
+D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetAnimatedTileDataPtr", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_504, "np");
+D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.GetSubIndex", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_505, "np");
+D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetTileOrientationIndex", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_506, "np");
+D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetRoofHeightIndex", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_507, "np");
+D2LUA_OV_CHECK("D2CMP.DUNGEON.Dungeon.TILE_GetTileFlags", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_508, "pp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(418, "D2CMP.DUNGEON.Dungeon.TILEPROJECT_AllocSlot", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_418, 6, "ppp", "int|void|char"),
-    D2LUA_OV(419, "D2CMP.DUNGEON.Dungeon.TILEPROJECT_FreeSlot", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_419, 6, "vpp", "D2TileLibraryHashStrc|D2TileLibraryHeaderStrc"),
-    D2LUA_OV(420, "D2CMP.DUNGEON.Dungeon.TILEPROJECT_LookupTilesInAllProjects", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_420, 6, "npnnnpn", "void|D2TileLibraryEntryStrc"),
-    D2LUA_OV(421, "D2CMP.DUNGEON.Dungeon.GetOrientation", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_421, 6, "np", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(422, "D2CMP.DUNGEON.Dungeon.GetIndex", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_422, 6, "np", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(423, "D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetTileCount", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_423, 6, "np", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(424, "D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetTileDataPtr", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_424, 6, "np", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(425, "D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetAnimatedTileDataPtr", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_425, 6, "np", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(426, "D2CMP.DUNGEON.Dungeon.GetSubIndex", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_426, 6, "np", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(427, "D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetTileOrientationIndex", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_427, 6, "np", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(428, "D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetRoofHeightIndex", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_428, 6, "np", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(429, "D2CMP.DUNGEON.Dungeon.TILE_GetTileFlags", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_429, 6, "pp", "BYTE|D2TileLibraryEntryStrc"),
+    D2LUA_OV(497, "D2CMP.DUNGEON.Dungeon.TILEPROJECT_AllocSlot", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_497, 6, "ppp", "int|void|char"),
+    D2LUA_OV(498, "D2CMP.DUNGEON.Dungeon.TILEPROJECT_FreeSlot", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_498, 6, "vpp", "D2TileLibraryHashStrc|D2TileLibraryHeaderStrc"),
+    D2LUA_OV(499, "D2CMP.DUNGEON.Dungeon.TILEPROJECT_LookupTilesInAllProjects", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_499, 6, "npnnnpn", "void|D2TileLibraryEntryStrc"),
+    D2LUA_OV(500, "D2CMP.DUNGEON.Dungeon.GetOrientation", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_500, 6, "np", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(501, "D2CMP.DUNGEON.Dungeon.GetIndex", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_501, 6, "np", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(502, "D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetTileCount", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_502, 6, "np", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(503, "D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetTileDataPtr", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_503, 6, "np", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(504, "D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetAnimatedTileDataPtr", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_504, 6, "np", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(505, "D2CMP.DUNGEON.Dungeon.GetSubIndex", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_505, 6, "np", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(506, "D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetTileOrientationIndex", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_506, 6, "np", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(507, "D2CMP.DUNGEON.Dungeon.TILEPROJECT_GetRoofHeightIndex", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_507, 6, "np", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(508, "D2CMP.DUNGEON.Dungeon.TILE_GetTileFlags", ::D2CMP::DUNGEON::Dungeon::d2lua_ov_508, 6, "pp", "BYTE|D2TileLibraryEntryStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Dungeon_Dungeon = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

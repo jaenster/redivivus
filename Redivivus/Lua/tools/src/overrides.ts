@@ -24,6 +24,19 @@ export class OverrideError extends Error {}
 // Units the Windows build does not compile (CMakeLists.txt filters the same directories).
 const EXCLUDED = /^Source\/(D2OpenGL|MacSpecific|StormMac|D2Rave|D2Uni|D2Server)\//;
 
+// crashy's one object (3rdparty/crashy/crashyRoot.cpp) also holds Fog's crash, symbol, module and
+// file helpers. Those keep their Fog engine paths; crashy's own report and process calls stay out of
+// the registry, as before the unit held both.
+const CRASHY_DIR = "3rdparty/crashy";
+function unitModule(unit: string): string {
+    return unit.startsWith(`${CRASHY_DIR}/`) ? "Fog" : unit.split("/")[1];
+}
+function crashyOwn(unit: string, mf: { namespace?: string }): boolean {
+    if (!unit.startsWith(`${CRASHY_DIR}/`)) return false;
+    const ns = mf.namespace ?? "";
+    return !ns.startsWith("Fog::") || ns.startsWith("Fog::_3rdparty");
+}
+
 // The modules of a dedicated server (CMakeLists.txt D2_SERVER_MODULES) run on both sides; D2Game is
 // the server's own; everything else is the client's.
 const BOTH = new Set(["Fog", "Storm", "D2Hell", "D2Lang", "D2Net", "D2CMP", "D2Common"]);
@@ -319,6 +332,7 @@ export type Registry = { entries: Entry[]; units: string[]; index: TypeIndex; un
 export function readTree(root: string): Registry {
     const files: string[] = [];
     walk("Source", root, files);
+    walk(CRASHY_DIR, root, files);
     const headers = files.filter((f) => f.endsWith(".h") && !EXCLUDED.test(f)).sort();
     const units = files.filter((f) => f.endsWith(".cpp") && !EXCLUDED.test(f) && files.includes(`${f}.map`)).sort();
     const cache = new Map<string, ScanResult>();
@@ -374,7 +388,7 @@ export function readTree(root: string): Registry {
     const sharedCopies: string[] = [];
     const classOf = (h: FunctionHead) => normClass(splitScope(h.name).slice(0, -1).join("::"));
     for (const unit of units) {
-        const module = unit.split("/")[1];
+        const module = unitModule(unit);
         const map = JSON.parse(fs.readFileSync(path.join(root, `${unit}.map`), "utf8")) as { functions: MapFunction[] };
         const s = readScan(path.join(root, unit), cache);
         const defs = new Map<string, FunctionHead[]>();
@@ -401,6 +415,7 @@ export function readTree(root: string): Registry {
         const used = new Set<FunctionHead>();
         contexts.push({ unit, module, defs, unitDefs, effective, used });
         for (const mf of map.functions) {
+            if (crashyOwn(unit, mf)) continue;
             let candidates = (defs.get(mf.name) ?? []).filter((h) => !used.has(h));
             // A member: the definitions of its own class (the map names the class as the namespace).
             if (mf.namespace && candidates.some((h) => h.qualified)) {

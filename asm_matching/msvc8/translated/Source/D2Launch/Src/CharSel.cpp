@@ -97,10 +97,24 @@ static uint16_t pBetaRealmNames[7][256] = {0}; D2_STATIC_GUARD(pBetaRealmNames, 
 
 namespace D2Launch { namespace CharSel {
 
+// Returns MAINMENU_GetRealmName(nIndex) when nIndex < MAINMENU_GetRealmCount(), else NULL.
+// Part of the CharSel unit: the Mac calls it (002c0e98) from CHARSEL_FindRealmByName, which 1.14d
+// expands it into; the out-of-line copy (00437a00) keeps nIndex in esi across the call to
+// MAINMENU_GetRealmCount, whose code this unit does not see.
+// 1.14d mac: 002c0e98
+static inline char * __stdcall MAINMENU_GetRealmNameIfValid(int nIndex) {
+    int nRealmCount = MainMenus::MAINMENU_GetRealmCount();
+    if (nIndex < nRealmCount) {
+      return MainMenus::MAINMENU_GetRealmName(nIndex);
+    }
+
+    return nullptr;
+}
+
 // 1.14d mac: 002c0e4c
 static BOOL CHARSEL_FindRealmByName(char * szText) {
     for (int i = 0;; i++) {
-      char* szRealmName = i < MainMenus::MAINMENU_GetRealmCount() ? MainMenus::MAINMENU_GetRealmName(i) : nullptr;
+      char* szRealmName = MAINMENU_GetRealmNameIfValid(i);
       if (!szRealmName) {
         return 0;
       }
@@ -2369,5 +2383,7 @@ void __stdcall CHARSEL_ClearSelectionScreen() {
     }
 }
 #endif
+
+static void * keep_00437a00 = (0 ? (MAINMENU_GetRealmNameIfValid(*(int *)0), (void *)0) : (void *)0);
 
 }} // namespace D2Launch::CharSel

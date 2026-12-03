@@ -74,7 +74,7 @@ struct D2FogHeapDescStrc {
     /* 0x38 */ struct D2FogHeapBlockHdrStrc * aFreeBins[9];
 #endif // free-list bin heads; bin = min(blockSize>>5, 8)
     /* 0x5C */ int nSourceLine; // source line passed to SMemCreateHeapMetadata
-    /* 0x60 */ char szName[64]; // heap name string (variable length, 64 is minimum alloc)
+    /* 0x60 */ char szName[1]; // heap name, variable length: SMEM_AllocateHeap allocates sizeof(header) + strlen(szName) = name bytes + 0x63, rounded up to 4
 };
 
 #endif // D2_MODULE_Storm

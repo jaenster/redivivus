@@ -4,22 +4,22 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Bnclient::Bnet { constexpr auto d2lua_ov_182 = &BNET_LogIndent; }
-namespace Bnclient::Bnet { constexpr auto d2lua_ov_184 = &StaticInit_6cae80; }
-namespace Bnclient::Bnet { constexpr auto d2lua_ov_185 = &StaticFini_CriticalSection_00881860; }
-namespace Bnclient::Bnet { constexpr auto d2lua_ov_186 = &StaticFini_gnBnetLogFileHandle; }
+namespace Bnclient::Bnet { constexpr auto d2lua_ov_261 = &BNET_LogIndent; }
+namespace Bnclient::Bnet { constexpr auto d2lua_ov_263 = &StaticInit_6cae80; }
+namespace Bnclient::Bnet { constexpr auto d2lua_ov_264 = &StaticFini_CriticalSection_00881860; }
+namespace Bnclient::Bnet { constexpr auto d2lua_ov_265 = &StaticFini_gnBnetLogFileHandle; }
 
-D2LUA_OV_CHECK("Bnclient.Bnet.BNET_LogIndent", ::Bnclient::Bnet::d2lua_ov_182, "nnn");
-D2LUA_OV_CHECK("Bnclient.Bnet.StaticInit_6cae80", ::Bnclient::Bnet::d2lua_ov_184, "v");
-D2LUA_OV_CHECK("Bnclient.Bnet.StaticFini_CriticalSection_00881860", ::Bnclient::Bnet::d2lua_ov_185, "v");
-D2LUA_OV_CHECK("Bnclient.Bnet.StaticFini_gnBnetLogFileHandle", ::Bnclient::Bnet::d2lua_ov_186, "v");
+D2LUA_OV_CHECK("Bnclient.Bnet.BNET_LogIndent", ::Bnclient::Bnet::d2lua_ov_261, "nnn");
+D2LUA_OV_CHECK("Bnclient.Bnet.StaticInit_6cae80", ::Bnclient::Bnet::d2lua_ov_263, "v");
+D2LUA_OV_CHECK("Bnclient.Bnet.StaticFini_CriticalSection_00881860", ::Bnclient::Bnet::d2lua_ov_264, "v");
+D2LUA_OV_CHECK("Bnclient.Bnet.StaticFini_gnBnetLogFileHandle", ::Bnclient::Bnet::d2lua_ov_265, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(182, "Bnclient.Bnet.BNET_LogIndent", ::Bnclient::Bnet::d2lua_ov_182, 4, "nnn", ""),
-    D2LUA_OV_REFUSED(183, "Bnclient.Bnet.BnetLog_WriteLine", nullptr, 4, "vp", 1),
-    D2LUA_OV(184, "Bnclient.Bnet.StaticInit_6cae80", ::Bnclient::Bnet::d2lua_ov_184, 4, "v", ""),
-    D2LUA_OV(185, "Bnclient.Bnet.StaticFini_CriticalSection_00881860", ::Bnclient::Bnet::d2lua_ov_185, 4, "v", ""),
-    D2LUA_OV(186, "Bnclient.Bnet.StaticFini_gnBnetLogFileHandle", ::Bnclient::Bnet::d2lua_ov_186, 4, "v", ""),
+    D2LUA_OV(261, "Bnclient.Bnet.BNET_LogIndent", ::Bnclient::Bnet::d2lua_ov_261, 4, "nnn", ""),
+    D2LUA_OV_REFUSED(262, "Bnclient.Bnet.BnetLog_WriteLine", nullptr, 4, "vp", 1),
+    D2LUA_OV(263, "Bnclient.Bnet.StaticInit_6cae80", ::Bnclient::Bnet::d2lua_ov_263, 4, "v", ""),
+    D2LUA_OV(264, "Bnclient.Bnet.StaticFini_CriticalSection_00881860", ::Bnclient::Bnet::d2lua_ov_264, 4, "v", ""),
+    D2LUA_OV(265, "Bnclient.Bnet.StaticFini_gnBnetLogFileHandle", ::Bnclient::Bnet::d2lua_ov_265, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Bnclient_Bnet = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

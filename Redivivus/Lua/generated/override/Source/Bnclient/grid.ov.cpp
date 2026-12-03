@@ -4,81 +4,81 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_270 = &NET_SID_CLIENT_EncodeCDKeyHash; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_271 = &NET_SID_CLIENT_DecodeCDKeyHash; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_272 = &NET_SID_CLIENT_CalculateAlignedBufferSize; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_273 = &NET_SID_CLIENT_EncodeBuffer; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_274 = &NET_SID_CLIENT_DecodeAndValidateBuffer; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_275 = &NET_SID_CLIENT_FreeKeyStrings; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_276 = &NET_SID_CLIENT_LoadAndDecodeCDKeyFile; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_277 = &DecodeAndLoadKeys; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_278 = &FreeKeys; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_279 = &NET_SID_CLIENT_GetProductId; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_280 = &NET_SID_CLIENT_GetCdKeyByType; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_281 = &SHA0_Transform; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_282 = &NET_SID_CLIENT_ClearSHAContexts; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_283 = &NET_SID_CLIENT_GetSHAState; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_284 = &NET_SID_CLIENT_SHA1Compress; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_285 = &NET_SID_CLIENT_InitSHAContext; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_286 = &NET_SID_CLIENT_IDEAMul; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_287 = &NET_SID_CLIENT_IDEAMultInverse; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_288 = &NET_SID_CLIENT_IDEAExpandKey; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_289 = &NET_SID_CLIENT_IDEAInvertKey; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_290 = &NET_SID_CLIENT_IDEACrypt; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_291 = &NET_SID_CLIENT_ClearIDEAContexts; }
-namespace Bnclient { constexpr auto d2lua_ov_292 = &NET_SID_CLIENT_IDEAEncryptDecrypt; }
-namespace Bnclient { constexpr auto d2lua_ov_293 = &NET_SID_CLIENT_SetupIDEAKey; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_349 = &NET_SID_CLIENT_EncodeCDKeyHash; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_350 = &NET_SID_CLIENT_DecodeCDKeyHash; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_351 = &NET_SID_CLIENT_CalculateAlignedBufferSize; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_352 = &NET_SID_CLIENT_EncodeBuffer; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_353 = &NET_SID_CLIENT_DecodeAndValidateBuffer; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_354 = &NET_SID_CLIENT_FreeKeyStrings; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_355 = &NET_SID_CLIENT_LoadAndDecodeCDKeyFile; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_356 = &DecodeAndLoadKeys; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_357 = &FreeKeys; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_358 = &NET_SID_CLIENT_GetProductId; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_359 = &NET_SID_CLIENT_GetCdKeyByType; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_360 = &SHA0_Transform; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_361 = &NET_SID_CLIENT_ClearSHAContexts; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_362 = &NET_SID_CLIENT_GetSHAState; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_363 = &NET_SID_CLIENT_SHA1Compress; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_364 = &NET_SID_CLIENT_InitSHAContext; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_365 = &NET_SID_CLIENT_IDEAMul; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_366 = &NET_SID_CLIENT_IDEAMultInverse; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_367 = &NET_SID_CLIENT_IDEAExpandKey; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_368 = &NET_SID_CLIENT_IDEAInvertKey; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_369 = &NET_SID_CLIENT_IDEACrypt; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_370 = &NET_SID_CLIENT_ClearIDEAContexts; }
+namespace Bnclient { constexpr auto d2lua_ov_371 = &NET_SID_CLIENT_IDEAEncryptDecrypt; }
+namespace Bnclient { constexpr auto d2lua_ov_372 = &NET_SID_CLIENT_SetupIDEAKey; }
 
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_EncodeCDKeyHash", ::Bnclient::_net_sid::d2lua_ov_270, "vpn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_DecodeCDKeyHash", ::Bnclient::_net_sid::d2lua_ov_271, "npnp");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_CalculateAlignedBufferSize", ::Bnclient::_net_sid::d2lua_ov_272, "nn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_EncodeBuffer", ::Bnclient::_net_sid::d2lua_ov_273, "vpnnp");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_DecodeAndValidateBuffer", ::Bnclient::_net_sid::d2lua_ov_274, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_FreeKeyStrings", ::Bnclient::_net_sid::d2lua_ov_275, "vpp");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_LoadAndDecodeCDKeyFile", ::Bnclient::_net_sid::d2lua_ov_276, "ppp");
-D2LUA_OV_CHECK("Bnclient._net_sid.DecodeAndLoadKeys", ::Bnclient::_net_sid::d2lua_ov_277, "v");
-D2LUA_OV_CHECK("Bnclient._net_sid.FreeKeys", ::Bnclient::_net_sid::d2lua_ov_278, "v");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetProductId", ::Bnclient::_net_sid::d2lua_ov_279, "n");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetCdKeyByType", ::Bnclient::_net_sid::d2lua_ov_280, "pn");
-D2LUA_OV_CHECK("Bnclient._net_sid.SHA0_Transform", ::Bnclient::_net_sid::d2lua_ov_281, "vp");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_ClearSHAContexts", ::Bnclient::_net_sid::d2lua_ov_282, "v");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetSHAState", ::Bnclient::_net_sid::d2lua_ov_283, "vnp");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_SHA1Compress", ::Bnclient::_net_sid::d2lua_ov_284, "vnpp");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_InitSHAContext", ::Bnclient::_net_sid::d2lua_ov_285, "vn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_IDEAMul", ::Bnclient::_net_sid::d2lua_ov_286, "nnn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_IDEAMultInverse", ::Bnclient::_net_sid::d2lua_ov_287, "nn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_IDEAExpandKey", ::Bnclient::_net_sid::d2lua_ov_288, "vpp");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_IDEAInvertKey", ::Bnclient::_net_sid::d2lua_ov_289, "vpp");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_IDEACrypt", ::Bnclient::_net_sid::d2lua_ov_290, "vppp");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_ClearIDEAContexts", ::Bnclient::_net_sid::d2lua_ov_291, "v");
-D2LUA_OV_CHECK("Bnclient.NET_SID_CLIENT_IDEAEncryptDecrypt", ::Bnclient::d2lua_ov_292, "vnpp");
-D2LUA_OV_CHECK("Bnclient.NET_SID_CLIENT_SetupIDEAKey", ::Bnclient::d2lua_ov_293, "vnnp");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_EncodeCDKeyHash", ::Bnclient::_net_sid::d2lua_ov_349, "vpn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_DecodeCDKeyHash", ::Bnclient::_net_sid::d2lua_ov_350, "npnp");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_CalculateAlignedBufferSize", ::Bnclient::_net_sid::d2lua_ov_351, "nn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_EncodeBuffer", ::Bnclient::_net_sid::d2lua_ov_352, "vpnnp");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_DecodeAndValidateBuffer", ::Bnclient::_net_sid::d2lua_ov_353, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_FreeKeyStrings", ::Bnclient::_net_sid::d2lua_ov_354, "vpp");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_LoadAndDecodeCDKeyFile", ::Bnclient::_net_sid::d2lua_ov_355, "ppp");
+D2LUA_OV_CHECK("Bnclient._net_sid.DecodeAndLoadKeys", ::Bnclient::_net_sid::d2lua_ov_356, "v");
+D2LUA_OV_CHECK("Bnclient._net_sid.FreeKeys", ::Bnclient::_net_sid::d2lua_ov_357, "v");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetProductId", ::Bnclient::_net_sid::d2lua_ov_358, "n");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetCdKeyByType", ::Bnclient::_net_sid::d2lua_ov_359, "pn");
+D2LUA_OV_CHECK("Bnclient._net_sid.SHA0_Transform", ::Bnclient::_net_sid::d2lua_ov_360, "vp");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_ClearSHAContexts", ::Bnclient::_net_sid::d2lua_ov_361, "v");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetSHAState", ::Bnclient::_net_sid::d2lua_ov_362, "vnp");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_SHA1Compress", ::Bnclient::_net_sid::d2lua_ov_363, "vnpp");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_InitSHAContext", ::Bnclient::_net_sid::d2lua_ov_364, "vn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_IDEAMul", ::Bnclient::_net_sid::d2lua_ov_365, "nnn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_IDEAMultInverse", ::Bnclient::_net_sid::d2lua_ov_366, "nn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_IDEAExpandKey", ::Bnclient::_net_sid::d2lua_ov_367, "vpp");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_IDEAInvertKey", ::Bnclient::_net_sid::d2lua_ov_368, "vpp");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_IDEACrypt", ::Bnclient::_net_sid::d2lua_ov_369, "vppp");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_ClearIDEAContexts", ::Bnclient::_net_sid::d2lua_ov_370, "v");
+D2LUA_OV_CHECK("Bnclient.NET_SID_CLIENT_IDEAEncryptDecrypt", ::Bnclient::d2lua_ov_371, "vnpp");
+D2LUA_OV_CHECK("Bnclient.NET_SID_CLIENT_SetupIDEAKey", ::Bnclient::d2lua_ov_372, "vnnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(270, "Bnclient._net_sid.NET_SID_CLIENT_EncodeCDKeyHash", ::Bnclient::_net_sid::d2lua_ov_270, 4, "vpn", "char"),
-    D2LUA_OV(271, "Bnclient._net_sid.NET_SID_CLIENT_DecodeCDKeyHash", ::Bnclient::_net_sid::d2lua_ov_271, 4, "npnp", "int|char"),
-    D2LUA_OV(272, "Bnclient._net_sid.NET_SID_CLIENT_CalculateAlignedBufferSize", ::Bnclient::_net_sid::d2lua_ov_272, 4, "nn", ""),
-    D2LUA_OV(273, "Bnclient._net_sid.NET_SID_CLIENT_EncodeBuffer", ::Bnclient::_net_sid::d2lua_ov_273, 4, "vpnnp", "uint32_t|char"),
-    D2LUA_OV(274, "Bnclient._net_sid.NET_SID_CLIENT_DecodeAndValidateBuffer", ::Bnclient::_net_sid::d2lua_ov_274, 4, "npn", "int"),
-    D2LUA_OV(275, "Bnclient._net_sid.NET_SID_CLIENT_FreeKeyStrings", ::Bnclient::_net_sid::d2lua_ov_275, 4, "vpp", "char|char"),
-    D2LUA_OV(276, "Bnclient._net_sid.NET_SID_CLIENT_LoadAndDecodeCDKeyFile", ::Bnclient::_net_sid::d2lua_ov_276, 4, "ppp", "uint32_t|uint32_t|DWORD"),
-    D2LUA_OV(277, "Bnclient._net_sid.DecodeAndLoadKeys", ::Bnclient::_net_sid::d2lua_ov_277, 4, "v", ""),
-    D2LUA_OV(278, "Bnclient._net_sid.FreeKeys", ::Bnclient::_net_sid::d2lua_ov_278, 4, "v", ""),
-    D2LUA_OV(279, "Bnclient._net_sid.NET_SID_CLIENT_GetProductId", ::Bnclient::_net_sid::d2lua_ov_279, 4, "n", ""),
-    D2LUA_OV(280, "Bnclient._net_sid.NET_SID_CLIENT_GetCdKeyByType", ::Bnclient::_net_sid::d2lua_ov_280, 4, "pn", "char"),
-    D2LUA_OV(281, "Bnclient._net_sid.SHA0_Transform", ::Bnclient::_net_sid::d2lua_ov_281, 4, "vp", "uint32_t"),
-    D2LUA_OV(282, "Bnclient._net_sid.NET_SID_CLIENT_ClearSHAContexts", ::Bnclient::_net_sid::d2lua_ov_282, 4, "v", ""),
-    D2LUA_OV(283, "Bnclient._net_sid.NET_SID_CLIENT_GetSHAState", ::Bnclient::_net_sid::d2lua_ov_283, 4, "vnp", "uint32_t"),
-    D2LUA_OV(284, "Bnclient._net_sid.NET_SID_CLIENT_SHA1Compress", ::Bnclient::_net_sid::d2lua_ov_284, 4, "vnpp", "uint32_t|uint32_t"),
-    D2LUA_OV(285, "Bnclient._net_sid.NET_SID_CLIENT_InitSHAContext", ::Bnclient::_net_sid::d2lua_ov_285, 4, "vn", ""),
-    D2LUA_OV(286, "Bnclient._net_sid.NET_SID_CLIENT_IDEAMul", ::Bnclient::_net_sid::d2lua_ov_286, 4, "nnn", ""),
-    D2LUA_OV(287, "Bnclient._net_sid.NET_SID_CLIENT_IDEAMultInverse", ::Bnclient::_net_sid::d2lua_ov_287, 4, "nn", ""),
-    D2LUA_OV(288, "Bnclient._net_sid.NET_SID_CLIENT_IDEAExpandKey", ::Bnclient::_net_sid::d2lua_ov_288, 4, "vpp", "uint16_t|uint16_t"),
-    D2LUA_OV(289, "Bnclient._net_sid.NET_SID_CLIENT_IDEAInvertKey", ::Bnclient::_net_sid::d2lua_ov_289, 4, "vpp", "uint16_t|uint16_t"),
-    D2LUA_OV(290, "Bnclient._net_sid.NET_SID_CLIENT_IDEACrypt", ::Bnclient::_net_sid::d2lua_ov_290, 4, "vppp", "uint16_t|short|uint16_t"),
-    D2LUA_OV(291, "Bnclient._net_sid.NET_SID_CLIENT_ClearIDEAContexts", ::Bnclient::_net_sid::d2lua_ov_291, 4, "v", ""),
-    D2LUA_OV(292, "Bnclient.NET_SID_CLIENT_IDEAEncryptDecrypt", ::Bnclient::d2lua_ov_292, 4, "vnpp", "uint16_t|short"),
-    D2LUA_OV(293, "Bnclient.NET_SID_CLIENT_SetupIDEAKey", ::Bnclient::d2lua_ov_293, 4, "vnnp", "uint32_t"),
+    D2LUA_OV(349, "Bnclient._net_sid.NET_SID_CLIENT_EncodeCDKeyHash", ::Bnclient::_net_sid::d2lua_ov_349, 4, "vpn", "char"),
+    D2LUA_OV(350, "Bnclient._net_sid.NET_SID_CLIENT_DecodeCDKeyHash", ::Bnclient::_net_sid::d2lua_ov_350, 4, "npnp", "int|char"),
+    D2LUA_OV(351, "Bnclient._net_sid.NET_SID_CLIENT_CalculateAlignedBufferSize", ::Bnclient::_net_sid::d2lua_ov_351, 4, "nn", ""),
+    D2LUA_OV(352, "Bnclient._net_sid.NET_SID_CLIENT_EncodeBuffer", ::Bnclient::_net_sid::d2lua_ov_352, 4, "vpnnp", "uint32_t|char"),
+    D2LUA_OV(353, "Bnclient._net_sid.NET_SID_CLIENT_DecodeAndValidateBuffer", ::Bnclient::_net_sid::d2lua_ov_353, 4, "npn", "int"),
+    D2LUA_OV(354, "Bnclient._net_sid.NET_SID_CLIENT_FreeKeyStrings", ::Bnclient::_net_sid::d2lua_ov_354, 4, "vpp", "char|char"),
+    D2LUA_OV(355, "Bnclient._net_sid.NET_SID_CLIENT_LoadAndDecodeCDKeyFile", ::Bnclient::_net_sid::d2lua_ov_355, 4, "ppp", "uint32_t|uint32_t|DWORD"),
+    D2LUA_OV(356, "Bnclient._net_sid.DecodeAndLoadKeys", ::Bnclient::_net_sid::d2lua_ov_356, 4, "v", ""),
+    D2LUA_OV(357, "Bnclient._net_sid.FreeKeys", ::Bnclient::_net_sid::d2lua_ov_357, 4, "v", ""),
+    D2LUA_OV(358, "Bnclient._net_sid.NET_SID_CLIENT_GetProductId", ::Bnclient::_net_sid::d2lua_ov_358, 4, "n", ""),
+    D2LUA_OV(359, "Bnclient._net_sid.NET_SID_CLIENT_GetCdKeyByType", ::Bnclient::_net_sid::d2lua_ov_359, 4, "pn", "char"),
+    D2LUA_OV(360, "Bnclient._net_sid.SHA0_Transform", ::Bnclient::_net_sid::d2lua_ov_360, 4, "vp", "uint32_t"),
+    D2LUA_OV(361, "Bnclient._net_sid.NET_SID_CLIENT_ClearSHAContexts", ::Bnclient::_net_sid::d2lua_ov_361, 4, "v", ""),
+    D2LUA_OV(362, "Bnclient._net_sid.NET_SID_CLIENT_GetSHAState", ::Bnclient::_net_sid::d2lua_ov_362, 4, "vnp", "uint32_t"),
+    D2LUA_OV(363, "Bnclient._net_sid.NET_SID_CLIENT_SHA1Compress", ::Bnclient::_net_sid::d2lua_ov_363, 4, "vnpp", "uint32_t|uint32_t"),
+    D2LUA_OV(364, "Bnclient._net_sid.NET_SID_CLIENT_InitSHAContext", ::Bnclient::_net_sid::d2lua_ov_364, 4, "vn", ""),
+    D2LUA_OV(365, "Bnclient._net_sid.NET_SID_CLIENT_IDEAMul", ::Bnclient::_net_sid::d2lua_ov_365, 4, "nnn", ""),
+    D2LUA_OV(366, "Bnclient._net_sid.NET_SID_CLIENT_IDEAMultInverse", ::Bnclient::_net_sid::d2lua_ov_366, 4, "nn", ""),
+    D2LUA_OV(367, "Bnclient._net_sid.NET_SID_CLIENT_IDEAExpandKey", ::Bnclient::_net_sid::d2lua_ov_367, 4, "vpp", "uint16_t|uint16_t"),
+    D2LUA_OV(368, "Bnclient._net_sid.NET_SID_CLIENT_IDEAInvertKey", ::Bnclient::_net_sid::d2lua_ov_368, 4, "vpp", "uint16_t|uint16_t"),
+    D2LUA_OV(369, "Bnclient._net_sid.NET_SID_CLIENT_IDEACrypt", ::Bnclient::_net_sid::d2lua_ov_369, 4, "vppp", "uint16_t|short|uint16_t"),
+    D2LUA_OV(370, "Bnclient._net_sid.NET_SID_CLIENT_ClearIDEAContexts", ::Bnclient::_net_sid::d2lua_ov_370, 4, "v", ""),
+    D2LUA_OV(371, "Bnclient.NET_SID_CLIENT_IDEAEncryptDecrypt", ::Bnclient::d2lua_ov_371, 4, "vnpp", "uint16_t|short"),
+    D2LUA_OV(372, "Bnclient.NET_SID_CLIENT_SetupIDEAKey", ::Bnclient::d2lua_ov_372, 4, "vnnp", "uint32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Bnclient_grid = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
