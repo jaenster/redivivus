@@ -823,8 +823,7 @@ void __fastcall ViewDraw2(D2GameViewStrc * pGameView) {
 // Applies screen-shake offset to the camera center point. Computes shake magnitude from elapsed ticks using a three-phase envelope (fade-in over Arg3, sustain over Arg1, fade-out over Arg2). Rolls random X/Y offsets from the player unit seed and adds them to *pCenterX/*pCenterY. Updates the global shake-sound volume proportionally; zeros shake state when the envelope expires.
 // 1.14d mac: 0007d873
 void __fastcall SHAKE_AdjustCenterByShake(uint32_t * pCenterX, uint32_t * pCenterY) {
-    const uint32_t nTick = GetTickCount();
-    const uint32_t nTicks = nTick - SHAKE_StartTickcount;
+    const uint32_t nTicks = GetTickCount() - SHAKE_StartTickcount;
     const uint32_t nFadeIn = SHAKE_Arg3;
     const uint32_t nHold = SHAKE_Arg1;
     const uint32_t nFadeOut = SHAKE_Arg2;
