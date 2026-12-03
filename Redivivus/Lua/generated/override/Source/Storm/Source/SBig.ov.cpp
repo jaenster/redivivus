@@ -471,7 +471,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13927, "Storm.Source.SBig.BigBuffer_PowMod", ::Storm::Source::SBig::d2lua_ov_13927, 6, "vppppp", "BigBuffer|BigBuffer|BigBuffer|BigBuffer|BigStack"),
     D2LUA_OV(13928, "Storm.Source.SBig.SBigInvMod", ::Storm::Source::SBig::d2lua_ov_13928, 6, "vppp", "BigData|BigData|BigData"),
     D2LUA_OV(13929, "Storm.Source.SBig.SBigPowMod", ::Storm::Source::SBig::d2lua_ov_13929, 6, "vpppp", "BigData|BigData|BigData|BigData"),
-    D2LUA_OV(13930, "Storm.Source.SBig.BigBuffer_IsPrime", ::Storm::Source::SBig::d2lua_ov_13930, 6, "npp", "BigStack|BigBuffer"),
+    D2LUA_OV(13930, "Storm.Source.SBig.BigBuffer_IsPrime", ::Storm::Source::SBig::d2lua_ov_13930, 6, "npp", "BigBuffer|BigStack"),
     D2LUA_OV(13931, "Storm.Source.SBig.SBigIsPrime", ::Storm::Source::SBig::d2lua_ov_13931, 6, "np", "BigData"),
     D2LUA_OV(13932, "Storm.Source.SBig.BigBuffer_FindPrime", ::Storm::Source::SBig::d2lua_ov_13932, 6, "vnpppp", "BigBuffer|BigBuffer|BigStack|BigBuffer"),
     D2LUA_OV(13933, "Storm.Source.SBig.SBigFindPrime", ::Storm::Source::SBig::d2lua_ov_13933, 6, "vpnpp", "BigData|BigData|BigData"),
