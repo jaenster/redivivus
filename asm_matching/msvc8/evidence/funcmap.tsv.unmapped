@@ -9,7 +9,6 @@
 3rdparty/crashy/crashyRoot	_unwindfunclet$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z$0	2 insns
 3rdparty/crashy/crashyRoot	_unwindfunclet$?EnumerateLoadedModules@Debug@Fog@@YG_NPAX0@Z$0	2 insns
 3rdparty/crashy/crashyRoot	_unwindfunclet$?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z$0	2 insns
-3rdparty/crashy/crashyRoot	_ehhandler$?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z	7 insns
 3rdparty/crashy/crashyRoot	_unwindfunclet$?FindSymbolFile@Debug@Fog@@YIHPAXHPAD10III10@Z$0	2 insns
 3rdparty/crashy/crashyRoot	_unwindfunclet$?LoadModuleSymbols@Debug@Fog@@YGHPAXPAD1III@Z$0	2 insns
 3rdparty/crashy/crashyRoot	_unwindfunclet$?UnloadModuleSymbols@Debug@Fog@@YGIII@Z$0	2 insns
@@ -1281,7 +1280,6 @@ Source/Storm/Source/SSignature	_unwindfunclet$?CryptRSA_Process@SSignature@Sourc
 Source/Storm/Source/SSignature	_unwindfunclet$?CryptRSA_Process@SSignature@Source@Storm@@YIXPAPAUBigData@@HPAEI@Z$1	2 insns
 Source/Storm/Source/SSignature	_ehhandler$?CryptRSA_Process@SSignature@Source@Storm@@YIXPAPAUBigData@@HPAEI@Z	7 insns
 Source/Storm/Source/SSignature	_unwindfunclet$?SSIG_FreeRSAPair@SSignature@Source@Storm@@YIXPAPAUBigData@@@Z$0	2 insns
-Source/Storm/Source/SSignature	_ehhandler$?SSIG_FreeRSAPair@SSignature@Source@Storm@@YIXPAPAUBigData@@@Z	7 insns
 Source/Storm/Source/SSystem	strpbrk	4 insns
 Source/Storm/Source/stpl_CMDDEF	D2_StormNextLink	12 insns
 Source/Storm/WindowHandle	TSLink_Construct	3 insns

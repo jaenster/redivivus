@@ -1534,7 +1534,7 @@ start	end	name	tu	symbol	method	detail
 004379c0	004379ca	D2Launch::MainMenus::MAINMENU_GetTime32	Source/D2Launch/Src/MainMenus	?MAINMENU_GetTime32@MainMenus@D2Launch@@YGJPAJ@Z	sourcemap	sourcemap MainMenus.cpp.map
 004379d0	004379d6	D2Launch::MainMenus::MAINMENU_TestFlag0x20	Source/D2Launch/Src/MainMenus	?MAINMENU_TestFlag0x20@MainMenus@D2Launch@@YIII@Z	sourcemap	sourcemap MainMenus.cpp.map
 004379e0	004379e9	D2Launch::MainMenus::MAINMENU_GetFlagBits8To12	Source/D2Launch/Src/MainMenus	?MAINMENU_GetFlagBits8To12@MainMenus@D2Launch@@YIII@Z	sourcemap	sourcemap MainMenus.cpp.map
-00437a00	00437a13	D2Launch::MainMenus::MAINMENU_GetRealmNameIfValid	Source/D2Launch/Src/MainMenus	?MAINMENU_GetRealmNameIfValid@MainMenus@D2Launch@@YGPADH@Z	sourcemap	sourcemap MainMenus.cpp.map
+00437a00	00437a13	D2Launch::CharSel::MAINMENU_GetRealmNameIfValid	Source/D2Launch/Src/CharSel	?MAINMENU_GetRealmNameIfValid@CharSel@D2Launch@@YGPADH@Z	sourcemap	sourcemap CharSel.cpp.map
 00437a20	00437a57	D2Launch::CharSel::CHARSEL_FindRealmByName	Source/D2Launch/Src/CharSel	?CHARSEL_FindRealmByName@CharSel@D2Launch@@YAHPAD@Z	sourcemap	sourcemap CharSel.cpp.map
 00437a70	00437aa9	D2Launch::CharSel::CHARSEL_GetCachedRealmData	Source/D2Launch/Src/CharSel	?CHARSEL_GetCachedRealmData@CharSel@D2Launch@@YIPAXPAD@Z	sourcemap	sourcemap CharSel.cpp.map
 00437ab0	00437b86	D2Launch::CharSel::CHARSEL_CacheRealmData	Source/D2Launch/Src/CharSel	?CHARSEL_CacheRealmData@CharSel@D2Launch@@YIXPADPAXI@Z	sourcemap	sourcemap CharSel.cpp.map
@@ -6806,7 +6806,7 @@ start	end	name	tu	symbol	method	detail
 0051dbf0	0051dc6e	Bnclient::BnSend::NET_SID_CLIENT_Send_0x46_NewsInfo	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x46_NewsInfo@BnSend@Bnclient@@YIHP6IXIPAD@ZP6GXXZ@Z	sourcemap	sourcemap BnSend.cpp.map
 0051dc70	0051dc7a	Bnclient::BnSend::BNSEND_GetTime32	Source/Bnclient/BnSend	?BNSEND_GetTime32@BnSend@Bnclient@@YGJPAJ@Z	sourcemap	sourcemap BnSend.cpp.map
 0051dc80	0051dcc6	Bnclient::BnSend::BNSEND_HashCDKeyData	Source/Bnclient/BnSend	?BNSEND_HashCDKeyData@BnSend@Bnclient@@YIXPAX0I@Z	sourcemap	sourcemap BnSend.cpp.map
-0051dcd0	0051dd0a	Bnclient::BnSend::BNNEWS_TransformCDKeyCharacter	Source/Bnclient/BnSend	?BNNEWS_TransformCDKeyCharacter@BnSend@Bnclient@@YGXEPAIPAE@Z	sourcemap	sourcemap BnSend.cpp.map
+0051dcd0	0051dd0a	Bnclient::BnSend::BNNEWS_TransformCDKeyCharacter	Source/Bnclient/BnSend	?BNNEWS_TransformCDKeyCharacter@BnSend@Bnclient@@YGXHPAIPAE@Z	sourcemap	sourcemap BnSend.cpp.map
 0051dd10	0051dd20	Bnclient::BnSend::BNSEND_NibbleToHexDigit	Source/Bnclient/BnSend	?BNSEND_NibbleToHexDigit@BnSend@Bnclient@@YAHI@Z	sourcemap	sourcemap BnSend.cpp.map
 0051dd20	0051dd3b	Bnclient::BnSend::Unreferenced_0051dd20	Source/Bnclient/BnSend	?Unreferenced_0051dd20@BnSend@Bnclient@@YGHD@Z	sourcemap	sourcemap BnSend.cpp.map
 0051dd50	0051ddc2	Bnclient::BnSend::BNSEND_CalculateCDKeyChecksum	Source/Bnclient/BnSend	?BNSEND_CalculateCDKeyChecksum@BnSend@Bnclient@@YAXPADPAI@Z	sourcemap	sourcemap BnSend.cpp.map
@@ -7285,7 +7285,7 @@ start	end	name	tu	symbol	method	detail
 0052e710	0052e762	TSExportTableSync<>::Lock	Source/D2Game/Game/stpl_SGAMEDATA	?Lock@?$TSExportTableSync@USGAMEDATA@@PAUHSGAMEDATA__@@PAUHSGAMEDATALOCK__@@VCCritSect@@$0A@@@QAEPAUSGAMEDATA@@IPAHH@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
 0052e770	0052e853	D2Game::GAME::Server::QSERVER_DestroyGameByToken	Source/D2Game/Game/Server	?QSERVER_DestroyGameByToken@Server@GAME@D2Game@@YIXI@Z	sourcemap	sourcemap Server.cpp.map
 0052e860	0052e8e0	D2Game::GAME::Server::QSERVER_FindAndLockGame	Source/D2Game/Game/Server	?QSERVER_FindAndLockGame@Server@GAME@D2Game@@YIPAUSGAMEDATA@@I@Z	sourcemap	sourcemap Server.cpp.map
-0052e8e0	0052e9a9	D2Game::GAME::Server::RequestHostedGames	Source/D2Game/Game/Server	?RequestHostedGames@Server@GAME@D2Game@@YGXH@Z	sourcemap	sourcemap Server.cpp.map
+0052e8e0	0052e9a9	D2Game::GAME::Server::RequestHostedGames	Source/D2Game/Game/Server	?RequestHostedGames@Server@GAME@D2Game@@YGXPAX@Z	sourcemap	sourcemap Server.cpp.map
 0052e9b0	0052e9b7	D2Game::GAME::Server::NET_RequestHostedGames	Source/D2Game/Game/Server	?NET_RequestHostedGames@Server@GAME@D2Game@@YIXH@Z	sourcemap	sourcemap Server.cpp.map
 0052e9c0	0052ead6	D2Game::GAME::Server::QSERVER_ShutdownAllGames	Source/D2Game/Game/Server	?QSERVER_ShutdownAllGames@Server@GAME@D2Game@@YGXXZ	sourcemap	sourcemap Server.cpp.map
 0052eae0	0052eb48	D2Game::GAME::Server::QSERVER_CountExpansionGames	Source/D2Game/Game/Server	?QSERVER_CountExpansionGames@Server@GAME@D2Game@@YGHXZ	sourcemap	sourcemap Server.cpp.map
@@ -14452,7 +14452,7 @@ start	end	name	tu	symbol	method	detail
 006c3360	006c33c3	Fog::Src::QServer::QServerNT::CreateSocketLocal	Source/Fog/Src/QServer/QServerNT	?CreateSocketLocal@QServerNT@QServer@Src@Fog@@YIIPAUD2QServerStrc@@H@Z	sourcemap	sourcemap QServerNT.cpp.map
 006c33d0	006c3407	Fog::Src::QServer::QServer98::QSERVER_CloseAllConnections	Source/Fog/Src/QServer/QServer98	?QSERVER_CloseAllConnections@QServer98@QServer@Src@Fog@@YIXPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer98.cpp.map
 006c3410	006c343f	Fog::Src::QServer::QServer98::SendToClientOnline	Source/Fog/Src/QServer/QServer98	?SendToClientOnline@QServer98@QServer@Src@Fog@@YIHPAUD2QServerStrc@@PAUD2QServerClientConnectionStrc@@PADH@Z	sourcemap	sourcemap QServer98.cpp.map
-006c3440	006c346e	Fog::Src::QServer::QServer98::QSERVER_AllocateConnectionStruct	Source/Fog/Src/QServer/QServer98	?QSERVER_AllocateConnectionStruct@QServer98@QServer@Src@Fog@@YIXHIPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer98.cpp.map
+006c3440	006c346e	Fog::Src::QServer::QServer98::QSERVER_AllocateConnectionStruct	Source/Fog/Src/QServer/QServer98	?QSERVER_AllocateConnectionStruct@QServer98@QServer@Src@Fog@@YIXHUin_addr@@PAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer98.cpp.map
 006c3470	006c3b44	Fog::Src::QServer::QServer98::SocketThreadMain	Source/Fog/Src/QServer/QServer98	?SocketThreadMain@QServer98@QServer@Src@Fog@@YGKPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer98.cpp.map
 006c3b50	006c3cb0	Fog::Src::QServer::QServer98::CreateSocketOnline	Source/Fog/Src/QServer/QServer98	?CreateSocketOnline@QServer98@QServer@Src@Fog@@YIHPAUD2QServerStrc@@G@Z	sourcemap	sourcemap QServer98.cpp.map
 006c3cb0	006c3d11	Storm::Source::SCMD_ConvertBool	Source/Storm/Source/SCMD	?SCMD_ConvertBool@Source@Storm@@YIXPAUCMDDEF@@PADPAI@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
@@ -14650,6 +14650,7 @@ start	end	name	tu	symbol	method	detail
 006c9ec0	006c9ec8	_unwindfunclet$??1REQUEST@@QAE@XZ$0	Source/Storm/Source/SFile	__unwindfunclet$??1REQUEST@@QAE@XZ$0	sourcemap	sourcemap SFile.cpp.map
 006c9ec8	006c9ee3	_ehhandler$??1REQUEST@@QAE@XZ	Source/Storm/Source/SFile	__ehhandler$??1REQUEST@@QAE@XZ	sourcemap	sourcemap SFile.cpp.map
 006c9ef8	006c9f13	Storm::Source::SSignature::__GSHandlerCheck_EH_6c9ef8	Source/Storm/Source/SSignature	?__GSHandlerCheck_EH_6c9ef8@SSignature@Source@Storm@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap SSignature.cpp.map
+006c9f28	006c9f43	_ehhandler$?SSIG_FreeRSAPair@SSignature@Source@Storm@@YIXPAPAUBigData@@@Z	Source/Storm/Source/SSignature	__ehhandler$?SSIG_FreeRSAPair@SSignature@Source@Storm@@YIXPAPAUBigData@@@Z	exact	identical code, 7 insns
 006c9f58	006c9f73	_ehhandler$??1BigData@@QAE@XZ	Source/Storm/Source/SBig	__ehhandler$??1BigData@@QAE@XZ	sourcemap	sourcemap SBig.cpp.map
 006c9f88	006c9fa3	_ehhandler$??0BigData@@QAE@XZ	Source/Storm/Source/SBig	__ehhandler$??0BigData@@QAE@XZ	sourcemap	sourcemap SBig.cpp.map
 006c9fb0	006c9fc1	_unwindfunclet$?SBigNew@SBig@Source@Storm@@YGXPAPAUBigData@@@Z$0	Source/Storm/Source/SBig	__unwindfunclet$?SBigNew@SBig@Source@Storm@@YGXPAPAUBigData@@@Z$0	exact	identical code, 7 insns
@@ -14705,6 +14706,7 @@ start	end	name	tu	symbol	method	detail
 006ca5f5	006ca615	_ehhandler$?UnloadModuleSymbols@Debug@Fog@@YGIII@Z	3rdparty/crashy/crashyRoot	__ehhandler$?UnloadModuleSymbols@Debug@Fog@@YGIII@Z	sourcemap	sourcemap crashyRoot.cpp.map
 006ca615	006ca635	_ehhandler$?LoadModuleSymbols@Debug@Fog@@YGHPAXPAD1III@Z	3rdparty/crashy/crashyRoot	__ehhandler$?LoadModuleSymbols@Debug@Fog@@YGHPAXPAD1III@Z	sourcemap	sourcemap crashyRoot.cpp.map
 006ca635	006ca655	_ehhandler$?FindSymbolFile@Debug@Fog@@YIHPAXHPAD10III10@Z	3rdparty/crashy/crashyRoot	__ehhandler$?FindSymbolFile@Debug@Fog@@YIHPAXHPAD10III10@Z	sourcemap	sourcemap crashyRoot.cpp.map
+006ca655	006ca675	_ehhandler$?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z	3rdparty/crashy/crashyRoot	__ehhandler$?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
 006ca675	006ca695	_ehhandler$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z	3rdparty/crashy/crashyRoot	__ehhandler$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z	sourcemap	sourcemap crashyRoot.cpp.map
 006ca695	006ca6bd	_ehhandler$?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z	3rdparty/crashy/crashyRoot	__ehhandler$?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z	sourcemap	sourcemap crashyRoot.cpp.map
 006ca6c5	006ca6ed	_ehhandler$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z	3rdparty/crashy/crashyRoot	__ehhandler$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
