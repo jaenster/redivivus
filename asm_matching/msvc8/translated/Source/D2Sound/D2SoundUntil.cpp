@@ -36,10 +36,10 @@ void __fastcall SOUND_sD2SoundSmp_Alloc(void * pListHead, intptr_t pItem) {
 }
 
 // 1.14d mac: 002ea056
-void __fastcall SOUND_sD2SoundSmp_Free(D2SoundListNodeStrc * * ppListHead, intptr_t nSearchValue) {
+D2_INLINE void __fastcall SOUND_sD2SoundSmp_Free(D2SoundListNodeStrc * * ppListHead, intptr_t nSearchValue) {
     D2SoundListNodeStrc* pPrev = nullptr;
     for (D2SoundListNodeStrc* pNode = *ppListHead; pNode; pNode = pNode->pNext) {
-      if (pNode->nItemKey == nSearchValue) {
+      if (pNode && pNode->nItemKey == nSearchValue) {
         if (*ppListHead == pNode) {
           *ppListHead = pNode->pNext;
         }
@@ -80,38 +80,11 @@ int __fastcall Unreferenced_005169f0(D2SoundListNodeStrc * pList) {
     return iVar1;
 }
 
+// 1.14d mac: 002ea0da
 void __fastcall SOUNDUTIL_FreeLinkedList(D2SoundListNodeStrc * * ppListHead) {
-    D2SoundListNodeStrc* pMemoryToFree;
-    D2SoundListNodeStrc* pPrev;
-    D2SoundListNodeStrc* pHead = *ppListHead;
-    do {
-      D2SoundListNodeStrc* pCurrent;
-      if (!pHead) {
-        return;
-      }
-
-      pHead = *ppListHead;
-      pCurrent = pHead;
-      pPrev = 0;
-      while (pMemoryToFree = pCurrent) {
-        if (pMemoryToFree->nItemKey == pHead->nItemKey) {
-          if (pHead == pMemoryToFree) {
-            *ppListHead = pMemoryToFree->pNext;
-          }
-          if (pPrev) {
-            pPrev->pNext = pMemoryToFree->pNext;
-          }
-
-          D2_FREE_AT(pMemoryToFree, ".\\Src\\D2SoundUtil.cpp", 0xf1);
-          break;
-        }
-
-        pPrev = pMemoryToFree;
-        pCurrent = pMemoryToFree->pNext;
-      }
-
-      pHead = *ppListHead;
-    } while (true);
+    while (*ppListHead) {
+      SOUND_sD2SoundSmp_Free(ppListHead, (intptr_t)(*ppListHead)->nItemKey);
+    }
 }
 
 // 1.14d mac: 002ea100
@@ -232,13 +205,5 @@ BOOL __fastcall SOUNDUTIL_GetFileVersionInfo(LPCSTR szText, uint32_t * pnFileVer
 }
 #endif
 
-#if !defined(_WIN32) && D2_OS_MAC
-// 1.14d mac: 002ea0da
-void __fastcall SOUND_FreeAllSoundSmps(D2SoundListNodeStrc * * ppListHead) {
-    while (*ppListHead) {
-      SOUND_sD2SoundSmp_Free(ppListHead, (intptr_t)(*ppListHead)->nItemKey);
-    }
-}
-#endif
 
 }} // namespace D2Sound::D2SoundUntil

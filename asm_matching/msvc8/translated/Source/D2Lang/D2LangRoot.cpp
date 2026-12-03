@@ -241,20 +241,18 @@ uint16_t * __fastcall UTF8_ConvertToWideChar(uint16_t * wszText, char * szText, 
 
 // Converts a wide character (UTF-16) string to UTF-8. Returns pointer to destination buffer.
 // 1.14d mac: 002b84a2
-char * __fastcall WideCharToUTF8(char * pDest, uint16_t * pSrc, int nMaxBytes) {
+char * __fastcall WideCharToUTF8(char * pDest, const UnicodeChar * pSrc, int nMaxBytes) {
     int nBytesWritten = 0;
-    while (*pSrc != L'\0') {
-      int32_t nEncBytes;
+    for (int i = 0; pSrc[i].wChar; ++i) {
       if (nBytesWritten >= nMaxBytes - 1) {
         break;
       }
 
-      nEncBytes = EncodeUTF8CodePoint((uint8_t*)(pDest + nBytesWritten), *pSrc);
+      int32_t nEncBytes = EncodeUTF8CodePoint((uint8_t*)(pDest + nBytesWritten), pSrc[i]);
       if (nEncBytes == -1) {
         break;
       }
 
-      pSrc++;
       nBytesWritten += nEncBytes;
     }
 
@@ -262,19 +260,16 @@ char * __fastcall WideCharToUTF8(char * pDest, uint16_t * pSrc, int nMaxBytes) {
     return pDest;
 }
 
-int32_t __fastcall UTF8_GetEncodedLength(uint16_t * pwszStr, int32_t nMaxChars) {
+int32_t __fastcall UTF8_GetEncodedLength(const UnicodeChar * pwszStr, int32_t nMaxChars) {
     uint8_t abUtf8Buf[12];
     int32_t nTotalBytes = 0;
-    int32_t nCharsProcessed = 0;
-    while (*pwszStr && nCharsProcessed < nMaxChars) {
-      int32_t nEncBytes = EncodeUTF8CodePoint(abUtf8Buf, *pwszStr);
+    for (int i = 0; pwszStr[i].wChar && i < nMaxChars; ++i) {
+      int32_t nEncBytes = EncodeUTF8CodePoint(abUtf8Buf, pwszStr[i]);
       if (nEncBytes == -1) {
         break;
       }
 
       nTotalBytes += nEncBytes;
-      pwszStr++;
-      nCharsProcessed++;
     }
     return nTotalBytes;
 }
