@@ -163,6 +163,7 @@
 #include "Source/D2Client/UI/Automap.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 
@@ -1017,78 +1018,47 @@ void __fastcall UNITMODE_ExecuteDeferredAction(D2UnitStrc * pUnit) {
     execute_action:
     UNITMODE_ExecuteSkillAction(nActionType, pUnit, eTargetType, nUnitGUID, 0);
 #else
-    uint32_t bTargetable;
-    int fInteractResult;
-    int32_t nUnitGUID;
-    nUnitGUID = 0;
-    if (!pUnit) {
-      return;
-    }
-    if (pUnit->eUnitType != UNIT_PLAYER) {
+    if (!(D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer && pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract)) {
       return;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData;
-    pPlayerData = pUnit->pUnitData.pUnitDataPlayer;
-    if (!pPlayerData) {
-      return;
-    }
-    if (!pPlayerData->bHasPendingInteract) {
-      return;
-    }
-
-    eD2UnitModeAction nActionType;
-    nActionType = pPlayerData->eQueuedSkillId;
-    eD2UnitType eTargetType;
-    eTargetType = pPlayerData->eTargetUnitType;
-    nUnitGUID = pPlayerData->nTargetUnitGUID;
-    D2UnitStrc* pTargetUnit;
-    pTargetUnit = CUnit::UNITS_FindClientSideUnit(nUnitGUID, eTargetType);
+    eD2UnitModeAction nActionType = D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId : 0;
+    eD2UnitType eTargetType = D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType : 0;
+    int32_t nUnitGUID = D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID : 0;
+    D2UnitStrc* pTargetUnit = CUnit::UNITS_FindClientSideUnit(nUnitGUID, eTargetType);
     GAME::SCmd::SCMD_ClearPlayerTradeFields(pUnit);
     if (nActionType == UNITMODEACTION_ITEM_INTERACT && eTargetType == UNIT_WARP) {
-      bTargetable = GAME::Game::GAMEDATA_GetGlobalTickCount();
-      GAME::Game::GAME_SetSyncTickCount(bTargetable + 500);
+      GAME::Game::GAME_SetSyncTickCount(GAME::Game::GAMEDATA_GetGlobalTickCount() + 500);
     }
-    if (!pTargetUnit) {
-      return;
-    }
-    if (!nActionType) {
+
+    if (!pTargetUnit || !nActionType) {
       return;
     }
 
     switch (eTargetType) {
       case UNIT_PLAYER:
-        {
-          fInteractResult = UNITMODE_HandleItemOrObjectInteraction(nActionType, UNIT_PLAYER, nUnitGUID, pTargetUnit, pUnit);
-          break;
+        if (!UNITMODE_HandleItemOrObjectInteraction(nActionType, UNIT_PLAYER, nUnitGUID, pTargetUnit, pUnit)) {
+          return;
         }
+        break;
       case UNIT_MONSTER:
-        {
-          fInteractResult = UNITMODE_HandleSkillTargetInteraction(nActionType, UNIT_MONSTER, pUnit, pTargetUnit, nUnitGUID);
-          break;
+        if (!UNITMODE_HandleSkillTargetInteraction(nActionType, UNIT_MONSTER, pUnit, pTargetUnit, nUnitGUID)) {
+          return;
         }
+        break;
       case UNIT_OBJECT:
-        {
-          fInteractResult = UNITMODE_TryInteractWithObject(pUnit, UNIT_OBJECT, nActionType, pTargetUnit, nUnitGUID);
-          break;
+        if (!UNITMODE_TryInteractWithObject(pUnit, UNIT_OBJECT, nActionType, pTargetUnit, nUnitGUID)) {
+          return;
         }
+        break;
       default:
-        {
-          bTargetable = D2Common::Units::CheckFlags(pTargetUnit, UNITFLAG_TARGETABLE);
-          if (!bTargetable) {
-            GAME::Select::SELECT_UpdateUnitSelection(nullptr);
-            return;
-          }
-
-          goto execute_action;
+        if (!D2Common::Units::CheckFlags(pTargetUnit, UNITFLAG_TARGETABLE)) {
+          GAME::Select::SELECT_UpdateUnitSelection(nullptr);
+          return;
         }
+        break;
     }
 
-    if (!fInteractResult) {
-      return;
-    }
-
-    execute_action:
     UNITMODE_ExecuteSkillAction(nActionType, pUnit, eTargetType, nUnitGUID, 0);
 #endif
 }
