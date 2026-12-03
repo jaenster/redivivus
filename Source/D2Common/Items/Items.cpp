@@ -243,8 +243,18 @@ void __stdcall SetModSeed(D2UnitStrc * pUnit, int32_t nModSeed) {
 }
 
 // Returns nQuality from D2UnitDataItemStrc. Returns 2 (NORMAL) if unit is null, not an item, or has no item data. Thirty-seven bytes reading the unit from [EBP+8] and touching EAX only, so it preserves ECX; CalculateTransactionCost_Impl carries a magic-or-better flag there across this call.
+// An item's quality; QUALITY_NORMAL for a non-item. The getter the item code expands, beside the
+// out-of-line export GetItemQuality.
+static inline int ITEMS_GetItemQuality(D2UnitStrc * pUnit) {
+    if (Units::GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      return pUnit->pUnitData.pUnitDataItem->eQuality;
+    }
+
+    return QUALITY_NORMAL;
+}
+
 // 1.14d mac: 0016fa01
-D2_INLINE int __stdcall GetItemQuality(D2UnitStrc * pUnit) {
+int __stdcall GetItemQuality(D2UnitStrc * pUnit) {
     if (Units::GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->eQuality;
     }
@@ -412,8 +422,23 @@ eD2ItemCmd __stdcall ITEM_GetItemData_eD2ItemCmd(D2UnitStrc * pUnit) {
     return 0;
 }
 
+// An item's level, raised to at least 1; 1 for a non-item. The serializers expand this getter, while
+// ITEM_GetItemData_nItemLevel is the out-of-line export the other callers reach.
+static inline int32_t ITEMS_GetItemLevel(D2UnitStrc * pUnit) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
+      if (pItemData->nItemLevel < 1) {
+        pItemData->nItemLevel = 1;
+      }
+
+      return pItemData->nItemLevel;
+    }
+
+    return 1;
+}
+
 // 1.14d mac: 0016fc48
-D2_INLINE int32_t __stdcall ITEM_GetItemData_nItemLevel(D2UnitStrc * pUnit) {
+int32_t __stdcall ITEM_GetItemData_nItemLevel(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
       if (pItemData->nItemLevel < 1) {
@@ -2088,7 +2113,7 @@ uint32_t __stdcall ITEMS_GetEquippedSetItemsMask(D2UnitStrc * pUnit, D2UnitStrc 
     if (!pUnit || !pItem) {
       return 0;
     }
-    if (GetItemQuality(pItem) != QUALITY_SET) {
+    if (ITEMS_GetItemQuality(pItem) != QUALITY_SET) {
       return 0;
     }
     D2InventoryStrc* pUnitInventory = pUnit->pInventory;
@@ -3199,7 +3224,7 @@ void __stdcall ITEM_RollSocketCount(D2UnitStrc * pUnit, int nMaxSocksRandom) {
       return;
     }
 
-    eD2ItemQuality nQuality = GetItemQuality(pUnit);
+    eD2ItemQuality nQuality = ITEMS_GetItemQuality(pUnit);
     switch (nQuality) {
       case QUALITY_SET:
       case QUALITY_UNIQUE: {
@@ -3440,7 +3465,7 @@ uint8_t * __stdcall GetItemColor(D2UnitStrc * pUnit, D2UnitStrc * pItem, char * 
         }
       }
 
-      switch (GetItemQuality(pItem)) {
+      switch (ITEMS_GetItemQuality(pItem)) {
         case QUALITY_MAGIC:
         case QUALITY_RARE:
           nAffix = 0;
@@ -3975,7 +4000,7 @@ static int32_t __stdcall ITEM_DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2Bit
       SetAutoMagic(pUnit, 0);
     }
 
-    switch (GetItemQuality(pUnit)) {
+    switch (ITEMS_GetItemQuality(pUnit)) {
       case QUALITY_LOW:
       case QUALITY_SUPERIOR:
         ITEM_SetItemData_nFileIndex(pUnit, BITMANIP_ReadInline(pBitBuffer, 3));
@@ -4270,7 +4295,7 @@ static int32_t __stdcall ITEM_DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2Bit
     if (nParam1 || ITEM_GetItemData_eD2ItemFlagInline(pUnit) & ITEMFLAG_IDENTIFIED) {
       int nStatListCount = 0;
       uint32_t nSetBitMask = 0;
-      if (nFileVersion > 0x54 && GetItemQuality(pUnit) == QUALITY_SET) {
+      if (nFileVersion > 0x54 && ITEMS_GetItemQuality(pUnit) == QUALITY_SET) {
         nStatListCount = 5;
         nSetBitMask = BITMANIP_ReadInline(pBitBuffer, 5);
       }
@@ -5637,8 +5662,8 @@ void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferStrc * pB
       ITEMS_WriteClampedValueToBitBuffer(32, pItemUnit->nInitSeed, pBitBuffer);
     }
 
-    ITEMS_WriteClampedValueToBitBuffer(7, min(ITEM_GetItemData_nItemLevel(pItemUnit), 99), pBitBuffer);
-    ITEMS_WriteClampedValueToBitBuffer(4, GetItemQuality(pItemUnit), pBitBuffer);
+    ITEMS_WriteClampedValueToBitBuffer(7, min(ITEMS_GetItemLevel(pItemUnit), 99), pBitBuffer);
+    ITEMS_WriteClampedValueToBitBuffer(4, ITEMS_GetItemQuality(pItemUnit), pBitBuffer);
     ITEMS_WriteClampedValueToBitBuffer(1, ITEM_GetTxtItemTypes_varinvgfx(pItemUnit) != 0, pBitBuffer);
     if (ITEM_GetTxtItemTypes_varinvgfx(pItemUnit)) {
       ITEMS_WriteClampedValueToBitBuffer(3, ITEM_GetItemData_bVariant(pItemUnit), pBitBuffer);
@@ -5657,7 +5682,7 @@ void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferStrc * pB
       ITEMS_WriteClampedValueToBitBuffer(11, wAutoMagic, pBitBuffer);
     }
 
-    switch (GetItemQuality(pItemUnit)) {
+    switch (ITEMS_GetItemQuality(pItemUnit)) {
       case QUALITY_LOW:
         ITEMS_WriteClampedValueToBitBuffer(3, ITEM_GetItemData_nFileIndex(pItemUnit), pBitBuffer);
         break;
@@ -5723,7 +5748,7 @@ void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferStrc * pB
         }
         break;
       default:
-        if (GetItemQuality(pItemUnit) != QUALITY_NORMAL) {
+        if (ITEMS_GetItemQuality(pItemUnit) != QUALITY_NORMAL) {
           SetItemQuality(pItemUnit, QUALITY_NORMAL);
           bQualityReset = TRUE;
         }
@@ -5819,7 +5844,7 @@ void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferStrc * pB
     }
 
     int32_t nStatLists = 0;
-    if (GetItemQuality(pItemUnit) == QUALITY_SET) {
+    if (ITEMS_GetItemQuality(pItemUnit) == QUALITY_SET) {
       uint32_t nSetMask = 0;
       for (int32_t i = 0; i < _countof(aSetItemsStateList); ++i) {
         if (Stats::StatsEx::GetStatList(pItemUnit, aSetItemsStateList[i], 0x2040) || Stats::StatsEx::GetStatList(pItemUnit, aSetItemsStateList[i], 0x40)) {
