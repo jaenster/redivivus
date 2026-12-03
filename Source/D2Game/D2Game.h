@@ -1843,8 +1843,7 @@ struct D2QuestDataA3Q7Strc {
     /* 0x01 */ bool bQuestCompleted; // Initialized true in Q24_InitData via pA1Q2 cast (A1Q2::bQuestCompleted offset 1); tracks transition-actor quest completion latch
     /* 0x02 */ bool bCoordsAdjusted; // Set after coords adjusted in GetDarkWandererSpawnCoords
     /* 0x03 */ uint8_t field_0x3;
-    /* 0x04 */ int32_t nDarkWandererX; // Dark Wanderer spawn X coordinate
-    /* 0x08 */ int32_t nDarkWandererY; // Dark Wanderer spawn Y coordinate
+    /* 0x04 */ D2CoordStrc tDarkWandererCoords; // Dark Wanderer spawn coordinates, copied to and from Q24_GetDarkWandererSpawnCoords's coord record
     /* 0x0C */ bool bPortalsSpawned; // Set after portals spawned in TimerCallback
     /* 0x0D */ bool bTimerStarted; // Set when portal timer started
     /* 0x0E */ uint8_t field_0x0E;
