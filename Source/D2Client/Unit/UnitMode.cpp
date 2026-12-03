@@ -785,25 +785,23 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_1(D2UnitStrc * p) {
 }
 
 static BOOL __stdcall UNITMODE_HandleItemOrObjectInteraction(int32_t nActionType, eD2UnitType eTargetType, int32_t nTargetGUID, D2UnitStrc * pTargetUnit, D2UnitStrc * pPlayerUnit) {
-    BOOL BVar1;
-    int nResult = CUnit::IsActive(pTargetUnit);
-    if (nResult) {
-      int32_t nLooterGUID = !pPlayerUnit ? -1 : pPlayerUnit->nUnitGUID;
-      BVar1 = GAME::Roster::ROSTER_CheckPlayerCanLoot(nLooterGUID, nTargetGUID);
-      if (BVar1) {
+    if (CUnit::IsActive(pTargetUnit)) {
+      if (GAME::Roster::ROSTER_CheckPlayerCanLoot(!pPlayerUnit ? -1 : pPlayerUnit->nUnitGUID, nTargetGUID)) {
         UNITMODE_ExecuteSkillAction(nActionType, pPlayerUnit, eTargetType, nTargetGUID, 0);
         return 0;
       }
-    } else {
-      if (pTargetUnit && FlagBit_D2UnitStrc_eUnitFlags_1(pTargetUnit)) {
-        BVar1 = UNITMODE_IsTargetInActionRange(pTargetUnit, pPlayerUnit, nActionType);
-        if (BVar1) {
-          UNITMODE_HandleMoveAction(pPlayerUnit, nTargetGUID, nActionType, eTargetType);
-          return 0;
-        }
 
-        return 1;
+      GAME::Select::SELECT_UpdateUnitSelection(nullptr);
+      return 0;
+    }
+
+    if (FlagBit_D2UnitStrc_eUnitFlags_1(pTargetUnit)) {
+      if (UNITMODE_IsTargetInActionRange(pTargetUnit, pPlayerUnit, nActionType)) {
+        UNITMODE_HandleMoveAction(pPlayerUnit, nTargetGUID, nActionType, eTargetType);
+        return 0;
       }
+
+      return 1;
     }
 
     GAME::Select::SELECT_UpdateUnitSelection(nullptr);
@@ -876,19 +874,17 @@ static BOOL __stdcall UNITMODE_HandleSkillTargetInteraction(eD2UnitModeAction nA
 }
 
 static BOOL __stdcall UNITMODE_TryInteractWithObject(D2UnitStrc * pUnit, eD2UnitType eTargetType, int32_t nActionType, D2UnitStrc * pTargetUnit, int32_t nTargetGUID) {
-    if (pTargetUnit && FlagBit_D2UnitStrc_eUnitFlags_1(pTargetUnit)) {
-      BOOL BVar1;
-      BVar1 = UNITMODE_IsTargetInActionRange(pTargetUnit, pUnit, nActionType);
-      if (BVar1) {
-        UNITMODE_HandleMoveAction(pUnit, nTargetGUID, nActionType, eTargetType);
-        return 0;
-      }
-
-      return 1;
+    if (!FlagBit_D2UnitStrc_eUnitFlags_1(pTargetUnit)) {
+      GAME::Select::SELECT_UpdateUnitSelection(nullptr);
+      return 0;
     }
 
-    GAME::Select::SELECT_UpdateUnitSelection(nullptr);
-    return 0;
+    if (UNITMODE_IsTargetInActionRange(pTargetUnit, pUnit, nActionType)) {
+      UNITMODE_HandleMoveAction(pUnit, nTargetGUID, nActionType, eTargetType);
+      return 0;
+    }
+
+    return 1;
 }
 
 #if !defined(_WIN32) && D2_OS_MAC
