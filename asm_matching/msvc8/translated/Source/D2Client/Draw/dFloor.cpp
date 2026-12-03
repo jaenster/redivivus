@@ -135,216 +135,151 @@ static void __stdcall GetIntensityFlagsForTile(int32_t nTileX, int32_t nTileY, i
 }
 
 // Fills a 6×6 grid of D2GfxLightExStrc entries with full-white (RGB 0xFF, intensity 0xFF) light positions for roof/ortho lighting. When bBorderOnly is set, only the border cells are written. nSplitSide (1=left, 2=right) shifts nScreenX by ±ScreenSizeX/4 for split-screen support. Each cell position is computed from the (col, row) index and the base screen coords.
-static void __stdcall DRAW_CalcRoofLightGridOrtho(D2GfxLightExStrc * pLightEntry, int32_t nScreenX, int32_t nScreenY, int32_t bBorderOnly, int32_t nSplitSide) {
-    int nHalfWidthAdj;
+static void __stdcall DRAW_CalcRoofLightGridOrtho(int32_t nScreenX, int32_t nScreenY, int32_t bBorderOnly, D2GfxLightExStrc * pLightEntry, int32_t nSplitSide) {
     switch (nSplitSide) {
       case 1:
-        {
-          nHalfWidthAdj = -(UI::ui::ScreenSizeX / 4);
-          break;
-        }
-      default:
-        {
-          goto fill_light_grid;
-        }
+        nScreenX -= UI::ui::ScreenSizeX / 4;
+        break;
+
       case 2:
-        {
-          nHalfWidthAdj = UI::ui::ScreenSizeX / 4;
-          break;
-        }
+        nScreenX += UI::ui::ScreenSizeX / 4;
+        break;
     }
 
-    nScreenX += nHalfWidthAdj;
-    fill_light_grid:
-    nHalfWidthAdj = 0;
-    do {
-      int nCol;
-      nCol = 0;
-      do {
-        if (!bBorderOnly || (!nCol || nCol == 5) && (!nHalfWidthAdj || nHalfWidthAdj == 5)) {
+    for (int nRowY = 0; nRowY < 6; ++nRowY) {
+      for (int nColX = 0; nColX < 6; ++nColX) {
+        if (!bBorderOnly || !nColX && !nRowY || nColX == 5 && !nRowY || nColX == 5 && nRowY == 5 || !nColX && nRowY == 5) {
           pLightEntry->sLight.nIntensity = 0xff;
-          pLightEntry->nX = (nCol - nHalfWidthAdj) * 0x10 + nScreenX;
-          pLightEntry->nY = nScreenY + (nCol + nHalfWidthAdj) * 8;
+          pLightEntry->nX = 16 * (nColX - nRowY) + nScreenX;
+          pLightEntry->nY = nScreenY + 8 * (nColX + nRowY);
           pLightEntry->sLight.nRed = 0xff;
           pLightEntry->sLight.nBlue = 0xff;
           pLightEntry->sLight.nGreen = 0xff;
         }
 
-        nCol++;
-        pLightEntry++;
-      } while (nCol < 6);
-
-      nHalfWidthAdj++;
-    } while (nHalfWidthAdj < 6);
+        ++pLightEntry;
+      }
+    }
 }
 
 // Populates a 6×6 grid of D2GfxLightExStrc entries for orthographic roof lighting. Reads the act's ambient light intensity and RGB color via DRLGENV_GetIntensityFromAct / DRLGENV_GetLightColorFromAct. Adjusts nScreenX by ±ScreenSizeX/4 for split-screen sides (nSplitSide 1/2). For each grid cell (skipping interior cells when bBorderOnly), sets screen-space X/Y position and either samples dynamic light (outdoor: DRAW_CoordIsInCoord) or fills with the flat ambient color (indoor). Output is written into the pParam array.
 // 1.14d mac: 000601b5
 void __stdcall DRAW_CalcRoofLightOrtho(D2GfxLightExStrc * pLightGrid, int32_t nScreenX, int32_t nScreenY, int32_t nTileX, int32_t nTileY, int32_t nIndoorFlag, int32_t nSplitSide, int32_t bBorderOnly) {
-    int nHalfWidthAdj;
-    int nRowY;
-    D2GfxLightExStrc* pCurLight;
-    uint32_t dwLightColor;
-    int32_t nIntensity;
-    nIntensity = D2Common::Environment::DRLGENV_GetIntensityFromAct(Game::sgpDrlgAct);
-    dwLightColor = (uint32_t)((uint32_t)(uint8_t)(char)nIntensity << 24 | (uint32_t)((uint32_t)dwLightColor & 0xffffffu));
+    const uint8_t nIntensity = D2Common::Environment::DRLGENV_GetIntensityFromAct(Game::sgpDrlgAct);
+    D2GfxLightExStrc* pCurLight = pLightGrid;
     switch (nSplitSide) {
       case 1:
-        {
-          nHalfWidthAdj = -(UI::ui::ScreenSizeX / 4);
-          break;
-        }
-      default:
-        {
-          goto fill_light_grid;
-        }
+        nScreenX += -(UI::ui::ScreenSizeX / 4);
+        break;
+
       case 2:
-        {
-          nHalfWidthAdj = UI::ui::ScreenSizeX / 4;
-          break;
-        }
+        nScreenX += UI::ui::ScreenSizeX / 4;
+        break;
     }
 
-    nScreenX += nHalfWidthAdj;
-    fill_light_grid:
-    D2Common::Environment::DRLGENV_GetLightColorFromAct(Game::sgpDrlgAct, (uint8_t*)((intptr_t)&dwLightColor + 2), (uint8_t*)&dwLightColor, (uint8_t*)((intptr_t)&dwLightColor + 1));
-    nHalfWidthAdj = 0;
-    pCurLight = pLightGrid;
-    nRowY = nTileY * 8;
-    do {
-      int nCol;
-      nCol = 0;
-      do {
-        if (!bBorderOnly || (!nCol || nCol == 5) && (!nHalfWidthAdj || nHalfWidthAdj == 5)) {
-          pCurLight->nX = (nCol - nHalfWidthAdj) * 0x10 + nScreenX;
-          pCurLight->nY = nScreenY + (nCol + nHalfWidthAdj) * 8;
+    uint8_t nRed;
+    uint8_t nGreen;
+    uint8_t nBlue;
+    D2Common::Environment::DRLGENV_GetLightColorFromAct(Game::sgpDrlgAct, &nRed, &nGreen, &nBlue);
+    for (int nRow = 0; nRow < 6; ++nRow) {
+      for (int nCol = 0; nCol < 6; ++nCol, ++pCurLight) {
+        if (!bBorderOnly || !nCol && !nRow || nCol == 5 && !nRow || nCol == 5 && nRow == 5 || !nCol && nRow == 5) {
+          pCurLight->nX = ((nCol - nRow) << 4) + nScreenX;
+          pCurLight->nY = nScreenY + ((nCol + nRow) << 3);
           if (nIndoorFlag) {
-            pCurLight->sLight.nIntensity = *(uint8_t*)((char*)&dwLightColor + 3);
-            pCurLight->sLight.nRed = *(uint8_t*)((char*)&dwLightColor + 2);
-            pCurLight->sLight.nBlue = *(uint8_t*)((char*)&dwLightColor + 1);
-            pCurLight->sLight.nGreen = (uint8_t)dwLightColor;
+            pCurLight->sLight.nIntensity = nIntensity;
+            pCurLight->sLight.nRed = nRed;
+            pCurLight->sLight.nBlue = nBlue;
+            pCurLight->sLight.nGreen = nGreen;
           } else {
-            View::DRAW_CoordIsInCoord((nCol + nTileX) * 8, nRowY, (uint8_t*)pCurLight, &pCurLight->sLight.nRed, &pCurLight->sLight.nGreen, &pCurLight->sLight.nBlue);
+            View::DRAW_CoordIsInCoord((nTileX + nCol) << 3, 8 * (nTileY + nRow), &pCurLight->sLight.nIntensity, &pCurLight->sLight.nRed, &pCurLight->sLight.nGreen, &pCurLight->sLight.nBlue);
           }
         }
-
-        nCol++;
-        pCurLight++;
-      } while (nCol < 6);
-
-      nRowY += 8;
-      nHalfWidthAdj++;
-    } while (nHalfWidthAdj < 6);
+      }
+    }
 }
 
-static void __stdcall DRAW_CalcRoofLightGridPerspective(D2GfxLightExStrc * pLightEntry, int32_t nTileX, int32_t nTileY, int32_t nDepth, int32_t bBorderOnly, int32_t nSplitSide) {
-    int* pXAdjust;
+static void __stdcall DRAW_CalcRoofLightGridPerspective(int32_t nTileX, int32_t nTileY, int32_t nDepth, int32_t bBorderOnly, D2GfxLightExStrc * pLightEntry, int32_t nSplitSide) {
     int nScreenHalfAdj = 0;
     switch (nSplitSide) {
       case 1:
-        {
-          nScreenHalfAdj = -(UI::ui::ScreenSizeX / 4);
-          break;
-        }
+        nScreenHalfAdj = -(UI::ui::ScreenSizeX / 4);
+        break;
+
       case 2:
-        {
-          nScreenHalfAdj = UI::ui::ScreenSizeX / 4;
-          break;
-        }
+        nScreenHalfAdj = UI::ui::ScreenSizeX / 4;
+        break;
     }
 
-    int nRowY = 0;
-    do {
-      int nColX;
-      nColX = 0;
-      do {
-        if (!bBorderOnly || (!nColX || nColX == 5) && (!nRowY || nRowY == 5)) {
-          pXAdjust = &pLightEntry->nX;
-          D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition((nColX + nTileX) * 0x10000, (nRowY + nTileY) * 0x10000, nDepth, pXAdjust, &pLightEntry->nY);
-          *pXAdjust += nScreenHalfAdj;
+    for (int nRowY = 0; nRowY < 6; ++nRowY) {
+      const int nTileRowY = nTileY + nRowY;
+      for (int nColX = 0; nColX < 6; ++nColX, ++pLightEntry) {
+        if (!bBorderOnly || !nColX && !nRowY || nColX == 5 && !nRowY || nColX == 5 && nRowY == 5 || !nColX && nRowY == 5) {
+          D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition((nTileX + nColX) << 16, nTileRowY << 16, nDepth, &pLightEntry->nX, &pLightEntry->nY);
+          pLightEntry->nX += nScreenHalfAdj;
           pLightEntry->sLight.nIntensity = 0xff;
           pLightEntry->sLight.nRed = 0xff;
           pLightEntry->sLight.nBlue = 0xff;
           pLightEntry->sLight.nGreen = 0xff;
         }
-
-        nColX++;
-        pLightEntry++;
-      } while (nColX < 6);
-
-      nRowY++;
-    } while (nRowY < 6);
+      }
+    }
 }
 
 // Fills a 6×6 grid of D2GfxLightExStrc light entries for a roof tile in perspective (3D) mode. Reads ambient intensity and RGB colour from the act DRLG environment, then for each grid point calls D2GFX_AdjustPerspectivePosition (depth != 0) or DRAW_CoordIsInCoord (depth == 0, orthographic fallback) to compute screen-space XY. Applies a horizontal split-screen offset when nSplitSide is 1 (left half) or 2 (right half). bBorderOnly restricts writes to the 4 border rows/columns.
 // 1.14d mac: 0005ff42
 void __stdcall DRAW_CalcRoofLightPerspective(uint8_t * pLightBuffer, int32_t nTileX, int32_t nTileY, int32_t nDepth, int32_t nSplitSide, int32_t bBorderOnly) {
-    int nRow;
-    int nCol;
-    uint8_t byRed;
-    uint8_t byBlue;
-    uint8_t byGreen;
-    int* pScreenX;
+    const uint8_t nIntensity = D2Common::Environment::DRLGENV_GetIntensityFromAct(Game::sgpDrlgAct);
     D2GfxLightExStrc* pLightEntry = (D2GfxLightExStrc*)pLightBuffer;
-    int32_t nIntensity = D2Common::Environment::DRLGENV_GetIntensityFromAct(Game::sgpDrlgAct);
-    uint8_t byIntensity = (uint8_t)nIntensity;
     int nScreenHalfAdj = 0;
     switch (nSplitSide) {
       case 1:
-        {
-          nScreenHalfAdj = -(UI::ui::ScreenSizeX / 4);
-          break;
-        }
+        nScreenHalfAdj = -(UI::ui::ScreenSizeX / 4);
+        break;
+
       case 2:
-        {
-          nScreenHalfAdj = UI::ui::ScreenSizeX / 4;
-          break;
-        }
+        nScreenHalfAdj = UI::ui::ScreenSizeX / 4;
+        break;
     }
 
-    D2Common::Environment::DRLGENV_GetLightColorFromAct(Game::sgpDrlgAct, &byGreen, &byRed, &byBlue);
-    nRow = 0;
+    uint8_t nRed;
+    uint8_t nGreen;
+    uint8_t nBlue;
+    D2Common::Environment::DRLGENV_GetLightColorFromAct(Game::sgpDrlgAct, &nRed, &nGreen, &nBlue);
+
+    int nRow;
+    int nCol;
     if (nDepth) {
-      int* pXAdjust;
-      do {
-        nCol = 0;
-        do {
-          if (!bBorderOnly || (!nCol || nCol == 5) && (!nRow || nRow == 5)) {
-            pXAdjust = &pLightEntry->nX;
-            D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition((nCol + nTileX) * 0x10000, (nRow + nTileY) * 0x10000, nDepth, pXAdjust, &pLightEntry->nY);
-            *pXAdjust += nScreenHalfAdj;
-            pLightEntry->sLight.nIntensity = byIntensity;
-            pLightEntry->sLight.nRed = byGreen;
-            pLightEntry->sLight.nBlue = byBlue;
-            pLightEntry->sLight.nGreen = byRed;
+      for (nRow = 0; nRow < 6; ++nRow) {
+        const int nTileRowY = nRow + nTileY;
+        for (nCol = 0; nCol < 6; ++nCol) {
+          if (!bBorderOnly || !nCol && !nRow || nCol == 5 && !nRow || nCol == 5 && nRow == 5 || !nCol && nRow == 5) {
+            D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition((nCol + nTileX) << 16, nTileRowY << 16, nDepth, &pLightEntry->nX, &pLightEntry->nY);
+            pLightEntry->nX += nScreenHalfAdj;
+            pLightEntry->sLight.nIntensity = nIntensity;
+            pLightEntry->sLight.nRed = nRed;
+            pLightEntry->sLight.nBlue = nBlue;
+            pLightEntry->sLight.nGreen = nGreen;
           }
 
-          nCol++;
-          pLightEntry++;
-        } while (nCol < 6);
-
-        nRow++;
-      } while (nRow < 6);
-
-      return;
-    }
-
-    do {
-      nSplitSide = 0;
-      do {
-        if (!bBorderOnly || (!nSplitSide || nSplitSide == 5) && (!nRow || nRow == 5)) {
-          pScreenX = &pLightEntry->nX;
-          D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition((nSplitSide + nTileX) * 0x10000, (nRow + nTileY) * 0x10000, 0, pScreenX, &pLightEntry->nY);
-          *pScreenX += nScreenHalfAdj;
-          View::DRAW_CoordIsInCoord((nSplitSide + nTileX) * 8, (nRow + nTileY) * 8, &pLightEntry->sLight.nIntensity, &pLightEntry->sLight.nRed, &pLightEntry->sLight.nGreen, &pLightEntry->sLight.nBlue);
+          ++pLightEntry;
         }
+      }
+    } else {
+      for (nRow = 0; nRow < 6; ++nRow) {
+        const int nTileRowY = nRow + nTileY;
+        for (nCol = 0; nCol < 6; ++nCol) {
+          if (!bBorderOnly || !nCol && !nRow || nCol == 5 && !nRow || nCol == 5 && nRow == 5 || !nCol && nRow == 5) {
+            const int nTileColX = nCol + nTileX;
+            D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(nTileColX << 16, nTileRowY << 16, 0, &pLightEntry->nX, &pLightEntry->nY);
+            pLightEntry->nX += nScreenHalfAdj;
+            View::DRAW_CoordIsInCoord(nTileColX << 3, nTileRowY << 3, &pLightEntry->sLight.nIntensity, &pLightEntry->sLight.nRed, &pLightEntry->sLight.nGreen, &pLightEntry->sLight.nBlue);
+          }
 
-        nSplitSide++;
-        pLightEntry++;
-      } while (nSplitSide < 6);
-
-      nRow++;
-    } while (nRow < 6);
+          ++pLightEntry;
+        }
+      }
+    }
 }
 
 // Renders a single floor tile during the game draw pass. Skips tiles with flags 0x408 (hidden/special) or outside the extended view rect, and skips non-zero-orientation tiles. Computes a per-tile light intensity array (8x8 for software render, 6x6 for 3D) via GetIntensityFlagsForTile or DRAW_CalcRoofLight* variants (ortho vs perspective, normal vs grid-lit). Calls D2GFX_DrawGroundTile to blit. For wet-floor tiles (flag 0x2) may spawn weather splashes or bubbles via WEATHER_Spawn*. Updates tile visibility bounds after drawing.
@@ -391,13 +326,13 @@ void __fastcall DrawFloorTile(D2DrawFloorStrc * pFloor, int, D2DrlgTileDataStrc 
     } else {
       if (pFloor->bIsPerspective) {
         if (pTileOther->nFlags & 0x100U) {
-          DRAW_CalcRoofLightGridPerspective(aFloorLightGrid6x6, nWorldX, nWorldY, 0, *(int32_t*)pFloor, pFloor->nWindowBorderType);
+          DRAW_CalcRoofLightGridPerspective(nWorldX, nWorldY, 0, *(int32_t*)pFloor, aFloorLightGrid6x6, pFloor->nWindowBorderType);
         } else {
           DRAW_CalcRoofLightPerspective((uint8_t*)aFloorLightGrid6x6, nWorldX, nWorldY, 0, pFloor->nWindowBorderType, *(int32_t*)pFloor);
         }
       } else {
         if (pTileOther->nFlags & 0x100U) {
-          DRAW_CalcRoofLightGridOrtho(aFloorLightGrid6x6, nScreenX, nScreenY, *(int32_t*)pFloor, pFloor->nWindowBorderType);
+          DRAW_CalcRoofLightGridOrtho(nScreenX, nScreenY, *(int32_t*)pFloor, aFloorLightGrid6x6, pFloor->nWindowBorderType);
         } else {
           DRAW_CalcRoofLightOrtho(aFloorLightGrid6x6, nScreenX, nScreenY, nWorldX, nWorldY, 0, pFloor->nWindowBorderType, *(int32_t*)pFloor);
         }

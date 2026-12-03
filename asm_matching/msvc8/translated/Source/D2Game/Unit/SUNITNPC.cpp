@@ -192,69 +192,62 @@ namespace D2Game { namespace UNIT { namespace SUNITNPC {
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 0028534f
 void __fastcall SUNITNPC_InitNpcInventory(::SGAMEDATA * pGame, int32_t nNpcClassId, D2GameNpcStrc * nNpcUnit) {
-    uint32_t nCandidateSlot;
-    uint32_t nSearchSlot;
-    D2MercForHire* pSlotEntry;
-    int nSlotCount;
-    int nNameLast;
-    int nNpcUnit2;
-    D2GameNpcStrc* pDVar2 = nNpcUnit;
     if (nNpcUnit->sTrade.bHirelingsInitialized) {
       return;
     }
 
-    D2MercForHire* pNpcDataBlock = nNpcUnit->pHirelingSlots;
     nNpcUnit->sTrade.bHirelingsInitialized = 1;
-    if (pNpcDataBlock) {
+    if (nNpcUnit->pHirelingSlots) {
       return;
     }
 
-    pNpcDataBlock = (D2MercForHire*)D2_ALLOC_POOL_AT(pGame->pMemoryPool, sizeof(D2MercForHire) * 0x45, ".\\UNIT\\SUNITNPC.CPP", 0x6e);
-    pDVar2->pHirelingSlots = pNpcDataBlock;
-    memset(pNpcDataBlock, 0, sizeof(D2MercForHire) * 0x45);
-    D2SeedStrc* pNpcControl = sunitproxy::SUNITPROXY_GetNpcControl(pGame);
-    D2MercForHire* pNpcDataRaw = pDVar2->pHirelingSlots;
-    uint32_t nHirelingCount = PLAYER::PlayerPets::GetHirelingNamesAndSize(pGame, nNpcClassId, &nNpcUnit2, &nNameLast, nullptr);
+    nNpcUnit->pHirelingSlots = (D2MercForHire*)D2_ALLOC_POOL_AT(pGame->pMemoryPool, sizeof(D2MercForHire) * 0x45, ".\\UNIT\\SUNITNPC.CPP", 0x6e);
+    memset(nNpcUnit->pHirelingSlots, 0, sizeof(D2MercForHire) * 0x45);
+    D2SeedStrc* pSeed = sunitproxy::SUNITPROXY_GetNpcControl(pGame);
+    D2MercForHire* pSlots = nNpcUnit->pHirelingSlots;
+
+    int nNameFirst;
+    int nNameLast;
+    const int nHirelingCount = PLAYER::PlayerPets::GetHirelingNamesAndSize(pGame, nNpcClassId, &nNameFirst, &nNameLast, nullptr);
     if (nHirelingCount == -1) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a);
       exit(-1);
     }
-    if (nNpcUnit2 <= nNameLast) {
-      uint32_t DVar1;
-      nSlotCount = 0;
-      pSlotEntry = &pNpcDataRaw[0];
+
+    if (nNameFirst <= nNameLast) {
+      int nSlot = 0;
       do {
-        if (nSlotCount >= (int)nHirelingCount) {
+        if (nSlot >= nHirelingCount) {
           break;
         }
 
-        pSlotEntry->nNameStringId = (short int)nNpcUnit2 + (short int)nSlotCount;
-        DVar1 = D2_SeedRoll(pNpcControl);
-        pSlotEntry->nSeed = DVar1;
-        nSlotCount++;
-        pSlotEntry->bActive = 0;
-        pSlotEntry->field5_0xc = 0;
-        pSlotEntry++;
-      } while (nNpcUnit2 + nSlotCount <= (int)nNameLast);
+        pSlots[nSlot].nNameStringId = nNameFirst + nSlot;
+        pSlots[nSlot].nSeed = D2_SeedRoll(pSeed);
+        pSlots[nSlot].bActive = 0;
+        pSlots[nSlot].field5_0xc = 0;
+        ++nSlot;
+      } while (nNameFirst + nSlot <= nNameLast);
     }
 
-    nNpcUnit2 = 0x0;
-    do {
-      nCandidateSlot = D2Common::Seed::UNIT_GetModuloFromSeed(pNpcControl, nHirelingCount);
-      nSearchSlot = nCandidateSlot;
-      while (pNpcDataRaw[nSearchSlot].field5_0xc || pNpcDataRaw[nSearchSlot].bActive) {
-        nSearchSlot++;
-        if ((int)nSearchSlot >= (int)nHirelingCount) {
-          nSearchSlot = 0;
+    for (nNameFirst = 0; nNameFirst < 10; ++nNameFirst) {
+      int nSlot = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nHirelingCount);
+      const int nStartSlot = nSlot;
+      for (;;) {
+        if (!pSlots[nSlot].field5_0xc && !pSlots[nSlot].bActive) {
+          pSlots[nSlot].field5_0xc = 1;
+          break;
         }
-        if (nSearchSlot == nCandidateSlot) {
+
+        ++nSlot;
+        if (nSlot >= nHirelingCount) {
+          nSlot = 0;
+        }
+
+        if (nSlot == nStartSlot) {
           return;
         }
       }
-
-      pNpcDataRaw[nSearchSlot].field5_0xc = 1;
-      nNpcUnit2++;
-    } while (nNpcUnit2 < 10);
+    }
 }
 
 // Refreshes a repairable NPC item after a trade action. If the item is a throwable stackable, resets its quantity stat to max and notifies the client (0x3E). Handles cursor item state, and if not broken, resets durability to max and notifies the client. Side-effects: stat writes + net sends to pUnit's client.
@@ -836,56 +829,37 @@ void __fastcall SUNITNPC_GiveGoldOrDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 // Handles post-purchase NPC item refresh. For gamble mode (nBuyMode==2) with a personal NPC inventory, scans the player's carried items and refreshes the matching gamble item via SUNITNPC_RefreshNpcItem. Otherwise checks if the NPC can still sell the item; if not, refills the NPC's inventory slot via SUNITNPC_FillNpcInventory.
 // 1.14d mac: 002872d7
 void __fastcall SUNITNPC_RemovePurchasedItemFromStore(::SGAMEDATA * pGame, D2UnitStrc * pNpc, D2UnitStrc * pItem, D2UnitStrc * pPlayer, int32_t nTransactionType) {
-    D2UnitStrc* pFirstItem;
-    D2UnitStrc* pCarriedItem;
-    int nClientGUID;
     int nNpcIndex;
-    int* pNpcListNode;
-    D2UnitStrc* pUnitSave = pNpc;
-    ::SGAMEDATA* pGameSave = pGame;
     D2GameNpcStrc* pGameNpc = sunitproxy::GetGameNpcByUnit(pGame, pNpc, &nNpcIndex);
     if (pGameNpc->flags0x0C && nTransactionType == 2) {
-      D2NpcProxyInventoryStrc* pDVar1;
-      pDVar1 = pGameNpc->pProxyInventories;
-      if (!pPlayer) {
-        nClientGUID = -1;
-      } else {
-        nClientGUID = pPlayer->nUnitGUID;
+      D2NpcProxyInventoryStrc* pProxyInventory = pGameNpc->pProxyInventories;
+      const int nPlayerGUID = !pPlayer ? -1 : pPlayer->nUnitGUID;
+      while (pProxyInventory) {
+        if (pProxyInventory->nPlayerGUID == nPlayerGUID) {
+          break;
+        }
+
+        pProxyInventory = pProxyInventory->pNext;
       }
 
-      for (; pDVar1; pDVar1 = pDVar1->pNext) {
-        if (pDVar1->nPlayerGUID == nClientGUID) {
-          if (pDVar1->pInventory) {
-            pFirstItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pDVar1->pInventory);
-            pGame = pGameSave;
-            while (true) {
-              pGameSave = pGame;
-              if (!pFirstItem) {
-                break;
-              }
-
-              pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pFirstItem);
-              pFirstItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pFirstItem);
-              pNpc = pUnitSave;
-              pGame = pGameSave;
-              if (pCarriedItem == pItem) {
-                SUNITNPC_RefreshNpcItem(pPlayer, pUnitSave, pItem, pGameSave, 1);
-                return;
-              }
-            }
+      if (pProxyInventory && pProxyInventory->pInventory) {
+        D2UnitStrc* pInvItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pProxyInventory->pInventory);
+        while (pInvItem) {
+          D2UnitStrc* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvItem);
+          D2UnitStrc* pNextItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pInvItem);
+          if (pCarriedItem == pItem) {
+            SUNITNPC_RefreshNpcItem(pPlayer, pNpc, pItem, pGame, 1);
+            return;
           }
 
-          break;
+          pInvItem = pNextItem;
         }
       }
     }
 
-    bool bVar2 = SUNITNPC_CheckNpcCanSellItem(pGame, pNpc, pItem);
-    if (bVar2) {
-      return;
+    if (!SUNITNPC_CheckNpcCanSellItem(pGame, pNpc, pItem)) {
+      SUNITNPC_RemoveStoreItem(pNpc, pItem, pGame, 1);
     }
-
-    SUNITNPC_RemoveStoreItem(pNpc, pItem, pGame, 1);
 }
 
 // Checks the hireling slot array for an NPC (indexed by nNpcClassId via D2HirelingTxt name range). If all slots with valid entries are unfilled (count==0), frees the slot array, clears the pointer and a flags byte, then re-initialises the NPC's hireling inventory via SUNITNPC_InitNpcInventory. Halts if the hireling entry or name range is invalid.

@@ -11,7 +11,6 @@
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
-#include "Source/D2Client/Game/RosterPets.data.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -31,7 +30,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2RosterPetStrc) == 0x34, "D2_NEW_A
 
 
 namespace D2Client { namespace GAME { namespace RosterPets {
-D2RosterPetStrc * pRosterPet = 0; D2_GLOBAL_GUARD(pRosterPet, "D2Client::GAME::RosterPets::pRosterPet");
+static D2RosterPetStrc * pRosterPet = 0; D2_STATIC_GUARD(pRosterPet, "D2Client::GAME::RosterPets::pRosterPet");
 }}} // namespace D2Client::GAME::RosterPets
 
 namespace D2Client { namespace GAME { namespace RosterPets {
@@ -95,37 +94,29 @@ static void __fastcall ROSTERPETS_RemoveRosterPetsBySkillID(int32_t nRosterGUID)
 // @sourcefile .\GAME\RosterPets.cpp
 // 1.14d mac: 00076396
 void __fastcall AddRosterPet(int32_t nRosterGUID, int32_t nOwnerGUID, int32_t nSkillId, int32_t nRosterType) {
-    D2RosterPetStrc* pRosterPet;
-    D2RosterPetStrc* pExisting = RosterPets::pRosterPet;
     if (nSkillId == 7) {
       ROSTERPETS_RemoveRosterPetsBySkillID(nRosterGUID);
-      pExisting = RosterPets::pRosterPet;
     }
 
-    while (true) {
-      if (!pExisting) {
-        pRosterPet = D2_NEW_AT(D2RosterPetStrc, ".\\GAME\\RosterPets.cpp", 0x7a);
-        memset(pRosterPet, 0, sizeof(*pRosterPet));
-        pRosterPet->nRosterGUID = nRosterGUID;
-        pRosterPet->nOwnerGUID = nOwnerGUID;
+    for (D2RosterPetStrc* pRosterPet = RosterPets::pRosterPet; pRosterPet; pRosterPet = pRosterPet->pNext) {
+      if (pRosterPet->nRosterGUID == nRosterGUID) {
         pRosterPet->nSkillID = nSkillId;
+        pRosterPet->nOwnerGUID = nOwnerGUID;
         pRosterPet->nRosterClass = nRosterType;
-        pRosterPet->nHpPercent = 100;
-        pRosterPet->pNext = RosterPets::pRosterPet;
-        RosterPets::pRosterPet = pRosterPet;
+        pRosterPet->bRemoved = 0;
         return;
       }
-      if (pExisting->nRosterGUID == nRosterGUID) {
-        break;
-      }
-
-      pExisting = pExisting->pNext;
     }
 
-    pExisting->nSkillID = nSkillId;
-    pExisting->nOwnerGUID = nOwnerGUID;
-    pExisting->nRosterClass = nRosterType;
-    pExisting->bRemoved = 0;
+    D2RosterPetStrc* pNewPet = D2_NEW_AT(D2RosterPetStrc, ".\\GAME\\RosterPets.cpp", 0x7a);
+    memset(pNewPet, 0, sizeof(*pNewPet));
+    pNewPet->nRosterGUID = nRosterGUID;
+    pNewPet->nOwnerGUID = nOwnerGUID;
+    pNewPet->nSkillID = nSkillId;
+    pNewPet->nRosterClass = nRosterType;
+    pNewPet->nHpPercent = 100;
+    pNewPet->pNext = RosterPets::pRosterPet;
+    RosterPets::pRosterPet = pNewPet;
 }
 
 // Registers a pet or mercenary in the client-side roster pet list. For skillID 7 (merc), first removes any existing merc for the owner, then adds the pet entry and populates seed/owner fields from pMercArg. If the merc unit already exists in the world, initializes it via MERC_InitializeFromPacket, marks it attackable, sets up its light map, and flags it for update.

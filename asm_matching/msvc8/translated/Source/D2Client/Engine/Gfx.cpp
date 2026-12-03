@@ -941,77 +941,56 @@ static BOOL __stdcall GFX_FindOrEvictGfxInfoEntry(int32_t nWeaponParam, D2GfxInf
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00069668
 static uint8_t * __stdcall GFX_LoadCompositCof(uint8_t * * pnOutCofData, uint32_t nAnimMode, D2UnitStrc * pUnit) {
-    BOOL BVar1;
+    int nWeaponParam = 0;
+    char szCofPath[260] = {0};
+    if (!GfxUtil::GFXUTIL_IsValidUnitType(pUnit)) {
+      return nullptr;
+    }
+
+    D2UnitStrc* pOwner;
     D2InventoryStrc* pInventory;
-    D2GfxInfoUnkStrc* pNewEntry;
-    eD2UnitType eUnitType;
-    int* pCofData;
-    D2CofCacheStrc* pTextureCache;
-    uint32_t nAnimModeCopy;
-    char szCofPath[260];
-    int nWeaponParam;
-    nWeaponParam = 0;
-    szCofPath[0] = '\0';
-    memset(szCofPath + 1, 0, sizeof(szCofPath) - 1);
-    int bResult;
-    bResult = GfxUtil::GFXUTIL_IsValidUnitType(pUnit);
-    if (!bResult) {
-      return nullptr;
-    }
-    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit)) {
-      D2UnitStrc* pOwner;
-      BVar1 = D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25);
-      if (BVar1) {
-        pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
-        if (pOwner) {
-          pInventory = pOwner->pInventory;
-          goto load_cof;
-        }
-      }
+    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
+      pInventory = pOwner->pInventory;
+    } else {
+      pInventory = pUnit->pInventory;
     }
 
-    pInventory = pUnit->pInventory;
-    load_cof:
-    nAnimModeCopy = nAnimMode;
     D2Common::COMPOSIT::Composit::COMPOSIT_GetCofPathWithTransform(pUnit, szCofPath, &nWeaponParam, 1, 1, pInventory, nAnimMode);
-    D2GfxInfoStrc* pGfxInfoEntry = szCofPath[0] != '\0' ? UNIT::CUnit::GetGfxInfo(pUnit) : 0;
-    if (!pGfxInfoEntry) {
+    if (!szCofPath[0]) {
       return nullptr;
     }
 
-    BVar1 = GFX_FindOrEvictGfxInfoEntry(nWeaponParam, (D2GfxInfoUnkStrc**)&pnOutCofData, pnOutCofData, pUnit, nAnimModeCopy);
-    if (BVar1) {
-      pNewEntry = D2_NEW_AT(D2GfxInfoUnkStrc, ".\\ENGINE\\Gfx.cpp", 0x434);
+    D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
+    if (!pGfxInfo) {
+      return nullptr;
+    }
+
+    if (GFX_FindOrEvictGfxInfoEntry(nWeaponParam, (D2GfxInfoUnkStrc**)&pnOutCofData, pnOutCofData, pUnit, nAnimMode)) {
+      D2GfxInfoUnkStrc* pNewEntry = D2_NEW_AT(D2GfxInfoUnkStrc, ".\\ENGINE\\Gfx.cpp", 0x434);
       if (!pNewEntry) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x435);
         exit(-1);
       }
 
       memset(pNewEntry, 0, sizeof(*pNewEntry));
-      eUnitType = Source::ClientEngine::CLIENT_GetEffectiveUnitType(pUnit);
-      pTextureCache = &gPlayerCofCache;
-      if (eUnitType != UNIT_PLAYER) {
-        pTextureCache = &gMonsterCofCache;
-      }
 
-      pCofData = (int*)GFX_FindTextureInCache(pTextureCache, szCofPath);
-      if (!pCofData) {
-        pCofData = (int*)GFX_LoadCofFile(pTextureCache, szCofPath);
-        if (!(D2CofTextureCacheEntryStrc*)pCofData) {
+      D2CofCacheStrc* pCofCache = Source::ClientEngine::CLIENT_GetEffectiveUnitType(pUnit) == UNIT_PLAYER ? &gPlayerCofCache : &gMonsterCofCache;
+      D2CofTextureCacheEntryStrc* pCofEntry = (D2CofTextureCacheEntryStrc*)GFX_FindTextureInCache(pCofCache, szCofPath);
+      if (!pCofEntry) {
+        pCofEntry = (D2CofTextureCacheEntryStrc*)GFX_LoadCofFile(pCofCache, szCofPath);
+        if (!pCofEntry) {
           return nullptr;
         }
       }
 
       pNewEntry->nAnimMode = nAnimMode;
       pNewEntry->nWeaponParam = nWeaponParam;
-      pNewEntry->pCofDataArray = (D2CofTextureCacheEntryStrc*)pCofData;
-      pNewEntry->pNext = pGfxInfoEntry->pGfxInfoUnk;
-      pGfxInfoEntry->pGfxInfoUnk = pNewEntry;
-      nAnimModeCopy = nAnimMode;
+      pNewEntry->pCofDataArray = pCofEntry;
+      pNewEntry->pNext = pGfxInfo->pGfxInfoUnk;
+      pGfxInfo->pGfxInfoUnk = pNewEntry;
     }
 
-    uint8_t* pGfxCofData = GFX_GetGfxInfoCofData(pUnit, nAnimModeCopy);
-    return pGfxCofData;
+    return GFX_GetGfxInfoCofData(pUnit, nAnimMode);
 }
 
 using ::D2Common::Units::GetTypeInline;
@@ -3240,100 +3219,59 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00065d21
 BOOL __fastcall GFX_DrawUnitColoredShape(D2UnitStrc * pUnit) {
-    uint8_t byHealthColor;
-    uint32_t nBorderType;
-    int nBorderAdj;
-    BOOL pOnScreen;
-    D2GfxDataStrc sGfxData;
-    int nFrameResult;
-    int nFrameMetricY;
-    int32_t nFrameMetricX;
-    int nClassId;
-    uint8_t nDirection;
-    int32_t nWorldOffsetY;
-    int32_t nTargetY;
-    int32_t bParamsAssigned;
-    int nDrawY;
-    nDrawY = 0;
-    int nOffsetY;
-    nOffsetY = 0;
-    eD2UnitType eUnitType;
-    eUnitType = UNIT_COUNT;
-    if (pUnit) {
-      eUnitType = pUnit->eUnitType;
-      nClassId = pUnit->nClassId;
-    } else {
-      nClassId = -1;
-    }
-
-    int32_t nSeqMode;
-    nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
+    int nOffsetX = 0;
+    int nOffsetY = 0;
+    eD2UnitType eUnitType = GetTypeInline(pUnit);
+    int nClassId = GetClassIdInline(pUnit);
+    int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x9b6);
-    uint32_t nPerspActive;
-    nPerspActive = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    const uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
     if (eUnitType == UNIT_OBJECT) {
-      D2ObjectsTxt* pObjectsTxt;
-      pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
+      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
       if (!pObjectsTxt) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9be);
         exit(-1);
       }
+
       if (!pObjectsTxt->Draw || !pObjectsTxt->BlocksLight[nSeqMode]) {
         return 0;
       }
 
       nOffsetY = pObjectsTxt->Yoffset;
-      nDrawY = pObjectsTxt->Xoffset;
+      nOffsetX = pObjectsTxt->Xoffset;
     }
 
-    int32_t nWorldOffsetX;
-    nWorldOffsetX = UI::Path::DRAW_GetWorldOffsetX();
-    int32_t nDrawX;
-    nDrawX = D2Common::Units::GetScreenX(pUnit);
-    nDrawX += nDrawY - nWorldOffsetX;
-    nWorldOffsetY = UI::Path::DRAW_GetWorldOffsetY();
-    nOffsetY -= nWorldOffsetY;
-    nTargetY = D2Common::Units::GetScreenY(pUnit);
-    nDrawY = nTargetY + nOffsetY;
-    if (nPerspActive) {
-      nBorderType = UI::Path::DRAW_GetTypeOfBorder();
-      switch (nBorderType) {
+    int nDrawX = nOffsetX - UI::Path::DRAW_GetWorldOffsetX() + D2Common::Units::GetScreenX(pUnit);
+    int nDrawY = nOffsetY - UI::Path::DRAW_GetWorldOffsetY() + D2Common::Units::GetScreenY(pUnit);
+    if (bPerspective) {
+      switch (UI::Path::DRAW_GetTypeOfBorder()) {
         case 1:
-          {
-            nBorderAdj = -(UI::ui::ScreenSizeX / 4);
-            break;
-          }
-        default:
-          {
-            goto draw_shape;
-          }
+          nDrawX += -(UI::ui::ScreenSizeX / 4);
+          break;
+
         case 2:
-          {
-            nBorderAdj = UI::ui::ScreenSizeX / 4;
-            break;
-          }
+          nDrawX += UI::ui::ScreenSizeX / 4;
+          break;
       }
-
-      nDrawX += nBorderAdj;
     }
 
-    draw_shape:
-    pOnScreen = GFX_IsUnitOnScreen(pUnit, nDrawX, nDrawY, 0, 0);
-    if (!pOnScreen) {
+    if (!GFX_IsUnitOnScreen(pUnit, nDrawX, nDrawY, 0, 0)) {
       return 0;
     }
 
-    byHealthColor = GFX_GetUnitHealthBarColor(pUnit);
-    nPerspActive = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&nPerspActive + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)byHealthColor);
-    nDirection = D2Common::Units::GetDirection(pUnit);
-    D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrameMetricX, &nFrameMetricY);
+    const uint8_t nHealthColor = GFX_GetUnitHealthBarColor(pUnit);
+    const uint8_t nDirection = D2Common::Units::GetDirection(pUnit);
+    int32_t nFrame;
+    int nFrameCount;
+    D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrame, &nFrameCount);
+    D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
-    bParamsAssigned = GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, (uint32_t)nDirection, nFrameMetricX, &nFrameResult, '\x01', -1);
-    if (!bParamsAssigned) {
+    int nFrameResult;
+    if (!GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, nDirection, nFrame, &nFrameResult, 1, -1)) {
       return 0;
     }
 
-    D2gfx::D2GFX::D2GFX_DrawImageColoredShape(&sGfxData, nDrawX, nDrawY, (uint8_t)nPerspActive);
+    D2gfx::D2GFX::D2GFX_DrawImageColoredShape(&sGfxData, nDrawX, nDrawY, nHealthColor);
     return 1;
 }
 
