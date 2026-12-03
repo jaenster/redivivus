@@ -19,6 +19,7 @@ const c = @import("c");
 const cli = @import("cli.zig");
 const proc = @import("proc.zig");
 const util = @import("util.zig");
+const flagtable = @import("flagtable.zig");
 
 const gpa = util.gpa;
 
@@ -76,25 +77,6 @@ fn host(winpath: []const u8) ![]const u8 {
 fn dirOf(rel: []const u8) []const u8 {
     const i = std.mem.lastIndexOfScalar(u8, rel, '/') orelse return "";
     return rel[0..i];
-}
-
-const FlagRow = struct { prefix: []const u8, flags: []const u8 };
-
-fn loadFlags(tsv: []const u8) ![]FlagRow {
-    var rows: std.ArrayList(FlagRow) = .empty;
-    var it = util.Lines{ .data = try proc.universalNewlines(try util.readFile(tsv)) };
-    while (it.next()) |line| {
-        if (std.mem.startsWith(u8, line, "#") or util.strip(line).len == 0) continue;
-        const parts = try util.split(line, '\t');
-        try rows.append(gpa, .{ .prefix = parts[0], .flags = if (parts.len > 1) parts[1] else "" });
-    }
-    const S = struct {
-        fn lt(_: void, a: FlagRow, b: FlagRow) bool {
-            return a.prefix.len > b.prefix.len;
-        }
-    };
-    std.mem.sort(FlagRow, rows.items, {}, S.lt);
-    return rows.items;
 }
 
 const Batch = struct { dir: []const u8, flags: []const u8, part: []const []const u8 };
@@ -219,7 +201,7 @@ fn compileMain(args: []const []const u8) !void {
     const patterns = p.pos[2..];
     const src = try proc.realpath(p.pos[0]);
     const out = try proc.realpath(p.pos[1]);
-    const flags_table = try loadFlags(try util.join(oracle, "flags.tsv"));
+    const flags_table = try flagtable.load(try util.join(oracle, "flags.tsv"), util.dirname(util.dirname(try proc.realpath(oracle))));
 
     // The TUs (sorted) and every directory holding a header.
     const Walk = struct {
@@ -267,11 +249,8 @@ fn compileMain(args: []const []const u8) !void {
     const Group = struct { dir: []const u8, flags: []const u8, items: std.ArrayList([]const u8) };
     var groups: std.ArrayList(Group) = .empty;
     for (tus) |rel| {
-        var extra: []const u8 = "";
-        for (flags_table) |row| if (std.mem.startsWith(u8, rel, row.prefix)) {
-            extra = row.flags;
-            break;
-        };
+        // A module's flags, but /GL: this count compiles objects, never links them.
+        const extra = try flagtable.withoutGL(try flags_table.flagsOf(rel));
         const d = dirOf(rel);
         var found: ?*Group = null;
         for (groups.items) |*g| if (std.mem.eql(u8, g.dir, d) and std.mem.eql(u8, g.flags, extra)) {

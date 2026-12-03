@@ -33,7 +33,9 @@
 3	Source/D2Client/Game/PalShift.cpp
 3	Source/D2Client/Game/Rendering.cpp
 3	Source/D2Client/Game/SCmd.cpp
+1	Source/D2Client/Game/Sound.cpp
 8	Source/D2Client/Game/View.cpp
+2	Source/D2Client/Game/Wall2.cpp
 20	Source/D2Client/UI/Automap.cpp
 8	Source/D2Client/UI/Chat.cpp
 23	Source/D2Client/UI/CmdTbl.cpp
@@ -57,7 +59,6 @@
 1	Source/D2Client/UI/npcmenu.cpp
 14	Source/D2Client/UI/ui.cpp
 21	Source/D2Client/Unit/Item.cpp
-1	Source/D2Client/Unit/Missile.cpp
 1	Source/D2Client/Unit/PlrSkills.cpp
 2	Source/D2Client/Unit/UnitMode.cpp
 1	Source/D2Client/Unit/UnitSnd.cpp
@@ -167,6 +168,7 @@
 1	Source/D2gfx/Src/D2GFX.cpp
 12	Source/Fog/Debug.cpp
 1	Source/Fog/Skills.cpp
+1	Source/Fog/Source/SFile.cpp
 1	Source/Fog/Source/SSComp.cpp
 1	Source/Fog/Src/AsyncData.cpp
 1	Source/Fog/Src/D2QSSocket.cpp
@@ -180,7 +182,7 @@
 2	Source/Storm/Source/SBig.cpp
 1	Source/Storm/Source/SComp.cpp
 1	Source/Storm/Source/SEVT.cpp
-8	Source/Storm/Source/SFile.cpp
+12	Source/Storm/Source/SFile.cpp
 1	Source/Storm/Source/SMem.cpp
 1	Source/Storm/Source/SSTR.cpp
 1	Source/StormMac/Win32Mac/Source/Win32/Win32_Process.cpp

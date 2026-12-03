@@ -5,7 +5,8 @@
 //      SMemZero/SMemFill/SMemCopy/SMemAlloc/SMemReAlloc, D2_ALLOC_AT/D2_ALLOC_POOL_AT/
 //      D2_REALLOC_POOL_AT and Fog::Memory::Alloc*Memory (a literal >= 2 outside sizeof()).
 //  (b) byte-offset pointer arithmetic whose result is reinterpreted as another type:
-//      (T*)((char*)p + 0x24), *(T*)((uint8_t*)&x + 8), (T*)((intptr_t)p + 0x10), ((char*)p)[0x24].
+//      (T*)((char*)p + 0x24), *(T*)((uint8_t*)&x + 8), (T*)((intptr_t)p + 0x10), ((char*)p)[0x24],
+//      and (T*)(n + 0x20) where this file declares n as a pointer-width integer (intptr_t n).
 //  (c) byte strides: (char*)p + i * 0x18, and `p += 0x18` on a pointer this file declares as a
 //      byte pointer (char/uint8_t/BYTE/unsigned char).
 //
@@ -199,6 +200,16 @@ function lintFile(raw) {
       const r2 = new RegExp(`^\\s*\\+\\s*\\(?\\s*[A-Za-z_][\\w.\\->]*\\s*\\*\\s*(${LIT})(?![\\w.])`).exec(s.slice(opEnd, opEnd + 60));
       if (r2 && litVal(r2[1]) >= 2) hit('c', m.index, r2[1], 'int-cast index stride');
     }
+  }
+  // (b) (T*)(n + LIT) on a pointer-width integer this file declares (intptr_t n): a pointer
+  //     carried in an integer and walked by 1.14d's field offsets
+  {
+    const intPtrs = new Set();
+    const dre = /\b(?:intptr_t|uintptr_t|INT_PTR|UINT_PTR|DWORD_PTR|LONG_PTR|ULONG_PTR)\s+([A-Za-z_]\w*)\s*(?=[=;,)])/g;
+    let m;
+    while ((m = dre.exec(s))) intPtrs.add(m[1]);
+    const re = new RegExp(`\\(\\s*(?:const\\s+)?(?:struct\\s+|class\\s+)?[A-Za-z_][\\w:<>]*\\s*\\*+\\s*\\)\\s*\\(\\s*([A-Za-z_]\\w*)\\s*[+-]\\s*(${LIT})(?![\\w.])\\s*\\)`, 'g');
+    while ((m = re.exec(s))) if (intPtrs.has(m[1]) && litVal(m[2]) > 0) hit('b', m.index, m[2], `int-held pointer ${m[1]} + ${m[2]}`);
   }
   // (c) p += LIT on a byte pointer declared in this file
   {
