@@ -512,77 +512,51 @@ static void GFX_SyncStateOverlayPriority(D2GfxUnknown_0xa8 * pOverlay, D2GfxInfo
 
 // 1.14d mac: 000643c0
 static void __stdcall GFX_RemoveStateOverlayAndReprioritize(D2UnitStrc * pUnit, D2GfxInfoStrc * pGfxInfo, D2GfxUnknown_0xa8 * pOverlay) {
-    BOOL _bHasHideState;
-    D2GfxUnknown_0xa8* pDVar1;
-    bool bHasHideState;
-    int32_t nStateUnused;
-    eD2States eState;
-    eState = pOverlay->nStatePriorityValue;
-    BOOL eOldState;
-    eOldState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, eState);
-    if (eOldState) {
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
+    int nState = pOverlay->nStatePriorityValue;
+    BOOL bHasState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, nState);
+    if (bHasState) {
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, nState, 0);
     }
 
-    _bHasHideState = D2Common::DATATBLS::ItemStats::STATES_HasAuraFlagState(pUnit);
-    if (!_bHasHideState) {
+    if (!D2Common::DATATBLS::ItemStats::STATES_HasAuraFlagState(pUnit)) {
       pOverlay->nValue0 = 0;
-      if (eOldState) {
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 1);
-        if (eOldState) {
-          D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 1);
+      if (bHasState) {
+        D2Common::DATATBLS::ItemStats::SetState(pUnit, nState, 1);
+      }
+    }
+
+    if (bHasState) {
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, nState, 1);
+    }
+
+    for (D2GfxUnknown_0xa8* pCur = pGfxInfo->pOverlayList; pCur; pCur = pCur->pNext) {
+      if (pCur->nStatePriorityValue == nState && pCur->nOverlayType == 8) {
+        *(uint32_t*)&pCur->field_0x3c = 0;
+        pCur->nValue0 = -1;
+      }
+    }
+
+    int nNextHigher = 0;
+    int nLowest = 0;
+    for (D2GfxUnknown_0xa8* pCur = pGfxInfo->pOverlayList; pCur; pCur = pCur->pNext) {
+      if (pCur->nOverlayType == 8) {
+        if ((!nNextHigher || (int)pCur->nStatePriorityValue < nNextHigher) && (int)pCur->nStatePriorityValue > nState) {
+          nNextHigher = pCur->nStatePriorityValue;
+        }
+        if (!nLowest || (int)pCur->nStatePriorityValue < nLowest) {
+          nLowest = pCur->nStatePriorityValue;
         }
       }
-    } else {
-      if (eOldState) {
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 1);
-      }
     }
 
-    for (pDVar1 = pGfxInfo->pOverlayList; pDVar1; pDVar1 = pDVar1->pNext) {
-      if (pDVar1->nStatePriorityValue == eState && pDVar1->nOverlayType == 8) {
-        *(uint32_t*)&pDVar1->field_0x3c = 0;
-        pDVar1->nValue0 = -1;
-      }
+    if (!nNextHigher) {
+      nNextHigher = nLowest;
     }
 
-    D2GfxUnknown_0xa8* pHead;
-    pHead = pGfxInfo->pOverlayList;
-    uint32_t nNextHigher;
-    nNextHigher = 0;
-    uint32_t nLowest;
-    nLowest = 0;
-    D2GfxUnknown_0xa8* pCur;
-    pCur = pHead;
-    if (pHead) {
-      uint32_t nState;
-      do {
-        if (pCur->nOverlayType == 8) {
-          if (!nNextHigher || (nState = pCur->nStatePriorityValue , (int)nState < (int)nNextHigher)) {
-            nState = pCur->nStatePriorityValue;
-            if ((int)nState > (int)eState) {
-              nNextHigher = nState;
-            }
-          }
-          if (!nLowest || (int)nState < (int)nLowest) {
-            nLowest = nState;
-          }
-        }
-
-        pCur = pCur->pNext;
-      } while (pCur);
-
-      if (nNextHigher) {
-        goto enable_next_overlay;
-      }
-    }
-
-    nNextHigher = nLowest;
-    enable_next_overlay:
-    for (; pHead; pHead = pHead->pNext) {
-      if (pHead->nStatePriorityValue == nNextHigher && pHead->nOverlayType == 8) {
-        *(uint32_t*)&pHead->field_0x3c = 1;
-        pHead->nValue0 = 0;
+    for (D2GfxUnknown_0xa8* pCur = pGfxInfo->pOverlayList; pCur; pCur = pCur->pNext) {
+      if (pCur->nStatePriorityValue == nNextHigher && pCur->nOverlayType == 8) {
+        *(uint32_t*)&pCur->field_0x3c = 1;
+        pCur->nValue0 = 0;
       }
     }
 }
@@ -1564,7 +1538,6 @@ void GFX_FreeMonsterCofCache() {
 }
 
 static void __stdcall GFX_BuildMonsterCofPath(uint32_t nModeId, LPSTR szOutputPath, int * pnComponentCode, int32_t nMonsterClassId) {
-    // Static local variables (originally global data)
     static D2CofPathOverrideStrc gnMonsterCofPathBuildTotalItems[1] = {
     {
         /* .dwToken = */ 0x20206867,
@@ -1573,64 +1546,54 @@ static void __stdcall GFX_BuildMonsterCofPath(uint32_t nModeId, LPSTR szOutputPa
 }; D2_STATIC_GUARD(gnMonsterCofPathBuildTotalItems, "D2Client::Engine::Gfx::GFX_BuildMonsterCofPath::gnMonsterCofPathBuildTotalItems");
     static uint32_t gnMonsterCofPathCount = 0x1; D2_STATIC_GUARD(gnMonsterCofPathCount, "D2Client::Engine::Gfx::GFX_BuildMonsterCofPath::gnMonsterCofPathCount");
 
-    uint32_t nPathIndex;
-    char szMonStatsCode[4];
-    char szAnimToken[4];
-    char szCompToken[4];
-    char szMonCode[4];
-    D2MonStatsTxt* pMonStats = nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterClassId : nullptr;
-    if (!pMonStats) {
+    if (!D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonsterClassId)) {
       return;
     }
 
-    int nMonStatsExId = (int)pMonStats->MonStatsEx;
+    int nMonStatsExId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonsterClassId)->MonStatsEx;
     D2MonStats2Txt* pMonStatsEx = nMonStatsExId >= 0 && nMonStatsExId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsExId : nullptr;
     if (!pMonStatsEx) {
       return;
     }
 
-    uint32_t dwCodeChars = *(uint32_t*)pMonStats->Code;
-    szMonStatsCode[0] = (char)dwCodeChars;
+    uint32_t dwMonCode = *(uint32_t*)D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonsterClassId)->Code;
     D2MonModeTxt* pMonMode = D2Common::DATATBLS::TokTbls::TxtGetMonModeLine(nModeId, 1);
     if (!pMonMode) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xe86);
       exit(-1);
     }
 
-    uint32_t dwTokenChars = *(uint32_t*)pMonMode->token;
-    if (!nModeId || nModeId == 0xc) {
-      if (pMonStatsEx->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
-        *pnComponentCode = pMonStatsEx->BaseW;
-      } else {
-        *pnComponentCode = 0x20687468;
-      }
-    } else {
+    uint32_t dwToken = *(uint32_t*)pMonMode->token;
+    if (nModeId && nModeId != 0xc) {
       *pnComponentCode = pMonStatsEx->BaseW;
+    } else if (pMonStatsEx->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[0]) {
+      *pnComponentCode = pMonStatsEx->BaseW;
+    } else {
+      *pnComponentCode = 0x20687468;
     }
 
-    for (nPathIndex = 0; nPathIndex < gnMonsterCofPathCount; nPathIndex++) {
+    for (uint32_t nPathIndex = 0; nPathIndex < gnMonsterCofPathCount; nPathIndex++) {
       if (nModeId == gnMonsterCofPathBuildTotalItems[nPathIndex].nMode) {
-        dwTokenChars = gnMonsterCofPathBuildTotalItems[nPathIndex].dwToken;
+        dwToken = gnMonsterCofPathBuildTotalItems[nPathIndex].dwToken;
       }
     }
 
+    char szAnimToken[4];
+    char szCompToken[4];
+    char szMonCode[4];
+    szCompToken[0] = ((uint8_t*)pnComponentCode)[0] == ' ' ? 0 : ((uint8_t*)pnComponentCode)[0];
+    szCompToken[1] = ((uint8_t*)pnComponentCode)[1] == ' ' ? 0 : ((uint8_t*)pnComponentCode)[1];
+    szCompToken[2] = ((uint8_t*)pnComponentCode)[2] == ' ' ? 0 : ((uint8_t*)pnComponentCode)[2];
     szCompToken[3] = '\0';
+    szMonCode[0] = ((uint8_t*)&dwMonCode)[0] == ' ' ? 0 : ((uint8_t*)&dwMonCode)[0];
+    szMonCode[1] = ((uint8_t*)&dwMonCode)[1] == ' ' ? 0 : ((uint8_t*)&dwMonCode)[1];
+    szMonCode[2] = ((uint8_t*)&dwMonCode)[2] == ' ' ? 0 : ((uint8_t*)&dwMonCode)[2];
     szMonCode[3] = '\0';
+    szAnimToken[0] = (uint8_t)dwToken == ' ' ? 0 : (uint8_t)dwToken;
+    szAnimToken[1] = (uint8_t)(dwToken >> 8) == ' ' ? 0 : (uint8_t)(dwToken >> 8);
+    szAnimToken[2] = (uint8_t)(dwToken >> 16) == ' ' ? 0 : (uint8_t)(dwToken >> 16);
     szAnimToken[3] = '\0';
-    szCompToken[0] = (uint8_t)*pnComponentCode == 0x20 ? 0 : (uint8_t)*pnComponentCode;
-    szCompToken[1] = ((uint8_t*)pnComponentCode)[1] == 0x20 ? 0 : ((uint8_t*)pnComponentCode)[1];
-    szCompToken[2] = ((uint8_t*)pnComponentCode)[2] == 0x20 ? 0 : ((uint8_t*)pnComponentCode)[2];
-    szMonCode[0] = szMonStatsCode[0] == ' ' ? 0 : szMonStatsCode[0];
-    uint8_t byChar = (uint8_t)((uint32_t)dwCodeChars >> 8);
-    szMonCode[1] = byChar == 0x20 ? 0 : byChar;
-    byChar = (uint8_t)((uint32_t)dwCodeChars >> 0x10);
-    szMonCode[2] = byChar == 0x20 ? 0 : byChar;
-    szAnimToken[0] = (uint8_t)dwTokenChars == 0x20 ? 0 : (uint8_t)dwTokenChars;
-    byChar = (uint8_t)(dwTokenChars >> 8);
-    szAnimToken[1] = byChar == 0x20 ? 0 : byChar;
-    byChar = (uint8_t)(dwTokenChars >> 0x10);
-    szAnimToken[2] = byChar == 0x20 ? 0 : byChar;
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szOutputPath, "%s\\%s\\COF\\%s%s%s.COF", "DATA\\GLOBAL\\MONSTERS", szMonCode, szMonCode, szAnimToken, szCompToken);
+    wsprintfA(szOutputPath, "%s\\%s\\COF\\%s%s%s.COF", "DATA\\GLOBAL\\MONSTERS", szMonCode, szMonCode, szAnimToken, szCompToken);
 }
 
 static void __stdcall GFX_PrecacheMonsterCofSprites(D2MonStatsTxt * pMonStatsTxt, uint32_t nModeId, int32_t bSync, D2MonCofComponentTableStrc * pComponentTable) {

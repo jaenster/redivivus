@@ -241,141 +241,89 @@ void __fastcall PARTICLE_ClearLifetimeFlag(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 0006be07
 void __stdcall PARTICLE_UpdatePosition(D2UnitStrc * pUnit) {
-    int _bySpriteLayer;
-    int* pX;
-    int* pY;
-    eD2UnitType eUnitType;
-    int nOffsetX1;
-    uint8_t bySpriteLayer;
-    int nOffsetX0;
-    int32_t nSpriteOffsetY;
-    int32_t nSpriteOffsetX;
-    int32_t nErrorLine;
-    int nOffsetY0;
-    D2ParticleStrc* pParticle;
-    pParticle = Gfx::GetParticleFromUnit(pUnit);
-    if (!pParticle) {
+    D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
+    if (!pParticle || pParticle->nFlags & 1) {
       return;
     }
 
-    uint32_t nFlags;
-    nFlags = pParticle->nFlags;
-    if (nFlags & 1) {
-      return;
-    }
+    pParticle->nPosX += pParticle->pOffsets[0].nOffsetX;
+    pParticle->pOffsets[0].nOffsetX += pParticle->pOffsets[1].nOffsetX;
+    pParticle->nPosY += pParticle->pOffsets[0].nOffsetY;
+    pParticle->pOffsets[0].nOffsetY += pParticle->pOffsets[1].nOffsetY;
+    pParticle->nPosZ += pParticle->pOffsets[0].nOffsetZ;
+    pParticle->pOffsets[0].nOffsetZ += pParticle->pOffsets[1].nOffsetZ;
 
-    _bySpriteLayer = pParticle->pOffsets[0].nOffsetX;
-    int nOffset;
-    nOffset = pParticle->pOffsets[1].nOffsetX;
-    pParticle->nPosX += _bySpriteLayer;
-    nOffsetY0 = pParticle->pOffsets[0].nOffsetY;
-    pParticle->nPosY += nOffsetY0;
-    pX = &pParticle->nPosX;
-    pParticle->pOffsets[0].nOffsetX = nOffset + _bySpriteLayer;
-    _bySpriteLayer = pParticle->pOffsets[1].nOffsetY;
-    nOffset = pParticle->pOffsets[0].nOffsetZ;
-    pParticle->nPosZ += nOffset;
-    pY = &pParticle->nPosY;
-    pParticle->pOffsets[0].nOffsetY = _bySpriteLayer + nOffsetY0;
-    nOffsetX1 = nOffset + pParticle->pOffsets[1].nOffsetZ;
-    pParticle->pOffsets[0].nOffsetZ = nOffsetX1;
-    if (nFlags & 2) {
+    if (pParticle->nFlags & 2) {
       if (pParticle->nBounceCount) {
         pParticle->nBounceCount--;
       } else {
-        pParticle->nFlags = nFlags | 1;
-        *pX = 0;
-        *pY = 0;
+        pParticle->nFlags |= 1;
+        pParticle->nPosX = 0;
+        pParticle->nPosY = 0;
       }
     }
 
-    nFlags = pParticle->nFlags;
+    uint32_t nFlags = pParticle->nFlags;
     if (nFlags & 4) {
-      if (pParticle->nPosZ >> 0xb > pParticle->pOffsets[2].nOffsetZ) {
-        goto project_to_screen;
-      }
-
-      pParticle->pOffsets[0].nOffsetZ = pParticle->nZAnimScale * nOffsetX1 / -100;
-      pParticle->nPosZ = pParticle->pOffsets[2].nOffsetZ;
-      if (pParticle->nDurationFrames) {
-        pParticle->nDurationFrames--;
-        goto project_to_screen;
-      }
-    } else {
-      D2UnitStrc* pOwner;
-      if (nFlags & 0x10) {
-        pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
-        if (!pOwner) {
-          goto project_to_screen;
-        }
-
-        nSpriteOffsetX = 0;
-        nSpriteOffsetY = 0;
-        _bySpriteLayer = 8;
-        if (!pUnit) {
-          eUnitType = UNIT_COUNT;
+      if (pParticle->nPosZ >> 11 <= pParticle->pOffsets[2].nOffsetZ) {
+        pParticle->pOffsets[0].nOffsetZ = pParticle->nZAnimScale * pParticle->pOffsets[0].nOffsetZ / -100;
+        pParticle->nPosZ = pParticle->pOffsets[2].nOffsetZ;
+        if (pParticle->nDurationFrames) {
+          pParticle->nDurationFrames--;
         } else {
-          eUnitType = pUnit->eUnitType;
+          pParticle->nFlags = nFlags | 1;
         }
-
-        switch (eUnitType) {
-          case UNIT_MONSTER:
-            {
-              _bySpriteLayer = 0xe;
-              break;
-            }
+      }
+    } else if (nFlags & 0x10) {
+      D2UnitStrc* pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
+      if (pOwner) {
+        int32_t nSpriteOffsetX = 0;
+        int32_t nSpriteOffsetY = 0;
+        int nSpriteLayer = 8;
+        switch (!pUnit ? UNIT_COUNT : pUnit->eUnitType) {
           case UNIT_MISSILE:
-            {
-              if (pOwner->eUnitType != UNIT_MONSTER) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a9);
-                exit(-1);
-              }
-              if (pOwner->eAnimMode.ePlayerMode == Death) {
-                return;
-              }
-              if (pOwner->eAnimMode.ePlayerMode == Kick) {
-                return;
-              }
-
-              _bySpriteLayer = 0xe;
-              break;
+            if (pOwner->eUnitType != UNIT_MONSTER) {
+              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a9);
+              exit(-1);
             }
+            if (pOwner->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Death || pOwner->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead) {
+              return;
+            }
+          case UNIT_MONSTER:
+            nSpriteLayer = 0xe;
+            break;
         }
 
-        Gfx::GFX_GetUnitSpriteOffset(pOwner, _bySpriteLayer, &nSpriteOffsetX, &nSpriteOffsetY);
+        Gfx::GFX_GetUnitSpriteOffset(pOwner, nSpriteLayer, &nSpriteOffsetX, &nSpriteOffsetY);
         pParticle->nX = nSpriteOffsetX;
         pParticle->nScreenOffsetZ = nSpriteOffsetY;
         if (pUnit && pUnit->eUnitType == UNIT_MISSILE) {
-          pParticle->nScreenOffsetZ = nSpriteOffsetY + 10;
+          pParticle->nScreenOffsetZ += 10;
         }
-
-        nErrorLine = PARTICLE_GetX(pOwner);
-        pParticle->nX += nErrorLine;
-        nErrorLine = PARTICLE_GetScreenZ(pOwner);
-        pParticle->nScreenOffsetZ += nErrorLine;
-        *pX = pParticle->nX;
-        *pY = pParticle->nY;
-        D2Common::Drlg::Transform::DRLG_ScreenToWorldShift5(pX, pY);
-        pParticle->nPosZ = pParticle->nScreenOffsetZ * -0x800;
-        goto project_to_screen;
+        pParticle->nX += PARTICLE_GetX(pOwner);
+        pParticle->nScreenOffsetZ += PARTICLE_GetScreenZ(pOwner);
+        pParticle->nPosX = pParticle->nX;
+        pParticle->nPosY = pParticle->nY;
+        D2Common::Drlg::Transform::DRLG_ScreenToWorldShift5(&pParticle->nPosX, &pParticle->nPosY);
+        pParticle->nPosZ = -(pParticle->nScreenOffsetZ << 11);
       }
-      if ((nFlags & 0x20 || *pX >> 0xb > pParticle->pOffsets[2].nOffsetX || *pY >> 0xb > pParticle->pOffsets[2].nOffsetY || (_bySpriteLayer = pParticle->pOffsets[2].nOffsetZ , _bySpriteLayer < pParticle->nPosZ >> 0xb)) && (!(nFlags & 0x20) || *pX >> 0xb < pParticle->pOffsets[2].nOffsetX || *pY >> 0xb < pParticle->pOffsets[2].nOffsetY || (_bySpriteLayer = pParticle->pOffsets[2].nOffsetZ , pParticle->nPosZ >> 0xb < _bySpriteLayer))) {
-        goto project_to_screen;
-      }
-
-      *pX = pParticle->pOffsets[2].nOffsetX << 0xb;
-      nOffset = pParticle->pOffsets[2].nOffsetY;
-      pParticle->nPosZ = _bySpriteLayer << 0xb;
-      *pY = nOffset << 0xb;
+    } else if (!(nFlags & 0x20) && pParticle->nPosX >> 11 <= pParticle->pOffsets[2].nOffsetX && pParticle->nPosY >> 11 <= pParticle->pOffsets[2].nOffsetY && pParticle->nPosZ >> 11 <= pParticle->pOffsets[2].nOffsetZ) {
+      pParticle->nPosX = pParticle->pOffsets[2].nOffsetX << 11;
+      pParticle->nPosY = pParticle->pOffsets[2].nOffsetY << 11;
+      pParticle->nPosZ = pParticle->pOffsets[2].nOffsetZ << 11;
+      pParticle->nFlags = nFlags | 1;
+    } else if (nFlags & 0x20 && pParticle->nPosX >> 11 >= pParticle->pOffsets[2].nOffsetX && pParticle->nPosY >> 11 >= pParticle->pOffsets[2].nOffsetY && pParticle->nPosZ >> 11 >= pParticle->pOffsets[2].nOffsetZ) {
+      pParticle->nPosX = pParticle->pOffsets[2].nOffsetX << 11;
+      pParticle->nPosY = pParticle->pOffsets[2].nOffsetY << 11;
+      pParticle->nPosZ = pParticle->pOffsets[2].nOffsetZ << 11;
+      pParticle->nFlags = nFlags | 1;
     }
 
-    pParticle->nFlags = nFlags | 1;
-    project_to_screen:
     if (!(pParticle->nFlags & 0x10)) {
-      pParticle->nX = *pX >> 0xb;
-      pParticle->nY = *pY >> 0xb;
+      pParticle->nX = pParticle->nPosX >> 11;
+      pParticle->nY = pParticle->nPosY >> 11;
       D2Common::Drlg::Transform::DRLG_MapWorldToScreenCoords(&pParticle->nX, &pParticle->nY);
-      pParticle->nScreenOffsetZ = -(pParticle->nPosZ >> 0xb);
+      pParticle->nScreenOffsetZ = -(pParticle->nPosZ >> 11);
     }
 }
 

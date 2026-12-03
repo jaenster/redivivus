@@ -390,50 +390,29 @@ void __thiscall DrawSubTile(D2DrawFloorStrc * pDrawFloor, int32_t nTileX, int32_
 
 // Client-side floor renderer: populates the per-frame D2DrawFloorStrc from the current view/state then draws all floor tiles of the current room and its adjacent rooms. Caches low-quality/perspective flags, weather splash rate, window-border type, and the player's roll seed; resets the tile bounding box; conditionally enables weather splash/recording every few frames. For each adjacent room it gets room coords and floor tiles and calls DrawFloorTile for tiles whose flag-derived layer (nFlags>>14 &7) matches the current pass (1..2), honoring the level's FloorFilter. When the level draws edges in perspective, calls DrawSubTile to fill the four boundary edges around the player position. Halts via ERROR_UnrecoverableInternalError_Halt if no player or level row.
 void __thiscall DrawFloorByViewAndFloor(D2DrawFloorStrc * pDrawFloor, D2GameViewStrc * pGameView) {
-    eD2LevelId eLevelId;
-    D2LevelsTxt* pLevelTxt;
-    void* nErrLine;
-    D2DrlgTileDataStrc* pTile;
-    int nPlayerY;
-    int bDrawEdges;
-    D2DrlgRoomCoordsStrc sRoomCoords;
-    int nRoomCount;
     D2RoomStrc** ppRooms;
+    int nRoomCount;
     int nTileCount;
-    int32_t nGameView;
-    BOOL bLowQuality = D2gfx::D2GFX::D2GFX_GetLowQuality();
-    *(BOOL*)pDrawFloor = bLowQuality;
-    uint32_t bIsPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
-    pDrawFloor->bIsPerspective = bIsPerspective;
+    *(BOOL*)pDrawFloor = D2gfx::D2GFX::D2GFX_GetLowQuality();
+    pDrawFloor->bIsPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
     uint32_t nFrameIdx = Game::gnRecordingIndex();
     pDrawFloor->bWeatherSplashEnabled = 0;
     pDrawFloor->nRecordingRelated = 0;
-    float fVar1 = D2Client::Draw::Weather::WEATHER_FloatPassthrough();
-    pDrawFloor->uWeatherRelated = (int)(fVar1 * 1000.0);
-    bIsPerspective = UI::Path::DRAW_GetTypeOfBorder();
-    pDrawFloor->nWindowBorderType = bIsPerspective;
+    pDrawFloor->uWeatherRelated = (int)(D2Client::Draw::Weather::WEATHER_FloatPassthrough() * 1000.0);
+    uint32_t nBorderType = UI::Path::DRAW_GetTypeOfBorder();
+    pDrawFloor->nWindowBorderType = nBorderType;
     pDrawFloor->pGameView = pGameView;
-    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
-    if (!pRoom) {
-      bDrawEdges = 0;
-    } else {
-      DWORD dwResMode;
-      eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-      pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevelId);
-      if (pLevelTxt->DrawEdges == '\0' || bIsPerspective || (dwResMode = D2gfx::D2GFX::D2GFX_GetResolutionMode() , dwResMode != 2)) {
-        bDrawEdges = 0;
-      } else {
-        bDrawEdges = 1;
-      }
-    }
 
-    pDrawFloor->bPerspectiveHasEffectOnSprite = bDrawEdges;
-    pDrawFloor->nMaxTileX = -0x80000000;
-    pDrawFloor->nMaxTileY = -0x80000000;
+    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
+    pDrawFloor->bPerspectiveHasEffectOnSprite = pRoom && D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom))->DrawEdges && !nBorderType && D2gfx::D2GFX::D2GFX_GetResolutionMode() == 2;
+
     pDrawFloor->nMinTileX = 0x7fffffff;
+    pDrawFloor->nMaxTileX = -0x80000000;
     pDrawFloor->nMinTileY = 0x7fffffff;
+    pDrawFloor->nMaxTileY = -0x80000000;
     pDrawFloor->nX = 0x50 - pDrawFloor->pGameView->nCenterX;
     pDrawFloor->nY = -0x50 - pDrawFloor->pGameView->nCenterY;
+
     if (nFrameIdx > pDrawFloor->nLastSplashFrame + 3) {
       pDrawFloor->nLastSplashFrame = nFrameIdx;
       if (pDrawFloor->uWeatherRelated) {
@@ -441,8 +420,7 @@ void __thiscall DrawFloorByViewAndFloor(D2DrawFloorStrc * pDrawFloor, D2GameView
       }
     }
 
-    bIsPerspective = D2Client::Draw::Weather::WEATHER_GetCurrentLevelWeatherFlags();
-    if (bIsPerspective && nFrameIdx > pDrawFloor->nRecordingFrameRelated + 0x19) {
+    if (D2Client::Draw::Weather::WEATHER_GetCurrentLevelWeatherFlags() && nFrameIdx > pDrawFloor->nRecordingFrameRelated + 0x19) {
       pDrawFloor->nRecordingFrameRelated = nFrameIdx;
       pDrawFloor->nRecordingRelated = 1;
     }
@@ -460,64 +438,51 @@ void __thiscall DrawFloorByViewAndFloor(D2DrawFloorStrc * pDrawFloor, D2GameView
     }
 
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppRooms, &nRoomCount);
-    eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevelId);
+    D2LevelsTxt* pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
     if (!pLevelTxt) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x130);
       exit(-1);
     }
 
-    int nRoomIdx = 0;
-    uint32_t nFloorLayer;
-    uint32_t bNoFilter = (uint32_t)!pLevelTxt->FloorFilter;
-    bDrawEdges = nTileCount;
-    if (nRoomCount > 0) {
-      do {
-        D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(ppRooms[nRoomIdx], &sRoomCoords);
-        nFloorLayer = 1;
-        do {
-          if (bNoFilter || (nErrLine = (void*)0x1 , nFloorLayer != 1)) {
-            nErrLine = 0;
+    BOOL bNoFilter = !pLevelTxt->FloorFilter;
+    for (int nRoomIdx = 0; nRoomIdx < nRoomCount; nRoomIdx++) {
+      D2DrlgRoomCoordsStrc sRoomCoords;
+      D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(ppRooms[nRoomIdx], &sRoomCoords);
+      for (uint32_t nFloorLayer = 1; nFloorLayer < 3; nFloorLayer++) {
+        BOOL bFiltered = !bNoFilter && nFloorLayer == 1;
+        D2DrlgTileDataStrc* pTile = D2Common::DUNGEON::Dungeon::DRLGROOM_GetFloorTilesFromRoom(ppRooms[nRoomIdx], &nTileCount);
+        while (nTileCount) {
+          if (((uint32_t)pTile->nFlags >> 0xe & 7) == nFloorLayer) {
+            DrawFloorTile(pDrawFloor, pTile, (void*)bFiltered, pDrawFloor->nX + pTile->nScreenX, pTile->nScreenY + pDrawFloor->nY, sRoomCoords.dwXStart + pTile->nPosX * 5, sRoomCoords.dwYStart + pTile->nPosY * 5);
           }
-
-          pTile = D2Common::DUNGEON::Dungeon::DRLGROOM_GetFloorTilesFromRoom(ppRooms[nRoomIdx], &nTileCount);
-          for (; nTileCount; nTileCount--) {
-            if (((uint32_t)pTile->nFlags >> 0xe & 7) == nFloorLayer) {
-              DrawFloorTile(pDrawFloor, pTile, nErrLine, pDrawFloor->nX + pTile->nScreenX, pTile->nScreenY + pDrawFloor->nY, sRoomCoords.dwXStart + pTile->nPosX * 5, sRoomCoords.dwYStart + pTile->nPosY * 5);
-            }
-
-            pTile++;
-          }
-
-          nFloorLayer++;
-        } while (nFloorLayer < 3);
-
-        nRoomIdx++;
-        bDrawEdges = 0;
-      } while (nRoomIdx < nRoomCount);
+          nTileCount--;
+          pTile++;
+        }
+      }
     }
 
-    nTileCount = bDrawEdges;
     if (!pDrawFloor->bPerspectiveHasEffectOnSprite) {
       return;
     }
 
-    bDrawEdges = 0x1e + (pDrawFloor->bIsPerspective ? 3 : 0);
-    nRoomIdx = (uint32_t)!pDrawFloor->bIsPerspective * 2 + 0x17;
+    int nRangeMin = pDrawFloor->bIsPerspective ? 0x21 : 0x1e;
+    int nRangeMax = pDrawFloor->bIsPerspective ? 0x17 : 0x19;
     pPlayer = UNIT::Player::GetPlayerUnit_Net();
     if (!pPlayer) {
       return;
     }
 
+    int nPlayerX;
     eD2UnitType eUnitType = pPlayer->eUnitType;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nGameView = pPlayer->pPath.pStaticPath->nPosX;
+      nPlayerX = pPlayer->pPath.pStaticPath->nPosX;
     } else if (pPlayer->pPath.pDynamicPath) {
-      nGameView = D2Common::PATH::DynamicPath::GetXPos(pPlayer->pPath.pDynamicPath);
+      nPlayerX = D2Common::PATH::DynamicPath::GetXPos(pPlayer->pPath.pDynamicPath);
     } else {
-      nGameView = 0x0;
+      nPlayerX = 0;
     }
 
+    int nPlayerY;
     eD2UnitType ePlayerUnitType = pPlayer->eUnitType;
     if (ePlayerUnitType == UNIT_OBJECT || (int)ePlayerUnitType > 3 && (int)ePlayerUnitType <= 5) {
       nPlayerY = pPlayer->pPath.pStaticPath->nPosY;
@@ -526,20 +491,18 @@ void __thiscall DrawFloorByViewAndFloor(D2DrawFloorStrc * pDrawFloor, D2GameView
     } else {
       nPlayerY = 0;
     }
-    if (nGameView - pDrawFloor->nMinTileX < bDrawEdges) {
+    if (nPlayerX - pDrawFloor->nMinTileX < nRangeMin) {
       DrawSubTile(pDrawFloor, pDrawFloor->nMinTileX - 5, nPlayerY, 0, -5);
     }
-    if (pDrawFloor->nMaxTileX - nGameView < nRoomIdx) {
+    if (pDrawFloor->nMaxTileX - nPlayerX < nRangeMax) {
       DrawSubTile(pDrawFloor, pDrawFloor->nMaxTileX + 5, nPlayerY, 0, 5);
     }
-    if (nPlayerY - pDrawFloor->nMinTileY < bDrawEdges) {
-      DrawSubTile(pDrawFloor, nGameView, pDrawFloor->nMinTileY - 5, -5, 0);
+    if (nPlayerY - pDrawFloor->nMinTileY < nRangeMin) {
+      DrawSubTile(pDrawFloor, nPlayerX, pDrawFloor->nMinTileY - 5, -5, 0);
     }
-    if (!(pDrawFloor->nMaxTileY - nPlayerY < nRoomIdx)) {
-      return;
+    if (pDrawFloor->nMaxTileY - nPlayerY < nRangeMax) {
+      DrawSubTile(pDrawFloor, nPlayerX, pDrawFloor->nMaxTileY + 5, 5, 0);
     }
-
-    DrawSubTile(pDrawFloor, nGameView, pDrawFloor->nMaxTileY + 5, 5, 0);
 }
 
 // Renders roof tiles for current game view with lighting intensity flags and alpha blending
