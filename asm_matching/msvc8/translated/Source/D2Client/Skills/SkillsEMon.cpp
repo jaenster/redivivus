@@ -766,15 +766,21 @@ BOOL __fastcall Skills_CltDoFunc_EMon_VineAttack(D2UnitStrc * pUnit, eD2Skills e
     D2Common::Skills::SKILL_SetParam1(pVineSkill, nHitCount + 1);
     int32_t nTargetX = D2Common::Skills::SKILL_GetParam2(pVineSkill);
     int32_t nTargetY = D2Common::Skills::SKILL_GetParam3(pVineSkill);
+    BOOL bVineFireCondition = FALSE;
     D2SkillsTxt* pSkillTxt = (int)eVineSkillId >= 0 && (int)eVineSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eVineSkillId : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
-    int32_t nRangeCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[1], eVineSkillId, nVineSkillLvl);
+    if (nHitCount >= D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[1], eVineSkillId, nVineSkillLvl)) {
+      bVineFireCondition = TRUE;
+    }
+
     int32_t nDistToTarget = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[1], eVineSkillId, nVineSkillLvl);
-    nTargetX = D2Common::Collision::GetDistanceToXY(pUnit, nTargetX, nTargetY);
-    bool bVineFireCondition = nTargetX >= nDistToTarget || nHitCount >= nRangeCalc;
+    if (D2Common::Collision::GetDistanceToXY(pUnit, nTargetX, nTargetY) >= nDistToTarget) {
+      bVineFireCondition = TRUE;
+    }
+
     switch (pUnit->eAnimMode.ePlayerMode) {
       case eD2PlayerAnimMode_ns::Neutral:
         {
