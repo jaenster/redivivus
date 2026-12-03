@@ -448,19 +448,7 @@ int32_t __stdcall SBIG_BigBuffer_FindHighestBit(BigBuffer * pBitSet) {
 // @oracle-negative Pass 6: this is NOT BigBuffer IsOdd, despite the obvious temptation. The oracle's .IsOdd__FRC9BigBuffer @1009e4d0 has the OPPOSITE polarity and normalizes the leading zero limbs first, which this function does not do. The real IsOdd is BigBuffer_IsOdd 00422710, bound in pass 4. Do not rename this to IsOdd.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer, not a bitset. Chunk cap = 256/sizeof(element).
 static BOOL __fastcall SBIG_BigBuffer_IsLowestBitClear(BigBuffer * pBitSet) {
-    uint32_t uWord = pBitSet->nStartWord;
-    if (pBitSet->nCount - uWord != 0) {
-      if (uWord < pBitSet->nCount) {
-        uWord = pBitSet->pData[uWord];
-      } else {
-        uWord = 0;
-      }
-      if (uWord & 1) {
-        return 0;
-      }
-    }
-
-    return 1;
+    return !BigBuffer_Count(pBitSet) || !(BigBuffer_Get(pBitSet, 0) & 1);
 }
 
 // @was SBIG_BitSet_FindLowestBit (pass 6, 2026.08.28)
