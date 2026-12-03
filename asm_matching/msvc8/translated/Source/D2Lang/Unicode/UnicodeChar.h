@@ -16,4 +16,14 @@ struct UnicodeChar {
     UnicodeChar toUpper() const {
         return wChar < 0x100 ? D2Lang::Unicode::UNISYS::CharacterLookupTable[wChar] : wChar;
     }
+
+    // Unicode::isPipe (D2Lang exports ?isPipe@Unicode@@QBEHXZ): the 0xFF colour-code lead-in.
+    // 1.14d has no out-of-line copy; both builds expand it.
+    int isPipe() const {
+        if (wChar < 0x100) {
+            return wChar == 0xff;
+        }
+
+        return 0;
+    }
 };

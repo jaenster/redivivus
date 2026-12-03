@@ -13033,10 +13033,10 @@ export interface NS_D2Lang<T extends Tier> {
     readonly "UTF8_ConvertToWideChar": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, szText: P<T, "char"> | undefined, nMaxWideChars: number) => P<T, "uint16_t"> | undefined>;
     readonly "UTF8_DecodeNextChar": EngineFunction<(this: void, pwCharOut: P<T, "uint16_t"> | undefined, pUtf8: P<T, "uint8_t"> | undefined, nMaxBytes: number) => number>;
     readonly "UTF8_EncodeCodePoint": EngineFunction<(this: void, pCodePoint: P<T, "uint16_t"> | undefined) => void>;
-    readonly "UTF8_GetEncodedLength": EngineFunction<(this: void, pwszStr: P<T, "uint16_t"> | undefined, nMaxChars: number) => number>;
+    readonly "UTF8_GetEncodedLength": EngineFunction<(this: void, pwszStr: P<T, "UnicodeChar"> | undefined, nMaxChars: number) => number>;
     readonly "UTF8_GetNextCharWidth": EngineFunction<(this: void, pUtf8: P<T, "uint8_t"> | undefined, nMaxBytes: number) => number>;
     readonly "UTF8_GetStringLength": EngineFunction<(this: void, szUtf8: P<T, "char"> | undefined, nMaxBytes: number) => number>;
-    readonly "WideCharToUTF8": EngineFunction<(this: void, pDest: P<T, "char"> | undefined, pSrc: P<T, "uint16_t"> | undefined, nMaxBytes: number) => P<T, "char"> | undefined>;
+    readonly "WideCharToUTF8": EngineFunction<(this: void, pDest: P<T, "char"> | undefined, pSrc: P<T, "UnicodeChar"> | undefined, nMaxBytes: number) => P<T, "char"> | undefined>;
 }
 export interface NS_D2Lang_StrTable<T extends Tier> {
     readonly "strtable": NS_D2Lang_StrTable_strtable<T>;

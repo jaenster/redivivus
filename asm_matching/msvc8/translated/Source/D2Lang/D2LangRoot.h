@@ -14,6 +14,8 @@
 #include <cstdarg>
 #include "Source/D2Headers/d2_platform.h"
 
+struct UnicodeChar;
+
 // Data types
 #ifndef D2_DEFINED_D2Utf8DecodeRowStrc
 #define D2_DEFINED_D2Utf8DecodeRowStrc
@@ -35,11 +37,11 @@ void __stdcall UI_FormatNumberWithCommas(uint16_t * wszText, int32_t nNumber, in
 int32_t __fastcall UTF8_GetStringLength(char * szUtf8, int32_t nMaxBytes);
 uint16_t * __fastcall UTF8_ConvertToWideChar(uint16_t * wszText, char * szText, int32_t nMaxWideChars);
 // Converts a wide character (UTF-16) string to UTF-8. Returns pointer to destination buffer.
-char * __fastcall WideCharToUTF8(char * pDest, uint16_t * pSrc, int nMaxBytes);
+char * __fastcall WideCharToUTF8(char * pDest, const UnicodeChar * pSrc, int nMaxBytes);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Lang)
 void __fastcall UTF8_EncodeCodePoint(uint16_t * pCodePoint);
-int32_t __fastcall UTF8_GetEncodedLength(uint16_t * pwszStr, int32_t nMaxChars);
+int32_t __fastcall UTF8_GetEncodedLength(const UnicodeChar * pwszStr, int32_t nMaxChars);
 // Compares two characters using UI character lookup table for case-insensitive comparison. If char < 0x100, maps via CharacterLookupTable, else uses raw value. Returns 1 if equal, 0 otherwise.
 BOOL __stdcall UI_CompareCharsUsingLookupTable(uint16_t wChar1, uint16_t wChar2);
 #endif // D2_MODULE_D2Lang

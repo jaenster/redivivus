@@ -2649,7 +2649,7 @@ static void __stdcall CHATDLG_FormatFileTimeToDate(FILETIME * pFileTime, int32_t
     GetDateFormat(0x400, 2, &systemTime, (LPCSTR)0x0, szText, nBufSize);
     uint32_t nSrcLength = Storm::Source::SSTR::SStrLen(szText);
     MAC_ConvertTextToUnicode(szText, (char*)wszWideBuf, nSrcLength, 0x100, -0x80);
-    D2Lang::WideCharToUTF8(szText, wszWideBuf, nBufSize);
+    D2Lang::WideCharToUTF8(szText, (const UnicodeChar*)wszWideBuf, nBufSize);
 }
 #else
 static void __stdcall CHATDLG_FormatFileTimeToDate(FILETIME * pFileTime, int32_t nBufSize, char * szText) {
@@ -2668,7 +2668,7 @@ static void __stdcall CHATDLG_FormatFileTimeToDate(FILETIME * pFileTime, int32_t
     DWORD dwFlags = 1;
     char* lpMultiByteStr = szText;
     /* UINT CodePage for MultiByteToWideChar */ MultiByteToWideChar(GetACP(), dwFlags, lpMultiByteStr, nZeroCount, (LPWSTR)pwszWide, cchWideChar);
-    D2Lang::WideCharToUTF8(szText, wszWideBuf, nBufSize);
+    D2Lang::WideCharToUTF8(szText, (const UnicodeChar*)wszWideBuf, nBufSize);
 }
 #endif
 

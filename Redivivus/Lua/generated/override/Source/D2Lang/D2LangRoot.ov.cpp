@@ -39,8 +39,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(11756, "D2Lang.UTF8_GetStringLength", ::D2Lang::d2lua_ov_11756, 6, "npn", "char"),
     D2LUA_OV(11757, "D2Lang.UTF8_EncodeCodePoint", ::D2Lang::d2lua_ov_11757, 6, "vp", "uint16_t"),
     D2LUA_OV(11758, "D2Lang.UTF8_ConvertToWideChar", ::D2Lang::d2lua_ov_11758, 6, "pppn", "uint16_t|uint16_t|char"),
-    D2LUA_OV(11759, "D2Lang.WideCharToUTF8", ::D2Lang::d2lua_ov_11759, 6, "pppn", "char|char|uint16_t"),
-    D2LUA_OV(11760, "D2Lang.UTF8_GetEncodedLength", ::D2Lang::d2lua_ov_11760, 6, "npn", "uint16_t"),
+    D2LUA_OV(11759, "D2Lang.WideCharToUTF8", ::D2Lang::d2lua_ov_11759, 6, "pppn", "char|char|UnicodeChar"),
+    D2LUA_OV(11760, "D2Lang.UTF8_GetEncodedLength", ::D2Lang::d2lua_ov_11760, 6, "npn", "UnicodeChar"),
     D2LUA_OV(11761, "D2Lang.UI_CompareCharsUsingLookupTable", ::D2Lang::d2lua_ov_11761, 6, "nnn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };

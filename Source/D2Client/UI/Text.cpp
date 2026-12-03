@@ -3050,7 +3050,7 @@ void __fastcall TEXT_PrintGameString(uint16_t * wMessage, uint8_t nColor) {
 
     if (pNewMsg->color == 4 && pNewMsg->nLineCount == 1) {
       char szUtf8[256] = "";
-      D2Lang::WideCharToUTF8(szUtf8, pNewMsg->apwszLines[0], 0x100);
+      D2Lang::WideCharToUTF8(szUtf8, (const UnicodeChar*)pNewMsg->apwszLines[0], 0x100);
       ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
       pIgnoreList->_vfptr->AddAccountMapping(pIgnoreList, szUtf8, 0x100);
     }
@@ -3115,7 +3115,7 @@ void __fastcall TEXT_PrintPartyMessage(uint16_t * wszText, uint8_t byColor) {
       }
 
       pwszLineSeg = pwszText + nOffset;
-      D2Lang::WideCharToUTF8(szUtf8, pwszLineSeg, nLineLen);
+      D2Lang::WideCharToUTF8(szUtf8, (const UnicodeChar*)pwszLineSeg, nLineLen);
       if (pNewMsg->nLineCount >= 6) {
         break;
       }
@@ -6329,7 +6329,7 @@ D2TextLineStrc * __stdcall TEXT_ParseMultilineString(uint16_t * pwszInput, int *
         iLineLen = 0;
         bIsFirstLine = true;
         if (nLineWStrLen <= 0) {
-          D2Lang::WideCharToUTF8(szUtf8Buf, wszLineBuf, 100);
+          D2Lang::WideCharToUTF8(szUtf8Buf, (const UnicodeChar*)wszLineBuf, 100);
           nScrollRate = atoi(szUtf8Buf);
           *pnScrollRate = (uint16_t)nScrollRate;
         } else {
@@ -6342,7 +6342,7 @@ D2TextLineStrc * __stdcall TEXT_ParseMultilineString(uint16_t * pwszInput, int *
           } while (iLineLen < nLineWStrLen);
 
           if (bIsFirstLine) {
-            D2Lang::WideCharToUTF8(szUtf8Buf, wszLineBuf, 100);
+            D2Lang::WideCharToUTF8(szUtf8Buf, (const UnicodeChar*)wszLineBuf, 100);
             nScrollRate = atoi(szUtf8Buf);
             *pnScrollRate = (uint16_t)nScrollRate;
           } else {

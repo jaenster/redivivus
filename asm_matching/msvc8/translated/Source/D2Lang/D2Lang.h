@@ -77,7 +77,7 @@ void __stdcall UI_FormatNumberWithCommas(uint16_t * wszText, int32_t nNumber, in
 int32_t __fastcall UTF8_GetStringLength(char * szUtf8, int32_t nMaxBytes);
 uint16_t * __fastcall UTF8_ConvertToWideChar(uint16_t * wszText, char * szText, int32_t nMaxWideChars);
 // Converts a wide character (UTF-16) string to UTF-8. Returns pointer to destination buffer.
-char * __fastcall WideCharToUTF8(char * pDest, uint16_t * pSrc, int nMaxBytes);
+char * __fastcall WideCharToUTF8(char * pDest, const UnicodeChar * pSrc, int nMaxBytes);
 } // namespace D2Lang
 namespace D2Lang { namespace StrTable { namespace strtable {
 uint16_t * __fastcall GetLocaleString(uint16_t nStringIndex);

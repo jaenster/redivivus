@@ -1593,10 +1593,10 @@ start	end	name	tu	symbol	method	detail
 0043adb0	0043ae22	D2Launch::CharSel::CHARSEL_LoadCharList	Source/D2Launch/Src/CharSel	?CHARSEL_LoadCharList@CharSel@D2Launch@@YIXPAD@Z	sourcemap	sourcemap CharSel.cpp.map
 0043ae30	0043b07a	D2Launch::CharSel::CHARSEL_InitCharSelScreen	Source/D2Launch/Src/CharSel	?CHARSEL_InitCharSelScreen@CharSel@D2Launch@@YGXXZ	sourcemap	sourcemap CharSel.cpp.map
 0043b080	0043b48f	D2Launch::CharSel::UIMENU_CharacterSelectAllGameTypes	Source/D2Launch/Src/CharSel	?UIMENU_CharacterSelectAllGameTypes@CharSel@D2Launch@@YGXXZ	sourcemap	sourcemap CharSel.cpp.map
-0043b490	0043b4bf	D2Launch::Launcher::CHARSEL_OnPressLoadCharListForPreferredRealm	Source/D2Launch/Launcher	?CHARSEL_OnPressLoadCharListForPreferredRealm@Launcher@D2Launch@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap Launcher.cpp.map
-0043b4c0	0043b512	D2Launch::Launcher::CHARSEL_HandleRealmChange	Source/D2Launch/Launcher	?CHARSEL_HandleRealmChange@Launcher@D2Launch@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap Launcher.cpp.map
-0043b520	0043b6ae	D2Launch::Launcher::HandleUpdateToExpansion	Source/D2Launch/Launcher	?HandleUpdateToExpansion@Launcher@D2Launch@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap Launcher.cpp.map
-0043b6b0	0043b795	D2Launch::Launcher::LAUNCHER_StartGameWithSelectedCharacter	Source/D2Launch/Launcher	?LAUNCHER_StartGameWithSelectedCharacter@Launcher@D2Launch@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap Launcher.cpp.map
+0043b490	0043b4bf	D2Launch::Launcher::CHARSEL_OnPressLoadCharListForPreferredRealm	Source/D2Launch/Src/CharSel	?CHARSEL_OnPressLoadCharListForPreferredRealm@Launcher@D2Launch@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap CharSel.cpp.map
+0043b4c0	0043b512	D2Launch::Launcher::CHARSEL_HandleRealmChange	Source/D2Launch/Src/CharSel	?CHARSEL_HandleRealmChange@Launcher@D2Launch@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap CharSel.cpp.map
+0043b520	0043b6ae	D2Launch::Launcher::HandleUpdateToExpansion	Source/D2Launch/Src/CharSel	?HandleUpdateToExpansion@Launcher@D2Launch@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap CharSel.cpp.map
+0043b6b0	0043b795	D2Launch::Launcher::LAUNCHER_StartGameWithSelectedCharacter	Source/D2Launch/Src/CharSel	?LAUNCHER_StartGameWithSelectedCharacter@Launcher@D2Launch@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap CharSel.cpp.map
 0043b7a0	0043b7f1	D2Launch::Launcher::LAUNCHER_InitNetworkLobbyQueue	Source/D2Launch/Launcher	?LAUNCHER_InitNetworkLobbyQueue@Launcher@D2Launch@@YIHPAUD2IniConfigStrc@@@Z	sourcemap	sourcemap Launcher.cpp.map
 0043b800	0043b80f	D2Launch::Launcher::LAUNCHER_ClearBNetCallbacksAndShutdown	Source/D2Launch/Launcher	?LAUNCHER_ClearBNetCallbacksAndShutdown@Launcher@D2Launch@@YGXXZ	sourcemap	sourcemap Launcher.cpp.map
 0043b810	0043b81b	D2Launch::Launcher::LAUNCHER_SetBusyFlag	Source/D2Launch/Launcher	?LAUNCHER_SetBusyFlag@Launcher@D2Launch@@YGXXZ	sourcemap	sourcemap Launcher.cpp.map

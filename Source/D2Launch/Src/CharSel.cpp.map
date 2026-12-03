@@ -1726,6 +1726,140 @@
         "WCHAR"
       ],
       "dh": "64b219b0"
+    },
+    {
+      "name": "CHARSEL_OnPressLoadCharListForPreferredRealm",
+      "address": "0043b490",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0043b490"
+        }
+      ],
+      "namespace": "D2Launch::Launcher",
+      "calledFunctions": [
+        "CHARSEL_OnPressLoadCharListForPreferredRealm",
+        "CHARSEL_LoadCharList",
+        "FORMS_DestroyList",
+        "CHARSEL_ResetCharListUI"
+      ],
+      "usedTypes": [
+        "D2ControlMsg"
+      ],
+      "dh": "f758e2a6",
+      "paramStorage": [
+        [
+          "pControlMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "CHARSEL_HandleRealmChange",
+      "address": "0043b4c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0043b4c0"
+        }
+      ],
+      "namespace": "D2Launch::Launcher",
+      "calledFunctions": [
+        "CHARSEL_HandleRealmChange",
+        "D2WINTEXTBOX_GetSelectedLineText",
+        "WideCharToUTF8",
+        "CHARSEL_LoadCharList",
+        "CHARSEL_ClearCharDetailUI",
+        "MAINMENU_DetectDoubleClick",
+        "ChangeClosedRealmChoice"
+      ],
+      "usedTypes": [
+        "D2ControlMsg",
+        "WCHAR",
+        "uint32_t"
+      ],
+      "dh": "c850e0f8",
+      "paramStorage": [
+        [
+          "pMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "HandleUpdateToExpansion",
+      "address": "0043b520",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0043b520"
+        }
+      ],
+      "namespace": "D2Launch::Launcher",
+      "calledFunctions": [
+        "HandleUpdateToExpansion",
+        "D2CheckExpansionGame",
+        "UpdateSaveFileToExpansion",
+        "GetLocaleString",
+        "UIMENU_AnotherSmallPopupWithContentAndSomeKindofTypeSelection",
+        "UNICODE_WideToMultiByte",
+        "MAINMENU_UpgradeCharacterToExpansion",
+        "GetD2GSJoinResult",
+        "CONTAINER_InitializeBuffer",
+        "STRING_CopyCharToWCharWithSetMaxSize",
+        "UNICODE_FormatWideString",
+        "MAINMENU_ShowPopupWithCancel",
+        "DRAW_LocalCharsInSelectionScreen0",
+        "FORMS_DestroyList",
+        "D2WINMAIN_SetControlVisible"
+      ],
+      "usedTypes": [
+        "D2CharSelStrc",
+        "D2ControlMsg",
+        "WCHAR",
+        "int32_t",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "a33c43e5",
+      "paramStorage": [
+        [
+          "pControlMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "LAUNCHER_StartGameWithSelectedCharacter",
+      "address": "0043b6b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0043b6b0"
+        }
+      ],
+      "namespace": "D2Launch::Launcher",
+      "calledFunctions": [
+        "LAUNCHER_StartGameWithSelectedCharacter",
+        "UNICODE_WideToMultiByte",
+        "MAINMENU_DeleteCharacterOnRealm",
+        "GetLocaleString",
+        "MAINMENU_ShowPopupWithCancel",
+        "LAUNCHER_DeleteCharacterFiles",
+        "UIMENU_CharacterSelectAllGameTypes"
+      ],
+      "usedTypes": [
+        "D2ControlMsg",
+        "WCHAR",
+        "uint8_t"
+      ],
+      "dh": "f28ea2f0",
+      "paramStorage": [
+        [
+          "pControlMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
     }
   ]
 }

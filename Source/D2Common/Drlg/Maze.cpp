@@ -168,7 +168,7 @@ static inline BOOL DRLGMAZE_IsPresetUnsetInline(D2RoomExStrc * pRoomEx) {
 }
 
 // Directly sets a room's preset ID and variant in pRoomExData. Writes nPresetId and nVariant (stack arg) to the room data, and sets or clears the 'has preset' flag based on bHasPreset (stack arg). Returns the room pointer. No callers found (dead code).
-static D2RoomExStrc * __stdcall DRLGMAZE_SetRoomPresetDirect(D2RoomExStrc * pRoomEx, int nPresetId, int32_t nVariant, int32_t bHasPreset) {
+static D2_INLINE D2RoomExStrc * __stdcall DRLGMAZE_SetRoomPresetDirect(D2RoomExStrc * pRoomEx, int nPresetId, int32_t nVariant, int32_t bHasPreset) {
     D2DrlgPresetRoomStrc* pDVar1 = pRoomEx->pRoomExData.pRoomExDataPreset;
     pDVar1->nLevelPrest = nPresetId;
     pDVar1->nPickedFile = nVariant;
@@ -343,31 +343,14 @@ static D2RoomExStrc * __stdcall DRLGMAZE_PickRoomPreset(D2RoomExStrc * pRoomEx, 
 
 // Searches the room's preset list for a matching preset ID, then replaces it with the new values from the stack args. Returns the matching node or 0.
 // 1.14d mac: 001532ed
-static D2RoomExStrc * __stdcall DRLGMAZE_FindAndReplacePreset(D2DrlgLevelStrc * pCtx, int nPresetId, int nNewPresetId, int nNewArg1, int nEnableFlag) {
-    D2DrlgPresetRoomStrc* pDVar1;
-    D2RoomExStrc* pOrth = pCtx->pRoomExFirst;
-    while (true) {
-      if (!pOrth) {
-        return nullptr;
+static D2_INLINE D2RoomExStrc * __stdcall DRLGMAZE_FindAndReplacePreset(D2DrlgLevelStrc * pCtx, int nPresetId, int nNewPresetId, int nNewArg1, int nEnableFlag) {
+    for (D2RoomExStrc* pRoomEx = pCtx->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
+      if (DRLGMAZE_IsPresetUnsetInline(pRoomEx) && pRoomEx->pRoomExData.pRoomExDataPreset->nLevelPrest == nPresetId) {
+        return DRLGMAZE_SetRoomPresetDirect(pRoomEx, nNewPresetId, nNewArg1, nEnableFlag);
       }
-
-      pDVar1 = pOrth->pRoomExData.pRoomExDataPreset;
-      if (~(pDVar1->nFlags >> 1) & 1 && pDVar1->nLevelPrest == nPresetId) {
-        break;
-      }
-
-      pOrth = pOrth->pRoomExNext;
     }
 
-    pDVar1->nLevelPrest = nNewPresetId;
-    pDVar1->nPickedFile = nNewArg1;
-    if (nEnableFlag) {
-      pDVar1->nFlags &= -3;
-      return pOrth;
-    }
-
-    pDVar1->nFlags |= 2;
-    return pOrth;
+    return nullptr;
 }
 
 // Iterates every room in pRoomEx's level and, for eligible non-preset neighbor pairs that are adjacent but not already linked, rolls the neighbor's seed against LvlMazeTxt.Merge to decide whether to merge them. On a hit, allocates orthogonal link nodes between the two rooms and calls DRLGMAZE_PickRoomPreset on the neighbor.
@@ -907,29 +890,13 @@ D2RoomExStrc * __fastcall DRLGMAZE_FindBottomMostRoom(D2DrlgLevelStrc * pLevel) 
 // Finds the room in pLevel whose pRoomExData preset ID matches pDrlgReplaceRoom->nSourceLevelPrestId and replaces it in-place with the destination preset/file IDs from pDrlgReplaceRoom. If no matching room exists, falls back to ReplaceRoomWith to allocate a new adjacent room. Increments *pRoll (wrapping at 4) after any successful replacement.
 // 1.14d mac: 001533f9
 static void __stdcall ReplaceRoom(D2DrlgLevelStrc * pLevel, D2DrlgReplaceRoomStrc * pDrlgReplaceRoom, uint32_t * pRoll) {
-    D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst;
-    int32_t nDestPickedFile = pDrlgReplaceRoom->nDestPickedFile;
-    int32_t nDestPresetId = pDrlgReplaceRoom->nDestLevelPrestId;
-    for (; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
-      D2DrlgPresetRoomStrc* pPreset = pRoomEx->pRoomExData.pRoomExDataPreset;
-      if (~(pPreset->nFlags >> 1) & 1 && pPreset->nLevelPrest == pDrlgReplaceRoom->nSourceLevelPrestId) {
-        break;
-      }
-    }
-
-    if (pRoomEx) {
-      D2DrlgPresetRoomStrc* pPreset = pRoomEx->pRoomExData.pRoomExDataPreset;
-      pPreset->nFlags |= 2;
-      pPreset->nLevelPrest = nDestPresetId;
-      pPreset->nPickedFile = nDestPickedFile;
-    } else {
-      DRLGMAZE_AddSpecialPreset(pDrlgReplaceRoom->nDirection, nDestPresetId, nDestPickedFile, pLevel);
+    if (!DRLGMAZE_FindAndReplacePreset(pLevel, pDrlgReplaceRoom->nSourceLevelPrestId, pDrlgReplaceRoom->nDestLevelPrestId, pDrlgReplaceRoom->nDestPickedFile, 0)) {
+      DRLGMAZE_AddSpecialPreset(pDrlgReplaceRoom->nDirection, pDrlgReplaceRoom->nDestLevelPrestId, pDrlgReplaceRoom->nDestPickedFile, pLevel);
     }
 
     if (pRoll) {
       *pRoll = (int)(*pRoll + 1) % 4;
     }
-
 }
 
 // DRLG maze room-placement routine for the Act 1 Caves level family. Advances the level RNG seed and derives a 0-3 roll, then applies up to several ReplaceRoom passes from per-level replacement tables: a base pass (gaDrlgCavesReplacements_A) plus a level-specific pass (table B for eD2LevelId 8, else C), and extra passes for level 9 (table D) and level 10 (table E). Mutates pLevel's room layout in place. __fastcall with pLevel in ESI.
