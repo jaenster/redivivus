@@ -7802,6 +7802,8 @@ start	end	name	tu	symbol	method	detail
 00540890	005408d9	D2Game::UNIT::Party::GetPartiedUnitsLevelSum	Source/D2Game/Unit/Party	?GetPartiedUnitsLevelSum@Party@UNIT@D2Game@@YIIPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Party.cpp.map
 005408e0	00540900	D2Game::UNIT::Party::PARTY_GetLivingPartyMemberCountInSameLevel	Source/D2Game/Unit/Party	?PARTY_GetLivingPartyMemberCountInSameLevel@Party@UNIT@D2Game@@YIIPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Party.cpp.map
 00540900	00540b11	D2Game::UNIT::Party::PARTY_SplitGoldToPartyMembers	Source/D2Game/Unit/Party	?PARTY_SplitGoldToPartyMembers@Party@UNIT@D2Game@@YIKPAUSGAMEDATA@@PAUD2UnitStrc@@H@Z	sourcemap	sourcemap Party.cpp.map
+00540b20	00540b27	D2Game::GAME::Event::EVENT_GetTimerQueue	Source/D2Game/Game/Event	?EVENT_GetTimerQueue@Event@GAME@D2Game@@YAPAUD2TimerQueueStrc@@PAUSGAMEDATA@@@Z	sourcemap	sourcemap Event.cpp.map
+00540b30	00540b61	D2Game::GAME::Event::EVENT_GetTimerListBucket	Source/D2Game/Game/Event	?EVENT_GetTimerListBucket@Event@GAME@D2Game@@YAPAPAUD2TimerStrc@@IHPAUSGAMEDATA@@@Z	sourcemap	sourcemap Event.cpp.map
 00540b70	00540baa	D2Game::GAME::Event::EVENT_GetDispatchBucketForFrame	Source/D2Game/Game/Event	?EVENT_GetDispatchBucketForFrame@Event@GAME@D2Game@@YGPAPAUD2TimerStrc@@IIPAUSGAMEDATA@@@Z	sourcemap	sourcemap Event.cpp.map
 00540bb0	00540c04	D2Game::GAME::Event::EVENT_AllocTimerPool	Source/D2Game/Game/Event	?EVENT_AllocTimerPool@Event@GAME@D2Game@@YAPAUD2TimerListStrc@@PAUSGAMEDATA@@@Z	sourcemap	sourcemap Event.cpp.map
 00540c10	00540c26	D2Game::GAME::Event::EVENT_LinkTimerAtHead	Source/D2Game/Game/Event	?EVENT_LinkTimerAtHead@Event@GAME@D2Game@@YAXPAPAUD2TimerStrc@@PAU4@@Z	sourcemap	sourcemap Event.cpp.map
