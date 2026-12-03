@@ -7,6 +7,7 @@
 #include "Source/D2Client/Unit/Monster.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2UnitStrc.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.twin.inline.h"
 #include "Source/D2Hell/D2Hell.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
@@ -134,44 +135,23 @@ D2PalShiftEntryStrc * __fastcall PALSHIFT_FindPalShiftByToken(int32_t nToken) {
 
 // Remaps the blood-color entries in a monster's palette table to green if the monster uses local blood (MonStats2.byLocalBlood == 2). Copies the base 512-byte palette block to an offset within pPaletteData, then applies the PalShift_GreenBlood lookup table across 8 rows of 256 entries, replacing non-zero mapped indices. No-ops for monsters outside the valid MonStats/MonStatsEx range or without local blood.
 static void PALSHIFT_ApplyGreenBloodPalette(uint8_t * pPaletteData, int32_t nMonsterId) {
-    D2GamePalShiftGreenBloodStrc* pGreenBlood;
-    if (!(nMonsterId >= 0 && nMonsterId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    D2MonStats2Txt* pMonStats2Txt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline(nMonsterId);
+    if (!pMonStats2Txt || pMonStats2Txt->byLocalBlood != 2) {
       return;
     }
 
-    int nMonStatsExId = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonsterId].MonStatsEx;
-    D2MonStats2Txt* pMonStatsExTxt;
-    if (!((pMonStatsExTxt = nMonStatsExId >= 0 && nMonStatsExId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsExId : nullptr) && pMonStatsExTxt->byLocalBlood == 2)) {
-      return;
-    }
+    memcpy(&pPaletteData[0x804], &pPaletteData[4], 0x800);
 
-    uint8_t* pPalBase = pPaletteData + 0x804;
-    uint8_t* pDstPal = pPalBase;
-    for (nMonStatsExId = 0x200; pGreenBlood = PalShift_GreenBlood , pPaletteData += 4 , nMonStatsExId != 0; nMonStatsExId--) {
-      *(uint32_t*)pDstPal = *(uint32_t*)pPaletteData;
-      pDstPal += 4;
-    }
-
-    for (int nPalRows = 0; nPalRows < 8; nPalRows++) {
-      nMonStatsExId = 0;
-      do {
-        if (pGreenBlood->abyRemap[(pPalBase + nMonStatsExId)[-0x800]] != '\0') {
-          pPalBase[nMonStatsExId] = pGreenBlood->abyRemap[(pPalBase + nMonStatsExId)[-0x800]];
+    D2GamePalShiftGreenBloodStrc* pGreenBlood = PalShift_GreenBlood;
+    for (int nRow = 0; nRow < 8; nRow++) {
+      uint8_t* pSrc = &pPaletteData[4 + nRow * 0x100];
+      uint8_t* pDst = &pPaletteData[0x804 + nRow * 0x100];
+      for (int i = 0; i < 0x100; i++) {
+        uint8_t nIndex = pSrc[i];
+        if (pGreenBlood->abyRemap[nIndex]) {
+          pDst[i] = pGreenBlood->abyRemap[nIndex];
         }
-        if (pGreenBlood->abyRemap[pPalBase[nMonStatsExId - 0x7ff]] != '\0') {
-          pPalBase[nMonStatsExId + 1] = pGreenBlood->abyRemap[pPalBase[nMonStatsExId - 0x7ff]];
-        }
-        if (pGreenBlood->abyRemap[pPalBase[nMonStatsExId - 0x7fe]] != '\0') {
-          pPalBase[nMonStatsExId + 2] = pGreenBlood->abyRemap[pPalBase[nMonStatsExId - 0x7fe]];
-        }
-        if (pGreenBlood->abyRemap[pPalBase[nMonStatsExId - 0x7fd]] != '\0') {
-          pPalBase[nMonStatsExId + 3] = pGreenBlood->abyRemap[pPalBase[nMonStatsExId - 0x7fd]];
-        }
-
-        nMonStatsExId += 4;
-      } while (nMonStatsExId < 0x100);
-
-      pPalBase += 0x100;
+      }
     }
 }
 

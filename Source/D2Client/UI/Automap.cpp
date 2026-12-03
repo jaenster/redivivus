@@ -290,7 +290,9 @@ uint32_t AutoMapPartyNames = 0x1; D2_GLOBAL_GUARD(AutoMapPartyNames, "D2Client::
 static uint32_t gnAutoMapCellPriority[2048] = {}; D2_STATIC_GUARD(gnAutoMapCellPriority, "gnAutoMapCellPriority");
 namespace D2Client::UI::Automap {
 uint32_t MiniMapType = 0; D2_GLOBAL_GUARD(MiniMapType, "D2Client::UI::Automap::MiniMapType");
-uint16_t * pClientAutomapCellActual = 0; D2_GLOBAL_GUARD(pClientAutomapCellActual, "D2Client::UI::Automap::pClientAutomapCellActual");
+} // namespace D2Client::UI::Automap
+static uint16_t * pClientAutomapCellActual = 0; D2_STATIC_GUARD(pClientAutomapCellActual, "pClientAutomapCellActual");
+namespace D2Client::UI::Automap {
 int32_t nAutomapCellListSize = 0; D2_GLOBAL_GUARD(nAutomapCellListSize, "D2Client::UI::Automap::nAutomapCellListSize");
 D2AutomapLayerStrc * sgpAutomapLayer = 0; D2_GLOBAL_GUARD(sgpAutomapLayer, "D2Client::UI::Automap::sgpAutomapLayer");
 D2AutomapLayerStrc * sgpAutomapLayerEx = 0; D2_GLOBAL_GUARD(sgpAutomapLayerEx, "D2Client::UI::Automap::sgpAutomapLayerEx");
@@ -1003,66 +1005,48 @@ void __fastcall AUTOMAP_SerializeCellTree(D2AutomapCellStrc * pAutomapCell) {
 // @sourcefile .\UI\automap.cpp
 // 1.14d mac: 0009a8f7
 void __stdcall AUTOMAP_SaveCurrentLayer() {
-    D2AutomapFileEntryStrc sEntry;
-    D2AutomapLayerStrc* pLayerEx;
-    pLayerEx = sgpAutomapLayerEx;
-    if (!sgpAutomapLayerEx) {
+    D2AutomapLayerStrc* pLayer = sgpAutomapLayerEx;
+    if (!pLayer) {
       return;
     }
 
-    sEntry.nTileCount = sgpAutomapLayerEx->fSaved;
-    sEntry.dwFloorDataSize = 0;
-    sEntry.dwWallDataSize = 0;
-    sEntry.dwObjectDataSize = 0;
-    sEntry.dwExtraDataSize = 0;
-    sEntry.pFloorData = 0;
-    sEntry.pWallData = 0;
-    sEntry.pObjectData = 0;
-    sEntry.pExtraData = 0;
-    sEntry.nLayer = sgpAutomapLayerEx->nLayer;
+    D2AutomapFileEntryStrc sEntry;
+    memset(&sEntry.nTileCount, 0, sizeof(sEntry) - sizeof(sEntry.nLayer));
+    sEntry.nTileCount = pLayer->fSaved;
+    sEntry.nLayer = pLayer->nLayer;
     sEntry.nMapType = GAME::Game::D2GameGame0x546->nAutomap;
-    AUTOMAP_CalcCellTreeSize(sgpAutomapLayerEx->pFloors, &sEntry.dwFloorDataSize);
-    AUTOMAP_CalcCellTreeSize(pLayerEx->pWalls, &sEntry.dwWallDataSize);
-    AUTOMAP_CalcCellTreeSize(pLayerEx->pObjects, &sEntry.dwObjectDataSize);
-    AUTOMAP_CalcCellTreeSize(pLayerEx->pExtras, &sEntry.dwExtraDataSize);
-    if (!sEntry.dwFloorDataSize) {
-      if (sEntry.dwWallDataSize) {
-        serialize_walls:
-        pClientAutomapCellActual = (uint16_t*)D2_ALLOC_AT(sEntry.dwWallDataSize, ".\\UI\\automap.cpp", 0x4f1);
-        sEntry.pWallData = pClientAutomapCellActual;
-        AUTOMAP_SerializeCellTree(sgpAutomapLayerEx->pWalls);
-        goto serialize_objects_if_any;
-      }
-      if (sEntry.dwObjectDataSize) {
-        goto serialize_objects;
-      }
-      if (!sEntry.dwExtraDataSize) {
-        return;
-      }
-    } else {
-      pClientAutomapCellActual = (uint16_t*)D2_ALLOC_AT(sEntry.dwFloorDataSize, ".\\UI\\automap.cpp", 0x4ea);
-      sEntry.pFloorData = pClientAutomapCellActual;
-      AUTOMAP_SerializeCellTree(sgpAutomapLayerEx->pFloors);
-      if (sEntry.dwWallDataSize) {
-        goto serialize_walls;
-      }
-
-      serialize_objects_if_any:
-      if (sEntry.dwObjectDataSize) {
-        serialize_objects:
-        pClientAutomapCellActual = (uint16_t*)D2_ALLOC_AT(sEntry.dwObjectDataSize, ".\\UI\\automap.cpp", 0x4f8);
-        sEntry.pObjectData = pClientAutomapCellActual;
-        AUTOMAP_SerializeCellTree(sgpAutomapLayerEx->pObjects);
-      }
-      if (!sEntry.dwExtraDataSize) {
-        goto write_and_free;
-      }
+    AUTOMAP_CalcCellTreeSize(pLayer->pFloors, &sEntry.dwFloorDataSize);
+    AUTOMAP_CalcCellTreeSize(pLayer->pWalls, &sEntry.dwWallDataSize);
+    AUTOMAP_CalcCellTreeSize(pLayer->pObjects, &sEntry.dwObjectDataSize);
+    AUTOMAP_CalcCellTreeSize(pLayer->pExtras, &sEntry.dwExtraDataSize);
+    if (!sEntry.dwFloorDataSize && !sEntry.dwWallDataSize && !sEntry.dwObjectDataSize && !sEntry.dwExtraDataSize) {
+      return;
     }
 
-    pClientAutomapCellActual = (uint16_t*)D2_ALLOC_AT(sEntry.dwExtraDataSize, ".\\UI\\automap.cpp", 0x4ff);
-    sEntry.pExtraData = pClientAutomapCellActual;
-    AUTOMAP_SerializeCellTree(sgpAutomapLayerEx->pExtras);
-    write_and_free:
+    if (sEntry.dwFloorDataSize) {
+      sEntry.pFloorData = D2_ALLOC_AT(sEntry.dwFloorDataSize, ".\\UI\\automap.cpp", 0x4ea);
+      pClientAutomapCellActual = (uint16_t*)sEntry.pFloorData;
+      AUTOMAP_SerializeCellTree(sgpAutomapLayerEx->pFloors);
+    }
+
+    if (sEntry.dwWallDataSize) {
+      sEntry.pWallData = D2_ALLOC_AT(sEntry.dwWallDataSize, ".\\UI\\automap.cpp", 0x4f1);
+      pClientAutomapCellActual = (uint16_t*)sEntry.pWallData;
+      AUTOMAP_SerializeCellTree(sgpAutomapLayerEx->pWalls);
+    }
+
+    if (sEntry.dwObjectDataSize) {
+      sEntry.pObjectData = D2_ALLOC_AT(sEntry.dwObjectDataSize, ".\\UI\\automap.cpp", 0x4f8);
+      pClientAutomapCellActual = (uint16_t*)sEntry.pObjectData;
+      AUTOMAP_SerializeCellTree(sgpAutomapLayerEx->pObjects);
+    }
+
+    if (sEntry.dwExtraDataSize) {
+      sEntry.pExtraData = D2_ALLOC_AT(sEntry.dwExtraDataSize, ".\\UI\\automap.cpp", 0x4ff);
+      pClientAutomapCellActual = (uint16_t*)sEntry.pExtraData;
+      AUTOMAP_SerializeCellTree(sgpAutomapLayerEx->pExtras);
+    }
+
     AUTOMAP_SaveLayerToFile(&sEntry);
     if (sEntry.pFloorData) {
       D2_FREE_AT(sEntry.pFloorData, ".\\UI\\automap.cpp", 0x509);
@@ -1073,11 +1057,9 @@ void __stdcall AUTOMAP_SaveCurrentLayer() {
     if (sEntry.pObjectData) {
       D2_FREE_AT(sEntry.pObjectData, ".\\UI\\automap.cpp", 0x50b);
     }
-    if (!sEntry.pExtraData) {
-      return;
+    if (sEntry.pExtraData) {
+      D2_FREE_AT(sEntry.pExtraData, ".\\UI\\automap.cpp", 0x50c);
     }
-
-    D2_FREE_AT(sEntry.pExtraData, ".\\UI\\automap.cpp", 0x50c);
 }
 
 // @sourcefile .\UI\automap.cpp

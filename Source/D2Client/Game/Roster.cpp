@@ -1373,45 +1373,49 @@ int32_t __fastcall GetRosterPlayerHpPercent(int32_t nRosterGUID) {
 // @sourcefile .\GAME\Roster.cpp
 // 1.14d mac: 00074b3c
 void __fastcall ROSTER_AllocOrUpdatePlayer(int nPlayerGUID, int nCharType, char * szPlayerName, short nUnitLevel, short nPartyId, short nUnk1, int bInParty, short nGuildFlags, char * szGuildTag, char * szGuildName) {
-    D2PlayerListStrc* pPlayerList;
-    D2RosterStrc* pDVar1 = gpRosterOther;
     D2RosterStrc* pPrev = 0;
+    D2RosterStrc* pIter = gpRosterOther;
     if (nPlayerGUID == -1) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb3);
       exit(-1);
     }
 
-    D2RosterStrc* pNewRoster = GetRosterByGuidOrName(szPlayerName, nPlayerGUID);
-    if (pNewRoster) {
-      ROSTER_InitializeFields(pNewRoster, szPlayerName, szGuildTag, nPlayerGUID, nCharType, nUnitLevel, nPartyId, bInParty, nGuildFlags, szGuildName);
-    } else {
-      for (; pNewRoster = 0 , pDVar1 && (pNewRoster = pDVar1 , pDVar1->nRosterGUID != nPlayerGUID); pDVar1 = pDVar1->pNext) {
-        pPrev = pDVar1;
-      }
-
-      if (pNewRoster) {
-        if (pPrev) {
-          pPrev->pNext = pNewRoster->pNext;
-          pNewRoster->pNext = 0;
-        } else {
-          gpRosterOther = pNewRoster->pNext;
-          pNewRoster->pNext = 0;
-        }
-      } else {
-        pNewRoster = D2_NEW_AT(D2RosterStrc, ".\\GAME\\Roster.cpp", 0xd8);
-        memset(pNewRoster, 0, sizeof(*pNewRoster));
-      }
-
-      pPlayerList = UNIT::PlayerList::AllocPlayerList();
-      pNewRoster->pPlayerList = pPlayerList;
-      ROSTER_InitializeFields(pNewRoster, szPlayerName, szGuildTag, nPlayerGUID, nCharType, nUnitLevel, nPartyId, bInParty, nGuildFlags, szGuildName);
-      pNewRoster->pNext = gpRosterPlayers;
-      gpRosterPlayers = pNewRoster;
+    D2RosterStrc* pRoster = GetRosterByGuidOrName(szPlayerName, nPlayerGUID);
+    if (pRoster) {
+      ROSTER_InitializeFields(pRoster, szPlayerName, szGuildTag, nPlayerGUID, nCharType, nUnitLevel, nPartyId, bInParty, nGuildFlags, szGuildName);
+      ROSTER_RebuildPlayerParty();
+      UI::Party::ResetPartyUi();
+      return;
     }
 
+    while (pIter) {
+      if (pIter->nRosterGUID == nPlayerGUID) {
+        pRoster = pIter;
+        pIter = 0;
+      } else {
+        pPrev = pIter;
+        pIter = pIter->pNext;
+      }
+    }
+
+    if (pRoster) {
+      if (pPrev) {
+        pPrev->pNext = pRoster->pNext;
+      } else {
+        gpRosterOther = pRoster->pNext;
+      }
+      pRoster->pNext = 0;
+    } else {
+      pRoster = D2_NEW_AT(D2RosterStrc, ".\\GAME\\Roster.cpp", 0xd8);
+      memset(pRoster, 0, sizeof(*pRoster));
+    }
+
+    pRoster->pPlayerList = UNIT::PlayerList::AllocPlayerList();
+    ROSTER_InitializeFields(pRoster, szPlayerName, szGuildTag, nPlayerGUID, nCharType, nUnitLevel, nPartyId, bInParty, nGuildFlags, szGuildName);
+    pRoster->pNext = gpRosterPlayers;
+    gpRosterPlayers = pRoster;
     ROSTER_RebuildPlayerParty();
     UI::Party::ResetPartyUi();
-    return;
 }
 
 void __fastcall ROSTER_UpdatePlayerPartyInfo(int32_t nUnitGuid, int16_t nPartyId, int16_t nUnitLevel, uint32_t nRelationship, BOOL bInParty) {

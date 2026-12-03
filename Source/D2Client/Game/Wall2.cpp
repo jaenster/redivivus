@@ -235,60 +235,21 @@ void __fastcall WALL2_InitUnitGfx(D2UnitStrc * pUnit) {
 
 // Debug visualisation: draws a screen-space diamond (4 lines, colour 0xFF blue) centred on pUnit's last-click screen coordinates, then renders a small solid rectangle at the unit's current world target position. Converts map coordinates to screen via CoordsMapToScreen and adjusts by world offsets. Halts with an internal error if pUnit is null.
 void __fastcall WALL2_DrawDebugUnitDiamond(D2UnitStrc * pUnit) {
-    int32_t nErrLine;
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61);
       exit(-1);
     }
 
-    uint32_t nScreenX = (uint32_t)pUnit->uSideData.pClientSide.nLastClickX;
-    uint32_t nScreenY = (uint32_t)pUnit->uSideData.pClientSide.nLastClickY;
-    D2Common::Drlg::Transform::CoordsMapToScreen((int32_t*)&nScreenX, (int32_t*)&nScreenY);
-    DWORD dwColor1 = 0xff;
-    DWORD dwColor2 = 0xff;
-    nErrLine = UI::Path::DRAW_GetWorldOffsetY();
-    int nScreenY2 = nScreenY - nErrLine + 8;
-    nErrLine = UI::Path::DRAW_GetWorldOffsetX();
-    int nScreenX2 = nScreenX - nErrLine + 0x10;
-    nErrLine = UI::Path::DRAW_GetWorldOffsetY();
-    int nScreenXAdj = nScreenY - nErrLine;
-    nErrLine = UI::Path::DRAW_GetWorldOffsetX();
-    D2gfx::D2GFX::D2GFX_DrawLine(nScreenX - nErrLine, nScreenXAdj, nScreenX2, nScreenY2, dwColor2, dwColor1);
-    dwColor1 = 0xff;
-    dwColor2 = 0xff;
-    nErrLine = UI::Path::DRAW_GetWorldOffsetY();
-    nScreenY2 = nScreenY - nErrLine + 8;
-    nErrLine = UI::Path::DRAW_GetWorldOffsetX();
-    nScreenX2 = nScreenX - nErrLine - 0x10;
-    nErrLine = UI::Path::DRAW_GetWorldOffsetY();
-    nScreenXAdj = nScreenY - nErrLine;
-    nErrLine = UI::Path::DRAW_GetWorldOffsetX();
-    D2gfx::D2GFX::D2GFX_DrawLine(nScreenX - nErrLine, nScreenXAdj, nScreenX2, nScreenY2, dwColor2, dwColor1);
-    dwColor1 = 0xff;
-    dwColor2 = 0xff;
-    nErrLine = UI::Path::DRAW_GetWorldOffsetY();
-    nScreenY2 = nScreenY - nErrLine + 0x10;
-    nErrLine = UI::Path::DRAW_GetWorldOffsetX();
-    nScreenX2 = nScreenX - nErrLine;
-    nErrLine = UI::Path::DRAW_GetWorldOffsetY();
-    nScreenXAdj = nScreenY - nErrLine + 8;
-    nErrLine = UI::Path::DRAW_GetWorldOffsetX();
-    D2gfx::D2GFX::D2GFX_DrawLine(nScreenX - nErrLine - 0x10, nScreenXAdj, nScreenX2, nScreenY2, dwColor2, dwColor1);
-    dwColor1 = 0xff;
-    dwColor2 = 0xff;
-    nErrLine = UI::Path::DRAW_GetWorldOffsetY();
-    nScreenY2 = nScreenY - nErrLine + 0x10;
-    nErrLine = UI::Path::DRAW_GetWorldOffsetX();
-    nScreenX2 = nScreenX - nErrLine;
-    nErrLine = UI::Path::DRAW_GetWorldOffsetY();
-    nScreenXAdj = nScreenY - nErrLine + 8;
-    nErrLine = UI::Path::DRAW_GetWorldOffsetX();
-    D2gfx::D2GFX::D2GFX_DrawLine(nScreenX - nErrLine + 0x10, nScreenXAdj, nScreenX2, nScreenY2, dwColor2, dwColor1);
-    nErrLine = D2Common::Units::GetScreenX(pUnit);
-    int32_t nWorldOffsetX = UI::Path::DRAW_GetWorldOffsetX();
-    int32_t nWorldOffsetTmp = D2Common::Units::GetScreenY(pUnit);
-    int32_t nScreenYAdj = UI::Path::DRAW_GetWorldOffsetY();
-    D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nErrLine - nWorldOffsetX, nWorldOffsetTmp - nScreenYAdj, nErrLine - nWorldOffsetX + 4, nWorldOffsetTmp - nScreenYAdj + 4, 0xff, DRAW_SOLID);
+    int nScreenX = pUnit->uSideData.pClientSide.nLastClickX;
+    int nScreenY = pUnit->uSideData.pClientSide.nLastClickY;
+    D2Common::Drlg::Transform::CoordsMapToScreen(&nScreenX, &nScreenY);
+    D2gfx::D2GFX::D2GFX_DrawLine(nScreenX - UI::Path::DRAW_GetWorldOffsetX(), nScreenY - UI::Path::DRAW_GetWorldOffsetY(), nScreenX - UI::Path::DRAW_GetWorldOffsetX() + 0x10, nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 8, 0xff, 0xff);
+    D2gfx::D2GFX::D2GFX_DrawLine(nScreenX - UI::Path::DRAW_GetWorldOffsetX(), nScreenY - UI::Path::DRAW_GetWorldOffsetY(), nScreenX - UI::Path::DRAW_GetWorldOffsetX() - 0x10, nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 8, 0xff, 0xff);
+    D2gfx::D2GFX::D2GFX_DrawLine(nScreenX - UI::Path::DRAW_GetWorldOffsetX() - 0x10, nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 8, nScreenX - UI::Path::DRAW_GetWorldOffsetX(), nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 0x10, 0xff, 0xff);
+    D2gfx::D2GFX::D2GFX_DrawLine(nScreenX - UI::Path::DRAW_GetWorldOffsetX() + 0x10, nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 8, nScreenX - UI::Path::DRAW_GetWorldOffsetX(), nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 0x10, 0xff, 0xff);
+    int nBoxX = D2Common::Units::GetScreenX(pUnit) - UI::Path::DRAW_GetWorldOffsetX();
+    int nBoxY = D2Common::Units::GetScreenY(pUnit) - UI::Path::DRAW_GetWorldOffsetY();
+    D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nBoxX, nBoxY, nBoxX + 4, nBoxY + 4, 0xff, DRAW_SOLID);
 }
 
 // Client-side LOS check for world rendering. pOtherUnit arrives in ESI: its only caller, DRAW_WORLD_Unit at 004dc7b0, takes the unit in ECX and moves it to ESI at 004dc7c0, so Ghidra modelled it as a local and the reconstruction read it uninitialised.
@@ -517,12 +478,6 @@ void __stdcall WALL2_ResetAmbientSound() {
 // Per-frame ambient/level music driver (called with the current GetTickCount). Resolves the current level's SoundEnviron line (via SoundHdr GetSoundEnv) to a Song id, gated by the global song-id range; tracks level changes (gdwAmbientMusicLevelChangeTick / geAmbientMusicLevelId). Honors master+music volume (stops music when either is 0), and after a debounce delay switches/starts the ambient track (SOUND_PlaySound/StopMusic/FadeOutMusic). Also services the scripted sound-sequence state machine (gbSoundSequenceActive: pending sequence sound, delayed player sound keyed off the client recording index, and end-of-sequence fade-out) and stores the resumed music position back into the SoundHdr global-2 table. Client-side audio; no game-state mutation.
 // 1.14d mac: 0009660b
 void __fastcall WALL2_UpdateAmbientMusic(uint32_t nTickCount) {
-    int nTmpResult;
-    D2UnitStrc* pUnit;
-    int* nSoundHdrIdx;
-    BOOL BVar1;
-    int32_t nVolume;
-    bool bHasVolume;
     eD2LevelId eCurrentLevel = D2Client::Sound::SoundHdr::SOUND_GetCurrentLevelId();
     if (eCurrentLevel == LEVEL_None) {
       return;
@@ -533,25 +488,26 @@ void __fastcall WALL2_UpdateAmbientMusic(uint32_t nTickCount) {
     }
 
     int eSongId = 0;
-    uint32_t nSoundEnvIdx = D2Client::Sound::SoundHdr::GetSoundEnv();
-    D2SoundEnvironTxt* pSoundEnvLine = D2Client::Sound::SoundHdr::GetSoundEnvironLine(nSoundEnvIdx);
+    D2SoundEnvironTxt* pSoundEnvLine = D2Client::Sound::SoundHdr::GetSoundEnvironLine(D2Client::Sound::SoundHdr::GetSoundEnv());
     if (pSoundEnvLine) {
       eSongId = pSoundEnvLine->Song;
-      if (eSongId) {
-        nTmpResult = D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal0();
-        if (eSongId < nTmpResult || (nTmpResult = D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal1() , eSongId > nTmpResult)) {
-          eSongId = 0;
-        }
+      if (eSongId && (eSongId < D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal0() || eSongId > D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal1())) {
+        eSongId = 0;
       }
     }
 
-    nTmpResult = D2Sound::Src::D2SoundFast::SOUND_GetMasterVolume();
-    if (!nTmpResult || (nTmpResult = D2Sound::Src::D2SoundFast::SOUND_GetMusicVolume() , !nTmpResult)) {
-      bHasVolume = false;
-    } else {
-      bHasVolume = true;
+    BOOL bHasVolume = D2Sound::Src::D2SoundFast::SOUND_GetMasterVolume() && D2Sound::Src::D2SoundFast::SOUND_GetMusicVolume() ? TRUE : FALSE;
+    BOOL bChangeSong = FALSE;
+    if (!geCutsceneAmbientMusicSoundId) {
+      bChangeSong = TRUE;
     }
-    if (geCutsceneAmbientMusicSoundId != eSongId && (nTickCount - gdwAmbientMusicLevelChangeTick >= 0x4b || !bHasVolume || !geCutsceneAmbientMusicSoundId)) {
+    if (!bHasVolume) {
+      bChangeSong = TRUE;
+    }
+    if (nTickCount - gdwAmbientMusicLevelChangeTick >= 0x4b) {
+      bChangeSong = TRUE;
+    }
+    if (geCutsceneAmbientMusicSoundId != eSongId && bChangeSong) {
       geCutsceneAmbientMusicSoundId = eSongId;
       gdwAmbientMusicChangeTime = nTickCount;
     }
@@ -562,29 +518,18 @@ void __fastcall WALL2_UpdateAmbientMusic(uint32_t nTickCount) {
       D2Client::Sound::SOUND_StopMusic();
     }
     if (gbSoundSequenceActive) {
-      uint32_t nRecordingIdx;
-      if (gbPendingSoundSequencePlay) {
-        nRecordingIdx = Game::gnRecordingIndex();
-        if (nRecordingIdx >= gnSoundSequenceResumeIndex) {
-          D2Client::Sound::SOUND_PlaySound(geSoundSequenceSoundId, nullptr, 0, 0, 0);
-          gbPendingSoundSequencePlay = 0;
-        }
+      if (gbPendingSoundSequencePlay && Game::gnRecordingIndex() >= gnSoundSequenceResumeIndex) {
+        D2Client::Sound::SOUND_PlaySound(geSoundSequenceSoundId, nullptr, 0, 0, 0);
+        gbPendingSoundSequencePlay = 0;
       }
-      if (gbPendingDelayedSoundPlay) {
-        nRecordingIdx = Game::gnRecordingIndex();
-        if (nRecordingIdx >= gnDelayedSoundPlayIndex) {
-          pUnit = UNIT::Player::GetPlayerUnit_UI();
-          eSongId = UNIT::CUnit::IsActive(pUnit);
-          if (!eSongId) {
-            D2Client::Sound::SOUND_PlaySound(geDelayedSoundId, pUnit, 0, 0, 0);
-          }
-
-          gbPendingDelayedSoundPlay = 0;
+      if (gbPendingDelayedSoundPlay && Game::gnRecordingIndex() >= gnDelayedSoundPlayIndex) {
+        D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+        if (!UNIT::CUnit::IsActive(pPlayer)) {
+          D2Client::Sound::SOUND_PlaySound(geDelayedSoundId, pPlayer, 0, 0, 0);
         }
+        gbPendingDelayedSoundPlay = 0;
       }
-
-      nRecordingIdx = Game::gnRecordingIndex();
-      if (nRecordingIdx < gnSoundSequenceEndIndex) {
+      if (Game::gnRecordingIndex() < gnSoundSequenceEndIndex) {
         return;
       }
 
@@ -593,60 +538,40 @@ void __fastcall WALL2_UpdateAmbientMusic(uint32_t nTickCount) {
         D2Client::Sound::SOUND_FadeOutMusic(geSoundSequenceSoundId);
       }
     }
-    if (geCutsceneAmbientMusicSoundId && bHasVolume) {
-      eSongId = D2Client::Sound::SOUND_StopSound(geCutsceneAmbientMusicSoundId);
-      if (!eSongId) {
-        eSongId = D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal0();
-        eSongId = geCutsceneAmbientMusicSoundId - eSongId;
-        nSoundHdrIdx = D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal2();
-        eSongId = nSoundHdrIdx[eSongId];
-        BVar1 = D2Client::Sound::SOUND_GetAmbientMusicState();
-        if (!BVar1 && !eSongId) {
-          nVolume = 2;
-        } else {
-          nVolume = 0;
-        }
-
-        D2Client::Sound::SOUND_StopMusic();
-        D2Client::Sound::SOUND_PlaySound(geCutsceneAmbientMusicSoundId, nullptr, 0, nVolume, eSongId);
-        gdwAmbientMusicRestartTick = nTickCount;
-      }
+    if (geCutsceneAmbientMusicSoundId && bHasVolume && !D2Client::Sound::SOUND_StopSound(geCutsceneAmbientMusicSoundId)) {
+      int nBlockOffset = D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal2()[geCutsceneAmbientMusicSoundId - D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal0()];
+      int32_t nVolume = !D2Client::Sound::SOUND_GetAmbientMusicState() && !nBlockOffset ? 2 : 0;
+      D2Client::Sound::SOUND_StopMusic();
+      D2Client::Sound::SOUND_PlaySound(geCutsceneAmbientMusicSoundId, nullptr, 0, nVolume, nBlockOffset);
+      gdwAmbientMusicRestartTick = nTickCount;
     }
     if (geAmbientMusicLevelId != geLastAmbientMusicLevelId && nTickCount - gdwAmbientMusicLevelChangeTick >= 0x3e) {
       UNIT::UnitSnd::SOUND_UpdateAmbientMusic();
       geLastAmbientMusicLevelId = geAmbientMusicLevelId;
     }
-    if (!(geCutsceneAmbientMusicSoundId && nTickCount > gdwAmbientMusicChangeTime + 0x7d)) {
+    if (!geCutsceneAmbientMusicSoundId || nTickCount <= gdwAmbientMusicChangeTime + 0x7d) {
       return;
     }
 
     D2SoundsTxt* pSoundTxt = D2Client::Sound::SoundHdr::TXT_sounds_GetLineBySoundId(geCutsceneAmbientMusicSoundId);
-    eSongId = D2Client::Sound::SOUND_StopSound(geCutsceneAmbientMusicSoundId);
-    if (!eSongId) {
+    int nChannelHandle = D2Client::Sound::SOUND_StopSound(geCutsceneAmbientMusicSoundId);
+    if (!nChannelHandle || !D2Client::Sound::SOUND_GetSoundId(nChannelHandle)) {
       return;
     }
 
-    nSoundEnvIdx = D2Client::Sound::SOUND_GetSoundId(eSongId);
-    if (!nSoundEnvIdx) {
-      return;
+    int nPosition = D2Client::Sound::SOUND_GetCurrentMusic(nChannelHandle);
+    int nBlockOffset = 0;
+    if (nPosition >= 0 && nPosition < pSoundTxt->Block[0]) {
+      nBlockOffset = pSoundTxt->Block[0];
+    }
+    if (nPosition >= pSoundTxt->Block[0] && nPosition < pSoundTxt->Block[1]) {
+      nBlockOffset = pSoundTxt->Block[1];
+    }
+    if (nPosition >= pSoundTxt->Block[1] && nPosition < pSoundTxt->Block[2]) {
+      nBlockOffset = pSoundTxt->Block[2];
     }
 
-    nSoundEnvIdx = D2Client::Sound::SOUND_GetCurrentMusic(eSongId);
-    eSongId = 0;
-    if ((int)nSoundEnvIdx >= 0 && (int)nSoundEnvIdx < pSoundTxt->Block[0]) {
-      eSongId = pSoundTxt->Block[0];
-    }
-    if ((int)nSoundEnvIdx >= pSoundTxt->Block[0] && (int)nSoundEnvIdx < pSoundTxt->Block[1]) {
-      eSongId = pSoundTxt->Block[1];
-    }
-    if ((int)nSoundEnvIdx >= pSoundTxt->Block[1] && (int)nSoundEnvIdx < pSoundTxt->Block[2]) {
-      eSongId = pSoundTxt->Block[2];
-    }
-
-    nTmpResult = D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal0();
-    nTmpResult = geCutsceneAmbientMusicSoundId - nTmpResult;
-    nSoundHdrIdx = D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal2();
-    nSoundHdrIdx[nTmpResult] = eSongId;
+    D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal2()[geCutsceneAmbientMusicSoundId - D2Client::Sound::SoundHdr::SOUNDHDR_GetGlobal0()] = nBlockOffset;
     gdwAmbientMusicChangeTime = nTickCount;
 }
 

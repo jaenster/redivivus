@@ -737,304 +737,171 @@ static void LIGHTMAP_InterpolateCell(int nBufferX, int nBufferY) {
 }
 
 static void LIGHTMAP_ApplyStaticLightWithShadow(D2LightMapStrc * pLightMap) {
-    uint32_t nDistX;
-    int nCellRight;
-    int nCellLeft;
-    int nXCellsLeft;
-    int nYLoopCount;
-    int nYBase;
-    LIGHTMAP_ApplyStaticLightWithShadow_Slotm28 uSlot28;
-    LIGHTMAP_ApplyStaticLightWithShadow_Slotm24 uSlot24;
-    int nRowCounter;
-    int nCoordYTop;
-    int nCoordXLeft;
-    int nCoordYBot;
-    int nCoordXRight;
-    int nYBuffer;
-    int nXBuffer;
-    if (!(pLightMap->nRadiusX > 0 && pLightMap->nRadiusX < 0x100)) {
+    if (pLightMap->nRadiusX <= 0 || pLightMap->nRadiusX >= 0x100) {
       return;
     }
 
-    int nRadius = pLightMap->nRadiusX;
-    int nStartX = pLightMap->nGridX - (pLightMap->nGridX & 7U) - nRadius;
-    int nStartY = pLightMap->nGridY - (pLightMap->nGridY & 7U) - nRadius;
-    int nCellSpan = nRadius * 2 >> 3;
-    nRadius = nStartX >> 3;
-    if (!(nRadius <= gnLightmapWorldMaxX && nRadius + 1 + nCellSpan >= gnLightmapWorldRefreshFlag)) {
+    int nStartX = pLightMap->nGridX - (pLightMap->nGridX & 7) - pLightMap->nRadiusX;
+    int nStartY = pLightMap->nGridY - (pLightMap->nGridY & 7) - pLightMap->nRadiusX;
+    int nCellSpan = pLightMap->nRadiusX * 2 >> 3;
+    int nStartCellX = nStartX >> 3;
+    if (nStartCellX > gnLightmapWorldMaxX || nStartCellX + nCellSpan + 1 < gnLightmapWorldRefreshFlag) {
       return;
     }
 
-    nRadius = nStartY >> 3;
-    if (!(nRadius <= gnLightmapWorldMaxY && nRadius + 1 + nCellSpan >= gnLightmapBufferState)) {
+    int nStartCellY = nStartY >> 3;
+    if (nStartCellY > gnLightmapWorldMaxY || nStartCellY + nCellSpan + 1 < gnLightmapBufferState) {
       return;
     }
 
     memset(gLightMapBuffer, 0, 0x1000);
-    nRadius = pLightMap->nGridY >> 3;
     int nRadiusCells = pLightMap->nRadiusX >> 3;
     int nGridCellX = pLightMap->nGridX >> 3;
+    int nGridCellY = pLightMap->nGridY >> 3;
     LIGHTMAP_SampleGridToBuffer(pLightMap);
-    if (nRadiusCells >= 2) {
-      uSlot24.nCoordYFar = nRadius * 8 + 0x14;
-      nRowCounter = nGridCellX * 8 + 0x14;
-      nYBase = nRadius * 8 - 0xc;
-      uSlot28.nCoordXFar = nGridCellX * 8 - 0xc;
-      nYBuffer = 0x22;
-      nXBuffer = 0x1e;
-      do {
-        if (-1 < nYBuffer - 0x20) {
-          nCoordYTop = nRadius * 8 + 4;
-          nCoordXLeft = nGridCellX * 8 + 4;
-          nCellRight = 0x20;
-          nXCellsLeft = nYBuffer - 0x1f;
-          nCellLeft = 0x20;
-          nCoordYBot = nCoordYTop;
-          nCoordXRight = nCoordXLeft;
-          do {
-            LIGHTMAP_ComputeInterpolationDir(nCoordXLeft, nYBase, pLightMap);
-            LIGHTMAP_InterpolateCell(nCellLeft, nXBuffer);
-            LIGHTMAP_ComputeInterpolationDir(nCoordXRight, nYBase, pLightMap);
-            LIGHTMAP_InterpolateCell(nCellRight, nXBuffer);
-            LIGHTMAP_ComputeInterpolationDir(nCoordXLeft, uSlot24.nCoordYFar, pLightMap);
-            LIGHTMAP_InterpolateCell(nCellLeft, nYBuffer);
-            LIGHTMAP_ComputeInterpolationDir(nCoordXRight, uSlot24.nCoordYFar, pLightMap);
-            LIGHTMAP_InterpolateCell(nCellRight, nYBuffer);
-            LIGHTMAP_ComputeInterpolationDir(nRowCounter, nCoordYTop, pLightMap);
-            LIGHTMAP_InterpolateCell(nYBuffer, nCellLeft);
-            LIGHTMAP_ComputeInterpolationDir(nRowCounter, nCoordYBot, pLightMap);
-            LIGHTMAP_InterpolateCell(nYBuffer, nCellRight);
-            LIGHTMAP_ComputeInterpolationDir(uSlot28.nCoordXFar, nCoordYTop, pLightMap);
-            LIGHTMAP_InterpolateCell(nXBuffer, nCellLeft);
-            LIGHTMAP_ComputeInterpolationDir(uSlot28.nCoordXFar, nCoordYBot, pLightMap);
-            LIGHTMAP_InterpolateCell(nXBuffer, nCellRight);
-            nCoordXRight += 8;
-            nCoordYBot += 8;
-            nCoordXLeft += -8;
-            nCoordYTop += -8;
-            nCellLeft--;
-            nCellRight++;
-            nXCellsLeft--;
-          } while (nXCellsLeft);
-        }
 
-        nXBuffer--;
-        nRowCounter += 8;
-        uSlot24.nCoordYFar += 8;
-        uSlot28.nCoordXFar += -8;
-        nYBase += -8;
-        nCellRight = nYBuffer - 0x1f;
-        nYBuffer++;
-      } while (nCellRight <= nRadiusCells);
-    }
-
-    uint8_t nGamma = pLightMap->nGamma;
-    nRadius = pLightMap->nRadiusX;
-    if (nCellSpan < 0) {
-      return;
-    }
-
-    uSlot24.pBufferRow = gLightMapBuffer + (0x20 - (nRadius >> 3)) * 0x41;
-    nYBase = nStartY;
-    nRowCounter = nCellSpan + 1;
-    do {
-      uint32_t nDistY;
-      nDistY = pLightMap->nGridY - nYBase;
-      if ((int)nDistY < 0) {
-        nDistY = -nDistY;
+    int nHi = 0x20 + 2;
+    for (int nRing = 2; nRing <= nRadiusCells; nRing++, nHi++) {
+      int nLo = 0x20 - nRing;
+      int nTopX = (nGridCellX + nRing) * 8 + 4;
+      int nTopY = (nGridCellY + nRing) * 8 + 4;
+      int nBotX = (nGridCellX - nRing) * 8 + 4;
+      int nBotY = (nGridCellY - nRing) * 8 + 4;
+      for (int nStep = 0; nStep <= nRing; nStep++) {
+        int nUpX = (nGridCellX + nStep) * 8 + 4;
+        int nUpY = (nGridCellY + nStep) * 8 + 4;
+        int nDnX = (nGridCellX - nStep) * 8 + 4;
+        int nDnY = (nGridCellY - nStep) * 8 + 4;
+        LIGHTMAP_ComputeInterpolationDir(nDnX, nBotY, pLightMap);
+        LIGHTMAP_InterpolateCell(0x20 - nStep, nLo);
+        LIGHTMAP_ComputeInterpolationDir(nUpX, nBotY, pLightMap);
+        LIGHTMAP_InterpolateCell(0x20 + nStep, nLo);
+        LIGHTMAP_ComputeInterpolationDir(nDnX, nTopY, pLightMap);
+        LIGHTMAP_InterpolateCell(0x20 - nStep, nHi);
+        LIGHTMAP_ComputeInterpolationDir(nUpX, nTopY, pLightMap);
+        LIGHTMAP_InterpolateCell(0x20 + nStep, nHi);
+        LIGHTMAP_ComputeInterpolationDir(nTopX, nDnY, pLightMap);
+        LIGHTMAP_InterpolateCell(nHi, 0x20 - nStep);
+        LIGHTMAP_ComputeInterpolationDir(nTopX, nUpY, pLightMap);
+        LIGHTMAP_InterpolateCell(nHi, 0x20 + nStep);
+        LIGHTMAP_ComputeInterpolationDir(nBotX, nDnY, pLightMap);
+        LIGHTMAP_InterpolateCell(nLo, 0x20 - nStep);
+        LIGHTMAP_ComputeInterpolationDir(nBotX, nUpY, pLightMap);
+        LIGHTMAP_InterpolateCell(nLo, 0x20 + nStep);
       }
+    }
 
-      uSlot28.pBufferCell = uSlot24.pBufferRow;
-      nStartY = nStartX;
-      nYLoopCount = nCellSpan + 1;
-      do {
-        if ((int)*uSlot28.pBufferCell < 0x10) {
-          nDistX = pLightMap->nGridX - nStartY;
-          if ((int)nDistX < 0) {
-            nDistX = -nDistX;
-          }
-
-          nRadiusCells = (uint32_t)abs((int)nDistX);
-          nGridCellX = (uint32_t)abs((int)nDistY);
-          if (!(nRadiusCells < nGridCellX)) {
-            nDistX = nRadiusCells * 0x3d7 + nGridCellX * 0x197;
-          } else {
-            nDistX = nGridCellX * 0x3d7 + nRadiusCells * 0x197;
-          }
-
-          nGridCellX = (8 - ((int)*uSlot28.pBufferCell >> 1)) * ((int)((pLightMap->nRadiusX - (nDistX >> 10)) * (int)((nGamma << 0x10) / nRadius)) >> 0x10) >> 3;
-          if (nGridCellX > 0) {
-            LIGHTMAP_AddLightToCell(nGridCellX, pLightMap->nRed, pLightMap->nGreen, pLightMap->nBlue, nYBase, nStartY);
+    int nScale = (pLightMap->nGamma << 0x10) / pLightMap->nRadiusX;
+    int nOffset = 0x20 - (pLightMap->nRadiusX >> 3);
+    for (int nRow = 0; nRow <= nCellSpan; nRow++) {
+      int nCurY = nStartY + nRow * 8;
+      int nDiffY = pLightMap->nGridY - nCurY;
+      int nDistY = nDiffY < 0 ? -nDiffY : nDiffY;
+      int nCurX = nStartX;
+      for (int nColumn = 0; nColumn <= nCellSpan; nColumn++) {
+        int nMask = gLightMapBuffer[(nOffset + nRow) * 0x40 + nOffset + nColumn];
+        if (nMask < 0x10) {
+          int nDiffX = pLightMap->nGridX - nCurX;
+          int nDistX = nDiffX < 0 ? -nDiffX : nDiffX;
+          int nIntensity = (int)(pLightMap->nRadiusX - WEATHER_ApproximateDistanceCustomCC(nDistX, nDistY)) * nScale >> 0x10;
+          nIntensity = nIntensity * (8 - (nMask >> 1)) >> 3;
+          if (nIntensity > 0) {
+            LIGHTMAP_AddLightToCell(nIntensity, pLightMap->nRed, pLightMap->nGreen, pLightMap->nBlue, nCurY, nCurX);
           }
         }
-
-        uSlot28.pBufferCell++;
-        nStartY += 8;
-        nYLoopCount--;
-      } while (nYLoopCount);
-
-      uSlot24.pBufferRow += 0x40;
-      nYBase += 8;
-      nRowCounter--;
-    } while (nRowCounter);
+        nCurX += 8;
+      }
+    }
 }
 
 // 1.14d mac: 000624b1
 static void LIGHTMAP_ApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
-    D2UnitStrc* pUnit;
-    int32_t nUnitY;
-    uint32_t* pSrcCell;
-    uint32_t* pDstPixel;
-    int32_t* pCollisionCell;
-    int nCellRight;
-    int nBufferX;
-    uint32_t* pSrcRow;
-    int nYCopyLeft;
-    int nXCellsLeft;
-    int nCollisionY;
-    int nCoordXLeftEdge;
-    int nCoordYBottom;
-    int nCoordXRightEdge;
-    int nCoordYTop;
-    int nCoordXLeft;
-    int nCoordYBot;
-    int nCoordXRight;
-    int nYBuffer;
-    int nXBuffer;
-    int nCellSpan = pLightMap->nRadiusX;
-    if (!(nCellSpan > 0 && nCellSpan < 0x100)) {
+    if (pLightMap->nRadiusX <= 0 || pLightMap->nRadiusX >= 0x100) {
       return;
     }
 
-    nCellSpan = nCellSpan * 2 >> 3;
+    int nCellSpan = pLightMap->nRadiusX * 2 >> 3;
     memset(gLightMapBuffer, 0, 0x1000);
-    eD2UnitType eUnitType = pLightMap->eUnitType;
     int nRadiusCells = pLightMap->nRadiusX >> 3;
     int nGridCellX = pLightMap->nGridX >> 3;
     int nGridCellY = pLightMap->nGridY >> 3;
-    if (eUnitType == UNIT_COUNT) {
+    if (pLightMap->eUnitType == UNIT_COUNT) {
       return;
     }
-    if (pLightMap->bServerSideUnit != '\0') {
-      pUnit = UNIT::CUnit::UNITS_FindServerSideUnit(pLightMap->nUnitGUID, eUnitType);
+
+    D2UnitStrc* pUnit;
+    if (pLightMap->bServerSideUnit) {
+      pUnit = UNIT::CUnit::UNITS_FindServerSideUnit(pLightMap->nUnitGUID, pLightMap->eUnitType);
     } else {
-      pUnit = UNIT::CUnit::UNITS_FindClientSideUnit(pLightMap->nUnitGUID, eUnitType);
+      pUnit = UNIT::CUnit::UNITS_FindClientSideUnit(pLightMap->nUnitGUID, pLightMap->eUnitType);
     }
     if (!pUnit) {
       return;
     }
 
-    int32_t nUnitX;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     if (!pRoom) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x414);
       exit(-1);
     }
 
-    {
-      eCollisionFlags eCollision;
-      nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      nCollisionY = 0;
-      pCollisionCell = (int32_t*)gaLightmapInterpBuffer;
-      do {
-        nCellRight = 0;
-        do {
-          eCollision = D2Common::Collision::CheckCollision_BlockPlayerMissile(pRoom, nCellRight + (nUnitX - 0x20), nCollisionY + (nUnitY - 0x20), COLLIDE_BLANK | COLLIDE_BLOCK_MISSILE);
-          *pCollisionCell = eCollision != COLLIDE_NONE ? 0x10 : 0;
-          nCellRight++;
-          pCollisionCell++;
-        } while (nCellRight < 0x40);
-
-        nCollisionY++;
-      } while ((intptr_t)pCollisionCell < (intptr_t)((char*)&gaLightmapInterpBuffer + sizeof(gaLightmapInterpBuffer)));
-
-      if (nRadiusCells >= 2) {
-        nCoordYBottom = nGridCellY * 8 + 0x14;
-        nCoordXRightEdge = nGridCellX * 8 + 0x14;
-        nCollisionY = nGridCellY * 8 - 0xc;
-        nCoordXLeftEdge = nGridCellX * 8 - 0xc;
-        nYBuffer = 0x22;
-        nXBuffer = 0x1e;
-        do {
-          if (-1 < nYBuffer - 0x20) {
-            nCoordYTop = nGridCellY * 8 + 4;
-            nCoordXLeft = nGridCellX * 8 + 4;
-            nCellRight = 0x20;
-            nXCellsLeft = nYBuffer - 0x1f;
-            nBufferX = 0x20;
-            nCoordYBot = nCoordYTop;
-            nCoordXRight = nCoordXLeft;
-            do {
-              LIGHTMAP_ComputeInterpolationDir(nCoordXLeft, nCollisionY, pLightMap);
-              LIGHTMAP_InterpolateCell(nBufferX, nXBuffer);
-              LIGHTMAP_ComputeInterpolationDir(nCoordXRight, nCollisionY, pLightMap);
-              LIGHTMAP_InterpolateCell(nCellRight, nXBuffer);
-              LIGHTMAP_ComputeInterpolationDir(nCoordXLeft, nCoordYBottom, pLightMap);
-              LIGHTMAP_InterpolateCell(nBufferX, nYBuffer);
-              LIGHTMAP_ComputeInterpolationDir(nCoordXRight, nCoordYBottom, pLightMap);
-              LIGHTMAP_InterpolateCell(nCellRight, nYBuffer);
-              LIGHTMAP_ComputeInterpolationDir(nCoordXRightEdge, nCoordYTop, pLightMap);
-              LIGHTMAP_InterpolateCell(nYBuffer, nBufferX);
-              LIGHTMAP_ComputeInterpolationDir(nCoordXRightEdge, nCoordYBot, pLightMap);
-              LIGHTMAP_InterpolateCell(nYBuffer, nCellRight);
-              LIGHTMAP_ComputeInterpolationDir(nCoordXLeftEdge, nCoordYTop, pLightMap);
-              LIGHTMAP_InterpolateCell(nXBuffer, nBufferX);
-              LIGHTMAP_ComputeInterpolationDir(nCoordXLeftEdge, nCoordYBot, pLightMap);
-              LIGHTMAP_InterpolateCell(nXBuffer, nCellRight);
-              nCoordXRight += 8;
-              nCoordYBot += 8;
-              nCoordXLeft += -8;
-              nCoordYTop += -8;
-              nBufferX--;
-              nCellRight++;
-              nXCellsLeft--;
-            } while (nXCellsLeft);
-          }
-
-          nXBuffer--;
-          nCoordXRightEdge += 8;
-          nCoordYBottom += 8;
-          nCoordXLeftEdge += -8;
-          nCollisionY += -8;
-          nCellRight = nYBuffer - 0x1f;
-          nYBuffer++;
-        } while (nCellRight <= nRadiusCells);
+    int nBaseX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - 0x20;
+    int nBaseY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) - 0x20;
+    for (int nY = 0; nY < 0x40; nY++) {
+      for (int nX = 0; nX < 0x40; nX++) {
+        gaLightmapInterpBuffer[nY * 0x40 + nX] = D2Common::Collision::CheckCollision_BlockPlayerMissile(pRoom, nX + nBaseX, nY + nBaseY, COLLIDE_BLANK | COLLIDE_BLOCK_MISSILE) ? 0x10 : 0;
       }
-      if (pLightMap->bPixelMapReady) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x454);
-        exit(-1);
-      }
-
-      pDstPixel = (uint32_t*)pLightMap->pPixelMap;
-      if (!pDstPixel) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x455);
-        exit(-1);
-      }
-      if (nCellSpan >= 0) {
-        nCellSpan++;
-        pSrcCell = gLightMapBuffer + (0x20 - (pLightMap->nRadiusX >> 3)) * 0x41;
-        nRadiusCells = nCellSpan;
-        nYCopyLeft = nCellSpan;
-        pSrcRow = pSrcCell;
-        do {
-          do {
-            *pDstPixel = *pSrcCell;
-            pDstPixel++;
-            pSrcCell++;
-            nRadiusCells--;
-          } while (nRadiusCells);
-
-          pSrcCell = pSrcRow + 0x40;
-          nYCopyLeft--;
-          nRadiusCells = nCellSpan;
-          pSrcRow = pSrcCell;
-        } while (nYCopyLeft);
-      }
-
-      pLightMap->bPixelMapReady = 1;
-      return;
     }
+
+    int nHi = 0x20 + 2;
+    for (int nRing = 2; nRing <= nRadiusCells; nRing++, nHi++) {
+      int nLo = 0x20 - nRing;
+      int nTopX = (nGridCellX + nRing) * 8 + 4;
+      int nTopY = (nGridCellY + nRing) * 8 + 4;
+      int nBotX = (nGridCellX - nRing) * 8 + 4;
+      int nBotY = (nGridCellY - nRing) * 8 + 4;
+      for (int nStep = 0; nStep <= nRing; nStep++) {
+        int nUpX = (nGridCellX + nStep) * 8 + 4;
+        int nUpY = (nGridCellY + nStep) * 8 + 4;
+        int nDnX = (nGridCellX - nStep) * 8 + 4;
+        int nDnY = (nGridCellY - nStep) * 8 + 4;
+        LIGHTMAP_ComputeInterpolationDir(nDnX, nBotY, pLightMap);
+        LIGHTMAP_InterpolateCell(0x20 - nStep, nLo);
+        LIGHTMAP_ComputeInterpolationDir(nUpX, nBotY, pLightMap);
+        LIGHTMAP_InterpolateCell(0x20 + nStep, nLo);
+        LIGHTMAP_ComputeInterpolationDir(nDnX, nTopY, pLightMap);
+        LIGHTMAP_InterpolateCell(0x20 - nStep, nHi);
+        LIGHTMAP_ComputeInterpolationDir(nUpX, nTopY, pLightMap);
+        LIGHTMAP_InterpolateCell(0x20 + nStep, nHi);
+        LIGHTMAP_ComputeInterpolationDir(nTopX, nDnY, pLightMap);
+        LIGHTMAP_InterpolateCell(nHi, 0x20 - nStep);
+        LIGHTMAP_ComputeInterpolationDir(nTopX, nUpY, pLightMap);
+        LIGHTMAP_InterpolateCell(nHi, 0x20 + nStep);
+        LIGHTMAP_ComputeInterpolationDir(nBotX, nDnY, pLightMap);
+        LIGHTMAP_InterpolateCell(nLo, 0x20 - nStep);
+        LIGHTMAP_ComputeInterpolationDir(nBotX, nUpY, pLightMap);
+        LIGHTMAP_InterpolateCell(nLo, 0x20 + nStep);
+      }
+    }
+
+    if (pLightMap->bPixelMapReady) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x454);
+      exit(-1);
+    }
+    if (!pLightMap->pPixelMap) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x455);
+      exit(-1);
+    }
+
+    int nOffset = 0x20 - (pLightMap->nRadiusX >> 3);
+    int* pDstPixel = pLightMap->pPixelMap;
+    for (int nY = 0; nY <= nCellSpan; nY++) {
+      for (int nX = 0; nX <= nCellSpan; nX++) {
+        *pDstPixel++ = gLightMapBuffer[(nOffset + nY) * 0x40 + nOffset + nX];
+      }
+    }
+
+    pLightMap->bPixelMapReady = 1;
 }
 
 static void LIGHTMAP_ApplyLightWithPixelMap(D2LightMapStrc * pLightMap) {

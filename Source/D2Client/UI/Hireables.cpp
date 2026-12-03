@@ -229,67 +229,42 @@ static inline void HIRELING_ToggleNameRow(int * pnY, int * pnYToggle) {
 
 // 1.14d mac: 000a8f09
 DC6 * __fastcall GetRosterIcon(D2UnitStrc * pUnit, int32_t nSkillId, int32_t * pRosterGUID, uint32_t * pFlagOut) {
-    int nIconIndex;
-    DC6* pIcon;
     D2PetTypeTxt* pPetType = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtPetType + nSkillId : nullptr;
     if (!pPetType) {
       return nullptr;
     }
+
     if (pFlagOut) {
       *pFlagOut = pPetType->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[5];
     }
 
-    int32_t nSkillIdSaved = nSkillId;
     int32_t nRosterGUID = GAME::RosterPets::GetRosterPetGUID(pUnit, nSkillId, 0);
     *pRosterGUID = nRosterGUID;
     if (nRosterGUID == -1) {
       return nullptr;
     }
 
-    uint32_t nRosterClass = GAME::RosterPets::GetRosterClass(nRosterGUID);
-    nRosterGUID = nSkillIdSaved;
-    int i = 1;
-    char (*pMicon)[32] = pPetType->micon;
-    short int* pClass = pPetType->mclass;
-    do {
-      if (nRosterClass == (uint16_t)*pClass) {
+    int32_t nRosterClass = GAME::RosterPets::GetRosterClass(nRosterGUID);
+    int nIconIndex = 0;
+    for (int i = 1; i < 5; ++i) {
+      if (nRosterClass == (uint16_t)pPetType->mclass[i - 1] && pPetType->micon[i - 1][0]) {
         nIconIndex = i;
-        if ((*pMicon)[0] != '\0') {
-          break;
-        }
+        break;
       }
-
-      i++;
-      pClass++;
-      pMicon++;
-      nIconIndex = 0;
-    } while (i < 5);
-
-#if D2_ARCH_X86
-    DC6** ppIcon = &gpHireablesList[nSkillIdSaved].pIcon + nIconIndex;
-    if (!(&gpHireablesList[nSkillIdSaved].pIcon)[nIconIndex]) {
-      char szIconPath[256];
-      sprintf(szIconPath, "hireables\\%s", pPetType->baseicon + nIconIndex * 0x20);
-      ppIcon = &gpHireablesList[nRosterGUID].pIcon + nIconIndex;
-      pIcon = ui::ARCHIVE_LoadOverlayImageUsedInGame(szIconPath);
-      *ppIcon = pIcon;
     }
 
-    return *ppIcon;
-#else
     // The row stride is five icon pointers (see LoadClassIcons), not sizeof(D2HireablesListStrc),
     // whose 1.14d layout is one pointer and 16 bytes.
-    DC6** ppIcon = &gpHireablesList->pIcon + nSkillIdSaved * 5 + nIconIndex;
+    int nSlot = nSkillId * 5 + nIconIndex;
+    DC6** ppIcon = &gpHireablesList->pIcon + nSlot;
     if (!*ppIcon) {
       char szIconPath[256];
       sprintf(szIconPath, "hireables\\%s", pPetType->baseicon + nIconIndex * 0x20);
-      ppIcon = &gpHireablesList->pIcon + nRosterGUID * 5 + nIconIndex;
-      pIcon = ui::ARCHIVE_LoadOverlayImageUsedInGame(szIconPath);
-      *ppIcon = pIcon;
+      ppIcon = &gpHireablesList->pIcon + nSlot;
+      *ppIcon = ui::ARCHIVE_LoadOverlayImageUsedInGame(szIconPath);
     }
 
     return *ppIcon;
-#endif
 }
 
 void __stdcall DRAW_Overlay_PetsAndPartyMembers() {

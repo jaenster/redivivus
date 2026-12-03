@@ -307,41 +307,43 @@ int __fastcall PARTY_AddUnitToParty(::SGAMEDATA * pGame, int16_t nPartyId, D2Uni
     } else {
       nUnitGUID = pUnit->nUnitGUID;
     }
-    if (pFoundSub) {
-      if (!pUnit || pUnit->eUnitType != UNIT_PLAYER) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xff);
-        exit(-1);
-      } else {
-        bAlreadyInParty = CheckUnitGUIDInAllPartyControlSubs(nUnitGUID, pFoundSub);
-        if (bAlreadyInParty) {
-          return 1;
-        }
-
-        pNewSubSub = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitPartyControlSubSub, ".\\UNIT\\Party.cpp", 0x108);
-        if (!pNewSubSub) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x109);
-          exit(-1);
-        }
-
-        memset(pNewSubSub, 0, sizeof(*pNewSubSub));
-        pNewSubSub->nUnitGUID = nUnitGUID;
-        pNewSubSub->pNext = pFoundSub->pSub;
-        pFoundSub->pSub = pNewSubSub;
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x8D_AssignPlayerToParty_Sender(pGame, pUnit);
-        for (pNewSubSub = pNewSubSub->pNext; pNewSubSub; pNewSubSub = pNewSubSub->pNext) {
-          pExistingMember = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pNewSubSub->nUnitGUID);
-          if (pExistingMember) {
-            PLAYER::PlayerScreen::PARTYSCREEN_ClearHostileRelation(pGame, pUnit, pExistingMember);
-            PLAYER::PlayerScreen::PARTYSCREEN_ClearHostileRelation(pGame, pExistingMember, pUnit);
-          }
-        }
-
+    if (pFoundSub && pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+      bAlreadyInParty = CheckUnitGUIDInAllPartyControlSubs(nUnitGUID, pFoundSub);
+      if (bAlreadyInParty) {
         return 1;
       }
-    } else {
+
+      pNewSubSub = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitPartyControlSubSub, ".\\UNIT\\Party.cpp", 0x108);
+      if (!pNewSubSub) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x109);
+        exit(-1);
+      }
+
+      memset(pNewSubSub, 0, sizeof(*pNewSubSub));
+      pNewSubSub->nUnitGUID = nUnitGUID;
+      pNewSubSub->pNext = pFoundSub->pSub;
+      pFoundSub->pSub = pNewSubSub;
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x8D_AssignPlayerToParty_Sender(pGame, pUnit);
+      for (pNewSubSub = pNewSubSub->pNext; pNewSubSub; pNewSubSub = pNewSubSub->pNext) {
+        pExistingMember = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pNewSubSub->nUnitGUID);
+        if (pExistingMember) {
+          PLAYER::PlayerScreen::PARTYSCREEN_ClearHostileRelation(pGame, pUnit, pExistingMember);
+          PLAYER::PlayerScreen::PARTYSCREEN_ClearHostileRelation(pGame, pExistingMember, pUnit);
+        }
+      }
+
+      return 1;
+    }
+
+    if (!pFoundSub) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfe);
       exit(-1);
+    } else if (!pUnit || pUnit->eUnitType != UNIT_PLAYER) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xff);
+      exit(-1);
     }
+
+    return 0;
 }
 
 // 1.14d mac: 00276e5d
