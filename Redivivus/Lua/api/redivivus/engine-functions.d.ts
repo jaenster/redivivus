@@ -15999,7 +15999,7 @@ export interface NS_Storm_Source_SMem<T extends Tier> {
     readonly "SMemDumpState": EngineFunction<(this: void, pfnCallback: P<T, "pfnSMemDumpCallback"> | undefined, dwCallbackArg: number) => number>;
     readonly "SMemExtractBucketIndex": EngineFunction<(this: void, nHeapId: number) => number>;
     readonly "SMemFill": EngineFunction<(this: void, pMemory: P<T, "void"> | undefined, nSize: number, bValue: number) => void>;
-    readonly "SMemFindHeapByHash": EngineFunction<(this: void, pnOutBucket: P<T, "uint32_t"> | undefined, nFlags: number, nHash: number) => P<T, "uint32_t"> | undefined>;
+    readonly "SMemFindHeapByHash": EngineFunction<(this: void, pnOutBucket: P<T, "int"> | undefined, nFlags: number, nHash: number) => P<T, "D2FogHeapDescStrc"> | undefined>;
     readonly "SMemFindNextBlock": EngineFunction<(this: void, nHeapId: number, pPrevBlock: P<T, "uint8_t"> | undefined, ppOutBlock: P<T, "uint8_t"> | undefined, pnInfo: P<T, "int"> | undefined) => number>;
     readonly "SMemFindNextHeap": EngineFunction<(this: void, nCurHeapId: number, pnNextHeapId: P<T, "HSHEAP"> | undefined, pHeapDetails: P<T, "SMemHeapDetailsStrc"> | undefined) => number>;
     readonly "SMemFree": EngineFunction<(this: void, pObject: P<T, "void"> | undefined, szFile: P<T, "char"> | undefined, nLine: number, dwFlags: number) => number>;

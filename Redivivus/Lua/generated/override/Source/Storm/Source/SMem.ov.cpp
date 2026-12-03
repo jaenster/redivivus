@@ -167,7 +167,7 @@ static const D2LuaOvEntry s_aEntries[] = {
 #if D2_ARCH_X64 || D2_ARCH_ARM64
     D2LUA_OV(14412, "Storm.Source.SMem.SMEM_LockHeapByBlockPtr", ::Storm::Source::SMem::d2lua_ov_14412, 6, "ppp", "D2FogHeapDescStrc|uint32_t|D2FogHeapBlockHdrStrc"),
 #endif
-    D2LUA_OV(14413, "Storm.Source.SMem.SMemFindHeapByHash", ::Storm::Source::SMem::d2lua_ov_14413, 6, "ppnn", "uint32_t|uint32_t"),
+    D2LUA_OV(14413, "Storm.Source.SMem.SMemFindHeapByHash", ::Storm::Source::SMem::d2lua_ov_14413, 6, "ppnn", "D2FogHeapDescStrc|int"),
     D2LUA_OV(14414, "Storm.Source.SMem.SMEM_Warning", ::Storm::Source::SMem::d2lua_ov_14414, 6, "vpnn", "char"),
     D2LUA_OV(14415, "Storm.Source.SMem.SMEM_UnlockHeap", ::Storm::Source::SMem::d2lua_ov_14415, 6, "vp", "int"),
 #if D2_ARCH_X64 || D2_ARCH_ARM64
