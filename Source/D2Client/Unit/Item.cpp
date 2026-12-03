@@ -186,7 +186,7 @@ namespace D2Client::UNIT {
 // Applies a socketed item's (pUnit2) stat mods to its host item (pUnit) and toggles whether those stats are active. If pUnit2 is a gem/rune, looks up its D2ItemsTxt + gem definition (TXT_Gems_GetLine via dwGemOffset) and applies the rune/gem stats via ApplyRuneAndGemStats (mode 2 gem, 5 rune); otherwise treats it as a set/equip item via ITEM_ProcessSetItemEquip. Then, unless the item is DISABLED, marks the stats active with STATLIST_SetItemStatActive: for players it accounts for dual-wield (a second equipped weapon stays inactive), and respects the BROKEN flag unless bForceActive is set. Halts via Fog::ErrorManager when a gem/rune host is not a UNIT_ITEM or txt lookups fail.
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 00101a6e
-static void __stdcall ITEM_ApplySocketableAndEquipStats(int32_t bForceActive, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+static void __stdcall ITEM_ApplySocketableAndEquipStats(D2UnitStrc * pUnit2, D2UnitStrc * pUnit, int32_t bForceActive) {
     D2ItemsTxt* pItemsTxt;
     D2GemsTxt* pGemsTxt;
     if (!pUnit) {
@@ -506,7 +506,7 @@ static inline void __stdcall ITEM_ReequipItemOnBody(D2UnitStrc * pUnit, int32_t 
       D2UnitStrc* pStatOwner;
       pStatOwner = D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pUnit2, nullptr);
       if (!pStatOwner) {
-        ITEM_ApplySocketableAndEquipStats(1, pUnit, pUnit2);
+        ITEM_ApplySocketableAndEquipStats(pUnit2, pUnit, 1);
       }
     }
 
@@ -560,7 +560,7 @@ static void ITEM_RecalcAllEquippedItems_EBX(D2UnitStrc * pUnit) {
               bMeetsRequirements = ITEM_CheckItemEquipRequirements(pUnit, pCarriedItem);
               if (bMeetsRequirements) {
                 D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pCarriedItem, ITEMFLAG_DISABLED, 0);
-                ITEM_ApplySocketableAndEquipStats(0, pUnit, pCarriedItem);
+                ITEM_ApplySocketableAndEquipStats(pCarriedItem, pUnit, 0);
               }
             }
           }
@@ -629,7 +629,7 @@ static void ITEM_RecalcAllEquippedItems_EBX(D2UnitStrc * pUnit) {
             bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pEquipItem, ITEMFLAG_DISABLED, 0x248, ".\\UNIT\\Item.cpp");
             if (!bItemFlag) {
               ITEM_RemoveItemStatsFromOwner(pEquipItem, pUnit, 1, 0);
-              ITEM_ApplySocketableAndEquipStats(0, pUnit, pEquipItem);
+              ITEM_ApplySocketableAndEquipStats(pEquipItem, pUnit, 0);
             }
           }
         }
@@ -1661,7 +1661,7 @@ void __fastcall HandleItemPutInContainer(uint8_t * pBytes) {
 
     ITEM_PlaceItemInContainer(sItemDetails.x, sItemDetails.y, sItemDetails.nInvPage, pPlayerUnit_lcl, pItem);
     if (D2Common::ITEMS::Items::ITEM_IsActiveCharm(pItem, pPlayerUnit_lcl)) {
-      ITEM_ApplySocketableAndEquipStats(0, pPlayerUnit_lcl, pItem);
+      ITEM_ApplySocketableAndEquipStats(pItem, pPlayerUnit_lcl, 0);
     }
 
     UI::ui::UI_SendMouseMoveMessage();
@@ -1845,7 +1845,7 @@ void __fastcall HandleItemEquip(uint8_t * pBytes) {
       }
     }
     if (stItemDetails.nBodyLoc < 0xb) {
-      ITEM_ApplySocketableAndEquipStats(0, pOwnerUnit, pItem);
+      ITEM_ApplySocketableAndEquipStats(pItem, pOwnerUnit, 0);
     }
 
     ITEM_RecalcAllEquippedItems_EBX(pOwnerUnit);
@@ -1991,7 +1991,7 @@ void __fastcall HandleItemIndirectSwapBodyItem(uint8_t * pBytes) {
 
         Engine::Gfx::GFX_LoadUnitModeCof(pCharmItem, 0);
         ITEM_SaveWeaponHandClassId(pNewItem, stItemDetails.nBodyLoc);
-        ITEM_ApplySocketableAndEquipStats(0, pCharmItem, pNewItem);
+        ITEM_ApplySocketableAndEquipStats(pNewItem, pCharmItem, 0);
         pUnit = pOwnerUnit;
         ITEM_RecalcAllEquippedItems_EBX(pOwnerUnit);
         ITEM_RecalcAllEquippedItems_EBX(pUnit);
@@ -2131,7 +2131,7 @@ void __stdcall ITEM_HandleSwapBodyEquipItem(uint8_t * pPacket, D2UnitDataItemDet
     Units::IfPlayer(pOwnerUnit);
     D2Common::INVENTORY::Inventory::INVENTORY_UpdatePrimaryWeapon(pInventory, pItem);
     Engine::Gfx::GFX_SetAllGfxInfoFlags(pOwnerUnit, 0);
-    ITEM_ApplySocketableAndEquipStats(0, pOwnerUnit, pItem);
+    ITEM_ApplySocketableAndEquipStats(pItem, pOwnerUnit, 0);
     ITEM_RecalcAllEquippedItems_EBX(pOwnerUnit);
     ITEM_RecalcAllEquippedItems_EBX(pOwnerUnit);
     ITEM_SaveWeaponHandClassId(pItem, pItemDetails->nBodyLoc);
@@ -2278,7 +2278,7 @@ static void __stdcall ITEM_HandleWeaponSwitchItems(D2UnitDataItemDetailsStrc * p
     } else {
       D2Common::INVENTORY::Inventory::INVENTORY_UpdatePrimaryWeapon(pInventory, pNewItem);
       Engine::Gfx::GFX_SetAllGfxInfoFlags(pOwnerUnit, '\0');
-      ITEM_ApplySocketableAndEquipStats(0, pOwnerUnit, pNewItem);
+      ITEM_ApplySocketableAndEquipStats(pNewItem, pOwnerUnit, 0);
       ITEM_RecalcAllEquippedItems_EBX(pOwnerUnit);
       ITEM_RecalcAllEquippedItems_EBX(pOwnerUnit);
       ITEM_SaveWeaponHandClassId(pNewItem, pUnitDataItemDetails->nBodyLoc);
@@ -2470,7 +2470,7 @@ static void ITEM_HandleSwapContainerNewItem(uint8_t * pPacketData, D2UnitDataIte
     }
 
     if (D2Common::ITEMS::Items::ITEM_IsActiveCharm(pItem, pPlayerUnit_lcl)) {
-      ITEM_ApplySocketableAndEquipStats(0, pPlayerUnit_lcl, pItem);
+      ITEM_ApplySocketableAndEquipStats(pItem, pPlayerUnit_lcl, 0);
     }
 
     UI::ui::UI_SendMouseMoveMessage();
@@ -2584,7 +2584,7 @@ void __fastcall HandleItemPutInBelt(uint8_t * pPacket) {
 
       nXBeltSlot = D2Common::ITEMS::Items::ITEM_IsActiveCharm(pUnit, pPlayerUnit_lcl);
       if (nXBeltSlot) {
-        ITEM_ApplySocketableAndEquipStats(0, pPlayerUnit_lcl, pUnit);
+        ITEM_ApplySocketableAndEquipStats(pUnit, pPlayerUnit_lcl, 0);
       }
       if ((stItemDetails.flags & ITEMFLAG_SORTED) != ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD)) {
         D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_SORTED, 1);
@@ -2689,7 +2689,7 @@ static void __stdcall ITEM_HandleSwapBeltNewItem(uint8_t * pPacket, D2UnitDataIt
     D2Common::Units::SetXForStaticUnit(pItem, (uint32_t)pItemDetails->x);
     D2Common::Units::SetYForStaticUnit(pItem, (uint32_t)pItemDetails->y);
     if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Charm)) {
-      ITEM_ApplySocketableAndEquipStats(0, pUnit, pItem);
+      ITEM_ApplySocketableAndEquipStats(pItem, pUnit, 0);
     }
 
     if (D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pItem, 2)) {
@@ -2950,7 +2950,7 @@ void __fastcall HandleItemInSocket(uint8_t * pPacket) {
         Cursor::ITEM_SetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory));
       }
 
-      ITEM_ApplySocketableAndEquipStats(0, pOwner, pSocketItem);
+      ITEM_ApplySocketableAndEquipStats(pSocketItem, pOwner, 0);
     }
 
     ITEM_RemoveUninterruptableState(pSocketItem);
@@ -3040,7 +3040,7 @@ void __fastcall ITEM_HandleItemMoveToBodyLoc(uint8_t * pPacket) {
     Units::IfPlayer(pUnit);
     D2Common::INVENTORY::Inventory::INVENTORY_UpdatePrimaryWeapon(pInventory, pItem);
     Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
-    ITEM_ApplySocketableAndEquipStats(0, pUnit, pItem);
+    ITEM_ApplySocketableAndEquipStats(pItem, pUnit, 0);
     ITEM_RecalcAllEquippedItems_EBX(pUnit);
     ITEM_RecalcAllEquippedItems_EBX(pUnit);
     ITEM_RemoveUninterruptableState(pItem);
@@ -3093,7 +3093,7 @@ D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
       pItem = ITEM_CreateItemFromBodyPacket(0, 0, 0, pbPacket, &stItemDetails);
       ITEM_PlaceItemInContainer(stItemDetails.x, stItemDetails.y, stItemDetails.nInvPage, pUnit, pItem);
       if (D2Common::ITEMS::Items::ITEM_IsActiveCharm(pItem, pUnit)) {
-        ITEM_ApplySocketableAndEquipStats(0, pUnit, pItem);
+        ITEM_ApplySocketableAndEquipStats(pItem, pUnit, 0);
       }
 
       UI::ui::UI_SendMouseMoveMessage();
@@ -3160,7 +3160,7 @@ D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
         }
       }
 
-      ITEM_ApplySocketableAndEquipStats(0, pUnit, pItem);
+      ITEM_ApplySocketableAndEquipStats(pItem, pUnit, 0);
       ITEM_RecalcAllEquippedItems_EBX(pUnit);
       ITEM_RecalcAllEquippedItems_EBX(pUnit);
       UI::ui::UI_SendMouseMoveMessage();
@@ -3198,7 +3198,7 @@ D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
           }
 
           if (D2Common::ITEMS::Items::ITEM_IsActiveCharm(pItem, pUnit)) {
-            ITEM_ApplySocketableAndEquipStats(0, pUnit, pItem);
+            ITEM_ApplySocketableAndEquipStats(pItem, pUnit, 0);
           }
 
           UI::Panel::PANEL_SetBeltSlotHasItem(D2Common::Units::GetXPosFromDynamicPathUnit(pItem), 1);

@@ -79,7 +79,7 @@ namespace D2Client::UNIT { constexpr auto d2lua_ov_4061 = &ITEM_HandleItemMoveTo
 namespace D2Client::UNIT { constexpr auto d2lua_ov_4062 = &HandleItemUpdateStats; }
 namespace D2Client::UNIT { constexpr auto d2lua_ov_4063 = &ITEM_HandleServerItemAction; }
 
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_ApplySocketableAndEquipStats", ::D2Client::UNIT::d2lua_ov_3990, "vnww");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_ApplySocketableAndEquipStats", ::D2Client::UNIT::d2lua_ov_3990, "vwwn");
 D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RemoveItemStatsFromOwner", ::D2Client::UNIT::d2lua_ov_3991, "vwwnn");
 D2LUA_OV_CHECK("D2Client.UNIT.ITEM_CreateItemFromGroundPacket", ::D2Client::UNIT::d2lua_ov_3992, "wnnnpp");
 D2LUA_OV_CHECK("D2Client.UNIT.ITEM_CreateItemFromBodyPacket", ::D2Client::UNIT::d2lua_ov_3993, "wnnnpp");
@@ -155,7 +155,7 @@ D2LUA_OV_CHECK("D2Client.UNIT.HandleItemUpdateStats", ::D2Client::UNIT::d2lua_ov
 D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleServerItemAction", ::D2Client::UNIT::d2lua_ov_4063, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3990, "D2Client.UNIT.ITEM_ApplySocketableAndEquipStats", ::D2Client::UNIT::d2lua_ov_3990, 4, "vnww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3990, "D2Client.UNIT.ITEM_ApplySocketableAndEquipStats", ::D2Client::UNIT::d2lua_ov_3990, 4, "vwwn", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(3991, "D2Client.UNIT.ITEM_RemoveItemStatsFromOwner", ::D2Client::UNIT::d2lua_ov_3991, 4, "vwwnn", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(3992, "D2Client.UNIT.ITEM_CreateItemFromGroundPacket", ::D2Client::UNIT::d2lua_ov_3992, 4, "wnnnpp", "D2UnitStrc|uint8_t|D2UnitDataItemDetailsStrc"),
     D2LUA_OV(3993, "D2Client.UNIT.ITEM_CreateItemFromBodyPacket", ::D2Client::UNIT::d2lua_ov_3993, 4, "wnnnpp", "D2UnitStrc|uint8_t|D2UnitDataItemDetailsStrc"),

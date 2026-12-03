@@ -4466,7 +4466,7 @@ export interface NS_D2Client_UNIT<T extends Tier> {
     readonly "HandleItemUnequip": EngineFunction<(this: void, pBytes: P<T, "uint8_t"> | undefined) => void>;
     readonly "HandleItemUpdateStats": EngineFunction<(this: void, pbPacket: P<T, "uint8_t"> | undefined) => U<T> | undefined>;
     readonly "HandleItemWeaponSwitch": EngineFunction<(this: void, pPacket: P<T, "uint8_t"> | undefined) => void>;
-    readonly "ITEM_ApplySocketableAndEquipStats": EngineFunction<(this: void, bForceActive: number, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
+    readonly "ITEM_ApplySocketableAndEquipStats": EngineFunction<(this: void, pUnit2: U<T> | undefined, pUnit: U<T> | undefined, bForceActive: number) => void>;
     readonly "ITEM_CheckItemEquipRequirements": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "ITEM_ClearUnitState": EngineFunction<(this: void, pUnit: U<T> | undefined, eState: number, dwParam: P<T, "D2StatListExStrc"> | undefined) => void>;
     readonly "ITEM_CltRecalcAllEquippedItems": EngineFunction<(this: void, pBytes: P<T, "D2GSPacketSrv0x47"> | undefined, bFromNetwork: number) => void>;
