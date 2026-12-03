@@ -506,81 +506,59 @@ static int32_t __stdcall CHAR_AddClassToHitFactor(D2UnitStrc * pUnit, int32_t nV
 // Retired notes from 'UI_FormatStatTooltip':
 // 1.14d mac: 0009e344
 int32_t __stdcall UI_GetStatValueForDisplay(int32_t nUnit) {
-    BOOL bIsExpansion;
-    D2MonStatsTxt* pMonStatsTxt;
-    int32_t iVar3;
-    D2MonStatsInitStrc stMonStatsInit;
     if (!nUnit) {
       return 0;
     }
 
-    D2UnitStrc* pPlayer;
-    pPlayer = UNIT::Player::GetPlayerUnit_UI();
-    int nMaxHitChance;
-    nMaxHitChance = 100;
-    uint8_t byDifficultyRaw;
-    byDifficultyRaw = GAME::Game::GetDificulity();
-    uint32_t nDifficulty;
-    nDifficulty = (uint32_t)byDifficultyRaw;
-    if ((int32_t)nDifficulty >= 3) {
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    int nHitChance = 100;
+    int nDifficulty = GAME::Game::GetDificulity();
+    if (nDifficulty >= 3) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18e);
       exit(-1);
     }
 
-    int iVar1;
-    iVar1 = GAME::Select::SELECT_GetConstant13_X();
-    if (iVar1 < 0 || iVar1 >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || (pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + iVar1 , !pMonStatsTxt)) {
+    int nMonStatsId = GAME::Select::SELECT_GetConstant13_X();
+    D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonStatsId);
+    if (!pMonStatsTxt) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x193);
       exit(-1);
     }
 
+    D2MonStatsInitStrc stMonStatsInit;
     memset(&stMonStatsInit, 0, sizeof(stMonStatsInit));
-    int iVar2;
-    iVar2 = (int)pMonStatsTxt->aLevel[nDifficulty];
-    D2MonStatsInitStrc* pOutStats;
-    pOutStats = &stMonStatsInit;
-    D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats(iVar1, GAME::Game::GAMEDATA_GetLadderOrGameType(), nDifficulty, iVar2, 2, pOutStats);
-    if (pMonStatsTxt->Align != '\x01') {
-      uint8_t byDifficulty;
-      bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
-      if (!bIsExpansion) {
-        byDifficulty = GAME::Game::GetDificulity();
-        if (byDifficulty != '\0') {
-          stMonStatsInit.nAC = stMonStatsInit.nAC * 10 / 0xc;
-        }
-      }
+    D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats(nMonStatsId, GAME::Game::GAMEDATA_GetLadderOrGameType(), nDifficulty, pMonStatsTxt->aLevel[nDifficulty], 2, &stMonStatsInit);
+    int nDefense = stMonStatsInit.nAC;
+    if (pMonStatsTxt->Align != 1 && !GAME::Game::CLIENT_CheckExpansion() && GAME::Game::GetDificulity()) {
+      nDefense = nDefense * 10 / 12;
     }
 
-    iVar1 = CHAR_AddClassToHitFactor(pPlayer, nUnit);
-    if (stMonStatsInit.nAC < 0) {
-      iVar1 -= stMonStatsInit.nAC;
-      stMonStatsInit.nAC = 0;
-    }
-    if (iVar1 < 0) {
-      stMonStatsInit.nAC -= iVar1;
-      iVar1 = 0;
-      check_zero_divisor:
-      iVar2 = nMaxHitChance;
-      if (!stMonStatsInit.nAC) {
-        goto apply_level_factor;
-      }
-    } else if (!iVar1) {
-      goto check_zero_divisor;
+    int nToHit = CHAR_AddClassToHitFactor(pPlayer, nUnit);
+    if (nDefense < 0) {
+      nToHit -= nDefense;
+      nDefense = 0;
     }
 
-    iVar2 = iVar1 * 100 / (stMonStatsInit.nAC + iVar1);
-    apply_level_factor:
-    iVar1 = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_level, 0);
-    iVar3 = iVar1 * iVar2 * 2 / (pMonStatsTxt->aLevel[nDifficulty] + iVar1);
-    if (iVar3 < 5) {
+    if (nToHit < 0) {
+      nDefense -= nToHit;
+      nToHit = 0;
+    }
+
+    if (nToHit || nDefense) {
+      nDefense += nToHit;
+      nToHit *= 100;
+      nHitChance = nToHit / nDefense;
+    }
+
+    int nPlayerLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_level, 0);
+    int nChance = 2 * nPlayerLevel * nHitChance / (pMonStatsTxt->aLevel[nDifficulty] + nPlayerLevel);
+    if (nChance < 5) {
       return 5;
     }
-    if (iVar3 <= 0x5f) {
-      return iVar3;
+    if (nChance > 95) {
+      return 95;
     }
-
-    iVar3 = 0x5f;
-    return iVar3;
+    return nChance;
 }
 
 int32_t __stdcall UI_BuildStatWindowDescriptions() {
