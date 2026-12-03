@@ -359,28 +359,18 @@ uint32_t __fastcall SOUNDSMP_GetStatus(D2SoundSmpStrc * ppSoundSmp) {
 }
 
 void __fastcall SOUNDSMP_SetVolume(D2SoundSmpStrc * ppSoundSmp, int nVolume) {
-    float fVar1;
     if (!ppSoundSmp || !ppSoundSmp->pDSBuffer) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2cb);
       exit(-1);
     }
 
-    int nErrorAddr;
-    nErrorAddr = gnSoundGlobalVolume * nVolume;
     ppSoundSmp->nVolume = nVolume;
-    nErrorAddr /= 0xff;
-    if (ppSoundSmp->dwFlags & 4) {
-      DWORD nScaledVolume;
-      nScaledVolume = SOUND_GetSoundQualityFlag();
-      if (nScaledVolume == 2) {
-        goto apply_volume;
-      }
+    int nScaledVolume = gnSoundGlobalVolume * nVolume / 0xff;
+    if (!(ppSoundSmp->dwFlags & 4) || SOUND_GetSoundQualityFlag() != 2) {
+      nScaledVolume = (int)((1.0 - ppSoundSmp->fEaxObstruction) * (float)nScaledVolume);
     }
 
-    nErrorAddr = (int)((1.0 - ppSoundSmp->fEaxObstruction) * (float)nErrorAddr);
-    apply_volume:
-    fVar1 = SOUNDSMP_ClampVolume(0.0, 255.0, (float)nErrorAddr);
-    ppSoundSmp->pDSBuffer->SetVolume((int)fVar1);
+    ppSoundSmp->pDSBuffer->SetVolume((int)SOUNDSMP_ClampVolume(0.0, 255.0, (float)nScaledVolume));
 }
 
 // Returns pSoundSmp->nVolume, the value SOUNDSMP_SetVolume stores; halts (line 740) on NULL.
