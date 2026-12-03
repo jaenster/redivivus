@@ -172,7 +172,7 @@ struct D2LRUCacheStrc {
     /* 0x08 */ int nBytesUsed; // total bytes currently allocated across all live entries
     /* 0x0C */ int nCount; // current number of live entries
     /* 0x10 */ struct D2LRUCacheNodeStrc * pNodeBuffer; // pre-allocated flat array of nMaxCount nodes
-    /* 0x14 */ int nMaxCount; // max number of entries
+    /* 0x14 */ uint32_t nMaxCount; // max number of entries
     /* 0x18 */ struct D2LRUCacheNodeStrc * pLRUHead; // oldest entry (evict from here)
     /* 0x1C */ struct D2LRUCacheNodeStrc * pLRUTail; // newest entry (MoveToFront targets here)
     /* 0x20 */ struct D2LRUCacheNodeStrc * pFreeHead; // head of free-node list
