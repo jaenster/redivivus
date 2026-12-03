@@ -1746,16 +1746,15 @@ void InitHighResTimer() {
     int64_t qwResult = (int64_t)0xffffffffffffffffull;
     Atomic64Store(&qwTestTarget, &qwTestValue);
     Atomic64Load(&qwResult, &qwTestTarget);
-    if (qwResult == 0x29a) {
-      D2HighResTimestampStrc tInitTimestamp;
-      tInitTimestamp.nSeconds = _time32(nullptr);
-      tInitTimestamp.dwTick = GetTickCount();
-      Atomic64Store((int64_t*)&gHighResTimerInitTimestamp, (int64_t*)&tInitTimestamp);
-      return;
+    if (qwResult != 0x29a) {
+      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x3c);
+      exit(-1);
     }
 
-    ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x3c);
-    exit(-1);
+    D2HighResTimestampStrc tInitTimestamp;
+    tInitTimestamp.nSeconds = _time32(nullptr);
+    tInitTimestamp.dwTick = GetTickCount();
+    Atomic64Store((int64_t*)&gHighResTimerInitTimestamp, (int64_t*)&tInitTimestamp);
 }
 #endif
 
