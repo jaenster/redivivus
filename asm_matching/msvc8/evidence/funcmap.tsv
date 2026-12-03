@@ -8498,6 +8498,8 @@ start	end	name	tu	symbol	method	detail
 00563fe0	005641c0	D2Game::ITEMS::ItemMode::Transmorgify	Source/D2Game/Items/ItemMode	?Transmorgify@ItemMode@ITEMS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@1@Z	sourcemap	sourcemap ItemMode.cpp.map
 005641c0	005641c6	D2Game::ITEMS::ItemMode::Unreferenced_005641c0	Source/D2Game/Items/ItemMode	?Unreferenced_005641c0@ItemMode@ITEMS@D2Game@@YIXPAX@Z	sourcemap	sourcemap ItemMode.cpp.map
 005641e0	005641e3	D2Client::Engine::GfxUtil::GFXUTIL_Identity_Unref_005641e0	Source/D2Client/Engine/GfxUtil	?GFXUTIL_Identity_Unref_005641e0@GfxUtil@Engine@D2Client@@YIPAXPAX@Z	sourcemap	sourcemap GfxUtil.cpp.map
+005641f0	005641fe	D2Game::GAME::Task::LINKLIST_GetLast	Source/D2Game/Game/Task	?LINKLIST_GetLast@Task@GAME@D2Game@@YAPAUD2LinkNodeStrc@@PAU1@@Z	sourcemap	sourcemap Task.cpp.map
+00564200	0056420b	D2Game::GAME::Task::LINKLIST_GetFirst	Source/D2Game/Game/Task	?LINKLIST_GetFirst@Task@GAME@D2Game@@YAPAUD2LinkNodeStrc@@PAU1@@Z	sourcemap	sourcemap Task.cpp.map
 00564210	00564246	D2Game::GAME::Task::LINKLIST_InsertBefore	Source/D2Game/Game/Task	?LINKLIST_InsertBefore@Task@GAME@D2Game@@YIXPAUD2LinkNodeStrc@@0@Z	sourcemap	sourcemap Task.cpp.map
 00564250	00564286	D2Game::GAME::Task::TASK_LinkTaskToList	Source/D2Game/Game/Task	?TASK_LinkTaskToList@Task@GAME@D2Game@@YIXPAUD2LinkNodeStrc@@0@Z	sourcemap	sourcemap Task.cpp.map
 00564290	005642d3	D2Game::GAME::Task::LINKLIST_AppendToList	Source/D2Game/Game/Task	?LINKLIST_AppendToList@Task@GAME@D2Game@@YIXPAPAUD2LinkNodeStrc@@PAU4@@Z	sourcemap	sourcemap Task.cpp.map
