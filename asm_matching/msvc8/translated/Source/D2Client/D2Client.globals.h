@@ -323,9 +323,6 @@ namespace D2Client { namespace UI { namespace Spinner { namespace SpinnerWrapper
 // const SpinnerWrapper::vftable
 extern void * vftable[13];
 }}}} // namespace D2Client::UI::Spinner::SpinnerWrapper
-namespace D2Client { namespace UI { namespace Text {
-extern uint32_t gnTextOverheadCounter;
-}}} // namespace D2Client::UI::Text
 namespace D2Client { namespace UI { namespace Trade {
 extern uint32_t gdwTradeThrottleTimestamp;
 extern bool gbTradeResetFlag;
