@@ -3596,99 +3596,105 @@ void __fastcall UpdateUnitSfxOnModeChange(D2UnitStrc * pUnit) {
 // Plays the attack sound(s) for a unit's attack. For players: looks up the hit-class sound in gaUnitSoundTable and plays it (delay only when bPlayDelayed), recording the sfx tick into the unit's client-side data. For monsters: reads MonSounds.txt (Attack1/Attack2 + delay/probability for nAttackMode==4 vs other), rolls Att*Prb to decide whether to play the attack vocal (respecting a sound-channel cooldown), then always plays the corresponding Weapon1/Weapon2 sound scaled by the unit's anim speed and sets its channel priority by Wea*Vol. No-op for other unit types.
 // 1.14d mac: 00129cb7
 void __fastcall UNITSND_PlayAttackSound(D2UnitStrc * pUnit, int32_t nAttackMode, uint32_t bPlayDelayed) {
-    uint32_t nHitClass;
-    int nWeaponDelay;
-    uint32_t nAnimSpeedClamped;
-    int nWeaponVolume;
-    int32_t nAttackDelay;
-    eD2Sounds eAttackSound;
-    int32_t nErrorLine;
-    eD2Sounds nSoundId;
-    eD2UnitType eUnitType;
-    eUnitType = GetSndUnitType(pUnit);
+    eD2UnitType eUnitType = GetSndUnitType(pUnit);
     if (eUnitType == UNIT_PLAYER) {
-      nHitClass = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
-      nSoundId = (eD2Sounds)UNITSND_GetSkillCastSound(pUnit, nHitClass);
-      nHitClass = UNITSND_GetSkillStartSound(pUnit, nHitClass);
+      uint32_t nHitClass = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
+      eD2Sounds eCastSound = (eD2Sounds)UNITSND_GetSkillCastSound(pUnit, nHitClass);
+      uint32_t nStartDelay = UNITSND_GetSkillStartSound(pUnit, nHitClass);
       if (!bPlayDelayed) {
-        nHitClass = 0;
+        nStartDelay = 0;
       }
 
-      Sound::SOUND_PlaySound(nSoundId, pUnit, nHitClass, 0, 0);
-      nHitClass = GAME::Game::gnRecordingIndex();
-      pUnit->uSideData.pClientSide.dwSfxTicks = nHitClass;
+      Sound::SOUND_PlaySound(eCastSound, pUnit, nStartDelay, 0, 0);
+      pUnit->uSideData.pClientSide.dwSfxTicks = GAME::Game::gnRecordingIndex();
       return;
     }
+
     if (eUnitType != UNIT_MONSTER) {
       return;
     }
 
-    D2MonSoundsTxt* pMonSoundsLine;
-    pMonSoundsLine = TxtGetSoundIdLineFromUnit(pUnit);
+    D2MonSoundsTxt* pMonSoundsLine = TxtGetSoundIdLineFromUnit(pUnit);
     if (!pMonSoundsLine) {
       return;
     }
+
+    eD2Sounds eSound;
     if (nAttackMode == 4) {
-      eAttackSound = pMonSoundsLine->Attack1;
+      eSound = pMonSoundsLine->Attack1;
+    } else {
+      eSound = pMonSoundsLine->Attack2;
+    }
+
+    int32_t nAttackDelay;
+    if (nAttackMode == 4) {
       nAttackDelay = pMonSoundsLine->Att1Del;
     } else {
-      eAttackSound = pMonSoundsLine->Attack2;
       nAttackDelay = pMonSoundsLine->Att2Del;
     }
+
     if (!bPlayDelayed) {
       nAttackDelay = 0;
     }
+
+    int32_t nAttackChance;
     if (nAttackMode == 4) {
-      bPlayDelayed = pMonSoundsLine->Att1Prb;
+      nAttackChance = pMonSoundsLine->Att1Prb;
     } else {
-      bPlayDelayed = pMonSoundsLine->Att2Prb;
+      nAttackChance = pMonSoundsLine->Att2Prb;
     }
 
-    BOOL bSoundValid;
-    bSoundValid = eAttackSound != SOUND_NONE;
-    if (bPlayDelayed < 100) {
-      nErrorLine = GAME::Game::gnRecordingIndex();
-      bSoundValid = nErrorLine - gdwSoundChannelIndex >= 0xf && bSoundValid;
-      nHitClass = Sound::SOUND_FindChannelForSound(pUnit);
-      if (nHitClass) {
-        goto play_weapon_sound;
-      }
+    BOOL bPlay = TRUE;
+    if (eSound == SOUND_NONE) {
+      bPlay = FALSE;
     }
-    if (bSoundValid) {
-      nErrorLine = _Utils::RollRandomNumerUpToArgument(100);
-      if (nErrorLine < (int)bPlayDelayed) {
-        UNITSND_UpdateNeutralSound(pUnit, 1);
-        Sound::SOUND_PlaySound(eAttackSound, pUnit, nAttackDelay, 0, 0);
-        nHitClass = GAME::Game::gnRecordingIndex();
-        SetSfxTicks(nHitClass, pUnit);
-        gdwSoundChannelIndex = GAME::Game::gnRecordingIndex();
+
+    if ((uint32_t)nAttackChance < 100) {
+      if (GAME::Game::gnRecordingIndex() - gdwSoundChannelIndex < 0xf) {
+        bPlay = FALSE;
+      }
+      if (Sound::SOUND_FindChannelForSound(pUnit)) {
+        bPlay = FALSE;
       }
     }
 
-    play_weapon_sound:
-    nAnimSpeedClamped = (uint32_t)pUnit->nAnimSpeed;
-    if (!nAnimSpeedClamped) {
-      nAnimSpeedClamped = 1;
+    if (bPlay && _Utils::RollRandomNumerUpToArgument(100) < nAttackChance) {
+      UNITSND_UpdateNeutralSound(pUnit, 1);
+      Sound::SOUND_PlaySound(eSound, pUnit, nAttackDelay, 0, 0);
+      SetSfxTicks(GAME::Game::gnRecordingIndex(), pUnit);
+      gdwSoundChannelIndex = GAME::Game::gnRecordingIndex();
     }
+
+    int nAnimSpeed = pUnit->nAnimSpeed;
+    if (!nAnimSpeed) {
+      nAnimSpeed = 1;
+    }
+
     if (nAttackMode == 4) {
-      eAttackSound = pMonSoundsLine->Weapon1;
+      eSound = pMonSoundsLine->Weapon1;
+    } else {
+      eSound = pMonSoundsLine->Weapon2;
+    }
+
+    uint32_t nWeaponDelay;
+    if (nAttackMode == 4) {
       nWeaponDelay = pMonSoundsLine->Wea1Del;
     } else {
-      eAttackSound = pMonSoundsLine->Weapon2;
       nWeaponDelay = pMonSoundsLine->Wea2Del;
     }
+    nWeaponDelay = ((nWeaponDelay << 8) + 0x80) / nAnimSpeed;
+
+    int nWeaponVolume;
     if (nAttackMode == 4) {
       nWeaponVolume = pMonSoundsLine->Wea1Vol;
     } else {
       nWeaponVolume = pMonSoundsLine->Wea2Vol;
     }
 
-    nWeaponDelay = Sound::SOUND_PlaySound(eAttackSound, pUnit, (nWeaponDelay * 0x100 + 0x80U) / nAnimSpeedClamped, 0, 0);
-    if (!nWeaponDelay) {
-      return;
+    int32_t nChannel = Sound::SOUND_PlaySound(eSound, pUnit, nWeaponDelay, 0, 0);
+    if (nChannel) {
+      Sound::SOUND_SetChannelPriority(nChannel, nWeaponVolume);
     }
-
-    Sound::SOUND_SetChannelPriority(nWeaponDelay, nWeaponVolume);
 }
 
 static void UNITSND_PlayGetHitSound(D2UnitStrc * pUnit) {
