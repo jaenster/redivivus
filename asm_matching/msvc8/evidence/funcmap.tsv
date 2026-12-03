@@ -13568,6 +13568,7 @@ start	end	name	tu	symbol	method	detail
 00665810	00665854	D2Common::Drlg::Preset::DRLGPRESET_PadItemCode	Source/D2Common/Drlg/Preset	?DRLGPRESET_PadItemCode@Preset@Drlg@D2Common@@YAXPADPBD@Z	exact	identical code, 29 insns
 00665860	006658d2	D2Common::DRLGPRESET_GetObjectTableActCount	Source/D2Common/D2CommonRoot	?DRLGPRESET_GetObjectTableActCount@D2Common@@YGHE@Z	sourcemap	sourcemap D2CommonRoot.cpp.map
 006658e0	006658fb	D2Common::DRLGPRESET_GetObjectIdFromActTable	Source/D2Common/D2CommonRoot	?DRLGPRESET_GetObjectIdFromActTable@D2Common@@YGHEH@Z	sourcemap	sourcemap D2CommonRoot.cpp.map
+00665900	00665924	D2Common::Drlg::Preset::DRLGPRESET_MapTileTypes	Source/D2Common/Drlg/Preset	?DRLGPRESET_MapTileTypes@Preset@Drlg@D2Common@@YAXPAHH@Z	sourcemap	sourcemap Preset.cpp.map
 00665930	0066593c	D2Common::Drlg::Preset::PRESET_EnterCriticalSection_0096d610	Source/D2Common/Drlg/Preset	?PRESET_EnterCriticalSection_0096d610@Preset@Drlg@D2Common@@YAXXZ	sourcemap	sourcemap Preset.cpp.map
 00665940	0066594c	D2Common::Drlg::Preset::PRESET_LeaveCriticalSection_0096d610	Source/D2Common/Drlg/Preset	?PRESET_LeaveCriticalSection_0096d610@Preset@Drlg@D2Common@@YAXXZ	sourcemap	sourcemap Preset.cpp.map
 00665950	00665f39	D2Common::Drlg::Preset::ParsePresetsOfDrlgFile	Source/D2Common/Drlg/Preset	?ParsePresetsOfDrlgFile@Preset@Drlg@D2Common@@YIXPAUD2DrlgFileStrc@@PAUD2PoolManagerStrc@@PAD@Z	sourcemap	sourcemap Preset.cpp.map
