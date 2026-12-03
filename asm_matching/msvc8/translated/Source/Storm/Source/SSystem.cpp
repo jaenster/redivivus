@@ -172,17 +172,6 @@ uintptr_t __fastcall Unreferenced_0041c380(StormLinkStrc * pLink) {
     return pLink->pNext;
 }
 
-// TSFixedArray<unsigned int> constructor: zeroes the 20-byte array header.
-// Named per redivivus issue #35: SBIG_Constructor passes it with TSFixedArray_Ui_Destructor to the eh vector constructor iterator, so it is not a TSList helper.
-void * __fastcall TSFixedArray_Ui_Constructor(void * pNode) {
-    ((BigBuffer*)pNode)->nCapacity = 0;
-    ((BigBuffer*)pNode)->nCount = 0;
-    ((BigBuffer*)pNode)->pData = 0;
-    ((BigBuffer*)pNode)->nGrowStep = 0;
-    ((BigBuffer*)pNode)->nStartWord = 0;
-    return pNode;
-}
-
 #if !D2_MAC_CARBON
 // JMP thunk
 void __stdcall StaticInit_6ca890() {

@@ -25,6 +25,8 @@ struct D2BnNewsEntryStrc;
 D2_PACKED_BEGIN struct __attribute__((packed)) BigStack {
     /* 0x000 */ BigBuffer aBuffers[16]; // scratch BigBuffers; BigBuffer_Mul/Div/IsPrime take aBuffers[nUsed] and bump nUsed
     /* 0x140 */ uint32_t nUsed; // index of the next free scratch buffer (+0x140)
+
+    BigStack();
 }; D2_PACKED_END
 #endif // D2_DEFINED_BigStack
 #ifndef D2_DEFINED_BnMessQueue
@@ -121,6 +123,9 @@ struct TSGrowableArray_Uc {
     /* 0x04 */ uint32_t nLen; // current used byte count
     /* 0x08 */ uint8_t * pData; // pointer to byte data
     /* 0x0C */ uint32_t nGrowStep; // capacity grow step (pow2)
+
+    TSGrowableArray_Uc();
+    ~TSGrowableArray_Uc();
 };
 #endif // D2_DEFINED_TSGrowableArray_Uc
 

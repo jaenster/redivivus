@@ -1220,7 +1220,7 @@
       ]
     },
     {
-      "name": "TSFixedArray_Ui_Destructor",
+      "name": "~BigBuffer",
       "address": "00421810",
       "lines": [
         {
@@ -1228,18 +1228,12 @@
           "address": "00421810"
         }
       ],
-      "namespace": "Storm::Source::SBig",
+      "namespace": "BigBuffer",
       "calledFunctions": [
         "TSFixedArray_Ui_Destructor",
         "SMemFree"
       ],
-      "dh": "f4387462",
-      "paramStorage": [
-        [
-          "pArray",
-          "ECX:4"
-        ]
-      ]
+      "dh": "f4387462"
     },
     {
       "name": "Unreferenced_00421830",
@@ -1628,6 +1622,19 @@
       ]
     },
     {
+      "name": "BigBuffer",
+      "address": "00421b50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00421b50"
+        }
+      ],
+      "namespace": "BigBuffer",
+      "calledFunctions": [],
+      "dh": "57c9abc1"
+    },
+    {
       "name": "TSGrowableArray_Ui_Assign",
       "address": "00421ba0",
       "lines": [
@@ -1732,7 +1739,7 @@
       ]
     },
     {
-      "name": "BigData_Destructor",
+      "name": "~BigData",
       "address": "00421d80",
       "lines": [
         {
@@ -1740,7 +1747,7 @@
           "address": "00421d80"
         }
       ],
-      "namespace": "Storm::Source::SBig",
+      "namespace": "BigData",
       "calledFunctions": [
         "BigData_Destructor",
         "SMemFree"
@@ -1749,16 +1756,10 @@
         "BigData",
         "pfnEHHandlerRoutine"
       ],
-      "dh": "1db94b19",
-      "paramStorage": [
-        [
-          "pBigData",
-          "ECX:4"
-        ]
-      ]
+      "dh": "1db94b19"
     },
     {
-      "name": "SBIG_Constructor",
+      "name": "BigData",
       "address": "00421e10",
       "lines": [
         {
@@ -1766,7 +1767,7 @@
           "address": "00421e10"
         }
       ],
-      "namespace": "Storm::Source::SBig",
+      "namespace": "BigData",
       "calledFunctions": [
         "SBIG_Constructor"
       ],
@@ -1774,13 +1775,7 @@
         "BigData",
         "pfnEHHandlerRoutine"
       ],
-      "dh": "3d16f6b1",
-      "paramStorage": [
-        [
-          "pBigData",
-          "ECX:4"
-        ]
-      ]
+      "dh": "3d16f6b1"
     },
     {
       "name": "SBIG_EnsureCapacity",
@@ -5178,7 +5173,7 @@
       ]
     },
     {
-      "name": "__GSHandlerCheck_EH_6c9f58",
+      "name": "_ehhandler$??1BigData@@QAE@XZ",
       "address": "006c9f58",
       "lines": [
         {
@@ -5186,39 +5181,10 @@
           "address": "006c9f58"
         }
       ],
-      "namespace": "Storm::Source::SBig",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6c9f58",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "894b54a7",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
+      "namespace": ""
     },
     {
-      "name": "__GSHandlerCheck_EH_6c9f88",
+      "name": "_ehhandler$??0BigData@@QAE@XZ",
       "address": "006c9f88",
       "lines": [
         {
@@ -5226,39 +5192,10 @@
           "address": "006c9f88"
         }
       ],
-      "namespace": "Storm::Source::SBig",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6c9f88",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "90c42eb7",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
+      "namespace": ""
     },
     {
-      "name": "__GSHandlerCheck_EH_6c9fc1",
+      "name": "_ehhandler$?SBigNew@SBig@Source@Storm@@YGXPAPAUBigData@@@Z",
       "address": "006c9fc1",
       "lines": [
         {
@@ -5266,36 +5203,7 @@
           "address": "006c9fc1"
         }
       ],
-      "namespace": "Storm::Source::SBig",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6c9fc1",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "dca38cd7",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
+      "namespace": ""
     },
     {
       "name": "__GSHandlerCheck_EH_6c9ff0",
