@@ -1084,7 +1084,7 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
       Engine::LOADER_SetConnectionLostFlag(bConnectionLost);
       pfnCallback = (void*)(BOOL (*)())Engine::fpRequiredUserAction;
       if (!bConnectionLost) {
-        pfnCallback = (void*)UI::ui::UI_ShowPopupDialog;
+        pfnCallback = (void*)Engine::UI_ShowPopupDialog;
       }
 
       bConnectionLost = D2Win::Src::D2WinArchive::MPQ_LoadVideoMpqFiles((::fpRequiredUserAction)pfnCallback, 0, bConnectionLost);
@@ -1184,7 +1184,7 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
     GAME::Game::D2CLIENT_ExitGame(nErrorLine);
     reload_media_mpqs:
     D2Win::Src::D2WinArchive::MPQ_UnloadAllMediaMpqFiles();
-    D2Win::Src::D2WinArchive::MPQ_LoadAllMediaMpqFiles((::fpRequiredUserAction)Engine::fpRequiredUserAction, (::fpRequiredUserAction)LOADER_RunInsertDiscPopup, 0, ClientModeInGame::D2IniData_client);
+    D2Win::Src::D2WinArchive::MPQ_LoadAllMediaMpqFiles((::fpRequiredUserAction)Engine::fpRequiredUserAction, (::fpRequiredUserAction)Engine::LOADER_RunInsertDiscPopup, 0, ClientModeInGame::D2IniData_client);
     gbItemDescDirtyFlag = 0;
 }
 

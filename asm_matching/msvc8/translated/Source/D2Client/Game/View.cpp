@@ -54,13 +54,11 @@ D2SeedStrc gArcaneStarSeed = D2SeedStrc(); D2_GLOBAL_GUARD(gArcaneStarSeed, "gAr
 int gnScaleFactor = 0; D2_GLOBAL_GUARD(gnScaleFactor, "gnScaleFactor");
 static int32_t gaArcaneStarYPos[256] = {0}; D2_STATIC_GUARD(gaArcaneStarYPos, "gaArcaneStarYPos");
 static uint8_t gPaletteTransitionTable[12544] = {0}; D2_STATIC_GUARD(gPaletteTransitionTable, "gPaletteTransitionTable");
-namespace D2Client { namespace GAME { namespace View {
-uint32_t SHAKE_StartTickcount = 0; D2_GLOBAL_GUARD(SHAKE_StartTickcount, "D2Client::GAME::View::SHAKE_StartTickcount");
-uint32_t SHAKE_Arg3 = 0; D2_GLOBAL_GUARD(SHAKE_Arg3, "D2Client::GAME::View::SHAKE_Arg3");
-uint32_t SHAKE_Arg1 = 0; D2_GLOBAL_GUARD(SHAKE_Arg1, "D2Client::GAME::View::SHAKE_Arg1");
-uint32_t SHAKE_Arg2 = 0; D2_GLOBAL_GUARD(SHAKE_Arg2, "D2Client::GAME::View::SHAKE_Arg2");
-uint32_t SHAKE_OFFSET_Y = 0; D2_GLOBAL_GUARD(SHAKE_OFFSET_Y, "D2Client::GAME::View::SHAKE_OFFSET_Y");
-}}} // namespace D2Client::GAME::View
+static uint32_t SHAKE_StartTickcount = 0; D2_STATIC_GUARD(SHAKE_StartTickcount, "SHAKE_StartTickcount");
+static uint32_t SHAKE_Arg3 = 0; D2_STATIC_GUARD(SHAKE_Arg3, "SHAKE_Arg3");
+static uint32_t SHAKE_Arg1 = 0; D2_STATIC_GUARD(SHAKE_Arg1, "SHAKE_Arg1");
+static uint32_t SHAKE_Arg2 = 0; D2_STATIC_GUARD(SHAKE_Arg2, "SHAKE_Arg2");
+static uint32_t SHAKE_OFFSET_Y = 0; D2_STATIC_GUARD(SHAKE_OFFSET_Y, "SHAKE_OFFSET_Y");
 static uint8_t gaArcaneStarColorTable[8] = {0}; D2_STATIC_GUARD(gaArcaneStarColorTable, "gaArcaneStarColorTable");
 namespace D2Client { namespace GAME { namespace View {
 int gnSoundShakeVolume = 0; D2_GLOBAL_GUARD(gnSoundShakeVolume, "D2Client::GAME::View::gnSoundShakeVolume");
@@ -69,8 +67,10 @@ static int32_t gaArcaneStarXPos[256] = {0}; D2_STATIC_GUARD(gaArcaneStarXPos, "g
 static int32_t gaArcaneStarXVelocity[256] = {0}; D2_STATIC_GUARD(gaArcaneStarXVelocity, "gaArcaneStarXVelocity");
 namespace D2Client { namespace GAME { namespace View {
 uint32_t gnLastLightmapUpdateFrame = 0; D2_GLOBAL_GUARD(gnLastLightmapUpdateFrame, "D2Client::GAME::View::gnLastLightmapUpdateFrame");
-uint32_t SHAKE_Amplitude = 0; D2_GLOBAL_GUARD(SHAKE_Amplitude, "D2Client::GAME::View::SHAKE_Amplitude");
-uint32_t SHAKE_OFFSET_X = 0; D2_GLOBAL_GUARD(SHAKE_OFFSET_X, "D2Client::GAME::View::SHAKE_OFFSET_X");
+}}} // namespace D2Client::GAME::View
+static uint32_t SHAKE_Amplitude = 0; D2_STATIC_GUARD(SHAKE_Amplitude, "SHAKE_Amplitude");
+static uint32_t SHAKE_OFFSET_X = 0; D2_STATIC_GUARD(SHAKE_OFFSET_X, "SHAKE_OFFSET_X");
+namespace D2Client { namespace GAME { namespace View {
 uint8_t * * gpViewPalPointerTable32x8 = 0; D2_GLOBAL_GUARD(gpViewPalPointerTable32x8, "D2Client::GAME::View::gpViewPalPointerTable32x8");
 uint8_t * gpViewPalByteTable32x16 = 0; D2_GLOBAL_GUARD(gpViewPalByteTable32x16, "D2Client::GAME::View::gpViewPalByteTable32x16");
 uint8_t * gpViewPalByteTable16x32 = 0; D2_GLOBAL_GUARD(gpViewPalByteTable16x32, "D2Client::GAME::View::gpViewPalByteTable16x32");
@@ -823,7 +823,8 @@ void __fastcall ViewDraw2(D2GameViewStrc * pGameView) {
 // Applies screen-shake offset to the camera center point. Computes shake magnitude from elapsed ticks using a three-phase envelope (fade-in over Arg3, sustain over Arg1, fade-out over Arg2). Rolls random X/Y offsets from the player unit seed and adds them to *pCenterX/*pCenterY. Updates the global shake-sound volume proportionally; zeros shake state when the envelope expires.
 // 1.14d mac: 0007d873
 void __fastcall SHAKE_AdjustCenterByShake(uint32_t * pCenterX, uint32_t * pCenterY) {
-    const uint32_t nTicks = GetTickCount() - SHAKE_StartTickcount;
+    const uint32_t nTick = GetTickCount();
+    const uint32_t nTicks = nTick - SHAKE_StartTickcount;
     const uint32_t nFadeIn = SHAKE_Arg3;
     const uint32_t nHold = SHAKE_Arg1;
     const uint32_t nFadeOut = SHAKE_Arg2;

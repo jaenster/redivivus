@@ -560,7 +560,6 @@ namespace D2Client { namespace Engine {
 
 uint32_t gaScreenResolutionTableIndexArray = 0x40; D2_GLOBAL_GUARD(gaScreenResolutionTableIndexArray, "D2Client::Engine::gaScreenResolutionTableIndexArray");
 uint32_t gaScreenResolutionModeArray = 0x1; D2_GLOBAL_GUARD(gaScreenResolutionModeArray, "D2Client::Engine::gaScreenResolutionModeArray");
-uint32_t gbCharScreenOkPressed = 0; D2_GLOBAL_GUARD(gbCharScreenOkPressed, "D2Client::Engine::gbCharScreenOkPressed");
 uint32_t gbCharScreenOkButtonConfirmed = 0; D2_GLOBAL_GUARD(gbCharScreenOkButtonConfirmed, "D2Client::Engine::gbCharScreenOkButtonConfirmed");
 uint32_t gbCharScreenCancelPressed = 0; D2_GLOBAL_GUARD(gbCharScreenCancelPressed, "D2Client::Engine::gbCharScreenCancelPressed");
 
