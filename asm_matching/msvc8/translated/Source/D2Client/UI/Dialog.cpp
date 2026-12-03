@@ -438,40 +438,28 @@ void __stdcall INPUT_DialogEscapeKey(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000a4132
 void __stdcall INPUT_DialogMouseWheel(D2UIMouseMsgStrc * pMsg) {
-    int nSubResult;
-    int nScrollTicks;
-    int32_t nErrorCode;
-    int nScrollSign;
-    D2DialogSubStrc* pDialogSub;
-    D2DialogStrc* pDialog = gpDialogActual;
     short int wWheelDelta = GET_WHEEL_DELTA_WPARAM(pMsg->nWParam);
     if (wWheelDelta) {
-      ::UIWidget* self;
-      nScrollSign = (int)wWheelDelta >> 0x1f;
-      nScrollTicks = (int)wWheelDelta / 0x78 + nScrollSign;
-      if (nScrollTicks != nScrollSign) {
+      int nScrollTicks = wWheelDelta / WHEEL_DELTA;
+      if (nScrollTicks) {
+        D2DialogStrc* pDialog = gpDialogActual;
         if (!gpDialogActual) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f9);
           exit(-1);
         }
 
-        for (pDialogSub = gpDialogActual->pDialogSub; pDialogSub; pDialogSub = pDialogSub->pNext) {
-          self = pDialogSub->pWidget;
-          if (self) {
-            nSubResult = vc8_thiscall(self->pVtable->OnMouseWheel)(self, pMsg);
-            if (nSubResult == 1) {
-              return;
-            }
+        for (D2DialogSubStrc* pDialogSub = gpDialogActual->pDialogSub; pDialogSub; pDialogSub = pDialogSub->pNext) {
+          ::UIWidget* self = pDialogSub->pWidget;
+          if (self && vc8_thiscall(self->pVtable->OnMouseWheel)(self, pMsg) == 1) {
+            return;
           }
         }
 
-        if (nScrollTicks - nScrollSign > 0) {
-          nErrorCode = -1;
+        if (nScrollTicks > 0) {
+          UI_ScrollNpcMenuList(-1, pDialog);
         } else {
-          nErrorCode = 1;
+          UI_ScrollNpcMenuList(1, pDialog);
         }
-
-        UI_ScrollNpcMenuList(nErrorCode, pDialog);
       }
     }
 

@@ -81,12 +81,15 @@ BOOL __fastcall Skills_CltStFunc_CheckAmmoFindClosestTarget(D2UnitStrc * pUnit, 
 
     D2Common::Skills::SKILL_SetParam1(pSkill, pFoundTarget);
     if (pConfirmedTarget) {
-      D2Common::Skills::SKILL_SetParam2(pSkill, pConfirmedTarget->eUnitType);
-      D2Common::Skills::SKILL_SetParam3(pSkill, pConfirmedTarget->nUnitGUID);
-      D2Common::PATH::DynamicPath::PATH_SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pConfirmedTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pConfirmedTarget), 0);
+      D2Common::Skills::SKILL_SetParam2(pSkill, D2Common::Units::GetTypeInline(pConfirmedTarget));
+      D2Common::Skills::SKILL_SetParam3(pSkill, D2Common::Units::GetGUIDInline(pConfirmedTarget));
     } else {
       D2Common::Skills::SKILL_SetParam2(pSkill, 1);
       D2Common::Skills::SKILL_SetParam3(pSkill, -1);
+    }
+
+    if (pConfirmedTarget) {
+      D2Common::PATH::DynamicPath::PATH_SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pConfirmedTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pConfirmedTarget), 0);
     }
 
     return 1;

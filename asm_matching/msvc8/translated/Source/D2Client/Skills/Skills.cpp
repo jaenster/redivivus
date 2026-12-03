@@ -798,14 +798,23 @@ D2UnitStrc * __fastcall MakeMissile(eMissilesId neMissilesId, D2UnitStrc * pUnit
 
 static int32_t SKILL_CanTargetDeadMonster(D2UnitStrc * pUnit, eD2Skills eSkills) {
     D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if (pTarget) {
-      D2SkillsTxt* pSkillTxt;
-      pSkillTxt = (int)eSkills >= 0 && (int)eSkills < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkills : nullptr;
-      if (!pSkillTxt) {
-        return 0;
-      }
-      if (pSkillTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5] && pTarget->eUnitType == UNIT_MONSTER && pTarget->eAnimMode.ePlayerMode == Kick) {
+    if (!pTarget) {
+      return 1;
+    }
+
+    D2SkillsTxt* pSkillTxt = (int)eSkills >= 0 && (int)eSkills < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkills : nullptr;
+    if (!pSkillTxt) {
+      return 0;
+    }
+
+    if (pSkillTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
+      const eD2UnitType eUnitType = pTarget->eUnitType;
+      if (eUnitType == UNIT_MONSTER && pTarget->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead) {
         return (uint32_t)((pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) != 0);
+      }
+
+      if (eUnitType == UNIT_PLAYER) {
+        return 1;
       }
     }
 
@@ -1936,30 +1945,29 @@ int32_t __fastcall SKILLS_CltStartSkillCast(D2UnitStrc * pUnit, int * pnCastArgs
 
 // 1.14d mac: 0008369f
 int32_t __fastcall SKILL_ProcessCastFromPacket(D2UnitStrc * pUnit, int * pnCastArgs) {
-    int nMonClassId;
-    int32_t nTargetY = pnCastArgs[3];
-    int32_t nX = pnCastArgs[2];
-    BOOL bCanDualWield = D2Common::Units::CanDualWield(pUnit);
-    if (bCanDualWield) {
+    const int32_t nX = pnCastArgs[2];
+    const int32_t nY = pnCastArgs[3];
+    if (D2Common::Units::CanDualWield(pUnit)) {
       SKILLS_HandleDualWieldWeaponSwap(pnCastArgs, pUnit);
     }
 
-    D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nX, nTargetY);
-    D2Common::Units::UpdateDirectionAndSpeed(pUnit, nX, nTargetY);
-    if (pUnit->eUnitType == UNIT_MONSTER) {
-      uint8_t bNewDir;
-      nMonClassId = pUnit->nClassId;
-      D2MonStatsTxt* pMonStatsTxt;
-      if ((pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr) && *(int*)pMonStatsTxt->Code == 0x20204250) {
-        bNewDir = D2Common::PATH::DynamicPath::UpdateDirection(pUnit->pPath.pDynamicPath);
-        bNewDir = bNewDir + 0x38 & 0x3f;
-        D2Common::PATH::DynamicPath::PATH_SetNewDirection(pUnit->pPath.pDynamicPath, bNewDir);
-      }
+    D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nX, nY);
+    D2Common::Units::UpdateDirectionAndSpeed(pUnit, nX, nY);
+    D2MonStatsTxt* pMonStatsTxt = nullptr;
+    const eD2UnitType eUnitType = pUnit->eUnitType;
+    if (eUnitType == UNIT_MONSTER) {
+      pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(pUnit->nClassId);
+    } else if (eUnitType == UNIT_PLAYER) {
+      pMonStatsTxt = nullptr;
+    }
+
+    if (pMonStatsTxt && *(int*)pMonStatsTxt->Code == 0x20204250) {
+      uint8_t nNewDirection = (D2Common::PATH::DynamicPath::UpdateDirection(pUnit->pPath.pDynamicPath) + 0x38) % 64;
+      D2Common::PATH::DynamicPath::PATH_SetNewDirection(pUnit->pPath.pDynamicPath, nNewDirection);
     }
 
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
-    nTargetY = SKILLS_CastSkillClient(pUnit, *pnCastArgs, pnCastArgs[1], pnCastArgs[4]);
-    return nTargetY;
+    return SKILLS_CastSkillClient(pUnit, *pnCastArgs, pnCastArgs[1], pnCastArgs[4]);
 }
 
 // Spawns a full 360-degree ring of 64 missiles (one per 4-byte entry in ganMissileRingCosOffsets/ganMissileRingSinOffsets). When pSkillArg1 is NULL fires all from pSkillArg2 (toggling a flag for MISSILE_Diabfire). When pSkillArg1 is non-NULL, randomly assigns each missile to pSkillArg1 or pSkillArg2 using the owner's RNG seed (1-in-6 chance selects pSkillArg1). Used by Nova-style skills.
@@ -2336,75 +2344,48 @@ void __fastcall SKILL_CreateActiveSkillStatList(D2UnitStrc * pUnit) {
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 000840f3
 void __fastcall SKILLS_CltAdjustSkillTabBonuses(D2UnitStrc * pUnit, int32_t nBonusDelta, uint32_t neSkillEType, uint8_t nSkillPage) {
-    uint32_t _bSkillHasTab;
-    bool bSkillHasTab;
-    D2SkillStrc* pSkill;
-    D2SkillStrc* pSkillAfter;
-    eD2Skills eSkill;
-    int nSkillDescIdx;
-    int nTotalLevel;
-    D2SkillStrc* pSkillCur;
-    int32_t nErrorLine;
-    D2SkillDescTxt* pSkillDescTxt;
-    D2SkillStrc* pSkillNext;
-    D2SkillsTxt* pSkillsTxt;
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x96a);
       exit(-1);
-    } else if (!nBonusDelta) {
+    }
+    if (!nBonusDelta) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x96b);
       exit(-1);
-    } else {
-      if (!pUnit->pSkillsList) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x96d);
-        exit(-1);
-      }
-
-      pSkill = D2Common::Skills::GetFirstSkill(pUnit->pSkillsList);
-      pSkillNext = pSkill;
-      while (true) {
-        pSkillCur = pSkillNext;
-        if (!pSkill) {
-          break;
-        }
-
-        pSkillAfter = D2Common::Skills::GetNext(pSkill);
-        eSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0x974);
-        pSkillNext = pSkillCur;
-        pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-        if (pSkillsTxt) {
-          nSkillDescIdx = (int)pSkillsTxt->skilldesc;
-          if (nSkillDescIdx >= 0 && nSkillDescIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize) {
-            pSkillDescTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc;
-            pSkill = pSkillCur;
-            if (pSkillDescTxt + nSkillDescIdx) {
-              nTotalLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkillCur, 1);
-              pSkill = pSkillAfter;
-              pSkillNext = pSkillAfter;
-              if (nTotalLevel > 0) {
-                _bSkillHasTab = D2Common::Skills::SKILLS_CheckSkillFlagBit1(eSkill);
-                if (_bSkillHasTab && (!neSkillEType || pSkillsTxt->EType == neSkillEType) && (nSkillPage == 4 || (int)pSkillDescTxt[nSkillDescIdx].skillpage == nSkillPage + 1)) {
-                  nErrorLine = D2Common::Skills::GetOwnerGUID(pSkillCur);
-                  if (nErrorLine == -1) {
-                    D2Common::Skills::SKILL_AdjustSkillLevelBonus(pUnit, eSkill, nBonusDelta);
-                    pSkillCur = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
-                    if (pSkillCur) {
-                      nSkillDescIdx = D2Common::Skills::GetSkillLevel(pUnit, pSkillCur, 1);
-                      if (!nSkillDescIdx) {
-                        D2Common::Skills::SKILL_RemoveSkillCallback(pUnit, eSkill, ".\\SKILLS\\Skills.cpp", 0x9a1);
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-
-      D2Common::Skills::SKILLS_UpdateAllPassiveSkills(pUnit);
-      return;
     }
+    if (!pUnit->pSkillsList) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x96d);
+      exit(-1);
+    }
+
+    D2SkillStrc* pSkill = D2Common::Skills::GetFirstSkill(pUnit->pSkillsList);
+    while (pSkill) {
+      D2SkillStrc* pSkillNext = D2Common::Skills::GetNext(pSkill);
+      eD2Skills eSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0x974);
+      D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+      if (!pSkillsTxt) {
+        continue;
+      }
+
+      D2SkillDescTxt* pSkillDescTxt = D2Common::Skills::GetSkillDescription(eSkill);
+      if (!pSkillDescTxt) {
+        continue;
+      }
+
+      if (D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) > 0 && D2Common::Skills::SKILLS_CheckSkillFlagBit1(eSkill)
+          && (!neSkillEType || pSkillsTxt->EType == neSkillEType)
+          && (nSkillPage == 4 || pSkillDescTxt->skillpage == nSkillPage + 1)
+          && D2Common::Skills::GetOwnerGUID(pSkill) == -1) {
+        D2Common::Skills::SKILL_AdjustSkillLevelBonus(pUnit, eSkill, nBonusDelta);
+        D2SkillStrc* pUnitSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
+        if (pUnitSkill && !D2Common::Skills::GetSkillLevel(pUnit, pUnitSkill, 1)) {
+          D2Common::Skills::SKILL_RemoveSkillCallback(pUnit, eSkill, ".\\SKILLS\\Skills.cpp", 0x9a1);
+        }
+      }
+
+      pSkill = pSkillNext;
+    }
+
+    D2Common::Skills::SKILLS_UpdateAllPassiveSkills(pUnit);
 }
 
 // 1.14d mac: 0008431f
