@@ -20,7 +20,7 @@ struct D2FogDebugModuleEntryStrc;
 struct D2FogAddressInfoStrc;
 
 // Data types
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 D2_PACKED_BEGIN struct __attribute__((packed)) CV_INFO_PDB20 {
     /* 0x00 */ DWORD CvSignature;
     /* 0x04 */ LONG Offset;
@@ -30,7 +30,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) CV_INFO_PDB20 {
 }; D2_PACKED_END
 
 #endif // D2_MODULE_Fog
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 D2_PACKED_BEGIN struct __attribute__((packed)) CV_INFO_PDB70 {
     /* 0x00 */ DWORD CvSignature;
     /* 0x04 */ GUID Signature;
@@ -39,7 +39,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) CV_INFO_PDB70 {
 }; D2_PACKED_END
 
 #endif // D2_MODULE_Fog
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 struct D2DebugModuleInfo {
     /* 0x000 */ uint32_t pBase;
     /* 0x004 */ uint32_t dwField04;
@@ -106,7 +106,7 @@ namespace Fog::Engine::Application {
 
 // Function declarations
 // Module-private: no other module references these
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 struct _TEB * Unreferenced_004046d0();
 bool __stdcall DEBUG_IsValidDebugDirectorySize(uint32_t nDirSize);
 bool __stdcall DEBUG_EnumerateModulesViaPsapi(int * pModuleList);

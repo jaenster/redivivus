@@ -84,7 +84,7 @@ struct _WIN32_FIND_DATAW {
 
 #endif // _WIN32
 
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 union CRASH_DumpRegisters_Slotm6e0 {
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
 
@@ -109,7 +109,7 @@ bool __stdcall FILETOOLS_CopyFile_UTF8(LPCSTR szSrcPath, LPCSTR szDestPath);
 bool FILETOOLS_GetTempPath_UTF8(LPSTR szDest);
 bool __stdcall FILETOOLS_CreateFolder_UTF8(LPCSTR szPathName);
 // Module-private: no other module references these
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 void __fastcall CRASH_DumpRegisters(DWORD dwThreadId, fnCrashOutputLine pOutputCallback, ::Report * pReport);
 void __fastcall CRASH_EnumerateThreads(fnCrashOutputLine pOutputCallback, ::Report * pReport, DWORD dwSkipThreadId);
 // FOG top-level unhandled-exception filter (SetUnhandledExceptionFilter target) — shows the Blizzard "application encountered an unexpected error" crash dialog.
