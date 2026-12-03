@@ -437,27 +437,34 @@ void __stdcall GAME_SetForcedGameSeed(uint32_t dwForcedSeed) {
 
 // 1.14d mac: 001ac116
 BOOL __fastcall SetupGameChecks(int32_t nClientID2, D2GSMsg67GameLogonSPStrc * pMsg) {
-    BOOL bGotPlayerName;
+    char* szGameName = pMsg->szGameName;
+    const eD2PlayerClassID ePlayerClass = pMsg->ePlayerClass;
+    char* szCharName = pMsg->szCharName;
+    const eD2ArenaFlags eArenaFlags = pMsg->eArenaFlags;
     char szPlayerName[16];
-    eD2PlayerClassID byCharClassRaw = pMsg->ePlayerClass;
-    eD2ArenaFlags dwGameFlags = pMsg->eArenaFlags;
-    if (!BattleNetServerService || pMsg->eHostGameType == SGAMETYPE_BNET_HOST) {
-      bGotPlayerName = SCmd::STRING_CheckIfStringLengthDoNotExceedSize(pMsg->szCharName, 0x10);
-      if (bGotPlayerName && pMsg->nLanguageCode <= 0xe) {
-        bGotPlayerName = SCmd::STRING_CheckIfStringLengthDoNotExceedSize(pMsg->szGameName, 0x10);
-        if (bGotPlayerName && dwGameFlags & (ARENAFLAG_ClientUpdate | ARENAFLAG_ArenaLevel)) {
-          bGotPlayerName = Clients::NET_D2GS_SERVER_GetPlayerNameByClientId(nClientID2, szPlayerName);
-          if (bGotPlayerName) {
-            bGotPlayerName = Clients::CLIENTS_IsCharacterNameFree(pMsg->szCharName, szPlayerName);
-            if (bGotPlayerName) {
-              return (uint32_t)(byCharClassRaw < CLASS_COUNT);
-            }
-          }
-        }
-      }
+    if (BattleNetServerService && pMsg->eHostGameType != SGAMETYPE_BNET_HOST) {
+      return 0;
+    }
+    if (!SCmd::STRING_CheckIfStringLengthDoNotExceedSize(szCharName, 0x10)) {
+      return 0;
+    }
+    if (pMsg->nLanguageCode > 0xe) {
+      return 0;
+    }
+    if (!SCmd::STRING_CheckIfStringLengthDoNotExceedSize(szGameName, 0x10)) {
+      return 0;
+    }
+    if (!(eArenaFlags & (ARENAFLAG_ClientUpdate | ARENAFLAG_ArenaLevel))) {
+      return 0;
+    }
+    if (!Clients::NET_D2GS_SERVER_GetPlayerNameByClientId(nClientID2, szPlayerName)) {
+      return 0;
+    }
+    if (!Clients::CLIENTS_IsCharacterNameFree(szCharName, szPlayerName)) {
+      return 0;
     }
 
-    return 0;
+    return ePlayerClass < CLASS_COUNT;
 }
 
 void __stdcall QSERVER_InitializeMemoryCounters(uint32_t nInitialValue) {
@@ -1229,31 +1236,23 @@ static void UpdatePerformanceMetrics(::SGAMEDATA * pGame) {
     // Static local variables (originally global data)
     static uint32_t maxMemoryUsageTick; D2_STATIC_GUARD_BSS(maxMemoryUsageTick, "D2Game::GAME::Server::UpdatePerformanceMetrics::maxMemoryUsageTick");
 
-    DWORD dwCurrentTick = GetTickCount();
-    uint32_t dwElapsedTicks = dwCurrentTick - pGame->dwTickCount;
-    uint32_t dwMemoryUsage = maxMemoryUsage;
-    uint32_t dwPeakMemoryTick = maxMemoryUsageTick;
+    const DWORD dwCurrentTick = GetTickCount();
+    const uint32_t dwElapsedTicks = dwCurrentTick - pGame->dwTickCount;
     if (dwElapsedTicks >= 1000) {
-      dwCycleLastSecond = (uint32_t)(pGame->dwCycleCount * 1000) / dwElapsedTicks;
+      pGame->dwCycleLastSecond = 1000 * pGame->dwCycleCount / dwElapsedTicks;
       pGame->dwCycleCount = 0;
       pGame->dwTickCount = dwCurrentTick;
-      pGame->dwCycleLastSecond = dwCycleLastSecond;
-      dwMemoryUsage = Fog::Memory::getDwMemory(pGame->pMemoryPool);
-      dwPeakMemoryTick = dwCurrentTick;
-      if (dwCurrentTick - maxMemoryUsageTick <= 0x2710) {
-        pGame->dwCycleCount++;
-        if (dwMemoryUsage <= maxMemoryUsage) {
-          return;
-        }
-
+      dwCycleLastSecond = pGame->dwCycleLastSecond;
+      const uint32_t dwMemoryUsage = Fog::Memory::getDwMemory(pGame->pMemoryPool);
+      if (dwCurrentTick - maxMemoryUsageTick > 10000) {
+        maxMemoryUsageTick = dwCurrentTick;
         maxMemoryUsage = dwMemoryUsage;
-        return;
+      } else if (dwMemoryUsage > maxMemoryUsage) {
+        maxMemoryUsage = dwMemoryUsage;
       }
     }
 
-    maxMemoryUsageTick = dwPeakMemoryTick;
-    maxMemoryUsage = dwMemoryUsage;
-    pGame->dwCycleCount++;
+    ++pGame->dwCycleCount;
 }
 
 // Updates day/night environment cycle for all 5 acts. For each act, checks if cycle index changed via DRLGENV_UpdateCycleIndex. When cycle changes, extracts new cycle index/tick count/eclipse flag, refreshes all player item states (charges/durability based on light level), and broadcasts 0x53 Darkness packet to all clients in that act. Environment cycles affect visibility, light radius, and missile behavior.
