@@ -52,7 +52,7 @@ __attribute__((noinline)) inline D2MonStats2Txt * __fastcall TXT_MonStats_GetMon
 
 #ifndef D2_DEFINED_INLINE_00457490
 #define D2_DEFINED_INLINE_00457490
-__attribute__((noinline)) inline BOOL __fastcall TXT_MonStats_GetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset) {
+inline BOOL __fastcall TXT_MonStats_GetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset) {
     D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
@@ -122,7 +122,7 @@ static inline int32_t ValidateClassIdInline(int32_t nClassId) {
     return nClassId;
 }
 
-__attribute__((noinline)) inline uint32_t __fastcall GetSomeMonsterStatFlag(int32_t nMonsterClassId, uint32_t nStatBitIndex) {
+inline uint32_t __fastcall GetSomeMonsterStatFlag(int32_t nMonsterClassId, uint32_t nStatBitIndex) {
     D2MonStats2Txt* pMonStatsExTxt = nullptr;
     if (nMonsterClassId >= 0 && nMonsterClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       int nMonStatsExIndex = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nMonsterClassId].MonStatsEx;
@@ -137,7 +137,7 @@ __attribute__((noinline)) inline uint32_t __fastcall GetSomeMonsterStatFlag(int3
 
 #ifndef D2_DEFINED_INLINE_004e6c50
 #define D2_DEFINED_INLINE_004e6c50
-__attribute__((noinline)) inline int32_t __fastcall CheckMonStatId(int32_t nMonStatsId) {
+inline int32_t __fastcall CheckMonStatId(int32_t nMonStatsId) {
     if (!(nMonStatsId < 0 || nMonStatsId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
       return nMonStatsId;
     }

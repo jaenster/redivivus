@@ -233,7 +233,7 @@ uint32_t __fastcall AI_BAAL_IsUnitInRange(D2UnitStrc * pUnit, int * pCandidate) 
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11e);
         exit(-1);
       }
-      if (pUnit->nAct != *(eAct*)(pCandidate + 6)) {
+      if (pUnit->nAct != ((D2UnitStrc*)pCandidate)->nAct) {
         return 0;
       }
 

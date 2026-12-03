@@ -26,6 +26,7 @@ const objfuncs = @import("objfuncs.zig");
 const ours = @import("ours.zig");
 const proc = @import("proc.zig");
 const util = @import("util.zig");
+const flagtable = @import("flagtable.zig");
 
 const gpa = util.gpa;
 
@@ -163,7 +164,11 @@ pub fn main(args: []const []const u8) !void {
         for (rows) |r| if ((ref_addr == null or r.s == ref_addr.?) and matches(r.name, func.?)) try tus.put(gpa, r.tu, {});
         if (tus.count() == 1) tu_of = tus.keys()[0];
     }
-    const extra = if (tu_of) |t| compile.extraFlags(t) else "";
+    const module_flags = if (tu_of) |t| compile.extraFlags(t) else "";
+    // One object alone cannot be linked /LTCG: a /GL module's snippet compiles without /GL,
+    // which gives code generation without the module's other objects.
+    if (flagtable.hasGL(module_flags)) cli.sayErr("note: the module is built /GL; the snippet is compiled without it (no /LTCG link)\n");
+    const extra = try flagtable.withoutGL(module_flags);
     const cflags = proc.strip(try std.fmt.allocPrint(gpa, "{s} {s}", .{ extra, p.get("--cflags") orelse "" }));
     const obj_opt, const log = try compileFile(try absPath(p.pos[0]), cflags);
     var out = cli.Out{};

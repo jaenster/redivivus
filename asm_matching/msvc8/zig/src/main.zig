@@ -239,4 +239,6 @@ test {
     _ = trysource;
     _ = check;
     _ = compile;
+    _ = @import("flagtable.zig");
+    _ = @import("ltcg.zig");
 }

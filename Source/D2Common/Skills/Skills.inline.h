@@ -52,7 +52,7 @@ __attribute__((noinline)) inline void __fastcall StoreLastSkillHit(eSkillEType p
 
 #ifndef D2_DEFINED_INLINE_004a89d0
 #define D2_DEFINED_INLINE_004a89d0
-__attribute__((noinline)) inline D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId) {
+inline D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId) {
     D2SkillsTxt* pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (pSkillsTxt) {
       int nSkillDescIdx;
@@ -81,7 +81,7 @@ __attribute__((noinline)) inline int32_t __fastcall SKILL_GetMaxLevelForSkill(in
 
 #ifndef D2_DEFINED_INLINE_004c9460
 #define D2_DEFINED_INLINE_004c9460
-__attribute__((noinline)) inline int32_t __fastcall SKILLS_GetManaCostMultiplier(int32_t nSkillId) {
+inline int32_t __fastcall SKILLS_GetManaCostMultiplier(int32_t nSkillId) {
     D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
@@ -93,7 +93,7 @@ __attribute__((noinline)) inline int32_t __fastcall SKILLS_GetManaCostMultiplier
 
 #ifndef D2_DEFINED_INLINE_004cc7c0
 #define D2_DEFINED_INLINE_004cc7c0
-__attribute__((noinline)) inline int32_t __fastcall MISSILE_GetBoltSpeed(int32_t nSkillId, int32_t nSkillLevel) {
+inline int32_t __fastcall MISSILE_GetBoltSpeed(int32_t nSkillId, int32_t nSkillLevel) {
     D2SkillsTxt* pSkillsTxtLine = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxtLine) {
       return 0;
@@ -130,7 +130,7 @@ __attribute__((noinline)) inline int32_t __fastcall TXT_Skills_GetSkillRange(eD2
 
 #ifndef D2_DEFINED_INLINE_004efc20
 #define D2_DEFINED_INLINE_004efc20
-__attribute__((noinline)) inline int32_t __fastcall GetSkilParam1(eD2Skills eSkill) {
+inline int32_t __fastcall GetSkilParam1(eD2Skills eSkill) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
@@ -166,7 +166,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetSkilParam3(eD2Skills eSki
 
 #ifndef D2_DEFINED_INLINE_004efcb0
 #define D2_DEFINED_INLINE_004efcb0
-__attribute__((noinline)) inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel) {
+inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel) {
     if (nSkillId < 0) {
       return 0;
     }
