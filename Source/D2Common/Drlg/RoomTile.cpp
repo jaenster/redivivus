@@ -283,7 +283,7 @@ static D2_INLINE void __stdcall DRLGROOMTILE_SetWallTileFlags(D2DrlgTileDataStrc
 // Converts a minimap tile position to the screen position of the tile's top corner: one row down,
 // through CoordsMiniMapToScreen, then 40 pixels down. Unreferenced out-of-line copy at 0066d800;
 // DRLGROOMTILE_WorldToTileScreenPos expands it.
-static D2_INLINE void DRLGROOMTILE_MiniMapToTileScreen(int * pX, int * pY) {
+static D2_INLINE void __fastcall DRLGROOMTILE_MiniMapToTileScreen(int * pX, int * pY) {
     ++*pY;
     Transform::CoordsMiniMapToScreen(pX, pY);
     *pY += 0x28;
