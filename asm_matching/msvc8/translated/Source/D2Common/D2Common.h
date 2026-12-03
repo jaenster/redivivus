@@ -9827,7 +9827,7 @@ __declspec(noinline) inline int32_t __fastcall GetSkilParam3(eD2Skills eSkill) {
 #endif // D2_DEFINED_INLINE_004efc80
 #ifndef D2_DEFINED_INLINE_004efcb0
 #define D2_DEFINED_INLINE_004efcb0
-inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel) {
+__declspec(noinline) inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel) {
     D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
