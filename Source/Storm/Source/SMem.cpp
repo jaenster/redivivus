@@ -44,7 +44,7 @@ static void SMEM_FatalError(uint32_t nErrorCode, char * szSourceName, int32_t nS
 }
 
 // The header of the block that holds pObject (EAX); a block with the indirect flag stores its real header just before. Nothing in 1.14d calls it.
-static D2FogHeapBlockHdrStrc * SMEM_BlockFromObject(void * pObject) {
+static inline D2FogHeapBlockHdrStrc * SMEM_BlockFromObject(void * pObject) {
     if (!pObject) {
       return 0;
     }
@@ -109,7 +109,7 @@ static uint32_t SMEM_GetHandleByCaller(char * pszName, uint32_t dwHashSeed) {
     return uHash;
 }
 
-void * __fastcall Unreferenced_004116e0(D2FogHeapBlockHdrStrc * pBlockHdr) {
+inline void * __fastcall Unreferenced_004116e0(D2FogHeapBlockHdrStrc * pBlockHdr) {
     if (!pBlockHdr) {
       return nullptr;
     }
@@ -781,11 +781,6 @@ BOOL __stdcall SMemDestroy() {
 }
 
 int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_t * * ppOutBlock, int * pnInfo) {
-    D2FogHeapDescStrc** ppuVar2;
-    D2FogHeapDescStrc* pCurHeap;
-    D2FogHeapBlockHdrStrc* pStopBlock;
-    D2FogHeapDescStrc* pPrevHeap;
-    D2FogHeapBlockHdrStrc* pScanBlock;
     if (!g_SMemInitialized) {
       SMemInitialize();
       if (!g_SMemInitialized) {
@@ -794,10 +789,12 @@ int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_
       }
     }
 #if D2_ARCH_X86
-    if (!(nHeapId && ppOutBlock && pnInfo ? (*pnInfo != 0x1c) - 1 : 0)) {
-      SErr::SErrSetLastError(0x57);
-      return 0;
-    }
+    D2_CHECKS_BEGIN;
+    D2_CHECK(nHeapId);
+    D2_CHECK(ppOutBlock);
+    D2_CHECK(pnInfo);
+    D2_CHECK(*pnInfo == sizeof(SMemBlockDetailsStrc));
+    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
 
     SMemZero(pnInfo + 1, *pnInfo - offsetof(SMemBlockDetailsStrc, pBlock));
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
@@ -810,76 +807,49 @@ int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_
 
     SMemZero(&pInfo->pBlock, sizeof(SMemBlockDetailsStrc) - offsetof(SMemBlockDetailsStrc, pBlock));
 #endif
-    LPCRITICAL_SECTION lpCriticalSection;
-    lpCriticalSection = DebugMemoryCriticalSection + (uint32_t)(uint8_t)nHeapId;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
-    D2FogHeapBlockHdrStrc* pPrevScan;
-    pPrevScan = 0;
-    if (!pPrevBlock) {
-      pStopBlock = 0;
-    } else {
-      pStopBlock = (D2FogHeapBlockHdrStrc*)(pPrevBlock - sizeof(D2FogHeapBlockHdrStrc));
-      if (pStopBlock->byFlags & 8) {
-        pStopBlock = ((D2FogHeapBlockHdrStrc**)pStopBlock)[-1];
-      }
+    uint32_t nSlot = nHeapId & 0xff;
+    EnterCriticalSection(DebugMemoryCriticalSection + nSlot);
+    D2FogHeapBlockHdrStrc* pStopBlock = SMEM_BlockFromObject(pPrevBlock);
+
+    // Search the heap's regions last to first, so blocks allocated first tend to be listed first.
+    D2FogHeapBlockHdrStrc* pPrevScan = nullptr;
+    D2FogHeapBlockHdrStrc* pFoundBlock = nullptr;
+    BOOL bFound = FALSE;
+    D2FogHeapDescStrc* pHeap = g_SMemHeapBuckets[nSlot];
+    while (pHeap && pHeap->pNext) {
+      pHeap = pHeap->pNext;
     }
-
-    D2FogHeapDescStrc* pDVar1;
-    pDVar1 = g_SMemHeapBuckets[(uint8_t)nHeapId];
-    D2FogHeapBlockHdrStrc* pFoundBlock;
-    pFoundBlock = 0;
-    BOOL bFound;
-    bFound = FALSE;
-    D2FogHeapDescStrc* pDVar3;
-    pDVar3 = pDVar1;
-    do {
-      if (!pDVar3) {
-        goto not_found;
-      }
-
-      ppuVar2 = &pDVar3->pNext;
-      pPrevHeap = pDVar3;
-      pDVar3 = *ppuVar2;
-    } while (*ppuVar2);
-
-    do {
-      pCurHeap = pPrevHeap;
-      if (bFound) {
-        break;
-      }
-      if (pCurHeap->nHash == nHeapId) {
-        pScanBlock = (D2FogHeapBlockHdrStrc*)pCurHeap->pDataStart;
-        while ((pFoundBlock = pScanBlock) != pCurHeap->pWriteCursor) {
+    while (pHeap && !bFound) {
+      if (pHeap->nHash == nHeapId) {
+        pFoundBlock = (D2FogHeapBlockHdrStrc*)pHeap->pDataStart;
+        while (pFoundBlock != pHeap->pWriteCursor) {
           if (pPrevScan == pStopBlock) {
             bFound = TRUE;
             break;
           }
 
           pPrevScan = pFoundBlock;
-          pScanBlock = (D2FogHeapBlockHdrStrc*)((intptr_t)&pFoundBlock->wBlockSize + (uint32_t)pFoundBlock->wBlockSize);
+          pFoundBlock = (D2FogHeapBlockHdrStrc*)((intptr_t)&pFoundBlock->wBlockSize + (uint32_t)pFoundBlock->wBlockSize);
         }
       }
-      if (pCurHeap == pDVar1) {
-        if (!bFound) {
-          not_found:
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ *ppOutBlock = 0;
-          LeaveCriticalSection(lpCriticalSection);
-          return 0;
-        }
 
+      if (pHeap == g_SMemHeapBuckets[nSlot]) {
         break;
       }
-
-      pPrevHeap = pDVar1;
-      for (pDVar3 = (D2FogHeapDescStrc*)pDVar1->pNext; pDVar3 != pCurHeap; pDVar3 = (D2FogHeapDescStrc*)pDVar3->pNext) {
-        pPrevHeap = pDVar3;
+      D2FogHeapDescStrc* pLaterHeap = pHeap;
+      pHeap = g_SMemHeapBuckets[nSlot];
+      while (pHeap->pNext != pLaterHeap) {
+        pHeap = pHeap->pNext;
       }
-    } while (TRUE);
-
-    uint8_t* pBlockData = pFoundBlock ? (uint8_t*)(pFoundBlock + 1) : nullptr;
-    if (pFoundBlock && (pFoundBlock->byFlags & 4)) {
-      pBlockData = *(uint8_t**)(pFoundBlock + 1);
     }
+
+    if (!bFound) {
+      *ppOutBlock = nullptr;
+      LeaveCriticalSection(DebugMemoryCriticalSection + nSlot);
+      return 0;
+    }
+
+    uint8_t* pBlockData = (uint8_t*)Unreferenced_004116e0(pFoundBlock);
 
     *ppOutBlock = pBlockData;
 #if D2_ARCH_X86
@@ -894,7 +864,7 @@ int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_
     pInfo->bValid = SMEM_CheckValidBlock(pBlockData, 0, nullptr, 0);
     SMemGetBlockDataAndSize(pFoundBlock, pBlockData, (int*)&pInfo->nBlockSize, (int*)&pInfo->nOverhead);
 #endif
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
+    LeaveCriticalSection(DebugMemoryCriticalSection + nSlot);
     return 1;
 }
 
