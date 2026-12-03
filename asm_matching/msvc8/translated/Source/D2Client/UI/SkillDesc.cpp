@@ -517,7 +517,7 @@ static inline uint32_t SKILLDESC_FormatDamageRangeWithCalc(int32_t bPrefixSign, 
     return 1;
 }
 
-void __stdcall SKILLDESC_FormatDecimalRange(uint16_t * wszText, int32_t bPrefixSign, int32_t nMinInt, int32_t nMinFrac, int32_t nMaxInt, int32_t nMaxFrac) {
+static void __stdcall SKILLDESC_FormatDecimalRange(uint16_t * wszText, int32_t bPrefixSign, int32_t nMinInt, int32_t nMinFrac, int32_t nMaxInt, int32_t nMaxFrac) {
     char szBuf[32];
     if (bPrefixSign) {
       wsprintfA(szBuf, "+%d.%d-%d.%d", nMinInt, nMinFrac, nMaxInt, nMaxFrac);
@@ -4889,6 +4889,7 @@ void __fastcall SKILLDESC_BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills e
     D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltipBuf, nScreenX, nTooltipHeight + 3 + nScreenY, nParam1, 0);
 }
 
+static void * keep_004e7610 = (0 ? (SKILLDESC_FormatDecimalRange(*(uint16_t * *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004e6d40 = (0 ? (GetSkillNameDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
 static void * keep_004e6d90 = (0 ? (GetSkillShortDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
 static void * keep_004e6de0 = (0 ? (GetSkillLongDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
