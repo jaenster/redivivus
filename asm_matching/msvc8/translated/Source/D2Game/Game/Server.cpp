@@ -1915,34 +1915,29 @@ void __fastcall QSERVER_DestroyGameByToken(uint32_t nToken) {
 }
 
 // 1.14d mac: 001aea72
-void __stdcall RequestHostedGames(int32_t nClientId) {
-    char szGameNameCopy[16];
-    uint32_t dwStackCookie;
-    uint16_t nClientsCount;
-    uint16_t wServerToken;
-    uint32_t* pTokenCursor = gaQServerGameTokens;
-    do {
-      ::SGAMEDATA* pGame;
-      uint32_t nToken = *pTokenCursor;
+// The client id arrives as a pointer-sized argument: under /GS the original copies it below the name buffer, which VC8 does only for pointer parameters.
+void __stdcall RequestHostedGames(void * pClientId) {
+    const int32_t nClientId = (int32_t)(intptr_t)pClientId;
+    for (int i = 0; i < (int)(sizeof(gaQServerGameTokens) / sizeof(gaQServerGameTokens[0])); i++) {
+      const uint32_t nToken = gaQServerGameTokens[i];
       if (nToken && nToken != 0xffffffff) {
-        pGame = QSERVER_FindAndLockGame(nToken);
+        ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
         if (pGame) {
-          nClientsCount = pGame->nClientsCount; // steer-ok: read under the game lock, before LeaveCriticalSection
-          wServerToken = pGame->nServerToken;
+          const uint16_t nClientsCount = pGame->nClientsCount;
+          const uint16_t wServerToken = pGame->nServerToken;
+          char szGameNameCopy[16];
           Storm::Source::SSTR::SStrCopy(szGameNameCopy, pGame->szGameName, 0x7fffffff);
           Unlock(pGame);
-          ServerCmd::SERVERCMD_SendBufferToClient(nClientId, wServerToken, (uint16_t)nClientsCount, szGameNameCopy);
+          ServerCmd::SERVERCMD_SendBufferToClient(nClientId, wServerToken, nClientsCount, szGameNameCopy);
         }
       }
-
-      pTokenCursor++;
-    } while ((intptr_t)pTokenCursor < (intptr_t)(gaQServerGameTokens + 1024));
+    }
 
     ServerCmd::SERVERCMD_SendBufferToClient(nClientId, 0xffff, 0, "");
 }
 
 void __fastcall NET_RequestHostedGames(int32_t nClientId) {
-    RequestHostedGames(nClientId);
+    RequestHostedGames((void*)(intptr_t)nClientId);
 }
 
 // Server shutdown routine: iterates the global 1024-slot game-token table and destroys every active game. For each game, saves every connected player (SaveGameAllGameTypes), sends save-file data for open-BNet/LAN hosts (0xB3 packets until CLIENT_HasSaveData is false), sends a disconnect byte, cleans up the client, then calls QSERVER_DestroyGameByToken. Also frees all task slots via TASK_FreeAllSlots before iterating.

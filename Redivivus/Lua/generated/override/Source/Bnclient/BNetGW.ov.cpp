@@ -4,84 +4,84 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_22 = &GetSystemTimeZone; }
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_23 = &SaveAndUnload; }
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_24 = &Nth; }
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_25 = &DNS; }
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_26 = &GMT; }
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_27 = &Name; }
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_28 = &Realm; }
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_29 = &SetCurGateway; }
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_30 = &GetGatewayList; }
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_31 = &GetBattlenetGatewayList; }
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_32 = &GetBattlenetRealmsList; }
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_33 = &WritingDefaultGatewayList; }
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_34 = &WriteDefaultGatewayList; }
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_35 = &SkipToEOL; }
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_36 = &SkipEOL; }
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_37 = &FindSection; }
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_38 = &FindKey; }
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_39 = &PickClosestZone; }
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_40 = &Load; }
-namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_41 = &UpdateGatewaysFromIni; }
-namespace Bnclient { constexpr auto d2lua_ov_42 = &BNCLIENT_InitFilestream; }
-namespace Bnclient { constexpr auto d2lua_ov_43 = &BNCLIENT_DestroyCompressor; }
-namespace Bnclient { constexpr auto d2lua_ov_44 = &BNCLIENT_GetCallbacks; }
-namespace Bnclient { constexpr auto d2lua_ov_45 = &BNCLIENT_GetCallbackTable; }
-namespace Bnclient { constexpr auto d2lua_ov_46 = &BNCLIENT_GetBnetLogFilestream; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_101 = &GetSystemTimeZone; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_102 = &SaveAndUnload; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_103 = &Nth; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_104 = &DNS; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_105 = &GMT; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_106 = &Name; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_107 = &Realm; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_108 = &SetCurGateway; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_109 = &GetGatewayList; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_110 = &GetBattlenetGatewayList; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_111 = &GetBattlenetRealmsList; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_112 = &WritingDefaultGatewayList; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_113 = &WriteDefaultGatewayList; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_114 = &SkipToEOL; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_115 = &SkipEOL; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_116 = &FindSection; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_117 = &FindKey; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_118 = &PickClosestZone; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_119 = &Load; }
+namespace Bnclient::BNGatewayAccess { constexpr auto d2lua_ov_120 = &UpdateGatewaysFromIni; }
+namespace Bnclient { constexpr auto d2lua_ov_121 = &BNCLIENT_InitFilestream; }
+namespace Bnclient { constexpr auto d2lua_ov_122 = &BNCLIENT_DestroyCompressor; }
+namespace Bnclient { constexpr auto d2lua_ov_123 = &BNCLIENT_GetCallbacks; }
+namespace Bnclient { constexpr auto d2lua_ov_124 = &BNCLIENT_GetCallbackTable; }
+namespace Bnclient { constexpr auto d2lua_ov_125 = &BNCLIENT_GetBnetLogFilestream; }
 
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.GetSystemTimeZone", ::Bnclient::BNGatewayAccess::d2lua_ov_22, "np");
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.SaveAndUnload", ::Bnclient::BNGatewayAccess::d2lua_ov_23, "vp");
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.Nth", ::Bnclient::BNGatewayAccess::d2lua_ov_24, "ppn");
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.DNS", ::Bnclient::BNGatewayAccess::d2lua_ov_25, "ppn");
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.GMT", ::Bnclient::BNGatewayAccess::d2lua_ov_26, "npn");
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.Name", ::Bnclient::BNGatewayAccess::d2lua_ov_27, "ppn");
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.Realm", ::Bnclient::BNGatewayAccess::d2lua_ov_28, "ppn");
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.SetCurGateway", ::Bnclient::BNGatewayAccess::d2lua_ov_29, "vpn");
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.GetGatewayList", ::Bnclient::BNGatewayAccess::d2lua_ov_30, "vpp");
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.GetBattlenetGatewayList", ::Bnclient::BNGatewayAccess::d2lua_ov_31, "vp");
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.GetBattlenetRealmsList", ::Bnclient::BNGatewayAccess::d2lua_ov_32, "vp");
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.WritingDefaultGatewayList", ::Bnclient::BNGatewayAccess::d2lua_ov_33, "pp");
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.WriteDefaultGatewayList", ::Bnclient::BNGatewayAccess::d2lua_ov_34, "vp");
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.SkipToEOL", ::Bnclient::BNGatewayAccess::d2lua_ov_35, "pppp");
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.SkipEOL", ::Bnclient::BNGatewayAccess::d2lua_ov_36, "pppp");
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.FindSection", ::Bnclient::BNGatewayAccess::d2lua_ov_37, "pppp");
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.FindKey", ::Bnclient::BNGatewayAccess::d2lua_ov_38, "pppp");
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.PickClosestZone", ::Bnclient::BNGatewayAccess::d2lua_ov_39, "vpn");
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.Load", ::Bnclient::BNGatewayAccess::d2lua_ov_40, "vp");
-D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.UpdateGatewaysFromIni", ::Bnclient::BNGatewayAccess::d2lua_ov_41, "vpp");
-D2LUA_OV_CHECK("Bnclient.BNCLIENT_InitFilestream", ::Bnclient::d2lua_ov_42, "ppp");
-D2LUA_OV_CHECK("Bnclient.BNCLIENT_DestroyCompressor", ::Bnclient::d2lua_ov_43, "ppn");
-D2LUA_OV_CHECK("Bnclient.BNCLIENT_GetCallbacks", ::Bnclient::d2lua_ov_44, "p");
-D2LUA_OV_CHECK("Bnclient.BNCLIENT_GetCallbackTable", ::Bnclient::d2lua_ov_45, "p");
-D2LUA_OV_CHECK("Bnclient.BNCLIENT_GetBnetLogFilestream", ::Bnclient::d2lua_ov_46, "p");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.GetSystemTimeZone", ::Bnclient::BNGatewayAccess::d2lua_ov_101, "np");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.SaveAndUnload", ::Bnclient::BNGatewayAccess::d2lua_ov_102, "vp");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.Nth", ::Bnclient::BNGatewayAccess::d2lua_ov_103, "ppn");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.DNS", ::Bnclient::BNGatewayAccess::d2lua_ov_104, "ppn");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.GMT", ::Bnclient::BNGatewayAccess::d2lua_ov_105, "npn");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.Name", ::Bnclient::BNGatewayAccess::d2lua_ov_106, "ppn");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.Realm", ::Bnclient::BNGatewayAccess::d2lua_ov_107, "ppn");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.SetCurGateway", ::Bnclient::BNGatewayAccess::d2lua_ov_108, "vpn");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.GetGatewayList", ::Bnclient::BNGatewayAccess::d2lua_ov_109, "vpp");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.GetBattlenetGatewayList", ::Bnclient::BNGatewayAccess::d2lua_ov_110, "vp");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.GetBattlenetRealmsList", ::Bnclient::BNGatewayAccess::d2lua_ov_111, "vp");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.WritingDefaultGatewayList", ::Bnclient::BNGatewayAccess::d2lua_ov_112, "pp");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.WriteDefaultGatewayList", ::Bnclient::BNGatewayAccess::d2lua_ov_113, "vp");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.SkipToEOL", ::Bnclient::BNGatewayAccess::d2lua_ov_114, "pppp");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.SkipEOL", ::Bnclient::BNGatewayAccess::d2lua_ov_115, "pppp");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.FindSection", ::Bnclient::BNGatewayAccess::d2lua_ov_116, "pppp");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.FindKey", ::Bnclient::BNGatewayAccess::d2lua_ov_117, "pppp");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.PickClosestZone", ::Bnclient::BNGatewayAccess::d2lua_ov_118, "vpn");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.Load", ::Bnclient::BNGatewayAccess::d2lua_ov_119, "vp");
+D2LUA_OV_CHECK("Bnclient.BNGatewayAccess.UpdateGatewaysFromIni", ::Bnclient::BNGatewayAccess::d2lua_ov_120, "vpp");
+D2LUA_OV_CHECK("Bnclient.BNCLIENT_InitFilestream", ::Bnclient::d2lua_ov_121, "ppp");
+D2LUA_OV_CHECK("Bnclient.BNCLIENT_DestroyCompressor", ::Bnclient::d2lua_ov_122, "ppn");
+D2LUA_OV_CHECK("Bnclient.BNCLIENT_GetCallbacks", ::Bnclient::d2lua_ov_123, "p");
+D2LUA_OV_CHECK("Bnclient.BNCLIENT_GetCallbackTable", ::Bnclient::d2lua_ov_124, "p");
+D2LUA_OV_CHECK("Bnclient.BNCLIENT_GetBnetLogFilestream", ::Bnclient::d2lua_ov_125, "p");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(22, "Bnclient.BNGatewayAccess.GetSystemTimeZone", ::Bnclient::BNGatewayAccess::d2lua_ov_22, 4, "np", "D2BNetGatewayAccessStr"),
-    D2LUA_OV(23, "Bnclient.BNGatewayAccess.SaveAndUnload", ::Bnclient::BNGatewayAccess::d2lua_ov_23, 4, "vp", "D2BNetGatewayAccessStr"),
-    D2LUA_OV(24, "Bnclient.BNGatewayAccess.Nth", ::Bnclient::BNGatewayAccess::d2lua_ov_24, 4, "ppn", "char|D2BNetGatewayAccessStr"),
-    D2LUA_OV(25, "Bnclient.BNGatewayAccess.DNS", ::Bnclient::BNGatewayAccess::d2lua_ov_25, 4, "ppn", "char|D2BNetGatewayAccessStr"),
-    D2LUA_OV(26, "Bnclient.BNGatewayAccess.GMT", ::Bnclient::BNGatewayAccess::d2lua_ov_26, 4, "npn", "D2BNetGatewayAccessStr"),
-    D2LUA_OV(27, "Bnclient.BNGatewayAccess.Name", ::Bnclient::BNGatewayAccess::d2lua_ov_27, 4, "ppn", "char|D2BNetGatewayAccessStr"),
-    D2LUA_OV(28, "Bnclient.BNGatewayAccess.Realm", ::Bnclient::BNGatewayAccess::d2lua_ov_28, 4, "ppn", "char|D2BNetGatewayAccessStr"),
-    D2LUA_OV(29, "Bnclient.BNGatewayAccess.SetCurGateway", ::Bnclient::BNGatewayAccess::d2lua_ov_29, 4, "vpn", "D2BNetGatewayAccessStr"),
-    D2LUA_OV(30, "Bnclient.BNGatewayAccess.GetGatewayList", ::Bnclient::BNGatewayAccess::d2lua_ov_30, 4, "vpp", "D2BNetGatewayAccessStr|char"),
-    D2LUA_OV(31, "Bnclient.BNGatewayAccess.GetBattlenetGatewayList", ::Bnclient::BNGatewayAccess::d2lua_ov_31, 4, "vp", "D2BNetGatewayAccessStr"),
-    D2LUA_OV(32, "Bnclient.BNGatewayAccess.GetBattlenetRealmsList", ::Bnclient::BNGatewayAccess::d2lua_ov_32, 4, "vp", "D2BNetGatewayAccessStr"),
-    D2LUA_OV(33, "Bnclient.BNGatewayAccess.WritingDefaultGatewayList", ::Bnclient::BNGatewayAccess::d2lua_ov_33, 4, "pp", "uint32_t|DWORD"),
-    D2LUA_OV(34, "Bnclient.BNGatewayAccess.WriteDefaultGatewayList", ::Bnclient::BNGatewayAccess::d2lua_ov_34, 4, "vp", "char"),
-    D2LUA_OV(35, "Bnclient.BNGatewayAccess.SkipToEOL", ::Bnclient::BNGatewayAccess::d2lua_ov_35, 4, "pppp", "char|D2BNetGatewayAccessStr|char|char"),
-    D2LUA_OV(36, "Bnclient.BNGatewayAccess.SkipEOL", ::Bnclient::BNGatewayAccess::d2lua_ov_36, 4, "pppp", "char|D2BNetGatewayAccessStr|char|char"),
-    D2LUA_OV(37, "Bnclient.BNGatewayAccess.FindSection", ::Bnclient::BNGatewayAccess::d2lua_ov_37, 4, "pppp", "char|D2BNetGatewayAccessStr|char|char"),
-    D2LUA_OV(38, "Bnclient.BNGatewayAccess.FindKey", ::Bnclient::BNGatewayAccess::d2lua_ov_38, 4, "pppp", "char|D2BNetGatewayAccessStr|char|char"),
-    D2LUA_OV(39, "Bnclient.BNGatewayAccess.PickClosestZone", ::Bnclient::BNGatewayAccess::d2lua_ov_39, 4, "vpn", "D2BNetGatewayAccessStr"),
-    D2LUA_OV(40, "Bnclient.BNGatewayAccess.Load", ::Bnclient::BNGatewayAccess::d2lua_ov_40, 4, "vp", "D2BNetGatewayAccessStr"),
-    D2LUA_OV(41, "Bnclient.BNGatewayAccess.UpdateGatewaysFromIni", ::Bnclient::BNGatewayAccess::d2lua_ov_41, 4, "vpp", "D2BNetGatewayAccessStr|char"),
-    D2LUA_OV(42, "Bnclient.BNCLIENT_InitFilestream", ::Bnclient::d2lua_ov_42, 4, "ppp", "int|int|char"),
-    D2LUA_OV(43, "Bnclient.BNCLIENT_DestroyCompressor", ::Bnclient::d2lua_ov_43, 4, "ppn", "void|void"),
-    D2LUA_OV(44, "Bnclient.BNCLIENT_GetCallbacks", ::Bnclient::d2lua_ov_44, 4, "p", "D2BNetClientCallbacksStrc"),
-    D2LUA_OV(45, "Bnclient.BNCLIENT_GetCallbackTable", ::Bnclient::d2lua_ov_45, 4, "p", "D2BNetClientCallbacksStrc"),
-    D2LUA_OV(46, "Bnclient.BNCLIENT_GetBnetLogFilestream", ::Bnclient::d2lua_ov_46, 4, "p", "void"),
+    D2LUA_OV(101, "Bnclient.BNGatewayAccess.GetSystemTimeZone", ::Bnclient::BNGatewayAccess::d2lua_ov_101, 4, "np", "D2BNetGatewayAccessStr"),
+    D2LUA_OV(102, "Bnclient.BNGatewayAccess.SaveAndUnload", ::Bnclient::BNGatewayAccess::d2lua_ov_102, 4, "vp", "D2BNetGatewayAccessStr"),
+    D2LUA_OV(103, "Bnclient.BNGatewayAccess.Nth", ::Bnclient::BNGatewayAccess::d2lua_ov_103, 4, "ppn", "char|D2BNetGatewayAccessStr"),
+    D2LUA_OV(104, "Bnclient.BNGatewayAccess.DNS", ::Bnclient::BNGatewayAccess::d2lua_ov_104, 4, "ppn", "char|D2BNetGatewayAccessStr"),
+    D2LUA_OV(105, "Bnclient.BNGatewayAccess.GMT", ::Bnclient::BNGatewayAccess::d2lua_ov_105, 4, "npn", "D2BNetGatewayAccessStr"),
+    D2LUA_OV(106, "Bnclient.BNGatewayAccess.Name", ::Bnclient::BNGatewayAccess::d2lua_ov_106, 4, "ppn", "char|D2BNetGatewayAccessStr"),
+    D2LUA_OV(107, "Bnclient.BNGatewayAccess.Realm", ::Bnclient::BNGatewayAccess::d2lua_ov_107, 4, "ppn", "char|D2BNetGatewayAccessStr"),
+    D2LUA_OV(108, "Bnclient.BNGatewayAccess.SetCurGateway", ::Bnclient::BNGatewayAccess::d2lua_ov_108, 4, "vpn", "D2BNetGatewayAccessStr"),
+    D2LUA_OV(109, "Bnclient.BNGatewayAccess.GetGatewayList", ::Bnclient::BNGatewayAccess::d2lua_ov_109, 4, "vpp", "D2BNetGatewayAccessStr|char"),
+    D2LUA_OV(110, "Bnclient.BNGatewayAccess.GetBattlenetGatewayList", ::Bnclient::BNGatewayAccess::d2lua_ov_110, 4, "vp", "D2BNetGatewayAccessStr"),
+    D2LUA_OV(111, "Bnclient.BNGatewayAccess.GetBattlenetRealmsList", ::Bnclient::BNGatewayAccess::d2lua_ov_111, 4, "vp", "D2BNetGatewayAccessStr"),
+    D2LUA_OV(112, "Bnclient.BNGatewayAccess.WritingDefaultGatewayList", ::Bnclient::BNGatewayAccess::d2lua_ov_112, 4, "pp", "uint32_t|DWORD"),
+    D2LUA_OV(113, "Bnclient.BNGatewayAccess.WriteDefaultGatewayList", ::Bnclient::BNGatewayAccess::d2lua_ov_113, 4, "vp", "char"),
+    D2LUA_OV(114, "Bnclient.BNGatewayAccess.SkipToEOL", ::Bnclient::BNGatewayAccess::d2lua_ov_114, 4, "pppp", "char|D2BNetGatewayAccessStr|char|char"),
+    D2LUA_OV(115, "Bnclient.BNGatewayAccess.SkipEOL", ::Bnclient::BNGatewayAccess::d2lua_ov_115, 4, "pppp", "char|D2BNetGatewayAccessStr|char|char"),
+    D2LUA_OV(116, "Bnclient.BNGatewayAccess.FindSection", ::Bnclient::BNGatewayAccess::d2lua_ov_116, 4, "pppp", "char|D2BNetGatewayAccessStr|char|char"),
+    D2LUA_OV(117, "Bnclient.BNGatewayAccess.FindKey", ::Bnclient::BNGatewayAccess::d2lua_ov_117, 4, "pppp", "char|D2BNetGatewayAccessStr|char|char"),
+    D2LUA_OV(118, "Bnclient.BNGatewayAccess.PickClosestZone", ::Bnclient::BNGatewayAccess::d2lua_ov_118, 4, "vpn", "D2BNetGatewayAccessStr"),
+    D2LUA_OV(119, "Bnclient.BNGatewayAccess.Load", ::Bnclient::BNGatewayAccess::d2lua_ov_119, 4, "vp", "D2BNetGatewayAccessStr"),
+    D2LUA_OV(120, "Bnclient.BNGatewayAccess.UpdateGatewaysFromIni", ::Bnclient::BNGatewayAccess::d2lua_ov_120, 4, "vpp", "D2BNetGatewayAccessStr|char"),
+    D2LUA_OV(121, "Bnclient.BNCLIENT_InitFilestream", ::Bnclient::d2lua_ov_121, 4, "ppp", "int|int|char"),
+    D2LUA_OV(122, "Bnclient.BNCLIENT_DestroyCompressor", ::Bnclient::d2lua_ov_122, 4, "ppn", "void|void"),
+    D2LUA_OV(123, "Bnclient.BNCLIENT_GetCallbacks", ::Bnclient::d2lua_ov_123, 4, "p", "D2BNetClientCallbacksStrc"),
+    D2LUA_OV(124, "Bnclient.BNCLIENT_GetCallbackTable", ::Bnclient::d2lua_ov_124, 4, "p", "D2BNetClientCallbacksStrc"),
+    D2LUA_OV(125, "Bnclient.BNCLIENT_GetBnetLogFilestream", ::Bnclient::d2lua_ov_125, 4, "p", "void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Bnclient_BNetGW = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

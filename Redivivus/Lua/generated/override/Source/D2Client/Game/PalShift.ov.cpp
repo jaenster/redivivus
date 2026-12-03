@@ -4,39 +4,39 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1486 = &AllocPalShift_GreenBlood; }
-namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1487 = &InitPal; }
-namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1488 = &FreeGamePalShift; }
-namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1489 = &PALSHIFT_FindPalShiftByToken; }
-namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1490 = &PALSHIFT_ApplyGreenBloodPalette; }
-namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1491 = &PALSHIFT_LoadMonsterPalShift; }
-namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1492 = &PALSHIFT_InitPalShiftTable; }
-namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1493 = &PALSHIFT_GetMonsterTransform; }
-namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1494 = &PALSHIFT_GenerateShiftDuration; }
-namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1495 = &PALSHIFT_GetGreenBloodTable; }
+namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1565 = &AllocPalShift_GreenBlood; }
+namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1566 = &InitPal; }
+namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1567 = &FreeGamePalShift; }
+namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1568 = &PALSHIFT_FindPalShiftByToken; }
+namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1569 = &PALSHIFT_ApplyGreenBloodPalette; }
+namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1570 = &PALSHIFT_LoadMonsterPalShift; }
+namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1571 = &PALSHIFT_InitPalShiftTable; }
+namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1572 = &PALSHIFT_GetMonsterTransform; }
+namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1573 = &PALSHIFT_GenerateShiftDuration; }
+namespace D2Client::GAME::PalShift { constexpr auto d2lua_ov_1574 = &PALSHIFT_GetGreenBloodTable; }
 
-D2LUA_OV_CHECK("D2Client.GAME.PalShift.AllocPalShift_GreenBlood", ::D2Client::GAME::PalShift::d2lua_ov_1486, "v");
-D2LUA_OV_CHECK("D2Client.GAME.PalShift.InitPal", ::D2Client::GAME::PalShift::d2lua_ov_1487, "v");
-D2LUA_OV_CHECK("D2Client.GAME.PalShift.FreeGamePalShift", ::D2Client::GAME::PalShift::d2lua_ov_1488, "v");
-D2LUA_OV_CHECK("D2Client.GAME.PalShift.PALSHIFT_FindPalShiftByToken", ::D2Client::GAME::PalShift::d2lua_ov_1489, "pn");
-D2LUA_OV_CHECK("D2Client.GAME.PalShift.PALSHIFT_ApplyGreenBloodPalette", ::D2Client::GAME::PalShift::d2lua_ov_1490, "vpn");
-D2LUA_OV_CHECK("D2Client.GAME.PalShift.PALSHIFT_LoadMonsterPalShift", ::D2Client::GAME::PalShift::d2lua_ov_1491, "vn");
-D2LUA_OV_CHECK("D2Client.GAME.PalShift.PALSHIFT_InitPalShiftTable", ::D2Client::GAME::PalShift::d2lua_ov_1492, "v");
-D2LUA_OV_CHECK("D2Client.GAME.PalShift.PALSHIFT_GetMonsterTransform", ::D2Client::GAME::PalShift::d2lua_ov_1493, "pw");
-D2LUA_OV_CHECK("D2Client.GAME.PalShift.PALSHIFT_GenerateShiftDuration", ::D2Client::GAME::PalShift::d2lua_ov_1494, "nwn");
-D2LUA_OV_CHECK("D2Client.GAME.PalShift.PALSHIFT_GetGreenBloodTable", ::D2Client::GAME::PalShift::d2lua_ov_1495, "p");
+D2LUA_OV_CHECK("D2Client.GAME.PalShift.AllocPalShift_GreenBlood", ::D2Client::GAME::PalShift::d2lua_ov_1565, "v");
+D2LUA_OV_CHECK("D2Client.GAME.PalShift.InitPal", ::D2Client::GAME::PalShift::d2lua_ov_1566, "v");
+D2LUA_OV_CHECK("D2Client.GAME.PalShift.FreeGamePalShift", ::D2Client::GAME::PalShift::d2lua_ov_1567, "v");
+D2LUA_OV_CHECK("D2Client.GAME.PalShift.PALSHIFT_FindPalShiftByToken", ::D2Client::GAME::PalShift::d2lua_ov_1568, "pn");
+D2LUA_OV_CHECK("D2Client.GAME.PalShift.PALSHIFT_ApplyGreenBloodPalette", ::D2Client::GAME::PalShift::d2lua_ov_1569, "vpn");
+D2LUA_OV_CHECK("D2Client.GAME.PalShift.PALSHIFT_LoadMonsterPalShift", ::D2Client::GAME::PalShift::d2lua_ov_1570, "vn");
+D2LUA_OV_CHECK("D2Client.GAME.PalShift.PALSHIFT_InitPalShiftTable", ::D2Client::GAME::PalShift::d2lua_ov_1571, "v");
+D2LUA_OV_CHECK("D2Client.GAME.PalShift.PALSHIFT_GetMonsterTransform", ::D2Client::GAME::PalShift::d2lua_ov_1572, "pw");
+D2LUA_OV_CHECK("D2Client.GAME.PalShift.PALSHIFT_GenerateShiftDuration", ::D2Client::GAME::PalShift::d2lua_ov_1573, "nwn");
+D2LUA_OV_CHECK("D2Client.GAME.PalShift.PALSHIFT_GetGreenBloodTable", ::D2Client::GAME::PalShift::d2lua_ov_1574, "p");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1486, "D2Client.GAME.PalShift.AllocPalShift_GreenBlood", ::D2Client::GAME::PalShift::d2lua_ov_1486, 4, "v", ""),
-    D2LUA_OV(1487, "D2Client.GAME.PalShift.InitPal", ::D2Client::GAME::PalShift::d2lua_ov_1487, 4, "v", ""),
-    D2LUA_OV(1488, "D2Client.GAME.PalShift.FreeGamePalShift", ::D2Client::GAME::PalShift::d2lua_ov_1488, 4, "v", ""),
-    D2LUA_OV(1489, "D2Client.GAME.PalShift.PALSHIFT_FindPalShiftByToken", ::D2Client::GAME::PalShift::d2lua_ov_1489, 4, "pn", "D2PalShiftEntryStrc"),
-    D2LUA_OV(1490, "D2Client.GAME.PalShift.PALSHIFT_ApplyGreenBloodPalette", ::D2Client::GAME::PalShift::d2lua_ov_1490, 4, "vpn", "uint8_t"),
-    D2LUA_OV(1491, "D2Client.GAME.PalShift.PALSHIFT_LoadMonsterPalShift", ::D2Client::GAME::PalShift::d2lua_ov_1491, 4, "vn", ""),
-    D2LUA_OV(1492, "D2Client.GAME.PalShift.PALSHIFT_InitPalShiftTable", ::D2Client::GAME::PalShift::d2lua_ov_1492, 4, "v", ""),
-    D2LUA_OV(1493, "D2Client.GAME.PalShift.PALSHIFT_GetMonsterTransform", ::D2Client::GAME::PalShift::d2lua_ov_1493, 4, "pw", "D2GamePalShiftRandTransformStrc|D2UnitStrc"),
-    D2LUA_OV(1494, "D2Client.GAME.PalShift.PALSHIFT_GenerateShiftDuration", ::D2Client::GAME::PalShift::d2lua_ov_1494, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(1495, "D2Client.GAME.PalShift.PALSHIFT_GetGreenBloodTable", ::D2Client::GAME::PalShift::d2lua_ov_1495, 4, "p", "D2GamePalShiftGreenBloodStrc"),
+    D2LUA_OV(1565, "D2Client.GAME.PalShift.AllocPalShift_GreenBlood", ::D2Client::GAME::PalShift::d2lua_ov_1565, 4, "v", ""),
+    D2LUA_OV(1566, "D2Client.GAME.PalShift.InitPal", ::D2Client::GAME::PalShift::d2lua_ov_1566, 4, "v", ""),
+    D2LUA_OV(1567, "D2Client.GAME.PalShift.FreeGamePalShift", ::D2Client::GAME::PalShift::d2lua_ov_1567, 4, "v", ""),
+    D2LUA_OV(1568, "D2Client.GAME.PalShift.PALSHIFT_FindPalShiftByToken", ::D2Client::GAME::PalShift::d2lua_ov_1568, 4, "pn", "D2PalShiftEntryStrc"),
+    D2LUA_OV(1569, "D2Client.GAME.PalShift.PALSHIFT_ApplyGreenBloodPalette", ::D2Client::GAME::PalShift::d2lua_ov_1569, 4, "vpn", "uint8_t"),
+    D2LUA_OV(1570, "D2Client.GAME.PalShift.PALSHIFT_LoadMonsterPalShift", ::D2Client::GAME::PalShift::d2lua_ov_1570, 4, "vn", ""),
+    D2LUA_OV(1571, "D2Client.GAME.PalShift.PALSHIFT_InitPalShiftTable", ::D2Client::GAME::PalShift::d2lua_ov_1571, 4, "v", ""),
+    D2LUA_OV(1572, "D2Client.GAME.PalShift.PALSHIFT_GetMonsterTransform", ::D2Client::GAME::PalShift::d2lua_ov_1572, 4, "pw", "D2GamePalShiftRandTransformStrc|D2UnitStrc"),
+    D2LUA_OV(1573, "D2Client.GAME.PalShift.PALSHIFT_GenerateShiftDuration", ::D2Client::GAME::PalShift::d2lua_ov_1573, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(1574, "D2Client.GAME.PalShift.PALSHIFT_GetGreenBloodTable", ::D2Client::GAME::PalShift::d2lua_ov_1574, 4, "p", "D2GamePalShiftGreenBloodStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Game_PalShift = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -321,9 +321,6 @@ namespace D2Client { namespace UI { namespace Spinner { namespace SpinnerWrapper
 // const SpinnerWrapper::vftable
 extern void * vftable[13];
 }}}} // namespace D2Client::UI::Spinner::SpinnerWrapper
-namespace D2Client { namespace UI { namespace Text {
-extern uint32_t gnTextOverheadCounter;
-}}} // namespace D2Client::UI::Text
 namespace D2Client { namespace UI { namespace Trade {
 extern uint32_t gdwTradeThrottleTimestamp;
 extern bool gbTradeResetFlag;
@@ -348,7 +345,6 @@ extern DC6 * gpHoradricBackgroundDC6;
 namespace D2Client { namespace UI { namespace UseItem {
 extern int nCashDisplayItemCount;
 extern D2UIFlagInitStrc gUIFlagMapInit[8];
-extern uint32_t nHoradricCubeUIState;
 extern uint32_t gnCursorItemUnitId;
 extern uint32_t gnTextSystemInitFlag;
 }}} // namespace D2Client::UI::UseItem

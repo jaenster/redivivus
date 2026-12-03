@@ -4967,10 +4967,10 @@ void __stdcall UIMENU_MainScreenBeforeMenu() {
 
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     if (bIsExpansion) {
-      D2Lang::WideCharToUTF8(szUTF8Buffer, D2Lang::StrTable::strtable::GetLocaleString(0x557a), 0x200);
+      D2Lang::WideCharToUTF8(szUTF8Buffer, (const UnicodeChar*)D2Lang::StrTable::strtable::GetLocaleString(0x557a), 0x200);
       szYearPosition = "2001";
     } else {
-      D2Lang::WideCharToUTF8(szUTF8Buffer, D2Lang::StrTable::strtable::GetLocaleString(0x13f0), 0x200);
+      D2Lang::WideCharToUTF8(szUTF8Buffer, (const UnicodeChar*)D2Lang::StrTable::strtable::GetLocaleString(0x13f0), 0x200);
       szYearPosition = "2000";
     }
 
@@ -5358,7 +5358,7 @@ int __stdcall MAINMENU_ValidateCharacterName(::D2WinEditBox * pEditBox, int nTex
 
     if ((*pKeyChar == '-' || *pKeyChar == '_') && nTextLen) {
       uint16_t* wszCurrentValue = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&pEditBox->sControl);
-      D2Lang::WideCharToUTF8(szNameBuffer, wszCurrentValue, 0x20);
+      D2Lang::WideCharToUTF8(szNameBuffer, (const UnicodeChar*)wszCurrentValue, 0x20);
       for (int i = 0; szNameBuffer[i]; i++) {
         if (szNameBuffer[i] == '-' || szNameBuffer[i] == '_') {
           return 0;
@@ -5396,7 +5396,7 @@ void __stdcall MAINMENU_ValidateCharacterNameCallback() {
     if (wszString) {
       int32_t nNameLength;
       nNameLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszString);
-      D2Lang::WideCharToUTF8(szNameBuffer, wszString, 0x20);
+      D2Lang::WideCharToUTF8(szNameBuffer, (const UnicodeChar*)wszString, 0x20);
       if (nNameLength >= 0x2 && nNameLength <= 0xf && szNameBuffer[nNameLength - 1] != '_' && szNameBuffer[0] != '_' && szNameBuffer[nNameLength - 1] != '-' && szNameBuffer[0] != '-') {
         nSpecialCharCount = 0;
         nCharIndex = 0;
@@ -6444,7 +6444,7 @@ BOOL __stdcall MAINMENU_CheckCharacterSaveFileExists() {
     char szCharNameCopy[256];
     Fog::Source::SFile::GetAndCreateSavePath(acStack_708, 0x400);
     uint16_t* pwszCharName = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpaCharNameBuffers->sControl);
-    D2Lang::WideCharToUTF8(szCharNameUtf8, pwszCharName, 0x100);
+    D2Lang::WideCharToUTF8(szCharNameUtf8, (const UnicodeChar*)pwszCharName, 0x100);
     sprintf(szCharNameCopy, "%s", szCharNameUtf8);
     sprintf(szFullFilePath, "%s%s.d2s", acStack_708, szCharNameCopy);
     HANDLE hObject = Fog::Source::SFile::thunk_CreateFileA(szFullFilePath, 0x80000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x8000000, (HANDLE)0x0);
@@ -7806,7 +7806,7 @@ BOOL __stdcall UIMENU_ConnectToServerCallback(D2ControlStrc * pUnusedArg) {
     int nOctet4;
     int nOctet2;
     uint16_t* pszEditValue = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpMainMenuFormPtrs->sControl);
-    D2Lang::WideCharToUTF8(acStack_414, pszEditValue, 0x100);
+    D2Lang::WideCharToUTF8(acStack_414, (const UnicodeChar*)pszEditValue, 0x100);
     if (acStack_414[0] == '\0') {
       return 1;
     }
@@ -8949,7 +8949,7 @@ void __stdcall UIMENU_ConfirmCreateCharacter() {
     }
 
     wszCharName = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpaCharNameBuffers->sControl);
-    D2Lang::WideCharToUTF8(szCharNameUtf8, wszCharName, 0x100);
+    D2Lang::WideCharToUTF8(szCharNameUtf8, (const UnicodeChar*)wszCharName, 0x100);
     sprintf(D2IniData_launcher->szNAME, "%s", szCharNameUtf8);
     D2IniData_launcher->szREALM[0] = '\0';
     if (D2IniData_launcher->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
@@ -9271,7 +9271,7 @@ void __stdcall MAINMENU_ShowDisconnectMessage() {
     if (bEnableOk) {
       char szPassword[256];
       pwszText = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlDisconnectDialog->sControl);
-      D2Lang::WideCharToUTF8(szPassword, pwszText, 0x100);
+      D2Lang::WideCharToUTF8(szPassword, (const UnicodeChar*)pwszText, 0x100);
       bEnableOk = MAINMENU_IsValidEmailAddress(szPassword);
     }
 
@@ -9375,15 +9375,15 @@ void __stdcall MAINMENU_ShowDisconnectMessage2() {
     BOOL bVisible = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszText) > 2;
     if (bVisible) {
       pwszText = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlDisconnectMessage1->sControl);
-      D2Lang::WideCharToUTF8(szField1, pwszText, 0x100);
+      D2Lang::WideCharToUTF8(szField1, (const UnicodeChar*)pwszText, 0x100);
       bVisible = MAINMENU_IsValidEmailAddress(szField1);
       if (bVisible) {
         pwszText = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlDisconnectMessage3->sControl);
-        D2Lang::WideCharToUTF8(szField3, pwszText, 0x100);
+        D2Lang::WideCharToUTF8(szField3, (const UnicodeChar*)pwszText, 0x100);
         bVisible = MAINMENU_IsValidEmailAddress(szField3);
         if (bVisible) {
           pwszText = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlDisconnectMessage2->sControl);
-          D2Lang::WideCharToUTF8(szField2, pwszText, 0x100);
+          D2Lang::WideCharToUTF8(szField2, (const UnicodeChar*)pwszText, 0x100);
           bVisible = MAINMENU_IsValidEmailAddress(szField2);
         }
       }
@@ -9525,7 +9525,7 @@ BOOL __stdcall MAINMENU_OnPressSubmitEmailAddress(D2ControlMsg * pControlMsg) {
     uint16_t* pwszEmail2 = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlEnterEmailInput->sControl);
     int32_t nEmailCmp = D2Lang::Unicode::UNISYS::STRING_CompareWideStrings(pwszEmail1, pwszEmail2);
     if (!nEmailCmp) {
-      D2Lang::WideCharToUTF8(szEmail, pwszEmail1, 0x100);
+      D2Lang::WideCharToUTF8(szEmail, (const UnicodeChar*)pwszEmail1, 0x100);
       bEmailValid = MAINMENU_IsValidEmailAddress(szEmail);
       if (!bEmailValid) {
         OnPress pfnBtn1Press;
@@ -9591,10 +9591,10 @@ BOOL __stdcall MAINMENU_HandleEmailChange(int32_t bSubmit) {
         if (!nEmailCmp) {
           nEmailCmp = D2Lang::Unicode::UNISYS::STRING_CompareWideStrings(pwszOldEmail, pwszNewEmail1);
           if (nEmailCmp) {
-            D2Lang::WideCharToUTF8(szAccount, pwszAccount, 0x100);
-            D2Lang::WideCharToUTF8(szOldEmail, pwszOldEmail, 0x100);
-            D2Lang::WideCharToUTF8(szNewEmail1, pwszNewEmail1, 0x100);
-            D2Lang::WideCharToUTF8((char*)(aBuffer + 0x80), pwszNewEmail1, 0x100);
+            D2Lang::WideCharToUTF8(szAccount, (const UnicodeChar*)pwszAccount, 0x100);
+            D2Lang::WideCharToUTF8(szOldEmail, (const UnicodeChar*)pwszOldEmail, 0x100);
+            D2Lang::WideCharToUTF8(szNewEmail1, (const UnicodeChar*)pwszNewEmail1, 0x100);
+            D2Lang::WideCharToUTF8((char*)(aBuffer + 0x80), (const UnicodeChar*)pwszNewEmail1, 0x100);
             bResult = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
             if (bResult) {
               bResult = Launcher::gpBNetCallbacks->pfnSendChangeEmail(szAccount, szOldEmail, szNewEmail1);
@@ -9650,8 +9650,8 @@ BOOL __stdcall MAINMENU_OnSubmitResetPassword(int32_t bSubmit) {
       if (bResult) {
         pwszAccount = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCharSelPasswordInputControl->sControl);
         pwszPassword = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlDisconnectDialog->sControl);
-        D2Lang::WideCharToUTF8(szAccount, pwszAccount, 0x100);
-        D2Lang::WideCharToUTF8(szPassword, pwszPassword, 0x100);
+        D2Lang::WideCharToUTF8(szAccount, (const UnicodeChar*)pwszAccount, 0x100);
+        D2Lang::WideCharToUTF8(szPassword, (const UnicodeChar*)pwszPassword, 0x100);
         bResult = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
         if (bResult) {
           bResult = Launcher::gpBNetCallbacks->pfnSendResetPassword(szAccount, szPassword);
@@ -9695,19 +9695,6 @@ uint32_t __fastcall MAINMENU_GetFlagBits8To12(uint32_t dwFlags) {
     return dwFlags >> 8 & 0x1f;
 }
 
-// Returns MAINMENU_GetRealmName(nIndex) when nIndex < MAINMENU_GetRealmCount(), else NULL (tail-jumps to 00430b50).
-// Provenance: asm 00437a00..00437a12; unreferenced in 1.14d.
-static char * __stdcall MAINMENU_GetRealmNameIfValid(int nIndex) {
-    int nRealmCount = MAINMENU_GetRealmCount();
-    if (nIndex < nRealmCount) {
-      char* szRealmName;
-      szRealmName = MAINMENU_GetRealmName(nIndex);
-      return szRealmName;
-    }
-
-    return nullptr;
-}
-
 // 1.14d mac: 002ba5e9
 int __stdcall LAUNCHER_PollBNConnectionPump(int nFrameIndex) {
     BOOL BVar1 = Launcher::gpBNetCallbacks->pfnWaitForLogonResponse();
@@ -9731,7 +9718,6 @@ int __stdcall LAUNCHER_PollBNConnectionPump(int nFrameIndex) {
 static void * keep_00430600 = (0 ? (MAINMENU_CountNameSeparators(*(const char * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004313a0 = (0 ? (MAINMENU_GetCinematicsLevel(*(uint8_t *)0), (void *)0) : (void *)0);
 static void * keep_004379c0 = (0 ? (MAINMENU_GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
-static void * keep_00437a00 = (0 ? (MAINMENU_GetRealmNameIfValid(*(int *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
 // 1.14d mac: 002c7efd

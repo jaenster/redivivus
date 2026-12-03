@@ -1186,7 +1186,6 @@ D2UIFlagInitStrc gUIFlagMapInit[8] = {
 // =============================================================================
 
 int nCashDisplayItemCount = 0x2; D2_GLOBAL_GUARD(nCashDisplayItemCount, "D2Client::UI::UseItem::nCashDisplayItemCount");
-uint32_t nHoradricCubeUIState = 0; D2_GLOBAL_GUARD(nHoradricCubeUIState, "D2Client::UI::UseItem::nHoradricCubeUIState");
 uint32_t gnCursorItemUnitId = 0; D2_GLOBAL_GUARD(gnCursorItemUnitId, "D2Client::UI::UseItem::gnCursorItemUnitId");
 uint32_t gnTextSystemInitFlag = 0; D2_GLOBAL_GUARD(gnTextSystemInitFlag, "D2Client::UI::UseItem::gnTextSystemInitFlag");
 

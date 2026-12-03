@@ -373,13 +373,13 @@ int __fastcall GetValue(::EditBoxImplementation * pThis, int) {
       return 0;
     }
 
-    D2Lang::WideCharToUTF8(szUtf8Buf, pThis->wszString, (uint32_t)pThis->nMaxLength);
+    D2Lang::WideCharToUTF8(szUtf8Buf, (const UnicodeChar*)pThis->wszString, (uint32_t)pThis->nMaxLength);
     uint32_t nResult = atoi(szUtf8Buf);
     return (int)nResult > pThis->nMaxValue ? 0 : nResult;
 }
 
 void __fastcall GetText(::EditBoxImplementation * pThis, int, char * szBuffer) {
-    D2Lang::WideCharToUTF8(szBuffer, pThis->wszString, (uint32_t)pThis->nMaxLength);
+    D2Lang::WideCharToUTF8(szBuffer, (const UnicodeChar*)pThis->wszString, (uint32_t)pThis->nMaxLength);
 }
 
 int __fastcall GetRepeatDelta(::EditBoxImplementation * pThis, int) {
@@ -512,7 +512,7 @@ int __fastcall OnChar(::EditBoxImplementation * pThis, int, D2UIMouseMsgStrc * p
           nWideLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pThis->wszString);
           if (nWideLen) {
             if (pThis->bNumericOnly) {
-              D2Lang::WideCharToUTF8(szUtf8Buf, pThis->wszString, (uint32_t)pThis->nMaxLength);
+              D2Lang::WideCharToUTF8(szUtf8Buf, (const UnicodeChar*)pThis->wszString, (uint32_t)pThis->nMaxLength);
               nLimit = pThis->nMaxValue;
               nTextLen = atoi(szUtf8Buf);
               if (nTextLen > nLimit) {

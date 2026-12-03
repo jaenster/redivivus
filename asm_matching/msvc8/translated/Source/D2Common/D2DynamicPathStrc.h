@@ -40,8 +40,8 @@ struct D2DynamicPathStrc {
     /* 0x012 */ uint16_t nTargetY; // Target tile Y
     /* 0x014 */ short nPrevTargetX; // Previous target tile X
     /* 0x016 */ short nPrevTargetY; // Previous target tile Y
-    /* 0x018 */ short nSavedTargetX; // Saved/final target tile X
-    /* 0x01A */ short nSavedTargetY; // Saved/final target tile Y
+    /* 0x018 */ uint16_t nSavedTargetX; // Saved/final target tile X
+    /* 0x01A */ uint16_t nSavedTargetY; // Saved/final target tile Y
     /* 0x01C */ struct D2RoomStrc * pRoom; // Current room the unit occupies
     /* 0x020 */ struct D2RoomStrc * pRoomNext; // Previous/next room during transitions
     /* 0x024 */ int nPathPointIndex; // Current index in PathPoints array

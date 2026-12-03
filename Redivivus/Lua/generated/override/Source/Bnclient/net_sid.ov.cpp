@@ -4,276 +4,276 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_294 = &SID_GetState; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_295 = &NET_SID_CLIENT_SetChannelName; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_296 = &NET_SID_CLIENT_GetChannelNamePtr; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_297 = &NET_SID_CLIENT_Incoming_ChatEvent; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_298 = &Unreferenced_00520680; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_299 = &XSHA1_Transform; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_300 = &XSHA1; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_301 = &SID_SetReadyFlag; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_302 = &SID_GetReadyFlag; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_303 = &SID_GetRealmLogonResult; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_304 = &NET_SID_CLIENT_GetCDKeyInUseByUsernamePtr; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_305 = &NET_SID_CLIENT_GetResponseCount2; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_306 = &NET_SID_CLIENT_GetResponseCount1; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_307 = &SID_InitializeProtocolState; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_308 = &NET_SID_CLIENT_WaitForPacketId; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_309 = &NET_SID_CLIENT_GetRequiredAnswer; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_310 = &NET_SID_CLIENT_ResetRequireResponse; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_311 = &SID_GetPacketResponseFlag; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_312 = &Unreferenced_00520c30; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_313 = &NET_SID_CLIENT_IncomingReturn; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_314 = &NET_SID_CLIENT_Incoming_CreateAccount; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_315 = &NET_SID_CLIENT_Incoming_CreateAccount2; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_316 = &NET_SID_CLIENT_Incoming_ChangePassword; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_317 = &NET_SID_CLIENT_Incoming_ClientId; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_318 = &NET_SID_CLIENT_Incoming_LogonChallenge; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_319 = &NET_SID_CLIENT_Incoming_StartAdvEx3; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_320 = &NET_SID_CLIENT_Incoming_LogonChallengeEx; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_321 = &NET_SID_CLIENT_Incoming_LogonResponse; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_322 = &NET_SID_CLIENT_Incoming_LogonResponse2; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_323 = &NET_SID_CLIENT_Incoming_ReportVersion; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_324 = &NET_SID_CLIENT_Incoming_StartVersioning; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_325 = &NET_SID_CLIENT_Incoming_Ping; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_326 = &NET_SID_CLIENT_Incoming_CDKey3; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_327 = &NET_SID_CLIENT_Incoming_ServerList; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_328 = &NET_SID_CLIENT_Incoming_GetChannelList; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_329 = &NET_SID_CLIENT_Incoming_GetAdvListEx; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_330 = &NET_SID_CLIENT_Incoming_Announcement; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_331 = &NET_SID_CLIENT_Incoming_EnterChat; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_332 = &NET_SID_CLIENT_Incoming_GetFileTime; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_333 = &NET_SID_CLIENT_Incoming_CheckAd; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_334 = &NET_SID_CLIENT_Incoming_QueryRealms2; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_335 = &NET_SID_CLIENT_Incoming_QueryAdURL; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_336 = &NET_SID_CLIENT_Incoming_LogonRealmEx; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_337 = &NET_SID_CLIENT_Incoming_ReadUserData; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_338 = &NET_SID_CLIENT_Incoming_NewsInfo; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_339 = &NET_SID_CLIENT_Incoming_AuthInfo; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_340 = &NET_SID_CLIENT_Incoming_AuthCheck; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_341 = &NET_SID_CLIENT_Incoming_AuthAccountCreate; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_342 = &NET_SID_CLIENT_Incoming_AuthAccountLogon; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_343 = &NET_SID_CLIENT_Incoming_AuthAccountLogonProof; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_344 = &NET_SID_CLIENT_Incoming_AuthAccountChange; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_345 = &NET_SID_CLIENT_Incoming_AuthAccountChangeProof; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_346 = &NET_SID_CLIENT_Incoming_AuthAccountUpgrade; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_347 = &NET_SID_CLIENT_Incoming_AuthAccountUpgradeProof; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_348 = &NET_SID_CLIENT_Incoming_SetEmail; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_349 = &NET_SID_CLIENT_Incoming_OptionalWork; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_350 = &NET_SID_CLIENT_Incoming_RequiredWork; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_351 = &NET_SID_CLIENT_IncomingPacketHandler; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_352 = &NET_SID_GetTime32_00521b40; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_353 = &NET_SID_CLIENT_InitializeSRP; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_354 = &NET_SID_CLIENT_FreeSRP; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_373 = &SID_GetState; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_374 = &NET_SID_CLIENT_SetChannelName; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_375 = &NET_SID_CLIENT_GetChannelNamePtr; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_376 = &NET_SID_CLIENT_Incoming_ChatEvent; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_377 = &Unreferenced_00520680; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_378 = &XSHA1_Transform; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_379 = &XSHA1; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_380 = &SID_SetReadyFlag; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_381 = &SID_GetReadyFlag; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_382 = &SID_GetRealmLogonResult; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_383 = &NET_SID_CLIENT_GetCDKeyInUseByUsernamePtr; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_384 = &NET_SID_CLIENT_GetResponseCount2; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_385 = &NET_SID_CLIENT_GetResponseCount1; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_386 = &SID_InitializeProtocolState; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_387 = &NET_SID_CLIENT_WaitForPacketId; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_388 = &NET_SID_CLIENT_GetRequiredAnswer; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_389 = &NET_SID_CLIENT_ResetRequireResponse; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_390 = &SID_GetPacketResponseFlag; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_391 = &Unreferenced_00520c30; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_392 = &NET_SID_CLIENT_IncomingReturn; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_393 = &NET_SID_CLIENT_Incoming_CreateAccount; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_394 = &NET_SID_CLIENT_Incoming_CreateAccount2; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_395 = &NET_SID_CLIENT_Incoming_ChangePassword; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_396 = &NET_SID_CLIENT_Incoming_ClientId; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_397 = &NET_SID_CLIENT_Incoming_LogonChallenge; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_398 = &NET_SID_CLIENT_Incoming_StartAdvEx3; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_399 = &NET_SID_CLIENT_Incoming_LogonChallengeEx; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_400 = &NET_SID_CLIENT_Incoming_LogonResponse; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_401 = &NET_SID_CLIENT_Incoming_LogonResponse2; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_402 = &NET_SID_CLIENT_Incoming_ReportVersion; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_403 = &NET_SID_CLIENT_Incoming_StartVersioning; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_404 = &NET_SID_CLIENT_Incoming_Ping; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_405 = &NET_SID_CLIENT_Incoming_CDKey3; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_406 = &NET_SID_CLIENT_Incoming_ServerList; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_407 = &NET_SID_CLIENT_Incoming_GetChannelList; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_408 = &NET_SID_CLIENT_Incoming_GetAdvListEx; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_409 = &NET_SID_CLIENT_Incoming_Announcement; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_410 = &NET_SID_CLIENT_Incoming_EnterChat; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_411 = &NET_SID_CLIENT_Incoming_GetFileTime; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_412 = &NET_SID_CLIENT_Incoming_CheckAd; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_413 = &NET_SID_CLIENT_Incoming_QueryRealms2; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_414 = &NET_SID_CLIENT_Incoming_QueryAdURL; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_415 = &NET_SID_CLIENT_Incoming_LogonRealmEx; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_416 = &NET_SID_CLIENT_Incoming_ReadUserData; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_417 = &NET_SID_CLIENT_Incoming_NewsInfo; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_418 = &NET_SID_CLIENT_Incoming_AuthInfo; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_419 = &NET_SID_CLIENT_Incoming_AuthCheck; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_420 = &NET_SID_CLIENT_Incoming_AuthAccountCreate; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_421 = &NET_SID_CLIENT_Incoming_AuthAccountLogon; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_422 = &NET_SID_CLIENT_Incoming_AuthAccountLogonProof; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_423 = &NET_SID_CLIENT_Incoming_AuthAccountChange; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_424 = &NET_SID_CLIENT_Incoming_AuthAccountChangeProof; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_425 = &NET_SID_CLIENT_Incoming_AuthAccountUpgrade; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_426 = &NET_SID_CLIENT_Incoming_AuthAccountUpgradeProof; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_427 = &NET_SID_CLIENT_Incoming_SetEmail; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_428 = &NET_SID_CLIENT_Incoming_OptionalWork; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_429 = &NET_SID_CLIENT_Incoming_RequiredWork; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_430 = &NET_SID_CLIENT_IncomingPacketHandler; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_431 = &NET_SID_GetTime32_00521b40; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_432 = &NET_SID_CLIENT_InitializeSRP; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_433 = &NET_SID_CLIENT_FreeSRP; }
 #if defined(_WIN32)
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_355 = &Unreferenced_00521ba0; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_434 = &Unreferenced_00521ba0; }
 #endif
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_356 = &NET_SID_CLIENT_Send_0x50_AuthInfo; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_357 = &NET_SID_CLIENT_Send_0x51_AuthCheck; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_358 = &NET_SID_CLIENT_Send_0x53_AuthAccountLogon; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_359 = &NET_SID_CLIENT_Resend_0x53_AuthAccountLogon; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_360 = &NET_SID_CLIENT_Send_0x54_AuthAccountLogonProof; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_361 = &NET_SID_CLIENT_Send_0x52_AuthAccountCreate; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_362 = &NET_SID_CLIENT_Send_0x55_AuthAccountChange; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_363 = &NET_SID_CLIENT_Send_0x56_AuthAccountChangeProof; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_364 = &NET_SID_CLIENT_Send_0x57_AuthAccountUpgrade; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_365 = &NET_SID_CLIENT_Send_0x58_AuthAccountUpgradeProof; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_366 = &NET_SID_CLIENT_VerifyServerProof; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_367 = &NET_SID_CLIENT_GetSIDFlag2; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_368 = &NET_SID_ClearSrpPassword; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_369 = &NET_SID_CLIENT_SetCDKeyNibble; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_370 = &NET_SID_CLIENT_ExtractCDKeyNibble; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_371 = &NET_SID_CLIENT_SetCDKeyBit; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_372 = &Unreferenced_00522570; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_373 = &NET_SID_CLIENT_BigNumMultiplyAccumulate; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_374 = &NET_SID_CLIENT_ExpandCdKeyToBase5; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_375 = &NET_SID_CLIENT_PermuteBitsLFSR; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_376 = &NET_SID_CLIENT_SubstitutionBoxShuffle; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_377 = &NET_SID_CLIENT_TransformCdKeyToken; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_378 = &NET_SID_GetTime32_00522bb0; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_379 = &NET_SID_CLIENT_GenerateRandomString; }
-namespace Bnclient::_net_sid { constexpr auto d2lua_ov_380 = &NET_SID_CLIENT_GetCdKeyOwner; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_435 = &NET_SID_CLIENT_Send_0x50_AuthInfo; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_436 = &NET_SID_CLIENT_Send_0x51_AuthCheck; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_437 = &NET_SID_CLIENT_Send_0x53_AuthAccountLogon; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_438 = &NET_SID_CLIENT_Resend_0x53_AuthAccountLogon; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_439 = &NET_SID_CLIENT_Send_0x54_AuthAccountLogonProof; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_440 = &NET_SID_CLIENT_Send_0x52_AuthAccountCreate; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_441 = &NET_SID_CLIENT_Send_0x55_AuthAccountChange; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_442 = &NET_SID_CLIENT_Send_0x56_AuthAccountChangeProof; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_443 = &NET_SID_CLIENT_Send_0x57_AuthAccountUpgrade; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_444 = &NET_SID_CLIENT_Send_0x58_AuthAccountUpgradeProof; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_445 = &NET_SID_CLIENT_VerifyServerProof; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_446 = &NET_SID_CLIENT_GetSIDFlag2; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_447 = &NET_SID_ClearSrpPassword; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_448 = &NET_SID_CLIENT_SetCDKeyNibble; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_449 = &NET_SID_CLIENT_ExtractCDKeyNibble; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_450 = &NET_SID_CLIENT_SetCDKeyBit; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_451 = &Unreferenced_00522570; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_452 = &NET_SID_CLIENT_BigNumMultiplyAccumulate; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_453 = &NET_SID_CLIENT_ExpandCdKeyToBase5; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_454 = &NET_SID_CLIENT_PermuteBitsLFSR; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_455 = &NET_SID_CLIENT_SubstitutionBoxShuffle; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_456 = &NET_SID_CLIENT_TransformCdKeyToken; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_457 = &NET_SID_GetTime32_00522bb0; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_458 = &NET_SID_CLIENT_GenerateRandomString; }
+namespace Bnclient::_net_sid { constexpr auto d2lua_ov_459 = &NET_SID_CLIENT_GetCdKeyOwner; }
 
-D2LUA_OV_CHECK("Bnclient._net_sid.SID_GetState", ::Bnclient::_net_sid::d2lua_ov_294, "np");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_SetChannelName", ::Bnclient::_net_sid::d2lua_ov_295, "np");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetChannelNamePtr", ::Bnclient::_net_sid::d2lua_ov_296, "p");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_ChatEvent", ::Bnclient::_net_sid::d2lua_ov_297, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.Unreferenced_00520680", ::Bnclient::_net_sid::d2lua_ov_298, "vp");
-D2LUA_OV_CHECK("Bnclient._net_sid.XSHA1_Transform", ::Bnclient::_net_sid::d2lua_ov_299, "vp");
-D2LUA_OV_CHECK("Bnclient._net_sid.XSHA1", ::Bnclient::_net_sid::d2lua_ov_300, "vppn");
-D2LUA_OV_CHECK("Bnclient._net_sid.SID_SetReadyFlag", ::Bnclient::_net_sid::d2lua_ov_301, "n");
-D2LUA_OV_CHECK("Bnclient._net_sid.SID_GetReadyFlag", ::Bnclient::_net_sid::d2lua_ov_302, "n");
-D2LUA_OV_CHECK("Bnclient._net_sid.SID_GetRealmLogonResult", ::Bnclient::_net_sid::d2lua_ov_303, "n");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetCDKeyInUseByUsernamePtr", ::Bnclient::_net_sid::d2lua_ov_304, "p");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetResponseCount2", ::Bnclient::_net_sid::d2lua_ov_305, "n");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetResponseCount1", ::Bnclient::_net_sid::d2lua_ov_306, "n");
-D2LUA_OV_CHECK("Bnclient._net_sid.SID_InitializeProtocolState", ::Bnclient::_net_sid::d2lua_ov_307, "n");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_WaitForPacketId", ::Bnclient::_net_sid::d2lua_ov_308, "nn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetRequiredAnswer", ::Bnclient::_net_sid::d2lua_ov_309, "nn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_ResetRequireResponse", ::Bnclient::_net_sid::d2lua_ov_310, "vn");
-D2LUA_OV_CHECK("Bnclient._net_sid.SID_GetPacketResponseFlag", ::Bnclient::_net_sid::d2lua_ov_311, "nn");
-D2LUA_OV_CHECK("Bnclient._net_sid.Unreferenced_00520c30", ::Bnclient::_net_sid::d2lua_ov_312, "nnn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_IncomingReturn", ::Bnclient::_net_sid::d2lua_ov_313, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_CreateAccount", ::Bnclient::_net_sid::d2lua_ov_314, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_CreateAccount2", ::Bnclient::_net_sid::d2lua_ov_315, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_ChangePassword", ::Bnclient::_net_sid::d2lua_ov_316, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_ClientId", ::Bnclient::_net_sid::d2lua_ov_317, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonChallenge", ::Bnclient::_net_sid::d2lua_ov_318, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_StartAdvEx3", ::Bnclient::_net_sid::d2lua_ov_319, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonChallengeEx", ::Bnclient::_net_sid::d2lua_ov_320, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonResponse", ::Bnclient::_net_sid::d2lua_ov_321, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonResponse2", ::Bnclient::_net_sid::d2lua_ov_322, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_ReportVersion", ::Bnclient::_net_sid::d2lua_ov_323, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_StartVersioning", ::Bnclient::_net_sid::d2lua_ov_324, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_Ping", ::Bnclient::_net_sid::d2lua_ov_325, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_CDKey3", ::Bnclient::_net_sid::d2lua_ov_326, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_ServerList", ::Bnclient::_net_sid::d2lua_ov_327, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_GetChannelList", ::Bnclient::_net_sid::d2lua_ov_328, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_GetAdvListEx", ::Bnclient::_net_sid::d2lua_ov_329, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_Announcement", ::Bnclient::_net_sid::d2lua_ov_330, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_EnterChat", ::Bnclient::_net_sid::d2lua_ov_331, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_GetFileTime", ::Bnclient::_net_sid::d2lua_ov_332, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_CheckAd", ::Bnclient::_net_sid::d2lua_ov_333, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_QueryRealms2", ::Bnclient::_net_sid::d2lua_ov_334, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_QueryAdURL", ::Bnclient::_net_sid::d2lua_ov_335, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonRealmEx", ::Bnclient::_net_sid::d2lua_ov_336, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_ReadUserData", ::Bnclient::_net_sid::d2lua_ov_337, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_NewsInfo", ::Bnclient::_net_sid::d2lua_ov_338, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthInfo", ::Bnclient::_net_sid::d2lua_ov_339, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthCheck", ::Bnclient::_net_sid::d2lua_ov_340, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountCreate", ::Bnclient::_net_sid::d2lua_ov_341, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountLogon", ::Bnclient::_net_sid::d2lua_ov_342, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountLogonProof", ::Bnclient::_net_sid::d2lua_ov_343, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountChange", ::Bnclient::_net_sid::d2lua_ov_344, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountChangeProof", ::Bnclient::_net_sid::d2lua_ov_345, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountUpgrade", ::Bnclient::_net_sid::d2lua_ov_346, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountUpgradeProof", ::Bnclient::_net_sid::d2lua_ov_347, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_SetEmail", ::Bnclient::_net_sid::d2lua_ov_348, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_OptionalWork", ::Bnclient::_net_sid::d2lua_ov_349, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_RequiredWork", ::Bnclient::_net_sid::d2lua_ov_350, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_IncomingPacketHandler", ::Bnclient::_net_sid::d2lua_ov_351, "nnpn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_GetTime32_00521b40", ::Bnclient::_net_sid::d2lua_ov_352, "np");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_InitializeSRP", ::Bnclient::_net_sid::d2lua_ov_353, "v");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_FreeSRP", ::Bnclient::_net_sid::d2lua_ov_354, "v");
+D2LUA_OV_CHECK("Bnclient._net_sid.SID_GetState", ::Bnclient::_net_sid::d2lua_ov_373, "np");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_SetChannelName", ::Bnclient::_net_sid::d2lua_ov_374, "np");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetChannelNamePtr", ::Bnclient::_net_sid::d2lua_ov_375, "p");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_ChatEvent", ::Bnclient::_net_sid::d2lua_ov_376, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.Unreferenced_00520680", ::Bnclient::_net_sid::d2lua_ov_377, "vp");
+D2LUA_OV_CHECK("Bnclient._net_sid.XSHA1_Transform", ::Bnclient::_net_sid::d2lua_ov_378, "vp");
+D2LUA_OV_CHECK("Bnclient._net_sid.XSHA1", ::Bnclient::_net_sid::d2lua_ov_379, "vppn");
+D2LUA_OV_CHECK("Bnclient._net_sid.SID_SetReadyFlag", ::Bnclient::_net_sid::d2lua_ov_380, "n");
+D2LUA_OV_CHECK("Bnclient._net_sid.SID_GetReadyFlag", ::Bnclient::_net_sid::d2lua_ov_381, "n");
+D2LUA_OV_CHECK("Bnclient._net_sid.SID_GetRealmLogonResult", ::Bnclient::_net_sid::d2lua_ov_382, "n");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetCDKeyInUseByUsernamePtr", ::Bnclient::_net_sid::d2lua_ov_383, "p");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetResponseCount2", ::Bnclient::_net_sid::d2lua_ov_384, "n");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetResponseCount1", ::Bnclient::_net_sid::d2lua_ov_385, "n");
+D2LUA_OV_CHECK("Bnclient._net_sid.SID_InitializeProtocolState", ::Bnclient::_net_sid::d2lua_ov_386, "n");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_WaitForPacketId", ::Bnclient::_net_sid::d2lua_ov_387, "nn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetRequiredAnswer", ::Bnclient::_net_sid::d2lua_ov_388, "nn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_ResetRequireResponse", ::Bnclient::_net_sid::d2lua_ov_389, "vn");
+D2LUA_OV_CHECK("Bnclient._net_sid.SID_GetPacketResponseFlag", ::Bnclient::_net_sid::d2lua_ov_390, "nn");
+D2LUA_OV_CHECK("Bnclient._net_sid.Unreferenced_00520c30", ::Bnclient::_net_sid::d2lua_ov_391, "nnn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_IncomingReturn", ::Bnclient::_net_sid::d2lua_ov_392, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_CreateAccount", ::Bnclient::_net_sid::d2lua_ov_393, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_CreateAccount2", ::Bnclient::_net_sid::d2lua_ov_394, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_ChangePassword", ::Bnclient::_net_sid::d2lua_ov_395, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_ClientId", ::Bnclient::_net_sid::d2lua_ov_396, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonChallenge", ::Bnclient::_net_sid::d2lua_ov_397, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_StartAdvEx3", ::Bnclient::_net_sid::d2lua_ov_398, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonChallengeEx", ::Bnclient::_net_sid::d2lua_ov_399, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonResponse", ::Bnclient::_net_sid::d2lua_ov_400, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonResponse2", ::Bnclient::_net_sid::d2lua_ov_401, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_ReportVersion", ::Bnclient::_net_sid::d2lua_ov_402, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_StartVersioning", ::Bnclient::_net_sid::d2lua_ov_403, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_Ping", ::Bnclient::_net_sid::d2lua_ov_404, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_CDKey3", ::Bnclient::_net_sid::d2lua_ov_405, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_ServerList", ::Bnclient::_net_sid::d2lua_ov_406, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_GetChannelList", ::Bnclient::_net_sid::d2lua_ov_407, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_GetAdvListEx", ::Bnclient::_net_sid::d2lua_ov_408, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_Announcement", ::Bnclient::_net_sid::d2lua_ov_409, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_EnterChat", ::Bnclient::_net_sid::d2lua_ov_410, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_GetFileTime", ::Bnclient::_net_sid::d2lua_ov_411, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_CheckAd", ::Bnclient::_net_sid::d2lua_ov_412, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_QueryRealms2", ::Bnclient::_net_sid::d2lua_ov_413, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_QueryAdURL", ::Bnclient::_net_sid::d2lua_ov_414, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonRealmEx", ::Bnclient::_net_sid::d2lua_ov_415, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_ReadUserData", ::Bnclient::_net_sid::d2lua_ov_416, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_NewsInfo", ::Bnclient::_net_sid::d2lua_ov_417, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthInfo", ::Bnclient::_net_sid::d2lua_ov_418, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthCheck", ::Bnclient::_net_sid::d2lua_ov_419, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountCreate", ::Bnclient::_net_sid::d2lua_ov_420, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountLogon", ::Bnclient::_net_sid::d2lua_ov_421, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountLogonProof", ::Bnclient::_net_sid::d2lua_ov_422, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountChange", ::Bnclient::_net_sid::d2lua_ov_423, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountChangeProof", ::Bnclient::_net_sid::d2lua_ov_424, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountUpgrade", ::Bnclient::_net_sid::d2lua_ov_425, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountUpgradeProof", ::Bnclient::_net_sid::d2lua_ov_426, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_SetEmail", ::Bnclient::_net_sid::d2lua_ov_427, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_OptionalWork", ::Bnclient::_net_sid::d2lua_ov_428, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Incoming_RequiredWork", ::Bnclient::_net_sid::d2lua_ov_429, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_IncomingPacketHandler", ::Bnclient::_net_sid::d2lua_ov_430, "nnpn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_GetTime32_00521b40", ::Bnclient::_net_sid::d2lua_ov_431, "np");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_InitializeSRP", ::Bnclient::_net_sid::d2lua_ov_432, "v");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_FreeSRP", ::Bnclient::_net_sid::d2lua_ov_433, "v");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Bnclient._net_sid.Unreferenced_00521ba0", ::Bnclient::_net_sid::d2lua_ov_355, "n");
+D2LUA_OV_CHECK("Bnclient._net_sid.Unreferenced_00521ba0", ::Bnclient::_net_sid::d2lua_ov_434, "n");
 #endif
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Send_0x50_AuthInfo", ::Bnclient::_net_sid::d2lua_ov_356, "n");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Send_0x51_AuthCheck", ::Bnclient::_net_sid::d2lua_ov_357, "n");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Send_0x53_AuthAccountLogon", ::Bnclient::_net_sid::d2lua_ov_358, "npp");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Resend_0x53_AuthAccountLogon", ::Bnclient::_net_sid::d2lua_ov_359, "n");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Send_0x54_AuthAccountLogonProof", ::Bnclient::_net_sid::d2lua_ov_360, "npp");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Send_0x52_AuthAccountCreate", ::Bnclient::_net_sid::d2lua_ov_361, "npp");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Send_0x55_AuthAccountChange", ::Bnclient::_net_sid::d2lua_ov_362, "nppp");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Send_0x56_AuthAccountChangeProof", ::Bnclient::_net_sid::d2lua_ov_363, "npp");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Send_0x57_AuthAccountUpgrade", ::Bnclient::_net_sid::d2lua_ov_364, "nn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Send_0x58_AuthAccountUpgradeProof", ::Bnclient::_net_sid::d2lua_ov_365, "nn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_VerifyServerProof", ::Bnclient::_net_sid::d2lua_ov_366, "np");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetSIDFlag2", ::Bnclient::_net_sid::d2lua_ov_367, "n");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_ClearSrpPassword", ::Bnclient::_net_sid::d2lua_ov_368, "v");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_SetCDKeyNibble", ::Bnclient::_net_sid::d2lua_ov_369, "vpnn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_ExtractCDKeyNibble", ::Bnclient::_net_sid::d2lua_ov_370, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_SetCDKeyBit", ::Bnclient::_net_sid::d2lua_ov_371, "vpnn");
-D2LUA_OV_CHECK("Bnclient._net_sid.Unreferenced_00522570", ::Bnclient::_net_sid::d2lua_ov_372, "npn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_BigNumMultiplyAccumulate", ::Bnclient::_net_sid::d2lua_ov_373, "nnnppn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_ExpandCdKeyToBase5", ::Bnclient::_net_sid::d2lua_ov_374, "vpp");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_PermuteBitsLFSR", ::Bnclient::_net_sid::d2lua_ov_375, "vp");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_SubstitutionBoxShuffle", ::Bnclient::_net_sid::d2lua_ov_376, "vp");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_TransformCdKeyToken", ::Bnclient::_net_sid::d2lua_ov_377, "vpppp");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_GetTime32_00522bb0", ::Bnclient::_net_sid::d2lua_ov_378, "np");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GenerateRandomString", ::Bnclient::_net_sid::d2lua_ov_379, "vpn");
-D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetCdKeyOwner", ::Bnclient::_net_sid::d2lua_ov_380, "p");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Send_0x50_AuthInfo", ::Bnclient::_net_sid::d2lua_ov_435, "n");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Send_0x51_AuthCheck", ::Bnclient::_net_sid::d2lua_ov_436, "n");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Send_0x53_AuthAccountLogon", ::Bnclient::_net_sid::d2lua_ov_437, "npp");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Resend_0x53_AuthAccountLogon", ::Bnclient::_net_sid::d2lua_ov_438, "n");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Send_0x54_AuthAccountLogonProof", ::Bnclient::_net_sid::d2lua_ov_439, "npp");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Send_0x52_AuthAccountCreate", ::Bnclient::_net_sid::d2lua_ov_440, "npp");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Send_0x55_AuthAccountChange", ::Bnclient::_net_sid::d2lua_ov_441, "nppp");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Send_0x56_AuthAccountChangeProof", ::Bnclient::_net_sid::d2lua_ov_442, "npp");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Send_0x57_AuthAccountUpgrade", ::Bnclient::_net_sid::d2lua_ov_443, "nn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_Send_0x58_AuthAccountUpgradeProof", ::Bnclient::_net_sid::d2lua_ov_444, "nn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_VerifyServerProof", ::Bnclient::_net_sid::d2lua_ov_445, "np");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetSIDFlag2", ::Bnclient::_net_sid::d2lua_ov_446, "n");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_ClearSrpPassword", ::Bnclient::_net_sid::d2lua_ov_447, "v");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_SetCDKeyNibble", ::Bnclient::_net_sid::d2lua_ov_448, "vpnn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_ExtractCDKeyNibble", ::Bnclient::_net_sid::d2lua_ov_449, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_SetCDKeyBit", ::Bnclient::_net_sid::d2lua_ov_450, "vpnn");
+D2LUA_OV_CHECK("Bnclient._net_sid.Unreferenced_00522570", ::Bnclient::_net_sid::d2lua_ov_451, "npn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_BigNumMultiplyAccumulate", ::Bnclient::_net_sid::d2lua_ov_452, "nnnppn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_ExpandCdKeyToBase5", ::Bnclient::_net_sid::d2lua_ov_453, "vpp");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_PermuteBitsLFSR", ::Bnclient::_net_sid::d2lua_ov_454, "vp");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_SubstitutionBoxShuffle", ::Bnclient::_net_sid::d2lua_ov_455, "vp");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_TransformCdKeyToken", ::Bnclient::_net_sid::d2lua_ov_456, "vpppp");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_GetTime32_00522bb0", ::Bnclient::_net_sid::d2lua_ov_457, "np");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GenerateRandomString", ::Bnclient::_net_sid::d2lua_ov_458, "vpn");
+D2LUA_OV_CHECK("Bnclient._net_sid.NET_SID_CLIENT_GetCdKeyOwner", ::Bnclient::_net_sid::d2lua_ov_459, "p");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(294, "Bnclient._net_sid.SID_GetState", ::Bnclient::_net_sid::d2lua_ov_294, 4, "np", "intptr_t"),
-    D2LUA_OV(295, "Bnclient._net_sid.NET_SID_CLIENT_SetChannelName", ::Bnclient::_net_sid::d2lua_ov_295, 4, "np", "char"),
-    D2LUA_OV(296, "Bnclient._net_sid.NET_SID_CLIENT_GetChannelNamePtr", ::Bnclient::_net_sid::d2lua_ov_296, 4, "p", "void"),
-    D2LUA_OV(297, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_ChatEvent", ::Bnclient::_net_sid::d2lua_ov_297, 4, "npn", "char"),
-    D2LUA_OV(298, "Bnclient._net_sid.Unreferenced_00520680", ::Bnclient::_net_sid::d2lua_ov_298, 4, "vp", "D2XSHA1Strc"),
-    D2LUA_OV(299, "Bnclient._net_sid.XSHA1_Transform", ::Bnclient::_net_sid::d2lua_ov_299, 4, "vp", "D2XSHA1ContextStrc"),
-    D2LUA_OV(300, "Bnclient._net_sid.XSHA1", ::Bnclient::_net_sid::d2lua_ov_300, 4, "vppn", "D2XSHA1Strc|char"),
-    D2LUA_OV(301, "Bnclient._net_sid.SID_SetReadyFlag", ::Bnclient::_net_sid::d2lua_ov_301, 4, "n", ""),
-    D2LUA_OV(302, "Bnclient._net_sid.SID_GetReadyFlag", ::Bnclient::_net_sid::d2lua_ov_302, 4, "n", ""),
-    D2LUA_OV(303, "Bnclient._net_sid.SID_GetRealmLogonResult", ::Bnclient::_net_sid::d2lua_ov_303, 4, "n", ""),
-    D2LUA_OV(304, "Bnclient._net_sid.NET_SID_CLIENT_GetCDKeyInUseByUsernamePtr", ::Bnclient::_net_sid::d2lua_ov_304, 4, "p", "void"),
-    D2LUA_OV(305, "Bnclient._net_sid.NET_SID_CLIENT_GetResponseCount2", ::Bnclient::_net_sid::d2lua_ov_305, 4, "n", ""),
-    D2LUA_OV(306, "Bnclient._net_sid.NET_SID_CLIENT_GetResponseCount1", ::Bnclient::_net_sid::d2lua_ov_306, 4, "n", ""),
-    D2LUA_OV(307, "Bnclient._net_sid.SID_InitializeProtocolState", ::Bnclient::_net_sid::d2lua_ov_307, 4, "n", ""),
-    D2LUA_OV(308, "Bnclient._net_sid.NET_SID_CLIENT_WaitForPacketId", ::Bnclient::_net_sid::d2lua_ov_308, 4, "nn", ""),
-    D2LUA_OV(309, "Bnclient._net_sid.NET_SID_CLIENT_GetRequiredAnswer", ::Bnclient::_net_sid::d2lua_ov_309, 4, "nn", ""),
-    D2LUA_OV(310, "Bnclient._net_sid.NET_SID_CLIENT_ResetRequireResponse", ::Bnclient::_net_sid::d2lua_ov_310, 4, "vn", ""),
-    D2LUA_OV(311, "Bnclient._net_sid.SID_GetPacketResponseFlag", ::Bnclient::_net_sid::d2lua_ov_311, 4, "nn", ""),
-    D2LUA_OV(312, "Bnclient._net_sid.Unreferenced_00520c30", ::Bnclient::_net_sid::d2lua_ov_312, 4, "nnn", ""),
-    D2LUA_OV(313, "Bnclient._net_sid.NET_SID_CLIENT_IncomingReturn", ::Bnclient::_net_sid::d2lua_ov_313, 4, "npn", "char"),
-    D2LUA_OV(314, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_CreateAccount", ::Bnclient::_net_sid::d2lua_ov_314, 4, "npn", "char"),
-    D2LUA_OV(315, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_CreateAccount2", ::Bnclient::_net_sid::d2lua_ov_315, 4, "npn", "char"),
-    D2LUA_OV(316, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_ChangePassword", ::Bnclient::_net_sid::d2lua_ov_316, 4, "npn", "char"),
-    D2LUA_OV(317, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_ClientId", ::Bnclient::_net_sid::d2lua_ov_317, 4, "npn", "char"),
-    D2LUA_OV(318, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonChallenge", ::Bnclient::_net_sid::d2lua_ov_318, 4, "npn", "char"),
-    D2LUA_OV(319, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_StartAdvEx3", ::Bnclient::_net_sid::d2lua_ov_319, 4, "npn", "char"),
-    D2LUA_OV(320, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonChallengeEx", ::Bnclient::_net_sid::d2lua_ov_320, 4, "npn", "char"),
-    D2LUA_OV(321, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonResponse", ::Bnclient::_net_sid::d2lua_ov_321, 4, "npn", "char"),
-    D2LUA_OV(322, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonResponse2", ::Bnclient::_net_sid::d2lua_ov_322, 4, "npn", "char"),
-    D2LUA_OV(323, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_ReportVersion", ::Bnclient::_net_sid::d2lua_ov_323, 4, "npn", "char"),
-    D2LUA_OV(324, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_StartVersioning", ::Bnclient::_net_sid::d2lua_ov_324, 4, "npn", "char"),
-    D2LUA_OV(325, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_Ping", ::Bnclient::_net_sid::d2lua_ov_325, 4, "npn", "char"),
-    D2LUA_OV(326, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_CDKey3", ::Bnclient::_net_sid::d2lua_ov_326, 4, "npn", "char"),
-    D2LUA_OV(327, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_ServerList", ::Bnclient::_net_sid::d2lua_ov_327, 4, "npn", "char"),
-    D2LUA_OV(328, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_GetChannelList", ::Bnclient::_net_sid::d2lua_ov_328, 4, "npn", "char"),
-    D2LUA_OV(329, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_GetAdvListEx", ::Bnclient::_net_sid::d2lua_ov_329, 4, "npn", "char"),
-    D2LUA_OV(330, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_Announcement", ::Bnclient::_net_sid::d2lua_ov_330, 4, "npn", "char"),
-    D2LUA_OV(331, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_EnterChat", ::Bnclient::_net_sid::d2lua_ov_331, 4, "npn", "char"),
-    D2LUA_OV(332, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_GetFileTime", ::Bnclient::_net_sid::d2lua_ov_332, 4, "npn", "char"),
-    D2LUA_OV(333, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_CheckAd", ::Bnclient::_net_sid::d2lua_ov_333, 4, "npn", "char"),
-    D2LUA_OV(334, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_QueryRealms2", ::Bnclient::_net_sid::d2lua_ov_334, 4, "npn", "char"),
-    D2LUA_OV(335, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_QueryAdURL", ::Bnclient::_net_sid::d2lua_ov_335, 4, "npn", "char"),
-    D2LUA_OV(336, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonRealmEx", ::Bnclient::_net_sid::d2lua_ov_336, 4, "npn", "char"),
-    D2LUA_OV(337, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_ReadUserData", ::Bnclient::_net_sid::d2lua_ov_337, 4, "npn", "char"),
-    D2LUA_OV(338, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_NewsInfo", ::Bnclient::_net_sid::d2lua_ov_338, 4, "npn", "char"),
-    D2LUA_OV(339, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthInfo", ::Bnclient::_net_sid::d2lua_ov_339, 4, "npn", "SID_S2C_AuthInfo"),
-    D2LUA_OV(340, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthCheck", ::Bnclient::_net_sid::d2lua_ov_340, 4, "npn", "SID_S2C_AuthCheck"),
-    D2LUA_OV(341, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountCreate", ::Bnclient::_net_sid::d2lua_ov_341, 4, "npn", "char"),
-    D2LUA_OV(342, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountLogon", ::Bnclient::_net_sid::d2lua_ov_342, 4, "npn", "char"),
-    D2LUA_OV(343, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountLogonProof", ::Bnclient::_net_sid::d2lua_ov_343, 4, "npn", "char"),
-    D2LUA_OV(344, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountChange", ::Bnclient::_net_sid::d2lua_ov_344, 4, "npn", "char"),
-    D2LUA_OV(345, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountChangeProof", ::Bnclient::_net_sid::d2lua_ov_345, 4, "npn", "char"),
-    D2LUA_OV(346, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountUpgrade", ::Bnclient::_net_sid::d2lua_ov_346, 4, "npn", "char"),
-    D2LUA_OV(347, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountUpgradeProof", ::Bnclient::_net_sid::d2lua_ov_347, 4, "npn", "char"),
-    D2LUA_OV(348, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_SetEmail", ::Bnclient::_net_sid::d2lua_ov_348, 4, "npn", "char"),
-    D2LUA_OV(349, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_OptionalWork", ::Bnclient::_net_sid::d2lua_ov_349, 4, "npn", "char"),
-    D2LUA_OV(350, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_RequiredWork", ::Bnclient::_net_sid::d2lua_ov_350, 4, "npn", "char"),
-    D2LUA_OV(351, "Bnclient._net_sid.NET_SID_CLIENT_IncomingPacketHandler", ::Bnclient::_net_sid::d2lua_ov_351, 4, "nnpn", "char"),
-    D2LUA_OV(352, "Bnclient._net_sid.NET_SID_GetTime32_00521b40", ::Bnclient::_net_sid::d2lua_ov_352, 4, "np", "__time32_t"),
-    D2LUA_OV(353, "Bnclient._net_sid.NET_SID_CLIENT_InitializeSRP", ::Bnclient::_net_sid::d2lua_ov_353, 4, "v", ""),
-    D2LUA_OV(354, "Bnclient._net_sid.NET_SID_CLIENT_FreeSRP", ::Bnclient::_net_sid::d2lua_ov_354, 4, "v", ""),
+    D2LUA_OV(373, "Bnclient._net_sid.SID_GetState", ::Bnclient::_net_sid::d2lua_ov_373, 4, "np", "intptr_t"),
+    D2LUA_OV(374, "Bnclient._net_sid.NET_SID_CLIENT_SetChannelName", ::Bnclient::_net_sid::d2lua_ov_374, 4, "np", "char"),
+    D2LUA_OV(375, "Bnclient._net_sid.NET_SID_CLIENT_GetChannelNamePtr", ::Bnclient::_net_sid::d2lua_ov_375, 4, "p", "void"),
+    D2LUA_OV(376, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_ChatEvent", ::Bnclient::_net_sid::d2lua_ov_376, 4, "npn", "char"),
+    D2LUA_OV(377, "Bnclient._net_sid.Unreferenced_00520680", ::Bnclient::_net_sid::d2lua_ov_377, 4, "vp", "D2XSHA1Strc"),
+    D2LUA_OV(378, "Bnclient._net_sid.XSHA1_Transform", ::Bnclient::_net_sid::d2lua_ov_378, 4, "vp", "D2XSHA1ContextStrc"),
+    D2LUA_OV(379, "Bnclient._net_sid.XSHA1", ::Bnclient::_net_sid::d2lua_ov_379, 4, "vppn", "D2XSHA1Strc|char"),
+    D2LUA_OV(380, "Bnclient._net_sid.SID_SetReadyFlag", ::Bnclient::_net_sid::d2lua_ov_380, 4, "n", ""),
+    D2LUA_OV(381, "Bnclient._net_sid.SID_GetReadyFlag", ::Bnclient::_net_sid::d2lua_ov_381, 4, "n", ""),
+    D2LUA_OV(382, "Bnclient._net_sid.SID_GetRealmLogonResult", ::Bnclient::_net_sid::d2lua_ov_382, 4, "n", ""),
+    D2LUA_OV(383, "Bnclient._net_sid.NET_SID_CLIENT_GetCDKeyInUseByUsernamePtr", ::Bnclient::_net_sid::d2lua_ov_383, 4, "p", "void"),
+    D2LUA_OV(384, "Bnclient._net_sid.NET_SID_CLIENT_GetResponseCount2", ::Bnclient::_net_sid::d2lua_ov_384, 4, "n", ""),
+    D2LUA_OV(385, "Bnclient._net_sid.NET_SID_CLIENT_GetResponseCount1", ::Bnclient::_net_sid::d2lua_ov_385, 4, "n", ""),
+    D2LUA_OV(386, "Bnclient._net_sid.SID_InitializeProtocolState", ::Bnclient::_net_sid::d2lua_ov_386, 4, "n", ""),
+    D2LUA_OV(387, "Bnclient._net_sid.NET_SID_CLIENT_WaitForPacketId", ::Bnclient::_net_sid::d2lua_ov_387, 4, "nn", ""),
+    D2LUA_OV(388, "Bnclient._net_sid.NET_SID_CLIENT_GetRequiredAnswer", ::Bnclient::_net_sid::d2lua_ov_388, 4, "nn", ""),
+    D2LUA_OV(389, "Bnclient._net_sid.NET_SID_CLIENT_ResetRequireResponse", ::Bnclient::_net_sid::d2lua_ov_389, 4, "vn", ""),
+    D2LUA_OV(390, "Bnclient._net_sid.SID_GetPacketResponseFlag", ::Bnclient::_net_sid::d2lua_ov_390, 4, "nn", ""),
+    D2LUA_OV(391, "Bnclient._net_sid.Unreferenced_00520c30", ::Bnclient::_net_sid::d2lua_ov_391, 4, "nnn", ""),
+    D2LUA_OV(392, "Bnclient._net_sid.NET_SID_CLIENT_IncomingReturn", ::Bnclient::_net_sid::d2lua_ov_392, 4, "npn", "char"),
+    D2LUA_OV(393, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_CreateAccount", ::Bnclient::_net_sid::d2lua_ov_393, 4, "npn", "char"),
+    D2LUA_OV(394, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_CreateAccount2", ::Bnclient::_net_sid::d2lua_ov_394, 4, "npn", "char"),
+    D2LUA_OV(395, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_ChangePassword", ::Bnclient::_net_sid::d2lua_ov_395, 4, "npn", "char"),
+    D2LUA_OV(396, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_ClientId", ::Bnclient::_net_sid::d2lua_ov_396, 4, "npn", "char"),
+    D2LUA_OV(397, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonChallenge", ::Bnclient::_net_sid::d2lua_ov_397, 4, "npn", "char"),
+    D2LUA_OV(398, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_StartAdvEx3", ::Bnclient::_net_sid::d2lua_ov_398, 4, "npn", "char"),
+    D2LUA_OV(399, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonChallengeEx", ::Bnclient::_net_sid::d2lua_ov_399, 4, "npn", "char"),
+    D2LUA_OV(400, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonResponse", ::Bnclient::_net_sid::d2lua_ov_400, 4, "npn", "char"),
+    D2LUA_OV(401, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonResponse2", ::Bnclient::_net_sid::d2lua_ov_401, 4, "npn", "char"),
+    D2LUA_OV(402, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_ReportVersion", ::Bnclient::_net_sid::d2lua_ov_402, 4, "npn", "char"),
+    D2LUA_OV(403, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_StartVersioning", ::Bnclient::_net_sid::d2lua_ov_403, 4, "npn", "char"),
+    D2LUA_OV(404, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_Ping", ::Bnclient::_net_sid::d2lua_ov_404, 4, "npn", "char"),
+    D2LUA_OV(405, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_CDKey3", ::Bnclient::_net_sid::d2lua_ov_405, 4, "npn", "char"),
+    D2LUA_OV(406, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_ServerList", ::Bnclient::_net_sid::d2lua_ov_406, 4, "npn", "char"),
+    D2LUA_OV(407, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_GetChannelList", ::Bnclient::_net_sid::d2lua_ov_407, 4, "npn", "char"),
+    D2LUA_OV(408, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_GetAdvListEx", ::Bnclient::_net_sid::d2lua_ov_408, 4, "npn", "char"),
+    D2LUA_OV(409, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_Announcement", ::Bnclient::_net_sid::d2lua_ov_409, 4, "npn", "char"),
+    D2LUA_OV(410, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_EnterChat", ::Bnclient::_net_sid::d2lua_ov_410, 4, "npn", "char"),
+    D2LUA_OV(411, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_GetFileTime", ::Bnclient::_net_sid::d2lua_ov_411, 4, "npn", "char"),
+    D2LUA_OV(412, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_CheckAd", ::Bnclient::_net_sid::d2lua_ov_412, 4, "npn", "char"),
+    D2LUA_OV(413, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_QueryRealms2", ::Bnclient::_net_sid::d2lua_ov_413, 4, "npn", "char"),
+    D2LUA_OV(414, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_QueryAdURL", ::Bnclient::_net_sid::d2lua_ov_414, 4, "npn", "char"),
+    D2LUA_OV(415, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_LogonRealmEx", ::Bnclient::_net_sid::d2lua_ov_415, 4, "npn", "char"),
+    D2LUA_OV(416, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_ReadUserData", ::Bnclient::_net_sid::d2lua_ov_416, 4, "npn", "char"),
+    D2LUA_OV(417, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_NewsInfo", ::Bnclient::_net_sid::d2lua_ov_417, 4, "npn", "char"),
+    D2LUA_OV(418, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthInfo", ::Bnclient::_net_sid::d2lua_ov_418, 4, "npn", "SID_S2C_AuthInfo"),
+    D2LUA_OV(419, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthCheck", ::Bnclient::_net_sid::d2lua_ov_419, 4, "npn", "SID_S2C_AuthCheck"),
+    D2LUA_OV(420, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountCreate", ::Bnclient::_net_sid::d2lua_ov_420, 4, "npn", "char"),
+    D2LUA_OV(421, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountLogon", ::Bnclient::_net_sid::d2lua_ov_421, 4, "npn", "char"),
+    D2LUA_OV(422, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountLogonProof", ::Bnclient::_net_sid::d2lua_ov_422, 4, "npn", "char"),
+    D2LUA_OV(423, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountChange", ::Bnclient::_net_sid::d2lua_ov_423, 4, "npn", "char"),
+    D2LUA_OV(424, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountChangeProof", ::Bnclient::_net_sid::d2lua_ov_424, 4, "npn", "char"),
+    D2LUA_OV(425, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountUpgrade", ::Bnclient::_net_sid::d2lua_ov_425, 4, "npn", "char"),
+    D2LUA_OV(426, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_AuthAccountUpgradeProof", ::Bnclient::_net_sid::d2lua_ov_426, 4, "npn", "char"),
+    D2LUA_OV(427, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_SetEmail", ::Bnclient::_net_sid::d2lua_ov_427, 4, "npn", "char"),
+    D2LUA_OV(428, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_OptionalWork", ::Bnclient::_net_sid::d2lua_ov_428, 4, "npn", "char"),
+    D2LUA_OV(429, "Bnclient._net_sid.NET_SID_CLIENT_Incoming_RequiredWork", ::Bnclient::_net_sid::d2lua_ov_429, 4, "npn", "char"),
+    D2LUA_OV(430, "Bnclient._net_sid.NET_SID_CLIENT_IncomingPacketHandler", ::Bnclient::_net_sid::d2lua_ov_430, 4, "nnpn", "char"),
+    D2LUA_OV(431, "Bnclient._net_sid.NET_SID_GetTime32_00521b40", ::Bnclient::_net_sid::d2lua_ov_431, 4, "np", "__time32_t"),
+    D2LUA_OV(432, "Bnclient._net_sid.NET_SID_CLIENT_InitializeSRP", ::Bnclient::_net_sid::d2lua_ov_432, 4, "v", ""),
+    D2LUA_OV(433, "Bnclient._net_sid.NET_SID_CLIENT_FreeSRP", ::Bnclient::_net_sid::d2lua_ov_433, 4, "v", ""),
 #if defined(_WIN32)
-    D2LUA_OV(355, "Bnclient._net_sid.Unreferenced_00521ba0", ::Bnclient::_net_sid::d2lua_ov_355, 4, "n", ""),
+    D2LUA_OV(434, "Bnclient._net_sid.Unreferenced_00521ba0", ::Bnclient::_net_sid::d2lua_ov_434, 4, "n", ""),
 #endif
-    D2LUA_OV(356, "Bnclient._net_sid.NET_SID_CLIENT_Send_0x50_AuthInfo", ::Bnclient::_net_sid::d2lua_ov_356, 4, "n", ""),
-    D2LUA_OV(357, "Bnclient._net_sid.NET_SID_CLIENT_Send_0x51_AuthCheck", ::Bnclient::_net_sid::d2lua_ov_357, 4, "n", ""),
-    D2LUA_OV(358, "Bnclient._net_sid.NET_SID_CLIENT_Send_0x53_AuthAccountLogon", ::Bnclient::_net_sid::d2lua_ov_358, 4, "npp", "char|char"),
-    D2LUA_OV(359, "Bnclient._net_sid.NET_SID_CLIENT_Resend_0x53_AuthAccountLogon", ::Bnclient::_net_sid::d2lua_ov_359, 4, "n", ""),
-    D2LUA_OV(360, "Bnclient._net_sid.NET_SID_CLIENT_Send_0x54_AuthAccountLogonProof", ::Bnclient::_net_sid::d2lua_ov_360, 4, "npp", "void|void"),
-    D2LUA_OV(361, "Bnclient._net_sid.NET_SID_CLIENT_Send_0x52_AuthAccountCreate", ::Bnclient::_net_sid::d2lua_ov_361, 4, "npp", "char|char"),
-    D2LUA_OV(362, "Bnclient._net_sid.NET_SID_CLIENT_Send_0x55_AuthAccountChange", ::Bnclient::_net_sid::d2lua_ov_362, 4, "nppp", "char|char|char"),
-    D2LUA_OV(363, "Bnclient._net_sid.NET_SID_CLIENT_Send_0x56_AuthAccountChangeProof", ::Bnclient::_net_sid::d2lua_ov_363, 4, "npp", "void|void"),
-    D2LUA_OV(364, "Bnclient._net_sid.NET_SID_CLIENT_Send_0x57_AuthAccountUpgrade", ::Bnclient::_net_sid::d2lua_ov_364, 4, "nn", ""),
-    D2LUA_OV(365, "Bnclient._net_sid.NET_SID_CLIENT_Send_0x58_AuthAccountUpgradeProof", ::Bnclient::_net_sid::d2lua_ov_365, 4, "nn", ""),
-    D2LUA_OV(366, "Bnclient._net_sid.NET_SID_CLIENT_VerifyServerProof", ::Bnclient::_net_sid::d2lua_ov_366, 4, "np", "void"),
-    D2LUA_OV(367, "Bnclient._net_sid.NET_SID_CLIENT_GetSIDFlag2", ::Bnclient::_net_sid::d2lua_ov_367, 4, "n", ""),
-    D2LUA_OV(368, "Bnclient._net_sid.NET_SID_ClearSrpPassword", ::Bnclient::_net_sid::d2lua_ov_368, 4, "v", ""),
-    D2LUA_OV(369, "Bnclient._net_sid.NET_SID_CLIENT_SetCDKeyNibble", ::Bnclient::_net_sid::d2lua_ov_369, 4, "vpnn", "uint32_t"),
-    D2LUA_OV(370, "Bnclient._net_sid.NET_SID_CLIENT_ExtractCDKeyNibble", ::Bnclient::_net_sid::d2lua_ov_370, 4, "npn", "uint32_t"),
-    D2LUA_OV(371, "Bnclient._net_sid.NET_SID_CLIENT_SetCDKeyBit", ::Bnclient::_net_sid::d2lua_ov_371, 4, "vpnn", "uint32_t"),
-    D2LUA_OV(372, "Bnclient._net_sid.Unreferenced_00522570", ::Bnclient::_net_sid::d2lua_ov_372, 4, "npn", "uint32_t"),
-    D2LUA_OV(373, "Bnclient._net_sid.NET_SID_CLIENT_BigNumMultiplyAccumulate", ::Bnclient::_net_sid::d2lua_ov_373, 4, "nnnppn", "uint32_t|uint32_t"),
-    D2LUA_OV(374, "Bnclient._net_sid.NET_SID_CLIENT_ExpandCdKeyToBase5", ::Bnclient::_net_sid::d2lua_ov_374, 4, "vpp", "char|uint8_t"),
-    D2LUA_OV(375, "Bnclient._net_sid.NET_SID_CLIENT_PermuteBitsLFSR", ::Bnclient::_net_sid::d2lua_ov_375, 4, "vp", "uint32_t"),
-    D2LUA_OV(376, "Bnclient._net_sid.NET_SID_CLIENT_SubstitutionBoxShuffle", ::Bnclient::_net_sid::d2lua_ov_376, 4, "vp", "uint32_t"),
-    D2LUA_OV(377, "Bnclient._net_sid.NET_SID_CLIENT_TransformCdKeyToken", ::Bnclient::_net_sid::d2lua_ov_377, 4, "vpppp", "char|uint32_t|uint32_t|uint16_t"),
-    D2LUA_OV(378, "Bnclient._net_sid.NET_SID_GetTime32_00522bb0", ::Bnclient::_net_sid::d2lua_ov_378, 4, "np", "__time32_t"),
-    D2LUA_OV(379, "Bnclient._net_sid.NET_SID_CLIENT_GenerateRandomString", ::Bnclient::_net_sid::d2lua_ov_379, 4, "vpn", "char"),
-    D2LUA_OV(380, "Bnclient._net_sid.NET_SID_CLIENT_GetCdKeyOwner", ::Bnclient::_net_sid::d2lua_ov_380, 4, "p", "char"),
+    D2LUA_OV(435, "Bnclient._net_sid.NET_SID_CLIENT_Send_0x50_AuthInfo", ::Bnclient::_net_sid::d2lua_ov_435, 4, "n", ""),
+    D2LUA_OV(436, "Bnclient._net_sid.NET_SID_CLIENT_Send_0x51_AuthCheck", ::Bnclient::_net_sid::d2lua_ov_436, 4, "n", ""),
+    D2LUA_OV(437, "Bnclient._net_sid.NET_SID_CLIENT_Send_0x53_AuthAccountLogon", ::Bnclient::_net_sid::d2lua_ov_437, 4, "npp", "char|char"),
+    D2LUA_OV(438, "Bnclient._net_sid.NET_SID_CLIENT_Resend_0x53_AuthAccountLogon", ::Bnclient::_net_sid::d2lua_ov_438, 4, "n", ""),
+    D2LUA_OV(439, "Bnclient._net_sid.NET_SID_CLIENT_Send_0x54_AuthAccountLogonProof", ::Bnclient::_net_sid::d2lua_ov_439, 4, "npp", "void|void"),
+    D2LUA_OV(440, "Bnclient._net_sid.NET_SID_CLIENT_Send_0x52_AuthAccountCreate", ::Bnclient::_net_sid::d2lua_ov_440, 4, "npp", "char|char"),
+    D2LUA_OV(441, "Bnclient._net_sid.NET_SID_CLIENT_Send_0x55_AuthAccountChange", ::Bnclient::_net_sid::d2lua_ov_441, 4, "nppp", "char|char|char"),
+    D2LUA_OV(442, "Bnclient._net_sid.NET_SID_CLIENT_Send_0x56_AuthAccountChangeProof", ::Bnclient::_net_sid::d2lua_ov_442, 4, "npp", "void|void"),
+    D2LUA_OV(443, "Bnclient._net_sid.NET_SID_CLIENT_Send_0x57_AuthAccountUpgrade", ::Bnclient::_net_sid::d2lua_ov_443, 4, "nn", ""),
+    D2LUA_OV(444, "Bnclient._net_sid.NET_SID_CLIENT_Send_0x58_AuthAccountUpgradeProof", ::Bnclient::_net_sid::d2lua_ov_444, 4, "nn", ""),
+    D2LUA_OV(445, "Bnclient._net_sid.NET_SID_CLIENT_VerifyServerProof", ::Bnclient::_net_sid::d2lua_ov_445, 4, "np", "void"),
+    D2LUA_OV(446, "Bnclient._net_sid.NET_SID_CLIENT_GetSIDFlag2", ::Bnclient::_net_sid::d2lua_ov_446, 4, "n", ""),
+    D2LUA_OV(447, "Bnclient._net_sid.NET_SID_ClearSrpPassword", ::Bnclient::_net_sid::d2lua_ov_447, 4, "v", ""),
+    D2LUA_OV(448, "Bnclient._net_sid.NET_SID_CLIENT_SetCDKeyNibble", ::Bnclient::_net_sid::d2lua_ov_448, 4, "vpnn", "uint32_t"),
+    D2LUA_OV(449, "Bnclient._net_sid.NET_SID_CLIENT_ExtractCDKeyNibble", ::Bnclient::_net_sid::d2lua_ov_449, 4, "npn", "uint32_t"),
+    D2LUA_OV(450, "Bnclient._net_sid.NET_SID_CLIENT_SetCDKeyBit", ::Bnclient::_net_sid::d2lua_ov_450, 4, "vpnn", "uint32_t"),
+    D2LUA_OV(451, "Bnclient._net_sid.Unreferenced_00522570", ::Bnclient::_net_sid::d2lua_ov_451, 4, "npn", "uint32_t"),
+    D2LUA_OV(452, "Bnclient._net_sid.NET_SID_CLIENT_BigNumMultiplyAccumulate", ::Bnclient::_net_sid::d2lua_ov_452, 4, "nnnppn", "uint32_t|uint32_t"),
+    D2LUA_OV(453, "Bnclient._net_sid.NET_SID_CLIENT_ExpandCdKeyToBase5", ::Bnclient::_net_sid::d2lua_ov_453, 4, "vpp", "char|uint8_t"),
+    D2LUA_OV(454, "Bnclient._net_sid.NET_SID_CLIENT_PermuteBitsLFSR", ::Bnclient::_net_sid::d2lua_ov_454, 4, "vp", "uint32_t"),
+    D2LUA_OV(455, "Bnclient._net_sid.NET_SID_CLIENT_SubstitutionBoxShuffle", ::Bnclient::_net_sid::d2lua_ov_455, 4, "vp", "uint32_t"),
+    D2LUA_OV(456, "Bnclient._net_sid.NET_SID_CLIENT_TransformCdKeyToken", ::Bnclient::_net_sid::d2lua_ov_456, 4, "vpppp", "char|uint32_t|uint32_t|uint16_t"),
+    D2LUA_OV(457, "Bnclient._net_sid.NET_SID_GetTime32_00522bb0", ::Bnclient::_net_sid::d2lua_ov_457, 4, "np", "__time32_t"),
+    D2LUA_OV(458, "Bnclient._net_sid.NET_SID_CLIENT_GenerateRandomString", ::Bnclient::_net_sid::d2lua_ov_458, 4, "vpn", "char"),
+    D2LUA_OV(459, "Bnclient._net_sid.NET_SID_CLIENT_GetCdKeyOwner", ::Bnclient::_net_sid::d2lua_ov_459, 4, "p", "char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Bnclient_net_sid = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

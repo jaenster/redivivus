@@ -24,7 +24,6 @@ struct D2WinTextBox;
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Launch)
 namespace D2Launch { namespace CharSel {
 extern char * gaFrontEndPaletteFiles[4];
-extern int nSelectedCharIndex;
 extern ::D2WinTextBox * gpWinTextBoxRealmSelect;
 extern int TotalCurrentChars;
 }} // namespace D2Launch::CharSel
