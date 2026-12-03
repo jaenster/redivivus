@@ -229,7 +229,7 @@ char * __stdcall SUBTILE_ConvertRGBToIndexed(char * pSrcRGBData, int nRGBDataSiz
     return (char*)pIndexedBuf;
 }
 
-int __fastcall Unreferenced_0060d7c0(uint8_t * pData) {
+D2_INLINE int __fastcall Unreferenced_0060d7c0(uint8_t * pData) {
     int iVar1 = 0;
     do {
       if (*pData != '\0') {
@@ -368,31 +368,22 @@ void __stdcall SUBTILE_ExtractIsometricPixels(D2GroundSubTileStrc * pSubTileEntr
 }
 
 static void __stdcall SUBTILE_CompressWithColorKey(pfnRGBToPaletteIndex pfnGetPaletteIndex, D2GroundSubTileStrc * pSrcSubTile, D2GroundSubTileStrc * pDstSubTile, uint32_t dwColorKey) {
-    BOOL BVar1;
-    void* pMemoryToFree = SUBTILE_ConvertRGBToIndexed((char*)pSrcSubTile->pPixelData, (uint32_t)pSrcSubTile->wDataLength, dwColorKey, pfnGetPaletteIndex);
-    int iPixel = 0;
-    char* pPixel = (char*)pMemoryToFree;
-    do {
-      if (*pPixel != '\0') {
-        BVar1 = SUBTILE_CheckIfIsometricEmpty((uint8_t*)pMemoryToFree);
-        if (BVar1) {
-          SUBTILE_CompressIsometricShape(pDstSubTile, (char*)pMemoryToFree);
-        } else {
-          SUBTILE_ExtractIsometricPixels(pDstSubTile, (uint8_t*)pMemoryToFree);
-        }
+    uint8_t* pPixels = (uint8_t*)SUBTILE_ConvertRGBToIndexed((char*)pSrcSubTile->pPixelData, (uint32_t)pSrcSubTile->wDataLength, dwColorKey, pfnGetPaletteIndex);
+    if (Unreferenced_0060d7c0(pPixels)) {
+      pDstSubTile->wFormat = 0;
+      pDstSubTile->wDataLength = 0;
+      pDstSubTile->pPixelData = 0;
+      D2_FREE_AT(pPixels, ".\\SRC\\SubTile.cpp", 0x1b8);
+      return;
+    }
 
-        D2_FREE_AT(pMemoryToFree, ".\\SRC\\SubTile.cpp", 0x1c7);
-        return;
-      }
+    if (SUBTILE_CheckIfIsometricEmpty(pPixels)) {
+      SUBTILE_CompressIsometricShape(pDstSubTile, (char*)pPixels);
+    } else {
+      SUBTILE_ExtractIsometricPixels(pDstSubTile, pPixels);
+    }
 
-      iPixel++;
-      pPixel++;
-    } while (iPixel < 0x200);
-
-    pDstSubTile->wFormat = 0;
-    pDstSubTile->wDataLength = 0;
-    pDstSubTile->pPixelData = 0;
-    D2_FREE_AT(pMemoryToFree, ".\\SRC\\SubTile.cpp", 0x1b8);
+    D2_FREE_AT(pPixels, ".\\SRC\\SubTile.cpp", 0x1c7);
 }
 
 void __fastcall SUBTILE_RecompressExisting(D2GroundSubTileStrc * pSubTileEntry) {

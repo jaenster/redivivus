@@ -2024,7 +2024,7 @@ V	D2DrlgVertexStrc	f28647d19ec2b5a2	ok
 V	D2DrlgWallLayerGridsStrc	40f9bc9187e95b41	ok
 V	D2DynamicPathCoordsStrc	f5c9622492bc8ec9	ok
 V	D2DynamicPathCoordsUnion	05171527a8d1a3fb	ok
-V	D2DynamicPathStrc	c66d68dd658ce4c1	ok
+V	D2DynamicPathStrc	56d6cfe1b0d59a51	ok
 V	D2ElemDmgStatTripleStrc	f3627f0adbd97c61	ok
 V	D2ElemTypesTxt	023afe73f1c4279c	ok
 V	D2EndGameUiState	e500736068482ced	ok
@@ -2367,7 +2367,7 @@ V	D2KeyBindStrc	328a419d954b409d	ok
 V	D2KeyFileHeaderStrc	848b7866c1ef7625	ok
 V	D2KeyFileStrc	680306e3934cf5e2	ok
 V	D2LRUCacheNodeStrc	e03eaa38c0274821	ok
-V	D2LRUCacheStrc	2cbba16411c1a032	ok
+V	D2LRUCacheStrc	e86b3be4f4e8fc90	ok
 V	D2LadderRowBufStrc	31c516669f72dc9e	ok
 V	D2LanGameEntryStrc	4dee2261d3cee085	ok
 V	D2LangTableEntryStrc	088cb7d8333cb09b	ok
@@ -2634,7 +2634,7 @@ V	D2QuestDataA3Q3Strc	a99c78560b21dcff	ok
 V	D2QuestDataA3Q4Strc	6a4ca5a9d0ed0342	ok
 V	D2QuestDataA3Q5Strc	758bd3d08b274f4a	ok
 V	D2QuestDataA3Q6Strc	c125045c58cb4887	ok
-V	D2QuestDataA3Q7Strc	8a4171c7b5fc8eb5	ok
+V	D2QuestDataA3Q7Strc	dec96dddfbd312f3	ok
 V	D2QuestDataA4Q1Strc	5b29304135b475e9	ok
 V	D2QuestDataA4Q2Strc	8f665a9291e5a398	ok
 V	D2QuestDataA4Q3Strc	d964f37c0c72fbb1	ok

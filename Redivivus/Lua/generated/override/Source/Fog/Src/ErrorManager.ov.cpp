@@ -93,7 +93,7 @@ D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook1", ::Fog::Src::ErrorManager::d2lua
 D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2", ::Fog::Src::ErrorManager::d2lua_ov_13370, "vn");
 D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2_Unref_00407fa0", ::Fog::Src::ErrorManager::d2lua_ov_13371, "vn");
 D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2_Unref_00407fb0", ::Fog::Src::ErrorManager::d2lua_ov_13372, "vn");
-D2LUA_OV_CHECK("Fog.Src.ErrorManager.LogStringConditional", ::Fog::Src::ErrorManager::d2lua_ov_13373, "vnp");
+D2LUA_OV_CHECK("Fog.Src.ErrorManager.LogStringConditional", ::Fog::Src::ErrorManager::d2lua_ov_13373, "vppn");
 D2LUA_OV_CHECK("Fog.Src.ErrorManager.GetErrorState", ::Fog::Src::ErrorManager::d2lua_ov_13374, "n");
 D2LUA_OV_CHECK("Fog.Src.ErrorManager.StripPathPrefixToRelative", ::Fog::Src::ErrorManager::d2lua_ov_13375, "pp");
 D2LUA_OV_CHECK("Fog.Src.ErrorManager.StubHook2_Unref_00408050", ::Fog::Src::ErrorManager::d2lua_ov_13376, "vn");
@@ -152,7 +152,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13370, "Fog.Src.ErrorManager.StubHook2", ::Fog::Src::ErrorManager::d2lua_ov_13370, 6, "vn", ""),
     D2LUA_OV(13371, "Fog.Src.ErrorManager.StubHook2_Unref_00407fa0", ::Fog::Src::ErrorManager::d2lua_ov_13371, 6, "vn", ""),
     D2LUA_OV(13372, "Fog.Src.ErrorManager.StubHook2_Unref_00407fb0", ::Fog::Src::ErrorManager::d2lua_ov_13372, 6, "vn", ""),
-    D2LUA_OV(13373, "Fog.Src.ErrorManager.LogStringConditional", ::Fog::Src::ErrorManager::d2lua_ov_13373, 6, "vnp", "char"),
+    D2LUA_OV(13373, "Fog.Src.ErrorManager.LogStringConditional", ::Fog::Src::ErrorManager::d2lua_ov_13373, 6, "vppn", "char|char"),
     D2LUA_OV(13374, "Fog.Src.ErrorManager.GetErrorState", ::Fog::Src::ErrorManager::d2lua_ov_13374, 6, "n", ""),
     D2LUA_OV(13375, "Fog.Src.ErrorManager.StripPathPrefixToRelative", ::Fog::Src::ErrorManager::d2lua_ov_13375, 6, "pp", "char|char"),
     D2LUA_OV(13376, "Fog.Src.ErrorManager.StubHook2_Unref_00408050", ::Fog::Src::ErrorManager::d2lua_ov_13376, 6, "vn", ""),

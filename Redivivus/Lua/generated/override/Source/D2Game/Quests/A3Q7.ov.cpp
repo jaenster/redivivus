@@ -39,7 +39,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(10166, "D2Game.Quests.QUESTS.A3Q7.Q24_SetupDarkWandererMapAi", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10166, 2, "vpp", "void|D2MapAIStrc"),
     D2LUA_OV(10167, "D2Game.Quests.QUESTS.A3Q7.Q24_StatusFilter", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10167, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
     D2LUA_OV(10168, "D2Game.Quests.QUESTS.A3Q7.Q24_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10168, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(10169, "D2Game.Quests.QUESTS.A3Q7.Q24_GetDarkWandererSpawnCoords", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10169, 2, "npwp", "SGAMEDATA|D2UnitStrc|int"),
+    D2LUA_OV(10169, "D2Game.Quests.QUESTS.A3Q7.Q24_GetDarkWandererSpawnCoords", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10169, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2CoordStrc"),
     D2LUA_OV(10170, "D2Game.Quests.QUESTS.A3Q7.Objects_InitFn43_DarkWanderer", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10170, 2, "vp", "D2ObjectInitFnArg"),
     D2LUA_OV(10171, "D2Game.Q24_PartyMember_SetAbleGoToAct4", ::D2Game::d2lua_ov_10171, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
     D2LUA_OV(10172, "D2Game.Quests.QUESTS.A3Q7.Q24_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10172, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),

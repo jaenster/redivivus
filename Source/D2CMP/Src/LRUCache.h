@@ -46,7 +46,7 @@ struct D2LRUCacheStrc {
     /* 0x08 */ int nBytesUsed; // total bytes currently allocated across all live entries
     /* 0x0C */ int nCount; // current number of live entries
     /* 0x10 */ struct D2LRUCacheNodeStrc * pNodeBuffer; // pre-allocated flat array of nMaxCount nodes
-    /* 0x14 */ int nMaxCount; // max number of entries
+    /* 0x14 */ uint32_t nMaxCount; // max number of entries
     /* 0x18 */ struct D2LRUCacheNodeStrc * pLRUHead; // oldest entry (evict from here)
     /* 0x1C */ struct D2LRUCacheNodeStrc * pLRUTail; // newest entry (MoveToFront targets here)
     /* 0x20 */ struct D2LRUCacheNodeStrc * pFreeHead; // head of free-node list
@@ -63,7 +63,7 @@ namespace D2CMP::SRC::LRUCache {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
 // @sourcefile .\SRC\LRUCache.cpp
-void __fastcall LRUCACHE_Init(struct D2LRUCacheStrc * pCache, struct D2PoolManagerStrc * pMemory, uint32_t dwBufSize, pfnLruFreeEntry pfnFreeEntry, int32_t nMaxCount);
+void __fastcall LRUCACHE_Init(struct D2LRUCacheStrc * pCache, struct D2PoolManagerStrc * pMemory, uint32_t dwBufSize, pfnLruFreeEntry pfnFreeEntry, uint32_t nMaxCount);
 void __fastcall LRUCACHE_ForEach(struct D2LRUCacheStrc * pCache, fpLRUCacheForEachFn pfnCallback, uint32_t dwCallbackData);
 // @sourcefile .\SRC\LRUCache.cpp
 void __fastcall LRUCACHE_FreeEntry(struct D2LRUCacheStrc * pCache, struct D2LRUCacheNodeStrc * pNode);

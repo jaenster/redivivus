@@ -2580,7 +2580,7 @@ static void CHATDLG_FreeChatMsgNode(void * * pChatNode) {
 }
 
 // 1.14d mac: 002d4627
-static void StoreData(int32_t nColor, int32_t nLength, char * szText) {
+static void StoreData(char * szText, int32_t nColor, int32_t nLength) {
     D2ChatDlgUnknown_0x10* pChatNode = StoreChatMsg(nColor, nLength, szText);
     if (!pChatNode) {
       return;
@@ -2641,7 +2641,7 @@ void __stdcall CHATDLG_ProcessPendingMessages() {
 
 #if D2_MAC_CARBON
 // 1.14d mac: 002d1dc6 (inline in CHATDLG_DisplayTimestampedMessage; no standalone function)
-static void __stdcall CHATDLG_FormatFileTimeToDate(FILETIME * pFileTime, int32_t nBufSize, char * szText) {
+static void __stdcall CHATDLG_FormatFileTimeToDate(char * szText, int32_t nBufSize, FILETIME * pFileTime) {
     uint16_t wszWideBuf[256];
     SYSTEMTIME systemTime;
     memset(wszWideBuf, 0, sizeof(wszWideBuf));
@@ -2652,7 +2652,7 @@ static void __stdcall CHATDLG_FormatFileTimeToDate(FILETIME * pFileTime, int32_t
     D2Lang::WideCharToUTF8(szText, (const UnicodeChar*)wszWideBuf, nBufSize);
 }
 #else
-static void __stdcall CHATDLG_FormatFileTimeToDate(FILETIME * pFileTime, int32_t nBufSize, char * szText) {
+static void __stdcall CHATDLG_FormatFileTimeToDate(char * szText, int32_t nBufSize, FILETIME * pFileTime) {
     int nZeroCount;
     uint16_t wszWideBuf[256];
     _SYSTEMTIME systemTime;
@@ -2683,10 +2683,10 @@ int __fastcall CHATDLG_DisplayTimestampedMessage(uint32_t nUnixTime, char * pszM
     if (nUnixTime) {
       utcFileTime = d2_bits_as<FILETIME>(((uint64_t)nUnixTime + 11644473600ULL) * 10000000);
       FileTimeToLocalFileTime(&utcFileTime, &localFileTime);
-      CHATDLG_FormatFileTimeToDate(&localFileTime, 0x40, szDateStr);
-      StoreData(0, 0, szDateStr);
-      StoreData(4, 0, pszMessage);
-      StoreData(0, 0, "");
+      CHATDLG_FormatFileTimeToDate(szDateStr, 0x40, &localFileTime);
+      StoreData(szDateStr, 0, 0);
+      StoreData(pszMessage, 4, 0);
+      StoreData("", 0, 0);
     }
 
     return 1;

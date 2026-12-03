@@ -5808,7 +5808,7 @@ void __fastcall AITHINK_Fn1_DarkWanderer(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     D2UnitStrc* pDVar2 = pAiParam->pTarget;
     int nDistToTarget = pAiParam->nDistanceToTarget;
     D2AiGeneralStrc* pDVar1 = pAiParam->pMonsterAiGeneral;
-    BOOL bHasSpawnCoords = Quests::QUESTS::A3Q7::Q24_GetDarkWandererSpawnCoords(pGame, pUnit, &sSpawnCoord.nX);
+    BOOL bHasSpawnCoords = Quests::QUESTS::A3Q7::Q24_GetDarkWandererSpawnCoords(pGame, pUnit, &sSpawnCoord);
     if (!bHasSpawnCoords) {
       PlanNextAiMove(pGame, pUnit, 10);
       return;

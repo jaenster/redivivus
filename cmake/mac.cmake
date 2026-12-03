@@ -81,7 +81,7 @@ list(FILTER D2_MAC_SHARED_SOURCES EXCLUDE REGEX "/Source/(D2gfx|D2Hell)/Mac/")
 # units are the Windows implementations and are not in the Mac binary; compiling them here would
 # only duplicate StormMac's API against Win32 calls the Mac layer does not have.
 list(FILTER D2_MAC_SHARED_SOURCES EXCLUDE REGEX
-    "/Source/Storm/(WindowHandle|Source/(SBMP|SCMD|SErr|SFile|SLog|SMem|SReg|SSignature|SSTR))\\.cpp$")
+    "/Source/Storm/(WindowHandle|Source/(Crypt|SBMP|SCMD|SErr|SFile|SLog|SMem|SReg|SSignature|SSTR))\\.cpp$")
 # StormMac/SOURCE also holds the Mac binary's SBig.cpp, SCOMP.CPP and SEVT.CPP, and the binary has one
 # copy of each: its __FILE__ strings are ".../StormMac/Storm Mac/SOURCE/SBig.cpp" (SBigNew), "SCOMP.CPP" and
 # "SEVT.CPP", no Storm/Source path, and their functions are StormMac's (0000a629..0000bf46 SBig,

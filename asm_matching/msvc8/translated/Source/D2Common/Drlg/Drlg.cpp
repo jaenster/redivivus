@@ -1041,79 +1041,42 @@ void __fastcall DRLGLEVEL_SetLevelSizeAndAlignVsDependentLevel(D2DrlgStrc * pDrl
 // Alloc/initialize D2DrlgStrc for an act. Seeds RNG from init seed, records seedLast. Act II: choose staff/boss tomb offsets (0..6) ensuring they differ. Act III: set act3 flag from seed LSB. Then load tile projects, init RoomEx priority queues, allocate levels for act, and init town level if requested.
 // 1.14d mac: 0014c39e
 D2DrlgStrc * __fastcall DRLG_AllocDrlgActMisc(D2DrlgActStrc * pAct, eAct nActNo, D2PoolManagerStrc * pDS1MemPool, uint32_t dwInitSeed, eD2LevelId nTownLevelId, DWORD dwFlags, ::SGAMEDATA * pGame, BYTE nDifficulty, fAutoMap pfAutoMap, fTownAutoMap pfTownAutoMap) {
-    uint32_t nSeedTmp;
-    uint32_t nSeedTmp2;
-    D2DrlgLevelStrc* pLevel;
-    uint32_t uSeedProduct2;
-    uint32_t nRandVal;
-    uint32_t nSeedTmp3;
-    int nDivTmp;
-    uint32_t nStaffLevelOffset;
-    char szPath[260];
-    uint32_t seedRolled;
-    uint64_t uSeedProduct;
-    D2PoolManagerStrc* pMemory;
-    pMemory = DUNGEON::Dungeon::GetMemPoolFromAct(pAct);
-    D2DrlgStrc* pDrlgActMisc;
-    pDrlgActMisc = D2_NEW_POOL_AT(pMemory, D2DrlgStrc, ".\\DRLG\\Drlg.cpp", 0x3a);
+    D2PoolManagerStrc* pMemory = DUNGEON::Dungeon::GetMemPoolFromAct(pAct);
+    D2DrlgStrc* pDrlgActMisc = D2_NEW_POOL_AT(pMemory, D2DrlgStrc, ".\\DRLG\\Drlg.cpp", 0x3a);
     memset(pDrlgActMisc, 0, sizeof(D2DrlgStrc));
-    pDrlgActMisc->pDS1MemPool = pDS1MemPool;
     pDrlgActMisc->pMemoryPool = pMemory;
+    pDrlgActMisc->pDS1MemPool = pDS1MemPool;
     pDrlgActMisc->nActNo = nActNo;
     pDrlgActMisc->pAct = pAct;
     Seed::InitSeed_Param_666(&pDrlgActMisc->nSeed, dwInitSeed);
-    D2SeedStrc DVar1;
-    DVar1 = D2_SEED_NEXT(pDrlgActMisc->nSeed);
-    uint32_t seedLow;
-    seedLow = DVar1.nSeedLow;
+    pDrlgActMisc->dwStartSeed = D2_SeedRoll(&pDrlgActMisc->nSeed);
     pDrlgActMisc->dwGameLowSeed = dwInitSeed;
     pDrlgActMisc->dwFlags = dwFlags;
     pDrlgActMisc->pGame = pGame;
     pDrlgActMisc->nDifficulty = nDifficulty;
-    /* Act 01 is actually ACT 2 in game */ pDrlgActMisc->pfAutoMap = pfAutoMap;
-    pDrlgActMisc->nSeed.nSeedHigh = DVar1.nSeedHigh;
-    pDrlgActMisc->nSeed.nSeedLow = DVar1.nSeedLow;
-    pDrlgActMisc->dwStartSeed = seedLow;
+    pDrlgActMisc->pfAutoMap = pfAutoMap;
     pDrlgActMisc->pfTownAutoMap = pfTownAutoMap;
     if (nActNo == ACT_II) {
-      uint32_t nBossOffset;
+      uint32_t nStaffLevelOffset;
+      uint32_t nBossLevelOffset;
       do {
-        uSeedProduct = (uint64_t)DVar1.nSeedLow * 0x6ac690c5 + ((uint64_t)d2_bits_of(DVar1) >> 0x20);
-        nRandVal = (uint32_t)uSeedProduct;
-        nDivTmp = (int)((uSeedProduct & 0xffffffff) * 0x24924925 >> 0x20);
-        nStaffLevelOffset = nRandVal + ((nRandVal - nDivTmp >> 1) + nDivTmp >> 2) * -7;
-        DVar1 = D2_SEED_NEXT_VAL(uSeedProduct);
-        nBossOffset = DVar1.nSeedLow % 7;
-      } while (nStaffLevelOffset == nBossOffset);
+        nStaffLevelOffset = D2_SeedRoll(&pDrlgActMisc->nSeed) % 7;
+        nBossLevelOffset = D2_SeedRoll(&pDrlgActMisc->nSeed) % 7;
+      } while (nStaffLevelOffset == nBossLevelOffset);
 
-      pDrlgActMisc->nSeed.nSeedHigh = DVar1.nSeedHigh;
-      pDrlgActMisc->nSeed.nSeedLow = DVar1.nSeedLow;
       pDrlgActMisc->nStaffTombLevel = nStaffLevelOffset + 0x42;
-      pDrlgActMisc->nBossTombLevel = nBossOffset + 0x42;
+      pDrlgActMisc->nBossTombLevel = nBossLevelOffset + 0x42;
     } else if (nActNo == ACT_III) {
-      DVar1 = D2_SEED_NEXT_VAL(DVar1);
-      pDrlgActMisc->nSeed = DVar1;
-      pDrlgActMisc->bJungleInterlink = DVar1.nSeedLow & 1;
+      pDrlgActMisc->bJungleInterlink = D2_SeedRoll(&pDrlgActMisc->nSeed) & 1;
     }
 
-    /* D2Drlg allocates here another substructures */ DRLGACTMISC_LoadTileProjects(pDrlgActMisc);
+    DRLGACTMISC_LoadTileProjects(pDrlgActMisc);
     DUNGEON::Dungeon::DRLGACTMISC_InitializeSubA0(pDrlgActMisc);
     OutPlace::DRLGACTMISC_AllocDrlgLevelForAct(pDrlgActMisc, nActNo);
-    if (nTownLevelId == LEVEL_None) {
-      return pDrlgActMisc;
+    if (nTownLevelId) {
+      D2Common::Drlg::InitLevel(GetLevelAndAlloc(pDrlgActMisc, nTownLevelId));
     }
 
-    /* Search for level structure if we dont find any we create it and assing values
-                          */ for (pLevel = pDrlgActMisc->pLevel; pLevel; pLevel = pLevel->pLevelNext) {
-      if (pLevel->eD2LevelId == nTownLevelId) {
-        goto InitFoundOrNewLevel;
-      }
-    }
-
-    pLevel = DRLGACTMISC_AllocDrlgLevel(pDrlgActMisc, nTownLevelId);
-    InitFoundOrNewLevel:
-    /* InitLevel (006424a0) on the level found in the list or just allocated by
-                         00642ae0. */ D2Common::Drlg::InitLevel(pLevel);
     return pDrlgActMisc;
 }
 
@@ -1390,28 +1353,24 @@ static inline void DRLGPLACE_SetOrientedSizeInline(D2DrlgCoordsStrc * pCoords, i
     }
 }
 
-// NOTE: Callee-saved register params inferred (medium confidence): pint (ESI): int*
-static int32_t __stdcall DRLGOUTROOM_SetupRoomCoordsFromTable(int * pOutCoords, int32_t nDirection, int * pSrcCoords, int32_t nTableRow) {
+// Both pointers are coordinate records: the size goes to +8/+0xc, the position to +0/+4.
+static int32_t __stdcall DRLGOUTROOM_SetupRoomCoordsFromTable(D2DrlgCoordsStrc * pOutCoords, int32_t nDirection, D2DrlgCoordsStrc * pSrcCoords, int32_t nTableRow) {
     switch (nDirection) {
       case 0:
-        {
-          pOutCoords[2] = 0x40;
-          pOutCoords[3] = 0xa0;
-          break;
-        }
+        pOutCoords->WorldSize.x = 0x40;
+        pOutCoords->WorldSize.y = 0xa0;
+        break;
       case 1:
-        {
-          pOutCoords[2] = 0xa0;
-          pOutCoords[3] = 0x40;
-          break;
-        }
+        pOutCoords->WorldSize.x = 0xa0;
+        pOutCoords->WorldSize.y = 0x40;
+        break;
     }
 
     int nTableOffset = nDirection + nTableRow * 2;
-    *pOutCoords = gnDrlgLevelGenerationState[nTableOffset * 2] + *pSrcCoords;
+    pOutCoords->WorldPosition.x = gnDrlgLevelGenerationState[nTableOffset * 2] + pSrcCoords->WorldPosition.x;
     nTableOffset = gnDrlgLevelGenerationState[nTableOffset * 2 + 1];
-    int nResult = pSrcCoords[1];
-    pOutCoords[1] = nTableOffset + nResult;
+    int nResult = pSrcCoords->WorldPosition.y;
+    pOutCoords->WorldPosition.y = nTableOffset + nResult;
     return nTableOffset + nResult;
 }
 
@@ -2234,7 +2193,7 @@ BOOL __fastcall DRLGOUTROOM_FindPathBetweenExits(D2DrlgLevelStrc * pLevel, int32
     return FALSE;
 }
 static void * keep_0067d7b0 = (0 ? (DRLGPLACE_SetOrientedSizeInline(*(D2DrlgCoordsStrc * *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_0067d7e0 = (0 ? (DRLGOUTROOM_SetupRoomCoordsFromTable(*(int * *)0, *(int32_t *)0, *(int * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0067d7e0 = (0 ? (DRLGOUTROOM_SetupRoomCoordsFromTable(*(D2DrlgCoordsStrc * *)0, *(int32_t *)0, *(D2DrlgCoordsStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00680950 = (0 ? (DRLGOUTROOM_SlideGridNeighborBuffer(*(D2DrlgGridStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(int * *)0), (void *)0) : (void *)0);
 static void * keep_00681490 = (0 ? (DRLGOUTROOM_AllocPathNodeInline(*(D2DrlgOutRoomPathPoolStrc * *)0), (void *)0) : (void *)0);
 static void * keep_006814e0 = (0 ? (DRLGOUTROOM_EstimatePathDistance(*(int *)0, *(int *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
