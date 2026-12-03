@@ -7239,6 +7239,7 @@ start	end	name	tu	symbol	method	detail
 0052daf0	0052daf6	D2Game::GAME::Server::SERVER_IsHostedGamesRequestAllowed	Source/D2Game/Game/Server	?SERVER_IsHostedGamesRequestAllowed@Server@GAME@D2Game@@YIHI@Z	sourcemap	sourcemap Server.cpp.map
 0052db00	0052db06	D2Game::GAME::Server::Return1_GameSetup_1	Source/D2Game/Game/Server	?Return1_GameSetup_1@Server@GAME@D2Game@@YIHI@Z	sourcemap	sourcemap Server.cpp.map
 0052db10	0052db28	D2Game::GAME::Server::CLIENT_ReceiveUploadedSave	Source/D2Game/Game/Server	?CLIENT_ReceiveUploadedSave@Server@GAME@D2Game@@YIHIPAUD2GSMsg6CUploadSaveStrc@@@Z	sourcemap	sourcemap Server.cpp.map
+0052db30	0052db7e	D2Game::GAME::Server::Unreferenced_0052db30	Source/D2Game/Game/Server	?Unreferenced_0052db30@Server@GAME@D2Game@@YAHXZ	sourcemap	sourcemap Server.cpp.map
 0052db80	0052db85	D2Game::thunk_QSERVER_CountClientsWithStatusFlag0x20	Source/D2Game/D2GameRoot	?thunk_QSERVER_CountClientsWithStatusFlag0x20@D2Game@@YGHXZ	sourcemap	sourcemap D2GameRoot.cpp.map
 0052db90	0052db96	D2Game::GAME::Server::GAME_GetCycleLastSecond	Source/D2Game/Game/Server	?GAME_GetCycleLastSecond@Server@GAME@D2Game@@YGIXZ	sourcemap	sourcemap Server.cpp.map
 0052dba0	0052dbc0	D2Game::GAME::Server::QSERVER_GetMemoryUsage	Source/D2Game/Game/Server	?QSERVER_GetMemoryUsage@Server@GAME@D2Game@@YGXPAI0@Z	sourcemap	sourcemap Server.cpp.map

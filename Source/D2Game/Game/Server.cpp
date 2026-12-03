@@ -1438,6 +1438,19 @@ BOOL __fastcall CLIENT_ReceiveUploadedSave(uint32_t nClientId, D2GSMsg6CUploadSa
     return bResult;
 }
 
+// Counts the game token slots that hold a live token (neither free nor reserved). Same body as
+// Unreferenced_0052bfe0; unreferenced in 1.14d.
+int Unreferenced_0052db30() {
+    int nCount = 0;
+    for (int nToken = 0; nToken < (int)(sizeof(gaQServerGameTokens) / sizeof(gaQServerGameTokens[0])); nToken++) {
+      if (gaQServerGameTokens[nToken] && gaQServerGameTokens[nToken] != 0xffffffff) {
+        nCount++;
+      }
+    }
+
+    return nCount;
+}
+
 uint32_t __stdcall GAME_GetCycleLastSecond() {
     return dwCycleLastSecond;
 }
