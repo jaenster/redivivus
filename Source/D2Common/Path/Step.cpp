@@ -59,6 +59,24 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) 
     return p->eUnitFlags >> 21 & 1;
 }
 
+// Moves the path's owner from its current room to pRoom: unlinks it from the old room (kept in
+// pRoomNext), flags the room change and links it into pRoom. Unreferenced out-of-line copy at
+// 0064faa0; DRLGPATH_UpdateUnitRoom expands it.
+static D2_INLINE void DRLGPATH_MoveUnitToRoom(D2DynamicPathStrc * pDynamicPath, D2RoomStrc * pRoom) {
+    D2UnitStrc* pUnit = pDynamicPath->pOwner;
+    pDynamicPath->pRoomNext = pDynamicPath->pRoom;
+    if (pDynamicPath->pRoom) {
+      Unit::RemoveUnitFromRoom(pUnit);
+    }
+
+    pDynamicPath->nFlags |= 2;
+    pDynamicPath->pRoom = pRoom;
+    if (pRoom) {
+      Unit::DRLGROOM_AddUnitToRoom(pUnit, pRoom);
+      Unit::ROOM_LinkUnitToUpdateList(pUnit);
+    }
+}
+
 // DRLGPATH_UpdateUnitRoom - Checks if a unit's current position is still within its room's bounds. If not, finds the correct room via DRLGROOM_FindBetterNearbyRoom and transfers the unit to the new room.
 static void __stdcall DRLGPATH_UpdateUnitRoom(D2RoomStrc * pRoom, D2DynamicPathStrc * pDynamicPath) {
     D2RoomStrc* pBetterRoom = pDynamicPath->pRoom;
@@ -81,20 +99,7 @@ static void __stdcall DRLGPATH_UpdateUnitRoom(D2RoomStrc * pRoom, D2DynamicPathS
       return;
     }
 
-    D2UnitStrc* pUnit = pDynamicPath->pOwner;
-    pDynamicPath->pRoomNext = pDynamicPath->pRoom;
-    if (pDynamicPath->pRoom) {
-      Unit::RemoveUnitFromRoom(pUnit);
-    }
-
-    pDynamicPath->nFlags |= 2;
-    pDynamicPath->pRoom = pBetterRoom;
-    if (!pBetterRoom) {
-      return;
-    }
-
-    Unit::DRLGROOM_AddUnitToRoom(pUnit, pBetterRoom);
-    Unit::ROOM_LinkUnitToUpdateList(pUnit);
+    DRLGPATH_MoveUnitToRoom(pDynamicPath, pBetterRoom);
 }
 
 // DRLGPATH_SetPathPosition - Sets the world position of a dynamic path, converts to screen coordinates via DRLG_MapWorldToScreenCoords, and triggers room transfer if the unit has moved to a different room.
@@ -1609,5 +1614,7 @@ BOOL __stdcall IsAllyOf(D2UnitStrc * pUnit, D2UnitStrc * pRosterUnit) {
 
     return 0;
 }
+
+static void * keep_0064faa0 = (0 ? (DRLGPATH_MoveUnitToRoom(*(D2DynamicPathStrc * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::PATH::Path
