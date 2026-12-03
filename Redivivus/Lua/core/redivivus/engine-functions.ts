@@ -12703,7 +12703,7 @@ export interface NS_D2Gdi_Renderer_Windowed<T extends Tier> {
     readonly "RENDERER_WINDOWED_CreateDebugFont": EngineFunction<(this: void) => void>;
     readonly "RENDERER_WINDOWED_DestroyDebugFont": EngineFunction<(this: void) => void>;
     readonly "RENDERER_WINDOWED_DestroyWindow": EngineFunction<(this: void) => number>;
-    readonly "RENDERER_WINDOWED_DrawLineBresenham": EngineFunction<(this: void, pnEndPoint: P<T, "POINT"> | undefined, pnStartPoint: P<T, "POINT"> | undefined, byColorParam: number) => void>;
+    readonly "RENDERER_WINDOWED_DrawLineBresenham": EngineFunction<(this: void, pnStartPoint: P<T, "POINT"> | undefined, pnEndPoint: P<T, "POINT"> | undefined, byColorParam: number) => void>;
     readonly "RENDERER_WINDOWED_DrawPixel": EngineFunction<(this: void, nPosX: number, nPosY: number, byColor: number) => void>;
     readonly "RENDERER_WINDOWED_FindNearestPaletteIndex": EngineFunction<(this: void, nRed: number, nBlue: number, nGreen: number) => number>;
     readonly "RENDERER_WINDOWED_GetBitmapHandle": EngineFunction<(this: void) => P<T, "HBITMAP"> | undefined>;
@@ -13516,7 +13516,7 @@ export interface NS_D2Multi_ChatDlg<T extends Tier> {
     readonly "CHATDLG_DisplayTimestampedMessage": EngineFunction<(this: void, nUnixTime: number, pszMessage: P<T, "char"> | undefined) => number>;
     readonly "CHATDLG_EnqueueClearMessage": EngineFunction<(this: void) => number>;
     readonly "CHATDLG_FindSubstringMatch": EngineFunction<(this: void, szText: P<T, "char"> | undefined, nTargetHash: number, nWordLen: number) => number>;
-    readonly "CHATDLG_FormatFileTimeToDate": EngineFunction<(this: void, pFileTime: P<T, "FILETIME"> | undefined, nBufSize: number, szText: P<T, "char"> | undefined) => void>;
+    readonly "CHATDLG_FormatFileTimeToDate": EngineFunction<(this: void, szText: P<T, "char"> | undefined, nBufSize: number, pFileTime: P<T, "FILETIME"> | undefined) => void>;
     readonly "CHATDLG_FreeChatMsgNode": EngineFunction<(this: void, pChatNode: P<T, "void"> | undefined) => void>;
     readonly "CHATDLG_FreePlayerNameList": EngineFunction<(this: void) => void>;
     readonly "CHATDLG_GetLadderFilterForTab": EngineFunction<(this: void, nLadderTab: number, nCurrentFilterMode: number) => number>;
@@ -13593,7 +13593,7 @@ export interface NS_D2Multi_ChatDlg<T extends Tier> {
     readonly "StaticInit_6ca960": EngineFunction<(this: void) => void>;
     readonly "StaticInit_gbChatLobbyInitialize": EngineFunction<(this: void) => void>;
     readonly "StoreChatMsg": EngineFunction<(this: void, nColor: number, nLength: number, pString: P<T, "char"> | undefined) => P<T, "D2ChatDlgUnknown_0x10"> | undefined>;
-    readonly "StoreData": EngineFunction<(this: void, nColor: number, nLength: number, szText: P<T, "char"> | undefined) => void>;
+    readonly "StoreData": EngineFunction<(this: void, szText: P<T, "char"> | undefined, nColor: number, nLength: number) => void>;
     readonly "UIMENU_CantTestItBeacuseItCrash": EngineFunction<(this: void) => void>;
     readonly "UIMENU_DrawSpecificJoinGameError": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, pfnCallback: P<T, "ChatDlgCallback"> | undefined) => number>;
     readonly "UIMENU_DrawTitleAndSubtitleOnCenterScreen": EngineFunction<(this: void, wszTitle: P<T, "uint16_t"> | undefined, wszSubTitle: P<T, "uint16_t"> | undefined) => void>;

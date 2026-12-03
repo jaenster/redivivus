@@ -226,11 +226,9 @@ void __fastcall DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dw
 }
 
 // Bresenham line drawing with 16-bit fixed-point sub-pixel tracking. Calculates delta vector and integer distance via crude integer square root. Steps along line with nDeltaX/nDeltaY accumulators (±0xFFFF threshold triggers pixel advance). Aggressively clips during iteration - exits early if coordinates leave window bounds. Plots pixel via direct ppvBits_007c9154 write at (nX + nY*RENDERER_nWindowWidth).
-void __fastcall RENDERER_WINDOWED_DrawLineBresenham(POINT * pnEndPoint, POINT * pnStartPoint, BYTE byColorParam) {
-    const int nStartX = pnStartPoint->x;
-    const int nStartY = pnStartPoint->y;
-    int nDeltaX = pnEndPoint->x - nStartX;
-    int nDeltaY = pnEndPoint->y - nStartY;
+static void __stdcall RENDERER_WINDOWED_DrawLineBresenham(POINT * pnStartPoint, POINT * pnEndPoint, BYTE byColorParam) {
+    int nDeltaX = pnEndPoint->x - pnStartPoint->x;
+    int nDeltaY = pnEndPoint->y - pnStartPoint->y;
     if (!nDeltaX && !nDeltaY) {
       return;
     }
@@ -244,9 +242,9 @@ void __fastcall RENDERER_WINDOWED_DrawLineBresenham(POINT * pnEndPoint, POINT * 
     const int nStepX = (nDeltaX << 16) / nLineLength;
     const int nStepY = (nDeltaY << 16) / nLineLength;
     int nAccumulatorX = 0;
-    int nCurrentX = nStartX;
+    int nCurrentX = pnStartPoint->x;
     int nAccumulatorY = 0;
-    int nCurrentY = nStartY;
+    int nCurrentY = pnStartPoint->y;
     int nPixelsDrawn = 0;
 
     while (!(nCurrentY >= 0 && nCurrentY < RENDERER_nWindowHeight && nCurrentX >= 0 && nCurrentX < RENDERER_nWindowWidth)) {
@@ -331,10 +329,10 @@ void __fastcall DrawRect(RECT * pRect, int nPaletteIndex) {
     ptBottom.y = nBottom;
     ptLeft.x = pRect->left;
     ptLeft.y = pRect->top + (nHeight >> 1);
-    RENDERER_WINDOWED_DrawLineBresenham(&ptRight, &ptTop, nPaletteIndex);
-    RENDERER_WINDOWED_DrawLineBresenham(&ptBottom, &ptRight, nPaletteIndex);
-    RENDERER_WINDOWED_DrawLineBresenham(&ptLeft, &ptBottom, nPaletteIndex);
-    RENDERER_WINDOWED_DrawLineBresenham(&ptTop, &ptLeft, nPaletteIndex);
+    RENDERER_WINDOWED_DrawLineBresenham(&ptTop, &ptRight, nPaletteIndex);
+    RENDERER_WINDOWED_DrawLineBresenham(&ptRight, &ptBottom, nPaletteIndex);
+    RENDERER_WINDOWED_DrawLineBresenham(&ptBottom, &ptLeft, nPaletteIndex);
+    RENDERER_WINDOWED_DrawLineBresenham(&ptLeft, &ptTop, nPaletteIndex);
 }
 
 void __fastcall DrawRectEx(RECT * pRect, int nPaletteIndex) {
@@ -363,10 +361,10 @@ void __fastcall DrawRectEx(RECT * pRect, int nPaletteIndex) {
     aCorners[2].y = pRect->bottom;
     aCorners[0].x = nLeft;
     aCorners[0].y = pRect->bottom;
-    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[3], &aCorners[1], nPaletteIndex);
-    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[2], &aCorners[3], nPaletteIndex);
-    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[0], &aCorners[2], nPaletteIndex);
-    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[1], &aCorners[0], nPaletteIndex);
+    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[1], &aCorners[3], nPaletteIndex);
+    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[3], &aCorners[2], nPaletteIndex);
+    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[2], &aCorners[0], nPaletteIndex);
+    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[0], &aCorners[1], nPaletteIndex);
 }
 
 void __fastcall DrawSolidRect(tagRECT * pRect, uint8_t nPaletteIndex) {
