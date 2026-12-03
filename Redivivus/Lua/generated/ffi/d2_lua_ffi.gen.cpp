@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1404 records, arm64: 1372 records; none on any other target.
+// i686: 1403 records, arm64: 1372 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -3397,14 +3397,6 @@ static const char kPart1[] =
     "uint32_t dwRecordType;\n"
     "int32_t nDwordCount;\n"
     "uint32_t aData[8];\n"
-    "};\n"
-    "struct __attribute__((packed)) D2CrashDumpRequestStrc {\n"
-    "HANDLE hFile;\n"
-    "struct _EXCEPTION_POINTERS *pExceptionPointers;\n"
-    "DWORD dwThreadId;\n"
-    "char *szComment;\n"
-    "bool bSuccess;\n"
-    "uint8_t field_0x11[3];\n"
     "};\n"
     "struct __attribute__((packed)) D2CrashFrameStrc {\n"
     "uintptr_t dwReturnAddr;\n"
@@ -30852,7 +30844,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1404;
+static const int kRecords = 1403;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -34215,13 +34207,12 @@ static const char kPart1[] =
     "int32_t nDwordCount;\n"
     "uint32_t aData[8];\n"
     "};\n"
-    "struct __attribute__((packed)) D2CrashDumpRequestStrc {\n"
+    "struct D2CrashDumpRequestStrc {\n"
     "HANDLE hFile;\n"
     "struct _EXCEPTION_POINTERS *pExceptionPointers;\n"
     "DWORD dwThreadId;\n"
     "char *szComment;\n"
     "bool bSuccess;\n"
-    "uint8_t field_0x11[3];\n"
     "};\n"
     "struct __attribute__((packed)) D2CrashFrameStrc {\n"
     "uintptr_t dwReturnAddr;\n"

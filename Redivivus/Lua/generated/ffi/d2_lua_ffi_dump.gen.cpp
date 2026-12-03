@@ -4485,13 +4485,12 @@ static void R202() {
     D2FFI_F(dwThreadId);
     D2FFI_F(szComment);
     D2FFI_F(bSuccess);
-    D2FFI_F(field_0x11);
     D2FFI_S(DWORD);
     D2FFI_S(HANDLE);
 }
 static d2_lua_ffi_dump::Add s_tR202(&R202);
 
-// D2CrashFrameStrc: Source/Fog/Debug.h:90
+// D2CrashFrameStrc: Source/Fog/Debug.h:89
 static void R203() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2CrashFrameStrc T;
@@ -4510,7 +4509,7 @@ static void R203() {
 }
 static d2_lua_ffi_dump::Add s_tR203(&R203);
 
-// D2CrashReportStrc: Source/Fog/Fog.h:180
+// D2CrashReportStrc: Source/Fog/Fog.h:179
 static void R204() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2CrashReportStrc T;
@@ -9555,7 +9554,7 @@ static void R313() {
 static d2_lua_ffi_dump::Add s_tR313(&R313);
 #endif
 
-// D2FogAddressInfoStrc: Source/Fog/Debug.h:132
+// D2FogAddressInfoStrc: Source/Fog/Debug.h:131
 static void R314() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2FogAddressInfoStrc T;
@@ -9570,7 +9569,7 @@ static void R314() {
 }
 static d2_lua_ffi_dump::Add s_tR314(&R314);
 
-// D2FogArchiveStrc: Source/Fog/Fog.h:207
+// D2FogArchiveStrc: Source/Fog/Fog.h:206
 static void R315() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2FogArchiveStrc T;
@@ -9582,7 +9581,7 @@ static void R315() {
 }
 static d2_lua_ffi_dump::Add s_tR315(&R315);
 
-// D2FogDebugModuleEntryStrc: Source/Fog/Debug.h:105
+// D2FogDebugModuleEntryStrc: Source/Fog/Debug.h:104
 static void R316() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2FogDebugModuleEntryStrc T;
@@ -9602,7 +9601,7 @@ static void R316() {
 }
 static d2_lua_ffi_dump::Add s_tR316(&R316);
 
-// D2FogDebugModuleTableStrc: Source/Fog/Debug.h:395
+// D2FogDebugModuleTableStrc: Source/Fog/Debug.h:394
 static void R317() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2FogDebugModuleTableStrc T;
@@ -9711,7 +9710,7 @@ static void R321() {
 }
 static d2_lua_ffi_dump::Add s_tR321(&R321);
 
-// D2FogModuleNodeStrc: Source/Fog/Debug.h:119
+// D2FogModuleNodeStrc: Source/Fog/Debug.h:118
 static void R322() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2FogModuleNodeStrc T;
@@ -22012,7 +22011,7 @@ static void R586() {
 }
 static d2_lua_ffi_dump::Add s_tR586(&R586);
 
-// D2HighResTimestampStrc: Source/Fog/Fog.h:228
+// D2HighResTimestampStrc: Source/Fog/Fog.h:227
 static void R587() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2HighResTimestampStrc T;
@@ -22222,7 +22221,7 @@ static void R596() {
 }
 static d2_lua_ffi_dump::Add s_tR596(&R596);
 
-// D2ImagehlpSymbol64BufStrc: Source/Fog/Debug.h:143
+// D2ImagehlpSymbol64BufStrc: Source/Fog/Debug.h:142
 static void R597() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ImagehlpSymbol64BufStrc T;
@@ -22240,7 +22239,7 @@ static void R597() {
 }
 static d2_lua_ffi_dump::Add s_tR597(&R597);
 
-// D2ImagehlpSymbolBufStrc (variant 0): Source/Fog/Debug.h:156
+// D2ImagehlpSymbolBufStrc (variant 0): Source/Fog/Debug.h:155
 #if !(defined(_WIN64) || defined(__LP64__))
 static void R598() {
     using namespace d2_lua_ffi_dump;
@@ -22259,7 +22258,7 @@ static void R598() {
 static d2_lua_ffi_dump::Add s_tR598(&R598);
 #endif
 
-// D2ImagehlpSymbolBufStrc (variant 1): Source/Fog/Debug.h:166
+// D2ImagehlpSymbolBufStrc (variant 1): Source/Fog/Debug.h:165
 #if !(!(defined(_WIN64) || defined(__LP64__)))
 static void R599() {
     using namespace d2_lua_ffi_dump;
@@ -28168,7 +28167,7 @@ static void R685() {
 }
 static d2_lua_ffi_dump::Add s_tR685(&R685);
 
-// D2MercSaveDataStrc: Source/Fog/Fog.h:278
+// D2MercSaveDataStrc: Source/Fog/Fog.h:277
 static void R686() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MercSaveDataStrc T;
@@ -31371,7 +31370,7 @@ static void R845() {
 }
 static d2_lua_ffi_dump::Add s_tR845(&R845);
 
-// D2PoolBlockStrc: Source/Fog/Fog.h:311
+// D2PoolBlockStrc: Source/Fog/Fog.h:310
 static void R846() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PoolBlockStrc T;
@@ -31413,7 +31412,7 @@ static void R847() {
 }
 static d2_lua_ffi_dump::Add s_tR847(&R847);
 
-// D2PoolStrc: Source/Fog/Fog.h:240
+// D2PoolStrc: Source/Fog/Fog.h:239
 static void R848() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PoolStrc T;
@@ -31494,7 +31493,7 @@ static void R852() {
 }
 static d2_lua_ffi_dump::Add s_tR852(&R852);
 
-// D2QSQueueEntryStrc: Source/Fog/Fog.h:506
+// D2QSQueueEntryStrc: Source/Fog/Fog.h:505
 static void R853() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QSQueueEntryStrc T;
@@ -31549,7 +31548,7 @@ static void R855() {
 }
 static d2_lua_ffi_dump::Add s_tR855(&R855);
 
-// D2QServerClientConnectionStrc: Source/Fog/Fog.h:331
+// D2QServerClientConnectionStrc: Source/Fog/Fog.h:330
 static void R856() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerClientConnectionStrc T;
@@ -31615,7 +31614,7 @@ static void R858() {
 }
 static d2_lua_ffi_dump::Add s_tR858(&R858);
 
-// D2QServerClientPacketStrc: Source/Fog/Fog.h:366
+// D2QServerClientPacketStrc: Source/Fog/Fog.h:365
 static void R859() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerClientPacketStrc T;
@@ -31888,7 +31887,7 @@ static void R864() {
 }
 static d2_lua_ffi_dump::Add s_tR864(&R864);
 
-// D2QServerHacklistEntryStrc: Source/Fog/Fog.h:373
+// D2QServerHacklistEntryStrc: Source/Fog/Fog.h:372
 static void R865() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerHacklistEntryStrc T;
@@ -31903,7 +31902,7 @@ static void R865() {
 }
 static d2_lua_ffi_dump::Add s_tR865(&R865);
 
-// D2QServerIpConnCountEntryStrc: Source/Fog/Fog.h:382
+// D2QServerIpConnCountEntryStrc: Source/Fog/Fog.h:381
 static void R866() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerIpConnCountEntryStrc T;
@@ -31916,7 +31915,7 @@ static void R866() {
 }
 static d2_lua_ffi_dump::Add s_tR866(&R866);
 
-// D2QServerIpRateEntryStrc: Source/Fog/Fog.h:390
+// D2QServerIpRateEntryStrc: Source/Fog/Fog.h:389
 static void R867() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerIpRateEntryStrc T;
@@ -31931,7 +31930,7 @@ static void R867() {
 }
 static d2_lua_ffi_dump::Add s_tR867(&R867);
 
-// D2QServerModePacketNodeStrc: Source/Fog/Fog.h:399
+// D2QServerModePacketNodeStrc: Source/Fog/Fog.h:398
 static void R868() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerModePacketNodeStrc T;
@@ -31946,7 +31945,7 @@ static void R868() {
 }
 static d2_lua_ffi_dump::Add s_tR868(&R868);
 
-// D2QServerStrc: Source/Fog/Fog.h:448
+// D2QServerStrc: Source/Fog/Fog.h:447
 static void R869() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerStrc T;
@@ -34166,7 +34165,7 @@ static void R958() {
 }
 static d2_lua_ffi_dump::Add s_tR958(&R958);
 
-// D2SFileSignatureKeyStrc: Source/Fog/Fog.h:592
+// D2SFileSignatureKeyStrc: Source/Fog/Fog.h:591
 static void R959() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SFileSignatureKeyStrc T;
@@ -34210,7 +34209,7 @@ static void R961() {
 }
 static d2_lua_ffi_dump::Add s_tR961(&R961);
 
-// D2SSCompDeflateBlockEntryStrc: Source/Fog/Fog.h:599
+// D2SSCompDeflateBlockEntryStrc: Source/Fog/Fog.h:598
 static void R962() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SSCompDeflateBlockEntryStrc T;
@@ -34490,7 +34489,7 @@ static void R978() {
 }
 static d2_lua_ffi_dump::Add s_tR978(&R978);
 
-// D2SaveFileHeaderStrc: Source/Fog/Fog.h:560
+// D2SaveFileHeaderStrc: Source/Fog/Fog.h:559
 static void R979() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SaveFileHeaderStrc T;
@@ -34573,7 +34572,7 @@ static void R982() {
 }
 static d2_lua_ffi_dump::Add s_tR982(&R982);
 
-// D2SaveHandSkillStrc: Source/Fog/Fog.h:542
+// D2SaveHandSkillStrc: Source/Fog/Fog.h:541
 static void R983() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SaveHandSkillStrc T;
@@ -34619,7 +34618,7 @@ static void R984() {
 }
 static d2_lua_ffi_dump::Add s_tR984(&R984);
 
-// D2SaveHotKeyStrc: Source/Fog/Fog.h:551
+// D2SaveHotKeyStrc: Source/Fog/Fog.h:550
 static void R985() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SaveHotKeyStrc T;
@@ -35576,7 +35575,7 @@ static void R1028() {
 }
 static d2_lua_ffi_dump::Add s_tR1028(&R1028);
 
-// D2SockaddrInStrc: Source/Fog/Fog.h:322
+// D2SockaddrInStrc: Source/Fog/Fog.h:321
 static void R1029() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SockaddrInStrc T;
@@ -36520,7 +36519,7 @@ static void R1076() {
 }
 static d2_lua_ffi_dump::Add s_tR1076(&R1076);
 
-// D2SystemInfoStrc: Source/Fog/Fog.h:609
+// D2SystemInfoStrc: Source/Fog/Fog.h:608
 static void R1077() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SystemInfoStrc T;
@@ -36550,7 +36549,7 @@ static void R1078() {
 }
 static d2_lua_ffi_dump::Add s_tR1078(&R1078);
 
-// D2TSExplicitListHeadStrc: Source/Fog/Fog.h:620
+// D2TSExplicitListHeadStrc: Source/Fog/Fog.h:619
 static void R1079() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TSExplicitListHeadStrc T;
@@ -39693,7 +39692,7 @@ static void R1246() {
 }
 static d2_lua_ffi_dump::Add s_tR1246(&R1246);
 
-// EHExceptionRecord: Source/Fog/Debug.h:179
+// EHExceptionRecord: Source/Fog/Debug.h:178
 static void R1247() {
     using namespace d2_lua_ffi_dump;
     typedef ::EHExceptionRecord T;
@@ -39712,7 +39711,7 @@ static void R1247() {
 }
 static d2_lua_ffi_dump::Add s_tR1247(&R1247);
 
-// EHRegistrationNode: Source/Fog/Debug.h:193
+// EHRegistrationNode: Source/Fog/Debug.h:192
 static void R1248() {
     using namespace d2_lua_ffi_dump;
     typedef ::EHRegistrationNode T;
@@ -39880,7 +39879,7 @@ static void R1255() {
 }
 static d2_lua_ffi_dump::Add s_tR1255(&R1255);
 
-// FPO_DATA_WORD: Source/Fog/Debug.h:198
+// FPO_DATA_WORD: Source/Fog/Debug.h:197
 static void R1256() {
     using namespace d2_lua_ffi_dump;
     typedef ::FPO_DATA_WORD T;
@@ -40190,7 +40189,7 @@ static void R1273() {
 }
 static d2_lua_ffi_dump::Add s_tR1273(&R1273);
 
-// IMAGEHLP_LINE64 (variant 0): Source/Fog/Debug.h:214
+// IMAGEHLP_LINE64 (variant 0): Source/Fog/Debug.h:213
 #if !(defined(_WIN64) || defined(__LP64__))
 static void R1274() {
     using namespace d2_lua_ffi_dump;
@@ -40209,7 +40208,7 @@ static void R1274() {
 static d2_lua_ffi_dump::Add s_tR1274(&R1274);
 #endif
 
-// IMAGEHLP_LINE64 (variant 1): Source/Fog/Debug.h:223
+// IMAGEHLP_LINE64 (variant 1): Source/Fog/Debug.h:222
 #if !(!(defined(_WIN64) || defined(__LP64__)))
 static void R1275() {
     using namespace d2_lua_ffi_dump;
@@ -40228,7 +40227,7 @@ static void R1275() {
 static d2_lua_ffi_dump::Add s_tR1275(&R1275);
 #endif
 
-// IMAGEHLP_MODULE (variant 0): Source/Fog/Debug.h:235
+// IMAGEHLP_MODULE (variant 0): Source/Fog/Debug.h:234
 #if !(defined(_WIN64) || defined(__LP64__))
 static void R1276() {
     using namespace d2_lua_ffi_dump;
@@ -40251,7 +40250,7 @@ static void R1276() {
 static d2_lua_ffi_dump::Add s_tR1276(&R1276);
 #endif
 
-// IMAGEHLP_MODULE (variant 1): Source/Fog/Debug.h:249
+// IMAGEHLP_MODULE (variant 1): Source/Fog/Debug.h:248
 #if !(!(defined(_WIN64) || defined(__LP64__)))
 static void R1277() {
     using namespace d2_lua_ffi_dump;
@@ -40275,7 +40274,7 @@ static void R1277() {
 static d2_lua_ffi_dump::Add s_tR1277(&R1277);
 #endif
 
-// IMAGEHLP_MODULE64: Source/Fog/Debug.h:265
+// IMAGEHLP_MODULE64: Source/Fog/Debug.h:264
 static void R1278() {
     using namespace d2_lua_ffi_dump;
     typedef ::IMAGEHLP_MODULE64 T;
@@ -40515,7 +40514,7 @@ static void R1289() {
 }
 static d2_lua_ffi_dump::Add s_tR1289(&R1289);
 
-// KDHELP (variant 0): Source/Fog/Debug.h:296
+// KDHELP (variant 0): Source/Fog/Debug.h:295
 #if !(defined(_WIN64) || defined(__LP64__))
 static void R1290() {
     using namespace d2_lua_ffi_dump;
@@ -40540,7 +40539,7 @@ static void R1290() {
 static d2_lua_ffi_dump::Add s_tR1290(&R1290);
 #endif
 
-// KDHELP (variant 1): Source/Fog/Debug.h:312
+// KDHELP (variant 1): Source/Fog/Debug.h:311
 #if !(!(defined(_WIN64) || defined(__LP64__)))
 static void R1291() {
     using namespace d2_lua_ffi_dump;
@@ -40857,7 +40856,7 @@ static d2_lua_ffi_dump::Add s_tR1307(&R1307);
 #endif
 #endif
 
-// MINIDUMP_EXCEPTION_INFORMATION: Source/Fog/Debug.h:338
+// MINIDUMP_EXCEPTION_INFORMATION: Source/Fog/Debug.h:337
 static void R1308() {
     using namespace d2_lua_ffi_dump;
     typedef ::MINIDUMP_EXCEPTION_INFORMATION T;
@@ -41161,7 +41160,7 @@ static void R1326() {
 }
 static d2_lua_ffi_dump::Add s_tR1326(&R1326);
 
-// QServer: Source/Fog/Fog.h:645
+// QServer: Source/Fog/Fog.h:644
 static void R1327() {
     using namespace d2_lua_ffi_dump;
     typedef ::QServer T;
@@ -41722,7 +41721,7 @@ static void R1365() {
 }
 static d2_lua_ffi_dump::Add s_tR1365(&R1365);
 
-// STACKFRAME (variant 0): Source/Fog/Debug.h:403
+// STACKFRAME (variant 0): Source/Fog/Debug.h:402
 #if !(defined(_WIN64) || defined(__LP64__))
 static void R1366() {
     using namespace d2_lua_ffi_dump;
@@ -41749,7 +41748,7 @@ static void R1366() {
 static d2_lua_ffi_dump::Add s_tR1366(&R1366);
 #endif
 
-// STACKFRAME (variant 1): Source/Fog/Debug.h:418
+// STACKFRAME (variant 1): Source/Fog/Debug.h:417
 #if !(!(defined(_WIN64) || defined(__LP64__)))
 static void R1367() {
     using namespace d2_lua_ffi_dump;
@@ -42434,7 +42433,7 @@ static void R1403() {
 }
 static d2_lua_ffi_dump::Add s_tR1403(&R1403);
 
-// THREADNAME_INFO: Source/Fog/Debug.h:349
+// THREADNAME_INFO: Source/Fog/Debug.h:348
 static void R1404() {
     using namespace d2_lua_ffi_dump;
     typedef ::THREADNAME_INFO T;
@@ -42699,7 +42698,7 @@ static void R1419() {
 static d2_lua_ffi_dump::Add s_tR1419(&R1419);
 #endif
 
-// _CONTEXT: Source/Fog/Debug.h:359
+// _CONTEXT: Source/Fog/Debug.h:358
 #if !defined(_WIN32) && !(D2_MAC_CARBON || D2_BACKEND_POSIX)
 static void R1420() {
     using namespace d2_lua_ffi_dump;
@@ -42739,7 +42738,7 @@ static void R1420() {
 static d2_lua_ffi_dump::Add s_tR1420(&R1420);
 #endif
 
-// _EXCEPTION_POINTERS: Source/Fog/Debug.h:387
+// _EXCEPTION_POINTERS: Source/Fog/Debug.h:386
 #if !defined(_WIN32) && !(D2_MAC_CARBON || D2_BACKEND_POSIX)
 static void R1421() {
     using namespace d2_lua_ffi_dump;

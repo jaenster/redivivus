@@ -1988,15 +1988,6 @@ export interface D2CrashDumpRecordStrc {
     nDwordCount: number;
     aData: CArray<number>;
 }
-/** struct D2CrashDumpRequestStrc (Source/Fog/Debug.h). */
-export interface D2CrashDumpRequestStrc {
-    hFile: Pointer<"void">;
-    pExceptionPointers: Pointer<"_EXCEPTION_POINTERS">;
-    dwThreadId: number;
-    szComment: Pointer<"char">;
-    bSuccess: boolean;
-    field_0x11: CArray<number>;
-}
 /** struct D2CrashFrameStrc (Source/Fog/Debug.h). */
 export interface D2CrashFrameStrc {
     dwReturnAddr: number | CInt64;
@@ -30079,7 +30070,6 @@ export interface EngineRecords {
     D2CorpseSkillEventArgStrc: D2CorpseSkillEventArgStrc;
     D2CorpseStrc: D2CorpseStrc;
     D2CrashDumpRecordStrc: D2CrashDumpRecordStrc;
-    D2CrashDumpRequestStrc: D2CrashDumpRequestStrc;
     D2CrashFrameStrc: D2CrashFrameStrc;
     D2CrashReportStrc: D2CrashReportStrc;
     D2CreateMonsterUnitStrc: D2CreateMonsterUnitStrc;
