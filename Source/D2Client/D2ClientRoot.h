@@ -51,8 +51,6 @@ void __stdcall CMD_AutomapCenterOnPlayer_Unref_0040d530();
 BOOL __stdcall WINMAIN_TestMemoryAccess(struct CMDPARAMS * pParams, char * szCmdLine);
 // Triggers end-game congrats flow: set gShowEndGameCongrats, reset beta index, send exit packet, set ExitVar3.
 void TriggerEndGameCongratsExit();
-BOOL __stdcall LOADER_RunInsertDiscPopup();
-uint32_t __stdcall LOADER_PopupGameLoopCallback(uint32_t dwArg1);
 // SelectProc=1 handler: target must be a selectable corpse (type 2). Thunk that pushes pTargetUnit and calls SKILLS_IsSelectableCorpse2. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
 int __fastcall SKILL_SelectProc_IsSelectableCorpse2(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
 // SelectProc=2 handler: target must be a consumable corpse (basic check). Forwards to D2CheckIfCorpseIsConsumable(pTargetUnit, bCheckDead=0). pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.

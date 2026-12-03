@@ -167,7 +167,6 @@ extern D2LightMapStrc * gpLightMap;
 namespace D2Client::Engine {
 extern uint32_t gaScreenResolutionTableIndexArray;
 extern uint32_t gaScreenResolutionModeArray;
-extern uint32_t gbCharScreenOkPressed;
 extern uint32_t gbCharScreenOkButtonConfirmed;
 extern uint32_t gbCharScreenCancelPressed;
 } // namespace D2Client::Engine
@@ -274,7 +273,6 @@ extern int ScreenSizeY;
 extern int32_t gpInventoryContextUi;
 extern int gnPanelOffsetX;
 extern int gnPanelOffsetY;
-extern uint32_t gbInvBodySlotUnderCursorExists;
 extern int g_nCurrentInventoryPage;
 extern D2UnitStrc * pItemToDescribe;
 extern uint32_t gbInvExpansionTabVisible;

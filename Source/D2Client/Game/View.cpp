@@ -54,13 +54,11 @@ D2SeedStrc gArcaneStarSeed = D2SeedStrc(); D2_GLOBAL_GUARD(gArcaneStarSeed, "gAr
 int gnScaleFactor = 0; D2_GLOBAL_GUARD(gnScaleFactor, "gnScaleFactor");
 static int32_t gaArcaneStarYPos[256] = {}; D2_STATIC_GUARD(gaArcaneStarYPos, "gaArcaneStarYPos");
 static uint8_t gPaletteTransitionTable[12544] = {}; D2_STATIC_GUARD(gPaletteTransitionTable, "gPaletteTransitionTable");
-namespace D2Client::GAME::View {
-uint32_t SHAKE_StartTickcount = 0; D2_GLOBAL_GUARD(SHAKE_StartTickcount, "D2Client::GAME::View::SHAKE_StartTickcount");
-uint32_t SHAKE_Arg3 = 0; D2_GLOBAL_GUARD(SHAKE_Arg3, "D2Client::GAME::View::SHAKE_Arg3");
-uint32_t SHAKE_Arg1 = 0; D2_GLOBAL_GUARD(SHAKE_Arg1, "D2Client::GAME::View::SHAKE_Arg1");
-uint32_t SHAKE_Arg2 = 0; D2_GLOBAL_GUARD(SHAKE_Arg2, "D2Client::GAME::View::SHAKE_Arg2");
-uint32_t SHAKE_OFFSET_Y = 0; D2_GLOBAL_GUARD(SHAKE_OFFSET_Y, "D2Client::GAME::View::SHAKE_OFFSET_Y");
-} // namespace D2Client::GAME::View
+static uint32_t SHAKE_StartTickcount = 0; D2_STATIC_GUARD(SHAKE_StartTickcount, "SHAKE_StartTickcount");
+static uint32_t SHAKE_Arg3 = 0; D2_STATIC_GUARD(SHAKE_Arg3, "SHAKE_Arg3");
+static uint32_t SHAKE_Arg1 = 0; D2_STATIC_GUARD(SHAKE_Arg1, "SHAKE_Arg1");
+static uint32_t SHAKE_Arg2 = 0; D2_STATIC_GUARD(SHAKE_Arg2, "SHAKE_Arg2");
+static uint32_t SHAKE_OFFSET_Y = 0; D2_STATIC_GUARD(SHAKE_OFFSET_Y, "SHAKE_OFFSET_Y");
 static uint8_t gaArcaneStarColorTable[8] = {}; D2_STATIC_GUARD(gaArcaneStarColorTable, "gaArcaneStarColorTable");
 namespace D2Client::GAME::View {
 int gnSoundShakeVolume = 0; D2_GLOBAL_GUARD(gnSoundShakeVolume, "D2Client::GAME::View::gnSoundShakeVolume");
@@ -69,8 +67,10 @@ static int32_t gaArcaneStarXPos[256] = {}; D2_STATIC_GUARD(gaArcaneStarXPos, "ga
 static int32_t gaArcaneStarXVelocity[256] = {}; D2_STATIC_GUARD(gaArcaneStarXVelocity, "gaArcaneStarXVelocity");
 namespace D2Client::GAME::View {
 uint32_t gnLastLightmapUpdateFrame = 0; D2_GLOBAL_GUARD(gnLastLightmapUpdateFrame, "D2Client::GAME::View::gnLastLightmapUpdateFrame");
-uint32_t SHAKE_Amplitude = 0; D2_GLOBAL_GUARD(SHAKE_Amplitude, "D2Client::GAME::View::SHAKE_Amplitude");
-uint32_t SHAKE_OFFSET_X = 0; D2_GLOBAL_GUARD(SHAKE_OFFSET_X, "D2Client::GAME::View::SHAKE_OFFSET_X");
+} // namespace D2Client::GAME::View
+static uint32_t SHAKE_Amplitude = 0; D2_STATIC_GUARD(SHAKE_Amplitude, "SHAKE_Amplitude");
+static uint32_t SHAKE_OFFSET_X = 0; D2_STATIC_GUARD(SHAKE_OFFSET_X, "SHAKE_OFFSET_X");
+namespace D2Client::GAME::View {
 uint8_t * * gpViewPalPointerTable32x8 = 0; D2_GLOBAL_GUARD(gpViewPalPointerTable32x8, "D2Client::GAME::View::gpViewPalPointerTable32x8");
 uint8_t * gpViewPalByteTable32x16 = 0; D2_GLOBAL_GUARD(gpViewPalByteTable32x16, "D2Client::GAME::View::gpViewPalByteTable32x16");
 uint8_t * gpViewPalByteTable16x32 = 0; D2_GLOBAL_GUARD(gpViewPalByteTable16x32, "D2Client::GAME::View::gpViewPalByteTable16x32");

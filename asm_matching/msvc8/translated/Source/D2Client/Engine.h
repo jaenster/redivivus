@@ -39,6 +39,7 @@ void __stdcall DrawPopupOk(int32_t bDiscPrompt);
 void __stdcall LOADER_CheckForInsertedDiscs();
 void __stdcall DrawOkCancel(int32_t nFrameNumber);
 void __stdcall LOADER_DrawInsertDiscMessage();
+uint32_t __stdcall DRAW_IsCharScreenOkPressed();
 void __fastcall LOADER_DrawInsertDiscScreen(int32_t nUnused);
 void __stdcall INPUT_CharScreenOkDown(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall INPUT_CharScreenOkUp(struct D2UIMouseMsgStrc * pMsg);
@@ -57,6 +58,9 @@ void __stdcall INPUT_CharScreenDualButtonForce(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall INPUT_CharScreenDualButtonCancel(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall LOADER_FreePopupImages();
 void __fastcall LOADER_SetConnectionLostFlag(BOOL bConnectionLost);
+BOOL __stdcall LOADER_RunInsertDiscPopup();
+uint32_t __stdcall LOADER_PopupGameLoopCallback(uint32_t dwArg1);
+BOOL __stdcall UI_ShowPopupDialog();
 // Sets draw function mode, registers event handlers, runs game loop with custom fpGameLoopFunction, then cleans up
 BOOL __fastcall ENGINE_RunDrawModeGameLoop(int32_t nDrawMode);
 void __fastcall CLIENT_SetUnitFlag(struct D2UnitStrc * pUnit, uint16_t wFlag, BOOL bSet);

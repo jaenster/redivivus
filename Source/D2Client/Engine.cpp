@@ -91,6 +91,7 @@ D2ArchiveStrc * IMG_popupok_ConnLost = 0; D2_GLOBAL_GUARD(IMG_popupok_ConnLost, 
 static uint32_t gnCharScreenInputState = 0; D2_STATIC_GUARD(gnCharScreenInputState, "gnCharScreenInputState");
 static uint32_t gnCharScreenOkButtonPressed = 0; D2_STATIC_GUARD(gnCharScreenOkButtonPressed, "gnCharScreenOkButtonPressed");
 static uint32_t gnConnectionLostScreenState = 0; D2_STATIC_GUARD(gnConnectionLostScreenState, "gnConnectionLostScreenState");
+static uint32_t gbCharScreenOkPressed = 0; D2_STATIC_GUARD(gbCharScreenOkPressed, "gbCharScreenOkPressed");
 
 namespace D2Client::Engine {
 
@@ -157,6 +158,10 @@ void __stdcall LOADER_DrawInsertDiscMessage() {
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     UI::ui::UI_DrawTextCentered(UI::Inv::gnPanelOffsetX + 0x110, 0x136 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x170, D2Lang::StrTable::strtable::GetLocaleString(0x13ee), 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
+}
+
+uint32_t __stdcall DRAW_IsCharScreenOkPressed() {
+    return (uint32_t)(gbCharScreenOkPressed != 0);
 }
 
 // 1.14d mac: 000aa6e6
@@ -487,6 +492,57 @@ BOOL fpRequiredUserAction() {
     GAME::Game::GAMEDATA_SetDrawFunction(0);
     LOADER_FreePopupImages();
     return 1;
+}
+
+// 1.14d mac: 000aa9df
+BOOL __stdcall LOADER_RunInsertDiscPopup() {
+    gbCharScreenOkPressed = 0;
+    D2Win::Src::D2WinPalette::D2WINPALETTE_SetPaletteIndex(0);
+    IMG_popupok_DiscPrompt = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
+    IMG_popupok_ConnLost = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
+    IMG_okcancelbtn = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Menu\\okcancelbtn", 0);
+    D2Win::Src::D2WinPalette::D2WINPAL_LoadActPalette(0);
+    GAME::Game::GAMEDATA_SetDrawFunction(1);
+    _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit, 4);
+    _Message::MessageGameLoop((::fpGameLoopFunction)fpGameLoopFunction);
+    _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit, 4);
+    GAME::Game::GAMEDATA_SetDrawFunction(0);
+    LOADER_FreePopupImages();
+    return 1;
+}
+
+// 1.14d mac: 000aacf7
+uint32_t __stdcall LOADER_PopupGameLoopCallback(uint32_t dwArg1) {
+    GAME::Msg::NET_D2GS_CLIENT_Send_0x6D_PING();
+    LOADER_DrawConnectionLostScreen(1);
+    Sound::SoundHdr::DRAW_AfterDraw();
+    if (!gbCharScreenOkButtonConfirmed && !gbCharScreenCancelPressed) {
+      return 0;
+    }
+
+    return 1;
+}
+
+BOOL __stdcall UI_ShowPopupDialog() {
+    BOOL bResult = TRUE;
+    gbCharScreenCancelPressed = 0;
+    gbCharScreenOkButtonConfirmed = 0;
+    D2Win::Src::D2WinPalette::D2WINPALETTE_SetPaletteIndex(0);
+    IMG_popupok_DiscPrompt = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
+    IMG_popupok_ConnLost = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
+    IMG_okcancelbtn = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Menu\\okcancelbtn", 0);
+    D2Win::Src::D2WinPalette::D2WINPAL_LoadActPalette(0);
+    GAME::Game::GAMEDATA_SetDrawFunction(2);
+    _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit2, 4);
+    _Message::MessageGameLoop((::fpGameLoopFunction)LOADER_PopupGameLoopCallback);
+    if (gbCharScreenCancelPressed) {
+      bResult = FALSE;
+    }
+
+    _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit2, 4);
+    GAME::Game::GAMEDATA_SetDrawFunction(0);
+    LOADER_FreePopupImages();
+    return bResult;
 }
 
 // Sets draw function mode, registers event handlers, runs game loop with custom fpGameLoopFunction, then cleans up

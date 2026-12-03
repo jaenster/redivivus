@@ -36,60 +36,6 @@
       "dh": "d6a4b489"
     },
     {
-      "name": "LOADER_RunInsertDiscPopup",
-      "address": "004605a0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004605a0"
-        }
-      ],
-      "namespace": "D2Client",
-      "calledFunctions": [
-        "LOADER_RunInsertDiscPopup",
-        "D2WINPALETTE_SetPaletteIndex",
-        "IMAGE_LoadDC6Ex",
-        "D2WINPAL_LoadActPalette",
-        "GAMEDATA_SetDrawFunction",
-        "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch",
-        "MessageGameLoop",
-        "MESSAGE_UnregisterEventHandlerBatch",
-        "LOADER_FreePopupImages"
-      ],
-      "usedTypes": [
-        "int32_t"
-      ],
-      "dh": "e4676e2d"
-    },
-    {
-      "name": "LOADER_PopupGameLoopCallback",
-      "address": "00460640",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00460640"
-        }
-      ],
-      "namespace": "D2Client",
-      "calledFunctions": [
-        "LOADER_PopupGameLoopCallback",
-        "NET_D2GS_CLIENT_Send_0x6D_PING",
-        "LOADER_DrawConnectionLostScreen",
-        "DRAW_AfterDraw"
-      ],
-      "usedTypes": [
-        "uint32_t"
-      ],
-      "dh": "a40b235f",
-      "paramStorage": [
-        [
-          "dwArg1",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "SKILL_SelectProc_IsSelectableCorpse2",
       "address": "00464210",
       "lines": [

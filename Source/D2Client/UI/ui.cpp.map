@@ -2711,51 +2711,6 @@
       ]
     },
     {
-      "name": "DRAW_IsCharScreenOkPressed",
-      "address": "0045fdd0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0045fdd0"
-        }
-      ],
-      "namespace": "D2Client::UI::ui",
-      "calledFunctions": [
-        "DRAW_IsCharScreenOkPressed"
-      ],
-      "usedTypes": [
-        "uint32_t"
-      ],
-      "dh": "72b29b3f"
-    },
-    {
-      "name": "UI_ShowPopupDialog",
-      "address": "00460680",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00460680"
-        }
-      ],
-      "namespace": "D2Client::UI::ui",
-      "calledFunctions": [
-        "UI_ShowPopupDialog",
-        "D2WINPALETTE_SetPaletteIndex",
-        "IMAGE_LoadDC6Ex",
-        "D2WINPAL_LoadActPalette",
-        "GAMEDATA_SetDrawFunction",
-        "GetHwnd",
-        "MESSAGE_RegisterEventHandlerBatch",
-        "MessageGameLoop",
-        "MESSAGE_UnregisterEventHandlerBatch",
-        "LOADER_FreePopupImages"
-      ],
-      "usedTypes": [
-        "int32_t"
-      ],
-      "dh": "e97902bd"
-    },
-    {
       "name": "nullSub_CharonGameDraw_Unref_00463d70",
       "address": "00463d70",
       "lines": [

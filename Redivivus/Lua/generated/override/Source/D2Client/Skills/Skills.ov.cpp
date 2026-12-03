@@ -4,168 +4,168 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2056 = &GetPositionNextToPlayerDirection; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2057 = &GetCooordinates; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2058 = &SKILL_ScaleUpVelocityVector; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2059 = &SKILL_ComputePerpendicularUnitVector; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2060 = &MakeMissileAtSkillTarget; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2061 = &CastAttackWithDistanceCheck; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2062 = &SKILLS_CltCheckThrowableAmmo; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2063 = &MISSILE_SetSpeedByDistance; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2064 = &AssignProperLight; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2065 = &PLAYER_ChooseAttackAnimation; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2066 = static_cast<D2UnitStrc * (__fastcall *)(eMissilesId, D2UnitStrc *, eD2Skills, int32_t, int32_t, int32_t, int32_t, int32_t)>(&MakeMissile); }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2067 = &SKILL_CanTargetDeadMonster; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2068 = &SKILLS_GetTargetTypeForSkill; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2069 = static_cast<uint32_t (__fastcall *)(D2UnitStrc *, D2UnitStrc *, uint32_t)>(&SKILL_ValidateTarget); }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2070 = &ROOM_IsPointInRadius; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2071 = &SKILL_ForEachUnitInRadius; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2072 = &SKILLS_RadiusCallback_IncrementCounter; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2073 = &SKILL_FindClosestTarget; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2074 = &SKILLS_RadiusCallback_FindMinMaxGUID; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2075 = &SKILL_FindClosestTargetWithStats; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2076 = &Skills_CltStFunc_CheckThrowableAmmoOrWeapon; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2077 = &Skills_CltStFunc_CheckThrowableAmmoAndWeapon; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2078 = &Skills_CltStFunc_CheckTargetIsPetWithFlag; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2079 = &Skills_CltStFunc_AlwaysAllow; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2080 = &Skills_CltDoFunc_Bow_ShootArrow; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2081 = &Skills_CltDoFunc_Bow_ThrowItem; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2082 = &SKILLS_CastSkillClient; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2083 = &SKILLS_CastSkillClientArgsReversed; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2084 = &SKILL_ExecuteClientDoFunc; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2085 = &SKILLS_CltSetSkillFromCurrent; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2086 = &SKILL_ExecuteClientProgressFunc; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2087 = &SKILL_ExecuteClientProgressWithAura; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2088 = &SKILLS_HandleDualWieldWeaponSwap; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2089 = &SKILLS_CltStartSkillCast; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2090 = &SKILL_ProcessCastFromPacket; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2091 = static_cast<void (__stdcall *)(D2SkillArgStrc *, D2SkillArgStrc *)>(&SKILLS_CreateMissileRing); }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2092 = &SKILL_SpawnMissilesAtTarget; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2093 = &SKILLS_CreateMissileSpiralGrid; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2094 = &SKILL_ProcessActiveStateEffects; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2095 = &SKILL_CreateMissileAtCoords; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2096 = &SKILLS_SetMissileDirectionCallback; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2097 = &SKILLS_CreateMissileScatter; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2098 = &CLIENT_HandleUnitMessage0x16; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2099 = &SKILL_GetWeaponClassMask; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2100 = &SKILLS_ApplyDamageReduction; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2101 = &SKILL_SpawnRandomMissilesInArea; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2102 = &SKILLS_CltProcessActiveSkill; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2103 = &SKILL_CreateActiveSkillStatList; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2104 = &SKILLS_CltAdjustSkillTabBonuses; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2105 = &SKILL_CheckMissileCollisionAtTarget; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2106 = &GetMeleeRangePlusFour; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2107 = &SKILLS_CltAllocStatListForSkill; }
-namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2108 = &AttachClientStateHandler; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2058 = &GetPositionNextToPlayerDirection; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2059 = &GetCooordinates; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2060 = &SKILL_ScaleUpVelocityVector; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2061 = &SKILL_ComputePerpendicularUnitVector; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2062 = &MakeMissileAtSkillTarget; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2063 = &CastAttackWithDistanceCheck; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2064 = &SKILLS_CltCheckThrowableAmmo; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2065 = &MISSILE_SetSpeedByDistance; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2066 = &AssignProperLight; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2067 = &PLAYER_ChooseAttackAnimation; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2068 = static_cast<D2UnitStrc * (__fastcall *)(eMissilesId, D2UnitStrc *, eD2Skills, int32_t, int32_t, int32_t, int32_t, int32_t)>(&MakeMissile); }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2069 = &SKILL_CanTargetDeadMonster; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2070 = &SKILLS_GetTargetTypeForSkill; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2071 = static_cast<uint32_t (__fastcall *)(D2UnitStrc *, D2UnitStrc *, uint32_t)>(&SKILL_ValidateTarget); }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2072 = &ROOM_IsPointInRadius; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2073 = &SKILL_ForEachUnitInRadius; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2074 = &SKILLS_RadiusCallback_IncrementCounter; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2075 = &SKILL_FindClosestTarget; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2076 = &SKILLS_RadiusCallback_FindMinMaxGUID; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2077 = &SKILL_FindClosestTargetWithStats; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2078 = &Skills_CltStFunc_CheckThrowableAmmoOrWeapon; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2079 = &Skills_CltStFunc_CheckThrowableAmmoAndWeapon; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2080 = &Skills_CltStFunc_CheckTargetIsPetWithFlag; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2081 = &Skills_CltStFunc_AlwaysAllow; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2082 = &Skills_CltDoFunc_Bow_ShootArrow; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2083 = &Skills_CltDoFunc_Bow_ThrowItem; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2084 = &SKILLS_CastSkillClient; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2085 = &SKILLS_CastSkillClientArgsReversed; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2086 = &SKILL_ExecuteClientDoFunc; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2087 = &SKILLS_CltSetSkillFromCurrent; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2088 = &SKILL_ExecuteClientProgressFunc; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2089 = &SKILL_ExecuteClientProgressWithAura; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2090 = &SKILLS_HandleDualWieldWeaponSwap; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2091 = &SKILLS_CltStartSkillCast; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2092 = &SKILL_ProcessCastFromPacket; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2093 = static_cast<void (__stdcall *)(D2SkillArgStrc *, D2SkillArgStrc *)>(&SKILLS_CreateMissileRing); }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2094 = &SKILL_SpawnMissilesAtTarget; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2095 = &SKILLS_CreateMissileSpiralGrid; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2096 = &SKILL_ProcessActiveStateEffects; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2097 = &SKILL_CreateMissileAtCoords; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2098 = &SKILLS_SetMissileDirectionCallback; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2099 = &SKILLS_CreateMissileScatter; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2100 = &CLIENT_HandleUnitMessage0x16; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2101 = &SKILL_GetWeaponClassMask; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2102 = &SKILLS_ApplyDamageReduction; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2103 = &SKILL_SpawnRandomMissilesInArea; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2104 = &SKILLS_CltProcessActiveSkill; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2105 = &SKILL_CreateActiveSkillStatList; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2106 = &SKILLS_CltAdjustSkillTabBonuses; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2107 = &SKILL_CheckMissileCollisionAtTarget; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2108 = &GetMeleeRangePlusFour; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2109 = &SKILLS_CltAllocStatListForSkill; }
+namespace D2Client::SKILLS::Skills { constexpr auto d2lua_ov_2110 = &AttachClientStateHandler; }
 
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.GetPositionNextToPlayerDirection", ::D2Client::SKILLS::Skills::d2lua_ov_2056, "vwpp");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.GetCooordinates", ::D2Client::SKILLS::Skills::d2lua_ov_2057, "nwpp");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_ScaleUpVelocityVector", ::D2Client::SKILLS::Skills::d2lua_ov_2058, "vpp");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_ComputePerpendicularUnitVector", ::D2Client::SKILLS::Skills::d2lua_ov_2059, "vpp");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.MakeMissileAtSkillTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2060, "wwnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.CastAttackWithDistanceCheck", ::D2Client::SKILLS::Skills::d2lua_ov_2061, "wwnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CltCheckThrowableAmmo", ::D2Client::SKILLS::Skills::d2lua_ov_2062, "nw");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.MISSILE_SetSpeedByDistance", ::D2Client::SKILLS::Skills::d2lua_ov_2063, "vww");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.AssignProperLight", ::D2Client::SKILLS::Skills::d2lua_ov_2064, "vwn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.PLAYER_ChooseAttackAnimation", ::D2Client::SKILLS::Skills::d2lua_ov_2065, "nw");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.MakeMissile", ::D2Client::SKILLS::Skills::d2lua_ov_2066, "wnwnnnnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_CanTargetDeadMonster", ::D2Client::SKILLS::Skills::d2lua_ov_2067, "nwn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_GetTargetTypeForSkill", ::D2Client::SKILLS::Skills::d2lua_ov_2068, "nww");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_ValidateTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2069, "nwwn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.ROOM_IsPointInRadius", ::D2Client::SKILLS::Skills::d2lua_ov_2070, "npnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_ForEachUnitInRadius", ::D2Client::SKILLS::Skills::d2lua_ov_2071, "vwnnnnppn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_RadiusCallback_IncrementCounter", ::D2Client::SKILLS::Skills::d2lua_ov_2072, "npw");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_FindClosestTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2073, "nwnnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_RadiusCallback_FindMinMaxGUID", ::D2Client::SKILLS::Skills::d2lua_ov_2074, "npw");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_FindClosestTargetWithStats", ::D2Client::SKILLS::Skills::d2lua_ov_2075, "wwnnnnnp");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.Skills_CltStFunc_CheckThrowableAmmoOrWeapon", ::D2Client::SKILLS::Skills::d2lua_ov_2076, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.Skills_CltStFunc_CheckThrowableAmmoAndWeapon", ::D2Client::SKILLS::Skills::d2lua_ov_2077, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.Skills_CltStFunc_CheckTargetIsPetWithFlag", ::D2Client::SKILLS::Skills::d2lua_ov_2078, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.Skills_CltStFunc_AlwaysAllow", ::D2Client::SKILLS::Skills::d2lua_ov_2079, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.Skills_CltDoFunc_Bow_ShootArrow", ::D2Client::SKILLS::Skills::d2lua_ov_2080, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.Skills_CltDoFunc_Bow_ThrowItem", ::D2Client::SKILLS::Skills::d2lua_ov_2081, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CastSkillClient", ::D2Client::SKILLS::Skills::d2lua_ov_2082, "nwnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CastSkillClientArgsReversed", ::D2Client::SKILLS::Skills::d2lua_ov_2083, "nwnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_ExecuteClientDoFunc", ::D2Client::SKILLS::Skills::d2lua_ov_2084, "nwnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CltSetSkillFromCurrent", ::D2Client::SKILLS::Skills::d2lua_ov_2085, "nw");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_ExecuteClientProgressFunc", ::D2Client::SKILLS::Skills::d2lua_ov_2086, "vwwnnnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_ExecuteClientProgressWithAura", ::D2Client::SKILLS::Skills::d2lua_ov_2087, "vwwnnnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_HandleDualWieldWeaponSwap", ::D2Client::SKILLS::Skills::d2lua_ov_2088, "vpw");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CltStartSkillCast", ::D2Client::SKILLS::Skills::d2lua_ov_2089, "nwp");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_ProcessCastFromPacket", ::D2Client::SKILLS::Skills::d2lua_ov_2090, "nwp");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CreateMissileRing", ::D2Client::SKILLS::Skills::d2lua_ov_2091, "vpp");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_SpawnMissilesAtTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2092, "vwwnnnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CreateMissileSpiralGrid", ::D2Client::SKILLS::Skills::d2lua_ov_2093, "vnp");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_ProcessActiveStateEffects", ::D2Client::SKILLS::Skills::d2lua_ov_2094, "vw");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_CreateMissileAtCoords", ::D2Client::SKILLS::Skills::d2lua_ov_2095, "vwnnnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_SetMissileDirectionCallback", ::D2Client::SKILLS::Skills::d2lua_ov_2096, "vwn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CreateMissileScatter", ::D2Client::SKILLS::Skills::d2lua_ov_2097, "vwpnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.CLIENT_HandleUnitMessage0x16", ::D2Client::SKILLS::Skills::d2lua_ov_2098, "nww");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_GetWeaponClassMask", ::D2Client::SKILLS::Skills::d2lua_ov_2099, "nw");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_ApplyDamageReduction", ::D2Client::SKILLS::Skills::d2lua_ov_2100, "vwn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_SpawnRandomMissilesInArea", ::D2Client::SKILLS::Skills::d2lua_ov_2101, "nwnnnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CltProcessActiveSkill", ::D2Client::SKILLS::Skills::d2lua_ov_2102, "vwnp");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_CreateActiveSkillStatList", ::D2Client::SKILLS::Skills::d2lua_ov_2103, "vw");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CltAdjustSkillTabBonuses", ::D2Client::SKILLS::Skills::d2lua_ov_2104, "vwnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_CheckMissileCollisionAtTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2105, "nwn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.GetMeleeRangePlusFour", ::D2Client::SKILLS::Skills::d2lua_ov_2106, "nw");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CltAllocStatListForSkill", ::D2Client::SKILLS::Skills::d2lua_ov_2107, "vwn");
-D2LUA_OV_CHECK("D2Client.SKILLS.Skills.AttachClientStateHandler", ::D2Client::SKILLS::Skills::d2lua_ov_2108, "pwnnnnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.GetPositionNextToPlayerDirection", ::D2Client::SKILLS::Skills::d2lua_ov_2058, "vwpp");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.GetCooordinates", ::D2Client::SKILLS::Skills::d2lua_ov_2059, "nwpp");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_ScaleUpVelocityVector", ::D2Client::SKILLS::Skills::d2lua_ov_2060, "vpp");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_ComputePerpendicularUnitVector", ::D2Client::SKILLS::Skills::d2lua_ov_2061, "vpp");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.MakeMissileAtSkillTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2062, "wwnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.CastAttackWithDistanceCheck", ::D2Client::SKILLS::Skills::d2lua_ov_2063, "wwnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CltCheckThrowableAmmo", ::D2Client::SKILLS::Skills::d2lua_ov_2064, "nw");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.MISSILE_SetSpeedByDistance", ::D2Client::SKILLS::Skills::d2lua_ov_2065, "vww");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.AssignProperLight", ::D2Client::SKILLS::Skills::d2lua_ov_2066, "vwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.PLAYER_ChooseAttackAnimation", ::D2Client::SKILLS::Skills::d2lua_ov_2067, "nw");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.MakeMissile", ::D2Client::SKILLS::Skills::d2lua_ov_2068, "wnwnnnnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_CanTargetDeadMonster", ::D2Client::SKILLS::Skills::d2lua_ov_2069, "nwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_GetTargetTypeForSkill", ::D2Client::SKILLS::Skills::d2lua_ov_2070, "nww");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_ValidateTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2071, "nwwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.ROOM_IsPointInRadius", ::D2Client::SKILLS::Skills::d2lua_ov_2072, "npnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_ForEachUnitInRadius", ::D2Client::SKILLS::Skills::d2lua_ov_2073, "vwnnnnppn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_RadiusCallback_IncrementCounter", ::D2Client::SKILLS::Skills::d2lua_ov_2074, "npw");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_FindClosestTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2075, "nwnnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_RadiusCallback_FindMinMaxGUID", ::D2Client::SKILLS::Skills::d2lua_ov_2076, "npw");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_FindClosestTargetWithStats", ::D2Client::SKILLS::Skills::d2lua_ov_2077, "wwnnnnnp");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.Skills_CltStFunc_CheckThrowableAmmoOrWeapon", ::D2Client::SKILLS::Skills::d2lua_ov_2078, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.Skills_CltStFunc_CheckThrowableAmmoAndWeapon", ::D2Client::SKILLS::Skills::d2lua_ov_2079, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.Skills_CltStFunc_CheckTargetIsPetWithFlag", ::D2Client::SKILLS::Skills::d2lua_ov_2080, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.Skills_CltStFunc_AlwaysAllow", ::D2Client::SKILLS::Skills::d2lua_ov_2081, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.Skills_CltDoFunc_Bow_ShootArrow", ::D2Client::SKILLS::Skills::d2lua_ov_2082, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.Skills_CltDoFunc_Bow_ThrowItem", ::D2Client::SKILLS::Skills::d2lua_ov_2083, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CastSkillClient", ::D2Client::SKILLS::Skills::d2lua_ov_2084, "nwnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CastSkillClientArgsReversed", ::D2Client::SKILLS::Skills::d2lua_ov_2085, "nwnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_ExecuteClientDoFunc", ::D2Client::SKILLS::Skills::d2lua_ov_2086, "nwnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CltSetSkillFromCurrent", ::D2Client::SKILLS::Skills::d2lua_ov_2087, "nw");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_ExecuteClientProgressFunc", ::D2Client::SKILLS::Skills::d2lua_ov_2088, "vwwnnnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_ExecuteClientProgressWithAura", ::D2Client::SKILLS::Skills::d2lua_ov_2089, "vwwnnnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_HandleDualWieldWeaponSwap", ::D2Client::SKILLS::Skills::d2lua_ov_2090, "vpw");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CltStartSkillCast", ::D2Client::SKILLS::Skills::d2lua_ov_2091, "nwp");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_ProcessCastFromPacket", ::D2Client::SKILLS::Skills::d2lua_ov_2092, "nwp");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CreateMissileRing", ::D2Client::SKILLS::Skills::d2lua_ov_2093, "vpp");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_SpawnMissilesAtTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2094, "vwwnnnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CreateMissileSpiralGrid", ::D2Client::SKILLS::Skills::d2lua_ov_2095, "vnp");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_ProcessActiveStateEffects", ::D2Client::SKILLS::Skills::d2lua_ov_2096, "vw");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_CreateMissileAtCoords", ::D2Client::SKILLS::Skills::d2lua_ov_2097, "vwnnnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_SetMissileDirectionCallback", ::D2Client::SKILLS::Skills::d2lua_ov_2098, "vwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CreateMissileScatter", ::D2Client::SKILLS::Skills::d2lua_ov_2099, "vwpnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.CLIENT_HandleUnitMessage0x16", ::D2Client::SKILLS::Skills::d2lua_ov_2100, "nww");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_GetWeaponClassMask", ::D2Client::SKILLS::Skills::d2lua_ov_2101, "nw");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_ApplyDamageReduction", ::D2Client::SKILLS::Skills::d2lua_ov_2102, "vwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_SpawnRandomMissilesInArea", ::D2Client::SKILLS::Skills::d2lua_ov_2103, "nwnnnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CltProcessActiveSkill", ::D2Client::SKILLS::Skills::d2lua_ov_2104, "vwnp");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_CreateActiveSkillStatList", ::D2Client::SKILLS::Skills::d2lua_ov_2105, "vw");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CltAdjustSkillTabBonuses", ::D2Client::SKILLS::Skills::d2lua_ov_2106, "vwnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILL_CheckMissileCollisionAtTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2107, "nwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.GetMeleeRangePlusFour", ::D2Client::SKILLS::Skills::d2lua_ov_2108, "nw");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.SKILLS_CltAllocStatListForSkill", ::D2Client::SKILLS::Skills::d2lua_ov_2109, "vwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.Skills.AttachClientStateHandler", ::D2Client::SKILLS::Skills::d2lua_ov_2110, "pwnnnnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2056, "D2Client.SKILLS.Skills.GetPositionNextToPlayerDirection", ::D2Client::SKILLS::Skills::d2lua_ov_2056, 4, "vwpp", "D2UnitStrc|int32_t|int32_t"),
-    D2LUA_OV(2057, "D2Client.SKILLS.Skills.GetCooordinates", ::D2Client::SKILLS::Skills::d2lua_ov_2057, 4, "nwpp", "D2UnitStrc|int32_t|int32_t"),
-    D2LUA_OV(2058, "D2Client.SKILLS.Skills.SKILL_ScaleUpVelocityVector", ::D2Client::SKILLS::Skills::d2lua_ov_2058, 4, "vpp", "int|int"),
-    D2LUA_OV(2059, "D2Client.SKILLS.Skills.SKILL_ComputePerpendicularUnitVector", ::D2Client::SKILLS::Skills::d2lua_ov_2059, 4, "vpp", "int|int"),
-    D2LUA_OV(2060, "D2Client.SKILLS.Skills.MakeMissileAtSkillTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2060, 4, "wwnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2061, "D2Client.SKILLS.Skills.CastAttackWithDistanceCheck", ::D2Client::SKILLS::Skills::d2lua_ov_2061, 4, "wwnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2062, "D2Client.SKILLS.Skills.SKILLS_CltCheckThrowableAmmo", ::D2Client::SKILLS::Skills::d2lua_ov_2062, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(2063, "D2Client.SKILLS.Skills.MISSILE_SetSpeedByDistance", ::D2Client::SKILLS::Skills::d2lua_ov_2063, 4, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2064, "D2Client.SKILLS.Skills.AssignProperLight", ::D2Client::SKILLS::Skills::d2lua_ov_2064, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(2065, "D2Client.SKILLS.Skills.PLAYER_ChooseAttackAnimation", ::D2Client::SKILLS::Skills::d2lua_ov_2065, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(2066, "D2Client.SKILLS.Skills.MakeMissile", ::D2Client::SKILLS::Skills::d2lua_ov_2066, 4, "wnwnnnnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2067, "D2Client.SKILLS.Skills.SKILL_CanTargetDeadMonster", ::D2Client::SKILLS::Skills::d2lua_ov_2067, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(2068, "D2Client.SKILLS.Skills.SKILLS_GetTargetTypeForSkill", ::D2Client::SKILLS::Skills::d2lua_ov_2068, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2069, "D2Client.SKILLS.Skills.SKILL_ValidateTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2069, 4, "nwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2070, "D2Client.SKILLS.Skills.ROOM_IsPointInRadius", ::D2Client::SKILLS::Skills::d2lua_ov_2070, 4, "npnnn", "D2RoomStrc"),
-    D2LUA_OV(2071, "D2Client.SKILLS.Skills.SKILL_ForEachUnitInRadius", ::D2Client::SKILLS::Skills::d2lua_ov_2071, 4, "vwnnnnppn", "D2UnitStrc|fpSkillsFunc|void"),
-    D2LUA_OV(2072, "D2Client.SKILLS.Skills.SKILLS_RadiusCallback_IncrementCounter", ::D2Client::SKILLS::Skills::d2lua_ov_2072, 4, "npw", "D2fpSkillFuncArg|D2UnitStrc"),
-    D2LUA_OV(2073, "D2Client.SKILLS.Skills.SKILL_FindClosestTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2073, 4, "nwnnnn", "D2UnitStrc"),
-    D2LUA_OV(2074, "D2Client.SKILLS.Skills.SKILLS_RadiusCallback_FindMinMaxGUID", ::D2Client::SKILLS::Skills::d2lua_ov_2074, 4, "npw", "D2fpSkillFuncArg|D2UnitStrc"),
-    D2LUA_OV(2075, "D2Client.SKILLS.Skills.SKILL_FindClosestTargetWithStats", ::D2Client::SKILLS::Skills::d2lua_ov_2075, 4, "wwnnnnnp", "D2UnitStrc|D2UnitStrc|uint32_t"),
-    D2LUA_OV(2076, "D2Client.SKILLS.Skills.Skills_CltStFunc_CheckThrowableAmmoOrWeapon", ::D2Client::SKILLS::Skills::d2lua_ov_2076, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2077, "D2Client.SKILLS.Skills.Skills_CltStFunc_CheckThrowableAmmoAndWeapon", ::D2Client::SKILLS::Skills::d2lua_ov_2077, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2078, "D2Client.SKILLS.Skills.Skills_CltStFunc_CheckTargetIsPetWithFlag", ::D2Client::SKILLS::Skills::d2lua_ov_2078, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2079, "D2Client.SKILLS.Skills.Skills_CltStFunc_AlwaysAllow", ::D2Client::SKILLS::Skills::d2lua_ov_2079, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2080, "D2Client.SKILLS.Skills.Skills_CltDoFunc_Bow_ShootArrow", ::D2Client::SKILLS::Skills::d2lua_ov_2080, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2081, "D2Client.SKILLS.Skills.Skills_CltDoFunc_Bow_ThrowItem", ::D2Client::SKILLS::Skills::d2lua_ov_2081, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2082, "D2Client.SKILLS.Skills.SKILLS_CastSkillClient", ::D2Client::SKILLS::Skills::d2lua_ov_2082, 4, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(2083, "D2Client.SKILLS.Skills.SKILLS_CastSkillClientArgsReversed", ::D2Client::SKILLS::Skills::d2lua_ov_2083, 4, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(2084, "D2Client.SKILLS.Skills.SKILL_ExecuteClientDoFunc", ::D2Client::SKILLS::Skills::d2lua_ov_2084, 4, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(2085, "D2Client.SKILLS.Skills.SKILLS_CltSetSkillFromCurrent", ::D2Client::SKILLS::Skills::d2lua_ov_2085, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(2086, "D2Client.SKILLS.Skills.SKILL_ExecuteClientProgressFunc", ::D2Client::SKILLS::Skills::d2lua_ov_2086, 4, "vwwnnnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2087, "D2Client.SKILLS.Skills.SKILL_ExecuteClientProgressWithAura", ::D2Client::SKILLS::Skills::d2lua_ov_2087, 4, "vwwnnnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2088, "D2Client.SKILLS.Skills.SKILLS_HandleDualWieldWeaponSwap", ::D2Client::SKILLS::Skills::d2lua_ov_2088, 4, "vpw", "int|D2UnitStrc"),
-    D2LUA_OV(2089, "D2Client.SKILLS.Skills.SKILLS_CltStartSkillCast", ::D2Client::SKILLS::Skills::d2lua_ov_2089, 4, "nwp", "D2UnitStrc|int"),
-    D2LUA_OV(2090, "D2Client.SKILLS.Skills.SKILL_ProcessCastFromPacket", ::D2Client::SKILLS::Skills::d2lua_ov_2090, 4, "nwp", "D2UnitStrc|int"),
-    D2LUA_OV(2091, "D2Client.SKILLS.Skills.SKILLS_CreateMissileRing", ::D2Client::SKILLS::Skills::d2lua_ov_2091, 4, "vpp", "D2SkillArgStrc|D2SkillArgStrc"),
-    D2LUA_OV(2092, "D2Client.SKILLS.Skills.SKILL_SpawnMissilesAtTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2092, 4, "vwwnnnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2093, "D2Client.SKILLS.Skills.SKILLS_CreateMissileSpiralGrid", ::D2Client::SKILLS::Skills::d2lua_ov_2093, 4, "vnp", "D2SkillArgStrc"),
-    D2LUA_OV(2094, "D2Client.SKILLS.Skills.SKILL_ProcessActiveStateEffects", ::D2Client::SKILLS::Skills::d2lua_ov_2094, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2095, "D2Client.SKILLS.Skills.SKILL_CreateMissileAtCoords", ::D2Client::SKILLS::Skills::d2lua_ov_2095, 4, "vwnnnnn", "D2UnitStrc"),
-    D2LUA_OV(2096, "D2Client.SKILLS.Skills.SKILLS_SetMissileDirectionCallback", ::D2Client::SKILLS::Skills::d2lua_ov_2096, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(2097, "D2Client.SKILLS.Skills.SKILLS_CreateMissileScatter", ::D2Client::SKILLS::Skills::d2lua_ov_2097, 4, "vwpnn", "D2UnitStrc|D2SkillArgStrc"),
-    D2LUA_OV(2098, "D2Client.SKILLS.Skills.CLIENT_HandleUnitMessage0x16", ::D2Client::SKILLS::Skills::d2lua_ov_2098, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2099, "D2Client.SKILLS.Skills.SKILL_GetWeaponClassMask", ::D2Client::SKILLS::Skills::d2lua_ov_2099, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(2100, "D2Client.SKILLS.Skills.SKILLS_ApplyDamageReduction", ::D2Client::SKILLS::Skills::d2lua_ov_2100, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(2101, "D2Client.SKILLS.Skills.SKILL_SpawnRandomMissilesInArea", ::D2Client::SKILLS::Skills::d2lua_ov_2101, 4, "nwnnnnn", "D2UnitStrc"),
-    D2LUA_OV(2102, "D2Client.SKILLS.Skills.SKILLS_CltProcessActiveSkill", ::D2Client::SKILLS::Skills::d2lua_ov_2102, 4, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(2103, "D2Client.SKILLS.Skills.SKILL_CreateActiveSkillStatList", ::D2Client::SKILLS::Skills::d2lua_ov_2103, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2104, "D2Client.SKILLS.Skills.SKILLS_CltAdjustSkillTabBonuses", ::D2Client::SKILLS::Skills::d2lua_ov_2104, 4, "vwnnn", "D2UnitStrc"),
-    D2LUA_OV(2105, "D2Client.SKILLS.Skills.SKILL_CheckMissileCollisionAtTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2105, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(2106, "D2Client.SKILLS.Skills.GetMeleeRangePlusFour", ::D2Client::SKILLS::Skills::d2lua_ov_2106, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(2107, "D2Client.SKILLS.Skills.SKILLS_CltAllocStatListForSkill", ::D2Client::SKILLS::Skills::d2lua_ov_2107, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(2108, "D2Client.SKILLS.Skills.AttachClientStateHandler", ::D2Client::SKILLS::Skills::d2lua_ov_2108, 4, "pwnnnnnn", "D2CUnitEventStrc|D2UnitStrc"),
+    D2LUA_OV(2058, "D2Client.SKILLS.Skills.GetPositionNextToPlayerDirection", ::D2Client::SKILLS::Skills::d2lua_ov_2058, 4, "vwpp", "D2UnitStrc|int32_t|int32_t"),
+    D2LUA_OV(2059, "D2Client.SKILLS.Skills.GetCooordinates", ::D2Client::SKILLS::Skills::d2lua_ov_2059, 4, "nwpp", "D2UnitStrc|int32_t|int32_t"),
+    D2LUA_OV(2060, "D2Client.SKILLS.Skills.SKILL_ScaleUpVelocityVector", ::D2Client::SKILLS::Skills::d2lua_ov_2060, 4, "vpp", "int|int"),
+    D2LUA_OV(2061, "D2Client.SKILLS.Skills.SKILL_ComputePerpendicularUnitVector", ::D2Client::SKILLS::Skills::d2lua_ov_2061, 4, "vpp", "int|int"),
+    D2LUA_OV(2062, "D2Client.SKILLS.Skills.MakeMissileAtSkillTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2062, 4, "wwnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2063, "D2Client.SKILLS.Skills.CastAttackWithDistanceCheck", ::D2Client::SKILLS::Skills::d2lua_ov_2063, 4, "wwnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2064, "D2Client.SKILLS.Skills.SKILLS_CltCheckThrowableAmmo", ::D2Client::SKILLS::Skills::d2lua_ov_2064, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(2065, "D2Client.SKILLS.Skills.MISSILE_SetSpeedByDistance", ::D2Client::SKILLS::Skills::d2lua_ov_2065, 4, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2066, "D2Client.SKILLS.Skills.AssignProperLight", ::D2Client::SKILLS::Skills::d2lua_ov_2066, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(2067, "D2Client.SKILLS.Skills.PLAYER_ChooseAttackAnimation", ::D2Client::SKILLS::Skills::d2lua_ov_2067, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(2068, "D2Client.SKILLS.Skills.MakeMissile", ::D2Client::SKILLS::Skills::d2lua_ov_2068, 4, "wnwnnnnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2069, "D2Client.SKILLS.Skills.SKILL_CanTargetDeadMonster", ::D2Client::SKILLS::Skills::d2lua_ov_2069, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(2070, "D2Client.SKILLS.Skills.SKILLS_GetTargetTypeForSkill", ::D2Client::SKILLS::Skills::d2lua_ov_2070, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2071, "D2Client.SKILLS.Skills.SKILL_ValidateTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2071, 4, "nwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2072, "D2Client.SKILLS.Skills.ROOM_IsPointInRadius", ::D2Client::SKILLS::Skills::d2lua_ov_2072, 4, "npnnn", "D2RoomStrc"),
+    D2LUA_OV(2073, "D2Client.SKILLS.Skills.SKILL_ForEachUnitInRadius", ::D2Client::SKILLS::Skills::d2lua_ov_2073, 4, "vwnnnnppn", "D2UnitStrc|fpSkillsFunc|void"),
+    D2LUA_OV(2074, "D2Client.SKILLS.Skills.SKILLS_RadiusCallback_IncrementCounter", ::D2Client::SKILLS::Skills::d2lua_ov_2074, 4, "npw", "D2fpSkillFuncArg|D2UnitStrc"),
+    D2LUA_OV(2075, "D2Client.SKILLS.Skills.SKILL_FindClosestTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2075, 4, "nwnnnn", "D2UnitStrc"),
+    D2LUA_OV(2076, "D2Client.SKILLS.Skills.SKILLS_RadiusCallback_FindMinMaxGUID", ::D2Client::SKILLS::Skills::d2lua_ov_2076, 4, "npw", "D2fpSkillFuncArg|D2UnitStrc"),
+    D2LUA_OV(2077, "D2Client.SKILLS.Skills.SKILL_FindClosestTargetWithStats", ::D2Client::SKILLS::Skills::d2lua_ov_2077, 4, "wwnnnnnp", "D2UnitStrc|D2UnitStrc|uint32_t"),
+    D2LUA_OV(2078, "D2Client.SKILLS.Skills.Skills_CltStFunc_CheckThrowableAmmoOrWeapon", ::D2Client::SKILLS::Skills::d2lua_ov_2078, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2079, "D2Client.SKILLS.Skills.Skills_CltStFunc_CheckThrowableAmmoAndWeapon", ::D2Client::SKILLS::Skills::d2lua_ov_2079, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2080, "D2Client.SKILLS.Skills.Skills_CltStFunc_CheckTargetIsPetWithFlag", ::D2Client::SKILLS::Skills::d2lua_ov_2080, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2081, "D2Client.SKILLS.Skills.Skills_CltStFunc_AlwaysAllow", ::D2Client::SKILLS::Skills::d2lua_ov_2081, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2082, "D2Client.SKILLS.Skills.Skills_CltDoFunc_Bow_ShootArrow", ::D2Client::SKILLS::Skills::d2lua_ov_2082, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2083, "D2Client.SKILLS.Skills.Skills_CltDoFunc_Bow_ThrowItem", ::D2Client::SKILLS::Skills::d2lua_ov_2083, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2084, "D2Client.SKILLS.Skills.SKILLS_CastSkillClient", ::D2Client::SKILLS::Skills::d2lua_ov_2084, 4, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(2085, "D2Client.SKILLS.Skills.SKILLS_CastSkillClientArgsReversed", ::D2Client::SKILLS::Skills::d2lua_ov_2085, 4, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(2086, "D2Client.SKILLS.Skills.SKILL_ExecuteClientDoFunc", ::D2Client::SKILLS::Skills::d2lua_ov_2086, 4, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(2087, "D2Client.SKILLS.Skills.SKILLS_CltSetSkillFromCurrent", ::D2Client::SKILLS::Skills::d2lua_ov_2087, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(2088, "D2Client.SKILLS.Skills.SKILL_ExecuteClientProgressFunc", ::D2Client::SKILLS::Skills::d2lua_ov_2088, 4, "vwwnnnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2089, "D2Client.SKILLS.Skills.SKILL_ExecuteClientProgressWithAura", ::D2Client::SKILLS::Skills::d2lua_ov_2089, 4, "vwwnnnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2090, "D2Client.SKILLS.Skills.SKILLS_HandleDualWieldWeaponSwap", ::D2Client::SKILLS::Skills::d2lua_ov_2090, 4, "vpw", "int|D2UnitStrc"),
+    D2LUA_OV(2091, "D2Client.SKILLS.Skills.SKILLS_CltStartSkillCast", ::D2Client::SKILLS::Skills::d2lua_ov_2091, 4, "nwp", "D2UnitStrc|int"),
+    D2LUA_OV(2092, "D2Client.SKILLS.Skills.SKILL_ProcessCastFromPacket", ::D2Client::SKILLS::Skills::d2lua_ov_2092, 4, "nwp", "D2UnitStrc|int"),
+    D2LUA_OV(2093, "D2Client.SKILLS.Skills.SKILLS_CreateMissileRing", ::D2Client::SKILLS::Skills::d2lua_ov_2093, 4, "vpp", "D2SkillArgStrc|D2SkillArgStrc"),
+    D2LUA_OV(2094, "D2Client.SKILLS.Skills.SKILL_SpawnMissilesAtTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2094, 4, "vwwnnnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2095, "D2Client.SKILLS.Skills.SKILLS_CreateMissileSpiralGrid", ::D2Client::SKILLS::Skills::d2lua_ov_2095, 4, "vnp", "D2SkillArgStrc"),
+    D2LUA_OV(2096, "D2Client.SKILLS.Skills.SKILL_ProcessActiveStateEffects", ::D2Client::SKILLS::Skills::d2lua_ov_2096, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2097, "D2Client.SKILLS.Skills.SKILL_CreateMissileAtCoords", ::D2Client::SKILLS::Skills::d2lua_ov_2097, 4, "vwnnnnn", "D2UnitStrc"),
+    D2LUA_OV(2098, "D2Client.SKILLS.Skills.SKILLS_SetMissileDirectionCallback", ::D2Client::SKILLS::Skills::d2lua_ov_2098, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(2099, "D2Client.SKILLS.Skills.SKILLS_CreateMissileScatter", ::D2Client::SKILLS::Skills::d2lua_ov_2099, 4, "vwpnn", "D2UnitStrc|D2SkillArgStrc"),
+    D2LUA_OV(2100, "D2Client.SKILLS.Skills.CLIENT_HandleUnitMessage0x16", ::D2Client::SKILLS::Skills::d2lua_ov_2100, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2101, "D2Client.SKILLS.Skills.SKILL_GetWeaponClassMask", ::D2Client::SKILLS::Skills::d2lua_ov_2101, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(2102, "D2Client.SKILLS.Skills.SKILLS_ApplyDamageReduction", ::D2Client::SKILLS::Skills::d2lua_ov_2102, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(2103, "D2Client.SKILLS.Skills.SKILL_SpawnRandomMissilesInArea", ::D2Client::SKILLS::Skills::d2lua_ov_2103, 4, "nwnnnnn", "D2UnitStrc"),
+    D2LUA_OV(2104, "D2Client.SKILLS.Skills.SKILLS_CltProcessActiveSkill", ::D2Client::SKILLS::Skills::d2lua_ov_2104, 4, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(2105, "D2Client.SKILLS.Skills.SKILL_CreateActiveSkillStatList", ::D2Client::SKILLS::Skills::d2lua_ov_2105, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2106, "D2Client.SKILLS.Skills.SKILLS_CltAdjustSkillTabBonuses", ::D2Client::SKILLS::Skills::d2lua_ov_2106, 4, "vwnnn", "D2UnitStrc"),
+    D2LUA_OV(2107, "D2Client.SKILLS.Skills.SKILL_CheckMissileCollisionAtTarget", ::D2Client::SKILLS::Skills::d2lua_ov_2107, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(2108, "D2Client.SKILLS.Skills.GetMeleeRangePlusFour", ::D2Client::SKILLS::Skills::d2lua_ov_2108, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(2109, "D2Client.SKILLS.Skills.SKILLS_CltAllocStatListForSkill", ::D2Client::SKILLS::Skills::d2lua_ov_2109, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(2110, "D2Client.SKILLS.Skills.AttachClientStateHandler", ::D2Client::SKILLS::Skills::d2lua_ov_2110, 4, "pwnnnnnn", "D2CUnitEventStrc|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Skills_Skills = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

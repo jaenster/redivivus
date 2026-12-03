@@ -108,37 +108,6 @@ void TriggerEndGameCongratsExit() {
     D2CLIENT_ExitVar3 = 1;
 }
 
-// 1.14d mac: 000aa9df
-BOOL __stdcall LOADER_RunInsertDiscPopup() {
-    Engine::gbCharScreenOkPressed = 0;
-    D2Win::Src::D2WinPalette::D2WINPALETTE_SetPaletteIndex(0);
-    IMG_popupok_DiscPrompt = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
-    IMG_popupok_ConnLost = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
-    IMG_okcancelbtn = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Menu\\okcancelbtn", 0);
-    D2Win::Src::D2WinPalette::D2WINPAL_LoadActPalette(0);
-    GAME::Game::GAMEDATA_SetDrawFunction(1);
-    int32_t nHandlerCount = 4;
-    _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit, nHandlerCount);
-    _Message::MessageGameLoop((::fpGameLoopFunction)Engine::fpGameLoopFunction);
-    nHandlerCount = 4;
-    _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit, nHandlerCount);
-    GAME::Game::GAMEDATA_SetDrawFunction(0);
-    Engine::LOADER_FreePopupImages();
-    return 1;
-}
-
-// 1.14d mac: 000aacf7
-uint32_t __stdcall LOADER_PopupGameLoopCallback(uint32_t dwArg1) {
-    GAME::Msg::NET_D2GS_CLIENT_Send_0x6D_PING();
-    Engine::LOADER_DrawConnectionLostScreen(1);
-    Sound::SoundHdr::DRAW_AfterDraw();
-    if (!Engine::gbCharScreenOkButtonConfirmed && !Engine::gbCharScreenCancelPressed) {
-      return 0;
-    }
-
-    return 1;
-}
-
 // SelectProc=1 handler: target must be a selectable corpse (type 2). Thunk that pushes pTargetUnit and calls SKILLS_IsSelectableCorpse2. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe88e
 int __fastcall SKILL_SelectProc_IsSelectableCorpse2(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
