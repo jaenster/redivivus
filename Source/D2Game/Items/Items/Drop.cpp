@@ -2452,44 +2452,29 @@ D2UnitStrc * __fastcall DROP_SpawnArmorItem(::SGAMEDATA * pGame, D2RoomStrc * pR
 // Spawns a normal-quality item drop in the world. Rolls an item class from the treasure-class system (up to 6 retries) using the room seed and effective monster level, finds a free collision-clear tile near the requested coordinates, populates a D2ItemGenContextStrc, and calls ITEM_CreateItemInstance. Silently returns (no item) if no valid class rolls or no free tile is found.
 // 1.14d mac: 001c4e6a
 D2UnitStrc * __fastcall DROP_SpawnWeaponItem(::SGAMEDATA * pGame, D2RoomStrc * pRoom, POINT * pCoords, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, D2UnitStrc * pUnit) {
-    uint32_t _bIsSpawnable;
-    BOOL bIsSpawnable;
-    uint32_t nItemClassId;
-    POINT ptCandidatePos;
-    POINT ptSpawnPos;
-    D2SeedStrc* pRoomSeed;
-    D2ItemGenContextStrc sItemGenCtx;
-    D2RoomStrc* pRoomSaved = pRoom;
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    int32_t nEffectiveMonLevel = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
-    if (nEffectiveMonLevel > 1) {
-      nEffectiveMonLevel--;
-    }
-    if (pRoom) {
-      pRoomSeed = &pRoom->sSeed;
-    } else {
-      pRoomSeed = 0;
+    const eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    int32_t nItemLevel = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
+    if (nItemLevel > 1) {
+      nItemLevel -= 1;
     }
 
-    uint32_t nRollRetry = 0;
-    do {
-      nItemClassId = ITEMDROP_RollWeaponItemClass(pGame, pRoomSeed, nEffectiveMonLevel, nItemTypeFilter, bSkipRarityRoll);
-      if ((int)nItemClassId >= 0) {
-        _bIsSpawnable = D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x02(nItemClassId);
-        if (_bIsSpawnable) {
-          break;
-        }
+    D2SeedStrc* pRoomSeed = pRoom ? &pRoom->sSeed : nullptr;
+    int nItemClassId = -1;
+    for (int i = 0; i < 6; ++i) {
+      nItemClassId = ITEMDROP_RollWeaponItemClass(pGame, pRoomSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll);
+      if (nItemClassId >= 0 && D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x02(nItemClassId)) {
+        break;
       }
+    }
 
-      nRollRetry++;
-    } while ((int)nRollRetry < 6);
-
-    if ((int)nItemClassId >= 0) {
-      D2RoomStrc* pSpawnRoom;
+    if (nItemClassId >= 0) {
+      POINT ptCandidatePos;
+      POINT ptSpawnPos;
       ptCandidatePos.x = pCoords->x;
       ptCandidatePos.y = pCoords->y;
-      pSpawnRoom = FindBestSpotToSpawnItem(pRoomSaved, &ptCandidatePos, &ptSpawnPos, 1, 1);
+      D2RoomStrc* pSpawnRoom = FindBestSpotToSpawnItem(pRoom, &ptCandidatePos, &ptSpawnPos, 1, 1);
       if (pSpawnRoom) {
+        D2ItemGenContextStrc sItemGenCtx;
         memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
         sItemGenCtx.pUnit = pUnit;
         sItemGenCtx.pSeed = pRoomSeed;
@@ -2503,7 +2488,7 @@ D2UnitStrc * __fastcall DROP_SpawnWeaponItem(::SGAMEDATA * pGame, D2RoomStrc * p
         sItemGenCtx.pDrlgRoom = pSpawnRoom;
         sItemGenCtx.usually_one = 1;
         sItemGenCtx.eQuality = QUALITY_INVALID;
-        sItemGenCtx.nItemLevel = nEffectiveMonLevel;
+        sItemGenCtx.nItemLevel = nItemLevel;
         return ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
       }
     }
