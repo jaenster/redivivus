@@ -331,10 +331,10 @@ void __fastcall DrawRect(RECT * pRect, int nPaletteIndex) {
     ptBottom.y = nBottom;
     ptLeft.x = pRect->left;
     ptLeft.y = pRect->top + (nHeight >> 1);
-    RENDERER_WINDOWED_DrawLineBresenham(&ptTop, &ptRight, nPaletteIndex);
-    RENDERER_WINDOWED_DrawLineBresenham(&ptRight, &ptBottom, nPaletteIndex);
-    RENDERER_WINDOWED_DrawLineBresenham(&ptBottom, &ptLeft, nPaletteIndex);
-    RENDERER_WINDOWED_DrawLineBresenham(&ptLeft, &ptTop, nPaletteIndex);
+    RENDERER_WINDOWED_DrawLineBresenham(&ptRight, &ptTop, nPaletteIndex);
+    RENDERER_WINDOWED_DrawLineBresenham(&ptBottom, &ptRight, nPaletteIndex);
+    RENDERER_WINDOWED_DrawLineBresenham(&ptLeft, &ptBottom, nPaletteIndex);
+    RENDERER_WINDOWED_DrawLineBresenham(&ptTop, &ptLeft, nPaletteIndex);
 }
 
 void __fastcall DrawRectEx(RECT * pRect, int nPaletteIndex) {
@@ -363,10 +363,10 @@ void __fastcall DrawRectEx(RECT * pRect, int nPaletteIndex) {
     aCorners[2].y = pRect->bottom;
     aCorners[0].x = nLeft;
     aCorners[0].y = pRect->bottom;
-    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[1], &aCorners[3], nPaletteIndex);
-    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[3], &aCorners[2], nPaletteIndex);
-    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[2], &aCorners[0], nPaletteIndex);
-    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[0], &aCorners[1], nPaletteIndex);
+    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[3], &aCorners[1], nPaletteIndex);
+    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[2], &aCorners[3], nPaletteIndex);
+    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[0], &aCorners[2], nPaletteIndex);
+    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[1], &aCorners[0], nPaletteIndex);
 }
 
 void __fastcall DrawSolidRect(tagRECT * pRect, uint8_t nPaletteIndex) {
