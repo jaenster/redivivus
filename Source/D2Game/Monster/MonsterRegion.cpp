@@ -36,214 +36,59 @@ namespace D2Game::Monster::MonsterRegion {
 
 // Picks the per-region monster type roster for a level. Copies the level's normal (mon) or nightmare/hell (nmon) candidate class-id pool into a stack buffer, then draws up to NumMon (capped 13) distinct entries using the seed RNG, removing each picked id from the pool. For the first pick on a rangedspawn level it retries (up to ~4 attempts) until it lands a ranged (rangedtype) monster. Each accepted spawnable (isSpawn) MonStats id is written into pMonsterRegion->pMonData with its Rarity, accumulating nTotalRarity/nSpawnCount/nCounter. Server-side seed-deterministic so all clients agree on the region's monster set.
 static void __stdcall MONREGION_PopulateMonsterTypes(BOOL bIsNotNormalDifficulty, D2MonsterRegionStrc * pMonsterRegion, D2LevelsTxt * pTxtLevels, D2SeedStrc * pSeed) {
-    short int* pMonList;
-    D2MonStatsTxt* pMonStats;
-    uint32_t nCopyWords;
-    int iVar1;
-    uint16_t nMonClassId;
-    int nRangedRetryCount;
-    int nMonsPicked;
-    uint16_t aMonIdPool[26];
-    int64_t lSeedProduct;
-    D2SeedStrc sRolledSeed;
-    int nMaxMons;
-    nMaxMons = (int)pTxtLevels->NumMon;
-    if ((int32_t)(uint32_t)nMaxMons > 0xd) {
+    int nMaxMons = pTxtLevels->NumMon;
+    if (nMaxMons > 0xd) {
       nMaxMons = 0xd;
     }
 
-    uint32_t nValidMonCount;
-    nValidMonCount = (uint32_t)pTxtLevels->nValidMonCount;
-    int nRandPick;
-    nRandPick = nValidMonCount;
+    int nAvailable = pTxtLevels->nValidMonCount;
     if (bIsNotNormalDifficulty) {
-      nRandPick = (int)pTxtLevels->nValinNMonCount;
+      nAvailable = pTxtLevels->nValinNMonCount;
     }
-    if ((uint32_t)nRandPick < (uint32_t)nMaxMons) {
-      nMaxMons = nRandPick;
+    if (nMaxMons > nAvailable) {
+      nMaxMons = nAvailable;
     }
 
-    D2MonsterRegionFieldStrc* pMonField;
-    pMonField = pMonsterRegion->pMonData;
+    short aMonIdPool[26];
+    D2MonsterRegionFieldStrc* pMonField = pMonsterRegion->pMonData;
     if (bIsNotNormalDifficulty) {
-      nValidMonCount = (uint32_t)pTxtLevels->nValinNMonCount;
-      if (!nValidMonCount) {
-        goto pick_monsters;
+      for (int k = 0; k < pTxtLevels->nValinNMonCount; ++k) {
+        aMonIdPool[k] = pTxtLevels->nmon[k];
       }
-
-      pMonList = pTxtLevels->nmon;
     } else {
-      if (!nValidMonCount) {
-        goto pick_monsters;
+      for (int k = 0; k < pTxtLevels->nValidMonCount; ++k) {
+        aMonIdPool[k] = pTxtLevels->mon[k];
+      }
+    }
+
+    for (int i = 0; i < nMaxMons && nAvailable > 0; ++i) {
+      int nPick = D2_SeedRollLimited(pSeed, nAvailable);
+      short nMonClassId = aMonIdPool[nPick];
+      if (!i && pTxtLevels->rangedspawn) {
+        for (int nTry = 0; nTry < 20; ++nTry) {
+          if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonClassId), rangedtype)) {
+            break;
+          }
+
+          nPick = D2_SeedRollLimited(pSeed, nAvailable);
+          nMonClassId = aMonIdPool[nPick];
+        }
       }
 
-      pMonList = pTxtLevels->mon;
-    }
+      --nAvailable;
+      if (nPick < nAvailable) {
+        memmove(&aMonIdPool[nPick], &aMonIdPool[nPick + 1], (nAvailable - nPick) * sizeof(aMonIdPool[0]));
+      }
 
-    uint16_t* pDst;
-    pDst = aMonIdPool;
-    for (nCopyWords = nValidMonCount >> 1; nCopyWords; nCopyWords--) {
-      *(uint32_t*)pDst = *(uint32_t*)pMonList;
-      pMonList += 2;
-      pDst += 2;
-    }
-
-    for (nValidMonCount = (uint32_t)((nValidMonCount & 1) != 0); nValidMonCount; nValidMonCount--) {
-      *pDst = *pMonList;
-      pMonList++;
-      pDst++;
-    }
-
-    pick_monsters:
-    nMonsPicked = 0;
-    if (nMaxMons) {
-      int nMonStatIdx;
-      do {
-        iVar1 = nRandPick;
-        if (nRandPick <= 0) {
-          break;
-        }
-
-        nValidMonCount = nRandPick - 1U & nRandPick;
-        if (nValidMonCount) {
-          sRolledSeed = D2_SEED_NEXT(*pSeed);
-          pSeed->nSeedHigh = sRolledSeed.nSeedHigh;
-          pSeed->nSeedLow = sRolledSeed.nSeedLow;
-          nRandPick = (int)(sRolledSeed.nSeedLow % (uint32_t)nRandPick);
-        } else {
-          sRolledSeed = D2_SEED_NEXT(*pSeed);
-          pSeed->nSeedHigh = sRolledSeed.nSeedHigh;
-          pSeed->nSeedLow = sRolledSeed.nSeedLow;
-          nRandPick = nRandPick - 1U & sRolledSeed.nSeedLow;
-        }
-
-        nMonClassId = aMonIdPool[nRandPick];
-        if (!nMonsPicked && pTxtLevels->rangedspawn != '\0') {
-          nRangedRetryCount = 0;
-          do {
-            nMonStatIdx = (int)(short int)nMonClassId;
-            D2MonStatsTxt* pMonStatsTxt;
-            if ((pMonStatsTxt = nMonStatIdx >= 0 && nMonStatIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatIdx : nullptr) && pMonStatsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
-              break;
-            }
-
-            lSeedProduct = (uint64_t)pSeed->nSeedLow * 0x6ac690c5;
-            if (nValidMonCount) {
-              sRolledSeed = (D2SeedStrc)(lSeedProduct + (uint64_t)pSeed->nSeedHigh);
-              pSeed->nSeedHigh = sRolledSeed.nSeedHigh;
-              pSeed->nSeedLow = sRolledSeed.nSeedLow;
-              nRandPick = (int)(sRolledSeed.nSeedLow % (uint32_t)iVar1);
-            } else {
-              sRolledSeed = (D2SeedStrc)(lSeedProduct + (uint64_t)pSeed->nSeedHigh);
-              pSeed->nSeedHigh = sRolledSeed.nSeedHigh;
-              pSeed->nSeedLow = sRolledSeed.nSeedLow;
-              nRandPick = iVar1 - 1U & sRolledSeed.nSeedLow;
-            }
-
-            nMonClassId = aMonIdPool[nRandPick];
-            nMonStatIdx = (int)(short int)nMonClassId;
-            D2MonStatsTxt* pMonStatsTxt2;
-            if ((pMonStatsTxt2 = nMonStatIdx >= 0 && nMonStatIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatIdx : nullptr) && pMonStatsTxt2->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
-              break;
-            }
-
-            lSeedProduct = (uint64_t)pSeed->nSeedLow * 0x6ac690c5;
-            if (nValidMonCount) {
-              sRolledSeed = (D2SeedStrc)(lSeedProduct + (uint64_t)pSeed->nSeedHigh);
-              pSeed->nSeedHigh = sRolledSeed.nSeedHigh;
-              pSeed->nSeedLow = sRolledSeed.nSeedLow;
-              nRandPick = (int)(sRolledSeed.nSeedLow % (uint32_t)iVar1);
-            } else {
-              sRolledSeed = (D2SeedStrc)(lSeedProduct + (uint64_t)pSeed->nSeedHigh);
-              pSeed->nSeedHigh = sRolledSeed.nSeedHigh;
-              pSeed->nSeedLow = sRolledSeed.nSeedLow;
-              nRandPick = iVar1 - 1U & sRolledSeed.nSeedLow;
-            }
-
-            nMonClassId = aMonIdPool[nRandPick];
-            nMonStatIdx = (int)(short int)nMonClassId;
-            D2MonStatsTxt* pMonStatsTxt3;
-            if ((pMonStatsTxt3 = nMonStatIdx >= 0 && nMonStatIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatIdx : nullptr) && pMonStatsTxt3->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
-              break;
-            }
-
-            lSeedProduct = (uint64_t)pSeed->nSeedLow * 0x6ac690c5;
-            if (nValidMonCount) {
-              sRolledSeed = (D2SeedStrc)(lSeedProduct + (uint64_t)pSeed->nSeedHigh);
-              pSeed->nSeedHigh = sRolledSeed.nSeedHigh;
-              pSeed->nSeedLow = sRolledSeed.nSeedLow;
-              nRandPick = (int)(sRolledSeed.nSeedLow % (uint32_t)iVar1);
-            } else {
-              sRolledSeed = (D2SeedStrc)(lSeedProduct + (uint64_t)pSeed->nSeedHigh);
-              pSeed->nSeedHigh = sRolledSeed.nSeedHigh;
-              pSeed->nSeedLow = sRolledSeed.nSeedLow;
-              nRandPick = iVar1 - 1U & sRolledSeed.nSeedLow;
-            }
-
-            nMonClassId = aMonIdPool[nRandPick];
-            nMonStatIdx = (int)(short int)nMonClassId;
-            D2MonStatsTxt* pMonStatsTxt4;
-            if ((pMonStatsTxt4 = nMonStatIdx >= 0 && nMonStatIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatIdx : nullptr) && pMonStatsTxt4->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
-              break;
-            }
-
-            lSeedProduct = (uint64_t)pSeed->nSeedLow * 0x6ac690c5;
-            if (nValidMonCount) {
-              sRolledSeed = (D2SeedStrc)(lSeedProduct + (uint64_t)pSeed->nSeedHigh);
-              pSeed->nSeedHigh = sRolledSeed.nSeedHigh;
-              pSeed->nSeedLow = sRolledSeed.nSeedLow;
-              nRandPick = (int)(sRolledSeed.nSeedLow % (uint32_t)iVar1);
-            } else {
-              sRolledSeed = (D2SeedStrc)(lSeedProduct + (uint64_t)pSeed->nSeedHigh);
-              pSeed->nSeedHigh = sRolledSeed.nSeedHigh;
-              pSeed->nSeedLow = sRolledSeed.nSeedLow;
-              nRandPick = iVar1 - 1U & sRolledSeed.nSeedLow;
-            }
-
-            nMonClassId = aMonIdPool[nRandPick];
-            nMonStatIdx = (int)(short int)nMonClassId;
-            D2MonStatsTxt* pMonStatsTxt5;
-            if ((pMonStatsTxt5 = nMonStatIdx >= 0 && nMonStatIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatIdx : nullptr) && pMonStatsTxt5->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
-              break;
-            }
-
-            lSeedProduct = (uint64_t)pSeed->nSeedLow * 0x6ac690c5;
-            if (nValidMonCount) {
-              sRolledSeed = (D2SeedStrc)(lSeedProduct + (uint64_t)pSeed->nSeedHigh);
-              pSeed->nSeedHigh = sRolledSeed.nSeedHigh;
-              pSeed->nSeedLow = sRolledSeed.nSeedLow;
-              nRandPick = (int)(sRolledSeed.nSeedLow % (uint32_t)iVar1);
-            } else {
-              sRolledSeed = (D2SeedStrc)(lSeedProduct + (uint64_t)pSeed->nSeedHigh);
-              pSeed->nSeedHigh = sRolledSeed.nSeedHigh;
-              pSeed->nSeedLow = sRolledSeed.nSeedLow;
-              nRandPick = iVar1 - 1U & sRolledSeed.nSeedLow;
-            }
-
-            nMonClassId = aMonIdPool[nRandPick];
-            nRangedRetryCount += 5;
-          } while (nRangedRetryCount < 0x14);
-        }
-
-        iVar1--;
-        if (nRandPick < iVar1) {
-          memmove(aMonIdPool + nRandPick, aMonIdPool + (nRandPick + 1), (iVar1 - nRandPick) * sizeof(aMonIdPool[0]));
-        }
-
-        nMonStatIdx = (int)(short int)nMonClassId;
-        pMonStats = nMonStatIdx >= 0 && nMonStatIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatIdx : nullptr;
-        if (pMonStats && pMonStats->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
-          pMonField->nClassId = nMonClassId;
-          pMonField->nRarity = pMonStats->Rarity;
-          pMonsterRegion->nTotalRarity += pMonStats->Rarity;
-          pMonsterRegion->nSpawnCount++;
-          pMonsterRegion->nCounter++;
-          pMonField++;
-        }
-
-        nMonsPicked++;
-        nRandPick = iVar1;
-      } while (nMonsPicked < nMaxMons);
+      D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonClassId);
+      if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(pMonStats, isSpawn)) {
+        pMonField->nClassId = nMonClassId;
+        pMonField->nRarity = pMonStats->Rarity;
+        pMonsterRegion->nTotalRarity += pMonStats->Rarity;
+        pMonsterRegion->nSpawnCount++;
+        pMonsterRegion->nCounter++;
+        pMonField++;
+      }
     }
 }
 
