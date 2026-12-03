@@ -8645,44 +8645,47 @@ void __stdcall INPUT_GambleRepairClick(D2UIMouseMsgStrc * pMsg) {
 }
 
 void __fastcall UI_HandleHoradricCubePacket(uint8_t * pPacket) {
-    D2UnitStrc* pPlayerUnit_lcl;
-    eD2Sounds nSoundId;
     switch (pPacket[5]) {
-      case '\0':
+      case 0:
+        UseItem::nHoradricCubeUIState = 0;
         gnNpcShopActiveTab = *(uint32_t*)(pPacket + 1);
-      UseItem::nHoradricCubeUIState = 0;
-      UI_ShowHoradricCubeTransmuteDialog();
-      return;
-      case '\x04':
+        UI_ShowHoradricCubeTransmuteDialog();
+        return;
+
+      case 1:
+        UseItem::UI_CloseHoradricCubeWindow();
+        return;
+
+      case 4:
         gnPlayerCashDisplay = 2;
-      if (Dialog::gpHoradricCubeDialog) {
-        Dialog::FreeDialogStrc(Dialog::gpHoradricCubeDialog);
-        Dialog::gpHoradricCubeDialog = 0;
+        if (Dialog::gpHoradricCubeDialog) {
+          Dialog::FreeDialogStrc(Dialog::gpHoradricCubeDialog);
+          Dialog::gpHoradricCubeDialog = 0;
+        }
+        return;
+
+      case 5: {
+        D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+        D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory, nullptr);
+        if (pPacket[6]) {
+          Sound::SOUND_PlaySound(SOUND_CURSOR_POINT_DROP, nullptr, 0, 0, 0);
+        } else {
+          Sound::SOUND_PlaySound(SOUND_CURSOR_ERROR, nullptr, 0, 0, 0);
+        }
+        UseItem::UI_CloseHoradricCubeWindow();
+        return;
       }
 
-      return;
-      case '\x05':
-        pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-      D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pPlayerUnit_lcl->pInventory, nullptr);
-      nSoundId = SOUND_CURSOR_POINT_DROP;
-      if (pPacket[6] == '\0') {
-        nSoundId = SOUND_CURSOR_ERROR;
-      }
-
-      Sound::SOUND_PlaySound(nSoundId, nullptr, 0, 0, 0);
-      case '\x01':
+      case 6:
+      case 7:
         UseItem::UI_CloseHoradricCubeWindow();
-      return;
-      case '\x06':
+        npcmenu::NPCMENU_CloseCubeUI();
+        return;
 
-      case '\a':
-        UseItem::UI_CloseHoradricCubeWindow();
-      npcmenu::NPCMENU_CloseCubeUI();
-      return;
+      default:
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x354);
+        exit(-1);
     }
-
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x354);
-    exit(-1);
 }
 
 // 1.14d mac: 000fb2f5
