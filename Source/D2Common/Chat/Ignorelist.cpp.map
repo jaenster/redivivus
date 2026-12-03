@@ -2565,6 +2565,56 @@
       "dh": "a12b40ca"
     },
     {
+      "name": "_unwindfunclet$?Ptr@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@PAD@Z$0",
+      "address": "006ca2b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca2b0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?Ptr@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@PAD@Z",
+      "address": "006ca2b8",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca2b8"
+        }
+      ],
+      "namespace": "",
+      "calledFunctions": [
+        "__security_check_cookie"
+      ]
+    },
+    {
+      "name": "_unwindfunclet$?Ptr@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@PAD@Z$0",
+      "address": "006ca2e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca2e0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?Ptr@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@PAD@Z",
+      "address": "006ca2e8",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca2e8"
+        }
+      ],
+      "namespace": "",
+      "calledFunctions": [
+        "__security_check_cookie"
+      ]
+    },
+    {
       "name": "_ehhandler$??1IgnoreListImpl@@QAE@XZ",
       "address": "006ca3b9",
       "lines": [
@@ -2602,6 +2652,56 @@
           "pDispatcherContext",
           "Stack[0x10]:4"
         ]
+      ]
+    },
+    {
+      "name": "_unwindfunclet$?New@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@PADII@Z$0",
+      "address": "006ca3e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca3e0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?New@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@PADII@Z",
+      "address": "006ca3e8",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca3e8"
+        }
+      ],
+      "namespace": "",
+      "calledFunctions": [
+        "__security_check_cookie"
+      ]
+    },
+    {
+      "name": "_unwindfunclet$?New@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@PADII@Z$0",
+      "address": "006ca410",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca410"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?New@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@PADII@Z",
+      "address": "006ca418",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca418"
+        }
+      ],
+      "namespace": "",
+      "calledFunctions": [
+        "__security_check_cookie"
       ]
     },
     {

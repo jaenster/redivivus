@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Chat/Ignorelist/stpl_HASHKEY_STRI.cpp",
   "functions": [
     {
-      "name": "Destructor",
+      "name": "~HASHKEY_STRI",
       "address": "0060dd90",
       "lines": [
         {
@@ -14,7 +14,6 @@
       ],
       "namespace": "HASHKEY_STRI",
       "calledFunctions": [
-        "Destructor",
         "SMemFree"
       ],
       "usedTypes": [
