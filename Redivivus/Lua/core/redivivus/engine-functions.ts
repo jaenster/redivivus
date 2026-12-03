@@ -1559,7 +1559,7 @@ export interface NS_D2Client_GAME_Draw<T extends Tier> {
     readonly "DRAW_CalcRoofLightGridOrtho": EngineFunction<(this: void, nScreenX: number, nScreenY: number, bBorderOnly: number, pLightEntry: P<T, "D2GfxLightExStrc"> | undefined, nSplitSide: number) => void>;
     readonly "DRAW_CalcRoofLightGridPerspective": EngineFunction<(this: void, nTileX: number, nTileY: number, nDepth: number, bBorderOnly: number, pLightEntry: P<T, "D2GfxLightExStrc"> | undefined, nSplitSide: number) => void>;
     readonly "DRAW_CalcRoofLightOrtho": EngineFunction<(this: void, pLightGrid: P<T, "D2GfxLightExStrc"> | undefined, nScreenX: number, nScreenY: number, nTileX: number, nTileY: number, nIndoorFlag: number, nSplitSide: number, bBorderOnly: number) => void>;
-    readonly "DRAW_CalcRoofLightPerspective": EngineFunction<(this: void, pLightEntry: P<T, "D2GfxLightExStrc"> | undefined, nTileX: number, nTileY: number, nDepth: number, nSplitSide: number, bBorderOnly: number) => void>;
+    readonly "DRAW_CalcRoofLightPerspective": EngineFunction<(this: void, pLightGrid: P<T, "D2GfxLightExStrc"> | undefined, nTileX: number, nTileY: number, nDepth: number, nSplitSide: number, bBorderOnly: number) => void>;
     readonly "DRAW_DrawEdgeFloorTile": EngineFunction<(this: void, pDrawFloor: P<T, "D2DrawFloorStrc"> | undefined, nWorldX: number, nParam: number) => void>;
     readonly "DRAW_DrawShadowNode": EngineFunction<(this: void, pGameView: P<T, "D2GameViewStrc"> | undefined, pShadowNode: P<T, "D2Wall2DrawEntryStrc"> | undefined, nScreenPanels: number) => void>;
     readonly "DRAW_GetIntensityTableForMode": EngineFunction<(this: void, pnTableMode: P<T, "int"> | undefined, bPerspective: number, pnIntensityMode: P<T, "int"> | undefined) => P<T, "int32_t"> | undefined>;
