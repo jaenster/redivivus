@@ -1584,7 +1584,7 @@ BOOL __fastcall QUEST_HasPlayerParticipated(D2QuestDataStrc * pQuestData, int32_
 }
 
 int __fastcall Unreferenced_005452f0(intptr_t param_1) {
-    return (uint32_t)*(uint16_t*)(param_1 + 0x80);
+    return (uint32_t)((D2QuestGUIDStrc*)param_1)->nPlayerCount;
 }
 
 // 1.14d mac: 002166f8

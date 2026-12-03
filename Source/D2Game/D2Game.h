@@ -2698,7 +2698,7 @@ void __fastcall fpExecuteOnUnitFunction(::SGAMEDATA * pGame, struct D2UnitStrc *
 } // namespace D2Game::Quests::QUESTS::A1Q2
 namespace D2Game::Seed {
 __attribute__((noinline)) inline int32_t __fastcall RollBetweenMinAndMax(struct D2SeedStrc * pSeed, int32_t nMin, uint32_t nMax);
-__attribute__((noinline)) inline int32_t __fastcall SEED_RollRange(struct D2SeedStrc * pSeed, int32_t nMin, int32_t nMax);
+inline int32_t __fastcall SEED_RollRange(struct D2SeedStrc * pSeed, int32_t nMin, int32_t nMax);
 __attribute__((noinline)) inline int32_t __fastcall SEED_RollRangeInclusive(struct D2SeedStrc * pSeed, int32_t nMinValue, int32_t nMaxValue);
 } // namespace D2Game::Seed
 namespace D2Game::SKILLS::SkillEMonst {
@@ -2728,7 +2728,7 @@ __attribute__((noinline)) inline int32_t __fastcall RollBetweenMinAndMax(D2SeedS
 #endif // D2_DEFINED_INLINE_00472280
 #ifndef D2_DEFINED_INLINE_004bc500
 #define D2_DEFINED_INLINE_004bc500
-__attribute__((noinline)) inline int32_t __fastcall SEED_RollRange(D2SeedStrc * pSeed, int32_t nMin, int32_t nMax) {
+inline int32_t __fastcall SEED_RollRange(D2SeedStrc * pSeed, int32_t nMin, int32_t nMax) {
     uint32_t dSeedResult;
     if (nMax <= nMin) {
       return nMin;

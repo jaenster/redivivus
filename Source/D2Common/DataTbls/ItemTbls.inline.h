@@ -42,7 +42,7 @@ __attribute__((noinline)) inline D2SetItemsTxt * __fastcall GetSetItemsLine(int3
 
 #ifndef D2_DEFINED_INLINE_00483470
 #define D2_DEFINED_INLINE_00483470
-__attribute__((noinline)) inline D2UniqueItemsTxt * __fastcall INV_GetUniqueItemsTxtLine(int32_t nFileIndex) {
+inline D2UniqueItemsTxt * __fastcall INV_GetUniqueItemsTxtLine(int32_t nFileIndex) {
     if (nFileIndex >= 0 && nFileIndex < ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize) {
       return ITEMS::Items::sgptDataTable->pTxtUniqueItems + nFileIndex;
     }

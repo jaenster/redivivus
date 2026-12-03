@@ -208,7 +208,7 @@ namespace D2Common { namespace DATATBLS { namespace ItemTbls {
 // Function declarations
 __declspec(noinline) inline struct D2SetsTxt * __fastcall GetSetsLine(int32_t nSetId);
 __declspec(noinline) inline struct D2SetItemsTxt * __fastcall GetSetItemsLine(int32_t nSetItemId);
-__declspec(noinline) inline struct D2UniqueItemsTxt * __fastcall INV_GetUniqueItemsTxtLine(int32_t nFileIndex);
+inline struct D2UniqueItemsTxt * __fastcall INV_GetUniqueItemsTxtLine(int32_t nFileIndex);
 // Returns the items.txt table record - the 32 bytes at 0096ca58 holding {nSize, pItems, pWeapons, nWeaponsSize, pArmor, nArmorSize, pMisc, nMiscSize}, not a lone int.
 // Callers index the whole record off the return: ITEMDROP_RollNormalItemClass at 00555fcc reads [ESI+8], [ESI+4] and [ESI+0x10]; SUNITPROXY_BuildNpcItemTables at 00536d79 reads [EDI] and [EDI+4]. With only nSize named the emitter produced eight independent globals whose relative layout the linker chooses, so every member past the first was garbage - and this record drives which items a vendor's stock is built from.
 struct D2ItemsTableStrc * __stdcall TXT_Items_GetSize();

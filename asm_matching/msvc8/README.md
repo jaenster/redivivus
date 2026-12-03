@@ -502,9 +502,23 @@ asm_matching/msvc8/oracle abcompare asm_matching/msvc8/evidence/audit.tsv \
     asm_matching/msvc8/build/experiment-sp1-<hash>/audit.tsv
 ```
 
-A flag that a module was built with goes into `flags.tsv` (path prefix, extra
-flags, the evidence), never into the defaults; changing a row recompiles
-exactly the TUs it covers.
+A flag that a module was built with goes into `flags.tsv`, never into the
+defaults: a `module` row (the module, its extra flags, the evidence) applies to
+every TU of that original module, as its project's settings did; a `unit` row
+files a path prefix under another original module than `Source/modules.cmake`
+does (zlib, its own library inside Storm's tree). A flag for one file alone is
+not a module's setting and has no row. Changing a row recompiles exactly the
+TUs it covers.
+
+A module row with `/GL` compiles its TUs to IL (`<tu>.il.obj`), and the build
+then links every such object `/LTCG` together, as the executable's one link
+did, and cuts the generated code back into one object per TU (`<tu>.obj`,
+`zig/src/ltcg.zig`): functions become COMDAT sections, fixups and rel32 calls
+become relocations against the symbols at their targets. The other objects'
+references are referenced from outside the link, so a function only the
+module calls is the one whose convention the code generator may change. No
+module row has `/GL` today: evidence/flags.md ("/GL (LTCG) per module") has
+the measurement.
 
 An experiment builds in `build/experiment-<compiler>-<hash>/`, is audited with
 the baseline's function map (same pairs, other code) and writes its audit

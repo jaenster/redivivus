@@ -139,6 +139,7 @@ int main() {
     uint16_t* pwszFmtTwo = pFar + 0x200;
     uint16_t* pwszSecond = pFar + 0x300;
     uint16_t* pFarDst = pFar + 0x1000;      // a far destination for the stack sources
+    const size_t nFarDstChars = 0x100;      // what the stack-source checks below may write there
     Widen(pwszFmtKey, " (%s)");
     Widen(pwszKeyName, "Shift+C");
     Widen(pwszFmtTwo, "%s hits %s for %d (%u%%)");
@@ -160,7 +161,7 @@ int main() {
     uint16_t wszStackArg[32];
     Widen(wszStackFmt, "%s is level %d, %u gold, 100%%");
     Widen(wszStackArg, "Sorceress");
-    memset(pFarDst, 0xcc, 0x200);
+    memset(pFarDst, 0xcc, nFarDstChars * sizeof(*pFarDst));
     UNICODE_FormatWideString(100, pFarDst, wszStackFmt, wszStackArg, 99, 4000000000u);
     CHECK_WIDE(pFarDst, "Sorceress is level 99, 4000000000 gold, 100%", "stack pieces into a far buffer");
 
