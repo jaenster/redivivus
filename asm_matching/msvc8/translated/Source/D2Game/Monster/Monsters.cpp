@@ -3941,7 +3941,8 @@ void __fastcall MONSTER_RecalculateCombatStats(D2UnitStrc * pUnit, int32_t eMode
       return;
     }
 
-    int anPetDamage[3] = {0};
+    int anPetDamage[3];
+    memset(anPetDamage, 0, sizeof(anPetDamage));
     vc8_thiscall(SKILLS::SkillsServer::SKILLS_CalcPetSkillDamage)(pUnit, anPetDamage);
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit, 1);
     if (!pStatList) {
