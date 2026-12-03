@@ -229,7 +229,7 @@ void __fastcall SUNITNPC_InitNpcInventory(::SGAMEDATA * pGame, int32_t nNpcClass
       } while (nNameFirst + nSlot <= nNameLast);
     }
 
-    for (nNameFirst = 0; nNameFirst < 10; ++nNameFirst) {
+    for (int nPick = 0; nPick < 10; ++nPick) {
       int nSlot = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nHirelingCount);
       const int nStartSlot = nSlot;
       for (;;) {
