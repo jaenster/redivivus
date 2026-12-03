@@ -647,10 +647,7 @@ BOOL __stdcall RENDERER_D3D_DestroyWindow() {
 }
 
 BOOL __stdcall RENDERER_D3D_InitializeCutsceneMode() {
-    if (g_bDeviceInitialized) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7cb);
-      exit(-1);
-    }
+    D2_ASSERT(!(g_bDeviceInitialized), 0x7cb);
 
     RENDERER_nWindowWidth = 640;
     RENDERER_nWindowHeight = 480;
@@ -1528,10 +1525,7 @@ BOOL __fastcall Initialize(HINSTANCE hInstance) {
     static unsigned int gnD3DAdapterIndex; D2_STATIC_GUARD_BSS(gnD3DAdapterIndex, "D2Direct3D::Renderer::Initialize::gnD3DAdapterIndex");
 
     D2SystemInfoStrc* pSystemInfo = Fog::Source::SFile::SFILE_GetGlobalPointer();
-    if (!pSystemInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x408);
-      exit(-1);
-    }
+    D2_ASSERT(pSystemInfo, 0x408);
     if (pSystemInfo->eOSType == 1) {
       return 0;
     }

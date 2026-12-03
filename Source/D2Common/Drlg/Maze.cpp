@@ -95,10 +95,7 @@ BOOL __fastcall DRLGMAZE_IsPresetSingleFile(D2DrlgLevelStrc * pDrlgMap) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c);
       exit(-1);
     } else {
-      if (!pDrlgMap->pDrlgLevelData.pTxtLvlMaze) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e);
-        exit(-1);
-      }
+      D2_ASSERT(pDrlgMap->pDrlgLevelData.pTxtLvlMaze, 0x1e);
 
       return (uint32_t)(pDrlgMap->pDrlgLevelData.pTxtLvlMaze->Rooms[pDrlgMap->pDrlg->nDifficulty] == 1);
     }
@@ -657,10 +654,7 @@ static void DRLGMAZE_PlaceAct5LavaPresets(D2DrlgLevelStrc * pLevel) {
 }; D2_STATIC_GUARD(gaAct5LavaPresets, "D2Common::Drlg::Maze::DRLGMAZE_PlaceAct5LavaPresets::gaAct5LavaPresets");
     D2RoomExStrc* pSourceRoom = pLevel->pRoomExFirst;
     int32_t nSet = 2 * (D2_SeedRoll(&pSourceRoom->sSeed) & 3);
-    if (nSet >= 7) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 683);
-      exit(-1);
-    }
+    D2_ASSERT(!(nSet >= 7), 683);
 
     uint32_t* pSet = &gaAct5LavaPresets[nSet * 3];
     DRLGMAZE_AllocRoomExAndPickPreset(pSourceRoom, (eDrlgDirection)pSet[1], pSet[0], pSet[2], 1);
@@ -2243,10 +2237,7 @@ static void ReplaceRooms(D2DrlgLevelStrc * pLevel) {
     if (pLevel->eD2LevelId != 0x7b) {
       return;
     }
-    if (nRoll == nRollMod3) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5fc);
-      exit(-1);
-    }
+    D2_ASSERT(nRoll != nRollMod3, 0x5fc);
 
     ReplaceRoom(pLevel, gaDrlgRoomReplacementsB + nRoll, &nRoll);
 }

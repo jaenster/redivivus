@@ -141,14 +141,8 @@ void __fastcall MONSTER_SendUpdateToClient(::SGAMEDATA * pGame, D2UnitStrc * pUn
     uint8_t byExtraParam = 0;
     uint8_t byExtraParam2 = 0;
     uint8_t byStepNum = 0;
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd4);
-      exit(-1);
-    }
-    if (!pClientSide) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd5);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xd4);
+    D2_ASSERT(pClientSide, 0xd5);
 
     eD2MonsterAnimMode eAnimMode = pUnit->eAnimMode.ePlayerMode;
     const int* pModeFields = &gaUnitModeUpdateFields[eAnimMode * 6];
@@ -162,10 +156,7 @@ void __fastcall MONSTER_SendUpdateToClient(::SGAMEDATA * pGame, D2UnitStrc * pUn
     }
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    if (!pDynamicPath) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe6);
-      exit(-1);
-    }
+    D2_ASSERT(pDynamicPath, 0xe6);
 
     int byMoveParam2;
     uint32_t wTargetX;

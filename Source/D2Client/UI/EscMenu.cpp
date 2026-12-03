@@ -59182,14 +59182,8 @@ void __fastcall ESCMENU_LoadLocalizedImages(int * pMenuHeader, D2EscMenuItemStrc
     int nItemIndex;
     char szLangAbbrev[4];
     uint32_t nSubImageCount;
-    if (!pMenuHeader) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e8);
-      exit(-1);
-    }
-    if (!pMenuTable) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e9);
-      exit(-1);
-    }
+    D2_ASSERT(pMenuHeader, 0x4e8);
+    D2_ASSERT(pMenuTable, 0x4e9);
 
     szImagePath[0] = '\0';
     memset(szImagePath + 1, 0, 0x103);
@@ -59209,19 +59203,13 @@ void __fastcall ESCMENU_LoadLocalizedImages(int * pMenuHeader, D2EscMenuItemStrc
           pMenuTable[nItemIndex].pDC6Main = pLoadedDC6;
           if (nSubImageCount == 1) {
             nSubImageCount = pMenuTable[nItemIndex].nSubImageCount;
-            if (nSubImageCount <= 0 || nSubImageCount > 4) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4fe);
-              exit(-1);
-            }
+            D2_ASSERT(!(nSubImageCount <= 0 || nSubImageCount > 4), 0x4fe);
 
             nSubImageIndex = 0;
             if (nSubImageCount > 0) {
               pSubImagePath = pMenuTable[nItemIndex].szSubImage1Path;
               do {
-                if (*pSubImagePath == '\0') {
-                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x501);
-                  exit(-1);
-                }
+                D2_ASSERT(*pSubImagePath != '\0', 0x501);
 
                 sprintf(szImagePath, "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, pSubImagePath);
                 pLoadedDC6 = Core::Archive::IMAGE_LoadDC6Ex(szImagePath, 0);
@@ -59310,14 +59298,8 @@ void __stdcall ESCMENU_Initialize() {
 // Frees all DC6 images loaded for an escape menu table. Iterates through menu items and calls DC6_FreeAndDelete on main image and all sub-images, zeroing the pointers after freeing.
 // 1.14d mac: 000da00c
 void __fastcall ESCMENU_FreeLoadedImages(int * pnItemCount, D2EscMenuItemStrc * pMenuTable) {
-    if (!pnItemCount) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x558);
-      exit(-1);
-    }
-    if (!pMenuTable) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x559);
-      exit(-1);
-    }
+    D2_ASSERT(pnItemCount, 0x558);
+    D2_ASSERT(pMenuTable, 0x559);
 
     for (int i = 0; i < *pnItemCount; i++) {
       if (pMenuTable[i].pDC6Main) {
@@ -59325,10 +59307,7 @@ void __fastcall ESCMENU_FreeLoadedImages(int * pnItemCount, D2EscMenuItemStrc * 
         pMenuTable[i].pDC6Main = nullptr;
       }
       if (pMenuTable[i].nMenuItemType == 1) {
-        if (!((uint32_t)pMenuTable[i].nSubImageCount > 0 && (uint32_t)pMenuTable[i].nSubImageCount <= 4)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x565);
-          exit(-1);
-        }
+        D2_ASSERT((uint32_t)pMenuTable[i].nSubImageCount > 0 && (uint32_t)pMenuTable[i].nSubImageCount <= 4, 0x565);
 
         for (uint32_t j = 0; j < pMenuTable[i].nSubImageCount; j++) {
           if (pMenuTable[i].pDC6SubImages[j]) {
@@ -59535,10 +59514,7 @@ void __stdcall DRAW_EscMenu() {
       exit(-1);
     } else {
       DRAWMODE eDrawMode;
-      if (!gpEscMenuCurrentTable) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x64c);
-        exit(-1);
-      }
+      D2_ASSERT(gpEscMenuCurrentTable, 0x64c);
 
       nMouseX = Cursor::GetMouseX();
       nMouseY = Cursor::GetMouseY();

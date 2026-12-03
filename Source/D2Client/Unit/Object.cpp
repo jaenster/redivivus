@@ -383,10 +383,7 @@ void __fastcall AllocObjectData(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t 
           eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
           nAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
           eLevelId = D2Common::DUNGEON::Dungeon::GetTownLevelIdFromActNo(nAct);
-          if ((int)eLevelId > 0xff) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x95);
-            exit(-1);
-          }
+          D2_ASSERT(!((int)eLevelId > 0xff), 0x95);
 
           pUnit->pUnitData.pUnitDataObject->nShrineId = (uint8_t)eLevelId;
           break;
@@ -631,10 +628,7 @@ static void OBJECT_UpdateAnimation(D2UnitStrc * pUnit) {
 // Sets an object unit's animation mode and recomputes its collision/targetable/shadow state (used for portals and other interactive objects). nNewAnimMode (0..7) selects the new ObjectAnimMode; handles special transitions (open<->close, death->operate) using the ObjectsTxt FrameCnt/Start frame tables. Toggles UNITFLAG_TARGETABLE from bTargetable, blocks or removes the unit's collision path on the relevant mode changes, reloads the unit COF, sets the starting GFX frame, and finally sets/clears UNITFLAG_DRAWSHADOW from the ObjectsTxt BlocksLight table for the current mode. Halts if nNewAnimMode > 7.
 static void __stdcall OBJECT_HandlePortalOpen(int32_t bTargetable, int32_t nNewAnimMode, D2UnitStrc * pUnit) {
     D2ObjectsTxt* pTxtLine = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine;
-    if (nNewAnimMode >= 8) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x210);
-      exit(-1);
-    }
+    D2_ASSERT(!(nNewAnimMode >= 8), 0x210);
 
     uint32_t nOpenFrames = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->FrameCnt[eD2ObjectAnimMode_ns::Operating];
     uint32_t nCloseFrames = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->FrameCnt[eD2ObjectAnimMode_ns::Special1];
@@ -862,10 +856,7 @@ void __fastcall OBJECT_SpawnChokingGasGrid(D2UnitStrc * pUnit, D2UnitStrc * pPla
 
 void __fastcall OBJECT_UpdateShrineOverlay(D2UnitStrc * pUnit, D2ShrinesTxt * pShrinesTxt) {
     uint32_t nShrineCode = (uint32_t)pShrinesTxt->nCode;
-    if ((int)nShrineCode >= nShrineDispatchTableSize) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x337);
-      exit(-1);
-    }
+    D2_ASSERT(!((int)nShrineCode >= nShrineDispatchTableSize), 0x337);
 
     D2ShrineDispatchEntryStrc* t2_r0 = &aShrineDispatchTable[nShrineCode];
     if (t2_r0->nOverlayIdActive != -1) {
@@ -892,10 +883,7 @@ static void __stdcall OBJECT_PlayShrineSound(D2UnitStrc * pUnit, D2UnitStrc * pS
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34d);
       exit(-1);
     } else {
-      if (!((int)(uint32_t)pShrinesTxt->nCode < nShrineDispatchTableSize)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34e);
-        exit(-1);
-      }
+      D2_ASSERT((int)(uint32_t)pShrinesTxt->nCode < nShrineDispatchTableSize, 0x34e);
 
       D2ShrineDispatchEntryStrc* t2_r0 = &aShrineDispatchTable[pShrinesTxt->nCode];
       if (t2_r0->nSoundId == SOUND_NONE) {
@@ -941,10 +929,7 @@ static void OBJECT_DispatchShrineClientFunc(D2UnitStrc * pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37a);
       exit(-1);
     } else {
-      if (!((int)(uint32_t)pShrinesTxt->nCode < nShrineDispatchTableSize)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37b);
-        exit(-1);
-      }
+      D2_ASSERT((int)(uint32_t)pShrinesTxt->nCode < nShrineDispatchTableSize, 0x37b);
 
       D2ShrineDispatchEntryStrc* t2_r0 = &aShrineDispatchTable[pShrinesTxt->nCode];
       if (!t2_r0->fpClientOverlayUpdate) {
@@ -967,10 +952,7 @@ void __fastcall SetShrineTextInfo(D2UnitStrc * pUnit) {
 void __fastcall ObjectMessage(int32_t eMessageType, D2UnitStrc * pUnit, D2ServerMessageHandleStrc * pMessage) {
     BOOL BVar1;
     if (eMessageType != 3) {
-      if (eMessageType != 0x15) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39c);
-        exit(-1);
-      }
+      D2_ASSERT(eMessageType == 0x15, 0x39c);
 
       OBJECT_DispatchShrineServerActivate((int*)pMessage, pUnit);
       return;
@@ -1374,10 +1356,7 @@ bool __fastcall OBJECT_ClientFn_Zoo(D2UnitStrc * pUnit) {
 bool __fastcall OBJECT_ExecuteClientFunction(D2UnitStrc * pUnit) {
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
     eD2ObjectClientFn byClientFn = pObjectsTxt->ClientFn;
-    if (byClientFn >= sizeof(gpObjectClientFunctionDispatchTable) / sizeof(gpObjectClientFunctionDispatchTable[0])) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x546);
-      exit(-1);
-    }
+    D2_ASSERT(!(byClientFn >= sizeof(gpObjectClientFunctionDispatchTable) / sizeof(gpObjectClientFunctionDispatchTable[0])), 0x546);
     if (byClientFn != OBJCLIENTFN_NONE) {
       bool bResult;
       bResult = (*gpObjectClientFunctionDispatchTable[byClientFn])(pUnit);
@@ -1388,25 +1367,16 @@ bool __fastcall OBJECT_ExecuteClientFunction(D2UnitStrc * pUnit) {
 }
 
 void __fastcall WAYPOINT_HandleActivation(uint8_t * pMessage) {
-    if (!pMessage) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x556);
-      exit(-1);
-    }
+    D2_ASSERT(pMessage, 0x556);
 
     D2UnitStrc* pUnit = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pMessage + 3), UNIT_OBJECT);
     if (!pUnit) {
       return;
     }
-    if (pUnit->nClassId != 0x3b && pUnit->nClassId != 0x3c) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x560);
-      exit(-1);
-    }
+    D2_ASSERT(!(pUnit->nClassId != 0x3b && pUnit->nClassId != 0x3c), 0x560);
 
     uint8_t nWaypointId = pMessage[2];
-    if (nWaypointId > 0xff) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x562);
-      exit(-1);
-    }
+    D2_ASSERT(!(nWaypointId > 0xff), 0x562);
 
     pUnit->pUnitData.pUnitDataObject->nShrineId = nWaypointId;
     uint8_t byPortalFlags = D2Common::Units::GetObjectPortalFlags(pUnit);

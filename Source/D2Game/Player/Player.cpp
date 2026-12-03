@@ -106,10 +106,7 @@ void __fastcall PLAYERDATA_FreeInteractions(::SGAMEDATA * pGame, D2UnitStrc * pU
 // 1.14d mac: 001f6ec7
 void __fastcall STRUCT_FillPlayerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t dwUnitGUID) {
     D2SkillListStrc* pSkillsList;
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0x47);
 
     pUnit->eUnitFlags |= UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
     pUnit->nUnitGUID = dwUnitGUID;
@@ -208,10 +205,7 @@ static uint32_t __stdcall PLAYER_PlaceItemInInventory(::SGAMEDATA * pGame, int32
       exit(-1);
     } else {
       int bItemPlaced;
-      if (!pUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb5);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit, 0xb5);
 
       D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pUnit2, INVPAGE_INVENTORY);
       nErrorLine = pUnit2->nUnitGUID;
@@ -229,10 +223,7 @@ static BOOL __stdcall PLAYER_EquipItemToBodyLoc(::SGAMEDATA * pGame, D2UnitStrc 
       exit(-1);
     } else {
       DWORD nItemGUID_00;
-      if (!pUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 199);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit, 199);
 
       nItemGUID_00 = pUnit2->nUnitGUID;
       pResultOut = &dwEquipResultOut;
@@ -250,10 +241,7 @@ static uint32_t __stdcall PLAYER_PlaceItemInBelt(::SGAMEDATA * pGame, int32_t bA
       exit(-1);
     } else {
       DWORD nItemGUID;
-      if (!pUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit, 0xd9);
 
       nItemGUID = pUnit2->nUnitGUID;
       pnBeltSlot = &bAutoPlace;
@@ -337,14 +325,8 @@ void __fastcall PLAYER_CreateStarterItems(::SGAMEDATA * pGame, D2UnitStrc * pUni
       D2Common::ITEMS::Items::SetBodyLoc(pNewItem, pCharItem->nBodyLoc);
       nLine = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_beltable(pNewItem);
       if (nLine) {
-        if (!pNewItem) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8);
-          exit(-1);
-        }
-        if (!pUnit) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9);
-          exit(-1);
-        }
+        D2_ASSERT(pNewItem, 0xd8);
+        D2_ASSERT(pUnit, 0xd9);
 
         eItemUnitType = pNewItem->eUnitType;
         if (eItemUnitType == UNIT_OBJECT || (int)eItemUnitType > 3 && (int)eItemUnitType <= 5) {
@@ -426,10 +408,7 @@ void __fastcall PLAYER_SendAllItemsToClient(D2UnitStrc * pUnit, D2ClientStrc * p
     D2UnitStrc* pCarriedItem;
     D2UnitStrc* pOwnerUnit;
     int32_t nLine;
-    if (!pUnit->pInventory) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x187);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit->pInventory, 0x187);
 
     for (pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory); pItem; pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItem)) {
       pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
@@ -482,10 +461,7 @@ int32_t __fastcall GetPlayerTradeTickOrBusy(D2UnitStrc * pPlayer) {
 // 1.14d mac: 001f7953
 void __fastcall PLAYER_ClearCutsceneFlag(D2UnitStrc * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!pPlayerData->bCutscenePending) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c7);
-      exit(-1);
-    }
+    D2_ASSERT(pPlayerData->bCutscenePending, 0x1c7);
 
     pPlayerData->bCutscenePending = 0;
 }
@@ -564,10 +540,7 @@ void __fastcall PLAYER_CancelInteraction(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 // 1.14d mac: 001f7c58
 void __fastcall PLAYER_PlaceCorpse(::SGAMEDATA * pGame, D2RoomStrc * pRoom, DWORD dwPlayerId, POINT * pPoint) {
     int32_t nLine;
-    if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21f);
-      exit(-1);
-    }
+    D2_ASSERT(pRoom, 0x21f);
 
     D2Common::Collision::GetFreeCoordinates_WithIncrementValue(pRoom, pPoint, 2, 0x9c19, 4);
     D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, dwPlayerId);
@@ -600,10 +573,7 @@ void __fastcall PLAYER_SetUniqueId(D2UnitStrc * pUnit, uint32_t dwUniqueId) {
     } else {
       D2UnitDataPlayerStrc* pPlayerData;
       pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-      if (!pPlayerData) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x243);
-        exit(-1);
-      }
+      D2_ASSERT(pPlayerData, 0x243);
 
       pPlayerData->dwUniqueId = dwUniqueId;
       return;
@@ -618,10 +588,7 @@ uint32_t __fastcall GetPlayerUniqueId(D2UnitStrc * pUnit) {
     } else {
       D2UnitDataPlayerStrc* pPlayerData;
       pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-      if (!pPlayerData) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x250);
-        exit(-1);
-      }
+      D2_ASSERT(pPlayerData, 0x250);
 
       return pPlayerData->dwUniqueId;
     }
@@ -639,10 +606,7 @@ void __fastcall PLAYER_DestroyPortalPair(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     } else {
       D2UnitDataPlayerStrc* pPlayerData;
       pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-      if (!pPlayerData) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25d);
-        exit(-1);
-      }
+      D2_ASSERT(pPlayerData, 0x25d);
 
       pPortal = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pPlayerData->dwUniqueId);
       if (!(pPortal && pPortal->nClassId == 0x3b)) {

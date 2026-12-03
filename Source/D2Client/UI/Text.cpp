@@ -2384,10 +2384,7 @@ void __stdcall TEXT_FreeAllScreenMessages(D2ScreenMessageListStrc * pList) {
 
       pList->pHead = 0;
     }
-    if ((uint16_t)nCount != pList->nCount) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6cd);
-      exit(-1);
-    }
+    D2_ASSERT((uint16_t)nCount == pList->nCount, 0x6cd);
 
     pList->nCount = 0;
     return;
@@ -2415,10 +2412,7 @@ static BOOL TEXT_DrawScrollingTextBox(D2TextBoxStrc * ppwszText) {
     int nSingleLineY;
     int nTopCropHeight;
     int nLastVisibleLine;
-    if (!ppwszText) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70d);
-      exit(-1);
-    }
+    D2_ASSERT(ppwszText, 0x70d);
 
     int32_t nPrevFont;
     nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(8);
@@ -3038,10 +3032,7 @@ void __fastcall TEXT_PrintGameString(uint16_t * wMessage, uint8_t nColor) {
         pTailMsg = pTailMsg->pNext;
         nQueued++;
       }
-      if (nQueued != gTextState.tScreenMessagesMaybe.nCount - 1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd6c);
-        exit(-1);
-      }
+      D2_ASSERT(!(nQueued != gTextState.tScreenMessagesMaybe.nCount - 1), 0xd6c);
 
       pTailMsg->pNext = pNewMsg;
     } else {
@@ -3142,10 +3133,7 @@ void __fastcall TEXT_PrintPartyMessage(uint16_t * wszText, uint8_t byColor) {
         } while (*ppNextMsg);
       }
 
-      if ((uint16_t)nMsgCount != gTextState.tScreenPartyMessages.nCount - 1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdf1);
-        exit(-1);
-      }
+      D2_ASSERT(!((uint16_t)nMsgCount != gTextState.tScreenPartyMessages.nCount - 1), 0xdf1);
 
       pTailMsg->pNext = pNewMsg;
     } else {
@@ -3334,20 +3322,14 @@ void __fastcall TEXT_HandleEventMessagePacket(D2Packet0x5aEventStructure * pMess
         D2Lang::Unicode::UNISYS::AppendToBuffer(wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0xfcc));
         break;
       case 0:
-        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(0xe37)) >= 0x104) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x114c);
-          exit(-1);
-        }
+        D2_ASSERT(!(D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(0xe37)) >= 0x104), 0x114c);
 
         D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszName, pMessageCtx->szName1, 0x10);
         D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszMessage, wszName);
         D2Lang::Unicode::UNISYS::AppendToBuffer(wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0xe37));
         break;
       case 1:
-        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(0xe38)) >= 0x104) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1152);
-          exit(-1);
-        }
+        D2_ASSERT(!(D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(0xe38)) >= 0x104), 0x1152);
 
         D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszName, pMessageCtx->szName1, 0x10);
         D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszMessage, wszName);
@@ -3358,10 +3340,7 @@ void __fastcall TEXT_HandleEventMessagePacket(D2Packet0x5aEventStructure * pMess
           break;
         }
 
-        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(0xe39)) >= 0x104) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x115c);
-          exit(-1);
-        }
+        D2_ASSERT(!(D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(0xe39)) >= 0x104), 0x115c);
 
         D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszName, pMessageCtx->szName1, 0x10);
         if (strlen(pMessageCtx->szName2)) {
@@ -3375,10 +3354,7 @@ void __fastcall TEXT_HandleEventMessagePacket(D2Packet0x5aEventStructure * pMess
         D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x132, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0xe39), wszName);
         break;
       case 3:
-        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(0xe3a)) >= 0x104) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x116a);
-          exit(-1);
-        }
+        D2_ASSERT(!(D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(0xe3a)) >= 0x104), 0x116a);
 
         D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszName, pMessageCtx->szName1, 0x10);
         if (strlen(pMessageCtx->szName2)) {
@@ -3392,30 +3368,21 @@ void __fastcall TEXT_HandleEventMessagePacket(D2Packet0x5aEventStructure * pMess
         D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x132, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0xe3a), wszName);
         break;
       case 4:
-        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(0xe3d)) >= 0x104) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1178);
-          exit(-1);
-        }
+        D2_ASSERT(!(D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(0xe3d)) >= 0x104), 0x1178);
 
         D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszName, pMessageCtx->szName1, 0x10);
         D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszMessage, wszName);
         D2Lang::Unicode::UNISYS::AppendToBuffer(wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0xe3d));
         break;
       case 13:
-        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(0xe44)) >= 0x104) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x117e);
-          exit(-1);
-        }
+        D2_ASSERT(!(D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(0xe44)) >= 0x104), 0x117e);
 
         D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszName, pMessageCtx->szName1, 0x10);
         D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszMessage, wszName);
         D2Lang::Unicode::UNISYS::AppendToBuffer(wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0xe44));
         break;
       case 5:
-        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(0xe3e)) >= 0x104) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1184);
-          exit(-1);
-        }
+        D2_ASSERT(!(D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(0xe3e)) >= 0x104), 0x1184);
 
         D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszName, pMessageCtx->szName1, 0x10);
         D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszMessage, wszName);
@@ -6005,10 +5972,7 @@ void __stdcall TEXT_DrawQuestScrollAnimation(int32_t bDraw) {
 
         uint16_t nLineValue = gnQuestScrollLine[nFrameIdx];
         if (nLineValue < 6) {
-          if (nLineValue >= 5) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1673);
-            exit(-1);
-          }
+          D2_ASSERT(!(nLineValue >= 5), 0x1673);
 
           D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaTextDrawAnimPos[nLineValue * 2] + Inv::gnPanelOffsetX, gaTextDrawAnimPos[nLineValue * 2 + 1] - Inv::gnPanelOffsetY, -1, eDrawMode, nullptr);
           D2GfxDataStrc sOverlay;
@@ -6582,10 +6546,7 @@ int __stdcall TEXT_HandleEscapeKey() {
         gTextState.pTextDismissCallback = 0;
         return 0;
       }
-      if (!gpStaticTextPopup) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x947);
-        exit(-1);
-      }
+      D2_ASSERT(gpStaticTextPopup, 0x947);
 
       TEXT_FreeTextBox(gpStaticTextPopup);
       D2_FREE_AT(gpStaticTextPopup, ".\\UI\\text.cpp", 0x949);
@@ -6803,7 +6764,7 @@ void __fastcall TEXT_DrawMessageLogAndOverhead(D2GameViewStrc * pGameView) {
       }
     }
     if (gTextState.bTextStaticPopupActive) {
-      gTextState.pTextStaticPopupBox ? (void)0 : (Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd02), exit(-1));
+      D2_ASSERT(gTextState.pTextStaticPopupBox, 0xd02);
       BOOL bPopupAlive = 1;
       if (gdwTextPopupExpireTime < GetTickCount()) {
         bPopupAlive = 0;
@@ -6898,10 +6859,7 @@ void __fastcall TEXT_ShowNpcDialog(D2UnitStrc * pUnit, uint16_t wDialogStringId,
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(8);
     uint16_t* pwszDialogText = D2Lang::StrTable::strtable::GetLocaleString(wDialogStringId);
     gpTextScrollingBox = TEXT_AllocTextBox(pwszDialogText, 2);
-    if (!gpTextScrollingBox) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1024);
-      exit(-1);
-    }
+    D2_ASSERT(gpTextScrollingBox, 0x1024);
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
     Sound::SOUND_DebugPrintChannels();
@@ -6958,10 +6916,7 @@ void __fastcall TEXT_ShowScrollingText(uint16_t wDialogStringId, int32_t bAlignT
     gTextState.bTextScrollBoxAnimating = 0;
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(8);
     gpTextScrollingBox = TEXT_AllocTextBox(D2Lang::StrTable::strtable::GetLocaleString(wDialogStringId), 2);
-    if (!gpTextScrollingBox) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1063);
-      exit(-1);
-    }
+    D2_ASSERT(gpTextScrollingBox, 0x1063);
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
     gpTextScrollingBox->nState = 0;

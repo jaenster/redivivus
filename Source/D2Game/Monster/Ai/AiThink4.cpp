@@ -2901,10 +2901,7 @@ void __fastcall AI_Function0_AttachedCasterInit(::SGAMEDATA * pGame, D2UnitStrc 
     eD2UnitType eUnitType;
     D2AiGeneralStrc* pAiGeneral;
     D2UnitStrc* pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
-    if (!pOwnerUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe17);
-      exit(-1);
-    }
+    D2_ASSERT(pOwnerUnit, 0xe17);
 
     uint32_t DVar1;
     eUnitType = pOwnerUnit->eUnitType;
@@ -5081,10 +5078,7 @@ BOOL __fastcall AI_IsTargetWithinBossRange(D2UnitStrc * pSource, D2UnitStrc * pT
 // Monster AI target selection: scans all candidate units to pick the highest-"risk" (threat) target for pUnit. Iterates the game's 8 player/unit node buckets (pGame->pUnitNodes), applying caller-supplied filter callback pUnit2 to each player candidate and scoring live (non-dead) candidates via CalculateRiskAncientsAndDiablo (Ancients/Diablo-aware weighting); tracks the best target and its risk. After the player buckets it also scans monster nodes in the same act, and if the best monster is very close (collision distance <5) but not in melee range, it path-tests toward it and may prefer it. Writes the winning risk score to *param_1_00 and a count to *param_2_00; returns the chosen D2UnitStrc* target. Halts (unrecoverable) if pUnit2 is null or a player node holds a non-player.
 // 1.14d mac: 002a7cf7
 D2UnitStrc * __fastcall SelectTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int * pBestRisk, int * pCandidateCount, D2MonsterAiCmdStrc * pAi, fpAiTargetPredicate pUnit2) {
-    if (!pUnit2) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37a);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit2, 0x37a);
 
     D2Common::Units::UNITS_GetRoom(pUnit);
     D2UnitStrc* pBestTarget = nullptr;
@@ -5097,10 +5091,7 @@ D2UnitStrc * __fastcall SelectTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, in
     const eAct eUnitAct = pUnit->nAct;
     for (int nNodeListIdx = 0; nNodeListIdx < 8; ++nNodeListIdx) {
       if (pNode) {
-        if (!pNode->pUnit || pNode->pUnit->eUnitType != UNIT_PLAYER) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x395);
-          exit(-1);
-        }
+        D2_ASSERT(!(!pNode->pUnit || pNode->pUnit->eUnitType != UNIT_PLAYER), 0x395);
 
         D2UnitStrc* pCandidate = pNode->pUnit;
         if (pUnit2(pUnit, pCandidate)) {
@@ -7851,10 +7842,7 @@ void __fastcall AITHINK_Fn1_Totem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
 }
 
 void __fastcall AI_SetStoredPosition(D2AiParamStrc * pAiParam, intptr_t nParam, int32_t nX, int32_t nY) {
-    if (!nParam) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13b6);
-      exit(-1);
-    }
+    D2_ASSERT(nParam, 0x13b6);
 
     *(int32_t*)(nParam + 0x18) = nX;
     *(int32_t*)(nParam + 0x1c) = nY;
@@ -7947,10 +7935,7 @@ void __fastcall AITHINK_Fn1_NpcBarb(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
 // 1.14d mac: 002ae497
 int32_t __fastcall AI_Monster_FindDeadMonsterNearby(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141b);
-      exit(-1);
-    }
+    D2_ASSERT(pRoom, 0x141b);
 
     D2DrlgRoomCoordsStrc roomCoords;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &roomCoords);
@@ -8257,10 +8242,7 @@ BOOL __fastcall AI_SelectTarget_SameLevelFilter(D2UnitStrc * pSelf, D2UnitStrc *
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15ca);
       exit(-1);
     } else {
-      if (!pTarget) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15cb);
-        exit(-1);
-      }
+      D2_ASSERT(pTarget, 0x15cb);
 
       eSelfLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pSelf));
       eTargetLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pTarget));
@@ -8484,10 +8466,7 @@ void __fastcall BaalThroneClearFunc(D2UnitStrc * pUnit, int32_t nMonsterPresetId
     int32_t nErrorCode;
     D2Common::Skills::AddSkill(pUnit, SKILL_BaalMonsterSpawn, 1, 0, ".\\Ai\\AiThink4.cpp", 0x1700);
     D2SkillStrc* pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, SKILL_BaalMonsterSpawn);
-    if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1702);
-      exit(-1);
-    }
+    D2_ASSERT(pSkill, 0x1702);
 
     D2Common::Skills::SKILL_SetParam1(pSkill, nMonsterPresetId);
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);

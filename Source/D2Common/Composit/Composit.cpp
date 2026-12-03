@@ -357,10 +357,7 @@ BOOL __stdcall COMPOSIT_HasWeaponDrawn(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 00139bcb
 uint32_t __stdcall COMPOSIT_GetBodyPartTransform(eD2BodyLocDWORD nBodyIndex, uint8_t * pbyTransforms) {
-    if (!((int)nBodyIndex < 0x10)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x265);
-      exit(-1);
-    }
+    D2_ASSERT((int)nBodyIndex < 0x10, 0x265);
 
     switch (nBodyIndex) {
       case BODYLOC_HEAD:
@@ -514,10 +511,7 @@ void __stdcall COMPOSIT_BuildCofPath(D2UnitStrc * pUnit, uint32_t nPlrClass, uin
 // 1.14d mac: 001399c7
 void __stdcall COMPOSIT_GetCofPathWithTransform(D2UnitStrc * pUnit, LPSTR szText, int * pnWeaponClass, int32_t bBuildFullPath, uint32_t bSpecialHandling, D2InventoryStrc * pInventory, uint32_t nModeOverride) {
     D2UnitStrc* pOrigUnit = pUnit;
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x106);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0x106);
 
     eD2UnitType eUnitType = pUnit->eUnitType;
     uint32_t nClassId = pUnit->nClassId;

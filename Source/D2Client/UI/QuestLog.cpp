@@ -1212,10 +1212,7 @@ static void QUESTLOG_PopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
               sprintf(szNumber, "%d", pTexts[0] == 0xe82 ? gQuestLog.MonstersleftInDenOfEvil : 0);
               D2Lang::UTF8_ConvertToWideChar(wszNumber, szNumber, 9);
               D2Lang::Unicode::UNISYS::STRING_CopyWideString(pEntry->wszDescription, pwszStep);
-              if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszStep) >= 0x118) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4fa);
-                exit(-1);
-              }
+              D2_ASSERT(!(D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszStep) >= 0x118), 0x4fa);
 
               D2Lang::Unicode::UNISYS::AppendToBuffer(pEntry->wszDescription, wszNumber);
             } else {
@@ -1502,10 +1499,7 @@ static bool QUESTLOG_HitTestCloseButton(int32_t nPanelX, int32_t nPanelY) {
 }
 
 static int32_t QUESTLOG_HitTestQuestIcon(int32_t nY, int32_t nX) {
-    if ((uint32_t)gQuestLog.nQuestLogQuestCount > 6) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x738);
-      exit(-1);
-    }
+    D2_ASSERT(!((uint32_t)gQuestLog.nQuestLogQuestCount > 6), 0x738);
 
     int nIconIndex = 0;
     if (gQuestLog.nQuestLogQuestCount <= 0) {

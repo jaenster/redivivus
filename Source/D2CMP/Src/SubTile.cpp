@@ -34,10 +34,7 @@ typedef uint8_t (__stdcall *pfnRGBToPaletteIndex)(uint8_t nRed, uint8_t nGreen, 
 namespace D2CMP::SRC::SubTile {
 
 int __fastcall SUBTILE_CountRunLength(char byRunValue, char * pCur, char * pEnd, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch) {
-    if (pCur >= pEnd) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45);
-      exit(-1);
-    }
+    D2_ASSERT(!(pCur >= pEnd), 0x45);
 
     int nCount = 0;
     do {
@@ -120,10 +117,7 @@ void __fastcall SUBTILE_AllocAndCompress(uint32_t * pRawData, int bIsRaw) {
 
     D2GroundSubTileStrc* pSubTileEntry = D2_NEW_AT(D2GroundSubTileStrc, ".\\SRC\\SubTile.cpp", 0x6e);
     memset(pSubTileEntry, 0, sizeof(D2GroundSubTileStrc));
-    if (nDataLength <= 0xffff) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70);
-      exit(-1);
-    }
+    D2_ASSERT(!(nDataLength <= 0xffff), 0x70);
 
     pSubTileEntry->wDataLength = (uint16_t)nDataLength;
     pSubTileEntry->pPixelData = pPixelData;
@@ -162,10 +156,7 @@ void __fastcall SUBTILE_ConvertToIndexed(D2GroundSubTileStrc * pDstFrame, D2Grou
       } else {
         pDstIdx = (uint8_t*)D2_ALLOC_AT(nAllocSize, ".\\SRC\\SubTile.cpp", 0x90);
         pDstFrame->pPixelData = pDstIdx;
-        if (!pDstIdx) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x91);
-          exit(-1);
-        }
+        D2_ASSERT(pDstIdx, 0x91);
 
         memset(pDstIdx, 0, nAllocSize);
         pDstFrame->wFormat |= 1;
@@ -176,10 +167,7 @@ void __fastcall SUBTILE_ConvertToIndexed(D2GroundSubTileStrc * pDstFrame, D2Grou
           cIndexed = 0;
           if (*pDstIdx != ((uint8_t*)&dwColorKey)[0] || pDstIdx[1] != ((uint8_t*)&dwColorKey)[1] || pDstIdx[2] != ((uint8_t*)&dwColorKey)[2]) {
             cIndexed = (*pfnGetPaletteIndex)(*pDstIdx, pDstIdx[1], pDstIdx[2]);
-            if (!cIndexed) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa1);
-              exit(-1);
-            }
+            D2_ASSERT(cIndexed, 0xa1);
           }
 
           *pSrcRGB = cIndexed;
@@ -197,10 +185,7 @@ char * __stdcall SUBTILE_ConvertRGBToIndexed(char * pSrcRGBData, int nRGBDataSiz
     uint8_t* pSrcRGB;
     size_t nAllocSize = nRGBDataSize / 3;
     uint8_t* pIndexedBuf = (uint8_t*)D2_ALLOC_AT(nAllocSize, ".\\SRC\\SubTile.cpp", 0xd8);
-    if (!pIndexedBuf) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9);
-      exit(-1);
-    }
+    D2_ASSERT(pIndexedBuf, 0xd9);
 
     memset(pIndexedBuf, 0, nAllocSize);
     nRGBDataSize = 0;
@@ -213,10 +198,7 @@ char * __stdcall SUBTILE_ConvertRGBToIndexed(char * pSrcRGBData, int nRGBDataSiz
           cIndexed = 0;
         } else {
           cIndexed = (*pfnGetPaletteIndex)(pSrcRGB[-1], *pSrcRGB, pSrcRGB[1]);
-          if (!cIndexed) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe4);
-            exit(-1);
-          }
+          D2_ASSERT(cIndexed, 0xe4);
         }
 
         *pDstIdx = cIndexed;
@@ -272,10 +254,7 @@ static BOOL SUBTILE_CheckIfIsometricEmpty(uint8_t * pSubTileData) {
 
 static void __stdcall SUBTILE_CompressIsometricShape(D2GroundSubTileStrc * pSubTileEntry, char * pPixelData) {
     char* pWorkBuf = (char*)D2_ALLOC_AT(0x5af, ".\\SRC\\SubTile.cpp", 0x128);
-    if (!pWorkBuf) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x129);
-      exit(-1);
-    }
+    D2_ASSERT(pWorkBuf, 0x129);
 
     memset(pWorkBuf, 0, 0x5af);
     char* pDst = pWorkBuf;
@@ -316,16 +295,10 @@ static void __stdcall SUBTILE_CompressIsometricShape(D2GroundSubTileStrc * pSubT
     }
 
     int nPackedSize = pDst - pWorkBuf;
-    if (nPackedSize >= 0x10000) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x166);
-      exit(-1);
-    }
+    D2_ASSERT(!(nPackedSize >= 0x10000), 0x166);
 
     uint8_t* pPackedData = (uint8_t*)D2_ALLOC_AT(nPackedSize, ".\\SRC\\SubTile.cpp", 0x169);
-    if (!pPackedData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x16a);
-      exit(-1);
-    }
+    D2_ASSERT(pPackedData, 0x16a);
 
     memset(pPackedData, 0, nPackedSize);
     memcpy(pPackedData, pWorkBuf, nPackedSize);
@@ -337,10 +310,7 @@ static void __stdcall SUBTILE_CompressIsometricShape(D2GroundSubTileStrc * pSubT
 
 void __stdcall SUBTILE_ExtractIsometricPixels(D2GroundSubTileStrc * pSubTileEntry, uint8_t * pSrcPixelData) {
     uint8_t* pDst = (uint8_t*)D2_ALLOC_AT(0x100, ".\\SRC\\SubTile.cpp", 0x185);
-    if (!pDst) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x186);
-      exit(-1);
-    }
+    D2_ASSERT(pDst, 0x186);
 
     uint8_t* pPixelBuf = pDst; // steer-ok: the original takes the start pointer before the memset
     memset(pDst, 0, 0x100);
@@ -426,10 +396,7 @@ void __fastcall CELCMP_CompressAllFramesWithColorKey(D2TileLibraryEntryStrc * pS
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ee);
       exit(-1);
     } else {
-      if (!(pSrcCelFile->field14_0x44 & 0x80000)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ef);
-        exit(-1);
-      }
+      D2_ASSERT(pSrcCelFile->field14_0x44 & 0x80000, 0x1ef);
 
       iFrame = 0;
       if (pSrcCelFile->nSubTiles <= 0) {

@@ -2484,10 +2484,7 @@ static void __stdcall INV_FormatItemSpellDescText(D2UnitStrc * pItem, D2ItemsTxt
 static void INV_FormatSocketFillerDesc(uint16_t * wszText) {
     uint16_t* pwszNewline = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
     uint32_t bIsSocketFiller = D2Common::ITEMS::Items::ITEMS_IsA(pItemToDescribe, ITEMTYPE_SocketFiller);
-    if (!bIsSocketFiller) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc43);
-      exit(-1);
-    }
+    D2_ASSERT(bIsSocketFiller, 0xc43);
 
     SkillDesc::SKILLDESC_BuildMagicAffixDesc(pItemToDescribe, wszText, 0x200);
     uint16_t* pwszHeader = D2Lang::StrTable::strtable::GetLocaleString(0x2b48);
@@ -2802,10 +2799,7 @@ BOOL __stdcall INV_IsInteractiveModeEx() {
 }
 
 static void __stdcall INV_CalcGridCellFromMouse(D2UnitStrc * pUnit, int32_t nMouseX, int32_t nMouseY, int32_t * pnCol, int32_t * pnRow, D2InventoryLayout * pGridLayout) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14e8);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0x14e8);
 
     int nCol = (uint32_t)(nMouseX - pGridLayout->left) / pGridLayout->SlotPixelWidth;
     int nRow = (uint32_t)(nMouseY - pGridLayout->top) / pGridLayout->SlotPixelHeigth;
@@ -3559,10 +3553,7 @@ void __stdcall INV_ReturnToShopFromRepair() {
 
 // 1.14d mac: 000b6693
 void __stdcall INV_SetRepairMode() {
-    if (g_nCurrentInventoryPage != 5) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ea1);
-      exit(-1);
-    }
+    D2_ASSERT(g_nCurrentInventoryPage == 5, 0x1ea1);
 
     g_nCurrentInventoryPage = 6;
 }
@@ -3597,10 +3588,7 @@ void __stdcall INV_SetIdentifyMode() {
 
 // 1.14d mac: 000b6759
 void __stdcall INV_ExitIdentifyMode() {
-    if (g_nCurrentInventoryPage != 7) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ed3);
-      exit(-1);
-    }
+    D2_ASSERT(g_nCurrentInventoryPage == 7, 0x1ed3);
 
     INV_EnterShopMode();
 }
@@ -4121,10 +4109,7 @@ void __stdcall INV_HandleShopLeftClick(D2UIMouseMsgStrc * pMsg) {
             }
 
             g_nCurrentInventoryPage = nActionType;
-            if (TypeOfShopMaybe >= 5) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x22e0);
-              exit(-1);
-            }
+            D2_ASSERT(!(TypeOfShopMaybe >= 5), 0x22e0);
 
             wButtonSelection = ((D2NpcShopButtonStrc*)((char*)pButton - 0xa))->wCurrentSelection;
             if (wButtonSelection == 0xe) {
@@ -6561,10 +6546,7 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
     wszNewLine = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
     nLength = 0;
     pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(GetClassIdInline(pUnit));
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x732);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0x732);
 
     eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit);
     if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_RUNEWORD, 0x735, ".\\UI\\inv.cpp")) {
@@ -6715,10 +6697,7 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
           }
 
           nLength += D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr)) + 3;
-          if (nLength >= nSize) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x822);
-            exit(-1);
-          }
+          D2_ASSERT(!(nLength >= nSize), 0x822);
 
           uint16_t wszName[0x200];
           Fog::File::CONTAINER_InitializeBuffer(wszName, sizeof(wszName[0]), _countof(wszName), D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
@@ -6831,10 +6810,7 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
           }
 
           nLength += D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr)) + 3;
-          if (nLength >= nSize) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c5);
-            exit(-1);
-          }
+          D2_ASSERT(!(nLength >= nSize), 0x8c5);
           wsprintf(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x6b2), wszPrefix, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr), wszSuffix, nullptr);
           break;
         }
@@ -6929,10 +6905,7 @@ void __stdcall INV_ShowBookTooltip() {
       eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItemToDescribe);
       if (eItemType == ITEMTYPE_Book) {
         pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pItemToDescribe ? -1 : pItemToDescribe->nClassId);
-        if (!pItemsTxt) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcf5);
-          exit(-1);
-        }
+        D2_ASSERT(pItemsTxt, 0xcf5);
 
         AppendQuanity(wszDescription, pItemToDescribe);
         if (!g_nCurrentInventoryPage) {
@@ -7071,10 +7044,7 @@ void __fastcall ITEM_BuildSetItemTooltip(D2UnitStrc * pUnit) {
     }
 
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pItemToDescribe ? -1 : pItemToDescribe->nClassId);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd56);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0xd56);
 
     D2SetItemsTxt* pSetItemsTxt = D2Common::DATATBLS::ItemTbls::GetSetItemsLine(D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pItemToDescribe));
     if (!pSetItemsTxt) {
@@ -7326,20 +7296,14 @@ void __stdcall INV_ShowTransmogrifyTooltip() {
     }
 
     D2ItemsTxt* pTransmogItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nCurrentItemClassId);
-    if (!pTransmogItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe61);
-      exit(-1);
-    }
+    D2_ASSERT(pTransmogItemsTxt, 0xe61);
 
     {
       {
         uint16_t* pwString;
         aTextHeight[1] = 0;
         pTransmogItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pTransmogItemsTxt->dwTMogType, aTextHeight + 1);
-        if (!pTransmogItemsTxt) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe64);
-          exit(-1);
-        }
+        D2_ASSERT(pTransmogItemsTxt, 0xe64);
 
         pwString = D2Lang::StrTable::strtable::GetLocaleString(0x150b);
         D2Lang::Unicode::UNISYS::STRING_CopyWideString(__frame0.wszTextBuffer, pwString);
@@ -7634,10 +7598,7 @@ void __stdcall LoadItemDesc(D2UnitStrc * pUnit, int32_t bUsePlayer) {
         }
 
         D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pItemToDescribe ? -1 : pItemToDescribe->nClassId);
-        if (!pItemsTxt) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfc2);
-          exit(-1);
-        }
+        D2_ASSERT(pItemsTxt, 0xfc2);
 
         if (D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pItemToDescribe)) {
           INV_FormatQuantityText(pItemsTxt, wszWorkBuf, pItemToDescribe);
@@ -8366,10 +8327,7 @@ placed:
       } else {
         if (nPage == 3) {
           D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pHandItem ? -1 : pHandItem->nClassId);
-          if (!pItemsTxt) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x163a);
-            exit(-1);
-          }
+          D2_ASSERT(pItemsTxt, 0x163a);
           if (pItemsTxt->dwCode == 0x20786f62) {
             return 1;
           }

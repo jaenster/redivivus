@@ -283,10 +283,7 @@ void __stdcall DRAW_DrawRoomWallTiles(D2RoomStrc * pRoom) {
     uint8_t byColor;
     D2RoomCoordListStrc* pRoomCoordList;
     D2DrlgTileDataStrc* pWallTiles = D2Common::DUNGEON::Dungeon::DRLGROOM_GetWallTilesFromRoom(pRoom, (int*)&nTileCount);
-    if (!pWallTiles && nTileCount) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d5);
-      exit(-1);
-    }
+    D2_ASSERT(!(!pWallTiles && nTileCount), 0x2d5);
 
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &roomCoords);
     uint32_t i = 0;

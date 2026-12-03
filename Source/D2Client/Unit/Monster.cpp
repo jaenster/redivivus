@@ -452,10 +452,7 @@ void __fastcall MONSTER_ExplodeOwnerMissile(D2UnitStrc * pUnit) {
     if (!pOwnerUnit) {
       return;
     }
-    if (pOwnerUnit->eUnitType != UNIT_MISSILE) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x161);
-      exit(-1);
-    }
+    D2_ASSERT(pOwnerUnit->eUnitType == UNIT_MISSILE, 0x161);
 
     Missile::MISSILE_ClientHitExplode(pOwnerUnit, nullptr, 0);
 }
@@ -470,10 +467,7 @@ static void MONSTER_SpawnRandomAttachedMissile(D2UnitStrc * pUnit) {
     int32_t nErrLine;
     uint32_t sNextSeed = D2_SeedRoll(&pUnit->sSeed);
     int nRandMissileIdx = sNextSeed % 5;
-    if (nRandMissileIdx >= 5) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x174);
-      exit(-1);
-    }
+    D2_ASSERT(!(nRandMissileIdx >= 5), 0x174);
 
     eD2UnitType eUnitType = pUnit->eUnitType;
     eMissilesId nMissileId = INT_ARRAY_006da5dc[nRandMissileIdx];
@@ -621,10 +615,7 @@ void __fastcall MONSTER_InitMonsterUnit(D2UnitStrc * pUnit, D2RoomStrc * pRoom, 
     }
 
     const int nDifficulty = GAME::Game::GetDificulity();
-    if (nDifficulty >= 3) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f0);
-      exit(-1);
-    }
+    D2_ASSERT(!(nDifficulty >= 3), 0x1f0);
 
     D2Common::Stats::StatsEx::AllocStatListEx(pUnit, 0, nullptr, nullptr);
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_level, pMonStatsTxt->aLevel[nDifficulty], 0);
@@ -1807,10 +1798,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
     switch (nMessageType) {
       case 1:
       case 0x17:
-        if (!pMessage) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6e2);
-          exit(-1);
-        }
+        D2_ASSERT(pMessage, 0x6e2);
 
         D2Common::PATH::DynamicPath::PATH_SetOrClearFlag0x2000(pUnit, 1);
         if (MONSTER_GetNameModifierStringId(pUnit, 1) || !Path::PATH_SetTargetAndCalculate(pUnit, pMessage->nSkillId, pMessage->nItemId)) {
@@ -1827,10 +1815,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
 
       case 0:
       case 0x18:
-        if (!pMessage) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6f7);
-          exit(-1);
-        }
+        D2_ASSERT(pMessage, 0x6f7);
 
         D2Common::PATH::DynamicPath::PATH_SetOrClearFlag0x2000(pUnit, 1);
         nValue = pMessage->nSkillId;
@@ -1854,10 +1839,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
       case 0x10:
       case 0x1b:
       case 0x1d:
-        if (!pMessage) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70f);
-          exit(-1);
-        }
+        D2_ASSERT(pMessage, 0x70f);
 
         D2Common::PATH::DynamicPath::PATH_SetOrClearFlag0x2000(pUnit, 0);
         nValue = pMessage->nSkillId;
@@ -1907,10 +1889,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
       case 0x11:
       case 0x1a:
       case 0x1c:
-        if (!pMessage) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x741);
-          exit(-1);
-        }
+        D2_ASSERT(pMessage, 0x741);
 
         D2Common::PATH::DynamicPath::PATH_SetOrClearFlag0x2000(pUnit, 0);
         D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
@@ -1963,10 +1942,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
       }
 
       case 0x13:
-        if (!pMessage) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x781);
-          exit(-1);
-        }
+        D2_ASSERT(pMessage, 0x781);
 
         MonUnique::MONSTER_SetUniqueMonsterFlag0x100(pUnit, pMessage->nItemId & 0x80);
         pMessage->nItemId &= 0x7f;
@@ -1987,10 +1963,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
         break;
 
       case 0x14:
-        if (!pMessage) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79a);
-          exit(-1);
-        }
+        D2_ASSERT(pMessage, 0x79a);
 
         if (pMessage->nMaxDistance) {
           D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, pMessage->nMaxDistance << 8, 0);
@@ -2007,10 +1980,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
         break;
 
       case 0x12:
-        if (!pMessage) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b0);
-          exit(-1);
-        }
+        D2_ASSERT(pMessage, 0x7b0);
 
         D2Common::PATH::DynamicPath::PATH_SetOrClearFlag0x2000(pUnit, 0);
         D2Common::PATH::Path::PATH_SnapPositionToTile(pDynPath);
@@ -2341,10 +2311,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
       }
 
       case 0x16: {
-        if (!pMessage) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x911);
-          exit(-1);
-        }
+        D2_ASSERT(pMessage, 0x911);
 
         D2Common::PATH::DynamicPath::PATH_SetOrClearFlag0x2000(pUnit, 0);
         nValue = pMessage->nSkillId;
@@ -2363,10 +2330,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
       }
 
       case 0x15: {
-        if (!pMessage) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x924);
-          exit(-1);
-        }
+        D2_ASSERT(pMessage, 0x924);
 
         D2Common::PATH::DynamicPath::PATH_SetOrClearFlag0x2000(pUnit, 0);
         D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);

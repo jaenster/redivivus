@@ -226,10 +226,7 @@ void __stdcall StoreMessages(D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Text,
       exit(-1);
     } else {
       TEXT_FreeAllMessages(pGSPacketSrv0x27_Text);
-      if (!(*pPacketData < 8)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x112);
-        exit(-1);
-      }
+      D2_ASSERT(*pPacketData < 8, 0x112);
 
       nGSPacketSrv0x27_Text = 0x0;
       pCurPacket = (short int*)pPacketData;
@@ -310,10 +307,7 @@ void __thiscall TEXT_SortMessages(uint16_t nCount, uint16_t * pEntries, pfnTextM
 // @sourcefile .\Text\Text.cpp
 // 1.14d mac: 0018ae3e
 void __stdcall TEXT_SortMessageList(D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Text) {
-    if (!pGSPacketSrv0x27_Text) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x165);
-      exit(-1);
-    }
+    D2_ASSERT(pGSPacketSrv0x27_Text, 0x165);
     if ((uint16_t)pGSPacketSrv0x27_Text->nCount <= 1) {
       return;
     }

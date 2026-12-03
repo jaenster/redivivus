@@ -286,10 +286,7 @@ static bool SFILE_GetSaveGamePath(LPSTR szOutPath, uint32_t nMaxLen) {
     if (!nMaxLen) {
       return false;
     }
-    if (!szOutPath) {
-      Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x44);
-      exit(-1);
-    }
+    D2_ASSERT(szOutPath, 0x44);
 
     bool bVar1 = Engine::Application::PATH_GetKnownFolderPath(szOutPath, nMaxLen);
     if (bVar1) {

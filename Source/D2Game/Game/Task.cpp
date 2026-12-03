@@ -52,10 +52,7 @@ void __fastcall LINKLIST_InsertBefore(D2LinkNodeStrc * pPrev, D2LinkNodeStrc * p
       exit(-1);
     } else {
       D2LinkNodeStrc* pDVar1;
-      if (!pNode) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6d);
-        exit(-1);
-      }
+      D2_ASSERT(pNode, 0x6d);
 
       pNode->pNext = pPrev;
       pDVar1 = pPrev->pPrev;
@@ -74,10 +71,7 @@ void __fastcall TASK_LinkTaskToList(D2LinkNodeStrc * pList, D2LinkNodeStrc * pLi
       exit(-1);
     } else {
       D2LinkNodeStrc* pPrevNode;
-      if (!pLink) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x78);
-        exit(-1);
-      }
+      D2_ASSERT(pLink, 0x78);
 
       pLink->pNext = pList;
       pPrevNode = pList->pPrev;
@@ -102,10 +96,7 @@ void __fastcall LINKLIST_AppendToList(D2LinkNodeStrc * * ppList, D2LinkNodeStrc 
       exit(-1);
     } else {
       pDVar1 = *ppList;
-      if (!pDVar1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
-        exit(-1);
-      }
+      D2_ASSERT(pDVar1, 0x6c);
 
       pNode->pNext = pDVar1;
       pDVar2 = pDVar1->pPrev;
@@ -117,10 +108,7 @@ void __fastcall LINKLIST_AppendToList(D2LinkNodeStrc * * ppList, D2LinkNodeStrc 
 }
 
 D2LinkNodeStrc * __fastcall TASK_UnlinkTaskFromList(D2LinkNodeStrc * pLink) {
-    if (!pLink) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87);
-      exit(-1);
-    }
+    D2_ASSERT(pLink, 0x87);
 
     pLink->pNext->pPrev = pLink->pPrev;
     pLink->pPrev->pNext = pLink->pNext;
@@ -158,10 +146,7 @@ static D2_INLINE void __stdcall TASK_LeaveQueueCriticalSection(D2TaskQueueSlotSt
     if (!pSlot) {
       return;
     }
-    if (pSlot->nSlotIndex >= 0x20) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97);
-      exit(-1);
-    }
+    D2_ASSERT(!(pSlot->nSlotIndex >= 0x20), 0x97);
 
     LeaveCriticalSection(&aTaskQueueCriticalSections[pSlot->nSlotIndex]);
 }
@@ -183,10 +168,7 @@ static void TASK_InsertTaskAtTimestamp(D2TaskQueueSlotStrc * pSlot, D2TaskNodeSt
       exit(-1);
     } else {
       D2LinkNodeStrc* pDVar2;
-      if (!pDVar1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6d);
-        exit(-1);
-      }
+      D2_ASSERT(pDVar1, 0x6d);
 
       pDVar1->pNext = pInsertPos;
       pDVar2 = pInsertPos->pPrev;
@@ -262,10 +244,7 @@ void __stdcall TASK_MoveTasksToSlotAndLinkSlot(D2TaskQueueSlotStrc * pSlot) {
     }
 
     D2LinkNodeStrc* pSlotLink = &pSlot->sSlotLink;
-    if (!pSlotLink) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x78);
-      exit(-1);
-    }
+    D2_ASSERT(pSlotLink, 0x78);
 
     pSlotLink->pNext = &gsTaskQueueListHead;
     pSlotLink->pPrev = gsTaskQueueListHead.pPrev;
@@ -315,10 +294,7 @@ void __stdcall TASK_GameTickCallback(uint32_t nParam, D2TaskNodeStrc * pTaskNode
       }
 
       TASK_InsertTaskAtTimestamp(pDVar1, pTaskNode, 0x28);
-      if (!(pDVar1->nSlotIndex < 0x20)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97);
-        exit(-1);
-      }
+      D2_ASSERT(pDVar1->nSlotIndex < 0x20, 0x97);
 
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + pDVar1->nSlotIndex);
       return;
@@ -341,18 +317,12 @@ void __stdcall TASK_GameTickCallback(uint32_t nParam, D2TaskNodeStrc * pTaskNode
     PD2TaskQueueSlotLink pSlotLink = gsTaskQueueListHead.pNext;
     pDVar1 = gaTaskQueueHeadArray[nParam & 0x1f];
     if (pDVar1) {
-      if (gsTaskQueueListHead.pPrev == &gsTaskQueueListHead || !gsTaskQueueListHead.pNext) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ec);
-        exit(-1);
-      }
+      D2_ASSERT(!(gsTaskQueueListHead.pPrev == &gsTaskQueueListHead || !gsTaskQueueListHead.pNext), 0x2ec);
 
       pFirstSlot = ((D2TaskQueueSlotStrc*)((char*)gsTaskQueueListHead.pNext - offsetof(D2TaskQueueSlotStrc, sSlotLink)));
       if (((D2TaskQueueSlotStrc*)((char*)gsTaskQueueListHead.pNext - offsetof(D2TaskQueueSlotStrc, sSlotLink)))->nTaskCount == pDVar1->nTaskCount + 1) {
         /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(aTaskQueueCriticalSections + pFirstSlot->nSlotIndex);
-        if (((D2TaskQueueSlotStrc*)((char*)pSlotLink - offsetof(D2TaskQueueSlotStrc, sSlotLink)))->sTaskList.pPrev == &((D2TaskQueueSlotStrc*)((char*)pSlotLink - offsetof(D2TaskQueueSlotStrc, sSlotLink)))->sTaskList || (pFreeNode = ((D2TaskQueueSlotStrc*)((char*)pSlotLink - offsetof(D2TaskQueueSlotStrc, sSlotLink)))->sTaskList.pNext , !pFreeNode)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f5);
-          exit(-1);
-        }
+        D2_ASSERT(!(((D2TaskQueueSlotStrc*)((char*)pSlotLink - offsetof(D2TaskQueueSlotStrc, sSlotLink)))->sTaskList.pPrev == &((D2TaskQueueSlotStrc*)((char*)pSlotLink - offsetof(D2TaskQueueSlotStrc, sSlotLink)))->sTaskList || (pFreeNode = ((D2TaskQueueSlotStrc*)((char*)pSlotLink - offsetof(D2TaskQueueSlotStrc, sSlotLink)))->sTaskList.pNext , !pFreeNode)), 0x2f5);
 
         TASK_UnlinkTaskFromList(pFreeNode);
         /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + pFirstSlot->nSlotIndex);
@@ -391,10 +361,7 @@ void __stdcall TASK_FreeAllSlots() {
       pSlot = gaTaskQueueHeadArray[nSlotOffset];
       if (pSlot) {
         pSlotLink = &pSlot->sSlotLink;
-        if (!pSlotLink) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87);
-          exit(-1);
-        }
+        D2_ASSERT(pSlotLink, 0x87);
 
         pSlotLink->pNext->pPrev = pSlotLink->pPrev;
         pSlotLink->pPrev->pNext = pSlotLink->pNext;
@@ -463,14 +430,8 @@ BOOL __fastcall TASK_EnqueueGameTask(D2TaskNodeStrc * pTaskNode, uint32_t dwCall
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&aTaskQueueCriticalSections[pSlot->nSlotIndex]);
       D2LinkNodeStrc* pNewLink = &pTaskNode->sLink;
       D2LinkNodeStrc* pTaskList = &pSlot->sTaskList;
-      if (!pTaskList) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x77);
-        exit(-1);
-      }
-      if (!pNewLink) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x78);
-        exit(-1);
-      }
+      D2_ASSERT(pTaskList, 0x77);
+      D2_ASSERT(pNewLink, 0x78);
 
       pNewLink->pNext = pTaskList;
       D2LinkNodeStrc* pTail = pTaskList->pPrev;
@@ -483,10 +444,7 @@ BOOL __fastcall TASK_EnqueueGameTask(D2TaskNodeStrc * pTaskNode, uint32_t dwCall
       pSlotLink->pNext->pPrev = pSlotLink->pPrev;
       pSlotLink->pPrev->pNext = pSlotLink->pNext;
       D2LinkNodeStrc* pHead = gsTaskQueueListHead.pNext;
-      if (!pHead) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
-        exit(-1);
-      }
+      D2_ASSERT(pHead, 0x6c);
 
       pSlotLink->pNext = pHead;
       pTail = pHead->pPrev;
@@ -545,10 +503,7 @@ int __fastcall TASK_GetTimeUntilNextTask(uint32_t nQueueSlot) {
 }
 
 void __fastcall TASK_Dispatch(uint32_t nParam, D2TaskNodeStrc * pTaskNode) {
-    if (pTaskNode->dwCallbackId) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x463);
-      exit(-1);
-    }
+    D2_ASSERT(!(pTaskNode->dwCallbackId), 0x463);
 
     TASK_GameTickCallback(nParam, pTaskNode);
 }

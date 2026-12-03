@@ -41,10 +41,7 @@ BOOL __fastcall Draw(::D2WinProgressBar * pProgressBar) {
     int32_t pFloatToLongHighWord;
     int32_t nBarWidth64;
     DWORD dwColor;
-    if (pProgressBar->sControl.neD2FormType != FORM_ProgressBar) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4f);
-      exit(-1);
-    }
+    D2_ASSERT(pProgressBar->sControl.neD2FormType == FORM_ProgressBar, 0x4f);
 
     uint32_t uVar1 = pProgressBar->sControl.dwState;
     if (Fog::BitBuffer::gadwBitMasks[2] & uVar1 && Fog::BitBuffer::gadwBitMasks[0] & uVar1) {

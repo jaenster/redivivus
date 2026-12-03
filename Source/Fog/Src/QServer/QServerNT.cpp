@@ -78,16 +78,10 @@ static BOOL __stdcall BeginAsyncReadForClient(D2QServerStrc * pQServer, D2QServe
       LeaveCriticalSection(pLock);
       return 0;
     }
-    if ((pClient->dwReadFlags & QSRV_READFLAG_PENDING_IO) != QSRV_READFLAG_NONE) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x3f5);
-      exit(-1);
-    }
+    D2_ASSERT((pClient->dwReadFlags & QSRV_READFLAG_PENDING_IO) == QSRV_READFLAG_NONE, 0x3f5);
 
     pClient->dwReadFlags |= QSRV_READFLAG_PENDING_IO;
-    if (pClient->ovRead.hEvent) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x3f8);
-      exit(-1);
-    }
+    D2_ASSERT(!(pClient->ovRead.hEvent), 0x3f8);
     if (pClient->socket == -1) {
       int nClientToken = pClient->nClientToken;
       LeaveCriticalSection(pLock);
@@ -198,10 +192,7 @@ static SOCKET __stdcall AcceptConnection(D2QServerStrc * pQServer, sockaddr * pS
     nRejectReason = sizeof(sockaddr_in);
     getsockname(hSocket, (sockaddr*)&pClient->localSockaddr, &nRejectReason);
     Storm::Source::SMem::SMemZero(pClient->localSockaddr.sin_zero, sizeof(pClient->localSockaddr.sin_zero));
-    if (pClient->socket != hSocket) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x4e4);
-      exit(-1);
-    }
+    D2_ASSERT(pClient->socket == hSocket, 0x4e4);
 
 #if !D2_MAC_CARBON
     CreateIoCompletionPort((HANDLE)hSocket, pQServer->aIoCompletionPorts[nWorkerIndex], pClient->nClientToken, 0);
@@ -235,10 +226,7 @@ static int __stdcall BeginAsyncWriteForClient(D2QServerStrc * pQServer, D2QServe
 
     IncrementClientRefCount(pQServer, pClient);
     struct D2QServerClientPacketStrc* t2_c0 = pClient->pSendQueueHead;
-    if ((HANDLE)pClient->socket == (HANDLE)-1) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x518);
-      exit(-1);
-    }
+    D2_ASSERT((HANDLE)pClient->socket != (HANDLE)-1, 0x518);
 
     BOOL bWriteResult = WriteFile((HANDLE)pClient->socket, (LPCVOID)(t2_c0 + 1), t2_c0->nPacketSize, &dwBytesWritten, &pClient->ovWrite);
     DWORD dwLastError = GetLastError();
@@ -517,10 +505,7 @@ DWORD __stdcall IoWorkerThreadMain(D2QServerWorkerThreadContextStrc * lpThreadPa
     D2QServerStrc* pQServer = lpThreadParam->pQServer;
     int nWorkerIndex = lpThreadParam->nWorkerIndex;
     D2_FREE_AT(lpThreadParam, ".\\Src\\QServer\\QServerNT.cpp", 0x2ae);
-    if (!pQServer->bUseDedicatedIoWorkers) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x2af);
-      exit(-1);
-    }
+    D2_ASSERT(pQServer->bUseDedicatedIoWorkers, 0x2af);
 
     {
       int bStopRequested;
@@ -567,10 +552,7 @@ SOCKET __fastcall StartListening(D2QServerStrc * pQServer, uint32_t nPort) {
     uint32_t nPortLocal = nPort;
 #if !D2_MAC_CARBON
     HANDLE pIocp = CreateIoCompletionPort((HANDLE)-1, (HANDLE)0x0, 0, 0);
-    if (!pIocp) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x4e);
-      exit(-1);
-    }
+    D2_ASSERT(pIocp, 0x4e);
 #endif
 
     SOCKET hListenSocket = socket(2, 1, 0);

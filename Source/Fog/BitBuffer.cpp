@@ -115,10 +115,7 @@ void __stdcall BITBUF_XorBuffers(uint8_t * pBufferA, uint32_t * pBufferB, uint8_
 
 // 1.14d mac: 002ec750
 void __stdcall InitBitBuffer(D2BitBufferStrc * pBitBuffer, uint8_t * pBytes, uint32_t nSize) {
-    if (!pBitBuffer) {
-      Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x13c);
-      exit(-1);
-    }
+    D2_ASSERT(pBitBuffer, 0x13c);
 
     pBitBuffer->pBuffer = pBytes;
     pBitBuffer->nBitsInBuffer = nSize * 8;

@@ -395,10 +395,7 @@ void __fastcall AllocDrlgCoordList(D2RoomExStrc * pRoomEx) {
 // pRoomEx in ESI, nY in ECX, nX in EDX: returns pCoord for a single-entry coord list (eFlags bit 0), otherwise the sCoordIndexGrid cell at the room-relative position. Halts (DrlgLogic.cpp line 668, ptLogicalRoomInfo) when the list is missing.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 static D2_INLINE D2RoomCoordListStrc * __stdcall DRLGLOGIC_GetRoomCoordListAt(D2RoomExStrc * pRoomEx, int nX, int nY) {
-    if (!pRoomEx->pDrlgCoordList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 668);
-      exit(-1);
-    }
+    D2_ASSERT(pRoomEx->pDrlgCoordList, 668);
 
     if (pRoomEx->pDrlgCoordList->eFlags & 1) {
       return pRoomEx->pDrlgCoordList->pCoord;
@@ -423,10 +420,7 @@ static int __stdcall DRLGLOGIC_GetRoomCoordIndexAt(D2RoomExStrc * pRoomEx, int n
 int32_t __fastcall DRLG_ROOMEX_GetGridIndex(D2RoomExStrc * pRoomEx, int32_t nX, int32_t nY) {
     D2RoomCoordListStrc* pCoordEntry;
     D2DrlgCoordListStrc* pCoordList = pRoomEx->pDrlgCoordList;
-    if (!pCoordList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x29c);
-      exit(-1);
-    }
+    D2_ASSERT(pCoordList, 0x29c);
     if (pCoordList->eFlags & 1) {
       pCoordEntry = pCoordList->pCoord;
     } else {
@@ -444,10 +438,7 @@ int32_t __fastcall DRLG_ROOMEX_GetGridIndex(D2RoomExStrc * pRoomEx, int32_t nX, 
 // Converts subtile coords to world coords and looks up coord list entry.
 D2RoomCoordListStrc * __fastcall DRLGLOGIC_GetCoordListFromSubtilePos(D2RoomExStrc * pRoomEx, int32_t nX, int32_t nY) {
     D2DrlgCoordListStrc* pCoordList = pRoomEx->pDrlgCoordList;
-    if (!pCoordList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x29c);
-      exit(-1);
-    }
+    D2_ASSERT(pCoordList, 0x29c);
     if (pCoordList->eFlags & 1) {
       return pCoordList->pCoord;
     }
@@ -458,10 +449,7 @@ D2RoomCoordListStrc * __fastcall DRLGLOGIC_GetCoordListFromSubtilePos(D2RoomExSt
 }
 
 D2RoomCoordListStrc * __fastcall GetCoordList(D2RoomExStrc * pRoomEx) {
-    if (!pRoomEx->pDrlgCoordList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2cd);
-      exit(-1);
-    }
+    D2_ASSERT(pRoomEx->pDrlgCoordList, 0x2cd);
 
     return pRoomEx->pDrlgCoordList->pCoord;
 }

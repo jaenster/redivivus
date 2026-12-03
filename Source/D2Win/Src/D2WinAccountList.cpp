@@ -41,10 +41,7 @@ namespace D2Win::Src::D2WinAccountList {
 // 1.14d mac: 000426bf
 void __fastcall D2WINACCOUNTLIST_FreeAllEntries(::D2WinAccountList * pAccountList) {
     D2WinAccountListEntry* pNextEntry;
-    if (pAccountList->sControl.neD2FormType != FORM_AccountList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d);
-      exit(-1);
-    }
+    D2_ASSERT(pAccountList->sControl.neD2FormType == FORM_AccountList, 0x5d);
 
     D2WinAccountListEntry* pEntry = pAccountList->pFirstEntry;
     while (pEntry) {
@@ -56,10 +53,7 @@ void __fastcall D2WINACCOUNTLIST_FreeAllEntries(::D2WinAccountList * pAccountLis
 
 // Adds account name to account list. Allocates 0x38 byte entry, copies account name (max 50 chars), prepends to linked list at field 0x10. Validates form type FORM_AccountList (12).
 void __fastcall D2WINACCOUNTLIST_AddAccount(::D2WinAccountList * pAccountList, char * szAccountName) {
-    if (pAccountList->sControl.neD2FormType != FORM_AccountList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72);
-      exit(-1);
-    }
+    D2_ASSERT(pAccountList->sControl.neD2FormType == FORM_AccountList, 0x72);
 
     D2WinAccountListEntry* _Dest = D2_NEW_AT(D2WinAccountListEntry, ".\\Src\\D2WinAccountList.cpp", 0x77);
     strncpy(_Dest->szAccountName, szAccountName, 0x32);
@@ -74,10 +68,7 @@ BOOL __fastcall D2WINACCOUNTLIST_RemoveAccount(::D2WinAccountList * pAccountList
     uint8_t* pSearchStr;
     char* szAccountNameSaved;
     D2WinAccountListEntry* pCurEntry;
-    if (pAccountList->sControl.neD2FormType != FORM_AccountList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x90);
-      exit(-1);
-    }
+    D2_ASSERT(pAccountList->sControl.neD2FormType == FORM_AccountList, 0x90);
 
     D2WinAccountListEntry* pNextEntry = pAccountList->pFirstEntry;
     D2WinAccountListEntry* pPrevEntry = 0;
@@ -113,10 +104,7 @@ BOOL __fastcall D2WINACCOUNTLIST_RemoveAccount(::D2WinAccountList * pAccountList
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 BOOL __fastcall D2WINACCOUNTLIST_GetSelectedAccountName(::D2WinAccountList * pAccountList, char * szDest) {
     char cChar;
-    if (pAccountList->sControl.neD2FormType != FORM_AccountList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb9);
-      exit(-1);
-    }
+    D2_ASSERT(pAccountList->sControl.neD2FormType == FORM_AccountList, 0xb9);
 
     char* pszSrc = pAccountList->pSelectedEntry->szAccountName;
     if (pszSrc) {
@@ -138,10 +126,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     D2WinAccountListEntry* pCurEntry;
     int nEntryIdx;
     ::D2WinAccountList* pAccountList = (::D2WinAccountList*)pControlMsg->pControl;
-    if (pAccountList->sControl.neD2FormType != FORM_AccountList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10d);
-      exit(-1);
-    }
+    D2_ASSERT(pAccountList->sControl.neD2FormType == FORM_AccountList, 0x10d);
 
     uint32_t dwState = pAccountList->sControl.dwState;
     if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState) {
@@ -171,10 +156,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
 
 // 1.14d mac: 00042677
 BOOL __fastcall FORMS_DestroyD2WinAccountList(::D2WinAccountList * pAccountList) {
-    if (pAccountList->sControl.neD2FormType != FORM_AccountList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50);
-      exit(-1);
-    }
+    D2_ASSERT(pAccountList->sControl.neD2FormType == FORM_AccountList, 0x50);
 
     D2WINACCOUNTLIST_FreeAllEntries(pAccountList);
     return D2WinMain::FORMS_DestroyControl(&pAccountList->sControl);
@@ -182,10 +164,7 @@ BOOL __fastcall FORMS_DestroyD2WinAccountList(::D2WinAccountList * pAccountList)
 
 // 1.14d mac: 0004239f D2Win::Src::D2WinAccountList::Draw
 BOOL __fastcall Draw(::D2WinAccountList * pAccountList) {
-    if (pAccountList->sControl.neD2FormType != FORM_AccountList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd0);
-      exit(-1);
-    }
+    D2_ASSERT(pAccountList->sControl.neD2FormType == FORM_AccountList, 0xd0);
 
     uint32_t dwControlState = pAccountList->sControl.dwState;
     if (Fog::BitBuffer::gadwBitMasks[2] & dwControlState && Fog::BitBuffer::gadwBitMasks[0] & dwControlState && pAccountList->pFirstEntry) {

@@ -243,10 +243,7 @@ void __fastcall TXT_AllocTxt_levels(D2PoolManagerStrc * pMemory) {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     MonsterTbls::sgtDataTable.pTxtLevels = (D2LevelsTxt*)DataTbls::CompileTxt(pMemory, "levels", levels, &MonsterTbls::sgtDataTable.nTxtLevelsSize, 0x220);
-    if (MonsterTbls::sgtDataTable.nTxtLevelsSize >= 0x400) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 199);
-      exit(-1);
-    }
+    D2_ASSERT(!(MonsterTbls::sgtDataTable.nTxtLevelsSize >= 0x400), 199);
 
     int i = 0;
     if (MonsterTbls::sgtDataTable.nTxtLevelsSize <= 0) {
@@ -392,10 +389,7 @@ static void LVLTBLS_BuildPortalLevelArray(D2LevelDefsTxt * pTxtLevelDefs) {
     int nPortalIndex = 0;
     for (int i = 0; i < ITEMS::Items::sgptDataTable->nTxtLevelsSize; i++) {
       if (pTxtLevelDefs[i].Portal) {
-        if (nPortalIndex >= (int)nPortalLevelCount) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x177);
-          exit(-1);
-        }
+        D2_ASSERT(!(nPortalIndex >= (int)nPortalLevelCount), 0x177);
 
         gpPortalLevelArray[nPortalIndex] = (eD2LevelId)i;
         nPortalIndex++;
@@ -574,20 +568,14 @@ void __stdcall DATATBLS_UnloadLevelTypesTxt() {
 }
 
 D2LvlTypesTxt * __stdcall TXT_LvlTypes_GetLine(int32_t nLvlTypeId) {
-    if (!pTxtLvlTypes) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x251);
-      exit(-1);
-    }
+    D2_ASSERT(pTxtLvlTypes, 0x251);
 
     return pTxtLvlTypes + nLvlTypeId;
 }
 
 // 1.14d mac: 001455c8
 BOOL __stdcall TXT_LvlTypes_CheckIfTypeIsAssignedToAct(int32_t nLvlTypeId, char nAct) {
-    if (!pTxtLvlTypes) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x251);
-      exit(-1);
-    }
+    D2_ASSERT(pTxtLvlTypes, 0x251);
     D2LvlTypesTxt* pRecord = &pTxtLvlTypes[nLvlTypeId];
     if (pRecord && pRecord->Act == (uint8_t)nAct) {
       return 1;
@@ -598,10 +586,7 @@ BOOL __stdcall TXT_LvlTypes_CheckIfTypeIsAssignedToAct(int32_t nLvlTypeId, char 
 
 // 1.14d mac: 001455f6
 void __stdcall LVLTBLS_GetLvlTypeFilename(int32_t nLvlType, int32_t nFileIndex, uint8_t * szFilename) {
-    if (!pTxtLvlTypes) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x251);
-      exit(-1);
-    }
+    D2_ASSERT(pTxtLvlTypes, 0x251);
 
     D2LvlTypesTxt* pLvlTypeTxt = &pTxtLvlTypes[nLvlType];
     *szFilename = 0;
@@ -799,10 +784,7 @@ void __stdcall TXT_FreeTxt_LvlMaze() {
 }
 
 D2LvlMazeTxt * __fastcall TXT_LvlMaze_FindLineByLevelId(int32_t nLevelId) {
-    if (!sgpTxtLvlMaze) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x363);
-      exit(-1);
-    }
+    D2_ASSERT(sgpTxtLvlMaze, 0x363);
 
     for (int i = 0; i < nTxtLvlMazeSize; i++) {
       if (sgpTxtLvlMaze[i].Level == nLevelId) {
@@ -886,10 +868,7 @@ void __fastcall TXT_AllocTxt_lvlsub(D2PoolManagerStrc * pMemory, int32_t nParam,
       LVLTBLS_FixPathSlashes("DATA\\GLOBAL\\TILES", pLvlSubTxt->File);
       if ((bIsExpansion || !pLvlSubTxt->Expansion) && (nParam || bGametypeIsOBNetHost)) {
         Drlg::Preset::AllocDrlgFile(&gpaDrlgLvlSubPresetFiles[i], nullptr, pLvlSubTxt->File);
-        if (!gpaDrlgLvlSubPresetFiles[i]->nSubstGroups) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c8);
-          exit(-1);
-        }
+        D2_ASSERT(gpaDrlgLvlSubPresetFiles[i]->nSubstGroups, 0x3c8);
       }
     }
 }
@@ -941,10 +920,7 @@ D2LvlSubTxt * __fastcall TXT_LvlSub_GetLineFromSubType(int32_t nSubType) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f2);
       exit(-1);
     } else {
-      if (!gpnLvlSubTypeToIndex) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f3);
-        exit(-1);
-      }
+      D2_ASSERT(gpnLvlSubTypeToIndex, 0x3f3);
 
       return sgpTxtLvlSub + gpnLvlSubTypeToIndex[nSubType];
     }
@@ -954,10 +930,7 @@ D2LvlSubTxt * __fastcall TXT_LvlSub_GetLineFromSubType(int32_t nSubType) {
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 // 1.14d mac: 00145ffc
 void __fastcall LVLTBLS_LoadLvlTypeTileLibraries(D2PoolManagerStrc * pMemory) {
-    if (!pTxtLvlTypes) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x410);
-      exit(-1);
-    }
+    D2_ASSERT(pTxtLvlTypes, 0x410);
 
     size_t nAllocSize = nTxtLvlTypesSize << 0xc;
     gpLvlTypeTileLibraries = (D2LvlTypeTileLibrariesStrc*)D2_ALLOC_POOL_AT(nullptr, nAllocSize, ".\\DATATBLS\\LvlTbls.cpp", 0x413);
@@ -1744,10 +1717,7 @@ void __fastcall TXT_AllocTxt_automap(D2PoolManagerStrc * pMemory) {
       gpaAutoMapRelated[nLevelType].nCount = nAutoMapRow;
     }
 
-    if (!(nAutoMapRow <= nTxtAutomapSize)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x528);
-      exit(-1);
-    }
+    D2_ASSERT(nAutoMapRow <= nTxtAutomapSize, 0x528);
 
     return;
 }
@@ -1763,10 +1733,7 @@ int32_t __fastcall GetRandomCellNo(int32_t nLevelType, int32_t nOrientation, int
     if (nFirst == -1) {
       return -1;
     }
-    if (nCount == -1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53b);
-      exit(-1);
-    }
+    D2_ASSERT(nCount != -1, 0x53b);
 
     for (int i = nFirst; i < nCount; i++) {
       if (pAutoMapLvlTbls[i].nLevelType == nLevelType && pAutoMapLvlTbls[i].nOrientation == nOrientation

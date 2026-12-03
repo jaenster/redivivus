@@ -941,10 +941,7 @@ int32_t __fastcall DRLGPATH_AdvanceAlongPathPoints(D2DynamicPathStrc * pDynamicP
 // Tests whether a single path step from nParam2 to nParam1 is passable for pDynamicPath's owner. If the path has flag 0x4 (teleport/move-collision update), directly calls UpdateCollision_Type and returns 1. Otherwise calls RemoveGetCollision_Type or RemoveGetCollision_Width (based on bbox flag 0x40000), accumulates the result into eCollisionFlag, and returns 1 (passable) or 0 (blocked) depending on collision bits 0x1/0x4.
 static BOOL __stdcall PATH_CheckCollisionOnStep(D2PathPointStrc tNewPos, D2PathPointStrc tOldPos, D2DynamicPathStrc * pDynamicPath) {
     if (pDynamicPath->nFlags & 4) {
-      if (!(Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_MONSTER)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x209);
-        exit(-1);
-      }
+      D2_ASSERT(Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_MONSTER, 0x209);
 
       Collision::UpdateCollision_Type(pDynamicPath->pRoom, tOldPos.nX, tOldPos.nY, pDynamicPath->pRoom, tNewPos.nX, tNewPos.nY, pDynamicPath->nCollisionPattern, pDynamicPath->nCollisionFlag);
       return 1;
@@ -1293,10 +1290,7 @@ void __stdcall PATH_MoveUnitToUnitPosition(D2UnitStrc * pUnit, D2UnitStrc * pTar
       exit(-1);
     } else {
       D2DynamicPathStrc* pSrcPath;
-      if (!pTargetUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x54f);
-        exit(-1);
-      }
+      D2_ASSERT(pTargetUnit, 0x54f);
 
       pSrcPath = pUnit->pPath.pDynamicPath;
       pTargetPath = pTargetUnit->pPath.pDynamicPath;
@@ -1470,10 +1464,7 @@ static BOOL __stdcall PATH_MoveUnitToPosition(D2RoomStrc * pRoom, D2PathPointStr
     tPos.y = ((uint32_t)tTargetPos.nY << 0x10) + 0x8000;
     DRLGPATH_SetPathPosition(tPos, pRoom, pPath);
     if (tTargetPos.nX || tTargetPos.nY) {
-      if (!Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, tTargetPos.nX, tTargetPos.nY)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x489);
-        exit(-1);
-      }
+      D2_ASSERT(Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, tTargetPos.nX, tTargetPos.nY), 0x489);
     }
 
     PATH_ResetPathState(pPath);
@@ -1505,10 +1496,7 @@ static int __stdcall PATH_MoveObjectToPosition(D2RoomStrc * pRoom, D2PathPointSt
     tPos.y = ((uint32_t)tTargetPos.nY << 0x10) + 0x8000;
     DRLGPATH_SetPathPosition(tPos, pRoom, pPath);
     if (tTargetPos.nX || tTargetPos.nY) {
-      if (!Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, tTargetPos.nX, tTargetPos.nY)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4cc);
-        exit(-1);
-      }
+      D2_ASSERT(Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, tTargetPos.nX, tTargetPos.nY), 0x4cc);
     }
 
     PATH_ResetPathState(pPath);
@@ -1552,10 +1540,7 @@ BOOL __stdcall PATH_MoveUnitToRoomPosition(D2DynamicPathStrc * pDynamicPath, D2U
 BOOL __stdcall PATH_TestLineOfSight(D2DynamicPathStrc * pDynamicPath, D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nTargetX, int32_t nTargetY) {
     D2RoomStrc* pBetterRoom;
     const eD2UnitType eUnitType = pUnit ? pUnit->eUnitType : UNIT_COUNT;
-    if (!(eUnitType == UNIT_PLAYER || eUnitType == UNIT_MONSTER)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50d);
-      exit(-1);
-    }
+    D2_ASSERT(eUnitType == UNIT_PLAYER || eUnitType == UNIT_MONSTER, 0x50d);
 
     int eCollisionResult2;
     eCollisionResult2 = Collision::UpdateGetCollision_Type(pDynamicPath->pRoom, (uint32_t)(uint16_t)pDynamicPath->Coords.tSubtile.nPosX, (uint32_t)pDynamicPath->Coords.tSubtile.nPosY, pRoom, nTargetX, nTargetY, pDynamicPath->nCollisionPattern, pDynamicPath->nCollisionFlag, pDynamicPath->nMoveTestCollisionMask);
@@ -1571,10 +1556,7 @@ BOOL __stdcall PATH_TestLineOfSight(D2DynamicPathStrc * pDynamicPath, D2UnitStrc
     tPos.y = nTargetY * 0x10000 + 0x8000;
     DRLGPATH_SetPathPosition(tPos, pRoom, pDynamicPath);
     pBetterRoom = Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nTargetX, nTargetY);
-    if (!pBetterRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x524);
-      exit(-1);
-    }
+    D2_ASSERT(pBetterRoom, 0x524);
 
     PATH_ResetPathState(pDynamicPath);
     return 1;

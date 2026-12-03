@@ -610,10 +610,7 @@ void __fastcall DumpAnnotatedStackMemory(HANDLE hSymHandle, CONTEXT * pContext, 
       if (bPointsIntoModule) {
         uintptr_t nValue = *(uintptr_t*)&pStackPtr[nDumpedBytes - 4];
         D2FogModuleNodeStrc* pValueModule = FindModuleContainingAddress(nValue, pModuleListHead);
-        if (!pValueModule) {
-          Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x3a5);
-          exit(-1);
-        }
+        D2_ASSERT(pValueModule, 0x3a5);
 
         DWORD_PTR nValueDisplacement;
         const char* szValueSymbol = pSymGetSymFromAddr(hSymHandle, nValue, &nValueDisplacement, &sSymbol) ? sSymbol.Name : "unknown";

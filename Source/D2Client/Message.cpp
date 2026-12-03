@@ -151,10 +151,7 @@ void __fastcall MESSAGE_RegisterEventHandler(HWND hWnd, int32_t eEventType, int3
       switch (eEventType) {
         case 0:
           {
-            if (nMessageOrKeyCode == 0x111) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x114);
-              exit(-1);
-            }
+            D2_ASSERT(nMessageOrKeyCode != 0x111, 0x114);
 
             Storm::WindowHandle::SMsgRegisterMessage(hWnd, nMessageOrKeyCode, pfnHandler);
             return;
@@ -188,10 +185,7 @@ void __fastcall MESSAGE_UnregisterEventHandler(HWND hWnd, int32_t eEventType, in
       switch (eEventType) {
         case 0:
           {
-            if (nMessageOrKeyCode == 0x111) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x135);
-              exit(-1);
-            }
+            D2_ASSERT(nMessageOrKeyCode != 0x111, 0x135);
 
             Storm::WindowHandle::SMsgUnregisterMessage(hWnd, nMessageOrKeyCode, pfnHandler);
             return;
@@ -215,10 +209,7 @@ void __fastcall MESSAGE_UnregisterEventHandler(HWND hWnd, int32_t eEventType, in
 // Iterates D2UIFlagInitStrc array and registers nCount event handlers via MESSAGE_RegisterEventHandler. Used during UI state initialization.
 // 1.14d mac: 0005e598
 void __fastcall MESSAGE_RegisterEventHandlerBatch(HWND hWnd, D2UIFlagInitStrc * pEventHandlers, int32_t nCount) {
-    if (!hWnd) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x153);
-      exit(-1);
-    }
+    D2_ASSERT(hWnd, 0x153);
 
     for (uint32_t i = 0; i < (uint32_t)nCount; i++) {
       MESSAGE_RegisterEventHandler(hWnd, pEventHandlers[i].eEventType, pEventHandlers[i].nMessageOrKeyCode, (pfnSEvtHandler)pEventHandlers[i].pfHandler);
@@ -228,10 +219,7 @@ void __fastcall MESSAGE_RegisterEventHandlerBatch(HWND hWnd, D2UIFlagInitStrc * 
 // Iterates D2UIFlagInitStrc array and unregisters nCount event handlers via MESSAGE_UnregisterEventHandler. Used during UI state cleanup.
 // 1.14d mac: 0005e604
 void __fastcall MESSAGE_UnregisterEventHandlerBatch(HWND hWnd, D2UIFlagInitStrc * pEventHandlers, int32_t nCount) {
-    if (!hWnd) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x166);
-      exit(-1);
-    }
+    D2_ASSERT(hWnd, 0x166);
 
     {
       D2UIFlagInitStrc* pEntry;
@@ -251,10 +239,7 @@ void __fastcall MESSAGE_UnregisterEventHandlerBatch(HWND hWnd, D2UIFlagInitStrc 
 }
 
 BOOL __fastcall MESSAGE_RegisterWindowMessageHandlers(HWND hWnd) {
-    if (!hWnd) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x178);
-      exit(-1);
-    }
+    D2_ASSERT(hWnd, 0x178);
 
     MESSAGE_RegisterEventHandlerBatch(hWnd, gaUIFlagInitMessageHandlers, 4);
     Storm::WindowHandle::SMsgPushRegisterState(hWnd);
@@ -262,10 +247,7 @@ BOOL __fastcall MESSAGE_RegisterWindowMessageHandlers(HWND hWnd) {
 }
 
 void __fastcall MESSAGE_UnregisterWindowMessageHandlers(HWND hWnd) {
-    if (!hWnd) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x166);
-      exit(-1);
-    }
+    D2_ASSERT(hWnd, 0x166);
 
     uint32_t nByteOffset = 0;
     do {

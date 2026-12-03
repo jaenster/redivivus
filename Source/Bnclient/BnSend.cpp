@@ -797,10 +797,7 @@ BOOL __fastcall NET_SID_CLIENT_Send_0x59_SetEmail(char * szText) {
       exit(-1);
     } else {
       nStrLen = Storm::Source::SSTR::SStrLen(szText);
-      if (!(nStrLen < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x565);
-        exit(-1);
-      }
+      D2_ASSERT(nStrLen < 0x100, 0x565);
 
       memcpy(szEmailBuf, szText, nStrLen);
       szEmailBuf[nStrLen] = '\0';
@@ -815,32 +812,20 @@ BOOL __fastcall NET_SID_CLIENT_Send_0x5A_ResetPassword(char * szText1, char * sz
     uint32_t nSize1;
     uint32_t nSize2;
     char szPacketBuf[512];
-    if (!szText1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x578);
-      exit(-1);
-    }
-    if (*szText1 == '\0') {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x579);
-      exit(-1);
-    }
+    D2_ASSERT(szText1, 0x578);
+    D2_ASSERT(*szText1 != '\0', 0x579);
     if (!szText2 || *szText2 == '\0') {
       return 0;
     }
 
     nSize1 = Storm::Source::SSTR::SStrLen(szText1);
     nSize1 += 1;
-    if (!(nSize1 <= 0x100)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x581);
-      exit(-1);
-    }
+    D2_ASSERT(nSize1 <= 0x100, 0x581);
 
     memcpy(szPacketBuf, szText1, nSize1);
     nSize2 = Storm::Source::SSTR::SStrLen(szText2);
     nSize2 += 1;
-    if (!(nSize2 <= 0x100)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x588);
-      exit(-1);
-    }
+    D2_ASSERT(nSize2 <= 0x100, 0x588);
 
     memcpy(szPacketBuf + nSize1, szText2, nSize2);
     nSendResult = NET_SID_CLIENT_Send(0x5a, szPacketBuf, nSize2 + nSize1);
@@ -855,14 +840,8 @@ BOOL __fastcall NET_SID_CLIENT_Send_0x5B_ChangeEmail(char * szText1, char * szTe
     uint32_t _Size_00;
     uint32_t _Size_01;
     char szPacketBuf[768];
-    if (!szText1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x599);
-      exit(-1);
-    }
-    if (*szText1 == '\0') {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59a);
-      exit(-1);
-    }
+    D2_ASSERT(szText1, 0x599);
+    D2_ASSERT(*szText1 != '\0', 0x59a);
 
     uint32_t nLen1;
     if (!szText2 || *szText2 == '\0' || !szNewEmail || *szNewEmail == '\0') {
@@ -871,26 +850,17 @@ BOOL __fastcall NET_SID_CLIENT_Send_0x5B_ChangeEmail(char * szText1, char * szTe
 
     nLen1 = Storm::Source::SSTR::SStrLen(szText1);
     _Size = nLen1 + 1;
-    if (!(_Size <= 0x100)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a4);
-      exit(-1);
-    }
+    D2_ASSERT(_Size <= 0x100, 0x5a4);
 
     memcpy(szPacketBuf, szText1, _Size);
     _Size_00 = Storm::Source::SSTR::SStrLen(szText2);
     _Size_00 += 1;
-    if (!(_Size_00 <= 0x100)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ac);
-      exit(-1);
-    }
+    D2_ASSERT(_Size_00 <= 0x100, 0x5ac);
 
     memcpy(szPacketBuf + (nLen1 + 1), szText2, _Size_00);
     _Size_01 = Storm::Source::SSTR::SStrLen(szNewEmail);
     _Size_01 += 1;
-    if (!(_Size_01 <= 0x100)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b4);
-      exit(-1);
-    }
+    D2_ASSERT(_Size_01 <= 0x100, 0x5b4);
 
     memcpy(szPacketBuf + (nLen1 + _Size_00), szNewEmail, _Size_01);
     nSendResult = NET_SID_CLIENT_Send(0x5b, szPacketBuf, _Size_01 + _Size_00 + _Size);
@@ -1031,10 +1001,7 @@ DWORD __stdcall GetDnsResults(void * lpThreadParam) {
     srand(GetTickCount());
     for (int i = 0; i < nAddrCount - 1; ++i) {
       const int nSwap = rand() * (nAddrCount - 1 - i) / 0x8000 + i;
-      if (i > nSwap) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
-        exit(-1);
-      }
+      D2_ASSERT(!(i > nSwap), 0x1ad);
       Debug::DEBUG_Trace("%d <-> %d SWAP", i, nSwap);
       const uint32_t dwAddr = ((in_addr*)ppAddrList[i])->s_addr;
       ((in_addr*)ppAddrList[i])->s_addr = ((in_addr*)ppAddrList[nSwap])->s_addr;
@@ -1113,10 +1080,7 @@ void __fastcall GetBnetIp(char * szText, int32_t nBufferOutputLength) {
 // Returns current Battle.net connection state into output parameter. Validates param is non-null.
 // 1.14d mac: 00050e4a
 void __fastcall BNSEND_GetConnectionState(uint32_t * pdwOutState) {
-    if (!pdwOutState) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x280);
-      exit(-1);
-    }
+    D2_ASSERT(pdwOutState, 0x280);
 
     *pdwOutState = g_nBNetConnectionState;
 }

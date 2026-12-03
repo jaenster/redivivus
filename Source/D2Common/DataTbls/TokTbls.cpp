@@ -53,10 +53,7 @@ void __fastcall TXT_AllocTxt_plrmode_plrtype(D2PoolManagerStrc * pMemory) {
     D2PlrTypeModeTxt* pTxtPlrMode = (D2PlrTypeModeTxt*)DataTbls::CompileTxt(pMemory, "plrmode", plr, &nTxtPlrModeSize, 0x34);
     uint32_t nTotalSize = nTxtPlrModeSize + nTxtPlrTypeSize;
     D2PlrTypeModeTxt* pTxtPlrTypeMode = (D2PlrTypeModeTxt*)D2_ALLOC_POOL_AT(nullptr, nTotalSize * sizeof(*pTxtPlrType), ".\\DATATBLS\\TokTbls.cpp", 0x37);
-    if (!pTxtPlrTypeMode) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x38);
-      exit(-1);
-    }
+    D2_ASSERT(pTxtPlrTypeMode, 0x38);
 
     memcpy(pTxtPlrTypeMode, pTxtPlrType, nTxtPlrTypeSize * sizeof(*pTxtPlrType));
     D2PlrTypeModeTxt* pMode = pTxtPlrTypeMode + nTxtPlrTypeSize;
@@ -115,10 +112,7 @@ void __fastcall TXT_AllocTxt_objtype_objmode(D2PoolManagerStrc * pMemory) {
     D2ObjModeTxt* pTxtObjMode_lcl = (D2ObjModeTxt*)DataTbls::CompileTxt(pMemory, "objmode", obj, &nObjModeSize, 0x34);
     uint32_t nTotalSize = nObjModeSize + nObjTypeSize;
     D2ObjTypeTxt* pTxtObjType2 = (D2ObjTypeTxt*)D2_ALLOC_POOL_AT(nullptr, nTotalSize * sizeof(D2ObjTypeTxt), ".\\DATATBLS\\TokTbls.cpp", 0x94);
-    if (!pTxtObjType2) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x95);
-      exit(-1);
-    }
+    D2_ASSERT(pTxtObjType2, 0x95);
 
     memcpy(pTxtObjType2, pTxtObjType_lcl, nObjTypeSize * sizeof(D2ObjTypeTxt));
     D2ObjModeTxt* pModes = (D2ObjModeTxt*)(pTxtObjType2 + nObjTypeSize);
@@ -193,10 +187,7 @@ D2PlrTypeModeTxt * __stdcall TxtGetPlrTypeModeLine(uint32_t nMode, int32_t nMode
       switch (nModeIndex) {
         case 0:
           {
-            if (!(pTxtPlrTypeMode2 + nMode)) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x113);
-              exit(-1);
-            }
+            D2_ASSERT(pTxtPlrTypeMode2 + nMode, 0x113);
 
             return pTxtPlrTypeMode2 + nMode;
           }
@@ -206,10 +197,7 @@ D2PlrTypeModeTxt * __stdcall TxtGetPlrTypeModeLine(uint32_t nMode, int32_t nMode
           }
         case 1:
           {
-            if (!(pTxtPlrTypeMode3 + nMode)) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x116);
-              exit(-1);
-            }
+            D2_ASSERT(pTxtPlrTypeMode3 + nMode, 0x116);
 
             return pTxtPlrTypeMode3 + nMode;
           }
@@ -225,10 +213,7 @@ D2MonModeTxt * __stdcall TxtGetMonModeLine(uint32_t nId, int32_t nModeIndex) {
     switch (nModeIndex) {
       case 0:
         {
-          if (!(pTxtMonMode2 + nId)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x126);
-            exit(-1);
-          }
+          D2_ASSERT(pTxtMonMode2 + nId, 0x126);
 
           return pTxtMonMode2 + nId;
         }
@@ -238,10 +223,7 @@ D2MonModeTxt * __stdcall TxtGetMonModeLine(uint32_t nId, int32_t nModeIndex) {
         }
       case 1:
         {
-          if (!(pTxtMonMode3 + nId)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x129);
-            exit(-1);
-          }
+          D2_ASSERT(pTxtMonMode3 + nId, 0x129);
 
           return pTxtMonMode3 + nId;
         }
@@ -256,10 +238,7 @@ D2ObjTypeTxt * __stdcall TxtGetObjTypeModeLine(uint32_t nId, int32_t nModeIndex)
     switch (nModeIndex) {
       case 0:
         {
-          if (!(pTxtObjType + nId)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x139);
-            exit(-1);
-          }
+          D2_ASSERT(pTxtObjType + nId, 0x139);
 
           return pTxtObjType + nId;
         }
@@ -269,10 +248,7 @@ D2ObjTypeTxt * __stdcall TxtGetObjTypeModeLine(uint32_t nId, int32_t nModeIndex)
         }
       case 1:
         {
-          if (!(pTxtObjMode + nId)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13c);
-            exit(-1);
-          }
+          D2_ASSERT(pTxtObjMode + nId, 0x13c);
 
           return (D2ObjTypeTxt*)(pTxtObjMode + nId);
         }
@@ -281,20 +257,14 @@ D2ObjTypeTxt * __stdcall TxtGetObjTypeModeLine(uint32_t nId, int32_t nModeIndex)
 
 // 1.14d mac: 0014badc
 D2CompositTxt * __stdcall TxtCompositGetLine(int32_t nId) {
-    if (!(pTxtComposit + nId)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x147);
-      exit(-1);
-    }
+    D2_ASSERT(pTxtComposit + nId, 0x147);
 
     return pTxtComposit + nId;
 }
 
 // 1.14d mac: 0014bb2a
 D2ArmTypeTxt * __stdcall TxtGetArmTypeLine(int32_t nId) {
-    if (!(pTxtArmType + nId)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x150);
-      exit(-1);
-    }
+    D2_ASSERT(pTxtArmType + nId, 0x150);
 
     return pTxtArmType + nId;
 }

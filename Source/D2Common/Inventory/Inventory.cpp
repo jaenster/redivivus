@@ -2016,10 +2016,7 @@ void __stdcall UpsertToUpdateList(D2InventoryStrc * pInventory, D2UnitStrc * pIt
     }
 
     D2InventoryToBeUpdatedStrc* pNewUpdate = D2_NEW_POOL_AT(pInventory->pMemory, D2InventoryToBeUpdatedStrc, ".\\INVENTORY\\Inventory.cpp", 0xd09);
-    if (!pNewUpdate) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd0a);
-      exit(-1);
-    }
+    D2_ASSERT(pNewUpdate, 0xd0a);
 
     memset(pNewUpdate, 0, sizeof(*pNewUpdate));
     pNewUpdate->nUnitGuid = pItem->nUnitGUID;
@@ -2779,10 +2776,7 @@ static void ITEM_GetBodyComponents(D2UnitStrc * pUnit, uint8_t * pComponents) {
     if (pUnit) {
       int nClassId = pUnit->nClassId;
       D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x121e);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 0x121e);
 
       *pComponents = pItemsTxt->bRArm;
       pComponents[1] = pItemsTxt->bLArm;
@@ -4026,14 +4020,8 @@ static void __stdcall INVENTORY_UpdateCompositeWeaponGfx(char * pComponentGfx, c
     D2ItemsTxt* pItemsTxt;
     int nLitClassId;
     int nWeaponClassOut;
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13b3);
-      exit(-1);
-    }
-    if (!pUnit2) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13b4);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0x13b3);
+    D2_ASSERT(pUnit2, 0x13b4);
 
     eD2BodyLoc eBodyLoc = ITEMS::Items::GetBodyLocation(pUnit2);
     if (!(eBodyLoc == BODYLOC_R_ARM || eBodyLoc == BODYLOC_L_ARM)) {
@@ -4049,10 +4037,7 @@ static void __stdcall INVENTORY_UpdateCompositeWeaponGfx(char * pComponentGfx, c
         pOffhandItem = INVENTORY_FindWornItemByType(pInventory, 5);
         if (pOffhandItem) {
           pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pOffhandItem->nClassId);
-          if (!pItemsTxt) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13cf);
-            exit(-1);
-          }
+          D2_ASSERT(pItemsTxt, 0x13cf);
 
           nAltGfxIdx = INVENTORY_GetAlternateGfxIndex(pItemsTxt->dwAlternateGfx, pItemsTxt->dwCode);
           if ((int)nAltGfxIdx <= 0) {
@@ -4096,10 +4081,7 @@ static void __stdcall INVENTORY_SetEquippedItemAppearance(D2UnitStrc * pUnit, ch
     }
 
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nAltGfxIdx);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x140c);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0x140c);
 
     uint8_t byComponent = ITEMS::Items::ITEM_GetItemsTxt_bComponent(pItem);
     nAltGfxIdx = INVENTORY_GetAlternateGfxIndex(pItemsTxt->dwAlternateGfx, pItemsTxt->dwCode);
@@ -4574,10 +4556,7 @@ void __stdcall SaveCharAppearance(D2UnitStrc * pUnit, char * pArray1, char * pAr
       uint8_t aBodyComponents[6];
       if (pCurItem->eUnitType == UNIT_ITEM && pCurItem->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral) {
         pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pCurItem->nClassId);
-        if (!pItemsTxt) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1446);
-          exit(-1);
-        }
+        D2_ASSERT(pItemsTxt, 0x1446);
 
         eBodyLocation = ITEMS::Items::GetBodyLocation(pCurItem);
         if (eBodyLocation == BODYLOC_HEAD || eBodyLocation == BODYLOC_R_ARM || eBodyLocation == BODYLOC_L_ARM) {

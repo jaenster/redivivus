@@ -34,10 +34,7 @@ namespace D2Game::GAME::Arena {
 
 // 1.14d mac: 001a7689
 static D2_INLINE bool __stdcall ARENA_TestFlag(::SGAMEDATA * pGame, uint32_t dwFlagMask) {
-    if (!pGame->pArenaCtrl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27);
-      exit(-1);
-    }
+    D2_ASSERT(pGame->pArenaCtrl, 0x27);
 
     return (pGame->pArenaCtrl->eArenaFlags & dwFlagMask) != 0;
 }
@@ -70,10 +67,7 @@ void __fastcall AllocPlayerArena(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2UnitDataPlayerArenaStrc* pArena = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitDataPlayerArenaStrc, ".\\GAME\\Arena.cpp", 0x47);
     memset(pArena, 0, sizeof(*pArena));
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!pPlayerData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a);
-      exit(-1);
-    }
+    D2_ASSERT(pPlayerData, 0x4a);
 
     pPlayerData->pArena = pArena;
 }
@@ -82,10 +76,7 @@ void __fastcall AllocPlayerArena(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // 1.14d mac: 001a70b7
 void __fastcall FreePlayerArena(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!pPlayerData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
-      exit(-1);
-    }
+    D2_ASSERT(pPlayerData, 0x52);
     if (!pPlayerData->pArena) {
       return;
     }
@@ -96,10 +87,7 @@ void __fastcall FreePlayerArena(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // 1.14d mac: 001a7136
 eD2LevelId __fastcall GetTownLevelFromArenaCtrl(::SGAMEDATA * pGame) {
-    if (!pGame->pArenaCtrl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 99);
-      exit(-1);
-    }
+    D2_ASSERT(pGame->pArenaCtrl, 99);
 
     return pGame->pArenaCtrl->eLevelId;
 }
@@ -108,10 +96,7 @@ eD2LevelId __fastcall GetTownLevelFromArenaCtrl(::SGAMEDATA * pGame) {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // Forced inline: its callers (ARENA_ApplyScoreModifier, SERVER_ARENA_KillHandler) expand it, and VC8 refuses a plain inline into a function that calls exit.
 static D2_FORCEINLINE int __stdcall ARENA_GetArenaTxtRecord(::SGAMEDATA * pGame) {
-    if (!pGame->pArenaCtrl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
-      exit(-1);
-    }
+    D2_ASSERT(pGame->pArenaCtrl, 0x6c);
 
     return pGame->pArenaCtrl->nArenaTxtRecord;
 }
@@ -124,23 +109,14 @@ static D2_INLINE void __stdcall ARENA_ApplyScoreModifier(::SGAMEDATA * pGame, D2
     D2UnitDataPlayerArenaStrc* pArenaData;
     D2UnitDataPlayerStrc* pPlayerData;
     eD2ArenaFlags* peArenaFlags;
-    if (D2Common::Units::GetTypeInline(pUnit2) != UNIT_PLAYER) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x73);
-      exit(-1);
-    }
+    D2_ASSERT(D2Common::Units::GetTypeInline(pUnit2) == UNIT_PLAYER, 0x73);
 
     pPlayerData = D2Common::Units::GetPlayerData(pUnit2);
     pArenaData = pPlayerData->pArena;
-    if (!pArenaData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x77);
-      exit(-1);
-    }
+    D2_ASSERT(pArenaData, 0x77);
 
     pArenaTxt = D2Common::DATATBLS::ArenaTbls::GetArenaTxtRecord(ARENA_GetArenaTxtRecord(pGame));
-    if (!(nScoreType < 7)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7d);
-      exit(-1);
-    }
+    D2_ASSERT(nScoreType < 7, 0x7d);
 
     switch (nScoreType) {
       case 0:
@@ -153,19 +129,13 @@ static D2_INLINE void __stdcall ARENA_ApplyScoreModifier(::SGAMEDATA * pGame, D2
       case 2:
       case 5:
         pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-        if (!pPlayerData->pArena) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c);
-          exit(-1);
-        }
+        D2_ASSERT(pPlayerData->pArena, 0x8c);
 
         pArenaData->nScore += (&pArenaTxt->dwSuicide)[nScoreType] * pPlayerData->pArena->nScore / 100;
     }
 
     pArenaData->bScoreDirty = 1;
-    if (!pGame->pArenaCtrl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x94);
-      exit(-1);
-    }
+    D2_ASSERT(pGame->pArenaCtrl, 0x94);
 
     peArenaFlags = &pGame->pArenaCtrl->eArenaFlags;
     *peArenaFlags |= ARENAFLAG_ScoresDirty;
@@ -181,10 +151,7 @@ void __fastcall SERVER_ARENA_KillHandler(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
     switch (D2Common::Units::GetTypeInline(pUnit)) {
       case UNIT_PLAYER:
-        if (!D2Common::Units::GetPlayerData(pUnit)->pArena) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xac);
-          exit(-1);
-        }
+        D2_ASSERT(D2Common::Units::GetPlayerData(pUnit)->pArena, 0xac);
 
         if (pUnit == pVictim) {
           ARENA_ApplyScoreModifier(pGame, pUnit, pUnit, 0, 0);
@@ -214,10 +181,7 @@ void __fastcall ARENA_ClearScoreDirty(::SGAMEDATA * pGameStrc, D2UnitStrc * pUni
     } else {
       D2UnitDataPlayerStrc* pPlayerData;
       pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-      if (!pPlayerData->pArena) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc9);
-        exit(-1);
-      }
+      D2_ASSERT(pPlayerData->pArena, 0xc9);
 
       pPlayerData->pArena->bScoreDirty = 0;
       return;
@@ -236,10 +200,7 @@ void __fastcall ARENA_ClearUpdateFlag(::SGAMEDATA * pGame) {
 // 1.14d mac: 001a7506
 static int ARENA_IsScoreDirty(D2UnitStrc * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!pPlayerData->pArena) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdb);
-      exit(-1);
-    }
+    D2_ASSERT(pPlayerData->pArena, 0xdb);
 
     return pPlayerData->pArena->bScoreDirty;
 }
@@ -247,10 +208,7 @@ static int ARENA_IsScoreDirty(D2UnitStrc * pUnit) {
 static void __stdcall UpdatePlayerKillCount(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2UnitDataPlayerArenaStrc* pArenaData = pPlayerData->pArena;
-    if (!pArenaData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5);
-      exit(-1);
-    }
+    D2_ASSERT(pArenaData, 0xe5);
 
     SCmd::NET_D2GS_SERVER_Send_0x65_SCORE_UPDATE(pClient, !pUnit ? -1 : pUnit->nUnitGUID, (uint16_t)pArenaData->nScore);
 }
@@ -271,10 +229,7 @@ static void __stdcall ARENA_BroadcastKillToPlayers(::SGAMEDATA * pGame, int32_t 
         if (!nBroadcastMode) {
           if (pUnit != pKillerUnit) {
             pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-            if (!pPlayerData->pArena) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdb);
-              exit(-1);
-            }
+            D2_ASSERT(pPlayerData->pArena, 0xdb);
             if (pPlayerData->pArena->bScoreDirty) {
               UpdatePlayerKillCount(pClient, pUnit);
             }
@@ -325,30 +280,21 @@ void __fastcall ARENA_BroadcastScoreOnJoin(::SGAMEDATA * pGame, D2ClientStrc * p
 }
 
 uint32_t __fastcall ARENA_GetClientUpdateFlag(::SGAMEDATA * pGame) {
-    if (!pGame->pArenaCtrl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27);
-      exit(-1);
-    }
+    D2_ASSERT(pGame->pArenaCtrl, 0x27);
 
     return (uint8_t)(char)pGame->pArenaCtrl->eArenaFlags >> 2 & 1;
 }
 
 // 1.14d mac: 001a76d4
 uint32_t __fastcall ARENA_IsArenaLevel(::SGAMEDATA * pGame) {
-    if (!pGame->pArenaCtrl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27);
-      exit(-1);
-    }
+    D2_ASSERT(pGame->pArenaCtrl, 0x27);
 
     return (uint8_t)(char)pGame->pArenaCtrl->eArenaFlags >> 1 & 1;
 }
 
 // 1.14d mac: 001a76e5
 uint32_t __fastcall ARENA_IsNoCubeRecipes(::SGAMEDATA * pGame) {
-    if (!pGame->pArenaCtrl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27);
-      exit(-1);
-    }
+    D2_ASSERT(pGame->pArenaCtrl, 0x27);
 
     if ((pGame->pArenaCtrl->eArenaFlags & 0x10000u) != 0) {
       return 1;
@@ -358,10 +304,7 @@ uint32_t __fastcall ARENA_IsNoCubeRecipes(::SGAMEDATA * pGame) {
 
 // 1.14d mac: 001a76f6
 eD2ArenaFlags __fastcall ARENA_GetFlags(::SGAMEDATA * pGame) {
-    if (!pGame->pArenaCtrl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x139);
-      exit(-1);
-    }
+    D2_ASSERT(pGame->pArenaCtrl, 0x139);
 
     return pGame->pArenaCtrl->eArenaFlags;
 }
@@ -370,20 +313,14 @@ eD2ArenaFlags __fastcall ARENA_GetFlags(::SGAMEDATA * pGame) {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // Forced inline: its callers (ARENA_ApplyScoreModifier, SERVER_ARENA_KillHandler) expand it, and VC8 refuses a plain inline into a function that calls exit.
 int __fastcall ARENA_TestFlags(::SGAMEDATA * pGame, eD2ArenaFlags eMask) {
-    if (!pGame->pArenaCtrl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x143);
-      exit(-1);
-    }
+    D2_ASSERT(pGame->pArenaCtrl, 0x143);
 
     return pGame->pArenaCtrl->eArenaFlags & eMask;
 }
 
 void __fastcall ARENA_SetOrClearFlags(::SGAMEDATA * pGame, uint32_t value, BOOL isOr) {
     D2ArenaControlStrc* pArenaCtrl = pGame->pArenaCtrl;
-    if (!pArenaCtrl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14d);
-      exit(-1);
-    }
+    D2_ASSERT(pArenaCtrl, 0x14d);
     if (isOr) {
       pArenaCtrl->eArenaFlags |= value;
       return;
@@ -401,10 +338,7 @@ BOOL __fastcall NullSub(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // Forced inline: its callers (ARENA_ApplyScoreModifier, SERVER_ARENA_KillHandler) expand it, and VC8 refuses a plain inline into a function that calls exit.
 BOOL __fastcall ARENA_IsFlag0x40Set(::SGAMEDATA * pGame) {
-    if (!pGame->pArenaCtrl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27);
-      exit(-1);
-    }
+    D2_ASSERT(pGame->pArenaCtrl, 0x27);
 
     return (uint8_t)(char)pGame->pArenaCtrl->eArenaFlags >> 6 & 1;
 }
@@ -413,10 +347,7 @@ BOOL __fastcall ARENA_IsFlag0x40Set(::SGAMEDATA * pGame) {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // Forced inline: its callers (ARENA_ApplyScoreModifier, SERVER_ARENA_KillHandler) expand it, and VC8 refuses a plain inline into a function that calls exit.
 BOOL __fastcall ARENA_IsFlag0x80Set(::SGAMEDATA * pGame) {
-    if (!pGame->pArenaCtrl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27);
-      exit(-1);
-    }
+    D2_ASSERT(pGame->pArenaCtrl, 0x27);
 
     return (uint32_t)((uint8_t)(char)pGame->pArenaCtrl->eArenaFlags >> 7);
 }
@@ -428,10 +359,7 @@ uint32_t __fastcall ARENA_IsArenaMode(::SGAMEDATA * pGame) {
 
 // 1.14d mac: 001a7752
 uint32_t __fastcall ARENA_GetTemplate(::SGAMEDATA * pGame) {
-    if (!pGame->pArenaCtrl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x172);
-      exit(-1);
-    }
+    D2_ASSERT(pGame->pArenaCtrl, 0x172);
 
     return (uint32_t)(uint8_t)pGame->pArenaCtrl->nTemplateLevel;
 }

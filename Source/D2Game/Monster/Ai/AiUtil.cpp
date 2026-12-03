@@ -377,10 +377,7 @@ uint32_t __fastcall MONSTERAI_GetDistanceToCoords(D2UnitStrc * pUnit, int32_t nX
     } else {
       int32_t nDiffY;
       pDynamicPath = pUnit->pPath.pDynamicPath;
-      if (!pDynamicPath) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10e);
-        exit(-1);
-      }
+      D2_ASSERT(pDynamicPath, 0x10e);
 
       nDiffX = D2Common::PATH::DynamicPath::GetXPos(pDynamicPath);
       nDiffX -= nX;
@@ -1210,16 +1207,10 @@ void __fastcall MONSTERAI_SetOwnerGUIDAndType(D2UnitStrc * pUnit, D2UnitStrc * p
 
 // Searches the room nearest to (nTargetX, nTargetY) for the first monster whose MonStats BaseId equals nBaseIdFilter and whose dynamic path position matches exactly. Returns the matching D2UnitStrc* or halts with an internal error if pRoom is null or no suitable room is found.
 D2UnitStrc * __fastcall AI_FindUnitAtPositionByBaseId(uint32_t nUnused, D2RoomStrc * pRoom, int32_t nTargetX, int32_t nTargetY, int32_t nBaseIdFilter) {
-    if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a2);
-      exit(-1);
-    }
+    D2_ASSERT(pRoom, 0x7a2);
 
     D2RoomStrc* pBestRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nTargetX, nTargetY);
-    if (!pBestRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a4);
-      exit(-1);
-    }
+    D2_ASSERT(pBestRoom, 0x7a4);
 
     for (D2UnitStrc* pUnitIter = pBestRoom->pUnitList; pUnitIter; pUnitIter = pUnitIter->pRoomNext) {
       if (D2Common::Units::GetTypeInline(pUnitIter) != UNIT_MONSTER) {
@@ -1534,10 +1525,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc
         do {
           if (pPlayerNode) {
             pPlayerUnit_lcl = pPlayerNode->pUnit;
-            if (!pPlayerUnit_lcl || pPlayerUnit_lcl->eUnitType != UNIT_PLAYER) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f6);
-              exit(-1);
-            }
+            D2_ASSERT(!(!pPlayerUnit_lcl || pPlayerUnit_lcl->eUnitType != UNIT_PLAYER), 0x5f6);
             if (nMonsterAct == pPlayerUnit_lcl->nAct) {
               pUnitRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl);
               if (pUnitRoom) {

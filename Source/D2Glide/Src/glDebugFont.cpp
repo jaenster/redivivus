@@ -318,10 +318,7 @@ void __stdcall RENDERER_GLIDE_GenerateDebugFont() {
     SetBkMode(hdc, 2);
     tagRECT rcGlyph;
     SetRect(&rcGlyph, 0, 0, DEBUG_GLYPH_WIDTH, DEBUG_GLYPH_HEIGHT);
-    if (gpGlideDebugFontTexture) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x98);
-      exit(-1);
-    }
+    D2_ASSERT(!(gpGlideDebugFontTexture), 0x98);
 
     gpGlideDebugFontTexture = D2_ALLOC_AT(0x3000, ".\\Src\\glDebugFont.cpp", 0x99);
     for (int nGlyph = 0; nGlyph < 96; ++nGlyph) {

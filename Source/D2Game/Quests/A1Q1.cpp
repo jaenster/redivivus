@@ -125,10 +125,7 @@ void __fastcall DeactivateRespecQuest(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     }
 
     D2QuestDataStrc* pRespecQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_Respec);
-    if (!pRespecQuestData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe1);
-      exit(-1);
-    }
+    D2_ASSERT(pRespecQuestData, 0xe1);
 
     pRespecQuestData->bIsActive = '\0';
     QUEST_DebugPrint(pGame, "deactivated respec quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q1.cpp", 0xe5);
@@ -166,10 +163,7 @@ void __fastcall Q01_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted)) {
       if (pQuestData->nStateFlag != 5) {
         QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q1.cpp", 0x109);
-        if (IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10a);
-          exit(-1);
-        }
+        D2_ASSERT(!(IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)), 0x10a);
 
         pQuestData->fpSequenceFilter(pQuestData);
         pQuestData->nQuestPacketFlags = '\0';
@@ -364,10 +358,7 @@ void __fastcall Q01_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
 
     D2QuestDataA1Q1Strc* pQuestGUID = pQuestData->pQuestSpecificData.pA1Q1;
     D2MonsterRegionStrc* pMonsterRegion = Monster::MonsterRegion::ReturnMonsterRegionEntryForLevel(pQuestArgs->pGame->pMonsterRegion, LEVEL_DenOfEvil);
-    if (!pMonsterRegion) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e4);
-      exit(-1);
-    }
+    D2_ASSERT(pMonsterRegion, 0x1e4);
 
     pQuestGUID->nDenMonstersLeftToKillCount = pMonsterRegion->dwMonSpawnCount - pMonsterRegion->dwMonKillCount;
     if (pQuestArgs->pPlayer) {
@@ -509,10 +500,7 @@ bool __fastcall Q01_SequenceFilter(D2QuestDataStrc * pQuestData) {
     D2QuestDataStrc* pNextQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pNextQuestData) {
       BOOL bBadFnPtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-      if (bBadFnPtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a7);
-        exit(-1);
-      }
+      D2_ASSERT(!(bBadFnPtr), 0x2a7);
 
       bool bResult = pNextQuestData->fpSequenceFilter(pNextQuestData);
       return bResult;

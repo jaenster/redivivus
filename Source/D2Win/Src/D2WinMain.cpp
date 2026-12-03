@@ -549,10 +549,7 @@ void __fastcall D2WINMAIN_SetControlVisible(D2ControlStrc * pControl, BOOL bVisi
 // Returns bit 0 of control flags (offset +8), checking visibility/enabled state. Halts on null pointer.
 // 1.14d mac: 0004afd5
 BOOL __fastcall D2WINMAIN_GetControlVisible(D2ControlStrc * pControl) {
-    if (!pControl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x33f);
-      exit(-1);
-    }
+    D2_ASSERT(pControl, 0x33f);
 
     return pControl->dwState & Fog::BitBuffer::gadwBitMasks[0];
 }
@@ -562,10 +559,7 @@ BOOL __fastcall D2WINMAIN_GetControlVisible(D2ControlStrc * pControl) {
 // Provenance: asm 004f9740..004f9779; set at creation e.g. 005012d3 (D2WinButton), tested e.g. 005010c1 (button Push), 004fbf71 (textbox Draw).
 // 1.14d mac: 0004b01b
 void __fastcall D2WINMAIN_SetControlActive(D2ControlStrc * pControl, BOOL bActive) {
-    if (!pControl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34c);
-      exit(-1);
-    }
+    D2_ASSERT(pControl, 0x34c);
     if (bActive) {
       pControl->dwState |= Fog::BitBuffer::gadwBitMasks[2];
       return;
@@ -577,10 +571,7 @@ void __fastcall D2WINMAIN_SetControlActive(D2ControlStrc * pControl, BOOL bActiv
 // Returns pControl->dwState & gadwBitMasks[2], the active bit D2WINMAIN_SetControlActive sets; halts (line 858) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 BOOL __fastcall D2WINMAIN_IsControlActive(D2ControlStrc * pControl) {
-    if (!pControl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x35a);
-      exit(-1);
-    }
+    D2_ASSERT(pControl, 0x35a);
 
     return pControl->dwState & Fog::BitBuffer::gadwBitMasks[2];
 }

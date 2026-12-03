@@ -26,10 +26,7 @@ int __fastcall D3DSUBTILE_Initialize(D3DSubtileCacheStrc * pCache, int nBaseMemo
     pCache->nMaxNodes = pCache->nMaxNodes < 0x800 ? pCache->nMaxNodes : 0x800;
     int nSize = pCache->nMaxNodes * sizeof(D3DSubtileCacheNodeStrc);
     pCache->pNodeBuffer = (D3DSubtileCacheNodeStrc*)D2_ALLOC_AT(nSize, ".\\Src\\d3dSubtileCache.cpp", 0x2d);
-    if (!pCache->pNodeBuffer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e);
-      exit(-1);
-    }
+    D2_ASSERT(pCache->pNodeBuffer, 0x2e);
 
     memset(pCache->pNodeBuffer, 0, nSize);
     for (int nNodeIndex = 0; nNodeIndex <= pCache->nMaxNodes - 1; nNodeIndex++) {
@@ -50,10 +47,7 @@ int __fastcall D3DSUBTILE_Initialize(D3DSubtileCacheStrc * pCache, int nBaseMemo
         }
 
         pCache->nMaxNodes = nNodeIndex;
-        if (!nNodeIndex) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49);
-          exit(-1);
-        }
+        D2_ASSERT(nNodeIndex, 0x49);
 
         break;
       }
@@ -213,10 +207,7 @@ void __fastcall D3DSUBTILE_PromoteNodeToMRU(D3DSubtileCacheStrc * pCache, int nI
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 200);
       exit(-1);
     } else {
-      if (!(nIndex >= 1)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc9);
-        exit(-1);
-      }
+      D2_ASSERT(nIndex >= 1, 0xc9);
 
       pNode = D3DSUBTILE_RemoveNodeByIndex(pCache, nIndex - 1);
       D3DSUBTILE_InsertNodeAtTail(pNode, pCache);
@@ -304,15 +295,9 @@ void __fastcall D3DSUBTILE_Free(D3DSubtileCacheStrc * pCache, BOOL bInvalidateAl
     IUnknown* pComIface;
     IUnknown* pComIface2;
     D3DSubtileCacheNodeStrc* pNode;
-    if (!pCache) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60);
-      exit(-1);
-    }
+    D2_ASSERT(pCache, 0x60);
     if (!pCache->pNodeBuffer) {
-      if (pCache->nUsedCount) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 99);
-        exit(-1);
-      }
+      D2_ASSERT(!(pCache->nUsedCount), 99);
     } else {
       for (nNodeIndex = 0; nNodeIndex <= pCache->nMaxNodes - 1; nNodeIndex++) {
         pNode = &pCache->pNodeBuffer[nNodeIndex];

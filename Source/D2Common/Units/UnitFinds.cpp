@@ -58,10 +58,7 @@ BOOL __stdcall AreUnitsInNeighboredRooms(D2UnitStrc * pUnit, D2UnitStrc * pSrcUn
       exit(-1);
     } else {
       D2RoomStrc* pSrcRoom;
-      if (!pSrcUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19);
-        exit(-1);
-      }
+      D2_ASSERT(pSrcUnit, 0x19);
 
       pSrcRoom = UNITS_GetRoom(pSrcUnit);
       if (!pSrcRoom) {
@@ -90,10 +87,7 @@ BOOL __stdcall AreUnitsInNeighboredRooms(D2UnitStrc * pUnit, D2UnitStrc * pSrcUn
 D2UnitStrc * __stdcall FindUnitInNeighboredRooms(D2RoomStrc * pRoom, eD2UnitType eUnitType, int32_t nClassId) {
     D2RoomStrc** ppAdjacentRooms;
     int nRoom;
-    if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31);
-      exit(-1);
-    }
+    D2_ASSERT(pRoom, 0x31);
 
     DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoom);
     for (int nAdjacentRoomIdx = 0; nAdjacentRoomIdx < nRoom; nAdjacentRoomIdx++) {
@@ -138,10 +132,7 @@ int32_t __stdcall GetTestedUnitsFromRoom(D2RoomStrc * pRoom, D2UnitStrc * * ppUn
     D2UnitStrc* pUnit = pRoom->pUnitList;
     int nCount = 0;
     BOOL bBadPtr = IsBadCodePtr((FARPROC)nfpUnitTest);
-    if (bBadPtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72);
-      exit(-1);
-    }
+    D2_ASSERT(!(bBadPtr), 0x72);
 
     do {
       int bPassed;
@@ -153,10 +144,7 @@ int32_t __stdcall GetTestedUnitsFromRoom(D2RoomStrc * pRoom, D2UnitStrc * * ppUn
       if (bPassed) {
         ppUnitList[nCount] = pUnit;
         nCount++;
-        if (nCount >= 0xf) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x78);
-          exit(-1);
-        }
+        D2_ASSERT(!(nCount >= 0xf), 0x78);
       }
 
       pUnit = pUnit->pRoomNext;
@@ -187,10 +175,7 @@ D2UnitStrc * __stdcall GetNearestTestedUnit(D2UnitStrc * pUnit, int32_t nX, int3
       }
 
       /* FARPROC lpfn for IsBadCodePtr */ bBadPtr = IsBadCodePtr((FARPROC)nfpUnitTest);
-      if (bBadPtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9f);
-        exit(-1);
-      }
+      D2_ASSERT(!(bBadPtr), 0x9f);
 
       for (int i = 0; i < nRoomCount; i++) {
         bBadPtr = CheckRoomIfInRange(ppRoomList[i], nX, nY, nRoomIdx);
@@ -214,10 +199,7 @@ D2UnitStrc * __stdcall GetNearestTestedUnit(D2UnitStrc * pUnit, int32_t nX, int3
 
 // @sourcefile .\UNITS\UnitFinds.cpp
 static void ExpandUnitFinds(D2UnitFindDataStrc * pUnitFindData, D2UnitStrc * pUnit) {
-    if (!pUnitFindData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc0);
-      exit(-1);
-    }
+    D2_ASSERT(pUnitFindData, 0xc0);
 
     int nNewSize = pUnitFindData->nUnitFindsSize + 0xf;
     D2UnitFindsStrc* pNewArray = (D2UnitFindsStrc*)D2_REALLOC_POOL_AT(pUnitFindData->pMemory, pUnitFindData->pUnitsArray, nNewSize * sizeof(pUnitFindData->pUnitsArray->aFoundUnitsList[0]), ".\\UNITS\\UnitFinds.cpp", 0xc5);
@@ -235,10 +217,7 @@ void __stdcall InitializeUnitFindData(D2PoolManagerStrc * pMemPool, D2UnitFindDa
       D2UnitFindsStrc* pInitArray;
       pInitArray = D2_NEW_POOL_AT(pMemPool, D2UnitFindsStrc, ".\\UNITS\\UnitFinds.cpp", 0xe4);
       pUnitFindData->pUnitsArray = pInitArray;
-      if (!pInitArray) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5);
-        exit(-1);
-      }
+      D2_ASSERT(pInitArray, 0xe5);
 
       memset(pInitArray, 0, sizeof(D2UnitFindsStrc));
       pUnitFindData->pRoom = pRoom;
@@ -427,10 +406,7 @@ int32_t __stdcall TestUnit(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg)
 // @blizzard UnitFindCullRange
 // 1.14d mac: 0018dbac
 int32_t __stdcall UNITFINDS_FindCullRange(D2UnitFindDataStrc * pUnitFindData) {
-    if (!pUnitFindData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10a);
-      exit(-1);
-    }
+    D2_ASSERT(pUnitFindData, 0x10a);
 
     if (!pUnitFindData->pRoom) {
       pUnitFindData->nCountedUnits = 0;

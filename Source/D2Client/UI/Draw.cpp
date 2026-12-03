@@ -115,10 +115,7 @@ void __fastcall Draw_UI_LoadGame(int32_t bAdvanceFrame) {
       if (bSceneBegun) {
         if (!gpLoadingScreenDC6) {
           LoadingsScreen();
-          if (!gpLoadingScreenDC6) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19c2);
-            exit(-1);
-          }
+          D2_ASSERT(gpLoadingScreenDC6, 0x19c2);
         }
         if (eGameType == GAMETYPE_OBNET_HOST || eGameType == GAMETYPE_LAN_HOST || eGameType == GAMETYPE_OBNET_JOIN || eGameType == GAMETYPE_LAN_JOIN) {
           if (!gbLoadBarColorInitialized) {
@@ -173,10 +170,7 @@ void __stdcall UI_ToggleMiniPanel() {
     if (bIsExpansion) {
       GAME::Game::CLIENT_CheckExpansion();
     }
-    if (gnUIFlagCount != 0x26) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
-      exit(-1);
-    }
+    D2_ASSERT(gnUIFlagCount == 0x26, 0x1397);
     if (!GFX_bShowUIFlag.MiniPanel) {
       bScrollActive = Text::TEXT_IsScrollingTextActive();
       if (bScrollActive) {
@@ -431,10 +425,7 @@ void __stdcall FreeDraw() {
     if (bIsExpansion) {
       GAME::Game::CLIENT_CheckExpansion();
     }
-    if (gnUIFlagCount != 0x26) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
-      exit(-1);
-    }
+    D2_ASSERT(gnUIFlagCount == 0x26, 0x1397);
 
     UNIT::Player::GetPlayerUnit_UI();
     GFX_bShowUIFlag.Game = 0;
@@ -638,10 +629,7 @@ void __fastcall DRAW_UI(D2GameViewStrc * pGameView) {
       if (bIsExpansion) {
         GAME::Game::CLIENT_CheckExpansion();
       }
-      if (gnUIFlagCount != 0x26) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
-        exit(-1);
-      }
+      D2_ASSERT(gnUIFlagCount == 0x26, 0x1397);
       if (!GFX_bShowUIFlag.HelpMenu) {
         eBorderType = Text::TEXT_IsScrollingTextActive();
         if (!eBorderType) {
@@ -731,10 +719,7 @@ void __fastcall CLIENT_AdjustMemoryBudget(D2PoolManagerStrc * pMemory, int32_t b
     float fPhysMemMB;
     D2SystemInfoStrc* pStormGlobal;
     pStormGlobal = Fog::Source::SFile::SFILE_GetGlobalPointer();
-    if (!pStormGlobal) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x30);
-      exit(-1);
-    }
+    D2_ASSERT(pStormGlobal, 0x30);
 
     uint32_t uVar1;
     uVar1 = pStormGlobal->dwTotalPhysicalMemory;

@@ -209,10 +209,7 @@ void __fastcall SUNITNPC_InitNpcInventory(::SGAMEDATA * pGame, int32_t nNpcClass
     int nNameFirst;
     int nNameLast;
     const int nHirelingCount = PLAYER::PlayerPets::GetHirelingNamesAndSize(pGame, nNpcClassId, &nNameFirst, &nNameLast, nullptr);
-    if (nHirelingCount == -1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a);
-      exit(-1);
-    }
+    D2_ASSERT(nHirelingCount != -1, 0x7a);
 
     if (nNameFirst <= nNameLast) {
       int nSlot = 0;
@@ -457,18 +454,9 @@ void __fastcall SUNITNPC_RefreshNpcItem(D2UnitStrc * pPlayerUnit, D2UnitStrc * p
 // 1.14d mac: 00285c9d
 void __fastcall SUNITNPC_RemoveStoreItem(D2UnitStrc * pNpc, D2UnitStrc * pItem, ::SGAMEDATA * pGame, int32_t bQueueDelete) {
     uint32_t dwTakeResult;
-    if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a7);
-      exit(-1);
-    }
-    if (!pNpc) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a8);
-      exit(-1);
-    }
-    if (!pItem) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a9);
-      exit(-1);
-    }
+    D2_ASSERT(pGame, 0x1a7);
+    D2_ASSERT(pNpc, 0x1a8);
+    D2_ASSERT(pItem, 0x1a9);
 
     ITEMS::ItemMode::SERVER_TakeItemToCursor(pGame, pNpc, GetGUIDInline(pItem), &dwTakeResult, 0, 0, nullptr, 0);
     if (bQueueDelete) {
@@ -508,10 +496,7 @@ void __fastcall SendMercForHireList(::SGAMEDATA * pGame, D2ClientStrc * pClient,
     int nNameFirst;
     int nNameLast;
     const int32_t nCount = GetHirelingNamesAndSizeInline(pGame, nNpcClassId, &nNameFirst, &nNameLast, nullptr);
-    if (nCount == -1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1fb);
-      exit(-1);
-    }
+    D2_ASSERT(nCount != -1, 0x1fb);
 
     for (int nSlot = 0; nSlot < nCount; ++nSlot) {
       if (pHirelingSlots[nSlot].field5_0xc && !pHirelingSlots[nSlot].bActive) {
@@ -695,21 +680,12 @@ int __fastcall SUNITNPC_RollTradeListItemCode(::SGAMEDATA * pGame, D2UnitStrc * 
         return 1;
       }
 
-      if (!pTradeState) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x383);
-        exit(-1);
-      }
+      D2_ASSERT(pTradeState, 0x383);
 
-      if (!pTradeState->bHasStore) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x384);
-        exit(-1);
-      }
+      D2_ASSERT(pTradeState->bHasStore, 0x384);
     }
 
-    if (!pGameNpc) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x389);
-      exit(-1);
-    }
+    D2_ASSERT(pGameNpc, 0x389);
 
     *pdwOutItemCode = 0;
     return 0;
@@ -871,10 +847,7 @@ void __fastcall ResetNpcHireListIfEmpty(::SGAMEDATA * pGame, int32_t nNpcClassId
     int nNameFirst;
     int nNameLast;
     const int32_t nCount = GetHirelingNamesAndSizeInline(pGame, nNpcClassId, &nNameFirst, &nNameLast, nullptr);
-    if (nCount == -1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x632);
-      exit(-1);
-    }
+    D2_ASSERT(nCount != -1, 0x632);
 
     for (int nSlot = 0; nSlot < nCount; ++nSlot) {
       if (pHirelingSlots[nSlot].field5_0xc && !pHirelingSlots[nSlot].bActive) {
@@ -1055,10 +1028,7 @@ D2UnitStrc * __fastcall CreateMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint
     } else {
       pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingDataTable(nVersion, nMercAct, (uint32_t)pGame->nDifficulty, nullptr);
     }
-    if (!pHirelingTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x744);
-      exit(-1);
-    }
+    D2_ASSERT(pHirelingTxt, 0x744);
 
     int t2_c5 = pHirelingTxt->seller;
     uint16_t nNameFirst = pHirelingTxt->nNameFirst;
@@ -1169,10 +1139,7 @@ D2UnitStrc * __fastcall SUNITNPC_FindExistingStackInInventory(::SGAMEDATA * pGam
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 0028801a
 BOOL __fastcall SUNITNPC_BuyItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pNpc, uint32_t nItemGUID, int32_t nClientGUID, uint16_t nBuyMode, int32_t nCursorItemGUID, uint32_t bStackBuy) {
-    if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7da);
-      exit(-1);
-    }
+    D2_ASSERT(pGame, 0x7da);
 
     D2UnitStrc* pStoreItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
     if (pStoreItem) {
@@ -1378,10 +1345,7 @@ BOOL __fastcall SUNITNPC_BuyItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2Un
 // 1.14d mac: 00288c90
 BOOL __fastcall SUNITNPC_HandleBuyConfirmation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nNpcGUID, uint32_t nItemGUID, int32_t nClientGUID, uint16_t nBuyMode, int32_t nCursorItemGUID, uint32_t bStackBuy) {
     int32_t nBuyResult;
-    if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x944);
-      exit(-1);
-    }
+    D2_ASSERT(pGame, 0x944);
 
     D2UnitStrc* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pUnit);
     D2UnitStrc* pNpcUnit = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
@@ -1411,10 +1375,7 @@ void __fastcall NPC_ValidateAndProcessMercHire(::SGAMEDATA * pGame, D2UnitStrc *
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 002890ff
 int32_t __fastcall SUNITNPC_ProcessRepair(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nNpcGUID, DWORD nItemGUID, uint32_t dwParam, uint32_t nRepairFlags) {
-    if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9bc);
-      exit(-1);
-    }
+    D2_ASSERT(pGame, 0x9bc);
 
     D2UnitStrc* pInteractUnit = SUnit::GetInteractedNpc(pGame, pUnit);
     D2UnitStrc* pNpcUnit = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
@@ -2072,10 +2033,7 @@ void __fastcall HireMercFromNpc(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32
     }
 
     D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingEntry(pGame->bExpansion, nNpcClassId, pGame->nDifficulty, nullptr);
-    if (!pHirelingTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfa2);
-      exit(-1);
-    }
+    D2_ASSERT(pHirelingTxt, 0xfa2);
 
     const int nNameLast = pHirelingTxt->nNameLast;
     const int nNameFirst = pHirelingTxt->nNameFirst;
@@ -2210,10 +2168,7 @@ void __fastcall SUNITNPC_HandleTradeAction(::SGAMEDATA * pGame, D2UnitStrc * pUn
 using ::D2Common::Units::GetAnimModeInline;
 
 eD2ServerIncomingStatus __fastcall SUNITNPC_SellItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32_t nNpcGUID, int32_t nItemGUID, uint16_t nMode, int32_t nPrice) {
-    if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ae);
-      exit(-1);
-    }
+    D2_ASSERT(pGame, 0x4ae);
 
     D2UnitStrc* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pPlayer);
     D2UnitStrc* pNpc = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);

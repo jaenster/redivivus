@@ -295,10 +295,7 @@ static inline uint32_t CACHE_Crc32(uint8_t * pbData, uint32_t nByteLen) {
 static uint32_t CACHE_ComputeCRC32(uint8_t * pbData, uint32_t nByteLen) {
     D2_CHECKS_BEGIN;
     D2_CHECK(pbData || !nByteLen);
-    if (!pbData && nByteLen) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x91);
-      exit(-1);
-    }
+    D2_ASSERT(!(!pbData && nByteLen), 0x91);
     D2_CHECKS_END(Storm::Source::SErr::SErrSetLastError(0x57), 0);
 
     uint32_t dwCrc = 0xffffffff;
@@ -500,10 +497,7 @@ static void CACHE_BuildFilePath(LPSTR szText) {
 #else
 static void CACHE_BuildFilePath(LPSTR szText) {
     int nHResult = SHGetFolderPathA(0, 0x23, 0, 0, szText);
-    if (nHResult) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x112);
-      exit(-1);
-    }
+    D2_ASSERT(!(nHResult), 0x112);
 
     Storm::Source::SSTR::SStrPack(szText, "\\Blizzard Entertainment", 0x104);
     /* LPSECURITY_ATTRIBUTES lpSecurityAttributes for CreateDirectoryA */ /* LPCSTR lpPathName for CreateDirectoryA */ CreateDirectoryA(szText, (LPSECURITY_ATTRIBUTES)0x0);

@@ -1808,10 +1808,7 @@ static void __stdcall SKILLDESC_BuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_
                 } else {
                   D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszValueFormatted, wszValueStr);
                 }
-                if (((int*)((char*)&gaSkillChargeDescTable + 12))[nChargeSkillIndex * 4] != 2) {
-                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13d);
-                  exit(-1);
-                }
+                D2_ASSERT(((int*)((char*)&gaSkillChargeDescTable + 12))[nChargeSkillIndex * 4] == 2, 0x13d);
 
                 D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszTooltipLine, wszSkillName);
                 D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipLine, wszText2);
@@ -2226,19 +2223,13 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
       }
 
       pItemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(bIsSocketFiller);
-      if (!pItemsTxtLine) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21c);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxtLine, 0x21c);
 
       *wszText = L'\0';
       bIsSocketFiller = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Gem);
       if (bIsSocketFiller) {
         pGemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Gems_GetLine(pItemsTxtLine->dwGemOffset);
-        if (!pGemsTxtLine) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x223);
-          exit(-1);
-        }
+        D2_ASSERT(pGemsTxtLine, 0x223);
 
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
         D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLocalStr);
@@ -2279,10 +2270,7 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
         }
 
         pGemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Gems_GetLine(pItemsTxtLine->dwGemOffset);
-        if (!pGemsTxtLine) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x245);
-          exit(-1);
-        }
+        D2_ASSERT(pGemsTxtLine, 0x245);
 
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
         D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLocalStr);

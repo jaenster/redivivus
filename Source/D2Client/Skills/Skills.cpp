@@ -2077,10 +2077,7 @@ void __fastcall SKILLS_CreateMissileSpiralGrid(int32_t nSkillLevel, D2SkillArgSt
     static int gaSkillSpiralGridOffsets_3[4] = { -0x1, 0x1, 0x1, -0x1 }; D2_STATIC_GUARD(gaSkillSpiralGridOffsets_3, "D2Client::SKILLS::Skills::SKILLS_CreateMissileSpiralGrid::gaSkillSpiralGridOffsets_3");
 
     int nGridOffset;
-    if ((nSkillLevel - 1) / 5 > 7) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x848);
-      exit(-1);
-    }
+    D2_ASSERT(!((nSkillLevel - 1) / 5 > 7), 0x848);
 
     pSkillArg->nUnitX = 0xe;
     pSkillArg->nUnitY = -0xe;
@@ -2355,10 +2352,7 @@ void __fastcall SKILLS_CltAdjustSkillTabBonuses(D2UnitStrc * pUnit, int32_t nBon
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x96b);
       exit(-1);
     } else {
-      if (!pUnit->pSkillsList) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x96d);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit->pSkillsList, 0x96d);
 
       pSkill = D2Common::Skills::GetFirstSkill(pUnit->pSkillsList);
       pSkillNext = pSkill;
@@ -2419,10 +2413,7 @@ uint32_t __fastcall SKILL_CheckMissileCollisionAtTarget(D2UnitStrc * pUnit, int3
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     int32_t nPosX = 0;
     int32_t nPosY = 0;
-    if (!pMissileTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9bf);
-      exit(-1);
-    }
+    D2_ASSERT(pMissileTxt, 0x9bf);
     if (!pRoom) {
       return 0;
     }

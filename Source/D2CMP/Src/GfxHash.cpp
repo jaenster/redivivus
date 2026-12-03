@@ -51,10 +51,7 @@ void __thiscall GFXHASH_UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, D2Pool
       if (pCacheBlock->tDecode.bFramesBuilt) {
         pFreeCallback = CelCmp::CELCMP_GetPixelDataFreeCallback();
         pFrameData = (uint8_t*)Fog::Src::AsyncData::ASYNCDATA_GetResult(pAsyncData);
-        if (!pFrameData) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f);
-          exit(-1);
-        }
+        D2_ASSERT(pFrameData, 0x5f);
 
         nErrAddress = (void*)((DC6Block*)pFrameData)->nNextBlock;
         nFrameByteOffset = 0;
@@ -111,10 +108,7 @@ void __fastcall GFXHASH_InitHashTable(D2GfxHashTableStrc * pHashTable) {
 }
 
 void __fastcall GFX_UnlinkCacheEntry(D2PoolManagerStrc * pMemory, D2GfxHashTableStrc * pHashTable, D2GfxHashEntryStrc * pEntry) {
-    if (!pEntry) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141);
-      exit(-1);
-    }
+    D2_ASSERT(pEntry, 0x141);
     if (pEntry->pPrev) {
       pEntry->pPrev->pNext = pEntry->pNext;
     }
@@ -177,10 +171,7 @@ static uint32_t GFXHASH_CalcHashKey(D2GfxDataStrc * pGfxData, uint32_t * pnDirec
     uint32_t nDirIdx = GFXHASH_CalcDirectionIndex(pGfxData, pnDirectionDivisor, pCelEntry);
     *pnDirectionIndex = nDirIdx;
     if (pGfxData->eUnitType == UNIT_COUNT && pGfxData->dwFlags & 2 || pGfxData->eUnitType == UNIT_MISSILE || pGfxData->eUnitType == UNIT_ITEM) {
-      if (!pGfxData->szFilename) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c);
-        exit(-1);
-      }
+      D2_ASSERT(pGfxData->szFilename, 0x2c);
 
       nHashAccum = Storm::Source::SSTR::SStrHash(pGfxData->szFilename, 1, 0);
       nHashAccum += *pnDirectionIndex;

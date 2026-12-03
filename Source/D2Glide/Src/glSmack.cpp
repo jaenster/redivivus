@@ -389,10 +389,7 @@ static void __stdcall GLSMACK_DrawSmackerQuad(D2SmackerContextStrc * pSmackerDat
 
 // @sourcefile .\Src\glSmack.cpp
 void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, int32_t nVersion) {
-    if (!gpGlideSmackerTexBuf2) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e);
-      exit(-1);
-    }
+    D2_ASSERT(gpGlideSmackerTexBuf2, 0x8e);
 
     memset(gpGlideSmackerTexBuf2, 0, 0x8000);
     memset(gpGlideSmackerTexBuf0, 0, 0x8000);

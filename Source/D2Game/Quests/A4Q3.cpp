@@ -318,10 +318,7 @@ bool __fastcall Q28_SequenceFilter(D2QuestDataStrc * pQuestData) {
       pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
       if (pSeqQuestData) {
         /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pSeqQuestData->fpSequenceFilter);
-        if (bBadCodePtr) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15d);
-          exit(-1);
-        }
+        D2_ASSERT(!(bBadCodePtr), 0x15d);
 
         byTmp = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
         return byTmp;
@@ -454,10 +451,7 @@ void __fastcall Q28_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
           QUEST_SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)Q28_PlayerNotifyCompletedForge, 0);
           QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q3.cpp", 0x212);
           /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-          if (bQuestState) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x213);
-            exit(-1);
-          }
+          D2_ASSERT(!(bQuestState), 0x213);
 
           pQuestData->fpSequenceFilter(pQuestData);
         }

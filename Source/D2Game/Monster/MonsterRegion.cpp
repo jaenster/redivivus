@@ -98,10 +98,7 @@ static void __stdcall MONREGION_PopulateMonsterTypes(BOOL bIsNotNormalDifficulty
 void __fastcall AllocMonsterRegion(D2PoolManagerStrc * pMemory, D2MonsterRegionStrc * * pMonsterRegionList, D2SeedStrc * pSeed, int32_t nSeedLow, eD2Difficulty nDifficulty, BOOL bExpansion) {
     D2Common::Seed::InitSeed_Param_666(pSeed, nSeedLow);
     ++pMonsterRegionList;
-    if (!D2Common::DATATBLS::DataTbls::GetDifficultyLevels(nDifficulty)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83);
-      exit(-1);
-    }
+    D2_ASSERT(D2Common::DATATBLS::DataTbls::GetDifficultyLevels(nDifficulty), 0x83);
 
     for (int nLevelId = 1; nLevelId < D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize; ++nLevelId) {
       D2MonsterRegionStrc* pMonsterRegion = D2_NEW_POOL_AT(pMemory, D2MonsterRegionStrc, ".\\MONSTER\\MonsterRegion.cpp", 0x87);

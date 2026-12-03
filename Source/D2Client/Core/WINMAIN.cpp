@@ -119,10 +119,7 @@ namespace D2Client::ClientModeInGame {
 
 // 1.14d mac: 0005dab3
 void __fastcall ClientAppModeQueue(eD2ClientAppMode eAppMode) {
-    if (gClientAppModeQueueCounter >= 5) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaa);
-      exit(-1);
-    }
+    D2_ASSERT(!(gClientAppModeQueueCounter >= 5), 0xaa);
 
     gClientAppModeQueue[gClientAppModeQueueCounter] = eAppMode;
     gClientAppModeQueueCounter++;
@@ -130,10 +127,7 @@ void __fastcall ClientAppModeQueue(eD2ClientAppMode eAppMode) {
 
 // 1.14d mac: 0005db09
 eD2ClientAppMode __stdcall CLIENTMODE_GetCurrentAppMode() {
-    if (!gClientAppModeQueueCounter) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
-      exit(-1);
-    }
+    D2_ASSERT(gClientAppModeQueueCounter, 0xb4);
 
     eD2ClientAppMode eAppMode = gClientAppModeQueue[0];
     gClientAppModeQueueCounter--;
@@ -417,14 +411,8 @@ int32_t __stdcall fAPPMODE_client_ReturnAppMode(HMODULE hModule, D2IniConfigStrc
     gbQuitGame = 1;
     do {
       gdwAppMode = (*pfModes[gdwAppMode])();
-      if ((int)gdwAppMode >= 7) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28e);
-        exit(-1);
-      }
-      if ((int)gdwAppMode <= 0) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28f);
-        exit(-1);
-      }
+      D2_ASSERT(!((int)gdwAppMode >= 7), 0x28e);
+      D2_ASSERT(!((int)gdwAppMode <= 0), 0x28f);
     } while (gdwAppMode != APPMODE_CONTINUE);
 
     /* After game it will "continue" to where it was. It cleans everything up */ D2Win::Src::D2WinMain::FreeInGameGFX();

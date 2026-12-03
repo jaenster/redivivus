@@ -150,10 +150,7 @@ static int __fastcall RENDERER_WINDOWED_CalculateCropRect(DC6Block * pDC6Block, 
     } else {
       pOutput[3] = nPosY - pOutput[2] - nClipTop + 1;
     }
-    if ((int)pOutput[3] <= 0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd1);
-      exit(-1);
-    }
+    D2_ASSERT(!((int)pOutput[3] <= 0), 0xd1);
 
     return 0;
 }
@@ -280,14 +277,8 @@ void __fastcall DrawImageFast(D2GfxDataStrc * pData, int nPosX, int nPosY, BYTE 
 }
 
 void __fastcall DebugFillBackBuffer(int nPosX, int nPosY) {
-    if (!(nPosX > 0 && nPosX < RENDERER_nWindowWidth - 0x50)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ab);
-      exit(-1);
-    }
-    if (!(nPosY > 0 && nPosY < RENDERER_nWindowHeight - 0x50)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ac);
-      exit(-1);
-    }
+    D2_ASSERT(nPosX > 0 && nPosX < RENDERER_nWindowWidth - 0x50, 0x1ab);
+    D2_ASSERT(nPosY > 0 && nPosY < RENDERER_nWindowHeight - 0x50, 0x1ac);
 
     D2CMP::SRC::FastCmp::DRAW_DebugFillRect(gpRenderBackBufferBits + nPosX + RENDERER_nWindowWidth * nPosY, RENDERER_nWindowWidth);
     return;

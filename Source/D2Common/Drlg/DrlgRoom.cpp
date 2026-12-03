@@ -329,10 +329,7 @@ static D2RoomExStrc * DRLGSPAWN_GetRandomRoomFromLevel(D2DrlgLevelStrc * pLevel)
       exit(-1);
     } else {
       D2RoomExStrc* pDVar1;
-      if (!pLevel->pRoomExFirst) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13f);
-        exit(-1);
-      }
+      D2_ASSERT(pLevel->pRoomExFirst, 0x13f);
 
       nRandomIndex = Seed::RANDOM_RandomNumberSelector(&pLevel->sSeed, pLevel->nRoomExCount);
       pDVar1 = pLevel->pRoomExFirst;
@@ -356,10 +353,7 @@ static D2RoomExStrc * DRLGWARP_ValidateWarpFlagsAgainstVis(D2DrlgLevelStrc * pLe
             D2DrlgActWarpsInfoStrc* pWarpsInfo = pLevel->pDrlg->pWarpsInfo;
             eD2LevelId eLevel = pLevel->eD2LevelId;
             for (; pWarpsInfo; pWarpsInfo = pWarpsInfo->pNext) {
-              if (pWarpsInfo->nLevelId == LEVEL_None) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a2);
-                exit(-1);
-              }
+              D2_ASSERT(pWarpsInfo->nLevelId != LEVEL_None, 0x1a2);
               if (eLevel == pWarpsInfo->nLevelId) {
                 break;
               }
@@ -851,10 +845,7 @@ eD2LevelId __fastcall DRLGWARP_GetWarpDestinationLevel(D2RoomExStrc * pRoomEx, e
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25e);
         exit(-1);
       } else {
-        if (!pDestRoomEx->pLevel) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25f);
-          exit(-1);
-        }
+        D2_ASSERT(pDestRoomEx->pLevel, 0x25f);
 
         return pDestRoomEx->pLevel->eD2LevelId;
       }
@@ -863,10 +854,7 @@ eD2LevelId __fastcall DRLGWARP_GetWarpDestinationLevel(D2RoomExStrc * pRoomEx, e
 
 // 1.14d mac: 0014ff89
 eD2LevelId __fastcall GetLevelIdFromPopulatedRoomEx(D2RoomExStrc * pRoomEx) {
-    if (!pRoomEx) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x26b);
-      exit(-1);
-    }
+    D2_ASSERT(pRoomEx, 0x26b);
     if (pRoomEx->eRoomExFlags & 0x800000U) {
       return LEVEL_None;
     }
@@ -876,10 +864,7 @@ eD2LevelId __fastcall GetLevelIdFromPopulatedRoomEx(D2RoomExStrc * pRoomEx) {
 
 // 1.14d mac: 0014ffd5 D2Common::Drlg::DrlgRoom::HasWaypoint
 BOOL __fastcall HasWaypoint(D2RoomExStrc * pRoomEx) {
-    if (!pRoomEx) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x276);
-      exit(-1);
-    }
+    D2_ASSERT(pRoomEx, 0x276);
 
     return (uint32_t)((pRoomEx->eRoomExFlags & 0x30000U) != 0);
 }
@@ -999,10 +984,7 @@ static void __stdcall DRLGROOMEX_ResizeArrayAndAddNewNearRoom(D2RoomExStrc * pDr
     pDrlgRoomEx->nDrlgRoomsExNearCount++;
     D2RoomExStrc** ppNewNearRooms = (D2RoomExStrc**)D2_REALLOC_POOL_AT(pMemory, pDrlgRoomEx->ppDrlgRoomsExNear, pDrlgRoomEx->nDrlgRoomsExNearCount * sizeof(D2RoomExStrc*), ".\\DRLG\\DrlgRoom.cpp", 0x314);
     pDrlgRoomEx->ppDrlgRoomsExNear = ppNewNearRooms;
-    if (!ppNewNearRooms) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x315);
-      exit(-1);
-    }
+    D2_ASSERT(ppNewNearRooms, 0x315);
 
     ppNewNearRooms[pDrlgRoomEx->nDrlgRoomsExNearCount - 1] = pRoom;
     ReorderNearRoomList(pDrlgRoomEx->ppDrlgRoomsExNear, pDrlgRoomEx->nDrlgRoomsExNearCount);
@@ -1147,10 +1129,7 @@ D2DrlgStrc * __fastcall GetDrlgFromRoomEx(D2RoomExStrc * pRoomEx) {
       exit(-1);
     } else {
       pDrlg = pRoomEx->pLevel->pDrlg;
-      if (!pDrlg) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x42d);
-        exit(-1);
-      }
+      D2_ASSERT(pDrlg, 0x42d);
 
       return pDrlg;
     }
@@ -1220,10 +1199,7 @@ void __fastcall DRLGROOMEX_FreeDrlgRoomEx(D2RoomExStrc * pRoomEx) {
 
 // Links a RoomEx across levels using the vis arrays. For srcVisSlot (0..7), computes dst level id and ensures dst level is initialized. If a warp destination exists, align by matching the Nth occurrence of dst in src vis array with the Nth occurrence of src in dst vis array, then link via DRLGROOMEX_LinkNearRoomByDirection. Fallback: scan dst vis array for src and link first match.
 void __stdcall DRLGROOMEX_LinkNearRoomsByVis(D2PoolManagerStrc * pMemory, D2RoomExStrc * pRoomEx, uint8_t srcVisSlot) {
-    if (!pRoomEx || srcVisSlot >= 8) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x350);
-      exit(-1);
-    }
+    D2_ASSERT(!(!pRoomEx || srcVisSlot >= 8), 0x350);
 
     D2DrlgLevelStrc* pSrcLevel = pRoomEx->pLevel;
     eD2LevelId srcLevelId = pSrcLevel->eD2LevelId;

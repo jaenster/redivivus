@@ -826,10 +826,7 @@ void __fastcall UnitQueuePacket0x9A(D2UnitStrc * pUnit, int32_t nSkillId, uint8_
 void __fastcall UnitQueuePacket0x9E(D2UnitStrc * pUnit, uint16_t eUnitStat, uint32_t dwStatValue) {
     D2PoolManagerStrc* pMemory;
     int nUnitGUID;
-    if (eUnitStat >= 0xff) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ad);
-      exit(-1);
-    }
+    D2_ASSERT(!(eUnitStat >= 0xff), 0x2ad);
     if (!pUnit) {
       pMemory = 0;
     } else {
@@ -856,10 +853,7 @@ void __fastcall UnitQueuePacket0x9E(D2UnitStrc * pUnit, uint16_t eUnitStat, uint
 void __fastcall UnitQueuePacket0xA1(D2UnitStrc * pUnit, uint16_t nStatId, int32_t nOldValue, int32_t nNewValue) {
     D2PoolManagerStrc* pMemory;
     int nUnitGUID;
-    if (nStatId >= 0xff) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c0);
-      exit(-1);
-    }
+    D2_ASSERT(!(nStatId >= 0xff), 0x2c0);
     if (nOldValue == nNewValue) {
       return;
     }
@@ -1150,10 +1144,7 @@ void __fastcall SERVER_SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
         PLAYER::PlayerMsg::SendInitUpdateAttributes(pUnit, pClient);
         if (SUnit::CheckForModeZeroDeath(pUnit) && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody)) {
           D2UnitStrc* pOwner = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, D2Common::INVENTORY::Inventory::INVENTORY_GetOwnerGUID(pUnit->pInventory));
-          if (!pOwner) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb8);
-            exit(-1);
-          }
+          D2_ASSERT(pOwner, 0xb8);
 
           GAME::SCmd::NET_D2GS_SERVER_Send_0x74_SYNCHDEADBODY(pClient, pOwner, pUnit, D2Common::Units::CheckFlagWithMask(pUnit, 0x1000));
         } else {

@@ -352,10 +352,7 @@ uint32_t __fastcall AI_CanSwitchAi(D2UnitStrc * pUnit, D2MonStatsTxt * pMonStats
 // Assigns or switches the active AI function for a monster unit. Validates pGame/pUnit/pMonsterAiGeneral and that nFunctionId < 0x12. If the monster is in STATE_uninterruptable, halts with an error. If the current fpFunction differs from the table entry or there is no secondary function, resets dwArg0/1/2, calls ResetAiGeneralStrc, looks up the new AI entry, runs its fpInit initializer (populating a scratch D2AiParamStrc), then sets fpFunction to fpMain (or AI_Function1_Idle if null). If a valid secondary function exists, installs it instead without reinitializing.
 // 1.14d mac: 001a41b8
 void __fastcall AttachCorrectAiFunctionToMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pMonsterAiGeneral, int32_t nFunctionId) {
-    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a6);
-      exit(-1);
-    }
+    D2_ASSERT(!(D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable)), 0x1a6);
     if (!pGame || !pUnit || !pMonsterAiGeneral || nFunctionId >= 0x12 || D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return;
     }
@@ -402,10 +399,7 @@ void __fastcall AttachCorrectAiFunctionToMonster(::SGAMEDATA * pGame, D2UnitStrc
 
     pMonsterAiGeneral->nFunctionId = nFunctionId;
     pMonsterAiGeneral->fpFunction = lpfn;
-    if (IsBadCodePtr((FARPROC)lpfn)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f2);
-      exit(-1);
-    }
+    D2_ASSERT(!(IsBadCodePtr((FARPROC)lpfn)), 0x1f2);
 }
 
 // 1.14d mac: 001a45b1
@@ -1818,10 +1812,7 @@ void __fastcall MONSTERAI_ExecuteAiFunction(::SGAMEDATA * pGame, D2UnitStrc * pU
     if (DistanceAndCollisionChecks(pGame, pUnit, &aiParam)) {
       return;
     }
-    if (IsBadCodePtr((FARPROC)aiParam.pMonsterAiGeneral->fpFunction)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39e);
-      exit(-1);
-    }
+    D2_ASSERT(!(IsBadCodePtr((FARPROC)aiParam.pMonsterAiGeneral->fpFunction)), 0x39e);
 
     aiParam.pMonsterAiGeneral->fpFunction(pGame, pUnit, &aiParam);
 }

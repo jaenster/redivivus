@@ -27,10 +27,7 @@ static D2_FORCEINLINE int32_t GetHirelingNamesAndSizeInline(::SGAMEDATA * pGame,
       *pClassId = pHirelingTxt->classId;
     }
 
-    if (*pNameLast - *pNameFirst + 1 == -1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60);
-      exit(-1);
-    }
+    D2_ASSERT(!(*pNameLast - *pNameFirst + 1 == -1), 0x60);
 
     return *pNameLast - *pNameFirst + 1;
 }

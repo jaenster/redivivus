@@ -463,10 +463,7 @@ static void __stdcall DAMAGE_ApplyFreeze(D2UnitStrc * pUnit, int32_t nFreezeFram
     if (GetTypeInline(pUnit2) == UNIT_MONSTER) {
       const uint8_t nDifficulty = pGame->nDifficulty;
       const int nFreezeDivisor = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(nDifficulty)->MonsterFreezeDivisor;
-      if (!nFreezeDivisor) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x254);
-        exit(-1);
-      }
+      D2_ASSERT(nFreezeDivisor, 0x254);
 
       nFreezeFrames /= nFreezeDivisor;
     }
@@ -488,10 +485,7 @@ static void __stdcall DAMAGE_ApplyFreeze(D2UnitStrc * pUnit, int32_t nFreezeFram
     }
 
     GAME::Event::SetEvent(pGame, pUnit2, 0xc, nExpireFrame, 0, 0);
-    if ((pUnit2 ? pUnit2->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x276);
-      exit(-1);
-    }
+    D2_ASSERT((pUnit2 ? pUnit2->eUnitType : UNIT_COUNT) == UNIT_MONSTER, 0x276);
 
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pUnit2, 2, pGame->dwGameFrame + nFreezeFrames + 1, 0, 0);
@@ -2866,10 +2860,7 @@ BOOL __fastcall DAMAGE_ApplyAreaOfEffectDamage(::SGAMEDATA * pGame, D2UnitStrc *
           && D2Common::Skills::SKILLS_HasLineOfSightToUnit(nCenterX, nCenterY, sUnitFindData.pUnitsArray->aFoundUnitsList[i], 0x805)) {
         D2DamageStrc sDamage = *pDamage;
         if (pfnProc) {
-          if (IsBadCodePtr((FARPROC)pfnProc)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda6);
-            exit(-1);
-          }
+          D2_ASSERT(!(IsBadCodePtr((FARPROC)pfnProc)), 0xda6);
 
           if (pfnProc(pGame, pUnit, sUnitFindData.pUnitsArray->aFoundUnitsList[i])) {
             MISSILES::MissilesMode::MISSMODE_ApplyMissileHitDamage(pGame, pUnit, sUnitFindData.pUnitsArray->aFoundUnitsList[i], &sDamage);
@@ -3104,10 +3095,7 @@ void __fastcall ExperienceLoopOverPlayers(::SGAMEDATA * pGame, D2UnitStrc * pUni
         return;
       }
     }
-    if (pPartyExp->nPlayers >= 8) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf25);
-      exit(-1);
-    }
+    D2_ASSERT(!(pPartyExp->nPlayers >= 8), 0xf25);
 
     pPartyExp->pPlayers[pPartyExp->nPlayers] = pUnit;
     pPartyExp->nPlayerLevels[pPartyExp->nPlayers] = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);

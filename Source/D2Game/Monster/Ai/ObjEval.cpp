@@ -248,10 +248,7 @@ using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimModeInline;
 
 static uint32_t MONSTERAI_CalculateTrapDamage(D2UnitStrc * pUnit, D2UnitStrc * pVictim, uint32_t nDamageMin, uint32_t nDamageMax, uint32_t nHitRoll) {
-    if (nDamageMin > nDamageMax) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14);
-      exit(-1);
-    }
+    D2_ASSERT(!(nDamageMin > nDamageMax), 0x14);
 
     uint32_t nDamage = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nDamageMax - nDamageMin + 0x100) + nDamageMin;
     int nClassId;
@@ -263,10 +260,7 @@ static uint32_t MONSTERAI_CalculateTrapDamage(D2UnitStrc * pUnit, D2UnitStrc * p
 
     D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
     uint32_t nResult = (uint8_t)pObjTxt->Damage * nDamage / 100;
-    if (!pObjTxt->Damage) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b);
-      exit(-1);
-    }
+    D2_ASSERT(pObjTxt->Damage, 0x1b);
 
     return nResult;
 }
@@ -288,10 +282,7 @@ void __fastcall MONSTERAI_CalculateCounterAttackDamage(::SGAMEDATA * pGame, D2Un
     }
 
     D2SeedStrc* pSeed = &pUnit->sSeed;
-    if (!pVictim) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f);
-      exit(-1);
-    }
+    D2_ASSERT(pVictim, 0x3f);
 
     int nVictimHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_hitpoints, 0);
     int nDmgMax = max(nVictimHp >> 5, 1); // steer-ok: windef.h min/max macros

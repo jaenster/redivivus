@@ -49,10 +49,7 @@ int __fastcall RENDERER_D3D_InitializeTextureCachePool(D3DTextureCacheStrc * pCa
         }
 
         pCache->nMaxNodes = nNodeIndex;
-        if (!nNodeIndex) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
-          exit(-1);
-        }
+        D2_ASSERT(nNodeIndex, 0x5a);
 
         break;
       }
@@ -188,14 +185,8 @@ static int __stdcall D3DTEXCACHE_AllocateNodeFromFreeList(D3DTextureCacheStrc * 
     }
 
     D3DTextureCacheNodeStrc* pNode = D3DTEXCACHE_PopFreeHeadInline(pCache);
-    if (!pNode) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd7);
-      exit(-1);
-    }
-    if (!(pNode->nIndex < pCache->nMaxNodes)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8);
-      exit(-1);
-    }
+    D2_ASSERT(pNode, 0xd7);
+    D2_ASSERT(pNode->nIndex < pCache->nMaxNodes, 0xd8);
     if (!pCache->pUsedHead) {
       pCache->pUsedHead = pNode;
     } else {
@@ -220,10 +211,7 @@ void __fastcall D3DTEXCACHE_InvalidateByIndex(D3DTextureCacheStrc * pCache, int 
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf6);
       exit(-1);
     } else {
-      if (!(nIndex >= 1)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf8);
-        exit(-1);
-      }
+      D2_ASSERT(nIndex >= 1, 0xf8);
 
       pNode = D3DTEXCACHE_RemoveNodeByIndex(pCache, nIndex - 1);
       D3DTEXCACHE_InsertNodeAtTail(pNode, pCache);
@@ -273,15 +261,9 @@ void __fastcall D3DTEXCACHE_InvalidateByTilePtr(D3DTextureCacheStrc * pCache) {
 // @sourcefile .\Src\d3dTextureCache.cpp
 void __fastcall D3DTEXCACHE_Free(D3DTextureCacheStrc * pCache, BOOL bInvalidateAll) {
     int nIndex;
-    if (!pCache) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x71);
-      exit(-1);
-    }
+    D2_ASSERT(pCache, 0x71);
     if (!pCache->pNodeBuffer) {
-      if (pCache->nUsedCount) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x74);
-        exit(-1);
-      }
+      D2_ASSERT(!(pCache->nUsedCount), 0x74);
     } else {
       for (nIndex = 0; nIndex <= pCache->nMaxNodes - 1; nIndex++) {
         D3DTextureCacheNodeStrc* pNode = &pCache->pNodeBuffer[nIndex];

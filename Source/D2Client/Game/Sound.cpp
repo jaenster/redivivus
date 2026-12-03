@@ -55,10 +55,7 @@ BOOL __stdcall SOUND_IsInitialized_ForNpcSpeechItem() {
 // 1.14d mac: 000939b3
 BOOL __fastcall SOUND_ParseStreamWavHeader(D2SoundsTxt * pSoundStream) {
     WAVEFORMATEX sWaveFormat;
-    if (pSoundStream->nLoadState != 2) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d);
-      exit(-1);
-    }
+    D2_ASSERT(pSoundStream->nLoadState == 2, 0x5d);
 
     uint32_t nBufSize = pSoundStream->nSoundDataBytes;
     int* pWavData = D2Sound::Src::D2SoundSmp::SOUNDSMP_ParseWavHeader((int*)pSoundStream->pSoundDataBuffer, &nBufSize, &sWaveFormat);
@@ -302,10 +299,7 @@ static BOOL SOUND_InitStreamChannels(int32_t nMixerMode) {
     if (!dwSpeakerConfig) {
       return 0;
     }
-    if (pAudioMixerInterface) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcc);
-      exit(-1);
-    }
+    D2_ASSERT(!(pAudioMixerInterface), 0xcc);
 
     for (int nChannelIdx = 0; nChannelIdx < (int)_countof(gaSoundChannels); nChannelIdx++) {
       gaSoundChannels[nChannelIdx].nChannelType = 0;
@@ -389,10 +383,7 @@ void __fastcall SOUND_UpdateChannelParams(D2ClientSoundChannelStrc * pSoundChann
     pChannelEntry = pSoundChannel;
     D2SoundChannelStrc* nSoundDescSaved;
     nSoundDescSaved = pActiveSound;
-    if (!pActiveSound) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e7);
-      exit(-1);
-    }
+    D2_ASSERT(pActiveSound, 0x1e7);
 
     uSlot14.pLife0 = D2Client::Sound::SoundHdr::TXT_sounds_GetLineBySoundId(pActiveSound->nSoundId);
     uFalloffMinVolume.fValue = D2Client::Sound::SoundHdr::SOUNDHDR_GetFalloffMin(pActiveSound->nSoundId);

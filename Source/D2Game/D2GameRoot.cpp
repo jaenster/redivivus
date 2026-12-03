@@ -63,10 +63,7 @@ D2UnitStrc * __stdcall QSERVER_FindUnitInFirstActiveGame(eD2UnitType eUnitType, 
 
 D2DrlgActStrc * __stdcall QSERVER_GetActFromFirstActiveGame(int32_t nActIndex) {
     ::SGAMEDATA* pFirstGame = GAME::Server::QSERVER_GetFirstActiveGame();
-    if (!pFirstGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x69);
-      exit(-1);
-    }
+    D2_ASSERT(pFirstGame, 0x69);
 
     D2DrlgActStrc* pAct = pFirstGame->pAct[nActIndex];
     GAME::Server::LeaveCriticalSectionLastGameServer();
@@ -78,10 +75,7 @@ D2DrlgActStrc * __stdcall QSERVER_GetActFromFirstActiveGame(int32_t nActIndex) {
 int __stdcall QSERVER_CountMonstersInFirstActiveGame() {
     D2UnitStrc* pUnit;
     ::SGAMEDATA* pGame = GAME::Server::QSERVER_GetFirstActiveGame();
-    if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b);
-      exit(-1);
-    }
+    D2_ASSERT(pGame, 0x7b);
 
     int nMonsterCount = 0;
     D2UnitStrc* (*papDVar1)[128] = pGame->pUnitList + 1;
@@ -101,10 +95,7 @@ int __stdcall QSERVER_CountMonstersInFirstActiveGame() {
 
 D2RoomStrc * __stdcall QSERVER_FindRoomInFirstActiveGame(uint8_t byActIndex, int32_t nSubtileX, int32_t nSubtileY) {
     ::SGAMEDATA* pFirstGame = GAME::Server::QSERVER_GetFirstActiveGame();
-    if (byActIndex >= 5) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8d);
-      exit(-1);
-    }
+    D2_ASSERT(!(byActIndex >= 5), 0x8d);
 
     D2RoomStrc* pFoundRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pFirstGame->pAct[byActIndex], nSubtileX, nSubtileY);
     GAME::Server::LeaveCriticalSectionLastGameServer();

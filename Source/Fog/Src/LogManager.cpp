@@ -749,10 +749,7 @@ FILE * __fastcall FindOrOpenLogFileSlot(uint8_t * szFileName, uint32_t * pnSlotI
     }
 
     {
-      if (Storm::Source::SSTR::SStrLen((char*)szFileName) >= 0x10) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x34c);
-        exit(-1);
-      }
+      D2_ASSERT(!(Storm::Source::SSTR::SStrLen((char*)szFileName) >= 0x10), 0x34c);
 
       strcpy(gLogFileNameArray[nSlot], (char*)szFileName);
       _SYSTEMTIME localTime;
@@ -808,10 +805,7 @@ void __fastcall FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder(char * szGame
 // 1.14d mac: 002f048f
 void __fastcall WriteHexDumpLogEntry(D2LogRecordStrc * pLogRecord) {
     SYSTEMTIME* pTime = &pLogRecord->tTime;
-    if (pLogRecord->nType != 2) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x389);
-      exit(-1);
-    }
+    D2_ASSERT(pLogRecord->nType == 2, 0x389);
 
     char* szFileName = pLogRecord->szFileName;
     D2LogDumpHeaderStrc* pDump = (D2LogDumpHeaderStrc*)(szFileName + Storm::Source::SSTR::SStrLen(szFileName) + 1);
@@ -1036,10 +1030,7 @@ char * __fastcall ReadLogFileRange(uint8_t * szFileName, int32_t nStartOffset, i
 // 1.14d mac: 002f03ba
 void __fastcall LogToFile(D2LogRecordStrc * pLogRecord) {
     uint32_t nSlot;
-    if (pLogRecord->nType != 1) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x2a1);
-      exit(-1);
-    }
+    D2_ASSERT(pLogRecord->nType == 1, 0x2a1);
 
     D2LogRecordStrc* szFileName = pLogRecord + 1;
     uint32_t nMsgLen = Storm::Source::SSTR::SStrLen((char*)szFileName);
@@ -1076,10 +1067,7 @@ int32_t __thiscall NormalizeListNodePointer(int32_t pThis, int32_t pNodePtr) {
 void __stdcall ExitOrCrashCleanup() {
     DWORD dwTickCountC;
     intptr_t nQueueCount; // the queue head link word (a TSLink pointer or tag), tested for non-zero
-    if (!gLogManagerInitialized) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x1c8);
-      exit(-1);
-    }
+    D2_ASSERT(gLogManagerInitialized, 0x1c8);
 
     DWORD dwTickCountA = GetTickCount();
     DWORD dwTickCountB = GetTickCount();
@@ -1552,10 +1540,7 @@ void __stdcall StartLogWriterThread() {
 void LOGFILE_WriteStringToFile(char * Format, ...) {
     va_list __va;
     va_start(__va, Format);
-    if (!Format) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 299);
-      exit(-1);
-    }
+    D2_ASSERT(Format, 299);
 
     EnqueueFormattedLogMessage("", 1, 1, Format, __va);
 }
@@ -1564,10 +1549,7 @@ void LOGFILE_WriteStringToFile(char * Format, ...) {
 void LOGMANAGER_TraceToModuleLog(char * szModule, char * szFormatString, ...) {
     va_list __va;
     va_start(__va, szFormatString);
-    if (!szFormatString) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x13c);
-      exit(-1);
-    }
+    D2_ASSERT(szFormatString, 0x13c);
     if (!szModule) {
       szModule = "";
     }
@@ -1578,10 +1560,7 @@ void LOGMANAGER_TraceToModuleLog(char * szModule, char * szFormatString, ...) {
 void LogWithCategory(char * szText1, char * szText2, ...) {
     va_list __va;
     va_start(__va, szText2);
-    if (!szText2) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x14f);
-      exit(-1);
-    }
+    D2_ASSERT(szText2, 0x14f);
     if (!szText1) {
       szText1 = "";
     }
@@ -1592,10 +1571,7 @@ void LogWithCategory(char * szText1, char * szText2, ...) {
 void LogSimple(char * szText, ...) {
     va_list __va;
     va_start(__va, szText);
-    if (!szText) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x162);
-      exit(-1);
-    }
+    D2_ASSERT(szText, 0x162);
 
     EnqueueFormattedLogMessage("", 0, 0, szText, __va);
 }
@@ -1604,10 +1580,7 @@ void LogSimple(char * szText, ...) {
 void LogWithCategoryVarArgs(char * szText1, char * szText2, ...) {
     va_list __va;
     va_start(__va, szText2);
-    if (!szText2) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x173);
-      exit(-1);
-    }
+    D2_ASSERT(szText2, 0x173);
     if (!szText1) {
       szText1 = "";
     }

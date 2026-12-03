@@ -2547,10 +2547,7 @@ static int32_t GetSndUnitMode(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 00129248
 static D2_INLINE int * UNITSND_GetBaseSoundId(uint32_t nUnitClassId) {
-    if (nUnitClassId >= 7) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb22);
-      exit(-1);
-    }
+    D2_ASSERT(!(nUnitClassId >= 7), 0xb22);
 
     return gaUnitSoundTableByClassId[nUnitClassId];
 }
@@ -2654,10 +2651,7 @@ uint32_t __fastcall UNITSND_GetSkillStartSound(D2UnitStrc * pUnit, uint32_t nAni
 void __fastcall UNITSND_ResolveSoundFromFlags(D2UnitStrc * pUnit, uint32_t nAnimFlags, int32_t bExcludePlayerMonster, int * pnSoundIdOut, int * pnSecondarySoundIdOut) {
     DWORD nMonStatsId;
     BOOL bIsCritter;
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb82);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xb82);
 
     eD2UnitType eUnitType = GetSndUnitType(pUnit);
     *pnSoundIdOut = 0;
@@ -2750,10 +2744,7 @@ void __fastcall UNITSND_ResolveSoundFromFlags(D2UnitStrc * pUnit, uint32_t nAnim
 
 // 1.14d mac: 00128d8f
 int __fastcall UNITSND_GetHitSound(D2UnitStrc * pSoundTable, uint32_t nAnimMode) {
-    if (!pSoundTable) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc08);
-      exit(-1);
-    }
+    D2_ASSERT(pSoundTable, 0xc08);
 
     {
       int nSoundId;
@@ -2791,10 +2782,7 @@ int __fastcall UNITSND_GetHitSound(D2UnitStrc * pSoundTable, uint32_t nAnimMode)
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 00128e04
 static inline void * * __stdcall UNITSND_GetSfxDataListHead(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc2c);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xc2c);
 
     return (void**)&pUnit->uSideData.pClientSide.pUnitSfxData;
 }
@@ -2806,10 +2794,7 @@ void __fastcall AllocUnitSfxData(D2UnitStrc * pUnit, int32_t nChannelHandle) {
 
 // 1.14d mac: 00128e43
 void __fastcall FreeSfxData(D2UnitStrc * pUnit, int32_t nSearchValue) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc2c);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xc2c);
 
     D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Free(&pUnit->uSideData.pClientSide.pUnitSfxData, nSearchValue);
 }
@@ -2818,10 +2803,7 @@ void __fastcall FreeSfxData(D2UnitStrc * pUnit, int32_t nSearchValue) {
 int32_t __fastcall UNITSND_GetMissileSound(D2UnitStrc * pUnit, int32_t nSound) {
     int nChannelId;
     int32_t nSfxSoundId;
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc47);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xc47);
 
     BOOL BVar2 = GAME::Sound::SOUND_IsInitializedDup();
     if (!BVar2) {
@@ -2850,10 +2832,7 @@ int32_t __fastcall UNITSND_GetMissileSound(D2UnitStrc * pUnit, int32_t nSound) {
 }
 
 int __fastcall UNITSND_GetMissileLoopSound(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc63);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xc63);
 
     D2SoundListNodeStrc* pDVar1 = pUnit->uSideData.pClientSide.pUnitSfxData;
     if (pDVar1) {
@@ -2864,10 +2843,7 @@ int __fastcall UNITSND_GetMissileLoopSound(D2UnitStrc * pUnit) {
 }
 
 void __fastcall IterateUnitSfxData(D2UnitStrc * pUnit, int32_t bForceStop) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc2c);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xc2c);
 
     D2SoundListNodeStrc* pNext;
     for (D2SoundListNodeStrc* pCurrent = pUnit->uSideData.pClientSide.pUnitSfxData; pCurrent; pCurrent = pNext) {
@@ -2880,10 +2856,7 @@ void __fastcall IterateUnitSfxData(D2UnitStrc * pUnit, int32_t bForceStop) {
 void __fastcall UNITSND_UpdatePositionalAudio(D2UnitStrc * pUnit) {
     int nSoundId_00;
     uint32_t nLoopFlag;
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc2c);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xc2c);
 
     {
       D2SoundListNodeStrc* pNext;
@@ -2905,19 +2878,13 @@ void __fastcall UNITSND_UpdatePositionalAudio(D2UnitStrc * pUnit) {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 00129bff
 static inline int __stdcall UNITSND_GetUnitSfxFlag(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc8f);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xc8f);
 
     return (uint32_t)pUnit->uSideData.pClientSide.bUnitSfx;
 }
 
 static void __stdcall UNITSND_Unused_Placeholder_3(uint8_t bParam, D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc9a);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xc9a);
 
     pUnit->uSideData.pClientSide.bUnitSfx = bParam;
 }
@@ -2926,57 +2893,39 @@ static void __stdcall UNITSND_Unused_Placeholder_3(uint8_t bParam, D2UnitStrc * 
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 00129c3d
 static uint32_t __stdcall UNITSND_GetSfxMode(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca5);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xca5);
 
     return pUnit->uSideData.pClientSide.nSfxMode;
 }
 
 static void __stdcall UNITSND_Unused_Placeholder_4(uint32_t dwParam, D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcb0);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xcb0);
 
     pUnit->uSideData.pClientSide.nSfxMode = dwParam;
 }
 
 // 1.14d mac: 00129c7a
 static uint32_t GetSfxTicks(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcbb);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xcbb);
 
     return pUnit->uSideData.pClientSide.dwSfxTicks;
 }
 
 // 1.14d mac: 00129f34
 static void __stdcall SetSfxTicks(uint32_t dwSfxTicks, D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcc6);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xcc6);
 
     pUnit->uSideData.pClientSide.dwSfxTicks = dwSfxTicks;
 }
 
 static uint32_t GetSfxAsyncTicks(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcd1);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xcd1);
 
     return pUnit->uSideData.pClientSide.dwSfxAsyncTicks;
 }
 
 static void __stdcall SetSfxAsyncTicks(uint32_t dwSfxAsyncTicks, D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcdc);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xcdc);
 
     pUnit->uSideData.pClientSide.dwSfxAsyncTicks = dwSfxAsyncTicks;
 }
@@ -2984,19 +2933,13 @@ static void __stdcall SetSfxAsyncTicks(uint32_t dwSfxAsyncTicks, D2UnitStrc * pU
 // Returns pUnit's client-side dwSfxStepTicks (+0x84, the field SetSfxStepTicks writes); halts (UnitSnd.cpp line 3303) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 static uint32_t __stdcall UNITSND_GetSfxStepTicks(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce7);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xce7);
 
     return pUnit->uSideData.pClientSide.dwSfxStepTicks;
 }
 
 static void __stdcall SetSfxStepTicks(uint32_t dwSfxStepTicks, D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcf2);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xcf2);
 
     pUnit->uSideData.pClientSide.dwSfxStepTicks = dwSfxStepTicks;
 }
@@ -3004,10 +2947,7 @@ static void __stdcall SetSfxStepTicks(uint32_t dwSfxStepTicks, D2UnitStrc * pUni
 // Returns the dword at pUnit's client-side +0x88 (bHasActiveSound, read as 4 bytes); halts (UnitSnd.cpp line 3325, ptUnit) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 static inline BOOL __stdcall UNITSND_HasActiveSound(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcfd);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xcfd);
 
     return pUnit->uSideData.pClientSide.bHasActiveSound;
 }
@@ -3015,10 +2955,7 @@ static inline BOOL __stdcall UNITSND_HasActiveSound(D2UnitStrc * pUnit) {
 // Sets pUnit's client-side bHasActiveSound (+0x24 of the client side data, unit +0x88); halts (UnitSnd.cpp line 3336) on a NULL unit.
 // Provenance: asm 004caca0..004cacd0 (pUnit in EAX, value at [EBP+8], RET 4); unreferenced in 1.14d.
 static void __stdcall SetHasActiveSound(D2UnitStrc * pUnit, BOOL bHasActiveSound) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd08);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xd08);
 
     pUnit->uSideData.pClientSide.bHasActiveSound = bHasActiveSound;
 }
@@ -3124,10 +3061,7 @@ int32_t __fastcall UNITSND_GetFootstepSound(D2UnitStrc * pUnit, int32_t bIsRunni
     if (eUnitType == UNIT_PLAYER) {
       DWORD nClassId;
       nClassId = GetSndUnitClassId(pUnit);
-      if (nClassId >= 7) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb22);
-        exit(-1);
-      }
+      D2_ASSERT(!(nClassId >= 7), 0xb22);
 
       nFootstepSound = gaUnitSoundTableByClassId[nClassId][10];
     } else {
@@ -3295,10 +3229,7 @@ void __fastcall UNITSND_StopAllSkillSounds(D2UnitStrc * pUnit) {
     if (!pMonSoundsLine) {
       return;
     }
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc2c);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xc2c);
 
     D2SoundListNodeStrc* pNext;
     for (D2SoundListNodeStrc* pCurrent = pUnit->uSideData.pClientSide.pUnitSfxData; pCurrent; pCurrent = pNext) {
@@ -3319,10 +3250,7 @@ void __stdcall UNITSND_UpdateNeutralSound(D2UnitStrc * pUnit, int32_t bForceStop
     int nChanSoundBase;
     int32_t nNeutralSoundId;
     D2SoundListNodeStrc* pSfxNodeNext;
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc2c);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xc2c);
 
     {
       D2SoundListNodeStrc* pDVar1;
@@ -3367,10 +3295,7 @@ void __stdcall UNITSND_StopAllCombatSounds(D2UnitStrc * pUnit) {
     if (!pMonSoundsLine) {
       return;
     }
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc2c);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xc2c);
 
     D2SoundListNodeStrc* pNext;
     for (D2SoundListNodeStrc* pCurrent = pUnit->uSideData.pClientSide.pUnitSfxData; pCurrent; pCurrent = pNext) {
@@ -3386,10 +3311,7 @@ void __stdcall UNITSND_StopAllCombatSounds(D2UnitStrc * pUnit) {
 
 static eD2Sounds __stdcall UNITSND_GetModeChangeSound(int32_t nPrevMode, D2UnitStrc * pUnit, int32_t nNewMode) {
     DWORD nClassId = GetSndUnitClassId(pUnit);
-    if (nClassId >= 0x23d || nNewMode >= 8) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe72);
-      exit(-1);
-    }
+    D2_ASSERT(!(nClassId >= 0x23d || nNewMode >= 8), 0xe72);
 
     eD2Sounds* pSoundTable = gaUnitSoundTableByClassIdExtra[nClassId];
     if (!pSoundTable) {
@@ -3421,10 +3343,7 @@ static eD2Sounds UNITSND_GetSpecialSoundByMode(D2UnitStrc * pUnit, int32_t nMode
 }; D2_STATIC_GUARD(gaUnitSoundTableSpecialMode, "D2Client::UNIT::UnitSnd::UNITSND_GetSpecialSoundByMode::gaUnitSoundTableSpecialMode");
 
     DWORD nSndClassId = GetSndUnitClassId(pUnit);
-    if (nSndClassId >= 0x23d || nMode >= 8) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe86);
-      exit(-1);
-    }
+    D2_ASSERT(!(nSndClassId >= 0x23d || nMode >= 8), 0xe86);
 
     eD2Sounds* pSoundTable = gaUnitSoundTableByClassIdExtra[nSndClassId];
     if (!pSoundTable) {
@@ -3734,10 +3653,7 @@ static void UNITSND_PlayMonsterSkillSound(D2UnitStrc * pUnit, eD2MonsterAnimMode
     }
 
     if (nSoundId == SOUND_ALKOR_ACT3_GOSSIP_4) {
-      if (!pUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcbb);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit, 0xcbb);
       if (nRecordingIdx - pUnit->uSideData.pClientSide.dwSfxTicks < 0x19) {
         return;
       }
@@ -3747,10 +3663,7 @@ static void UNITSND_PlayMonsterSkillSound(D2UnitStrc * pUnit, eD2MonsterAnimMode
 
     Sound::SOUND_PlaySound(nSoundId, pUnit, 0, 0, 0);
     uint32_t nNewSfxTick = GAME::Game::gnRecordingIndex();
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcc6);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xcc6);
 
     pUnit->uSideData.pClientSide.dwSfxTicks = nNewSfxTick;
     gdwSoundChannelIndex = GAME::Game::gnRecordingIndex();
@@ -4093,10 +4006,7 @@ void __fastcall MuteOrUnmuteUnitSounds(D2UnitStrc * pUnit, int32_t nMuteDelta) {
       }
     } else if (nUnitType == 2) {
       DVar1 = GetSndUnitClassId(pUnit);
-      if (DVar1 >= 0x23d) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1213);
-        exit(-1);
-      }
+      D2_ASSERT(!(DVar1 >= 0x23d), 0x1213);
 
       peSoundTable = gaUnitSoundTableByClassIdExtra[DVar1];
       if (peSoundTable) {
@@ -4202,10 +4112,7 @@ mark_set_played:
     if (!(!nMusicTableEntryPtr[10] || (BVar1 = UI::QuestLog::QUESTLOG_IsQuestAvailableForInteraction(nMusicTableEntryPtr[10]) , BVar1 != 0))) {
       return;
     }
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcbb);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xcbb);
 
     uint32_t dwLastSfxTicks = pUnit->uSideData.pClientSide.dwSfxTicks;
     nCurrentTicks = GAME::Game::gnRecordingIndex();

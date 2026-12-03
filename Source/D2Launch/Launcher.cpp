@@ -55,10 +55,7 @@ namespace D2Launch::Launcher {
 int __fastcall LAUNCHER_InitNetworkLobbyQueue(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->pBNetClientCallbacks) {
       gpBNetCallbacks = Bnclient::BNCLIENT_GetCallbacks();
-      if (!gpBNetCallbacks) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x94);
-        exit(-1);
-      }
+      D2_ASSERT(gpBNetCallbacks, 0x94);
 
       pIniConfig->pBNetClientCallbacks = gpBNetCallbacks;
       gpBNetCallbacks->pfnSetLoggingFlag(pIniConfig);
@@ -236,10 +233,7 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
 
       case OOG_ERROR_CHAR_NAME_DIALOG_2:
         Fog::File::CONTAINER_InitializeBuffer(awszCharName, 2, 0x200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      if (!pErrorData->pCustomData) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ad);
-        exit(-1);
-      }
+      D2_ASSERT(pErrorData->pCustomData, 0x2ad);
 
       D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(awszCharName, (char*)pErrorData->pCustomData, 0x200);
       D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(awszTitle, D2Lang::StrTable::strtable::GetLocaleString(0x147f), 0x200);
@@ -419,10 +413,7 @@ uint32_t __stdcall CLIENT_ConnectToBattleNet() {
     if (!gpBNetCallbacks) {
       return 0;
     }
-    if (gnBNetConnectInProgress) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x128);
-      exit(-1);
-    }
+    D2_ASSERT(!(gnBNetConnectInProgress), 0x128);
 
     gnBNetConnectInProgress = 1;
     nCharacterSelectionIndex = 1;
@@ -731,10 +722,7 @@ void __fastcall LAUNCHER_DeleteCharacterFiles(D2CharSelStrc * pCharSel, char * s
     char szSubdirPath[260];
     _WIN32_FIND_DATAA findData;
     char szSavePath[260];
-    if (pCharSel->szCharname[0] == '\0') {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaf);
-      exit(-1);
-    }
+    D2_ASSERT(pCharSel->szCharname[0] != '\0', 0xaf);
 
     Fog::Source::SFile::GetAndCreateSavePath(szSavePath, 0x104);
     if (szSubdirectory && *szSubdirectory != '\0') {

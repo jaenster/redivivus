@@ -593,10 +593,7 @@ void __stdcall DRAW_LocalCharsInSelectionScreen0() {
           if (pCharEntry->nEntryType == 2) {
             D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x2b3b), 1, false, 0);
           } else {
-            if (pCharEntry->nEntryType) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b0);
-              exit(-1);
-            }
+            D2_ASSERT(!(pCharEntry->nEntryType), 0x3b0);
 
             char szText[100];
             szText[0] = '\0';
@@ -745,10 +742,7 @@ static BOOL __stdcall SAVEFILE_ParseSaveData(char * szRealmName, char * szCharac
       pNewCharSel->abEquipSlot1[1] = 1;
       pNewCharSel->pCharSelCompStrc = D2Win::Src::D2Comp::AllocCharSelectComponent(7, 5, pNewCharSel->abEquipSlot1, (char*)pNewCharSel->abEquipSlot2);
     }
-    if (!pNewCharSel->pCharSelCompStrc) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4be);
-      exit(-1);
-    }
+    D2_ASSERT(pNewCharSel->pCharSelCompStrc, 0x4be);
 
     pNewCharSel->nEntryType = 0;
     D2Win::Src::D2Comp::D2COMP_SetAnimationSpeed(pNewCharSel->pCharSelCompStrc, 0);
@@ -1013,10 +1007,7 @@ BOOL __stdcall CHARSEL_UpdateSelectedCharDisplay() {
         gpCharSelPendingEntry->abEquipSlot1[1] = 1;
         gpCharSelPendingEntry->pCharSelCompStrc = D2Win::Src::D2Comp::AllocCharSelectComponent(7, 5, gpCharSelPendingEntry->abEquipSlot1, (char*)gpCharSelPendingEntry->abEquipSlot2);
       }
-      if (!gpCharSelPendingEntry->pCharSelCompStrc) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x619);
-        exit(-1);
-      }
+      D2_ASSERT(gpCharSelPendingEntry->pCharSelCompStrc, 0x619);
 
       D2Win::Src::D2Comp::D2COMP_SetAnimationSpeed(gpCharSelPendingEntry->pCharSelCompStrc, 0);
       D2Win::Src::D2Comp::D2COMP_SetCurrentFrame(gpCharSelPendingEntry->pCharSelCompStrc, 0);

@@ -1407,14 +1407,8 @@ D2_INLINE int32_t __fastcall DC6_AssignParams(D2GfxDataStrc * pGfxData, D2UnitSt
 }
 
 static BOOL __stdcall GFXUTIL_BuildMonsterCofParams(D2CofTextureCacheEntryStrc * pCofFile, int32_t nWeaponClass, D2GfxDataStrc * pGfxData, int32_t nAnimMode, short * pComponentTable, D2MonStatsTxt * pMonStatsTxt, int32_t nComponentRow) {
-    if (!nWeaponClass) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3e2);
-      exit(-1);
-    }
-    if (!pCofFile) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3e3);
-      exit(-1);
-    }
+    D2_ASSERT(nWeaponClass, 0x3e2);
+    D2_ASSERT(pCofFile, 0x3e3);
 
     pGfxData->nClassId = (int)*pComponentTable;
     pGfxData->nMode = nAnimMode;
@@ -1509,10 +1503,7 @@ int32_t __fastcall GFXUTIL_CalcMaxSpriteHeight(D2UnitStrc * pUnit, uint8_t * pby
       do {
         nCurLayerIdx = nLayerIdx;
         nLayerId = pLayerArray[nLayerIdx];
-        if (nLayerId >= 16) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59d);
-          exit(-1);
-        }
+        D2_ASSERT(!(nLayerId >= 16), 0x59d);
 
         memset(&sGfxData, 0, sizeof(sGfxData));
         nBuilt = DC6_AssignParams(&sGfxData, pUnit, nullptr, nPaletteShift, nFrame, &nOutItemClassId, nLayerId, -1);

@@ -115,18 +115,12 @@ static int __stdcall ProcessReceivedData(D2QSSocketStrc * pQServerStrc, void * p
     int nPacketSize;
     int nHeaderSize;
     while (nRemaining = (int)((uint8_t*)pBuffer - pCursor + nBufferSize), nPacketSize = *(uint16_t*)(pCursor + pQServerStrc->nSizeFieldOffset), nHeaderSize = pQServerStrc->nHeaderSize, nRemaining >= nHeaderSize && nRemaining >= nPacketSize) {
-      if (nPacketSize >= 0x2064) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xfb);
-        exit(-1);
-      }
+      D2_ASSERT(!(nPacketSize >= 0x2064), 0xfb);
 
       uint8_t* pPayload = pCursor + nHeaderSize;
       uint16_t nPayloadSize = (uint16_t)(nPacketSize - nHeaderSize);
       if (pQServerStrc->pfnPacketHandler) {
-        if (IsBadCodePtr((FARPROC)pQServerStrc->pfnPacketHandler)) {
-          ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x101);
-          exit(-1);
-        }
+        D2_ASSERT(!(IsBadCodePtr((FARPROC)pQServerStrc->pfnPacketHandler)), 0x101);
 
         int bHandled;
         if (pQServerStrc->nSizeFieldOffset > 0) {
@@ -346,10 +340,7 @@ D2QSSocketStrc * __stdcall STRUCT_D2QSSocket_Init(char * szIpAddress, int nPort,
     } else {
       D2QSSocketStrc* pD2QSSocket;
       int nLen = (int)strlen(szIpAddress);
-      if (!((uint32_t)nLen < 0x103)) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x243);
-        exit(-1);
-      }
+      D2_ASSERT((uint32_t)nLen < 0x103, 0x243);
 
       pD2QSSocket = D2_NEW_AT(D2QSSocketStrc, ".\\Src\\D2QSSocket.cpp", 0x245);
       if (pD2QSSocket) {
@@ -440,10 +431,7 @@ int32_t __stdcall NET_MCP_CLIENT_Send(D2QSSocketStrc * pQSocket, char * pBytes, 
       return -1;
     }
     if (pQSocket->nHeaderSize == 4 && pQSocket->nSizeFieldOffset == 2) {
-      if (!pBytes || (uint16_t)(nDataSizeNoHeader - 1) > 0x205e) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x5d);
-        exit(-1);
-      }
+      D2_ASSERT(!(!pBytes || (uint16_t)(nDataSizeNoHeader - 1) > 0x205e), 0x5d);
 
       Storm::Source::SMem::SMemCopy(aSendBuf + 3, pBytes, nDataSizeNoHeader - 1);
       *(uint16_t*)&abLenHeader[2] = nDataSizeNoHeader + 3;
@@ -453,10 +441,7 @@ int32_t __stdcall NET_MCP_CLIENT_Send(D2QSSocketStrc * pQSocket, char * pBytes, 
       nTotalSendSize = nDataSizeNoHeader + 3;
     } else {
       *(uint16_t*)(char*)&abLenHeader = nDataSizeNoHeader + 2;
-      if ((uint16_t)*(uint16_t*)(char*)&abLenHeader >= 0x2064) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x71);
-        exit(-1);
-      }
+      D2_ASSERT(!((uint16_t)*(uint16_t*)(char*)&abLenHeader >= 0x2064), 0x71);
 
       Storm::Source::SMem::SMemCopy(aSendBuf, abLenHeader, 2);
       if (!pBytes) {

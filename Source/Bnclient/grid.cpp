@@ -28,10 +28,7 @@ void __thiscall NET_SID_CLIENT_EncodeCDKeyHash(char * pThis, int32_t nSeed) {
     uint32_t aRandom[0x70 / sizeof(uint32_t)];
     uint32_t aBlock[0x40 / sizeof(uint32_t)];
     uint8_t aDigest[20];
-    if (!pThis) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e);
-      exit(-1);
-    }
+    D2_ASSERT(pThis, 0x4e);
 
     srand(0x4fa7);
     uint8_t* pRandom = (uint8_t*)aRandom;
@@ -86,10 +83,7 @@ int32_t __fastcall NET_SID_CLIENT_DecodeCDKeyHash(int * pnData, uint32_t nDataSi
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x91);
       exit(-1);
     } else {
-      if (!szCDKey) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x92);
-        exit(-1);
-      }
+      D2_ASSERT(szCDKey, 0x92);
 
       NET_SID_CLIENT_EncodeCDKeyHash(szCDKey, 0);
       if (nDataSize <= 8) {
@@ -162,10 +156,7 @@ int32_t __fastcall NET_SID_CLIENT_DecodeCDKeyHash(int * pnData, uint32_t nDataSi
 }
 
 int32_t __fastcall NET_SID_CLIENT_CalculateAlignedBufferSize(uint32_t nDataSize) {
-    if (!nDataSize) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf2);
-      exit(-1);
-    }
+    D2_ASSERT(nDataSize, 0xf2);
     if (nDataSize & 0x3f) {
       nDataSize += 0x40 - (nDataSize & 0x3f);
     }
@@ -196,10 +187,7 @@ void __fastcall NET_SID_CLIENT_EncodeBuffer(uint32_t * pdwData, uint32_t nDataSi
       exit(-1);
     } else {
       nLine = NET_SID_CLIENT_CalculateAlignedBufferSize(nDataSize);
-      if (nBufferAlignment != nLine) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x108);
-        exit(-1);
-      }
+      D2_ASSERT(nBufferAlignment == nLine, 0x108);
 
       NET_SID_CLIENT_EncodeCDKeyHash(szCDKey, 1);
       nChunkSize = 0;
@@ -354,10 +342,7 @@ void __stdcall DecodeAndLoadKeys() {
     int i;
     int* pFileBuf;
     int* pResult;
-    if (KeyClassic || KeyOwner) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x213);
-      exit(-1);
-    }
+    D2_ASSERT(!(KeyClassic || KeyOwner), 0x213);
 
     sprintf(szFileName, "%s\\%s.gid", "font", "font");
     KeyClassic = (char*)NET_SID_CLIENT_LoadAndDecodeCDKeyFile((uint32_t*)szFileName, (DWORD*)&g_dwCdKeyClassicSize);

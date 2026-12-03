@@ -80,10 +80,7 @@ int __stdcall TRADE_GetPartnerGoldAmount() {
 }
 
 void __stdcall TRADE_HandleTradeCancel() {
-    if (Dialog::gpTradeCancelDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13d);
-      exit(-1);
-    }
+    D2_ASSERT(!(Dialog::gpTradeCancelDialog), 0x13d);
 
     Dialog::gpTradeCancelDialog = Dialog::AllocDialogStrc(0x140, 100, TRADE_GetPartnerGoldAmount, TRADE_GetPartnerGoldAmount, 0, 1, 1, 0, 0, 0, 1);
     Dialog::DIALOG_SetHighlightStyle(Dialog::gpTradeCancelDialog, 1);

@@ -352,10 +352,7 @@ int32_t __stdcall NET_D2GS_SERVER_SendPacketToClient(uint8_t nMode, int32_t nCli
     uint32_t pbCompressedSize;
     uint32_t nSize_00;
     char pBuffer[1034];
-    if (nSize > 0x204) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x158);
-      exit(-1);
-    }
+    D2_ASSERT(!(nSize > 0x204), 0x158);
 
     BOOL BVar1 = NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer();
     if (BVar1) {
@@ -371,10 +368,7 @@ int32_t __stdcall NET_D2GS_SERVER_SendPacketToClient(uint8_t nMode, int32_t nCli
 #endif
           ) {
         pbCompressedEnd = Fog::Src::D2Net::NET_D2GS_SERVER_CompressPacket(pBuffer + 2, 1032, pBytes, nSize);
-        if (!pbCompressedEnd) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x178);
-          exit(-1);
-        }
+        D2_ASSERT(pbCompressedEnd, 0x178);
 
         pbCompressedSize = pbCompressedEnd + 1;
         if (pbCompressedSize < 0xf0) {
@@ -464,20 +458,14 @@ uint32_t __stdcall QSERVER_GetClientGameToken(uint32_t nClientId) {
 }
 
 void __fastcall NET_EnqueueClientPacket(char * szText, uint16_t nSize, int32_t nClientId) {
-    if (nSize > 0x204) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x209);
-      exit(-1);
-    }
+    D2_ASSERT(!(nSize > 0x204), 0x209);
 
     Fog::Src::QSERVER_EnqueueClientPacket(gpQServer, szText, (uint32_t)nSize, nClientId);
 }
 
 // 1.14d mac: 002de264
 uint32_t __fastcall NET_EnqueueLocalClientPacket(char * pPacket, uint16_t nSize) {
-    if (nSize > 0x204) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x217);
-      exit(-1);
-    }
+    D2_ASSERT(!(nSize > 0x204), 0x217);
 
     int nSendResult = Fog::Src::QSERVER_EnqueueClientPacket(gpQServer, pPacket, (uint32_t)nSize, 0);
     return (uint32_t)(nSendResult != 0);

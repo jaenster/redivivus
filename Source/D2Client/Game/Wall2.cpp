@@ -236,10 +236,7 @@ void __fastcall WALL2_InitUnitGfx(D2UnitStrc * pUnit) {
 // Debug visualisation: draws a screen-space diamond (4 lines, colour 0xFF blue) centred on pUnit's last-click screen coordinates, then renders a small solid rectangle at the unit's current world target position. Converts map coordinates to screen via CoordsMapToScreen and adjusts by world offsets. Halts with an internal error if pUnit is null.
 void __fastcall WALL2_DrawDebugUnitDiamond(D2UnitStrc * pUnit) {
     int32_t nErrLine;
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0x61);
 
     uint32_t nScreenX = (uint32_t)pUnit->uSideData.pClientSide.nLastClickX;
     uint32_t nScreenY = (uint32_t)pUnit->uSideData.pClientSide.nLastClickY;
@@ -1310,14 +1307,8 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
             if (nCellX < nRoofHeightIdx2 && nCellY < nRoofHeightIdx2) {
               nRoom = nCellX;
               nDrawContext = nCellY;
-              if (nCellX < 0 || nCellX >= nRoofHeightIdx2) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x300);
-                exit(-1);
-              }
-              if (nCellY < 0 || nCellY >= nRoofHeightIdx2) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x301);
-                exit(-1);
-              }
+              D2_ASSERT(!(nCellX < 0 || nCellX >= nRoofHeightIdx2), 0x300);
+              D2_ASSERT(!(nCellY < 0 || nCellY >= nRoofHeightIdx2), 0x301);
 
               pGridCellVoid = pGameView->sWall2.pWall2 + (nRoofHeightIdx2 * nCellY + nCellX);
               nLine = UNIT::CUnit::IsAlive(pUnit);
@@ -1414,10 +1405,7 @@ void __fastcall WALL2_BuildSceneDrawList(D2GameViewStrc * pGameView, uint32_t nT
       }
 
       pUnit = UNIT::Player::GetPlayerUnit_UI();
-      if (!pUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x351);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit, 0x351);
 
       pGameViewLocal.pRoom = UNIT::CUnit::GetCurrentRoom();
       eUnitType = pUnit->eUnitType;

@@ -978,10 +978,7 @@ int32_t __stdcall ApplicationRunCurrentMode(D2IniConfigStrc * pD2IniData) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x133);
         exit(-1);
       } else {
-        if (!sModStateFunc[geModState].destroy) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x134);
-          exit(-1);
-        }
+        D2_ASSERT(sModStateFunc[geModState].destroy, 0x134);
 
         CurrentApplication = sModStateFunc[geModState].init(WinMain_hInstance);
         modeResult = (**CurrentApplication)(pD2IniData);

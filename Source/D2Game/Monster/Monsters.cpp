@@ -2842,10 +2842,7 @@ void __fastcall MONSTER_StealPotionFromBelt(::SGAMEDATA * pGame, D2UnitStrc * pU
         D2Common::Units::GetCoords(pTargetPlayer, &ptOwnerPos);
         POINT ptDropPos;
         D2RoomStrc* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UNITS_GetRoom(pTargetPlayer), &ptOwnerPos, &ptDropPos, 1, 1);
-        if (!pDropRoom) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaca);
-          exit(-1);
-        }
+        D2_ASSERT(pDropRoom, 0xaca);
 
         D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pClonedItem, ITEMFLAG_NEW, 1);
         ITEMS::Items::Drop::DropItem(pGame, pTargetPlayer, pClonedItem, pDropRoom, ptDropPos.x, ptDropPos.y);
@@ -3167,10 +3164,7 @@ void __fastcall UMOD_SetLevelAndAttackRating(::SGAMEDATA * pGame, D2UnitStrc * p
 
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_level, nMonLevel, 0);
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_tohit, nToHit, 0);
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc42);
-      exit(-1);
-    }
+    D2_ASSERT(GetTypeInline(pUnit) == UNIT_MONSTER, 0xc42);
 
     D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit, 1);
     switch (D2Common::Units::GetClassIdInline(pUnit)) {

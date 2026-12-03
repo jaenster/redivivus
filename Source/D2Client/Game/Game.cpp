@@ -855,10 +855,7 @@ static inline int ROOM_GetLevelBlankScreen(D2RoomStrc * pRoom) {
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
     D2LevelsTxt* pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevel);
-    if (!pLevelTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5de);
-      exit(-1);
-    }
+    D2_ASSERT(pLevelTxt, 0x5de);
 
     return pLevelTxt->BlankScreen;
 }
@@ -871,10 +868,7 @@ int __stdcall GAMEDATA_GetCurrentLevelBlankScreen() {
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
     D2LevelsTxt* pDVar1 = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevel);
-    if (!pDVar1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5de);
-      exit(-1);
-    }
+    D2_ASSERT(pDVar1, 0x5de);
 
     return pDVar1->BlankScreen;
 }
@@ -1480,14 +1474,8 @@ void __fastcall ClientInit_StartingAct(D2IniConfigStrc * pIniConfig) {
     if (!nAct) {
       return;
     }
-    if (!(nAct < 6)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd26);
-      exit(-1);
-    }
-    if (!(nAct > 0)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd27);
-      exit(-1);
-    }
+    D2_ASSERT(nAct < 6, 0xd26);
+    D2_ASSERT(nAct > 0, 0xd27);
 
     D2Game::GAME::Server::SetupStartingAct(nAct - 1);
     return;

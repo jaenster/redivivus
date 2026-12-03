@@ -116,10 +116,7 @@ D2CelDataHashEntryStrc * __fastcall CELDATAHASH_AllocEntry(D2PoolManagerStrc * p
 // @sourcefile .\SRC\CelDataHash.cpp
 // 1.14d mac: 0012cb1f
 void __fastcall GFX_RemoveCacheEntry(D2PoolManagerStrc * pMemory, D2CelDataHashTableStrc * pHashTable, D2CelDataHashEntryStrc * pEntry) {
-    if (!pEntry) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb2);
-      exit(-1);
-    }
+    D2_ASSERT(pEntry, 0xb2);
     if (pEntry->pPrev) {
       pEntry->pPrev->pNext = pEntry->pNext;
     }

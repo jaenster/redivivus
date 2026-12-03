@@ -102,10 +102,7 @@ void __stdcall SaveAndUnload(D2BNetGatewayAccessStr * pGatewayAccess) {
       pIndexText[0] = (char)(pGatewayAccess->nCurGatewayIdx / 10) + '0';
       pIndexText[1] = (char)(pGatewayAccess->nCurGatewayIdx % 10) + '0';
       const char* szValueName = pGatewayAccess->bIsOverride ? "Override Battle.net gateways" : "Diablo II Battle.net gateways";
-      if (pGatewayAccess->pGatewayData[pGatewayAccess->nGatewayDataSize - 1] != '\0' || pGatewayAccess->pGatewayData[pGatewayAccess->nGatewayDataSize - 2] != '\0') {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb9);
-        exit(-1);
-      }
+      D2_ASSERT(!(pGatewayAccess->pGatewayData[pGatewayAccess->nGatewayDataSize - 1] != '\0' || pGatewayAccess->pGatewayData[pGatewayAccess->nGatewayDataSize - 2] != '\0'), 0xb9);
 
       Storm::Source::SReg::SRegSaveData("Configuration", szValueName, 0x82, (uint8_t*)pGatewayAccess->pGatewayData, pGatewayAccess->nGatewayDataSize);
     }
@@ -296,10 +293,7 @@ static uint32_t * __stdcall WritingDefaultGatewayList(DWORD * pdwFileSize) {
     uint32_t* pFileData;
     DWORD dwFileSize = 0;
     _bFileLoaded = Storm::Source::SFile::SFileLoadFile("DATA\\GLOBAL\\gateways.txt", (void**)&pFileData, &dwFileSize, 0, (LPOVERLAPPED)0x0);
-    if (!_bFileLoaded) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f9);
-      exit(-1);
-    }
+    D2_ASSERT(_bFileLoaded, 0x1f9);
 
     *pdwFileSize = dwFileSize;
     return pFileData;
@@ -358,10 +352,7 @@ char * __thiscall FindSection(D2BNetGatewayAccessStr * pThis, char * szText1, ch
         pCur++;
       }
 
-      if (!*pCur) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x246);
-        exit(-1);
-      }
+      D2_ASSERT(*pCur, 0x246);
 
       if (!_strnicmp(pCur + 1, szText2, nSectionNameLen)) {
         return SkipEOL(pThis, SkipToEOL(pThis, pCur + nSectionNameLen + 2, szText1 + nIniLen), szText1 + nIniLen);
@@ -480,10 +471,7 @@ void __stdcall Load(D2BNetGatewayAccessStr * pGatewayAccess) {
       }
     }
 
-    if (pGatewayAccess->nFormatVersion < 1000) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b);
-      exit(-1);
-    }
+    D2_ASSERT(!(pGatewayAccess->nFormatVersion < 1000), 0x5b);
 
     char* pCur = pGatewayAccess->pGatewayData;
     int nEntryCount = -2;
@@ -495,10 +483,7 @@ void __stdcall Load(D2BNetGatewayAccessStr * pGatewayAccess) {
     }
 
     nEntryCount--;
-    if (nEntryCount % 3 != 0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
-      exit(-1);
-    }
+    D2_ASSERT(!(nEntryCount % 3 != 0), 0x6c);
 
     pGatewayAccess->nGatewayCount = nEntryCount / 3;
     char* pData = pGatewayAccess->pGatewayData;
@@ -626,14 +611,8 @@ void __stdcall UpdateGatewaysFromIni(D2BNetGatewayAccessStr * pClientSideData, c
 
         *pcVar1 = '\0';
         nGatewayDataLen = (uint32_t)(pcVar1 - pRegMultiSzBuf + 1);
-        if (!((int)nGatewayDataLen < (int)nSize)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e6);
-          exit(-1);
-        }
-        if (!(pRegMultiSzBuf[nGatewayDataLen - 1] == '\0' && pRegMultiSzBuf[nGatewayDataLen - 2] == '\0')) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e8);
-          exit(-1);
-        }
+        D2_ASSERT((int)nGatewayDataLen < (int)nSize, 0x2e6);
+        D2_ASSERT(pRegMultiSzBuf[nGatewayDataLen - 1] == '\0' && pRegMultiSzBuf[nGatewayDataLen - 2] == '\0', 0x2e8);
 
         pClientSideData->pGatewayData = pRegMultiSzBuf;
         pClientSideData->nGatewayDataSize = nGatewayDataLen;

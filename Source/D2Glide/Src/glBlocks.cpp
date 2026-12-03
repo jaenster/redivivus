@@ -145,14 +145,8 @@ void __stdcall GLBLOCKS_RenderTileSubBlocks(D2TileLibraryEntryStrc * pTileEntry,
           nErrAddr = *(void**)(pSubtile + 8);
           pbDstRow += 0xe;
           nCopyWidth = 4;
-          if (!nErrAddr) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa8);
-            exit(-1);
-          }
-          if (!pbDstBuf) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa9);
-            exit(-1);
-          }
+          D2_ASSERT(nErrAddr, 0xa8);
+          D2_ASSERT(pbDstBuf, 0xa9);
 
           nIsomRow = 0;
           do {
@@ -183,22 +177,13 @@ BOOL __fastcall GLBLOCKS_LoadFloorTileTexture(D2TileLibraryEntryStrc * pTileLibr
     if (bAllocOk) {
       short int nCacheSlot;
       nCacheSlot = pTileLibraryEntry->nTextureCacheIndex;
-      if (nCacheSlot < 0) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8);
-        exit(-1);
-      }
+      D2_ASSERT(!(nCacheSlot < 0), 0xd8);
       if (!nCacheSlot) {
         GLBLOCKS_RenderTileSubBlocks(pTileLibraryEntry, (uint8_t*)gpGlBlocksFloorBuffer);
         pTileLibraryEntry->nTextureCacheIndex = glFloorCache::GLFLOOR_EnsureCapacity(&gGlideFloorTextureCache);
         nNodeIndex = pTileLibraryEntry->nTextureCacheIndex - 1;
-        if (nNodeIndex < 0) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5);
-          exit(-1);
-        }
-        if (nNodeIndex >= gGlideFloorTextureCache.nMaxEntries) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe6);
-          exit(-1);
-        }
+        D2_ASSERT(!(nNodeIndex < 0), 0xe5);
+        D2_ASSERT(!(nNodeIndex >= gGlideFloorTextureCache.nMaxEntries), 0xe6);
 
         gGlideFloorTextureCache.pNodes[pTileLibraryEntry->nTextureCacheIndex - 1].pTile = pTileLibraryEntry;
         startAddress = gGlideFloorTextureCache.pNodes[pTileLibraryEntry->nTextureCacheIndex - 1].dwAddress;
@@ -233,10 +218,7 @@ void __fastcall GLBLOCKS_LoadWallSubtileTexture(D2GroundSubTileStrc * pSubTile) 
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x112);
           exit(-1);
         } else {
-          if (!(nNodeIdx0 < gGlideSubtileTextureCache.nMaxEntries)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x113);
-            exit(-1);
-          }
+          D2_ASSERT(nNodeIdx0 < gGlideSubtileTextureCache.nMaxEntries, 0x113);
 
           gGlideSubtileTextureCache.pNodes[(short int)nNewIndex - 1].pSubTile = pSubTile;
           startAddress = gGlideSubtileTextureCache.pNodes[pSubTile->nTextureCacheIndex - 1].dwAddress;
@@ -279,10 +261,7 @@ void __stdcall GLBLOCKS_RenderBinkVideoFrame() {
     }
 
     BinkDoFrame(gpBinkVideoGlide);
-    if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39);
-      exit(-1);
-    }
+    D2_ASSERT(RENDERER_SelectedRendererCore, 0x39);
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&RENDERER_SelectedRendererCore->sLock);
     GrLfbInfo_t lfbInfo = { 0x14 };

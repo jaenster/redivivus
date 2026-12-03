@@ -99,10 +99,7 @@ BOOL __stdcall STATES_HasAnyGfxFlag(D2UnitStrc * pUnit) {
 }
 
 int * __stdcall STATES_AssertGetGfxFlags(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x99);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0x99);
 
     int* pGfxFlags = Stats::StatsEx::STATLIST_GetUnitGfxFlags(pUnit);
     return pGfxFlags;

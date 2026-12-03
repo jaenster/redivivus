@@ -98,10 +98,7 @@ BOOL __fastcall Initialize(HINSTANCE hInstance) {
     uint32_t* pGuidSize;
     int32_t nLine;
     D2SystemInfoStrc* pSFileGlobal = Fog::Source::SFile::SFILE_GetGlobalPointer();
-    if (!pSFileGlobal) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6f);
-      exit(-1);
-    }
+    D2_ASSERT(pSFileGlobal, 0x6f);
     if (pSFileGlobal->eOSType == 1) {
       g_bDDrawGammaInitialized = 1;
     }
@@ -372,10 +369,7 @@ static BOOL InternalOpenWindow(int32_t nResolutionMode) {
     DDSURFACEDESC ddSurfDesc;
     uint32_t dwDDSCapsBackBuffer;
     int32_t nLine;
-    if (gbDDrawWindowInitialized) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x142);
-      exit(-1);
-    }
+    D2_ASSERT(!(gbDDrawWindowInitialized), 0x142);
 
     {
       HRESULT HVar1;
@@ -395,10 +389,7 @@ static BOOL InternalOpenWindow(int32_t nResolutionMode) {
         DirectDrawErrorHandler("SetCooperativeLevel failed!", HVar1);
         return 0;
       }
-      if (!pWindowHandleBuffer) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1da);
-        exit(-1);
-      }
+      D2_ASSERT(pWindowHandleBuffer, 0x1da);
 
       nLine = pWindowHandleBuffer->SetDisplayMode(gnDDrawDisplayModeIndex, gnDDrawSurfaceWidth, 8);
       if (nLine) {
@@ -476,10 +467,7 @@ static BOOL InternalOpenWindow(int32_t nResolutionMode) {
 BOOL __stdcall InternalCutsceneWindow() {
     char* szErrorMsg;
     int32_t nLine;
-    if (gbDDrawWindowInitialized) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x26a);
-      exit(-1);
-    }
+    D2_ASSERT(!(gbDDrawWindowInitialized), 0x26a);
 
     RENDERER_nWindowWidth = 0x280;
     gnDDrawDisplayModeIndex = 0x280;
@@ -549,10 +537,7 @@ void __fastcall PlayCutScene(char * szFile, int32_t nResolutionMode, void * fpFr
     ddBltFx.dwSize = 100;
     memset(&ddBltFx.dwDDFX, 0, sizeof(ddBltFx) - sizeof(ddBltFx.dwSize));
     ddBltFx.dwFillColor = 0;
-    if (!gpDDrawPrimarySurface) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x387);
-      exit(-1);
-    }
+    D2_ASSERT(gpDDrawPrimarySurface, 0x387);
 
     HRESULT nErrorCode = gpDDrawPrimarySurface->Blt(nullptr, nullptr, nullptr, 0x400, &ddBltFx);
     if (nErrorCode) {
@@ -569,10 +554,7 @@ BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue) {
     if (gnRenderState) {
       return 0;
     }
-    if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3bf);
-      exit(-1);
-    }
+    D2_ASSERT(RENDERER_SelectedRendererCore, 0x3bf);
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&RENDERER_SelectedRendererCore->sLock);
     DirectDraw::ClearScreen(1);
@@ -600,10 +582,7 @@ BOOL __fastcall EndScene1() {
 
     gpRenderBackBufferBits = 0;
     D2GfxRendereInitFunctionsStrc->nfpFillYBufferTable(nullptr, 0, 0, 0);
-    if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40c);
-      exit(-1);
-    }
+    D2_ASSERT(RENDERER_SelectedRendererCore, 0x40c);
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&RENDERER_SelectedRendererCore->sLock);
     return 1;
@@ -786,10 +765,7 @@ BOOL Release() {
 }
 
 void __fastcall EndCutScene(HWND hWnd, int32_t nResolutionMode, int32_t nWindowState) {
-    if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f7);
-      exit(-1);
-    }
+    D2_ASSERT(RENDERER_SelectedRendererCore, 0x2f7);
 
     EnterCriticalSection(&RENDERER_SelectedRendererCore->sLock);
     if (nWindowState) {
@@ -1116,10 +1092,7 @@ void __stdcall BINK_RenderVideoFrame() {
     }
 
     BinkDoFrame(gpBinkVideoDirectDraw);
-    if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x42);
-      exit(-1);
-    }
+    D2_ASSERT(RENDERER_SelectedRendererCore, 0x42);
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&RENDERER_SelectedRendererCore->sLock);
     nDDSurfDescSize.dwSize = sizeof(nDDSurfDescSize);

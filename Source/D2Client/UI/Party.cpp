@@ -966,10 +966,7 @@ static void UI_HandlePartyButtonClick(D2UiPartyStrc * pUiParty, D2RosterStrc * p
     BOOL bIsInParty = GAME::Roster::GetRosterInPartyBool(pRoster);
     D2UiPartyStrc* pUiPartyIter = Party::pUiParty;
     while (true) {
-      if (!pUiPartyIter) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e3);
-        exit(-1);
-      }
+      D2_ASSERT(pUiPartyIter, 0x4e3);
       if (pUiPartyIter->nRosterGUID == nRosterGUID) {
         break;
       }

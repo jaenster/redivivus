@@ -77,10 +77,7 @@ int __stdcall FIELDTBLS_InitFieldData(uint8_t * pExpField, uint32_t nFileSize) {
     pExpField += sizeof(int);
     int nSize = nWidth * nHeight;
     uint8_t* pFieldData = (uint8_t*)D2_ALLOC_POOL_AT(nullptr, nSize, ".\\DATATBLS\\FieldTbls.cpp", 0x3e);
-    if (!pFieldData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40);
-      exit(-1);
-    }
+    D2_ASSERT(pFieldData, 0x40);
 
     memcpy(pFieldData, pExpField, nSize);
     gpFieldDataTable = pFieldData;
@@ -129,10 +126,7 @@ void __stdcall FIELDTBLS_GetFieldCenterOffsets(uint32_t * pdwHalfWidth, uint32_t
 // 1.14d mac: 00140f7f
 POINT * __stdcall FIELDTBLS_AllocPoint() {
     POINT* pPoint = D2_NEW_POOL_AT(nullptr, POINT, ".\\DATATBLS\\FieldTbls.cpp", 0x87);
-    if (!pPoint) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x88);
-      exit(-1);
-    }
+    D2_ASSERT(pPoint, 0x88);
 
     memset(pPoint, 0, sizeof(*pPoint));
     return pPoint;
@@ -144,20 +138,14 @@ POINT * __stdcall FIELDTBLS_AllocPoint() {
 // @sourcefile .\DATATBLS\FieldTbls.cpp
 // 1.14d mac: 00140ff9
 void __stdcall FIELDTBLS_FreePoint(POINT * pPoint) {
-    if (!pPoint) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
-      exit(-1);
-    }
+    D2_ASSERT(pPoint, 0x93);
 
     D2_FREE_POOL_AT(nullptr, pPoint, ".\\DATATBLS\\FieldTbls.cpp", 0x94);
 }
 
 // 1.14d mac: 0014105e
 void __stdcall SetXY(POINT * pPoint, LONG nX, LONG nY) {
-    if (!pPoint) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa1);
-      exit(-1);
-    }
+    D2_ASSERT(pPoint, 0xa1);
 
     pPoint->x = nX;
     pPoint->y = nY;
@@ -166,10 +154,7 @@ void __stdcall SetXY(POINT * pPoint, LONG nX, LONG nY) {
 // Reads a byte value from the field data at the given world coordinates.
 // Used for automap or collision field lookups. Halts on null input.
 uint32_t __stdcall FIELDTBLS_GetFieldValueAtCoords(int * pnFieldOrigin, int32_t nX, int32_t nY) {
-    if (!pnFieldOrigin) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb0);
-      exit(-1);
-    }
+    D2_ASSERT(pnFieldOrigin, 0xb0);
 
     return (uint32_t)gpFieldDataTable[nX + ((nY - pnFieldOrigin[1]) * 0x100 - *pnFieldOrigin)];
 }
@@ -179,10 +164,7 @@ uint32_t __stdcall FIELDTBLS_GetFieldValueAtCoords(int * pnFieldOrigin, int32_t 
 // not been reached (field value != 8). Used by collision path tracing.
 // Called by: FIELDTBLS_TracePathCheckCollision, TestUnit
 uint32_t __stdcall FIELDTBLS_StepFieldTowardsPoint(POINT * pPoint, int * pX, int * pY) {
-    if (!pPoint) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbf);
-      exit(-1);
-    }
+    D2_ASSERT(pPoint, 0xbf);
 
     int bFieldValue = gpFieldDataTable[gnFieldTableHalfWidth + ((*pY - pPoint->y + gnFieldTableHalfHeight) * 0x100 - pPoint->x) + *pX];
     *pX = gaFieldStepDeltaX[bFieldValue] + *pX;

@@ -95,10 +95,7 @@ int16_t __fastcall GetItemIndexInList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
       nItemIdx++;
     }
 
-    if (nItemIdx >= 0x7fff) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x185);
-      exit(-1);
-    }
+    D2_ASSERT(!(nItemIdx >= 0x7fff), 0x185);
 
     return (int16_t)nItemIdx;
 }
@@ -188,10 +185,7 @@ int32_t __fastcall SaveHeader(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t *
     for (int i = 0; i < 0x10; i++) {
       uint32_t nHand;
       GAME::Clients::GetHotKey(pClient, i, &nSkillId, &nHand, &nItemGUID);
-      if (nSkillId >= 0x8000) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1eb);
-        exit(-1);
-      }
+      D2_ASSERT(!(nSkillId >= 0x8000), 0x1eb);
 
       sSaveHeader.pHotKeys[i].nSkillIdAndHand = (uint16_t)nSkillId | (nHand ? 0x8000 : 0);
       sSaveHeader.pHotKeys[i].nItemIndex = GetItemIndexInList(pGame, pUnit, nItemGUID);

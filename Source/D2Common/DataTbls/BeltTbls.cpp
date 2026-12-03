@@ -104,16 +104,10 @@ void __stdcall FreeBeltsTxt() {
 // nIndex in EAX: returns &pTxtBelts[nIndex]; halts (BeltTbls.cpp line 121, sgptBeltInitStats) when the table is not loaded and (line 122) when the result is NULL.
 // No call site in 1.14d: GetInvRectFromBeltsTxt expands it (its halts carry this helper's lines 0x79/0x7a), and this out-of-line copy stays. Lines from docs/data/win-assert-oracle.tsv.
 static inline D2BeltsTxt * __stdcall TXT_Belts_GetLine(int nIndex) {
-    if (!pTxtBelts) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
-      exit(-1);
-    }
+    D2_ASSERT(pTxtBelts, 0x79);
 
     D2BeltsTxt* pRecord = &pTxtBelts[nIndex];
-    if (!pRecord) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a);
-      exit(-1);
-    }
+    D2_ASSERT(pRecord, 0x7a);
 
     return pRecord;
 }

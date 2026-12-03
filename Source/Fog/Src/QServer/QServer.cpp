@@ -712,10 +712,7 @@ void __stdcall QSHackListSize(D2QServerStrc * pQServer, char * szFile, uint32_t 
 }
 
 void __stdcall SetHacklistLineHook(D2QServerStrc * pQServer, fpD2QServerLineHook pfnHook) {
-    if (!pQServer) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x842);
-      exit(-1);
-    }
+    D2_ASSERT(pQServer, 0x842);
 
     pQServer->pfnOnHacklistAddLineHook = pfnHook;
 }
@@ -1289,10 +1286,7 @@ static void __stdcall RemoveClient(D2QServerStrc * pQServer, uint32_t nClientTok
 
     pClient->pNextByToken = 0;
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pQServer->pClientBucketLocks + nBucketIdx);
-    if (nClientToken != pClient->nClientToken) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x3e0);
-      exit(-1);
-    }
+    D2_ASSERT(nClientToken == pClient->nClientToken, 0x3e0);
 
     in_addr* pClientIp = &pClient->ipAddress;
     uint32_t nHighResTime = LogManager::LOGMGR_GetHighResolutionTime();
@@ -1820,10 +1814,7 @@ void __fastcall RecvForClient(D2QServerStrc * pQServer, D2QServerClientConnectio
         pPacketNode->dwEnqueueTick = dwEnqueueTick;
         pPacketNode->pNext = 0;
         pPacketNode->nClientToken = pClient->nClientToken;
-        if (__frame0.nQueueModeIdx >= pQServer->nModeCount) {
-          ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x6a1);
-          exit(-1);
-        }
+        D2_ASSERT(!(__frame0.nQueueModeIdx >= pQServer->nModeCount), 0x6a1);
 
         /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pQServer->csClientLifecycle);
         if (!pQServer->ppModePacketQueueTails[__frame0.nQueueModeIdx]) {
@@ -1838,10 +1829,7 @@ void __fastcall RecvForClient(D2QServerStrc * pQServer, D2QServerClientConnectio
 
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pClient->clientLock);
       pClient->nBytesRead -= __frame0.nPacketEnd;
-      if ((int)(pClient->nBytesRead + __frame0.nPacketEnd) > 0x5b4) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x6ad);
-        exit(-1);
-      }
+      D2_ASSERT(!((int)(pClient->nBytesRead + __frame0.nPacketEnd) > 0x5b4), 0x6ad);
 
       memmove(pClient->aRecvBuffer, pClient->aRecvBuffer + __frame0.nPacketEnd, pClient->nBytesRead);
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pClient->clientLock);

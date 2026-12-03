@@ -4248,10 +4248,7 @@ D2UnitStrc * __fastcall AI_BAAL_FindRandomTargetPlayer(::SGAMEDATA * pGame, D2Un
         if (D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pPlayer)) == eSelfLevel && !UNIT::SUnit::CheckForModeZeroDeath(pPlayer)) {
           const uint32_t nDistToSelf = GetCollisionDistanceFromXY(pPlayer, nSelfX, nSelfY);
           if (nDistToSelf < 1020) {
-            if (!pPlayer || pPlayer->eUnitType != UNIT_PLAYER) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13fd);
-              exit(-1);
-            }
+            D2_ASSERT(!(!pPlayer || pPlayer->eUnitType != UNIT_PLAYER), 0x13fd);
 
             const int32_t aClassWeight[7] = { 35, 40, 30, 20, 0, 25, 10 };
             const int32_t nClassId = pPlayer->nClassId;

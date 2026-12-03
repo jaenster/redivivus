@@ -610,14 +610,8 @@ static void __stdcall MONSTER_InitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom,
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_armorclass, sMonStats.nAC, 0);
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_experience, sMonStats.nExp + D2Common::DATATBLS::DataTbls::D2ApplyPercent(sMonStats.nExp, monLevelData.nPlayerMultiplyer2, 100), 0);
     int nRegen = pMonStatsTxt->DamageRegen;
-    if (nRegen < 0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xde);
-      exit(-1);
-    }
-    if (nRegen & 0xfffff000) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdf);
-      exit(-1);
-    }
+    D2_ASSERT(!(nRegen < 0), 0xde);
+    D2_ASSERT(!(nRegen & 0xfffff000), 0xdf);
 
     int nHpRegen = 0;
     if (nRegen) {

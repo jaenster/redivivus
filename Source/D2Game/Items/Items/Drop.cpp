@@ -271,18 +271,9 @@ static int32_t __stdcall ITEMDROP_RollItemClassByLevel(::SGAMEDATA * pGame, D2Se
       gUniqueCandidatePool.nGoldCodeInitFlag |= 1;
       gnItemClassIdGold = D2Common::DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(0x20646c67);
     }
-    if (gnItemClassIdGold == -1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17c);
-      exit(-1);
-    }
-    if (!gnItemClassIdGold) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17f);
-      exit(-1);
-    }
-    if ((int32_t)nItemLevel > 0x41) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x180);
-      exit(-1);
-    }
+    D2_ASSERT(gnItemClassIdGold != -1, 0x17c);
+    D2_ASSERT(gnItemClassIdGold, 0x17f);
+    D2_ASSERT(!((int32_t)nItemLevel > 0x41), 0x180);
 
     const int32_t nGoldChance = 0x41 - nItemLevel;
     const int32_t nHalfLevel = (int32_t)nItemLevel >> 1;
@@ -329,10 +320,7 @@ static void ITEM_RollBaseArmorClass(D2UnitStrc * pUnit) {
       int t2_c3 = pItemsTxt->dwMinAc;
       nMaxAc = pItemsTxt->dwMaxAc;
       nValue = Seed::RollBetweenMinAndMax(&pUnit->sSeed, t2_c3, nMaxAc - t2_c3 + 1);
-      if (!(nValue <= nMaxAc)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ce);
-        exit(-1);
-      }
+      D2_ASSERT(nValue <= nMaxAc, 0x1ce);
 
       D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_armorclass, nValue, 0);
       return;
@@ -348,10 +336,7 @@ static void ITEM_SetBaseDamageStats(D2UnitStrc * pUnit) {
     }
 
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1db);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0x1db);
     if (pItemsTxt->nMaxDam) {
       D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxdamage, (uint32_t)pItemsTxt->nMaxDam, 0);
     }
@@ -1305,10 +1290,7 @@ int __fastcall ITEM_InitItemBaseStats(::SGAMEDATA * pGame, D2UnitStrc * * ppItem
       D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_quantity, nQuantity, 0);
     } else {
       D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!*ppItem ? -1 : (*ppItem)->nClassId);
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x686);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 0x686);
 
       if (D2Common::ITEMS::Items::ITEMS_IsA(*ppItem, ITEMTYPE_AnyArmor)) {
         D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_toblock, pItemsTxt->bBlock, 0);
@@ -1453,10 +1435,7 @@ void __fastcall ITEM_DeleteItemAndFreeUnit(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // 1.14d mac: 001c5534
 BOOL __fastcall AlreadyHoldingItem(D2UnitStrc * punit, D2UnitStrc * pItem, D2InventoryStrc * pInventory) {
     D2InventoryStrc* pUnitInventory = punit->pInventory;
-    if (!pUnitInventory) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xab4);
-      exit(-1);
-    }
+    D2_ASSERT(pUnitInventory, 0xab4);
 
     if (pInventory) {
       pUnitInventory = pInventory;
@@ -1678,10 +1657,7 @@ void __fastcall ITEMS_FillItemGenerationData(::SGAMEDATA * pGame, D2ItemGenConte
       }
 
       nClassId = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_quantity, 0);
-      if (nClassId < 0) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca9);
-        exit(-1);
-      }
+      D2_ASSERT(!(nClassId < 0), 0xca9);
     }
 
     pItemGenCtx->nQuantity = nClassId;
@@ -1742,10 +1718,7 @@ int32_t __fastcall UNIT_GetMaxAvailableHPCharCode(D2UnitStrc * pUnit) {
 
     uint32_t szHpCode;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd5e);
-      exit(-1);
-    }
+    D2_ASSERT(pRoom, 0xd5e);
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
     eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
@@ -1769,10 +1742,7 @@ int32_t __fastcall UNIT_GetMaxAvailableMPCharCode(D2UnitStrc * pUnit) {
 
     uint32_t szMpCode;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd7d);
-      exit(-1);
-    }
+    D2_ASSERT(pRoom, 0xd7d);
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
     eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
@@ -1873,10 +1843,7 @@ static int32_t __stdcall GAME_GetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * p
     }
 
     D2ItemRatioTxt* pQualityRatio = D2Common::DATATBLS::ItemTbls::TXT_QualityRatio_GetLine(nItemClassId, pGame->nDifficulty, 100);
-    if (!pQualityRatio) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe8d);
-      exit(-1);
-    }
+    D2_ASSERT(pQualityRatio, 0xe8d);
 
     int32_t nLevelDiff = nVictimLevel - pItemTxt->nLevel;
     int32_t nMagicFind = ITEM_GetTotalMagicFind(pAttacker);
@@ -2195,10 +2162,7 @@ D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenCo
     }
 
     D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::TXT_Items_GetSize();
-    if (!pItemsTable) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f0);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTable, 0x7f0);
 
     const int nItemClassId = pItemGenCtx->nItemClassid;
     if (nItemClassId < 0 || nItemClassId >= pItemsTable->nSize) {
@@ -2207,10 +2171,7 @@ D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenCo
 
     D2UnitStrc* pItem = UNIT::SUnit::CreateUnit(UNIT_ITEM, nItemClassId, pItemGenCtx->nPosX, pItemGenCtx->nPosY, pItemGenCtx->pGame, pItemGenCtx->pDrlgRoom, pItemGenCtx->usually_one, pItemGenCtx->dwMode, 0);
     D2UnitStrc* pInitItem = pItem;
-    if (!pItem) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x809);
-      exit(-1);
-    }
+    D2_ASSERT(pItem, 0x809);
 
     D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_SERVER, 1);
     D2Common::ITEMS::Items::ITEM_SetItemData_wItemVersion(pItem, pItemGenCtx->wItemFormat);
@@ -2292,10 +2253,7 @@ D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenCo
         D2Common::ITEMS::Items::ITEMS_SetPlayerName(pItem, pItemGenCtx->szCustomName);
       } else {
         D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pItemGenCtx->pUnit);
-        if (!pPlayerData) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x892);
-          exit(-1);
-        }
+        D2_ASSERT(pPlayerData, 0x892);
 
         D2Common::ITEMS::Items::ITEMS_SetPlayerName(pItem, pPlayerData->szCharName);
       }
@@ -2582,10 +2540,7 @@ static D2_FORCEINLINE int GetLevelInline(D2UnitStrc * pUnit, eD2LevelId eLevel) 
 // Server-side: rolls and creates a reward/drop item instance to be dropped near a unit. Determines item level from the source unit (monster level, player level, or level-table mon level by difficulty/expansion; min 2) and writes it to *pnParam. If the unit carries a forced drop code, converts it to a class id; otherwise rolls an item class by level (for gold drops, retries up to 11 times until an Items.txt entry with the gold bitfield is found, then falls back to a normal class roll). Finds the best passable spawn spot in the unit's room, fills a D2ItemGenContextStrc (quality, position, level, class id) and calls ITEM_CreateItemInstance. If ppUnit is non-null, copies the 0x84-byte context out to it. Returns the created item unit (NULL on spawn-spot failure); halts with unrecoverable error on bad game ptr or bad item code.
 // 1.14d mac: 001c5024
 D2UnitStrc * __fastcall ITEM_RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2ItemQuality eQuality, int32_t * pnItemLevel, D2ItemGenContextStrc * pItemGenContextOut, int32_t nItemTypeFilter, int32_t bSkipRarityRoll) {
-    if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9c7);
-      exit(-1);
-    }
+    D2_ASSERT(pGame, 0x9c7);
 
     D2SeedStrc* pSeed = &pUnit->sSeed;
     BOOL bIsMonster = FALSE;
@@ -2613,10 +2568,7 @@ D2UnitStrc * __fastcall ITEM_RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * 
       }
     } else {
       nItemClassId = D2Common::DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(pUnit->dwDropItemCode);
-      if (nItemClassId == -1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9ea);
-        exit(-1);
-      }
+      D2_ASSERT(nItemClassId != -1, 0x9ea);
     }
 
     POINT ptSpawnPos;
@@ -2922,10 +2874,7 @@ D2UnitStrc * __fastcall ITEM_CloneFromSerializedData(::SGAMEDATA * pGame, D2Unit
         nSerializedSize -= nBytesConsumed;
         D2Common::Units::ChangeAnimMode(pSocketedGem, 4);
         int32_t nPutResult;
-        if (!ItemMode::PutItemInItem(pGame, pClonedItem, GetGUIDInline(pSocketedGem), D2Common::Units::GetGUID(pClonedItem), &nPutResult, 0, 1, 0, 0)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd4);
-          exit(-1);
-        }
+        D2_ASSERT(ItemMode::PutItemInItem(pGame, pClonedItem, GetGUIDInline(pSocketedGem), D2Common::Units::GetGUID(pClonedItem), &nPutResult, 0, 1, 0, 0), 0xdd4);
 
         D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pSocketedGem, ITEMFLAG_SERVER, 1);
         D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pSocketedGem, ITEMFLAG_NEW, 0);
@@ -3063,10 +3012,7 @@ void __fastcall SERVER_ITEM_RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUn
     bIsExpansion = pGame->bExpansion;
     int nThrowableCount;
     nThrowableCount = 0;
-    if (!pTreasure) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf3a);
-      exit(-1);
-    }
+    D2_ASSERT(pTreasure, 0xf3a);
     if (!pUnitIndex) {
       pUnitIndex = local_550;
     }
@@ -3260,10 +3206,7 @@ void __fastcall SERVER_ITEM_RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUn
                   if (nDropCount > 0) {
                     nTCStackDepth = nParentDepth + 1;
                   }
-                  if (nTCStackDepth >= 0x40) {
-                    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfea);
-                    exit(-1);
-                  }
+                  D2_ASSERT(!(nTCStackDepth >= 0x40), 0xfea);
 
                   nStackOffset = nTCStackDepth * 0x14;
                   ppCurrentTCSlot = pTCStack + nTCStackDepth;

@@ -637,27 +637,15 @@ void __fastcall DRLGLEVEL_AdjustRoomCoordinates(D2DrlgLevelStrc * pLevel) {
     int nMaxY;
     int nMinX;
     int nMaxX;
-    if (!pLevel) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e3);
-      exit(-1);
-    }
+    D2_ASSERT(pLevel, 0x2e3);
 
     D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst;
-    if (!pRoomEx) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e4);
-      exit(-1);
-    }
+    D2_ASSERT(pRoomEx, 0x2e4);
 
     GetMinAndMaxCoordinatesFromLevel(pLevel, &nMinX, &nMinY, &nMaxX, &nMaxY);
     D2RoomExStrc* pCurrent = pRoomEx;
-    if (pLevel->sCoordinatesAndSize.WorldSize.x < nMaxX - nMinX) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2eb);
-      exit(-1);
-    }
-    if (pLevel->sCoordinatesAndSize.WorldSize.y < nMaxY - nMinY) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ec);
-      exit(-1);
-    }
+    D2_ASSERT(!(pLevel->sCoordinatesAndSize.WorldSize.x < nMaxX - nMinX), 0x2eb);
+    D2_ASSERT(!(pLevel->sCoordinatesAndSize.WorldSize.y < nMaxY - nMinY), 0x2ec);
 
     do {
       pCurrent->sCoords.WorldPosition.x += pLevel->sCoordinatesAndSize.WorldPosition.x - nMinX;
@@ -668,16 +656,10 @@ void __fastcall DRLGLEVEL_AdjustRoomCoordinates(D2DrlgLevelStrc * pLevel) {
 
 // 1.14d mac: 0014d264
 D2RoomExStrc * __fastcall GetRoomOfCoord(D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY) {
-    if (!pLevel) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2fd);
-      exit(-1);
-    }
+    D2_ASSERT(pLevel, 0x2fd);
 
     D2RoomExStrc* pFirstRoom = pLevel->pRoomExFirst;
-    if (!pFirstRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2fe);
-      exit(-1);
-    }
+    D2_ASSERT(pFirstRoom, 0x2fe);
 
     for (D2RoomExStrc* pRoom = pFirstRoom; pRoom; pRoom = pRoom->pRoomExNext) {
       if (DrlgRoom::AreXYInsideCoordinates(&pRoom->sCoords, nX, nY)) {
@@ -841,10 +823,7 @@ eAct __stdcall TXT_LvlTypes_GetActFromLvlTypeId(int32_t nLvlTypeId) {
 
 // 1.14d mac: 0014cee7
 BOOL __fastcall DRLGACTMISC_CheckFlag0x1(D2DrlgStrc * pDrlg) {
-    if (!pDrlg) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x42e);
-      exit(-1);
-    }
+    D2_ASSERT(pDrlg, 0x42e);
 
     return pDrlg->dwFlags & 1;
 }
@@ -891,10 +870,7 @@ void __fastcall InitCache(D2DrlgStrc * pDrlg, D2DrlgTileDataStrc * pDrlgActSub18
       }
 
       nTileCount = D2CMP::DUNGEON::Dungeon::TILEPROJECT_LookupTilesInAllProjects((void**)pDrlg->apTileProjects, 0, nTileSubType_00, nTileSubType, nTileIndices, 0x28);
-      if (!nTileCount) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x44c);
-        exit(-1);
-      }
+      D2_ASSERT(nTileCount, 0x44c);
 
       RoomTile::DRLGROOMTILE_FillTileData(nullptr, pDrlgActSub18, 0, 0, 0, nTileIndices[0]);
       return;

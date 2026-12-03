@@ -280,10 +280,7 @@ void __stdcall DRLGOUTROOM_FillBorderCornersAndPresets(D2DrlgLevelStrc * pLevel)
       bColumnEmpty = 0;
       sNewSeed = D2_SeedRoll(&pLevel->sSeed);
       if (sNewSeed & 1) {
-        if (pWildData->nGridCoordsHeight <= 0) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x194);
-          exit(-1);
-        }
+        D2_ASSERT(!(pWildData->nGridCoordsHeight <= 0), 0x194);
 
         do {
           if (bColumnEmpty) {
@@ -298,10 +295,7 @@ void __stdcall DRLGOUTROOM_FillBorderCornersAndPresets(D2DrlgLevelStrc * pLevel)
         } while (nSpawnResult < pWildData->nGridCoordsHeight);
       } else {
         nX = 0;
-        if (pWildData->nGridCoordsHeight <= 0) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x194);
-          exit(-1);
-        }
+        D2_ASSERT(!(pWildData->nGridCoordsHeight <= 0), 0x194);
 
         do {
           if (bColumnEmpty) {
@@ -315,10 +309,7 @@ void __stdcall DRLGOUTROOM_FillBorderCornersAndPresets(D2DrlgLevelStrc * pLevel)
           nX++;
         } while (nX < pWildData->nGridCoordsHeight);
       }
-      if (!bColumnEmpty) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x194);
-        exit(-1);
-      }
+      D2_ASSERT(bColumnEmpty, 0x194);
     }
 
     spawn_cave_entrance:
@@ -381,10 +372,7 @@ static void SpawnTownTransitionsAndCaves(D2DrlgLevelStrc * pLevel) {
     } else {
       nMidColumn = Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x33, -1, 1, 0xf);
     }
-    if (!nMidColumn) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e5);
-      exit(-1);
-    }
+    D2_ASSERT(nMidColumn, 0x1e5);
 
     pWildData2->dwFlags |= 0x40;
 }

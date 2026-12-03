@@ -70,10 +70,7 @@ static BOOL __stdcall DRLGROOM_ValidateUnitPosition(int32_t bHaltIfPresent, D2Ro
 // 1.14d mac: 0018e268
 void __stdcall ROOM_LinkUnitToUpdateList(D2UnitStrc * pUnit) {
     D2UnitStrc** ppUpdateListHead;
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0x7b);
 
     D2RoomStrc* pRoom = Units::UNITS_GetRoom(pUnit);
     if (!pRoom) {
@@ -87,10 +84,7 @@ void __stdcall ROOM_LinkUnitToUpdateList(D2UnitStrc * pUnit) {
 
     pUnit->eUnitFlags |= UNITFLAG_ISLINKREFRESHMSG;
     ppUpdateListHead = DUNGEON::Dungeon::DRLGROOM_GetUnitUpdateListFromRoom(pRoom, 1);
-    if (!ppUpdateListHead) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e);
-      exit(-1);
-    }
+    D2_ASSERT(ppUpdateListHead, 0x8e);
 
     pUnit->pChangeNextUnit = *ppUpdateListHead;
     *ppUpdateListHead = pUnit;
@@ -156,17 +150,11 @@ void __stdcall ROOM_ClearUnitUpdateList(D2RoomStrc * pRoom) {
 void __stdcall DRLGROOM_RemoveUnitFromUpdateList(D2UnitStrc * pUnit) {
     D2UnitStrc* pCurrent;
     D2UnitStrc* pPrevious;
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12d);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0x12d);
 
     D2RoomStrc* pRoom = Units::UNITS_GetRoom(pUnit);
     if (!pRoom) {
-      if (pUnit->pChangeNextUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x138);
-        exit(-1);
-      }
+      D2_ASSERT(!(pUnit->pChangeNextUnit), 0x138);
     } else {
       D2UnitStrc** ppUpdateList;
       ppUpdateList = DUNGEON::Dungeon::DRLGROOM_GetUnitUpdateListFromRoom(pRoom, 0);
@@ -198,10 +186,7 @@ void __stdcall DRLGROOM_RemoveUnitFromUpdateList(D2UnitStrc * pUnit) {
 // DRLGROOM_IsUnitInRoom - Checks whether a unit exists in a given room's unit list by iterating the pRoomFirstUnit chain. Returns 1 if found, 0 otherwise.
 // 1.14d mac: 0018e693
 BOOL __stdcall DRLGROOM_IsUnitInRoom(D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0x154);
     if (!pRoom) {
       return 0;
     }
@@ -280,17 +265,11 @@ void __stdcall RemoveUnitFromRoom(D2UnitStrc * pUnit) {
     D2UnitStrc* pNext;
     D2UnitStrc* pPrevious;
     BOOL bFound = FALSE;
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf5);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xf5);
 
     D2RoomStrc* pRoom = Units::UNITS_GetRoom(pUnit);
     if (!pRoom) {
-      if (pUnit->pRoomNext) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfd);
-        exit(-1);
-      }
+      D2_ASSERT(!(pUnit->pRoomNext), 0xfd);
     } else {
       D2UnitStrc** pCurrent;
       pCurrent = DUNGEON::Dungeon::DRLGROOM_GetUnitListFromRoom(pRoom);
@@ -337,10 +316,7 @@ void __stdcall RemoveUnitFromRoom(D2UnitStrc * pUnit) {
 // DRLGROOM_ClearUnitRoomLink - Clears a unit's association with its current room. For dynamic path units, clears path position. For static path units (objects/items), removes from room and nullifies room pointer.
 // 1.14d mac: 0018e3e3
 void __stdcall DRLGROOM_ClearUnitRoomLink(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd2);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xd2);
 
     eD2UnitType eUnitType = pUnit->eUnitType;
     if (eUnitType != UNIT_OBJECT && ((int)eUnitType <= 3 || (int)eUnitType > 5)) {

@@ -475,10 +475,7 @@ static void __fastcall DRAW_UI_StatWindow_III(int32_t nX, int32_t nY, int32_t nV
 
     iClearIdx = GAME::Select::SELECT_GetConstant13_Y();
     D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(iClearIdx);
-    if (!pMonStatsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15c);
-      exit(-1);
-    }
+    D2_ASSERT(pMonStatsTxt, 0x15c);
 
     if (nBlockRateOrDescStrId) {
       D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x80, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0x2779), nBlockRateOrDescStrId, nValue, D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr), nValue);
@@ -513,17 +510,11 @@ int32_t __stdcall UI_GetStatValueForDisplay(int32_t nUnit) {
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     int nHitChance = 100;
     int nDifficulty = GAME::Game::GetDificulity();
-    if (nDifficulty >= 3) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18e);
-      exit(-1);
-    }
+    D2_ASSERT(!(nDifficulty >= 3), 0x18e);
 
     int nMonStatsId = GAME::Select::SELECT_GetConstant13_X();
     D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonStatsId);
-    if (!pMonStatsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x193);
-      exit(-1);
-    }
+    D2_ASSERT(pMonStatsTxt, 0x193);
 
     D2MonStatsInitStrc stMonStatsInit;
     memset(&stMonStatsInit, 0, sizeof(stMonStatsInit));
@@ -568,10 +559,7 @@ int32_t __stdcall UI_BuildStatWindowDescriptions() {
     int nDefense = D2Common::Units::GetDefense(pUnit);
     nDefense += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_armorclass_vs_hth, 0);
     int nDifficulty = GAME::Game::GetDificulity();
-    if (nDifficulty >= 3) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d6);
-      exit(-1);
-    }
+    D2_ASSERT(!(nDifficulty >= 3), 0x1d6);
 
     int nMonIdx = GAME::Select::SELECT_GetConstant13_Y();
     D2MonStatsTxt* pMonStatsTxt = nMonIdx >= 0 && nMonIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonIdx : nullptr;
@@ -829,10 +817,7 @@ static void __stdcall DRAW_UI_StatWindow_II(int32_t bUpperEnabled, int32_t bLowe
     D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x103f), nX, nY, 0, 0);
     int nMonsterIdx = GAME::Select::SELECT_GetConstant13_X();
     D2MonStatsTxt* pMonStatsTxt = nMonsterIdx >= 0 && nMonsterIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterIdx : nullptr;
-    if (!pMonStatsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xec);
-      exit(-1);
-    }
+    D2_ASSERT(pMonStatsTxt, 0xec);
 
     uint16_t* wszFmt;
     pClearPtr = D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr);

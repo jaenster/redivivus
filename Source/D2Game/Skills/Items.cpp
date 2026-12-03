@@ -739,10 +739,7 @@ static BOOL __stdcall ITEMMOD_GenerateRareAffixes(D2ItemGenContextStrc * pItemGe
       }
 
       if (!bSuffix) {
-        if (nPrefixes >= 3) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31d);
-          exit(-1);
-        }
+        D2_ASSERT(!(nPrefixes >= 3), 0x31d);
 
         const uint16_t nPrefix = ITEMMOD_RollMagicAffix(pUnit, 1, 1, 0, 1, pItemGenContext->nForcePrefix[nPrefixes], 0);
         if (nPrefix > 0) {
@@ -756,10 +753,7 @@ static BOOL __stdcall ITEMMOD_GenerateRareAffixes(D2ItemGenContextStrc * pItemGe
           --nRoll;
         }
       } else {
-        if (nSuffixes >= 3) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x32e);
-          exit(-1);
-        }
+        D2_ASSERT(!(nSuffixes >= 3), 0x32e);
 
         const uint16_t nSuffix = ITEMMOD_RollMagicAffix(pUnit, 1, 1, 0, 0, pItemGenContext->nForceSuffix[nSuffixes], 0);
         if (nSuffix > 0) {

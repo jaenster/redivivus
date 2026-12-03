@@ -135,20 +135,14 @@ D2TileLibraryEntryStrc * __fastcall DRLG_FindHTile(D2RoomExStrc * pRoomEx, int n
 
     uint32_t nTileMatchCount = D2CMP::DUNGEON::Dungeon::TILEPROJECT_LookupTilesInAllProjects(pRoomEx->apTiles, nTileType, nMainIndex, nSubIndex, aTileResults, _countof(aTileResults));
     if (!nTileMatchCount) {
-      if (!D2CMP::DUNGEON::Dungeon::TILEPROJECT_LookupTilesInAllProjects(pRoomEx->apTiles, 10, 0, 0, aTileResults, _countof(aTileResults))) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x73);
-        exit(-1);
-      }
+      D2_ASSERT(D2CMP::DUNGEON::Dungeon::TILEPROJECT_LookupTilesInAllProjects(pRoomEx->apTiles, 10, 0, 0, aTileResults, _countof(aTileResults)), 0x73);
 
       return aTileResults[0];
     }
 
     int nRaritySum = 0;
     for (uint32_t i = 0; i < nTileMatchCount; ++i) {
-      if (!aTileResults[i]) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7c);
-        exit(-1);
-      }
+      D2_ASSERT(aTileResults[i], 0x7c);
 
       nRaritySum += D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetAnimatedTileDataPtr(aTileResults[i]);
     }
@@ -443,10 +437,7 @@ static void __stdcall DRLGROOMTILE_SetWarpTileDirection(D2DrlgRoomExRoomTileNode
     } else {
       D2LvlWarpTxt* pNewWarpEntry;
       pNewWarpEntry = pTileLink->pLvlWarpTxt;
-      if (!pNewWarpEntry) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x274);
-        exit(-1);
-      }
+      D2_ASSERT(pNewWarpEntry, 0x274);
 
       nCurrentDir = (uint8_t)pNewWarpEntry->Direction;
       if (nCurrentDir == 0x62) {
@@ -494,10 +485,7 @@ static void __stdcall DRLGROOMTILE_SetupWarpTile(D2RoomExStrc * pRoomExStrc, D2D
       pWarpCacheHead = pWarpCacheHead->pRoomTileNext;
     }
 
-    if (!pWarpCacheHead) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2b1);
-      exit(-1);
-    }
+    D2_ASSERT(pWarpCacheHead, 0x2b1);
 
     if (nOrientation == 0 || nOrientation == 4) {
       if (!DRLGROOMTILE_CreateExitWarp(pRoomExStrc, pTileData->nPosX + pCoords->WorldPosition.x, nTileType, nGridInfo, pCoords->WorldPosition.y + pTileData->nPosY)) {
@@ -510,10 +498,7 @@ static void __stdcall DRLGROOMTILE_SetupWarpTile(D2RoomExStrc * pRoomExStrc, D2D
     pWarpCacheHead->pTileListSetOnSelect = pTileData;
 
     D2LvlWarpTxt* pLvlWarpTxt = pWarpCacheHead->pLvlWarpTxt;
-    if (!pLvlWarpTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2cb);
-      exit(-1);
-    }
+    D2_ASSERT(pLvlWarpTxt, 0x2cb);
 
     if (pLvlWarpTxt->LitVersion) {
       const uint32_t nGridFlags = pLvlWarpTxt->Tiles << 8 | nGridInfo;

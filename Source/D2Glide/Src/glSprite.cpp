@@ -329,10 +329,7 @@ static int RENDERER_GLIDE_GetSpriteMetadata(D2GfxDataStrc * pGfxData, GlideTexIn
     if (!bSpriteLoaded) {
       return 0;
     }
-    if (!pGfxData->pDC6Block) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce);
-      exit(-1);
-    }
+    D2_ASSERT(pGfxData->pDC6Block, 0xce);
 
     ppMetadata->pSprite = pGfxData;
     int32_t nDimension = D2CMP::SRC::CelCmp::GetDC6Width(pGfxData->pDC6Block);
@@ -442,10 +439,7 @@ static void RENDERER_GLIDE_CalculateTextureSize(GlideTexInfoStrc * pTexInfo) {
 // Glide texture cache: uploads a DC6 frame to video memory. Determines LOD level based on texture size, allocates cache slot, renders frame to buffer, encrypts with hash, and downloads to TMU via grTexDownloadMipMap.
 static int32_t __stdcall RENDERER_GLIDE_UploadTextureToCache(BYTE * pPalette, uint8_t nOutlineColor, int32_t nMode, GlideTexInfoStrc * pTexInfo) {
     DC6Block* pDC6Block = pTexInfo->pSprite->pDC6Block;
-    if (!pDC6Block) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12d);
-        exit(-1);
-    }
+    D2_ASSERT(pDC6Block, 0x12d);
 
     D2GfxCellNodeStrc* pCellNode = (D2GfxCellNodeStrc*)D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockPixelData(pDC6Block);
     int32_t nRequestedMode = nMode;
@@ -492,14 +486,8 @@ static int32_t __stdcall RENDERER_GLIDE_UploadTextureToCache(BYTE * pPalette, ui
         dwTmuAddress = pCache->pNodes[pCellNode->aModes[nMode].nCacheNode - 1].dwAddress;
 
         uint8_t* pBuffer = gpGlideSpriteBuffer;
-        if (!pBuffer) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x184);
-            exit(-1);
-        }
-        if (pTexInfo->nTexArea > 0x10000) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x185);
-            exit(-1);
-        }
+        D2_ASSERT(pBuffer, 0x184);
+        D2_ASSERT(!(pTexInfo->nTexArea > 0x10000), 0x185);
         memset(pBuffer, 0, pTexInfo->nTexArea);
 
         switch (nMode) {
@@ -524,14 +512,8 @@ static int32_t __stdcall RENDERER_GLIDE_UploadTextureToCache(BYTE * pPalette, ui
             case 3: {
                 D2CMP::SRC::CelCmp::CELCMP_DrawCelFrame(pTexInfo->pSprite, 1 - pTexInfo->nLeft, pTexInfo->nTexHeight - pTexInfo->nTop - 2, 0, 0, pBuffer, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, nullptr);
                 uint8_t* pOutline = (uint8_t*)gpGlideSpritePixelBuffer;
-                if (!pOutline) {
-                    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
-                    exit(-1);
-                }
-                if (pTexInfo->nTexArea > 0x10000) {
-                    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ae);
-                    exit(-1);
-                }
+                D2_ASSERT(pOutline, 0x1ad);
+                D2_ASSERT(!(pTexInfo->nTexArea > 0x10000), 0x1ae);
                 memset(pOutline, 0, pTexInfo->nTexArea);
 
                 uint8_t* pSrc = gpGlideSpriteBuffer + pTexInfo->nTexWidth;
@@ -1001,10 +983,7 @@ static BOOL __stdcall RENDERER_GLIDE_CalculateClipRect(GlideTexInfoStrc * pTexIn
         pClip->nDrawHeight = nPosY - pClip->nSkipTop - nTop + 1;
     }
 
-    if (pClip->nDrawHeight <= 0) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x424);
-        exit(-1);
-    }
+    D2_ASSERT(!(pClip->nDrawHeight <= 0), 0x424);
     return FALSE;
 }
 
@@ -1118,17 +1097,11 @@ void __fastcall DebugFillBackBuffer(int32_t nPosX, int32_t nPosY) {
 
 // @sourcefile .\Src\glSprite.cpp
 void __stdcall RENDERER_GLIDE_InitSpriteCache() {
-    if (gpGlideSpriteBuffer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a);
-      exit(-1);
-    }
+    D2_ASSERT(!(gpGlideSpriteBuffer), 0x4a);
 
     {
       BOOL bIsPerspective;
-      if (gpGlideSpritePixelBuffer) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b);
-        exit(-1);
-      }
+      D2_ASSERT(!(gpGlideSpritePixelBuffer), 0x4b);
 
       gpGlideSpriteBuffer = (uint8_t*)D2_ALLOC_AT(0x10000, ".\\Src\\glSprite.cpp", 0x4c);
       gpGlideSpritePixelBuffer = D2_ALLOC_AT(0x10000, ".\\Src\\glSprite.cpp", 0x4d);

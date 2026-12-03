@@ -194,10 +194,7 @@ BOOL __fastcall Q13_CheckSummonerKillAndReward(::SGAMEDATA * pGame, D2UnitStrc *
     if (pDVar3) {
       D2QuestDataA2Q5Strc* pDVar1;
       pDVar4 = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSummoner);
-      if (!pDVar4) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10d);
-        exit(-1);
-      }
+      D2_ASSERT(pDVar4, 0x10d);
 
       pDVar1 = pDVar4->pQuestSpecificData.pA2Q5;
       bPlayerNearSummoner = 0;
@@ -205,10 +202,7 @@ BOOL __fastcall Q13_CheckSummonerKillAndReward(::SGAMEDATA * pGame, D2UnitStrc *
         bPlayerNearSummoner = 1;
       } else {
         pDVar3 = D2Common::Units::UNITS_GetRoom(pUnit);
-        if (!pDVar3) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11c);
-          exit(-1);
-        }
+        D2_ASSERT(pDVar3, 0x11c);
 
         D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pDVar3, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
         for (iAdjacentRoom = 0; iAdjacentRoom < nAdjacentRoomCount; iAdjacentRoom++) {

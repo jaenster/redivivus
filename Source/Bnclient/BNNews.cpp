@@ -48,10 +48,7 @@ namespace Bnclient::BnSend {
 
 // 1.14d mac: 0005c273
 void __fastcall BNNEWS_SetNewsChannel(int bIsClassic) {
-    if (g_pfnNewsChannelCallback) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f);
-      exit(-1);
-    }
+    D2_ASSERT(!(g_pfnNewsChannelCallback), 0x2f);
 
     szBnNewsChannelName = "BNNews-D2DV";
     if (bIsClassic) {
@@ -117,10 +114,7 @@ BOOL __stdcall BNNEWS_SaveToCache() {
     uint32_t nFirst = g_nFirstUnreadNewsIndex;
     uint32_t nCount = g_nNewsMaxCacheSize.nCount;
     uint32_t nSaved = nCount - nFirst;
-    if (nSaved >= 0x100) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13b);
-      exit(-1);
-    }
+    D2_ASSERT(!(nSaved >= 0x100), 0x13b);
 
     int nBufferSize = 2 * sizeof(uint32_t);
     for (uint32_t nEntry = nFirst; nEntry < nCount; ++nEntry) {
@@ -386,10 +380,7 @@ BOOL __fastcall NET_SID_CLIENT_Incoming0x46(char * pBytes, uint32_t nSize) {
     dwNewestNewsTimestamp = *(uint32_t*)(pBytes + 9);
     uint32_t* pEntryData;
     pEntryData = (uint32_t*)(pBytes + 0xd);
-    if (nEntryCount > 0x100) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x77);
-      exit(-1);
-    }
+    D2_ASSERT(!(nEntryCount > 0x100), 0x77);
 
     for (; nEntryCount > 0; nEntryCount--) {
       dwEntryId = *pEntryData;

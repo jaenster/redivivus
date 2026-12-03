@@ -4620,10 +4620,7 @@ void __stdcall Unreferenced_0042f370() {
 
 // 1.14d mac: 002c42a3
 D2ControlStrc * __fastcall FORMS_CreateAnyFormFromList(int32_t nFormIndex) {
-    if (FORMS_nListCount >= 0x40) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x610);
-      exit(-1);
-    }
+    D2_ASSERT(!(FORMS_nListCount >= 0x40), 0x610);
 
     D2ControlStrc* pForm = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms + nFormIndex);
     FORMS_pList[FORMS_nListCount] = pForm;
@@ -4652,10 +4649,7 @@ void __stdcall FORMS_DestroyList() {
 
 // 1.14d mac: 002c4355
 D2ControlStrc * __fastcall FORMS_CreateAnyFormFromListExEx(int32_t nFormIndex) {
-    if (FORMS_nListExExCount >= 0x40) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x627);
-      exit(-1);
-    }
+    D2_ASSERT(!(FORMS_nListExExCount >= 0x40), 0x627);
 
     D2ControlStrc* pForm = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms + nFormIndex);
     FORMS_pListExEx[FORMS_nListExExCount] = pForm;
@@ -4710,10 +4704,7 @@ void __fastcall MAINMENU_CreateMessageBox(uint16_t * wszText1, uint16_t * wszTex
     D2ControlStrc* pForm;
     ::D2WinTextBox* pTextBox;
     int32_t nLine;
-    if (!nButton1LabelId) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x746);
-      exit(-1);
-    }
+    D2_ASSERT(nButton1LabelId, 0x746);
 
     int nButtonCount;
     nButtonCount = 1;
@@ -5301,10 +5292,7 @@ BOOL __stdcall MAINMENU_ScrollListExUp(D2ControlMsg * pControlMsg) {
       }
     }
 
-    if (!ppForm) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce8);
-      exit(-1);
-    }
+    D2_ASSERT(ppForm, 0xce8);
 
     nLine = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetScrollPosition(ppForm);
     if (nLine > 0) {
@@ -5324,10 +5312,7 @@ BOOL __stdcall MAINMENU_ScrollListExDown(D2ControlMsg * pControlMsg) {
       }
     }
 
-    if (!pTextBox) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcff);
-      exit(-1);
-    }
+    D2_ASSERT(pTextBox, 0xcff);
 
     int32_t nLine = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetScrollPosition(pTextBox);
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(pTextBox, nLine + 1);
@@ -5562,10 +5547,7 @@ void __stdcall LAUNCHER_SetExitAppModeResult() {
 
 BOOL __stdcall MAINMENU_AddRealmToList(D2BNetRealmEntryStrc * pRealmEntry) {
     int i;
-    if (!g_pBNetRealmList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x111f);
-      exit(-1);
-    }
+    D2_ASSERT(g_pBNetRealmList, 0x111f);
 
     for (i = 0; i < gnRealmListCount; i++) {
       if (!g_pBNetRealmList[i]) {
@@ -5588,16 +5570,10 @@ BOOL __stdcall MAINMENU_FreeRealmList() {
       for (i = 0; i < gnRealmListCount; i++) {
         if (pList[i]) {
           pMemoryToFree = pList[i]->szDescription;
-          if (!pMemoryToFree) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1139);
-            exit(-1);
-          }
+          D2_ASSERT(pMemoryToFree, 0x1139);
 
           D2_FREE_AT(pMemoryToFree, ".\\Src\\MainMenus.cpp", 0x113a);
-          if (!g_pBNetRealmList[i]->szName) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x113b);
-            exit(-1);
-          }
+          D2_ASSERT(g_pBNetRealmList[i]->szName, 0x113b);
 
           D2_FREE_AT(g_pBNetRealmList[i]->szName, ".\\Src\\MainMenus.cpp", 0x113c);
           D2_FREE_AT(g_pBNetRealmList[i], ".\\Src\\MainMenus.cpp", 0x113e);
@@ -5626,10 +5602,7 @@ int __stdcall MAINMENU_GetRealmCount() {
 
 // 1.14d mac: 002c7c2d
 char * __fastcall MAINMENU_GetRealmName(int32_t nIndex) {
-    if (!g_pBNetRealmList[nIndex]) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x115c);
-      exit(-1);
-    }
+    D2_ASSERT(g_pBNetRealmList[nIndex], 0x115c);
 
     return g_pBNetRealmList[nIndex]->szName;
 }
@@ -5637,10 +5610,7 @@ char * __fastcall MAINMENU_GetRealmName(int32_t nIndex) {
 // Returns the description string of realm entry nIndex (g_pBNetRealmList[nIndex][1], filled by MAINMENU_QueryAndBuildRealmList); halts (MainMenus.cpp line 4450) on an empty slot.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 char * __fastcall MAINMENU_GetRealmDescription(int nIndex) {
-    if (!g_pBNetRealmList[nIndex]) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1162);
-      exit(-1);
-    }
+    D2_ASSERT(g_pBNetRealmList[nIndex], 0x1162);
 
     return g_pBNetRealmList[nIndex]->szDescription;
 }
@@ -5718,10 +5688,7 @@ uint16_t * __stdcall MAINMENU_LoadCreditsFile(uint32_t * pnCharCount) {
 
     const int nFileSize = Fog::Source::SFile::ERRORMANAGER_FGetFileSize(pArchive, nullptr);
     char* pFileBuf = (char*)D2_ALLOC_AT(nFileSize, ".\\Src\\MainMenus.cpp", 0x138b);
-    if (!pFileBuf) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x138c);
-      exit(-1);
-    }
+    D2_ASSERT(pFileBuf, 0x138c);
 
     memset(pFileBuf, 0, nFileSize);
     uint16_t* pwText = nullptr;
@@ -5811,10 +5778,7 @@ int __fastcall MAINMENU_DisplayCredits(int32_t nReserved) {
     for (int i = 0; i < (int)_countof(awLine); i++) {
       awLine[i] = L'\0';
     }
-    if (!pwText) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141b);
-      exit(-1);
-    }
+    D2_ASSERT(pwText, 0x141b);
 
     for (int i = 0; i < 50; i++) {
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpMainMenuCreditsLineTextBox, "");
@@ -7549,10 +7513,7 @@ void __stdcall MAINMENU_QueryAndBuildRealmList() {
     }
 
     gnRealmListCount = *(int*)(gpRealmQueryResultBuffer + 4);
-    if (!(gnRealmListCount < 0x200)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1181);
-      exit(-1);
-    }
+    D2_ASSERT(gnRealmListCount < 0x200, 0x1181);
 
     pszSrc = gpRealmQueryResultBuffer + 8;
     MAINMENU_FreeRealmList();
@@ -8282,10 +8243,7 @@ void __stdcall PlaysBlizzardNorthCutScene() {
     uint32_t bBnetIpFlag;
     D2ArchiveStrc* pVideoArchive;
     int32_t nLine; // steer-ok: generated form, kept as emitted
-    if (D2IniData_launcher->padding_0x35F[0]) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8d4);
-      exit(-1);
-    }
+    D2_ASSERT(!(D2IniData_launcher->padding_0x35F[0]), 0x8d4);
 
     D2Win::Src::D2WinMain::D2WINMAIN_SetCursorVisible(0);
     FORMS_DestroyLists();
@@ -8518,10 +8476,7 @@ void __stdcall UIMENU_CreateHeroSinglePlayer() {
 int32_t __fastcall fAPPMODE_launcher_ReturnAppMode_Caller(D2IniConfigStrc * pD2IniData) {
     D2IniData_launcher = pD2IniData;
     D2Win::D2GFX::UI_Init();
-    if (!D2Lang::StrTable::strtable::TABLES_LoadStrings(D2Win::Src::D2WinArchive::ReturnZero(), nullptr, Fog::D2CheckExpansionGame())) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x125a);
-      exit(-1);
-    }
+    D2_ASSERT(D2Lang::StrTable::strtable::TABLES_LoadStrings(D2Win::Src::D2WinArchive::ReturnZero(), nullptr, Fog::D2CheckExpansionGame()), 0x125a);
 
     IMAGE_LoadPredefinedImages();
     D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(DC6_CURSOR_ohand);

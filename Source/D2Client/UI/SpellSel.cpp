@@ -722,10 +722,7 @@ int __fastcall SPELLSEL_FindChargedSkill4(D2UnitStrc * pUnit, int32_t nTargetSki
 
 // 1.14d mac: 000ede0a
 void __stdcall INPUT_SpellSelectClick(D2UIMouseMsgStrc * pMsg) {
-    if (!UNIT::Player::GetPlayerUnit_UI()) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ba);
-      exit(-1);
-    }
+    D2_ASSERT(UNIT::Player::GetPlayerUnit_UI(), 0x3ba);
 
     int nInitialMouseY = Cursor::GetMouseY();
     BOOL bHandled = FALSE;
@@ -798,10 +795,7 @@ void __stdcall SPELLSEL_ClearChargedSkillBindings() {
     int32_t nLine;
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
     D2SkillStrc* pSkill = D2Common::Units::GetFirstSkill(pUnit);
-    if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47d);
-      exit(-1);
-    }
+    D2_ASSERT(pSkill, 0x47d);
 
     do {
       pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
@@ -941,10 +935,7 @@ void __stdcall SPELLSEL_AutoBindNonChargedSkills() {
     uint32_t _unused_ECX;
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
     D2SkillStrc* pSkill = D2Common::Units::GetFirstSkill(pUnit);
-    if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x524);
-      exit(-1);
-    }
+    D2_ASSERT(pSkill, 0x524);
 
     int nFreeSlot = 0;
     int nGridIdx = 0;
@@ -1323,10 +1314,7 @@ int __stdcall SPELLSEL_IsWaitingForSkill() {
 
 // 1.14d mac: 000e9497
 void __stdcall ARCHIVE_LoadSpellsClassSkilltree() {
-    if (!pSpellsClassSkilltree[nD2PlayerClassID].szSpelliconPath) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x88);
-      exit(-1);
-    }
+    D2_ASSERT(pSpellsClassSkilltree[nD2PlayerClassID].szSpelliconPath, 0x88);
 
     DC6* pArchive = ui::ARCHIVE_LoadOverlayImageUsedInGame(pSpellsClassSkilltree[nD2PlayerClassID].szSpelliconPath);
     pSpellsClassSkilltree[nD2PlayerClassID].pD2Archive = pArchive;

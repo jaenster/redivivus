@@ -630,10 +630,7 @@ BOOL __fastcall Q35_OnAncientsDefeated(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     if (pRoom) {
       uint16_t nPlayerPartyId;
       pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RiteOfPassage);
-      if (!pQuestData) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d5);
-        exit(-1);
-      }
+      D2_ASSERT(pQuestData, 0x2d5);
 
       nAssertLine = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
       if (nAssertLine >= (int)((pGame->nDifficulty + 1) * 0x14)) {
@@ -786,10 +783,7 @@ void __fastcall Q35_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     D2QuestDataStrc* pNextQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pNextQuestData) {
       /* FARPROC lpfn for IsBadCodePtr */ bIsCompleted = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-      if (bIsCompleted) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x357);
-        exit(-1);
-      }
+      D2_ASSERT(!(bIsCompleted), 0x357);
 
       pNextQuestData->fpSequenceFilter(pNextQuestData);
     }
@@ -886,10 +880,7 @@ bool __fastcall Q35_SequenceFilter(D2QuestDataStrc * pQuestData) {
     D2QuestDataStrc* pNextQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pNextQuestData) {
       BOOL bBadCodePtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-      if (bBadCodePtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3d5);
-        exit(-1);
-      }
+      D2_ASSERT(!(bBadCodePtr), 0x3d5);
 
       bool bResult = pNextQuestData->fpSequenceFilter(pNextQuestData);
       return bResult;

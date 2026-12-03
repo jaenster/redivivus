@@ -211,10 +211,7 @@ int __stdcall OOGUTIL_SendChatMessageWide(uint16_t * wszText) {
     if (!D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText)) {
       return 0;
     }
-    if (!pNetworkUnknown) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12c2);
-      exit(-1);
-    }
+    D2_ASSERT(pNetworkUnknown, 0x12c2);
 
     szMultiByte[0] = '\0';
     D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szMultiByte, wszText, 0x100);
@@ -236,10 +233,7 @@ int __fastcall Unreferenced_00442a70(uint32_t * pFlags, int nValue) {
 
 // 1.14d mac: 002d7894
 D2_INLINE char * __fastcall OOGUTIL_GetStringEnd(char * szText) {
-    if (!szText) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xad);
-      exit(-1);
-    }
+    D2_ASSERT(szText, 0xad);
 
     while (*szText) {
       ++szText;
@@ -2484,10 +2478,7 @@ void __stdcall OOGUTIL_AppendChatText(uint16_t * wszText) {
     uint16_t* pwszMatch;
     int32_t nTotalLen;
     int32_t nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
-    if (!(nLength < 500)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x300);
-      exit(-1);
-    }
+    D2_ASSERT(nLength < 500, 0x300);
 
     {
       uint16_t* pwszNewlineToken;

@@ -124,10 +124,7 @@ static int32_t __stdcall RiskAssignmentBaal(D2UnitStrc * pUnit, D2UnitStrc * pTa
 // Baal-AI target selector: scans the game's per-act player unit-node lists (pGame->pUnitNodes[0..]) to pick the highest-scoring player target for the Baal monster pUnit2. For the first list it calls an indirect predicate (pUnit, called as code ptr) to gate candidates, skipping dead/dying players, then scores survivors via RiskAssignmentBaal; later lists are filtered by matching act. Tracks a separate best-of-secondary-list candidate and, if it's very close (collision dist <5) and not already in melee range, repaths Baal toward it (SetTarget/PATH_CalculatePath); if no path, that candidate becomes the result. Writes candidate count to *pnParam2 and best score to *pnParam1; returns the chosen target unit. Halts via Fog error if pUnit is null or a node holds a non-player. Custom calling convention (pUnit2 in EBX).
 // 1.14d mac: 0019fb67
 static D2UnitStrc * __stdcall SelectTargetBaal(::SGAMEDATA * pGame, int * pBestScore, int * pCandidateCount, void * pAnchorData, fpAiTargetPredicate pUnit, D2UnitStrc * pUnit2) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9e);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0x9e);
 
     D2UnitStrc* pBestTarget = nullptr;
     int nBestRisk = 0;
@@ -139,10 +136,7 @@ static D2UnitStrc * __stdcall SelectTargetBaal(::SGAMEDATA * pGame, int * pBestS
     const eAct eUnitAct = pUnit2->nAct;
     for (int nNodeListIdx = 0; nNodeListIdx < 8; ++nNodeListIdx) {
       if (pNode) {
-        if (!pNode->pUnit || pNode->pUnit->eUnitType != UNIT_PLAYER) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb3);
-          exit(-1);
-        }
+        D2_ASSERT(!(!pNode->pUnit || pNode->pUnit->eUnitType != UNIT_PLAYER), 0xb3);
 
         D2UnitStrc* pCandidate = pNode->pUnit;
         if (pUnit(pUnit2, pCandidate)) {
@@ -229,10 +223,7 @@ uint32_t __fastcall AI_BAAL_IsUnitInRange(D2UnitStrc * pUnit, int * pCandidate) 
       exit(-1);
     } else {
       uint32_t nDist;
-      if (!pCandidate) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11e);
-        exit(-1);
-      }
+      D2_ASSERT(pCandidate, 0x11e);
       if (pUnit->nAct != ((D2UnitStrc*)pCandidate)->nAct) {
         return 0;
       }

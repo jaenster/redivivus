@@ -192,10 +192,7 @@ BOOL __fastcall Q22_PlayerCheckNearTravincal(::SGAMEDATA * pGame, D2UnitStrc * p
             _bSameOrAdjacentRoom = 1;
           } else {
             pRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl);
-            if (!pRoom) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdf);
-              exit(-1);
-            }
+            D2_ASSERT(pRoom, 0xdf);
 
             D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &pAdjRoomList, (int*)&nAdjRoomCount);
             for (iAdjRoomIdx = 0; iAdjRoomIdx < nAdjRoomCount; iAdjRoomIdx++) {
@@ -440,10 +437,7 @@ void __fastcall Q22_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       QUEST_SetStateFlag(pQuestData, 7, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q5.cpp", 0x1ce);
     }
 
-    if (IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d1);
-      exit(-1);
-    }
+    D2_ASSERT(!(IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)), 0x1d1);
 
     pQuestData->fpSequenceFilter(pQuestData);
     D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Completed);
@@ -468,10 +462,7 @@ bool __fastcall Q22_SequenceFilter(D2QuestDataStrc * pQuestData) {
     D2QuestDataStrc* pQuestData_00 = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pQuestData_00) {
       BOOL BVar1 = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-      if (BVar1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f5);
-        exit(-1);
-      }
+      D2_ASSERT(!(BVar1), 0x1f5);
 
       bool bResult = pQuestData_00->fpSequenceFilter(pQuestData_00);
       return bResult;
@@ -800,10 +791,7 @@ BOOL __fastcall OBJOP_A3Q5_SmashCompellingOrb(D2ObjectOperateFnArg * pOperation)
           GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
           pA3Q5Data->bJerhynAiActive = true;
           NotifyPlayersAboutEvent(pQuestData->pGame, 10);
-          if (IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x353);
-            exit(-1);
-          }
+          D2_ASSERT(!(IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)), 0x353);
 
           pQuestData->fpSequenceFilter(pQuestData);
           uint16_t nPartyId = UNIT::SUnit::GetPartyId(pOperation->pAttacker);

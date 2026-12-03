@@ -44,10 +44,7 @@ namespace D2Game::Objects::ObjectsRgn {
 // @sourcefile .\OBJECTS\objrgn.cpp
 // 1.14d mac: 001f556c
 int32_t __fastcall AllocObjectControl(::SGAMEDATA * pGame) {
-    if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x29);
-      exit(-1);
-    }
+    D2_ASSERT(pGame, 0x29);
 
     D2ObjectControlStrc* pObjectControl = D2_NEW_POOL_AT(pGame->pMemoryPool, D2ObjectControlStrc, ".\\OBJECTS\\objrgn.cpp", 0x2a);
     pGame->pObjectControl = pObjectControl;
@@ -102,10 +99,7 @@ int32_t __fastcall AllocObjectControl(::SGAMEDATA * pGame) {
 // 1.14d mac: 001f57e2
 void __fastcall FreeObjectControl(::SGAMEDATA * pGame) {
     D2ObjectControlSub0x1110* pPrevSub;
-    if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb6);
-      exit(-1);
-    }
+    D2_ASSERT(pGame, 0xb6);
 
     D2ObjectControlStrc* pObjectControl = pGame->pObjectControl;
     if (!pObjectControl) {

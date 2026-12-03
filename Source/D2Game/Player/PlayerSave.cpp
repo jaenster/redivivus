@@ -483,10 +483,7 @@ int32_t __fastcall SAVE_SerializeItemIfValid(::SGAMEDATA * pGame, D2UnitStrc * p
       nSerializeResult = 0;
     } else {
       nSerializeResult = D2Common::ITEMS::Items::SerializeItem(pItem, (uint8_t*)szText, nSize, (D2StatListExStrc*)0x1, 1, 0);
-      if (!nSerializeResult) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x75c);
-        exit(-1);
-      }
+      D2_ASSERT(nSerializeResult, 0x75c);
     }
 
     return nSerializeResult;
@@ -710,10 +707,7 @@ int32_t __fastcall PLRSAVE_SerializeCorpseData(::SGAMEDATA * pGame, D2UnitStrc *
     D2SaveCorpseStrc sCorpse;
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pCorpseUnit);
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pCorpseUnit);
-    if (nSize < sizeof(sCorpse)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97a);
-      exit(-1);
-    }
+    D2_ASSERT(!(nSize < sizeof(sCorpse)), 0x97a);
 
     sCorpse.nPosX = nX;
     sCorpse.nPosY = nY;
@@ -722,10 +716,7 @@ int32_t __fastcall PLRSAVE_SerializeCorpseData(::SGAMEDATA * pGame, D2UnitStrc *
     nSize -= sizeof(sCorpse);
 
     const int nWritten = SAVE_SerializeInventoryItems(pGame, pCorpseUnit, pCorpseUnit->pInventory, pData, nSize, 0, nParam, 0);
-    if (nWritten <= 0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x984);
-      exit(-1);
-    }
+    D2_ASSERT(!(nWritten <= 0), 0x984);
 
     return nWritten + 0x10;
 }
@@ -2041,10 +2032,7 @@ static int32_t __stdcall _oldSaveGameLoadingPart8(D2UnitStrc * pUnit, uint8_t * 
           UNIT::SUnitMsg::UnitQueuePacket0x9E(pMerc, UNITSTAT_experience, dwExperience);
           while (true) {
             D2HirelingTxt* pLevelTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, pMercSave->wHirelingId, nLevel);
-            if (!pLevelTxt) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1660);
-              exit(-1);
-            }
+            D2_ASSERT(pLevelTxt, 0x1660);
 
             const int32_t nNextLevel = nLevel + 1;
             if (nNextLevel > nMaxLevel) {

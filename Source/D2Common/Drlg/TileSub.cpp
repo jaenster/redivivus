@@ -59,10 +59,7 @@ void __fastcall InitializeDrlgFile(D2PoolManagerStrc * pMemory, D2LvlSubTxt * pL
     tDrlgCoord.nPosY = 0;
     tDrlgCoord.nWidth = nGridWidth;
     tDrlgCoord.nHeight = nGridHeight;
-    if (!pLvlSubTxtRecord->pDrlgFile->nSubstGroups) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2b6);
-      exit(-1);
-    }
+    D2_ASSERT(pLvlSubTxtRecord->pDrlgFile->nSubstGroups, 0x2b6);
 
     for (i = 0; i < pLvlSubTxtRecord->pDrlgFile->nWallLayers; i++) {
       DrlgGrid::DRLGGRID_InitGridFromTileData(nullptr, &pLvlSubTxtRecord->pWallGrid[i], (eD2GridCellFlags*)pLvlSubTxtRecord->pDrlgFile->pWallLayer[i], &tDrlgCoord, nGridWidth);

@@ -180,10 +180,7 @@ int __stdcall NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues() {
       if (!::D2Net::Game::Server::NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize(pCursor, nRemaining, &nPacketSize)) {
         break;
       }
-      if (nPacketSize > sizeof(pNewPacket->pBytes)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x129);
-        exit(-1);
-      }
+      D2_ASSERT(!(nPacketSize > sizeof(pNewPacket->pBytes)), 0x129);
       if (nPacketSize > (int)nRemaining) {
         break;
       }
@@ -358,10 +355,7 @@ DWORD __stdcall ThreadClientToServer(void * lpThreadParam) {
 
 // Sends packet to server. Validates packet size <= 0x204 bytes, forwards to NET_SendPacketToClient (misnomer in callee name).
 void __fastcall NET_CLIENT_SendPacketToServer(void * pUnused, uint16_t nPacketSize, char * pPacket) {
-    if (nPacketSize > 0x204) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c6);
-      exit(-1);
-    }
+    D2_ASSERT(!(nPacketSize > 0x204), 0x1c6);
 
     ::D2Net::Game::Server::NET_EnqueueLocalClientPacket(pPacket, nPacketSize);
 }
@@ -393,10 +387,7 @@ uint32_t __stdcall NET_D2GS_CLIENT_SendPacketAfterChecks(uint32_t nSize, int32_t
 
     BOOL BVar1 = ::D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer();
     if (BVar1) {
-      if ((uint16_t)nSize > 0x204) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c6);
-        exit(-1);
-      }
+      D2_ASSERT(!((uint16_t)nSize > 0x204), 0x1c6);
 
       nSendResult = ::D2Net::Game::Server::NET_EnqueueLocalClientPacket(pBytes, (uint16_t)nSize);
       return nSendResult;
@@ -415,14 +406,8 @@ void __fastcall NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket(char * pByte
       if (!::D2Net::Game::Server::NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize(pBytes, pBytesSize, &nPacketSize)) {
         break;
       }
-      if (nPacketSize > sizeof(pNewPacket->pBytes)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x203);
-        exit(-1);
-      }
-      if (nPacketSize <= 0) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x204);
-        exit(-1);
-      }
+      D2_ASSERT(!(nPacketSize > sizeof(pNewPacket->pBytes)), 0x203);
+      D2_ASSERT(!(nPacketSize <= 0), 0x204);
 
       memcpy(pNewPacket, pBytes, nPacketSize);
       pNewPacket->nSize = nPacketSize;

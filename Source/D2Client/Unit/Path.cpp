@@ -170,10 +170,7 @@ void __fastcall ConfirmTarget(D2UnitStrc * pUnit) {
       {
         D2DynamicPathStrc* pDynamicPath;
         pDynamicPath = pUnit->pPath.pDynamicPath;
-        if (!pDynamicPath) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a);
-          exit(-1);
-        }
+        D2_ASSERT(pDynamicPath, 0x2a);
 
         pDataTargetUnit = D2Common::PATH::DynamicPath::GetTargetUnit(pDynamicPath);
         if (!pDataTargetUnit) {

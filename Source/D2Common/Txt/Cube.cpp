@@ -630,17 +630,11 @@ void __fastcall CUBE_LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
     };
     wsprintfA(szFilePath, "%s\\%s", "DATA\\GLOBAL\\EXCEL", "cubeserver.bin");
     _bFileExists = D2Hell::CheckIfFileExists(pMemory, szFilePath, (D2MPQFileStrc**)&pFileData, 1);
-    if (_bFileExists) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f0);
-      exit(-1);
-    }
+    D2_ASSERT(!(_bFileExists), 0x2f0);
 
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFilePath, "%s\\%s", "DATA\\GLOBAL\\EXCEL", "cubeserver.txt");
     _bFileExists = D2Hell::CheckIfFileExists(pMemory, szFilePath, (D2MPQFileStrc**)&pFileData, 1);
-    if (_bFileExists) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f4);
-      exit(-1);
-    }
+    D2_ASSERT(!(_bFileExists), 0x2f4);
 
     pTxtCubeMain = (D2CubeMainTxt*)DATATBLS::DataTbls::CompileTxt(pMemory, "cubemain", cubemain, &nTxtCubeMainSize, 0x148);
 #if !defined(_WIN32) && D2_OS_MAC
@@ -671,10 +665,7 @@ D2CubeMainTxt * __stdcall CUBE_GetRecipeByIndex(int32_t nIndex) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34e);
       exit(-1);
     } else {
-      if (!(nIndex < nTxtCubeMainSize)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34f);
-        exit(-1);
-      }
+      D2_ASSERT(nIndex < nTxtCubeMainSize, 0x34f);
 
       return pTxtCubeMain + nIndex;
     }

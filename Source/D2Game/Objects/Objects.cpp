@@ -312,10 +312,7 @@ D2UnitStrc * __fastcall MakeRandomShrine(::SGAMEDATA * pGame, D2RoomStrc * pRoom
     int32_t nLine;
     if (nMonStatsId >= 0x23e && nMonStatsId <= 0x243) {
       int* pShrineEntry = &aOBJECTCLASSID[(nMonStatsId - 0x23e) * 3];
-      if (!pRoom) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xde);
-        exit(-1);
-      }
+      D2_ASSERT(pRoom, 0xde);
 
       D2UnitStrc* pUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, pShrineEntry[0], nPosX, nPosY, pGame, pRoom, 1, bUseMonStats, 0);
       nLine = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, pShrineEntry[2] - pShrineEntry[1]) + pShrineEntry[1];
@@ -377,10 +374,7 @@ D2UnitStrc * __fastcall MakeRandomChest(::SGAMEDATA * pGame, D2RoomStrc * pRoom,
       nChestId = 0x173;
     }
 
-    if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x157);
-      exit(-1);
-    }
+    D2_ASSERT(pRoom, 0x157);
 
     return UNIT::SUnit::CreateUnit(UNIT_OBJECT, nChestId, nPosX, nPosY, pGame, pRoom, 1, 0, 0);
 }
@@ -412,10 +406,7 @@ D2UnitStrc * __fastcall MakeRandomSparklyChest(::SGAMEDATA * pGame, D2RoomStrc *
 // 1.14d mac: 001ee367
 D2UnitStrc * __fastcall OBJECT_CreateTombPortal(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nMonStatsId, int32_t nPosX, int32_t nPosY, BOOL bUseMonStats) {
     uint32_t nArkaneTombId = Quests::QUESTS::A2Q6::A2Q6_GetNextFalseTombPortalClassIdForGame(pGame);
-    if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x187);
-      exit(-1);
-    }
+    D2_ASSERT(pRoom, 0x187);
 
     D2UnitStrc* pPortalUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nArkaneTombId, nPosX, nPosY, pGame, pRoom, 1, 0, 0);
     return pPortalUnit;
@@ -447,10 +438,7 @@ D2UnitStrc * __fastcall SERVER_InitUnitObject(::SGAMEDATA * pGame, D2RoomStrc * 
     }
 
     BOOL bBadCode = IsBadCodePtr((FARPROC)RandomObjectsInit[nObjSpawnIdx]);
-    if (bBadCode) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
-      exit(-1);
-    }
+    D2_ASSERT(!(bBadCode), 0x1ad);
 
     D2UnitStrc* pDVar1 = (*RandomObjectsInit[nObjSpawnIdx])(pGame, pRoom, nMonStatsId, nPosX, nPosY, bUseMonStats);
     return pDVar1;
@@ -590,10 +578,7 @@ void __fastcall OBJECT_InitializeObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       nAnimMode = 0;
     }
 
-    if (nAnimMode >= 8) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x240);
-      exit(-1);
-    }
+    D2_ASSERT(!(nAnimMode >= 8), 0x240);
 
     if (pObjectsTxt->IsAttackable) {
       if (pUnit) {
@@ -608,22 +593,13 @@ void __fastcall OBJECT_InitializeObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     pUnit->pUnitData.pUnitDataObject->nShrineId = 0;
     const int32_t nClassId = pUnit->nClassId;
     GAME::Event::EVENT_ClearTimerList(pGame, pUnit);
-    if ((uint16_t)nClassId >= 0x23d) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x260);
-      exit(-1);
-    }
+    D2_ASSERT(!((uint16_t)nClassId >= 0x23d), 0x260);
 
-    if (pObjectsTxt->InitFn >= 0x50) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x262);
-      exit(-1);
-    }
+    D2_ASSERT(!(pObjectsTxt->InitFn >= 0x50), 0x262);
 
     D2SeedStrc* pSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
     if (pObjectsTxt->InitFn < 0x50 && OBJECTSINITFN[pObjectsTxt->InitFn]) {
-      if (IsBadCodePtr((FARPROC)OBJECTSINITFN[pObjectsTxt->InitFn])) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x26a);
-        exit(-1);
-      }
+      D2_ASSERT(!(IsBadCodePtr((FARPROC)OBJECTSINITFN[pObjectsTxt->InitFn])), 0x26a);
 
       D2ObjectInitFnArg sInitArg;
       sInitArg.pGame = pGame;
@@ -1004,10 +980,7 @@ void __fastcall Objects_InitFn11_TownPortal(D2ObjectInitFnArg * pInitArg) {
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pInitArg->pRoom);
     eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
     eLevelId = D2Common::DUNGEON::Dungeon::GetTownLevelIdFromActNo(eActNo);
-    if ((int)eLevelId > 0xff) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46f);
-      exit(-1);
-    }
+    D2_ASSERT(!((int)eLevelId > 0xff), 0x46f);
 
     pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = (uint8_t)eLevelId;
     if (GetAnimModeInline(pInitArg->pObject) != eD2PlayerAnimMode_ns::Neutral) {
@@ -1093,10 +1066,7 @@ D2UnitStrc * __stdcall OBJECT_PlaceAtRandomPosition(::SGAMEDATA * pGame, int32_t
     if (nSpawnRetries >= 5) {
       return nullptr;
     }
-    if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x54e);
-      exit(-1);
-    }
+    D2_ASSERT(pRoom, 0x54e);
 
     return UNIT::SUnit::CreateUnit(UNIT_OBJECT, nObjClassId, nX, nY, pGame, pRoom, 1, 0, 0);
 }
@@ -1119,10 +1089,7 @@ D2UnitStrc * __stdcall OBJECT_PlaceWithCallback(::SGAMEDATA * pGame, int32_t nOb
       if (nX && nY
           && (uint16_t)nX >= sRoomCoords.dwXStart + 1 && (uint16_t)nY >= sRoomCoords.dwYStart + 1
           && (uint16_t)nX < sRoomCoords.dwXStart + sRoomCoords.dwXSize - 1 && (uint16_t)nY < sRoomCoords.dwYStart + sRoomCoords.dwYSize - 1) {
-        if (IsBadCodePtr((FARPROC)pfnProc)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x588);
-          exit(-1);
-        }
+        D2_ASSERT(!(IsBadCodePtr((FARPROC)pfnProc)), 0x588);
 
         if (!D2Common::Collision::CheckCollision_Vector(pRoom, nX, nY, nSizeX + 6, nSizeY + 6, 0x3f11) && (*pfnProc)(pGame, nUnused, nX, nY)) {
           break;
@@ -1134,10 +1101,7 @@ D2UnitStrc * __stdcall OBJECT_PlaceWithCallback(::SGAMEDATA * pGame, int32_t nOb
       return nullptr;
     }
 
-    if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x593);
-      exit(-1);
-    }
+    D2_ASSERT(pRoom, 0x593);
 
     return UNIT::SUnit::CreateUnit(UNIT_OBJECT, nObjClassId, nX, nY, pGame, pRoom, 1, 0, 0);
 }
@@ -1247,10 +1211,7 @@ D2UnitStrc * __stdcall OBJECT_PlaceAtBiasedPosition(::SGAMEDATA * pGame, int32_t
       if (nX && nY
           && (uint16_t)nX >= sRoomCoords.dwXStart + 1 && (uint16_t)nY >= sRoomCoords.dwYStart + 1
           && (uint16_t)nX < sRoomCoords.dwXStart + sRoomCoords.dwXSize - 1 && (uint16_t)nY < sRoomCoords.dwYStart + sRoomCoords.dwYSize - 1) {
-        if (IsBadCodePtr((FARPROC)pfnProc)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x634);
-          exit(-1);
-        }
+        D2_ASSERT(!(IsBadCodePtr((FARPROC)pfnProc)), 0x634);
 
         if (!D2Common::Collision::CheckCollision_Vector(pRoom, nX, nY, nSizeX + 6, nSizeY + 6, 0x3f11) && (*pfnProc)(pGame, (eD2LevelId)dwCallbackArg, nX, nY)) {
           break;
@@ -1262,10 +1223,7 @@ D2UnitStrc * __stdcall OBJECT_PlaceAtBiasedPosition(::SGAMEDATA * pGame, int32_t
       return nullptr;
     }
 
-    if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x64d);
-      exit(-1);
-    }
+    D2_ASSERT(pRoom, 0x64d);
 
     return UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, nX, nY, pGame, pRoom, 1, 0, 0);
 }
@@ -1346,10 +1304,7 @@ D2UnitStrc * __fastcall Objects_PopulateFn1(::SGAMEDATA * pGame, D2RoomStrc * pR
       sSpawnCoord.nX = sBase.nX;
       sSpawnCoord.nY = sBase.nY;
       if (ROOM_CheckSpawnCollision(pRoom, pObjectsTxt->SizeY, &sRoomCoords.dwXStart, &sSpawnCoord.nX, pObjectsTxt->SizeX) == 1) {
-        if (!pRoom) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x714);
-          exit(-1);
-        }
+        D2_ASSERT(pRoom, 0x714);
 
         UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, sBase.nX, sBase.nY, pGame, pRoom, 1, 0, 0);
         int nClusterSize = 1;
@@ -1401,10 +1356,7 @@ void __stdcall OBJECTS_SpawnFliesOnCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUni
     }
 
     D2Common::Units::GetCoords(pUnit, &ptUnitPos);
-    if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79a);
-      exit(-1);
-    }
+    D2_ASSERT(pRoom, 0x79a);
 
     UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x67, ptUnitPos.x, ptUnitPos.y, pGame, pRoom, 1, 0, 0);
 }
@@ -1440,14 +1392,8 @@ D2UnitStrc * __fastcall Objects_PopulateFn7_CorpseOnStick(::SGAMEDATA * pGame, D
           anOffsetCoord[1] = pOffset[1] + anSpawnCoord[1];
           if (ROOM_CheckSpawnCollision(pRoom, nObjSizeY, &sRoomCoords.dwXStart, anOffsetCoord, nObjSizeX) == 1) {
             uint32_t nClassId = (D2_SeedRoll(pSeed) & 1) + 0x39;
-            if (nClassId > 0x3a) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7dd);
-              exit(-1);
-            }
-            if (!pRoom) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7de);
-              exit(-1);
-            }
+            D2_ASSERT(!(nClassId > 0x3a), 0x7dd);
+            D2_ASSERT(pRoom, 0x7de);
 
             pSpawnedUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, anOffsetCoord[0], anOffsetCoord[1], pGame, pRoom, 1, 0, 0);
             if (pSpawnedUnit) {
@@ -1468,10 +1414,7 @@ D2UnitStrc * __fastcall Objects_PopulateFn7_CorpseOnStick(::SGAMEDATA * pGame, D
 // 1.14d mac: 001eb00b
 D2UnitStrc * __fastcall Objects_PopulateFn3(::SGAMEDATA * pGame, D2RoomStrc * pRoom, uint8_t nDensity, int32_t nObjectClassId, uint16_t nChancePercent) {
     D2DrlgRoomCoordsStrc sRoomCoords;
-    if (nDensity > 0x80) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x864);
-      exit(-1);
-    }
+    D2_ASSERT(!(nDensity > 0x80), 0x864);
 
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nObjectClassId);
     int32_t nObjSizeX = pObjectsTxt->SizeX;
@@ -1505,10 +1448,7 @@ D2UnitStrc * __fastcall Objects_PopulateFn9_TrappedSoul(::SGAMEDATA * pGame, D2R
     int nSpawnTarget;
     D2DrlgRoomCoordsStrc sRoomCoords;
     ::SGAMEDATA* pGameSave = pGame;
-    if (nDensity > 0x80) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x893);
-      exit(-1);
-    }
+    D2_ASSERT(!(nDensity > 0x80), 0x893);
 
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nObjectClassId);
     int32_t nObjSizeX = pObjectsTxt->SizeX;
@@ -1567,10 +1507,7 @@ D2UnitStrc * __fastcall Objects_PopulateFn8(::SGAMEDATA * pGame, D2RoomStrc * pR
     if (bQuestComplete) {
       return nullptr;
     }
-    if (nDensity > 0x80) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8d0);
-      exit(-1);
-    }
+    D2_ASSERT(!(nDensity > 0x80), 0x8d0);
 
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nObjectClassId);
     int nObjSizeX = pObjectsTxt->SizeX;
@@ -1627,10 +1564,7 @@ D2UnitStrc * __fastcall Objects_PopulateFn8(::SGAMEDATA * pGame, D2RoomStrc * pR
 // 1.14d mac: 001eb124
 D2UnitStrc * __fastcall Objects_PopulateFn4(::SGAMEDATA * pGame, D2RoomStrc * pRoom, uint8_t nDensity, int32_t nObjectClassId, uint16_t nChancePercent) {
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(7);
-    if (nDensity > 0x80) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x955);
-      exit(-1);
-    }
+    D2_ASSERT(!(nDensity > 0x80), 0x955);
 
     int nTotalSpawned = 0;
     D2SeedStrc* pSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
@@ -1657,10 +1591,7 @@ D2UnitStrc * __fastcall Objects_PopulateFn4(::SGAMEDATA * pGame, D2RoomStrc * pR
       sSpawnCoord.nX = sBase.nX;
       sSpawnCoord.nY = sBase.nY;
       if (ROOM_CheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &sRoomCoords.dwXStart, &sSpawnCoord.nX) == 1) {
-        if (!pRoom) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x98d);
-          exit(-1);
-        }
+        D2_ASSERT(pRoom, 0x98d);
 
         pLastSpawned = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, sBase.nX, sBase.nY, pGame, pRoom, 1, 0, 0);
         int nClusterSize = 1;
@@ -1716,10 +1647,7 @@ D2UnitStrc * __fastcall Objects_PopulateFn4(::SGAMEDATA * pGame, D2RoomStrc * pR
 // 1.14d mac: 001eb645
 D2UnitStrc * __fastcall Objects_PopulateFn5_Crate(::SGAMEDATA * pGame, D2RoomStrc * pRoom, uint8_t nDensity, int32_t nObjectClassId, uint16_t nChancePercent) {
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nObjectClassId);
-    if (nDensity > 0x80) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9d7);
-      exit(-1);
-    }
+    D2_ASSERT(!(nDensity > 0x80), 0x9d7);
 
     D2SeedStrc* pSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
     if (D2_SeedRoll(pSeed) % 100 > nChancePercent) {
@@ -1749,10 +1677,7 @@ D2UnitStrc * __fastcall Objects_PopulateFn5_Crate(::SGAMEDATA * pGame, D2RoomStr
           if (nClassId != 0x2e) {
             nClassId = gaObjectSpawnChanceTbl[D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, gnObjectClassIdLight)];
           }
-          if (!pRoom) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa06);
-            exit(-1);
-          }
+          D2_ASSERT(pRoom, 0xa06);
 
           UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, sBase.nX, sBase.nY, pGame, pRoom, 1, 0, 0);
           int nClusterSize = 1;
@@ -1830,10 +1755,7 @@ int32_t __fastcall OBJECT_PopulateGridObjects(::SGAMEDATA * pGame, D2RoomStrc * 
 
           sGridPos.nY = nPosY;
           if (ROOM_CheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &pGridBounds->dwXStart, &sGridPos.nX) == 1) {
-            if (!pRoom) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa88);
-              exit(-1);
-            }
+            D2_ASSERT(pRoom, 0xa88);
 
             UNIT::SUnit::CreateUnit(UNIT_OBJECT, nObjClassId, nPosX, nPosY, pGame, pRoom, 1, 0, 0);
             ++nSpawnedCount;
@@ -1901,10 +1823,7 @@ static void __stdcall OBJECTS_SpawnArmorStandOrWeaponRack(::SGAMEDATA * pGame, D
         sSpawnCoord.nX = nX;
         sSpawnCoord.nY = nY;
         if (ROOM_CheckSpawnCollision(pRoom, pObjectsTxt->SizeY, &pDrlgCoords->dwXStart, &sSpawnCoord.nX, pObjectsTxt->SizeX) == 1) {
-          if (!pRoom) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb12);
-            exit(-1);
-          }
+          D2_ASSERT(pRoom, 0xb12);
 
           UNIT::SUnit::CreateUnit(UNIT_OBJECT, RackType[nRackIndex], nX, nY, pGame, pRoom, 1, 0, 0);
         }
@@ -1915,10 +1834,7 @@ static void __stdcall OBJECTS_SpawnArmorStandOrWeaponRack(::SGAMEDATA * pGame, D
         sSpawnCoord.nX = nX;
         sSpawnCoord.nY = nY;
         if (ROOM_CheckSpawnCollision(pRoom, pObjectsTxt->SizeY, &pDrlgCoords->dwXStart, &sSpawnCoord.nX, pObjectsTxt->SizeX) == 1) {
-          if (!pRoom) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb25);
-            exit(-1);
-          }
+          D2_ASSERT(pRoom, 0xb25);
 
           UNIT::SUnit::CreateUnit(UNIT_OBJECT, RackType[nIndex], nX, nY, pGame, pRoom, 1, 0, 0);
         }
@@ -2036,10 +1952,7 @@ void __fastcall OBJECT_PopulateRoomObjects(::SGAMEDATA * pGame, D2RoomStrc * pRo
     static uint8_t gbObjectPopulateInitialized = 0x2; D2_STATIC_GUARD(gbObjectPopulateInitialized, "D2Game::Objects::OBJECT_PopulateRoomObjects::gbObjectPopulateInitialized");
 
     D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
-    if (!pLevelsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbec);
-      exit(-1);
-    }
+    D2_ASSERT(pLevelsTxt, 0xbec);
 
     if (!OBJECT_PopulateRoomSpecialObjects(pGame, pLevelsTxt, pRoom)) {
       return;
@@ -2073,21 +1986,12 @@ void __fastcall OBJECT_PopulateRoomObjects(::SGAMEDATA * pGame, D2RoomStrc * pRo
           nProbAccum += pObjGroupTxt->nProbability[j];
           D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nObjClassId);
           if (nRoll < nProbAccum && pObjectsTxt->Gore <= gbObjectPopulateInitialized) {
-            if (pObjectsTxt->PopulateFn >= 10) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc43);
-              exit(-1);
-            }
+            D2_ASSERT(!(pObjectsTxt->PopulateFn >= 10), 0xc43);
 
             if (OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn]) {
-              if (IsBadCodePtr((FARPROC)OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn])) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc46);
-                exit(-1);
-              }
+              D2_ASSERT(!(IsBadCodePtr((FARPROC)OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn])), 0xc46);
 
-              if (pObjGroupTxt->nDensity[j] >= 0x80) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc47);
-                exit(-1);
-              }
+              D2_ASSERT(!(pObjGroupTxt->nDensity[j] >= 0x80), 0xc47);
 
               (*OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn])(pGame, pRoom, pObjGroupTxt->nDensity[j], nObjClassId, 100);
             }
@@ -2108,19 +2012,13 @@ void __fastcall OBJECT_CallPopulateFn(::SGAMEDATA * pGame, D2RoomStrc * pRoom, i
     }
 
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nObjectClassId);
-    if (pObjectsTxt->PopulateFn >= 10) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc7d);
-      exit(-1);
-    }
+    D2_ASSERT(!(pObjectsTxt->PopulateFn >= 10), 0xc7d);
     if (!OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn]) {
       return;
     }
 
     /* FARPROC lpfn for IsBadCodePtr */ _bBadCodePtr = IsBadCodePtr((FARPROC)OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn]);
-    if (_bBadCodePtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc80);
-      exit(-1);
-    }
+    D2_ASSERT(!(_bBadCodePtr), 0xc80);
 
     (*OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn])(pGame, pRoom, gbObjectInitTableSetup, nObjectClassId, 100);
 }
@@ -2148,24 +2046,15 @@ void __fastcall OBJECT_PopulateFromObjGroup(::SGAMEDATA * pGame, D2RoomStrc * pR
       nProbAccum += pObjGroupTxt->nProbability[i];
       if (nProbability < nProbAccum) {
         D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nObjClassId);
-        if (!(pObjectsTxt->PopulateFn < 10)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca8);
-          exit(-1);
-        }
+        D2_ASSERT(pObjectsTxt->PopulateFn < 10, 0xca8);
 
         if (!OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn]) {
           return;
         }
 
-        if (IsBadCodePtr((FARPROC)OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn])) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcab);
-          exit(-1);
-        }
+        D2_ASSERT(!(IsBadCodePtr((FARPROC)OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn])), 0xcab);
 
-        if (!(pObjGroupTxt->nDensity[i] < 0x80)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcac);
-          exit(-1);
-        }
+        D2_ASSERT(pObjGroupTxt->nDensity[i] < 0x80, 0xcac);
 
         (*OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn])(pGame, pRoom, pObjGroupTxt->nDensity[i], nObjClassId, 100);
         return;

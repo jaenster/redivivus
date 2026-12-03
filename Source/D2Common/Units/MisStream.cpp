@@ -119,10 +119,7 @@ void __stdcall ExecuteHit(D2UnitStrc * pUnit, int32_t eCollisionFlag, uint32_t n
         pHitUnit = Collision::CallCollisionFunction(pRoom, wX, wY, (fpMissileSrvDoFuncData)Return1, nullptr, nWidth);
         if (pHitUnit) {
           /* FARPROC lpfn for IsBadCodePtr */ bBadPtr = IsBadCodePtr((FARPROC)nfpHit);
-          if (bBadPtr) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x71);
-            exit(-1);
-          }
+          D2_ASSERT(!(bBadPtr), 0x71);
 
           (*nfpHit)(pUnit, pHitUnit);
         }
@@ -142,10 +139,7 @@ void __stdcall Update(D2UnitStrc * pUnit, D2UnitStrc * pMissile, int32_t nParam1
     }
 
     D2MissileStreamStrc* pStream = Missile::GetStream(pMissile);
-    if (!pStream) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8a);
-      exit(-1);
-    }
+    D2_ASSERT(pStream, 0x8a);
 
     int nDivisions = nParam1 / nParam2;
     BOOL bExtended = FALSE;
@@ -175,10 +169,7 @@ void __stdcall Update(D2UnitStrc * pUnit, D2UnitStrc * pMissile, int32_t nParam1
 
     int nCurDamage = nParam1;
     int nExtraCycle = 4;
-    if (IsBadCodePtr((FARPROC)nfpCreate)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa9);
-      exit(-1);
-    }
+    D2_ASSERT(!(IsBadCodePtr((FARPROC)nfpCreate)), 0xa9);
 
     int nSubSegment = 0;
     int nPathIdx = 0;

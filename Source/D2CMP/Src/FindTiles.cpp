@@ -33,10 +33,7 @@ namespace D2CMP::SRC::FindTiles {
 // Computes a 0-127 hash byte in AL/EAX (masked and range-checked before the halt-on-overflow guard); the caller reads it as a hash-table index (nHashIdx).
 int __fastcall FINDTILE_ComputeHash(int cSubIndex, int cIndex, int cTileSubType) {
     uint32_t uVar1 = (int)(uint8_t)((char)cSubIndex * '\x02' - cTileSubType + (char)cIndex) % 128;
-    if ((uint8_t)uVar1 >= 0x80) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e);
-      exit(-1);
-    }
+    D2_ASSERT(!((uint8_t)uVar1 >= 0x80), 0x1e);
 
     return uVar1;
 }
@@ -44,10 +41,7 @@ int __fastcall FINDTILE_ComputeHash(int cSubIndex, int cIndex, int cTileSubType)
 // 1.14d mac: 001311d2
 D2TileLibraryHashStrc * __stdcall FINDTILE_AllocHashTable() {
     D2TileLibraryHashStrc* pHashTable = D2_NEW_AT(D2TileLibraryHashStrc, ".\\SRC\\FindTiles.cpp", 0x2a);
-    if (!pHashTable) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2b);
-      exit(-1);
-    }
+    D2_ASSERT(pHashTable, 0x2b);
 
     memset(pHashTable, 0, sizeof(*pHashTable));
     return pHashTable;
@@ -98,10 +92,7 @@ static void FINDTILE_AddTileToChain(D2TileLibraryHashNodeStrc * pHashNode, D2Til
     }
 
     D2TileLibraryHashRefStrc* pNewEntry = D2_NEW_AT(D2TileLibraryHashRefStrc, ".\\SRC\\FindTiles.cpp", 0x6e);
-    if (!pNewEntry) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6f);
-      exit(-1);
-    }
+    D2_ASSERT(pNewEntry, 0x6f);
 
     memset(pNewEntry, 0, sizeof(*pNewEntry));
     pNewEntry->pTile = pTileData;
@@ -126,10 +117,7 @@ static void FINDTILE_AllocHashEntry(D2TileLibraryEntryStrc * pTileData, D2TileLi
       pHashEntry->pNext = *ppHashSlot;
       *ppHashSlot = pHashEntry;
       pChainEntry = D2_NEW_AT(D2TileLibraryHashRefStrc, ".\\SRC\\FindTiles.cpp", 0x8e);
-      if (!pChainEntry) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
-        exit(-1);
-      }
+      D2_ASSERT(pChainEntry, 0x8f);
 
       memset(pChainEntry, 0, sizeof(*pChainEntry));
       pChainEntry->pTile = pTileData;
@@ -149,10 +137,7 @@ void __fastcall FINDTILE_Register(D2TileLibraryHashStrc * pHashTable, D2TileLibr
       exit(-1);
     } else {
       uint32_t nHashIdx;
-      if (!pTileData) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa6);
-        exit(-1);
-      }
+      D2_ASSERT(pTileData, 0xa6);
 
       nHashIdx = FINDTILE_ComputeHash(pTileData->nSubIndex, pTileData->nIndex, pTileData->nOrientation);
       pHashSlot = pHashTable->pNodes + (uint32_t)(uint8_t)nHashIdx;
@@ -177,15 +162,9 @@ void __fastcall FINDTILE_Register(D2TileLibraryHashStrc * pHashTable, D2TileLibr
 int32_t __fastcall FINDTILE_Lookup(D2TileLibraryHashStrc * pHashTable, D2TileLibraryEntryStrc * * pResultArray, uint32_t nMaxResults, int32_t nTileType, int32_t nTileSubType, int32_t nSubIndex) {
     BOOL bFound = FALSE;
     int32_t nResultCount = 0;
-    if (!pHashTable) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcf);
-      exit(-1);
-    }
+    D2_ASSERT(pHashTable, 0xcf);
 
-    if (!pResultArray) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd0);
-      exit(-1);
-    }
+    D2_ASSERT(pResultArray, 0xd0);
 
     if (!nMaxResults) {
       return 0;

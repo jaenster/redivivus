@@ -276,10 +276,7 @@ static void __stdcall CMD_SelectSkillHotkeySlot(int nSlot) {
         return;
       }
     }
-    if (nSlot < 0 && nSlot > 0xf) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfc);
-      exit(-1);
-    }
+    D2_ASSERT(!(nSlot < 0 && nSlot > 0xf), 0xfc);
 
     BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
     if (BVar1) {
@@ -974,10 +971,7 @@ uint32_t __stdcall GetQuestAvailabilityByIndex(int32_t nUnused, int32_t nQuestIn
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60);
       exit(-1);
     } else {
-      if (!(nQuestIndex < 0x25)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x65);
-        exit(-1);
-      }
+      D2_ASSERT(nQuestIndex < 0x25, 0x65);
 
       return (uint32_t)aQuestAvailabilityPacket[nQuestIndex];
     }

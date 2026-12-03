@@ -26,10 +26,7 @@ void __stdcall SMEM_TitleCaseString(char * pMcpData) {
 
     do {
       char cCurChar;
-      if (nIndex >= 0x400) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x78);
-        exit(-1);
-      }
+      D2_ASSERT(!(nIndex >= 0x400), 0x78);
 
       cCurChar = pMcpData[nIndex];
       if (cCurChar == ' ') {
@@ -64,10 +61,7 @@ uint8_t * __fastcall SMemEscapeString(uint8_t * pbDst, uint8_t * pbSrc, uint32_t
     uint8_t byHexDigit;
     int nRemaining2;
     int nRemaining;
-    if (!pbDst) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xc0);
-      exit(-1);
-    }
+    D2_ASSERT(pbDst, 0xc0);
 
     {
       uint8_t bySrcByte;
@@ -184,10 +178,7 @@ uint8_t * __fastcall SMemEscapeString(uint8_t * pbDst, uint8_t * pbSrc, uint32_t
         ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x100);
         exit(-1);
       } else {
-        if (!((int)(pbWrite2 - pbDst + 1) <= (int)nBufSize)) {
-          ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x101);
-          exit(-1);
-        }
+        D2_ASSERT((int)(pbWrite2 - pbDst + 1) <= (int)nBufSize, 0x101);
 
         return pbDst;
       }

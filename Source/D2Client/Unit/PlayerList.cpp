@@ -32,10 +32,7 @@ namespace D2Client::UNIT::PlayerList {
 // 1.14d mac: 001245ed
 D2PlayerListStrc * __stdcall AllocPlayerList() {
     D2PlayerListStrc* pPlayerList = D2_NEW_AT(D2PlayerListStrc, ".\\UNIT\\PlayerList.cpp", 0x25);
-    if (!pPlayerList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27);
-      exit(-1);
-    }
+    D2_ASSERT(pPlayerList, 0x27);
 
     pPlayerList->pEntry = 0;
     return pPlayerList;

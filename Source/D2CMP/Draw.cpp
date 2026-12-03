@@ -62,10 +62,7 @@ void __fastcall DRAW_ConvertPaletteRGBtoHSL(D2HSLColorStrc * pHSLOut, uint8_t * 
       const double dMax = DRAW_MaxChannel(dRed, DRAW_MaxChannel(dGreen, dBlue));
       const double dMin = DRAW_MinChannel(dRed, DRAW_MinChannel(dGreen, dBlue));
       const double dLightness = (dMax + dMin) / 2.0;
-      if (!(dLightness >= 0.0 && dLightness <= 1.0)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f);
-        exit(-1);
-      }
+      D2_ASSERT(dLightness >= 0.0 && dLightness <= 1.0, 0x3f);
 
       if (dMax == dMin) {
         pHSLOut->dHue = 0.0;
@@ -79,10 +76,7 @@ void __fastcall DRAW_ConvertPaletteRGBtoHSL(D2HSLColorStrc * pHSLOut, uint8_t * 
         } else {
           dSaturation = dDelta / (2.0 - (dMax + dMin));
         }
-        if (!(dSaturation >= 0.0 && dSaturation <= 1.0)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d);
-          exit(-1);
-        }
+        D2_ASSERT(dSaturation >= 0.0 && dSaturation <= 1.0, 0x4d);
 
         double dHue;
         if (dRed == dMax) {
@@ -96,10 +90,7 @@ void __fastcall DRAW_ConvertPaletteRGBtoHSL(D2HSLColorStrc * pHSLOut, uint8_t * 
         if (dHue < 0.0) {
           dHue += 360.0;
         }
-        if (!(dHue >= 0.0 && dHue < 360.0)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c);
-          exit(-1);
-        }
+        D2_ASSERT(dHue >= 0.0 && dHue < 360.0, 0x5c);
         pHSLOut->dHue = dHue;
         pHSLOut->dSaturation = dSaturation;
         pHSLOut->dLightness = dLightness;
@@ -307,10 +298,7 @@ BOOL __stdcall DRAW_InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndI
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b8);
       exit(-1);
     } else {
-      if (!(nEndIndex < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b9);
-        exit(-1);
-      }
+      D2_ASSERT(nEndIndex < 0x100, 0x3b9);
 
       gnPaletteMaxIndex = nEndIndex;
       gnPaletteColorDepth = 1;
@@ -761,10 +749,7 @@ LPPALETTEENTRY __stdcall DRAW_BuildAllPaletteTables(tagPALETTEENTRY * pPaletteEn
 
     int iEntry;
     D2HSLColorStrc ahslColors[256];
-    if (!pPaletteEntry) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ab);
-      exit(-1);
-    }
+    D2_ASSERT(pPaletteEntry, 0x2ab);
 
     LPPALETTEENTRY pPaletteData = (LPPALETTEENTRY)D2Hell::D2MEM_VirtualAlloc(0x6c327);
     LPPALETTEENTRY ptDstEntry = pPaletteData;

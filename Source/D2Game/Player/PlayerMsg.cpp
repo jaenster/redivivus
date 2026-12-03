@@ -851,10 +851,7 @@ void __fastcall DispatchPlayerModeNetMsg(::SGAMEDATA * pGameStrc, D2UnitStrc * p
     }
 
     /* FARPROC lpfn for IsBadCodePtr */ _bPtrInvalid = IsBadCodePtr((FARPROC)pfnPlayerModeMsgDup);
-    if (_bPtrInvalid) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x148);
-      exit(-1);
-    }
+    D2_ASSERT(!(_bPtrInvalid), 0x148);
 
     (*pfnPlayerModeMsgDup)(pGameStrc, pUnit, pClient, ePlayerMode);
 }
@@ -863,10 +860,7 @@ void __fastcall DispatchPlayerModeNetMsg(::SGAMEDATA * pGameStrc, D2UnitStrc * p
 // 1.14d mac: 001fef6a
 void __fastcall SendAttributeUpdate(D2UnitStrc * pUnit, int nStatId, uint32_t dwStatValue, D2UnitStrc * pOwnerUnit) {
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pOwnerUnit, ".\\PLAYER\\PlrMsg.cpp", 0x153);
-    if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
-      exit(-1);
-    }
+    D2_ASSERT(pClient, 0x154);
     if (pUnit == pOwnerUnit) {
       GAME::SCmd::NET_D2GS_SERVER_Send_0x1D_0x1E_0x1F_SetAttribute(pClient, nStatId, dwStatValue);
       return;
@@ -1107,10 +1101,7 @@ eD2ServerIncomingStatus __fastcall SERVER_InteractOrPick(D2UnitStrc * pUnit, eD2
         if (!pObject) {
           return SERVERSTATUS_BAD_TARGET;
         }
-        if (!D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(D2Common::Units::GetClassIdInline(pObject))) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2bf);
-          exit(-1);
-        }
+        D2_ASSERT(D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(D2Common::Units::GetClassIdInline(pObject)), 0x2bf);
         if (pObject->eAnimMode.eObjectMode > eD2ObjectAnimMode_ns::Special5) {
           return SERVERSTATUS_BAD_PARAMS;
         }
@@ -1373,10 +1364,7 @@ static inline eD2ServerIncomingStatus PLRMSG_CheckChatText(char * szMessage) {
 
 // 1.14d mac: 0020016e
 eD2ServerIncomingStatus __thiscall SERVER_IsItemOnCursor(::SGAMEDATA * pThis, D2UnitStrc * pUnit, uint32_t dwItemGUID) {
-    if (!pThis) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x463);
-      exit(-1);
-    }
+    D2_ASSERT(pThis, 0x463);
 
     D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pThis, UNIT_ITEM, dwItemGUID);
     if ((pItem && pItem->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::GetHit) != 0) {
@@ -1391,10 +1379,7 @@ eD2ServerIncomingStatus __thiscall SERVER_IsItemOnCursor(::SGAMEDATA * pThis, D2
 
 // 1.14d mac: 00205507
 eD2ServerIncomingStatus __thiscall IsPlayerTheOwner(::SGAMEDATA * pThis, D2UnitStrc * pOwner, uint32_t nItemGid) {
-    if (!pThis) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47a);
-      exit(-1);
-    }
+    D2_ASSERT(pThis, 0x47a);
 
     D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pThis, UNIT_ITEM, nItemGid);
     if (pUnit && pUnit->eAnimMode.ePlayerMode == Death) {
@@ -1408,10 +1393,7 @@ eD2ServerIncomingStatus __thiscall IsPlayerTheOwner(::SGAMEDATA * pThis, D2UnitS
 }
 
 eD2ServerIncomingStatus __thiscall ItemBelongsToUnit(::SGAMEDATA * pThis, D2UnitStrc * pOwner, uint32_t nItemGid) {
-    if (!pThis) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x491);
-      exit(-1);
-    }
+    D2_ASSERT(pThis, 0x491);
 
     D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pThis, UNIT_ITEM, nItemGid);
     if (!pItem) {
@@ -1427,10 +1409,7 @@ eD2ServerIncomingStatus __thiscall ItemBelongsToUnit(::SGAMEDATA * pThis, D2Unit
 
 // 1.14d mac: 00205a2c
 static eD2ServerIncomingStatus __stdcall ItemIsOfPlayerAndNotOnCursor(uint32_t nItemGid, D2UnitStrc * pPlayer, ::SGAMEDATA * pGame) {
-    if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a8);
-      exit(-1);
-    }
+    D2_ASSERT(pGame, 0x4a8);
 
     D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGid);
     if (!pItem) {
@@ -1471,10 +1450,7 @@ static int32_t __stdcall PLRMSG_CheckWeaponSlotEmpty(D2UnitStrc * pUnit, int32_t
 
 // 1.14d mac: 00205ab6
 eD2ServerIncomingStatus __thiscall ItemBelongsToInventoryOf(::SGAMEDATA * pThis, D2UnitStrc * pPlayer, uint32_t nItemGid) {
-    if (!pThis) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e8);
-      exit(-1);
-    }
+    D2_ASSERT(pThis, 0x4e8);
 
     D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pThis, UNIT_ITEM, nItemGid);
     if (!pUnit) {
@@ -1491,10 +1467,7 @@ eD2ServerIncomingStatus __thiscall ItemBelongsToInventoryOf(::SGAMEDATA * pThis,
 // Validates that an item (by GID) is accessible to the acting player for an interaction. Looks up the item unit; for ground/dropped states (Death/Neutral/Walk/GetHit modes) delegates to ItemIsOfPlayerAndNotOnCursor. For the Run mode (item on ground in another act area) calls IsOtherAct and CheckIfCoordsAreInRange (range 10). Returns 0 on success or a non-zero eD2ServerIncomingStatus error code (SERVERSTATUS_BAD_TARGET if item not found).
 // 1.14d mac: 00205866
 static uint32_t __stdcall IsAccessableCheck(DWORD nItemGid, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x503);
-      exit(-1);
-    }
+    D2_ASSERT(pGame, 0x503);
 
     D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGid);
     if (!pItem) {
@@ -1687,10 +1660,7 @@ static int32_t __stdcall PlayerCanInteractWithWaypoint(::SGAMEDATA * pGame, uint
     if ((int)(uint32_t)nAreaId < D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize) {
       D2UnitDataPlayerStrc* pPlayerData;
       pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-      if (!pPlayerData) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x632);
-        exit(-1);
-      }
+      D2_ASSERT(pPlayerData, 0x632);
 
       bFound = D2Common::Waypoints::FindWaypointIdByLevelId((eD2LevelId)nAreaId, &eWaypointId);
       if (bFound) {
@@ -1862,10 +1832,7 @@ static D2SkillStrc * __stdcall GetDualSwingSkill(D2SkillStrc * pSkill, D2UnitStr
     int32_t nSkillParam4 = D2Common::Skills::SKILL_GetParam4(pSkill);
     if (!nSkillParam4) {
       pResultSkill = D2Common::Skills::GetSkillByIdAndOwner(pPlayer, SKILL_LeftHandSwing, -1);
-      if (!pResultSkill) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x725);
-        exit(-1);
-      }
+      D2_ASSERT(pResultSkill, 0x725);
 
       D2Common::Skills::SKILL_SetParam4(pSkill, 5);
     } else {
@@ -4415,10 +4382,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x5F_SyncPosition(::SGAMEDATA * pGame, D
     uint32_t nX = (uint32_t)*(uint16_t*)(pPacket + 1);
     uint32_t nY = (uint32_t)*(uint16_t*)(pPacket + 3);
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1616);
-    if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1617);
-      exit(-1);
-    }
+    D2_ASSERT(pClient, 0x1617);
 
     D2SkillStrc* pCurrentSkill;
     pCurrentSkill = D2Common::Units::GetCurrentSkill(pUnit);
@@ -4793,25 +4757,16 @@ eD2ServerIncomingStatus __fastcall SCMD_0x63_ItemToBeltAuto(::SGAMEDATA * pGame,
     int nBeltSlot = 0;
     if (D2Common::INVENTORY::Inventory::INVENTORY_FindBeltSlotForPotion(pUnit->pInventory, pItem, &nBeltSlot) && nBeltSlot >= 0 && Player::CheckItemMovePermission(pGame, pUnit, pItem)) {
       D2InventoryStrc* pInventory = pUnit->pInventory;
-      if (!pInventory) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1821);
-        exit(-1);
-      }
+      D2_ASSERT(pInventory, 0x1821);
 
       if (D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem) != INVPAGE_INVENTORY || pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Container) {
         return SERVERSTATUS_BAD_DATA;
       }
 
       D2UnitStrc* pRemoved = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem);
-      if (!pRemoved) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x182a);
-        exit(-1);
-      }
+      D2_ASSERT(pRemoved, 0x182a);
 
-      if (pItem != pRemoved) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x182b);
-        exit(-1);
-      }
+      D2_ASSERT(pItem == pRemoved, 0x182b);
 
       uint8_t nPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem);
       int nInventoryRecordId = D2Common::Units::UNITS_GetInventoryRecordId(pUnit, nPage, pGame->bExpansion);
@@ -4887,10 +4842,7 @@ eD2ServerIncomingStatus __fastcall NET_D2GS_SERVER_HandleIncomingPacketAfterClie
       if (pGame->dwLastActivityTime > 1) {
         pGame->dwLastActivityTime = Fog::Src::LogManager::LOGMGR_GetHighResolutionTime();
       }
-      if (IsBadCodePtr((FARPROC)NET_D2GS_SERVER_INCOMING[nOpcode].fpHandler)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19a4);
-        exit(-1);
-      }
+      D2_ASSERT(!(IsBadCodePtr((FARPROC)NET_D2GS_SERVER_INCOMING[nOpcode].fpHandler)), 0x19a4);
 
       return NET_D2GS_SERVER_INCOMING[nOpcode].fpHandler(pGame, pUnit, pBytes, nSize);
     }
@@ -4904,10 +4856,7 @@ eD2ServerIncomingStatus __fastcall NET_D2GS_SERVER_HandleIncomingPacketAfterClie
 void __fastcall PLAYERMSG_BroadcastPlayerSlain(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pVictim) {
     D2Packet0x5aEventStructure packet0x5a;
     char szKillerName[16];
-    if ((pVictim ? pVictim->eUnitType : UNIT_COUNT) != UNIT_PLAYER) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19b4);
-      exit(-1);
-    }
+    D2_ASSERT((pVictim ? pVictim->eUnitType : UNIT_COUNT) == UNIT_PLAYER, 0x19b4);
 
     if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
       D2UnitStrc* pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);

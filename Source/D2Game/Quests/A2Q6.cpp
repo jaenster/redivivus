@@ -273,10 +273,7 @@ BOOL __fastcall Q14_CheckDurielLairAndComplete(::SGAMEDATA * pGame, D2UnitStrc *
     }
 
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
-    if (!pQuestData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x191);
-      exit(-1);
-    }
+    D2_ASSERT(pQuestData, 0x191);
 
     bool bInDurielsLair = false;
     if (D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom) == LEVEL_DurielsLair) {
@@ -465,10 +462,7 @@ void __fastcall Q14_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
           }
 
           /* FARPROC lpfn for IsBadCodePtr */ bPortalSpawned = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-          if (bPortalSpawned) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25a);
-            exit(-1);
-          }
+          D2_ASSERT(!(bPortalSpawned), 0x25a);
 
           pTaintedSunData->fpSequenceFilter(pTaintedSunData);
           return;
@@ -859,10 +853,7 @@ bool __fastcall Q14_SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (pQuestData_00) {
       bool bResult;
       /* FARPROC lpfn for IsBadCodePtr */ BVar1 = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-      if (BVar1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ee);
-        exit(-1);
-      }
+      D2_ASSERT(!(BVar1), 0x3ee);
 
       bResult = pQuestData_00->fpSequenceFilter(pQuestData_00);
       return bResult;
@@ -1353,10 +1344,7 @@ void __fastcall Q14_OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
     D2Common::Units::ChangeAnimMode(pUnit2, 1);
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit2);
-    if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x686);
-      exit(-1);
-    }
+    D2_ASSERT(pRoom, 0x686);
 
     eD2UnitType eUnitType = pUnit2->eUnitType;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {

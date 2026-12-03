@@ -87,10 +87,7 @@ D2RosterStrc * __stdcall GetPlayerRoster() {
     }
 
     D2RosterStrc* pRoster = GetRosterPlayerByGUID(nGUID);
-    if (!pRoster) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x75);
-      exit(-1);
-    }
+    D2_ASSERT(pRoster, 0x75);
 
     return pRoster;
 }
@@ -211,10 +208,7 @@ D2RosterStrc * __fastcall GetNextRosterPlayer(D2RosterStrc * pRoster) {
 
 // 1.14d mac: 000753c0
 char * __fastcall GetRosterName(D2RosterStrc * pRoster) {
-    if (!pRoster) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x174);
-      exit(-1);
-    }
+    D2_ASSERT(pRoster, 0x174);
 
     return pRoster->pRosterName;
 }
@@ -713,10 +707,7 @@ static void ROSTER_TogglePlayerFlag(D2RosterStrc * pRoster, int16_t nFlags) {
     } else {
       nPlayerGUID = pPlayer->nUnitGUID;
     }
-    if (!pRoster) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x463);
-      exit(-1);
-    }
+    D2_ASSERT(pRoster, 0x463);
 
     UNIT::PlayerList::AllocPlayerListSub(nPlayerGUID, pRoster->nRosterGUID);
     uint32_t bCurrentFlag = UNIT::PlayerList::GetFlag(nPlayerGUID, pRoster->nRosterGUID, (uint32_t)(uint16_t)nFlags);
@@ -850,10 +841,7 @@ D2RosterStrc * __stdcall ROSTER_LeaveParty() {
     }
 
     D2RosterStrc* pRoster = GetRosterPlayerByGUID(nGUID);
-    if (!pRoster) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ed);
-      exit(-1);
-    }
+    D2_ASSERT(pRoster, 0x4ed);
 
     pRoster->nPartyId = 0xffff;
     pRoster->nPartyState = 1;
@@ -1024,18 +1012,12 @@ char * __fastcall GetPlayerRosterName(D2UnitStrc * pUnit) {
       exit(-1);
     } else {
       D2RosterStrc* pRoster;
-      if (pUnit->eUnitType != UNIT_PLAYER) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5dc);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit->eUnitType == UNIT_PLAYER, 0x5dc);
 
       pRoster = GetRosterPlayerByGUID(pUnit->nUnitGUID);
       if (!pRoster) {
         pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-        if (!pPlayerData) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5e5);
-          exit(-1);
-        }
+        D2_ASSERT(pPlayerData, 0x5e5);
       } else {
         pPlayerData = (D2UnitDataPlayerStrc*)pRoster->pRosterName;
       }
@@ -1159,10 +1141,7 @@ void __fastcall AllocRosterOther(int32_t nOwnerGUID, int32_t nRosterGUID) {
     D2RosterStrc* pRoster = GetRosterPlayerByGUID(nOwnerGUID);
     if (!pRoster) {
       pRoster = D2_NEW_AT(D2RosterStrc, ".\\GAME\\Roster.cpp", 0x686);
-      if (!pRoster) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x687);
-        exit(-1);
-      }
+      D2_ASSERT(pRoster, 0x687);
 
       memset(pRoster, 0, sizeof(*pRoster));
       pRoster->nRosterGUID = nOwnerGUID;
@@ -1177,10 +1156,7 @@ void __fastcall AllocRosterOther(int32_t nOwnerGUID, int32_t nRosterGUID) {
     }
 
     pRosterLinkList = D2_NEW_AT(D2RosterLinkListStrc, ".\\GAME\\Roster.cpp", 0x697);
-    if (!pRosterLinkList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x698);
-      exit(-1);
-    }
+    D2_ASSERT(pRosterLinkList, 0x698);
 
     memset(pRosterLinkList, 0, sizeof(*pRosterLinkList));
     pRosterLinkList->nRosterGUID = nRosterGUID;
@@ -1376,10 +1352,7 @@ void __fastcall ROSTER_AllocOrUpdatePlayer(int nPlayerGUID, int nCharType, char 
     D2PlayerListStrc* pPlayerList;
     D2RosterStrc* pDVar1 = gpRosterOther;
     D2RosterStrc* pPrev = 0;
-    if (nPlayerGUID == -1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb3);
-      exit(-1);
-    }
+    D2_ASSERT(nPlayerGUID != -1, 0xb3);
 
     D2RosterStrc* pNewRoster = GetRosterByGuidOrName(szPlayerName, nPlayerGUID);
     if (pNewRoster) {
@@ -1443,10 +1416,7 @@ void __fastcall PlayerLeft(int32_t nPlayerUid) {
     D2RosterLinkListStrc* pNextRoster;
     D2RosterStrc* pPrevious = 0;
     D2RosterStrc* pCurrent = gpRosterPlayers;
-    if (nPlayerUid == -1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x121);
-      exit(-1);
-    }
+    D2_ASSERT(nPlayerUid != -1, 0x121);
 
     for (; pCurrent; pCurrent = pCurrent->pNext) {
       if (pCurrent->nRosterGUID == nPlayerUid) {

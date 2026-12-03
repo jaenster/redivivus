@@ -238,10 +238,7 @@ void __fastcall Q04_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 
         if (!QUEST_GetQuestRecordState(pQuestArgs->pGame, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted)) {
           QUEST_SetQuestRecordState(pQuestData->pGame, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
-          if (IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x194);
-            exit(-1);
-          }
+          D2_ASSERT(!(IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)), 0x194);
 
           pQuestData->fpSequenceFilter(pQuestData);
         }
@@ -1375,10 +1372,7 @@ BOOL __fastcall OBJOP_A1Q4_ActivateCairnStone(D2ObjectOperateFnArg * pOperation)
 // 1.14d mac: 0021b669
 BOOL __fastcall OBJOP_A1Q4_ActivateInifussTree(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheSearchForCain);
-    if (!pQuestData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x828);
-      exit(-1);
-    }
+    D2_ASSERT(pQuestData, 0x828);
     if (!pQuestData->bIsNotIntroduction) {
       D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, eD2ObjectAnimMode_ns::Operating);
       return 0;
@@ -1450,10 +1444,7 @@ void __fastcall Q04_SendStonesOrderToClient(::SGAMEDATA * pGame, D2UnitStrc * pU
       i = 0;
       do {
         sPacket.aPayload[i] = pSubData->aStones[i] - 0x11;
-        if (sPacket.aPayload[i] >= (uint16_t)5) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87f);
-          exit(-1);
-        }
+        D2_ASSERT(!(sPacket.aPayload[i] >= (uint16_t)5), 0x87f);
 
         i++;
       } while (i < 5);
@@ -1482,10 +1473,7 @@ bool __fastcall Q04_SequenceFilter(D2QuestDataStrc * pQuestData) {
       pQuestData_00 = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
       if (pQuestData_00) {
         /* FARPROC lpfn for IsBadCodePtr */ BVar1 = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-        if (BVar1) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x899);
-          exit(-1);
-        }
+        D2_ASSERT(!(BVar1), 0x899);
 
         bResult = pQuestData_00->fpSequenceFilter(pQuestData_00);
         return bResult;

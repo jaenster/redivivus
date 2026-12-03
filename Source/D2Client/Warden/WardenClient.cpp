@@ -109,10 +109,7 @@ static void __stdcall WARDEN_ComputeModuleHash(char * szModuleName, uint8_t * pH
 // Verifies a Warden module's RSA signature: checks the 'NGIS' tag at the end of the module, builds the expected padded SHA-1 hash of the module and its name, decrypts the trailing signature with the supplied modulus and exponent (SBigPowMod) and returns TRUE when the two match.
 // Source file WARDEN/WardenClient.cpp (__FILE__ literal, 4 sites).
 static BOOL __stdcall WARDEN_VerifyModuleSignature(uint32_t nKeySize, char * szModuleName, uint8_t * pData, void * pModulus, void * pExponent, uint32_t nExponentLen, uint32_t nSigDataLen, uint32_t nTotalLen) {
-    if (nSigDataLen > nTotalLen) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3);
-      exit(-1);
-    }
+    D2_ASSERT(!(nSigDataLen > nTotalLen), 0xa3);
 
     uint32_t nSigOffset = nTotalLen - nKeySize - 4;
     if (nTotalLen < nKeySize + 4) {

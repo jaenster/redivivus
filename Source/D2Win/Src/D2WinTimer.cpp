@@ -38,10 +38,7 @@ BOOL __fastcall FORMS_DestroyD2WinTimer(::D2WinTimer * pTimer) {
 
 // 1.14d mac: 0004f950
 void __fastcall D2WINTIMER_DisableSpaceKey(int * pTimer) {
-    if (*pTimer != 8) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b);
-      exit(-1);
-    }
+    D2_ASSERT(*pTimer == 8, 0x3b);
 
     pTimer[0xc] = 0;
 }
@@ -50,10 +47,7 @@ void __fastcall D2WINTIMER_DisableSpaceKey(int * pTimer) {
 BOOL __fastcall DrawEx(::D2WinTimer * pTimer) {
     DWORD dwTickCount;
     D2ControlMsg sMsg;
-    if (pTimer->sControl.neD2FormType != FORM_Timer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
-      exit(-1);
-    }
+    D2_ASSERT(pTimer->sControl.neD2FormType == FORM_Timer, 0x52);
 
     uint32_t uVar1 = pTimer->sControl.dwState;
     if (Fog::BitBuffer::gadwBitMasks[2] & uVar1 && Fog::BitBuffer::gadwBitMasks[0] & uVar1) {
@@ -78,10 +72,7 @@ int __fastcall D2WINTIMER_UpdateRepeating(::D2WinTimer * pTimer) {
 
     DWORD dwTickCount;
     D2ControlMsg pCallbackArg;
-    if (pTimer->sControl.neD2FormType != FORM_Timer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6a);
-      exit(-1);
-    }
+    D2_ASSERT(pTimer->sControl.neD2FormType == FORM_Timer, 0x6a);
 
     uint32_t dwState = pTimer->sControl.dwState;
     if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState) {
@@ -107,10 +98,7 @@ int __fastcall D2WINTIMER_UpdateRepeating(::D2WinTimer * pTimer) {
 BOOL __stdcall Key(D2ControlMsg * pTimer) {
     OnPress pfnTimerCb;
     ::D2WinTimer* pControlRaw = (::D2WinTimer*)pTimer->pControl;
-    if (pControlRaw->sControl.neD2FormType != FORM_Timer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x82);
-      exit(-1);
-    }
+    D2_ASSERT(pControlRaw->sControl.neD2FormType == FORM_Timer, 0x82);
     if (pTimer->uMsg != 0x102 && pTimer->wParam == 0x20) {
       pfnTimerCb = pControlRaw->sControl.fpOnPress;
       if (pfnTimerCb) {
@@ -145,10 +133,7 @@ BOOL __stdcall Key(D2ControlMsg * pTimer) {
 
 // 1.14d mac: 0004f993
 void __fastcall D2WINTIMER_SetRepeating(::D2WinTimer * pTimer) {
-    if (pTimer->sControl.neD2FormType != FORM_Timer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45);
-      exit(-1);
-    }
+    D2_ASSERT(pTimer->sControl.neD2FormType == FORM_Timer, 0x45);
 
     pTimer->sControl.fpDrawEx = (::DrawEx)D2WINTIMER_UpdateRepeating;
 }

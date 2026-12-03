@@ -745,10 +745,7 @@ static void __stdcall CLIENT_PlayIndexedUnitSound(D2UnitStrc * pUnit, int32_t nS
 }; D2_STATIC_GUARD(gwPlayerAnimationState, "D2Client::UNIT::Player::CLIENT_PlayIndexedUnitSound::gwPlayerAnimationState");
     static int gaClientSoundUnitIndexArray = 0x9; D2_STATIC_GUARD(gaClientSoundUnitIndexArray, "D2Client::UNIT::Player::CLIENT_PlayIndexedUnitSound::gaClientSoundUnitIndexArray");
 
-    if (gaClientSoundUnitIndexArray <= nSoundIndex) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2cb);
-      exit(-1);
-    }
+    D2_ASSERT(!(gaClientSoundUnitIndexArray <= nSoundIndex), 0x2cb);
     if (!*(uint16_t*)(gwPlayerAnimationState + nSoundIndex)) {
       return;
     }
@@ -1090,10 +1087,7 @@ static void __stdcall PLAYER_InteractWithObject(int32_t nObjectGUID, D2UnderMous
       return;
     }
 
-    if (!D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(D2Common::Units::GetClassIdInline(pObject))) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4c4);
-      exit(-1);
-    }
+    D2_ASSERT(D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(D2Common::Units::GetClassIdInline(pObject)), 0x4c4);
 
     BOOL bCanInteract = TRUE;
     if (D2Common::Units::GetClassIdInline(pObject) == 0x3b && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(GetPlayerUnit_UI(), STATE_just_portaled)) {
@@ -1180,10 +1174,7 @@ static int PLAYER_ExecuteSkillWithAura(D2UnderMouseStrc * pUnderMouse, eD2UnitTy
       exit(-1);
     } else {
       uint32_t bOutOfRange;
-      if (!pUnderMouse->pPlayer) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x530);
-        exit(-1);
-      }
+      D2_ASSERT(pUnderMouse->pPlayer, 0x530);
       if (*(uint8_t*)&pUnderMouse->flags & 0x20) {
         PLAYER_ExecuteModeBasedAction(1, pUnderMouse);
         return 1;
@@ -1206,10 +1197,7 @@ static int PLAYER_ExecuteSkillWithAura(D2UnderMouseStrc * pUnderMouse, eD2UnitTy
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x548);
         exit(-1);
       } else {
-        if (!nTotalDist) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x549);
-          exit(-1);
-        }
+        D2_ASSERT(nTotalDist, 0x549);
 
         nSrcXPos = D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->pPlayer);
         int32_t nSrcYPos = D2Common::Units::GetYPosFromDynamicPathUnit(pUnderMouse->pPlayer);
@@ -2293,10 +2281,7 @@ void __fastcall PLAYER_HandlePlayerDeath(D2GSPacketSrv0x74 * pDeathMsg) {
       D2Common::PATH::DynamicPath::PATH_SetMoveTestCollisionMask(pDynamicPath, 0);
       D2Common::PATH::DynamicPath::PATH_SetUnitCollisionPattern(pKillerOrCorpse, 5);
       BVar2 = D2Common::PATH::Path::PATH_GetCollisionMaskAt(pDynamicPath, pKillerOrCorpse, D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
-      if (!BVar2) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaba);
-        exit(-1);
-      }
+      D2_ASSERT(BVar2, 0xaba);
 
       D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pKillerOrCorpse->pPath.pDynamicPath, D2Common::PATH::DynamicPath::GetDirection(pUnit->pPath.pDynamicPath));
     }
@@ -2312,14 +2297,8 @@ void __fastcall PLAYER_HandlePlayerDeath(D2GSPacketSrv0x74 * pDeathMsg) {
         bVar1 = PLAYER_GetWeaponTypeForAnimation(pUnit, pItem);
         Engine::Gfx::GFX_ClearAllModeFlags(pUnit, (uint32_t)bVar1);
         pItemOwner = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem);
-        if (!pItemOwner) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xac8);
-          exit(-1);
-        }
-        if (pItemOwner != pItem) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xac9);
-          exit(-1);
-        }
+        D2_ASSERT(pItemOwner, 0xac8);
+        D2_ASSERT(pItemOwner == pItem, 0xac9);
 
         ITEM_RemoveItemStatsFromOwner(pItem, pUnit, 0, 0);
         eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pItem);

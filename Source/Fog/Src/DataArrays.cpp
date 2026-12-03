@@ -45,10 +45,7 @@ void __fastcall FreeWeatherPointer(void * pDataArray) {
 
 // 1.14d mac: 002ede0e
 void __fastcall FOG_InitDataArray(D2DataArrayStrc * pDataArray) {
-    if (!pDataArray->bInitialized) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x68);
-      exit(-1);
-    }
+    D2_ASSERT(pDataArray->bInitialized, 0x68);
 
     pDataArray->nHighestUsedIndex = -1;
     pDataArray->nUsedCount = 0;
@@ -62,10 +59,7 @@ void __fastcall FOG_InitDataArray(D2DataArrayStrc * pDataArray) {
 // 1.14d mac: 002ede99
 uint32_t __fastcall FOG_GetMissileField(D2DataArrayStrc * pMissilesTxt) {
     uint32_t nMissileSlot = -1;
-    if (!pMissilesTxt->bInitialized) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x87);
-      exit(-1);
-    }
+    D2_ASSERT(pMissilesTxt->bInitialized, 0x87);
 
     uint16_t* pSlotEntry = (uint16_t*)(pMissilesTxt->pData + pMissilesTxt->nObjectSize * pMissilesTxt->nNextFreeIndex);
     for (int nSlotIndex = pMissilesTxt->nNextFreeIndex; nSlotIndex < pMissilesTxt->numObjects; ++nSlotIndex) {
@@ -100,14 +94,8 @@ short * __fastcall FOG_GetDataArrayEntry(D2DataArrayStrc * pDataArray, int nHand
     short* pEntry = nullptr;
     if (nHandle != -1) {
     short nSlotIndex = (short)(nHandle >> 0x10);
-    if (nSlotIndex < 0 || nSlotIndex >= pDataArray->numObjects) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xdb);
-      exit(-1);
-    }
-    if (!pDataArray->bInitialized) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xde);
-      exit(-1);
-    }
+    D2_ASSERT(!(nSlotIndex < 0 || nSlotIndex >= pDataArray->numObjects), 0xdb);
+    D2_ASSERT(pDataArray->bInitialized, 0xde);
 
     short* pSlot = (short*)(pDataArray->pData + pDataArray->nObjectSize * nSlotIndex);
     if (*pSlot && (!(short)nHandle || *pSlot == (short)nHandle)) {
@@ -123,10 +111,7 @@ short * __fastcall FOG_GetDataArrayEntry(D2DataArrayStrc * pDataArray, int nHand
 // 1.14d mac: 002edfed
 short * __fastcall FOG_GetDataArrayEntryOrHalt(D2DataArrayStrc * pDataArray, int nHandle) {
     short int* pEntry = FOG_GetDataArrayEntry(pDataArray, nHandle);
-    if (!pEntry) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xfd);
-      exit(-1);
-    }
+    D2_ASSERT(pEntry, 0xfd);
 
     return pEntry;
 }
@@ -139,10 +124,7 @@ void __fastcall FOG_CloseDataArray(D2DataArrayStrc * pDataArray) {
 
 void __fastcall FOG_ArrayFreeAtIndex(D2DataArrayStrc * pDataArray, int nHandle) {
     short int* pArrayEntry = FOG_GetDataArrayEntry(pDataArray, nHandle);
-    if (!pArrayEntry) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xfd);
-      exit(-1);
-    }
+    D2_ASSERT(pArrayEntry, 0xfd);
 
     short int nSlotIndex = (short int)(nHandle >> 16);
     short int* pScan = pArrayEntry;
@@ -172,10 +154,7 @@ void __fastcall FOG_FillArrayWithRandomInts(int nArrayOffset, uint32_t * pArrayD
     double dCountMinus1;
     int* pElementSize;
     int pElemSize = nElementSize;
-    if (!(nElementSize == 1 || nElementSize == 2 || nElementSize == 4)) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xe);
-      exit(-1);
-    }
+    D2_ASSERT(nElementSize == 1 || nElementSize == 2 || nElementSize == 4, 0xe);
 
     {
       int nOutValue;

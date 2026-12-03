@@ -110,10 +110,7 @@ D2TileLibraryHeaderStrc * __stdcall Alloc(D2TileLibraryHashStrc * * ppHash, char
 
     uint32_t nFileSize = SpriteCache::SPRITECACHE_LoadFromFile(szFilename);
     D2TileLibraryHeaderStrc* pTileBuffer = (D2TileLibraryHeaderStrc*)D2_ALLOC_AT(nFileSize, ".\\SRC\\TileProjects.cpp", 0x6b);
-    if (!pTileBuffer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
-      exit(-1);
-    }
+    D2_ASSERT(pTileBuffer, 0x6c);
 
     memset(pTileBuffer, 0, nFileSize);
     D2Hell::CheckIfFileExists(nullptr, szFilename, &pFile, 0);
@@ -122,10 +119,7 @@ D2TileLibraryHeaderStrc * __stdcall Alloc(D2TileLibraryHashStrc * * ppHash, char
     Tilecmp::TILECMP_FixupMinimalPointers(pTileBuffer, &pTileData, szFilename);
     D2TileLibraryHashStrc* pNewHash = Tilecmp::TILECMP_RegisterTilesForLookup(pTileData);
     D2TileProjectStrc* pNewNode = D2_NEW_AT(D2TileProjectStrc, ".\\SRC\\TileProjects.cpp", 0x7b);
-    if (!pNewNode) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7c);
-      exit(-1);
-    }
+    D2_ASSERT(pNewNode, 0x7c);
 
     memset(pNewNode, 0, sizeof(*pNewNode));
     pNewNode->pNext = gpTileProjectListHead;

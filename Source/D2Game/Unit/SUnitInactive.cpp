@@ -645,10 +645,7 @@ static void __stdcall SUNITINACTIVE_DeactivateMonster(::SGAMEDATA * pGame, D2Uni
       pInactiveRec->nTypeFlags |= 0x80;
     }
 
-    if (pUnit->nNodeTableIndex < 8) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x56a);
-      exit(-1);
-    }
+    D2_ASSERT(!(pUnit->nNodeTableIndex < 8), 0x56a);
 
     if (pUnit->nNodeTableIndex != 0xb) {
       pInactiveRec->nTypeFlags |= 0x400;
@@ -808,10 +805,7 @@ static void __stdcall SUNITINACTIVE_RoomInitMonsters(::SGAMEDATA * pGame, D2Room
             if (nAlignment == 2) {
               GAME::Targets::AddNodeToTable(pGame, pMonster, nullptr, 8);
             } else {
-              if (nAlignment != 1) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x691);
-                exit(-1);
-              }
+              D2_ASSERT(nAlignment == 1, 0x691);
               GAME::Targets::AddNodeToTable(pGame, pMonster, nullptr, 9);
             }
           }
@@ -964,10 +958,7 @@ void __fastcall SUNITINACTIVE_RoomInit(::SGAMEDATA * pGame, D2RoomStrc * pRoom) 
           switch (uSlot14.eUnitType) {
             case UNIT_PLAYER:
               {
-                if (pCurUnitRecord->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
-                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x156);
-                  exit(-1);
-                }
+                D2_ASSERT(pCurUnitRecord->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead, 0x156);
 
                 D2Common::Units::ChangeAnimMode(pUnit, 0x11);
                 break;
@@ -990,10 +981,7 @@ void __fastcall SUNITINACTIVE_RoomInit(::SGAMEDATA * pGame, D2RoomStrc * pRoom) 
         switch (uSlot14.eUnitType) {
           case UNIT_OBJECT:
             {
-              if (!pUnit) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x170);
-                exit(-1);
-              }
+              D2_ASSERT(pUnit, 0x170);
 
               pObjTxtGrowable = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
               bIsGrowable = D2Common::Units::IsShrine(pUnit);

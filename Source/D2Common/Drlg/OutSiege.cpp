@@ -297,10 +297,7 @@ int32_t __fastcall DRLGOUTDOOR_GetSecondaryBorderPresetFromLvlSub(D2DrlgLevelStr
     0xfffffffb
 }; D2_STATIC_GUARD(gaAct5BorderPresetTable, "D2Common::Drlg::OutSiege::DRLGOUTDOOR_GetSecondaryBorderPresetFromLvlSub::gaAct5BorderPresetTable");
 
-    if (!(nBorderType == 0x30 || nBorderType == 0x31)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x184);
-      exit(-1);
-    }
+    D2_ASSERT(nBorderType == 0x30 || nBorderType == 0x31, 0x184);
 
     BOOL bIsLevel75 = pLevel->eD2LevelId == 0x75;
     for (uint32_t* pLvlSubEntry = gaAct5BorderPresetTable; (intptr_t)pLvlSubEntry < (intptr_t)(gaAct5BorderPresetTable + 50); pLvlSubEntry += 5) {
@@ -383,10 +380,7 @@ void __stdcall DRLGOUTROOM_PlaceAct5SceneryPresets(D2DrlgLevelStrc * pLevel) {
             continue;
           }
         }
-        if (gaAct5SceneryPresetTable_0[i][6]) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x219);
-          exit(-1);
-        }
+        D2_ASSERT(!(gaAct5SceneryPresetTable_0[i][6]), 0x219);
       }
     }
 }
@@ -419,10 +413,7 @@ static void DRLGOUTPLACE_PlaceAct5BloodyFoothillsRandomPresets(D2DrlgLevelStrc *
     }
 
     D2DrlgLevelDataWildernessLevel* pLevelData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    if (!pLevelData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x234);
-      exit(-1);
-    }
+    D2_ASSERT(pLevelData, 0x234);
 
     int nTry = 0;
     nPlacedCount = 0;
@@ -458,10 +449,7 @@ static void DRLGOUTPLACE_PlaceAct5BloodyFoothillsRandomPresets(D2DrlgLevelStrc *
       }
     }
 
-    if (!(nPlacedCount >= 3)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x259);
-      exit(-1);
-    }
+    D2_ASSERT(nPlacedCount >= 3, 0x259);
 
     return;
 }
@@ -471,14 +459,8 @@ static void DRLGOUTPLACE_PlaceAct5SiegePresets(D2DrlgLevelStrc * pLevel) {
     int nX;
     int nY;
     D2DrlgLevelDataWildernessLevel* pLevelData;
-    if (!pLevel) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x26f);
-      exit(-1);
-    }
-    if (pLevel->eD2LevelId != 0x6f) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x270);
-      exit(-1);
-    }
+    D2_ASSERT(pLevel, 0x26f);
+    D2_ASSERT(pLevel->eD2LevelId == 0x6f, 0x270);
 
     D2LvlPrestTxt* pLvlPrest;
     pLevelData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
@@ -487,10 +469,7 @@ static void DRLGOUTPLACE_PlaceAct5SiegePresets(D2DrlgLevelStrc * pLevel) {
       exit(-1);
     } else {
       pLvlPrest = DATATBLS::LvlTbls::TXT_LvlPrest_GetLine(0x370);
-      if (!pLvlPrest) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x277);
-        exit(-1);
-      }
+      D2_ASSERT(pLvlPrest, 0x277);
 
       nX = pLevelData->nGridCoordsWidth - pLvlPrest->SizeX / 8;
       nY = pLevelData->nGridCoordsHeight - pLvlPrest->SizeY / 8;

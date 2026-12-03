@@ -1854,10 +1854,7 @@ D2UnitStrc * __fastcall LinkPortal(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2U
 
       pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
       eSrcLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-      if (!((int)eSrcLevelId <= 0xff)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe2b);
-        exit(-1);
-      }
+      D2_ASSERT((int)eSrcLevelId <= 0xff, 0xe2b);
 
       pNewPortal->pUnitData.pUnitDataObject->nShrineId = (uint8_t)eSrcLevelId;
       byPortalFlags = D2Common::Units::GetObjectPortalFlags(pNewPortal);
@@ -1903,10 +1900,7 @@ BOOL __fastcall SERVER_SpawnPortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ro
         eDestAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
         eLevel_00 = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
         eSrcAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel_00);
-        if (eDestAct != eSrcAct) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5c);
-          exit(-1);
-        }
+        D2_ASSERT(eDestAct == eSrcAct, 0xe5c);
 
         ptSpawnPos.x = nX;
         ptSpawnPos.y = nY;
@@ -2209,10 +2203,7 @@ void __fastcall SKILLS_CreateMissileStar(::SGAMEDATA * pGame, int32_t nMissileCo
 
     int iRingCol;
     D2SkillArgStrc* pSkillArgCopy = pSkillArg;
-    if ((int)(nMissileCount - 1) / 5 > 7) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf0d);
-      exit(-1);
-    }
+    D2_ASSERT(!((int)(nMissileCount - 1) / 5 > 7), 0xf0d);
 
     pSkillArg->nUnitX = 0xe;
     pSkillArg->nUnitY = -0xe;
@@ -2262,10 +2253,7 @@ int32_t __fastcall SKILLS_SpawnWeaponForHand(::SGAMEDATA * pGame, D2UnitStrc * p
         sItemGenCtx.pGame = pGame;
         sItemGenCtx.wItemFormat = pGame->wItemFormat;
         sItemGenCtx.nItemClassid = D2Common::DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(dwItemCode);
-        if (sItemGenCtx.nItemClassid == -1) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf4c);
-          exit(-1);
-        }
+        D2_ASSERT(sItemGenCtx.nItemClassid != -1, 0xf4c);
 
         sItemGenCtx.dwMode = 4;
         sItemGenCtx.nPosX = 0;
@@ -2275,10 +2263,7 @@ int32_t __fastcall SKILLS_SpawnWeaponForHand(::SGAMEDATA * pGame, D2UnitStrc * p
         sItemGenCtx.eQuality = QUALITY_NORMAL;
         sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pUnit, LEVEL_None);
         D2UnitStrc* pCreatedItem = ITEMS::Items::Drop::ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
-        if (!pCreatedItem) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf55);
-          exit(-1);
-        }
+        D2_ASSERT(pCreatedItem, 0xf55);
 
         {
           BOOL bEquipped;
@@ -2330,10 +2315,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_8(D2UnitStrc * p)
 }
 
 static void ClearNecroPet(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfa8);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xfa8);
 
     uint32_t dwFindGUID = UNIT::SUnit::GetNecroPet(pUnit);
     D2UnitStrc* pUnit_00 = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, dwFindGUID);
@@ -2419,10 +2401,7 @@ D2UnitStrc * __fastcall SKILL_CreateSummon(::SGAMEDATA * pGame, D2MonsterCastPet
 
       Ai::AiGeneral::AssignMinionOwner(pGame, pMonster, nOwnerUnitGUID, eUnitType, 0, 0);
       eUnitState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pMonster, STATE_uninterruptable);
-      if (eUnitState) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x100c);
-        exit(-1);
-      }
+      D2_ASSERT(!(eUnitState), 0x100c);
       if (!pMonster || pMonster->eUnitType != UNIT_MONSTER || !pMonster->pUnitData.pUnitDataMonster) {
         pMonsterAiGeneral = 0;
       } else {
@@ -2494,10 +2473,7 @@ void __fastcall SKILLS_ForEachUnitInRangeCallback(::SGAMEDATA * pGame, int32_t n
     uint32_t nTargetY;
     D2UnitFindArgStrc sUnitFindArg;
     D2UnitFindDataStrc sUnitFindData;
-    if (!ppfnProc) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1047);
-      exit(-1);
-    }
+    D2_ASSERT(ppfnProc, 0x1047);
     if (!SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nTargetX, &nTargetY)) {
       return;
     }
@@ -2781,10 +2757,7 @@ BOOL __fastcall SKILLS_ForceAttackTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1212);
       exit(-1);
     } else {
-      if (!pGame) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1213);
-        exit(-1);
-      }
+      D2_ASSERT(pGame, 0x1213);
 
       UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 1);
       D2Common::Units::SetCurrentSkill(pUnit, nullptr);
@@ -2892,10 +2865,7 @@ uint32_t __fastcall SKILLS_CheckMissileCollision(::SGAMEDATA * pGame, D2UnitStrc
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     nMissileId = 0;
     uint32_t nTargetY = 0;
-    if (!pMissileTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1281);
-      exit(-1);
-    }
+    D2_ASSERT(pMissileTxt, 0x1281);
     if (!pRoom) {
       return 0;
     }
@@ -3335,10 +3305,7 @@ void __fastcall SKILLS_SetStateWithCurse(D2UnitStrc * pUnitStrc, D2UnitStrc * pT
     if (pFunction) {
       BOOL bIsBadCode;
       /* FARPROC lpfn for IsBadCodePtr */ bIsBadCode = IsBadCodePtr((FARPROC)pFunction);
-      if (bIsBadCode) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52b);
-        exit(-1);
-      }
+      D2_ASSERT(!(bIsBadCode), 0x52b);
     }
 
     SetStateWithExpiryTime(&sStateExArg);

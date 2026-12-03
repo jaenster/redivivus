@@ -639,21 +639,12 @@ void __stdcall MONSTERS_GetUpgradeSkillsAndCount(D2UnitStrc * pUnit, uint32_t * 
     }
 }; D2_STATIC_GUARD(gdwMonStatAnimFlagsTable, "D2Common::Monsters::MONSTERS::MONSTERS_GetUpgradeSkillsAndCount::gdwMonStatAnimFlagsTable");
 
-    if (Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 700);
-      exit(-1);
-    }
+    D2_ASSERT(Units::GetTypeInline(pUnit) == UNIT_MONSTER, 700);
 
     int32_t nUpgradeIndex;
     DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nUpgradeIndex);
-    if (nUpgradeIndex >= 4) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c8);
-      exit(-1);
-    }
-    if (nUpgradeIndex < 0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c9);
-      exit(-1);
-    }
+    D2_ASSERT(!(nUpgradeIndex >= 4), 0x2c8);
+    D2_ASSERT(!(nUpgradeIndex < 0), 0x2c9);
 
     *pdwAnimFlags = gdwMonStatAnimFlagsTable[nUpgradeIndex].dwFlags;
     *pdwValidFlags = gdwMonStatAnimFlagsTable[nUpgradeIndex].dwValidFlags;

@@ -320,16 +320,10 @@ uint32_t __fastcall SERVER_IsTokenValid(uint16_t nToken) {
 
 // 1.14d mac: 001abe46
 void __stdcall QSERVER_SetGlobalInstance(TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* pQServerState, void * pInitState) {
-    if (!pQServerState) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
-      exit(-1);
-    }
+    D2_ASSERT(pQServerState, 0x15b);
 
     gpQServerGameState = pQServerState;
-    if (!pInitState) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15d);
-      exit(-1);
-    }
+    D2_ASSERT(pInitState, 0x15d);
 }
 
 void __stdcall SetupAsBnetServer(D2BattleNetEventCallbackTable * pBnetCallbacks) {
@@ -386,10 +380,7 @@ uint16_t __stdcall QSERVER_GenerateToken() {
 
 // Loads DRLG act and transitions client to state 2 (LoadingAct). Ensures act's dungeon generation is initialized, tells client to load act graphics/data, then advances connection state. Called after character validation during join flow.
 void __fastcall CLIENT_LoadActAndSetState2(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
-    if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c4);
-      exit(-1);
-    }
+    D2_ASSERT(pClient, 0x1c4);
 
     Level::EnsureDrlgActLoaded(pGame, pClient->nAct);
     Level::TellClientToLoadAct(pGame, pClient);
@@ -486,10 +477,7 @@ void __fastcall BroadcastPlayerJoin(::SGAMEDATA * pGame, D2ClientStrc * pClient)
     uint32_t dwCorpseGUIDArg;
     D2ClientStrc* pClientOther;
     D2UnitStrc* pUnitJoining = Clients::CLIENTS_GetControlUnit(pClient, 0);
-    if (!pUnitJoining) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a1);
-      exit(-1);
-    }
+    D2_ASSERT(pUnitJoining, 0x5a1);
 
     {
       D2UnitStrc* pUnit;
@@ -651,10 +639,7 @@ BOOL __fastcall NET_D2GS_SERVER_IsValidChecks(int32_t nClientID, uint16_t nGameT
       return 0;
     }
     if (BattleNetServerService) {
-      if (IsBadCodePtr((FARPROC)BattleNetServerService->fpFindPlayerToken)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x75b);
-        exit(-1);
-      }
+      D2_ASSERT(!(IsBadCodePtr((FARPROC)BattleNetServerService->fpFindPlayerToken)), 0x75b);
 
       /* Here is the bnetserver server asked how to see/find the players token */
       if (!BattleNetServerService->fpFindPlayerToken(pPlayerName, gameHash, (int)nGameToken, byRef1, (uint8_t*)byRef2, (uint8_t*)byRef3, (uint8_t*)byRef4, (uint8_t*)byRef5, (uint8_t*)byRef6)) {
@@ -1008,10 +993,7 @@ static void InitNewRooms(::SGAMEDATA * pGame) {
     D2RoomStrc* pRoomLoop;
     int32_t nErrorLine;
     D2DrlgActStrc* pAct;
-    if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc60);
-      exit(-1);
-    }
+    D2_ASSERT(pGame, 0xc60);
 
     D2DrlgActStrc** ppActLoop = pGame->pAct;
     int nActRemaining = 5;
@@ -1149,10 +1131,7 @@ static void UpdateClients(::SGAMEDATA * pGame) {
         bSaveFrame = TRUE;
       }
 
-      if (!Arena::ARENA_GetClientUpdateFlag(pGame)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd31);
-        exit(-1);
-      }
+      D2_ASSERT(Arena::ARENA_GetClientUpdateFlag(pGame), 0xd31);
 
       CheckClientTimeouts(pGame, &bClientTimedOut);
       if (bSaveFrame && !bClientTimedOut) {
@@ -1310,10 +1289,7 @@ void __fastcall ServerGameLoop(::SGAMEDATA * pGame) { D2LUA_GAME_SCOPE_BEGIN(pGa
     } else if (nUpdateTickMode == 2) {
       *(volatile uint8_t*)(uintptr_t)0xc0000001 = 0;
     } else {
-      if (nUpdateTickMode == 3) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe1c);
-        exit(-1);
-      }
+      D2_ASSERT(nUpdateTickMode != 3, 0xe1c);
       if (nUpdateTickMode == 4) {
         D2_ALLOC_AT(0x70000000, ".\\GAME\\Game.cpp", 0xe20);
       }
@@ -1354,10 +1330,7 @@ static void __stdcall GAME_SendPlayerVitalStats(D2ClientStrc * pClient) {
     if (pClient->dwRoomTicker >= 0x14) {
       bForceUpdate = 1;
     }
-    if (pPlayerUnit_lcl->eUnitType != UNIT_PLAYER) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf05);
-      exit(-1);
-    }
+    D2_ASSERT(pPlayerUnit_lcl->eUnitType == UNIT_PLAYER, 0xf05);
 
     BOOL bPacketSent = PLAYER::PlayerMsg::NET_D2GS_SERVER_Send_LifeManaStaminaLocationUpdate(pPlayerUnit_lcl, pPlayerUnit_lcl, bForceUpdate);
     if (!bPacketSent) {
@@ -1379,10 +1352,7 @@ static void GAME_SendNearbyUnitPositions(D2ClientStrc * pClient) {
     if (!pPlayerUnit_lcl || pClient->dwRoomTicker < 10) {
       return;
     }
-    if (pPlayerUnit_lcl->eUnitType != UNIT_PLAYER) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf19);
-      exit(-1);
-    }
+    D2_ASSERT(pPlayerUnit_lcl->eUnitType == UNIT_PLAYER, 0xf19);
 
     {
       uint32_t nMaxUnitsToSend;
@@ -1390,10 +1360,7 @@ static void GAME_SendNearbyUnitPositions(D2ClientStrc * pClient) {
       if ((int)nMaxUnitsToSend <= 0) {
         return;
       }
-      if (!(nMaxUnitsToSend <= 0x37)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf23);
-        exit(-1);
-      }
+      D2_ASSERT(nMaxUnitsToSend <= 0x37, 0xf23);
 
       Clients::GAME_CollectNearbyUnitPositions(pClient, nMaxUnitsToSend);
       SCmd::GAME_SendNearbyUnitPositionPacket(pClient);
@@ -1407,10 +1374,7 @@ D2_INLINE void __fastcall Unlock(::SGAMEDATA * pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1063);
       exit(-1);
     } else {
-      if (!pGame->lpCriticalSection) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
-        exit(-1);
-      }
+      D2_ASSERT(pGame->lpCriticalSection, 0x1064);
 
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pGame->lpCriticalSection);
       return;
@@ -1488,10 +1452,7 @@ uint32_t __stdcall GAME_GetUnusedServerConstant() {
 // @sourcefile .\GAME\Game.cpp
 static void __stdcall GAME_TrackGameStatistics(D2Game_Line0x13af * pStatRoot, int32_t nGameToken, int32_t nNodeValue) {
     D2Game_Line0x13af* pHead = pStatRoot;
-    if (!pStatRoot) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x139e);
-      exit(-1);
-    }
+    D2_ASSERT(pStatRoot, 0x139e);
 
     do {
       if (pStatRoot->nValue == nNodeValue) {
@@ -1602,10 +1563,7 @@ void __fastcall ForEachClient(::SGAMEDATA * pGame, fpForEachClientFn fpFunction,
     } else {
       BOOL bBadCodePtr;
       /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)fpFunction);
-      if (bBadCodePtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1579);
-        exit(-1);
-      }
+      D2_ASSERT(!(bBadCodePtr), 0x1579);
 
       for (pClientIter = pGame->pClient; pClientIter; pClientIter = pClientIter->pNext) {
         if (pClientIter->ConnectionState == 4) {
@@ -1639,20 +1597,14 @@ void __fastcall RemoveObject(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
 
     D2RoomStrc* pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     D2RoomStrc* pClientRoom = pClient->pRoom;
-    if (!pClientRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15be);
-      exit(-1);
-    }
+    D2_ASSERT(pClientRoom, 0x15be);
 
     D2RoomStrc** pAdjacentRooms;
     uint32_t nAdjacentCount;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pClientRoom, &pAdjacentRooms, (int*)&nAdjacentCount);
     for (uint32_t i = 0; i < nAdjacentCount; ++i) {
       D2RoomStrc* pRoom = pAdjacentRooms[i];
-      if (!pRoom) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15c3);
-        exit(-1);
-      }
+      D2_ASSERT(pRoom, 0x15c3);
 
       if (pUnitRoom == pRoom) {
         SCmd::NET_D2GS_SERVER_Send_0x0A_REMOVEUNIT(pClient, 10, GetTypeInline(pUnit), GetGUIDInline(pUnit));
@@ -1795,10 +1747,7 @@ static void __stdcall FlushClientPackets(::SGAMEDATA * pGame, int32_t bSendStatu
       exit(-1);
     } else {
       D2PacketListStrc* pPacketList;
-      if (!pClient) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf38);
-        exit(-1);
-      }
+      D2_ASSERT(pClient, 0xf38);
       if (bSendStatusUpdates && pClient->ConnectionState == 4) {
         if (gbQServerSendPlayerPos) {
           GAME_SendNearbyUnitPositions(pClient);
@@ -1872,17 +1821,11 @@ void __fastcall QSERVER_DestroyGameByToken(uint32_t nToken) {
     if (BattleNetServerService && BattleNetServerService->fpCloseGame) {
       BOOL bBadCodePtr;
       /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)BattleNetServerService->fpCloseGame);
-      if (bBadCodePtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x107c);
-        exit(-1);
-      }
+      D2_ASSERT(!(bBadCodePtr), 0x107c);
 
       BattleNetServerService->fpCloseGame(pGame->nServerToken, pGame->bExpansion ? 0x44325850 : 0x44324456, pGame->anUnitGuidCounters[0], pGame->dwGameFrame / 0x19);
     }
-    if (!pGame->lpCriticalSection) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x108d);
-      exit(-1);
-    }
+    D2_ASSERT(pGame->lpCriticalSection, 0x108d);
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(pGame->lpCriticalSection);
     GAME_DestroyGame(nToken, pGame);
@@ -1903,10 +1846,7 @@ void __fastcall QSERVER_DestroyGameByToken(uint32_t nToken) {
     if (!pGame) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection->m_critsect);
     } else {
-      if (!pGame->lpCriticalSection) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1181);
-        exit(-1);
-      }
+      D2_ASSERT(pGame->lpCriticalSection, 0x1181);
 
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(pGame->lpCriticalSection);
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gpQServerGameState->tSync.m_critsect);
@@ -1954,10 +1894,7 @@ void __stdcall QSERVER_ShutdownAllGames() {
       nToken = *pTokenCursor;
       if (nToken && nToken != 0xffffffff) {
         pGame = QSERVER_FindAndLockGame(nToken);
-        if (!pGame) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1206);
-          exit(-1);
-        }
+        D2_ASSERT(pGame, 0x1206);
 
         pClient = pGame->pClient;
         while (pClient) {
@@ -2281,10 +2218,7 @@ static void __stdcall Unused_GetUnitList(uint16_t nServerId, D2Game_Line0x13af *
     Unlock(pGame);
     BOOL bBadCodePtr;
     /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)PFN_UnitTypeCallbackTable[nUnitId]);
-    if (bBadCodePtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1450);
-      exit(-1);
-    }
+    D2_ASSERT(!(bBadCodePtr), 0x1450);
 
     for (nListCursor = pStatRoot->pNext; nListCursor; nListCursor = nListCursor->pNext) {
       (*PFN_UnitTypeCallbackTable[nUnitId])((char*)nListCursor->pad, nListCursor->nValue);
@@ -2314,10 +2248,7 @@ int32_t __stdcall QSERVER_FindUnitsAndExportByServerId(uint16_t nServerId, int32
       if (pUnit) {
         UNIT::SUnit::GetTypeAndMode(pUnit, &pUnitTypes[nFound]);
         if (pClassIds[i] != UNIT_PLAYER) {
-          if (IsBadCodePtr((FARPROC)PFN_UnitTypeCallbackTable[pClassIds[i]])) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1472);
-            exit(-1);
-          }
+          D2_ASSERT(!(IsBadCodePtr((FARPROC)PFN_UnitTypeCallbackTable[pClassIds[i]])), 0x1472);
 
           (*PFN_UnitTypeCallbackTable[pClassIds[i]])(pUnitTypes[nFound].szCharName, pUnit->nClassId);
         }
@@ -2387,10 +2318,7 @@ void __stdcall QSERVER_BroadcastPlayerMessage(int32_t nMsgType, uint32_t dwEvent
       nToken = *pTokenCursor;
       if (nToken && nToken != 0xffffffff) {
         pGame = QSERVER_FindAndLockGame(nToken);
-        if (!pGame) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1063);
-          exit(-1);
-        }
+        D2_ASSERT(pGame, 0x1063);
 
         switch (nMsgType) {
           case 1:
@@ -2588,20 +2516,14 @@ void __fastcall SetGameName(::SGAMEDATA * pGame, char * szGameName, uint32_t dwF
     bNameAvailable = GAME_CheckIfGameNameExistsSafely(szDedupeName);
     if (!bNameAvailable) {
       do {
-        if (nDedupeIdx >= 100) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x263);
-          exit(-1);
-        }
+        D2_ASSERT(!(nDedupeIdx >= 100), 0x263);
 
         sprintf(szDedupeName, "%s~%d", szGameName, nDedupeIdx);
         nDedupeIdx++;
         bNameAvailable = GAME_CheckIfGameNameExistsSafely(szDedupeName);
       } while (!bNameAvailable);
 
-      if (nDedupeIdx >= 100) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x263);
-        exit(-1);
-      }
+      D2_ASSERT(!(nDedupeIdx >= 100), 0x263);
     }
 
     Storm::Source::SSTR::SStrCopy(pGame->szGameName, szDedupeName, 0x7fffffff);
@@ -2638,10 +2560,7 @@ void __fastcall NET_D2GS_SERVER_SrvJoinGame(int32_t nClientId, uint16_t nGameTok
     if (!pClient) {
       if (BattleNetServerService && BattleNetServerService->fpUnlockDatabaseCharacter) {
         /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)BattleNetServerService->fpUnlockDatabaseCharacter);
-        if (bBadCodePtr) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b4);
-          exit(-1);
-        }
+        D2_ASSERT(!(bBadCodePtr), 0x7b4);
 
         BattleNetServerService->fpUnlockDatabaseCharacter(&pGame->pBnetGameData, szPlayerName, pAccountName);
       }
@@ -2659,10 +2578,7 @@ void __fastcall NET_D2GS_SERVER_SrvJoinGame(int32_t nClientId, uint16_t nGameTok
     if (BattleNetServerService && BattleNetServerService->fpGetDatabaseCharacter) {
       SRVLog(6, "[JOIN 2] %d clientid, %d game, Requesting char from db", nClientId, nGameTokenLocal);
       /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)BattleNetServerService->fpGetDatabaseCharacter);
-      if (bBadCodePtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7e7);
-        exit(-1);
-      }
+      D2_ASSERT(!(bBadCodePtr), 0x7e7);
 
       BattleNetServerService->fpGetDatabaseCharacter((D2ClientStrc*)&pClient->pRealm, szPlayerName, nClientId, pAccountName);
       Clients::ClientSetDwSaveTo1(pClient);
@@ -3097,10 +3013,7 @@ uint32_t __stdcall GAME_CreateBattleNetGame(char * szGameName, char * szGamePass
     uint32_t nHashToken = self->GenerateUniqueHandle();
     ::SGAMEDATA* pGame = self->TSHashTable<::SGAMEDATA, HASHKEY_NONE>::New(nHashToken, &self->tKey, 0, 0);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gpQServerGameState->tSync.m_critsect);
-    if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x319);
-      exit(-1);
-    }
+    D2_ASSERT(pGame, 0x319);
 
     LPCRITICAL_SECTION lpCriticalSection = (LPCRITICAL_SECTION)D2_ALLOC_POOL_AT(nullptr, sizeof(CRITICAL_SECTION), ".\\GAME\\Game.cpp", 0x31c);
     /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ pGame->lpCriticalSection = lpCriticalSection;
@@ -3241,10 +3154,7 @@ void __fastcall GAME_CreateSingleplayerGame(int32_t nClientId, char * szGameName
 
     D2TaskNodeStrc* pTask = D2_NEW_AT(D2TaskNodeStrc, ".\\GAME\\Game.cpp", 0x55b);
     Task::TASK_EnqueueGameTask(pTask, 0, dwGameToken);
-    if (BattleNetServerService && BattleNetServerService->fpGetDatabaseCharacter) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x562);
-      exit(-1);
-    }
+    D2_ASSERT(!(BattleNetServerService && BattleNetServerService->fpGetDatabaseCharacter), 0x562);
 
     SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 2);
 }

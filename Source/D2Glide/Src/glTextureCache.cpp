@@ -196,10 +196,7 @@ static int GLTEXCACHE_AllocateNode(GlTextureCacheStrc * pCache) {
       }
     }
 
-    if (!pNode) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc1);
-      exit(-1);
-    }
+    D2_ASSERT(pNode, 0xc1);
 
     pCache->pActiveTail->pNext = pNode;
     pNode->pPrev = pCache->pActiveTail;
@@ -221,10 +218,7 @@ void __fastcall GLTEXCACHE_PromoteNodeToMRU(GlTextureCacheStrc * pCache, int nNo
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdf);
       exit(-1);
     } else {
-      if (!(nNodeIndex1Based >= 1)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe0);
-        exit(-1);
-      }
+      D2_ASSERT(nNodeIndex1Based >= 1, 0xe0);
 
       pNode = GLTEXCACHE_RemoveNodeByIndex(pCache, nNodeIndex1Based - 1);
       GLTEXCACHE_AppendNodeToTail(pCache, pNode);

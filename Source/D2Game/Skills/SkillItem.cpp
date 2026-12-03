@@ -364,14 +364,8 @@ namespace D2Game::SKILLS::SkillItem {
 // Seed-deterministically rolls up to 3 unique monster GFX-component sets ("champion pack" members) into a D2MonsterRegionFieldStrc. Looks up the monster's MonStats2 to get the per-component variant counts; clamps the requested champion count to the free slots (max 3 minus existing pad count). Seeds an initial component set if none exists, picks one or two eligible components (those with >1 variant) at random, then for each new champion fills all 16 component-variant bytes from the seed RNG (power-of-two counts use a mask, others use modulo), comparing against existing slots (16-byte memcmp) and retrying up to 3 times to avoid duplicate appearances. Advances *pSeed in place; increments pMonData->pad per added member. Stack-guarded; halts via Fog ErrorManager on null pSeed/pMonData.
 // 1.14d mac: 001d955f
 void __stdcall SEED_RollChampionPack(D2SeedStrc * pSeed, D2MonsterRegionFieldStrc * pMonData, int32_t nNumChampions) {
-    if (!pSeed) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa0);
-      exit(-1);
-    }
-    if (!pMonData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa1);
-      exit(-1);
-    }
+    D2_ASSERT(pSeed, 0xa0);
+    D2_ASSERT(pMonData, 0xa1);
 
     D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pMonData->nClassId);
     if (!pMonStats2) {

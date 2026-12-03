@@ -467,10 +467,7 @@ void __fastcall TXT_AllocTxt_monstats(D2PoolManagerStrc * pMemory) {
       DataTbls::DATATBLS_SwapTableRecords(aSwapFields, sgtDataTable.nTxtMonStatsSize, sgtDataTable.pTxtMonStats, 0x1a8);
     }
 #endif
-    if (sgtDataTable.nTxtMonStatsSize >= 0x7fff) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21c);
-      exit(-1);
-    }
+    D2_ASSERT(!(sgtDataTable.nTxtMonStatsSize >= 0x7fff), 0x21c);
 
     MONSTERTBLS_FreeTransformArrays();
     MONSTERTBLS_AllocateTransformArrays(sgtDataTable.nTxtMonStatsSize);
@@ -624,10 +621,7 @@ void Unreferenced_00653d30() {
 }
 
 void __stdcall MONSTER_SetVelocityByIndex(int32_t nMonStatsId, int16_t nVelocity) {
-    if (!sgtDataTable.pTxtMonStats) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ef);
-      exit(-1);
-    }
+    D2_ASSERT(sgtDataTable.pTxtMonStats, 0x2ef);
     if (!(nMonStatsId >= 0 && nMonStatsId < sgtDataTable.nTxtMonStatsSize)) {
       return;
     }
@@ -1357,10 +1351,7 @@ D2MonItemPercentTxt * __stdcall DATATBLS_GetMonItemPercentTxtRecord(int32_t nRec
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dc);
       exit(-1);
     } else {
-      if (!(pMonItemPercentTxt + nRecordId)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dd);
-        exit(-1);
-      }
+      D2_ASSERT(pMonItemPercentTxt + nRecordId, 0x6dd);
 
       return pMonItemPercentTxt + nRecordId;
     }
@@ -1456,10 +1447,7 @@ void __fastcall TXT_AllocTxt_superuniques(D2PoolManagerStrc * pMemory) {
     }
 
     for (int i = 0; i < (int)(sizeof(sgtDataTable.aTxtSuperUniquesHardcoded) / sizeof(sgtDataTable.aTxtSuperUniquesHardcoded[0])); i++) {
-      if ((uint16_t)sgtDataTable.aTxtSuperUniquesHardcoded[i] == 0xffff) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x782);
-        exit(-1);
-      }
+      D2_ASSERT((uint16_t)sgtDataTable.aTxtSuperUniquesHardcoded[i] != 0xffff, 0x782);
     }
 }
 
@@ -1577,18 +1565,9 @@ void __fastcall TXT_AllocTxt_hireling(D2PoolManagerStrc * pMemory) {
       sgtDataTable.pTxtHireling[nCounter].nNameFirst = D2Lang::StrTable::strtable::STRTABLE_LookupString((uint8_t*)sgtDataTable.pTxtHireling[nCounter].namefirst, &pwStrLookup);
       sgtDataTable.pTxtHireling[nCounter].nNameLast = D2Lang::StrTable::strtable::STRTABLE_LookupString((uint8_t*)sgtDataTable.pTxtHireling[nCounter].namelast, &pwStrLookup);
       if (bIsExpansion) {
-        if (sgtDataTable.pTxtHireling[nCounter].nNameFirst <= 0) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x816);
-          exit(-1);
-        }
-        if (sgtDataTable.pTxtHireling[nCounter].nNameLast <= sgtDataTable.pTxtHireling[nCounter].nNameFirst) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x817);
-          exit(-1);
-        }
-        if (sgtDataTable.pTxtHireling[nCounter].id >= 0x100) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x818);
-          exit(-1);
-        }
+        D2_ASSERT(!(sgtDataTable.pTxtHireling[nCounter].nNameFirst <= 0), 0x816);
+        D2_ASSERT(!(sgtDataTable.pTxtHireling[nCounter].nNameLast <= sgtDataTable.pTxtHireling[nCounter].nNameFirst), 0x817);
+        D2_ASSERT(!(sgtDataTable.pTxtHireling[nCounter].id >= 0x100), 0x818);
       }
 
       if (sgtDataTable.pTxtHireling[nCounter].id < 0x100) {
@@ -2518,10 +2497,7 @@ void __fastcall TXT_AllocTxt_MonEquip(D2PoolManagerStrc * pMemory) {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     sgtDataTable.pTxtMonEquip = (D2MonEquipTxt*)DataTbls::CompileTxt(pMemory, "monequip", monequip, &sgtDataTable.nTxtMonEquipSize, 0x1c);
-    if (!(sgtDataTable.nTxtMonEquipSize < 0x7fff)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd1c);
-      exit(-1);
-    }
+    D2_ASSERT(sgtDataTable.nTxtMonEquipSize < 0x7fff, 0xd1c);
 
     for (int nMonStatsId = 0; nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize; nMonStatsId++) {
       sgtDataTable.pTxtMonStats[nMonStatsId].nMonEquipId = -1;

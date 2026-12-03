@@ -3848,10 +3848,7 @@ int __stdcall NPCMENU_ShowSelectedDialogOption() {
       uint16_t wDialogStringId;
       int nMessageIndex = Dialog::DIALOG_GetSelectedIndex(gNpcMenuState.pGossipDialog) - nDialogBaseOffset;
       pOverheadText = Text::TEXT_GetOverheadGlobalPointer();
-      if (!pOverheadText) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x710);
-        exit(-1);
-      }
+      D2_ASSERT(pOverheadText, 0x710);
 
       wDialogStringId = D2Common::Text::TEXT_GetMessageByIndex(pOverheadText, nMessageIndex);
       gNpcMenuState.nScrollCompleteMode = wDialogStringId;
@@ -4089,10 +4086,7 @@ int __stdcall NPCMENU_CainIdentifyOptionCallback() {
       Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
       gNpcMenuState.pInteractionDialog = 0;
     }
-    if (gNpcMenuState.pTransactionWaitDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa2d);
-      exit(-1);
-    }
+    D2_ASSERT(!(gNpcMenuState.pTransactionWaitDialog), 0xa2d);
 
     sDialogPos.x = 0;
     sDialogPos.y = 0;
@@ -4326,10 +4320,7 @@ void __stdcall NPCMENU_Cleanup() {
 
 // 1.14d mac: 000c6570
 void __fastcall NPCMENU_SetTransactionMode(D2GSPacketSrv0x50 * pMsg) {
-    if (!pMsg) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfc6);
-      exit(-1);
-    }
+    D2_ASSERT(pMsg, 0xfc6);
     if (!(pMsg->nMessageType == 3 && gNpcMenuState.bInteractingWithNpc)) {
       return;
     }
@@ -4472,10 +4463,7 @@ void __stdcall NPCMENU_ExecuteShopTransaction(int32_t bSkipConfirm, uint8_t byMo
 
       GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(byTransactionCmd, gNpcMenuState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, (uint32_t)eItemAnimMode, nDialogStrIdx);
     }
-    if (gNpcMenuState.pTransactionWaitDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11b6);
-      exit(-1);
-    }
+    D2_ASSERT(!(gNpcMenuState.pTransactionWaitDialog), 0x11b6);
 
     sDialogPos.x = 0;
     sDialogPos.y = 0;
@@ -4834,10 +4822,7 @@ BOOL __stdcall NPCMENU_ConfirmTransactionCallback() {
       }
 
       GAME::Select::ClearSelectedUnit();
-      if (gNpcMenuState.eNpcUiState == NPCUI_CONFIRM_TRANSACTION) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14f9);
-        exit(-1);
-      }
+      D2_ASSERT(gNpcMenuState.eNpcUiState != NPCUI_CONFIRM_TRANSACTION, 0x14f9);
     }
 
     return 1;
@@ -4859,10 +4844,7 @@ int __stdcall NPCMENU_ConfirmTransactionReturn() {
 
 // 1.14d mac: 000c80e7
 void __stdcall NPCMENU_ShowTransactionConfirmDialog() {
-    if (gNpcMenuState.pTransactionConfirmDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x151b);
-      exit(-1);
-    }
+    D2_ASSERT(!(gNpcMenuState.pTransactionConfirmDialog), 0x151b);
 
     gNpcMenuState.eNpcUiState = NPCUI_CONFIRM_TRANSACTION;
     gNpcMenuState.pTransactionConfirmDialog = Dialog::AllocDialogStrc(Cursor::GetMouseX(), Cursor::GetMouseY(), NPCMENU_ConfirmTransactionReturn, nullptr, 0, 1, 1, 0, 0, 0, 1);
@@ -5428,10 +5410,7 @@ void __fastcall NPCMENU_HandlePlayerInteractionEnd(D2UnitStrc * pUnit) {
         if (pCurrentSpeech->field5_0x11 == 1) {
           pCurrentSpeech->field5_0x11 = false;
           pPlayer = UNIT::Player::GetPlayerUnit_UI();
-          if (!pPlayer) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfab);
-            exit(-1);
-          }
+          D2_ASSERT(pPlayer, 0xfab);
 
           NPCMENU_SelectRandomDialogOption(pCurrentSpeech);
         }
@@ -5843,10 +5822,7 @@ int __stdcall NPCMENU_TradeDrawCallback() {
 
 // 1.14d mac: 000c92be
 void __stdcall NPCMENU_OpenInteractionDialog() {
-    if (gNpcMenuState.pInteractionDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc74);
-      exit(-1);
-    }
+    D2_ASSERT(!(gNpcMenuState.pInteractionDialog), 0xc74);
 
     if (!NPCMENU_GetInteractedNpcInline()) {
       NPCMENU_CloseAndResetAll();
@@ -5983,10 +5959,7 @@ int __stdcall NPCMENU_GetCurrentMenuId() {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd55);
       exit(-1);
     } else {
-      if (UI::npcmenu::gNpcMenuState.eNpcUiState == 8) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd56);
-        exit(-1);
-      }
+      D2_ASSERT(UI::npcmenu::gNpcMenuState.eNpcUiState != 8, 0xd56);
 
       UI::npcmenu::gNpcMenuState.eNpcUiState = NPCUI_SHOP;
       UI::Inv::INV_ExitIdentifyMode();
@@ -6005,10 +5978,7 @@ void __stdcall NPCMENU_ShowMainMenuDialog() {
       NPCMENU_CloseAndResetAll();
       return;
     }
-    if (gNpcMenuState.pMainMenuDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd69);
-      exit(-1);
-    }
+    D2_ASSERT(!(gNpcMenuState.pMainMenuDialog), 0xd69);
 
     POINT ptDialogPos;
     ptDialogPos.x = 0;
@@ -6068,10 +6038,7 @@ void __stdcall NPCMENU_OpenInteraction(D2UnitStrc * pUnit) {
     gNpcMenuState.nPlayerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
     ui::UI_CloseActivePanels(0, 0);
     GAME::Game::UI_ResetInputState();
-    if (gNpcMenuState.bInteractingWithNpc && UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdc9);
-      exit(-1);
-    }
+    D2_ASSERT(!(gNpcMenuState.bInteractingWithNpc && UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER)), 0xdc9);
 
     SetInteractedUnitInfo(pUnit);
     if (gNpcMenuState.bInteractingWithNpc) {
@@ -6318,10 +6285,7 @@ void __stdcall NPCMENU_HandleTradeAccepted() {
         D2UnitStrc* pTradeItem;
         gNpcMenuState.eNpcUiState = NPCUI_TRANSACTION_ACCEPTED;
         Inv::INV_SetIdentifyMode();
-        if (gNpcMenuState.pTradeErrorDialog) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1399);
-          exit(-1);
-        }
+        D2_ASSERT(!(gNpcMenuState.pTradeErrorDialog), 0x1399);
         if (gNpcMenuState.nTransactionType == 2) {
           pPlayerUnit_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pPlayerInv);
           if (gNpcMenuState.nPreviousGold == 1 && pPlayerUnit_lcl) {
@@ -6380,10 +6344,7 @@ void __stdcall NPCMENU_HandleTradeRejected() {
         }
 
         gNpcMenuState.eNpcUiState = NPCUI_TRADE_REJECTED;
-        if (gNpcMenuState.pTradeErrorDialog) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1413);
-          exit(-1);
-        }
+        D2_ASSERT(!(gNpcMenuState.pTradeErrorDialog), 0x1413);
 
         gNpcMenuState.pTradeErrorDialog = Dialog::AllocDialogStrc(Cursor::GetMouseX(), Cursor::GetMouseY(), NPCMENU_GetCurrentMenuId, 0, 0, 1, 1, 0, 0, 0, 1);
         Dialog::DIALOG_SetHighlightStyle(gNpcMenuState.pTradeErrorDialog, 1);
@@ -6471,10 +6432,7 @@ void __stdcall NPCMENU_ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechId
     uint32_t dwFontArg;
     int32_t nAddStringEnabled;
     int32_t nErrorLine;
-    if (gNpcMenuState.pGossipDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76f);
-      exit(-1);
-    }
+    D2_ASSERT(!(gNpcMenuState.pGossipDialog), 0x76f);
 
     sDialogPos.x = 0;
     sDialogPos.y = 0;
@@ -6551,10 +6509,7 @@ void __stdcall NPCMENU_ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechId
 // void __stdcall, one stack argument (RET 4).
 void __stdcall NPCMENU_ShowNpcActionConfirmDialog(uint16_t nTitleStringId) {
     POINT sDialogPos;
-    if (gNpcMenuState.pActionConfirmDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7d7);
-      exit(-1);
-    }
+    D2_ASSERT(!(gNpcMenuState.pActionConfirmDialog), 0x7d7);
 
     sDialogPos.x = 0;
     sDialogPos.y = 0;
@@ -7362,10 +7317,7 @@ void __fastcall UI_HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnit
     }
 
     pOverheadTextPtr = Text::TEXT_GetOverheadGlobalPointer();
-    if (!pOverheadTextPtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 4192);
-      exit(-1);
-    }
+    D2_ASSERT(pOverheadTextPtr, 4192);
 
     nMessage = D2Common::Text::OVERHEAD_GetMessageType0(pOverheadTextPtr, 0);
     nLine = pNpcUnit->nClassId;

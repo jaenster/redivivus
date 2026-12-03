@@ -391,10 +391,7 @@ void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * w
             *wszDst = L'\0';
             return;
           }
-          if (!pFmtSpecPos) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10d);
-            exit(-1);
-          }
+          D2_ASSERT(pFmtSpecPos, 0x10d);
 
           switch (wszFmtBuf[2]) {
             case L'd':

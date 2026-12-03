@@ -613,14 +613,8 @@ void __fastcall HandleIncoming0x89(int32_t nEventId) {
 }; D2_STATIC_GUARD(CLIENT_QuestEventHandlers, "D2Client::Source::ClientEngine::HandleIncoming0x89::CLIENT_QuestEventHandlers");
     static uint32_t gdwDenOfEvilEventFlags; D2_STATIC_GUARD_BSS(gdwDenOfEvilEventFlags, "D2Client::Source::ClientEngine::HandleIncoming0x89::gdwDenOfEvilEventFlags");
 
-    if (!(nEventId < 0x20)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d9);
-      exit(-1);
-    }
-    if (!(nEventId < 0x14)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1da);
-      exit(-1);
-    }
+    D2_ASSERT(nEventId < 0x20, 0x1d9);
+    D2_ASSERT(nEventId < 0x14, 0x1da);
 
     gdwDenOfEvilEventFlags |= 1 << D2_SHIFT_COUNT(nEventId);
     if (!CLIENT_QuestEventHandlers[nEventId]) {
@@ -1010,10 +1004,7 @@ int __fastcall ROOM_GetLevelLightColor(D2RoomStrc * pRoom, char * pRed, char * p
 
 // 1.14d mac: 0007fc76
 void __fastcall DenOfEvilLight(D2RoomStrc * pRoom) {
-    if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x344);
-      exit(-1);
-    }
+    D2_ASSERT(pRoom, 0x344);
 
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
     if (!(eLevelId == LEVEL_DenOfEvil && ::DenOfEvilLight)) {

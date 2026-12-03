@@ -287,10 +287,7 @@ void __fastcall SetRadiusY(D2LightMapStrc * pLightMap, int32_t nValue) {
     if (nValue >= 0x12) {
       nValue = 0x12;
     }
-    if (!pLightMap) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x131);
-      exit(-1);
-    }
+    D2_ASSERT(pLightMap, 0x131);
 
     pLightMap->nRadiusY = nValue * 8;
 }
@@ -303,10 +300,7 @@ void __fastcall LIGHTMAP_SetRadius(D2LightMapStrc * pLightMap, int32_t nDiameter
     if (nDiameter >= 0x12) {
       nDiameter = 0x12;
     }
-    if (!pLightMap) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141);
-      exit(-1);
-    }
+    D2_ASSERT(pLightMap, 0x141);
     if (nDiameter >= 0x12) {
       nDiameter = 0x12;
     }
@@ -327,10 +321,7 @@ void __fastcall LIGHTMAP_SetRadius(D2LightMapStrc * pLightMap, int32_t nDiameter
 
 // 1.14d mac: 00060a84
 int32_t __fastcall GetRadiusX(D2LightMapStrc * pLightMap) {
-    if (!pLightMap) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x155);
-      exit(-1);
-    }
+    D2_ASSERT(pLightMap, 0x155);
 
     return pLightMap->nRadiusX >> 3;
 }
@@ -341,10 +332,7 @@ int Unreferenced_00474380() {
 
 // 1.14d mac: 00060ac7
 void __fastcall SetRGB(D2LightMapStrc * pLightMap, uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
-    if (!pLightMap) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x167);
-      exit(-1);
-    }
+    D2_ASSERT(pLightMap, 0x167);
 
     pLightMap->nRed = nRed;
     pLightMap->nGreen = nGreen;
@@ -365,10 +353,7 @@ void __fastcall FreeLightMap(D2LightMapStrc * pLightMap) {
     do {
       if (pDVar1) {
         if (pDVar1 == pLightMap) {
-          if (!pDVar1) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17a);
-            exit(-1);
-          }
+          D2_ASSERT(pDVar1, 0x17a);
           if (pPrevLightMap) {
             pPrevLightMap->pPrev = pDVar1->pPrev;
           } else {
@@ -400,10 +385,7 @@ void __fastcall LIGHTMAP_ValidateAndReset(D2LightMapStrc * pLightMap) {
     } else {
       pLightMap->bFading = 1;
       pLightMap->nRadiusY = 0;
-      if (pLightMap->nLightType == 2) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 400);
-        exit(-1);
-      }
+      D2_ASSERT(pLightMap->nLightType != 2, 400);
 
       return;
     }
@@ -926,10 +908,7 @@ static void LIGHTMAP_ApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
 
     int32_t nUnitX;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x414);
-      exit(-1);
-    }
+    D2_ASSERT(pRoom, 0x414);
 
     {
       eCollisionFlags eCollision;
@@ -1001,16 +980,10 @@ static void LIGHTMAP_ApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
           nYBuffer++;
         } while (nCellRight <= nRadiusCells);
       }
-      if (pLightMap->bPixelMapReady) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x454);
-        exit(-1);
-      }
+      D2_ASSERT(!(pLightMap->bPixelMapReady), 0x454);
 
       pDstPixel = (uint32_t*)pLightMap->pPixelMap;
-      if (!pDstPixel) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x455);
-        exit(-1);
-      }
+      D2_ASSERT(pDstPixel, 0x455);
       if (nCellSpan >= 0) {
         nCellSpan++;
         pSrcCell = gLightMapBuffer + (0x20 - (pLightMap->nRadiusX >> 3)) * 0x41;
@@ -1055,15 +1028,9 @@ static void LIGHTMAP_ApplyLightWithPixelMap(D2LightMapStrc * pLightMap) {
       return;
     }
 
-    if (!pLightMap->pPixelMap) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47e);
-      exit(-1);
-    }
+    D2_ASSERT(pLightMap->pPixelMap, 0x47e);
 
-    if (!pLightMap->bPixelMapReady) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47f);
-      exit(-1);
-    }
+    D2_ASSERT(pLightMap->bPixelMapReady, 0x47f);
 
     int nScale = (pLightMap->nGamma << 0x10) / pLightMap->nRadiusX;
     int* pPixelData = pLightMap->pPixelMap;
@@ -1305,10 +1272,7 @@ void __fastcall ACTCALLBACKFN(D2RoomStrc * pRoom) {
           int32_t nUnitGUID = pLightMap->nUnitGUID;
           pUnit = pLightMap->bServerSideUnit ? UNIT::CUnit::UNITS_FindServerSideUnit(nUnitGUID, pLightMap->eUnitType) : UNIT::CUnit::UNITS_FindClientSideUnit(nUnitGUID, pLightMap->eUnitType);
         }
-        if (!pUnit) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x591);
-          exit(-1);
-        }
+        D2_ASSERT(pUnit, 0x591);
 
         D2RoomStrc* pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
         if (pUnitRoom != pRoom) {

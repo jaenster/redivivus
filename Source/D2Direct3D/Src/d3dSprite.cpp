@@ -211,10 +211,7 @@ static int32_t __stdcall RENDERER_DIRECT3D_UploadTextureToCache(D2D3DSpriteInfoS
     int nPalette;
     D3DTextureCacheNodeStrc* pIMipLevel;
     DC6Block* pDC6Block = pTexInfo->pSprite->pDC6Block;
-    if (!pDC6Block) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11e);
-      exit(-1);
-    }
+    D2_ASSERT(pDC6Block, 0x11e);
 
     D2GfxCellNodeStrc* pCellNode = (D2GfxCellNodeStrc*)D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockPixelData(pDC6Block);
     int32_t nOrigMode = nMode;
@@ -313,14 +310,8 @@ static int32_t __stdcall RENDERER_DIRECT3D_UploadTextureToCache(D2D3DSpriteInfoS
           case 3:
             D2CMP::SRC::CelCmp::CELCMP_DrawCelFrame(pTexInfo->pSprite, 1 - pTexInfo->nOffsetX, pTexInfo->nTexHeight - pTexInfo->nOffsetY - 2, 0, 0, pcSrcPixel, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, nullptr);
           pbPixelData = (uint8_t*)gpD3DTextureSpritePoolMemory1;
-          if (!gpD3DTextureSpritePoolMemory1) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19a);
-            exit(-1);
-          }
-          if (pTexInfo->nTexArea > 0x10000) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19b);
-            exit(-1);
-          }
+          D2_ASSERT(gpD3DTextureSpritePoolMemory1, 0x19a);
+          D2_ASSERT(!(pTexInfo->nTexArea > 0x10000), 0x19b);
 
           memset(gpD3DTextureSpritePoolMemory1, 0, pTexInfo->nTexArea);
           nTexWidth = pTexInfo->nTexWidth;
@@ -357,10 +348,7 @@ static int32_t __stdcall RENDERER_DIRECT3D_UploadTextureToCache(D2D3DSpriteInfoS
           if (dwHResult) {
             DIRECTD3D_LogError("Failed to lock memory surface", dwHResult);
           }
-          if (!((uint8_t)sSurfaceDesc.dwFlags & 8)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c0);
-            exit(-1);
-          }
+          D2_ASSERT((uint8_t)sSurfaceDesc.dwFlags & 8, 0x1c0);
 
           RENDERER_D3D_ConvertPalettedTo16Bit(pbPixelData, (uint16_t*)sSurfaceDesc.lpSurface, pTexInfo->nTexWidth, pTexInfo->nTexHeight, sSurfaceDesc.lPitch >> 1, pTexInfo->nTexHeight);
           dwHResult = pDestSurface_00->Unlock(nullptr);
@@ -825,10 +813,7 @@ static BOOL __stdcall RENDERER_D3D_ClipSpriteToRect(D2D3DSpriteInfoStrc * pSprit
         pClip->nDrawHeight = nPosY - pClip->nSkipTop - nTop + 1;
     }
 
-    if (pClip->nDrawHeight <= 0) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45a);
-        exit(-1);
-    }
+    D2_ASSERT(!(pClip->nDrawHeight <= 0), 0x45a);
     return FALSE;
 }
 
@@ -927,17 +912,11 @@ void __fastcall DebugFillBackBuffer(int nPosX, int nPosY) {
 
 void __stdcall RENDERER_D3D_InitializeTexturePools() {
     int32_t nErrorLine;
-    if (gpD3DTextureSpritePoolMemory0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x55);
-      exit(-1);
-    }
+    D2_ASSERT(!(gpD3DTextureSpritePoolMemory0), 0x55);
 
     {
       DWORD dwHResult;
-      if (gpD3DTextureSpritePoolMemory1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x56);
-        exit(-1);
-      }
+      D2_ASSERT(!(gpD3DTextureSpritePoolMemory1), 0x56);
 
       gpD3DTextureSpritePoolMemory0 = (uint8_t*)D2_ALLOC_AT(0x10000, ".\\Src\\d3dSprite.cpp", 0x57);
       gpD3DTextureSpritePoolMemory1 = D2_ALLOC_AT(0x10000, ".\\Src\\d3dSprite.cpp", 0x58);
@@ -952,10 +931,7 @@ void __stdcall RENDERER_D3D_InitializeTexturePools() {
           exit(-1);
         } else {
           nErrorLine = RENDERER_D3D_CreateSystemMemoryTexture(gD3DGenericTextureCache.apSpriteSurfaces + 2, gD3DGenericTextureCache.apSpriteTextures + 2, 0x20, 0x20);
-          if (!nErrorLine) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 100);
-            exit(-1);
-          }
+          D2_ASSERT(nErrorLine, 100);
 
           D3DVERTEXBUFFERDESC sVBDesc = {0};
           sVBDesc.dwSize = 0x10;

@@ -177,3 +177,5 @@ void __fastcall StubHook2_Unref_004095d0(int32_t nReserved);
 // 1 internal function (defined in .cpp)
 
 } // namespace Fog::Src::ErrorManager
+
+#include "Source/Fog/D2Assert.h"

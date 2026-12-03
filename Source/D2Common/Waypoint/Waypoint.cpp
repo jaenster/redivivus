@@ -197,10 +197,7 @@ uint32_t __stdcall CheckWaypoint(D2WaypointStrc * pWaypoint, uint16_t nWaypointI
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xde);
       exit(-1);
     } else {
-      if (!(nWaypointId < 112)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe1);
-        exit(-1);
-      }
+      D2_ASSERT(nWaypointId < 112, 0xe1);
 
       return (uint32_t)(pWaypoint->aWaypointBits[aaWaypointsBitMasks[nWaypointId][0] - 1] & aaWaypointsBitMasks[nWaypointId][1]);
     }
@@ -215,10 +212,7 @@ void __stdcall EnableWaypoint(D2WaypointStrc * pWaypoint, uint16_t nWaypointId) 
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xee);
       exit(-1);
     } else {
-      if (!(nWaypointId < 0x70)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf1);
-        exit(-1);
-      }
+      D2_ASSERT(nWaypointId < 0x70, 0xf1);
 
       pWaypoint->aWaypointBits[aaWaypointsBitMasks[nWaypointId][0] - 1] |= aaWaypointsBitMasks[nWaypointId][1];
       return;
@@ -241,10 +235,7 @@ D2WaypointStrc * __stdcall Alloc(D2PoolManagerStrc * pMemory) {
 BOOL __fastcall WAYPOINT_UpgradeSignature(D2WaypointStrc * pWaypoint) {
     uint16_t wSignature = pWaypoint->nSignature;
     if (wSignature != 0x102) {
-      if (wSignature && wSignature != 0x101) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x113);
-        exit(-1);
-      }
+      D2_ASSERT(!(wSignature && wSignature != 0x101), 0x113);
 
       pWaypoint->nSignature = 0x102;
       return 0;
@@ -258,10 +249,7 @@ BOOL __fastcall WAYPOINT_UpgradeSignature(D2WaypointStrc * pWaypoint) {
 void __stdcall Free(D2PoolManagerStrc * pMemory, D2WaypointStrc * pWaypoint) {
     uint16_t nSignature = pWaypoint->nSignature;
     if (nSignature != 0x102) {
-      if (nSignature && nSignature != 0x101) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x113);
-        exit(-1);
-      }
+      D2_ASSERT(!(nSignature && nSignature != 0x101), 0x113);
 
       pWaypoint->nSignature = 0x102;
     }
@@ -274,10 +262,7 @@ void __stdcall CopyWaypointBits(D2WaypointStrc * pWaypoint, uint8_t * nWaypointB
     *pWaypoint = *(D2WaypointStrc*)nWaypointBits;
     uint16_t nSignature = pWaypoint->nSignature;
     if (nSignature != 0x102) {
-      if (nSignature && nSignature != 0x101) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x113);
-        exit(-1);
-      }
+      D2_ASSERT(!(nSignature && nSignature != 0x101), 0x113);
 
       pWaypoint->nSignature = 0x102;
       memset(pWaypoint, 0, sizeof(*pWaypoint));
@@ -290,10 +275,7 @@ void __stdcall CopyWaypointBits(D2WaypointStrc * pWaypoint, uint8_t * nWaypointB
 void __stdcall CopyWaypoint(D2WaypointStrc * pWaypoint, D2WaypointStrc * pEntry) {
     uint16_t nSignature = pWaypoint->nSignature;
     if (nSignature != 0x102) {
-      if (nSignature && nSignature != 0x101) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x113);
-        exit(-1);
-      }
+      D2_ASSERT(!(nSignature && nSignature != 0x101), 0x113);
 
       pWaypoint->nSignature = 0x102;
     }

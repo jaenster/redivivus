@@ -149,10 +149,7 @@ BOOL __fastcall CheckIfFileExists(D2PoolManagerStrc * pMemory, char * szFilename
 // Provenance: 1.14d asm 00516e84..00516ea6.
 // 1.14d mac: 002b65dc
 void __fastcall D2FILE_CloseFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile) {
-    if (!pFile) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49);
-      exit(-1);
-    }
+    D2_ASSERT(pFile, 0x49);
 
     Fog::Source::SFile::ERRORMANAGER_FCloseFile(pFile);
 }
@@ -180,10 +177,7 @@ DWORD __fastcall D2FILE_GetFileSize(D2PoolManagerStrc * pMemory, D2MPQFileStrc *
 // 1.14d mac: 002b66d5
 DWORD __fastcall D2FILE_SeekFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile, int32_t nDistanceToMove, int * pnNewPos, DWORD dwMoveMethod) {
     char szArchivePath[260];
-    if (!pFile) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70);
-      exit(-1);
-    }
+    D2_ASSERT(pFile, 0x70);
 
     DWORD nNewPos = Fog::Source::SFile::SFILE_SetFilePointerThunk(pFile, nDistanceToMove, pnNewPos, dwMoveMethod);
     if (nNewPos != -1) {
@@ -200,10 +194,7 @@ DWORD __fastcall D2FILE_SeekFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pF
 void __fastcall D2FILE_ReadFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile, void * pBuffer, uint32_t nBytesToRead) {
     uint32_t nBytesRead;
     char szArchivePath[260];
-    if (!pFile) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87);
-      exit(-1);
-    }
+    D2_ASSERT(pFile, 0x87);
 
     int bReadOk = Fog::Source::SFile::ERRORMANAGER_FReadFile(pFile, pBuffer, nBytesToRead, &nBytesRead, (LPOVERLAPPED)0x0, nullptr, 0);
     if (!bReadOk) {
@@ -211,10 +202,7 @@ void __fastcall D2FILE_ReadFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFi
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
       exit(-1);
     }
-    if (nBytesToRead != nBytesRead) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x92);
-      exit(-1);
-    }
+    D2_ASSERT(nBytesToRead == nBytesRead, 0x92);
 }
 
 void __stdcall D2FILE_ReadFile_HaltTail(int nLine) {
@@ -226,10 +214,7 @@ uint32_t __fastcall D2FILE_OpenAndReadFile(D2PoolManagerStrc * pMemory, char * s
     D2MPQFileStrc* pFile;
     CheckIfFileExists(pMemory, szText, &pFile, 0);
     DWORD dwFileSize = D2FILE_GetFileSize(pMemory, pFile, (LPDWORD)0x0);
-    if (nBufSize < dwFileSize) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
-      exit(-1);
-    }
+    D2_ASSERT(!(nBufSize < dwFileSize), 0xa5);
 
     D2FILE_ReadFile(pMemory, pFile, pBuffer, nBufSize);
     D2FILE_CloseFile(pMemory, pFile);
@@ -3186,10 +3171,7 @@ uint32_t __fastcall CRC32_Calculate(uint8_t * pbData, int nLen) {
     0x6e1520c0
 }; D2_STATIC_GUARD(CRC32_LookupTable, "D2Hell::CRC32_Calculate::CRC32_LookupTable");
 
-    if (!nLen) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40);
-      exit(-1);
-    }
+    D2_ASSERT(nLen, 0x40);
 
     uint32_t uCRC = -1;
     do {

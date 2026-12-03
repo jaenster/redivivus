@@ -12,10 +12,7 @@
 namespace D2Client::Lng {
 
 BOOL __stdcall LNG_FormatErrorMessageWithFallback(DWORD dwErrorCode, char * szBuffer, DWORD dwBufferSize) {
-    if (!ghLngLibrary) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81);
-      exit(-1);
-    }
+    D2_ASSERT(ghLngLibrary, 0x81);
 
     uint32_t bFormatted = Storm::Source::SErr::SErrGetErrorStr(dwErrorCode, szBuffer, dwBufferSize);
     if (!bFormatted) {

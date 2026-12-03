@@ -3084,10 +3084,7 @@ uint16_t * __fastcall UI_AppendColorCodeToString(uint16_t * wszText, int nColor)
     uint16_t wszDigit[4];
     char szDigit[4];
     int32_t nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
-    if (nLength >= 500) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x36c);
-      exit(-1);
-    }
+    D2_ASSERT(!(nLength >= 500), 0x36c);
 
     uint16_t* pColorCode = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pColorCode);
@@ -3105,10 +3102,7 @@ uint16_t * __fastcall UI_RemoveColorCodesFromString(uint16_t * wszText) {
     uint16_t* wszMatch;
     int32_t nRemainingLength;
     int32_t nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
-    if (!(nLength < 500)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37f);
-      exit(-1);
-    }
+    D2_ASSERT(nLength < 500, 0x37f);
 
     {
       uint16_t* wszColorCode;
@@ -3133,10 +3127,7 @@ uint16_t * __fastcall UI_WrapStringWithColorCodes(uint16_t * wszText, int nStart
     if (*wszText != L'\0') {
       int32_t nLength;
       nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
-      if (nLength >= 500) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39a);
-        exit(-1);
-      }
+      D2_ASSERT(!(nLength >= 500), 0x39a);
 
       wszBuffer[0] = L'\0';
       for (int i = 1; i < 512; i++) {
@@ -3448,10 +3439,7 @@ void __fastcall UI_FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszT
 
       AppendAsWideChar(&__frame0.wszGoldName, nColorCode);
       nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(&__frame0.wszGoldName);
-      if (!(nStrLen < nMaxLength)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5e0);
-        exit(-1);
-      }
+      D2_ASSERT(nStrLen < nMaxLength, 0x5e0);
 
       D2Lang::Unicode::UNISYS::STRING_CopyWideString(pTmpStr, &__frame0.wszGoldName);
       return;
@@ -3467,10 +3455,7 @@ void __fastcall UI_FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszT
 
       AppendAsWideChar(&__frame0.wszItemName, nColorCode);
       nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(&__frame0.wszItemName);
-      if (!(nStrLen < nMaxLength)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5eb);
-        exit(-1);
-      }
+      D2_ASSERT(nStrLen < nMaxLength, 0x5eb);
 
       D2Lang::Unicode::UNISYS::STRING_CopyWideString(pTmpStr, &__frame0.wszItemName);
       return;
@@ -4070,10 +4055,7 @@ static void UI_SetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndi
 
 // 1.14d mac: 000f8f5e
 BOOL __fastcall GetUIFlag(eD2UIvars eUI) {
-    if (eUI >= UI_RECIPESCROLL + 1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc34);
-      exit(-1);
-    }
+    D2_ASSERT(!(eUI >= UI_RECIPESCROLL + 1), 0xc34);
 
     return (&Draw::GFX_bShowUIFlag.Game)[eUI];
 }
@@ -4090,10 +4072,7 @@ static uint32_t UI_HandleKeyInputAndDismiss(int32_t nKeyAction, int32_t nUIFlagT
     uint32_t bTextScrolling;
     BOOL bGotInteractGuid;
     int32_t nInteractGuid;
-    if (gnUIFlagCount != 0x26) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
-      exit(-1);
-    }
+    D2_ASSERT(gnUIFlagCount == 0x26, 0x1397);
 
     eD2UIvars eCurrentUI;
     eCurrentUI = UI_GAME;
@@ -5738,14 +5717,8 @@ void __fastcall UI_UnregisterHandlersForPanel(eD2UIvars ePanel) {
 // 1.14d mac: 000f4df0
 DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsSetType, DWORD bAdjustMouse) {
     int iVar1;
-    if (eUI >= 0x26) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13fb);
-      exit(-1);
-    }
-    if (neD2UIvarsSetType > UI_TOGGLE) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13fc);
-      exit(-1);
-    }
+    D2_ASSERT(!(eUI >= 0x26), 0x13fb);
+    D2_ASSERT(!(neD2UIvarsSetType > UI_TOGGLE), 0x13fc);
 
     int iVar2;
     iVar2 = (&Draw::GFX_bShowUIFlag.Game)[eUI];
@@ -5978,10 +5951,7 @@ BOOL __fastcall UI_CloseActivePanels(int32_t bForceAutomap, int32_t bAdjustMouse
     eUI = UI_GAME;
     do {
       if ((&Draw::GFX_bShowUIFlag.Game)[eUI] == 1 && (gnUICloseActivePanelsFlag[eUI] == 1 || bForceAutomap && eUI == UI_AUTOMAP)) {
-        if (UI_RECIPESCROLL < eUI) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13fb);
-          exit(-1);
-        }
+        D2_ASSERT(!(UI_RECIPESCROLL < eUI), 0x13fb);
 
         bClosedAny = Fog::D2CheckExpansionGame();
         if (!((!bClosedAny || (bClosedAny = GAME::Game::CLIENT_CheckExpansion() , !bClosedAny)) && (eUI == UI_HIREICONS || eUI == UI_MERCINV || eUI == UI_RECIPESCROLL))) {

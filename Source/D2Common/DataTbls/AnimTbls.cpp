@@ -73,16 +73,10 @@ void __fastcall ANIMDATA_FreeAnimDataRecord(D2AnimDataStrc * pAnimData) {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 static BOOL __stdcall ANIMDATA_CompareNames(uint32_t * pdwName1, uint32_t * pdwName2) {
     uint32_t nNameLen = D2Hell::SSTR_StringLength((char*)pdwName1);
-    if (!(nNameLen <= 8)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9);
-      exit(-1);
-    }
+    D2_ASSERT(nNameLen <= 8, 0xd9);
 
     nNameLen = D2Hell::SSTR_StringLength((char*)pdwName2);
-    if (!(nNameLen <= 8)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda);
-      exit(-1);
-    }
+    D2_ASSERT(nNameLen <= 8, 0xda);
     if (*pdwName1 != *pdwName2) {
       return 0;
     }
@@ -124,10 +118,7 @@ static D2AnimDataRecordStrc * ANIMDATA_GetRecordByNameHash(LPSTR szCofName) {
       }
 
       nHashValue = D2Hell::SSTR_StringLength(szRecordName->szAnimDataName);
-      if (nHashValue > 8) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda);
-        exit(-1);
-      }
+      D2_ASSERT(!(nHashValue > 8), 0xda);
       if (*(int*)szCofName == *(int*)szRecordName->szAnimDataName && *(int*)(szCofName + 4) == *(int*)(szRecordName->szAnimDataName + 4)) {
         return szRecordName;
       }

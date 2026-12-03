@@ -250,10 +250,7 @@ void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd,
     if (nYEnd == nTop) {
       return;
     }
-    if (!(nYEnd > nTop)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x29);
-      exit(-1);
-    }
+    D2_ASSERT(nYEnd > nTop, 0x29);
 
     RENDERER_GLIDE_SetColorCombine(2);
     RENDERER_GLIDE_SetAlphaBlendMode(4);
@@ -312,10 +309,7 @@ void __fastcall DrawSolidRectAlpha(int32_t nXStart, int32_t nYStart, int32_t nXE
     if (nYEnd == nYStart) {
       return;
     }
-    if (nYEnd <= nYStart) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61);
-      exit(-1);
-    }
+    D2_ASSERT(!(nYEnd <= nYStart), 0x61);
 
     RENDERER_GLIDE_SetColorCombine(2);
     RENDERER_GLIDE_SetAlphaBlendMode(4);
@@ -406,10 +400,7 @@ void __fastcall DrawRect(RECT * pRect, DWORD nPaletteIndex) {
     } else {
       int nXEnd;
       nRectTop = pRect->top;
-      if (!(nRectTop <= pRect->bottom)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xba);
-        exit(-1);
-      }
+      D2_ASSERT(nRectTop <= pRect->bottom, 0xba);
 
       nRectHeight = pRect->right - nRectLeft;
       nRectWidth = pRect->bottom - nRectTop;
@@ -435,14 +426,8 @@ void __fastcall DrawRect(RECT * pRect, DWORD nPaletteIndex) {
 }
 
 void __fastcall DrawRectEx(RECT * pRect, DWORD nPaletteIndex) {
-    if (!(pRect->left <= pRect->right)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdf);
-      exit(-1);
-    }
-    if (!(pRect->top <= pRect->bottom)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe0);
-      exit(-1);
-    }
+    D2_ASSERT(pRect->left <= pRect->right, 0xdf);
+    D2_ASSERT(pRect->top <= pRect->bottom, 0xe0);
 
     int nLeft = D2_MIN(D2_MAX(pRect->left, 0), RENDERER_nWindowWidth - 1);
     int nRight = D2_MIN(D2_MAX(pRect->right, 0), RENDERER_nWindowWidth - 1);
@@ -455,10 +440,7 @@ void __fastcall DrawRectEx(RECT * pRect, DWORD nPaletteIndex) {
     if (nTop == nBottom) {
       return;
     }
-    if (!(nBottom > nTop)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf0);
-      exit(-1);
-    }
+    D2_ASSERT(nBottom > nTop, 0xf0);
 
     Glide::DrawLine(nLeft, nTop, nRight, nTop, (uint8_t)nPaletteIndex, 0xff);
     Glide::DrawLine(nRight, nTop, nRight, nBottom, (uint8_t)nPaletteIndex, 0xff);
@@ -471,10 +453,7 @@ void __fastcall DrawSolidRect(RECT * pRect, BYTE nPaletteIndex) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x100);
       exit(-1);
     } else {
-      if (!(pRect->top <= pRect->bottom)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x101);
-        exit(-1);
-      }
+      D2_ASSERT(pRect->top <= pRect->bottom, 0x101);
 
       Glide::DrawSolidRectEx(pRect->left, pRect->top, pRect->right, pRect->bottom, nPaletteIndex, 5);
       return;

@@ -432,10 +432,7 @@ void __fastcall ClearScreen(BOOL bPartial) {
 
 // Calculates viewport rectangle based on screen panel layout. nScreenPanels=0: full screen. nScreenPanels=1: left half. nScreenPanels=2: right half. When nParam1=0, adds 32-pixel border and adjusts for status bar (47 pixels). When nParam1=1, applies quarter-width offset for panel centering (stored in pOffset).
 static void __thiscall RENDERER_D3D_CalculateViewportRect(int nScreenPanels, RECT * pRect, int * pOffset, int nParam1) {
-    if (!pRect) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
-      exit(-1);
-    }
+    D2_ASSERT(pRect, 0x53);
 
     pRect->left = 0;
     pRect->right = RENDERER_nWindowWidth;
@@ -458,10 +455,7 @@ static void __thiscall RENDERER_D3D_CalculateViewportRect(int nScreenPanels, REC
       }
     } else {
       int nQuarterWidth;
-      if (!pOffset) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x69);
-        exit(-1);
-      }
+      D2_ASSERT(pOffset, 0x69);
 
       nQuarterWidth = RENDERER_nWindowWidth / 4;
       switch (nScreenPanels) {
@@ -736,18 +730,12 @@ static BOOL __stdcall RENDERER_D3D_RenderWallTileWithPerspective(D2TileLibraryEn
     nPosY <<= 13;
     nPosX <<= 13;
     int nDirection = pTile->nDirection;
-    if (nDirection < 0 || nDirection > 9) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x213);
-        exit(-1);
-    }
+    D2_ASSERT(!(nDirection < 0 || nDirection > 9), 0x213);
 
     for (int i = 0; i < pTile->nSubTiles; ++i) {
         int nCol = pTile->pSubTiles[i].nOffsetX >> 5;
         int nHeight = pTile->pSubTiles[i].nOffsetY;
-        if (nCol < 0 || nCol > 4) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21b);
-            exit(-1);
-        }
+        D2_ASSERT(!(nCol < 0 || nCol > 4), 0x21b);
 
         int nX0 = gaD3DWallCornerTable[nDirection][nCol].nX + nPosX;
         int nY0 = gaD3DWallCornerTable[nDirection][nCol].nY + nPosY;

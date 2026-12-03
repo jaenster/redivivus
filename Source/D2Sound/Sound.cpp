@@ -149,10 +149,7 @@ void __stdcall SOUND_InitDirectSound() {
     BOOL BVar2;
     WAVEFORMATEX tSecondaryFormat;
     ULONG aEAXSupportCaps;
-    if (gbDirectSoundCritSecInitialized) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
-      exit(-1);
-    }
+    D2_ASSERT(!(gbDirectSoundCritSecInitialized), 0x53);
 
     InitializeCriticalSection(&gSoundSmpCs);
     gbDirectSoundCritSecInitialized = 1;
@@ -254,10 +251,7 @@ void __stdcall SOUND_InitDirectSound() {
     if (gbDSoundPrimaryBufferMode && gbDirectSoundDelayWorkaround) {
       return;
     }
-    if (gbDirectSoundCritSecInitialized) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
-      exit(-1);
-    }
+    D2_ASSERT(!(gbDirectSoundCritSecInitialized), 0x53);
 
     /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gSoundSmpCs);
     gbDirectSoundCritSecInitialized = 1;

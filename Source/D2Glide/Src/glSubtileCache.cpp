@@ -26,10 +26,7 @@ int __fastcall GLSUBTILE_Initialize(GlSubtileCacheStrc * pCache, int nVramStart,
     pCache->dwEntrySize = dwSubtileSize;
     pCache->nMaxEntries = nEntryCount;
     pCache->pNodes = (GlSubtileCacheNodeStrc*)D2_ALLOC_AT(nEntryCount * sizeof(GlSubtileCacheNodeStrc), ".\\Src\\glSubtileCache.cpp", 0x29);
-    if (!pCache->pNodes) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a);
-      exit(-1);
-    }
+    D2_ASSERT(pCache->pNodes, 0x2a);
 
     memset(pCache->pNodes, 0, nEntryCount * sizeof(GlSubtileCacheNodeStrc));
     for (int i = 0; i <= pCache->nMaxEntries - 1; ++i) {
@@ -145,10 +142,7 @@ static GlSubtileCacheNodeStrc * GLSUBTILE_RemoveNodeByIndex(GlSubtileCacheStrc *
     if (!pHeadNode) {
       return nullptr;
     }
-    if (!pCache->pNodes) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17d);
-      exit(-1);
-    }
+    D2_ASSERT(pCache->pNodes, 0x17d);
 
     GlSubtileCacheNodeStrc* pTargetNode = pCache->pNodes + nNodeIndex;
     if (pTargetNode == pHeadNode) {
@@ -195,10 +189,7 @@ static int GLSUBTILE_AllocateNode(GlSubtileCacheStrc * pCache) {
       }
     }
 
-    if (!pNode) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9d);
-      exit(-1);
-    }
+    D2_ASSERT(pNode, 0x9d);
 
     pCache->pActiveTail->pNext = pNode;
     pNode->pPrev = pCache->pActiveTail;
@@ -220,10 +211,7 @@ void __fastcall GLSUBTILE_PromoteNodeToMRU(GlSubtileCacheStrc * pCache, int nNod
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbb);
       exit(-1);
     } else {
-      if (!(nNodeIndex1Based >= 1)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbc);
-        exit(-1);
-      }
+      D2_ASSERT(nNodeIndex1Based >= 1, 0xbc);
 
       pNode = GLSUBTILE_RemoveNodeByIndex(pCache, nNodeIndex1Based - 1);
       GLSUBTILE_AppendNodeToTail(pCache, pNode);

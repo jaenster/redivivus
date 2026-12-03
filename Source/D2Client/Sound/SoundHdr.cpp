@@ -130,10 +130,7 @@ namespace D2Client::Sound::SoundHdr {
 // 1.14d mac: 0009597c
 static void SOUNDHDR_CompleteAsyncLoad(D2SoundsTxt * pSoundHdr) {
     void* nAddress;
-    if (pSoundHdr->nLoadState != 1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40);
-      exit(-1);
-    }
+    D2_ASSERT(pSoundHdr->nLoadState == 1, 0x40);
 
     nAddress = Fog::Src::AsyncData::ASYNCDATA_GetResult((D2AsyncData_Line0x128*)pSoundHdr->pAsyncData);
     pSoundHdr->pSoundDataBuffer = nAddress;
@@ -347,16 +344,10 @@ void __stdcall TXT_AllocTxt_sounds_soundenviron() {
       {"EAX Air Absorb", FIELDTYPE_INT, 0, 0x54, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    if (pTxtSounds) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfc);
-      exit(-1);
-    }
+    D2_ASSERT(!(pTxtSounds), 0xfc);
 
     {
-      if (pTxtSoundEnviron) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfd);
-        exit(-1);
-      }
+      D2_ASSERT(!(pTxtSoundEnviron), 0xfd);
 
       /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPath, "%s\\sounds.txt", "DATA\\GLOBAL\\EXCEL");
       nLine = 0x101;
@@ -482,10 +473,7 @@ void __fastcall SOUNDHDR_AdjustReferenceCount(int32_t nSoundId, int32_t nDelta) 
 
     for (int i = pSound->nGroupStartIndex; i < pSound->nGroupStartIndex + pSound->Group_Size; i++) {
       D2SoundsTxt* pCurSound = i >= 0 && i < nTxtSoundsSize ? &pSoundsTxt[i] : nullptr;
-      if ((uint32_t)pCurSound->nRefCount <= 0 && nDelta == -1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1dc);
-        exit(-1);
-      }
+      D2_ASSERT(!((uint32_t)pCurSound->nRefCount <= 0 && nDelta == -1), 0x1dc);
 
       pCurSound->nRefCount += nDelta;
     }
@@ -526,10 +514,7 @@ void __fastcall SOUNDHDR_FreeSoundBuffer(int32_t nSoundId) {
     }
 
     D2ClientSoundChannelStrc* pPlaying = GAME::Sound::SOUND_FindPlayingByIdSafe(nSoundId);
-    if (pPlaying) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x259);
-      exit(-1);
-    }
+    D2_ASSERT(!(pPlaying), 0x259);
 
     gnSoundBufferBytesLoaded -= pSound->nSoundDataBytes;
     D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Free(&gpSoundLRUListHead, nSoundId);
@@ -686,10 +671,7 @@ void __fastcall SOUNDHDR_BuildSoundPath(int32_t nSoundId, char * pszOutPath) {
     } else {
       strcat(pszOutPath, "\\SFX\\");
     }
-    if (!(strlen(pszOutPath) + strlen(pSound->Filename) < 0x50)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ab);
-      exit(-1);
-    }
+    D2_ASSERT(strlen(pszOutPath) + strlen(pSound->Filename) < 0x50, 0x3ab);
 
     strcat(pszOutPath, pSound->Filename);
 }
@@ -790,10 +772,7 @@ void __fastcall SOUNDHDR_LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int
 
     if (bForceSync) {
       pSound->pSoundDataBuffer = D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::ReturnZero(), szPath, (uint32_t*)&pSound->nSoundDataBytes, ".\\Sound\\SoundHdr.cpp", 0x301);
-      if (!pSound->pSoundDataBuffer || !pSound->nSoundDataBytes) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x302);
-        exit(-1);
-      }
+      D2_ASSERT(!(!pSound->pSoundDataBuffer || !pSound->nSoundDataBytes), 0x302);
 
       gnSoundBufferBytesLoaded += pSound->nSoundDataBytes;
       SOUNDHDR_UpdateLRUTimestamp(nSoundId);
@@ -1022,10 +1001,7 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
     int32_t nErrorLine;
     int nCurrentCutsceneId;
     nCurrentCutsceneId = nCutsceneId;
-    if (nCutsceneId >= gnCutsceneCount) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xef);
-      exit(-1);
-    }
+    D2_ASSERT(!(nCutsceneId >= gnCutsceneCount), 0xef);
 
     gbItemDescDirtyFlag = 1;
     Sound::SoundHdr::SOUNDHDR_UpdateRegistryVersion(nCutsceneId);

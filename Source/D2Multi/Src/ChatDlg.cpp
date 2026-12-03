@@ -2676,10 +2676,7 @@ int __fastcall CHATDLG_DisplayTimestampedMessage(uint32_t nUnixTime, char * pszM
     char szDateStr[64];
     FILETIME localFileTime;
     FILETIME utcFileTime;
-    if (!pszMessage) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca4);
-      exit(-1);
-    }
+    D2_ASSERT(pszMessage, 0xca4);
     if (nUnixTime) {
       utcFileTime = d2_bits_as<FILETIME>(((uint64_t)nUnixTime + 11644473600ULL) * 10000000);
       FileTimeToLocalFileTime(&utcFileTime, &localFileTime);
@@ -2910,10 +2907,7 @@ BOOL __stdcall CHATDLG_DetectCDKeyInString(char * szText) {
 
 // 1.14d mac: 002d2da5
 static D2ControlStrc * FORMS_CreateAnyFormFromListEx(int32_t nFormIndex) {
-    if (FORMS_nListExCount >= 0x20) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1475);
-      exit(-1);
-    }
+    D2_ASSERT(!(FORMS_nListExCount >= 0x20), 0x1475);
 
     D2ControlStrc* pForm = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + nFormIndex);
     FORMS_pListEx[FORMS_nListExCount] = pForm;
@@ -3541,10 +3535,7 @@ void __stdcall CHATDLG_DestroyAllForms() {
 }
 
 D2_INLINE BOOL __stdcall CHATDLG_SetDestroyCallback(uint32_t dwUnused, ChatDlgCallback pfnCallback) {
-    if (!pfnCallback) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x559);
-      exit(-1);
-    }
+    D2_ASSERT(pfnCallback, 0x559);
 
     CHATDLG_DestroyAllForms();
     gpfnChatDlgCallback = pfnCallback;
@@ -3700,10 +3691,7 @@ uint32_t __fastcall OOGMENU_CreateGame(mcp0x03data * pMcpData, char * szServerIp
     void* nAddress;
     int32_t nHasPeer;
     uint16_t* pwszError;
-    if (!OOGUtilities::OOG_DisableControlCallback) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x559);
-      exit(-1);
-    }
+    D2_ASSERT(OOGUtilities::OOG_DisableControlCallback, 0x559);
 
     CHATDLG_DestroyAllForms();
     gpfnChatDlgCallback = OOGUtilities::OOG_DisableControlCallback;
@@ -4891,10 +4879,7 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
     gnOpenBNetMode = 0;
     gbLobbyInitialized = 1;
     pNetworkUnknown = pD2IniConfig->pBNetClientCallbacks;
-    if (!pNetworkUnknown) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce7);
-      exit(-1);
-    }
+    D2_ASSERT(pNetworkUnknown, 0xce7);
 
     if (!pNetworkUnknown->pfnIsSocketConnected()) {
       gnOpenBNetMode = 4;

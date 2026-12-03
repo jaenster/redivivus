@@ -193,10 +193,7 @@ void __fastcall DRLGANIM_AllocAnimatedTiles(D2DrlgGridStrc * pGrids, D2RoomExStr
         // The assert message buffer: the release build drops the message, but the buffer gives the
         // original its /GS cookie and its 0xc8 frame.
         char szMessage[100] = {};
-        if (!(nEntryIndex < nFrames)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb6);
-          exit(-1);
-        }
+        D2_ASSERT(nEntryIndex < nFrames, 0xb6);
 
         pTile->pTileLibraryEntry = aTileResults[nEntryIndex];
         pAnimTileGrid->ppTileData[0] = pTile;
@@ -211,10 +208,7 @@ void __fastcall DRLGANIM_AllocAnimatedTiles(D2DrlgGridStrc * pGrids, D2RoomExStr
             }
           }
 
-          if (!(nEntry < nFrames)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcb);
-            exit(-1);
-          }
+          D2_ASSERT(nEntry < nFrames, 0xcb);
 
           D2DrlgTileDataStrc* pTileCreated;
           if (pTile->nTileType) {

@@ -207,10 +207,7 @@ void __fastcall Q31_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     if (bQuestState && pQuestData->nStateFlag != 5) {
       QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q1.cpp", 0x108);
       /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-      if (bQuestState) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x109);
-        exit(-1);
-      }
+      D2_ASSERT(!(bQuestState), 0x109);
 
       pQuestData->fpSequenceFilter(pQuestData);
       pQuestData->nQuestPacketFlags = '\0';
@@ -492,10 +489,7 @@ bool __fastcall Q31_SequenceFilter(D2QuestDataStrc * pQuestData) {
     D2QuestDataStrc* pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pSeqQuestData) {
       BOOL bIsBadCodePtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-      if (bIsBadCodePtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x272);
-        exit(-1);
-      }
+      D2_ASSERT(!(bIsBadCodePtr), 0x272);
 
       bool nTmp = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
       return nTmp;

@@ -237,10 +237,7 @@ static uint8_t * MSG_ReadSaveFileToBuffer(uint32_t * pnFileSize) {
     uint8_t* pBuffer;
     char szFilePath[1024];
     char szFullPath[500];
-    if (D2Game::Save::szSaveCharacterName[0] == '\0') {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1eb);
-      exit(-1);
-    }
+    D2_ASSERT(D2Game::Save::szSaveCharacterName[0] != '\0', 0x1eb);
 
     Fog::Source::SFile::GetAndCreateSavePath(szFilePath, 0x400);
     sprintf(szFullPath, "%s%s.d2s", szFilePath, D2Game::Save::szSaveCharacterName);
@@ -303,10 +300,7 @@ void __fastcall NET_D2GS_CLIENT_Send_0x6C(int32_t bAnimate) {
     D2GSPacketClt0x6C sPacket;
     uint32_t nChunkIndex = 0;
     uint8_t* pReadPtr = MSG_ReadSaveFileToBuffer(&nChunkIndex);
-    if (!pReadPtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x232);
-      exit(-1);
-    }
+    D2_ASSERT(pReadPtr, 0x232);
     if (bAnimate) {
       LOADING_AnimateProgressBar(0, 0);
     }
@@ -378,10 +372,7 @@ static void __stdcall NET_D2GS_CLIENT_Send(uint8_t * pBytes, int32_t nSize) {
     int nByteDiff;
     char aSendBuffer[512];
     DWORD dwTickSnapshot;
-    if (nSize >= 0x200) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x272);
-      exit(-1);
-    }
+    D2_ASSERT(!(nSize >= 0x200), 0x272);
 
     DWORD dwTick;
     dwTick = GetTickCount();
@@ -578,10 +569,7 @@ void __fastcall NET_D2GS_CLIENT_Send_Chat(D2ChatPacketBuildStrc * pChatPacket) {
 void __fastcall NET_D2GS_CLIENT_Send_0x66(void * pData, uint32_t nLen) {
     uint8_t aPacketBuffer[0x200];
     if (nLen <= 0x1fd) {
-      if (nLen + 3 > 0x200) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x453);
-        exit(-1);
-      }
+      D2_ASSERT(!(nLen + 3 > 0x200), 0x453);
 
       D2GSPacketClt0x66* pPacket = (D2GSPacketClt0x66*)aPacketBuffer;
       pPacket->nId = 0x66;

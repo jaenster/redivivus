@@ -425,10 +425,7 @@ void __fastcall PLAYERLIST_AddBothWays(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 
 // 1.14d mac: 002777bf
 void __fastcall PARTY_BroadcastPlayerToAllUnits(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14f);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0x14f);
 
     SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)PLAYERLIST_AddBothWays, pUnit);
 }

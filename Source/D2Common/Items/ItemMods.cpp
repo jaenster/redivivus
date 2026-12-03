@@ -69,10 +69,7 @@ static D2MagixAffixModStrc * ITEMMOD_GetMaxLevelAtIndex(D2GemsTxt * pMagixAffixL
     pModPtrTable[0] = pMagixAffixLine->aWeaponMods;
     pModPtrTable[1] = pMagixAffixLine->aHelmMods;
     pModPtrTable[2] = pMagixAffixLine->aShieldMods;
-    if (!(nIndex < 3)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
-      exit(-1);
-    }
+    D2_ASSERT(nIndex < 3, 0x8f);
     if (nModIndex < 3) {
       return pModPtrTable[nIndex] + nModIndex;
     }
@@ -310,10 +307,7 @@ static D2StatListExStrc * __stdcall ITEMMOD_GetOrCreateStatList(D2UnitStrc * pUn
       }
     }
 
-    if (!pStatList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 513);
-      exit(-1);
-    }
+    D2_ASSERT(pStatList, 513);
 
     return pStatList;
 }
@@ -446,10 +440,7 @@ static int32_t __stdcall ITEMMOD_ApplyRandomStatValue(int32_t nType, D2UnitStrc 
 
     ITEMMOD_ScaleValueForStatType(eUnitStat, &nValue);
     D2StatListExStrc* pStatList = ITEMMOD_GetOrCreateStatList(pUnit, pItem, nState, dwStatListFlags);
-    if (!pStatList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 669);
-      exit(-1);
-    }
+    D2_ASSERT(pStatList, 669);
 
     if (bClearStat) {
       nValue = -Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eUnitStat, 0);
@@ -475,10 +466,7 @@ static int32_t __stdcall PropertyFunc_SimpleStat(int32_t nType, D2UnitStrc * pUn
 
     ITEMMOD_ScaleValueForStatType(eUnitStat, &nStatValue);
     D2StatListExStrc* pStatsEx = ITEMMOD_GetOrCreateStatList(pUnit, pUnit2, nState, dwStatListFlags);
-    if (!pStatsEx) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 709);
-      exit(-1);
-    }
+    D2_ASSERT(pStatsEx, 709);
 
     if (bClearStat) {
       nStatValue = -Stats::StatsEx::STATLIST_GetBaseStatValue(pStatsEx, eUnitStat, 0);
@@ -491,10 +479,7 @@ static int32_t __stdcall PropertyFunc_SimpleStat(int32_t nType, D2UnitStrc * pUn
 // Property-to-stat conversion with additional context parameter for situational stat application. Reads scaled value from pPropData+4, optionally maximizes enhanced-damage stats, gets or creates the stat list (using pUnit as context for ITEMMOD_GetOrCreateStatList), then adds or negates the stat value. Halts on stat list failure.
 // 1.14d mac: 0016ee3c
 int32_t __fastcall PropertyFunc_SimpleStatWithContext(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
-    if (!pProperty) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e2);
-      exit(-1);
-    }
+    D2_ASSERT(pProperty, 0x2e2);
 
     int32_t nValue = pProperty->fparam;
     if (!nValue) {
@@ -506,10 +491,7 @@ int32_t __fastcall PropertyFunc_SimpleStatWithContext(int32_t nType, D2UnitStrc 
 
     ITEMMOD_ScaleValueForStatType(eStatCode, &nValue);
     D2StatListExStrc* pStatList = ITEMMOD_GetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
-    if (!pStatList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f0);
-      exit(-1);
-    }
+    D2_ASSERT(pStatList, 0x2f0);
     if (bClearStat) {
       nValue = -Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eStatCode, 0);
     }
@@ -566,10 +548,7 @@ static void __stdcall PropertyFunc_SimpleStatThunk1(int32_t bClearStat, int32_t 
 // Error: If pProperty==NULL, calls Fog::ErrorManager::ERROR (line 0x312)
 // 1.14d mac: 0016e823
 int32_t __fastcall ITEMMOD_ApplySocketCount(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
-    if (!pProperty) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x312);
-      exit(-1);
-    }
+    D2_ASSERT(pProperty, 0x312);
 
     Items::ITEM_EditItemData_eItemFlag(pItemUnit, ITEMFLAG_SOCKETED, 1);
     Items::ITEM_SetSocketCount(pItemUnit, pProperty->fparam);
@@ -648,10 +627,7 @@ static void __stdcall PropertyFunc_SimpleStatThunk2(int32_t nFastCallECX, int32_
 // 1.14d mac: 0016e0ad
 int32_t __fastcall PropertyFunc_AllResistances(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
     if (Items::ITEM_GetItemData_wItemVersion(pItemUnit) >= 1) {
-      if (!pProperty) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 841);
-        exit(-1);
-      }
+      D2_ASSERT(pProperty, 841);
 
       int32_t nValue = ITEMMODS_RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
       PropertyFunc_SimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_fireresist, dwStatListFlags);
@@ -672,10 +648,7 @@ int32_t __fastcall PropertyFunc_AllResistances(int32_t nType, D2UnitStrc * pUnit
 // 1.14d mac: 0016e2eb
 int32_t __fastcall PropertyFunc_AllMaxResistances(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
     if (Items::ITEM_GetItemData_wItemVersion(pItemUnit) >= 1) {
-      if (!pProperty) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 868);
-        exit(-1);
-      }
+      D2_ASSERT(pProperty, 868);
 
       int32_t nValue = ITEMMODS_RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
       PropertyFunc_SimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxfireresist, dwStatListFlags);
@@ -705,10 +678,7 @@ D2_INLINE D2ItemsTxt * __fastcall Unreferenced_0065e9b0(D2UnitStrc * pUnit, D2Un
 // Item-property callback that rolls and applies minimum-damage stats (UNITSTAT_mindamage, UNITSTAT_secondary_mindamage, UNITSTAT_item_throw_mindamage) to a unit. Reads min/max range from pPropData[8/12], rolls a random value in [min,max] via RANDOM_RandomNumberSelector on the item seed (range is exclusive for older item versions). Looks up the item's Items.txt row to decide which damage stats apply: one-hand vs. two-hand min damage are written separately for weapons; throw-min is applied for throwable weapons or non-weapons. Calls PropertyFunc_SimpleStat for each applicable stat. Halts with an internal error if pPropData is null.
 // 1.14d mac: 0016dab5
 int32_t __fastcall PropertyFunc_MinDamage(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
-    if (!pProperty) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 891);
-      exit(-1);
-    }
+    D2_ASSERT(pProperty, 891);
 
     int32_t nValue;
     int32_t nMin = pProperty->fmin;
@@ -766,10 +736,7 @@ int32_t __fastcall PropertyFunc_MinDamage(int32_t nType, D2UnitStrc * pUnit, D2U
 // "Sharp" (+min/max damage) or "Jagged" (+min/max damage).
 // 1.14d mac: 0016dc4b
 int32_t __fastcall PropertyFunc_MaxDamage(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
-    if (!pProperty) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 919);
-      exit(-1);
-    }
+    D2_ASSERT(pProperty, 919);
 
     int32_t nValue;
     int32_t nMin = pProperty->fmin;
@@ -832,17 +799,11 @@ int32_t __fastcall PropertyFunc_MaxDamage(int32_t nType, D2UnitStrc * pUnit, D2U
 // 1.14d mac: 0016dde1
 int32_t __fastcall PropertyFunc_EnhancedDamage(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
     if (Items::ITEM_GetItemData_wItemVersion(pItemUnit) >= 1) {
-      if (!pProperty) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 949);
-        exit(-1);
-      }
+      D2_ASSERT(pProperty, 949);
 
       int32_t nValue = ITEMMODS_RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
       D2ItemsTxt* pItemsTxt = Unreferenced_0065e9b0(pUnit, pItemUnit);
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 960);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 960);
 
       uint8_t nMaxDamByte = pItemsTxt->n2HandMaxDam;
       if (nMaxDamByte <= pItemsTxt->nMaxDam) {
@@ -1094,10 +1055,7 @@ int32_t __fastcall PropertyFunc_MinMaxDamagePair(int32_t nType, D2UnitStrc * pUn
       }
     } else {
       D2StatListExStrc* pStatList = ITEMMOD_GetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
-      if (!pStatList) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1157);
-        exit(-1);
-      }
+      D2_ASSERT(pStatList, 1157);
 
       if (bClearStat) {
         nMin = -Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eStatCode, 0);
@@ -1129,10 +1087,7 @@ int32_t __fastcall ITEMMOD_ApplyTripleStat(int32_t nType, D2UnitStrc * pUnit, D2
     ITEMMOD_ScaleValueForStatType(eMaxStat, (int*)&eStatCode);
     ITEMMOD_ScaleValueForStatType(eLenStat, &nProperty);
     D2StatListExStrc* pStatList = ITEMMOD_GetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
-    if (!pStatList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ad);
-      exit(-1);
-    }
+    D2_ASSERT(pStatList, 0x4ad);
 
     int nMinVal;
     nMinVal = nLenVal;
@@ -1327,10 +1282,7 @@ int32_t __fastcall PropertyFunc_SimpleStatWithRoll(int32_t nType, D2UnitStrc * p
 
 // 1.14d mac: 0016b46a
 void __stdcall ITEMMOD_ApplyEtherealBonus(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x706);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0x706);
 
     Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_ETHEREAL, 1);
     uint32_t bIsWeapon = Items::ITEMS_IsA(pUnit, ITEMTYPE_Weapon);
@@ -3418,10 +3370,7 @@ static void __stdcall ITEMMOD_ApplyPropertyToUnitStats(uint32_t nType, D2UnitStr
       ITEMMOD_ApplyPropertyToUnitStatsExpansion(nType, pUnit2, pUnit, dwParam2, dwParam3, dwParam4, pSetsTxtF, nState, dwStatListFlags, pContextUnit);
       return;
     }
-    if (!pSetsTxtF) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x66d);
-      exit(-1);
-    }
+    D2_ASSERT(pSetsTxtF, 0x66d);
 
     int nPropFuncCode;
     nPropFuncCode = pSetsTxtF->fcode;

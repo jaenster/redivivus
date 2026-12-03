@@ -123,10 +123,7 @@ void __fastcall FASTCMP_RemapFramePaletteIndices(DC6Block * pFrame, BYTE * pPale
 void __fastcall FASTCMP_ConvertDCCWithPaletteRemap(DC6 * pDCC, DC6 * pDCCDest, pfnRGBToPaletteIndex pfnPaletteRemap, uint32_t dwColorKey) {
     // The colour key is a packed RGB triple, compared byte by byte.
     const uint8_t* pKeyRGB = (const uint8_t*)&dwColorKey;
-    if (!(pDCC->nFlags & 4)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce);
-      exit(-1);
-    }
+    D2_ASSERT(pDCC->nFlags & 4, 0xce);
 
     for (uint32_t nFrameIndex = 0; nFrameIndex < (uint32_t)(pDCC->nDirections * pDCC->nFrames); ++nFrameIndex) {
       uint32_t nPixelCount = pDCC->pBlocks[nFrameIndex]->nHeight * pDCC->pBlocks[nFrameIndex]->nWidth;
@@ -138,10 +135,7 @@ void __fastcall FASTCMP_ConvertDCCWithPaletteRemap(DC6 * pDCC, DC6 * pDCCDest, p
           *pIndexOut++ = 0;
         } else {
           uint8_t nPaletteIndex = pfnPaletteRemap(pSrcPixel[0], pSrcPixel[1], pSrcPixel[2]);
-          if (!nPaletteIndex) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe0);
-            exit(-1);
-          }
+          D2_ASSERT(nPaletteIndex, 0xe0);
 
           *pIndexOut++ = nPaletteIndex;
         }
@@ -1047,14 +1041,8 @@ BOOL __stdcall D2GFX_ToggleLowQuality_Unref_00608520() {
 void __fastcall FASTCMP_DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t * pbDecompressedOutput, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nStartRow, int32_t nRowCount, uint8_t * pLookupTable1, uint8_t * pBlendTable, uint8_t * pLookupTable2) {
     int32_t nStartX = nDrawX;
     int nWidth = ((DC6Block*)pImageHeader)->nWidth;
-    if (nDstPitch < (uint32_t)nWidth) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1514);
-        exit(-1);
-    }
-    if ((uint32_t)(nStartRow + nRowCount) > (uint32_t)((DC6Block*)pImageHeader)->nHeight) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1515);
-        exit(-1);
-    }
+    D2_ASSERT(!(nDstPitch < (uint32_t)nWidth), 1514);
+    D2_ASSERT(!((uint32_t)(nStartRow + nRowCount) > (uint32_t)((DC6Block*)pImageHeader)->nHeight), 1515);
 
     uint8_t* pbSrc = FASTCMP_SkipRLERows((uint8_t*)((DC6Block*)pImageHeader)->data, nStartRow);
     int32_t nStride = (((DC6Block*)pImageHeader)->nFlip & 1) ? nDstPitch : -(int32_t)nDstPitch;
@@ -1307,10 +1295,7 @@ void __stdcall DRAW_DebugFillRect(uint8_t * nRowStart, int32_t nRowStride) {
 
 void __fastcall FASTCMP_DecompressRLEWithAlpha(DC6Block * pFrameBlock, BYTE * pDst, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nSkipRows, int32_t nRowCount, BYTE * pBlendTable, uint8_t byBlendColor) {
     int32_t nStartX = nDrawX;
-    if (nDstPitch < (uint32_t)pFrameBlock->nWidth) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1871);
-        exit(-1);
-    }
+    D2_ASSERT(!(nDstPitch < (uint32_t)pFrameBlock->nWidth), 1871);
 
     char* pbSrc = (char*)FASTCMP_SkipRLERows((uint8_t*)pFrameBlock->data, nSkipRows * 2);
     int nStep = -(int)nDstPitch;
@@ -1374,10 +1359,7 @@ void __fastcall FASTCMP_DecompressRLEWithAlpha(DC6Block * pFrameBlock, BYTE * pD
 
 // Decompress indexed RLE frames from a source DCC linked-list and write palette-converted DC6Block frames into a destination DC6 sprite
 void __fastcall FASTCMP_DecompressRLEWithPaletteConversion(::CELLIST * pDCCSrc, DC6 * pDCCDest) {
-    if (pDCCSrc->dwFlags & 4) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72);
-      exit(-1);
-    }
+    D2_ASSERT(!(pDCCSrc->dwFlags & 4), 0x72);
 
     uint32_t nFramesPerDir = pDCCSrc->nFrameCount / pDCCSrc->nDirections;
     uint32_t nFrameCounter = 0;

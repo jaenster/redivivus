@@ -298,10 +298,7 @@ D2InventoryStrc * __fastcall CLIENT_GetEffectiveInventory(D2UnitStrc * pUnit, in
 static uint32_t GFX_HashTextureName(char * pArchive) {
     char DVar1;
     int nLen = (int)strlen(pArchive);
-    if ((uint32_t)nLen >= 8) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
-      exit(-1);
-    }
+    D2_ASSERT(!((uint32_t)nLen >= 8), 0x79);
 
     uint32_t nHash = Storm::Source::SSTR::SStrHash(pArchive, 1, 0);
     return ((nHash >> 8 ^ nHash) >> 0x10 ^ nHash >> 8 ^ nHash) & 0x1ff;
@@ -359,10 +356,7 @@ static void * __stdcall GFX_LoadCofFile(D2CofCacheStrc * pTextureCache, char * s
         return nullptr;
       }
 
-      if (pEntry->pFileData[2] > 0x40) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xec);
-        exit(-1);
-      }
+      D2_ASSERT(!(pEntry->pFileData[2] > 0x40), 0xec);
 
       const uint32_t nHash = GFX_HashTextureName(szFilename);
       pEntry->pNext = pTextureCache->apBuckets[nHash];
@@ -387,10 +381,7 @@ static void __stdcall GFX_LoadAndHashCofArchive(char * szPath, D2CofCacheStrc * 
     char* pNameEnd = ".\\ENGINE\\Gfx.cpp";
     D2CofTextureCacheEntryStrc* pEntry = (D2CofTextureCacheEntryStrc*)D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::ReturnZero(), szPath, (uint32_t*)&pCache->nCacheEntryCount, pNameEnd, nSrcLine);
     pCache->pCacheMemory = pEntry;
-    if (!pEntry) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10c);
-      exit(-1);
-    }
+    D2_ASSERT(pEntry, 0x10c);
 
 #if D2_ARCH_X86
     unsigned char* pRecordCursor = (unsigned char*)pEntry;
@@ -402,17 +393,11 @@ static void __stdcall GFX_LoadAndHashCofArchive(char * szPath, D2CofCacheStrc * 
       if (pEntry->dwFlags) {
         pEntry->dwFlags = 0;
       }
-      if ((uint8_t)pEntry->field_0x1a > 0x40) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x126);
-        exit(-1);
-      }
+      D2_ASSERT(!((uint8_t)pEntry->field_0x1a > 0x40), 0x126);
 
       pRecordCursor = (uint8_t*)&pEntry->field_0x18;
       pEntry->pFileData = pRecordCursor;
-      if ((uint32_t)(int)strlen(pEntry->szName) >= 8) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
-        exit(-1);
-      }
+      D2_ASSERT(!((uint32_t)(int)strlen(pEntry->szName) >= 8), 0x79);
 
       nHash = Storm::Source::SSTR::SStrHash(pEntry->szName, 1, 0);
       nBucket = nHash;
@@ -441,10 +426,7 @@ static void __stdcall GFX_LoadAndHashCofArchive(char * szPath, D2CofCacheStrc * 
     }
 
     uint8_t* pNative = (uint8_t*)D2_ALLOC_AT(nNativeSize, pNameEnd, nSrcLine);
-    if (!pNative) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10c);
-      exit(-1);
-    }
+    D2_ASSERT(pNative, 0x10c);
 
     memset(pNative, 0, nNativeSize);
     pCache->pCacheMemory = pNative;
@@ -458,10 +440,7 @@ static void __stdcall GFX_LoadAndHashCofArchive(char * szPath, D2CofCacheStrc * 
       pEntry->nFileSize = nFileSize;
       memcpy(pEntry->szName, pDisk + nOff + 0xc, sizeof(pEntry->szName));
       memcpy(&pEntry->field_0x18, pDisk + nOff + nDiskHeader, nFileSize);
-      if ((uint8_t)pEntry->field_0x1a > 0x40) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x126);
-        exit(-1);
-      }
+      D2_ASSERT(!((uint8_t)pEntry->field_0x1a > 0x40), 0x126);
 
       pEntry->pFileData = (uint8_t*)&pEntry->field_0x18;
       if ((uint32_t)(int)strnlen(pEntry->szName, sizeof(pEntry->szName)) >= 8) { // steer-ok: CRT function
@@ -592,10 +571,7 @@ static void __stdcall GFX_RemoveStateOverlayAndReprioritize(D2UnitStrc * pUnit, 
 void __stdcall GFX_RemoveOverlayFromUnit(D2UnitStrc * pUnit, D2GfxUnknown_0xa8 * pOverlay) {
     D2GfxUnknown_0xa8* pMemoryToFree;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
-    if (!pGfxInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1bf);
-      exit(-1);
-    }
+    D2_ASSERT(pGfxInfo, 0x1bf);
 
     D2GfxUnknown_0xa8* pPrev = 0;
     pMemoryToFree = pGfxInfo->pOverlayList;
@@ -626,10 +602,7 @@ void __stdcall GFX_RemoveOverlayFromUnit(D2UnitStrc * pUnit, D2GfxUnknown_0xa8 *
 // 1.14d mac: 00063d90
 BOOL __fastcall GFX_HasOverlayOfType(D2UnitStrc * pUnit, int32_t nOverlayType) {
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
-    if (!pGfxInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ea);
-      exit(-1);
-    }
+    D2_ASSERT(pGfxInfo, 0x1ea);
 
     D2GfxUnknown_0xa8* pCur = pGfxInfo->pOverlayList;
     while (true) {
@@ -649,10 +622,7 @@ BOOL __fastcall GFX_HasOverlayOfType(D2UnitStrc * pUnit, int32_t nOverlayType) {
 void __fastcall GFX_SetOverlayFrame(D2UnitStrc * pUnit, int32_t nOverlayId, int32_t nFrame) {
     D2GfxUnknown_0xa8* pCur;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
-    if (!pGfxInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1fe);
-      exit(-1);
-    }
+    D2_ASSERT(pGfxInfo, 0x1fe);
 
     D2GfxUnknown_0xa8* pDVar1 = pGfxInfo->pOverlayList;
     do {
@@ -660,10 +630,7 @@ void __fastcall GFX_SetOverlayFrame(D2UnitStrc * pUnit, int32_t nOverlayId, int3
         return;
       }
       if (pDVar1->neOverlayId == nOverlayId) {
-        if (pDVar1->nOverlayType != 1) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x205);
-          exit(-1);
-        }
+        D2_ASSERT(pDVar1->nOverlayType == 1, 0x205);
 
         pDVar1->nValue0 = nFrame;
       }
@@ -728,10 +695,7 @@ void __fastcall GFX_DrawOverlayOnUnit(D2UnitStrc * pUnit, int32_t nOverlayId, in
 void __stdcall DRAW_UNIT_States(D2UnitStrc * pUnit, int32_t nBlendMode, int32_t bSecondPass, int32_t nScreenX, int32_t nScreenY, int32_t bRaiseY) {
     D2GfxDataStrc sGfxData;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
-    if (!pGfxInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x271);
-      exit(-1);
-    }
+    D2_ASSERT(pGfxInfo, 0x271);
 
     BOOL bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
     D2GfxUnknown_0xa8* pCur = pGfxInfo->pOverlayList;
@@ -791,10 +755,7 @@ void __stdcall DRAW_UNIT_States(D2UnitStrc * pUnit, int32_t nBlendMode, int32_t 
       int nFrame = (int)pCur->nRandomOffset >> 8;
       eOverlayId nThisOverlayId = pCur->neOverlayId;
       D2OverlayTxt* pOverlayTxt = (int)nThisOverlayId >= 0 && (int)nThisOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtOverlay[nThisOverlayId] : nullptr;
-      if (!pOverlayTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d1);
-        exit(-1);
-      }
+      D2_ASSERT(pOverlayTxt, 0x2d1);
 
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.nOverlayId = nThisOverlayId;
@@ -837,10 +798,7 @@ D2_INLINE uint8_t * __fastcall GFX_GetGfxInfoCofData(D2UnitStrc * pUnit, int32_t
 // 1.14d mac: 00064a27
 D2GfxInfoUnkStrc * __fastcall GFX_FindGfxInfoByModeAndWeapon(D2UnitStrc * pUnit, int32_t nWeaponParam, int nAnimMode) {
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
-    if (!pGfxInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ac);
-      exit(-1);
-    }
+    D2_ASSERT(pGfxInfo, 0x3ac);
     if (nAnimMode == -1) {
       nAnimMode = Source::ClientEngine::CLIENT_GetEffectiveAnimMode(pUnit);
     }
@@ -864,10 +822,7 @@ D2GfxInfoUnkStrc * __fastcall GFX_FindGfxInfoByModeAndWeapon(D2UnitStrc * pUnit,
 static BOOL GFX_FreeGfxInfoEntry(D2UnitStrc * pUnit, D2GfxInfoUnkStrc * pGfxInfoUnk) {
     D2GfxInfoUnkStrc* pMemoryToFree;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
-    if (!pGfxInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c8);
-      exit(-1);
-    }
+    D2_ASSERT(pGfxInfo, 0x3c8);
 
     D2GfxInfoUnkStrc* pCur = pGfxInfo->pGfxInfoUnk;
     D2GfxInfoUnkStrc* pPrev = 0;
@@ -929,10 +884,7 @@ static BOOL __stdcall GFX_FindOrEvictGfxInfoEntry(int32_t nWeaponParam, D2GfxInf
       pCofData = GFX_GetGfxInfoCofData(pUnit, nAnimMode);
       *pnOutCofData = pCofData;
       bFreed = GFX_FreeGfxInfoEntry(pUnit, (D2GfxInfoUnkStrc*)pCur->pCofDataArray);
-      if (!bFreed) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x406);
-        exit(-1);
-      }
+      D2_ASSERT(bFreed, 0x406);
 
       return 1;
     }
@@ -967,10 +919,7 @@ static uint8_t * __stdcall GFX_LoadCompositCof(uint8_t * * pnOutCofData, uint32_
 
     if (GFX_FindOrEvictGfxInfoEntry(nWeaponParam, (D2GfxInfoUnkStrc**)&pnOutCofData, pnOutCofData, pUnit, nAnimMode)) {
       D2GfxInfoUnkStrc* pNewEntry = D2_NEW_AT(D2GfxInfoUnkStrc, ".\\ENGINE\\Gfx.cpp", 0x434);
-      if (!pNewEntry) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x435);
-        exit(-1);
-      }
+      D2_ASSERT(pNewEntry, 0x435);
 
       memset(pNewEntry, 0, sizeof(*pNewEntry));
 
@@ -1050,20 +999,14 @@ static uint32_t GFX_LoadObjectModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
     nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0x4be);
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
-    if (!pObjectsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4c2);
-      exit(-1);
-    }
+    D2_ASSERT(pObjectsTxt, 0x4c2);
 
     if (pObjectsTxt->Mode[nComponent] == 1) {
       if (GfxUtil::GFXUTIL_GetGfxInfoComponent(pUnit, nComponent)) {
         return 0;
       }
 
-      if (!GFX_LoadCompositCof(&nCofDataResult, nComponent, pUnit)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d4);
-        exit(-1);
-      }
+      D2_ASSERT(GFX_LoadCompositCof(&nCofDataResult, nComponent, pUnit), 0x4d4);
 
       GfxUtil::GFXUTIL_SetGfxInfoComponent(pUnit, nComponent, '\x01');
       return 1;
@@ -1102,19 +1045,13 @@ static D2_FORCEINLINE void GFX_ClearMonsterGfxComponents(D2UnitStrc * pUnit) {
 static void __stdcall GFX_FreeAllGfxInfoEntries(int32_t nComponentCount, D2UnitStrc * pUnit) {
     D2GfxInfoUnkStrc* pMemoryToFree;
     D2GfxInfoUnkStrc* pNext;
-    if (!(nComponentCount < 0x10)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x65f);
-      exit(-1);
-    }
+    D2_ASSERT(nComponentCount < 0x10, 0x65f);
 
     {
       D2GfxInfoStrc* pGfxInfo;
       GFX_ClearMonsterGfxComponents(pUnit);
       pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
-      if (!pGfxInfo) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x668);
-        exit(-1);
-      }
+      D2_ASSERT(pGfxInfo, 0x668);
 
       pMemoryToFree = pGfxInfo->pGfxInfoUnk;
       while (pMemoryToFree) {
@@ -1154,10 +1091,7 @@ static void GFX_FreeOverlayList(D2GfxInfoStrc * pGfxInfo) {
 // 1.14d mac: 00065075
 D2GfxInfoStrc * __stdcall AllocGfxInfo() {
     D2GfxInfoStrc* pGfxInfo = D2_NEW_AT(D2GfxInfoStrc, ".\\ENGINE\\Gfx.cpp", 0x804);
-    if (!pGfxInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x805);
-      exit(-1);
-    }
+    D2_ASSERT(pGfxInfo, 0x805);
 
     memset(pGfxInfo, 0, sizeof(D2GfxInfoStrc));
     pGfxInfo->dwCofDataFlags = 2;
@@ -1170,10 +1104,7 @@ D2GfxInfoStrc * __stdcall AllocGfxInfo() {
 void __fastcall FreeGfxInfo(D2UnitStrc * pUnit) {
     D2GfxInfoUnkStrc* pNext;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
-    if (!pGfxInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x814);
-      exit(-1);
-    }
+    D2_ASSERT(pGfxInfo, 0x814);
 
     D2GfxInfoUnkStrc* pMemoryToFree = pGfxInfo->pGfxInfoUnk;
     while (pMemoryToFree) {
@@ -1191,10 +1122,7 @@ void __fastcall FreeGfxInfo(D2UnitStrc * pUnit) {
 void __fastcall GFX_FreeUnitGfxInfoList(D2UnitStrc * pUnit) {
     D2GfxInfoUnkStrc* pNext;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
-    if (!pGfxInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x82a);
-      exit(-1);
-    }
+    D2_ASSERT(pGfxInfo, 0x82a);
 
     D2GfxInfoUnkStrc* pMemoryToFree = pGfxInfo->pGfxInfoUnk;
     while (pMemoryToFree) {
@@ -1213,10 +1141,7 @@ void __fastcall GFX_FreeNonBaseGfxInfoEntries(D2UnitStrc * pUnit) {
     D2GfxInfoUnkStrc* pNext;
     D2GfxInfoUnkStrc* pPrev;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
-    if (!pGfxInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83d);
-      exit(-1);
-    }
+    D2_ASSERT(pGfxInfo, 0x83d);
 
     pCurrent = pGfxInfo->pGfxInfoUnk;
     pPrev = 0;
@@ -1350,10 +1275,7 @@ void __fastcall GFX_FreeAllModesGfxInfo(D2UnitStrc * pUnit) {
 // 1.14d mac: 00067882
 void __fastcall GFX_SetAllGfxInfoFlags(D2UnitStrc * pUnit, uint8_t byFlag) {
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
-    if (!pGfxInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbba);
-      exit(-1);
-    }
+    D2_ASSERT(pGfxInfo, 0xbba);
 
     int nComponent = 0;
     do {
@@ -1404,10 +1326,7 @@ void __fastcall GFX_RemoveOverlayById(D2UnitStrc * pUnit, int32_t nPreDraw, int3
     }
 
     D2OverlayTxt* pOverlayTxt = nOverlayId >= 0 && nOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize ? D2Common::ITEMS::Items::sgptDataTable->pTxtOverlay + nOverlayId : nullptr;
-    if (!pOverlayTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca9);
-      exit(-1);
-    }
+    D2_ASSERT(pOverlayTxt, 0xca9);
 
     D2GfxUnknown_0xa8* pOverlay = pGfxInfo->pOverlayList;
     while (pOverlay) {
@@ -1425,10 +1344,7 @@ void __fastcall GFX_RemoveOverlayById(D2UnitStrc * pUnit, int32_t nPreDraw, int3
 void __fastcall GFX_RemoveAllOverlays(D2UnitStrc * pUnit) {
     D2GfxUnknown_0xa8* pNextOverlay;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
-    if (!pGfxInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xccf);
-      exit(-1);
-    }
+    D2_ASSERT(pGfxInfo, 0xccf);
 
     D2GfxUnknown_0xa8* pOverlay = pGfxInfo->pOverlayList;
     while (pOverlay) {
@@ -1439,37 +1355,25 @@ void __fastcall GFX_RemoveAllOverlays(D2UnitStrc * pUnit) {
 }
 
 void __fastcall GFX_SetCofDataFlags(D2GfxInfoStrc * pGfxInfo, DWORD dwCofDataFlags) {
-    if (!pGfxInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce4);
-      exit(-1);
-    }
+    D2_ASSERT(pGfxInfo, 0xce4);
 
     pGfxInfo->dwCofDataFlags = dwCofDataFlags;
 }
 
 int32_t __fastcall GFX_GetCofDataFlags(D2GfxInfoStrc * pGfxInfo) {
-    if (!pGfxInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcf1);
-      exit(-1);
-    }
+    D2_ASSERT(pGfxInfo, 0xcf1);
 
     return pGfxInfo->dwCofDataFlags;
 }
 
 void __fastcall GFX_SetPalShiftIndex(D2GfxInfoStrc * pGfxInfo, int32_t nPalShiftIndex) {
-    if (!pGfxInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcfd);
-      exit(-1);
-    }
+    D2_ASSERT(pGfxInfo, 0xcfd);
 
     pGfxInfo->nPalShiftIndex = nPalShiftIndex;
 }
 
 int32_t __fastcall GFX_GetPalShiftIndex(D2GfxInfoStrc * pGfxInfo) {
-    if (!pGfxInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd0a);
-      exit(-1);
-    }
+    D2_ASSERT(pGfxInfo, 0xd0a);
 
     return pGfxInfo->nPalShiftIndex;
 }
@@ -1640,36 +1544,21 @@ static void __stdcall GFX_PrecacheMonsterCofSprites(D2MonStatsTxt * pMonStatsTxt
     D2CofTextureCacheEntryStrc* pCofFile = (D2CofTextureCacheEntryStrc*)GFX_FindTextureInCache(&gMonsterCofCache, szCofPath);
     if (!pCofFile) {
       pCofFile = (D2CofTextureCacheEntryStrc*)GFX_LoadCofFile(&gMonsterCofCache, szCofPath);
-      if (!pCofFile) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xec3);
-        exit(-1);
-      }
+      D2_ASSERT(pCofFile, 0xec3);
     }
 
     uint8_t* pCofData = pCofFile->pFileData;
-    if (!pCofData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xec9);
-      exit(-1);
-    }
+    D2_ASSERT(pCofData, 0xec9);
 
     uint8_t* pLayerCount = (uint8_t*)GfxUtil::GFXUTIL_Identity(pCofData);
-    if (!pLayerCount) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xecb);
-      exit(-1);
-    }
+    D2_ASSERT(pLayerCount, 0xecb);
 
     uint8_t* pLayerData = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, 0, 0);
-    if (!pLayerData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xed0);
-      exit(-1);
-    }
+    D2_ASSERT(pLayerData, 0xed0);
 
     for (int nLayerIndex = 0; nLayerIndex < *pLayerCount; ++nLayerIndex) {
       const int nComponent = pLayerData[nLayerIndex];
-      if (nComponent >= 0x10) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xed7);
-        exit(-1);
-      }
+      D2_ASSERT(!(nComponent >= 0x10), 0xed7);
 
       if (pComponentTable->nRows) {
         for (uint32_t nComponentRow = 0; nComponentRow < pComponentTable->nRows; ++nComponentRow) {
@@ -1876,10 +1765,7 @@ static int __stdcall GFX_AsyncLoadUnitSprites(int32_t nAsyncBlockId, D2UnitStrc 
     }
 
     uint8_t* pCofHeader = (uint8_t*)GfxUtil::GFXUTIL_Identity(pCofData);
-    if (!pCofHeader) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c3);
-      exit(-1);
-    }
+    D2_ASSERT(pCofHeader, 0x6c3);
 
     uint32_t nFrame;
     const uint32_t nNumDirs = pCofHeader[2];
@@ -1892,17 +1778,11 @@ static int __stdcall GFX_AsyncLoadUnitSprites(int32_t nAsyncBlockId, D2UnitStrc 
     int nFrameCount;
     GfxUtil::GFXUTIL_CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nAnimMode, &nDirection, &nFrame, &nFrameCount, nNumDirs, 0);
     uint8_t* pLayerOrder = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, nFrame, 0);
-    if (!pLayerOrder) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6d6);
-      exit(-1);
-    }
+    D2_ASSERT(pLayerOrder, 0x6d6);
 
     for (int nLayer = 0; nLayer < pCofHeader[0]; ++nLayer) {
       const int nComponent = pLayerOrder[nLayer];
-      if (nComponent >= 0x10) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dd);
-        exit(-1);
-      }
+      D2_ASSERT(!(nComponent >= 0x10), 0x6dd);
 
       D2GfxDataStrc sSpriteParams;
       memset(&sSpriteParams, 0, sizeof(sSpriteParams));
@@ -2220,10 +2100,7 @@ void __fastcall GFX_AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, in
       }
 
       pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
-      if (!pGfxInfo) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc7a);
-        exit(-1);
-      }
+      D2_ASSERT(pGfxInfo, 0xc7a);
 
       pOverlay->nPreDraw = (uint32_t)pOverlayTxt->PreDraw;
       pOverlay->pNext = pGfxInfo->pOverlayList;
@@ -2319,10 +2196,7 @@ void __fastcall GFX_GetUnitSpriteOffset(D2UnitStrc * pUnit, int byComponent, int
     if (!D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sSpriteParams, 0, 1)) {
       return;
     }
-    if (!sSpriteParams.pDC6Block) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd7a);
-      exit(-1);
-    }
+    D2_ASSERT(sSpriteParams.pDC6Block, 0xd7a);
 
     *pOffsetX = D2CMP::SRC::CelCmp::GetDC6OffsetX(sSpriteParams.pDC6Block);
     *pOffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(sSpriteParams.pDC6Block);
@@ -2356,10 +2230,7 @@ BOOL __fastcall GFX_IsUnitInsideBounds(D2UnitStrc * pUnit, int32_t nOriginX, int
     pData = GFX_GetGfxInfoCofData(pUnit, pSeqMode);
     if (pData) {
       pCofHeader = (D2CofHeaderDisk*)GfxUtil::GFXUTIL_Identity(pData);
-      if (!pCofHeader) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda4);
-        exit(-1);
-      }
+      D2_ASSERT(pCofHeader, 0xda4);
       if (nTestX >= pCofHeader->nXMin - 0x10 + nOriginX && nTestX < pCofHeader->nXMax + 0x10 + nOriginX
           && nTestY >= pCofHeader->nYMin - 0x10 + nOriginY && nTestY < pCofHeader->nYMax + 0x10 + nOriginY) {
         return 1;
@@ -2396,10 +2267,7 @@ BOOL __fastcall GFX_IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t
     }
 
     D2CofHeaderDisk* pCofHeader = (D2CofHeaderDisk*)GfxUtil::GFXUTIL_Identity(pCofData);
-    if (!pCofHeader) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd3);
-      exit(-1);
-    }
+    D2_ASSERT(pCofHeader, 0xdd3);
 
     int nLeftX = pCofHeader->nXMin + nOriginX;
     if (bCenterAdjust) {
@@ -2477,10 +2345,7 @@ void __fastcall GFX_UpdateOverlayAnimations(D2UnitStrc * pUnit) {
     D2GfxUnknown_0xa8* pOverlayCur;
     D2GfxInfoStrc* pGfxInfo;
     pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
-    if (!pGfxInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2fe);
-      exit(-1);
-    }
+    D2_ASSERT(pGfxInfo, 0x2fe);
 
     DWORD nTickCount;
     nTickCount = GetTickCount();
@@ -2715,10 +2580,7 @@ static D2GfxInfoUnkStrc * __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint
     int nFrameCount;
     GfxUtil::GFXUTIL_CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nSeqMode, &nDirection, &nFrame, &nFrameCount, (uint32_t)pCofIdentity[2], 1);
     uint8_t* pCofLayerData = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, nFrame, nFrameMetricX);
-    if (!pCofLayerData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58e);
-      exit(-1);
-    }
+    D2_ASSERT(pCofLayerData, 0x58e);
 
     int bOrderedDraw = 0;
     if (eUnitType == UNIT_OBJECT && D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pUnit ? -1 : pUnit->nClassId)->OrderFlag[nSeqMode] == 1) {
@@ -2833,10 +2695,7 @@ BOOL __fastcall GFX_DrawUnitShadow(D2UnitStrc * pUnit) {
     int nOffsetY = 0;
     if (eUnitType == UNIT_OBJECT) {
       D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
-      if (!pObjectsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87a);
-        exit(-1);
-      }
+      D2_ASSERT(pObjectsTxt, 0x87a);
 
       if (!pObjectsTxt->Draw || !pObjectsTxt->BlocksLight[nSeqMode]) {
         return 0;
@@ -3077,10 +2936,7 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
       GfxUtil::GFXUTIL_CalcDirectionAndFrame(pUnit, eUnitTypeGfx, nClassId, nSeqMode, &nDirection, (uint32_t*)(aFrameMetrics + 2), &nFrameCount, (uint32_t)pCofIdentity[2], 1);
       pCofData = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, aFrameMetrics[2], nFrameMetricX);
       pCofLayerDataBase.pCofLayerDataBase2 = pCofData;
-      if (!pCofData) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x94e);
-        exit(-1);
-      }
+      D2_ASSERT(pCofData, 0x94e);
 
       aFrameMetrics[1] = 0;
       nTmp = GfxUtil::GFXUTIL_CalcMaxSpriteHeight(pUnit, pCofIdentity, pCofData, aFrameMetrics + 1, nDirection, nFrameMetricX);
@@ -3089,10 +2945,7 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
         if ((uint8_t)*pZHalfOffset.pZHalfOffset2 > 0) {
           do {
             byLayerComponent = pCofData[nLayerIdx];
-            if (byLayerComponent >= 0x10) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x960);
-              exit(-1);
-            }
+            D2_ASSERT(!(byLayerComponent >= 0x10), 0x960);
 
             nCallResult2 = GfxUtil::GFXUTIL_GetCofAnimSpeed(pCofDataBase, (uint32_t)byLayerComponent);
             if (nCallResult2) {
@@ -3134,10 +2987,7 @@ BOOL __fastcall GFX_DrawUnitColoredShape(D2UnitStrc * pUnit) {
     const uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
     if (eUnitType == UNIT_OBJECT) {
       D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
-      if (!pObjectsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9be);
-        exit(-1);
-      }
+      D2_ASSERT(pObjectsTxt, 0x9be);
 
       if (!pObjectsTxt->Draw || !pObjectsTxt->BlocksLight[nSeqMode]) {
         return 0;
@@ -3303,10 +3153,7 @@ BOOL __fastcall GFX_DrawUnitSelectionShape(D2UnitStrc * pUnit) {
     GfxUtil::GFXUTIL_CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nSeqMode, &nDirection, &nFrame, &nFrameCount, (uint32_t)pCofIdentity[2], 1);
     pCofData = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, nFrame, nFrameMetricX);
     pCofLayerData = pCofData;
-    if (!pCofData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa56);
-      exit(-1);
-    }
+    D2_ASSERT(pCofData, 0xa56);
 
     nMaxSpriteHeight = 0;
     nCoord = GfxUtil::GFXUTIL_CalcMaxSpriteHeight(pUnit, pCofIdentity, pCofData, &nMaxSpriteHeight, nDirection, nFrameMetricX);
@@ -3398,10 +3245,7 @@ BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t 
     if (eUnitType == UNIT_OBJECT) {
       D2ObjectsTxt* pObjectsTxt;
       pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
-      if (!pObjectsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xafd);
-        exit(-1);
-      }
+      D2_ASSERT(pObjectsTxt, 0xafd);
       if (!pObjectsTxt->Draw) {
         return 0;
       }

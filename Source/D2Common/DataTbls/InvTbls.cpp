@@ -119,10 +119,7 @@ void __stdcall FreeInventoryTable() {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 001423bb
 static D2InventoryTxt * __stdcall TXT_Inventory_GetLine(uint32_t nIndex) {
-    if (!pTxtInventory) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f);
-      exit(-1);
-    }
+    D2_ASSERT(pTxtInventory, 0x7f);
     if (nIndex > (uint32_t)nTxtInventorySize) {
       return nullptr;
     }
@@ -139,10 +136,7 @@ void __stdcall GetInvDimensions(int32_t neInventoryPage, int32_t nScreenMode, D2
     } else {
       D2InventoryTxt* pTxtEntry;
       pTxtEntry = nTxtIndex > (uint32_t)nTxtInventorySize ? nullptr : pTxtInventory + nTxtIndex;
-      if (!pTxtEntry) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c);
-        exit(-1);
-      }
+      D2_ASSERT(pTxtEntry, 0x8c);
 
       pOutput->nLeft = pTxtEntry->invLeft;
       pOutput->nRight = pTxtEntry->invRight;
@@ -162,10 +156,7 @@ void __stdcall GetGridDimensions(int32_t neInventoryPage, int32_t nScreenMode, D
     } else {
       D2InventoryTxt* pTxtEntry;
       pTxtEntry = nTxtIndex > (uint32_t)nTxtInventorySize ? nullptr : pTxtInventory + nTxtIndex;
-      if (!pTxtEntry) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97);
-        exit(-1);
-      }
+      D2_ASSERT(pTxtEntry, 0x97);
 
       *pOutput = pTxtEntry->sGrid;
       return;
@@ -178,10 +169,7 @@ void __stdcall GetBodyDimensions(int32_t neInventoryPage, int32_t nScreenMode, D
     uint8_t byHeight;
     uint16_t wPadCopy;
     uint32_t nTxtIndex = nScreenMode * 0x10 + neInventoryPage;
-    if (!pTxtInventory) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f);
-      exit(-1);
-    }
+    D2_ASSERT(pTxtInventory, 0x7f);
     D2InventoryTxt* pRow;
     if (nTxtIndex > (uint32_t)nTxtInventorySize) {
       goto bad_row;
@@ -193,10 +181,7 @@ void __stdcall GetBodyDimensions(int32_t neInventoryPage, int32_t nScreenMode, D
       exit(-1);
     }
     pDVar1 = &pRow->pBody.rArm + eBodyLoc;
-    if (!pDVar1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
-      exit(-1);
-    }
+    D2_ASSERT(pDVar1, 0xa5);
 
     *pOutput = *pDVar1;
 }

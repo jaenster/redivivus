@@ -1070,19 +1070,13 @@ void __stdcall AddCollision_Vector(D2RoomStrc * pRoom, int32_t nX, int32_t nY, u
 // Finds the nearest passable tile to a desired position for a unit of given size, minimizing distance from the origin. Takes pPoint (in/out: desired position, overwritten with the chosen free tile), an optional pFieldCoords path-source for line-of-fire/path validation, the unit footprint size, and collision masks. First tests the exact spot (room resolved via DRLGROOM_FindBetterNearbyRoom + CheckCollision_BlockAll_Width, optionally FIELDTBLS_TracePathCheckCollision for a clear path); if free, returns its room. Otherwise spirals outward in expanding square rings (step nPosIncrementValue, up to nMaxDistance) testing each candidate tile, keeping the one with the smallest manhattan distance to the origin that is collision-free (and path-clear when pFieldCoords given), writing it back into pPoint. Returns the containing room of the chosen tile, or NULL if none found (unless bAllowNeighboorRooms, which returns a fallback nearby room). Halts via Fog error if pPoint is NULL or the field-path alloc fails. Used to place spawned units/items on valid ground.
 // 1.14d mac: 001383a6
 D2RoomStrc * __stdcall GetFreeCoordinates(D2RoomStrc * pRoom, POINT * pPoint, POINT * pFieldCoords, int32_t nUnitSize, int32_t eCollisionFlag, int32_t eCollisionFlagField, BOOL bAllowNeighboorRooms, int32_t nMaxDistance, int32_t nPosIncrementValue) {
-    if (!pPoint) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x726);
-      exit(-1);
-    }
+    D2_ASSERT(pPoint, 0x726);
 
     const POINT tStart = *pPoint;
     POINT* pFieldPath = nullptr;
     if (pFieldCoords) {
       pFieldPath = DATATBLS::FieldTbls::FIELDTBLS_AllocPoint();
-      if (!pFieldPath) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x730);
-        exit(-1);
-      }
+      D2_ASSERT(pFieldPath, 0x730);
 
       DATATBLS::FieldTbls::SetXY(pFieldPath, pFieldCoords->x, pFieldCoords->y);
     }

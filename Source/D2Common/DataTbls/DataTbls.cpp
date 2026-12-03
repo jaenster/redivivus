@@ -587,10 +587,7 @@ void * __stdcall CompileTxt(D2PoolManagerStrc * pMemory, char * szTableName, D2B
       } else {
         pArchiveTxt = ARCHIVE_LoadDataTables(pMemory, szTableName, ".txt", &nSize, ".\\DATATBLS\\DataTbls.cpp", 0x8c0);
       }
-      if (!pArchiveTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c2);
-        exit(-1);
-      }
+      D2_ASSERT(pArchiveTxt, 0x8c2);
 
       pBinField = Fog::Src::Excel::STRUCT_CreateBinFieldExcelAndFillData((char*)pArchiveTxt, nSize);
       nTxtLineCount = Fog::Src::Excel::TXT_GetLinesCountFromBinFieldExcel(pBinField);
@@ -615,10 +612,7 @@ void * __stdcall CompileTxt(D2PoolManagerStrc * pMemory, char * szTableName, D2B
         pArchive2 = ARCHIVE_LoadDataTables(pMemory, szTableName, ".txt", &nSize, ".\\DATATBLS\\DataTbls.cpp", 0x8e4);
       }
     }
-    if (!pArchive2) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e7);
-      exit(-1);
-    }
+    D2_ASSERT(pArchive2, 0x8e7);
     if (gbTxtAllocCountHeader) {
       nRecordCount = *(int32_t*)pArchive2;
       pParsedData = (int32_t*)pArchive2 + 1;
@@ -1584,18 +1578,12 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
 
     MonsterTbls::sgtDataTable.pTxtSkillsLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x53c);
     MonsterTbls::sgtDataTable.pTxtSkills = (D2SkillsTxt*)CompileTxt(pMemory, "skills", skills, &MonsterTbls::sgtDataTable.nTxtSkillsCount, 0x23c);
-    if (!(MonsterTbls::sgtDataTable.nTxtSkillsCount < 0x7fff)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53e);
-      exit(-1);
-    }
+    D2_ASSERT(MonsterTbls::sgtDataTable.nTxtSkillsCount < 0x7fff, 0x53e);
 
     MonsterTbls::sgtDataTable.nPassiveSkillsCount = 0;
     MonsterTbls::sgtDataTable.pTxtSkillDescLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x542);
     MonsterTbls::sgtDataTable.pTxtSkillDesc = (D2SkillDescTxt*)CompileTxt(pMemory, "skilldesc", pskilldesc, &MonsterTbls::sgtDataTable.nTxtSkillDescSize, 0x120);
-    if (!(MonsterTbls::sgtDataTable.nTxtSkillDescSize < 0x7fff)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x544);
-      exit(-1);
-    }
+    D2_ASSERT(MonsterTbls::sgtDataTable.nTxtSkillDescSize < 0x7fff, 0x544);
 
     if (MonsterTbls::sgtDataTable.bUseTxt) {
       Fog::Src::Excel::STRUCT_FreeTxtLink(pRangeLink);
@@ -1844,10 +1832,7 @@ void __fastcall TXT_AllocTxt_states(D2PoolManagerStrc * pMemory) {
     };
     MonsterTbls::sgtDataTable.pTxtStatesLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x6c7);
     MonsterTbls::sgtDataTable.pTxtStates = (D2StatesTxt*)CompileTxt(pMemory, "states", states, &MonsterTbls::sgtDataTable.nTxtStatesSize, 0x3c);
-    if (MonsterTbls::sgtDataTable.nTxtStatesSize >= 0x100) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c9);
-      exit(-1);
-    }
+    D2_ASSERT(!(MonsterTbls::sgtDataTable.nTxtStatesSize >= 0x100), 0x6c9);
 
     size_t nMaskBytes = ((MonsterTbls::sgtDataTable.nTxtStatesSize + 0x1f) / 32) * 4;
     size_t nAllocSize = nMaskBytes * 40;
@@ -1933,10 +1918,7 @@ void __fastcall TXT_AllocTxt_pettype(D2PoolManagerStrc * pMemory) {
     };
     MonsterTbls::sgtDataTable.pTxtPetTypeLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x729);
     MonsterTbls::sgtDataTable.pTxtPetType = (D2PetTypeTxt*)CompileTxt(pMemory, "pettype", aFieldDefs, &MonsterTbls::sgtDataTable.nTxtPetTypeSize, 0xe0);
-    if (MonsterTbls::sgtDataTable.nTxtPetTypeSize >= 0x100) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72b);
-      exit(-1);
-    }
+    D2_ASSERT(!(MonsterTbls::sgtDataTable.nTxtPetTypeSize >= 0x100), 0x72b);
 
     /* Why it adjust size ? */ MonsterTbls::sgtDataTable.nTxtPetTypeSize = MonsterTbls::sgtDataTable.nTxtPetTypeSize <= 0 ? 0 : MonsterTbls::sgtDataTable.nTxtPetTypeSize;
     if (MonsterTbls::sgtDataTable.nTxtPetTypeSize < 0x100) {

@@ -1572,10 +1572,7 @@ int32_t __stdcall MONSTERAI_ExecuteLifecycleTransition(::SGAMEDATA * pGame, D2Mo
 
     D2DynamicPathStrc* pDynPath = pUnit->pPath.pDynamicPath;
     const eD2MonsterAnimMode eTargetMode = pMonsterKill->nUnitMode;
-    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x753);
-      exit(-1);
-    }
+    D2_ASSERT(!(D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable)), 0x753);
 
     if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable)) {
       UNIT::SUnit::SetUninterruptableState(pUnit, 0);
@@ -1665,10 +1662,7 @@ int32_t __stdcall MONSTERAI_ExecuteLifecycleTransition(::SGAMEDATA * pGame, D2Mo
 
 // 1.14d mac: 001db8aa
 void __stdcall MONMODE_InitModeChange(D2UnitStrc * pUnit, eD2MonsterAnimMode nUnitMode, D2ModeChangeStrc * pModeChange) {
-    if ((int)nUnitMode >= 0x10) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b8);
-      exit(-1);
-    }
+    D2_ASSERT(!((int)nUnitMode >= 0x10), 0x7b8);
 
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
     memset(pModeChange, 0, sizeof(*pModeChange));

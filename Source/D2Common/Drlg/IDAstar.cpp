@@ -413,10 +413,7 @@ int32_t __thiscall DRLGPATH_FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, D2
     D2DrlgRoomAStarNodeStrc sStartNode;
     int nCostMax;
     int32_t nErrorLine;
-    if (pRoomCoords->dwXSize * pRoomCoords->dwYSize > 50000) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x171);
-      exit(-1);
-    }
+    D2_ASSERT(!(pRoomCoords->dwXSize * pRoomCoords->dwYSize > 50000), 0x171);
 
     memset(sAStarCtx.aGridCells, 0, (pRoomCoords->dwXSize + 6) * (pRoomCoords->dwYSize + 6) * 4);
     sAStarCtx.nWidth = (uint16_t)pRoomCoords->dwXSize;

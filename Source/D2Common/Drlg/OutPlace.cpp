@@ -2579,10 +2579,7 @@ static D2DrlgLevelStrc * DRLGLEVEL_FixDrlgLevelForSpiderForest(D2DrlgLevelStrc *
       aSubLevelRecords[nRandIdx].apLinks[*pSubGridData] = pSwapSrc;
       pSwapSrc->pParent = aSubLevelRecords + nRandIdx;
       (*pSubGridData)++;
-      if (*pSubGridData > 3) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x63e);
-        exit(-1);
-      }
+      D2_ASSERT(!(*pSubGridData > 3), 0x63e);
 
       nGridX = pSwapSrc->sCoords.WorldPosition.x;
       if (nMinX > nGridX) {
@@ -2609,10 +2606,7 @@ static D2DrlgLevelStrc * DRLGLEVEL_FixDrlgLevelForSpiderForest(D2DrlgLevelStrc *
         if ((int)uVar4 < 0) {
           bSwapped = (uVar4 - 1 | -32) == -1;
         }
-        if (!bSwapped) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x64d);
-          exit(-1);
-        }
+        D2_ASSERT(bSwapped, 0x64d);
 
         uVar5 = nGridY - nMinY;
         uVar4 = uVar5 & 0x8000001f;
@@ -2620,10 +2614,7 @@ static D2DrlgLevelStrc * DRLGLEVEL_FixDrlgLevelForSpiderForest(D2DrlgLevelStrc *
         if ((int)uVar4 < 0) {
           bSwapped = (uVar4 - 1 | -32) == -1;
         }
-        if (!bSwapped) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x64e);
-          exit(-1);
-        }
+        D2_ASSERT(bSwapped, 0x64e);
 
         iVar3 = (int)uVar5 / 32 + 2;
         nWidth = (int)nConnFlags / 32 + 2;
@@ -3122,20 +3113,14 @@ static D2DrlgLevelStrc * DRLGLEVEL_FixDrlgLevelForSpiderForest(D2DrlgLevelStrc *
                     if (nConnFlags & 0x80) {
                       uVar4 = gaWildernessLevelSeedOffsets[uVar4 * 4 + 0x69];
                     }
-                    if (!uVar4) {
-                      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x78c);
-                      exit(-1);
-                    }
+                    D2_ASSERT(uVar4, 0x78c);
                   } else {
                     uVar4 += 0x211;
                   }
                 } else {
                   if ((int)nConnFlags >= 0x10) {
                     uVar4 = gaWildernessLevelSeedOffsets[((int)nConnFlags >> 4) + 0x59];
-                    if (!uVar4) {
-                      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x799);
-                      exit(-1);
-                    }
+                    D2_ASSERT(uVar4, 0x799);
                   }
                 }
 

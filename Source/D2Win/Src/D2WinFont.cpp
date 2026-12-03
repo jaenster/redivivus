@@ -81,10 +81,7 @@ static void __stdcall D2WINFONT_BuildFontPath(char * szPathOut, int32_t nFontInd
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szBasePath, "%s\\%s\\", "DATA\\LOCAL", "Font");
     char* pcScan = szBasePath;
     pcScan = pcScan + strlen(pcScan) + 1;
-    if (nBufferSize <= (int)(pcScan - (szBasePath + 1) + 0x14)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b);
-      exit(-1);
-    }
+    D2_ASSERT(!(nBufferSize <= (int)(pcScan - (szBasePath + 1) + 0x14)), 0x7b);
     if (gbFontIsKoreanChatMode == '\0') {
       /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathOut, "%s%s%s", szBasePath, _FONT::sLanguageCode, _FONT::aFontNames[nFontIndex]);
       return;
@@ -103,10 +100,7 @@ static void __stdcall GetFontTablePath(int32_t nBufSize, int32_t nFontIndex, LPS
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szBasePath, "%s\\%s\\", "DATA\\LOCAL", "Font");
     char* pcScan = szBasePath;
     pcScan = pcScan + strlen(pcScan) + 1;
-    if (nBufSize <= (int)(pcScan - (szBasePath + 1) + 0x14)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x95);
-      exit(-1);
-    }
+    D2_ASSERT(!(nBufSize <= (int)(pcScan - (szBasePath + 1) + 0x14)), 0x95);
     if (gbFontIsKoreanChatMode == '\0') {
       /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFontTablePath, "%s%s%s.tbl", szBasePath, _FONT::sLanguageCode, _FONT::aFontNames[nFontIndex]);
       return;
@@ -244,10 +238,7 @@ int32_t __fastcall DRAW_text0(uint16_t * wszText) {
 
 // 1.14d mac: 00047ff3
 static int32_t TEXT_CalculateTextWidth(uint16_t * szBuffer) {
-    if (!szBuffer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x20d);
-      exit(-1);
-    }
+    D2_ASSERT(szBuffer, 0x20d);
 
     int nLineWidth = 0;
     int nMaxLineWidth = 0;
@@ -292,10 +283,7 @@ static int32_t TEXT_CalculateTextWidth(uint16_t * szBuffer) {
 
 // 1.14d mac: 00048dea
 static int32_t D2WINFONT_GetFirstLinePixelWidth(uint16_t * pwszString) {
-    if (!pwszString) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x23c);
-      exit(-1);
-    }
+    D2_ASSERT(pwszString, 0x23c);
 
     int nPixelWidth = 0;
     const int nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength((uint16_t*)pwszString);
@@ -326,10 +314,7 @@ static int32_t D2WINFONT_GetFirstLinePixelWidth(uint16_t * pwszString) {
 
 // 1.14d mac: 000480ef
 static int32_t TEXT_CalculateTextHeight(uint16_t * szBuffer) {
-    if (!szBuffer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25e);
-      exit(-1);
-    }
+    D2_ASSERT(szBuffer, 0x25e);
 
     int nLineCount = 1;
     int nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(szBuffer);
@@ -827,10 +812,7 @@ BOOL __fastcall D2WINFONT_IsFontCharacterValid(uint8_t nCharCode) {
     }
 
     uint32_t nWord = nCharCode >> 5 & 7;
-    if (nWord >= 8) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d8);
-      exit(-1);
-    }
+    D2_ASSERT(!(nWord >= 8), 0x4d8);
 
     return (uint8_t)(gaFontCharValidBits[nWord] >> (nCharCode % 32)) & 1;
 }

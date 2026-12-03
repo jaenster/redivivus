@@ -173,10 +173,7 @@ BOOL __fastcall UI_DrawGroundItemTooltip(int * pnX, int * pnY, int * pnRight, in
       *pnBottom = iEntry - (iEntry - nScreenBottom);
       *pnY -= iEntry - nScreenBottom;
     }
-    if (gItemDrawFlags >= 0x20) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47);
-      exit(-1);
-    }
+    D2_ASSERT(!(gItemDrawFlags >= 0x20), 0x47);
 
     iEntry = 0;
     if (gItemDrawFlags <= 0) {

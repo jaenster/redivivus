@@ -44,10 +44,7 @@ BOOL __stdcall DRAW_ShouldDrawEdges(int32_t nParam) {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 0005fdfe
 static BOOL __stdcall DFLOOR_IsPointInRect(RECT * pRect, int nX, int nY) {
-    if (!pRect) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
-      exit(-1);
-    }
+    D2_ASSERT(pRect, 0x76);
     if (nX >= pRect->left && nX < pRect->right && nY >= pRect->top && nY < pRect->bottom) {
       return 1;
     }
@@ -296,10 +293,7 @@ void __thiscall DrawFloorTile(D2DrawFloorStrc * pFloor, D2DrlgTileDataStrc * pTi
     }
 
     D2GameViewStrc* pGameView = pFloor->pGameView;
-    if (!&pGameView->rcExtendedView) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
-      exit(-1);
-    }
+    D2_ASSERT(!(!&pGameView->rcExtendedView), 0x76);
     if (!(nScreenX >= pGameView->rcExtendedView.left && nScreenX < pGameView->rcExtendedView.right && nScreenY >= pGameView->rcExtendedView.top && nScreenY < pGameView->rcExtendedView.bottom)) {
       return;
     }
@@ -364,10 +358,7 @@ void __thiscall DRAW_DrawEdgeFloorTile(D2DrawFloorStrc * pDrawFloor, int32_t nWo
     int32_t nScreenY = nParam + 5;
     D2Common::Drlg::Transform::CoordsMapToScreen(&nScreenX, &nScreenY);
     nScreenY += 0x28;
-    if (!Game::sgpDrlgAct) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdf);
-      exit(-1);
-    }
+    D2_ASSERT(Game::sgpDrlgAct, 0xdf);
 
     nScreenX += pDrawFloor->nX;
     nScreenY += pDrawFloor->nY;
@@ -448,10 +439,7 @@ void __thiscall DrawFloorByViewAndFloor(D2DrawFloorStrc * pDrawFloor, D2GameView
     }
 
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
-    if (!pPlayer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11e);
-      exit(-1);
-    }
+    D2_ASSERT(pPlayer, 0x11e);
 
     pDrawFloor->nRollSeed = &pPlayer->sSeed;
     pRoom = UNIT::CUnit::GetCurrentRoom();
@@ -462,10 +450,7 @@ void __thiscall DrawFloorByViewAndFloor(D2DrawFloorStrc * pDrawFloor, D2GameView
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppRooms, &nRoomCount);
     eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
     pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevelId);
-    if (!pLevelTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x130);
-      exit(-1);
-    }
+    D2_ASSERT(pLevelTxt, 0x130);
 
     int nRoomIdx = 0;
     uint32_t nFloorLayer;
@@ -610,10 +595,7 @@ void __fastcall dRoofDraw(D2GameViewStrc * pGameView) {
                 nRoomIdx = pRoofEntry->pTileLibraryEntry;
                 nScreenY = pRoofEntry->nScreenX + nOffsetX;
                 nGridTotal = pRoofEntry->nScreenY - (uint32_t)nRoomIdx->nRoofHeight + nOffsetY;
-                if (!&pGameViewSaved->rcExtendedView) {
-                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
-                  exit(-1);
-                }
+                D2_ASSERT(!(!&pGameViewSaved->rcExtendedView), 0x76);
                 if (nScreenY >= pGameViewSaved->rcExtendedView.left && nScreenY < pGameViewSaved->rcExtendedView.right && nGridTotal >= pGameViewSaved->rcExtendedView.top && nGridTotal < pGameViewSaved->rcExtendedView.bottom) {
                   nWorldY = pRoofNode->nY >> 3;
                   nWorldXpos = pRoofNode->nX >> 3;

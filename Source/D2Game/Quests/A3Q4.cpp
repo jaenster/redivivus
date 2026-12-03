@@ -441,10 +441,7 @@ void __fastcall Q21_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
             /* SetQuestRecordState(0x544720): QUEST_TheGoldenBird, JustCompleted(0xd) --
                          push completion to all clients */ QUEST_SetQuestRecordState(pQuestArgs->pGame, QUEST_TheGoldenBird, QUESTSTATE_JustCompleted);
             /* FARPROC lpfn for IsBadCodePtr */ bQuestStateResult = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-            if (bQuestStateResult) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x221);
-              exit(-1);
-            }
+            D2_ASSERT(!(bQuestStateResult), 0x221);
 
             pQuestData->fpSequenceFilter(pQuestData);
             return;
@@ -531,10 +528,7 @@ bool __fastcall Q21_SequenceFilter(D2QuestDataStrc * pQuestData) {
     bool cPrereqFilterResult = false;
     if (pNextQuestData) {
       /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-      if (bBadCodePtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x284);
-        exit(-1);
-      }
+      D2_ASSERT(!(bBadCodePtr), 0x284);
 
       cPrereqFilterResult = pNextQuestData->fpSequenceFilter(pNextQuestData);
     }
@@ -542,10 +536,7 @@ bool __fastcall Q21_SequenceFilter(D2QuestDataStrc * pQuestData) {
     pNextQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_BladeOfTheOldReligion);
     if (pNextQuestData) {
       /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-      if (bBadCodePtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28a);
-        exit(-1);
-      }
+      D2_ASSERT(!(bBadCodePtr), 0x28a);
 
       {
         bool cGidbinnFilterResult;

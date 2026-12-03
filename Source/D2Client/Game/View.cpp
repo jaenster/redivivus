@@ -209,26 +209,11 @@ void __fastcall Unreferenced_00475de0(LPVOID pMemory) {
 
 // 1.14d mac: 0007c2b1
 void __stdcall VIEW_InitLookupTables() {
-    if (gpViewPalPointerTable32x8) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca);
-      exit(-1);
-    }
-    if (gpViewPalByteTable32x16) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcb);
-      exit(-1);
-    }
-    if (gpViewPalByteTable16x32) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcc);
-      exit(-1);
-    }
-    if (gpViewPalPointerTable32x32) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcd);
-      exit(-1);
-    }
-    if (gpViewPalByteTable32x40) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce);
-      exit(-1);
-    }
+    D2_ASSERT(!(gpViewPalPointerTable32x8), 0xca);
+    D2_ASSERT(!(gpViewPalByteTable32x16), 0xcb);
+    D2_ASSERT(!(gpViewPalByteTable16x32), 0xcc);
+    D2_ASSERT(!(gpViewPalPointerTable32x32), 0xcd);
+    D2_ASSERT(!(gpViewPalByteTable32x40), 0xce);
 
     D2Win::Src::D2WinPalette::D2WINPAL_CopyPalette(gPaletteTransitionTable);
     gpViewPalPointerTable32x8 = VIEW_AllocPalettePointerTable(0x20, 8);
@@ -268,10 +253,7 @@ void __stdcall VIEW_FreeLookupTables() {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfd);
       exit(-1);
     } else {
-      if (!gpViewPalByteTable32x40) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfe);
-        exit(-1);
-      }
+      D2_ASSERT(gpViewPalByteTable32x40, 0xfe);
 
       D2Hell::D2MEM_VirtualFree(gpViewPalPointerTable32x8);
       if (gpViewPalByteTable32x16) {
@@ -354,18 +336,12 @@ void __fastcall GetCenterXY(D2GameViewStrc * pGameView, int * nCenterX, int * nC
 }
 
 void __fastcall VIEW_ConvertViewCoordsToIsometric(D2GameViewStrc * pGameView, int32_t nOffsetX, int32_t nOffsetY, int * pOutX, int * pOutY) {
-    if (!pGameView) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1cd);
-      exit(-1);
-    }
+    D2_ASSERT(pGameView, 0x1cd);
     if (!pOutX) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ce);
       exit(-1);
     } else {
-      if (!pOutY) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1cf);
-        exit(-1);
-      }
+      D2_ASSERT(pOutY, 0x1cf);
 
       D2Common::Drlg::Transform::DRLG_OrthToIsoCoordsDiv32(pGameView->nCenterX + nOffsetX, pGameView->nCenterY + nOffsetY, pOutX, pOutY);
       return;
@@ -374,10 +350,7 @@ void __fastcall VIEW_ConvertViewCoordsToIsometric(D2GameViewStrc * pGameView, in
 
 // 1.14d mac: 0007ca52
 void __fastcall GAMEVIEW_PrepareScene(D2GameViewStrc * pGameView, uint32_t nFlags) {
-    if (!pGameView) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1dd);
-      exit(-1);
-    }
+    D2_ASSERT(pGameView, 0x1dd);
     if (!(pGameView->pView.right || pGameView->pView.bottom)) {
       return;
     }
@@ -708,10 +681,7 @@ D2GameViewStrc * __stdcall AllocGameView() {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11a);
       exit(-1);
     } else {
-      if (!gpViewPalByteTable16x32) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11b);
-        exit(-1);
-      }
+      D2_ASSERT(gpViewPalByteTable16x32, 0x11b);
 
       pGameView = D2_NEW_AT(D2GameViewStrc, ".\\GAME\\View.cpp", 0x11d);
       /* int yBottom for SetRect */ /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&pGameView->pView, 0, 0, 0, 0);

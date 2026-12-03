@@ -134,40 +134,22 @@ namespace D2Client::Cursor {
 // Returns CursorData[nCursor].bAnimated. Halts (Cursor.cpp line 132, assert NUM_CURSORS == nCursorTableSize) unless gnCursorDataCount is 7, and (line 133) when nCursor >= 7.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 static inline BOOL __stdcall CURSOR_IsAnimated(int nCursor) {
-    if (gnCursorDataCount != 7) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x84);
-      exit(-1);
-    }
-    if (!(nCursor < 7)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x85);
-      exit(-1);
-    }
+    D2_ASSERT(gnCursorDataCount == 7, 0x84);
+    D2_ASSERT(nCursor < 7, 0x85);
 
     return CursorData[nCursor].bAnimated;
 }
 
 static int UI_GetCursorFrameOffset(int32_t nCursorIndex) {
-    if (gnCursorDataCount != 7) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
-      exit(-1);
-    }
-    if (!(nCursorIndex < 7)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x90);
-      exit(-1);
-    }
+    D2_ASSERT(gnCursorDataCount == 7, 0x8f);
+    D2_ASSERT(nCursorIndex < 7, 0x90);
 
     return CursorData[nCursorIndex].nFrameOffset;
 }
 
 static int32_t UI_GetCursorMaxFrames(int32_t nCursorIndex) {
-    if (gnCursorDataCount != 7) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9a);
-      exit(-1);
-    }
-    if (!(nCursorIndex < 7)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9b);
-      exit(-1);
-    }
+    D2_ASSERT(gnCursorDataCount == 7, 0x9a);
+    D2_ASSERT(nCursorIndex < 7, 0x9b);
 
     return CursorData[nCursorIndex].nMaxFrames << 8;
 }
@@ -455,10 +437,7 @@ void __stdcall DrawCursor() {
       if (nResult) {
         nSpriteLoaded = D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1);
         if (nSpriteLoaded) {
-          if (!sGfxData.pDC6Block) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27d);
-            exit(-1);
-          }
+          D2_ASSERT(sGfxData.pDC6Block, 0x27d);
 
           Engine::Gfx::DrawItemGfx(pCursorItem, gnCursorType - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Width(sGfxData.pDC6Block) >> 1) + MouseX, MouseY - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.pDC6Block) >> 1));
           return;
@@ -481,10 +460,7 @@ void __stdcall UI_DrawCursorWithItem() {
       memset(&sGfxData, 0, sizeof(sGfxData));
       int nOutValue;
       if (Engine::GfxUtil::DC6_AssignParams(&sGfxData, pCursorItem, nullptr, 0, 0, &nOutValue, '\x01', -1) && D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1)) {
-        if (!sGfxData.pDC6Block) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 699);
-          exit(-1);
-        }
+        D2_ASSERT(sGfxData.pDC6Block, 699);
 
         Engine::Gfx::DrawItemGfx(pCursorItem, gnCursorType - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Width(sGfxData.pDC6Block) >> 1) + MouseX, MouseY - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.pDC6Block) >> 1));
       }
@@ -537,14 +513,8 @@ void __fastcall UI_SetMousePosition(int32_t nX, int32_t nY) {
 
 // 1.14d mac: 00063a1d
 void __fastcall SetMouseXY(int32_t x, int32_t y) {
-    if (x < 0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x30f);
-      exit(-1);
-    }
-    if (y < 0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x310);
-      exit(-1);
-    }
+    D2_ASSERT(!(x < 0), 0x30f);
+    D2_ASSERT(!(y < 0), 0x310);
     if (!D2gfx::D2GFX::IsFullscreen()) {
       RECT sWindowRect;
       GetWindowRect(D2gfx::D2GFX::GetHwnd(), &sWindowRect);

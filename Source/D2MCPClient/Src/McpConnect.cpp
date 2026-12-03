@@ -352,41 +352,17 @@ void __stdcall CopyCharListToGlobal(char * pBytes, uint32_t nSize) {
     CharListPacket = (uint8_t*)D2_ALLOC_AT(nSize, ".\\Src\\McpConnect.cpp", 0x227);
     memcpy(CharListPacket, pBytes, nSize);
     if (*pBytes == '\x17') {
-      if (!(*(uint16_t*)(CharListPacket + 1) < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x233);
-        exit(-1);
-      }
-      if (!(*(uint16_t*)(CharListPacket + 3) < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x234);
-        exit(-1);
-      }
-      if (!(*(uint16_t*)(CharListPacket + 5) < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x235);
-        exit(-1);
-      }
-      if (!(*(uint16_t*)(CharListPacket + 7) < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x236);
-        exit(-1);
-      }
+      D2_ASSERT(*(uint16_t*)(CharListPacket + 1) < 0x100, 0x233);
+      D2_ASSERT(*(uint16_t*)(CharListPacket + 3) < 0x100, 0x234);
+      D2_ASSERT(*(uint16_t*)(CharListPacket + 5) < 0x100, 0x235);
+      D2_ASSERT(*(uint16_t*)(CharListPacket + 7) < 0x100, 0x236);
 
       return;
     } else if (*pBytes == '\x19') {
-      if (!(*(uint16_t*)(CharListPacket + 1) < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x242);
-        exit(-1);
-      }
-      if (!(*(uint16_t*)(CharListPacket + 3) < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x243);
-        exit(-1);
-      }
-      if (!(*(uint16_t*)(CharListPacket + 5) < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x244);
-        exit(-1);
-      }
-      if (!(*(uint16_t*)(CharListPacket + 7) < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x245);
-        exit(-1);
-      }
+      D2_ASSERT(*(uint16_t*)(CharListPacket + 1) < 0x100, 0x242);
+      D2_ASSERT(*(uint16_t*)(CharListPacket + 3) < 0x100, 0x243);
+      D2_ASSERT(*(uint16_t*)(CharListPacket + 5) < 0x100, 0x244);
+      D2_ASSERT(*(uint16_t*)(CharListPacket + 7) < 0x100, 0x245);
 
       pszCursor = CharListPacket + 9;
       for (int nChar = 0; nChar < *(uint16_t*)(CharListPacket + 7); nChar++) {

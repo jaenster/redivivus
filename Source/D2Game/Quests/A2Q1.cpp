@@ -173,10 +173,7 @@ void __fastcall Q09_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
           pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
           QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q1.cpp", 0xfd);
           /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-          if (bQuestState) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfe);
-            exit(-1);
-          }
+          D2_ASSERT(!(bQuestState), 0xfe);
 
           pQuestData->fpSequenceFilter(pQuestData);
         }
@@ -189,10 +186,7 @@ void __fastcall Q09_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
           pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
           if (pSeqQuestData) {
             /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-            if (bQuestState) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10d);
-              exit(-1);
-            }
+            D2_ASSERT(!(bQuestState), 0x10d);
 
             pSeqQuestData->fpSequenceFilter(pSeqQuestData);
           }
@@ -328,10 +322,7 @@ BOOL __fastcall Q09_CheckRadamentKillAndReward(::SGAMEDATA * pGame, D2UnitStrc *
     if (pRoom) {
       D2BitBufferStrc* pBitBuffer;
       pRadamentRoom = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RadamentsLair);
-      if (!pRadamentRoom) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x186);
-        exit(-1);
-      }
+      D2_ASSERT(pRadamentRoom, 0x186);
 
       pA1Q1Data = pRadamentRoom->pQuestSpecificData.pA2Q1;
       bPlayerNearKill = 0;
@@ -339,10 +330,7 @@ BOOL __fastcall Q09_CheckRadamentKillAndReward(::SGAMEDATA * pGame, D2UnitStrc *
         bPlayerNearKill = 1;
       } else {
         pRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl);
-        if (!pRoom) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x195);
-          exit(-1);
-        }
+        D2_ASSERT(pRoom, 0x195);
 
         D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &pAdjacentRooms, (int*)&nAdjacentRoomCount);
         for (nAdjacentRoomIdx = 0; nAdjacentRoomIdx < nAdjacentRoomCount; nAdjacentRoomIdx++) {
@@ -493,10 +481,7 @@ bool __fastcall Q09_SequenceFilter(D2QuestDataStrc * pQuestData) {
     D2QuestDataStrc* pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pSeqQuestData) {
       BOOL bBadCodePtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-      if (bBadCodePtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x243);
-        exit(-1);
-      }
+      D2_ASSERT(!(bBadCodePtr), 0x243);
 
       bool nStateFlagTmp = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
       return nStateFlagTmp;

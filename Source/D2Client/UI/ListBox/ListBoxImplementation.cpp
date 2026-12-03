@@ -472,18 +472,9 @@ uint32_t __thiscall GetItemUserData(::ListBoxImplementation * pThis, int nIndex)
     if (nIndex >= 0 && nIndex < (int)(uint32_t)pThis->nItemCount && nIndex < 0x80) {
       return pThis->aItems[nIndex].dwItemData;
     }
-    if (!(pThis->nItemCount < 0x80)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46c);
-      exit(-1);
-    }
-    if (!((int)(uint32_t)pThis->nItemCount < nIndex)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46d);
-      exit(-1);
-    }
-    if (!(nIndex >= 0)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46e);
-      exit(-1);
-    }
+    D2_ASSERT(pThis->nItemCount < 0x80, 0x46c);
+    D2_ASSERT((int)(uint32_t)pThis->nItemCount < nIndex, 0x46d);
+    D2_ASSERT(nIndex >= 0, 0x46e);
 
     return 0;
 }

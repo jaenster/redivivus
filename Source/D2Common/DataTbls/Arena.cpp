@@ -36,10 +36,7 @@ void __fastcall TXT_LoadArenaTxt(D2PoolManagerStrc * pMemory) {
 
 // 1.14d mac: 0013a06d
 D2ArenaTxt * __fastcall GetArenaTxtRecord(int32_t nArenaType) {
-    if (nArenaType >= 1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x41);
-      exit(-1);
-    }
+    D2_ASSERT(!(nArenaType >= 1), 0x41);
 
     return sgpTxtArena + nArenaType;
 }
@@ -62,10 +59,7 @@ static void __stdcall TXT_BuildCharTemplateLevelIndex(D2CharTemplateTxt * pCharT
     do {
       int nLevel;
       nLevel = (int)pCharTemplateTxt[i].level;
-      if (nPrevLevel > nLevel) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c);
-        exit(-1);
-      }
+      D2_ASSERT(!(nPrevLevel > nLevel), 0x5c);
       if (nLevel > nPrevLevel) {
         sgCharTemplateLevelIndex[nLevel] = i;
         nPrevLevel = nLevel;
@@ -179,10 +173,7 @@ D2CharTemplateTxt * __fastcall TXT_CharTemplate_GetLine(int nTemplate, int nLeve
     } else {
       int nTemplateRow;
       nTemplateRow = sgCharTemplateLevelIndex[nLevelIndex] - 1 + nTemplate;
-      if (!(nTemplateRow < nTxtCharTemplateSize)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf8);
-        exit(-1);
-      }
+      D2_ASSERT(nTemplateRow < nTxtCharTemplateSize, 0xf8);
 
       return sgpTxtCharTemplate + nTemplateRow;
     }
@@ -196,10 +187,7 @@ uint32_t __fastcall GetClassFromCharTemplateTxt(int32_t nTemplate, int32_t nLeve
     } else {
       int nRowIdx;
       nRowIdx = sgCharTemplateLevelIndex[nLevel] - 1 + nTemplate;
-      if (!(nRowIdx < nTxtCharTemplateSize)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf8);
-        exit(-1);
-      }
+      D2_ASSERT(nRowIdx < nTxtCharTemplateSize, 0xf8);
 
       return (uint32_t)sgpTxtCharTemplate[nRowIdx]._class;
     }

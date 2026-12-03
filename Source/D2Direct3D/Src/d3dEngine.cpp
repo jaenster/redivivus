@@ -122,10 +122,7 @@ void __stdcall RENDERER_D3D_CreateFontTextures() {
         DIRECTD3D_LogError("Failed to unlock memory surface", dwHResult);
       }
 
-      if (!RENDERER_D3D_CreateSurfaceWithTexture((IDirectDrawSurface7**)&g_pFontTextureSurface[nChar - ' '], &g_pFontTextureHandle[nChar - ' '], 8, 0x10)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbf);
-        exit(-1);
-      }
+      D2_ASSERT(RENDERER_D3D_CreateSurfaceWithTexture((IDirectDrawSurface7**)&g_pFontTextureSurface[nChar - ' '], &g_pFontTextureHandle[nChar - ' '], 8, 0x10), 0xbf);
 
       if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[10]) {
         RENDERER_D3D_CopySurfacePixels((IDirectDrawSurface7*)g_pFontTextureSurface[nChar - ' '], pMemorySurface, 0x10);
@@ -255,10 +252,7 @@ void __fastcall DrawSolidRectEx(int nXStart, int nYStart, int nXEnd, int nYEnd, 
     if (nYEnd == nYStart) {
       return;
     }
-    if (nYEnd <= nYStart) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2b);
-      exit(-1);
-    }
+    D2_ASSERT(!(nYEnd <= nYStart), 0x2b);
 
     RENDERER_D3D_SetBlendMode(2);
     SetBlendMode(4);
@@ -333,10 +327,7 @@ void __fastcall DrawSolidRectAlpha(int nXStart, int nYStart, int nXEnd, int nYEn
     if (nYEnd == nYStart) {
       return;
     }
-    if (nYEnd <= nYStart) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x68);
-      exit(-1);
-    }
+    D2_ASSERT(!(nYEnd <= nYStart), 0x68);
 
     RENDERER_D3D_SetBlendMode(2);
     SetBlendMode(4);
@@ -437,10 +428,7 @@ void __fastcall DrawRect(RECT * pRect, DWORD nPaletteIndex) {
     } else {
       int nYStart;
       nYStart = pRect->top;
-      if (!(nYStart <= pRect->bottom)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc6);
-        exit(-1);
-      }
+      D2_ASSERT(nYStart <= pRect->bottom, 0xc6);
 
       nWidth = pRect->right - nXEnd;
       nHeight = pRect->bottom - nYStart;
@@ -467,14 +455,8 @@ void __fastcall DrawRect(RECT * pRect, DWORD nPaletteIndex) {
 
 
 void __fastcall DrawRectEx(RECT * pRect, DWORD nPaletteIndex) {
-    if (!(pRect->left <= pRect->right)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xeb);
-      exit(-1);
-    }
-    if (!(pRect->top <= pRect->bottom)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xec);
-      exit(-1);
-    }
+    D2_ASSERT(pRect->left <= pRect->right, 0xeb);
+    D2_ASSERT(pRect->top <= pRect->bottom, 0xec);
 
     int nLeft = D2_MIN(D2_MAX(pRect->left, 0), RENDERER_nWindowWidth - 1);
     int nRight = D2_MIN(D2_MAX(pRect->right, 0), RENDERER_nWindowWidth - 1);
@@ -487,10 +469,7 @@ void __fastcall DrawRectEx(RECT * pRect, DWORD nPaletteIndex) {
     if (nTop == nBottom) {
       return;
     }
-    if (!(nBottom > nTop)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfc);
-      exit(-1);
-    }
+    D2_ASSERT(nBottom > nTop, 0xfc);
 
     Renderer::DrawLine(nLeft, nTop, nRight, nTop, (uint8_t)nPaletteIndex, 0xff);
     Renderer::DrawLine(nRight, nTop, nRight, nBottom, (uint8_t)nPaletteIndex, 0xff);
@@ -503,10 +482,7 @@ void __fastcall DrawSolidRect(RECT * pRect, BYTE nPaletteIndex) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10c);
       exit(-1);
     } else {
-      if (!(pRect->top <= pRect->bottom)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10d);
-        exit(-1);
-      }
+      D2_ASSERT(pRect->top <= pRect->bottom, 0x10d);
 
       Renderer::DrawSolidRectEx(pRect->left, pRect->top, pRect->right, pRect->bottom, nPaletteIndex, 5);
       return;

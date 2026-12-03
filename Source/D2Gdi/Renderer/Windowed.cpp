@@ -93,10 +93,7 @@ static void __stdcall RENDERER_WINDOWED_AllocateDIBSection(int nResolutionMode) 
     int nHeight;
     int nWidth;
     BITMAPINFO256 sBitmapInfo;
-    if (gpRenderBackBufferBits) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6f);
-      exit(-1);
-    }
+    D2_ASSERT(!(gpRenderBackBufferBits), 0x6f);
     if (nResolutionMode) {
       if (nResolutionMode != 3) {
         nWidth = 800;
@@ -166,10 +163,7 @@ BOOL __stdcall RENDERER_WINDOWED_DestroyWindow() {
 }
 
 void __fastcall EndCutScene(HWND hWnd, int nResolutionMode, int nWindowState) {
-    if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf9);
-      exit(-1);
-    }
+    D2_ASSERT(RENDERER_SelectedRendererCore, 0xf9);
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&RENDERER_SelectedRendererCore->sLock);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ gnRenderState = nWindowState;
@@ -180,10 +174,7 @@ BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue) {
     if (gnRenderState) {
       return 0;
     }
-    if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10d);
-      exit(-1);
-    }
+    D2_ASSERT(RENDERER_SelectedRendererCore, 0x10d);
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&RENDERER_SelectedRendererCore->sLock);
     if (bClear) {
@@ -194,10 +185,7 @@ BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue) {
 }
 
 BOOL __fastcall EndScene1() {
-    if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11d);
-      exit(-1);
-    }
+    D2_ASSERT(RENDERER_SelectedRendererCore, 0x11d);
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&RENDERER_SelectedRendererCore->sLock);
     return 1;
@@ -367,10 +355,7 @@ void __fastcall RENDERER_WINDOWED_GetPalette(HPALETTE * phPalette, RGBQUAD * * p
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x222);
       exit(-1);
     } else {
-      if (!ppRgbQuad) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x223);
-        exit(-1);
-      }
+      D2_ASSERT(ppRgbQuad, 0x223);
 
       *phPalette = RENDERER_WINDOWED_hPalette;
       *ppRgbQuad = prgbq_00989c40;
@@ -387,10 +372,7 @@ void __fastcall RENDERER_WINDOWED_GetFramebufferInfo(uint32_t * ppvBitsOut, uint
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x231);
       exit(-1);
     } else {
-      if (!pnWidthOut) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x232);
-        exit(-1);
-      }
+      D2_ASSERT(pnWidthOut, 0x232);
 
       *ppvBitsOut = (uint32_t)(uintptr_t)gpRenderBackBufferBits;
       *pnHeightOut = RENDERER_nWindowHeight;

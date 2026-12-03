@@ -152,20 +152,14 @@ void __fastcall Q03_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
               /* SetQuestRecordState(QUEST_ToolsOfTheTrade, JustCompleted=0xd) — server-side
                          record mark on nStateFlag 4->5 */ QUEST_SetQuestRecordState(pQuestData->pGame, QUEST_ToolsOfTheTrade, QUESTSTATE_JustCompleted);
               /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-              if (bQuestState) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfa);
-                exit(-1);
-              }
+              D2_ASSERT(!(bQuestState), 0xfa);
 
               pQuestData->fpSequenceFilter(pQuestData);
             } else if (pA1Q3Data->bSequenceReady) {
               pNextQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
               if (pNextQuestData) {
                 /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-                if (bQuestState) {
-                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x102);
-                  exit(-1);
-                }
+                D2_ASSERT(!(bQuestState), 0x102);
 
                 pNextQuestData->fpSequenceFilter(pNextQuestData);
               }
@@ -245,10 +239,7 @@ void __fastcall DeactivateToolsOfTrade(::SGAMEDATA * pGame, D2UnitStrc * pUnit) 
     }
 
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_ToolsOfTheTrade);
-    if (!pQuestData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x160);
-      exit(-1);
-    }
+    D2_ASSERT(pQuestData, 0x160);
 
     pQuestData->bIsActive = '\0';
     QUEST_DebugPrint(pGame, "deactivated tools of trade", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q3.cpp", 0x164);
@@ -606,10 +597,7 @@ bool __fastcall Q03_SequenceFilter(D2QuestDataStrc * pQuestData) {
       pQuestData_00 = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
       if (pQuestData_00) {
         /* FARPROC lpfn for IsBadCodePtr */ BVar1 = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-        if (BVar1) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x362);
-          exit(-1);
-        }
+        D2_ASSERT(!(BVar1), 0x362);
 
         bResult = pQuestData_00->fpSequenceFilter(pQuestData_00);
         return bResult;

@@ -309,10 +309,7 @@ void __fastcall SendUpdatedItemsToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     uint32_t dwItemGUID;
     D2UnitStrc* pSocketedItem;
     D2InventoryStrc* pActiveInventory = pUnit->pInventory;
-    if (!pActiveInventory) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf4);
-      exit(-1);
-    }
+    D2_ASSERT(pActiveInventory, 0xf4);
     if (pInventory) {
       pActiveInventory = pInventory;
     }
@@ -334,10 +331,7 @@ void __fastcall SendUpdatedItemsToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit
         bHasInventory = pItem->eUnitFlagsEx & UNITFLAGEX_HASINV;
       }
       if (bHasInventory) {
-        if (!pItem->pInventory) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x108);
-          exit(-1);
-        }
+        D2_ASSERT(pItem->pInventory, 0x108);
 
         for (pInventoryToBeUpdated = D2Common::INVENTORY::Inventory::GetUpdates(pItem->pInventory); pInventoryToBeUpdated; pInventoryToBeUpdated = D2Common::INVENTORY::Inventory::GetNextUpdate(pInventoryToBeUpdated)) {
           dwItemGUID = D2Common::INVENTORY::Inventory::GetUpdatesUUid(pInventoryToBeUpdated);
@@ -500,10 +494,7 @@ void __fastcall ITEM_ProcessInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * p
       if (FlagBit_D2UnitStrc_eUnitFlagsEx_0(pItem)) {
         D2Common::Units::RefreshInventory(pItem, 0);
         D2InventoryStrc* pSubInventory = pItem->pInventory;
-        if (!pSubInventory) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a4);
-          exit(-1);
-        }
+        D2_ASSERT(pSubInventory, 0x1a4);
 
         for (D2InventoryToBeUpdatedStrc* pSubEntry = D2Common::INVENTORY::Inventory::GetUpdates(pSubInventory); pSubEntry; pSubEntry = D2Common::INVENTORY::Inventory::GetNextUpdate(pSubEntry)) {
           D2UnitStrc* pSocketedItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, D2Common::INVENTORY::Inventory::GetUpdatesUUid(pSubEntry));

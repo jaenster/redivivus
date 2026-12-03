@@ -499,10 +499,7 @@ static uint8_t COMCALLBACK_CreateChannelUser(uint8_t * pbRawData, uint32_t nStat
 
             goto reset_char_data;
           }
-          if (nIndex - 4 <= 0) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x579);
-            exit(-1);
-          }
+          D2_ASSERT(!(nIndex - 4 <= 0), 0x579);
 
           pszDst = pUser->szFormattedName + 0x10;
           while (byCurChar != ',') {
@@ -938,10 +935,7 @@ void __fastcall COMCALLBACK_FormatWhisperFrom(uint16_t * wszText, int szSenderNa
     }
 
     int32_t nTextLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
-    if (nTextLen >= 500) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb7d);
-      exit(-1);
-    }
+    D2_ASSERT(!(nTextLen >= 500), 0xb7d);
 
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszBuffer);
 }
@@ -972,10 +966,7 @@ void __fastcall COMCALLBACK_FormatWhisperTo(uint16_t * wszText, int szTargetName
     {
       int32_t nTextLen;
       nTextLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
-      if (nTextLen >= 500) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb9b);
-        exit(-1);
-      }
+      D2_ASSERT(!(nTextLen >= 500), 0xb9b);
 
       D2Lang::Unicode::UNISYS::AppendToBuffer(wszBuffer, wszText);
     }
@@ -1382,10 +1373,7 @@ static void __stdcall COMCALLBACK_AddUserToChannelList(D2ChannelUserStrc * pChan
 void __stdcall COMCALLBACK_ClearChannelListView() {
     uint32_t dwFlags;
     if (gpCurrentChatRoomContext) {
-      if (!gpCurrentChatRoomContext->pComposite) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x85a);
-        exit(-1);
-      }
+      D2_ASSERT(gpCurrentChatRoomContext->pComposite, 0x85a);
 
       dwFlags = D2Win::Src::D2Comp::D2COMP_GetFlags(gpCurrentChatRoomContext->pComposite);
       D2Win::Src::D2Comp::D2COMP_SetFlags(gpCurrentChatRoomContext->pComposite, Fog::BitBuffer::gadwInvBitMasks[10] & dwFlags);
@@ -1863,10 +1851,7 @@ BOOL __stdcall COMCALLBACK_HandleUserListClick(D2ControlMsg * pnClickMsg) {
             int nIndex = 0;
             for (D2ChannelUserStrc* pUser = gpChannelUserListHead; pUser; ++nIndex, pUser = pUser->pNext) {
               if (nIndex == nUserIndex) {
-                if (!pUser->pComposite) {
-                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x135);
-                  exit(-1);
-                }
+                D2_ASSERT(pUser->pComposite, 0x135);
 
                 uint32_t dwCompFlags = D2Win::Src::D2Comp::D2COMP_GetFlags(pUser->pComposite);
                 D2Win::Src::D2Comp::D2COMP_SetFlags(pUser->pComposite, Fog::BitBuffer::gadwBitMasks[10] | dwCompFlags);
@@ -2035,10 +2020,7 @@ D2ChannelUserStrc * __stdcall COMCALLBACK_CreateChannelUserEntry(char * szUserna
           pComposite = D2Win::Src::D2Comp::AllocCharSelectComponent((uint32_t)pNewUser->nCharClassId, 5, pbScanName, pszNameScan);
           pNewUser->pComposite = pComposite;
         }
-        if (!pNewUser->pComposite) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x708);
-          exit(-1);
-        }
+        D2_ASSERT(pNewUser->pComposite, 0x708);
 
         D2Win::Src::D2Comp::D2COMP_SetScreenY(pNewUser->pComposite, 0x23b);
         D2Win::Src::D2Comp::D2COMP_SetAnimationSpeed(pNewUser->pComposite, 0);

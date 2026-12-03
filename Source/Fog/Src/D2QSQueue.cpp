@@ -50,10 +50,7 @@ uint32_t __fastcall GetAddress(uint32_t * pQueue) {
 
 // 1.14d mac: 002ed0e7
 void __fastcall FOG_EnqueueMessage(D2QSQueueStrc * pClientSideData, void * pMessage, uint16_t wMsgSize) {
-    if (wMsgSize <= 0) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x4a);
-      exit(-1);
-    }
+    D2_ASSERT(!(wMsgSize <= 0), 0x4a);
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pClientSideData->csLock);
     D2QSQueueEntryStrc* puMsgEntry = (D2QSQueueEntryStrc*)D2_ALLOC_AT(wMsgSize + sizeof(D2QSQueueEntryStrc), ".\\Src\\D2QSQueue.cpp", 0x4e);

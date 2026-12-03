@@ -877,10 +877,7 @@ void __stdcall PANEL_DrawExperienceBar() {
     }
 
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61d);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0x61d);
 
     Inv::GetItemName(gpPanelBeltHoverItem, wszItemName, 0x80);
     iTmp = D2Common::ITEMS::Items::GetItemQuality(gpPanelBeltHoverItem);
@@ -1466,10 +1463,7 @@ static void CLIENT_HandleBeltMouseDown(D2InventoryStrc * pInventory, int32_t nMo
 }
 
 static BOOL __fastcall PANEL_CheckEquipmentClickable(D2ItemsTxt * pItemTxt, D2UnitStrc * pUnit, D2UnitStrc * nItemSlot) {
-    if (!pItemTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3d);
-      exit(-1);
-    }
+    D2_ASSERT(pItemTxt, 0xa3d);
 
     BOOL bClickable = 1;
     if (pItemTxt->bUnique == '\x01' || pItemTxt->bQuest == '\x01') {
@@ -1511,10 +1505,7 @@ static void __stdcall ClickBeltRight(uint32_t nBeltSlot, D2UnitStrc * pUnit, D2I
 
     const int nClassId = pItem->nClassId;
     D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-    if (!pItemTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa64);
-      exit(-1);
-    }
+    D2_ASSERT(pItemTxt, 0xa64);
     if (PANEL_CheckEquipmentClickable(pItemTxt, pUnit, pItem) != 1) {
       return;
     }

@@ -86,10 +86,7 @@ static D2AmbientSoundEntryStrc * SOUND_GetAmbientSoundEntry(int32_t nIndex) {
       gnAmbientSoundLanguageCode = SOUND_GetLanguageCode();
     }
 #if !defined(_WIN32) && D2_OS_MAC
-    if (!(nIndex < SOUND_AMBIENT_ENTRY_COUNT)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
-      exit(-1);
-    }
+    D2_ASSERT(nIndex < SOUND_AMBIENT_ENTRY_COUNT, 0x53);
 
     D2AmbientSoundEntryStrc* pAmbientEntry = gaAmbientSoundEntryTable;
     if (!gnAmbientSoundLanguageCode) {
@@ -98,17 +95,11 @@ static D2AmbientSoundEntryStrc * SOUND_GetAmbientSoundEntry(int32_t nIndex) {
 
     return pAmbientEntry + nIndex;
 #else
-    if (gnAmbientSoundEntryCount != gnAmbientSoundCount) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
-      exit(-1);
-    }
+    D2_ASSERT(gnAmbientSoundEntryCount == gnAmbientSoundCount, 0x52);
 
     {
       D2AmbientSoundEntryStrc* pAmbientEntry;
-      if (!(nIndex < gnAmbientSoundEntryCount)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
-        exit(-1);
-      }
+      D2_ASSERT(nIndex < gnAmbientSoundEntryCount, 0x53);
 
       pAmbientEntry = gaAmbientSoundEntryTable + nIndex;
       if (gnAmbientSoundLanguageCode) {
@@ -158,14 +149,8 @@ void __stdcall SOUND_ResetAmbientSoundFlags() {
         dwLangCode = SOUND_GetLanguageCode();
         gnAmbientSoundLanguageCode = dwLangCode;
       }
-      if (gnAmbientSoundEntryCount != gnAmbientSoundCount) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
-        exit(-1);
-      }
-      if (i >= gnAmbientSoundEntryCount) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
-        exit(-1);
-      }
+      D2_ASSERT(gnAmbientSoundEntryCount == gnAmbientSoundCount, 0x52);
+      D2_ASSERT(!(i >= gnAmbientSoundEntryCount), 0x53);
 
       pEntry = gaAmbientSoundEntryTable + i;
       if (!dwLangCode) {
@@ -335,14 +320,8 @@ int __stdcall SOUND_PlayNextAmbientSound() {
             nAmbientCount = gnAmbientSoundEntryCount;
             gnAmbientSoundLanguageCode = dwLanguageCode;
           }
-          if (nAmbientCount != gnAmbientSoundCount) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
-            exit(-1);
-          }
-          if (nRandIdx >= nAmbientCount) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
-            exit(-1);
-          }
+          D2_ASSERT(nAmbientCount == gnAmbientSoundCount, 0x52);
+          D2_ASSERT(!(nRandIdx >= nAmbientCount), 0x53);
 
           pAmbientEntry = gaAmbientSoundEntryTable + nRandIdx;
           if (!dwLanguageCode) {

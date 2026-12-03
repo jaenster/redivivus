@@ -96,10 +96,7 @@ bool __fastcall Q26_SequenceFilter(D2QuestDataStrc * pQuestData) {
     D2QuestDataStrc* pQuestData_00 = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pQuestData_00) {
       BOOL BVar1 = IsBadCodePtr((FARPROC)pQuestData_00->fpSequenceFilter);
-      if (BVar1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa1);
-        exit(-1);
-      }
+      D2_ASSERT(!(BVar1), 0xa1);
 
       bool bResult = pQuestData_00->fpSequenceFilter(pQuestData_00);
       return bResult;
@@ -161,10 +158,7 @@ void __fastcall Q26_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
             if (pQuestData->nStateFlag != 5) {
               QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q1.cpp", 0xde);
               /* FARPROC lpfn for IsBadCodePtr */ _bRewardOrCompletion = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-              if (_bRewardOrCompletion) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdf);
-                exit(-1);
-              }
+              D2_ASSERT(!(_bRewardOrCompletion), 0xdf);
 
               pQuestData->fpSequenceFilter(pQuestData);
               pQuestData->nQuestPacketFlags = '\0';
@@ -391,10 +385,7 @@ BOOL __fastcall Q26_PlayerCheckNearIzual(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     int bIsNearIzual;
     D2RoomStrc* pPlayerRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     D2QuestDataStrc* pPlayerData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheFallenAngel);
-    if (!pPlayerData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c4);
-      exit(-1);
-    }
+    D2_ASSERT(pPlayerData, 0x1c4);
 
     D2UnitStrc* t2_c0 = pPlayerData->pQuestSpecificData.pA4Q1->pIzualUnit;
     D2RoomStrc* pQuestData = D2Common::Units::UNITS_GetRoom(t2_c0);
@@ -405,10 +396,7 @@ BOOL __fastcall Q26_PlayerCheckNearIzual(::SGAMEDATA * pGame, D2UnitStrc * pUnit
         bIsNearIzual = 1;
       } else {
         pPlayerRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-        if (!pPlayerRoom) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d9);
-          exit(-1);
-        }
+        D2_ASSERT(pPlayerRoom, 0x1d9);
 
         D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pPlayerRoom, &pAdjacentRooms, (int*)&nAdjacentRoomCount);
         for (nRoomIdx = 0; nRoomIdx < nAdjacentRoomCount; nRoomIdx++) {

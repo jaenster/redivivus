@@ -240,10 +240,7 @@ BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue) {
     }
 
     gbGlideInScene = 1;
-    if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x401);
-      exit(-1);
-    }
+    D2_ASSERT(RENDERER_SelectedRendererCore, 0x401);
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&RENDERER_SelectedRendererCore->sLock);
     if (bClear) {
@@ -286,10 +283,7 @@ int32_t __fastcall CheckGamma() {
 }
 
 BOOL __fastcall EndScene1() {
-    if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47a);
-      exit(-1);
-    }
+    D2_ASSERT(RENDERER_SelectedRendererCore, 0x47a);
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&RENDERER_SelectedRendererCore->sLock);
     gbGlideInScene = 0;
@@ -670,10 +664,7 @@ static BOOL RENDERER_GLIDE_InitWindow(int32_t nParam, HWND hWnd) {
     FxI32 nTexMemFbzColorPath;
     FxI32 nTMUCount;
     GrScreenRefresh_t refresh_rate;
-    if (ghGlideWindow) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x143);
-      exit(-1);
-    }
+    D2_ASSERT(!(ghGlideWindow), 0x143);
 
     RENDERER_GLIDE_GenerateDebugFont();
     nResult = 0;
@@ -800,10 +791,7 @@ BOOL __fastcall CreateWindow(HWND hWnd, int32_t nResolutionMode) {
 }
 
 void __fastcall EndCutScene(HWND hWnd, int32_t nResolutionMode, int32_t nWindowState) {
-    if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a3);
-      exit(-1);
-    }
+    D2_ASSERT(RENDERER_SelectedRendererCore, 0x3a3);
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&RENDERER_SelectedRendererCore->sLock);
     if (nWindowState) {
@@ -857,10 +845,7 @@ BOOL __stdcall BeginCutScene() {
 }
 
 BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc * pHelpers) {
-    if (gbGlideInitialized) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a6);
-      exit(-1);
-    }
+    D2_ASSERT(!(gbGlideInitialized), 0x2a6);
 
     pD2GFXRenderedDataStrc = pSettings;
     D2GfxRendereInitFunctionsStrc = pHelpers;

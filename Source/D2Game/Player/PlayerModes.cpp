@@ -328,10 +328,7 @@ static void __stdcall PLRMODES_StartPathAndChangeMode(::SGAMEDATA * pGame, eD2Pl
     D2RoomStrc* pRoom;
     BOOL bInTown;
     int32_t nErrorLine;
-    if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x138);
-      exit(-1);
-    }
+    D2_ASSERT(pGame, 0x138);
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     D2Common::PATH::DynamicPath::PATH_RestoreVelocityAndPathType(pDynamicPath);
@@ -370,10 +367,7 @@ static void __stdcall PLRMODES_StartPathAndChangeMode(::SGAMEDATA * pGame, eD2Pl
 
 // 1.14d mac: 001fea1b
 void __fastcall PLRMODES_SetTargetAndStartPath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nModeIndex, D2UnitStrc * pTargetUnit) {
-    if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x16e);
-      exit(-1);
-    }
+    D2_ASSERT(pGame, 0x16e);
 
     D2PathUnion t2_c3 = pUnit->pPath;
     if (!(nModeIndex != 0x13 || pUnit->eAnimMode.ePlayerMode != KnockBack)) {
@@ -386,10 +380,7 @@ void __fastcall PLRMODES_SetTargetAndStartPath(::SGAMEDATA * pGame, D2UnitStrc *
 
 // 1.14d mac: 001fe9b3
 void __fastcall PLRMODES_SetMoveTargetPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2PlayerAnimMode eMode, int32_t nPosX, int32_t nPosY) {
-    if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17c);
-      exit(-1);
-    }
+    D2_ASSERT(pGame, 0x17c);
 
     D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nPosX, nPosY);
     PLRMODES_StartPathAndChangeMode(pGame, eMode, pUnit);
@@ -486,10 +477,7 @@ void __fastcall SERVERUNIT_GoldAmmountForDeadBody(::SGAMEDATA * pGame, D2UnitStr
       eD2ItemTypes eItemType;
       pGoldItem = apGoldItems[i];
       eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pGoldItem);
-      if (eItemType != ITEMTYPE_Gold) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24c);
-        exit(-1);
-      }
+      D2_ASSERT(eItemType == ITEMTYPE_Gold, 0x24c);
 
       nErrorAddr = D2Common::Units::GetGUID(pUnit);
       D2Common::ITEMS::Items::ITEM_SetItemData_nPlayerGUID(pGoldItem, nErrorAddr);
@@ -573,10 +561,7 @@ static void __stdcall PLRMODES_DropAllEquipmentAndGold(::SGAMEDATA * pGame, D2Un
           D2Common::INVENTORY::Inventory::UpsertToUpdateList(pHandInventory, pItem);
           D2Common::Units::RefreshInventory(pUnit, 1);
         } else {
-          if (pItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Neutral) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a8);
-            exit(-1);
-          }
+          D2_ASSERT(pItem->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral, 0x2a8);
 
           PLRMODES_UnequipAndPrepareItemForDrop(pGame, pUnit, pItem, nBodyLoc);
         }
@@ -636,22 +621,13 @@ D2UnitStrc * __fastcall PLRMODES_CreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc 
       return nullptr;
     }
 
-    if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2fd);
-      exit(-1);
-    }
+    D2_ASSERT(pRoom, 0x2fd);
 
     D2RoomStrc* pCorpseRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
-    if (!pCorpseRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ff);
-      exit(-1);
-    }
+    D2_ASSERT(pCorpseRoom, 0x2ff);
 
     D2UnitStrc* pCorpse = UNIT::SUnit::CreateUnit(UNIT_PLAYER, pUnit->nClassId, nX, nY, pGame, pCorpseRoom, 1, eD2PlayerAnimMode_ns::Dead, 0);
-    if (!pCorpse) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x304);
-      exit(-1);
-    }
+    D2_ASSERT(pCorpse, 0x304);
 
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x306);
     pCorpse->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
@@ -667,10 +643,7 @@ D2UnitStrc * __fastcall PLRMODES_CreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc 
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pCorpse, UNITSTAT_experience, nExperience, 0);
     D2Common::INVENTORY::Inventory::INVENTORY_AddCorpse(pInventory, pCorpse->nUnitGUID, 0, UNIT_MONSTER);
     D2InventoryStrc* pCorpseInventory = pCorpse->pInventory;
-    if (pCorpse->nUnitGUID == pUnit->nUnitGUID) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31a);
-      exit(-1);
-    }
+    D2_ASSERT(pCorpse->nUnitGUID != pUnit->nUnitGUID, 0x31a);
 
     D2Common::INVENTORY::Inventory::INVENTORY_SetOwnerGUID(pCorpseInventory, pUnit->nUnitGUID);
     // -1 is the cursor item, then every body location.
@@ -689,10 +662,7 @@ D2UnitStrc * __fastcall PLRMODES_CreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc 
       if (nBodyLoc == -1) {
         PLRMODES_ClearCursorAndDeleteItem(pUnit, pItem);
       } else {
-        if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Equipment) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x339);
-          exit(-1);
-        }
+        D2_ASSERT(pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Equipment, 0x339);
 
         PLRMODES_UnequipAndPrepareItemForDrop(pGame, pUnit, pItem, nBodyLoc);
       }
@@ -772,10 +742,7 @@ static uint32_t __stdcall PLRMODES_IsCorpseOwnedByPlayer(::SGAMEDATA * pGame, D2
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x38e);
       exit(-1);
     } else {
-      if (pUnit->eUnitType != UNIT_PLAYER) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x38f);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit->eUnitType == UNIT_PLAYER, 0x38f);
 
       {
         D2InventoryStrc* pInventory = pCorpseUnitRaw->pInventory;
@@ -896,10 +863,7 @@ void __fastcall PLRMODES_HandlePlayerDeath(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 // 1.14d mac: 001fec1d
 void __fastcall PLRMODES_StartModeWithTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nAnimMode, int32_t nPosX, int32_t nPosY) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x447);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0x447);
 
     UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, nAnimMode);
     UNIT::SUnit::InitAnimFrame(pUnit);
@@ -915,10 +879,7 @@ int32_t __fastcall PLRMODES_ModeCallback_GetHitCast(::SGAMEDATA * pGame, D2UnitS
 
 // 1.14d mac: 001fea8b
 void __fastcall PLRMODES_ChangeAnimModeAndResetSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nAnimMode, int32_t dwParam1, int32_t dwParam2) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x470);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0x470);
 
     UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, nAnimMode);
     UNIT::SUnit::InitAnimFrame(pUnit);
@@ -942,10 +903,7 @@ void __fastcall PLRMODES_StartCastAtPosition(::SGAMEDATA * pGame, D2UnitStrc * p
 // 1.14d mac: 001feb86
 void __fastcall PLRMODES_StartCastAtEntity(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nAnimMode, D2UnitStrc * pTargetUnit) {
     UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, nAnimMode);
-    if (!pTargetUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4bf);
-      exit(-1);
-    }
+    D2_ASSERT(pTargetUnit, 0x4bf);
 
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTargetUnit);
     UNIT::SUnit::InitAnimFrame(pUnit);
@@ -978,10 +936,7 @@ static void __stdcall PLRMODES_ReequipWeaponAfterThrow(::SGAMEDATA * pGame, uint
           if (bHasBodyLoc) {
             nBodyLocFlags = (uint8_t)nBestBodyLoc;
             pWeaponItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, nBestBodyLoc);
-            if (pWeaponItem) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ea);
-              exit(-1);
-            }
+            D2_ASSERT(!(pWeaponItem), 0x4ea);
 
             ITEMS::ItemMode::ITEMMODE_EquipStoredItem(pGame, pUnit, dwFindGUID, (eD2BodyLoc)nBodyLocFlags);
           }
@@ -1515,10 +1470,7 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 void __fastcall PLRMODES_MoveToLocation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SkillStrc * pSkill, int32_t nIndex, int32_t nX, int32_t nY, int32_t bSkipCancelAttempt) {
     BOOL _bCanInterrupt;
     bool bCanInterrupt;
-    if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x805);
-      exit(-1);
-    }
+    D2_ASSERT(pGame, 0x805);
 
     _bCanInterrupt = PLRMODES_CanInterruptCurrentMode(nIndex, pGame, pUnit);
     if (!_bCanInterrupt) {
@@ -1533,10 +1485,7 @@ void __fastcall PLRMODES_MoveToLocation(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     }
 
     /* FARPROC lpfn for IsBadCodePtr */ _bCanInterrupt = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[nIndex].pfnMoveToLocation);
-    if (_bCanInterrupt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x812);
-      exit(-1);
-    }
+    D2_ASSERT(!(_bCanInterrupt), 0x812);
     if (pSkill) {
       D2Common::Units::SetCurrentSkill(pUnit, pSkill);
     }
@@ -1551,10 +1500,7 @@ void __fastcall PLRMODES_StartModeID(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     BOOL _bCanInterrupt;
     bool bCanInterrupt;
     int nCancelResult;
-    if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x835);
-      exit(-1);
-    }
+    D2_ASSERT(pGame, 0x835);
 
     D2UnitStrc* pTargetUnit = UNIT::SUnit::FindUnitFromTable(pGame, eUnitType, nUid);
     if (!pTargetUnit) {
@@ -1576,10 +1522,7 @@ void __fastcall PLRMODES_StartModeID(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     }
 
     /* FARPROC lpfn for IsBadCodePtr */ _bCanInterrupt = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[nModeIndex].pfnStartMode);
-    if (_bCanInterrupt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x853);
-      exit(-1);
-    }
+    D2_ASSERT(!(_bCanInterrupt), 0x853);
     if (pSkill) {
       D2Common::Units::SetCurrentSkill(pUnit, pSkill);
     }
@@ -1766,10 +1709,7 @@ void __fastcall PLRMODES_Death(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nM
         }
 
         bBadPtr = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[1].pfnMoveToLocation);
-        if (bBadPtr) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x812);
-          exit(-1);
-        }
+        D2_ASSERT(!(bBadPtr), 0x812);
 
         gaPlayerModeMoveFuncs[1].pfnMoveToLocation(pGame, pUnit, 1, 0, 0);
         return;
@@ -1907,10 +1847,7 @@ void __fastcall PLRMODES_OnModeComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
         }
 
         /* FARPROC lpfn for IsBadCodePtr */ bBadPtr = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[4].pfnMoveToLocation);
-        if (bBadPtr) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x812);
-          exit(-1);
-        }
+        D2_ASSERT(!(bBadPtr), 0x812);
 
         gaPlayerModeMoveFuncs[4].pfnMoveToLocation(pGame, pUnit, 4, -1, 0);
         return;

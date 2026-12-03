@@ -1515,10 +1515,7 @@ static inline BOOL DRLGPRESET_IsTileInsideCoords(D2DrlgCoordsStrc * pCoords, D2R
 // Already documented — existing description is accurate and meaningful.
 // 1.14d mac: 00160da8
 static void __stdcall DRLGPRESET_UpdatePopTiles(D2RoomExStrc * pRoomEx, uint32_t nMatchTileLibIndex, D2DrlgCoordsStrc * pPopLocation, int nTickCount, uint32_t bFadeIn) {
-    if (!pRoomEx->pRoomTiles) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 2619);
-      exit(-1);
-    }
+    D2_ASSERT(pRoomEx->pRoomTiles, 2619);
 
     D2DrlgCoordsStrc searchBox = { 0 };
     searchBox.WorldPosition.x = pPopLocation->WorldPosition.x - 1;
@@ -1639,10 +1636,7 @@ void __fastcall DRLGLEVEL_InitializeWithPresetArea(D2DrlgLevelStrc * pLevel) {
     D2PoolManagerStrc* t2_c0 = pLevel->pDrlg->pMemoryPool;
     D2DrlgLevelDataPresetArea* pDrlgLevelPresetData = D2_NEW_POOL_AT(t2_c0, D2DrlgLevelDataPresetArea, ".\\DRLG\\Preset.cpp", 0xaf9);
     D2LvlPrestTxt* pLvlPrest = DATATBLS::LvlTbls::TXT_LvlPrest_FindLineByLevelId(pLevel->eD2LevelId);
-    if (!pLvlPrest) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xafb);
-      exit(-1);
-    }
+    D2_ASSERT(pLvlPrest, 0xafb);
 
     pLevel->pDrlgLevelData.pDrlgLevelPresetData = pDrlgLevelPresetData;
     memset(pDrlgLevelPresetData, 0, sizeof(*pDrlgLevelPresetData));
@@ -1890,15 +1884,9 @@ static void __stdcall DRLGPRESET_BuildPresetArea(D2DrlgMapStrc * pDrlgMap, D2Drl
 
     AllocDrlgFile(&pDrlgMap->pDrlgFile, pDrlg->pDS1MemPool, pDrlgMap->pTxtLevelPrest->File[pDrlgMap->nRandomMapFileSelector]);
     DRLGPRESET_AddPresetUnitToDrlgMap(pMemoryPool, pDrlgMap, &pLevel->sSeed);
-    if (pDrlgMap->pDrlgFile->nWidth != pDrlgMap->nSizeX) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b9);
-      exit(-1);
-    }
+    D2_ASSERT(pDrlgMap->pDrlgFile->nWidth == pDrlgMap->nSizeX, 0x8b9);
 
-    if (pDrlgMap->pDrlgFile->nHeight != pDrlgMap->nSizeY) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8ba);
-      exit(-1);
-    }
+    D2_ASSERT(pDrlgMap->pDrlgFile->nHeight == pDrlgMap->nSizeY, 0x8ba);
 
     if (nPops) {
       pDrlgMap->pPopsIndex = (int*)D2_ALLOC_POOL_AT(pMemoryPool, nPops * sizeof(int), ".\\DRLG\\Preset.cpp", 0x8bf);

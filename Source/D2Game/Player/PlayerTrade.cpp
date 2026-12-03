@@ -659,10 +659,7 @@ uint16_t __fastcall ITEM_SelectRandomItemClassByType(::SGAMEDATA * pGame, int32_
     uint16_t aCandidateIds[256];
     D2ItemsTableStrc* pItemTbl = D2Common::DATATBLS::ItemTbls::TXT_Items_GetSize();
     uint32_t nCandidateCount = 0;
-    if (!pItemTbl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 900);
-      exit(-1);
-    }
+    D2_ASSERT(pItemTbl, 900);
 
     const uint32_t nFirstId = D2Common::Seed::RANDOM_RandomNumberSelector(&pGame->pGameSeed, pItemTbl->nSize);
     uint32_t nEndId = nFirstId - 1;
@@ -1836,10 +1833,7 @@ uint32_t __fastcall PLRTRADE_ValidateAndInitiateTrade(::SGAMEDATA * pGame, D2Uni
         if (dwOtherDeadFlag) {
           return 0;
         }
-        if (!pSelfData->pTradeCopyInventory) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd3c);
-          exit(-1);
-        }
+        D2_ASSERT(pSelfData->pTradeCopyInventory, 0xd3c);
   
         bTradeAllowed = 1;
         if (pSelfData->dwTradeState == 4) {

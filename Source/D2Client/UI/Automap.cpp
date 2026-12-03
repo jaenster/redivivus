@@ -509,10 +509,7 @@ inline void __fastcall AUTOMAP_RotateCellRight(uint32_t dwUnused, D2AutomapCellS
     } else {
       D2AutomapCellStrc* pRightChild;
       pRightChild = pNode->pMore;
-      if (!pRightChild) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x234);
-        exit(-1);
-      }
+      D2_ASSERT(pRightChild, 0x234);
 
       pNode->pMore = pRightChild->pLess;
       pRightChild->pLess = pNode;
@@ -529,10 +526,7 @@ inline void __fastcall AUTOMAP_RotateCellLeft(uint32_t dwUnused, D2AutomapCellSt
     } else {
       D2AutomapCellStrc* pLeftChild;
       pLeftChild = pNode->pLess;
-      if (!pLeftChild) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x245);
-        exit(-1);
-      }
+      D2_ASSERT(pLeftChild, 0x245);
 
       pNode->pLess = pLeftChild->pMore;
       pLeftChild->pMore = pNode;
@@ -546,10 +540,7 @@ void __stdcall AUTOMAP_RebalanceTreeRight(D2AutomapCellStrc * * ppRootNode) {
     D2AutomapCellStrc* pGrandChild;
     D2AutomapCellStrc* pNode = *ppRootNode;
     D2AutomapCellStrc* pChild = pNode->pLess;
-    if (pChild->wWeight != -1 && pChild->wWeight != 1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x259);
-      exit(-1);
-    }
+    D2_ASSERT(!(pChild->wWeight != -1 && pChild->wWeight != 1), 0x259);
 
     if (pChild->wWeight == -1) {
       pNode->wWeight = 0;
@@ -587,10 +578,7 @@ void __stdcall AUTOMAP_RebalanceTreeLeft(D2AutomapCellStrc * * ppCell) {
     D2AutomapCellStrc* pRightLeft;
     D2AutomapCellStrc* pCell = *ppCell;
     D2AutomapCellStrc* pRight = pCell->pMore;
-    if (pRight->wWeight != -1 && pRight->wWeight != 1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x294);
-      exit(-1);
-    }
+    D2_ASSERT(!(pRight->wWeight != -1 && pRight->wWeight != 1), 0x294);
 
     if (pRight->wWeight == 1) {
       pCell->wWeight = 0;
@@ -1567,10 +1555,7 @@ void __stdcall AUTOMAP_Update() {
     }
 
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x696);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0x696);
 
     {
       int nDeltaX;
@@ -1682,10 +1667,7 @@ void __stdcall AUTOMAP_RevealTownCallback(eD2LevelId eLevel, uint32_t nCellNo, i
     pLayer = AUTOMAP_AddLayer(pLevelDefs->Layer);
     if (eLevel != LEVEL_LutGholein) {
       if (eLevel != LEVEL_ThePandemoniumFortress) {
-        if (eLevel != LEVEL_Harrogath) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x751);
-          exit(-1);
-        }
+        D2_ASSERT(eLevel == LEVEL_Harrogath, 0x751);
 
         pLayer->fSaved = 3;
         pnSkipCellList = 0;
@@ -1742,18 +1724,9 @@ void __stdcall AUTOMAP_RevealTownCallback(eD2LevelId eLevel, uint32_t nCellNo, i
                 }
               }
             }
-            if (nPixelX < -0x8000 || nPixelX > 0x7fff) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x777);
-              exit(-1);
-            }
-            if (nPixelY < -0x8000 || nPixelY > 0x7fff) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x778);
-              exit(-1);
-            }
-            if (nCellNoCheck > 0xffff) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x779);
-              exit(-1);
-            }
+            D2_ASSERT(!(nPixelX < -0x8000 || nPixelX > 0x7fff), 0x777);
+            D2_ASSERT(!(nPixelY < -0x8000 || nPixelY > 0x7fff), 0x778);
+            D2_ASSERT(!(nCellNoCheck > 0xffff), 0x779);
 
             pCell = AUTOMAP_AllocCell();
             wPixelY = (short int)nPixelY;
@@ -2375,10 +2348,7 @@ void __stdcall AUTOMAP_DrawDifficulty() {
     }
 
     uint16_t* pZeroFill;
-    if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(nDiffStringId)) + D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(0x1057)) + 3 >= 300) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb2a);
-      exit(-1);
-    }
+    D2_ASSERT(!(D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(nDiffStringId)) + D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(0x1057)) + 3 >= 300), 0xb2a);
 
     pZeroFill = D2Lang::StrTable::strtable::GetLocaleString(nDiffStringId);
     D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(300, wText, D2Lang::StrTable::strtable::GetLocaleString(0x1057), pZeroFill);

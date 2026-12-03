@@ -4322,10 +4322,7 @@ static void __stdcall MISSILE_CreateAtMonsterFacing(D2UnitStrc * pUnit, eMissile
     uint32_t nUpgradeDX = 0;
     uint32_t nUpgradeDY = 0;
     D2Common::Monsters::MONSTERS::MONSTERS_GetUpgradeSkillsAndCount(pUnit, &nUpgradeDX, &nUpgradeDY);
-    if (!nUpgradeDX && !nUpgradeDY) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1850);
-      exit(-1);
-    }
+    D2_ASSERT(!(!nUpgradeDX && !nUpgradeDY), 0x1850);
 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 1;
@@ -4346,10 +4343,7 @@ static void __stdcall MISSILE_CreateAtMonsterFacing(D2UnitStrc * pUnit, eMissile
     } else {
       pMissileTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId;
     }
-    if (pMissileTxt->Range != 0x19) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1861);
-      exit(-1);
-    }
+    D2_ASSERT(pMissileTxt->Range == 0x19, 0x1861);
 
     int nFacingScreenX = nUpgradeDX * -0x19;
     int nFacingScreenY = nUpgradeDY * -0x19;

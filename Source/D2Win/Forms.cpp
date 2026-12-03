@@ -21,25 +21,13 @@ namespace D2Win::Forms {
 // Registers window message/command/key handler based on type. Type 0 = message handler (rejects 0x111/0x101/0x100), type 1 = command, type 2 = key up, type 3 = key down. Forwards to appropriate WND_Register* function.
 // 1.14d mac: 0004fa60
 void __fastcall D2WIN_RegisterWindowHandler(HWND hHandle, int32_t nHandlerType, int32_t nMessage, pfnSEvtHandler pCallback) {
-    if (!hHandle) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13);
-      exit(-1);
-    }
+    D2_ASSERT(hHandle, 0x13);
 
     switch (nHandlerType) {
       case 0:
-        if (nMessage == 0x111) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17);
-          exit(-1);
-        }
-        if (nMessage == 0x101) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18);
-          exit(-1);
-        }
-        if (nMessage == 0x100) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19);
-          exit(-1);
-        }
+        D2_ASSERT(nMessage != 0x111, 0x17);
+        D2_ASSERT(nMessage != 0x101, 0x18);
+        D2_ASSERT(nMessage != 0x100, 0x19);
         Storm::WindowHandle::SMsgRegisterMessage(hHandle, nMessage, pCallback);
         return;
       case 1:
@@ -57,25 +45,13 @@ void __fastcall D2WIN_RegisterWindowHandler(HWND hHandle, int32_t nHandlerType, 
 // Unregisters window message/command/key handler. Type 0 = message (rejects 0x111/0x101/0x100), type 1 = command, type 2 = key up, type 3 = key down. Forwards to appropriate WND_Unregister* function.
 // 1.14d mac: 0004fb84
 void __fastcall D2WIN_UnregisterWindowHandler(HWND hHandle, int32_t nHandlerType, uint32_t nMessage, pfnSEvtHandler pCallback) {
-    if (!hHandle) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x30);
-      exit(-1);
-    }
+    D2_ASSERT(hHandle, 0x30);
 
     switch (nHandlerType) {
       case 0:
-        if (nMessage == 0x111) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34);
-          exit(-1);
-        }
-        if (nMessage == 0x101) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x35);
-          exit(-1);
-        }
-        if (nMessage == 0x100) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x36);
-          exit(-1);
-        }
+        D2_ASSERT(nMessage != 0x111, 0x34);
+        D2_ASSERT(nMessage != 0x101, 0x35);
+        D2_ASSERT(nMessage != 0x100, 0x36);
         Storm::WindowHandle::SMsgUnregisterMessage(hHandle, nMessage, pCallback);
         return;
       case 1:
@@ -93,10 +69,7 @@ void __fastcall D2WIN_UnregisterWindowHandler(HWND hHandle, int32_t nHandlerType
 // Registers multiple window handlers from array. Each array entry contains {type, message, callback} triplet. Iterates array and calls RegisterWindowHandler for each entry.
 // 1.14d mac: 0004fca8
 void __fastcall D2WIN_RegisterWindowHandlerArray(HWND hHandle, D2WinWndHandlerStrc * pHandlerArray, int32_t nHandlerCount) {
-    if (!hHandle) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d);
-      exit(-1);
-    }
+    D2_ASSERT(hHandle, 0x4d);
 
     for (uint32_t i = 0; i < (uint32_t)nHandlerCount; i++) {
       D2WIN_RegisterWindowHandler(hHandle, pHandlerArray[i].nType, pHandlerArray[i].nMessage, (pfnSEvtHandler)pHandlerArray[i].pfnCallback);
@@ -106,10 +79,7 @@ void __fastcall D2WIN_RegisterWindowHandlerArray(HWND hHandle, D2WinWndHandlerSt
 // Unregisters multiple window handlers from array. Iterates array and calls UnregisterWindowHandler for each {type, message, callback} triplet.
 // 1.14d mac: 0004fd14
 void __fastcall D2WIN_UnregisterWindowHandlerArray(HWND hHandle, D2WinWndHandlerStrc * pHandlerArray, int32_t nHandlerCount) {
-    if (!hHandle) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
-      exit(-1);
-    }
+    D2_ASSERT(hHandle, 0x5a);
 
     for (uint32_t i = 0; i < (uint32_t)nHandlerCount; i++) {
       D2WIN_UnregisterWindowHandler(hHandle, pHandlerArray[i].nType, pHandlerArray[i].nMessage, (pfnSEvtHandler)pHandlerArray[i].pfnCallback);
@@ -131,10 +101,7 @@ void __fastcall D2WINLIST_AddListItemFromCharName(::D2WinList * pList, char * sz
 
 // Sets custom user data field 0x10 on D2WinTextBox. Validates form type FORM_TextBox (10).
 BOOL __stdcall PROGRESSBAR_SetProgress(::D2WinProgressBar * pProgressBar, float fProgress) {
-    if (pProgressBar->sControl.neD2FormType != FORM_ProgressBar) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a);
-      exit(-1);
-    }
+    D2_ASSERT(pProgressBar->sControl.neD2FormType == FORM_ProgressBar, 0x3a);
 
     pProgressBar->fCurrentProgress = fProgress;
     return 1;

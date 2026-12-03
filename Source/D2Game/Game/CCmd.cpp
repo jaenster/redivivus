@@ -202,10 +202,7 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_InGame(char * pBytes, uint3
     }
 
     D2ClientStrc* pClient = Clients::SERVER_GetClientFromGmeByClientId(pGame, nClientId);
-    if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f9);
-      exit(-1);
-    }
+    D2_ASSERT(pClient, 0x1f9);
 
     DWORD dwTick = GetTickCount();
     pClient->dwTimeOut = dwTick;

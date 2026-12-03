@@ -238,10 +238,7 @@ static void SetSelectedUnit_I(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType;
     int nUnitGUID;
     if (pUnit) {
-      if (!UNIT::CUnit::HitTestScreen(pUnit, 0, 0, nullptr)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4f);
-        exit(-1);
-      }
+      D2_ASSERT(UNIT::CUnit::HitTestScreen(pUnit, 0, 0, nullptr), 0x4f);
 
       eUnitType = pUnit->eUnitType;
       nUnitGUID = pUnit->nUnitGUID;
@@ -944,10 +941,7 @@ void __stdcall SELECT_UpdateSelectedUnit() {
           }
           nIterCount = nIsActive + 1;
           pPrevUnit = pIterUnit;
-          if (nIsActive > 30000) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x218);
-            exit(-1);
-          }
+          D2_ASSERT(!(nIsActive > 30000), 0x218);
           if (pIterUnit != pPlayerUnitLocal) {
             bIsDeadOrDoor = SELECT_IsWarpDoubleClicked(nPlayerScreenY, nPlayerScreenX, pPlayerUnitLocal, nPlayerScreenY, nMouseX, nMouseY, &gnSelectedUnitId, pIterUnit);
             pCandidate = pBestUnit;

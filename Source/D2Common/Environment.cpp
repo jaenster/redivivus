@@ -484,10 +484,7 @@ void __stdcall DRLGENV_InitializeEnvironment(D2DrlgActStrc * pDrlgAct, D2RoomStr
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x211);
       exit(-1);
     } else {
-      if (!(nAngle >= 0)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x212);
-        exit(-1);
-      }
+      D2_ASSERT(nAngle >= 0, 0x212);
       if (nAngle > pEnv->nTimeRate * 0x168) {
         nAngle = 0;
       }

@@ -53,10 +53,7 @@ namespace D2Win::Src::D2WinList {
 // 1.14d mac: 00049f3e
 BOOL __fastcall FORMS_DestroyD2WinList(::D2WinList * pList) {
     D2WinListEntry* pNextEntry;
-    if (pList->sControl.neD2FormType != FORM_List) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x80);
-      exit(-1);
-    }
+    D2_ASSERT(pList->sControl.neD2FormType == FORM_List, 0x80);
 
     D2WinListEntry* pEntry = pList->sEntriesControl.pFirstEntry;
     while (pEntry) {
@@ -74,20 +71,14 @@ void __fastcall D2WINLIST_AddListItem(::D2WinList * pList, uint16_t * wszText, f
     int pTextWidth;
     int32_t nLine;
     D2WinListEntry* pTailEntry;
-    if (pList->sControl.neD2FormType != FORM_List) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa1);
-      exit(-1);
-    }
+    D2_ASSERT(pList->sControl.neD2FormType == FORM_List, 0xa1);
 
     {
       D2WinListEntry* pNewEntry;
       D2WinFont::SetAndReturnLastFont(pList->sEntriesControl.nFontId);
       pNewEntry = D2_NEW_AT(D2WinListEntry, ".\\Src\\D2WinList.cpp", 0xa5);
       nLine = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
-      if (!(nLine < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa6);
-        exit(-1);
-      }
+      D2_ASSERT(nLine < 0x100, 0xa6);
 
       D2Lang::Unicode::UNISYS::STRING_CopyWideString(pNewEntry->wszText, wszText);
       D2WinFont::TEXT_CalcTextDimensions(wszText, &pTextWidth, &nTextHeight);
@@ -137,10 +128,7 @@ void __fastcall D2WINLIST_AddListItem(::D2WinList * pList, uint16_t * wszText, f
 // Returns the position of pSelectedEntry in the entry chain (pNext), or -1 when nothing is selected; halts (D2WinList.cpp line 210, ptListData->eType == D2WIN_LIST) on a non-list control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall D2WINLIST_GetSelectedIndex(::D2WinList * pList) {
-    if (pList->sControl.neD2FormType != FORM_List) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd2);
-      exit(-1);
-    }
+    D2_ASSERT(pList->sControl.neD2FormType == FORM_List, 0xd2);
 
     D2WinListEntry* pDVar1 = pList->sEntriesControl.pFirstEntry;
     int nIndex = 0;
@@ -163,10 +151,7 @@ int __fastcall D2WINLIST_GetSelectedIndex(::D2WinList * pList) {
 // Returns entry nIndex of the list (walks pNext from pFirstEntry), or NULL; halts (D2WinList.cpp line 229, eType == D2WIN_LIST) on a non-list control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 D2WinListEntry * __fastcall D2WINLIST_GetEntryByIndex(::D2WinList * pList, int nIndex) {
-    if (pList->sControl.neD2FormType != FORM_List) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5);
-      exit(-1);
-    }
+    D2_ASSERT(pList->sControl.neD2FormType == FORM_List, 0xe5);
 
     int nCurIndex = 0;
     D2WinListEntry* pDVar1 = pList->sEntriesControl.pFirstEntry;
@@ -189,10 +174,7 @@ D2WinListEntry * __fastcall D2WINLIST_GetEntryByIndex(::D2WinList * pList, int n
 // Returns the list's item count (+0x50 sEntriesControl.nItemCount, incremented by D2WINLIST_AddListItem); halts (D2WinList.cpp line 248, eType == D2WIN_LIST) on a non-list control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall D2WINLIST_GetItemCount(::D2WinList * pList) {
-    if (pList->sControl.neD2FormType != FORM_List) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf8);
-      exit(-1);
-    }
+    D2_ASSERT(pList->sControl.neD2FormType == FORM_List, 0xf8);
 
     return pList->sEntriesControl.nItemCount;
 }
@@ -200,10 +182,7 @@ int __fastcall D2WINLIST_GetItemCount(::D2WinList * pList) {
 // Loads pentagram spinner cursor for list scrolling. Loads DC6 from DATA\GLOBAL\UI\CURSOR\Pentspin and stores in global gpPentSpinCursorDC6. Errors if already loaded.
 void __stdcall D2WINLIST_LoadPentSpinCursor() {
     char szPentSpinCursorPath[260];
-    if (gpPentSpinCursorDC6) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x103);
-      exit(-1);
-    }
+    D2_ASSERT(!(gpPentSpinCursorDC6), 0x103);
 
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPentSpinCursorPath, "%s\\UI\\CURSOR\\Pentspin", "DATA\\GLOBAL");
     gpPentSpinCursorDC6 = D2WinArchive::IMAGE_LoadDC6(szPentSpinCursorPath, 0);
@@ -217,10 +196,7 @@ void __stdcall D2WINLIST_FreePentSpinCursor() {
 
 // 1.14d mac: 00049a45 D2Win::Src::D2WinList::Draw
 BOOL __fastcall Draw(::D2WinList * pList) {
-    if (pList->sControl.neD2FormType != FORM_List) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x119);
-      exit(-1);
-    }
+    D2_ASSERT(pList->sControl.neD2FormType == FORM_List, 0x119);
 
     D2WinFont::SetAndReturnLastFont(pList->sEntriesControl.nFontId);
     int nY = pList->sEntriesControl.nRowPadding - pList->sControl.dwSizeY + pList->sEntriesControl.nFontHeight + pList->sControl.dwPosY;
@@ -276,10 +252,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     BOOL bCallbackResult;
     D2WinListEntry* pEntry;
     ::D2WinList* pList = (::D2WinList*)pControlMsg->pControl;
-    if (pList->sControl.neD2FormType != FORM_List) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
-      exit(-1);
-    }
+    D2_ASSERT(pList->sControl.neD2FormType == FORM_List, 0x154);
 
     int nMouseX = D2WinMain::gptMouse.x;
     int nMouseY = D2WinMain::gptMouse.y;
@@ -311,10 +284,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
 BOOL __stdcall ListCheck(D2ControlMsg * pList) {
     BOOL bCallbackResult;
     ::D2WinList* pControl = (::D2WinList*)pList->pControl;
-    if (pControl->sControl.neD2FormType != FORM_List) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x179);
-      exit(-1);
-    }
+    D2_ASSERT(pControl->sControl.neD2FormType == FORM_List, 0x179);
 
     D2WinListEntry* nEntry = pControl->sEntriesControl.pFirstEntry;
     while (nEntry) {
@@ -332,10 +302,7 @@ BOOL __stdcall ListCheck(D2ControlMsg * pList) {
 // 1.14d mac: 00049d87 D2Win::Src::D2WinList::Key
 BOOL __stdcall Key(D2ControlMsg * pControlMsg) {
     ::D2WinList* pList = (::D2WinList*)pControlMsg->pControl;
-    if (pList->sControl.neD2FormType != FORM_List) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 399);
-      exit(-1);
-    }
+    D2_ASSERT(pList->sControl.neD2FormType == FORM_List, 399);
     if (pControlMsg->uMsg == 0x102) {
       return 0;
     }
@@ -480,10 +447,7 @@ static_assert(sizeof(void*) != 4 || sizeof(D2WinListItemDefStrc) == 0x10, "list 
     for (const D2WinListItemDefStrc* pItemDef = (const D2WinListItemDefStrc*)pnItemArray; pItemDef->nStringId; ++pItemDef) {
       D2WinListEntry* pNewEntry = D2_NEW_AT(D2WinListEntry, ".\\Src\\D2WinList.cpp", 0x56);
       uint16_t* wszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString((uint16_t)pItemDef->nStringId);
-      if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLocaleStr) >= 0x100) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58);
-        exit(-1);
-      }
+      D2_ASSERT(!(D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLocaleStr) >= 0x100), 0x58);
       D2Lang::Unicode::UNISYS::STRING_CopyWideString(pNewEntry->wszText, wszLocaleStr);
 
       int nTextWidth;

@@ -60,10 +60,7 @@ int __fastcall BNMESSQUEUE_EnqueueBytes(int32_t nEventType, char * pBytes, uint3
     pNewMessage->nDataSize = nSize;
     pNewMessage->nZero = nEventType;
     pNewMessage->pNext = 0;
-    if (nSize > 0x120) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x44);
-      exit(-1);
-    }
+    D2_ASSERT(!(nSize > 0x120), 0x44);
 
     EnterCriticalSection(&lpCriticalSection_00882004);
     if (!nLobbyChatCurrentMessage) {
@@ -85,10 +82,7 @@ BOOL __fastcall BNMESSQUEUE_EnqueueString(int32_t nEventType, char * szMessage) 
     pNewMessage->nDataSize = (uint32_t)nDataSize;
     pNewMessage->nZero = nEventType;
     pNewMessage->pNext = 0;
-    if (nDataSize > 0x120) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62);
-      exit(-1);
-    }
+    D2_ASSERT(!(nDataSize > 0x120), 0x62);
 
     EnterCriticalSection(&lpCriticalSection_00882004);
     if (!nLobbyChatCurrentMessage) {
@@ -180,10 +174,7 @@ namespace Bnclient::_net_sid {
 
 // 1.14d mac: 00055c58
 int __fastcall NET_SID_CLIENT_GetStateAndClear(intptr_t * pOutState) {
-    if (!pOutState) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe2);
-      exit(-1);
-    }
+    D2_ASSERT(pOutState, 0xe2);
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882004);
     *pOutState = g_nBattleNetConnectionState;

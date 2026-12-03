@@ -140,10 +140,7 @@ static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(D2UnitStrc * pUni
     if (eUnitType == UNIT_PLAYER) {
       pFixedSeqTable = apFixedSequenceTable[nSequenceId];
       nWeaponClass = MERC_GetWeaponAnimIndex(pUnit);
-      if (nWeaponClass == -1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x533);
-        exit(-1);
-      }
+      D2_ASSERT(nWeaponClass != -1, 0x533);
 
       pSeqTable = pFixedSeqTable + nWeaponClass;
     } else if (eUnitType == UNIT_MONSTER) {

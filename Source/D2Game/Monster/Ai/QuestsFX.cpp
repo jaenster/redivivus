@@ -281,10 +281,7 @@ static void __stdcall QUESTFX_KillMonstersAroundBoss(::SGAMEDATA * pGame, D2Unit
       exit(-1);
     } else {
       BOOL BVar1;
-      if (!(nMaxDelay > nMinDelay)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21);
-        exit(-1);
-      }
+      D2_ASSERT(nMaxDelay > nMinDelay, 0x21);
 
       memset(&sUnitFindArg, 0, sizeof(sUnitFindArg));
       sUnitFindArg.nX = nPosX;
@@ -384,10 +381,7 @@ void __fastcall AI_Boss_LaunchOrbAtObject(::SGAMEDATA * pGame, D2UnitStrc * pUni
     int32_t nObjectClassId = 0x182;
     eD2UnitType eObjectUnitType = UNIT_OBJECT;
     D2UnitStrc* pUnit_00 = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UNITS_GetRoom(pUnit), eObjectUnitType, nObjectClassId);
-    if (!pUnit_00) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit_00, 0x8f);
 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x420;

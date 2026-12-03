@@ -802,10 +802,7 @@ void __stdcall CMDTBL_InvokeMouseLeftButtonHandler() {
     }
 
     BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseLeftButtonHandler);
-    if (bIsBadPtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x339);
-      exit(-1);
-    }
+    D2_ASSERT(!(bIsBadPtr), 0x339);
 
     (*gpfnMouseLeftButtonHandler)();
 }
@@ -817,10 +814,7 @@ void __stdcall CMD_InvokeCallback_0x1144() {
     }
 
     BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseLeftButtonAltHandler);
-    if (bIsBadPtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x345);
-      exit(-1);
-    }
+    D2_ASSERT(!(bIsBadPtr), 0x345);
 
     (*gpfnMouseLeftButtonAltHandler)();
 }
@@ -832,10 +826,7 @@ void __stdcall CMD_InvokeCallback_0x1152() {
     }
 
     BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseMiddleButtonAltHandler);
-    if (bIsBadPtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x350);
-      exit(-1);
-    }
+    D2_ASSERT(!(bIsBadPtr), 0x350);
 
     (*gpfnMouseMiddleButtonAltHandler)();
 }
@@ -847,10 +838,7 @@ void __stdcall CMDTBL_InvokeMouseRightButtonHandler() {
     }
 
     BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseRightButtonHandler);
-    if (bIsBadPtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x35d);
-      exit(-1);
-    }
+    D2_ASSERT(!(bIsBadPtr), 0x35d);
 
     (*gpfnMouseRightButtonHandler)();
 }
@@ -862,10 +850,7 @@ void __stdcall CMD_InvokeCallback_0x1148() {
     }
 
     BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseRightButtonAltHandler);
-    if (bIsBadPtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x369);
-      exit(-1);
-    }
+    D2_ASSERT(!(bIsBadPtr), 0x369);
 
     (*gpfnMouseRightButtonAltHandler)();
 }
@@ -877,10 +862,7 @@ void __stdcall CMDTBL_InvokeMouseMiddleButtonHandler() {
     }
 
     BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseMiddleButtonHandler);
-    if (bIsBadPtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x375);
-      exit(-1);
-    }
+    D2_ASSERT(!(bIsBadPtr), 0x375);
 
     (*gpfnMouseMiddleButtonHandler)();
 }
@@ -894,10 +876,7 @@ void __fastcall CMD_InvokeCallbackByParam(int32_t nScrollDirection) {
       }
 
       /* FARPROC lpfn for IsBadCodePtr */ bIsBadPtr = IsBadCodePtr((FARPROC)gpfnScrollUpButtonHandler);
-      if (bIsBadPtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 899);
-        exit(-1);
-      }
+      D2_ASSERT(!(bIsBadPtr), 899);
 
       (*gpfnScrollUpButtonHandler)();
       return;
@@ -910,10 +889,7 @@ void __fastcall CMD_InvokeCallbackByParam(int32_t nScrollDirection) {
       }
 
       /* FARPROC lpfn for IsBadCodePtr */ bIsBadPtr = IsBadCodePtr((FARPROC)gpfnScrollDownButtonHandler);
-      if (bIsBadPtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x38b);
-        exit(-1);
-      }
+      D2_ASSERT(!(bIsBadPtr), 0x38b);
 
       (*gpfnScrollDownButtonHandler)();
       return;
@@ -1939,10 +1915,7 @@ void __stdcall WindowsKeyPressedEvent(D2UIMouseMsgStrc * pMsg) {
     }
 
     BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gaCmdBindings[g_KeyBindingsTable[nIndex].nCmdIndex].pfnHandler);
-    if (bIsBadPtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f6);
-      exit(-1);
-    }
+    D2_ASSERT(!(bIsBadPtr), 0x7f6);
 
     gaCmdBindings[g_KeyBindingsTable[nIndex].nCmdIndex].pfnHandler();
     pMsg->bHandled = 1;
@@ -1970,10 +1943,7 @@ void __stdcall INPUT_DispatchKeyCommand(D2UIMouseMsgStrc * pMsg) {
     }
 
     BOOL bIsBadCode = IsBadCodePtr((FARPROC)gaCmdBindings[g_KeyBindingsTable[nBindingIndex].nCmdIndex].pfnAltHandler);
-    if (bIsBadCode) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81c);
-      exit(-1);
-    }
+    D2_ASSERT(!(bIsBadCode), 0x81c);
 
     gaCmdBindings[g_KeyBindingsTable[nBindingIndex].nCmdIndex].pfnAltHandler();
     pMsg->bHandled = 1;
@@ -2146,10 +2116,7 @@ void __fastcall CMD_InitKeyConfigUI(int32_t nFadeInDuration, int32_t nHoldDurati
 
     memset(&gRoomLightPulse, 0, sizeof(gRoomLightPulse));
     gRoomLightPulse.bRoomLightPulseActive = 1;
-    if (!nFadeInDuration) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67);
-      exit(-1);
-    }
+    D2_ASSERT(nFadeInDuration, 0x67);
     gRoomLightPulse.nFadeInDuration = nFadeInDuration;
     gRoomLightPulse.nHoldDuration = nHoldDuration;
     if (!nFadeOutDuration) {

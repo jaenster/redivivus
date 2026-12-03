@@ -155,10 +155,7 @@ void __stdcall STRUCT_CreateDataItem(D2PoolManagerStrc * pMemory, D2UnitStrc * p
     }
 
     D2UnitDataItemStrc* pUnitDataItem = D2_NEW_POOL_AT(pMemory, D2UnitDataItemStrc, ".\\ITEMS\\Items.cpp", 0xd2);
-    if (!pUnitDataItem) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd5);
-      exit(-1);
-    }
+    D2_ASSERT(pUnitDataItem, 0xd5);
 
     memset(pUnitDataItem, 0, sizeof(D2UnitDataItemStrc));
     pUnitDataItem->nPlayerGUID = -1;
@@ -232,10 +229,7 @@ void __stdcall SetModSeed(D2UnitStrc * pUnit, int32_t nModSeed) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x188);
       exit(-1);
     } else {
-      if (!pUnit->pUnitData.pUnitDataItem) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18b);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit->pUnitData.pUnitDataItem, 0x18b);
 
       pUnit->pUnitData.pUnitDataItem->nModSeed = nModSeed;
       return;
@@ -636,10 +630,7 @@ int32_t __stdcall ITEM_GetItemsTxt_dw2HandedWClass(D2UnitStrc * pUnit) {
     } else {
       int nClassId = pUnit->nClassId;
       pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60c);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 0x60c);
 
       return pItemsTxt->dw2HandedWClass;
     }
@@ -657,10 +648,7 @@ uint32_t __stdcall ITEM_GetItemsTxt_szCode(D2UnitStrc * pUnit) {
     } else {
       int nClassId = pUnit->nClassId;
       pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61e);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 0x61e);
 
       return pItemsTxt->dwCode;
     }
@@ -678,10 +666,7 @@ int32_t __stdcall ITEM_GetItemsTxt_dwAlternateGfxIfExists(D2UnitStrc * pUnit) {
     } else {
       int nClassId = pUnit->nClassId;
       pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62b);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 0x62b);
       if (pItemsTxt->dwAlternateGfx) {
         return pItemsTxt->dwAlternateGfx;
       }
@@ -702,10 +687,7 @@ uint8_t __stdcall ITEM_GetItemsTxt_bComponent(D2UnitStrc * pUnit) {
     } else {
       int nClassId = pUnit->nClassId;
       pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x638);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 0x638);
 
       return pItemsTxt->bComponent;
     }
@@ -719,10 +701,7 @@ void __stdcall ITEM_GetItemsTxt_nWidthAndHeight(D2UnitStrc * pUnit, char * pWidt
 // 1.14d mac: 00170829
 eD2ItemTypes __stdcall TXT_Items_GetType(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x68d);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0x68d);
 
     return (int)pItemsTxt->wType;
 }
@@ -739,10 +718,7 @@ uint8_t __stdcall ITEM_GetItemsTxt_nLevel(D2UnitStrc * pUnit) {
     } else {
       int nClassId = pUnit->nClassId;
       pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x69a);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 0x69a);
 
       return pItemsTxt->nLevel;
     }
@@ -770,10 +746,7 @@ int32_t __stdcall IITEM_GetItemsTxt_dwNormCode(D2UnitStrc * pUnit) {
       exit(-1);
     } else {
       D2ItemsTxt* pItemsTxt;
-      if (pUnit->eUnitType != UNIT_ITEM) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x798);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit->eUnitType == UNIT_ITEM, 0x798);
 
       {
         int nClassId = pUnit->nClassId;
@@ -833,10 +806,7 @@ uint8_t __stdcall ITEM_GetItemsTxt_nRangeAdder(D2UnitStrc * pUnit) {
 
 BOOL __stdcall TXT_Items_ConfirmWClass(uint32_t nClassId, int32_t dwWClass) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8eb);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0x8eb);
 
     return (uint32_t)(pItemsTxt->dwWClass == dwWClass);
 }
@@ -855,10 +825,7 @@ BOOL __stdcall HasWeaponClass(D2UnitStrc * pUnit, int32_t dwWClass) {
 // 1.14d mac: 001716c8
 BOOL __stdcall TXT_Items_Getb2Handed(uint32_t nClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x906);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0x906);
 
     return (uint32_t)pItemsTxt->b2Handed;
 }
@@ -882,10 +849,7 @@ BOOL __stdcall IsStackable(D2UnitStrc * pUnit) {
       D2ItemsTxt* pItemsTxt;
       int nClassId = pUnit->nClassId;
       pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x922);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 0x922);
 
       return (uint32_t)pItemsTxt->bStackable;
     }
@@ -976,10 +940,7 @@ BOOL __stdcall INVENTORY_CheckIfItemCanBeAutoBelted(D2InventoryStrc * pInventory
       exit(-1);
     } else {
       pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(GetClassIdInline(pUnit));
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9a9);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 0x9a9);
       if (pItemsTxt->bAutoBelt == '\0') {
         BVar1 = INVENTORY::Inventory::INVENTORY_CanAutoBeltItem(pInventory, pUnit);
         if (BVar1 == -1) {
@@ -998,10 +959,7 @@ int32_t __stdcall IsUseable(D2UnitStrc * pUnit) {
       D2ItemsTxt* pItemsTxt;
       int nClassId = pUnit->nClassId;
       pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9c4);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 0x9c4);
 
       return (uint32_t)pItemsTxt->bUseable;
     }
@@ -1021,10 +979,7 @@ int32_t __stdcall IsUnique(D2UnitStrc * pUnit) {
     } else {
       int nClassId = pUnit->nClassId;
       pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9d1);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 0x9d1);
 
       return (uint32_t)pItemsTxt->bUnique;
     }
@@ -1042,10 +997,7 @@ int32_t __stdcall IsQuestItem(D2UnitStrc * pUnit) {
     } else {
       int nClassId = pUnit->nClassId;
       pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9de);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 0x9de);
 
       return (uint32_t)pItemsTxt->bQuest;
     }
@@ -1288,10 +1240,7 @@ static void __stdcall ITEMS_AddInventoryValueToTotal(int * pTotal1, int * pTotal
 // Computes the gold cost to gamble an item at a vendor. Resolves the item's normal-quality base via normcode, then looks up uber and ultra upgrade tiers. Weights each tier by how many levels above its minimum level requirement the player is (clamped to 0). Combines a level-scaled base formula with a weighted average of base/uber/ultra costs and stack size. Ring and amulet items ("rin " / "amu " codes) bypass the calculation and return the fixed GambleCost field directly.
 static int32_t __stdcall ITEMS_CalculateGamblePrice(int32_t nLevel, D2UnitStrc * pItem) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(IITEM_GetItemsTxt_dwNormCode(pItem)));
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb1a);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0xb1a);
 
     uint32_t dwUberCode = pItemsTxt->dwUberCode;
     uint32_t dwUltraCode = pItemsTxt->dwUltraCode;
@@ -1346,10 +1295,7 @@ static int32_t __stdcall ITEMS_CalculateGamblePrice(int32_t nLevel, D2UnitStrc *
 
 int32_t __stdcall TXT_Items_GetMaxStack(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd4f);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0xd4f);
 
     return pItemsTxt->dwMaxStack;
 }
@@ -1357,14 +1303,8 @@ int32_t __stdcall TXT_Items_GetMaxStack(uint32_t nItemClassId) {
 // Returns max stack size (base from ItemsTxt + stat bonus), capped at 511. Halts if unit is null or not an item.
 int __stdcall ITEM_GetMaxStack(D2UnitStrc * pUnit) {
     int nMaxStack;
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd5a);
-      exit(-1);
-    }
-    if (pUnit->eUnitType != UNIT_ITEM) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd5b);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xd5a);
+    D2_ASSERT(pUnit->eUnitType == UNIT_ITEM, 0xd5b);
 
     nMaxStack = TXT_Items_GetMaxStack(pUnit->nClassId);
     nMaxStack += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_extra_stack, 0);
@@ -1378,10 +1318,7 @@ int __stdcall ITEM_GetMaxStack(D2UnitStrc * pUnit) {
 // 1.14d mac: 00173d4b
 int32_t __stdcall TXT_Items_GetSpawnStack(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd6c);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0xd6c);
 
     return pItemsTxt->dwSpawnStack;
 }
@@ -1393,10 +1330,7 @@ int32_t __stdcall ITEM_GetItemsTxt_dwSpawnStack(D2UnitStrc * pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd7b);
       exit(-1);
     } else {
-      if (pUnit->eUnitType != UNIT_ITEM) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd7c);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit->eUnitType == UNIT_ITEM, 0xd7c);
 
       {
         int nClassId = pUnit->nClassId;
@@ -1409,10 +1343,7 @@ int32_t __stdcall ITEM_GetItemsTxt_dwSpawnStack(D2UnitStrc * pUnit) {
 // 1.14d mac: 00173e0b
 int32_t __stdcall TXT_Items_GetMinStack(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8a);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0xd8a);
 
     return pItemsTxt->dwMinStack;
 }
@@ -1424,10 +1355,7 @@ int32_t __stdcall ITEM_GetItemsTxt_dwMinStack(D2UnitStrc * pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd93);
       exit(-1);
     } else {
-      if (pUnit->eUnitType != UNIT_ITEM) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd94);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit->eUnitType == UNIT_ITEM, 0xd94);
 
       {
         int nClassId = pUnit->nClassId;
@@ -1448,10 +1376,7 @@ uint32_t __stdcall TXT_Items_GetBitFieldAnd0x08(D2UnitStrc * pUnit) {
     } else {
       int nClassId = pUnit->nClassId;
       pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda0);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 0xda0);
 
       return pItemsTxt->dwBitfield1 & 8;
     }
@@ -1468,10 +1393,7 @@ bool __stdcall ITEM_GetItemsTxt_bDurWarning(D2UnitStrc * pUnit) {
     } else {
       int nClassId = pUnit->nClassId;
       pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdc6);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 0xdc6);
 
       return pItemsTxt->bDurWarning;
     }
@@ -1488,10 +1410,7 @@ bool __stdcall ITEM_GetItemsTxt_bQntWarning(D2UnitStrc * pUnit) {
     } else {
       int nClassId = pUnit->nClassId;
       pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd2);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 0xdd2);
 
       return pItemsTxt->bQntWarning;
     }
@@ -1588,10 +1507,7 @@ uint8_t __stdcall ITEM_GetSocketsCount(D2UnitStrc * pUnit) {
       exit(-1);
     } else {
       int nSocketCount;
-      if (pUnit->eUnitType != UNIT_ITEM) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xea7);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit->eUnitType == UNIT_ITEM, 0xea7);
 
       nSocketCount = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_numsockets, 0);
       return (uint8_t)nSocketCount;
@@ -1600,10 +1516,7 @@ uint8_t __stdcall ITEM_GetSocketsCount(D2UnitStrc * pUnit) {
 
 uint32_t __stdcall TXT_Items_GetGemApplyType(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf28);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0xf28);
 
     return (uint32_t)pItemsTxt->bGemApplyType;
 }
@@ -1615,10 +1528,7 @@ uint32_t __stdcall ITEM_GetItemsTxt_bGemApplyType(D2UnitStrc * pUnit) {
       exit(-1);
     } else {
       uint32_t uVar1;
-      if (pUnit->eUnitType != UNIT_ITEM) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf3e);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit->eUnitType == UNIT_ITEM, 0xf3e);
 
       {
         int nClassId = pUnit->nClassId;
@@ -1696,10 +1606,7 @@ uint32_t __stdcall ITEMS_IsA(D2UnitStrc * pUnit, eD2ItemTypes eItemType) {
 // 1.14d mac: 001747a7
 uint32_t __stdcall TXT_Items_GetBitFieldAnd0x01(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1040);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0x1040);
 
     return pItemsTxt->dwBitfield1 & 1;
 }
@@ -1707,20 +1614,14 @@ uint32_t __stdcall TXT_Items_GetBitFieldAnd0x01(uint32_t nItemClassId) {
 // 1.14d mac: 001747f5
 uint32_t __stdcall TXT_Items_GetBitFieldAnd0x02(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x104a);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0x104a);
 
     return pItemsTxt->dwBitfield1 & 2;
 }
 
 uint32_t __stdcall TXT_Items_GetBitFieldAnd0x04(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1054);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0x1054);
 
     return pItemsTxt->dwBitfield1 & 4;
 }
@@ -1728,10 +1629,7 @@ uint32_t __stdcall TXT_Items_GetBitFieldAnd0x04(uint32_t nItemClassId) {
 // 1.14d mac: 00174845
 uint32_t __stdcall TXT_Items_IsNotQuestOrHammerType(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x105e);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0x105e);
     if (pItemsTxt->bQuest < 1 && pItemsTxt->wType != 0x27) {
       return 1;
     }
@@ -1749,10 +1647,7 @@ int __stdcall ITEM_GetItemData_nFileIndex(D2UnitStrc * pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1071);
       exit(-1);
     } else {
-      if (!pUnit->pUnitData.pUnitDataItem) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1073);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit->pUnitData.pUnitDataItem, 0x1073);
 
       return pUnit->pUnitData.pUnitDataItem->nFileIndex;
     }
@@ -1767,10 +1662,7 @@ void __stdcall ITEM_SetItemData_nFileIndex(D2UnitStrc * pUnit, DWORD dwFileIndex
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x107d);
       exit(-1);
     } else {
-      if (!pUnit->pUnitData.pUnitDataItem) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x107f);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit->pUnitData.pUnitDataItem, 0x107f);
 
       pUnit->pUnitData.pUnitDataItem->nFileIndex = dwFileIndex;
       return;
@@ -1820,10 +1712,7 @@ void __stdcall ITEM_SetItemData_nPlayerGUID(D2UnitStrc * pUnit, int32_t nPlayerG
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10bd);
       exit(-1);
     } else {
-      if (!pUnit->pUnitData.pUnitDataItem) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10bf);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit->pUnitData.pUnitDataItem, 0x10bf);
 
       pUnit->pUnitData.pUnitDataItem->nPlayerGUID = nPlayerGUID;
       return;
@@ -1838,10 +1727,7 @@ int32_t __stdcall ITEM_GetItemData_nPlayerGUID(D2UnitStrc * pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10c8);
       exit(-1);
     } else {
-      if (!pUnit->pUnitData.pUnitDataItem) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10ca);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit->pUnitData.pUnitDataItem, 0x10ca);
 
       return pUnit->pUnitData.pUnitDataItem->nPlayerGUID;
     }
@@ -1850,10 +1736,7 @@ int32_t __stdcall ITEM_GetItemData_nPlayerGUID(D2UnitStrc * pUnit) {
 // 1.14d mac: 00174b05
 BOOL __stdcall TXT_Items_CheckIfHasClass(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x68d);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0x68d);
 
     eD2ItemTypes eType = (eD2ItemTypes)pItemsTxt->wType;
     D2ItemTypesTxt* pItemTypesTxt = (int)eType >= 0 && (int)eType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eType : nullptr;
@@ -1912,10 +1795,7 @@ uint16_t __stdcall ITEM_GetWeaponAnimClass(D2UnitStrc * pUnit) {
     }
 
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1145);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0x1145);
 
     for (i = 0; i < gnItemWeaponClassCodeCount; i++) {
       if (pItemsTxt->dwWClass == gaItemWeaponClassCodes[i].dwCode) {
@@ -1928,10 +1808,7 @@ uint16_t __stdcall ITEM_GetWeaponAnimClass(D2UnitStrc * pUnit) {
 
 BOOL __stdcall TXT_Items_CheckTransmogrify(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1155);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0x1155);
 
     return (uint32_t)(pItemsTxt->bTransmogrify != '\0');
 }
@@ -1943,10 +1820,7 @@ int32_t __stdcall ITEM_CheckItemsTxt_bTransmogrify(D2UnitStrc * pUnit) {
       exit(-1);
     } else {
       BOOL BVar1;
-      if (pUnit->eUnitType != UNIT_ITEM) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1163);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit->eUnitType == UNIT_ITEM, 0x1163);
 
       {
         int nClassId = pUnit->nClassId;
@@ -1991,10 +1865,7 @@ uint8_t __stdcall ITEM_GetItemsTxt_bHitClass(D2UnitStrc * pUnit) {
     } else {
       int nClassId = pUnit->nClassId;
       pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1192);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 0x1192);
 
       return pItemsTxt->bHitClass;
     }
@@ -2007,16 +1878,10 @@ int32_t __stdcall BARBARIAN_CheckItemData_b1or2Handed_isTrue(D2UnitStrc * pUnit,
       exit(-1);
     } else {
       D2ItemsTxt* pItemsTxt;
-      if (!pUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x119d);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit, 0x119d);
       if (pUnit->eUnitType == UNIT_PLAYER && pUnit->nClassId == 4) {
         pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
-        if (!pItemsTxt) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11a5);
-          exit(-1);
-        }
+        D2_ASSERT(pItemsTxt, 0x11a5);
         if (pItemsTxt->b1or2Handed) {
           return 1;
         }
@@ -2067,10 +1932,7 @@ static BOOL ITEMS_GetCompactSaveFlag(D2UnitStrc * pItem) {
     }
 
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12e0);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0x12e0);
 
     return (uint32_t)pItemsTxt->bCompactSave;
 }
@@ -2291,20 +2153,11 @@ int32_t __stdcall ITEMS_GetBonusManaBasedOnClass(D2UnitStrc * pPlayer, int32_t n
 
 // 1.14d mac: 0017377c
 D2_INLINE uint16_t __stdcall ITEM_GetItemData_wItemVersion(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1504);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0x1504);
 
-    if (pUnit->eUnitType != UNIT_ITEM) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1505);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit->eUnitType == UNIT_ITEM, 0x1505);
 
-    if (!pUnit->pUnitData.pUnitDataItem) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1507);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit->pUnitData.pUnitDataItem, 0x1507);
 
     return pUnit->pUnitData.pUnitDataItem->wItemVersion;
 }
@@ -2318,10 +2171,7 @@ void __stdcall ITEM_SetItemData_wItemVersion(D2UnitStrc * pUnit, int16_t wItemVe
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1510);
       exit(-1);
     } else {
-      if (!pUnit->pUnitData.pUnitDataItem) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1512);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit->pUnitData.pUnitDataItem, 0x1512);
 
       pUnit->pUnitData.pUnitDataItem->wItemVersion = wItemVersion;
       return;
@@ -2331,18 +2181,9 @@ void __stdcall ITEM_SetItemData_wItemVersion(D2UnitStrc * pUnit, int16_t wItemVe
 // Calculates frames-per-attack for a weapon held by pUnit. Builds the COF path from unit/inventory state, looks up frame count and animation speed via ANIMDATA, then computes (frames&lt;&lt;8) / (((IAS+baseAttackRate+100)*animSpeed)/100). Halts with internal error if item is not a weapon or COF data is missing.
 // 1.14d mac: 00175ee3
 int __stdcall ITEM_CalcWeaponAttackSpeed(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
-    if (Units::GetTypeInline(pItem) != UNIT_ITEM) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x151d);
-      exit(-1);
-    }
-    if (!ITEMS_IsA(pItem, ITEMTYPE_Weapon)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x151e);
-      exit(-1);
-    }
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x151f);
-      exit(-1);
-    }
+    D2_ASSERT(Units::GetTypeInline(pItem) == UNIT_ITEM, 0x151d);
+    D2_ASSERT(ITEMS_IsA(pItem, ITEMTYPE_Weapon), 0x151e);
+    D2_ASSERT(pUnit, 0x151f);
 
     char szCofPath[8];
     uint32_t nFrames = 0;
@@ -2355,10 +2196,7 @@ int __stdcall ITEM_CalcWeaponAttackSpeed(D2UnitStrc * pUnit, D2UnitStrc * pItem)
       return 45;
     }
 
-    if (!nFrames) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1538);
-      exit(-1);
-    }
+    D2_ASSERT(nFrames, 0x1538);
 
     int32_t nSpeed = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pItem, UNITSTAT_item_fasterattackrate, 0) + 100;
     nSpeed += Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_attackrate, 0);
@@ -2479,10 +2317,7 @@ static int __stdcall ITEMS_DeserializeItemHeader(int32_t bIsOnGround, uint32_t n
 
       if (pItemsTxt->bQuest && pItemsTxt->bQuestDiffCheck) {
         D2ItemStatCostTxt* pStatCostTxt = TXT_ItemStatCost_GetLineInline(UNITSTAT_questitemdifficulty);
-        if (!pStatCostTxt) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1607);
-          exit(-1);
-        }
+        D2_ASSERT(pStatCostTxt, 0x1607);
         int32_t nQuestDifficulty = BITMANIP_ReadInline(pBitBuffer, pStatCostTxt->saveBits[0]) - pStatCostTxt->saveAdd[0] << D2_SHIFT_COUNT(pStatCostTxt->valshift);
         D2StatListExStrc* pStatList = Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pItem, STATE_none, 0x40);
         if (!pStatList) {
@@ -2674,10 +2509,7 @@ D2_INLINE void __fastcall ITEMS_WriteClampedValueToBitBuffer(int32_t nBits, uint
 // Serializes the "simple"/header portion of an item unit into a D2BitBuffer for the item save/network format. The item arrives in EAX (0062af85 MOV ESI,EAX) and the bit buffer in EBX; both were modelled as locals, so the reconstruction serialised items through uninitialised pointers. Writes item version (10 bits, clamped 0x3ff), anim mode (3 bits), and position - full 16-bit world X/Y for dropped items, otherwise 4-bit grid X/Y plus a 3-bit body-loc/inv-page. Then for non-player-owned items the 32-bit type code, and for gold a 1-bit large flag plus a clamped amount; for ear items the file index (3 bits), ear level (7 bits) and 7-bit-per-char name.
 static void __stdcall SerializeSimpleItem(D2UnitStrc * pItem, D2BitBufferStrc * pBitBuffer, D2StatListExStrc * pStatListEx) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(!pItem ? -1 : pItem->nClassId);
-    if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c4c);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt, 0x1c4c);
 
     ITEMS_WriteClampedValueToBitBuffer(10, ITEM_GetItemData_wItemVersion(pItem), pBitBuffer);
     ITEMS_WriteClampedValueToBitBuffer(3, Units::GetAnimModeInline(pItem), pBitBuffer);
@@ -2709,10 +2541,7 @@ static void __stdcall SerializeSimpleItem(D2UnitStrc * pItem, D2BitBufferStrc * 
 
     if (pItemsTxt->bQuest && pItemsTxt->bQuestDiffCheck) {
       D2ItemStatCostTxt* pStatCostTxt = TXT_ItemStatCost_GetLineInline(UNITSTAT_questitemdifficulty);
-      if (!pStatCostTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c7a);
-        exit(-1);
-      }
+      D2_ASSERT(pStatCostTxt, 0x1c7a);
 
       int nQuestDifficulty = (Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_questitemdifficulty, 0) >> D2_SHIFT_COUNT(pStatCostTxt->valshift)) + pStatCostTxt->saveAdd[0];
       ITEMS_WriteClampedValueToBitBuffer(pStatCostTxt->saveBits[0], nQuestDifficulty, pBitBuffer);
@@ -2750,10 +2579,7 @@ int32_t __stdcall ITEM_GetTxtSetItems_setIndex(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 0016ff60
 D2_INLINE eD2ItemTypes __stdcall ITEM_GetItemData_wType(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67d);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0x67d);
     if (GetTypeInline(pUnit) != UNIT_ITEM) {
       return ITEMTYPE_None1;
     }
@@ -2792,10 +2618,7 @@ uint32_t __stdcall ITEMS_CheckIfUpgradeable(uint32_t nItemClassId) {
     }
 
     D2ItemsTxt* pItemsTxt2 = DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-    if (!pItemsTxt2) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x68d);
-      exit(-1);
-    }
+    D2_ASSERT(pItemsTxt2, 0x68d);
     if (pItemsTxt2->wType == ITEMTYPE_MissilePotion) {
       return 0;
     }
@@ -2809,10 +2632,7 @@ uint32_t __stdcall ITEM_ValidateAndGetClass(D2UnitStrc * pUnit) {
       exit(-1);
     } else {
       uint32_t bIsUpgradeable;
-      if (pUnit->eUnitType != UNIT_ITEM) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x78d);
-        exit(-1);
-      }
+      D2_ASSERT(pUnit->eUnitType == UNIT_ITEM, 0x78d);
 
       {
         int nClassId = pUnit->nClassId;
@@ -3133,14 +2953,8 @@ int32_t __stdcall ITEM_GetTxtItemTypes_beltable(D2UnitStrc * pUnit) {
 // Returns the spell-icon index for a scroll or book item (used for skill-icon display). For scrolls/books reads the icon byte from the Books.txt entry indexed by wMagicSuffix[0]; for other item types returns bSpellIcon from Items.txt. Returns -1 when TXT_Books_GetLine fails (0062bbb3). Halts on null or non-item unit.
 // 1.14d mac: 00173ece
 int __stdcall ITEM_GetSpellIcon(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdac);
-      exit(-1);
-    }
-    if (Units::GetTypeInline(pUnit) != UNIT_ITEM) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdad);
-      exit(-1);
-    }
+    D2_ASSERT(pUnit, 0xdac);
+    D2_ASSERT(Units::GetTypeInline(pUnit) == UNIT_ITEM, 0xdad);
 
     uint8_t nSpellIcon;
     if (ITEMS_IsA(pUnit, ITEMTYPE_Scroll) || ITEMS_IsA(pUnit, ITEMTYPE_Book)) {
@@ -3152,10 +2966,7 @@ int __stdcall ITEM_GetSpellIcon(D2UnitStrc * pUnit) {
       nSpellIcon = pBooksTxt->spellicon;
     } else {
       D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pUnit));
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdb8);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 0xdb8);
       nSpellIcon = pItemsTxt->bSpellIcon;
     }
 
@@ -3570,10 +3381,7 @@ uint8_t * __stdcall GetItemColor(D2UnitStrc * pUnit, D2UnitStrc * pItem, char * 
               pSocketed = INVENTORY::Inventory::GetCarriedItem(pSocketed);
               if (pSocketed && ITEMS_IsA(pSocketed, ITEMTYPE_Gem)) {
                 D2ItemsTxt* pGemItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pSocketed));
-                if (!pGemItemsTxt) {
-                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1271);
-                  exit(-1);
-                }
+                D2_ASSERT(pGemItemsTxt, 0x1271);
 
                 D2GemsTxt* pGemsTxt = DATATBLS::ItemTbls::TXT_Gems_GetLine(pGemItemsTxt->dwGemOffset);
                 D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pItem));
@@ -4178,10 +3986,7 @@ static int32_t __stdcall ITEM_DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2Bit
       Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_armorclass, nValue, 0);
 
       pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pUnit));
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18b6);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 0x18b6);
 
       Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_toblock, pItemsTxt->bBlock, 0);
       Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_velocitypercent, -pItemsTxt->dwSpeed, 0);
@@ -4200,10 +4005,7 @@ static int32_t __stdcall ITEM_DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2Bit
       }
     } else if (ITEMS_IsA(pUnit, ITEMTYPE_Weapon)) {
       pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pUnit));
-      if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18cd);
-        exit(-1);
-      }
+      D2_ASSERT(pItemsTxt, 0x18cd);
 
       Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_attackrate, -pItemsTxt->dwSpeed, 0);
       if (GetItemQuality(pUnit) == QUALITY_LOW) {
@@ -5226,10 +5028,7 @@ int32_t __fastcall ITEMS_CalcTransactionCost(D2UnitStrc * pUnit, D2UnitStrc * pI
       nBuyPrice = nSellPrice;
     } else if (ITEMS_IsA(pItem, ITEMTYPE_Book)) {
       D2BooksTxt* pBooksTxt = DATATBLS::ItemTbls::TXT_Books_GetLine(GetMagicSuffix(pItem, 0));
-      if (!pBooksTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbba);
-        exit(-1);
-      }
+      D2_ASSERT(pBooksTxt, 0xbba);
 
       nSellPrice = pBooksTxt->costpercharge * nQuantity + pItemsTxt->dwCost;
       nBuyPrice = nSellPrice;
@@ -5439,10 +5238,7 @@ int32_t __fastcall ITEMS_CalcTransactionCost(D2UnitStrc * pUnit, D2UnitStrc * pI
     }
 
     D2NpcTxt* pNpcTxt = DATATBLS::MonsterTbls::TXT_npc_GetLine(nNpcId);
-    if (!pNpcTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcdc);
-      exit(-1);
-    }
+    D2_ASSERT(pNpcTxt, 0xcdc);
 
     if (nSellPrice > 0xffff && pNpcTxt->sellMult) {
       nSellPrice = nSellPrice / 1024 * pNpcTxt->sellMult;
@@ -5973,10 +5769,7 @@ void __fastcall SerializeItemToBitBuffer(D2UnitStrc * pUnit, D2BitBufferStrc * p
     uint32_t dwFlags = !pUnit || pUnit->eUnitType != UNIT_ITEM || !pUnit->pUnitData.pUnitDataItem ? 0 : pUnit->pUnitData.pUnitDataItem->dwItemFlags;
     dwFlags = dwFlags & 0xfff7ffff | 0x800000;
     D2ItemsTxt* txtLine = DATATBLS::ItemTbls::TXT_Items_GetLine(!pUnit ? -1 : pUnit->nClassId);
-    if (!txtLine) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12e0);
-      exit(-1);
-    }
+    D2_ASSERT(txtLine, 0x12e0);
     if (txtLine->bCompactSave) {
       dwFlags |= 0x200000;
     }

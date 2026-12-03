@@ -402,10 +402,7 @@ static int32_t __stdcall BNDOWNLOAD_RecvFileFromSocket(SOCKET hSocket, LPCSTR pT
 // Processes BNet prepatch.lst from downloaded MPQ archive - executes patches, extracts files, launches updates
 #if defined(_WIN32) || !D2_MAC_CARBON
 int __fastcall BNDOWNLOAD_ProcessPrepatchList(int * pResultOut) {
-    if (!pResultOut) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b5);
-      exit(-1);
-    }
+    D2_ASSERT(pResultOut, 0x4b5);
 
     char szModulePath[260] = "";
     GetModuleFileNameA(nullptr, szModulePath, sizeof(szModulePath));
@@ -823,10 +820,7 @@ uint32_t __stdcall BnetDownloadFile_II(void * lpThreadParam) {
         nReceived += nResult;
       }
 
-      if (nHeaderSize >= 0x100) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ee);
-        exit(-1);
-      }
+      D2_ASSERT(!(nHeaderSize >= 0x100), 0x2ee);
 
       pHeader = (D2BnFtpFileHeaderStrc*)Storm::Source::SMem::SMemAlloc(nHeaderSize, ".\\BnDownload.cpp", 0x2ef, 0);
       if (!pHeader) {

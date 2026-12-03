@@ -67,10 +67,7 @@ namespace D2Lang {
 void __stdcall UI_FormatNumberWithCommas(uint16_t * wszText, int32_t nNumber, int32_t nMaxLen) {
     char szDigitBuf[64];
     int nCommaCounter = 0;
-    if (nMaxLen <= 2) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b9);
-      exit(-1);
-    }
+    D2_ASSERT(!(nMaxLen <= 2), 0x4b9);
     if (nNumber < 0) {
       *wszText++ = L'-';
       nMaxLen--;
@@ -83,10 +80,7 @@ void __stdcall UI_FormatNumberWithCommas(uint16_t * wszText, int32_t nNumber, in
     if (nDigitCount && (nOutPos = (nDigitCount - 1) / 3 + nDigitCount) >= 1 && nOutPos < nMaxLen - 1) {
       wszText[nOutPos] = L'\0';
       while (nDigitCount) {
-        if (!nOutPos) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d3);
-          exit(-1);
-        }
+        D2_ASSERT(nOutPos, 0x4d3);
 
         wszText[--nOutPos] = szDigitBuf[--nDigitCount];
         if (++nCommaCounter >= 3 && strlen(szDigitBuf) > 3) {

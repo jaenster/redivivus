@@ -84,10 +84,7 @@ D2GameNpcStrc * __fastcall GetGameNpcbyClassId(::SGAMEDATA * pGame, int32_t nNpc
       }
     }
 
-    if (!nNpcClassId) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72);
-      exit(-1);
-    }
+    D2_ASSERT(nNpcClassId, 0x72);
 
     return nullptr;
 }
@@ -133,10 +130,7 @@ void __fastcall SUNITPROXY_AddItemToNpcProxy(D2UnitStrc * pNpcUnit, ::SGAMEDATA 
 // 1.14d mac: 0028bf48
 static void SUNITPROXY_InitNpcTradeItems(int32_t nNpcTableIdx, ::SGAMEDATA * pGame, D2NpcItemTablesStrc * pTradeList) {
     void* nNpcTradeIdx;
-    if (nNpcTableIdx >= 0x11) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa4);
-      exit(-1);
-    }
+    D2_ASSERT(!(nNpcTableIdx >= 0x11), 0xa4);
 
     pTradeList->nTradeCount = gaNpcItemTables[nNpcTableIdx].nTradeCount;
     uint8_t* pAllocBuffer = (uint8_t*)D2_ALLOC_POOL_AT(pGame->pMemoryPool, gaNpcItemTables[nNpcTableIdx].nTradeCount * sizeof(D2NpcTradeItemStrc), ".\\UNIT\\sunitproxy.cpp", 0xa8);
@@ -513,10 +507,7 @@ void __fastcall SUNITPROXY_AllocNpcControl(::SGAMEDATA * pGame) {
             pNpc->pProxyInventories = 0;
             pNpc->flags0x0C = 0;
             nNpcControlTableSize = gnNpcControlInitCount;
-            if (nNpcCount >= 0x40) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe6);
-              exit(-1);
-            }
+            D2_ASSERT(!(nNpcCount >= 0x40), 0xe6);
 
             pNpcControl->nNpcCount++;
             bFoundInControlTable = false;
@@ -653,10 +644,7 @@ static void __stdcall SUNITPROXY_FreeInventoryItems(::SGAMEDATA * pGame, D2Inven
       D2UnitStrc* pCarriedItem;
       pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
       pNextItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItem);
-      if (!pCarriedItem) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c6);
-        exit(-1);
-      }
+      D2_ASSERT(pCarriedItem, 0x1c6);
 
       D2Common::INVENTORY::Inventory::ITEM_GetItemData_eD2InventoryGridType(pItem);
       SUnit::FreeServerUnit(pGame, pCarriedItem);
