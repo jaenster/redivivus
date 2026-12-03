@@ -586,7 +586,7 @@ int Unreferenced_005a0030() {
     return D2Common::ITEMS::Items::sgptDataTable->nTxtMonLvlSize;
 }
 
-D2MonUModTxt * __fastcall Unreferenced_005a0040(int nIndex) {
+D2_INLINE D2MonUModTxt * __fastcall Unreferenced_005a0040(int nIndex) {
     if (nIndex >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize) {
       return nullptr;
     }
@@ -933,79 +933,36 @@ static int32_t MONSTER_SelectChampionMod(D2UnitStrc * pUnit, ::SGAMEDATA * pGame
 // Randomly selects one unique/champion modifier index from pTxtMonUmod for pUnit. Filters candidates by difficulty-tier cpick weight, champion flag, MONSTER_CanApplyUniqueModifier eligibility, and whether the slot in pD2MonUModTxt is already occupied. Performs a weighted random draw using the unit's seed; returns the selected modifier index (0-based) or 0 on failure.
 // 1.14d mac: 001e47d4
 static int32_t __stdcall MONUMOD_RollRandomModifier(D2UnitStrc * pUnit, uint8_t * pUsedUModFlags, ::SGAMEDATA * pGame) {
-    BOOL _bCanApply;
-    BOOL bCanApply;
-    uint32_t nRoll;
-    int nCandidates;
-    int nUmodIdx;
     int aCandidateTable[512];
-    BOOL nExpansion;
-    int nTxtSizeSaved;
-    int nCpickWeight;
-    int nCpickOffset;
-    D2MonUModTxt* pUmodEntry;
-    uint32_t nTotalWeight;
-    uint16_t wCpick;
-    if (!pGame) {
+    if (!pGame || pGame->nDifficulty >= 3) {
       return 0;
     }
 
-    uint8_t byDifficulty = pGame->nDifficulty;
-    if (byDifficulty < 3) {
-      int nPickIdx;
-      nExpansion = pGame->bExpansion;
-      nPickIdx = D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize;
-      nCandidates = 0;
-      nTotalWeight = 0;
-      nTxtSizeSaved = nPickIdx;
-      if (nPickIdx <= 0) {
-        pUmodEntry = 0;
-      } else {
-        pUmodEntry = D2Common::ITEMS::Items::sgptDataTable->pTxtMonUmod;
-      }
-
-      nUmodIdx = 0;
-      if (nPickIdx > 0) {
-        nCpickOffset = (uint32_t)byDifficulty * 2 + 0x14;
-        do {
-          wCpick = *(uint16_t*)((char*)pUmodEntry->cpick + (nCpickOffset - 0xe));
-          nCpickWeight = (uint32_t)wCpick;
-          if ((short int)wCpick > 0 && pUmodEntry->champion == '\0') {
-            _bCanApply = MONSTER_CanApplyUniqueModifier(pUmodEntry, nExpansion, pUnit);
-            nPickIdx = nTxtSizeSaved;
-            if (_bCanApply && pUsedUModFlags[nUmodIdx] == '\0') {
-              nTotalWeight += (int)(short int)nCpickWeight;
-              aCandidateTable[nCandidates * 2] = nUmodIdx;
-              aCandidateTable[nCandidates * 2 + 1] = (int)(short int)nCpickWeight;
-              nCandidates++;
-              if (nCandidates >= 0x100) {
-                break;
-              }
-            }
-          }
-
-          nUmodIdx++;
-          pUmodEntry++;
-        } while (nUmodIdx < nPickIdx);
-      }
-
-      nRoll = D2_SeedRollLimited(&pUnit->sSeed, nTotalWeight);
-      nPickIdx = 0;
-      if (nCandidates <= 0) {
-        return 0;
-      }
-
-      do {
-        nUmodIdx = nPickIdx * 2;
-        if ((int)nRoll < aCandidateTable[nUmodIdx + 1]) {
-          return aCandidateTable[nPickIdx * 2];
+    const uint8_t nDifficulty = pGame->nDifficulty;
+    const BOOL bExpansion = pGame->bExpansion;
+    int nCandidates = 0;
+    int nTotalWeight = 0;
+    const int nRecords = D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize;
+    D2MonUModTxt* pUmodEntry = Unreferenced_005a0040(0);
+    for (int i = 0; i < nRecords; ++i, ++pUmodEntry) {
+      const short nPick = pUmodEntry->upick[nDifficulty];
+      if (nPick > 0 && !pUmodEntry->champion && MONSTER_CanApplyUniqueModifier(pUmodEntry, bExpansion, pUnit) && !pUsedUModFlags[i]) {
+        nTotalWeight += nPick;
+        aCandidateTable[2 * nCandidates] = i;
+        aCandidateTable[2 * nCandidates + 1] = nPick;
+        ++nCandidates;
+        if (nCandidates >= 256) {
+          break;
         }
+      }
+    }
 
-        nPickIdx++;
-        nRoll -= aCandidateTable[nUmodIdx + 1];
-      } while (nPickIdx < nCandidates);
-
-      return 0;
+    int nRoll = D2_SeedRollLimited(&pUnit->sSeed, nTotalWeight);
+    for (int i = 0; i < nCandidates; ++i) {
+      if (nRoll < aCandidateTable[2 * i + 1]) {
+        return aCandidateTable[2 * i];
+      }
+      nRoll -= aCandidateTable[2 * i + 1];
     }
 
     return 0;
