@@ -20,22 +20,14 @@ namespace D2Common::Seed {
 #ifndef D2_DEFINED_INLINE_0045c390
 #define D2_DEFINED_INLINE_0045c390
 __attribute__((noinline)) inline uint32_t __fastcall UNIT_GetModuloFromSeed(D2SeedStrc * pSeed, uint32_t nModulo) {
-    D2SeedStrc DVar1;
     if ((int)nModulo <= 0) {
       return 0;
     }
-
-    int64_t nSeedProduct = (uint64_t)pSeed->nSeedLow * 0x6ac690c5;
     if (nModulo & nModulo - 1) {
-      DVar1 = (D2SeedStrc)(nSeedProduct + (uint64_t)pSeed->nSeedHigh);
-      pSeed->nSeedHigh = DVar1.nSeedHigh;
-      pSeed->nSeedLow = DVar1.nSeedLow;
-      return (uint32_t)(DVar1.nSeedLow % nModulo);
+      return D2_SeedRoll(pSeed) % nModulo;
     }
 
-    DVar1 = (D2SeedStrc)(nSeedProduct + (uint64_t)pSeed->nSeedHigh);
-    *pSeed = DVar1;
-    return nModulo - 1 & DVar1.nSeedLow;
+    return nModulo - 1 & D2_SeedRoll(pSeed);
 }
 #endif // D2_DEFINED_INLINE_0045c390
 

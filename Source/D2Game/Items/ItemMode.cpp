@@ -1035,7 +1035,7 @@ D2_INLINE uint32_t __fastcall ITEMMODE_CheckQuestItemCodePair(D2ItemsTxt * pItem
 
 // Scans a unit's carried-item list (pUnit2 chain via INVENTORY_GetNextItem) to detect whether picking up the quest/unique item pUnit would create a forbidden duplicate. Returns 1 if a duplicate is found, 0 otherwise. Matches on (a) the same unique-item id (when pUnit is a carry-restricted unique, quality 7), or (b) quest-item code collisions against the txt row pointed to by nParam, including a hardcoded table of equivalent/exclusive 4-char quest item codes (e.g. j33/g33 keys, bks/bkd books, htsh/msf/pivt scrolls) and the fq2-pair checks via ITEMMODE_CheckQuestItemCodePair. Skips corpse-page items. Stops when reaching pUnit itself in the chain.
 // 1.14d mac: 001b70a4
-static BOOL __stdcall ITEMMODE_CheckDuplicateQuestItem(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2ItemsTxt * pOtherItemsTxt) {
+static BOOL __stdcall ITEMMODE_CheckDuplicateQuestItem(D2UnitStrc * pUnit, D2ItemsTxt * pOtherItemsTxt, D2UnitStrc * pUnit2) {
     int32_t nUniqueId = -1;
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && D2Common::ITEMS::Items::GetItemQuality(pUnit) == QUALITY_UNIQUE && D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit) >= 0) {
       const int32_t nFileIndex = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
@@ -1146,7 +1146,7 @@ BOOL __fastcall SERVER_CheckIfPickable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
           nCheckResult = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pItem);
           pUniqueTxt = D2Common::DATATBLS::ItemTbls::INV_GetUniqueItemsTxtLine(nCheckResult);
           if (pUniqueTxt && pUniqueTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
-            bQuestState = ITEMMODE_CheckDuplicateQuestItem(pItem, pInvItemHead, pItemsTxt);
+            bQuestState = ITEMMODE_CheckDuplicateQuestItem(pItem, pItemsTxt, pInvItemHead);
             if (bQuestState) {
               return 0;
             }
@@ -1250,7 +1250,7 @@ BOOL __fastcall SERVER_CheckIfPickable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       } while (nQuestRuleIdx < 4);
     }
 
-    bQuestState = ITEMMODE_CheckDuplicateQuestItem(pItem, pInvItemHead, pItemsTxt);
+    bQuestState = ITEMMODE_CheckDuplicateQuestItem(pItem, pItemsTxt, pInvItemHead);
     if (bQuestState) {
       return 0;
     }
@@ -1266,7 +1266,7 @@ BOOL __fastcall SERVER_CheckIfPickable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       if (pInvItemHead && pInvItemHead->pInventory) {
         pInvItemHead = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInvItemHead->pInventory);
         if (pInvItemHead) {
-          bQuestState = ITEMMODE_CheckDuplicateQuestItem(pItem, pInvItemHead, pItemsTxt);
+          bQuestState = ITEMMODE_CheckDuplicateQuestItem(pItem, pItemsTxt, pInvItemHead);
           if (bQuestState) {
             break;
           }

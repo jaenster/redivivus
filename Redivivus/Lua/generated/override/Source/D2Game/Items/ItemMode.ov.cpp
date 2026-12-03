@@ -149,7 +149,7 @@ D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_UnequipItemStats", ::D2Game::ITEM
 D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.PickingGold", ::D2Game::ITEMS::ItemMode::d2lua_ov_7947, "vpww");
 D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_GetItemPageForUnit", ::D2Game::ITEMS::ItemMode::d2lua_ov_7948, "vnww");
 D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CheckQuestItemCodePair", ::D2Game::ITEMS::ItemMode::d2lua_ov_7949, "nppnn");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CheckDuplicateQuestItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7950, "nwwp");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CheckDuplicateQuestItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7950, "nwpw");
 D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_CheckIfPickable", ::D2Game::ITEMS::ItemMode::d2lua_ov_7951, "npww");
 D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_PickToCursor", ::D2Game::ITEMS::ItemMode::d2lua_ov_7952, "vpwnp");
 D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_AutoStackItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7953, "npww");
@@ -270,7 +270,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(7947, "D2Game.ITEMS.ItemMode.PickingGold", ::D2Game::ITEMS::ItemMode::d2lua_ov_7947, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(7948, "D2Game.ITEMS.ItemMode.ITEMMODE_GetItemPageForUnit", ::D2Game::ITEMS::ItemMode::d2lua_ov_7948, 2, "vnww", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(7949, "D2Game.ITEMS.ItemMode.ITEMMODE_CheckQuestItemCodePair", ::D2Game::ITEMS::ItemMode::d2lua_ov_7949, 2, "nppnn", "D2ItemsTxt|D2ItemsTxt"),
-    D2LUA_OV(7950, "D2Game.ITEMS.ItemMode.ITEMMODE_CheckDuplicateQuestItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7950, 2, "nwwp", "D2UnitStrc|D2UnitStrc|D2ItemsTxt"),
+    D2LUA_OV(7950, "D2Game.ITEMS.ItemMode.ITEMMODE_CheckDuplicateQuestItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7950, 2, "nwpw", "D2UnitStrc|D2ItemsTxt|D2UnitStrc"),
     D2LUA_OV(7951, "D2Game.ITEMS.ItemMode.SERVER_CheckIfPickable", ::D2Game::ITEMS::ItemMode::d2lua_ov_7951, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(7952, "D2Game.ITEMS.ItemMode.SERVER_PickToCursor", ::D2Game::ITEMS::ItemMode::d2lua_ov_7952, 2, "vpwnp", "SGAMEDATA|D2UnitStrc|uint32_t"),
     D2LUA_OV(7953, "D2Game.ITEMS.ItemMode.ITEMMODE_AutoStackItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7953, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),

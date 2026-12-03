@@ -2815,7 +2815,7 @@ int32_t __stdcall QSERVER_DispatchAndCleanup(uint32_t * pTokenCursor, int32_t bF
 }
 
 // 1.14d mac: 001ac3a0
-::SGAMEDATA * __fastcall NET_SERVER_FindGameByClientId(int32_t nClientId) {
+D2_INLINE ::SGAMEDATA * __fastcall NET_SERVER_FindGameByClientId(int32_t nClientId) {
     uint32_t nToken = D2Net::Game::Server::QSERVER_GetClientGameToken(nClientId);
     ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
     if (!pGame) {
@@ -2833,20 +2833,12 @@ int32_t __stdcall QSERVER_DispatchAndCleanup(uint32_t * pTokenCursor, int32_t bF
 
 // 1.14d mac: 001abc64
 void __stdcall QSERVER_ClientDisconnectCallback(int32_t nClientId, char * szFile, int32_t nLine) {
-    uint32_t nToken = D2Net::Game::Server::QSERVER_GetClientGameToken(nClientId);
-    ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
+    ::SGAMEDATA* pGame = NET_SERVER_FindGameByClientId(nClientId);
     if (pGame) {
-      BOOL bIsInGame;
-      bIsInGame = Clients::IsClientInGame(pGame, nClientId);
-      if (!bIsInGame) {
-        Server::Unlock(pGame);
-      } else {
-        bIsInGame = Clients::IsClientInGame(pGame, nClientId);
-        if (bIsInGame) {
-          Clients::CleanUpClient(pGame, nClientId, 1);
-        }
-        Unlock(pGame);
+      if (Clients::IsClientInGame(pGame, nClientId)) {
+        Clients::CleanUpClient(pGame, nClientId, 1);
       }
+      Unlock(pGame);
     }
 
     D2Net::Game::Server::NET_HACK_AddClientToHackList(nClientId, szFile, nLine);
@@ -2961,19 +2953,11 @@ void __fastcall NET_D2GS_SERVER_LeaveServer(uint32_t nClientId, int32_t bBroadca
     D2ClientStrc* pClient;
     D2Packet0x5aEventStructure sEvent;
     int32_t nAddress;
-    uint32_t nGameToken = D2Net::Game::Server::QSERVER_GetClientGameToken(nClientId);
-    ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nGameToken);
+    ::SGAMEDATA* pGame = NET_SERVER_FindGameByClientId(nClientId);
     if (pGame) {
-      BOOL bIsInGame;
-      bIsInGame = Clients::IsClientInGame(pGame, nClientId);
-      if (!bIsInGame) {
-        Server::Unlock(pGame);
-        return;
-      }
-
       pClient = Clients::SERVER_GetClientFromGmeByClientId(pGame, nClientId);
-      nGameToken = Clients::CLIENT_GetSaveCompleteFlag(pClient);
-      if (nGameToken || pGame->nGameType != SGAMETYPE_BNET_HOST) {
+      uint32_t bSaveComplete = Clients::CLIENT_GetSaveCompleteFlag(pClient);
+      if (bSaveComplete || pGame->nGameType != SGAMETYPE_BNET_HOST) {
         SaveAllPlayers(pGame);
       }
       if (pClient) {
@@ -2993,11 +2977,11 @@ void __fastcall NET_D2GS_SERVER_LeaveServer(uint32_t nClientId, int32_t bBroadca
           nAddress = 0x10;
           sEvent.szName2[15] = '\0';
           Storm::Source::SSTR::SStrCopy(sEvent.szName1, Clients::GetCharName(pClient), nAddress);
-          Clients::CleanUpClient(pGame, nClientId, (uint32_t)!nGameToken);
+          Clients::CleanUpClient(pGame, nClientId, (uint32_t)!bSaveComplete);
           if (bBroadcastLeave) {
             PLAYER::PlayerMsg::BroadcastEventMessage(pGame, &sEvent);
           }
-          if (!nGameToken) {
+          if (!bSaveComplete) {
             break;
           }
 
