@@ -746,7 +746,7 @@ void __fastcall FreeWall2(D2GameViewStrc * pGameView) {
 }
 
 // Checks whether iso cell (nX,nY) falls inside the game view's current wall draw grid. nX arrives in EAX: the first instruction is SUB EAX,[EDX+0xea68].
-static BOOL WALL2_IsInDrawGrid(int nX, int nY, D2Wall2DrawListStrc * pDrawList) {
+static D2_INLINE BOOL WALL2_IsInDrawGrid(int nX, int nY, D2Wall2DrawListStrc * pDrawList) {
     nX = nX - pDrawList->nWall2GridOriginX;
     int nRelY = nY - pDrawList->nWall2GridOriginY;
     if (nX < 0) {
@@ -1215,8 +1215,6 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
     int nScreenYAdj;
     BOOL bInDrawGrid;
     D2UnitStrc* pUnit;
-    int32_t nCellX;
-    int32_t nCellY;
     int nRoofHeightIdx;
     RECT nMinimapLeft;
     int nIsoY;
@@ -1303,35 +1301,30 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
           nRoom = D2Common::Units::GetScreenX(pUnit);
           nDrawContext = D2Common::Units::GetScreenY(pUnit);
           D2Common::Drlg::Transform::DRLG_OrthToIsoCoordsDiv160(nRoom, nDrawContext, &nRoom, &nDrawContext);
-          nCellX = nRoom - pGameView->sWall2.nWall2GridOriginX;
-          nCellY = nDrawContext - pGameView->sWall2.nWall2GridOriginY;
-          if (nCellX >= 0 && nCellY >= 0) {
-            nRoofHeightIdx2 = pGameView->sWall2.nWall2GridDim;
-            if (nCellX < nRoofHeightIdx2 && nCellY < nRoofHeightIdx2) {
-              nRoom = nCellX;
-              nDrawContext = nCellY;
-              if (nCellX < 0 || nCellX >= nRoofHeightIdx2) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x300);
-                exit(-1);
-              }
-              if (nCellY < 0 || nCellY >= nRoofHeightIdx2) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x301);
-                exit(-1);
-              }
+          if (WALL2_IsInDrawGrid(nRoom, nDrawContext, pAllocBase)) {
+            nRoom -= pGameView->sWall2.nWall2GridOriginX;
+            nDrawContext -= pGameView->sWall2.nWall2GridOriginY;
+            if (nRoom < 0 || nRoom >= pGameView->sWall2.nWall2GridDim) {
+              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x300);
+              exit(-1);
+            }
+            if (nDrawContext < 0 || nDrawContext >= pGameView->sWall2.nWall2GridDim) {
+              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x301);
+              exit(-1);
+            }
 
-              pGridCellVoid = pGameView->sWall2.pWall2 + (nRoofHeightIdx2 * nCellY + nCellX);
-              nLine = UNIT::CUnit::IsAlive(pUnit);
-              if (nLine) {
-                WALL2_InsertUnitDraw(pGridCellVoid, pUnit, pAllocBase);
-              } else {
-                if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlags_20(pUnit)) {
-                  WALL2_InsertUnitDrawBelow(pAllocBase, pUnit, pGridCellVoid);
-                  if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_7(pUnit)) {
-                    WALL2_InsertUnitShadowDraw(pGridCellVoid, pUnit, pAllocBase);
-                  }
-                } else {
-                  WALL2_InsertUnitDraw(pGridCellVoid, pUnit, pAllocBase);
+            pGridCellVoid = pGameView->sWall2.pWall2 + (pGameView->sWall2.nWall2GridDim * nDrawContext + nRoom);
+            nLine = UNIT::CUnit::IsAlive(pUnit);
+            if (nLine) {
+              WALL2_InsertUnitDraw(pGridCellVoid, pUnit, pAllocBase);
+            } else {
+              if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlags_20(pUnit)) {
+                WALL2_InsertUnitDrawBelow(pAllocBase, pUnit, pGridCellVoid);
+                if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_7(pUnit)) {
+                  WALL2_InsertUnitShadowDraw(pGridCellVoid, pUnit, pAllocBase);
                 }
+              } else {
+                WALL2_InsertUnitDraw(pGridCellVoid, pUnit, pAllocBase);
               }
             }
           }
