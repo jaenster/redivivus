@@ -23747,25 +23747,6 @@ export interface D2PathPosStrc {
     nXpos: number;
     nYpos: number;
 }
-/** struct D2PathTypeArg (Source/D2Common/D2PathTypeArg.h). */
-export interface D2PathTypeArg {
-    tStartCoord: D2PathPointStrc;
-    tTargetCoord: D2PathPointStrc;
-    pRoom: Pointer<"D2RoomStrc">;
-    pRoomNext: Pointer<"D2RoomStrc">;
-    field_0x10: number;
-    nIdaStarVariable: number;
-    _pad15: number;
-    _pad16: number;
-    _pad17: number;
-    nDistMax: number;
-    nIdaStarInitCopy: number;
-    ePathType: number;
-    nUnitSize: number;
-    nCollisionPattern: number;
-    nCollisionMask: number;
-    pDynamicPath: Pointer<"D2DynamicPathStrc">;
-}
 /** union D2PathUnion (Source/D2Common/D2Common.h). */
 export interface D2PathUnion {
     pStaticPath: Pointer<"D2StaticPathStrc">;
@@ -30670,7 +30651,6 @@ export interface EngineRecords {
     D2PathExtractFrameStrc: D2PathExtractFrameStrc;
     D2PathPointStrc: D2PathPointStrc;
     D2PathPosStrc: D2PathPosStrc;
-    D2PathTypeArg: D2PathTypeArg;
     D2PathUnion: D2PathUnion;
     D2PcxHeaderStrc: D2PcxHeaderStrc;
     D2PcxRgbStrc: D2PcxRgbStrc;
