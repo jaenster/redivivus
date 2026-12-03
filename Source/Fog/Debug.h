@@ -46,7 +46,7 @@ struct _EXCEPTION_RECORD {
 
 #endif // _WIN32
 
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 #if !(defined(_WIN64) || defined(__LP64__))
 D2_PACKED_BEGIN struct __attribute__((packed)) ADDRESS {
     /* 0x00 */ DWORD Offset;
@@ -64,7 +64,7 @@ struct ADDRESS {
 #endif
 
 #endif // D2_MODULE_Fog
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 struct D2CrashDumpRecordStrc {
     /* 0x00 */ uint32_t dwHeader0;
     /* 0x04 */ uint32_t dwHeader1;
@@ -114,7 +114,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2FogDebugModuleEntryStrc {
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2FogDebugModuleEntryStrc
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 struct D2FogModuleNodeStrc {
     /* 0x000 */ char szModulePath[260]; // GetModuleFileNameExA / MODULEENTRY32.szExePath copy
     /* 0x104 */ char szModuleName[256]; // GetModuleBaseNameA / szModule copy at +0x104
@@ -124,7 +124,7 @@ struct D2FogModuleNodeStrc {
 };
 
 #endif // D2_MODULE_Fog
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 #ifndef D2_DEFINED_D2FogAddressInfoStrc
 #define D2_DEFINED_D2FogAddressInfoStrc
 // One resolved return address: DEBUG_FormatAddressInfo fills it, FormatAddressDebugString prints it.
@@ -138,7 +138,7 @@ struct D2FogAddressInfoStrc {
 
 #endif // D2_DEFINED_D2FogAddressInfoStrc
 #endif // D2_MODULE_Fog
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 struct D2ImagehlpSymbol64BufStrc {
     /* 0x00 */ DWORD SizeOfStruct;
     /* 0x04 */ DWORD dwPad;
@@ -150,7 +150,7 @@ struct D2ImagehlpSymbol64BufStrc {
 };
 
 #endif // D2_MODULE_Fog
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 #if !(defined(_WIN64) || defined(__LP64__))
 struct D2ImagehlpSymbolBufStrc {
     /* 0x00 */ DWORD SizeOfStruct;
@@ -193,7 +193,7 @@ struct EHRegistrationNode {
 };
 
 #endif // D2_DEFINED_EHRegistrationNode
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 D2_PACKED_BEGIN struct __attribute__((packed)) FPO_DATA_WORD {
     /* 0x00 */ DWORD ulOffStart;
     /* 0x04 */ DWORD cbProcSize;
@@ -208,7 +208,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) FPO_DATA_WORD {
 }; D2_PACKED_END
 
 #endif // D2_MODULE_Fog
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 #if !(defined(_WIN64) || defined(__LP64__))
 D2_PACKED_BEGIN struct __attribute__((packed)) IMAGEHLP_LINE64 {
     /* 0x00 */ DWORD SizeOfStruct;
@@ -229,7 +229,7 @@ struct IMAGEHLP_LINE64 {
 #endif
 
 #endif // D2_MODULE_Fog
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 #if !(defined(_WIN64) || defined(__LP64__))
 struct IMAGEHLP_MODULE {
     /* 0x000 */ DWORD SizeOfStruct;
@@ -260,7 +260,7 @@ struct IMAGEHLP_MODULE {
 #endif
 
 #endif // D2_MODULE_Fog
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 D2_PACKED_BEGIN struct __attribute__((packed)) IMAGEHLP_MODULE64 {
     /* 0x000 */ DWORD SizeOfStruct;
     /* 0x004 */ uint8_t field_0x4;
@@ -290,7 +290,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) IMAGEHLP_MODULE64 {
 }; D2_PACKED_END
 
 #endif // D2_MODULE_Fog
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 #if !(defined(_WIN64) || defined(__LP64__))
 struct KDHELP {
     /* 0x00 */ DWORD Thread;
@@ -330,7 +330,7 @@ struct KDHELP {
 #endif
 
 #endif // D2_MODULE_Fog
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 #if (defined(_WIN64) || defined(__LP64__))
 #pragma pack(push, 4) // dbghelp.h packs MINIDUMP_EXCEPTION_INFORMATION to 4 on every target
 #endif
@@ -344,7 +344,7 @@ struct MINIDUMP_EXCEPTION_INFORMATION {
 #endif
 
 #endif // D2_MODULE_Fog
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 struct THREADNAME_INFO {
     /* 0x00 */ DWORD dwType; // must be 0x1000
     /* 0x04 */ char * szName;
@@ -390,14 +390,14 @@ struct _EXCEPTION_POINTERS {
 
 #endif // _WIN32
 
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2FogDebugModuleTableStrc {
     /* 0x00 */ uint32_t nCount;
     /* 0x04 */ D2FogDebugModuleEntryStrc aEntries[256];
 }; D2_PACKED_END
 
 #endif // D2_MODULE_Fog
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 #if !(defined(_WIN64) || defined(__LP64__))
 D2_PACKED_BEGIN struct __attribute__((packed)) STACKFRAME {
     /* 0x00 */ ADDRESS AddrPC;
@@ -438,7 +438,7 @@ int __fastcall CleanupSymbolsWithRefcount(int32_t bForceCleanup);
 // @sourcefile .\Src\Exceptions.cpp
 BOOL __fastcall LoadPreviousCrashDump(uint8_t * pOutBuffer, int * pnBufferSize);
 // Module-private: no other module references these
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 void __stdcall DebugThread();
 // Loads dbghelp.dll once and resolves its 64-bit symbol APIs into globals. Returns true when the library is (already) loaded and every API resolved, in AL.
 bool __stdcall DEBUG_LoadDbgHelp64Apis();

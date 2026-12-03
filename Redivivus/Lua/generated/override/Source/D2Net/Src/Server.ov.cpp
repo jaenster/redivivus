@@ -4,132 +4,132 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12445 = &CreateThreadClientSocketOrSingleplayer; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12446 = &HandleIncomingPacketBuffer; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12447 = &NET_D2GS_CLIENT_CheckIfPacketSizeIsCorrect; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12448 = static_cast<void (__stdcall *)(DWORD)>(&WaitForEmptyEvent); }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12449 = &NET_Thunk_QServerSwapWorkerSlotValue; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12450 = &NET_Thunk_QServerAddGameTokenFilter; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12451 = &NET_SetPlayersCount; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12452 = &QSERVER_GetConnectedClients; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12453 = &NET_HACK_SetUseQServerHack; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12454 = &NET_QServer_FreeAndSend0xB0ToEveryone; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12455 = &NET_D2GS_SERVER_DequeueModePacket_Mode1; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12456 = &NET_D2GS_SERVER_DequeueModePacket_Mode0; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12457 = &NET_D2GS_SERVER_DequeueModePacket_Mode2; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12458 = &NET_D2GS_SERVER_SendPacketToClient; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12459 = &NET_QServer_FindIpAddressByClientIdForQServer; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12460 = &GetIpFromToken; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12461 = &SERVER_GetClientSocketByToken; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12462 = &NET_HACK_AddClientToHackList; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12463 = &NET_HACK_CloseAndBanHackerIP; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12464 = &NET_HACK_UnlistIP; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12465 = &NET_DisconnectIP; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12466 = &QSERVER_KillConnection; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12467 = &NET_Thunk_QServerSetHacklistAddLineHook; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12468 = &NET_SetQServerCallbackFunction; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12469 = &AssignClientToToken; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12470 = &QSERVER_GetClientGameToken; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12471 = &NET_EnqueueClientPacket; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12472 = &NET_EnqueueLocalClientPacket; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12473 = &NET_WaitForEmptyEvent; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12474 = &_NullSub; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12475 = static_cast<void (__stdcall *)(uint32_t)>(&_NullSubRet8); }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12476 = &NET_D2GS_SERVER_Send_0xAF01; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12477 = &NET_D2GS_CLIENT_Send_0x70; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12478 = &NET_D2GS_SERVER_Send_0xAF00; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12479 = &QSERVER_CreateAndInit; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12480 = &NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12481 = &Unreferenced_0052b800; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12482 = &NET_D2GS_CLIENT_SetD2GSConnectionType; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12483 = &WSAGetLastError; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12484 = &NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize; }
-namespace D2Net::Game::Server { constexpr auto d2lua_ov_12485 = &NET_D2GS_CLIENT_GetOutgoingPacketSizeFromTableAndVariableSize; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12524 = &CreateThreadClientSocketOrSingleplayer; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12525 = &HandleIncomingPacketBuffer; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12526 = &NET_D2GS_CLIENT_CheckIfPacketSizeIsCorrect; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12527 = static_cast<void (__stdcall *)(DWORD)>(&WaitForEmptyEvent); }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12528 = &NET_Thunk_QServerSwapWorkerSlotValue; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12529 = &NET_Thunk_QServerAddGameTokenFilter; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12530 = &NET_SetPlayersCount; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12531 = &QSERVER_GetConnectedClients; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12532 = &NET_HACK_SetUseQServerHack; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12533 = &NET_QServer_FreeAndSend0xB0ToEveryone; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12534 = &NET_D2GS_SERVER_DequeueModePacket_Mode1; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12535 = &NET_D2GS_SERVER_DequeueModePacket_Mode0; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12536 = &NET_D2GS_SERVER_DequeueModePacket_Mode2; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12537 = &NET_D2GS_SERVER_SendPacketToClient; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12538 = &NET_QServer_FindIpAddressByClientIdForQServer; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12539 = &GetIpFromToken; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12540 = &SERVER_GetClientSocketByToken; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12541 = &NET_HACK_AddClientToHackList; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12542 = &NET_HACK_CloseAndBanHackerIP; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12543 = &NET_HACK_UnlistIP; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12544 = &NET_DisconnectIP; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12545 = &QSERVER_KillConnection; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12546 = &NET_Thunk_QServerSetHacklistAddLineHook; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12547 = &NET_SetQServerCallbackFunction; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12548 = &AssignClientToToken; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12549 = &QSERVER_GetClientGameToken; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12550 = &NET_EnqueueClientPacket; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12551 = &NET_EnqueueLocalClientPacket; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12552 = &NET_WaitForEmptyEvent; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12553 = &_NullSub; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12554 = static_cast<void (__stdcall *)(uint32_t)>(&_NullSubRet8); }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12555 = &NET_D2GS_SERVER_Send_0xAF01; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12556 = &NET_D2GS_CLIENT_Send_0x70; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12557 = &NET_D2GS_SERVER_Send_0xAF00; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12558 = &QSERVER_CreateAndInit; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12559 = &NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12560 = &Unreferenced_0052b800; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12561 = &NET_D2GS_CLIENT_SetD2GSConnectionType; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12562 = &WSAGetLastError; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12563 = &NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize; }
+namespace D2Net::Game::Server { constexpr auto d2lua_ov_12564 = &NET_D2GS_CLIENT_GetOutgoingPacketSizeFromTableAndVariableSize; }
 
-D2LUA_OV_CHECK("D2Net.Game.Server.CreateThreadClientSocketOrSingleplayer", ::D2Net::Game::Server::d2lua_ov_12445, "n");
-D2LUA_OV_CHECK("D2Net.Game.Server.HandleIncomingPacketBuffer", ::D2Net::Game::Server::d2lua_ov_12446, "nppn");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_CLIENT_CheckIfPacketSizeIsCorrect", ::D2Net::Game::Server::d2lua_ov_12447, "npnppppnnn");
-D2LUA_OV_CHECK("D2Net.Game.Server.WaitForEmptyEvent", ::D2Net::Game::Server::d2lua_ov_12448, "vn");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_Thunk_QServerSwapWorkerSlotValue", ::D2Net::Game::Server::d2lua_ov_12449, "vnn");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_Thunk_QServerAddGameTokenFilter", ::D2Net::Game::Server::d2lua_ov_12450, "vnn");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_SetPlayersCount", ::D2Net::Game::Server::d2lua_ov_12451, "vn");
-D2LUA_OV_CHECK("D2Net.Game.Server.QSERVER_GetConnectedClients", ::D2Net::Game::Server::d2lua_ov_12452, "v");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_HACK_SetUseQServerHack", ::D2Net::Game::Server::d2lua_ov_12453, "vn");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_QServer_FreeAndSend0xB0ToEveryone", ::D2Net::Game::Server::d2lua_ov_12454, "v");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_SERVER_DequeueModePacket_Mode1", ::D2Net::Game::Server::d2lua_ov_12455, "npn");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_SERVER_DequeueModePacket_Mode0", ::D2Net::Game::Server::d2lua_ov_12456, "npn");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_SERVER_DequeueModePacket_Mode2", ::D2Net::Game::Server::d2lua_ov_12457, "npn");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_SERVER_SendPacketToClient", ::D2Net::Game::Server::d2lua_ov_12458, "nnnpn");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_QServer_FindIpAddressByClientIdForQServer", ::D2Net::Game::Server::d2lua_ov_12459, "vnpn");
-D2LUA_OV_CHECK("D2Net.Game.Server.GetIpFromToken", ::D2Net::Game::Server::d2lua_ov_12460, "nn");
-D2LUA_OV_CHECK("D2Net.Game.Server.SERVER_GetClientSocketByToken", ::D2Net::Game::Server::d2lua_ov_12461, "vn");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_HACK_AddClientToHackList", ::D2Net::Game::Server::d2lua_ov_12462, "vnpn");
-static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::D2Net::Game::Server::d2lua_ov_12463)::Kinds()), "D2Net.Game.Server.NET_HACK_CloseAndBanHackerIP takes or returns a record by value");
-static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::D2Net::Game::Server::d2lua_ov_12464)::Kinds()), "D2Net.Game.Server.NET_HACK_UnlistIP takes or returns a record by value");
-static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::D2Net::Game::Server::d2lua_ov_12465)::Kinds()), "D2Net.Game.Server.NET_DisconnectIP takes or returns a record by value");
-D2LUA_OV_CHECK("D2Net.Game.Server.QSERVER_KillConnection", ::D2Net::Game::Server::d2lua_ov_12466, "vn");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_Thunk_QServerSetHacklistAddLineHook", ::D2Net::Game::Server::d2lua_ov_12467, "vp");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_SetQServerCallbackFunction", ::D2Net::Game::Server::d2lua_ov_12468, "vp");
-D2LUA_OV_CHECK("D2Net.Game.Server.AssignClientToToken", ::D2Net::Game::Server::d2lua_ov_12469, "vnn");
-D2LUA_OV_CHECK("D2Net.Game.Server.QSERVER_GetClientGameToken", ::D2Net::Game::Server::d2lua_ov_12470, "nn");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_EnqueueClientPacket", ::D2Net::Game::Server::d2lua_ov_12471, "vpnn");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_EnqueueLocalClientPacket", ::D2Net::Game::Server::d2lua_ov_12472, "npn");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_WaitForEmptyEvent", ::D2Net::Game::Server::d2lua_ov_12473, "vn");
-D2LUA_OV_CHECK("D2Net.Game.Server._NullSub", ::D2Net::Game::Server::d2lua_ov_12474, "v");
-D2LUA_OV_CHECK("D2Net.Game.Server._NullSubRet8", ::D2Net::Game::Server::d2lua_ov_12475, "vn");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_SERVER_Send_0xAF01", ::D2Net::Game::Server::d2lua_ov_12476, "npnpn");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_CLIENT_Send_0x70", ::D2Net::Game::Server::d2lua_ov_12477, "npnpn");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_SERVER_Send_0xAF00", ::D2Net::Game::Server::d2lua_ov_12478, "v");
-D2LUA_OV_CHECK("D2Net.Game.Server.QSERVER_CreateAndInit", ::D2Net::Game::Server::d2lua_ov_12479, "vnn");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer", ::D2Net::Game::Server::d2lua_ov_12480, "n");
-D2LUA_OV_CHECK("D2Net.Game.Server.Unreferenced_0052b800", ::D2Net::Game::Server::d2lua_ov_12481, "n");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_CLIENT_SetD2GSConnectionType", ::D2Net::Game::Server::d2lua_ov_12482, "vn");
-D2LUA_OV_CHECK("D2Net.Game.Server.WSAGetLastError", ::D2Net::Game::Server::d2lua_ov_12483, "n");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize", ::D2Net::Game::Server::d2lua_ov_12484, "npnp");
-D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_CLIENT_GetOutgoingPacketSizeFromTableAndVariableSize", ::D2Net::Game::Server::d2lua_ov_12485, "npnp");
+D2LUA_OV_CHECK("D2Net.Game.Server.CreateThreadClientSocketOrSingleplayer", ::D2Net::Game::Server::d2lua_ov_12524, "n");
+D2LUA_OV_CHECK("D2Net.Game.Server.HandleIncomingPacketBuffer", ::D2Net::Game::Server::d2lua_ov_12525, "nppn");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_CLIENT_CheckIfPacketSizeIsCorrect", ::D2Net::Game::Server::d2lua_ov_12526, "npnppppnnn");
+D2LUA_OV_CHECK("D2Net.Game.Server.WaitForEmptyEvent", ::D2Net::Game::Server::d2lua_ov_12527, "vn");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_Thunk_QServerSwapWorkerSlotValue", ::D2Net::Game::Server::d2lua_ov_12528, "vnn");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_Thunk_QServerAddGameTokenFilter", ::D2Net::Game::Server::d2lua_ov_12529, "vnn");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_SetPlayersCount", ::D2Net::Game::Server::d2lua_ov_12530, "vn");
+D2LUA_OV_CHECK("D2Net.Game.Server.QSERVER_GetConnectedClients", ::D2Net::Game::Server::d2lua_ov_12531, "v");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_HACK_SetUseQServerHack", ::D2Net::Game::Server::d2lua_ov_12532, "vn");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_QServer_FreeAndSend0xB0ToEveryone", ::D2Net::Game::Server::d2lua_ov_12533, "v");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_SERVER_DequeueModePacket_Mode1", ::D2Net::Game::Server::d2lua_ov_12534, "npn");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_SERVER_DequeueModePacket_Mode0", ::D2Net::Game::Server::d2lua_ov_12535, "npn");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_SERVER_DequeueModePacket_Mode2", ::D2Net::Game::Server::d2lua_ov_12536, "npn");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_SERVER_SendPacketToClient", ::D2Net::Game::Server::d2lua_ov_12537, "nnnpn");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_QServer_FindIpAddressByClientIdForQServer", ::D2Net::Game::Server::d2lua_ov_12538, "vnpn");
+D2LUA_OV_CHECK("D2Net.Game.Server.GetIpFromToken", ::D2Net::Game::Server::d2lua_ov_12539, "nn");
+D2LUA_OV_CHECK("D2Net.Game.Server.SERVER_GetClientSocketByToken", ::D2Net::Game::Server::d2lua_ov_12540, "vn");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_HACK_AddClientToHackList", ::D2Net::Game::Server::d2lua_ov_12541, "vnpn");
+static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::D2Net::Game::Server::d2lua_ov_12542)::Kinds()), "D2Net.Game.Server.NET_HACK_CloseAndBanHackerIP takes or returns a record by value");
+static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::D2Net::Game::Server::d2lua_ov_12543)::Kinds()), "D2Net.Game.Server.NET_HACK_UnlistIP takes or returns a record by value");
+static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::D2Net::Game::Server::d2lua_ov_12544)::Kinds()), "D2Net.Game.Server.NET_DisconnectIP takes or returns a record by value");
+D2LUA_OV_CHECK("D2Net.Game.Server.QSERVER_KillConnection", ::D2Net::Game::Server::d2lua_ov_12545, "vn");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_Thunk_QServerSetHacklistAddLineHook", ::D2Net::Game::Server::d2lua_ov_12546, "vp");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_SetQServerCallbackFunction", ::D2Net::Game::Server::d2lua_ov_12547, "vp");
+D2LUA_OV_CHECK("D2Net.Game.Server.AssignClientToToken", ::D2Net::Game::Server::d2lua_ov_12548, "vnn");
+D2LUA_OV_CHECK("D2Net.Game.Server.QSERVER_GetClientGameToken", ::D2Net::Game::Server::d2lua_ov_12549, "nn");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_EnqueueClientPacket", ::D2Net::Game::Server::d2lua_ov_12550, "vpnn");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_EnqueueLocalClientPacket", ::D2Net::Game::Server::d2lua_ov_12551, "npn");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_WaitForEmptyEvent", ::D2Net::Game::Server::d2lua_ov_12552, "vn");
+D2LUA_OV_CHECK("D2Net.Game.Server._NullSub", ::D2Net::Game::Server::d2lua_ov_12553, "v");
+D2LUA_OV_CHECK("D2Net.Game.Server._NullSubRet8", ::D2Net::Game::Server::d2lua_ov_12554, "vn");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_SERVER_Send_0xAF01", ::D2Net::Game::Server::d2lua_ov_12555, "npnpn");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_CLIENT_Send_0x70", ::D2Net::Game::Server::d2lua_ov_12556, "npnpn");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_SERVER_Send_0xAF00", ::D2Net::Game::Server::d2lua_ov_12557, "v");
+D2LUA_OV_CHECK("D2Net.Game.Server.QSERVER_CreateAndInit", ::D2Net::Game::Server::d2lua_ov_12558, "vnn");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer", ::D2Net::Game::Server::d2lua_ov_12559, "n");
+D2LUA_OV_CHECK("D2Net.Game.Server.Unreferenced_0052b800", ::D2Net::Game::Server::d2lua_ov_12560, "n");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_CLIENT_SetD2GSConnectionType", ::D2Net::Game::Server::d2lua_ov_12561, "vn");
+D2LUA_OV_CHECK("D2Net.Game.Server.WSAGetLastError", ::D2Net::Game::Server::d2lua_ov_12562, "n");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize", ::D2Net::Game::Server::d2lua_ov_12563, "npnp");
+D2LUA_OV_CHECK("D2Net.Game.Server.NET_D2GS_CLIENT_GetOutgoingPacketSizeFromTableAndVariableSize", ::D2Net::Game::Server::d2lua_ov_12564, "npnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12445, "D2Net.Game.Server.CreateThreadClientSocketOrSingleplayer", ::D2Net::Game::Server::d2lua_ov_12445, 6, "n", ""),
-    D2LUA_OV(12446, "D2Net.Game.Server.HandleIncomingPacketBuffer", ::D2Net::Game::Server::d2lua_ov_12446, 6, "nppn", "D2QServerStrc|char"),
-    D2LUA_OV(12447, "D2Net.Game.Server.NET_D2GS_CLIENT_CheckIfPacketSizeIsCorrect", ::D2Net::Game::Server::d2lua_ov_12447, 6, "npnppppnnn", "uint8_t|uint32_t|int|int|int"),
-    D2LUA_OV(12448, "D2Net.Game.Server.WaitForEmptyEvent", ::D2Net::Game::Server::d2lua_ov_12448, 6, "vn", ""),
-    D2LUA_OV(12449, "D2Net.Game.Server.NET_Thunk_QServerSwapWorkerSlotValue", ::D2Net::Game::Server::d2lua_ov_12449, 6, "vnn", ""),
-    D2LUA_OV(12450, "D2Net.Game.Server.NET_Thunk_QServerAddGameTokenFilter", ::D2Net::Game::Server::d2lua_ov_12450, 6, "vnn", ""),
-    D2LUA_OV(12451, "D2Net.Game.Server.NET_SetPlayersCount", ::D2Net::Game::Server::d2lua_ov_12451, 6, "vn", ""),
-    D2LUA_OV(12452, "D2Net.Game.Server.QSERVER_GetConnectedClients", ::D2Net::Game::Server::d2lua_ov_12452, 6, "v", ""),
-    D2LUA_OV(12453, "D2Net.Game.Server.NET_HACK_SetUseQServerHack", ::D2Net::Game::Server::d2lua_ov_12453, 6, "vn", ""),
-    D2LUA_OV(12454, "D2Net.Game.Server.NET_QServer_FreeAndSend0xB0ToEveryone", ::D2Net::Game::Server::d2lua_ov_12454, 6, "v", ""),
-    D2LUA_OV(12455, "D2Net.Game.Server.NET_D2GS_SERVER_DequeueModePacket_Mode1", ::D2Net::Game::Server::d2lua_ov_12455, 6, "npn", "char"),
-    D2LUA_OV(12456, "D2Net.Game.Server.NET_D2GS_SERVER_DequeueModePacket_Mode0", ::D2Net::Game::Server::d2lua_ov_12456, 6, "npn", "char"),
-    D2LUA_OV(12457, "D2Net.Game.Server.NET_D2GS_SERVER_DequeueModePacket_Mode2", ::D2Net::Game::Server::d2lua_ov_12457, 6, "npn", "char"),
-    D2LUA_OV(12458, "D2Net.Game.Server.NET_D2GS_SERVER_SendPacketToClient", ::D2Net::Game::Server::d2lua_ov_12458, 6, "nnnpn", "char"),
-    D2LUA_OV(12459, "D2Net.Game.Server.NET_QServer_FindIpAddressByClientIdForQServer", ::D2Net::Game::Server::d2lua_ov_12459, 6, "vnpn", "char"),
-    D2LUA_OV(12460, "D2Net.Game.Server.GetIpFromToken", ::D2Net::Game::Server::d2lua_ov_12460, 6, "nn", ""),
-    D2LUA_OV(12461, "D2Net.Game.Server.SERVER_GetClientSocketByToken", ::D2Net::Game::Server::d2lua_ov_12461, 6, "vn", ""),
-    D2LUA_OV(12462, "D2Net.Game.Server.NET_HACK_AddClientToHackList", ::D2Net::Game::Server::d2lua_ov_12462, 6, "vnpn", "char"),
-    D2LUA_OV_REFUSED(12463, "D2Net.Game.Server.NET_HACK_CloseAndBanHackerIP", D2LuaOv::EntryOfBytes(&::D2Net::Game::Server::d2lua_ov_12463, sizeof(::D2Net::Game::Server::d2lua_ov_12463), std::is_member_function_pointer<decltype(::D2Net::Game::Server::d2lua_ov_12463)>::value), 6, "vxpn", 2),
-    D2LUA_OV_REFUSED(12464, "D2Net.Game.Server.NET_HACK_UnlistIP", D2LuaOv::EntryOfBytes(&::D2Net::Game::Server::d2lua_ov_12464, sizeof(::D2Net::Game::Server::d2lua_ov_12464), std::is_member_function_pointer<decltype(::D2Net::Game::Server::d2lua_ov_12464)>::value), 6, "vxpn", 2),
-    D2LUA_OV_REFUSED(12465, "D2Net.Game.Server.NET_DisconnectIP", D2LuaOv::EntryOfBytes(&::D2Net::Game::Server::d2lua_ov_12465, sizeof(::D2Net::Game::Server::d2lua_ov_12465), std::is_member_function_pointer<decltype(::D2Net::Game::Server::d2lua_ov_12465)>::value), 6, "vxpn", 2),
-    D2LUA_OV(12466, "D2Net.Game.Server.QSERVER_KillConnection", ::D2Net::Game::Server::d2lua_ov_12466, 6, "vn", ""),
-    D2LUA_OV(12467, "D2Net.Game.Server.NET_Thunk_QServerSetHacklistAddLineHook", ::D2Net::Game::Server::d2lua_ov_12467, 6, "vp", "fpD2QServerLineHook"),
-    D2LUA_OV(12468, "D2Net.Game.Server.NET_SetQServerCallbackFunction", ::D2Net::Game::Server::d2lua_ov_12468, 6, "vp", "void"),
-    D2LUA_OV(12469, "D2Net.Game.Server.AssignClientToToken", ::D2Net::Game::Server::d2lua_ov_12469, 6, "vnn", ""),
-    D2LUA_OV(12470, "D2Net.Game.Server.QSERVER_GetClientGameToken", ::D2Net::Game::Server::d2lua_ov_12470, 6, "nn", ""),
-    D2LUA_OV(12471, "D2Net.Game.Server.NET_EnqueueClientPacket", ::D2Net::Game::Server::d2lua_ov_12471, 6, "vpnn", "char"),
-    D2LUA_OV(12472, "D2Net.Game.Server.NET_EnqueueLocalClientPacket", ::D2Net::Game::Server::d2lua_ov_12472, 6, "npn", "char"),
-    D2LUA_OV(12473, "D2Net.Game.Server.NET_WaitForEmptyEvent", ::D2Net::Game::Server::d2lua_ov_12473, 6, "vn", ""),
-    D2LUA_OV(12474, "D2Net.Game.Server._NullSub", ::D2Net::Game::Server::d2lua_ov_12474, 6, "v", ""),
-    D2LUA_OV(12475, "D2Net.Game.Server._NullSubRet8", ::D2Net::Game::Server::d2lua_ov_12475, 6, "vn", ""),
-    D2LUA_OV(12476, "D2Net.Game.Server.NET_D2GS_SERVER_Send_0xAF01", ::D2Net::Game::Server::d2lua_ov_12476, 6, "npnpn", "D2QServerStrc|char"),
-    D2LUA_OV(12477, "D2Net.Game.Server.NET_D2GS_CLIENT_Send_0x70", ::D2Net::Game::Server::d2lua_ov_12477, 6, "npnpn", "D2QServerStrc|char"),
-    D2LUA_OV(12478, "D2Net.Game.Server.NET_D2GS_SERVER_Send_0xAF00", ::D2Net::Game::Server::d2lua_ov_12478, 6, "v", ""),
-    D2LUA_OV(12479, "D2Net.Game.Server.QSERVER_CreateAndInit", ::D2Net::Game::Server::d2lua_ov_12479, 6, "vnn", ""),
-    D2LUA_OV(12480, "D2Net.Game.Server.NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer", ::D2Net::Game::Server::d2lua_ov_12480, 6, "n", ""),
-    D2LUA_OV(12481, "D2Net.Game.Server.Unreferenced_0052b800", ::D2Net::Game::Server::d2lua_ov_12481, 6, "n", ""),
-    D2LUA_OV(12482, "D2Net.Game.Server.NET_D2GS_CLIENT_SetD2GSConnectionType", ::D2Net::Game::Server::d2lua_ov_12482, 6, "vn", ""),
-    D2LUA_OV(12483, "D2Net.Game.Server.WSAGetLastError", ::D2Net::Game::Server::d2lua_ov_12483, 6, "n", ""),
-    D2LUA_OV(12484, "D2Net.Game.Server.NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize", ::D2Net::Game::Server::d2lua_ov_12484, 6, "npnp", "char|int"),
-    D2LUA_OV(12485, "D2Net.Game.Server.NET_D2GS_CLIENT_GetOutgoingPacketSizeFromTableAndVariableSize", ::D2Net::Game::Server::d2lua_ov_12485, 6, "npnp", "char|int"),
+    D2LUA_OV(12524, "D2Net.Game.Server.CreateThreadClientSocketOrSingleplayer", ::D2Net::Game::Server::d2lua_ov_12524, 6, "n", ""),
+    D2LUA_OV(12525, "D2Net.Game.Server.HandleIncomingPacketBuffer", ::D2Net::Game::Server::d2lua_ov_12525, 6, "nppn", "D2QServerStrc|char"),
+    D2LUA_OV(12526, "D2Net.Game.Server.NET_D2GS_CLIENT_CheckIfPacketSizeIsCorrect", ::D2Net::Game::Server::d2lua_ov_12526, 6, "npnppppnnn", "uint8_t|uint32_t|int|int|int"),
+    D2LUA_OV(12527, "D2Net.Game.Server.WaitForEmptyEvent", ::D2Net::Game::Server::d2lua_ov_12527, 6, "vn", ""),
+    D2LUA_OV(12528, "D2Net.Game.Server.NET_Thunk_QServerSwapWorkerSlotValue", ::D2Net::Game::Server::d2lua_ov_12528, 6, "vnn", ""),
+    D2LUA_OV(12529, "D2Net.Game.Server.NET_Thunk_QServerAddGameTokenFilter", ::D2Net::Game::Server::d2lua_ov_12529, 6, "vnn", ""),
+    D2LUA_OV(12530, "D2Net.Game.Server.NET_SetPlayersCount", ::D2Net::Game::Server::d2lua_ov_12530, 6, "vn", ""),
+    D2LUA_OV(12531, "D2Net.Game.Server.QSERVER_GetConnectedClients", ::D2Net::Game::Server::d2lua_ov_12531, 6, "v", ""),
+    D2LUA_OV(12532, "D2Net.Game.Server.NET_HACK_SetUseQServerHack", ::D2Net::Game::Server::d2lua_ov_12532, 6, "vn", ""),
+    D2LUA_OV(12533, "D2Net.Game.Server.NET_QServer_FreeAndSend0xB0ToEveryone", ::D2Net::Game::Server::d2lua_ov_12533, 6, "v", ""),
+    D2LUA_OV(12534, "D2Net.Game.Server.NET_D2GS_SERVER_DequeueModePacket_Mode1", ::D2Net::Game::Server::d2lua_ov_12534, 6, "npn", "char"),
+    D2LUA_OV(12535, "D2Net.Game.Server.NET_D2GS_SERVER_DequeueModePacket_Mode0", ::D2Net::Game::Server::d2lua_ov_12535, 6, "npn", "char"),
+    D2LUA_OV(12536, "D2Net.Game.Server.NET_D2GS_SERVER_DequeueModePacket_Mode2", ::D2Net::Game::Server::d2lua_ov_12536, 6, "npn", "char"),
+    D2LUA_OV(12537, "D2Net.Game.Server.NET_D2GS_SERVER_SendPacketToClient", ::D2Net::Game::Server::d2lua_ov_12537, 6, "nnnpn", "char"),
+    D2LUA_OV(12538, "D2Net.Game.Server.NET_QServer_FindIpAddressByClientIdForQServer", ::D2Net::Game::Server::d2lua_ov_12538, 6, "vnpn", "char"),
+    D2LUA_OV(12539, "D2Net.Game.Server.GetIpFromToken", ::D2Net::Game::Server::d2lua_ov_12539, 6, "nn", ""),
+    D2LUA_OV(12540, "D2Net.Game.Server.SERVER_GetClientSocketByToken", ::D2Net::Game::Server::d2lua_ov_12540, 6, "vn", ""),
+    D2LUA_OV(12541, "D2Net.Game.Server.NET_HACK_AddClientToHackList", ::D2Net::Game::Server::d2lua_ov_12541, 6, "vnpn", "char"),
+    D2LUA_OV_REFUSED(12542, "D2Net.Game.Server.NET_HACK_CloseAndBanHackerIP", D2LuaOv::EntryOfBytes(&::D2Net::Game::Server::d2lua_ov_12542, sizeof(::D2Net::Game::Server::d2lua_ov_12542), std::is_member_function_pointer<decltype(::D2Net::Game::Server::d2lua_ov_12542)>::value), 6, "vxpn", 2),
+    D2LUA_OV_REFUSED(12543, "D2Net.Game.Server.NET_HACK_UnlistIP", D2LuaOv::EntryOfBytes(&::D2Net::Game::Server::d2lua_ov_12543, sizeof(::D2Net::Game::Server::d2lua_ov_12543), std::is_member_function_pointer<decltype(::D2Net::Game::Server::d2lua_ov_12543)>::value), 6, "vxpn", 2),
+    D2LUA_OV_REFUSED(12544, "D2Net.Game.Server.NET_DisconnectIP", D2LuaOv::EntryOfBytes(&::D2Net::Game::Server::d2lua_ov_12544, sizeof(::D2Net::Game::Server::d2lua_ov_12544), std::is_member_function_pointer<decltype(::D2Net::Game::Server::d2lua_ov_12544)>::value), 6, "vxpn", 2),
+    D2LUA_OV(12545, "D2Net.Game.Server.QSERVER_KillConnection", ::D2Net::Game::Server::d2lua_ov_12545, 6, "vn", ""),
+    D2LUA_OV(12546, "D2Net.Game.Server.NET_Thunk_QServerSetHacklistAddLineHook", ::D2Net::Game::Server::d2lua_ov_12546, 6, "vp", "fpD2QServerLineHook"),
+    D2LUA_OV(12547, "D2Net.Game.Server.NET_SetQServerCallbackFunction", ::D2Net::Game::Server::d2lua_ov_12547, 6, "vp", "void"),
+    D2LUA_OV(12548, "D2Net.Game.Server.AssignClientToToken", ::D2Net::Game::Server::d2lua_ov_12548, 6, "vnn", ""),
+    D2LUA_OV(12549, "D2Net.Game.Server.QSERVER_GetClientGameToken", ::D2Net::Game::Server::d2lua_ov_12549, 6, "nn", ""),
+    D2LUA_OV(12550, "D2Net.Game.Server.NET_EnqueueClientPacket", ::D2Net::Game::Server::d2lua_ov_12550, 6, "vpnn", "char"),
+    D2LUA_OV(12551, "D2Net.Game.Server.NET_EnqueueLocalClientPacket", ::D2Net::Game::Server::d2lua_ov_12551, 6, "npn", "char"),
+    D2LUA_OV(12552, "D2Net.Game.Server.NET_WaitForEmptyEvent", ::D2Net::Game::Server::d2lua_ov_12552, 6, "vn", ""),
+    D2LUA_OV(12553, "D2Net.Game.Server._NullSub", ::D2Net::Game::Server::d2lua_ov_12553, 6, "v", ""),
+    D2LUA_OV(12554, "D2Net.Game.Server._NullSubRet8", ::D2Net::Game::Server::d2lua_ov_12554, 6, "vn", ""),
+    D2LUA_OV(12555, "D2Net.Game.Server.NET_D2GS_SERVER_Send_0xAF01", ::D2Net::Game::Server::d2lua_ov_12555, 6, "npnpn", "D2QServerStrc|char"),
+    D2LUA_OV(12556, "D2Net.Game.Server.NET_D2GS_CLIENT_Send_0x70", ::D2Net::Game::Server::d2lua_ov_12556, 6, "npnpn", "D2QServerStrc|char"),
+    D2LUA_OV(12557, "D2Net.Game.Server.NET_D2GS_SERVER_Send_0xAF00", ::D2Net::Game::Server::d2lua_ov_12557, 6, "v", ""),
+    D2LUA_OV(12558, "D2Net.Game.Server.QSERVER_CreateAndInit", ::D2Net::Game::Server::d2lua_ov_12558, 6, "vnn", ""),
+    D2LUA_OV(12559, "D2Net.Game.Server.NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer", ::D2Net::Game::Server::d2lua_ov_12559, 6, "n", ""),
+    D2LUA_OV(12560, "D2Net.Game.Server.Unreferenced_0052b800", ::D2Net::Game::Server::d2lua_ov_12560, 6, "n", ""),
+    D2LUA_OV(12561, "D2Net.Game.Server.NET_D2GS_CLIENT_SetD2GSConnectionType", ::D2Net::Game::Server::d2lua_ov_12561, 6, "vn", ""),
+    D2LUA_OV(12562, "D2Net.Game.Server.WSAGetLastError", ::D2Net::Game::Server::d2lua_ov_12562, 6, "n", ""),
+    D2LUA_OV(12563, "D2Net.Game.Server.NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize", ::D2Net::Game::Server::d2lua_ov_12563, 6, "npnp", "char|int"),
+    D2LUA_OV(12564, "D2Net.Game.Server.NET_D2GS_CLIENT_GetOutgoingPacketSizeFromTableAndVariableSize", ::D2Net::Game::Server::d2lua_ov_12564, 6, "npnp", "char|int"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Net_Src_Server = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

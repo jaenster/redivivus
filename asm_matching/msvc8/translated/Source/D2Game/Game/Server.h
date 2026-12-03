@@ -409,7 +409,7 @@ void __fastcall FlushAllClientPackets(::SGAMEDATA * pGame);
 void __fastcall QSERVER_DestroyGameByToken(uint32_t nToken);
 // Locks global csGameHash, looks up game by token in hash-map, acquires per-game critical section, then releases global lock. Returns locked SGAMEDATA pointer or NULL if not found. Lock escalation pattern: global -> per-game -> release global, ensuring deadlock-free access to individual game state.
 ::SGAMEDATA * __fastcall QSERVER_FindAndLockGame(uint32_t nToken);
-void __stdcall RequestHostedGames(int32_t nClientId);
+void __stdcall RequestHostedGames(void * pClientId);
 void __fastcall NET_RequestHostedGames(int32_t nClientId);
 int32_t __stdcall QSERVER_CountExpansionGames();
 // Generates histogram of active games by player count. Iterates global game token table (DATA_LastGameToken), locks each game, reads nClientsCount, increments corresponding histogram bucket. Output is array of shorts indexed by player count.

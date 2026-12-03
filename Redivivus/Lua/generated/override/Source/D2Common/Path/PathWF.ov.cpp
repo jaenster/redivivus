@@ -9,33 +9,33 @@ template <> struct D2LuaOv::Record<::D2PathPointStrc> {
     template <class V> static void Each(::D2PathPointStrc& r, V&& v) { v("nX", r.nX); v("nY", r.nY); }
 };
 
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6432 = &DRLGPATH_GetSquaredDistancePacked; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6433 = &DRLGPATH_BuildBresenhamPointList; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6434 = &DRLGPATH_GetDirectionLookupFromPacked; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6435 = &DRLGPATH_TryStepWithFallbackDirections; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6436 = &DRLGPATH_InsertWaypointsIntoBuffer; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6437 = &DRLGPATH_FindPathDualScan; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6438 = &DRLGPATH_SimplifyCollinearWaypoints; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6439 = &PATH_FindPathTowardFallback; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6511 = &DRLGPATH_GetSquaredDistancePacked; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6512 = &DRLGPATH_BuildBresenhamPointList; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6513 = &DRLGPATH_GetDirectionLookupFromPacked; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6514 = &DRLGPATH_TryStepWithFallbackDirections; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6515 = &DRLGPATH_InsertWaypointsIntoBuffer; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6516 = &DRLGPATH_FindPathDualScan; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6517 = &DRLGPATH_SimplifyCollinearWaypoints; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6518 = &PATH_FindPathTowardFallback; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetSquaredDistancePacked", ::D2Common::Drlg::Path::d2lua_ov_6432, "nnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_BuildBresenhamPointList", ::D2Common::Drlg::Path::d2lua_ov_6433, "nccnpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetDirectionLookupFromPacked", ::D2Common::Drlg::Path::d2lua_ov_6434, "nnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_TryStepWithFallbackDirections", ::D2Common::Drlg::Path::d2lua_ov_6435, "npp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_InsertWaypointsIntoBuffer", ::D2Common::Drlg::Path::d2lua_ov_6436, "vnpppp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_FindPathDualScan", ::D2Common::Drlg::Path::d2lua_ov_6437, "nppcppnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_SimplifyCollinearWaypoints", ::D2Common::Drlg::Path::d2lua_ov_6438, "nppcn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathTowardFallback", ::D2Common::Drlg::Path::d2lua_ov_6439, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetSquaredDistancePacked", ::D2Common::Drlg::Path::d2lua_ov_6511, "nnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_BuildBresenhamPointList", ::D2Common::Drlg::Path::d2lua_ov_6512, "nccnpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetDirectionLookupFromPacked", ::D2Common::Drlg::Path::d2lua_ov_6513, "nnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_TryStepWithFallbackDirections", ::D2Common::Drlg::Path::d2lua_ov_6514, "npp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_InsertWaypointsIntoBuffer", ::D2Common::Drlg::Path::d2lua_ov_6515, "vnpppp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_FindPathDualScan", ::D2Common::Drlg::Path::d2lua_ov_6516, "nppcppnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_SimplifyCollinearWaypoints", ::D2Common::Drlg::Path::d2lua_ov_6517, "nppcn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathTowardFallback", ::D2Common::Drlg::Path::d2lua_ov_6518, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6432, "D2Common.Drlg.Path.DRLGPATH_GetSquaredDistancePacked", ::D2Common::Drlg::Path::d2lua_ov_6432, 6, "nnn", ""),
-    D2LUA_OV(6433, "D2Common.Drlg.Path.DRLGPATH_BuildBresenhamPointList", ::D2Common::Drlg::Path::d2lua_ov_6433, 6, "nccnpp", "uint32_t|D2PathPointStrc"),
-    D2LUA_OV(6434, "D2Common.Drlg.Path.DRLGPATH_GetDirectionLookupFromPacked", ::D2Common::Drlg::Path::d2lua_ov_6434, 6, "nnn", ""),
-    D2LUA_OV(6435, "D2Common.Drlg.Path.DRLGPATH_TryStepWithFallbackDirections", ::D2Common::Drlg::Path::d2lua_ov_6435, 6, "npp", "D2PathTypeArg|D2DrlgPathScannerStrc"),
-    D2LUA_OV(6436, "D2Common.Drlg.Path.DRLGPATH_InsertWaypointsIntoBuffer", ::D2Common::Drlg::Path::d2lua_ov_6436, 6, "vnpppp", "D2PathPointStrc|int|int|D2DrlgPathScannerStrc"),
-    D2LUA_OV(6437, "D2Common.Drlg.Path.DRLGPATH_FindPathDualScan", ::D2Common::Drlg::Path::d2lua_ov_6437, 6, "nppcppnn", "D2PathTypeArg|D2PathPointStrc|int|int"),
-    D2LUA_OV(6438, "D2Common.Drlg.Path.DRLGPATH_SimplifyCollinearWaypoints", ::D2Common::Drlg::Path::d2lua_ov_6438, 6, "nppcn", "D2PathPointStrc|D2PathPointStrc"),
-    D2LUA_OV(6439, "D2Common.Drlg.Path.PATH_FindPathTowardFallback", ::D2Common::Drlg::Path::d2lua_ov_6439, 6, "np", "D2PathTypeArg"),
+    D2LUA_OV(6511, "D2Common.Drlg.Path.DRLGPATH_GetSquaredDistancePacked", ::D2Common::Drlg::Path::d2lua_ov_6511, 6, "nnn", ""),
+    D2LUA_OV(6512, "D2Common.Drlg.Path.DRLGPATH_BuildBresenhamPointList", ::D2Common::Drlg::Path::d2lua_ov_6512, 6, "nccnpp", "uint32_t|D2PathPointStrc"),
+    D2LUA_OV(6513, "D2Common.Drlg.Path.DRLGPATH_GetDirectionLookupFromPacked", ::D2Common::Drlg::Path::d2lua_ov_6513, 6, "nnn", ""),
+    D2LUA_OV(6514, "D2Common.Drlg.Path.DRLGPATH_TryStepWithFallbackDirections", ::D2Common::Drlg::Path::d2lua_ov_6514, 6, "npp", "D2PathTypeArg|D2DrlgPathScannerStrc"),
+    D2LUA_OV(6515, "D2Common.Drlg.Path.DRLGPATH_InsertWaypointsIntoBuffer", ::D2Common::Drlg::Path::d2lua_ov_6515, 6, "vnpppp", "D2PathPointStrc|int|int|D2DrlgPathScannerStrc"),
+    D2LUA_OV(6516, "D2Common.Drlg.Path.DRLGPATH_FindPathDualScan", ::D2Common::Drlg::Path::d2lua_ov_6516, 6, "nppcppnn", "D2PathTypeArg|D2PathPointStrc|int|int"),
+    D2LUA_OV(6517, "D2Common.Drlg.Path.DRLGPATH_SimplifyCollinearWaypoints", ::D2Common::Drlg::Path::d2lua_ov_6517, 6, "nppcn", "D2PathPointStrc|D2PathPointStrc"),
+    D2LUA_OV(6518, "D2Common.Drlg.Path.PATH_FindPathTowardFallback", ::D2Common::Drlg::Path::d2lua_ov_6518, 6, "np", "D2PathTypeArg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Path_PathWF = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

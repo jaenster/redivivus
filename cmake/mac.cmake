@@ -67,6 +67,10 @@ foreach(m IN LISTS D2_MAC_SHARED_MODULES)
     endif()
 endforeach()
 list(APPEND D2_MAC_SHARED_SOURCES "${CMAKE_SOURCE_DIR}/Source/globals/globals.cpp")
+# 3rdparty/crashy/crashyRoot.cpp is one 1.14d object: crashy's report file and process calls
+# (Windows only; 3rdparty/modernstubs stands in) and the Fog crash, symbol and file helpers that
+# share the object with them, which every build needs.
+list(APPEND D2_MAC_SHARED_SOURCES "${CMAKE_SOURCE_DIR}/3rdparty/crashy/crashyRoot.cpp")
 # The Mac variants of D2gfx and D2Hell are Mac-only code, in d2_mac_objs.
 list(FILTER D2_MAC_SHARED_SOURCES EXCLUDE REGEX "/Source/(D2gfx|D2Hell)/Mac/")
 # Storm's Mac build is Source/StormMac/SOURCE (see Source/StormMac/README.md): the Mac binary

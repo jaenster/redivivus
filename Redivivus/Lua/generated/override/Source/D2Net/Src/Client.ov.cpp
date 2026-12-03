@@ -4,63 +4,63 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12426 = &NET_CLIENT_SetConnected; }
-namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12427 = &NET_CLIENT_IsConnected; }
-namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12428 = &CLIENT_ServerConnectionThread_lpStartAddress; }
+namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12505 = &NET_CLIENT_SetConnected; }
+namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12506 = &NET_CLIENT_IsConnected; }
+namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12507 = &CLIENT_ServerConnectionThread_lpStartAddress; }
 #if !D2_OS_MAC
-namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12429 = &NET_CLIENT_CreateServerConnectionThread; }
+namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12508 = &NET_CLIENT_CreateServerConnectionThread; }
 #endif
-namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12430 = &NET_D2GS_ConnectToServer; }
-namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12431 = &NET_CLIENT_ShutdownConnection; }
-namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12432 = &NET_D2GS_CLIENT_ExtractPacketSize_to0xAE; }
-namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12433 = &NET_D2GS_CLIENT_ExtractPacketSize_from0xAE; }
-namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12434 = &NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues; }
-namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12435 = &Unreferenced_0052aaa0; }
-namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12436 = &Unreferenced_0052aad0; }
-namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12437 = &ThreadClientToServer; }
-namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12438 = &NET_CLIENT_SendPacketToServer; }
-namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12439 = &NET_SendPacketToD2GSOnline; }
-namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12440 = &NET_D2GS_CLIENT_SendPacketAfterChecks; }
-namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12441 = &NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket; }
+namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12509 = &NET_D2GS_ConnectToServer; }
+namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12510 = &NET_CLIENT_ShutdownConnection; }
+namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12511 = &NET_D2GS_CLIENT_ExtractPacketSize_to0xAE; }
+namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12512 = &NET_D2GS_CLIENT_ExtractPacketSize_from0xAE; }
+namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12513 = &NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues; }
+namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12514 = &Unreferenced_0052aaa0; }
+namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12515 = &Unreferenced_0052aad0; }
+namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12516 = &ThreadClientToServer; }
+namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12517 = &NET_CLIENT_SendPacketToServer; }
+namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12518 = &NET_SendPacketToD2GSOnline; }
+namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12519 = &NET_D2GS_CLIENT_SendPacketAfterChecks; }
+namespace D2Net::SRC::Client { constexpr auto d2lua_ov_12520 = &NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket; }
 
-D2LUA_OV_CHECK("D2Net.SRC.Client.NET_CLIENT_SetConnected", ::D2Net::SRC::Client::d2lua_ov_12426, "vn");
-D2LUA_OV_CHECK("D2Net.SRC.Client.NET_CLIENT_IsConnected", ::D2Net::SRC::Client::d2lua_ov_12427, "n");
-D2LUA_OV_CHECK("D2Net.SRC.Client.CLIENT_ServerConnectionThread_lpStartAddress", ::D2Net::SRC::Client::d2lua_ov_12428, "np");
+D2LUA_OV_CHECK("D2Net.SRC.Client.NET_CLIENT_SetConnected", ::D2Net::SRC::Client::d2lua_ov_12505, "vn");
+D2LUA_OV_CHECK("D2Net.SRC.Client.NET_CLIENT_IsConnected", ::D2Net::SRC::Client::d2lua_ov_12506, "n");
+D2LUA_OV_CHECK("D2Net.SRC.Client.CLIENT_ServerConnectionThread_lpStartAddress", ::D2Net::SRC::Client::d2lua_ov_12507, "np");
 #if !D2_OS_MAC
-D2LUA_OV_CHECK("D2Net.SRC.Client.NET_CLIENT_CreateServerConnectionThread", ::D2Net::SRC::Client::d2lua_ov_12429, "pp");
+D2LUA_OV_CHECK("D2Net.SRC.Client.NET_CLIENT_CreateServerConnectionThread", ::D2Net::SRC::Client::d2lua_ov_12508, "pp");
 #endif
-D2LUA_OV_CHECK("D2Net.SRC.Client.NET_D2GS_ConnectToServer", ::D2Net::SRC::Client::d2lua_ov_12430, "vnp");
-D2LUA_OV_CHECK("D2Net.SRC.Client.NET_CLIENT_ShutdownConnection", ::D2Net::SRC::Client::d2lua_ov_12431, "v");
-D2LUA_OV_CHECK("D2Net.SRC.Client.NET_D2GS_CLIENT_ExtractPacketSize_to0xAE", ::D2Net::SRC::Client::d2lua_ov_12432, "npn");
-D2LUA_OV_CHECK("D2Net.SRC.Client.NET_D2GS_CLIENT_ExtractPacketSize_from0xAE", ::D2Net::SRC::Client::d2lua_ov_12433, "npn");
-D2LUA_OV_CHECK("D2Net.SRC.Client.NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues", ::D2Net::SRC::Client::d2lua_ov_12434, "n");
-D2LUA_OV_CHECK("D2Net.SRC.Client.Unreferenced_0052aaa0", ::D2Net::SRC::Client::d2lua_ov_12435, "v");
-D2LUA_OV_CHECK("D2Net.SRC.Client.Unreferenced_0052aad0", ::D2Net::SRC::Client::d2lua_ov_12436, "v");
-D2LUA_OV_CHECK("D2Net.SRC.Client.ThreadClientToServer", ::D2Net::SRC::Client::d2lua_ov_12437, "np");
-D2LUA_OV_CHECK("D2Net.SRC.Client.NET_CLIENT_SendPacketToServer", ::D2Net::SRC::Client::d2lua_ov_12438, "vpnp");
-D2LUA_OV_CHECK("D2Net.SRC.Client.NET_SendPacketToD2GSOnline", ::D2Net::SRC::Client::d2lua_ov_12439, "npn");
-D2LUA_OV_CHECK("D2Net.SRC.Client.NET_D2GS_CLIENT_SendPacketAfterChecks", ::D2Net::SRC::Client::d2lua_ov_12440, "nnnp");
-D2LUA_OV_CHECK("D2Net.SRC.Client.NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket", ::D2Net::SRC::Client::d2lua_ov_12441, "vpn");
+D2LUA_OV_CHECK("D2Net.SRC.Client.NET_D2GS_ConnectToServer", ::D2Net::SRC::Client::d2lua_ov_12509, "vnp");
+D2LUA_OV_CHECK("D2Net.SRC.Client.NET_CLIENT_ShutdownConnection", ::D2Net::SRC::Client::d2lua_ov_12510, "v");
+D2LUA_OV_CHECK("D2Net.SRC.Client.NET_D2GS_CLIENT_ExtractPacketSize_to0xAE", ::D2Net::SRC::Client::d2lua_ov_12511, "npn");
+D2LUA_OV_CHECK("D2Net.SRC.Client.NET_D2GS_CLIENT_ExtractPacketSize_from0xAE", ::D2Net::SRC::Client::d2lua_ov_12512, "npn");
+D2LUA_OV_CHECK("D2Net.SRC.Client.NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues", ::D2Net::SRC::Client::d2lua_ov_12513, "n");
+D2LUA_OV_CHECK("D2Net.SRC.Client.Unreferenced_0052aaa0", ::D2Net::SRC::Client::d2lua_ov_12514, "v");
+D2LUA_OV_CHECK("D2Net.SRC.Client.Unreferenced_0052aad0", ::D2Net::SRC::Client::d2lua_ov_12515, "v");
+D2LUA_OV_CHECK("D2Net.SRC.Client.ThreadClientToServer", ::D2Net::SRC::Client::d2lua_ov_12516, "np");
+D2LUA_OV_CHECK("D2Net.SRC.Client.NET_CLIENT_SendPacketToServer", ::D2Net::SRC::Client::d2lua_ov_12517, "vpnp");
+D2LUA_OV_CHECK("D2Net.SRC.Client.NET_SendPacketToD2GSOnline", ::D2Net::SRC::Client::d2lua_ov_12518, "npn");
+D2LUA_OV_CHECK("D2Net.SRC.Client.NET_D2GS_CLIENT_SendPacketAfterChecks", ::D2Net::SRC::Client::d2lua_ov_12519, "nnnp");
+D2LUA_OV_CHECK("D2Net.SRC.Client.NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket", ::D2Net::SRC::Client::d2lua_ov_12520, "vpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12426, "D2Net.SRC.Client.NET_CLIENT_SetConnected", ::D2Net::SRC::Client::d2lua_ov_12426, 6, "vn", ""),
-    D2LUA_OV(12427, "D2Net.SRC.Client.NET_CLIENT_IsConnected", ::D2Net::SRC::Client::d2lua_ov_12427, 6, "n", ""),
-    D2LUA_OV(12428, "D2Net.SRC.Client.CLIENT_ServerConnectionThread_lpStartAddress", ::D2Net::SRC::Client::d2lua_ov_12428, 6, "np", "void"),
+    D2LUA_OV(12505, "D2Net.SRC.Client.NET_CLIENT_SetConnected", ::D2Net::SRC::Client::d2lua_ov_12505, 6, "vn", ""),
+    D2LUA_OV(12506, "D2Net.SRC.Client.NET_CLIENT_IsConnected", ::D2Net::SRC::Client::d2lua_ov_12506, 6, "n", ""),
+    D2LUA_OV(12507, "D2Net.SRC.Client.CLIENT_ServerConnectionThread_lpStartAddress", ::D2Net::SRC::Client::d2lua_ov_12507, 6, "np", "void"),
 #if !D2_OS_MAC
-    D2LUA_OV(12429, "D2Net.SRC.Client.NET_CLIENT_CreateServerConnectionThread", ::D2Net::SRC::Client::d2lua_ov_12429, 6, "pp", "HANDLE|void"),
+    D2LUA_OV(12508, "D2Net.SRC.Client.NET_CLIENT_CreateServerConnectionThread", ::D2Net::SRC::Client::d2lua_ov_12508, 6, "pp", "HANDLE|void"),
 #endif
-    D2LUA_OV(12430, "D2Net.SRC.Client.NET_D2GS_ConnectToServer", ::D2Net::SRC::Client::d2lua_ov_12430, 6, "vnp", "char"),
-    D2LUA_OV(12431, "D2Net.SRC.Client.NET_CLIENT_ShutdownConnection", ::D2Net::SRC::Client::d2lua_ov_12431, 6, "v", ""),
-    D2LUA_OV(12432, "D2Net.SRC.Client.NET_D2GS_CLIENT_ExtractPacketSize_to0xAE", ::D2Net::SRC::Client::d2lua_ov_12432, 6, "npn", "char"),
-    D2LUA_OV(12433, "D2Net.SRC.Client.NET_D2GS_CLIENT_ExtractPacketSize_from0xAE", ::D2Net::SRC::Client::d2lua_ov_12433, 6, "npn", "char"),
-    D2LUA_OV(12434, "D2Net.SRC.Client.NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues", ::D2Net::SRC::Client::d2lua_ov_12434, 6, "n", ""),
-    D2LUA_OV(12435, "D2Net.SRC.Client.Unreferenced_0052aaa0", ::D2Net::SRC::Client::d2lua_ov_12435, 6, "v", ""),
-    D2LUA_OV(12436, "D2Net.SRC.Client.Unreferenced_0052aad0", ::D2Net::SRC::Client::d2lua_ov_12436, 6, "v", ""),
-    D2LUA_OV(12437, "D2Net.SRC.Client.ThreadClientToServer", ::D2Net::SRC::Client::d2lua_ov_12437, 6, "np", "void"),
-    D2LUA_OV(12438, "D2Net.SRC.Client.NET_CLIENT_SendPacketToServer", ::D2Net::SRC::Client::d2lua_ov_12438, 6, "vpnp", "void|char"),
-    D2LUA_OV(12439, "D2Net.SRC.Client.NET_SendPacketToD2GSOnline", ::D2Net::SRC::Client::d2lua_ov_12439, 6, "npn", "char"),
-    D2LUA_OV(12440, "D2Net.SRC.Client.NET_D2GS_CLIENT_SendPacketAfterChecks", ::D2Net::SRC::Client::d2lua_ov_12440, 6, "nnnp", "char"),
-    D2LUA_OV(12441, "D2Net.SRC.Client.NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket", ::D2Net::SRC::Client::d2lua_ov_12441, 6, "vpn", "char"),
+    D2LUA_OV(12509, "D2Net.SRC.Client.NET_D2GS_ConnectToServer", ::D2Net::SRC::Client::d2lua_ov_12509, 6, "vnp", "char"),
+    D2LUA_OV(12510, "D2Net.SRC.Client.NET_CLIENT_ShutdownConnection", ::D2Net::SRC::Client::d2lua_ov_12510, 6, "v", ""),
+    D2LUA_OV(12511, "D2Net.SRC.Client.NET_D2GS_CLIENT_ExtractPacketSize_to0xAE", ::D2Net::SRC::Client::d2lua_ov_12511, 6, "npn", "char"),
+    D2LUA_OV(12512, "D2Net.SRC.Client.NET_D2GS_CLIENT_ExtractPacketSize_from0xAE", ::D2Net::SRC::Client::d2lua_ov_12512, 6, "npn", "char"),
+    D2LUA_OV(12513, "D2Net.SRC.Client.NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues", ::D2Net::SRC::Client::d2lua_ov_12513, 6, "n", ""),
+    D2LUA_OV(12514, "D2Net.SRC.Client.Unreferenced_0052aaa0", ::D2Net::SRC::Client::d2lua_ov_12514, 6, "v", ""),
+    D2LUA_OV(12515, "D2Net.SRC.Client.Unreferenced_0052aad0", ::D2Net::SRC::Client::d2lua_ov_12515, 6, "v", ""),
+    D2LUA_OV(12516, "D2Net.SRC.Client.ThreadClientToServer", ::D2Net::SRC::Client::d2lua_ov_12516, 6, "np", "void"),
+    D2LUA_OV(12517, "D2Net.SRC.Client.NET_CLIENT_SendPacketToServer", ::D2Net::SRC::Client::d2lua_ov_12517, 6, "vpnp", "void|char"),
+    D2LUA_OV(12518, "D2Net.SRC.Client.NET_SendPacketToD2GSOnline", ::D2Net::SRC::Client::d2lua_ov_12518, 6, "npn", "char"),
+    D2LUA_OV(12519, "D2Net.SRC.Client.NET_D2GS_CLIENT_SendPacketAfterChecks", ::D2Net::SRC::Client::d2lua_ov_12519, 6, "nnnp", "char"),
+    D2LUA_OV(12520, "D2Net.SRC.Client.NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket", ::D2Net::SRC::Client::d2lua_ov_12520, 6, "vpn", "char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Net_Src_Client = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

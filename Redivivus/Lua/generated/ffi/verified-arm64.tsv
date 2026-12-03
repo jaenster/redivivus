@@ -2001,7 +2001,7 @@ V	D2FogDebugModuleEntryStrc	57b2f3e5ba6645ae	ok
 V	D2FogDebugModuleTableStrc	0f10e7515ece9b23	ok
 V	D2FogHeapBlockHdrStrc	fff609a4706b795b	ok
 V	D2FogHeapBlockLinkUnion	c156ea97311d5c82	ok
-V	D2FogHeapDescStrc	6bc1764a549bc1e4	ok
+V	D2FogHeapDescStrc	6d070e0df92ca612	ok
 V	D2FogLargeBlockHdrStrc	5c7beac722d65aa0	ok
 V	D2FogModuleNodeStrc	e11cc71287ee3869	ok
 V	D2FontCacheEntryStrc	b44a57d6bbc8964b	ok
@@ -2240,7 +2240,7 @@ V	D2GemsTableStrc	3c190c311308e9a8	ok
 V	D2GemsTxt	8aa0bab06f48a310	ok
 V	D2GfxCellModeCacheStrc	e134f6395a54d2a2	ok
 V	D2GfxCellNodeStrc	92b648aa4a8b75fc	ok
-V	D2GfxDataStrc	8c78eace33327aa3	ok
+V	D2GfxDataStrc	9dff058e31943bbe	ok
 V	D2GfxHashEntryStrc	9d5199b0b612cbf8	ok
 V	D2GfxHashTableStrc	164e3552bdd8c934	ok
 V	D2GfxHelperStrc	54750db68aff695f	ok

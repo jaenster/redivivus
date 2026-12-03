@@ -4,51 +4,51 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2167 = &Skills_CltDoFunc_Pal_Sacrifice; }
-namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2168 = &Skills_CltDoFunc_Pal_BlessedHammer; }
-namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2169 = &Skills_CltDoFunc_Pal_FistOfHeavens; }
-namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2170 = &Skills_CltDoFunc_Pal_RandomRadiusMissileField; }
-namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2171 = &SKILL_DrawChargeTrail; }
-namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2172 = &Skills_CltStFunc_SetupHolyChargeMovement; }
-namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2173 = &SKILLS_FindClosestTargetExcludingGUID; }
-namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2174 = &SKILL_GetSequenceEventFrame; }
-namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2175 = &Skills_CltDoFunc_Pal_Charge; }
-namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2176 = &SKILL_StopAndClearUninterruptable; }
-namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2177 = &Skills_CltDoFunc_State_OpenWounds; }
-namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2178 = &SKILL_ExecuteItemCast; }
-namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2179 = &SKILL_ExecuteItemCastOnUnit; }
-namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2180 = &SKILL_ExecuteItemCastAtCoords; }
+namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2246 = &Skills_CltDoFunc_Pal_Sacrifice; }
+namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2247 = &Skills_CltDoFunc_Pal_BlessedHammer; }
+namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2248 = &Skills_CltDoFunc_Pal_FistOfHeavens; }
+namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2249 = &Skills_CltDoFunc_Pal_RandomRadiusMissileField; }
+namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2250 = &SKILL_DrawChargeTrail; }
+namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2251 = &Skills_CltStFunc_SetupHolyChargeMovement; }
+namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2252 = &SKILLS_FindClosestTargetExcludingGUID; }
+namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2253 = &SKILL_GetSequenceEventFrame; }
+namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2254 = &Skills_CltDoFunc_Pal_Charge; }
+namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2255 = &SKILL_StopAndClearUninterruptable; }
+namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2256 = &Skills_CltDoFunc_State_OpenWounds; }
+namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2257 = &SKILL_ExecuteItemCast; }
+namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2258 = &SKILL_ExecuteItemCastOnUnit; }
+namespace D2Client::SKILLS::SkillsPal { constexpr auto d2lua_ov_2259 = &SKILL_ExecuteItemCastAtCoords; }
 
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_Sacrifice", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2167, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_BlessedHammer", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2168, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_FistOfHeavens", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2169, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_RandomRadiusMissileField", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2170, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.SKILL_DrawChargeTrail", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2171, "vwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.Skills_CltStFunc_SetupHolyChargeMovement", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2172, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.SKILLS_FindClosestTargetExcludingGUID", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2173, "wwn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.SKILL_GetSequenceEventFrame", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2174, "nw");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_Charge", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2175, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.SKILL_StopAndClearUninterruptable", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2176, "vwn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_State_OpenWounds", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2177, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.SKILL_ExecuteItemCast", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2178, "nwnnwnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.SKILL_ExecuteItemCastOnUnit", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2179, "nwnnwn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.SKILL_ExecuteItemCastAtCoords", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2180, "nwnnnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_Sacrifice", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2246, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_BlessedHammer", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2247, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_FistOfHeavens", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2248, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_RandomRadiusMissileField", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2249, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.SKILL_DrawChargeTrail", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2250, "vwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.Skills_CltStFunc_SetupHolyChargeMovement", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2251, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.SKILLS_FindClosestTargetExcludingGUID", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2252, "wwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.SKILL_GetSequenceEventFrame", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2253, "nw");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_Charge", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2254, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.SKILL_StopAndClearUninterruptable", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2255, "vwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_State_OpenWounds", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2256, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.SKILL_ExecuteItemCast", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2257, "nwnnwnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.SKILL_ExecuteItemCastOnUnit", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2258, "nwnnwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsPal.SKILL_ExecuteItemCastAtCoords", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2259, "nwnnnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2167, "D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_Sacrifice", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2167, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2168, "D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_BlessedHammer", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2168, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2169, "D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_FistOfHeavens", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2169, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2170, "D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_RandomRadiusMissileField", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2170, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2171, "D2Client.SKILLS.SkillsPal.SKILL_DrawChargeTrail", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2171, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(2172, "D2Client.SKILLS.SkillsPal.Skills_CltStFunc_SetupHolyChargeMovement", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2172, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2173, "D2Client.SKILLS.SkillsPal.SKILLS_FindClosestTargetExcludingGUID", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2173, 4, "wwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2174, "D2Client.SKILLS.SkillsPal.SKILL_GetSequenceEventFrame", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2174, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(2175, "D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_Charge", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2175, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2176, "D2Client.SKILLS.SkillsPal.SKILL_StopAndClearUninterruptable", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2176, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(2177, "D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_State_OpenWounds", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2177, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2178, "D2Client.SKILLS.SkillsPal.SKILL_ExecuteItemCast", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2178, 4, "nwnnwnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2179, "D2Client.SKILLS.SkillsPal.SKILL_ExecuteItemCastOnUnit", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2179, 4, "nwnnwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2180, "D2Client.SKILLS.SkillsPal.SKILL_ExecuteItemCastAtCoords", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2180, 4, "nwnnnnn", "D2UnitStrc"),
+    D2LUA_OV(2246, "D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_Sacrifice", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2246, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2247, "D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_BlessedHammer", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2247, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2248, "D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_FistOfHeavens", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2248, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2249, "D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_RandomRadiusMissileField", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2249, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2250, "D2Client.SKILLS.SkillsPal.SKILL_DrawChargeTrail", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2250, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(2251, "D2Client.SKILLS.SkillsPal.Skills_CltStFunc_SetupHolyChargeMovement", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2251, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2252, "D2Client.SKILLS.SkillsPal.SKILLS_FindClosestTargetExcludingGUID", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2252, 4, "wwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2253, "D2Client.SKILLS.SkillsPal.SKILL_GetSequenceEventFrame", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2253, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(2254, "D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_Pal_Charge", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2254, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2255, "D2Client.SKILLS.SkillsPal.SKILL_StopAndClearUninterruptable", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2255, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(2256, "D2Client.SKILLS.SkillsPal.Skills_CltDoFunc_State_OpenWounds", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2256, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2257, "D2Client.SKILLS.SkillsPal.SKILL_ExecuteItemCast", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2257, 4, "nwnnwnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2258, "D2Client.SKILLS.SkillsPal.SKILL_ExecuteItemCastOnUnit", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2258, 4, "nwnnwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2259, "D2Client.SKILLS.SkillsPal.SKILL_ExecuteItemCastAtCoords", ::D2Client::SKILLS::SkillsPal::d2lua_ov_2259, 4, "nwnnnnn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Skills_SkillsPal = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

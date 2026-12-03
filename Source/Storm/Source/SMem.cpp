@@ -241,7 +241,7 @@ static D2FogHeapDescStrc * __stdcall SMEM_AllocateHeap(char * szName, int32_t nS
     // The original header declares a one-char name, padded to a 4-byte size, and the
     // name's first char lives in it: sizeof(header) - 1 + the name with its terminator.
     uint32_t nNameBytes = (szName ? SSTR::SStrLen(szName) : 0) + 1;
-    uint32_t nHeaderBytes = offsetof(D2FogHeapDescStrc, szName) + sizeof(uint32_t) - 1 + nNameBytes;
+    uint32_t nHeaderBytes = sizeof(D2FogHeapDescStrc) - 1 + nNameBytes;
     if (nHeaderBytes & 3) {
       nHeaderBytes += 4 - (nHeaderBytes & 3);
     }

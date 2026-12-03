@@ -4,90 +4,90 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2CMP::Draw { constexpr auto d2lua_ov_391 = &DRAW_ConvertPaletteRGBtoHSL; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_392 = &DRAW_GetHueSector; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_393 = &DRAW_ConvertPaletteHSLtoRGB; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_394 = &thunk_D2MEM_VirtualFree; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_395 = &D2GFX_FindNearestPaletteIndex; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_396 = &DRAW_FindFarthestPaletteColor; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_397 = &Unreferenced_006052f0; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_398 = &DRAW_SetTransparentColorRGB; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_399 = &DRAW_LoadPaletteFromPCX; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_400 = &DRAW_InitPalette; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_401 = &DRAW_SetTransparentColorEnabled; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_402 = &DRAW_FindNearestPaletteColor; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_403 = &DRAW_ConvertRGBAToIndexed; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_404 = &DRAW_SetDarkThresholdEnabled; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_405 = &DRAW_SetPaletteMask; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_406 = &DRAW_BuildAlphaBlendTables; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_407 = &DRAW_BuildAdditiveBlendTable; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_408 = &PALETTE_BuildAdditiveBlendTable_Callback; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_409 = &DRAW_BuildMultiplicativeBlendTable; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_410 = &DRAW_BuildScreenBlendAndDesatTable; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_411 = &DRAW_BuildColorTintTable; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_412 = &DRAW_BuildDarkenTable; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_413 = &DRAW_BuildBrightenTable; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_414 = &DRAW_BuildHSLTransformTables; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_415 = &DRAW_BuildBrightenLightnessTable; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_416 = &DRAW_BuildAllPaletteTables; }
-namespace D2CMP::Draw { constexpr auto d2lua_ov_417 = &DRAW_BuildPaletteTablesWrapper; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_470 = &DRAW_ConvertPaletteRGBtoHSL; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_471 = &DRAW_GetHueSector; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_472 = &DRAW_ConvertPaletteHSLtoRGB; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_473 = &thunk_D2MEM_VirtualFree; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_474 = &D2GFX_FindNearestPaletteIndex; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_475 = &DRAW_FindFarthestPaletteColor; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_476 = &Unreferenced_006052f0; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_477 = &DRAW_SetTransparentColorRGB; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_478 = &DRAW_LoadPaletteFromPCX; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_479 = &DRAW_InitPalette; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_480 = &DRAW_SetTransparentColorEnabled; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_481 = &DRAW_FindNearestPaletteColor; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_482 = &DRAW_ConvertRGBAToIndexed; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_483 = &DRAW_SetDarkThresholdEnabled; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_484 = &DRAW_SetPaletteMask; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_485 = &DRAW_BuildAlphaBlendTables; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_486 = &DRAW_BuildAdditiveBlendTable; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_487 = &PALETTE_BuildAdditiveBlendTable_Callback; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_488 = &DRAW_BuildMultiplicativeBlendTable; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_489 = &DRAW_BuildScreenBlendAndDesatTable; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_490 = &DRAW_BuildColorTintTable; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_491 = &DRAW_BuildDarkenTable; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_492 = &DRAW_BuildBrightenTable; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_493 = &DRAW_BuildHSLTransformTables; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_494 = &DRAW_BuildBrightenLightnessTable; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_495 = &DRAW_BuildAllPaletteTables; }
+namespace D2CMP::Draw { constexpr auto d2lua_ov_496 = &DRAW_BuildPaletteTablesWrapper; }
 
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_ConvertPaletteRGBtoHSL", ::D2CMP::Draw::d2lua_ov_391, "vpp");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_GetHueSector", ::D2CMP::Draw::d2lua_ov_392, "nnnn");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_ConvertPaletteHSLtoRGB", ::D2CMP::Draw::d2lua_ov_393, "vpp");
-D2LUA_OV_CHECK("D2CMP.Draw.thunk_D2MEM_VirtualFree", ::D2CMP::Draw::d2lua_ov_394, "vp");
-D2LUA_OV_CHECK("D2CMP.Draw.D2GFX_FindNearestPaletteIndex", ::D2CMP::Draw::d2lua_ov_395, "npnnnn");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_FindFarthestPaletteColor", ::D2CMP::Draw::d2lua_ov_396, "npnnnn");
-D2LUA_OV_CHECK("D2CMP.Draw.Unreferenced_006052f0", ::D2CMP::Draw::d2lua_ov_397, "n");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_SetTransparentColorRGB", ::D2CMP::Draw::d2lua_ov_398, "vn");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_LoadPaletteFromPCX", ::D2CMP::Draw::d2lua_ov_399, "np");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_InitPalette", ::D2CMP::Draw::d2lua_ov_400, "npnn");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_SetTransparentColorEnabled", ::D2CMP::Draw::d2lua_ov_401, "vn");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_FindNearestPaletteColor", ::D2CMP::Draw::d2lua_ov_402, "nnnn");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_ConvertRGBAToIndexed", ::D2CMP::Draw::d2lua_ov_403, "nppnp");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_SetDarkThresholdEnabled", ::D2CMP::Draw::d2lua_ov_404, "vn");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_SetPaletteMask", ::D2CMP::Draw::d2lua_ov_405, "vp");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildAlphaBlendTables", ::D2CMP::Draw::d2lua_ov_406, "vp");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildAdditiveBlendTable", ::D2CMP::Draw::d2lua_ov_407, "vp");
-D2LUA_OV_CHECK("D2CMP.Draw.PALETTE_BuildAdditiveBlendTable_Callback", ::D2CMP::Draw::d2lua_ov_408, "vpn");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildMultiplicativeBlendTable", ::D2CMP::Draw::d2lua_ov_409, "vp");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildScreenBlendAndDesatTable", ::D2CMP::Draw::d2lua_ov_410, "vp");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildColorTintTable", ::D2CMP::Draw::d2lua_ov_411, "vp");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildDarkenTable", ::D2CMP::Draw::d2lua_ov_412, "vp");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildBrightenTable", ::D2CMP::Draw::d2lua_ov_413, "vp");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildHSLTransformTables", ::D2CMP::Draw::d2lua_ov_414, "vpp");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildBrightenLightnessTable", ::D2CMP::Draw::d2lua_ov_415, "vpp");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildAllPaletteTables", ::D2CMP::Draw::d2lua_ov_416, "pp");
-D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildPaletteTablesWrapper", ::D2CMP::Draw::d2lua_ov_417, "vpp");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_ConvertPaletteRGBtoHSL", ::D2CMP::Draw::d2lua_ov_470, "vpp");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_GetHueSector", ::D2CMP::Draw::d2lua_ov_471, "nnnn");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_ConvertPaletteHSLtoRGB", ::D2CMP::Draw::d2lua_ov_472, "vpp");
+D2LUA_OV_CHECK("D2CMP.Draw.thunk_D2MEM_VirtualFree", ::D2CMP::Draw::d2lua_ov_473, "vp");
+D2LUA_OV_CHECK("D2CMP.Draw.D2GFX_FindNearestPaletteIndex", ::D2CMP::Draw::d2lua_ov_474, "npnnnn");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_FindFarthestPaletteColor", ::D2CMP::Draw::d2lua_ov_475, "npnnnn");
+D2LUA_OV_CHECK("D2CMP.Draw.Unreferenced_006052f0", ::D2CMP::Draw::d2lua_ov_476, "n");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_SetTransparentColorRGB", ::D2CMP::Draw::d2lua_ov_477, "vn");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_LoadPaletteFromPCX", ::D2CMP::Draw::d2lua_ov_478, "np");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_InitPalette", ::D2CMP::Draw::d2lua_ov_479, "npnn");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_SetTransparentColorEnabled", ::D2CMP::Draw::d2lua_ov_480, "vn");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_FindNearestPaletteColor", ::D2CMP::Draw::d2lua_ov_481, "nnnn");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_ConvertRGBAToIndexed", ::D2CMP::Draw::d2lua_ov_482, "nppnp");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_SetDarkThresholdEnabled", ::D2CMP::Draw::d2lua_ov_483, "vn");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_SetPaletteMask", ::D2CMP::Draw::d2lua_ov_484, "vp");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildAlphaBlendTables", ::D2CMP::Draw::d2lua_ov_485, "vp");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildAdditiveBlendTable", ::D2CMP::Draw::d2lua_ov_486, "vp");
+D2LUA_OV_CHECK("D2CMP.Draw.PALETTE_BuildAdditiveBlendTable_Callback", ::D2CMP::Draw::d2lua_ov_487, "vpn");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildMultiplicativeBlendTable", ::D2CMP::Draw::d2lua_ov_488, "vp");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildScreenBlendAndDesatTable", ::D2CMP::Draw::d2lua_ov_489, "vp");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildColorTintTable", ::D2CMP::Draw::d2lua_ov_490, "vp");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildDarkenTable", ::D2CMP::Draw::d2lua_ov_491, "vp");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildBrightenTable", ::D2CMP::Draw::d2lua_ov_492, "vp");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildHSLTransformTables", ::D2CMP::Draw::d2lua_ov_493, "vpp");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildBrightenLightnessTable", ::D2CMP::Draw::d2lua_ov_494, "vpp");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildAllPaletteTables", ::D2CMP::Draw::d2lua_ov_495, "pp");
+D2LUA_OV_CHECK("D2CMP.Draw.DRAW_BuildPaletteTablesWrapper", ::D2CMP::Draw::d2lua_ov_496, "vpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(391, "D2CMP.Draw.DRAW_ConvertPaletteRGBtoHSL", ::D2CMP::Draw::d2lua_ov_391, 6, "vpp", "D2HSLColorStrc|uint8_t"),
-    D2LUA_OV(392, "D2CMP.Draw.DRAW_GetHueSector", ::D2CMP::Draw::d2lua_ov_392, 6, "nnnn", ""),
-    D2LUA_OV(393, "D2CMP.Draw.DRAW_ConvertPaletteHSLtoRGB", ::D2CMP::Draw::d2lua_ov_393, 6, "vpp", "D2HSLColorStrc|uint8_t"),
-    D2LUA_OV(394, "D2CMP.Draw.thunk_D2MEM_VirtualFree", ::D2CMP::Draw::d2lua_ov_394, 6, "vp", "LPVOID"),
-    D2LUA_OV(395, "D2CMP.Draw.D2GFX_FindNearestPaletteIndex", ::D2CMP::Draw::d2lua_ov_395, 6, "npnnnn", "LPPALETTEENTRY"),
-    D2LUA_OV(396, "D2CMP.Draw.DRAW_FindFarthestPaletteColor", ::D2CMP::Draw::d2lua_ov_396, 6, "npnnnn", "uint8_t"),
-    D2LUA_OV(397, "D2CMP.Draw.Unreferenced_006052f0", ::D2CMP::Draw::d2lua_ov_397, 6, "n", ""),
-    D2LUA_OV(398, "D2CMP.Draw.DRAW_SetTransparentColorRGB", ::D2CMP::Draw::d2lua_ov_398, 6, "vn", ""),
-    D2LUA_OV(399, "D2CMP.Draw.DRAW_LoadPaletteFromPCX", ::D2CMP::Draw::d2lua_ov_399, 6, "np", "LPCSTR"),
-    D2LUA_OV(400, "D2CMP.Draw.DRAW_InitPalette", ::D2CMP::Draw::d2lua_ov_400, 6, "npnn", "LPCSTR"),
-    D2LUA_OV(401, "D2CMP.Draw.DRAW_SetTransparentColorEnabled", ::D2CMP::Draw::d2lua_ov_401, 6, "vn", ""),
-    D2LUA_OV(402, "D2CMP.Draw.DRAW_FindNearestPaletteColor", ::D2CMP::Draw::d2lua_ov_402, 6, "nnnn", ""),
-    D2LUA_OV(403, "D2CMP.Draw.DRAW_ConvertRGBAToIndexed", ::D2CMP::Draw::d2lua_ov_403, 6, "nppnp", "uint8_t|uint8_t|pfnRGBToPaletteIndex"),
-    D2LUA_OV(404, "D2CMP.Draw.DRAW_SetDarkThresholdEnabled", ::D2CMP::Draw::d2lua_ov_404, 6, "vn", ""),
-    D2LUA_OV(405, "D2CMP.Draw.DRAW_SetPaletteMask", ::D2CMP::Draw::d2lua_ov_405, 6, "vp", "uint8_t"),
-    D2LUA_OV(406, "D2CMP.Draw.DRAW_BuildAlphaBlendTables", ::D2CMP::Draw::d2lua_ov_406, 6, "vp", "LPPALETTEENTRY"),
-    D2LUA_OV(407, "D2CMP.Draw.DRAW_BuildAdditiveBlendTable", ::D2CMP::Draw::d2lua_ov_407, 6, "vp", "LPPALETTEENTRY"),
-    D2LUA_OV(408, "D2CMP.Draw.PALETTE_BuildAdditiveBlendTable_Callback", ::D2CMP::Draw::d2lua_ov_408, 6, "vpn", "LPPALETTEENTRY"),
-    D2LUA_OV(409, "D2CMP.Draw.DRAW_BuildMultiplicativeBlendTable", ::D2CMP::Draw::d2lua_ov_409, 6, "vp", "LPPALETTEENTRY"),
-    D2LUA_OV(410, "D2CMP.Draw.DRAW_BuildScreenBlendAndDesatTable", ::D2CMP::Draw::d2lua_ov_410, 6, "vp", "LPPALETTEENTRY"),
-    D2LUA_OV(411, "D2CMP.Draw.DRAW_BuildColorTintTable", ::D2CMP::Draw::d2lua_ov_411, 6, "vp", "LPPALETTEENTRY"),
-    D2LUA_OV(412, "D2CMP.Draw.DRAW_BuildDarkenTable", ::D2CMP::Draw::d2lua_ov_412, 6, "vp", "LPPALETTEENTRY"),
-    D2LUA_OV(413, "D2CMP.Draw.DRAW_BuildBrightenTable", ::D2CMP::Draw::d2lua_ov_413, 6, "vp", "LPPALETTEENTRY"),
-    D2LUA_OV(414, "D2CMP.Draw.DRAW_BuildHSLTransformTables", ::D2CMP::Draw::d2lua_ov_414, 6, "vpp", "LPPALETTEENTRY|D2HSLColorStrc"),
-    D2LUA_OV(415, "D2CMP.Draw.DRAW_BuildBrightenLightnessTable", ::D2CMP::Draw::d2lua_ov_415, 6, "vpp", "D2HSLColorStrc|LPPALETTEENTRY"),
-    D2LUA_OV(416, "D2CMP.Draw.DRAW_BuildAllPaletteTables", ::D2CMP::Draw::d2lua_ov_416, 6, "pp", "LPPALETTEENTRY|tagPALETTEENTRY"),
-    D2LUA_OV(417, "D2CMP.Draw.DRAW_BuildPaletteTablesWrapper", ::D2CMP::Draw::d2lua_ov_417, 6, "vpp", "tagPALETTEENTRY|uint32_t"),
+    D2LUA_OV(470, "D2CMP.Draw.DRAW_ConvertPaletteRGBtoHSL", ::D2CMP::Draw::d2lua_ov_470, 6, "vpp", "D2HSLColorStrc|uint8_t"),
+    D2LUA_OV(471, "D2CMP.Draw.DRAW_GetHueSector", ::D2CMP::Draw::d2lua_ov_471, 6, "nnnn", ""),
+    D2LUA_OV(472, "D2CMP.Draw.DRAW_ConvertPaletteHSLtoRGB", ::D2CMP::Draw::d2lua_ov_472, 6, "vpp", "D2HSLColorStrc|uint8_t"),
+    D2LUA_OV(473, "D2CMP.Draw.thunk_D2MEM_VirtualFree", ::D2CMP::Draw::d2lua_ov_473, 6, "vp", "LPVOID"),
+    D2LUA_OV(474, "D2CMP.Draw.D2GFX_FindNearestPaletteIndex", ::D2CMP::Draw::d2lua_ov_474, 6, "npnnnn", "LPPALETTEENTRY"),
+    D2LUA_OV(475, "D2CMP.Draw.DRAW_FindFarthestPaletteColor", ::D2CMP::Draw::d2lua_ov_475, 6, "npnnnn", "uint8_t"),
+    D2LUA_OV(476, "D2CMP.Draw.Unreferenced_006052f0", ::D2CMP::Draw::d2lua_ov_476, 6, "n", ""),
+    D2LUA_OV(477, "D2CMP.Draw.DRAW_SetTransparentColorRGB", ::D2CMP::Draw::d2lua_ov_477, 6, "vn", ""),
+    D2LUA_OV(478, "D2CMP.Draw.DRAW_LoadPaletteFromPCX", ::D2CMP::Draw::d2lua_ov_478, 6, "np", "LPCSTR"),
+    D2LUA_OV(479, "D2CMP.Draw.DRAW_InitPalette", ::D2CMP::Draw::d2lua_ov_479, 6, "npnn", "LPCSTR"),
+    D2LUA_OV(480, "D2CMP.Draw.DRAW_SetTransparentColorEnabled", ::D2CMP::Draw::d2lua_ov_480, 6, "vn", ""),
+    D2LUA_OV(481, "D2CMP.Draw.DRAW_FindNearestPaletteColor", ::D2CMP::Draw::d2lua_ov_481, 6, "nnnn", ""),
+    D2LUA_OV(482, "D2CMP.Draw.DRAW_ConvertRGBAToIndexed", ::D2CMP::Draw::d2lua_ov_482, 6, "nppnp", "uint8_t|uint8_t|pfnRGBToPaletteIndex"),
+    D2LUA_OV(483, "D2CMP.Draw.DRAW_SetDarkThresholdEnabled", ::D2CMP::Draw::d2lua_ov_483, 6, "vn", ""),
+    D2LUA_OV(484, "D2CMP.Draw.DRAW_SetPaletteMask", ::D2CMP::Draw::d2lua_ov_484, 6, "vp", "uint8_t"),
+    D2LUA_OV(485, "D2CMP.Draw.DRAW_BuildAlphaBlendTables", ::D2CMP::Draw::d2lua_ov_485, 6, "vp", "LPPALETTEENTRY"),
+    D2LUA_OV(486, "D2CMP.Draw.DRAW_BuildAdditiveBlendTable", ::D2CMP::Draw::d2lua_ov_486, 6, "vp", "LPPALETTEENTRY"),
+    D2LUA_OV(487, "D2CMP.Draw.PALETTE_BuildAdditiveBlendTable_Callback", ::D2CMP::Draw::d2lua_ov_487, 6, "vpn", "LPPALETTEENTRY"),
+    D2LUA_OV(488, "D2CMP.Draw.DRAW_BuildMultiplicativeBlendTable", ::D2CMP::Draw::d2lua_ov_488, 6, "vp", "LPPALETTEENTRY"),
+    D2LUA_OV(489, "D2CMP.Draw.DRAW_BuildScreenBlendAndDesatTable", ::D2CMP::Draw::d2lua_ov_489, 6, "vp", "LPPALETTEENTRY"),
+    D2LUA_OV(490, "D2CMP.Draw.DRAW_BuildColorTintTable", ::D2CMP::Draw::d2lua_ov_490, 6, "vp", "LPPALETTEENTRY"),
+    D2LUA_OV(491, "D2CMP.Draw.DRAW_BuildDarkenTable", ::D2CMP::Draw::d2lua_ov_491, 6, "vp", "LPPALETTEENTRY"),
+    D2LUA_OV(492, "D2CMP.Draw.DRAW_BuildBrightenTable", ::D2CMP::Draw::d2lua_ov_492, 6, "vp", "LPPALETTEENTRY"),
+    D2LUA_OV(493, "D2CMP.Draw.DRAW_BuildHSLTransformTables", ::D2CMP::Draw::d2lua_ov_493, 6, "vpp", "LPPALETTEENTRY|D2HSLColorStrc"),
+    D2LUA_OV(494, "D2CMP.Draw.DRAW_BuildBrightenLightnessTable", ::D2CMP::Draw::d2lua_ov_494, 6, "vpp", "D2HSLColorStrc|LPPALETTEENTRY"),
+    D2LUA_OV(495, "D2CMP.Draw.DRAW_BuildAllPaletteTables", ::D2CMP::Draw::d2lua_ov_495, 6, "pp", "LPPALETTEENTRY|tagPALETTEENTRY"),
+    D2LUA_OV(496, "D2CMP.Draw.DRAW_BuildPaletteTablesWrapper", ::D2CMP::Draw::d2lua_ov_496, 6, "vpp", "tagPALETTEENTRY|uint32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Draw = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

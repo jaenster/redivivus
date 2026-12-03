@@ -4,12 +4,12 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI { constexpr auto d2lua_ov_3461 = static_cast<::UIWidget * (__thiscall *)(::UIWidget *)>(&Constructor); }
+namespace D2Client::UI { constexpr auto d2lua_ov_3540 = static_cast<::UIWidget * (__thiscall *)(::UIWidget *)>(&Constructor); }
 
-D2LUA_OV_CHECK("D2Client.UI.Constructor", ::D2Client::UI::d2lua_ov_3461, "pp");
+D2LUA_OV_CHECK("D2Client.UI.Constructor", ::D2Client::UI::d2lua_ov_3540, "pp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3461, "D2Client.UI.Constructor", ::D2Client::UI::d2lua_ov_3461, 4, "pp", "UIWidget|UIWidget"),
+    D2LUA_OV(3540, "D2Client.UI.Constructor", ::D2Client::UI::d2lua_ov_3540, 4, "pp", "UIWidget|UIWidget"),
     D2LUA_OV_REFUSED(14635, "D2Client.UIWidgetBase.Destructor", nullptr, 4, "vp", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
