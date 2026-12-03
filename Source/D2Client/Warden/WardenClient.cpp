@@ -109,57 +109,52 @@ static void __stdcall WARDEN_ComputeModuleHash(char * szModuleName, uint8_t * pH
 // Verifies a Warden module's RSA signature: checks the 'NGIS' tag at the end of the module, builds the expected padded SHA-1 hash of the module and its name, decrypts the trailing signature with the supplied modulus and exponent (SBigPowMod) and returns TRUE when the two match.
 // Source file WARDEN/WardenClient.cpp (__FILE__ literal, 4 sites).
 static BOOL __stdcall WARDEN_VerifyModuleSignature(uint32_t nKeySize, char * szModuleName, uint8_t * pData, void * pModulus, void * pExponent, uint32_t nExponentLen, uint32_t nSigDataLen, uint32_t nTotalLen) {
-    // Frame slots -24..-4 are ONE object: &pExpectedHash is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      union { uint32_t nSigMagic; uint8_t* pExpectedHash; }; // one slot: the signature magic, then the hash buffer
-      BigData* pBnModulus;
-      BigData* pBnExponent;
-      BigData* pBnSig;
-      BigData* pBnResult;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 20, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
     if (nSigDataLen > nTotalLen) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3);
       exit(-1);
     }
 
     uint32_t nSigOffset = nTotalLen - nKeySize - 4;
-    if (!(nTotalLen >= nKeySize + 4)) {
+    if (nTotalLen < nKeySize + 4) {
       return 0;
     }
 
-    Storm::Source::SMem::SMemCopy(&__frame0.nSigMagic, pData + nSigOffset, sizeof(__frame0.nSigMagic));
-    if (__frame0.nSigMagic != 0x5349474e) {
-      return 0;
+    uint8_t* pSignature = pData + nSigOffset;
+    {
+      uint32_t nSigMagic;
+      Storm::Source::SMem::SMemCopy(&nSigMagic, pSignature, sizeof(nSigMagic));
+      if (nSigMagic != 0x5349474e) {
+        return 0;
+      }
     }
 
-    uint8_t* pHashBuf = (uint8_t*)Storm::Source::SMem::SMemAlloc(nKeySize, ".\\WARDEN\\WardenClient.cpp", 0xab, 0);
-    __frame0.pExpectedHash = pHashBuf;
-    Storm::Source::SMem::SMemFill(pHashBuf, nKeySize, 0xbb);
-    pHashBuf[nKeySize - 1] = '\v';
-    WARDEN_ComputeModuleHash(szModuleName, pHashBuf, pData, nSigDataLen, nSigOffset);
+    uint8_t* pExpectedHash = (uint8_t*)Storm::Source::SMem::SMemAlloc(nKeySize, ".\\WARDEN\\WardenClient.cpp", 0xab, 0);
+    Storm::Source::SMem::SMemFill(pExpectedHash, nKeySize, 0xbb);
+    pExpectedHash[nKeySize - 1] = '\v';
+    WARDEN_ComputeModuleHash(szModuleName, pExpectedHash, pData, nSigDataLen, nSigOffset);
     uint8_t* pDecryptedSig = (uint8_t*)Storm::Source::SMem::SMemAlloc(nKeySize, ".\\WARDEN\\WardenClient.cpp", 0xb5, 0);
-    Storm::Source::SMem::SMemCopy(pDecryptedSig, pData + nSigOffset + 4, nKeySize);
-    Storm::Source::SBig::SBigNew(&__frame0.pBnResult);
-    Storm::Source::SBig::SBigNew(&__frame0.pBnSig);
-    Storm::Source::SBig::SBigNew(&__frame0.pBnExponent);
-    Storm::Source::SBig::SBigNew(&__frame0.pBnModulus);
-    Storm::Source::SBig::SBigFromBinary(__frame0.pBnSig, pDecryptedSig, nKeySize);
-    Storm::Source::SBig::SBigFromBinary(__frame0.pBnExponent, pExponent, nExponentLen);
-    Storm::Source::SBig::SBigFromBinary(__frame0.pBnModulus, pModulus, nKeySize);
-    Storm::Source::SBig::SBigPowMod(__frame0.pBnResult, __frame0.pBnSig, __frame0.pBnExponent, __frame0.pBnModulus);
-    Storm::Source::SBig::SBigToBinaryBuffer(__frame0.pBnResult, pDecryptedSig, nKeySize, nullptr);
-    pHashBuf = __frame0.pExpectedHash;
-    int nCmpResult = Storm::Source::SMem::SMemCmp(pDecryptedSig, __frame0.pExpectedHash, nKeySize);
-    Storm::Source::SMem::SMemFree(pHashBuf, ".\\WARDEN\\WardenClient.cpp", 0xcc, 0);
+    Storm::Source::SMem::SMemCopy(pDecryptedSig, pSignature + 4, nKeySize);
+    BigData* pBnResult;
+    BigData* pBnSig;
+    BigData* pBnExponent;
+    BigData* pBnModulus;
+    Storm::Source::SBig::SBigNew(&pBnResult);
+    Storm::Source::SBig::SBigNew(&pBnSig);
+    Storm::Source::SBig::SBigNew(&pBnExponent);
+    Storm::Source::SBig::SBigNew(&pBnModulus);
+    Storm::Source::SBig::SBigFromBinary(pBnSig, pDecryptedSig, nKeySize);
+    Storm::Source::SBig::SBigFromBinary(pBnExponent, pExponent, nExponentLen);
+    Storm::Source::SBig::SBigFromBinary(pBnModulus, pModulus, nKeySize);
+    Storm::Source::SBig::SBigPowMod(pBnResult, pBnSig, pBnExponent, pBnModulus);
+    Storm::Source::SBig::SBigToBinaryBuffer(pBnResult, pDecryptedSig, nKeySize, nullptr);
+    BOOL bValid = !Storm::Source::SMem::SMemCmp(pDecryptedSig, pExpectedHash, nKeySize);
+    Storm::Source::SMem::SMemFree(pExpectedHash, ".\\WARDEN\\WardenClient.cpp", 0xcc, 0);
     Storm::Source::SMem::SMemFree(pDecryptedSig, ".\\WARDEN\\WardenClient.cpp", 0xcd, 0);
-    Storm::Source::SBig::SBigDel(__frame0.pBnResult);
-    Storm::Source::SBig::SBigDel(__frame0.pBnSig);
-    Storm::Source::SBig::SBigDel(__frame0.pBnExponent);
-    Storm::Source::SBig::SBigDel(__frame0.pBnModulus);
-    return (uint32_t)!nCmpResult;
+    Storm::Source::SBig::SBigDel(pBnResult);
+    Storm::Source::SBig::SBigDel(pBnSig);
+    Storm::Source::SBig::SBigDel(pBnExponent);
+    Storm::Source::SBig::SBigDel(pBnModulus);
+    return bValid;
 }
 
 D2WardenModuleStrc * __fastcall Unreferenced_0047fbc0(D2WardenModuleStrc * pModule) {
@@ -887,7 +882,7 @@ namespace D2Client::Warden {
 void __stdcall WARDEN_UnloadActiveModule() {
     if (gpWardenActiveModule) {
       D2WardenModuleStrc* pModule;
-      gpWardenActiveModule->pModuleObject->pFuncs->pfnUnload(gpWardenActiveModule->pModuleObject);
+      gpWardenActiveModule->pModuleObject->Unload();
       WARDEN_FreeModuleLibraries(gpWardenActiveModule);
       pModule = gpWardenActiveModule;
       if (!gpWardenActiveModule) {
@@ -918,7 +913,7 @@ void __fastcall WARDEN_ActivatePendingModule() {
     while (gpWardenPendingModule) {
       D2WardenModuleStrc* pDVar1;
       if (gpWardenActiveModule) {
-        gpWardenActiveModule->pModuleObject->pFuncs->pfnUnload(gpWardenActiveModule->pModuleObject);
+        gpWardenActiveModule->pModuleObject->Unload();
         WARDEN_FreeModuleLibraries(gpWardenActiveModule);
         pModule = gpWardenActiveModule;
         if (gpWardenActiveModule) {
@@ -933,7 +928,7 @@ void __fastcall WARDEN_ActivatePendingModule() {
       pVtable = pDVar1->pfnCreateInterface(&gWardenClient);
       gpWardenActiveModule->pModuleObject = pVtable;
       initArg = gpWardenModuleParam;
-      gpWardenActiveModule->pModuleObject->pFuncs->pfnGenerateRC4Keys(gpWardenActiveModule->pModuleObject, &initArg, 4);
+      gpWardenActiveModule->pModuleObject->GenerateRC4Keys(&initArg, 4);
     }
 }
 
@@ -943,7 +938,7 @@ void __fastcall WARDEN_HandleServerPacket(void * pPacket, uint32_t nPacketLen) {
     }
 
     uint32_t nResult = 0;
-    gpWardenActiveModule->pModuleObject->pFuncs->pfnHandlePacket(gpWardenActiveModule->pModuleObject, pPacket, nPacketLen, &nResult);
+    gpWardenActiveModule->pModuleObject->HandlePacket(pPacket, nPacketLen, &nResult);
     WARDEN_ActivatePendingModule();
 }
 
@@ -952,7 +947,7 @@ void __fastcall WARDEN_Tick(uint32_t dwTickArg) {
       return;
     }
 
-    gpWardenActiveModule->pModuleObject->pFuncs->pfnTick(gpWardenActiveModule->pModuleObject, dwTickArg);
+    gpWardenActiveModule->pModuleObject->Tick(dwTickArg);
     WARDEN_ActivatePendingModule();
 }
 

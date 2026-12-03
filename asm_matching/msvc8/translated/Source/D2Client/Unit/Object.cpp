@@ -630,66 +630,54 @@ static void OBJECT_UpdateAnimation(D2UnitStrc * pUnit) {
 
 // Sets an object unit's animation mode and recomputes its collision/targetable/shadow state (used for portals and other interactive objects). nNewAnimMode (0..7) selects the new ObjectAnimMode; handles special transitions (open<->close, death->operate) using the ObjectsTxt FrameCnt/Start frame tables. Toggles UNITFLAG_TARGETABLE from bTargetable, blocks or removes the unit's collision path on the relevant mode changes, reloads the unit COF, sets the starting GFX frame, and finally sets/clears UNITFLAG_DRAWSHADOW from the ObjectsTxt BlocksLight table for the current mode. Halts if nNewAnimMode > 7.
 static void __stdcall OBJECT_HandlePortalOpen(int32_t bTargetable, int32_t nNewAnimMode, D2UnitStrc * pUnit) {
-    eD2ObjectAnimMode eCurAnimMode;
-    uint8_t byStartFrame;
-    int32_t nPosY;
-    D2ObjectsTxt* pTxtLine;
-    pTxtLine = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine;
+    D2ObjectsTxt* pTxtLine = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine;
     if (nNewAnimMode >= 8) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x210);
       exit(-1);
     }
-    if (!nNewAnimMode) {
-      if (pUnit->eAnimMode.ePlayerMode == Walk && pTxtLine->FrameCnt[3] != 0x100) {
-        pUnit->nGfxCurrentFrame = (uint32_t)pTxtLine->Start[0];
-        D2Common::Units::ChangeAnimMode(pUnit, 3);
-        Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
+
+    uint32_t nOpenFrames = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->FrameCnt[eD2ObjectAnimMode_ns::Operating];
+    uint32_t nCloseFrames = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->FrameCnt[eD2ObjectAnimMode_ns::Special1];
+    if (nNewAnimMode == eD2ObjectAnimMode_ns::Neutral && pUnit->eAnimMode.eObjectMode == eD2ObjectAnimMode_ns::Opened && nCloseFrames != 0x100) {
+      pUnit->nGfxCurrentFrame = pTxtLine->Start[eD2ObjectAnimMode_ns::Neutral];
+      D2Common::Units::ChangeAnimMode(pUnit, eD2ObjectAnimMode_ns::Special1);
+      Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
+      pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
+      D2Common::Units::BlockCollisionPath(pUnit, D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+    } else if (nNewAnimMode == eD2ObjectAnimMode_ns::Opened && pUnit->eAnimMode.eObjectMode == eD2ObjectAnimMode_ns::Neutral && nOpenFrames != 0x100) {
+      D2Common::Units::ChangeAnimMode(pUnit, eD2ObjectAnimMode_ns::Operating);
+      Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
+      pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
+      pUnit->nGfxCurrentFrame = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[eD2ObjectAnimMode_ns::Opened];
+    } else {
+      if (bTargetable) {
+        pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
+      } else {
         pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-        nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-        D2Common::Units::BlockCollisionPath(pUnit, D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), nPosY);
-        goto update_shadow;
       }
 
-      apply_anim_mode:
-      if (!bTargetable) {
-        pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-      } else {
-        pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
-      }
-      eCurAnimMode = pUnit->eAnimMode.eObjectMode;
+      eD2ObjectAnimMode eCurAnimMode = pUnit->eAnimMode.eObjectMode;
       if (nNewAnimMode != eCurAnimMode) {
-        if (nNewAnimMode == 4 || nNewAnimMode == 2 || nNewAnimMode == 5) {
-          if (eCurAnimMode != Special3 && eCurAnimMode != Opened && eCurAnimMode != Special2) {
+        if (nNewAnimMode == eD2ObjectAnimMode_ns::Special2 || nNewAnimMode == eD2ObjectAnimMode_ns::Opened || nNewAnimMode == eD2ObjectAnimMode_ns::Special3) {
+          if (eCurAnimMode != eD2ObjectAnimMode_ns::Special3 && eCurAnimMode != eD2ObjectAnimMode_ns::Opened && eCurAnimMode != eD2ObjectAnimMode_ns::Special2) {
             D2Common::Units::RemoveCollision_Vector(pUnit);
           }
-        } else if (!nNewAnimMode && eCurAnimMode != eD2ObjectAnimMode_ns::Neutral) {
-          nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-          D2Common::Units::BlockCollisionPath(pUnit, D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), nPosY);
+        } else if (nNewAnimMode == eD2ObjectAnimMode_ns::Neutral && eCurAnimMode != eD2ObjectAnimMode_ns::Neutral) {
+          D2Common::Units::BlockCollisionPath(pUnit, D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
         }
 
         D2Common::Units::ChangeAnimMode(pUnit, nNewAnimMode);
         Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
       }
 
-      byStartFrame = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[nNewAnimMode];
-    } else {
-      if (nNewAnimMode != 2 || pUnit->eAnimMode.ePlayerMode != Death || pTxtLine->FrameCnt[1] == 0x100) {
-        goto apply_anim_mode;
-      }
-
-      D2Common::Units::ChangeAnimMode(pUnit, 1);
-      Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
-      pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-      byStartFrame = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[2];
+      pUnit->nGfxCurrentFrame = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[nNewAnimMode];
     }
 
-    pUnit->nGfxCurrentFrame = (uint32_t)byStartFrame;
-    update_shadow:
-    if (!pTxtLine->BlocksLight[pUnit->eAnimMode.ePlayerMode]) {
+    if (!pTxtLine->BlocksLight[pUnit->eAnimMode.eObjectMode]) {
       pUnit->eUnitFlags |= UNITFLAG_DRAWSHADOW;
-      return;
+    } else {
+      pUnit->eUnitFlags &= ~UNITFLAG_DRAWSHADOW;
     }
-    pUnit->eUnitFlags &= ~UNITFLAG_DRAWSHADOW;
 }
 
 static void OBJECT_UpdateModeAndProperties(D2UnitStrc * pUnit, D2ServerMessageHandleStrc * pMessage) {

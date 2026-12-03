@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1403 records, arm64: 1372 records; none on any other target.
+// i686: 1402 records, arm64: 1370 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -3397,6 +3397,14 @@ static const char kPart1[] =
     "uint32_t dwRecordType;\n"
     "int32_t nDwordCount;\n"
     "uint32_t aData[8];\n"
+    "};\n"
+    "struct __attribute__((packed)) D2CrashDumpRequestStrc {\n"
+    "HANDLE hFile;\n"
+    "struct _EXCEPTION_POINTERS *pExceptionPointers;\n"
+    "DWORD dwThreadId;\n"
+    "char *szComment;\n"
+    "bool bSuccess;\n"
+    "uint8_t field_0x11[3];\n"
     "};\n"
     "struct __attribute__((packed)) D2CrashFrameStrc {\n"
     "uintptr_t dwReturnAddr;\n"
@@ -28782,15 +28790,6 @@ static const char kPart11[] =
     "struct D2RoomStrc *pRoom;\n"
     "uint32_t nTickCount;\n"
     "};\n"
-    "struct D2WardenModuleFuncsStrc {\n"
-    "void *pfnGenerateRC4Keys;\n"
-    "void *pfnUnload;\n"
-    "void *pfnHandlePacket;\n"
-    "void *pfnTick;\n"
-    "};\n"
-    "struct D2WardenModuleObjectStrc {\n"
-    "struct D2WardenModuleFuncsStrc *pFuncs;\n"
-    "};\n"
     "struct D2WardenModuleStrc {\n"
     "void *pLibrary;\n"
     "uint32_t nImageSize;\n"
@@ -29776,9 +29775,6 @@ static const char kPart11[] =
     "struct Item {\n"
     "uint8_t __empty;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct JPEG_CORE_PROPERTIES {\n"
     "int UseJPEGPROPERTIES;\n"
     "BYTE *DIBBytes;\n"
@@ -29803,6 +29799,9 @@ static const char kPart12[] =
     "int jquality;\n"
     "uint8_t unmodelled_tail[19948];\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct KDHELP {\n"
     "DWORD Thread;\n"
     "DWORD ThCallbackStack;\n"
@@ -30844,7 +30843,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1403;
+static const int kRecords = 1402;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -34207,12 +34206,13 @@ static const char kPart1[] =
     "int32_t nDwordCount;\n"
     "uint32_t aData[8];\n"
     "};\n"
-    "struct D2CrashDumpRequestStrc {\n"
+    "struct __attribute__((packed)) D2CrashDumpRequestStrc {\n"
     "HANDLE hFile;\n"
     "struct _EXCEPTION_POINTERS *pExceptionPointers;\n"
     "DWORD dwThreadId;\n"
     "char *szComment;\n"
     "bool bSuccess;\n"
+    "uint8_t field_0x11[3];\n"
     "};\n"
     "struct __attribute__((packed)) D2CrashFrameStrc {\n"
     "uintptr_t dwReturnAddr;\n"
@@ -59499,15 +59499,6 @@ static const char kPart11[] =
     "struct D2RoomStrc *pRoom;\n"
     "uint32_t nTickCount;\n"
     "};\n"
-    "struct D2WardenModuleFuncsStrc {\n"
-    "void *pfnGenerateRC4Keys;\n"
-    "void *pfnUnload;\n"
-    "void *pfnHandlePacket;\n"
-    "void *pfnTick;\n"
-    "};\n"
-    "struct D2WardenModuleObjectStrc {\n"
-    "struct D2WardenModuleFuncsStrc *pFuncs;\n"
-    "};\n"
     "struct D2WardenModuleStrc {\n"
     "void *pLibrary;\n"
     "uint32_t nImageSize;\n"
@@ -60546,9 +60537,6 @@ static const char kPart11[] =
     "struct D2XSHA1Strc sPasswordHash;\n"
     "char szUsername[256];\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct SID_C2S_ReportVersion {\n"
     "uint32_t dwPlatformId;\n"
     "uint32_t dwProductId;\n"
@@ -60557,6 +60545,9 @@ static const char kPart12[] =
     "uint32_t dwExeChecksum;\n"
     "char szExeInfo[256];\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct SID_C2S_StartAdvex3 {\n"
     "uint32_t dwState;\n"
     "uint32_t dwTimeSinceStart;\n"
@@ -61226,7 +61217,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1372;
+static const int kRecords = 1370;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;

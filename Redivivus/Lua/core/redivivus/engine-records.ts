@@ -28137,17 +28137,6 @@ export interface D2Wall2DrawListStrc {
     nWall2GridWidth: number;
     nWall2GridHeight: number;
 }
-/** struct D2WardenModuleFuncsStrc (Source/D2Client/D2Client.h). */
-export interface D2WardenModuleFuncsStrc {
-    pfnGenerateRC4Keys: Pointer<"void">;
-    pfnUnload: Pointer<"void">;
-    pfnHandlePacket: Pointer<"void">;
-    pfnTick: Pointer<"void">;
-}
-/** struct D2WardenModuleObjectStrc (Source/D2Client/D2Client.h). */
-export interface D2WardenModuleObjectStrc {
-    pFuncs: Pointer<"D2WardenModuleFuncsStrc">;
-}
 /** struct D2WardenModuleStrc (Source/D2Client/D2Client.h). */
 export interface D2WardenModuleStrc {
     pLibrary: Pointer<"void">;
@@ -31020,8 +31009,6 @@ export interface EngineRecords {
     D2Wall2DrawContextStrc: D2Wall2DrawContextStrc;
     D2Wall2DrawEntryStrc: D2Wall2DrawEntryStrc;
     D2Wall2DrawListStrc: D2Wall2DrawListStrc;
-    D2WardenModuleFuncsStrc: D2WardenModuleFuncsStrc;
-    D2WardenModuleObjectStrc: D2WardenModuleObjectStrc;
     D2WardenModuleStrc: D2WardenModuleStrc;
     D2WarpChanceStrc: D2WarpChanceStrc;
     D2WaypointListEntryStrc: D2WaypointListEntryStrc;
