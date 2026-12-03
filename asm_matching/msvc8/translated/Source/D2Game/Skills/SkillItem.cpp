@@ -973,130 +973,96 @@ BOOL __fastcall ITEM_ApplyConsumableEffectsSimple(::SGAMEDATA * pGame, D2UnitStr
 // Item-skill handler that restores a percentage of capped stats (e.g. healing/mana/rejuvenation potions). Looks up the item's ItemsTxt row, reads its state (wState) and a duration via ITEMS_SearchItemCodeTable. Iterates up to 3 stat slots encoded in the item's szCode block: for each, scales the stat's max value by a percent (D2ApplyPercent), applies BloodGolemLifeLeech adjustment when restoring HP/HP-regen on a player. If duration<=0 the restore is instant (STATLIST_AddUnitStat, clamped to max). If duration>0 it instead attaches/refreshes a timed state-list, blending the buffed amount over remaining frames and registering regen timer events. After processing all slots, if HP was modified on a player it sends the new HP-percent (UnitQueuePacket 0xAB) and updates UNITSTAT_last_sent_hp_pct. Returns bApplied: TRUE if any stat was applied (EAX from [EBP-0x24] at 005bed90).
 // 1.14d mac: 0025bb09
 BOOL __fastcall ITEM_ApplyPercentRestoration(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, D2UnitStrc * pTarget, int nX, int nY, eD2Skills eSkill) {
-    uint32_t nItemDuration;
-    uint32_t nPercent;
-    int nCurStatVal;
-    int32_t nOwnerGUID;
-    eD2UnitType eUnitType;
-    int pExpireFrame;
-    eD2UnitStat eUnitStat;
-    D2ItemStatCostTxt* pStatCost;
-    int iStatSlot;
-    int32_t nStatScaled;
-    if (!pItem) {
-      nItemDuration = -1;
-    } else {
-      nItemDuration = pItem->nClassId;
-    }
-
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemDuration);
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(D2Common::Units::GetClassIdInline(pItem));
     if (!pItemTxt) {
       return 0;
     }
 
-    nItemDuration = D2Common::ITEMS::Items::ITEMMODS_EvaluateItemFormula(pUnit, pItem, pItemTxt->dwLen);
-    eD2States eState = (eD2States)pItemTxt->wState;
-    D2StatListExStrc* pActiveStatList = 0;
-    int nBuffRemainingFrames = 0;
-    if ((int)nItemDuration > 0) {
-      if ((int)eState <= 0) {
-        return 0;
-      }
-      if ((int)eState >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    const int nDuration = D2Common::ITEMS::Items::ITEMMODS_EvaluateItemFormula(pUnit, pItem, pItemTxt->dwLen);
+    const eD2States eState = (eD2States)pItemTxt->wState;
+    D2StatListExStrc* pStatList = nullptr;
+    int nRemainingFrames = 0;
+    if (nDuration > 0) {
+      if ((int)eState <= 0 || (int)eState >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
         return 0;
       }
 
-      pActiveStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
-      if (pActiveStatList) {
-        nBuffRemainingFrames = D2Common::Stats::StatsEx::STATLIST_GetFullListPtr(pActiveStatList);
-        nBuffRemainingFrames -= pGame->dwGameFrame;
+      pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
+      if (pStatList) {
+        nRemainingFrames = D2Common::Stats::StatsEx::STATLIST_GetFullListPtr(pStatList) - pGame->dwGameFrame;
       }
     }
 
-    BOOL bApplied = 0;
+    BOOL bApplied = FALSE;
     BOOL bHpModified = FALSE;
-    for (iStatSlot = 0; iStatSlot < 3; iStatSlot++) {
-      eUnitStat = (eD2UnitStat)*(short int*)(pItemTxt->szSetInvFile + (iStatSlot * 2 + 0x3e));
-      pStatCost = (int)eUnitStat >= 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat : nullptr;
+    for (int i = 0; i < 3; ++i) {
+      const eD2UnitStat eUnitStat = (eD2UnitStat)pItemTxt->wStat[i];
+      D2ItemStatCostTxt* pStatCost = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline(eUnitStat);
       if (pStatCost && (int)(uint32_t)pStatCost->maxstat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-        nPercent = D2Common::ITEMS::Items::ITEMMODS_EvaluateItemFormula(pUnit, pItem, *(uint32_t*)(pItemTxt->szSetInvFile + (iStatSlot * 4 + 0x44)));
-        if ((int)nPercent > 0) {
-          pExpireFrame = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, (eD2UnitStat)pStatCost->maxstat, 0);
-          nStatScaled = D2Common::DATATBLS::DataTbls::D2ApplyPercent(pExpireFrame, nPercent, 100);
+        const int nPercent = D2Common::ITEMS::Items::ITEMMODS_EvaluateItemFormula(pUnit, pItem, pItemTxt->dwCalc[i]);
+        if (nPercent > 0) {
+          const int nMaxValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, (eD2UnitStat)pStatCost->maxstat, 0);
+          int nAddValue = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMaxValue, nPercent, 100);
           if (nPercent == 100) {
-            nStatScaled = pExpireFrame;
+            nAddValue = nMaxValue;
           }
 
           switch (eUnitStat) {
             case UNITSTAT_hitpoints:
-              {
-                bHpModified = TRUE;
-                eUnitType = D2Common::Units::GetType(pUnit);
-                if (eUnitType == UNIT_PLAYER) {
-                  nStatScaled = SkillNec::BloodGolemLifeLeech(pGame, pUnit, nStatScaled);
-                }
-
-                break;
-              }
+              bHpModified = TRUE;
             case UNITSTAT_hpregen:
-              {
-                eUnitType = D2Common::Units::GetType(pUnit);
-                if (eUnitType == UNIT_PLAYER) {
-                  nStatScaled = SkillNec::BloodGolemLifeLeech(pGame, pUnit, nStatScaled);
-                }
-
-                break;
+              if (D2Common::Units::GetType(pUnit) == UNIT_PLAYER) {
+                nAddValue = SkillNec::BloodGolemLifeLeech(pGame, pUnit, nAddValue);
               }
+              break;
           }
 
-          if ((int)nItemDuration <= 0) {
-            nCurStatVal = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, eUnitStat, 0);
-            if (nCurStatVal + nStatScaled > pExpireFrame) {
-              nStatScaled = pExpireFrame - nCurStatVal;
+          if (nDuration <= 0) {
+            const int nOldValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, eUnitStat, 0);
+            if (nOldValue + nAddValue > nMaxValue) {
+              nAddValue = nMaxValue - nOldValue;
             }
 
-            D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, eUnitStat, nStatScaled, 0);
+            D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, eUnitStat, nAddValue, 0);
+            bApplied = TRUE;
           } else {
-            pExpireFrame = pGame->dwGameFrame + nBuffRemainingFrames + nItemDuration;
-            if (!pActiveStatList) {
-              nOwnerGUID = D2Common::Units::GetGUID(pUnit);
-              pActiveStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, pExpireFrame, D2Common::Units::GetType(pUnit), nOwnerGUID);
-              if (!pActiveStatList) {
+            const int nExpireFrame = pGame->dwGameFrame + nRemainingFrames + nDuration;
+            if (!pStatList) {
+              pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, D2Common::Units::GetType(pUnit), D2Common::Units::GetGUID(pUnit));
+              if (!pStatList) {
                 continue;
               }
 
-              D2Common::Stats::StatsEx::SetState(pActiveStatList, eState);
+              D2Common::Stats::StatsEx::SetState(pStatList, eState);
               D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 1);
-              eUnitType = D2Common::Units::GetType(pUnit);
-              if (eUnitType != UNIT_PLAYER) {
+              if (D2Common::Units::GetType(pUnit) != UNIT_PLAYER) {
                 GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_STATREGEN, 0);
                 GAME::Event::SetEvent(pGame, pUnit, 3, pGame->dwGameFrame + 1, 0, 0);
               }
 
-              D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pActiveStatList, SkillsServer::DefaultExpireFunction);
-              D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pActiveStatList, 1);
+              D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pStatList, SkillsServer::DefaultExpireFunction);
+              D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatList, 1);
             }
 
-            D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pActiveStatList, pExpireFrame);
-            nCurStatVal = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pActiveStatList, eUnitStat, 0);
-            if (!iStatSlot) {
-              GAME::Event::SetEvent(pGame, pUnit, 0xc, pExpireFrame, 0, 0);
+            D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pStatList, nExpireFrame);
+            const int nScaledValue = nAddValue + nRemainingFrames * D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eUnitStat, 0);
+            if (!i) {
+              GAME::Event::SetEvent(pGame, pUnit, 0xc, nExpireFrame, 0, 0);
             }
-            if ((int)(nBuffRemainingFrames + nItemDuration) > 0) {
-              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pActiveStatList, eUnitStat, (nCurStatVal * nBuffRemainingFrames + nStatScaled) / (int)(nBuffRemainingFrames + nItemDuration), 0);
+            if (nRemainingFrames + nDuration > 0) {
+              D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, eUnitStat, nScaledValue / (nRemainingFrames + nDuration), 0);
             }
+
+            bApplied = TRUE;
           }
-
-          bApplied = 1;
         }
       }
     }
 
     if (bHpModified && pUnit && pUnit->eUnitType == UNIT_PLAYER) {
-      uint8_t nHpPercent128;
-      nHpPercent128 = PLAYER::PlayerModes::PLRMODES_GetHpPercent128(pUnit);
+      const uint8_t nHpPercent128 = PLAYER::PlayerModes::PLRMODES_GetHpPercent128(pUnit);
       UNIT::SUnitMsg::UnitQueuePacket0xAB(pUnit, nHpPercent128);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_last_sent_hp_pct, (uint32_t)nHpPercent128, 0);
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_last_sent_hp_pct, nHpPercent128, 0);
     }
 
     return bApplied;

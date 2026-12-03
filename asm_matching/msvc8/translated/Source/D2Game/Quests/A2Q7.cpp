@@ -13,6 +13,7 @@
 #include "Source/Fog/Fog.h"
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -197,59 +198,34 @@ void __fastcall Q15_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 // Q15 (Act2Guard4Gossip / Jerhyn gossip) primary dialog-select handler for Jerhyn (NPC 0x179). Chooses which gossip text to play based on Radament's Lair progress: if the Jerhyn-spoke record is unset and Radament is done/in-progress it picks a "post-Radament" line; otherwise a generic seeded line. Read-only on quest records (only Gets); advances the player RNG seed when speaking. Drives Jerhyn's act-progression chatter, not a real quest.
 // 1.14d mac: 0022a700
 void __fastcall Q15_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    uint32_t DVar1;
-    D2QuestDataStrc* pRadamentsQuestData;
-    uint32_t nLineIndex;
-    uint32_t nSeedLowTmp;
-    D2UnitStrc* pPlayer;
-    if (!pQuestArgs->pTarget) {
-      return;
-    }
-    if (pQuestArgs->pTarget->nClassId != 0x179) {
+    if (!pQuestArgs->pTarget || D2Common::Units::GetClassIdInline(pQuestArgs->pTarget) != 0x179) {
       return;
     }
 
-    ::SGAMEDATA* pGame;
-    pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData;
-    pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer;
-    pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL bQuestState;
-    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_Act2Guard4Gossip, QUESTSTATE_Completed);
-    if (!bQuestState) {
-      int nQuestRecordState;
-      /* GetQuestState(QUEST_RadamentsLair=0x9, Completed=0) -> Radament done gates
-                         the "post-Radament" Jerhyn dialog */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_Completed);
-      /* GetQuestState(QUEST_RadamentsLair=0x9, JustCompleted=0xd) -> also counts
-                         Radament as done for the gate */ /* GetQuestState(QUEST_RadamentsLair=0x9, RewardAwaits=1) -> Radament reward
-                         pending also satisfies the gate */ /* QUEST_GetQuestRecordState(QUEST_RadamentsLair=0x9, 0xd=JustCompleted) ->
-                         game-wide check that Radament was just completed */ if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_JustCompleted) , bQuestState != 0) || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_RewardAwaits) , bQuestState != 0) || (nQuestRecordState = QUEST_GetQuestRecordState(pQuestArgs->pGame, QUEST_RadamentsLair, 0xd) , nQuestRecordState != 0)) {
-        pPlayer = pQuestArgs->pPlayer;
-        nSeedLowTmp = pPlayer->sSeed.nSeedLow;
-        goto pick_random_gossip;
-      }
-
-      pRadamentsQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_RadamentsLair);
-      if (pRadamentsQuestData && pRadamentsQuestData->bIsNotIntroduction == '\0') {
-        nLineIndex = D2Common::Seed::UNIT_GetModuloFromSeed(&pQuestArgs->pPlayer->sSeed, 3);
-        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x179, nLineIndex + 2);
+    ::SGAMEDATA* pGame = pQuestArgs->pGame;
+    D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+    if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_Act2Guard4Gossip, QUESTSTATE_Completed)) {
+      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_Completed)
+          || D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_JustCompleted)
+          || D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_RewardAwaits)
+          || QUEST_GetQuestRecordState(pQuestArgs->pGame, QUEST_RadamentsLair, 0xd)) {
+        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x179, D2_SeedRoll(&pQuestArgs->pPlayer->sSeed) % 3 + 2);
         return;
       }
 
-      bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_Act2Guard4Gossip, QUESTSTATE_JustCompleted);
-      if (!bQuestState) {
-        nLineIndex = D2Common::Seed::UNIT_GetModuloFromSeed(&pQuestArgs->pPlayer->sSeed, 2);
-        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x179, nLineIndex);
+      D2QuestDataStrc* pRadamentsQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_RadamentsLair);
+      if (pRadamentsQuestData && !pRadamentsQuestData->bIsNotIntroduction) {
+        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x179, D2Common::Seed::UNIT_GetModuloFromSeed(&pQuestArgs->pPlayer->sSeed, 3) + 2);
+        return;
+      }
+
+      if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_Act2Guard4Gossip, QUESTSTATE_JustCompleted)) {
+        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x179, D2Common::Seed::UNIT_GetModuloFromSeed(&pQuestArgs->pPlayer->sSeed, 2));
         return;
       }
     }
 
-    pPlayer = pQuestArgs->pPlayer;
-    nSeedLowTmp = pPlayer->sSeed.nSeedLow;
-    pick_random_gossip:
-    DVar1 = D2_SeedRoll(&pPlayer->sSeed);
-    AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x179, DVar1 % 3 + 2);
+    AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x179, D2_SeedRoll(&pQuestArgs->pPlayer->sSeed) % 3 + 2);
 }
 
 // Q15 (Act2Guard4Gossip) state-8 handler: empty stub. No behavior.

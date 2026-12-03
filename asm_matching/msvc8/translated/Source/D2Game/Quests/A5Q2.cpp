@@ -244,54 +244,36 @@ void __fastcall Q32_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     0x20313372
 }; D2_STATIC_GUARD(gdwQuestCallbackAddressQ32, "D2Game::Quests::QUESTS::A5Q2::Q32_Callback00_NpcActivate::gdwQuestCallbackAddressQ32");
 
-    int nNPCClassId;
-    uint32_t nGossipLineIdx;
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-    BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
-    if (!pQuestArgs->pTarget) {
-      nNPCClassId = -1;
-    } else {
-      nNPCClassId = pQuestArgs->pTarget->nClassId;
+    D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+    const BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+    const BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
+    const int nNPCClassId = D2Common::Units::GetClassIdInline(pQuestArgs->pTarget);
+    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits)) {
+      AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNPCClassId, 3);
+      return;
+    }
+    if (QUEST_HasPlayerParticipated(pQuestData, D2Common::Units::GetGUIDInline(pQuestArgs->pPlayer)) == 1) {
+      AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNPCClassId, 4);
+      return;
+    }
+    if (bCompleted == 1) {
+      return;
     }
 
-    BOOL bRewardAwaits = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
-    if (bRewardAwaits) {
-      nGossipLineIdx = 3;
-    } else {
-      int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID;
-      bRewardAwaits = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
-      if (bRewardAwaits == 1) {
-        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNPCClassId, 4);
-        return;
-      }
-      if (bCompleted == 1) {
-        return;
-      }
-      if (pQuestData->nStateFlag >= 4 && !bJustCompleted) {
-        return;
-      }
-      if (pQuestData->bIsNotIntroduction == '\0') {
-        return;
-      }
+    const uint8_t nStateFlag = pQuestData->nStateFlag;
+    if (nStateFlag >= 4 && !bJustCompleted || !pQuestData->bIsNotIntroduction) {
+      return;
+    }
 
-      nGossipLineIdx = gdwQuestCallbackAddressQ32[pQuestData->nStateFlag];
-      if (nGossipLineIdx == 2 && nNPCClassId == 0x203) {
-        bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RescueOnMountArreat, QUESTSTATE_Step0x04);
-        if (bCompleted) {
-          AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x203, 5);
-          return;
-        }
-      } else {
-        if (nGossipLineIdx == -1) {
-          return;
-        }
-        if (nGossipLineIdx >= 0xc) {
-          return;
-        }
+    const uint32_t nGossipLineIdx = gdwQuestCallbackAddressQ32[nStateFlag];
+    if (nGossipLineIdx == 2 && nNPCClassId == 0x203) {
+      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RescueOnMountArreat, QUESTSTATE_Step0x04)) {
+        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x203, 5);
+        return;
       }
+    } else if (nGossipLineIdx == -1 || nGossipLineIdx >= 0xc) {
+      return;
     }
 
     AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNPCClassId, nGossipLineIdx);

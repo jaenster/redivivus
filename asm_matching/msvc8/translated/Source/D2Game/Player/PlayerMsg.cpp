@@ -2777,31 +2777,27 @@ eD2ServerIncomingStatus __fastcall SCMD_0x19_PickUpToCursor(::SGAMEDATA * pGame,
 // Cursor item to body location (1-10). Handles weapon swap, sockets.
 // 1.14d mac: 00201434
 eD2ServerIncomingStatus __fastcall SCMD_0x1A_EquipItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2GSPacketClt0x1A_EquipItem * pPacket, uint32_t nSize) {
-    uint32_t nBodyLoc;
     if (nSize != 9) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    DWORD dwItemGUID = pPacket->dwItemGUID;
-    nBodyLoc = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&nBodyLoc + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)(char)pPacket->dwBodyLoc);
-    eD2ServerIncomingStatus eVar1 = vc8_thiscall(SERVER_IsItemOnCursor)(pGame, pUnit, dwItemGUID);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    const DWORD dwItemGUID = pPacket->dwItemGUID;
+    const uint8_t nBodyLoc = (uint8_t)pPacket->dwBodyLoc;
+    const eD2ServerIncomingStatus eCursorStatus = vc8_thiscall(SERVER_IsItemOnCursor)(pGame, pUnit, dwItemGUID);
+    if (eCursorStatus != SERVERSTATUS_OK) {
+      return eCursorStatus;
     }
-    eVar1 = PLRMSG_CheckBodyLoc(nBodyLoc & 0xff);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return eVar1;
-    }
-
-    BOOL nEquipResult = 0;
-    BOOL nEquipOk = ITEMS::ItemMode::SERVER_EquipItemToBodyLoc(pGame, pUnit, dwItemGUID, (eD2BodyLoc)nBodyLoc, 0, &nEquipResult);
-    if (!nEquipOk && nEquipResult) {
-      UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
-      return SERVERSTATUS_BAD_PARAMS;
+    if (PLRMSG_CheckBodyLoc(nBodyLoc) != SERVERSTATUS_OK) {
+      return SERVERSTATUS_BAD_DATA;
     }
 
-    eVar1 = SERVERSTATUS_OK;
-    return (eD2ServerIncomingStatus)eVar1;
+    BOOL bFailed = 0;
+    if (ITEMS::ItemMode::SERVER_EquipItemToBodyLoc(pGame, pUnit, dwItemGUID, (eD2BodyLoc)nBodyLoc, 0, &bFailed) || !bFailed) {
+      return SERVERSTATUS_OK;
+    }
+
+    UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
+    return SERVERSTATUS_BAD_PARAMS;
 }
 
 // C->S 0x1B Unequip Item (9 bytes)
