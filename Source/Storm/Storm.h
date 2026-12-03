@@ -370,8 +370,7 @@ struct D2SevtTypeEntryStrc {
 #ifndef D2_DEFINED_D2Sha1ContextStrc
 #define D2_DEFINED_D2Sha1ContextStrc
 struct D2Sha1ContextStrc {
-    /* 0x00 */ uint32_t nBitCountLow; // message length in bits, low dword
-    /* 0x04 */ uint32_t nBitCountHigh; // message length in bits, high dword
+    /* 0x00 */ uint64_t qwBitCount; // message length in bits; Sha1_Append adds to it with add/adc (00425def)
     /* 0x08 */ uint32_t aState[5]; // H0..H4; Sha1_Initialize stores 0x67452301..0xc3d2e1f0
     /* 0x1C */ uint8_t aBuffer[64]; // partial 64-byte block; Sha1_Append buffers at ctx+0x1c
     /* 0x5C */ uint32_t dwUnknown5C;
@@ -1199,7 +1198,7 @@ void __thiscall Sha1_Append(struct D2Sha1ContextStrc * pCtx, uint8_t * pData, ui
 // Storm SBig SHA-1 implementation - init, update, and finalize functions
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1Final. Oracle ".Finalize__4Sha1FPUc" @100a2ae0 = Finalize(unsigned char*). Basis: this+1 arg in both; sole callee is Sha1_Append / Sha1::Append in both; both emit the 8-byte big-endian bit length and then the 5 state words.
-int __thiscall Sha1_Finalize(struct D2Sha1ContextStrc * pCtx, uint8_t * pDigest);
+void __thiscall Sha1_Finalize(struct D2Sha1ContextStrc * pCtx, uint8_t * pDigest);
 } // namespace Storm::Source::SSignature
 namespace Storm::Source::SSTR {
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.

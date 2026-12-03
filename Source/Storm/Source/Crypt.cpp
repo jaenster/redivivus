@@ -142,8 +142,7 @@ static void * keep_00425830 = (0 ? (Unreferenced_00425830(*(uint32_t * *)0, *(ui
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1Init. Oracle ".Initialize__4Sha1Fv" @100a2e60. Basis: both take only 'this'; both write count[0]=count[1]=0 then the five SHA-1 IV words 0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0 at +8..+0x18 (the PPC builds the same five constants with lis/addi pairs). SHA-1 confirmed by constant, not by name.
 void __fastcall Sha1_Initialize(D2Sha1ContextStrc * pCtx) {
-    pCtx->nBitCountLow = 0;
-    pCtx->nBitCountHigh = 0;
+    pCtx->qwBitCount = 0;
     pCtx->aState[0] = 0x67452301;
     pCtx->aState[1] = 0xefcdab89;
     pCtx->aState[2] = 0x98badcfe;
@@ -155,45 +154,31 @@ void __fastcall Sha1_Initialize(D2Sha1ContextStrc * pCtx) {
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1Update. Oracle ".Append__4Sha1FPCvUl" @100a2c10 = Append(const void*, unsigned long). Basis: this+2 args in both; sole callee is Sha1_Pump / Sha1::Pump in both; both update a 64-bit bit counter by (len<<3) with carry before buffering.
 void __thiscall Sha1_Append(D2Sha1ContextStrc * pCtx, uint8_t * pData, uint32_t nLen) {
-    uint8_t* pCursor;
-    uint32_t dwBitsLow = (uint32_t)((uint64_t)nLen * 8);
-    uint32_t nBufIndex = pCtx->nBitCountLow >> 3 & 0x3f;
-    uint32_t dwOldCount = pCtx->nBitCountLow;
-    pCtx->nBitCountLow += dwBitsLow;
-    pCtx->nBitCountHigh = pCtx->nBitCountHigh + (int)((uint64_t)nLen * 8 >> 0x20) + (uint32_t)((uint32_t)((uint32_t)dwOldCount + (uint32_t)dwBitsLow) < (uint32_t)dwOldCount);
-    pCursor = pData;
+    uint32_t nBufIndex = (uint32_t)pCtx->qwBitCount >> 3 & 0x3f;
+    pCtx->qwBitCount += (uint64_t)nLen << 3;
     if (nBufIndex) {
       nLen += nBufIndex;
-      pCursor = pData - nBufIndex;
-      if (nLen < 0x40) {
-        for (; nBufIndex < nLen; nBufIndex++) {
-          pCtx->aBuffer[nBufIndex] = pCursor[nBufIndex];
+      pData -= nBufIndex;
+      if (nLen >= sizeof(pCtx->aBuffer)) {
+        for (; nBufIndex < sizeof(pCtx->aBuffer); nBufIndex++) {
+          pCtx->aBuffer[nBufIndex] = pData[nBufIndex];
         }
 
-        return;
-      }
-
-      for (; nBufIndex < sizeof(pCtx->aBuffer); nBufIndex++) {
-        pCtx->aBuffer[nBufIndex] = pCursor[nBufIndex];
-      }
-
-      Sha1_Pump(pCtx->aState, pCtx->aBuffer);
-      nLen -= sizeof(pCtx->aBuffer);
-      pCursor += sizeof(pCtx->aBuffer);
-      nBufIndex = 0;
-    }
-    if (nLen >= 0x40) {
-      uint32_t nBlocks = nLen >> 6;
-      do {
-        Sha1_Pump(pCtx->aState, pCursor);
+        Sha1_Pump(pCtx->aState, pCtx->aBuffer);
         nLen -= sizeof(pCtx->aBuffer);
-        pCursor += sizeof(pCtx->aBuffer);
-        nBlocks--;
-      } while (nBlocks);
+        pData += sizeof(pCtx->aBuffer);
+        nBufIndex = 0;
+      }
+    }
+
+    while (nLen >= sizeof(pCtx->aBuffer)) {
+      Sha1_Pump(pCtx->aState, pData);
+      nLen -= sizeof(pCtx->aBuffer);
+      pData += sizeof(pCtx->aBuffer);
     }
 
     for (; nBufIndex < nLen; nBufIndex++) {
-      pCtx->aBuffer[nBufIndex] = pCursor[nBufIndex];
+      pCtx->aBuffer[nBufIndex] = pData[nBufIndex];
     }
 }
 
@@ -216,7 +201,7 @@ void __fastcall Unreferenced_00425ee0(int nValue, uint8_t * pBytes) {
 // Storm SBig SHA-1 implementation - init, update, and finalize functions
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1Final. Oracle ".Finalize__4Sha1FPUc" @100a2ae0 = Finalize(unsigned char*). Basis: this+1 arg in both; sole callee is Sha1_Append / Sha1::Append in both; both emit the 8-byte big-endian bit length and then the 5 state words.
-int __thiscall Sha1_Finalize(D2Sha1ContextStrc * pCtx, uint8_t * pDigest) {
+void __thiscall Sha1_Finalize(D2Sha1ContextStrc * pCtx, uint8_t * pDigest) {
     // Static local variables (originally global data)
     static uint8_t gaSha1PaddingBlock[64] = {
     0x80,
@@ -286,32 +271,21 @@ int __thiscall Sha1_Finalize(D2Sha1ContextStrc * pCtx, uint8_t * pDigest) {
 }; D2_STATIC_GUARD(gaSha1PaddingBlock, "Storm::Source::SSignature::Sha1_Finalize::gaSha1PaddingBlock");
 
     uint8_t abyBitLength[8];
-    uint32_t dwStateWord;
-    uint32_t dwCountLow = pCtx->nBitCountLow;
-    uint32_t dwCountHigh = pCtx->nBitCountHigh;
-    abyBitLength[7] = (uint8_t)dwCountLow;
-    abyBitLength[6] = (uint8_t)(dwCountLow >> 8);
-    abyBitLength[5] = (uint8_t)(dwCountLow >> 0x10);
-    abyBitLength[4] = (uint8_t)(dwCountLow >> 0x18);
-    abyBitLength[0] = (uint8_t)(dwCountHigh >> 0x18);
-    abyBitLength[3] = (uint8_t)dwCountHigh;
-    abyBitLength[2] = (uint8_t)(dwCountHigh >> 8);
-    abyBitLength[1] = (uint8_t)(dwCountHigh >> 0x10);
-    Sha1_Append(pCtx, gaSha1PaddingBlock, (-(pCtx->nBitCountLow >> 3) - 9 & 0x3f) + 1);
-    Sha1_Append(pCtx, abyBitLength, 8);
-    uint32_t* pStateCursor = pCtx->aState;
-    uint8_t* pDigestCursor = pDigest + 1;
-    for (int nWordsLeft = 0; nWordsLeft < 5; nWordsLeft++) {
-      dwStateWord = *pStateCursor;
-      pDigestCursor[2] = (uint8_t)dwStateWord;
-      pDigestCursor[1] = (uint8_t)(dwStateWord >> 8);
-      *pDigestCursor = (uint8_t)(dwStateWord >> 0x10);
-      pDigestCursor[-1] = (uint8_t)(dwStateWord >> 0x18);
-      pStateCursor++;
-      pDigestCursor += sizeof(*pStateCursor);
+    uint64_t qwBitCount = pCtx->qwBitCount;
+    for (int nByte = sizeof(abyBitLength) - 1; nByte >= 0; nByte--) {
+      abyBitLength[nByte] = (uint8_t)qwBitCount;
+      qwBitCount >>= 8;
     }
 
-    return dwStateWord >> 0x18;
+    Sha1_Append(pCtx, gaSha1PaddingBlock, (0x37 - ((uint32_t)pCtx->qwBitCount >> 3) & 0x3f) + 1);
+    Sha1_Append(pCtx, abyBitLength, 8);
+    for (int nWord = 0; nWord < 5; nWord++) {
+      uint32_t dwStateWord = pCtx->aState[nWord];
+      for (int nByte = 3; nByte >= 0; nByte--) {
+        pDigest[nWord * 4 + nByte] = (uint8_t)dwStateWord;
+        dwStateWord >>= 8;
+      }
+    }
 }
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
