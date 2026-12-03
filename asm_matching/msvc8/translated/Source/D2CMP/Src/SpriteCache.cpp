@@ -1136,11 +1136,11 @@ static void SPRITECACHE_RemoveFromLRU(D2GfxMemoryStrc * pGfxMemory, D2SpriteCach
 
 // Counts the LRU cache blocks whose async load has not completed (ASYNCDATA_IsComplete == 0); halts on a block with no pAsyncData.
 // It frees nothing, it only counts (returns nPendingCount).
-int32_t __stdcall SPRITECACHE_CountPendingLoads() {
+uint32_t __stdcall SPRITECACHE_CountPendingLoads() {
     uint32_t bIsComplete;
     D2SpriteCacheEntryStrc* pLruEntry;
     D2CelCacheBlockStrc* pCacheBlock;
-    int32_t nPendingCount = 0;
+    uint32_t nPendingCount = 0;
     if (D2GfxMemoryStrc_0089db60.pPriorityLruHead) {
       D2AsyncData_Line0x128* pAsyncData;
       nPendingCount = 0;
