@@ -162,8 +162,6 @@ static void MINIPANEL_CalculateButtonPositions(int32_t bIsExpansion) {
 
 // 1.14d mac: 000db05c
 void __stdcall MINIPANEL_DrawAllButtons(int32_t bVisible) {
-    D2GfxDataStrc sGfxData2;
-    D2GfxDataStrc sGfxData;
     int nButtonCount = 8;
     if (!bVisible) {
       return;
@@ -172,28 +170,21 @@ void __stdcall MINIPANEL_DrawAllButtons(int32_t bVisible) {
       nButtonCount = 7;
     }
 
-    int nButtonIndex = 0;
-    if (!nButtonCount) {
-      return;
-    }
-
-    do {
-      D2GfxDataStrc* pGfxData;
+    for (int nButtonIndex = 0; nButtonIndex < nButtonCount; nButtonIndex++) {
       if (gnMiniPanelButtonState[nButtonIndex] == 1) {
+        D2GfxDataStrc sGfxData;
         memset(&sGfxData, 0, sizeof(sGfxData));
-        sGfxData.nFrameNumber = gnMiniPanelButtonState6[nButtonIndex] + 1;
         sGfxData.pDC6 = gpMiniPanelButtonsDC6;
-        pGfxData = &sGfxData;
+        sGfxData.nFrameNumber = gnMiniPanelButtonState6[nButtonIndex] + 1;
+        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnMiniPanelButtonX[nButtonIndex], gnMiniPanelButtonY[nButtonIndex], -1, DRAW_SOLID, nullptr);
       } else {
-        memset(&sGfxData2, 0, sizeof(sGfxData2));
-        sGfxData2.nFrameNumber = gnMiniPanelButtonState6[nButtonIndex];
-        sGfxData2.pDC6 = gpMiniPanelButtonsDC6;
-        pGfxData = &sGfxData2;
+        D2GfxDataStrc sGfxData;
+        memset(&sGfxData, 0, sizeof(sGfxData));
+        sGfxData.pDC6 = gpMiniPanelButtonsDC6;
+        sGfxData.nFrameNumber = gnMiniPanelButtonState6[nButtonIndex];
+        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnMiniPanelButtonX[nButtonIndex], gnMiniPanelButtonY[nButtonIndex], -1, DRAW_SOLID, nullptr);
       }
-
-      D2gfx::D2GFX::D2GFX_DrawImage(pGfxData, gnMiniPanelButtonX[nButtonIndex], gnMiniPanelButtonY[nButtonIndex], -1, DRAW_SOLID, nullptr);
-      nButtonIndex++;
-    } while (nButtonIndex < nButtonCount);
+    }
 }
 
 BOOL __stdcall IsLeftScreenOpen() {
