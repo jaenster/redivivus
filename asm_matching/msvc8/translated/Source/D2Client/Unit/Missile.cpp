@@ -299,12 +299,12 @@ void __fastcall MISSILE_InitializeVisual(D2UnitStrc * pUnit, intptr_t pSourceUni
 
     int32_t nAnimOffset = 0;
     if (pMissileTxt->CltParam2 > 0) {
-      nRandFrame = D2Common::Seed::UNIT_GetModuloFromSeed((D2SeedStrc*)(pSourceUnit + 0x20), pMissileTxt->CltParam2);
+      nRandFrame = D2Common::Seed::UNIT_GetModuloFromSeed(&((D2UnitStrc*)pSourceUnit)->sSeed, pMissileTxt->CltParam2);
       nAnimOffset = nRandFrame - pMissileTxt->CltParam2 / 2;
     }
 
     Engine::Particle::SetPosVectorShifted(pUnit, 0, 0, nAnimOffset);
-    D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pUnit->pPath.pDynamicPath, D2Common::PATH::DynamicPath::GetDirection(*(D2DynamicPathStrc**)(pSourceUnit + 0x2c)));
+    D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pUnit->pPath.pDynamicPath, D2Common::PATH::DynamicPath::GetDirection(((D2UnitStrc*)pSourceUnit)->pPath.pDynamicPath));
     D2Common::PATH::DynamicPath::SetUnsetFlags0x40(pUnit->pPath.pDynamicPath, 0);
     nRandFrame = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, (uint32_t)pMissileTxt->AnimLen);
     pUnit->nGfxCurrentFrame = nRandFrame << 8;
