@@ -1575,28 +1575,18 @@ void __fastcall NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(D2ClientStrc * pClient
 // 1.14d mac: 001b3013
 void __fastcall NET_D2GS_SERVER_Send_0x3F_SETSPELLICON(D2ClientStrc * pClient, D2UnitStrc * pUnit, uint8_t nItemSlot, BOOL bUseUnitGUID, int32_t nParam, uint16_t nSkillId) {
     D2GSPacketSrv0x3F tPacket;
-    uint32_t dwUnitGUID;
-    dwUnitGUID = 0;
-    *(uint16_t*)(char*)&tPacket.nUnitGUID = 0;
-    *(uint16_t*)((char*)&tPacket.nUnitGUID + 2) = 0;
+    memset(&tPacket, 0, sizeof(tPacket));
     tPacket.nPacketId = 0x3f;
     if (bUseUnitGUID) {
       tPacket.nItemSlot = 0xff;
-      if (pUnit) {
-        dwUnitGUID = pUnit->nUnitGUID;
-      }
+      tPacket.nUnitGUID = pUnit ? pUnit->nUnitGUID : 0;
     } else {
       tPacket.nItemSlot = nItemSlot;
-      if (!pUnit) {
-        goto write_skill_and_send;
+      if (pUnit) {
+        tPacket.nUnitGUID = pUnit->nUnitGUID;
       }
-
-      dwUnitGUID = pUnit->nUnitGUID;
     }
 
-    *(uint16_t*)(char*)&tPacket.nUnitGUID = (uint16_t)dwUnitGUID;
-    *(uint16_t*)((char*)&tPacket.nUnitGUID + 2) = (uint16_t)(dwUnitGUID >> 0x10);
-    write_skill_and_send:
     tPacket.nSkillId = nSkillId;
     SCMD_QueuePacketForClient(pClient, &tPacket.nPacketId, 8);
 }
