@@ -828,10 +828,7 @@ static void __stdcall PLAYER_ApplyGoldPenaltyOnDeath(::SGAMEDATA * pGame, D2Unit
     int nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_gold, 0);
     int nBankGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_goldbank, 0);
     int nTotalGold = nBankGold + nGold;
-    int nLevelCap = nLevel;
-    if (nLevel >= 20) {
-      nLevelCap = 20;
-    }
+    const int nLevelCap = nLevel < 20 ? nLevel : 20;
 
     int nMinGold = nLevel * 500;
     int nGoldLost = nLevelCap * nTotalGold / 100;

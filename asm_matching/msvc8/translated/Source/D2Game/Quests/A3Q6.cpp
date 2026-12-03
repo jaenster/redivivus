@@ -309,102 +309,75 @@ void __fastcall Q23_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2Que
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q6.cpp
 // 1.14d mac: 002331dc
 void __fastcall Q23_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    D2UnitDataPlayerStrc* pPlayerData;
-    BOOL bQuestStateFlag;
-    int nLamEsenDone;
-    int32_t nEventId;
-    bool bBroadcastedState3;
-    uint32_t nJournalStringId;
-    ::SGAMEDATA* pGame;
-    int nLamEsenDone2;
-    nLamEsenDone2 = pQuestArgs->sQuestArgs.sLevelChange.nNewLevel;
+    const int nNewLevel = pQuestArgs->sQuestArgs.sLevelChange.nNewLevel;
     if (pQuestArgs->sQuestArgs.sLevelChange.nOldLevel == 0x4b) {
-      D2BitBufferStrc* pBitBuffer;
       QUESTGUID_RemovePlayerFromQuest(pQuestData, pQuestArgs);
       if (pQuestData->nStateFlag > 1 && pQuestData->nStateFlag <= 3) {
-        pGame = pQuestArgs->pGame;
-        pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-        pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-        /* GetQuestState(nQuestIdReal=Guardian, Completed=0): bail if quest done */ bQuestStateFlag = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-        if (bQuestStateFlag == 1) {
+        ::SGAMEDATA* pGame = pQuestArgs->pGame;
+        D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+        if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed) == 1) {
+          return;
+        }
+        if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x11) == 1) {
           return;
         }
 
-        /* GetQuestState(nQuestIdReal=Guardian, Step0x11=0x0b): bail if quest already
-                         finalized */ bQuestStateFlag = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x11);
-        if (bQuestStateFlag == 1) {
-          return;
-        }
         if (pQuestData->nStateFlagPrev < 3) {
-          pQuestData->nQuestPacketFlags = '\0';
+          pQuestData->nQuestPacketFlags = 0;
           QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)Q23_PlayerNotifyCompleted, 0);
         }
 
-        nLamEsenDone = QUEST_GetQuestRecordState(pQuestArgs->pGame, QUEST_LamEsensTome, 0xd);
-        if (nLamEsenDone == 1) {
-          nJournalStringId = 0x16c;
-          nEventId = 4;
+        if (QUEST_GetQuestRecordState(pQuestArgs->pGame, QUEST_LamEsensTome, 0xd) == 1) {
+          QUEST_SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q6.cpp", 0x16c);
         } else {
-          nJournalStringId = 0x170;
-          nEventId = 5;
+          QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q6.cpp", 0x170);
         }
 
-        QUEST_SetStateFlag(pQuestData, nEventId, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q6.cpp", nJournalStringId);
         UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q23_PlayerUpdateGuardianSteps);
       }
     }
-    if (nLamEsenDone2 >= 0x62 && pQuestData->bIsNotIntroduction != '\0' && !pQuestData->nStateFlag) {
+
+    if (nNewLevel >= 0x62 && pQuestData->bIsNotIntroduction && !pQuestData->nStateFlag) {
       pQuestData->nStateFlag = 1;
       pQuestData->sStateFunctions.fpQuestStateHandler[2] = Q23_Callback02_NpcDeactivate;
     }
-    if (nLamEsenDone2 == 100) {
-      bBroadcastedState3 = false;
+
+    if (nNewLevel == 100) {
+      BOOL bUpdate = FALSE;
       if (pQuestData->nStateFlagPrev == 2 || !pQuestData->nStateFlagPrev) {
-        pQuestData->nQuestPacketFlags = '\0';
+        pQuestData->nQuestPacketFlags = 0;
         QUEST_SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)Q23_PlayerNotifyCompleted, 1);
-        bBroadcastedState3 = true;
+        bUpdate = TRUE;
       }
-      if (pQuestData->nStateFlag != 1) {
-        if (!bBroadcastedState3) {
-          return;
+
+      if (pQuestData->nStateFlag == 1) {
+        if (QUEST_GetQuestRecordState(pQuestArgs->pGame, QUEST_LamEsensTome, 0xd) == 1) {
+          QUEST_SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q6.cpp", 400);
+        } else {
+          QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q6.cpp", 0x194);
         }
-
-        goto sync_player_steps;
+        bUpdate = TRUE;
       }
 
-      nLamEsenDone2 = QUEST_GetQuestRecordState(pQuestArgs->pGame, QUEST_LamEsensTome, 0xd);
-      if (nLamEsenDone2 == 1) {
-        nJournalStringId = 400;
-        nEventId = 4;
-      } else {
-        nJournalStringId = 0x194;
-        nEventId = 5;
+      if (bUpdate) {
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q23_PlayerUpdateGuardianSteps);
       }
-    } else {
-      if (nLamEsenDone2 != 0x66) {
-        return;
-      }
+    } else if (nNewLevel == 0x66) {
       if (pQuestData->nStateFlagPrev != 4) {
-        pQuestData->nQuestPacketFlags = '\0';
+        pQuestData->nQuestPacketFlags = 0;
         QUEST_SetStateAndBroadcast(pQuestData, 4, nullptr, (::fpExecuteOnUnitFunction)Q23_PlayerNotifyCompleted, 1);
       }
-      if (pQuestData->nStateFlag == 4 || pQuestData->nStateFlag == 5) {
-        goto sync_player_steps;
+
+      if (pQuestData->nStateFlag != 4 && pQuestData->nStateFlag != 5) {
+        if (QUEST_GetQuestRecordState(pQuestArgs->pGame, QUEST_LamEsensTome, 0xd) == 1) {
+          QUEST_SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q6.cpp", 0x1aa);
+        } else {
+          QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q6.cpp", 0x1ae);
+        }
       }
 
-      nLamEsenDone2 = QUEST_GetQuestRecordState(pQuestArgs->pGame, QUEST_LamEsensTome, 0xd);
-      if (nLamEsenDone2 == 1) {
-        nJournalStringId = 0x1aa;
-        nEventId = 4;
-      } else {
-        nJournalStringId = 0x1ae;
-        nEventId = 5;
-      }
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q23_PlayerUpdateGuardianSteps);
     }
-
-    QUEST_SetStateFlag(pQuestData, nEventId, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q6.cpp", nJournalStringId);
-    sync_player_steps:
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q23_PlayerUpdateGuardianSteps);
 }
 
 // [The Guardian (Q23)] Quest-state handler slot[0xb]: handles the actual Mephisto-quest acceptance &

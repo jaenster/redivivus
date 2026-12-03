@@ -250,58 +250,28 @@ using ::D2Common::Units::GetAnimModeInline;
 // Picks a random walkable tile within ±20 units of the monster's current position. Iterates up to 10 times drawing from the unit's RNG seed; for each candidate (x,y) checks collision via CheckCollision_BlockAll_Type. On first clear tile writes it to DynamicPath SP1 (waypoint) and returns 1; returns 0 if no clear tile found or room is null.
 // 1.14d mac: 0025c5e8
 BOOL __fastcall MONSTERAI_FindRandomWalkPoint(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills nSkillId, int32_t nSubSkill) {
-    eCollisionFlags eCollisionResult;
-    int nUnitY;
-    int nUnitX;
-    uint64_t nSeedCalc;
-    int nX;
-    int nY;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nUnitX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nUnitX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nUnitX = 0;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nUnitY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nUnitY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nUnitY = 0;
-    }
-
-    D2SeedStrc* pDVar1 = &pUnit->sSeed;
-    if (!pDVar1) {
+    const int nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    const int nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    D2SeedStrc* pSeed = &pUnit->sSeed;
+    if (!pSeed) {
       return 0;
     }
 
-    eD2CollisionShapeType nType = D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit);
-    int32_t eCollisionFlag = D2Common::PATH::DynamicPath::GetCollisionType(pUnit->pPath.pDynamicPath);
-    int nRetryCount = 0;
-    do {
-      D2SeedStrc DVar2;
-      nSeedCalc = (uint64_t)pDVar1->nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
-      nX = (int)((uint32_t)nSeedCalc % 0x28) - 0x14 + nUnitX;
-      DVar2 = D2_SEED_NEXT_VAL(nSeedCalc);
-      *pDVar1 = DVar2;
-      nY = DVar2.nSeedLow % 0x28 - 0x14 + nUnitY;
-      eCollisionResult = D2Common::Collision::CheckCollision_BlockAll_Type(pRoom, nX, nY, nType, eCollisionFlag);
-      if (eCollisionResult == COLLIDE_NONE) {
+    const eD2CollisionShapeType nType = D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit);
+    const int32_t eCollisionFlag = D2Common::PATH::DynamicPath::GetCollisionType(pUnit->pPath.pDynamicPath);
+    for (int i = 0; i < 10; ++i) {
+      const int nX = nUnitX + D2_SeedRoll(pSeed) % 40 - 20;
+      const int nY = nUnitY + D2_SeedRoll(pSeed) % 40 - 20;
+      if (D2Common::Collision::CheckCollision_BlockAll_Type(pRoom, nX, nY, nType, eCollisionFlag) == COLLIDE_NONE) {
         D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nX, nY);
         return 1;
       }
-
-      nRetryCount++;
-    } while (nRetryCount < 10);
+    }
 
     return 0;
 }

@@ -1241,72 +1241,56 @@ BOOL __fastcall MONMODE_StartAttackOrSkill(::SGAMEDATA * pGame, D2ModeChangeStrc
 // Monster animation-mode tick for the skill-cast frame cycle (called from the game event dispatcher). If no current skill: advances the anim frame, fires a special missile at the action frame (or end-of-cycle), falls back to MONSTER_AttackTarget + DAMAGE_ProcessCombatQueueEntry. If a skill is active and flagged as in-motion (flag bit 0): calls GetTarget + UNITS_ProcessUnitMovement; on reaching the destination (result 2) marks skill flag bit 1, runs SKILLS_PeriodicSkillSpawnAndTimer, and advances the frame at the action point. Otherwise calls SKILLS_PeriodicSkillSpawnAndTimer and advances. Returns 1 normally, 2 at end-of-cycle.
 // 1.14d mac: 001dbebd
 BOOL __fastcall MONMODE_ProcessSkillCast(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    eD2MonsterAnimMode eAnimMode;
-    uint32_t nSkillLevel;
-    uint32_t bAtEndOfCycle;
-    BOOL nFireResult;
-    D2UnitStrc* pTarget;
-    D2SkillStrc* pSkill;
-    pSkill = D2Common::Units::GetCurrentSkill(pUnit);
-    if (!pSkill) {
-      if (!pUnit) {
-        eAnimMode = Death;
-      } else {
-        eAnimMode = pUnit->eAnimMode.eMonsterMode;
-      }
-
-      nSkillLevel = MONSTER_HasAnimModeSequence(pUnit, eAnimMode);
-      if (nSkillLevel) {
-        UNIT::SUnit::UNITS_ProcessUnitMovement(pGame, pUnit);
-        D2Common::Units::AdvanceAnimFrame(pUnit);
-        bAtEndOfCycle = D2Common::Units::IsAtEndOfFrameCycle(pUnit);
-        if (bAtEndOfCycle) {
-          return 2;
-        }
-        if (!pUnit || pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Skill2) {
-          if (pUnit->nActionFrame != 1) {
-            return 1;
+    D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
+    if (pSkill) {
+      const uint32_t dwSkillFlags = D2Common::Skills::SKILL_GetFlags(pSkill);
+      if (dwSkillFlags & 1) {
+        UNIT::SUnit::GetTarget(pGame, pUnit);
+        if (UNIT::SUnit::UNITS_ProcessUnitMovement(pGame, pUnit) == 2) {
+          D2Common::Skills::SKILL_SetFlags(pSkill, dwSkillFlags | 2);
+          SKILLS::SkillsServer::SKILLS_PeriodicSkillSpawnAndTimer(pGame, pUnit);
+          if (D2Common::Units::GetAnimModeInline(pUnit) == eD2PlayerAnimMode_ns::Skill2) {
+            if (pUnit->eUnitFlags >> 6 & 1) {
+              SKILLS::SkillsServer::SKILLS_PeriodicSkillSpawnAndTimer(pGame, pUnit);
+            }
+          } else if (pUnit->nActionFrame == 1) {
+            SKILLS::SkillsServer::SKILLS_PeriodicSkillSpawnAndTimer(pGame, pUnit);
           }
-        } else if (!(pUnit->eUnitFlags >> 6 & 1)) {
+
+          D2Common::Units::AdvanceAnimFrame(pUnit);
           return 1;
         }
       }
 
-      nFireResult = MONSTER_FireSpecialMissile(pGame, pUnit, nSkillLevel);
-      if (!nFireResult) {
-        Monsters::MONSTER_AttackTarget(pUnit, pGame);
-        pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-        if (pTarget) {
-          UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
-        }
-      }
-
+      SKILLS::SkillsServer::SKILLS_PeriodicSkillSpawnAndTimer(pGame, pUnit);
+      D2Common::Units::AdvanceAnimFrame(pUnit);
       return 1;
     }
 
-    uint32_t dwSkillFlags;
-    dwSkillFlags = D2Common::Skills::SKILL_GetFlags(pSkill);
-    if (dwSkillFlags & 1) {
-      int32_t nMovResult;
-      UNIT::SUnit::GetTarget(pGame, pUnit);
-      nMovResult = UNIT::SUnit::UNITS_ProcessUnitMovement(pGame, pUnit);
-      if (nMovResult == 2) {
-        D2Common::Skills::SKILL_SetFlags(pSkill, dwSkillFlags | 2);
-        SKILLS::SkillsServer::SKILLS_PeriodicSkillSpawnAndTimer(pGame, pUnit);
-        if (!pUnit || pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Skill2) {
-          if (pUnit->nActionFrame != 1) {
-            D2Common::Units::AdvanceAnimFrame(pUnit);
-            return 1;
-          }
-        } else if (!(pUnit->eUnitFlags >> 6 & 1)) {
-          goto advance_frame;
+    const uint32_t bHasSequence = MONSTER_HasAnimModeSequence(pUnit, D2Common::Units::GetAnimModeInline(pUnit));
+    if (bHasSequence) {
+      UNIT::SUnit::UNITS_ProcessUnitMovement(pGame, pUnit);
+      D2Common::Units::AdvanceAnimFrame(pUnit);
+      if (D2Common::Units::IsAtEndOfFrameCycle(pUnit)) {
+        return 2;
+      }
+      if (D2Common::Units::GetAnimModeInline(pUnit) == eD2PlayerAnimMode_ns::Skill2) {
+        if (!(pUnit->eUnitFlags >> 6 & 1)) {
+          return 1;
         }
+      } else if (pUnit->nActionFrame != 1) {
+        return 1;
       }
     }
 
-    SKILLS::SkillsServer::SKILLS_PeriodicSkillSpawnAndTimer(pGame, pUnit);
-    advance_frame:
-    D2Common::Units::AdvanceAnimFrame(pUnit);
+    if (!MONSTER_FireSpecialMissile(pGame, pUnit, bHasSequence)) {
+      Monsters::MONSTER_AttackTarget(pUnit, pGame);
+      D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+      if (pTarget) {
+        UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
+      }
+    }
+
     return 1;
 }
 

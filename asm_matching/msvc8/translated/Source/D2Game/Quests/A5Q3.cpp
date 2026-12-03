@@ -816,78 +816,61 @@ void __fastcall Q33_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q3.cpp
 // 1.14d mac: 0023d3c1
 void __fastcall Q33_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    D2UnitDataPlayerStrc* pPlayerData;
-    BOOL bQuestStateResult;
-    ::SGAMEDATA* pGame;
-    D2BitBufferStrc* pQuestRecord;
-    int nNpcIndex;
-    nNpcIndex = pQuestArgs->sQuestArgs.sLevelChange.nNewLevel;
-    int32_t nOldLevel;
-    nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
-    if (nNpcIndex == 0x70) {
-      if (pQuestData->bIsNotIntroduction == '\0' || pQuestData->nStateFlag) {
-        goto check_town_and_temple;
+    const int nNewLevel = pQuestArgs->sQuestArgs.sLevelChange.nNewLevel;
+    const int nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
+    if (nNewLevel == 0x70) {
+      if (pQuestData->bIsNotIntroduction && !pQuestData->nStateFlag) {
+        pQuestData->nStateFlag = 1;
+        Q33_CleanupQuestMonsters(pQuestData);
       }
-
-      pQuestData->nStateFlag = 1;
-    } else {
-      bool bStatePast2;
-      if (nNpcIndex != 0x71 && nNpcIndex != 0x72 || pQuestData->bIsNotIntroduction == '\0') {
-        goto check_town_and_temple;
-      }
-
-      bStatePast2 = 2 < pQuestData->nStateFlag;
-      if (!bStatePast2) {
+    } else if ((nNewLevel == 0x71 || nNewLevel == 0x72) && pQuestData->bIsNotIntroduction) {
+      bool bStateChanged = false;
+      if (pQuestData->nStateFlag <= 2) {
         QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x451);
-      }
-      if (!pQuestData->nStateFlagPrev) {
-        pQuestData->nQuestPacketFlags = '\0';
-        QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q33_NotifyQuestState, 1);
-      } else if (bStatePast2) {
-        goto cleanup_monsters;
+        bStateChanged = true;
       }
 
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q33_UpdateQuestStep);
+      if (!pQuestData->nStateFlagPrev) {
+        pQuestData->nQuestPacketFlags = 0;
+        QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q33_NotifyQuestState, 1);
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q33_UpdateQuestStep);
+      } else if (bStateChanged) {
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q33_UpdateQuestStep);
+      }
+
+      Q33_CleanupQuestMonsters(pQuestData);
     }
 
-    cleanup_monsters:
-    Q33_CleanupQuestMonsters(pQuestData);
-    check_town_and_temple:
-    if (nOldLevel == 0x6d && (QUESTGUID_RemovePlayerFromQuest(pQuestData, pQuestArgs) , pQuestData->nStateFlag == 2)) {
-      pGame = pQuestArgs->pGame;
-      pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-      pQuestRecord = pPlayerData->pQuestRecord[pGame->nDifficulty];
-      bQuestStateResult = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-      if (bQuestStateResult == 1) {
-        return;
-      }
+    if (nOldLevel == 0x6d) {
+      QUESTGUID_RemovePlayerFromQuest(pQuestData, pQuestArgs);
+      if (pQuestData->nStateFlag == 2) {
+        ::SGAMEDATA* pGame = pQuestArgs->pGame;
+        D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+        if (D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Completed) == 1 || D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits) == 1) {
+          return;
+        }
 
-      bQuestStateResult = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
-      if (bQuestStateResult == 1) {
-        return;
-      }
+        QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x46e);
+        if (!pQuestData->nStateFlagPrev) {
+          pQuestData->nQuestPacketFlags = 0;
+          QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q33_NotifyQuestState, 1);
+        }
 
-      QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x46e);
-      if (!pQuestData->nStateFlagPrev) {
-        pQuestData->nQuestPacketFlags = '\0';
-        QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q33_NotifyQuestState, 1);
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q33_UpdateQuestStep);
       }
-
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q33_UpdateQuestStep);
     }
-    if (!(nNpcIndex - 0x79U <= 3 && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag < 5)) {
+
+    if (nNewLevel < 0x79 || nNewLevel > 0x7c || !pQuestData->bIsNotIntroduction || pQuestData->nStateFlag >= 5) {
       return;
     }
 
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q33_SetCannotComplete);
     pQuestData->nStateFlag = 6;
-    D2QuestDataA5Q3Strc* pA1Q3Data = pQuestData->pQuestSpecificData.pA5Q3;
-    pA1Q3Data->nAnyaState = 2;
-    if (pA1Q3Data->nAnyaStateExtra) {
-      return;
+    D2QuestDataA5Q3Strc* pA5Q3Data = pQuestData->pQuestSpecificData.pA5Q3;
+    pA5Q3Data->nAnyaState = 2;
+    if (!pA5Q3Data->nAnyaStateExtra) {
+      pA5Q3Data->nAnyaStateExtra = 1;
     }
-
-    pA1Q3Data->nAnyaStateExtra = 1;
 }
 
 // fpActiveFilter callback for A5Q3 Prison of Ice: decides per-NPC whether a quest interaction icon is shown. Malah (0x201): show if RewardAwaits and Step0x08 not set; hide if Completed or RewardAwaits without active state; show on stateFlag==1; gate on scroll count when stateFlag==4. Frozen Anya monster (0x20f): show only while quest is active (bIsNotIntroduction), stateFlag<=4, and the player does not carry the ice scroll. Rescued Anya (0x200): show if RewardAwaits and Step0x09 not set.

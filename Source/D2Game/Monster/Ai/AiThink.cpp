@@ -352,61 +352,59 @@ uint32_t __fastcall AI_CanSwitchAi(D2UnitStrc * pUnit, D2MonStatsTxt * pMonStats
 // Assigns or switches the active AI function for a monster unit. Validates pGame/pUnit/pMonsterAiGeneral and that nFunctionId < 0x12. If the monster is in STATE_uninterruptable, halts with an error. If the current fpFunction differs from the table entry or there is no secondary function, resets dwArg0/1/2, calls ResetAiGeneralStrc, looks up the new AI entry, runs its fpInit initializer (populating a scratch D2AiParamStrc), then sets fpFunction to fpMain (or AI_Function1_Idle if null). If a valid secondary function exists, installs it instead without reinitializing.
 // 1.14d mac: 001a41b8
 void __fastcall AttachCorrectAiFunctionToMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pMonsterAiGeneral, int32_t nFunctionId) {
-    D2AiListStrc* pAiListEntry;
-    D2UnitStrc* pUnitOrErrCode = pUnit;
-    BOOL bBadCodePtr = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable);
-    if (bBadCodePtr) {
+    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a6);
       exit(-1);
     }
-    if (!(pGame && pUnit && pMonsterAiGeneral && nFunctionId < 0x12 && pUnit->eUnitType == UNIT_MONSTER)) {
+    if (!pGame || !pUnit || !pMonsterAiGeneral || nFunctionId >= 0x12 || D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return;
     }
 
-    int nMonsterClassId = pUnit->nClassId;
+    const int nMonsterClassId = pUnit->nClassId;
     if (nMonsterClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       nFunctionId = 1;
     }
-    if (!pMonsterAiGeneral->fpFunction || (pAiListEntry = MONSTERAI_GetAiFunctionFromTable(pUnit, pMonsterAiGeneral->nFunctionId) , pMonsterAiGeneral->fpFunction != pAiListEntry->fpMain) || !pAiListEntry->fpSecondary) {
-      AI_Main lpfn;
-      pMonsterAiGeneral->nArgs[0] = 0;
-      pMonsterAiGeneral->nArgs[1] = 0;
-      pMonsterAiGeneral->nArgs[2] = 0;
-      Ai::AiGeneral::ResetAiGeneralStrc(pGame, pUnit);
-      pAiListEntry = MONSTERAI_GetAiFunctionFromTable(pUnit, nFunctionId);
-      if (pAiListEntry) {
-        if (pAiListEntry->fpInit) {
-          D2AiParamStrc pAiParam;
-          memset(&pAiParam, 0, sizeof(pAiParam));
-          pAiParam.pMonsterAiGeneral = pMonsterAiGeneral;
-          pAiParam.pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nMonsterClassId);
-          pAiParam.pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nMonsterClassId);
-          if (!pAiParam.pMonStats) {
-            return;
-          }
-          if (!pAiParam.pMonStats2) {
-            return;
-          }
 
-          pAiListEntry->fpInit(pGame, pUnit, &pAiParam);
-        }
-
-        lpfn = pAiListEntry->fpMain;
-        if (!lpfn) {
-          lpfn = AI_Fn1_Idle;
-        }
-
-        /* FARPROC lpfn for IsBadCodePtr */ pMonsterAiGeneral->nFunctionId = nFunctionId;
-        pMonsterAiGeneral->fpFunction = lpfn;
-        bBadCodePtr = IsBadCodePtr((FARPROC)lpfn);
-        if (bBadCodePtr) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), (int32_t)0x1f2);
-          exit(-1);
-        }
+    if (pMonsterAiGeneral->fpFunction) {
+      D2AiListStrc* pCurrentEntry = MONSTERAI_GetAiFunctionFromTable(pUnit, pMonsterAiGeneral->nFunctionId);
+      if (pMonsterAiGeneral->fpFunction == pCurrentEntry->fpMain && pCurrentEntry->fpSecondary) {
+        pMonsterAiGeneral->nFunctionId = nFunctionId;
+        pMonsterAiGeneral->fpFunction = (AI_Main)pCurrentEntry->fpSecondary;
+        return;
       }
-    } else {
-      pMonsterAiGeneral->nFunctionId = nFunctionId;
-      pMonsterAiGeneral->fpFunction = (AI_Main)pAiListEntry->fpSecondary;
+    }
+
+    memset(pMonsterAiGeneral->nArgs, 0, sizeof(pMonsterAiGeneral->nArgs));
+    Ai::AiGeneral::ResetAiGeneralStrc(pGame, pUnit);
+
+    D2AiListStrc* pAiListEntry = MONSTERAI_GetAiFunctionFromTable(pUnit, nFunctionId);
+    if (!pAiListEntry) {
+      return;
+    }
+
+    if (pAiListEntry->fpInit) {
+      D2AiParamStrc sAiParam;
+      memset(&sAiParam, 0, sizeof(sAiParam));
+      sAiParam.pMonsterAiGeneral = pMonsterAiGeneral;
+      sAiParam.pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nMonsterClassId);
+      sAiParam.pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nMonsterClassId);
+      if (!sAiParam.pMonStats || !sAiParam.pMonStats2) {
+        return;
+      }
+
+      pAiListEntry->fpInit(pGame, pUnit, &sAiParam);
+    }
+
+    AI_Main lpfn = pAiListEntry->fpMain;
+    if (!lpfn) {
+      lpfn = AI_Fn1_Idle;
+    }
+
+    pMonsterAiGeneral->nFunctionId = nFunctionId;
+    pMonsterAiGeneral->fpFunction = lpfn;
+    if (IsBadCodePtr((FARPROC)lpfn)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f2);
+      exit(-1);
     }
 }
 

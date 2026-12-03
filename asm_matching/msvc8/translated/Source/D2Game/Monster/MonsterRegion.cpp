@@ -251,66 +251,43 @@ static void __stdcall MONREGION_PopulateMonsterTypes(BOOL bIsNotNormalDifficulty
 // @sourcefile .\MONSTER\MonsterRegion.cpp
 // 1.14d mac: 001dfb23
 void __fastcall AllocMonsterRegion(D2PoolManagerStrc * pMemory, D2MonsterRegionStrc * * pMonsterRegionList, D2SeedStrc * pSeed, int32_t nSeedLow, eD2Difficulty nDifficulty, BOOL bExpansion) {
-    D2LevelsTxt* pLevelTxt;
-    D2MonsterRegionFieldStrc* pMonField;
-    int i;
-    D2MonsterRegionStrc** pMonRegionListEntry;
-    short int nMonLevel;
     D2Common::Seed::InitSeed_Param_666(pSeed, nSeedLow);
-    uint32_t nDifficulty_00 = (uint32_t)nDifficulty;
-    D2DifficultyLevelsTxt* pDiffLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(nDifficulty_00);
-    if (!pDiffLevels) {
+    ++pMonsterRegionList;
+    if (!D2Common::DATATBLS::DataTbls::GetDifficultyLevels(nDifficulty)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83);
       exit(-1);
     }
 
-    {
-      D2MonsterRegionStrc* pMonsterRegion;
-      nSeedLow = 1;
-      if (1 >= D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize) {
-        return;
+    for (int nLevelId = 1; nLevelId < D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize; ++nLevelId) {
+      D2MonsterRegionStrc* pMonsterRegion = D2_NEW_POOL_AT(pMemory, D2MonsterRegionStrc, ".\\MONSTER\\MonsterRegion.cpp", 0x87);
+      memset(pMonsterRegion, 0, sizeof(*pMonsterRegion));
+      D2LevelsTxt* pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(nLevelId);
+      pMonsterRegion->nAct = pLevelTxt->Act;
+      pMonsterRegion->eLevelId = nLevelId;
+      pMonsterRegion->nMonsterDensity = pLevelTxt->MonDen[nDifficulty];
+      pMonsterRegion->nBossMin = pLevelTxt->MonUMin[nDifficulty];
+      pMonsterRegion->nBossMax = pLevelTxt->MonUMax[nDifficulty];
+      pMonsterRegion->nMonWander = pLevelTxt->MonWndr;
+      pMonsterRegion->bQuest = pLevelTxt->Quest;
+      pMonsterRegion->nBehaviorType = -1;
+      pMonsterRegion->nLevelRoomsCount = -1;
+      if (bExpansion) {
+        pMonsterRegion->dwDungeonLevel = pLevelTxt->MonLvlEx[nDifficulty];
+        pMonsterRegion->dwDungeonLevelEx = pLevelTxt->MonLvlEx[nDifficulty];
+      } else {
+        pMonsterRegion->dwDungeonLevel = pLevelTxt->MonLvl[nDifficulty];
+        pMonsterRegion->dwDungeonLevelEx = pLevelTxt->MonLvl[nDifficulty];
       }
 
-      do {
-        pMonRegionListEntry = pMonsterRegionList + 1;
-        pMonsterRegion = D2_NEW_POOL_AT(pMemory, D2MonsterRegionStrc, ".\\MONSTER\\MonsterRegion.cpp", 0x87);
-        memset(pMonsterRegion, 0, sizeof(*pMonsterRegion));
-        pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(nSeedLow);
-        pMonsterRegion->nAct = pLevelTxt->Act;
-        pMonsterRegion->eLevelId = nSeedLow;
-        pMonsterRegion->nMonsterDensity = pLevelTxt->MonDen[nDifficulty_00];
-        pMonsterRegion->nBossMin = pLevelTxt->MonUMin[nDifficulty_00];
-        pMonsterRegion->nBossMax = pLevelTxt->MonUMax[nDifficulty_00];
-        pMonsterRegion->nMonWander = pLevelTxt->MonWndr;
-        pMonsterRegion->bQuest = pLevelTxt->Quest;
-        pMonsterRegion->nBehaviorType = -1;
-        pMonsterRegion->nLevelRoomsCount = -1;
-        if (bExpansion) {
-          pMonsterRegion->dwDungeonLevel = (int)pLevelTxt->MonLvlEx[nDifficulty_00];
-          nMonLevel = pLevelTxt->MonLvlEx[nDifficulty_00];
-        } else {
-          pMonsterRegion->dwDungeonLevel = (int)pLevelTxt->MonLvl[nDifficulty_00];
-          nMonLevel = pLevelTxt->MonLvl[nDifficulty_00];
-        }
+      MONREGION_PopulateMonsterTypes(nDifficulty > DIFFICULTY_NORMAL, pMonsterRegion, pLevelTxt, pSeed);
+      D2MonsterRegionFieldStrc* pMonField = pMonsterRegion->pMonData;
+      for (int i = 0; i < pMonsterRegion->nCounter; ++i) {
+        SKILLS::SkillItem::SEED_RollChampionPack(pSeed, pMonField, 3);
+        ++pMonField;
+      }
 
-        pMonsterRegion->dwDungeonLevelEx = (int)nMonLevel;
-        MONREGION_PopulateMonsterTypes((uint32_t)(nDifficulty != DIFFICULTY_NORMAL), pMonsterRegion, pLevelTxt, pSeed);
-        i = 0;
-        pMonField = pMonsterRegion->pMonData;
-        if (pMonsterRegion->nCounter > 0) {
-          do {
-            SKILLS::SkillItem::SEED_RollChampionPack(pSeed, pMonField, 3);
-            i++;
-            pMonField++;
-          } while (i < (int)(uint32_t)pMonsterRegion->nCounter);
-        }
-
-        *pMonRegionListEntry = pMonsterRegion;
-        nSeedLow++;
-        pMonsterRegionList = pMonRegionListEntry;
-      } while (nSeedLow < D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize);
-
-      return;
+      *pMonsterRegionList = pMonsterRegion;
+      ++pMonsterRegionList;
     }
 }
 
