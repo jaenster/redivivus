@@ -6169,17 +6169,6 @@ export interface D2FogDebugModuleTableStrc {
     nCount: number;
     aEntries: CArray<D2FogDebugModuleEntryStrc>;
 }
-/** struct D2FogHeapBlockHdrStrc (Source/Storm/Source/SMem.h). */
-export interface D2FogHeapBlockHdrStrc {
-    wBlockSize: number;
-    byPadding: number;
-    byFlags: number;
-    uLink: D2FogHeapBlockLinkUnion;
-}
-/** union D2FogHeapBlockLinkUnion (Source/Storm/Source/SMem.h). */
-export interface D2FogHeapBlockLinkUnion {
-    dwHeapSignature: number;
-}
 /** struct D2FogHeapDescStrc (Source/Storm/Source/SMem.h). */
 export interface D2FogHeapDescStrc {
     pNext: Pointer<"D2FogHeapDescStrc">;
@@ -6198,12 +6187,6 @@ export interface D2FogHeapDescStrc {
     nLargeBytes: number;
     nSourceLine: number;
     szName: CArray<number>;
-}
-/** struct D2FogLargeBlockHdrStrc (Source/Storm/Source/SMem.h). */
-export interface D2FogLargeBlockHdrStrc {
-    nSize: number;
-    pAllocBlock: Pointer<"D2FogHeapBlockHdrStrc">;
-    tHdr: D2FogHeapBlockHdrStrc;
 }
 /** struct D2FogModuleNodeStrc (Source/Fog/Debug.h). */
 export interface D2FogModuleNodeStrc {
@@ -30177,10 +30160,7 @@ export interface EngineRecords {
     D2FogArchiveStrc: D2FogArchiveStrc;
     D2FogDebugModuleEntryStrc: D2FogDebugModuleEntryStrc;
     D2FogDebugModuleTableStrc: D2FogDebugModuleTableStrc;
-    D2FogHeapBlockHdrStrc: D2FogHeapBlockHdrStrc;
-    D2FogHeapBlockLinkUnion: D2FogHeapBlockLinkUnion;
     D2FogHeapDescStrc: D2FogHeapDescStrc;
-    D2FogLargeBlockHdrStrc: D2FogLargeBlockHdrStrc;
     D2FogModuleNodeStrc: D2FogModuleNodeStrc;
     D2FontCacheEntryStrc: D2FontCacheEntryStrc;
     D2FontGlyphStrc: D2FontGlyphStrc;
