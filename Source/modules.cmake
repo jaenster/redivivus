@@ -356,6 +356,7 @@ set(D2_MODULE_D2MCPClient_DATA "Source/globals/D2MCPClient.cpp")
 set(D2_MODULE_D2MCPClient_UNIT_ORDER "original-address")
 set(D2_MODULE_D2MCPClient_UNITS
     Source/D2MCPClient/Src/McpConnect.cpp  # 00449ad0, 6 runs
+    Source/D2MCPClient/Src/ToMCP.cpp  # 0044a170, 1 run
 )
 
 # D2gfx -> Storm (import): 1.13d D2gfx import table: 4 symbol(s) from Storm; also in 1.13c, 1.10f
