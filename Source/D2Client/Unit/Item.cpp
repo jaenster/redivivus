@@ -533,7 +533,7 @@ static void ITEM_RecalcAllEquippedItems_EBX(D2UnitStrc * pUnit) {
     int32_t bMeetsRequirements;
     BOOL bItemFlag;
     int nItemQuality;
-    bool bIterRemaining;
+    BOOL bIterRemaining;
     int nSkillState[7];
     BOOL bReequippedThisPass;
     BOOL bNeedsGfxReload;
@@ -592,7 +592,7 @@ static void ITEM_RecalcAllEquippedItems_EBX(D2UnitStrc * pUnit) {
 
     int nBodyLocIter = 100;
     do {
-      bIterRemaining = false;
+      bIterRemaining = FALSE;
       pBodyLocItem = 0;
       do {
         pEquipItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, pBodyLocItem);
@@ -604,10 +604,9 @@ static void ITEM_RecalcAllEquippedItems_EBX(D2UnitStrc * pUnit) {
               bMeetsRequirements = ITEM_CheckItemEquipRequirements(pUnit, pEquipItem);
               if (bMeetsRequirements) {
                 D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pEquipItem, ITEMFLAG_DISABLED, 0);
-                byItemComponent = D2Common::Units::GetItemComponent(pUnit, pEquipItem);
-                ITEM_ReequipItemOnBody(pUnit, pEquipItem->eAnimMode.ePlayerMode, byItemComponent, pEquipItem);
+                ITEM_ReequipItemOnBody(pUnit, pEquipItem->eAnimMode.ePlayerMode, D2Common::Units::GetItemComponent(pUnit, pEquipItem), pEquipItem);
 
-                bIterRemaining = true;
+                bIterRemaining = TRUE;
                 bVar2 = TRUE;
               }
             }
@@ -616,7 +615,7 @@ static void ITEM_RecalcAllEquippedItems_EBX(D2UnitStrc * pUnit) {
 
         pBodyLocItem++;
       } while (pBodyLocItem < 0xb);
-    } while (bIterRemaining && (bIterRemaining = nBodyLocIter != 0 , nBodyLocIter-- , bIterRemaining));
+    } while (bIterRemaining && nBodyLocIter--);
 
     nBodyLocIter = 0;
     do {

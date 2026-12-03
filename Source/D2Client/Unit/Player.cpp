@@ -1734,8 +1734,8 @@ static void INPUT_ExecuteSkillCommand(D2UnderMouseStrc * pUnderMouse) {
     pUnit = pUnderMouse->pTarget;
     D2SkillStrc** ppSkill;
     ppSkill = &pUnderMouse->pSkill;
-    bool bForceInteract;
-    bForceInteract = false;
+    BOOL bForceInteract;
+    bForceInteract = FALSE;
     int nWeaponClass;
     nWeaponClass = D2Common::Skills::SKILLS_GetSkillWeaponClass(pPlayerUnit_lcl, pUnderMouse->pSkill);
     D2SkillsTxt* pSkillsTxt;
@@ -1757,7 +1757,7 @@ static void INPUT_ExecuteSkillCommand(D2UnderMouseStrc * pUnderMouse) {
             case UNIT_ITEM:
               {
                 if (pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
-                  bForceInteract = true;
+                  bForceInteract = TRUE;
                   goto choose_unit_or_ground;
                 }
 
@@ -1792,7 +1792,7 @@ static void INPUT_ExecuteSkillCommand(D2UnderMouseStrc * pUnderMouse) {
 
       bRoomInTown = PLAYER_CalculateMovementTarget(pUnderMouse->pPlayer, pUnderMouse);
       if (bRoomInTown) {
-        CLIENT_MovePlayerToPosition(pUnderMouse->nMoveActionType, (int16_t)pUnderMouse->nX, (int16_t)pUnderMouse->nY, pPlayerUnit_lcl);
+        CLIENT_MovePlayerToPosition(pUnderMouse->nMoveActionType, pUnderMouse->nX, pUnderMouse->nY, pPlayerUnit_lcl);
         GAME::Select::SELECT_UpdateUnitSelection(nullptr);
         return;
       }
@@ -2593,7 +2593,7 @@ void __fastcall PLAYER_ProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType;
     D2DynamicPathStrc* pDynPathAlt;
     D2UnitDataPlayerStrc* pPlayerData;
-    bool bSkillStepDone;
+    BOOL bSkillStepDone;
     eD2UnitType eCurUnitType;
     D2DynamicPathStrc* pDynamicPath;
     pDynamicPath = pUnit->pPath.pDynamicPath;
@@ -2611,15 +2611,14 @@ void __fastcall PLAYER_ProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
       pSkill = D2Common::Units::GetCurrentSkill(pUnit);
       if (pSkill) {
         dwSkillFlags = D2Common::Skills::SKILL_GetFlags(pSkill);
-        bSkillStepDone = true;
+        bSkillStepDone = TRUE;
         if (dwSkillFlags & 1) {
-          bResult = Path::PATH_StepAndCreateTrailEffects(pUnit);
-          if (bResult) {
+          if (Path::PATH_StepAndCreateTrailEffects(pUnit)) {
             D2Common::Skills::SKILL_SetFlags(pSkill, dwSkillFlags | 2);
             SKILLS::Skills::SKILLS_CltSetSkillFromCurrent(pUnit);
+            bSkillStepDone = FALSE;
           }
 
-          bSkillStepDone = !bResult;
           pPlayerUnit_lcl = GetPlayerUnit_UI();
           if (pUnit == pPlayerUnit_lcl) {
             CLIENT_UpdateUnitRoomPops(pUnit);
