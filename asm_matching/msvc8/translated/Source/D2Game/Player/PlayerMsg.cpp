@@ -4618,112 +4618,76 @@ static eD2ServerIncomingStatus __stdcall EquipOrUnequipMercItem(D2UnitStrc * pUn
 // Server check (PlrMsg) for whether a mercenary can take/use the item the player is offering, and performs the resulting action. Expansion-only (returns 3 in classic). Rejects unidentified or broken items. Potions (healing/thawing/antidote) are cast on the merc via SKILLITEM_DispatchItemSpell then moved to cursor (return 1). Otherwise checks the item type against the merc's class id: armor/helm allowed for all; Rogue(0x167) sword(1H)/shield; Desert(0x152) spear/polearm; Iron Wolf(0x10f) bow; Barbarian(0x230) 1H axe/helm; (0x231) 1H sword. If type allowed and ITEM_CheckEquipRequirements passes, swaps it onto the merc (MERC_SwapEquippedItem) firing sound event 0x57 (return 1) or 0x56 on swap failure (return 0); disallowed type fires sound 0x55 (return 0).
 // @sourcefile .\PLAYER\PlrMsg.cpp
 static int32_t __stdcall MERC_CanEquipItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2UnitStrc * pUnit1, D2UnitStrc * pUnit2) {
-    bool bTwoHandedAllowed;
-    uint32_t nMercClassId;
-    eD2ItemTypes eItemType;
-    D2InventoryStrc* pPlayerInv;
-    pPlayerInv = pUnit1->pInventory;
+    D2InventoryStrc* pPlayerInv = pUnit1->pInventory;
     if (!pGame->bExpansion) {
       return 3;
     }
 
-    BOOL bFlagCheck;
-    bFlagCheck = D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_IDENTIFIED, 0x1728, ".\\PLAYER\\PlrMsg.cpp");
-    if (!bFlagCheck) {
+    if (!D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_IDENTIFIED, 0x1728, ".\\PLAYER\\PlrMsg.cpp") || D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_BROKEN, 0x172b, ".\\PLAYER\\PlrMsg.cpp")) {
       return 0;
     }
 
-    bFlagCheck = D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_BROKEN, 0x172b, ".\\PLAYER\\PlrMsg.cpp");
-    if (bFlagCheck) {
-      return 0;
-    }
-
-    uint32_t bTypeCheck;
-    bTypeCheck = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_HealingPotion);
-    if (bTypeCheck || (bTypeCheck = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_ThawingPotion) , bTypeCheck != 0) || (bTypeCheck = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_AntidotePotion) , bTypeCheck != 0)) {
+    if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_HealingPotion) || D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_ThawingPotion) || D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_AntidotePotion)) {
       SKILLS::SkillItem::SKILLITEM_DispatchItemSpell(pGame, pUnit, pUnit2, pUnit2, 0, 0);
       ITEMS::ItemMode::ITEMMODE_RemoveItemIfOnCursor(pGame, pUnit1, pUnit2);
       D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pPlayerInv, nullptr);
       return 1;
     }
 
-    bool bTypeAllowed;
-    bTypeAllowed = false;
-    bTypeCheck = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Armor);
-    if (bTypeCheck || (bTypeCheck = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Helm) , bTypeCheck != 0)) {
-      bTypeAllowed = true;
-    }
-    if (!pUnit) {
-      nMercClassId = -1;
-      check_barbarian_merc:
-      if (nMercClassId == 0x230) {
-        bTypeCheck = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Axe);
-        if (bTypeCheck) {
-          bFlagCheck = D2Common::ITEMS::Items::IsTwoHanded(pUnit2);
-          if (!bFlagCheck) {
-            allow_barbarian_weapon:
-            bTypeAllowed = true;
-          }
-        }
-
-        check_primal_helm:
-        eItemType = ITEMTYPE_PrimalHelm;
-        check_class_item_type:
-        bTypeCheck = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, eItemType);
-        if (bTypeCheck) {
-          goto try_equip;
-        }
-      } else if (nMercClassId == 0x231) {
-        bTypeCheck = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Sword);
-        if (bTypeCheck) {
-          goto allow_barbarian_weapon;
-        }
-
-        goto check_primal_helm;
-      }
-      require_allowed_type:
-      if (!bTypeAllowed) {
-        goto reject_item;
-      }
-    } else {
-      nMercClassId = pUnit->nClassId;
-      if (nMercClassId > 0x167) {
-        goto check_barbarian_merc;
-      }
-      if (nMercClassId != 0x167) {
-        if (nMercClassId == 0x10f) {
-          eItemType = ITEMTYPE_Bow;
-          goto check_class_item_type;
-        }
-        if (nMercClassId != 0x152 || (bTypeCheck = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Spear) , !bTypeCheck && (bTypeCheck = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Polearm) , !bTypeCheck))) {
-          goto require_allowed_type;
-        }
-      } else {
-        bTypeCheck = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Shield);
-        if (!bTypeCheck) {
-          bTypeCheck = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Sword);
-          if (!(bTypeCheck && (bFlagCheck = D2Common::ITEMS::Items::IsTwoHanded(pUnit2) , !bFlagCheck))) {
-            goto require_allowed_type;
-          }
-        }
-      }
+    BOOL bCanEquip = FALSE;
+    if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Armor) || D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Helm)) {
+      bCanEquip = TRUE;
     }
 
-    try_equip:
-    bFlagCheck = D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pUnit2, pUnit, 0, nullptr, nullptr, nullptr);
-    if (bFlagCheck) {
-      bFlagCheck = MERC_SwapEquippedItem(pUnit1, pUnit2, pGame, pUnit);
-      if (bFlagCheck) {
-        UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x57, pUnit1);
-        return 1;
-      }
+    switch (D2Common::Units::GetClassIdInline(pUnit)) {
+      case 0x10f:
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Bow)) {
+          bCanEquip = TRUE;
+        }
+        break;
 
-      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x56, pUnit1);
+      case 0x152:
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Spear) || D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Polearm)) {
+          bCanEquip = TRUE;
+        }
+        break;
+
+      case 0x167:
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Shield) || D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Sword) && !D2Common::ITEMS::Items::IsTwoHanded(pUnit2)) {
+          bCanEquip = TRUE;
+        }
+        break;
+
+      case 0x230:
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Axe) && !D2Common::ITEMS::Items::IsTwoHanded(pUnit2)) {
+          bCanEquip = TRUE;
+        }
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_PrimalHelm)) {
+          bCanEquip = TRUE;
+        }
+        break;
+
+      case 0x231:
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Sword)) {
+          bCanEquip = TRUE;
+        }
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_PrimalHelm)) {
+          bCanEquip = TRUE;
+        }
+        break;
+    }
+
+    if (!bCanEquip || !D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pUnit2, pUnit, 0, nullptr, nullptr, nullptr)) {
+      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x55, pUnit1);
       return 0;
     }
 
-    reject_item:
-    UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x55, pUnit1);
+    if (MERC_SwapEquippedItem(pUnit1, pUnit2, pGame, pUnit)) {
+      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x57, pUnit1);
+      return 1;
+    }
+
+    UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x56, pUnit1);
     return 0;
 }
 
