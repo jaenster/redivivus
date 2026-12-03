@@ -2899,7 +2899,7 @@ static void R115() {
 }
 static d2_lua_ffi_dump::Add s_tR115(&R115);
 
-// D2BnCacheBlockEntryStrc: Source/Bnclient/Bnclient.h:41
+// D2BnCacheBlockEntryStrc: Source/Bnclient/Bnclient.h:43
 static void R116() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2BnCacheBlockEntryStrc T;
@@ -2937,7 +2937,7 @@ static void R117() {
 }
 static d2_lua_ffi_dump::Add s_tR117(&R117);
 
-// D2BnCacheFileHeaderStrc: Source/Bnclient/Bnclient.h:50
+// D2BnCacheFileHeaderStrc: Source/Bnclient/Bnclient.h:52
 static void R118() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2BnCacheFileHeaderStrc T;
@@ -3033,7 +3033,7 @@ static void R123() {
 }
 static d2_lua_ffi_dump::Add s_tR123(&R123);
 
-// D2BnSha1ContextStrc: Source/Bnclient/Bnclient.h:92
+// D2BnSha1ContextStrc: Source/Bnclient/Bnclient.h:94
 static void R124() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2BnSha1ContextStrc T;
@@ -35947,7 +35947,7 @@ static void R1047() {
 }
 static d2_lua_ffi_dump::Add s_tR1047(&R1047);
 
-// D2SrpCredentialsStrc: Source/Bnclient/Bnclient.h:101
+// D2SrpCredentialsStrc: Source/Bnclient/Bnclient.h:103
 static void R1048() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SrpCredentialsStrc T;
@@ -35963,7 +35963,7 @@ static void R1048() {
 }
 static d2_lua_ffi_dump::Add s_tR1048(&R1048);
 
-// D2SrpSaltVerifierStrc: Source/Bnclient/Bnclient.h:112
+// D2SrpSaltVerifierStrc: Source/Bnclient/Bnclient.h:114
 static void R1049() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SrpSaltVerifierStrc T;
@@ -35975,7 +35975,7 @@ static void R1049() {
 }
 static d2_lua_ffi_dump::Add s_tR1049(&R1049);
 
-// D2SrpSeedEntropyStrc: Source/Bnclient/SRP/SRP.h:71
+// D2SrpSeedEntropyStrc: Source/Bnclient/SRP/SRP.h:73
 static void R1050() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SrpSeedEntropyStrc T;
@@ -35989,7 +35989,7 @@ static void R1050() {
 }
 static d2_lua_ffi_dump::Add s_tR1050(&R1050);
 
-// D2SrpServerSessionStrc: Source/Bnclient/SRP/SRP.h:57
+// D2SrpServerSessionStrc: Source/Bnclient/SRP/SRP.h:59
 static void R1051() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SrpServerSessionStrc T;
@@ -36334,7 +36334,7 @@ static void R1067() {
 }
 static d2_lua_ffi_dump::Add s_tR1067(&R1067);
 
-// D2StormAsyncCompletionStrc: Source/Storm/Storm.h:410
+// D2StormAsyncCompletionStrc: Source/Storm/Storm.h:413
 static void R1068() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StormAsyncCompletionStrc T;
@@ -36345,7 +36345,7 @@ static void R1068() {
 }
 static d2_lua_ffi_dump::Add s_tR1068(&R1068);
 
-// D2StormAsyncOpStrc: Source/Storm/Storm.h:416
+// D2StormAsyncOpStrc: Source/Storm/Storm.h:419
 static void R1069() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StormAsyncOpStrc T;
@@ -42448,7 +42448,7 @@ static void R1404() {
 }
 static d2_lua_ffi_dump::Add s_tR1404(&R1404);
 
-// TSGrowableArray_Uc: Source/Bnclient/Bnclient.h:119
+// TSGrowableArray_Uc: Source/Bnclient/Bnclient.h:121
 static void R1405() {
     using namespace d2_lua_ffi_dump;
     typedef ::TSGrowableArray_Uc T;
@@ -42462,7 +42462,7 @@ static void R1405() {
 }
 static d2_lua_ffi_dump::Add s_tR1405(&R1405);
 
-// TSGrowableArray_Ui: Source/Storm/Source/SBig.h:41
+// TSGrowableArray_Ui: Source/Storm/Source/SBig.h:44
 static void R1406() {
     using namespace d2_lua_ffi_dump;
     typedef ::TSGrowableArray_Ui T;

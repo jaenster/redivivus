@@ -15263,6 +15263,7 @@ export interface NS_Game_Main<T extends Tier> {
 }
 export interface NS_Storm<T extends Tier> {
     readonly "AUDIOSTREAM": NS_Storm_AUDIOSTREAM<T>;
+    readonly "BigBuffer": NS_Storm_BigBuffer<T>;
     readonly "REQUEST": NS_Storm_REQUEST<T>;
     readonly "Source": NS_Storm_Source<T>;
     readonly "TSLink_CMDDEF": NS_Storm_TSLink_CMDDEF<T>;
@@ -15281,6 +15282,12 @@ export interface NS_Storm<T extends Tier> {
     readonly "SMsgBreakHandlerChain": EngineFunction<(this: void, pUnderMouse: P<T, "void"> | undefined) => number>;
 }
 export interface NS_Storm_AUDIOSTREAM<T extends Tier> {
+    /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
+    readonly "Destructor": RefusedFunction;
+}
+export interface NS_Storm_BigBuffer<T extends Tier> {
+    /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
+    readonly "Constructor": RefusedFunction;
     /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
     readonly "Destructor": RefusedFunction;
 }
@@ -15412,7 +15419,6 @@ export interface NS_Storm_Source_SBig<T extends Tier> {
     readonly "BigBuffer_ToStr": EngineFunction<(this: void, pStack: P<T, "BigStack"> | undefined, pValue: P<T, "BigBuffer"> | undefined, pOutBuffer: P<T, "TSGrowableArray_Uc"> | undefined) => void>;
     readonly "BigBuffer_ToStream": EngineFunction<(this: void, pOutBuffer: P<T, "TSGrowableArray_Uc"> | undefined, pSrcBignum: P<T, "BigBuffer"> | undefined) => void>;
     readonly "BigBuffer_Xor": EngineFunction<(this: void, pLhs: P<T, "BigBuffer"> | undefined, pRhs: P<T, "BigBuffer"> | undefined, pResult: P<T, "BigBuffer"> | undefined) => void>;
-    readonly "BigData_Destructor": EngineFunction<(this: void, pBigData: P<T, "BigData"> | undefined) => void>;
     readonly "SBIG_Accumulator_AddWithCarry": EngineFunction<(this: void, ullAddend: number, pnAccum: P<T, "uint64_t"> | undefined) => number>;
     readonly "SBIG_Accumulator_ComputeOffset": EngineFunction<(this: void, nMultiplicand: number, nAddend: number) => number>;
     readonly "SBIG_Accumulator_MulAndAdd": EngineFunction<(this: void, pnAccumulator: P<T, "uint32_t"> | undefined, nAddend: number) => void>;
@@ -15432,7 +15438,6 @@ export interface NS_Storm_Source_SBig<T extends Tier> {
     readonly "SBIG_BigBuffer_IsLowestBitClear": EngineFunction<(this: void, pBitSet: P<T, "BigBuffer"> | undefined) => number>;
     readonly "SBIG_BigBuffer_IsLowestBitClearWrapper": EngineFunction<(this: void, pThis: number, pBigNum: P<T, "BigBuffer"> | undefined) => number>;
     readonly "SBIG_CompareBigBuffers_ForSha1": EngineFunction<(this: void, pBigA: P<T, "BigData"> | undefined, pBigB: P<T, "BigData"> | undefined) => number>;
-    readonly "SBIG_Constructor": EngineFunction<(this: void, pBigData: P<T, "BigData"> | undefined) => P<T, "BigData"> | undefined>;
     readonly "SBIG_CopyAssign": EngineFunction<(this: void, pDest: P<T, "uint32_t"> | undefined, pSource: P<T, "BigBuffer"> | undefined) => P<T, "void"> | undefined>;
     readonly "SBIG_CopyBigNumToTemp": EngineFunction<(this: void, pStack: P<T, "BigStack"> | undefined, pDest: P<T, "BigBuffer"> | undefined, pSrc: P<T, "BigBuffer"> | undefined) => void>;
     readonly "SBIG_Destructor": EngineFunction<(this: void, pBigData: P<T, "BigData"> | undefined, byDeleteFlags: number) => P<T, "void"> | undefined>;
@@ -15507,7 +15512,6 @@ export interface NS_Storm_Source_SBig<T extends Tier> {
     readonly "TSFixedArray_UcAlt_ReallocData": EngineFunction<(this: void, pArray: P<T, "TSGrowableArray_Uc"> | undefined, nCapacity: number) => void>;
     readonly "TSFixedArray_Uc_ReallocData": EngineFunction<(this: void, pBuffer: P<T, "TSGrowableArray_Uc"> | undefined, nNewSize: number) => void>;
     readonly "TSFixedArray_Ui_Assign": EngineFunction<(this: void, pArray: P<T, "uint32_t"> | undefined, pSrcArray: P<T, "void"> | undefined) => P<T, "void"> | undefined>;
-    readonly "TSFixedArray_Ui_Destructor": EngineFunction<(this: void, pArray: P<T, "void"> | undefined) => void>;
     readonly "TSFixedArray_Ui_Destructor_Unref_00421570": EngineFunction<(this: void, pArray: P<T, "TSGrowableArray_Ui"> | undefined) => void>;
     readonly "TSFixedArray_Ui_Destructor_Unref_00421590": EngineFunction<(this: void, pArray: P<T, "TSGrowableArray_Ui"> | undefined) => void>;
     readonly "TSFixedArray_Ui_Destructor_Unref_004217f0": EngineFunction<(this: void, pArray: P<T, "TSGrowableArray_Ui"> | undefined) => void>;
@@ -15532,9 +15536,6 @@ export interface NS_Storm_Source_SBig<T extends Tier> {
     readonly "Unreferenced_00421840": EngineFunction<(this: void, pArray: P<T, "TSGrowableArray_Ui"> | undefined) => void>;
     readonly "Unreferenced_00421860": EngineFunction<(this: void, pData: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
     readonly "Unreferenced_004218a0": EngineFunction<(this: void, pArray: P<T, "TSGrowableArray_Ui"> | undefined) => P<T, "TSGrowableArray_Ui"> | undefined>;
-    readonly "__GSHandlerCheck_EH_6c9f58": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6c9f88": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6c9fc1": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
     readonly "__GSHandlerCheck_EH_6c9ff0": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
 }
 export interface NS_Storm_Source_SComp<T extends Tier> {
@@ -16147,7 +16148,6 @@ export interface NS_Storm_Source_SSystem<T extends Tier> {
     readonly "SSYSTEM_Shutdown": EngineFunction<(this: void, nShutdownCode: number) => number>;
     readonly "StaticInit_6ca890": EngineFunction<(this: void) => void>;
     readonly "StormGetInstance": EngineFunction<(this: void) => P<T, "HMODULE"> | undefined>;
-    readonly "TSFixedArray_Ui_Constructor": EngineFunction<(this: void, pNode: P<T, "void"> | undefined) => P<T, "void"> | undefined>;
     readonly "TSLink_Next_0041c370": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => number>;
     readonly "Unreferenced_0041c380": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => number>;
     readonly "__break": EngineFunction<(this: void) => void>;
