@@ -293,6 +293,48 @@
       ]
     },
     {
+      "name": "Q24_PartyMember_SetAbleGoToAct4",
+      "address": "005bd260",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005bd260"
+        }
+      ],
+      "namespace": "D2Game",
+      "calledFunctions": [
+        "Q24_PartyMember_SetAbleGoToAct4",
+        "GetPlayerData",
+        "GetQuestState",
+        "UNITS_GetRoom",
+        "DRLGROOM_GetLevelIdFromRoom",
+        "GetActNoFromLevelNumber",
+        "SetQuestState"
+      ],
+      "usedTypes": [
+        "D2RoomStrc",
+        "D2UnitDataPlayerStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eAct"
+      ],
+      "dh": "9a589a26",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pArg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "Q24_Callback13_PlayerStartedGame",
       "address": "005bd2c0",
       "lines": [

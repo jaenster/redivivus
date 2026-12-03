@@ -870,8 +870,9 @@ void __fastcall SKILLNEC_ApplySummonResistPassive(D2UnitStrc * pUnit, D2UnitStrc
 }
 
 static inline void SKILLNEC_SetMonsterComponent(D2UnitStrc * pUnit, int nComponent, uint8_t nValue) {
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      pUnit->pUnitData.pUnitDataMonster->Components[nComponent] = nValue;
+    D2UnitDataMonsterStrc* pMonsterData = pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+    if (pMonsterData) {
+      pMonsterData->Components[nComponent] = nValue;
     }
 }
 

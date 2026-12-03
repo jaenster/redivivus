@@ -2870,6 +2870,27 @@ void __fastcall AITHINK_Fn1_Hireable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     PlanNextAiMove(pGame, pUnit, 5);
 }
 
+}}} // namespace D2Game::Monster::AI
+
+namespace D2Game {
+
+// 1.14d mac: 002a30a6
+void __fastcall MONSTERAI_FlagIfDeadOrNull(D2UnitStrc * pUnit, uint32_t * pdwDeadFlag, uint32_t dwArg1) {
+    if (pUnit) {
+      BOOL BVar1;
+      BVar1 = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit);
+      if (!BVar1) {
+        return;
+      }
+    }
+
+    *pdwDeadFlag = 1;
+}
+
+} // namespace D2Game
+
+namespace D2Game { namespace Monster { namespace AI {
+
 // Init function for summoned caster/pet AI: computes offset vector (dx,dy) from owner position to self and stores into pMonsterAiGeneral->nArgs[0]/dwArg1. Owner must exist or function halts with fatal error 0xe17.
 // 1.14d mac: 002a30cd
 void __fastcall AI_Function0_AttachedCasterInit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {

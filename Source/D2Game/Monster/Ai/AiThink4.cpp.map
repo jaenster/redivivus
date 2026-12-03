@@ -2174,6 +2174,39 @@
       ]
     },
     {
+      "name": "MONSTERAI_FlagIfDeadOrNull",
+      "address": "005e5710",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e5710"
+        }
+      ],
+      "namespace": "D2Game",
+      "calledFunctions": [
+        "MONSTERAI_FlagIfDeadOrNull",
+        "CheckIfMonsterIsDead"
+      ],
+      "usedTypes": [
+        "D2UnitStrc"
+      ],
+      "dh": "c69324a3",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "pdwDeadFlag",
+          "EDX:4"
+        ],
+        [
+          "dwArg1",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "AI_Function0_AttachedCasterInit",
       "address": "005e5730",
       "lines": [

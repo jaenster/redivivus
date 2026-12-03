@@ -462,47 +462,6 @@
       "dh": "12dc3843"
     },
     {
-      "name": "Q33_SetCompleteForPartyMember",
-      "address": "00589000",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00589000"
-        }
-      ],
-      "namespace": "D2Game",
-      "calledFunctions": [
-        "Q33_SetCompleteForPartyMember",
-        "GetPlayerData",
-        "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
-        "SetQuestState"
-      ],
-      "usedTypes": [
-        "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
-        "SGAMEDATA",
-        "eAct"
-      ],
-      "dh": "66844e79",
-      "paramStorage": [
-        [
-          "pGame",
-          "ECX:4"
-        ],
-        [
-          "pUnit",
-          "EDX:4"
-        ],
-        [
-          "pArg",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "Q03_AutoCompleteIfHighLevel",
       "address": "00591430",
       "lines": [
@@ -583,79 +542,6 @@
       ]
     },
     {
-      "name": "Q11_OnEndCallback",
-      "address": "0059a700",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0059a700"
-        }
-      ],
-      "namespace": "D2Game",
-      "calledFunctions": [
-        "Q11_OnEndCallback",
-        "QUEST_SetStateAndBroadcast"
-      ],
-      "usedTypes": [
-        "D2QuestDataStrc",
-        "SGAMEDATA",
-        "uint8_t"
-      ],
-      "dh": "e8360ada",
-      "paramStorage": [
-        [
-          "pGame",
-          "ECX:4"
-        ],
-        [
-          "pQuestData",
-          "EDX:4"
-        ]
-      ]
-    },
-    {
-      "name": "Q12_SetArcaneCompleteOnPartyMember",
-      "address": "0059b360",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0059b360"
-        }
-      ],
-      "namespace": "D2Game",
-      "calledFunctions": [
-        "Q12_SetArcaneCompleteOnPartyMember",
-        "GetPlayerData",
-        "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
-        "SetQuestState",
-        "UnsetQuestStepStates"
-      ],
-      "usedTypes": [
-        "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
-        "SGAMEDATA",
-        "eAct"
-      ],
-      "dh": "57a9212f",
-      "paramStorage": [
-        [
-          "pGame",
-          "ECX:4"
-        ],
-        [
-          "pUnit",
-          "EDX:4"
-        ],
-        [
-          "pArg",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "MONSTER_ScheduleEventOnGetHitOrDeath",
       "address": "005a2eb0",
       "lines": [
@@ -692,48 +578,6 @@
         [
           "nParam2",
           "Stack[0x8]:4"
-        ]
-      ]
-    },
-    {
-      "name": "Q24_PartyMember_SetAbleGoToAct4",
-      "address": "005bd260",
-      "lines": [
-        {
-          "line": 1,
-          "address": "005bd260"
-        }
-      ],
-      "namespace": "D2Game",
-      "calledFunctions": [
-        "Q24_PartyMember_SetAbleGoToAct4",
-        "GetPlayerData",
-        "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
-        "SetQuestState"
-      ],
-      "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
-        "SGAMEDATA",
-        "eAct"
-      ],
-      "dh": "9a589a26",
-      "paramStorage": [
-        [
-          "pGame",
-          "ECX:4"
-        ],
-        [
-          "pUnit",
-          "EDX:4"
-        ],
-        [
-          "pArg",
-          "Stack[0x4]:4"
         ]
       ]
     },
@@ -803,39 +647,6 @@
         ],
         [
           "pStatList",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
-      "name": "MONSTERAI_FlagIfDeadOrNull",
-      "address": "005e5710",
-      "lines": [
-        {
-          "line": 1,
-          "address": "005e5710"
-        }
-      ],
-      "namespace": "D2Game",
-      "calledFunctions": [
-        "MONSTERAI_FlagIfDeadOrNull",
-        "CheckIfMonsterIsDead"
-      ],
-      "usedTypes": [
-        "D2UnitStrc"
-      ],
-      "dh": "c69324a3",
-      "paramStorage": [
-        [
-          "pUnit",
-          "ECX:4"
-        ],
-        [
-          "pdwDeadFlag",
-          "EDX:4"
-        ],
-        [
-          "dwArg1",
           "Stack[0x4]:4"
         ]
       ]

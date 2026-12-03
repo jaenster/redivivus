@@ -1015,79 +1015,75 @@ static int32_t __stdcall MONUMOD_RollRandomModifier(D2UnitStrc * pUnit, uint8_t 
 // [override: patch]
 // 1.14d mac: 001e3a71
 void __fastcall MONSTER_RollAndAssignUMods(D2UnitStrc * pThis, int, ::SGAMEDATA * pGame, BOOL bResult) {
-    int32_t nActiveUMods;
-    uint32_t nRoll;
-    int nSlotIdx;
-    int nNull;
-    int nNumRolls;
-    uint8_t* pUModList;
-    int nRolledUmodId;
-    int nConstantsThreshold;
     uint8_t aUsedUmodTable[256];
-    uint16_t* pMonType;
-    uint8_t* pUModWritePtr;
-    if (pGame && pGame->nDifficulty < 3 && pThis && pThis->eUnitType == UNIT_MONSTER && pThis->pUnitData.pUnitDataMonster) {
-      D2SeedStrc* pSeed;
-      pUModList = pThis->pUnitData.pUnitDataMonster->MonUModList;
-      if (pUModList) {
-        nActiveUMods = CountActiveUMods(pUModList);
-        if (nActiveUMods < 8) {
-          pSeed = &pThis->sSeed;
-          if (pSeed != (D2SeedStrc*)0) {
-            if (bResult != 0) {
-              nConstantsThreshold = 0;
-              if (0 < D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize && D2Common::ITEMS::Items::sgptDataTable->pTxtMonUmod != (D2MonUModTxt*)0) {
-                nConstantsThreshold = D2Common::ITEMS::Items::sgptDataTable->pTxtMonUmod->constants;
-              }
+    if (!pGame || pGame->nDifficulty >= 3) {
+      return;
+    }
+    if (D2Common::Units::GetTypeInline(pThis) != UNIT_MONSTER) {
+      return;
+    }
 
-              nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100);
-              if ((int)nRoll < nConstantsThreshold) {
-                if (pThis->eUnitType == UNIT_MONSTER && pThis->pUnitData.pUnitDataMonster) {
-                  pMonType = &pThis->pUnitData.pUnitDataMonster->eMonsterType;
-                  *pMonType |= 4;
-                }
+    D2UnitDataMonsterStrc* pMonsterData = pThis->pUnitData.pUnitDataMonster;
+    if (!pMonsterData) {
+      return;
+    }
 
-                nActiveUMods = MONSTER_SelectChampionMod(pThis, pGame);
-                MONSTER_AddEnchantmentToList((uint8_t)nActiveUMods, pThis);
-                return;
-              }
-            }
+    uint8_t* pUModList = pMonsterData->MonUModList;
+    if (!pUModList) {
+      return;
+    }
 
-            nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 1);
-            nNumRolls = nRoll + 1 + (uint32_t)pGame->nDifficulty;
-            if (8 < nNumRolls + nActiveUMods) {
-              nNumRolls = 9 - nActiveUMods;
-            }
+    const int32_t nActiveUMods = CountActiveUMods(pUModList);
+    if (nActiveUMods >= 8) {
+      return;
+    }
 
-            memset(aUsedUmodTable, 0, D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize);
-            nSlotIdx = 0;
-            if (0 < nActiveUMods) {
-              do {
-                pUModWritePtr = pUModList + nSlotIdx;
-                nSlotIdx++;
-                aUsedUmodTable[*pUModWritePtr] = '\x01';
-              } while (nSlotIdx < nActiveUMods);
-            }
+    D2SeedStrc* pSeed = &pThis->sSeed;
+    if (!pSeed) {
+      return;
+    }
 
-            pUModList += nActiveUMods;
-            while (true) {
-              if (!nNumRolls) {
-                break;
-              }
-
-              nActiveUMods = MONUMOD_RollRandomModifier(pThis, aUsedUmodTable, pGame);
-              if (!nActiveUMods) {
-                break;
-              }
-
-              *pUModList = (uint8_t)nActiveUMods;
-              nNumRolls--;
-              pUModList++;
-              aUsedUmodTable[nActiveUMods] = '\x01';
-            }
-          }
+    if (bResult) {
+      int nChance;
+      if (D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize <= 0) {
+        nChance = 0;
+      } else {
+        D2MonUModTxt* pMonUModTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonUmod;
+        if (!pMonUModTxt) {
+          nChance = 0;
+        } else {
+          nChance = pMonUModTxt->constants;
         }
       }
+      if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < nChance) {
+        MONSTER_SetMonsterDataFlags(pThis, 4, 1);
+        MONSTER_AddEnchantmentToList((uint8_t)MONSTER_SelectChampionMod(pThis, pGame), pThis);
+        return;
+      }
+    }
+
+    int nNumRolls = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 1) + 1;
+    nNumRolls += pGame->nDifficulty;
+    if (nNumRolls + nActiveUMods >= 9) {
+      nNumRolls = 9 - nActiveUMods;
+    }
+
+    memset(aUsedUmodTable, 0, D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize);
+    for (int i = 0; i < nActiveUMods; ++i) {
+      aUsedUmodTable[pUModList[i]] = 1;
+    }
+
+    pUModList += nActiveUMods;
+    while (nNumRolls) {
+      const int nUMod = MONUMOD_RollRandomModifier(pThis, aUsedUmodTable, pGame);
+      if (!nUMod) {
+        break;
+      }
+
+      *pUModList = (uint8_t)nUMod;
+      --nNumRolls;
+      ++pUModList;
+      aUsedUmodTable[nUMod] = 1;
     }
 }
 
@@ -1528,109 +1524,96 @@ void __fastcall MONUMOD_SetEventTimer(D2UnitStrc * pUnit, int32_t nIndex, BOOL b
 // Monster unique-modifier handler that grants resistances. For a monster unit (when bUnknown is set), dispatched by nIndex (modifier id): index 0x1c doubles armorclass and adds 0x32 to damageresist; 8 ("Stone Skin") and 0x1b raise cold/fire/light resist (+0x28 / +0x14) but bail once two or more resists are already capped (>99); single-element mods 9/0x12/0x11/0x17 add +0x4b to fire/cold/light/poison resist, 0x19 adds +0x14 magicresist. Modifies the unit's resist stats in place via STATLIST_SetUnitStat.
 // 1.14d mac: 001e558b
 void __fastcall MagicResist(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown) {
-    int nFireRes;
-    if (!((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && bUnknown)) {
+    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER || !bUnknown) {
       return;
-    }
-    if (nIndex == 0x1c) {
-      nFireRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_armorclass, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_armorclass, nFireRes * 2, 0);
     }
 
-    nFireRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_fireresist, 0);
-    int nLightRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_lightresist, 0);
-    int nColdRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_coldresist, 0);
-    int nPoisonRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonresist, 0);
-    int nDmgRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damageresist, 0);
-    int nMagicRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_magicresist, 0);
-    bUnknown = 0;
-    if (99 < nFireRes) {
-      bUnknown = 1;
+    if (nIndex == 0x1c) {
+      const int nDefense = 2 * D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_armorclass, 0);
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_armorclass, nDefense, 0);
     }
-    if (99 < nLightRes) {
-      bUnknown++;
+
+    int nImmunities = 0;
+    const int nFireRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_fireresist, 0);
+    const int nLightRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_lightresist, 0);
+    const int nColdRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_coldresist, 0);
+    const int nPoisonRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonresist, 0);
+    const int nDmgRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damageresist, 0);
+    const int nMagicRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_magicresist, 0);
+    if (nFireRes >= 100) {
+      ++nImmunities;
     }
-    if (99 < nColdRes) {
-      bUnknown++;
+    if (nLightRes >= 100) {
+      ++nImmunities;
     }
-    if (99 < nPoisonRes) {
-      bUnknown++;
+    if (nColdRes >= 100) {
+      ++nImmunities;
     }
-    if (99 < nDmgRes) {
-      bUnknown++;
+    if (nPoisonRes >= 100) {
+      ++nImmunities;
+    }
+    if (nDmgRes >= 100) {
+      ++nImmunities;
     }
     if (nMagicRes >= 100) {
-      bUnknown++;
+      ++nImmunities;
     }
-    if ((int32_t)(uint32_t)bUnknown >= 2) {
+    if (nImmunities >= 2) {
       return;
     }
+
     if (nIndex == 8) {
       if (nColdRes < 100) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nColdRes + 0x28, 0);
-        if (nColdRes + 0x28 >= 100) {
-          bUnknown++;
+        const int nNewColdRes = nColdRes + 40;
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nNewColdRes, 0);
+        if (nNewColdRes >= 100) {
+          ++nImmunities;
         }
       }
-      if ((int32_t)(uint32_t)bUnknown < 2) {
+      if (nImmunities < 2) {
         if (nFireRes < 100) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nFireRes + 0x28, 0);
-          if (nFireRes + 0x28 >= 100) {
-            bUnknown++;
+          const int nNewFireRes = nFireRes + 40;
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nNewFireRes, 0);
+          if (nNewFireRes >= 100) {
+            ++nImmunities;
           }
         }
-        if ((int32_t)(uint32_t)bUnknown < 2 && nLightRes < 100) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 0x28, 0);
-          if (nLightRes + 0x28 >= 100) {
-            return;
-          }
+        if (nImmunities < 2 && nLightRes < 100) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 40, 0);
         }
       }
-    } else {
-      if (nIndex == 9) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nFireRes + 0x4b, 0);
-        return;
+    } else if (nIndex == 9) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nFireRes + 75, 0);
+    } else if (nIndex == 0x12) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nColdRes + 75, 0);
+    } else if (nIndex == 0x11) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 75, 0);
+    } else if (nIndex == 0x17) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_poisonresist, nPoisonRes + 75, 0);
+    } else if (nIndex == 0x19) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_magicresist, nMagicRes + 20, 0);
+    } else if (nIndex == 0x1b) {
+      if (nColdRes < 75) {
+        const int nNewColdRes = nColdRes + 20;
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nNewColdRes, 0);
+        if (nNewColdRes >= 100) {
+          ++nImmunities;
+        }
       }
-      if (nIndex == 0x12) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nColdRes + 0x4b, 0);
-        return;
-      }
-      if (nIndex == 0x11) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 0x4b, 0);
-        return;
-      }
-      if (nIndex == 0x17) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_poisonresist, nPoisonRes + 0x4b, 0);
-        return;
-      }
-      if (nIndex == 0x19) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_magicresist, nMagicRes + 0x14, 0);
-        return;
-      }
-      if (nIndex == 0x1b) {
-        if (nColdRes < 0x4b) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nColdRes + 0x14, 0);
-          if (nColdRes + 0x14 >= 100) {
-            bUnknown++;
+      if (nImmunities < 2) {
+        if (nFireRes < 75) {
+          const int nNewFireRes = nFireRes + 20;
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nNewFireRes, 0);
+          if (nNewFireRes >= 100) {
+            ++nImmunities;
           }
         }
-        if ((int32_t)(uint32_t)bUnknown < 2) {
-          if (nFireRes < 0x4b) {
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nFireRes + 0x14, 0);
-            if (nFireRes + 0x14 >= 100) {
-              bUnknown++;
-            }
-          }
-          if ((int32_t)(uint32_t)bUnknown < 2 && nLightRes < 0x4b) {
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 0x14, 0);
-            if (nLightRes + 0x14 >= 100) {
-              return;
-            }
-          }
+        if (nImmunities < 2 && nLightRes < 75) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 20, 0);
         }
-      } else if (nIndex == 0x1c) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_damageresist, nDmgRes + 0x32, 0);
       }
+    } else if (nIndex == 0x1c) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_damageresist, nDmgRes + 50, 0);
     }
 }
 

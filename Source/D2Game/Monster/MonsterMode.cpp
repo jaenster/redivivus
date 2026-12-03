@@ -765,87 +765,47 @@ static uint32_t MONSTER_HasAnimModeSequence(D2UnitStrc * pUnit, eD2MonsterAnimMo
 
 // Spawns a burst of missiles from a Sand Maggot (BaseId 0x3f) monster. Temporarily clears the unit's path target, seeds an RNG from the unit GUID, then fires a number of missiles (from MonStats TreasureClass field scaled by difficulty) each at a randomly perturbed ±5-tile offset around the target or saved path SP1 position. Restores the original path target after the loop.
 void __stdcall MISSILE_SpawnFromMaggot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eMissilesId eMissileId) {
-    D2MonStatsTxt* pMonStats;
-    D2SeedStrc seedStrc;
-    uint32_t nTargetX;
-    uint32_t nTargetY;
-    eD2UnitType eTargetUnitType2;
-    uint64_t ullSeedStep;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
-      return;
-    }
-
-    int nClassId = pUnit->nClassId;
-    if (nClassId < 0) {
-      return;
-    }
-
-    D2MonStatsTxt* pMonStatsTxt = nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
-    if (pMonStatsTxt) {
-      nClassId = (int)pMonStatsTxt->BaseId;
-    }
-    if (!(nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nClassId == 0x3f)) {
+    const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetUnitBaseIdInline(pUnit);
+    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || nBaseId != 0x3f) {
       return;
     }
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    D2DynamicPathStrc* pDynPath = pDynamicPath;
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    D2UnitStrc* pSavedTarget = pTarget;
+    int nTargetX;
+    int nTargetY;
     if (!pTarget) {
       nTargetX = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
       nTargetY = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
     } else {
-      eD2UnitType eTargetUnitType;
-      eTargetUnitType = pTarget->eUnitType;
-      if (eTargetUnitType == UNIT_OBJECT || (int)eTargetUnitType > 3 && (int)eTargetUnitType <= 5) {
-        nTargetX = pTarget->pPath.pStaticPath->nPosX;
-      } else if (pTarget->pPath.pDynamicPath) {
-        nTargetX = D2Common::PATH::DynamicPath::GetXPos(pTarget->pPath.pDynamicPath);
-      } else {
-        nTargetX = 0;
-      }
-
-      eTargetUnitType2 = pTarget->eUnitType;
-      if (eTargetUnitType2 == UNIT_OBJECT || (int)eTargetUnitType2 > 3 && (int)eTargetUnitType2 <= 5) {
-        nTargetY = pTarget->pPath.pStaticPath->nPosY;
-      } else if (pTarget->pPath.pDynamicPath) {
-        nTargetY = D2Common::PATH::DynamicPath::GetYPos(pTarget->pPath.pDynamicPath);
-      } else {
-        nTargetY = 0;
-      }
+      nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
+      nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
     }
 
-    short int nSpreadY = 5;
     int nSpreadX = 5;
-    D2Common::PATH::DynamicPath::SetTarget(pDynPath, nullptr);
-    D2Common::Seed::SEED_InitDefault(&seedStrc);
-    D2Common::Seed::InitSeed_Param_666(&seedStrc, 0x53454953);
-    int nMissileSpawnCount = pUnit->nClassId;
-    seedStrc.nSeedHigh = pUnit->nUnitGUID;
-    if (nMissileSpawnCount < 0 || nMissileSpawnCount >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      pMonStats = 0;
-    } else {
-      pMonStats = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMissileSpawnCount;
-    }
+    int nSpreadY = 5;
+    D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, nullptr);
 
-    for (nMissileSpawnCount = (int)pMonStats->aip[2][pGame->nDifficulty]; nMissileSpawnCount > 0; nMissileSpawnCount--) {
-      ullSeedStep = (uint64_t)seedStrc.nSeedLow * 0x6ac690c5 + ((uint64_t)d2_bits_of(seedStrc) >> 0x20);
-      if (ullSeedStep & 1) {
+    D2SeedStrc sSeed;
+    D2Common::Seed::SEED_InitDefault(&sSeed);
+    D2Common::Seed::InitSeed_Param_666(&sSeed, 0x53454953);
+    const int nClassId = pUnit->nClassId;
+    sSeed.nSeedHigh = pUnit->nUnitGUID;
+
+    D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
+    for (int nCount = pMonStatsTxt->aip[2][pGame->nDifficulty]; nCount > 0; --nCount) {
+      if (D2_SeedRoll(&sSeed) & 1) {
         nSpreadX = -nSpreadX;
       }
-
-      seedStrc = D2_SEED_NEXT_VAL(ullSeedStep);
-      if (seedStrc.nSeedLow & 1) {
+      if (D2_SeedRoll(&sSeed) & 1) {
         nSpreadY = -nSpreadY;
       }
 
-      D2Common::PATH::DynamicPath::SetSP1(pDynPath, nSpreadX + nTargetX, nSpreadY + nTargetY);
+      D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nSpreadX + nTargetX, nSpreadY + nTargetY);
       SKILLS::SkillsServer::CreatingAMissile(pGame, eMissileId, pUnit, SKILL_Attack, 1, 0, 0, 0, 0, 0);
-      pTarget = pSavedTarget;
     }
 
-    D2Common::PATH::DynamicPath::SetTarget(pDynPath, pTarget);
+    D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, pTarget);
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
