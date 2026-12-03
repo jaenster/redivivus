@@ -215,7 +215,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(8114, "D2Game.ITEMS.Items.Drop.DROP_SpawnArmorItem", ::D2Game::ITEMS::Items::Drop::d2lua_ov_8114, 2, "wpppnnw", "D2UnitStrc|SGAMEDATA|D2RoomStrc|POINT|D2UnitStrc"),
     D2LUA_OV(8115, "D2Game.ITEMS.Items.Drop.DROP_SpawnWeaponItem", ::D2Game::ITEMS::Items::Drop::d2lua_ov_8115, 2, "wpppnnw", "D2UnitStrc|SGAMEDATA|D2RoomStrc|POINT|D2UnitStrc"),
     D2LUA_OV(8116, "D2Game.ITEMS.Items.Drop.DROP_SpawnMiscItem", ::D2Game::ITEMS::Items::Drop::d2lua_ov_8116, 2, "wpppnnw", "D2UnitStrc|SGAMEDATA|D2RoomStrc|POINT|D2UnitStrc"),
-    D2LUA_OV(8117, "D2Game.ITEMS.Items.Drop.ITEM_RewardItemToDrop", ::D2Game::ITEMS::Items::Drop::d2lua_ov_8117, 2, "wpwnppnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc|int32_t|D2UnitStrc"),
+    D2LUA_OV(8117, "D2Game.ITEMS.Items.Drop.ITEM_RewardItemToDrop", ::D2Game::ITEMS::Items::Drop::d2lua_ov_8117, 2, "wpwnppnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc|int32_t|D2ItemGenContextStrc"),
     D2LUA_OV(8118, "D2Game.ITEMS.Items.Drop.ITEM_CreateFromTemplate", ::D2Game::ITEMS::Items::Drop::d2lua_ov_8118, 2, "wwnpnnnnnnnn", "D2UnitStrc|D2UnitStrc|SGAMEDATA"),
     D2LUA_OV(8119, "D2Game.ITEMS.Items.Drop.ITEMS_ReduceDurability", ::D2Game::ITEMS::Items::Drop::d2lua_ov_8119, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(8120, "D2Game.ITEMS.Items.Drop.DROP_SpawnGoldPiles", ::D2Game::ITEMS::Items::Drop::d2lua_ov_8120, 2, "vpwnppn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|int"),

@@ -54,7 +54,7 @@ D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_GetTimerFrame", ::D2Game::GAME::Event::d
 D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_TriggerTimerInternal", ::D2Game::GAME::Event::d2lua_ov_7517, "vpnnwnp");
 D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_TriggerImmediate", ::D2Game::GAME::Event::d2lua_ov_7518, "vpwnnn");
 D2LUA_OV_CHECK("D2Game.GAME.Event.EVENT_TriggerWithCallback", ::D2Game::GAME::Event::d2lua_ov_7519, "vpwnpnn");
-D2LUA_OV_CHECK("D2Game.GAME.Event.SetEventInternal", ::D2Game::GAME::Event::d2lua_ov_7520, "vnpnwpnn");
+D2LUA_OV_CHECK("D2Game.GAME.Event.SetEventInternal", ::D2Game::GAME::Event::d2lua_ov_7520, "vpwnnpnn");
 D2LUA_OV_CHECK("D2Game.GAME.Event.SetEvent", ::D2Game::GAME::Event::d2lua_ov_7521, "vpwnnnn");
 D2LUA_OV_CHECK("D2Game.GAME.Event.SetEventMapReveal", ::D2Game::GAME::Event::d2lua_ov_7522, "vpwnnpnn");
 
@@ -82,7 +82,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(7517, "D2Game.GAME.Event.EVENT_TriggerTimerInternal", ::D2Game::GAME::Event::d2lua_ov_7517, 2, "vpnnwnp", "fpTimerFunctionUnit|D2UnitStrc|SGAMEDATA"),
     D2LUA_OV(7518, "D2Game.GAME.Event.EVENT_TriggerImmediate", ::D2Game::GAME::Event::d2lua_ov_7518, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(7519, "D2Game.GAME.Event.EVENT_TriggerWithCallback", ::D2Game::GAME::Event::d2lua_ov_7519, 2, "vpwnpnn", "SGAMEDATA|D2UnitStrc|fpTimerFunctionUnit"),
-    D2LUA_OV(7520, "D2Game.GAME.Event.SetEventInternal", ::D2Game::GAME::Event::d2lua_ov_7520, 2, "vnpnwpnn", "SGAMEDATA|D2UnitStrc|fpTimerFunctionUnit"),
+    D2LUA_OV(7520, "D2Game.GAME.Event.SetEventInternal", ::D2Game::GAME::Event::d2lua_ov_7520, 2, "vpwnnpnn", "SGAMEDATA|D2UnitStrc|fpTimerFunctionUnit"),
     D2LUA_OV(7521, "D2Game.GAME.Event.SetEvent", ::D2Game::GAME::Event::d2lua_ov_7521, 2, "vpwnnnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(7522, "D2Game.GAME.Event.SetEventMapReveal", ::D2Game::GAME::Event::d2lua_ov_7522, 2, "vpwnnpnn", "SGAMEDATA|D2UnitStrc|fpTimerFunctionUnit"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),

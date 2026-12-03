@@ -1106,7 +1106,7 @@ export interface NS_D2Client<T extends Tier> {
     readonly "Unreferenced_0047aa40": EngineFunction<(this: void, pChar: P<T, "uint16_t"> | undefined) => number>;
     readonly "Unreferenced_004b92d0": EngineFunction<(this: void, param_1: number) => number>;
     readonly "WARDEN_DecryptBuffer": EngineFunction<(this: void, ppModule: P<T, "D2WardenModuleStrc"> | undefined, nOrdinal: number) => P<T, "pfnWardenCreateInterface"> | undefined>;
-    readonly "WARDEN_DecryptModule": EngineFunction<(this: void, pModule: P<T, "D2WardenModuleStrc"> | undefined, nInputSize: number, pHeader: P<T, "uint32_t"> | undefined, nOutputSize: number) => number>;
+    readonly "WARDEN_DecryptModule": EngineFunction<(this: void, pModule: P<T, "D2WardenModuleStrc"> | undefined, pHeader: P<T, "uint32_t"> | undefined, nOutputSize: number) => number>;
     readonly "WARDEN_RC4Init": EngineFunction<(this: void, pRc4State: P<T, "D2RC4StateStrc"> | undefined, pKey: P<T, "uint8_t"> | undefined, nKeyLength: number) => void>;
     readonly "WINMAIN_TestMemoryAccess": EngineFunction<(this: void, pParams: P<T, "CMDPARAMS"> | undefined, szCmdLine: P<T, "char"> | undefined) => number>;
     readonly "dSceneTransitionDraw": EngineFunction<(this: void) => void>;
@@ -1559,7 +1559,7 @@ export interface NS_D2Client_GAME_Draw<T extends Tier> {
     readonly "DRAW_CalcRoofLightGridOrtho": EngineFunction<(this: void, nScreenX: number, nScreenY: number, bBorderOnly: number, pLightEntry: P<T, "D2GfxLightExStrc"> | undefined, nSplitSide: number) => void>;
     readonly "DRAW_CalcRoofLightGridPerspective": EngineFunction<(this: void, nTileX: number, nTileY: number, nDepth: number, bBorderOnly: number, pLightEntry: P<T, "D2GfxLightExStrc"> | undefined, nSplitSide: number) => void>;
     readonly "DRAW_CalcRoofLightOrtho": EngineFunction<(this: void, pLightGrid: P<T, "D2GfxLightExStrc"> | undefined, nScreenX: number, nScreenY: number, nTileX: number, nTileY: number, nIndoorFlag: number, nSplitSide: number, bBorderOnly: number) => void>;
-    readonly "DRAW_CalcRoofLightPerspective": EngineFunction<(this: void, pLightBuffer: P<T, "uint8_t"> | undefined, nTileX: number, nTileY: number, nDepth: number, nSplitSide: number, bBorderOnly: number) => void>;
+    readonly "DRAW_CalcRoofLightPerspective": EngineFunction<(this: void, pLightEntry: P<T, "D2GfxLightExStrc"> | undefined, nTileX: number, nTileY: number, nDepth: number, nSplitSide: number, bBorderOnly: number) => void>;
     readonly "DRAW_DrawEdgeFloorTile": EngineFunction<(this: void, pDrawFloor: P<T, "D2DrawFloorStrc"> | undefined, nWorldX: number, nParam: number) => void>;
     readonly "DRAW_DrawShadowNode": EngineFunction<(this: void, pGameView: P<T, "D2GameViewStrc"> | undefined, pShadowNode: P<T, "D2Wall2DrawEntryStrc"> | undefined, nScreenPanels: number) => void>;
     readonly "DRAW_GetIntensityTableForMode": EngineFunction<(this: void, pnTableMode: P<T, "int"> | undefined, bPerspective: number, pnIntensityMode: P<T, "int"> | undefined) => P<T, "int32_t"> | undefined>;
@@ -8448,7 +8448,7 @@ export interface NS_D2Game_GAME_Event<T extends Tier> {
     readonly "EVENT_TriggerTimerInternal": EngineFunction<(this: void, nfpTimerFunction: P<T, "fpTimerFunctionUnit"> | undefined, nArg1: number, nArg2: number, pUnit: U<T> | undefined, nTimerType: number, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "EVENT_TriggerWithCallback": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nTimerType: number, pfnTimer: P<T, "fpTimerFunctionUnit"> | undefined, nArg1: number, nArg2: number) => void>;
     readonly "SetEvent": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eTimerType: number, nDelay: number, nArg1: number, nArg2: number) => void>;
-    readonly "SetEventInternal": EngineFunction<(this: void, eTimerType: number, pGame: P<T, "SGAMEDATA"> | undefined, nFrame: number, pUnit: U<T> | undefined, fpFunction: P<T, "fpTimerFunctionUnit"> | undefined, nArg1: number, nArg2: number) => void>;
+    readonly "SetEventInternal": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eTimerType: number, nFrame: number, fpFunction: P<T, "fpTimerFunctionUnit"> | undefined, nArg1: number, nArg2: number) => void>;
     readonly "SetEventMapReveal": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eTimerType: number, nFrame: number, fpFunction: P<T, "fpTimerFunctionUnit"> | undefined, nArg1: number, nArg2: number) => void>;
 }
 export interface NS_D2Game_GAME_Event_Dispatch<T extends Tier> {
@@ -9051,7 +9051,7 @@ export interface NS_D2Game_ITEMS_Items_Drop<T extends Tier> {
     readonly "ITEM_MarkUniqueAsDropped": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => number>;
     readonly "ITEM_RemoveFromOwnerInventory": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pItem: U<T> | undefined) => void>;
     readonly "ITEM_RemoveRuneword": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
-    readonly "ITEM_RewardItemToDrop": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eQuality: number, pnItemLevel: P<T, "int32_t"> | undefined, ppUnit: P<T, "D2UnitStrc"> | undefined, nItemTypeFilter: number, bSkipRarityRoll: number) => U<T> | undefined>;
+    readonly "ITEM_RewardItemToDrop": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eQuality: number, pnItemLevel: P<T, "int32_t"> | undefined, pItemGenContextOut: P<T, "D2ItemGenContextStrc"> | undefined, nItemTypeFilter: number, bSkipRarityRoll: number) => U<T> | undefined>;
     readonly "ITEM_RollBaseArmorClass": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "ITEM_RollForcedMagicAffix": EngineFunction<(this: void, pItemGenCtx: P<T, "D2ItemGenContextStrc"> | undefined, pUnit: U<T> | undefined) => number>;
     readonly "ITEM_RollItemQuality": EngineFunction<(this: void, pUnit: U<T> | undefined, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined) => number>;
@@ -10460,7 +10460,7 @@ export interface NS_D2Game_PLAYER_PlayerSave<T extends Tier> {
     readonly "PLRSAVE_RestoreItemToBodyLoc": EngineFunction<(this: void, pUnit: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, pUnit2: U<T> | undefined, pParentItem: U<T> | undefined) => number>;
     readonly "PLRSAVE_RestoreItemToUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pSourceItem: U<T> | undefined, eBodyLocation: U<T> | undefined) => number>;
     readonly "PLRSAVE_RestoreItemsFromStream": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pStreamData: P<T, "short"> | undefined, nUnused4: number, nUnused5: number, nItemMode: number, pBytesRead: P<T, "int"> | undefined) => number>;
-    readonly "PLRSAVE_SerializeCorpseData": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pCorpseBuffer: P<T, "uint16_t"> | undefined, nBufferSize: number, nParam: number) => number>;
+    readonly "PLRSAVE_SerializeCorpseData": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pData: P<T, "uint8_t"> | undefined, nSize: number, nParam: number) => number>;
     readonly "SAVE_SerializeInventoryItems": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pInventory: P<T, "D2InventoryStrc"> | undefined, pData: P<T, "uint8_t"> | undefined, nBufSize: number, nParam2: number, nParam3: number, nParam4: number) => number>;
     readonly "SAVE_SerializeItemIfValid": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pItem: U<T> | undefined, szText: P<T, "char"> | undefined, nSize: number, nParam1: number, nParam2: number, nParam3: number) => number>;
     readonly "SERVER_CreatePlayerUnit": EngineFunction<(this: void, pGameStrc: P<T, "SGAMEDATA"> | undefined, pClient: P<T, "D2ClientStrc"> | undefined, ppUnitOut: P<T, "D2UnitStrc"> | undefined) => number>;
@@ -10874,7 +10874,7 @@ export interface NS_D2Game_Quests_QUESTS_A1Q4<T extends Tier> {
     readonly "Q04_SetRescueTrigger": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "Q04_SetScrollActivatedFlag": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "Q04_SetSecretCowLevelDiscovered": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pArg: P<T, "void"> | undefined) => number>;
-    readonly "Q04_SetTristramActiveFlag": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "Q04_SetTristramActiveFlag": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "Q04_SpawnCainCage": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => number>;
     readonly "Q04_SpawnDeckardCainNpc": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, nX: number, nY: number) => void>;
     readonly "Q04_SpawnTristramPortal": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pQuestData: P<T, "D2QuestDataStrc"> | undefined) => number>;
@@ -11092,7 +11092,7 @@ export interface NS_D2Game_Quests_QUESTS_A2Q6<T extends Tier> {
     readonly "Objects_InitFn21_HoradricOrifice": EngineFunction<(this: void, pInitArg: P<T, "D2ObjectInitFnArg"> | undefined) => void>;
     readonly "Objects_InitFn37": EngineFunction<(this: void, pInitArg: P<T, "D2ObjectInitFnArg"> | undefined) => void>;
     readonly "Objects_InitFn38_TyraelsDoor": EngineFunction<(this: void, pInitArg: P<T, "D2ObjectInitFnArg"> | undefined) => void>;
-    readonly "Q13_AICallback_Summoner": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "Q13_AICallback_Summoner": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "Q14_ActiveFilter": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, nTargetClassId: number, pUnit: U<T> | undefined, pBitBuffer: P<T, "D2BitBufferStrc"> | undefined, pUnitEx: U<T> | undefined) => boolean>;
     readonly "Q14_Callback00_NpcActivate": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pQuestArgs: P<T, "D2QuestArgStrc"> | undefined) => void>;
     readonly "Q14_Callback02_NpcDeactivate": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pQuestArgs: P<T, "D2QuestArgStrc"> | undefined) => void>;
@@ -14607,7 +14607,7 @@ export interface NS_Fog_Debug<T extends Tier> {
     readonly "LoadSymbolsForAllModules": EngineFunction<(this: void, hProcess: P<T, "HANDLE"> | undefined, dwProcessId: number) => P<T, "D2FogModuleNodeStrc"> | undefined>;
     readonly "QuickStackWalkWithSymbols": EngineFunction<(this: void, szLogPrefix: P<T, "char"> | undefined, hThread: P<T, "HANDLE"> | undefined, pContext: P<T, "CONTEXT"> | undefined) => number>;
     readonly "SKILLSTXT_ZeroOutFields": EngineFunction<(this: void, pSkillsTxt: P<T, "D2SkillsTxt"> | undefined) => P<T, "D2SkillsTxt"> | undefined>;
-    readonly "SetSymbolSearchPath": EngineFunction<(this: void, szSearchPath: P<T, "char"> | undefined) => void>;
+    readonly "SetSymbolSearchPath": EngineFunction<(this: void, szSearchPath: P<T, "char"> | undefined) => number>;
     readonly "ShutdownDebugSubsystem": EngineFunction<(this: void) => void>;
     readonly "TriggerManualStackDump": EngineFunction<(this: void, szCategory: P<T, "char"> | undefined) => void>;
     readonly "UnloadModuleSymbols": EngineFunction<(this: void, dwBaseOfDll: number, dwBaseHigh: number) => number>;
