@@ -3245,13 +3245,12 @@ static void __stdcall SERVER_SEND_MercExperience(::SGAMEDATA * pGame, D2UnitStrc
 
 // 1.14d mac: 00280a3f
 void __fastcall SERVER_KillExperience(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pVictim) {
-    uint32_t nExperience_00;
-    if (!(pUnit && pVictim && (pUnit->eUnitType == UNIT_PLAYER || pUnit->eUnitType == UNIT_MONSTER))) {
+    if (!pUnit || !pVictim || pUnit->eUnitType != UNIT_PLAYER && pUnit->eUnitType != UNIT_MONSTER) {
       return;
     }
 
-    int32_t baseExperience = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pVictim, UNITSTAT_experience, 0);
-    if (baseExperience <= 0) {
+    const int32_t nBaseExperience = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pVictim, UNITSTAT_experience, 0);
+    if (nBaseExperience <= 0) {
       return;
     }
 
@@ -3260,24 +3259,23 @@ void __fastcall SERVER_KillExperience(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       return;
     }
 
-    int32_t victimLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pVictim, UNITSTAT_level, 0);
+    const int32_t nVictimLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pVictim, UNITSTAT_level, 0);
     D2UnitStrc* pMerc = PLAYER::PlayerPets::SERVER_GetUnitPetByTypeId(pGame, pPlayerOwner, PETTYPE_hireable, 0);
     if (pMerc) {
-      int32_t nPlayerLevel;
-      nPlayerLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pMerc, UNITSTAT_level, 0);
-      nExperience_00 = SERVER_CalculateExperienceForUnit(pGame, nPlayerLevel, pMerc, victimLevel, baseExperience);
+      const int32_t nMercLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pMerc, UNITSTAT_level, 0);
+      int nExperience = SERVER_CalculateExperienceForUnit(pGame, nMercLevel, pMerc, nVictimLevel, nBaseExperience);
       if (pUnit != pMerc) {
-        nExperience_00 = (int)(nExperience_00 * 0x56) / 256;
+        nExperience = 86 * nExperience / 256;
       }
 
-      SERVER_SEND_MercExperience(pGame, pPlayerOwner, pMerc, nPlayerLevel, nExperience_00);
+      SERVER_SEND_MercExperience(pGame, pPlayerOwner, pMerc, nMercLevel, nExperience);
     }
 
-    int32_t attackerLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayerOwner, UNITSTAT_level, 0);
+    const int32_t nPlayerLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayerOwner, UNITSTAT_level, 0);
     if (SUnit::GetPartyId(pPlayerOwner) != 0xffff) {
-      SERVER_PartyShareExperience(pGame, pPlayerOwner, pVictim, attackerLevel, victimLevel, baseExperience);
+      SERVER_PartyShareExperience(pGame, pPlayerOwner, pVictim, nPlayerLevel, nVictimLevel, nBaseExperience);
     } else {
-      SERVER_PlayerUpdateExperience(pGame, attackerLevel, SERVER_CalculateExperienceForUnit(pGame, attackerLevel, pPlayerOwner, victimLevel, baseExperience), pPlayerOwner);
+      SERVER_PlayerUpdateExperience(pGame, nPlayerLevel, SERVER_CalculateExperienceForUnit(pGame, nPlayerLevel, pPlayerOwner, nVictimLevel, nBaseExperience), pPlayerOwner);
     }
 }
 
