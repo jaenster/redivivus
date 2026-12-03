@@ -1063,20 +1063,6 @@ uint32_t * __fastcall Unreferenced_0040f810(uint32_t * pData) {
     return pData;
 }
 
-void __fastcall UnlinkListNode(StormLinkStrc * pNode) {
-    StormLinkStrc** pPrev;
-    StormLinkStrc* pNext = pNode->pPrevLink;
-    if (!pNext) {
-      return;
-    }
-
-    pPrev = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *pPrev = pNext;
-    pNode->pPrevLink->pNext = pNode->pNext;
-    pNode->pPrevLink = 0;
-    pNode->pNext = 0;
-}
-
 int32_t __thiscall NormalizeListNodePointer(int32_t pThis, int32_t pNodePtr) {
     if (pNodePtr) {
       return pNodePtr;
