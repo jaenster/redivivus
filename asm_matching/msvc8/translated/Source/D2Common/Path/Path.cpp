@@ -982,12 +982,12 @@ uint32_t __stdcall GetYSP1(D2DynamicPathStrc * pDynamicPath) {
 
 // 1.14d mac: 00180e10
 uint32_t __stdcall GetXSP3(D2DynamicPathStrc * pDynamicPath) {
-    return (uint32_t)(uint16_t)pDynamicPath->nSavedTargetX;
+    return pDynamicPath->nSavedTargetX;
 }
 
 // 1.14d mac: 00180e1c
 uint32_t __stdcall GetYSP3(D2DynamicPathStrc * pDynamicPath) {
-    return (uint32_t)(uint16_t)pDynamicPath->nSavedTargetY;
+    return pDynamicPath->nSavedTargetY;
 }
 
 // 1.14d mac: 00180e28

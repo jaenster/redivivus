@@ -1374,8 +1374,8 @@ struct D2DynamicPathStrc {
     /* 0x012 */ uint16_t nTargetY; // Target tile Y
     /* 0x014 */ short nPrevTargetX; // Previous target tile X
     /* 0x016 */ short nPrevTargetY; // Previous target tile Y
-    /* 0x018 */ short nSavedTargetX; // Saved/final target tile X
-    /* 0x01A */ short nSavedTargetY; // Saved/final target tile Y
+    /* 0x018 */ uint16_t nSavedTargetX; // Saved/final target tile X
+    /* 0x01A */ uint16_t nSavedTargetY; // Saved/final target tile Y
     /* 0x01C */ struct D2RoomStrc * pRoom; // Current room the unit occupies
     /* 0x020 */ struct D2RoomStrc * pRoomNext; // Previous/next room during transitions
     /* 0x024 */ int nPathPointIndex; // Current index in PathPoints array
@@ -9827,7 +9827,7 @@ __declspec(noinline) inline int32_t __fastcall GetSkilParam3(eD2Skills eSkill) {
 #endif // D2_DEFINED_INLINE_004efc80
 #ifndef D2_DEFINED_INLINE_004efcb0
 #define D2_DEFINED_INLINE_004efcb0
-__declspec(noinline) inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel) {
+inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel) {
     D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
