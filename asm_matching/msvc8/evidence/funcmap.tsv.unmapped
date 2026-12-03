@@ -42,7 +42,7 @@ Source/D2Client/Engine	D2Common::Units::GetTypeInline	6 insns
 Source/D2Client/Engine	D2Client::Engine::ENGINE_RunDrawModeGameLoop	18 insns
 Source/D2Client/Engine	D2Client::Engine::ENGINE_RunDrawModeGameLoopAlt	24 insns
 Source/D2Client/Engine/Cursor	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
-Source/D2Client/Engine/Gfx	d2_load24	8 insns
+Source/D2Client/Engine/Gfx	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
 Source/D2Client/Engine/Gfx	D2Common::Units::GetTypeInline	6 insns
 Source/D2Client/Engine/Gfx	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Client/Engine/Gfx	D2Client::Engine::Gfx::FlagBit_D2UnitStrc_eUnitFlagsEx_3	7 insns
@@ -158,6 +158,7 @@ Source/D2Client/Source/ClientEngine	D2SeedStrc::D2SeedStrc	2 insns
 Source/D2Client/Source/ClientEngine	D2SeedStrc::D2SeedStrc	9 insns
 Source/D2Client/Source/ClientEngine	D2SeedStrc::operator?B	3 insns
 Source/D2Client/Source/ClientEngine	D2Common::Units::GetGUIDInline	6 insns
+Source/D2Client/Source/ClientEngine	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline	17 insns
 Source/D2Client/Source/ClientEngine	D2Client::Source::ClientEngine::FlagBit_D2UnitStrc_eUnitFlagsEx_3	7 insns
 Source/D2Client/Source/ClientEngine	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Client/Source/ClientEngine	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
@@ -214,6 +215,7 @@ Source/D2Client/UI/Spinner/SpinnerWrapper	_unwindfunclet$?Destructor@SpinnerWrap
 Source/D2Client/UI/Text	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Client/UI/UseItem	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Client/UI/char	D2_StormNextLink	12 insns
+Source/D2Client/UI/char	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
 Source/D2Client/UI/char	D2Client::UI::ui::CHAR_DrawTextCentered	27 insns
 Source/D2Client/UI/editbox	D2Client::UI::Editbox::EditBoxImplementation::?2??Destructor::EhState0::EhState0	8 insns
 Source/D2Client/UI/editbox	D2Client::UI::Editbox::EditBoxWrapper::?1??Destructor::EhState0::EhState0	8 insns
@@ -322,6 +324,7 @@ Source/D2Client/Unit/PlrSkills	D2Common::Units::GetYPosFromDynamicPathUnitInline
 Source/D2Client/Unit/PlrSkills	D2Common::Units::GetTypeInline	6 insns
 Source/D2Client/Unit/PlrSkills	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Client/Unit/PlrSkills	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
+Source/D2Client/Unit/UnitMode	D2Common::Units::GetTypeInline	6 insns
 Source/D2Client/Unit/UnitMode	D2Client::UNIT::UnitMode::FlagBit_D2UnitStrc_eUnitFlags_2	7 insns
 Source/D2Client/Unit/UnitMode	D2Client::UNIT::UnitMode::UNITMODE_CanInterruptSkill_Extern	8 insns
 Source/D2Client/Unit/UnitMode	D2Client::UNIT::UnitMode::FlagBit_D2UnitStrc_eUnitFlags_1	7 insns
@@ -449,7 +452,9 @@ Source/D2Common/Items/Items	D2Common::ITEMS::Items::SetMagixPrefixInline	13 insn
 Source/D2Common/Items/Items	D2Common::ITEMS::Items::ITEMS_IsOnGroundInline	11 insns
 Source/D2Common/Items/Items	D2Common::ITEMS::Items::ItemTypes_GetLineInline	10 insns
 Source/D2Common/Items/Items	D2Common::Skills::TXT_Skills_GetLineInline	10 insns
+Source/D2Common/Items/Items	D2Common::ITEMS::Items::ITEMS_GetItemQuality	11 insns
 Source/D2Common/Items/Items	_alldiv	20 insns
+Source/D2Common/Items/Items	D2Common::ITEMS::Items::ITEMS_GetItemLevel	15 insns
 Source/D2Common/Items/Items	D2Common::ITEMS::Items::GetItemDataInline	8 insns
 Source/D2Common/Items/Items	D2Common::ITEMS::Items::CheckItemFlagInline	16 insns
 Source/D2Common/Items/Items	D2Common::ITEMS::Items::GetContainingInventoryPageInline	11 insns
@@ -742,6 +747,7 @@ Source/D2Game/Monster/MonsterRegion	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Game/Monster/MonsterRegion	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Monster/Monsters	D2_StormNextLink	12 insns
 Source/D2Game/Monster/Monsters	_alldiv	20 insns
+Source/D2Game/Monster/Monsters	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
 Source/D2Game/Monster/Monsters	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
 Source/D2Game/Monster/Monsters	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
 Source/D2Game/Monster/Monsters	D2Common::Units::GetTypeInline	6 insns
@@ -959,6 +965,8 @@ Source/D2Game/Skills/SkillAss	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Skills/SkillAss	UD2SeedStrc::$d2_bits_of::operator?	4 insns
 Source/D2Game/Skills/SkillAss	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Game/Skills/SkillBar	D2_StormNextLink	12 insns
+Source/D2Game/Skills/SkillBar	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
+Source/D2Game/Skills/SkillBar	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
 Source/D2Game/Skills/SkillBar	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Skills/SkillBar	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Game/Skills/SkillBar	D2Common::Skills::TXT_Skills_GetLineInline	10 insns
@@ -988,6 +996,8 @@ Source/D2Game/Skills/SkillItem	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Skills/SkillItem	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Game/Skills/SkillMonst	D2_StormNextLink	12 insns
 Source/D2Game/Skills/SkillMonst	_alldiv	20 insns
+Source/D2Game/Skills/SkillMonst	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
+Source/D2Game/Skills/SkillMonst	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
 Source/D2Game/Skills/SkillMonst	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Skills/SkillMonst	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Game/Skills/SkillMonst	D2Common::Skills::TXT_Skills_GetLineInline	10 insns
@@ -1146,7 +1156,6 @@ Source/D2Launch/Src/MainMenus	abs	8 insns
 Source/D2Multi/OOGUtilities	strchr	4 insns
 Source/D2Multi/OOGUtilities	D2Multi::OOGUtilities::OOGUTIL_HasProgress	16 insns
 Source/D2Multi/OOGUtilities	D2Multi::OOGUtilities::OOGUTIL_IsGameListDoubleClick	13 insns
-Source/D2Multi/Src/ChatDlg	_allmul	20 insns
 Source/D2Multi/Src/ChatDlg	D2Multi::ChatDlg::CHATDLG_PrintChatText	8 insns
 Source/D2Multi/Src/ChatDlg	D2Multi::OOGUtilities::OOGUTIL_IsChannelListDoubleClick	13 insns
 Source/D2Multi/Src/ChatDlg	U_FILETIME::$d2_bits_as::operator?	3 insns
@@ -1214,24 +1223,35 @@ Source/Game/Main	Game::Main::INI_ToLowerInline	13 insns
 Source/Game/Main	Game::Main::CloseDiablo	3 insns
 Source/Game/Main	WinMain	4 insns
 Source/Storm/3rdparty/zlib/inflate	inflate_code::inflate_code	2 insns
+Source/Storm/Source/SBig	TSGrowableArray_Uc::TSGrowableArray_Uc	7 insns
+Source/Storm/Source/SBig	TSGrowableArray_Uc::~TSGrowableArray_Uc	9 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::D2_RoundUp	11 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_Count	3 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_IsUsed	9 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_Get	9 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_Assign	13 insns
+Source/Storm/Source/SBig	BigStack::~BigStack	6 insns
 Source/Storm/Source/SBig	_allmul	20 insns
+Source/Storm/Source/SBig	_unwindfunclet$??1BigData@@QAE@XZ$0	2 insns
+Source/Storm/Source/SBig	_unwindfunclet$??0BigData@@QAE@XZ$0	2 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_Reserve	25 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_GrowToFit	43 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_At	13 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_SetLength	27 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_SetCount	34 insns
+Source/Storm/Source/SBig	BigStack::`scalar deleting dtor`	18 insns
+Source/Storm/Source/SBig	BigData::`scalar deleting dtor`	14 insns
 Source/Storm/Source/SCMD	TSLink_Construct	3 insns
 Source/Storm/Source/SCMD	STORMLIST_GetHead	7 insns
 Source/Storm/Source/SCMD	D2_StormNextLink	12 insns
 Source/Storm/Source/SComp	TSLink_Construct	3 insns
+Source/Storm/Source/SComp	STORMLIST_GetHead	7 insns
+Source/Storm/Source/SComp	STORMLIST_GetLink	8 insns
 Source/Storm/Source/SComp	D2_StormNextLink	12 insns
 Source/Storm/Source/SComp	Storm::Source::SComp::StormLinkConstruct	3 insns
 Source/Storm/Source/SComp	Storm::Source::SComp::StormListConstruct	8 insns
+Source/Storm/Source/SComp	STORMLINK_Unlink	20 insns
+Source/Storm/Source/SComp	STORMLIST_LinkNode	70 insns
 Source/Storm/Source/SEVT	TSLink_Construct	3 insns
 Source/Storm/Source/SEVT	Storm::Source::SEVT::SEVT_ComputeNewTableSize	9 insns
 Source/Storm/Source/SEVT	Storm::Source::SEVT::STORMLIST_Head	7 insns

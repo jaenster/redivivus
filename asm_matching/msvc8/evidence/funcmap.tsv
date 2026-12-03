@@ -460,7 +460,7 @@ start	end	name	tu	symbol	method	detail
 00412240	004122e1	Storm::Source::SMem::SMemDestroy	Source/Storm/Source/SMem	?SMemDestroy@SMem@Source@Storm@@YGHXZ	sourcemap	sourcemap SMem.cpp.map
 004122f0	004124a9	Storm::Source::SMem::SMemFindNextBlock	Source/Storm/Source/SMem	?SMemFindNextBlock@SMem@Source@Storm@@YGHIPAEPAPAEPAH@Z	sourcemap	sourcemap SMem.cpp.map
 004124b0	0041264a	Storm::Source::SMem::SMemFindNextHeap	Source/Storm/Source/SMem	?SMemFindNextHeap@SMem@Source@Storm@@YGHIPAIPAUSMemHeapDetailsStrc@@@Z	sourcemap	sourcemap SMem.cpp.map
-00412650	00412703	Storm::Source::SMem::SMemFree	Source/Storm/Source/SMem	?SMemFree@SMem@Source@Storm@@YGHPAXPADHK@Z	sourcemap	sourcemap SMem.cpp.map
+00412650	00412703	SMemFree	Source/Storm/Source/SMem	_SMemFree@16	sourcemap	sourcemap SMem.cpp.map
 00412710	00412755	Storm::Source::SMem::SMemGetHeapByCaller	Source/Storm/Source/SMem	?SMemGetHeapByCaller@SMem@Source@Storm@@YGIPADI@Z	sourcemap	sourcemap SMem.cpp.map
 00412760	004127d9	Storm::Source::SMem::SMemGetHeapByPtr	Source/Storm/Source/SMem	?SMemGetHeapByPtr@SMem@Source@Storm@@YGIPAE@Z	sourcemap	sourcemap SMem.cpp.map
 004127e0	00412864	Storm::Source::SMem::SMemGetSize	Source/Storm/Source/SMem	?SMemGetSize@SMem@Source@Storm@@YGHPAXPADH@Z	sourcemap	sourcemap SMem.cpp.map
@@ -1041,7 +1041,7 @@ start	end	name	tu	symbol	method	detail
 004216e0	00421770	Storm::Source::SBig::TSFixedArray_Ui_ReallocData	Source/Storm/Source/SBig	?TSFixedArray_Ui_ReallocData@SBig@Source@Storm@@YIXPAUBigBuffer@@HI@Z	sourcemap	sourcemap SBig.cpp.map
 00421770	004217e9	Storm::Source::SBig::TSFixedArray_UcAlt_ReallocData	Source/Storm/Source/SBig	?TSFixedArray_UcAlt_ReallocData@SBig@Source@Storm@@YIXPAUTSGrowableArray_Uc@@HI@Z	sourcemap	sourcemap SBig.cpp.map
 004217f0	00421807	Storm::Source::SBig::TSFixedArray_Ui_Destructor_Unref_004217f0	Source/Storm/Source/SBig	?TSFixedArray_Ui_Destructor_Unref_004217f0@SBig@Source@Storm@@YIXPAUTSGrowableArray_Ui@@@Z	sourcemap	sourcemap SBig.cpp.map
-00421810	00421827	Storm::Source::SBig::TSFixedArray_Ui_Destructor	Source/Storm/Source/SBig	?TSFixedArray_Ui_Destructor@SBig@Source@Storm@@YIXPAX@Z	sourcemap	sourcemap SBig.cpp.map
+00421810	00421827	BigBuffer::~BigBuffer	Source/Storm/Source/SBig	??1BigBuffer@@QAE@XZ	sourcemap	sourcemap SBig.cpp.map
 00421830	00421840	Storm::Source::SBig::Unreferenced_00421830	Source/Storm/Source/SBig	?Unreferenced_00421830@SBig@Source@Storm@@YIXPAX@Z	sourcemap	sourcemap SBig.cpp.map
 00421840	00421857	Storm::Source::SBig::Unreferenced_00421840	Source/Storm/Source/SBig	?Unreferenced_00421840@SBig@Source@Storm@@YIXPAUTSGrowableArray_Ui@@@Z	sourcemap	sourcemap SBig.cpp.map
 00421860	00421870	Storm::Source::SBig::Unreferenced_00421860	Source/Storm/Source/SBig	?Unreferenced_00421860@SBig@Source@Storm@@YIPAIPAI@Z	sourcemap	sourcemap SBig.cpp.map
@@ -1055,12 +1055,13 @@ start	end	name	tu	symbol	method	detail
 00421a50	00421aa3	Storm::Source::SBig::TSBaseArray_UcAlt_Copy	Source/Storm/Source/SBig	?TSBaseArray_UcAlt_Copy@SBig@Source@Storm@@YIXPAUTSGrowableArray_Uc@@HIPAE@Z	sourcemap	sourcemap SBig.cpp.map
 00421ab0	00421af6	Storm::Source::SBig::TSGrowableArray_Ui_Reserve	Source/Storm/Source/SBig	?TSGrowableArray_Ui_Reserve@SBig@Source@Storm@@YIXPAIHIH@Z	sourcemap	sourcemap SBig.cpp.map
 00421b00	00421b46	Storm::Source::SBig::TSGrowableArray_UcAlt_Reserve	Source/Storm/Source/SBig	?TSGrowableArray_UcAlt_Reserve@SBig@Source@Storm@@YIXPAUTSGrowableArray_Uc@@HIH@Z	sourcemap	sourcemap SBig.cpp.map
-00421b50	00421b63	Storm::Source::SSystem::TSFixedArray_Ui_Constructor	Source/Storm/Source/SSystem	?TSFixedArray_Ui_Constructor@SSystem@Source@Storm@@YIPAXPAX@Z	sourcemap	sourcemap SSystem.cpp.map
+00421b50	00421b63	BigBuffer::BigBuffer	Source/Storm/Source/SBig	??0BigBuffer@@QAE@XZ	sourcemap	sourcemap SBig.cpp.map
+00421b70	00421b95	BigStack::BigStack	Source/Storm/Source/SBig	??0BigStack@@QAE@XZ	exact	identical code, 12 insns
 00421ba0	00421bcb	Storm::Source::SBig::TSGrowableArray_Ui_Assign	Source/Storm/Source/SBig	?TSGrowableArray_Ui_Assign@SBig@Source@Storm@@YIPAXPAIHPAUTSGrowableArray_Ui@@@Z	sourcemap	sourcemap SBig.cpp.map
 00421bd0	00421cad	Storm::Source::SBig::BigBuffer_EncodeDataBytes	Source/Storm/Source/SBig	?BigBuffer_EncodeDataBytes@SBig@Source@Storm@@YAXIPAUTSGrowableArray_Uc@@@Z	sourcemap	sourcemap SBig.cpp.map
 00421cb0	00421d7e	Storm::Source::SBig::BigBuffer_ToBinaryAppend	Source/Storm/Source/SBig	?BigBuffer_ToBinaryAppend@SBig@Source@Storm@@YGXPAUTSGrowableArray_Uc@@PAUBigBuffer@@@Z	sourcemap	sourcemap SBig.cpp.map
-00421d80	00421e01	Storm::Source::SBig::BigData_Destructor	Source/Storm/Source/SBig	?BigData_Destructor@SBig@Source@Storm@@YIXPAUBigData@@@Z	sourcemap	sourcemap SBig.cpp.map
-00421e10	00421e97	Storm::Source::SBig::SBIG_Constructor	Source/Storm/Source/SBig	?SBIG_Constructor@SBig@Source@Storm@@YIPAUBigData@@PAU4@@Z	sourcemap	sourcemap SBig.cpp.map
+00421d80	00421e01	BigData::~BigData	Source/Storm/Source/SBig	??1BigData@@QAE@XZ	sourcemap	sourcemap SBig.cpp.map
+00421e10	00421e97	BigData::BigData	Source/Storm/Source/SBig	??0BigData@@QAE@XZ	sourcemap	sourcemap SBig.cpp.map
 00421ea0	00421f0e	Storm::Source::SBig::SBIG_EnsureCapacity	Source/Storm/Source/SBig	?SBIG_EnsureCapacity@SBig@Source@Storm@@YIXPAUBigBuffer@@HIH@Z	sourcemap	sourcemap SBig.cpp.map
 00421f10	00421f59	Storm::Source::SBig::TSGrowableArray_Ui_SetCount	Source/Storm/Source/SBig	?TSGrowableArray_Ui_SetCount@SBig@Source@Storm@@YIXPAUBigBuffer@@HI@Z	sourcemap	sourcemap SBig.cpp.map
 00421f60	00421fd7	Storm::Source::SBig::SBIG_AppendBytes	Source/Storm/Source/SBig	?SBIG_AppendBytes@SBig@Source@Storm@@YIHPAUTSGrowableArray_Uc@@HIPAE@Z	sourcemap	sourcemap SBig.cpp.map
@@ -3145,7 +3146,7 @@ start	end	name	tu	symbol	method	detail
 0046f9d0	0046f9dd	D2Client::Engine::Gfx::GFX_GetModeStatusEntry	Source/D2Client/Engine/Gfx	?GFX_GetModeStatusEntry@Gfx@Engine@D2Client@@YIPAUD2MonsterCofStatusEntryStrc@@H@Z	sourcemap	sourcemap Gfx.cpp.map
 0046f9e0	0046fa7b	D2Client::Engine::Gfx::GFX_LoadMonsterModeCofByState	Source/D2Client/Engine/Gfx	?GFX_LoadMonsterModeCofByState@Gfx@Engine@D2Client@@YAXPAUD2UnitStrc@@I@Z	sourcemap	sourcemap Gfx.cpp.map
 0046fa80	0046fb5a	D2Client::Engine::Gfx::GFX_EnsureUnitCofLoaded	Source/D2Client/Engine/Gfx	?GFX_EnsureUnitCofLoaded@Gfx@Engine@D2Client@@YIPAUD2GfxInfoUnkStrc@@PAUD2UnitStrc@@HH@Z	sourcemap	sourcemap Gfx.cpp.map
-0046fb60	0046fd9f	D2Client::Engine::Gfx::GFX_AsyncLoadUnitSprites	Source/D2Client/Engine/Gfx	?GFX_AsyncLoadUnitSprites@Gfx@Engine@D2Client@@YGPAUD2GfxInfoUnkStrc@@HPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Gfx.cpp.map
+0046fb60	0046fd9f	D2Client::Engine::Gfx::GFX_AsyncLoadUnitSprites	Source/D2Client/Engine/Gfx	?GFX_AsyncLoadUnitSprites@Gfx@Engine@D2Client@@YGHHPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Gfx.cpp.map
 0046fda0	0046fea1	D2Client::Engine::Gfx::GFX_AsyncLoadMonsterSprites	Source/D2Client/Engine/Gfx	?GFX_AsyncLoadMonsterSprites@Gfx@Engine@D2Client@@YGXHHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Gfx.cpp.map
 0046feb0	0046ff4c	D2Client::Engine::Gfx::GFX_PrecacheMonsterModeSprites	Source/D2Client/Engine/Gfx	?GFX_PrecacheMonsterModeSprites@Gfx@Engine@D2Client@@YGXHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Gfx.cpp.map
 0046ff50	00470034	D2Client::Engine::Gfx::GFX_AsyncLoadPlayerSprites	Source/D2Client/Engine/Gfx	?GFX_AsyncLoadPlayerSprites@Gfx@Engine@D2Client@@YGXHHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Gfx.cpp.map
@@ -4898,7 +4899,7 @@ start	end	name	tu	symbol	method	detail
 004c1e20	004c1e2a	D2Client::UNIT::ITEM_PlayItemUseSound	Source/D2Client/Unit/Item	?ITEM_PlayItemUseSound@UNIT@D2Client@@YIHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Item.cpp.map (bare name)
 004c1e30	004c1e3f	D2Client::UNIT::ITEM_ResetWeaponHandClassIds	Source/D2Client/Unit/Item	?ITEM_ResetWeaponHandClassIds@UNIT@D2Client@@YGXXZ	sourcemap	sourcemap Item.cpp.map (bare name)
 004c1e40	004c1f2c	D2Client::UNIT::ITEM_UpdateChargedSkillStat	Source/D2Client/Unit/Item	?ITEM_UpdateChargedSkillStat@UNIT@D2Client@@YIHPAUD2UnitStrc@@HII@Z	sourcemap	sourcemap Item.cpp.map (bare name)
-004c1f30	004c2019	D2Client::UNIT::ITEM_HandleStatUpdatePacket	Source/D2Client/Unit/Item	?ITEM_HandleStatUpdatePacket@UNIT@D2Client@@YIXKDIIG@Z	sourcemap	sourcemap Item.cpp.map (bare name)
+004c1f30	004c2019	D2Client::UNIT::ITEM_HandleStatUpdatePacket	Source/D2Client/Unit/Item	?ITEM_HandleStatUpdatePacket@UNIT@D2Client@@YIXKDIHG@Z	sourcemap	sourcemap Item.cpp.map (bare name)
 004c2020	004c2044	D2Client::UNIT::ITEM_HandleItemFlagEditPacket	Source/D2Client/Unit/Item	?ITEM_HandleItemFlagEditPacket@UNIT@D2Client@@YIXPAUD2GSPacketSrv0x40@@@Z	sourcemap	sourcemap Item.cpp.map (bare name)
 004c2050	004c20ab	D2Client::UNIT::ITEM_HandleCursorItemRemoval	Source/D2Client/Unit/Item	?ITEM_HandleCursorItemRemoval@UNIT@D2Client@@YIXPAUD2GSPacketSrv0x42@@@Z	sourcemap	sourcemap Item.cpp.map (bare name)
 004c20b0	004c214f	D2Client::UNIT::HandleItemToCursor	Source/D2Client/Unit/Item	?HandleItemToCursor@UNIT@D2Client@@YIXPAE@Z	sourcemap	sourcemap Item.cpp.map (bare name)
@@ -5426,9 +5427,9 @@ start	end	name	tu	symbol	method	detail
 004dde80	004ddebd	D2Client::GAME::Draw::DRAW_UpdateTileVisibilityBounds	Source/D2Client/Draw/dFloor	?DRAW_UpdateTileVisibilityBounds@Draw@GAME@D2Client@@YIXPAUD2DrawFloorStrc@@HPAUD2DrlgTileDataStrc@@HH@Z	sourcemap	sourcemap dFloor.cpp.map
 004ddec0	004ddeef	D2Client::GAME::Draw::DRAW_SetFloorLightGridFullBright	Source/D2Client/Draw/dFloor	?DRAW_SetFloorLightGridFullBright@Draw@GAME@D2Client@@YAXPAUD2GfxLightExStrc@@@Z	sourcemap	sourcemap dFloor.cpp.map
 004ddef0	004ddfc4	D2Client::GAME::Draw::GetIntensityFlagsForTile	Source/D2Client/Draw/dFloor	?GetIntensityFlagsForTile@Draw@GAME@D2Client@@YGXHHHPAUD2GfxLightExStrc@@@Z	sourcemap	sourcemap dFloor.cpp.map
-004ddfd0	004de070	D2Client::GAME::Draw::DRAW_CalcRoofLightGridOrtho	Source/D2Client/Draw/dFloor	?DRAW_CalcRoofLightGridOrtho@Draw@GAME@D2Client@@YGXPAUD2GfxLightExStrc@@HHHH@Z	sourcemap	sourcemap dFloor.cpp.map
+004ddfd0	004de070	D2Client::GAME::Draw::DRAW_CalcRoofLightGridOrtho	Source/D2Client/Draw/dFloor	?DRAW_CalcRoofLightGridOrtho@Draw@GAME@D2Client@@YGXHHHPAUD2GfxLightExStrc@@H@Z	sourcemap	sourcemap dFloor.cpp.map
 004de070	004de187	D2Client::GAME::Draw::DRAW_CalcRoofLightOrtho	Source/D2Client/Draw/dFloor	?DRAW_CalcRoofLightOrtho@Draw@GAME@D2Client@@YGXPAUD2GfxLightExStrc@@HHHHHHH@Z	sourcemap	sourcemap dFloor.cpp.map
-004de190	004de25a	D2Client::GAME::Draw::DRAW_CalcRoofLightGridPerspective	Source/D2Client/Draw/dFloor	?DRAW_CalcRoofLightGridPerspective@Draw@GAME@D2Client@@YGXPAUD2GfxLightExStrc@@HHHHH@Z	sourcemap	sourcemap dFloor.cpp.map
+004de190	004de25a	D2Client::GAME::Draw::DRAW_CalcRoofLightGridPerspective	Source/D2Client/Draw/dFloor	?DRAW_CalcRoofLightGridPerspective@Draw@GAME@D2Client@@YGXHHHHPAUD2GfxLightExStrc@@H@Z	sourcemap	sourcemap dFloor.cpp.map
 004de260	004de40e	D2Client::GAME::Draw::DRAW_CalcRoofLightPerspective	Source/D2Client/Draw/dFloor	?DRAW_CalcRoofLightPerspective@Draw@GAME@D2Client@@YGXPAEHHHHH@Z	sourcemap	sourcemap dFloor.cpp.map
 004de410	004de62d	D2Client::GAME::Draw::DrawFloorTile	Source/D2Client/Draw/dFloor	?DrawFloorTile@Draw@GAME@D2Client@@YIXPAUD2DrawFloorStrc@@HPAUD2DrlgTileDataStrc@@PAXHHHH@Z	sourcemap	sourcemap dFloor.cpp.map
 004de630	004de6b4	D2Client::GAME::Draw::DRAW_DrawEdgeFloorTile	Source/D2Client/Draw/dFloor	?DRAW_DrawEdgeFloorTile@Draw@GAME@D2Client@@YIXPAUD2DrawFloorStrc@@HHH@Z	sourcemap	sourcemap dFloor.cpp.map
@@ -8428,7 +8429,7 @@ start	end	name	tu	symbol	method	detail
 0055e170	0055e590	D2Game::ITEMS::ItemMode::SpecialItemsBonuses	Source/D2Game/Items/ItemMode	?SpecialItemsBonuses@ItemMode@ITEMS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@KHHPAH@Z	sourcemap	sourcemap ItemMode.cpp.map
 0055e590	0055e7bd	D2Game::ITEMS::ItemMode::ITEMMODE_MergeStackableItems	Source/D2Game/Items/ItemMode	?ITEMMODE_MergeStackableItems@ItemMode@ITEMS@D2Game@@YGXPAUSGAMEDATA@@PAUD2UnitStrc@@11@Z	sourcemap	sourcemap ItemMode.cpp.map
 0055e7c0	0055e8de	D2Game::ITEMS::ItemMode::StackItem	Source/D2Game/Items/ItemMode	?StackItem@ItemMode@ITEMS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@KKPAH@Z	sourcemap	sourcemap ItemMode.cpp.map
-0055e8e0	0055e99a	D2Game::ITEMS::ItemMode::ITEMMODE_InitItemCreateContext	Source/D2Game/Items/ItemMode	?ITEMMODE_InitItemCreateContext@ItemMode@ITEMS@D2Game@@YGXHPAUD2UnitStrc@@PAUD2ItemGenContextStrc@@PAUSGAMEDATA@@@Z	sourcemap	sourcemap ItemMode.cpp.map
+0055e8e0	0055e99a	D2Game::ITEMS::ItemMode::ITEMMODE_InitItemCreateContext	Source/D2Game/Items/ItemMode	?ITEMMODE_InitItemCreateContext@ItemMode@ITEMS@D2Game@@YGXHPAUSGAMEDATA@@PAUD2UnitStrc@@PAUD2ItemGenContextStrc@@@Z	sourcemap	sourcemap ItemMode.cpp.map
 0055e9a0	0055e9a5	D2Game::ITEMS::ItemMode::RemoveStackItem	Source/D2Game/Items/ItemMode	?RemoveStackItem@ItemMode@ITEMS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@IPAI@Z	sourcemap	sourcemap ItemMode.cpp.map
 0055e9b0	0055eb28	D2Game::ITEMS::ItemMode::ITEM_TryPlaceInBelt	Source/D2Game/Items/ItemMode	?ITEM_TryPlaceInBelt@ItemMode@ITEMS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@KIHPAH@Z	sourcemap	sourcemap ItemMode.cpp.map
 0055eb30	0055ed21	D2Game::ITEMS::ItemMode::SERVER_BeltSwapItem	Source/D2Game/Items/ItemMode	?SERVER_BeltSwapItem@ItemMode@ITEMS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@KKPAH@Z	sourcemap	sourcemap ItemMode.cpp.map
@@ -9310,7 +9311,7 @@ start	end	name	tu	symbol	method	detail
 0058e120	0058e17d	D2Game::Quests::QUESTS::A5Q6::Q36_SendQuestSpecialPacket	Source/D2Game/Quests/A5Q6	?Q36_SendQuestSpecialPacket@A5Q6@QUESTS@Quests@D2Game@@YAXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap A5Q6.cpp.map
 0058e180	0058e190	D2Game::Quests::QUESTS::A5Q6::Q36_SendQuestSpecialPacketCallback	Source/D2Game/Quests/A5Q6	?Q36_SendQuestSpecialPacketCallback@A5Q6@QUESTS@Quests@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@PAX@Z	sourcemap	sourcemap A5Q6.cpp.map
 0058e190	0058e2a6	D2Game::Quests::QUESTS::A5Q6::Q36_Callback03_ChangedLevel	Source/D2Game/Quests/A5Q6	?Q36_Callback03_ChangedLevel@A5Q6@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A5Q6.cpp.map
-0058e2b0	0058e388	D2Game::Quests::QUESTS::A5Q6::Q36_ActiveFilter	Source/D2Game/Quests/A5Q6	?Q36_ActiveFilter@A5Q6@QUESTS@Quests@D2Game@@YI_NPAUD2QuestDataStrc@@IPAUD2UnitStrc@@PAUD2BitBufferStrc@@1@Z	sourcemap	sourcemap A5Q6.cpp.map
+0058e2b0	0058e388	D2Game::Quests::QUESTS::A5Q6::Q36_ActiveFilter	Source/D2Game/Quests/A5Q6	?Q36_ActiveFilter@A5Q6@QUESTS@Quests@D2Game@@YI_NPAUD2QuestDataStrc@@HPAUD2UnitStrc@@PAUD2BitBufferStrc@@1@Z	sourcemap	sourcemap A5Q6.cpp.map
 0058e390	0058e3e8	D2Game::Quests::QUESTS::A5Q6::Q36_SequenceFilter	Source/D2Game/Quests/A5Q6	?Q36_SequenceFilter@A5Q6@QUESTS@Quests@D2Game@@YI_NPAUD2QuestDataStrc@@@Z	sourcemap	sourcemap A5Q6.cpp.map
 0058e3f0	0058e42c	D2Game::Quests::QUESTS::A5Q6::Q36_Callback14_PlayerJoinedGame	Source/D2Game/Quests/A5Q6	?Q36_Callback14_PlayerJoinedGame@A5Q6@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A5Q6.cpp.map
 0058e430	0058e4fa	D2Game::Quests::QUESTS::A5Q6::Q36_Callback13_PlayerStartedGame	Source/D2Game/Quests/A5Q6	?Q36_Callback13_PlayerStartedGame@A5Q6@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A5Q6.cpp.map
@@ -9701,7 +9702,7 @@ start	end	name	tu	symbol	method	detail
 0059cfb0	0059d043	D2Game::Quests::QUESTS::A2Q6::Q14_CheckTombEntryAndPropagate	Source/D2Game/Quests/A2Q6	?Q14_CheckTombEntryAndPropagate@A2Q6@QUESTS@Quests@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@PAX@Z	sourcemap	sourcemap A2Q6.cpp.map
 0059d050	0059d1b7	D2Game::Quests::QUESTS::A2Q6::Q14_Callback08_MonsterKilled	Source/D2Game/Quests/A2Q6	?Q14_Callback08_MonsterKilled@A2Q6@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A2Q6.cpp.map
 0059d1c0	0059d2f9	D2Game::Quests::QUESTS::A2Q6::Q14_Callback03_ChangedLevel	Source/D2Game/Quests/A2Q6	?Q14_Callback03_ChangedLevel@A2Q6@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A2Q6.cpp.map
-0059d300	0059d44e	D2Game::Quests::QUESTS::A2Q6::Q14_ActiveFilter	Source/D2Game/Quests/A2Q6	?Q14_ActiveFilter@A2Q6@QUESTS@Quests@D2Game@@YI_NPAUD2QuestDataStrc@@IPAUD2UnitStrc@@PAUD2BitBufferStrc@@1@Z	sourcemap	sourcemap A2Q6.cpp.map
+0059d300	0059d44e	D2Game::Quests::QUESTS::A2Q6::Q14_ActiveFilter	Source/D2Game/Quests/A2Q6	?Q14_ActiveFilter@A2Q6@QUESTS@Quests@D2Game@@YI_NPAUD2QuestDataStrc@@HPAUD2UnitStrc@@PAUD2BitBufferStrc@@1@Z	sourcemap	sourcemap A2Q6.cpp.map
 0059d450	0059d4c8	D2Game::Quests::QUESTS::A2Q6::Q14_SequenceFilter	Source/D2Game/Quests/A2Q6	?Q14_SequenceFilter@A2Q6@QUESTS@Quests@D2Game@@YI_NPAUD2QuestDataStrc@@@Z	sourcemap	sourcemap A2Q6.cpp.map
 0059d4d0	0059d4f0	D2Game::Quests::QUESTS::A2Q6::Q14_Callback14_PlayerJoinedGame	Source/D2Game/Quests/A2Q6	?Q14_Callback14_PlayerJoinedGame@A2Q6@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A2Q6.cpp.map
 0059d4f0	0059d5ae	D2Game::Quests::QUESTS::A2Q6::Q14_Callback13_PlayerStartedGame	Source/D2Game/Quests/A2Q6	?Q14_Callback13_PlayerStartedGame@A2Q6@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A2Q6.cpp.map
@@ -9904,7 +9905,7 @@ start	end	name	tu	symbol	method	detail
 005a6250	005a6254	D2Game::Monster::MonsterMode::Unreferenced_005a6250	Source/D2Game/Monster/MonsterMode	?Unreferenced_005a6250@MonsterMode@Monster@D2Game@@YIHH@Z	sourcemap	sourcemap MonsterMode.cpp.map
 005a6260	005a6288	D2Game::Monster::MonsterMode::MONSTERMODE_SetPathOverrides	Source/D2Game/Monster/MonsterMode	?MONSTERMODE_SetPathOverrides@MonsterMode@Monster@D2Game@@YIXPAUD2MonsterPathParamStrc@@HHE@Z	sourcemap	sourcemap MonsterMode.cpp.map
 005a6290	005a6374	D2Game::Monster::MonsterMode::GetPathCount	Source/D2Game/Monster/MonsterMode	?GetPathCount@MonsterMode@Monster@D2Game@@YGIIEPAUD2UnitStrc@@PAUD2MonsterPathParamStrc@@@Z	sourcemap	sourcemap MonsterMode.cpp.map
-005a6380	005a63e6	D2Game::Monster::MonsterMode::MONSTER_SetVelocityPercent	Source/D2Game/Monster/MonsterMode	?MONSTER_SetVelocityPercent@MonsterMode@Monster@D2Game@@YAXPAUD2MonsterPathParamStrc@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap MonsterMode.cpp.map
+005a6380	005a63e6	D2Game::Monster::MonsterMode::MONSTER_SetVelocityPercent	Source/D2Game/Monster/MonsterMode	?MONSTER_SetVelocityPercent@MonsterMode@Monster@D2Game@@YAXPAUD2UnitStrc@@PAUD2MonsterPathParamStrc@@@Z	sourcemap	sourcemap MonsterMode.cpp.map
 005a63f0	005a6490	D2Game::Monster::MonsterMode::AddGamePathCount	Source/D2Game/Monster/MonsterMode	?AddGamePathCount@MonsterMode@Monster@D2Game@@YGXHEPAUSGAMEDATA@@PAUD2UnitStrc@@HPAUD2MonsterPathParamStrc@@@Z	sourcemap	sourcemap MonsterMode.cpp.map
 005a6490	005a64c6	D2Game::Monster::MonsterMode::AllocAiParam	Source/D2Game/Monster/MonsterMode	?AllocAiParam@MonsterMode@Monster@D2Game@@YIPAUD2MonsterPathParamStrc@@PAUSGAMEDATA@@@Z	sourcemap	sourcemap MonsterMode.cpp.map
 005a64d0	005a64e5	D2Game::Monster::MonsterMode::MONSTERDATA_FreeMonsterMode	Source/D2Game/Monster/MonsterMode	?MONSTERDATA_FreeMonsterMode@MonsterMode@Monster@D2Game@@YIXPAUSGAMEDATA@@PAUD2MonsterPathParamStrc@@@Z	sourcemap	sourcemap MonsterMode.cpp.map
@@ -10333,7 +10334,7 @@ start	end	name	tu	symbol	method	detail
 005ba0b0	005ba168	D2Game::Quests::QUESTS::A3Q4::Q21_Callback02_NpcDeactivate	Source/D2Game/Quests/A3Q4	?Q21_Callback02_NpcDeactivate@A3Q4@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A3Q4.cpp.map
 005ba170	005ba290	D2Game::Quests::QUESTS::A3Q4::Q21_StatusFilter	Source/D2Game/Quests/A3Q4	?Q21_StatusFilter@A3Q4@QUESTS@Quests@D2Game@@YI_NPAUD2QuestDataStrc@@PAUD2UnitStrc@@PAUD2BitBufferStrc@@2PAE@Z	sourcemap	sourcemap A3Q4.cpp.map
 005ba290	005ba2e6	D2Game::Quests::QUESTS::A3Q4::Q21_PlayerSetGoldenBirdQuestState	Source/D2Game/Quests/A3Q4	?Q21_PlayerSetGoldenBirdQuestState@A3Q4@QUESTS@Quests@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@PAX@Z	sourcemap	sourcemap A3Q4.cpp.map
-005ba2f0	005ba317	D2Game::Quests::QUESTS::A3Q4::Q21_PartySetGoldenBirdState	Source/D2Game/Quests/A3Q4	?Q21_PartySetGoldenBirdState@A3Q4@QUESTS@Quests@D2Game@@YIHPAUD2UnitStrc@@HPAUSGAMEDATA@@@Z	sourcemap	sourcemap A3Q4.cpp.map
+005ba2f0	005ba317	D2Game::Quests::QUESTS::A3Q4::Q21_PartySetGoldenBirdState	Source/D2Game/Quests/A3Q4	?Q21_PartySetGoldenBirdState@A3Q4@QUESTS@Quests@D2Game@@YGHPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap A3Q4.cpp.map
 005ba320	005ba699	D2Game::Quests::QUESTS::A3Q4::Q21_Callback11_ScrollMessage	Source/D2Game/Quests/A3Q4	?Q21_Callback11_ScrollMessage@A3Q4@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A3Q4.cpp.map
 005ba6a0	005ba7a4	D2Game::Quests::QUESTS::A3Q4::Q21_Callback04_ItemPickedUp	Source/D2Game/Quests/A3Q4	?Q21_Callback04_ItemPickedUp@A3Q4@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A3Q4.cpp.map
 005ba7b0	005ba866	D2Game::Quests::QUESTS::A3Q4::Q21_SequenceFilter	Source/D2Game/Quests/A3Q4	?Q21_SequenceFilter@A3Q4@QUESTS@Quests@D2Game@@YI_NPAUD2QuestDataStrc@@@Z	sourcemap	sourcemap A3Q4.cpp.map
@@ -10576,7 +10577,7 @@ start	end	name	tu	symbol	method	detail
 005c87a0	005c897d	D2Game::SKILLS::SkillDruid::ITEMEVENT_CycloneArmorAbsorb	Source/D2Game/Skills/SkillDruid	?ITEMEVENT_CycloneArmorAbsorb@SkillDruid@SKILLS@D2Game@@YIHPAUSGAMEDATA@@IPAUD2UnitStrc@@1PAUD2DamageStrc@@IH@Z	sourcemap	sourcemap SkillDruid.cpp.map
 005c8980	005c8ac6	D2Game::SKILLS::SkillDruid::SKILLDRUID_ApplyAccumulatedStateDamage	Source/D2Game/Skills/SkillDruid	?SKILLDRUID_ApplyAccumulatedStateDamage@SkillDruid@SKILLS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@H@Z	sourcemap	sourcemap SkillDruid.cpp.map
 005c8ad0	005c8bbf	D2Game::SKILLS::SkillDruid::Skills_SrvDoFunc_121_Rabies	Source/D2Game/Skills/SkillDruid	?Skills_SrvDoFunc_121_Rabies@SkillDruid@SKILLS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@IH@Z	sourcemap	sourcemap SkillDruid.cpp.map
-005c8bc0	005c8beb	D2Game::SKILLS::SkillSor::GetTxtTableParam6	Source/D2Game/Skills/SkillSor	?GetTxtTableParam6@SkillSor@SKILLS@D2Game@@YIHH@Z	sourcemap	sourcemap SkillSor.cpp.map
+005c8bc0	005c8beb	D2Game::SKILLS::SkillDruid::GetTxtTableParam6	Source/D2Game/Skills/SkillDruid	?GetTxtTableParam6@SkillDruid@SKILLS@D2Game@@YIHH@Z	sourcemap	sourcemap SkillDruid.cpp.map
 005c8bf0	005c8c0b	D2Game::SKILLSSOR_StatExpireCallback_ClearStateSetFlag	Source/D2Game/D2GameRoot	?SKILLSSOR_StatExpireCallback_ClearStateSetFlag@D2Game@@YIXPAUD2UnitStrc@@IPAUD2StatListExStrc@@@Z	sourcemap	sourcemap D2GameRoot.cpp.map
 005c8c10	005c8c94	D2Game::SKILLS::SkillSor::SKILLSOR_OnInfernoExpire	Source/D2Game/Skills/SkillSor	?SKILLSOR_OnInfernoExpire@SkillSor@SKILLS@D2Game@@YAXPAUD2UnitStrc@@PAUSGAMEDATA@@@Z	sourcemap	sourcemap SkillSor.cpp.map
 005c8ca0	005c8e2d	D2Game::SKILLS::SkillSor::INFERNO_CastInfernoTick	Source/D2Game/Skills/SkillSor	?INFERNO_CastInfernoTick@SkillSor@SKILLS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@IHI@Z	sourcemap	sourcemap SkillSor.cpp.map
@@ -10851,7 +10852,7 @@ start	end	name	tu	symbol	method	detail
 005dc380	005dc47b	D2Game::Monster::AI::GetDistance	Source/D2Game/Monster/Ai/AiUtil	?GetDistance@AI@Monster@D2Game@@YIHPAUD2UnitStrc@@0@Z	sourcemap	sourcemap AiUtil.cpp.map
 005dc480	005dc524	D2Game::Monster::AI::AI_GetWeightedDistanceToPoint	Source/D2Game/Monster/Ai/AiUtil	?AI_GetWeightedDistanceToPoint@AI@Monster@D2Game@@YIHPAUD2UnitStrc@@HH@Z	sourcemap	sourcemap AiUtil.cpp.map
 005dc530	005dc5c0	D2Game::Monster::AI::GetCollisionDistanceFromXY	Source/D2Game/Monster/Ai/AiUtil	?GetCollisionDistanceFromXY@AI@Monster@D2Game@@YIHPAUD2UnitStrc@@HH@Z	sourcemap	sourcemap AiUtil.cpp.map
-005dc5c0	005dc636	D2Game::Monster::AI::MONSTERAI_GetDistanceToCoords	Source/D2Game/Monster/Ai/AiUtil	?MONSTERAI_GetDistanceToCoords@AI@Monster@D2Game@@YIHPAUD2UnitStrc@@HH@Z	sourcemap	sourcemap AiUtil.cpp.map
+005dc5c0	005dc636	D2Game::Monster::AI::MONSTERAI_GetDistanceToCoords	Source/D2Game/Monster/Ai/AiUtil	?MONSTERAI_GetDistanceToCoords@AI@Monster@D2Game@@YIIPAUD2UnitStrc@@HH@Z	sourcemap	sourcemap AiUtil.cpp.map
 005dc640	005dc83e	D2Game::Monster::AI::TestIfMonsterCanHitTarget	Source/D2Game/Monster/Ai/AiUtil	?TestIfMonsterCanHitTarget@AI@Monster@D2Game@@YIHPAUD2UnitStrc@@0@Z	sourcemap	sourcemap AiUtil.cpp.map
 005dc840	005dc86a	D2Game::Monster::AI::Unreferenced_005dc840	Source/D2Game/Monster/Ai/AiUtil	?Unreferenced_005dc840@AI@Monster@D2Game@@YIHPAUD2UnitStrc@@@Z	sourcemap	sourcemap AiUtil.cpp.map
 005dc870	005dc8da	D2Game::Monster::AI::MONSTERAI_FindNearestAllyCallback	Source/D2Game/Monster/Ai/AiUtil	?MONSTERAI_FindNearestAllyCallback@AI@Monster@D2Game@@YIPAUD2UnitStrc@@PAUSGAMEDATA@@PAU4@1PAUD2AiNearbyAllyScanStrc@@@Z	sourcemap	sourcemap AiUtil.cpp.map
@@ -12637,7 +12638,7 @@ start	end	name	tu	symbol	method	detail
 0063ad50	0063ad85	D2Common::INVENTORY::Inventory::INVENTORY_CheckDoItemBelongToInventory	Source/D2Common/Inventory/Inventory	?INVENTORY_CheckDoItemBelongToInventory@Inventory@INVENTORY@D2Common@@YGHPAUD2InventoryStrc@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Inventory.cpp.map
 0063ad90	0063adcb	D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem	Source/D2Common/Inventory/Inventory	?INVENTORY_RemoveItem@Inventory@INVENTORY@D2Common@@YGPAUD2UnitStrc@@PAUD2InventoryStrc@@PAU4@@Z	sourcemap	sourcemap Inventory.cpp.map
 0063add0	0063af12	D2Common::INVENTORY::Inventory::ReinitializeInventoryGrid	Source/D2Common/Inventory/Inventory	?ReinitializeInventoryGrid@Inventory@INVENTORY@D2Common@@YGPAUD2InventoryGridInfoStrc@@HPAUD2InventorySizesStrc@@PAUD2InventoryStrc@@@Z	sourcemap	sourcemap Inventory.cpp.map
-0063af20	0063af6f	D2Common::INVENTORY::Inventory::INVENTORY_AppendItemToList	Source/D2Common/Inventory/Inventory	?INVENTORY_AppendItemToList@Inventory@INVENTORY@D2Common@@YAXPAUD2UnitStrc@@PAUD2InventoryStrc@@@Z	sourcemap	sourcemap Inventory.cpp.map
+0063af20	0063af6f	D2Common::INVENTORY::Inventory::INVENTORY_AppendItemToList	Source/D2Common/Inventory/Inventory	?INVENTORY_AppendItemToList@Inventory@INVENTORY@D2Common@@YAXPAUD2InventoryStrc@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Inventory.cpp.map
 0063af70	0063afca	D2Common::INVENTORY::Inventory::INVENTORY_InsertItemInPageList	Source/D2Common/Inventory/Inventory	?INVENTORY_InsertItemInPageList@Inventory@INVENTORY@D2Common@@YGXPAUD2InventoryStrc@@PAUD2UnitStrc@@PAUD2InventoryGridInfoStrc@@@Z	sourcemap	sourcemap Inventory.cpp.map
 0063afd0	0063b207	D2Common::INVENTORY::Inventory::INVENTORY_PlaceItemInGrid	Source/D2Common/Inventory/Inventory	?INVENTORY_PlaceItemInGrid@Inventory@INVENTORY@D2Common@@YGHPAUD2InventoryStrc@@PAUD2UnitStrc@@HHHH@Z	sourcemap	sourcemap Inventory.cpp.map
 0063b210	0063b2b4	D2Common::INVENTORY::Inventory::PutItemInInventory	Source/D2Common/Inventory/Inventory	?PutItemInInventory@Inventory@INVENTORY@D2Common@@YGHPAUD2InventoryStrc@@PAUD2UnitStrc@@I@Z	sourcemap	sourcemap Inventory.cpp.map
@@ -14649,9 +14650,10 @@ start	end	name	tu	symbol	method	detail
 006c9ec8	006c9ee3	_ehhandler$??1REQUEST@@QAE@XZ	Source/Storm/Source/SFile	__ehhandler$??1REQUEST@@QAE@XZ	sourcemap	sourcemap SFile.cpp.map
 006c9ef8	006c9f13	Storm::Source::SSignature::__GSHandlerCheck_EH_6c9ef8	Source/Storm/Source/SSignature	?__GSHandlerCheck_EH_6c9ef8@SSignature@Source@Storm@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap SSignature.cpp.map
 006c9f28	006c9f43	_ehhandler$?SSIG_FreeRSAPair@SSignature@Source@Storm@@YIXPAPAUBigData@@@Z	Source/Storm/Source/SSignature	__ehhandler$?SSIG_FreeRSAPair@SSignature@Source@Storm@@YIXPAPAUBigData@@@Z	exact	identical code, 7 insns
-006c9f58	006c9f73	Storm::Source::SBig::__GSHandlerCheck_EH_6c9f58	Source/Storm/Source/SBig	?__GSHandlerCheck_EH_6c9f58@SBig@Source@Storm@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap SBig.cpp.map
-006c9f88	006c9fa3	Storm::Source::SBig::__GSHandlerCheck_EH_6c9f88	Source/Storm/Source/SBig	?__GSHandlerCheck_EH_6c9f88@SBig@Source@Storm@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap SBig.cpp.map
-006c9fc1	006c9fdc	Storm::Source::SBig::__GSHandlerCheck_EH_6c9fc1	Source/Storm/Source/SBig	?__GSHandlerCheck_EH_6c9fc1@SBig@Source@Storm@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap SBig.cpp.map
+006c9f58	006c9f73	_ehhandler$??1BigData@@QAE@XZ	Source/Storm/Source/SBig	__ehhandler$??1BigData@@QAE@XZ	sourcemap	sourcemap SBig.cpp.map
+006c9f88	006c9fa3	_ehhandler$??0BigData@@QAE@XZ	Source/Storm/Source/SBig	__ehhandler$??0BigData@@QAE@XZ	sourcemap	sourcemap SBig.cpp.map
+006c9fb0	006c9fc1	_unwindfunclet$?SBigNew@SBig@Source@Storm@@YGXPAPAUBigData@@@Z$0	Source/Storm/Source/SBig	__unwindfunclet$?SBigNew@SBig@Source@Storm@@YGXPAPAUBigData@@@Z$0	exact	identical code, 7 insns
+006c9fc1	006c9fdc	_ehhandler$?SBigNew@SBig@Source@Storm@@YGXPAPAUBigData@@@Z	Source/Storm/Source/SBig	__ehhandler$?SBigNew@SBig@Source@Storm@@YGXPAPAUBigData@@@Z	sourcemap	sourcemap SBig.cpp.map
 006c9ff0	006ca00b	Storm::Source::SBig::__GSHandlerCheck_EH_6c9ff0	Source/Storm/Source/SBig	?__GSHandlerCheck_EH_6c9ff0@SBig@Source@Storm@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap SBig.cpp.map
 006ca026	006ca05c	D2Client::GAME::Game::__GSHandlerCheck_EH_6ca026	Source/D2Client/ClientModeInGame	?__GSHandlerCheck_EH_6ca026@Game@GAME@D2Client@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap Game.cpp.map (the copy the link keeps, Source/D2Client/ClientModeInGame)
 006ca05c	006ca066	_ehhandler$?UI_ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z	Source/D2Client/UI/ui	__ehhandler$?UI_ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z	sourcemap	sourcemap ui.cpp.map
