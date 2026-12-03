@@ -12606,13 +12606,13 @@ export interface NS_D2Game_UNIT_SUnitDmg<T extends Tier> {
     readonly "EXPERIENCE_ApplyLevelDiffPenaulty": EngineFunction<(this: void, nDefenderLevel: number, nExperience: number, nAttackerLevel: number) => number>;
     readonly "ExperienceLoopOverPlayers": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pPartyExp: P<T, "D2PartyExperienceStrc"> | undefined) => void>;
     readonly "FreeCombat": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
-    readonly "SERVER_CalculateExperienceForUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nPlayerLevel: number, pUnit: U<T> | undefined, nKillerLevel: number, baseExperience: number) => number>;
+    readonly "SERVER_CalculateExperienceForUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nPlayerLevel: number, nKillerLevel: number, baseExperience: number) => number>;
     readonly "SERVER_GetHitCalculation": EngineFunction<(this: void, pGameIn: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pVictim: U<T> | undefined, pDamage: P<T, "D2DamageStrc"> | undefined) => void>;
     readonly "SERVER_GetOwnerFromMonsterUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pVictim: U<T> | undefined, pAttacker: U<T> | undefined) => U<T> | undefined>;
     readonly "SERVER_KillExperience": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pVictim: U<T> | undefined) => void>;
     readonly "SERVER_KillMonster": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pAttacker: U<T> | undefined, bRemoveFromOwner: number) => void>;
     readonly "SERVER_PartyShareExperience": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pVictim: U<T> | undefined, nAttackerLevel: number, nVictimLevel: number, nBaseExperience: number) => void>;
-    readonly "SERVER_PlayerUpdateExperience": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nPrevLevel: number, nXpGain: number, pUnit: U<T> | undefined) => void>;
+    readonly "SERVER_PlayerUpdateExperience": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nPrevLevel: number, nXpGain: number) => void>;
     readonly "SERVER_SEND_MercExperience": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, nMercLevel: number, nExperience: number) => void>;
     readonly "SKILL_CalculateDamageForEvent": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pTarget: U<T> | undefined, eSkill: number, nSkillLevel: number, pDamage: P<T, "D2DamageStrc"> | undefined) => void>;
     readonly "SUNITDMG_StatExpireCallback_ResumeAI": EngineFunction<(this: void, pUnit: U<T> | undefined, eState: number, pStatList: P<T, "D2StatListExStrc"> | undefined) => void>;
