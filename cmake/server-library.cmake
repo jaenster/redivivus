@@ -15,6 +15,7 @@
 #   redivivus_server_static   libredivivus_server.a: the units as one object, then every module
 #                             archive's members, in one archive
 #   redivivus_server_test     the C test with a fake realm (Redivivus/Server/test)
+#   redivivus_drlg_test       map generation checks that need the tables (Redivivus/Server/test)
 #   d2host                    the default host, linked against the static library
 #
 #   ninja redivivus_server redivivus_server_static d2host redivivus_server_test
@@ -147,6 +148,17 @@ target_link_libraries(redivivus_server_test_shared PRIVATE redivivus_server)
 if(NOT WIN32)
     target_link_libraries(redivivus_server_test PRIVATE Threads::Threads)
     target_link_libraries(redivivus_server_test_shared PRIVATE Threads::Threads)
+endif()
+# ---- map generation checks on the engine's own tables (skipped without the MPQs) ----
+# It reads the modules' internal headers, so it needs the platform's compile settings.
+if(D2_SERVER_LIB_SETUP)
+    add_executable(redivivus_drlg_test EXCLUDE_FROM_ALL "${D2_SERVER_LIB_DIR}/test/drlg_test.cpp")
+    cmake_language(CALL ${D2_SERVER_LIB_SETUP} redivivus_drlg_test)
+    target_include_directories(redivivus_drlg_test PRIVATE "${CMAKE_SOURCE_DIR}" "${D2_SERVER_LIB_DIR}/include")
+    target_link_libraries(redivivus_drlg_test PRIVATE redivivus_server_a)
+    if(APPLE)
+        target_link_options(redivivus_drlg_test PRIVATE "LINKER:-no_fixup_chains")
+    endif()
 endif()
 if(WIN32)
     target_link_libraries(redivivus_server_test PRIVATE ws2_32)

@@ -2350,7 +2350,7 @@ static void PutRedNextLevelAreasInPlace(D2DrlgLevelStrc * pLevel) {
     ReplaceRoom(pLevel, DRLG_WORLDSTONE_WAYPOINT_ROOMS + nRoll, &nRoll);
 }
 
-// DRLG Act1 maze generator for the Barracks level. Resolves the parent Jail level (id 0x1b) and its exit variant (0/1/2), allocates the connector room in the matching direction (SW/NW/SE) via DRLGMAZE_AllocRoomExAndPickPreset + AllocDrlgOrth, and computes the X/Y offset needed to align the Barracks to that jail exit. Then seed-rolls to pick one of two replacement-room sets (gaDrlgBarracksReplacements_A/_B) and applies both via ReplaceRoom. Translates every room in the level by the computed offset, recomputes the level's bounding box (GetMinAndMaxCoordinatesFromLevel) and stores its world position/size. Mutates pDrlgLevelStrc->sSeed and room coords. Calls an indirect dispatch (gapfnBarracksFindEdgeRoom) to pick the jail exit room.
+// DRLG Act1 maze generator for the Barracks level. Resolves the Outer Cloister (id 0x1b, a preset level) and the map file it picked (0/1/2: the side its gate is on), allocates the connector room in the matching direction (SW/NW/SE) via DRLGMAZE_AllocRoomExAndPickPreset + AllocDrlgOrth, and computes the X/Y offset needed to align the Barracks to that jail exit. Then seed-rolls to pick one of two replacement-room sets (gaDrlgBarracksReplacements_A/_B) and applies both via ReplaceRoom. Translates every room in the level by the computed offset, recomputes the level's bounding box (GetMinAndMaxCoordinatesFromLevel) and stores its world position/size. Mutates pDrlgLevelStrc->sSeed and room coords. Calls an indirect dispatch (gapfnBarracksFindEdgeRoom) to pick the jail exit room.
 static void __stdcall DRLGMAZE_GenerateBarracksLayout(D2DrlgLevelStrc * pDrlgLevelStrc) {
     // Static local variables (originally global data)
     static D2DrlgReplaceRoomStrc gaDrlgBarracksReplacements_A[4] = {
@@ -2408,7 +2408,8 @@ static void __stdcall DRLGMAZE_GenerateBarracksLayout(D2DrlgLevelStrc * pDrlgLev
     static fpDrlgMazeFindEdgeRoom gapfnBarracksFindEdgeRoom[3] = { &D2Common::Drlg::Maze::DRLGMAZE_FindRightMostRoom, &D2Common::Drlg::Maze::DRLGMAZE_FindBottomMostRoom, &D2Common::Drlg::Maze::DRLGMAZE_FindLeftMostRoom }; D2_STATIC_GUARD(gapfnBarracksFindEdgeRoom, "D2Common::Drlg::Maze::DRLGMAZE_GenerateBarracksLayout::gapfnBarracksFindEdgeRoom");
 
     D2DrlgLevelStrc* pJailLevel = GetLevelAndAlloc(pDrlgLevelStrc->pDrlg, 0x1b);
-    uint32_t nJailExitVariant = pJailLevel->pDrlgLevelData.pTxtLvlMaze->Rooms[0];
+    // The Outer Cloister is a preset level: the file it picked is the side its Barracks gate is on.
+    uint32_t nJailExitVariant = pJailLevel->pDrlgLevelData.pDrlgLevelPresetData->nPickedFile;
     D2RoomExStrc* pJailRoom = (*gapfnBarracksFindEdgeRoom[nJailExitVariant])(pDrlgLevelStrc);
     int nOffsetX = pJailLevel->sCoordinatesAndSize.WorldPosition.x;
     D2LvlMazeTxt* pLvlMazeTxt = pDrlgLevelStrc->pDrlgLevelData.pTxtLvlMaze;
