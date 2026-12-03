@@ -4,27 +4,27 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Save { constexpr auto d2lua_ov_13264 = &CalculateChecksum; }
-namespace Fog::Save { constexpr auto d2lua_ov_13265 = &SAVE_CalculateChecksum; }
-namespace Fog::Save { constexpr auto d2lua_ov_13266 = &SAVEFILE_ReadEncodedInt14Bit; }
-namespace Fog::Save { constexpr auto d2lua_ov_13267 = &SAVEFILE_WriteEncodedInt14Bit; }
-namespace Fog::Save { constexpr auto d2lua_ov_13268 = &SAVEFILE_ReadEncodedInt32Bit; }
-namespace Fog::Save { constexpr auto d2lua_ov_13269 = &FOG_ParseStringValue; }
+namespace Fog::Save { constexpr auto d2lua_ov_13259 = &CalculateChecksum; }
+namespace Fog::Save { constexpr auto d2lua_ov_13260 = &SAVE_CalculateChecksum; }
+namespace Fog::Save { constexpr auto d2lua_ov_13261 = &SAVEFILE_ReadEncodedInt14Bit; }
+namespace Fog::Save { constexpr auto d2lua_ov_13262 = &SAVEFILE_WriteEncodedInt14Bit; }
+namespace Fog::Save { constexpr auto d2lua_ov_13263 = &SAVEFILE_ReadEncodedInt32Bit; }
+namespace Fog::Save { constexpr auto d2lua_ov_13264 = &FOG_ParseStringValue; }
 
-D2LUA_OV_CHECK("Fog.Save.CalculateChecksum", ::Fog::Save::d2lua_ov_13264, "npn");
-D2LUA_OV_CHECK("Fog.Save.SAVE_CalculateChecksum", ::Fog::Save::d2lua_ov_13265, "npn");
-D2LUA_OV_CHECK("Fog.Save.SAVEFILE_ReadEncodedInt14Bit", ::Fog::Save::d2lua_ov_13266, "np");
-D2LUA_OV_CHECK("Fog.Save.SAVEFILE_WriteEncodedInt14Bit", ::Fog::Save::d2lua_ov_13267, "vpn");
-D2LUA_OV_CHECK("Fog.Save.SAVEFILE_ReadEncodedInt32Bit", ::Fog::Save::d2lua_ov_13268, "np");
-D2LUA_OV_CHECK("Fog.Save.FOG_ParseStringValue", ::Fog::Save::d2lua_ov_13269, "npn");
+D2LUA_OV_CHECK("Fog.Save.CalculateChecksum", ::Fog::Save::d2lua_ov_13259, "npn");
+D2LUA_OV_CHECK("Fog.Save.SAVE_CalculateChecksum", ::Fog::Save::d2lua_ov_13260, "npn");
+D2LUA_OV_CHECK("Fog.Save.SAVEFILE_ReadEncodedInt14Bit", ::Fog::Save::d2lua_ov_13261, "np");
+D2LUA_OV_CHECK("Fog.Save.SAVEFILE_WriteEncodedInt14Bit", ::Fog::Save::d2lua_ov_13262, "vpn");
+D2LUA_OV_CHECK("Fog.Save.SAVEFILE_ReadEncodedInt32Bit", ::Fog::Save::d2lua_ov_13263, "np");
+D2LUA_OV_CHECK("Fog.Save.FOG_ParseStringValue", ::Fog::Save::d2lua_ov_13264, "npn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13264, "Fog.Save.CalculateChecksum", ::Fog::Save::d2lua_ov_13264, 6, "npn", "uint8_t"),
-    D2LUA_OV(13265, "Fog.Save.SAVE_CalculateChecksum", ::Fog::Save::d2lua_ov_13265, 6, "npn", "uint8_t"),
-    D2LUA_OV(13266, "Fog.Save.SAVEFILE_ReadEncodedInt14Bit", ::Fog::Save::d2lua_ov_13266, 6, "np", "uint8_t"),
-    D2LUA_OV(13267, "Fog.Save.SAVEFILE_WriteEncodedInt14Bit", ::Fog::Save::d2lua_ov_13267, 6, "vpn", "uint8_t"),
-    D2LUA_OV(13268, "Fog.Save.SAVEFILE_ReadEncodedInt32Bit", ::Fog::Save::d2lua_ov_13268, 6, "np", "uint8_t"),
-    D2LUA_OV(13269, "Fog.Save.FOG_ParseStringValue", ::Fog::Save::d2lua_ov_13269, 6, "npn", "char"),
+    D2LUA_OV(13259, "Fog.Save.CalculateChecksum", ::Fog::Save::d2lua_ov_13259, 6, "npn", "uint8_t"),
+    D2LUA_OV(13260, "Fog.Save.SAVE_CalculateChecksum", ::Fog::Save::d2lua_ov_13260, 6, "npn", "uint8_t"),
+    D2LUA_OV(13261, "Fog.Save.SAVEFILE_ReadEncodedInt14Bit", ::Fog::Save::d2lua_ov_13261, 6, "np", "uint8_t"),
+    D2LUA_OV(13262, "Fog.Save.SAVEFILE_WriteEncodedInt14Bit", ::Fog::Save::d2lua_ov_13262, 6, "vpn", "uint8_t"),
+    D2LUA_OV(13263, "Fog.Save.SAVEFILE_ReadEncodedInt32Bit", ::Fog::Save::d2lua_ov_13263, 6, "np", "uint8_t"),
+    D2LUA_OV(13264, "Fog.Save.FOG_ParseStringValue", ::Fog::Save::d2lua_ov_13264, 6, "npn", "char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Save = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

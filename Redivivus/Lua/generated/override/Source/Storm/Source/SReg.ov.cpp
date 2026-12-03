@@ -4,42 +4,42 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::Source::SReg { constexpr auto d2lua_ov_14482 = &SRegGetBaseKey; }
-namespace Storm::Source::SReg { constexpr auto d2lua_ov_14483 = &SREG_InternalDeleteEntry; }
-namespace Storm::Source::SReg { constexpr auto d2lua_ov_14484 = &SREG_InternalLoadEntry; }
-namespace Storm::Source::SReg { constexpr auto d2lua_ov_14485 = &SREG_InternalSaveEntry; }
-namespace Storm::Source::SReg { constexpr auto d2lua_ov_14486 = &SRegDeleteValue; }
-namespace Storm::Source::SReg { constexpr auto d2lua_ov_14487 = &SRegLoadData; }
-namespace Storm::Source::SReg { constexpr auto d2lua_ov_14488 = &SRegLoadString; }
-namespace Storm::Source::SReg { constexpr auto d2lua_ov_14489 = static_cast<BOOL (__stdcall *)(char *, char *, uint8_t, int32_t *)>(&SRegLoadValue); }
-namespace Storm::Source::SReg { constexpr auto d2lua_ov_14490 = &SRegSaveData; }
-namespace Storm::Source::SReg { constexpr auto d2lua_ov_14491 = &SRegSaveString; }
-namespace Storm::Source::SReg { constexpr auto d2lua_ov_14492 = &SRegSaveValue; }
+namespace Storm::Source::SReg { constexpr auto d2lua_ov_14476 = &SRegGetBaseKey; }
+namespace Storm::Source::SReg { constexpr auto d2lua_ov_14477 = &SREG_InternalDeleteEntry; }
+namespace Storm::Source::SReg { constexpr auto d2lua_ov_14478 = &SREG_InternalLoadEntry; }
+namespace Storm::Source::SReg { constexpr auto d2lua_ov_14479 = &SREG_InternalSaveEntry; }
+namespace Storm::Source::SReg { constexpr auto d2lua_ov_14480 = &SRegDeleteValue; }
+namespace Storm::Source::SReg { constexpr auto d2lua_ov_14481 = &SRegLoadData; }
+namespace Storm::Source::SReg { constexpr auto d2lua_ov_14482 = &SRegLoadString; }
+namespace Storm::Source::SReg { constexpr auto d2lua_ov_14483 = static_cast<BOOL (__stdcall *)(char *, char *, uint8_t, int32_t *)>(&SRegLoadValue); }
+namespace Storm::Source::SReg { constexpr auto d2lua_ov_14484 = &SRegSaveData; }
+namespace Storm::Source::SReg { constexpr auto d2lua_ov_14485 = &SRegSaveString; }
+namespace Storm::Source::SReg { constexpr auto d2lua_ov_14486 = &SRegSaveValue; }
 
-D2LUA_OV_CHECK("Storm.Source.SReg.SRegGetBaseKey", ::Storm::Source::SReg::d2lua_ov_14482, "nnpn");
-D2LUA_OV_CHECK("Storm.Source.SReg.SREG_InternalDeleteEntry", ::Storm::Source::SReg::d2lua_ov_14483, "nnpp");
-D2LUA_OV_CHECK("Storm.Source.SReg.SREG_InternalLoadEntry", ::Storm::Source::SReg::d2lua_ov_14484, "nppnppnp");
-D2LUA_OV_CHECK("Storm.Source.SReg.SREG_InternalSaveEntry", ::Storm::Source::SReg::d2lua_ov_14485, "nppnpnn");
-D2LUA_OV_CHECK("Storm.Source.SReg.SRegDeleteValue", ::Storm::Source::SReg::d2lua_ov_14486, "nppn");
-D2LUA_OV_CHECK("Storm.Source.SReg.SRegLoadData", ::Storm::Source::SReg::d2lua_ov_14487, "nppnpnp");
-D2LUA_OV_CHECK("Storm.Source.SReg.SRegLoadString", ::Storm::Source::SReg::d2lua_ov_14488, "nppnpn");
-D2LUA_OV_CHECK("Storm.Source.SReg.SRegLoadValue", ::Storm::Source::SReg::d2lua_ov_14489, "nppnp");
-D2LUA_OV_CHECK("Storm.Source.SReg.SRegSaveData", ::Storm::Source::SReg::d2lua_ov_14490, "nppnpn");
-D2LUA_OV_CHECK("Storm.Source.SReg.SRegSaveString", ::Storm::Source::SReg::d2lua_ov_14491, "nppnp");
-D2LUA_OV_CHECK("Storm.Source.SReg.SRegSaveValue", ::Storm::Source::SReg::d2lua_ov_14492, "nppnn");
+D2LUA_OV_CHECK("Storm.Source.SReg.SRegGetBaseKey", ::Storm::Source::SReg::d2lua_ov_14476, "nnpn");
+D2LUA_OV_CHECK("Storm.Source.SReg.SREG_InternalDeleteEntry", ::Storm::Source::SReg::d2lua_ov_14477, "nnpp");
+D2LUA_OV_CHECK("Storm.Source.SReg.SREG_InternalLoadEntry", ::Storm::Source::SReg::d2lua_ov_14478, "nppnppnp");
+D2LUA_OV_CHECK("Storm.Source.SReg.SREG_InternalSaveEntry", ::Storm::Source::SReg::d2lua_ov_14479, "nppnpnn");
+D2LUA_OV_CHECK("Storm.Source.SReg.SRegDeleteValue", ::Storm::Source::SReg::d2lua_ov_14480, "nppn");
+D2LUA_OV_CHECK("Storm.Source.SReg.SRegLoadData", ::Storm::Source::SReg::d2lua_ov_14481, "nppnpnp");
+D2LUA_OV_CHECK("Storm.Source.SReg.SRegLoadString", ::Storm::Source::SReg::d2lua_ov_14482, "nppnpn");
+D2LUA_OV_CHECK("Storm.Source.SReg.SRegLoadValue", ::Storm::Source::SReg::d2lua_ov_14483, "nppnp");
+D2LUA_OV_CHECK("Storm.Source.SReg.SRegSaveData", ::Storm::Source::SReg::d2lua_ov_14484, "nppnpn");
+D2LUA_OV_CHECK("Storm.Source.SReg.SRegSaveString", ::Storm::Source::SReg::d2lua_ov_14485, "nppnp");
+D2LUA_OV_CHECK("Storm.Source.SReg.SRegSaveValue", ::Storm::Source::SReg::d2lua_ov_14486, "nppnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(14482, "Storm.Source.SReg.SRegGetBaseKey", ::Storm::Source::SReg::d2lua_ov_14482, 6, "nnpn", "char"),
-    D2LUA_OV(14483, "Storm.Source.SReg.SREG_InternalDeleteEntry", ::Storm::Source::SReg::d2lua_ov_14483, 6, "nnpp", "char|LPCSTR"),
-    D2LUA_OV(14484, "Storm.Source.SReg.SREG_InternalLoadEntry", ::Storm::Source::SReg::d2lua_ov_14484, 6, "nppnppnp", "char|LPCSTR|LPDWORD|LPBYTE|LPDWORD"),
-    D2LUA_OV(14485, "Storm.Source.SReg.SREG_InternalSaveEntry", ::Storm::Source::SReg::d2lua_ov_14485, 6, "nppnpnn", "char|LPCSTR|uint8_t"),
-    D2LUA_OV(14486, "Storm.Source.SReg.SRegDeleteValue", ::Storm::Source::SReg::d2lua_ov_14486, 6, "nppn", "char|LPCSTR"),
-    D2LUA_OV(14487, "Storm.Source.SReg.SRegLoadData", ::Storm::Source::SReg::d2lua_ov_14487, 6, "nppnpnp", "char|char|LPBYTE|LPDWORD"),
-    D2LUA_OV(14488, "Storm.Source.SReg.SRegLoadString", ::Storm::Source::SReg::d2lua_ov_14488, 6, "nppnpn", "char|char|LPSTR"),
-    D2LUA_OV(14489, "Storm.Source.SReg.SRegLoadValue", ::Storm::Source::SReg::d2lua_ov_14489, 6, "nppnp", "char|char|int32_t"),
-    D2LUA_OV(14490, "Storm.Source.SReg.SRegSaveData", ::Storm::Source::SReg::d2lua_ov_14490, 6, "nppnpn", "char|LPCSTR|BYTE"),
-    D2LUA_OV(14491, "Storm.Source.SReg.SRegSaveString", ::Storm::Source::SReg::d2lua_ov_14491, 6, "nppnp", "char|LPCSTR|char"),
-    D2LUA_OV(14492, "Storm.Source.SReg.SRegSaveValue", ::Storm::Source::SReg::d2lua_ov_14492, 6, "nppnn", "char|LPCSTR"),
+    D2LUA_OV(14476, "Storm.Source.SReg.SRegGetBaseKey", ::Storm::Source::SReg::d2lua_ov_14476, 6, "nnpn", "char"),
+    D2LUA_OV(14477, "Storm.Source.SReg.SREG_InternalDeleteEntry", ::Storm::Source::SReg::d2lua_ov_14477, 6, "nnpp", "char|LPCSTR"),
+    D2LUA_OV(14478, "Storm.Source.SReg.SREG_InternalLoadEntry", ::Storm::Source::SReg::d2lua_ov_14478, 6, "nppnppnp", "char|LPCSTR|LPDWORD|LPBYTE|LPDWORD"),
+    D2LUA_OV(14479, "Storm.Source.SReg.SREG_InternalSaveEntry", ::Storm::Source::SReg::d2lua_ov_14479, 6, "nppnpnn", "char|LPCSTR|uint8_t"),
+    D2LUA_OV(14480, "Storm.Source.SReg.SRegDeleteValue", ::Storm::Source::SReg::d2lua_ov_14480, 6, "nppn", "char|LPCSTR"),
+    D2LUA_OV(14481, "Storm.Source.SReg.SRegLoadData", ::Storm::Source::SReg::d2lua_ov_14481, 6, "nppnpnp", "char|char|LPBYTE|LPDWORD"),
+    D2LUA_OV(14482, "Storm.Source.SReg.SRegLoadString", ::Storm::Source::SReg::d2lua_ov_14482, 6, "nppnpn", "char|char|LPSTR"),
+    D2LUA_OV(14483, "Storm.Source.SReg.SRegLoadValue", ::Storm::Source::SReg::d2lua_ov_14483, 6, "nppnp", "char|char|int32_t"),
+    D2LUA_OV(14484, "Storm.Source.SReg.SRegSaveData", ::Storm::Source::SReg::d2lua_ov_14484, 6, "nppnpn", "char|LPCSTR|BYTE"),
+    D2LUA_OV(14485, "Storm.Source.SReg.SRegSaveString", ::Storm::Source::SReg::d2lua_ov_14485, 6, "nppnp", "char|LPCSTR|char"),
+    D2LUA_OV(14486, "Storm.Source.SReg.SRegSaveValue", ::Storm::Source::SReg::d2lua_ov_14486, 6, "nppnn", "char|LPCSTR"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_Source_SReg = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
