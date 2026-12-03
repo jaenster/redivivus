@@ -13168,6 +13168,7 @@ export interface NS_D2Launch_CharSel<T extends Tier> {
     readonly "DRAW_LocalCharsInSelectionScreen0": EngineFunction<(this: void) => void>;
     readonly "GetPreferedRealm": EngineFunction<(this: void) => P<T, "char"> | undefined>;
     readonly "MAINMENU_CharSelScrollbarCallback": EngineFunction<(this: void, pControl: P<T, "D2ControlStrc"> | undefined) => number>;
+    readonly "MAINMENU_GetRealmNameIfValid": EngineFunction<(this: void, nIndex: number) => P<T, "char"> | undefined>;
     readonly "MAINMENU_OnPressDestroyFormListIfExpansion": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
     readonly "MAINMENU_OnPressShowExpansionCreditsPage": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
     readonly "SAVEFILE_ParseSaveData": EngineFunction<(this: void, szRealmName: P<T, "char"> | undefined, szCharacterName: P<T, "char"> | undefined, aSaveData: P<T, "char"> | undefined, dwRealmParam: number, ftLastWriteTime: {
@@ -13283,7 +13284,6 @@ export interface NS_D2Launch_MainMenus<T extends Tier> {
     readonly "MAINMENU_GetRealmCount": EngineFunction<(this: void) => number>;
     readonly "MAINMENU_GetRealmDescription": EngineFunction<(this: void, nIndex: number) => P<T, "char"> | undefined>;
     readonly "MAINMENU_GetRealmName": EngineFunction<(this: void, nIndex: number) => P<T, "char"> | undefined>;
-    readonly "MAINMENU_GetRealmNameIfValid": EngineFunction<(this: void, nIndex: number) => P<T, "char"> | undefined>;
     readonly "MAINMENU_GetTime32": EngineFunction<(this: void, pTime: P<T, "__time32_t"> | undefined) => number>;
     readonly "MAINMENU_HandleEmailChange": EngineFunction<(this: void, bSubmit: number) => number>;
     readonly "MAINMENU_HandleNetworkPacket": EngineFunction<(this: void, nFrameIndex: number) => number>;
@@ -15158,7 +15158,8 @@ export interface NS_Fog_Src_QServer<T extends Tier> {
 }
 export interface NS_Fog_Src_QServer_QServer98<T extends Tier> {
     readonly "CreateSocketOnline": EngineFunction<(this: void, pQServer: P<T, "D2QServerStrc"> | undefined, nPort: number) => number>;
-    readonly "QSERVER_AllocateConnectionStruct": EngineFunction<(this: void, nSocket: number, nIpAddress: number, pQServerStrc: P<T, "D2QServerStrc"> | undefined) => void>;
+    /** Cannot be overridden: a parameter or its result is a record passed by value. */
+    readonly "QSERVER_AllocateConnectionStruct": RefusedFunction;
     readonly "QSERVER_CloseAllConnections": EngineFunction<(this: void, pQServer: P<T, "D2QServerStrc"> | undefined) => void>;
     readonly "SendToClientOnline": EngineFunction<(this: void, pQServer: P<T, "D2QServerStrc"> | undefined, pQServerClient: P<T, "D2QServerClientConnectionStrc"> | undefined, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
     readonly "SocketThreadMain": EngineFunction<(this: void, pQServer: P<T, "D2QServerStrc"> | undefined) => number>;
