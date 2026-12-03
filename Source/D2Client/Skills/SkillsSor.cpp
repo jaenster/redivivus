@@ -653,7 +653,7 @@ int32_t __fastcall SKILLSSOR_StateCltEventFn01_ChillingArmor(int32_t nParam1, D2
 // Client DoFunc for Sorceress skills that fire missiles at random positions within a radius on a timer (e.g. Frozen Orb bolt scatter). Reads fire interval from cltcalc[0], radius from cltcalc[1], duration from cltcalc[2]. Increments skill param1 each tick; fires one missile at a random offset within radius only when param1 % fireInterval == 0, using a random duration offset from cltcalc[2].
 // 1.14d mac: 0009371a
 BOOL __fastcall Skills_CltDoFunc_Sor_RandomRadiusMissile(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -678,28 +678,27 @@ BOOL __fastcall Skills_CltDoFunc_Sor_RandomRadiusMissile(D2UnitStrc * pUnit, eD2
       return 0;
     }
 
-    uint32_t nDuration = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[2], eSkill, nSkillLvl);
-    if ((int)nDuration <= 0) {
+    int32_t nDuration = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[2], eSkill, nSkillLvl);
+    if (nDuration <= 0) {
       return 0;
     }
 
-    int32_t nCasterX = D2Common::Skills::SKILL_GetParam1(pSkill);
-    D2Common::Skills::SKILL_SetParam1(pSkill, nCasterX + 1);
-    if (nCasterX % nFireInterval) {
-      return 1;
-    }
-    if (&pUnit->sSeed) {
-      uint32_t nRandOffsetY = nRadius * 2 + 1;
-      uint32_t nRandOffsetX = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nRandOffsetY);
-      nFireInterval = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      nRandOffsetY = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nRandOffsetY);
-      nCasterX = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      nDuration = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nDuration);
-      UNIT::Missile::MISSILE_CreateFromUnitWithOffset(pUnit, eMissileId, 0, 0, nRandOffsetX - nRadius + nFireInterval, nRandOffsetY - nRadius + nCasterX, eSkill, nSkillLvl, nDuration);
-      return 1;
+    int32_t nTick = D2Common::Skills::SKILL_GetParam1(pSkill);
+    D2Common::Skills::SKILL_SetParam1(pSkill, nTick + 1);
+    if (!(nTick % nFireInterval)) {
+      D2SeedStrc* pSeed = &pUnit->sSeed;
+      if (!pSeed) {
+        return 0;
+      }
+
+      int32_t nX = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nRadius * 2 + 1) - nRadius;
+      nX += D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      int32_t nY = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nRadius * 2 + 1) - nRadius;
+      nY += D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      UNIT::Missile::MISSILE_CreateFromUnitWithOffset(pUnit, eMissileId, 0, 0, nX, nY, eSkill, nSkillLvl, D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nDuration));
     }
 
-    return 0;
+    return 1;
 }
 
 } // namespace D2Client::SKILLS::SkillsSor

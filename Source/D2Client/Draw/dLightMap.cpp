@@ -183,7 +183,7 @@ D2LightMapCellStrc gLightmapCellDataBlue[2304] = {}; D2_GLOBAL_GUARD(gLightmapCe
 namespace D2Client::Draw::LightMap {
 
 // Approximate 2D distance used by the weather and lightmap code. Non-standard convention: the X delta arrives in EAX and the Y delta on the stack, and the callee cleans up (RET 4). Declaring only the stack argument left the EAX delta looking like an unassigned local inside the abs() at the top.
-static D2_INLINE uint32_t __stdcall WEATHER_ApproximateDistanceCustomCC(uint32_t nDeltaX, uint32_t nDeltaY) {
+static uint32_t __stdcall WEATHER_ApproximateDistanceCustomCC(uint32_t nDeltaX, uint32_t nDeltaY) {
     int nAbsX = (uint32_t)abs((int)nDeltaX);
     int nAbsY = (uint32_t)abs((int)nDeltaY);
     if (nAbsX >= nAbsY) {

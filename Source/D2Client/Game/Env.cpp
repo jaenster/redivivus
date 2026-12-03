@@ -780,87 +780,55 @@ void __stdcall WEATHER_DrawParticles() {
     }
 }; D2_STATIC_GUARD(gaWeatherLineOffsets, "D2Client::Draw::Weather::WEATHER_DrawParticles::gaWeatherLineOffsets");
 
-    int nStartX;
-    int nEndX;
-    int nYStart;
-    int nCurX;
-    float fVar1;
-    int nIndex;
-    uint8_t byAlpha;
-    uint8_t byColor;
-    BOOL bLowQuality = D2gfx::D2GFX::D2GFX_GetLowQuality();
-    int nClipRight = UI::ui::ScreenSizeX;
-    if (bLowQuality) {
+    if (D2gfx::D2GFX::D2GFX_GetLowQuality()) {
       return;
     }
 
     int nClipLeft = 0;
-    uint32_t eBorderType = UI::Path::DRAW_GetTypeOfBorder();
-    switch (eBorderType) {
+    int nClipRight = UI::ui::ScreenSizeX;
+    int nMaxY = UI::Inv::ScreenSizeY - 0x2f;
+    switch (UI::Path::DRAW_GetTypeOfBorder()) {
       case 1:
-        {
-          nClipRight += UI::ui::ScreenSizeX / 4 * -2;
-          break;
-        }
+        nClipRight -= UI::ui::ScreenSizeX / 4 * 2;
+        break;
       case 2:
-        {
-          nClipLeft = UI::ui::ScreenSizeX / 4 * 2;
-          break;
-        }
+        nClipLeft = UI::ui::ScreenSizeX / 4 * 2;
+        break;
     }
 
     D2WeatherParticleStrc* pParticleData = (D2WeatherParticleStrc*)pEnvironmentParticles->pData;
-    for (nIndex = 0; nIndex <= pEnvironmentParticles->nHighestUsedIndex; nIndex++) {
-      int nMaxY = UI::Inv::ScreenSizeY - 0x2f;
-      if (pParticleData->nFlags) {
-        if (nWeatherParticleCountAct5) {
-          if (pParticleData->nPosX >= nClipLeft && pParticleData->nPosX < nClipRight && pParticleData->nPosY >= 0 && pParticleData->nPosY < nMaxY && (nEndX = pParticleData->nLineIndex , nEndX < 8) && nEndX >= 0) {
-            D2gfx::D2GFX::D2GFX_DrawLine(gaWeatherLineOffsets[nEndX].nStartX + pParticleData->nPosX, gaWeatherLineOffsets[nEndX].nStartY + pParticleData->nPosY, gaWeatherLineOffsets[nEndX].nEndX + pParticleData->nPosX, gaWeatherLineOffsets[nEndX].nEndY + pParticleData->nPosY, (uint32_t)pParticleData->nColor, (uint32_t)pParticleData->nAlpha);
-            byAlpha = pParticleData->nAlpha;
-            nCurX = pParticleData->nLineIndex;
-            byColor = pParticleData->nColor;
-            nYStart = gaWeatherLineOffsets[nCurX + 1].nStartY + pParticleData->nPosY;
-            nStartX = gaWeatherLineOffsets[nCurX + 1].nStartX + pParticleData->nPosX;
-            nEndX = gaWeatherLineOffsets[nCurX + 1].nEndX + pParticleData->nPosX;
-            nCurX = gaWeatherLineOffsets[nCurX + 1].nEndY + pParticleData->nPosY;
-            D2gfx::D2GFX::D2GFX_DrawLine(nStartX, nYStart, nEndX, nCurX, (uint32_t)byColor, (uint32_t)byAlpha);
-          }
-        } else {
-          if (pParticleData->nDying) {
-            if (pParticleData->nPosX >= nClipLeft && pParticleData->nPosX < nClipRight && (nYStart = pParticleData->nPosY , nYStart >= 0 && nYStart < nMaxY)) {
-              byAlpha = pParticleData->nAlpha;
-              nStartX = pParticleData->nPosX;
-              byColor = pParticleData->nColor;
-              nEndX = nStartX;
-              nCurX = nYStart;
-              D2gfx::D2GFX::D2GFX_DrawLine(nStartX, nYStart, nEndX, nCurX, (uint32_t)byColor, (uint32_t)byAlpha);
-            }
-          } else {
-            fVar1 = Fog::MATH_sinTable_f32_LookupOffset(gnWeatherParticleOffsetYModulo);
-            nEndX = (int)(fVar1 * (float)pParticleData->nLineIndex);
-            fVar1 = Fog::MATH_sinTable_f32_Lookup(gnWeatherParticleOffsetYModulo);
-            nCurX = (int)(fVar1 * (float)pParticleData->nLineIndex);
-            nYStart = pParticleData->nPosY;
-            nStartX = pParticleData->nMaxY - nYStart;
-            if (nCurX > nStartX) {
-              nEndX = nStartX * nEndX / nCurX;
-              nCurX = nStartX;
-            }
-
-            nStartX = pParticleData->nPosX;
-            nEndX = nStartX + nEndX;
-            nCurX += nYStart;
-            if (nStartX >= nClipLeft && nStartX < nClipRight && nYStart >= 0 && nYStart < nMaxY || nEndX >= nClipLeft && nEndX < nClipRight && nCurX >= 0 && nCurX < nMaxY) {
-              byAlpha = pParticleData->nAlpha;
-              byColor = pParticleData->nColor;
-              nStartX = pParticleData->nPosX;
-              D2gfx::D2GFX::D2GFX_DrawLine(nStartX, nYStart, nEndX, nCurX, (uint32_t)byColor, (uint32_t)byAlpha);
-            }
-          }
-        }
+    for (int nIndex = 0; nIndex <= pEnvironmentParticles->nHighestUsedIndex; nIndex++, pParticleData++) {
+      if (!pParticleData->nFlags) {
+        continue;
       }
 
-      pParticleData++;
+      if (nWeatherParticleCountAct5) {
+        if (pParticleData->nPosX >= nClipLeft && pParticleData->nPosX < nClipRight && pParticleData->nPosY >= 0 && pParticleData->nPosY < nMaxY && pParticleData->nLineIndex < 8 && pParticleData->nLineIndex >= 0) {
+          D2WeatherLineOffsetStrc* pLineOffset = &gaWeatherLineOffsets[pParticleData->nLineIndex];
+          D2gfx::D2GFX::D2GFX_DrawLine(pParticleData->nPosX + pLineOffset->nStartX, pParticleData->nPosY + pLineOffset->nStartY, pParticleData->nPosX + pLineOffset->nEndX, pParticleData->nPosY + pLineOffset->nEndY, pParticleData->nColor, pParticleData->nAlpha);
+          pLineOffset = &gaWeatherLineOffsets[pParticleData->nLineIndex + 1];
+          D2gfx::D2GFX::D2GFX_DrawLine(pParticleData->nPosX + pLineOffset->nStartX, pParticleData->nPosY + pLineOffset->nStartY, pParticleData->nPosX + pLineOffset->nEndX, pParticleData->nPosY + pLineOffset->nEndY, pParticleData->nColor, pParticleData->nAlpha);
+        }
+      } else if (pParticleData->nDying) {
+        if (pParticleData->nPosX >= nClipLeft && pParticleData->nPosX < nClipRight && pParticleData->nPosY >= 0 && pParticleData->nPosY < nMaxY) {
+          D2gfx::D2GFX::D2GFX_DrawLine(pParticleData->nPosX, pParticleData->nPosY, pParticleData->nPosX, pParticleData->nPosY, pParticleData->nColor, pParticleData->nAlpha);
+        }
+      } else {
+        int nDeltaX = (int)(Fog::MATH_sinTable_f32_LookupOffset(gnWeatherParticleOffsetYModulo) * pParticleData->nLineIndex);
+        int nDeltaY = (int)(Fog::MATH_sinTable_f32_Lookup(gnWeatherParticleOffsetYModulo) * pParticleData->nLineIndex);
+        int nStartY = pParticleData->nPosY;
+        int nRangeY = pParticleData->nMaxY - nStartY;
+        if (nDeltaY > nRangeY) {
+          nDeltaX = nRangeY * nDeltaX / nDeltaY;
+          nDeltaY = nRangeY;
+        }
+
+        int nEndX = pParticleData->nPosX + nDeltaX;
+        int nEndY = nStartY + nDeltaY;
+        if (pParticleData->nPosX >= nClipLeft && pParticleData->nPosX < nClipRight && nStartY >= 0 && nStartY < nMaxY || nEndX >= nClipLeft && nEndX < nClipRight && nEndY >= 0 && nEndY < nMaxY) {
+          D2gfx::D2GFX::D2GFX_DrawLine(pParticleData->nPosX, nStartY, nEndX, nEndY, pParticleData->nColor, pParticleData->nAlpha);
+        }
+      }
     }
 }
 

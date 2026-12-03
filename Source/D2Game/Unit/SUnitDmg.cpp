@@ -1686,46 +1686,69 @@ static void __stdcall DAMAGE_AddDamageListEntry(::SGAMEDATA * nGamePtr, D2Damage
 // Returns 1 (no knockback) if unit is frozen, damage is pure poison, or total damage is below 256. Otherwise tests whether damage meets a fraction of max HP threshold (divisor varies by elemental type: physical=16, lightning/drain/burn=8, cold=32, poison=64) with probabilistic fallback rolls. Also checks a monster stat flag (index 3) to allow knockback immunity on specific monster types. Returns 0 if knockback should be applied.
 // 1.14d mac: 0027f333
 BOOL __stdcall DAMAGE_ShouldSkipHitRecovery(D2UnitStrc * pUnit, D2DamageStrc * pDamage, int32_t nHitClass) {
-    uint32_t uRandRoll;
-    uint32_t uRandRoll2;
-    uint32_t nKbDivisor;
-    BOOL eImmovableState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_freeze);
-    if (eImmovableState) {
-      return 1;
-    }
-    if (pDamage->dwPoisDamage && pDamage->dwPoisDamage == pDamage->dwDmgTotal) {
-      return 1;
-    }
-    if (pDamage->dwDmgTotal < 0x100) {
+    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_freeze)
+        || (pDamage->dwPoisDamage && pDamage->dwPoisDamage == pDamage->dwDmgTotal)
+        || pDamage->dwDmgTotal < 0x100) {
       return 1;
     }
 
     int32_t nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
+    int32_t nKbDivisor;
     switch (nHitClass) {
       case 2:
-
-      case 6:
-
-      case 10:
-
-      case 0xb:
         nKbDivisor = 8;
-      break;
+        break;
+      case 6:
+        nKbDivisor = 8;
+        break;
+      case 10:
+        nKbDivisor = 8;
+        break;
+      case 11:
+        nKbDivisor = 8;
+        break;
       case 4:
-
+        nKbDivisor = 0x20;
+        break;
       case 8:
         nKbDivisor = 0x20;
-      break;
+        break;
       case 5:
         nKbDivisor = 0x40;
-      break;
+        break;
+      case 1:
+        nKbDivisor = 0x10;
+        break;
+      case 3:
+        nKbDivisor = 0x10;
+        break;
+      case 7:
+        nKbDivisor = 0x10;
+        break;
+      case 9:
+        nKbDivisor = 0x10;
+        break;
       case 12:
-        default:
-          nKbDivisor = 0x10;
-      break;
+        nKbDivisor = 0x10;
+        break;
+      default:
+        nKbDivisor = 0x10;
+        break;
     }
 
-    if (!(pDamage->dwDmgTotal >= nMaxHp / (int)nKbDivisor && (pDamage->dwDmgTotal >= nMaxHp / (int)(nKbDivisor / 2) || (uRandRoll = D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2) , uRandRoll != 0)) && (pDamage->dwDmgTotal >= nMaxHp / ((int)nKbDivisor >> 2) || (uRandRoll2 = D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 4) , uRandRoll2 != 0)) && (!pUnit || pUnit->eUnitType != UNIT_MONSTER || (uRandRoll2 = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(pUnit->nClassId, 3) , uRandRoll2 != 0)))) {
+    if (pDamage->dwDmgTotal < nMaxHp / nKbDivisor) {
+      return 1;
+    }
+
+    if (pDamage->dwDmgTotal < nMaxHp / (nKbDivisor / 2) && !D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2)) {
+      return 1;
+    }
+
+    if (pDamage->dwDmgTotal < nMaxHp / (nKbDivisor / 4) && !D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 4)) {
+      return 1;
+    }
+
+    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && !D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(pUnit->nClassId, 3)) {
       return 1;
     }
 

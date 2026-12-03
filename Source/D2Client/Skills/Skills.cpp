@@ -2344,75 +2344,48 @@ void __fastcall SKILL_CreateActiveSkillStatList(D2UnitStrc * pUnit) {
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 000840f3
 void __fastcall SKILLS_CltAdjustSkillTabBonuses(D2UnitStrc * pUnit, int32_t nBonusDelta, uint32_t neSkillEType, uint8_t nSkillPage) {
-    uint32_t _bSkillHasTab;
-    bool bSkillHasTab;
-    D2SkillStrc* pSkill;
-    D2SkillStrc* pSkillAfter;
-    eD2Skills eSkill;
-    int nSkillDescIdx;
-    int nTotalLevel;
-    D2SkillStrc* pSkillCur;
-    int32_t nErrorLine;
-    D2SkillDescTxt* pSkillDescTxt;
-    D2SkillStrc* pSkillNext;
-    D2SkillsTxt* pSkillsTxt;
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x96a);
       exit(-1);
-    } else if (!nBonusDelta) {
+    }
+    if (!nBonusDelta) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x96b);
       exit(-1);
-    } else {
-      if (!pUnit->pSkillsList) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x96d);
-        exit(-1);
-      }
-
-      pSkill = D2Common::Skills::GetFirstSkill(pUnit->pSkillsList);
-      pSkillNext = pSkill;
-      while (true) {
-        pSkillCur = pSkillNext;
-        if (!pSkill) {
-          break;
-        }
-
-        pSkillAfter = D2Common::Skills::GetNext(pSkill);
-        eSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0x974);
-        pSkillNext = pSkillCur;
-        pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-        if (pSkillsTxt) {
-          nSkillDescIdx = (int)pSkillsTxt->skilldesc;
-          if (nSkillDescIdx >= 0 && nSkillDescIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize) {
-            pSkillDescTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc;
-            pSkill = pSkillCur;
-            if (pSkillDescTxt + nSkillDescIdx) {
-              nTotalLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkillCur, 1);
-              pSkill = pSkillAfter;
-              pSkillNext = pSkillAfter;
-              if (nTotalLevel > 0) {
-                _bSkillHasTab = D2Common::Skills::SKILLS_CheckSkillFlagBit1(eSkill);
-                if (_bSkillHasTab && (!neSkillEType || pSkillsTxt->EType == neSkillEType) && (nSkillPage == 4 || (int)pSkillDescTxt[nSkillDescIdx].skillpage == nSkillPage + 1)) {
-                  nErrorLine = D2Common::Skills::GetOwnerGUID(pSkillCur);
-                  if (nErrorLine == -1) {
-                    D2Common::Skills::SKILL_AdjustSkillLevelBonus(pUnit, eSkill, nBonusDelta);
-                    pSkillCur = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
-                    if (pSkillCur) {
-                      nSkillDescIdx = D2Common::Skills::GetSkillLevel(pUnit, pSkillCur, 1);
-                      if (!nSkillDescIdx) {
-                        D2Common::Skills::SKILL_RemoveSkillCallback(pUnit, eSkill, ".\\SKILLS\\Skills.cpp", 0x9a1);
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-
-      D2Common::Skills::SKILLS_UpdateAllPassiveSkills(pUnit);
-      return;
     }
+    if (!pUnit->pSkillsList) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x96d);
+      exit(-1);
+    }
+
+    D2SkillStrc* pSkill = D2Common::Skills::GetFirstSkill(pUnit->pSkillsList);
+    while (pSkill) {
+      D2SkillStrc* pSkillNext = D2Common::Skills::GetNext(pSkill);
+      eD2Skills eSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0x974);
+      D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+      if (!pSkillsTxt) {
+        continue;
+      }
+
+      D2SkillDescTxt* pSkillDescTxt = D2Common::Skills::GetSkillDescription(eSkill);
+      if (!pSkillDescTxt) {
+        continue;
+      }
+
+      if (D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) > 0 && D2Common::Skills::SKILLS_CheckSkillFlagBit1(eSkill)
+          && (!neSkillEType || pSkillsTxt->EType == neSkillEType)
+          && (nSkillPage == 4 || pSkillDescTxt->skillpage == nSkillPage + 1)
+          && D2Common::Skills::GetOwnerGUID(pSkill) == -1) {
+        D2Common::Skills::SKILL_AdjustSkillLevelBonus(pUnit, eSkill, nBonusDelta);
+        D2SkillStrc* pUnitSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
+        if (pUnitSkill && !D2Common::Skills::GetSkillLevel(pUnit, pUnitSkill, 1)) {
+          D2Common::Skills::SKILL_RemoveSkillCallback(pUnit, eSkill, ".\\SKILLS\\Skills.cpp", 0x9a1);
+        }
+      }
+
+      pSkill = pSkillNext;
+    }
+
+    D2Common::Skills::SKILLS_UpdateAllPassiveSkills(pUnit);
 }
 
 // 1.14d mac: 0008431f

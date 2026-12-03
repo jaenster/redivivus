@@ -59174,14 +59174,6 @@ void __stdcall INPUT_EscMenuExecuteSelection(D2UIMouseMsgStrc * pMsg) {
 
 // Loads all localized DC6 images for an escape menu table. Iterates menu items, fetches language abbreviation from INI config (e.g., "ENG", "DEU"), constructs paths like "DATA\LOCAL\{lang}\UI\{item}.dc6" and loads main image plus up to 4 sub-images per item. Skips expansion-only items in classic mode. Calls item initialization callbacks after loading.
 void __fastcall ESCMENU_LoadLocalizedImages(int * pMenuHeader, D2EscMenuItemStrc * pMenuTable) {
-    BOOL bIsExpansion;
-    DC6* pLoadedDC6;
-    uint32_t nSubImageIndex;
-    char* pSubImagePath;
-    char szImagePath[260];
-    int nItemIndex;
-    char szLangAbbrev[4];
-    uint32_t nSubImageCount;
     if (!pMenuHeader) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e8);
       exit(-1);
@@ -59191,56 +59183,37 @@ void __fastcall ESCMENU_LoadLocalizedImages(int * pMenuHeader, D2EscMenuItemStrc
       exit(-1);
     }
 
-    szImagePath[0] = '\0';
-    memset(szImagePath + 1, 0, 0x103);
-    memset(szLangAbbrev, 0, 4 * sizeof(szLangAbbrev[0]));
+    char szImagePath[260] = {0};
+    char szLangAbbrev[4] = {0};
     D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation(szLangAbbrev, 0);
-    nItemIndex = 0;
-    if (*pMenuHeader <= 0) {
-      return;
-    }
-
-    do {
-      if (!pMenuTable[nItemIndex].nExpansionOnly || (bIsExpansion = Fog::D2CheckExpansionGame() , bIsExpansion != 0)) {
-        if (pMenuTable[nItemIndex].szLocalizedImagePath[0] != '\0') {
-          sprintf(szImagePath, "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, pMenuTable[nItemIndex].szLocalizedImagePath);
-          pLoadedDC6 = Core::Archive::IMAGE_LoadDC6Ex(szImagePath, 0);
-          nSubImageCount = pMenuTable[nItemIndex].nMenuItemType;
-          pMenuTable[nItemIndex].pDC6Main = pLoadedDC6;
-          if (nSubImageCount == 1) {
-            nSubImageCount = pMenuTable[nItemIndex].nSubImageCount;
-            if (nSubImageCount <= 0 || nSubImageCount > 4) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4fe);
+    for (int nItemIndex = 0; nItemIndex < *pMenuHeader; nItemIndex++) {
+      if (pMenuTable[nItemIndex].nExpansionOnly && !Fog::D2CheckExpansionGame()) {
+        continue;
+      }
+      if (pMenuTable[nItemIndex].szLocalizedImagePath[0]) {
+        sprintf(szImagePath, "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, pMenuTable[nItemIndex].szLocalizedImagePath);
+        pMenuTable[nItemIndex].pDC6Main = Core::Archive::IMAGE_LoadDC6Ex(szImagePath, 0);
+        if (pMenuTable[nItemIndex].nMenuItemType == 1) {
+          if (!(pMenuTable[nItemIndex].nSubImageCount > 0 && pMenuTable[nItemIndex].nSubImageCount <= 4)) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4fe);
+            exit(-1);
+          }
+          char* pSubImagePath = pMenuTable[nItemIndex].szSubImage1Path;
+          for (uint32_t nSubImageIndex = 0; nSubImageIndex < pMenuTable[nItemIndex].nSubImageCount; nSubImageIndex++) {
+            if (!pSubImagePath[0]) {
+              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x501);
               exit(-1);
             }
-
-            nSubImageIndex = 0;
-            if (nSubImageCount > 0) {
-              pSubImagePath = pMenuTable[nItemIndex].szSubImage1Path;
-              do {
-                if (*pSubImagePath == '\0') {
-                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x501);
-                  exit(-1);
-                }
-
-                sprintf(szImagePath, "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, pSubImagePath);
-                pLoadedDC6 = Core::Archive::IMAGE_LoadDC6Ex(szImagePath, 0);
-                pMenuTable[nItemIndex].pDC6SubImages[nSubImageIndex] = pLoadedDC6;
-                nSubImageIndex++;
-                pSubImagePath += 0x104;
-              } while (nSubImageIndex < (uint32_t)pMenuTable[nItemIndex].nSubImageCount);
-            }
+            sprintf(szImagePath, "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, pSubImagePath);
+            pMenuTable[nItemIndex].pDC6SubImages[nSubImageIndex] = Core::Archive::IMAGE_LoadDC6Ex(szImagePath, 0);
+            pSubImagePath += sizeof(pMenuTable[nItemIndex].szSubImage1Path);
           }
         }
-        if (pMenuTable[nItemIndex].fpInitCallback) {
-          (*pMenuTable[nItemIndex].fpInitCallback)(&pMenuTable[nItemIndex], nullptr);
-        }
       }
-
-      nItemIndex++;
-    } while (nItemIndex < *pMenuHeader);
-
-    return;
+      if (pMenuTable[nItemIndex].fpInitCallback) {
+        pMenuTable[nItemIndex].fpInitCallback(&pMenuTable[nItemIndex], nullptr);
+      }
+    }
 }
 
 // Shared fatal tail of ESCMENU_LoadLocalizedImages: every failing check pushes its source line and enters here; reports ERROR_UnrecoverableInternalError_Halt("", ip, nLine) and exits.
@@ -59515,121 +59488,88 @@ void __stdcall DRAW_EscMenu() {
     static uint32_t gnEscMenuLastMouseX; D2_STATIC_GUARD_BSS(gnEscMenuLastMouseX, "D2Client::UI::EscMenu::DRAW_EscMenu::gnEscMenuLastMouseX");
     static uint32_t gnEscMenuLastMouseY; D2_STATIC_GUARD_BSS(gnEscMenuLastMouseY, "D2Client::UI::EscMenu::DRAW_EscMenu::gnEscMenuLastMouseY");
 
-    int nMouseX;
-    int nMouseY;
-    int nMenuCenterY;
-    BOOL bIsExpansion;
-    D2EscMenuItemStrc* pCurrentTable;
-    int nVerticalSpacing;
-    int nItemBottomY;
-    D2GfxDataStrc sGfxData;
-    int nItemIndex;
-    int nVisibleItemCount;
-    pfnEscMenuItemVisible pfnEnableCallback;
-    uint8_t bItemVisible;
-    int32_t nErrorLine;
-    int nTotalItemCount;
-    char* pYPosition;
     if (!gpEscMenuItemCount) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x64b);
       exit(-1);
-    } else {
-      DRAWMODE eDrawMode;
-      if (!gpEscMenuCurrentTable) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x64c);
-        exit(-1);
-      }
+    }
+    if (!gpEscMenuCurrentTable) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x64c);
+      exit(-1);
+    }
 
-      nMouseX = Cursor::GetMouseX();
-      nMouseY = Cursor::GetMouseY();
-      nVerticalSpacing = gpEscMenuItemCount->nVerticalSpacing;
-      nTotalItemCount = gpEscMenuItemCount->nItemCount;
-      nMenuCenterY = Inv::ScreenSizeY - 0x50;
-      if (gnEscMenuLastMouseY != nMouseY || gnEscMenuLastMouseX != nMouseX) {
-        gnEscMenuLastMouseY = nMouseY;
-        gnEscMenuLastMouseX = nMouseX;
-        if (gbEscMenuSliderDragging) {
-          ESCMENU_HandleSliderDrag(nMouseX, nMouseY);
-        } else {
-          nErrorLine = ESCMENU_GetItemIndexFromMouseY(nMouseY);
-          if (nErrorLine != -1) {
-            gnEscMenuSelectedIndex = nErrorLine;
-          }
+    int nMouseX = Cursor::GetMouseX();
+    int nMouseY = Cursor::GetMouseY();
+    int nMenuTopY = (Inv::ScreenSizeY - 0x50) / 2 - gpEscMenuItemCount->nVerticalSpacing * gpEscMenuItemCount->nItemCount / 2;
+    if (gnEscMenuLastMouseY != nMouseY || gnEscMenuLastMouseX != nMouseX) {
+      gnEscMenuLastMouseY = nMouseY;
+      gnEscMenuLastMouseX = nMouseX;
+      if (gbEscMenuSliderDragging) {
+        ESCMENU_HandleSliderDrag(nMouseX, nMouseY);
+      } else {
+        int nSelectedIndex = ESCMENU_GetItemIndexFromMouseY(nMouseY);
+        if (nSelectedIndex != -1) {
+          gnEscMenuSelectedIndex = nSelectedIndex;
         }
       }
+    }
 
-      nVisibleItemCount = 0;
-      nItemIndex = 0;
-      if (gpEscMenuItemCount->nItemCount > 0) {
-        pCurrentTable = gpEscMenuCurrentTable;
-        do {
-          bItemVisible = 0;
-          nMouseY = pCurrentTable[nItemIndex].nExpansionOnly;
-          pYPosition = (char*)&pCurrentTable[nItemIndex].nYPosition;
-          *(uint32_t*)pYPosition = 0;
-          if (!nMouseY || (bIsExpansion = Fog::D2CheckExpansionGame() , pCurrentTable = gpEscMenuCurrentTable , bIsExpansion != 0)) {
-            pfnEnableCallback = pCurrentTable[nItemIndex].fpVisibilityCheck;
-            if (!pfnEnableCallback || (bIsExpansion = (*pfnEnableCallback)() , pCurrentTable = gpEscMenuCurrentTable , bIsExpansion != 0)) {
-              bItemVisible = 1;
-            }
-
-            eDrawMode = (uint32_t)bItemVisible * 4 + DRAW_TRANSPARENT;
-            if (pCurrentTable[nItemIndex].fpDrawCallback) {
-              (*pCurrentTable[nItemIndex].fpDrawCallback)(&pCurrentTable[nItemIndex], nullptr);
-              pCurrentTable = gpEscMenuCurrentTable;
-            }
-
-            nMouseY = gpEscMenuItemCount->nVerticalSpacing * nVisibleItemCount + (nMenuCenterY / 2 - nVerticalSpacing * nTotalItemCount / 2);
-            nItemBottomY = gpEscMenuItemCount->nRowHeight + nMouseY;
-            pCurrentTable[nItemIndex].nYPosition = nMouseY;
-            switch ((int32_t)(uint32_t)pCurrentTable[nItemIndex].nMenuItemType) {
-              case -1:
-
-              case 0:
-                D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(pCurrentTable[nItemIndex].pDC6Main, ui::ScreenSizeX / 2, nItemBottomY, 1, eDrawMode, -1);
-              pCurrentTable = gpEscMenuCurrentTable;
-              break;
-              case 1:
-                D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(pCurrentTable[nItemIndex].pDC6Main, ui::ScreenSizeX / 2 - 0xe6, nItemBottomY, 0, eDrawMode, -1);
-              D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(gpEscMenuCurrentTable[nItemIndex].pDC6SubImages[gpEscMenuCurrentTable[nItemIndex].nImageIndex], ui::ScreenSizeX / 2 + 0xe6, nItemBottomY, 2, eDrawMode, -1);
-              pCurrentTable = gpEscMenuCurrentTable;
-              break;
-              case 2:
-                if (pCurrentTable[nItemIndex].pDC6Main) {
-                  D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(pCurrentTable[nItemIndex].pDC6Main, ui::ScreenSizeX / 2 - 0xe6, nItemBottomY, 0, eDrawMode, -1);
-                  pCurrentTable = gpEscMenuCurrentTable;
-                }
-              ESCMENU_DrawProgressBar(&pCurrentTable[nItemIndex], nMouseY, eDrawMode, (uint32_t)!pCurrentTable[nItemIndex].pDC6Main);
-              pCurrentTable = gpEscMenuCurrentTable;
-              break;
-            }
-
-            nVisibleItemCount++;
-          }
-
-          nItemIndex++;
-        } while (nItemIndex < gpEscMenuItemCount->nItemCount);
+    int nVisibleItemCount = 0;
+    for (int nItemIndex = 0; nItemIndex < gpEscMenuItemCount->nItemCount; nItemIndex++) {
+      gpEscMenuCurrentTable[nItemIndex].nYPosition = 0;
+      if (gpEscMenuCurrentTable[nItemIndex].nExpansionOnly && !Fog::D2CheckExpansionGame()) {
+        continue;
       }
 
-      memset(&sGfxData, 0, sizeof(sGfxData));
-      sGfxData.pDC6 = ui::UI_GetCursorIconIndex();
-      if (DRAW_RotatingStarPosition) {
-        sGfxData.nFrameNumber = 8 - DRAW_RotatingStarPosition;
+      BOOL bItemVisible;
+      if (!gpEscMenuCurrentTable[nItemIndex].fpVisibilityCheck || gpEscMenuCurrentTable[nItemIndex].fpVisibilityCheck()) {
+        bItemVisible = TRUE;
       } else {
-        sGfxData.nFrameNumber = 0;
+        bItemVisible = FALSE;
       }
 
-      nVerticalSpacing = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nYPosition + gpEscMenuItemCount->nStarOffset;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2 - SizeCurrentSelectedEscMenuItem - 0xf9, nVerticalSpacing, -1, DRAW_SOLID, nullptr);
-      sGfxData.nFrameNumber = DRAW_RotatingStarPosition;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2 + 0xf9, nVerticalSpacing, -1, DRAW_SOLID, nullptr);
-      bIsExpansion = ui::DRAW_CheckTickRateLimiter();
-      if (!bIsExpansion) {
-        return;
+      DRAWMODE eDrawMode = bItemVisible ? DRAW_SOLID : DRAW_TRANSPARENT;
+      if (gpEscMenuCurrentTable[nItemIndex].fpDrawCallback) {
+        gpEscMenuCurrentTable[nItemIndex].fpDrawCallback(&gpEscMenuCurrentTable[nItemIndex], nullptr);
       }
 
+      int nItemY = gpEscMenuItemCount->nVerticalSpacing * nVisibleItemCount + nMenuTopY;
+      int nItemBottomY = gpEscMenuItemCount->nRowHeight + nItemY;
+      gpEscMenuCurrentTable[nItemIndex].nYPosition = nItemY;
+      switch (gpEscMenuCurrentTable[nItemIndex].nMenuItemType) {
+        case -1:
+        case 0:
+          D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(gpEscMenuCurrentTable[nItemIndex].pDC6Main, ui::ScreenSizeX / 2, nItemBottomY, 1, eDrawMode, -1);
+          break;
+        case 1:
+          D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(gpEscMenuCurrentTable[nItemIndex].pDC6Main, ui::ScreenSizeX / 2 - 0xe6, nItemBottomY, 0, eDrawMode, -1);
+          D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(gpEscMenuCurrentTable[nItemIndex].pDC6SubImages[gpEscMenuCurrentTable[nItemIndex].nImageIndex], ui::ScreenSizeX / 2 + 0xe6, nItemBottomY, 2, eDrawMode, -1);
+          break;
+        case 2:
+          if (gpEscMenuCurrentTable[nItemIndex].pDC6Main) {
+            D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(gpEscMenuCurrentTable[nItemIndex].pDC6Main, ui::ScreenSizeX / 2 - 0xe6, nItemBottomY, 0, eDrawMode, -1);
+          }
+          ESCMENU_DrawProgressBar(&gpEscMenuCurrentTable[nItemIndex], nItemY, eDrawMode, !gpEscMenuCurrentTable[nItemIndex].pDC6Main);
+          break;
+      }
+
+      nVisibleItemCount++;
+    }
+
+    D2GfxDataStrc sGfxData;
+    memset(&sGfxData, 0, sizeof(sGfxData));
+    sGfxData.pDC6 = ui::UI_GetCursorIconIndex();
+    if (DRAW_RotatingStarPosition) {
+      sGfxData.nFrameNumber = 8 - DRAW_RotatingStarPosition;
+    } else {
+      sGfxData.nFrameNumber = 0;
+    }
+
+    int nStarY = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nYPosition + gpEscMenuItemCount->nStarOffset;
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2 - SizeCurrentSelectedEscMenuItem - 0xf9, nStarY, -1, DRAW_SOLID, nullptr);
+    sGfxData.nFrameNumber = DRAW_RotatingStarPosition;
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2 + 0xf9, nStarY, -1, DRAW_SOLID, nullptr);
+    if (ui::DRAW_CheckTickRateLimiter()) {
       DRAW_RotatingStarPosition = (int)(DRAW_RotatingStarPosition + 1) % 8;
-      return;
     }
 }
 

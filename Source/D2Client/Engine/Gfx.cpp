@@ -2429,153 +2429,126 @@ void __fastcall ANIM_ResetMonsterFrameCache(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 00063f9f
 void __fastcall GFX_UpdateOverlayAnimations(D2UnitStrc * pUnit) {
-    uint32_t pEffectiveAnimMode;
-    BOOL eActiveState;
-    DWORD nTickCount2;
-    bool bKeepOverlay;
-    eOverlayId eOverlayA;
-    eOverlayId eOverlayB;
-    eD2States eState;
-    uint32_t nOverlayAnimRate;
-    D2GfxUnknown_0xa8* pOverlayCur;
-    D2GfxInfoStrc* pGfxInfo;
-    pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
+    D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
     if (!pGfxInfo) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2fe);
       exit(-1);
     }
 
-    DWORD nTickCount;
-    nTickCount = GetTickCount();
+    DWORD nTickCount = GetTickCount();
     while (true) {
-      pOverlayCur = pGfxInfo->pOverlayList;
-      while (true) {
-        if (!pOverlayCur) {
-          return;
-        }
+      D2GfxUnknown_0xa8* pOverlayCur;
+      for (pOverlayCur = pGfxInfo->pOverlayList; pOverlayCur; pOverlayCur = pOverlayCur->pNext) {
         if (*(DWORD*)&pOverlayCur->field_0x2c != nTickCount) {
           break;
         }
-
-        pOverlayCur = pOverlayCur->pNext;
+      }
+      if (!pOverlayCur) {
+        return;
       }
 
       *(DWORD*)&pOverlayCur->field_0x2c = nTickCount;
-      if (!false) {
-        switch (pOverlayCur->nOverlayType) {
-          case 0:
-            pEffectiveAnimMode = Source::ClientEngine::CLIENT_GetEffectiveAnimMode(pUnit);
-          bKeepOverlay = false;
-          if (pEffectiveAnimMode == pOverlayCur->nValue0) {
-            bKeepOverlay = true;
+      BOOL bRemove = FALSE;
+      switch (pOverlayCur->nOverlayType) {
+        case 0:
+          if (Source::ClientEngine::CLIENT_GetEffectiveAnimMode(pUnit) != pOverlayCur->nValue0) {
+            bRemove = TRUE;
           }
-
-          goto remove_unless_kept;
-          case 2:
-            if (pOverlayCur->nValue0) {
-              break;
-            }
-          GFX_RemoveOverlayFromUnit(pUnit, pOverlayCur);
-          continue;
-          case 1:
-            bKeepOverlay = true;
-          if (pOverlayCur->nValue0 == 0) {
-            bKeepOverlay = false;
-          }
-
-          pOverlayCur->nValue0--;
-          remove_unless_kept:
-          if (bKeepOverlay) {
-            break;
-          }
-          GFX_RemoveOverlayFromUnit(pUnit, pOverlayCur);
-          continue;
-          case 6:
-            if (pOverlayCur->nValue0) {
-              break;
-            }
-          nTickCount2 = GetTickCount();
-          if (nTickCount2 - *(int*)&pOverlayCur->field_0x30 < (uint32_t)pOverlayCur->nLoopWaitTime) {
-            continue;
-          }
-
-          pOverlayCur->nValue0 = 1;
           break;
-          case 8:
-            eActiveState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, pOverlayCur->nStatePriorityValue);
-          if (!eActiveState) {
-            GFX_RemoveOverlayFromUnit(pUnit, pOverlayCur);
-            continue;
+        case 2:
+          if (!pOverlayCur->nValue0) {
+            bRemove = TRUE;
           }
-          if (*(int*)&pOverlayCur->field_0x3c) {
+          break;
+        case 1:
+          if (!pOverlayCur->nValue0) {
+            bRemove = TRUE;
+          }
+          pOverlayCur->nValue0--;
+          break;
+        case 6:
+          if (!pOverlayCur->nValue0) {
+            if (GetTickCount() - *(DWORD*)&pOverlayCur->field_0x30 < (uint32_t)pOverlayCur->nLoopWaitTime) {
+              continue;
+            }
+            pOverlayCur->nValue0 = 1;
+          }
+          break;
+        case 8:
+          if (!D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, pOverlayCur->nStatePriorityValue)) {
+            bRemove = TRUE;
+          } else if (*(int*)&pOverlayCur->field_0x3c) {
             if ((int)pOverlayCur->nValue0 >= 0x32) {
               GFX_RemoveStateOverlayAndReprioritize(pUnit, pGfxInfo, pOverlayCur);
             } else {
               pOverlayCur->nValue0++;
             }
           }
-        }
+          break;
+      }
+
+      if (bRemove) {
+        GFX_RemoveOverlayFromUnit(pUnit, pOverlayCur);
+        continue;
       }
 
       pOverlayCur->nRandomOffset += pOverlayCur->nAnimRate;
-      pEffectiveAnimMode = pOverlayCur->nRandomOffset;
-      nOverlayAnimRate = pOverlayCur->nFrameDelay;
-      if ((int)pEffectiveAnimMode >= (int)nOverlayAnimRate) {
-        switch (pOverlayCur->nOverlayType) {
-          case 5:
-            pOverlayCur->nAnimRate = 0;
-          pOverlayCur->nRandomOffset = nOverlayAnimRate - 1;
+      if ((int)pOverlayCur->nRandomOffset < (int)pOverlayCur->nFrameDelay) {
+        continue;
+      }
+
+      eOverlayId eOverlayA;
+      eOverlayId eOverlayB;
+      eD2States eState;
+      switch (pOverlayCur->nOverlayType) {
+        case 5:
+          pOverlayCur->nAnimRate = 0;
+          pOverlayCur->nRandomOffset = pOverlayCur->nFrameDelay - 1;
           pOverlayCur->nValue0 = 1;
           break;
-          case 2:
-            pOverlayCur->nValue0 = 0;
+        case 2:
+          pOverlayCur->nValue0 = 0;
           break;
-          case 4:
-            eOverlayA = pOverlayCur->nValue1;
-          eOverlayB = pOverlayCur->nValue0;
+        case 4:
+          eOverlayA = pOverlayCur->nValue0;
+          eOverlayB = pOverlayCur->nValue1;
           GFX_RemoveOverlayFromUnit(pUnit, pOverlayCur);
-          if (eOverlayB != ~OVERLAY_null) {
-            GFX_AddOverlayToUnit(pUnit, eOverlayB, 3, 0, 0, 0, 0, 0);
-          }
           if (eOverlayA != ~OVERLAY_null) {
             GFX_AddOverlayToUnit(pUnit, eOverlayA, 3, 0, 0, 0, 0, 0);
           }
-
+          if (eOverlayB != ~OVERLAY_null) {
+            GFX_AddOverlayToUnit(pUnit, eOverlayB, 3, 0, 0, 0, 0, 0);
+          }
           break;
-          case 9:
-            eOverlayA = pOverlayCur->nValue0;
+        case 9:
+          eOverlayA = pOverlayCur->nValue0;
           eOverlayB = pOverlayCur->nValue1;
           eState = pOverlayCur->nValue2;
           GFX_RemoveOverlayFromUnit(pUnit, pOverlayCur);
-          eActiveState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, eState);
-          if (eActiveState) {
-            if (eOverlayA != ~OVERLAY_null) {
-              GFX_AddOverlayToUnit(pUnit, eOverlayA, 8, 0, eState, 0, 0, 0);
-            }
-            if (eOverlayB != ~OVERLAY_null) {
-              GFX_AddOverlayToUnit(pUnit, eOverlayB, 8, 0, eState, 0, 0, 0);
-            }
+          if (!D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, eState)) {
+            break;
           }
-
+          if (eOverlayA != ~OVERLAY_null) {
+            GFX_AddOverlayToUnit(pUnit, eOverlayA, 8, 0, eState, 0, 0, 0);
+          }
+          if (eOverlayB != ~OVERLAY_null) {
+            GFX_AddOverlayToUnit(pUnit, eOverlayB, 8, 0, eState, 0, 0, 0);
+          }
           break;
-          case 1:
-
-          case 3:
-
-          case 8:
-            pOverlayCur->nRandomOffset = pEffectiveAnimMode - nOverlayAnimRate;
+        case 1:
+        case 3:
+        case 8:
+          pOverlayCur->nRandomOffset -= pOverlayCur->nFrameDelay;
           break;
-          case 6:
-            pOverlayCur->nRandomOffset = pEffectiveAnimMode - nOverlayAnimRate;
+        case 6:
+          pOverlayCur->nRandomOffset -= pOverlayCur->nFrameDelay;
           pOverlayCur->nValue0 = 0;
-          nTickCount2 = GetTickCount();
-          *(DWORD*)&pOverlayCur->field_0x30 = nTickCount2;
+          *(DWORD*)&pOverlayCur->field_0x30 = GetTickCount();
           break;
-          case 7:
-            GFX_RemoveOverlayFromUnit(pUnit, pOverlayCur);
+        case 7:
+          GFX_RemoveOverlayFromUnit(pUnit, pOverlayCur);
           GFX_AddOverlayToUnit(pUnit, OVERLAY_bonearmor_cast, 4, 0, 0x8d, 0x8e, 0, 0);
           break;
-        }
       }
     }
 }
