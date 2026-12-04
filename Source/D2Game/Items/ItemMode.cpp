@@ -5866,10 +5866,10 @@ BOOL __fastcall Transmorgify(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc
         }
 
         D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pNewItem, INVPAGE_INVENTORY);
-        if (SERVER_ItemToInventory(".\\ITEMS\\ItemMode.cpp", 0x163b, pGame, pUnit, pNewItem->nUnitGUID, sItemGenCtx.nPosX, sItemGenCtx.nPosY, 0, 1, nullptr)) {
+        if (SERVER_ItemToInventory(".\\ITEMS\\ItemMode.cpp", 0x163b, pGame, pUnit, !pNewItem ? -1 : pNewItem->nUnitGUID, sItemGenCtx.nPosX, sItemGenCtx.nPosY, 0, 1, nullptr)) {
           return 1;
         }
-        if (SERVER_ItemToInventory(".\\ITEMS\\ItemMode.cpp", 0x163d, pGame, pUnit, pNewItem->nUnitGUID, 0, 0, 1, 1, nullptr)) {
+        if (SERVER_ItemToInventory(".\\ITEMS\\ItemMode.cpp", 0x163d, pGame, pUnit, !pNewItem ? -1 : pNewItem->nUnitGUID, 0, 0, 1, 1, nullptr)) {
           return 1;
         }
 
