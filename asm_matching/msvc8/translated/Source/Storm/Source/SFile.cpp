@@ -5004,7 +5004,7 @@ int __fastcall SFILE_s_OpenArchive(D2ArchiveStrc * ppArchive, uint32_t nFlags, i
     for (;;) {
       if (ppArchive->nArchiveOffset >= nBufferStart + nBufferSize) {
         nBufferStart = ppArchive->nArchiveOffset;
-        SetFilePointer(ppArchive->hFile, nBufferStart, nullptr, FILE_BEGIN);
+        SetFilePointer(ppArchive->hFile, ppArchive->nArchiveOffset, nullptr, FILE_BEGIN);
         DWORD nBytesRead = 0;
         ReadFile(ppArchive->hFile, pScanBuffer, 0x1000, &nBytesRead, nullptr);
         if (nBytesRead < sizeof(D2MPQHeaderStrc) || ppArchive->nArchiveOffset + sizeof(D2MPQHeaderStrc) >= ppArchive->nArchiveFileSize) {

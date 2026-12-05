@@ -888,59 +888,41 @@ uint32_t __stdcall PATH_ComputeDirectionFromPreciseCoords(uint32_t nFromXfp, uin
 // Advances a dynamic path along its path points: skips points already reached, computes the direction vector and velocity toward the current point (flips the direction index when flag 0x200 is set), and returns 1 when the last point is reached or the next step lands on the target subtile.
 // 1.14d mac: 00183682
 int32_t __fastcall DRLGPATH_AdvanceAlongPathPoints(D2DynamicPathStrc * pDynamicPath, int32_t bSetDirOnWaypoint, int32_t bForceDirection) {
-    int bReachedWaypoint;
-    POINT sDirVector;
-    uint32_t nNewDirIndex;
-    uint32_t nTargetXfp = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nX << 0x10) + 0x8000;
-    uint32_t nTargetYfp = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nY << 0x10) + 0x8000;
-    if (nTargetXfp == pDynamicPath->Coords.tFixed.x) {
-      uint32_t nTargetYfpLoop;
-      nTargetYfpLoop = pDynamicPath->Coords.tFixed.y;
-      do {
-        if (nTargetYfp != nTargetYfpLoop) {
-          break;
-        }
+    uint32_t nTargetX = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nX << 0x10) + 0x8000;
+    uint32_t nTargetY = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nY << 0x10) + 0x8000;
+    while (nTargetX == pDynamicPath->Coords.tFixed.x && nTargetY == pDynamicPath->Coords.tFixed.y) {
+      if (pDynamicPath->nPathPointIndex >= pDynamicPath->dwPathPoints - 1) {
+        pDynamicPath->nDirectionVectorX = gnPathCalcDirectionVectorX_Pad0;
+        pDynamicPath->nDirectionVectorY = gnPathCalcDirectionVectorY_Pad0;
+        pDynamicPath->nVelocityX = gnPathCalcDirectionVectorX_Pad0;
+        pDynamicPath->nVelocityY = gnPathCalcDirectionVectorY_Pad0;
+        pDynamicPath->nPathPointIndex = pDynamicPath->dwPathPoints;
+        pDynamicPath->dwVelocity = 0;
+        return 1;
+      }
 
-        bReachedWaypoint = pDynamicPath->nPathPointIndex;
-        if (bReachedWaypoint >= pDynamicPath->dwPathPoints - 1) {
-          pDynamicPath->nDirectionVectorX = 0;
-          pDynamicPath->nVelocityX = 0;
-          pDynamicPath->nPathPointIndex = pDynamicPath->dwPathPoints;
-          pDynamicPath->nDirectionVectorY = 0;
-          pDynamicPath->nVelocityY = 0;
-          pDynamicPath->dwVelocity = 0;
-          return 1;
-        }
-
-        pDynamicPath->nPathPointIndex = bReachedWaypoint + 1;
-        nTargetXfp = ((uint32_t)pDynamicPath->PathPoints[bReachedWaypoint + 1].nX << 0x10) + 0x8000;
-        nTargetYfp = ((uint32_t)pDynamicPath->PathPoints[bReachedWaypoint + 1].nY << 0x10) + 0x8000;
-      } while (nTargetXfp == pDynamicPath->Coords.tFixed.x);
+      pDynamicPath->nPathPointIndex++;
+      nTargetX = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nX << 0x10) + 0x8000;
+      nTargetY = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nY << 0x10) + 0x8000;
     }
 
-    int bSetDir = bSetDirOnWaypoint;
-    DRLGPATH_CalcDirectionVector(&sDirVector, &nNewDirIndex, pDynamicPath->Coords.tFixed.x, pDynamicPath->Coords.tFixed.y, nTargetXfp, nTargetYfp);
+    POINT sDirVector;
+    uint32_t nNewDirIndex;
+    DRLGPATH_CalcDirectionVector(&sDirVector, &nNewDirIndex, pDynamicPath->Coords.tFixed.x, pDynamicPath->Coords.tFixed.y, nTargetX, nTargetY);
     pDynamicPath->nDirectionVectorX = sDirVector.x;
     pDynamicPath->nDirectionVectorY = sDirVector.y;
     if (pDynamicPath->nFlags & 0x200U) {
       nNewDirIndex = nNewDirIndex - 0x20 & 0x3f;
     }
 
-    bReachedWaypoint = pDynamicPath->Coords.tFixed.x;
-    int nVelX = pDynamicPath->dwVelocity * sDirVector.x >> 8;
-    int nVelY = pDynamicPath->dwVelocity * sDirVector.y >> 8;
-    pDynamicPath->nVelocityX = nVelX;
-    pDynamicPath->nVelocityY = nVelY;
-    if (nTargetXfp >> 0x10 == (uint32_t)(bReachedWaypoint + nVelX) >> 0x10 && nTargetYfp >> 0x10 == (uint32_t)(pDynamicPath->Coords.tFixed.y + nVelY) >> 0x10) {
-      bReachedWaypoint = 1;
-    } else {
-      bReachedWaypoint = 0;
-    }
-    if (bForceDirection || bReachedWaypoint && bSetDir) {
+    pDynamicPath->nVelocityX = pDynamicPath->dwVelocity * sDirVector.x >> 8;
+    pDynamicPath->nVelocityY = pDynamicPath->dwVelocity * sDirVector.y >> 8;
+    const int bSamePos = nTargetX >> 0x10 == (uint32_t)(pDynamicPath->Coords.tFixed.x + pDynamicPath->nVelocityX) >> 0x10 && nTargetY >> 0x10 == (uint32_t)(pDynamicPath->Coords.tFixed.y + pDynamicPath->nVelocityY) >> 0x10;
+    if (bForceDirection || bSamePos && bSetDirOnWaypoint) {
       DynamicPath::PATH_SetDirection(pDynamicPath, (uint8_t)nNewDirIndex);
     }
 
-    return bReachedWaypoint;
+    return bSamePos;
 }
 
 // Tests whether a single path step from nParam2 to nParam1 is passable for pDynamicPath's owner. If the path has flag 0x4 (teleport/move-collision update), directly calls UpdateCollision_Type and returns 1. Otherwise calls RemoveGetCollision_Type or RemoveGetCollision_Width (based on bbox flag 0x40000), accumulates the result into eCollisionFlag, and returns 1 (passable) or 0 (blocked) depending on collision bits 0x1/0x4.

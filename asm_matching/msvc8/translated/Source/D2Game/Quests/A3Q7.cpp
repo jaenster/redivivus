@@ -163,59 +163,54 @@ bool __fastcall Q24_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
 // (X, Y-3) without probing it. The chosen point is stored back in tDarkWandererCoords. Returns 1. Only caller: AITHINK_Fn1_DarkWanderer.
 // 1.14d mac: 0023397e
 BOOL __fastcall Q24_GetDarkWandererSpawnCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2CoordStrc * pCoords) {
-    BOOL bCollisionBlocked;
     D2QuestDataStrc* pWandererQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_UnknownDuplicate1);
-    if (!pWandererQuestData) {
-      return 0;
-    }
-
-    D2QuestDataA3Q7Strc* pA3Q7Data = pWandererQuestData->pQuestSpecificData.pA3Q7;
-    if (!pA3Q7Data->bHasSpawnCoords) {
-      return 0;
-    }
-
-    pCoords->nX = pA3Q7Data->tDarkWandererCoords.nX;
-    pCoords->nY = pA3Q7Data->tDarkWandererCoords.nY;
-    if (pA3Q7Data->bCoordsAdjusted) {
-      return 1;
-    }
-
-    pCoords->nY += -0x14;
-    pA3Q7Data->bCoordsAdjusted = true;
-    bCollisionBlocked = D2Common::Units::TestCollisionByCoordinates(pUnit, pCoords->nX, pCoords->nY, 0x3c01);
-    if (bCollisionBlocked) {
-      pCoords->nY += 9;
-      bCollisionBlocked = D2Common::Units::TestCollisionByCoordinates(pUnit, pCoords->nX, pCoords->nY, 0x3c01);
-      if (bCollisionBlocked) {
-        pCoords->nX += 2;
-        bCollisionBlocked = D2Common::Units::TestCollisionByCoordinates(pUnit, pCoords->nX, pCoords->nY, 0x3c01);
-        if (bCollisionBlocked) {
-          pCoords->nX += -4;
-          bCollisionBlocked = D2Common::Units::TestCollisionByCoordinates(pUnit, pCoords->nX, pCoords->nY, 0x3c01);
-          if (bCollisionBlocked) {
-            int32_t nSavedX = pA3Q7Data->tDarkWandererCoords.nX;
-            pCoords->nX = nSavedX;
-            pCoords->nY = pA3Q7Data->tDarkWandererCoords.nY;
-            pCoords->nY += -8;
-            bCollisionBlocked = D2Common::Units::TestCollisionByCoordinates(pUnit, nSavedX, pCoords->nY, 0x3c01);
-            if (!bCollisionBlocked) {
-              pA3Q7Data->tDarkWandererCoords = *pCoords;
-              return 1;
-            }
-
-            pCoords->nY += 5;
-            pA3Q7Data->tDarkWandererCoords = *pCoords;
-            return 1;
-          }
+    if (pWandererQuestData) {
+      D2QuestDataA3Q7Strc* pA3Q7Data = pWandererQuestData->pQuestSpecificData.pA3Q7;
+      if (pA3Q7Data->bHasSpawnCoords) {
+        *pCoords = pA3Q7Data->tDarkWandererCoords;
+        if (pA3Q7Data->bCoordsAdjusted) {
+          return 1;
         }
 
+        pCoords->nY += -0x14;
+        pA3Q7Data->bCoordsAdjusted = true;
+        if (!D2Common::Units::TestCollisionByCoordinates(pUnit, pCoords->nX, pCoords->nY, 0x3c01)) {
+          pA3Q7Data->tDarkWandererCoords = *pCoords;
+          return 1;
+        }
+
+        pCoords->nY += 9;
+        if (!D2Common::Units::TestCollisionByCoordinates(pUnit, pCoords->nX, pCoords->nY, 0x3c01)) {
+          pA3Q7Data->tDarkWandererCoords = *pCoords;
+          return 1;
+        }
+
+        pCoords->nX += 2;
+        if (!D2Common::Units::TestCollisionByCoordinates(pUnit, pCoords->nX, pCoords->nY, 0x3c01)) {
+          pA3Q7Data->tDarkWandererCoords = *pCoords;
+          return 1;
+        }
+
+        pCoords->nX += -4;
+        if (!D2Common::Units::TestCollisionByCoordinates(pUnit, pCoords->nX, pCoords->nY, 0x3c01)) {
+          pA3Q7Data->tDarkWandererCoords = *pCoords;
+          return 1;
+        }
+
+        *pCoords = pA3Q7Data->tDarkWandererCoords;
+        pCoords->nY += -8;
+        if (!D2Common::Units::TestCollisionByCoordinates(pUnit, pCoords->nX, pCoords->nY, 0x3c01)) {
+          pA3Q7Data->tDarkWandererCoords = *pCoords;
+          return 1;
+        }
+
+        pCoords->nY += 5;
         pA3Q7Data->tDarkWandererCoords = *pCoords;
         return 1;
       }
     }
 
-    pA3Q7Data->tDarkWandererCoords = *pCoords;
-    return 1;
+    return 0;
 }
 
 // Object init function that works on the A3Q7 data of quest slot
