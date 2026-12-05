@@ -4,60 +4,60 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3640 = &GetMonTypeLine; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3641 = &SKILLDESC_FormatItemStatLine; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3642 = &DamageToUndeadText; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3643 = &SKILLDESC_BuildStatListDesc; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3644 = &SKILLDESC_CalcStatGroupValue; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3645 = &SKILLDESC_CalcStatGroupMinMax; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3646 = &ItemStatCost_DescFunc_DGrpFunc; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3647 = &Unreferenced_004e5a10; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3648 = &SKILLDESC_BuildStatDescription; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3649 = &SKILLDESC_BuildChargeSkillDesc; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3650 = &SKILLDESC_BuildStatBuffDesc; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3651 = &SKILLDESC_AppendStatBuffText; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3652 = &SKILLDESC_AppendItemBuffText; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3653 = &SKILLDESC_AppendSetBonusTextByStateValue; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3654 = &SKILLDESC_FormatMagicPrefixDesc; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3655 = &SKILLDESC_FormatMagicSuffixDesc; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3656 = &SKILLDESC_BuildMagicAffixDesc; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3641 = &GetMonTypeLine; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3642 = &SKILLDESC_FormatItemStatLine; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3643 = &DamageToUndeadText; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3644 = &SKILLDESC_BuildStatListDesc; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3645 = &SKILLDESC_CalcStatGroupValue; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3646 = &SKILLDESC_CalcStatGroupMinMax; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3647 = &ItemStatCost_DescFunc_DGrpFunc; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3648 = &Unreferenced_004e5a10; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3649 = &SKILLDESC_BuildStatDescription; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3650 = &SKILLDESC_BuildChargeSkillDesc; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3651 = &SKILLDESC_BuildStatBuffDesc; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3652 = &SKILLDESC_AppendStatBuffText; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3653 = &SKILLDESC_AppendItemBuffText; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3654 = &SKILLDESC_AppendSetBonusTextByStateValue; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3655 = &SKILLDESC_FormatMagicPrefixDesc; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3656 = &SKILLDESC_FormatMagicSuffixDesc; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3657 = &SKILLDESC_BuildMagicAffixDesc; }
 
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.GetMonTypeLine", ::D2Client::UI::SkillDesc::d2lua_ov_3640, "pn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatItemStatLine", ::D2Client::UI::SkillDesc::d2lua_ov_3641, "vwpnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.DamageToUndeadText", ::D2Client::UI::SkillDesc::d2lua_ov_3642, "vwpn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_BuildStatListDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3643, "vwpp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcStatGroupValue", ::D2Client::UI::SkillDesc::d2lua_ov_3644, "nnpwn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcStatGroupMinMax", ::D2Client::UI::SkillDesc::d2lua_ov_3645, "nwpnnpp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.ItemStatCost_DescFunc_DGrpFunc", ::D2Client::UI::SkillDesc::d2lua_ov_3646, "nwpnnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.Unreferenced_004e5a10", ::D2Client::UI::SkillDesc::d2lua_ov_3647, "nn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_BuildStatDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3648, "nnpp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_BuildChargeSkillDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3649, "vwpp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_BuildStatBuffDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3650, "vwpnnnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_AppendStatBuffText", ::D2Client::UI::SkillDesc::d2lua_ov_3651, "vwpnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_AppendItemBuffText", ::D2Client::UI::SkillDesc::d2lua_ov_3652, "vwwpn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_AppendSetBonusTextByStateValue", ::D2Client::UI::SkillDesc::d2lua_ov_3653, "vwwpn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatMagicPrefixDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3654, "vwpnpnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatMagicSuffixDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3655, "vwpnpnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_BuildMagicAffixDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3656, "vwpn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.GetMonTypeLine", ::D2Client::UI::SkillDesc::d2lua_ov_3641, "pn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatItemStatLine", ::D2Client::UI::SkillDesc::d2lua_ov_3642, "vwpnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.DamageToUndeadText", ::D2Client::UI::SkillDesc::d2lua_ov_3643, "vwpn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_BuildStatListDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3644, "vwpp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcStatGroupValue", ::D2Client::UI::SkillDesc::d2lua_ov_3645, "nnpwn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcStatGroupMinMax", ::D2Client::UI::SkillDesc::d2lua_ov_3646, "nwpnnpp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.ItemStatCost_DescFunc_DGrpFunc", ::D2Client::UI::SkillDesc::d2lua_ov_3647, "nwpnnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.Unreferenced_004e5a10", ::D2Client::UI::SkillDesc::d2lua_ov_3648, "nn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_BuildStatDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3649, "nnpp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_BuildChargeSkillDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3650, "vwpp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_BuildStatBuffDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3651, "vwpnnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_AppendStatBuffText", ::D2Client::UI::SkillDesc::d2lua_ov_3652, "vwpnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_AppendItemBuffText", ::D2Client::UI::SkillDesc::d2lua_ov_3653, "vwwpn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_AppendSetBonusTextByStateValue", ::D2Client::UI::SkillDesc::d2lua_ov_3654, "vwwpn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatMagicPrefixDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3655, "vwpnpnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatMagicSuffixDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3656, "vwpnpnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_BuildMagicAffixDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3657, "vwpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3640, "D2Client.UI.SkillDesc.GetMonTypeLine", ::D2Client::UI::SkillDesc::d2lua_ov_3640, 4, "pn", "D2MonTypeTxt"),
-    D2LUA_OV(3641, "D2Client.UI.SkillDesc.SKILLDESC_FormatItemStatLine", ::D2Client::UI::SkillDesc::d2lua_ov_3641, 4, "vwpnnn", "D2UnitStrc|uint16_t"),
-    D2LUA_OV(3642, "D2Client.UI.SkillDesc.DamageToUndeadText", ::D2Client::UI::SkillDesc::d2lua_ov_3642, 4, "vwpn", "D2UnitStrc|short"),
-    D2LUA_OV(3643, "D2Client.UI.SkillDesc.SKILLDESC_BuildStatListDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3643, 4, "vwpp", "D2UnitStrc|D2StatListExStrc|int"),
-    D2LUA_OV(3644, "D2Client.UI.SkillDesc.SKILLDESC_CalcStatGroupValue", ::D2Client::UI::SkillDesc::d2lua_ov_3644, 4, "nnpwn", "D2ItemStatCostTxt|D2UnitStrc"),
-    D2LUA_OV(3645, "D2Client.UI.SkillDesc.SKILLDESC_CalcStatGroupMinMax", ::D2Client::UI::SkillDesc::d2lua_ov_3645, 4, "nwpnnpp", "D2UnitStrc|D2StatListExStrc|D2ItemStatCostTxt|BOOL"),
-    D2LUA_OV(3646, "D2Client.UI.SkillDesc.ItemStatCost_DescFunc_DGrpFunc", ::D2Client::UI::SkillDesc::d2lua_ov_3646, 4, "nwpnnnp", "D2UnitStrc|D2StatListExStrc|uint16_t"),
-    D2LUA_OV(3647, "D2Client.UI.SkillDesc.Unreferenced_004e5a10", ::D2Client::UI::SkillDesc::d2lua_ov_3647, 4, "nn", ""),
-    D2LUA_OV(3648, "D2Client.UI.SkillDesc.SKILLDESC_BuildStatDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3648, 4, "nnpp", "uint16_t|int"),
-    D2LUA_OV(3649, "D2Client.UI.SkillDesc.SKILLDESC_BuildChargeSkillDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3649, 4, "vwpp", "D2UnitStrc|uint16_t|D2SkillChargeDescStrc"),
-    D2LUA_OV(3650, "D2Client.UI.SkillDesc.SKILLDESC_BuildStatBuffDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3650, 4, "vwpnnnnnn", "D2UnitStrc|uint16_t"),
-    D2LUA_OV(3651, "D2Client.UI.SkillDesc.SKILLDESC_AppendStatBuffText", ::D2Client::UI::SkillDesc::d2lua_ov_3651, 4, "vwpnnp", "D2UnitStrc|uint16_t|uint16_t"),
-    D2LUA_OV(3652, "D2Client.UI.SkillDesc.SKILLDESC_AppendItemBuffText", ::D2Client::UI::SkillDesc::d2lua_ov_3652, 4, "vwwpn", "D2UnitStrc|D2UnitStrc|uint16_t"),
-    D2LUA_OV(3653, "D2Client.UI.SkillDesc.SKILLDESC_AppendSetBonusTextByStateValue", ::D2Client::UI::SkillDesc::d2lua_ov_3653, 4, "vwwpn", "D2UnitStrc|D2UnitStrc|uint16_t"),
-    D2LUA_OV(3654, "D2Client.UI.SkillDesc.SKILLDESC_FormatMagicPrefixDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3654, 4, "vwpnpnp", "D2UnitStrc|D2GemsTxt|uint16_t|uint16_t"),
-    D2LUA_OV(3655, "D2Client.UI.SkillDesc.SKILLDESC_FormatMagicSuffixDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3655, 4, "vwpnpnp", "D2UnitStrc|D2GemsTxt|uint16_t|uint16_t"),
-    D2LUA_OV(3656, "D2Client.UI.SkillDesc.SKILLDESC_BuildMagicAffixDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3656, 4, "vwpn", "D2UnitStrc|uint16_t"),
+    D2LUA_OV(3641, "D2Client.UI.SkillDesc.GetMonTypeLine", ::D2Client::UI::SkillDesc::d2lua_ov_3641, 4, "pn", "D2MonTypeTxt"),
+    D2LUA_OV(3642, "D2Client.UI.SkillDesc.SKILLDESC_FormatItemStatLine", ::D2Client::UI::SkillDesc::d2lua_ov_3642, 4, "vwpnnn", "D2UnitStrc|uint16_t"),
+    D2LUA_OV(3643, "D2Client.UI.SkillDesc.DamageToUndeadText", ::D2Client::UI::SkillDesc::d2lua_ov_3643, 4, "vwpn", "D2UnitStrc|short"),
+    D2LUA_OV(3644, "D2Client.UI.SkillDesc.SKILLDESC_BuildStatListDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3644, 4, "vwpp", "D2UnitStrc|D2StatListExStrc|int"),
+    D2LUA_OV(3645, "D2Client.UI.SkillDesc.SKILLDESC_CalcStatGroupValue", ::D2Client::UI::SkillDesc::d2lua_ov_3645, 4, "nnpwn", "D2ItemStatCostTxt|D2UnitStrc"),
+    D2LUA_OV(3646, "D2Client.UI.SkillDesc.SKILLDESC_CalcStatGroupMinMax", ::D2Client::UI::SkillDesc::d2lua_ov_3646, 4, "nwpnnpp", "D2UnitStrc|D2StatListExStrc|D2ItemStatCostTxt|BOOL"),
+    D2LUA_OV(3647, "D2Client.UI.SkillDesc.ItemStatCost_DescFunc_DGrpFunc", ::D2Client::UI::SkillDesc::d2lua_ov_3647, 4, "nwpnnnp", "D2UnitStrc|D2StatListExStrc|uint16_t"),
+    D2LUA_OV(3648, "D2Client.UI.SkillDesc.Unreferenced_004e5a10", ::D2Client::UI::SkillDesc::d2lua_ov_3648, 4, "nn", ""),
+    D2LUA_OV(3649, "D2Client.UI.SkillDesc.SKILLDESC_BuildStatDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3649, 4, "nnpp", "uint16_t|int"),
+    D2LUA_OV(3650, "D2Client.UI.SkillDesc.SKILLDESC_BuildChargeSkillDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3650, 4, "vwpp", "D2UnitStrc|uint16_t|D2SkillChargeDescStrc"),
+    D2LUA_OV(3651, "D2Client.UI.SkillDesc.SKILLDESC_BuildStatBuffDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3651, 4, "vwpnnnnnn", "D2UnitStrc|uint16_t"),
+    D2LUA_OV(3652, "D2Client.UI.SkillDesc.SKILLDESC_AppendStatBuffText", ::D2Client::UI::SkillDesc::d2lua_ov_3652, 4, "vwpnnp", "D2UnitStrc|uint16_t|uint16_t"),
+    D2LUA_OV(3653, "D2Client.UI.SkillDesc.SKILLDESC_AppendItemBuffText", ::D2Client::UI::SkillDesc::d2lua_ov_3653, 4, "vwwpn", "D2UnitStrc|D2UnitStrc|uint16_t"),
+    D2LUA_OV(3654, "D2Client.UI.SkillDesc.SKILLDESC_AppendSetBonusTextByStateValue", ::D2Client::UI::SkillDesc::d2lua_ov_3654, 4, "vwwpn", "D2UnitStrc|D2UnitStrc|uint16_t"),
+    D2LUA_OV(3655, "D2Client.UI.SkillDesc.SKILLDESC_FormatMagicPrefixDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3655, 4, "vwpnpnp", "D2UnitStrc|D2GemsTxt|uint16_t|uint16_t"),
+    D2LUA_OV(3656, "D2Client.UI.SkillDesc.SKILLDESC_FormatMagicSuffixDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3656, 4, "vwpnpnp", "D2UnitStrc|D2GemsTxt|uint16_t|uint16_t"),
+    D2LUA_OV(3657, "D2Client.UI.SkillDesc.SKILLDESC_BuildMagicAffixDesc", ::D2Client::UI::SkillDesc::d2lua_ov_3657, 4, "vwpn", "D2UnitStrc|uint16_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_mods = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

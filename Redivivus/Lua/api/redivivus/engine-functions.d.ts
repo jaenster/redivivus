@@ -3229,6 +3229,7 @@ export interface NS_D2Client_UI_Hireables<T extends Tier> {
     readonly "FreeHireablesList": EngineFunction<(this: void) => void>;
     readonly "GetAndDrawHirelingName": EngineFunction<(this: void, nX: number, nY: number, nPetType: number) => void>;
     readonly "GetRosterIcon": EngineFunction<(this: void, pUnit: U<T> | undefined, nSkillId: number, pRosterGUID: P<T, "int32_t"> | undefined, pFlagOut: P<T, "uint32_t"> | undefined) => P<T, "DC6"> | undefined>;
+    readonly "HIREABLES_GetPetTypeTxtCount": EngineFunction<(this: void) => number>;
     readonly "HIREABLE_IsNotInMercPurchaseMode": EngineFunction<(this: void) => number>;
     readonly "HIRELING_DrawGenericPetIcon": EngineFunction<(this: void, pUnit: U<T> | undefined, pnX: P<T, "int"> | undefined, pnYToggle: P<T, "int"> | undefined, nPetType: number, pnY: P<T, "int"> | undefined) => number>;
     readonly "HIRELING_DrawPetIcon": EngineFunction<(this: void, pUnit: U<T> | undefined, nX: P<T, "int"> | undefined, pnYToggle: P<T, "int"> | undefined, nPetType: number, nY: P<T, "int"> | undefined) => number>;

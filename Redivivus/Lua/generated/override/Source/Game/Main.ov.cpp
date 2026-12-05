@@ -4,158 +4,158 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Game::Main { constexpr auto d2lua_ov_13633 = &MISC_OperatorNewShim; }
+namespace Game::Main { constexpr auto d2lua_ov_13634 = &MISC_OperatorNewShim; }
 #if !D2_MAC_CARBON
-namespace Game::Main { constexpr auto d2lua_ov_13634 = &MISC_GetD2IniPath; }
-#endif
-#if !D2_MAC_CARBON
-namespace Game::Main { constexpr auto d2lua_ov_13635 = &MISC_GetValueFromD2Ini; }
-#endif
-namespace Game::Main { constexpr auto d2lua_ov_13636 = &Unreferenced_00405550; }
-namespace Game::Main { constexpr auto d2lua_ov_13637 = &INI_FindConfigValueIndex; }
-namespace Game::Main { constexpr auto d2lua_ov_13638 = &INI_IsDelimiterChar; }
-namespace Game::Main { constexpr auto d2lua_ov_13639 = &INI_StripDelimiters; }
-namespace Game::Main { constexpr auto d2lua_ov_13640 = &INI_ParseCommandLineArg; }
-namespace Game::Main { constexpr auto d2lua_ov_13641 = &CloseDiablo; }
-namespace Game::Main { constexpr auto d2lua_ov_13642 = &MISC_ParseCommandLineAndPutIntoD2IniData; }
-namespace Game::Main { constexpr auto d2lua_ov_13643 = &MISC_InitD2IniAndIgnorelist; }
-namespace Game::Main { constexpr auto d2lua_ov_13644 = &ApplicationRunCurrentMode; }
-namespace Game::Main { constexpr auto d2lua_ov_13645 = &SystemSurvey_WriteProductLanugageToLocaleFile; }
-namespace Game::Main { constexpr auto d2lua_ov_13646 = &ApplicationMain; }
-namespace Game::Main { constexpr auto d2lua_ov_13647 = &ReturnTrue; }
-namespace Game::Main { constexpr auto d2lua_ov_13648 = &D2INIT_CheckCommandLineOrLoadItFromRegistry; }
-#if defined(_WIN32)
-namespace Game::Main { constexpr auto d2lua_ov_13649 = &CreateRegedit; }
-#endif
-#if defined(_WIN32)
-namespace Game::Main { constexpr auto d2lua_ov_13650 = &ERRORMANAGER_TryGetProcAddress; }
-#endif
-#if defined(_WIN32)
-namespace Game::Main { constexpr auto d2lua_ov_13651 = &LIB_LoadAdvapi32; }
+namespace Game::Main { constexpr auto d2lua_ov_13635 = &MISC_GetD2IniPath; }
 #endif
 #if !D2_MAC_CARBON
-namespace Game::Main { constexpr auto d2lua_ov_13652 = &CLIENT_CheckIfApplicationModeIsInCommandLineAndSetItToArgument; }
+namespace Game::Main { constexpr auto d2lua_ov_13636 = &MISC_GetValueFromD2Ini; }
+#endif
+namespace Game::Main { constexpr auto d2lua_ov_13637 = &Unreferenced_00405550; }
+namespace Game::Main { constexpr auto d2lua_ov_13638 = &INI_FindConfigValueIndex; }
+namespace Game::Main { constexpr auto d2lua_ov_13639 = &INI_IsDelimiterChar; }
+namespace Game::Main { constexpr auto d2lua_ov_13640 = &INI_StripDelimiters; }
+namespace Game::Main { constexpr auto d2lua_ov_13641 = &INI_ParseCommandLineArg; }
+namespace Game::Main { constexpr auto d2lua_ov_13642 = &CloseDiablo; }
+namespace Game::Main { constexpr auto d2lua_ov_13643 = &MISC_ParseCommandLineAndPutIntoD2IniData; }
+namespace Game::Main { constexpr auto d2lua_ov_13644 = &MISC_InitD2IniAndIgnorelist; }
+namespace Game::Main { constexpr auto d2lua_ov_13645 = &ApplicationRunCurrentMode; }
+namespace Game::Main { constexpr auto d2lua_ov_13646 = &SystemSurvey_WriteProductLanugageToLocaleFile; }
+namespace Game::Main { constexpr auto d2lua_ov_13647 = &ApplicationMain; }
+namespace Game::Main { constexpr auto d2lua_ov_13648 = &ReturnTrue; }
+namespace Game::Main { constexpr auto d2lua_ov_13649 = &D2INIT_CheckCommandLineOrLoadItFromRegistry; }
+#if defined(_WIN32)
+namespace Game::Main { constexpr auto d2lua_ov_13650 = &CreateRegedit; }
 #endif
 #if defined(_WIN32)
-namespace Game::Main { constexpr auto d2lua_ov_13653 = &ERRORMANAGER_ServiceControlHandler; }
+namespace Game::Main { constexpr auto d2lua_ov_13651 = &ERRORMANAGER_TryGetProcAddress; }
 #endif
 #if defined(_WIN32)
-namespace Game::Main { constexpr auto d2lua_ov_13654 = &Unreferenced_00406470; }
+namespace Game::Main { constexpr auto d2lua_ov_13652 = &LIB_LoadAdvapi32; }
 #endif
 #if !D2_MAC_CARBON
-namespace Game::Main { constexpr auto d2lua_ov_13655 = &PreInitApplication; }
+namespace Game::Main { constexpr auto d2lua_ov_13653 = &CLIENT_CheckIfApplicationModeIsInCommandLineAndSetItToArgument; }
 #endif
 #if defined(_WIN32)
-namespace Game::Main { constexpr auto d2lua_ov_13656 = static_cast<void (__stdcall *)(DWORD, LPSTR *)>(&main); }
+namespace Game::Main { constexpr auto d2lua_ov_13654 = &ERRORMANAGER_ServiceControlHandler; }
 #endif
 #if defined(_WIN32)
-namespace Game::Main { constexpr auto d2lua_ov_13657 = &StartDiablo2ServerAsService; }
+namespace Game::Main { constexpr auto d2lua_ov_13655 = &Unreferenced_00406470; }
+#endif
+#if !D2_MAC_CARBON
+namespace Game::Main { constexpr auto d2lua_ov_13656 = &PreInitApplication; }
 #endif
 #if defined(_WIN32)
-namespace Game::Main { constexpr auto d2lua_ov_13658 = &WinMain; }
+namespace Game::Main { constexpr auto d2lua_ov_13657 = static_cast<void (__stdcall *)(DWORD, LPSTR *)>(&main); }
+#endif
+#if defined(_WIN32)
+namespace Game::Main { constexpr auto d2lua_ov_13658 = &StartDiablo2ServerAsService; }
+#endif
+#if defined(_WIN32)
+namespace Game::Main { constexpr auto d2lua_ov_13659 = &WinMain; }
 #endif
 
-D2LUA_OV_CHECK("Game.Main.MISC_OperatorNewShim", ::Game::Main::d2lua_ov_13633, "pn");
+D2LUA_OV_CHECK("Game.Main.MISC_OperatorNewShim", ::Game::Main::d2lua_ov_13634, "pn");
 #if !D2_MAC_CARBON
-D2LUA_OV_CHECK("Game.Main.MISC_GetD2IniPath", ::Game::Main::d2lua_ov_13634, "vp");
-#endif
-#if !D2_MAC_CARBON
-D2LUA_OV_CHECK("Game.Main.MISC_GetValueFromD2Ini", ::Game::Main::d2lua_ov_13635, "vp");
-#endif
-D2LUA_OV_CHECK("Game.Main.Unreferenced_00405550", ::Game::Main::d2lua_ov_13636, "vp");
-D2LUA_OV_CHECK("Game.Main.INI_FindConfigValueIndex", ::Game::Main::d2lua_ov_13637, "np");
-D2LUA_OV_CHECK("Game.Main.INI_IsDelimiterChar", ::Game::Main::d2lua_ov_13638, "nn");
-D2LUA_OV_CHECK("Game.Main.INI_StripDelimiters", ::Game::Main::d2lua_ov_13639, "vp");
-D2LUA_OV_CHECK("Game.Main.INI_ParseCommandLineArg", ::Game::Main::d2lua_ov_13640, "nppp");
-D2LUA_OV_CHECK("Game.Main.CloseDiablo", ::Game::Main::d2lua_ov_13641, "v");
-D2LUA_OV_CHECK("Game.Main.MISC_ParseCommandLineAndPutIntoD2IniData", ::Game::Main::d2lua_ov_13642, "vpp");
-D2LUA_OV_CHECK("Game.Main.MISC_InitD2IniAndIgnorelist", ::Game::Main::d2lua_ov_13643, "vpp");
-D2LUA_OV_CHECK("Game.Main.ApplicationRunCurrentMode", ::Game::Main::d2lua_ov_13644, "np");
-D2LUA_OV_CHECK("Game.Main.SystemSurvey_WriteProductLanugageToLocaleFile", ::Game::Main::d2lua_ov_13645, "v");
-D2LUA_OV_CHECK("Game.Main.ApplicationMain", ::Game::Main::d2lua_ov_13646, "nppn");
-D2LUA_OV_CHECK("Game.Main.ReturnTrue", ::Game::Main::d2lua_ov_13647, "n");
-D2LUA_OV_CHECK("Game.Main.D2INIT_CheckCommandLineOrLoadItFromRegistry", ::Game::Main::d2lua_ov_13648, "vp");
-#if defined(_WIN32)
-D2LUA_OV_CHECK("Game.Main.CreateRegedit", ::Game::Main::d2lua_ov_13649, "v");
-#endif
-#if defined(_WIN32)
-D2LUA_OV_CHECK("Game.Main.ERRORMANAGER_TryGetProcAddress", ::Game::Main::d2lua_ov_13650, "nppp");
-#endif
-#if defined(_WIN32)
-D2LUA_OV_CHECK("Game.Main.LIB_LoadAdvapi32", ::Game::Main::d2lua_ov_13651, "n");
+D2LUA_OV_CHECK("Game.Main.MISC_GetD2IniPath", ::Game::Main::d2lua_ov_13635, "vp");
 #endif
 #if !D2_MAC_CARBON
-D2LUA_OV_CHECK("Game.Main.CLIENT_CheckIfApplicationModeIsInCommandLineAndSetItToArgument", ::Game::Main::d2lua_ov_13652, "npp");
+D2LUA_OV_CHECK("Game.Main.MISC_GetValueFromD2Ini", ::Game::Main::d2lua_ov_13636, "vp");
+#endif
+D2LUA_OV_CHECK("Game.Main.Unreferenced_00405550", ::Game::Main::d2lua_ov_13637, "vp");
+D2LUA_OV_CHECK("Game.Main.INI_FindConfigValueIndex", ::Game::Main::d2lua_ov_13638, "np");
+D2LUA_OV_CHECK("Game.Main.INI_IsDelimiterChar", ::Game::Main::d2lua_ov_13639, "nn");
+D2LUA_OV_CHECK("Game.Main.INI_StripDelimiters", ::Game::Main::d2lua_ov_13640, "vp");
+D2LUA_OV_CHECK("Game.Main.INI_ParseCommandLineArg", ::Game::Main::d2lua_ov_13641, "nppp");
+D2LUA_OV_CHECK("Game.Main.CloseDiablo", ::Game::Main::d2lua_ov_13642, "v");
+D2LUA_OV_CHECK("Game.Main.MISC_ParseCommandLineAndPutIntoD2IniData", ::Game::Main::d2lua_ov_13643, "vpp");
+D2LUA_OV_CHECK("Game.Main.MISC_InitD2IniAndIgnorelist", ::Game::Main::d2lua_ov_13644, "vpp");
+D2LUA_OV_CHECK("Game.Main.ApplicationRunCurrentMode", ::Game::Main::d2lua_ov_13645, "np");
+D2LUA_OV_CHECK("Game.Main.SystemSurvey_WriteProductLanugageToLocaleFile", ::Game::Main::d2lua_ov_13646, "v");
+D2LUA_OV_CHECK("Game.Main.ApplicationMain", ::Game::Main::d2lua_ov_13647, "nppn");
+D2LUA_OV_CHECK("Game.Main.ReturnTrue", ::Game::Main::d2lua_ov_13648, "n");
+D2LUA_OV_CHECK("Game.Main.D2INIT_CheckCommandLineOrLoadItFromRegistry", ::Game::Main::d2lua_ov_13649, "vp");
+#if defined(_WIN32)
+D2LUA_OV_CHECK("Game.Main.CreateRegedit", ::Game::Main::d2lua_ov_13650, "v");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Game.Main.ERRORMANAGER_ServiceControlHandler", ::Game::Main::d2lua_ov_13653, "vn");
+D2LUA_OV_CHECK("Game.Main.ERRORMANAGER_TryGetProcAddress", ::Game::Main::d2lua_ov_13651, "nppp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Game.Main.Unreferenced_00406470", ::Game::Main::d2lua_ov_13654, "npp");
+D2LUA_OV_CHECK("Game.Main.LIB_LoadAdvapi32", ::Game::Main::d2lua_ov_13652, "n");
 #endif
 #if !D2_MAC_CARBON
-D2LUA_OV_CHECK("Game.Main.PreInitApplication", ::Game::Main::d2lua_ov_13655, "vnp");
+D2LUA_OV_CHECK("Game.Main.CLIENT_CheckIfApplicationModeIsInCommandLineAndSetItToArgument", ::Game::Main::d2lua_ov_13653, "npp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Game.Main.main", ::Game::Main::d2lua_ov_13656, "vnp");
+D2LUA_OV_CHECK("Game.Main.ERRORMANAGER_ServiceControlHandler", ::Game::Main::d2lua_ov_13654, "vn");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Game.Main.StartDiablo2ServerAsService", ::Game::Main::d2lua_ov_13657, "n");
+D2LUA_OV_CHECK("Game.Main.Unreferenced_00406470", ::Game::Main::d2lua_ov_13655, "npp");
+#endif
+#if !D2_MAC_CARBON
+D2LUA_OV_CHECK("Game.Main.PreInitApplication", ::Game::Main::d2lua_ov_13656, "vnp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Game.Main.WinMain", ::Game::Main::d2lua_ov_13658, "npppn");
+D2LUA_OV_CHECK("Game.Main.main", ::Game::Main::d2lua_ov_13657, "vnp");
+#endif
+#if defined(_WIN32)
+D2LUA_OV_CHECK("Game.Main.StartDiablo2ServerAsService", ::Game::Main::d2lua_ov_13658, "n");
+#endif
+#if defined(_WIN32)
+D2LUA_OV_CHECK("Game.Main.WinMain", ::Game::Main::d2lua_ov_13659, "npppn");
 #endif
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13633, "Game.Main.MISC_OperatorNewShim", ::Game::Main::d2lua_ov_13633, 4, "pn", "void"),
+    D2LUA_OV(13634, "Game.Main.MISC_OperatorNewShim", ::Game::Main::d2lua_ov_13634, 4, "pn", "void"),
 #if !D2_MAC_CARBON
-    D2LUA_OV(13634, "Game.Main.MISC_GetD2IniPath", ::Game::Main::d2lua_ov_13634, 4, "vp", "char"),
-#endif
-#if !D2_MAC_CARBON
-    D2LUA_OV(13635, "Game.Main.MISC_GetValueFromD2Ini", ::Game::Main::d2lua_ov_13635, 4, "vp", "D2IniConfigStrc"),
-#endif
-    D2LUA_OV(13636, "Game.Main.Unreferenced_00405550", ::Game::Main::d2lua_ov_13636, 4, "vp", "char"),
-    D2LUA_OV(13637, "Game.Main.INI_FindConfigValueIndex", ::Game::Main::d2lua_ov_13637, 4, "np", "uint8_t"),
-    D2LUA_OV(13638, "Game.Main.INI_IsDelimiterChar", ::Game::Main::d2lua_ov_13638, 4, "nn", ""),
-    D2LUA_OV(13639, "Game.Main.INI_StripDelimiters", ::Game::Main::d2lua_ov_13639, 4, "vp", "char"),
-    D2LUA_OV(13640, "Game.Main.INI_ParseCommandLineArg", ::Game::Main::d2lua_ov_13640, 4, "nppp", "uint8_t|char|char"),
-    D2LUA_OV(13641, "Game.Main.CloseDiablo", ::Game::Main::d2lua_ov_13641, 4, "v", ""),
-    D2LUA_OV(13642, "Game.Main.MISC_ParseCommandLineAndPutIntoD2IniData", ::Game::Main::d2lua_ov_13642, 4, "vpp", "char|D2IniConfigStrc"),
-    D2LUA_OV(13643, "Game.Main.MISC_InitD2IniAndIgnorelist", ::Game::Main::d2lua_ov_13643, 4, "vpp", "D2IniConfigStrc|char"),
-    D2LUA_OV(13644, "Game.Main.ApplicationRunCurrentMode", ::Game::Main::d2lua_ov_13644, 4, "np", "D2IniConfigStrc"),
-    D2LUA_OV(13645, "Game.Main.SystemSurvey_WriteProductLanugageToLocaleFile", ::Game::Main::d2lua_ov_13645, 4, "v", ""),
-    D2LUA_OV(13646, "Game.Main.ApplicationMain", ::Game::Main::d2lua_ov_13646, 4, "nppn", "HINSTANCE|D2IniConfigStrc"),
-    D2LUA_OV(13647, "Game.Main.ReturnTrue", ::Game::Main::d2lua_ov_13647, 4, "n", ""),
-    D2LUA_OV(13648, "Game.Main.D2INIT_CheckCommandLineOrLoadItFromRegistry", ::Game::Main::d2lua_ov_13648, 4, "vp", "char"),
-#if defined(_WIN32)
-    D2LUA_OV(13649, "Game.Main.CreateRegedit", ::Game::Main::d2lua_ov_13649, 4, "v", ""),
-#endif
-#if defined(_WIN32)
-    D2LUA_OV(13650, "Game.Main.ERRORMANAGER_TryGetProcAddress", ::Game::Main::d2lua_ov_13650, 4, "nppp", "HMODULE|FARPROC|LPCSTR"),
-#endif
-#if defined(_WIN32)
-    D2LUA_OV(13651, "Game.Main.LIB_LoadAdvapi32", ::Game::Main::d2lua_ov_13651, 4, "n", ""),
+    D2LUA_OV(13635, "Game.Main.MISC_GetD2IniPath", ::Game::Main::d2lua_ov_13635, 4, "vp", "char"),
 #endif
 #if !D2_MAC_CARBON
-    D2LUA_OV(13652, "Game.Main.CLIENT_CheckIfApplicationModeIsInCommandLineAndSetItToArgument", ::Game::Main::d2lua_ov_13652, 4, "npp", "eD2ApplicationMode|char"),
+    D2LUA_OV(13636, "Game.Main.MISC_GetValueFromD2Ini", ::Game::Main::d2lua_ov_13636, 4, "vp", "D2IniConfigStrc"),
+#endif
+    D2LUA_OV(13637, "Game.Main.Unreferenced_00405550", ::Game::Main::d2lua_ov_13637, 4, "vp", "char"),
+    D2LUA_OV(13638, "Game.Main.INI_FindConfigValueIndex", ::Game::Main::d2lua_ov_13638, 4, "np", "uint8_t"),
+    D2LUA_OV(13639, "Game.Main.INI_IsDelimiterChar", ::Game::Main::d2lua_ov_13639, 4, "nn", ""),
+    D2LUA_OV(13640, "Game.Main.INI_StripDelimiters", ::Game::Main::d2lua_ov_13640, 4, "vp", "char"),
+    D2LUA_OV(13641, "Game.Main.INI_ParseCommandLineArg", ::Game::Main::d2lua_ov_13641, 4, "nppp", "uint8_t|char|char"),
+    D2LUA_OV(13642, "Game.Main.CloseDiablo", ::Game::Main::d2lua_ov_13642, 4, "v", ""),
+    D2LUA_OV(13643, "Game.Main.MISC_ParseCommandLineAndPutIntoD2IniData", ::Game::Main::d2lua_ov_13643, 4, "vpp", "char|D2IniConfigStrc"),
+    D2LUA_OV(13644, "Game.Main.MISC_InitD2IniAndIgnorelist", ::Game::Main::d2lua_ov_13644, 4, "vpp", "D2IniConfigStrc|char"),
+    D2LUA_OV(13645, "Game.Main.ApplicationRunCurrentMode", ::Game::Main::d2lua_ov_13645, 4, "np", "D2IniConfigStrc"),
+    D2LUA_OV(13646, "Game.Main.SystemSurvey_WriteProductLanugageToLocaleFile", ::Game::Main::d2lua_ov_13646, 4, "v", ""),
+    D2LUA_OV(13647, "Game.Main.ApplicationMain", ::Game::Main::d2lua_ov_13647, 4, "nppn", "HINSTANCE|D2IniConfigStrc"),
+    D2LUA_OV(13648, "Game.Main.ReturnTrue", ::Game::Main::d2lua_ov_13648, 4, "n", ""),
+    D2LUA_OV(13649, "Game.Main.D2INIT_CheckCommandLineOrLoadItFromRegistry", ::Game::Main::d2lua_ov_13649, 4, "vp", "char"),
+#if defined(_WIN32)
+    D2LUA_OV(13650, "Game.Main.CreateRegedit", ::Game::Main::d2lua_ov_13650, 4, "v", ""),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13653, "Game.Main.ERRORMANAGER_ServiceControlHandler", ::Game::Main::d2lua_ov_13653, 4, "vn", ""),
+    D2LUA_OV(13651, "Game.Main.ERRORMANAGER_TryGetProcAddress", ::Game::Main::d2lua_ov_13651, 4, "nppp", "HMODULE|FARPROC|LPCSTR"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13654, "Game.Main.Unreferenced_00406470", ::Game::Main::d2lua_ov_13654, 4, "npp", "SC_HANDLE|SC_HANDLE"),
+    D2LUA_OV(13652, "Game.Main.LIB_LoadAdvapi32", ::Game::Main::d2lua_ov_13652, 4, "n", ""),
 #endif
 #if !D2_MAC_CARBON
-    D2LUA_OV(13655, "Game.Main.PreInitApplication", ::Game::Main::d2lua_ov_13655, 4, "vnp", "char"),
+    D2LUA_OV(13653, "Game.Main.CLIENT_CheckIfApplicationModeIsInCommandLineAndSetItToArgument", ::Game::Main::d2lua_ov_13653, 4, "npp", "eD2ApplicationMode|char"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13656, "Game.Main.main", ::Game::Main::d2lua_ov_13656, 4, "vnp", "LPSTR"),
+    D2LUA_OV(13654, "Game.Main.ERRORMANAGER_ServiceControlHandler", ::Game::Main::d2lua_ov_13654, 4, "vn", ""),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13657, "Game.Main.StartDiablo2ServerAsService", ::Game::Main::d2lua_ov_13657, 4, "n", ""),
+    D2LUA_OV(13655, "Game.Main.Unreferenced_00406470", ::Game::Main::d2lua_ov_13655, 4, "npp", "SC_HANDLE|SC_HANDLE"),
+#endif
+#if !D2_MAC_CARBON
+    D2LUA_OV(13656, "Game.Main.PreInitApplication", ::Game::Main::d2lua_ov_13656, 4, "vnp", "char"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13658, "Game.Main.WinMain", ::Game::Main::d2lua_ov_13658, 4, "npppn", "HINSTANCE|HINSTANCE|LPSTR"),
+    D2LUA_OV(13657, "Game.Main.main", ::Game::Main::d2lua_ov_13657, 4, "vnp", "LPSTR"),
+#endif
+#if defined(_WIN32)
+    D2LUA_OV(13658, "Game.Main.StartDiablo2ServerAsService", ::Game::Main::d2lua_ov_13658, 4, "n", ""),
+#endif
+#if defined(_WIN32)
+    D2LUA_OV(13659, "Game.Main.WinMain", ::Game::Main::d2lua_ov_13659, 4, "npppn", "HINSTANCE|HINSTANCE|LPSTR"),
 #endif
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
