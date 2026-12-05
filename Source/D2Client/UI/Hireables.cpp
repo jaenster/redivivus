@@ -48,11 +48,25 @@ bool HealthBarColorsInitialized = 0; D2_GLOBAL_GUARD(HealthBarColorsInitialized,
 static int gnHireIconDrawX = 0; D2_STATIC_GUARD(gnHireIconDrawX, "gnHireIconDrawX");
 static uint32_t gnHireIconDrawY = 0; D2_STATIC_GUARD(gnHireIconDrawY, "gnHireIconDrawY");
 static uint32_t gnHireIconHoverX = 0; D2_STATIC_GUARD(gnHireIconHoverX, "gnHireIconHoverX");
-uint32_t gnHireIconHoverY = 0; D2_GLOBAL_GUARD(gnHireIconHoverY, "gnHireIconHoverY");
+static uint32_t gnHireIconHoverY = 0; D2_STATIC_GUARD(gnHireIconHoverY, "gnHireIconHoverY");
 static uint8_t gbHireIconsVisible = 0; D2_STATIC_GUARD(gbHireIconsVisible, "gbHireIconsVisible");
 static uint32_t gnHireIconHoverIndex = 0; D2_STATIC_GUARD(gnHireIconHoverIndex, "gnHireIconHoverIndex");
 
 namespace D2Client::UI::Hireables {
+
+// The hireling icon's hit test: every edge inclusive.
+static inline BOOL HIRELING_IsPointInBox(int nX, int nY, int nLeft, int nRight, int nTop, int nBottom) {
+    return nX >= nLeft && nX <= nRight && nY >= nTop && nY <= nBottom;
+}
+
+// Whether the mouse of a message is over the mercenary icon, with the hireling icons shown.
+// 00492bd0 is the out-of-line copy, with no callers; the hireling icon's mouse handlers expand it,
+// and the Mac calls it.
+D2_INLINE BOOL __fastcall HIREABLES_IsMouseOverMercIcon(D2UIMouseMsgStrc * pMsg) {
+    const int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
+    const int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+    return gnHireDisplayMode != 2 && HIRELING_IsPointInBox(nMouseX, nMouseY, gnHireIconDrawX, gnHireIconDrawX + 0x2e, 0x18, 0x18 + 0x24);
+}
 
 uint32_t __stdcall HIREABLE_IsNotInMercPurchaseMode() {
     return (uint32_t)(gnHireDisplayMode != 2);
@@ -434,11 +448,6 @@ int32_t __stdcall UI_CheckItemCanEquipToHireling(int32_t bPlaySound) {
     return bCanEquip;
 }
 
-// The hireling icon's hit test: every edge inclusive.
-static inline BOOL HIRELING_IsPointInBox(int nX, int nY, int nLeft, int nRight, int nTop, int nBottom) {
-    return nX >= nLeft && nX <= nRight && nY >= nTop && nY <= nBottom;
-}
-
 // 1.14d mac: 000a9d80
 void __stdcall INPUT_HireableHireClick(D2UIMouseMsgStrc * pMsg) {
     BOOL bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
@@ -446,11 +455,8 @@ void __stdcall INPUT_HireableHireClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    const int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    const int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     pMsg->bHandled = 0;
-    const BOOL bOnIcon = gnHireDisplayMode != 2 && HIRELING_IsPointInBox(nMouseX, nMouseY, gnHireIconDrawX, gnHireIconDrawX + 0x2e, 0x18, 0x18 + 0x24);
-    if (!bOnIcon) {
+    if (!HIREABLES_IsMouseOverMercIcon(pMsg)) {
       gnHireIconHoverIndex = 0;
       return;
     }
@@ -473,12 +479,9 @@ void __stdcall UI_HandleHirelingTooltipHoverTimer(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    const int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    const int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     pMsg->bHandled = 0;
     gnHireIconHoverY = 0;
-    const BOOL bOnIcon = gnHireDisplayMode != 2 && HIRELING_IsPointInBox(nMouseX, nMouseY, gnHireIconDrawX, gnHireIconDrawX + 0x2e, 0x18, 0x18 + 0x24);
-    if (!bOnIcon) {
+    if (!HIREABLES_IsMouseOverMercIcon(pMsg)) {
       gnHireIconHoverX = 0;
       gnHireIconHoverIndex = 0;
       return;
@@ -549,10 +552,8 @@ void __stdcall INPUT_HireableLongPress(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     pMsg->bHandled = 0;
-    if (gnHireDisplayMode == 2 || nMouseX < gnHireIconDrawX || nMouseX > gnHireIconDrawX + 0x2e || nMouseY < 0x18 || nMouseY > 0x3c) {
+    if (!HIREABLES_IsMouseOverMercIcon(pMsg)) {
       gnHireIconHoverIndex = 0;
       return;
     }
