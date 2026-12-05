@@ -4,6 +4,7 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
+namespace Fog::Memory { constexpr auto d2lua_ov_13236 = &BitLength; }
 namespace Fog::Memory { constexpr auto d2lua_ov_13237 = &ComputeSizeClassIndex; }
 namespace Fog::Memory { constexpr auto d2lua_ov_13238 = &GetPoolBlockSize; }
 namespace Fog::Memory { constexpr auto d2lua_ov_13239 = &FindFirstFreeBit; }
@@ -42,6 +43,7 @@ namespace Fog::Memory { constexpr auto d2lua_ov_13263 = &AllocServerMemory; }
 namespace Fog::Memory { constexpr auto d2lua_ov_13264 = &FreeServerMemory; }
 namespace Fog::Memory { constexpr auto d2lua_ov_13265 = &ReAllocServerMemory; }
 
+D2LUA_OV_CHECK("Fog.Memory.BitLength", ::Fog::Memory::d2lua_ov_13236, "nn");
 D2LUA_OV_CHECK("Fog.Memory.ComputeSizeClassIndex", ::Fog::Memory::d2lua_ov_13237, "nn");
 D2LUA_OV_CHECK("Fog.Memory.GetPoolBlockSize", ::Fog::Memory::d2lua_ov_13238, "nn");
 D2LUA_OV_CHECK("Fog.Memory.FindFirstFreeBit", ::Fog::Memory::d2lua_ov_13239, "nn");
@@ -82,8 +84,9 @@ D2LUA_OV_CHECK("Fog.Memory.ReAllocServerMemory", ::Fog::Memory::d2lua_ov_13265, 
 
 static const D2LuaOvEntry s_aEntries[] = {
 #if defined(_WIN32)
-    D2LUA_OV_REFUSED(13236, "Fog.Memory.OutOfMemoryHandler", nullptr, 6, "vp", 1),
+    D2LUA_OV_REFUSED(13235, "Fog.Memory.OutOfMemoryHandler", nullptr, 6, "vp", 1),
 #endif
+    D2LUA_OV(13236, "Fog.Memory.BitLength", ::Fog::Memory::d2lua_ov_13236, 6, "nn", ""),
     D2LUA_OV(13237, "Fog.Memory.ComputeSizeClassIndex", ::Fog::Memory::d2lua_ov_13237, 6, "nn", ""),
     D2LUA_OV(13238, "Fog.Memory.GetPoolBlockSize", ::Fog::Memory::d2lua_ov_13238, 6, "nn", ""),
     D2LUA_OV(13239, "Fog.Memory.FindFirstFreeBit", ::Fog::Memory::d2lua_ov_13239, 6, "nn", ""),

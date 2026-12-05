@@ -14547,7 +14547,6 @@ export interface NS_Fog<T extends Tier> {
     readonly "Skills": NS_Fog_Skills<T>;
     readonly "Source": NS_Fog_Source<T>;
     readonly "Src": NS_Fog_Src<T>;
-    readonly "BitScanReverse": EngineFunction<(this: void, dwBits: number) => number>;
     readonly "D2CheckExpansionGame": EngineFunction<(this: void) => number>;
     readonly "FOG_GetAsyncFileCount_ReturnZero": EngineFunction<(this: void) => number>;
     readonly "FOG_GetAsyncFileCount_ReturnZero_Unref_0040a070": EngineFunction<(this: void) => number>;
@@ -14701,6 +14700,7 @@ export interface NS_Fog_Memory<T extends Tier> {
     readonly "AllocClientMemory": EngineFunction<(this: void, nAllocSize: number, szFile: P<T, "char"> | undefined, nLine: number, nNull: number) => P<T, "void"> | undefined>;
     readonly "AllocServerMemory": EngineFunction<(this: void, pPoolManagerStrc: P<T, "D2PoolManagerStrc"> | undefined, nSize: number, szFile: P<T, "char"> | undefined, nLine: number, nNull: number) => P<T, "void"> | undefined>;
     readonly "AllocatePoolBlock": EngineFunction<(this: void, pPool: P<T, "D2PoolStrc"> | undefined, nManager: P<T, "D2PoolManagerStrc"> | undefined) => P<T, "LPVOID"> | undefined>;
+    readonly "BitLength": EngineFunction<(this: void, nValue: number) => number>;
     readonly "ComputeSizeClassIndex": EngineFunction<(this: void, nSize: number) => number>;
     readonly "FOG_SetServerMemHeap": EngineFunction<(this: void, pfnFunc: P<T, "pfnBlizzardError"> | undefined) => void>;
     readonly "FindBlockContainingAddress": EngineFunction<(this: void, nAddress: P<T, "void"> | undefined, nManager: P<T, "D2PoolManagerStrc"> | undefined) => P<T, "D2PoolBlockStrc"> | undefined>;
