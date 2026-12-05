@@ -2285,6 +2285,13 @@ D2_INLINE int __fastcall COMCALLBACK_LookupCDKeyChar(uint8_t chKey) {
     return (char)gaBnetCdKeyCharDecodeTable[chKey];
 }
 
+// The value of a hex digit, either case.
+// 004497d0 is the out-of-line copy, with no callers; COMCALLBACK_DetectCDKeyInMessage expands it.
+D2_INLINE int __fastcall COMCALLBACK_HexDigitValue(char cHexDigit) {
+    char cLower = (char)tolower((int)cHexDigit);
+    return cLower >= 'a' ? cLower - 0x57 : cLower - 0x30;
+}
+
 // 1.14d mac: 002dca5f
 void __fastcall COMCALLBACK_RemoveUserFromList(char * nStrBase, uint32_t * pnCarryMask) {
     uint32_t nBitMask = 1;
@@ -2329,8 +2336,7 @@ BOOL __fastcall COMCALLBACK_DetectCDKeyInMessage(char * szChatText, uint32_t * p
     uint32_t nHash = 3;
     uint32_t nIdx = 0;
     do {
-      char cLower = (char)tolower((int)(char)abKeyBuf[nIdx]);
-      nHash += nHash * 2 ^ (cLower >= 'a' ? cLower - 0x57 : cLower - 0x30);
+      nHash += nHash * 2 ^ COMCALLBACK_HexDigitValue((char)abKeyBuf[nIdx]);
       nIdx++;
     } while (nIdx < 0x10);
 
