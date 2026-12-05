@@ -2279,6 +2279,12 @@ BOOL __fastcall COMCALLBACK_HandleJoinedChannel(uint32_t dwCbArg1, uint32_t dwCb
     return 1;
 }
 
+// The value of a CD-key character, -1 for a character a key cannot hold.
+// 004497c0 is the out-of-line copy, with no callers; COMCALLBACK_RemoveUserFromList expands it.
+D2_INLINE int __fastcall COMCALLBACK_LookupCDKeyChar(uint8_t chKey) {
+    return (char)gaBnetCdKeyCharDecodeTable[chKey];
+}
+
 // 1.14d mac: 002dca5f
 void __fastcall COMCALLBACK_RemoveUserFromList(char * nStrBase, uint32_t * pnCarryMask) {
     uint32_t nBitMask = 1;
@@ -2286,7 +2292,7 @@ void __fastcall COMCALLBACK_RemoveUserFromList(char * nStrBase, uint32_t * pnCar
     uint8_t* pbHexPair = (uint8_t*)(nStrBase + 1);
     int nByteCount = 8;
     do {
-      uint32_t nSum = (char)gaBnetCdKeyCharDecodeTable[pbHexPair[-1]] * 0x18 + (char)gaBnetCdKeyCharDecodeTable[*pbHexPair];
+      uint32_t nSum = COMCALLBACK_LookupCDKeyChar(pbHexPair[-1]) * 0x18 + COMCALLBACK_LookupCDKeyChar(*pbHexPair);
       if (nSum >= 0x100) {
         nSum -= 0x100;
         *pnCarryMask |= nBitMask;
