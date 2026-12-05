@@ -238,53 +238,34 @@ typedef void (__stdcall *fnBinkFrameCallback)();
 namespace D2Glide { namespace Renderer { namespace Glide {
 
 int32_t __fastcall RENDERER_GLIDE_InitDebugFont(FxU32 dwTexMemStart, int32_t nTexMemAlignment) {
-    int nCopyCount;
-    uint32_t* pDstTexel;
-    void* nGlyphTexBase;
-    GrChipID_t tmu;
-    uint32_t nSizeMask = nTexMemAlignment - 1;
+    const uint32_t nSizeMask = nTexMemAlignment - 1;
     int nTexStride = 0x80;
     if (nSizeMask & 0x80) {
       nTexStride = (nSizeMask | 0x80) + 1;
     }
+
+    const int nTotalSize = nTexStride * 0x60;
     if (dwTexMemStart & nSizeMask) {
       dwTexMemStart = (nSizeMask | dwTexMemStart) + 1;
     }
 
-    uint32_t* pTexBuf = (uint32_t*)D2_ALLOC_AT(0x80, ".\\Src\\glDebugFont.cpp", 0x62);
-    int nGlyphOffset = 0;
-    uint32_t* pTexStartAddr = gaGlideDebugFontTexStartAddrs;
+    void* pTexBuf = D2_ALLOC_AT(DEBUG_GLYPH_WIDTH * DEBUG_GLYPH_HEIGHT, ".\\Src\\glDebugFont.cpp", 0x62);
     gTexInfoDebugFontGlide.data = pTexBuf;
-    FxU32 nTexAddress = dwTexMemStart;
-    do {
-      uint32_t* pSrcTexel;
-      nGlyphTexBase = gpGlideDebugFontTexture;
-      *pTexStartAddr = nTexAddress;
-      tmu = gnGlideDebugFontTMU;
-      pSrcTexel = (uint32_t*)(nGlyphOffset + (char*)nGlyphTexBase);
-      pDstTexel = pTexBuf;
-      for (nCopyCount = 0x20; nCopyCount; nCopyCount--) {
-        *pDstTexel = *pSrcTexel;
-        pSrcTexel++;
-        pDstTexel++;
-      }
-
-      (*GLIDEDLL_grTexDownloadMipMap_16)(tmu, *pTexStartAddr, 3, &gTexInfoDebugFontGlide);
-      nTexAddress += nTexStride;
-      nGlyphOffset += 0x80;
-      pTexStartAddr++;
-    } while ((intptr_t)pTexStartAddr < (intptr_t)((char*)&gaGlideDebugFontTexStartAddrs + sizeof(gaGlideDebugFontTexStartAddrs)));
+    for (int nGlyph = 0; nGlyph < (int)_countof(gaGlideDebugFontTexStartAddrs); ++nGlyph) {
+      gaGlideDebugFontTexStartAddrs[nGlyph] = dwTexMemStart;
+      memcpy(pTexBuf, (uint8_t*)gpGlideDebugFontTexture + nGlyph * (DEBUG_GLYPH_WIDTH * DEBUG_GLYPH_HEIGHT), DEBUG_GLYPH_WIDTH * DEBUG_GLYPH_HEIGHT);
+      (*GLIDEDLL_grTexDownloadMipMap_16)(gnGlideDebugFontTMU, gaGlideDebugFontTexStartAddrs[nGlyph], 3, &gTexInfoDebugFontGlide);
+      dwTexMemStart += nTexStride;
+    }
 
     D2_FREE_AT(pTexBuf, ".\\Src\\glDebugFont.cpp", 0x70);
     gaGlideDebugFontVertices[0].fX = 0.0;
     gaGlideDebugFontVertices[0].fY = 0.0;
-    gaGlideDebugFontVertices[0].fOOW = 1.0;
     gaGlideDebugFontVertices[0].dwColor = -1;
+    gaGlideDebugFontVertices[0].fOOW = 1.0;
     gaGlideDebugFontVertices[1].fOOW = 1.0;
     gaGlideDebugFontVertices[1].dwColor = -1;
-    gaGlideDebugFontVertices[2].dwColor = -1;
     gaGlideDebugFontVertices[0].fS = 0.0;
-    gaGlideDebugFontVertices[3].dwColor = -1;
     gaGlideDebugFontVertices[0].fT = 0.0;
     gaGlideDebugFontVertices[1].fX = 0.0;
     gaGlideDebugFontVertices[1].fY = 0.0;
@@ -292,15 +273,17 @@ int32_t __fastcall RENDERER_GLIDE_InitDebugFont(FxU32 dwTexMemStart, int32_t nTe
     gaGlideDebugFontVertices[1].fT = 256.0;
     gaGlideDebugFontVertices[2].fX = 0.0;
     gaGlideDebugFontVertices[2].fY = 0.0;
+    gaGlideDebugFontVertices[2].dwColor = -1;
     gaGlideDebugFontVertices[2].fOOW = 1.0;
     gaGlideDebugFontVertices[2].fS = 128.0;
     gaGlideDebugFontVertices[3].fS = 128.0;
     gaGlideDebugFontVertices[2].fT = 256.0;
     gaGlideDebugFontVertices[3].fX = 0.0;
     gaGlideDebugFontVertices[3].fY = 0.0;
+    gaGlideDebugFontVertices[3].dwColor = -1;
     gaGlideDebugFontVertices[3].fT = 0.0;
     gaGlideDebugFontVertices[3].fOOW = 1.0;
-    return nTexStride * 0x60;
+    return nTotalSize;
 }
 
 void __stdcall RENDERER_GLIDE_GenerateDebugFont() {

@@ -38,7 +38,7 @@ void __stdcall RENDERER_D3D_InitPerspectiveTransformTable() {
       } else {
         nClampedZ = 2999;
       }
-      g_aPerspectiveZDivisionTable[i] = (uint32_t)(0x2ee000 / (nClampedZ - 3000));
+      g_aPerspectiveZDivisionTable[i] = 0x2ee000 / (nClampedZ - 3000);
       nZ++;
     }
 
@@ -69,22 +69,21 @@ void __fastcall AdjustPerspectivePosition(int nPosX, int nPosY, int nBais, int *
 }
 
 void __fastcall PerspectiveScalePosition(int nPosX, int nPosY, int nAngle, int * pXAdjust, int * pYAdjust, BOOL bOrder) {
-    int nIsoY = (nPosY - gnPerspectiveScaleZ) * 0x18 >> 0x10;
-    int nIsoX = (nPosX - gnPerspectiveScaleY) * 0x18 >> 0x10;
-    int nIsoDepth = nIsoY + nIsoX;
-    int nZTableIndex = nIsoDepth * 0x9c9b8 >> 0x14;
-    uint32_t uZPerspectiveScale = g_aPerspectiveZDivisionTable[nZTableIndex - 0x1000U & 0x1fff];
-    int nRawYOffset = nIsoDepth * -0x5a800 >> 10;
-    *pXAdjust = ((int)((nIsoY - nIsoX) * uZPerspectiveScale * 0x2d4) >> 0x14) + RENDERER_nWindowWidth / 2;
-    int nYAdjust = (int)(uZPerspectiveScale * nRawYOffset) >> 0x14;
-    *pYAdjust = RENDERER_nWindowHeight / 2 - 0x10 + nYAdjust;
-    int nScaleDelta = nYAdjust - ((int)((nRawYOffset + 0x37400) * g_aPerspectiveZDivisionTable[nZTableIndex - 0xf80U & 0x1fff]) >> 0x14);
+    const int nIsoX = (nPosX - gnPerspectiveScaleY) * 0x18 >> 0x10;
+    const int nIsoY = (nPosY - gnPerspectiveScaleZ) * 0x18 >> 0x10;
+    const int nIsoDepth = (nIsoY + nIsoX) * 0x2d4;
+    const int nRawYOffset = nIsoDepth * -0x200 >> 10;
+    const int nZTableIndex = nIsoDepth * 0x376 >> 0x14;
+    const int nZPerspectiveScale = g_aPerspectiveZDivisionTable[nZTableIndex - 0x1000 & 0x1fff];
+    const int nYAdjust = nRawYOffset * nZPerspectiveScale >> 0x14;
+    *pXAdjust = ((nIsoY - nIsoX) * nZPerspectiveScale * 0x2d4 >> 0x14) + RENDERER_nWindowWidth / 2;
+    *pYAdjust = RENDERER_nWindowHeight / 2 + nYAdjust - 0x10;
+    const int nScaleDelta = nYAdjust - ((nRawYOffset + 0x37400) * g_aPerspectiveZDivisionTable[nZTableIndex - 0xf80 & 0x1fff] >> 0x14);
     if (bOrder) {
       g_aSmackerSurfaceArray = nScaleDelta * 0x4cc >> 10;
-      return;
+    } else {
+      g_aSmackerSurfaceArray = nScaleDelta * 0x466 >> 10;
     }
-
-    g_aSmackerSurfaceArray = nScaleDelta * 0x466 >> 10;
 }
 
 void __fastcall SetDefaultPerspectiveFactor() {
