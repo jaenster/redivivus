@@ -1790,6 +1790,11 @@ void __stdcall FreeAutoMapLvlTbls() {
     pAutoMapLvlTbls = 0;
 }
 
+// The number of LvlPrest.txt records. 0061c530 has no callers.
+int Unreferenced_0061c530() {
+    return ITEMS::Items::sgptDataTable->nTxtLvlPrestSize;
+}
+
 } // namespace D2Common::DATATBLS::LvlTbls
 
 // =============================================================================
