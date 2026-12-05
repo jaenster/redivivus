@@ -46,7 +46,6 @@ float __stdcall MATH_sinTable_f32_Lookup(uint32_t findex);
 void __fastcall THREADING_DeleteCriticalSection_Thunk(void * pElement);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
-int32_t __fastcall BitScanReverse(uint32_t dwBits);
 void __stdcall Return_Unref_00409c70();
 void __stdcall Return_Unref_0040a030();
 int32_t __stdcall FOG_GetAsyncFileCount_ReturnZero_Unref_0040a070();
