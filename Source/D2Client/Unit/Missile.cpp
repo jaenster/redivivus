@@ -6071,17 +6071,9 @@ void __fastcall MISSILE_CltDoFn19_FrozenOrb(D2UnitStrc * pUnit) {
 // Client-side per-frame tick for a curving/spiraling missile (e.g. Guided Arrow style). Every CltParam2 frames while remaining frames < CltParam1, recomputes the midpoint between the missile's stored target deltas and the unit's current position, updates SP1 to the new waypoint, recalculates the path, and stores the updated direction offsets. Falls through to CltDoFunc_001 for normal movement; removes the missile client-side if the txt record is invalid.
 // 1.14d mac: 0010a529
 void __fastcall MISSILE_CltDoFn20_FrozenOrbNova(D2UnitStrc * pUnit) {
-    D2MissilesTxt* pMissileTxt;
-    int32_t nFrameInterval;
-    int32_t nTargetYDelta;
-    int nTargetY;
-    int nTargetX;
-    int nSpawnInterval;
-    int nMissileId;
-    short int nY;
-    pMissileTxt = 0;
+    D2MissilesTxt* pMissileTxt = 0;
     if (pUnit) {
-      nMissileId = pUnit->nClassId;
+      int nMissileId = pUnit->nClassId;
       pMissileTxt = nMissileId >= 0 && nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId : nullptr;
     }
     if (!pMissileTxt) {
@@ -6089,28 +6081,20 @@ void __fastcall MISSILE_CltDoFn20_FrozenOrbNova(D2UnitStrc * pUnit) {
       return;
     }
 
-    if (pMissileTxt->CltParam2 < 1) {
-      nSpawnInterval = 1;
-    } else {
-      nSpawnInterval = pMissileTxt->CltParam2;
-    }
-
-    nFrameInterval = D2Common::Units::Missile::GetRemainingFrames(pUnit);
-    if (nFrameInterval < pMissileTxt->CltParam1 && !(nFrameInterval % nSpawnInterval)) {
-      nFrameInterval = D2Common::Units::Missile::GetTargetX(pUnit);
-      nTargetYDelta = D2Common::Units::Missile::GetTargetY(pUnit);
-      nTargetX = (-nTargetYDelta + nFrameInterval) / 2;
-      nTargetY = (nFrameInterval + nTargetYDelta) / 2;
-      nFrameInterval = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      nY = (short int)nFrameInterval + (short int)nTargetY;
-      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nTargetX, nY);
+    int nSpawnInterval = pMissileTxt->CltParam2 < 1 ? 1 : pMissileTxt->CltParam2;
+    int nFrame = D2Common::Units::Missile::GetRemainingFrames(pUnit);
+    if (nFrame < pMissileTxt->CltParam1 && !(nFrame % nSpawnInterval)) {
+      int nTargetX = D2Common::Units::Missile::GetTargetX(pUnit);
+      int nTargetY = D2Common::Units::Missile::GetTargetY(pUnit);
+      int nOffsetX = (nTargetX - nTargetY) / 2;
+      int nOffsetY = (nTargetX + nTargetY) / 2;
+      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nOffsetX, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nOffsetY);
       D2Common::PATH::DynamicPath::PATH_CalculatePath(pUnit->pPath.pDynamicPath, pUnit, 0);
-      D2Common::Units::Missile::SetTargetX(pUnit, nTargetX);
-      D2Common::Units::Missile::SetTargetY(pUnit, nTargetY);
+      D2Common::Units::Missile::SetTargetX(pUnit, nOffsetX);
+      D2Common::Units::Missile::SetTargetY(pUnit, nOffsetY);
     }
 
     MISSILE_CltDoFn01_BasicMissile(pUnit);
-    return;
 }
 
 // Client-side per-frame do-function for missile type 021. On the first frame (TargetX==0), spawns a CltSubMissile1 child missile at a seeded random offset within +/-CltParam1 tiles of the owner, storing the chosen X/Y offsets into the child's TargetX/Y; if both offsets are zero a non-zero fallback is forced. Decrements TargetX each frame as a countdown, then delegates movement to Missiles_CltDoFunc_001. Removes the missile client-side if the TXT record or sub-missile index is invalid.
