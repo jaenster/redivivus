@@ -1720,11 +1720,7 @@ bool __stdcall QUESTLOG_IsPointInQuestLog(int32_t nX, int32_t nY) {
     int nLeft = gaQuestLogPanelRects[nDrawPos].nLeft + (nBorderType == 2 ? (ui::ScreenSizeX - 0x280) / 2 : 0);
     int nTop = gaQuestLogPanelRects[nDrawPos].nTop + Inv::ScreenSizeY - 0x1e0;
     int nRight = gaQuestLogPanelRects[nDrawPos].nRight + (nBorderType == 2 ? (ui::ScreenSizeX - 0x280) / 2 : 0);
-    if (nX > nLeft && nX < nRight && nY > nTop && nY < gaQuestLogPanelRects[nDrawPos].nBottom + Inv::ScreenSizeY - 0x1e0) {
-      return true;
-    }
-
-    return false;
+    return nX > nLeft && nX < nRight && nY > nTop && nY < gaQuestLogPanelRects[nDrawPos].nBottom + Inv::ScreenSizeY - 0x1e0;
 }
 
 // 1.14d mac: 000d8201

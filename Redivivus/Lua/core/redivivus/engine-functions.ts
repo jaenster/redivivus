@@ -2116,7 +2116,7 @@ export interface NS_D2Client_GAME_Select<T extends Tier> {
     readonly "SELECT_InitConstants": EngineFunction<(this: void) => void>;
     readonly "SELECT_IsDoorBlockingUnit": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "SELECT_IsUnitBehindDoor": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
-    readonly "SELECT_IsWarpDoubleClicked": EngineFunction<(this: void, dwUnused: number, nClick1X: number, pUnit: U<T> | undefined, nClick1Y: number, nClick2X: number, nClick2Y: number, pnDoubleClickState: P<T, "int"> | undefined, pUnit2: U<T> | undefined) => number>;
+    readonly "SELECT_IsWarpDoubleClicked": EngineFunction<(this: void, nClick1X: number, pUnit: U<T> | undefined, nClick1Y: number, nClick2X: number, nClick2Y: number, pnDoubleClickState: P<T, "int"> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "SELECT_ScreenToWorldCoords": EngineFunction<(this: void, pnX: P<T, "int"> | undefined, pnY: P<T, "int"> | undefined) => void>;
     readonly "SELECT_SetExclusionRect": EngineFunction<(this: void, pRect: P<T, "RECT"> | undefined) => void>;
     readonly "SELECT_SetPetSeedTimestamp": EngineFunction<(this: void, bEnabled: U<T> | undefined, pUnit: U<T> | undefined, nTimestamp: number) => void>;
