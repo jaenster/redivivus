@@ -1061,6 +1061,23 @@ static void __stdcall COMCALLBACK_AppendChatWithUser(char * szUsername, char * s
     ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszMain, nColor);
 }
 
+// The user's place in the channel list order: operator 4, speaker 3, admin 2, else the squelch bit.
+// 00446d30 is the out-of-line copy, with no callers; COMCALLBACK_UpdateChannelUserList expands it
+// twice, as the Mac (002d4bac) does.
+static D2_INLINE uint32_t COMCALLBACK_GetUserSortRank(D2ChannelUserStrc * pUser) {
+    uint32_t dwFlags = pUser->nStatusFlags;
+    if (dwFlags & 2) {
+      return 4;
+    }
+    if (dwFlags & 8) {
+      return 3;
+    }
+    if (dwFlags & 1) {
+      return 2;
+    }
+    return (uint32_t)(uint8_t)dwFlags >> 2 & 1;
+}
+
 // 1.14d mac: 002d4bac
 void __stdcall COMCALLBACK_UpdateChannelUserList() {
     bool bSignedGreaterOrEqual2;
@@ -1088,20 +1105,7 @@ void __stdcall COMCALLBACK_UpdateChannelUserList() {
       gpChannelUserListHead->pNext = 0;
       sort_next_user:
       if (pCurUser) {
-        dwCompFlags = pCurUser->nStatusFlags;
-        if (dwCompFlags & 2) {
-          nUserIndex = 4;
-        } else {
-          if (dwCompFlags & 8) {
-            nUserIndex = 3;
-          } else {
-            if (dwCompFlags & 1) {
-              nUserIndex = 2;
-            } else {
-              nUserIndex = (uint32_t)(uint8_t)dwCompFlags >> 2 & 1;
-            }
-          }
-        }
+        nUserIndex = COMCALLBACK_GetUserSortRank(pCurUser);
 
         pPrevNode = 0;
         bInserted = false;
@@ -1314,20 +1318,7 @@ void __stdcall COMCALLBACK_UpdateChannelUserList() {
         goto sort_next_user;
       }
 
-      dwCompFlags = pScanNode->nStatusFlags;
-      if (dwCompFlags & 2) {
-        dwCompFlags = 4;
-      } else {
-        if (dwCompFlags & 8) {
-          dwCompFlags = 3;
-        } else {
-          if (dwCompFlags & 1) {
-            dwCompFlags = 2;
-          } else {
-            dwCompFlags = (uint32_t)(uint8_t)dwCompFlags >> 2 & 1;
-          }
-        }
-      }
+      dwCompFlags = COMCALLBACK_GetUserSortRank(pScanNode);
       if (dwCompFlags < (uint32_t)nUserIndex) {
         pCurUser = pSortNode->pNext;
         pSortNode->pNext = pScanNode;
@@ -2375,5 +2366,6 @@ int __fastcall COMCALLBACK_CompareUserNames(char * szName1, char * szName2) {
 }
 #endif
 
+static void * keep_00446d30 = (0 ? (COMCALLBACK_GetUserSortRank(*(D2ChannelUserStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00449320 = (0 ? (COMCALLBACK_AddChannelUserEntry(*(char * *)0, *(uint32_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 } // namespace D2Multi::ComCallback
