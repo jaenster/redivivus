@@ -65,6 +65,26 @@
       "namespace": "Fog::Src::Excel"
     },
     {
+      "name": "EXCEL_HashBucket",
+      "address": "006bce00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006bce00"
+        }
+      ],
+      "namespace": "Fog::Src::Excel",
+      "calledFunctions": [
+        "EXCEL_HashBucket"
+      ],
+      "paramStorage": [
+        [
+          "nHashKey",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "FOG_ParseBinField",
       "address": "006bce20",
       "lines": [
