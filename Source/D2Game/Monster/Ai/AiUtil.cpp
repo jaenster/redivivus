@@ -247,6 +247,16 @@ using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimModeInline;
 
+// The spawn room's coord list MONSTER_SetSpawnCoordList stored on a monster, or null.
+// 005dc360 is the out-of-line copy, with no callers; MONSTERAI_FindBestTarget expands it.
+D2_INLINE D2RoomCoordListStrc * __fastcall MONSTER_GetSpawnCoordList(D2UnitStrc * pUnit) {
+    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+      return (D2RoomCoordListStrc*)pUnit->pUnitData.pUnitDataMonster->pVision;
+    }
+
+    return nullptr;
+}
+
 // Computes the weighted Chebyshev distance between two units, supporting both dynamic-path (moving) and static-path (object/warp) unit types. Reads X/Y coords via path accessors, takes abs(dx) and abs(dy), subtracts pUnit's size in both axes (clamped to 0), then returns (max + 2*min) / 2 — the standard D2 diagonal-weighted tile metric. Used by monster AI to range-check targets.
 // 1.14d mac: 001a5190 D2Game::Monster::AI::GetDistance
 int32_t __fastcall GetDistance(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
@@ -1493,11 +1503,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc
       } else {
         bNeedLOS = (int32_t)!((uint8_t)pMonsterAiGeneral->nAiFlags >> 3 & 1);
         if ((GetTypeInline(pUnit)) == UNIT_MONSTER) {
-          if (pUnit->pUnitData.pUnitDataMonster) {
-            pbVision = (D2RoomCoordListStrc*)pUnit->pUnitData.pUnitDataMonster->pVision;
-          } else {
-            pbVision = nullptr;
-          }
+          pbVision = MONSTER_GetSpawnCoordList(pUnit);
           if (bNeedLOS && pbVision) {
             nLastAttackerFlag = pbVision->nRoomActive;
             bNeedLOS = (int32_t)!nLastAttackerFlag;
