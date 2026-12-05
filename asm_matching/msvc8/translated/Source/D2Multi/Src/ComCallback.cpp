@@ -432,8 +432,8 @@ static inline uint32_t COMCALLBACK_GetUserSortRank(D2ChannelUserStrc * pUser) {
 // Whether the portrait for a character class is male: the dead-hardcore ghost is 8 for a male and
 // 9 for a female class (Amazon, Sorceress, Assassin, and the female ghost portrait itself).
 // 00446d60 is the out-of-line copy, with no callers; COMCALLBACK_CreateChannelUser expands it, and
-// the Mac (002d71f4) expands it too. VC8 does not expand a plain inline switch in that caller.
-static D2_FORCEINLINE BOOL COMCALLBACK_IsMaleClass(int nClass) {
+// the Mac (002d71f4) expands it too.
+static D2_INLINE BOOL COMCALLBACK_IsMaleClass(int nClass) {
     switch (nClass) {
       case CLASS_AMAZON:
       case CLASS_SORCERESS:
