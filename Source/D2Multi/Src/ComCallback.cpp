@@ -774,6 +774,26 @@ static void COMCALLBACK_FormatChannelUserData(D2ChannelUserStrc * pChannelUser) 
     D2Win::Src::D2Comp::D2COMP_SetUnitDisplayStrings(pChannelUser->pComposite, wszDisplayName, wszClanNameW, wszRealmName, wszClanTag, (uint32_t)wCharLevel, nProductTag);
 }
 
+// The account part of a Battle.net user name "Character*Account": the text after the '*', or the whole name when it has none.
+static inline char* COMCALLBACK_GetAccountName(char* szUserName) {
+    char* szAccountName = strchr(szUserName, '*');
+    if (!szAccountName) {
+      szAccountName = szUserName;
+    } else {
+      szAccountName++;
+    }
+
+    return szAccountName;
+}
+
+// Compares the account parts of two Battle.net user names, as strcmp does.
+// 00447390 is the out-of-line copy, with no callers; COMCALLBACK_CreateChannelUserEntry and
+// COMCALLBACK_RemoveChannelUser expand it.
+static inline int COMCALLBACK_CompareAccountNames(char * szUserName, char * szOtherUserName) {
+    char* szAccountName = COMCALLBACK_GetAccountName(szUserName); // steer-ok: the copy strips the first name before the second
+    return strcmp(szAccountName, COMCALLBACK_GetAccountName(szOtherUserName));
+}
+
 // Adds or updates a channel user in gpChannelUserLinkedListHead sorted list. Allocates 0x48-byte node, copies username and raw BNet data. Updates existing entry if username matches.
 // 1.14d mac: 002d62e5
 void __fastcall COMCALLBACK_AddOrUpdateChannelUser(char * szUsername, uint8_t * pbRawData) {
@@ -1993,7 +2013,6 @@ D2ChannelUserStrc * __stdcall COMCALLBACK_CreateChannelUserEntry(char * szUserna
     uint8_t* pbScanName;
     D2ChannelUserStrc* pNewUser = gpChannelUserListHead;
     do {
-      char* pStar;
       if (!pNewUser) {
         pNewUser = D2_NEW_AT(D2ChannelUserStrc, ".\\Src\\ComCallback.cpp", 0x6d4);
         memset(pNewUser, 0, sizeof(*pNewUser));
@@ -2080,20 +2099,7 @@ D2ChannelUserStrc * __stdcall COMCALLBACK_CreateChannelUserEntry(char * szUserna
         return pNewUser;
       }
 
-      pszNameScan = pNewUser->szUsername;
-      pStar = strchr(pszNameScan, 0x2a);
-      if (pStar) {
-        pszNameScan = pStar + 1;
-      }
-
-      pStar = strchr(szUsername, 0x2a);
-      pbScanName = (uint8_t*)szUsername;
-      if (pStar) {
-        pbScanName = (uint8_t*)(pStar + 1);
-      }
-
-      nResult = strcmp(pszNameScan, (char*)pbScanName);
-      if (!nResult) {
+      if (!COMCALLBACK_CompareAccountNames(pNewUser->szUsername, szUsername)) {
         COMCALLBACK_AddUserToChannelList(pNewUser, dwStatusFlags, szUsername, (uint8_t*)pCharDataAndItems);
         return pNewUser;
       }
@@ -2135,18 +2141,6 @@ BOOL __fastcall COMCALLBACK_OnChannelUserJoinedCallback(uint32_t dwStatusFlags, 
     return 1;
 }
 
-// The account part of a Battle.net user name "Character*Account": the text after the '*', or the whole name when it has none.
-static inline char* COMCALLBACK_GetAccountName(char* szUserName) {
-    char* szAccountName = strchr(szUserName, '*');
-    if (!szAccountName) {
-      szAccountName = szUserName;
-    } else {
-      szAccountName++;
-    }
-
-    return szAccountName;
-}
-
 // Removes user from Battle.net channel list. Searches linked list for username match (strips clan tag *prefix for comparison), unlinks from list, displays "username has left the channel" message if gnNotifyEnabled flag set, clears channel view if was selected user, destroys character composite sprite, frees D2ChannelUserStrc memory, decrements global channel user count, formats updated channel title "Channel Name (N)" as Unicode, and refreshes UI. Returns after first match found.
 // 1.14d mac: 002d5a7a
 void __stdcall COMCALLBACK_RemoveChannelUser(char * szUsername) {
@@ -2155,8 +2149,7 @@ void __stdcall COMCALLBACK_RemoveChannelUser(char * szUsername) {
     D2ChannelUserStrc* pPreviousUser = nullptr;
     D2ChannelUserStrc* pUser = gpChannelUserListHead;
     while (pUser) {
-      char* szUserAccount = COMCALLBACK_GetAccountName(pUser->szUsername); // steer-ok: the original strips the list user's name before the name it is looking for
-      if (!strcmp(szUserAccount, COMCALLBACK_GetAccountName(szUsername))) {
+      if (!COMCALLBACK_CompareAccountNames(pUser->szUsername, szUsername)) {
         break;
       }
 
@@ -2400,4 +2393,5 @@ static void * keep_00446d00 = (0 ? (COMCALLBACK_StoreBannerText(*(char * *)0), (
 static void * keep_00446d60 = (0 ? (COMCALLBACK_IsMaleClass(*(int *)0), (void *)0) : (void *)0);
 static void * keep_00446d30 = (0 ? (COMCALLBACK_GetUserSortRank(*(D2ChannelUserStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00449320 = (0 ? (COMCALLBACK_AddChannelUserEntry(*(char * *)0, *(uint32_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_00447390 = (0 ? (COMCALLBACK_CompareAccountNames(*(char * *)0, *(char * *)0), (void *)0) : (void *)0);
 } // namespace D2Multi::ComCallback
