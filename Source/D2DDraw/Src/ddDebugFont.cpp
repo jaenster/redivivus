@@ -317,11 +317,9 @@ void __fastcall DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_
 }
 
 // DirectDraw renderer internal helpers for sprite visibility testing, clip rect computation, debug font rendering, shadow quality query, pixel/line drawing primitives, and smacker video frame blitting.
-void __fastcall RENDERER_DDRAW_DrawLine(POINT * pStartPoint, POINT * pEndPoint, BYTE nPaletteIndex) {
-    const int nStartX = pEndPoint->x;
-    const int nStartY = pEndPoint->y;
-    int nDeltaX = pStartPoint->x - nStartX;
-    int nDeltaY = pStartPoint->y - nStartY;
+static void __stdcall RENDERER_DDRAW_DrawLine(POINT * pStartPoint, POINT * pEndPoint, BYTE nPaletteIndex) {
+    int nDeltaX = pEndPoint->x - pStartPoint->x;
+    int nDeltaY = pEndPoint->y - pStartPoint->y;
     if (!nDeltaX && !nDeltaY) {
       return;
     }
@@ -335,9 +333,9 @@ void __fastcall RENDERER_DDRAW_DrawLine(POINT * pStartPoint, POINT * pEndPoint, 
     const int nStepX = (nDeltaX << 16) / nLineLength;
     const int nStepY = (nDeltaY << 16) / nLineLength;
     int nAccumulatorX = 0;
-    int nCurrentX = nStartX;
+    int nCurrentX = pStartPoint->x;
     int nAccumulatorY = 0;
-    int nCurrentY = nStartY;
+    int nCurrentY = pStartPoint->y;
     int nPixelsDrawn = 0;
 
     while (!(nCurrentY >= 0 && nCurrentY < RENDERER_nWindowHeight && nCurrentX >= 0 && nCurrentX < RENDERER_nWindowWidth)) {
@@ -422,10 +420,10 @@ void __fastcall DrawRect(RECT * pRect, BYTE nColor) {
     ptBottom.y = nBottom;
     ptLeft.x = pRect->left;
     ptLeft.y = pRect->top + (nHeight >> 1);
-    RENDERER_DDRAW_DrawLine(&ptRight, &ptTop, nColor);
-    RENDERER_DDRAW_DrawLine(&ptBottom, &ptRight, nColor);
-    RENDERER_DDRAW_DrawLine(&ptLeft, &ptBottom, nColor);
-    RENDERER_DDRAW_DrawLine(&ptTop, &ptLeft, nColor);
+    RENDERER_DDRAW_DrawLine(&ptTop, &ptRight, nColor);
+    RENDERER_DDRAW_DrawLine(&ptRight, &ptBottom, nColor);
+    RENDERER_DDRAW_DrawLine(&ptBottom, &ptLeft, nColor);
+    RENDERER_DDRAW_DrawLine(&ptLeft, &ptTop, nColor);
 }
 
 void __fastcall DrawRectEx(RECT * pRect, BYTE nColor) {
@@ -454,10 +452,10 @@ void __fastcall DrawRectEx(RECT * pRect, BYTE nColor) {
     aCorners[2].y = pRect->bottom;
     aCorners[0].x = nLeft;
     aCorners[0].y = pRect->bottom;
-    RENDERER_DDRAW_DrawLine(&aCorners[3], &aCorners[1], nColor);
-    RENDERER_DDRAW_DrawLine(&aCorners[2], &aCorners[3], nColor);
-    RENDERER_DDRAW_DrawLine(&aCorners[0], &aCorners[2], nColor);
-    RENDERER_DDRAW_DrawLine(&aCorners[1], &aCorners[0], nColor);
+    RENDERER_DDRAW_DrawLine(&aCorners[1], &aCorners[3], nColor);
+    RENDERER_DDRAW_DrawLine(&aCorners[3], &aCorners[2], nColor);
+    RENDERER_DDRAW_DrawLine(&aCorners[2], &aCorners[0], nColor);
+    RENDERER_DDRAW_DrawLine(&aCorners[0], &aCorners[1], nColor);
 }
 
 void __fastcall DrawSolidRect(RECT * pRect, BYTE nPaletteIndex) {

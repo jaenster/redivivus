@@ -813,8 +813,10 @@ void __stdcall MONSTER_GetSpawnParameters(D2UnitStrc * pUnit, int * pnMonId, uin
           *pnMonId = pfnCallback(pUnit);
         } else {
           *pnMonId = ValidateClassIdInline(MonsterUnitSkeleton1);
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 508);
-          exit(-1);
+          if (!pfnCallback) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 508);
+            exit(-1);
+          }
         }
         *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit) + 2;
         *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 2;

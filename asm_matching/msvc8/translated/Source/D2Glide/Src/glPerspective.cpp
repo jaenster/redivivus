@@ -232,6 +232,8 @@ typedef void (__fastcall *pfnLruFreeEntry)(void * pEntry);
 typedef void (__stdcall *fnBinkFrameCallback)();
 #endif
 
+static int32_t * gpPerspectiveLookupTable = 0; D2_STATIC_GUARD(gpPerspectiveLookupTable, "gpPerspectiveLookupTable");
+
 namespace D2Glide { namespace Renderer { namespace Glide {
 
 // @sourcefile .\Src\glPerspective.cpp
@@ -293,23 +295,21 @@ void __fastcall AdjustPerspectivePosition(int32_t nPosX, int32_t nPosY, int32_t 
 }
 
 void __fastcall PerspectiveScalePosition(int32_t nPosX, int32_t nPosY, int32_t nAngle, int * pXAdjust, int * pYAdjust, BOOL bOrder) {
-    int nDeltaY = (nPosY - gnGlidePerspectiveOriginY) * 0x18 >> 0x10;
-    int nDeltaX = (nPosX - gnGlidePerspectiveOriginX) * 0x18 >> 0x10;
-    int nPerspScale = nDeltaY + nDeltaX;
-    int nLookupIdx = nPerspScale * 0x9c9b8 >> 0x14;
-    int nPerspFactor = gpPerspectiveLookupTable[nLookupIdx - 0x1000U & 0x1fff];
-    int nScaledDepth = nPerspScale * -0x5a800 >> 10;
+    const int nDeltaX = (nPosX - gnGlidePerspectiveOriginX) * 0x18 >> 0x10;
+    const int nDeltaY = (nPosY - gnGlidePerspectiveOriginY) * 0x18 >> 0x10;
+    const int nDepthSum = (nDeltaY + nDeltaX) * 0x2d4;
+    const int nScaledDepth = nDepthSum * -0x200 >> 10;
+    const int nLookupIdx = nDepthSum * 0x376 >> 0x14;
+    const int nPerspFactor = gpPerspectiveLookupTable[nLookupIdx - 0x1000 & 0x1fff];
+    const int nYOffset = nScaledDepth * nPerspFactor >> 0x14;
     *pXAdjust = ((nDeltaY - nDeltaX) * nPerspFactor * 0x2d4 >> 0x14) + RENDERER_nWindowWidth / 2;
-    int32_t* pLookupTable = gpPerspectiveLookupTable;
-    nPerspScale = nPerspFactor * nScaledDepth >> 0x14;
-    *pYAdjust = RENDERER_nWindowHeight / 2 - 0x10 + nPerspScale;
-    nPerspScale -= (nScaledDepth + 0x37400) * pLookupTable[nLookupIdx - 0xf80U & 0x1fff] >> 0x14;
+    *pYAdjust = nYOffset + RENDERER_nWindowHeight / 2 - 0x10;
+    const int nScaleDelta = nYOffset - ((nScaledDepth + 0x37400) * gpPerspectiveLookupTable[nLookupIdx - 0xf80 & 0x1fff] >> 0x14);
     if (bOrder) {
-      gnGlidePerspectiveScale = nPerspScale * 0x4cc >> 10;
-      return;
+      gnGlidePerspectiveScale = nScaleDelta * 0x4cc >> 10;
+    } else {
+      gnGlidePerspectiveScale = nScaleDelta * 0x466 >> 10;
     }
-
-    gnGlidePerspectiveScale = nPerspScale * 0x466 >> 10;
 }
 
 void __fastcall SetDefaultPerspectiveFactor() {

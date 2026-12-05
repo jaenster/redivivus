@@ -6233,44 +6233,32 @@ uint32_t __fastcall MAINMENU_DetectDoubleClick(D2ControlMsg * pMsg) {
 
 // 1.14d mac: 002c5543
 void __stdcall UIMENU_ShowRealmNameOnButton() {
-    int i;
-    uint16_t awFormat[256];
-    uint16_t awGatewayW[256];
-    char szGateway[256];
-    uint16_t awButtonText[256];
     D2BNetGatewayAccessStr* pGateway = (D2BNetGatewayAccessStr*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
+    char szGateway[256];
     Storm::Source::SSTR::SStrCopy(szGateway, Bnclient::BNGatewayAccess::Name(pGateway, pGateway->nCurGatewayIdx), 0x100);
-    for (i = 0; i < (int)_countof(awGatewayW); i++) {
+
+    uint16_t awGatewayW[256];
+    for (int i = 0; i < (int)_countof(awGatewayW); i++) {
       awGatewayW[i] = L'\0';
     }
-
     D2Lang::UTF8_ConvertToWideChar(awGatewayW, szGateway, 0x100);
-    for (i = 0; i < (int)_countof(awFormat); i++) {
+
+    uint16_t awFormat[256];
+    for (int i = 0; i < (int)_countof(awFormat); i++) {
       awFormat[i] = L'\0';
     }
+    D2Lang::Unicode::UNISYS::STRING_CopyWideString(awFormat, D2Lang::StrTable::strtable::GetLocaleString(0x2b29));
 
-    uint16_t* pwScratch = D2Lang::StrTable::strtable::GetLocaleString(0x2b29);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(awFormat, pwScratch);
-    for (i = 0; i < (int)_countof(awButtonText); i++) {
+    uint16_t awButtonText[256];
+    for (int i = 0; i < (int)_countof(awButtonText); i++) {
       awButtonText[i] = L'\0';
     }
-
     memset(awButtonText, 0, 0x100);
     D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, awButtonText, awFormat, awGatewayW);
-    i = 0;
-    int32_t nLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awButtonText);
-    if (nLen > 0) {
-      uint16_t wCh;
-      do {
-        wCh = awButtonText[i];
-        if ((uint16_t)wCh < 0x100) {
-          wCh = D2Lang::Unicode::UNISYS::CharacterLookupTable[(uint16_t)wCh];
-        }
 
-        awButtonText[i] = wCh;
-        i++;
-        nLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awButtonText);
-      } while (i < nLen);
+    for (int i = 0; i < D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awButtonText); i++) {
+      const uint16_t wCh = awButtonText[i];
+      awButtonText[i] = wCh < 0x100 ? D2Lang::Unicode::UNISYS::CharacterLookupTable[wCh] : wCh;
     }
 
     D2Win::Src::D2WinButton::D2WINBUTTON_SetTextWithFont(gpCtlRealmNameButton, 10, awButtonText, 0);
