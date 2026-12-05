@@ -69,6 +69,17 @@ void __fastcall ANIMDATA_FreeAnimDataRecord(D2AnimDataStrc * pAnimData) {
     D2_FREE_POOL_AT(nullptr, pAnimData, ".\\DATATBLS\\AnimTbls.cpp", 0xbf);
 }
 
+// The AnimData hash bucket of a name: the low byte of the sum of its bytes.
+// 0066a870 is the out-of-line copy, with no callers; ANIMDATA_GetRecordByNameHash expands it.
+static inline int ANIMDATA_HashName(LPSTR szName) {
+    int nHashValue = 0;
+    for (uint8_t* pbCursor = (uint8_t*)szName; *pbCursor; pbCursor++) {
+      nHashValue += *pbCursor;
+    }
+
+    return nHashValue & 0xff;
+}
+
 // pdwName1 in EDI, pdwName2 in ESI: TRUE when both 8-byte names match as two dwords. Halts (AnimTbls.cpp lines 217/218, StringLength((LPCTSTR)pdwName2) <= 8) on a name longer than 8.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 static BOOL __stdcall ANIMDATA_CompareNames(uint32_t * pdwName1, uint32_t * pdwName2) {
@@ -106,25 +117,22 @@ static D2AnimDataRecordStrc * ANIMDATA_GetRecordByNameHash(LPSTR szCofName) {
     }
 
     D2AnimDataStrc* pAnimTbls = DataTbls::TXT_AnimTbls_Get();
-    uint32_t nHashValue = 0;
-    for (uint8_t* pbCursor = (uint8_t*)szCofName; *pbCursor; pbCursor++) {
-      nHashValue += *pbCursor;
-    }
-
-    int nRecordCount = pAnimTbls->pHashTable[nHashValue & 0xff]->nCount;
-    D2AnimDataRecordStrc* szRecordName = pAnimTbls->pHashTable[nHashValue & 0xff]->aRecords;
+    D2AnimDataBucketStrc* pBucket = pAnimTbls->pHashTable[ANIMDATA_HashName(szCofName)];
+    int nRecordCount = pBucket->nCount;
+    D2AnimDataRecordStrc* szRecordName = pBucket->aRecords;
+    uint32_t nNameLen;
     while (true) {
       if (nRecordCount <= 0) {
         return nullptr;
       }
 
-      nHashValue = D2Hell::SSTR_StringLength(szCofName);
-      if (nHashValue > 8) {
+      nNameLen = D2Hell::SSTR_StringLength(szCofName);
+      if (nNameLen > 8) {
         break;
       }
 
-      nHashValue = D2Hell::SSTR_StringLength(szRecordName->szAnimDataName);
-      if (nHashValue > 8) {
+      nNameLen = D2Hell::SSTR_StringLength(szRecordName->szAnimDataName);
+      if (nNameLen > 8) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda);
         exit(-1);
       }
@@ -202,5 +210,7 @@ BOOL __stdcall ANIMDATA_GetFramesSpeedAndTrigger(char * pszName, uint32_t * pnFr
 }
 
 static void * keep_0066a890 = (0 ? (ANIMDATA_CompareNames(*(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
+
+static void * keep_0066a870 = (0 ? (ANIMDATA_HashName(*(LPSTR *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::DATATBLS::AnimTbls
