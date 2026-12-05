@@ -131,6 +131,18 @@ void __thiscall ARCHIVE_UnlinkNode(StormLinkedListStrc * pThis, int * pNode) {
     ((StormLinkStrc*)pNode)->pNext = 0;
 }
 
+// The TSList constructor: an empty list with link offset 0; same code as SFile's TSList_Construct_00418640.
+// 0045bbc0 is an out-of-line COMDAT copy with no callers.
+StormLinkedListStrc * __fastcall Unreferenced_0045bbc0(StormLinkedListStrc * pList) {
+    StormLinkStrc* pSVar1 = &pList->head;
+    pSVar1->pPrevLink = 0;
+    pSVar1->pNext = 0;
+    pList->head.pPrevLink = pSVar1;
+    pList->nLinkOffset = 0;
+    pList->head.pNext = ~(uintptr_t)pSVar1;
+    return pList;
+}
+
 void __thiscall ARCHIVE_LinkNode(StormLinkedListStrc * pList, StormLinkStrc * pNode, int32_t nMode, StormLinkStrc * pTarget) {
     StormLinkStrc** pPrevLink;
     StormLinkStrc* pCurNode = pNode;
