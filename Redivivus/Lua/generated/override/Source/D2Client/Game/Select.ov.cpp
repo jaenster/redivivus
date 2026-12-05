@@ -33,7 +33,7 @@ D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_GetConstant13_Y", ::D2Client::GAME::
 D2LUA_OV_CHECK("D2Client.GAME.Select.SetSelectedUnit_I", ::D2Client::GAME::Select::d2lua_ov_1861, "vw");
 D2LUA_OV_CHECK("D2Client.GAME.Select.ClearSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_1862, "v");
 D2LUA_OV_CHECK("D2Client.GAME.Select.SetCanBeSelectedToFalse", ::D2Client::GAME::Select::d2lua_ov_1863, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_IsWarpDoubleClicked", ::D2Client::GAME::Select::d2lua_ov_1864, "nnnwnnnpw");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_IsWarpDoubleClicked", ::D2Client::GAME::Select::d2lua_ov_1864, "nnwnnnpw");
 D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_ScreenToWorldCoords", ::D2Client::GAME::Select::d2lua_ov_1865, "vpp");
 D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_HandleMouseInput", ::D2Client::GAME::Select::d2lua_ov_1866, "npp");
 D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_IsDoorBlockingUnit", ::D2Client::GAME::Select::d2lua_ov_1867, "nww");
@@ -58,7 +58,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(1861, "D2Client.GAME.Select.SetSelectedUnit_I", ::D2Client::GAME::Select::d2lua_ov_1861, 4, "vw", "D2UnitStrc"),
     D2LUA_OV(1862, "D2Client.GAME.Select.ClearSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_1862, 4, "v", ""),
     D2LUA_OV(1863, "D2Client.GAME.Select.SetCanBeSelectedToFalse", ::D2Client::GAME::Select::d2lua_ov_1863, 4, "v", ""),
-    D2LUA_OV(1864, "D2Client.GAME.Select.SELECT_IsWarpDoubleClicked", ::D2Client::GAME::Select::d2lua_ov_1864, 4, "nnnwnnnpw", "D2UnitStrc|int|D2UnitStrc"),
+    D2LUA_OV(1864, "D2Client.GAME.Select.SELECT_IsWarpDoubleClicked", ::D2Client::GAME::Select::d2lua_ov_1864, 4, "nnwnnnpw", "D2UnitStrc|int|D2UnitStrc"),
     D2LUA_OV(1865, "D2Client.GAME.Select.SELECT_ScreenToWorldCoords", ::D2Client::GAME::Select::d2lua_ov_1865, 4, "vpp", "int|int"),
     D2LUA_OV(1866, "D2Client.GAME.Select.SELECT_HandleMouseInput", ::D2Client::GAME::Select::d2lua_ov_1866, 4, "npp", "int|int"),
     D2LUA_OV(1867, "D2Client.GAME.Select.SELECT_IsDoorBlockingUnit", ::D2Client::GAME::Select::d2lua_ov_1867, 4, "nww", "D2UnitStrc|D2UnitStrc"),

@@ -770,12 +770,23 @@ BOOL __stdcall OOGUTIL_OnPressWaitInLineCancel(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// True when the character's progress bits (0x1f00) reach the classic or the expansion threshold.
-static inline BOOL OOGUTIL_HasProgress(eD2PlayerStatus wPlayerStatus, uint32_t nClassicThreshold, uint32_t nExpansionThreshold) {
+// True when the character's progress bits (0x1f00) open Nightmare: 0x500 for an expansion
+// character, 0x400 for a classic one. 00442a80 is the out-of-line copy, with no callers; the
+// game-list filters expand it, as the Mac does. Not file-static: the copy takes the status in ECX.
+D2_INLINE BOOL __fastcall OOGUTIL_CanJoinNightmare(eD2PlayerStatus wPlayerStatus) {
     if (wPlayerStatus & PLAYERSTATUS_Expansion) {
-      return (wPlayerStatus & 0x1f00u) >= nExpansionThreshold;
+      return (wPlayerStatus & 0x1f00u) >= 0x500;
     }
-    return (wPlayerStatus & 0x1f00u) >= nClassicThreshold;
+    return (wPlayerStatus & 0x1f00u) >= 0x400;
+}
+
+// True when the character's progress bits (0x1f00) open Hell: 0xa00 for an expansion character,
+// 0x800 for a classic one. 00442ab0 is the out-of-line copy, with no callers.
+D2_INLINE BOOL __fastcall OOGUTIL_CanJoinHell(eD2PlayerStatus wPlayerStatus) {
+    if (wPlayerStatus & PLAYERSTATUS_Expansion) {
+      return (wPlayerStatus & 0x1f00u) >= 0xa00;
+    }
+    return (wPlayerStatus & 0x1f00u) >= 0x800;
 }
 
 // 1.14d mac: 002da94c
@@ -790,8 +801,8 @@ int32_t __fastcall OOGUTIL_HandleGameListEntry(char * szText1, char * szText2, D
       dwFilterMin |= 8;
       dwFilterMax |= 8;
     }
-    if (!OOGUTIL_HasProgress(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus, 0x800, 0xa00)) {
-      if (OOGUTIL_HasProgress(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus, 0x400, 0x500)) {
+    if (!OOGUTIL_CanJoinHell(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus)) {
+      if (OOGUTIL_CanJoinNightmare(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus)) {
         dwFilterMax |= 2;
       } else {
         dwFilterMax |= 3;
@@ -1472,8 +1483,8 @@ void __stdcall OOGUTIL_RequestGameListFromServer() {
       dwFilterMin |= 8;
       dwFilterMax |= 8;
     }
-    if (!OOGUTIL_HasProgress(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus, 0x800, 0xa00)) {
-      if (OOGUTIL_HasProgress(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus, 0x400, 0x500)) {
+    if (!OOGUTIL_CanJoinHell(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus)) {
+      if (OOGUTIL_CanJoinNightmare(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus)) {
         dwFilterMax |= 2;
       } else {
         dwFilterMax |= 3;
