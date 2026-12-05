@@ -169,6 +169,17 @@ D2DrlgVertexStrc * __stdcall DRLGVER_CreateVerticesFromEdges(D2PoolManagerStrc *
     } while (true);
 }
 
+// Moves every vertex of the ring starting at pFirstVertex into room-relative coordinates.
+// 0067d030 is the out-of-line copy, with no callers; DRLGVER_CreateRoomVertices expands it.
+static inline void DRLGVER_MakeVerticesRelative(D2DrlgVertexStrc * pFirstVertex, D2DrlgCoordStrc * pDrlgCoord) {
+    D2DrlgVertexStrc* pVertex = pFirstVertex;
+    do {
+      pVertex->nPosX -= pDrlgCoord->nPosX;
+      pVertex->nPosY -= pDrlgCoord->nPosY;
+      pVertex = pVertex->pNext;
+    } while (pVertex != pFirstVertex);
+}
+
 // Allocates and chains four D2DrlgVertexStrc corner nodes for the given room coordinate rect (temporarily shrinking width/height by 1, restoring after), then calls DRLGVER_CreateVerticesFromEdges to insert edge-interior vertices. Normalises all vertex positions relative to the room origin. Used during DRLG Vers layout to build the vertex ring describing a room's boundary polygon.
 // @sourcefile .\DRLG\DrlgVer.cpp
 // 1.14d mac: 0015091a
@@ -206,13 +217,7 @@ void __fastcall DRLGVER_CreateRoomVertices(D2PoolManagerStrc * pMemory, D2DrlgVe
     pVertexNext->nPosY = pDrlgCoord->nPosY + pDrlgCoord->nHeight;
     pVertexNext->pNext = *ppVertices;
     DRLGVER_CreateVerticesFromEdges(pMemory, *ppVertices, pDrlgCoord, nDirection, pDrlgRoomData);
-    D2DrlgVertexStrc* pFirstVertex = *ppVertices;
-    pVertex = pFirstVertex;
-    do {
-      pVertex->nPosX -= pDrlgCoord->nPosX;
-      pVertex->nPosY -= pDrlgCoord->nPosY;
-      pVertex = pVertex->pNext;
-    } while (pVertex != pFirstVertex);
+    DRLGVER_MakeVerticesRelative(*ppVertices, pDrlgCoord);
 
     pDrlgCoord->nWidth++;
     pDrlgCoord->nHeight++;
@@ -280,6 +285,7 @@ void __fastcall GetCoordDiff(D2DrlgVertexStrc * pDrlgVertex, int * pDiffX, int *
     *pDiffY = 1;
 }
 
+static void * keep_0067d030 = (0 ? (DRLGVER_MakeVerticesRelative(*(D2DrlgVertexStrc * *)0, *(D2DrlgCoordStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0067ce00 = (0 ? (DRLGVER_SetVertexFlags(*(D2DrlgVertexStrc * *)0, *(int *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Drlg::DrlgVer
