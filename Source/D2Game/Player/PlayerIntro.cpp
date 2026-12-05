@@ -70,98 +70,44 @@ static int gaNPCSpokenBitIndexMap_1__0_[35][2] = { 0 }; D2_STATIC_GUARD(gaNPCSpo
 
 namespace D2Game::PLAYER::PlayerIntro {
 
-// 1.14d mac: 001fb649
-void __fastcall PLAYER_SetSpokenWithNPC(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t nMonStatsId) {
-    D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = D2Common::Units::GetPlayerData(pUnit)->pInteractedNPCs[pGame->nDifficulty];
-    int nBitIndex;
-    int i;
-    BOOL bFound = FALSE;
-    for (i = 0; i < gnNPCSpokenBitIndexMapCount; i++) {
+// Maps an NPC's MonStats id to its bit in the spoken-with-NPC buffers, 0 when it has none.
+// 00572330 is the out-of-line copy, with no callers; the spoken-with-NPC accessors expand it (the Mac too).
+D2_INLINE int __fastcall PLAYERINTRO_GetNPCBitIndex(int32_t nMonStatsId) {
+    for (int i = 0; i < gnNPCSpokenBitIndexMapCount; i++) {
       if (gaNPCSpokenBitIndexMap[i][0] == nMonStatsId) {
-        bFound = TRUE;
-        break;
+        return gaNPCSpokenBitIndexMap[i][1];
       }
     }
 
-    if (bFound) {
-      nBitIndex = gaNPCSpokenBitIndexMap[i][1];
-    } else {
-      nBitIndex = 0;
-    }
+    return 0;
+}
 
-    Fog::BitBuffer::SetBitAtOffset((char*)pInteractedNPCs->pIntro->pBuffer, nBitIndex);
+// 1.14d mac: 001fb649
+void __fastcall PLAYER_SetSpokenWithNPC(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t nMonStatsId) {
+    D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = D2Common::Units::GetPlayerData(pUnit)->pInteractedNPCs[pGame->nDifficulty];
+    Fog::BitBuffer::SetBitAtOffset((char*)pInteractedNPCs->pIntro->pBuffer, PLAYERINTRO_GetNPCBitIndex(nMonStatsId));
 }
 
 // 1.14d mac: 001fb6a1
 BOOL __fastcall PLAYER_CheckIfSpokenWithNPC(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t nMonStatsId) {
     D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = D2Common::Units::GetPlayerData(pUnit)->pInteractedNPCs[pGame->nDifficulty];
-    int nBitIndex;
-    int i;
-    BOOL bFound = FALSE;
-    for (i = 0; i < gnNPCSpokenBitIndexMapCount; i++) {
-      if (gaNPCSpokenBitIndexMap[i][0] == nMonStatsId) {
-        bFound = TRUE;
-        break;
-      }
-    }
-
-    if (bFound) {
-      nBitIndex = gaNPCSpokenBitIndexMap[i][1];
-    } else {
-      nBitIndex = 0;
-    }
-
-    return Fog::BitBuffer::CheckBitAtOffset((char*)pInteractedNPCs->pIntro->pBuffer, nBitIndex);
+    return Fog::BitBuffer::CheckBitAtOffset((char*)pInteractedNPCs->pIntro->pBuffer, PLAYERINTRO_GetNPCBitIndex(nMonStatsId));
 }
 
 // 1.14d mac: 001fb6f9
 void __fastcall INTRONPC_SetSpokenWithNPC_Intro2(D2UnitDataPlayerInteractedNPCStrc * pInteractedNPCs, int32_t nMonStatsId) {
-    int nBitIndex;
-    for (int i = 0; i < gnNPCSpokenBitIndexMapCount; i++) {
-      if (gaNPCSpokenBitIndexMap[i][0] == nMonStatsId) {
-        nBitIndex = gaNPCSpokenBitIndexMap[i][1];
-        goto found;
-      }
-    }
-    nBitIndex = 0;
-found:
-    Fog::BitBuffer::SetBitAtOffset((char*)pInteractedNPCs->pIntro2->pBuffer, nBitIndex);
+    Fog::BitBuffer::SetBitAtOffset((char*)pInteractedNPCs->pIntro2->pBuffer, PLAYERINTRO_GetNPCBitIndex(nMonStatsId));
 }
 
 // 1.14d mac: 001fb73f
 BOOL __fastcall INTRONPC_CheckIfSpokenWithNPC_Intro2(D2UnitDataPlayerInteractedNPCStrc * pInteractedNPCs, int32_t nMonStatsId) {
-    int nBitIndex;
-    for (int i = 0; i < gnNPCSpokenBitIndexMapCount; i++) {
-      if (gaNPCSpokenBitIndexMap[i][0] == nMonStatsId) {
-        nBitIndex = gaNPCSpokenBitIndexMap[i][1];
-        goto found;
-      }
-    }
-    nBitIndex = 0;
-found:
-    return Fog::BitBuffer::CheckBitAtOffset((char*)pInteractedNPCs->pIntro2->pBuffer, nBitIndex);
+    return Fog::BitBuffer::CheckBitAtOffset((char*)pInteractedNPCs->pIntro2->pBuffer, PLAYERINTRO_GetNPCBitIndex(nMonStatsId));
 }
 
 // 1.14d mac: 001fb785
 void __fastcall PLAYER_UnsetSpokenWithNPC_Intro2(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMonStatsId) {
     D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = D2Common::Units::GetPlayerData(pUnit)->pInteractedNPCs[pGame->nDifficulty];
-    int nBitIndex;
-    int i;
-    BOOL bFound = FALSE;
-    for (i = 0; i < gnNPCSpokenBitIndexMapCount; i++) {
-      if (gaNPCSpokenBitIndexMap[i][0] == nMonStatsId) {
-        bFound = TRUE;
-        break;
-      }
-    }
-
-    if (bFound) {
-      nBitIndex = gaNPCSpokenBitIndexMap[i][1];
-    } else {
-      nBitIndex = 0;
-    }
-
-    Fog::BitBuffer::UnsetBitAtOffset((char*)pInteractedNPCs->pIntro2->pBuffer, nBitIndex);
+    Fog::BitBuffer::UnsetBitAtOffset((char*)pInteractedNPCs->pIntro2->pBuffer, PLAYERINTRO_GetNPCBitIndex(nMonStatsId));
 }
 
 // 1.14d mac: 001fb7de
