@@ -4,6 +4,20 @@
   "file": "Source/D2Client/UI/Hireables.cpp",
   "functions": [
     {
+      "name": "HIREABLES_GetPetTypeTxtCount",
+      "address": "00492bc0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00492bc0"
+        }
+      ],
+      "namespace": "D2Client::UI::Hireables",
+      "calledFunctions": [
+        "HIREABLES_GetPetTypeTxtCount"
+      ]
+    },
+    {
       "name": "HIREABLE_IsNotInMercPurchaseMode",
       "address": "00492c10",
       "lines": [
