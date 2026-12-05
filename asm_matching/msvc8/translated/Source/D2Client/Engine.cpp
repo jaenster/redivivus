@@ -103,6 +103,15 @@ void __fastcall LOADER_SetScreenResolutionMode(BOOL bConnectionLost) {
     gaScreenResolutionModeArray = bConnectionLost;
 }
 
+// Loads the popup and OK/cancel button images and the act palette; LOADER_FreePopupImages undoes it.
+// 0045fb40 is the out-of-line copy, with no callers; the three popup loops expand it, and the Mac calls it.
+D2_INLINE void __stdcall LOADER_LoadPopupImages() {
+    IMG_popupok_DiscPrompt = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
+    IMG_popupok_ConnLost = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
+    IMG_okcancelbtn = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Menu\\okcancelbtn", 0);
+    D2Win::Src::D2WinPalette::D2WINPAL_LoadActPalette(0);
+}
+
 // 1.14d mac: 000aac00
 static inline BOOL __stdcall UI_IsMouseInRect(int32_t nRectLeftX, int32_t nRectBottomY, int32_t nRectWidth, int32_t nRectHeight) {
     int nMouseX = Cursor::GetMouseX();
@@ -481,10 +490,7 @@ BOOL fpRequiredUserAction() {
     uint32_t dwActPalIdx;
     gbCharScreenOkPressed = 0;
     D2Win::Src::D2WinPalette::D2WINPALETTE_SetPaletteIndex(0);
-    IMG_popupok_DiscPrompt = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
-    IMG_popupok_ConnLost = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
-    IMG_okcancelbtn = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Menu\\okcancelbtn", 0);
-    D2Win::Src::D2WinPalette::D2WINPAL_LoadActPalette(0);
+    LOADER_LoadPopupImages();
     GAME::Game::GAMEDATA_SetDrawFunction(1);
     _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit, 4);
     _Message::MessageGameLoop((::fpGameLoopFunction)fpGameLoopFunction);
@@ -498,10 +504,7 @@ BOOL fpRequiredUserAction() {
 BOOL __stdcall LOADER_RunInsertDiscPopup() {
     gbCharScreenOkPressed = 0;
     D2Win::Src::D2WinPalette::D2WINPALETTE_SetPaletteIndex(0);
-    IMG_popupok_DiscPrompt = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
-    IMG_popupok_ConnLost = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
-    IMG_okcancelbtn = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Menu\\okcancelbtn", 0);
-    D2Win::Src::D2WinPalette::D2WINPAL_LoadActPalette(0);
+    LOADER_LoadPopupImages();
     GAME::Game::GAMEDATA_SetDrawFunction(1);
     _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit, 4);
     _Message::MessageGameLoop((::fpGameLoopFunction)fpGameLoopFunction);
@@ -528,10 +531,7 @@ BOOL __stdcall UI_ShowPopupDialog() {
     gbCharScreenCancelPressed = 0;
     gbCharScreenOkButtonConfirmed = 0;
     D2Win::Src::D2WinPalette::D2WINPALETTE_SetPaletteIndex(0);
-    IMG_popupok_DiscPrompt = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
-    IMG_popupok_ConnLost = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
-    IMG_okcancelbtn = (D2ArchiveStrc*)Core::Archive::IMAGE_LoadDC6Ex("Data\\Global\\UI\\Menu\\okcancelbtn", 0);
-    D2Win::Src::D2WinPalette::D2WINPAL_LoadActPalette(0);
+    LOADER_LoadPopupImages();
     GAME::Game::GAMEDATA_SetDrawFunction(2);
     _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit2, 4);
     _Message::MessageGameLoop((::fpGameLoopFunction)LOADER_PopupGameLoopCallback);

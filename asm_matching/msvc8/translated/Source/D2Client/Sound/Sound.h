@@ -241,8 +241,10 @@ namespace D2Client { namespace Sound {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 BOOL __stdcall SOUND_IsDirectSoundAvailable_For3DSoundItem();
+void __fastcall SOUND_ToggleSoundMixerBinary_For3DSoundItem(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
 void __fastcall SOUND_ToggleSoundMixerBinary(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
 BOOL __stdcall SOUND_IsEaxAvailable_ForEaxItem();
+void __fastcall SOUND_CycleSoundMixerMode_ForEaxItem(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
 void __fastcall SOUND_CycleSoundMixerMode(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
 BOOL __fastcall SOUND_FileExists(char * szFileName);
 float __stdcall SOUND_CalculateAngle1(float fParam1, float fParam2);
