@@ -240,6 +240,7 @@ static inline uint32_t SBIG_ExtractLowPart(uint64_t * pnAccum) {
     return nLow;
 }
 // The same for a borrow: the remaining high part is sign-extended.
+// 00420f00 is the out-of-line copy, with no callers; BigBuffer_Sub_Ui and BigBuffer_Sub expand it.
 static inline uint32_t SBIG_ExtractLowPartSigned(uint64_t * pnAccum) {
     uint32_t nLow = (uint32_t)*pnAccum;
     *pnAccum >>= 32;
@@ -1727,12 +1728,7 @@ static void __stdcall BigBuffer_Sub_Ui(BigBuffer * pResult, BigBuffer * pSrc, ui
       uint32_t nSrcIndex = pSrc->nStartWord + i;
       uint32_t nSrcWord = nSrcIndex < nSrcCount ? pSrc->pData[nSrcIndex] : 0;
       nAccum += nSrcWord;
-      uint32_t nResultWord = (uint32_t)nAccum;
-      uint32_t nHigh = (uint32_t)(nAccum >> 32);
-      nAccum = nHigh;
-      if (nAccum >= 0x80000000ULL) {
-        nAccum |= 0xffffffff00000000ULL;
-      }
+      uint32_t nResultWord = SBIG_ExtractLowPartSigned(&nAccum);
 
       uint32_t nDstIndex = pResult->nStartWord + i;
       if (nDstIndex >= pResult->nCount) {
@@ -1806,11 +1802,7 @@ static void __stdcall BigBuffer_Sub(BigBuffer * pResult, BigBuffer * pLhs, BigBu
       }
 
       nBorrow += (uint64_t)dwLhsWord - dwRhsWord;
-      dwResultWord = (uint32_t)nBorrow;
-      nBorrow >>= 32;
-      if (nBorrow >= 0x80000000) {
-        nBorrow |= 0xffffffff00000000ULL;
-      }
+      dwResultWord = SBIG_ExtractLowPartSigned(&nBorrow);
 
       dwLhsWord = pResult->nStartWord + i;
       if (dwLhsWord >= pResult->nCount) {
@@ -3760,6 +3752,7 @@ _EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9ff0(EHExceptionRecord * pException
     return ExceptionContinueSearch;
 }
 
+static void * keep_00420f00 = (0 ? (SBIG_ExtractLowPartSigned(*(uint64_t * *)0), (void *)0) : (void *)0);
 static void * keep_00420f30 = (0 ? (SBIG_Accumulator_MulAndAdd(*(uint32_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_00420f60 = (0 ? (SBIG_Accumulator_ComputeOffset(*(uint32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
