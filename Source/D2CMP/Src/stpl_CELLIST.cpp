@@ -857,7 +857,7 @@ template<> void* __fastcall TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NO
 // Zeroes the four words after the first; same code as TSExplicitList<SGAMEDATA>::Unreferenced_00450350.
 // 00603530 is an out-of-line COMDAT copy with no callers.
 uint32_t * __fastcall Unreferenced_00603530(uint32_t * param_1) {
-    memset(param_1 + 1, 0, 4 * sizeof(param_1[0]));
+    memset(param_1 + 1, 0, sizeof(uint32_t[4]));
     return param_1;
 }
 
