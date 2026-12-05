@@ -722,6 +722,12 @@ int __fastcall Unreferenced_00642770(eD2LevelId eLevel) {
     return pDVar1->DrlgType;
 }
 
+// Walks the drlg's level list to its end. Unreferenced in 1.14d.
+static void Unreferenced_00642780(D2DrlgStrc * pDrlg) {
+    for (D2DrlgLevelStrc* pLevel = pDrlg->pLevel; pLevel; pLevel = pLevel->pLevelNext) {
+    }
+}
+
 int __fastcall GetRoomByCoordsByLevel(D2DrlgStrc * pDrlg, int32_t nX, int32_t nY) {
     D2DrlgLevelStrc* pLevel = pDrlg->pLevel;
     while (true) {
@@ -2199,6 +2205,8 @@ static void * keep_00681490 = (0 ? (DRLGOUTROOM_AllocPathNodeInline(*(D2DrlgOutR
 static void * keep_006814e0 = (0 ? (DRLGOUTROOM_EstimatePathDistance(*(int *)0, *(int *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_00681510 = (0 ? (DRLGOUTROOM_GetDirectionChangeCost(*(int * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_00681540 = (0 ? (DRLGOUTROOM_GetDirectionDeltaLookup(*(char *)0, *(char *)0), (void *)0) : (void *)0);
+
+static void * keep_00642780 = (0 ? (Unreferenced_00642780(*(D2DrlgStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg
 
