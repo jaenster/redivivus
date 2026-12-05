@@ -406,9 +406,10 @@ static int __stdcall SBMP_WriteTGA(HANDLE hFile, uint8_t * pPixels, PALETTEENTRY
     if (nStride == nRowBytes) {
       WriteFile(hFile, pPixels, nRowBytes * nHeight, &dwBytesWritten, nullptr);
     } else {
+      uint8_t* pRow = pPixels;
       for (; nHeight; --nHeight) {
-        WriteFile(hFile, pPixels, nRowBytes, &dwBytesWritten, nullptr);
-        pPixels += nStride;
+        WriteFile(hFile, pRow, nRowBytes, &dwBytesWritten, nullptr);
+        pRow += nStride;
       }
     }
 
