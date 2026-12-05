@@ -4,276 +4,276 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3441 = &DRAW_SetMouseWorldOffsets; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3442 = &thunk_TEXT_ClearChatMessages; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3443 = &RENDERING_SetCurrentEngineAndIndex; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3444 = &TEXT_OnPanelUnregister_NoOp_Unref_004967e0; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3445 = &TEXT_OnPanelUnregister_NoOp_Unref_00496980; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3446 = &PARTY_GetPanelInvGoldBtn; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3447 = &TEXT_FreeTextLineList; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3448 = &TEXT_ResetScrollRate; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3449 = &TEXT_RecalcTextBoxDimensions; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3450 = &TEXT_FreeTextBox; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3451 = &TEXT_InitTextDisplaySettings; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3452 = &TEXT_FreeScreenMessage; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3453 = &TEXT_FreeAllScreenMessages; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3454 = &TEXT_SetTextDisplayMode; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3455 = &Unreferenced_0049d590; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3456 = &TEXT_DrawScrollingTextBox; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3457 = &TEXT_DrawTextBoxAtPosition; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3458 = &TEXT_DrawTextBoxWithBorderCheck; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3459 = &TEXT_OnClickCloseNpcDialog; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3460 = &TEXT_SetNpcMenuSelection; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3461 = &TEXT_ClearNpcMenuSelection; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3462 = &Unreferenced_0049da60; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3463 = &Unreferenced_0049dac0; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3464 = &Unreferenced_0049dae0; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3465 = &TEXT_AllocScreenMessage; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3466 = &TEXT_InsertScreenMessage; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3467 = &TEXT_DrawChatMessages; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3468 = &TEXT_DrawPartyMessages; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3469 = &TEXT_FindNonOverlappingRect; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3470 = &TEXT_ConvertCharToWideWithLanguage; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3471 = &TEXT_FreeStaticTextBox; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3472 = &TEXT_DrawAllMessageLog; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3473 = &Unreferenced_0049e390; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3474 = &TEXT_PrintGameString; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3475 = &TEXT_PrintPartyMessage; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3476 = &TEXT_SetScrollCompleteCallback; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3477 = &TEXT_OnPanelUnregister_NoOp_Unref_0049e7f0; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3478 = &TEXT_OnPanelUnregister_NoOp_Unref_0049e800; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3479 = &TEXT_SetTextBoxExclusionRect; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3480 = &Unreferenced_0049e860; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3481 = &TEXT_GetTextDisplayMode; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3482 = &TEXT_GetOverheadSpeakerUnit; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3483 = &TEXT_FormatEventMessage; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3484 = &TEXT_HandleEventMessagePacket; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3485 = &TEXT_FreeHoverText; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3486 = &TEXT_SetUnitHoverText; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3487 = &TEXT_ProcessChatMessage; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3488 = &TEXT_ClearUnitHoverText; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3489 = &TEXT_GetOverheadGlobalPointer; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3490 = &TEXT_LookupSoundStringIndex; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3491 = &TEXT_CloseScrollingText; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3492 = &TEXT_DrawScrollBackground; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3493 = &TEXT_DrawQuestScrollAnimation; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3494 = &TEXT_FreeScrollDC6Images; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3495 = &TEXT_OnEscCloseQuestScroll; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3496 = &TEXT_OnClickCloseQuestScroll; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3497 = &TEXT_OnPanelUnregister_NoOp; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3498 = &TEXT_DrawQuestScrollUI; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3499 = &TEXT_HandleScrollLinePacket; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3500 = &TEXT_OpenQuestScroll; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3501 = &TEXT_IsScrollingTextActive; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3502 = &TEXT_FreeChatAndLogMessages; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3503 = &TEXT_CloseMessageLogDialog; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3504 = &TEXT_OpenMessageLogDialog; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3505 = &TEXT_DestroyMessageLogDialog; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3506 = &TEXT_ClearChatMessages; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3507 = &TEXT_SetUnitOverheadFromSoundTable; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3508 = &TEXT_CloseMessageUI; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3509 = &TEXT_ParseMultilineString; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3510 = &TEXT_AllocTextBox; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3511 = &TEXT_FreeEverything; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3512 = &TEXT_UpdateScrollingText; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3513 = &TEXT_CloseNpcInteraction; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3514 = &TEXT_HandleEscapeKey; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3515 = &TEXT_DrawUnitOverheadText; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3516 = &TEXT_DrawMonsterHoverText; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3517 = &TEXT_DrawObjectHoverText; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3518 = &TEXT_DrawMessageLogAndOverhead; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3519 = &TEXT_ShowNpcDialog; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3520 = &TEXT_ShowScrollingText; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3521 = &TEXT_ShowStaticTextPopup; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3522 = &TEXT_HandleOverheadTextPacket; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3523 = &TEXT_CloseNpcDialog; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3524 = &TEXT_HandleEscapeKey_Thunk; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3525 = &INPUT_TextDismiss; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3526 = &INPUT_TextClickHandler; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3527 = &INPUT_TextKeyHandler; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3528 = &INPUT_TextKeyFilter; }
-namespace D2Client::UI::Text { constexpr auto d2lua_ov_3529 = &StaticInit_gnTextBoxExclusionX; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3445 = &DRAW_SetMouseWorldOffsets; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3446 = &thunk_TEXT_ClearChatMessages; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3447 = &RENDERING_SetCurrentEngineAndIndex; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3448 = &TEXT_OnPanelUnregister_NoOp_Unref_004967e0; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3449 = &TEXT_OnPanelUnregister_NoOp_Unref_00496980; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3450 = &PARTY_GetPanelInvGoldBtn; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3451 = &TEXT_FreeTextLineList; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3452 = &TEXT_ResetScrollRate; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3453 = &TEXT_RecalcTextBoxDimensions; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3454 = &TEXT_FreeTextBox; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3455 = &TEXT_InitTextDisplaySettings; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3456 = &TEXT_FreeScreenMessage; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3457 = &TEXT_FreeAllScreenMessages; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3458 = &TEXT_SetTextDisplayMode; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3459 = &Unreferenced_0049d590; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3460 = &TEXT_DrawScrollingTextBox; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3461 = &TEXT_DrawTextBoxAtPosition; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3462 = &TEXT_DrawTextBoxWithBorderCheck; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3463 = &TEXT_OnClickCloseNpcDialog; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3464 = &TEXT_SetNpcMenuSelection; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3465 = &TEXT_ClearNpcMenuSelection; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3466 = &Unreferenced_0049da60; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3467 = &Unreferenced_0049dac0; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3468 = &Unreferenced_0049dae0; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3469 = &TEXT_AllocScreenMessage; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3470 = &TEXT_InsertScreenMessage; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3471 = &TEXT_DrawChatMessages; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3472 = &TEXT_DrawPartyMessages; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3473 = &TEXT_FindNonOverlappingRect; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3474 = &TEXT_ConvertCharToWideWithLanguage; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3475 = &TEXT_FreeStaticTextBox; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3476 = &TEXT_DrawAllMessageLog; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3477 = &Unreferenced_0049e390; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3478 = &TEXT_PrintGameString; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3479 = &TEXT_PrintPartyMessage; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3480 = &TEXT_SetScrollCompleteCallback; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3481 = &TEXT_OnPanelUnregister_NoOp_Unref_0049e7f0; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3482 = &TEXT_OnPanelUnregister_NoOp_Unref_0049e800; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3483 = &TEXT_SetTextBoxExclusionRect; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3484 = &Unreferenced_0049e860; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3485 = &TEXT_GetTextDisplayMode; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3486 = &TEXT_GetOverheadSpeakerUnit; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3487 = &TEXT_FormatEventMessage; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3488 = &TEXT_HandleEventMessagePacket; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3489 = &TEXT_FreeHoverText; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3490 = &TEXT_SetUnitHoverText; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3491 = &TEXT_ProcessChatMessage; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3492 = &TEXT_ClearUnitHoverText; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3493 = &TEXT_GetOverheadGlobalPointer; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3494 = &TEXT_LookupSoundStringIndex; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3495 = &TEXT_CloseScrollingText; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3496 = &TEXT_DrawScrollBackground; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3497 = &TEXT_DrawQuestScrollAnimation; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3498 = &TEXT_FreeScrollDC6Images; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3499 = &TEXT_OnEscCloseQuestScroll; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3500 = &TEXT_OnClickCloseQuestScroll; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3501 = &TEXT_OnPanelUnregister_NoOp; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3502 = &TEXT_DrawQuestScrollUI; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3503 = &TEXT_HandleScrollLinePacket; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3504 = &TEXT_OpenQuestScroll; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3505 = &TEXT_IsScrollingTextActive; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3506 = &TEXT_FreeChatAndLogMessages; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3507 = &TEXT_CloseMessageLogDialog; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3508 = &TEXT_OpenMessageLogDialog; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3509 = &TEXT_DestroyMessageLogDialog; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3510 = &TEXT_ClearChatMessages; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3511 = &TEXT_SetUnitOverheadFromSoundTable; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3512 = &TEXT_CloseMessageUI; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3513 = &TEXT_ParseMultilineString; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3514 = &TEXT_AllocTextBox; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3515 = &TEXT_FreeEverything; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3516 = &TEXT_UpdateScrollingText; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3517 = &TEXT_CloseNpcInteraction; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3518 = &TEXT_HandleEscapeKey; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3519 = &TEXT_DrawUnitOverheadText; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3520 = &TEXT_DrawMonsterHoverText; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3521 = &TEXT_DrawObjectHoverText; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3522 = &TEXT_DrawMessageLogAndOverhead; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3523 = &TEXT_ShowNpcDialog; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3524 = &TEXT_ShowScrollingText; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3525 = &TEXT_ShowStaticTextPopup; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3526 = &TEXT_HandleOverheadTextPacket; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3527 = &TEXT_CloseNpcDialog; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3528 = &TEXT_HandleEscapeKey_Thunk; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3529 = &INPUT_TextDismiss; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3530 = &INPUT_TextClickHandler; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3531 = &INPUT_TextKeyHandler; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3532 = &INPUT_TextKeyFilter; }
+namespace D2Client::UI::Text { constexpr auto d2lua_ov_3533 = &StaticInit_gnTextBoxExclusionX; }
 
-D2LUA_OV_CHECK("D2Client.UI.Text.DRAW_SetMouseWorldOffsets", ::D2Client::UI::Text::d2lua_ov_3441, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.Text.thunk_TEXT_ClearChatMessages", ::D2Client::UI::Text::d2lua_ov_3442, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.RENDERING_SetCurrentEngineAndIndex", ::D2Client::UI::Text::d2lua_ov_3443, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp_Unref_004967e0", ::D2Client::UI::Text::d2lua_ov_3444, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp_Unref_00496980", ::D2Client::UI::Text::d2lua_ov_3445, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.PARTY_GetPanelInvGoldBtn", ::D2Client::UI::Text::d2lua_ov_3446, "p");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FreeTextLineList", ::D2Client::UI::Text::d2lua_ov_3447, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ResetScrollRate", ::D2Client::UI::Text::d2lua_ov_3448, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_RecalcTextBoxDimensions", ::D2Client::UI::Text::d2lua_ov_3449, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FreeTextBox", ::D2Client::UI::Text::d2lua_ov_3450, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_InitTextDisplaySettings", ::D2Client::UI::Text::d2lua_ov_3451, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FreeScreenMessage", ::D2Client::UI::Text::d2lua_ov_3452, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FreeAllScreenMessages", ::D2Client::UI::Text::d2lua_ov_3453, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_SetTextDisplayMode", ::D2Client::UI::Text::d2lua_ov_3454, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Text.Unreferenced_0049d590", ::D2Client::UI::Text::d2lua_ov_3455, "nn");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawScrollingTextBox", ::D2Client::UI::Text::d2lua_ov_3456, "np");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawTextBoxAtPosition", ::D2Client::UI::Text::d2lua_ov_3457, "vpnn");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawTextBoxWithBorderCheck", ::D2Client::UI::Text::d2lua_ov_3458, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OnClickCloseNpcDialog", ::D2Client::UI::Text::d2lua_ov_3459, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_SetNpcMenuSelection", ::D2Client::UI::Text::d2lua_ov_3460, "vw");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ClearNpcMenuSelection", ::D2Client::UI::Text::d2lua_ov_3461, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.Unreferenced_0049da60", ::D2Client::UI::Text::d2lua_ov_3462, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Text.Unreferenced_0049dac0", ::D2Client::UI::Text::d2lua_ov_3463, "np");
-D2LUA_OV_CHECK("D2Client.UI.Text.Unreferenced_0049dae0", ::D2Client::UI::Text::d2lua_ov_3464, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_AllocScreenMessage", ::D2Client::UI::Text::d2lua_ov_3465, "pp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_InsertScreenMessage", ::D2Client::UI::Text::d2lua_ov_3466, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawChatMessages", ::D2Client::UI::Text::d2lua_ov_3467, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawPartyMessages", ::D2Client::UI::Text::d2lua_ov_3468, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FindNonOverlappingRect", ::D2Client::UI::Text::d2lua_ov_3469, "bnp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ConvertCharToWideWithLanguage", ::D2Client::UI::Text::d2lua_ov_3470, "bnpp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FreeStaticTextBox", ::D2Client::UI::Text::d2lua_ov_3471, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawAllMessageLog", ::D2Client::UI::Text::d2lua_ov_3472, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.Unreferenced_0049e390", ::D2Client::UI::Text::d2lua_ov_3473, "n");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_PrintGameString", ::D2Client::UI::Text::d2lua_ov_3474, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_PrintPartyMessage", ::D2Client::UI::Text::d2lua_ov_3475, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_SetScrollCompleteCallback", ::D2Client::UI::Text::d2lua_ov_3476, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp_Unref_0049e7f0", ::D2Client::UI::Text::d2lua_ov_3477, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp_Unref_0049e800", ::D2Client::UI::Text::d2lua_ov_3478, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_SetTextBoxExclusionRect", ::D2Client::UI::Text::d2lua_ov_3479, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.Unreferenced_0049e860", ::D2Client::UI::Text::d2lua_ov_3480, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_GetTextDisplayMode", ::D2Client::UI::Text::d2lua_ov_3481, "n");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_GetOverheadSpeakerUnit", ::D2Client::UI::Text::d2lua_ov_3482, "w");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FormatEventMessage", ::D2Client::UI::Text::d2lua_ov_3483, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_HandleEventMessagePacket", ::D2Client::UI::Text::d2lua_ov_3484, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FreeHoverText", ::D2Client::UI::Text::d2lua_ov_3485, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_SetUnitHoverText", ::D2Client::UI::Text::d2lua_ov_3486, "vnpnw");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ProcessChatMessage", ::D2Client::UI::Text::d2lua_ov_3487, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ClearUnitHoverText", ::D2Client::UI::Text::d2lua_ov_3488, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_GetOverheadGlobalPointer", ::D2Client::UI::Text::d2lua_ov_3489, "p");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_LookupSoundStringIndex", ::D2Client::UI::Text::d2lua_ov_3490, "pn");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_CloseScrollingText", ::D2Client::UI::Text::d2lua_ov_3491, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawScrollBackground", ::D2Client::UI::Text::d2lua_ov_3492, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawQuestScrollAnimation", ::D2Client::UI::Text::d2lua_ov_3493, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FreeScrollDC6Images", ::D2Client::UI::Text::d2lua_ov_3494, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OnEscCloseQuestScroll", ::D2Client::UI::Text::d2lua_ov_3495, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OnClickCloseQuestScroll", ::D2Client::UI::Text::d2lua_ov_3496, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp", ::D2Client::UI::Text::d2lua_ov_3497, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawQuestScrollUI", ::D2Client::UI::Text::d2lua_ov_3498, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_HandleScrollLinePacket", ::D2Client::UI::Text::d2lua_ov_3499, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OpenQuestScroll", ::D2Client::UI::Text::d2lua_ov_3500, "vwp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_IsScrollingTextActive", ::D2Client::UI::Text::d2lua_ov_3501, "n");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FreeChatAndLogMessages", ::D2Client::UI::Text::d2lua_ov_3502, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_CloseMessageLogDialog", ::D2Client::UI::Text::d2lua_ov_3503, "n");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OpenMessageLogDialog", ::D2Client::UI::Text::d2lua_ov_3504, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DestroyMessageLogDialog", ::D2Client::UI::Text::d2lua_ov_3505, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ClearChatMessages", ::D2Client::UI::Text::d2lua_ov_3506, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_SetUnitOverheadFromSoundTable", ::D2Client::UI::Text::d2lua_ov_3507, "vwn");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_CloseMessageUI", ::D2Client::UI::Text::d2lua_ov_3508, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ParseMultilineString", ::D2Client::UI::Text::d2lua_ov_3509, "pppp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_AllocTextBox", ::D2Client::UI::Text::d2lua_ov_3510, "ppn");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FreeEverything", ::D2Client::UI::Text::d2lua_ov_3511, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_UpdateScrollingText", ::D2Client::UI::Text::d2lua_ov_3512, "nnp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_CloseNpcInteraction", ::D2Client::UI::Text::d2lua_ov_3513, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_HandleEscapeKey", ::D2Client::UI::Text::d2lua_ov_3514, "n");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawUnitOverheadText", ::D2Client::UI::Text::d2lua_ov_3515, "vpwpp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawMonsterHoverText", ::D2Client::UI::Text::d2lua_ov_3516, "vw");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawObjectHoverText", ::D2Client::UI::Text::d2lua_ov_3517, "vw");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawMessageLogAndOverhead", ::D2Client::UI::Text::d2lua_ov_3518, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ShowNpcDialog", ::D2Client::UI::Text::d2lua_ov_3519, "vwnn");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ShowScrollingText", ::D2Client::UI::Text::d2lua_ov_3520, "vnnn");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ShowStaticTextPopup", ::D2Client::UI::Text::d2lua_ov_3521, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_HandleOverheadTextPacket", ::D2Client::UI::Text::d2lua_ov_3522, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_CloseNpcDialog", ::D2Client::UI::Text::d2lua_ov_3523, "v");
-D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_HandleEscapeKey_Thunk", ::D2Client::UI::Text::d2lua_ov_3524, "n");
-D2LUA_OV_CHECK("D2Client.UI.Text.INPUT_TextDismiss", ::D2Client::UI::Text::d2lua_ov_3525, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.INPUT_TextClickHandler", ::D2Client::UI::Text::d2lua_ov_3526, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.INPUT_TextKeyHandler", ::D2Client::UI::Text::d2lua_ov_3527, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.INPUT_TextKeyFilter", ::D2Client::UI::Text::d2lua_ov_3528, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Text.StaticInit_gnTextBoxExclusionX", ::D2Client::UI::Text::d2lua_ov_3529, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.DRAW_SetMouseWorldOffsets", ::D2Client::UI::Text::d2lua_ov_3445, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.Text.thunk_TEXT_ClearChatMessages", ::D2Client::UI::Text::d2lua_ov_3446, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.RENDERING_SetCurrentEngineAndIndex", ::D2Client::UI::Text::d2lua_ov_3447, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp_Unref_004967e0", ::D2Client::UI::Text::d2lua_ov_3448, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp_Unref_00496980", ::D2Client::UI::Text::d2lua_ov_3449, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.PARTY_GetPanelInvGoldBtn", ::D2Client::UI::Text::d2lua_ov_3450, "p");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FreeTextLineList", ::D2Client::UI::Text::d2lua_ov_3451, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ResetScrollRate", ::D2Client::UI::Text::d2lua_ov_3452, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_RecalcTextBoxDimensions", ::D2Client::UI::Text::d2lua_ov_3453, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FreeTextBox", ::D2Client::UI::Text::d2lua_ov_3454, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_InitTextDisplaySettings", ::D2Client::UI::Text::d2lua_ov_3455, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FreeScreenMessage", ::D2Client::UI::Text::d2lua_ov_3456, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FreeAllScreenMessages", ::D2Client::UI::Text::d2lua_ov_3457, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_SetTextDisplayMode", ::D2Client::UI::Text::d2lua_ov_3458, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Text.Unreferenced_0049d590", ::D2Client::UI::Text::d2lua_ov_3459, "nn");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawScrollingTextBox", ::D2Client::UI::Text::d2lua_ov_3460, "np");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawTextBoxAtPosition", ::D2Client::UI::Text::d2lua_ov_3461, "vpnn");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawTextBoxWithBorderCheck", ::D2Client::UI::Text::d2lua_ov_3462, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OnClickCloseNpcDialog", ::D2Client::UI::Text::d2lua_ov_3463, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_SetNpcMenuSelection", ::D2Client::UI::Text::d2lua_ov_3464, "vw");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ClearNpcMenuSelection", ::D2Client::UI::Text::d2lua_ov_3465, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.Unreferenced_0049da60", ::D2Client::UI::Text::d2lua_ov_3466, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Text.Unreferenced_0049dac0", ::D2Client::UI::Text::d2lua_ov_3467, "np");
+D2LUA_OV_CHECK("D2Client.UI.Text.Unreferenced_0049dae0", ::D2Client::UI::Text::d2lua_ov_3468, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_AllocScreenMessage", ::D2Client::UI::Text::d2lua_ov_3469, "pp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_InsertScreenMessage", ::D2Client::UI::Text::d2lua_ov_3470, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawChatMessages", ::D2Client::UI::Text::d2lua_ov_3471, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawPartyMessages", ::D2Client::UI::Text::d2lua_ov_3472, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FindNonOverlappingRect", ::D2Client::UI::Text::d2lua_ov_3473, "bnp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ConvertCharToWideWithLanguage", ::D2Client::UI::Text::d2lua_ov_3474, "bnpp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FreeStaticTextBox", ::D2Client::UI::Text::d2lua_ov_3475, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawAllMessageLog", ::D2Client::UI::Text::d2lua_ov_3476, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.Unreferenced_0049e390", ::D2Client::UI::Text::d2lua_ov_3477, "n");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_PrintGameString", ::D2Client::UI::Text::d2lua_ov_3478, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_PrintPartyMessage", ::D2Client::UI::Text::d2lua_ov_3479, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_SetScrollCompleteCallback", ::D2Client::UI::Text::d2lua_ov_3480, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp_Unref_0049e7f0", ::D2Client::UI::Text::d2lua_ov_3481, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp_Unref_0049e800", ::D2Client::UI::Text::d2lua_ov_3482, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_SetTextBoxExclusionRect", ::D2Client::UI::Text::d2lua_ov_3483, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.Unreferenced_0049e860", ::D2Client::UI::Text::d2lua_ov_3484, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_GetTextDisplayMode", ::D2Client::UI::Text::d2lua_ov_3485, "n");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_GetOverheadSpeakerUnit", ::D2Client::UI::Text::d2lua_ov_3486, "w");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FormatEventMessage", ::D2Client::UI::Text::d2lua_ov_3487, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_HandleEventMessagePacket", ::D2Client::UI::Text::d2lua_ov_3488, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FreeHoverText", ::D2Client::UI::Text::d2lua_ov_3489, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_SetUnitHoverText", ::D2Client::UI::Text::d2lua_ov_3490, "vnpnw");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ProcessChatMessage", ::D2Client::UI::Text::d2lua_ov_3491, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ClearUnitHoverText", ::D2Client::UI::Text::d2lua_ov_3492, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_GetOverheadGlobalPointer", ::D2Client::UI::Text::d2lua_ov_3493, "p");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_LookupSoundStringIndex", ::D2Client::UI::Text::d2lua_ov_3494, "pn");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_CloseScrollingText", ::D2Client::UI::Text::d2lua_ov_3495, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawScrollBackground", ::D2Client::UI::Text::d2lua_ov_3496, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawQuestScrollAnimation", ::D2Client::UI::Text::d2lua_ov_3497, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FreeScrollDC6Images", ::D2Client::UI::Text::d2lua_ov_3498, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OnEscCloseQuestScroll", ::D2Client::UI::Text::d2lua_ov_3499, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OnClickCloseQuestScroll", ::D2Client::UI::Text::d2lua_ov_3500, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp", ::D2Client::UI::Text::d2lua_ov_3501, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawQuestScrollUI", ::D2Client::UI::Text::d2lua_ov_3502, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_HandleScrollLinePacket", ::D2Client::UI::Text::d2lua_ov_3503, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OpenQuestScroll", ::D2Client::UI::Text::d2lua_ov_3504, "vwp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_IsScrollingTextActive", ::D2Client::UI::Text::d2lua_ov_3505, "n");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FreeChatAndLogMessages", ::D2Client::UI::Text::d2lua_ov_3506, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_CloseMessageLogDialog", ::D2Client::UI::Text::d2lua_ov_3507, "n");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_OpenMessageLogDialog", ::D2Client::UI::Text::d2lua_ov_3508, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DestroyMessageLogDialog", ::D2Client::UI::Text::d2lua_ov_3509, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ClearChatMessages", ::D2Client::UI::Text::d2lua_ov_3510, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_SetUnitOverheadFromSoundTable", ::D2Client::UI::Text::d2lua_ov_3511, "vwn");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_CloseMessageUI", ::D2Client::UI::Text::d2lua_ov_3512, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ParseMultilineString", ::D2Client::UI::Text::d2lua_ov_3513, "pppp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_AllocTextBox", ::D2Client::UI::Text::d2lua_ov_3514, "ppn");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_FreeEverything", ::D2Client::UI::Text::d2lua_ov_3515, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_UpdateScrollingText", ::D2Client::UI::Text::d2lua_ov_3516, "nnp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_CloseNpcInteraction", ::D2Client::UI::Text::d2lua_ov_3517, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_HandleEscapeKey", ::D2Client::UI::Text::d2lua_ov_3518, "n");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawUnitOverheadText", ::D2Client::UI::Text::d2lua_ov_3519, "vpwpp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawMonsterHoverText", ::D2Client::UI::Text::d2lua_ov_3520, "vw");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawObjectHoverText", ::D2Client::UI::Text::d2lua_ov_3521, "vw");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_DrawMessageLogAndOverhead", ::D2Client::UI::Text::d2lua_ov_3522, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ShowNpcDialog", ::D2Client::UI::Text::d2lua_ov_3523, "vwnn");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ShowScrollingText", ::D2Client::UI::Text::d2lua_ov_3524, "vnnn");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_ShowStaticTextPopup", ::D2Client::UI::Text::d2lua_ov_3525, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_HandleOverheadTextPacket", ::D2Client::UI::Text::d2lua_ov_3526, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_CloseNpcDialog", ::D2Client::UI::Text::d2lua_ov_3527, "v");
+D2LUA_OV_CHECK("D2Client.UI.Text.TEXT_HandleEscapeKey_Thunk", ::D2Client::UI::Text::d2lua_ov_3528, "n");
+D2LUA_OV_CHECK("D2Client.UI.Text.INPUT_TextDismiss", ::D2Client::UI::Text::d2lua_ov_3529, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.INPUT_TextClickHandler", ::D2Client::UI::Text::d2lua_ov_3530, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.INPUT_TextKeyHandler", ::D2Client::UI::Text::d2lua_ov_3531, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.INPUT_TextKeyFilter", ::D2Client::UI::Text::d2lua_ov_3532, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Text.StaticInit_gnTextBoxExclusionX", ::D2Client::UI::Text::d2lua_ov_3533, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3441, "D2Client.UI.Text.DRAW_SetMouseWorldOffsets", ::D2Client::UI::Text::d2lua_ov_3441, 4, "vnn", ""),
-    D2LUA_OV(3442, "D2Client.UI.Text.thunk_TEXT_ClearChatMessages", ::D2Client::UI::Text::d2lua_ov_3442, 4, "v", ""),
-    D2LUA_OV(3443, "D2Client.UI.Text.RENDERING_SetCurrentEngineAndIndex", ::D2Client::UI::Text::d2lua_ov_3443, 4, "vnn", ""),
-    D2LUA_OV(3444, "D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp_Unref_004967e0", ::D2Client::UI::Text::d2lua_ov_3444, 4, "v", ""),
-    D2LUA_OV(3445, "D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp_Unref_00496980", ::D2Client::UI::Text::d2lua_ov_3445, 4, "v", ""),
-    D2LUA_OV(3446, "D2Client.UI.Text.PARTY_GetPanelInvGoldBtn", ::D2Client::UI::Text::d2lua_ov_3446, 4, "p", "D2GSPacketSrv0x27_TextStrc"),
-    D2LUA_OV(3447, "D2Client.UI.Text.TEXT_FreeTextLineList", ::D2Client::UI::Text::d2lua_ov_3447, 4, "vp", "D2TextLineStrc"),
-    D2LUA_OV(3448, "D2Client.UI.Text.TEXT_ResetScrollRate", ::D2Client::UI::Text::d2lua_ov_3448, 4, "vp", "D2TextBoxStrc"),
-    D2LUA_OV(3449, "D2Client.UI.Text.TEXT_RecalcTextBoxDimensions", ::D2Client::UI::Text::d2lua_ov_3449, 4, "vp", "D2TextBoxStrc"),
-    D2LUA_OV(3450, "D2Client.UI.Text.TEXT_FreeTextBox", ::D2Client::UI::Text::d2lua_ov_3450, 4, "vp", "D2TextBoxStrc"),
-    D2LUA_OV(3451, "D2Client.UI.Text.TEXT_InitTextDisplaySettings", ::D2Client::UI::Text::d2lua_ov_3451, 4, "v", ""),
-    D2LUA_OV(3452, "D2Client.UI.Text.TEXT_FreeScreenMessage", ::D2Client::UI::Text::d2lua_ov_3452, 4, "vp", "ScreenMessage_t"),
-    D2LUA_OV(3453, "D2Client.UI.Text.TEXT_FreeAllScreenMessages", ::D2Client::UI::Text::d2lua_ov_3453, 4, "vp", "D2ScreenMessageListStrc"),
-    D2LUA_OV(3454, "D2Client.UI.Text.TEXT_SetTextDisplayMode", ::D2Client::UI::Text::d2lua_ov_3454, 4, "vn", ""),
-    D2LUA_OV(3455, "D2Client.UI.Text.Unreferenced_0049d590", ::D2Client::UI::Text::d2lua_ov_3455, 4, "nn", ""),
-    D2LUA_OV(3456, "D2Client.UI.Text.TEXT_DrawScrollingTextBox", ::D2Client::UI::Text::d2lua_ov_3456, 4, "np", "D2TextBoxStrc"),
-    D2LUA_OV(3457, "D2Client.UI.Text.TEXT_DrawTextBoxAtPosition", ::D2Client::UI::Text::d2lua_ov_3457, 4, "vpnn", "D2TextBoxStrc"),
-    D2LUA_OV(3458, "D2Client.UI.Text.TEXT_DrawTextBoxWithBorderCheck", ::D2Client::UI::Text::d2lua_ov_3458, 4, "npp", "D2TextBoxStrc|int"),
-    D2LUA_OV(3459, "D2Client.UI.Text.TEXT_OnClickCloseNpcDialog", ::D2Client::UI::Text::d2lua_ov_3459, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3460, "D2Client.UI.Text.TEXT_SetNpcMenuSelection", ::D2Client::UI::Text::d2lua_ov_3460, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3461, "D2Client.UI.Text.TEXT_ClearNpcMenuSelection", ::D2Client::UI::Text::d2lua_ov_3461, 4, "v", ""),
-    D2LUA_OV(3462, "D2Client.UI.Text.Unreferenced_0049da60", ::D2Client::UI::Text::d2lua_ov_3462, 4, "vn", ""),
-    D2LUA_OV(3463, "D2Client.UI.Text.Unreferenced_0049dac0", ::D2Client::UI::Text::d2lua_ov_3463, 4, "np", "uint8_t"),
-    D2LUA_OV(3464, "D2Client.UI.Text.Unreferenced_0049dae0", ::D2Client::UI::Text::d2lua_ov_3464, 4, "npp", "D2TextBoxStrc|D2CoordStrc"),
-    D2LUA_OV(3465, "D2Client.UI.Text.TEXT_AllocScreenMessage", ::D2Client::UI::Text::d2lua_ov_3465, 4, "pp", "ScreenMessage_t|ScreenMessage_t"),
-    D2LUA_OV(3466, "D2Client.UI.Text.TEXT_InsertScreenMessage", ::D2Client::UI::Text::d2lua_ov_3466, 4, "vp", "ScreenMessage_t"),
-    D2LUA_OV(3467, "D2Client.UI.Text.TEXT_DrawChatMessages", ::D2Client::UI::Text::d2lua_ov_3467, 4, "v", ""),
-    D2LUA_OV(3468, "D2Client.UI.Text.TEXT_DrawPartyMessages", ::D2Client::UI::Text::d2lua_ov_3468, 4, "v", ""),
-    D2LUA_OV(3469, "D2Client.UI.Text.TEXT_FindNonOverlappingRect", ::D2Client::UI::Text::d2lua_ov_3469, 4, "bnp", "RECT"),
-    D2LUA_OV(3470, "D2Client.UI.Text.TEXT_ConvertCharToWideWithLanguage", ::D2Client::UI::Text::d2lua_ov_3470, 4, "bnpp", "uint16_t|char"),
-    D2LUA_OV(3471, "D2Client.UI.Text.TEXT_FreeStaticTextBox", ::D2Client::UI::Text::d2lua_ov_3471, 4, "v", ""),
-    D2LUA_OV(3472, "D2Client.UI.Text.TEXT_DrawAllMessageLog", ::D2Client::UI::Text::d2lua_ov_3472, 4, "v", ""),
-    D2LUA_OV(3473, "D2Client.UI.Text.Unreferenced_0049e390", ::D2Client::UI::Text::d2lua_ov_3473, 4, "n", ""),
-    D2LUA_OV(3474, "D2Client.UI.Text.TEXT_PrintGameString", ::D2Client::UI::Text::d2lua_ov_3474, 4, "vpn", "uint16_t"),
-    D2LUA_OV(3475, "D2Client.UI.Text.TEXT_PrintPartyMessage", ::D2Client::UI::Text::d2lua_ov_3475, 4, "vpn", "uint16_t"),
-    D2LUA_OV(3476, "D2Client.UI.Text.TEXT_SetScrollCompleteCallback", ::D2Client::UI::Text::d2lua_ov_3476, 4, "vpp", "pfnTextScrollComplete|void"),
-    D2LUA_OV(3477, "D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp_Unref_0049e7f0", ::D2Client::UI::Text::d2lua_ov_3477, 4, "v", ""),
-    D2LUA_OV(3478, "D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp_Unref_0049e800", ::D2Client::UI::Text::d2lua_ov_3478, 4, "v", ""),
-    D2LUA_OV(3479, "D2Client.UI.Text.TEXT_SetTextBoxExclusionRect", ::D2Client::UI::Text::d2lua_ov_3479, 4, "v", ""),
-    D2LUA_OV(3480, "D2Client.UI.Text.Unreferenced_0049e860", ::D2Client::UI::Text::d2lua_ov_3480, 4, "v", ""),
-    D2LUA_OV(3481, "D2Client.UI.Text.TEXT_GetTextDisplayMode", ::D2Client::UI::Text::d2lua_ov_3481, 4, "n", ""),
-    D2LUA_OV(3482, "D2Client.UI.Text.TEXT_GetOverheadSpeakerUnit", ::D2Client::UI::Text::d2lua_ov_3482, 4, "w", "D2UnitStrc"),
-    D2LUA_OV(3483, "D2Client.UI.Text.TEXT_FormatEventMessage", ::D2Client::UI::Text::d2lua_ov_3483, 4, "npp", "D2Packet0x5aEventStructure|uint16_t"),
-    D2LUA_OV(3484, "D2Client.UI.Text.TEXT_HandleEventMessagePacket", ::D2Client::UI::Text::d2lua_ov_3484, 4, "vp", "D2Packet0x5aEventStructure"),
-    D2LUA_OV(3485, "D2Client.UI.Text.TEXT_FreeHoverText", ::D2Client::UI::Text::d2lua_ov_3485, 4, "vp", "D2HoverTextStrc"),
-    D2LUA_OV(3486, "D2Client.UI.Text.TEXT_SetUnitHoverText", ::D2Client::UI::Text::d2lua_ov_3486, 4, "vnpnw", "char|D2UnitStrc"),
-    D2LUA_OV(3487, "D2Client.UI.Text.TEXT_ProcessChatMessage", ::D2Client::UI::Text::d2lua_ov_3487, 4, "vp", "MessageStrc"),
-    D2LUA_OV(3488, "D2Client.UI.Text.TEXT_ClearUnitHoverText", ::D2Client::UI::Text::d2lua_ov_3488, 4, "vp", "D2GSPacketSrv0x76"),
-    D2LUA_OV(3489, "D2Client.UI.Text.TEXT_GetOverheadGlobalPointer", ::D2Client::UI::Text::d2lua_ov_3489, 4, "p", "D2GSPacketSrv0x27_TextStrc"),
-    D2LUA_OV(3490, "D2Client.UI.Text.TEXT_LookupSoundStringIndex", ::D2Client::UI::Text::d2lua_ov_3490, 4, "pn", "uint16_t"),
-    D2LUA_OV(3491, "D2Client.UI.Text.TEXT_CloseScrollingText", ::D2Client::UI::Text::d2lua_ov_3491, 4, "v", ""),
-    D2LUA_OV(3492, "D2Client.UI.Text.TEXT_DrawScrollBackground", ::D2Client::UI::Text::d2lua_ov_3492, 4, "v", ""),
-    D2LUA_OV(3493, "D2Client.UI.Text.TEXT_DrawQuestScrollAnimation", ::D2Client::UI::Text::d2lua_ov_3493, 4, "vn", ""),
-    D2LUA_OV(3494, "D2Client.UI.Text.TEXT_FreeScrollDC6Images", ::D2Client::UI::Text::d2lua_ov_3494, 4, "v", ""),
-    D2LUA_OV(3495, "D2Client.UI.Text.TEXT_OnEscCloseQuestScroll", ::D2Client::UI::Text::d2lua_ov_3495, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3496, "D2Client.UI.Text.TEXT_OnClickCloseQuestScroll", ::D2Client::UI::Text::d2lua_ov_3496, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3497, "D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp", ::D2Client::UI::Text::d2lua_ov_3497, 4, "v", ""),
-    D2LUA_OV(3498, "D2Client.UI.Text.TEXT_DrawQuestScrollUI", ::D2Client::UI::Text::d2lua_ov_3498, 4, "v", ""),
-    D2LUA_OV(3499, "D2Client.UI.Text.TEXT_HandleScrollLinePacket", ::D2Client::UI::Text::d2lua_ov_3499, 4, "vp", "D2GSPacketSrv0x50"),
-    D2LUA_OV(3500, "D2Client.UI.Text.TEXT_OpenQuestScroll", ::D2Client::UI::Text::d2lua_ov_3500, 4, "vwp", "D2UnitStrc|D2ItemsTxt"),
-    D2LUA_OV(3501, "D2Client.UI.Text.TEXT_IsScrollingTextActive", ::D2Client::UI::Text::d2lua_ov_3501, 4, "n", ""),
-    D2LUA_OV(3502, "D2Client.UI.Text.TEXT_FreeChatAndLogMessages", ::D2Client::UI::Text::d2lua_ov_3502, 4, "v", ""),
-    D2LUA_OV(3503, "D2Client.UI.Text.TEXT_CloseMessageLogDialog", ::D2Client::UI::Text::d2lua_ov_3503, 4, "n", ""),
-    D2LUA_OV(3504, "D2Client.UI.Text.TEXT_OpenMessageLogDialog", ::D2Client::UI::Text::d2lua_ov_3504, 4, "v", ""),
-    D2LUA_OV(3505, "D2Client.UI.Text.TEXT_DestroyMessageLogDialog", ::D2Client::UI::Text::d2lua_ov_3505, 4, "v", ""),
-    D2LUA_OV(3506, "D2Client.UI.Text.TEXT_ClearChatMessages", ::D2Client::UI::Text::d2lua_ov_3506, 4, "v", ""),
-    D2LUA_OV(3507, "D2Client.UI.Text.TEXT_SetUnitOverheadFromSoundTable", ::D2Client::UI::Text::d2lua_ov_3507, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(3508, "D2Client.UI.Text.TEXT_CloseMessageUI", ::D2Client::UI::Text::d2lua_ov_3508, 4, "v", ""),
-    D2LUA_OV(3509, "D2Client.UI.Text.TEXT_ParseMultilineString", ::D2Client::UI::Text::d2lua_ov_3509, 4, "pppp", "D2TextLineStrc|uint16_t|int|uint16_t"),
-    D2LUA_OV(3510, "D2Client.UI.Text.TEXT_AllocTextBox", ::D2Client::UI::Text::d2lua_ov_3510, 4, "ppn", "D2TextBoxStrc|uint16_t"),
-    D2LUA_OV(3511, "D2Client.UI.Text.TEXT_FreeEverything", ::D2Client::UI::Text::d2lua_ov_3511, 4, "v", ""),
-    D2LUA_OV(3512, "D2Client.UI.Text.TEXT_UpdateScrollingText", ::D2Client::UI::Text::d2lua_ov_3512, 4, "nnp", "D2TextBoxStrc"),
-    D2LUA_OV(3513, "D2Client.UI.Text.TEXT_CloseNpcInteraction", ::D2Client::UI::Text::d2lua_ov_3513, 4, "v", ""),
-    D2LUA_OV(3514, "D2Client.UI.Text.TEXT_HandleEscapeKey", ::D2Client::UI::Text::d2lua_ov_3514, 4, "n", ""),
-    D2LUA_OV(3515, "D2Client.UI.Text.TEXT_DrawUnitOverheadText", ::D2Client::UI::Text::d2lua_ov_3515, 4, "vpwpp", "uint16_t|D2UnitStrc|D2HoverTextStrc|int"),
-    D2LUA_OV(3516, "D2Client.UI.Text.TEXT_DrawMonsterHoverText", ::D2Client::UI::Text::d2lua_ov_3516, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3517, "D2Client.UI.Text.TEXT_DrawObjectHoverText", ::D2Client::UI::Text::d2lua_ov_3517, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3518, "D2Client.UI.Text.TEXT_DrawMessageLogAndOverhead", ::D2Client::UI::Text::d2lua_ov_3518, 4, "vp", "D2GameViewStrc"),
-    D2LUA_OV(3519, "D2Client.UI.Text.TEXT_ShowNpcDialog", ::D2Client::UI::Text::d2lua_ov_3519, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(3520, "D2Client.UI.Text.TEXT_ShowScrollingText", ::D2Client::UI::Text::d2lua_ov_3520, 4, "vnnn", ""),
-    D2LUA_OV(3521, "D2Client.UI.Text.TEXT_ShowStaticTextPopup", ::D2Client::UI::Text::d2lua_ov_3521, 4, "vn", ""),
-    D2LUA_OV(3522, "D2Client.UI.Text.TEXT_HandleOverheadTextPacket", ::D2Client::UI::Text::d2lua_ov_3522, 4, "vp", "D2GSPacketSrv0x27"),
-    D2LUA_OV(3523, "D2Client.UI.Text.TEXT_CloseNpcDialog", ::D2Client::UI::Text::d2lua_ov_3523, 4, "v", ""),
-    D2LUA_OV(3524, "D2Client.UI.Text.TEXT_HandleEscapeKey_Thunk", ::D2Client::UI::Text::d2lua_ov_3524, 4, "n", ""),
-    D2LUA_OV(3525, "D2Client.UI.Text.INPUT_TextDismiss", ::D2Client::UI::Text::d2lua_ov_3525, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3526, "D2Client.UI.Text.INPUT_TextClickHandler", ::D2Client::UI::Text::d2lua_ov_3526, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3527, "D2Client.UI.Text.INPUT_TextKeyHandler", ::D2Client::UI::Text::d2lua_ov_3527, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3528, "D2Client.UI.Text.INPUT_TextKeyFilter", ::D2Client::UI::Text::d2lua_ov_3528, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3529, "D2Client.UI.Text.StaticInit_gnTextBoxExclusionX", ::D2Client::UI::Text::d2lua_ov_3529, 4, "v", ""),
+    D2LUA_OV(3445, "D2Client.UI.Text.DRAW_SetMouseWorldOffsets", ::D2Client::UI::Text::d2lua_ov_3445, 4, "vnn", ""),
+    D2LUA_OV(3446, "D2Client.UI.Text.thunk_TEXT_ClearChatMessages", ::D2Client::UI::Text::d2lua_ov_3446, 4, "v", ""),
+    D2LUA_OV(3447, "D2Client.UI.Text.RENDERING_SetCurrentEngineAndIndex", ::D2Client::UI::Text::d2lua_ov_3447, 4, "vnn", ""),
+    D2LUA_OV(3448, "D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp_Unref_004967e0", ::D2Client::UI::Text::d2lua_ov_3448, 4, "v", ""),
+    D2LUA_OV(3449, "D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp_Unref_00496980", ::D2Client::UI::Text::d2lua_ov_3449, 4, "v", ""),
+    D2LUA_OV(3450, "D2Client.UI.Text.PARTY_GetPanelInvGoldBtn", ::D2Client::UI::Text::d2lua_ov_3450, 4, "p", "D2GSPacketSrv0x27_TextStrc"),
+    D2LUA_OV(3451, "D2Client.UI.Text.TEXT_FreeTextLineList", ::D2Client::UI::Text::d2lua_ov_3451, 4, "vp", "D2TextLineStrc"),
+    D2LUA_OV(3452, "D2Client.UI.Text.TEXT_ResetScrollRate", ::D2Client::UI::Text::d2lua_ov_3452, 4, "vp", "D2TextBoxStrc"),
+    D2LUA_OV(3453, "D2Client.UI.Text.TEXT_RecalcTextBoxDimensions", ::D2Client::UI::Text::d2lua_ov_3453, 4, "vp", "D2TextBoxStrc"),
+    D2LUA_OV(3454, "D2Client.UI.Text.TEXT_FreeTextBox", ::D2Client::UI::Text::d2lua_ov_3454, 4, "vp", "D2TextBoxStrc"),
+    D2LUA_OV(3455, "D2Client.UI.Text.TEXT_InitTextDisplaySettings", ::D2Client::UI::Text::d2lua_ov_3455, 4, "v", ""),
+    D2LUA_OV(3456, "D2Client.UI.Text.TEXT_FreeScreenMessage", ::D2Client::UI::Text::d2lua_ov_3456, 4, "vp", "ScreenMessage_t"),
+    D2LUA_OV(3457, "D2Client.UI.Text.TEXT_FreeAllScreenMessages", ::D2Client::UI::Text::d2lua_ov_3457, 4, "vp", "D2ScreenMessageListStrc"),
+    D2LUA_OV(3458, "D2Client.UI.Text.TEXT_SetTextDisplayMode", ::D2Client::UI::Text::d2lua_ov_3458, 4, "vn", ""),
+    D2LUA_OV(3459, "D2Client.UI.Text.Unreferenced_0049d590", ::D2Client::UI::Text::d2lua_ov_3459, 4, "nn", ""),
+    D2LUA_OV(3460, "D2Client.UI.Text.TEXT_DrawScrollingTextBox", ::D2Client::UI::Text::d2lua_ov_3460, 4, "np", "D2TextBoxStrc"),
+    D2LUA_OV(3461, "D2Client.UI.Text.TEXT_DrawTextBoxAtPosition", ::D2Client::UI::Text::d2lua_ov_3461, 4, "vpnn", "D2TextBoxStrc"),
+    D2LUA_OV(3462, "D2Client.UI.Text.TEXT_DrawTextBoxWithBorderCheck", ::D2Client::UI::Text::d2lua_ov_3462, 4, "npp", "D2TextBoxStrc|int"),
+    D2LUA_OV(3463, "D2Client.UI.Text.TEXT_OnClickCloseNpcDialog", ::D2Client::UI::Text::d2lua_ov_3463, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3464, "D2Client.UI.Text.TEXT_SetNpcMenuSelection", ::D2Client::UI::Text::d2lua_ov_3464, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3465, "D2Client.UI.Text.TEXT_ClearNpcMenuSelection", ::D2Client::UI::Text::d2lua_ov_3465, 4, "v", ""),
+    D2LUA_OV(3466, "D2Client.UI.Text.Unreferenced_0049da60", ::D2Client::UI::Text::d2lua_ov_3466, 4, "vn", ""),
+    D2LUA_OV(3467, "D2Client.UI.Text.Unreferenced_0049dac0", ::D2Client::UI::Text::d2lua_ov_3467, 4, "np", "uint8_t"),
+    D2LUA_OV(3468, "D2Client.UI.Text.Unreferenced_0049dae0", ::D2Client::UI::Text::d2lua_ov_3468, 4, "npp", "D2TextBoxStrc|D2CoordStrc"),
+    D2LUA_OV(3469, "D2Client.UI.Text.TEXT_AllocScreenMessage", ::D2Client::UI::Text::d2lua_ov_3469, 4, "pp", "ScreenMessage_t|ScreenMessage_t"),
+    D2LUA_OV(3470, "D2Client.UI.Text.TEXT_InsertScreenMessage", ::D2Client::UI::Text::d2lua_ov_3470, 4, "vp", "ScreenMessage_t"),
+    D2LUA_OV(3471, "D2Client.UI.Text.TEXT_DrawChatMessages", ::D2Client::UI::Text::d2lua_ov_3471, 4, "v", ""),
+    D2LUA_OV(3472, "D2Client.UI.Text.TEXT_DrawPartyMessages", ::D2Client::UI::Text::d2lua_ov_3472, 4, "v", ""),
+    D2LUA_OV(3473, "D2Client.UI.Text.TEXT_FindNonOverlappingRect", ::D2Client::UI::Text::d2lua_ov_3473, 4, "bnp", "RECT"),
+    D2LUA_OV(3474, "D2Client.UI.Text.TEXT_ConvertCharToWideWithLanguage", ::D2Client::UI::Text::d2lua_ov_3474, 4, "bnpp", "uint16_t|char"),
+    D2LUA_OV(3475, "D2Client.UI.Text.TEXT_FreeStaticTextBox", ::D2Client::UI::Text::d2lua_ov_3475, 4, "v", ""),
+    D2LUA_OV(3476, "D2Client.UI.Text.TEXT_DrawAllMessageLog", ::D2Client::UI::Text::d2lua_ov_3476, 4, "v", ""),
+    D2LUA_OV(3477, "D2Client.UI.Text.Unreferenced_0049e390", ::D2Client::UI::Text::d2lua_ov_3477, 4, "n", ""),
+    D2LUA_OV(3478, "D2Client.UI.Text.TEXT_PrintGameString", ::D2Client::UI::Text::d2lua_ov_3478, 4, "vpn", "uint16_t"),
+    D2LUA_OV(3479, "D2Client.UI.Text.TEXT_PrintPartyMessage", ::D2Client::UI::Text::d2lua_ov_3479, 4, "vpn", "uint16_t"),
+    D2LUA_OV(3480, "D2Client.UI.Text.TEXT_SetScrollCompleteCallback", ::D2Client::UI::Text::d2lua_ov_3480, 4, "vpp", "pfnTextScrollComplete|void"),
+    D2LUA_OV(3481, "D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp_Unref_0049e7f0", ::D2Client::UI::Text::d2lua_ov_3481, 4, "v", ""),
+    D2LUA_OV(3482, "D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp_Unref_0049e800", ::D2Client::UI::Text::d2lua_ov_3482, 4, "v", ""),
+    D2LUA_OV(3483, "D2Client.UI.Text.TEXT_SetTextBoxExclusionRect", ::D2Client::UI::Text::d2lua_ov_3483, 4, "v", ""),
+    D2LUA_OV(3484, "D2Client.UI.Text.Unreferenced_0049e860", ::D2Client::UI::Text::d2lua_ov_3484, 4, "v", ""),
+    D2LUA_OV(3485, "D2Client.UI.Text.TEXT_GetTextDisplayMode", ::D2Client::UI::Text::d2lua_ov_3485, 4, "n", ""),
+    D2LUA_OV(3486, "D2Client.UI.Text.TEXT_GetOverheadSpeakerUnit", ::D2Client::UI::Text::d2lua_ov_3486, 4, "w", "D2UnitStrc"),
+    D2LUA_OV(3487, "D2Client.UI.Text.TEXT_FormatEventMessage", ::D2Client::UI::Text::d2lua_ov_3487, 4, "npp", "D2Packet0x5aEventStructure|uint16_t"),
+    D2LUA_OV(3488, "D2Client.UI.Text.TEXT_HandleEventMessagePacket", ::D2Client::UI::Text::d2lua_ov_3488, 4, "vp", "D2Packet0x5aEventStructure"),
+    D2LUA_OV(3489, "D2Client.UI.Text.TEXT_FreeHoverText", ::D2Client::UI::Text::d2lua_ov_3489, 4, "vp", "D2HoverTextStrc"),
+    D2LUA_OV(3490, "D2Client.UI.Text.TEXT_SetUnitHoverText", ::D2Client::UI::Text::d2lua_ov_3490, 4, "vnpnw", "char|D2UnitStrc"),
+    D2LUA_OV(3491, "D2Client.UI.Text.TEXT_ProcessChatMessage", ::D2Client::UI::Text::d2lua_ov_3491, 4, "vp", "MessageStrc"),
+    D2LUA_OV(3492, "D2Client.UI.Text.TEXT_ClearUnitHoverText", ::D2Client::UI::Text::d2lua_ov_3492, 4, "vp", "D2GSPacketSrv0x76"),
+    D2LUA_OV(3493, "D2Client.UI.Text.TEXT_GetOverheadGlobalPointer", ::D2Client::UI::Text::d2lua_ov_3493, 4, "p", "D2GSPacketSrv0x27_TextStrc"),
+    D2LUA_OV(3494, "D2Client.UI.Text.TEXT_LookupSoundStringIndex", ::D2Client::UI::Text::d2lua_ov_3494, 4, "pn", "uint16_t"),
+    D2LUA_OV(3495, "D2Client.UI.Text.TEXT_CloseScrollingText", ::D2Client::UI::Text::d2lua_ov_3495, 4, "v", ""),
+    D2LUA_OV(3496, "D2Client.UI.Text.TEXT_DrawScrollBackground", ::D2Client::UI::Text::d2lua_ov_3496, 4, "v", ""),
+    D2LUA_OV(3497, "D2Client.UI.Text.TEXT_DrawQuestScrollAnimation", ::D2Client::UI::Text::d2lua_ov_3497, 4, "vn", ""),
+    D2LUA_OV(3498, "D2Client.UI.Text.TEXT_FreeScrollDC6Images", ::D2Client::UI::Text::d2lua_ov_3498, 4, "v", ""),
+    D2LUA_OV(3499, "D2Client.UI.Text.TEXT_OnEscCloseQuestScroll", ::D2Client::UI::Text::d2lua_ov_3499, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3500, "D2Client.UI.Text.TEXT_OnClickCloseQuestScroll", ::D2Client::UI::Text::d2lua_ov_3500, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3501, "D2Client.UI.Text.TEXT_OnPanelUnregister_NoOp", ::D2Client::UI::Text::d2lua_ov_3501, 4, "v", ""),
+    D2LUA_OV(3502, "D2Client.UI.Text.TEXT_DrawQuestScrollUI", ::D2Client::UI::Text::d2lua_ov_3502, 4, "v", ""),
+    D2LUA_OV(3503, "D2Client.UI.Text.TEXT_HandleScrollLinePacket", ::D2Client::UI::Text::d2lua_ov_3503, 4, "vp", "D2GSPacketSrv0x50"),
+    D2LUA_OV(3504, "D2Client.UI.Text.TEXT_OpenQuestScroll", ::D2Client::UI::Text::d2lua_ov_3504, 4, "vwp", "D2UnitStrc|D2ItemsTxt"),
+    D2LUA_OV(3505, "D2Client.UI.Text.TEXT_IsScrollingTextActive", ::D2Client::UI::Text::d2lua_ov_3505, 4, "n", ""),
+    D2LUA_OV(3506, "D2Client.UI.Text.TEXT_FreeChatAndLogMessages", ::D2Client::UI::Text::d2lua_ov_3506, 4, "v", ""),
+    D2LUA_OV(3507, "D2Client.UI.Text.TEXT_CloseMessageLogDialog", ::D2Client::UI::Text::d2lua_ov_3507, 4, "n", ""),
+    D2LUA_OV(3508, "D2Client.UI.Text.TEXT_OpenMessageLogDialog", ::D2Client::UI::Text::d2lua_ov_3508, 4, "v", ""),
+    D2LUA_OV(3509, "D2Client.UI.Text.TEXT_DestroyMessageLogDialog", ::D2Client::UI::Text::d2lua_ov_3509, 4, "v", ""),
+    D2LUA_OV(3510, "D2Client.UI.Text.TEXT_ClearChatMessages", ::D2Client::UI::Text::d2lua_ov_3510, 4, "v", ""),
+    D2LUA_OV(3511, "D2Client.UI.Text.TEXT_SetUnitOverheadFromSoundTable", ::D2Client::UI::Text::d2lua_ov_3511, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(3512, "D2Client.UI.Text.TEXT_CloseMessageUI", ::D2Client::UI::Text::d2lua_ov_3512, 4, "v", ""),
+    D2LUA_OV(3513, "D2Client.UI.Text.TEXT_ParseMultilineString", ::D2Client::UI::Text::d2lua_ov_3513, 4, "pppp", "D2TextLineStrc|uint16_t|int|uint16_t"),
+    D2LUA_OV(3514, "D2Client.UI.Text.TEXT_AllocTextBox", ::D2Client::UI::Text::d2lua_ov_3514, 4, "ppn", "D2TextBoxStrc|uint16_t"),
+    D2LUA_OV(3515, "D2Client.UI.Text.TEXT_FreeEverything", ::D2Client::UI::Text::d2lua_ov_3515, 4, "v", ""),
+    D2LUA_OV(3516, "D2Client.UI.Text.TEXT_UpdateScrollingText", ::D2Client::UI::Text::d2lua_ov_3516, 4, "nnp", "D2TextBoxStrc"),
+    D2LUA_OV(3517, "D2Client.UI.Text.TEXT_CloseNpcInteraction", ::D2Client::UI::Text::d2lua_ov_3517, 4, "v", ""),
+    D2LUA_OV(3518, "D2Client.UI.Text.TEXT_HandleEscapeKey", ::D2Client::UI::Text::d2lua_ov_3518, 4, "n", ""),
+    D2LUA_OV(3519, "D2Client.UI.Text.TEXT_DrawUnitOverheadText", ::D2Client::UI::Text::d2lua_ov_3519, 4, "vpwpp", "uint16_t|D2UnitStrc|D2HoverTextStrc|int"),
+    D2LUA_OV(3520, "D2Client.UI.Text.TEXT_DrawMonsterHoverText", ::D2Client::UI::Text::d2lua_ov_3520, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3521, "D2Client.UI.Text.TEXT_DrawObjectHoverText", ::D2Client::UI::Text::d2lua_ov_3521, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3522, "D2Client.UI.Text.TEXT_DrawMessageLogAndOverhead", ::D2Client::UI::Text::d2lua_ov_3522, 4, "vp", "D2GameViewStrc"),
+    D2LUA_OV(3523, "D2Client.UI.Text.TEXT_ShowNpcDialog", ::D2Client::UI::Text::d2lua_ov_3523, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(3524, "D2Client.UI.Text.TEXT_ShowScrollingText", ::D2Client::UI::Text::d2lua_ov_3524, 4, "vnnn", ""),
+    D2LUA_OV(3525, "D2Client.UI.Text.TEXT_ShowStaticTextPopup", ::D2Client::UI::Text::d2lua_ov_3525, 4, "vn", ""),
+    D2LUA_OV(3526, "D2Client.UI.Text.TEXT_HandleOverheadTextPacket", ::D2Client::UI::Text::d2lua_ov_3526, 4, "vp", "D2GSPacketSrv0x27"),
+    D2LUA_OV(3527, "D2Client.UI.Text.TEXT_CloseNpcDialog", ::D2Client::UI::Text::d2lua_ov_3527, 4, "v", ""),
+    D2LUA_OV(3528, "D2Client.UI.Text.TEXT_HandleEscapeKey_Thunk", ::D2Client::UI::Text::d2lua_ov_3528, 4, "n", ""),
+    D2LUA_OV(3529, "D2Client.UI.Text.INPUT_TextDismiss", ::D2Client::UI::Text::d2lua_ov_3529, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3530, "D2Client.UI.Text.INPUT_TextClickHandler", ::D2Client::UI::Text::d2lua_ov_3530, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3531, "D2Client.UI.Text.INPUT_TextKeyHandler", ::D2Client::UI::Text::d2lua_ov_3531, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3532, "D2Client.UI.Text.INPUT_TextKeyFilter", ::D2Client::UI::Text::d2lua_ov_3532, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3533, "D2Client.UI.Text.StaticInit_gnTextBoxExclusionX", ::D2Client::UI::Text::d2lua_ov_3533, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Text = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

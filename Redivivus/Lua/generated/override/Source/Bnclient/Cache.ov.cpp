@@ -4,69 +4,69 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Bnclient::Cache { constexpr auto d2lua_ov_266 = &CACHE_ComputeCRC32; }
-namespace Bnclient::Cache { constexpr auto d2lua_ov_267 = &CACHE_DecryptBlock; }
-namespace Bnclient::Cache { constexpr auto d2lua_ov_268 = &CACHE_EncryptBlock; }
-namespace Bnclient::Cache { constexpr auto d2lua_ov_269 = &CACHE_GetFileTime; }
-namespace Bnclient::Cache { constexpr auto d2lua_ov_270 = &CACHE_HashString; }
-namespace Bnclient::Cache { constexpr auto d2lua_ov_271 = &CACHE_InitCryptTable; }
-namespace Bnclient::Cache { constexpr auto d2lua_ov_272 = &CACHE_FindHashEntry; }
-namespace Bnclient::Cache { constexpr auto d2lua_ov_273 = &CACHE_RemoveEntry; }
+namespace Bnclient::Cache { constexpr auto d2lua_ov_267 = &CACHE_ComputeCRC32; }
+namespace Bnclient::Cache { constexpr auto d2lua_ov_268 = &CACHE_DecryptBlock; }
+namespace Bnclient::Cache { constexpr auto d2lua_ov_269 = &CACHE_EncryptBlock; }
+namespace Bnclient::Cache { constexpr auto d2lua_ov_270 = &CACHE_GetFileTime; }
+namespace Bnclient::Cache { constexpr auto d2lua_ov_271 = &CACHE_HashString; }
+namespace Bnclient::Cache { constexpr auto d2lua_ov_272 = &CACHE_InitCryptTable; }
+namespace Bnclient::Cache { constexpr auto d2lua_ov_273 = &CACHE_FindHashEntry; }
+namespace Bnclient::Cache { constexpr auto d2lua_ov_274 = &CACHE_RemoveEntry; }
 #if !defined(_WIN32) && (D2_MAC_CARBON || D2_BACKEND_POSIX)
-namespace Bnclient::Cache { constexpr auto d2lua_ov_274 = &CACHE_BuildFilePath; }
+namespace Bnclient::Cache { constexpr auto d2lua_ov_275 = &CACHE_BuildFilePath; }
 #endif
-namespace Bnclient::Cache { constexpr auto d2lua_ov_275 = &CACHE_DeleteFile; }
-namespace Bnclient::Cache { constexpr auto d2lua_ov_276 = &CACHE_FreeAll; }
-namespace Bnclient::Cache { constexpr auto d2lua_ov_277 = &CACHE_FreeMem; }
-namespace Bnclient::Cache { constexpr auto d2lua_ov_278 = &CACHE_Open; }
-namespace Bnclient::Cache { constexpr auto d2lua_ov_279 = &CACHE_Rebuild; }
-namespace Bnclient::Cache { constexpr auto d2lua_ov_280 = &CACHE_ReadData; }
-namespace Bnclient::Cache { constexpr auto d2lua_ov_281 = &CACHE_WriteData; }
-namespace Bnclient::Cache { constexpr auto d2lua_ov_282 = &StaticInit_CriticalSection_00881894; }
-namespace Bnclient::Cache { constexpr auto d2lua_ov_283 = &StaticFini_CriticalSection_00881894; }
+namespace Bnclient::Cache { constexpr auto d2lua_ov_276 = &CACHE_DeleteFile; }
+namespace Bnclient::Cache { constexpr auto d2lua_ov_277 = &CACHE_FreeAll; }
+namespace Bnclient::Cache { constexpr auto d2lua_ov_278 = &CACHE_FreeMem; }
+namespace Bnclient::Cache { constexpr auto d2lua_ov_279 = &CACHE_Open; }
+namespace Bnclient::Cache { constexpr auto d2lua_ov_280 = &CACHE_Rebuild; }
+namespace Bnclient::Cache { constexpr auto d2lua_ov_281 = &CACHE_ReadData; }
+namespace Bnclient::Cache { constexpr auto d2lua_ov_282 = &CACHE_WriteData; }
+namespace Bnclient::Cache { constexpr auto d2lua_ov_283 = &StaticInit_CriticalSection_00881894; }
+namespace Bnclient::Cache { constexpr auto d2lua_ov_284 = &StaticFini_CriticalSection_00881894; }
 
-D2LUA_OV_CHECK("Bnclient.Cache.CACHE_ComputeCRC32", ::Bnclient::Cache::d2lua_ov_266, "npn");
-D2LUA_OV_CHECK("Bnclient.Cache.CACHE_DecryptBlock", ::Bnclient::Cache::d2lua_ov_267, "vpnn");
-D2LUA_OV_CHECK("Bnclient.Cache.CACHE_EncryptBlock", ::Bnclient::Cache::d2lua_ov_268, "vpnn");
-D2LUA_OV_CHECK("Bnclient.Cache.CACHE_GetFileTime", ::Bnclient::Cache::d2lua_ov_269, "pn");
-D2LUA_OV_CHECK("Bnclient.Cache.CACHE_HashString", ::Bnclient::Cache::d2lua_ov_270, "nnp");
-D2LUA_OV_CHECK("Bnclient.Cache.CACHE_InitCryptTable", ::Bnclient::Cache::d2lua_ov_271, "v");
-D2LUA_OV_CHECK("Bnclient.Cache.CACHE_FindHashEntry", ::Bnclient::Cache::d2lua_ov_272, "nnp");
-D2LUA_OV_CHECK("Bnclient.Cache.CACHE_RemoveEntry", ::Bnclient::Cache::d2lua_ov_273, "vp");
+D2LUA_OV_CHECK("Bnclient.Cache.CACHE_ComputeCRC32", ::Bnclient::Cache::d2lua_ov_267, "npn");
+D2LUA_OV_CHECK("Bnclient.Cache.CACHE_DecryptBlock", ::Bnclient::Cache::d2lua_ov_268, "vpnn");
+D2LUA_OV_CHECK("Bnclient.Cache.CACHE_EncryptBlock", ::Bnclient::Cache::d2lua_ov_269, "vpnn");
+D2LUA_OV_CHECK("Bnclient.Cache.CACHE_GetFileTime", ::Bnclient::Cache::d2lua_ov_270, "pn");
+D2LUA_OV_CHECK("Bnclient.Cache.CACHE_HashString", ::Bnclient::Cache::d2lua_ov_271, "nnp");
+D2LUA_OV_CHECK("Bnclient.Cache.CACHE_InitCryptTable", ::Bnclient::Cache::d2lua_ov_272, "v");
+D2LUA_OV_CHECK("Bnclient.Cache.CACHE_FindHashEntry", ::Bnclient::Cache::d2lua_ov_273, "nnp");
+D2LUA_OV_CHECK("Bnclient.Cache.CACHE_RemoveEntry", ::Bnclient::Cache::d2lua_ov_274, "vp");
 #if !defined(_WIN32) && (D2_MAC_CARBON || D2_BACKEND_POSIX)
-D2LUA_OV_CHECK("Bnclient.Cache.CACHE_BuildFilePath", ::Bnclient::Cache::d2lua_ov_274, "vp");
+D2LUA_OV_CHECK("Bnclient.Cache.CACHE_BuildFilePath", ::Bnclient::Cache::d2lua_ov_275, "vp");
 #endif
-D2LUA_OV_CHECK("Bnclient.Cache.CACHE_DeleteFile", ::Bnclient::Cache::d2lua_ov_275, "v");
-D2LUA_OV_CHECK("Bnclient.Cache.CACHE_FreeAll", ::Bnclient::Cache::d2lua_ov_276, "v");
-D2LUA_OV_CHECK("Bnclient.Cache.CACHE_FreeMem", ::Bnclient::Cache::d2lua_ov_277, "npn");
-D2LUA_OV_CHECK("Bnclient.Cache.CACHE_Open", ::Bnclient::Cache::d2lua_ov_278, "n");
-D2LUA_OV_CHECK("Bnclient.Cache.CACHE_Rebuild", ::Bnclient::Cache::d2lua_ov_279, "v");
-D2LUA_OV_CHECK("Bnclient.Cache.CACHE_ReadData", ::Bnclient::Cache::d2lua_ov_280, "npppp");
-D2LUA_OV_CHECK("Bnclient.Cache.CACHE_WriteData", ::Bnclient::Cache::d2lua_ov_281, "nppnpnn");
-D2LUA_OV_CHECK("Bnclient.Cache.StaticInit_CriticalSection_00881894", ::Bnclient::Cache::d2lua_ov_282, "v");
-D2LUA_OV_CHECK("Bnclient.Cache.StaticFini_CriticalSection_00881894", ::Bnclient::Cache::d2lua_ov_283, "v");
+D2LUA_OV_CHECK("Bnclient.Cache.CACHE_DeleteFile", ::Bnclient::Cache::d2lua_ov_276, "v");
+D2LUA_OV_CHECK("Bnclient.Cache.CACHE_FreeAll", ::Bnclient::Cache::d2lua_ov_277, "v");
+D2LUA_OV_CHECK("Bnclient.Cache.CACHE_FreeMem", ::Bnclient::Cache::d2lua_ov_278, "npn");
+D2LUA_OV_CHECK("Bnclient.Cache.CACHE_Open", ::Bnclient::Cache::d2lua_ov_279, "n");
+D2LUA_OV_CHECK("Bnclient.Cache.CACHE_Rebuild", ::Bnclient::Cache::d2lua_ov_280, "v");
+D2LUA_OV_CHECK("Bnclient.Cache.CACHE_ReadData", ::Bnclient::Cache::d2lua_ov_281, "npppp");
+D2LUA_OV_CHECK("Bnclient.Cache.CACHE_WriteData", ::Bnclient::Cache::d2lua_ov_282, "nppnpnn");
+D2LUA_OV_CHECK("Bnclient.Cache.StaticInit_CriticalSection_00881894", ::Bnclient::Cache::d2lua_ov_283, "v");
+D2LUA_OV_CHECK("Bnclient.Cache.StaticFini_CriticalSection_00881894", ::Bnclient::Cache::d2lua_ov_284, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(266, "Bnclient.Cache.CACHE_ComputeCRC32", ::Bnclient::Cache::d2lua_ov_266, 4, "npn", "uint8_t"),
-    D2LUA_OV(267, "Bnclient.Cache.CACHE_DecryptBlock", ::Bnclient::Cache::d2lua_ov_267, 4, "vpnn", "uint32_t"),
-    D2LUA_OV(268, "Bnclient.Cache.CACHE_EncryptBlock", ::Bnclient::Cache::d2lua_ov_268, 4, "vpnn", "uint32_t"),
-    D2LUA_OV(269, "Bnclient.Cache.CACHE_GetFileTime", ::Bnclient::Cache::d2lua_ov_269, 4, "pn", "LPFILETIME"),
-    D2LUA_OV(270, "Bnclient.Cache.CACHE_HashString", ::Bnclient::Cache::d2lua_ov_270, 4, "nnp", "char"),
-    D2LUA_OV(271, "Bnclient.Cache.CACHE_InitCryptTable", ::Bnclient::Cache::d2lua_ov_271, 4, "v", ""),
-    D2LUA_OV(272, "Bnclient.Cache.CACHE_FindHashEntry", ::Bnclient::Cache::d2lua_ov_272, 4, "nnp", "char"),
-    D2LUA_OV(273, "Bnclient.Cache.CACHE_RemoveEntry", ::Bnclient::Cache::d2lua_ov_273, 4, "vp", "char"),
+    D2LUA_OV(267, "Bnclient.Cache.CACHE_ComputeCRC32", ::Bnclient::Cache::d2lua_ov_267, 4, "npn", "uint8_t"),
+    D2LUA_OV(268, "Bnclient.Cache.CACHE_DecryptBlock", ::Bnclient::Cache::d2lua_ov_268, 4, "vpnn", "uint32_t"),
+    D2LUA_OV(269, "Bnclient.Cache.CACHE_EncryptBlock", ::Bnclient::Cache::d2lua_ov_269, 4, "vpnn", "uint32_t"),
+    D2LUA_OV(270, "Bnclient.Cache.CACHE_GetFileTime", ::Bnclient::Cache::d2lua_ov_270, 4, "pn", "LPFILETIME"),
+    D2LUA_OV(271, "Bnclient.Cache.CACHE_HashString", ::Bnclient::Cache::d2lua_ov_271, 4, "nnp", "char"),
+    D2LUA_OV(272, "Bnclient.Cache.CACHE_InitCryptTable", ::Bnclient::Cache::d2lua_ov_272, 4, "v", ""),
+    D2LUA_OV(273, "Bnclient.Cache.CACHE_FindHashEntry", ::Bnclient::Cache::d2lua_ov_273, 4, "nnp", "char"),
+    D2LUA_OV(274, "Bnclient.Cache.CACHE_RemoveEntry", ::Bnclient::Cache::d2lua_ov_274, 4, "vp", "char"),
 #if !defined(_WIN32) && (D2_MAC_CARBON || D2_BACKEND_POSIX)
-    D2LUA_OV(274, "Bnclient.Cache.CACHE_BuildFilePath", ::Bnclient::Cache::d2lua_ov_274, 4, "vp", "LPSTR"),
+    D2LUA_OV(275, "Bnclient.Cache.CACHE_BuildFilePath", ::Bnclient::Cache::d2lua_ov_275, 4, "vp", "LPSTR"),
 #endif
-    D2LUA_OV(275, "Bnclient.Cache.CACHE_DeleteFile", ::Bnclient::Cache::d2lua_ov_275, 4, "v", ""),
-    D2LUA_OV(276, "Bnclient.Cache.CACHE_FreeAll", ::Bnclient::Cache::d2lua_ov_276, 4, "v", ""),
-    D2LUA_OV(277, "Bnclient.Cache.CACHE_FreeMem", ::Bnclient::Cache::d2lua_ov_277, 4, "npn", "void"),
-    D2LUA_OV(278, "Bnclient.Cache.CACHE_Open", ::Bnclient::Cache::d2lua_ov_278, 4, "n", ""),
-    D2LUA_OV(279, "Bnclient.Cache.CACHE_Rebuild", ::Bnclient::Cache::d2lua_ov_279, 4, "v", ""),
-    D2LUA_OV(280, "Bnclient.Cache.CACHE_ReadData", ::Bnclient::Cache::d2lua_ov_280, 4, "npppp", "char|FILETIME|uint32_t|LPDWORD"),
-    D2LUA_OV(281, "Bnclient.Cache.CACHE_WriteData", ::Bnclient::Cache::d2lua_ov_281, 4, "nppnpnn", "char|LPCVOID|FILETIME"),
-    D2LUA_OV(282, "Bnclient.Cache.StaticInit_CriticalSection_00881894", ::Bnclient::Cache::d2lua_ov_282, 4, "v", ""),
-    D2LUA_OV(283, "Bnclient.Cache.StaticFini_CriticalSection_00881894", ::Bnclient::Cache::d2lua_ov_283, 4, "v", ""),
+    D2LUA_OV(276, "Bnclient.Cache.CACHE_DeleteFile", ::Bnclient::Cache::d2lua_ov_276, 4, "v", ""),
+    D2LUA_OV(277, "Bnclient.Cache.CACHE_FreeAll", ::Bnclient::Cache::d2lua_ov_277, 4, "v", ""),
+    D2LUA_OV(278, "Bnclient.Cache.CACHE_FreeMem", ::Bnclient::Cache::d2lua_ov_278, 4, "npn", "void"),
+    D2LUA_OV(279, "Bnclient.Cache.CACHE_Open", ::Bnclient::Cache::d2lua_ov_279, 4, "n", ""),
+    D2LUA_OV(280, "Bnclient.Cache.CACHE_Rebuild", ::Bnclient::Cache::d2lua_ov_280, 4, "v", ""),
+    D2LUA_OV(281, "Bnclient.Cache.CACHE_ReadData", ::Bnclient::Cache::d2lua_ov_281, 4, "npppp", "char|FILETIME|uint32_t|LPDWORD"),
+    D2LUA_OV(282, "Bnclient.Cache.CACHE_WriteData", ::Bnclient::Cache::d2lua_ov_282, 4, "nppnpnn", "char|LPCVOID|FILETIME"),
+    D2LUA_OV(283, "Bnclient.Cache.StaticInit_CriticalSection_00881894", ::Bnclient::Cache::d2lua_ov_283, 4, "v", ""),
+    D2LUA_OV(284, "Bnclient.Cache.StaticFini_CriticalSection_00881894", ::Bnclient::Cache::d2lua_ov_284, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Bnclient_Cache = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

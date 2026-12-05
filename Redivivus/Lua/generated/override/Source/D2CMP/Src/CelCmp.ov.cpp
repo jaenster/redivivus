@@ -4,153 +4,153 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_515 = &CELCMP_GetDirectionFrameTableIndex; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_516 = &CELCMP_GetPaletteShiftValue; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_517 = &CELCMP_CanConvertFormat; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_518 = &CELCMP_GetFrameDecodeHandlerForward; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_519 = &CELCMP_GetFrameDecodeHandlerReverse; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_520 = &CELCMP_ValidateCelFilePointer; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_521 = &CELCMP_AllocateDecodedCelFile; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_522 = &CELCMP_FixupOffsetsAndSerialize; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_523 = &CELCMP_ApplyPaletteToAllFrames; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_524 = &CELCMP_SerializeCelFileToMemory; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_525 = &CELCMP_FixupPointersAndPrepare; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_526 = &CELCMP_FreeCelFileMemory; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_527 = &CELCMP_InvokeFormatSpecificCleanup; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_528 = &CELCMP_DrawCelFrame; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_529 = &CELCMP_CopyCelDataToBuffer; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_530 = &CELCMP_DrawCelFrameFromGfxData; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_531 = &CELCMP_DrawCelFrameCentered; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_532 = &CELCMP_ValidateGfxDataIndexInRange; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_533 = &CELCMP_GetDC6BlockFromGfxData; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_534 = &GetDC6Width; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_535 = &GetDC6Height; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_536 = &GetDC6OffsetX; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_537 = &GetDC6OffsetY; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_538 = &CELCMP_GetDC6BlockDataPointer; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_539 = &CELCMP_GetDC6DirectionCount; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_540 = &IMAGE_GetFramesCount; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_541 = &CELCMP_SetPixelDataFreeCallback; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_542 = &CELCMP_GetPixelDataFreeCallback; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_543 = &DeleteCellFile; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_544 = &CELCMP_GetDC6BlockPixelData; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_545 = &Unreferenced_00601b40; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_546 = &CELCMP_RoundUpToMultiple; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_547 = &CELCMP_FreeCelFileAndData; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_548 = &CELCMP_AddCelFrameToCache; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_549 = &CELCMP_FreeCachedCelFrame; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_550 = &CELCMP_CreateCelFileFromCache; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_551 = &CELCMP_RoundUpToMultiple_Unreferenced; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_552 = &GFX_SetSpriteCacheFreeCallback; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_553 = &BITSTREAM_InitWriter; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_554 = &BITSTREAM_CopyState; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_555 = &BITSTREAM_GetByteOffset; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_556 = &BITSTREAM_AdvanceBits; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_557 = &GFX_InitGlobalCriticalSection; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_558 = &GFX_DestroyGlobalCriticalSection; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_559 = &CELCMP_ApplyColorKeyToAllPixels; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_560 = &__GSHandlerCheck_EH_6ca286; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_561 = &StaticInit_gCelCmpCacheHandler; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_562 = &StaticFini_gCelCmpCacheHandler; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_517 = &CELCMP_GetDirectionFrameTableIndex; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_518 = &CELCMP_GetPaletteShiftValue; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_519 = &CELCMP_CanConvertFormat; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_520 = &CELCMP_GetFrameDecodeHandlerForward; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_521 = &CELCMP_GetFrameDecodeHandlerReverse; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_522 = &CELCMP_ValidateCelFilePointer; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_523 = &CELCMP_AllocateDecodedCelFile; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_524 = &CELCMP_FixupOffsetsAndSerialize; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_525 = &CELCMP_ApplyPaletteToAllFrames; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_526 = &CELCMP_SerializeCelFileToMemory; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_527 = &CELCMP_FixupPointersAndPrepare; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_528 = &CELCMP_FreeCelFileMemory; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_529 = &CELCMP_InvokeFormatSpecificCleanup; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_530 = &CELCMP_DrawCelFrame; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_531 = &CELCMP_CopyCelDataToBuffer; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_532 = &CELCMP_DrawCelFrameFromGfxData; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_533 = &CELCMP_DrawCelFrameCentered; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_534 = &CELCMP_ValidateGfxDataIndexInRange; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_535 = &CELCMP_GetDC6BlockFromGfxData; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_536 = &GetDC6Width; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_537 = &GetDC6Height; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_538 = &GetDC6OffsetX; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_539 = &GetDC6OffsetY; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_540 = &CELCMP_GetDC6BlockDataPointer; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_541 = &CELCMP_GetDC6DirectionCount; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_542 = &IMAGE_GetFramesCount; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_543 = &CELCMP_SetPixelDataFreeCallback; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_544 = &CELCMP_GetPixelDataFreeCallback; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_545 = &DeleteCellFile; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_546 = &CELCMP_GetDC6BlockPixelData; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_547 = &Unreferenced_00601b40; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_548 = &CELCMP_RoundUpToMultiple; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_549 = &CELCMP_FreeCelFileAndData; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_550 = &CELCMP_AddCelFrameToCache; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_551 = &CELCMP_FreeCachedCelFrame; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_552 = &CELCMP_CreateCelFileFromCache; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_553 = &CELCMP_RoundUpToMultiple_Unreferenced; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_554 = &GFX_SetSpriteCacheFreeCallback; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_555 = &BITSTREAM_InitWriter; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_556 = &BITSTREAM_CopyState; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_557 = &BITSTREAM_GetByteOffset; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_558 = &BITSTREAM_AdvanceBits; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_559 = &GFX_InitGlobalCriticalSection; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_560 = &GFX_DestroyGlobalCriticalSection; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_561 = &CELCMP_ApplyColorKeyToAllPixels; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_562 = &__GSHandlerCheck_EH_6ca286; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_563 = &StaticInit_gCelCmpCacheHandler; }
+namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_564 = &StaticFini_gCelCmpCacheHandler; }
 
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetDirectionFrameTableIndex", ::D2CMP::SRC::CelCmp::d2lua_ov_515, "nnn");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetPaletteShiftValue", ::D2CMP::SRC::CelCmp::d2lua_ov_516, "nnnnn");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_CanConvertFormat", ::D2CMP::SRC::CelCmp::d2lua_ov_517, "nnn");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetFrameDecodeHandlerForward", ::D2CMP::SRC::CelCmp::d2lua_ov_518, "nnn");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetFrameDecodeHandlerReverse", ::D2CMP::SRC::CelCmp::d2lua_ov_519, "nnn");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_ValidateCelFilePointer", ::D2CMP::SRC::CelCmp::d2lua_ov_520, "vnn");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_AllocateDecodedCelFile", ::D2CMP::SRC::CelCmp::d2lua_ov_521, "npppn");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_FixupOffsetsAndSerialize", ::D2CMP::SRC::CelCmp::d2lua_ov_522, "vppp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_ApplyPaletteToAllFrames", ::D2CMP::SRC::CelCmp::d2lua_ov_523, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_SerializeCelFileToMemory", ::D2CMP::SRC::CelCmp::d2lua_ov_524, "nppp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_FixupPointersAndPrepare", ::D2CMP::SRC::CelCmp::d2lua_ov_525, "vpppnnp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_FreeCelFileMemory", ::D2CMP::SRC::CelCmp::d2lua_ov_526, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_InvokeFormatSpecificCleanup", ::D2CMP::SRC::CelCmp::d2lua_ov_527, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_DrawCelFrame", ::D2CMP::SRC::CelCmp::d2lua_ov_528, "vpnnnnpnnppp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_CopyCelDataToBuffer", ::D2CMP::SRC::CelCmp::d2lua_ov_529, "npnnp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_DrawCelFrameFromGfxData", ::D2CMP::SRC::CelCmp::d2lua_ov_530, "vpnnnnpnnppnnp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_DrawCelFrameCentered", ::D2CMP::SRC::CelCmp::d2lua_ov_531, "vpnnnnpnnpn");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_ValidateGfxDataIndexInRange", ::D2CMP::SRC::CelCmp::d2lua_ov_532, "np");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetDC6BlockFromGfxData", ::D2CMP::SRC::CelCmp::d2lua_ov_533, "pp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.GetDC6Width", ::D2CMP::SRC::CelCmp::d2lua_ov_534, "np");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.GetDC6Height", ::D2CMP::SRC::CelCmp::d2lua_ov_535, "np");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.GetDC6OffsetX", ::D2CMP::SRC::CelCmp::d2lua_ov_536, "np");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.GetDC6OffsetY", ::D2CMP::SRC::CelCmp::d2lua_ov_537, "np");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetDC6BlockDataPointer", ::D2CMP::SRC::CelCmp::d2lua_ov_538, "nn");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetDC6DirectionCount", ::D2CMP::SRC::CelCmp::d2lua_ov_539, "np");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.IMAGE_GetFramesCount", ::D2CMP::SRC::CelCmp::d2lua_ov_540, "np");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_SetPixelDataFreeCallback", ::D2CMP::SRC::CelCmp::d2lua_ov_541, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetPixelDataFreeCallback", ::D2CMP::SRC::CelCmp::d2lua_ov_542, "p");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.DeleteCellFile", ::D2CMP::SRC::CelCmp::d2lua_ov_543, "np");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetDC6BlockPixelData", ::D2CMP::SRC::CelCmp::d2lua_ov_544, "pp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.Unreferenced_00601b40", ::D2CMP::SRC::CelCmp::d2lua_ov_545, "v");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_RoundUpToMultiple", ::D2CMP::SRC::CelCmp::d2lua_ov_546, "nnn");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_FreeCelFileAndData", ::D2CMP::SRC::CelCmp::d2lua_ov_547, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_AddCelFrameToCache", ::D2CMP::SRC::CelCmp::d2lua_ov_548, "vnpnnnnnn");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_FreeCachedCelFrame", ::D2CMP::SRC::CelCmp::d2lua_ov_549, "vn");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_CreateCelFileFromCache", ::D2CMP::SRC::CelCmp::d2lua_ov_550, "nnp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_RoundUpToMultiple_Unreferenced", ::D2CMP::SRC::CelCmp::d2lua_ov_551, "nnn");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.GFX_SetSpriteCacheFreeCallback", ::D2CMP::SRC::CelCmp::d2lua_ov_552, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.BITSTREAM_InitWriter", ::D2CMP::SRC::CelCmp::d2lua_ov_553, "vpnp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.BITSTREAM_CopyState", ::D2CMP::SRC::CelCmp::d2lua_ov_554, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.BITSTREAM_GetByteOffset", ::D2CMP::SRC::CelCmp::d2lua_ov_555, "pp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.BITSTREAM_AdvanceBits", ::D2CMP::SRC::CelCmp::d2lua_ov_556, "vpn");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.GFX_InitGlobalCriticalSection", ::D2CMP::SRC::CelCmp::d2lua_ov_557, "v");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.GFX_DestroyGlobalCriticalSection", ::D2CMP::SRC::CelCmp::d2lua_ov_558, "v");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_ApplyColorKeyToAllPixels", ::D2CMP::SRC::CelCmp::d2lua_ov_559, "vppn");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.__GSHandlerCheck_EH_6ca286", ::D2CMP::SRC::CelCmp::d2lua_ov_560, "npppp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.StaticInit_gCelCmpCacheHandler", ::D2CMP::SRC::CelCmp::d2lua_ov_561, "v");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.StaticFini_gCelCmpCacheHandler", ::D2CMP::SRC::CelCmp::d2lua_ov_562, "v");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetDirectionFrameTableIndex", ::D2CMP::SRC::CelCmp::d2lua_ov_517, "nnn");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetPaletteShiftValue", ::D2CMP::SRC::CelCmp::d2lua_ov_518, "nnnnn");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_CanConvertFormat", ::D2CMP::SRC::CelCmp::d2lua_ov_519, "nnn");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetFrameDecodeHandlerForward", ::D2CMP::SRC::CelCmp::d2lua_ov_520, "nnn");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetFrameDecodeHandlerReverse", ::D2CMP::SRC::CelCmp::d2lua_ov_521, "nnn");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_ValidateCelFilePointer", ::D2CMP::SRC::CelCmp::d2lua_ov_522, "vnn");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_AllocateDecodedCelFile", ::D2CMP::SRC::CelCmp::d2lua_ov_523, "npppn");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_FixupOffsetsAndSerialize", ::D2CMP::SRC::CelCmp::d2lua_ov_524, "vppp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_ApplyPaletteToAllFrames", ::D2CMP::SRC::CelCmp::d2lua_ov_525, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_SerializeCelFileToMemory", ::D2CMP::SRC::CelCmp::d2lua_ov_526, "nppp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_FixupPointersAndPrepare", ::D2CMP::SRC::CelCmp::d2lua_ov_527, "vpppnnp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_FreeCelFileMemory", ::D2CMP::SRC::CelCmp::d2lua_ov_528, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_InvokeFormatSpecificCleanup", ::D2CMP::SRC::CelCmp::d2lua_ov_529, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_DrawCelFrame", ::D2CMP::SRC::CelCmp::d2lua_ov_530, "vpnnnnpnnppp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_CopyCelDataToBuffer", ::D2CMP::SRC::CelCmp::d2lua_ov_531, "npnnp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_DrawCelFrameFromGfxData", ::D2CMP::SRC::CelCmp::d2lua_ov_532, "vpnnnnpnnppnnp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_DrawCelFrameCentered", ::D2CMP::SRC::CelCmp::d2lua_ov_533, "vpnnnnpnnpn");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_ValidateGfxDataIndexInRange", ::D2CMP::SRC::CelCmp::d2lua_ov_534, "np");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetDC6BlockFromGfxData", ::D2CMP::SRC::CelCmp::d2lua_ov_535, "pp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.GetDC6Width", ::D2CMP::SRC::CelCmp::d2lua_ov_536, "np");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.GetDC6Height", ::D2CMP::SRC::CelCmp::d2lua_ov_537, "np");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.GetDC6OffsetX", ::D2CMP::SRC::CelCmp::d2lua_ov_538, "np");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.GetDC6OffsetY", ::D2CMP::SRC::CelCmp::d2lua_ov_539, "np");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetDC6BlockDataPointer", ::D2CMP::SRC::CelCmp::d2lua_ov_540, "nn");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetDC6DirectionCount", ::D2CMP::SRC::CelCmp::d2lua_ov_541, "np");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.IMAGE_GetFramesCount", ::D2CMP::SRC::CelCmp::d2lua_ov_542, "np");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_SetPixelDataFreeCallback", ::D2CMP::SRC::CelCmp::d2lua_ov_543, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetPixelDataFreeCallback", ::D2CMP::SRC::CelCmp::d2lua_ov_544, "p");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.DeleteCellFile", ::D2CMP::SRC::CelCmp::d2lua_ov_545, "np");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetDC6BlockPixelData", ::D2CMP::SRC::CelCmp::d2lua_ov_546, "pp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.Unreferenced_00601b40", ::D2CMP::SRC::CelCmp::d2lua_ov_547, "v");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_RoundUpToMultiple", ::D2CMP::SRC::CelCmp::d2lua_ov_548, "nnn");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_FreeCelFileAndData", ::D2CMP::SRC::CelCmp::d2lua_ov_549, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_AddCelFrameToCache", ::D2CMP::SRC::CelCmp::d2lua_ov_550, "vnpnnnnnn");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_FreeCachedCelFrame", ::D2CMP::SRC::CelCmp::d2lua_ov_551, "vn");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_CreateCelFileFromCache", ::D2CMP::SRC::CelCmp::d2lua_ov_552, "nnp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_RoundUpToMultiple_Unreferenced", ::D2CMP::SRC::CelCmp::d2lua_ov_553, "nnn");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.GFX_SetSpriteCacheFreeCallback", ::D2CMP::SRC::CelCmp::d2lua_ov_554, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.BITSTREAM_InitWriter", ::D2CMP::SRC::CelCmp::d2lua_ov_555, "vpnp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.BITSTREAM_CopyState", ::D2CMP::SRC::CelCmp::d2lua_ov_556, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.BITSTREAM_GetByteOffset", ::D2CMP::SRC::CelCmp::d2lua_ov_557, "pp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.BITSTREAM_AdvanceBits", ::D2CMP::SRC::CelCmp::d2lua_ov_558, "vpn");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.GFX_InitGlobalCriticalSection", ::D2CMP::SRC::CelCmp::d2lua_ov_559, "v");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.GFX_DestroyGlobalCriticalSection", ::D2CMP::SRC::CelCmp::d2lua_ov_560, "v");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_ApplyColorKeyToAllPixels", ::D2CMP::SRC::CelCmp::d2lua_ov_561, "vppn");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.__GSHandlerCheck_EH_6ca286", ::D2CMP::SRC::CelCmp::d2lua_ov_562, "npppp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.StaticInit_gCelCmpCacheHandler", ::D2CMP::SRC::CelCmp::d2lua_ov_563, "v");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.StaticFini_gCelCmpCacheHandler", ::D2CMP::SRC::CelCmp::d2lua_ov_564, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(515, "D2CMP.SRC.CelCmp.CELCMP_GetDirectionFrameTableIndex", ::D2CMP::SRC::CelCmp::d2lua_ov_515, 6, "nnn", ""),
-    D2LUA_OV(516, "D2CMP.SRC.CelCmp.CELCMP_GetPaletteShiftValue", ::D2CMP::SRC::CelCmp::d2lua_ov_516, 6, "nnnnn", ""),
-    D2LUA_OV(517, "D2CMP.SRC.CelCmp.CELCMP_CanConvertFormat", ::D2CMP::SRC::CelCmp::d2lua_ov_517, 6, "nnn", ""),
-    D2LUA_OV(518, "D2CMP.SRC.CelCmp.CELCMP_GetFrameDecodeHandlerForward", ::D2CMP::SRC::CelCmp::d2lua_ov_518, 6, "nnn", ""),
-    D2LUA_OV(519, "D2CMP.SRC.CelCmp.CELCMP_GetFrameDecodeHandlerReverse", ::D2CMP::SRC::CelCmp::d2lua_ov_519, 6, "nnn", ""),
-    D2LUA_OV(520, "D2CMP.SRC.CelCmp.CELCMP_ValidateCelFilePointer", ::D2CMP::SRC::CelCmp::d2lua_ov_520, 6, "vnn", ""),
-    D2LUA_OV(521, "D2CMP.SRC.CelCmp.CELCMP_AllocateDecodedCelFile", ::D2CMP::SRC::CelCmp::d2lua_ov_521, 6, "npppn", "DC6|DC6|uint8_t"),
-    D2LUA_OV(522, "D2CMP.SRC.CelCmp.CELCMP_FixupOffsetsAndSerialize", ::D2CMP::SRC::CelCmp::d2lua_ov_522, 6, "vppp", "int|uint32_t|size_t"),
-    D2LUA_OV(523, "D2CMP.SRC.CelCmp.CELCMP_ApplyPaletteToAllFrames", ::D2CMP::SRC::CelCmp::d2lua_ov_523, 6, "vpp", "DC6|pfnTilecmpPixelCallback"),
-    D2LUA_OV(524, "D2CMP.SRC.CelCmp.CELCMP_SerializeCelFileToMemory", ::D2CMP::SRC::CelCmp::d2lua_ov_524, 6, "nppp", "DC6|uint32_t|size_t"),
-    D2LUA_OV(525, "D2CMP.SRC.CelCmp.CELCMP_FixupPointersAndPrepare", ::D2CMP::SRC::CelCmp::d2lua_ov_525, 6, "vpppnnp", "DC6|DC6|char|char"),
-    D2LUA_OV(526, "D2CMP.SRC.CelCmp.CELCMP_FreeCelFileMemory", ::D2CMP::SRC::CelCmp::d2lua_ov_526, 6, "vp", "void"),
-    D2LUA_OV(527, "D2CMP.SRC.CelCmp.CELCMP_InvokeFormatSpecificCleanup", ::D2CMP::SRC::CelCmp::d2lua_ov_527, 6, "vpp", "DC6|BYTE"),
-    D2LUA_OV(528, "D2CMP.SRC.CelCmp.CELCMP_DrawCelFrame", ::D2CMP::SRC::CelCmp::d2lua_ov_528, 6, "vpnnnnpnnppp", "D2GfxDataStrc|BYTE|BYTE|BYTE|BYTE"),
-    D2LUA_OV(529, "D2CMP.SRC.CelCmp.CELCMP_CopyCelDataToBuffer", ::D2CMP::SRC::CelCmp::d2lua_ov_529, 6, "npnnp", "DC6|void"),
-    D2LUA_OV(530, "D2CMP.SRC.CelCmp.CELCMP_DrawCelFrameFromGfxData", ::D2CMP::SRC::CelCmp::d2lua_ov_530, 6, "vpnnnnpnnppnnp", "D2GfxDataStrc|BYTE|uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(531, "D2CMP.SRC.CelCmp.CELCMP_DrawCelFrameCentered", ::D2CMP::SRC::CelCmp::d2lua_ov_531, 6, "vpnnnnpnnpn", "D2GfxDataStrc|BYTE|BYTE"),
-    D2LUA_OV(532, "D2CMP.SRC.CelCmp.CELCMP_ValidateGfxDataIndexInRange", ::D2CMP::SRC::CelCmp::d2lua_ov_532, 6, "np", "D2GfxDataStrc"),
-    D2LUA_OV(533, "D2CMP.SRC.CelCmp.CELCMP_GetDC6BlockFromGfxData", ::D2CMP::SRC::CelCmp::d2lua_ov_533, 6, "pp", "DC6Block|D2GfxDataStrc"),
-    D2LUA_OV(534, "D2CMP.SRC.CelCmp.GetDC6Width", ::D2CMP::SRC::CelCmp::d2lua_ov_534, 6, "np", "DC6Block"),
-    D2LUA_OV(535, "D2CMP.SRC.CelCmp.GetDC6Height", ::D2CMP::SRC::CelCmp::d2lua_ov_535, 6, "np", "DC6Block"),
-    D2LUA_OV(536, "D2CMP.SRC.CelCmp.GetDC6OffsetX", ::D2CMP::SRC::CelCmp::d2lua_ov_536, 6, "np", "DC6Block"),
-    D2LUA_OV(537, "D2CMP.SRC.CelCmp.GetDC6OffsetY", ::D2CMP::SRC::CelCmp::d2lua_ov_537, 6, "np", "DC6Block"),
-    D2LUA_OV(538, "D2CMP.SRC.CelCmp.CELCMP_GetDC6BlockDataPointer", ::D2CMP::SRC::CelCmp::d2lua_ov_538, 6, "nn", ""),
-    D2LUA_OV(539, "D2CMP.SRC.CelCmp.CELCMP_GetDC6DirectionCount", ::D2CMP::SRC::CelCmp::d2lua_ov_539, 6, "np", "int"),
-    D2LUA_OV(540, "D2CMP.SRC.CelCmp.IMAGE_GetFramesCount", ::D2CMP::SRC::CelCmp::d2lua_ov_540, 6, "np", "DC6"),
-    D2LUA_OV(541, "D2CMP.SRC.CelCmp.CELCMP_SetPixelDataFreeCallback", ::D2CMP::SRC::CelCmp::d2lua_ov_541, 6, "vp", "pfnCelPixelDataFree"),
-    D2LUA_OV(542, "D2CMP.SRC.CelCmp.CELCMP_GetPixelDataFreeCallback", ::D2CMP::SRC::CelCmp::d2lua_ov_542, 6, "p", "pfnCelPixelDataFree"),
-    D2LUA_OV(543, "D2CMP.SRC.CelCmp.DeleteCellFile", ::D2CMP::SRC::CelCmp::d2lua_ov_543, 6, "np", "DC6"),
-    D2LUA_OV(544, "D2CMP.SRC.CelCmp.CELCMP_GetDC6BlockPixelData", ::D2CMP::SRC::CelCmp::d2lua_ov_544, 6, "pp", "uint8_t|DC6Block"),
-    D2LUA_OV(545, "D2CMP.SRC.CelCmp.Unreferenced_00601b40", ::D2CMP::SRC::CelCmp::d2lua_ov_545, 6, "v", ""),
-    D2LUA_OV(546, "D2CMP.SRC.CelCmp.CELCMP_RoundUpToMultiple", ::D2CMP::SRC::CelCmp::d2lua_ov_546, 6, "nnn", ""),
-    D2LUA_OV(547, "D2CMP.SRC.CelCmp.CELCMP_FreeCelFileAndData", ::D2CMP::SRC::CelCmp::d2lua_ov_547, 6, "vp", "DC6"),
-    D2LUA_OV(548, "D2CMP.SRC.CelCmp.CELCMP_AddCelFrameToCache", ::D2CMP::SRC::CelCmp::d2lua_ov_548, 6, "vnpnnnnnn", "uint32_t"),
-    D2LUA_OV(549, "D2CMP.SRC.CelCmp.CELCMP_FreeCachedCelFrame", ::D2CMP::SRC::CelCmp::d2lua_ov_549, 6, "vn", ""),
-    D2LUA_OV(550, "D2CMP.SRC.CelCmp.CELCMP_CreateCelFileFromCache", ::D2CMP::SRC::CelCmp::d2lua_ov_550, 6, "nnp", "DC6"),
-    D2LUA_OV(551, "D2CMP.SRC.CelCmp.CELCMP_RoundUpToMultiple_Unreferenced", ::D2CMP::SRC::CelCmp::d2lua_ov_551, 6, "nnn", ""),
-    D2LUA_OV(552, "D2CMP.SRC.CelCmp.GFX_SetSpriteCacheFreeCallback", ::D2CMP::SRC::CelCmp::d2lua_ov_552, 6, "vp", "pfnLruFreeEntry"),
-    D2LUA_OV(553, "D2CMP.SRC.CelCmp.BITSTREAM_InitWriter", ::D2CMP::SRC::CelCmp::d2lua_ov_553, 6, "vpnp", "uint32_t|D2CodecBitStateStrc"),
-    D2LUA_OV(554, "D2CMP.SRC.CelCmp.BITSTREAM_CopyState", ::D2CMP::SRC::CelCmp::d2lua_ov_554, 6, "vpp", "D2CodecBitStateStrc|D2CodecBitStateStrc"),
-    D2LUA_OV(555, "D2CMP.SRC.CelCmp.BITSTREAM_GetByteOffset", ::D2CMP::SRC::CelCmp::d2lua_ov_555, 6, "pp", "uint8_t|D2CodecBitStateStrc"),
-    D2LUA_OV(556, "D2CMP.SRC.CelCmp.BITSTREAM_AdvanceBits", ::D2CMP::SRC::CelCmp::d2lua_ov_556, 6, "vpn", "D2CodecBitStateStrc"),
-    D2LUA_OV(557, "D2CMP.SRC.CelCmp.GFX_InitGlobalCriticalSection", ::D2CMP::SRC::CelCmp::d2lua_ov_557, 6, "v", ""),
-    D2LUA_OV(558, "D2CMP.SRC.CelCmp.GFX_DestroyGlobalCriticalSection", ::D2CMP::SRC::CelCmp::d2lua_ov_558, 6, "v", ""),
-    D2LUA_OV(559, "D2CMP.SRC.CelCmp.CELCMP_ApplyColorKeyToAllPixels", ::D2CMP::SRC::CelCmp::d2lua_ov_559, 6, "vppn", "void|pfnTilecmpPixelCallback"),
-    D2LUA_OV(560, "D2CMP.SRC.CelCmp.__GSHandlerCheck_EH_6ca286", ::D2CMP::SRC::CelCmp::d2lua_ov_560, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(561, "D2CMP.SRC.CelCmp.StaticInit_gCelCmpCacheHandler", ::D2CMP::SRC::CelCmp::d2lua_ov_561, 6, "v", ""),
-    D2LUA_OV(562, "D2CMP.SRC.CelCmp.StaticFini_gCelCmpCacheHandler", ::D2CMP::SRC::CelCmp::d2lua_ov_562, 6, "v", ""),
+    D2LUA_OV(517, "D2CMP.SRC.CelCmp.CELCMP_GetDirectionFrameTableIndex", ::D2CMP::SRC::CelCmp::d2lua_ov_517, 6, "nnn", ""),
+    D2LUA_OV(518, "D2CMP.SRC.CelCmp.CELCMP_GetPaletteShiftValue", ::D2CMP::SRC::CelCmp::d2lua_ov_518, 6, "nnnnn", ""),
+    D2LUA_OV(519, "D2CMP.SRC.CelCmp.CELCMP_CanConvertFormat", ::D2CMP::SRC::CelCmp::d2lua_ov_519, 6, "nnn", ""),
+    D2LUA_OV(520, "D2CMP.SRC.CelCmp.CELCMP_GetFrameDecodeHandlerForward", ::D2CMP::SRC::CelCmp::d2lua_ov_520, 6, "nnn", ""),
+    D2LUA_OV(521, "D2CMP.SRC.CelCmp.CELCMP_GetFrameDecodeHandlerReverse", ::D2CMP::SRC::CelCmp::d2lua_ov_521, 6, "nnn", ""),
+    D2LUA_OV(522, "D2CMP.SRC.CelCmp.CELCMP_ValidateCelFilePointer", ::D2CMP::SRC::CelCmp::d2lua_ov_522, 6, "vnn", ""),
+    D2LUA_OV(523, "D2CMP.SRC.CelCmp.CELCMP_AllocateDecodedCelFile", ::D2CMP::SRC::CelCmp::d2lua_ov_523, 6, "npppn", "DC6|DC6|uint8_t"),
+    D2LUA_OV(524, "D2CMP.SRC.CelCmp.CELCMP_FixupOffsetsAndSerialize", ::D2CMP::SRC::CelCmp::d2lua_ov_524, 6, "vppp", "int|uint32_t|size_t"),
+    D2LUA_OV(525, "D2CMP.SRC.CelCmp.CELCMP_ApplyPaletteToAllFrames", ::D2CMP::SRC::CelCmp::d2lua_ov_525, 6, "vpp", "DC6|pfnTilecmpPixelCallback"),
+    D2LUA_OV(526, "D2CMP.SRC.CelCmp.CELCMP_SerializeCelFileToMemory", ::D2CMP::SRC::CelCmp::d2lua_ov_526, 6, "nppp", "DC6|uint32_t|size_t"),
+    D2LUA_OV(527, "D2CMP.SRC.CelCmp.CELCMP_FixupPointersAndPrepare", ::D2CMP::SRC::CelCmp::d2lua_ov_527, 6, "vpppnnp", "DC6|DC6|char|char"),
+    D2LUA_OV(528, "D2CMP.SRC.CelCmp.CELCMP_FreeCelFileMemory", ::D2CMP::SRC::CelCmp::d2lua_ov_528, 6, "vp", "void"),
+    D2LUA_OV(529, "D2CMP.SRC.CelCmp.CELCMP_InvokeFormatSpecificCleanup", ::D2CMP::SRC::CelCmp::d2lua_ov_529, 6, "vpp", "DC6|BYTE"),
+    D2LUA_OV(530, "D2CMP.SRC.CelCmp.CELCMP_DrawCelFrame", ::D2CMP::SRC::CelCmp::d2lua_ov_530, 6, "vpnnnnpnnppp", "D2GfxDataStrc|BYTE|BYTE|BYTE|BYTE"),
+    D2LUA_OV(531, "D2CMP.SRC.CelCmp.CELCMP_CopyCelDataToBuffer", ::D2CMP::SRC::CelCmp::d2lua_ov_531, 6, "npnnp", "DC6|void"),
+    D2LUA_OV(532, "D2CMP.SRC.CelCmp.CELCMP_DrawCelFrameFromGfxData", ::D2CMP::SRC::CelCmp::d2lua_ov_532, 6, "vpnnnnpnnppnnp", "D2GfxDataStrc|BYTE|uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(533, "D2CMP.SRC.CelCmp.CELCMP_DrawCelFrameCentered", ::D2CMP::SRC::CelCmp::d2lua_ov_533, 6, "vpnnnnpnnpn", "D2GfxDataStrc|BYTE|BYTE"),
+    D2LUA_OV(534, "D2CMP.SRC.CelCmp.CELCMP_ValidateGfxDataIndexInRange", ::D2CMP::SRC::CelCmp::d2lua_ov_534, 6, "np", "D2GfxDataStrc"),
+    D2LUA_OV(535, "D2CMP.SRC.CelCmp.CELCMP_GetDC6BlockFromGfxData", ::D2CMP::SRC::CelCmp::d2lua_ov_535, 6, "pp", "DC6Block|D2GfxDataStrc"),
+    D2LUA_OV(536, "D2CMP.SRC.CelCmp.GetDC6Width", ::D2CMP::SRC::CelCmp::d2lua_ov_536, 6, "np", "DC6Block"),
+    D2LUA_OV(537, "D2CMP.SRC.CelCmp.GetDC6Height", ::D2CMP::SRC::CelCmp::d2lua_ov_537, 6, "np", "DC6Block"),
+    D2LUA_OV(538, "D2CMP.SRC.CelCmp.GetDC6OffsetX", ::D2CMP::SRC::CelCmp::d2lua_ov_538, 6, "np", "DC6Block"),
+    D2LUA_OV(539, "D2CMP.SRC.CelCmp.GetDC6OffsetY", ::D2CMP::SRC::CelCmp::d2lua_ov_539, 6, "np", "DC6Block"),
+    D2LUA_OV(540, "D2CMP.SRC.CelCmp.CELCMP_GetDC6BlockDataPointer", ::D2CMP::SRC::CelCmp::d2lua_ov_540, 6, "nn", ""),
+    D2LUA_OV(541, "D2CMP.SRC.CelCmp.CELCMP_GetDC6DirectionCount", ::D2CMP::SRC::CelCmp::d2lua_ov_541, 6, "np", "int"),
+    D2LUA_OV(542, "D2CMP.SRC.CelCmp.IMAGE_GetFramesCount", ::D2CMP::SRC::CelCmp::d2lua_ov_542, 6, "np", "DC6"),
+    D2LUA_OV(543, "D2CMP.SRC.CelCmp.CELCMP_SetPixelDataFreeCallback", ::D2CMP::SRC::CelCmp::d2lua_ov_543, 6, "vp", "pfnCelPixelDataFree"),
+    D2LUA_OV(544, "D2CMP.SRC.CelCmp.CELCMP_GetPixelDataFreeCallback", ::D2CMP::SRC::CelCmp::d2lua_ov_544, 6, "p", "pfnCelPixelDataFree"),
+    D2LUA_OV(545, "D2CMP.SRC.CelCmp.DeleteCellFile", ::D2CMP::SRC::CelCmp::d2lua_ov_545, 6, "np", "DC6"),
+    D2LUA_OV(546, "D2CMP.SRC.CelCmp.CELCMP_GetDC6BlockPixelData", ::D2CMP::SRC::CelCmp::d2lua_ov_546, 6, "pp", "uint8_t|DC6Block"),
+    D2LUA_OV(547, "D2CMP.SRC.CelCmp.Unreferenced_00601b40", ::D2CMP::SRC::CelCmp::d2lua_ov_547, 6, "v", ""),
+    D2LUA_OV(548, "D2CMP.SRC.CelCmp.CELCMP_RoundUpToMultiple", ::D2CMP::SRC::CelCmp::d2lua_ov_548, 6, "nnn", ""),
+    D2LUA_OV(549, "D2CMP.SRC.CelCmp.CELCMP_FreeCelFileAndData", ::D2CMP::SRC::CelCmp::d2lua_ov_549, 6, "vp", "DC6"),
+    D2LUA_OV(550, "D2CMP.SRC.CelCmp.CELCMP_AddCelFrameToCache", ::D2CMP::SRC::CelCmp::d2lua_ov_550, 6, "vnpnnnnnn", "uint32_t"),
+    D2LUA_OV(551, "D2CMP.SRC.CelCmp.CELCMP_FreeCachedCelFrame", ::D2CMP::SRC::CelCmp::d2lua_ov_551, 6, "vn", ""),
+    D2LUA_OV(552, "D2CMP.SRC.CelCmp.CELCMP_CreateCelFileFromCache", ::D2CMP::SRC::CelCmp::d2lua_ov_552, 6, "nnp", "DC6"),
+    D2LUA_OV(553, "D2CMP.SRC.CelCmp.CELCMP_RoundUpToMultiple_Unreferenced", ::D2CMP::SRC::CelCmp::d2lua_ov_553, 6, "nnn", ""),
+    D2LUA_OV(554, "D2CMP.SRC.CelCmp.GFX_SetSpriteCacheFreeCallback", ::D2CMP::SRC::CelCmp::d2lua_ov_554, 6, "vp", "pfnLruFreeEntry"),
+    D2LUA_OV(555, "D2CMP.SRC.CelCmp.BITSTREAM_InitWriter", ::D2CMP::SRC::CelCmp::d2lua_ov_555, 6, "vpnp", "uint32_t|D2CodecBitStateStrc"),
+    D2LUA_OV(556, "D2CMP.SRC.CelCmp.BITSTREAM_CopyState", ::D2CMP::SRC::CelCmp::d2lua_ov_556, 6, "vpp", "D2CodecBitStateStrc|D2CodecBitStateStrc"),
+    D2LUA_OV(557, "D2CMP.SRC.CelCmp.BITSTREAM_GetByteOffset", ::D2CMP::SRC::CelCmp::d2lua_ov_557, 6, "pp", "uint8_t|D2CodecBitStateStrc"),
+    D2LUA_OV(558, "D2CMP.SRC.CelCmp.BITSTREAM_AdvanceBits", ::D2CMP::SRC::CelCmp::d2lua_ov_558, 6, "vpn", "D2CodecBitStateStrc"),
+    D2LUA_OV(559, "D2CMP.SRC.CelCmp.GFX_InitGlobalCriticalSection", ::D2CMP::SRC::CelCmp::d2lua_ov_559, 6, "v", ""),
+    D2LUA_OV(560, "D2CMP.SRC.CelCmp.GFX_DestroyGlobalCriticalSection", ::D2CMP::SRC::CelCmp::d2lua_ov_560, 6, "v", ""),
+    D2LUA_OV(561, "D2CMP.SRC.CelCmp.CELCMP_ApplyColorKeyToAllPixels", ::D2CMP::SRC::CelCmp::d2lua_ov_561, 6, "vppn", "void|pfnTilecmpPixelCallback"),
+    D2LUA_OV(562, "D2CMP.SRC.CelCmp.__GSHandlerCheck_EH_6ca286", ::D2CMP::SRC::CelCmp::d2lua_ov_562, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(563, "D2CMP.SRC.CelCmp.StaticInit_gCelCmpCacheHandler", ::D2CMP::SRC::CelCmp::d2lua_ov_563, 6, "v", ""),
+    D2LUA_OV(564, "D2CMP.SRC.CelCmp.StaticFini_gCelCmpCacheHandler", ::D2CMP::SRC::CelCmp::d2lua_ov_564, 6, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_CelCmp = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

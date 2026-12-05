@@ -4,471 +4,471 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Units { constexpr auto d2lua_ov_6963 = &GetType; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6964 = &CheckFlags; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6965 = &GetGUID; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6966 = &GetClassId; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6967 = &GetAnimMode; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6968 = &GetXPosFromDynamicPathUnit; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6969 = &GetYPosFromDynamicPathUnit; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6970 = &CheckFlagWithMask; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6971 = &GetMemPool; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6972 = &Return_Unref_005fe100; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6973 = static_cast<uint8_t (__stdcall *)(D2UnitStrc *)>(&GetDirection); }
-namespace D2Common::Units { constexpr auto d2lua_ov_6974 = static_cast<D2SkillStrc * (__stdcall *)(D2UnitStrc *)>(&GetFirstSkill); }
-namespace D2Common::Units { constexpr auto d2lua_ov_6975 = static_cast<D2SkillStrc * (__stdcall *)(D2UnitStrc *)>(&GetLeftSkill); }
-namespace D2Common::Units { constexpr auto d2lua_ov_6976 = static_cast<D2SkillStrc * (__stdcall *)(D2UnitStrc *)>(&GetRightSkill); }
-namespace D2Common::Units { constexpr auto d2lua_ov_6977 = static_cast<void (__stdcall *)(D2UnitStrc *, D2SkillStrc *)>(&SetCurrentSkill); }
-namespace D2Common::Units { constexpr auto d2lua_ov_6978 = static_cast<D2SkillStrc * (__stdcall *)(D2UnitStrc *)>(&GetCurrentSkill); }
-namespace D2Common::Units { constexpr auto d2lua_ov_6979 = &AllocUnit; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6980 = static_cast<void (__stdcall *)(D2UnitStrc *)>(&Free); }
-namespace D2Common::Units { constexpr auto d2lua_ov_6981 = &UNITS_SetWarpStaticPathCoords; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6982 = static_cast<int32_t (__stdcall *)(D2UnitStrc *)>(&GetPrecisionX); }
-namespace D2Common::Units { constexpr auto d2lua_ov_6983 = static_cast<int32_t (__stdcall *)(D2UnitStrc *)>(&GetPrecisionY); }
-namespace D2Common::Units { constexpr auto d2lua_ov_6984 = &SetXForStaticUnit; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6985 = &SetYForStaticUnit; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6986 = &GetUnitSizeX; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6987 = &GetUnitSizeY; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6988 = static_cast<int32_t (__stdcall *)(D2UnitStrc *)>(&GetScreenX); }
-namespace D2Common::Units { constexpr auto d2lua_ov_6989 = static_cast<int32_t (__stdcall *)(D2UnitStrc *)>(&GetScreenY); }
-namespace D2Common::Units { constexpr auto d2lua_ov_6990 = &GetAbsoluteXDistance; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6991 = &GetAbsoluteYDistance; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6992 = static_cast<void (__stdcall *)(D2UnitStrc *, int32_t)>(&SetScreenX); }
-namespace D2Common::Units { constexpr auto d2lua_ov_6993 = static_cast<void (__stdcall *)(D2UnitStrc *, int32_t)>(&SetScreenY); }
-namespace D2Common::Units { constexpr auto d2lua_ov_6994 = &GetCoords; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6995 = &GetScreenCoords; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6996 = &SetTargetXYForWarp; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6997 = static_cast<int32_t (__fastcall *)(D2UnitStrc *)>(&GetCollisionType); }
-namespace D2Common::Units { constexpr auto d2lua_ov_6998 = &BlockCollisionPath; }
-namespace D2Common::Units { constexpr auto d2lua_ov_6999 = &InitializeStaticPath; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7000 = &ResetRoom; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7001 = &UNITS_GetRoom; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7002 = &SetTargetUnitForDynamicUnit; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7003 = &GetTargetTypeFromDynamicUnit; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7004 = &GetTargetGUIDFromDynamicUnit; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7005 = &SetTargetUnitForPlayerOrMonster; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7006 = &SetAnimSpeedForMonster; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7007 = &GetRunAndWalkVelocityForPlayer; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7008 = &UNITS_AddRunVelocityBonus; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7009 = &SetAnimData; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7010 = &NeedsRoomUpdate; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7011 = &SetCurrentRoomInvalid; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7012 = &RefreshInventory; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7013 = &UNITS_GetInventoryRecordId; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7014 = &GetLightMap; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7015 = &GetAnimOrSeqMode; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7016 = &SetAnimOrSeqMode; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7017 = &UpdateSequenceMode; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7018 = &InitializeSequence; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7019 = &SetSequenceFrame; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7020 = &UpdateFrame; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7021 = &SetFrameNonRate; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7022 = &UNITS_GetBaseWalkVelocity; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7023 = &UNITS_GetAnimFrameTime; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7024 = &UNITS_GetAnimTableEntry; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7025 = &UNITS_CanAnimModeUseVelocityModifier; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7026 = &UNITS_CanAnimModeUseAttackRate; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7027 = &UNITS_IsAnimModeSpeedFixed; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7028 = &UNITS_IsAnimSpeedSetByCastRate; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7029 = &GetDiminishedStat; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7030 = &SetAnimationSpeed; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7031 = &IsAtEndOfFrameCycle; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7032 = &GetShiftedFrameMetrics; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7033 = &GetFrameMetrics; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7034 = &SetAnimActionFrame; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7035 = &GetEventFrameInfo; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7036 = &HasCollision; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7037 = &GetSkillFromSkillId; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7038 = &IsDoor; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7039 = &CheckIfObjectOrientationIs1; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7040 = &IsShrine; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7041 = &GetObjectTxtRecordFromObject; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7042 = &GetShrineTxtRecordFromObject; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7043 = &SetShrineTxtRecordInObjectData; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7044 = &UpdateDirectionAndSpeed; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7045 = &StoreOwnerTypeAndGUID; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7046 = &StoreOwnerInfo; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7047 = &StoreOwner; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7048 = &StoreLastAttacker; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7049 = &GetDirectionToCoords; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7050 = &SetOverlay; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7051 = &GetBeltType; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7052 = &GetCurrentLifePercentage; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7053 = &IsSoftMonster; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7054 = &AllocPlayerData; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7055 = &FreePlayerData; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7056 = &SetNameInPlayerData; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7057 = &GetPlayerName; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7058 = &GetPlayerData; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7059 = &SetPlayerPortalFlags; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7060 = &GetPlayerPortalFlags; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7061 = &GetNameOffsetFromObject; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7062 = &GetObjectPortalFlags; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7063 = &SetObjectPortalFlags; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7064 = &CheckObjectPortalFlag; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7065 = &GetOverlayHeight; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7066 = &GetDefense; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7067 = &GetAttackRate; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7068 = &HasShield; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7069 = &GetBlockRate; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7070 = &GetEquippedWeapon; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7071 = &GetMeleeRange; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7072 = static_cast<BOOL (__stdcall *)(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, D2RoomStrc *, int32_t)>(&TestCollision); }
-namespace D2Common::Units { constexpr auto d2lua_ov_7073 = &TestCollisionByCoordinates; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7074 = &TestCollisionWithUnit; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7075 = &TestCollisionBetweenInteractingUnits; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7076 = &IsInMeleeRange; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7077 = &IsInMovingMode; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7078 = &IsInMovingModeEx; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7079 = &UNITS_GetHealingCost; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7080 = &GetInventoryGoldLimit; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7081 = static_cast<void (__stdcall *)(D2UnitStrc *, int32_t)>(&Return); }
-namespace D2Common::Units { constexpr auto d2lua_ov_7082 = &InitRightSkill; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7083 = &InitLeftSkill; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7084 = &InitSwitchRightSkill; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7085 = &InitSwitchLeftSkill; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7086 = &GetRightSkillData; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7087 = &GetLeftSkillData; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7088 = &GetSwitchRightSkillDataResetRightSkill; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7089 = &GetSwitchLeftSkillDataResetLeftSkill; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7090 = &GetShiftLeftSkillData; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7091 = &GetShiftRightSkillData; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7092 = &SetShiftLeftSkillData; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7093 = &SetShiftRightSkillData; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7094 = &SetWeaponGUID; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7095 = &GetWeaponGUID; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7096 = &GetStashGoldLimit; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7097 = &CanSwitchAI; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7098 = &SetTimerArg; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7099 = &GetTimerArg; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7100 = &AllocStaticPath; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7101 = &FreeStaticPath; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7102 = &CanDualWield; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7103 = &IsCorpseUseable; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7104 = &IsObjectInInteractRange; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7105 = static_cast<void (__stdcall *)(D2UnitStrc *)>(&RemoveCollision_Vector); }
-namespace D2Common::Units { constexpr auto d2lua_ov_7106 = &PATH_GetCurrentDirection; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7107 = &GetWeaponBySkill; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7108 = &UNITS_GetFrameBonus; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7109 = &GetHitClassForPlayerOrMonster; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7110 = &GetWeaponClass; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7111 = &UpdateDualWieldStats; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7112 = &GetItemComponent; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7113 = &AdvanceAnimFrame; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7114 = &UpdateAnimSpeed; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7115 = &InitAnimMode; }
-namespace D2Common::Units { constexpr auto d2lua_ov_7116 = &ChangeAnimMode; }
+namespace D2Common::Units { constexpr auto d2lua_ov_6975 = &GetType; }
+namespace D2Common::Units { constexpr auto d2lua_ov_6976 = &CheckFlags; }
+namespace D2Common::Units { constexpr auto d2lua_ov_6977 = &GetGUID; }
+namespace D2Common::Units { constexpr auto d2lua_ov_6978 = &GetClassId; }
+namespace D2Common::Units { constexpr auto d2lua_ov_6979 = &GetAnimMode; }
+namespace D2Common::Units { constexpr auto d2lua_ov_6980 = &GetXPosFromDynamicPathUnit; }
+namespace D2Common::Units { constexpr auto d2lua_ov_6981 = &GetYPosFromDynamicPathUnit; }
+namespace D2Common::Units { constexpr auto d2lua_ov_6982 = &CheckFlagWithMask; }
+namespace D2Common::Units { constexpr auto d2lua_ov_6983 = &GetMemPool; }
+namespace D2Common::Units { constexpr auto d2lua_ov_6984 = &Return_Unref_005fe100; }
+namespace D2Common::Units { constexpr auto d2lua_ov_6985 = static_cast<uint8_t (__stdcall *)(D2UnitStrc *)>(&GetDirection); }
+namespace D2Common::Units { constexpr auto d2lua_ov_6986 = static_cast<D2SkillStrc * (__stdcall *)(D2UnitStrc *)>(&GetFirstSkill); }
+namespace D2Common::Units { constexpr auto d2lua_ov_6987 = static_cast<D2SkillStrc * (__stdcall *)(D2UnitStrc *)>(&GetLeftSkill); }
+namespace D2Common::Units { constexpr auto d2lua_ov_6988 = static_cast<D2SkillStrc * (__stdcall *)(D2UnitStrc *)>(&GetRightSkill); }
+namespace D2Common::Units { constexpr auto d2lua_ov_6989 = static_cast<void (__stdcall *)(D2UnitStrc *, D2SkillStrc *)>(&SetCurrentSkill); }
+namespace D2Common::Units { constexpr auto d2lua_ov_6990 = static_cast<D2SkillStrc * (__stdcall *)(D2UnitStrc *)>(&GetCurrentSkill); }
+namespace D2Common::Units { constexpr auto d2lua_ov_6991 = &AllocUnit; }
+namespace D2Common::Units { constexpr auto d2lua_ov_6992 = static_cast<void (__stdcall *)(D2UnitStrc *)>(&Free); }
+namespace D2Common::Units { constexpr auto d2lua_ov_6993 = &UNITS_SetWarpStaticPathCoords; }
+namespace D2Common::Units { constexpr auto d2lua_ov_6994 = static_cast<int32_t (__stdcall *)(D2UnitStrc *)>(&GetPrecisionX); }
+namespace D2Common::Units { constexpr auto d2lua_ov_6995 = static_cast<int32_t (__stdcall *)(D2UnitStrc *)>(&GetPrecisionY); }
+namespace D2Common::Units { constexpr auto d2lua_ov_6996 = &SetXForStaticUnit; }
+namespace D2Common::Units { constexpr auto d2lua_ov_6997 = &SetYForStaticUnit; }
+namespace D2Common::Units { constexpr auto d2lua_ov_6998 = &GetUnitSizeX; }
+namespace D2Common::Units { constexpr auto d2lua_ov_6999 = &GetUnitSizeY; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7000 = static_cast<int32_t (__stdcall *)(D2UnitStrc *)>(&GetScreenX); }
+namespace D2Common::Units { constexpr auto d2lua_ov_7001 = static_cast<int32_t (__stdcall *)(D2UnitStrc *)>(&GetScreenY); }
+namespace D2Common::Units { constexpr auto d2lua_ov_7002 = &GetAbsoluteXDistance; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7003 = &GetAbsoluteYDistance; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7004 = static_cast<void (__stdcall *)(D2UnitStrc *, int32_t)>(&SetScreenX); }
+namespace D2Common::Units { constexpr auto d2lua_ov_7005 = static_cast<void (__stdcall *)(D2UnitStrc *, int32_t)>(&SetScreenY); }
+namespace D2Common::Units { constexpr auto d2lua_ov_7006 = &GetCoords; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7007 = &GetScreenCoords; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7008 = &SetTargetXYForWarp; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7009 = static_cast<int32_t (__fastcall *)(D2UnitStrc *)>(&GetCollisionType); }
+namespace D2Common::Units { constexpr auto d2lua_ov_7010 = &BlockCollisionPath; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7011 = &InitializeStaticPath; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7012 = &ResetRoom; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7013 = &UNITS_GetRoom; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7014 = &SetTargetUnitForDynamicUnit; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7015 = &GetTargetTypeFromDynamicUnit; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7016 = &GetTargetGUIDFromDynamicUnit; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7017 = &SetTargetUnitForPlayerOrMonster; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7018 = &SetAnimSpeedForMonster; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7019 = &GetRunAndWalkVelocityForPlayer; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7020 = &UNITS_AddRunVelocityBonus; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7021 = &SetAnimData; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7022 = &NeedsRoomUpdate; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7023 = &SetCurrentRoomInvalid; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7024 = &RefreshInventory; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7025 = &UNITS_GetInventoryRecordId; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7026 = &GetLightMap; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7027 = &GetAnimOrSeqMode; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7028 = &SetAnimOrSeqMode; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7029 = &UpdateSequenceMode; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7030 = &InitializeSequence; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7031 = &SetSequenceFrame; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7032 = &UpdateFrame; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7033 = &SetFrameNonRate; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7034 = &UNITS_GetBaseWalkVelocity; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7035 = &UNITS_GetAnimFrameTime; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7036 = &UNITS_GetAnimTableEntry; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7037 = &UNITS_CanAnimModeUseVelocityModifier; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7038 = &UNITS_CanAnimModeUseAttackRate; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7039 = &UNITS_IsAnimModeSpeedFixed; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7040 = &UNITS_IsAnimSpeedSetByCastRate; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7041 = &GetDiminishedStat; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7042 = &SetAnimationSpeed; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7043 = &IsAtEndOfFrameCycle; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7044 = &GetShiftedFrameMetrics; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7045 = &GetFrameMetrics; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7046 = &SetAnimActionFrame; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7047 = &GetEventFrameInfo; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7048 = &HasCollision; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7049 = &GetSkillFromSkillId; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7050 = &IsDoor; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7051 = &CheckIfObjectOrientationIs1; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7052 = &IsShrine; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7053 = &GetObjectTxtRecordFromObject; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7054 = &GetShrineTxtRecordFromObject; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7055 = &SetShrineTxtRecordInObjectData; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7056 = &UpdateDirectionAndSpeed; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7057 = &StoreOwnerTypeAndGUID; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7058 = &StoreOwnerInfo; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7059 = &StoreOwner; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7060 = &StoreLastAttacker; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7061 = &GetDirectionToCoords; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7062 = &SetOverlay; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7063 = &GetBeltType; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7064 = &GetCurrentLifePercentage; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7065 = &IsSoftMonster; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7066 = &AllocPlayerData; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7067 = &FreePlayerData; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7068 = &SetNameInPlayerData; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7069 = &GetPlayerName; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7070 = &GetPlayerData; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7071 = &SetPlayerPortalFlags; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7072 = &GetPlayerPortalFlags; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7073 = &GetNameOffsetFromObject; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7074 = &GetObjectPortalFlags; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7075 = &SetObjectPortalFlags; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7076 = &CheckObjectPortalFlag; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7077 = &GetOverlayHeight; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7078 = &GetDefense; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7079 = &GetAttackRate; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7080 = &HasShield; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7081 = &GetBlockRate; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7082 = &GetEquippedWeapon; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7083 = &GetMeleeRange; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7084 = static_cast<BOOL (__stdcall *)(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, D2RoomStrc *, int32_t)>(&TestCollision); }
+namespace D2Common::Units { constexpr auto d2lua_ov_7085 = &TestCollisionByCoordinates; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7086 = &TestCollisionWithUnit; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7087 = &TestCollisionBetweenInteractingUnits; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7088 = &IsInMeleeRange; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7089 = &IsInMovingMode; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7090 = &IsInMovingModeEx; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7091 = &UNITS_GetHealingCost; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7092 = &GetInventoryGoldLimit; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7093 = static_cast<void (__stdcall *)(D2UnitStrc *, int32_t)>(&Return); }
+namespace D2Common::Units { constexpr auto d2lua_ov_7094 = &InitRightSkill; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7095 = &InitLeftSkill; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7096 = &InitSwitchRightSkill; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7097 = &InitSwitchLeftSkill; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7098 = &GetRightSkillData; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7099 = &GetLeftSkillData; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7100 = &GetSwitchRightSkillDataResetRightSkill; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7101 = &GetSwitchLeftSkillDataResetLeftSkill; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7102 = &GetShiftLeftSkillData; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7103 = &GetShiftRightSkillData; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7104 = &SetShiftLeftSkillData; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7105 = &SetShiftRightSkillData; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7106 = &SetWeaponGUID; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7107 = &GetWeaponGUID; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7108 = &GetStashGoldLimit; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7109 = &CanSwitchAI; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7110 = &SetTimerArg; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7111 = &GetTimerArg; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7112 = &AllocStaticPath; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7113 = &FreeStaticPath; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7114 = &CanDualWield; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7115 = &IsCorpseUseable; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7116 = &IsObjectInInteractRange; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7117 = static_cast<void (__stdcall *)(D2UnitStrc *)>(&RemoveCollision_Vector); }
+namespace D2Common::Units { constexpr auto d2lua_ov_7118 = &PATH_GetCurrentDirection; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7119 = &GetWeaponBySkill; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7120 = &UNITS_GetFrameBonus; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7121 = &GetHitClassForPlayerOrMonster; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7122 = &GetWeaponClass; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7123 = &UpdateDualWieldStats; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7124 = &GetItemComponent; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7125 = &AdvanceAnimFrame; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7126 = &UpdateAnimSpeed; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7127 = &InitAnimMode; }
+namespace D2Common::Units { constexpr auto d2lua_ov_7128 = &ChangeAnimMode; }
 
-D2LUA_OV_CHECK("D2Common.Units.GetType", ::D2Common::Units::d2lua_ov_6963, "nw");
-D2LUA_OV_CHECK("D2Common.Units.CheckFlags", ::D2Common::Units::d2lua_ov_6964, "nwn");
-D2LUA_OV_CHECK("D2Common.Units.GetGUID", ::D2Common::Units::d2lua_ov_6965, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetClassId", ::D2Common::Units::d2lua_ov_6966, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetAnimMode", ::D2Common::Units::d2lua_ov_6967, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetXPosFromDynamicPathUnit", ::D2Common::Units::d2lua_ov_6968, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetYPosFromDynamicPathUnit", ::D2Common::Units::d2lua_ov_6969, "nw");
-D2LUA_OV_CHECK("D2Common.Units.CheckFlagWithMask", ::D2Common::Units::d2lua_ov_6970, "nwn");
-D2LUA_OV_CHECK("D2Common.Units.GetMemPool", ::D2Common::Units::d2lua_ov_6971, "pw");
-D2LUA_OV_CHECK("D2Common.Units.Return_Unref_005fe100", ::D2Common::Units::d2lua_ov_6972, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.GetDirection", ::D2Common::Units::d2lua_ov_6973, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetFirstSkill", ::D2Common::Units::d2lua_ov_6974, "pw");
-D2LUA_OV_CHECK("D2Common.Units.GetLeftSkill", ::D2Common::Units::d2lua_ov_6975, "pw");
-D2LUA_OV_CHECK("D2Common.Units.GetRightSkill", ::D2Common::Units::d2lua_ov_6976, "pw");
-D2LUA_OV_CHECK("D2Common.Units.SetCurrentSkill", ::D2Common::Units::d2lua_ov_6977, "vwp");
-D2LUA_OV_CHECK("D2Common.Units.GetCurrentSkill", ::D2Common::Units::d2lua_ov_6978, "pw");
-D2LUA_OV_CHECK("D2Common.Units.AllocUnit", ::D2Common::Units::d2lua_ov_6979, "wpn");
-D2LUA_OV_CHECK("D2Common.Units.Free", ::D2Common::Units::d2lua_ov_6980, "vw");
-D2LUA_OV_CHECK("D2Common.Units.UNITS_SetWarpStaticPathCoords", ::D2Common::Units::d2lua_ov_6981, "vwnnnn");
-D2LUA_OV_CHECK("D2Common.Units.GetPrecisionX", ::D2Common::Units::d2lua_ov_6982, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetPrecisionY", ::D2Common::Units::d2lua_ov_6983, "nw");
-D2LUA_OV_CHECK("D2Common.Units.SetXForStaticUnit", ::D2Common::Units::d2lua_ov_6984, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.SetYForStaticUnit", ::D2Common::Units::d2lua_ov_6985, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.GetUnitSizeX", ::D2Common::Units::d2lua_ov_6986, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetUnitSizeY", ::D2Common::Units::d2lua_ov_6987, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetScreenX", ::D2Common::Units::d2lua_ov_6988, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetScreenY", ::D2Common::Units::d2lua_ov_6989, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetAbsoluteXDistance", ::D2Common::Units::d2lua_ov_6990, "nww");
-D2LUA_OV_CHECK("D2Common.Units.GetAbsoluteYDistance", ::D2Common::Units::d2lua_ov_6991, "nww");
-D2LUA_OV_CHECK("D2Common.Units.SetScreenX", ::D2Common::Units::d2lua_ov_6992, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.SetScreenY", ::D2Common::Units::d2lua_ov_6993, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.GetCoords", ::D2Common::Units::d2lua_ov_6994, "vwp");
-D2LUA_OV_CHECK("D2Common.Units.GetScreenCoords", ::D2Common::Units::d2lua_ov_6995, "vwp");
-D2LUA_OV_CHECK("D2Common.Units.SetTargetXYForWarp", ::D2Common::Units::d2lua_ov_6996, "vwnn");
-D2LUA_OV_CHECK("D2Common.Units.GetCollisionType", ::D2Common::Units::d2lua_ov_6997, "nw");
-D2LUA_OV_CHECK("D2Common.Units.BlockCollisionPath", ::D2Common::Units::d2lua_ov_6998, "vwpnn");
-D2LUA_OV_CHECK("D2Common.Units.InitializeStaticPath", ::D2Common::Units::d2lua_ov_6999, "vwpnn");
-D2LUA_OV_CHECK("D2Common.Units.ResetRoom", ::D2Common::Units::d2lua_ov_7000, "vw");
-D2LUA_OV_CHECK("D2Common.Units.UNITS_GetRoom", ::D2Common::Units::d2lua_ov_7001, "pw");
-D2LUA_OV_CHECK("D2Common.Units.SetTargetUnitForDynamicUnit", ::D2Common::Units::d2lua_ov_7002, "vww");
-D2LUA_OV_CHECK("D2Common.Units.GetTargetTypeFromDynamicUnit", ::D2Common::Units::d2lua_ov_7003, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetTargetGUIDFromDynamicUnit", ::D2Common::Units::d2lua_ov_7004, "nw");
-D2LUA_OV_CHECK("D2Common.Units.SetTargetUnitForPlayerOrMonster", ::D2Common::Units::d2lua_ov_7005, "vww");
-D2LUA_OV_CHECK("D2Common.Units.SetAnimSpeedForMonster", ::D2Common::Units::d2lua_ov_7006, "vw");
-D2LUA_OV_CHECK("D2Common.Units.GetRunAndWalkVelocityForPlayer", ::D2Common::Units::d2lua_ov_7007, "vwnpp");
-D2LUA_OV_CHECK("D2Common.Units.UNITS_AddRunVelocityBonus", ::D2Common::Units::d2lua_ov_7008, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.SetAnimData", ::D2Common::Units::d2lua_ov_7009, "vwnnn");
-D2LUA_OV_CHECK("D2Common.Units.NeedsRoomUpdate", ::D2Common::Units::d2lua_ov_7010, "nw");
-D2LUA_OV_CHECK("D2Common.Units.SetCurrentRoomInvalid", ::D2Common::Units::d2lua_ov_7011, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.RefreshInventory", ::D2Common::Units::d2lua_ov_7012, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.UNITS_GetInventoryRecordId", ::D2Common::Units::d2lua_ov_7013, "nwnn");
-D2LUA_OV_CHECK("D2Common.Units.GetLightMap", ::D2Common::Units::d2lua_ov_7014, "pw");
-D2LUA_OV_CHECK("D2Common.Units.GetAnimOrSeqMode", ::D2Common::Units::d2lua_ov_7015, "nw");
-D2LUA_OV_CHECK("D2Common.Units.SetAnimOrSeqMode", ::D2Common::Units::d2lua_ov_7016, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.UpdateSequenceMode", ::D2Common::Units::d2lua_ov_7017, "nwn");
-D2LUA_OV_CHECK("D2Common.Units.InitializeSequence", ::D2Common::Units::d2lua_ov_7018, "vw");
-D2LUA_OV_CHECK("D2Common.Units.SetSequenceFrame", ::D2Common::Units::d2lua_ov_7019, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.UpdateFrame", ::D2Common::Units::d2lua_ov_7020, "vw");
-D2LUA_OV_CHECK("D2Common.Units.SetFrameNonRate", ::D2Common::Units::d2lua_ov_7021, "vwnn");
-D2LUA_OV_CHECK("D2Common.Units.UNITS_GetBaseWalkVelocity", ::D2Common::Units::d2lua_ov_7022, "nnn");
-D2LUA_OV_CHECK("D2Common.Units.UNITS_GetAnimFrameTime", ::D2Common::Units::d2lua_ov_7023, "nnnn");
-D2LUA_OV_CHECK("D2Common.Units.UNITS_GetAnimTableEntry", ::D2Common::Units::d2lua_ov_7024, "pnn");
-D2LUA_OV_CHECK("D2Common.Units.UNITS_CanAnimModeUseVelocityModifier", ::D2Common::Units::d2lua_ov_7025, "nwnnn");
-D2LUA_OV_CHECK("D2Common.Units.UNITS_CanAnimModeUseAttackRate", ::D2Common::Units::d2lua_ov_7026, "nnnwn");
-D2LUA_OV_CHECK("D2Common.Units.UNITS_IsAnimModeSpeedFixed", ::D2Common::Units::d2lua_ov_7027, "nnnn");
-D2LUA_OV_CHECK("D2Common.Units.UNITS_IsAnimSpeedSetByCastRate", ::D2Common::Units::d2lua_ov_7028, "nwnn");
-D2LUA_OV_CHECK("D2Common.Units.GetDiminishedStat", ::D2Common::Units::d2lua_ov_7029, "nwn");
-D2LUA_OV_CHECK("D2Common.Units.SetAnimationSpeed", ::D2Common::Units::d2lua_ov_7030, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.IsAtEndOfFrameCycle", ::D2Common::Units::d2lua_ov_7031, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetShiftedFrameMetrics", ::D2Common::Units::d2lua_ov_7032, "vwpp");
-D2LUA_OV_CHECK("D2Common.Units.GetFrameMetrics", ::D2Common::Units::d2lua_ov_7033, "vwpp");
-D2LUA_OV_CHECK("D2Common.Units.SetAnimActionFrame", ::D2Common::Units::d2lua_ov_7034, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.GetEventFrameInfo", ::D2Common::Units::d2lua_ov_7035, "nwn");
-D2LUA_OV_CHECK("D2Common.Units.HasCollision", ::D2Common::Units::d2lua_ov_7036, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetSkillFromSkillId", ::D2Common::Units::d2lua_ov_7037, "pwn");
-D2LUA_OV_CHECK("D2Common.Units.IsDoor", ::D2Common::Units::d2lua_ov_7038, "nw");
-D2LUA_OV_CHECK("D2Common.Units.CheckIfObjectOrientationIs1", ::D2Common::Units::d2lua_ov_7039, "nw");
-D2LUA_OV_CHECK("D2Common.Units.IsShrine", ::D2Common::Units::d2lua_ov_7040, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetObjectTxtRecordFromObject", ::D2Common::Units::d2lua_ov_7041, "pw");
-D2LUA_OV_CHECK("D2Common.Units.GetShrineTxtRecordFromObject", ::D2Common::Units::d2lua_ov_7042, "pw");
-D2LUA_OV_CHECK("D2Common.Units.SetShrineTxtRecordInObjectData", ::D2Common::Units::d2lua_ov_7043, "vwp");
-D2LUA_OV_CHECK("D2Common.Units.UpdateDirectionAndSpeed", ::D2Common::Units::d2lua_ov_7044, "vwnn");
-D2LUA_OV_CHECK("D2Common.Units.StoreOwnerTypeAndGUID", ::D2Common::Units::d2lua_ov_7045, "vwnn");
-D2LUA_OV_CHECK("D2Common.Units.StoreOwnerInfo", ::D2Common::Units::d2lua_ov_7046, "vwnn");
-D2LUA_OV_CHECK("D2Common.Units.StoreOwner", ::D2Common::Units::d2lua_ov_7047, "vww");
-D2LUA_OV_CHECK("D2Common.Units.StoreLastAttacker", ::D2Common::Units::d2lua_ov_7048, "vww");
-D2LUA_OV_CHECK("D2Common.Units.GetDirectionToCoords", ::D2Common::Units::d2lua_ov_7049, "nwnn");
-D2LUA_OV_CHECK("D2Common.Units.SetOverlay", ::D2Common::Units::d2lua_ov_7050, "vwnn");
-D2LUA_OV_CHECK("D2Common.Units.GetBeltType", ::D2Common::Units::d2lua_ov_7051, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetCurrentLifePercentage", ::D2Common::Units::d2lua_ov_7052, "nw");
-D2LUA_OV_CHECK("D2Common.Units.IsSoftMonster", ::D2Common::Units::d2lua_ov_7053, "nw");
-D2LUA_OV_CHECK("D2Common.Units.AllocPlayerData", ::D2Common::Units::d2lua_ov_7054, "vw");
-D2LUA_OV_CHECK("D2Common.Units.FreePlayerData", ::D2Common::Units::d2lua_ov_7055, "vpw");
-D2LUA_OV_CHECK("D2Common.Units.SetNameInPlayerData", ::D2Common::Units::d2lua_ov_7056, "vwp");
-D2LUA_OV_CHECK("D2Common.Units.GetPlayerName", ::D2Common::Units::d2lua_ov_7057, "pw");
-D2LUA_OV_CHECK("D2Common.Units.GetPlayerData", ::D2Common::Units::d2lua_ov_7058, "pw");
-D2LUA_OV_CHECK("D2Common.Units.SetPlayerPortalFlags", ::D2Common::Units::d2lua_ov_7059, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.GetPlayerPortalFlags", ::D2Common::Units::d2lua_ov_7060, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetNameOffsetFromObject", ::D2Common::Units::d2lua_ov_7061, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetObjectPortalFlags", ::D2Common::Units::d2lua_ov_7062, "nw");
-D2LUA_OV_CHECK("D2Common.Units.SetObjectPortalFlags", ::D2Common::Units::d2lua_ov_7063, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.CheckObjectPortalFlag", ::D2Common::Units::d2lua_ov_7064, "nwn");
-D2LUA_OV_CHECK("D2Common.Units.GetOverlayHeight", ::D2Common::Units::d2lua_ov_7065, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetDefense", ::D2Common::Units::d2lua_ov_7066, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetAttackRate", ::D2Common::Units::d2lua_ov_7067, "nw");
-D2LUA_OV_CHECK("D2Common.Units.HasShield", ::D2Common::Units::d2lua_ov_7068, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetBlockRate", ::D2Common::Units::d2lua_ov_7069, "nwn");
-D2LUA_OV_CHECK("D2Common.Units.GetEquippedWeapon", ::D2Common::Units::d2lua_ov_7070, "ww");
-D2LUA_OV_CHECK("D2Common.Units.GetMeleeRange", ::D2Common::Units::d2lua_ov_7071, "nw");
-D2LUA_OV_CHECK("D2Common.Units.TestCollision", ::D2Common::Units::d2lua_ov_7072, "nnnnnnnpn");
-D2LUA_OV_CHECK("D2Common.Units.TestCollisionByCoordinates", ::D2Common::Units::d2lua_ov_7073, "nwnnn");
-D2LUA_OV_CHECK("D2Common.Units.TestCollisionWithUnit", ::D2Common::Units::d2lua_ov_7074, "nwwn");
-D2LUA_OV_CHECK("D2Common.Units.TestCollisionBetweenInteractingUnits", ::D2Common::Units::d2lua_ov_7075, "nwwn");
-D2LUA_OV_CHECK("D2Common.Units.IsInMeleeRange", ::D2Common::Units::d2lua_ov_7076, "nwwn");
-D2LUA_OV_CHECK("D2Common.Units.IsInMovingMode", ::D2Common::Units::d2lua_ov_7077, "nw");
-D2LUA_OV_CHECK("D2Common.Units.IsInMovingModeEx", ::D2Common::Units::d2lua_ov_7078, "nw");
-D2LUA_OV_CHECK("D2Common.Units.UNITS_GetHealingCost", ::D2Common::Units::d2lua_ov_7079, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetInventoryGoldLimit", ::D2Common::Units::d2lua_ov_7080, "nw");
-D2LUA_OV_CHECK("D2Common.Units.Return", ::D2Common::Units::d2lua_ov_7081, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.InitRightSkill", ::D2Common::Units::d2lua_ov_7082, "vw");
-D2LUA_OV_CHECK("D2Common.Units.InitLeftSkill", ::D2Common::Units::d2lua_ov_7083, "vw");
-D2LUA_OV_CHECK("D2Common.Units.InitSwitchRightSkill", ::D2Common::Units::d2lua_ov_7084, "vw");
-D2LUA_OV_CHECK("D2Common.Units.InitSwitchLeftSkill", ::D2Common::Units::d2lua_ov_7085, "vw");
-D2LUA_OV_CHECK("D2Common.Units.GetRightSkillData", ::D2Common::Units::d2lua_ov_7086, "vwpp");
-D2LUA_OV_CHECK("D2Common.Units.GetLeftSkillData", ::D2Common::Units::d2lua_ov_7087, "vwpp");
-D2LUA_OV_CHECK("D2Common.Units.GetSwitchRightSkillDataResetRightSkill", ::D2Common::Units::d2lua_ov_7088, "vwpp");
-D2LUA_OV_CHECK("D2Common.Units.GetSwitchLeftSkillDataResetLeftSkill", ::D2Common::Units::d2lua_ov_7089, "vwpp");
-D2LUA_OV_CHECK("D2Common.Units.GetShiftLeftSkillData", ::D2Common::Units::d2lua_ov_7090, "vwpp");
-D2LUA_OV_CHECK("D2Common.Units.GetShiftRightSkillData", ::D2Common::Units::d2lua_ov_7091, "vwpp");
-D2LUA_OV_CHECK("D2Common.Units.SetShiftLeftSkillData", ::D2Common::Units::d2lua_ov_7092, "vwnn");
-D2LUA_OV_CHECK("D2Common.Units.SetShiftRightSkillData", ::D2Common::Units::d2lua_ov_7093, "vwnn");
-D2LUA_OV_CHECK("D2Common.Units.SetWeaponGUID", ::D2Common::Units::d2lua_ov_7094, "vww");
-D2LUA_OV_CHECK("D2Common.Units.GetWeaponGUID", ::D2Common::Units::d2lua_ov_7095, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetStashGoldLimit", ::D2Common::Units::d2lua_ov_7096, "nw");
-D2LUA_OV_CHECK("D2Common.Units.CanSwitchAI", ::D2Common::Units::d2lua_ov_7097, "nn");
-D2LUA_OV_CHECK("D2Common.Units.SetTimerArg", ::D2Common::Units::d2lua_ov_7098, "vwp");
-D2LUA_OV_CHECK("D2Common.Units.GetTimerArg", ::D2Common::Units::d2lua_ov_7099, "pw");
-D2LUA_OV_CHECK("D2Common.Units.AllocStaticPath", ::D2Common::Units::d2lua_ov_7100, "vw");
-D2LUA_OV_CHECK("D2Common.Units.FreeStaticPath", ::D2Common::Units::d2lua_ov_7101, "vw");
-D2LUA_OV_CHECK("D2Common.Units.CanDualWield", ::D2Common::Units::d2lua_ov_7102, "nw");
-D2LUA_OV_CHECK("D2Common.Units.IsCorpseUseable", ::D2Common::Units::d2lua_ov_7103, "nw");
-D2LUA_OV_CHECK("D2Common.Units.IsObjectInInteractRange", ::D2Common::Units::d2lua_ov_7104, "nww");
-D2LUA_OV_CHECK("D2Common.Units.RemoveCollision_Vector", ::D2Common::Units::d2lua_ov_7105, "vw");
-D2LUA_OV_CHECK("D2Common.Units.PATH_GetCurrentDirection", ::D2Common::Units::d2lua_ov_7106, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetWeaponBySkill", ::D2Common::Units::d2lua_ov_7107, "wwn");
-D2LUA_OV_CHECK("D2Common.Units.UNITS_GetFrameBonus", ::D2Common::Units::d2lua_ov_7108, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetHitClassForPlayerOrMonster", ::D2Common::Units::d2lua_ov_7109, "nw");
-D2LUA_OV_CHECK("D2Common.Units.GetWeaponClass", ::D2Common::Units::d2lua_ov_7110, "nw");
-D2LUA_OV_CHECK("D2Common.Units.UpdateDualWieldStats", ::D2Common::Units::d2lua_ov_7111, "vwn");
-D2LUA_OV_CHECK("D2Common.Units.GetItemComponent", ::D2Common::Units::d2lua_ov_7112, "nww");
-D2LUA_OV_CHECK("D2Common.Units.AdvanceAnimFrame", ::D2Common::Units::d2lua_ov_7113, "vw");
-D2LUA_OV_CHECK("D2Common.Units.UpdateAnimSpeed", ::D2Common::Units::d2lua_ov_7114, "vwpn");
-D2LUA_OV_CHECK("D2Common.Units.InitAnimMode", ::D2Common::Units::d2lua_ov_7115, "nw");
-D2LUA_OV_CHECK("D2Common.Units.ChangeAnimMode", ::D2Common::Units::d2lua_ov_7116, "nwn");
+D2LUA_OV_CHECK("D2Common.Units.GetType", ::D2Common::Units::d2lua_ov_6975, "nw");
+D2LUA_OV_CHECK("D2Common.Units.CheckFlags", ::D2Common::Units::d2lua_ov_6976, "nwn");
+D2LUA_OV_CHECK("D2Common.Units.GetGUID", ::D2Common::Units::d2lua_ov_6977, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetClassId", ::D2Common::Units::d2lua_ov_6978, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetAnimMode", ::D2Common::Units::d2lua_ov_6979, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetXPosFromDynamicPathUnit", ::D2Common::Units::d2lua_ov_6980, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetYPosFromDynamicPathUnit", ::D2Common::Units::d2lua_ov_6981, "nw");
+D2LUA_OV_CHECK("D2Common.Units.CheckFlagWithMask", ::D2Common::Units::d2lua_ov_6982, "nwn");
+D2LUA_OV_CHECK("D2Common.Units.GetMemPool", ::D2Common::Units::d2lua_ov_6983, "pw");
+D2LUA_OV_CHECK("D2Common.Units.Return_Unref_005fe100", ::D2Common::Units::d2lua_ov_6984, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.GetDirection", ::D2Common::Units::d2lua_ov_6985, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetFirstSkill", ::D2Common::Units::d2lua_ov_6986, "pw");
+D2LUA_OV_CHECK("D2Common.Units.GetLeftSkill", ::D2Common::Units::d2lua_ov_6987, "pw");
+D2LUA_OV_CHECK("D2Common.Units.GetRightSkill", ::D2Common::Units::d2lua_ov_6988, "pw");
+D2LUA_OV_CHECK("D2Common.Units.SetCurrentSkill", ::D2Common::Units::d2lua_ov_6989, "vwp");
+D2LUA_OV_CHECK("D2Common.Units.GetCurrentSkill", ::D2Common::Units::d2lua_ov_6990, "pw");
+D2LUA_OV_CHECK("D2Common.Units.AllocUnit", ::D2Common::Units::d2lua_ov_6991, "wpn");
+D2LUA_OV_CHECK("D2Common.Units.Free", ::D2Common::Units::d2lua_ov_6992, "vw");
+D2LUA_OV_CHECK("D2Common.Units.UNITS_SetWarpStaticPathCoords", ::D2Common::Units::d2lua_ov_6993, "vwnnnn");
+D2LUA_OV_CHECK("D2Common.Units.GetPrecisionX", ::D2Common::Units::d2lua_ov_6994, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetPrecisionY", ::D2Common::Units::d2lua_ov_6995, "nw");
+D2LUA_OV_CHECK("D2Common.Units.SetXForStaticUnit", ::D2Common::Units::d2lua_ov_6996, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.SetYForStaticUnit", ::D2Common::Units::d2lua_ov_6997, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.GetUnitSizeX", ::D2Common::Units::d2lua_ov_6998, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetUnitSizeY", ::D2Common::Units::d2lua_ov_6999, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetScreenX", ::D2Common::Units::d2lua_ov_7000, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetScreenY", ::D2Common::Units::d2lua_ov_7001, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetAbsoluteXDistance", ::D2Common::Units::d2lua_ov_7002, "nww");
+D2LUA_OV_CHECK("D2Common.Units.GetAbsoluteYDistance", ::D2Common::Units::d2lua_ov_7003, "nww");
+D2LUA_OV_CHECK("D2Common.Units.SetScreenX", ::D2Common::Units::d2lua_ov_7004, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.SetScreenY", ::D2Common::Units::d2lua_ov_7005, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.GetCoords", ::D2Common::Units::d2lua_ov_7006, "vwp");
+D2LUA_OV_CHECK("D2Common.Units.GetScreenCoords", ::D2Common::Units::d2lua_ov_7007, "vwp");
+D2LUA_OV_CHECK("D2Common.Units.SetTargetXYForWarp", ::D2Common::Units::d2lua_ov_7008, "vwnn");
+D2LUA_OV_CHECK("D2Common.Units.GetCollisionType", ::D2Common::Units::d2lua_ov_7009, "nw");
+D2LUA_OV_CHECK("D2Common.Units.BlockCollisionPath", ::D2Common::Units::d2lua_ov_7010, "vwpnn");
+D2LUA_OV_CHECK("D2Common.Units.InitializeStaticPath", ::D2Common::Units::d2lua_ov_7011, "vwpnn");
+D2LUA_OV_CHECK("D2Common.Units.ResetRoom", ::D2Common::Units::d2lua_ov_7012, "vw");
+D2LUA_OV_CHECK("D2Common.Units.UNITS_GetRoom", ::D2Common::Units::d2lua_ov_7013, "pw");
+D2LUA_OV_CHECK("D2Common.Units.SetTargetUnitForDynamicUnit", ::D2Common::Units::d2lua_ov_7014, "vww");
+D2LUA_OV_CHECK("D2Common.Units.GetTargetTypeFromDynamicUnit", ::D2Common::Units::d2lua_ov_7015, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetTargetGUIDFromDynamicUnit", ::D2Common::Units::d2lua_ov_7016, "nw");
+D2LUA_OV_CHECK("D2Common.Units.SetTargetUnitForPlayerOrMonster", ::D2Common::Units::d2lua_ov_7017, "vww");
+D2LUA_OV_CHECK("D2Common.Units.SetAnimSpeedForMonster", ::D2Common::Units::d2lua_ov_7018, "vw");
+D2LUA_OV_CHECK("D2Common.Units.GetRunAndWalkVelocityForPlayer", ::D2Common::Units::d2lua_ov_7019, "vwnpp");
+D2LUA_OV_CHECK("D2Common.Units.UNITS_AddRunVelocityBonus", ::D2Common::Units::d2lua_ov_7020, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.SetAnimData", ::D2Common::Units::d2lua_ov_7021, "vwnnn");
+D2LUA_OV_CHECK("D2Common.Units.NeedsRoomUpdate", ::D2Common::Units::d2lua_ov_7022, "nw");
+D2LUA_OV_CHECK("D2Common.Units.SetCurrentRoomInvalid", ::D2Common::Units::d2lua_ov_7023, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.RefreshInventory", ::D2Common::Units::d2lua_ov_7024, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.UNITS_GetInventoryRecordId", ::D2Common::Units::d2lua_ov_7025, "nwnn");
+D2LUA_OV_CHECK("D2Common.Units.GetLightMap", ::D2Common::Units::d2lua_ov_7026, "pw");
+D2LUA_OV_CHECK("D2Common.Units.GetAnimOrSeqMode", ::D2Common::Units::d2lua_ov_7027, "nw");
+D2LUA_OV_CHECK("D2Common.Units.SetAnimOrSeqMode", ::D2Common::Units::d2lua_ov_7028, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.UpdateSequenceMode", ::D2Common::Units::d2lua_ov_7029, "nwn");
+D2LUA_OV_CHECK("D2Common.Units.InitializeSequence", ::D2Common::Units::d2lua_ov_7030, "vw");
+D2LUA_OV_CHECK("D2Common.Units.SetSequenceFrame", ::D2Common::Units::d2lua_ov_7031, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.UpdateFrame", ::D2Common::Units::d2lua_ov_7032, "vw");
+D2LUA_OV_CHECK("D2Common.Units.SetFrameNonRate", ::D2Common::Units::d2lua_ov_7033, "vwnn");
+D2LUA_OV_CHECK("D2Common.Units.UNITS_GetBaseWalkVelocity", ::D2Common::Units::d2lua_ov_7034, "nnn");
+D2LUA_OV_CHECK("D2Common.Units.UNITS_GetAnimFrameTime", ::D2Common::Units::d2lua_ov_7035, "nnnn");
+D2LUA_OV_CHECK("D2Common.Units.UNITS_GetAnimTableEntry", ::D2Common::Units::d2lua_ov_7036, "pnn");
+D2LUA_OV_CHECK("D2Common.Units.UNITS_CanAnimModeUseVelocityModifier", ::D2Common::Units::d2lua_ov_7037, "nwnnn");
+D2LUA_OV_CHECK("D2Common.Units.UNITS_CanAnimModeUseAttackRate", ::D2Common::Units::d2lua_ov_7038, "nnnwn");
+D2LUA_OV_CHECK("D2Common.Units.UNITS_IsAnimModeSpeedFixed", ::D2Common::Units::d2lua_ov_7039, "nnnn");
+D2LUA_OV_CHECK("D2Common.Units.UNITS_IsAnimSpeedSetByCastRate", ::D2Common::Units::d2lua_ov_7040, "nwnn");
+D2LUA_OV_CHECK("D2Common.Units.GetDiminishedStat", ::D2Common::Units::d2lua_ov_7041, "nwn");
+D2LUA_OV_CHECK("D2Common.Units.SetAnimationSpeed", ::D2Common::Units::d2lua_ov_7042, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.IsAtEndOfFrameCycle", ::D2Common::Units::d2lua_ov_7043, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetShiftedFrameMetrics", ::D2Common::Units::d2lua_ov_7044, "vwpp");
+D2LUA_OV_CHECK("D2Common.Units.GetFrameMetrics", ::D2Common::Units::d2lua_ov_7045, "vwpp");
+D2LUA_OV_CHECK("D2Common.Units.SetAnimActionFrame", ::D2Common::Units::d2lua_ov_7046, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.GetEventFrameInfo", ::D2Common::Units::d2lua_ov_7047, "nwn");
+D2LUA_OV_CHECK("D2Common.Units.HasCollision", ::D2Common::Units::d2lua_ov_7048, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetSkillFromSkillId", ::D2Common::Units::d2lua_ov_7049, "pwn");
+D2LUA_OV_CHECK("D2Common.Units.IsDoor", ::D2Common::Units::d2lua_ov_7050, "nw");
+D2LUA_OV_CHECK("D2Common.Units.CheckIfObjectOrientationIs1", ::D2Common::Units::d2lua_ov_7051, "nw");
+D2LUA_OV_CHECK("D2Common.Units.IsShrine", ::D2Common::Units::d2lua_ov_7052, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetObjectTxtRecordFromObject", ::D2Common::Units::d2lua_ov_7053, "pw");
+D2LUA_OV_CHECK("D2Common.Units.GetShrineTxtRecordFromObject", ::D2Common::Units::d2lua_ov_7054, "pw");
+D2LUA_OV_CHECK("D2Common.Units.SetShrineTxtRecordInObjectData", ::D2Common::Units::d2lua_ov_7055, "vwp");
+D2LUA_OV_CHECK("D2Common.Units.UpdateDirectionAndSpeed", ::D2Common::Units::d2lua_ov_7056, "vwnn");
+D2LUA_OV_CHECK("D2Common.Units.StoreOwnerTypeAndGUID", ::D2Common::Units::d2lua_ov_7057, "vwnn");
+D2LUA_OV_CHECK("D2Common.Units.StoreOwnerInfo", ::D2Common::Units::d2lua_ov_7058, "vwnn");
+D2LUA_OV_CHECK("D2Common.Units.StoreOwner", ::D2Common::Units::d2lua_ov_7059, "vww");
+D2LUA_OV_CHECK("D2Common.Units.StoreLastAttacker", ::D2Common::Units::d2lua_ov_7060, "vww");
+D2LUA_OV_CHECK("D2Common.Units.GetDirectionToCoords", ::D2Common::Units::d2lua_ov_7061, "nwnn");
+D2LUA_OV_CHECK("D2Common.Units.SetOverlay", ::D2Common::Units::d2lua_ov_7062, "vwnn");
+D2LUA_OV_CHECK("D2Common.Units.GetBeltType", ::D2Common::Units::d2lua_ov_7063, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetCurrentLifePercentage", ::D2Common::Units::d2lua_ov_7064, "nw");
+D2LUA_OV_CHECK("D2Common.Units.IsSoftMonster", ::D2Common::Units::d2lua_ov_7065, "nw");
+D2LUA_OV_CHECK("D2Common.Units.AllocPlayerData", ::D2Common::Units::d2lua_ov_7066, "vw");
+D2LUA_OV_CHECK("D2Common.Units.FreePlayerData", ::D2Common::Units::d2lua_ov_7067, "vpw");
+D2LUA_OV_CHECK("D2Common.Units.SetNameInPlayerData", ::D2Common::Units::d2lua_ov_7068, "vwp");
+D2LUA_OV_CHECK("D2Common.Units.GetPlayerName", ::D2Common::Units::d2lua_ov_7069, "pw");
+D2LUA_OV_CHECK("D2Common.Units.GetPlayerData", ::D2Common::Units::d2lua_ov_7070, "pw");
+D2LUA_OV_CHECK("D2Common.Units.SetPlayerPortalFlags", ::D2Common::Units::d2lua_ov_7071, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.GetPlayerPortalFlags", ::D2Common::Units::d2lua_ov_7072, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetNameOffsetFromObject", ::D2Common::Units::d2lua_ov_7073, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetObjectPortalFlags", ::D2Common::Units::d2lua_ov_7074, "nw");
+D2LUA_OV_CHECK("D2Common.Units.SetObjectPortalFlags", ::D2Common::Units::d2lua_ov_7075, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.CheckObjectPortalFlag", ::D2Common::Units::d2lua_ov_7076, "nwn");
+D2LUA_OV_CHECK("D2Common.Units.GetOverlayHeight", ::D2Common::Units::d2lua_ov_7077, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetDefense", ::D2Common::Units::d2lua_ov_7078, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetAttackRate", ::D2Common::Units::d2lua_ov_7079, "nw");
+D2LUA_OV_CHECK("D2Common.Units.HasShield", ::D2Common::Units::d2lua_ov_7080, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetBlockRate", ::D2Common::Units::d2lua_ov_7081, "nwn");
+D2LUA_OV_CHECK("D2Common.Units.GetEquippedWeapon", ::D2Common::Units::d2lua_ov_7082, "ww");
+D2LUA_OV_CHECK("D2Common.Units.GetMeleeRange", ::D2Common::Units::d2lua_ov_7083, "nw");
+D2LUA_OV_CHECK("D2Common.Units.TestCollision", ::D2Common::Units::d2lua_ov_7084, "nnnnnnnpn");
+D2LUA_OV_CHECK("D2Common.Units.TestCollisionByCoordinates", ::D2Common::Units::d2lua_ov_7085, "nwnnn");
+D2LUA_OV_CHECK("D2Common.Units.TestCollisionWithUnit", ::D2Common::Units::d2lua_ov_7086, "nwwn");
+D2LUA_OV_CHECK("D2Common.Units.TestCollisionBetweenInteractingUnits", ::D2Common::Units::d2lua_ov_7087, "nwwn");
+D2LUA_OV_CHECK("D2Common.Units.IsInMeleeRange", ::D2Common::Units::d2lua_ov_7088, "nwwn");
+D2LUA_OV_CHECK("D2Common.Units.IsInMovingMode", ::D2Common::Units::d2lua_ov_7089, "nw");
+D2LUA_OV_CHECK("D2Common.Units.IsInMovingModeEx", ::D2Common::Units::d2lua_ov_7090, "nw");
+D2LUA_OV_CHECK("D2Common.Units.UNITS_GetHealingCost", ::D2Common::Units::d2lua_ov_7091, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetInventoryGoldLimit", ::D2Common::Units::d2lua_ov_7092, "nw");
+D2LUA_OV_CHECK("D2Common.Units.Return", ::D2Common::Units::d2lua_ov_7093, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.InitRightSkill", ::D2Common::Units::d2lua_ov_7094, "vw");
+D2LUA_OV_CHECK("D2Common.Units.InitLeftSkill", ::D2Common::Units::d2lua_ov_7095, "vw");
+D2LUA_OV_CHECK("D2Common.Units.InitSwitchRightSkill", ::D2Common::Units::d2lua_ov_7096, "vw");
+D2LUA_OV_CHECK("D2Common.Units.InitSwitchLeftSkill", ::D2Common::Units::d2lua_ov_7097, "vw");
+D2LUA_OV_CHECK("D2Common.Units.GetRightSkillData", ::D2Common::Units::d2lua_ov_7098, "vwpp");
+D2LUA_OV_CHECK("D2Common.Units.GetLeftSkillData", ::D2Common::Units::d2lua_ov_7099, "vwpp");
+D2LUA_OV_CHECK("D2Common.Units.GetSwitchRightSkillDataResetRightSkill", ::D2Common::Units::d2lua_ov_7100, "vwpp");
+D2LUA_OV_CHECK("D2Common.Units.GetSwitchLeftSkillDataResetLeftSkill", ::D2Common::Units::d2lua_ov_7101, "vwpp");
+D2LUA_OV_CHECK("D2Common.Units.GetShiftLeftSkillData", ::D2Common::Units::d2lua_ov_7102, "vwpp");
+D2LUA_OV_CHECK("D2Common.Units.GetShiftRightSkillData", ::D2Common::Units::d2lua_ov_7103, "vwpp");
+D2LUA_OV_CHECK("D2Common.Units.SetShiftLeftSkillData", ::D2Common::Units::d2lua_ov_7104, "vwnn");
+D2LUA_OV_CHECK("D2Common.Units.SetShiftRightSkillData", ::D2Common::Units::d2lua_ov_7105, "vwnn");
+D2LUA_OV_CHECK("D2Common.Units.SetWeaponGUID", ::D2Common::Units::d2lua_ov_7106, "vww");
+D2LUA_OV_CHECK("D2Common.Units.GetWeaponGUID", ::D2Common::Units::d2lua_ov_7107, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetStashGoldLimit", ::D2Common::Units::d2lua_ov_7108, "nw");
+D2LUA_OV_CHECK("D2Common.Units.CanSwitchAI", ::D2Common::Units::d2lua_ov_7109, "nn");
+D2LUA_OV_CHECK("D2Common.Units.SetTimerArg", ::D2Common::Units::d2lua_ov_7110, "vwp");
+D2LUA_OV_CHECK("D2Common.Units.GetTimerArg", ::D2Common::Units::d2lua_ov_7111, "pw");
+D2LUA_OV_CHECK("D2Common.Units.AllocStaticPath", ::D2Common::Units::d2lua_ov_7112, "vw");
+D2LUA_OV_CHECK("D2Common.Units.FreeStaticPath", ::D2Common::Units::d2lua_ov_7113, "vw");
+D2LUA_OV_CHECK("D2Common.Units.CanDualWield", ::D2Common::Units::d2lua_ov_7114, "nw");
+D2LUA_OV_CHECK("D2Common.Units.IsCorpseUseable", ::D2Common::Units::d2lua_ov_7115, "nw");
+D2LUA_OV_CHECK("D2Common.Units.IsObjectInInteractRange", ::D2Common::Units::d2lua_ov_7116, "nww");
+D2LUA_OV_CHECK("D2Common.Units.RemoveCollision_Vector", ::D2Common::Units::d2lua_ov_7117, "vw");
+D2LUA_OV_CHECK("D2Common.Units.PATH_GetCurrentDirection", ::D2Common::Units::d2lua_ov_7118, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetWeaponBySkill", ::D2Common::Units::d2lua_ov_7119, "wwn");
+D2LUA_OV_CHECK("D2Common.Units.UNITS_GetFrameBonus", ::D2Common::Units::d2lua_ov_7120, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetHitClassForPlayerOrMonster", ::D2Common::Units::d2lua_ov_7121, "nw");
+D2LUA_OV_CHECK("D2Common.Units.GetWeaponClass", ::D2Common::Units::d2lua_ov_7122, "nw");
+D2LUA_OV_CHECK("D2Common.Units.UpdateDualWieldStats", ::D2Common::Units::d2lua_ov_7123, "vwn");
+D2LUA_OV_CHECK("D2Common.Units.GetItemComponent", ::D2Common::Units::d2lua_ov_7124, "nww");
+D2LUA_OV_CHECK("D2Common.Units.AdvanceAnimFrame", ::D2Common::Units::d2lua_ov_7125, "vw");
+D2LUA_OV_CHECK("D2Common.Units.UpdateAnimSpeed", ::D2Common::Units::d2lua_ov_7126, "vwpn");
+D2LUA_OV_CHECK("D2Common.Units.InitAnimMode", ::D2Common::Units::d2lua_ov_7127, "nw");
+D2LUA_OV_CHECK("D2Common.Units.ChangeAnimMode", ::D2Common::Units::d2lua_ov_7128, "nwn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6963, "D2Common.Units.GetType", ::D2Common::Units::d2lua_ov_6963, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6964, "D2Common.Units.CheckFlags", ::D2Common::Units::d2lua_ov_6964, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6965, "D2Common.Units.GetGUID", ::D2Common::Units::d2lua_ov_6965, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6966, "D2Common.Units.GetClassId", ::D2Common::Units::d2lua_ov_6966, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6967, "D2Common.Units.GetAnimMode", ::D2Common::Units::d2lua_ov_6967, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6968, "D2Common.Units.GetXPosFromDynamicPathUnit", ::D2Common::Units::d2lua_ov_6968, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6969, "D2Common.Units.GetYPosFromDynamicPathUnit", ::D2Common::Units::d2lua_ov_6969, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6970, "D2Common.Units.CheckFlagWithMask", ::D2Common::Units::d2lua_ov_6970, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6971, "D2Common.Units.GetMemPool", ::D2Common::Units::d2lua_ov_6971, 6, "pw", "D2PoolManagerStrc|D2UnitStrc"),
-    D2LUA_OV(6972, "D2Common.Units.Return_Unref_005fe100", ::D2Common::Units::d2lua_ov_6972, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6973, "D2Common.Units.GetDirection", ::D2Common::Units::d2lua_ov_6973, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6974, "D2Common.Units.GetFirstSkill", ::D2Common::Units::d2lua_ov_6974, 6, "pw", "D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(6975, "D2Common.Units.GetLeftSkill", ::D2Common::Units::d2lua_ov_6975, 6, "pw", "D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(6976, "D2Common.Units.GetRightSkill", ::D2Common::Units::d2lua_ov_6976, 6, "pw", "D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(6977, "D2Common.Units.SetCurrentSkill", ::D2Common::Units::d2lua_ov_6977, 6, "vwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(6978, "D2Common.Units.GetCurrentSkill", ::D2Common::Units::d2lua_ov_6978, 6, "pw", "D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(6979, "D2Common.Units.AllocUnit", ::D2Common::Units::d2lua_ov_6979, 6, "wpn", "D2UnitStrc|D2PoolManagerStrc"),
-    D2LUA_OV(6980, "D2Common.Units.Free", ::D2Common::Units::d2lua_ov_6980, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6981, "D2Common.Units.UNITS_SetWarpStaticPathCoords", ::D2Common::Units::d2lua_ov_6981, 6, "vwnnnn", "D2UnitStrc"),
-    D2LUA_OV(6982, "D2Common.Units.GetPrecisionX", ::D2Common::Units::d2lua_ov_6982, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6983, "D2Common.Units.GetPrecisionY", ::D2Common::Units::d2lua_ov_6983, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6984, "D2Common.Units.SetXForStaticUnit", ::D2Common::Units::d2lua_ov_6984, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6985, "D2Common.Units.SetYForStaticUnit", ::D2Common::Units::d2lua_ov_6985, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6986, "D2Common.Units.GetUnitSizeX", ::D2Common::Units::d2lua_ov_6986, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6987, "D2Common.Units.GetUnitSizeY", ::D2Common::Units::d2lua_ov_6987, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6988, "D2Common.Units.GetScreenX", ::D2Common::Units::d2lua_ov_6988, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6989, "D2Common.Units.GetScreenY", ::D2Common::Units::d2lua_ov_6989, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6990, "D2Common.Units.GetAbsoluteXDistance", ::D2Common::Units::d2lua_ov_6990, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6991, "D2Common.Units.GetAbsoluteYDistance", ::D2Common::Units::d2lua_ov_6991, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6992, "D2Common.Units.SetScreenX", ::D2Common::Units::d2lua_ov_6992, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6993, "D2Common.Units.SetScreenY", ::D2Common::Units::d2lua_ov_6993, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6994, "D2Common.Units.GetCoords", ::D2Common::Units::d2lua_ov_6994, 6, "vwp", "D2UnitStrc|POINT"),
-    D2LUA_OV(6995, "D2Common.Units.GetScreenCoords", ::D2Common::Units::d2lua_ov_6995, 6, "vwp", "D2UnitStrc|POINT"),
-    D2LUA_OV(6996, "D2Common.Units.SetTargetXYForWarp", ::D2Common::Units::d2lua_ov_6996, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(6997, "D2Common.Units.GetCollisionType", ::D2Common::Units::d2lua_ov_6997, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6998, "D2Common.Units.BlockCollisionPath", ::D2Common::Units::d2lua_ov_6998, 6, "vwpnn", "D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(6999, "D2Common.Units.InitializeStaticPath", ::D2Common::Units::d2lua_ov_6999, 6, "vwpnn", "D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(7000, "D2Common.Units.ResetRoom", ::D2Common::Units::d2lua_ov_7000, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(7001, "D2Common.Units.UNITS_GetRoom", ::D2Common::Units::d2lua_ov_7001, 6, "pw", "D2RoomStrc|D2UnitStrc"),
-    D2LUA_OV(7002, "D2Common.Units.SetTargetUnitForDynamicUnit", ::D2Common::Units::d2lua_ov_7002, 6, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7003, "D2Common.Units.GetTargetTypeFromDynamicUnit", ::D2Common::Units::d2lua_ov_7003, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7004, "D2Common.Units.GetTargetGUIDFromDynamicUnit", ::D2Common::Units::d2lua_ov_7004, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7005, "D2Common.Units.SetTargetUnitForPlayerOrMonster", ::D2Common::Units::d2lua_ov_7005, 6, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7006, "D2Common.Units.SetAnimSpeedForMonster", ::D2Common::Units::d2lua_ov_7006, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(7007, "D2Common.Units.GetRunAndWalkVelocityForPlayer", ::D2Common::Units::d2lua_ov_7007, 6, "vwnpp", "D2UnitStrc|int|int"),
-    D2LUA_OV(7008, "D2Common.Units.UNITS_AddRunVelocityBonus", ::D2Common::Units::d2lua_ov_7008, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(7009, "D2Common.Units.SetAnimData", ::D2Common::Units::d2lua_ov_7009, 6, "vwnnn", "D2UnitStrc"),
-    D2LUA_OV(7010, "D2Common.Units.NeedsRoomUpdate", ::D2Common::Units::d2lua_ov_7010, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7011, "D2Common.Units.SetCurrentRoomInvalid", ::D2Common::Units::d2lua_ov_7011, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(7012, "D2Common.Units.RefreshInventory", ::D2Common::Units::d2lua_ov_7012, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(7013, "D2Common.Units.UNITS_GetInventoryRecordId", ::D2Common::Units::d2lua_ov_7013, 6, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(7014, "D2Common.Units.GetLightMap", ::D2Common::Units::d2lua_ov_7014, 6, "pw", "D2LightMapStrc|D2UnitStrc"),
-    D2LUA_OV(7015, "D2Common.Units.GetAnimOrSeqMode", ::D2Common::Units::d2lua_ov_7015, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7016, "D2Common.Units.SetAnimOrSeqMode", ::D2Common::Units::d2lua_ov_7016, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(7017, "D2Common.Units.UpdateSequenceMode", ::D2Common::Units::d2lua_ov_7017, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(7018, "D2Common.Units.InitializeSequence", ::D2Common::Units::d2lua_ov_7018, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(7019, "D2Common.Units.SetSequenceFrame", ::D2Common::Units::d2lua_ov_7019, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(7020, "D2Common.Units.UpdateFrame", ::D2Common::Units::d2lua_ov_7020, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(7021, "D2Common.Units.SetFrameNonRate", ::D2Common::Units::d2lua_ov_7021, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(7022, "D2Common.Units.UNITS_GetBaseWalkVelocity", ::D2Common::Units::d2lua_ov_7022, 6, "nnn", ""),
-    D2LUA_OV(7023, "D2Common.Units.UNITS_GetAnimFrameTime", ::D2Common::Units::d2lua_ov_7023, 6, "nnnn", ""),
-    D2LUA_OV(7024, "D2Common.Units.UNITS_GetAnimTableEntry", ::D2Common::Units::d2lua_ov_7024, 6, "pnn", "uint8_t"),
-    D2LUA_OV(7025, "D2Common.Units.UNITS_CanAnimModeUseVelocityModifier", ::D2Common::Units::d2lua_ov_7025, 6, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(7026, "D2Common.Units.UNITS_CanAnimModeUseAttackRate", ::D2Common::Units::d2lua_ov_7026, 6, "nnnwn", "D2UnitStrc"),
-    D2LUA_OV(7027, "D2Common.Units.UNITS_IsAnimModeSpeedFixed", ::D2Common::Units::d2lua_ov_7027, 6, "nnnn", ""),
-    D2LUA_OV(7028, "D2Common.Units.UNITS_IsAnimSpeedSetByCastRate", ::D2Common::Units::d2lua_ov_7028, 6, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(7029, "D2Common.Units.GetDiminishedStat", ::D2Common::Units::d2lua_ov_7029, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(7030, "D2Common.Units.SetAnimationSpeed", ::D2Common::Units::d2lua_ov_7030, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(7031, "D2Common.Units.IsAtEndOfFrameCycle", ::D2Common::Units::d2lua_ov_7031, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7032, "D2Common.Units.GetShiftedFrameMetrics", ::D2Common::Units::d2lua_ov_7032, 6, "vwpp", "D2UnitStrc|int|int"),
-    D2LUA_OV(7033, "D2Common.Units.GetFrameMetrics", ::D2Common::Units::d2lua_ov_7033, 6, "vwpp", "D2UnitStrc|int|int"),
-    D2LUA_OV(7034, "D2Common.Units.SetAnimActionFrame", ::D2Common::Units::d2lua_ov_7034, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(7035, "D2Common.Units.GetEventFrameInfo", ::D2Common::Units::d2lua_ov_7035, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(7036, "D2Common.Units.HasCollision", ::D2Common::Units::d2lua_ov_7036, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7037, "D2Common.Units.GetSkillFromSkillId", ::D2Common::Units::d2lua_ov_7037, 6, "pwn", "D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(7038, "D2Common.Units.IsDoor", ::D2Common::Units::d2lua_ov_7038, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7039, "D2Common.Units.CheckIfObjectOrientationIs1", ::D2Common::Units::d2lua_ov_7039, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7040, "D2Common.Units.IsShrine", ::D2Common::Units::d2lua_ov_7040, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7041, "D2Common.Units.GetObjectTxtRecordFromObject", ::D2Common::Units::d2lua_ov_7041, 6, "pw", "D2ObjectsTxt|D2UnitStrc"),
-    D2LUA_OV(7042, "D2Common.Units.GetShrineTxtRecordFromObject", ::D2Common::Units::d2lua_ov_7042, 6, "pw", "D2ShrinesTxt|D2UnitStrc"),
-    D2LUA_OV(7043, "D2Common.Units.SetShrineTxtRecordInObjectData", ::D2Common::Units::d2lua_ov_7043, 6, "vwp", "D2UnitStrc|D2ShrinesTxt"),
-    D2LUA_OV(7044, "D2Common.Units.UpdateDirectionAndSpeed", ::D2Common::Units::d2lua_ov_7044, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(7045, "D2Common.Units.StoreOwnerTypeAndGUID", ::D2Common::Units::d2lua_ov_7045, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(7046, "D2Common.Units.StoreOwnerInfo", ::D2Common::Units::d2lua_ov_7046, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(7047, "D2Common.Units.StoreOwner", ::D2Common::Units::d2lua_ov_7047, 6, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7048, "D2Common.Units.StoreLastAttacker", ::D2Common::Units::d2lua_ov_7048, 6, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7049, "D2Common.Units.GetDirectionToCoords", ::D2Common::Units::d2lua_ov_7049, 6, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(7050, "D2Common.Units.SetOverlay", ::D2Common::Units::d2lua_ov_7050, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(7051, "D2Common.Units.GetBeltType", ::D2Common::Units::d2lua_ov_7051, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7052, "D2Common.Units.GetCurrentLifePercentage", ::D2Common::Units::d2lua_ov_7052, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7053, "D2Common.Units.IsSoftMonster", ::D2Common::Units::d2lua_ov_7053, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7054, "D2Common.Units.AllocPlayerData", ::D2Common::Units::d2lua_ov_7054, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(7055, "D2Common.Units.FreePlayerData", ::D2Common::Units::d2lua_ov_7055, 6, "vpw", "D2PoolManagerStrc|D2UnitStrc"),
-    D2LUA_OV(7056, "D2Common.Units.SetNameInPlayerData", ::D2Common::Units::d2lua_ov_7056, 6, "vwp", "D2UnitStrc|char"),
-    D2LUA_OV(7057, "D2Common.Units.GetPlayerName", ::D2Common::Units::d2lua_ov_7057, 6, "pw", "char|D2UnitStrc"),
-    D2LUA_OV(7058, "D2Common.Units.GetPlayerData", ::D2Common::Units::d2lua_ov_7058, 6, "pw", "D2UnitDataPlayerStrc|D2UnitStrc"),
-    D2LUA_OV(7059, "D2Common.Units.SetPlayerPortalFlags", ::D2Common::Units::d2lua_ov_7059, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(7060, "D2Common.Units.GetPlayerPortalFlags", ::D2Common::Units::d2lua_ov_7060, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7061, "D2Common.Units.GetNameOffsetFromObject", ::D2Common::Units::d2lua_ov_7061, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7062, "D2Common.Units.GetObjectPortalFlags", ::D2Common::Units::d2lua_ov_7062, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7063, "D2Common.Units.SetObjectPortalFlags", ::D2Common::Units::d2lua_ov_7063, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(7064, "D2Common.Units.CheckObjectPortalFlag", ::D2Common::Units::d2lua_ov_7064, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(7065, "D2Common.Units.GetOverlayHeight", ::D2Common::Units::d2lua_ov_7065, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7066, "D2Common.Units.GetDefense", ::D2Common::Units::d2lua_ov_7066, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7067, "D2Common.Units.GetAttackRate", ::D2Common::Units::d2lua_ov_7067, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7068, "D2Common.Units.HasShield", ::D2Common::Units::d2lua_ov_7068, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7069, "D2Common.Units.GetBlockRate", ::D2Common::Units::d2lua_ov_7069, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(7070, "D2Common.Units.GetEquippedWeapon", ::D2Common::Units::d2lua_ov_7070, 6, "ww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7071, "D2Common.Units.GetMeleeRange", ::D2Common::Units::d2lua_ov_7071, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7072, "D2Common.Units.TestCollision", ::D2Common::Units::d2lua_ov_7072, 6, "nnnnnnnpn", "D2RoomStrc"),
-    D2LUA_OV(7073, "D2Common.Units.TestCollisionByCoordinates", ::D2Common::Units::d2lua_ov_7073, 6, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(7074, "D2Common.Units.TestCollisionWithUnit", ::D2Common::Units::d2lua_ov_7074, 6, "nwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7075, "D2Common.Units.TestCollisionBetweenInteractingUnits", ::D2Common::Units::d2lua_ov_7075, 6, "nwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7076, "D2Common.Units.IsInMeleeRange", ::D2Common::Units::d2lua_ov_7076, 6, "nwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7077, "D2Common.Units.IsInMovingMode", ::D2Common::Units::d2lua_ov_7077, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7078, "D2Common.Units.IsInMovingModeEx", ::D2Common::Units::d2lua_ov_7078, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7079, "D2Common.Units.UNITS_GetHealingCost", ::D2Common::Units::d2lua_ov_7079, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7080, "D2Common.Units.GetInventoryGoldLimit", ::D2Common::Units::d2lua_ov_7080, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7081, "D2Common.Units.Return", ::D2Common::Units::d2lua_ov_7081, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(7082, "D2Common.Units.InitRightSkill", ::D2Common::Units::d2lua_ov_7082, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(7083, "D2Common.Units.InitLeftSkill", ::D2Common::Units::d2lua_ov_7083, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(7084, "D2Common.Units.InitSwitchRightSkill", ::D2Common::Units::d2lua_ov_7084, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(7085, "D2Common.Units.InitSwitchLeftSkill", ::D2Common::Units::d2lua_ov_7085, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(7086, "D2Common.Units.GetRightSkillData", ::D2Common::Units::d2lua_ov_7086, 6, "vwpp", "D2UnitStrc|eD2Skills|int"),
-    D2LUA_OV(7087, "D2Common.Units.GetLeftSkillData", ::D2Common::Units::d2lua_ov_7087, 6, "vwpp", "D2UnitStrc|eD2Skills|int"),
-    D2LUA_OV(7088, "D2Common.Units.GetSwitchRightSkillDataResetRightSkill", ::D2Common::Units::d2lua_ov_7088, 6, "vwpp", "D2UnitStrc|eD2Skills|int"),
-    D2LUA_OV(7089, "D2Common.Units.GetSwitchLeftSkillDataResetLeftSkill", ::D2Common::Units::d2lua_ov_7089, 6, "vwpp", "D2UnitStrc|eD2Skills|int"),
-    D2LUA_OV(7090, "D2Common.Units.GetShiftLeftSkillData", ::D2Common::Units::d2lua_ov_7090, 6, "vwpp", "D2UnitStrc|eD2Skills|int"),
-    D2LUA_OV(7091, "D2Common.Units.GetShiftRightSkillData", ::D2Common::Units::d2lua_ov_7091, 6, "vwpp", "D2UnitStrc|eD2Skills|int"),
-    D2LUA_OV(7092, "D2Common.Units.SetShiftLeftSkillData", ::D2Common::Units::d2lua_ov_7092, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(7093, "D2Common.Units.SetShiftRightSkillData", ::D2Common::Units::d2lua_ov_7093, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(7094, "D2Common.Units.SetWeaponGUID", ::D2Common::Units::d2lua_ov_7094, 6, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7095, "D2Common.Units.GetWeaponGUID", ::D2Common::Units::d2lua_ov_7095, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7096, "D2Common.Units.GetStashGoldLimit", ::D2Common::Units::d2lua_ov_7096, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7097, "D2Common.Units.CanSwitchAI", ::D2Common::Units::d2lua_ov_7097, 6, "nn", ""),
-    D2LUA_OV(7098, "D2Common.Units.SetTimerArg", ::D2Common::Units::d2lua_ov_7098, 6, "vwp", "D2UnitStrc|D2TimerArgStrc"),
-    D2LUA_OV(7099, "D2Common.Units.GetTimerArg", ::D2Common::Units::d2lua_ov_7099, 6, "pw", "D2TimerArgStrc|D2UnitStrc"),
-    D2LUA_OV(7100, "D2Common.Units.AllocStaticPath", ::D2Common::Units::d2lua_ov_7100, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(7101, "D2Common.Units.FreeStaticPath", ::D2Common::Units::d2lua_ov_7101, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(7102, "D2Common.Units.CanDualWield", ::D2Common::Units::d2lua_ov_7102, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7103, "D2Common.Units.IsCorpseUseable", ::D2Common::Units::d2lua_ov_7103, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7104, "D2Common.Units.IsObjectInInteractRange", ::D2Common::Units::d2lua_ov_7104, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7105, "D2Common.Units.RemoveCollision_Vector", ::D2Common::Units::d2lua_ov_7105, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(7106, "D2Common.Units.PATH_GetCurrentDirection", ::D2Common::Units::d2lua_ov_7106, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7107, "D2Common.Units.GetWeaponBySkill", ::D2Common::Units::d2lua_ov_7107, 6, "wwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7108, "D2Common.Units.UNITS_GetFrameBonus", ::D2Common::Units::d2lua_ov_7108, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7109, "D2Common.Units.GetHitClassForPlayerOrMonster", ::D2Common::Units::d2lua_ov_7109, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7110, "D2Common.Units.GetWeaponClass", ::D2Common::Units::d2lua_ov_7110, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7111, "D2Common.Units.UpdateDualWieldStats", ::D2Common::Units::d2lua_ov_7111, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(7112, "D2Common.Units.GetItemComponent", ::D2Common::Units::d2lua_ov_7112, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7113, "D2Common.Units.AdvanceAnimFrame", ::D2Common::Units::d2lua_ov_7113, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(7114, "D2Common.Units.UpdateAnimSpeed", ::D2Common::Units::d2lua_ov_7114, 6, "vwpn", "D2UnitStrc|char"),
-    D2LUA_OV(7115, "D2Common.Units.InitAnimMode", ::D2Common::Units::d2lua_ov_7115, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(7116, "D2Common.Units.ChangeAnimMode", ::D2Common::Units::d2lua_ov_7116, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6975, "D2Common.Units.GetType", ::D2Common::Units::d2lua_ov_6975, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6976, "D2Common.Units.CheckFlags", ::D2Common::Units::d2lua_ov_6976, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6977, "D2Common.Units.GetGUID", ::D2Common::Units::d2lua_ov_6977, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6978, "D2Common.Units.GetClassId", ::D2Common::Units::d2lua_ov_6978, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6979, "D2Common.Units.GetAnimMode", ::D2Common::Units::d2lua_ov_6979, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6980, "D2Common.Units.GetXPosFromDynamicPathUnit", ::D2Common::Units::d2lua_ov_6980, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6981, "D2Common.Units.GetYPosFromDynamicPathUnit", ::D2Common::Units::d2lua_ov_6981, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6982, "D2Common.Units.CheckFlagWithMask", ::D2Common::Units::d2lua_ov_6982, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6983, "D2Common.Units.GetMemPool", ::D2Common::Units::d2lua_ov_6983, 6, "pw", "D2PoolManagerStrc|D2UnitStrc"),
+    D2LUA_OV(6984, "D2Common.Units.Return_Unref_005fe100", ::D2Common::Units::d2lua_ov_6984, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6985, "D2Common.Units.GetDirection", ::D2Common::Units::d2lua_ov_6985, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6986, "D2Common.Units.GetFirstSkill", ::D2Common::Units::d2lua_ov_6986, 6, "pw", "D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(6987, "D2Common.Units.GetLeftSkill", ::D2Common::Units::d2lua_ov_6987, 6, "pw", "D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(6988, "D2Common.Units.GetRightSkill", ::D2Common::Units::d2lua_ov_6988, 6, "pw", "D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(6989, "D2Common.Units.SetCurrentSkill", ::D2Common::Units::d2lua_ov_6989, 6, "vwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(6990, "D2Common.Units.GetCurrentSkill", ::D2Common::Units::d2lua_ov_6990, 6, "pw", "D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(6991, "D2Common.Units.AllocUnit", ::D2Common::Units::d2lua_ov_6991, 6, "wpn", "D2UnitStrc|D2PoolManagerStrc"),
+    D2LUA_OV(6992, "D2Common.Units.Free", ::D2Common::Units::d2lua_ov_6992, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6993, "D2Common.Units.UNITS_SetWarpStaticPathCoords", ::D2Common::Units::d2lua_ov_6993, 6, "vwnnnn", "D2UnitStrc"),
+    D2LUA_OV(6994, "D2Common.Units.GetPrecisionX", ::D2Common::Units::d2lua_ov_6994, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6995, "D2Common.Units.GetPrecisionY", ::D2Common::Units::d2lua_ov_6995, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6996, "D2Common.Units.SetXForStaticUnit", ::D2Common::Units::d2lua_ov_6996, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6997, "D2Common.Units.SetYForStaticUnit", ::D2Common::Units::d2lua_ov_6997, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6998, "D2Common.Units.GetUnitSizeX", ::D2Common::Units::d2lua_ov_6998, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6999, "D2Common.Units.GetUnitSizeY", ::D2Common::Units::d2lua_ov_6999, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7000, "D2Common.Units.GetScreenX", ::D2Common::Units::d2lua_ov_7000, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7001, "D2Common.Units.GetScreenY", ::D2Common::Units::d2lua_ov_7001, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7002, "D2Common.Units.GetAbsoluteXDistance", ::D2Common::Units::d2lua_ov_7002, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7003, "D2Common.Units.GetAbsoluteYDistance", ::D2Common::Units::d2lua_ov_7003, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7004, "D2Common.Units.SetScreenX", ::D2Common::Units::d2lua_ov_7004, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(7005, "D2Common.Units.SetScreenY", ::D2Common::Units::d2lua_ov_7005, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(7006, "D2Common.Units.GetCoords", ::D2Common::Units::d2lua_ov_7006, 6, "vwp", "D2UnitStrc|POINT"),
+    D2LUA_OV(7007, "D2Common.Units.GetScreenCoords", ::D2Common::Units::d2lua_ov_7007, 6, "vwp", "D2UnitStrc|POINT"),
+    D2LUA_OV(7008, "D2Common.Units.SetTargetXYForWarp", ::D2Common::Units::d2lua_ov_7008, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(7009, "D2Common.Units.GetCollisionType", ::D2Common::Units::d2lua_ov_7009, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7010, "D2Common.Units.BlockCollisionPath", ::D2Common::Units::d2lua_ov_7010, 6, "vwpnn", "D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(7011, "D2Common.Units.InitializeStaticPath", ::D2Common::Units::d2lua_ov_7011, 6, "vwpnn", "D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(7012, "D2Common.Units.ResetRoom", ::D2Common::Units::d2lua_ov_7012, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(7013, "D2Common.Units.UNITS_GetRoom", ::D2Common::Units::d2lua_ov_7013, 6, "pw", "D2RoomStrc|D2UnitStrc"),
+    D2LUA_OV(7014, "D2Common.Units.SetTargetUnitForDynamicUnit", ::D2Common::Units::d2lua_ov_7014, 6, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7015, "D2Common.Units.GetTargetTypeFromDynamicUnit", ::D2Common::Units::d2lua_ov_7015, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7016, "D2Common.Units.GetTargetGUIDFromDynamicUnit", ::D2Common::Units::d2lua_ov_7016, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7017, "D2Common.Units.SetTargetUnitForPlayerOrMonster", ::D2Common::Units::d2lua_ov_7017, 6, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7018, "D2Common.Units.SetAnimSpeedForMonster", ::D2Common::Units::d2lua_ov_7018, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(7019, "D2Common.Units.GetRunAndWalkVelocityForPlayer", ::D2Common::Units::d2lua_ov_7019, 6, "vwnpp", "D2UnitStrc|int|int"),
+    D2LUA_OV(7020, "D2Common.Units.UNITS_AddRunVelocityBonus", ::D2Common::Units::d2lua_ov_7020, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(7021, "D2Common.Units.SetAnimData", ::D2Common::Units::d2lua_ov_7021, 6, "vwnnn", "D2UnitStrc"),
+    D2LUA_OV(7022, "D2Common.Units.NeedsRoomUpdate", ::D2Common::Units::d2lua_ov_7022, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7023, "D2Common.Units.SetCurrentRoomInvalid", ::D2Common::Units::d2lua_ov_7023, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(7024, "D2Common.Units.RefreshInventory", ::D2Common::Units::d2lua_ov_7024, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(7025, "D2Common.Units.UNITS_GetInventoryRecordId", ::D2Common::Units::d2lua_ov_7025, 6, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(7026, "D2Common.Units.GetLightMap", ::D2Common::Units::d2lua_ov_7026, 6, "pw", "D2LightMapStrc|D2UnitStrc"),
+    D2LUA_OV(7027, "D2Common.Units.GetAnimOrSeqMode", ::D2Common::Units::d2lua_ov_7027, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7028, "D2Common.Units.SetAnimOrSeqMode", ::D2Common::Units::d2lua_ov_7028, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(7029, "D2Common.Units.UpdateSequenceMode", ::D2Common::Units::d2lua_ov_7029, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(7030, "D2Common.Units.InitializeSequence", ::D2Common::Units::d2lua_ov_7030, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(7031, "D2Common.Units.SetSequenceFrame", ::D2Common::Units::d2lua_ov_7031, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(7032, "D2Common.Units.UpdateFrame", ::D2Common::Units::d2lua_ov_7032, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(7033, "D2Common.Units.SetFrameNonRate", ::D2Common::Units::d2lua_ov_7033, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(7034, "D2Common.Units.UNITS_GetBaseWalkVelocity", ::D2Common::Units::d2lua_ov_7034, 6, "nnn", ""),
+    D2LUA_OV(7035, "D2Common.Units.UNITS_GetAnimFrameTime", ::D2Common::Units::d2lua_ov_7035, 6, "nnnn", ""),
+    D2LUA_OV(7036, "D2Common.Units.UNITS_GetAnimTableEntry", ::D2Common::Units::d2lua_ov_7036, 6, "pnn", "uint8_t"),
+    D2LUA_OV(7037, "D2Common.Units.UNITS_CanAnimModeUseVelocityModifier", ::D2Common::Units::d2lua_ov_7037, 6, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(7038, "D2Common.Units.UNITS_CanAnimModeUseAttackRate", ::D2Common::Units::d2lua_ov_7038, 6, "nnnwn", "D2UnitStrc"),
+    D2LUA_OV(7039, "D2Common.Units.UNITS_IsAnimModeSpeedFixed", ::D2Common::Units::d2lua_ov_7039, 6, "nnnn", ""),
+    D2LUA_OV(7040, "D2Common.Units.UNITS_IsAnimSpeedSetByCastRate", ::D2Common::Units::d2lua_ov_7040, 6, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(7041, "D2Common.Units.GetDiminishedStat", ::D2Common::Units::d2lua_ov_7041, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(7042, "D2Common.Units.SetAnimationSpeed", ::D2Common::Units::d2lua_ov_7042, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(7043, "D2Common.Units.IsAtEndOfFrameCycle", ::D2Common::Units::d2lua_ov_7043, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7044, "D2Common.Units.GetShiftedFrameMetrics", ::D2Common::Units::d2lua_ov_7044, 6, "vwpp", "D2UnitStrc|int|int"),
+    D2LUA_OV(7045, "D2Common.Units.GetFrameMetrics", ::D2Common::Units::d2lua_ov_7045, 6, "vwpp", "D2UnitStrc|int|int"),
+    D2LUA_OV(7046, "D2Common.Units.SetAnimActionFrame", ::D2Common::Units::d2lua_ov_7046, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(7047, "D2Common.Units.GetEventFrameInfo", ::D2Common::Units::d2lua_ov_7047, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(7048, "D2Common.Units.HasCollision", ::D2Common::Units::d2lua_ov_7048, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7049, "D2Common.Units.GetSkillFromSkillId", ::D2Common::Units::d2lua_ov_7049, 6, "pwn", "D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(7050, "D2Common.Units.IsDoor", ::D2Common::Units::d2lua_ov_7050, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7051, "D2Common.Units.CheckIfObjectOrientationIs1", ::D2Common::Units::d2lua_ov_7051, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7052, "D2Common.Units.IsShrine", ::D2Common::Units::d2lua_ov_7052, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7053, "D2Common.Units.GetObjectTxtRecordFromObject", ::D2Common::Units::d2lua_ov_7053, 6, "pw", "D2ObjectsTxt|D2UnitStrc"),
+    D2LUA_OV(7054, "D2Common.Units.GetShrineTxtRecordFromObject", ::D2Common::Units::d2lua_ov_7054, 6, "pw", "D2ShrinesTxt|D2UnitStrc"),
+    D2LUA_OV(7055, "D2Common.Units.SetShrineTxtRecordInObjectData", ::D2Common::Units::d2lua_ov_7055, 6, "vwp", "D2UnitStrc|D2ShrinesTxt"),
+    D2LUA_OV(7056, "D2Common.Units.UpdateDirectionAndSpeed", ::D2Common::Units::d2lua_ov_7056, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(7057, "D2Common.Units.StoreOwnerTypeAndGUID", ::D2Common::Units::d2lua_ov_7057, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(7058, "D2Common.Units.StoreOwnerInfo", ::D2Common::Units::d2lua_ov_7058, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(7059, "D2Common.Units.StoreOwner", ::D2Common::Units::d2lua_ov_7059, 6, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7060, "D2Common.Units.StoreLastAttacker", ::D2Common::Units::d2lua_ov_7060, 6, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7061, "D2Common.Units.GetDirectionToCoords", ::D2Common::Units::d2lua_ov_7061, 6, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(7062, "D2Common.Units.SetOverlay", ::D2Common::Units::d2lua_ov_7062, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(7063, "D2Common.Units.GetBeltType", ::D2Common::Units::d2lua_ov_7063, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7064, "D2Common.Units.GetCurrentLifePercentage", ::D2Common::Units::d2lua_ov_7064, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7065, "D2Common.Units.IsSoftMonster", ::D2Common::Units::d2lua_ov_7065, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7066, "D2Common.Units.AllocPlayerData", ::D2Common::Units::d2lua_ov_7066, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(7067, "D2Common.Units.FreePlayerData", ::D2Common::Units::d2lua_ov_7067, 6, "vpw", "D2PoolManagerStrc|D2UnitStrc"),
+    D2LUA_OV(7068, "D2Common.Units.SetNameInPlayerData", ::D2Common::Units::d2lua_ov_7068, 6, "vwp", "D2UnitStrc|char"),
+    D2LUA_OV(7069, "D2Common.Units.GetPlayerName", ::D2Common::Units::d2lua_ov_7069, 6, "pw", "char|D2UnitStrc"),
+    D2LUA_OV(7070, "D2Common.Units.GetPlayerData", ::D2Common::Units::d2lua_ov_7070, 6, "pw", "D2UnitDataPlayerStrc|D2UnitStrc"),
+    D2LUA_OV(7071, "D2Common.Units.SetPlayerPortalFlags", ::D2Common::Units::d2lua_ov_7071, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(7072, "D2Common.Units.GetPlayerPortalFlags", ::D2Common::Units::d2lua_ov_7072, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7073, "D2Common.Units.GetNameOffsetFromObject", ::D2Common::Units::d2lua_ov_7073, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7074, "D2Common.Units.GetObjectPortalFlags", ::D2Common::Units::d2lua_ov_7074, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7075, "D2Common.Units.SetObjectPortalFlags", ::D2Common::Units::d2lua_ov_7075, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(7076, "D2Common.Units.CheckObjectPortalFlag", ::D2Common::Units::d2lua_ov_7076, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(7077, "D2Common.Units.GetOverlayHeight", ::D2Common::Units::d2lua_ov_7077, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7078, "D2Common.Units.GetDefense", ::D2Common::Units::d2lua_ov_7078, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7079, "D2Common.Units.GetAttackRate", ::D2Common::Units::d2lua_ov_7079, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7080, "D2Common.Units.HasShield", ::D2Common::Units::d2lua_ov_7080, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7081, "D2Common.Units.GetBlockRate", ::D2Common::Units::d2lua_ov_7081, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(7082, "D2Common.Units.GetEquippedWeapon", ::D2Common::Units::d2lua_ov_7082, 6, "ww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7083, "D2Common.Units.GetMeleeRange", ::D2Common::Units::d2lua_ov_7083, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7084, "D2Common.Units.TestCollision", ::D2Common::Units::d2lua_ov_7084, 6, "nnnnnnnpn", "D2RoomStrc"),
+    D2LUA_OV(7085, "D2Common.Units.TestCollisionByCoordinates", ::D2Common::Units::d2lua_ov_7085, 6, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(7086, "D2Common.Units.TestCollisionWithUnit", ::D2Common::Units::d2lua_ov_7086, 6, "nwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7087, "D2Common.Units.TestCollisionBetweenInteractingUnits", ::D2Common::Units::d2lua_ov_7087, 6, "nwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7088, "D2Common.Units.IsInMeleeRange", ::D2Common::Units::d2lua_ov_7088, 6, "nwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7089, "D2Common.Units.IsInMovingMode", ::D2Common::Units::d2lua_ov_7089, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7090, "D2Common.Units.IsInMovingModeEx", ::D2Common::Units::d2lua_ov_7090, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7091, "D2Common.Units.UNITS_GetHealingCost", ::D2Common::Units::d2lua_ov_7091, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7092, "D2Common.Units.GetInventoryGoldLimit", ::D2Common::Units::d2lua_ov_7092, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7093, "D2Common.Units.Return", ::D2Common::Units::d2lua_ov_7093, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(7094, "D2Common.Units.InitRightSkill", ::D2Common::Units::d2lua_ov_7094, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(7095, "D2Common.Units.InitLeftSkill", ::D2Common::Units::d2lua_ov_7095, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(7096, "D2Common.Units.InitSwitchRightSkill", ::D2Common::Units::d2lua_ov_7096, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(7097, "D2Common.Units.InitSwitchLeftSkill", ::D2Common::Units::d2lua_ov_7097, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(7098, "D2Common.Units.GetRightSkillData", ::D2Common::Units::d2lua_ov_7098, 6, "vwpp", "D2UnitStrc|eD2Skills|int"),
+    D2LUA_OV(7099, "D2Common.Units.GetLeftSkillData", ::D2Common::Units::d2lua_ov_7099, 6, "vwpp", "D2UnitStrc|eD2Skills|int"),
+    D2LUA_OV(7100, "D2Common.Units.GetSwitchRightSkillDataResetRightSkill", ::D2Common::Units::d2lua_ov_7100, 6, "vwpp", "D2UnitStrc|eD2Skills|int"),
+    D2LUA_OV(7101, "D2Common.Units.GetSwitchLeftSkillDataResetLeftSkill", ::D2Common::Units::d2lua_ov_7101, 6, "vwpp", "D2UnitStrc|eD2Skills|int"),
+    D2LUA_OV(7102, "D2Common.Units.GetShiftLeftSkillData", ::D2Common::Units::d2lua_ov_7102, 6, "vwpp", "D2UnitStrc|eD2Skills|int"),
+    D2LUA_OV(7103, "D2Common.Units.GetShiftRightSkillData", ::D2Common::Units::d2lua_ov_7103, 6, "vwpp", "D2UnitStrc|eD2Skills|int"),
+    D2LUA_OV(7104, "D2Common.Units.SetShiftLeftSkillData", ::D2Common::Units::d2lua_ov_7104, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(7105, "D2Common.Units.SetShiftRightSkillData", ::D2Common::Units::d2lua_ov_7105, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(7106, "D2Common.Units.SetWeaponGUID", ::D2Common::Units::d2lua_ov_7106, 6, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7107, "D2Common.Units.GetWeaponGUID", ::D2Common::Units::d2lua_ov_7107, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7108, "D2Common.Units.GetStashGoldLimit", ::D2Common::Units::d2lua_ov_7108, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7109, "D2Common.Units.CanSwitchAI", ::D2Common::Units::d2lua_ov_7109, 6, "nn", ""),
+    D2LUA_OV(7110, "D2Common.Units.SetTimerArg", ::D2Common::Units::d2lua_ov_7110, 6, "vwp", "D2UnitStrc|D2TimerArgStrc"),
+    D2LUA_OV(7111, "D2Common.Units.GetTimerArg", ::D2Common::Units::d2lua_ov_7111, 6, "pw", "D2TimerArgStrc|D2UnitStrc"),
+    D2LUA_OV(7112, "D2Common.Units.AllocStaticPath", ::D2Common::Units::d2lua_ov_7112, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(7113, "D2Common.Units.FreeStaticPath", ::D2Common::Units::d2lua_ov_7113, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(7114, "D2Common.Units.CanDualWield", ::D2Common::Units::d2lua_ov_7114, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7115, "D2Common.Units.IsCorpseUseable", ::D2Common::Units::d2lua_ov_7115, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7116, "D2Common.Units.IsObjectInInteractRange", ::D2Common::Units::d2lua_ov_7116, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7117, "D2Common.Units.RemoveCollision_Vector", ::D2Common::Units::d2lua_ov_7117, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(7118, "D2Common.Units.PATH_GetCurrentDirection", ::D2Common::Units::d2lua_ov_7118, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7119, "D2Common.Units.GetWeaponBySkill", ::D2Common::Units::d2lua_ov_7119, 6, "wwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7120, "D2Common.Units.UNITS_GetFrameBonus", ::D2Common::Units::d2lua_ov_7120, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7121, "D2Common.Units.GetHitClassForPlayerOrMonster", ::D2Common::Units::d2lua_ov_7121, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7122, "D2Common.Units.GetWeaponClass", ::D2Common::Units::d2lua_ov_7122, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7123, "D2Common.Units.UpdateDualWieldStats", ::D2Common::Units::d2lua_ov_7123, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(7124, "D2Common.Units.GetItemComponent", ::D2Common::Units::d2lua_ov_7124, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7125, "D2Common.Units.AdvanceAnimFrame", ::D2Common::Units::d2lua_ov_7125, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(7126, "D2Common.Units.UpdateAnimSpeed", ::D2Common::Units::d2lua_ov_7126, 6, "vwpn", "D2UnitStrc|char"),
+    D2LUA_OV(7127, "D2Common.Units.InitAnimMode", ::D2Common::Units::d2lua_ov_7127, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(7128, "D2Common.Units.ChangeAnimMode", ::D2Common::Units::d2lua_ov_7128, 6, "nwn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Units_Units = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

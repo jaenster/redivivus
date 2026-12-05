@@ -4,12 +4,12 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Bnclient { constexpr auto d2lua_ov_260 = &SRP_DestroyContext; }
+namespace Bnclient { constexpr auto d2lua_ov_261 = &SRP_DestroyContext; }
 
-D2LUA_OV_CHECK("Bnclient.SRP_DestroyContext", ::Bnclient::d2lua_ov_260, "vp");
+D2LUA_OV_CHECK("Bnclient.SRP_DestroyContext", ::Bnclient::d2lua_ov_261, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(260, "Bnclient.SRP_DestroyContext", ::Bnclient::d2lua_ov_260, 4, "vp", "D2Srp"),
+    D2LUA_OV(261, "Bnclient.SRP_DestroyContext", ::Bnclient::d2lua_ov_261, 4, "vp", "D2Srp"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Bnclient_BnclientRoot = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
