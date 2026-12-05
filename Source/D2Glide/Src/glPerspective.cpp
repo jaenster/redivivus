@@ -295,13 +295,12 @@ void __fastcall AdjustPerspectivePosition(int32_t nPosX, int32_t nPosY, int32_t 
 }
 
 void __fastcall PerspectiveScalePosition(int32_t nPosX, int32_t nPosY, int32_t nAngle, int * pXAdjust, int * pYAdjust, BOOL bOrder) {
-    int32_t* pLookupTable = gpPerspectiveLookupTable;
     const int nDeltaX = (nPosX - gnGlidePerspectiveOriginX) * 0x18 >> 0x10;
     const int nDeltaY = (nPosY - gnGlidePerspectiveOriginY) * 0x18 >> 0x10;
     const int nDepthSum = (nDeltaY + nDeltaX) * 0x2d4;
     const int nScaledDepth = nDepthSum * -0x200 >> 10;
     const int nLookupIdx = nDepthSum * 0x376 >> 0x14;
-    const int nPerspFactor = pLookupTable[nLookupIdx - 0x1000 & 0x1fff];
+    const int nPerspFactor = gpPerspectiveLookupTable[nLookupIdx - 0x1000 & 0x1fff];
     const int nYOffset = nScaledDepth * nPerspFactor >> 0x14;
     *pXAdjust = ((nDeltaY - nDeltaX) * nPerspFactor * 0x2d4 >> 0x14) + RENDERER_nWindowWidth / 2;
     *pYAdjust = nYOffset + RENDERER_nWindowHeight / 2 - 0x10;

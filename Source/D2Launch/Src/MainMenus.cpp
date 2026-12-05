@@ -6235,8 +6235,7 @@ uint32_t __fastcall MAINMENU_DetectDoubleClick(D2ControlMsg * pMsg) {
 void __stdcall UIMENU_ShowRealmNameOnButton() {
     D2BNetGatewayAccessStr* pGateway = (D2BNetGatewayAccessStr*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
     char szGateway[256];
-    const int nGatewayIdx = pGateway->nCurGatewayIdx;
-    Storm::Source::SSTR::SStrCopy(szGateway, Bnclient::BNGatewayAccess::Name(pGateway, nGatewayIdx), 0x100);
+    Storm::Source::SSTR::SStrCopy(szGateway, Bnclient::BNGatewayAccess::Name(pGateway, pGateway->nCurGatewayIdx), 0x100);
 
     uint16_t awGatewayW[256];
     for (int i = 0; i < (int)_countof(awGatewayW); i++) {
