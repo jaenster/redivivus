@@ -25,6 +25,46 @@
       ]
     },
     {
+      "name": "LOGGING_OpenFile",
+      "address": "00624720",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00624720"
+        }
+      ],
+      "namespace": "D2Common::Logging",
+      "calledFunctions": [
+        "LOGGING_OpenFile"
+      ],
+      "paramStorage": [
+        [
+          "szLogFileName",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "LOGGING_CloseFile",
+      "address": "00624730",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00624730"
+        }
+      ],
+      "namespace": "D2Common::Logging",
+      "calledFunctions": [
+        "LOGGING_CloseFile"
+      ],
+      "paramStorage": [
+        [
+          "pFile",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "MISC_SafeStrncpy",
       "address": "00624740",
       "lines": [
