@@ -2292,6 +2292,18 @@ D2_INLINE int __fastcall COMCALLBACK_HexDigitValue(char cHexDigit) {
     return cLower >= 'a' ? cLower - 0x57 : cLower - 0x30;
 }
 
+// Whether every character of a string is one a CD key can hold.
+// 00449860 is the out-of-line copy, with no callers; COMCALLBACK_DetectCDKeyInMessage expands it.
+D2_INLINE BOOL __fastcall COMCALLBACK_IsCDKeyText(const uint8_t * pbText) {
+    while (*pbText) {
+      if (gaBnetCdKeyCharDecodeTable[*pbText++] > 0x17) {
+        return 0;
+      }
+    }
+
+    return 1;
+}
+
 // 1.14d mac: 002dca5f
 void __fastcall COMCALLBACK_RemoveUserFromList(char * nStrBase, uint32_t * pnCarryMask) {
     uint32_t nBitMask = 1;
@@ -2325,11 +2337,8 @@ BOOL __fastcall COMCALLBACK_DetectCDKeyInMessage(char * szChatText, uint32_t * p
     *pnKeyHi = 0;
     *pnKeyLo = 0;
     strcpy((char*)abKeyBuf, szChatText);
-    uint8_t* pbScan = abKeyBuf;
-    while (*pbScan) {
-      if (gaBnetCdKeyCharDecodeTable[*pbScan++] > 0x17) {
-        return 0;
-      }
+    if (!COMCALLBACK_IsCDKeyText(abKeyBuf)) {
+      return 0;
     }
 
     COMCALLBACK_RemoveUserFromList((char*)abKeyBuf, &nChecksum);
