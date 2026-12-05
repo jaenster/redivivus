@@ -249,6 +249,14 @@ BOOL __fastcall Draw(D2WinImageEx * pImageEx) {
     return TRUE;
 }
 
+// Whether a point lies in an image hit area (its y is the bottom edge, growing upwards).
+// 004fd5a0 is the out-of-line copy, with no callers; Push expands it (the Mac too).
+static inline BOOL D2WINIMAGE_IsPointInHitArea(const D2WinImageHitArea * pHitArea, int nX, int nY) {
+    const int nAreaX = pHitArea->nX;
+    const int nAreaY = pHitArea->nY;
+    return nX >= nAreaX && nY >= nAreaY - pHitArea->nHeight && nX < pHitArea->nWidth + nAreaX && nY < nAreaY;
+}
+
 // 1.14d mac: 0004915e D2Win::Src::D2WinImage::Push
 BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     ::D2WinImage* pImage = (::D2WinImage*)pControlMsg->pControl;
@@ -264,11 +272,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
       const D2WinImageHitArea* pHitAreaTable = pImage->pHitAreas;
       if (pHitAreaTable) {
         for (int nHitAreaIdx = 0; pHitAreaTable[nHitAreaIdx].pfnOnHit; ++nHitAreaIdx) {
-          const D2WinImageHitArea& hitArea = pHitAreaTable[nHitAreaIdx];
-          const int nX = hitArea.nX;
-          const int nY = hitArea.nY;
-          if (nRelMouseX >= nX && nRelMouseY >= nY - hitArea.nHeight &&
-              nRelMouseX < hitArea.nWidth + nX && nRelMouseY < nY) {
+          if (D2WINIMAGE_IsPointInHitArea(&pHitAreaTable[nHitAreaIdx], nRelMouseX, nRelMouseY)) {
             return pHitAreaTable[nHitAreaIdx].pfnOnHit(pControlMsg);
           }
         }
@@ -338,5 +342,7 @@ D2WinImageEx * __fastcall D2WINIMAGE_CreateImageEx(int32_t nPosX, int32_t nPosY,
     D2WinMain::FORMS_AddControlToGlobalList((D2ControlStrc*)pNewImageEx);
     return pNewImageEx;
 }
+
+static void * keep_004fd5a0 = (0 ? (D2WINIMAGE_IsPointInHitArea(*(const D2WinImageHitArea * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Win::Src::D2WinImage
