@@ -175,6 +175,38 @@
       ]
     },
     {
+      "name": "NET_SID_CLIENT_IsValidStringTail",
+      "address": "00520a80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00520a80"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "NET_SID_CLIENT_IsValidStringTail"
+      ],
+      "paramStorage": [
+        [
+          "pPacket",
+          "ESI:4"
+        ],
+        [
+          "nOffset",
+          "EAX:4"
+        ],
+        [
+          "nPacketSize",
+          "ECX:4"
+        ],
+        [
+          "nStrings",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "SID_SetReadyFlag",
       "address": "00520ad0",
       "lines": [
