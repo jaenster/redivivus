@@ -124,6 +124,17 @@ void __fastcall DRLGROOMEX_AllocAndInitRoomGrids(D2RoomExStrc * pRoomEx) {
 
 namespace D2Common::Drlg::OutRoom {
 
+// Frees an outdoor room's four grids and its vertex list. 0067d5d0 is the out-of-line copy, with no
+// callers; DRLGOUTROOM_FreeDrlgOutdoorRoomData and DRLGOUTROOM_FreeOutRoomEx expand it, and the Mac
+// calls it.
+static inline void DRLGOUTROOM_FreeOutdoorGridsAndVertices(D2PoolManagerStrc * pMemory, D2DrlgOutdoorRoomStrc * pGrid) {
+    DrlgGrid::DRLGGRID_FreeGrid(pMemory, &pGrid->pOrientationGrid);
+    DrlgGrid::DRLGGRID_FreeGrid(pMemory, &pGrid->pWallGrid);
+    DrlgGrid::DRLGGRID_FreeGrid(pMemory, &pGrid->pFloorGrid);
+    DrlgGrid::DRLGGRID_FreeGrid(pMemory, &pGrid->pCellGrid);
+    DrlgVer::DRLGVER_FreeVertices(pMemory, (D2DrlgVertexStrc**)&pGrid->pVertex);
+}
+
 // @sourcefile .\DRLG\OutRoom.cpp
 // 1.14d mac: 0015c09e
 void __fastcall DRLGOUTROOM_FreeDrlgOutdoorRoomData(D2RoomExStrc * pRoomEx) {
@@ -133,11 +144,7 @@ void __fastcall DRLGOUTROOM_FreeDrlgOutdoorRoomData(D2RoomExStrc * pRoomEx) {
       return;
     }
 
-    DrlgGrid::DRLGGRID_FreeGrid(pMemory, &pGrid->pOrientationGrid);
-    DrlgGrid::DRLGGRID_FreeGrid(pMemory, &pGrid->pWallGrid);
-    DrlgGrid::DRLGGRID_FreeGrid(pMemory, &pGrid->pFloorGrid);
-    DrlgGrid::DRLGGRID_FreeGrid(pMemory, &pGrid->pCellGrid);
-    DrlgVer::DRLGVER_FreeVertices(pMemory, (D2DrlgVertexStrc**)&pGrid->pVertex);
+    DRLGOUTROOM_FreeOutdoorGridsAndVertices(pMemory, pGrid);
     D2_FREE_POOL_AT(pMemory, pGrid, ".\\DRLG\\OutRoom.cpp", 0xad);
     pRoomEx->pRoomExData.pRoomExDataOutdoorRoom = 0;
 }
@@ -150,11 +157,7 @@ void __fastcall DRLGOUTROOM_FreeOutRoomEx(D2RoomExStrc * pRoomEx) {
     }
 
     D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
-    DrlgGrid::DRLGGRID_FreeGrid(pMemory, &pGrid->pOrientationGrid);
-    DrlgGrid::DRLGGRID_FreeGrid(pMemory, &pGrid->pWallGrid);
-    DrlgGrid::DRLGGRID_FreeGrid(pMemory, &pGrid->pFloorGrid);
-    DrlgGrid::DRLGGRID_FreeGrid(pMemory, &pGrid->pCellGrid);
-    DrlgVer::DRLGVER_FreeVertices(pMemory, (D2DrlgVertexStrc**)&pGrid->pVertex);
+    DRLGOUTROOM_FreeOutdoorGridsAndVertices(pMemory, pGrid);
 }
 
 // @sourcefile .\DRLG\OutRoom.cpp
@@ -164,5 +167,7 @@ void __fastcall DRLGOUTROOM_AllocOutdoorRoomData(D2RoomExStrc * pRoomEx) {
     memset(pRoomExDataOutRoom, 0, sizeof(D2DrlgOutdoorRoomStrc));
     pRoomEx->pRoomExData.pRoomExDataOutdoorRoom = pRoomExDataOutRoom;
 }
+
+static void * keep_0067d5d0 = (0 ? (DRLGOUTROOM_FreeOutdoorGridsAndVertices(*(D2PoolManagerStrc * *)0, *(D2DrlgOutdoorRoomStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::OutRoom
