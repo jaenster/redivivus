@@ -403,6 +403,39 @@ BOOL __fastcall COMCALLBACK_ReturnTrue(uint32_t dwCbArg1, uint32_t dwCbArg2, cha
     return 1;
 }
 
+// The user's place in the channel list order: operator 4, speaker 3, admin 2, else the squelch bit.
+// 00446d30 is the out-of-line copy, with no callers; COMCALLBACK_UpdateChannelUserList expands it
+// twice, as the Mac (002d4bac) does.
+static inline uint32_t COMCALLBACK_GetUserSortRank(D2ChannelUserStrc * pUser) {
+    uint32_t dwFlags = pUser->nStatusFlags;
+    if (dwFlags & 2) {
+      return 4;
+    }
+    if (dwFlags & 8) {
+      return 3;
+    }
+    if (dwFlags & 1) {
+      return 2;
+    }
+    return (uint32_t)(uint8_t)dwFlags >> 2 & 1;
+}
+
+// Whether the portrait for a character class is male: the dead-hardcore ghost is 8 for a male and
+// 9 for a female class (Amazon, Sorceress, Assassin, and the female ghost portrait itself).
+// 00446d60 is the out-of-line copy, with no callers; COMCALLBACK_CreateChannelUser expands it, and
+// the Mac (002d71f4) expands it too. VC8 does not expand a plain inline switch in that caller.
+static D2_FORCEINLINE BOOL COMCALLBACK_IsMaleClass(int nClass) {
+    switch (nClass) {
+      case CLASS_AMAZON:
+      case CLASS_SORCERESS:
+      case CLASS_ASSASSIN:
+      case 9:
+        return 0;
+    }
+
+    return 1;
+}
+
 // Parses BNet channel user data blob into D2ChannelUserStrc. Reads product tag (D2DV/D2XP/STAR/etc.) from pbRawData, extracts char class, experience, quest flags, merc data. Returns nCharClassId for the character portrait.
 // 1.14d mac: 002d6e7c
 static uint8_t COMCALLBACK_CreateChannelUser(uint8_t * pbRawData, uint32_t nStatusFlags, D2ChannelUserStrc * pUser) {
@@ -568,19 +601,7 @@ static uint8_t COMCALLBACK_CreateChannelUser(uint8_t * pbRawData, uint32_t nStat
               if (!nHardcoreBit || !nDeadBit) {
                 byPortraitId = pUser->nCharClassId;
               } else {
-                switch (pUser->nCharClassId) {
-                  case 0:
-
-                  case 1:
-
-                  case 6:
-
-                  case 9:
-                    byPortraitId = 9;
-                  goto read_level_and_progress;
-                }
-
-                byPortraitId = 8;
+                byPortraitId = COMCALLBACK_IsMaleClass(pUser->nCharClassId) ? 8 : 9;
               }
             }
 
@@ -1059,23 +1080,6 @@ static void __stdcall COMCALLBACK_AppendChatWithUser(char * szUsername, char * s
     COMCALLBACK_FormatWhisperFrom(wszMain, nColor);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszMain, wszMessage);
     ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszMain, nColor);
-}
-
-// The user's place in the channel list order: operator 4, speaker 3, admin 2, else the squelch bit.
-// 00446d30 is the out-of-line copy, with no callers; COMCALLBACK_UpdateChannelUserList expands it
-// twice, as the Mac (002d4bac) does.
-static D2_INLINE uint32_t COMCALLBACK_GetUserSortRank(D2ChannelUserStrc * pUser) {
-    uint32_t dwFlags = pUser->nStatusFlags;
-    if (dwFlags & 2) {
-      return 4;
-    }
-    if (dwFlags & 8) {
-      return 3;
-    }
-    if (dwFlags & 1) {
-      return 2;
-    }
-    return (uint32_t)(uint8_t)dwFlags >> 2 & 1;
 }
 
 // 1.14d mac: 002d4bac
@@ -2366,6 +2370,7 @@ int __fastcall COMCALLBACK_CompareUserNames(char * szName1, char * szName2) {
 }
 #endif
 
+static void * keep_00446d60 = (0 ? (COMCALLBACK_IsMaleClass(*(int *)0), (void *)0) : (void *)0);
 static void * keep_00446d30 = (0 ? (COMCALLBACK_GetUserSortRank(*(D2ChannelUserStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00449320 = (0 ? (COMCALLBACK_AddChannelUserEntry(*(char * *)0, *(uint32_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 } // namespace D2Multi::ComCallback
