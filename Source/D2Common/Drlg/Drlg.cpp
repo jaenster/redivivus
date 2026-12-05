@@ -1489,6 +1489,50 @@ void __fastcall DRLGOUTROOM_FindRightExitPosition(D2DrlgLevelStrc * pLevel, int 
     DRLGOUTROOM_FindWarpExitInColumn(pLevel, pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData->nGridCoordsWidth - 2, pOutX, pOutY);
 }
 
+// The 8-bit mask of the set cells around the centre of a 3x3 neighbour buffer, 0 when the centre
+// cell is clear. 006808f0 is the out-of-line copy, with no callers;
+// DRLGOUTROOM_ComputeWallOrientations expands it.
+D2_INLINE int __fastcall DRLGOUTROOM_GetNeighborMask(int * pNeighborBuffer) {
+    if (!pNeighborBuffer[4]) {
+      return 0;
+    }
+
+    int nNeighborMask = 0;
+    if (pNeighborBuffer[8]) {
+      nNeighborMask = 1;
+    }
+    nNeighborMask *= 2;
+    if (pNeighborBuffer[7]) {
+      nNeighborMask++;
+    }
+    nNeighborMask *= 2;
+    if (pNeighborBuffer[6]) {
+      nNeighborMask++;
+    }
+    nNeighborMask *= 2;
+    if (pNeighborBuffer[5]) {
+      nNeighborMask++;
+    }
+    nNeighborMask *= 2;
+    if (pNeighborBuffer[3]) {
+      nNeighborMask++;
+    }
+    nNeighborMask *= 2;
+    if (pNeighborBuffer[2]) {
+      nNeighborMask++;
+    }
+    nNeighborMask *= 2;
+    if (pNeighborBuffer[1]) {
+      nNeighborMask++;
+    }
+    nNeighborMask *= 2;
+    if (pNeighborBuffer[0]) {
+      nNeighborMask++;
+    }
+
+    return nNeighborMask;
+}
+
 // Shifts 3x3 neighbor buffer up one row and reads new values.
 static void __stdcall DRLGOUTROOM_SlideGridNeighborBuffer(D2DrlgGridStrc * pGrid, int32_t nRow, int32_t nCol, int * pNeighborBuffer) {
     int nGridFlags = pNeighborBuffer[1];
@@ -1562,42 +1606,9 @@ void __stdcall DRLGOUTROOM_ComputeWallOrientations(D2RoomExStrc * pLevel) {
       int nRow = pLevel->sCoords.WorldSize.y + 1;
       DRLGOUTROOM_InitGridNeighborBuffer(nX, nRow, pDrlgGrid, (eD2GridCellFlags*)aNeighborFlags);
       for (; nRow >= 1; nRow--) {
-        if (aNeighborFlags[4]) {
-          int nNeighborMask = 0;
-          if (aNeighborFlags[8]) {
-            nNeighborMask = 1;
-          }
-          nNeighborMask *= 2;
-          if (aNeighborFlags[7]) {
-            nNeighborMask++;
-          }
-          nNeighborMask *= 2;
-          if (aNeighborFlags[6]) {
-            nNeighborMask++;
-          }
-          nNeighborMask *= 2;
-          if (aNeighborFlags[5]) {
-            nNeighborMask++;
-          }
-          nNeighborMask *= 2;
-          if (aNeighborFlags[3]) {
-            nNeighborMask++;
-          }
-          nNeighborMask *= 2;
-          if (aNeighborFlags[2]) {
-            nNeighborMask++;
-          }
-          nNeighborMask *= 2;
-          if (aNeighborFlags[1]) {
-            nNeighborMask++;
-          }
-          nNeighborMask *= 2;
-          if (aNeighborFlags[0]) {
-            nNeighborMask++;
-          }
-          if (nNeighborMask && gaWallNeighborOrientTable[nNeighborMask]) {
-            DrlgGrid::AlterGridFlag(&pOutdoorRoom->pFloorGrid, nX - 1, nRow - 1, (uint32_t)gaWallNeighborOrientTable[nNeighborMask] << 8 | 0x82, 3);
-          }
+        int nNeighborMask = DRLGOUTROOM_GetNeighborMask(aNeighborFlags);
+        if (nNeighborMask && gaWallNeighborOrientTable[nNeighborMask]) {
+          DrlgGrid::AlterGridFlag(&pOutdoorRoom->pFloorGrid, nX - 1, nRow - 1, (uint32_t)gaWallNeighborOrientTable[nNeighborMask] << 8 | 0x82, 3);
         }
         if (nRow > 1) {
           aNeighborFlags[0] = aNeighborFlags[1];
