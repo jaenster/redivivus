@@ -4,6 +4,20 @@
   "file": "Source/Fog/Memory.cpp",
   "functions": [
     {
+      "name": "BitLength",
+      "address": "00409000",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00409000"
+        }
+      ],
+      "namespace": "Fog::Memory",
+      "calledFunctions": [
+        "BitLength"
+      ]
+    },
+    {
       "name": "OutOfMemoryHandler",
       "address": "00409020",
       "lines": [

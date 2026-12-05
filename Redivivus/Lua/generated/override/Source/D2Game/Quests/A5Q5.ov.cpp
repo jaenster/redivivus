@@ -4,159 +4,159 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10400 = &Q35_ResetAncientsStatues; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10401 = &Q35_NotifyQuestState; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10402 = &Q35_Callback02_NpcDeactivate; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10403 = &Q35_KillAndRemoveAncient; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10404 = &Q35_PrepareAncientsForBattle; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10405 = &Q35_ResetAncientsArena; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10406 = &Q35_SpawnAncientTimer; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10407 = &Q35_UpdateQuestStep; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10408 = &Q35_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10409 = &Q35_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10410 = &RewardExperienceFromAncients; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10411 = &Q35_SetCompleteForPartyMember; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10412 = &Q35_Callback10_PlayerLeavesGame; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10413 = &Q35_SetCannotComplete; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10414 = &Q35_OnAncientsDefeated; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10415 = &Q35_FireAncientDeathMissile; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10416 = &Q35_Callback08_MonsterKilled; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10417 = &Q35_Callback03_ChangedLevel; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10418 = &Q35_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10419 = &Q35_SequenceFilter; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10420 = &Q35_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10421 = &Q35_InitData; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10422 = &Q35_OnPlayerDeath; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10423 = &QUEST_OnPlayerLeaveArreatSummit; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10424 = &GetQuestDataAncients; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10425 = &Q35_GetAncientsState; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10426 = &Q35_Noop; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10427 = &Q35_IsAncientsActive; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10428 = &Q35_AreAncientsReadyToFight; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10429 = &Q35_FindAncientByClassId; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10430 = &Q35_CheckQuestNotStarted; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10431 = &Q35_SetStatueAnimMode; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10432 = &Objects_InitFn65_AncientStatue2; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10433 = &Objects_InitFn63_AncientStatue3; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10434 = &Objects_InitFn64_AncientStatue1; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10435 = &Q35_PlayLockedSound; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10436 = &OBJOP_A5Q5_AncientsTriggerSound1; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10437 = &OBJOP_A5Q5_AncientsTriggerSound2; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10438 = &OBJOP_A5Q5_AncientsTriggerSound3; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10439 = &Objects_InitFn72_AncientsAltar; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10440 = &Objects_InitFn73_AncientsDoor; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10441 = &Q35_BootPlayerFromSummit; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10442 = &Q35_BootAllPlayersFromSummit; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10443 = &OBJOP_A5Q5_AncientsAltarActivate; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10444 = &OBJOP_A5Q5_WorldstonePortalActivate; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10445 = &Q35_CountLivingPlayersOnSummit; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10446 = &Q35_OnPlayerLeavesSummit; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10447 = &OBJOP_A5Q5_AncientsQuestStateQuery; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10448 = &Objects_InitFn76_SummitDoor; }
-namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10449 = &OBJOP_A5Q5_WorldstoneStairPortal; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10401 = &Q35_ResetAncientsStatues; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10402 = &Q35_NotifyQuestState; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10403 = &Q35_Callback02_NpcDeactivate; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10404 = &Q35_KillAndRemoveAncient; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10405 = &Q35_PrepareAncientsForBattle; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10406 = &Q35_ResetAncientsArena; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10407 = &Q35_SpawnAncientTimer; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10408 = &Q35_UpdateQuestStep; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10409 = &Q35_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10410 = &Q35_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10411 = &RewardExperienceFromAncients; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10412 = &Q35_SetCompleteForPartyMember; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10413 = &Q35_Callback10_PlayerLeavesGame; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10414 = &Q35_SetCannotComplete; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10415 = &Q35_OnAncientsDefeated; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10416 = &Q35_FireAncientDeathMissile; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10417 = &Q35_Callback08_MonsterKilled; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10418 = &Q35_Callback03_ChangedLevel; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10419 = &Q35_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10420 = &Q35_SequenceFilter; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10421 = &Q35_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10422 = &Q35_InitData; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10423 = &Q35_OnPlayerDeath; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10424 = &QUEST_OnPlayerLeaveArreatSummit; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10425 = &GetQuestDataAncients; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10426 = &Q35_GetAncientsState; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10427 = &Q35_Noop; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10428 = &Q35_IsAncientsActive; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10429 = &Q35_AreAncientsReadyToFight; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10430 = &Q35_FindAncientByClassId; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10431 = &Q35_CheckQuestNotStarted; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10432 = &Q35_SetStatueAnimMode; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10433 = &Objects_InitFn65_AncientStatue2; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10434 = &Objects_InitFn63_AncientStatue3; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10435 = &Objects_InitFn64_AncientStatue1; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10436 = &Q35_PlayLockedSound; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10437 = &OBJOP_A5Q5_AncientsTriggerSound1; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10438 = &OBJOP_A5Q5_AncientsTriggerSound2; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10439 = &OBJOP_A5Q5_AncientsTriggerSound3; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10440 = &Objects_InitFn72_AncientsAltar; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10441 = &Objects_InitFn73_AncientsDoor; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10442 = &Q35_BootPlayerFromSummit; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10443 = &Q35_BootAllPlayersFromSummit; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10444 = &OBJOP_A5Q5_AncientsAltarActivate; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10445 = &OBJOP_A5Q5_WorldstonePortalActivate; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10446 = &Q35_CountLivingPlayersOnSummit; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10447 = &Q35_OnPlayerLeavesSummit; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10448 = &OBJOP_A5Q5_AncientsQuestStateQuery; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10449 = &Objects_InitFn76_SummitDoor; }
+namespace D2Game::Quests::QUESTS::A5Q5 { constexpr auto d2lua_ov_10450 = &OBJOP_A5Q5_WorldstoneStairPortal; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_ResetAncientsStatues", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10400, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10401, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10402, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_KillAndRemoveAncient", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10403, "bpn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_PrepareAncientsForBattle", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10404, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_ResetAncientsArena", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10405, "vppp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_SpawnAncientTimer", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10406, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10407, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10408, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10409, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.RewardExperienceFromAncients", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10410, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10411, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10412, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10413, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_OnAncientsDefeated", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10414, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_FireAncientDeathMissile", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10415, "vppn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10416, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10417, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10418, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10419, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10420, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_InitData", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10421, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_OnPlayerDeath", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10422, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.QUEST_OnPlayerLeaveArreatSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10423, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.GetQuestDataAncients", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10424, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_GetAncientsState", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10425, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_Noop", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10426, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_IsAncientsActive", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10427, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_AreAncientsReadyToFight", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10428, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_FindAncientByClassId", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10429, "wpn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_CheckQuestNotStarted", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10430, "npwn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_SetStatueAnimMode", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10431, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Objects_InitFn65_AncientStatue2", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10432, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Objects_InitFn63_AncientStatue3", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10433, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Objects_InitFn64_AncientStatue1", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10434, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_PlayLockedSound", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10435, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsTriggerSound1", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10436, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsTriggerSound2", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10437, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsTriggerSound3", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10438, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Objects_InitFn72_AncientsAltar", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10439, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Objects_InitFn73_AncientsDoor", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10440, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_BootPlayerFromSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10441, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_BootAllPlayersFromSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10442, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsAltarActivate", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10443, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_WorldstonePortalActivate", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10444, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_CountLivingPlayersOnSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10445, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_OnPlayerLeavesSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10446, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsQuestStateQuery", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10447, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Objects_InitFn76_SummitDoor", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10448, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_WorldstoneStairPortal", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10449, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_ResetAncientsStatues", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10401, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10402, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10403, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_KillAndRemoveAncient", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10404, "bpn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_PrepareAncientsForBattle", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10405, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_ResetAncientsArena", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10406, "vppp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_SpawnAncientTimer", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10407, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10408, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10409, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10410, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.RewardExperienceFromAncients", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10411, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10412, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10413, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10414, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_OnAncientsDefeated", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10415, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_FireAncientDeathMissile", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10416, "vppn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10417, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10418, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10419, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10420, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10421, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_InitData", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10422, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_OnPlayerDeath", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10423, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.QUEST_OnPlayerLeaveArreatSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10424, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.GetQuestDataAncients", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10425, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_GetAncientsState", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10426, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_Noop", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10427, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_IsAncientsActive", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10428, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_AreAncientsReadyToFight", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10429, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_FindAncientByClassId", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10430, "wpn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_CheckQuestNotStarted", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10431, "npwn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_SetStatueAnimMode", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10432, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Objects_InitFn65_AncientStatue2", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10433, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Objects_InitFn63_AncientStatue3", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10434, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Objects_InitFn64_AncientStatue1", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10435, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_PlayLockedSound", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10436, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsTriggerSound1", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10437, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsTriggerSound2", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10438, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsTriggerSound3", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10439, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Objects_InitFn72_AncientsAltar", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10440, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Objects_InitFn73_AncientsDoor", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10441, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_BootPlayerFromSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10442, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_BootAllPlayersFromSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10443, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsAltarActivate", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10444, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_WorldstonePortalActivate", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10445, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_CountLivingPlayersOnSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10446, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Q35_OnPlayerLeavesSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10447, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsQuestStateQuery", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10448, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.Objects_InitFn76_SummitDoor", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10449, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_WorldstoneStairPortal", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10450, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10400, "D2Game.Quests.QUESTS.A5Q5.Q35_ResetAncientsStatues", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10400, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
-    D2LUA_OV(10401, "D2Game.Quests.QUESTS.A5Q5.Q35_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10401, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10402, "D2Game.Quests.QUESTS.A5Q5.Q35_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10402, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10403, "D2Game.Quests.QUESTS.A5Q5.Q35_KillAndRemoveAncient", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10403, 2, "bpn", "SGAMEDATA"),
-    D2LUA_OV(10404, "D2Game.Quests.QUESTS.A5Q5.Q35_PrepareAncientsForBattle", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10404, 2, "npp", "D2QuestDataStrc|D2QuestDataA5Q5Strc"),
-    D2LUA_OV(10405, "D2Game.Quests.QUESTS.A5Q5.Q35_ResetAncientsArena", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10405, 2, "vppp", "SGAMEDATA|D2QuestDataStrc|D2QuestDataA5Q5Strc"),
-    D2LUA_OV(10406, "D2Game.Quests.QUESTS.A5Q5.Q35_SpawnAncientTimer", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10406, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
-    D2LUA_OV(10407, "D2Game.Quests.QUESTS.A5Q5.Q35_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10407, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10408, "D2Game.Quests.QUESTS.A5Q5.Q35_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10408, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10409, "D2Game.Quests.QUESTS.A5Q5.Q35_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10409, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10410, "D2Game.Quests.QUESTS.A5Q5.RewardExperienceFromAncients", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10410, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10411, "D2Game.Quests.QUESTS.A5Q5.Q35_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10411, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10412, "D2Game.Quests.QUESTS.A5Q5.Q35_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10412, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10413, "D2Game.Quests.QUESTS.A5Q5.Q35_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10413, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10414, "D2Game.Quests.QUESTS.A5Q5.Q35_OnAncientsDefeated", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10414, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10415, "D2Game.Quests.QUESTS.A5Q5.Q35_FireAncientDeathMissile", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10415, 2, "vppn", "D2QuestArgStrc|D2QuestDataStrc"),
-    D2LUA_OV(10416, "D2Game.Quests.QUESTS.A5Q5.Q35_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10416, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10417, "D2Game.Quests.QUESTS.A5Q5.Q35_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10417, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10418, "D2Game.Quests.QUESTS.A5Q5.Q35_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10418, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(10419, "D2Game.Quests.QUESTS.A5Q5.Q35_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10419, 2, "bp", "D2QuestDataStrc"),
-    D2LUA_OV(10420, "D2Game.Quests.QUESTS.A5Q5.Q35_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10420, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10421, "D2Game.Quests.QUESTS.A5Q5.Q35_InitData", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10421, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(10422, "D2Game.Quests.QUESTS.A5Q5.Q35_OnPlayerDeath", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10422, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10423, "D2Game.Quests.QUESTS.A5Q5.QUEST_OnPlayerLeaveArreatSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10423, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10424, "D2Game.Quests.QUESTS.A5Q5.GetQuestDataAncients", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10424, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(10425, "D2Game.Quests.QUESTS.A5Q5.Q35_GetAncientsState", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10425, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(10426, "D2Game.Quests.QUESTS.A5Q5.Q35_Noop", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10426, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10427, "D2Game.Quests.QUESTS.A5Q5.Q35_IsAncientsActive", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10427, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(10428, "D2Game.Quests.QUESTS.A5Q5.Q35_AreAncientsReadyToFight", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10428, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(10429, "D2Game.Quests.QUESTS.A5Q5.Q35_FindAncientByClassId", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10429, 2, "wpn", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(10430, "D2Game.Quests.QUESTS.A5Q5.Q35_CheckQuestNotStarted", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10430, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10431, "D2Game.Quests.QUESTS.A5Q5.Q35_SetStatueAnimMode", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10431, 2, "vpp", "D2QuestDataA5Q5Strc|D2ObjectInitFnArg"),
-    D2LUA_OV(10432, "D2Game.Quests.QUESTS.A5Q5.Objects_InitFn65_AncientStatue2", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10432, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10433, "D2Game.Quests.QUESTS.A5Q5.Objects_InitFn63_AncientStatue3", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10433, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10434, "D2Game.Quests.QUESTS.A5Q5.Objects_InitFn64_AncientStatue1", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10434, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10435, "D2Game.Quests.QUESTS.A5Q5.Q35_PlayLockedSound", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10435, 2, "vp", "D2ObjectOperateFnArg"),
-    D2LUA_OV(10436, "D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsTriggerSound1", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10436, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(10437, "D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsTriggerSound2", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10437, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(10438, "D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsTriggerSound3", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10438, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(10439, "D2Game.Quests.QUESTS.A5Q5.Objects_InitFn72_AncientsAltar", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10439, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10440, "D2Game.Quests.QUESTS.A5Q5.Objects_InitFn73_AncientsDoor", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10440, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10441, "D2Game.Quests.QUESTS.A5Q5.Q35_BootPlayerFromSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10441, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10442, "D2Game.Quests.QUESTS.A5Q5.Q35_BootAllPlayersFromSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10442, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(10443, "D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsAltarActivate", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10443, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(10444, "D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_WorldstonePortalActivate", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10444, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(10445, "D2Game.Quests.QUESTS.A5Q5.Q35_CountLivingPlayersOnSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10445, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10446, "D2Game.Quests.QUESTS.A5Q5.Q35_OnPlayerLeavesSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10446, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10447, "D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsQuestStateQuery", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10447, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(10448, "D2Game.Quests.QUESTS.A5Q5.Objects_InitFn76_SummitDoor", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10448, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10449, "D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_WorldstoneStairPortal", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10449, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(10401, "D2Game.Quests.QUESTS.A5Q5.Q35_ResetAncientsStatues", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10401, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
+    D2LUA_OV(10402, "D2Game.Quests.QUESTS.A5Q5.Q35_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10402, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10403, "D2Game.Quests.QUESTS.A5Q5.Q35_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10403, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10404, "D2Game.Quests.QUESTS.A5Q5.Q35_KillAndRemoveAncient", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10404, 2, "bpn", "SGAMEDATA"),
+    D2LUA_OV(10405, "D2Game.Quests.QUESTS.A5Q5.Q35_PrepareAncientsForBattle", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10405, 2, "npp", "D2QuestDataStrc|D2QuestDataA5Q5Strc"),
+    D2LUA_OV(10406, "D2Game.Quests.QUESTS.A5Q5.Q35_ResetAncientsArena", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10406, 2, "vppp", "SGAMEDATA|D2QuestDataStrc|D2QuestDataA5Q5Strc"),
+    D2LUA_OV(10407, "D2Game.Quests.QUESTS.A5Q5.Q35_SpawnAncientTimer", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10407, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
+    D2LUA_OV(10408, "D2Game.Quests.QUESTS.A5Q5.Q35_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10408, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10409, "D2Game.Quests.QUESTS.A5Q5.Q35_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10409, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10410, "D2Game.Quests.QUESTS.A5Q5.Q35_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10410, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10411, "D2Game.Quests.QUESTS.A5Q5.RewardExperienceFromAncients", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10411, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10412, "D2Game.Quests.QUESTS.A5Q5.Q35_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10412, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10413, "D2Game.Quests.QUESTS.A5Q5.Q35_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10413, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10414, "D2Game.Quests.QUESTS.A5Q5.Q35_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10414, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10415, "D2Game.Quests.QUESTS.A5Q5.Q35_OnAncientsDefeated", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10415, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10416, "D2Game.Quests.QUESTS.A5Q5.Q35_FireAncientDeathMissile", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10416, 2, "vppn", "D2QuestArgStrc|D2QuestDataStrc"),
+    D2LUA_OV(10417, "D2Game.Quests.QUESTS.A5Q5.Q35_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10417, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10418, "D2Game.Quests.QUESTS.A5Q5.Q35_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10418, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10419, "D2Game.Quests.QUESTS.A5Q5.Q35_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10419, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(10420, "D2Game.Quests.QUESTS.A5Q5.Q35_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10420, 2, "bp", "D2QuestDataStrc"),
+    D2LUA_OV(10421, "D2Game.Quests.QUESTS.A5Q5.Q35_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10421, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10422, "D2Game.Quests.QUESTS.A5Q5.Q35_InitData", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10422, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(10423, "D2Game.Quests.QUESTS.A5Q5.Q35_OnPlayerDeath", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10423, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10424, "D2Game.Quests.QUESTS.A5Q5.QUEST_OnPlayerLeaveArreatSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10424, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10425, "D2Game.Quests.QUESTS.A5Q5.GetQuestDataAncients", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10425, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(10426, "D2Game.Quests.QUESTS.A5Q5.Q35_GetAncientsState", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10426, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(10427, "D2Game.Quests.QUESTS.A5Q5.Q35_Noop", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10427, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10428, "D2Game.Quests.QUESTS.A5Q5.Q35_IsAncientsActive", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10428, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(10429, "D2Game.Quests.QUESTS.A5Q5.Q35_AreAncientsReadyToFight", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10429, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(10430, "D2Game.Quests.QUESTS.A5Q5.Q35_FindAncientByClassId", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10430, 2, "wpn", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(10431, "D2Game.Quests.QUESTS.A5Q5.Q35_CheckQuestNotStarted", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10431, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10432, "D2Game.Quests.QUESTS.A5Q5.Q35_SetStatueAnimMode", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10432, 2, "vpp", "D2QuestDataA5Q5Strc|D2ObjectInitFnArg"),
+    D2LUA_OV(10433, "D2Game.Quests.QUESTS.A5Q5.Objects_InitFn65_AncientStatue2", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10433, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10434, "D2Game.Quests.QUESTS.A5Q5.Objects_InitFn63_AncientStatue3", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10434, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10435, "D2Game.Quests.QUESTS.A5Q5.Objects_InitFn64_AncientStatue1", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10435, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10436, "D2Game.Quests.QUESTS.A5Q5.Q35_PlayLockedSound", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10436, 2, "vp", "D2ObjectOperateFnArg"),
+    D2LUA_OV(10437, "D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsTriggerSound1", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10437, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(10438, "D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsTriggerSound2", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10438, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(10439, "D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsTriggerSound3", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10439, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(10440, "D2Game.Quests.QUESTS.A5Q5.Objects_InitFn72_AncientsAltar", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10440, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10441, "D2Game.Quests.QUESTS.A5Q5.Objects_InitFn73_AncientsDoor", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10441, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10442, "D2Game.Quests.QUESTS.A5Q5.Q35_BootPlayerFromSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10442, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10443, "D2Game.Quests.QUESTS.A5Q5.Q35_BootAllPlayersFromSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10443, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(10444, "D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsAltarActivate", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10444, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(10445, "D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_WorldstonePortalActivate", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10445, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(10446, "D2Game.Quests.QUESTS.A5Q5.Q35_CountLivingPlayersOnSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10446, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10447, "D2Game.Quests.QUESTS.A5Q5.Q35_OnPlayerLeavesSummit", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10447, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10448, "D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_AncientsQuestStateQuery", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10448, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(10449, "D2Game.Quests.QUESTS.A5Q5.Objects_InitFn76_SummitDoor", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10449, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10450, "D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_WorldstoneStairPortal", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10450, 2, "np", "D2ObjectOperateFnArg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A5Q5 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

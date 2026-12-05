@@ -33,6 +33,12 @@ template<> uint32_t __stdcall TSGrowableArray<TSExplicitList<MappingEntryNode, -
     return nValue;
 }
 
+// A base pointer plus a byte offset, as the list templates address a node's link.
+// 0060e360 is an out-of-line COMDAT copy with no callers.
+uint8_t * __fastcall Unreferenced_0060e360(uint8_t * pBase, intptr_t nOffset) {
+    return pBase + nOffset;
+}
+
 template<> void TSExplicitList<MappingEntryNode, -572662307>::Assign(TSExplicitList<::MappingEntryNode, -572662307>* pSource) {
     uint32_t dwCapacity = pSource->m_linkoffset;
     TSLink<::MappingEntryNode>* pNextPtr = &this->m_terminator;
@@ -60,6 +66,18 @@ template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::Ne
     TSLink<::MappingEntryNode>* pLink = pNode ? (TSLink<::MappingEntryNode>*)((char*)((intptr_t)&pNode->m_linktoslot.m_prevlink + this->m_linkoffset) - offsetof(::MappingEntryNode, m_linktoslot)) : &this->m_terminator;
     intptr_t nFirstLink = pLink->m_next;
     return (::MappingEntryNode*)(nFirstLink <= 0 ? 0 : nFirstLink);
+}
+
+// The list constructor: an empty list with link offset 0.
+// 0060e800 is an out-of-line COMDAT copy with no callers.
+StormLinkedListStrc * __fastcall Unreferenced_0060e800(StormLinkedListStrc * pList) {
+    StormLinkStrc* pSVar1 = &pList->head;
+    pSVar1->pPrevLink = 0;
+    pSVar1->pNext = 0;
+    pList->head.pPrevLink = pSVar1;
+    pList->nLinkOffset = 0;
+    pList->head.pNext = ~(uintptr_t)pSVar1;
+    return pList;
 }
 
 template<> void TSExplicitList<MappingEntryNode, -572662307>::LinkNode(::MappingEntryNode * pNode, uint32_t nLinkType, ::MappingEntryNode * pExisting) {

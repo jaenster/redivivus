@@ -3640,6 +3640,11 @@ void __stdcall ITEMMOD_ApplyRunewordProperties(D2UnitStrc * pUnit, D2SetsTxtFStr
     ITEMMOD_ApplyEtherealBonus(pUnit);
 }
 
+// The number of Properties.txt records. 0065c5d0 has no callers.
+int Unreferenced_0065c5d0() {
+    return Items::sgptDataTable->nTxtPropertiesSize;
+}
+
 static void * keep_0065c5e0 = (0 ? (ITEMMODS_RollPropertyValueInline(*(D2UnitStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0065c6a0 = (0 ? (TXT_UniqueItems_GetModEntry(*(void * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0065cca0 = (0 ? (Unreferenced_0065cca0(*(int32_t *)0), (void *)0) : (void *)0);

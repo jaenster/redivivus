@@ -52,8 +52,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(2542, "D2Client.UI.Button.ButtonImplementation.OnMouseWheel", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2542, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
     D2LUA_OV(2543, "D2Client.UI.Button.ButtonImplementation.ScalarDeletingDestructor", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2543, 4, "ppn", "ButtonImplementation|ButtonImplementation"),
     D2LUA_OV(2544, "D2Client.UI.Button.ButtonImplementation.Draw", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2544, 4, "vp", "ButtonImplementation"),
-    D2LUA_OV_REFUSED(14657, "D2Client.ButtonImplementationClass.Destructor", nullptr, 4, "vp", 9),
-    D2LUA_OV_REFUSED(14658, "D2Client.ButtonImplementationClass.Constructor", nullptr, 4, "vpnnnp", 9),
+    D2LUA_OV_REFUSED(14658, "D2Client.ButtonImplementationClass.Destructor", nullptr, 4, "vp", 9),
+    D2LUA_OV_REFUSED(14659, "D2Client.ButtonImplementationClass.Constructor", nullptr, 4, "vpnnnp", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Button_ButtonImplementation = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

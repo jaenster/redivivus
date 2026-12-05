@@ -4,8 +4,7 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog { constexpr auto d2lua_ov_13219 = &D2CheckExpansionGame; }
-namespace Fog { constexpr auto d2lua_ov_13220 = &BitScanReverse; }
+namespace Fog { constexpr auto d2lua_ov_13220 = &D2CheckExpansionGame; }
 namespace Fog { constexpr auto d2lua_ov_13221 = &Return_Unref_00409c70; }
 namespace Fog { constexpr auto d2lua_ov_13222 = &Return_Unref_0040a030; }
 namespace Fog { constexpr auto d2lua_ov_13223 = &FOG_GetAsyncFileCount_ReturnZero_Unref_0040a070; }
@@ -21,8 +20,7 @@ namespace Fog { constexpr auto d2lua_ov_13232 = &THREADING_EnterCriticalSection_
 namespace Fog { constexpr auto d2lua_ov_13233 = &THREADING_LeaveCriticalSection_Thunk; }
 namespace Fog { constexpr auto d2lua_ov_13234 = &__GSHandlerCheck_EH_6ca548; }
 
-D2LUA_OV_CHECK("Fog.D2CheckExpansionGame", ::Fog::d2lua_ov_13219, "n");
-D2LUA_OV_CHECK("Fog.BitScanReverse", ::Fog::d2lua_ov_13220, "nn");
+D2LUA_OV_CHECK("Fog.D2CheckExpansionGame", ::Fog::d2lua_ov_13220, "n");
 D2LUA_OV_CHECK("Fog.Return_Unref_00409c70", ::Fog::d2lua_ov_13221, "v");
 D2LUA_OV_CHECK("Fog.Return_Unref_0040a030", ::Fog::d2lua_ov_13222, "v");
 D2LUA_OV_CHECK("Fog.FOG_GetAsyncFileCount_ReturnZero_Unref_0040a070", ::Fog::d2lua_ov_13223, "n");
@@ -39,8 +37,7 @@ D2LUA_OV_CHECK("Fog.THREADING_LeaveCriticalSection_Thunk", ::Fog::d2lua_ov_13233
 D2LUA_OV_CHECK("Fog.__GSHandlerCheck_EH_6ca548", ::Fog::d2lua_ov_13234, "npppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13219, "Fog.D2CheckExpansionGame", ::Fog::d2lua_ov_13219, 6, "n", ""),
-    D2LUA_OV(13220, "Fog.BitScanReverse", ::Fog::d2lua_ov_13220, 6, "nn", ""),
+    D2LUA_OV(13220, "Fog.D2CheckExpansionGame", ::Fog::d2lua_ov_13220, 6, "n", ""),
     D2LUA_OV(13221, "Fog.Return_Unref_00409c70", ::Fog::d2lua_ov_13221, 6, "v", ""),
     D2LUA_OV(13222, "Fog.Return_Unref_0040a030", ::Fog::d2lua_ov_13222, 6, "v", ""),
     D2LUA_OV(13223, "Fog.FOG_GetAsyncFileCount_ReturnZero_Unref_0040a070", ::Fog::d2lua_ov_13223, 6, "n", ""),

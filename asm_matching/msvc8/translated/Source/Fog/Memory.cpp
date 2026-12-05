@@ -89,7 +89,8 @@ void OutOfMemoryHandler(char * format, ...) {
 #endif
 
 // The number of bits needed to hold nValue (0 for 0): BSR plus one.
-static inline uint32_t BitLength(uint32_t nValue) {
+// 00409000 is the out-of-line copy, with no callers; ComputeSizeClassIndex expands it.
+D2_INLINE uint32_t __fastcall BitLength(uint32_t nValue) {
     if (!nValue) {
       return 0;
     }

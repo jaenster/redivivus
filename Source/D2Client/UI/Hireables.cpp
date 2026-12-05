@@ -48,11 +48,31 @@ bool HealthBarColorsInitialized = 0; D2_GLOBAL_GUARD(HealthBarColorsInitialized,
 static int gnHireIconDrawX = 0; D2_STATIC_GUARD(gnHireIconDrawX, "gnHireIconDrawX");
 static uint32_t gnHireIconDrawY = 0; D2_STATIC_GUARD(gnHireIconDrawY, "gnHireIconDrawY");
 static uint32_t gnHireIconHoverX = 0; D2_STATIC_GUARD(gnHireIconHoverX, "gnHireIconHoverX");
-uint32_t gnHireIconHoverY = 0; D2_GLOBAL_GUARD(gnHireIconHoverY, "gnHireIconHoverY");
+static uint32_t gnHireIconHoverY = 0; D2_STATIC_GUARD(gnHireIconHoverY, "gnHireIconHoverY");
 static uint8_t gbHireIconsVisible = 0; D2_STATIC_GUARD(gbHireIconsVisible, "gbHireIconsVisible");
 static uint32_t gnHireIconHoverIndex = 0; D2_STATIC_GUARD(gnHireIconHoverIndex, "gnHireIconHoverIndex");
 
 namespace D2Client::UI::Hireables {
+
+// The number of PetType.txt records.
+// 00492bc0 is the out-of-line copy, with no callers; the hireling icon functions expand it.
+D2_INLINE int __fastcall HIREABLES_GetPetTypeTxtCount() {
+    return D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+}
+
+// The hireling icon's hit test: every edge inclusive.
+static inline BOOL HIRELING_IsPointInBox(int nX, int nY, int nLeft, int nRight, int nTop, int nBottom) {
+    return nX >= nLeft && nX <= nRight && nY >= nTop && nY <= nBottom;
+}
+
+// Whether the mouse of a message is over the mercenary icon, with the hireling icons shown.
+// 00492bd0 is the out-of-line copy, with no callers; the hireling icon's mouse handlers expand it,
+// and the Mac calls it.
+D2_INLINE BOOL __fastcall HIREABLES_IsMouseOverMercIcon(D2UIMouseMsgStrc * pMsg) {
+    const int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
+    const int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+    return gnHireDisplayMode != 2 && HIRELING_IsPointInBox(nMouseX, nMouseY, gnHireIconDrawX, gnHireIconDrawX + 0x2e, 0x18, 0x18 + 0x24);
+}
 
 uint32_t __stdcall HIREABLE_IsNotInMercPurchaseMode() {
     return (uint32_t)(gnHireDisplayMode != 2);
@@ -83,9 +103,9 @@ void __stdcall LoadClassIcons() {
     // five per row. 0x14 is five 32-bit pointers; on 64-bit the rows are five 8-byte pointers,
     // or the list is half the size its users walk.
 #if D2_ARCH_X86
-    size_t nAllocSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize * 0x14;
+    size_t nAllocSize = HIREABLES_GetPetTypeTxtCount() * 0x14;
 #else
-    size_t nAllocSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize * 5 * sizeof(DC6*);
+    size_t nAllocSize = HIREABLES_GetPetTypeTxtCount() * 5 * sizeof(DC6*);
 #endif
     gpHireablesList = (D2HireablesListStrc*)D2_ALLOC_POOL_AT(nullptr, nAllocSize, ".\\UI\\Hireables.cpp", 0x96);
     memset(gpHireablesList, 0, nAllocSize);
@@ -108,7 +128,7 @@ void __stdcall FreeHireablesList() {
       return;
     }
 
-    int nIconCount = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize * 5;
+    int nIconCount = HIREABLES_GetPetTypeTxtCount() * 5;
     D2HireablesListStrc* pMemoryToFree = gpHireablesList;
     for (nIconIdx = 0; nIconIdx < nIconCount; nIconIdx++) {
       if ((&pMemoryToFree->pIcon)[nIconIdx]) {
@@ -164,7 +184,7 @@ static void __stdcall DrawHirelingName(int32_t nX, int32_t nY, int32_t nColor, u
 // 1.14d mac: 000aa4e2
 static void __stdcall GetAndDrawHirelingName(int32_t nX, int32_t nY, int32_t nPetType) {
     uint16_t wszName[32];
-    D2PetTypeTxt* pPetTypeTxt = nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtPetType + nPetType : nullptr;
+    D2PetTypeTxt* pPetTypeTxt = nPetType >= 0 && nPetType < HIREABLES_GetPetTypeTxtCount() ? D2Common::ITEMS::Items::sgptDataTable->pTxtPetType + nPetType : nullptr;
     if (!(pPetTypeTxt && pPetTypeTxt->name > 0 && pPetTypeTxt->name != 0x1506)) {
       return;
     }
@@ -229,7 +249,7 @@ static inline void HIRELING_ToggleNameRow(int * pnY, int * pnYToggle) {
 
 // 1.14d mac: 000a8f09
 DC6 * __fastcall GetRosterIcon(D2UnitStrc * pUnit, int32_t nSkillId, int32_t * pRosterGUID, uint32_t * pFlagOut) {
-    D2PetTypeTxt* pPetType = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtPetType + nSkillId : nullptr;
+    D2PetTypeTxt* pPetType = nSkillId >= 0 && nSkillId < HIREABLES_GetPetTypeTxtCount() ? D2Common::ITEMS::Items::sgptDataTable->pTxtPetType + nSkillId : nullptr;
     if (!pPetType) {
       return nullptr;
     }
@@ -434,11 +454,6 @@ int32_t __stdcall UI_CheckItemCanEquipToHireling(int32_t bPlaySound) {
     return bCanEquip;
 }
 
-// The hireling icon's hit test: every edge inclusive.
-static inline BOOL HIRELING_IsPointInBox(int nX, int nY, int nLeft, int nRight, int nTop, int nBottom) {
-    return nX >= nLeft && nX <= nRight && nY >= nTop && nY <= nBottom;
-}
-
 // 1.14d mac: 000a9d80
 void __stdcall INPUT_HireableHireClick(D2UIMouseMsgStrc * pMsg) {
     BOOL bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
@@ -446,11 +461,8 @@ void __stdcall INPUT_HireableHireClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    const int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    const int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     pMsg->bHandled = 0;
-    const BOOL bOnIcon = gnHireDisplayMode != 2 && HIRELING_IsPointInBox(nMouseX, nMouseY, gnHireIconDrawX, gnHireIconDrawX + 0x2e, 0x18, 0x18 + 0x24);
-    if (!bOnIcon) {
+    if (!HIREABLES_IsMouseOverMercIcon(pMsg)) {
       gnHireIconHoverIndex = 0;
       return;
     }
@@ -473,12 +485,9 @@ void __stdcall UI_HandleHirelingTooltipHoverTimer(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    const int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    const int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     pMsg->bHandled = 0;
     gnHireIconHoverY = 0;
-    const BOOL bOnIcon = gnHireDisplayMode != 2 && HIRELING_IsPointInBox(nMouseX, nMouseY, gnHireIconDrawX, gnHireIconDrawX + 0x2e, 0x18, 0x18 + 0x24);
-    if (!bOnIcon) {
+    if (!HIREABLES_IsMouseOverMercIcon(pMsg)) {
       gnHireIconHoverX = 0;
       gnHireIconHoverIndex = 0;
       return;
@@ -549,10 +558,8 @@ void __stdcall INPUT_HireableLongPress(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     pMsg->bHandled = 0;
-    if (gnHireDisplayMode == 2 || nMouseX < gnHireIconDrawX || nMouseX > gnHireIconDrawX + 0x2e || nMouseY < 0x18 || nMouseY > 0x3c) {
+    if (!HIREABLES_IsMouseOverMercIcon(pMsg)) {
       gnHireIconHoverIndex = 0;
       return;
     }
@@ -821,8 +828,8 @@ void __stdcall UI_DrawHireableIcons() {
 
       BOOL bAnyDrawn = UI_DrawPartyMembersHirelingIcons(&nY, &nYToggle, pPlayer, &nX);
       bAnyDrawn |= HIRELING_DrawPortraitIcon(pPlayer, &nYToggle, &nX, &nY);
-      for (int nPetType = 0; nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize; ++nPetType) {
-        D2PetTypeTxt* pPetTypeTxt = nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtPetType[nPetType] : nullptr;
+      for (int nPetType = 0; nPetType < HIREABLES_GetPetTypeTxtCount(); ++nPetType) {
+        D2PetTypeTxt* pPetTypeTxt = nPetType >= 0 && nPetType < HIREABLES_GetPetTypeTxtCount() ? &D2Common::ITEMS::Items::sgptDataTable->pTxtPetType[nPetType] : nullptr;
         if (!pPetTypeTxt) {
           continue;
         }

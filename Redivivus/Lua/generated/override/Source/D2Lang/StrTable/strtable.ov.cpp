@@ -4,93 +4,93 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11788 = &GetLocaleString; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11789 = &ARCHIVE_LoadMPQFiles; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11790 = &Unreferenced_005248e0; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11791 = &STRTABLE_GetStringByIndex; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11792 = &STRTABLE_FreeMemory; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11793 = &STRTABLE_HashString; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11794 = &STRTABLE_GetTranslatedString; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11795 = &STRTABLE_FindStringByKey; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11796 = &STRTABLE_LookupString; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11797 = &STRTABLE_GetStringByKey; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11798 = &STRINGTABLE_FreeStringTables; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11799 = &STRTABLE_InitCRC; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11800 = &STRTABLE_UpdateCRC; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11801 = &Unreferenced_00525010; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11802 = &STRTABLE_CalculateCRC; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11803 = &STRTABLE_NormalizeLanguageCode; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11804 = &STRTABLE_GetLanguageId; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11805 = &MISC_GetLanguageCode; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11806 = &STRTABLE_GetRegistryLanguage; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11807 = &TABLES_GetLangAbbreviation; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11808 = &STRTABLE_FormatNumber; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11789 = &GetLocaleString; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11790 = &ARCHIVE_LoadMPQFiles; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11791 = &Unreferenced_005248e0; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11792 = &STRTABLE_GetStringByIndex; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11793 = &STRTABLE_FreeMemory; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11794 = &STRTABLE_HashString; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11795 = &STRTABLE_GetTranslatedString; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11796 = &STRTABLE_FindStringByKey; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11797 = &STRTABLE_LookupString; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11798 = &STRTABLE_GetStringByKey; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11799 = &STRINGTABLE_FreeStringTables; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11800 = &STRTABLE_InitCRC; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11801 = &STRTABLE_UpdateCRC; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11802 = &Unreferenced_00525010; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11803 = &STRTABLE_CalculateCRC; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11804 = &STRTABLE_NormalizeLanguageCode; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11805 = &STRTABLE_GetLanguageId; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11806 = &MISC_GetLanguageCode; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11807 = &STRTABLE_GetRegistryLanguage; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11808 = &TABLES_GetLangAbbreviation; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11809 = &STRTABLE_FormatNumber; }
 #if !D2_MAC_CARBON
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11809 = &STRTABLE_FormatInt64; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11810 = &STRTABLE_FormatInt64; }
 #endif
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11810 = &STRTABLE_FormatUInt64WithAbbrev; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11811 = &STRTABLE_LoadAbbreviationSymbols; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11812 = &STRTABLE_LoadStringTableFile; }
-namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11813 = &TABLES_LoadStrings; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11811 = &STRTABLE_FormatUInt64WithAbbrev; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11812 = &STRTABLE_LoadAbbreviationSymbols; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11813 = &STRTABLE_LoadStringTableFile; }
+namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11814 = &TABLES_LoadStrings; }
 
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.GetLocaleString", ::D2Lang::StrTable::strtable::d2lua_ov_11788, "pn");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.ARCHIVE_LoadMPQFiles", ::D2Lang::StrTable::strtable::d2lua_ov_11789, "n");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.Unreferenced_005248e0", ::D2Lang::StrTable::strtable::d2lua_ov_11790, "v");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_GetStringByIndex", ::D2Lang::StrTable::strtable::d2lua_ov_11791, "pppn");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_FreeMemory", ::D2Lang::StrTable::strtable::d2lua_ov_11792, "vp");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_HashString", ::D2Lang::StrTable::strtable::d2lua_ov_11793, "npn");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_GetTranslatedString", ::D2Lang::StrTable::strtable::d2lua_ov_11794, "pp");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_FindStringByKey", ::D2Lang::StrTable::strtable::d2lua_ov_11795, "npppp");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_LookupString", ::D2Lang::StrTable::strtable::d2lua_ov_11796, "npp");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_GetStringByKey", ::D2Lang::StrTable::strtable::d2lua_ov_11797, "pp");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRINGTABLE_FreeStringTables", ::D2Lang::StrTable::strtable::d2lua_ov_11798, "v");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_InitCRC", ::D2Lang::StrTable::strtable::d2lua_ov_11799, "vp");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_UpdateCRC", ::D2Lang::StrTable::strtable::d2lua_ov_11800, "vpn");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.Unreferenced_00525010", ::D2Lang::StrTable::strtable::d2lua_ov_11801, "nn");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_CalculateCRC", ::D2Lang::StrTable::strtable::d2lua_ov_11802, "vppnn");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_NormalizeLanguageCode", ::D2Lang::StrTable::strtable::d2lua_ov_11803, "vp");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_GetLanguageId", ::D2Lang::StrTable::strtable::d2lua_ov_11804, "np");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.MISC_GetLanguageCode", ::D2Lang::StrTable::strtable::d2lua_ov_11805, "n");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_GetRegistryLanguage", ::D2Lang::StrTable::strtable::d2lua_ov_11806, "n");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.TABLES_GetLangAbbreviation", ::D2Lang::StrTable::strtable::d2lua_ov_11807, "vpn");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_FormatNumber", ::D2Lang::StrTable::strtable::d2lua_ov_11808, "vpnn");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.GetLocaleString", ::D2Lang::StrTable::strtable::d2lua_ov_11789, "pn");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.ARCHIVE_LoadMPQFiles", ::D2Lang::StrTable::strtable::d2lua_ov_11790, "n");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.Unreferenced_005248e0", ::D2Lang::StrTable::strtable::d2lua_ov_11791, "v");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_GetStringByIndex", ::D2Lang::StrTable::strtable::d2lua_ov_11792, "pppn");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_FreeMemory", ::D2Lang::StrTable::strtable::d2lua_ov_11793, "vp");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_HashString", ::D2Lang::StrTable::strtable::d2lua_ov_11794, "npn");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_GetTranslatedString", ::D2Lang::StrTable::strtable::d2lua_ov_11795, "pp");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_FindStringByKey", ::D2Lang::StrTable::strtable::d2lua_ov_11796, "npppp");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_LookupString", ::D2Lang::StrTable::strtable::d2lua_ov_11797, "npp");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_GetStringByKey", ::D2Lang::StrTable::strtable::d2lua_ov_11798, "pp");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRINGTABLE_FreeStringTables", ::D2Lang::StrTable::strtable::d2lua_ov_11799, "v");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_InitCRC", ::D2Lang::StrTable::strtable::d2lua_ov_11800, "vp");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_UpdateCRC", ::D2Lang::StrTable::strtable::d2lua_ov_11801, "vpn");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.Unreferenced_00525010", ::D2Lang::StrTable::strtable::d2lua_ov_11802, "nn");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_CalculateCRC", ::D2Lang::StrTable::strtable::d2lua_ov_11803, "vppnn");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_NormalizeLanguageCode", ::D2Lang::StrTable::strtable::d2lua_ov_11804, "vp");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_GetLanguageId", ::D2Lang::StrTable::strtable::d2lua_ov_11805, "np");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.MISC_GetLanguageCode", ::D2Lang::StrTable::strtable::d2lua_ov_11806, "n");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_GetRegistryLanguage", ::D2Lang::StrTable::strtable::d2lua_ov_11807, "n");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.TABLES_GetLangAbbreviation", ::D2Lang::StrTable::strtable::d2lua_ov_11808, "vpn");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_FormatNumber", ::D2Lang::StrTable::strtable::d2lua_ov_11809, "vpnn");
 #if !D2_MAC_CARBON
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_FormatInt64", ::D2Lang::StrTable::strtable::d2lua_ov_11809, "vpnn");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_FormatInt64", ::D2Lang::StrTable::strtable::d2lua_ov_11810, "vpnn");
 #endif
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_FormatUInt64WithAbbrev", ::D2Lang::StrTable::strtable::d2lua_ov_11810, "vpnn");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_LoadAbbreviationSymbols", ::D2Lang::StrTable::strtable::d2lua_ov_11811, "v");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_LoadStringTableFile", ::D2Lang::StrTable::strtable::d2lua_ov_11812, "pp");
-D2LUA_OV_CHECK("D2Lang.StrTable.strtable.TABLES_LoadStrings", ::D2Lang::StrTable::strtable::d2lua_ov_11813, "nppn");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_FormatUInt64WithAbbrev", ::D2Lang::StrTable::strtable::d2lua_ov_11811, "vpnn");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_LoadAbbreviationSymbols", ::D2Lang::StrTable::strtable::d2lua_ov_11812, "v");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_LoadStringTableFile", ::D2Lang::StrTable::strtable::d2lua_ov_11813, "pp");
+D2LUA_OV_CHECK("D2Lang.StrTable.strtable.TABLES_LoadStrings", ::D2Lang::StrTable::strtable::d2lua_ov_11814, "nppn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11788, "D2Lang.StrTable.strtable.GetLocaleString", ::D2Lang::StrTable::strtable::d2lua_ov_11788, 6, "pn", "uint16_t"),
-    D2LUA_OV(11789, "D2Lang.StrTable.strtable.ARCHIVE_LoadMPQFiles", ::D2Lang::StrTable::strtable::d2lua_ov_11789, 6, "n", ""),
-    D2LUA_OV(11790, "D2Lang.StrTable.strtable.Unreferenced_005248e0", ::D2Lang::StrTable::strtable::d2lua_ov_11790, 6, "v", ""),
-    D2LUA_OV(11791, "D2Lang.StrTable.strtable.STRTABLE_GetStringByIndex", ::D2Lang::StrTable::strtable::d2lua_ov_11791, 6, "pppn", "uint16_t|D2StringTableTblFileStrc|uint16_t"),
-    D2LUA_OV(11792, "D2Lang.StrTable.strtable.STRTABLE_FreeMemory", ::D2Lang::StrTable::strtable::d2lua_ov_11792, 6, "vp", "void"),
-    D2LUA_OV(11793, "D2Lang.StrTable.strtable.STRTABLE_HashString", ::D2Lang::StrTable::strtable::d2lua_ov_11793, 6, "npn", "char"),
-    D2LUA_OV(11794, "D2Lang.StrTable.strtable.STRTABLE_GetTranslatedString", ::D2Lang::StrTable::strtable::d2lua_ov_11794, 6, "pp", "uint16_t|uint8_t"),
-    D2LUA_OV(11795, "D2Lang.StrTable.strtable.STRTABLE_FindStringByKey", ::D2Lang::StrTable::strtable::d2lua_ov_11795, 6, "npppp", "uint16_t|uint8_t|uint16_t|D2StringTableTblFileStrc"),
-    D2LUA_OV(11796, "D2Lang.StrTable.strtable.STRTABLE_LookupString", ::D2Lang::StrTable::strtable::d2lua_ov_11796, 6, "npp", "uint8_t|uint16_t"),
-    D2LUA_OV(11797, "D2Lang.StrTable.strtable.STRTABLE_GetStringByKey", ::D2Lang::StrTable::strtable::d2lua_ov_11797, 6, "pp", "uint16_t|uint8_t"),
-    D2LUA_OV(11798, "D2Lang.StrTable.strtable.STRINGTABLE_FreeStringTables", ::D2Lang::StrTable::strtable::d2lua_ov_11798, 6, "v", ""),
-    D2LUA_OV(11799, "D2Lang.StrTable.strtable.STRTABLE_InitCRC", ::D2Lang::StrTable::strtable::d2lua_ov_11799, 6, "vp", "uint16_t"),
-    D2LUA_OV(11800, "D2Lang.StrTable.strtable.STRTABLE_UpdateCRC", ::D2Lang::StrTable::strtable::d2lua_ov_11800, 6, "vpn", "uint16_t"),
-    D2LUA_OV(11801, "D2Lang.StrTable.strtable.Unreferenced_00525010", ::D2Lang::StrTable::strtable::d2lua_ov_11801, 6, "nn", ""),
-    D2LUA_OV(11802, "D2Lang.StrTable.strtable.STRTABLE_CalculateCRC", ::D2Lang::StrTable::strtable::d2lua_ov_11802, 6, "vppnn", "uint16_t|uint8_t"),
-    D2LUA_OV(11803, "D2Lang.StrTable.strtable.STRTABLE_NormalizeLanguageCode", ::D2Lang::StrTable::strtable::d2lua_ov_11803, 6, "vp", "char"),
-    D2LUA_OV(11804, "D2Lang.StrTable.strtable.STRTABLE_GetLanguageId", ::D2Lang::StrTable::strtable::d2lua_ov_11804, 6, "np", "char"),
-    D2LUA_OV(11805, "D2Lang.StrTable.strtable.MISC_GetLanguageCode", ::D2Lang::StrTable::strtable::d2lua_ov_11805, 6, "n", ""),
-    D2LUA_OV(11806, "D2Lang.StrTable.strtable.STRTABLE_GetRegistryLanguage", ::D2Lang::StrTable::strtable::d2lua_ov_11806, 6, "n", ""),
-    D2LUA_OV(11807, "D2Lang.StrTable.strtable.TABLES_GetLangAbbreviation", ::D2Lang::StrTable::strtable::d2lua_ov_11807, 6, "vpn", "char"),
-    D2LUA_OV(11808, "D2Lang.StrTable.strtable.STRTABLE_FormatNumber", ::D2Lang::StrTable::strtable::d2lua_ov_11808, 6, "vpnn", "uint16_t"),
+    D2LUA_OV(11789, "D2Lang.StrTable.strtable.GetLocaleString", ::D2Lang::StrTable::strtable::d2lua_ov_11789, 6, "pn", "uint16_t"),
+    D2LUA_OV(11790, "D2Lang.StrTable.strtable.ARCHIVE_LoadMPQFiles", ::D2Lang::StrTable::strtable::d2lua_ov_11790, 6, "n", ""),
+    D2LUA_OV(11791, "D2Lang.StrTable.strtable.Unreferenced_005248e0", ::D2Lang::StrTable::strtable::d2lua_ov_11791, 6, "v", ""),
+    D2LUA_OV(11792, "D2Lang.StrTable.strtable.STRTABLE_GetStringByIndex", ::D2Lang::StrTable::strtable::d2lua_ov_11792, 6, "pppn", "uint16_t|D2StringTableTblFileStrc|uint16_t"),
+    D2LUA_OV(11793, "D2Lang.StrTable.strtable.STRTABLE_FreeMemory", ::D2Lang::StrTable::strtable::d2lua_ov_11793, 6, "vp", "void"),
+    D2LUA_OV(11794, "D2Lang.StrTable.strtable.STRTABLE_HashString", ::D2Lang::StrTable::strtable::d2lua_ov_11794, 6, "npn", "char"),
+    D2LUA_OV(11795, "D2Lang.StrTable.strtable.STRTABLE_GetTranslatedString", ::D2Lang::StrTable::strtable::d2lua_ov_11795, 6, "pp", "uint16_t|uint8_t"),
+    D2LUA_OV(11796, "D2Lang.StrTable.strtable.STRTABLE_FindStringByKey", ::D2Lang::StrTable::strtable::d2lua_ov_11796, 6, "npppp", "uint16_t|uint8_t|uint16_t|D2StringTableTblFileStrc"),
+    D2LUA_OV(11797, "D2Lang.StrTable.strtable.STRTABLE_LookupString", ::D2Lang::StrTable::strtable::d2lua_ov_11797, 6, "npp", "uint8_t|uint16_t"),
+    D2LUA_OV(11798, "D2Lang.StrTable.strtable.STRTABLE_GetStringByKey", ::D2Lang::StrTable::strtable::d2lua_ov_11798, 6, "pp", "uint16_t|uint8_t"),
+    D2LUA_OV(11799, "D2Lang.StrTable.strtable.STRINGTABLE_FreeStringTables", ::D2Lang::StrTable::strtable::d2lua_ov_11799, 6, "v", ""),
+    D2LUA_OV(11800, "D2Lang.StrTable.strtable.STRTABLE_InitCRC", ::D2Lang::StrTable::strtable::d2lua_ov_11800, 6, "vp", "uint16_t"),
+    D2LUA_OV(11801, "D2Lang.StrTable.strtable.STRTABLE_UpdateCRC", ::D2Lang::StrTable::strtable::d2lua_ov_11801, 6, "vpn", "uint16_t"),
+    D2LUA_OV(11802, "D2Lang.StrTable.strtable.Unreferenced_00525010", ::D2Lang::StrTable::strtable::d2lua_ov_11802, 6, "nn", ""),
+    D2LUA_OV(11803, "D2Lang.StrTable.strtable.STRTABLE_CalculateCRC", ::D2Lang::StrTable::strtable::d2lua_ov_11803, 6, "vppnn", "uint16_t|uint8_t"),
+    D2LUA_OV(11804, "D2Lang.StrTable.strtable.STRTABLE_NormalizeLanguageCode", ::D2Lang::StrTable::strtable::d2lua_ov_11804, 6, "vp", "char"),
+    D2LUA_OV(11805, "D2Lang.StrTable.strtable.STRTABLE_GetLanguageId", ::D2Lang::StrTable::strtable::d2lua_ov_11805, 6, "np", "char"),
+    D2LUA_OV(11806, "D2Lang.StrTable.strtable.MISC_GetLanguageCode", ::D2Lang::StrTable::strtable::d2lua_ov_11806, 6, "n", ""),
+    D2LUA_OV(11807, "D2Lang.StrTable.strtable.STRTABLE_GetRegistryLanguage", ::D2Lang::StrTable::strtable::d2lua_ov_11807, 6, "n", ""),
+    D2LUA_OV(11808, "D2Lang.StrTable.strtable.TABLES_GetLangAbbreviation", ::D2Lang::StrTable::strtable::d2lua_ov_11808, 6, "vpn", "char"),
+    D2LUA_OV(11809, "D2Lang.StrTable.strtable.STRTABLE_FormatNumber", ::D2Lang::StrTable::strtable::d2lua_ov_11809, 6, "vpnn", "uint16_t"),
 #if !D2_MAC_CARBON
-    D2LUA_OV(11809, "D2Lang.StrTable.strtable.STRTABLE_FormatInt64", ::D2Lang::StrTable::strtable::d2lua_ov_11809, 6, "vpnn", "uint16_t"),
+    D2LUA_OV(11810, "D2Lang.StrTable.strtable.STRTABLE_FormatInt64", ::D2Lang::StrTable::strtable::d2lua_ov_11810, 6, "vpnn", "uint16_t"),
 #endif
-    D2LUA_OV(11810, "D2Lang.StrTable.strtable.STRTABLE_FormatUInt64WithAbbrev", ::D2Lang::StrTable::strtable::d2lua_ov_11810, 6, "vpnn", "uint16_t"),
-    D2LUA_OV(11811, "D2Lang.StrTable.strtable.STRTABLE_LoadAbbreviationSymbols", ::D2Lang::StrTable::strtable::d2lua_ov_11811, 6, "v", ""),
-    D2LUA_OV(11812, "D2Lang.StrTable.strtable.STRTABLE_LoadStringTableFile", ::D2Lang::StrTable::strtable::d2lua_ov_11812, 6, "pp", "uint16_t|char"),
-    D2LUA_OV(11813, "D2Lang.StrTable.strtable.TABLES_LoadStrings", ::D2Lang::StrTable::strtable::d2lua_ov_11813, 6, "nppn", "D2PoolManagerStrc|char"),
+    D2LUA_OV(11811, "D2Lang.StrTable.strtable.STRTABLE_FormatUInt64WithAbbrev", ::D2Lang::StrTable::strtable::d2lua_ov_11811, 6, "vpnn", "uint16_t"),
+    D2LUA_OV(11812, "D2Lang.StrTable.strtable.STRTABLE_LoadAbbreviationSymbols", ::D2Lang::StrTable::strtable::d2lua_ov_11812, 6, "v", ""),
+    D2LUA_OV(11813, "D2Lang.StrTable.strtable.STRTABLE_LoadStringTableFile", ::D2Lang::StrTable::strtable::d2lua_ov_11813, 6, "pp", "uint16_t|char"),
+    D2LUA_OV(11814, "D2Lang.StrTable.strtable.TABLES_LoadStrings", ::D2Lang::StrTable::strtable::d2lua_ov_11814, 6, "nppn", "D2PoolManagerStrc|char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Lang_StrTable_strtable = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

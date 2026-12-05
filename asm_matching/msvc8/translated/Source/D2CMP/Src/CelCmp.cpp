@@ -2624,6 +2624,18 @@ void __fastcall BITSTREAM_AdvanceBits(D2CodecBitStateStrc * pThis, int, int32_t 
     pThis->pCurWord += (int)nNewBitPos / 32;
 }
 
+// Rounds the bit position up to a whole byte. 0060b1d0 has no callers; a sibling of BITSTREAM_AdvanceBits.
+void __fastcall BITSTREAM_AlignToByte_Unref_0060b1d0(D2CodecBitStateStrc * pBitState) {
+    uint32_t nAligned = pBitState->nBitOffset + 7 & ~7;
+    pBitState->nBitOffset = nAligned & 0x1f;
+    pBitState->pCurWord += nAligned >> 5;
+}
+
+// The bit position: 32 bits per word walked, plus the offset into the current word. 0060b1f0 has no callers; a sibling of BITSTREAM_AdvanceBits.
+int __fastcall BITSTREAM_GetBitPosition_Unref_0060b1f0(D2CodecBitStateStrc * pBitState) {
+    return (pBitState->pCurWord - pBitState->pStreamStart) * 32 + pBitState->nBitOffset;
+}
+
 void __stdcall GFX_InitGlobalCriticalSection() {
     LONG nTmp = InterlockedIncrement(&lpAddend_008f03e4);
     if (nTmp != 1) {

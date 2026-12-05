@@ -44,10 +44,22 @@ BOOL __stdcall SOUND_IsDirectSoundAvailable_For3DSoundItem() {
     return ::D2Client::Sound::SOUND_IsDirectSoundAvailable();
 }
 
+// JMP thunk: the 3D sound item's click callback. 0047ce40 is referenced only by the item's entry
+// in the escape menu table.
+void __fastcall SOUND_ToggleSoundMixerBinary_For3DSoundItem(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+    SOUND_ToggleSoundMixerBinary(pItem, pMsg);
+}
+
 // JMP thunk
 // 1.14d mac: 000dca55
 BOOL __stdcall SOUND_IsEaxAvailable_ForEaxItem() {
     return ::D2Client::Sound::SOUND_IsEaxAvailable();
+}
+
+// JMP thunk: the EAX item's click callback. 0047cec0 is referenced only by the item's entry in
+// the escape menu table.
+void __fastcall SOUND_CycleSoundMixerMode_ForEaxItem(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+    SOUND_CycleSoundMixerMode(pItem, pMsg);
 }
 
 float __stdcall SOUND_CalculateAngle1(float fParam1, float fParam2) {

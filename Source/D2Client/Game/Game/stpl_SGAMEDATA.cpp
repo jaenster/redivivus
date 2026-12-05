@@ -76,6 +76,22 @@ template<> void TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044fd50() {
     ((TSHashObject<::SGAMEDATA, HASHKEY_NONE>*)this)->Destructor();
 }
 
+// Constructs a list from a source list's link offset; same code as CELLIST's Unreferenced_00602bd0.
+// 0044fd60 is an out-of-line COMDAT copy with no callers.
+void __fastcall Unreferenced_0044fd60(StormLinkedListStrc * pList, int32_t * pnLinkOffset) {
+    if (!pList) {
+      return;
+    }
+
+    StormLinkStrc* pSVar1 = &pList->head;
+    pSVar1->pPrevLink = 0;
+    pSVar1->pNext = 0;
+    int32_t iVar2 = *pnLinkOffset;
+    pSVar1->pPrevLink = pSVar1;
+    pList->nLinkOffset = iVar2;
+    pList->head.pNext = ~(uintptr_t)pSVar1;
+}
+
 template<> __attribute__((noinline)) inline void TSGrowableArray<SGAMEDATA>::Destructor() {
     uint32_t nIndex;
     nIndex = 0;
@@ -125,6 +141,23 @@ template<> void __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>
     }
 
     pArray->Destructor();
+}
+
+// The first field less the second; same code as TSHashTableReuse<CELLIST>::Unreferenced_00603ed0.
+// 00450800 is an out-of-line COMDAT copy with no callers.
+int32_t __fastcall Unreferenced_00450800(const int32_t * pFields) {
+    return pFields[0] - pFields[1];
+}
+
+// Zeroes the four words after the first; same code as TSExplicitList<CELLIST>::Unreferenced_00603f70.
+// 00450880 is an out-of-line COMDAT copy with no callers.
+void* __fastcall Unreferenced_00450880(void* param_1, int param_2, int param_3) {
+    uint32_t* pWords = (uint32_t*)param_1;
+    pWords[1] = 0;
+    pWords[2] = 0;
+    pWords[3] = 0;
+    pWords[4] = 0;
+    return param_1;
 }
 
 template<> TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Unreferenced_00450030(TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * param_1) {
@@ -366,6 +399,17 @@ template<> void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::
 
 template<> void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Clear() {
     this->InternalClear(0);
+}
+
+// Zeroes the four words after the first when given an object; the null-checked form of Unreferenced_00450350.
+// 00450d30 is an out-of-line COMDAT copy with no callers.
+void __fastcall Unreferenced_00450d30(uint32_t * param_1) {
+    if (param_1) {
+      param_1[1] = 0;
+      param_1[2] = 0;
+      param_1[3] = 0;
+      param_1[4] = 0;
+    }
 }
 
 // Static data members
