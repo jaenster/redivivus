@@ -4,6 +4,26 @@
   "file": "Source/D2CMP/Src/CelDataHash.cpp",
   "functions": [
     {
+      "name": "CELDATAHASH_GetBucketIndex",
+      "address": "0060ae80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060ae80"
+        }
+      ],
+      "namespace": "D2CMP::SRC::CelDataHash",
+      "calledFunctions": [
+        "CELDATAHASH_GetBucketIndex"
+      ],
+      "paramStorage": [
+        [
+          "szFileName",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "CELDATAHASH_UnlinkEntry",
       "address": "0060aeb0",
       "lines": [
