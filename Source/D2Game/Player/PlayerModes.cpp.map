@@ -4,6 +4,30 @@
   "file": "Source/D2Game/Player/PlayerModes.cpp",
   "functions": [
     {
+      "name": "PLRMODES_SetQueuedSkill",
+      "address": "0057ed50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0057ed50"
+        }
+      ],
+      "namespace": "D2Game::PLAYER::PlayerModes",
+      "calledFunctions": [
+        "PLRMODES_SetQueuedSkill"
+      ],
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "eSkill",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "PLRMODES_ModeCallback_DeathDead_Unref_0053b210",
       "address": "0053b210",
       "lines": [
