@@ -100,6 +100,12 @@ static uint32_t EXCEL_HashFieldName(char * szName) {
     return Storm::Source::SSTR::SStrHash(szName, 0, 0);
 }
 
+// The field-name hash bucket of a Storm hash: its four bytes xored together.
+// 006bce00 is the out-of-line copy, with no callers; FOG_ParseBinField expands it.
+static inline uint32_t EXCEL_HashBucket(uint32_t nHashKey) {
+    return ((nHashKey >> 8 ^ nHashKey) >> 0x10 ^ nHashKey >> 8 ^ nHashKey) & 0xff;
+}
+
 int __stdcall FOG_ParseBinField(short * pOutMapping, D2BinFieldExcelStrc * pBinFieldExcel, D2BinFieldInputStrc * pBinFieldInput) {
     D2BinFieldInputStrc* pBoolFieldPrev;
     uint32_t nHashKey;
@@ -163,11 +169,11 @@ int __stdcall FOG_ParseBinField(short * pOutMapping, D2BinFieldExcelStrc * pBinF
         nFieldCount++;
         nHashKey = Storm::Source::SSTR::SStrHash(pFieldIter->szName, 0, 0);
         pDVar2->nHash = nHashKey;
-        pDVar1 = aHashBuckets[((nHashKey >> 8 ^ nHashKey) >> 0x10 ^ nHashKey >> 8 ^ nHashKey) & 0xff];
+        pDVar1 = aHashBuckets[EXCEL_HashBucket(nHashKey)];
         pDVar2->pField = pFieldIter;
         eFieldType = pFieldIter[1].eType;
         pDVar2->pNext = pDVar1;
-        aHashBuckets[((nHashKey >> 8 ^ nHashKey) >> 0x10 ^ nHashKey >> 8 ^ nHashKey) & 0xff] = pDVar2;
+        aHashBuckets[EXCEL_HashBucket(nHashKey)] = pDVar2;
         pDVar2++;
         pFieldIter++;
       } while (eFieldType != FIELDTYPE_END);
@@ -1153,5 +1159,6 @@ int FOG_GetStringFromLinkIndex(D2ExcelLinkerStrc* pLinker, int nIndex, char* szC
 #endif
 
 static void * keep_006bcdf0 = (0 ? (EXCEL_HashFieldName(*(char * *)0), (void *)0) : (void *)0);
+static void * keep_006bce00 = (0 ? (EXCEL_HashBucket(*(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace Fog::Src::Excel

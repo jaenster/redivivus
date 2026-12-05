@@ -33,9 +33,16 @@ typedef void (__fastcall *pfnMonUniqueModInit)(D2UnitStrc * pUnit, int32_t eModi
 
 namespace D2Client { namespace UNIT { namespace MonUnique {
 
+// A unit's monster data, null when it is not a monster.
+// 004ac730 is the out-of-line copy, with no callers; GetMonUModList and the name-seed and boss-id
+// getters and setters expand it.
+D2_INLINE D2UnitDataMonsterStrc * __fastcall MONUNIQUE_GetMonsterData(D2UnitStrc * pUnit) {
+    return pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+}
+
 // 1.14d mac: 0011c888 D2Client::UNIT::MonUnique::GetMonUModList
 uint8_t * __fastcall GetMonUModList(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!MONUNIQUE_GetMonsterData(pUnit)) {
       return nullptr;
     }
 
@@ -44,7 +51,7 @@ uint8_t * __fastcall GetMonUModList(D2UnitStrc * pUnit) {
 
 // Unreferenced_004ac760 as its callers expand it: the monster's name seed, 0 without monster data.
 static inline uint16_t MONUNIQUE_GetNameSeedInline(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!MONUNIQUE_GetMonsterData(pUnit)) {
       return 0;
     }
 
@@ -53,7 +60,7 @@ static inline uint16_t MONUNIQUE_GetNameSeedInline(D2UnitStrc * pUnit) {
 
 // GetBossId as its callers expand it.
 static inline int16_t MONUNIQUE_GetBossIdInline(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!MONUNIQUE_GetMonsterData(pUnit)) {
       return 0;
     }
 
@@ -61,7 +68,7 @@ static inline int16_t MONUNIQUE_GetBossIdInline(D2UnitStrc * pUnit) {
 }
 
 uint16_t __fastcall Unreferenced_004ac760(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!MONUNIQUE_GetMonsterData(pUnit)) {
       return 0;
     }
 
@@ -88,7 +95,7 @@ void __fastcall SetBossId(D2UnitStrc * pUnit, int16_t nBossId) {
 
 // 1.14d mac: 0011c8e7
 int16_t __fastcall GetBossId(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!MONUNIQUE_GetMonsterData(pUnit)) {
       return 0;
     }
 
@@ -98,7 +105,7 @@ int16_t __fastcall GetBossId(D2UnitStrc * pUnit) {
 // Registers: pUnit in ECX; nTypeFlagMask in DX is tested against the monster's type flags (callers pass 2, 8, 0x80).
 // 1.14d mac: 0011c908
 BOOL __fastcall CheckMonTypeForMonster(D2UnitStrc * pUnit, uint16_t nTypeFlagMask) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!MONUNIQUE_GetMonsterData(pUnit)) {
       return 0;
     }
 
