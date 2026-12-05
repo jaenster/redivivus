@@ -1027,6 +1027,21 @@ void __stdcall TILECMP_ProcessAllTilePixels(D2TileLibraryHeaderStrc * pTileCmpHd
     }
 }
 
+// Whether every byte of a sub-tile's indexed pixels is 0 (transparent).
+// 0060a620 is the out-of-line copy, with no callers; TILECMP_CompressSubTile expands it.
+static inline BOOL TILECMP_IsSubTileBlank(D2GroundSubTileStrc * pSubTile) {
+    uint8_t* pPixel = pSubTile->pPixelData;
+    for (int iPixel = 0; iPixel < pSubTile->wDataLength; iPixel++) {
+      if (*pPixel) {
+        return FALSE;
+      }
+
+      pPixel++;
+    }
+
+    return TRUE;
+}
+
 // @sourcefile .\SRC\Tilecmp.cpp
 static void __stdcall TILECMP_CompressSubTile(D2GroundSubTileStrc * pDstSubTile, D2GroundSubTileStrc * pSrcSubTile, pfnRGBToPaletteIndex pfnGetPaletteIndex, uint32_t dwColorKey) {
     if (!pSrcSubTile->pPixelData) {
@@ -1037,44 +1052,37 @@ static void __stdcall TILECMP_CompressSubTile(D2GroundSubTileStrc * pDstSubTile,
     }
 
     SubTile::SUBTILE_ConvertToIndexed(pDstSubTile, pSrcSubTile, dwColorKey, pfnGetPaletteIndex);
-    uint8_t* nRLEBufPtr = pDstSubTile->pPixelData;
-    uint8_t* pByteScan = nRLEBufPtr;
-    for (int iPixel = 0; iPixel < pDstSubTile->wDataLength; iPixel++) {
-        if (*pByteScan) {
-          if (pDstSubTile->wFormat & 0x1000) {
-            nRLEBufPtr = (uint8_t*)SubTile::SUBTILE_CompressToRLE((char*)nRLEBufPtr, &dwColorKey);
-            if (!nRLEBufPtr) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x434);
-              exit(-1);
-            } else {
-              if (!((int)dwColorKey < 0x10000)) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x435);
-                exit(-1);
-              }
-
-              D2_FREE_AT(pDstSubTile->pPixelData, ".\\SRC\\Tilecmp.cpp", 0x436);
-              pDstSubTile->pPixelData = nRLEBufPtr;
-              pDstSubTile->wDataLength = (uint16_t)dwColorKey;
-              return;
-            }
-          } else {
-            if (!(pDstSubTile->wFormat & 0x2000)) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x43b);
-              exit(-1);
-            }
-
-            SubTile::SUBTILE_RecompressExisting(pDstSubTile);
-            return;
-          }
-        }
-
-        pByteScan++;
+    if (TILECMP_IsSubTileBlank(pDstSubTile)) {
+      D2_FREE_AT(pDstSubTile->pPixelData, ".\\SRC\\Tilecmp.cpp", 0x429);
+      pDstSubTile->wFormat &= 0xfffe;
+      pDstSubTile->wDataLength = 0;
+      pDstSubTile->pPixelData = 0;
+      return;
     }
 
-    D2_FREE_AT(nRLEBufPtr, ".\\SRC\\Tilecmp.cpp", 0x429);
-    pDstSubTile->wFormat &= 0xfffe;
-    pDstSubTile->wDataLength = 0;
-    pDstSubTile->pPixelData = 0;
+    if (pDstSubTile->wFormat & 0x1000) {
+      uint8_t* nRLEBufPtr = (uint8_t*)SubTile::SUBTILE_CompressToRLE((char*)pDstSubTile->pPixelData, &dwColorKey);
+      if (!nRLEBufPtr) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x434);
+        exit(-1);
+      }
+      if (!((int)dwColorKey < 0x10000)) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x435);
+        exit(-1);
+      }
+
+      D2_FREE_AT(pDstSubTile->pPixelData, ".\\SRC\\Tilecmp.cpp", 0x436);
+      pDstSubTile->pPixelData = nRLEBufPtr;
+      pDstSubTile->wDataLength = (uint16_t)dwColorKey;
+      return;
+    }
+
+    if (!(pDstSubTile->wFormat & 0x2000)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x43b);
+      exit(-1);
+    }
+
+    SubTile::SUBTILE_RecompressExisting(pDstSubTile);
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
@@ -1172,5 +1180,7 @@ static void * keep_00609500 = (0 ? (TILECMP_FreeTileNode(*(D2TileCmpTileNodeStrc
 static void * keep_0060a260 = (0 ? (TILECMP_RelocateBlockPixelData(*(D2TileLibraryEntryStrc * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 static void * keep_00609bf0 = (0 ? (TILECMP_MoveNodeToSubTile(*(D2GroundSubTileStrc * *)0, *(D2TileCmpTileNodeStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00609d60 = (0 ? (TILECMP_ExportCacheToBuffer(*(D2TileCmpTileSetListStrc * *)0, *(D2TileLibraryHeaderStrc * * *)0, *(DWORD *)0), (void *)0) : (void *)0);
+
+static void * keep_0060a620 = (0 ? (TILECMP_IsSubTileBlank(*(D2GroundSubTileStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2CMP::SRC::Tilecmp
