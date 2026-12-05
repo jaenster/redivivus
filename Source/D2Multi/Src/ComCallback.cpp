@@ -403,6 +403,15 @@ BOOL __fastcall COMCALLBACK_ReturnTrue(uint32_t dwCbArg1, uint32_t dwCbArg2, cha
     return 1;
 }
 
+static char gbChannelUserCountFormatPadding[50] = {}; D2_STATIC_GUARD(gbChannelUserCountFormatPadding, "gbChannelUserCountFormatPadding");
+
+// Keeps the text of a banner message (type 2). 00446d00 is the out-of-line copy, with no callers;
+// COMCALLBACK_ValidateGameJoinability expands it, as the Mac (002d48cc) does.
+static inline BOOL COMCALLBACK_StoreBannerText(char * szText) {
+    Storm::Source::SSTR::SStrCopy(gbChannelUserCountFormatPadding, szText, 0x32);
+    return 1;
+}
+
 // The user's place in the channel list order: operator 4, speaker 3, admin 2, else the squelch bit.
 // 00446d30 is the out-of-line copy, with no callers; COMCALLBACK_UpdateChannelUserList expands it
 // twice, as the Mac (002d4bac) does.
@@ -1005,9 +1014,6 @@ void __fastcall COMCALLBACK_FormatWhisperTo(uint16_t * wszText, int szTargetName
 
 // 1.14d mac: 002d4861
 BOOL __stdcall COMCALLBACK_ValidateGameJoinability() {
-    // Static local variables (originally global data)
-    static char gbChannelUserCountFormatPadding[50] = {}; D2_STATIC_GUARD(gbChannelUserCountFormatPadding, "D2Multi::ComCallback::COMCALLBACK_ValidateGameJoinability::gbChannelUserCountFormatPadding");
-
     D2BnBannerAdMsgStrc msgBuffer[12];
     int nMsgType;
     int nResult = pNetworkUnknown->pfnDequeueMessage(&nMsgType, msgBuffer);
@@ -1023,8 +1029,7 @@ BOOL __stdcall COMCALLBACK_ValidateGameJoinability() {
         }
       case 2:
         {
-          Storm::Source::SSTR::SStrCopy(gbChannelUserCountFormatPadding, (char*)msgBuffer, 0x32);
-          return 1;
+          return COMCALLBACK_StoreBannerText((char*)msgBuffer);
         }
       case 3:
         {
@@ -2370,6 +2375,7 @@ int __fastcall COMCALLBACK_CompareUserNames(char * szName1, char * szName2) {
 }
 #endif
 
+static void * keep_00446d00 = (0 ? (COMCALLBACK_StoreBannerText(*(char * *)0), (void *)0) : (void *)0);
 static void * keep_00446d60 = (0 ? (COMCALLBACK_IsMaleClass(*(int *)0), (void *)0) : (void *)0);
 static void * keep_00446d30 = (0 ? (COMCALLBACK_GetUserSortRank(*(D2ChannelUserStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00449320 = (0 ? (COMCALLBACK_AddChannelUserEntry(*(char * *)0, *(uint32_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
