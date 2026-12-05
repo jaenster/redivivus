@@ -4,48 +4,48 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12762 = &IMAGE_LoadDC6; }
-namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12763 = &D2WINARCHIVE_LoadImageFromArchive; }
-namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12764 = &IMAGE_FreeImage; }
-namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12765 = &MessageBoxA_InsertExpansionDisc; }
-namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12766 = &MessageBoxA_InsertPlayDisc; }
-namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12767 = &Unreferenced_004fab60; }
-namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12768 = &MPQ_LoadAllDataMpqFiles; }
-namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12769 = &ReturnZero; }
-namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12770 = &D2WINARCHIVE_GetArchiveHandle; }
-namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12771 = &MPQ_LoadVideoMpqFiles; }
-namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12772 = &MPQ_UnloadAllMediaMpqFiles; }
-namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12773 = &MPQ_UnloadAllDataMpqFiles; }
-namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12774 = &MPQ_LoadAllMediaMpqFiles; }
+namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12780 = &IMAGE_LoadDC6; }
+namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12781 = &D2WINARCHIVE_LoadImageFromArchive; }
+namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12782 = &IMAGE_FreeImage; }
+namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12783 = &MessageBoxA_InsertExpansionDisc; }
+namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12784 = &MessageBoxA_InsertPlayDisc; }
+namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12785 = &Unreferenced_004fab60; }
+namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12786 = &MPQ_LoadAllDataMpqFiles; }
+namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12787 = &ReturnZero; }
+namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12788 = &D2WINARCHIVE_GetArchiveHandle; }
+namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12789 = &MPQ_LoadVideoMpqFiles; }
+namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12790 = &MPQ_UnloadAllMediaMpqFiles; }
+namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12791 = &MPQ_UnloadAllDataMpqFiles; }
+namespace D2Win::Src::D2WinArchive { constexpr auto d2lua_ov_12792 = &MPQ_LoadAllMediaMpqFiles; }
 
-D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.IMAGE_LoadDC6", ::D2Win::Src::D2WinArchive::d2lua_ov_12762, "ppn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.D2WINARCHIVE_LoadImageFromArchive", ::D2Win::Src::D2WinArchive::d2lua_ov_12763, "pppn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.IMAGE_FreeImage", ::D2Win::Src::D2WinArchive::d2lua_ov_12764, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.MessageBoxA_InsertExpansionDisc", ::D2Win::Src::D2WinArchive::d2lua_ov_12765, "n");
-D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.MessageBoxA_InsertPlayDisc", ::D2Win::Src::D2WinArchive::d2lua_ov_12766, "n");
-D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.Unreferenced_004fab60", ::D2Win::Src::D2WinArchive::d2lua_ov_12767, "n");
-D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.MPQ_LoadAllDataMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12768, "n");
-D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.ReturnZero", ::D2Win::Src::D2WinArchive::d2lua_ov_12769, "p");
-D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.D2WINARCHIVE_GetArchiveHandle", ::D2Win::Src::D2WinArchive::d2lua_ov_12770, "n");
-D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.MPQ_LoadVideoMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12771, "npnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.MPQ_UnloadAllMediaMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12772, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.MPQ_UnloadAllDataMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12773, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.MPQ_LoadAllMediaMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12774, "nppnp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.IMAGE_LoadDC6", ::D2Win::Src::D2WinArchive::d2lua_ov_12780, "ppn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.D2WINARCHIVE_LoadImageFromArchive", ::D2Win::Src::D2WinArchive::d2lua_ov_12781, "pppn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.IMAGE_FreeImage", ::D2Win::Src::D2WinArchive::d2lua_ov_12782, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.MessageBoxA_InsertExpansionDisc", ::D2Win::Src::D2WinArchive::d2lua_ov_12783, "n");
+D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.MessageBoxA_InsertPlayDisc", ::D2Win::Src::D2WinArchive::d2lua_ov_12784, "n");
+D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.Unreferenced_004fab60", ::D2Win::Src::D2WinArchive::d2lua_ov_12785, "n");
+D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.MPQ_LoadAllDataMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12786, "n");
+D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.ReturnZero", ::D2Win::Src::D2WinArchive::d2lua_ov_12787, "p");
+D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.D2WINARCHIVE_GetArchiveHandle", ::D2Win::Src::D2WinArchive::d2lua_ov_12788, "n");
+D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.MPQ_LoadVideoMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12789, "npnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.MPQ_UnloadAllMediaMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12790, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.MPQ_UnloadAllDataMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12791, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinArchive.MPQ_LoadAllMediaMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12792, "nppnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12762, "D2Win.Src.D2WinArchive.IMAGE_LoadDC6", ::D2Win::Src::D2WinArchive::d2lua_ov_12762, 4, "ppn", "DC6|char"),
-    D2LUA_OV(12763, "D2Win.Src.D2WinArchive.D2WINARCHIVE_LoadImageFromArchive", ::D2Win::Src::D2WinArchive::d2lua_ov_12763, 4, "pppn", "int|char|uint32_t"),
-    D2LUA_OV(12764, "D2Win.Src.D2WinArchive.IMAGE_FreeImage", ::D2Win::Src::D2WinArchive::d2lua_ov_12764, 4, "vp", "DC6"),
-    D2LUA_OV(12765, "D2Win.Src.D2WinArchive.MessageBoxA_InsertExpansionDisc", ::D2Win::Src::D2WinArchive::d2lua_ov_12765, 4, "n", ""),
-    D2LUA_OV(12766, "D2Win.Src.D2WinArchive.MessageBoxA_InsertPlayDisc", ::D2Win::Src::D2WinArchive::d2lua_ov_12766, 4, "n", ""),
-    D2LUA_OV(12767, "D2Win.Src.D2WinArchive.Unreferenced_004fab60", ::D2Win::Src::D2WinArchive::d2lua_ov_12767, 4, "n", ""),
-    D2LUA_OV(12768, "D2Win.Src.D2WinArchive.MPQ_LoadAllDataMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12768, 4, "n", ""),
-    D2LUA_OV(12769, "D2Win.Src.D2WinArchive.ReturnZero", ::D2Win::Src::D2WinArchive::d2lua_ov_12769, 4, "p", "D2PoolManagerStrc"),
-    D2LUA_OV(12770, "D2Win.Src.D2WinArchive.D2WINARCHIVE_GetArchiveHandle", ::D2Win::Src::D2WinArchive::d2lua_ov_12770, 4, "n", ""),
-    D2LUA_OV(12771, "D2Win.Src.D2WinArchive.MPQ_LoadVideoMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12771, 4, "npnn", "fpRequiredUserAction"),
-    D2LUA_OV(12772, "D2Win.Src.D2WinArchive.MPQ_UnloadAllMediaMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12772, 4, "v", ""),
-    D2LUA_OV(12773, "D2Win.Src.D2WinArchive.MPQ_UnloadAllDataMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12773, 4, "v", ""),
-    D2LUA_OV(12774, "D2Win.Src.D2WinArchive.MPQ_LoadAllMediaMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12774, 4, "nppnp", "fpRequiredUserAction|fpRequiredUserAction|D2IniConfigStrc"),
+    D2LUA_OV(12780, "D2Win.Src.D2WinArchive.IMAGE_LoadDC6", ::D2Win::Src::D2WinArchive::d2lua_ov_12780, 4, "ppn", "DC6|char"),
+    D2LUA_OV(12781, "D2Win.Src.D2WinArchive.D2WINARCHIVE_LoadImageFromArchive", ::D2Win::Src::D2WinArchive::d2lua_ov_12781, 4, "pppn", "int|char|uint32_t"),
+    D2LUA_OV(12782, "D2Win.Src.D2WinArchive.IMAGE_FreeImage", ::D2Win::Src::D2WinArchive::d2lua_ov_12782, 4, "vp", "DC6"),
+    D2LUA_OV(12783, "D2Win.Src.D2WinArchive.MessageBoxA_InsertExpansionDisc", ::D2Win::Src::D2WinArchive::d2lua_ov_12783, 4, "n", ""),
+    D2LUA_OV(12784, "D2Win.Src.D2WinArchive.MessageBoxA_InsertPlayDisc", ::D2Win::Src::D2WinArchive::d2lua_ov_12784, 4, "n", ""),
+    D2LUA_OV(12785, "D2Win.Src.D2WinArchive.Unreferenced_004fab60", ::D2Win::Src::D2WinArchive::d2lua_ov_12785, 4, "n", ""),
+    D2LUA_OV(12786, "D2Win.Src.D2WinArchive.MPQ_LoadAllDataMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12786, 4, "n", ""),
+    D2LUA_OV(12787, "D2Win.Src.D2WinArchive.ReturnZero", ::D2Win::Src::D2WinArchive::d2lua_ov_12787, 4, "p", "D2PoolManagerStrc"),
+    D2LUA_OV(12788, "D2Win.Src.D2WinArchive.D2WINARCHIVE_GetArchiveHandle", ::D2Win::Src::D2WinArchive::d2lua_ov_12788, 4, "n", ""),
+    D2LUA_OV(12789, "D2Win.Src.D2WinArchive.MPQ_LoadVideoMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12789, 4, "npnn", "fpRequiredUserAction"),
+    D2LUA_OV(12790, "D2Win.Src.D2WinArchive.MPQ_UnloadAllMediaMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12790, 4, "v", ""),
+    D2LUA_OV(12791, "D2Win.Src.D2WinArchive.MPQ_UnloadAllDataMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12791, 4, "v", ""),
+    D2LUA_OV(12792, "D2Win.Src.D2WinArchive.MPQ_LoadAllMediaMpqFiles", ::D2Win::Src::D2WinArchive::d2lua_ov_12792, 4, "nppnp", "fpRequiredUserAction|fpRequiredUserAction|D2IniConfigStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Win_Src_D2WinArchive = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

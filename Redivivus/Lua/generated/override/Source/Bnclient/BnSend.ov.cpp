@@ -91,19 +91,20 @@ namespace Bnclient::BnSend { constexpr auto d2lua_ov_243 = &BNSEND_HashCDKeyData
 namespace Bnclient::BnSend { constexpr auto d2lua_ov_244 = &BNNEWS_TransformCDKeyCharacter; }
 namespace Bnclient::BnSend { constexpr auto d2lua_ov_245 = &BNSEND_NibbleToHexDigit; }
 namespace Bnclient::BnSend { constexpr auto d2lua_ov_246 = &Unreferenced_0051dd20; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_247 = &BNSEND_CalculateCDKeyChecksum; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_248 = &BNSEND_DecodeCDKeyString; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_249 = &BNNEWS_DecodeCDKey26Char; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_250 = &BNSEND_PrepareCDKeyHash; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_251 = &NET_SID_CLIENT_Send_0x42_CDKey3; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_252 = &Unreferenced_0051e240; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_253 = &BNNEWS_DecodeCDKeys; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_254 = &BNSEND_HashCDKeyByType; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_255 = &BNSEND_SendRawBytes; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_256 = &BNSEND_SendString; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_257 = &NET_SID_CLIENT_Send_0x33_GetFileTime; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_258 = &StaticInit_gpBNetNewsCache; }
-namespace Bnclient::BnSend { constexpr auto d2lua_ov_259 = &StaticFini_gpBNetNewsCache; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_247 = &BNSEND_LookupCDKeyChar; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_248 = &BNSEND_CalculateCDKeyChecksum; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_249 = &BNSEND_DecodeCDKeyString; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_250 = &BNNEWS_DecodeCDKey26Char; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_251 = &BNSEND_PrepareCDKeyHash; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_252 = &NET_SID_CLIENT_Send_0x42_CDKey3; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_253 = &Unreferenced_0051e240; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_254 = &BNNEWS_DecodeCDKeys; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_255 = &BNSEND_HashCDKeyByType; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_256 = &BNSEND_SendRawBytes; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_257 = &BNSEND_SendString; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_258 = &NET_SID_CLIENT_Send_0x33_GetFileTime; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_259 = &StaticInit_gpBNetNewsCache; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_260 = &StaticFini_gpBNetNewsCache; }
 
 D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x29_LogonResponse", ::Bnclient::BnSend::d2lua_ov_162, "npp");
 D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x3A_LogonResponse2", ::Bnclient::BnSend::d2lua_ov_163, "npp");
@@ -192,19 +193,20 @@ D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_HashCDKeyData", ::Bnclient::BnSend::d2lua
 D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_TransformCDKeyCharacter", ::Bnclient::BnSend::d2lua_ov_244, "vnpp");
 D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_NibbleToHexDigit", ::Bnclient::BnSend::d2lua_ov_245, "nn");
 D2LUA_OV_CHECK("Bnclient.BnSend.Unreferenced_0051dd20", ::Bnclient::BnSend::d2lua_ov_246, "nn");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_CalculateCDKeyChecksum", ::Bnclient::BnSend::d2lua_ov_247, "vpp");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_DecodeCDKeyString", ::Bnclient::BnSend::d2lua_ov_248, "npppp");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_DecodeCDKey26Char", ::Bnclient::BnSend::d2lua_ov_249, "npppp");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_PrepareCDKeyHash", ::Bnclient::BnSend::d2lua_ov_250, "nppnn");
-D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x42_CDKey3", ::Bnclient::BnSend::d2lua_ov_251, "n");
-D2LUA_OV_CHECK("Bnclient.BnSend.Unreferenced_0051e240", ::Bnclient::BnSend::d2lua_ov_252, "n");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_DecodeCDKeys", ::Bnclient::BnSend::d2lua_ov_253, "n");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_HashCDKeyByType", ::Bnclient::BnSend::d2lua_ov_254, "vpnn");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_SendRawBytes", ::Bnclient::BnSend::d2lua_ov_255, "npn");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_SendString", ::Bnclient::BnSend::d2lua_ov_256, "np");
-D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x33_GetFileTime", ::Bnclient::BnSend::d2lua_ov_257, "npn");
-D2LUA_OV_CHECK("Bnclient.BnSend.StaticInit_gpBNetNewsCache", ::Bnclient::BnSend::d2lua_ov_258, "v");
-D2LUA_OV_CHECK("Bnclient.BnSend.StaticFini_gpBNetNewsCache", ::Bnclient::BnSend::d2lua_ov_259, "v");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_LookupCDKeyChar", ::Bnclient::BnSend::d2lua_ov_247, "nn");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_CalculateCDKeyChecksum", ::Bnclient::BnSend::d2lua_ov_248, "vpp");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_DecodeCDKeyString", ::Bnclient::BnSend::d2lua_ov_249, "npppp");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_DecodeCDKey26Char", ::Bnclient::BnSend::d2lua_ov_250, "npppp");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_PrepareCDKeyHash", ::Bnclient::BnSend::d2lua_ov_251, "nppnn");
+D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x42_CDKey3", ::Bnclient::BnSend::d2lua_ov_252, "n");
+D2LUA_OV_CHECK("Bnclient.BnSend.Unreferenced_0051e240", ::Bnclient::BnSend::d2lua_ov_253, "n");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_DecodeCDKeys", ::Bnclient::BnSend::d2lua_ov_254, "n");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_HashCDKeyByType", ::Bnclient::BnSend::d2lua_ov_255, "vpnn");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_SendRawBytes", ::Bnclient::BnSend::d2lua_ov_256, "npn");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_SendString", ::Bnclient::BnSend::d2lua_ov_257, "np");
+D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x33_GetFileTime", ::Bnclient::BnSend::d2lua_ov_258, "npn");
+D2LUA_OV_CHECK("Bnclient.BnSend.StaticInit_gpBNetNewsCache", ::Bnclient::BnSend::d2lua_ov_259, "v");
+D2LUA_OV_CHECK("Bnclient.BnSend.StaticFini_gpBNetNewsCache", ::Bnclient::BnSend::d2lua_ov_260, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(162, "Bnclient.BnSend.NET_SID_CLIENT_Send_0x29_LogonResponse", ::Bnclient::BnSend::d2lua_ov_162, 4, "npp", "char|char"),
@@ -294,19 +296,20 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(244, "Bnclient.BnSend.BNNEWS_TransformCDKeyCharacter", ::Bnclient::BnSend::d2lua_ov_244, 4, "vnpp", "uint32_t|uint8_t"),
     D2LUA_OV(245, "Bnclient.BnSend.BNSEND_NibbleToHexDigit", ::Bnclient::BnSend::d2lua_ov_245, 4, "nn", ""),
     D2LUA_OV(246, "Bnclient.BnSend.Unreferenced_0051dd20", ::Bnclient::BnSend::d2lua_ov_246, 4, "nn", ""),
-    D2LUA_OV(247, "Bnclient.BnSend.BNSEND_CalculateCDKeyChecksum", ::Bnclient::BnSend::d2lua_ov_247, 4, "vpp", "char|uint32_t"),
-    D2LUA_OV(248, "Bnclient.BnSend.BNSEND_DecodeCDKeyString", ::Bnclient::BnSend::d2lua_ov_248, 4, "npppp", "uint32_t|uint32_t|char|uint32_t"),
-    D2LUA_OV(249, "Bnclient.BnSend.BNNEWS_DecodeCDKey26Char", ::Bnclient::BnSend::d2lua_ov_249, 4, "npppp", "char|uint32_t|uint32_t|uint16_t"),
-    D2LUA_OV(250, "Bnclient.BnSend.BNSEND_PrepareCDKeyHash", ::Bnclient::BnSend::d2lua_ov_250, 4, "nppnn", "D2CDKeyHashStrc|char"),
-    D2LUA_OV(251, "Bnclient.BnSend.NET_SID_CLIENT_Send_0x42_CDKey3", ::Bnclient::BnSend::d2lua_ov_251, 4, "n", ""),
-    D2LUA_OV(252, "Bnclient.BnSend.Unreferenced_0051e240", ::Bnclient::BnSend::d2lua_ov_252, 4, "n", ""),
-    D2LUA_OV(253, "Bnclient.BnSend.BNNEWS_DecodeCDKeys", ::Bnclient::BnSend::d2lua_ov_253, 4, "n", ""),
-    D2LUA_OV(254, "Bnclient.BnSend.BNSEND_HashCDKeyByType", ::Bnclient::BnSend::d2lua_ov_254, 4, "vpnn", "D2CDKeyHashStrc"),
-    D2LUA_OV(255, "Bnclient.BnSend.BNSEND_SendRawBytes", ::Bnclient::BnSend::d2lua_ov_255, 4, "npn", "void"),
-    D2LUA_OV(256, "Bnclient.BnSend.BNSEND_SendString", ::Bnclient::BnSend::d2lua_ov_256, 4, "np", "char"),
-    D2LUA_OV(257, "Bnclient.BnSend.NET_SID_CLIENT_Send_0x33_GetFileTime", ::Bnclient::BnSend::d2lua_ov_257, 4, "npn", "char"),
-    D2LUA_OV(258, "Bnclient.BnSend.StaticInit_gpBNetNewsCache", ::Bnclient::BnSend::d2lua_ov_258, 4, "v", ""),
-    D2LUA_OV(259, "Bnclient.BnSend.StaticFini_gpBNetNewsCache", ::Bnclient::BnSend::d2lua_ov_259, 4, "v", ""),
+    D2LUA_OV(247, "Bnclient.BnSend.BNSEND_LookupCDKeyChar", ::Bnclient::BnSend::d2lua_ov_247, 4, "nn", ""),
+    D2LUA_OV(248, "Bnclient.BnSend.BNSEND_CalculateCDKeyChecksum", ::Bnclient::BnSend::d2lua_ov_248, 4, "vpp", "char|uint32_t"),
+    D2LUA_OV(249, "Bnclient.BnSend.BNSEND_DecodeCDKeyString", ::Bnclient::BnSend::d2lua_ov_249, 4, "npppp", "uint32_t|uint32_t|char|uint32_t"),
+    D2LUA_OV(250, "Bnclient.BnSend.BNNEWS_DecodeCDKey26Char", ::Bnclient::BnSend::d2lua_ov_250, 4, "npppp", "char|uint32_t|uint32_t|uint16_t"),
+    D2LUA_OV(251, "Bnclient.BnSend.BNSEND_PrepareCDKeyHash", ::Bnclient::BnSend::d2lua_ov_251, 4, "nppnn", "D2CDKeyHashStrc|char"),
+    D2LUA_OV(252, "Bnclient.BnSend.NET_SID_CLIENT_Send_0x42_CDKey3", ::Bnclient::BnSend::d2lua_ov_252, 4, "n", ""),
+    D2LUA_OV(253, "Bnclient.BnSend.Unreferenced_0051e240", ::Bnclient::BnSend::d2lua_ov_253, 4, "n", ""),
+    D2LUA_OV(254, "Bnclient.BnSend.BNNEWS_DecodeCDKeys", ::Bnclient::BnSend::d2lua_ov_254, 4, "n", ""),
+    D2LUA_OV(255, "Bnclient.BnSend.BNSEND_HashCDKeyByType", ::Bnclient::BnSend::d2lua_ov_255, 4, "vpnn", "D2CDKeyHashStrc"),
+    D2LUA_OV(256, "Bnclient.BnSend.BNSEND_SendRawBytes", ::Bnclient::BnSend::d2lua_ov_256, 4, "npn", "void"),
+    D2LUA_OV(257, "Bnclient.BnSend.BNSEND_SendString", ::Bnclient::BnSend::d2lua_ov_257, 4, "np", "char"),
+    D2LUA_OV(258, "Bnclient.BnSend.NET_SID_CLIENT_Send_0x33_GetFileTime", ::Bnclient::BnSend::d2lua_ov_258, 4, "npn", "char"),
+    D2LUA_OV(259, "Bnclient.BnSend.StaticInit_gpBNetNewsCache", ::Bnclient::BnSend::d2lua_ov_259, 4, "v", ""),
+    D2LUA_OV(260, "Bnclient.BnSend.StaticFini_gpBNetNewsCache", ::Bnclient::BnSend::d2lua_ov_260, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Bnclient_BnSend = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

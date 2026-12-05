@@ -402,6 +402,19 @@ int32_t __fastcall Q32_FindBarricadeGroup(D2QuestDataStrc * pQuestData, D2UnitSt
     return -1;
 }
 
+// Bumps the kill count of the barricade group holding pUnit; five kills mark the group's prisoners dead.
+// 00588010 is the out-of-line copy, with no callers; Q32_Callback08_MonsterKilled expands it (Mac 0023b67e calls it).
+static inline void Q32_IncrementBarricadeGroupKills(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
+    const int32_t nGroupIndex = Q32_FindBarricadeGroup(pQuestData, pUnit);
+    if (nGroupIndex >= 0) {
+      D2QuestDataA5Q2Strc* pGroupData = pQuestData->pQuestSpecificData.pA5Q2;
+      pGroupData->anWussieKillCount[nGroupIndex]++;
+      if (pGroupData->anWussieKillCount[nGroupIndex] >= 5) {
+        pGroupData->abGroupWussiesKilled[nGroupIndex] = 1;
+      }
+    }
+}
+
 // Q32_Callback_08 (A5Q2 Rescue on Mount Arreat) -- state-handler slot[8], death/kill bookkeeping.
 // Fired on monster death. If the dead unit is a barricade (classId 0x1b2): toggle the room portal flag and
 // scan adjacent rooms for caged barbarian prisoners (classId 0x216) within collision range, registering their
@@ -437,14 +450,7 @@ void __fastcall Q32_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     } else {
       for (int i = 0; i < pA5Q2Data->nWussieMonsterCount; ++i) {
         if (D2Common::Units::GetGUIDInline(pQuestArgs->pTarget) == pA5Q2Data->anWussieMonsterGUIDs[i]) {
-          const int32_t nGroupIndex = Q32_FindBarricadeGroup(pQuestData, pQuestArgs->pTarget);
-          if (nGroupIndex >= 0) {
-            D2QuestDataA5Q2Strc* pGroupData = pQuestData->pQuestSpecificData.pA5Q2;
-            pGroupData->anWussieKillCount[nGroupIndex]++;
-            if (pGroupData->anWussieKillCount[nGroupIndex] >= 5) {
-              pGroupData->abGroupWussiesKilled[nGroupIndex] = 1;
-            }
-          }
+          Q32_IncrementBarricadeGroupKills(pQuestData, pQuestArgs->pTarget);
           return;
         }
       }
@@ -459,14 +465,7 @@ void __fastcall Q32_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, pQuestArgs->pPlayer, (::fpExecuteOnUnitFunction)Q32_SetCannotComplete);
     }
 
-    const int32_t nGroupIndex = Q32_FindBarricadeGroup(pQuestData, pQuestArgs->pTarget);
-    if (nGroupIndex >= 0) {
-      D2QuestDataA5Q2Strc* pGroupData = pQuestData->pQuestSpecificData.pA5Q2;
-      pGroupData->anWussieKillCount[nGroupIndex]++;
-      if (pGroupData->anWussieKillCount[nGroupIndex] >= 5) {
-        pGroupData->abGroupWussiesKilled[nGroupIndex] = 1;
-      }
-    }
+    Q32_IncrementBarricadeGroupKills(pQuestData, pQuestArgs->pTarget);
 }
 
 // Q32_Callback_03 (A5Q2 Rescue on Mount Arreat) -- state-handler slot[3], travel/dialog trigger.
@@ -1042,5 +1041,7 @@ void __fastcall Q32_OnWussieAllPrisonersFreed(::SGAMEDATA * pGame, D2UnitStrc * 
     pQuestData->nQuestPacketFlags = '\0';
     QUEST_SetStateAndBroadcast(pQuestData, 5, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
 }
+
+static void * keep_00588010 = (0 ? (Q32_IncrementBarricadeGroupKills(*(D2QuestDataStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }}}} // namespace D2Game::Quests::QUESTS::A5Q2

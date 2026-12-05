@@ -1889,8 +1889,9 @@ static int32_t __stdcall Unreferenced_0051dd20(char cHexDigit) {
     return cVar1 - 0x30;
 }
 
-// Calculates checksum byte for CD key validation. Uses lookup table at 0x006df238. Iterates through 8 pairs of hex characters, accumulating checksum as bit flags.
-static void BNSEND_CalculateCDKeyChecksum(char * szCDKey, uint32_t * pOutChecksum) {
+// The value of a CD-key character, -1 for a character a key cannot hold.
+// 0051dd40 is the out-of-line copy, with no callers; BNSEND_CalculateCDKeyChecksum expands it.
+static inline int BNSEND_LookupCDKeyChar(uint8_t chKey) {
     // Static local variables (originally global data)
     static uint8_t gaCDKeyCharLookup[256] = {
     0xff,
@@ -2149,14 +2150,19 @@ static void BNSEND_CalculateCDKeyChecksum(char * szCDKey, uint32_t * pOutChecksu
     0xff,
     0xff,
     0xff
-}; D2_STATIC_GUARD(gaCDKeyCharLookup, "Bnclient::BnSend::BNSEND_CalculateCDKeyChecksum::gaCDKeyCharLookup");
+}; D2_STATIC_GUARD(gaCDKeyCharLookup, "Bnclient::BnSend::BNSEND_LookupCDKeyChar::gaCDKeyCharLookup");
 
+    return (char)gaCDKeyCharLookup[chKey];
+}
+
+// Calculates checksum byte for CD key validation. Uses lookup table at 0x006df238. Iterates through 8 pairs of hex characters, accumulating checksum as bit flags.
+static void BNSEND_CalculateCDKeyChecksum(char * szCDKey, uint32_t * pOutChecksum) {
     uint32_t nBitFlag = 1;
     *pOutChecksum = 0;
     uint8_t* pKeyPair = (uint8_t*)(szCDKey + 1);
     int nPairCount = 8;
     do {
-      uint32_t nByteVal = (char)gaCDKeyCharLookup[pKeyPair[-1]] * 0x18 + (char)gaCDKeyCharLookup[*pKeyPair];
+      uint32_t nByteVal = BNSEND_LookupCDKeyChar(pKeyPair[-1]) * 0x18 + BNSEND_LookupCDKeyChar(*pKeyPair);
       if (nByteVal >= 0x100) {
         nByteVal -= 0x100;
         *pOutChecksum |= nBitFlag;
@@ -2437,5 +2443,7 @@ static void * keep_0051dc70 = (0 ? (BNSEND_GetTime32(*(__time32_t * *)0), (void 
 static void * keep_0051dcd0 = (0 ? (BNNEWS_TransformCDKeyCharacter(*(int *)0, *(uint32_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 static void * keep_0051dd10 = (0 ? (BNSEND_NibbleToHexDigit(*(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0051dd20 = (0 ? (Unreferenced_0051dd20(*(char *)0), (void *)0) : (void *)0);
+
+static void * keep_0051dd40 = (0 ? (BNSEND_LookupCDKeyChar(*(uint8_t *)0), (void *)0) : (void *)0);
 
 }} // namespace Bnclient::BnSend

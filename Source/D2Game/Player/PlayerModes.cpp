@@ -148,6 +148,14 @@
 
 namespace D2Game::PLAYER::PlayerModes {
 
+// Sets the skill a player starts once it reaches its target.
+// 0057ed50 is the out-of-line copy, with no callers; PLRMODES_StartModeID expands it (the Mac too).
+D2_INLINE void __fastcall PLRMODES_SetQueuedSkill(D2UnitStrc * pUnit, uint32_t eSkill) {
+    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+      pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = eSkill;
+    }
+}
+
 int32_t __fastcall PLRMODES_ModeCallback_DeathDead_Unref_0053b210(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
     return 1;
 }
@@ -1566,13 +1574,9 @@ void __fastcall PLRMODES_StartModeID(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     if (!(_bCanInterrupt && (bSkipCancelAttempt || (nCancelResult = PLRMODES_TryCancelModeAndMoveToLocation(pGame, pUnit, nModeIndex, 1, pSkill) , nCancelResult != 0)))) {
       return;
     }
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {
-      if (pUnit->pUnitData.pUnitDataPlayer) {
-        pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
-      }
-      if (pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-        pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
-      }
+    PLRMODES_SetQueuedSkill(pUnit, 0);
+    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+      pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
     }
 
     /* FARPROC lpfn for IsBadCodePtr */ _bCanInterrupt = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[nModeIndex].pfnStartMode);

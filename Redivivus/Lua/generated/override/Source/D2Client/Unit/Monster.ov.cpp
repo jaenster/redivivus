@@ -4,135 +4,135 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4351 = &MONSTER_GetNameModifierStringId; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4352 = &MONSTER_SetMonStatsTxtAndType; }
-namespace D2Client { constexpr auto d2lua_ov_4353 = &MONSTER_FreeMonsterPath; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4354 = &GetMonsterAi; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4355 = static_cast<int32_t (__fastcall *)(D2UnitStrc *)>(&GetOwnerGUID); }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4356 = &SetOwnerGUID; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4357 = &MONSTER_GetAiDataPtr; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4358 = &Unreferenced_004ae190; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4359 = &MONSTER_GetNecroPetGUID; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4360 = &MONSTER_ResetToNeutralFacingTarget; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4361 = &MONSTER_InitLightMap; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4362 = &IsMonsterChampion; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4363 = &IsMonsterGhostly; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4364 = &IsMonsterUnique; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4365 = &IsMonsterMinion; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4366 = &IsMonsterSuperUnique; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4367 = &MONSTER_ExplodeOwnerMissile; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4368 = &MONSTER_SpawnRandomAttachedMissile; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4369 = &MONSTER_InitSpecialMonster; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4370 = &MONSTER_CheckCatapultFiringPosition; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4371 = &MONSTER_InitMonsterUnit; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4372 = &FreeMonster; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4373 = &MONSTER_TransformToClassId; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4374 = &MONSTER_SpawnFetishMissileSpread; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4375 = &MONSTER_CastMissileAtTarget; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4376 = &MONSTER_GetAnimModeDataEntry; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4377 = &MONSTER_ProcessSkillAnimation; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4378 = &MONSTER_HandleSkillAnimEnd; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4379 = &MONSTER_SpawnBloodParticles; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4380 = &MONSTER_PreloadSequenceAnimations; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4381 = &MONSTER_IsModeMoveFlagSet; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4382 = &MONSTER_SpawnDeathEffectMissiles; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4383 = &MONSTER_HandleBurrowTransition; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4384 = &MonsterMessage; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4385 = &Unreferenced_004b1030; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4386 = &NPCMENU_ParseSpeechData; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4387 = &MERC_InitializeFromPacket; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4388 = &MONSTER_CanBeConverted; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4389 = &CMONSTERS_SetSpawnerMonsterClass; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4390 = &CLIENT_UpdateMonsterAnimByMode; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4391 = &CLIENT_UpdateUnitNameplate; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4392 = &StaticInit_gnMonsterUniqueNameBuffer; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4358 = &MONSTER_GetNameModifierStringId; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4359 = &MONSTER_SetMonStatsTxtAndType; }
+namespace D2Client { constexpr auto d2lua_ov_4360 = &MONSTER_FreeMonsterPath; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4361 = &GetMonsterAi; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4362 = static_cast<int32_t (__fastcall *)(D2UnitStrc *)>(&GetOwnerGUID); }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4363 = &SetOwnerGUID; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4364 = &MONSTER_GetAiDataPtr; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4365 = &Unreferenced_004ae190; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4366 = &MONSTER_GetNecroPetGUID; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4367 = &MONSTER_ResetToNeutralFacingTarget; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4368 = &MONSTER_InitLightMap; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4369 = &IsMonsterChampion; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4370 = &IsMonsterGhostly; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4371 = &IsMonsterUnique; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4372 = &IsMonsterMinion; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4373 = &IsMonsterSuperUnique; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4374 = &MONSTER_ExplodeOwnerMissile; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4375 = &MONSTER_SpawnRandomAttachedMissile; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4376 = &MONSTER_InitSpecialMonster; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4377 = &MONSTER_CheckCatapultFiringPosition; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4378 = &MONSTER_InitMonsterUnit; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4379 = &FreeMonster; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4380 = &MONSTER_TransformToClassId; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4381 = &MONSTER_SpawnFetishMissileSpread; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4382 = &MONSTER_CastMissileAtTarget; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4383 = &MONSTER_GetAnimModeDataEntry; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4384 = &MONSTER_ProcessSkillAnimation; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4385 = &MONSTER_HandleSkillAnimEnd; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4386 = &MONSTER_SpawnBloodParticles; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4387 = &MONSTER_PreloadSequenceAnimations; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4388 = &MONSTER_IsModeMoveFlagSet; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4389 = &MONSTER_SpawnDeathEffectMissiles; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4390 = &MONSTER_HandleBurrowTransition; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4391 = &MonsterMessage; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4392 = &Unreferenced_004b1030; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4393 = &NPCMENU_ParseSpeechData; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4394 = &MERC_InitializeFromPacket; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4395 = &MONSTER_CanBeConverted; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4396 = &CMONSTERS_SetSpawnerMonsterClass; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4397 = &CLIENT_UpdateMonsterAnimByMode; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4398 = &CLIENT_UpdateUnitNameplate; }
+namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4399 = &StaticInit_gnMonsterUniqueNameBuffer; }
 
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_GetNameModifierStringId", ::D2Client::UNIT::Monster::d2lua_ov_4351, "nwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_SetMonStatsTxtAndType", ::D2Client::UNIT::Monster::d2lua_ov_4352, "vwn");
-D2LUA_OV_CHECK("D2Client.MONSTER_FreeMonsterPath", ::D2Client::d2lua_ov_4353, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.GetMonsterAi", ::D2Client::UNIT::Monster::d2lua_ov_4354, "pw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.GetOwnerGUID", ::D2Client::UNIT::Monster::d2lua_ov_4355, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.SetOwnerGUID", ::D2Client::UNIT::Monster::d2lua_ov_4356, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_GetAiDataPtr", ::D2Client::UNIT::Monster::d2lua_ov_4357, "pw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.Unreferenced_004ae190", ::D2Client::UNIT::Monster::d2lua_ov_4358, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_GetNecroPetGUID", ::D2Client::UNIT::Monster::d2lua_ov_4359, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_ResetToNeutralFacingTarget", ::D2Client::UNIT::Monster::d2lua_ov_4360, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_InitLightMap", ::D2Client::UNIT::Monster::d2lua_ov_4361, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.IsMonsterChampion", ::D2Client::UNIT::Monster::d2lua_ov_4362, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.IsMonsterGhostly", ::D2Client::UNIT::Monster::d2lua_ov_4363, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.IsMonsterUnique", ::D2Client::UNIT::Monster::d2lua_ov_4364, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.IsMonsterMinion", ::D2Client::UNIT::Monster::d2lua_ov_4365, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.IsMonsterSuperUnique", ::D2Client::UNIT::Monster::d2lua_ov_4366, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_ExplodeOwnerMissile", ::D2Client::UNIT::Monster::d2lua_ov_4367, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_SpawnRandomAttachedMissile", ::D2Client::UNIT::Monster::d2lua_ov_4368, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_InitSpecialMonster", ::D2Client::UNIT::Monster::d2lua_ov_4369, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_CheckCatapultFiringPosition", ::D2Client::UNIT::Monster::d2lua_ov_4370, "nwwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_InitMonsterUnit", ::D2Client::UNIT::Monster::d2lua_ov_4371, "vwpnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.FreeMonster", ::D2Client::UNIT::Monster::d2lua_ov_4372, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_TransformToClassId", ::D2Client::UNIT::Monster::d2lua_ov_4373, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_SpawnFetishMissileSpread", ::D2Client::UNIT::Monster::d2lua_ov_4374, "vwnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_CastMissileAtTarget", ::D2Client::UNIT::Monster::d2lua_ov_4375, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_GetAnimModeDataEntry", ::D2Client::UNIT::Monster::d2lua_ov_4376, "pw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_ProcessSkillAnimation", ::D2Client::UNIT::Monster::d2lua_ov_4377, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_HandleSkillAnimEnd", ::D2Client::UNIT::Monster::d2lua_ov_4378, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_SpawnBloodParticles", ::D2Client::UNIT::Monster::d2lua_ov_4379, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_PreloadSequenceAnimations", ::D2Client::UNIT::Monster::d2lua_ov_4380, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_IsModeMoveFlagSet", ::D2Client::UNIT::Monster::d2lua_ov_4381, "nwp");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_SpawnDeathEffectMissiles", ::D2Client::UNIT::Monster::d2lua_ov_4382, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_HandleBurrowTransition", ::D2Client::UNIT::Monster::d2lua_ov_4383, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MonsterMessage", ::D2Client::UNIT::Monster::d2lua_ov_4384, "vnwp");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.Unreferenced_004b1030", ::D2Client::UNIT::Monster::d2lua_ov_4385, "ww");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.NPCMENU_ParseSpeechData", ::D2Client::UNIT::Monster::d2lua_ov_4386, "nwpp");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MERC_InitializeFromPacket", ::D2Client::UNIT::Monster::d2lua_ov_4387, "vwp");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_CanBeConverted", ::D2Client::UNIT::Monster::d2lua_ov_4388, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.CMONSTERS_SetSpawnerMonsterClass", ::D2Client::UNIT::Monster::d2lua_ov_4389, "vp");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.CLIENT_UpdateMonsterAnimByMode", ::D2Client::UNIT::Monster::d2lua_ov_4390, "nwp");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.CLIENT_UpdateUnitNameplate", ::D2Client::UNIT::Monster::d2lua_ov_4391, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.StaticInit_gnMonsterUniqueNameBuffer", ::D2Client::UNIT::Monster::d2lua_ov_4392, "v");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_GetNameModifierStringId", ::D2Client::UNIT::Monster::d2lua_ov_4358, "nwn");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_SetMonStatsTxtAndType", ::D2Client::UNIT::Monster::d2lua_ov_4359, "vwn");
+D2LUA_OV_CHECK("D2Client.MONSTER_FreeMonsterPath", ::D2Client::d2lua_ov_4360, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.GetMonsterAi", ::D2Client::UNIT::Monster::d2lua_ov_4361, "pw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.GetOwnerGUID", ::D2Client::UNIT::Monster::d2lua_ov_4362, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.SetOwnerGUID", ::D2Client::UNIT::Monster::d2lua_ov_4363, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_GetAiDataPtr", ::D2Client::UNIT::Monster::d2lua_ov_4364, "pw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.Unreferenced_004ae190", ::D2Client::UNIT::Monster::d2lua_ov_4365, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_GetNecroPetGUID", ::D2Client::UNIT::Monster::d2lua_ov_4366, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_ResetToNeutralFacingTarget", ::D2Client::UNIT::Monster::d2lua_ov_4367, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_InitLightMap", ::D2Client::UNIT::Monster::d2lua_ov_4368, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.IsMonsterChampion", ::D2Client::UNIT::Monster::d2lua_ov_4369, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.IsMonsterGhostly", ::D2Client::UNIT::Monster::d2lua_ov_4370, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.IsMonsterUnique", ::D2Client::UNIT::Monster::d2lua_ov_4371, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.IsMonsterMinion", ::D2Client::UNIT::Monster::d2lua_ov_4372, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.IsMonsterSuperUnique", ::D2Client::UNIT::Monster::d2lua_ov_4373, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_ExplodeOwnerMissile", ::D2Client::UNIT::Monster::d2lua_ov_4374, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_SpawnRandomAttachedMissile", ::D2Client::UNIT::Monster::d2lua_ov_4375, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_InitSpecialMonster", ::D2Client::UNIT::Monster::d2lua_ov_4376, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_CheckCatapultFiringPosition", ::D2Client::UNIT::Monster::d2lua_ov_4377, "nwwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_InitMonsterUnit", ::D2Client::UNIT::Monster::d2lua_ov_4378, "vwpnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.FreeMonster", ::D2Client::UNIT::Monster::d2lua_ov_4379, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_TransformToClassId", ::D2Client::UNIT::Monster::d2lua_ov_4380, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_SpawnFetishMissileSpread", ::D2Client::UNIT::Monster::d2lua_ov_4381, "vwnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_CastMissileAtTarget", ::D2Client::UNIT::Monster::d2lua_ov_4382, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_GetAnimModeDataEntry", ::D2Client::UNIT::Monster::d2lua_ov_4383, "pw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_ProcessSkillAnimation", ::D2Client::UNIT::Monster::d2lua_ov_4384, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_HandleSkillAnimEnd", ::D2Client::UNIT::Monster::d2lua_ov_4385, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_SpawnBloodParticles", ::D2Client::UNIT::Monster::d2lua_ov_4386, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_PreloadSequenceAnimations", ::D2Client::UNIT::Monster::d2lua_ov_4387, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_IsModeMoveFlagSet", ::D2Client::UNIT::Monster::d2lua_ov_4388, "nwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_SpawnDeathEffectMissiles", ::D2Client::UNIT::Monster::d2lua_ov_4389, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_HandleBurrowTransition", ::D2Client::UNIT::Monster::d2lua_ov_4390, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MonsterMessage", ::D2Client::UNIT::Monster::d2lua_ov_4391, "vnwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.Unreferenced_004b1030", ::D2Client::UNIT::Monster::d2lua_ov_4392, "ww");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.NPCMENU_ParseSpeechData", ::D2Client::UNIT::Monster::d2lua_ov_4393, "nwpp");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MERC_InitializeFromPacket", ::D2Client::UNIT::Monster::d2lua_ov_4394, "vwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_CanBeConverted", ::D2Client::UNIT::Monster::d2lua_ov_4395, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.CMONSTERS_SetSpawnerMonsterClass", ::D2Client::UNIT::Monster::d2lua_ov_4396, "vp");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.CLIENT_UpdateMonsterAnimByMode", ::D2Client::UNIT::Monster::d2lua_ov_4397, "nwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.CLIENT_UpdateUnitNameplate", ::D2Client::UNIT::Monster::d2lua_ov_4398, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Monster.StaticInit_gnMonsterUniqueNameBuffer", ::D2Client::UNIT::Monster::d2lua_ov_4399, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4351, "D2Client.UNIT.Monster.MONSTER_GetNameModifierStringId", ::D2Client::UNIT::Monster::d2lua_ov_4351, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(4352, "D2Client.UNIT.Monster.MONSTER_SetMonStatsTxtAndType", ::D2Client::UNIT::Monster::d2lua_ov_4352, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4353, "D2Client.MONSTER_FreeMonsterPath", ::D2Client::d2lua_ov_4353, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4354, "D2Client.UNIT.Monster.GetMonsterAi", ::D2Client::UNIT::Monster::d2lua_ov_4354, 4, "pw", "int32_t|D2UnitStrc"),
-    D2LUA_OV(4355, "D2Client.UNIT.Monster.GetOwnerGUID", ::D2Client::UNIT::Monster::d2lua_ov_4355, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4356, "D2Client.UNIT.Monster.SetOwnerGUID", ::D2Client::UNIT::Monster::d2lua_ov_4356, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4357, "D2Client.UNIT.Monster.MONSTER_GetAiDataPtr", ::D2Client::UNIT::Monster::d2lua_ov_4357, 4, "pw", "int|D2UnitStrc"),
-    D2LUA_OV(4358, "D2Client.UNIT.Monster.Unreferenced_004ae190", ::D2Client::UNIT::Monster::d2lua_ov_4358, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4359, "D2Client.UNIT.Monster.MONSTER_GetNecroPetGUID", ::D2Client::UNIT::Monster::d2lua_ov_4359, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4360, "D2Client.UNIT.Monster.MONSTER_ResetToNeutralFacingTarget", ::D2Client::UNIT::Monster::d2lua_ov_4360, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4361, "D2Client.UNIT.Monster.MONSTER_InitLightMap", ::D2Client::UNIT::Monster::d2lua_ov_4361, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4362, "D2Client.UNIT.Monster.IsMonsterChampion", ::D2Client::UNIT::Monster::d2lua_ov_4362, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4363, "D2Client.UNIT.Monster.IsMonsterGhostly", ::D2Client::UNIT::Monster::d2lua_ov_4363, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4364, "D2Client.UNIT.Monster.IsMonsterUnique", ::D2Client::UNIT::Monster::d2lua_ov_4364, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4365, "D2Client.UNIT.Monster.IsMonsterMinion", ::D2Client::UNIT::Monster::d2lua_ov_4365, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4366, "D2Client.UNIT.Monster.IsMonsterSuperUnique", ::D2Client::UNIT::Monster::d2lua_ov_4366, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4367, "D2Client.UNIT.Monster.MONSTER_ExplodeOwnerMissile", ::D2Client::UNIT::Monster::d2lua_ov_4367, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4368, "D2Client.UNIT.Monster.MONSTER_SpawnRandomAttachedMissile", ::D2Client::UNIT::Monster::d2lua_ov_4368, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4369, "D2Client.UNIT.Monster.MONSTER_InitSpecialMonster", ::D2Client::UNIT::Monster::d2lua_ov_4369, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4370, "D2Client.UNIT.Monster.MONSTER_CheckCatapultFiringPosition", ::D2Client::UNIT::Monster::d2lua_ov_4370, 4, "nwwnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4371, "D2Client.UNIT.Monster.MONSTER_InitMonsterUnit", ::D2Client::UNIT::Monster::d2lua_ov_4371, 4, "vwpnnnn", "D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(4372, "D2Client.UNIT.Monster.FreeMonster", ::D2Client::UNIT::Monster::d2lua_ov_4372, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4373, "D2Client.UNIT.Monster.MONSTER_TransformToClassId", ::D2Client::UNIT::Monster::d2lua_ov_4373, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4374, "D2Client.UNIT.Monster.MONSTER_SpawnFetishMissileSpread", ::D2Client::UNIT::Monster::d2lua_ov_4374, 4, "vwnnn", "D2UnitStrc"),
-    D2LUA_OV(4375, "D2Client.UNIT.Monster.MONSTER_CastMissileAtTarget", ::D2Client::UNIT::Monster::d2lua_ov_4375, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4376, "D2Client.UNIT.Monster.MONSTER_GetAnimModeDataEntry", ::D2Client::UNIT::Monster::d2lua_ov_4376, 4, "pw", "D2ClientMonAnimModeEntryStrc|D2UnitStrc"),
-    D2LUA_OV(4377, "D2Client.UNIT.Monster.MONSTER_ProcessSkillAnimation", ::D2Client::UNIT::Monster::d2lua_ov_4377, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4378, "D2Client.UNIT.Monster.MONSTER_HandleSkillAnimEnd", ::D2Client::UNIT::Monster::d2lua_ov_4378, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4379, "D2Client.UNIT.Monster.MONSTER_SpawnBloodParticles", ::D2Client::UNIT::Monster::d2lua_ov_4379, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4380, "D2Client.UNIT.Monster.MONSTER_PreloadSequenceAnimations", ::D2Client::UNIT::Monster::d2lua_ov_4380, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4381, "D2Client.UNIT.Monster.MONSTER_IsModeMoveFlagSet", ::D2Client::UNIT::Monster::d2lua_ov_4381, 4, "nwp", "D2UnitStrc|D2MonMsgAnimModeStrc"),
-    D2LUA_OV(4382, "D2Client.UNIT.Monster.MONSTER_SpawnDeathEffectMissiles", ::D2Client::UNIT::Monster::d2lua_ov_4382, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4383, "D2Client.UNIT.Monster.MONSTER_HandleBurrowTransition", ::D2Client::UNIT::Monster::d2lua_ov_4383, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4384, "D2Client.UNIT.Monster.MonsterMessage", ::D2Client::UNIT::Monster::d2lua_ov_4384, 4, "vnwp", "D2UnitStrc|D2ServerMessageHandleStrc"),
-    D2LUA_OV(4385, "D2Client.UNIT.Monster.Unreferenced_004b1030", ::D2Client::UNIT::Monster::d2lua_ov_4385, 4, "ww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4386, "D2Client.UNIT.Monster.NPCMENU_ParseSpeechData", ::D2Client::UNIT::Monster::d2lua_ov_4386, 4, "nwpp", "D2UnitStrc|uint8_t|int"),
-    D2LUA_OV(4387, "D2Client.UNIT.Monster.MERC_InitializeFromPacket", ::D2Client::UNIT::Monster::d2lua_ov_4387, 4, "vwp", "D2UnitStrc|D2MercInitArgStrc"),
-    D2LUA_OV(4388, "D2Client.UNIT.Monster.MONSTER_CanBeConverted", ::D2Client::UNIT::Monster::d2lua_ov_4388, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4389, "D2Client.UNIT.Monster.CMONSTERS_SetSpawnerMonsterClass", ::D2Client::UNIT::Monster::d2lua_ov_4389, 4, "vp", "D2GSPacketSrv0x98"),
-    D2LUA_OV(4390, "D2Client.UNIT.Monster.CLIENT_UpdateMonsterAnimByMode", ::D2Client::UNIT::Monster::d2lua_ov_4390, 4, "nwp", "D2UnitStrc|D2ClientMonAnimModeEntryStrc"),
-    D2LUA_OV(4391, "D2Client.UNIT.Monster.CLIENT_UpdateUnitNameplate", ::D2Client::UNIT::Monster::d2lua_ov_4391, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4392, "D2Client.UNIT.Monster.StaticInit_gnMonsterUniqueNameBuffer", ::D2Client::UNIT::Monster::d2lua_ov_4392, 4, "v", ""),
+    D2LUA_OV(4358, "D2Client.UNIT.Monster.MONSTER_GetNameModifierStringId", ::D2Client::UNIT::Monster::d2lua_ov_4358, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(4359, "D2Client.UNIT.Monster.MONSTER_SetMonStatsTxtAndType", ::D2Client::UNIT::Monster::d2lua_ov_4359, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4360, "D2Client.MONSTER_FreeMonsterPath", ::D2Client::d2lua_ov_4360, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4361, "D2Client.UNIT.Monster.GetMonsterAi", ::D2Client::UNIT::Monster::d2lua_ov_4361, 4, "pw", "int32_t|D2UnitStrc"),
+    D2LUA_OV(4362, "D2Client.UNIT.Monster.GetOwnerGUID", ::D2Client::UNIT::Monster::d2lua_ov_4362, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4363, "D2Client.UNIT.Monster.SetOwnerGUID", ::D2Client::UNIT::Monster::d2lua_ov_4363, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4364, "D2Client.UNIT.Monster.MONSTER_GetAiDataPtr", ::D2Client::UNIT::Monster::d2lua_ov_4364, 4, "pw", "int|D2UnitStrc"),
+    D2LUA_OV(4365, "D2Client.UNIT.Monster.Unreferenced_004ae190", ::D2Client::UNIT::Monster::d2lua_ov_4365, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4366, "D2Client.UNIT.Monster.MONSTER_GetNecroPetGUID", ::D2Client::UNIT::Monster::d2lua_ov_4366, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4367, "D2Client.UNIT.Monster.MONSTER_ResetToNeutralFacingTarget", ::D2Client::UNIT::Monster::d2lua_ov_4367, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4368, "D2Client.UNIT.Monster.MONSTER_InitLightMap", ::D2Client::UNIT::Monster::d2lua_ov_4368, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4369, "D2Client.UNIT.Monster.IsMonsterChampion", ::D2Client::UNIT::Monster::d2lua_ov_4369, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4370, "D2Client.UNIT.Monster.IsMonsterGhostly", ::D2Client::UNIT::Monster::d2lua_ov_4370, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4371, "D2Client.UNIT.Monster.IsMonsterUnique", ::D2Client::UNIT::Monster::d2lua_ov_4371, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4372, "D2Client.UNIT.Monster.IsMonsterMinion", ::D2Client::UNIT::Monster::d2lua_ov_4372, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4373, "D2Client.UNIT.Monster.IsMonsterSuperUnique", ::D2Client::UNIT::Monster::d2lua_ov_4373, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4374, "D2Client.UNIT.Monster.MONSTER_ExplodeOwnerMissile", ::D2Client::UNIT::Monster::d2lua_ov_4374, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4375, "D2Client.UNIT.Monster.MONSTER_SpawnRandomAttachedMissile", ::D2Client::UNIT::Monster::d2lua_ov_4375, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4376, "D2Client.UNIT.Monster.MONSTER_InitSpecialMonster", ::D2Client::UNIT::Monster::d2lua_ov_4376, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4377, "D2Client.UNIT.Monster.MONSTER_CheckCatapultFiringPosition", ::D2Client::UNIT::Monster::d2lua_ov_4377, 4, "nwwnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4378, "D2Client.UNIT.Monster.MONSTER_InitMonsterUnit", ::D2Client::UNIT::Monster::d2lua_ov_4378, 4, "vwpnnnn", "D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(4379, "D2Client.UNIT.Monster.FreeMonster", ::D2Client::UNIT::Monster::d2lua_ov_4379, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4380, "D2Client.UNIT.Monster.MONSTER_TransformToClassId", ::D2Client::UNIT::Monster::d2lua_ov_4380, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4381, "D2Client.UNIT.Monster.MONSTER_SpawnFetishMissileSpread", ::D2Client::UNIT::Monster::d2lua_ov_4381, 4, "vwnnn", "D2UnitStrc"),
+    D2LUA_OV(4382, "D2Client.UNIT.Monster.MONSTER_CastMissileAtTarget", ::D2Client::UNIT::Monster::d2lua_ov_4382, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4383, "D2Client.UNIT.Monster.MONSTER_GetAnimModeDataEntry", ::D2Client::UNIT::Monster::d2lua_ov_4383, 4, "pw", "D2ClientMonAnimModeEntryStrc|D2UnitStrc"),
+    D2LUA_OV(4384, "D2Client.UNIT.Monster.MONSTER_ProcessSkillAnimation", ::D2Client::UNIT::Monster::d2lua_ov_4384, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4385, "D2Client.UNIT.Monster.MONSTER_HandleSkillAnimEnd", ::D2Client::UNIT::Monster::d2lua_ov_4385, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4386, "D2Client.UNIT.Monster.MONSTER_SpawnBloodParticles", ::D2Client::UNIT::Monster::d2lua_ov_4386, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4387, "D2Client.UNIT.Monster.MONSTER_PreloadSequenceAnimations", ::D2Client::UNIT::Monster::d2lua_ov_4387, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4388, "D2Client.UNIT.Monster.MONSTER_IsModeMoveFlagSet", ::D2Client::UNIT::Monster::d2lua_ov_4388, 4, "nwp", "D2UnitStrc|D2MonMsgAnimModeStrc"),
+    D2LUA_OV(4389, "D2Client.UNIT.Monster.MONSTER_SpawnDeathEffectMissiles", ::D2Client::UNIT::Monster::d2lua_ov_4389, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4390, "D2Client.UNIT.Monster.MONSTER_HandleBurrowTransition", ::D2Client::UNIT::Monster::d2lua_ov_4390, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4391, "D2Client.UNIT.Monster.MonsterMessage", ::D2Client::UNIT::Monster::d2lua_ov_4391, 4, "vnwp", "D2UnitStrc|D2ServerMessageHandleStrc"),
+    D2LUA_OV(4392, "D2Client.UNIT.Monster.Unreferenced_004b1030", ::D2Client::UNIT::Monster::d2lua_ov_4392, 4, "ww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4393, "D2Client.UNIT.Monster.NPCMENU_ParseSpeechData", ::D2Client::UNIT::Monster::d2lua_ov_4393, 4, "nwpp", "D2UnitStrc|uint8_t|int"),
+    D2LUA_OV(4394, "D2Client.UNIT.Monster.MERC_InitializeFromPacket", ::D2Client::UNIT::Monster::d2lua_ov_4394, 4, "vwp", "D2UnitStrc|D2MercInitArgStrc"),
+    D2LUA_OV(4395, "D2Client.UNIT.Monster.MONSTER_CanBeConverted", ::D2Client::UNIT::Monster::d2lua_ov_4395, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4396, "D2Client.UNIT.Monster.CMONSTERS_SetSpawnerMonsterClass", ::D2Client::UNIT::Monster::d2lua_ov_4396, 4, "vp", "D2GSPacketSrv0x98"),
+    D2LUA_OV(4397, "D2Client.UNIT.Monster.CLIENT_UpdateMonsterAnimByMode", ::D2Client::UNIT::Monster::d2lua_ov_4397, 4, "nwp", "D2UnitStrc|D2ClientMonAnimModeEntryStrc"),
+    D2LUA_OV(4398, "D2Client.UNIT.Monster.CLIENT_UpdateUnitNameplate", ::D2Client::UNIT::Monster::d2lua_ov_4398, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4399, "D2Client.UNIT.Monster.StaticInit_gnMonsterUniqueNameBuffer", ::D2Client::UNIT::Monster::d2lua_ov_4399, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Unit_Monster = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

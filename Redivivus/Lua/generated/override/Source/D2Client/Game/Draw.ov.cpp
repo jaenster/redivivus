@@ -4,18 +4,18 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1283 = &dFloorDraw; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1284 = &dInitWallDraw; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1285 = &DRAW_GetIntensityTableForMode; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1287 = &dFloorDraw; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1288 = &dInitWallDraw; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1289 = &DRAW_GetIntensityTableForMode; }
 
-D2LUA_OV_CHECK("D2Client.GAME.Draw.dFloorDraw", ::D2Client::GAME::Draw::d2lua_ov_1283, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.dInitWallDraw", ::D2Client::GAME::Draw::d2lua_ov_1284, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_GetIntensityTableForMode", ::D2Client::GAME::Draw::d2lua_ov_1285, "ppnp");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.dFloorDraw", ::D2Client::GAME::Draw::d2lua_ov_1287, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.dInitWallDraw", ::D2Client::GAME::Draw::d2lua_ov_1288, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_GetIntensityTableForMode", ::D2Client::GAME::Draw::d2lua_ov_1289, "ppnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1283, "D2Client.GAME.Draw.dFloorDraw", ::D2Client::GAME::Draw::d2lua_ov_1283, 4, "vp", "D2GameViewStrc"),
-    D2LUA_OV(1284, "D2Client.GAME.Draw.dInitWallDraw", ::D2Client::GAME::Draw::d2lua_ov_1284, 4, "v", ""),
-    D2LUA_OV(1285, "D2Client.GAME.Draw.DRAW_GetIntensityTableForMode", ::D2Client::GAME::Draw::d2lua_ov_1285, 4, "ppnp", "int32_t|int|int"),
+    D2LUA_OV(1287, "D2Client.GAME.Draw.dFloorDraw", ::D2Client::GAME::Draw::d2lua_ov_1287, 4, "vp", "D2GameViewStrc"),
+    D2LUA_OV(1288, "D2Client.GAME.Draw.dInitWallDraw", ::D2Client::GAME::Draw::d2lua_ov_1288, 4, "v", ""),
+    D2LUA_OV(1289, "D2Client.GAME.Draw.DRAW_GetIntensityTableForMode", ::D2Client::GAME::Draw::d2lua_ov_1289, 4, "ppnp", "int32_t|int|int"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Game_Draw = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

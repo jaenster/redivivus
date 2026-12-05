@@ -130,6 +130,13 @@ static int gnStatsAllocatedRooms;
 
 namespace D2Common { namespace DUNGEON { namespace Dungeon {
 
+// Restarts the room activation countdown: 5 updates on the client, 7 on the server.
+// 0061b170 is the out-of-line copy, with no callers; DRLGROOMEX_ActivateRoomEx and
+// DRLGROOMEX_UpdateClientRoomExActivation expand it.
+static inline void DRLGROOMEX_ResetActivationCountdown(D2DrlgStrc * pDrlg) {
+    pDrlg->nActivationCountdown = Drlg::DRLGACTMISC_CheckFlag0x1(pDrlg) ? 5 : 7;
+}
+
 // Initializes a RoomEx's runtime data: sets up near rooms and vis tiles if not already done, initializes grid cells, sets up tile data for DRLG type, rolls the room seed, and increments the actmisc activation counters.
 // 1.14d mac: 0014bd95
 static void DRLGROOMEX_InitRoomExData(D2PoolManagerStrc * pMemory, D2RoomExStrc * pRoomEx) {
@@ -200,11 +207,9 @@ void __fastcall DUNGEON_ActivationHandler0_SetRoomExPriority0(D2RoomExStrc * pRo
 void __fastcall DRLGROOMEX_ActivateRoomEx(D2RoomExStrc * pRoomEx) {
     D2DrlgStrc* pDrlg;
     if (!pRoomEx->pRoom && !(pRoomEx->eRoomExFlags & 0x100000U)) {
-      BOOL bIsClientSide;
       pDrlg = pRoomEx->pLevel->pDrlg;
       DRLGROOMEX_InitRoomExData(pDrlg->pMemoryPool, pRoomEx);
-      bIsClientSide = Drlg::DRLGACTMISC_CheckFlag0x1(pDrlg);
-      pDrlg->nActivationCountdown = bIsClientSide ? 0x5 : 0x7;
+      DRLGROOMEX_ResetActivationCountdown(pDrlg);
     }
     if (1 >= pRoomEx->fRoomStatus) {
       return;
@@ -535,7 +540,7 @@ void __stdcall DRLGROOMEX_UpdateClientRoomExActivation(D2DrlgStrc * pDrlg) {
 
     --pDrlg->nActivationCountdown;
     if (!pDrlg->nActivationCountdown) {
-      pDrlg->nActivationCountdown = Drlg::DRLGACTMISC_CheckFlag0x1(pDrlg) == 0 ? 7 : 5;
+      DRLGROOMEX_ResetActivationCountdown(pDrlg);
       if (!pDrlg->pActivationIterator || pDrlg->pActivationIterator->fRoomStatus != 2) {
         pDrlg->pActivationIterator = pDrlg->aSubA0[2].pStatusNext;
       }
@@ -659,6 +664,7 @@ static void __stdcall DRLGROOM_SetArreatSummitColors(D2DrlgEnvironmentStrc * pAm
 
 namespace D2Common { namespace DUNGEON { namespace Dungeon {
 
+static void * keep_0061b170 = (0 ? (DRLGROOMEX_ResetActivationCountdown(*(D2DrlgStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061b1d0 = (0 ? (DRLGROOMEX_UnlinkFromStatusListInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061b290 = (0 ? (DRLGROOMEX_SetPriority0(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061b2a0 = (0 ? (DRLGROOMEX_SetPriority1(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);

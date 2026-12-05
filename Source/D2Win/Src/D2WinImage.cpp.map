@@ -350,6 +350,34 @@
       ]
     },
     {
+      "name": "D2WINIMAGE_IsPointInHitArea",
+      "address": "004fd5a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004fd5a0"
+        }
+      ],
+      "namespace": "D2Win::Src::D2WinImage",
+      "calledFunctions": [
+        "D2WINIMAGE_IsPointInHitArea"
+      ],
+      "paramStorage": [
+        [
+          "pHitArea",
+          "EAX:4"
+        ],
+        [
+          "nX",
+          "ESI:4"
+        ],
+        [
+          "nY",
+          "EDI:4"
+        ]
+      ]
+    },
+    {
       "name": "Push",
       "address": "004fd5d0",
       "lines": [

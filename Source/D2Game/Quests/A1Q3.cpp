@@ -343,6 +343,12 @@ void __fastcall Q03_Callback04_ItemPickedUp(D2QuestDataStrc * pQuestData, D2Ques
     QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)Q03_NpcGossipHandler, 1);
 }
 
+// Arms the "Malus in hand" sub-state. 005919c0 is the out-of-line copy, with no callers;
+// Q03_Callback14_PlayerJoinedGame expands it, and the Mac (002199b1) expands it too.
+static inline void Q03_SetMalusInHandState(D2QuestDataStrc * pQuestData) {
+    pQuestData->nStateFlagPrev = 2;
+}
+
 // Q03_Callback_14 (A1Q3) — item-pickup hook (handler slot 0xe). When the player picks up the Horadric Malus ('hdm ') and the quest is in-progress (nStateFlag != 5): increment nQuestItemCount; if count>0 and bMalusTaken and nMalusMode==2, set nStateFlagPrev=2 (arm the "Malus in hand" sub-state). No quest-record writes.
 // 1.14d mac: 002199b1
 void __fastcall Q03_Callback14_PlayerJoinedGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
@@ -357,7 +363,7 @@ void __fastcall Q03_Callback14_PlayerJoinedGame(D2QuestDataStrc * pQuestData, D2
       return;
     }
 
-    pQuestData->nStateFlagPrev = 2;
+    Q03_SetMalusInHandState(pQuestData);
 }
 
 // Q03_Callback_09 (A1Q3) — item-drop/remove hook (handler slot 9). When the Malus leaves the player (and nStateFlag != 5): decrement nQuestItemCount; if it hits 0 and bMalusTaken and nMalusMode==2, broadcast state 3 via Q03_NpcGossipHandler. No quest-record writes.
@@ -702,5 +708,7 @@ void __fastcall Q03_InitData(D2QuestDataStrc * pQuestData) {
     pQuestSpecificData->nMalusMode = 0;
     QUESTGUID_SetPlayerCountToZero(&pQuestSpecificData->sQuestGUID);
 }
+
+static void * keep_005919c0 = (0 ? (Q03_SetMalusInHandState(*(D2QuestDataStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Quests::QUESTS::A1Q3

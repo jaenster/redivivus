@@ -4,6 +4,26 @@
   "file": "Source/D2Game/Monster/Ai/AiUtil.cpp",
   "functions": [
     {
+      "name": "MONSTER_GetSpawnCoordList",
+      "address": "005dc360",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005dc360"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTER_GetSpawnCoordList"
+      ],
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "GetDistance",
       "address": "005dc380",
       "lines": [

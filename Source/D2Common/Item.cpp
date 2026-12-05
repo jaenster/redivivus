@@ -18,9 +18,9 @@ static int gaSetItemBonusStates[6] = { 0xa5, 0xa6, 0xa7, 0xa8, 0xa9, 0xaa }; D2_
 
 namespace D2Common {
 
-// Enables/disables the partial-set-bonus states on a set item according to how many set pieces are currently equipped. Only acts on quality==5 (set) items whose setitems.txt addFunc is nonzero. For addFunc==1 it iterates the set's other members and toggles each gaSetItemBonusStates entry disabled/enabled via STATLIST_ToggleStateDisabled based on the corresponding bit in nEquippedMask (the equipped-pieces bitmask). For addFunc==2 it derives a piece count and enables the first N bonus states while disabling the rest. Returns 1 if a set-bonus update was applied, 0 otherwise.
-// 1.14d mac: 0017b3db
-BOOL __fastcall ITEM_UpdateSetItemStates(D2UnitStrc * pUnit, uint32_t nEquippedMask) {
+// The number of set pieces an equipped-pieces bitmask holds (0 for an out-of-range mask).
+// 00663a10 is the out-of-line copy, with no callers; ITEM_UpdateSetItemStates expands it (the Mac too).
+static inline int ITEM_CountSetPieces(uint32_t nEquippedMask) {
     // Static local variables (originally global data)
     static int gnItemQualityByBaseId[64] = {
     0x0,
@@ -87,8 +87,14 @@ BOOL __fastcall ITEM_UpdateSetItemStates(D2UnitStrc * pUnit, uint32_t nEquippedM
     0x5,
     0x5,
     0x6
-}; D2_STATIC_GUARD(gnItemQualityByBaseId, "D2Common::ITEM_UpdateSetItemStates::gnItemQualityByBaseId");
+}; D2_STATIC_GUARD(gnItemQualityByBaseId, "D2Common::ITEM_CountSetPieces::gnItemQualityByBaseId");
 
+    return nEquippedMask >= 0x40 ? 0 : gnItemQualityByBaseId[nEquippedMask];
+}
+
+// Enables/disables the partial-set-bonus states on a set item according to how many set pieces are currently equipped. Only acts on quality==5 (set) items whose setitems.txt addFunc is nonzero. For addFunc==1 it iterates the set's other members and toggles each gaSetItemBonusStates entry disabled/enabled via STATLIST_ToggleStateDisabled based on the corresponding bit in nEquippedMask (the equipped-pieces bitmask). For addFunc==2 it derives a piece count and enables the first N bonus states while disabling the rest. Returns 1 if a set-bonus update was applied, 0 otherwise.
+// 1.14d mac: 0017b3db
+BOOL __fastcall ITEM_UpdateSetItemStates(D2UnitStrc * pUnit, uint32_t nEquippedMask) {
     if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
       return FALSE;
     }
@@ -122,7 +128,7 @@ BOOL __fastcall ITEM_UpdateSetItemStates(D2UnitStrc * pUnit, uint32_t nEquippedM
         break;
       }
       case 2: {
-        int nCount = (nEquippedMask >= 0x40 ? 0 : gnItemQualityByBaseId[nEquippedMask]) - 1;
+        int nCount = ITEM_CountSetPieces(nEquippedMask) - 1;
         for (int i = 0; i < nCount; i++) {
           Stats::StatsEx::STATLIST_ToggleStateDisabled(pUnit, (eD2States)gaSetItemBonusStates[i], 0);
         }
@@ -246,5 +252,7 @@ BOOL __stdcall ITEM_ProcessSetItemEquip(D2UnitStrc * pUnit, D2UnitStrc * pUnit2,
     ITEM_ManageSetBonusStatList(pUnit, pUnit2, nEquipMode);
     return 1;
 }
+
+static void * keep_00663a10 = (0 ? (ITEM_CountSetPieces(*(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common

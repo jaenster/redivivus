@@ -42,18 +42,22 @@
 
 namespace D2Game::SKILLS::SkillEMonst {
 
-// 1.14d mac: 00276383
-void __fastcall SKILLEMONST_ApplyReflectedDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, D2DamageStrc * pCombatEntry) {
-    int nPercent;
+// The attacker's thorns percent against pUnit, an eighth of it against players and mercenaries.
+// 005d1080 is the out-of-line copy, with no callers; SKILLEMONST_ApplyReflectedDamage expands it (the Mac too).
+static inline int SKILLEMONST_GetThornsPercent(D2UnitStrc * pAttacker, D2UnitStrc * pUnit) {
     const int nThornsPercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pAttacker, UNITSTAT_thorns_percent, 0);
     if (nThornsPercent <= 0) {
-      return;
+      return 0;
     }
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER || D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit)) {
-      nPercent = (nThornsPercent + 4) / 8;
-    } else {
-      nPercent = nThornsPercent;
+    if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER) && !D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit)) {
+      return nThornsPercent;
     }
+    return (nThornsPercent + 4) / 8;
+}
+
+// 1.14d mac: 00276383
+void __fastcall SKILLEMONST_ApplyReflectedDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, D2DamageStrc * pCombatEntry) {
+    const int nPercent = SKILLEMONST_GetThornsPercent(pAttacker, pUnit);
     if (nPercent <= 0) {
       return;
     }
@@ -1311,5 +1315,7 @@ D2UnitStrc * __fastcall SKILLEMONST_FindNearbyCorpse(::SGAMEDATA * pGame, D2Unit
 
 static void * keep_005d1320 = (0 ? (SKILLEMONST_EndInfernoChannel(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_005d2b40 = (0 ? (Unreferenced_005d2b40(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+
+static void * keep_005d1080 = (0 ? (SKILLEMONST_GetThornsPercent(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::SKILLS::SkillEMonst
