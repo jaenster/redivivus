@@ -2392,6 +2392,23 @@ void __fastcall FreePendingDrlgDeletes(::SGAMEDATA * pGame) {
     } while (nActsLeft);
 }
 
+// Clears a player's or monster's target when it is pUnit.
+// 0053aa70 is the out-of-line copy, with no callers; MovementUpdateForClient expands it.
+static inline void CLIENTS_ClearTargetIfMatch(::SGAMEDATA * pGame, D2UnitStrc * pRoomUnit, D2UnitStrc * pUnit) {
+    switch (D2Common::Units::GetTypeInline(pRoomUnit)) {
+      case UNIT_PLAYER:
+        {
+          PLAYER::Player::PLAYER_ClearTargetIfMatch(pGame, pRoomUnit, pUnit);
+          break;
+        }
+      case UNIT_MONSTER:
+        {
+          Monster::MONSTER_ClearTargetIfMatch(pGame, pRoomUnit, pUnit);
+          break;
+        }
+    }
+}
+
 void __fastcall MovementUpdateForClient(::SGAMEDATA * pGame, D2RoomStrc * * ppRoom, D2UnitStrc * pUnit) {
     D2UnitStrc* pRoomUnit;
     if (!ppRoom) {
@@ -2400,18 +2417,7 @@ void __fastcall MovementUpdateForClient(::SGAMEDATA * pGame, D2RoomStrc * * ppRo
     }
 
     for (pRoomUnit = ((D2RoomStrc*)ppRoom)->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
-      switch (D2Common::Units::GetTypeInline(pRoomUnit)) {
-        case UNIT_PLAYER:
-          {
-            PLAYER::Player::PLAYER_ClearTargetIfMatch(pGame, pRoomUnit, pUnit);
-            break;
-          }
-        case UNIT_MONSTER:
-          {
-            Monster::MONSTER_ClearTargetIfMatch(pGame, pRoomUnit, pUnit);
-            break;
-          }
-      }
+      CLIENTS_ClearTargetIfMatch(pGame, pRoomUnit, pUnit);
     }
 }
 
@@ -2441,5 +2447,7 @@ void __stdcall ReturnVoid_Unref_0053c740(uint32_t dwParam) {
 static void * keep_00537ab0 = (0 ? (Unreferenced_00537ab0(*(D2RoomStrc * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00537b00 = (0 ? (CLIENT_UpdatePortalFlags(*(D2ClientStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0053a6a0 = (0 ? (CLIENT_SendRoomUnitUpdates(*(D2RoomStrc * *)0, *(D2ClientStrc * *)0), (void *)0) : (void *)0);
+
+static void * keep_0053aa70 = (0 ? (CLIENTS_ClearTargetIfMatch(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::GAME::Clients
