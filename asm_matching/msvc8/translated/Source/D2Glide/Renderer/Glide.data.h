@@ -149,7 +149,6 @@ extern uint8_t * gpGlideLightingTable;
 extern int gnGlidePerspectiveOriginX;
 extern int32_t gnGlidePerspectiveScale;
 extern int gnGlidePerspectiveOriginY;
-extern int32_t * gpPerspectiveLookupTable;
 extern uint8_t (*gpGlideSmackerTexBuf0)[32768];
 extern uint8_t (*gpGlideSmackerTexBuf1)[32768];
 extern uint32_t gnGlideSmackTex1StartAddr;
