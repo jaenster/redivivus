@@ -3283,7 +3283,7 @@ export interface NS_D2Client_UI_Inv<T extends Tier> {
     readonly "INPUT_WeaponSwap": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
     readonly "INV_CalcGridCellFromMouse": EngineFunction<(this: void, pUnit: U<T> | undefined, nMouseX: number, nMouseY: number, pnCol: P<T, "int32_t"> | undefined, pnRow: P<T, "int32_t"> | undefined, pGridLayout: P<T, "D2InventoryLayout"> | undefined) => void>;
     readonly "INV_CalcWeaponDamageRange": EngineFunction<(this: void, pUnit: U<T> | undefined, eMinDmgStat: number, eMaxDmgStat: number, pnOutMin: P<T, "int"> | undefined, pnOutMax: P<T, "int"> | undefined, pbOutModified: P<T, "int"> | undefined, pItem: U<T> | undefined) => void>;
-    readonly "INV_CanHirelingEquipItem": EngineFunction<(this: void, pUnit: U<T> | undefined, pItem: U<T> | undefined, pbSlotMatch: P<T, "bool"> | undefined) => number>;
+    readonly "INV_CanHirelingEquipItem": EngineFunction<(this: void, pUnit: U<T> | undefined, pItem: U<T> | undefined, pbSlotMatch: P<T, "int32_t"> | undefined) => number>;
     readonly "INV_CanReturnToShop": EngineFunction<(this: void) => number>;
     readonly "INV_CheckActionThrottle": EngineFunction<(this: void) => number>;
     readonly "INV_ClearItemDescPending": EngineFunction<(this: void) => void>;

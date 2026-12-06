@@ -196,51 +196,40 @@ int32_t __stdcall Read(D2BitBufferStrc * pBitBuffer, int32_t nSize) {
     0x0
 }; D2_STATIC_GUARD(gbGameSaveFileMarker, "Fog::BitBuffer::Read::gbGameSaveFileMarker");
 
-    uint8_t byMask;
-    uint32_t dwBitMask;
-    uint32_t nBitsAtPos;
-    int nBitShift;
-    D2BitBufferStrc* pBuf = pBitBuffer;
-    int nBitsThisStep = pBitBuffer->nCurrentPos * 8 - pBitBuffer->nBitsInBuffer + nSize + pBitBuffer->nBitsAtPos;
-    if (nBitsThisStep < 0) {
-      nBitsThisStep = 0;
+    int nOverflow = pBitBuffer->nBitsAtPos + nSize + 8 * pBitBuffer->nCurrentPos - pBitBuffer->nBitsInBuffer;
+    if (nOverflow < 0) {
+      nOverflow = 0;
     }
 
-    int nBitsRemaining = nSize - nBitsThisStep;
-    if (nBitsThisStep) {
+    nSize -= nOverflow;
+    if (nOverflow) {
       pBitBuffer->bEnd = 1;
     }
 
-    nSize = 0;
-    nBitShift = 0;
-    if (nBitsRemaining > 0) {
+    uint32_t nValue = 0;
+    uint32_t nShift = 0;
+    int nBitsLeft = nSize;
+    if (nBitsLeft > 0) {
       do {
-        uint8_t byCurrent;
-        nBitsThisStep = 8 - pBuf->nBitsAtPos;
-        if (nBitsThisStep > nBitsRemaining) {
-          nBitsThisStep = nBitsRemaining;
+        int nBitsThisStep = 8 - pBitBuffer->nBitsAtPos;
+        if (nBitsThisStep > nBitsLeft) {
+          nBitsThisStep = nBitsLeft;
         }
 
-        nBitsAtPos = pBuf->nBitsAtPos;
-        byCurrent = *pBuf->pBuffer; // steer-ok: generated form, kept as emitted
-        byMask = gbGameSaveFileMarker[nBitsAtPos]; // steer-ok: generated form, kept as emitted
-        dwBitMask = gdwBitBufferSeed[nBitsThisStep];
-        pBuf->nBitsAtPos = nBitsAtPos + nBitsThisStep;
-        nSize += ((uint8_t)((byMask & byCurrent) >> D2_SHIFT_COUNT(nBitsAtPos)) & dwBitMask) << D2_SHIFT_COUNT(nBitShift);
-        nBitsRemaining -= nBitsThisStep;
-        if (nBitsAtPos + nBitsThisStep == 8) {
-          pBuf->nCurrentPos++;
-          pBuf->pBuffer++;
-          pBuf->nBitsAtPos = 0;
+        const int nBitsAtPos = pBitBuffer->nBitsAtPos;
+        nValue += (gdwBitBufferSeed[nBitsThisStep] & ((uint8_t)(*pBitBuffer->pBuffer & gbGameSaveFileMarker[nBitsAtPos]) >> D2_SHIFT_COUNT(nBitsAtPos))) << D2_SHIFT_COUNT(nShift);
+        nBitsLeft -= nBitsThisStep;
+        nShift += nBitsThisStep;
+        pBitBuffer->nBitsAtPos += nBitsThisStep;
+        if (pBitBuffer->nBitsAtPos == 8) {
+          pBitBuffer->pBuffer++;
+          pBitBuffer->nCurrentPos++;
+          pBitBuffer->nBitsAtPos = 0;
         }
-
-        nBitShift += nBitsThisStep;
-      } while (nBitsRemaining > 0);
-
-      return nSize;
+      } while (nBitsLeft > 0);
     }
 
-    return 0;
+    return nValue;
 }
 
 // 1.14d mac: 002ec98f

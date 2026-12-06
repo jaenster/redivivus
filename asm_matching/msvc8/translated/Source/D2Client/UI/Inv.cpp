@@ -5387,7 +5387,7 @@ void __stdcall INV_SwapWeaponSet() {
     UNIT::ITEM_RemoveClientSide(pWeaponItem);
 }
 
-BOOL __stdcall INV_IsMouseInRectLTRB(int32_t nLeft, int32_t nTop, int32_t nRight, int32_t nBottom) {
+D2_INLINE BOOL __stdcall INV_IsMouseInRectLTRB(int32_t nLeft, int32_t nTop, int32_t nRight, int32_t nBottom) {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX >= nLeft && nMouseX <= nRight && nMouseY >= nTop && nMouseY <= nBottom) {
@@ -5884,131 +5884,72 @@ void __stdcall INV_DrawHirelingEmptySlots(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 000ba02f
-static int32_t __stdcall INV_CanHirelingEquipItem(D2UnitStrc * pUnit, D2UnitStrc * pItem, bool * pbSlotMatch) {
-    int32_t nMercClassId;
-    eD2ItemTypes eItemType;
-    pbSlotMatch[0] = false;
-    pbSlotMatch[1] = false;
-    pbSlotMatch[2] = false;
-    pbSlotMatch[3] = false;
-    BOOL bCheckResult;
-    bCheckResult = GAME::Game::CLIENT_CheckExpansion();
-    if (!bCheckResult) {
+static int32_t __stdcall INV_CanHirelingEquipItem(D2UnitStrc * pUnit, D2UnitStrc * pItem, int32_t * pbSlotMatch) {
+    *pbSlotMatch = 0;
+    if (!GAME::Game::CLIENT_CheckExpansion()) {
       return 0;
     }
 
-    int32_t bCanEquip;
-    bCanEquip = 0;
-    bCheckResult = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0x302c, ".\\UI\\inv.cpp");
-    if (!bCheckResult) {
+    int32_t bCanEquip = 0;
+    if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0x302c, ".\\UI\\inv.cpp")) {
       return 0;
     }
 
-    bCheckResult = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x302f, ".\\UI\\inv.cpp");
-    if (bCheckResult) {
+    if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x302f, ".\\UI\\inv.cpp")) {
       return 0;
     }
 
-    uint32_t bItemTypeMatch;
-    bItemTypeMatch = D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Armor);
-    if (bItemTypeMatch || (bItemTypeMatch = D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Helm) , bItemTypeMatch != 0)) {
+    if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Armor) || D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Helm)) {
       bCanEquip = 1;
-      pbSlotMatch[0] = true;
-      pbSlotMatch[1] = false;
-      pbSlotMatch[2] = false;
-      pbSlotMatch[3] = false;
-    }
-    if (!pUnit) {
-      nMercClassId = -1;
-    } else {
-      nMercClassId = pUnit->nUnitGUID;
+      *pbSlotMatch = bCanEquip;
     }
 
-    nMercClassId = GAME::RosterPets::GetRosterClass(nMercClassId);
-    if (nMercClassId <= 0x167) {
-      if (nMercClassId != 0x167) {
-        if (nMercClassId != 0x10f) {
-          if (nMercClassId != 0x152) {
-            goto require_earlier_match;
-          }
-
-          bItemTypeMatch = D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Spear);
-          if (bItemTypeMatch) {
-            goto mark_equippable;
-          }
-
-          eItemType = ITEMTYPE_Polearm;
-        } else {
-          eItemType = ITEMTYPE_Bow;
-        }
-
-        goto match_class_item_type;
-      }
-
-      bItemTypeMatch = D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Shield);
-      if (bItemTypeMatch) {
-        bCanEquip = 1;
-        pbSlotMatch[0] = true;
-        pbSlotMatch[1] = false;
-        pbSlotMatch[2] = false;
-        pbSlotMatch[3] = false;
-      }
-
-      bItemTypeMatch = D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Sword);
-      if (!bItemTypeMatch || (bCheckResult = D2Common::ITEMS::Items::IsTwoHanded(pItem) , bCheckResult != 0)) {
-        goto require_earlier_match;
-      }
-    } else {
-      if (nMercClassId != 0x230) {
-        if (nMercClassId != 0x231) {
-          goto require_earlier_match;
-        }
-
-        bItemTypeMatch = D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Sword);
-        if (bItemTypeMatch) {
+    switch (GAME::RosterPets::GetRosterClass(!pUnit ? -1 : pUnit->nUnitGUID)) {
+      case MonsterUnitRogueScout:
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Bow)) {
           bCanEquip = 1;
-          pbSlotMatch[0] = true;
-          pbSlotMatch[1] = false;
-          pbSlotMatch[2] = false;
-          pbSlotMatch[3] = false;
+          *pbSlotMatch = bCanEquip;
         }
-      } else {
-        bItemTypeMatch = D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Axe);
-        if (bItemTypeMatch) {
-          bCheckResult = D2Common::ITEMS::Items::IsTwoHanded(pItem);
-          if (!bCheckResult) {
-            bCanEquip = 1;
-            pbSlotMatch[0] = true;
-            pbSlotMatch[1] = false;
-            pbSlotMatch[2] = false;
-            pbSlotMatch[3] = false;
-            eItemType = ITEMTYPE_PrimalHelm;
-            goto match_class_item_type;
-          }
+        break;
+      case MonsterUnitGuard:
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Spear) || D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Polearm)) {
+          bCanEquip = 1;
+          *pbSlotMatch = bCanEquip;
         }
-      }
-
-      eItemType = ITEMTYPE_PrimalHelm;
-      match_class_item_type:
-      bItemTypeMatch = D2Common::ITEMS::Items::ITEMS_IsA(pItem, eItemType);
-      if (!bItemTypeMatch) {
-        require_earlier_match:
-        if (!bCanEquip) {
-          return 0;
+        break;
+      case MonsterUnitWolf1:
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Shield)) {
+          bCanEquip = 1;
+          *pbSlotMatch = bCanEquip;
         }
-        goto check_requirements;
-      }
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Sword) && !D2Common::ITEMS::Items::IsTwoHanded(pItem)) {
+          bCanEquip = 1;
+          *pbSlotMatch = bCanEquip;
+        }
+        break;
+      case MonsterUnitHs1:
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Axe) && !D2Common::ITEMS::Items::IsTwoHanded(pItem)) {
+          bCanEquip = 1;
+          *pbSlotMatch = bCanEquip;
+        }
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_PrimalHelm)) {
+          bCanEquip = 1;
+          *pbSlotMatch = bCanEquip;
+        }
+        break;
+      case MonsterUnitH2:
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Sword)) {
+          bCanEquip = 1;
+          *pbSlotMatch = bCanEquip;
+        }
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_PrimalHelm)) {
+          bCanEquip = 1;
+          *pbSlotMatch = bCanEquip;
+        }
+        break;
     }
 
-    mark_equippable:
-    bCanEquip = 1;
-    pbSlotMatch[0] = true;
-    pbSlotMatch[1] = false;
-    pbSlotMatch[2] = false;
-    pbSlotMatch[3] = false;
-    check_requirements:
-    bCheckResult = D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pItem, pUnit, 0, nullptr, nullptr, nullptr);
-    if (!bCheckResult) {
+    if (bCanEquip && !D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pItem, pUnit, 0, nullptr, nullptr, nullptr)) {
       bCanEquip = 0;
     }
 
@@ -6017,48 +5958,24 @@ static int32_t __stdcall INV_CanHirelingEquipItem(D2UnitStrc * pUnit, D2UnitStrc
 
 // 1.14d mac: 000b9ee5
 void __fastcall INV_DrawHirelingCursorHighlight(D2UnitStrc * pUnit) {
-    int nMouseX;
-    int nMouseY;
-    int nEntryLeft;
-    int nSlotBottom;
-    int nSlotTop;
-    int nSlotRight;
-    char byItemWidth;
-    char byItemHeight;
-    D2UnitStrc* pPlayerOrCursorItem;
-    pPlayerOrCursorItem = UNIT::Player::GetPlayerUnit_UI();
-    D2UnitStrc* pCursorItemUnit;
-    pCursorItemUnit = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pPlayerOrCursorItem->pInventory);
-    if (!pCursorItemUnit) {
+    D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(UNIT::Player::GetPlayerUnit_UI()->pInventory);
+    if (!pCursorItem) {
       return;
     }
 
-    uint32_t nBodySlotIdx;
-    nBodySlotIdx = 0;
-    do {
-      D2UnitStrc* pMercUnit;
-      pMercUnit = pUnit;
-      nEntryLeft = gaHirelingBodySlotScreenCoords[nBodySlotIdx].nLeft;
-      if (nEntryLeft > 0) {
-        nSlotBottom = gaHirelingBodySlotScreenCoords[nBodySlotIdx].nBottom;
-        nSlotRight = gaHirelingBodySlotScreenCoords[nBodySlotIdx].nRight;
-        nSlotTop = gaHirelingBodySlotScreenCoords[nBodySlotIdx].nTop;
-        nMouseX = Cursor::GetMouseX();
-        nMouseY = Cursor::GetMouseY();
-        pPlayerOrCursorItem = pCursorItemUnit;
-        if (nMouseX >= nEntryLeft && nMouseX <= nSlotRight && nMouseY >= nSlotTop && nMouseY <= nSlotBottom) {
-          D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pCursorItemUnit, &byItemWidth, &byItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
-          bool bSlotMatch = false;
-          if (D2Common::ITEMS::Items::ITEMS_CheckBodyLocationFit(pPlayerOrCursorItem, nBodySlotIdx) && INV_CanHirelingEquipItem(pMercUnit, pPlayerOrCursorItem, &bSlotMatch) && D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pPlayerOrCursorItem, pMercUnit, 0, nullptr, nullptr, nullptr)) {
-            INV_DrawBodySlotHighlight(&gaHirelingBodySlotScreenCoords[nBodySlotIdx], 1);
-          } else {
-            INV_DrawBodySlotHighlight(&gaHirelingBodySlotScreenCoords[nBodySlotIdx], 0);
-          }
+    for (int i = 0; i < 11; i++) {
+      if (gaHirelingBodySlotScreenCoords[i].nLeft > 0 && INV_IsMouseInRectLTRB(gaHirelingBodySlotScreenCoords[i].nLeft, gaHirelingBodySlotScreenCoords[i].nTop, gaHirelingBodySlotScreenCoords[i].nRight, gaHirelingBodySlotScreenCoords[i].nBottom)) {
+        char nWidth;
+        char nHeight;
+        D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pCursorItem, &nWidth, &nHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
+        int32_t bSlotMatch;
+        if (D2Common::ITEMS::Items::ITEMS_CheckBodyLocationFit(pCursorItem, i) && INV_CanHirelingEquipItem(pUnit, pCursorItem, &bSlotMatch) && D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pCursorItem, pUnit, 0, nullptr, nullptr, nullptr)) {
+          INV_DrawBodySlotHighlight(&gaHirelingBodySlotScreenCoords[i], 1);
+        } else {
+          INV_DrawBodySlotHighlight(&gaHirelingBodySlotScreenCoords[i], 0);
         }
       }
-
-      nBodySlotIdx++;
-    } while ((intptr_t)&gaHirelingBodySlotScreenCoords[nBodySlotIdx].nHeight < (intptr_t)((char*)&gaHirelingBodySlotScreenCoords + sizeof(gaHirelingBodySlotScreenCoords) + 17));
+    }
 }
 
 static void INV_DrawHirelingEquippedItems(D2UnitStrc * pMercUnit) {
@@ -6152,115 +6069,70 @@ void __stdcall INV_HandleMercInvLeftDown(D2UIMouseMsgStrc * pMsg) {
 // Handles left-click events in mercenary inventory UI. Checks for close button click, then iterates through mercenary equipment slots to handle item equipping/unequipping. Validates item compatibility with mercenary, removes items client-side, sends 0x61 packet to server, and plays appropriate success/failure sounds.
 // 1.14d mac: 000bb7c9
 void __stdcall INV_HandleMercInvLeftClick(D2UIMouseMsgStrc * pMsg) {
-    int iMouseX;
-    int iMouseY;
-    D2UnitStrc* pEquippedItem;
-    BOOL BVar1;
-    int iScreenBottom;
-    int iScreenHalfWidth;
-    uint32_t iCanEquip;
-    D2UnitStrc* pMercUnit;
-    uint32_t nBodySlotIdx;
-    uint32_t nSlotBottom;
-    uint32_t nSlotLeft;
-    uint32_t nSlotTop;
-    int32_t nMercGuid;
-    nMercGuid = GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0);
-    if (nMercGuid != -1) {
-      D2UnitStrc* pPlayerUnit_lcl;
-      pMercUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nMercGuid, UNIT_MONSTER);
-      if (pMercUnit) {
-        pMsg->bHandled = 0;
-        Cursor::UI_HandleCursorMouseUp(pMsg);
-        gnInvMercBodySlot2 = 0;
-        iScreenBottom = ScreenSizeY - 0x31;
-        iScreenHalfWidth = ui::ScreenSizeX / 2;
-        iMouseX = Cursor::GetMouseX();
-        iMouseY = Cursor::GetMouseY();
-        if (!(iMouseX >= 0 && iMouseX <= iScreenHalfWidth && iMouseY >= 0 && iMouseY <= iScreenBottom)) {
-          return;
-        }
+    int32_t nMercGuid = GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0);
+    if (nMercGuid == -1) {
+      ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
+      return;
+    }
 
-        nBodySlotIdx = gnPanelOffsetY - 0x3f + ScreenSizeY;
-        iCanEquip = gnPanelOffsetY - 0x5f + ScreenSizeY;
-        iMouseX = gnPanelOffsetX + 0x130;
-        iMouseY = gnPanelOffsetX + 0x110;
-        iScreenBottom = Cursor::GetMouseX();
-        iScreenHalfWidth = Cursor::GetMouseY();
-        if (iScreenBottom >= iMouseY && iScreenBottom <= iMouseX && iScreenHalfWidth >= (int)iCanEquip && iScreenHalfWidth <= (int)nBodySlotIdx) {
-          pMsg->bHandled = 1;
-          pMsg->dwResult = 0;
-          ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
-          return;
-        }
+    D2UnitStrc* pMercUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nMercGuid, UNIT_MONSTER);
+    if (!pMercUnit) {
+      ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
+      return;
+    }
 
-        pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-        pPlayerUnit_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pPlayerUnit_lcl->pInventory);
-        nBodySlotIdx = 0;
-        do {
-          nSlotLeft = (uint32_t)gaHirelingBodySlotScreenCoords[nBodySlotIdx].nLeft;
-          if ((int)nSlotLeft > 0) {
-            nSlotBottom = (uint32_t)gaHirelingBodySlotScreenCoords[nBodySlotIdx].nBottom;
-            iCanEquip = (uint32_t)gaHirelingBodySlotScreenCoords[nBodySlotIdx].nRight;
-            nSlotTop = (uint32_t)gaHirelingBodySlotScreenCoords[nBodySlotIdx].nTop;
-            iMouseX = Cursor::GetMouseX();
-            iMouseY = Cursor::GetMouseY();
-            if (iMouseX >= (int)nSlotLeft && iMouseX <= (int)iCanEquip && iMouseY >= (int)nSlotTop && iMouseY <= (int)nSlotBottom) {
-              if (pPlayerUnit_lcl) {
-                iCanEquip = 0;
-                nMercGuid = D2Common::ITEMS::Items::ITEMS_CheckBodyLocationFit(pPlayerUnit_lcl, nBodySlotIdx);
-                pEquippedItem = pMercUnit;
-                if (nMercGuid) {
-                  BVar1 = D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pPlayerUnit_lcl, pMercUnit, 0, nullptr, nullptr, nullptr);
-                  if (BVar1) {
-                    nMercGuid = INV_CanHirelingEquipItem(pEquippedItem, pPlayerUnit_lcl, (bool*)&iCanEquip);
-                    if (nMercGuid) {
-                      UNIT::ITEM_RemoveClientSide(pPlayerUnit_lcl);
-                      Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pPlayerUnit_lcl), nullptr, 0, 0, 0);
-                      GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('a', 0);
-                      goto consume_click;
-                    }
-                  }
-                }
+    pMsg->bHandled = 0;
+    Cursor::UI_HandleCursorMouseUp(pMsg);
+    gnInvMercBodySlot2 = 0;
+    if (!INV_IsMouseInRectLTRB(0, 0, ui::ScreenSizeX / 2, ScreenSizeY - 0x31)) {
+      return;
+    }
 
-                nMercGuid = D2Common::ITEMS::Items::ITEMS_CheckBodyLocationFit(pPlayerUnit_lcl, nBodySlotIdx);
-                if (nMercGuid) {
-                  nMercGuid = INV_CanHirelingEquipItem(pEquippedItem, pPlayerUnit_lcl, (bool*)&iCanEquip);
-                  if (nMercGuid && iCanEquip) {
-                    UNIT::UnitSnd::UNITSND_PlaySoundForMercenary(pEquippedItem->nUnitGUID, '\x01', 0x56);
-                    goto consume_click;
-                  }
-                }
+    if (INV_IsMouseInRectLTRB(gnPanelOffsetX + 0x110, gnPanelOffsetY + ScreenSizeY - 0x5f, gnPanelOffsetX + 0x130, gnPanelOffsetY + ScreenSizeY - 0x3f)) {
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
+      return;
+    }
 
-                UNIT::UnitSnd::UNITSND_PlaySoundForMercenary(pEquippedItem->nUnitGUID, '\x01', 0x55);
-                goto consume_click;
-              }
-              if (pMercUnit->pInventory) {
-                pEquippedItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pMercUnit->pInventory, nBodySlotIdx);
-                if (pEquippedItem) {
-                  UNIT::ITEM_RemoveClientSide(pEquippedItem);
-                  GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('a', (uint16_t)nBodySlotIdx);
-                  gbInvItemUnderCursorExists = 0;
-                  gbInvBodySlotUnderCursorExists = 0;
-                  pItemToDescribe = 0;
-                }
-              }
-            }
+    D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(UNIT::Player::GetPlayerUnit_UI()->pInventory);
+    for (int i = 0; i < 11; i++) {
+      if (gaHirelingBodySlotScreenCoords[i].nLeft > 0 && INV_IsMouseInRectLTRB(gaHirelingBodySlotScreenCoords[i].nLeft, gaHirelingBodySlotScreenCoords[i].nTop, gaHirelingBodySlotScreenCoords[i].nRight, gaHirelingBodySlotScreenCoords[i].nBottom)) {
+        if (pCursorItem) {
+          int32_t bSlotMatch = 0;
+          if (D2Common::ITEMS::Items::ITEMS_CheckBodyLocationFit(pCursorItem, i) && D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pCursorItem, pMercUnit, 0, nullptr, nullptr, nullptr) && INV_CanHirelingEquipItem(pMercUnit, pCursorItem, &bSlotMatch)) {
+            UNIT::ITEM_RemoveClientSide(pCursorItem);
+            Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pCursorItem), nullptr, 0, 0, 0);
+            GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('a', 0);
+          } else if (D2Common::ITEMS::Items::ITEMS_CheckBodyLocationFit(pCursorItem, i) && INV_CanHirelingEquipItem(pMercUnit, pCursorItem, &bSlotMatch) && bSlotMatch) {
+            UNIT::UnitSnd::UNITSND_PlaySoundForMercenary(D2Common::Units::GetGUIDInline(pMercUnit), 1, 0x56);
+          } else {
+            UNIT::UnitSnd::UNITSND_PlaySoundForMercenary(D2Common::Units::GetGUIDInline(pMercUnit), 1, 0x55);
           }
 
-          nBodySlotIdx++;
-        } while ((intptr_t)(uint32_t*)&gaHirelingBodySlotScreenCoords[nBodySlotIdx].nRight < (intptr_t)((char*)&gaHirelingBodySlotScreenCoords + sizeof(gaHirelingBodySlotScreenCoords) + 4));
+          pMsg->bHandled = 1;
+          pMsg->dwResult = 0;
+          Storm::SMsgBreakHandlerChain(pMsg);
+          return;
+        }
 
-        GAME::Game::GAMEDATA_ClearQueuedClicks();
-        consume_click:
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
-        Storm::SMsgBreakHandlerChain(pMsg);
-        return;
+        if (pMercUnit->pInventory) {
+          D2UnitStrc* pEquippedItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pMercUnit->pInventory, i);
+          if (pEquippedItem) {
+            UNIT::ITEM_RemoveClientSide(pEquippedItem);
+            GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('a', i);
+            gbInvItemUnderCursorExists = 0;
+            gbInvBodySlotUnderCursorExists = 0;
+            pItemToDescribe = 0;
+          }
+        }
       }
     }
 
-    ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
+    GAME::Game::GAMEDATA_ClearQueuedClicks();
+    pMsg->bHandled = 1;
+    pMsg->dwResult = 0;
+    Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000bbafe
