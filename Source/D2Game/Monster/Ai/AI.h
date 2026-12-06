@@ -549,12 +549,12 @@ BOOL __fastcall SERVER_UNIT_CastSkill(::SGAMEDATA * pGame, struct D2UnitStrc * p
 // Initiates a monster walk/run move toward a target unit or explicit (nX,nY) coordinate. Downgrades Run to Walk if the monster is Decrepit. Sets step count, dispatches lifecycle transition. nFlags bit 0: sets AI flag 0x40; bit 1: RNG-based wander-or-plan; bit 2: re-fires AI think timer on fail.
 int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, eD2MonsterAnimMode nAnimMode, int32_t nX, int32_t nY, uint8_t nSteps, uint16_t nFlags);
 // Thin wrapper tail-calling StartMonsterMove (already fixed to return int32_t), dropping the result.
-int32_t __fastcall MONSTERAI_CommandWalkToUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint8_t nFlags);
+int32_t __fastcall MONSTERAI_CommandWalkToUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint16_t nFlags);
 void __fastcall MONSTERAI_WalkToUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
-int __fastcall MONSTERAI_CommandRunToUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint8_t nFlags);
+int __fastcall MONSTERAI_CommandRunToUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint16_t nFlags);
 void __fastcall MONSTERAI_CommandRunToUnitDirect(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
 // Sets combat state then tail-calls StartMonsterMove (already fixed to return int32_t), dropping the result.
-int32_t __fastcall MONSTERAI_CommandWalkToUnitPathType13(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint8_t nFlags);
+int32_t __fastcall MONSTERAI_CommandWalkToUnitPathType13(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint16_t nFlags);
 // Builds a D2MonsterKillStrc then tail-calls MONSTERAI_ExecuteLifecycleTransition (already fixed to return int32_t), dropping the result.
 int32_t __fastcall WalkToCoords(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nX, int32_t nY);
 // Builds a D2MonsterKillStrc then tail-calls MONSTERAI_ExecuteLifecycleTransition (already fixed to return int32_t), dropping the result.
