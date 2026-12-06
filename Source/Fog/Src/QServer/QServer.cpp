@@ -1256,77 +1256,69 @@ D2QServerClientContainerStrc * __fastcall AddClient(D2QServerStrc * pQServer, SO
 
 // Removes a client from the QServer by token ID. Finds the client in the token hash bucket, unlinks it from the chain, decrements the connection count, and frees the client structure.
 static void __stdcall RemoveClient(D2QServerStrc * pQServer, uint32_t nClientToken) {
-    D2QServerClientConnectionStrc* pClient;
-    char* szClientIp;
     uint32_t nBucketIdx = nClientToken & pQServer->nClientHashMask;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(pQServer->pClientBucketLocks + nBucketIdx);
-    D2QServerClientConnectionStrc* pPrevClient = 0;
-    D2QServerClientConnectionStrc* pFoundClient = pQServer->pQServerClientList[nBucketIdx];
-    while (true) {
-      pClient = pFoundClient;
-      if (!pClient) {
-        _NullSubTrace("", "[sRemoveClient]  Couldn\'t remove TCLIENT id = %d", nClientToken);
-        QSERVER_LOG("QSRV", "[sRemoveClient]  Couldn\'t remove TCLIENT id = %d", nClientToken);
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pQServer->pClientBucketLocks + nBucketIdx);
-        return;
-      }
+    EnterCriticalSection(pQServer->pClientBucketLocks + nBucketIdx);
+    D2QServerClientConnectionStrc* pPrevClient = nullptr;
+    D2QServerClientConnectionStrc* pClient = pQServer->pQServerClientList[nBucketIdx];
+    while (pClient) {
       if (pClient->nClientToken == nClientToken) {
         break;
       }
 
-      pFoundClient = pClient->pNextByToken;
       pPrevClient = pClient;
+      pClient = pClient->pNextByToken;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pQServer->csClientLifecycle);
+    if (!pClient) {
+      _NullSubTrace("", "[sRemoveClient]  Couldn\'t remove TCLIENT id = %d", nClientToken);
+      QSERVER_LOG("QSRV", "[sRemoveClient]  Couldn\'t remove TCLIENT id = %d", nClientToken);
+      LeaveCriticalSection(pQServer->pClientBucketLocks + nBucketIdx);
+      return;
+    }
+
+    EnterCriticalSection(&pQServer->csClientLifecycle);
     pQServer->nConnectedClients--;
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pQServer->csClientLifecycle);
+    LeaveCriticalSection(&pQServer->csClientLifecycle);
     if (pClient != pQServer->pQServerClientList[nBucketIdx]) {
       pPrevClient->pNextByToken = pClient->pNextByToken;
     } else {
       pQServer->pQServerClientList[nBucketIdx] = pClient->pNextByToken;
     }
 
-    pClient->pNextByToken = 0;
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pQServer->pClientBucketLocks + nBucketIdx);
+    pClient->pNextByToken = nullptr;
+    LeaveCriticalSection(pQServer->pClientBucketLocks + nBucketIdx);
     if (nClientToken != pClient->nClientToken) {
       ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x3e0);
       exit(-1);
     }
 
     in_addr* pClientIp = &pClient->ipAddress;
-    uint32_t nHighResTime = LogManager::LOGMGR_GetHighResolutionTime();
-    int nRefCount = pClient->nRefCount;
-    /* in_addr in for inet_ntoa */ szClientIp = inet_ntoa((in_addr)pClientIp->S_un.S_un_b);
-    QSERVER_LOG("QSRV", "[sRemoveClient]  Remove client %d %s refcount=%d life=%d", nClientToken, szClientIp, nRefCount, nHighResTime - pClient->dwCreatedTick);
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pQServer->csTokenHash);
+    QSERVER_LOG("QSRV", "[sRemoveClient]  Remove client %d %s refcount=%d life=%d", nClientToken, inet_ntoa(*pClientIp), pClient->nRefCount, LogManager::LOGMGR_GetHighResolutionTime() - pClient->dwCreatedTick);
+    EnterCriticalSection(&pQServer->csTokenHash);
     D2QServerClientIpHashBucketTable ppIpHashBucket = pQServer->pIpHashBuckets + (pClientIp->S_un.S_addr & pQServer->nClientHashMask);
-    pPrevClient = 0;
-    pFoundClient = *ppIpHashBucket;
-    do {
-      pClient = pFoundClient;
-      if (!pClient) {
-        _NullSubTrace("", "[sRemoveClient]  Couldn\'t remove TCLIENT %d %s from IP-hash", nClientToken, inet_ntoa((in_addr)pClientIp->S_un.S_un_b));
-        break;
-      }
+    pPrevClient = nullptr;
+    pClient = *ppIpHashBucket;
+    while (pClient) {
       if (pClient->nClientToken == nClientToken) {
-        if (pClient != *ppIpHashBucket) {
-          pPrevClient->pNextByIpHash = pClient->pNextByIpHash;
-        } else {
-          *ppIpHashBucket = pClient->pNextByIpHash;
-        }
-
         break;
       }
 
-      pFoundClient = pClient->pNextByIpHash;
       pPrevClient = pClient;
-    } while (true);
+      pClient = pClient->pNextByIpHash;
+    }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pQServer->csTokenHash);
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pQServer->csClientLifecycle);
+    if (!pClient) {
+      _NullSubTrace("", "[sRemoveClient]  Couldn\'t remove TCLIENT %d %s from IP-hash", nClientToken, inet_ntoa(*pClientIp));
+    } else if (pClient != *ppIpHashBucket) {
+      pPrevClient->pNextByIpHash = pClient->pNextByIpHash;
+    } else {
+      *ppIpHashBucket = pClient->pNextByIpHash;
+    }
+
+    LeaveCriticalSection(&pQServer->csTokenHash);
+    EnterCriticalSection(&pQServer->csClientLifecycle);
     NET_QServer_DecrementPerIpConnectionCount(pClientIp, pQServer);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pQServer->csClientLifecycle);
+    LeaveCriticalSection(&pQServer->csClientLifecycle);
 }
 
 // 1.14d mac: 002f45df
