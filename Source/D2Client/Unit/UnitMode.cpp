@@ -722,54 +722,44 @@ void __fastcall UNITMODE_ExecuteSkillAction(eD2UnitModeAction nActionType, D2Uni
     }
 }
 
-// Client-side move-action callback invoked by the unit-mode system. Checks mouse-button flags: right-click (bit 3) issues message 0x18 and sends packet 4; otherwise issues message 0 and sends packet 2. Both paths call UNITMODE_CanInterruptSkill first; if the skill cannot be interrupted the pending-interact state is queued (eQueuedSkillId, eTargetUnitType, nTargetUnitGUID). Clears pending-interact on successful dispatch.
+// Client-side move-action callback invoked by the unit-mode system. Checks mouse-button flags: right-click (bit 3) issues message 0x18 and sends packet 4; otherwise issues message 0 and sends packet 2. Both paths call UNITMODE_CanInterruptSkill first; when it allows the dispatch, the message is handled and the pending interaction cleared. The pending interaction (eQueuedSkillId, eTargetUnitType, nTargetUnitGUID) is then queued in every case.
+// The original tests the unit through the shared GetType inline (null gives UNIT_COUNT): its constant zero is what holds EDI, which leaves eTargetType on the stack. Parameter order is the callers' own (nActionType, eTargetType, nTargetGUID), as in the Mac's UNITMODE_ExecuteAttackAndQueueSkill.
 // The whole 28-byte local area (SUB ESP,0x1c) is ONE message object, the first seven fields of D2ServerMessageHandleStrc. Both click paths zero all seven dwords and then write TWO of them before the call: MOV [EBP-0x1c],EAX = the target unit TYPE (arg at EBP+0xc) and MOV [EBP-0x18],EBX = the target GUID. Typed uint32_t[7] (the seven dwords) rather than D2ServerMessageHandleStrc because that struct is declared 32 bytes and does not fit this frame - its 8th field (nOwnerGUID) belongs to a different caller's frame.
-static void __stdcall UNITMODE_HandleMoveAction(D2UnitStrc * pUnit, int32_t nTargetGUID, uint32_t nActionType, eD2UnitType eTargetType) {
+static void __stdcall UNITMODE_HandleMoveAction(D2UnitStrc * pUnit, uint32_t nActionType, eD2UnitType eTargetType, int32_t nTargetGUID) {
     uint32_t sMsg[7];
     if (GAME::Game::GetMouseClickFlags() & 8) {
-      if (!UNITMODE_CanInterruptSkill(pUnit)) {
-        if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-          pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 1;
-          pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = nActionType;
-          pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = eTargetType;
-          pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = nTargetGUID;
+      if (UNITMODE_CanInterruptSkill(pUnit)) {
+        memset(sMsg, 0, sizeof(sMsg));
+        sMsg[0] = eTargetType;
+        sMsg[1] = nTargetGUID;
+        if (HandleMessage(0x18, pUnit, (D2ServerMessageHandleStrc*)sMsg, 0)) {
+          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(4, eTargetType, nTargetGUID);
         }
-        return;
-      }
 
-      memset(sMsg, 0, sizeof(sMsg));
-      sMsg[0] = eTargetType;
-      sMsg[1] = nTargetGUID;
-      if (HandleMessage(0x18, pUnit, (D2ServerMessageHandleStrc*)sMsg, 0)) {
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(4, eTargetType, nTargetGUID);
-      }
-    } else {
-      if (!UNITMODE_CanInterruptSkill(pUnit)) {
-        if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-          pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 1;
-          pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = nActionType;
-          pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = eTargetType;
-          pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = nTargetGUID;
+        if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+          pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
+          pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
+          pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = 0;
+          pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = 0;
         }
-        return;
       }
-
+    } else if (UNITMODE_CanInterruptSkill(pUnit)) {
       memset(sMsg, 0, sizeof(sMsg));
       sMsg[0] = eTargetType;
       sMsg[1] = nTargetGUID;
       if (HandleMessage(0, pUnit, (D2ServerMessageHandleStrc*)sMsg, 0)) {
         GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(2, eTargetType, nTargetGUID);
       }
+
+      if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+        pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
+        pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
+        pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = 0;
+        pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = 0;
+      }
     }
 
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-      pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
-      pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
-      pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = 0;
-      pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = 0;
-    }
-
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 1;
       pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = nActionType;
       pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = eTargetType;
@@ -798,7 +788,7 @@ static BOOL __stdcall UNITMODE_HandleItemOrObjectInteraction(int32_t nActionType
 
     if (FlagBit_D2UnitStrc_eUnitFlags_1(pTargetUnit)) {
       if (UNITMODE_IsTargetInActionRange(pTargetUnit, pPlayerUnit, nActionType)) {
-        UNITMODE_HandleMoveAction(pPlayerUnit, nTargetGUID, nActionType, eTargetType);
+        UNITMODE_HandleMoveAction(pPlayerUnit, nActionType, eTargetType, nTargetGUID);
         return 0;
       }
 
@@ -866,7 +856,7 @@ static BOOL __stdcall UNITMODE_HandleSkillTargetInteraction(eD2UnitModeAction nA
     }
 
     if (UNITMODE_IsTargetInActionRange(pTargetUnit, pPlayerUnit, nActionType)) {
-      UNITMODE_HandleMoveAction(pPlayerUnit, nTargetGUID, nActionType, eTargetType);
+      UNITMODE_HandleMoveAction(pPlayerUnit, nActionType, eTargetType, nTargetGUID);
       return 0;
     }
 
@@ -880,7 +870,7 @@ static BOOL __stdcall UNITMODE_TryInteractWithObject(D2UnitStrc * pUnit, eD2Unit
     }
 
     if (UNITMODE_IsTargetInActionRange(pTargetUnit, pUnit, nActionType)) {
-      UNITMODE_HandleMoveAction(pUnit, nTargetGUID, nActionType, eTargetType);
+      UNITMODE_HandleMoveAction(pUnit, nActionType, eTargetType, nTargetGUID);
       return 0;
     }
 
