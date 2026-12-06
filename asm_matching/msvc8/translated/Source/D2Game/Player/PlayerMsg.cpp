@@ -2994,6 +2994,11 @@ eD2ServerIncomingStatus __fastcall SCMD_0x1F_SwapCursorAndGridItem(::SGAMEDATA *
       nExchangeResult = ITEMS::ItemMode::ITEMMODE_ExchangeInventoryItem(pGame, pUnit, dwCursorItemGUID, nItemGid, dwTargetUnitGUID, nArg, &nUseResult);
       if (!nExchangeResult && nUseResult) {
         UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwCursorGUIDSaved);
+        // The cheat trace's item-name buffer: the release build drops the trace, but the buffer
+        // makes /GS copy the pointer parameters, so pPacket loads at entry and no local takes a
+        // parameter slot.
+        char szCursorItemName[32];
+        (void)szCursorItemName;
         return SERVERSTATUS_BAD_PARAMS;
       }
     }
