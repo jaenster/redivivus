@@ -71,6 +71,16 @@ static CRITICAL_SECTION gcsErrorHandlerList = {}; D2_STATIC_GUARD(gcsErrorHandle
 static uint32_t gbFaultHandlerListInitialized = 0; D2_STATIC_GUARD(gbFaultHandlerListInitialized, "gbFaultHandlerListInitialized");
 static pfnFaultError g_pfnFaultErrorCallback = (pfnFaultError)0; D2_STATIC_GUARD(g_pfnFaultErrorCallback, "g_pfnFaultErrorCallback");
 
+// Game.exe's global operator new is Game::Main::MISC_OperatorNewShim (00405410). An array new
+// written `new (D2HELL_NEW_ARRAY) T[n]` goes through it, and VC8 emits its checked count multiply
+// (mul/seto/or) the way the original's `new WCHAR[n]` does.
+namespace {
+enum D2HellNewArray { D2HELL_NEW_ARRAY };
+}
+inline void * operator new[](size_t nSize, D2HellNewArray) {
+    return Game::Main::MISC_OperatorNewShim((uint32_t)nSize);
+}
+
 namespace D2Hell {
 
 #if defined(_WIN32)
@@ -896,10 +906,11 @@ int32_t __fastcall D2FILE_VerifySignatureWinTrust(LPCSTR szText) {
     if (szText && *szText != '\0') {
       /* int cchWideChar for MultiByteToWideChar */ /* LPWSTR lpWideCharStr for MultiByteToWideChar */ /* int cbMultiByte for MultiByteToWideChar */ /* LPCSTR lpMultiByteStr for MultiByteToWideChar */ /* DWORD dwFlags for MultiByteToWideChar */ /* UINT CodePage for MultiByteToWideChar */ nVerifyResult = MultiByteToWideChar(0, 0, szText, -1, (LPWSTR)0x0, 0);
       if ((int)nVerifyResult > 0) {
-        pWideStr = (LPWSTR)Game::Main::MISC_OperatorNewShim(-(uint32_t)((int)((uint64_t)nVerifyResult * 2 >> 0x20) != 0) | (uint32_t)((uint64_t)nVerifyResult * 2));
+        pWideStr = new (D2HELL_NEW_ARRAY) WCHAR[nVerifyResult];
         /* int cchWideChar for MultiByteToWideChar */ /* LPWSTR lpWideCharStr for MultiByteToWideChar */ /* int cbMultiByte for MultiByteToWideChar */ /* LPCSTR lpMultiByteStr for MultiByteToWideChar */ /* DWORD dwFlags for MultiByteToWideChar */ /* UINT CodePage for MultiByteToWideChar */ MultiByteToWideChar(0, 0, szText, -1, pWideStr, nVerifyResult);
         memset(&sWvtFileInfo, 0, sizeof(sWvtFileInfo));
         sWvtFileInfo.cbStruct = sizeof(sWvtFileInfo);
+        sWvtFileInfo.pcwszFilePath = pWideStr;
         sWvtFileInfo.hFile = (HANDLE)0x0;
         sWvtFileInfo.pgKnownSubject = 0;
         sActionGuid.Data1 = 0xaac56b;
@@ -913,7 +924,6 @@ int32_t __fastcall D2FILE_VerifySignatureWinTrust(LPCSTR szText) {
         sActionGuid.Data4[5] = 0xc2;
         sActionGuid.Data4[6] = 0x95;
         sActionGuid.Data4[7] = 0xee;
-        sWvtFileInfo.pcwszFilePath = pWideStr;
         memset(&sWvtData, 0, sizeof(sWvtData));
         sWvtData.pUnion = &sWvtFileInfo;
         /* LPVOID pWVTData for WinVerifyTrust */ /* GUID * pgActionID for WinVerifyTrust */ /* HWND hwnd for WinVerifyTrust */ sWvtData.cbStruct = sizeof(sWvtData);
