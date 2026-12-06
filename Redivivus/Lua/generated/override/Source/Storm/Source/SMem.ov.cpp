@@ -107,7 +107,7 @@ D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FreeHeap", ::Storm::Source::SMem::d2lua_o
 D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FreeHeapBlock", ::Storm::Source::SMem::d2lua_ov_14476, "vpp");
 #endif
 D2LUA_OV_CHECK("Storm.Source.SMem.SMemGetBlockDataAndSize", ::Storm::Source::SMem::d2lua_ov_14477, "vpppp");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_GrowCommitSize", ::Storm::Source::SMem::d2lua_ov_14478, "nnp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_GrowCommitSize", ::Storm::Source::SMem::d2lua_ov_14478, "npn");
 #if D2_ARCH_X64 || D2_ARCH_ARM64
 D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_SatisfyFreeRequest", ::Storm::Source::SMem::d2lua_ov_14479, "vppp");
 #endif
@@ -183,7 +183,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14476, "Storm.Source.SMem.SMEM_FreeHeapBlock", ::Storm::Source::SMem::d2lua_ov_14476, 6, "vpp", "D2FogHeapBlockHdrStrc|D2FogHeapDescStrc"),
 #endif
     D2LUA_OV(14477, "Storm.Source.SMem.SMemGetBlockDataAndSize", ::Storm::Source::SMem::d2lua_ov_14477, 6, "vpppp", "D2FogHeapBlockHdrStrc|uint8_t|int|int"),
-    D2LUA_OV(14478, "Storm.Source.SMem.SMEM_GrowCommitSize", ::Storm::Source::SMem::d2lua_ov_14478, 6, "nnp", "D2FogHeapDescStrc"),
+    D2LUA_OV(14478, "Storm.Source.SMem.SMEM_GrowCommitSize", ::Storm::Source::SMem::d2lua_ov_14478, 6, "npn", "D2FogHeapDescStrc"),
 #if D2_ARCH_X64 || D2_ARCH_ARM64
     D2LUA_OV(14479, "Storm.Source.SMem.SMEM_SatisfyFreeRequest", ::Storm::Source::SMem::d2lua_ov_14479, 6, "vppp", "void|D2FogHeapDescStrc|D2FogHeapBlockHdrStrc"),
 #endif

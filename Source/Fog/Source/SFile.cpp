@@ -372,98 +372,20 @@ int __fastcall SFILE_MoveDirectoryRecursive(LPCSTR szSrcRoot, LPCSTR szDstRoot) 
 }
 #endif
 
-#if defined(_WIN32)
-void __fastcall GetAndCreateSavePath(char * pBuffer, uint32_t nSize) {
-    DWORD dwAttributes;
-    char* pcLen;
-    int nMoveResult;
-    uint32_t nLen;
-    char szOldSavePath[260];
-    char szNewSavePath[260];
-    char cChar;
-    *pBuffer = '\0';
-    int32_t bRead;
-    bRead = Storm::Source::SReg::SRegLoadString("Diablo II", "NewSavePath", 1, pBuffer, nSize);
-    if (!bRead) {
-      bool bGotSavePath;
-      dwAttributes = GetLastError();
-      if (dwAttributes == 2) {
-        bRead = Storm::Source::SReg::SRegLoadString("Diablo II", "Save Path", 0, szOldSavePath, 0x104);
-        if (bRead) {
-          pcLen = szOldSavePath;
-          pcLen = pcLen + strlen(pcLen) + 1;
-          if (pcLen[(int)(szOldSavePath - (szOldSavePath + 1) - 1)] == '\\') {
-            pcLen[(int)(szOldSavePath - (szOldSavePath + 1) - 1)] = '\0';
-          }
-
-          /* LPCSTR lpFileName for GetFileAttributesA */ dwAttributes = GetFileAttributesA(szOldSavePath);
-          if (dwAttributes != -1 && dwAttributes & 0x10) {
-            bGotSavePath = SFILE_GetSaveGamePath(szNewSavePath, 0x104);
-            if (bGotSavePath) {
-              nMoveResult = SFILE_MoveDirectoryRecursive(szOldSavePath, szNewSavePath);
-              if (nMoveResult == 1) {
-                pcLen = szOldSavePath;
-              } else {
-                nLen = Storm::Source::SSTR::SStrLen(szNewSavePath);
-                if ((nLen <= 0 || szOldSavePath[nLen + 0x103] != '\\') && nLen != 0x103) {
-                  szNewSavePath[nLen] = '\\';
-                  szNewSavePath[nLen + 1] = '\0';
-                }
-
-                Storm::Source::SReg::SRegSaveString("Diablo II", "NewSavePath", 1, szNewSavePath);
-                pcLen = szNewSavePath;
-              }
-
-              Storm::Source::SSTR::SStrCopy(pBuffer, pcLen, nSize);
-            }
-          }
-        }
-      }
-    }
-
-    /* LPCSTR lpFileName for GetFileAttributesA */ dwAttributes = GetFileAttributesA(pBuffer);
-    if (dwAttributes == -1) {
-      *pBuffer = '\0';
-      use_default_save_path:
-      SFILE_GetSaveGamePath(pBuffer, nSize);
-      if (nSize) {
-        nLen = Storm::Source::SSTR::SStrLen(pBuffer);
-        if ((nLen <= 0 || pBuffer[nLen - 1] != '\\') && nLen + 1 != nSize) {
-          pBuffer[nLen] = '\\';
-          pBuffer[nLen + 1] = '\0';
-        }
-      }
-
-      Storm::Source::SReg::SRegSaveString("Diablo II", "NewSavePath", 1, pBuffer);
-    } else if (*pBuffer == '\0') {
-      goto use_default_save_path;
-    }
-    if (nSize) {
-      nLen = Storm::Source::SSTR::SStrLen(pBuffer);
-      if (nLen <= 0 || pBuffer[nLen - 1] != '\\') {
-        if (nLen + 1 == nSize) {
-          return;
-        }
-
-        pBuffer[nLen] = '\\';
-        pBuffer[nLen + 1] = '\0';
-      }
-
-      SafeCreateDirectoryTree(pBuffer);
-      return;
-    }
-}
-#endif
-
-#if !defined(_WIN32) && (D2_MAC_CARBON || D2_BACKEND_POSIX)  // the non-Windows side runs on a Win32 layer: Win32Mac or Win32Posix
+// Appends a backslash unless the path already ends in one or has no room left for it. On Windows
+// it is file-local and GetAndCreateSavePath expands it at all three of its sites (an extern inline
+// copy is not expanded at the first one); the Mac keeps it out of line for its ErrorManager caller.
 // 1.14d mac: 002ef69a
+#if defined(_WIN32)
+static inline
+#endif
 BOOL FOG_AppendBackslash(char * szPath, size_t nSize) {
     if (!szPath || !nSize) {
       return 0;
     }
 
     uint32_t nLength = Storm::Source::SSTR::SStrLen(szPath);
-    if (nLength && szPath[nLength - 1] == '\\') {
+    if (nLength > 0 && szPath[nLength - 1] == '\\') {
       return 1;
     }
 
@@ -476,6 +398,50 @@ BOOL FOG_AppendBackslash(char * szPath, size_t nSize) {
     return 1;
 }
 
+#if defined(_WIN32)
+int __fastcall GetAndCreateSavePath(char * pBuffer, uint32_t nSize) {
+    char szNewSavePath[MAX_PATH];
+    char szOldSavePath[MAX_PATH];
+    *pBuffer = '\0';
+    if (!Storm::Source::SReg::SRegLoadString("Diablo II", "NewSavePath", 1, pBuffer, nSize)
+        && GetLastError() == ERROR_FILE_NOT_FOUND
+        && Storm::Source::SReg::SRegLoadString("Diablo II", "Save Path", 0, szOldSavePath, sizeof(szOldSavePath))) {
+      char* pLast = &szOldSavePath[strlen(szOldSavePath) - 1];
+      if (*pLast == '\\') {
+        *pLast = '\0';
+      }
+
+      DWORD dwAttributes = GetFileAttributesA(szOldSavePath);
+      if (dwAttributes != INVALID_FILE_ATTRIBUTES && dwAttributes & FILE_ATTRIBUTE_DIRECTORY && SFILE_GetSaveGamePath(szNewSavePath, sizeof(szNewSavePath))) {
+        if (SFILE_MoveDirectoryRecursive(szOldSavePath, szNewSavePath) == 1) {
+          Storm::Source::SSTR::SStrCopy(pBuffer, szOldSavePath, nSize);
+        } else {
+          FOG_AppendBackslash(szNewSavePath, sizeof(szNewSavePath));
+          Storm::Source::SReg::SRegSaveString("Diablo II", "NewSavePath", 1, szNewSavePath);
+          Storm::Source::SSTR::SStrCopy(pBuffer, szNewSavePath, nSize);
+        }
+      }
+    }
+
+    if (GetFileAttributesA(pBuffer) == INVALID_FILE_ATTRIBUTES) {
+      *pBuffer = '\0';
+    }
+
+    if (!*pBuffer) {
+      SFILE_GetSaveGamePath(pBuffer, nSize);
+      FOG_AppendBackslash(pBuffer, nSize);
+      Storm::Source::SReg::SRegSaveString("Diablo II", "NewSavePath", 1, pBuffer);
+    }
+
+    if (!FOG_AppendBackslash(pBuffer, nSize)) {
+      return 0;
+    }
+
+    return SafeCreateDirectoryTree(pBuffer);
+}
+#endif
+
+#if !defined(_WIN32) && (D2_MAC_CARBON || D2_BACKEND_POSIX)  // the non-Windows side runs on a Win32 layer: Win32Mac or Win32Posix
 // 1.14d mac: 002ef740
 BOOL FOG_GetInstallPath(char * szPath, size_t nSize) {
     if (!SFILE_GetExecutableDirectory(szPath, nSize)) {
