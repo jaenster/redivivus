@@ -302,42 +302,17 @@ static D2UnitStrc * __stdcall PLAYER_CreateStartItemUnit(::SGAMEDATA * pGame, in
 // Server-side: grants a class's starting equipment loop from a starter-item template entry (pnParam: item code, body-loc, count byte at +5). For each of count copies it creates the item (PLAYER_CreateRewardItemFromTemplate), flags it ITEMFLAG_BEGINNER and sets its body-loc. Beltable items go to the belt (ITEM_TryPlaceInBelt, fallback to inventory). Non-beltable: if a body-loc is set it equips (PLAYER_EquipItemToBodyLoc, fallback inventory) else places in inventory; then seeds durability (or quantity 250 / charges 100 for bow-quiver ammo). Used during new-character creation. No return value.
 // 1.14d mac: 001f71c6
 void __fastcall PLAYER_CreateStarterItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2CharStatsTxt * pCharStatsTxt, int32_t nItemIndex, D2CharItemStrc * pCharItem) {
-    // Frame slots -20..-4 are ONE object: &dwBeltSlotOut is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      BOOL dwBeltSlotOut;
-      int32_t nItemTxtLine;
-      int i;
-      ::SGAMEDATA* pGameSaved;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 16, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    D2UnitStrc* pNewItem;
-    uint32_t bIsQuiver;
-    BOOL nBeltResult;
-    eD2UnitType eItemUnitType;
-    int32_t nLine;
-    ::SGAMEDATA* pGameLocal;
-    uint16_t wLayer;
-    D2ItemsTxt* pItemsTxt;
-    pItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pCharItem->dwItemCode, &__frame0.nItemTxtLine);
-    if (!pItemsTxt) {
+    int32_t nItemTxtLine;
+    if (!D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pCharItem->dwItemCode, &nItemTxtLine)) {
       return;
     }
 
-    __frame0.i = 0;
-    if (pCharItem->nItemCount <= 0) {
-      return;
-    }
-
-    do {
-      __frame0.pGameSaved = pGame;
-      pNewItem = PLAYER_CreateStartItemUnit(__frame0.pGameSaved, nItemIndex, __frame0.nItemTxtLine, pCharStatsTxt, pUnit);
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pNewItem, ITEMFLAG_BEGINNER, 1);
-      D2Common::ITEMS::Items::SetBodyLoc(pNewItem, pCharItem->nBodyLoc);
-      nLine = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_beltable(pNewItem);
-      if (nLine) {
-        if (!pNewItem) {
+    for (int i = 0; i < pCharItem->nItemCount; ++i) {
+      D2UnitStrc* pItem = PLAYER_CreateStartItemUnit(pGame, nItemIndex, nItemTxtLine, pCharStatsTxt, pUnit);
+      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_BEGINNER, 1);
+      D2Common::ITEMS::Items::SetBodyLoc(pItem, pCharItem->nBodyLoc);
+      if (D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_beltable(pItem)) {
+        if (!pItem) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8);
           exit(-1);
         }
@@ -346,61 +321,33 @@ void __fastcall PLAYER_CreateStarterItems(::SGAMEDATA * pGame, D2UnitStrc * pUni
           exit(-1);
         }
 
-        eItemUnitType = pNewItem->eUnitType;
-        if (eItemUnitType == UNIT_OBJECT || (int)eItemUnitType > 3 && (int)eItemUnitType <= 5) {
-          bIsQuiver = pNewItem->pPath.pStaticPath->nPosX;
-        } else if (pNewItem->pPath.pDynamicPath) {
-          bIsQuiver = D2Common::PATH::DynamicPath::GetXPos(pNewItem->pPath.pDynamicPath);
-        } else {
-          bIsQuiver = 0;
+        BOOL bBadParams;
+        if (!ITEMS::ItemMode::ITEM_TryPlaceInBelt(pGame, pUnit, pItem->nUnitGUID, D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem), 1, &bBadParams)) {
+          PLAYER_PlaceItemInInventory(pGame, 1, pUnit, pItem);
+        }
+      } else if (pCharItem->nBodyLoc) {
+        if (!PLAYER_EquipItemToBodyLoc(pGame, pUnit, pItem)) {
+          PLAYER_PlaceItemInInventory(pGame, 1, pUnit, pItem);
         }
 
-        pGameLocal = __frame0.pGameSaved;
-        nBeltResult = ITEMS::ItemMode::ITEM_TryPlaceInBelt(__frame0.pGameSaved, pUnit, pNewItem->nUnitGUID, bIsQuiver, 1, &__frame0.dwBeltSlotOut);
-        if (!nBeltResult) {
-          PLAYER_PlaceItemInInventory(pGameLocal, 1, pUnit, pNewItem);
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_BowQuiver)) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_quantity, 250, 0);
+        } else {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_durability, D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pItem), 0);
         }
       } else {
-        if (pCharItem->nBodyLoc != '\0') {
-          nBeltResult = PLAYER_EquipItemToBodyLoc(__frame0.pGameSaved, pUnit, pNewItem);
-          if (!nBeltResult) {
-            PLAYER_PlaceItemInInventory(__frame0.pGameSaved, 1, pUnit, pNewItem);
-          }
-
-          bIsQuiver = D2Common::ITEMS::Items::ITEMS_IsA(pNewItem, ITEMTYPE_BowQuiver);
-          wLayer = 0;
-          if (bIsQuiver) {
-            nLine = 0xfa;
-            set_quiver_quantity:
-            wLayer = 0;
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pNewItem, UNITSTAT_quantity, nLine, wLayer);
-          } else {
-            nLine = D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pNewItem);
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pNewItem, UNITSTAT_durability, nLine, wLayer);
-          }
+        PLAYER_PlaceItemInInventory(pGame, 1, pUnit, pItem);
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_BowQuiver)) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_quantity, 250, 0);
         } else {
-          PLAYER_PlaceItemInInventory(__frame0.pGameSaved, 1, pUnit, pNewItem);
-          bIsQuiver = D2Common::ITEMS::Items::ITEMS_IsA(pNewItem, ITEMTYPE_BowQuiver);
-          wLayer = 0;
-          if (bIsQuiver) {
-            nLine = 0xfa;
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pNewItem, UNITSTAT_quantity, nLine, wLayer);
-          } else {
-            wLayer = 0;
-            nLine = D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pNewItem);
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pNewItem, UNITSTAT_durability, nLine, wLayer);
-          }
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_durability, D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pItem), 0);
+        }
 
-          bIsQuiver = D2Common::ITEMS::Items::ITEMS_IsA(pNewItem, ITEMTYPE_BowQuiver);
-          if (bIsQuiver) {
-            nLine = 100;
-            goto set_quiver_quantity;
-          }
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_BowQuiver)) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_quantity, 100, 0);
         }
       }
-
-      __frame0.i++;
-    } while (__frame0.i < pCharItem->nItemCount);
+    }
 }
 
 // 1.14d mac: 001f7760
