@@ -2130,7 +2130,7 @@ void __stdcall CELCMP_DrawCelFrame(D2GfxDataStrc * pGfxData, int32_t nDrawX, int
       return;
     }
 
-    BYTE* pDst = pDstBits + (nDrawY * nDstPitch + nDrawX);
+    BYTE* pDst = pDstBits + (int32_t)(nDrawY * nDstPitch + nDrawX);
     int nFormat = 0;
     if (pDC6) {
       nFormat = pDC6->nFormat;
@@ -2257,7 +2257,7 @@ void __stdcall CELCMP_DrawCelFrameCentered(D2GfxDataStrc * pGfxData, int32_t nDr
       }
 
       nDrawX -= nClipRows;
-      FastCmp::FASTCMP_DecompressRLEWithAlpha(pFrameBlock, pDstBits + (nDrawY * nDstPitch + nDrawX), nDrawX, nClipLeft, nClipRight, nDstPitch, nClipRows, nRowsToRender, pBlendTable, byBlendColor);
+      FastCmp::FASTCMP_DecompressRLEWithAlpha(pFrameBlock, pDstBits + (int32_t)(nDrawY * nDstPitch + nDrawX), nDrawX, nClipLeft, nClipRight, nDstPitch, nClipRows, nRowsToRender, pBlendTable, byBlendColor);
       return;
     }
 }
