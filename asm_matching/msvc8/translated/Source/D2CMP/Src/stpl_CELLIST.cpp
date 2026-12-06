@@ -86,6 +86,11 @@ template<> uint32_t TSHashTable<CELLIST, HASHKEY_NONE>::ComputeSlot(uint32_t dwH
     return this->nSlotMask & dwHashVal;
 }
 
+// Returns 4. Unreferenced in 1.14d.
+int Unreferenced_00601d10() {
+    return 4;
+}
+
 // stpl-orphan: a COMDAT copy in TSLink<CELLIST> that no member owns
 TSLink<::CELLIST>* __fastcall NextLink_Unreferenced2(TSLink<::CELLIST>* pThis, int, intptr_t nLinkOffset) {
     intptr_t nOffsetOrRef = pThis->m_next;

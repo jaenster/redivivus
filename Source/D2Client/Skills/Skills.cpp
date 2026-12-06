@@ -475,6 +475,11 @@ static int SKILLCLTDOFUNCS_SIZE = 0x82; D2_STATIC_GUARD(SKILLCLTDOFUNCS_SIZE, "S
 
 namespace D2Client::SKILLS::Skills {
 
+// The number of States.txt records. Unreferenced in 1.14d.
+int Unreferenced_004c51d0() {
+    return D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize;
+}
+
 // Computes a world-tile coordinate one step in front of pUnit based on its facing direction. Reads the 3-bit direction (GetDirection >> 3), applies precomputed cos/sin offset tables (8 directions), and writes result to *pX/*pY. Handles both dynamic-path and static-path units (objects/missiles). Falls back to (0, offsetY) if pDynamicPath is null.
 // 1.14d mac: 00080e20
 void __fastcall GetPositionNextToPlayerDirection(D2UnitStrc * pUnit, int32_t * pX, int32_t * pY) {
@@ -2448,6 +2453,11 @@ D2CUnitEventStrc * __fastcall AttachClientStateHandler(D2UnitStrc * pUnit, int n
     }
 
     return nullptr;
+}
+
+// The number of Missiles.txt records. Unreferenced in 1.14d.
+int Unreferenced_004c7c80() {
+    return D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize;
 }
 
 } // namespace D2Client::SKILLS::Skills

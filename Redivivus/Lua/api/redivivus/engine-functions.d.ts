@@ -6843,6 +6843,8 @@ export interface NS_D2Common_ITEMS_ItemMods<T extends Tier> {
 }
 export interface NS_D2Common_ITEMS_Items<T extends Tier> {
     readonly "BARBARIAN_CheckItemData_b1or2Handed_isTrue": EngineFunction<(this: void, pUnit: U<T> | undefined, pItem: U<T> | undefined) => number>;
+    /** Cannot be overridden: it is static in a header: every unit that includes it has its own copy. */
+    readonly "BITMANIP_ReadInline": RefusedFunction;
     readonly "CalculateRunewordByItem": EngineFunction<(this: void, pItem: U<T> | undefined) => P<T, "D2RuneTableStrc"> | undefined>;
     readonly "CalculateTransactionCost_Thunk": EngineFunction<(this: void, pUnit: U<T> | undefined, pItem: U<T> | undefined, nDifficulty: number, pQuestBitBuffer: P<T, "D2BitBufferStrc"> | undefined, nNpcId: number, nTransactionType: number) => number>;
     readonly "CheckItemFlag": EngineFunction<(this: void, pUnit: U<T> | undefined, neD2ItemFlag: number, nLine: number, szText: P<T, "char"> | undefined) => number>;
@@ -13749,6 +13751,7 @@ export interface NS_D2Multi_ComCallback<T extends Tier> {
     readonly "COMCALLBACK_ReturnFalse": EngineFunction<(this: void, dwCbArg1: number, dwCbArg2: number, szText1: P<T, "char"> | undefined, szText2: P<T, "char"> | undefined) => number>;
     readonly "COMCALLBACK_ReturnTrue": EngineFunction<(this: void, dwCbArg1: number, dwCbArg2: number, szText1: P<T, "char"> | undefined, szText2: P<T, "char"> | undefined) => number>;
     readonly "COMCALLBACK_ScrollChannelUserList": EngineFunction<(this: void, nScrollDelta: number) => void>;
+    readonly "COMCALLBACK_ToHexDigit": EngineFunction<(this: void, nValue: number) => number>;
     readonly "COMCALLBACK_UpdateChannelUserList": EngineFunction<(this: void) => void>;
     readonly "COMCALLBACK_ValidateEmoteTarget": EngineFunction<(this: void, szPlayerName: P<T, "char"> | undefined, szEmoteText: P<T, "char"> | undefined) => void>;
     readonly "COMCALLBACK_ValidateGameJoinability": EngineFunction<(this: void) => number>;

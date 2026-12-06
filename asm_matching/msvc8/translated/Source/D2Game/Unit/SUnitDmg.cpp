@@ -2368,6 +2368,28 @@ D2DamageStrc * __fastcall DAMAGE_FindCombatEntry(D2UnitStrc * pUnit, D2UnitStrc 
     return nullptr;
 }
 
+// The low byte of the result flags of pUnit's queued combat entry against pUnit2, or 0 when
+// there is none. Unreferenced in 1.14d.
+uint16_t __fastcall Unreferenced_0057d700(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+    if (!pUnit2 || !pUnit) {
+      return 0;
+    }
+
+    D2CombatEntryStrc* pEntry = (D2CombatEntryStrc*)pUnit->pCombat;
+    if (!pEntry) {
+      return 0;
+    }
+
+    do {
+      if (pEntry->eAttackerType == pUnit->eUnitType && pEntry->nAttackerGUID == pUnit->nUnitGUID && pEntry->eDefenderType == pUnit2->eUnitType && pEntry->nDefenderGUID == pUnit2->nUnitGUID) {
+        return (uint8_t)pEntry->sDamage.wResultFlags;
+      }
+      pEntry = pEntry->pNext;
+    } while (pEntry);
+
+    return 0;
+}
+
 uint32_t __stdcall DAMAGE_RollMinMaxDamageRange(D2UnitStrc * pUnit, uint32_t * pnMinDamage, uint32_t * pnMaxDamage) {
     uint32_t nRangeRoll = *pnMinDamage;
     nRangeRoll = D2_SeedRollLimited(&pUnit->sSeed, nRangeRoll);

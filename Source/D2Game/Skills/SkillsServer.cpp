@@ -4404,6 +4404,11 @@ D2StatListStrc * __fastcall SKILL_CreateTimedAuraStatList(::SGAMEDATA * pGame, D
     return &pStatListEx->sStatList;
 }
 
+// Returns 5. Unreferenced in 1.14d.
+int Unreferenced_00570680() {
+    return 5;
+}
+
 void __fastcall SKILLS_CallD2UpdateStateWithOne(uint16_t * wszText, eD2States pfnMenuInstance) {
     D2UpdateState((D2UnitStrc*)wszText, pfnMenuInstance, 1);
 }

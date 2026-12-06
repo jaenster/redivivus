@@ -1449,6 +1449,11 @@ BOOL __fastcall ITEMMOD_ApplyCrudeQualityVersioned(D2UnitStrc * pUnit, D2ItemGen
     return BVar1;
 }
 
+// Returns 0x2b. Unreferenced in 1.14d.
+int Unreferenced_005c2fe0() {
+    return 0x2b;
+}
+
 static void * keep_005c0d20 = (0 ? (SKILLITEMS_GetDispatchTableRange(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::SKILLS::Items

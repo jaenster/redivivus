@@ -776,6 +776,14 @@ void __fastcall DRAW_NoOp(int32_t nScreenMode) {
 
 }
 
+// The absolute value of nValue. Unreferenced in 1.14d.
+int __fastcall Unreferenced_00457450(int nValue) {
+    if (nValue < 0) {
+      nValue = -nValue;
+    }
+    return nValue;
+}
+
 // 1.14d mac: 000d2dda
 void __stdcall DRAW_PfHandlerCallback_CloseActivePanels(D2UIMouseMsgStrc * pMsg) {
     ui::UI_CloseActivePanels(1, 0);

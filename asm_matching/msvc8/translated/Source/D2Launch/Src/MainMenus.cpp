@@ -9664,6 +9664,11 @@ uint32_t __fastcall MAINMENU_GetFlagBits8To12(uint32_t dwFlags) {
     return dwFlags >> 8 & 0x1f;
 }
 
+// Forwards to MAINMENU_QueryAndBuildRealmList. Unreferenced in 1.14d.
+void __stdcall Unreferenced_004379f0() {
+    MAINMENU_QueryAndBuildRealmList();
+}
+
 // 1.14d mac: 002ba5e9
 int __stdcall LAUNCHER_PollBNConnectionPump(int nFrameIndex) {
     BOOL BVar1 = Launcher::gpBNetCallbacks->pfnWaitForLogonResponse();

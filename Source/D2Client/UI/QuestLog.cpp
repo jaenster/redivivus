@@ -1026,6 +1026,11 @@ D2QuestLogStrc gQuestLog = {}; D2_GLOBAL_GUARD(gQuestLog, "gQuestLog");
 
 namespace D2Client::UI::QuestLog {
 
+// Sets the quest log's active act (its argument arrives in eax). Unreferenced in 1.14d.
+static void Unreferenced_004a18e0(uint32_t nActiveAct) {
+    gQuestLog.nQuestLogActiveAct = nActiveAct;
+}
+
 void __stdcall QUESTLOG_ResetQuestSelections_Unref_004a18f0() {
     gQuestLogSelectedQuestByAct[0] = -1;
     gQuestLogSelectedQuestByAct[1] = -1;
@@ -2858,6 +2863,7 @@ void __stdcall QUESTLOG_ClearOpenState1() {
 }
 #endif
 
+static void * keep_004a18e0 = (0 ? (Unreferenced_004a18e0(*(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_004a1930 = (0 ? (QUESTLOG_FindQuestIndexByQuestId(*(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004a3070 = (0 ? (QUESTLOG_GetQuestIdByIcon(*(int32_t *)0), (void *)0) : (void *)0);
 

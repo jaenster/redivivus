@@ -233,6 +233,20 @@ static inline uint32_t D2_RoundUp(uint32_t n, uint32_t g) {
 static inline uint32_t BigBuffer_Count(BigBuffer * pBig) {
     return pBig->nCount - pBig->nStartWord;
 }
+// BigData's scratch stack. 00420e60 and 00420e70 are two identical copies, with no callers.
+BigStack * __thiscall Unreferenced_00420e60(BigData * pBigData) {
+    return &pBigData->sStack;
+}
+
+BigStack * __thiscall Unreferenced_00420e70(BigData * pBigData) {
+    return &pBigData->sStack;
+}
+
+// BigData's byte output buffer. Unreferenced in 1.14d.
+TSGrowableArray_Uc * __thiscall Unreferenced_00420e80(BigData * pBigData) {
+    return &pBigData->sOutBuffer;
+}
+
 // The low limb of a 64-bit accumulator, leaving the carry in it.
 static inline uint32_t SBIG_ExtractLowPart(uint64_t * pnAccum) {
     uint32_t nLow = (uint32_t)*pnAccum;

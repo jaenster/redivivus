@@ -362,4 +362,9 @@ void __fastcall MISSILES_SendMissilePacket(D2ClientStrc * pClient, ::SGAMEDATA *
     GAME::SCmd::NET_D2GS_SERVER_Send_0x73_MissileData(pClient, &sPacket);
 }
 
+// Returns the low word of its register argument. Unreferenced in 1.14d.
+uint16_t __fastcall Unreferenced_0059fff0(uint16_t nValue) {
+    return nValue;
+}
+
 }}} // namespace D2Game::MISSILES::Missiles
