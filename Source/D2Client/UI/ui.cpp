@@ -6053,6 +6053,24 @@ static void __stdcall UI_ReadLineFromShortArray(short * pnDest, int32_t nMaxChar
     }
 }
 
+static inline int UI_GetConfigListTop() {
+    return (WindowSizeY - 0x1a4) / 2;
+}
+
+// The key-binding list's row count, the rows it shows and the scroll track's cell count. The
+// binary keeps the list-top arithmetic these expand to instead of folding it to a constant.
+static inline int UI_GetConfigListRows() {
+    return ((UI_GetConfigListTop() + 0x16c) - (UI_GetConfigListTop() + 0x28)) / 0x12;
+}
+
+static inline int UI_GetConfigVisibleLines() {
+    return UI_GetConfigListRows() - 3;
+}
+
+static inline int UI_GetConfigTrackCels() {
+    return (UI_GetConfigListRows() * 0x12 - 0x4e) / 0xc + 1;
+}
+
 void __stdcall UI_InitializeStatDescriptionPointers() {
     // Static local variables (originally global data)
     static D2ConfigControlDescStrc gaConfigControlBindingsExpansion[62] = {
@@ -6368,19 +6386,17 @@ void __stdcall UI_InitializeStatDescriptionPointers() {
     }
 }; D2_STATIC_GUARD(gaConfigControlBindingsExpansion, "D2Client::UI::ui::UI_InitializeStatDescriptionPointers::gaConfigControlBindingsExpansion");
 
-    BOOL bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
-    if (bIsExpansion) {
+    if (GAME::Game::CLIENT_CheckExpansion()) {
       gpStatDescriptorTable = gaConfigControlBindingsExpansion;
       gnUICtrlConfigTotalRows = 0x3e;
-      gnUICtrlConfigColumnWidth = 0x2f;
-      gnUICtrlConfigScrollMaxLines = 5;
-      return;
+      gnUICtrlConfigScrollMaxLines = UI_GetConfigTrackCels() * UI_GetConfigVisibleLines() / gnUICtrlConfigTotalRows;
+      gnUICtrlConfigColumnWidth = gnUICtrlConfigTotalRows - UI_GetConfigVisibleLines();
+    } else {
+      gpStatDescriptorTable = gaConfigControlBindings;
+      gnUICtrlConfigTotalRows = 0x33;
+      gnUICtrlConfigScrollMaxLines = UI_GetConfigTrackCels() * UI_GetConfigVisibleLines() / gnUICtrlConfigTotalRows;
+      gnUICtrlConfigColumnWidth = gnUICtrlConfigTotalRows - UI_GetConfigVisibleLines();
     }
-
-    gpStatDescriptorTable = gaConfigControlBindings;
-    gnUICtrlConfigTotalRows = 0x33;
-    gnUICtrlConfigColumnWidth = 0x24;
-    gnUICtrlConfigScrollMaxLines = 6;
 }
 
 // Control-configuration panel geometry: the list box, its scroll track and the visible line count.
@@ -6570,10 +6586,6 @@ static inline int UI_GetConfigPanelLeft() {
 
 static inline int UI_GetConfigPanelRight() {
     return UI_GetConfigPanelLeft() + (ScreenSizeX - UI_GetConfigPanelLeft() * 2);
-}
-
-static inline int UI_GetConfigListTop() {
-    return (WindowSizeY - 0x1a4) / 2;
 }
 
 // 1.14d mac: 000cd820
