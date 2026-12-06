@@ -963,53 +963,18 @@ static BOOL __stdcall PATH_CheckCollisionOnStep(D2PathPointStrc tNewPos, D2PathP
 
 // Computes a direct (non-pathfound) movement velocity vector toward the current path target. Reads existing velocity into pVelOut[0/1]. If the path type is not 4, calculates the delta to the target waypoint in fixed-point; if both delta components are within the current speed magnitude, snaps the velocity exactly to the remaining delta and returns 1 (target reached this step). Otherwise leaves velocity unchanged and returns 0.
 static BOOL __stdcall PATH_ComputeDirectMovementVector(int * pVelOut, D2DynamicPathStrc * pDynamicPath) {
-    int nAbsDeltaX;
-    int nAbsVelY;
-    int nAbsDeltaY;
-    int nMaxVelComponent;
-    int nTargetXfp;
-    int nAbsVelX;
-    int nAbsVelYCopy;
-    *pVelOut = pDynamicPath->nVelocityX;
+    pVelOut[0] = pDynamicPath->nVelocityX;
     pVelOut[1] = pDynamicPath->nVelocityY;
     if (pDynamicPath->ePathType != 4) {
-      int nDeltaX;
-      nTargetXfp = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nY << 0x10) + 0x8000;
-      nDeltaX = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nX << 0x10) + 0x8000 - pDynamicPath->Coords.tFixed.x;
-      nAbsDeltaX = nDeltaX;
-      if (nDeltaX < 0) {
-        nAbsDeltaX = -nDeltaX;
-      }
-
-      nAbsDeltaY = nTargetXfp - pDynamicPath->Coords.tFixed.y;
-      if (nAbsDeltaY < 0) {
-        nAbsDeltaY = -nAbsDeltaY;
-      }
-
-      nMaxVelComponent = *pVelOut;
-      nAbsVelX = nMaxVelComponent;
-      if (nMaxVelComponent < 0) {
-        nAbsVelX = -nMaxVelComponent;
-      }
-
-      nAbsVelYCopy = pVelOut[1];
-      nAbsVelY = nAbsVelYCopy;
-      if (nAbsVelYCopy < 0) {
-        nAbsVelY = -nAbsVelYCopy;
-      }
-      if (nAbsVelX > nAbsVelY) {
-        if (nMaxVelComponent < 0) {
-          nMaxVelComponent = -nMaxVelComponent;
-        }
-      } else {
-        nMaxVelComponent = nAbsVelYCopy;
-        if (nAbsVelYCopy < 0) {
-          nMaxVelComponent = -nAbsVelYCopy;
-        }
-      }
-      if (nAbsDeltaX <= nMaxVelComponent && nAbsDeltaY <= nMaxVelComponent) {
-        *pVelOut = nDeltaX;
-        pVelOut[1] = nTargetXfp - pDynamicPath->Coords.tFixed.y;
+      int nTargetX = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nX << 0x10) + 0x8000;
+      int nTargetY = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nY << 0x10) + 0x8000;
+      int nDeltaX = nTargetX - pDynamicPath->Coords.tFixed.x;
+      int nAbsDeltaX = nDeltaX < 0 ? -nDeltaX : nDeltaX;
+      int nAbsDeltaY = nTargetY - pDynamicPath->Coords.tFixed.y < 0 ? -(nTargetY - pDynamicPath->Coords.tFixed.y) : nTargetY - pDynamicPath->Coords.tFixed.y;
+      int nSpeed = (pVelOut[0] < 0 ? -pVelOut[0] : pVelOut[0]) > (pVelOut[1] < 0 ? -pVelOut[1] : pVelOut[1]) ? (pVelOut[0] < 0 ? -pVelOut[0] : pVelOut[0]) : (pVelOut[1] < 0 ? -pVelOut[1] : pVelOut[1]);
+      if (nAbsDeltaX <= nSpeed && nAbsDeltaY <= nSpeed) {
+        pVelOut[0] = nDeltaX;
+        pVelOut[1] = nTargetY - pDynamicPath->Coords.tFixed.y;
         return 1;
       }
     }
