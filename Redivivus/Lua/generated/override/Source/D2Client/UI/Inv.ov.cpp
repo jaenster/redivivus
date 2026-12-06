@@ -532,7 +532,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(2956, "D2Client.UI.Inv.INV_DrawHirelingStatLabels", ::D2Client::UI::Inv::d2lua_ov_2956, 4, "v", ""),
     D2LUA_OV(2957, "D2Client.UI.Inv.INV_DrawHirelingStats", ::D2Client::UI::Inv::d2lua_ov_2957, 4, "vw", "D2UnitStrc"),
     D2LUA_OV(2958, "D2Client.UI.Inv.INV_DrawHirelingEmptySlots", ::D2Client::UI::Inv::d2lua_ov_2958, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2959, "D2Client.UI.Inv.INV_CanHirelingEquipItem", ::D2Client::UI::Inv::d2lua_ov_2959, 4, "nwwp", "D2UnitStrc|D2UnitStrc|bool"),
+    D2LUA_OV(2959, "D2Client.UI.Inv.INV_CanHirelingEquipItem", ::D2Client::UI::Inv::d2lua_ov_2959, 4, "nwwp", "D2UnitStrc|D2UnitStrc|int32_t"),
     D2LUA_OV(2960, "D2Client.UI.Inv.INV_DrawHirelingCursorHighlight", ::D2Client::UI::Inv::d2lua_ov_2960, 4, "vw", "D2UnitStrc"),
     D2LUA_OV(2961, "D2Client.UI.Inv.INV_DrawHirelingEquippedItems", ::D2Client::UI::Inv::d2lua_ov_2961, 4, "vw", "D2UnitStrc"),
     D2LUA_OV(2962, "D2Client.UI.Inv.Unreferenced_0048b640", ::D2Client::UI::Inv::d2lua_ov_2962, 4, "w", "D2UnitStrc"),
