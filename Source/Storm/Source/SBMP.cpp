@@ -1137,7 +1137,9 @@ BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, in
 
     D2_CHECKS_BEGIN;
     D2_CHECK(pszPath);
+    D2_CHECKS_ASSUME_(pszPath);
     D2_CHECK(*pszPath);
+    D2_CHECKS_ASSUME_(*pszPath);
     D2_CHECK(nPixelBufferSize || !pPixels);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
     D2MPQFileStrc* pFile;
