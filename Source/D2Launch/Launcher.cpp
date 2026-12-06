@@ -765,6 +765,9 @@ void __fastcall LAUNCHER_DeleteCharacterFiles(D2CharSelStrc * pCharSel, char * s
     } while (hFindFile != (HANDLE)-1);
 }
 
+// The character-select preview keeps the first 11 bytes of each appearance block.
+enum { SAVE_PREVIEW_APPEARANCE_LEN = 11 };
+
 // The .d2s header of versions 0x47..0x5b, before the 0x5c layout moved its fields. Only the
 // fields the character-select preview reads are named.
 struct D2SaveFileHeaderV47Strc {
@@ -828,16 +831,16 @@ uint32_t __fastcall LAUNCHER_LoadCharacterAppearanceFromD2s(char * szCharacterNa
         Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pOutputBuffer, 0xe);
         pOutputBuffer += 2;
         if (!*pEquipment) {
-          for (int i = 0; i < 11; ++i) {
+          for (int i = 0; i < SAVE_PREVIEW_APPEARANCE_LEN; ++i) {
             *pOutputBuffer++ = gaNewCharDefaultAppearance[i];
           }
         } else {
-          memcpy(pOutputBuffer, pEquipment, 11);
-          pOutputBuffer += 11;
+          memcpy(pOutputBuffer, pEquipment, SAVE_PREVIEW_APPEARANCE_LEN);
+          pOutputBuffer += SAVE_PREVIEW_APPEARANCE_LEN;
         }
         *pOutputBuffer++ = nPlayerClass + 1;
-        memcpy(pOutputBuffer, pVisual, 11);
-        pOutputBuffer += 11;
+        memcpy(pOutputBuffer, pVisual, SAVE_PREVIEW_APPEARANCE_LEN);
+        pOutputBuffer += SAVE_PREVIEW_APPEARANCE_LEN;
         *pOutputBuffer++ = nLevel;
         Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pOutputBuffer, nStatus);
         pOutputBuffer += 2;
