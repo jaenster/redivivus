@@ -1120,8 +1120,16 @@ void __fastcall CLIENT_SpawnMonstersAroundUnit(D2UnitStrc * pUnit, int32_t nMons
     POINT ptCenter;
     D2Common::Units::GetCoords(pUnit, &ptCenter);
     for (int nAttempt = 0; nAttempt < 10; nAttempt++) {
-      const int nX = ptCenter.x + D2_SeedRoll(&pUnit->sSeed) % 5 - 2;
-      const int nY = ptCenter.y + D2_SeedRoll(&pUnit->sSeed) % 5 - 2;
+      // Both seed rolls are written out: VC8 then keeps the first roll's result in registers for the
+      // second and drops its stores, as the original does; through an inline call it stores and reloads.
+      uint64_t lSeed = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5u + pUnit->sSeed.nSeedHigh;
+      pUnit->sSeed.nSeedHigh = (uint32_t)(lSeed >> 32);
+      pUnit->sSeed.nSeedLow = (uint32_t)lSeed;
+      const int nX = ptCenter.x + (uint32_t)lSeed % 5 - 2;
+      lSeed = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5u + pUnit->sSeed.nSeedHigh;
+      pUnit->sSeed.nSeedHigh = (uint32_t)(lSeed >> 32);
+      pUnit->sSeed.nSeedLow = (uint32_t)lSeed;
+      const int nY = ptCenter.y + (uint32_t)lSeed % 5 - 2;
       pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
       if (D2Common::Collision::CheckCollision_BlockAll_Width(pRoom, nX, nY, (eD2CollisionUnitSize)pMonStats2->SizeX, 0x3f11) == COLLIDE_NONE) {
         UNIT::CUnit::CreateMissileOrMonster(nMonsterClassId, nX, nY, UNIT_MONSTER, 0);
