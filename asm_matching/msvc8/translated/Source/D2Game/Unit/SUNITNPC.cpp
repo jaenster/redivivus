@@ -52,6 +52,7 @@
 #include "Source/D2Game/Items/Items/Drop.h"
 #include "Source/D2Game/Monster/Create.h"
 #include "Source/D2Game/Monster/MonsterAI.h"
+#include "Source/D2Game/Monster/MonsterAI.inline.h"
 #include "Source/D2Game/Monster/Monsters.h"
 #include "Source/D2Game/Player/Player.h"
 #include "Source/D2Game/Player/PlayerMsg.h"
@@ -1991,7 +1992,6 @@ BOOL __fastcall SUNITNPC_DiscardTradeListRolls(::SGAMEDATA * pGame, D2UnitStrc *
 
 // Resurrects a player's mercenary (hireling): looks up the mercenary unit by gnMonsterSpawnTotalCount, skips units with a special AI sub. Clears and nulls the mercenary's inventory, then resets and re-runs the repair pass (SUNITNPC_RepairItem) so the merc's equipment is restored at full durability after resurrection.
 void __fastcall SUNITNPC_HandleResurrect(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2MonsterAiStrc* pMonAi;
     int nNpcDataIdx;
     if (!gnMonsterSpawnTotalCount) {
       return;
@@ -2003,13 +2003,7 @@ void __fastcall SUNITNPC_HandleResurrect(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     if (!pMercUnit) {
       return;
     }
-    if (pMercUnit->eUnitType == UNIT_MONSTER && pMercUnit->pUnitData.pUnitDataMonster) {
-      pMonAi = pMercUnit->pUnitData.pUnitDataMonster->pMonsterAi;
-    } else {
-      pMonAi = 0;
-    }
-
-    BOOL bIsSpecialAi = D2Game::Monster::MonsterAI::HasAiSub(pMonAi);
+    BOOL bIsSpecialAi = D2Game::Monster::MonsterAI::HasAiSub(D2Game::Monster::MonsterAI::GetMonsterAiInline(pMercUnit));
     if (bIsSpecialAi == 1) {
       return;
     }
@@ -2025,7 +2019,7 @@ void __fastcall SUNITNPC_HandleResurrect(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     }
 
     D2NpcTradeStateStrc* pTradeState = &pNpcData->sTrade;
-    if (!(pTradeState && pNpcData->sTrade.bHasStore)) {
+    if (!(pTradeState && pTradeState->bHasStore)) {
       return;
     }
 
