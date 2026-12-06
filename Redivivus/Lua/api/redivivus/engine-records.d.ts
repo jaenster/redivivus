@@ -28421,13 +28421,6 @@ export interface D2WinTrustData {
     dwProvFlags: number;
     dwUIContext: number;
 }
-/** struct D2WinTrustFileInfo (Source/D2Hell/D2HellRoot.h). */
-export interface D2WinTrustFileInfo {
-    cbStruct: number;
-    pcwszFilePath: Pointer<"void">;
-    hFile: Pointer<"void">;
-    pgKnownSubject: Pointer<"GUID">;
-}
 /** struct D2WinWndHandlerStrc (Source/D2Win/D2Win.h). */
 export interface D2WinWndHandlerStrc {
     nType: number;
@@ -31034,7 +31027,6 @@ export interface EngineRecords {
     D2WinTextBoxListStateStrc: D2WinTextBoxListStateStrc;
     D2WinTimer: D2WinTimer;
     D2WinTrustData: D2WinTrustData;
-    D2WinTrustFileInfo: D2WinTrustFileInfo;
     D2WinWndHandlerStrc: D2WinWndHandlerStrc;
     D2WispFindScratchUnion: D2WispFindScratchUnion;
     D2XSHA1ContextStrc: D2XSHA1ContextStrc;
