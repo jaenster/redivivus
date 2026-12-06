@@ -22,17 +22,15 @@ static_assert(sizeof(void*) != 4 || sizeof(D2PoolBlockStrc) == 0x18, "malloc(...
 
 // The out-of-memory report prints the memory status as 64-bit values split into DWORD halves.
 // 32-bit: GlobalMemoryStatus, DWORD-sized fields, high half 0 (the 1.14d code).
-// 64-bit: SIZE_T fields would truncate, so GlobalMemoryStatusEx and both halves of each DWORDLONG.
+// 64-bit: SIZE_T fields would truncate, so GlobalMemoryStatusEx and each DWORDLONG whole.
 #if D2_ARCH_X86
 #define FOG_MEMORYSTATUS _MEMORYSTATUS
 #define FOG_GLOBALMEMORYSTATUS(s) GlobalMemoryStatus(&(s))
-#define FOG_MEMORYSTATUS_LO(s, f) (s).dw##f
-#define FOG_MEMORYSTATUS_HI(s, f) 0
+#define FOG_MEMORYSTATUS_VALUE(s, f) (s).dw##f
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
 #define FOG_MEMORYSTATUS MEMORYSTATUSEX
 #define FOG_GLOBALMEMORYSTATUS(s) ((s).dwLength = sizeof(s), GlobalMemoryStatusEx(&(s)))
-#define FOG_MEMORYSTATUS_LO(s, f) (uint32_t)((s).ull##f & 0xFFFFFFFFu)
-#define FOG_MEMORYSTATUS_HI(s, f) (uint32_t)((s).ull##f >> 32)
+#define FOG_MEMORYSTATUS_VALUE(s, f) (int64_t)(s).ull##f
 #else
 #error "Memory.cpp: no memory status query for this architecture"
 #endif
@@ -72,17 +70,17 @@ void OutOfMemoryHandler(char * format, ...) {
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "ERROR: Out of memory!");
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "%s", szMessage);
     /* LPMEMORYSTATUS lpBuffer for GlobalMemoryStatus */ FOG_GLOBALMEMORYSTATUS(memStatus);
-    char* szTotalPhys = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_LO(memStatus, TotalPhys), FOG_MEMORYSTATUS_HI(memStatus, TotalPhys));
+    char* szTotalPhys = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_VALUE(memStatus, TotalPhys));
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "total physical:     %s", szTotalPhys);
-    char* szAvailPhys = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_LO(memStatus, AvailPhys), FOG_MEMORYSTATUS_HI(memStatus, AvailPhys));
+    char* szAvailPhys = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_VALUE(memStatus, AvailPhys));
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "available physical: %s", szAvailPhys);
-    char* szTotalPage = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_LO(memStatus, TotalPageFile), FOG_MEMORYSTATUS_HI(memStatus, TotalPageFile));
+    char* szTotalPage = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_VALUE(memStatus, TotalPageFile));
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "total page:         %s", szTotalPage);
-    char* szAvailPage = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_LO(memStatus, AvailPageFile), FOG_MEMORYSTATUS_HI(memStatus, AvailPageFile));
+    char* szAvailPage = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_VALUE(memStatus, AvailPageFile));
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "available page:     %s", szAvailPage);
-    char* szTotalVirtual = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_LO(memStatus, TotalVirtual), FOG_MEMORYSTATUS_HI(memStatus, TotalVirtual));
+    char* szTotalVirtual = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_VALUE(memStatus, TotalVirtual));
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "total virtual:      %s", szTotalVirtual);
-    char* szAvailVirtual = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_LO(memStatus, AvailVirtual), FOG_MEMORYSTATUS_HI(memStatus, AvailVirtual));
+    char* szAvailVirtual = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_VALUE(memStatus, AvailVirtual));
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "available virtual:  %s", szAvailVirtual);
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "");
 }
