@@ -524,7 +524,7 @@ export interface NS_D2CMP_Draw<T extends Tier> {
     readonly "DRAW_BuildAdditiveBlendTable": EngineFunction<(this: void, pPalette: P<T, "LPPALETTEENTRY"> | undefined) => void>;
     readonly "DRAW_BuildAllPaletteTables": EngineFunction<(this: void, pPaletteEntry: P<T, "tagPALETTEENTRY"> | undefined) => P<T, "LPPALETTEENTRY"> | undefined>;
     readonly "DRAW_BuildAlphaBlendTables": EngineFunction<(this: void, pPalette: P<T, "LPPALETTEENTRY"> | undefined) => void>;
-    readonly "DRAW_BuildBrightenLightnessTable": EngineFunction<(this: void, pHSLPalette: P<T, "D2HSLColorStrc"> | undefined, pPalette: P<T, "LPPALETTEENTRY"> | undefined) => void>;
+    readonly "DRAW_BuildBrightenLightnessTable": EngineFunction<(this: void, pPalette: P<T, "LPPALETTEENTRY"> | undefined, pHSLPalette: P<T, "D2HSLColorStrc"> | undefined) => void>;
     readonly "DRAW_BuildBrightenTable": EngineFunction<(this: void, pPalette: P<T, "LPPALETTEENTRY"> | undefined) => void>;
     readonly "DRAW_BuildColorTintTable": EngineFunction<(this: void, pPalette: P<T, "LPPALETTEENTRY"> | undefined) => void>;
     readonly "DRAW_BuildDarkenTable": EngineFunction<(this: void, pPalette: P<T, "LPPALETTEENTRY"> | undefined) => void>;
