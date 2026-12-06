@@ -1382,18 +1382,14 @@ void __stdcall COMCALLBACK_UpdateChannelUserList() {
 // 1.14d mac: 002d5e02
 static void __stdcall COMCALLBACK_AddUserToChannelList(D2ChannelUserStrc * pChannelUser, uint32_t nStatusFlags, char * szUsername, uint8_t * pbRawData) {
     pChannelUser->nStatusFlags = nStatusFlags;
-    uint8_t bVar1 = COMCALLBACK_CreateChannelUser(pbRawData, nStatusFlags, pChannelUser);
+    uint8_t nCharClass = COMCALLBACK_CreateChannelUser(pbRawData, nStatusFlags, pChannelUser);
     Storm::Source::SSTR::SStrCopy(pChannelUser->szUsername, szUsername, 0x7fffffff);
-    uint32_t nPaletteShift = 5;
-    if (pChannelUser->nFlags & 4 && !(pChannelUser->nFlags & 8)) {
-      BOOL bIsExpansion;
-      bIsExpansion = Fog::D2CheckExpansionGame();
-      if (bIsExpansion || bVar1 < 5) {
-        nPaletteShift = 1;
-      }
+    int nPaletteShift = 5;
+    if (pChannelUser->nFlags & 4 && !(pChannelUser->nFlags & 8) && (Fog::D2CheckExpansionGame() || nCharClass < 5)) {
+      nPaletteShift = 1;
     }
 
-    D2Win::Src::D2Comp::D2COMP_CreateCompositeUnit(pChannelUser->pComposite, (uint32_t)bVar1, nPaletteShift, pChannelUser->pbCharData, pChannelUser->szCharItems);
+    D2Win::Src::D2Comp::D2COMP_CreateCompositeUnit(pChannelUser->pComposite, nCharClass, nPaletteShift, pChannelUser->pbCharData, pChannelUser->szCharItems);
     COMCALLBACK_FormatChannelUserData(pChannelUser);
     COMCALLBACK_UpdateChannelUserList();
 }
@@ -1425,20 +1421,18 @@ void __stdcall COMCALLBACK_ClearChannelListView() {
 // 1.14d mac: 002d5da6
 BOOL __fastcall COMCALLBACK_HandleChannelJoin(uint32_t dwUnused, uint32_t dwCbArg2, char * szUsername, uint8_t * pbRawData) {
     D2ChannelUserStrc* pChannelUser = gpChannelUserListHead;
-    do {
-      int nCmpResult;
-      if (!pChannelUser) {
-        return 0;
-      }
+    if (gpChannelUserListHead) {
+      do {
+        if (!strcmp(pChannelUser->szUsername, szUsername)) {
+          COMCALLBACK_AddUserToChannelList(pChannelUser, dwUnused, szUsername, pbRawData);
+          return 1;
+        }
 
-      nCmpResult = strcmp(pChannelUser->szUsername, (char*)(uint8_t*)szUsername);
-      if (!nCmpResult) {
-        COMCALLBACK_AddUserToChannelList(pChannelUser, dwUnused, szUsername, pbRawData);
-        return 1;
-      }
+        pChannelUser = pChannelUser->pNext;
+      } while (pChannelUser);
+    }
 
-      pChannelUser = pChannelUser->pNext;
-    } while (true);
+    return 0;
 }
 
 BOOL __stdcall COMCALLBACK_AppendServerMessage(uint32_t dwParam, char * szText) {
