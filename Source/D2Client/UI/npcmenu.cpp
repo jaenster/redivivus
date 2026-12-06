@@ -30,6 +30,7 @@
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/D2Game.h"
 #include "Source/D2Lang/D2Lang.h"
 #include "Source/D2Lang/Unicode/UnicodeChar.h"
@@ -67,9 +68,9 @@ typedef void (*fpListBoxItemActivated)();
 typedef void (__fastcall *fnUnitIterCallback)(void * pUnit);
 #endif
 
-uint32_t gNPCMenuSelectionPtrTable = 0x9; D2_GLOBAL_GUARD(gNPCMenuSelectionPtrTable, "gNPCMenuSelectionPtrTable");
+static uint32_t gNPCMenuSelectionPtrTable = 0x9; D2_STATIC_GUARD(gNPCMenuSelectionPtrTable, "gNPCMenuSelectionPtrTable");
 namespace D2Client::UI::npcmenu {
-short nMercNameId = -0x1; D2_GLOBAL_GUARD(nMercNameId, "D2Client::UI::npcmenu::nMercNameId");
+uint16_t nMercNameId = 0xffff; D2_GLOBAL_GUARD(nMercNameId, "D2Client::UI::npcmenu::nMercNameId");
 } // namespace D2Client::UI::npcmenu
 D2SpeechBankStrc gaNpcSpeechData_725498[12] = {
     {
@@ -4943,7 +4944,7 @@ D2BitBufferStrc * __stdcall GetQuestInfo() {
 // Resets the NPC menu: nMercNameId = -1, NPCMENU_Cleanup, NPCMENU_Initialize, clears gbNpcMenuRandomDialogSeed and the two flag bytes (+0x11, bUpdated) of every D2NPCSpeech entry.
 // 1.14d mac: 000c8d1f
 void __stdcall ResetNPCSpeeches() {
-    nMercNameId = -1;
+    nMercNameId = 0xffff;
     NPCMENU_Cleanup();
     NPCMENU_Initialize();
     gNpcMenuState.bRandomDialogSeed = 0;
@@ -6939,14 +6940,7 @@ static void __stdcall NPCMENU_HandleMenuSelection(D2UnitStrc * pUnit, int32_t bR
     }
 }; D2_STATIC_GUARD(gaNpcMenuQuestCallbackTable, "D2Client::UI::npcmenu::NPCMENU_HandleMenuSelection::gaNpcMenuQuestCallbackTable");
 
-    uint32_t nClassId;
-    DWORD bMenuUiOpened;
-    int nSpeechLoopIdx;
-    eD2Sounds nSoundId;
-    int nNpcClassId;
     GAME::Game::UI_ResetInputState();
-    int nGreetingMode;
-    nGreetingMode = 0;
     if (!pUnit) {
       gNpcMenuState.eNpcUiState = NPCUI_NONE;
       Inv::INV_ResetHoverAndContextState();
@@ -6955,91 +6949,61 @@ static void __stdcall NPCMENU_HandleMenuSelection(D2UnitStrc * pUnit, int32_t bR
       return;
     }
 
-    uint16_t wStatLayer;
-    wStatLayer = 0;
-    eD2UnitStat eStat;
-    eStat = UNITSTAT_gold;
     gNpcMenuState.eNpcUiState = NPCUI_MENU;
     gNpcMenuState.nTransactionType = 0;
-    gNpcMenuState.nPlayerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), eStat, wStatLayer);
+    gNpcMenuState.nPlayerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
     ui::UI_CloseActivePanels(0, 0);
     if (!bReopenMenu) {
-      D2UnitStrc* pNpcUnit = !gNpcMenuState.bInteractingWithNpc ? 0 : UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
-      if (pUnit == pNpcUnit) {
+      if (pUnit == (gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : nullptr)) {
         return;
       }
-      if (gNpcMenuState.bInteractingWithNpc) {
-        pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
-        if (pNpcUnit) {
-          NPCMENU_CloseAndResetAll();
-          return;
-        }
+      if (gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : nullptr) {
+        NPCMENU_CloseAndResetAll();
+        return;
       }
     } else if (gNpcMenuState.bInteractingWithNpc) {
       UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
     }
 
-    int32_t nMenuEntryIdx;
-    nMenuEntryIdx = gNPCMenuSelectionPtrTable;
     gNpcMenuState.bInteractingWithNpc = 1;
     gNpcMenuState.nCurrentInteractedNpcGUID = pUnit->nUnitGUID;
     gNpcMenuState.nCurrentInteractedNpcClassId = pUnit->nClassId;
     pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-    nNpcClassId = pUnit->nClassId;
-    NPCMENU_CheckQuestDependentCallbacks(gaNpcMenuQuestCallbackTable, nNpcClassId, gNpcMenuState.pBitBuffer, nMenuEntryIdx);
+    int nNpcClassId = pUnit->nClassId;
+    NPCMENU_CheckQuestDependentCallbacks(gaNpcMenuQuestCallbackTable, nNpcClassId, gNpcMenuState.pBitBuffer, gNPCMenuSelectionPtrTable);
     if (gNpcMenuState.nNpcSoundIndex) {
       if (gNpcMenuState.nNpcClassId) {
         Sound::SOUND_StopById(gNpcMenuState.nNpcClassId);
         gNpcMenuState.nNpcClassId = 0;
       }
-
       gNpcMenuState.nNpcSoundIndex = 0;
     }
 
-    nClassId = pUnit->nClassId;
-    if (nClassId <= 0xfc) {
-      if (nClassId != 0xfc) {
-        if (nClassId != 0x96) {
-          if (nClassId != 0xc6) {
-            goto open_npc_menu;
-          }
-
-          nClassId = (uint32_t)(nMercNameId != -1);
-          nMenuEntryIdx = 8;
-        } else {
-          wStatLayer = 0;
-          eStat = UNITSTAT_level;
-          nSpeechLoopIdx = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), eStat, wStatLayer);
-          if (nSpeechLoopIdx >= 8) {
-            NPCMENU_EnableKashyaHireOption();
-          }
-
-          nMenuEntryIdx = 0xb;
-          nClassId = (uint32_t)(nMercNameId != -1);
+    switch ((uint32_t)pUnit->nClassId) {
+      case 0x96:
+        if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_level, 0) >= 8) {
+          NPCMENU_EnableKashyaHireOption();
         }
-      } else {
-        nMenuEntryIdx = 0x18;
-        nClassId = (uint32_t)(nMercNameId != -1);
-      }
-    } else if (nClassId != 0x16f) {
-      if (nClassId != 0x203) {
-        goto open_npc_menu;
-      }
-
-      nClassId = (uint32_t)(nMercNameId != -1);
-      nMenuEntryIdx = 0x2b;
-    } else {
-      nMenuEntryIdx = 0x15;
-      nClassId = (uint32_t)(nMercNameId != -1);
+        NPCMENU_ConfigureMenuOption(nMercNameId != 0xffff, 0xb);
+        break;
+      case 0xc6:
+        NPCMENU_ConfigureMenuOption(nMercNameId != 0xffff, 8);
+        break;
+      case 0xfc:
+        NPCMENU_ConfigureMenuOption(nMercNameId != 0xffff, 0x18);
+        break;
+      case 0x16f:
+        NPCMENU_ConfigureMenuOption(nMercNameId != 0xffff, 0x15);
+        break;
+      case 0x203:
+        NPCMENU_ConfigureMenuOption(nMercNameId != 0xffff, 0x2b);
+        break;
     }
 
-    NPCMENU_ConfigureMenuOption(nClassId, nMenuEntryIdx);
-    open_npc_menu:
-    bMenuUiOpened = ui::SetUIFlag(UI_NPCMENU, UI_SET, 0);
-    if (!bMenuUiOpened) {
+    if (!ui::SetUIFlag(UI_NPCMENU, UI_SET, 0)) {
       gNpcMenuState.eNpcUiState = NPCUI_NONE;
       pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x30, 1, pUnit->nUnitGUID);
+      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x30, 1, D2Common::Units::GetGUIDInline(pUnit));
       gNpcMenuState.bInteractingWithNpc = 0;
       NPCMENU_ClearHireListAndStopNpcSound(pUnit->nUnitGUID);
       return;
@@ -7050,27 +7014,22 @@ static void __stdcall NPCMENU_HandleMenuSelection(D2UnitStrc * pUnit, int32_t bR
       return;
     }
 
-    nSpeechLoopIdx = 0;
-    if (D2NPCSpeechCount > 0) {
-      do {
-        if (D2NPCSpeech[nSpeechLoopIdx].nNpcID == nNpcClassId) {
-          if (D2NPCSpeech[nSpeechLoopIdx].bUpdated == '\x01') {
-            D2NPCSpeech[nSpeechLoopIdx].bUpdated = '\0';
-            nGreetingMode = 2;
-          }
-          if (D2NPCSpeech[nSpeechLoopIdx].bGreeting != '\x01') {
-            return;
-          }
-
-          D2NPCSpeech[nSpeechLoopIdx].bGreeting = '\0';
-          break;
+    int nGreetingMode = 0;
+    for (int i = 0; i < D2NPCSpeechCount; i++) {
+      if (D2NPCSpeech[i].nNpcID == nNpcClassId) {
+        if (D2NPCSpeech[i].bUpdated == 1) {
+          D2NPCSpeech[i].bUpdated = 0;
+          nGreetingMode = 2;
         }
-
-        nSpeechLoopIdx++;
-      } while (nSpeechLoopIdx < D2NPCSpeechCount);
+        if (D2NPCSpeech[i].bGreeting != 1) {
+          return;
+        }
+        D2NPCSpeech[i].bGreeting = 0;
+        break;
+      }
     }
 
-    nSoundId = GAME::Sound::SOUND_SelectNpcGreetingSound(pUnit, nGreetingMode);
+    eD2Sounds nSoundId = GAME::Sound::SOUND_SelectNpcGreetingSound(pUnit, nGreetingMode);
     if (nSoundId == SOUND_NONE) {
       return;
     }

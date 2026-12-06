@@ -24,7 +24,6 @@ struct D2SpeechBankStrc;
 struct DC6;
 struct ListBoxWrapper;
 
-extern uint32_t gNPCMenuSelectionPtrTable;
 extern D2SpeechBankStrc gaNpcSpeechData_725498[12];
 extern D2SpeechBankStrc gaNpcSpeechBank_725550[11];
 extern D2SpeechBankStrc gaNpcDialogOptionData_7255f8[9];
@@ -119,6 +118,6 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2NpcMenuStateStrc {
 static_assert(sizeof(void*) != 4 || sizeof(D2NpcMenuStateStrc) == 0x160, "D2NpcMenuStateStrc is 0x160 bytes in the 32-bit build");
 
 namespace D2Client::UI::npcmenu {
-extern short nMercNameId;
+extern uint16_t nMercNameId;
 extern D2NpcMenuStateStrc gNpcMenuState;
 } // namespace D2Client::UI::npcmenu
