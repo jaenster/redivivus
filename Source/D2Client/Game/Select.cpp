@@ -730,7 +730,7 @@ static D2UnitStrc * __stdcall SELECT_GetTargetCoords(int * pnOutX, D2UnitStrc * 
 
 // Client-side skill targeting resolver (D2Game::Game::Select). Given a candidate target unit and the requested cast position (*pX/*pY), returns the unit/coords the skill should actually act on. If the candidate is an already-active player it is kept as-is; otherwise (for non-flags4&1 skills) the candidate is dropped and its dynamic-path coords are substituted. If the requested position equals the local player's own position, it is nudged to the tile in front of the player (GetPositionNextToPlayerDirection). Suppresses targeting while moving for certain bUseFlags combos. Finally, if the player can use the skill (PLRSKILLS_CanUseSkillCheck) it applies skill-flag-driven target selection: flag 0x40 -> SKILL_FindTargetInRange, flag 0x20 + bAllowDirectional -> facing-direction target, flag 0x80 -> ground coords. Returns the resolved target unit (may be null) and writes resolved coords back through pX/pY.
 // 1.14d mac: 0007baac D2Client::GAME::Select::SKILL_ValidateTarget
-D2UnitStrc * __fastcall SKILL_ValidateTarget(D2SkillStrc * pSkill, D2UnitStrc * pUnit, int32_t * pX, int32_t * pY, uint8_t bUseFlags, int32_t bAllowDirectional) {
+D2UnitStrc * __fastcall SKILL_ValidateTarget(D2SkillStrc * pSkill, D2UnitStrc * pUnit, int32_t * pX, int32_t * pY, uint32_t dwUseFlags, int32_t bAllowDirectional) {
     int nUnitCoord;
     int32_t nPosOrResult;
     BOOL bIsMoving;
@@ -782,7 +782,7 @@ D2UnitStrc * __fastcall SKILL_ValidateTarget(D2SkillStrc * pSkill, D2UnitStrc * 
     }
 
     resolve_target:
-    if (bUseFlags & 8 && bUseFlags & 1 && !(bUseFlags & 0x20) && (bIsMoving = D2Common::Units::IsInMovingMode(pPlayerUnit_lcl) , bIsMoving != 0)) {
+    if (dwUseFlags & 8 && dwUseFlags & 1 && !(dwUseFlags & 0x20) && (bIsMoving = D2Common::Units::IsInMovingMode(pPlayerUnit_lcl) , bIsMoving != 0)) {
       return pUnit;
     }
     nPosOrResult = UNIT::PlrSkills::PLRSKILLS_CanUseSkillCheck(pPlayerUnit_lcl, pSkill);

@@ -8,6 +8,7 @@
 #include "Source/D2Client/Draw/dLightMap.h"
 #include "Source/D2Client/Game/Env.h"
 #include "Source/D2Client/Engine.h"
+#include "Source/D2Client/Engine.inline.h"
 #include "Source/D2Client/Engine/Gfx.h"
 #include "Source/D2Client/Game/Game.h"
 #include "Source/D2Client/Game/Msg.h"
@@ -1482,33 +1483,23 @@ static void __stdcall PLAYER_InteractWithUnitByType(eD2UnitType eTargetUnitType,
 
 // Client-side skill-action validator called before queuing a skill use. Checks town restrictions (plays sound 0x18 and returns 0 if skill disallowed in town), sets move/attack action-type codes on pUnderMouse (1/2 or 3/4 based on shift flag), clears any pending trade or interact queue state, then calls SKILL_ValidateTarget to resolve the final target and coordinates. Drops cursor item to ground if item-type is 6. Returns 1 if the action is valid, 0 otherwise.
 static uint32_t INPUT_ValidateSkillAction(D2UnderMouseStrc * pUnderMouse) {
-    int _bNeedsTarget;
-    bool bNeedsTarget;
-    D2RoomStrc* pRoom;
-    BOOL bRoomInTown;
-    int nQueuedSkill;
-    eD2UnitType eUnitType;
-    int32_t nWeaponClassOrGUID = D2Common::Skills::SKILLS_GetSkillWeaponClass(pUnderMouse->pPlayer, pUnderMouse->pSkill);
-    if (pUnderMouse->pSkill && *(uint8_t*)&pUnderMouse->flags & 2 && nWeaponClassOrGUID != 1) {
-      D2SkillsTxt* pSkillsTxt;
-      pSkillsTxt = D2Common::Skills::GetSkillsTxt(pUnderMouse->pSkill);
+    int nWeaponClass = D2Common::Skills::SKILLS_GetSkillWeaponClass(pUnderMouse->pPlayer, pUnderMouse->pSkill);
+    if (pUnderMouse->pSkill && pUnderMouse->flags & 2 && nWeaponClass != 1) {
+      D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetSkillsTxt(pUnderMouse->pSkill);
       if (!pSkillsTxt) {
         return 0;
       }
 
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnderMouse->pPlayer);
-      if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-        bRoomInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-        if (bRoomInTown) {
-          UnitSnd::UNITSND_PlayPlayerSound(pUnderMouse->pPlayer, 0x18);
-          return 0;
-        }
+      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnderMouse->pPlayer);
+      if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+        UnitSnd::UNITSND_PlayPlayerSound(pUnderMouse->pPlayer, 0x18);
+        return 0;
       }
       if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
         return 0;
       }
     }
-    if (*(uint8_t*)&pUnderMouse->flags & 0x40) {
+    if (pUnderMouse->flags & 0x40) {
       pUnderMouse->nMoveActionType = 3;
       pUnderMouse->nAttackActionType = 4;
     } else {
@@ -1516,31 +1507,21 @@ static uint32_t INPUT_ValidateSkillAction(D2UnderMouseStrc * pUnderMouse) {
       pUnderMouse->nAttackActionType = 2;
     }
 
-    D2UnitStrc* pPlayerUnit_lcl = pUnderMouse->pPlayer;
-    if (pPlayerUnit_lcl && pPlayerUnit_lcl->eUnitType == UNIT_PLAYER && pPlayerUnit_lcl->pUnitData.pUnitDataPlayer) {
-      nQueuedSkill = pPlayerUnit_lcl->pUnitData.pUnitDataPlayer->eQueuedSkillId;
-      if (nQueuedSkill) {
-        if (nQueuedSkill == 0x13) {
-          if (!pPlayerUnit_lcl || pPlayerUnit_lcl->eUnitType != UNIT_PLAYER || !pPlayerUnit_lcl->pUnitData.pUnitDataPlayer) {
-            eUnitType = UNIT_PLAYER;
-          } else {
-            eUnitType = pPlayerUnit_lcl->pUnitData.pUnitDataPlayer->eTargetUnitType;
-          }
-          if (!pPlayerUnit_lcl || pPlayerUnit_lcl->eUnitType != UNIT_PLAYER || !pPlayerUnit_lcl->pUnitData.pUnitDataPlayer) {
-            nWeaponClassOrGUID = 0;
-          } else {
-            nWeaponClassOrGUID = pPlayerUnit_lcl->pUnitData.pUnitDataPlayer->nTargetUnitGUID;
-          }
-
-          pPlayerUnit_lcl = CUnit::UNITS_FindClientSideUnit(nWeaponClassOrGUID, eUnitType);
-          if (pPlayerUnit_lcl) {
-            GAME::SCmd::SCMD_ClearPlayerTradeFields(pUnderMouse->pPlayer);
-          }
-        } else if (pPlayerUnit_lcl && pPlayerUnit_lcl->eUnitType == UNIT_PLAYER && pPlayerUnit_lcl->pUnitData.pUnitDataPlayer) {
-          pPlayerUnit_lcl->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
-          pPlayerUnit_lcl->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
-          pPlayerUnit_lcl->pUnitData.pUnitDataPlayer->eTargetUnitType = 0;
-          pPlayerUnit_lcl->pUnitData.pUnitDataPlayer->nTargetUnitGUID = 0;
+    int nQueuedSkill = Engine::Unreferenced_004607d0(pUnderMouse->pPlayer);
+    if (nQueuedSkill) {
+      if (nQueuedSkill == 0x13) {
+        int nTargetType = Engine::Unreferenced_004607f0(pUnderMouse->pPlayer);
+        int nTargetGUID = Engine::Unreferenced_00460810(pUnderMouse->pPlayer);
+        if (CUnit::UNITS_FindClientSideUnit(nTargetGUID, (eD2UnitType)nTargetType)) {
+          GAME::SCmd::SCMD_ClearPlayerTradeFields(pUnderMouse->pPlayer);
+        }
+      } else {
+        D2UnitStrc* pPlayer = pUnderMouse->pPlayer;
+        if (pPlayer && pPlayer->eUnitType == UNIT_PLAYER && pPlayer->pUnitData.pUnitDataPlayer) {
+          pPlayer->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
+          pPlayer->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
+          pPlayer->pUnitData.pUnitDataPlayer->eTargetUnitType = 0;
+          pPlayer->pUnitData.pUnitDataPlayer->nTargetUnitGUID = 0;
         }
       }
     }
@@ -1548,22 +1529,18 @@ static uint32_t INPUT_ValidateSkillAction(D2UnderMouseStrc * pUnderMouse) {
       return 0;
     }
 
-    uint32_t dwMouseFlags = pUnderMouse->flags;
-    _bNeedsTarget = dwMouseFlags >> 5 & 1;
-    if (dwMouseFlags & 2 && !pUnderMouse->pTarget) {
-      _bNeedsTarget = 1;
+    int bAllowDirectional = pUnderMouse->flags >> 5 & 1;
+    if (pUnderMouse->flags & 2 && !pUnderMouse->pTarget) {
+      bAllowDirectional = 1;
     }
 
-    pPlayerUnit_lcl = GAME::Select::SKILL_ValidateTarget(pUnderMouse->pSkill, pUnderMouse->pTarget, (int32_t*)&pUnderMouse->nX, (int32_t*)&pUnderMouse->nY, (uint8_t)dwMouseFlags, _bNeedsTarget);
-    pUnderMouse->pTarget = pPlayerUnit_lcl;
-    nQueuedSkill = Cursor::GetItemType();
-    if (nQueuedSkill == 6) {
+    pUnderMouse->pTarget = GAME::Select::SKILL_ValidateTarget(pUnderMouse->pSkill, pUnderMouse->pTarget, (int32_t*)&pUnderMouse->nX, (int32_t*)&pUnderMouse->nY, pUnderMouse->flags, bAllowDirectional);
+    if (Cursor::GetItemType() == 6) {
       UI::ui::UI_DropCursorItemOnGround();
-    } else {
-      nQueuedSkill = Cursor::GetItemType();
-      if (nQueuedSkill == 8) {
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, -1);
-      }
+      return 1;
+    }
+    if (Cursor::GetItemType() == 8) {
+      GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, -1);
     }
 
     return 1;
