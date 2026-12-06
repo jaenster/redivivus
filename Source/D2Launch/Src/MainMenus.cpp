@@ -6574,13 +6574,17 @@ uint32_t __stdcall MAINMENU_PollMCPThreadStatus() {
       return 1;
     }
 
-    if (D2MCPClient::McpConnect::GetMCPThread()) {
-      switch (WaitForSingleObject(D2MCPClient::McpConnect::GetMCPThread(), 0)) {
-        case WAIT_OBJECT_0:
-          return MAINMENU_IsD2GSJoinErrorRecoverable(D2MCPClient::McpConnect::GetD2GSJoinResult()) ? 2 : 0;
-        case WAIT_TIMEOUT:
-          return 3;
-      }
+    if (!D2MCPClient::McpConnect::GetMCPThread()) {
+      return 2;
+    }
+
+    switch (WaitForSingleObject(D2MCPClient::McpConnect::GetMCPThread(), 0)) {
+      case WAIT_FAILED:
+        return 2;
+      case WAIT_TIMEOUT:
+        return 3;
+      case WAIT_OBJECT_0:
+        return MAINMENU_IsD2GSJoinErrorRecoverable(D2MCPClient::McpConnect::GetD2GSJoinResult()) ? 2 : 0;
     }
 
     return 2;
