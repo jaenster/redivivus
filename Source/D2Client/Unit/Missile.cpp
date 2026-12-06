@@ -2352,21 +2352,21 @@ int32_t __fastcall MISSILE_CltHitFn14_IceShatter(D2UnitStrc * pUnit, D2UnitStrc 
 // Client-side hit function for chain/bouncing missile types. On impact, reads the remaining bounce count from targetX; if > 1, searches for the nearest valid enemy (excluding the just-hit target) within the range defined by cHitPar1 or aurarangecalc, then spawns a new missile aimed at it with the bounce counter decremented by 1 and SetOwner set to the struck target. Applies ProgOverlay to the target if configured. Always returns 1.
 // 1.14d mac: 0010efaf
 int32_t __fastcall MISSILE_CltHitFn16_ChainLightning(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    int32_t nSkillLvl;
-    D2SkillsTxt* pSkillTxt;
-    D2SkillArgStrc sSkillArg;
-    int nClassId;
-    D2MissilesTxt* pMissileTxt = pUnit && (nClassId = pUnit->nClassId) >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr;
+    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(D2Common::Units::GetClassIdInline(pUnit));
     if (!pMissileTxt) {
       return 1;
     }
 
     D2UnitStrc* pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
-    if (!(pOwner && pTarget)) {
+    if (!pOwner) {
       return 1;
     }
+    if (!pTarget) {
+      return 1;
+    }
+
     if (pMissileTxt->ProgOverlay > 0) {
-      Engine::Gfx::GFX_AddOverlayToUnit(pTarget, (int)pMissileTxt->ProgOverlay, 2, 0, 0, 0, 0, 0);
+      Engine::Gfx::GFX_AddOverlayToUnit(pTarget, pMissileTxt->ProgOverlay, 2, 0, 0, 0, 0, 0);
     }
 
     int32_t nBouncesLeft = D2Common::Units::Missile::GetTargetX(pUnit);
@@ -2376,40 +2376,46 @@ int32_t __fastcall MISSILE_CltHitFn16_ChainLightning(D2UnitStrc * pUnit, D2UnitS
 
     int32_t nCenterX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     int32_t nCenterY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    nClassId = pMissileTxt->cHitPar1;
-    if (nClassId <= 0) {
-      eD2Skills eSkill;
-      eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-      nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
-      pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
+    int nRange = pMissileTxt->cHitPar1;
+    if (nRange <= 0) {
+      eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
+      int32_t nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
+      D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
       if (!pSkillTxt) {
         return 1;
       }
 
-      nClassId = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
-      if (nClassId < 1) {
-        nClassId = 1;
+      nRange = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
+      if (nRange < 1) {
+        nRange = 1;
       }
     }
 
-    D2UnitStrc* pNextBounceTarget = SKILLS::Skills::SKILL_FindClosestTargetWithStats(pOwner, nCenterX, nCenterY, nClassId, 0x88583, pTarget->nUnitGUID, nullptr);
-    if (pNextBounceTarget && pNextBounceTarget != pTarget) {
-      memset(&sSkillArg, 0, sizeof(sSkillArg));
-      sSkillArg.nMissileTxtNo = pUnit->nClassId;
-      sSkillArg.nFlags = 0x21;
-      sSkillArg.pOwner = pOwner;
-      sSkillArg.pTarget = pNextBounceTarget;
-      sSkillArg.nX = nCenterX;
-      sSkillArg.nY = nCenterY;
-      sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pNextBounceTarget);
-      sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pNextBounceTarget);
-      sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
-      sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-      pOwner = Missile::MakeMissile(&sSkillArg);
-      if (pOwner) {
-        D2Common::Units::Missile::SetTargetX(pOwner, nBouncesLeft - 1);
-        D2Common::Units::Missile::SetOwner(pOwner, pTarget);
-      }
+    D2UnitStrc* pPrevTarget = pTarget;
+    pTarget = SKILLS::Skills::SKILL_FindClosestTargetWithStats(pOwner, nCenterX, nCenterY, nRange, 0x88583, D2Common::Units::GetGUIDInline(pTarget), nullptr);
+    if (!pTarget) {
+      return 1;
+    }
+    if (pTarget == pPrevTarget) {
+      return 1;
+    }
+
+    D2SkillArgStrc sSkillArg;
+    memset(&sSkillArg, 0, sizeof(sSkillArg));
+    sSkillArg.nFlags = 0x21;
+    sSkillArg.pOwner = pOwner;
+    sSkillArg.pTarget = pTarget;
+    sSkillArg.nMissileTxtNo = pUnit->nClassId;
+    sSkillArg.nX = nCenterX;
+    sSkillArg.nY = nCenterY;
+    sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+    sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+    sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
+    sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
+    D2UnitStrc* pChain = Missile::MakeMissile(&sSkillArg);
+    if (pChain) {
+      D2Common::Units::Missile::SetTargetX(pChain, nBouncesLeft - 1);
+      D2Common::Units::Missile::SetOwner(pChain, pPrevTarget);
     }
 
     return 1;
