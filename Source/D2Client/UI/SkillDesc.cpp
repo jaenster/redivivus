@@ -471,7 +471,7 @@ static int __stdcall SKILLDESC_FormatDecimalValue(uint16_t * wszText, int32_t bP
 }
 
 // Formats nValue, or nValue.nFraction when there is a fraction; nothing when both are zero.
-static int SKILLDESC_FormatIntOrDecimal(uint16_t * wszText, int32_t bPrefixSign, int32_t nValue, int32_t nFraction) {
+static D2_INLINE int SKILLDESC_FormatIntOrDecimal(uint16_t * wszText, int32_t bPrefixSign, int32_t nValue, int32_t nFraction) {
     if (!nValue && !nFraction) {
       return 0;
     }
@@ -680,15 +680,7 @@ static BOOL __stdcall SKILLDESC_FormatDecimalWithStrings(uint16_t nPrefixLabelId
     uint32_t nFracRem = (int)nRawValue % 256;
     int nFracPart = (int)(nFracRem * nDivisor) / 256;
     int nIntPart = (int)nRawValue / 256;
-    if (!nIntPart) {
-      if (nFracPart) {
-        SKILLDESC_FormatDecimalValue(wszNumBuf, bPrefixSign, 0, nFracPart);
-      }
-    } else if (nFracPart) {
-      SKILLDESC_FormatDecimalValue(wszNumBuf, bPrefixSign, nIntPart, nFracPart);
-    } else {
-      SKILLDESC_FormatIntValue(wszNumBuf, bPrefixSign, nIntPart);
-    }
+    SKILLDESC_FormatIntOrDecimal(wszNumBuf, bPrefixSign, nIntPart, nFracPart);
     if (nPrefixLabelId != 0x1506) {
       pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nPrefixLabelId);
       D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pWszLabel);
@@ -4807,6 +4799,7 @@ void __fastcall SKILLDESC_BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills e
     D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltipBuf, nScreenX, nTooltipHeight + 3 + nScreenY, nParam1, 0);
 }
 
+static void * keep_004e7480 = (0 ? (SKILLDESC_FormatIntOrDecimal(*(uint16_t * *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004e7610 = (0 ? (SKILLDESC_FormatDecimalRange(*(uint16_t * *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004e6d40 = (0 ? (GetSkillNameDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
 static void * keep_004e6d90 = (0 ? (GetSkillShortDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
