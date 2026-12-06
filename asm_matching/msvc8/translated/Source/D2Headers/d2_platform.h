@@ -802,6 +802,9 @@ static inline intptr_t D2_StormNextLink(const void* pLink, intptr_t nLinkOffset)
 #define D2_CHECK(c) d2Checks_ &= (c) ? -1 : 0
 #define D2_CHECKS_END(fail, r) if (!d2Checks_) { fail; return r; } D2_CHECKS_ASSUME_(d2Checks_); } while (0)
 #define D2_CHECKS_END_VOID(fail) if (!d2Checks_) { fail; return; } D2_CHECKS_ASSUME_(d2Checks_); } while (0)
+// The end without the assumption. VC8 then tests the last mask against the accumulator (test, not and),
+// as SBmpLoadImage does where its last check is a branch.
+#define D2_CHECKS_END_NO_ASSUME(fail, r) if (!d2Checks_) { fail; return r; } } while (0)
 #define D2_CHECK_BLANK(c, blank) if (c) blank; else d2Checks_ = 0
 // The same check with the failing test first, as some Storm entry points lay it out.
 #define D2_CHECK_ELSE_BLANK(c, blank) if (!(c)) d2Checks_ = 0; else blank

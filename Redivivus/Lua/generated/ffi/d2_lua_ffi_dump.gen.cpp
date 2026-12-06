@@ -1317,7 +1317,7 @@ static void R24() {
 }
 static d2_lua_ffi_dump::Add s_tR24(&R24);
 
-// CAtlException: Source/D2Headers/d2_platform.h:1123
+// CAtlException: Source/D2Headers/d2_platform.h:1126
 static void R25() {
     using namespace d2_lua_ffi_dump;
     using namespace ::ATL;
@@ -39619,7 +39619,7 @@ static void R1241() {
 }
 static d2_lua_ffi_dump::Add s_tR1241(&R1241);
 
-// EH3_EXCEPTION_REGISTRATION: Source/D2Headers/d2_platform.h:1050
+// EH3_EXCEPTION_REGISTRATION: Source/D2Headers/d2_platform.h:1053
 static void R1242() {
     using namespace d2_lua_ffi_dump;
     typedef ::EH3_EXCEPTION_REGISTRATION T;
@@ -39635,7 +39635,7 @@ static void R1242() {
 }
 static d2_lua_ffi_dump::Add s_tR1242(&R1242);
 
-// EH3_SCOPETABLE_ENTRY: Source/D2Headers/d2_platform.h:1045
+// EH3_SCOPETABLE_ENTRY: Source/D2Headers/d2_platform.h:1048
 static void R1243() {
     using namespace d2_lua_ffi_dump;
     typedef ::EH3_SCOPETABLE_ENTRY T;
@@ -39650,7 +39650,7 @@ static void R1243() {
 }
 static d2_lua_ffi_dump::Add s_tR1243(&R1243);
 
-// EH4_EXCEPTION_REGISTRATION: Source/D2Headers/d2_platform.h:1060
+// EH4_EXCEPTION_REGISTRATION: Source/D2Headers/d2_platform.h:1063
 static void R1244() {
     using namespace d2_lua_ffi_dump;
     typedef ::EH4_EXCEPTION_REGISTRATION T;
@@ -40135,7 +40135,7 @@ static void R1269() {
 }
 static d2_lua_ffi_dump::Add s_tR1269(&R1269);
 
-// HIMC__: Source/D2Headers/d2_platform.h:1004
+// HIMC__: Source/D2Headers/d2_platform.h:1007
 #ifndef _WIN32
 static void R1270() {
     using namespace d2_lua_ffi_dump;
@@ -40300,7 +40300,7 @@ static void R1277() {
 static d2_lua_ffi_dump::Add s_tR1277(&R1277);
 #endif
 
-// IMAGE_DOS_HEADER: Source/D2Headers/d2_platform.h:1006
+// IMAGE_DOS_HEADER: Source/D2Headers/d2_platform.h:1009
 #ifndef _WIN32
 static void R1278() {
     using namespace d2_lua_ffi_dump;
@@ -40314,7 +40314,7 @@ static void R1278() {
 static d2_lua_ffi_dump::Add s_tR1278(&R1278);
 #endif
 
-// IMAGE_NT_HEADERS: Source/D2Headers/d2_platform.h:1007
+// IMAGE_NT_HEADERS: Source/D2Headers/d2_platform.h:1010
 #ifndef _WIN32
 static void R1279() {
     using namespace d2_lua_ffi_dump;
@@ -40372,7 +40372,7 @@ static void R1280() {
 static d2_lua_ffi_dump::Add s_tR1280(&R1280);
 #endif
 
-// IMAGE_SECTION_HEADER: Source/D2Headers/d2_platform.h:1008
+// IMAGE_SECTION_HEADER: Source/D2Headers/d2_platform.h:1011
 #ifndef _WIN32
 static void R1281() {
     using namespace d2_lua_ffi_dump;
@@ -40568,7 +40568,7 @@ static void R1291() {
 }
 static d2_lua_ffi_dump::Add s_tR1291(&R1291);
 
-// LLDVRM_RESULT: Source/D2Headers/d2_platform.h:882
+// LLDVRM_RESULT: Source/D2Headers/d2_platform.h:885
 static void R1292() {
     using namespace d2_lua_ffi_dump;
     typedef ::LLDVRM_RESULT T;
@@ -42591,7 +42591,7 @@ static void R1413() {
 static d2_lua_ffi_dump::Add s_tR1413(&R1413);
 #endif
 
-// WIN32_FIND_DATA: Source/D2Headers/d2_platform.h:1005
+// WIN32_FIND_DATA: Source/D2Headers/d2_platform.h:1008
 #ifndef _WIN32
 static void R1414() {
     using namespace d2_lua_ffi_dump;
@@ -42940,7 +42940,7 @@ static void R1428() {
 static d2_lua_ffi_dump::Add s_tR1428(&R1428);
 #endif
 
-// _Unwind_Exception: Source/D2Headers/d2_platform.h:1020
+// _Unwind_Exception: Source/D2Headers/d2_platform.h:1023
 static void R1429() {
     using namespace d2_lua_ffi_dump;
     typedef ::_Unwind_Exception T;
@@ -43692,7 +43692,7 @@ static void R1465() {
 static d2_lua_ffi_dump::Add s_tR1465(&R1465);
 #endif
 
-// tagWINDOWPLACEMENT: Source/D2Headers/d2_platform.h:1009
+// tagWINDOWPLACEMENT: Source/D2Headers/d2_platform.h:1012
 #ifndef _WIN32
 static void R1466() {
     using namespace d2_lua_ffi_dump;
