@@ -743,63 +743,51 @@ static int32_t __stdcall WALL2_IsTileOccludingPlayer(D2DrlgTileDataStrc * pTileD
     // Static local variables (originally global data)
     static int gbWall2UsePrecomputedOccluder = 0x1; D2_STATIC_GUARD(gbWall2UsePrecomputedOccluder, "D2Client::GAME::Wall2::WALL2_IsTileOccludingPlayer::gbWall2UsePrecomputedOccluder");
 
-    D2DrlgRoomCoordsStrc roomCoords;
     if (gbWall2UsePrecomputedOccluder) {
-      D2RoomCoordListStrc* pDVar1;
-      pDVar1 = pTileData->pRoomCoordList;
-      if (!pDVar1) {
+      D2RoomCoordListStrc* pRoomCoordList = pTileData->pRoomCoordList;
+      if (!pRoomCoordList) {
         return 0;
       }
-      if (pDVar1->nIndex == gnPlayerTileGridIndex) {
+      if (pRoomCoordList->nIndex == gnPlayerTileGridIndex) {
         return 0;
       }
-      if (UNIT_CenterXCoordsDiv5 < pDVar1->pBox.nPosX) {
+      if (UNIT_CenterXCoordsDiv5 < pRoomCoordList->pBox.nPosX) {
         return 1;
       }
 
-      return (uint32_t)(UNIT_CenterYCoordsDiv5 < pDVar1->pBox.nPosY);
+      return UNIT_CenterYCoordsDiv5 < pRoomCoordList->pBox.nPosY;
     }
 
+    D2DrlgRoomCoordsStrc roomCoords;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &roomCoords);
-    roomCoords.dwXStart += pTileData->nPosX * 5;
-    roomCoords.dwYStart += pTileData->nPosY * 5;
-    if (UNIT_CenterXCoordsDiv5 * 5 < roomCoords.dwXStart && UNIT_CenterXCoordsDiv5 * 5 > roomCoords.dwXStart - 0x14 && true) {
+    int nTileX = roomCoords.dwXStart + pTileData->nPosX * 5;
+    int nTileY = roomCoords.dwYStart + pTileData->nPosY * 5;
+    int nPlayerX = UNIT_CenterXCoordsDiv5 * 5;
+    int nPlayerY = UNIT_CenterYCoordsDiv5 * 5;
+    if (nPlayerX < nTileX && nPlayerX > nTileX - 20) {
       switch (pTileData->nTileType) {
         case 1:
-
         case 4:
-
         case 5:
-
         case 7:
-
         case 8:
-
         case 10:
-
-        case 0xc:
+        case 12:
           return 1;
       }
     }
-    if (!(UNIT_CenterYCoordsDiv5 * 5 < roomCoords.dwYStart && UNIT_CenterYCoordsDiv5 * 5 > roomCoords.dwYStart - 0x14 && true)) {
-      return 0;
-    }
 
-    switch (pTileData->nTileType) {
-      case 2:
-
-      case 3:
-
-      case 6:
-
-      case 7:
-
-      case 9:
-
-      case 0xb:
-
-      case 0xc:
-        return 1;
+    if (nPlayerY < nTileY && nPlayerY > nTileY - 20) {
+      switch (pTileData->nTileType) {
+        case 2:
+        case 3:
+        case 6:
+        case 7:
+        case 9:
+        case 11:
+        case 12:
+          return 1;
+      }
     }
 
     return 0;
