@@ -2879,86 +2879,32 @@ static BOOL __stdcall SKILLDESC_DescLine32_MissileDamage(D2UnitStrc * pUnit, int
 
 // 1.14d mac: 000e08a8
 static BOOL __stdcall SKILLDESC_DescLine9_ElemDamage(D2UnitStrc * pUnit, uint16_t * wszText, int32_t eSkill, int32_t nFlatBonus, int32_t nSkillLevel, uint32_t nPercentBonus) {
-    int nMinFinal;
-    int nMaxFinal;
-    int64_t uDivResult;
     uint16_t wszNumBuf[32];
-    char szFormattedA[32];
     for (int iFill = 0; iFill < 32; iFill++) {
       wszNumBuf[iFill] = L'\0';
     }
 
-    int32_t nDamageRaw;
-    nDamageRaw = D2Common::Skills::SKILL_CalcMinDamage(pUnit, eSkill, nSkillLevel, 0);
-    uint32_t nMinScaled;
-    nMinScaled = nDamageRaw >> 8;
-    nDamageRaw = D2Common::Skills::SKILL_CalcMaxDamage(pUnit, eSkill, nSkillLevel, 0);
-    uint32_t nMaxScaled;
-    nMaxScaled = nDamageRaw >> 8;
-    if ((int)nMinScaled > 0x100000) {
-      if ((int)(nMinScaled & -16) < 0x640) {
-        uDivResult = (int64_t)(int)nMinScaled * (int64_t)(int)nPercentBonus / 100;
-        nMinFinal = (int)uDivResult;
-      } else {
-        nMinFinal = (int)nMinScaled / 100 * nPercentBonus;
-      }
+    char szFormattedA[32];
+    int nMin = D2Common::Skills::SKILL_CalcMinDamage(pUnit, eSkill, nSkillLevel, 0) >> 8;
+    int nMax = D2Common::Skills::SKILL_CalcMaxDamage(pUnit, eSkill, nSkillLevel, 0) >> 8;
+    nMin += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nMin, nPercentBonus, 100) + nFlatBonus;
+    nMax += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nMax, nPercentBonus, 100) + nFlatBonus;
+    if (!nMin && !nMax) {
+      return 0;
+    }
+
+    if (nMin != nMax) {
+      wsprintfA(szFormattedA, "%d-%d", nMin, nMax);
+    } else if (nMin >= 0) {
+      wsprintfA(szFormattedA, "+%d", nMin);
     } else {
-      if ((int)nPercentBonus > 0x10000) {
-        if ((int)(nPercentBonus & -16) < 0x640) {
-          uDivResult = (int64_t)(int)nMinScaled * (int64_t)(int)nPercentBonus / 100;
-          nMinFinal = (int)uDivResult;
-        } else {
-          nMinFinal = (int)nPercentBonus / 100 * nMinScaled;
-        }
-      } else {
-        nMinFinal = (int)(nMinScaled * nPercentBonus) / 100;
-      }
+      wsprintfA(szFormattedA, "%d", nMin);
     }
 
-    nMinFinal = nMinScaled + (nMinFinal + nFlatBonus);
-    if ((int)nMaxScaled > 0x100000) {
-      if ((int)(nMaxScaled & -16) < 0x640) {
-        uDivResult = (int64_t)(int)nMaxScaled * (int64_t)(int)nPercentBonus / 100;
-        nMaxFinal = (int)uDivResult;
-      } else {
-        nMaxFinal = (int)nMaxScaled / 100 * nPercentBonus;
-      }
-    } else {
-      if ((int)nPercentBonus > 0x10000) {
-        if ((int)(nPercentBonus & -16) < 0x640) {
-          uDivResult = (int64_t)(int)nMaxScaled * (int64_t)(int)nPercentBonus / 100;
-          nMaxFinal = (int)uDivResult;
-        } else {
-          nMaxFinal = (int)nPercentBonus / 100 * nMaxScaled;
-        }
-      } else {
-        nMaxFinal = (int)(nMaxScaled * nPercentBonus) / 100;
-      }
-    }
-
-    nMaxFinal = nMaxScaled + (nMaxFinal + nFlatBonus);
-    if (!nMinFinal) {
-      if (!nMaxFinal) {
-        return 0;
-      }
-    } else if (nMinFinal == nMaxFinal) {
-      if (nMinFinal >= 0) {
-        wsprintfA(szFormattedA, "+%d", nMinFinal);
-      } else {
-        /* LPCSTR param_2 for wsprintfA */ wsprintfA(szFormattedA, "%d", nMinFinal);
-      }
-
-      goto append_damage_line;
-    }
-
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormattedA, "%d-%d", nMinFinal, nMaxFinal);
-    append_damage_line:
     D2Lang::UTF8_ConvertToWideChar(wszNumBuf, szFormattedA, 0x20);
-    uint16_t* pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x10a0);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pLocalStr);
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x10a0));
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszNumBuf);
-    pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pLocalStr);
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
     return 1;
 }
 
