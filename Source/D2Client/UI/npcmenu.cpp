@@ -5082,215 +5082,126 @@ void __fastcall NPCMENU_ClearHireListAndStopNpcSound(int32_t nNpcGuid) {
 
 // 1.14d mac: 000c778e
 int __fastcall ShopAction(D2UnitStrc * pUnit, D2UnitStrc * pItem, DWORD dwSell, DWORD unk, DWORD dwItemCost, DWORD dwMode, DWORD _2, DWORD _3) {
-    uint8_t bVar1;
-    BOOL bGambleEnabled;
-    uint32_t bIsRepairMode;
-    int bCanRepair;
-    D2UnitStrc* pCursorItem_lcl;
-    bool bValidNpc;
-    uint32_t nDifficultyId;
-    int32_t nTransactionMode;
-    D2BitBufferStrc* pBitBuffer;
-    pfnItemTransactionCb pOutputBitBuffer;
-    if (!gNpcMenuState.bInteractingWithNpc) {
-      return 0;
-    }
-
-    D2UnitStrc* pNpc;
-    pNpc = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
+    D2UnitStrc* pNpc = gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : nullptr;
     if (!pNpc) {
       return 0;
     }
 
-    int nNpcId;
-    nNpcId = pNpc->nClassId;
+    const int nNpcId = pNpc->nClassId;
     if (_3) {
-      if (nNpcId <= 0xfd) {
-        if (nNpcId == 0xfd || nNpcId == 0x9a) {
-          goto repair_all;
-        }
-
-        bValidNpc = nNpcId == 0xb2;
-      } else {
-        if (nNpcId == 0x101) {
-          goto repair_all;
-        }
-
-        bValidNpc = nNpcId == 0x1ff;
-      }
-      if (!bValidNpc) {
-        return 0;
+      switch (nNpcId) {
+        case 0x9a:
+        case 0xb2:
+        case 0xfd:
+        case 0x101:
+        case 0x1ff:
+          break;
+        default:
+          return 0;
       }
 
-      repair_all:
-      bGambleEnabled = Inv::INV_GetGambleFlag();
-      if (!bGambleEnabled) {
+      if (!Inv::INV_GetGambleFlag()) {
         return 1;
       }
 
-      pOutputBitBuffer = 0;
-      pBitBuffer = gNpcMenuState.pBitBuffer;
-      gNpcMenuState.nTransactionCost = D2Common::ITEMS::Items::ITEMS_CalculateRepairAllCost(nullptr, pUnit, nNpcId, (uint32_t)GAME::Game::GetDificulity(), pBitBuffer, pOutputBitBuffer);
+      gNpcMenuState.nTransactionCost = D2Common::ITEMS::Items::ITEMS_CalculateRepairAllCost(nullptr, pUnit, nNpcId, GAME::Game::GetDificulity(), gNpcMenuState.pBitBuffer, 0);
       gNpcMenuState.nTransactionType = 3;
       gbNpcMenuTransactionPending = 1;
       gnNpcMenuTransactionItemGUID = 0;
       GAME::Select::SELECT_UpdateUnitSelection(nullptr);
       gNpcMenuState.nPendingUnk = unk;
       gNpcMenuState.nPendingItemCost = dwItemCost;
-      NPCMENU_ExecuteShopTransaction(1, (uint8_t)dwMode);
-      return 1;
-    }
-
-    eD2ItemTypes eItemType;
-    eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem);
-    if (eItemType == ITEMTYPE_Gold) {
-      return 0;
-    }
-    if (_2) {
-      DWORD dwTickCount;
-      dwTickCount = GetTickCount();
-      if (dwTickCount - gdwNpcMenuLastClickTimestamp < 500) {
+    } else {
+      if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem) == ITEMTYPE_Gold) {
         return 0;
       }
-    }
-
-    gNpcMenuState.nPendingUnk = unk;
-    gNpcMenuState.nPendingItemCost = dwItemCost;
-    if (dwSell != 1) {
-      pNpc = UNIT::Player::GetPlayerUnit_UI();
-      pNpc = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pNpc->pInventory);
-      if (pNpc) {
+      if (_2 && GetTickCount() - gdwNpcMenuLastClickTimestamp < 500) {
         return 0;
       }
 
-      gNpcMenuState.nTransactionType = 1;
-      nTransactionMode = 0;
-      if (gNpcMenuState.nShopMode) {
-        nTransactionMode = 2;
-      }
-
-      calc_transaction_cost:
-      pBitBuffer = gNpcMenuState.pBitBuffer;
-      bVar1 = GAME::Game::GetDificulity();
-      nDifficultyId = (uint32_t)bVar1;
-      pNpc = pItem;
-      pCursorItem_lcl = UNIT::Player::GetPlayerUnit_Net();
-      gNpcMenuState.nTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pCursorItem_lcl, pNpc, nDifficultyId, pBitBuffer, nNpcId, nTransactionMode);
-      goto stage_transaction;
-    }
-    if (nNpcId <= 0x195) {
-      if (nNpcId != 0x195) {
+      gNpcMenuState.nPendingUnk = unk;
+      gNpcMenuState.nPendingItemCost = dwItemCost;
+      if (dwSell == 1) {
         switch (nNpcId) {
-          case 0x93:
-
-          case 0x94:
-
-          case 0xb1:
-
-          case 199:
-
-          case 0xca:
-
-          case 0xfc:
-
-          case 0xfe:
-
-          case 0xff:
+          case 0x9a:
+          case 0xb2:
+          case 0xfd:
+          case 0x101:
+          case 0x1ff:
+            if (Inv::INV_IsRepairMode()) {
+              if (!NPCMENU_CanItemBeRepaired(pItem)) {
+                return 0;
+              }
+              gNpcMenuState.nTransactionType = 3;
+              gNpcMenuState.nTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(UNIT::Player::GetPlayerUnit_Net(), pItem, GAME::Game::GetDificulity(), gNpcMenuState.pBitBuffer, nNpcId, 3);
+              break;
+            }
+            gNpcMenuState.nTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(UNIT::Player::GetPlayerUnit_Net(), pItem, GAME::Game::GetDificulity(), gNpcMenuState.pBitBuffer, nNpcId, 1);
+            if (!D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemFlag_Monster(pItem)) {
+              return 0;
+            }
+            gNpcMenuState.nTransactionType = 2;
             break;
+
+          case 0x93:
+          case 0x94:
+          case 0xb1:
+          case 0xc7:
+          case 0xca:
+          case 0xfc:
+          case 0xfe:
+          case 0xff:
+          case 0x195:
+          case 0x200:
+          case 0x201:
+          case 0x202:
+            gNpcMenuState.nTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(UNIT::Player::GetPlayerUnit_Net(), pItem, GAME::Game::GetDificulity(), gNpcMenuState.pBitBuffer, nNpcId, 1);
+            if (!D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemFlag_Monster(pItem)) {
+              return 0;
+            }
+            gNpcMenuState.nTransactionType = 2;
+            break;
+
+          case 0xf4:
+          case 0xf5:
+          case 0xf6:
+          case 0x109:
+          case 0x208:
+            if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp") == 1) {
+              return 0;
+            }
+            gNpcMenuState.nTransactionType = 4;
+            break;
+
           default:
             return 0;
-          case 0x9a:
-
-          case 0xb2:
-
-          case 0xfd:
-
-          case 0x101:
-            goto case_0x1ff;
-          case 0xf4:
-
-          case 0xf5:
-
-          case 0xf6:
-
-          case 0x109:
-            goto case_0x208;
         }
+      } else {
+        D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+        if (D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory)) {
+          return 0;
+        }
+        gNpcMenuState.nTransactionType = 1;
+        int nTransactionMode = 0;
+        if (gNpcMenuState.nShopMode) {
+          nTransactionMode = 2;
+        }
+        gNpcMenuState.nTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(UNIT::Player::GetPlayerUnit_Net(), pItem, GAME::Game::GetDificulity(), gNpcMenuState.pBitBuffer, nNpcId, nTransactionMode);
       }
 
-      price_sale:
-      nTransactionMode = 1;
-      pBitBuffer = gNpcMenuState.pBitBuffer;
-      bVar1 = GAME::Game::GetDificulity();
-    } else {
-      switch (nNpcId) {
-        case 0x1ff:
-          case_0x1ff:
-          bIsRepairMode = Inv::INV_IsRepairMode();
-        if (bIsRepairMode) {
-          bCanRepair = NPCMENU_CanItemBeRepaired(pItem);
-          if (!bCanRepair) {
-            return 0;
-          }
-
-          gNpcMenuState.nTransactionType = 3;
-          nTransactionMode = 3;
-          goto calc_transaction_cost;
-        }
-
-        nTransactionMode = 1;
-        pBitBuffer = gNpcMenuState.pBitBuffer;
-        bVar1 = GAME::Game::GetDificulity();
-        break;
-        case 0x200:
-
-        case 0x201:
-
-        case 0x202:
-          goto price_sale;
-        default:
-          return 0;
-        case 0x208:
-          case_0x208:
-          bGambleEnabled = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp");
-        if (bGambleEnabled == 1) {
-          return 0;
-        }
-
-        gNpcMenuState.nTransactionType = 4;
-        goto stage_transaction;
+      gbNpcMenuTransactionPending = 1;
+      gnNpcMenuTransactionItemGUID = D2Common::Units::GetGUIDInline(pItem);
+      gbNpcMenuTransactionConfirmed = D2Common::Units::GetClassIdInline(pItem);
+      GAME::Select::SELECT_UpdateUnitSelection(nullptr);
+      if (!((gNpcMenuState.nTransactionType == 2 && _2) || (gNpcMenuState.nTransactionType == 1 && _2))) {
+        Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+        gNpcMenuState.eNpcUiState = NPCUI_CONFIRM_TRANSACTION;
+        NPCMENU_ShowTransactionConfirmDialog();
+        return 1;
       }
     }
 
-    nDifficultyId = (uint32_t)bVar1;
-    pNpc = pItem;
-    pCursorItem_lcl = UNIT::Player::GetPlayerUnit_Net();
-    gNpcMenuState.nTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pCursorItem_lcl, pNpc, nDifficultyId, pBitBuffer, nNpcId, nTransactionMode);
-    bGambleEnabled = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemFlag_Monster(pItem);
-    if (!bGambleEnabled) {
-      return 0;
-    }
-
-    gNpcMenuState.nTransactionType = 2;
-    stage_transaction:
-    gbNpcMenuTransactionPending = 1;
-    if (!pItem) {
-      gnNpcMenuTransactionItemGUID = -1;
-      gbNpcMenuTransactionConfirmed = -1;
-    } else {
-      gnNpcMenuTransactionItemGUID = pItem->nUnitGUID;
-      gbNpcMenuTransactionConfirmed = pItem->nClassId;
-    }
-
-    GAME::Select::SELECT_UpdateUnitSelection(nullptr);
-    if ((gNpcMenuState.nTransactionType == 2 || gNpcMenuState.nTransactionType == 1) && _2) {
-      NPCMENU_ExecuteShopTransaction(1, (uint8_t)dwMode);
-      return 1;
-    }
-
-    Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
-    gNpcMenuState.eNpcUiState = NPCUI_CONFIRM_TRANSACTION;
-    NPCMENU_ShowTransactionConfirmDialog();
+    NPCMENU_ExecuteShopTransaction(1, dwMode);
     return 1;
 }
 
