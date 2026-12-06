@@ -2979,91 +2979,85 @@ void __stdcall INV_HandleInventoryRightClick(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000b592a
-static void __stdcall INV_UpdateItemUnderCursor(D2UnitStrc * pUnit, D2InventoryStrc * pInventory, D2UnitStrc * pCursorItem, uint32_t nMouseX, int32_t nMouseY, uint32_t nPage, D2GridScreenCoordinates * pGridLayout) {
-    int nCellX;
-    int nCellY;
-    uint32_t nOverlayHeight;
-    uint32_t nOverlayWidth;
-    uint8_t nCursorWidth;
-    uint8_t nCursorHeight;
-    uint8_t nItemWidth;
-    uint8_t nItemHeight;
-    BOOL bExpansion = GAME::Game::CLIENT_CheckExpansion();
-    int32_t nYPos = D2Common::Units::UNITS_GetInventoryRecordId(pUnit, (uint8_t)nPage, bExpansion);
-    uint32_t nCol = (nMouseX - pGridLayout->nPixelLeft) / (uint32_t)pGridLayout->nCellWidth;
-    uint32_t nRow = (uint32_t)(nMouseY - pGridLayout->nTop) / (uint32_t)pGridLayout->nCellHeight;
+static void __stdcall INV_UpdateItemUnderCursor(D2UnitStrc * pUnit, D2InventoryStrc * pInventory, D2UnitStrc * pCursorItem, uint32_t nMouseX, uint32_t nMouseY, uint32_t nPage, D2GridScreenCoordinates * pGridLayout) {
+    const int nRecordId = D2Common::Units::UNITS_GetInventoryRecordId(pUnit, nPage, GAME::Game::CLIENT_CheckExpansion());
+    int nCellX = (nMouseX - pGridLayout->nPixelLeft) / pGridLayout->nCellWidth;
+    int nCellY = (nMouseY - pGridLayout->nTop) / pGridLayout->nCellHeight;
     if (pCursorItem) {
-      D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pCursorItem, (char*)&nCursorWidth, (char*)&nCursorHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
+      uint8_t nWidth;
+      uint8_t nHeight;
+      uint32_t nOverlayWidth;
+      uint32_t nOverlayHeight;
+      D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pCursorItem, (char*)&nWidth, (char*)&nHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
       Engine::GfxUtil::GFXUTIL_GetOverlayDimensions(pCursorItem, 0, 0, &nOverlayWidth, &nOverlayHeight);
-      bool bCentered = !(nCursorWidth & 1);
-      if (bCentered) {
-        nCol = ((nOverlayWidth >> 2) - pGridLayout->nPixelLeft + nMouseX) / (uint32_t)pGridLayout->nCellWidth;
+      if (nWidth % 2 == 0) {
+        nCellX = ((nOverlayWidth >> 2) - pGridLayout->nPixelLeft + nMouseX) / pGridLayout->nCellWidth;
       }
-
-      uint8_t byGridWidth = pGridLayout->nGridCols;
-      if (nCursorWidth == byGridWidth) {
-        nCol = (uint32_t)(byGridWidth >> 1);
+      if (nWidth == pGridLayout->nGridCols) {
+        nCellX = pGridLayout->nGridCols / 2;
       }
-
-      bCentered = !(nCursorHeight & 1);
-      if (bCentered) {
-        nRow = ((nOverlayHeight >> 2) - pGridLayout->nTop + nMouseY) / (uint32_t)pGridLayout->nCellHeight;
+      if (nHeight % 2 == 0) {
+        nCellY = ((nOverlayHeight >> 2) - pGridLayout->nTop + nMouseY) / pGridLayout->nCellHeight;
       }
-
-      uint8_t byGridHeight = pGridLayout->nGridRows;
-      if (nCursorHeight == byGridHeight) {
-        nRow = (uint32_t)(byGridHeight >> 1);
+      if (nHeight == pGridLayout->nGridRows) {
+        nCellY = pGridLayout->nGridRows / 2;
       }
-      if (nCursorWidth > 1) {
-        nCol -= nCursorWidth >> 1;
-        if ((int)nCol < 0) {
-          nCol = 0;
+      if (nWidth > 1) {
+        nCellX -= nWidth / 2;
+        if (nCellX < 0) {
+          nCellX = 0;
         }
-        if ((int)(nCursorWidth + nCol) > (int)(uint32_t)byGridWidth) {
+        if (nWidth + nCellX > pGridLayout->nGridCols) {
           return;
         }
       }
-      if (1 < nCursorHeight) {
-        nRow -= nCursorHeight >> 1;
-        if ((int)nRow < 0) {
-          nRow = 0;
+      if (nHeight > 1) {
+        nCellY -= nHeight / 2;
+        if (nCellY < 0) {
+          nCellY = 0;
         }
-        if ((int)(nCursorHeight + nRow) > (int)(uint32_t)byGridHeight) {
+        if (nHeight + nCellY > pGridLayout->nGridRows) {
           return;
         }
       }
 
-      gaInventorySelectState = nRow;
-      gpInventoryContextUi = nCol;
+      gaInventorySelectState = nCellY;
+      gpInventoryContextUi = nCellX;
       gbInvItemUnderCursorExists = 1;
       gpInvHoveredItem = 0;
       pItemToDescribe = 0;
       return;
     }
 
-    D2UnitStrc* pItemAtCell;
-    pItemAtCell = D2Common::INVENTORY::Inventory::GetUnitAndXAndY(pInventory, nCol, nRow, &nCellX, &nCellY, nYPos, (uint8_t)nPage);
-    if (pItemAtCell) {
+    int nItemCellX;
+    int nItemCellY;
+    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetUnitAndXAndY(pInventory, nCellX, nCellY, &nItemCellX, &nItemCellY, nRecordId, nPage);
+    if (pItem) {
       gbInvItemUnderCursorExists = 1;
-      if (pItemAtCell != gpInvHoveredItem) {
-        D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pItemAtCell, (char*)&nItemWidth, (char*)&nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
-        nMouseY = D2Common::Units::GetXPosFromDynamicPathUnit(pItemAtCell);
-        nYPos = D2Common::Units::GetYPosFromDynamicPathUnit(pItemAtCell);
-        gaInventoryItemSlots = (uint32_t)nItemWidth * (uint32_t)pGridLayout->nCellWidth / 2 + (uint32_t)pGridLayout->nCellWidth * nMouseY + pGridLayout->nPixelLeft;
-        nInventoryContextMode = gaInventoryItemSlots;
-        pItemToDescribe = pItemAtCell;
-        gpInvHoveredItem = pItemAtCell;
-        gaInventoryState = (uint32_t)pGridLayout->nCellHeight * nYPos + pGridLayout->nTop;
-        pInventoryContextUi = (nItemHeight + nYPos) * (uint32_t)pGridLayout->nCellHeight + pGridLayout->nTop;
+      if (pItem == gpInvHoveredItem) {
         return;
       }
-    } else {
-      gbInvItemUnderCursorExists = 0;
-      gpInvHoveredItem = 0;
-      pItemToDescribe = 0;
+
+      uint8_t nItemWidth;
+      uint8_t nItemHeight;
+      D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pItem, (char*)&nItemWidth, (char*)&nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
+      const int nItemX = D2Common::Units::GetXPosFromDynamicPathUnit(pItem);
+      const int nItemY = D2Common::Units::GetYPosFromDynamicPathUnit(pItem);
+      const int nLeft = nItemWidth * pGridLayout->nCellWidth / 2 + pGridLayout->nCellWidth * nItemX + pGridLayout->nPixelLeft;
+      const int nCellHeight = pGridLayout->nCellHeight;
+      const int nTop = pGridLayout->nTop;
+      gaInventoryItemSlots = nLeft;
+      nInventoryContextMode = nLeft;
+      pItemToDescribe = pItem;
+      gpInvHoveredItem = pItem;
+      gaInventoryState = nCellHeight * nItemY + nTop;
+      pInventoryContextUi = nCellHeight * (nItemY + nItemHeight) + nTop;
+      return;
     }
 
-    return;
+    gbInvItemUnderCursorExists = 0;
+    gpInvHoveredItem = 0;
+    pItemToDescribe = 0;
 }
 
 static void __stdcall INV_UpdateBodySlotUnderCursor(int32_t nBodyLoc, D2UnitStrc * pUnit, D2InventoryStrc * pInventory) {
@@ -5778,61 +5772,48 @@ static void INV_DrawHirelingStats(D2UnitStrc * pUnit) {
 }
 
 void __stdcall INV_DrawHirelingEmptySlots(D2UnitStrc * pUnit) {
-    D2UnitStrc* pRArmItem;
-    bool bTwoHanded;
     D2GfxDataStrc sGfxData;
-    D2UnitStrc* pLArmItem;
     memset(&sGfxData, 0, sizeof(sGfxData));
-    D2InventoryStrc* pInventory;
-    pInventory = pUnit->pInventory;
-    if (!pInventory || (pRArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 3) , !pRArmItem)) {
+
+    D2InventoryStrc* pInventory = pUnit->pInventory;
+    if (!pInventory || !D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 3)) {
       sGfxData.pDC6 = gpInvMercHelmetSlotImage;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnHirelingLArmSlotImageOffsetY + gaHirelingBodySlotScreenCoords[3].nLeft, gnHirelingLArmSlotImageOffsetX + gaHirelingBodySlotScreenCoords[3].nBottom, -1, DRAW_SOLID, nullptr);
-    }
-    if (!pInventory || (pRArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 1) , !pRArmItem)) {
-      sGfxData.pDC6 = gpInvMercWeaponSlotImage2;
-      sGfxData.nFrameNumber = 1;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnHirelingHeadSlotImageOffsetY + gaHirelingBodySlotScreenCoords[1].nLeft, gnInvMercWeaponSlot2ImageOffsetY + gaHirelingBodySlotScreenCoords[1].nBottom, -1, DRAW_SOLID, nullptr);
-    }
-    if (pInventory) {
-      int nHandedness;
-      pRArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-      pLArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
-      nHandedness = D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pInventory);
-      bTwoHanded = nHandedness == 2;
-      if (!pLArmItem) {
-        goto draw_left_arm_placeholder;
-      }
-    } else {
-      pRArmItem = 0;
-      pLArmItem = 0;
-      bTwoHanded = false;
-      draw_left_arm_placeholder:
-      sGfxData.pDC6 = gpInvBodySlotImage2;
-      sGfxData.nFrameNumber = 0;
-      if (!pRArmItem) {
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnInvLArmSlotImageOffsetX + gaHirelingBodySlotScreenCoords[5].nLeft, gnInvLArmSlotImageOffsetY + gaHirelingBodySlotScreenCoords[5].nBottom, -1, DRAW_SOLID, nullptr);
-        goto draw_right_arm_placeholder;
-      }
-      if (!bTwoHanded) {
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnInvLArmSlotImageOffsetX + gaHirelingBodySlotScreenCoords[5].nLeft, gnInvLArmSlotImageOffsetY + gaHirelingBodySlotScreenCoords[5].nBottom, -1, DRAW_SOLID, nullptr);
-      }
-    }
-    if (pRArmItem) {
-      return;
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[3].nLeft + gnHirelingLArmSlotImageOffsetY, gaHirelingBodySlotScreenCoords[3].nBottom + gnHirelingLArmSlotImageOffsetX, -1, DRAW_SOLID, nullptr);
     }
 
-    draw_right_arm_placeholder:
-    sGfxData.pDC6 = gpInvBodySlotImage2;
-    sGfxData.nFrameNumber = 0;
-    if (pLArmItem) {
-      if (!bTwoHanded) {
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnHirelingRArmSlotImageOffsetX + gaHirelingBodySlotScreenCoords[4].nLeft, gnHirelingRArmSlotImageOffsetY + gaHirelingBodySlotScreenCoords[4].nBottom, -1, DRAW_SOLID, nullptr);
-        return;
+    if (!pInventory || !D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 1)) {
+      sGfxData.pDC6 = gpInvMercWeaponSlotImage2;
+      sGfxData.nFrameNumber = 1;
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[1].nLeft + gnHirelingHeadSlotImageOffsetY, gaHirelingBodySlotScreenCoords[1].nBottom + gnInvMercWeaponSlot2ImageOffsetY, -1, DRAW_SOLID, nullptr);
+    }
+
+    D2UnitStrc* pRArmItem = pInventory ? D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4) : nullptr;
+    D2UnitStrc* pLArmItem = pInventory ? D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5) : nullptr;
+    BOOL bTwoHanded = pInventory ? D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pInventory) == 2 : FALSE;
+
+    if (!pLArmItem) {
+      sGfxData.pDC6 = gpInvBodySlotImage2;
+      sGfxData.nFrameNumber = 0;
+      if (pRArmItem) {
+        if (!bTwoHanded) {
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX, gaHirelingBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+        }
+      } else {
+        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX, gaHirelingBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
       }
-    } else {
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnHirelingRArmSlotImageOffsetX + gaHirelingBodySlotScreenCoords[4].nLeft, gnHirelingRArmSlotImageOffsetY + gaHirelingBodySlotScreenCoords[4].nBottom, -1, DRAW_SOLID, nullptr);
+    }
+
+    if (!pRArmItem) {
+      sGfxData.pDC6 = gpInvBodySlotImage2;
+      sGfxData.nFrameNumber = 0;
+      if (pLArmItem) {
+        if (!bTwoHanded) {
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX, gaHirelingBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+        }
+      } else {
+        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX, gaHirelingBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+      }
     }
 }
 

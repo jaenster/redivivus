@@ -131,110 +131,37 @@ int Unreferenced_004a8a20() {
 // 1.14d mac: 000ec03e
 void __stdcall SPELLSEL_Initialize() {
     // Static local variables (originally global data)
-    static int gSpellSelKeyBindText1; D2_STATIC_GUARD_BSS(gSpellSelKeyBindText1, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelKeyBindText1");
-    static int gSpellSelKeyBindText2; D2_STATIC_GUARD_BSS(gSpellSelKeyBindText2, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelKeyBindText2");
-    static int gSpellSelKeyBindText3; D2_STATIC_GUARD_BSS(gSpellSelKeyBindText3, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelKeyBindText3");
-    static int gSpellSelKeyBindText4; D2_STATIC_GUARD_BSS(gSpellSelKeyBindText4, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelKeyBindText4");
-    static int gSpellSelKeyBindText5; D2_STATIC_GUARD_BSS(gSpellSelKeyBindText5, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelKeyBindText5");
-    static int gSpellSelKeyBindText6; D2_STATIC_GUARD_BSS(gSpellSelKeyBindText6, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelKeyBindText6");
-    static int gSpellSelKeyBindText7; D2_STATIC_GUARD_BSS(gSpellSelKeyBindText7, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelKeyBindText7");
-    static int gSpellSelKeyBindText8; D2_STATIC_GUARD_BSS(gSpellSelKeyBindText8, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelKeyBindText8");
-    static int gSpellSelKeyBindText9; D2_STATIC_GUARD_BSS(gSpellSelKeyBindText9, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelKeyBindText9");
-    static int gSpellSelKeyBindText10; D2_STATIC_GUARD_BSS(gSpellSelKeyBindText10, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelKeyBindText10");
-    static int gSpellSelKeyBindText11; D2_STATIC_GUARD_BSS(gSpellSelKeyBindText11, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelKeyBindText11");
-    static int gSpellSelKeyBindText12; D2_STATIC_GUARD_BSS(gSpellSelKeyBindText12, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelKeyBindText12");
-    static int gSpellSelKeyBindText13; D2_STATIC_GUARD_BSS(gSpellSelKeyBindText13, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelKeyBindText13");
-    static int gSpellSelKeyBindText14; D2_STATIC_GUARD_BSS(gSpellSelKeyBindText14, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelKeyBindText14");
-    static int gSpellSelKeyBindText15; D2_STATIC_GUARD_BSS(gSpellSelKeyBindText15, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelKeyBindText15");
-    static int gSpellSelKeyBindText16; D2_STATIC_GUARD_BSS(gSpellSelKeyBindText16, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelKeyBindText16");
-    static int gSpellSelLeftSkillSlot16; D2_STATIC_GUARD_BSS(gSpellSelLeftSkillSlot16, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelLeftSkillSlot16");
-    static int gSpellSelLeftSkillSlot17; D2_STATIC_GUARD_BSS(gSpellSelLeftSkillSlot17, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelLeftSkillSlot17");
-    static int gSpellSelLeftSkillSlot18; D2_STATIC_GUARD_BSS(gSpellSelLeftSkillSlot18, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelLeftSkillSlot18");
-    static int gSpellSelLeftSkillSlot19; D2_STATIC_GUARD_BSS(gSpellSelLeftSkillSlot19, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gSpellSelLeftSkillSlot19");
+    static int gaSpellSelKeyBindText[16]; D2_STATIC_GUARD_BSS(gaSpellSelKeyBindText, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gaSpellSelKeyBindText");
+    static uint16_t gawSpellSelLeftSkillSlots[8]; D2_STATIC_GUARD_BSS(gawSpellSelLeftSkillSlots, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gawSpellSelLeftSkillSlots");
 
-    int iClear;
     gpSpellSelSkillIconDC6 = ui::ARCHIVE_LoadOverlayImageUsedInGame("Spells\\Skillicon");
-    DC6* pLoadedClassArchive = ui::ARCHIVE_LoadOverlayImageUsedInGame(pSpellsClassSkillicon[nD2PlayerClassID].szSpelliconPath);
-    pSpellsClassSkillicon[nD2PlayerClassID].pD2Archive = pLoadedClassArchive;
-    gSpellSelKeyBindText1 = -1;
-    gSpellSelKeyBindText2 = -1;
-    gSpellSelKeyBindText3 = -1;
-    gSpellSelKeyBindText4 = -1;
-    gSpellSelKeyBindText5 = -1;
-    gSpellSelKeyBindText6 = -1;
-    gSpellSelKeyBindText7 = -1;
-    gSpellSelKeyBindText8 = -1;
-    gSpellSelKeyBindText9 = -1;
-    gSpellSelKeyBindText10 = -1;
-    gSpellSelKeyBindText11 = -1;
-    gSpellSelKeyBindText12 = -1;
-    gSpellSelKeyBindText13 = -1;
-    gSpellSelKeyBindText14 = -1;
-    gSpellSelKeyBindText15 = -1;
-    gSpellSelKeyBindText16 = -1;
-    gSpellSelLeftSkillBindings[0] = -1;
-    gSpellSelLeftSkillBindings[1] = -1;
-    gSpellSelLeftSkillBindings[2] = -1;
-    gSpellSelLeftSkillBindings[3] = -1;
-    gSpellSelLeftSkillBindings[4] = -1;
-    gSpellSelLeftSkillBindings[5] = -1;
-    gSpellSelLeftSkillBindings[6] = -1;
-    gSpellSelLeftSkillBindings[7] = -1;
-    gSpellSelLeftSkillBindings[8] = -1;
-    gSpellSelLeftSkillBindings[9] = -1;
-    gSpellSelLeftSkillBindings[10] = -1;
-    gSpellSelLeftSkillBindings[0xb] = -1;
-    gSpellSelLeftSkillBindings[0xc] = -1;
-    gSpellSelLeftSkillBindings[0xd] = -1;
-    gSpellSelLeftSkillBindings[0xe] = -1;
-    gSpellSelLeftSkillBindings[0xf] = -1;
-    gSpellSelRightSkillBindings[0] = -1;
-    gSpellSelRightSkillBindings[1] = -1;
-    gSpellSelRightSkillBindings[2] = -1;
-    gSpellSelRightSkillBindings[3] = -1;
-    gSpellSelRightSkillBindings[4] = -1;
-    gSpellSelRightSkillBindings[5] = -1;
-    gSpellSelRightSkillBindings[6] = -1;
-    gSpellSelRightSkillBindings[7] = -1;
-    gSpellSelRightSkillBindings[8] = -1;
-    gSpellSelRightSkillBindings[9] = -1;
-    gSpellSelRightSkillBindings[10] = -1;
-    gSpellSelRightSkillBindings[0xb] = -1;
-    gSpellSelRightSkillBindings[0xc] = -1;
-    gSpellSelRightSkillBindings[0xd] = -1;
-    gSpellSelRightSkillBindings[0xe] = -1;
-    gSpellSelRightSkillBindings[0xf] = -1;
-    gSpellSelectionSkillIDs[0] = -1;
-    gSpellSelectionSkillIDs[1] = -1;
-    gSpellSelectionSkillIDs[2] = -1;
-    gSpellSelectionSkillIDs[3] = -1;
-    gSpellSelectionSkillIDs[4] = -1;
-    gSpellSelectionSkillIDs[5] = -1;
-    gSpellSelectionSkillIDs[6] = -1;
-    gSpellSelectionSkillIDs[7] = -1;
-    gSpellSelectionSkillIDs[8] = -1;
-    gSpellSelectionSkillIDs[9] = -1;
-    gSpellSelectionSkillIDs[10] = -1;
-    gSpellSelectionSkillIDs[0xb] = -1;
-    gSpellSelectionSkillIDs[0xc] = -1;
-    gSpellSelectionSkillIDs[0xd] = -1;
-    gSpellSelectionSkillIDs[0xe] = -1;
-    gSpellSelectionSkillIDs[0xf] = -1;
+    pSpellsClassSkillicon[nD2PlayerClassID].pD2Archive = ui::ARCHIVE_LoadOverlayImageUsedInGame(pSpellsClassSkillicon[nD2PlayerClassID].szSpelliconPath);
+
+    int i;
+    for (i = 0; i < 16; ++i) {
+      gaSpellSelKeyBindText[i] = -1;
+    }
+    for (i = 0; i < 16; ++i) {
+      gSpellSelLeftSkillBindings[i] = -1;
+    }
+    for (i = 0; i < 16; ++i) {
+      gSpellSelRightSkillBindings[i] = -1;
+    }
+    for (i = 0; i < 16; ++i) {
+      gSpellSelectionSkillIDs[i] = -1;
+    }
+
 #if D2_ARCH_X86
     memset(&gSpellSelGridRegion, 0, 0x3c5);
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
     memset(&gSpellSelGridRegion, 0, sizeof(gSpellSelGridRegion));
 #endif
-    int* pSlotPtr = gSpellSelGridRegion.aRightHandSlots;
-    for (iClear = 0x3c; iClear; iClear--) {
-      *pSlotPtr = -1;
-      pSlotPtr++;
+    for (i = 0; i < 60; ++i) {
+      gSpellSelGridRegion.aRightHandSlots[i] = -1;
     }
-
-    gSpellSelLeftSkillSlot16 = 0;
-    gSpellSelLeftSkillSlot17 = 0;
-    gSpellSelLeftSkillSlot18 = 0;
-    gSpellSelLeftSkillSlot19 = 0;
+    for (i = 0; i < 8; ++i) {
+      gawSpellSelLeftSkillSlots[i] = 0;
+    }
 }
 
 void __stdcall SPELLSEL_Cleanup() {
