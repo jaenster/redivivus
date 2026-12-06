@@ -959,54 +959,29 @@ static BOOL __stdcall DRLGPATH_CheckRayCollisionToTarget(D2PathPointStrc tStartC
 
 // Validates an entire path by checking collision between each consecutive pair of waypoints. For adjacent tiles, does a direct collision check; for distant tiles, uses ray collision testing. Returns 1 if valid, 0 if any segment is blocked.
 uint32_t __fastcall DRLGPATH_ValidateFullPath(D2PathTypeArg * pPathTypeArgs) {
-    int32_t iVar1;
-    BOOL BVar2;
-    int nCollisionPattern;
-    D2PathPointStrc nPackedWaypoint;
+    D2PathPointStrc tPrev = pPathTypeArgs->tStartCoord;
     D2DynamicPathStrc* pDynamicPath = pPathTypeArgs->pDynamicPath;
     D2RoomStrc* pRoom = pDynamicPath->pRoom;
-    int nWaypointCount = pDynamicPath->dwPathPoints;
-    int32_t nUnitWidth = pDynamicPath->nCollisionPattern;
-    int32_t eCollisionFlag = pDynamicPath->nMoveTestCollisionMask;
-    int nWaypointIdx = 0;
-    D2PathPointStrc nPackedPrev = pPathTypeArgs->tStartCoord;
-    if (nWaypointCount <= 0) {
-      return 1;
-    }
-
-    do {
-      int nDelta;
-      nPackedWaypoint = pDynamicPath->PathPoints[nWaypointIdx];
-      nDelta = (uint16_t)(uint32_t)d2_bits_of(nPackedWaypoint) - (uint16_t)(uint32_t)d2_bits_of(nPackedPrev);
-      if (nDelta < 0) {
-        nDelta = -nDelta;
+    const int nPointCount = pDynamicPath->dwPathPoints;
+    const int nCollisionPattern = pDynamicPath->nCollisionPattern;
+    const int nCollisionMask = pDynamicPath->nMoveTestCollisionMask;
+    for (int nPointIdx = 0; nPointIdx < nPointCount; ++nPointIdx) {
+      const D2PathPointStrc tPoint = pDynamicPath->PathPoints[nPointIdx];
+      int nDeltaX = tPoint.nX - tPrev.nX;
+      if (nDeltaX < 0) {
+        nDeltaX = -nDeltaX;
       }
-      if (nDelta <= 1) {
-        nDelta = ((uint32_t)d2_bits_of(nPackedWaypoint) >> 0x10) - ((uint32_t)d2_bits_of(nPackedPrev) >> 0x10);
-        if (nDelta < 0) {
-          nDelta = -nDelta;
-        }
-        if (nDelta > 1) {
-          BVar2 = DRLGPATH_CheckRayCollisionToTarget((uint32_t)d2_bits_of(nPackedPrev), (uint32_t)d2_bits_of(nPackedWaypoint), pDynamicPath);
-          if (!BVar2) {
-            return 0;
-          }
-        } else {
-          iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint16_t)(uint32_t)d2_bits_of(nPackedWaypoint), (uint32_t)d2_bits_of(nPackedWaypoint) >> 0x10, nUnitWidth, eCollisionFlag);
-          if (iVar1) {
-            return 0;
-          }
-        }
-      } else {
-        BVar2 = DRLGPATH_CheckRayCollisionToTarget((uint32_t)d2_bits_of(nPackedPrev), (uint32_t)d2_bits_of(nPackedWaypoint), pDynamicPath);
-        if (!BVar2) {
+      int nDeltaY;
+      if (nDeltaX <= 1 && ((nDeltaY = tPoint.nY - tPrev.nY) < 0 ? -nDeltaY : nDeltaY) <= 1) {
+        if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tPoint.nX, tPoint.nY, nCollisionPattern, nCollisionMask)) {
           return 0;
         }
+      } else if (!DRLGPATH_CheckRayCollisionToTarget(tPrev, tPoint, pDynamicPath)) {
+        return 0;
       }
 
-      nWaypointIdx++;
-      nPackedPrev = nPackedWaypoint;
-    } while (nWaypointIdx < nWaypointCount);
+      tPrev = tPoint;
+    }
 
     return 1;
 }
