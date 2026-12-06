@@ -177,9 +177,6 @@ namespace D2Common { namespace Drlg { namespace OutSiege {
 extern int gnAct5OuterWallGridOffsetByType[24];
 extern int gaAct5SceneryPresetTable_0[15][7];
 }}} // namespace D2Common::Drlg::OutSiege
-namespace D2Common { namespace Drlg { namespace Preset {
-extern D2DrlgFileCacheNodeStrc * gpDrlgFileCache;
-}}} // namespace D2Common::Drlg::Preset
 namespace D2Common { namespace Environment {
 extern uint32_t gnTimeRates[3];
 }} // namespace D2Common::Environment

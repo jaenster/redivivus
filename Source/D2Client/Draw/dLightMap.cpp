@@ -193,6 +193,19 @@ static uint32_t __stdcall WEATHER_ApproximateDistanceCustomCC(uint32_t nDeltaX, 
     return (uint32_t)(nAbsY * 0x3d7 + nAbsX * 0x197) >> 10;
 }
 
+// The same approximation as an inline helper. LIGHTMAP_ApplyStaticLightWithShadow has this body expanded in place
+// (abs, abs, compare, the two weighted sums), while LIGHTMAP_ApplyPointLight calls the out-of-line copy above.
+// One inline function would have VC8 expand it in both.
+static D2_INLINE uint32_t LIGHTMAP_ApproximateDistance(uint32_t nDeltaX, uint32_t nDeltaY) {
+    int nAbsX = (uint32_t)abs((int)nDeltaX);
+    int nAbsY = (uint32_t)abs((int)nDeltaY);
+    if (nAbsX >= nAbsY) {
+      return (uint32_t)(nAbsX * 0x3d7 + nAbsY * 0x197) >> 10;
+    }
+
+    return (uint32_t)(nAbsY * 0x3d7 + nAbsX * 0x197) >> 10;
+}
+
 // The unit the light follows, or none for a light without one.
 static inline D2UnitStrc* LIGHTMAP_GetLightUnit(D2LightMapStrc * pLightMap) {
     eD2UnitType eUnitType = pLightMap->eUnitType;
@@ -803,7 +816,7 @@ static void LIGHTMAP_ApplyStaticLightWithShadow(D2LightMapStrc * pLightMap) {
         if (nMask < 0x10) {
           int nDiffX = pLightMap->nGridX - nCurX;
           int nDistX = nDiffX < 0 ? -nDiffX : nDiffX;
-          int nIntensity = (int)(pLightMap->nRadiusX - WEATHER_ApproximateDistanceCustomCC(nDistX, nDistY)) * nScale >> 0x10;
+          int nIntensity = (int)(pLightMap->nRadiusX - LIGHTMAP_ApproximateDistance(nDistX, nDistY)) * nScale >> 0x10;
           nIntensity = nIntensity * (8 - (nMask >> 1)) >> 3;
           if (nIntensity > 0) {
             LIGHTMAP_AddLightToCell(nIntensity, pLightMap->nRed, pLightMap->nGreen, pLightMap->nBlue, nCurY, nCurX);

@@ -148,6 +148,14 @@
 
 namespace D2Game::PLAYER::PlayerModes {
 
+// Sets the skill a player starts once it reaches its target.
+// 0057ed50 is the out-of-line copy, with no callers; PLRMODES_StartModeID expands it (the Mac too).
+D2_INLINE void __fastcall PLRMODES_SetQueuedSkill(D2UnitStrc * pUnit, uint32_t eSkill) {
+    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+      pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = eSkill;
+    }
+}
+
 int32_t __fastcall PLRMODES_ModeCallback_DeathDead_Unref_0053b210(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
     return 1;
 }
@@ -665,14 +673,14 @@ D2UnitStrc * __fastcall PLRMODES_CreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc 
     int nExperience = D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(GAME::Clients::GetExperienceLoss(pClient), 75, 100);
     GAME::Clients::SetExperienceLoss(pClient, 0);
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pCorpse, UNITSTAT_experience, nExperience, 0);
-    D2Common::INVENTORY::Inventory::INVENTORY_AddCorpse(pInventory, pCorpse->nUnitGUID, 0, UNIT_MONSTER);
+    D2Common::INVENTORY::Inventory::INVENTORY_AddCorpse(pInventory, GetGUIDInline(pCorpse), 0, UNIT_MONSTER);
     D2InventoryStrc* pCorpseInventory = pCorpse->pInventory;
-    if (pCorpse->nUnitGUID == pUnit->nUnitGUID) {
+    if (GetGUIDInline(pCorpse) == GetGUIDInline(pUnit)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31a);
       exit(-1);
     }
 
-    D2Common::INVENTORY::Inventory::INVENTORY_SetOwnerGUID(pCorpseInventory, pUnit->nUnitGUID);
+    D2Common::INVENTORY::Inventory::INVENTORY_SetOwnerGUID(pCorpseInventory, GetGUIDInline(pUnit));
     // -1 is the cursor item, then every body location.
     for (int nBodyLoc = -1; nBodyLoc < 0xd; nBodyLoc++) {
       D2UnitStrc* pItem;
@@ -758,7 +766,7 @@ D2UnitStrc * __fastcall PLRMODES_CreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc 
 
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
     SERVERUNIT_GoldAmmountForDeadBody(pGame, pUnit, pCorpse, nGold, 1);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender(pGame, pUnit->nUnitGUID, pCorpse->nUnitGUID, true);
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender(pGame, GetGUIDInline(pUnit), GetGUIDInline(pCorpse), true);
     return pCorpse;
 }
 
@@ -1566,13 +1574,9 @@ void __fastcall PLRMODES_StartModeID(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     if (!(_bCanInterrupt && (bSkipCancelAttempt || (nCancelResult = PLRMODES_TryCancelModeAndMoveToLocation(pGame, pUnit, nModeIndex, 1, pSkill) , nCancelResult != 0)))) {
       return;
     }
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {
-      if (pUnit->pUnitData.pUnitDataPlayer) {
-        pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
-      }
-      if (pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-        pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
-      }
+    PLRMODES_SetQueuedSkill(pUnit, 0);
+    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+      pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
     }
 
     /* FARPROC lpfn for IsBadCodePtr */ _bCanInterrupt = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[nModeIndex].pfnStartMode);

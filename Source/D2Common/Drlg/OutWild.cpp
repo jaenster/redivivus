@@ -257,91 +257,67 @@ int __fastcall Unreferenced_006801f0(D2DrlgLevelStrc * pLevel) {
 
 // Outdoor DRLG finalization for a wilderness level (skips eD2LevelId 0x27). Driven by the level data's dwFlags: optionally spawns vertical border presets along the second-to-last grid column (if that column is empty); seed-randomly iterates the grid in row- or column-major order placing corner-fill presets (SpawnCornerFillPreset), halting via Fog ErrorManager if the grid loop completes without success; and finally (flags &0x1c, not &0x40) picks a seed-random edge position and spawns one outdoor level preset (SpawnOutdoorLevelPresetEx), then sets the 0x40 done-flag. Consumes pLevel->sSeed for randomness.
 void __stdcall DRLGOUTROOM_FillBorderCornersAndPresets(D2DrlgLevelStrc * pLevel) {
-    BOOL bColumnEmpty;
-    int nSpawnResult;
-    int nX;
-    uint32_t dwFlags;
-    uint32_t sNewSeed;
     if (pLevel->eD2LevelId == 0x27) {
       return;
     }
 
-    D2DrlgLevelDataWildernessLevel* pWildData;
-    pWildData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
+    int nX;
+    int nY;
+    D2DrlgLevelDataWildernessLevel* pWildData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     if (pWildData->dwFlags & 0xc) {
-      nSpawnResult = pWildData->nGridCoordsWidth - 2;
-      bColumnEmpty = DRLGOUTROOM_IsGridColumnEmpty(pLevel, nSpawnResult);
-      if (bColumnEmpty) {
-        DRLGOUTROOM_SpawnVerticalBorderPresets(pLevel, nSpawnResult);
+      nX = pWildData->nGridCoordsWidth - 2;
+      if (DRLGOUTROOM_IsGridColumnEmpty(pLevel, nX)) {
+        DRLGOUTROOM_SpawnVerticalBorderPresets(pLevel, nX);
       }
     }
-    if (pWildData->dwFlags & 0x20 && !(pWildData->dwFlags & 0x40)) {
-      nSpawnResult = 0;
-      bColumnEmpty = 0;
-      sNewSeed = D2_SeedRoll(&pLevel->sSeed);
-      if (sNewSeed & 1) {
-        if (pWildData->nGridCoordsHeight <= 0) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x194);
-          exit(-1);
+
+    if ((pWildData->dwFlags & 0x20) && !(pWildData->dwFlags & 0x40)) {
+      BOOL bSpawned = 0;
+      if (D2_SeedRoll(&pLevel->sSeed) & 1) {
+        for (nX = 0; nX < pWildData->nGridCoordsHeight; ++nX) {
+          if (bSpawned) {
+            break;
+          }
+          for (nY = 0; nY < pWildData->nGridCoordsWidth; ++nY) {
+            if (bSpawned) {
+              break;
+            }
+            bSpawned = DRLGOUTROOM_SpawnCornerFillPreset(pLevel, nX, nY);
+          }
         }
-
-        do {
-          if (bColumnEmpty) {
-            goto spawn_cave_entrance;
-          }
-
-          for (nX = 0; nX < pWildData->nGridCoordsWidth && !bColumnEmpty; nX++) {
-            bColumnEmpty = DRLGOUTROOM_SpawnCornerFillPreset(pLevel, nSpawnResult, nX);
-          }
-
-          nSpawnResult++;
-        } while (nSpawnResult < pWildData->nGridCoordsHeight);
       } else {
-        nX = 0;
-        if (pWildData->nGridCoordsHeight <= 0) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x194);
-          exit(-1);
+        for (nY = 0; nY < pWildData->nGridCoordsHeight; ++nY) {
+          if (bSpawned) {
+            break;
+          }
+          for (nX = 0; nX < pWildData->nGridCoordsWidth; ++nX) {
+            if (bSpawned) {
+              break;
+            }
+            bSpawned = DRLGOUTROOM_SpawnCornerFillPreset(pLevel, nX, nY);
+          }
         }
-
-        do {
-          if (bColumnEmpty) {
-            goto spawn_cave_entrance;
-          }
-
-          for (nSpawnResult = 0; nSpawnResult < pWildData->nGridCoordsWidth && !bColumnEmpty; nSpawnResult++) {
-            bColumnEmpty = DRLGOUTROOM_SpawnCornerFillPreset(pLevel, nSpawnResult, nX);
-          }
-
-          nX++;
-        } while (nX < pWildData->nGridCoordsHeight);
       }
-      if (!bColumnEmpty) {
+
+      if (!bSpawned) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x194);
         exit(-1);
       }
     }
 
-    spawn_cave_entrance:
-    dwFlags = pWildData->dwFlags;
-    if (!(dwFlags & 0x1c && !(dwFlags & 0x40))) {
-      return;
+    if ((pWildData->dwFlags & 0x1c) && !(pWildData->dwFlags & 0x40)) {
+      int nCornerX = pWildData->nGridCoordsWidth - ((pWildData->dwFlags & 0x10) ? 4 : 5);
+      int nCornerY = pWildData->nGridCoordsHeight - 4;
+      const int nRand = D2_SeedRoll(&pLevel->sSeed) & 3;
+      if (nRand % 2) {
+        nCornerX = 3;
+      }
+      if (nRand / 2) {
+        nCornerY = 3;
+      }
+      Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nCornerX, nCornerY, pLevel->eD2LevelId == 2 ? 0x34 : 0x33, -1, 0);
+      pWildData->dwFlags |= 0x40;
     }
-
-    nSpawnResult = pWildData->nGridCoordsWidth;
-    int nGridWidth = pWildData->nGridCoordsHeight;
-    sNewSeed = D2_SeedRoll(&pLevel->sSeed);
-    int nX_00 = 3;
-    if (!(sNewSeed & 1)) {
-      nX_00 = nSpawnResult - (~(dwFlags >> 4) & 1 | 4);
-    }
-
-    nSpawnResult = 3;
-    if (!((sNewSeed & 3) / 2)) {
-      nSpawnResult = nGridWidth - 4;
-    }
-
-    Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nX_00, nSpawnResult, pLevel->eD2LevelId == 2 ? 0x34 : 0x33, -1, 0);
-    pWildData->dwFlags |= 0x40;
 }
 
 // Spawns outdoor level border presets (town transitions, caves, vertical dividers) for pLevel based on wilderness flags. Handles the central column divider (dwFlags bit 4), the four cardinal border exits (bits 7-10), and the mandatory town wayback preset (0x33/preset 15). Aborts with an unrecoverable error if the wayback preset fails to place. Skips level 0x27 (Harrogath interior).

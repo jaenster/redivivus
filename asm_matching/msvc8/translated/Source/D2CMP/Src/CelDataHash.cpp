@@ -23,6 +23,13 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2CelDataHashEntryStrc) == 0x30, "D
 
 namespace D2CMP { namespace SRC { namespace CelDataHash {
 
+// The cel-cache bucket of a file name: its case-folded Storm hash, folded to 9 bits.
+// 0060ae80 is the out-of-line copy, with no callers; CELDATAHASH_AllocEntry expands it (the Mac too).
+static inline uint32_t CELDATAHASH_GetBucketIndex(char * szFileName) {
+    uint32_t nRawHash = Storm::Source::SSTR::SStrHash(szFileName, 1, 0);
+    return ((nRawHash >> 8 ^ nRawHash) >> 0x10 ^ nRawHash >> 8 ^ nRawHash) & 0x1ff;
+}
+
 // @sourcefile .\SRC\CelDataHash.cpp
 // 1.14d mac: 0012c99d
 void __fastcall CELDATAHASH_UnlinkEntry(D2CelDataHashTableStrc * pHashTable, D2CelDataHashEntryStrc * pEntry, D2PoolManagerStrc * pMemory) {
@@ -97,8 +104,7 @@ D2CelDataHashEntryStrc * __fastcall CELDATAHASH_FindByFilename(D2CelDataHashTabl
 D2CelDataHashEntryStrc * __fastcall CELDATAHASH_AllocEntry(D2PoolManagerStrc * pPoolManager, D2CelDataHashTableStrc * pHashTable, void * nRefCount, char * szFileName) {
     D2CelDataHashEntryStrc* pNewEntry = D2_NEW_POOL_AT(pPoolManager, D2CelDataHashEntryStrc, ".\\SRC\\CelDataHash.cpp", 0x88);
     pNewEntry->pData = nRefCount;
-    uint32_t nRawHash = Storm::Source::SSTR::SStrHash(szFileName, 1, 0);
-    uint32_t nBucketIdx = ((nRawHash >> 8 ^ nRawHash) >> 0x10 ^ nRawHash >> 8 ^ nRawHash) & 0x1ff;
+    uint32_t nBucketIdx = CELDATAHASH_GetBucketIndex(szFileName);
     pNewEntry->pPrev = 0;
     D2CelDataHashEntryStrc* nPrevHead = pHashTable->apBuckets[nBucketIdx];
     pNewEntry->pNext = nPrevHead;
@@ -136,5 +142,7 @@ void __fastcall GFX_RemoveCacheEntry(D2PoolManagerStrc * pMemory, D2CelDataHashT
 void __fastcall IGNORELIST_Initialize_Unref_0060b130(D2CelDataHashTableStrc * pHashTable) {
 
 }
+
+static void * keep_0060ae80 = (0 ? (CELDATAHASH_GetBucketIndex(*(char * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2CMP::SRC::CelDataHash

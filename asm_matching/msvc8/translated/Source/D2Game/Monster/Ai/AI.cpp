@@ -4302,121 +4302,102 @@ void __fastcall AITHINK_Fn2_FrogDemon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 // Per-tick AI #1 for the Frog Demon / Swamp Dweller monster family (server-side). Driven by D2AiParamStrc (target, distance, MonStatsTxt). Uses pMonsterAiGeneral->nArgs[2] as a state machine: state 0 picks an opening attack (casts Skill1 spit at range >0xC, or attempts to shrink collision and reposition for Skill2/burrow), state 1 handles the burrow/Skill2 cast (re-checking distance and ShrinkCollisionSize), and the remaining branch runs the engaged-combat melee/leap decision tree, rolling UNIT_GetModuloFromSeed against MonStats.TreasureClass-relative AI parameter words to choose walk-to-target, approach (modes 3/4), or end the attack. Side effects: casts skills, schedules next think via RestartAiThink/PlanNextAiMove, mutates dwArg1/dwArg2. No return.
 // 1.14d mac: 0029782a
 void __fastcall AITHINK_Fn1_FrogDemon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    eCollisionFlags eCollision;
-    int32_t nY;
-    int32_t nUnitX;
-    BOOL bShrinkSucceeded;
-    uint32_t uRandResult;
-    uint32_t nDifficulty;
-    eD2UnitType eUnitType;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
-    int nTargetDistance = pAiParam->nDistanceToTarget;
-    D2UnitStrc* pAttacker = pAiParam->pTarget;
+    const int32_t nTargetDistance = pAiParam->nDistanceToTarget;
+    const int32_t bEngagedInCombat = pAiParam->bEngagedInCombat;
+    D2UnitStrc* pTarget = pAiParam->pTarget;
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     if (!pAiGeneral->nArgs[2]) {
-      if (pMonStats->aSkill[0] >= 0 && nTargetDistance > 0xc) {
-        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pAttacker, 0, 0);
+      if (pMonStats->aSkill[0] >= 0 && nTargetDistance > 12) {
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (eD2Skills)pMonStats->aSkill[0], pAiParam->pTarget, 0, 0);
         RestartAiThink(pGame, pUnit, 8);
         pAiGeneral->nArgs[2] = 1;
         ClearCollisionAndResetPath(pGame, pUnit);
         return;
       }
-      if (pMonStats->aSkill[1] < 0 || (bShrinkSucceeded = AI_Monster_ShrinkCollisionSize(pGame, pUnit) , !bShrinkSucceeded)) {
-        eUnitType = pUnit->eUnitType;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          nY = pUnit->pPath.pStaticPath->nPosY;
-        } else if (pUnit->pPath.pDynamicPath) {
-          nY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-        } else {
-          nY = 0;
-        }
 
-        eUnitType = pUnit->eUnitType;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          nUnitX = pUnit->pPath.pStaticPath->nPosX;
-        } else if (pUnit->pPath.pDynamicPath) {
-          nUnitX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-        } else {
-          nUnitX = 0;
-        }
-
-        eCollision = PLAYER_COLLISION_WW;
-        eCollision = D2Common::Collision::CheckCollision_BlockPlayerMissile(D2Common::Units::UNITS_GetRoom(pUnit), nUnitX, nY, eCollision);
-        if (eCollision == COLLIDE_NONE) {
-          pAiGeneral->nArgs[2] = 2;
-        }
-
-        PlanNextAiMove(pGame, pUnit, 0xc);
+      if (pMonStats->aSkill[1] >= 0 && AI_Monster_ShrinkCollisionSize(pGame, pUnit)) {
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], (eD2Skills)pMonStats->aSkill[1], pUnit, 0, 0);
+        pAiGeneral->nArgs[2] = 2;
         return;
       }
-    } else {
-      D2SeedStrc* pSeed;
-      if (pAiGeneral->nArgs[2] != 1) {
-        if (!pAttacker) {
-          RestartAiThink(pGame, pUnit, 0x20);
-          return;
-        }
 
-        pSeed = &pUnit->sSeed;
-        if (pAiParam->bEngagedInCombat) {
-          uRandResult = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100);
-          if ((int)uRandResult >= (int)pMonStats->aip[1][pGame->nDifficulty]) {
-            uRandResult = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-            if ((int)uRandResult < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-              AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pAttacker);
-              return;
-            }
-
-            nDifficulty = (uint32_t)pGame->nDifficulty;
-            uRandResult = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-            if ((int)uRandResult < (int)pMonStats->aip[2][nDifficulty]) {
-              SetCombatStateAndApproachTarget(pGame, pUnit, pAttacker, 3, 0);
-              return;
-            }
-
-            RestartAiThink(pGame, pUnit, (int)pMonStats->aip[6][nDifficulty]);
-            return;
-          }
-        } else {
-          if (nTargetDistance >= pMonStats->aip[5][pGame->nDifficulty]) {
-            uRandResult = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100);
-            if (!((int)uRandResult >= (int)pMonStats->aip[3][pGame->nDifficulty])) {
-              SetCombatStateAndApproachTarget(pGame, pUnit, pAttacker, 3, 0);
-              return;
-            }
-
-            MONSTERAI_CommandWalkToUnitMinStep(pGame, pUnit, pAttacker, 4);
-            return;
-          }
-
-          uRandResult = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100);
-          if ((int)uRandResult >= (int)pMonStats->aip[4][pGame->nDifficulty]) {
-            nDifficulty = (uint32_t)pGame->nDifficulty;
-            uRandResult = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-            if ((int)uRandResult < (int)pMonStats->aip[3][nDifficulty]) {
-              SetCombatStateAndApproachTarget(pGame, pUnit, pAttacker, 4, 0);
-              return;
-            }
-
-            RestartAiThink(pGame, pUnit, (int)pMonStats->aip[6][nDifficulty]);
-            return;
-          }
-        }
-
-        AI_ChangeModeAndTargetUnit(pGame, pUnit, 5, pAttacker);
-        return;
+      if (!D2Common::Collision::CheckCollision_BlockPlayerMissile(D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit), PLAYER_COLLISION_WW)) {
+        pAiGeneral->nArgs[2] = 2;
       }
-      if (pMonStats->aSkill[1] < 0 || (nTargetDistance >= pMonStats->aip[7][pGame->nDifficulty] || (bShrinkSucceeded = AI_Monster_ShrinkCollisionSize(pGame, pUnit) , !bShrinkSucceeded)) && (pMonStats->aSkill[1] < 0 || nTargetDistance >= 0x14 || pAiGeneral->nArgs[1] <= 0x40 || (bShrinkSucceeded = AI_Monster_ShrinkCollisionSize(pGame, pUnit) , !bShrinkSucceeded))) {
-        ClearCollisionAndResetPath(pGame, pUnit);
-        RestartAiThink(pGame, pUnit, 0x18);
-        pAiGeneral->nArgs[1]++;
-        pAiGeneral->nArgs[2] = 1;
-        return;
-      }
+
+      PlanNextAiMove(pGame, pUnit, 12);
+      return;
     }
 
-    SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], (int)pMonStats->aSkill[1], pUnit, 0, 0);
-    pAiGeneral->nArgs[2] = 2;
+    if (pAiGeneral->nArgs[2] == 1) {
+      if (pMonStats->aSkill[1] >= 0 && nTargetDistance < pMonStats->aip[7][pGame->nDifficulty] && AI_Monster_ShrinkCollisionSize(pGame, pUnit)) {
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], (eD2Skills)pMonStats->aSkill[1], pUnit, 0, 0);
+        pAiGeneral->nArgs[2] = 2;
+        return;
+      }
+
+      if (pMonStats->aSkill[1] >= 0 && nTargetDistance < 20 && pAiGeneral->nArgs[1] > 64 && AI_Monster_ShrinkCollisionSize(pGame, pUnit)) {
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], (eD2Skills)pMonStats->aSkill[1], pUnit, 0, 0);
+        pAiGeneral->nArgs[2] = 2;
+        return;
+      }
+
+      ClearCollisionAndResetPath(pGame, pUnit);
+      RestartAiThink(pGame, pUnit, 24);
+      ++pAiGeneral->nArgs[1];
+      pAiGeneral->nArgs[2] = 1;
+      return;
+    }
+
+    if (!pTarget) {
+      RestartAiThink(pGame, pUnit, 32);
+      return;
+    }
+
+    if (bEngagedInCombat) {
+      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[1][pGame->nDifficulty]) {
+        AI_ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack2, pTarget);
+        return;
+      }
+
+      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[0][pGame->nDifficulty]) {
+        AI_ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pTarget);
+        return;
+      }
+
+      const uint8_t nDifficulty = pGame->nDifficulty;
+      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[2][nDifficulty]) {
+        SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 3, 0);
+        return;
+      }
+
+      RestartAiThink(pGame, pUnit, pMonStats->aip[6][nDifficulty]);
+      return;
+    }
+
+    if (nTargetDistance < pMonStats->aip[5][pGame->nDifficulty]) {
+      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[4][pGame->nDifficulty]) {
+        AI_ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack2, pTarget);
+        return;
+      }
+
+      const uint8_t nDifficulty = pGame->nDifficulty;
+      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[3][nDifficulty]) {
+        SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 4, 0);
+        return;
+      }
+
+      RestartAiThink(pGame, pUnit, pMonStats->aip[6][nDifficulty]);
+      return;
+    }
+
+    if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[3][pGame->nDifficulty]) {
+      SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 3, 0);
+      return;
+    }
+
+    MONSTERAI_CommandWalkToUnitMinStep(pGame, pUnit, pTarget, 4);
 }
 
 // Server-side per-tick AI mode-1 routine for the Summoner (A2Q6 boss). On first run invokes Q13_AICallback_Summoner (quest hook). Picks between cold/fire attack skills based on the target's cold vs fire resist, advances the monster RNG seed, resolves the target's X/Y (static or dynamic path), and via per-difficulty MonStats AI columns rolls to cast Skill1..Skill5 (SERVER_UNIT_CastSkill) with cooldown bookkeeping in pMonsterAiGeneral->nArgs[1]/dwArg2, optionally retargeting via FindTargetAndDistance; falls back to WalkRandomOffset. Side-effecting, no return.
@@ -4426,27 +4407,28 @@ void __fastcall AI_Fn1_Summoner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     int32_t nDistToTarget = pAiParam->nDistanceToTarget;
     D2UnitStrc* pTarget = pAiParam->pTarget;
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    D2SeedStrc* pSeed = &pUnit->sSeed;
     if (!pAiGeneral->nArgs[0]) {
       Quests::QUESTS::A2Q6::Q13_AICallback_Summoner(pGame, pUnit);
       pAiGeneral->nArgs[0] = 1;
     }
 
-    if (nDistToTarget < 5 && (int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < pMonStats->aip[5][pGame->nDifficulty]) {
+    if (nDistToTarget < 5 && (int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[5][pGame->nDifficulty]) {
       WalkTowardsUnitOffset(pGame, pUnit, pTarget, 6, 0);
     }
 
     BOOL bUseColdSkill = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_fireresist, 0) >= D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_coldresist, 0);
     int32_t nTargetX = GetXPosFromDynamicPathUnitInline(pTarget);
     int32_t nTargetY = GetYPosFromDynamicPathUnitInline(pTarget);
-    if ((int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < pMonStats->aip[0][pGame->nDifficulty]) {
-      if (pMonStats->aSkill[4] >= 0 && (int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < pMonStats->aip[1][pGame->nDifficulty]) {
+    if ((int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[0][pGame->nDifficulty]) {
+      if (pMonStats->aSkill[4] >= 0 && (int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[1][pGame->nDifficulty]) {
         SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[4], pMonStats->aSkill[4], pTarget, nTargetX, nTargetY);
         return;
       }
 
       int32_t nMissileTargetDistance;
       D2UnitStrc* pMissileTarget = FindTargetAndDistance(pGame, pUnit, &nMissileTargetDistance, nullptr);
-      if ((int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) > pMonStats->aip[2][pGame->nDifficulty]) {
+      if ((int32_t)(D2_SeedRoll(pSeed) % 100) > pMonStats->aip[2][pGame->nDifficulty]) {
         bUseColdSkill = !bUseColdSkill;
       }
 
@@ -5725,14 +5707,15 @@ void __fastcall AI_Fn1_OblivionKnight(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     D2UnitStrc* pTarget = pAiParam->pTarget;
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     D2SeedStrc* pSeed = &pUnit->sSeed;
-    D2AiBloodLordScanStrc sBloodLordScan;
+    D2MonsterAiParameterStruct sBloodLordScanParams; // ForEach's 40-byte parameter block; the callback reads its head as a D2AiBloodLordScanStrc
+    D2AiBloodLordScanStrc& sBloodLordScan = *(D2AiBloodLordScanStrc*)&sBloodLordScanParams;
     int nFoundDistance;
     sBloodLordScan.pNearestBloodLord = nullptr;
     sBloodLordScan.pWoundedBloodLord = nullptr;
     sBloodLordScan.nMaxDistance = 2500;
     sBloodLordScan.nNearestDist = 0x7fffffff;
     sBloodLordScan.nWoundedDist = 0x7fffffff;
-    ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sBloodLordScan, (fpMonsterAiForEach)AI_OblivionKnight_ScanCallback, 1);
+    ForEach(pGame, pUnit, &sBloodLordScanParams, (fpMonsterAiForEach)AI_OblivionKnight_ScanCallback, 1);
     D2UnitStrc* pBloodLord = sBloodLordScan.pNearestBloodLord;
     if (nDistanceToTarget < pMonStatsTxt->aip[0][pGame->nDifficulty]) {
       if (pMonStatsTxt->aSkill[3] > 0) {

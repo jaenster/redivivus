@@ -2710,17 +2710,7 @@ namespace D2Game { namespace Seed {
 #ifndef D2_DEFINED_INLINE_00472280
 #define D2_DEFINED_INLINE_00472280
 __declspec(noinline) inline int32_t __fastcall RollBetweenMinAndMax(D2SeedStrc * pSeed, int32_t nMin, uint32_t nMax) {
-    uint32_t sNewSeed;
-    if ((int)nMax <= 0) {
-      return nMin;
-    }
-    if (nMax & nMax - 1) {
-      sNewSeed = D2_SeedRoll(pSeed);
-      return (int)(sNewSeed % nMax) + nMin;
-    }
-
-    sNewSeed = D2_SeedRoll(pSeed);
-    return (nMax - 1 & sNewSeed) + nMin;
+    return D2_SeedRollLimited(pSeed, nMax) + nMin;
 }
 #endif // D2_DEFINED_INLINE_00472280
 #ifndef D2_DEFINED_INLINE_004bc500

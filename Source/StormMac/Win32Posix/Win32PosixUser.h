@@ -37,6 +37,11 @@
 #define WM_CLOSE 0x0010
 #define WM_MOUSEMOVE 0x0200
 #define HWND_NOTOPMOST ((HWND)(intptr_t)-2)
+#define CS_OWNDC 0x0020
+#define IMAGE_ICON 1
+#define IDC_ARROW MAKEINTRESOURCEA(32512)
+#define NULL_BRUSH 5
+#define SPI_GETWORKAREA 0x0030
 
 struct tagWNDCLASSA {
     UINT style;

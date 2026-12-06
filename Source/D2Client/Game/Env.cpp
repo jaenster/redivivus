@@ -551,16 +551,15 @@ static void __stdcall WEATHER_GetLightingTint(int nIntensity, uint8_t * pOutTint
     // Static local variables (originally global data)
     static uint8_t gaWeatherLightTintData[7] = { 0xc8, 0x40, 0xa0, 0x20, 0x50, 0x40, 0xa0 }; D2_STATIC_GUARD(gaWeatherLightTintData, "D2Client::Draw::Weather::WEATHER_GetLightingTint::gaWeatherLightTintData");
 
-    bool bUseSoftwareRenderer;
+    int bUseSoftwareRenderer;
     eD2RendererMode eRenderer = D2gfx::D2GFX::D2GFX_GetRendererMode();
     if (eRenderer <= 0 || eRenderer > 3 && eRenderer != RENDERER_Direct3D) {
-      bUseSoftwareRenderer = true;
+      bUseSoftwareRenderer = 1;
     } else {
-      bUseSoftwareRenderer = false;
+      bUseSoftwareRenderer = 0;
     }
 
-    D2RoomStrc* pCurrentRoom = UNIT::CUnit::GetCurrentRoom();
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pCurrentRoom);
+    D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(UNIT::CUnit::GetCurrentRoom());
     uint32_t nPeriodOfDay = D2Common::Environment::DRLGENV_GetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, nullptr);
     if (nPeriodOfDay <= 3) {
       if (pOutTint) {
@@ -570,34 +569,23 @@ static void __stdcall WEATHER_GetLightingTint(int nIntensity, uint8_t * pOutTint
         return;
       }
 
-      int nScaled = nIntensity * 0xc + (nIntensity * 0xc >> 0x1f & 7U);
-      int nIndex = nScaled >> 3;
+      int nIndex = nIntensity * 12 / 8;
       if (bUseSoftwareRenderer) {
         *pOutAlpha = gWeatherPaletteLightingSoftwareColors[nIndex];
         return;
       }
 
-      uint32_t nSignBits = nScaled >> 0x1f;
       switch (nPeriodOfDay) {
-        case 2:
-          {
-            *pOutAlpha = gWeatherPaletteLightingNightColors[(int)(nIndex + (nSignBits & 3)) >> 2];
-            return;
-          }
-        default:
-          {
-            *pOutAlpha = gWeatherPaletteLightingNightColors[nIndex];
-            return;
-          }
         case 1:
-          case 3:
-            {
-              nIndex = (int)(nIndex - nSignBits) >> 1;
-              *pOutAlpha = gWeatherPaletteLightingNightColors[nIndex];
-              return;
-            }
+        case 3:
+          nIndex /= 2;
+          break;
+        case 2:
+          nIndex /= 4;
+          break;
       }
 
+      *pOutAlpha = gWeatherPaletteLightingNightColors[nIndex];
       return;
     }
 
@@ -948,7 +936,8 @@ void __stdcall DRAW_Overlay_Weather() {
           gnWeatherTransitionCountdown = D2Game::Seed::RollBetweenMinAndMax(pSeed, 500, 0x5dc);
           gnWeatherTransitionState = 0;
           if (gnBlizzardSoundPlayed) {
-            int nSound = Sound::SOUND_PlaySound(SOUND_ITEM_BOOTSCHAIN, nullptr, D2Game::Seed::RollBetweenMinAndMax(pSeed, 0x19, 0x32), 0, 0);
+            const int nDelay = D2Game::Seed::RollBetweenMinAndMax(pSeed, 0x19, 0x32);
+            int nSound = Sound::SOUND_PlaySound(SOUND_ITEM_BOOTSCHAIN, nullptr, nDelay, 0, 0);
             if (nSound) {
               Sound::SOUND_PlayEnvironmentSound(nSound, D2Game::Seed::RollBetweenMinAndMax(pSeed, -200, 400), D2Game::Seed::RollBetweenMinAndMax(pSeed, -200, 400), 0);
             }

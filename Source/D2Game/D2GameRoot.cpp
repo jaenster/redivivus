@@ -115,6 +115,13 @@ void __stdcall GAME_ClearGlobalFlag_Thunk() {
     GAME_ClearGlobalFlag();
 }
 
+// Empties the string at szText and returns it; the first register argument is not read.
+// Unreferenced in 1.14d.
+char * __fastcall Unreferenced_005347a0(void * pUnused, char * szText) {
+    *szText = 0;
+    return szText;
+}
+
 void __fastcall nullsub(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pDefender, int32_t nChance, int32_t nRoll) {
 
 }
@@ -128,8 +135,8 @@ void __fastcall SUNITDMG_DebugTraceAvoidRoll(::SGAMEDATA * pGame, D2UnitStrc * p
 }
 
 // @wasnamed nullsub - one name on two different functions.
-// @evidence RET 0x1C (c2 1c 00) - seven dword arguments.
-void __stdcall nullsub_7Arg(D2UnitStrc * pUnit, uint32_t dwParam2, uint32_t dwParam3, uint32_t dwParam4, uint32_t dwParam5, char * dwParam6, uint32_t dwParam7) {
+// @evidence RET 0x1C (c2 1c 00) - seven dword arguments; its one caller also loads ECX (pGame) and EDX (pAttacker).
+void __fastcall nullsub_7Arg(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, uint32_t dwParam2, uint32_t dwParam3, uint32_t dwParam4, uint32_t dwParam5, char * dwParam6, uint32_t dwParam7) {
 
 }
 
@@ -139,7 +146,7 @@ void __stdcall nullsub_7Arg(D2UnitStrc * pUnit, uint32_t dwParam2, uint32_t dwPa
 // D2Common::Unit::SUnitDmg::DAMAGE_ApplyElementalDamageWithResist, both __fastcall shaped
 // (ECX and EDX loaded, three dwords pushed). The _B suffix is a disambiguator, not a claim
 // about behaviour.
-void __stdcall nullsub_B(D2UnitStrc * pUnit, uint32_t dwParam2, char * dwParam3) {
+void __fastcall nullsub_B(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, uint32_t dwParam2, char * dwParam3) {
 
 }
 

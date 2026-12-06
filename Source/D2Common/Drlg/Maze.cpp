@@ -462,7 +462,7 @@ static D2_INLINE D2RoomExStrc * __stdcall DRLGMAZE_AllocRoomAndPickPreset(D2Room
 // Scans the level's room list for the first non-preset room, allocates a new RoomEx at the maze tile size, attempts to place it adjacent in nDirection via ReplaceRoomWithNewRoom, and on success links both rooms, adds the new room to the level, assigns nPresetIndex/nVariant, and marks it as having a preset DS1. Returns the new room pointer or NULL on failure.
 static D2RoomExStrc * __stdcall DRLGMAZE_AddSpecialPreset(int32_t nDirection, int32_t nPresetIndex, int32_t nVariant, D2DrlgLevelStrc * pLevel) {
     D2RoomExStrc* pNewRoom = 0;
-    for (D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
+    for (D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst; pRoomEx && !pNewRoom; pRoomEx = pRoomEx->pRoomExNext) {
       if (DRLGMAZE_IsPresetUnsetInline(pRoomEx)) {
         pNewRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pRoomEx->pLevel, 2);
         D2LvlMazeTxt* pMazeTxt = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
@@ -479,10 +479,6 @@ static D2RoomExStrc * __stdcall DRLGMAZE_AddSpecialPreset(int32_t nDirection, in
           pPreset->nFlags |= 2;
           pPreset->nLevelPrest = nPresetIndex;
           pPreset->nPickedFile = nVariant;
-        }
-
-        if (pNewRoom) {
-          break;
         }
       }
     }

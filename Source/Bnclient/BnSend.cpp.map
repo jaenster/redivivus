@@ -2433,6 +2433,26 @@
       ]
     },
     {
+      "name": "BNSEND_LookupCDKeyChar",
+      "address": "0051dd40",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0051dd40"
+        }
+      ],
+      "namespace": "Bnclient::BnSend",
+      "calledFunctions": [
+        "BNSEND_LookupCDKeyChar"
+      ],
+      "paramStorage": [
+        [
+          "chKey",
+          "AL:4"
+        ]
+      ]
+    },
+    {
       "name": "BNSEND_CalculateCDKeyChecksum",
       "address": "0051dd50",
       "lines": [

@@ -84,7 +84,7 @@ eD2RendererMode eRendererMode = 0; D2_GLOBAL_GUARD(eRendererMode, "D2gfx::D2GFX:
 } // namespace D2gfx::D2GFX
 BOOL bD2GFX_Windowed = 0; D2_GLOBAL_GUARD(bD2GFX_Windowed, "bD2GFX_Windowed");
 uint32_t gnD2GFXResolutionMode = 0; D2_GLOBAL_GUARD(gnD2GFXResolutionMode, "gnD2GFXResolutionMode");
-static HWND hwndD2GFX_Window = 0; D2_STATIC_GUARD(hwndD2GFX_Window, "hwndD2GFX_Window");
+HWND hwndD2GFX_Window = 0; D2_GLOBAL_GUARD(hwndD2GFX_Window, "hwndD2GFX_Window");
 #if !defined(_WIN32) && D2_MAC_CARBON
 // The Mac build defines the renderer pointer in the Mac unit (D2GFXMacRenderer.cpp), whose renderer switch addresses it directly.
 extern D2RendererFunctionsStrc * RENDERER_CurrentRenderedFunctions;
@@ -234,8 +234,9 @@ BOOL __stdcall D2GFX_GetFixAspect() {
     return bAspect;
 }
 
+// D2GFX_Initialize expands it on both builds; D2Client calls this out-of-line copy.
 // 1.14d mac: 002b4b51
-void __stdcall D2GFX_SetPerspectiveCapable(BOOL bResult) {
+D2_INLINE void __stdcall D2GFX_SetPerspectiveCapable(BOOL bResult) {
     if (eRendererMode < 4) {
       bResult = FALSE;
     }
@@ -390,30 +391,25 @@ BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2Rende
       D2Hell::FAULT_ShowFormattedErrorWithArgs(dwLastError);
       return 0;
     }
-    BOOL bIsExpansion;
 #else
-    WNDCLASSA wndClass;
     ghD2GFXInstance = hInstance;
     gpfnWndProc = pfWndProc;
+    WNDCLASSA wndClass;
+    wndClass.style = eRenderedMode == RENDERED_Unused5 ? CS_OWNDC : 0;
     wndClass.lpfnWndProc = pfWndProc;
     wndClass.cbClsExtra = 0;
-    wndClass.style = eRenderedMode == RENDERED_Unused5 ? 0x20 : 0;
     wndClass.cbWndExtra = 0;
     wndClass.hInstance = hInstance;
-    BOOL bIsExpansion = Fog::D2CheckExpansionGame();
-    /* UINT fuLoad for LoadImageA */ /* int cy for LoadImageA */ /* int cx for LoadImageA */ /* UINT type for LoadImageA */ /* LPCSTR name for LoadImageA */ /* HINSTANCE hInst for LoadImageA */ wndClass.hIcon = (HICON)LoadImageA(ghD2GFXInstance, bIsExpansion != 0 ? MAKEINTRESOURCEA(0x67) : MAKEINTRESOURCEA(0x66), 1, 0, 0, 0);
-    /* LPCSTR lpCursorName for LoadCursorA */ /* HINSTANCE hInstance for LoadCursorA */ wndClass.hCursor = LoadCursorA((HINSTANCE)0x0, MAKEINTRESOURCEA(0x7f00));
-    /* int i for GetStockObject */ wndClass.hbrBackground = (HBRUSH)GetStockObject(5);
-    /* WNDCLASSA * lpWndClass for RegisterClassA */ wndClass.lpszMenuName = (LPCSTR)0x0;
+    const int nIconId = Fog::D2CheckExpansionGame() ? 0x67 : 0x66;
+    wndClass.hIcon = (HICON)LoadImageA(ghD2GFXInstance, MAKEINTRESOURCEA(nIconId), IMAGE_ICON, 0, 0, 0);
+    wndClass.hCursor = LoadCursorA(nullptr, IDC_ARROW);
+    wndClass.hbrBackground = (HBRUSH)GetStockObject(NULL_BRUSH);
+    wndClass.lpszMenuName = nullptr;
     wndClass.lpszClassName = gpszWindowClassName;
-    uint16_t nAtom = RegisterClassA(&wndClass);
-    if (!nAtom) {
-      DWORD dwLastError;
-      dwLastError = GetLastError();
-      D2Hell::FAULT_ShowFormattedErrorWithArgs(dwLastError);
+    if (!RegisterClassA(&wndClass)) {
+      D2Hell::FAULT_ShowFormattedErrorWithArgs(GetLastError());
       return 0;
     }
-
 #endif
 
     D2GFX_SetupRenderFunctions();
@@ -428,8 +424,7 @@ BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2Rende
 
     RENDERER_CurrentRenderedFunctions = pRendererFns;
     pRendererFns->nfpSetOption(8, (uint32_t)(bWindowed == 1));
-    bIsExpansion = RENDERER_CurrentRenderedFunctions->nfpInitialize(hInstance);
-    if (!bIsExpansion) {
+    if (!RENDERER_CurrentRenderedFunctions->nfpInitialize(hInstance)) {
 #if D2_OS_MAC
       // 1.14d mac: 002b4975 reports nothing when the first initialise fails.
       return 0;
@@ -438,23 +433,18 @@ BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2Rende
       return 0;
 #endif
     }
-    if (eRendererMode < 4) {
-      D2GFXRenderedData.bPerspectiveCapable = 0;
+
+    D2GFX_SetPerspectiveCapable(D2GFXRenderedData.bPerspectiveCapable);
+    BOOL bResult = RENDERER_CurrentRenderedFunctions->nfpInitPerspective(&D2GFXRenderedData, &D2GfxHelperStrc_0072da60);
+    if (!bResult) {
+      if (!RENDERER_CurrentRenderedFunctions->nfpInitialize(hInstance)) {
+        Fog::Src::ErrorManager::FOG_ErrorHandler(ERROR_RegistryError, nullptr, 0, "%s", s_Error_1__Diablo_II_is_unable_to_p_0072daa8);
+      } else {
+        bResult = RENDERER_CurrentRenderedFunctions->nfpInitPerspective(&D2GFXRenderedData, &D2GfxHelperStrc_0072da60);
+      }
     }
 
-    bIsExpansion = RENDERER_CurrentRenderedFunctions->nfpInitPerspective(&D2GFXRenderedData, &D2GfxHelperStrc_0072da60);
-    if (bIsExpansion) {
-      return bIsExpansion;
-    }
-
-    bIsExpansion = RENDERER_CurrentRenderedFunctions->nfpInitialize(hInstance);
-    if (!bIsExpansion) {
-      Fog::Src::ErrorManager::FOG_ErrorHandler(ERROR_RegistryError, nullptr, 0, "%s", s_Error_1__Diablo_II_is_unable_to_p_0072daa8);
-      return 0;
-    }
-
-    bIsExpansion = RENDERER_CurrentRenderedFunctions->nfpInitPerspective(&D2GFXRenderedData, &D2GfxHelperStrc_0072da60);
-    return bIsExpansion;
+    return bResult;
 }
 
 void __stdcall RENDERER_TogglePerspective() {
@@ -888,72 +878,46 @@ BOOL __stdcall D2GFX_ResizeWindow(int32_t nResolution, BOOL bForceResize) {
 // Not in the 1.14d Mac binary: its window is moved by the window layer.
 #if !D2_MAC_CARBON
 BOOL __stdcall D2GFX_UpdateWindowSize(int32_t nResolutionMode) {
-    // Frame slots -40..-8 are ONE object: &nWorkAreaLeft is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int nWorkAreaLeft;
-      int nWorkAreaTop;
-      int nWorkAreaRight;
-      int nWorkAreaBottom;
-      tagRECT rcNewWindow;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 32, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    int nWorkAreaHeight;
-    int nWindowX;
-    tagRECT rcWindowPos;
-    tagRECT rcCurrentClient;
-    HWND hWndLocal;
-    HWND hWnd = hwndD2GFX_Window;
     if (!RENDERER_CurrentRenderedFunctions) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x232);
       exit(-1);
     }
 
-    int cy;
     gnD2GFXResolutionMode = nResolutionMode;
     if (bD2GFX_Windowed == 1) {
-      /* LPRECT lpRect for GetClientRect */ /* HWND hWnd for GetClientRect */ hWndLocal = hwndD2GFX_Window;
-      rcCurrentClient.left = 0;
-      rcCurrentClient.top = 0;
-      rcCurrentClient.right = 0;
-      rcCurrentClient.bottom = 0;
-      GetClientRect(hwndD2GFX_Window, &rcCurrentClient);
-      if (rcCurrentClient.right - rcCurrentClient.left <= 0x320 && rcCurrentClient.bottom - rcCurrentClient.top <= 0x258) {
-        /* UINT fWinIni for SystemParametersInfoA */ /* PVOID pvParam for SystemParametersInfoA */ /* UINT uiParam for SystemParametersInfoA */ /* UINT uiAction for SystemParametersInfoA */ __frame0.nWorkAreaLeft = 0;
-        __frame0.nWorkAreaTop = 0;
-        __frame0.nWorkAreaRight = 0;
-        __frame0.nWorkAreaBottom = 0;
-        SystemParametersInfoA(0x30, 0, &__frame0.nWorkAreaLeft, 0);
-        nWorkAreaHeight = __frame0.nWorkAreaBottom - __frame0.nWorkAreaTop;
-        nWindowX = __frame0.nWorkAreaRight - __frame0.nWorkAreaLeft;
-        /* LPRECT lpRect for GetWindowRect */ /* HWND hWnd for GetWindowRect */ rcWindowPos.left = 0;
-        rcWindowPos.top = 0;
-        rcWindowPos.right = 0;
-        rcWindowPos.bottom = 0;
-        GetWindowRect(hWnd, &rcWindowPos);
-        __frame0.rcNewWindow.top = 0;
-        __frame0.rcNewWindow.right = 0;
-        __frame0.rcNewWindow.bottom = 0;
-        __frame0.rcNewWindow.left = 0;
-        D2GFX_GetWindowSizeByResolutionMode(nResolutionMode, (int*)&__frame0.rcNewWindow.right, (int*)&__frame0.rcNewWindow.bottom);
-        /* DWORD dwExStyle for AdjustWindowRectEx */ /* BOOL bMenu for AdjustWindowRectEx */ /* DWORD dwStyle for AdjustWindowRectEx */ /* LPRECT lpRect for AdjustWindowRectEx */ nWindowSizeY = __frame0.rcNewWindow.bottom;
-        AdjustWindowRectEx(&__frame0.rcNewWindow, 0xcb0000, 0, 0x40000);
-        cy = __frame0.rcNewWindow.bottom - __frame0.rcNewWindow.top;
-        nWindowSizeY = cy - nWindowSizeY;
-        nWindowX = (nWindowX - (__frame0.rcNewWindow.right - __frame0.rcNewWindow.left)) / 2 + __frame0.nWorkAreaLeft;
-        if (nWindowX < 0) {
-          nWindowX = 0;
+      HWND hWnd = hwndD2GFX_Window;
+      RECT rcClient = { 0 };
+      GetClientRect(hWnd, &rcClient);
+      if (rcClient.right - rcClient.left <= 800 && rcClient.bottom - rcClient.top <= 600) {
+        RECT rcWorkArea = { 0 };
+        SystemParametersInfoA(SPI_GETWORKAREA, 0, &rcWorkArea, 0);
+        const int nWorkAreaHeight = rcWorkArea.bottom - rcWorkArea.top;
+        const int nWorkAreaWidth = rcWorkArea.right - rcWorkArea.left;
+
+        RECT rcWindow = {};
+        GetWindowRect(hWnd, &rcWindow);
+
+        RECT rcNewWindow = { 0 };
+        D2GFX_GetWindowSizeByResolutionMode(nResolutionMode, (int*)&rcNewWindow.right, (int*)&rcNewWindow.bottom);
+        nWindowSizeY = rcNewWindow.bottom;
+        AdjustWindowRectEx(&rcNewWindow, 0xcb0000, 0, 0x40000);
+        const int nHeight = rcNewWindow.bottom - rcNewWindow.top;
+        const int nWidth = rcNewWindow.right - rcNewWindow.left;
+        nWindowSizeY = nHeight - nWindowSizeY;
+
+        int nX = (nWorkAreaWidth - nWidth) / 2 + rcWorkArea.left;
+        if (nX < 0) {
+          nX = 0;
         }
 
-        nWorkAreaHeight = (nWorkAreaHeight - cy) / 2 + __frame0.nWorkAreaTop;
-        if (nWorkAreaHeight < 0) {
-          nWorkAreaHeight = 0;
+        int nY = (nWorkAreaHeight - nHeight) / 2 + rcWorkArea.top;
+        if (nY < 0) {
+          nY = 0;
         }
 
-        /* UINT uFlags for SetWindowPos */ /* int cy for SetWindowPos */ /* int cx for SetWindowPos */ /* int Y for SetWindowPos */ /* int X for SetWindowPos */ /* HWND hWndInsertAfter for SetWindowPos */ /* HWND hWnd for SetWindowPos */ SetWindowPos(hwndD2GFX_Window, HWND_NOTOPMOST, nWindowX, nWorkAreaHeight, __frame0.rcNewWindow.right - __frame0.rcNewWindow.left, cy, 0x14);
+        SetWindowPos(hwndD2GFX_Window, HWND_NOTOPMOST, nX, nY, nWidth, nHeight, 0x14);
         D2GFX_GetWindowSizeByResolutionMode(nResolutionMode, (int*)&rInitialWindowRect.right, (int*)&rInitialWindowRect.bottom);
-        /* LPRECT lpRect for GetWindowRect */ /* HWND hWnd for GetWindowRect */ GetWindowRect(hWndLocal, &rInitialWindowRect);
+        GetWindowRect(hWnd, &rInitialWindowRect);
       }
     }
 

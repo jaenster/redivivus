@@ -4,62 +4,62 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14557 = &SSYSTEM_Shutdown; }
+namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14585 = &SSYSTEM_Shutdown; }
 #if !D2_MAC_CARBON
-namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14558 = &SSYSTEM_Initialize; }
+namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14586 = &SSYSTEM_Initialize; }
 #endif
-namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14559 = &StormGetInstance; }
-namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14560 = &SSYSTEM_GetSystemOption; }
-namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14561 = &SSYSTEM_SetSystemOption; }
+namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14587 = &StormGetInstance; }
+namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14588 = &SSYSTEM_GetSystemOption; }
+namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14589 = &SSYSTEM_SetSystemOption; }
 #if !D2_MAC_CARBON
-namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14562 = &SSYSTEM_InitializeAndReturn; }
+namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14590 = &SSYSTEM_InitializeAndReturn; }
 #endif
-namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14563 = &ILT_strpbrk; }
-namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14564 = &__break; }
-namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14565 = &SSYSTEM_SetShutdownFlag; }
-namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14566 = &TSLink_Next_0041c370; }
-namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14567 = &Unreferenced_0041c380; }
+namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14591 = &ILT_strpbrk; }
+namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14592 = &__break; }
+namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14593 = &SSYSTEM_SetShutdownFlag; }
+namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14594 = &TSLink_Next_0041c370; }
+namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14595 = &Unreferenced_0041c380; }
 #if !D2_MAC_CARBON
-namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14568 = &StaticInit_6ca890; }
+namespace Storm::Source::SSystem { constexpr auto d2lua_ov_14596 = &StaticInit_6ca890; }
 #endif
 
-D2LUA_OV_CHECK("Storm.Source.SSystem.SSYSTEM_Shutdown", ::Storm::Source::SSystem::d2lua_ov_14557, "nn");
+D2LUA_OV_CHECK("Storm.Source.SSystem.SSYSTEM_Shutdown", ::Storm::Source::SSystem::d2lua_ov_14585, "nn");
 #if !D2_MAC_CARBON
-D2LUA_OV_CHECK("Storm.Source.SSystem.SSYSTEM_Initialize", ::Storm::Source::SSystem::d2lua_ov_14558, "v");
+D2LUA_OV_CHECK("Storm.Source.SSystem.SSYSTEM_Initialize", ::Storm::Source::SSystem::d2lua_ov_14586, "v");
 #endif
-D2LUA_OV_CHECK("Storm.Source.SSystem.StormGetInstance", ::Storm::Source::SSystem::d2lua_ov_14559, "p");
-D2LUA_OV_CHECK("Storm.Source.SSystem.SSYSTEM_GetSystemOption", ::Storm::Source::SSystem::d2lua_ov_14560, "nnpp");
-D2LUA_OV_CHECK("Storm.Source.SSystem.SSYSTEM_SetSystemOption", ::Storm::Source::SSystem::d2lua_ov_14561, "nnpn");
+D2LUA_OV_CHECK("Storm.Source.SSystem.StormGetInstance", ::Storm::Source::SSystem::d2lua_ov_14587, "p");
+D2LUA_OV_CHECK("Storm.Source.SSystem.SSYSTEM_GetSystemOption", ::Storm::Source::SSystem::d2lua_ov_14588, "nnpp");
+D2LUA_OV_CHECK("Storm.Source.SSystem.SSYSTEM_SetSystemOption", ::Storm::Source::SSystem::d2lua_ov_14589, "nnpn");
 #if !D2_MAC_CARBON
-D2LUA_OV_CHECK("Storm.Source.SSystem.SSYSTEM_InitializeAndReturn", ::Storm::Source::SSystem::d2lua_ov_14562, "nn");
+D2LUA_OV_CHECK("Storm.Source.SSystem.SSYSTEM_InitializeAndReturn", ::Storm::Source::SSystem::d2lua_ov_14590, "nn");
 #endif
-D2LUA_OV_CHECK("Storm.Source.SSystem.ILT_strpbrk", ::Storm::Source::SSystem::d2lua_ov_14563, "ppp");
-D2LUA_OV_CHECK("Storm.Source.SSystem.__break", ::Storm::Source::SSystem::d2lua_ov_14564, "v");
-D2LUA_OV_CHECK("Storm.Source.SSystem.SSYSTEM_SetShutdownFlag", ::Storm::Source::SSystem::d2lua_ov_14565, "vn");
-D2LUA_OV_CHECK("Storm.Source.SSystem.TSLink_Next_0041c370", ::Storm::Source::SSystem::d2lua_ov_14566, "np");
-D2LUA_OV_CHECK("Storm.Source.SSystem.Unreferenced_0041c380", ::Storm::Source::SSystem::d2lua_ov_14567, "np");
+D2LUA_OV_CHECK("Storm.Source.SSystem.ILT_strpbrk", ::Storm::Source::SSystem::d2lua_ov_14591, "ppp");
+D2LUA_OV_CHECK("Storm.Source.SSystem.__break", ::Storm::Source::SSystem::d2lua_ov_14592, "v");
+D2LUA_OV_CHECK("Storm.Source.SSystem.SSYSTEM_SetShutdownFlag", ::Storm::Source::SSystem::d2lua_ov_14593, "vn");
+D2LUA_OV_CHECK("Storm.Source.SSystem.TSLink_Next_0041c370", ::Storm::Source::SSystem::d2lua_ov_14594, "np");
+D2LUA_OV_CHECK("Storm.Source.SSystem.Unreferenced_0041c380", ::Storm::Source::SSystem::d2lua_ov_14595, "np");
 #if !D2_MAC_CARBON
-D2LUA_OV_CHECK("Storm.Source.SSystem.StaticInit_6ca890", ::Storm::Source::SSystem::d2lua_ov_14568, "v");
+D2LUA_OV_CHECK("Storm.Source.SSystem.StaticInit_6ca890", ::Storm::Source::SSystem::d2lua_ov_14596, "v");
 #endif
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(14557, "Storm.Source.SSystem.SSYSTEM_Shutdown", ::Storm::Source::SSystem::d2lua_ov_14557, 6, "nn", ""),
+    D2LUA_OV(14585, "Storm.Source.SSystem.SSYSTEM_Shutdown", ::Storm::Source::SSystem::d2lua_ov_14585, 6, "nn", ""),
 #if !D2_MAC_CARBON
-    D2LUA_OV(14558, "Storm.Source.SSystem.SSYSTEM_Initialize", ::Storm::Source::SSystem::d2lua_ov_14558, 6, "v", ""),
+    D2LUA_OV(14586, "Storm.Source.SSystem.SSYSTEM_Initialize", ::Storm::Source::SSystem::d2lua_ov_14586, 6, "v", ""),
 #endif
-    D2LUA_OV(14559, "Storm.Source.SSystem.StormGetInstance", ::Storm::Source::SSystem::d2lua_ov_14559, 6, "p", "HMODULE"),
-    D2LUA_OV(14560, "Storm.Source.SSystem.SSYSTEM_GetSystemOption", ::Storm::Source::SSystem::d2lua_ov_14560, 6, "nnpp", "uint32_t|uint32_t"),
-    D2LUA_OV(14561, "Storm.Source.SSystem.SSYSTEM_SetSystemOption", ::Storm::Source::SSystem::d2lua_ov_14561, 6, "nnpn", "uint32_t"),
+    D2LUA_OV(14587, "Storm.Source.SSystem.StormGetInstance", ::Storm::Source::SSystem::d2lua_ov_14587, 6, "p", "HMODULE"),
+    D2LUA_OV(14588, "Storm.Source.SSystem.SSYSTEM_GetSystemOption", ::Storm::Source::SSystem::d2lua_ov_14588, 6, "nnpp", "uint32_t|uint32_t"),
+    D2LUA_OV(14589, "Storm.Source.SSystem.SSYSTEM_SetSystemOption", ::Storm::Source::SSystem::d2lua_ov_14589, 6, "nnpn", "uint32_t"),
 #if !D2_MAC_CARBON
-    D2LUA_OV(14562, "Storm.Source.SSystem.SSYSTEM_InitializeAndReturn", ::Storm::Source::SSystem::d2lua_ov_14562, 6, "nn", ""),
+    D2LUA_OV(14590, "Storm.Source.SSystem.SSYSTEM_InitializeAndReturn", ::Storm::Source::SSystem::d2lua_ov_14590, 6, "nn", ""),
 #endif
-    D2LUA_OV(14563, "Storm.Source.SSystem.ILT_strpbrk", ::Storm::Source::SSystem::d2lua_ov_14563, 6, "ppp", "char|char|char"),
-    D2LUA_OV(14564, "Storm.Source.SSystem.__break", ::Storm::Source::SSystem::d2lua_ov_14564, 6, "v", ""),
-    D2LUA_OV(14565, "Storm.Source.SSystem.SSYSTEM_SetShutdownFlag", ::Storm::Source::SSystem::d2lua_ov_14565, 6, "vn", ""),
-    D2LUA_OV(14566, "Storm.Source.SSystem.TSLink_Next_0041c370", ::Storm::Source::SSystem::d2lua_ov_14566, 6, "np", "StormLinkStrc"),
-    D2LUA_OV(14567, "Storm.Source.SSystem.Unreferenced_0041c380", ::Storm::Source::SSystem::d2lua_ov_14567, 6, "np", "StormLinkStrc"),
+    D2LUA_OV(14591, "Storm.Source.SSystem.ILT_strpbrk", ::Storm::Source::SSystem::d2lua_ov_14591, 6, "ppp", "char|char|char"),
+    D2LUA_OV(14592, "Storm.Source.SSystem.__break", ::Storm::Source::SSystem::d2lua_ov_14592, 6, "v", ""),
+    D2LUA_OV(14593, "Storm.Source.SSystem.SSYSTEM_SetShutdownFlag", ::Storm::Source::SSystem::d2lua_ov_14593, 6, "vn", ""),
+    D2LUA_OV(14594, "Storm.Source.SSystem.TSLink_Next_0041c370", ::Storm::Source::SSystem::d2lua_ov_14594, 6, "np", "StormLinkStrc"),
+    D2LUA_OV(14595, "Storm.Source.SSystem.Unreferenced_0041c380", ::Storm::Source::SSystem::d2lua_ov_14595, 6, "np", "StormLinkStrc"),
 #if !D2_MAC_CARBON
-    D2LUA_OV(14568, "Storm.Source.SSystem.StaticInit_6ca890", ::Storm::Source::SSystem::d2lua_ov_14568, 6, "v", ""),
+    D2LUA_OV(14596, "Storm.Source.SSystem.StaticInit_6ca890", ::Storm::Source::SSystem::d2lua_ov_14596, 6, "v", ""),
 #endif
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };

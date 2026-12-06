@@ -123,6 +123,11 @@ static uint8_t gnSpellSelTabHighlightColor = 0; D2_STATIC_GUARD(gnSpellSelTabHig
 
 namespace D2Client::UI::SpellSel {
 
+// Returns 7. Unreferenced in 1.14d.
+int Unreferenced_004a8a20() {
+    return 7;
+}
+
 // 1.14d mac: 000ec03e
 void __stdcall SPELLSEL_Initialize() {
     // Static local variables (originally global data)
@@ -588,14 +593,11 @@ void __fastcall SPELLSEL_DrawSkillIconWithQuantity(DC6 * pDC6, short * pSkillId,
 
 // 1.14d mac: 000ed4e7
 void __fastcall SPELLSEL_DrawSkillIcon(short * pSkillId, int32_t nSlotIndex, int32_t nSkillId, GLOBALPALLETE nGlobalPaletteShift, int32_t nIconX, int32_t nIconY, int32_t bIsLeftHand) {
-    D2GfxDataStrc sGfxData;
     DC6* pSkillArchive;
-    uint32_t nSkillCharClass = D2Common::Skills::SKILLS_GetCharClassFromSkillId((int)*pSkillId);
+    uint32_t nSkillCharClass = D2Common::Skills::SKILLS_GetCharClassFromSkillId(*pSkillId);
     if (nSkillCharClass <= 6) {
-      DC6* pArchive;
       if (!pSpellsClassSkillicon[nSkillCharClass].pD2Archive) {
-        pArchive = ui::ARCHIVE_LoadOverlayImageUsedInGame(pSpellsClassSkillicon[nSkillCharClass].szSpelliconPath);
-        pSpellsClassSkillicon[nSkillCharClass].pD2Archive = pArchive;
+        pSpellsClassSkillicon[nSkillCharClass].pD2Archive = ui::ARCHIVE_LoadOverlayImageUsedInGame(pSpellsClassSkillicon[nSkillCharClass].szSpelliconPath);
       }
 
       pSkillArchive = pSpellsClassSkillicon[nSkillCharClass].pD2Archive;
@@ -603,41 +605,44 @@ void __fastcall SPELLSEL_DrawSkillIcon(short * pSkillId, int32_t nSlotIndex, int
       pSkillArchive = gpSpellSelSkillIconDC6;
     }
 
-    int nMouseX = (int)*pSkillId;
-    D2SkillsTxt* pSkillsTxt = nMouseX >= 0 && nMouseX < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nMouseX : nullptr;
+    int nSkill = *pSkillId;
+    D2SkillsTxt* pSkillsTxt = nSkill >= 0 && nSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[nSkill] : nullptr;
     if (!pSkillsTxt) {
       return;
     }
 
-    nMouseX = (int)pSkillsTxt->skilldesc;
-    D2SkillDescTxt* pSkillDescTxt = nMouseX >= 0 && nMouseX < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nMouseX : nullptr;
+    int nSkillDesc = pSkillsTxt->skilldesc;
+    D2SkillDescTxt* pSkillDescTxt = nSkillDesc >= 0 && nSkillDesc < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc[nSkillDesc] : nullptr;
     if (!pSkillDescTxt) {
       return;
     }
 
-    uint8_t byIconCel = pSkillDescTxt->iconcel;
-    nMouseX = Cursor::GetMouseX();
+    int nFrame = pSkillDescTxt->iconcel;
+    int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX >= nIconX && nMouseX <= nIconX + 0x30 && nMouseY >= nIconY - 0x30 && nMouseY <= nIconY) {
       if (!nGlobalPaletteShift) {
         nGlobalPaletteShift = 0;
-      } else if (nGlobalPaletteShift != PALETTE_RED) {
-        nGlobalPaletteShift = (nGlobalPaletteShift != PALETTE_GOLD ? -3 : 0) + PALETTE_GOLD;
+      } else if (nGlobalPaletteShift == PALETTE_RED) {
+        nGlobalPaletteShift = PALETTE_RED;
+      } else {
+        nGlobalPaletteShift = nGlobalPaletteShift == PALETTE_GOLD ? PALETTE_GOLD : PALETTE_RED;
       }
     }
 
+    D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = pSkillArchive;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = (uint32_t)byIconCel;
+    sGfxData.nFrameNumber = nFrame;
     D2gfx::D2GFX::D2GFX_DrawShiftedImage(&sGfxData, nIconX, nIconY, -1, DRAW_SOLID, nGlobalPaletteShift);
     if (bIsLeftHand) {
       SPELLSEL_DrawKeyBindingsForLeftHand(nSlotIndex, pSkillId, nIconX, nIconY);
+      SPELLSEL_DrawSkillLevel(nSkillId, nIconX, nIconY);
     } else {
       SPELLSEL_DrawKeyBindingsForRightHand(nSlotIndex, pSkillId, nIconX, nIconY);
+      SPELLSEL_DrawSkillLevel(nSkillId, nIconX, nIconY);
     }
-
-    SPELLSEL_DrawSkillLevel(nSkillId, nIconX, nIconY);
 }
 
 static int32_t __stdcall SPELLSEL_RegisterSkillSlot(int32_t nSlotIndex, int32_t bLeftHand, int32_t nGridY, D2SkillStrc * pSkill, int32_t nSlotX) {

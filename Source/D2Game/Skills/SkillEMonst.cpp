@@ -42,18 +42,22 @@
 
 namespace D2Game::SKILLS::SkillEMonst {
 
-// 1.14d mac: 00276383
-void __fastcall SKILLEMONST_ApplyReflectedDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, D2DamageStrc * pCombatEntry) {
-    int nPercent;
+// The attacker's thorns percent against pUnit, an eighth of it against players and mercenaries.
+// 005d1080 is the out-of-line copy, with no callers; SKILLEMONST_ApplyReflectedDamage expands it (the Mac too).
+static inline int SKILLEMONST_GetThornsPercent(D2UnitStrc * pAttacker, D2UnitStrc * pUnit) {
     const int nThornsPercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pAttacker, UNITSTAT_thorns_percent, 0);
     if (nThornsPercent <= 0) {
-      return;
+      return 0;
     }
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER || D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit)) {
-      nPercent = (nThornsPercent + 4) / 8;
-    } else {
-      nPercent = nThornsPercent;
+    if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER) && !D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit)) {
+      return nThornsPercent;
     }
+    return (nThornsPercent + 4) / 8;
+}
+
+// 1.14d mac: 00276383
+void __fastcall SKILLEMONST_ApplyReflectedDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, D2DamageStrc * pCombatEntry) {
+    const int nPercent = SKILLEMONST_GetThornsPercent(pAttacker, pUnit);
     if (nPercent <= 0) {
       return;
     }
@@ -1120,7 +1124,6 @@ BOOL __fastcall Skills_SrvDoFunc_140_BaalTentacle(::SGAMEDATA * pGame, D2UnitStr
     uint32_t nOffsetY;
     uint32_t nOffsetX;
     int32_t nBaseX;
-    eD2UnitType eUnitType;
     uint32_t nSpawnYOffset;
     uint64_t uSeedRoll;
     if (!pUnit) {
@@ -1138,47 +1141,9 @@ BOOL __fastcall Skills_SrvDoFunc_140_BaalTentacle(::SGAMEDATA * pGame, D2UnitStr
     D2Common::Monsters::MONSTERS::MONSTER_GetSpawnParameters(pUnit, (int*)&nMonStatsId, &nOffsetX, &nOffsetY, &eSpawnAnimMode, (uint32_t)pGame->nDifficulty, nullptr);
     D2UnitStrc* pSpawnedMinion;
     pSpawnedMinion = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    nBaseX = pSpawnedMinion ? D2Common::Units::GetXPosFromDynamicPathUnitInline(pSpawnedMinion) : D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     int nSpawnY;
-    nSpawnY = 0;
-    if (pSpawnedMinion) {
-      eUnitType = pSpawnedMinion->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nBaseX = pSpawnedMinion->pPath.pStaticPath->nPosX;
-        goto spawn_tentacles_around_center;
-      }
-      if (pSpawnedMinion->pPath.pDynamicPath) {
-        nBaseX = D2Common::PATH::DynamicPath::GetXPos(pSpawnedMinion->pPath.pDynamicPath);
-        goto spawn_tentacles_around_center;
-      }
-    } else {
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nBaseX = pUnit->pPath.pStaticPath->nPosX;
-        goto spawn_tentacles_around_center;
-      }
-      if (pUnit->pPath.pDynamicPath) {
-        nBaseX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-        goto spawn_tentacles_around_center;
-      }
-    }
-
-    nBaseX = 0;
-    spawn_tentacles_around_center:
-    if (!pSpawnedMinion) {
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nSpawnY = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nSpawnY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      }
-    } else {
-      eUnitType = pSpawnedMinion->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nSpawnY = pSpawnedMinion->pPath.pStaticPath->nPosY;
-      } else if (pSpawnedMinion->pPath.pDynamicPath) {
-        nSpawnY = D2Common::PATH::DynamicPath::GetYPos(pSpawnedMinion->pPath.pDynamicPath);
-      }
-    }
+    nSpawnY = pSpawnedMinion ? D2Common::Units::GetYPosFromDynamicPathUnitInline(pSpawnedMinion) : D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     if (nSpawnCount <= 0) {
       return 1;
     }
@@ -1187,9 +1152,10 @@ BOOL __fastcall Skills_SrvDoFunc_140_BaalTentacle(::SGAMEDATA * pGame, D2UnitStr
       D2RoomStrc* pSpawnRoom;
       uSeedRoll = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
       nOffsetX = (int)((uint32_t)uSeedRoll % 0x12) - 9 + nBaseX;
-      sNewSeed = D2_SEED_NEXT_VAL(uSeedRoll);
-      pUnit->sSeed = sNewSeed;
-      nSpawnYOffset = sNewSeed.nSeedLow % 0x12 - 9 + nSpawnY;
+      uSeedRoll = (uint64_t)(uint32_t)uSeedRoll * 0x6ac690c5 + (uSeedRoll >> 32);
+      pUnit->sSeed.nSeedHigh = (uint32_t)(uSeedRoll >> 32);
+      pUnit->sSeed.nSeedLow = (uint32_t)uSeedRoll;
+      nSpawnYOffset = (uint32_t)uSeedRoll % 0x12 - 9 + nSpawnY;
       nOffsetY = nSpawnYOffset;
       pSpawnRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nOffsetX, nSpawnYOffset);
       if (pSpawnRoom) {
@@ -1311,5 +1277,7 @@ D2UnitStrc * __fastcall SKILLEMONST_FindNearbyCorpse(::SGAMEDATA * pGame, D2Unit
 
 static void * keep_005d1320 = (0 ? (SKILLEMONST_EndInfernoChannel(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_005d2b40 = (0 ? (Unreferenced_005d2b40(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+
+static void * keep_005d1080 = (0 ? (SKILLEMONST_GetThornsPercent(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::SKILLS::SkillEMonst

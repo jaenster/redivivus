@@ -717,6 +717,11 @@ void __fastcall SOUND_StopChannelGracefully(int32_t nSoundId, int32_t nFadeTarge
     pChannel->bFadeActive = 1;
 }
 
+// Whether a channel is fading (its argument arrives in eax). Unreferenced in 1.14d.
+static int Unreferenced_004b9bb0(D2SoundChannelStrc * pChannel) {
+    return pChannel->bFadeActive;
+}
+
 // A channel fading out to silence: it is let run out rather than stopped.
 static inline BOOL SOUND_IsFadingToSilence(D2SoundChannelStrc * pChannel) {
     return pChannel->bFadeActive && !pChannel->nFadeDir;
@@ -1043,6 +1048,7 @@ void __fastcall SOUND_StopUnitSoundByIndex(int32_t nChannelHandle, D2UnitStrc * 
 
 static void * keep_004b9470 = (0 ? (SOUND_FreeChannelUnitList(*(D2SoundChannelStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004b94a0 = (0 ? (SOUNDINST_StopChannel(*(D2SoundChannelStrc * *)0), (void *)0) : (void *)0);
+static void * keep_004b9bb0 = (0 ? (Unreferenced_004b9bb0(*(D2SoundChannelStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Sound
 

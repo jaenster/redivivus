@@ -1726,6 +1726,23 @@
       ]
     },
     {
+      "name": "COMCALLBACK_ToHexDigit",
+      "address": "00449840",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00449840"
+        }
+      ],
+      "namespace": "D2Multi::ComCallback",
+      "paramStorage": [
+        [
+          "nValue",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "COMCALLBACK_RemoveUserFromList",
       "address": "00449890",
       "lines": [

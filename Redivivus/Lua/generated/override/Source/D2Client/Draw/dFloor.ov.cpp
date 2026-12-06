@@ -4,50 +4,50 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client { constexpr auto d2lua_ov_1021 = &DRAW_ShouldDrawEdges; }
-namespace D2Client { constexpr auto d2lua_ov_1022 = &DFLOOR_IsPointInRect; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1023 = &DRAW_UpdateTileVisibilityBounds; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1024 = &DRAW_SetFloorLightGridFullBright; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1025 = &GetIntensityFlagsForTile; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1026 = &DRAW_CalcRoofLightGridOrtho; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1027 = &DRAW_CalcRoofLightOrtho; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1028 = &DRAW_CalcRoofLightGridPerspective; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1029 = &DRAW_CalcRoofLightPerspective; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1030 = &DrawFloorTile; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1031 = &DRAW_DrawEdgeFloorTile; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1032 = &DrawSubTile; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1033 = &DrawFloorByViewAndFloor; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1034 = &dRoofDraw; }
+namespace D2Client { constexpr auto d2lua_ov_1026 = &DRAW_ShouldDrawEdges; }
+namespace D2Client { constexpr auto d2lua_ov_1027 = &DFLOOR_IsPointInRect; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1028 = &DRAW_UpdateTileVisibilityBounds; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1029 = &DRAW_SetFloorLightGridFullBright; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1030 = &GetIntensityFlagsForTile; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1031 = &DRAW_CalcRoofLightGridOrtho; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1032 = &DRAW_CalcRoofLightOrtho; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1033 = &DRAW_CalcRoofLightGridPerspective; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1034 = &DRAW_CalcRoofLightPerspective; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1035 = &DrawFloorTile; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1036 = &DRAW_DrawEdgeFloorTile; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1037 = &DrawSubTile; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1038 = &DrawFloorByViewAndFloor; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1039 = &dRoofDraw; }
 
-D2LUA_OV_CHECK("D2Client.DRAW_ShouldDrawEdges", ::D2Client::d2lua_ov_1021, "nn");
-D2LUA_OV_CHECK("D2Client.DFLOOR_IsPointInRect", ::D2Client::d2lua_ov_1022, "npnn");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_UpdateTileVisibilityBounds", ::D2Client::GAME::Draw::d2lua_ov_1023, "vppnn");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.GetIntensityFlagsForTile", ::D2Client::GAME::Draw::d2lua_ov_1025, "vnnnp");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_CalcRoofLightGridOrtho", ::D2Client::GAME::Draw::d2lua_ov_1026, "vnnnpn");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_CalcRoofLightOrtho", ::D2Client::GAME::Draw::d2lua_ov_1027, "vpnnnnnnn");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_CalcRoofLightGridPerspective", ::D2Client::GAME::Draw::d2lua_ov_1028, "vnnnnpn");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_CalcRoofLightPerspective", ::D2Client::GAME::Draw::d2lua_ov_1029, "vpnnnnn");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.DrawFloorTile", ::D2Client::GAME::Draw::d2lua_ov_1030, "vpppnnnn");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_DrawEdgeFloorTile", ::D2Client::GAME::Draw::d2lua_ov_1031, "vpnn");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.DrawSubTile", ::D2Client::GAME::Draw::d2lua_ov_1032, "vpnnnn");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.DrawFloorByViewAndFloor", ::D2Client::GAME::Draw::d2lua_ov_1033, "vpp");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.dRoofDraw", ::D2Client::GAME::Draw::d2lua_ov_1034, "vp");
+D2LUA_OV_CHECK("D2Client.DRAW_ShouldDrawEdges", ::D2Client::d2lua_ov_1026, "nn");
+D2LUA_OV_CHECK("D2Client.DFLOOR_IsPointInRect", ::D2Client::d2lua_ov_1027, "npnn");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_UpdateTileVisibilityBounds", ::D2Client::GAME::Draw::d2lua_ov_1028, "vppnn");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.GetIntensityFlagsForTile", ::D2Client::GAME::Draw::d2lua_ov_1030, "vnnnp");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_CalcRoofLightGridOrtho", ::D2Client::GAME::Draw::d2lua_ov_1031, "vnnnpn");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_CalcRoofLightOrtho", ::D2Client::GAME::Draw::d2lua_ov_1032, "vpnnnnnnn");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_CalcRoofLightGridPerspective", ::D2Client::GAME::Draw::d2lua_ov_1033, "vnnnnpn");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_CalcRoofLightPerspective", ::D2Client::GAME::Draw::d2lua_ov_1034, "vpnnnnn");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.DrawFloorTile", ::D2Client::GAME::Draw::d2lua_ov_1035, "vpppnnnn");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_DrawEdgeFloorTile", ::D2Client::GAME::Draw::d2lua_ov_1036, "vpnn");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.DrawSubTile", ::D2Client::GAME::Draw::d2lua_ov_1037, "vpnnnn");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.DrawFloorByViewAndFloor", ::D2Client::GAME::Draw::d2lua_ov_1038, "vpp");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.dRoofDraw", ::D2Client::GAME::Draw::d2lua_ov_1039, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1021, "D2Client.DRAW_ShouldDrawEdges", ::D2Client::d2lua_ov_1021, 4, "nn", ""),
-    D2LUA_OV(1022, "D2Client.DFLOOR_IsPointInRect", ::D2Client::d2lua_ov_1022, 4, "npnn", "RECT"),
-    D2LUA_OV(1023, "D2Client.GAME.Draw.DRAW_UpdateTileVisibilityBounds", ::D2Client::GAME::Draw::d2lua_ov_1023, 4, "vppnn", "D2DrawFloorStrc|D2DrlgTileDataStrc"),
-    D2LUA_OV_REFUSED(1024, "D2Client.GAME.Draw.DRAW_SetFloorLightGridFullBright", D2LuaOv::EntryOfBytes(&::D2Client::GAME::Draw::d2lua_ov_1024, sizeof(::D2Client::GAME::Draw::d2lua_ov_1024), std::is_member_function_pointer<decltype(::D2Client::GAME::Draw::d2lua_ov_1024)>::value), 4, "vp", 3),
-    D2LUA_OV(1025, "D2Client.GAME.Draw.GetIntensityFlagsForTile", ::D2Client::GAME::Draw::d2lua_ov_1025, 4, "vnnnp", "D2GfxLightExStrc"),
-    D2LUA_OV(1026, "D2Client.GAME.Draw.DRAW_CalcRoofLightGridOrtho", ::D2Client::GAME::Draw::d2lua_ov_1026, 4, "vnnnpn", "D2GfxLightExStrc"),
-    D2LUA_OV(1027, "D2Client.GAME.Draw.DRAW_CalcRoofLightOrtho", ::D2Client::GAME::Draw::d2lua_ov_1027, 4, "vpnnnnnnn", "D2GfxLightExStrc"),
-    D2LUA_OV(1028, "D2Client.GAME.Draw.DRAW_CalcRoofLightGridPerspective", ::D2Client::GAME::Draw::d2lua_ov_1028, 4, "vnnnnpn", "D2GfxLightExStrc"),
-    D2LUA_OV(1029, "D2Client.GAME.Draw.DRAW_CalcRoofLightPerspective", ::D2Client::GAME::Draw::d2lua_ov_1029, 4, "vpnnnnn", "D2GfxLightExStrc"),
-    D2LUA_OV(1030, "D2Client.GAME.Draw.DrawFloorTile", ::D2Client::GAME::Draw::d2lua_ov_1030, 4, "vpppnnnn", "D2DrawFloorStrc|D2DrlgTileDataStrc|void"),
-    D2LUA_OV(1031, "D2Client.GAME.Draw.DRAW_DrawEdgeFloorTile", ::D2Client::GAME::Draw::d2lua_ov_1031, 4, "vpnn", "D2DrawFloorStrc"),
-    D2LUA_OV(1032, "D2Client.GAME.Draw.DrawSubTile", ::D2Client::GAME::Draw::d2lua_ov_1032, 4, "vpnnnn", "D2DrawFloorStrc"),
-    D2LUA_OV(1033, "D2Client.GAME.Draw.DrawFloorByViewAndFloor", ::D2Client::GAME::Draw::d2lua_ov_1033, 4, "vpp", "D2DrawFloorStrc|D2GameViewStrc"),
-    D2LUA_OV(1034, "D2Client.GAME.Draw.dRoofDraw", ::D2Client::GAME::Draw::d2lua_ov_1034, 4, "vp", "D2GameViewStrc"),
+    D2LUA_OV(1026, "D2Client.DRAW_ShouldDrawEdges", ::D2Client::d2lua_ov_1026, 4, "nn", ""),
+    D2LUA_OV(1027, "D2Client.DFLOOR_IsPointInRect", ::D2Client::d2lua_ov_1027, 4, "npnn", "RECT"),
+    D2LUA_OV(1028, "D2Client.GAME.Draw.DRAW_UpdateTileVisibilityBounds", ::D2Client::GAME::Draw::d2lua_ov_1028, 4, "vppnn", "D2DrawFloorStrc|D2DrlgTileDataStrc"),
+    D2LUA_OV_REFUSED(1029, "D2Client.GAME.Draw.DRAW_SetFloorLightGridFullBright", D2LuaOv::EntryOfBytes(&::D2Client::GAME::Draw::d2lua_ov_1029, sizeof(::D2Client::GAME::Draw::d2lua_ov_1029), std::is_member_function_pointer<decltype(::D2Client::GAME::Draw::d2lua_ov_1029)>::value), 4, "vp", 3),
+    D2LUA_OV(1030, "D2Client.GAME.Draw.GetIntensityFlagsForTile", ::D2Client::GAME::Draw::d2lua_ov_1030, 4, "vnnnp", "D2GfxLightExStrc"),
+    D2LUA_OV(1031, "D2Client.GAME.Draw.DRAW_CalcRoofLightGridOrtho", ::D2Client::GAME::Draw::d2lua_ov_1031, 4, "vnnnpn", "D2GfxLightExStrc"),
+    D2LUA_OV(1032, "D2Client.GAME.Draw.DRAW_CalcRoofLightOrtho", ::D2Client::GAME::Draw::d2lua_ov_1032, 4, "vpnnnnnnn", "D2GfxLightExStrc"),
+    D2LUA_OV(1033, "D2Client.GAME.Draw.DRAW_CalcRoofLightGridPerspective", ::D2Client::GAME::Draw::d2lua_ov_1033, 4, "vnnnnpn", "D2GfxLightExStrc"),
+    D2LUA_OV(1034, "D2Client.GAME.Draw.DRAW_CalcRoofLightPerspective", ::D2Client::GAME::Draw::d2lua_ov_1034, 4, "vpnnnnn", "D2GfxLightExStrc"),
+    D2LUA_OV(1035, "D2Client.GAME.Draw.DrawFloorTile", ::D2Client::GAME::Draw::d2lua_ov_1035, 4, "vpppnnnn", "D2DrawFloorStrc|D2DrlgTileDataStrc|void"),
+    D2LUA_OV(1036, "D2Client.GAME.Draw.DRAW_DrawEdgeFloorTile", ::D2Client::GAME::Draw::d2lua_ov_1036, 4, "vpnn", "D2DrawFloorStrc"),
+    D2LUA_OV(1037, "D2Client.GAME.Draw.DrawSubTile", ::D2Client::GAME::Draw::d2lua_ov_1037, 4, "vpnnnn", "D2DrawFloorStrc"),
+    D2LUA_OV(1038, "D2Client.GAME.Draw.DrawFloorByViewAndFloor", ::D2Client::GAME::Draw::d2lua_ov_1038, 4, "vpp", "D2DrawFloorStrc|D2GameViewStrc"),
+    D2LUA_OV(1039, "D2Client.GAME.Draw.dRoofDraw", ::D2Client::GAME::Draw::d2lua_ov_1039, 4, "vp", "D2GameViewStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Draw_dFloor = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

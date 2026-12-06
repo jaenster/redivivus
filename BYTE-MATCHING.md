@@ -91,8 +91,11 @@ the same run as [`audit.tsv.summary`](asm_matching/msvc8/evidence/audit.tsv.summ
   bytes repeat a named function. They stay in the denominator; the README's second row leaves
   the identical ones out of the identical count only.
 
-Over the whole binary, runtime included, at this commit: 14,596 of 16,021
-functions (91.1%), 2,289,283 of 2,764,832 bytes (82.80%).
+Over the whole binary, runtime included, at this commit: 14,889 of 15,919
+functions (93.5%), 2,352,955 of 2,765,476 bytes (85.08%). The function count fell from 16,021 when
+the carve stopped splitting SEH filter, __except and __finally blocks off their functions
+(`asm_matching/msvc8/evidence/seh-funclets.md`), and rose to 15,919 when it carved the unwind
+funclets as their own pieces (`asm_matching/msvc8/evidence/eh-funclets.md`).
 
 ## Data
 

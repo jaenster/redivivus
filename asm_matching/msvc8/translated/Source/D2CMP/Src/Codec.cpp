@@ -322,101 +322,69 @@ void __fastcall CODEC_BuildInversePaletteFromBitmask(uint8_t * pInversePalette, 
     CODEC_BuildInversePalette(pInversePalette, aUsedFlags, pPaletteData);
 }
 
-static void __stdcall CODEC_DecodeFramePixels(uint8_t * * ppPixelValues, D2CodecBitStateStrc * pEqualCellStream, D2CodecBitStateStrc * nBitStream2, D2CodecPixelBufferEntryStrc * pPrevIterState, D2CodecPixelBufferEntryStrc * pCurIterState) {
-    uint32_t nSkipBit;
-    uint8_t* pDstRow;
-    int iRow;
-    int iCol;
-    uint8_t* pTempRowPtr;
-    uint8_t* pbVar1;
-    int nCodeWidth;
-    int nRowsRemaining;
-    int iEncRowIdx;
-    uint8_t* pOutRow;
-    uint8_t aTmpRow[28];
-    uint8_t byFillValue;
-    if (!pEqualCellStream || !pPrevIterState->pPrevPixels || (nSkipBit = CODEC_ReadBits(pEqualCellStream, 1) , !nSkipBit)) {
-      pOutRow = pCurIterState->nDstPixelAddress;
-      nCodeWidth = 0;
-      iRow = 1;
-      do {
-        if (pCurIterState->pPrevPixels[iRow] == pCurIterState->pPrevPixels[iRow - 1]) {
-          break;
-        }
-
-        nCodeWidth++;
-        iRow = 1 << D2_SHIFT_COUNT(nCodeWidth);
-      } while (iRow + 1 <= 4);
-
-      if (!nCodeWidth) {
-        byFillValue = **ppPixelValues;
-        if (pCurIterState->nHeight > 0) {
-          iRow = 0;
-          do {
-            memset(pOutRow, (uint32_t)byFillValue, pCurIterState->nWidth);
-            pOutRow += pCurIterState->nPitch;
-            iRow++;
-          } while (iRow < pCurIterState->nHeight);
-        }
-      } else {
-        iEncRowIdx = 0;
-        if (pCurIterState->nHeight > 0) {
-          iRow = pCurIterState->nWidth;
-          do {
-            for (iCol = 0; iCol < iRow; iCol++) {
-              nSkipBit = CODEC_ReadBits(nBitStream2, nCodeWidth);
-              pOutRow[iCol] = (*ppPixelValues)[nSkipBit];
-              iRow = pCurIterState->nWidth;
-            }
-
-            pOutRow += pCurIterState->nPitch;
-            iEncRowIdx++;
-          } while (iEncRowIdx < pCurIterState->nHeight);
-        }
-      }
-
-      *ppPixelValues += 4;
-    } else if (pCurIterState->nWidth == pPrevIterState->nWidth && (nRowsRemaining = pCurIterState->nHeight , nRowsRemaining == pPrevIterState->nHeight)) {
-      pDstRow = pPrevIterState->nDstPixelAddress;
-      if (pCurIterState->nDstPixelAddress != pDstRow) {
-        pTempRowPtr = aTmpRow;
-        if (nRowsRemaining > 0) {
-          iRow = pPrevIterState->nPitch;
-          do {
-            memcpy(pTempRowPtr, pDstRow, pCurIterState->nWidth);
-            pDstRow += iRow;
-            pTempRowPtr += 5;
-            nRowsRemaining--;
-          } while (nRowsRemaining);
-        }
-
-        pbVar1 = pCurIterState->nDstPixelAddress;
-        iRow = 0;
-        pOutRow = aTmpRow;
-        if (pCurIterState->nHeight > 0) {
-          do {
-            memcpy(pbVar1, pOutRow, pCurIterState->nWidth);
-            pbVar1 += pCurIterState->nPitch;
-            pOutRow += 5;
-            iRow++;
-          } while (iRow < pCurIterState->nHeight);
-
-          return;
-        }
-      }
-    } else {
-      pbVar1 = pCurIterState->nDstPixelAddress;
-      iRow = 0;
-      if (pCurIterState->nHeight > 0) {
-        do {
-          memset(pbVar1, 0, pCurIterState->nWidth);
-          pbVar1 += pCurIterState->nPitch;
-          iRow++;
-        } while (iRow < pCurIterState->nHeight);
-
-        return;
+// The bits per pixel code of a cell: how many of its first value pairs differ. Expanded inline by
+// CODEC_DecodeFramePixels; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+static inline int CODEC_GetRunBits(uint8_t * pValues) {
+    int nBits;
+    for (nBits = 0; (1 << nBits) + 1 <= 4; ++nBits) {
+      if (pValues[1 << nBits] == pValues[(1 << nBits) - 1]) {
+        break;
       }
     }
+
+    return nBits;
+}
+
+static void __stdcall CODEC_DecodeFramePixels(uint8_t * * ppPixelValues, D2CodecBitStateStrc * pEqualCellStream, D2CodecBitStateStrc * nBitStream2, D2CodecPixelBufferEntryStrc * pPrevIterState, D2CodecPixelBufferEntryStrc * pCurIterState) {
+    if (pEqualCellStream && pPrevIterState->pPrevPixels && CODEC_ReadBits(pEqualCellStream, 1)) {
+      if (pCurIterState->nWidth == pPrevIterState->nWidth && pCurIterState->nHeight == pPrevIterState->nHeight) {
+        if (pCurIterState->nDstPixelAddress != pPrevIterState->nDstPixelAddress) {
+          uint8_t aTmpCell[5][5];
+          uint8_t* pSrcRow = pPrevIterState->nDstPixelAddress;
+          uint8_t* pTmpIn = aTmpCell[0];
+          for (int nRow = 0; nRow < pCurIterState->nHeight; ++nRow) {
+            memcpy(pTmpIn, pSrcRow, pCurIterState->nWidth);
+            pTmpIn += 5;
+            pSrcRow += pPrevIterState->nPitch;
+          }
+
+          uint8_t* pDstRow = pCurIterState->nDstPixelAddress;
+          uint8_t* pTmpOut = aTmpCell[0];
+          for (int nRow = 0; nRow < pCurIterState->nHeight; ++nRow, pTmpOut += 5) {
+            memcpy(pDstRow, pTmpOut, pCurIterState->nWidth);
+            pDstRow += pCurIterState->nPitch;
+          }
+        }
+      } else {
+        uint8_t* pDstRow = pCurIterState->nDstPixelAddress;
+        for (int nRow = 0; nRow < pCurIterState->nHeight; ++nRow) {
+          memset(pDstRow, 0, pCurIterState->nWidth);
+          pDstRow += pCurIterState->nPitch;
+        }
+      }
+
+      return;
+    }
+
+    uint8_t* pOutRow = pCurIterState->nDstPixelAddress;
+    int nCodeWidth = CODEC_GetRunBits(pCurIterState->pPrevPixels);
+    if (!nCodeWidth) {
+      int nFillValue = **ppPixelValues;
+      for (int nRow = 0; nRow < pCurIterState->nHeight; ++nRow) {
+        memset(pOutRow, nFillValue, pCurIterState->nWidth);
+        pOutRow += pCurIterState->nPitch;
+      }
+    } else {
+      for (int nRow = 0; nRow < pCurIterState->nHeight; ++nRow) {
+        for (int nCol = 0; nCol < pCurIterState->nWidth; ++nCol) {
+          pOutRow[nCol] = (*ppPixelValues)[CODEC_ReadBits(nBitStream2, nCodeWidth)];
+        }
+
+        pOutRow += pCurIterState->nPitch;
+      }
+    }
+
+    *ppPixelValues += 4;
 }
 
 // Decompress frame pixel data from bit streams. Processes frame iterator list, decodes pixels via two bit buffers (one for pixel delta, one for colors). Fills output buffer row-by-row. Returns bits read into pBitsRead and buffer advance into pBitOffsets.
@@ -634,6 +602,20 @@ void __stdcall CODEC_DecompressFrameData(D2CodecFrameBoundsStrc * nCodecState, D
     ppOutBuffer[1] = pOutPixelCursor - (intptr_t)*ppOutBuffer;
 }
 
+// A decoded byte run: the bytes and how many there are.
+struct D2CodecRemapBufferStrc {
+    uint8_t* pData;
+    int nSize;
+};
+
+// Maps every byte of a run through a lookup table. 0060bd90 is the out-of-line copy, with no
+// callers; CODEC_DecompressAllFrames expands it.
+static inline void CODEC_RemapBytes(D2CodecRemapBufferStrc * pBuffer, uint8_t * pLookup) {
+    for (int i = 0; i < pBuffer->nSize; i++) {
+      pBuffer->pData[i] = pLookup[pBuffer->pData[i]];
+    }
+}
+
 // 1.14d mac: 0012cb82
 BOOL __fastcall CODEC_EncodeRLE(D2CodecFrameComponentStrc * pSrcImage, DC6Block * pFrameHeader, uint8_t * pOutBuf) {
     uint8_t* pDst = pOutBuf;
@@ -760,11 +742,10 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
       uint32_t nLocal_330;
     };
     static_assert(sizeof(void*) != 4 || sizeof(local_330_u) == 4, "local_330_u must stay one 4-byte frame slot");
-    // Frame slots -848..-808 are ONE object: &pRemapOutputBuf is passed out and the callee reaches the rest by byte offset.
+    // Frame slots -848..-808 are ONE object: &sRemapOutput is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
-      uint8_t* pRemapOutputBuf;
-      int nRemapByteCount;
+      D2CodecRemapBufferStrc sRemapOutput;
       uint32_t local_348;
       int nEndFrame;
       void* pComponentTableEnd;
@@ -1160,8 +1141,8 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
         sPixelCodeBits.nReserved08 = sBitState.nReserved08;
         sEqualCellBits.pStreamStart = sBitState.pStreamStart;
         local_318.nLocal_318 = 0x0;
-        __frame0.pRemapOutputBuf = gaCodecFrameWorkBuffer2;
-        __frame0.nRemapByteCount = 0;
+        __frame0.sRemapOutput.pData = gaCodecFrameWorkBuffer2;
+        __frame0.sRemapOutput.nSize = 0;
         sEqualCellBits.nReserved08 = sBitState.nReserved08;
         sEqualCellBits.pCurWord = pdwBitCursor;
         sEqualCellBits.nBitOffset = iVar2;
@@ -1169,13 +1150,11 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
         sEqualCellBitsPass2.pCurWord = pdwBitCursor;
         sEqualCellBitsPass2.nBitOffset = iVar2;
         sBitState.pCurWord = sPixelCodeBits.pCurWord;
-        CODEC_DecompressFrameData(&sFrameBounds, gaCodecFrameDecodeBuffer, __frame0.local_32c ? (D2CodecBitStateStrc*)&sEqualCellBits : nullptr, &sPixelMaskBits, local_314 ? (D2CodecBitStateStrc*)&sEncodingTypeBits : nullptr, nRawPixelBits ? (D2CodecBitStateStrc*)&sRawPixelBits : nullptr, &sPixelCodeBits, &__frame0.pRemapOutputBuf, (int*)&local_318.nLocal_318);
+        CODEC_DecompressFrameData(&sFrameBounds, gaCodecFrameDecodeBuffer, __frame0.local_32c ? (D2CodecBitStateStrc*)&sEqualCellBits : nullptr, &sPixelMaskBits, local_314 ? (D2CodecBitStateStrc*)&sEncodingTypeBits : nullptr, nRawPixelBits ? (D2CodecBitStateStrc*)&sRawPixelBits : nullptr, &sPixelCodeBits, &__frame0.sRemapOutput.pData, (int*)&local_318.nLocal_318);
         local_318.nLocal_318 += nBitPos & 0x1f;
         sBitState.pCurWord += (int)local_318.nLocal_318 / 32;
         uVar10 = local_318.nLocal_318 & 0x1f;
-        for (iVar6 = 0; iVar6 < __frame0.nRemapByteCount; iVar6++) {
-          __frame0.pRemapOutputBuf[iVar6] = aInversePaletteLUT[__frame0.pRemapOutputBuf[iVar6]];
-        }
+        CODEC_RemapBytes(&__frame0.sRemapOutput, aInversePaletteLUT);
 
         if ((void*)gCodecFrameWorkBuffer < __frame0.pComponentTableEnd) {
           pComp = gCodecFrameWorkBuffer;
@@ -1200,7 +1179,7 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
           } while (iVar6);
         }
 
-        local_318.pLocal_318 = __frame0.pRemapOutputBuf;
+        local_318.pLocal_318 = __frame0.sRemapOutput.pData;
         sBitState.nBitOffset = uVar10;
         if (sFrameBounds.nFrameCount) {
           memset(&aFrameIterState, 0, sizeof(aFrameIterState));
@@ -1268,5 +1247,8 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
 static void * keep_0060b480 = (0 ? (CODEC_BeginFrameIterator(*(D2CodecFrameBoundsStrc * *)0, *(D2CodecFrameIterStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0060b280 = (0 ? (CODEC_ReadBitsWithTransparency(*(uint32_t *)0, *(D2CodecBitStateStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0060b5f0 = (0 ? (CODEC_BuildInversePalette(*(uint8_t * *)0, *(const uint8_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
+static void * keep_0060b780 = (0 ? (CODEC_GetRunBits(*(uint8_t * *)0), (void *)0) : (void *)0);
+
+static void * keep_0060bd90 = (0 ? (CODEC_RemapBytes(*(D2CodecRemapBufferStrc * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2CMP::SRC::Codec

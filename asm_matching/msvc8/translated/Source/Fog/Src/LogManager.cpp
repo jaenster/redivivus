@@ -539,12 +539,18 @@ uint32_t __stdcall GetCpuVersionInfo() {
 
 uint32_t __stdcall GetCpuBrandId() {
     uint32_t nBrandId = 0;
-    uint64_t nVersionInfo = GetCpuVersionInfo();
-    uint32_t nFamily = (uint32_t)nVersionInfo >> 8 & 0xf;
-    int nVendor = DetectCpuVendor();
-    if (nVendor == 1 && (nFamily >= 7 || nFamily == 6 && ((uint32_t)nVersionInfo & 0xf0) >= 0x80)) {
-      uint32_t* pRegs = D2_Cpuid(1);
-      nBrandId = pRegs[1];
+    uint32_t nVersionInfo = GetCpuVersionInfo();
+    uint32_t nFamily = nVersionInfo >> 8 & 0xf;
+    if (DetectCpuVendor() == 1 && (nFamily >= 7 || nFamily == 6 && (nVersionInfo & 0xf0) >= 0x80)) {
+#if defined(_MSC_VER) && defined(_M_IX86)
+      __asm {
+        mov eax, 1
+        cpuid
+        mov nBrandId, ebx
+      }
+#else
+      nBrandId = D2_Cpuid(1)[1];
+#endif
     }
 
     return nBrandId;
@@ -1430,7 +1436,8 @@ DWORD __stdcall LOGMANAGER_LogWriterThreadProc(void * lpThreadParam) {
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gLogMessageQueueCS);
       pNode = (LogMessage*)((LogList<LogMessage>*)&gLogMessageQueueHead)->m_terminator.Next();
       if (pNode) {
-        pNode->m_link.Unlink();
+        LogLink* pLink = &pNode->m_link; // steer-ok: the original unlinks through its own link pointer (ebx), apart from pNode (esi); the Mac calls STORMLIST_UnlinkNode(pLink)
+        pLink->Unlink();
         gLogMessageQueueCount--;
         gLogMessageQueueTotalBytes -= pNode->nSize;
       }

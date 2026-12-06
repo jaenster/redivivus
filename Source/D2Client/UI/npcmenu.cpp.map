@@ -37,7 +37,7 @@
       "dh": "056f8df8"
     },
     {
-      "name": "NPCMENU_ConvertQuestId",
+      "name": "toLower",
       "address": "004b15f0",
       "lines": [
         {
@@ -45,24 +45,11 @@
           "address": "004b15f0"
         }
       ],
-      "namespace": "D2Client::UI::npcmenu",
+      "namespace": "UnicodeChar",
       "calledFunctions": [
-        "NPCMENU_ConvertQuestId"
+        "toLower"
       ],
-      "usedTypes": [
-        "uint16_t"
-      ],
-      "dh": "3219e5a8",
-      "paramStorage": [
-        [
-          "nInput",
-          "ECX:4"
-        ],
-        [
-          "pResult",
-          "Stack[0x4]:4"
-        ]
-      ]
+      "paramStorage": []
     },
     {
       "name": "GetInteractedUnit",

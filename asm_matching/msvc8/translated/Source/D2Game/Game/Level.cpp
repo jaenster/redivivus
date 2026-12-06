@@ -241,6 +241,26 @@ void __fastcall GAME_SendRemoveObjectsForAdjacentRooms(D2RoomStrc * pRoom, D2Cli
     }
 }
 
+// Removes the AI and regeneration timers of every monster in a room. 0053a8b0 is the out-of-line
+// copy, with no callers; RoomClearForClientAndHideMap expands it.
+static inline void LEVEL_RemoveRoomMonsterTimers(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
+    for (D2UnitStrc* pRoomUnit = pRoom->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
+      eD2UnitType eUnitType;
+      if (!pRoomUnit) {
+        eUnitType = UNIT_COUNT;
+      } else {
+        eUnitType = pRoomUnit->eUnitType;
+      }
+      switch (eUnitType) {
+        case UNIT_MONSTER:
+          {
+            Monster::MONSTER_RemoveAiAndRegenTimers(pGame, pRoomUnit);
+            break;
+          }
+      }
+    }
+}
+
 // Reveals a room to a client and sends init-unit packets for all units in it. Sends SCMD 0x07 (MapReveal) with the room's level ID and tile coordinates, adds the client to the room's client count, and if this is the first or second client in the room triggers MONSTERAI_TriggerMageThink for all monsters. Then iterates the room's unit list and calls SERVER_SendInitUnitPacket for every unit except the client's own player. Halts fatally if pRoom is null.
 // 1.14d mac: 001afa95
 void __fastcall CLIENT_RevealRoomAndSendUnits(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2ClientStrc * pClient) {
@@ -298,34 +318,13 @@ void __fastcall RoomClearForClientAndHideMap(::SGAMEDATA * pGame, D2RoomStrc * p
     }
 
     {
-      eD2UnitType eUnitType;
       for (pRoomUnit = pRoom->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
         UNIT::SUnitMsg::SendRemoveObject(pRoomUnit, pClient);
       }
 
       D2Common::DUNGEON::Dungeon::DRLGROOM_RemoveClientFromRoom(pRoom, pClient);
       if (!pRoom->nClientsCount) {
-        pRoomUnit = pRoom->pUnitList;
-        while (true) {
-          if (!pRoomUnit) {
-            break;
-          }
-
-          if (!pRoomUnit) {
-            eUnitType = UNIT_COUNT;
-          } else {
-            eUnitType = pRoomUnit->eUnitType;
-          }
-          switch (eUnitType) {
-            case UNIT_MONSTER:
-              {
-                Monster::MONSTER_RemoveAiAndRegenTimers(pGameSave, pRoomUnit);
-                break;
-              }
-          }
-
-          pRoomUnit = pRoomUnit->pRoomNext;
-        }
+        LEVEL_RemoveRoomMonsterTimers(pGameSave, pRoom);
       }
 
       D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
@@ -575,5 +574,7 @@ int __fastcall LEVEL_CountRoomsInAct(::SGAMEDATA * pGame, uint8_t nAct) {
 
     return iVar1;
 }
+
+static void * keep_0053a8b0 = (0 ? (LEVEL_RemoveRoomMonsterTimers(*(::SGAMEDATA * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::GAME::Level

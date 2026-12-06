@@ -141,7 +141,7 @@ D3DTextureCacheSetStrc gD3DGenericTextureCache = {}; D2_GLOBAL_GUARD(gD3DGeneric
 void * g_pFontTextureSurface[96] = {}; D2_GLOBAL_GUARD(g_pFontTextureSurface, "g_pFontTextureSurface");
 void * g_pFontTextureHandle[96] = {}; D2_GLOBAL_GUARD(g_pFontTextureHandle, "g_pFontTextureHandle");
 uint8_t g_aLightingTable[65536] = {}; D2_GLOBAL_GUARD(g_aLightingTable, "g_aLightingTable");
-uint32_t g_aPerspectiveZDivisionTable[8192] = {}; D2_GLOBAL_GUARD(g_aPerspectiveZDivisionTable, "g_aPerspectiveZDivisionTable");
+int32_t g_aPerspectiveZDivisionTable[8192] = {}; D2_GLOBAL_GUARD(g_aPerspectiveZDivisionTable, "g_aPerspectiveZDivisionTable");
 int g_aSmackerSurfaceArray = 0; D2_GLOBAL_GUARD(g_aSmackerSurfaceArray, "g_aSmackerSurfaceArray");
 
 namespace D2Direct3D::Renderer {

@@ -65,15 +65,18 @@ static D2BNetClientCallbacksStrc * sgpUnknownSequence = 0; D2_STATIC_GUARD(sgpUn
 
 namespace D2Client::Warden {
 
+// Swaps two bytes. 0047f8b0 is the out-of-line copy, with no callers; WARDEN_RC4Decrypt expands it.
+D2_INLINE void __fastcall WARDEN_SwapBytes(uint8_t * pA, uint8_t * pB) {
+    uint8_t bySwapTmp = *pA;
+    *pA = *pB;
+    *pB = bySwapTmp;
+}
+
 void __thiscall WARDEN_RC4Decrypt(D2RC4StateStrc * pState, uint8_t * pData, uint32_t nLen) {
     for (uint32_t nByteIndex = 0; nByteIndex < nLen; nByteIndex++) {
       pState->nIndexI++;
       pState->nIndexJ += pState->sbox[pState->nIndexI];
-      uint8_t* pSboxI = &pState->sbox[pState->nIndexI];
-      uint8_t* pSboxJ = &pState->sbox[pState->nIndexJ];
-      uint8_t bySwapTmp = *pSboxI;
-      *pSboxI = *pSboxJ;
-      *pSboxJ = bySwapTmp;
+      WARDEN_SwapBytes(&pState->sbox[pState->nIndexI], &pState->sbox[pState->nIndexJ]);
       pData[nByteIndex] ^= pState->sbox[(uint8_t)(pState->sbox[pState->nIndexJ] + pState->sbox[pState->nIndexI])];
     }
 }
@@ -108,7 +111,7 @@ static void __stdcall WARDEN_ComputeModuleHash(char * szModuleName, uint8_t * pH
 
 // Verifies a Warden module's RSA signature: checks the 'NGIS' tag at the end of the module, builds the expected padded SHA-1 hash of the module and its name, decrypts the trailing signature with the supplied modulus and exponent (SBigPowMod) and returns TRUE when the two match.
 // Source file WARDEN/WardenClient.cpp (__FILE__ literal, 4 sites).
-static BOOL __stdcall WARDEN_VerifyModuleSignature(uint32_t nKeySize, char * szModuleName, uint8_t * pData, void * pModulus, void * pExponent, uint32_t nExponentLen, uint32_t nSigDataLen, uint32_t nTotalLen) {
+static BOOL __stdcall WARDEN_VerifyModuleSignature(uint32_t nTotalLen, char * szModuleName, uint8_t * pData, void * pModulus, void * pExponent, uint32_t nExponentLen, uint32_t nSigDataLen, uint32_t nKeySize) {
     if (nSigDataLen > nTotalLen) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3);
       exit(-1);
@@ -491,7 +494,7 @@ static BOOL __stdcall WARDEN_DecryptAndLoadModule(void * pSrcData, void * pRc4Ke
 
     WARDEN_RC4Init(&rc4State, (uint8_t*)pRc4Key, 0x10);
     WARDEN_RC4Decrypt(&rc4State, (uint8_t*)pDecrypted, nSize);
-    BOOL BVar1 = WARDEN_VerifyModuleSignature(0x100, szModuleName, (uint8_t*)pDecrypted, gabWardenModuleRsaModulus, &gdwWardenModuleRsaExponent, 4, 0, nSize);
+    BOOL BVar1 = WARDEN_VerifyModuleSignature(nSize, szModuleName, (uint8_t*)pDecrypted, gabWardenModuleRsaModulus, &gdwWardenModuleRsaExponent, 4, 0, 0x100);
     if (!BVar1) {
       Storm::Source::SMem::SMemFree(pDecrypted, ".\\WARDEN\\WardenClient.cpp", 0x17c, 0);
       return 0;

@@ -26,6 +26,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/MonsterAI.inline.h"
+#include "Source/D2Game/Unit/Monster.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -222,10 +223,8 @@ void __fastcall FreeMonsterAi(::SGAMEDATA * pGame, D2MonsterAiStrc * pMonster) {
 // @sourcefile .\MONSTER\MonsterAI.cpp
 // 1.14d mac: 001d90d2
 static uint32_t __stdcall NPC_BeginInteraction(::SGAMEDATA * pGame, D2MonsterAiStrc * pAi, uint8_t questActionType, D2UnitStrc * pPlayer, D2UnitStrc * pNpcUnit) {
-    uint32_t _bFirstInteraction;
     BOOL bIsTrading;
     uint32_t dwTmp;
-    BOOL bFirstInteraction;
     D2GSPacketSrv0x27 npcInfoPkt;
     D2MonsterAiSubStrc* pAiSub = pAi->pAiSub;
     D2UnitStrc* pNpc = UNIT::SUnit::GetInteractedNpc(pGame, pPlayer);
@@ -256,23 +255,24 @@ static uint32_t __stdcall NPC_BeginInteraction(::SGAMEDATA * pGame, D2MonsterAiS
     D2MonsterAiSubStrc* pNewAiSub = D2_NEW_POOL_AT(pGame->pMemoryPool, D2MonsterAiSubStrc, ".\\MONSTER\\MonsterAI.cpp", 0x1c7);
     pNewAiSub->pUnit = pPlayer;
     D2MonsterAiSubStrc* pExistingAiSub = pAi->pAiSub;
+    BOOL bFirstInteraction;
     if (!pExistingAiSub) {
-      pNewAiSub->pNext = 0;
+      bFirstInteraction = TRUE;
+      pNewAiSub->pNext = nullptr;
     } else {
+      bFirstInteraction = FALSE;
       pNewAiSub->pNext = pExistingAiSub;
     }
 
-    _bFirstInteraction = (uint32_t)!pExistingAiSub;
     pAi->pAiSub = pNewAiSub;
-    D2UnitStrc* pNpcUnitTmp = pNpcUnit;
-    UNIT::SUNITNPC::SendMercForHireList(GAME::Clients::CLIENT_GetGame(pClient), pClient, pNpcUnitTmp, _bFirstInteraction);
+    UNIT::SUNITNPC::SendMercForHireList(GAME::Clients::CLIENT_GetGame(pClient), pClient, pNpcUnit, bFirstInteraction);
     UNIT::SUnit::SetInteractInfo(pPlayer, UNIT_MONSTER, pNpcUnit->nUnitGUID);
     pNewAiSub->nState = 0;
     D2GSPacketSrv0x27_TextStrc* pTxtMsg = D2Common::Text::STRUCT_AllocTxtMessageForPacket0x27(pGame->pMemoryPool);
     Quests::QUESTS::QUEST_OnNpcInteraction(pClient, pPlayer, pNpcUnit, pTxtMsg);
     npcInfoPkt.nUnitGUID = pNpcUnit->nUnitGUID;
     npcInfoPkt.nId = 0x27;
-    npcInfoPkt.eUnitType = (uint8_t)pNpcUnit->eUnitType;
+    npcInfoPkt.eUnitType = (uint8_t)D2Common::Units::GetTypeInline(pNpcUnit);
     D2Common::Text::BuildPacket0x27Messages(pTxtMsg, &npcInfoPkt.nMessageCount);
     GAME::SCmd::NET_D2GS_SERVER_Send_0x27_NpcInfo(pClient, &npcInfoPkt);
     D2Common::Text::STRUCT_FreeTxtMessageForPacket0x27(pTxtMsg);
@@ -633,14 +633,7 @@ void __fastcall ClearAISub(::SGAMEDATA * pGame, D2UnitStrc * pUnit, fpAiClear fp
 // @sourcefile .\MONSTER\MonsterAI.cpp
 // 1.14d mac: 001d8214
 void __fastcall MERC_HireAndReplaceMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pMinion, uint16_t nMercLevelOverride, D2MercForHire * pHireInfo, BOOL bSkipUnitNodeCreate) {
-    D2UnitStrc* pExistingMerc;
-    int32_t nAct;
-    BOOL BVar1;
-    D2HirelingHireData sMercHireData;
-    D2PetDataStrc sPetData;
-    eD2UnitType eOldMercUnitType;
-    int nOldMercGUID;
-    if (!(pUnit && pMinion && pHireInfo && pUnit->eUnitType == UNIT_PLAYER)) {
+    if (!pUnit || !pMinion || !pHireInfo || pUnit->eUnitType != UNIT_PLAYER) {
       return;
     }
 
@@ -650,22 +643,21 @@ void __fastcall MERC_HireAndReplaceMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       GAME::Targets::CreateUnitNode(pGame, pMinion, nullptr, pUnit->nNodeTableIndex);
     }
 
-    pExistingMerc = PLAYER::PlayerPets::SERVER_GetUnitPetByTypeId(pGame, pUnit, PETTYPE_hireable, 1);
+    D2UnitStrc* pExistingMerc = PLAYER::PlayerPets::SERVER_GetUnitPetByTypeId(pGame, pUnit, PETTYPE_hireable, 1);
     if (pExistingMerc) {
       GAME::SCmd::NET_D2GS_SERVER_Send_0x9B_MercReviveCost(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\MONSTER\\MonsterAI.cpp", 0x52), 0xffff, 0);
       Ai::AiGeneral::AssignMinionOwner(pGame, pExistingMerc, -1, UNIT_MONSTER, 0, 0);
       PLAYER::PlayerPets::RemovePetByGuidAndNotify(pGame, pUnit, pExistingMerc->nUnitGUID, 0);
-      nOldMercGUID = pExistingMerc->nUnitGUID;
-      eOldMercUnitType = UNIT_MONSTER;
-      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pExistingMerc), eOldMercUnitType, nOldMercGUID);
+      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pExistingMerc), UNIT_MONSTER, pExistingMerc->nUnitGUID);
       UNIT::SUnit::FreeServerUnit(pGame, pExistingMerc);
     }
 
+    D2HirelingHireData sMercHireData;
+    D2PetDataStrc sPetData;
     sPetData.nSeed = pHireInfo->nSeed;
     sPetData.nNameId = (int)pHireInfo->nNameStringId;
-    nAct = D2Common::Merc::GetMercAct(pGame->bExpansion, 0, pHireInfo->nNameStringId);
-    BVar1 = D2Common::Merc::RollMercStats(pGame->bExpansion, pUnit, pHireInfo->nSeed, nAct, (uint32_t)pGame->nDifficulty, &sMercHireData);
-    if (!BVar1) {
+    const int32_t nAct = D2Common::Merc::GetMercAct(pGame->bExpansion, 0, pHireInfo->nNameStringId);
+    if (!D2Common::Merc::RollMercStats(pGame->bExpansion, pUnit, pHireInfo->nSeed, nAct, (uint32_t)pGame->nDifficulty, &sMercHireData)) {
       return;
     }
 
@@ -674,47 +666,22 @@ void __fastcall MERC_HireAndReplaceMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     pMinion->eUnitFlags |= UNITFLAG_ISREVIVE;
     Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, pUnit->nUnitGUID, pUnit->eUnitType, 0, 0);
     if (nMercLevelOverride == 0xffff) {
-      D2HirelingTxt* pHirelingTxt;
-      pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, sMercHireData.nId & 0xffff, sMercHireData.nLevel);
-      if (!pHirelingTxt) {
+      const int32_t nLevel = sMercHireData.nLevel;
+      if (!D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, (uint16_t)sMercHireData.nId, nLevel)) {
         return;
       }
 
       D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pMinion, UNITSTAT_experience, sMercHireData.nExperience, 0);
-      MERC_ApplyLevelStats(pGame, pUnit, pMinion, sMercHireData.nLevel);
+      MERC_ApplyLevelStats(pGame, pUnit, pMinion, nLevel);
       SendMercPackets(pGame, pUnit, 1);
     }
 
     Monsters::InitUmods(pGame, pMinion, 0x13, 0);
-    if (pMinion->eUnitType != UNIT_MONSTER) {
-      return;
-    }
-    if (pMinion->pUnitData.pUnitDataMonster) {
-      pMinion->pUnitData.pUnitDataMonster->Components[0] = 0;
-    }
-    if (pMinion->eUnitType != UNIT_MONSTER) {
-      return;
-    }
-    if (pMinion->pUnitData.pUnitDataMonster) {
-      pMinion->pUnitData.pUnitDataMonster->Components[5] = 0;
-    }
-    if (pMinion->eUnitType != UNIT_MONSTER) {
-      return;
-    }
-    if (pMinion->pUnitData.pUnitDataMonster) {
-      pMinion->pUnitData.pUnitDataMonster->Components[6] = 0;
-    }
-    if (pMinion->eUnitType != UNIT_MONSTER) {
-      return;
-    }
-    if (pMinion->pUnitData.pUnitDataMonster) {
-      pMinion->pUnitData.pUnitDataMonster->Components[7] = 0;
-    }
-    if (!(pMinion->eUnitType == UNIT_MONSTER && pMinion->pUnitData.pUnitDataMonster)) {
-      return;
-    }
-
-    pMinion->pUnitData.pUnitDataMonster->Components[1] = 0;
+    UNIT::Monster::SetComponent(pMinion, 0, 0);
+    UNIT::Monster::SetComponent(pMinion, 5, 0);
+    UNIT::Monster::SetComponent(pMinion, 6, 0);
+    UNIT::Monster::SetComponent(pMinion, 7, 0);
+    UNIT::Monster::SetComponent(pMinion, 1, 0);
 }
 
 } // namespace D2Game::Monster::MonsterAI

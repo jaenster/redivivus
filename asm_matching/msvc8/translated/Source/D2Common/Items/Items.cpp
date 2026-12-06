@@ -6035,4 +6035,8 @@ BOOL __stdcall ReturnFalse_Unref_0066a240(D2UnitStrc * pUnit, D2UnitStrc * pItem
     return 0;
 }
 
+// 0062a960 is BITMANIP_ReadInline's out-of-line copy, with no callers; ITEMS_DeserializeItemHeader
+// expands it.
+static void * keep_0062a960 = (0 ? (BITMANIP_ReadInline(*(D2BitBufferStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+
 }}} // namespace D2Common::ITEMS::Items

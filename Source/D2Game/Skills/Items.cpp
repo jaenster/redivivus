@@ -6,6 +6,7 @@
 #include "Source/D2Game/Items/Items/Drop.h"
 #include "Source/D2Game/Seed.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2MinMax.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
@@ -232,119 +233,74 @@ void __fastcall StaffMod(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemData) {
 // bSpawnableOnly (argument 2) skips rows whose byte at legacy row+0x32 is 0 (005c13e8), the same filter as ITEMMOD_RollMagicAffix's spawnable test.
 // 1.14d mac: 001c8874
 uint16_t __stdcall ITEMMOD_RollMagicAffixLegacy(D2UnitStrc * pUnit, int32_t bSpawnableOnly, int bForceRoll, int32_t bApplyStats, int bIsPrefix, int nForcedAffix) {
-    BOOL BVar2;
-    D2MagicAffixTxt* pDVar3;
-    D2MagicAffixTxt* pDVar5;
-    short int sVar6;
-    D2MagicAffixCandidateStrc anCandidatePairs[512];
-    D2MagicAffixTableStrc* pTableInfo;
-    pTableInfo = D2Common::DATATBLS::ItemTbls::TXT_MagicAffixes_GetTableInfo();
+    D2MagicAffixCandidateStrc aCandidates[512];
+    D2MagicAffixTableStrc* pTableInfo = D2Common::DATATBLS::ItemTbls::TXT_MagicAffixes_GetTableInfo();
     if (!pTableInfo) {
       return 0;
     }
+
+    D2MagicAffixTxt* pAffixes;
+    int nAffixCount;
     if (bIsPrefix) {
-      pDVar3 = pTableInfo->pPrefixStart;
-      pDVar5 = pTableInfo->pAutoMagicStart;
+      pAffixes = pTableInfo->pPrefixStart;
+      nAffixCount = pTableInfo->pAutoMagicStart - pAffixes;
     } else {
-      pDVar3 = pTableInfo->pSuffixStart;
-      pDVar5 = pTableInfo->pPrefixStart;
+      pAffixes = pTableInfo->pSuffixStart;
+      nAffixCount = pTableInfo->pPrefixStart - pAffixes;
     }
-
-    int iVar4;
-    iVar4 = (int)(((intptr_t)pDVar5 - (intptr_t)pDVar3) / 0x90);
-    if (!pDVar3) {
+    if (!pAffixes) {
       return 0;
     }
 
-    int nBaseOffset;
-    nBaseOffset = (int)(((intptr_t)pDVar3 - (intptr_t)pTableInfo->pTable) / 0x90);
-    D2SeedStrc* pItemSeed;
-    pItemSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
-    uint32_t sNewSeed;
-    sNewSeed = D2_SeedRoll(pItemSeed);
-    uint16_t wItemVersion;
-    wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit);
-    if (!(sNewSeed & 1) && !bForceRoll) {
-      sVar6 = -1;
-      return sVar6 + 1;
-    }
-
-    int32_t nItemLvl;
-    nItemLvl = D2Common::ITEMS::Items::ITEM_GetItemData_nItemLevel(pUnit);
-    bIsPrefix = nItemLvl + 2;
-    if (bIsPrefix > 1) {
-      if (bIsPrefix >= 0x63) {
-        bIsPrefix = 99;
-      }
-    } else {
-      bIsPrefix = 1;
-    }
-
-    bForceRoll = 0;
-    if (iVar4 <= 0) {
-      return 0;
-    }
-
-    uint32_t nCandidatesFound;
-    nCandidatesFound = 0;
-    short int* psVar7;
-    psVar7 = &pDVar3->version;
-    do {
-      if ((!bSpawnableOnly || *(bool*)(psVar7 + 0x19)) && ((uint16_t)*psVar7 < 100 || wItemVersion >= 100) && *(int*)(psVar7 + 0x1b) <= bIsPrefix) {
-        BVar2 = D2Common::ITEMS::ItemMods::ITEMMOD_CanApplyAutomod(pUnit, (D2MagicAffixTxt*)(psVar7 - 0x11));
-        if (BVar2 && (int)nCandidatesFound < 0x1ff) {
-          anCandidatePairs[nCandidatesFound].pAffixTxt = (D2MagicAffixTxt*)(psVar7 - 0x11);
-          anCandidatePairs[nCandidatesFound].nAffixIndex = bForceRoll + nBaseOffset;
-          nCandidatesFound++;
+    const int nBaseIndex = pAffixes - pTableInfo->pTable;
+    int nAffixIndex = -1;
+    int nCandidates = 0;
+    const uint32_t nRoll = D2_SeedRoll(D2Common::ITEMS::Items::GetItemSeed(pUnit));
+    const uint16_t wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit);
+    if ((nRoll & 1) || bForceRoll) {
+      int nLevel = D2Common::ITEMS::Items::ITEM_GetItemData_nItemLevel(pUnit) + 2;
+      nLevel = D2_MIN(D2_MAX(nLevel, 1), 99);
+      for (int i = 0; i < nAffixCount; i++) {
+        if ((!bSpawnableOnly || pAffixes[i].spawnable) && ((uint16_t)pAffixes[i].version < 100 || wItemVersion >= 100) && pAffixes[i].level <= nLevel && D2Common::ITEMS::ItemMods::ITEMMOD_CanApplyAutomod(pUnit, &pAffixes[i]) && nCandidates < 511) {
+          aCandidates[nCandidates].pAffixTxt = &pAffixes[i];
+          aCandidates[nCandidates].nAffixIndex = nBaseIndex + i;
+          nCandidates++;
         }
       }
+      if (nCandidates <= 0) {
+        return 0;
+      }
 
-      bForceRoll++;
-      psVar7 += 0x48;
-    } while (bForceRoll < iVar4);
-
-    if ((int)nCandidatesFound <= 0) {
-      return 0;
-    }
-
-    nItemLvl = Seed::RollBetweenMinAndMax(D2Common::ITEMS::Items::GetItemSeed(pUnit), 0, nCandidatesFound);
-    D2MagicAffixCandidateStrc* pDVar1;
-    pDVar1 = nItemLvl < (int)nCandidatesFound ? anCandidatePairs + nItemLvl : nullptr;
-    if (!pDVar1) {
-      return 0;
-    }
-
-    sVar6 = (short int)pDVar1->nAffixIndex;
-    D2MagicAffixCandidateStrc* pSelectedPair;
-    pSelectedPair = pDVar1;
-    if (nForcedAffix > 0) {
-      nBaseOffset = nForcedAffix + nBaseOffset;
-      if (nBaseOffset > 0) {
-        iVar4 = 0;
-        if ((int)nCandidatesFound > 0) {
-          pSelectedPair = anCandidatePairs;
-          do {
-            if (pSelectedPair->nAffixIndex == nBaseOffset - 1) {
-              sVar6 = (short int)pSelectedPair->nAffixIndex;
-              goto apply_selected_affix;
+      const int nPick = Seed::RollBetweenMinAndMax(D2Common::ITEMS::Items::GetItemSeed(pUnit), 0, nCandidates);
+      if (nPick >= nCandidates) {
+        return 0;
+      }
+      D2MagicAffixCandidateStrc* pCandidate = &aCandidates[nPick];
+      if (!pCandidate) {
+        return 0;
+      }
+      nAffixIndex = pCandidate->nAffixIndex;
+      if (nForcedAffix > 0) {
+        nForcedAffix += nBaseIndex;
+        if (nForcedAffix > 0) {
+          int i;
+          for (i = 0; i < nCandidates; i++) {
+            if (aCandidates[i].nAffixIndex == nForcedAffix - 1) {
+              nAffixIndex = aCandidates[i].nAffixIndex;
+              pCandidate = &aCandidates[i];
+              break;
             }
-
-            iVar4++;
-            pSelectedPair++;
-          } while (iVar4 < (int)nCandidatesFound);
+          }
+          if (i >= nCandidates) {
+            nAffixIndex = -1;
+          }
         }
-
-        sVar6 = -1;
-        pSelectedPair = pDVar1;
+      }
+      if (bApplyStats) {
+        D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(0, nullptr, pUnit, pCandidate->pAffixTxt, 0, 0);
       }
     }
-
-    apply_selected_affix:
-    if (bApplyStats) {
-      D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(0, nullptr, pUnit, pSelectedPair->pAffixTxt, 0, 0);
-      return sVar6 + 1;
-    }
-    return sVar6 + 1;
+    return nAffixIndex + 1;
 }
 
 // Returns 1 if pUnit (an item) has any magic prefix or suffix whose affix group ID matches nGroupId, else 0. Iterates up to 3 prefix slots then up to 3 suffix slots, looking up each affix ID via TXT_magicaffixes_GetLine and comparing the group field. Used to gate skill behavior on item modifier groups.
@@ -379,197 +335,148 @@ static BOOL HasSufixOrPrefix(int32_t nGroupId, D2UnitStrc * pUnit) {
 // bSpawnableOnly (argument 2) skips rows whose spawnable byte is 0 (row+0x54, tested at 005c16d3); it is not a suffix selector.
 // 1.14d mac: 001c835c
 uint16_t __stdcall ITEMMOD_RollMagicAffix(D2UnitStrc * pItem, int32_t bSpawnableOnly, int32_t bForceRoll, int32_t bApplyAffixStats, int32_t bIsPrefix, int32_t nForcedAffix, int32_t nAutoMagicGroup) {
-    uint32_t nClassId;
-    int32_t pItemTxt;
-    BOOL pAffixTxtResult;
-    eD2PlayerClassIDDWORD eVar2;
-    D2MagicAffixTxt* pDVar4;
-    D2MagicAffixCandidateStrc* pCandidateEntry;
-    short int sVar5;
-    D2MagicAffixTxt* nAffixRangeEnd;
-    int* pAffixEntry;
-    int nSelectedAffixIdx;
-    D2MagicAffixCandidateStrc anCandidatePairs[512];
-    D2MagicAffixTxt* pCurAffixTxt;
-    int bGroupExclusive;
-    D2MagicAffixTableStrc* pTableInfo;
-    pTableInfo = D2Common::DATATBLS::ItemTbls::TXT_MagicAffixes_GetTableInfo();
+    D2MagicAffixTableStrc* pTableInfo = D2Common::DATATBLS::ItemTbls::TXT_MagicAffixes_GetTableInfo();
     if (!pTableInfo) {
       return 0;
     }
+
+    D2MagicAffixTxt* pAffixes;
+    D2MagicAffixTxt* pAffixesEnd;
+    int nAffixCount;
     if (nAutoMagicGroup) {
-      pDVar4 = pTableInfo->pAutoMagicStart;
-      nAffixRangeEnd = pTableInfo->pTable + pTableInfo->nSize;
+      pAffixes = pTableInfo->pAutoMagicStart;
+      pAffixesEnd = &pTableInfo->pTable[pTableInfo->nSize];
+      nAffixCount = pAffixesEnd - pAffixes;
+    } else if (bIsPrefix) {
+      pAffixes = pTableInfo->pPrefixStart;
+      pAffixesEnd = pTableInfo->pAutoMagicStart;
+      nAffixCount = pAffixesEnd - pAffixes;
     } else {
-      if (bIsPrefix) {
-        pDVar4 = pTableInfo->pPrefixStart;
-        nAffixRangeEnd = pTableInfo->pAutoMagicStart;
+      pAffixes = pTableInfo->pSuffixStart;
+      pAffixesEnd = pTableInfo->pPrefixStart;
+      nAffixCount = pAffixesEnd - pAffixes;
+    }
+    if (!pAffixes) {
+      return 0;
+    }
+
+    const int nBaseIndex = pAffixes - pTableInfo->pTable;
+    int nAffixIndex = -1;
+    int nCandidates = 0;
+    const uint32_t nRoll = D2_SeedRoll(D2Common::ITEMS::Items::GetItemSeed(pItem));
+    const uint16_t wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pItem);
+    int nTotalFrequency = 0;
+    const int nQualityLevel = D2Common::ITEMS::Items::ITEM_GetItemsTxt_nLevel(pItem);
+    if ((nRoll & 1) || bForceRoll) {
+      D2MagicAffixTxt* pAffixTxt;
+      int nLevel = D2Common::ITEMS::Items::ITEM_GetItemData_nItemLevel(pItem);
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(D2Common::Units::GetClassIdInline(pItem));
+      if (!pItemsTxt) {
+        return 0;
+      }
+      nLevel = D2_MAX(nLevel, nQualityLevel);
+      const int nMagicLevel = pItemsTxt->bMagicLvl;
+      if (nMagicLevel) {
+        nLevel += nMagicLevel;
       } else {
-        pDVar4 = pTableInfo->pSuffixStart;
-        nAffixRangeEnd = pTableInfo->pPrefixStart;
+        const int nLevelCap = 99 - nQualityLevel / 2;
+        if (nLevel < nLevelCap) {
+          nLevel -= nQualityLevel / 2;
+        } else {
+          nLevel = 2 * nLevel - nQualityLevel / 2 - nLevelCap;
+        }
       }
-    }
+      nLevel = D2_MIN(D2_MAX(nLevel, 1), 99);
 
-    int nTotalAffixes;
-    nTotalAffixes = (int)(((intptr_t)nAffixRangeEnd - (intptr_t)pDVar4) / 0x90);
-    if (!pDVar4) {
-      return 0;
-    }
-
-    int nAffixBaseIdx;
-    nAffixBaseIdx = (int)(((intptr_t)pDVar4 - (intptr_t)pTableInfo->pTable) / 0x90);
-    int pCandidateList;
-    pCandidateList = 0;
-    D2SeedStrc* pItemSeed;
-    pItemSeed = D2Common::ITEMS::Items::GetItemSeed(pItem);
-    uint32_t DVar1;
-    DVar1 = D2_SeedRoll(pItemSeed);
-    uint16_t wItemVersion;
-    wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pItem);
-    uint32_t nItemVersion;
-    nItemVersion = (uint32_t)wItemVersion;
-    int nWeightSum;
-    nWeightSum = 0;
-    uint8_t byItemLvl;
-    byItemLvl = D2Common::ITEMS::Items::ITEM_GetItemsTxt_nLevel(pItem);
-    uint32_t pCurAffixEntry;
-    pCurAffixEntry = (uint32_t)byItemLvl;
-    if (!(DVar1 & 1) && !bForceRoll) {
-      sVar5 = -1;
-      return sVar5 + 1;
-    }
-
-    bIsPrefix = D2Common::ITEMS::Items::ITEM_GetItemData_nItemLevel(pItem);
-    if (!pItem) {
-      nClassId = -1;
-    } else {
-      nClassId = pItem->nClassId;
-    }
-
-    D2ItemsTxt* pQualityCheck;
-    pQualityCheck = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-    if (!pQualityCheck) {
-      return 0;
-    }
-    if (bIsPrefix <= (int)pCurAffixEntry) {
-      bIsPrefix = pCurAffixEntry;
-    }
-
-    uint32_t nItemMagicLvl;
-    nItemMagicLvl = (uint32_t)pQualityCheck->bMagicLvl;
-    if (nItemMagicLvl) {
-      bIsPrefix += nItemMagicLvl;
-    } else {
-      pCurAffixEntry /= 2;
-      if (bIsPrefix < (int)(99 - pCurAffixEntry)) {
-        bIsPrefix -= pCurAffixEntry;
-      } else {
-        bIsPrefix = bIsPrefix * 2 - pCurAffixEntry - (99 - pCurAffixEntry);
-      }
-    }
-    if (bIsPrefix > 1) {
-      if (bIsPrefix >= 0x63) {
-        bIsPrefix = 99;
-      }
-    } else {
-      bIsPrefix = 1;
-    }
-
-    bForceRoll = 0;
-    if (nTotalAffixes <= 0) {
-      return 0;
-    }
-
-    for (pAffixEntry = &pDVar4->maxlevel; bForceRoll < nTotalAffixes; bForceRoll++ , pAffixEntry += 0x24) {
-      pDVar4 = (D2MagicAffixTxt*)(pAffixEntry - 0x18);
-      pCurAffixTxt = pDVar4;
-      if ((!bSpawnableOnly || *(bool*)(pAffixEntry - 3)) && ((uint16_t)*(short int*)((char*)pAffixEntry - 0x3e) < 100 || 99 < (uint16_t)nItemVersion)) {
-        if (nForcedAffix <= 0 || nForcedAffix - 1 != bForceRoll) {
-          bGroupExclusive = 0;
-          if (pAffixEntry[-2] > bIsPrefix || *pAffixEntry && *pAffixEntry < bIsPrefix) {
+      D2MagicAffixCandidateStrc aCandidates[512];
+      for (int i = 0; i < nAffixCount; i++) {
+        D2MagicAffixTxt* pAffix = &pAffixes[i];
+        if (bSpawnableOnly && !pAffix->spawnable) {
+          continue;
+        }
+        if ((uint16_t)pAffix->version >= 100 && wItemVersion < 100) {
+          continue;
+        }
+        BOOL bForced;
+        if (nForcedAffix > 0 && nForcedAffix - 1 == i) {
+          bForced = TRUE;
+        } else {
+          bForced = FALSE;
+          if (pAffix->level > nLevel) {
             continue;
           }
-        } else {
-          bGroupExclusive = 1;
-        }
-        if (*(bool*)(pAffixEntry + 1) || (pItemTxt = D2Common::ITEMS::Items::GetItemQuality(pItem) , pItemTxt != 6 && pItemTxt - 8U > 1)) {
-          pAffixTxtResult = D2Common::ITEMS::ItemMods::ITEMMOD_CanApplyAutomod(pItem, pDVar4);
-          if (pAffixTxtResult && (!nAutoMagicGroup || nAutoMagicGroup == pAffixEntry[-1]) && *(uint8_t*)((char*)pAffixEntry + 0x22) != '\0' && (*(char*)((char*)pAffixEntry + 6) == -1 || (eVar2 = D2Common::ITEMS::Items::TXT_ItemTypes_GetClass(pItem) , eVar2 == CLASS_COUNT) || (eVar2 = D2Common::ITEMS::Items::TXT_ItemTypes_GetClass(pItem) , (uint8_t)*(char*)((char*)pAffixEntry + 6) == eVar2))) {
-            pAffixTxtResult = HasSufixOrPrefix(pAffixEntry[-1], pItem);
-            if (!pAffixTxtResult) {
-              if (bGroupExclusive) {
-                nSelectedAffixIdx = bForceRoll + nAffixBaseIdx;
-                pDVar4 = pCurAffixTxt;
-                if (nSelectedAffixIdx >= 0) {
-                  goto apply_selected_affix;
-                }
-
-                break;
-              }
-
-              pCandidateList = SKILLITEMS_SetDispatchTableEntry(anCandidatePairs, pCurAffixTxt, bForceRoll + nAffixBaseIdx, pCandidateList);
-              if (nItemMagicLvl) {
-                nWeightSum += (uint32_t)*(uint8_t*)((char*)pAffixEntry + 0x22) * pAffixEntry[-2];
-              } else {
-                nWeightSum += (uint32_t)*(uint8_t*)((char*)pAffixEntry + 0x22);
-              }
-            }
+          if (pAffix->maxlevel && pAffix->maxlevel < nLevel) {
+            continue;
           }
         }
+        if (!pAffix->rare) {
+          switch (D2Common::ITEMS::Items::GetItemQuality(pItem)) {
+            case QUALITY_RARE:
+            case QUALITY_CRAFTED:
+            case QUALITY_TAMPERED:
+              continue;
+          }
+        }
+        if (!D2Common::ITEMS::ItemMods::ITEMMOD_CanApplyAutomod(pItem, pAffix)) {
+          continue;
+        }
+        if (nAutoMagicGroup && nAutoMagicGroup != pAffix->group) {
+          continue;
+        }
+        if (!pAffix->frequency) {
+          continue;
+        }
+        if (pAffix->classspecific != -1 && D2Common::ITEMS::Items::TXT_ItemTypes_GetClass(pItem) != CLASS_COUNT && (uint8_t)pAffix->classspecific != D2Common::ITEMS::Items::TXT_ItemTypes_GetClass(pItem)) {
+          continue;
+        }
+        if (HasSufixOrPrefix(pAffix->group, pItem)) {
+          continue;
+        }
+        if (bForced) {
+          nAffixIndex = i + nBaseIndex;
+          pAffixTxt = pAffix;
+          break;
+        }
+        nCandidates = SKILLITEMS_SetDispatchTableEntry(aCandidates, pAffix, i + nBaseIndex, nCandidates);
+        if (nMagicLevel) {
+          nTotalFrequency += pAffix->frequency * pAffix->level;
+        } else {
+          nTotalFrequency += pAffix->frequency;
+        }
+      }
+
+      if (nAffixIndex < 0) {
+        if (nCandidates <= 0) {
+          return 0;
+        }
+        int nFrequencyRoll = Seed::RollBetweenMinAndMax(D2Common::ITEMS::Items::GetItemSeed(pItem), 0, nTotalFrequency + 1);
+        D2MagicAffixCandidateStrc* pCandidate = nullptr;
+        for (int i = 0; i < nCandidates; i++) {
+          pCandidate = i < nCandidates ? &aCandidates[i] : nullptr;
+          if (!pCandidate) {
+            return 0;
+          }
+          const D2MagicAffixTxt* pCandidateTxt = pCandidate->pAffixTxt;
+          if (nMagicLevel) {
+            nFrequencyRoll -= pCandidateTxt->frequency * pCandidateTxt->level;
+          } else {
+            nFrequencyRoll -= pCandidateTxt->frequency;
+          }
+          if (nFrequencyRoll < 0) {
+            break;
+          }
+        }
+        if (!pCandidate) {
+          return 0;
+        }
+        nAffixIndex = pCandidate->nAffixIndex;
+        pAffixTxt = pCandidate->pAffixTxt;
+      }
+      if (bApplyAffixStats) {
+        D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(0, nullptr, pItem, pAffixTxt, 0, 0);
       }
     }
-
-    nSelectedAffixIdx = pCandidateList;
-    if (pCandidateList <= 0) {
-      return 0;
-    }
-
-    int iVar3;
-    iVar3 = Seed::RollBetweenMinAndMax(D2Common::ITEMS::Items::GetItemSeed(pItem), 0, nWeightSum + 1);
-    int nCandidateIdx;
-    nCandidateIdx = 0;
-    if (nSelectedAffixIdx <= 0) {
-      return 0;
-    }
-
-    D2MagicAffixCandidateStrc* pSelectedPair;
-    pSelectedPair = anCandidatePairs;
-    do {
-      pCandidateEntry = pSelectedPair;
-      if (nCandidateIdx >= nSelectedAffixIdx) {
-        return 0;
-      }
-      if (!pCandidateEntry) {
-        return 0;
-      }
-
-      pDVar4 = pCandidateEntry->pAffixTxt;
-      if (nItemMagicLvl) {
-        pCurAffixEntry = (uint32_t)pDVar4->frequency * pDVar4->level;
-      } else {
-        pCurAffixEntry = (uint32_t)pDVar4->frequency;
-      }
-
-      iVar3 -= pCurAffixEntry;
-      if (iVar3 < 0) {
-        break;
-      }
-
-      nCandidateIdx++;
-      pSelectedPair = pCandidateEntry + 1;
-      nSelectedAffixIdx = pCandidateList;
-    } while (nCandidateIdx < pCandidateList);
-
-    nSelectedAffixIdx = pCandidateEntry->nAffixIndex;
-    pDVar4 = pCandidateEntry->pAffixTxt;
-    apply_selected_affix:
-    sVar5 = (short int)nSelectedAffixIdx;
-    if (!bApplyAffixStats) {
-      return sVar5 + 1;
-    }
-
-    D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(0, nullptr, pItem, pDVar4, 0, 0);
-    return sVar5 + 1;
+    return nAffixIndex + 1;
 }
 
 // Version dispatcher: wItemVersion 0 -> ITEMMOD_RollMagicAffixLegacy (uniform pick), otherwise ITEMMOD_RollMagicAffix (weighted pick).
@@ -1447,6 +1354,11 @@ BOOL __fastcall ITEMMOD_ApplyCrudeQualityVersioned(D2UnitStrc * pUnit, D2ItemGen
 
     BVar1 = ITEMMOD_ApplyCrudeQuality(pUnit, pItemGenContext);
     return BVar1;
+}
+
+// Returns 0x2b. Unreferenced in 1.14d.
+int Unreferenced_005c2fe0() {
+    return 0x2b;
 }
 
 static void * keep_005c0d20 = (0 ? (SKILLITEMS_GetDispatchTableRange(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);

@@ -1308,6 +1308,13 @@ int __fastcall _oldSaveGameLoadingPart4(D2UnitStrc * pUnit, uint32_t * pdwSaveCu
     return 0;
 }
 
+// Consumes nothing: clears the byte count at pnBytesConsumed (in eax) and returns 0.
+// Unreferenced in 1.14d.
+static int Unreferenced_00532d90(uint32_t * pnBytesConsumed) {
+    *pnBytesConsumed = 0;
+    return 0;
+}
+
 // 1.14d mac: 00208772
 int __fastcall _oldSaveGameLoadingPart5(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * pwStatData, int32_t nStatCount, uint32_t dwUnused, int * pnBytesConsumed) {
     int32_t nStatValue;
@@ -2271,10 +2278,17 @@ int32_t __fastcall SERVER_LoadPlayerFromSaveFile(::SGAMEDATA * pGame, D2ClientSt
     if (nSavefileSize < 8) {
       return 9;
     }
-    if (pSavefile->dwHeader != 0xaa55aa55) {
+    // The header words are read through an 8-byte local copy (the Mac build calls SMemCopy here); VC8 expands the
+    // copy into two register loads.
+    struct {
+      uint32_t dwHeader;
+      uint32_t dwFileVersion;
+    } sHeader;
+    memcpy(&sHeader, pSavefile, sizeof(sHeader));
+    if (sHeader.dwHeader != 0xaa55aa55) {
       return 9;
     }
-    if (pSavefile->dwFileVersion < 0x5c) {
+    if (sHeader.dwFileVersion <= 0x5b) {
       nResult = SEVER_loadFrom_Old_Savegame(pGame, pClient, pSavefile, nSavefileSize, ppUnit, pRoom, nSpawnX, nSpawnY);
       return nResult;
     }
@@ -2386,5 +2400,6 @@ void __stdcall WapperSaveGameAllGameTypes(::SGAMEDATA * pGame, D2UnitStrc * pUni
 }
 
 static void * keep_00531d30 = (0 ? (PLRSAVE_MakeSaveFileReturnBuffer(*(int32_t *)0, *(int32_t *)0, *(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(D2SaveFileHeaderStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00532d90 = (0 ? (Unreferenced_00532d90(*(uint32_t * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::PLAYER::PlayerSave

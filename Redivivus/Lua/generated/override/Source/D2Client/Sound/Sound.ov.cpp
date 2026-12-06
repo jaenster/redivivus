@@ -4,75 +4,75 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::Sound { constexpr auto d2lua_ov_2279 = &SOUND_IsDirectSoundAvailable_For3DSoundItem; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2280 = &SOUND_IsEaxAvailable_ForEaxItem; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2281 = &SOUND_CalculateAngle1; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2282 = &SOUND_CalculateAngle2; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2283 = &SOUND_CalculatePanning; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2284 = &SOUND_StopById; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2285 = static_cast<void (__fastcall *)(int32_t)>(&SOUND_FadeOutMusic); }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2286 = &SOUND_StopMusic; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2287 = &SOUND_SetLeftVolume; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2288 = &SOUND_SetRightVolume; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2289 = &SOUND_DebugPrintChannels; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2290 = &SOUND_ShutdownSystem; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2291 = &SoundChaosDebug; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2292 = &SOUND_ToggleSoundMixerBinary; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2293 = &SOUND_CycleSoundMixerMode; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2294 = &SOUND_PlayFootstepSound; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2295 = &Unreferenced_004e41e0; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2296 = &Unreferenced_004e4200; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2297 = &Unreferenced_004e4220; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2298 = &SOUND_SetVolumeForChannel; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2299 = &SOUND_TogglePauseAll; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2300 = &SOUND_UpdateEnvironmentAmbience; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2284 = &SOUND_IsDirectSoundAvailable_For3DSoundItem; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2285 = &SOUND_IsEaxAvailable_ForEaxItem; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2286 = &SOUND_CalculateAngle1; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2287 = &SOUND_CalculateAngle2; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2288 = &SOUND_CalculatePanning; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2289 = &SOUND_StopById; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2290 = static_cast<void (__fastcall *)(int32_t)>(&SOUND_FadeOutMusic); }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2291 = &SOUND_StopMusic; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2292 = &SOUND_SetLeftVolume; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2293 = &SOUND_SetRightVolume; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2294 = &SOUND_DebugPrintChannels; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2295 = &SOUND_ShutdownSystem; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2296 = &SoundChaosDebug; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2297 = &SOUND_ToggleSoundMixerBinary; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2298 = &SOUND_CycleSoundMixerMode; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2299 = &SOUND_PlayFootstepSound; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2300 = &Unreferenced_004e41e0; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2301 = &Unreferenced_004e4200; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2302 = &Unreferenced_004e4220; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2303 = &SOUND_SetVolumeForChannel; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2304 = &SOUND_TogglePauseAll; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2305 = &SOUND_UpdateEnvironmentAmbience; }
 
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_IsDirectSoundAvailable_For3DSoundItem", ::D2Client::Sound::d2lua_ov_2279, "n");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_IsEaxAvailable_ForEaxItem", ::D2Client::Sound::d2lua_ov_2280, "n");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_CalculateAngle1", ::D2Client::Sound::d2lua_ov_2281, "nnn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_CalculateAngle2", ::D2Client::Sound::d2lua_ov_2282, "nnn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_CalculatePanning", ::D2Client::Sound::d2lua_ov_2283, "nnnn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_StopById", ::D2Client::Sound::d2lua_ov_2284, "vn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_FadeOutMusic", ::D2Client::Sound::d2lua_ov_2285, "vn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_StopMusic", ::D2Client::Sound::d2lua_ov_2286, "v");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_SetLeftVolume", ::D2Client::Sound::d2lua_ov_2287, "vnn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_SetRightVolume", ::D2Client::Sound::d2lua_ov_2288, "vnn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_DebugPrintChannels", ::D2Client::Sound::d2lua_ov_2289, "v");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_ShutdownSystem", ::D2Client::Sound::d2lua_ov_2290, "v");
-D2LUA_OV_CHECK("D2Client.Sound.SoundChaosDebug", ::D2Client::Sound::d2lua_ov_2291, "v");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_ToggleSoundMixerBinary", ::D2Client::Sound::d2lua_ov_2292, "vpp");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_CycleSoundMixerMode", ::D2Client::Sound::d2lua_ov_2293, "vpp");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_PlayFootstepSound", ::D2Client::Sound::d2lua_ov_2294, "nnnn");
-D2LUA_OV_CHECK("D2Client.Sound.Unreferenced_004e41e0", ::D2Client::Sound::d2lua_ov_2295, "n");
-D2LUA_OV_CHECK("D2Client.Sound.Unreferenced_004e4200", ::D2Client::Sound::d2lua_ov_2296, "n");
-D2LUA_OV_CHECK("D2Client.Sound.Unreferenced_004e4220", ::D2Client::Sound::d2lua_ov_2297, "v");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_SetVolumeForChannel", ::D2Client::Sound::d2lua_ov_2298, "vn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_TogglePauseAll", ::D2Client::Sound::d2lua_ov_2299, "v");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_UpdateEnvironmentAmbience", ::D2Client::Sound::d2lua_ov_2300, "vn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_IsDirectSoundAvailable_For3DSoundItem", ::D2Client::Sound::d2lua_ov_2284, "n");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_IsEaxAvailable_ForEaxItem", ::D2Client::Sound::d2lua_ov_2285, "n");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_CalculateAngle1", ::D2Client::Sound::d2lua_ov_2286, "nnn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_CalculateAngle2", ::D2Client::Sound::d2lua_ov_2287, "nnn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_CalculatePanning", ::D2Client::Sound::d2lua_ov_2288, "nnnn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_StopById", ::D2Client::Sound::d2lua_ov_2289, "vn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_FadeOutMusic", ::D2Client::Sound::d2lua_ov_2290, "vn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_StopMusic", ::D2Client::Sound::d2lua_ov_2291, "v");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_SetLeftVolume", ::D2Client::Sound::d2lua_ov_2292, "vnn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_SetRightVolume", ::D2Client::Sound::d2lua_ov_2293, "vnn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_DebugPrintChannels", ::D2Client::Sound::d2lua_ov_2294, "v");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_ShutdownSystem", ::D2Client::Sound::d2lua_ov_2295, "v");
+D2LUA_OV_CHECK("D2Client.Sound.SoundChaosDebug", ::D2Client::Sound::d2lua_ov_2296, "v");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_ToggleSoundMixerBinary", ::D2Client::Sound::d2lua_ov_2297, "n");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_CycleSoundMixerMode", ::D2Client::Sound::d2lua_ov_2298, "n");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_PlayFootstepSound", ::D2Client::Sound::d2lua_ov_2299, "nnnn");
+D2LUA_OV_CHECK("D2Client.Sound.Unreferenced_004e41e0", ::D2Client::Sound::d2lua_ov_2300, "n");
+D2LUA_OV_CHECK("D2Client.Sound.Unreferenced_004e4200", ::D2Client::Sound::d2lua_ov_2301, "n");
+D2LUA_OV_CHECK("D2Client.Sound.Unreferenced_004e4220", ::D2Client::Sound::d2lua_ov_2302, "v");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_SetVolumeForChannel", ::D2Client::Sound::d2lua_ov_2303, "vn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_TogglePauseAll", ::D2Client::Sound::d2lua_ov_2304, "v");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_UpdateEnvironmentAmbience", ::D2Client::Sound::d2lua_ov_2305, "vn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2279, "D2Client.Sound.SOUND_IsDirectSoundAvailable_For3DSoundItem", ::D2Client::Sound::d2lua_ov_2279, 4, "n", ""),
-    D2LUA_OV(2280, "D2Client.Sound.SOUND_IsEaxAvailable_ForEaxItem", ::D2Client::Sound::d2lua_ov_2280, 4, "n", ""),
-    D2LUA_OV(2281, "D2Client.Sound.SOUND_CalculateAngle1", ::D2Client::Sound::d2lua_ov_2281, 4, "nnn", ""),
-    D2LUA_OV(2282, "D2Client.Sound.SOUND_CalculateAngle2", ::D2Client::Sound::d2lua_ov_2282, 4, "nnn", ""),
-    D2LUA_OV(2283, "D2Client.Sound.SOUND_CalculatePanning", ::D2Client::Sound::d2lua_ov_2283, 4, "nnnn", ""),
-    D2LUA_OV(2284, "D2Client.Sound.SOUND_StopById", ::D2Client::Sound::d2lua_ov_2284, 4, "vn", ""),
-    D2LUA_OV(2285, "D2Client.Sound.SOUND_FadeOutMusic", ::D2Client::Sound::d2lua_ov_2285, 4, "vn", ""),
-    D2LUA_OV(2286, "D2Client.Sound.SOUND_StopMusic", ::D2Client::Sound::d2lua_ov_2286, 4, "v", ""),
-    D2LUA_OV(2287, "D2Client.Sound.SOUND_SetLeftVolume", ::D2Client::Sound::d2lua_ov_2287, 4, "vnn", ""),
-    D2LUA_OV(2288, "D2Client.Sound.SOUND_SetRightVolume", ::D2Client::Sound::d2lua_ov_2288, 4, "vnn", ""),
-    D2LUA_OV(2289, "D2Client.Sound.SOUND_DebugPrintChannels", ::D2Client::Sound::d2lua_ov_2289, 4, "v", ""),
-    D2LUA_OV(2290, "D2Client.Sound.SOUND_ShutdownSystem", ::D2Client::Sound::d2lua_ov_2290, 4, "v", ""),
-    D2LUA_OV(2291, "D2Client.Sound.SoundChaosDebug", ::D2Client::Sound::d2lua_ov_2291, 4, "v", ""),
-    D2LUA_OV(2292, "D2Client.Sound.SOUND_ToggleSoundMixerBinary", ::D2Client::Sound::d2lua_ov_2292, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2293, "D2Client.Sound.SOUND_CycleSoundMixerMode", ::D2Client::Sound::d2lua_ov_2293, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2294, "D2Client.Sound.SOUND_PlayFootstepSound", ::D2Client::Sound::d2lua_ov_2294, 4, "nnnn", ""),
-    D2LUA_OV(2295, "D2Client.Sound.Unreferenced_004e41e0", ::D2Client::Sound::d2lua_ov_2295, 4, "n", ""),
-    D2LUA_OV(2296, "D2Client.Sound.Unreferenced_004e4200", ::D2Client::Sound::d2lua_ov_2296, 4, "n", ""),
-    D2LUA_OV(2297, "D2Client.Sound.Unreferenced_004e4220", ::D2Client::Sound::d2lua_ov_2297, 4, "v", ""),
-    D2LUA_OV(2298, "D2Client.Sound.SOUND_SetVolumeForChannel", ::D2Client::Sound::d2lua_ov_2298, 4, "vn", ""),
-    D2LUA_OV(2299, "D2Client.Sound.SOUND_TogglePauseAll", ::D2Client::Sound::d2lua_ov_2299, 4, "v", ""),
-    D2LUA_OV(2300, "D2Client.Sound.SOUND_UpdateEnvironmentAmbience", ::D2Client::Sound::d2lua_ov_2300, 4, "vn", ""),
+    D2LUA_OV(2284, "D2Client.Sound.SOUND_IsDirectSoundAvailable_For3DSoundItem", ::D2Client::Sound::d2lua_ov_2284, 4, "n", ""),
+    D2LUA_OV(2285, "D2Client.Sound.SOUND_IsEaxAvailable_ForEaxItem", ::D2Client::Sound::d2lua_ov_2285, 4, "n", ""),
+    D2LUA_OV(2286, "D2Client.Sound.SOUND_CalculateAngle1", ::D2Client::Sound::d2lua_ov_2286, 4, "nnn", ""),
+    D2LUA_OV(2287, "D2Client.Sound.SOUND_CalculateAngle2", ::D2Client::Sound::d2lua_ov_2287, 4, "nnn", ""),
+    D2LUA_OV(2288, "D2Client.Sound.SOUND_CalculatePanning", ::D2Client::Sound::d2lua_ov_2288, 4, "nnnn", ""),
+    D2LUA_OV(2289, "D2Client.Sound.SOUND_StopById", ::D2Client::Sound::d2lua_ov_2289, 4, "vn", ""),
+    D2LUA_OV(2290, "D2Client.Sound.SOUND_FadeOutMusic", ::D2Client::Sound::d2lua_ov_2290, 4, "vn", ""),
+    D2LUA_OV(2291, "D2Client.Sound.SOUND_StopMusic", ::D2Client::Sound::d2lua_ov_2291, 4, "v", ""),
+    D2LUA_OV(2292, "D2Client.Sound.SOUND_SetLeftVolume", ::D2Client::Sound::d2lua_ov_2292, 4, "vnn", ""),
+    D2LUA_OV(2293, "D2Client.Sound.SOUND_SetRightVolume", ::D2Client::Sound::d2lua_ov_2293, 4, "vnn", ""),
+    D2LUA_OV(2294, "D2Client.Sound.SOUND_DebugPrintChannels", ::D2Client::Sound::d2lua_ov_2294, 4, "v", ""),
+    D2LUA_OV(2295, "D2Client.Sound.SOUND_ShutdownSystem", ::D2Client::Sound::d2lua_ov_2295, 4, "v", ""),
+    D2LUA_OV(2296, "D2Client.Sound.SoundChaosDebug", ::D2Client::Sound::d2lua_ov_2296, 4, "v", ""),
+    D2LUA_OV(2297, "D2Client.Sound.SOUND_ToggleSoundMixerBinary", ::D2Client::Sound::d2lua_ov_2297, 4, "n", ""),
+    D2LUA_OV(2298, "D2Client.Sound.SOUND_CycleSoundMixerMode", ::D2Client::Sound::d2lua_ov_2298, 4, "n", ""),
+    D2LUA_OV(2299, "D2Client.Sound.SOUND_PlayFootstepSound", ::D2Client::Sound::d2lua_ov_2299, 4, "nnnn", ""),
+    D2LUA_OV(2300, "D2Client.Sound.Unreferenced_004e41e0", ::D2Client::Sound::d2lua_ov_2300, 4, "n", ""),
+    D2LUA_OV(2301, "D2Client.Sound.Unreferenced_004e4200", ::D2Client::Sound::d2lua_ov_2301, 4, "n", ""),
+    D2LUA_OV(2302, "D2Client.Sound.Unreferenced_004e4220", ::D2Client::Sound::d2lua_ov_2302, 4, "v", ""),
+    D2LUA_OV(2303, "D2Client.Sound.SOUND_SetVolumeForChannel", ::D2Client::Sound::d2lua_ov_2303, 4, "vn", ""),
+    D2LUA_OV(2304, "D2Client.Sound.SOUND_TogglePauseAll", ::D2Client::Sound::d2lua_ov_2304, 4, "v", ""),
+    D2LUA_OV(2305, "D2Client.Sound.SOUND_UpdateEnvironmentAmbience", ::D2Client::Sound::d2lua_ov_2305, 4, "vn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Sound_Sound = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

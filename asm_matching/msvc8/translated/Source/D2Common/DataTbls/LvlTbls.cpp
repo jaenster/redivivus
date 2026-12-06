@@ -90,6 +90,11 @@ static D2AutoMapLvlTbls * pAutoMapLvlTbls = 0; D2_STATIC_GUARD(pAutoMapLvlTbls, 
 
 namespace D2Common { namespace DATATBLS { namespace LvlTbls {
 
+// The number of LvlPrest.txt records. 0061c530 has no callers.
+int Unreferenced_0061c530() {
+    return ITEMS::Items::sgptDataTable->nTxtLvlPrestSize;
+}
+
 // Builds the 142-column field-descriptor table for Levels.txt (palette/act/teleport flags, monster levels and densities per difficulty, object groups/probabilities, the mon/nmon/umon/cmon spawn lists and their counts, themes, sound env, waypoint, and the LevelName/LevelWarp/EntryFile strings) and compiles it into sgtDataTable.pTxtLevels via CompileTxt (row stride 0x220). Halts via Fog ErrorManager if more than 0x3ff levels. Post-compile per level row: converts LevelName/LevelWarp keys to wide strings via the string table, and counts the populated entries in the mon/nmon/umon lists (terminated by a negative id, max 0x19), storing the three counts in bytes preceding the mon array. __fastcall, pMemory = data-table pool. Called once at data-table load.
 // 1.14d mac: 00144de6
 void __fastcall TXT_AllocTxt_levels(D2PoolManagerStrc * pMemory) {

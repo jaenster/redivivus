@@ -1100,7 +1100,7 @@ eD2ServerIncomingStatus __fastcall SERVER_InteractOrPick(D2UnitStrc * pUnit, eD2
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2bf);
           exit(-1);
         }
-        if (pObject->eAnimMode.eObjectMode > eD2ObjectAnimMode_ns::Special5) {
+        if ((int)pObject->eAnimMode.eObjectMode >= 8) {
           return SERVERSTATUS_BAD_PARAMS;
         }
         if (D2Common::Collision::GetDistanceBetweenUnits(pUnit, pObject) > 0x32) {
@@ -3006,27 +3006,26 @@ eD2ServerIncomingStatus __fastcall SCMD_0x20_UseItemAtLocation(::SGAMEDATA * pGa
       return SERVERSTATUS_BAD_PARAMS;
     }
 
+    DWORD dwItemGUID = pPacket->dwItemGUID;
     int32_t nX = pPacket->nX;
-    DWORD nItemGid = pPacket->dwItemGUID;
     int32_t nY = pPacket->nY;
-    eD2ServerIncomingStatus eStack_8 = IsPlayerTheOwner(pGame, pUnit, nItemGid);
-    if (eStack_8 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eStack_8;
+    eD2ServerIncomingStatus eStatus = IsPlayerTheOwner(pGame, pUnit, dwItemGUID);
+    if (eStatus != SERVERSTATUS_OK) {
+      return eStatus;
     }
 
-    eStack_8 = CheckIfCoordsAreInRange(pUnit, 0x32, (uint16_t)nX, (uint16_t)nY);
-    if (eStack_8 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eStack_8;
+    eStatus = CheckIfCoordsAreInRange(pUnit, 0x32, (uint16_t)nX, (uint16_t)nY);
+    if (eStatus != SERVERSTATUS_OK) {
+      return eStatus;
     }
 
-    BOOL nUseResult = ITEMS::ItemMode::SpecialItemsBonuses(pGame, pUnit, nItemGid, nX, nY, (BOOL*)&eStack_8);
-    if (!nUseResult && eStack_8 != SERVERSTATUS_OK) {
-      UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGid);
-      return SERVERSTATUS_BAD_PARAMS;
+    BOOL bFailed = 0;
+    if (ITEMS::ItemMode::SpecialItemsBonuses(pGame, pUnit, dwItemGUID, nX, nY, &bFailed) || !bFailed) {
+      return SERVERSTATUS_OK;
     }
 
-    eStack_8 = SERVERSTATUS_OK;
-    return (eD2ServerIncomingStatus)eStack_8;
+    UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
+    return SERVERSTATUS_BAD_PARAMS;
 }
 
 // C->S 0x27 Apply Scroll to Item (9B). Packet: [op:1][itemGUID:u32][scrollGUID:u32]. Identify scroll on item, or merge stackables.
@@ -4624,7 +4623,8 @@ static int32_t __stdcall MERC_CanEquipItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGa
       bCanEquip = TRUE;
     }
 
-    switch (D2Common::Units::GetClassIdInline(pUnit)) {
+    const uint32_t nMercClassId = D2Common::Units::GetClassIdInline(pUnit);
+    switch (nMercClassId) {
       case 0x10f:
         if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Bow)) {
           bCanEquip = TRUE;
@@ -4638,7 +4638,9 @@ static int32_t __stdcall MERC_CanEquipItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGa
         break;
 
       case 0x167:
-        if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Shield) || D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Sword) && !D2Common::ITEMS::Items::IsTwoHanded(pUnit2)) {
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Shield)) {
+          bCanEquip = TRUE;
+        } else if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Sword) && !D2Common::ITEMS::Items::IsTwoHanded(pUnit2)) {
           bCanEquip = TRUE;
         }
         break;

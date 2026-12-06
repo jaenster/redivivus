@@ -377,7 +377,6 @@ void __fastcall SMEM_FreeHeap(D2FogHeapDescStrc * * ppListHead) {
 static void SMEM_FreeHeapBlock(D2FogHeapBlockHdrStrc * pwBlock, D2FogHeapDescStrc * nHeap) {
     D2FogHeapBlockHdrStrc* pBlockEnd;
     int nDataSize;
-    int iVar1;
     intptr_t nAllocDataPtr;
     if (pwBlock->byFlags & 4) {
       nAllocDataPtr = *(intptr_t*)(pwBlock + 1);
@@ -389,10 +388,9 @@ static void SMEM_FreeHeapBlock(D2FogHeapBlockHdrStrc * pwBlock, D2FogHeapDescStr
         nDataSize = 0;
       }
     } else {
-      iVar1 = (uint32_t)pwBlock->wBlockSize - (uint32_t)pwBlock->byPadding;
-      nDataSize = iVar1 - 8;
+      nDataSize = pwBlock->wBlockSize - pwBlock->byPadding - 8;
       if (pwBlock->byFlags & 1) {
-        nDataSize = iVar1 - 10;
+        nDataSize -= 2;
       }
     }
 
@@ -427,7 +425,20 @@ static void SMEM_FreeHeapBlock(D2FogHeapBlockHdrStrc * pwBlock, D2FogHeapDescStr
     }
 
     nHeap->pWriteCursor = nHeap->pDataStart;
-    memset(nHeap->aFreeBins, 0, sizeof(nHeap->aFreeBins));
+#if D2_ARCH_X64 || D2_ARCH_ARM64
+    D2SMemLink* ppFreeBins = nHeap->aFreeBins;
+#else
+    D2FogHeapBlockHdrStrc** ppFreeBins = nHeap->aFreeBins;
+#endif
+    ppFreeBins[0] = 0;
+    ppFreeBins[1] = 0;
+    ppFreeBins[2] = 0;
+    ppFreeBins[3] = 0;
+    ppFreeBins[4] = 0;
+    ppFreeBins[5] = 0;
+    ppFreeBins[6] = 0;
+    ppFreeBins[7] = 0;
+    ppFreeBins[8] = 0;
     nHeap->nFragCount = 0;
     if (nHeap->nHash >= 0x80000000) {
       return;
@@ -452,7 +463,7 @@ static void SMemGetBlockDataAndSize(D2FogHeapBlockHdrStrc * pwBlockHdr, uint8_t 
     *pnOutDataSize = static_cast<int>(pwBlockHdr->wBlockSize) - *pnOutHeaderSize;
 }
 
-static BOOL SMEM_GrowCommitSize(int32_t nTargetOffset, D2FogHeapDescStrc * pHeap) {
+static BOOL SMEM_GrowCommitSize(D2FogHeapDescStrc * pHeap, int32_t nTargetOffset) {
     uint32_t dwSize = nTargetOffset - pHeap->nCommitted;
     if (pHeap->nPageAlignMask - 1 & dwSize) {
       dwSize += pHeap->nPageAlignMask - (pHeap->nPageAlignMask - 1 & dwSize);
@@ -711,7 +722,7 @@ static int32_t __stdcall SMemReallocInPlace(D2FogHeapBlockHdrStrc * pBlock, int3
           if (nEnd > pHeap->nReserved) {
             return 0;
           }
-          if (!SMEM_GrowCommitSize(nEnd, pHeap)) {
+          if (!SMEM_GrowCommitSize(pHeap, nEnd)) {
             return 0;
           }
         }
@@ -791,9 +802,13 @@ int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_
 #if D2_ARCH_X86
     D2_CHECKS_BEGIN;
     D2_CHECK(nHeapId);
+    D2_CHECKS_ASSUME_(nHeapId);
     D2_CHECK(ppOutBlock);
+    D2_CHECKS_ASSUME_(ppOutBlock);
     D2_CHECK(pnInfo);
+    D2_CHECKS_ASSUME_(pnInfo);
     D2_CHECK(*pnInfo == sizeof(SMemBlockDetailsStrc));
+    D2_CHECKS_ASSUME_(*pnInfo == sizeof(SMemBlockDetailsStrc));
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
 
     SMemZero(pnInfo + 1, *pnInfo - offsetof(SMemBlockDetailsStrc, pBlock));
@@ -1255,10 +1270,11 @@ static uint32_t * __stdcall SMEM_AllocateHeapBlock(D2FogHeapDescStrc * pHeap, ui
           }
           nThreshold += 4;
         }
-        ppBinSlot = &pFreeBlock->uLink.pNextFree;
 #if D2_ARCH_X64 || D2_ARCH_ARM64
+        ppBinSlot = &pFreeBlock->uLink.pNextFree;
         pFreeBlock = (D2FogHeapBlockHdrStrc*)SMEM_BlockFromLink(pHeap, *ppBinSlot);
 #else
+        ppBinSlot = &(*ppBinSlot)->uLink.pNextFree;
         pFreeBlock = *ppBinSlot;
 #endif
       } while (pFreeBlock);
@@ -1296,7 +1312,7 @@ static uint32_t * __stdcall SMEM_AllocateHeapBlock(D2FogHeapDescStrc * pHeap, ui
         ppWriteCursor = &pHeap->pWriteCursor;
         nNeededTotal = (char*)pHeap->pWriteCursor - (char*)pHeap + nTotalSize;
       }
-      if (nNeededTotal > pHeap->nCommitted && !SMEM_GrowCommitSize(nNeededTotal, pHeap)) {
+      if (nNeededTotal > pHeap->nCommitted && !SMEM_GrowCommitSize(pHeap, nNeededTotal)) {
         return nullptr;
       }
 
@@ -1347,10 +1363,11 @@ static uint32_t * __stdcall SMEM_AllocateHeapBlock(D2FogHeapDescStrc * pHeap, ui
       D2FogLargeBlockHdrStrc* pLargeHeader = (D2FogLargeBlockHdrStrc*)((char*)pPage + nPageOffset);
       pLargeHeader->nSize = nSize;
       pLargeHeader->pAllocBlock = pAllocBlock;
-      pLargeHeader->tHdr.wBlockSize = (uint16_t)((nSize + 0xffff) >> 0x10);
-      pLargeHeader->tHdr.byPadding = 0;
-      pLargeHeader->tHdr.byFlags = 0xc;
-      pLargeHeader->tHdr.uLink.dwHeapSignature = pHeap->dwSignature;
+      D2FogHeapBlockHdrStrc* pLargeBlockHdr = &pLargeHeader->tHdr;
+      pLargeBlockHdr->wBlockSize = (uint16_t)((nSize + 0xffff) >> 0x10);
+      pLargeBlockHdr->byPadding = 0;
+      pLargeBlockHdr->byFlags = 0xc;
+      pLargeBlockHdr->uLink.dwHeapSignature = pHeap->dwSignature;
       ++pLargeHeader;
       *(D2FogLargeBlockHdrStrc**)(pAllocBlock + 1) = pLargeHeader;
       pHeap->nLargeBytes += nSize;

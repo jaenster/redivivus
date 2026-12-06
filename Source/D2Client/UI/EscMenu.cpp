@@ -15080,7 +15080,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00'
         },
         /* .fpVisibilityCheck = */ &D2Client::Sound::SOUND_IsDirectSoundAvailable_For3DSoundItem,
-        /* .fpClickCallback = */ &D2Client::Sound::SOUND_ToggleSoundMixerBinary,
+        /* .fpClickCallback = */ &D2Client::Sound::SOUND_ToggleSoundMixerBinary_For3DSoundItem,
         /* .fpInitCallback = */ &D2Client::UI::EscMenu::ESCMENU_Init3DSoundItem,
         /* .fpDrawCallback = */ &D2Client::UI::EscMenu::ESCMENU_Init3DSoundItem,
         /* .nSubImageCount = */ 0x2,
@@ -16404,7 +16404,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00'
         },
         /* .fpVisibilityCheck = */ &D2Client::Sound::SOUND_IsEaxAvailable_ForEaxItem,
-        /* .fpClickCallback = */ &D2Client::Sound::SOUND_CycleSoundMixerMode,
+        /* .fpClickCallback = */ &D2Client::Sound::SOUND_CycleSoundMixerMode_ForEaxItem,
         /* .fpInitCallback = */ &D2Client::UI::EscMenu::ESCMENU_InitEaxSoundItem,
         /* .fpDrawCallback = */ &D2Client::UI::EscMenu::ESCMENU_InitEaxSoundItem,
         /* .nSubImageCount = */ 0x2,

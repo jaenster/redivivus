@@ -54,6 +54,21 @@
       ]
     },
     {
+      "name": "Unreferenced_00437a60",
+      "address": "00437a60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00437a60"
+        }
+      ],
+      "namespace": "D2Launch::CharSel",
+      "calledFunctions": [
+        "Unreferenced_00437a60"
+      ],
+      "paramStorage": []
+    },
+    {
       "name": "CHARSEL_GetCachedRealmData",
       "address": "00437a70",
       "lines": [

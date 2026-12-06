@@ -626,226 +626,153 @@ BOOL __stdcall SErrDestroy() {
 // @oracle Storm 1.10b PPC export SErrDisplayError, code vector 10015f80 (from the TVector export block at 100cbe6c).
 // @oracle-basis Callee set, near-identical across the two builds and unique in both: GetModuleFileName, memset, FindFirstFile, FindClose, SStrCopy, SStrChrR, LoadString, SStrLen, OutputDebugString, SStrPrintf/wsprintf, IsWindow, IsWindowVisible, MessageBox, the error critical-section pair, SErrGetErrorStr, and the process-exit tail (ExitProcess on PPC / TerminateProcess here). Arity 6 = 6. It is the largest function of the module in both builds (2384 B PPC / 1198 B here). Nine callers spanning SMem, SFile and SSystem, which is the profile of Storm's central error reporter.
 int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t nTraceFlags, char * pCustomMsg, int32_t nMessageFlags, UINT nExitCode) {
-    // Frame slots -2396..-8 are ONE object: &nMsgBoxFlags is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint32_t nMsgBoxFlags;
-      char* pCustomMsgPtr;
-      char* pStackTracePtr;
-      _WIN32_FIND_DATAA findData;
-      char aDemangledSymbol[256];
-      char szFullMessage[1024];
-      char szModuleFile[260];
-      char szModuleName[260];
-      char szErrorText[256];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 2388, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    LPSTR* ppFormat;
-    uint32_t nLen;
-    HWND hWnd;
-    BOOL bIsWindow;
-    DWORD dwVersion;
-    uint32_t nCallbackNode;
-    StormSErrHandlerNode* pCallbackNode;
-    int32_t nErrStringIndex;
-    int nResult;
-    LPDWORD lpExitCode;
-    uint32_t nErrorCodeArg;
-    int32_t nMaxCopyLen;
-    char* pStackTraceArg;
-    __frame0.pStackTracePtr = pStackTrace;
-    __frame0.pCustomMsgPtr = pCustomMsg;
-    if (gbSSystemShutdownInProgress || gbSSystemErrorDialogActive) {
+    if (gbSSystemShutdownInProgress) {
+      return 0;
+    }
+
+    if (gbSSystemErrorDialogActive) {
       return 0;
     }
 
     gbSSystemErrorDialogActive = 1;
     SERR_InternalEnterCriticalSection();
-    /* DWORD nSize for GetModuleFileNameA */ /* LPSTR lpFilename for GetModuleFileNameA */ /* HMODULE hModule for GetModuleFileNameA */ __frame0.szModuleFile[0] = '\0';
-    __frame0.szModuleName[0] = '\0';
-    GetModuleFileNameA((HMODULE)0x0, __frame0.szModuleFile, 0x104);
-    SMem::SMemZero(&__frame0.findData, sizeof(__frame0.findData));
-    HANDLE hFindHandle;
-    hFindHandle = FindFirstFileA(__frame0.szModuleFile, &__frame0.findData);
-    if (hFindHandle) {
-      /* HANDLE hFindFile for FindClose */ FindClose(hFindHandle);
-    }
-
-    SSTR::SStrCopy(__frame0.szModuleName, __frame0.findData.cFileName, 0x104);
-    char* pCustomMsgArg;
-    pCustomMsgArg = SSTR::SStrChrR(__frame0.szModuleName, '.');
-    if (pCustomMsgArg) {
-      pCustomMsgArg = SSTR::SStrChrR(__frame0.szModuleName, '.');
-      *pCustomMsgArg = '\0';
-    }
-
-    __frame0.szErrorText[0] = '\0';
-    SErrGetErrorStr(nErrorCode, __frame0.szErrorText, 0x100);
-    if (__frame0.szErrorText[0] == '\0') {
-      nCallbackNode = (uint16_t)nErrorCode;
-      nErrorCodeArg = nErrorCode;
-      ppFormat = SERR_GetString(0);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(__frame0.szErrorText, (LPCSTR)ppFormat, nCallbackNode, nErrorCodeArg);
-      pStackTrace = __frame0.pStackTracePtr;
-    }
-
-    __frame0.pStackTracePtr = pStackTrace;
-    if (pStackTrace) {
-      __frame0.pStackTracePtr = pStackTrace;
-      if (*pStackTrace != '\0' && (nTraceFlags == -2 || (__frame0.pStackTracePtr = pStackTrace , nTraceFlags == -3))) {
-        __frame0.pStackTracePtr = pStackTrace;
-        bIsWindow = SERR_UndecorateObjectName(pStackTrace, __frame0.aDemangledSymbol, 0x100);
-        if (bIsWindow) {
-          __frame0.pStackTracePtr = __frame0.aDemangledSymbol;
-        }
+    char szModuleFile[MAX_PATH];
+    char szModuleName[MAX_PATH];
+    szModuleFile[0] = '\0';
+    szModuleName[0] = '\0';
+    GetModuleFileNameA(nullptr, szModuleFile, sizeof(szModuleFile));
+    {
+      _WIN32_FIND_DATAA findData;
+      SMem::SMemZero(&findData, sizeof(findData));
+      HANDLE hFind = FindFirstFileA(szModuleFile, &findData);
+      if (hFind) {
+        FindClose(hFind);
       }
+
+      SSTR::SStrCopy(szModuleName, findData.cFileName, sizeof(szModuleName));
     }
 
-    pCustomMsgArg = __frame0.szFullMessage;
-    if (__frame0.pStackTracePtr) {
-      nErrorCodeArg = SSTR::SStrCopy(pCustomMsgArg, __frame0.pStackTracePtr, 0x7fffffff);
-      pCustomMsgArg = __frame0.szFullMessage + nErrorCodeArg;
+    if (SSTR::SStrChrR(szModuleName, '.')) {
+      *SSTR::SStrChrR(szModuleName, '.') = '\0';
     }
+
+    char szErrorText[256];
+    szErrorText[0] = '\0';
+    SErrGetErrorStr(nErrorCode, szErrorText, sizeof(szErrorText));
+    if (!szErrorText[0]) {
+      wsprintfA(szErrorText, (LPCSTR)SERR_GetString(0), (uint16_t)nErrorCode, nErrorCode);
+    }
+
+    char* szObjectName = pStackTrace;
+    char szDemangled[256];
+    if (szObjectName && *szObjectName && (nTraceFlags == -2 || nTraceFlags == -3) && SERR_UndecorateObjectName(szObjectName, szDemangled, sizeof(szDemangled))) {
+      szObjectName = szDemangled;
+    }
+
+    char szFullMessage[1024];
+    char* pWrite = szFullMessage;
+    if (szObjectName) {
+      pWrite += SSTR::SStrCopy(pWrite, szObjectName, 0x7fffffff);
+    }
+
     if (nTraceFlags > 0) {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(pCustomMsgArg, "(%u)", nTraceFlags);
-      nLen = SSTR::SStrLen(pCustomMsgArg);
-      pCustomMsgArg += nLen;
+      wsprintfA(pWrite, "(%u)", nTraceFlags);
+      pWrite += SSTR::SStrLen(pWrite);
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(pCustomMsgArg, " : error %u: ", (uint16_t)nErrorCode);
-    nErrorCodeArg = SSTR::SStrLen(pCustomMsgArg);
-    SSTR::SStrCopy(pCustomMsgArg + nErrorCodeArg, __frame0.szErrorText, 0x7fffffff);
-    /* LPCSTR lpOutputString for OutputDebugStringA */ OutputDebugStringA(__frame0.szFullMessage);
-    char* pStringArg;
-    pStringArg = __frame0.szErrorText;
-    ppFormat = SERR_GetString(1);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(__frame0.szFullMessage, (LPCSTR)ppFormat, pStringArg);
-    nErrorCodeArg = SSTR::SStrLen(__frame0.szFullMessage);
-    pStringArg = __frame0.szModuleFile;
-    LPSTR pWriteMsg;
-    pWriteMsg = __frame0.szFullMessage + nErrorCodeArg;
-    ppFormat = SERR_GetString(2);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(pWriteMsg, (LPCSTR)ppFormat, pStringArg);
-    nErrorCodeArg = SSTR::SStrLen(pWriteMsg);
-    pWriteMsg += nErrorCodeArg;
-    if (__frame0.pStackTracePtr && *__frame0.pStackTracePtr != '\0') {
+    wsprintfA(pWrite, " : error %u: ", (uint16_t)nErrorCode);
+    pWrite += SSTR::SStrLen(pWrite);
+    SSTR::SStrCopy(pWrite, szErrorText, 0x7fffffff);
+    OutputDebugStringA(szFullMessage);
+    wsprintfA(szFullMessage, (LPCSTR)SERR_GetString(1), szErrorText);
+    pWrite = szFullMessage + SSTR::SStrLen(szFullMessage);
+    wsprintfA(pWrite, (LPCSTR)SERR_GetString(2), szModuleFile);
+    pWrite += SSTR::SStrLen(pWrite);
+    if (szObjectName && *szObjectName) {
       switch (nTraceFlags) {
         case -1:
-          pStackTraceArg = __frame0.pStackTracePtr;
-        ppFormat = SERR_GetString(4);
-        /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(pWriteMsg, (LPCSTR)ppFormat, pStackTraceArg);
-        break;
+          wsprintfA(pWrite, (LPCSTR)SERR_GetString(4), szObjectName);
+          break;
         case -2:
-          pStackTraceArg = __frame0.pStackTracePtr;
-        ppFormat = SERR_GetString(5);
-        /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(pWriteMsg, (LPCSTR)ppFormat, pStackTraceArg);
-        break;
+          wsprintfA(pWrite, (LPCSTR)SERR_GetString(5), szObjectName);
+          break;
         case -3:
-          pStackTraceArg = __frame0.pStackTracePtr;
-        ppFormat = SERR_GetString(6);
-        /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(pWriteMsg, (LPCSTR)ppFormat, pStackTraceArg);
-        break;
+          wsprintfA(pWrite, (LPCSTR)SERR_GetString(6), szObjectName);
+          break;
         case -4:
-          pStackTraceArg = __frame0.pStackTracePtr;
-        ppFormat = SERR_GetString(0xb);
-        /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(pWriteMsg, (LPCSTR)ppFormat, pStackTraceArg);
-        break;
+          wsprintfA(pWrite, (LPCSTR)SERR_GetString(11), szObjectName);
+          break;
         default:
-          pStackTraceArg = __frame0.pStackTracePtr;
-        nErrStringIndex = nTraceFlags;
-        ppFormat = SERR_GetString(3);
-        /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(pWriteMsg, (LPCSTR)ppFormat, pStackTraceArg, nErrStringIndex);
+          wsprintfA(pWrite, (LPCSTR)SERR_GetString(3), szObjectName, nTraceFlags);
+          break;
       }
 
-      nErrorCodeArg = SSTR::SStrLen(pWriteMsg);
-      pWriteMsg += nErrorCodeArg;
+      pWrite += SSTR::SStrLen(pWrite);
     }
 
-    pCustomMsgArg = __frame0.pCustomMsgPtr;
     if (nErrorCode == 0x85100000) {
-      if (!__frame0.pCustomMsgPtr) {
-        pCustomMsgArg = "";
-      }
-
-      nErrStringIndex = 7;
+      wsprintfA(pWrite, (LPCSTR)SERR_GetString(7), pCustomMsg ? pCustomMsg : "");
     } else {
-      if (!__frame0.pCustomMsgPtr) {
-        pCustomMsgArg = "";
-      }
-
-      nErrStringIndex = 8;
+      wsprintfA(pWrite, (LPCSTR)SERR_GetString(8), pCustomMsg ? pCustomMsg : "");
     }
 
-    ppFormat = SERR_GetString(nErrStringIndex);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(pWriteMsg, (LPCSTR)ppFormat, pCustomMsgArg);
-    nErrorCodeArg = SSTR::SStrLen(pWriteMsg);
-    nMaxCopyLen = 0x7fffffff;
-    ppFormat = SERR_GetString(nMessageFlags ? 10 : 9);
-    SSTR::SStrCopy(pWriteMsg + nErrorCodeArg, (char*)ppFormat, nMaxCopyLen);
+    pWrite += SSTR::SStrLen(pWrite);
+    if (nMessageFlags) {
+      SSTR::SStrCopy(pWrite, (char*)SERR_GetString(10), 0x7fffffff);
+    } else {
+      SSTR::SStrCopy(pWrite, (char*)SERR_GetString(9), 0x7fffffff);
+    }
+
     if (pfnBlizzardErrorCallback) {
-      pCustomMsgArg = __frame0.pStackTracePtr;
-      if (!__frame0.pStackTracePtr) {
-        pCustomMsgArg = "";
-      }
-
-      SSTR::SStrPrintf(__frame0.findData.cFileName + 0x10, 0x104, "%s %s:%i", __frame0.szErrorText, pCustomMsgArg, nTraceFlags);
-      (*pfnBlizzardErrorCallback)(__frame0.findData.cFileName + 0x10, __frame0.szFullMessage, nullptr, 0, nTraceFlags, false);
+      char szSummary[MAX_PATH];
+      SSTR::SStrPrintf(szSummary, sizeof(szSummary), "%s %s:%i", szErrorText, szObjectName ? szObjectName : "", nTraceFlags);
+      (*pfnBlizzardErrorCallback)(szSummary, szFullMessage, nullptr, 0, nTraceFlags, false);
     }
 
-    nResult = 7;
-    __frame0.nMsgBoxFlags = (nMessageFlags != 0 ? 0x3U : 0x1U) | 0x52010;
-    for (pCallbackNode = (StormSErrHandlerNode*)(gnStormErrorCallbackCount.head.pNext <= 0 ? 0 : gnStormErrorCallbackCount.head.pNext); 0 < (intptr_t)pCallbackNode; pCallbackNode = pCallbackNode->pNext) {
-      pCustomMsgArg = __frame0.pCustomMsgPtr;
-      if (!__frame0.pCustomMsgPtr) {
-        pCustomMsgArg = "";
-      }
+    UINT uMsgBoxFlags = (nMessageFlags ? MB_YESNOCANCEL : MB_OKCANCEL) | 0x52010;
+    int nResult = IDNO;
+    StormSErrHandlerNode* pHandler = (StormSErrHandlerNode*)(gnStormErrorCallbackCount.head.pNext <= 0 ? 0 : gnStormErrorCallbackCount.head.pNext);
+    for (;;) {
+      if ((intptr_t)pHandler <= 0) {
+        if (!pfnBlizzardErrorCallback) {
+          HWND hWnd = WindowHandle::WND_GetActiveWindow();
+          if (!IsWindow(hWnd) || !IsWindowVisible(hWnd)) {
+            hWnd = nullptr;
+          }
 
-      bIsWindow = pCallbackNode->pfnHandler(nErrorCode, __frame0.szErrorText, __frame0.pStackTracePtr, nTraceFlags, pCustomMsgArg);
-      if (!bIsWindow) {
-        goto continue_or_terminate;
-      }
-    }
-
-    if (!pfnBlizzardErrorCallback) {
-      hWnd = WindowHandle::WND_GetActiveWindow();
-      /* HWND hWnd for IsWindow */ bIsWindow = IsWindow(hWnd);
-      /* HWND hWnd for IsWindowVisible */ if (!bIsWindow || (bIsWindow = IsWindowVisible(hWnd) , !bIsWindow)) {
-        hWnd = (HWND)0x0;
-      }
-
-      /* UINT uType for MessageBoxA */ /* LPCSTR lpCaption for MessageBoxA */ /* LPCSTR lpText for MessageBoxA */ /* HWND hWnd for MessageBoxA */ nResult = MessageBoxA(hWnd, __frame0.szFullMessage, __frame0.szModuleName, __frame0.nMsgBoxFlags);
-    }
-
-    continue_or_terminate:
-    SERR_InternalLeaveCriticalSection();
-    if (nMessageFlags && nResult == 7) {
-      nResult = 1;
-    } else {
-      if (nResult == 2) {
-        SSystem::__break();
-      }
-
-      SSystem::SSYSTEM_SetShutdownFlag(1);
-      dwVersion = GetVersion();
-      if ((int)dwVersion < 0) {
-        lpExitCode = (LPDWORD)&__frame0.nMsgBoxFlags;
-        /* LPDWORD lpExitCode for GetExitCodeProcess */ hFindHandle = GetCurrentProcess();
-        /* HANDLE hProcess for GetExitCodeProcess */ bIsWindow = GetExitCodeProcess(hFindHandle, lpExitCode);
-        if (!bIsWindow || __frame0.nMsgBoxFlags == 0x103) {
-          /* UINT uExitCode for TerminateProcess */ hFindHandle = GetCurrentProcess();
-          /* HANDLE hProcess for TerminateProcess */ TerminateProcess(hFindHandle, nExitCode);
+          nResult = MessageBoxA(hWnd, szFullMessage, szModuleName, uMsgBoxFlags);
         }
-      } else {
-        /* UINT uExitCode for TerminateProcess */ hFindHandle = GetCurrentProcess();
-        /* HANDLE hProcess for TerminateProcess */ TerminateProcess(hFindHandle, nExitCode);
+
+        break;
       }
 
-      nResult = 0;
+      if (!pHandler->pfnHandler(nErrorCode, szErrorText, szObjectName, nTraceFlags, pCustomMsg ? pCustomMsg : (char*)"")) {
+        break;
+      }
+
+      pHandler = pHandler->pNext;
+    }
+
+    SERR_InternalLeaveCriticalSection();
+    if (nMessageFlags && nResult == IDNO) {
+      gbSSystemErrorDialogActive = 0;
+      return 1;
+    }
+
+    if (nResult == IDCANCEL) {
+      SSystem::__break();
+    }
+
+    SSystem::SSYSTEM_SetShutdownFlag(1);
+    {
+      DWORD dwExitCode;
+      if (!(GetVersion() & 0x80000000) || !GetExitCodeProcess(GetCurrentProcess(), &dwExitCode) || dwExitCode == STILL_ACTIVE) {
+        TerminateProcess(GetCurrentProcess(), nExitCode);
+      }
     }
 
     gbSSystemErrorDialogActive = 0;
-    return nResult;
+    return 0;
 }
 
 // @was SSYSTEM_DisplayErrorDialogFormatted (pass 6, 2026.08.28)

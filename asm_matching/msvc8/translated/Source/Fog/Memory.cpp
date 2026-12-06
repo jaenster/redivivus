@@ -22,17 +22,15 @@ static_assert(sizeof(void*) != 4 || sizeof(D2PoolBlockStrc) == 0x18, "malloc(...
 
 // The out-of-memory report prints the memory status as 64-bit values split into DWORD halves.
 // 32-bit: GlobalMemoryStatus, DWORD-sized fields, high half 0 (the 1.14d code).
-// 64-bit: SIZE_T fields would truncate, so GlobalMemoryStatusEx and both halves of each DWORDLONG.
+// 64-bit: SIZE_T fields would truncate, so GlobalMemoryStatusEx and each DWORDLONG whole.
 #if D2_ARCH_X86
 #define FOG_MEMORYSTATUS _MEMORYSTATUS
 #define FOG_GLOBALMEMORYSTATUS(s) GlobalMemoryStatus(&(s))
-#define FOG_MEMORYSTATUS_LO(s, f) (s).dw##f
-#define FOG_MEMORYSTATUS_HI(s, f) 0
+#define FOG_MEMORYSTATUS_VALUE(s, f) (s).dw##f
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
 #define FOG_MEMORYSTATUS MEMORYSTATUSEX
 #define FOG_GLOBALMEMORYSTATUS(s) ((s).dwLength = sizeof(s), GlobalMemoryStatusEx(&(s)))
-#define FOG_MEMORYSTATUS_LO(s, f) (uint32_t)((s).ull##f & 0xFFFFFFFFu)
-#define FOG_MEMORYSTATUS_HI(s, f) (uint32_t)((s).ull##f >> 32)
+#define FOG_MEMORYSTATUS_VALUE(s, f) (int64_t)(s).ull##f
 #else
 #error "Memory.cpp: no memory status query for this architecture"
 #endif
@@ -72,24 +70,25 @@ void OutOfMemoryHandler(char * format, ...) {
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "ERROR: Out of memory!");
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "%s", szMessage);
     /* LPMEMORYSTATUS lpBuffer for GlobalMemoryStatus */ FOG_GLOBALMEMORYSTATUS(memStatus);
-    char* szTotalPhys = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_LO(memStatus, TotalPhys), FOG_MEMORYSTATUS_HI(memStatus, TotalPhys));
+    char* szTotalPhys = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_VALUE(memStatus, TotalPhys));
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "total physical:     %s", szTotalPhys);
-    char* szAvailPhys = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_LO(memStatus, AvailPhys), FOG_MEMORYSTATUS_HI(memStatus, AvailPhys));
+    char* szAvailPhys = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_VALUE(memStatus, AvailPhys));
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "available physical: %s", szAvailPhys);
-    char* szTotalPage = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_LO(memStatus, TotalPageFile), FOG_MEMORYSTATUS_HI(memStatus, TotalPageFile));
+    char* szTotalPage = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_VALUE(memStatus, TotalPageFile));
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "total page:         %s", szTotalPage);
-    char* szAvailPage = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_LO(memStatus, AvailPageFile), FOG_MEMORYSTATUS_HI(memStatus, AvailPageFile));
+    char* szAvailPage = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_VALUE(memStatus, AvailPageFile));
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "available page:     %s", szAvailPage);
-    char* szTotalVirtual = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_LO(memStatus, TotalVirtual), FOG_MEMORYSTATUS_HI(memStatus, TotalVirtual));
+    char* szTotalVirtual = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_VALUE(memStatus, TotalVirtual));
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "total virtual:      %s", szTotalVirtual);
-    char* szAvailVirtual = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_LO(memStatus, AvailVirtual), FOG_MEMORYSTATUS_HI(memStatus, AvailVirtual));
+    char* szAvailVirtual = Src::String::FogString::SMemFormat64BitWithSeparators(szFormattedSize, 0x20, FOG_MEMORYSTATUS_VALUE(memStatus, AvailVirtual));
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "available virtual:  %s", szAvailVirtual);
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "");
 }
 #endif
 
 // The number of bits needed to hold nValue (0 for 0): BSR plus one.
-static inline uint32_t BitLength(uint32_t nValue) {
+// 00409000 is the out-of-line copy, with no callers; ComputeSizeClassIndex expands it.
+D2_INLINE uint32_t __fastcall BitLength(uint32_t nValue) {
     if (!nValue) {
       return 0;
     }
@@ -283,52 +282,45 @@ static void __stdcall InsertBlockIntoSortedArray(D2PoolBlockStrc * pBlock, D2Poo
 }
 
 static void __stdcall RemoveBlockFromSortedArray(D2PoolBlockStrc * pBlock, D2PoolManagerStrc * nManager) {
-    uint8_t* nKey;
-    D2PoolBlockEntryStrc* pArrayElem = nManager->pBlocks;
-    CRITICAL_SECTION* lpCriticalSection = &nManager->pSync;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
-    uint32_t nCount = nManager->nBlocks;
+    D2PoolBlockEntryStrc* pSortedArray = nManager->pBlocks;
+    CRITICAL_SECTION* pSync = &nManager->pSync;
+    EnterCriticalSection(pSync);
+    int nCount = nManager->nBlocks;
+    BYTE* pCommit = pBlock->pCommit;
     int nLow = 0;
-    uint32_t nHigh = nCount;
-    if ((int)nCount > 0) {
-      uint32_t nMid;
-      do {
-        nMid = ((int)(nHigh - nLow) >> 1) + nLow;
-        nKey = (uint8_t*)pArrayElem[nMid].pCommit;
-        if (pBlock->pCommit > nKey) {
-          nLow = nMid + 1;
-          nMid = nHigh;
-        } else if (nKey <= pBlock->pCommit) {
-          if ((int)nMid < (int)(nCount - 1)) {
-            pArrayElem += nMid;
-            memmove(pArrayElem, pArrayElem + 1, (nCount - nMid) * sizeof(D2PoolBlockEntryStrc) - sizeof(D2PoolBlockEntryStrc));
-          }
-
-          nManager->nBlocks--;
-          nManager->dwMemory += -(((pBlock->pPool->nBlocks + 0x1f) >> 5) * 4 + 0x18) - pBlock->pPool->nSize;
-          if ((int)(nManager->nBlocks + 0x40) < (int)nManager->nTotalBlocks) {
-            nCount = nManager->nTotalBlocks - 0x20;
-            nManager->nTotalBlocks = nCount;
-            pArrayElem = (D2PoolBlockEntryStrc*)realloc(nManager->pBlocks, nCount * sizeof(D2PoolBlockEntryStrc));
-            nManager->pBlocks = pArrayElem;
-            if (!pArrayElem) {
-#if defined(_WIN32)
-              OutOfMemoryHandler("(1) Pool Blocks overflowed at %d", nManager->nTotalBlocks);
-#endif
-              Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x2b4);
-              exit(-1);
-            }
-          }
-
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
-          return;
+    int nHigh = nCount;
+    while (nLow < nHigh) {
+      int nMid = ((nHigh - nLow) >> 1) + nLow;
+      BYTE* pMidCommit = (BYTE*)pSortedArray[nMid].pCommit;
+      if (pCommit > pMidCommit) {
+        nLow = nMid + 1;
+      } else if (pCommit < pMidCommit) {
+        nHigh = nMid;
+      } else {
+        if (nMid < nCount - 1) {
+          memmove(pSortedArray + nMid, pSortedArray + nMid + 1, (nCount - nMid - 1) * sizeof(D2PoolBlockEntryStrc));
         }
 
-        nHigh = nMid;
-      } while (nLow < (int)nMid);
+        nManager->nBlocks--;
+        nManager->dwMemory -= pBlock->pPool->nSize + 0x18 + ((pBlock->pPool->nBlocks + 0x1f) >> 5) * 4;
+        if ((int)nManager->nBlocks + 0x40 < (int)nManager->nTotalBlocks) {
+          nManager->nTotalBlocks -= 0x20;
+          nManager->pBlocks = (D2PoolBlockEntryStrc*)realloc(nManager->pBlocks, nManager->nTotalBlocks * sizeof(D2PoolBlockEntryStrc));
+          if (!nManager->pBlocks) {
+#if defined(_WIN32)
+            OutOfMemoryHandler("(1) Pool Blocks overflowed at %d", nManager->nTotalBlocks);
+#endif
+            Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x2b4);
+            exit(-1);
+          }
+        }
+
+        LeaveCriticalSection(pSync);
+        return;
+      }
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
+    LeaveCriticalSection(pSync);
     Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x2bf);
     exit(-1);
 }

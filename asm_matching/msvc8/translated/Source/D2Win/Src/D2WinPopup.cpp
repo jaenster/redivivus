@@ -37,7 +37,7 @@ typedef BOOL (__fastcall *Draw)(D2ControlStrc * pControl);
 typedef BOOL (__fastcall *DrawEx)(D2ControlStrc * pControl);
 #endif
 
-static ::D2WinPopup * gpD2WinPopupControl = 0; D2_STATIC_GUARD(gpD2WinPopupControl, "gpD2WinPopupControl");
+::D2WinPopup * gpD2WinPopupControl = 0; D2_GLOBAL_GUARD(gpD2WinPopupControl, "gpD2WinPopupControl");
 
 namespace D2Win { namespace Src { namespace D2WinPopup {
 
@@ -73,28 +73,20 @@ BOOL __stdcall D2WINPOPUP_IsActiveAndVisible() {
 
 // Adds a message entry to the popup. Validates message count (max 8), copies 132-byte message data into next slot, calculates text width using font 1, updates popup width/height. Returns TRUE on success.
 BOOL __stdcall D2WINPOPUP_AddMessage(D2WinPopupEntry * pEntry) {
-    int32_t nLine;
     ::D2WinPopup* pPopup = gpD2WinPopupControl;
-    if (gpD2WinPopupControl->sControl.neD2FormType != FORM_Popup) {
+    if (pPopup->sControl.neD2FormType != FORM_Popup) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x74);
       exit(-1);
     }
-    if (gpD2WinPopupControl->nMessageCount >= 8) {
+    if (pPopup->nMessageCount >= 8) {
       return 0;
     }
 
-    D2WinPopupEntry* pMsgSrc = pEntry;
-    D2WinPopupEntry* pMsgDst = gpD2WinPopupControl->wszMessages + gpD2WinPopupControl->nMessageCount;
-    *pMsgDst = *pMsgSrc;
+    pPopup->wszMessages[pPopup->nMessageCount] = *pEntry;
     D2WinFont::SetAndReturnLastFont(1);
-    nLine = D2WinFont::DRAW_text0(pEntry->wszText);
-    int nCopyCount = pPopup->sControl.dwSizeX;
-    if (nCopyCount > nLine) {
-      nLine = nCopyCount;
-    }
-
+    int32_t nWidth = D2WinFont::DRAW_text0(pEntry->wszText);
+    pPopup->sControl.dwSizeX = pPopup->sControl.dwSizeX > nWidth ? pPopup->sControl.dwSizeX : nWidth;
     pPopup->nMessageCount++;
-    pPopup->sControl.dwSizeX = nLine;
     pPopup->sControl.dwSizeY = pPopup->nMessageCount * 0x14;
     return 1;
 }

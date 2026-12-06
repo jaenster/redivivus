@@ -247,6 +247,16 @@ using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimModeInline;
 
+// The spawn room's coord list MONSTER_SetSpawnCoordList stored on a monster, or null.
+// 005dc360 is the out-of-line copy, with no callers; MONSTERAI_FindBestTarget expands it.
+D2_INLINE D2RoomCoordListStrc * __fastcall MONSTER_GetSpawnCoordList(D2UnitStrc * pUnit) {
+    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+      return (D2RoomCoordListStrc*)pUnit->pUnitData.pUnitDataMonster->pVision;
+    }
+
+    return nullptr;
+}
+
 // Computes the weighted Chebyshev distance between two units, supporting both dynamic-path (moving) and static-path (object/warp) unit types. Reads X/Y coords via path accessors, takes abs(dx) and abs(dy), subtracts pUnit's size in both axes (clamped to 0), then returns (max + 2*min) / 2 — the standard D2 diagonal-weighted tile metric. Used by monster AI to range-check targets.
 // 1.14d mac: 001a5190 D2Game::Monster::AI::GetDistance
 int32_t __fastcall GetDistance(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
@@ -922,8 +932,9 @@ static D2UnitStrc * __stdcall ForEachCallType2(::SGAMEDATA * pGame, D2MonsterAiP
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppRoomList, (int*)&nRoomCount);
     for (nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
       bIsTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(ppRoomList[nRoomIndex]);
-      if (!bIsTown && ppRoomList[nRoomIndex]->nClientsCount) {
-        for (pOther = ppRoomList[nRoomIndex]->pUnitList; pOther; pOther = pOther->pRoomNext) {
+      D2RoomStrc* pAdjRoom = ppRoomList[nRoomIndex];
+      if (!bIsTown && pAdjRoom->nClientsCount) {
+        for (pOther = pAdjRoom->pUnitList; pOther; pOther = pOther->pRoomNext) {
           nCallbackResult = (*pFunc)(pGame, pUnit, pOther, pParams);
           if (nCallbackResult) {
             return nCallbackResult;
@@ -1027,33 +1038,32 @@ D2UnitStrc * __fastcall ForEach(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Monst
     D2UnitStrc* nForEachResult;
     D2UnitStrc* uVar1;
     int nType = MonsterAiForEachTable[nParamValue].value;
-    fpMonsterAiForEach pFunc = MonsterAiForEachTable[nParamValue].pCallBack;
-    if (!pFunc) {
-      pFunc = pBackupFunc;
-      if (!pBackupFunc) {
-        return 0;
-      }
+    if (MonsterAiForEachTable[nParamValue].pCallBack) {
+      pBackupFunc = MonsterAiForEachTable[nParamValue].pCallBack;
+    }
+    if (!pBackupFunc) {
+      return 0;
     }
 
     switch (nType) {
       case 1:
         {
-          uVar1 = ForEachCallType1(pGame, pUnit, pParams, pFunc);
+          uVar1 = ForEachCallType1(pGame, pUnit, pParams, pBackupFunc);
           return uVar1;
         }
       case 2:
         {
-          uVar1 = ForEachCallType2(pGame, pParams, pFunc, pUnit);
+          uVar1 = ForEachCallType2(pGame, pParams, pBackupFunc, pUnit);
           return uVar1;
         }
       case 3:
         {
-          uVar1 = ForEachCallType3(pUnit, pGame, pParams, pFunc);
+          uVar1 = ForEachCallType3(pUnit, pGame, pParams, pBackupFunc);
           return uVar1;
         }
       default:
         {
-          nForEachResult = ForEachCallOther(pGame, pParams, pFunc, pUnit);
+          nForEachResult = ForEachCallOther(pGame, pParams, pBackupFunc, pUnit);
           return nForEachResult;
         }
     }
@@ -1493,11 +1503,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc
       } else {
         bNeedLOS = (int32_t)!((uint8_t)pMonsterAiGeneral->nAiFlags >> 3 & 1);
         if ((GetTypeInline(pUnit)) == UNIT_MONSTER) {
-          if (pUnit->pUnitData.pUnitDataMonster) {
-            pbVision = (D2RoomCoordListStrc*)pUnit->pUnitData.pUnitDataMonster->pVision;
-          } else {
-            pbVision = nullptr;
-          }
+          pbVision = MONSTER_GetSpawnCoordList(pUnit);
           if (bNeedLOS && pbVision) {
             nLastAttackerFlag = pbVision->nRoomActive;
             bNeedLOS = (int32_t)!nLastAttackerFlag;

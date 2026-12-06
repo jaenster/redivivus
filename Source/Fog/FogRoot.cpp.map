@@ -26,31 +26,6 @@
       "dh": "79239757"
     },
     {
-      "name": "BitScanReverse",
-      "address": "00409000",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00409000"
-        }
-      ],
-      "namespace": "Fog",
-      "calledFunctions": [
-        "BitScanReverse"
-      ],
-      "usedTypes": [
-        "int32_t",
-        "uint32_t"
-      ],
-      "dh": "0595ff27",
-      "paramStorage": [
-        [
-          "dwBits",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
       "name": "Return_Unref_00409c70",
       "address": "00409c70",
       "lines": [

@@ -4,6 +4,26 @@
   "file": "Source/D2Game/Player/PlayerIntro.cpp",
   "functions": [
     {
+      "name": "PLAYERINTRO_GetNPCBitIndex",
+      "address": "00572330",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00572330"
+        }
+      ],
+      "namespace": "D2Game::PLAYER::PlayerIntro",
+      "calledFunctions": [
+        "PLAYERINTRO_GetNPCBitIndex"
+      ],
+      "paramStorage": [
+        [
+          "nMonStatsId",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "PLAYER_SetSpokenWithNPC",
       "address": "00572360",
       "lines": [

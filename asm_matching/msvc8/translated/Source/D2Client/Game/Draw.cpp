@@ -348,4 +348,246 @@ static int32_t * __stdcall DRAW_GetIntensityTableForMode(int * pnTableMode, int3
 
 static void * keep_004dedb0 = (0 ? (DRAW_GetIntensityTableForMode(*(int * *)0, *(int32_t *)0, *(int * *)0), (void *)0) : (void *)0);
 
+// Client-side render pass: iterates the under-floor wall-tile node list in a Wall2 cell, expires fade transitions whose timer has elapsed, then draws each visible tile (flag mask 0x1c000 set, 0x408 clear) via D2GFX_DrawWallTile or D2GFX_DrawTransWallTile depending on alpha. Samples DRAW_CoordIsInCoord for per-light RGBA values and fills a local D2GfxLightStrc array. Accounts for perspective vs. isometric screen-coordinate calculation.
+static void __stdcall WALL2_DrawUnderFloorTiles(D2GameViewStrc * pViewData, D2Wall2CellStrc * pWall2Cell) {
+    if (!pWall2Cell->pUnderFloorList) {
+      return;
+    }
+
+    const int nBorderType = UI::Path::DRAW_GetTypeOfBorder();
+    const int bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    const uint32_t dwTickCount = GetTickCount();
+    for (D2Wall2DrawEntryStrc* pEntry = pWall2Cell->pUnderFloorList; pEntry; pEntry = pEntry->pNext) {
+      D2DrlgTileDataStrc* pTileData = (D2DrlgTileDataStrc*)pEntry->pData;
+      if ((pTileData->nTransitionFlags & 4) && dwTickCount >= (uint32_t)pTileData->nFadeEndTime) {
+        pTileData->nTransitionFlags &= ~4;
+        pTileData->nFlags |= 8;
+      }
+      if (pTileData->nFlags & 0x408) {
+        continue;
+      }
+      if (!(pTileData->nFlags & 0x1c000)) {
+        continue;
+      }
+
+      const int nDirection = pTileData->pTileLibraryEntry->nDirection;
+      const uint32_t nLightCount = gnIntensityTableModes[nDirection];
+      int32_t* pOffsets;
+      if (pTileData->nTransitionFlags & 1) {
+        pOffsets = &aIntensityTable_Mode1[nDirection * 12];
+      } else {
+        pOffsets = &aIntensityTable_Mode0[nDirection * 12];
+      }
+      D2GfxLightStrc aLights[8];
+      for (uint32_t i = 0; i < nLightCount; i++) {
+        uint8_t nIntensity;
+        uint8_t nRed;
+        uint8_t nGreen;
+        uint8_t nBlue;
+        View::DRAW_CoordIsInCoord(pEntry->nX + 8 * pOffsets[i * 2], pEntry->nY + 8 * pOffsets[i * 2 + 1], &nIntensity, &nRed, &nGreen, &nBlue);
+        nIntensity = nIntensity > 0 ? nIntensity : 0;
+        aLights[i] = (nBlue << 24) | (nGreen << 16) | (nRed << 8) | nIntensity;
+      }
+
+      const uint8_t nAlpha = pTileData->nCurrentAlpha;
+      int nScreenX;
+      int nScreenY;
+      if (bPerspective) {
+        nScreenX = pEntry->nX;
+        nScreenY = pEntry->nY;
+      } else {
+        nScreenX = pViewData->pView.left - pViewData->nCenterX + pTileData->nScreenX;
+        nScreenY = pTileData->nScreenY - pViewData->nCenterY + pViewData->pView.top;
+      }
+      BOOL bDrawn;
+      if (nAlpha != 0xff) {
+        bDrawn = D2gfx::D2GFX::D2GFX_DrawTransWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, aLights, nBorderType, nAlpha);
+      } else {
+        bDrawn = D2gfx::D2GFX::D2GFX_DrawWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, aLights, nBorderType);
+      }
+      if (bDrawn) {
+        pTileData->nFlags |= 0x20000;
+      }
+    }
+}
+
+// 1.14d mac: 00062b96
+D2_INLINE void __stdcall WALL2_DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Cell, uint32_t eRenderPass, D2GameViewStrc * pCameraView) {
+    const int nBorderType = UI::Path::DRAW_GetTypeOfBorder();
+    const int bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    const int nEngine = Rendering::GetCurrentEngine();
+    const uint32_t dwTickCount = GetTickCount();
+    const BOOL bIs3DEngine = nEngine >= 4;
+    if (eRenderPass != 0 && eRenderPass != 1) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf3);
+      exit(-1);
+    }
+
+    for (D2Wall2DrawEntryStrc* pEntry = pWall2Cell->pWallList; pEntry; pEntry = pEntry->pNext) {
+      D2DrlgTileDataStrc* pTileData = (D2DrlgTileDataStrc*)pEntry->pData;
+      if (pTileData->nTileType == 0xf) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf9);
+        exit(-1);
+      }
+
+      if (pTileData->nTransitionFlags & 2) {
+        if (bIs3DEngine && dwTickCount < (uint32_t)pTileData->nFadeEndTime) {
+          pTileData->nCurrentAlpha = pTileData->nAlphaStart + (int)((pTileData->nAlphaEnd - pTileData->nAlphaStart) * (dwTickCount - pTileData->nFadeEndTime + 500)) / 500;
+        } else {
+          pTileData->nCurrentAlpha = pTileData->nAlphaEnd;
+          pTileData->nTransitionFlags &= ~2;
+        }
+        if (!pTileData->nCurrentAlpha) {
+          pTileData->nFlags |= 0x400;
+        } else {
+          pTileData->nFlags &= ~0x400;
+        }
+      }
+      if ((pTileData->nTransitionFlags & 4) && dwTickCount >= (uint32_t)pTileData->nFadeEndTime) {
+        pTileData->nTransitionFlags &= ~4;
+        pTileData->nFlags |= 8;
+      }
+      if (pTileData->nFlags & 0x408) {
+        continue;
+      }
+      if (eRenderPass == ((pTileData->nFlags & 0x1c000) != 0)) {
+        continue;
+      }
+
+      const int nDirection = pTileData->pTileLibraryEntry->nDirection;
+      const uint32_t nLightCount = gnIntensityTableModes[nDirection];
+      int32_t* pOffsets;
+      if (pTileData->nTransitionFlags & 1) {
+        pOffsets = &aIntensityTable_Mode1[nDirection * 12];
+      } else {
+        pOffsets = &aIntensityTable_Mode0[nDirection * 12];
+      }
+      D2GfxLightStrc aLights[8];
+      for (uint32_t i = 0; i < nLightCount; i++) {
+        uint8_t nIntensity;
+        uint8_t nRed;
+        uint8_t nGreen;
+        uint8_t nBlue;
+        View::DRAW_CoordIsInCoord(pEntry->nX + 8 * pOffsets[i * 2], pEntry->nY + 8 * pOffsets[i * 2 + 1], &nIntensity, &nRed, &nGreen, &nBlue);
+        nIntensity = nIntensity > 0 ? nIntensity : 0;
+        aLights[i] = (nBlue << 24) | (nGreen << 16) | (nRed << 8) | nIntensity;
+      }
+
+      const uint8_t nAlpha = pTileData->nCurrentAlpha;
+      int nScreenX;
+      int nScreenY;
+      if (bPerspective) {
+        nScreenX = pEntry->nX;
+        nScreenY = pEntry->nY;
+      } else {
+        nScreenX = pCameraView->pView.left - pCameraView->nCenterX + pTileData->nScreenX;
+        nScreenY = pTileData->nScreenY - pCameraView->nCenterY + pCameraView->pView.top;
+      }
+      BOOL bDrawn;
+      if (nAlpha != 0xff) {
+        bDrawn = D2gfx::D2GFX::D2GFX_DrawTransWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, aLights, nBorderType, nAlpha);
+      } else {
+        bDrawn = D2gfx::D2GFX::D2GFX_DrawWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, aLights, nBorderType);
+      }
+      if (bDrawn) {
+        pTileData->nFlags |= 0x20000;
+      }
+    }
+}
+
+// Per-frame world renderer for one game view: walks the Wall2 cell grid (nWall2GridDim^2 cells). For each cell it draws the wall-tile list, advancing each tile's fade animation (nCurrentAlpha interpolated between nAlphaStart/nAlphaEnd until nFadeEndTime, with the 3D-engine path), gathering per-tile light samples (DRAW_CoordIsInCoord into a D2GfxLightStrc[8]), computing screen coords (perspective vs ortho via the view center), and blitting via D2GFX_DrawWallTile or D2GFX_DrawTransWallTile depending on alpha. It then walks the cell's unit list and renders each unit through DRAW_WORLD_Unit with its sampled light color. Pure client draw; mutates only per-tile draw/state flags and alpha.
+void __fastcall dWallPass(D2GameViewStrc * pGameView) {
+    uint8_t byIntensity;
+    uint8_t byRed;
+    uint8_t byGreen;
+    uint8_t byBlue;
+    D2Wall2DrawEntryStrc* pUnitNode;
+    int nGridCount = pGameView->sWall2.nWall2GridDim;
+    nGridCount *= nGridCount;
+    if (!nGridCount) {
+      return;
+    }
+
+    D2Wall2CellStrc* pWall2Entry = pGameView->sWall2.pWall2;
+    do {
+      nGridCount--;
+      if (pWall2Entry->pWallList) {
+        WALL2_DrawWallTilesWithAlpha(pWall2Entry, 0, pGameView);
+      }
+
+      for (pUnitNode = pWall2Entry->pUnitBelowList; pUnitNode; pUnitNode = pUnitNode->pNext) {
+        View::DRAW_CoordIsInCoord(pUnitNode->nX, pUnitNode->nY, &byIntensity, &byRed, &byGreen, &byBlue);
+        Wall2::DRAW_WORLD_Unit((D2UnitStrc*)pUnitNode->pData, (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)byBlue << 8 | (uint16_t)(uint8_t)byGreen) << 8 | (uint32_t)(uint8_t)byRed) << 8 | (uint32_t)(uint8_t)byIntensity), 0);
+      }
+
+      pWall2Entry++;
+    } while (nGridCount);
+}
+
+void __fastcall DRAW_WORLD_UnderFloor(D2GameViewStrc * pGameView) {
+    int nGridCount = pGameView->sWall2.nWall2GridDim;
+    D2Wall2CellStrc* pWall2Entry = pGameView->sWall2.pWall2;
+    nGridCount *= nGridCount;
+    while (nGridCount) {
+      nGridCount--;
+      WALL2_DrawUnderFloorTiles(pGameView, pWall2Entry);
+      pWall2Entry++;
+    }
+}
+
+// Draws a shadow-pass node that is not a unit: a wall tile's shadow, or a unit's shadows.
+static inline void DRAW_DrawShadowNode(D2GameViewStrc * pGameView, D2Wall2DrawEntryStrc * pShadowNode, uint32_t nScreenPanels) {
+    uint32_t bIsPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    if (pShadowNode->dwType & 1) {
+      if (bIsPerspective) {
+        D2DrlgTileDataStrc* pWallTileEntry = (D2DrlgTileDataStrc*)pShadowNode->pData;
+        D2gfx::D2GFX::D2GFX_DrawShadowTile(pWallTileEntry->pTileLibraryEntry, pShadowNode->nX, pShadowNode->nY, 4, nScreenPanels);
+      } else {
+        D2DrlgTileDataStrc* pWallTileEntry = (D2DrlgTileDataStrc*)pShadowNode->pData;
+        D2gfx::D2GFX::D2GFX_DrawShadowTile(pWallTileEntry->pTileLibraryEntry, pGameView->pView.left - pGameView->nCenterX + pWallTileEntry->nScreenX, pWallTileEntry->nScreenY - pGameView->nCenterY + pGameView->pView.top, 4, nScreenPanels);
+      }
+    } else if (pShadowNode->dwType & 2) {
+      Engine::Gfx::DrawUnitShadows((D2UnitStrc*)pShadowNode->pData);
+    }
+}
+
+// Differs from its sibling dWallPass in: node list taken from cell+0x10 (dWallPass uses the third slot); the (*node & 3) == 0 test selecting
+// between light-sample -> DRAW_WORLD_Unit and the shadow-tile branch; and the trailing alpha wall-tile
+// call made with render pass constant 1 (dWallPass passes 0), guarded on the same cell slot. Cell
+// stride 0x24; grid loop is nWall2GridDim^2. In ViewDraw2 it is the call guarded by view flag bit 8.
+// @wasnamed DRAW_WORLD_Shadows
+// Iterates every Wall2 grid cell and renders all shadow-list nodes for that cell. For each node: if flags==0, samples lighting via DRAW_CoordIsInCoord and calls DRAW_WORLD_Unit; if flag bit 1 set, calls DrawUnitShadows; if flag bit 0 set and not perspective, calls D2GFX_DrawShadowTile with view-relative coords; if perspective, calls D2GFX_DrawShadowTile with raw node coords. After shadows, draws any alpha wall tiles for the cell.
+void __fastcall dShadowPass(D2GameViewStrc * pGameView) {
+    uint32_t nScreenPanels;
+    D2Wall2CellStrc* pWall2Entry;
+    uint8_t byIntensity;
+    uint8_t byRed;
+    uint8_t byGreen;
+    uint8_t byBlue;
+    D2Wall2DrawEntryStrc* pShadowNode;
+    int nGridCount = pGameView->sWall2.nWall2GridDim;
+    nGridCount *= nGridCount;
+    pWall2Entry = pGameView->sWall2.pWall2;
+    nScreenPanels = UI::Path::DRAW_GetTypeOfBorder();
+    while (nGridCount) {
+      nGridCount--;
+      for (pShadowNode = pWall2Entry->pShadowPassList; pShadowNode; pShadowNode = pShadowNode->pNext) {
+        if (!(pShadowNode->dwType & 3)) {
+          View::DRAW_CoordIsInCoord(pShadowNode->nX, pShadowNode->nY, &byIntensity, &byRed, &byGreen, &byBlue);
+          Wall2::DRAW_WORLD_Unit((D2UnitStrc*)pShadowNode->pData, (uint32_t)((uint32_t)((uint32_t)((uint32_t)(uint16_t)((uint16_t)(uint8_t)byBlue << 8 | (uint16_t)(uint8_t)byGreen) << 8 | (uint32_t)(uint8_t)byRed) & 0xffffffu) << 8 | (uint32_t)(uint8_t)byIntensity), 0);
+        } else {
+          DRAW_DrawShadowNode(pGameView, pShadowNode, nScreenPanels);
+        }
+      }
+
+      if (pWall2Entry->pWallList) {
+        WALL2_DrawWallTilesWithAlpha(pWall2Entry, 1, pGameView);
+      }
+
+      pWall2Entry++;
+    }
+}
+
+static void * keep_004df4b0 = (0 ? (DRAW_DrawShadowNode(*(D2GameViewStrc * *)0, *(D2Wall2DrawEntryStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
+
 }}} // namespace D2Client::GAME::Draw

@@ -193,37 +193,30 @@ void __fastcall SUBTILE_ConvertToIndexed(D2GroundSubTileStrc * pDstFrame, D2Grou
 }
 
 char * __stdcall SUBTILE_ConvertRGBToIndexed(char * pSrcRGBData, int nRGBDataSize, uint32_t dwColorKey, pfnRGBToPaletteIndex pfnGetPaletteIndex) {
-    uint8_t* pDstIdx;
-    uint8_t* pSrcRGB;
-    size_t nAllocSize = nRGBDataSize / 3;
-    uint8_t* pIndexedBuf = (uint8_t*)D2_ALLOC_AT(nAllocSize, ".\\SRC\\SubTile.cpp", 0xd8);
+    int nPixelCount = nRGBDataSize / 3;
+    uint8_t* pIndexedBuf = (uint8_t*)D2_ALLOC_AT(nPixelCount, ".\\SRC\\SubTile.cpp", 0xd8);
     if (!pIndexedBuf) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9);
       exit(-1);
     }
 
-    memset(pIndexedBuf, 0, nAllocSize);
-    nRGBDataSize = 0;
-    if ((int)nAllocSize > 0) {
-      uint8_t cIndexed;
-      pSrcRGB = (uint8_t*)(pSrcRGBData + 1);
-      pDstIdx = pIndexedBuf;
-      do {
-        if (pSrcRGB[-1] == (uint8_t)dwColorKey && *pSrcRGB == (uint8_t)(dwColorKey >> 8) && pSrcRGB[1] == *(uint8_t*)((char*)&dwColorKey + 2)) {
-          cIndexed = 0;
-        } else {
-          cIndexed = (*pfnGetPaletteIndex)(pSrcRGB[-1], *pSrcRGB, pSrcRGB[1]);
-          if (!cIndexed) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe4);
-            exit(-1);
-          }
+    memset(pIndexedBuf, 0, nPixelCount);
+    uint8_t* pDstIdx = pIndexedBuf;
+    uint8_t* pSrcRGB = (uint8_t*)pSrcRGBData;
+    for (int nPixel = 0; nPixel < nPixelCount; nPixel++) {
+      uint8_t nIndex;
+      if (pSrcRGB[0] == ((uint8_t*)&dwColorKey)[0] && pSrcRGB[1] == ((uint8_t*)&dwColorKey)[1] && pSrcRGB[2] == ((uint8_t*)&dwColorKey)[2]) {
+        nIndex = 0;
+      } else {
+        nIndex = (*pfnGetPaletteIndex)(pSrcRGB[0], pSrcRGB[1], pSrcRGB[2]);
+        if (!nIndex) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe4);
+          exit(-1);
         }
+      }
 
-        *pDstIdx = cIndexed;
-        nRGBDataSize++;
-        pDstIdx++;
-        pSrcRGB += 3;
-      } while (nRGBDataSize < (int)nAllocSize);
+      *pDstIdx++ = nIndex;
+      pSrcRGB += 3;
     }
 
     return (char*)pIndexedBuf;
@@ -457,6 +450,16 @@ void __fastcall CELCMP_CompressAllFramesWithColorKey(D2TileLibraryEntryStrc * pS
       } while (iFrame < pSrcCelFile->nSubTiles);
 
       return;
+    }
+}
+
+// Hands each of the 0x400 three-byte pixels of an uncompressed subtile to pfnVisit, packed as
+// (p[2] << 16) + (p[1] << 8) + p[0]. Unreferenced in 1.14d.
+void __fastcall Unreferenced_0060dc30(D2GroundSubTileStrc * pSubTile, void (__stdcall * pfnVisit)(uint32_t nColor)) {
+    uint8_t* pPixel = pSubTile->pPixelData;
+    for (int i = 0; i < 0x400; i++) {
+      pfnVisit((((pPixel[2] << 8) + pPixel[1]) << 8) + pPixel[0]);
+      pPixel += 3;
     }
 }
 

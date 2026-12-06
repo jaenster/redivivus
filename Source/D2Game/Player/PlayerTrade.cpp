@@ -53,6 +53,14 @@ typedef void (__fastcall *fpSUnitIterateCallback)(::SGAMEDATA * pGame, D2UnitStr
 
 namespace D2Game::PLAYER::PlayerTrade {
 
+// Sets a cube output item's class id when the item exists.
+// 00564cc0 is the out-of-line copy, with no callers; CUBE_GenerateOutput expands it.
+D2_INLINE void __fastcall PLAYERTRADE_SetItemClassId(D2UnitStrc * pItem, int nClassId) {
+    if (pItem) {
+      pItem->nClassId = nClassId;
+    }
+}
+
 // Object operate callback (fn index 32) for the player stash (class ID 0x10B). Validates that both the player and the stash object are in town, then sets the player's interact info to the stash GUID, sends trade-action packet 0x10 (open stash) to the client, and checks item levels. Returns 0 always.
 // @sourcefile .\PLAYER\PlrTrade.cpp
 // 1.14d mac: 0020db64
@@ -809,9 +817,7 @@ D2UnitStrc * __fastcall CUBE_GenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pU
         } else if (pOutput->nType == 0xfd) {
           nClassId = ITEM_SelectRandomItemClassByType(pGame, nItemLevel, (eD2ItemTypes)pOutput->nItemClassId);
         }
-        if (pItem) {
-          pItem->nClassId = nClassId;
-        }
+        PLAYERTRADE_SetItemClassId(pItem, nClassId);
 
         ITEMS::Items::Drop::ITEM_InitItemBaseStats(pGame, &pItem, nullptr, 0);
         apOutputItems[nOutput] = pItem;
@@ -2540,6 +2546,18 @@ void __fastcall PLRTRADE_ProcessTradeStateTick(::SGAMEDATA * pGame, D2UnitStrc *
         }
         return;
     }
+}
+
+// Copies pUnit's inventory for a trade, refreshes it, runs RemoveTradeItemMabye, frees the
+// copy again, rebuilds the book and scroll quantities and schedules a vendor refresh for the
+// next frame. Unreferenced in 1.14d.
+void __fastcall Unreferenced_00568d10(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    InitCopyInventoryForTrade(pGame, pUnit);
+    D2Common::Units::RefreshInventory(pUnit, 1);
+    RemoveTradeItemMabye(pGame, pUnit, 1);
+    PLRTRADE_FreeTradeCopyInventory(pGame, pUnit);
+    ITEMS::ItemMode::ITEMMODE_RebuildBookScrollSkillQuantities(pGame, pUnit);
+    GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_REFRESHVENDOR, pGame->dwGameFrame + 1, 0, 0);
 }
 
 static void * keep_005673a0 = (0 ? (PLAYERTRADE_WalkUidPairs(*(D2UnitStrc * *)0), (void *)0) : (void *)0);

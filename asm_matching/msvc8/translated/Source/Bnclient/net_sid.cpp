@@ -41,9 +41,6 @@ typedef LANGID (WINAPI *pfnGetSystemDefaultUILanguage)(void);
 #endif
 
 namespace Bnclient { namespace _net_sid {
-char * KeyClassic = 0; D2_GLOBAL_GUARD(KeyClassic, "Bnclient::_net_sid::KeyClassic");
-char * KeyExpansion = 0; D2_GLOBAL_GUARD(KeyExpansion, "Bnclient::_net_sid::KeyExpansion");
-char * KeyOwner = 0; D2_GLOBAL_GUARD(KeyOwner, "Bnclient::_net_sid::KeyOwner");
 
 // 1.14d mac: 00055ce0
 int __fastcall SID_GetState(intptr_t * pOutState) {
@@ -185,6 +182,34 @@ void __fastcall XSHA1(D2XSHA1Strc * pOutput, char * szInput, uint32_t nInputSize
     pOutput->h[2] = state.state.h[2];
     pOutput->h[3] = state.state.h[3];
     pOutput->h[4] = state.state.h[4];
+}
+
+// Whether a packet ends in nStrings NUL-terminated strings starting at nOffset, and nothing after them.
+// 00520a80 is the out-of-line copy, with no callers; NET_SID_CLIENT_Incoming_AuthInfo and
+// NET_SID_CLIENT_Incoming_AuthCheck expand it.
+static inline BOOL NET_SID_CLIENT_IsValidStringTail(const char * pPacket, uint32_t nOffset, uint32_t nPacketSize, uint32_t nStrings) {
+    if (nPacketSize < nOffset + nStrings) {
+      return FALSE;
+    }
+    if (!nStrings) {
+      return TRUE;
+    }
+    if (pPacket[nPacketSize - 1]) {
+      return FALSE;
+    }
+
+    uint32_t nNullCount = 0;
+    for (uint32_t i = nOffset; i < nPacketSize - 1; ++i) {
+      if (!pPacket[i]) {
+        ++nNullCount;
+      }
+    }
+
+    if (nNullCount != nStrings - 1) {
+      return FALSE;
+    }
+
+    return TRUE;
 }
 
 // 1.14d mac: 000512e8
@@ -605,25 +630,6 @@ BOOL __fastcall NET_SID_CLIENT_Incoming_NewsInfo(char * pBytes, uint32_t nSize) 
     return ::Bnclient::BnSend::NET_SID_CLIENT_Incoming0x46(pBytes, nSize);
 }
 
-static inline BOOL NET_SID_CLIENT_IsValidAuthInfo(const char* pPacket, uint32_t nPacketSize) {
-    if (nPacketSize < sizeof(SID_S2C_AuthInfo) + 1 || pPacket[nPacketSize - 1] != '\0') {
-      return FALSE;
-    }
-
-    int nNullCount = 0;
-    for (uint32_t i = offsetof(SID_S2C_AuthInfo, szArchiveFilename); i < nPacketSize - 1; i++) {
-      if (pPacket[i] == '\0') {
-        nNullCount++;
-      }
-    }
-
-    if (nNullCount != 1) {
-      return FALSE;
-    }
-
-    return TRUE;
-}
-
 // SID_AUTH_INFO (0x50) packet handler - Server sends version check challenge
 // Receives initial authentication information from Battle.net server including:
 // - Server token (4 bytes) for challenge-response authentication
@@ -635,7 +641,7 @@ static inline BOOL NET_SID_CLIENT_IsValidAuthInfo(const char* pPacket, uint32_t 
 // for version verification. Formula string drives the CheckRevision algorithm.
 // 1.14d mac: 00051c15
 BOOL __fastcall NET_SID_CLIENT_Incoming_AuthInfo(SID_S2C_AuthInfo * pPacketData, uint32_t nPacketSize) {
-    if (!NET_SID_CLIENT_IsValidAuthInfo((const char*)pPacketData, nPacketSize)) {
+    if (!NET_SID_CLIENT_IsValidStringTail((const char*)pPacketData, offsetof(SID_S2C_AuthInfo, szArchiveFilename), nPacketSize, 2)) {
       return 0;
     }
 
@@ -654,26 +660,6 @@ BOOL __fastcall NET_SID_CLIENT_Incoming_AuthInfo(SID_S2C_AuthInfo * pPacketData,
     return 1;
 }
 
-static inline BOOL NET_SID_CLIENT_IsValidAuthCheck(const char* pPacket, uint32_t nPacketSize) {
-    if (nPacketSize < offsetof(SID_S2C_AuthCheck, szAdditionalInfo) + 1) {
-      return FALSE;
-    }
-    if (pPacket[nPacketSize - 1]) {
-      return FALSE;
-    }
-
-    uint32_t nNullCount = 0;
-    for (uint32_t i = offsetof(SID_S2C_AuthCheck, szAdditionalInfo); i < nPacketSize - 1; ++i) {
-      if (!pPacket[i]) {
-        ++nNullCount;
-      }
-    }
-    if (nNullCount != 0) {
-      return FALSE;
-    }
-    return TRUE;
-}
-
 // SID_AUTH_CHECK (0x51) packet handler - Version and CD key validation result
 // Receives authentication check result from Battle.net after CheckRevision hash submission:
 // - Result code (4 bytes): Status bitfield combining version status and key status
@@ -684,7 +670,7 @@ static inline BOOL NET_SID_CLIENT_IsValidAuthCheck(const char* pPacket, uint32_t
 // Initiates MPQ patch download for upgrade paths or sets login state for authentication flow.
 // 1.14d mac: 00051d35
 BOOL __fastcall NET_SID_CLIENT_Incoming_AuthCheck(SID_S2C_AuthCheck * pPacketData, uint32_t nPacketSize) {
-    if (!NET_SID_CLIENT_IsValidAuthCheck((const char*)pPacketData, nPacketSize)) {
+    if (!NET_SID_CLIENT_IsValidStringTail((const char*)pPacketData, offsetof(SID_S2C_AuthCheck, szAdditionalInfo), nPacketSize, 1)) {
       Debug::DEBUG_Trace("INVALID: AuthCheck");
       return 0;
     }
@@ -1986,12 +1972,9 @@ void __fastcall NET_SID_CLIENT_GenerateRandomString(char * szOutBuf, int32_t nLe
     szOutBuf[nLength - 1] = '\0';
 }
 
-// 1.14d mac: 0005b455
-char * __stdcall NET_SID_CLIENT_GetCdKeyOwner() {
-    return KeyOwner;
-}
-
 static void * keep_00521b40 = (0 ? (NET_SID_GetTime32_00521b40(*(__time32_t * *)0), (void *)0) : (void *)0);
 static void * keep_00522bb0 = (0 ? (NET_SID_GetTime32_00522bb0(*(__time32_t * *)0), (void *)0) : (void *)0);
+
+static void * keep_00520a80 = (0 ? (NET_SID_CLIENT_IsValidStringTail(*(const char * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 }} // namespace Bnclient::_net_sid

@@ -462,119 +462,72 @@ static void __stdcall GAME_OnClientRoomChange(D2RoomStrc * pRoom, D2ClientStrc *
 
 // Inserts a player unit into a client's bounded nearest-units list kept sorted by Manhattan distance. Computes |nX-unitX|+|nY-unitY| using the unit's static (objects) or dynamic path position, then maintains an intrusive singly-linked sorted list of up to nMaxSlots entries (each entry = {pUnit, dist, nextLink}, head link at pSortList[2]; current count at pClient->nPacketBuffer+500). If full and the new unit is nearer than the farthest, evicts the tail; otherwise allocates the next free slot. Splices the entry into distance order and updates *ppnMaxDist (the running worst kept distance). Only acts on UNIT_PLAYER units. Custom calling convention: nX in EAX, pSortList in ESI, rest on stack.
 static void __stdcall CLIENT_AddUnitToProximitySortedList(int32_t nX, D2UnitStrc * pUnit, int32_t nY, int32_t * ppnMaxDist, D2ClientStrc * pClient, uint32_t nMaxSlots, D2UnitProximityNodeStrc * pNodes) {
-    int nDeltaX;
-    int nDeltaY;
-    uint32_t nSlotIdx;
-    uint32_t* pnCurSlotLink;
-    uint32_t* pnTailSlotLink;
-    if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER)) {
-      return;
-    }
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nDeltaX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nDeltaX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nDeltaX = 0;
-    }
-
-    nDeltaX = nX - nDeltaX;
-    if (nDeltaX < 0) {
-      nDeltaX = -nDeltaX;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nDeltaY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nDeltaY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nDeltaY = 0;
-    }
-
-    nDeltaY = nY - nDeltaY;
-    if (nDeltaY < 0) {
-      nDeltaY = -nDeltaY;
-    }
-
-    uint32_t pnManhattanDist = nDeltaX + nDeltaY;
-    if (!(pClient->nPacketBuffer.nCount < nMaxSlots || pnManhattanDist < (uint32_t)*ppnMaxDist)) {
+    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_PLAYER) {
       return;
     }
 
-    uint32_t nFreeSlot = pNodes->nNext;
+    const int nDeltaX = nX - D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    const int nAbsDeltaX = nDeltaX < 0 ? -nDeltaX : nDeltaX;
+    const int nDeltaY = nY - D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    const int nAbsDeltaY = nDeltaY < 0 ? -nDeltaY : nDeltaY;
+    const uint32_t nDistance = nAbsDeltaY + nAbsDeltaX;
+    if (pClient->nPacketBuffer.nCount >= nMaxSlots && nDistance >= (uint32_t)*ppnMaxDist) {
+      return;
+    }
+
     uint32_t nPrevSlot = 0;
-    D2UnitProximityNodeStrc* pPrevNode = pNodes;
-    while (true) {
-      if (!nFreeSlot) {
+    while (pNodes[nPrevSlot].nNext) {
+      if (nDistance <= pNodes[pNodes[nPrevSlot].nNext].nDistance) {
         break;
       }
-
-      nSlotIdx = pPrevNode->nNext;
-      if (pnManhattanDist <= pNodes[nSlotIdx].nDistance) {
-        break;
-      }
-
-      nFreeSlot = pNodes[nSlotIdx].nNext;
-      pPrevNode = pNodes + nSlotIdx;
-      nPrevSlot = nSlotIdx;
+      nPrevSlot = pNodes[nPrevSlot].nNext;
     }
 
-    nFreeSlot = pClient->nPacketBuffer.nCount;
-    if (nFreeSlot == nMaxSlots) {
-      pnTailSlotLink = &pNodes->nNext;
-      nSlotIdx = 0;
-      nFreeSlot = pNodes[pNodes->nNext].nNext;
-      while (nFreeSlot) {
-        nSlotIdx = *pnTailSlotLink;
-        pnTailSlotLink = &pNodes[nSlotIdx].nNext;
-        nFreeSlot = pNodes[*pnTailSlotLink].nNext;
+    uint32_t nNewSlot;
+    if (pClient->nPacketBuffer.nCount == nMaxSlots) {
+      uint32_t nLastSlot = 0;
+      if (pNodes[pNodes[0].nNext].nNext) {
+        uint32_t* pnLink = &pNodes[0].nNext;
+        do {
+          nLastSlot = *pnLink;
+          pnLink = &pNodes[nLastSlot].nNext;
+        } while (pNodes[pNodes[nLastSlot].nNext].nNext);
       }
 
-      nFreeSlot = pNodes[nSlotIdx].nNext;
-      if (pClient->nPacketBuffer.nCount && pnManhattanDist >= pNodes[nFreeSlot].nDistance) {
+      D2UnitProximityNodeStrc* pLastNode = &pNodes[nLastSlot];
+      nNewSlot = pLastNode->nNext;
+      if (pClient->nPacketBuffer.nCount && nDistance >= pNodes[nNewSlot].nDistance) {
         return;
       }
       if (pClient->nPacketBuffer.nCount == 1) {
-        *ppnMaxDist = pnManhattanDist;
-        pNodes[nSlotIdx].nNext = 0;
+        *ppnMaxDist = nDistance;
       } else {
-        *ppnMaxDist = pNodes[nSlotIdx].nDistance;
-        pNodes[nSlotIdx].nNext = 0;
+        *ppnMaxDist = pLastNode->nDistance;
       }
+      pLastNode->nNext = 0;
     } else {
-      pClient->nPacketBuffer.nCount = nFreeSlot + 1;
-    }
-    if (!nPrevSlot && pnManhattanDist < pNodes->nDistance) {
-      D2UnitProximityNodeStrc* pSlotEntry;
-      switch (pClient->nPacketBuffer.nCount) {
-        default:
-          {
-            pSlotEntry = &pNodes[nFreeSlot];
-            pSlotEntry->nNext = pNodes->nNext;
-            pSlotEntry->pUnit = pNodes->pUnit;
-            pSlotEntry->nDistance = pNodes->nDistance;
-          }
-        case 1:
-          {
-            pNodes->nNext = nFreeSlot;
-            nFreeSlot = 0;
-            break;
-          }
-      }
-    } else {
-      pNodes[nFreeSlot].nNext = pNodes[nPrevSlot].nNext;
-      pNodes[nPrevSlot].nNext = nFreeSlot;
+      nNewSlot = pClient->nPacketBuffer.nCount;
+      pClient->nPacketBuffer.nCount = nNewSlot + 1;
     }
 
-    pNodes[nFreeSlot].nDistance = pnManhattanDist;
-    pNodes[nFreeSlot].pUnit = pUnit;
-    if (pnManhattanDist <= (uint32_t)*ppnMaxDist) {
-      return;
+    if (!nPrevSlot && nDistance < pNodes[0].nDistance) {
+      if (pClient->nPacketBuffer.nCount - 1 != 0) {
+        pNodes[nNewSlot].nNext = pNodes[0].nNext;
+        pNodes[nNewSlot].pUnit = pNodes[0].pUnit;
+        pNodes[nNewSlot].nDistance = pNodes[0].nDistance;
+      }
+      pNodes[0].nNext = nNewSlot;
+      nNewSlot = 0;
+    } else {
+      pNodes[nNewSlot].nNext = pNodes[nPrevSlot].nNext;
+      pNodes[nPrevSlot].nNext = nNewSlot;
     }
 
-    *ppnMaxDist = pnManhattanDist;
+    pNodes[nNewSlot].nDistance = nDistance;
+    pNodes[nNewSlot].pUnit = pUnit;
+    if (nDistance > (uint32_t)*ppnMaxDist) {
+      *ppnMaxDist = nDistance;
+    }
 }
 
 // Serialises a proximity-sorted unit list into the client's nPacketBuffer for the visibility update packet. Iterates slots in the sort list writing 9-byte records: unit type (byte), GUID (dword), X position (word), Y position (word). Increments the buffer count per slot and follows the linked sort-list until a null slot is encountered. Called by GAME_CollectNearbyUnitPositions after building the sorted list.
@@ -1144,76 +1097,46 @@ uint32_t __fastcall QSERVER_IsClientAllowedToJoin(uint32_t nClientId, uint32_t n
 
 // Handles a heartbeat pong response for a client identified by nClientId. Computes round-trip ping as (now - dwSendTick) - dwClientTick. In-game path: stores the sample in a 16-slot ring buffer and recomputes the rolling average across up to 16 samples. Pre-game (QServer) path: accumulates an average over up to 10 samples using 64-bit arithmetic. In both cases sends the 0x8F Pong packet back to the client and resets its timeout watchdog timestamp.
 void __fastcall SendPongByClientId(uint32_t nClientId, int32_t dwSendTick, int32_t dwClientTick, uint32_t dwUnused) {
-    DWORD dwNowTick;
-    uint32_t nSamplesToAvg;
-    D2ClientStrc* pClient;
-    uint64_t qwNewAvgPing;
-    int64_t qwPingAccum;
     ::SGAMEDATA* pGame = Server::NET_SERVER_FindGameByClientId(nClientId);
     if (pGame) {
-      pClient = pGame->pClient;
-      if (pClient) {
-        while (pClient->nClientNo != nClientId) {
-          pClient = pClient->pNext;
-          if (!pClient) {
-            Server::Unlock(pGame);
-            return;
+      for (D2ClientStrc* pClient = pGame->pClient; pClient; pClient = pClient->pNext) {
+        if (pClient->nClientNo == nClientId) {
+          const DWORD dwNowTick = GetTickCount();
+          pClient->tQServerExt.dwPingSamples[pClient->tQServerExt.nHeartbeatSampleCount & 0xf] = dwNowTick - dwSendTick - dwClientTick;
+          ++pClient->tQServerExt.nHeartbeatSampleCount;
+          uint64_t qwPingSum = 0;
+          const int nSamples = pClient->tQServerExt.nHeartbeatSampleCount > 0x10 ? 0x10 : pClient->tQServerExt.nHeartbeatSampleCount;
+          for (int nSample = 0; nSample < nSamples; ++nSample) {
+            qwPingSum += pClient->tQServerExt.dwPingSamples[nSample];
           }
+          pClient->tQServerExt.qwAveragePingTicks = qwPingSum / nSamples;
+          SCmd::NET_D2GS_SERVER_Send_0x8F_HEARTBEAT_PING(pClient, dwSendTick);
+          pClient->dwTimeOut = dwNowTick;
+          break;
         }
-
-        dwNowTick = GetTickCount();
-        pClient->tQServerExt.dwPingSamples[pClient->tQServerExt.nHeartbeatSampleCount & 0xf] = dwNowTick - dwSendTick - dwClientTick;
-        pClient->tQServerExt.nHeartbeatSampleCount++;
-        nSamplesToAvg = pClient->tQServerExt.nHeartbeatSampleCount;
-        uint64_t qwPingSum = 0;
-        if (nSamplesToAvg > 0x10) {
-          nSamplesToAvg = 0x10;
-        }
-        for (int nSample = 0; nSample < (int)nSamplesToAvg; nSample++) {
-          qwPingSum += pClient->tQServerExt.dwPingSamples[nSample];
-        }
-
-        qwNewAvgPing = qwPingSum / (int)nSamplesToAvg;
-        pClient->tQServerExt.qwAveragePingTicks = qwNewAvgPing;
-        SCmd::NET_D2GS_SERVER_Send_0x8F_HEARTBEAT_PING(pClient, dwSendTick);
-        pClient->dwTimeOut = dwNowTick;
       }
 
       Server::Unlock(pGame);
-      return;
-    }
-    if (!gQServerClientTablesInitialized) {
-      return;
-    }
-
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerClientByIdCs);
-    pClient = QServerClientBucketById[nClientId & 0xff];
-    if (pClient) {
-      while (pClient->nClientNo != nClientId) {
-        pClient = pClient->pServerNext;
-        if (!pClient) {
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerClientByIdCs);
-          return;
+    } else if (gQServerClientTablesInitialized) {
+      EnterCriticalSection(&gQServerClientByIdCs);
+      for (D2ClientStrc* pClient = QServerClientBucketById[nClientId & 0xff]; pClient; pClient = pClient->pServerNext) {
+        if (pClient->nClientNo == nClientId) {
+          const DWORD dwNowTick = GetTickCount();
+          if (pClient->tQServerExt.nHeartbeatSampleCount < 10) {
+            const int64_t qwWeighted = pClient->tQServerExt.nHeartbeatSampleCount * pClient->tQServerExt.qwAveragePingTicks;
+            const int nDelta = dwNowTick - dwSendTick - dwClientTick;
+            ++pClient->tQServerExt.nHeartbeatSampleCount;
+            pClient->tQServerExt.qwAveragePingTicks = (qwWeighted + nDelta) / pClient->tQServerExt.nHeartbeatSampleCount;
+          }
+          SCmd::NET_D2GS_SERVER_Send_0x8F_HEARTBEAT_PING(pClient, dwSendTick);
+          ++pClient->tQServerExt.nHeartbeatSampleCount;
+          pClient->dwTimeOut = dwNowTick;
+          break;
         }
       }
 
-      dwNowTick = GetTickCount();
-      nSamplesToAvg = pClient->tQServerExt.nHeartbeatSampleCount;
-      if (nSamplesToAvg < 10) {
-        qwPingAccum = (int64_t)nSamplesToAvg * (int64_t)pClient->tQServerExt.qwAveragePingTicks;
-        qwPingAccum += (int)(dwNowTick - dwSendTick - dwClientTick);
-        pClient->tQServerExt.nHeartbeatSampleCount = nSamplesToAvg + 1;
-        qwNewAvgPing = qwPingAccum / (nSamplesToAvg + 1);
-        pClient->tQServerExt.qwAveragePingTicks = qwNewAvgPing;
-      }
-
-      SCmd::NET_D2GS_SERVER_Send_0x8F_HEARTBEAT_PING(pClient, dwSendTick);
-      pClient->tQServerExt.nHeartbeatSampleCount++;
-      pClient->dwTimeOut = dwNowTick;
+      LeaveCriticalSection(&gQServerClientByIdCs);
     }
-
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerClientByIdCs);
-    return;
 }
 
 // 1.14d mac: 001aa310
@@ -1927,114 +1850,84 @@ D2ClientStrc * __fastcall CreateClient(::SGAMEDATA * pGame, uint32_t nClientId, 
     return nullptr;
 }
 
+// The realm character preview record that follows the 14-bit version word.
+#pragma pack(push, 1)
+struct D2CharPreviewRecordStrc {
+    /* 0x00 */ uint8_t aComponents[0xb]; // per-component gfx, 0xff = none
+    /* 0x0B */ uint8_t nClass; // class id + 1
+    /* 0x0C */ uint8_t aComponentColors[0xb]; // per-component colour, 0xff = none
+    /* 0x17 */ uint8_t nLevel;
+    /* 0x18 */ uint8_t aCharStatus[2]; // encoded 14-bit character status
+    /* 0x1A */ uint8_t aGuildFlags[2]; // encoded 14-bit guild flags
+    /* 0x1C */ uint8_t nGuildInfo[3]; // 0 stored as 0xff
+    /* 0x1F */ uint32_t dwGuildTag;
+};
+#pragma pack(pop)
+static_assert(sizeof(D2CharPreviewRecordStrc) == 0x23, "D2CharPreviewRecordStrc is 0x23 bytes");
+
 // Serializes a client's character header/appearance block into the save/wire buffer pbParam (used in the player save & "exit game" cleanup path). Writes a 0x0E length tag, then the player's level, two SaveCharAppearance blobs (head+body, 0xFF-padded), class code (nClassId+1, wrapped), a level byte, char status (sets the death-flag bit 8 when dead and bit 4 set), guild flags, 3 guild-info bytes (0->0xFF), and the 4-byte guild tag. Returns (in the guarded value) the buffer pointer when the record is invalid (bad level/class/status or wrong length), having zeroed the first byte; otherwise null. __fastcall(pClient, pbParam).
 // 1.14d mac: 001a8b8b
 void __fastcall CLIENTS_FillCharacterPreviewInfo(D2ClientStrc * pClient, uint8_t * pPreview) {
-    uint8_t bClassCode;
-    int nClassId;
-    uint32_t nCharStatus;
-    uint32_t szGuildTagLen;
-    uint8_t bGuildInfo2;
-    uint8_t bGuildInfo1;
-    uint32_t byClass;
-    char aBodyAppearance[16];
-    char aHeadAppearance[16];
-    char aBodyAppearance2[16];
-    uint16_t wCharStatusOut;
     Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pPreview, 0xe);
+    D2CharPreviewRecordStrc* pRecord = (D2CharPreviewRecordStrc*)(pPreview + 2);
     D2UnitStrc* pUnit = CLIENTS_GetControlUnit(pClient, 0);
     if (pUnit) {
-      uint8_t bLevel;
-      nClassId = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-      bLevel = (uint8_t)nClassId;
-      nClassId = pUnit->nClassId;
-      aHeadAppearance[0] = -1;
-      aHeadAppearance[1] = -1;
-      aHeadAppearance[2] = -1;
-      aHeadAppearance[3] = -1;
-      aHeadAppearance[4] = -1;
-      aHeadAppearance[5] = -1;
-      aHeadAppearance[6] = -1;
-      aHeadAppearance[7] = -1;
-      aHeadAppearance[8] = -1;
-      aHeadAppearance[9] = -1;
-      aHeadAppearance[10] = -1;
-      aHeadAppearance[0xb] = -1;
-      aHeadAppearance[0xc] = -1;
-      aHeadAppearance[0xd] = -1;
-      aHeadAppearance[0xe] = -1;
-      aHeadAppearance[0xf] = -1;
-      D2Common::INVENTORY::Inventory::SaveCharAppearance(pUnit, aHeadAppearance, aBodyAppearance);
-      Storm::Source::SMem::SMemCopy(pPreview + 2, aHeadAppearance, 0xb);
-      byClass = (uint8_t)nClassId;
-      if (byClass < 7) {
-        bClassCode = byClass + 1;
-      } else {
-        bClassCode = 1;
-      }
+      char aColors[16];
+      char aComponents[16];
+      char aGfx[16];
+      const uint8_t nLevel = (uint8_t)D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+      const uint32_t nClassId = pUnit->nClassId;
 
-      pPreview[0xd] = bClassCode;
-      aBodyAppearance2[0] = -1;
-      aBodyAppearance2[1] = -1;
-      aBodyAppearance2[2] = -1;
-      aBodyAppearance2[3] = -1;
-      aBodyAppearance2[4] = -1;
-      aBodyAppearance2[5] = -1;
-      aBodyAppearance2[6] = -1;
-      aBodyAppearance2[7] = -1;
-      aBodyAppearance2[8] = -1;
-      aBodyAppearance2[9] = -1;
-      aBodyAppearance2[10] = -1;
-      aBodyAppearance2[0xb] = -1;
-      aBodyAppearance2[0xc] = -1;
-      aBodyAppearance2[0xd] = -1;
-      aBodyAppearance2[0xe] = -1;
-      aBodyAppearance2[0xf] = -1;
-      D2Common::INVENTORY::Inventory::SaveCharAppearance(pUnit, aBodyAppearance, aBodyAppearance2);
-      nClassId = 0;
-      do {
-        if (aBodyAppearance2[nClassId] == '\0') {
-          aBodyAppearance2[nClassId] = -1;
+      memset(aComponents, 0xff, sizeof(aComponents));
+      D2Common::INVENTORY::Inventory::SaveCharAppearance(pUnit, aComponents, aGfx);
+      Storm::Source::SMem::SMemCopy(pRecord->aComponents, aComponents, 0xb);
+      pRecord->nClass = (uint8_t)nClassId < 7 ? (uint8_t)nClassId + 1 : 1;
+
+      memset(aColors, 0xff, sizeof(aColors));
+      D2Common::INVENTORY::Inventory::SaveCharAppearance(pUnit, aGfx, aColors);
+      for (int i = 0; i < 16; ++i) {
+        if (!aColors[i]) {
+          aColors[i] = -1;
         }
-
-        nClassId++;
-      } while (nClassId < 0x10);
-
-      Storm::Source::SMem::SMemCopy(pPreview + 0xe, aBodyAppearance2, 0xb);
-      bClassCode = bLevel - 1;
-      if (bClassCode > 0x62) {
-        bLevel = 1;
       }
+      Storm::Source::SMem::SMemCopy(pRecord->aComponentColors, aColors, 0xb);
 
-      pPreview[0x19] = bLevel;
-      wCharStatusOut = pClient->nCharacterStatus;
-      if ((pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead || pUnit->eAnimMode.ePlayerMode == Death) && wCharStatusOut & 4) {
-        nCharStatus = wCharStatusOut | 8;
+      const uint8_t nLevelIndex = nLevel - 1;
+      pRecord->nLevel = nLevelIndex <= 0x62 ? nLevel : 1;
+
+      const uint32_t eMode = pUnit->eAnimMode.ePlayerMode;
+      const uint16_t wCharStatus = pClient->nCharacterStatus;
+      uint32_t nCharStatus = wCharStatus;
+      if ((eMode == eD2PlayerAnimMode_ns::Dead || eMode == Death) && (wCharStatus & 4)) {
+        nCharStatus |= 8;
       } else {
-        nCharStatus = wCharStatusOut & 0xfff7;
+        nCharStatus &= 0xfff7;
       }
+      Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pRecord->aCharStatus, nCharStatus);
+      Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pRecord->aGuildFlags, pClient->wGuildFlags);
 
-      Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pPreview + 0x1a, nCharStatus);
-      Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pPreview + 0x1c, (uint32_t)(uint16_t)pClient->wGuildFlags);
-      bLevel = pClient->nGuildInfo[0];
-      bGuildInfo1 = pClient->nGuildInfo[1];
-      bGuildInfo2 = pClient->nGuildInfo[2];
-      if (!bLevel) {
-        bLevel = 0xff;
+      uint8_t nGuildInfo0 = pClient->nGuildInfo[0];
+      uint8_t nGuildInfo1 = pClient->nGuildInfo[1];
+      uint8_t nGuildInfo2 = pClient->nGuildInfo[2];
+      if (!nGuildInfo0) {
+        nGuildInfo0 = 0xff;
       }
-      if (!bGuildInfo1) {
-        bGuildInfo1 = 0xff;
+      if (!nGuildInfo1) {
+        nGuildInfo1 = 0xff;
       }
-      if (!bGuildInfo2) {
-        bGuildInfo2 = 0xff;
+      if (!nGuildInfo2) {
+        nGuildInfo2 = 0xff;
       }
+      pRecord->nGuildInfo[0] = nGuildInfo0;
+      pRecord->nGuildInfo[1] = nGuildInfo1;
+      pRecord->nGuildInfo[2] = nGuildInfo2;
+      pRecord->dwGuildTag = *(uint32_t*)pClient->szGuildTag;
 
-      pPreview[0x1e] = bLevel;
-      pPreview[0x1f] = bGuildInfo1;
-      pPreview[0x20] = bGuildInfo2;
-      *(uint32_t*)(pPreview + 0x21) = *(uint32_t*)pClient->szGuildTag;
-      szGuildTagLen = Storm::Source::SSTR::SStrLen((char*)pPreview);
-      if (0x62 < bClassCode || 6 < byClass || nCharStatus & 0x13 || szGuildTagLen != 0x21) {
+      const BOOL bBadLevel = nLevelIndex > 0x62;
+      const BOOL bBadClass = (uint8_t)nClassId >= 7;
+      const BOOL bBadStatus = (nCharStatus & 1) || (nCharStatus & 2) || (nCharStatus & 0x10);
+      const BOOL bBadLength = Storm::Source::SSTR::SStrLen((char*)pPreview) != 0x21;
+      if (bBadLevel || bBadClass || bBadStatus || bBadLength) {
         *pPreview = 0;
       }
     }
@@ -2044,206 +1937,147 @@ void __fastcall CLIENTS_FillCharacterPreviewInfo(D2ClientStrc * pClient, uint8_t
 // @sourcefile .\GAME\Clients.cpp
 // 1.14d mac: 001a8e10
 void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t bSavePlayer) {
-    uint16_t uVar1;
-    char* szSrcName;
-    int nStrCmp;
-    D2UnitStrc* pUnit;
-    int32_t nExpHi;
-    D2RoomStrc* pPlayerRoom;
-    BOOL bBadCodePtr;
-    int nExpHiShift;
-    uint32_t nNameHashBucket;
-    int bUnlock;
-    char szCharName[16];
-    uint32_t dwRealmToken;
-    uint16_t wCharLevel;
-    uint32_t nNextClientNo;
-    D2ClientStrc* pClientNode;
-    D2PacketListStrc* pDVar5;
-    D2ClientStrc* pNextClientNode;
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49f);
       exit(-1);
     }
 
-    D2ClientStrc* pFoundClient = SERVER_GetClientFromGmeByClientId(pGame, nClientId);
-    if (pFoundClient) {
-      CLIENTS_FillCharacterPreviewInfo(pFoundClient, (uint8_t*)&pFoundClient->nStartSkill);
+    D2ClientStrc* pClient = SERVER_GetClientFromGmeByClientId(pGame, nClientId);
+    if (pClient) {
+      CLIENTS_FillCharacterPreviewInfo(pClient, (uint8_t*)&pClient->nStartSkill);
     }
     if (bSavePlayer == 1) {
-      pFoundClient = SERVER_GetClientFromGmeByClientId(pGame, nClientId);
-      Server::SavePlayerOnCleanUp(pFoundClient, pGame);
+      Server::SavePlayerOnCleanUp(SERVER_GetClientFromGmeByClientId(pGame, nClientId), pGame);
     }
 
+    char szCharName[16];
     szCharName[0] = '\0';
+    const int nIdBucket = nClientId & 0xff;
     if (gQServerClientTablesInitialized) {
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerClientByIdCs);
-      pFoundClient = QServerClientBucketById[nClientId & 0xff];
-      if (pFoundClient) {
-        if (pFoundClient->nClientNo == nClientId) {
-          strcpy(szCharName, pFoundClient->szCharName);
-          QServerClientBucketById[nClientId & 0xff] = pFoundClient->pServerNext;
+      EnterCriticalSection(&gQServerClientByIdCs);
+      D2ClientStrc* pBucketClient = QServerClientBucketById[nIdBucket];
+      if (pBucketClient) {
+        if (pBucketClient->nClientNo == nClientId) {
+          strcpy(szCharName, pBucketClient->szCharName);
+          QServerClientBucketById[nIdBucket] = pBucketClient->pServerNext;
         } else {
-          nNextClientNo = pFoundClient->pServerNext->nClientNo;
-          while (nNextClientNo != nClientId) {
-            pFoundClient = pFoundClient->pServerNext;
-            nNextClientNo = pFoundClient->pServerNext->nClientNo;
+          D2ClientStrc* pPrevious = QServerClientBucketById[nIdBucket];
+          while (pPrevious->pServerNext->nClientNo != nClientId) {
+            pPrevious = pPrevious->pServerNext;
           }
-
-          if (!pFoundClient->pServerNext) {
+          if (!pPrevious->pServerNext) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ef);
             exit(-1);
           }
-
-          szSrcName = pFoundClient->pServerNext->szCharName;
-          strcpy(szCharName, szSrcName);
-          pFoundClient->pServerNext = pFoundClient->pServerNext->pServerNext;
+          strcpy(szCharName, pPrevious->pServerNext->szCharName);
+          pPrevious->pServerNext = pPrevious->pServerNext->pServerNext;
         }
       }
-
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerClientByIdCs);
+      LeaveCriticalSection(&gQServerClientByIdCs);
     }
 
-    pFoundClient = pGame->pClient;
-    D2ClientStrc* pRemovedClient = 0;
-    if (pFoundClient) {
-      if (pFoundClient->nClientNo == nClientId) {
-        pGame->pClient = pFoundClient->pNext;
-        pRemovedClient = pFoundClient;
+    pClient = nullptr;
+    D2ClientStrc* pCurrent = pGame->pClient;
+    if (pCurrent) {
+      if (pCurrent->nClientNo == nClientId) {
+        pClient = pCurrent;
+        pGame->pClient = pCurrent->pNext;
       } else {
-        pClientNode = pFoundClient->pNext;
-        while (true) {
-          if (!pClientNode) {
-            break;
-          }
-
-          pNextClientNode = pFoundClient->pNext;
-          if (pNextClientNode->nClientNo == nClientId) {
-            break;
-          }
-
-          pClientNode = pNextClientNode->pNext;
-          pFoundClient = pNextClientNode;
+        while (pCurrent->pNext && pCurrent->pNext->nClientNo != nClientId) {
+          pCurrent = pCurrent->pNext;
         }
-
-        pClientNode = pFoundClient->pNext;
-        if (pClientNode) {
-          pFoundClient->pNext = pClientNode->pNext;
-          pRemovedClient = pClientNode;
+        if (pCurrent->pNext) {
+          pClient = pCurrent->pNext;
+          pCurrent->pNext = pClient->pNext;
         }
       }
     }
+
     if (gQServerClientTablesInitialized) {
-      uVar1 = Fog::SMem::HashForName(szCharName);
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ nNameHashBucket = uVar1 & 0xff;
+      const int nNameBucket = Fog::SMem::HashForName(szCharName) & 0xff;
       EnterCriticalSection(&gQServerClientByNameCs);
-      if (QServerClientBucketByName[nNameHashBucket]) {
-        nExpHi = Storm::Source::SSTR::SStrCmpI(QServerClientBucketByName[nNameHashBucket]->szCharName, szCharName, 0x10);
-        if (!nExpHi) {
-          QServerClientBucketByName[nNameHashBucket] = QServerClientBucketByName[nNameHashBucket]->pNextInListByName;
+      if (QServerClientBucketByName[nNameBucket]) {
+        if (!Storm::Source::SSTR::SStrCmpI(QServerClientBucketByName[nNameBucket]->szCharName, szCharName, 0x10)) {
+          QServerClientBucketByName[nNameBucket] = QServerClientBucketByName[nNameBucket]->pNextInListByName;
         } else {
-          pFoundClient = QServerClientBucketByName[nNameHashBucket];
-          if (!pFoundClient->pNextInListByName) {
+          D2ClientStrc* pNamed = QServerClientBucketByName[nNameBucket];
+          if (!pNamed->pNextInListByName) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x526);
             exit(-1);
           }
-
-          nStrCmp = Storm::Source::SSTR::SStrCmpI(pFoundClient->pNextInListByName->szCharName, szCharName, 0x10);
-          while (true) {
-            if (!nStrCmp) {
+          while (Storm::Source::SSTR::SStrCmpI(pNamed->pNextInListByName->szCharName, szCharName, 0x10)) {
+            pNamed = pNamed->pNextInListByName;
+            if (!pNamed->pNextInListByName) {
               break;
             }
-
-            pFoundClient = pFoundClient->pNextInListByName;
-            if (!pFoundClient->pNextInListByName) {
-              break;
-            }
-
-            nStrCmp = Storm::Source::SSTR::SStrCmpI(pFoundClient->pNextInListByName->szCharName, szCharName, 0x10);
           }
-
-          if (pFoundClient->pNextInListByName) {
-            pFoundClient->pNextInListByName = pFoundClient->pNextInListByName->pNextInListByName;
+          if (pNamed->pNextInListByName) {
+            pNamed->pNextInListByName = pNamed->pNextInListByName->pNextInListByName;
           }
         }
       }
-
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerClientByNameCs);
+      LeaveCriticalSection(&gQServerClientByNameCs);
     }
-    if (pRemovedClient) {
-      Server::BroadcastPlayerLeave(pGame, pRemovedClient);
-      pUnit = CLIENTS_GetControlUnit(pRemovedClient, 0);
-      if (pUnit) {
-        nExpHi = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
-        nExpHiShift = nExpHi >> 0x1f;
-        nStrCmp = pUnit->nClassId;
-        nNameHashBucket = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
-        nNameHashBucket &= 0xffff;
-        UNIT::Party::PARTY_RemoveUnitFromParty(pGame, pUnit);
-        PLAYER::PlayerPets::FreePets(pGame, pUnit);
-        UNIT::sunitproxy::SUNITPROXY_OnClientRemoved(pGame, pUnit);
-        Quests::QUESTS::QUEST_OnPlayerDisconnect(pGame, pUnit);
-        PLAYER::PlayerTrade::PLRTRADE_AbortTrade(pGame, pUnit);
-        pPlayerRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-        if (pPlayerRoom) {
-          D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pPlayerRoom, pUnit->eUnitType, pUnit->nUnitGUID);
-        }
 
-        UNIT::SUnit::FreeServerUnit(pRemovedClient->pGame, pUnit);
-        D2Common::DUNGEON::Dungeon::DRLGROOM_SwapRoomDataForRoomEx(pPlayerRoom, nullptr);
-        D2Common::DUNGEON::Dungeon::DRLGROOM_SwapActiveRoomExBetweenLevels(pPlayerRoom, nullptr);
-        if (BattleNetServerService) {
-          /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)BattleNetServerService->fpLeaveGame);
-          if (bBadCodePtr) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a6);
-            exit(-1);
-          }
-          if (BattleNetServerService->fpLeaveGame) {
-            dwRealmToken = pRemovedClient->dwPlayerData;
-            bUnlock = pRemovedClient->dwSave;
-            wCharLevel = pRemovedClient->nCharacterStatus;
-            BattleNetServerService->fpLeaveGame(&pRemovedClient->pRealm, (int)pGame->nServerToken, nStrCmp, nNameHashBucket, nExpHi, nExpHiShift, (int)wCharLevel, pRemovedClient->szCharName, (uint8_t*)&pRemovedClient->nStartSkill, bUnlock, 0, 0, pRemovedClient->szAccName, dwRealmToken, 0, 0, 0, 0, 0, (uint8_t*)&pRemovedClient->ftFileTime);
-          }
-        }
-      } else {
-        if (BattleNetServerService) {
-          *(uint8_t*)&pRemovedClient->nStartSkill = 0;
-          /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)BattleNetServerService->fpLeaveGame);
-          if (bBadCodePtr) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ce);
-            exit(-1);
-          }
-          if (BattleNetServerService->fpLeaveGame) {
-            dwRealmToken = pRemovedClient->dwPlayerData;
-            bUnlock = pRemovedClient->dwSave;
-            wCharLevel = 0;
-            nExpHiShift = 0;
-            nExpHi = 0;
-            nNameHashBucket = 0;
-            nStrCmp = 0;
-            BattleNetServerService->fpLeaveGame(&pRemovedClient->pRealm, (int)pGame->nServerToken, nStrCmp, nNameHashBucket, nExpHi, nExpHiShift, (int)wCharLevel, pRemovedClient->szCharName, (uint8_t*)&pRemovedClient->nStartSkill, bUnlock, 0, 0, pRemovedClient->szAccName, dwRealmToken, 0, 0, 0, 0, 0, (uint8_t*)&pRemovedClient->ftFileTime);
-          }
-        }
-      }
-      if (pRemovedClient->pRoom) {
-        Level::CLIENT_RemoveFromAdjacentRooms(pRemovedClient->pRoom, pRemovedClient);
-      }
-      if (pRemovedClient->pSaveGame) {
-        D2_FREE_POOL_AT(pRemovedClient->pGame->pMemoryPool, pRemovedClient->pSaveGame, ".\\GAME\\Clients.cpp", 0x5f5);
-        pRemovedClient->pSaveGame = 0;
-      }
-
-      pDVar5 = pRemovedClient->pEmpty;
-      while (pDVar5) {
-        pDVar5 = pRemovedClient->pEmpty;
-        pRemovedClient->pEmpty = pDVar5->pNext;
-        D2_FREE_POOL_AT(nullptr, pDVar5, ".\\GAME\\Clients.cpp", 0x605);
-        pDVar5 = pRemovedClient->pEmpty;
-      }
-
-      D2_FREE_POOL_AT(pRemovedClient->pGame->pMemoryPool, pRemovedClient, ".\\GAME\\Clients.cpp", 0x608);
-      pGame->nClientsCount--;
+    if (!pClient) {
+      return;
     }
+
+    Server::BroadcastPlayerLeave(pGame, pClient);
+    D2UnitStrc* pUnit = CLIENTS_GetControlUnit(pClient, 0);
+    if (pUnit) {
+      const int64_t nExperience = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
+      const int nClassId = pUnit->nClassId;
+      const int nLevel = (uint16_t)D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
+      UNIT::Party::PARTY_RemoveUnitFromParty(pGame, pUnit);
+      PLAYER::PlayerPets::FreePets(pGame, pUnit);
+      UNIT::sunitproxy::SUNITPROXY_OnClientRemoved(pGame, pUnit);
+      Quests::QUESTS::QUEST_OnPlayerDisconnect(pGame, pUnit);
+      PLAYER::PlayerTrade::PLRTRADE_AbortTrade(pGame, pUnit);
+      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      if (pRoom) {
+        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, pUnit->eUnitType, pUnit->nUnitGUID);
+      }
+
+      UNIT::SUnit::FreeServerUnit(pClient->pGame, pUnit);
+      D2Common::DUNGEON::Dungeon::DRLGROOM_SwapRoomDataForRoomEx(pRoom, nullptr);
+      D2Common::DUNGEON::Dungeon::DRLGROOM_SwapActiveRoomExBetweenLevels(pRoom, nullptr);
+      if (BattleNetServerService) {
+        if (IsBadCodePtr((FARPROC)BattleNetServerService->fpLeaveGame)) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a6);
+          exit(-1);
+        }
+        if (BattleNetServerService->fpLeaveGame) {
+          BattleNetServerService->fpLeaveGame(&pClient->pRealm, (int)pGame->nServerToken, nClassId, nLevel, (int)nExperience, (int)(nExperience >> 32), (int)pClient->nCharacterStatus, pClient->szCharName, (uint8_t*)&pClient->nStartSkill, pClient->dwSave, 0, 0, pClient->szAccName, pClient->dwPlayerData, 0, 0, 0, 0, 0, (uint8_t*)&pClient->ftFileTime);
+        }
+      }
+    } else if (BattleNetServerService) {
+      *(uint8_t*)&pClient->nStartSkill = 0;
+      if (IsBadCodePtr((FARPROC)BattleNetServerService->fpLeaveGame)) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ce);
+        exit(-1);
+      }
+      if (BattleNetServerService->fpLeaveGame) {
+        BattleNetServerService->fpLeaveGame(&pClient->pRealm, (int)pGame->nServerToken, 0, 0, 0, 0, 0, pClient->szCharName, (uint8_t*)&pClient->nStartSkill, pClient->dwSave, 0, 0, pClient->szAccName, pClient->dwPlayerData, 0, 0, 0, 0, 0, (uint8_t*)&pClient->ftFileTime);
+      }
+    }
+
+    if (pClient->pRoom) {
+      Level::CLIENT_RemoveFromAdjacentRooms(pClient->pRoom, pClient);
+    }
+    if (pClient->pSaveGame) {
+      D2_FREE_POOL_AT(pClient->pGame->pMemoryPool, pClient->pSaveGame, ".\\GAME\\Clients.cpp", 0x5f5);
+      pClient->pSaveGame = 0;
+    }
+
+    while (pClient->pEmpty) {
+      D2PacketListStrc* pPacketList = pClient->pEmpty;
+      pClient->pEmpty = pPacketList->pNext;
+      D2_FREE_POOL_AT(nullptr, pPacketList, ".\\GAME\\Clients.cpp", 0x605);
+    }
+
+    D2_FREE_POOL_AT(pClient->pGame->pMemoryPool, pClient, ".\\GAME\\Clients.cpp", 0x608);
+    pGame->nClientsCount--;
 }
 
 // When fClientFlags bit 1 is set, looks up the unit (nAttachedUnitType, dwAttachedUnitGUID). Returns it if IsUnitNearClient, otherwise clears the bit and returns NULL. Halts (line 1977) on a NULL client.
@@ -2392,6 +2226,23 @@ void __fastcall FreePendingDrlgDeletes(::SGAMEDATA * pGame) {
     } while (nActsLeft);
 }
 
+// Clears a player's or monster's target when it is pUnit.
+// 0053aa70 is the out-of-line copy, with no callers; MovementUpdateForClient expands it.
+static inline void CLIENTS_ClearTargetIfMatch(::SGAMEDATA * pGame, D2UnitStrc * pRoomUnit, D2UnitStrc * pUnit) {
+    switch (D2Common::Units::GetTypeInline(pRoomUnit)) {
+      case UNIT_PLAYER:
+        {
+          PLAYER::Player::PLAYER_ClearTargetIfMatch(pGame, pRoomUnit, pUnit);
+          break;
+        }
+      case UNIT_MONSTER:
+        {
+          Monster::MONSTER_ClearTargetIfMatch(pGame, pRoomUnit, pUnit);
+          break;
+        }
+    }
+}
+
 void __fastcall MovementUpdateForClient(::SGAMEDATA * pGame, D2RoomStrc * * ppRoom, D2UnitStrc * pUnit) {
     D2UnitStrc* pRoomUnit;
     if (!ppRoom) {
@@ -2400,18 +2251,7 @@ void __fastcall MovementUpdateForClient(::SGAMEDATA * pGame, D2RoomStrc * * ppRo
     }
 
     for (pRoomUnit = ((D2RoomStrc*)ppRoom)->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
-      switch (D2Common::Units::GetTypeInline(pRoomUnit)) {
-        case UNIT_PLAYER:
-          {
-            PLAYER::Player::PLAYER_ClearTargetIfMatch(pGame, pRoomUnit, pUnit);
-            break;
-          }
-        case UNIT_MONSTER:
-          {
-            Monster::MONSTER_ClearTargetIfMatch(pGame, pRoomUnit, pUnit);
-            break;
-          }
-      }
+      CLIENTS_ClearTargetIfMatch(pGame, pRoomUnit, pUnit);
     }
 }
 
@@ -2441,5 +2281,7 @@ void __stdcall ReturnVoid_Unref_0053c740(uint32_t dwParam) {
 static void * keep_00537ab0 = (0 ? (Unreferenced_00537ab0(*(D2RoomStrc * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00537b00 = (0 ? (CLIENT_UpdatePortalFlags(*(D2ClientStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0053a6a0 = (0 ? (CLIENT_SendRoomUnitUpdates(*(D2RoomStrc * *)0, *(D2ClientStrc * *)0), (void *)0) : (void *)0);
+
+static void * keep_0053aa70 = (0 ? (CLIENTS_ClearTargetIfMatch(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::GAME::Clients

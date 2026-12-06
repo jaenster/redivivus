@@ -734,72 +734,64 @@ void __fastcall BlazePath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // Server SrvDoFunc for Fire Wall (skill 024). Resolves the target position (cursor or locked target), checks the target room is not a town tile, then spawns three missiles: two perpendicular flanking segments offset left/right of the aim vector (srvmissilea), and a central anchor missile (srvmissileb). Returns FALSE if the target is in town or missile collision check fails.
 // 1.14d mac: 00270936
 BOOL __fastcall Skills_SrvDoFunc_024_FireWall(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    uint32_t nTargetY;
-    int32_t nUnitY;
-    D2SkillArgStrc sSkillArg;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
 
-    eMissilesId eSrvMissileId = (eMissilesId)pSkillTxt->srvmissile[1];
-    if ((int)eSrvMissileId < 0) {
-      return 0;
-    }
-    if (!((int)eSrvMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
+    const int32_t nMissileId = pSkillTxt->srvmissile[1];
+    if (nMissileId < 0 || nMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize || !SkillsServer::SKILLS_CheckMissileCollision(pGame, pUnit, (eMissilesId)nMissileId)) {
       return 0;
     }
 
-    uint32_t nTargetX = SkillsServer::SKILLS_CheckMissileCollision(pGame, pUnit, eSrvMissileId);
-    if (!nTargetX) {
-      return 0;
-    }
-
-    D2UnitStrc* pCursorTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    if (pCursorTarget) {
-      nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pCursorTarget);
-      nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pCursorTarget);
+    D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    int32_t nX;
+    int32_t nY;
+    if (pTarget) {
+      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
     } else {
-      nTargetX = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
-      nTargetY = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
+      nX = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
+      nY = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
     }
-    if (!(nTargetX && nTargetY)) {
+
+    if (!nX || !nY) {
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nTargetX, nTargetY);
-    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-    if (!bIsInTown) {
-      int32_t nUnitX;
-      memset(&sSkillArg, 0, sizeof(sSkillArg));
-      sSkillArg.nSkillLevel = nSkillLvl;
-      sSkillArg.nFlags = 0x21;
-      sSkillArg.pOwner = pUnit;
-      sSkillArg.nX = nTargetX;
-      sSkillArg.nY = nTargetY;
-      sSkillArg.eSkillNo = eSkill;
-      sSkillArg.nMissileTxtNo = eSrvMissileId;
-      nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      sSkillArg.nUnitX = nTargetX - (nUnitY - nTargetY);
-      sSkillArg.nUnitY = nUnitX - nTargetX + nTargetY;
-      MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
-      sSkillArg.nUnitY = nTargetY - (nUnitX - nTargetX);
-      sSkillArg.nUnitX = nUnitY - nTargetY + nTargetX;
-      MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
-      sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->srvmissile[2];
-      if ((int)sSkillArg.nMissileTxtNo >= 0 && (int)sSkillArg.nMissileTxtNo < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
-        sSkillArg.nUnitX = 0;
-        sSkillArg.nUnitY = 0;
-        sSkillArg.nFlags = 1;
-        MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
-      }
-
-      return 1;
+    D2RoomStrc* pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pUnitRoom, nX, nY);
+    if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+      return 0;
     }
 
-    return 0;
+    D2SkillArgStrc sSkillArg;
+    memset(&sSkillArg, 0, sizeof(sSkillArg));
+    sSkillArg.nFlags = 0x21;
+    sSkillArg.pOwner = pUnit;
+    sSkillArg.nX = nX;
+    sSkillArg.nY = nY;
+    sSkillArg.eSkillNo = eSkill;
+    sSkillArg.nSkillLevel = nSkillLvl;
+    sSkillArg.nMissileTxtNo = (eMissilesId)nMissileId;
+    const int32_t nDiffX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - nX;
+    const int32_t nDiffY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) - nY;
+    sSkillArg.nUnitX = nX - nDiffY;
+    sSkillArg.nUnitY = nY + nDiffX;
+    MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
+    sSkillArg.nUnitX = nX + nDiffY;
+    sSkillArg.nUnitY = nY - nDiffX;
+    MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
+    const int32_t nMissileIdB = pSkillTxt->srvmissile[2];
+    if (nMissileIdB >= 0 && nMissileIdB < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+      sSkillArg.nUnitX = 0;
+      sSkillArg.nUnitY = 0;
+      sSkillArg.nMissileTxtNo = (eMissilesId)nMissileIdB;
+      sSkillArg.nFlags = 1;
+      MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
+    }
+
+    return 1;
 }
 
 // Server do-func for the Sorceress Enchant skill (skill func 0x19/25). Validates the skill's aurastat/aurastate indices against the data tables. Picks the target: the unit's current target if it is a valid ally (SKILL_CanUnitTargetAlly), otherwise the caster itself. Applies the aura state (aurastate) with a duration from auralencalc via SetStateWithExpiryTime, then loops the skill's 6 aurastat/aurastatcalc pairs, computing each via D2GetSkillCalc and adding nonzero values to the new state's stat list (D2AddStatToStatsListEx). Finally toggles the state gfx on the target. Returns TRUE on success, FALSE if validation or state creation fails.
@@ -1099,18 +1091,6 @@ BOOL __fastcall ITEMEVENT_SorAuraManaAbsorb(::SGAMEDATA * pGame, uint32_t nUnitE
     }
 }; D2_STATIC_GUARD(gnAuraManaAbsorbIndex, "D2Game::SKILLS::SkillSor::ITEMEVENT_SorAuraManaAbsorb::gnAuraManaAbsorbIndex");
 
-    D2StatListExStrc* pStatsEx;
-    int32_t nAbsorbPct;
-    uint32_t nCurMana;
-    uint32_t bIsMerc;
-    int32_t* pnDamageField;
-    int32_t nAbsorbAmt;
-    int32_t nManaCap;
-    D2SkillsTxt* pSkillTxt;
-    uint32_t* pAbsorbEntry;
-    BOOL bNotMonsterOnly;
-    short int eSkillAuraState;
-    int32_t nValue;
     if (!pUnit) {
       return 0;
     }
@@ -1118,75 +1098,71 @@ BOOL __fastcall ITEMEVENT_SorAuraManaAbsorb(::SGAMEDATA * pGame, uint32_t nUnitE
       return 0;
     }
 
-    pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (pSkillTxt) {
-      uint8_t bVar1;
-      eSkillAuraState = pSkillTxt->aurastate;
-      if (eSkillAuraState >= 0 && (int)eSkillAuraState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-        pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)eSkillAuraState);
-        if (pStatsEx) {
-          nAbsorbPct = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
-          if (nAbsorbPct > 0) {
-            nCurMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
-            nSkillLvl = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
-            if (nSkillLvl <= 0) {
-              nSkillLvl = 1;
-            }
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    if (!pSkillTxt) {
+      return 0;
+    }
+    if (pSkillTxt->aurastate < 0 || pSkillTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize || !D2Common::Stats::StatsEx::GetStatsByState(pUnit, pSkillTxt->aurastate)) {
+      return 0;
+    }
 
-            bNotMonsterOnly = TRUE;
-            if (pTarget && (pTarget->eUnitType != UNIT_MONSTER || (bIsMerc = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pTarget) , bIsMerc != 0))) {
-              bNotMonsterOnly = FALSE;
-            }
+    const int32_t nAbsorbPct = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
+    if (nAbsorbPct <= 0) {
+      return 0;
+    }
 
-            eSkill = SKILL_Attack;
-            pAbsorbEntry = (uint32_t*)gnAuraManaAbsorbIndex;
-            do {
-              if (!pAbsorbEntry[1] || bNotMonsterOnly) {
-                pnDamageField = (int32_t*)((intptr_t)&pDamage->dwHitFlags + *pAbsorbEntry);
-                nValue = *pnDamageField;
-                if (nValue > 0) {
-                  nAbsorbAmt = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nValue, nAbsorbPct, 100);
-                  nManaCap = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nCurMana, 0x10, nSkillLvl);
-                  if (nAbsorbAmt >= nManaCap) {
-                    nAbsorbAmt = nManaCap;
-                  }
+    int32_t nCurMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    int32_t nManaPerDamage = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
+    if (nManaPerDamage <= 0) {
+      nManaPerDamage = 1;
+    }
 
-                  eSkill += nAbsorbAmt;
-                  *pnDamageField = nValue - nAbsorbAmt;
-                  nValue = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nAbsorbAmt, nSkillLvl, 0x10);
-                  nCurMana -= nValue;
-                  nCurMana = (int)nCurMana <= 0 ? 0 : nCurMana;
-                }
-              }
+    BOOL bNotMonsterOnly = TRUE;
+    if (pTarget && (pTarget->eUnitType != UNIT_MONSTER || D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pTarget))) {
+      bNotMonsterOnly = FALSE;
+    }
 
-              pAbsorbEntry += 2;
-            } while ((intptr_t)pAbsorbEntry < (intptr_t)((char*)&gnAuraManaAbsorbIndex + sizeof(gnAuraManaAbsorbIndex)));
-
-            nCurMana = (int)nCurMana <= 0 ? 0 : nCurMana;
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nCurMana, 0);
-            if (pTarget && (int)eSkill > 0 && pSkillTxt->prgoverlay >= 0 && (int)pSkillTxt->prgoverlay <= D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
-              bVar1 = D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2((uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget)));
-              D2Common::Units::SetOverlay(pUnit, (int)pSkillTxt->prgoverlay + (uint32_t)bVar1, 0);
-            }
-            if ((int)nCurMana > 0) {
-              return 1;
-            }
-
-            pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->aurastate);
-            if (pStatsEx) {
-              D2Common::Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pStatsEx);
-              D2Common::Stats::StatsEx::FreeStatList(&pStatsEx->sStatList);
-              return 1;
-            }
-
-            D2Common::DATATBLS::ItemStats::SetState(pUnit, (int)pSkillTxt->aurastate, 0);
-            return 1;
+    int32_t nAbsorbedTotal = 0;
+    for (int nEntry = 0; nEntry < (int)_countof(gnAuraManaAbsorbIndex); ++nEntry) {
+      const D2ManaAbsorbFieldStrc* pAbsorbEntry = &gnAuraManaAbsorbIndex[nEntry];
+      if (!pAbsorbEntry->bSecondary || bNotMonsterOnly) {
+        int32_t* pnDamageField = (int32_t*)((char*)pDamage + pAbsorbEntry->nDamageFieldOffset);
+        const int32_t nValue = *pnDamageField;
+        if (nValue > 0) {
+          int32_t nAbsorbAmt = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nValue, nAbsorbPct, 100);
+          const int32_t nManaCap = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nCurMana, 0x10, nManaPerDamage);
+          if (nAbsorbAmt >= nManaCap) {
+            nAbsorbAmt = nManaCap;
           }
+
+          nAbsorbedTotal += nAbsorbAmt;
+          *pnDamageField = nValue - nAbsorbAmt;
+          nCurMana -= D2Common::DATATBLS::DataTbls::D2ApplyPercent(nAbsorbAmt, nManaPerDamage, 0x10);
+          nCurMana = nCurMana > 0 ? nCurMana : 0;
         }
       }
     }
 
-    return 0;
+    nCurMana = nCurMana > 0 ? nCurMana : 0;
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nCurMana, 0);
+    if (pTarget && nAbsorbedTotal > 0 && pSkillTxt->prgoverlay >= 0 && pSkillTxt->prgoverlay <= D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
+      const int nDirection = (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget));
+      const int nOffset = D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2(nDirection);
+      D2Common::Units::SetOverlay(pUnit, pSkillTxt->prgoverlay + nOffset, 0);
+    }
+
+    if (nCurMana <= 0) {
+      D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, pSkillTxt->aurastate);
+      if (pStatsEx) {
+        D2Common::Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pStatsEx);
+        D2Common::Stats::StatsEx::FreeStatList(&pStatsEx->sStatList);
+        return 1;
+      }
+
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, pSkillTxt->aurastate, 0);
+    }
+
+    return 1;
 }
 
 // Server-side skill DoFunc 144 (Hydra). Spawns the 3 Hydra heads for caster pUnit. Validates the skill row, resolves the summon monster class via SKILLS_GetSummonMonsterClassId and the pettype, finds the cast target/cursor position and a valid (non-town) room nearby. If the caster is a mercenary it retargets to the merc's owner. Computes the Hydra lifetime (TXT_Skills_GetSkillRange + current game frame) and a per-head skill calc (petmax), then loops 3 times creating a summon via SKILL_CreateSummon at offsets from gnSkillMissileCount_Hydra / gnAuraDamageScale_ManaAbsorb, assigning each its skill (SetSkill), summon buffs, an expiry timer (SetDwArgsIfNotNeg0x29a), and alignment inherited from a monster caster. Returns TRUE if at least one head was created, else FALSE.

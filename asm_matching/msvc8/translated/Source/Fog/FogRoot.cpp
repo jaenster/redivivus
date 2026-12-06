@@ -549,19 +549,6 @@ BOOL __stdcall D2CheckExpansionGame() {
     return MPQ_d2expMpq_Exists;
 }
 
-int32_t __fastcall BitScanReverse(uint32_t dwBits) {
-    if (!dwBits) {
-      return 0;
-    }
-
-    int nBitIndex = 0x1f;
-    if (dwBits) {
-      for (; !(dwBits >> nBitIndex); nBitIndex--) {}
-    }
-
-    return nBitIndex + 1;
-}
-
 void __stdcall Return_Unref_00409c70() {
 
 }

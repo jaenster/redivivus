@@ -182,23 +182,6 @@ uint16_t * __fastcall STRING_CopyWideString(uint16_t * wDestination, uint16_t * 
     return wDestination;
 }
 
-// 1.14d mac: 002ba130
-int32_t __fastcall STRING_GetWideStringLength(uint16_t * wszString) {
-    int nLength = 0;
-    if (!wszString) {
-      return nLength;
-    }
-
-    uint16_t wCurChar = *wszString;
-    while (wCurChar != L'\0') {
-      wszString++;
-      nLength++;
-      wCurChar = *wszString;
-    }
-
-    return nLength;
-}
-
 uint16_t * __fastcall UNICODE_FindSubstringNoCase(uint16_t * pwszHaystack, uint16_t * pwszNeedle) {
     uint16_t wNeedleMapped;
     uint16_t wNeedleMapped2;
@@ -674,55 +657,23 @@ bool __thiscall UNICODE_CheckTrailingPunctuation(char * szSourceFile, uint16_t *
 
 // 1.14d mac: 002b7f00
 static bool UNICODE_CheckLeadingPunctuation(char * pszTable, uint16_t * wszText) {
-    uint16_t wszTable[21];
-    int i = 0;
-    for (int iFill = 1; iFill < (int)_countof(wszTable); iFill++) {
-      wszTable[iFill] = L'\0';
+    uint16_t wszTable[20];
+    memset(wszTable, 0, sizeof(wszTable));
+    int i;
+    for (i = 0; i < (int)_countof(wszTable) && pszTable[i]; i++) {
+      wszTable[i] = (uint8_t)pszTable[i];
     }
 
-    do {
-      if (!pszTable[i]) {
-        break;
-      }
-
-      wszTable[i + 1] = (uint16_t)(uint8_t)pszTable[i];
-      if (!pszTable[i + 1]) {
-        i++;
-        break;
-      }
-
-      wszTable[i + 2] = (uint16_t)(uint8_t)pszTable[i + 1];
-      if (!pszTable[i + 2]) {
-        i += 2;
-        break;
-      }
-
-      wszTable[i + 3] = (uint16_t)(uint8_t)pszTable[i + 2];
-      if (!pszTable[i + 3]) {
-        i += 3;
-        break;
-      }
-
-      wszTable[i + 4] = (uint16_t)(uint8_t)pszTable[i + 3];
-      if (!pszTable[i + 4]) {
-        i += 4;
-        break;
-      }
-
-      wszTable[i + 5] = (uint16_t)(uint8_t)pszTable[i + 4];
-      i += 5;
-    } while (i < 0x14);
-
-    if (pszTable[i] != '\0') {
-      wszTable[i] = L'\0';
+    if (pszTable[i]) {
+      wszTable[i - 1] = L'\0';
     } else {
-      wszTable[i + 1] = L'\0';
+      wszTable[i] = L'\0';
     }
 
-    int32_t nPunctTableLen = STRING_GetWideStringLength(wszTable + 1);
+    int32_t nPunctTableLen = STRING_GetWideStringLength(wszTable);
     int32_t nWideLen = STRING_GetWideStringLength(wszText);
-    for (i = 0; i < nPunctTableLen; i++) {
-      if (wszText[nWideLen - 1] == wszTable[i + 1]) {
+    for (int j = 0; j < nPunctTableLen; j++) {
+      if (wszText[nWideLen - 1] == wszTable[j]) {
         return true;
       }
     }
@@ -1191,38 +1142,23 @@ char * __fastcall UNICODE_ConvertWideToMultiByte(char * szDest, uint16_t * wszSo
 }
 
 int32_t __fastcall UNICODE_GetMultiByteLength(uint16_t * wszText, int32_t nMaxChars) {
-    int32_t nByteLen;
-    uint16_t* pFoundEntry;
-    int32_t nIsControl;
-    int i;
-    uint16_t wChar;
     if (!gpUnicodeKamapToCodeTable) {
-      nByteLen = STRING_GetWideStringLength(wszText);
-      return nByteLen;
+      return STRING_GetWideStringLength(wszText);
     }
 
-    nByteLen = 0;
-    for (i = 0; i < nMaxChars; i++) {
-      uint16_t awSearchKey[2];
-      wChar = wszText[i];
-      if (wChar == L'\0') {
-        return nByteLen;
+    int32_t nByteLen = 0;
+    for (int i = 0; i < nMaxChars; i++) {
+      if (!wszText[i]) {
+        break;
       }
-      if ((uint16_t)wChar >= 0x20) {
-        awSearchKey[1] = wChar;
-        pFoundEntry = (uint16_t*)bsearch(awSearchKey, gpUnicodeKamapToCodeTable, (uint32_t)gnUnicodeKamapEntryCount, 4, UNICODE_CompareKamapEntry);
-        if (pFoundEntry) {
-          wChar = *pFoundEntry;
-          goto count_char_bytes;
-        }
-      } else {
-        count_char_bytes:
-        {
-          if (!(wChar & 0xff00U) && (nIsControl = UNICODE_IsControlChar((uint8_t)wChar) , !nIsControl)) {
-            nByteLen++;
-          } else {
-            nByteLen += 2;
-          }
+
+      int32_t nCode = UNICODE_BinarySearchKamap(wszText[i]);
+      if (nCode >= 0) {
+        uint16_t wChar = (uint16_t)nCode;
+        if (wChar & 0xff00 || UNICODE_IsControlChar((uint8_t)wChar)) {
+          nByteLen += 2;
+        } else {
+          nByteLen++;
         }
       }
     }

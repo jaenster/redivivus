@@ -24,6 +24,7 @@
 #include "Source/D2Client/Game/View.h"
 #include "Source/D2Client/Engine/Gfx.h"
 #include "Source/D2Common/Drlg/D2DrlgFileStrc.h"
+namespace D2Common::Drlg::Preset { D2DrlgFileCacheNodeStrc * DRLGPRESET_GetFileCacheHead(); }
 #include "Source/D2Common/Drlg/Drlg.h"
 #include "Source/D2Common/Drlg/Transform.h"
 #include "Source/D2Client/Game/Wall2.h"
@@ -324,7 +325,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                 "\"collpat\":\"0x%X\",\"collres\":\"0x%X\",\"size\":%d,\"dir\":%d,\"room\":\"0x%X\"}",
                 i ? "," : "", i, (int)pUnit->eAnimMode.field_1c,
                 (int)pPath->Coords.tSubtile.nPosX, (int)pPath->Coords.tSubtile.nPosY,
-                (int)pPath->nTargetX, (int)pPath->nTargetY,
+                (int)pPath->tTargetCoord.nX, (int)pPath->tTargetCoord.nY,
                 (int)pPath->nSavedTargetX, (int)pPath->nSavedTargetY,
                 (int)pPath->dwPathPoints, (int)pPath->nPathPointIndex, (int)pPath->nSavedPathPoints,
                 (int)pPath->ePathType, (int)pPath->dwPrevPathType,
@@ -573,7 +574,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                 const int nMode = (int)pUnit->eAnimMode.field_1c;
                 const int nPts = pPath ? (int)pPath->dwPathPoints : -1;
                 if (nPts > 0) nWithPath++;
-                if (pPath && (pPath->nTargetX || pPath->nTargetY)) nWithTarget++;
+                if (pPath && (pPath->tTargetCoord.nX || pPath->tTargetCoord.nY)) nWithTarget++;
                 if (nMode != 0) nMoving++;
                 nSeen++;
                 if (nSeen <= nStart || nEmitted >= nCount || u > (int)sizeof(aiOut) - 220) continue;
@@ -594,7 +595,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                     nEmitted ? "," : "", (int)pUnit->nClassId, (int)pUnit->nUnitGUID, nMode,
                     pPath ? (int)pPath->Coords.tSubtile.nPosX : -1,
                     pPath ? (int)pPath->Coords.tSubtile.nPosY : -1,
-                    pPath ? (int)pPath->nTargetX : -1, pPath ? (int)pPath->nTargetY : -1,
+                    pPath ? (int)pPath->tTargetCoord.nX : -1, pPath ? (int)pPath->tTargetCoord.nY : -1,
                     nPts, pPath ? (int)pPath->nPathPointIndex : -1,
                     pPath ? (int)pPath->ePathType : -1,
                     (unsigned)pUnit->eUnitFlags,
@@ -801,7 +802,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         sscanf(line, "ds1ori %63s", szWant);
         int u = wsprintfA(oo, "{\"file\":\"%s\",\"layers\":[", szWant);
         int nEmitted = 0;
-        for (D2DrlgFileCacheNodeStrc* pN = D2Common::Drlg::Preset::gpDrlgFileCache;
+        for (D2DrlgFileCacheNodeStrc* pN = D2Common::Drlg::Preset::DRLGPRESET_GetFileCacheHead();
              pN && !IsBadReadPtr(pN, 0x110); pN = pN->pNext) {
             const char* nm = pN->szName; const char* base = nm;
             for (const char* q = nm; *q; q++) if (*q == '\\' || *q == '/') base = q + 1;
@@ -935,7 +936,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                     const D2DrlgMapStrc* pMap = pData->pMap;
                     if (pMap && !IsBadReadPtr(pMap, offsetof(D2DrlgMapStrc, pDrlgFile) + sizeof(pMap->pDrlgFile))) {
                         const void* pDF = pMap->pDrlgFile;
-                        for (D2DrlgFileCacheNodeStrc* pC = D2Common::Drlg::Preset::gpDrlgFileCache;
+                        for (D2DrlgFileCacheNodeStrc* pC = D2Common::Drlg::Preset::DRLGPRESET_GetFileCacheHead();
                              pC && !IsBadReadPtr(pC, 0x110); pC = pC->pNext)
                             if ((const void*)pC->pDrlgFile == pDF) {
                                 nm = pC->szName;
@@ -1150,7 +1151,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         static char do_[2048];
         int u = wsprintfA(do_, "{\"files\":[");
         int n = 0, nOneLayer = 0;
-        for (D2DrlgFileCacheNodeStrc* pN = D2Common::Drlg::Preset::gpDrlgFileCache;
+        for (D2DrlgFileCacheNodeStrc* pN = D2Common::Drlg::Preset::DRLGPRESET_GetFileCacheHead();
              pN && n < 40 && !IsBadReadPtr(pN, 0x110); pN = pN->pNext) {
             D2DrlgFileStrc* pF = pN->pDrlgFile;
             if (!pF || IsBadReadPtr(pF, 0x5c)) continue;

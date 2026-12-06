@@ -749,47 +749,26 @@ void __fastcall NET_D2GS_SERVER_Send_0x9E_0x9F_0xA0_MercAttribute(D2ClientStrc *
       exit(-1);
     }
 
-    aPacket.nStatId = (uint8_t)nValue;
+    const BOOL bFitsWord = dwMercGUID < 0xffff;
     if (dwMercGUID < 0xff) {
       aPacket.nPacketId = 0x9e;
-      if (!pUnit) {
-        aPacket.dwMercGUID = -1;
-        aPacket.uValue.nValue8 = (uint8_t)dwMercGUID;
-        SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 7);
-        return;
-      }
-
-      aPacket.dwMercGUID = pUnit->nUnitGUID;
+      aPacket.nStatId = (uint8_t)nValue;
+      aPacket.dwMercGUID = GetGUIDInline(pUnit);
       aPacket.uValue.nValue8 = (uint8_t)dwMercGUID;
       SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 7);
-      return;
-    }
-    if (dwMercGUID < 0xffff) {
+    } else if (bFitsWord) {
       aPacket.nPacketId = 0x9f;
-      uint32_t dwMercGUIDValue;
-      if (!pUnit) {
-        dwMercGUIDValue = -1;
-      } else {
-        dwMercGUIDValue = pUnit->nUnitGUID;
-      }
-
-      aPacket.dwMercGUID = dwMercGUIDValue;
+      aPacket.nStatId = (uint8_t)nValue;
+      aPacket.dwMercGUID = GetGUIDInline(pUnit);
       aPacket.uValue.nValue16 = (uint16_t)dwMercGUID;
       SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 8);
-      return;
-    }
-
-    aPacket.nPacketId = 0xa0;
-    uint32_t dwMercGUIDValue2;
-    if (!pUnit) {
-      dwMercGUIDValue2 = -1;
     } else {
-      dwMercGUIDValue2 = pUnit->nUnitGUID;
+      aPacket.nPacketId = 0xa0;
+      aPacket.nStatId = (uint8_t)nValue;
+      aPacket.dwMercGUID = GetGUIDInline(pUnit);
+      aPacket.uValue.nValue32 = dwMercGUID;
+      SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 10);
     }
-
-    aPacket.dwMercGUID = dwMercGUIDValue2;
-    aPacket.uValue.nValue32 = dwMercGUID;
-    SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 10);
 }
 
 // Server-to-client merc experience update. Opcodes 0xA1, 0xA2, 0xA0.
@@ -801,49 +780,27 @@ void __fastcall NET_D2GS_SERVER_Send_0xA1_0xA2_0xA0_MercExperience(D2ClientStrc 
       exit(-1);
     }
 
-    uint32_t nExpDelta = nMaxExp - nMercGUID;
-    aPacket.nStatId = (uint8_t)nExp;
-    if (nExpDelta < 0xff) {
+    nMaxExp -= nMercGUID;
+    const BOOL bWordDelta = nMaxExp < 0xffff;
+    if (nMaxExp < 0xff) {
       aPacket.nPacketId = 0xa1;
-      if (!pUnit) {
-        aPacket.dwMercGUID = -1;
-        aPacket.uValue.nValue8 = (char)nExpDelta;
-        SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 7);
-        return;
-      }
-
-      aPacket.dwMercGUID = pUnit->nUnitGUID;
-      aPacket.uValue.nValue8 = (char)nExpDelta;
+      aPacket.nStatId = (uint8_t)nExp;
+      aPacket.dwMercGUID = GetGUIDInline(pUnit);
+      aPacket.uValue.nValue8 = (uint8_t)nMaxExp;
       SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 7);
-      return;
-    }
-    if (0xfffe >= nExpDelta) {
+    } else if (bWordDelta) {
       aPacket.nPacketId = 0xa2;
-      if (!pUnit) {
-        aPacket.dwMercGUID = -1;
-        aPacket.uValue.nValue16 = (short int)nExpDelta;
-        SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 8);
-        return;
-      }
-
-      aPacket.dwMercGUID = pUnit->nUnitGUID;
-      aPacket.uValue.nValue16 = (short int)nExpDelta;
+      aPacket.nStatId = (uint8_t)nExp;
+      aPacket.dwMercGUID = GetGUIDInline(pUnit);
+      aPacket.uValue.nValue16 = (uint16_t)nMaxExp;
       SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 8);
-      return;
-    }
-
-    aPacket.nPacketId = 0xa0;
-    uint32_t dwMercGUIDValue;
-    if (!pUnit) {
-      dwMercGUIDValue = -1;
     } else {
-      dwMercGUIDValue = pUnit->nUnitGUID;
+      aPacket.nPacketId = 0xa0;
+      aPacket.nStatId = (uint8_t)nExp;
+      aPacket.dwMercGUID = GetGUIDInline(pUnit);
+      aPacket.uValue.nValue32 = nMercGUID;
+      SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 10);
     }
-
-    aPacket.dwMercGUID = dwMercGUIDValue;
-    aPacket.uValue.nValue32 = nMercGUID;
-    SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 10);
-    return;
 }
 
 // Server-to-client skill event: skill id, skill level, caster type+GUID, target type+GUID, two params. Opcode 0xA3.
@@ -1382,60 +1339,42 @@ static BOOL __stdcall SCMD_DispatchUnitPartyData(D2UnitStrc * pUnit, int32_t nUn
 // Dual-packet system for efficiency: nearby allies get minimal update, distant players get automap sync.
 // 1.14d mac: 001b21ae
 void __fastcall NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
-    D2GSPacketSrv0x7F_0x90 aPacket;
-    int32_t nErrLineOrAddr;
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72a);
       exit(-1);
     }
 
-    nErrLineOrAddr = D2Common::Units::GetCurrentLifePercentage(pUnit);
-    aPacket.p7F.nUnitType = pUnit->eUnitType == UNIT_PLAYER;
-    *(uint8_t*)(char*)&aPacket.p7F.nAreaID = 0;
-    *(uint8_t*)((char*)&aPacket.p7F.nAreaID + 1) = 0;
-    aPacket.p7F.nPacketId = 0x7f;
-    aPacket.p7F.nUnitGUID = pUnit->nUnitGUID;
-    aPacket.p7F.nUnitLife = (uint16_t)nErrLineOrAddr;
-    if (nErrLineOrAddr >= 0xffff) {
-      aPacket.p7F.nUnitLife = 0xffff;
+    const int nLifePercentage = D2Common::Units::GetCurrentLifePercentage(pUnit);
+    D2GSPacketSrv0x7F tPacket7F;
+    memset(&tPacket7F, 0, sizeof(tPacket7F));
+    tPacket7F.nPacketId = 0x7f;
+    if (pUnit->eUnitType == UNIT_PLAYER) {
+      tPacket7F.nUnitType = 1;
+    }
+    tPacket7F.nUnitGUID = pUnit->nUnitGUID;
+    tPacket7F.nUnitLife = (uint16_t)nLifePercentage;
+    if (nLifePercentage >= 0xffff) {
+      tPacket7F.nUnitLife = 0xffff;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    eD2LevelId eLevelRaw = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    eD2LevelId eLevel = (uint16_t)eLevelRaw;
-    *(uint8_t*)(char*)&aPacket.p7F.nAreaID = (uint8_t)eLevelRaw;
-    *(uint8_t*)((char*)&aPacket.p7F.nAreaID + 1) = (uint8_t)(eLevelRaw >> 8);
-    BOOL bPartyDataChanged = SCMD_DispatchUnitPartyData(Clients::CLIENTS_GetControlUnit(pClient, 0), nErrLineOrAddr, eLevel, pUnit);
-    if (bPartyDataChanged) {
-      SCMD_QueuePacketForClient(pClient, (uint8_t*)&aPacket, 10);
+    tPacket7F.nAreaID = (short int)D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit));
+    if (SCMD_DispatchUnitPartyData(Clients::CLIENTS_GetControlUnit(pClient, 0), nLifePercentage, (uint16_t)tPacket7F.nAreaID, pUnit)) {
+      SCMD_QueuePacketForClient(pClient, (uint8_t*)&tPacket7F, sizeof(tPacket7F));
     }
-    if (!aPacket.p7F.nUnitType) {
+    if (!tPacket7F.nUnitType) {
       return;
     }
 
     D2UnitStrc* pPlayer = Clients::CLIENTS_GetControlUnit(pClient, 0);
-    nErrLineOrAddr = D2Common::Collision::GetCollisionDistance(pPlayer, pUnit);
-    if (nErrLineOrAddr <= 0x32) {
-      return;
+    if (D2Common::Collision::GetCollisionDistance(pPlayer, pUnit) > 0x32) {
+      D2GSPacketSrv0x90 tPacket90;
+      memset(&tPacket90, 0, sizeof(tPacket90));
+      tPacket90.nPacketId = 0x90;
+      tPacket90.nPlayerGUID = pUnit->nUnitGUID;
+      tPacket90.nPlayerX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      tPacket90.nPlayerY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      SCMD_QueuePacketForClient(pClient, (uint8_t*)&tPacket90, sizeof(tPacket90));
     }
-
-    *(uint8_t*)(char*)&aPacket.p7F.nAreaID = 0;
-    *(uint8_t*)((char*)&aPacket.p7F.nAreaID + 1) = 0;
-    *(uint16_t*)((char*)&aPacket.p90.nPlayerY + 1) = 0;
-    *(uint8_t*)((char*)&aPacket.p90.nPlayerY + 3) = 0;
-    uint32_t dwUnitGUID = pUnit->nUnitGUID;
-    aPacket.p7F.nUnitGUID = dwUnitGUID >> 0x18;
-    aPacket.p7F.nPacketId = 0x90;
-    aPacket.p7F.nUnitType = (uint8_t)dwUnitGUID;
-    aPacket.p7F.nUnitLife = (uint16_t)(dwUnitGUID >> 8);
-    nErrLineOrAddr = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    d2_store24((char*)&aPacket.p7F.nUnitGUID + 1, (uint32_t)nErrLineOrAddr & 0xffffffu);
-    *(uint8_t*)(char*)&aPacket.p7F.nAreaID = (uint8_t)(nErrLineOrAddr >> 0x18);
-    nErrLineOrAddr = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    *(uint8_t*)((char*)&aPacket.p7F.nAreaID + 1) = (uint8_t)nErrLineOrAddr;
-    *(uint16_t*)((char*)&aPacket.p90.nPlayerY + 1) = (uint16_t)(nErrLineOrAddr >> 8);
-    *(uint8_t*)((char*)&aPacket.p90.nPlayerY + 3) = (uint8_t)(nErrLineOrAddr >> 0x18);
-    SCMD_QueuePacketForClient(pClient, (uint8_t*)&aPacket, 0xd);
 }
 
 // Sends opcode 0x9D item-owned packet to pClient. Serialises pItem into a 247-byte buffer (header: packet ID, total size, action, container slot, item GUID, owner type, owner GUID), temporarily applying eItemFlag during serialisation then restoring saved flags. Also sends socketed-item sub-packets via Send0x9DItemInSocket. Halts if serialised packet exceeds 0xFC bytes.
@@ -2300,6 +2239,21 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_10(D2UnitStrc * p
     return p->eUnitFlagsEx >> 10 & 1;
 }
 
+// The 0xAC add-monster packet: a fixed head, then the bit stream of mode, components, unique info and stats.
+#pragma pack(push, 1)
+struct D2GSPacketSrv0xAC {
+    /* 0x00 */ uint8_t nPacketId;
+    /* 0x01 */ uint32_t nUnitGUID;
+    /* 0x05 */ uint16_t nClassId;
+    /* 0x07 */ uint16_t nPosX;
+    /* 0x09 */ uint16_t nPosY;
+    /* 0x0B */ uint8_t nLifePercent;
+    /* 0x0C */ uint8_t nPacketSize;
+    /* 0x0D */ uint8_t aBitStream[0xf4];
+};
+#pragma pack(pop)
+static_assert(sizeof(D2GSPacketSrv0xAC) == 0x101, "D2GSPacketSrv0xAC is 0x101 bytes");
+
 // Server-to-client packet builder/sender for D2GS message 0xAC (spawn/add a monster on the client). For a UNIT_MONSTER, bit-packs into a temp BitBuffer: animation mode (clamped to Attack2/Block/Kick/Death/Neutral), component/equipment indices, boss/champion/unique/superunique/minion/ghostly type flags, superunique boss number, the UMod list, the monster name seed, pet ownership (owner GUID when the owner is a player whose pet type==7), an optional owner GUID for player-owned units, and the network-visible stat list (only stats flagged ITEMSTATCOSTFLAG_SEND_OTHER, written using each stat's sendBits/sendParamBits). Prepends the 0xAC header (id, GUID, classId, X/Y, hp%, total size) and dispatches via NET_D2GS_SERVER_SendPacket_Helper to the given client. No-op for null/non-monster units. Stack-guarded.
 void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = UNIT_COUNT;
@@ -2310,10 +2264,10 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
       return;
     }
 
-    uint8_t aPacket[260];
-    aPacket[0] = 0xac;
-    *(uint32_t*)(aPacket + 1) = pUnit->nUnitGUID;
-    *(uint16_t*)(aPacket + 5) = (uint16_t)pUnit->nClassId;
+    D2GSPacketSrv0xAC tPacket;
+    tPacket.nPacketId = 0xac;
+    tPacket.nUnitGUID = pUnit->nUnitGUID;
+    tPacket.nClassId = (uint16_t)D2Common::Units::GetClassIdInline(pUnit);
     int nPosX;
     switch ((int)pUnit->eUnitType) {
       case UNIT_OBJECT:
@@ -2326,7 +2280,7 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
         break;
     }
 
-    *(uint16_t*)(aPacket + 7) = (uint16_t)nPosX;
+    tPacket.nPosX = (uint16_t)nPosX;
     int nPosY;
     switch ((int)pUnit->eUnitType) {
       case UNIT_OBJECT:
@@ -2339,10 +2293,10 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
         break;
     }
 
-    *(uint16_t*)(aPacket + 9) = (uint16_t)nPosY;
-    aPacket[0xb] = Monsters::MONSTER_GetHpPercent128(pUnit);
+    tPacket.nPosY = (uint16_t)nPosY;
+    tPacket.nLifePercent = Monsters::MONSTER_GetHpPercent128(pUnit);
     D2BitBufferStrc bitBuffer;
-    Fog::BitBuffer::InitBitBuffer(&bitBuffer, aPacket + 0xd, 0xf4);
+    Fog::BitBuffer::InitBitBuffer(&bitBuffer, tPacket.aBitStream, sizeof(tPacket.aBitStream));
     if (pUnit->eAnimMode.ePlayerMode == eD2MonsterAnimMode_ns::Skill1) {
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, pUnit->eAnimMode.ePlayerMode, 4);
     } else if (pUnit->eAnimMode.ePlayerMode == eD2MonsterAnimMode_ns::Skill2) {
@@ -2415,7 +2369,7 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 8);
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, Monsters::GetNameSeed(pUnit), 16);
       D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
-      if (pOwner && pOwner->eUnitType == UNIT_PLAYER && PLAYER::PlayerPets::GetOwnersPetType(pOwner, *(uint32_t*)(aPacket + 1)) == 7) {
+      if (pOwner && pOwner->eUnitType == UNIT_PLAYER && PLAYER::PlayerPets::GetOwnersPetType(pOwner, tPacket.nUnitGUID) == 7) {
         Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
         Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, pOwner->nUnitGUID, 32);
       } else {
@@ -2473,8 +2427,8 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
     Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 1);
     send_packet:
     int nPacketSize = Fog::BitBuffer::GetNextPositon(&bitBuffer) + 13;
-    aPacket[0xc] = (uint8_t)nPacketSize;
-    SCMD_QueuePacketForClient(pClient, aPacket, nPacketSize);
+    tPacket.nPacketSize = (uint8_t)nPacketSize;
+    SCMD_QueuePacketForClient(pClient, (uint8_t*)&tPacket, nPacketSize);
 }
 
 // Server-to-client Warden anti-cheat module packet. Opcode 0xAE, variable size (max 510 bytes).

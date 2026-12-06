@@ -4,6 +4,26 @@
   "file": "Source/D2Common/Item.cpp",
   "functions": [
     {
+      "name": "ITEM_CountSetPieces",
+      "address": "00663a10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00663a10"
+        }
+      ],
+      "namespace": "D2Common::Item",
+      "calledFunctions": [
+        "ITEM_CountSetPieces"
+      ],
+      "paramStorage": [
+        [
+          "nEquippedMask",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "ITEM_UpdateSetItemStates",
       "address": "00663a20",
       "lines": [

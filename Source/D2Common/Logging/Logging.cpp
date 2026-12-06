@@ -17,6 +17,18 @@ void __fastcall D2COMMON_Set_gpItemTypeTableContext(uint32_t nSize) {
     *(uint32_t*)(char*)&gpItemTypeTableContext = nSize;
 }
 
+// Opens the log file for writing, in text mode.
+// 00624720 is the out-of-line copy, with no callers; LOGGING_OpenLogFile expands it.
+static inline FILE * LOGGING_OpenFile(char * szLogFileName) {
+    return fopen(szLogFileName, "wt");
+}
+
+// Closes the log file.
+// 00624730 is the out-of-line copy, with no callers; CloseLogging expands it.
+static inline void LOGGING_CloseFile(FILE * pFile) {
+    fclose(pFile);
+}
+
 void __stdcall MISC_SafeStrncpy(char * szText, size_t nSize) {
     _SYSTEMTIME szLogBuf;
     /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ GetLocalTime(&szLogBuf);
@@ -104,7 +116,7 @@ int32_t __fastcall LOGGING_OpenLogFile(char * szLogFileName) {
       return 1;
     }
 
-    pLOGFILE = fopen(szLogFileName, "wt");
+    pLOGFILE = LOGGING_OpenFile(szLogFileName);
     if (!pLOGFILE) {
       return 0;
     }
@@ -119,9 +131,12 @@ void __stdcall CloseLogging() {
       return;
     }
 
-    fclose(pLOGFILE);
+    LOGGING_CloseFile(pLOGFILE);
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&lpCriticalSection_0096ca30);
     pLOGFILE = 0;
 }
+
+static void * keep_00624720 = (0 ? (LOGGING_OpenFile(*(char * *)0), (void *)0) : (void *)0);
+static void * keep_00624730 = (0 ? (LOGGING_CloseFile(*(FILE * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Logging

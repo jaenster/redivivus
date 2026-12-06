@@ -91,12 +91,23 @@ struct D2WinTrustData {
 
 #endif // D2_MODULE_D2Hell
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Hell)
+#if defined(_WIN64)
+// WINTRUST_FILE_INFO as WinVerifyTrust reads it: natural alignment, so pcwszFilePath sits at
+// +0x08 on a 64-bit target. Packed, it lands at +0x04 and the API reads half a pointer.
+struct D2WinTrustFileInfo {
+    DWORD cbStruct;
+    LPCWSTR pcwszFilePath;
+    HANDLE hFile;
+    GUID * pgKnownSubject;
+};
+#else
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2WinTrustFileInfo {
     /* 0x00 */ DWORD cbStruct;
     /* 0x04 */ LPCWSTR pcwszFilePath;
     /* 0x08 */ HANDLE hFile;
     /* 0x0C */ GUID * pgKnownSubject;
 }; __pragma(pack(pop)) D2_PACKED_END
+#endif
 
 #endif // D2_MODULE_D2Hell
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Hell)

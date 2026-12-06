@@ -229,6 +229,20 @@ typedef void (__fastcall *fnUnitIterCallback)(void * pUnit);
 
 namespace D2Client { namespace UNIT { namespace CUnit {
 
+// The hash table of server-side units of one unit type.
+// 00463920 is the out-of-line copy, with no callers; UNITS_FindClientSideUnit and MISSILE_GetOwnerUnit
+// expand it (the Mac too).
+static inline D2UnitStrc * * CUNIT_GetServerSideHashTable(eD2UnitType eUnitType) {
+    return ServerSideUnitHashTables[eUnitType];
+}
+
+// The hash table of client-side units of one unit type.
+// 00463930 is the out-of-line copy, with no callers; UNITS_FindServerSideUnit and MISSILE_GetOwnerUnit
+// expand it (the Mac too).
+static inline D2UnitStrc * * CUNIT_GetClientSideHashTable(eD2UnitType eUnitType) {
+    return ClientSideUnitHashTables[eUnitType];
+}
+
 // 1.14d mac: 000fc60e
 static D2_INLINE D2UnitStrc * __stdcall FindUnit(D2UnitStrc * * ppUnitHashTable, int32_t nListIndex, eD2UnitType eUnitType, int32_t nUnitGUID) {
     D2UnitStrc* pCurUnit = ppUnitHashTable[nListIndex];
@@ -253,13 +267,13 @@ static D2_INLINE D2UnitStrc * __stdcall FindUnit(D2UnitStrc * * ppUnitHashTable,
 
 // 1.14d mac: 000fc5ec
 D2UnitStrc * __fastcall UNITS_FindClientSideUnit(int32_t nUnitGUID, eD2UnitType eUnitType) {
-    D2UnitStrc* pUnit = FindUnit(ServerSideUnitHashTables[eUnitType], nUnitGUID & 0x7f, eUnitType, nUnitGUID);
+    D2UnitStrc* pUnit = FindUnit(CUNIT_GetServerSideHashTable(eUnitType), nUnitGUID & 0x7f, eUnitType, nUnitGUID);
     return pUnit;
 }
 
 // 1.14d mac: 000fc668
 D2UnitStrc * __fastcall UNITS_FindServerSideUnit(int32_t nUnitGUID, eD2UnitType eUnitType) {
-    D2UnitStrc* pUnit = FindUnit(ClientSideUnitHashTables[eUnitType], nUnitGUID & 0x7f, eUnitType, nUnitGUID);
+    D2UnitStrc* pUnit = FindUnit(CUNIT_GetClientSideHashTable(eUnitType), nUnitGUID & 0x7f, eUnitType, nUnitGUID);
     return pUnit;
 }
 
@@ -285,11 +299,11 @@ D2UnitStrc * __fastcall MISSILE_GetOwnerUnit(D2UnitStrc * pUnit) {
       eUnitType = pUnit->eOwnerType;
       nUnitGUID = pUnit->nOwnerGUID;
       if (eUnitType == UNIT_MISSILE) {
-        pOwnerUnit = FindUnit(ClientSideUnitHashTables[3], nUnitGUID & 0x7f, UNIT_MISSILE, nUnitGUID);
+        pOwnerUnit = FindUnit(CUNIT_GetClientSideHashTable(UNIT_MISSILE), nUnitGUID & 0x7f, UNIT_MISSILE, nUnitGUID);
         return pOwnerUnit;
       }
 
-      pOwnerUnit = FindUnit(ServerSideUnitHashTables[eUnitType], nUnitGUID & 0x7f, eUnitType, nUnitGUID);
+      pOwnerUnit = FindUnit(CUNIT_GetServerSideHashTable(eUnitType), nUnitGUID & 0x7f, eUnitType, nUnitGUID);
       return pOwnerUnit;
     }
 
@@ -541,6 +555,9 @@ static uint32_t __stdcall CUNIT_CalculateSpriteBounds(uint32_t nFrame, uint32_t 
 
     return 0;
 }
+
+static void * keep_00463920 = (0 ? (CUNIT_GetServerSideHashTable(*(eD2UnitType *)0), (void *)0) : (void *)0);
+static void * keep_00463930 = (0 ? (CUNIT_GetClientSideHashTable(*(eD2UnitType *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UNIT::CUnit
 
@@ -1117,7 +1134,8 @@ uint16_t * __fastcall GetName(D2UnitStrc * pUnit) {
       case UNIT_WARP:
         return nullptr;
       case UNIT_ITEM: {
-        return D2Lang::StrTable::strtable::GetLocaleString(D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId)->wNameStr);
+        const uint32_t nClassId = pUnit->nClassId; // steer-ok: the asm keeps the class id in esi (a named local), not a scratch register
+        return D2Lang::StrTable::strtable::GetLocaleString(D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId)->wNameStr);
       }
     }
 
@@ -1384,9 +1402,9 @@ void __fastcall CLIENT_SyncPathFromServer(D2UnitStrc * pDynamicPath) {
     pCurPath->dwPathPoints = pLocalPath->dwPathPoints;
     pCurPath->nSavedPathPoints = pLocalPath->nSavedPathPoints;
     short int nTmpY;
-    nTmpY = pLocalPath->nTargetY;
-    pCurPath->nTargetX = pLocalPath->nTargetX;
-    pCurPath->nTargetY = nTmpY;
+    nTmpY = pLocalPath->tTargetCoord.nY;
+    pCurPath->tTargetCoord.nX = pLocalPath->tTargetCoord.nX;
+    pCurPath->tTargetCoord.nY = nTmpY;
     nTmpY = pLocalPath->nPrevTargetY;
     pCurPath->nPrevTargetX = pLocalPath->nPrevTargetX;
     pCurPath->nPrevTargetY = nTmpY;

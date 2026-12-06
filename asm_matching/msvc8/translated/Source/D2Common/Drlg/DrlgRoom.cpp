@@ -203,72 +203,35 @@ D2RoomExStrc * __fastcall DRLGSPAWN_GetRandomPresetSpawnPoint(D2DrlgLevelStrc * 
     0x5
 }; D2_STATIC_GUARD(gaSpawnPointGroupTable, "D2Common::Drlg::DrlgRoom::DRLGSPAWN_GetRandomPresetSpawnPoint::gaSpawnPointGroupTable");
 
-    int nSpawnPointIdx;
-    int* pnSpawnType;
-    int nSelectedIdx;
-    uint32_t nSeedLow;
-    D2SeedStrc sNextSeed;
-    int32_t nSpawnIdx;
-    nSpawnIdx = pLevel->nSpawnPointCount;
-    uint32_t nMatchingCount;
-    nMatchingCount = 0;
-    if (nSpawnIdx > 0) {
-      uint64_t nSeedHighU;
-      pnSpawnType = &pLevel->aSpawnPoints[0].nSpawnType;
-      do {
-        if (nSpawnType == *pnSpawnType || gaSpawnPointGroupTable[nSpawnType * 2] && gaSpawnPointGroupTable[nSpawnType * 2 + 1] == gaSpawnPointGroupTable[*pnSpawnType * 2 + 1]) {
-          nMatchingCount++;
-        }
-
-        pnSpawnType += 3;
-        nSpawnIdx--;
-      } while (nSpawnIdx);
-
-      if (nMatchingCount) {
-        if ((int)nMatchingCount <= 0) {
-          nSelectedIdx = 1;
-        } else {
-          nSeedHighU = (uint64_t)pLevel->sSeed.nSeedHigh;
-          nSeedLow = pLevel->sSeed.nSeedLow;
-          if (nMatchingCount & nMatchingCount - 1) {
-            sNextSeed = (D2SeedStrc)((uint64_t)nSeedLow * 0x6ac690c5 + nSeedHighU);
-            pLevel->sSeed.nSeedHigh = sNextSeed.nSeedHigh;
-            pLevel->sSeed.nSeedLow = sNextSeed.nSeedLow;
-            nSelectedIdx = (int)(sNextSeed.nSeedLow % nMatchingCount) + 1;
-          } else {
-            sNextSeed = (D2SeedStrc)((uint64_t)nSeedLow * 0x6ac690c5 + nSeedHighU);
-            nSelectedIdx = (nMatchingCount - 1 & sNextSeed.nSeedLow) + 1;
-            pLevel->sSeed = sNextSeed;
-          }
-        }
-
-        goto find_selected_point;
+    int nMatchingCount = 0;
+    for (int i = 0; i < pLevel->nSpawnPointCount; ++i) {
+      const int nOtherType = pLevel->aSpawnPoints[i].nSpawnType;
+      if (nSpawnType == nOtherType || gaSpawnPointGroupTable[nSpawnType * 2] && gaSpawnPointGroupTable[nSpawnType * 2 + 1] == gaSpawnPointGroupTable[nOtherType * 2 + 1]) {
+        ++nMatchingCount;
       }
     }
 
-    nSelectedIdx = 0;
-    find_selected_point:
-    nSpawnPointIdx = 0;
-    if (pLevel->nSpawnPointCount > 0) {
-      pnSpawnType = &pLevel->aSpawnPoints[0].nSpawnType;
-      do {
-        if (nSpawnType == *pnSpawnType || gaSpawnPointGroupTable[nSpawnType * 2] && gaSpawnPointGroupTable[nSpawnType * 2 + 1] == gaSpawnPointGroupTable[*pnSpawnType * 2 + 1]) {
-          nSelectedIdx--;
-        }
-        if (nSelectedIdx <= 0) {
-          break;
-        }
+    int nSelected;
+    if (nMatchingCount) {
+      nSelected = D2_SeedRollLimited(&pLevel->sSeed, nMatchingCount) + 1;
+    } else {
+      nSelected = 0;
+    }
 
-        nSpawnPointIdx++;
-        pnSpawnType += 3;
-      } while (nSpawnPointIdx < pLevel->nSpawnPointCount);
+    int nSpawnPointIdx = 0;
+    for (; nSpawnPointIdx < pLevel->nSpawnPointCount; ++nSpawnPointIdx) {
+      const int nOtherType = pLevel->aSpawnPoints[nSpawnPointIdx].nSpawnType;
+      if (nSpawnType == nOtherType || gaSpawnPointGroupTable[nSpawnType * 2] && gaSpawnPointGroupTable[nSpawnType * 2 + 1] == gaSpawnPointGroupTable[nOtherType * 2 + 1]) {
+        --nSelected;
+      }
+      if (nSelected <= 0) {
+        break;
+      }
     }
 
     *pnOutX = pLevel->aSpawnPoints[nSpawnPointIdx].nX;
-    int32_t nSpawnY = pLevel->aSpawnPoints[nSpawnPointIdx].nY;
-    *pnOutY = nSpawnY;
-    D2RoomExStrc* pRoomEx = GetRoomOfCoords(*pnOutX, nSpawnY, pLevel->pDrlg, nullptr, pLevel);
-    return pRoomEx;
+    *pnOutY = pLevel->aSpawnPoints[nSpawnPointIdx].nY;
+    return GetRoomOfCoords(*pnOutX, *pnOutY, pLevel->pDrlg, nullptr, pLevel);
 }
 
 // Finds a waypoint room in a level. Iterates rooms checking waypoint flags,

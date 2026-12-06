@@ -133,6 +133,12 @@ template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::Next
     return (::StringEntryNode*)(nFirstLink <= 0 ? 0 : nFirstLink);
 }
 
+// The hash table's first node: its full list's first node, or NULL when the list is empty.
+// 0060e6d0 is an out-of-line COMDAT copy with no callers; T not proven, filed with its StringEntryNode neighbours.
+::StringEntryNode * __fastcall Unreferenced_0060e6d0(TSHashTable<::StringEntryNode, ::HASHKEY_STRI> * pTable) {
+    return pTable->tFullList.m_terminator.m_next <= 0 ? 0 : (::StringEntryNode*)pTable->tFullList.m_terminator.m_next;
+}
+
 // 1.14d mac: 00198f16 TSHashTable<StringEntryNode, HASHKEY_STRI>::Unlink
 template<> __declspec(noinline) inline void TSHashTable<StringEntryNode, HASHKEY_STRI>::Unlink(::StringEntryNode * pNode) {
     if (pNode->m_linktoslot.m_next) {
@@ -181,6 +187,18 @@ template<> __declspec(noinline) inline void TSExplicitList<StringEntryNode, -572
         pLink->m_next = 0;
       }
     }
+}
+
+// The list constructor: an empty list with link offset 0.
+// 0060e870 is an out-of-line COMDAT copy with no callers.
+StormLinkedListStrc * __fastcall Unreferenced_0060e870(StormLinkedListStrc * pList) {
+    StormLinkStrc* pSVar1 = &pList->head;
+    pSVar1->pPrevLink = 0;
+    pSVar1->pNext = 0;
+    pList->head.pPrevLink = pSVar1;
+    pList->nLinkOffset = 0;
+    pList->head.pNext = ~(uintptr_t)pSVar1;
+    return pList;
 }
 
 template<> TSExplicitList<::StringEntryNode, -572662307>* TSExplicitList<StringEntryNode, -572662307>::CopyConstructor(TSExplicitList<::StringEntryNode, -572662307>* pSource) {

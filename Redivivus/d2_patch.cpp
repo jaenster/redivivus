@@ -36,10 +36,12 @@
 #include "Redivivus/d2_trace.h"
 
 #include "Source/D2CMP/Src/LRUCache.h"
+#include "Source/D2Client/Game/SCmd.h"
 #include "Source/D2Game/Game/CCmd.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2Common.globals.h"
 #include "Source/D2Common/DataTbls/LvlTbls.h"
+#include "Source/D2Net/D2Net.h"
 #include "Source/D2Win/D2Win.globals.h"
 #include "Source/Fog/Source/SFile.h"
 
@@ -124,6 +126,39 @@ void __fastcall D2PATCH_ClientMessageGameSetup(D2GSClientMsgEnvelopeStrc* pPacke
 void __fastcall D2PATCH_ClientMessageInGame(char* pBytes, uint32_t nSize) {
     CountServerPacket(pBytes, nSize);
     g_pfnClientMessageInGame(pBytes, nSize);
+}
+
+// Per-opcode counts of the packets the client game dispatches, for d2ctl's `pkt`, and a
+// trace line for the first two of each opcode. NET_D2GS_CLIENT_PacketHandle_to0xAF (0045f7b0)
+// dispatches one buffer of packets per call, from its one caller,
+// NET_D2GS_CLIENT_HandleAllNonVariableSizePackets (Game.cpp). 1.14d counts nothing there, so the
+// count lives here rather than in the handler, and walks the buffer the way the handler
+// does - each packet's size from the incoming table, the variable size as the step, stopping
+// where the handler stops - and then hands the buffer over unchanged.
+typedef void(__fastcall* PfnClientPacketHandle)(char*, uint32_t);
+PfnClientPacketHandle g_pfnClientPacketHandle = &D2Client::GAME::SCmd::NET_D2GS_CLIENT_PacketHandle_to0xAF;
+
+void CountClientPackets(char* pBytes, uint32_t nSize) {
+    if (nSize == (uint32_t)-1) return;
+    int nRemaining = (int)nSize;
+    while (nRemaining > 0) {
+        uint8_t byPacketId = (uint8_t)*pBytes;
+        if (++g_anClientPktCount[byPacketId] <= 2)
+            D2TraceFmt("SPKT %02X", (unsigned)byPacketId);
+        int nVariableSize = 0;
+        if (!D2Net::Game::Server::NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize(pBytes, nSize, &nVariableSize))
+            return;
+        if (byPacketId >= 0xaf) return;
+        uint16_t nStep = (uint16_t)nVariableSize;
+        if (!nStep) return;
+        nRemaining -= nStep;
+        pBytes += nStep;
+    }
+}
+
+void __fastcall D2PATCH_ClientPacketHandle(char* pBytes, uint32_t nSize) {
+    CountClientPackets(pBytes, nSize);
+    g_pfnClientPacketHandle(pBytes, nSize);
 }
 
 // The originals, reached INDIRECTLY so the redirects below cannot rewrite them and
@@ -375,6 +410,10 @@ void D2PATCH_InstallAll(void) {
                              (void*)&D2PATCH_ClientMessageGameSetup, 1);
     D2PATCH_RedirectAllCalls((void*)&D2Game::GAME::CCmd::NET_D2GS_SERVER_ProcessClientMessage_InGame,
                              (void*)&D2PATCH_ClientMessageInGame, 1);
+
+    // One call, from NET_D2GS_CLIENT_HandleAllNonVariableSizePackets (Game.cpp).
+    D2PATCH_RedirectAllCalls((void*)&D2Client::GAME::SCmd::NET_D2GS_CLIENT_PacketHandle_to0xAF,
+                             (void*)&D2PATCH_ClientPacketHandle, 1);
 
     // Brand the build: the version line reads "R<Ghidra version>" (ghidra_version.cpp,
     // written by each regen) instead of "v 1.14d". This is a deliberate DIVERGENCE from

@@ -62,6 +62,26 @@
       ]
     },
     {
+      "name": "ANIMDATA_HashName",
+      "address": "0066a870",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0066a870"
+        }
+      ],
+      "namespace": "D2Common::DATATBLS::AnimTbls",
+      "calledFunctions": [
+        "ANIMDATA_HashName"
+      ],
+      "paramStorage": [
+        [
+          "szName",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "ANIMDATA_CompareNames",
       "address": "0066a890",
       "lines": [

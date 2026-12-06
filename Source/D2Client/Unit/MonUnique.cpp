@@ -33,9 +33,16 @@ typedef void (__fastcall *pfnMonUniqueModInit)(D2UnitStrc * pUnit, int32_t eModi
 
 namespace D2Client::UNIT::MonUnique {
 
+// A unit's monster data, null when it is not a monster.
+// 004ac730 is the out-of-line copy, with no callers; GetMonUModList and the name-seed and boss-id
+// getters and setters expand it.
+D2_INLINE D2UnitDataMonsterStrc * __fastcall MONUNIQUE_GetMonsterData(D2UnitStrc * pUnit) {
+    return pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+}
+
 // 1.14d mac: 0011c888 D2Client::UNIT::MonUnique::GetMonUModList
 uint8_t * __fastcall GetMonUModList(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!MONUNIQUE_GetMonsterData(pUnit)) {
       return nullptr;
     }
 
@@ -44,7 +51,7 @@ uint8_t * __fastcall GetMonUModList(D2UnitStrc * pUnit) {
 
 // Unreferenced_004ac760 as its callers expand it: the monster's name seed, 0 without monster data.
 static inline uint16_t MONUNIQUE_GetNameSeedInline(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!MONUNIQUE_GetMonsterData(pUnit)) {
       return 0;
     }
 
@@ -53,7 +60,7 @@ static inline uint16_t MONUNIQUE_GetNameSeedInline(D2UnitStrc * pUnit) {
 
 // GetBossId as its callers expand it.
 static inline int16_t MONUNIQUE_GetBossIdInline(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!MONUNIQUE_GetMonsterData(pUnit)) {
       return 0;
     }
 
@@ -61,7 +68,7 @@ static inline int16_t MONUNIQUE_GetBossIdInline(D2UnitStrc * pUnit) {
 }
 
 uint16_t __fastcall Unreferenced_004ac760(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!MONUNIQUE_GetMonsterData(pUnit)) {
       return 0;
     }
 
@@ -88,7 +95,7 @@ void __fastcall SetBossId(D2UnitStrc * pUnit, int16_t nBossId) {
 
 // 1.14d mac: 0011c8e7
 int16_t __fastcall GetBossId(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!MONUNIQUE_GetMonsterData(pUnit)) {
       return 0;
     }
 
@@ -98,7 +105,7 @@ int16_t __fastcall GetBossId(D2UnitStrc * pUnit) {
 // Registers: pUnit in ECX; nTypeFlagMask in DX is tested against the monster's type flags (callers pass 2, 8, 0x80).
 // 1.14d mac: 0011c908
 BOOL __fastcall CheckMonTypeForMonster(D2UnitStrc * pUnit, uint16_t nTypeFlagMask) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!MONUNIQUE_GetMonsterData(pUnit)) {
       return 0;
     }
 
@@ -326,109 +333,97 @@ void __fastcall MONUNIQUE_ApplyModifierBloodRaven(D2UnitStrc * pUnit, int32_t eM
 // Applies a unique/champion monster resistance modifier to a unit (eModifier = the monster modifier/affix id). For mod 0x1c (stone skin) also doubles armorclass. Reads the unit's current fire/light/cold/poison/magic/damage resists and counts how many are already >=100 (maxed); if 2+ are maxed it skips additive mods (prevents over-stacking). mod 8 = +40 cold/fire/light (cold-resistant style), mod 0x1b = +20 to those, mods 9/0x12/0x11/0x17 = +75 single elemental resist, 0x19 = +20 magic resist, 0x1c = +50 damage resist. Does nothing unless bApply is non-zero. Mutates unit stats via STATLIST_SetUnitStat and returns nothing. __fastcall: pUnit in ECX, eModifier in EDX, bApply on the stack.
 // 1.14d mac: 0011cf31
 void __fastcall SetResistances(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
-    int nFireRes;
     if (!bApply) {
       return;
     }
+
     if (eModifier == 0x1c) {
-      nFireRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_armorclass, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_armorclass, nFireRes * 2, 0);
+      int nArmorClass = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_armorclass, 0) * 2;
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_armorclass, nArmorClass, 0);
     }
 
-    nFireRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_fireresist, 0);
+    int nImmunities = 0;
+    int nFireRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_fireresist, 0);
     int nLightRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_lightresist, 0);
     int nColdRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_coldresist, 0);
     int nPoisonRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonresist, 0);
-    int nDmgRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damageresist, 0);
-    int nCurMagicRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_magicresist, 0);
-    bApply = 0;
-    if (99 < nFireRes) {
-      bApply = 1;
+    int nDamageRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damageresist, 0);
+    int nMagicRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_magicresist, 0);
+    if (nFireRes >= 100) {
+      nImmunities++;
     }
-    if (99 < nLightRes) {
-      bApply++;
+    if (nLightRes >= 100) {
+      nImmunities++;
     }
-    if (99 < nColdRes) {
-      bApply++;
+    if (nColdRes >= 100) {
+      nImmunities++;
     }
-    if (99 < nPoisonRes) {
-      bApply++;
+    if (nPoisonRes >= 100) {
+      nImmunities++;
     }
-    if (99 < nDmgRes) {
-      bApply++;
+    if (nDamageRes >= 100) {
+      nImmunities++;
     }
-    if (nCurMagicRes >= 100) {
-      bApply++;
+    if (nMagicRes >= 100) {
+      nImmunities++;
     }
-    if ((int32_t)(uint32_t)bApply >= 2) {
+
+    if (nImmunities >= 2) {
       return;
     }
+
     if (eModifier == 8) {
       if (nColdRes < 100) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nColdRes + 0x28, 0);
-        if (nColdRes + 0x28 >= 100) {
-          bApply++;
+        int nNewColdRes = nColdRes + 40;
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nNewColdRes, 0);
+        if (nNewColdRes >= 100) {
+          nImmunities++;
         }
       }
-      if ((int32_t)(uint32_t)bApply < 2) {
+      if (nImmunities < 2) {
         if (nFireRes < 100) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nFireRes + 0x28, 0);
-          if (nFireRes + 0x28 >= 100) {
-            bApply++;
+          int nNewFireRes = nFireRes + 40;
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nNewFireRes, 0);
+          if (nNewFireRes >= 100) {
+            nImmunities++;
           }
         }
-        if ((int32_t)(uint32_t)bApply < 2 && nLightRes < 100) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 0x28, 0);
-          if (nLightRes + 0x28 >= 100) {
-            return;
-          }
+        if (nImmunities < 2 && nLightRes < 100) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 40, 0);
         }
       }
-    } else {
-      if (eModifier == 9) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nFireRes + 0x4b, 0);
-        return;
+    } else if (eModifier == 9) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nFireRes + 75, 0);
+    } else if (eModifier == 0x12) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nColdRes + 75, 0);
+    } else if (eModifier == 0x11) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 75, 0);
+    } else if (eModifier == 0x17) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_poisonresist, nPoisonRes + 75, 0);
+    } else if (eModifier == 0x19) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_magicresist, nMagicRes + 20, 0);
+    } else if (eModifier == 0x1b) {
+      if (nColdRes < 75) {
+        int nNewColdRes = nColdRes + 20;
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nNewColdRes, 0);
+        if (nNewColdRes >= 100) {
+          nImmunities++;
+        }
       }
-      if (eModifier == 0x12) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nColdRes + 0x4b, 0);
-        return;
-      }
-      if (eModifier == 0x11) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 0x4b, 0);
-        return;
-      }
-      if (eModifier == 0x17) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_poisonresist, nPoisonRes + 0x4b, 0);
-        return;
-      }
-      if (eModifier == 0x19) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_magicresist, nCurMagicRes + 0x14, 0);
-        return;
-      }
-      if (eModifier == 0x1b) {
-        if (nColdRes < 0x4b) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nColdRes + 0x14, 0);
-          if (nColdRes + 0x14 >= 100) {
-            bApply++;
+      if (nImmunities < 2) {
+        if (nFireRes < 75) {
+          int nNewFireRes = nFireRes + 20;
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nNewFireRes, 0);
+          if (nNewFireRes >= 100) {
+            nImmunities++;
           }
         }
-        if ((int32_t)(uint32_t)bApply < 2) {
-          if (nFireRes < 0x4b) {
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nFireRes + 0x14, 0);
-            if (nFireRes + 0x14 >= 100) {
-              bApply++;
-            }
-          }
-          if ((int32_t)(uint32_t)bApply < 2 && nLightRes < 0x4b) {
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 0x14, 0);
-            if (nLightRes + 0x14 >= 100) {
-              return;
-            }
-          }
+        if (nImmunities < 2 && nLightRes < 75) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 20, 0);
         }
-      } else if (eModifier == 0x1c) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_damageresist, nDmgRes + 0x32, 0);
       }
+    } else if (eModifier == 0x1c) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_damageresist, nDamageRes + 50, 0);
     }
 }
 
@@ -1374,83 +1369,80 @@ void __fastcall MONSTER_BuildUniqueName(D2UnitStrc * pUnit, uint16_t * wszText, 
     0x0
 }; D2_STATIC_GUARD(gwMonsterSoundTableSize, "D2Client::UNIT::Monster::MONSTER_BuildUniqueName::gwMonsterSoundTableSize");
 
-    int _nSuffixId;
-    uint16_t* pszLocaleStr;
-    int32_t nWordWidth;
-    int nTotalWideLen = 0;
     *wszText = L'\0';
-    if (!((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
       return;
     }
 
-    uint8_t* pMonUModList = pUnit->pUnitData.pUnitDataMonster->MonUModList;
+    D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+    if (!pMonsterData) {
+      return;
+    }
+
+    uint8_t* pMonUModList = pMonsterData->MonUModList;
     if (!pMonUModList) {
       return;
     }
 
-    int32_t nPrevFont = IsMonsterMinion(pUnit);
-    if (nPrevFont) {
+    if (IsMonsterMinion(pUnit)) {
       if (nSuffixId) {
-        pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(nSuffixId);
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pszLocaleStr);
-        pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pszLocaleStr);
-        pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xc95);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pszLocaleStr);
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, D2Lang::StrTable::strtable::GetLocaleString(nSuffixId));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xc95));
+      } else {
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xc95));
+      }
+      return;
+    }
+
+    int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
+    int32_t nTotalPixelWidth = 0;
+    uint32_t nWordCount = 0;
+    int nTotalWideLen = 0;
+    if (nSuffixId) {
+      nWordCount = 1;
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(nSuffixId));
+      nTotalWideLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(nSuffixId));
+      nTotalPixelWidth = D2Win::Src::D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString(nSuffixId));
+    }
+
+    switch (pUnit->nClassId) {
+      case 0x2c0:
+      case 0x2c1:
+      case 0x2c2:
+      case 0x2c3:
+      case 0x2c4:
+      case 0x2c5:
+        return;
+    }
+
+    for (int i = 0; i < 9; i++) {
+      uint8_t nModId = pMonUModList[i];
+      if (!gwMonsterSoundTableSize[nModId]) {
+        continue;
+      }
+
+      if (nWordCount && nTotalWideLen + 1 < nPrefixId - 1) {
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, gnMonsterUniqueNameBuffer);
+        nTotalWideLen++;
+        nTotalPixelWidth += D2Win::Src::D2WinFont::DRAW_text0(gnMonsterUniqueNameBuffer);
+      }
+
+      if (nTotalWideLen < nPrefixId - 1) {
+        uint16_t* wszModName = D2Lang::StrTable::strtable::GetLocaleString(gwMonsterSoundTableSize[nModId]);
+        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszModName) + nTotalWideLen < nPrefixId - 1) {
+          nTotalWideLen += D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszModName);
+          nTotalPixelWidth += D2Win::Src::D2WinFont::DRAW_text0(wszModName);
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszModName);
+          nWordCount++;
+        }
+      }
+
+      if (nTotalPixelWidth > 0x1e0) {
+        D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
         return;
       }
-
-      pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xc95);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pszLocaleStr);
-      return;
     }
-
-    nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
-    int32_t nTotalPixelWidth = 0;
-    if (nSuffixId) {
-      pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(nSuffixId);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pszLocaleStr);
-      pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(nSuffixId);
-      nTotalWideLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pszLocaleStr);
-      pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(nSuffixId);
-      nTotalPixelWidth = D2Win::Src::D2WinFont::DRAW_text0(pszLocaleStr);
-    }
-
-    uint32_t nWordCount = (uint32_t)(nSuffixId != 0);
-    if (!(pUnit->nClassId < 0x2c0 || pUnit->nClassId > 0x2c5)) {
-      return;
-    }
-
-    _nSuffixId = 0;
-    do {
-      uint8_t byModId;
-      byModId = pMonUModList[_nSuffixId];
-      if (gwMonsterSoundTableSize[byModId]) {
-        if (nWordCount && nTotalWideLen + 1 < nPrefixId - 1) {
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, gnMonsterUniqueNameBuffer);
-          nWordWidth = D2Win::Src::D2WinFont::DRAW_text0(gnMonsterUniqueNameBuffer);
-          nTotalPixelWidth += nWordWidth;
-          nTotalWideLen++;
-        }
-        if (nTotalWideLen < nPrefixId - 1) {
-          pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(gwMonsterSoundTableSize[byModId]);
-          nWordWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pszLocaleStr);
-          if (nWordWidth + nTotalWideLen < nPrefixId - 1) {
-            nWordWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pszLocaleStr);
-            nTotalWideLen += nWordWidth;
-            nWordWidth = D2Win::Src::D2WinFont::DRAW_text0(pszLocaleStr);
-            nTotalPixelWidth += nWordWidth;
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pszLocaleStr);
-            nWordCount++;
-          }
-        }
-        if (nTotalPixelWidth > 0x1e0) {
-          break;
-        }
-      }
-
-      _nSuffixId++;
-    } while (_nSuffixId < 9);
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }

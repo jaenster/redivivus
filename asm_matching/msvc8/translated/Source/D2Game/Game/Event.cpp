@@ -552,7 +552,7 @@ void __fastcall EVENT_DispatchAllTimers(::SGAMEDATA * pGame) {
 
 // Checks if a timer of the specified type already exists on a unit. Walks the unit's timer linked list (pNextTimerOnUnit) and returns the earliest scheduled frame number if a matching timer type is found, 0 if not found. Used to prevent duplicate timers on units.
 // 1.14d mac: 001ab866
-int32_t __fastcall EVENT_GetTimerFrame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType) {
+uint32_t __fastcall EVENT_GetTimerFrame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType) {
     D2TimerStrc* pTimer = UNIT::SUnit::GetTimerList(pUnit);
     int nBestFrame = 0;
     while (pTimer) {

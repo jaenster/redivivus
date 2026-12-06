@@ -688,7 +688,7 @@ void __stdcall DRAW_BuildHSLTransformTables(LPPALETTEENTRY pPalette, D2HSLColorS
     }
 }
 
-static void DRAW_BuildBrightenLightnessTable(D2HSLColorStrc * pHSLPalette, LPPALETTEENTRY pPalette) {
+static void DRAW_BuildBrightenLightnessTable(LPPALETTEENTRY pPalette, D2HSLColorStrc * pHSLPalette) {
     tagRGBQUAD rgbWorkBuffer[256];
     double dOldLightness;
     double* pdHSLEntry = &pHSLPalette[0].dLightness;
@@ -718,48 +718,22 @@ static void DRAW_BuildBrightenLightnessTable(D2HSLColorStrc * pHSLPalette, LPPAL
 
 LPPALETTEENTRY __stdcall DRAW_BuildAllPaletteTables(tagPALETTEENTRY * pPaletteEntry) {
     // Static local variables (originally global data)
-    static uint8_t gpPaletteArray[38] = {
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0x4d,
-    0x4d,
-    0x0,
-    0xff,
-    0x0,
-    0x69,
-    0x69,
-    0xff,
-    0xc7,
-    0xb3,
-    0x77,
-    0x69,
-    0x69,
-    0x69,
-    0x0,
-    0x0,
-    0x0,
-    0xd0,
-    0xc2,
-    0x7d,
-    0xff,
-    0xa8,
-    0x0,
-    0xff,
-    0xff,
-    0x64,
-    0x0,
-    0x80,
-    0x0,
-    0xae,
-    0x0,
-    0xff,
-    0x0,
-    0xc8
+    static uint8_t gpPaletteArray[39] = {
+    0xff, 0xff, 0xff,
+    0xff, 0x4d, 0x4d,
+    0x0, 0xff, 0x0,
+    0x69, 0x69, 0xff,
+    0xc7, 0xb3, 0x77,
+    0x69, 0x69, 0x69,
+    0x0, 0x0, 0x0,
+    0xd0, 0xc2, 0x7d,
+    0xff, 0xa8, 0x0,
+    0xff, 0xff, 0x64,
+    0x0, 0x80, 0x0,
+    0xae, 0x0, 0xff,
+    0x0, 0xc8, 0x0
 }; D2_STATIC_GUARD(gpPaletteArray, "D2CMP::Draw::DRAW_BuildAllPaletteTables::gpPaletteArray");
 
-    int iEntry;
     D2HSLColorStrc ahslColors[256];
     if (!pPaletteEntry) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ab);
@@ -767,13 +741,7 @@ LPPALETTEENTRY __stdcall DRAW_BuildAllPaletteTables(tagPALETTEENTRY * pPaletteEn
     }
 
     LPPALETTEENTRY pPaletteData = (LPPALETTEENTRY)D2Hell::D2MEM_VirtualAlloc(0x6c327);
-    LPPALETTEENTRY ptDstEntry = pPaletteData;
-    for (iEntry = 0x100; iEntry; iEntry--) {
-      *ptDstEntry = *pPaletteEntry;
-      pPaletteEntry++;
-      ptDstEntry++;
-    }
-
+    memcpy(pPaletteData, pPaletteEntry, 256 * sizeof(tagPALETTEENTRY));
     DRAW_ConvertPaletteRGBtoHSL(ahslColors, &pPaletteData->peRed);
     DRAW_BuildAlphaBlendTables(pPaletteData);
     DRAW_BuildDarkenTable(pPaletteData);
@@ -781,20 +749,9 @@ LPPALETTEENTRY __stdcall DRAW_BuildAllPaletteTables(tagPALETTEENTRY * pPaletteEn
     DRAW_BuildAdditiveBlendTable(pPaletteData);
     DRAW_BuildMultiplicativeBlendTable(pPaletteData);
     DRAW_BuildHSLTransformTables(pPaletteData, ahslColors);
-    DRAW_BuildBrightenLightnessTable(ahslColors, pPaletteData);
+    DRAW_BuildBrightenLightnessTable(pPaletteData, ahslColors);
     DRAW_BuildScreenBlendAndDesatTable(pPaletteData);
-    tagPALETTEENTRY* ptSrcEntry = (tagPALETTEENTRY*)gpPaletteArray;
-    ptDstEntry = pPaletteData + 0x1ad80;
-    for (iEntry = 9; iEntry; iEntry--) {
-      *ptDstEntry = *ptSrcEntry;
-      ptSrcEntry++;
-      ptDstEntry++;
-    }
-
-    uint8_t byGreen = ptSrcEntry->peGreen;
-    ptDstEntry->peRed = ptSrcEntry->peRed;
-    ptDstEntry->peGreen = byGreen;
-    ptDstEntry->peBlue = ptSrcEntry->peBlue;
+    memcpy(pPaletteData + 0x1ad80, gpPaletteArray, sizeof(gpPaletteArray));
     DRAW_BuildColorTintTable(pPaletteData);
     return pPaletteData;
 }

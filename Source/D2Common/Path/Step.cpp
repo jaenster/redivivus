@@ -141,705 +141,210 @@ void __stdcall DRLGPATH_ClearPathPosition(D2DynamicPathStrc * pDynamicPath) {
 
 // Given two 16.16 fixed-point coordinate pairs (from/to), computes a unit direction POINT (pPoint->x/y) and a 0..63 direction index (returned and written to *pnParam). Determines the dominant axis (X vs Y), normalizes the minor/major ratio to a 0..0x7f index, and looks up the vector components and base direction in the gnDrlgPathDirectionX / gaPathCalcDirectionVectorX tables, then applies octant/sign corrections (axis swap, Y-negate, X-negate, +8 rotation) to produce the final 64-direction value. __fastcall. Core direction primitive used by the DRLG path-building routines.
 // 1.14d mac: 001834c5
-int __fastcall DRLGPATH_CalcDirectionVector(POINT * pPoint, uint32_t * pnDirection, uint32_t nFromXfp, uint32_t nFromYfp, uint32_t nToXfp, uint32_t nToYfp) {
+int __fastcall DRLGPATH_CalcDirectionVector(POINT * pPoint, uint32_t * pnDirection, POINT tFrom, POINT tTo) {
     // Static local variables (originally global data)
-    static D2PathDirectionVectorStrc gaPathDirectionVectors[128] = {
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x1000,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x20,
-        /* .nY = */ 0xfff,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x40,
-        /* .nY = */ 0xfff,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x60,
-        /* .nY = */ 0xffe,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x80,
-        /* .nY = */ 0xffd,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0xa1,
-        /* .nY = */ 0xffc,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0xc1,
-        /* .nY = */ 0xffb,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0xe1,
-        /* .nY = */ 0xff9,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x101,
-        /* .nY = */ 0xff7,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x121,
-        /* .nY = */ 0xff5,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x141,
-        /* .nY = */ 0xff3,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x161,
-        /* .nY = */ 0xff0,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x181,
-        /* .nY = */ 0xfed,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x1a1,
-        /* .nY = */ 0xfea,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x1c0,
-        /* .nY = */ 0xfe7,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x1e0,
-        /* .nY = */ 0xfe3,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x1ff,
-        /* .nY = */ 0xfdf,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x21f,
-        /* .nY = */ 0xfdb,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x23e,
-        /* .nY = */ 0xfd7,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x25e,
-        /* .nY = */ 0xfd2,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x27d,
-        /* .nY = */ 0xfce,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x29c,
-        /* .nY = */ 0xfc9,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x2bb,
-        /* .nY = */ 0xfc3,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x2d9,
-        /* .nY = */ 0xfbe,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x2f8,
-        /* .nY = */ 0xfb8,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x317,
-        /* .nY = */ 0xfb2,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x335,
-        /* .nY = */ 0xfac,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x353,
-        /* .nY = */ 0xfa6,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x371,
-        /* .nY = */ 0xf9f,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x38f,
-        /* .nY = */ 0xf99,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x3ad,
-        /* .nY = */ 0xf92,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x3cb,
-        /* .nY = */ 0xf8b,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x3e8,
-        /* .nY = */ 0xf83,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x406,
-        /* .nY = */ 0xf7c,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x423,
-        /* .nY = */ 0xf74,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x440,
-        /* .nY = */ 0xf6c,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x45d,
-        /* .nY = */ 0xf64,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x479,
-        /* .nY = */ 0xf5c,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x496,
-        /* .nY = */ 0xf54,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x4b2,
-        /* .nY = */ 0xf4b,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x4ce,
-        /* .nY = */ 0xf42,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x4ea,
-        /* .nY = */ 0xf39,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x506,
-        /* .nY = */ 0xf30,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x521,
-        /* .nY = */ 0xf27,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x53c,
-        /* .nY = */ 0xf1e,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x558,
-        /* .nY = */ 0xf14,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x572,
-        /* .nY = */ 0xf0b,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x58d,
-        /* .nY = */ 0xf01,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x5a8,
-        /* .nY = */ 0xef7,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x5c2,
-        /* .nY = */ 0xeed,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x5dc,
-        /* .nY = */ 0xee3,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x5f6,
-        /* .nY = */ 0xed8,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x610,
-        /* .nY = */ 0xece,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x629,
-        /* .nY = */ 0xec4,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x642,
-        /* .nY = */ 0xeb9,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x65b,
-        /* .nY = */ 0xeae,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x674,
-        /* .nY = */ 0xea3,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x68d,
-        /* .nY = */ 0xe98,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x6a5,
-        /* .nY = */ 0xe8d,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x6bd,
-        /* .nY = */ 0xe82,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x6d5,
-        /* .nY = */ 0xe77,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x6ed,
-        /* .nY = */ 0xe6c,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x704,
-        /* .nY = */ 0xe60,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x71c,
-        /* .nY = */ 0xe55,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x733,
-        /* .nY = */ 0xe49,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x74a,
-        /* .nY = */ 0xe3e,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x760,
-        /* .nY = */ 0xe32,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x777,
-        /* .nY = */ 0xe26,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x78d,
-        /* .nY = */ 0xe1a,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x7a3,
-        /* .nY = */ 0xe0f,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x7b9,
-        /* .nY = */ 0xe03,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x7ce,
-        /* .nY = */ 0xdf7,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x7e4,
-        /* .nY = */ 0xdeb,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x7f9,
-        /* .nY = */ 0xddf,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x80e,
-        /* .nY = */ 0xdd3,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x822,
-        /* .nY = */ 0xdc6,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x837,
-        /* .nY = */ 0xdba,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x84b,
-        /* .nY = */ 0xdae,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x85f,
-        /* .nY = */ 0xda2,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x873,
-        /* .nY = */ 0xd96,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x887,
-        /* .nY = */ 0xd89,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x89a,
-        /* .nY = */ 0xd7d,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x8ad,
-        /* .nY = */ 0xd71,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x8c0,
-        /* .nY = */ 0xd64,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x8d3,
-        /* .nY = */ 0xd58,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x8e6,
-        /* .nY = */ 0xd4b,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x8f8,
-        /* .nY = */ 0xd3f,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x90a,
-        /* .nY = */ 0xd33,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x91c,
-        /* .nY = */ 0xd26,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x92e,
-        /* .nY = */ 0xd1a,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x940,
-        /* .nY = */ 0xd0d,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x951,
-        /* .nY = */ 0xd01,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x962,
-        /* .nY = */ 0xcf5,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x973,
-        /* .nY = */ 0xce8,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x984,
-        /* .nY = */ 0xcdc,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x995,
-        /* .nY = */ 0xccf,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x9a5,
-        /* .nY = */ 0xcc3,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x9b6,
-        /* .nY = */ 0xcb7,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x9c6,
-        /* .nY = */ 0xcaa,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x9d6,
-        /* .nY = */ 0xc9e,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x9e5,
-        /* .nY = */ 0xc92,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x9f5,
-        /* .nY = */ 0xc85,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0xa04,
-        /* .nY = */ 0xc79,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0xa14,
-        /* .nY = */ 0xc6d,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0xa23,
-        /* .nY = */ 0xc61,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0xa31,
-        /* .nY = */ 0xc54,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xa40,
-        /* .nY = */ 0xc48,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xa4f,
-        /* .nY = */ 0xc3c,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xa5d,
-        /* .nY = */ 0xc30,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xa6b,
-        /* .nY = */ 0xc24,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xa79,
-        /* .nY = */ 0xc18,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xa87,
-        /* .nY = */ 0xc0c,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xa95,
-        /* .nY = */ 0xc00,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xaa2,
-        /* .nY = */ 0xbf4,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xab0,
-        /* .nY = */ 0xbe8,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xabd,
-        /* .nY = */ 0xbdc,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xaca,
-        /* .nY = */ 0xbd0,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xad7,
-        /* .nY = */ 0xbc4,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xae4,
-        /* .nY = */ 0xbb8,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xaf0,
-        /* .nY = */ 0xbac,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xafd,
-        /* .nY = */ 0xba1,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xb09,
-        /* .nY = */ 0xb95,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xb15,
-        /* .nY = */ 0xb89,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xb21,
-        /* .nY = */ 0xb7e,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xb2d,
-        /* .nY = */ 0xb72,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xb39,
-        /* .nY = */ 0xb67,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xb44,
-        /* .nY = */ 0xb5b,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xb50,
-        /* .nY = */ 0xb50,
-        /* .nDirIndex = */ 0x7
+    // { x, y, direction } per ratio step
+    static int gaPathDirectionVectors[128 * 3] = {
+      0x0, 0x1000, 0x0,
+      0x20, 0xfff, 0x0,
+      0x40, 0xfff, 0x0,
+      0x60, 0xffe, 0x0,
+      0x80, 0xffd, 0x0,
+      0xa1, 0xffc, 0x0,
+      0xc1, 0xffb, 0x0,
+      0xe1, 0xff9, 0x0,
+      0x101, 0xff7, 0x0,
+      0x121, 0xff5, 0x0,
+      0x141, 0xff3, 0x0,
+      0x161, 0xff0, 0x0,
+      0x181, 0xfed, 0x0,
+      0x1a1, 0xfea, 0x1,
+      0x1c0, 0xfe7, 0x1,
+      0x1e0, 0xfe3, 0x1,
+      0x1ff, 0xfdf, 0x1,
+      0x21f, 0xfdb, 0x1,
+      0x23e, 0xfd7, 0x1,
+      0x25e, 0xfd2, 0x1,
+      0x27d, 0xfce, 0x1,
+      0x29c, 0xfc9, 0x1,
+      0x2bb, 0xfc3, 0x1,
+      0x2d9, 0xfbe, 0x1,
+      0x2f8, 0xfb8, 0x1,
+      0x317, 0xfb2, 0x1,
+      0x335, 0xfac, 0x2,
+      0x353, 0xfa6, 0x2,
+      0x371, 0xf9f, 0x2,
+      0x38f, 0xf99, 0x2,
+      0x3ad, 0xf92, 0x2,
+      0x3cb, 0xf8b, 0x2,
+      0x3e8, 0xf83, 0x2,
+      0x406, 0xf7c, 0x2,
+      0x423, 0xf74, 0x2,
+      0x440, 0xf6c, 0x2,
+      0x45d, 0xf64, 0x2,
+      0x479, 0xf5c, 0x2,
+      0x496, 0xf54, 0x2,
+      0x4b2, 0xf4b, 0x3,
+      0x4ce, 0xf42, 0x3,
+      0x4ea, 0xf39, 0x3,
+      0x506, 0xf30, 0x3,
+      0x521, 0xf27, 0x3,
+      0x53c, 0xf1e, 0x3,
+      0x558, 0xf14, 0x3,
+      0x572, 0xf0b, 0x3,
+      0x58d, 0xf01, 0x3,
+      0x5a8, 0xef7, 0x3,
+      0x5c2, 0xeed, 0x3,
+      0x5dc, 0xee3, 0x3,
+      0x5f6, 0xed8, 0x3,
+      0x610, 0xece, 0x3,
+      0x629, 0xec4, 0x4,
+      0x642, 0xeb9, 0x4,
+      0x65b, 0xeae, 0x4,
+      0x674, 0xea3, 0x4,
+      0x68d, 0xe98, 0x4,
+      0x6a5, 0xe8d, 0x4,
+      0x6bd, 0xe82, 0x4,
+      0x6d5, 0xe77, 0x4,
+      0x6ed, 0xe6c, 0x4,
+      0x704, 0xe60, 0x4,
+      0x71c, 0xe55, 0x4,
+      0x733, 0xe49, 0x4,
+      0x74a, 0xe3e, 0x4,
+      0x760, 0xe32, 0x4,
+      0x777, 0xe26, 0x4,
+      0x78d, 0xe1a, 0x5,
+      0x7a3, 0xe0f, 0x5,
+      0x7b9, 0xe03, 0x5,
+      0x7ce, 0xdf7, 0x5,
+      0x7e4, 0xdeb, 0x5,
+      0x7f9, 0xddf, 0x5,
+      0x80e, 0xdd3, 0x5,
+      0x822, 0xdc6, 0x5,
+      0x837, 0xdba, 0x5,
+      0x84b, 0xdae, 0x5,
+      0x85f, 0xda2, 0x5,
+      0x873, 0xd96, 0x5,
+      0x887, 0xd89, 0x5,
+      0x89a, 0xd7d, 0x5,
+      0x8ad, 0xd71, 0x5,
+      0x8c0, 0xd64, 0x5,
+      0x8d3, 0xd58, 0x5,
+      0x8e6, 0xd4b, 0x6,
+      0x8f8, 0xd3f, 0x6,
+      0x90a, 0xd33, 0x6,
+      0x91c, 0xd26, 0x6,
+      0x92e, 0xd1a, 0x6,
+      0x940, 0xd0d, 0x6,
+      0x951, 0xd01, 0x6,
+      0x962, 0xcf5, 0x6,
+      0x973, 0xce8, 0x6,
+      0x984, 0xcdc, 0x6,
+      0x995, 0xccf, 0x6,
+      0x9a5, 0xcc3, 0x6,
+      0x9b6, 0xcb7, 0x6,
+      0x9c6, 0xcaa, 0x6,
+      0x9d6, 0xc9e, 0x6,
+      0x9e5, 0xc92, 0x6,
+      0x9f5, 0xc85, 0x6,
+      0xa04, 0xc79, 0x6,
+      0xa14, 0xc6d, 0x6,
+      0xa23, 0xc61, 0x6,
+      0xa31, 0xc54, 0x7,
+      0xa40, 0xc48, 0x7,
+      0xa4f, 0xc3c, 0x7,
+      0xa5d, 0xc30, 0x7,
+      0xa6b, 0xc24, 0x7,
+      0xa79, 0xc18, 0x7,
+      0xa87, 0xc0c, 0x7,
+      0xa95, 0xc00, 0x7,
+      0xaa2, 0xbf4, 0x7,
+      0xab0, 0xbe8, 0x7,
+      0xabd, 0xbdc, 0x7,
+      0xaca, 0xbd0, 0x7,
+      0xad7, 0xbc4, 0x7,
+      0xae4, 0xbb8, 0x7,
+      0xaf0, 0xbac, 0x7,
+      0xafd, 0xba1, 0x7,
+      0xb09, 0xb95, 0x7,
+      0xb15, 0xb89, 0x7,
+      0xb21, 0xb7e, 0x7,
+      0xb2d, 0xb72, 0x7,
+      0xb39, 0xb67, 0x7,
+      0xb44, 0xb5b, 0x7,
+      0xb50, 0xb50, 0x7,
+    }; D2_STATIC_GUARD(gaPathDirectionVectors, "D2Common::PATH::Path::DRLGPATH_CalcDirectionVector::gaPathDirectionVectors");
+
+    BOOL bPositiveX;
+    uint32_t nMaxX;
+    uint32_t nMinX;
+    if ((uint32_t)tFrom.x <= (uint32_t)tTo.x) {
+      nMaxX = tTo.x;
+      nMinX = tFrom.x;
+      bPositiveX = TRUE;
+    } else {
+      nMaxX = tFrom.x;
+      nMinX = tTo.x;
+      bPositiveX = FALSE;
     }
-}; D2_STATIC_GUARD(gaPathDirectionVectors, "D2Common::PATH::Path::DRLGPATH_CalcDirectionVector::gaPathDirectionVectors");
+
+    BOOL bPositiveY;
+    uint32_t nMaxY;
+    uint32_t nMinY;
+    if ((uint32_t)tFrom.y <= (uint32_t)tTo.y) {
+      nMaxY = tTo.y;
+      nMinY = tFrom.y;
+      bPositiveY = TRUE;
+    } else {
+      nMaxY = tFrom.y;
+      nMinY = tTo.y;
+      bPositiveY = FALSE;
+    }
+
+    BOOL bSwapped;
+    if ((int)(nMaxX - nMinX) <= (int)(nMaxY - nMinY)) {
+      bSwapped = FALSE;
+    } else {
+      uint32_t nSwap = nMaxX;
+      nMaxX = nMaxY;
+      nMaxY = nSwap;
+      bSwapped = TRUE;
+      nSwap = nMinX;
+      nMinX = nMinY;
+      nMinY = nSwap;
+    }
 
     int nRatioIndex;
-    uint32_t nMinXfp;
-    bool bSwappedX = nFromXfp > nToXfp;
-    if (!bSwappedX) {
-      nMinXfp = nFromXfp;
-    } else {
-      nMinXfp = nToXfp;
-      nToXfp = nFromXfp;
-    }
-
-    uint32_t nMaxYfp = nFromYfp;
-    uint32_t nMinCoord = nToYfp;
-    if (nToYfp >= nFromYfp) {
-      nMaxYfp = nToYfp;
-      nMinCoord = nFromYfp;
-    }
-
-    bool bMajorIsY = (int)(nToXfp - nMinXfp) <= (int)(nMaxYfp - nMinCoord);
-    uint32_t nMajorMax = nMaxYfp;
-    uint32_t nMinorMin = nMinCoord;
-    if (bMajorIsY) {
-      nMajorMax = nToXfp;
-      nToXfp = nMaxYfp;
-      nMinorMin = nMinXfp;
-      nMinXfp = nMinCoord;
-    }
-    if (nToXfp - nMinXfp) {
-      nRatioIndex = (int)((nMajorMax - nMinorMin) * 0x7f) / (int)(nToXfp - nMinXfp);
+    if ((int)(nMaxY - nMinY) != 0) {
+      nRatioIndex = (int)(0x7f * (nMaxX - nMinX)) / (int)(nMaxY - nMinY);
     } else {
       nRatioIndex = 0;
     }
 
-    uint32_t nDirIndex = gaPathDirectionVectors[nRatioIndex].nDirIndex;
-    if (!bMajorIsY) {
-      pPoint->y = gaPathDirectionVectors[nRatioIndex].nX;
-      pPoint->x = gaPathDirectionVectors[nRatioIndex].nY;
-      nDirIndex = -nDirIndex - 1 & 0xf;
+    const int nEntry = nRatioIndex * 3;
+    int nDirIndex = gaPathDirectionVectors[nEntry + 2];
+    if (bSwapped) {
+      pPoint->y = gaPathDirectionVectors[nEntry];
+      pPoint->x = gaPathDirectionVectors[nEntry + 1];
+      nDirIndex = (-1 - nDirIndex) & 0xf;
     } else {
-      pPoint->x = gaPathDirectionVectors[nRatioIndex].nX;
-      pPoint->y = gaPathDirectionVectors[nRatioIndex].nY;
-    }
-    if (nToYfp < nFromYfp) {
-      pPoint->y = -pPoint->y;
-      nDirIndex = -nDirIndex - 1 & 0x1f;
-    }
-    if (!bSwappedX) {
-      nDirIndex = (-nDirIndex - 1 & 0x3f) + 8 & 0x3f;
-    } else {
-      pPoint->x = -pPoint->x;
-      nDirIndex = nDirIndex + 8 & 0x3f;
+      pPoint->x = gaPathDirectionVectors[nEntry];
+      pPoint->y = gaPathDirectionVectors[nEntry + 1];
     }
 
-    *pnDirection = nDirIndex;
-    return nDirIndex;
+    if (!bPositiveY) {
+      pPoint->y = -pPoint->y;
+      nDirIndex = (-1 - nDirIndex) & 0x1f;
+    }
+
+    if (bPositiveX) {
+      nDirIndex = (-1 - nDirIndex) & 0x3f;
+    } else {
+      pPoint->x = -pPoint->x;
+    }
+
+    *pnDirection = (nDirIndex + 8) & 0x3f;
+    return *pnDirection;
 }
 
 // DRLGPATH_CalcPathDirection - Wrapper for DRLGPATH_CalcDirectionVector. Converts path point coordinates to fixed-point format. Called by DRLGPATH_UpdatePathVelocityAndDirection and DRLGPATH_ScaleVelocityVector.
@@ -852,7 +357,7 @@ void __fastcall DRLGPATH_CalcPathDirection(POINT * pPoint, uint32_t * pnDirectio
     tStart.y = (tFrom.nY << 16) + 0x8000;
     tTarget.x = (tTo.nX << 16) + 0x8000;
     tTarget.y = (tTo.nY << 16) + 0x8000;
-    DRLGPATH_CalcDirectionVector(pPoint, pnDirection, tStart.x, tStart.y, tTarget.x, tTarget.y);
+    DRLGPATH_CalcDirectionVector(pPoint, pnDirection, tStart, tTarget);
 }
 
 // DRLGPATH_GetDirectionFromCoords - Converts tile coordinates to fixed-point and calls DRLGPATH_CalcDirectionVector. Used by GetDirectionToCoords, Skills_SrvDoFunc_062, and Update to determine facing direction.
@@ -866,81 +371,69 @@ uint32_t __stdcall DRLGPATH_GetDirectionFromCoords(uint32_t nX, int32_t nY, int3
     tStart.y = (nY << 16) + 0x8000;
     tTarget.x = (nNewX << 16) + 0x8000;
     tTarget.y = (nNewY << 16) + 0x8000;
-    DRLGPATH_CalcDirectionVector(&tVector, &nDirection, tStart.x, tStart.y, tTarget.x, tTarget.y);
+    DRLGPATH_CalcDirectionVector(&tVector, &nDirection, tStart, tTarget);
     return nDirection;
 }
 
 // The vector is written over the two From arguments: 32-bit __stdcall keeps them side by side
 // on the stack as a POINT. A 64-bit ABI spills them wherever it likes (arm64 put nFromXfp under
 // the saved frame pointer), so there the vector gets a POINT of its own.
-uint32_t __stdcall PATH_ComputeDirectionFromPreciseCoords(uint32_t nFromXfp, uint32_t nFromYfp, uint32_t nToXfp, uint32_t nToYfp) {
+uint32_t __stdcall PATH_ComputeDirectionFromPreciseCoords(POINT tFrom, POINT tTo) {
 #if D2_ARCH_X86
-    DRLGPATH_CalcDirectionVector((POINT*)&nFromXfp, &nToYfp, nFromXfp, nFromYfp, nToXfp, nToYfp);
+    DRLGPATH_CalcDirectionVector(&tFrom, (uint32_t*)&tTo.y, tFrom, tTo);
+    return tTo.y;
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
     POINT tVector;
-    DRLGPATH_CalcDirectionVector(&tVector, &nToYfp, nFromXfp, nFromYfp, nToXfp, nToYfp);
+    uint32_t nDirection;
+    DRLGPATH_CalcDirectionVector(&tVector, &nDirection, tFrom, tTo);
+    return nDirection;
 #else
 #error "Step.cpp: no argument layout for this architecture"
 #endif
-    return nToYfp;
 }
 
 // Advances a dynamic path along its path points: skips points already reached, computes the direction vector and velocity toward the current point (flips the direction index when flag 0x200 is set), and returns 1 when the last point is reached or the next step lands on the target subtile.
 // 1.14d mac: 00183682
 int32_t __fastcall DRLGPATH_AdvanceAlongPathPoints(D2DynamicPathStrc * pDynamicPath, int32_t bSetDirOnWaypoint, int32_t bForceDirection) {
-    int bReachedWaypoint;
-    POINT sDirVector;
-    uint32_t nNewDirIndex;
-    uint32_t nTargetXfp = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nX << 0x10) + 0x8000;
-    uint32_t nTargetYfp = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nY << 0x10) + 0x8000;
-    if (nTargetXfp == pDynamicPath->Coords.tFixed.x) {
-      uint32_t nTargetYfpLoop;
-      nTargetYfpLoop = pDynamicPath->Coords.tFixed.y;
-      do {
-        if (nTargetYfp != nTargetYfpLoop) {
-          break;
-        }
+    POINT* const pFixed = &pDynamicPath->Coords.tFixed;
+    uint32_t nTargetX = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nX << 0x10) + 0x8000;
+    uint32_t nTargetY = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nY << 0x10) + 0x8000;
+    while (nTargetX == pFixed->x && nTargetY == pFixed->y) {
+      if (pDynamicPath->nPathPointIndex >= pDynamicPath->dwPathPoints - 1) {
+        pDynamicPath->nDirectionVectorX = gnPathCalcDirectionVectorX_Pad0;
+        pDynamicPath->nDirectionVectorY = gnPathCalcDirectionVectorY_Pad0;
+        pDynamicPath->nVelocityX = gnPathCalcDirectionVectorX_Pad0;
+        pDynamicPath->nVelocityY = gnPathCalcDirectionVectorY_Pad0;
+        pDynamicPath->nPathPointIndex = pDynamicPath->dwPathPoints;
+        pDynamicPath->dwVelocity = 0;
+        return 1;
+      }
 
-        bReachedWaypoint = pDynamicPath->nPathPointIndex;
-        if (bReachedWaypoint >= pDynamicPath->dwPathPoints - 1) {
-          pDynamicPath->nDirectionVectorX = 0;
-          pDynamicPath->nVelocityX = 0;
-          pDynamicPath->nPathPointIndex = pDynamicPath->dwPathPoints;
-          pDynamicPath->nDirectionVectorY = 0;
-          pDynamicPath->nVelocityY = 0;
-          pDynamicPath->dwVelocity = 0;
-          return 1;
-        }
-
-        pDynamicPath->nPathPointIndex = bReachedWaypoint + 1;
-        nTargetXfp = ((uint32_t)pDynamicPath->PathPoints[bReachedWaypoint + 1].nX << 0x10) + 0x8000;
-        nTargetYfp = ((uint32_t)pDynamicPath->PathPoints[bReachedWaypoint + 1].nY << 0x10) + 0x8000;
-      } while (nTargetXfp == pDynamicPath->Coords.tFixed.x);
+      pDynamicPath->nPathPointIndex++;
+      nTargetX = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nX << 0x10) + 0x8000;
+      nTargetY = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nY << 0x10) + 0x8000;
     }
 
-    int bSetDir = bSetDirOnWaypoint;
-    DRLGPATH_CalcDirectionVector(&sDirVector, &nNewDirIndex, pDynamicPath->Coords.tFixed.x, pDynamicPath->Coords.tFixed.y, nTargetXfp, nTargetYfp);
+    POINT sDirVector;
+    uint32_t nNewDirIndex;
+    POINT tTarget;
+    tTarget.x = nTargetX;
+    tTarget.y = nTargetY;
+    DRLGPATH_CalcDirectionVector(&sDirVector, &nNewDirIndex, *pFixed, tTarget);
     pDynamicPath->nDirectionVectorX = sDirVector.x;
     pDynamicPath->nDirectionVectorY = sDirVector.y;
     if (pDynamicPath->nFlags & 0x200U) {
       nNewDirIndex = nNewDirIndex - 0x20 & 0x3f;
     }
 
-    bReachedWaypoint = pDynamicPath->Coords.tFixed.x;
-    int nVelX = pDynamicPath->dwVelocity * sDirVector.x >> 8;
-    int nVelY = pDynamicPath->dwVelocity * sDirVector.y >> 8;
-    pDynamicPath->nVelocityX = nVelX;
-    pDynamicPath->nVelocityY = nVelY;
-    if (nTargetXfp >> 0x10 == (uint32_t)(bReachedWaypoint + nVelX) >> 0x10 && nTargetYfp >> 0x10 == (uint32_t)(pDynamicPath->Coords.tFixed.y + nVelY) >> 0x10) {
-      bReachedWaypoint = 1;
-    } else {
-      bReachedWaypoint = 0;
-    }
-    if (bForceDirection || bReachedWaypoint && bSetDir) {
+    pDynamicPath->nVelocityX = pDynamicPath->dwVelocity * sDirVector.x >> 8;
+    pDynamicPath->nVelocityY = pDynamicPath->dwVelocity * sDirVector.y >> 8;
+    const int bSamePos = (uint16_t)(nTargetX >> 0x10) == (uint16_t)((uint32_t)(pFixed->x + pDynamicPath->nVelocityX) >> 0x10) && (uint16_t)(nTargetY >> 0x10) == (uint16_t)((uint32_t)(pFixed->y + pDynamicPath->nVelocityY) >> 0x10);
+    if (bForceDirection || bSamePos && bSetDirOnWaypoint) {
       DynamicPath::PATH_SetDirection(pDynamicPath, (uint8_t)nNewDirIndex);
     }
 
-    return bReachedWaypoint;
+    return bSamePos;
 }
 
 // Tests whether a single path step from nParam2 to nParam1 is passable for pDynamicPath's owner. If the path has flag 0x4 (teleport/move-collision update), directly calls UpdateCollision_Type and returns 1. Otherwise calls RemoveGetCollision_Type or RemoveGetCollision_Width (based on bbox flag 0x40000), accumulates the result into eCollisionFlag, and returns 1 (passable) or 0 (blocked) depending on collision bits 0x1/0x4.
@@ -981,53 +474,18 @@ static BOOL __stdcall PATH_CheckCollisionOnStep(D2PathPointStrc tNewPos, D2PathP
 
 // Computes a direct (non-pathfound) movement velocity vector toward the current path target. Reads existing velocity into pVelOut[0/1]. If the path type is not 4, calculates the delta to the target waypoint in fixed-point; if both delta components are within the current speed magnitude, snaps the velocity exactly to the remaining delta and returns 1 (target reached this step). Otherwise leaves velocity unchanged and returns 0.
 static BOOL __stdcall PATH_ComputeDirectMovementVector(int * pVelOut, D2DynamicPathStrc * pDynamicPath) {
-    int nAbsDeltaX;
-    int nAbsVelY;
-    int nAbsDeltaY;
-    int nMaxVelComponent;
-    int nTargetXfp;
-    int nAbsVelX;
-    int nAbsVelYCopy;
-    *pVelOut = pDynamicPath->nVelocityX;
+    pVelOut[0] = pDynamicPath->nVelocityX;
     pVelOut[1] = pDynamicPath->nVelocityY;
     if (pDynamicPath->ePathType != 4) {
-      int nDeltaX;
-      nTargetXfp = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nY << 0x10) + 0x8000;
-      nDeltaX = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nX << 0x10) + 0x8000 - pDynamicPath->Coords.tFixed.x;
-      nAbsDeltaX = nDeltaX;
-      if (nDeltaX < 0) {
-        nAbsDeltaX = -nDeltaX;
-      }
-
-      nAbsDeltaY = nTargetXfp - pDynamicPath->Coords.tFixed.y;
-      if (nAbsDeltaY < 0) {
-        nAbsDeltaY = -nAbsDeltaY;
-      }
-
-      nMaxVelComponent = *pVelOut;
-      nAbsVelX = nMaxVelComponent;
-      if (nMaxVelComponent < 0) {
-        nAbsVelX = -nMaxVelComponent;
-      }
-
-      nAbsVelYCopy = pVelOut[1];
-      nAbsVelY = nAbsVelYCopy;
-      if (nAbsVelYCopy < 0) {
-        nAbsVelY = -nAbsVelYCopy;
-      }
-      if (nAbsVelX > nAbsVelY) {
-        if (nMaxVelComponent < 0) {
-          nMaxVelComponent = -nMaxVelComponent;
-        }
-      } else {
-        nMaxVelComponent = nAbsVelYCopy;
-        if (nAbsVelYCopy < 0) {
-          nMaxVelComponent = -nAbsVelYCopy;
-        }
-      }
-      if (nAbsDeltaX <= nMaxVelComponent && nAbsDeltaY <= nMaxVelComponent) {
-        *pVelOut = nDeltaX;
-        pVelOut[1] = nTargetXfp - pDynamicPath->Coords.tFixed.y;
+      int nTargetX = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nX << 0x10) + 0x8000;
+      int nTargetY = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nY << 0x10) + 0x8000;
+      int nDeltaX = nTargetX - pDynamicPath->Coords.tFixed.x;
+      int nAbsDeltaX = nDeltaX < 0 ? -nDeltaX : nDeltaX;
+      int nAbsDeltaY = nTargetY - pDynamicPath->Coords.tFixed.y < 0 ? -(nTargetY - pDynamicPath->Coords.tFixed.y) : nTargetY - pDynamicPath->Coords.tFixed.y;
+      int nSpeed = (pVelOut[0] < 0 ? -pVelOut[0] : pVelOut[0]) > (pVelOut[1] < 0 ? -pVelOut[1] : pVelOut[1]) ? (pVelOut[0] < 0 ? -pVelOut[0] : pVelOut[0]) : (pVelOut[1] < 0 ? -pVelOut[1] : pVelOut[1]);
+      if (nAbsDeltaX <= nSpeed && nAbsDeltaY <= nSpeed) {
+        pVelOut[0] = nDeltaX;
+        pVelOut[1] = nTargetY - pDynamicPath->Coords.tFixed.y;
         return 1;
       }
     }
@@ -1037,32 +495,36 @@ static BOOL __stdcall PATH_ComputeDirectMovementVector(int * pVelOut, D2DynamicP
 
 // Traces a straight-line path from the dynamic path's current position by (nStartX, nStartY) fixed-point steps, checking collision at each cell transition via PATH_CheckCollisionOnStep. On collision writes the last valid cell centre into pFinalCoords and step count into pNumStepsTraced and returns 1; if the endpoint is reached without collision returns 0 with the full target coords. Optionally records each crossed cell in pDynamicPath->SaveCoords (flag 0x20000).
 // Stack-slot reuse: the nStartY slot holds the packed next cell (nextCellY << 16 | nextCellX) passed to PATH_CheckCollisionOnStep.
-static BOOL __stdcall PATH_TraceCollisionPath(int32_t nStepX, int32_t nStepY, uint32_t * pFinalCoords, uint32_t * pNumStepsTraced, D2DynamicPathStrc * pDynamicPath) {
+static BOOL __stdcall PATH_TraceCollisionPath(D2CoordStrc tDelta, POINT * pFinalCoords, uint32_t * pNumStepsTraced, D2DynamicPathStrc * pDynamicPath) {
     pDynamicPath->nSaveCoordsSize = 0;
-    int32_t nNormStepX = nStepX;
-    int32_t nNormStepY = nStepY;
-    Drlg::Path::DRLGPATH_NormalizeFixedPointPair(&nNormStepX, &nNormStepY);
+    D2CoordStrc tStep;
+    tStep.nX = tDelta.nX;
+    tStep.nY = tDelta.nY;
+    Drlg::Path::DRLGPATH_NormalizeFixedPointPair(&tStep.nX, &tStep.nY);
+
     uint32_t nCurPosX = pDynamicPath->Coords.tFixed.x;
     uint32_t nCurPosY = pDynamicPath->Coords.tFixed.y;
     D2PathPointStrc tCurCell;
     tCurCell.nX = (uint16_t)(nCurPosX >> 0x10);
     tCurCell.nY = (uint16_t)(nCurPosY >> 0x10);
-    uint32_t nTargetPosY = nCurPosY + nStepY;
-    uint32_t nTargetPosX = nCurPosX + nStepX;
+    POINT tTarget = pDynamicPath->Coords.tFixed;
+    tTarget.y += tDelta.nY;
+    tTarget.x += tDelta.nX;
     D2PathPointStrc tTargetCell;
-    tTargetCell.nY = (uint16_t)(nTargetPosY >> 0x10);
-    uint32_t bSaveCoords = pDynamicPath->nFlags & 0x20000;
-    tTargetCell.nX = (uint16_t)(nTargetPosX >> 0x10);
+    tTargetCell.nX = (uint16_t)((uint32_t)tTarget.x >> 0x10);
+    tTargetCell.nY = (uint16_t)((uint32_t)tTarget.y >> 0x10);
+    const uint32_t bSaveCoords = pDynamicPath->nFlags & 0x20000;
     while (tCurCell.nX != tTargetCell.nX || tCurCell.nY != tTargetCell.nY) {
-      uint32_t nNextPosX = nNormStepX + nCurPosX;
-      uint32_t nNextPosY = nNormStepY + nCurPosY;
+      POINT tNext;
+      tNext.x = nCurPosX + tStep.nX;
+      tNext.y = nCurPosY + tStep.nY;
       D2PathPointStrc tNextCell;
-      tNextCell.nX = (uint16_t)(nNextPosX >> 0x10);
-      tNextCell.nY = (uint16_t)(nNextPosY >> 0x10);
+      tNextCell.nX = (uint16_t)((uint32_t)tNext.x >> 0x10);
+      tNextCell.nY = (uint16_t)((uint32_t)tNext.y >> 0x10);
       if (tCurCell.nX != tNextCell.nX || tCurCell.nY != tNextCell.nY) {
         if (!PATH_CheckCollisionOnStep(tNextCell, tCurCell, pDynamicPath)) {
-          *pFinalCoords = (nCurPosX & 0xffff0000) + 0x8000;
-          pFinalCoords[1] = (nCurPosY & 0xffff0000) + 0x8000;
+          pFinalCoords->x = (nCurPosX & 0xffff0000) + 0x8000;
+          pFinalCoords->y = (nCurPosY & 0xffff0000) + 0x8000;
           *pNumStepsTraced = pDynamicPath->nSaveCoordsSize;
           return 1;
         }
@@ -1076,17 +538,16 @@ static BOOL __stdcall PATH_TraceCollisionPath(int32_t nStepX, int32_t nStepY, ui
         }
       }
 
+      nCurPosX = tNext.x;
+      nCurPosY = tNext.y;
       tCurCell = tNextCell;
-      nCurPosX = nNextPosX;
-      nCurPosY = nNextPosY;
     }
 
     if (pDynamicPath->nSaveCoordsSize) {
       pDynamicPath->nFlags |= 8;
     }
 
-    *pFinalCoords = nTargetPosX;
-    pFinalCoords[1] = nTargetPosY;
+    *pFinalCoords = tTarget;
     *pNumStepsTraced = pDynamicPath->nSaveCoordsSize;
     return 0;
 }
@@ -1124,7 +585,7 @@ uint32_t __stdcall PATH_RecalculatePath(D2UnitStrc * pUnit, int32_t bHasTargetUn
       return 0;
     }
     if (!(pDynamicPath->nFlags & 0x10)) {
-      if (pUnit->eUnitType == UNIT_MONSTER) {
+      if (Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
         bPathCalcOk = DynamicPath::GetDistanceCastedToInt(pDynamicPath);
         if (!bPathCalcOk) {
           return 0;
@@ -1146,8 +607,7 @@ uint32_t __stdcall PATH_RecalculatePath(D2UnitStrc * pUnit, int32_t bHasTargetUn
                 pDynamicPath->ePathType = 0xd;
               } else {
                 pDynamicPath->ePathType = 2;
-                pDynamicPath->nTargetX = pDynamicPath->nSavedTargetX;
-                pDynamicPath->nTargetY = pDynamicPath->nSavedTargetY;
+                memcpy(&pDynamicPath->tTargetCoord.nX, &pDynamicPath->nSavedTargetX, sizeof(D2PathPointStrc));
               }
 
               bPathCalcOk = DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
@@ -1198,7 +658,7 @@ static uint32_t PATH_CheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
     tCoord.nX = pDynamicPath->Coords.tSubtile.nPosX;
     tCoord.nY = pDynamicPath->Coords.tSubtile.nPosY;
     D2PathPointStrc tTarget;
-    Drlg::Path::DRLGPATH_GetMissileTargetPosition((short int*)&tTarget, pDynamicPath);
+    Drlg::Path::DRLGPATH_GetMissileTargetPosition(&tTarget, pDynamicPath);
     pTargetUnit = pDynamicPath->pTargetUnit;
     if (pTargetUnit && (int)pTargetUnit->eUnitType >= 0 && (int)pTargetUnit->eUnitType <= 1) {
       int nDeltaX = (uint16_t)pDynamicPath->nPrevTargetX - tTarget.nX;
@@ -1263,7 +723,7 @@ BOOL __stdcall PATH_HasReachedTarget(D2UnitStrc * pUnit) {
         return 1;
       }
     }
-    if (!(pDynamicPath->Coords.tSubtile.nPosX != pDynamicPath->nTargetX || pDynamicPath->Coords.tSubtile.nPosY != pDynamicPath->nTargetY)) {
+    if (!(pDynamicPath->Coords.tSubtile.nPosX != pDynamicPath->tTargetCoord.nX || pDynamicPath->Coords.tSubtile.nPosY != pDynamicPath->tTargetCoord.nY)) {
       return 1;
     }
 
@@ -1319,56 +779,57 @@ void __stdcall PATH_MoveUnitToUnitPosition(D2UnitStrc * pUnit, D2UnitStrc * pTar
     }
 }
 
-// Advances a dynamic path one sub-tile step. Calls PATH_ComputeDirectMovementVector to get the delta, adds it to the current sub-tile position, then calls PATH_TraceCollisionPath if the integer tile cell changed. On collision: if a mover monster owns the path, calls PATH_RecalculatePath; otherwise snaps direction registers. Writes the new sub-tile X/Y into pnOutX[0]/[1]. Returns true if the path is still in motion, false if stopped or collided without rerouting.
-static BOOL __stdcall PATH_ComputeMovementStep(uint32_t * pnOutX, uint32_t * pnOutY, D2DynamicPathStrc * pSkillsTxt) {
-    uint32_t nRecalcResult;
-    D2CoordStrc sVelocity;
-    BOOL bRecalcOnCollision;
+// Advances a dynamic path one sub-tile step. Calls PATH_ComputeDirectMovementVector to get the delta, adds it to the current sub-tile position, then calls PATH_TraceCollisionPath if the integer tile cell changed. On collision: if a mover monster owns the path, calls PATH_RecalculatePath; otherwise snaps direction registers. Writes the new fixed-point position into *pNewPos. Returns true if the path is still in motion, false if stopped or collided without rerouting.
+static BOOL __stdcall PATH_ComputeMovementStep(POINT * pNewPos, uint32_t * pnSteps, D2DynamicPathStrc * pSkillsTxt) {
     D2UnitStrc* pUnit = pSkillsTxt->pOwner;
     pSkillsTxt->eCollisionFlag = 0;
-    *pnOutY = 0;
-    if (!pUnit || pUnit->eUnitType != UNIT_MONSTER || (bRecalcOnCollision = TRUE , !(pSkillsTxt->nFlags & 0x10))) {
-      bRecalcOnCollision = FALSE;
-    }
+    *pnSteps = 0;
+
+    const BOOL bRecalcOnCollision = pUnit && pUnit->eUnitType == UNIT_MONSTER && (pSkillsTxt->nFlags & 0x10);
     if (!pSkillsTxt->nVelocityX && !pSkillsTxt->nVelocityY) {
       pSkillsTxt->dwPathPoints = 0;
       pSkillsTxt->nPathPointIndex = 0;
-      *pnOutX = (pSkillsTxt->Coords.tFixed.x & 0xffff0000U) + 0x8000;
-      pnOutX[1] = (pSkillsTxt->Coords.tFixed.y & 0xffff0000U) + 0x8000;
-      return 0;
+      pNewPos->x = (pSkillsTxt->Coords.tFixed.x & 0xffff0000U) + 0x8000;
+      pNewPos->y = (pSkillsTxt->Coords.tFixed.y & 0xffff0000U) + 0x8000;
+      return FALSE;
     }
 
-    BOOL BVar1 = PATH_ComputeDirectMovementVector(&sVelocity.nX, pSkillsTxt);
-    int nOldFixedY = pSkillsTxt->Coords.tFixed.y;
-    int nOldFixedX = pSkillsTxt->Coords.tFixed.x;
-    uint32_t nNewSubX = sVelocity.nX + nOldFixedX;
-    uint32_t nNewSubY = sVelocity.nY + nOldFixedY;
-    if ((short int)((uint32_t)nOldFixedX >> 0x10) != (short int)(nNewSubX >> 0x10) || (short int)((uint32_t)nOldFixedY >> 0x10) != (short int)(nNewSubY >> 0x10)) {
-      BOOL bCollisionResult;
+    D2CoordStrc sVelocity;
+    const BOOL bReachedPoint = PATH_ComputeDirectMovementVector(&sVelocity.nX, pSkillsTxt);
+    const uint32_t nOldFixedX = pSkillsTxt->Coords.tFixed.x;
+    const uint32_t nOldFixedY = pSkillsTxt->Coords.tFixed.y;
+    uint32_t aNewFixed[2];
+    aNewFixed[0] = sVelocity.nX + nOldFixedX;
+    aNewFixed[1] = sVelocity.nY + nOldFixedY;
+    D2PathPointStrc tOldPos;
+    tOldPos.nX = nOldFixedX >> 16;
+    tOldPos.nY = nOldFixedY >> 16;
+    D2PathPointStrc tNewPos;
+    tNewPos.nX = aNewFixed[0] >> 16;
+    tNewPos.nY = aNewFixed[1] >> 16;
+    if (tOldPos.nX != tNewPos.nX || tOldPos.nY != tNewPos.nY) {
       if (pSkillsTxt->nDist && pSkillsTxt->ePathType != 8 && pSkillsTxt->ePathType != 0xb) {
         pSkillsTxt->nDist--;
       }
 
-      bCollisionResult = PATH_TraceCollisionPath(sVelocity.nX, sVelocity.nY, pnOutX, pnOutY, pSkillsTxt);
-      if (bCollisionResult) {
+      if (PATH_TraceCollisionPath(sVelocity, pNewPos, pnSteps, pSkillsTxt)) {
         if (bRecalcOnCollision) {
-          nRecalcResult = PATH_RecalculatePath(pUnit, (uint32_t)(pSkillsTxt->pTargetUnit != 0));
-          return nRecalcResult != 0 ? 0 : 1;
+          return !PATH_RecalculatePath(pUnit, pSkillsTxt->pTargetUnit != nullptr);
         }
 
         pSkillsTxt->nPathPointIndex = pSkillsTxt->dwPathPoints;
-        return 0;
+        return FALSE;
       }
     }
 
-    *pnOutX = nNewSubX;
-    pnOutX[1] = nNewSubY;
-    if (BVar1) {
+    pNewPos->x = aNewFixed[0];
+    pNewPos->y = aNewFixed[1];
+    if (bReachedPoint) {
       pSkillsTxt->nPathPointIndex++;
-      return 1;
+      return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
 static void PATH_ResetPathState(D2DynamicPathStrc * pDynamicPath) {
@@ -1416,10 +877,11 @@ BOOL __stdcall PATH_AdvanceUnitAlongPath(D2UnitStrc * pUnit, int pExternalPath) 
       pDynamicPath->eCollisionFlag = 0;
     }
     if (nPathFlags & 0x20 && pDynamicPath->dwPathPoints > 0 && pDynamicPath->dwVelocity && (pDynamicPath->nFlags & 0x40000 || (nTargetReached = PATH_CheckIfTargetReached(pDynamicPath) , nTargetReached != 0)) && pDynamicPath->nPathPointIndex < pDynamicPath->dwPathPoints) {
+      uint32_t nSteps;
       POINT tNewPos;
       PATH_UpdateVelocityWithAcceleration(pExternalPath, pDynamicPath);
       if (pDynamicPath->nVelocityX || pDynamicPath->nVelocityY) {
-        PATH_ComputeMovementStep((uint32_t*)&tNewPos, (uint32_t*)&pUnit, pDynamicPath);
+        PATH_ComputeMovementStep(&tNewPos, &nSteps, pDynamicPath);
         DRLGPATH_SetPathPosition(tNewPos, nullptr, pDynamicPath);
         if (pDynamicPath->ePathType != 4 && pDynamicPath->nPathPointIndex < pDynamicPath->dwPathPoints) {
           DRLGPATH_AdvanceAlongPathPoints(pDynamicPath, 1, 1);

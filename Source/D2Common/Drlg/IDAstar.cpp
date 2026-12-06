@@ -229,150 +229,84 @@ static D2DrlgRoomAStarNodeStrc * __stdcall DRLGPATH_AdvancePathNodeChain(D2DrlgA
 
 // A*/IDA* pathfinding expansion step over the DRLG room path grid. Walks the open chain from the current node toward the target coords; for each node it tests the 8 directional neighbors, skips out-of-bounds and collision-blocked cells (Collision::CheckCollision_BlockPlayer_Type with the unit width and collision pattern), computes G (2 straight / 3 diagonal), Manhattan-style H and F costs, and links/allocates child nodes (capacity 0x384) from the path memory pool, deriving each child's facing direction (DRLGPATH_GetPathDirectionPacked with optional seeded RNG). Returns a pointer to the reached/best node's nFCost field, or NULL if no path (target unreached, cost over nMaxCost, pool exhausted, or >10000 iterations). Uses ppPathMemory (EDI) as both the node arena and the path-state header.
 static D2DrlgRoomAStarNodeStrc * __stdcall DRLGPATH_AStarExpandNode(int32_t nMaxCost, D2PathTypeArg * pPathTypeArg, D2DrlgAStarContextStrc * pAStarCtx) {
-    uint16_t nNeighborY;
-    int32_t iVar1;
-    int nHashIdx;
-    D2DrlgRoomAStarNodeStrc* ppGridCell;
-    uint32_t nNeighborX;
-    int nDirIndex;
-    uint32_t nNeighborXu;
-    int nMinDelta;
-    uint16_t nNeighborXw;
-    short int nGCost;
-    uint32_t nPackedNeighbor;
-    short int* pChildSlotBase;
-    int64_t lSeedNext;
-    uint16_t nDirDelta;
-    short int nFCost;
-    short int nHCost;
-    uint16_t nParam2Packed;
-    int32_t* ppHashSlot;
-    D2PathPointStrc nPackedTo;
-    nPackedTo = pPathTypeArg->tTargetCoord;
-    D2DrlgRoomAStarNodeStrc* pCurNode;
-    pCurNode = pAStarCtx->pOpenListHead;
+    D2DrlgRoomAStarNodeStrc* pCurNode = pAStarCtx->pOpenListHead;
     int nIterCount;
+    const D2PathPointStrc tTarget = pPathTypeArg->tTargetCoord;
     nIterCount = 0;
-    do {
-      D2PathPointStrc sTarget;
-      while (true) {
-        sTarget.nX = nPackedTo.nX;
-        sTarget.nY = nPackedTo.nY;
-        if ((uint16_t)pCurNode->tCoord.nX == sTarget.nX && (uint16_t)pCurNode->tCoord.nY == sTarget.nY) {
-          return pCurNode;
-        }
-
-        nIterCount++;
-        if (nIterCount > 10000) {
-          return nullptr;
-        }
-
-        nDirDelta = pCurNode->tCoord.nX;
-        nParam2Packed = pCurNode->tCoord.nY;
-        if ((uint16_t)nDirDelta < pAStarCtx->nMinX) {
-          return pCurNode;
-        }
-        if ((uint16_t)nDirDelta > pAStarCtx->nMaxX) {
-          return pCurNode;
-        }
-        if ((uint16_t)nParam2Packed < pAStarCtx->nMinY) {
-          return pCurNode;
-        }
-        if ((uint16_t)nParam2Packed > pAStarCtx->nMaxY) {
-          return pCurNode;
-        }
-
-        nNeighborY = (short int)gnDrlgMemoryMax[pCurNode->nDirection * 2 + 0x21] + pCurNode->tCoord.nY;
-        nNeighborXw = (short int)gnDrlgMemoryMax[pCurNode->nDirection * 2 + 0x20] + pCurNode->tCoord.nX;
-        nNeighborXu = (uint32_t)nNeighborXw;
-        nNeighborX = (uint32_t)nNeighborY;
-        nHashIdx = (pAStarCtx->nGridOffsetY + nNeighborX) * pAStarCtx->nGridStride + pAStarCtx->nGridOffsetX + nNeighborXu;
-        ppHashSlot = pAStarCtx->aGridCells + nHashIdx;
-        nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)nNeighborY << 16 | (uint32_t)(uint16_t)nNeighborXw);
-        if (pAStarCtx->aGridCells[nHashIdx]) {
-          break;
-        }
-
-        iVar1 = Collision::CheckCollision_BlockPlayer_Type(pPathTypeArg->pRoom, nNeighborXu, nNeighborX, pPathTypeArg->nCollisionPattern, pPathTypeArg->nCollisionMask);
-        if (!iVar1) {
-          break;
-        }
-
-        *ppHashSlot = 1;
-        skip_neighbor:
-        pCurNode = DRLGPATH_AdvancePathNodeChain(pAStarCtx, pCurNode);
-        if (!pCurNode) {
-          return nullptr;
-        }
+    while (pCurNode->tCoord.nX != tTarget.nX || pCurNode->tCoord.nY != tTarget.nY) {
+      if (++nIterCount > 10000) {
+        return nullptr;
       }
 
-      if ((uint16_t)pCurNode->tCoord.nX == nNeighborXw || (nGCost = 3 , (uint16_t)pCurNode->tCoord.nY == nNeighborY)) {
-        nGCost = 2;
+      const D2PathPointStrc tCoord = pCurNode->tCoord;
+      if (tCoord.nX < pAStarCtx->nMinX || tCoord.nX > pAStarCtx->nMaxX || tCoord.nY < pAStarCtx->nMinY || tCoord.nY > pAStarCtx->nMaxY) {
+        break;
       }
 
-      nGCost = pCurNode->nGCost + nGCost;
-      if (*ppHashSlot && (uint32_t)*ppHashSlot < (uint32_t)(int)nGCost) {
-        goto skip_neighbor;
-      }
-
-      *ppHashSlot = (int)nGCost;
-      nHashIdx = ((uint32_t)d2_bits_of(nPackedTo) & 0xffff) - nNeighborXu;
-      if (nHashIdx < 0) {
-        nHashIdx = -nHashIdx;
-      }
-
-      nDirIndex = sTarget.nY - nNeighborX;
-      if (nDirIndex < 0) {
-        nDirIndex = -nDirIndex;
-      }
-
-      nMinDelta = nHashIdx;
-      if (nHashIdx >= nDirIndex) {
-        nMinDelta = nDirIndex;
-        if (nHashIdx > nDirIndex) {
-          nDirIndex = nHashIdx;
-        }
-      }
-
-      nHCost = (short int)nMinDelta + (short int)nDirIndex * 2;
-      nFCost = nHCost + nGCost;
-      if (nFCost > nMaxCost) {
-        goto skip_neighbor;
-      }
-      if (!pCurNode->pNext) {
-        ppGridCell = DRLGPATH_AllocAStarNodeInline(pAStarCtx);
-
-        pCurNode->pNext = ppGridCell;
-        if (!ppGridCell) {
-          return nullptr;
-        }
-
-        ppGridCell->pParent = pCurNode;
-      }
-
-      pCurNode = pCurNode->pNext;
-      pCurNode->nHCost = nHCost;
-      pCurNode->nGCost = nGCost;
-      pCurNode->nFCost = nFCost;
-      pCurNode->nFlags = 0;
-      nDirIndex = DRLGPATH_GetPathDirectionPacked(nPackedNeighbor, (uint32_t)d2_bits_of(nPackedTo));
-      nHashIdx = pCurNode->pParent->nDirection;
-      pCurNode->pSeedPtr = gnDrlgLevelSeed + (nDirIndex - nHashIdx & 7U) * 8;
-      if (pAStarCtx->bRandomizeDirection) {
-        pChildSlotBase = (short int*)pAStarCtx->pSeed;
-        lSeedNext = (uint64_t)*(uint32_t*)pChildSlotBase * 0x6ac690c5 + (uint64_t)*(uint32_t*)(pChildSlotBase + 2);
-        *(int64_t*)pChildSlotBase = lSeedNext;
-        pCurNode->nDirection = gnDrlgMemoryMax[(uint32_t)lSeedNext & 0x1f] + pCurNode->pParent->nDirection + *pCurNode->pSeedPtr & 7;
+      D2PathPointStrc tNeighbor;
+      tNeighbor.nX = pCurNode->tCoord.nX + gnDrlgMemoryMax[pCurNode->nDirection * 2 + 0x20];
+      tNeighbor.nY = pCurNode->tCoord.nY + gnDrlgMemoryMax[pCurNode->nDirection * 2 + 0x21];
+      int32_t* pCellCost = &pAStarCtx->aGridCells[tNeighbor.nX + pAStarCtx->nGridOffsetX + pAStarCtx->nGridStride * (tNeighbor.nY + pAStarCtx->nGridOffsetY)];
+      if (!*pCellCost && Collision::CheckCollision_BlockPlayer_Type(pPathTypeArg->pRoom, tNeighbor.nX, tNeighbor.nY, pPathTypeArg->nCollisionPattern, pPathTypeArg->nCollisionMask)) {
+        *pCellCost = 1;
       } else {
-        pCurNode->nDirection = pCurNode->pParent->nDirection + gnDrlgLevelSeed[(nDirIndex - nHashIdx & 7U) * 8] & 7;
+        const short nStepCost = (pCurNode->tCoord.nX == tNeighbor.nX || pCurNode->tCoord.nY == tNeighbor.nY) ? 2 : 3;
+        const short nGCost = nStepCost + pCurNode->nGCost;
+        if (!*pCellCost || (uint32_t)*pCellCost >= (uint32_t)nGCost) {
+          *pCellCost = nGCost;
+
+          const int nDeltaX = tTarget.nX - tNeighbor.nX;
+          const int nAbsX = nDeltaX < 0 ? -nDeltaX : nDeltaX;
+          const int nDeltaY = tTarget.nY - tNeighbor.nY;
+          const int nAbsY = nDeltaY < 0 ? -nDeltaY : nDeltaY;
+          const int nMin = nAbsX < nAbsY ? nAbsX : nAbsY;
+          int nMax = nAbsY;
+          if (nAbsX > nAbsY) {
+            nMax = nAbsX;
+          }
+
+          const short nHCost = nMin + 2 * nMax;
+          const short nFCost = nHCost + nGCost;
+          if (nFCost <= nMaxCost) {
+            if (!pCurNode->pNext) {
+              D2DrlgRoomAStarNodeStrc* pNewNode = DRLGPATH_AllocAStarNodeInline(pAStarCtx);
+              pCurNode->pNext = pNewNode;
+              if (!pNewNode) {
+                return nullptr;
+              }
+              pNewNode->pParent = pCurNode;
+            }
+
+            pCurNode = pCurNode->pNext;
+            pCurNode->nHCost = nHCost;
+            pCurNode->nGCost = nGCost;
+            pCurNode->nFCost = nFCost;
+            pCurNode->nFlags = 0;
+            const int nDirection = DRLGPATH_GetPathDirectionPacked(tNeighbor, tTarget);
+            pCurNode->pSeedPtr = &gnDrlgLevelSeed[((nDirection - pCurNode->pParent->nDirection) & 7) * 8];
+            if (pAStarCtx->bRandomizeDirection) {
+              const uint32_t nRand = D2_SeedRoll(pAStarCtx->pSeed);
+              pCurNode->nDirection = (gnDrlgMemoryMax[nRand & 0x1f] + pCurNode->pParent->nDirection + *pCurNode->pSeedPtr) & 7;
+            } else {
+              pCurNode->nDirection = (pCurNode->pParent->nDirection + *pCurNode->pSeedPtr) & 7;
+            }
+            pCurNode->tCoord = tNeighbor;
+
+            if (pCurNode->nHCost < (short int)(uint16_t)pPathTypeArg->nIdaStarVariable) {
+              return pCurNode;
+            }
+            continue;
+          }
+        }
       }
 
-      pCurNode->tCoord.nX = nNeighborXw;
-      pCurNode->tCoord.nY = nNeighborY;
-      if (pCurNode->nHCost < (short int)(uint16_t)pPathTypeArg->nIdaStarVariable) {
-        return pCurNode;
+      pCurNode = DRLGPATH_AdvancePathNodeChain(pAStarCtx, pCurNode);
+      if (!pCurNode) {
+        return nullptr;
       }
-    } while (true);
+    }
+
+    return pCurNode;
 }
 
 // Extracts a path from an A* search result by walking parent pointers from the destination node back to the source. Stores the packed coordinates as waypoints (up to 77). Returns the number of waypoints.

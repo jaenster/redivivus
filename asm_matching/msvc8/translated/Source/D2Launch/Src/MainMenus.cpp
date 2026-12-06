@@ -6233,44 +6233,32 @@ uint32_t __fastcall MAINMENU_DetectDoubleClick(D2ControlMsg * pMsg) {
 
 // 1.14d mac: 002c5543
 void __stdcall UIMENU_ShowRealmNameOnButton() {
-    int i;
-    uint16_t awFormat[256];
-    uint16_t awGatewayW[256];
-    char szGateway[256];
-    uint16_t awButtonText[256];
     D2BNetGatewayAccessStr* pGateway = (D2BNetGatewayAccessStr*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
+    char szGateway[256];
     Storm::Source::SSTR::SStrCopy(szGateway, Bnclient::BNGatewayAccess::Name(pGateway, pGateway->nCurGatewayIdx), 0x100);
-    for (i = 0; i < (int)_countof(awGatewayW); i++) {
+
+    uint16_t awGatewayW[256];
+    for (int i = 0; i < (int)_countof(awGatewayW); i++) {
       awGatewayW[i] = L'\0';
     }
-
     D2Lang::UTF8_ConvertToWideChar(awGatewayW, szGateway, 0x100);
-    for (i = 0; i < (int)_countof(awFormat); i++) {
+
+    uint16_t awFormat[256];
+    for (int i = 0; i < (int)_countof(awFormat); i++) {
       awFormat[i] = L'\0';
     }
+    D2Lang::Unicode::UNISYS::STRING_CopyWideString(awFormat, D2Lang::StrTable::strtable::GetLocaleString(0x2b29));
 
-    uint16_t* pwScratch = D2Lang::StrTable::strtable::GetLocaleString(0x2b29);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(awFormat, pwScratch);
-    for (i = 0; i < (int)_countof(awButtonText); i++) {
+    uint16_t awButtonText[256];
+    for (int i = 0; i < (int)_countof(awButtonText); i++) {
       awButtonText[i] = L'\0';
     }
-
     memset(awButtonText, 0, 0x100);
     D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, awButtonText, awFormat, awGatewayW);
-    i = 0;
-    int32_t nLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awButtonText);
-    if (nLen > 0) {
-      uint16_t wCh;
-      do {
-        wCh = awButtonText[i];
-        if ((uint16_t)wCh < 0x100) {
-          wCh = D2Lang::Unicode::UNISYS::CharacterLookupTable[(uint16_t)wCh];
-        }
 
-        awButtonText[i] = wCh;
-        i++;
-        nLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awButtonText);
-      } while (i < nLen);
+    for (int i = 0; i < D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awButtonText); i++) {
+      const uint16_t wCh = awButtonText[i];
+      awButtonText[i] = wCh < 0x100 ? D2Lang::Unicode::UNISYS::CharacterLookupTable[wCh] : wCh;
     }
 
     D2Win::Src::D2WinButton::D2WINBUTTON_SetTextWithFont(gpCtlRealmNameButton, 10, awButtonText, 0);
@@ -6582,30 +6570,24 @@ static BOOL MAINMENU_IsD2GSJoinErrorRecoverable(int32_t nErrorCode) {
 }
 
 uint32_t __stdcall MAINMENU_PollMCPThreadStatus() {
-    BOOL bRecoverable;
-    DWORD dwWaitResult;
     if (gnMCPConnectThreadHandle) {
       return 1;
     }
 
-    HANDLE hHandle = D2MCPClient::McpConnect::GetMCPThread();
-    if (!hHandle) {
+    if (!D2MCPClient::McpConnect::GetMCPThread()) {
       return 2;
     }
 
-    int32_t nJoinResult;
-    dwWaitResult = WaitForSingleObject(D2MCPClient::McpConnect::GetMCPThread(), 0);
-    if (dwWaitResult) {
-      if (dwWaitResult != WAIT_TIMEOUT) {
+    switch (WaitForSingleObject(D2MCPClient::McpConnect::GetMCPThread(), 0)) {
+      case WAIT_FAILED:
         return 2;
-      }
-
-      return 3;
+      case WAIT_TIMEOUT:
+        return 3;
+      case WAIT_OBJECT_0:
+        return MAINMENU_IsD2GSJoinErrorRecoverable(D2MCPClient::McpConnect::GetD2GSJoinResult()) ? 2 : 0;
     }
 
-    nJoinResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
-    bRecoverable = MAINMENU_IsD2GSJoinErrorRecoverable(nJoinResult);
-    return bRecoverable ? 2 : 0;
+    return 2;
 }
 
 // 1.14d mac: 002cb04b
@@ -8087,14 +8069,25 @@ BOOL __stdcall UIMENU_AndOneMorePleaseWait(D2ControlMsg * pControlMsg) {
     return nTosResult;
 }
 #else
+// FORMS_CreateAnyFormFromList as the original expands it in place (forced: VC8 does not inline a callee that halts).
+static D2_FORCEINLINE D2ControlStrc * FORMS_CreateAnyFormFromListInline(int32_t nFormIndex) {
+    if (FORMS_nListCount >= 0x40) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x610);
+      exit(-1);
+    }
+
+    D2ControlStrc* pForm = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms + nFormIndex);
+    FORMS_pList[FORMS_nListCount] = pForm;
+    FORMS_nListCount++;
+    return pForm;
+}
+
 // BNet login flow continuation. Checks gbPasswordChangeInProgress flag to determine if showing password change or normal login. Creates UI forms, validates credentials, dispatches to launcher subsystem.
 BOOL __stdcall UIMENU_AndOneMorePleaseWait(D2ControlMsg * pControlMsg) {
     D2ControlStrc* pBgForm;
     D2ControlStrc* pMidForm;
     BOOL nTosResult;
-    D2ControlStrc** ppForm;
     char szSavePath[1024];
-    FORMS_PredefinedFormStrc* pTextFormDef;
     MAINMENU_SaveAccountAndPasswordToINI(&gpBnetAccountEditBox->sControl, &gpBnetPasswordEditBox->sControl);
     Fog::Source::SFile::GetAndCreateSavePath(szSavePath, 0x400);
     uint32_t nCharIdx;
@@ -8117,67 +8110,38 @@ BOOL __stdcall UIMENU_AndOneMorePleaseWait(D2ControlMsg * pControlMsg) {
     DWORD dwTotalClusters;
     dwTotalClusters = 0;
     GetDiskFreeSpaceA(szSavePath, &dwSectorsPerCluster, &dwBytesPerSector, &dwFreeClusters, &dwTotalClusters);
-    if (dwFreeClusters * dwBytesPerSector * dwSectorsPerCluster >= 5000) {
-      nTosResult = UIMENU_ShowTermsOfService();
-      return nTosResult;
-    }
+    if (dwFreeClusters * dwBytesPerSector * dwSectorsPerCluster < 5000) {
+      uint16_t* wszWaitText = D2Lang::StrTable::strtable::GetLocaleString(0x141d);
+      // FORMS_DestroyList, expanded in place as in the original.
+      for (int nIndex = 0; nIndex < FORMS_nListCount; nIndex++) {
+        D2Win::Src::D2WinMain::FORMS_DestroyAnyForm(&FORMS_pList[nIndex]);
+      }
 
-    uint16_t* wszWaitText;
-    wszWaitText = D2Lang::StrTable::strtable::GetLocaleString(0x141d);
-    int nFormIdx;
-    nFormIdx = 0;
-    if (FORMS_nListCount > 0) {
-      ppForm = FORMS_pList;
-      do {
-        D2Win::Src::D2WinMain::FORMS_DestroyAnyForm(ppForm);
-        nFormIdx++;
-        ppForm++;
-      } while (nFormIdx < FORMS_nListCount);
-    }
-
-    FORMS_nListCount = 0;
-    if (gnIsFecharPalette) {
+      FORMS_nListCount = 0;
       ::D2WinTextBox* pTextForm;
-      pBgForm = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms + 0xf7);
-      FORMS_pList[FORMS_nListCount] = pBgForm;
-      FORMS_nListCount++;
-      D2Win::Src::D2WinMain::FORMS_SetGlobalFormImage(pBgForm, 1);
-      if (FORMS_nListCount < 0x40) {
-        pMidForm = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms + 0xf8);
-        FORMS_pList[FORMS_nListCount] = pMidForm;
-        FORMS_nListCount++;
-        if (FORMS_nListCount < 0x40) {
-          pTextFormDef = gaPredefinedForms + 0xf9;
-          create_message_form:
-          pTextForm = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(pTextFormDef);
-          FORMS_pList[FORMS_nListCount] = (D2ControlStrc*)pTextForm;
-          FORMS_nListCount++;
-          D2Win::Src::D2WinMain::SetUnsetFlag0x08(pBgForm, 1);
-          D2Win::Src::D2WinMain::SetUnsetFlag0x08(pMidForm, 1);
-          D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextForm, 1);
-          MAINMENU_SetMultilineText(wszWaitText, pTextForm, 0, '\0');
-          gpCurrentUIMenuInstance = MAINMENU_CloseAndLaunchCharSelect;
-          return 1;
-        }
+      if (gnIsFecharPalette) {
+        pBgForm = FORMS_CreateAnyFormFromListInline(0xf7);
+        D2Win::Src::D2WinMain::FORMS_SetGlobalFormImage(pBgForm, 1);
+        pMidForm = FORMS_CreateAnyFormFromListInline(0xf8);
+        pTextForm = (::D2WinTextBox*)FORMS_CreateAnyFormFromListInline(0xf9);
+      } else {
+        pBgForm = FORMS_CreateAnyFormFromListInline(0xde);
+        D2Win::Src::D2WinMain::FORMS_SetGlobalFormImage(pBgForm, 1);
+        pMidForm = FORMS_CreateAnyFormFromListInline(0xe1);
+        pTextForm = (::D2WinTextBox*)FORMS_CreateAnyFormFromListInline(0xe0);
       }
+
+      D2Win::Src::D2WinMain::SetUnsetFlag0x08(pBgForm, 1);
+      D2Win::Src::D2WinMain::SetUnsetFlag0x08(pMidForm, 1);
+      D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextForm, 1);
+      MAINMENU_SetMultilineText(wszWaitText, pTextForm, 0, '\0');
+      gpCurrentUIMenuInstance = MAINMENU_CloseAndLaunchCharSelect;
+      nTosResult = 1;
     } else {
-      pBgForm = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms + 0xde);
-      FORMS_pList[FORMS_nListCount] = pBgForm;
-      FORMS_nListCount++;
-      D2Win::Src::D2WinMain::FORMS_SetGlobalFormImage(pBgForm, 1);
-      if (FORMS_nListCount < 0x40) {
-        pMidForm = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms + 0xe1);
-        FORMS_pList[FORMS_nListCount] = pMidForm;
-        FORMS_nListCount++;
-        if (FORMS_nListCount < 0x40) {
-          pTextFormDef = gaPredefinedForms + 0xe0;
-          goto create_message_form;
-        }
-      }
+      nTosResult = UIMENU_ShowTermsOfService();
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x610);
-    exit(-1);
+    return nTosResult;
 }
 #endif
 
@@ -9684,6 +9648,11 @@ uint32_t __fastcall MAINMENU_TestFlag0x20(uint32_t dwFlags) {
 // Provenance: asm 004379e0..004379e8; unreferenced in 1.14d.
 uint32_t __fastcall MAINMENU_GetFlagBits8To12(uint32_t dwFlags) {
     return dwFlags >> 8 & 0x1f;
+}
+
+// Forwards to MAINMENU_QueryAndBuildRealmList. Unreferenced in 1.14d.
+void __stdcall Unreferenced_004379f0() {
+    MAINMENU_QueryAndBuildRealmList();
 }
 
 // 1.14d mac: 002ba5e9

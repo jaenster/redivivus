@@ -4,102 +4,102 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Bnclient::SRP { constexpr auto d2lua_ov_322 = &SRP_GetTime32; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_323 = &SRP_ConstructContext; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_324 = &SRP_InitializeRandomState; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_325 = &SRP_ExtractSessionKeyBytes; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_326 = &SRP_ComputePasswordHash; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_327 = &SRP_ComputeScramblingParam; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_328 = &SRP_HashBigNumToU32; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_329 = &SRP_ClientComputeSharedSecret; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_323 = &SRP_GetTime32; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_324 = &SRP_ConstructContext; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_325 = &SRP_InitializeRandomState; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_326 = &SRP_ExtractSessionKeyBytes; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_327 = &SRP_ComputePasswordHash; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_328 = &SRP_ComputeScramblingParam; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_329 = &SRP_HashBigNumToU32; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_330 = &SRP_ClientComputeSharedSecret; }
 #if !D2_OS_MAC
-namespace Bnclient::SRP { constexpr auto d2lua_ov_330 = &SRP_ServerComputeSharedSecret; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_331 = &SRP_ServerComputeSharedSecret; }
 #endif
-namespace Bnclient::SRP { constexpr auto d2lua_ov_331 = &SRP_ComputeClientProof; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_332 = &SRP_ComputeServerProof; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_333 = &SRP_IsContextInitialized; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_334 = &SRP_CreateContext; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_335 = &SRP_ExportPublicValues; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_336 = &SRP_SetParameters; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_337 = &SRP_SeedRandom; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_338 = &SRP_FreeParameters; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_339 = &SRP_ClientGenerateVerifier; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_340 = &SRP_GenerateAccountCredentials; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_341 = &SRP_ClientKeyExchange; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_342 = &SRP_ClientVerifyServerProof; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_343 = &SRP_ParseChallenge; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_344 = &SRP_ServerComputePublicB; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_332 = &SRP_ComputeClientProof; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_333 = &SRP_ComputeServerProof; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_334 = &SRP_IsContextInitialized; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_335 = &SRP_CreateContext; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_336 = &SRP_ExportPublicValues; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_337 = &SRP_SetParameters; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_338 = &SRP_SeedRandom; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_339 = &SRP_FreeParameters; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_340 = &SRP_ClientGenerateVerifier; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_341 = &SRP_GenerateAccountCredentials; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_342 = &SRP_ClientKeyExchange; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_343 = &SRP_ClientVerifyServerProof; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_344 = &SRP_ParseChallenge; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_345 = &SRP_ServerComputePublicB; }
 #if !D2_OS_MAC
-namespace Bnclient::SRP { constexpr auto d2lua_ov_345 = &SRP_ClientVerifyAndComputeKey; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_346 = &SRP_ClientVerifyAndComputeKey; }
 #endif
-namespace Bnclient::SRP { constexpr auto d2lua_ov_346 = &SRP_ComputeFinalProof; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_347 = &SRP_GlobalInit; }
-namespace Bnclient::SRP { constexpr auto d2lua_ov_348 = &SRP_AtexitCleanup; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_347 = &SRP_ComputeFinalProof; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_348 = &SRP_GlobalInit; }
+namespace Bnclient::SRP { constexpr auto d2lua_ov_349 = &SRP_AtexitCleanup; }
 
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_GetTime32", ::Bnclient::SRP::d2lua_ov_322, "np");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_ConstructContext", ::Bnclient::SRP::d2lua_ov_323, "pp");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_InitializeRandomState", ::Bnclient::SRP::d2lua_ov_324, "vpn");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_ExtractSessionKeyBytes", ::Bnclient::SRP::d2lua_ov_325, "vppn");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_ComputePasswordHash", ::Bnclient::SRP::d2lua_ov_326, "vppppp");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_ComputeScramblingParam", ::Bnclient::SRP::d2lua_ov_327, "vppp");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_HashBigNumToU32", ::Bnclient::SRP::d2lua_ov_328, "vppp");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_ClientComputeSharedSecret", ::Bnclient::SRP::d2lua_ov_329, "nppppp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_GetTime32", ::Bnclient::SRP::d2lua_ov_323, "np");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_ConstructContext", ::Bnclient::SRP::d2lua_ov_324, "pp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_InitializeRandomState", ::Bnclient::SRP::d2lua_ov_325, "vpn");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_ExtractSessionKeyBytes", ::Bnclient::SRP::d2lua_ov_326, "vppn");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_ComputePasswordHash", ::Bnclient::SRP::d2lua_ov_327, "vppppp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_ComputeScramblingParam", ::Bnclient::SRP::d2lua_ov_328, "vppp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_HashBigNumToU32", ::Bnclient::SRP::d2lua_ov_329, "vppp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_ClientComputeSharedSecret", ::Bnclient::SRP::d2lua_ov_330, "nppppp");
 #if !D2_OS_MAC
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_ServerComputeSharedSecret", ::Bnclient::SRP::d2lua_ov_330, "npppppp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_ServerComputeSharedSecret", ::Bnclient::SRP::d2lua_ov_331, "npppppp");
 #endif
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_ComputeClientProof", ::Bnclient::SRP::d2lua_ov_331, "vppppppp");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_ComputeServerProof", ::Bnclient::SRP::d2lua_ov_332, "vppppp");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_IsContextInitialized", ::Bnclient::SRP::d2lua_ov_333, "np");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_CreateContext", ::Bnclient::SRP::d2lua_ov_334, "pp");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_ExportPublicValues", ::Bnclient::SRP::d2lua_ov_335, "nppppp");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_SetParameters", ::Bnclient::SRP::d2lua_ov_336, "npnpnp");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_SeedRandom", ::Bnclient::SRP::d2lua_ov_337, "vpn");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_FreeParameters", ::Bnclient::SRP::d2lua_ov_338, "vp");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_ClientGenerateVerifier", ::Bnclient::SRP::d2lua_ov_339, "vppppp");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_GenerateAccountCredentials", ::Bnclient::SRP::d2lua_ov_340, "vpppp");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_ClientKeyExchange", ::Bnclient::SRP::d2lua_ov_341, "npppp");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_ClientVerifyServerProof", ::Bnclient::SRP::d2lua_ov_342, "nppp");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_ParseChallenge", ::Bnclient::SRP::d2lua_ov_343, "nppppp");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_ServerComputePublicB", ::Bnclient::SRP::d2lua_ov_344, "vpp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_ComputeClientProof", ::Bnclient::SRP::d2lua_ov_332, "vppppppp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_ComputeServerProof", ::Bnclient::SRP::d2lua_ov_333, "vppppp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_IsContextInitialized", ::Bnclient::SRP::d2lua_ov_334, "np");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_CreateContext", ::Bnclient::SRP::d2lua_ov_335, "pp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_ExportPublicValues", ::Bnclient::SRP::d2lua_ov_336, "nppppp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_SetParameters", ::Bnclient::SRP::d2lua_ov_337, "npnpnp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_SeedRandom", ::Bnclient::SRP::d2lua_ov_338, "vpn");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_FreeParameters", ::Bnclient::SRP::d2lua_ov_339, "vp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_ClientGenerateVerifier", ::Bnclient::SRP::d2lua_ov_340, "vppppp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_GenerateAccountCredentials", ::Bnclient::SRP::d2lua_ov_341, "vpppp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_ClientKeyExchange", ::Bnclient::SRP::d2lua_ov_342, "npppp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_ClientVerifyServerProof", ::Bnclient::SRP::d2lua_ov_343, "nppp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_ParseChallenge", ::Bnclient::SRP::d2lua_ov_344, "nppppp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_ServerComputePublicB", ::Bnclient::SRP::d2lua_ov_345, "vpp");
 #if !D2_OS_MAC
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_ClientVerifyAndComputeKey", ::Bnclient::SRP::d2lua_ov_345, "vppp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_ClientVerifyAndComputeKey", ::Bnclient::SRP::d2lua_ov_346, "nppp");
 #endif
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_ComputeFinalProof", ::Bnclient::SRP::d2lua_ov_346, "vpp");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_GlobalInit", ::Bnclient::SRP::d2lua_ov_347, "v");
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_AtexitCleanup", ::Bnclient::SRP::d2lua_ov_348, "v");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_ComputeFinalProof", ::Bnclient::SRP::d2lua_ov_347, "vpp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_GlobalInit", ::Bnclient::SRP::d2lua_ov_348, "v");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_AtexitCleanup", ::Bnclient::SRP::d2lua_ov_349, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(322, "Bnclient.SRP.SRP_GetTime32", ::Bnclient::SRP::d2lua_ov_322, 4, "np", "__time32_t"),
-    D2LUA_OV(323, "Bnclient.SRP.SRP_ConstructContext", ::Bnclient::SRP::d2lua_ov_323, 4, "pp", "D2Srp|D2Srp"),
-    D2LUA_OV(324, "Bnclient.SRP.SRP_InitializeRandomState", ::Bnclient::SRP::d2lua_ov_324, 4, "vpn", "D2Srp"),
-    D2LUA_OV(325, "Bnclient.SRP.SRP_ExtractSessionKeyBytes", ::Bnclient::SRP::d2lua_ov_325, 4, "vppn", "D2Srp|void"),
-    D2LUA_OV(326, "Bnclient.SRP.SRP_ComputePasswordHash", ::Bnclient::SRP::d2lua_ov_326, 4, "vppppp", "D2Srp|void|char|char|BigData"),
-    D2LUA_OV(327, "Bnclient.SRP.SRP_ComputeScramblingParam", ::Bnclient::SRP::d2lua_ov_327, 4, "vppp", "D2Srp|BigData|BigData"),
-    D2LUA_OV(328, "Bnclient.SRP.SRP_HashBigNumToU32", ::Bnclient::SRP::d2lua_ov_328, 4, "vppp", "D2Srp|BigData|uint32_t"),
-    D2LUA_OV(329, "Bnclient.SRP.SRP_ClientComputeSharedSecret", ::Bnclient::SRP::d2lua_ov_329, 4, "nppppp", "D2Srp|BigData|BigData|BigData|BigData"),
+    D2LUA_OV(323, "Bnclient.SRP.SRP_GetTime32", ::Bnclient::SRP::d2lua_ov_323, 4, "np", "__time32_t"),
+    D2LUA_OV(324, "Bnclient.SRP.SRP_ConstructContext", ::Bnclient::SRP::d2lua_ov_324, 4, "pp", "D2Srp|D2Srp"),
+    D2LUA_OV(325, "Bnclient.SRP.SRP_InitializeRandomState", ::Bnclient::SRP::d2lua_ov_325, 4, "vpn", "D2Srp"),
+    D2LUA_OV(326, "Bnclient.SRP.SRP_ExtractSessionKeyBytes", ::Bnclient::SRP::d2lua_ov_326, 4, "vppn", "D2Srp|void"),
+    D2LUA_OV(327, "Bnclient.SRP.SRP_ComputePasswordHash", ::Bnclient::SRP::d2lua_ov_327, 4, "vppppp", "D2Srp|void|char|char|BigData"),
+    D2LUA_OV(328, "Bnclient.SRP.SRP_ComputeScramblingParam", ::Bnclient::SRP::d2lua_ov_328, 4, "vppp", "D2Srp|BigData|BigData"),
+    D2LUA_OV(329, "Bnclient.SRP.SRP_HashBigNumToU32", ::Bnclient::SRP::d2lua_ov_329, 4, "vppp", "D2Srp|BigData|uint32_t"),
+    D2LUA_OV(330, "Bnclient.SRP.SRP_ClientComputeSharedSecret", ::Bnclient::SRP::d2lua_ov_330, 4, "nppppp", "D2Srp|BigData|BigData|BigData|BigData"),
 #if !D2_OS_MAC
-    D2LUA_OV(330, "Bnclient.SRP.SRP_ServerComputeSharedSecret", ::Bnclient::SRP::d2lua_ov_330, 4, "npppppp", "D2Srp|BigData|int|BigData|BigData|BigData"),
+    D2LUA_OV(331, "Bnclient.SRP.SRP_ServerComputeSharedSecret", ::Bnclient::SRP::d2lua_ov_331, 4, "npppppp", "D2Srp|BigData|int|BigData|BigData|BigData"),
 #endif
-    D2LUA_OV(331, "Bnclient.SRP.SRP_ComputeClientProof", ::Bnclient::SRP::d2lua_ov_331, 4, "vppppppp", "D2Srp|char|void|void|void|void|uint8_t"),
-    D2LUA_OV(332, "Bnclient.SRP.SRP_ComputeServerProof", ::Bnclient::SRP::d2lua_ov_332, 4, "vppppp", "D2Srp|void|void|void|uint8_t"),
-    D2LUA_OV(333, "Bnclient.SRP.SRP_IsContextInitialized", ::Bnclient::SRP::d2lua_ov_333, 4, "np", "D2Srp"),
-    D2LUA_OV(334, "Bnclient.SRP.SRP_CreateContext", ::Bnclient::SRP::d2lua_ov_334, 4, "pp", "D2Srp|D2Srp"),
-    D2LUA_OV(335, "Bnclient.SRP.SRP_ExportPublicValues", ::Bnclient::SRP::d2lua_ov_335, 4, "nppppp", "D2Srp|uint32_t|void|uint32_t|void"),
-    D2LUA_OV(336, "Bnclient.SRP.SRP_SetParameters", ::Bnclient::SRP::d2lua_ov_336, 4, "npnpnp", "D2Srp|uint8_t|uint8_t"),
-    D2LUA_OV(337, "Bnclient.SRP.SRP_SeedRandom", ::Bnclient::SRP::d2lua_ov_337, 4, "vpn", "D2Srp"),
-    D2LUA_OV(338, "Bnclient.SRP.SRP_FreeParameters", ::Bnclient::SRP::d2lua_ov_338, 4, "vp", "D2Srp"),
-    D2LUA_OV(339, "Bnclient.SRP.SRP_ClientGenerateVerifier", ::Bnclient::SRP::d2lua_ov_339, 4, "vppppp", "void|char|uint32_t|uint32_t|void"),
-    D2LUA_OV(340, "Bnclient.SRP.SRP_GenerateAccountCredentials", ::Bnclient::SRP::d2lua_ov_340, 4, "vpppp", "D2Srp|D2SrpCredentialsStrc|char|char"),
-    D2LUA_OV(341, "Bnclient.SRP.SRP_ClientKeyExchange", ::Bnclient::SRP::d2lua_ov_341, 4, "npppp", "D2Srp|D2SrpCredentialsStrc|void|void"),
-    D2LUA_OV(342, "Bnclient.SRP.SRP_ClientVerifyServerProof", ::Bnclient::SRP::d2lua_ov_342, 4, "nppp", "D2Srp|D2SrpCredentialsStrc|uint8_t"),
-    D2LUA_OV(343, "Bnclient.SRP.SRP_ParseChallenge", ::Bnclient::SRP::d2lua_ov_343, 4, "nppppp", "uint32_t|char|uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(344, "Bnclient.SRP.SRP_ServerComputePublicB", ::Bnclient::SRP::d2lua_ov_344, 4, "vpp", "D2Srp|uint8_t"),
+    D2LUA_OV(332, "Bnclient.SRP.SRP_ComputeClientProof", ::Bnclient::SRP::d2lua_ov_332, 4, "vppppppp", "D2Srp|char|void|void|void|void|uint8_t"),
+    D2LUA_OV(333, "Bnclient.SRP.SRP_ComputeServerProof", ::Bnclient::SRP::d2lua_ov_333, 4, "vppppp", "D2Srp|void|void|void|uint8_t"),
+    D2LUA_OV(334, "Bnclient.SRP.SRP_IsContextInitialized", ::Bnclient::SRP::d2lua_ov_334, 4, "np", "D2Srp"),
+    D2LUA_OV(335, "Bnclient.SRP.SRP_CreateContext", ::Bnclient::SRP::d2lua_ov_335, 4, "pp", "D2Srp|D2Srp"),
+    D2LUA_OV(336, "Bnclient.SRP.SRP_ExportPublicValues", ::Bnclient::SRP::d2lua_ov_336, 4, "nppppp", "D2Srp|uint32_t|void|uint32_t|void"),
+    D2LUA_OV(337, "Bnclient.SRP.SRP_SetParameters", ::Bnclient::SRP::d2lua_ov_337, 4, "npnpnp", "D2Srp|uint8_t|uint8_t"),
+    D2LUA_OV(338, "Bnclient.SRP.SRP_SeedRandom", ::Bnclient::SRP::d2lua_ov_338, 4, "vpn", "D2Srp"),
+    D2LUA_OV(339, "Bnclient.SRP.SRP_FreeParameters", ::Bnclient::SRP::d2lua_ov_339, 4, "vp", "D2Srp"),
+    D2LUA_OV(340, "Bnclient.SRP.SRP_ClientGenerateVerifier", ::Bnclient::SRP::d2lua_ov_340, 4, "vppppp", "void|char|uint32_t|uint32_t|void"),
+    D2LUA_OV(341, "Bnclient.SRP.SRP_GenerateAccountCredentials", ::Bnclient::SRP::d2lua_ov_341, 4, "vpppp", "D2Srp|D2SrpCredentialsStrc|char|char"),
+    D2LUA_OV(342, "Bnclient.SRP.SRP_ClientKeyExchange", ::Bnclient::SRP::d2lua_ov_342, 4, "npppp", "D2Srp|D2SrpCredentialsStrc|void|void"),
+    D2LUA_OV(343, "Bnclient.SRP.SRP_ClientVerifyServerProof", ::Bnclient::SRP::d2lua_ov_343, 4, "nppp", "D2Srp|D2SrpCredentialsStrc|uint8_t"),
+    D2LUA_OV(344, "Bnclient.SRP.SRP_ParseChallenge", ::Bnclient::SRP::d2lua_ov_344, 4, "nppppp", "uint32_t|char|uint32_t|uint32_t|uint32_t"),
+    D2LUA_OV(345, "Bnclient.SRP.SRP_ServerComputePublicB", ::Bnclient::SRP::d2lua_ov_345, 4, "vpp", "D2Srp|uint8_t"),
 #if !D2_OS_MAC
-    D2LUA_OV(345, "Bnclient.SRP.SRP_ClientVerifyAndComputeKey", ::Bnclient::SRP::d2lua_ov_345, 4, "vppp", "D2Srp|D2SrpServerSessionStrc|uint32_t"),
+    D2LUA_OV(346, "Bnclient.SRP.SRP_ClientVerifyAndComputeKey", ::Bnclient::SRP::d2lua_ov_346, 4, "nppp", "D2Srp|D2SrpServerSessionStrc|uint32_t"),
 #endif
-    D2LUA_OV(346, "Bnclient.SRP.SRP_ComputeFinalProof", ::Bnclient::SRP::d2lua_ov_346, 4, "vpp", "D2Srp|D2SrpServerSessionStrc"),
-    D2LUA_OV(347, "Bnclient.SRP.SRP_GlobalInit", ::Bnclient::SRP::d2lua_ov_347, 4, "v", ""),
-    D2LUA_OV(348, "Bnclient.SRP.SRP_AtexitCleanup", ::Bnclient::SRP::d2lua_ov_348, 4, "v", ""),
+    D2LUA_OV(347, "Bnclient.SRP.SRP_ComputeFinalProof", ::Bnclient::SRP::d2lua_ov_347, 4, "vpp", "D2Srp|D2SrpServerSessionStrc"),
+    D2LUA_OV(348, "Bnclient.SRP.SRP_GlobalInit", ::Bnclient::SRP::d2lua_ov_348, 4, "v", ""),
+    D2LUA_OV(349, "Bnclient.SRP.SRP_AtexitCleanup", ::Bnclient::SRP::d2lua_ov_349, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Bnclient_SRP_SRP = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

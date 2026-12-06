@@ -4,18 +4,18 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Bnclient::SHA1 { constexpr auto d2lua_ov_297 = &SHA1Transform; }
-namespace Bnclient::SHA1 { constexpr auto d2lua_ov_298 = &SHA1Update; }
-namespace Bnclient::SHA1 { constexpr auto d2lua_ov_299 = &SHA1Final; }
+namespace Bnclient::SHA1 { constexpr auto d2lua_ov_298 = &SHA1Transform; }
+namespace Bnclient::SHA1 { constexpr auto d2lua_ov_299 = &SHA1Update; }
+namespace Bnclient::SHA1 { constexpr auto d2lua_ov_300 = &SHA1Final; }
 
-D2LUA_OV_CHECK("Bnclient.SHA1.SHA1Transform", ::Bnclient::SHA1::d2lua_ov_297, "vpp");
-D2LUA_OV_CHECK("Bnclient.SHA1.SHA1Update", ::Bnclient::SHA1::d2lua_ov_298, "vppn");
-D2LUA_OV_CHECK("Bnclient.SHA1.SHA1Final", ::Bnclient::SHA1::d2lua_ov_299, "vpp");
+D2LUA_OV_CHECK("Bnclient.SHA1.SHA1Transform", ::Bnclient::SHA1::d2lua_ov_298, "vpp");
+D2LUA_OV_CHECK("Bnclient.SHA1.SHA1Update", ::Bnclient::SHA1::d2lua_ov_299, "vppn");
+D2LUA_OV_CHECK("Bnclient.SHA1.SHA1Final", ::Bnclient::SHA1::d2lua_ov_300, "vpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(297, "Bnclient.SHA1.SHA1Transform", ::Bnclient::SHA1::d2lua_ov_297, 4, "vpp", "uint32_t|uint32_t"),
-    D2LUA_OV(298, "Bnclient.SHA1.SHA1Update", ::Bnclient::SHA1::d2lua_ov_298, 4, "vppn", "D2BnSha1ContextStrc|void"),
-    D2LUA_OV(299, "Bnclient.SHA1.SHA1Final", ::Bnclient::SHA1::d2lua_ov_299, 4, "vpp", "uint8_t|D2BnSha1ContextStrc"),
+    D2LUA_OV(298, "Bnclient.SHA1.SHA1Transform", ::Bnclient::SHA1::d2lua_ov_298, 4, "vpp", "uint32_t|uint32_t"),
+    D2LUA_OV(299, "Bnclient.SHA1.SHA1Update", ::Bnclient::SHA1::d2lua_ov_299, 4, "vppn", "D2BnSha1ContextStrc|void"),
+    D2LUA_OV(300, "Bnclient.SHA1.SHA1Final", ::Bnclient::SHA1::d2lua_ov_300, 4, "vpp", "uint8_t|D2BnSha1ContextStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Bnclient_SHA1 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -666,7 +666,7 @@ void __fastcall FAULT_RegisterErrorHandler(pfnStormErrorHandler pfnHandler) {
 void __fastcall FAULT_LookupErrorString(uint32_t nErrorCode, char * szText, int32_t nMaxLen) {
     if (gbFaultHandlerListInitialized) {
       EnterCriticalSection(&gcsErrorHandlerList);
-      for (StormFaultHandlerNode* pErrorHandler = (intptr_t)gFaultHandlerList.head.pNext > 0 ? (StormFaultHandlerNode*)gFaultHandlerList.head.pNext : nullptr; (intptr_t)pErrorHandler > 0; pErrorHandler = (StormFaultHandlerNode*)vc8_thiscall(LINKEDLIST_GetOffset)(&gFaultHandlerList, pErrorHandler)->pNext) {
+      for (StormFaultHandlerNode* pErrorHandler = (intptr_t)gFaultHandlerList.head.pNext > 0 ? (StormFaultHandlerNode*)gFaultHandlerList.head.pNext : nullptr; (intptr_t)pErrorHandler > 0; pErrorHandler = (StormFaultHandlerNode*)(pErrorHandler ? (StormLinkStrc*)(gFaultHandlerList.nLinkOffset + (char*)pErrorHandler) : &gFaultHandlerList.head)->pNext) {
         if (pErrorHandler->pfnHandler(nErrorCode, szText, nMaxLen)) {
           LeaveCriticalSection(&gcsErrorHandlerList);
           return;
@@ -980,119 +980,70 @@ int32_t __fastcall D2FILE_VerifySignatureWinTrust(LPCSTR szText) {
 #if defined(_WIN32)
 // Extracts signer organization from signed file's certificate. Converts file path to wide char, queries certificate store, retrieves X.509 certificate, extracts organization field (OID 2.5.4.10), converts back to ANSI.
 bool __fastcall D2FILE_GetSignerOrganization(LPCSTR szFilePath, LPSTR szOrgOut, int32_t nOrgMaxLen) {
-    // Static local variables (originally global data)
-    static uint8_t gszFileSignerOrganizationAttribute[28] = {
-    0xfe,
-    0xff,
-    0xff,
-    0xff,
-    0x0,
-    0x0,
-    0x0,
-    0x0,
-    0x40,
-    0xff,
-    0xff,
-    0xff,
-    0x0,
-    0x0,
-    0x0,
-    0x0,
-    0xfe,
-    0xff,
-    0xff,
-    0xff,
-    0x0,
-    0x0,
-    0x0,
-    0x0,
-    0xf3,
-    0x7d,
-    0x51,
-    0x0
-}; D2_STATIC_GUARD(gszFileSignerOrganizationAttribute, "D2Hell::D2FILE_GetSignerOrganization::gszFileSignerOrganizationAttribute");
-
-    // Frame slots -60..-52 are ONE object: &nMsgInfoSize is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      DWORD nMsgInfoSize;
-      D2FILE_GetSignerOrganization_Slotm38 uSlot38;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    int nAnsiLen;
-    uint32_t dwSehUnused;
-    _CERT_INFO sCertInfo;
-    D2FILE_GetSignerOrganization_Slotm24 uSlot24;
-    uint32_t dwSehHandlerAddr;
-    uint8_t* local_8 = gszFileSignerOrganizationAttribute;
-    /* int cchWideChar for MultiByteToWideChar */ /* LPWSTR lpWideCharStr for MultiByteToWideChar */ /* int cbMultiByte for MultiByteToWideChar */ /* LPCSTR lpMultiByteStr for MultiByteToWideChar */ /* DWORD dwFlags for MultiByteToWideChar */ /* UINT CodePage for MultiByteToWideChar */ if (!(szFilePath && *szFilePath != '\0')) {
+    if (!szFilePath || *szFilePath == '\0') {
       return false;
     }
 
-    uSlot24.nWideCharLen = MultiByteToWideChar(0xfde9, 0, szFilePath, -1, (LPWSTR)0x0, 0);
-    if (uSlot24.nWideCharLen <= 0) {
+    int nWideLen = MultiByteToWideChar(CP_UTF8, 0, szFilePath, -1, (LPWSTR)nullptr, 0);
+    if (nWideLen <= 0) {
       return false;
     }
 
-    __frame0.uSlot38.pWideStr = (LPWSTR)Game::Main::MISC_OperatorNewShim(-(uint32_t)((int)((uint64_t)(uint32_t)uSlot24.nWideCharLen * 2 >> 0x20) != 0) | (uint32_t)((uint64_t)(uint32_t)uSlot24.nWideCharLen * 2));
-    /* int cchWideChar for MultiByteToWideChar */ /* LPWSTR lpWideCharStr for MultiByteToWideChar */ /* int cbMultiByte for MultiByteToWideChar */ /* LPCSTR lpMultiByteStr for MultiByteToWideChar */ /* DWORD dwFlags for MultiByteToWideChar */ /* UINT CodePage for MultiByteToWideChar */ MultiByteToWideChar(0xfde9, 0, szFilePath, -1, __frame0.uSlot38.pWideStr, uSlot24.nWideCharLen);
+    LPWSTR wszFilePath = (LPWSTR)Game::Main::MISC_OperatorNewShim(-(uint32_t)((int)((uint64_t)(uint32_t)nWideLen * 2 >> 0x20) != 0) | (uint32_t)((uint64_t)(uint32_t)nWideLen * 2));
+    MultiByteToWideChar(CP_UTF8, 0, szFilePath, -1, wszFilePath, nWideLen);
+    // wszFilePath is never freed: the original has no delete for it.
     bool bGotOrg = false;
-    HCERTSTORE hCertStore = (HCERTSTORE)0x0;
-    HCRYPTMSG hCryptMsg = (HCRYPTMSG)0x0;
-    PCCERT_CONTEXT pCertContext = (PCCERT_CONTEXT)0x0;
-    HLOCAL hMsgInfo = (HLOCAL)0x0;
-    local_8 = 0;
-    BOOL bSuccess = CryptQueryObject(1, __frame0.uSlot38.pWideStr, 0x400, 2, 0, nullptr, nullptr, nullptr, &hCertStore, &hCryptMsg, nullptr);
-    /* DWORD * pcbData for CryptMsgGetParam */ /* void * pvData for CryptMsgGetParam */ /* DWORD dwIndex for CryptMsgGetParam */ /* DWORD dwParamType for CryptMsgGetParam */ /* HCRYPTMSG hCryptMsg for CryptMsgGetParam */ /* SIZE_T uBytes for LocalAlloc */ /* UINT uFlags for LocalAlloc */ /* DWORD * pcbData for CryptMsgGetParam */ /* void * pvData for CryptMsgGetParam */ /* DWORD dwIndex for CryptMsgGetParam */ /* DWORD dwParamType for CryptMsgGetParam */ /* HCRYPTMSG hCryptMsg for CryptMsgGetParam */ if (bSuccess) {
-      DWORD nNameLen;
-      bSuccess = CryptMsgGetParam(hCryptMsg, 6, 0, nullptr, &__frame0.nMsgInfoSize);
-      if (bSuccess) {
-        hMsgInfo = LocalAlloc(0x40, __frame0.nMsgInfoSize);
-        if (hMsgInfo) {
-          bSuccess = CryptMsgGetParam(hCryptMsg, 6, 0, hMsgInfo, &__frame0.nMsgInfoSize);
-          if (bSuccess) {
-            sCertInfo.Issuer.cbData = ((PCMSG_SIGNER_INFO)hMsgInfo)->Issuer.cbData;
-            sCertInfo.Issuer.pbData = ((PCMSG_SIGNER_INFO)hMsgInfo)->Issuer.pbData;
-            sCertInfo.SerialNumber.cbData = ((PCMSG_SIGNER_INFO)hMsgInfo)->SerialNumber.cbData;
-            sCertInfo.SerialNumber.pbData = ((PCMSG_SIGNER_INFO)hMsgInfo)->SerialNumber.pbData;
-            /* PCCERT_CONTEXT pPrevCertContext for CertFindCertificateInStore */ /* void * pvFindPara for CertFindCertificateInStore */ /* DWORD dwFindType for CertFindCertificateInStore */ /* DWORD dwFindFlags for CertFindCertificateInStore */ /* DWORD dwCertEncodingType for CertFindCertificateInStore */ /* HCERTSTORE hCertStore for CertFindCertificateInStore */ pCertContext = CertFindCertificateInStore(hCertStore, 0x10001, 0, 0xb0000, &sCertInfo, (PCCERT_CONTEXT)0x0);
-            /* DWORD cchNameString for CertGetNameStringW */ /* LPWSTR pszNameString for CertGetNameStringW */ /* void * pvTypePara for CertGetNameStringW */ /* DWORD dwFlags for CertGetNameStringW */ /* DWORD dwType for CertGetNameStringW */ /* PCCERT_CONTEXT pCertContext for CertGetNameStringW */ if (pCertContext) {
-              __frame0.uSlot38.nOrgNameChars = CertGetNameStringW(pCertContext, 3, 0, (void*)"2.5.4.10", (LPWSTR)0x0, 0);
-              if (__frame0.uSlot38.nOrgNameChars) {
-                uSlot24.wszOrgName = (LPWSTR)Game::Main::MISC_OperatorNewShim(-(uint32_t)((int)((uint64_t)__frame0.uSlot38.nOrgNameChars * 2 >> 0x20) != 0) | (uint32_t)((uint64_t)__frame0.uSlot38.nOrgNameChars * 2));
-                /* DWORD cchNameString for CertGetNameStringW */ /* LPWSTR pszNameString for CertGetNameStringW */ /* void * pvTypePara for CertGetNameStringW */ /* DWORD dwFlags for CertGetNameStringW */ /* DWORD dwType for CertGetNameStringW */ /* PCCERT_CONTEXT pCertContext for CertGetNameStringW */ nNameLen = CertGetNameStringW(pCertContext, 3, 0, (void*)"2.5.4.10", uSlot24.wszOrgName, __frame0.uSlot38.nOrgNameChars);
-                /* LPBOOL lpUsedDefaultChar for WideCharToMultiByte */ /* LPCSTR lpDefaultChar for WideCharToMultiByte */ /* int cbMultiByte for WideCharToMultiByte */ /* LPSTR lpMultiByteStr for WideCharToMultiByte */ /* int cchWideChar for WideCharToMultiByte */ /* LPCWSTR lpWideCharStr for WideCharToMultiByte */ /* DWORD dwFlags for WideCharToMultiByte */ /* UINT CodePage for WideCharToMultiByte */ if (nNameLen) {
-                  nAnsiLen = WideCharToMultiByte(0xfde9, 0, uSlot24.wszOrgName, -1, (LPSTR)0x0, 0, (LPCSTR)0x0, (LPBOOL)0x0);
-                  if (nAnsiLen > 0) {
-                    /* LPBOOL lpUsedDefaultChar for WideCharToMultiByte */ /* LPCSTR lpDefaultChar for WideCharToMultiByte */ /* int cbMultiByte for WideCharToMultiByte */ /* LPSTR lpMultiByteStr for WideCharToMultiByte */ /* int cchWideChar for WideCharToMultiByte */ /* LPCWSTR lpWideCharStr for WideCharToMultiByte */ /* DWORD dwFlags for WideCharToMultiByte */ /* UINT CodePage for WideCharToMultiByte */ WideCharToMultiByte(0xfde9, 0, uSlot24.wszOrgName, -1, szOrgOut, nOrgMaxLen, (LPCSTR)0x0, (LPBOOL)0x0);
-                    bGotOrg = true;
+    HCERTSTORE hCertStore = nullptr;
+    HCRYPTMSG hCryptMsg = nullptr;
+    PCCERT_CONTEXT pCertContext = nullptr;
+    PCMSG_SIGNER_INFO pSignerInfo = nullptr;
+    D2_SEH_TRY
+      BOOL bResult = CryptQueryObject(CERT_QUERY_OBJECT_FILE, wszFilePath, CERT_QUERY_CONTENT_FLAG_PKCS7_SIGNED_EMBED, CERT_QUERY_FORMAT_FLAG_BINARY, 0, nullptr, nullptr, nullptr, &hCertStore, &hCryptMsg, nullptr);
+      if (bResult) {
+        DWORD nSignerInfoSize;
+        bResult = CryptMsgGetParam(hCryptMsg, CMSG_SIGNER_INFO_PARAM, 0, nullptr, &nSignerInfoSize);
+        if (bResult) {
+          pSignerInfo = (PCMSG_SIGNER_INFO)LocalAlloc(LPTR, nSignerInfoSize);
+          if (pSignerInfo) {
+            bResult = CryptMsgGetParam(hCryptMsg, CMSG_SIGNER_INFO_PARAM, 0, pSignerInfo, &nSignerInfoSize);
+            if (bResult) {
+              CERT_INFO tCertInfo;
+              tCertInfo.Issuer = pSignerInfo->Issuer;
+              tCertInfo.SerialNumber = pSignerInfo->SerialNumber;
+              pCertContext = CertFindCertificateInStore(hCertStore, X509_ASN_ENCODING | PKCS_7_ASN_ENCODING, 0, CERT_FIND_SUBJECT_CERT, &tCertInfo, nullptr);
+              if (pCertContext) {
+                DWORD nOrgChars = CertGetNameStringW(pCertContext, CERT_NAME_ATTR_TYPE, 0, (void*)szOID_ORGANIZATION_NAME, (LPWSTR)nullptr, 0);
+                if (nOrgChars) {
+                  LPWSTR wszOrgName = (LPWSTR)Game::Main::MISC_OperatorNewShim(-(uint32_t)((int)((uint64_t)nOrgChars * 2 >> 0x20) != 0) | (uint32_t)((uint64_t)nOrgChars * 2));
+                  if (CertGetNameStringW(pCertContext, CERT_NAME_ATTR_TYPE, 0, (void*)szOID_ORGANIZATION_NAME, wszOrgName, nOrgChars)) {
+                    int nAnsiLen = WideCharToMultiByte(CP_UTF8, 0, wszOrgName, -1, (LPSTR)nullptr, 0, (LPCSTR)nullptr, (LPBOOL)nullptr);
+                    if (nAnsiLen > 0) {
+                      WideCharToMultiByte(CP_UTF8, 0, wszOrgName, -1, szOrgOut, nOrgMaxLen, (LPCSTR)nullptr, (LPBOOL)nullptr);
+                      bGotOrg = true;
+                    }
                   }
-                }
 
-                Storm::Source::SMem::MISC_OperatorDeleteShim(uSlot24.wszOrgName);
+                  Storm::Source::SMem::MISC_OperatorDeleteShim(wszOrgName);
+                }
               }
             }
           }
         }
       }
-    }
-
-    local_8 = (uint8_t*)-2;
-    {
-      /* __finally block 00517df5 D2FILE_CleanupCryptHandles, on its parent locals */ if (hMsgInfo) {
-        /* HLOCAL hMem for LocalFree */ LocalFree(hMsgInfo);
+    D2_SEH_FINALLY
+      if (pSignerInfo) {
+        LocalFree(pSignerInfo);
       }
       if (pCertContext) {
-        /* PCCERT_CONTEXT pCertContext for CertFreeCertificateContext */ CertFreeCertificateContext(pCertContext);
+        CertFreeCertificateContext(pCertContext);
       }
       if (hCertStore) {
-        /* DWORD dwFlags for CertCloseStore */ /* HCERTSTORE hCertStore for CertCloseStore */ CertCloseStore(hCertStore, 0);
+        CertCloseStore(hCertStore, 0);
       }
       if (hCryptMsg) {
-        /* HCRYPTMSG hCryptMsg for CryptMsgClose */ CryptMsgClose(hCryptMsg);
+        CryptMsgClose(hCryptMsg);
       }
-    }
+    D2_SEH_END
     return bGotOrg;
 }
 #endif

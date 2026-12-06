@@ -54,6 +54,46 @@
       ]
     },
     {
+      "name": "CUNIT_GetServerSideHashTable",
+      "address": "00463920",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00463920"
+        }
+      ],
+      "namespace": "D2Client::UNIT::CUnit",
+      "calledFunctions": [
+        "CUNIT_GetServerSideHashTable"
+      ],
+      "paramStorage": [
+        [
+          "eUnitType",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "CUNIT_GetClientSideHashTable",
+      "address": "00463930",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00463930"
+        }
+      ],
+      "namespace": "D2Client::UNIT::CUnit",
+      "calledFunctions": [
+        "CUNIT_GetClientSideHashTable"
+      ],
+      "paramStorage": [
+        [
+          "eUnitType",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "FindUnit",
       "address": "00463940",
       "lines": [

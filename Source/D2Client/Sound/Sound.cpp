@@ -44,10 +44,22 @@ BOOL __stdcall SOUND_IsDirectSoundAvailable_For3DSoundItem() {
     return ::D2Client::Sound::SOUND_IsDirectSoundAvailable();
 }
 
+// JMP thunk: the 3D sound item's click callback. 0047ce40 is referenced only by the item's entry
+// in the escape menu table.
+void __fastcall SOUND_ToggleSoundMixerBinary_For3DSoundItem(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+    SOUND_ToggleSoundMixerBinary();
+}
+
 // JMP thunk
 // 1.14d mac: 000dca55
 BOOL __stdcall SOUND_IsEaxAvailable_ForEaxItem() {
     return ::D2Client::Sound::SOUND_IsEaxAvailable();
+}
+
+// JMP thunk: the EAX item's click callback. 0047cec0 is referenced only by the item's entry in
+// the escape menu table.
+void __fastcall SOUND_CycleSoundMixerMode_ForEaxItem(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+    SOUND_CycleSoundMixerMode();
 }
 
 float __stdcall SOUND_CalculateAngle1(float fParam1, float fParam2) {
@@ -299,39 +311,53 @@ void __stdcall SoundChaosDebug() {
 }
 
 // 1.14d mac: 00094630
-void __fastcall SOUND_ToggleSoundMixerBinary(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
-    if (!(GAME::Sound::pAudioMixerInterface && !lpAddend_007c8a74)) {
-      return;
+int32_t __fastcall SOUND_ToggleSoundMixerBinary() {
+    if (!GAME::Sound::pAudioMixerInterface || lpAddend_007c8a74) {
+      return 0;
     }
 
-    /* LONG * lpAddend for InterlockedIncrement */ InterlockedIncrement(&lpAddend_007c8a74);
+    InterlockedIncrement(&lpAddend_007c8a74);
     int32_t nMixer = D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer();
+    int32_t nNewMixer;
+    if (!nMixer) {
+      nNewMixer = 1;
+    } else {
+      nNewMixer = 0;
+    }
     D2Sound::Src::D2SoundSmp::CleanupSoundBuffer(0xb4);
-    BOOL BVar1 = GAME::Sound::SOUND_SetSoundMixer((uint32_t)!nMixer);
-    if (!BVar1) {
+    BOOL bResult = GAME::Sound::SOUND_SetSoundMixer(nNewMixer);
+    if (!bResult) {
       GAME::Sound::SOUND_SetSoundMixer(nMixer);
     }
 
     D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0xff);
-    /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&lpAddend_007c8a74);
+    InterlockedDecrement(&lpAddend_007c8a74);
+    return bResult;
 }
 
 // 1.14d mac: 000946b8
-void __fastcall SOUND_CycleSoundMixerMode(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
-    if (!(GAME::Sound::pAudioMixerInterface && !lpAddend_007c8a74)) {
-      return;
+int32_t __fastcall SOUND_CycleSoundMixerMode() {
+    if (!GAME::Sound::pAudioMixerInterface || lpAddend_007c8a74) {
+      return 0;
     }
 
-    /* LONG * lpAddend for InterlockedIncrement */ InterlockedIncrement(&lpAddend_007c8a74);
+    InterlockedIncrement(&lpAddend_007c8a74);
     int32_t nMixer = D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer();
+    int32_t nNewMixer;
+    if (nMixer == 2) {
+      nNewMixer = 1;
+    } else {
+      nNewMixer = 2;
+    }
     D2Sound::Src::D2SoundSmp::CleanupSoundBuffer(0xb4);
-    BOOL BVar1 = GAME::Sound::SOUND_SetSoundMixer(nMixer != 2 ? 2 : 1);
-    if (!BVar1) {
+    BOOL bResult = GAME::Sound::SOUND_SetSoundMixer(nNewMixer);
+    if (!bResult) {
       GAME::Sound::SOUND_SetSoundMixer(nMixer);
     }
 
     D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0xff);
-    /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&lpAddend_007c8a74);
+    InterlockedDecrement(&lpAddend_007c8a74);
+    return bResult;
 }
 
 // 1.14d mac: 00097898

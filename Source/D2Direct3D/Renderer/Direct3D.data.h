@@ -31,7 +31,7 @@ extern IDirectDrawSurface7 * g_pD3DSurfaceBackbuffer;
 extern IDirect3DDevice * g_pD3DDevice;
 extern unsigned int g_nBytesPerPixel;
 extern uint8_t g_aLightingTable[65536];
-extern uint32_t g_aPerspectiveZDivisionTable[8192];
+extern int32_t g_aPerspectiveZDivisionTable[8192];
 extern GUID D3DGuid;
 extern GUID IID_IDirectDraw7;
 extern GUID gIID_IDirect3DSurface;

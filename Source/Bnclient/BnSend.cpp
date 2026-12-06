@@ -849,11 +849,6 @@ BOOL __fastcall NET_SID_CLIENT_Send_0x5A_ResetPassword(char * szText1, char * sz
 
 // 1.14d mac: 00057996
 BOOL __fastcall NET_SID_CLIENT_Send_0x5B_ChangeEmail(char * szText1, char * szText2, char * szNewEmail) {
-    uint32_t nLen2;
-    int32_t nSendResult;
-    uint32_t _Size;
-    uint32_t _Size_00;
-    uint32_t _Size_01;
     char szPacketBuf[768];
     if (!szText1) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x599);
@@ -863,38 +858,43 @@ BOOL __fastcall NET_SID_CLIENT_Send_0x5B_ChangeEmail(char * szText1, char * szTe
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59a);
       exit(-1);
     }
-
-    uint32_t nLen1;
     if (!szText2 || *szText2 == '\0' || !szNewEmail || *szNewEmail == '\0') {
       return 0;
     }
 
-    nLen1 = Storm::Source::SSTR::SStrLen(szText1);
-    _Size = nLen1 + 1;
-    if (!(_Size <= 0x100)) {
+    uint32_t nSize1 = Storm::Source::SSTR::SStrLen(szText1) + 1;
+    if (!(nSize1 <= 0x100)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a4);
       exit(-1);
     }
+    if (nSize1 > 0x100) {
+      nSize1 = 0x100;
+    }
 
-    memcpy(szPacketBuf, szText1, _Size);
-    _Size_00 = Storm::Source::SSTR::SStrLen(szText2);
-    _Size_00 += 1;
-    if (!(_Size_00 <= 0x100)) {
+    memcpy(szPacketBuf, szText1, nSize1);
+    char* pCursor = szPacketBuf + nSize1;
+    uint32_t nSize2 = Storm::Source::SSTR::SStrLen(szText2) + 1;
+    if (!(nSize2 <= 0x100)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ac);
       exit(-1);
     }
+    if (nSize2 > 0x100) {
+      nSize2 = 0x100;
+    }
 
-    memcpy(szPacketBuf + (nLen1 + 1), szText2, _Size_00);
-    _Size_01 = Storm::Source::SSTR::SStrLen(szNewEmail);
-    _Size_01 += 1;
-    if (!(_Size_01 <= 0x100)) {
+    memcpy(pCursor, szText2, nSize2);
+    pCursor += nSize2;
+    uint32_t nSize3 = Storm::Source::SSTR::SStrLen(szNewEmail) + 1;
+    if (!(nSize3 <= 0x100)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b4);
       exit(-1);
     }
+    if (nSize3 > 0x100) {
+      nSize3 = 0x100;
+    }
 
-    memcpy(szPacketBuf + (nLen1 + _Size_00), szNewEmail, _Size_01);
-    nSendResult = NET_SID_CLIENT_Send(0x5b, szPacketBuf, _Size_01 + _Size_00 + _Size);
-    return (uint32_t)(nSendResult >= 0);
+    memcpy(pCursor, szNewEmail, nSize3);
+    return NET_SID_CLIENT_Send(0x5b, szPacketBuf, nSize3 + nSize2 + nSize1) >= 0;
 }
 
 #if !defined(_WIN32)
@@ -1898,8 +1898,9 @@ static int32_t __stdcall Unreferenced_0051dd20(char cHexDigit) {
     return cVar1 - 0x30;
 }
 
-// Calculates checksum byte for CD key validation. Uses lookup table at 0x006df238. Iterates through 8 pairs of hex characters, accumulating checksum as bit flags.
-static void BNSEND_CalculateCDKeyChecksum(char * szCDKey, uint32_t * pOutChecksum) {
+// The value of a CD-key character, -1 for a character a key cannot hold.
+// 0051dd40 is the out-of-line copy, with no callers; BNSEND_CalculateCDKeyChecksum expands it.
+static inline int BNSEND_LookupCDKeyChar(uint8_t chKey) {
     // Static local variables (originally global data)
     static uint8_t gaCDKeyCharLookup[256] = {
     0xff,
@@ -2158,14 +2159,19 @@ static void BNSEND_CalculateCDKeyChecksum(char * szCDKey, uint32_t * pOutChecksu
     0xff,
     0xff,
     0xff
-}; D2_STATIC_GUARD(gaCDKeyCharLookup, "Bnclient::BnSend::BNSEND_CalculateCDKeyChecksum::gaCDKeyCharLookup");
+}; D2_STATIC_GUARD(gaCDKeyCharLookup, "Bnclient::BnSend::BNSEND_LookupCDKeyChar::gaCDKeyCharLookup");
 
+    return (char)gaCDKeyCharLookup[chKey];
+}
+
+// Calculates checksum byte for CD key validation. Uses lookup table at 0x006df238. Iterates through 8 pairs of hex characters, accumulating checksum as bit flags.
+static void BNSEND_CalculateCDKeyChecksum(char * szCDKey, uint32_t * pOutChecksum) {
     uint32_t nBitFlag = 1;
     *pOutChecksum = 0;
     uint8_t* pKeyPair = (uint8_t*)(szCDKey + 1);
     int nPairCount = 8;
     do {
-      uint32_t nByteVal = (char)gaCDKeyCharLookup[pKeyPair[-1]] * 0x18 + (char)gaCDKeyCharLookup[*pKeyPair];
+      uint32_t nByteVal = BNSEND_LookupCDKeyChar(pKeyPair[-1]) * 0x18 + BNSEND_LookupCDKeyChar(*pKeyPair);
       if (nByteVal >= 0x100) {
         nByteVal -= 0x100;
         *pOutChecksum |= nBitFlag;
@@ -2446,5 +2452,7 @@ static void * keep_0051dc70 = (0 ? (BNSEND_GetTime32(*(__time32_t * *)0), (void 
 static void * keep_0051dcd0 = (0 ? (BNNEWS_TransformCDKeyCharacter(*(int *)0, *(uint32_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 static void * keep_0051dd10 = (0 ? (BNSEND_NibbleToHexDigit(*(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0051dd20 = (0 ? (Unreferenced_0051dd20(*(char *)0), (void *)0) : (void *)0);
+
+static void * keep_0051dd40 = (0 ? (BNSEND_LookupCDKeyChar(*(uint8_t *)0), (void *)0) : (void *)0);
 
 } // namespace Bnclient::BnSend

@@ -23,6 +23,12 @@ static D2BnSha1ContextStrc g_SHA1Contexts[3] = {0}; D2_STATIC_GUARD(g_SHA1Contex
 
 namespace Bnclient { namespace _net_sid {
 
+static uint32_t g_dwCdKeyClassicSize; D2_STATIC_GUARD_BSS(g_dwCdKeyClassicSize, "Bnclient::_net_sid::g_dwCdKeyClassicSize");
+static char * KeyClassic = 0; D2_STATIC_GUARD(KeyClassic, "Bnclient::_net_sid::KeyClassic");
+static uint32_t g_dwCdKeyOwnerSize; D2_STATIC_GUARD_BSS(g_dwCdKeyOwnerSize, "Bnclient::_net_sid::g_dwCdKeyOwnerSize");
+static char * KeyExpansion = 0; D2_STATIC_GUARD(KeyExpansion, "Bnclient::_net_sid::KeyExpansion");
+static char * KeyOwner = 0; D2_STATIC_GUARD(KeyOwner, "Bnclient::_net_sid::KeyOwner");
+
 // 1.14d mac: 0005b050
 void __fastcall NET_SID_CLIENT_EncodeCDKeyHash(char * pThis, int, int32_t nSeed) {
     uint32_t aRandom[0x70 / sizeof(uint32_t)];
@@ -310,8 +316,31 @@ static int32_t NET_SID_CLIENT_DecodeAndValidateBuffer(int * pnData, uint32_t nDa
     return 1;
 }
 
-// Wipes and frees two key strings, either of which may be NULL. Unreferenced in 1.14d.
-static void NET_SID_CLIENT_FreeKeyStrings(char * szFirstKey, char * szSecondKey) {
+// Copies the classic and owner keys into fresh buffers, either out pointer may be NULL; a copy
+// that does not decode is freed and its pointer cleared. 00523350 is the out-of-line copy, with
+// no callers; NET_SID_CLIENT_HashKeyClassic expands it.
+static inline void NET_SID_CLIENT_CopyKeys(char * * ppKeyClassic, char * * ppKeyOwner) {
+    if (ppKeyClassic) {
+      *ppKeyClassic = (char*)Storm::Source::SMem::SMemAlloc(g_dwCdKeyClassicSize, ".\\grid.cpp", 0x199, 0);
+      memcpy(*ppKeyClassic, KeyClassic, g_dwCdKeyClassicSize);
+    }
+    if (ppKeyOwner) {
+      *ppKeyOwner = (char*)Storm::Source::SMem::SMemAlloc(g_dwCdKeyOwnerSize, ".\\grid.cpp", 0x19e, 0);
+      memcpy(*ppKeyOwner, KeyOwner, g_dwCdKeyOwnerSize);
+    }
+    if (ppKeyClassic && !NET_SID_CLIENT_DecodeAndValidateBuffer((int*)*ppKeyClassic, g_dwCdKeyClassicSize)) {
+      Storm::Source::SMem::SMemFree(*ppKeyClassic, ".\\grid.cpp", 0x1a6, 0);
+      *ppKeyClassic = nullptr;
+    }
+    if (ppKeyOwner && !NET_SID_CLIENT_DecodeAndValidateBuffer((int*)*ppKeyOwner, g_dwCdKeyOwnerSize)) {
+      Storm::Source::SMem::SMemFree(*ppKeyOwner, ".\\grid.cpp", 0x1aa, 0);
+      *ppKeyOwner = nullptr;
+    }
+}
+
+// Wipes and frees two key strings, either of which may be NULL. 00523420 is the out-of-line
+// copy, with no callers; NET_SID_CLIENT_HashKeyClassic expands it.
+static inline void NET_SID_CLIENT_FreeKeyStrings(char * szFirstKey, char * szSecondKey) {
     if (szFirstKey) {
       memset(szFirstKey, 0, Storm::Source::SSTR::SStrLen(szFirstKey));
       Storm::Source::SMem::SMemFree(szFirstKey, ".\\grid.cpp", 0x1b8, 0);
@@ -346,8 +375,6 @@ static uint32_t * NET_SID_CLIENT_LoadAndDecodeCDKeyFile(uint32_t * szFileName, D
 // 1.14d mac: 0005b1e3
 void __stdcall DecodeAndLoadKeys() {
     // Static local variables (originally global data)
-    static uint32_t g_dwCdKeyClassicSize; D2_STATIC_GUARD_BSS(g_dwCdKeyClassicSize, "Bnclient::_net_sid::DecodeAndLoadKeys::g_dwCdKeyClassicSize");
-    static uint32_t g_dwCdKeyOwnerSize; D2_STATIC_GUARD_BSS(g_dwCdKeyOwnerSize, "Bnclient::_net_sid::DecodeAndLoadKeys::g_dwCdKeyOwnerSize");
     static uint32_t g_dwCdKeyExpansionSize; D2_STATIC_GUARD_BSS(g_dwCdKeyExpansionSize, "Bnclient::_net_sid::DecodeAndLoadKeys::g_dwCdKeyExpansionSize");
 
     char szFileName[260];
@@ -467,6 +494,20 @@ void __stdcall FreeKeys() {
 
 uint32_t __stdcall NET_SID_CLIENT_GetProductId() {
     return g_dwProductId;
+}
+
+// Hashes a decoded copy of the classic key, then wipes and frees the copy. 00523a10, with no callers.
+uint32_t __stdcall NET_SID_CLIENT_HashKeyClassic() {
+    char* szKeyClassic;
+    NET_SID_CLIENT_CopyKeys(&szKeyClassic, nullptr);
+    uint32_t nHash = Storm::Source::SSTR::SStrHash(szKeyClassic, 0, 0);
+    NET_SID_CLIENT_FreeKeyStrings(szKeyClassic, nullptr);
+    return nHash;
+}
+
+// 1.14d mac: 0005b455
+char * __stdcall NET_SID_CLIENT_GetCdKeyOwner() {
+    return KeyOwner;
 }
 
 // 1.14d mac: 0005b466
@@ -730,6 +771,7 @@ void __stdcall NET_SID_CLIENT_ClearIDEAContexts() {
     memset(g_IDEAKeySchedules, 0, sizeof(g_IDEAKeySchedules));
 }
 
+static void * keep_00523350 = (0 ? (NET_SID_CLIENT_CopyKeys(*(char * * *)0, *(char * * *)0), (void *)0) : (void *)0);
 static void * keep_00523420 = (0 ? (NET_SID_CLIENT_FreeKeyStrings(*(char * *)0, *(char * *)0), (void *)0) : (void *)0);
 }} // namespace Bnclient::_net_sid
 

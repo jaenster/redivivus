@@ -34,6 +34,109 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2DrlgCoordListStrc) == 0x34, "D2_N
 static_assert(sizeof(void*) != 4 || sizeof(::D2RoomCoordListStrc) == 0x30, "D2_NEW_AT(D2RoomCoordListStrc): the 32-bit layout must be the 0x30 bytes 1.14d allocates");
 
 
+namespace D2Common::Drlg::DrlgGrid {
+
+// Recursive 4-directional flood-fill on grid cells.
+// 1.14d mac: 0014f4a2
+void __fastcall DRLGGRID_FloodFillGridCoords(D2DrlgCoordIndexCtxStrc * pFloodFillContext, int nX, int nY, int nDirection) {
+    // Static local variables (originally global data)
+    static int gaFloodFillDirDeltaX[8] = { 0x1, 0x0, 0x0, 0x1, -0x1, 0x0, 0x0, -0x1 }; D2_STATIC_GUARD(gaFloodFillDirDeltaX, "D2Common::Drlg::DrlgGrid::DRLGGRID_FloodFillGridCoords::gaFloodFillDirDeltaX");
+    static uint32_t gdwDrlgGridCellCount[25] = {
+    0x0,
+    0x5,
+    0x15,
+    0x11,
+    0xf,
+    0x3,
+    0x0,
+    0x9,
+    0x7,
+    0x27,
+    0x0,
+    0x0,
+    0x5,
+    0x3,
+    0x1f,
+    0x1f,
+    0x1f,
+    0x1f,
+    0x1f,
+    0x1f,
+    0x1f,
+    0x1f,
+    0x1f,
+    0x1f,
+    0x0
+}; D2_STATIC_GUARD(gdwDrlgGridCellCount, "D2Common::Drlg::DrlgGrid::DRLGGRID_FloodFillGridCoords::gdwDrlgGridCellCount");
+    static int gnDrlgGridMaxDepth[20] = {
+    -0x1,
+    0x0,
+    0x1,
+    0x2,
+    0x2,
+    0x0,
+    0x1,
+    0x3,
+    0x0,
+    0x1,
+    0x0,
+    0x1,
+    0x4,
+    -0x1,
+    0x4,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0
+}; D2_STATIC_GUARD(gnDrlgGridMaxDepth, "D2Common::Drlg::DrlgGrid::DRLGGRID_FloodFillGridCoords::gnDrlgGridMaxDepth");
+
+    D2RoomExStrc* pRoomEx = pFloodFillContext->pRoomEx;
+    if (!DrlgRoom::DRLGCOORDS_IsPointInside(&pRoomEx->sCoords, pRoomEx->sCoords.WorldPosition.x + nX, pRoomEx->sCoords.WorldPosition.y + nY)) {
+      return;
+    }
+
+    if (GetGridFlags(pFloodFillContext->pCoordGrid, nX, nY) & 0x10000000) {
+      return;
+    }
+
+    if (!GetGridFlags(pFloodFillContext->pFloorGrid, nX, nY)) {
+      AlterGridFlag(pFloodFillContext->pCoordGrid, nX, nY, pFloodFillContext->dwCoordFlags, 0);
+      for (int i = 0; i < 4; i++) {
+        DRLGGRID_FloodFillGridCoords(pFloodFillContext, gaFloodFillDirDeltaX[i * 2] + nX, gaFloodFillDirDeltaX[i * 2 + 1] + nY, i);
+      }
+
+      return;
+    }
+
+    int nOrientFlags = 0;
+    if (DRLGGRID_IsGridValid(pFloodFillContext->pOrientGrid)) {
+      nOrientFlags = GetGridFlags(pFloodFillContext->pOrientGrid, nX, nY);
+    }
+
+    uint32_t dwFillFlags = gdwDrlgGridCellCount[nDirection + gnDrlgGridMaxDepth[nOrientFlags] * 5];
+    if (dwFillFlags & 1) {
+      AlterGridFlag(pFloodFillContext->pCoordGrid, nX, nY, pFloodFillContext->dwCoordFlags, 0);
+    }
+    if (dwFillFlags & 2 && nDirection != 2) {
+      DRLGGRID_FloodFillGridCoords(pFloodFillContext, nX + 1, nY, 0);
+    }
+    if (dwFillFlags & 4 && nDirection != 3) {
+      DRLGGRID_FloodFillGridCoords(pFloodFillContext, nX, nY + 1, 1);
+    }
+    if (dwFillFlags & 8 && nDirection) {
+      DRLGGRID_FloodFillGridCoords(pFloodFillContext, nX - 1, nY, 2);
+    }
+    if (dwFillFlags & 0x10 && nDirection != 1) {
+      DRLGGRID_FloodFillGridCoords(pFloodFillContext, nX, nY - 1, 3);
+    }
+    if (dwFillFlags & 0x20) {
+      DRLGGRID_FloodFillGridCoords(pFloodFillContext, nX + 1, nY + 1, -1);
+    }
+}
+
+} // namespace D2Common::Drlg::DrlgGrid
+
 namespace D2Common::Drlg::DrlgLogic {
 
 // The coord-index grid's cells hold the D2RoomCoordListStrc* of the region that claimed the

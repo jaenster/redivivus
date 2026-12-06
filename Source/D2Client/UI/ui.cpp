@@ -4804,7 +4804,11 @@ uint32_t __stdcall DRAW_IsDialogActive() {
 }
 
 uint32_t * __fastcall Unreferenced_004549d0(uint32_t * pData) {
-    memset(pData, 0, 0xa0);
+    uint16_t* pChars = (uint16_t*)pData;
+    for (int i = 0; i < 0x50; i++) {
+      pChars[i] = 0;
+    }
+
     return pData;
 }
 
@@ -7406,7 +7410,7 @@ void __stdcall UI_ConfigKeyBindModeEnable() {
 }
 
 // 1.14d mac: 000ce2d2
-void __stdcall UI_ConfigKeyBindModeDisable(int32_t bRestoreDrawHandlers) {
+inline void __stdcall UI_ConfigKeyBindModeDisable(int32_t bRestoreDrawHandlers) {
     _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIFlagInit0, 6);
     _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &gsUIFlagInit3, 1);
     _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &gsUIFlagInit2, 1);
@@ -7604,22 +7608,12 @@ void __stdcall INPUT_ConfigKeyBindAlternate(D2UIMouseMsgStrc * pMsg) {
 // 1.14d mac: 000ce3b5
 void __fastcall UI_ConfigSetKeyBinding(uint32_t nKeyCode) {
     int nPendingKeyStrId = 0;
-    BOOL nBindResult = CmdTbl::CMD_SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, nKeyCode, (uint16_t*)&nPendingKeyStrId);
-    if (nBindResult) {
-      _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIFlagInit0, 6);
-      _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &gsUIFlagInit3, 1);
-      _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &gsUIFlagInit2, 1);
-      _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &gsUIFlagInit1, 1);
-      DRAW_RegisterDrawHandlers();
-      gbUICtrlConfigKeyBindMode = 0;
-      return;
+    if (CmdTbl::CMD_SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, nKeyCode, (uint16_t*)&nPendingKeyStrId)) {
+      UI_ConfigKeyBindModeDisable(1);
+    } else if ((short int)nPendingKeyStrId) {
+      *(uint16_t*)(char*)&gnUICtrlConfigPendingKeyStrId = (short int)nPendingKeyStrId;
+      gdwUICtrlConfigKeyBindTimestamp = GetTickCount();
     }
-    if (!(short int)nPendingKeyStrId) {
-      return;
-    }
-
-    *(uint16_t*)(char*)&gnUICtrlConfigPendingKeyStrId = (short int)nPendingKeyStrId;
-    gdwUICtrlConfigKeyBindTimestamp = GetTickCount();
 }
 
 // 1.14d mac: 000ce375

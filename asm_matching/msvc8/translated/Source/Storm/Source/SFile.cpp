@@ -379,8 +379,11 @@ void __fastcall SFILE_ShiftSectorTable(D2MPQBlockEntryStrc * pSectorTable, int, 
         ((D2MPQBlockEntryStrc*)(pDstExtra - offsetof(D2MPQBlockEntryStrc, abMD5[8])))->ftFileTime.dwHighDateTime = 0;
         ((D2MPQBlockEntryStrc*)(pDstExtra - offsetof(D2MPQBlockEntryStrc, abMD5[8])))->ftFileTime.dwLowDateTime = 0;
         ((D2MPQBlockEntryStrc*)(pDstExtra - offsetof(D2MPQBlockEntryStrc, abMD5[8])))->dwCRC32 = 0;
-        memset(pDstExtra - 8, 0, 8 * sizeof(pDstExtra[0]));
-        memset(pDstExtra, 0, 8 * sizeof(pDstExtra[0]));
+        // abMD5 cleared as four dword stores
+        ((uint32_t*)pDstExtra)[-2] = 0;
+        ((uint32_t*)pDstExtra)[-1] = 0;
+        ((uint32_t*)pDstExtra)[0] = 0;
+        ((uint32_t*)pDstExtra)[1] = 0;
         pDst--;
         pDstExtra -= sizeof(D2MPQBlockEntryStrc);
         nSectorsLeft--;
@@ -3157,10 +3160,10 @@ struct AUDIOSTREAM : TSLinkedNode<AUDIOSTREAM> {
 static_assert(sizeof(void*) != 4 || sizeof(AUDIOSTREAM) == sizeof(D2StormAudioStreamRec), "AUDIOSTREAM is D2StormAudioStreamRec");
 
 // REQUEST: same layout as D2StormAsyncOpStrc.
-#if !defined(_WIN32)
+#if !defined(_WIN32) || defined(_WIN64)
 // The request is the queue's D2StormAsyncOpStrc seen as itself, and that record is packed
 // (Storm.h): on a 64-bit target the pointer after nStreamPos (+0x2c) sits at +0x4c there, where a
-// natural layout puts it at +0x50. Packed to 4 here, so both name the same bytes.
+// natural layout puts it at +0x50. Packed to 4 here on every 64-bit target, Windows included, so both name the same bytes.
 #pragma pack(push, 4)
 #endif
 struct REQUEST : TSLinkedNode<REQUEST> {
@@ -3182,11 +3185,11 @@ struct REQUEST : TSLinkedNode<REQUEST> {
 
     ~REQUEST();
 };
-#if !defined(_WIN32)
+#if !defined(_WIN32) || defined(_WIN64)
 #pragma pack(pop)
 #endif
 static_assert(sizeof(void*) != 4 || sizeof(REQUEST) == sizeof(D2StormAsyncOpStrc), "REQUEST is D2StormAsyncOpStrc");
-#if !defined(_WIN32)
+#if !defined(_WIN32) || defined(_WIN64)
 static_assert(sizeof(REQUEST) == sizeof(D2StormAsyncOpStrc) &&
               offsetof(REQUEST, pParentStream) == offsetof(D2StormAsyncOpStrc, pParentStream) &&
               offsetof(REQUEST, pCompletion) == offsetof(D2StormAsyncOpStrc, pCompletion),
@@ -5004,7 +5007,7 @@ int __fastcall SFILE_s_OpenArchive(D2ArchiveStrc * ppArchive, uint32_t nFlags, i
     for (;;) {
       if (ppArchive->nArchiveOffset >= nBufferStart + nBufferSize) {
         nBufferStart = ppArchive->nArchiveOffset;
-        SetFilePointer(ppArchive->hFile, nBufferStart, nullptr, FILE_BEGIN);
+        SetFilePointer(ppArchive->hFile, ppArchive->nArchiveOffset, nullptr, FILE_BEGIN);
         DWORD nBytesRead = 0;
         ReadFile(ppArchive->hFile, pScanBuffer, 0x1000, &nBytesRead, nullptr);
         if (nBytesRead < sizeof(D2MPQHeaderStrc) || ppArchive->nArchiveOffset + sizeof(D2MPQHeaderStrc) >= ppArchive->nArchiveFileSize) {

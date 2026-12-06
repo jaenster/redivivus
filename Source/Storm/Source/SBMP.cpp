@@ -85,20 +85,15 @@ static BOOL __fastcall SBMP_DecodeTGAPalette(D2TgaHeaderStrc * pHeader, uint8_t 
 
 // Decodes TGA pixel data into output buffer. Handles both uncompressed (type 1/2) and RLE-compressed (type 9/10) formats. Supports horizontal/vertical flipping via image descriptor flags. Processes raw runs and repeat runs for RLE.
 static BOOL __fastcall SBMP_DecodeTGAPixels(D2TgaHeaderStrc * pHeader, uint8_t * pSrcData, int nSrcDataSize, uint8_t * pDstPixels, int nMaxBytes) {
+    uint8_t* pOut = pDstPixels;
     int nWidth = pHeader->wWidth;
+    int nHeight = pHeader->wHeight;
     int nBytesPerPixel = (pHeader->byPixelDepth + 7) / 8;
-    int nImageSize = nBytesPerPixel * pHeader->wHeight * nWidth;
-    int nSize = nMaxBytes;
-    if (nSize >= nImageSize) {
-      nSize = nImageSize;
-    }
+    int nImageSize = nBytesPerPixel * nHeight * nWidth;
+    int nSize = nMaxBytes < nImageSize ? nMaxBytes : nImageSize;
 
-    int nStepX = nBytesPerPixel;
     uint8_t bRightToLeft = pHeader->bRightToLeft;
-    if (bRightToLeft) {
-      nStepX = -nStepX;
-    }
-
+    int nStepX = bRightToLeft ? -nBytesPerPixel : nBytesPerPixel;
     uint8_t bTopToBottom = pHeader->bTopToBottom;
     int nRowStep;
     if (bTopToBottom) {
@@ -107,12 +102,11 @@ static BOOL __fastcall SBMP_DecodeTGAPixels(D2TgaHeaderStrc * pHeader, uint8_t *
       nRowStep = -((nStepX + nBytesPerPixel) * nWidth);
     }
 
-    uint8_t* pOut = pDstPixels;
     if (bRightToLeft) {
       pOut = pDstPixels + (nWidth - 1) * nBytesPerPixel;
     }
     if (!bTopToBottom) {
-      pOut += (pHeader->wHeight - 1) * nBytesPerPixel * nWidth;
+      pOut += (nHeight - 1) * nBytesPerPixel * nWidth;
     }
 
     switch (pHeader->byImageType) {
@@ -123,7 +117,7 @@ static BOOL __fastcall SBMP_DecodeTGAPixels(D2TgaHeaderStrc * pHeader, uint8_t *
         }
         if (!bRightToLeft && bTopToBottom) {
           SMem::SMemCopy(pOut, pSrcData, nSize);
-          return 1;
+          break;
         }
 
         int nCount = nSize / nBytesPerPixel;
@@ -149,8 +143,7 @@ static BOOL __fastcall SBMP_DecodeTGAPixels(D2TgaHeaderStrc * pHeader, uint8_t *
 
           pSrcData += nBytesPerPixel;
         }
-
-        return 1;
+        break;
       }
       case 9:
       case 10: {
@@ -196,17 +189,17 @@ static BOOL __fastcall SBMP_DecodeTGAPixels(D2TgaHeaderStrc * pHeader, uint8_t *
 
             pSrcData += nBytesPerPixel;
           } else {
-            nRun = nRun + 1;
-            if (nRun >= nPixels) {
-              nRun = nPixels;
+            int nRaw = nRun + 1;
+            if (nRaw >= nPixels) {
+              nRaw = nPixels;
             }
 
-            nPixels -= nRun;
-            if (pSrcData + nRun * nBytesPerPixel > pSrcEnd) {
+            nPixels -= nRaw;
+            if (pSrcData + nRaw * nBytesPerPixel > pSrcEnd) {
               return 0;
             }
 
-            while (nRun--) {
+            while (nRaw--) {
               switch (nBytesPerPixel) {
                 case 4:
                   *(uint32_t*)pOut = *(uint32_t*)pSrcData;
@@ -229,12 +222,13 @@ static BOOL __fastcall SBMP_DecodeTGAPixels(D2TgaHeaderStrc * pHeader, uint8_t *
             }
           }
         }
-
-        return 1;
+        break;
       }
+      default:
+        return 0;
     }
 
-    return 0;
+    return 1;
 }
 
 // Reads Targa (.tga) image file from MPQ into memory. Validates TGA header, extracts width/height/bpp, reads palette (if present), and decodes pixel data (uncompressed or RLE-compressed).
@@ -406,9 +400,9 @@ static int __stdcall SBMP_WriteTGA(HANDLE hFile, uint8_t * pPixels, PALETTEENTRY
     if (nStride == nRowBytes) {
       WriteFile(hFile, pPixels, nRowBytes * nHeight, &dwBytesWritten, nullptr);
     } else {
-      for (; nHeight; --nHeight) {
-        WriteFile(hFile, pPixels, nRowBytes, &dwBytesWritten, nullptr);
-        pPixels += nStride;
+      for (uint8_t* pRow = pPixels; nHeight; --nHeight) {
+        WriteFile(hFile, pRow, nRowBytes, &dwBytesWritten, nullptr);
+        pRow += nStride;
       }
     }
 
@@ -1143,9 +1137,11 @@ BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, in
 
     D2_CHECKS_BEGIN;
     D2_CHECK(pszPath);
+    D2_CHECKS_ASSUME_(pszPath);
     D2_CHECK(*pszPath);
+    D2_CHECKS_ASSUME_(*pszPath);
     D2_CHECK(nPixelBufferSize || !pPixels);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    D2_CHECKS_END_NO_ASSUME(SErr::SErrSetLastError(0x57), 0);
     D2MPQFileStrc* pFile;
     if (!SFile::SFileOpenFile(pszPath, &pFile)) {
       return 0;
