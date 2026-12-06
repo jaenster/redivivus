@@ -2510,84 +2510,74 @@ void __fastcall SKILLDESC_DrawSkillDmgThrow(D2UnitStrc * pUnit, D2SkillStrc * pS
 
 // 1.14d mac: 000e2b6b
 void __fastcall SKILLDESC_DrawSkillDmgKick(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
-    int nHandedness;
-    int nMastery;
-    int32_t nBonusApplied;
-    uint32_t nElemTypeOrPhys;
-    int nMinDmgStat;
-    if (!(pSkill && pSkillsTxt)) {
+    int nWeaponMin;
+    int nWeaponMax;
+    if (!pSkill) {
+      return;
+    }
+    if (!pSkillsTxt) {
       return;
     }
 
     int nMinDamage = 0;
     int nMaxDamage = 0;
-    D2UnitStrc* pUnitSaved = pUnit;
-    uint32_t nElemType = SKILLDESC_ElemTypeToColorIndex((eD2ElementalDamageTypeDWORD)pSkillsTxt->EType);
-    SKILLDESC_DrawElemDamageWithRange(pUnit, &nMinDamage, &nMaxDamage, (int32_t*)&nElemType, pSkill, nullptr, (uint32_t)pSkillsTxt->SrcDam);
-    D2UnitStrc* pUnitWorking = pUnitSaved;
-    D2UnitStrc* pWeapon = D2Common::Units::GetWeaponBySkill(pUnitSaved, 1);
-    if (!pWeapon || (nHandedness = D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnitWorking, pUnitWorking->pInventory) , nHandedness != 2)) {
-      nMinDmgStat = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnitWorking, UNITSTAT_mindamage, 0);
-      nHandedness = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnitWorking, UNITSTAT_maxdamage, 0);
+    uint32_t nColor = SKILLDESC_ElemTypeToColorIndex((eD2ElementalDamageTypeDWORD)pSkillsTxt->EType);
+    SKILLDESC_DrawElemDamageWithRange(pUnit, &nMinDamage, &nMaxDamage, (int32_t*)&nColor, pSkill, nullptr, (uint32_t)pSkillsTxt->SrcDam);
+    if (D2Common::Units::GetWeaponBySkill(pUnit, 1)) {
+      if (D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pUnit->pInventory) == 2) {
+        nWeaponMin = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_mindamage, 0);
+        nWeaponMax = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
+      } else {
+        nWeaponMin = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
+        nWeaponMax = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
+      }
     } else {
-      nMinDmgStat = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnitWorking, UNITSTAT_secondary_mindamage, 0);
-      nHandedness = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnitWorking, UNITSTAT_secondary_maxdamage, 0);
+      nWeaponMin = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
+      nWeaponMax = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
     }
-    if (nMinDmgStat < 2) {
-      nMinDmgStat = 1;
+    if (nWeaponMin <= 1) {
+      nWeaponMin = 1;
     }
-    if (nHandedness <= 2) {
-      nHandedness = 2;
+    if (nWeaponMax <= 2) {
+      nWeaponMax = 2;
     }
-    if (nHandedness < nMinDmgStat) {
-      nHandedness = nMinDmgStat;
+    if (nWeaponMax < nWeaponMin) {
+      nWeaponMax = nWeaponMin;
     }
 
-    eD2Skills nUnitSaved = (eD2Skills)(int)pSkillsTxt->skill;
-    int32_t nMaxDmgStat = D2Common::Skills::D2GetSkillCalc(pUnitWorking, pSkillsTxt->calc[0], nUnitSaved, nSkillLevel);
-    if (nMaxDmgStat) {
-      nMastery = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnitWorking, UNITSTAT_passive_fire_mastery, 0);
+    eD2Skills eSkill = (eD2Skills)(int)pSkillsTxt->skill;
+    int nPercent = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLevel);
+    if (nPercent) {
+      int nMastery = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_fire_mastery, 0);
       if (nMastery) {
-        nBonusApplied = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMaxDmgStat, nMastery, 100);
-        nMaxDmgStat += nBonusApplied;
+        nPercent += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nPercent, nMastery, 100);
       }
     }
-
-    nBonusApplied = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMinDmgStat, nMaxDmgStat, 100);
-    nMinDamage += nBonusApplied;
-    nMaxDmgStat = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nHandedness, nMaxDmgStat, 100);
-    nMaxDamage += nMaxDmgStat;
-    nMaxDmgStat = D2Common::Skills::D2GetSkillCalc(pUnitWorking, pSkillsTxt->calc[1], nUnitSaved, nSkillLevel);
-    if (nMaxDmgStat) {
-      nMastery = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnitWorking, UNITSTAT_passive_cold_mastery, 0);
+    nMinDamage += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nWeaponMin, nPercent, 100);
+    nMaxDamage += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nWeaponMax, nPercent, 100);
+    nPercent = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nSkillLevel);
+    if (nPercent) {
+      int nMastery = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_cold_mastery, 0);
       if (nMastery) {
-        nBonusApplied = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMaxDmgStat, nMastery, 100);
-        nMaxDmgStat += nBonusApplied;
+        nPercent += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nPercent, nMastery, 100);
       }
     }
-
-    nBonusApplied = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMinDmgStat, nMaxDmgStat, 100);
-    nMinDamage += nBonusApplied;
-    nMaxDmgStat = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nHandedness, nMaxDmgStat, 100);
-    nMaxDamage += nMaxDmgStat;
-    nMaxDmgStat = D2Common::Skills::D2GetSkillCalc(pUnitWorking, pSkillsTxt->calc[2], nUnitSaved, nSkillLevel);
-    if (nMaxDmgStat) {
-      nMastery = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnitWorking, UNITSTAT_passive_ltng_mastery, 0);
+    nMinDamage += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nWeaponMin, nPercent, 100);
+    nMaxDamage += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nWeaponMax, nPercent, 100);
+    nPercent = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[2], eSkill, nSkillLevel);
+    if (nPercent) {
+      int nMastery = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_ltng_mastery, 0);
       if (nMastery) {
-        nBonusApplied = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMaxDmgStat, nMastery, 100);
-        nMaxDmgStat += nBonusApplied;
+        nPercent += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nPercent, nMastery, 100);
       }
     }
-
-    nBonusApplied = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMinDmgStat, nMaxDmgStat, 100);
-    nMinDamage += nBonusApplied;
-    nMaxDmgStat = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nHandedness, nMaxDmgStat, 100);
-    nElemTypeOrPhys = nElemType;
-    if (!nElemType) {
-      nElemTypeOrPhys = 3;
+    nMinDamage += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nWeaponMin, nPercent, 100);
+    nMaxDamage += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nWeaponMax, nPercent, 100);
+    if (!nColor) {
+      nColor = 3;
     }
 
-    SKILLDESC_DrawDamageNumbers(nMinDamage, nMaxDamage + nMaxDmgStat, nElemTypeOrPhys, nXLeft, nY, nXRight);
+    SKILLDESC_DrawDamageNumbers(nMinDamage, nMaxDamage, nColor, nXLeft, nY, nXRight);
 }
 
 // 1.14d mac: 000e336c
