@@ -305,60 +305,47 @@ void __fastcall GLBLOCKS_PlayBinkVideo(char * szFileName, int32_t nAudioChannel,
     // Static local variables (originally global data)
     static unsigned int gdwGlideBinkClickTimestamp; D2_STATIC_GUARD_BSS(gdwGlideBinkClickTimestamp, "D2Glide::glBlocks::GLBLOCKS_PlayBinkVideo::gdwGlideBinkClickTimestamp");
 
-    DWORD dwCurrentTick;
-    int bBinkNotReady;
-    uint32_t dwBinkOpenFlags;
-    tagMSG msg;
-    HANDLE hFile;
-    int bMouseClicked;
-    bMouseClicked = 0;
+    int bMouseClicked = 0;
     g_bGlideBinkVideoQuitRequested = 0;
-    if (!(!gpBinkVideoGlide && !gnRenderState)) {
+    if (gpBinkVideoGlide || gnRenderState) {
       return;
     }
 
     gnGlideBinkSurfaceType = 2;
     BinkSetSoundSystem(BinkOpenDirectSound, 0);
-    uint32_t dwFileOpenFlags;
-    dwFileOpenFlags = 4;
-    BOOL bDirectCmdMode;
-    bDirectCmdMode = Fog::Source::SFile::GetUseDirectCommand();
-    if (bDirectCmdMode) {
+    uint32_t dwFileOpenFlags = 4;
+    if (Fog::Source::SFile::GetUseDirectCommand()) {
       dwFileOpenFlags = 5;
     }
 
+    HANDLE hFile;
     Storm::Source::SFile::SFileOpenFileEx(nullptr, szFileName, dwFileOpenFlags, &hFile);
     if (hFile) {
-      DWORD dwStartTick;
-      dwBinkOpenFlags = 0x800000;
+      uint32_t dwBinkOpenFlags = 0x800000;
       switch (nAudioChannel) {
         case 1:
-          {
-            dwBinkOpenFlags = 0x30800000;
-            break;
-          }
+          dwBinkOpenFlags = 0x30800000;
+          break;
         case 2:
-          {
-            dwBinkOpenFlags = 0x10800000;
-            break;
-          }
+          dwBinkOpenFlags = 0x10800000;
+          break;
         case 3:
-          {
-            dwBinkOpenFlags = 0x40800000;
-            break;
-          }
+          dwBinkOpenFlags = 0x40800000;
+          break;
       }
 
       gpBinkVideoGlide = (BINK*)BinkOpen(hFile, dwBinkOpenFlags);
-      if (gpBinkVideoGlide) {
+      if (!gpBinkVideoGlide) {
+        CloseHandle(hFile);
+      } else {
         gnBinkGlideXOffset = RENDERER_nWindowWidth - gpBinkVideoGlide->Width >> 1;
         if (gnBinkGlideXOffset & 3) {
           gnBinkGlideXOffset = (gnBinkGlideXOffset | 3) + 1;
         }
 
         gnBinkGlideYOffset = RENDERER_nWindowHeight - gpBinkVideoGlide->Height >> 1;
-        dwStartTick = GetTickCount();
-        while ((!g_bGlideBinkVideoQuitRequested || (dwCurrentTick = GetTickCount() , dwCurrentTick < dwStartTick + 500)) && !gnRenderState) {
+        DWORD dwEndTick = GetTickCount() + 500;
+        while ((!g_bGlideBinkVideoQuitRequested || GetTickCount() < dwEndTick) && !gnRenderState) {
           if (pfnCallback) {
             (*pfnCallback)();
           }
@@ -366,36 +353,27 @@ void __fastcall GLBLOCKS_PlayBinkVideo(char * szFileName, int32_t nAudioChannel,
             break;
           }
 
-          /* UINT wRemoveMsg for PeekMessageA */ /* UINT wMsgFilterMax for PeekMessageA */ /* UINT wMsgFilterMin for PeekMessageA */ /* HWND hWnd for PeekMessageA */ /* LPMSG lpMsg for PeekMessageA */ bDirectCmdMode = PeekMessageA(&msg, (HWND)0x0, 0, 0, 1);
-          if (bDirectCmdMode) {
-            if (msg.message <= 0x201) {
-              if (msg.message == 0x201) {
-                goto request_skip;
-              }
-              if (msg.message != 0x12) {
-                if (msg.message == 0x102) {
-                  goto request_skip;
-                }
-              } else {
+          tagMSG msg;
+          if (PeekMessageA(&msg, (HWND)0x0, 0, 0, 1)) {
+            switch (msg.message) {
+              case WM_QUIT:
                 g_bGlideBinkVideoQuitRequested = 1;
-              }
-            } else {
-              if (!(msg.message != 0x204 && msg.message != 0x207)) {
-                request_skip:
+                break;
+              case WM_CHAR:
+              case WM_LBUTTONDOWN:
+              case WM_RBUTTONDOWN:
+              case WM_MBUTTONDOWN:
                 bMouseClicked = 1;
                 gdwGlideBinkClickTimestamp = GetTickCount();
-              }
+                break;
             }
 
-            /* MSG * lpMsg for TranslateMessage */ TranslateMessage(&msg);
-            /* MSG * lpMsg for DispatchMessageA */ DispatchMessageA(&msg);
+            TranslateMessage(&msg);
+            DispatchMessageA(&msg);
+          } else if (!BinkWait(gpBinkVideoGlide)) {
+            GLBLOCKS_RenderBinkVideoFrame();
           } else {
-            bBinkNotReady = BinkWait(gpBinkVideoGlide);
-            if (!bBinkNotReady) {
-              GLBLOCKS_RenderBinkVideoFrame();
-            } else {
-              /* DWORD dwMilliseconds for Sleep */ Sleep(1);
-            }
+            Sleep(1);
           }
         }
 
@@ -405,20 +383,16 @@ void __fastcall GLBLOCKS_PlayBinkVideo(char * szFileName, int32_t nAudioChannel,
 
         D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0);
         BinkClose(gpBinkVideoGlide);
-        /* HANDLE hObject for CloseHandle */ CloseHandle(hFile);
+        CloseHandle(hFile);
         D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0xff);
         gpBinkVideoGlide = 0;
         return;
       }
-
-      /* HANDLE hObject for CloseHandle */ CloseHandle(hFile);
     }
-    if (!gpBinkVideoGlide) {
-      return;
+    if (gpBinkVideoGlide) {
+      BinkClose(gpBinkVideoGlide);
+      gpBinkVideoGlide = 0;
     }
-
-    BinkClose(gpBinkVideoGlide);
-    gpBinkVideoGlide = 0;
 }
 
 } // namespace D2Glide::glBlocks
