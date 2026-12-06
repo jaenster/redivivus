@@ -539,12 +539,20 @@ uint32_t __stdcall GetCpuVersionInfo() {
 
 uint32_t __stdcall GetCpuBrandId() {
     uint32_t nBrandId = 0;
-    uint64_t nVersionInfo = GetCpuVersionInfo();
-    uint32_t nFamily = (uint32_t)nVersionInfo >> 8 & 0xf;
-    int nVendor = DetectCpuVendor();
-    if (nVendor == 1 && (nFamily >= 7 || nFamily == 6 && ((uint32_t)nVersionInfo & 0xf0) >= 0x80)) {
-      uint32_t* pRegs = D2_Cpuid(1);
-      nBrandId = pRegs[1];
+    uint32_t nVersionInfo = GetCpuVersionInfo();
+    uint32_t nFamily = nVersionInfo >> 8 & 0xf;
+    if (DetectCpuVendor() == 1 && (nFamily >= 7 || nFamily == 6 && (nVersionInfo & 0xf0) >= 0x80)) {
+#if defined(_MSC_VER) && defined(_M_IX86)
+      __asm {
+        push ebx
+        mov eax, 1
+        cpuid
+        mov nBrandId, ebx
+        pop ebx
+      }
+#else
+      nBrandId = D2_Cpuid(1)[1];
+#endif
     }
 
     return nBrandId;
