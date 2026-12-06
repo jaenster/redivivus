@@ -666,7 +666,7 @@ void __fastcall FAULT_RegisterErrorHandler(pfnStormErrorHandler pfnHandler) {
 void __fastcall FAULT_LookupErrorString(uint32_t nErrorCode, char * szText, int32_t nMaxLen) {
     if (gbFaultHandlerListInitialized) {
       EnterCriticalSection(&gcsErrorHandlerList);
-      for (StormFaultHandlerNode* pErrorHandler = (intptr_t)gFaultHandlerList.head.pNext > 0 ? (StormFaultHandlerNode*)gFaultHandlerList.head.pNext : nullptr; (intptr_t)pErrorHandler > 0; pErrorHandler = (StormFaultHandlerNode*)vc8_thiscall(LINKEDLIST_GetOffset)(&gFaultHandlerList, pErrorHandler)->pNext) {
+      for (StormFaultHandlerNode* pErrorHandler = (intptr_t)gFaultHandlerList.head.pNext > 0 ? (StormFaultHandlerNode*)gFaultHandlerList.head.pNext : nullptr; (intptr_t)pErrorHandler > 0; pErrorHandler = (StormFaultHandlerNode*)(pErrorHandler ? (StormLinkStrc*)(gFaultHandlerList.nLinkOffset + (char*)pErrorHandler) : &gFaultHandlerList.head)->pNext) {
         if (pErrorHandler->pfnHandler(nErrorCode, szText, nMaxLen)) {
           LeaveCriticalSection(&gcsErrorHandlerList);
           return;
