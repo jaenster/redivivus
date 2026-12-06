@@ -3211,101 +3211,39 @@ static int __stdcall SKILLDESC_DescLine42_CalcByIndex(int32_t nCalcResult, uint1
 }
 
 static BOOL __stdcall SKILLDESC_DescLine27_SkillElemCalc(D2UnitStrc * pUnit, uint16_t * pOutText, eD2Skills eSkill, int32_t nCalcInputA, D2SkillsTxt * pSkillsTxt) {
-    int32_t nCalcValue;
-    D2MonStatsInitStrc sMonStats;
-    int nMonStatIdx = (int)pSkillsTxt->summon;
-    D2MonStatsTxt* pMonStatsTxt = nMonStatIdx >= 0 && nMonStatIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatIdx : nullptr;
+    int nMonStatsId = (int)pSkillsTxt->summon;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
 
+    D2MonStatsInitStrc sMonStats;
     memset(&sMonStats, 0, sizeof(sMonStats));
-    D2MonStatsInitStrc* pOutStats = &sMonStats;
-    uint32_t nStatCount = 8;
-    uint8_t bVar1 = GAME::Game::GetDificulity();
-    nMonStatIdx = (int)pMonStatsTxt->aLevel[bVar1];
-    bVar1 = GAME::Game::GetDificulity();
-    uint32_t nDmgPercent = (uint32_t)bVar1;
-    uint32_t nGameType = GAME::Game::GAMEDATA_GetLadderOrGameType();
-    D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats((int)pSkillsTxt->summon, nGameType, nDmgPercent, nMonStatIdx, nStatCount, pOutStats);
-    short int* pElemTypeIter1 = pSkillsTxt->aurastat;
-    int nMinDmgFinal = sMonStats.nA1MinD;
-    int nMaxDmgFinal = sMonStats.nA1MaxD;
-    nDmgPercent = 0;
-    int* pCalcIdIter = pSkillsTxt->aurastatcalc;
-    int nLoopCount;
-    for (nLoopCount = 0; nLoopCount < 6; nLoopCount++) {
-      if (*pElemTypeIter1 == 0x19) {
-        nCalcValue = D2Common::Skills::D2GetSkillCalc(pUnit, *pCalcIdIter, eSkill, nCalcInputA);
-        nDmgPercent += nCalcValue;
+    D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats((int)pSkillsTxt->summon, GAME::Game::GAMEDATA_GetLadderOrGameType(), GAME::Game::GetDificulity(), pMonStatsTxt->aLevel[GAME::Game::GetDificulity()], 8, &sMonStats);
+    int nMin = sMonStats.nA1MinD;
+    int nMax = sMonStats.nA1MaxD;
+    int nPercent = 0;
+    for (int i = 0; i < 6; i++) {
+      if (pSkillsTxt->aurastat[i] == 0x19) {
+        nPercent += D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurastatcalc[i], eSkill, nCalcInputA);
       }
-
-      pElemTypeIter1++;
-      pCalcIdIter++;
     }
 
-    pCalcIdIter = pSkillsTxt->passivecalc;
-    short int* pElemTypeIter2 = pSkillsTxt->passivestat;
-    for (nLoopCount = 0; nLoopCount < 5; nLoopCount++) {
-      if (*pElemTypeIter2 == 0x19) {
-        nCalcValue = D2Common::Skills::D2GetSkillCalc(pUnit, *pCalcIdIter, eSkill, nCalcInputA);
-        nDmgPercent += nCalcValue;
+    for (int i = 0; i < 5; i++) {
+      if (pSkillsTxt->passivestat[i] == 0x19) {
+        nPercent += D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->passivecalc[i], eSkill, nCalcInputA);
       }
-
-      pElemTypeIter2++;
-      pCalcIdIter++;
     }
 
-    if (nDmgPercent) {
-      int64_t uDivResult;
-      if ((int)nDmgPercent <= -0x5a) {
-        nDmgPercent = -90;
+    if (nPercent) {
+      if (nPercent <= -90) {
+        nPercent = -90;
       }
-      if (sMonStats.nA1MinD > 0x100000) {
-        if ((int)(sMonStats.nA1MinD & 0xfffffff0U) < 0x640) {
-          uDivResult = (int64_t)(int)nDmgPercent * (int64_t)sMonStats.nA1MinD / 100;
-          nMinDmgFinal = (int)uDivResult;
-        } else {
-          nMinDmgFinal = sMonStats.nA1MinD / 100 * nDmgPercent;
-        }
-      } else {
-        if ((int)nDmgPercent > 0x10000) {
-          if ((int)(nDmgPercent & -16) < 0x640) {
-            uDivResult = (int64_t)(int)nDmgPercent * (int64_t)sMonStats.nA1MinD / 100;
-            nMinDmgFinal = (int)uDivResult;
-          } else {
-            nMinDmgFinal = (int)nDmgPercent / 100 * sMonStats.nA1MinD;
-          }
-        } else {
-          nMinDmgFinal = (int)(nDmgPercent * sMonStats.nA1MinD) / 100;
-        }
-      }
-
-      nMinDmgFinal = sMonStats.nA1MinD + nMinDmgFinal;
-      if (sMonStats.nA1MaxD > 0x100000) {
-        if ((int)(sMonStats.nA1MaxD & 0xfffffff0U) < 0x640) {
-          uDivResult = (int64_t)(int)nDmgPercent * (int64_t)sMonStats.nA1MaxD / 100;
-          nMaxDmgFinal = (int)uDivResult;
-        } else {
-          nMaxDmgFinal = sMonStats.nA1MaxD / 100 * nDmgPercent;
-        }
-      } else {
-        if ((int)nDmgPercent > 0x10000) {
-          if ((int)(nDmgPercent & -16) < 0x640) {
-            uDivResult = (int64_t)(int)nDmgPercent * (int64_t)sMonStats.nA1MaxD / 100;
-            nMaxDmgFinal = (int)uDivResult;
-          } else {
-            nMaxDmgFinal = (int)nDmgPercent / 100 * sMonStats.nA1MaxD;
-          }
-        } else {
-          nMaxDmgFinal = (int)(nDmgPercent * sMonStats.nA1MaxD) / 100;
-        }
-      }
-
-      nMaxDmgFinal = sMonStats.nA1MaxD + nMaxDmgFinal;
+      nMin += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nMin, nPercent, 100);
+      nMax += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nMax, nPercent, 100);
     }
 
-    DamgeTypeToText(pOutText, nMinDmgFinal, nMaxDmgFinal, 0, 0x10a0);
+    DamgeTypeToText(pOutText, nMin, nMax, 0, 0x10a0);
     return 1;
 }
 
