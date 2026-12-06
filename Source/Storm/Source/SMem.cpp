@@ -425,7 +425,15 @@ static void SMEM_FreeHeapBlock(D2FogHeapBlockHdrStrc * pwBlock, D2FogHeapDescStr
     }
 
     nHeap->pWriteCursor = nHeap->pDataStart;
-    memset(nHeap->aFreeBins, 0, sizeof(nHeap->aFreeBins));
+    nHeap->aFreeBins[0] = 0;
+    nHeap->aFreeBins[1] = 0;
+    nHeap->aFreeBins[2] = 0;
+    nHeap->aFreeBins[3] = 0;
+    nHeap->aFreeBins[4] = 0;
+    nHeap->aFreeBins[5] = 0;
+    nHeap->aFreeBins[6] = 0;
+    nHeap->aFreeBins[7] = 0;
+    nHeap->aFreeBins[8] = 0;
     nHeap->nFragCount = 0;
     if (nHeap->nHash >= 0x80000000) {
       return;
