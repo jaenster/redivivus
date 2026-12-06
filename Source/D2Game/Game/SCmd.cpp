@@ -1339,60 +1339,42 @@ static BOOL __stdcall SCMD_DispatchUnitPartyData(D2UnitStrc * pUnit, int32_t nUn
 // Dual-packet system for efficiency: nearby allies get minimal update, distant players get automap sync.
 // 1.14d mac: 001b21ae
 void __fastcall NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
-    D2GSPacketSrv0x7F_0x90 aPacket;
-    int32_t nErrLineOrAddr;
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72a);
       exit(-1);
     }
 
-    nErrLineOrAddr = D2Common::Units::GetCurrentLifePercentage(pUnit);
-    aPacket.p7F.nUnitType = pUnit->eUnitType == UNIT_PLAYER;
-    *(uint8_t*)(char*)&aPacket.p7F.nAreaID = 0;
-    *(uint8_t*)((char*)&aPacket.p7F.nAreaID + 1) = 0;
-    aPacket.p7F.nPacketId = 0x7f;
-    aPacket.p7F.nUnitGUID = pUnit->nUnitGUID;
-    aPacket.p7F.nUnitLife = (uint16_t)nErrLineOrAddr;
-    if (nErrLineOrAddr >= 0xffff) {
-      aPacket.p7F.nUnitLife = 0xffff;
+    const int nLifePercentage = D2Common::Units::GetCurrentLifePercentage(pUnit);
+    D2GSPacketSrv0x7F tPacket7F;
+    memset(&tPacket7F, 0, sizeof(tPacket7F));
+    tPacket7F.nPacketId = 0x7f;
+    if (pUnit->eUnitType == UNIT_PLAYER) {
+      tPacket7F.nUnitType = 1;
+    }
+    tPacket7F.nUnitGUID = pUnit->nUnitGUID;
+    tPacket7F.nUnitLife = (uint16_t)nLifePercentage;
+    if (nLifePercentage >= 0xffff) {
+      tPacket7F.nUnitLife = 0xffff;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    eD2LevelId eLevelRaw = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    eD2LevelId eLevel = (uint16_t)eLevelRaw;
-    *(uint8_t*)(char*)&aPacket.p7F.nAreaID = (uint8_t)eLevelRaw;
-    *(uint8_t*)((char*)&aPacket.p7F.nAreaID + 1) = (uint8_t)(eLevelRaw >> 8);
-    BOOL bPartyDataChanged = SCMD_DispatchUnitPartyData(Clients::CLIENTS_GetControlUnit(pClient, 0), nErrLineOrAddr, eLevel, pUnit);
-    if (bPartyDataChanged) {
-      SCMD_QueuePacketForClient(pClient, (uint8_t*)&aPacket, 10);
+    tPacket7F.nAreaID = (short int)D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit));
+    if (SCMD_DispatchUnitPartyData(Clients::CLIENTS_GetControlUnit(pClient, 0), nLifePercentage, (uint16_t)tPacket7F.nAreaID, pUnit)) {
+      SCMD_QueuePacketForClient(pClient, (uint8_t*)&tPacket7F, sizeof(tPacket7F));
     }
-    if (!aPacket.p7F.nUnitType) {
+    if (!tPacket7F.nUnitType) {
       return;
     }
 
     D2UnitStrc* pPlayer = Clients::CLIENTS_GetControlUnit(pClient, 0);
-    nErrLineOrAddr = D2Common::Collision::GetCollisionDistance(pPlayer, pUnit);
-    if (nErrLineOrAddr <= 0x32) {
-      return;
+    if (D2Common::Collision::GetCollisionDistance(pPlayer, pUnit) > 0x32) {
+      D2GSPacketSrv0x90 tPacket90;
+      memset(&tPacket90, 0, sizeof(tPacket90));
+      tPacket90.nPacketId = 0x90;
+      tPacket90.nPlayerGUID = pUnit->nUnitGUID;
+      tPacket90.nPlayerX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      tPacket90.nPlayerY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      SCMD_QueuePacketForClient(pClient, (uint8_t*)&tPacket90, sizeof(tPacket90));
     }
-
-    *(uint8_t*)(char*)&aPacket.p7F.nAreaID = 0;
-    *(uint8_t*)((char*)&aPacket.p7F.nAreaID + 1) = 0;
-    *(uint16_t*)((char*)&aPacket.p90.nPlayerY + 1) = 0;
-    *(uint8_t*)((char*)&aPacket.p90.nPlayerY + 3) = 0;
-    uint32_t dwUnitGUID = pUnit->nUnitGUID;
-    aPacket.p7F.nUnitGUID = dwUnitGUID >> 0x18;
-    aPacket.p7F.nPacketId = 0x90;
-    aPacket.p7F.nUnitType = (uint8_t)dwUnitGUID;
-    aPacket.p7F.nUnitLife = (uint16_t)(dwUnitGUID >> 8);
-    nErrLineOrAddr = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    d2_store24((char*)&aPacket.p7F.nUnitGUID + 1, (uint32_t)nErrLineOrAddr & 0xffffffu);
-    *(uint8_t*)(char*)&aPacket.p7F.nAreaID = (uint8_t)(nErrLineOrAddr >> 0x18);
-    nErrLineOrAddr = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    *(uint8_t*)((char*)&aPacket.p7F.nAreaID + 1) = (uint8_t)nErrLineOrAddr;
-    *(uint16_t*)((char*)&aPacket.p90.nPlayerY + 1) = (uint16_t)(nErrLineOrAddr >> 8);
-    *(uint8_t*)((char*)&aPacket.p90.nPlayerY + 3) = (uint8_t)(nErrLineOrAddr >> 0x18);
-    SCMD_QueuePacketForClient(pClient, (uint8_t*)&aPacket, 0xd);
 }
 
 // Sends opcode 0x9D item-owned packet to pClient. Serialises pItem into a 247-byte buffer (header: packet ID, total size, action, container slot, item GUID, owner type, owner GUID), temporarily applying eItemFlag during serialisation then restoring saved flags. Also sends socketed-item sub-packets via Send0x9DItemInSocket. Halts if serialised packet exceeds 0xFC bytes.
