@@ -467,46 +467,36 @@ BOOL __stdcall D2WINBUTTON_HandleHotkey(D2ControlMsg * pControlMsg) {
 // @sourcefile .\Src\D2WinButton.cpp
 // 1.14d mac: 00042e6f
 ::D2WinButton * __fastcall D2WinButton(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, DC6 * pDC6, OnPress pfnOnPress, int32_t nHotkeyVK, int32_t nInitialImageIndex, int32_t nButtonFlags, int32_t wLabelStringId, ::Mouse pMouse) {
-    uint32_t dwState;
-    int nTileFrames;
     ::D2WinButton* pNewButton = D2_NEW_AT(::D2WinButton, ".\\Src\\D2WinButton.cpp", 0x24);
     memset(pNewButton, 0, sizeof(*pNewButton));
     pNewButton->sControl.neD2FormType = FORM_Button;
     pNewButton->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
-    dwState = pNewButton->sControl.dwState | Fog::BitBuffer::gadwBitMasks[2];
+    pNewButton->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[2];
     pNewButton->sControl.pDC6 = pDC6;
-    pNewButton->sControl.dwState = dwState;
-    pNewButton->sControl.dwPosY = nPosY;
-    pNewButton->sControl.fpKey = nHotkeyVK ? (::Key)D2WINBUTTON_HandleHotkey : nullptr;
-    pNewButton->sControl.dwSizeY = nSizeY;
-    pNewButton->nButtonFlags = nButtonFlags;
     pNewButton->sControl.dwPosX = nPosX;
-    pNewButton->sControl.fpOnPress = pfnOnPress;
+    pNewButton->sControl.dwPosY = nPosY;
     pNewButton->sControl.dwSizeX = nSizeX;
+    pNewButton->sControl.dwSizeY = nSizeY;
     pNewButton->sControl.fpDraw = (::Draw)(BOOL (__fastcall *)(::D2WinButton*))D2WinButton::Draw;
     pNewButton->sControl.fpPush = D2WinButton::Push;
     pNewButton->sControl.fpMouse = D2WinButton::Mouse;
     pNewButton->sControl.fpListCheck = 0;
+    pNewButton->sControl.fpKey = nHotkeyVK ? (::Key)D2WINBUTTON_HandleHotkey : nullptr;
+    pNewButton->sControl.fpOnPress = pfnOnPress;
     pNewButton->sControl.pNext = 0;
+    pNewButton->nButtonFlags = nButtonFlags;
     pNewButton->bPressed = 0;
     pNewButton->bPressedInside = 0;
     pNewButton->nHotkeyVK = nHotkeyVK;
     pNewButton->nCurrentImageIndex = nInitialImageIndex;
     if (wLabelStringId) {
-      uint16_t* pwszLocaleLabel;
-      pwszLocaleLabel = D2Lang::StrTable::strtable::GetLocaleString((uint16_t)wLabelStringId);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(pNewButton->wszLabel, pwszLocaleLabel);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(pNewButton->wszLabel, D2Lang::StrTable::strtable::GetLocaleString((uint16_t)wLabelStringId));
     }
 
-    nTileFrames = (nSizeY + 0xff >> 8) * (nSizeX + 0xff >> 8);
-    pNewButton->nFrameOffsetSecondary = nTileFrames;
-    if (pNewButton->nButtonFlags & 0x20) {
-      nTileFrames *= 2;
-    } else {
-      nTileFrames = 0;
-    }
-
-    pNewButton->nFrameOffsetDisabled = nTileFrames;
+    int nColumns = nSizeX + 0xff >> 8;
+    int nRows = nSizeY + 0xff >> 8;
+    pNewButton->nFrameOffsetSecondary = nRows * nColumns;
+    pNewButton->nFrameOffsetDisabled = pNewButton->nButtonFlags & 0x20 ? 2 * pNewButton->nFrameOffsetSecondary : 0;
     pNewButton->fpHoverCallback = pMouse;
     pNewButton->bMouseOver = 0;
     pNewButton->nHotkeyStringId = 0;
