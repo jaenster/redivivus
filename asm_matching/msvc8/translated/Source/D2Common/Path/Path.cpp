@@ -1803,16 +1803,16 @@ uint32_t __stdcall PATH_CalculatePath(D2DynamicPathStrc * pDynamicPath, D2UnitSt
       }
     }
 
-    uint16_t sCurX = pDynamicPath->Coords.tSubtile.nPosX;
-    uint16_t sCurY = pDynamicPath->Coords.tSubtile.nPosY;
-    uint32_t dwStartCoordBits = (uint32_t)(uint16_t)sCurY << 16 | (uint32_t)(uint16_t)sCurX;
-    sPathTypeArg.tStartCoord = d2_bits_as<D2PathPointStrc>(dwStartCoordBits);
-    if (sCurX || sCurY) {
+    D2PathPointStrc tStart;
+    tStart.nX = pDynamicPath->Coords.tSubtile.nPosX;
+    tStart.nY = pDynamicPath->Coords.tSubtile.nPosY;
+    sPathTypeArg.tStartCoord = tStart;
+    if (tStart.nX || tStart.nY) {
       sPathTypeArg.nUnitSize = pDynamicPath_00->nUnitSize;
       sPathTypeArg.nCollisionPattern = pDynamicPath_00->nCollisionPattern;
       sPathTypeArg.nCollisionMask = pDynamicPath_00->nMoveTestCollisionMask;
       sPathTypeArg.nDistMax = (int)pDynamicPath_00->nDistMax;
-      *(uint8_t*)(char*)&sPathTypeArg.nIdaStarInitCopy = pDynamicPath_00->nIdaStarVariable;
+      sPathTypeArg.nIdaStarInitCopy = pDynamicPath_00->nIdaStarVariable;
       sPathTypeArg.pDynamicPath = pDynamicPath_00;
       sPathTypeArg.nIdaStarVariable = PATH_ResolveTargetPosition(&sPathTypeArg, sPathTypeArg.nDistMax);
       if (pDynamicPath_00->nTargetX || pDynamicPath_00->nTargetY) {
@@ -1863,7 +1863,7 @@ uint32_t __stdcall PATH_CalculatePath(D2DynamicPathStrc * pDynamicPath, D2UnitSt
                 }
 
                 pDynamicPath_00->dwPathPoints = nCalcPathPoints;
-                if (sPathTypeArg.tStartCoord.nX != sCurX || sPathTypeArg.tStartCoord.nY != sCurY) {
+                if (sPathTypeArg.tStartCoord.nX != tStart.nX || sPathTypeArg.tStartCoord.nY != tStart.nY) {
                   Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x389);
                   exit(-1);
                 }
