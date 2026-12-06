@@ -916,40 +916,39 @@ static int32_t DAMAGE_AbsorbDamageByPercent(D2DamageContext * pCtx, D2ResistTabl
 }
 
 static int32_t __stdcall DAMAGE_ApplyElementalDamageWithResist(D2DamageContext * pCtx, int32_t bBypass, D2ResistTableEntry * pEntry) {
-    int nReducedDmg;
     int* pDmgField = (int*)((intptr_t)&pCtx->pDamage->dwHitFlags + pEntry->nDamageFieldOffset);
-    int nIncomingDmg = *pDmgField;
-    if (nIncomingDmg <= 0) {
+    int nDamage = *pDmgField;
+    int nPrevDamage = nDamage;
+    if (nDamage <= 0) {
       *pDmgField = 0;
       return 0;
     }
 
     int nResist = DAMAGE_CalculateResistance(pEntry, pCtx);
     if (bBypass) {
-      nReducedDmg = nIncomingDmg;
       if (nResist > 0) {
         nResist = 0;
       }
     } else {
-      nReducedDmg = nIncomingDmg - pCtx->anDamageReduction[pEntry->nDisplayIndex];
+      nDamage -= pCtx->anDamageReduction[pEntry->nDisplayIndex];
     }
-    if (nReducedDmg > 0 && nResist) {
-      if (99 < nResist) {
+    if (nDamage > 0 && nResist) {
+      if (nResist >= 100) {
         nResist = 100;
       }
 
-      nReducedDmg = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nReducedDmg, 100 - nResist, 100);
+      nDamage = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nDamage, 100 - nResist, 100);
     }
 
-    nullsub_7Arg(pCtx->pDefender, nIncomingDmg, nResist, pCtx->anDamageReduction[pEntry->nDisplayIndex], nReducedDmg, pEntry->nEventId, (uint32_t)(uint8_t)pEntry->field_28);
-    int32_t nAbsorbed = nReducedDmg;
+    nullsub_7Arg(pCtx->pGame, pCtx->pAttacker, pCtx->pDefender, nPrevDamage, nResist, pCtx->anDamageReduction[pEntry->nDisplayIndex], nDamage, pEntry->nEventId, (uint32_t)(uint8_t)pEntry->field_28);
+    nPrevDamage = nDamage;
     if (!bBypass) {
-      nAbsorbed = DAMAGE_AbsorbDamageByPercent(pCtx, pEntry, nReducedDmg);
-      nullsub_B(pCtx->pDefender, nReducedDmg - nAbsorbed, pEntry->nEventId);
+      nDamage = DAMAGE_AbsorbDamageByPercent(pCtx, pEntry, nDamage);
+      nullsub_B(pCtx->pGame, pCtx->pAttacker, pCtx->pDefender, nPrevDamage - nDamage, pEntry->nEventId);
     }
 
-    *pDmgField = nAbsorbed;
-    return nAbsorbed;
+    *pDmgField = nDamage;
+    return nDamage;
 }
 
 // Returns an integer percentage multiplier for experience awarded on a kill, based on attacker/defender unit types. Player killed by non-merc, non-revive monster: 100%. Player killed by merc/revive: 17%. Merc vs merc: 25%. Merc vs boss: DifficultyLevels.HireableBossDamagePercent (or 100 if no diff table). Monster with MonStat flag-0xC bit-7 vs revived unit: 400% if target is merc, else 400%. All other cases: 100%.
@@ -1223,107 +1222,78 @@ void __fastcall DAMAGE_ApplyDefensiveReduction(::SGAMEDATA * pGame, D2UnitStrc *
     }
 }; D2_STATIC_GUARD(gaDefenseReductionTable, "D2Game::UNIT::SUnitDmg::DAMAGE_ApplyDefensiveReduction::gaDefenseReductionTable");
 
-    uint32_t nMercType;
-    BOOL BVar1;
-    D2ResistTableEntry* pResistTableIter;
+    const int nResistTableEntries = _countof(gaDefenseReductionTable);
     D2DamageContext dmgCtx;
-    D2DamageStrc* pDmg;
-    pDmg = pBypassFlags;
     dmgCtx.pGame = pGame;
-    dmgCtx.pDiffLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->nDifficulty);
+    dmgCtx.pDiffLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(pGame->nDifficulty);
+    dmgCtx.pAttacker = pUnit2;
     dmgCtx.pDefender = pUnit;
     dmgCtx.pDamage = pBypassFlags;
-    dmgCtx.pAttacker = pUnit2;
-    if (!pUnit2 || pUnit2->eUnitType != UNIT_MONSTER) {
-      dmgCtx.bAttackerIsMonster = 0;
-    } else {
-      nMercType = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit2);
-      dmgCtx.bAttackerIsMonster = 1;
-      if (nMercType) {
-        dmgCtx.bAttackerIsMonster = 0;
-      }
-    }
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
-      nMercType = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit);
-      dmgCtx.bDefenderIsMonster = 1;
-      if (!nMercType) {
-        goto apply_damage_reduction;
-      }
-    }
-
-    dmgCtx.bDefenderIsMonster = 0;
-    apply_damage_reduction:
+    dmgCtx.bAttackerIsMonster = pUnit2 && pUnit2->eUnitType == UNIT_MONSTER && !D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit2);
+    dmgCtx.bDefenderIsMonster = pUnit && pUnit->eUnitType == UNIT_MONSTER && !D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit);
     dmgCtx.anDamageReduction[0] = 0;
-    int nDrStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_normal_damage_reduction, 0);
-    dmgCtx.anDamageReduction[1] = nDrStatValue << 8;
-    if (dmgCtx.anDamageReduction[1] > 0 && pBypassFlags->dwPiercePct > 0) {
-      dmgCtx.anDamageReduction[1] = D2Common::DATATBLS::DataTbls::D2ApplyPercent(dmgCtx.anDamageReduction[1], pBypassFlags->dwPiercePct, 0x400);
-    }
 
-    nDrStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_magic_damage_reduction, 0);
-    dmgCtx.anDamageReduction[2] = nDrStatValue << 8;
-    if (dmgCtx.anDamageReduction[2] > 0 && pBypassFlags->dwPiercePct > 0) {
-      dmgCtx.anDamageReduction[2] = D2Common::DATATBLS::DataTbls::D2ApplyPercent(dmgCtx.anDamageReduction[2], pBypassFlags->dwPiercePct, 0x400);
+    int nReduction = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_normal_damage_reduction, 0) << 8;
+    if (nReduction > 0 && pBypassFlags->dwPiercePct > 0) {
+      nReduction = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nReduction, pBypassFlags->dwPiercePct, 0x400);
     }
+    dmgCtx.anDamageReduction[1] = nReduction;
 
-    int32_t nXpMultiplier = DAMAGE_CalculateExperienceMultiplier(&dmgCtx);
-    if (nXpMultiplier != 100) {
-      int32_t nResistScaled;
-      pResistTableIter = gaDefenseReductionTable;
-      pBypassFlags = (D2DamageStrc*)0xc;
+    nReduction = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_magic_damage_reduction, 0) << 8;
+    if (nReduction > 0 && pBypassFlags->dwPiercePct > 0) {
+      nReduction = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nReduction, pBypassFlags->dwPiercePct, 0x400);
+    }
+    dmgCtx.anDamageReduction[2] = nReduction;
+
+    const int32_t nScale = DAMAGE_CalculateExperienceMultiplier(&dmgCtx);
+    if (nScale != 100) {
+      D2ResistTableEntry* pEntry = gaDefenseReductionTable;
+      int nRemaining = nResistTableEntries;
       do {
-        if (pResistTableIter->nEnabled) {
-          nMercType = pResistTableIter->nDamageFieldOffset;
-          nResistScaled = *(int32_t*)((intptr_t)&pDmg->dwHitFlags + nMercType);
-          if (nResistScaled > 0) {
-            nResistScaled = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nResistScaled, nXpMultiplier, 100);
-            *(int32_t*)((intptr_t)&pDmg->dwHitFlags + nMercType) = nResistScaled;
+        if (pEntry->nEnabled) {
+          int* pDmgField = (int*)((intptr_t)&pBypassFlags->dwHitFlags + pEntry->nDamageFieldOffset);
+          if (*pDmgField > 0) {
+            *pDmgField = D2Common::DATATBLS::DataTbls::D2ApplyPercent(*pDmgField, nScale, 100);
           }
         }
 
-        pResistTableIter++;
-        pBypassFlags = (D2DamageStrc*)((intptr_t)&pBypassFlags[-1].nOverlay + 3);
-      } while (pBypassFlags);
+        ++pEntry;
+      } while (--nRemaining);
     }
 
-    SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 0xb, pUnit, pUnit2, pDmg);
+    SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 0xb, pUnit, pUnit2, pBypassFlags);
     DAMAGE_ProcessFreezeAndPoisonImmunity(&dmgCtx);
-    int32_t nBypassFlags = 0x0;
-    if (!pUnit || pUnit->eUnitType != UNIT_MONSTER) {
-      if (pDmg->dwHitFlags & 0x400U) {
-        nBypassFlags = 0x1;
+
+    BOOL bBypass = FALSE;
+    if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
+      const BOOL bUndead = D2Common::Monsters::MONSTERS::MONSTER_IsMonsterUndead(pUnit);
+      const BOOL bDemon = D2Common::Monsters::MONSTERS::IsDemon(pUnit);
+      if (bUndead && (pBypassFlags->dwHitFlags & 0x100)) {
+        bBypass = TRUE;
       }
-    } else {
-      BVar1 = D2Common::Monsters::MONSTERS::MONSTER_IsMonsterUndead(pUnit);
-      nMercType = D2Common::Monsters::MONSTERS::IsDemon(pUnit);
-      if (BVar1 && pDmg->dwHitFlags & 0x100U) {
-        nBypassFlags = 0x1;
+      if (bDemon && (pBypassFlags->dwHitFlags & 0x200)) {
+        bBypass = TRUE;
       }
-      if (nMercType && pDmg->dwHitFlags & 0x200U) {
-        nBypassFlags = 0x1;
+      if (!bUndead && !bDemon && (pBypassFlags->dwHitFlags & 0x400)) {
+        bBypass = TRUE;
       }
-      if (!BVar1 && !nMercType && pDmg->dwHitFlags & 0x400U) {
-        nBypassFlags = 0x1;
-      }
+    } else if (pBypassFlags->dwHitFlags & 0x400) {
+      bBypass = TRUE;
     }
 
-    nDrStatValue = 0;
-    do {
-      if (gaDefenseReductionTable[nDrStatValue].nFlag7 && !dmgCtx.bAttackerIsMonster) {
+    D2ResistTableEntry* pEntry = gaDefenseReductionTable;
+    for (int nEntry = 0; nEntry < nResistTableEntries; ++nEntry, ++pEntry) {
+      if (pEntry->nFlag7 && !dmgCtx.bAttackerIsMonster) {
         break;
       }
 
-      DAMAGE_ApplyElementalDamageWithResist(&dmgCtx, nBypassFlags, &gaDefenseReductionTable[nDrStatValue]);
-      nDrStatValue++;
-    } while (nDrStatValue < 0xc);
-
-    nDrStatValue = pDmg->dwPhysDamage + pDmg->dwPoisDamage + pDmg->dwColdDmg + pDmg->dwMagDamage + pDmg->dwLtngDamage + pDmg->dwFireDmg;
-    pDmg->dwDmgTotal = nDrStatValue;
-    if (!dmgCtx.bAttackerIsMonster) {
-      return;
+      DAMAGE_ApplyElementalDamageWithResist(&dmgCtx, bBypass, pEntry);
     }
 
-    pDmg->dwDmgTotal = pDmg->dwLifeLeech + nDrStatValue;
+    pBypassFlags->dwDmgTotal = pBypassFlags->dwPhysDamage + pBypassFlags->dwFireDmg + pBypassFlags->dwLtngDamage + pBypassFlags->dwMagDamage + pBypassFlags->dwColdDmg + pBypassFlags->dwPoisDamage;
+    if (dmgCtx.bAttackerIsMonster) {
+      pBypassFlags->dwDmgTotal += pBypassFlags->dwLifeLeech;
+    }
 }
 
 using ::D2Common::Units::GetTypeInline;
