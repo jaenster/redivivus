@@ -52,7 +52,7 @@ BOOL __fastcall SREG_InternalDeleteEntry(DWORD byFlags, char * pszSubKey, LPCSTR
     SSTR::SStrPack(szKeyPath, pszSubKey, sizeof(szKeyPath));
     LSTATUS nUserError = 0;
     if ((byFlags & 5) != 4) {
-      LSTATUS nError = RegOpenKeyExA(HKEY_CURRENT_USER, szKeyPath, 0, KEY_READ, &hKey);
+      LSTATUS nError = RegOpenKeyExA(HKEY_CURRENT_USER, szKeyPath, 0, 0x20019, &hKey);
       if (!nError) {
         nError = RegDeleteValueA(hKey, szValue);
         if (nError) {
@@ -73,7 +73,7 @@ BOOL __fastcall SREG_InternalDeleteEntry(DWORD byFlags, char * pszSubKey, LPCSTR
 
     LSTATUS nMachineError = 0;
     if ((byFlags & 5) != 1) {
-      LSTATUS nError = RegOpenKeyExA(HKEY_LOCAL_MACHINE, szKeyPath, 0, KEY_READ, &hKey);
+      LSTATUS nError = RegOpenKeyExA(HKEY_LOCAL_MACHINE, szKeyPath, 0, 0x20019, &hKey);
       if (!nError) {
         nError = RegDeleteValueA(hKey, szValue);
         if (nError) {
