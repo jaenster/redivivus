@@ -415,20 +415,23 @@ void __stdcall DRLGLOGIC_BuildCoordRegions(D2RoomExStrc * pRoomEx, D2DrlgCoordLi
           pCoord->pBox.nHeight += pRoomEx->sCoords.WorldPosition.y;
           pCoord->pBox.nPosX += pRoomEx->sCoords.WorldPosition.x;
           pCoord->pBox.nWidth += pRoomEx->sCoords.WorldPosition.x;
-          pCoord->pRect = pCoord->pBox;
-          if (pCoord->pRect.nWidth >= pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x) {
-            pCoord->pRect.nWidth = pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x;
+          pCoord->pRect.left = pCoord->pBox.nPosX;
+          pCoord->pRect.top = pCoord->pBox.nPosY;
+          pCoord->pRect.right = pCoord->pBox.nWidth;
+          pCoord->pRect.bottom = pCoord->pBox.nHeight;
+          if (pCoord->pRect.right >= pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x) {
+            pCoord->pRect.right = pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x;
           }
 
-          if (pCoord->pRect.nHeight >= pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y) {
-            pCoord->pRect.nHeight = pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y;
+          if (pCoord->pRect.bottom >= pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y) {
+            pCoord->pRect.bottom = pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y;
           }
 
-          if (pCoord->pRect.nPosX >= pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x || pCoord->pRect.nPosY >= pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y) {
-            pCoord->pRect.nPosX = 0;
-            pCoord->pRect.nPosY = 0;
-            pCoord->pRect.nWidth = 0;
-            pCoord->pRect.nHeight = 0;
+          if (pCoord->pRect.left >= pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x || pCoord->pRect.top >= pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y) {
+            pCoord->pRect.left = 0;
+            pCoord->pRect.top = 0;
+            pCoord->pRect.right = 0;
+            pCoord->pRect.bottom = 0;
           }
         }
       }
@@ -454,10 +457,10 @@ void __fastcall AllocDrlgCoordList(D2RoomExStrc * pRoomEx) {
     pCoordList->pCoord->pBox.nHeight = pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y;
     pCoordList->pCoord->pBox.nPosX = pRoomEx->sCoords.WorldPosition.x;
     pCoordList->pCoord->pBox.nWidth = pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x;
-    pCoordList->pCoord->pRect.nPosY = pRoomEx->sCoords.WorldPosition.y;
-    pCoordList->pCoord->pRect.nHeight = pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y;
-    pCoordList->pCoord->pRect.nPosX = pRoomEx->sCoords.WorldPosition.x;
-    pCoordList->pCoord->pRect.nWidth = pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x;
+    pCoordList->pCoord->pRect.top = pRoomEx->sCoords.WorldPosition.y;
+    pCoordList->pCoord->pRect.bottom = pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y;
+    pCoordList->pCoord->pRect.left = pRoomEx->sCoords.WorldPosition.x;
+    pCoordList->pCoord->pRect.right = pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x;
 }
 
 // pRoomEx in ESI, nY in ECX, nX in EDX: returns pCoord for a single-entry coord list (eFlags bit 0), otherwise the sCoordIndexGrid cell at the room-relative position. Halts (DrlgLogic.cpp line 668, ptLogicalRoomInfo) when the list is missing.
