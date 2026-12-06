@@ -1134,7 +1134,8 @@ uint16_t * __fastcall GetName(D2UnitStrc * pUnit) {
       case UNIT_WARP:
         return nullptr;
       case UNIT_ITEM: {
-        return D2Lang::StrTable::strtable::GetLocaleString(D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId)->wNameStr);
+        const uint32_t nClassId = pUnit->nClassId; // steer-ok: the asm keeps the class id in esi (a named local), not a scratch register
+        return D2Lang::StrTable::strtable::GetLocaleString(D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId)->wNameStr);
       }
     }
 
