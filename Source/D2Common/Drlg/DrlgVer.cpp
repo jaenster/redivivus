@@ -30,7 +30,7 @@ namespace D2Common::Drlg::DrlgVer {
 // Allocates 0x14-byte vertex node.
 // @sourcefile .\DRLG\DrlgVer.cpp
 // 1.14d mac: 001508c0
-D2DrlgVertexStrc * __fastcall DRLGVER_AllocVertex(D2PoolManagerStrc * pMemory, uint8_t nDirection) {
+D2_INLINE D2DrlgVertexStrc * __fastcall DRLGVER_AllocVertex(D2PoolManagerStrc * pMemory, uint8_t nDirection) {
     D2DrlgVertexStrc* pVertex = D2_NEW_POOL_AT(pMemory, D2DrlgVertexStrc, ".\\DRLG\\DrlgVer.cpp", 0x13);
     memset(pVertex, 0, sizeof(*pVertex));
     pVertex->nDirection = nDirection;
@@ -38,7 +38,7 @@ D2DrlgVertexStrc * __fastcall DRLGVER_AllocVertex(D2PoolManagerStrc * pMemory, u
 }
 
 // Sets flags on a DRLG vertex. Always sets bit 0 (initialized flag). If nFlag is non-zero, also sets bit 1 (direction flag). From DrlgVer.cpp.
-static void __stdcall DRLGVER_SetVertexFlags(D2DrlgVertexStrc * pVertex, int nFlag) {
+static inline void __stdcall DRLGVER_SetVertexFlags(D2DrlgVertexStrc * pVertex, int nFlag) {
     pVertex->dwFlags |= 1;
     if (!nFlag) {
       return;
@@ -49,124 +49,113 @@ static void __stdcall DRLGVER_SetVertexFlags(D2DrlgVertexStrc * pVertex, int nFl
 
 // DRLG room outline generation: walks a linked list of room-edge descriptors (pDrlgRoomData) and splits a 4-vertex rectangular boundary (pFirstVertex's linked ring) by inserting new vertices where each edge's coordinate range intersects the room. nDirection (case 0-3) selects which side/axis (Y top, X right, Y bottom, X left) and the sign of comparison; uses pDrlgCoord or an override coord on the descriptor. New vertices are allocated from the server memory pool (AllocServerMemory, 0x14 bytes), tagged with nDirection and dwFlags (bit0 always, bit1 if descriptor field at +8 is set), and spliced into the vertex list. Returns 0 / end-of-list pointer; halts via ErrorManager on an invalid direction case.
 // @sourcefile .\DRLG\DrlgVer.cpp
-D2DrlgVertexStrc * __stdcall DRLGVER_CreateVerticesFromEdges(D2PoolManagerStrc * pMemory, D2DrlgVertexStrc * pFirstVertex, D2DrlgCoordStrc * pDrlgCoord, uint8_t nDirection, D2DrlgOrthStrc * pDrlgRoomData) {
-    D2DrlgCoordStrc* pEffectiveCoord;
-    int nEdgeMin;
-    D2DrlgVertexStrc* pNewVertex;
-    int nEdgeMax;
-    int nCoordMax;
-    int nCoordMin;
-    D2DrlgVertexStrc* pEdgeVertex;
-    int nAnchorPos;
-    int nEdgeVtxPos;
-    bool bHasGap;
-    D2DrlgVertexStrc* pVertex1;
-    pVertex1 = pFirstVertex->pNext;
-    D2DrlgVertexStrc* pThirdVertex;
-    pThirdVertex = pVertex1->pNext;
-    D2DrlgVertexStrc* pVertex2;
-    pVertex2 = pThirdVertex->pNext;
-    if (!pDrlgRoomData) {
-      return (D2DrlgVertexStrc*)&pThirdVertex->pNext;
-    }
+void __stdcall DRLGVER_CreateVerticesFromEdges(D2PoolManagerStrc * pMemory, D2DrlgVertexStrc * pFirstVertex, D2DrlgCoordStrc * pDrlgCoord, uint8_t nDirection, D2DrlgOrthStrc * pDrlgRoomData) {
+    int nSign = 0;
+    D2DrlgVertexStrc* pSecondVertex = pFirstVertex->pNext;
+    D2DrlgVertexStrc* pThirdVertex = pFirstVertex->pNext->pNext;
+    D2DrlgVertexStrc* pFourthVertex = pFirstVertex->pNext->pNext->pNext;
 
-    do {
-      pEffectiveCoord = (D2DrlgCoordStrc*)pDrlgRoomData->psCoordinatesAndSize;
-      if (!(D2DrlgCoordStrc*)pDrlgRoomData->psCoordinatesAndSize) {
-        pEffectiveCoord = pDrlgCoord;
+    for (; pDrlgRoomData; pDrlgRoomData = pDrlgRoomData->pNext) {
+      D2DrlgCoordStrc* pCoord;
+      if (pDrlgRoomData->psCoordinatesAndSize) {
+        pCoord = (D2DrlgCoordStrc*)pDrlgRoomData->psCoordinatesAndSize;
+      } else {
+        pCoord = pDrlgCoord;
       }
 
+      D2DrlgVertexStrc* pVertex;
+      D2DrlgVertexStrc* pEndVertex;
+      bool bAlongY;
+      int nFirst;
+      int nSecond;
       switch (pDrlgRoomData->neDrlgDirection) {
         case DIRECTION_SOUTHEAST:
-          nCoordMax = pEffectiveCoord->nPosY;
-        nAnchorPos = pVertex1->nPosY;
-        nEdgeMin = pFirstVertex->nPosY;
-        bHasGap = true;
-        nEdgeVtxPos = -1;
-        nCoordMin = pEffectiveCoord->nHeight + nCoordMax;
-        pEdgeVertex = pFirstVertex;
-        break;
+          pVertex = pFirstVertex;
+          bAlongY = true;
+          nSign = -1;
+          pEndVertex = pSecondVertex;
+          nFirst = pCoord->nPosY + pCoord->nHeight;
+          nSecond = pCoord->nPosY;
+          break;
+
         case DIRECTION_NORTHEAST:
-          nCoordMin = pEffectiveCoord->nPosX;
-        nEdgeVtxPos = 1;
-        nCoordMax = pEffectiveCoord->nWidth + nCoordMin;
-        pNewVertex = pThirdVertex;
-        pEdgeVertex = pVertex1;
-        goto use_x_axis;
+          pVertex = pSecondVertex;
+          bAlongY = false;
+          nSign = 1;
+          pEndVertex = pThirdVertex;
+          nFirst = pCoord->nPosX;
+          nSecond = pCoord->nPosX + pCoord->nWidth;
+          break;
+
         case DIRECTION_SOUTHWEST:
-          nCoordMin = pEffectiveCoord->nPosY;
-        nAnchorPos = pVertex2->nPosY;
-        nEdgeMin = pThirdVertex->nPosY;
-        nEdgeVtxPos = 1;
-        bHasGap = true;
-        nCoordMax = pEffectiveCoord->nHeight + nCoordMin;
-        pEdgeVertex = pThirdVertex;
-        break;
+          pVertex = pThirdVertex;
+          bAlongY = true;
+          nSign = 1;
+          pEndVertex = pFourthVertex;
+          nFirst = pCoord->nPosY;
+          nSecond = pCoord->nPosY + pCoord->nHeight;
+          break;
+
         case DIRECTION_NORTHWEST:
-          nCoordMax = pEffectiveCoord->nPosX;
-        nEdgeVtxPos = -1;
-        nCoordMin = pEffectiveCoord->nWidth + nCoordMax;
-        pNewVertex = pFirstVertex;
-        pEdgeVertex = pVertex2;
-        use_x_axis:
-        bHasGap = false;
-        nAnchorPos = pNewVertex->nPosX;
-        nEdgeMin = pEdgeVertex->nPosX;
-        break;
+          pVertex = pFourthVertex;
+          bAlongY = false;
+          nSign = -1;
+          pEndVertex = pFirstVertex;
+          nFirst = pCoord->nPosX + pCoord->nWidth;
+          nSecond = pCoord->nPosX;
+          break;
+
         default:
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6d);
-        exit(-1);
+          exit(-1);
       }
 
-      nEdgeMin *= nEdgeVtxPos;
-      nEdgeMax = nCoordMin * nEdgeVtxPos;
-      if (!(nEdgeMax - nEdgeMin) || nEdgeMin > nEdgeMax) {
-        if (nCoordMax * nEdgeVtxPos >= nEdgeMin) {
-          mark_edge_and_split_end:
-          nCoordMin = pDrlgRoomData->bIsDrlgTypePresetArea;
-          pEdgeVertex->dwFlags |= 1;
-          if (nCoordMin) {
-            pEdgeVertex->dwFlags |= 2;
-          }
-          if (nCoordMax * nEdgeVtxPos < nAnchorPos * nEdgeVtxPos) {
-            pNewVertex = D2_NEW_POOL_AT(pMemory, D2DrlgVertexStrc, ".\\DRLG\\DrlgVer.cpp", 0x13);
-            memset(pNewVertex, 0, sizeof(*pNewVertex));
-            pNewVertex->nDirection = nDirection;
-            if (bHasGap) {
-              pNewVertex->nPosX = pEdgeVertex->nPosX;
-              pNewVertex->nPosY = nCoordMax;
-            } else {
-              pNewVertex->nPosY = pEdgeVertex->nPosY;
-              pNewVertex->nPosX = nCoordMax;
-            }
+      int nStart;
+      int nEnd;
+      if (bAlongY) {
+        nStart = pVertex->nPosY;
+        nEnd = pEndVertex->nPosY;
+      } else {
+        nStart = pVertex->nPosX;
+        nEnd = pEndVertex->nPosX;
+      }
 
-            pNewVertex->pNext = pEdgeVertex->pNext;
-            pEdgeVertex->pNext = pNewVertex;
-          }
+      if (nFirst * nSign <= nStart * nSign) {
+        if (nSecond * nSign < nStart * nSign) {
+          continue;
         }
-      } else if (!(nEdgeMax - nAnchorPos * nEdgeVtxPos) || nAnchorPos * nEdgeVtxPos > nEdgeMax) {
-        pNewVertex = D2_NEW_POOL_AT(pMemory, D2DrlgVertexStrc, ".\\DRLG\\DrlgVer.cpp", 0x13);
-        memset(pNewVertex, 0, sizeof(*pNewVertex));
-        pNewVertex->nDirection = nDirection;
-        if (bHasGap) {
-          pNewVertex->nPosX = pEdgeVertex->nPosX;
-          pNewVertex->nPosY = nCoordMin;
+      } else {
+        if (nFirst * nSign > nEnd * nSign) {
+          continue;
+        }
+
+        D2DrlgVertexStrc* pNewVertex = DRLGVER_AllocVertex(pMemory, nDirection);
+        if (bAlongY) {
+          pNewVertex->nPosX = pVertex->nPosX;
+          pNewVertex->nPosY = nFirst;
         } else {
-          pNewVertex->nPosY = pEdgeVertex->nPosY;
-          pNewVertex->nPosX = nCoordMin;
+          pNewVertex->nPosY = pVertex->nPosY;
+          pNewVertex->nPosX = nFirst;
         }
-
-        pNewVertex->pNext = pEdgeVertex->pNext;
-        pEdgeVertex->pNext = pNewVertex;
-        pEdgeVertex = pNewVertex;
-        goto mark_edge_and_split_end;
+        pNewVertex->pNext = pVertex->pNext;
+        pVertex->pNext = pNewVertex;
+        pVertex = pNewVertex;
       }
 
-      pDrlgRoomData = pDrlgRoomData->pNext;
-      if (!pDrlgRoomData) {
-        return nullptr;
+      DRLGVER_SetVertexFlags(pVertex, pDrlgRoomData->bIsDrlgTypePresetArea);
+      if (nSecond * nSign < nEnd * nSign) {
+        D2DrlgVertexStrc* pNewVertex = DRLGVER_AllocVertex(pMemory, nDirection);
+        if (bAlongY) {
+          pNewVertex->nPosX = pVertex->nPosX;
+          pNewVertex->nPosY = nSecond;
+        } else {
+          pNewVertex->nPosY = pVertex->nPosY;
+          pNewVertex->nPosX = nSecond;
+        }
+        pNewVertex->pNext = pVertex->pNext;
+        pVertex->pNext = pNewVertex;
       }
-    } while (true);
+    }
 }
 
 // Moves every vertex of the ring starting at pFirstVertex into room-relative coordinates.
