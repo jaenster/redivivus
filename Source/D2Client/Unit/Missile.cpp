@@ -4059,53 +4059,15 @@ int32_t __fastcall MISSILE_CltHitFn43_HfFragment2(D2UnitStrc * pUnit, D2UnitStrc
 
 // Spawns a fixed ring of 14 fragment missiles (MISSILE_Hffragment1) radiating outward from a parent missile unit, used by the Frozen Orb / Hydra-style ring-burst effect. Uses a hardcoded table of 14 (dx, dy) offset pairs to define the ring geometry; computes per-fragment travel distance via Manhattan-distance approximation to set nTotalFrames proportional to pTxtMissiles->Range. After spawning each fragment, sets its target X (from nParam) and a seeded random target Y offset (+/-11 frames) for spread. Iterates all 14 slots regardless of spawn failures.
 static void __stdcall MISSILE_CreateCircularRing(D2UnitStrc * pUnit, int32_t nTargetX) {
-    D2UnitStrc* pFragMissile;
-    int nAbsOffY;
-    int nAbsOffX;
-    D2SkillArgStrc sSkillArg;
-    int32_t aRingOffsetY[14];
-    int32_t aRingOffsetX[14];
-    D2MissilesTxt* pRingMissileTxt;
-    uint32_t newSeed;
-    if (D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize <= 0x176) {
-      pRingMissileTxt = 0;
-    } else {
-      pRingMissileTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + 0x176;
-    }
-
-    aRingOffsetX[6] = 5;
-    aRingOffsetX[9] = 5;
-    aRingOffsetX[0xd] = 6;
-    aRingOffsetY[0] = 6;
-    aRingOffsetY[0xc] = 5;
-    aRingOffsetX[0] = -4;
-    aRingOffsetX[1] = 2;
-    aRingOffsetX[2] = 4;
-    aRingOffsetX[3] = -3;
-    aRingOffsetX[4] = -2;
-    aRingOffsetX[5] = 3;
-    aRingOffsetX[7] = -3;
-    aRingOffsetX[8] = -5;
-    aRingOffsetX[10] = -6;
-    aRingOffsetX[0xb] = -1;
-    aRingOffsetX[0xc] = 0;
-    aRingOffsetY[1] = 4;
-    aRingOffsetY[2] = -4;
-    aRingOffsetY[3] = -2;
-    aRingOffsetY[4] = 1;
-    aRingOffsetY[5] = 7;
-    aRingOffsetY[6] = 0;
-    aRingOffsetY[7] = 3;
-    aRingOffsetY[8] = -4;
-    aRingOffsetY[9] = -3;
-    aRingOffsetY[10] = 4;
-    aRingOffsetY[0xb] = -5;
-    aRingOffsetY[0xd] = -3;
+    D2MissilesTxt* pRingMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(MISSILE_Hffragment1);
+    int32_t aRingOffsetX[14] = { -4, 2, 4, -3, -2, 3, 5, -3, -5, 5, -6, -1, 0, 6 };
+    int32_t aRingOffsetY[14] = { 6, 4, -4, -2, 1, 7, 0, 3, -4, -3, 4, -5, 5, -3 };
     D2UnitStrc* pOwnerUnit = CUnit::MISSILE_GetOwnerUnit(pUnit);
     if (!pOwnerUnit) {
       return;
     }
 
+    D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x8102;
     sSkillArg.nMissileTxtNo = MISSILE_Hffragment1;
@@ -4113,37 +4075,26 @@ static void __stdcall MISSILE_CreateCircularRing(D2UnitStrc * pUnit, int32_t nTa
     sSkillArg.pMissile = pUnit;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-    int32_t nRingByteOfs = 0;
-    do {
+    for (int i = 0; i < 14; i++) {
+      int nOffsetX = aRingOffsetX[i];
+      int nOffsetY = aRingOffsetY[i];
+      sSkillArg.nUnitX = nOffsetX;
+      sSkillArg.nUnitY = nOffsetY;
+      int nAbsX = nOffsetX < 0 ? -nOffsetX : nOffsetX;
+      int nAbsY = nOffsetY < 0 ? -nOffsetY : nOffsetY;
       int nDist;
-      sSkillArg.nUnitX = aRingOffsetX[nRingByteOfs];
-      sSkillArg.nUnitY = aRingOffsetY[nRingByteOfs];
-      nAbsOffX = sSkillArg.nUnitX;
-      if (sSkillArg.nUnitX < 0) {
-        nAbsOffX = -sSkillArg.nUnitX;
+      if (nOffsetX >= nOffsetY) {
+        nDist = (nAbsX + 2 * nAbsY) >> 1;
+      } else {
+        nDist = (nAbsY + 2 * nAbsX) >> 1;
       }
-
-      nAbsOffY = sSkillArg.nUnitY;
-      if (sSkillArg.nUnitY < 0) {
-        nAbsOffY = -sSkillArg.nUnitY;
-      }
-
-      nDist = nAbsOffX + nAbsOffY * 2;
-      if (sSkillArg.nUnitX < sSkillArg.nUnitY) {
-        nDist = nAbsOffY + nAbsOffX * 2;
-      }
-
-      sSkillArg.nTotalFrames = (int)pRingMissileTxt->Range * (nDist >> 1) / 6;
-      pFragMissile = Missile::MakeMissile(&sSkillArg);
+      sSkillArg.nTotalFrames = pRingMissileTxt->Range * nDist / 6;
+      D2UnitStrc* pFragMissile = Missile::MakeMissile(&sSkillArg);
       if (pFragMissile) {
         D2Common::Units::Missile::SetTargetX(pFragMissile, nTargetX);
-        newSeed = D2_SeedRoll(&pUnit->sSeed);
-        nAbsOffX = (int)((uint64_t)newSeed * 0xd41d41d5 >> 0x20);
-        D2Common::Units::Missile::SetTargetY(pFragMissile, newSeed + ((newSeed - nAbsOffX >> 1) + nAbsOffX >> 5) * -0x23 + 10);
+        D2Common::Units::Missile::SetTargetY(pFragMissile, D2_SeedRoll(&pUnit->sSeed) % 35 + 10);
       }
-
-      nRingByteOfs++;
-    } while (nRingByteOfs < 14);
+    }
 }
 
 // Body continues at 004d1be4, the JZ target of 004d1bdb - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'MISSILE_CreateMultiFromSeed'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
