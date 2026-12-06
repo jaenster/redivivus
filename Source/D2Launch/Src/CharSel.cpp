@@ -124,6 +124,12 @@ static BOOL CHARSEL_FindRealmByName(char * szText) {
     }
 }
 
+// Forwards to MAINMENU_FreeRealmList. 00437a60 is a lone jump to it with no callers; the Mac has
+// no counterpart.
+void Unreferenced_00437a60() {
+    MainMenus::MAINMENU_FreeRealmList();
+}
+
 // Looks up SStrHash(szName, 0, 0) in the gpRealmCharListCache list (entry +0 hash, +4 value, +8 expiry tick, +0xc next) and returns the cached data copy (entry +4, as stored by CHARSEL_CacheRealmData) of the first entry whose hash matches and whose expiry tick is >= GetTickCount(); 0 if none.
 // Provenance: asm 00437a70..00437aa8; unreferenced in 1.14d.
 // 1.14d mac: 002bc7d4
