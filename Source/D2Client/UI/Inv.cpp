@@ -4628,7 +4628,7 @@ static BOOL INV_IsMouseOverStashCloseBtn(int32_t nMouseX, int32_t nMouseY) {
 }
 
 // 1.14d mac: 000b8c52
-static BOOL INV_IsMouseOverStashGoldBtn(int32_t nMouseY, int32_t nMouseX) {
+static BOOL INV_IsMouseOverStashGoldBtn(int32_t nMouseX, int32_t nMouseY) {
     int nBtnBound;
     BOOL bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
     if (!bIsExpansion) {
@@ -4730,7 +4730,7 @@ void __stdcall INV_HandleStashLeftClick(D2UIMouseMsgStrc * pMsg) {
     }
 
     test_stash_buttons:
-    nHitTest = INV_IsMouseOverStashGoldBtn(uMouseY, uMouseX);
+    nHitTest = INV_IsMouseOverStashGoldBtn(uMouseX, uMouseY);
     if (nHitTest) {
       if (gbInvStashPageOpen) {
         gbInvStashPageOpen = 0;
@@ -9258,100 +9258,109 @@ void __stdcall INPUT_TradeScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
 // Input handler for stash left-click. Maps mouse coords to stash grid, calls INV_HandleStashLeftClick. Clears gbInventoryDragInProgress on cancel, sets on drag start. Handles page switching.
 // 1.14d mac: 000b88d2
 void __stdcall INPUT_StashLeftClick(D2UIMouseMsgStrc * pMsg) {
-    BOOL bInRange;
     if (g_nCurrentInventoryPage != 0xc && g_nCurrentInventoryPage != 0xd) {
       return;
     }
 
-    int32_t nY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    int32_t nX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+    const int32_t nY = pMsg->uLParam.sMousePos.nMouseY;
+    const int32_t nX = pMsg->uLParam.sMousePos.nMouseX;
     gnInvMouseX = nX;
     gnInvMouseY = nY;
-    uint32_t bBeltHover = Panel::PANEL_GetBeltSlotHoverFlag();
-    if ((!bBeltHover || (bInRange = Panel::PANEL_CalculateBeltSlotIndex(pMsg) , !bInRange)) && INV_IsMouseOverCloseButton(nX, nY)) {
+    if ((!Panel::PANEL_GetBeltSlotHoverFlag() || !Panel::PANEL_CalculateBeltSlotIndex(pMsg)) && INV_IsMouseOverCloseButton(nX, nY)) {
       gbInvPanelButtonPressed = 1;
-    } else {
-      bInRange = INV_IsMouseOverStashCloseBtn(nX, nY);
-      if (bInRange) {
-        gnInvStashGold = 1;
-      } else {
-        bInRange = INV_IsMouseOverStashGoldBtn(nY, nX);
-        if (!bInRange) {
-          bInRange = Panel::PANEL_CalculateBeltSlotIndex(pMsg);
-          if (bInRange == 1) {
-            gnInvStashGold = 0;
-            gbTradeConfirmationPending = 0;
-            gShopTradeUIState = 0;
-            gbInvStashPageOpen = 0;
-          } else {
-            bInRange = IsInInventoryScreenRange(nX, nY);
-            if (!bInRange && (bInRange = IsInBankPageScreenRange(nX, nY) , !bInRange)) {
-              bInRange = INV_IsMouseOverGoldButton(nX, nY);
-              if (bInRange) {
-                gnInvInventoryGold = 1;
-                gbInventoryDragInProgress = 0;
-                gbTradeConfirmationPending = 0;
-                gShopTradeUIState = 0;
-                gbInvStashPageOpen = 0;
-                pMsg->bHandled = 1;
-                pMsg->dwResult = 0;
-                Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
-                Storm::SMsgBreakHandlerChain(pMsg);
-              } else {
-                bInRange = INV_IsMouseOverStashCloseBtn(nX, nY);
-                if (bInRange) {
-                  gnInvStashGold = 1;
-                  gbInventoryDragInProgress = 0;
-                  gbTradeConfirmationPending = 0;
-                  gShopTradeUIState = 0;
-                  gbInvStashPageOpen = 0;
-                  pMsg->bHandled = 1;
-                  pMsg->dwResult = 0;
-                  Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
-                  Storm::SMsgBreakHandlerChain(pMsg);
-                  gbInvStashDepositClicked = 0;
-                  return;
-                }
-
-                bInRange = IsInBankPageScreenRangeOpenTop(nX, nY);
-                if (bInRange) {
-                  gnInvStashGold = 0;
-                  gbInventoryDragInProgress = 0;
-                  gbTradeConfirmationPending = 0;
-                  gShopTradeUIState = 0;
-                  gbInvStashPageOpen = 0;
-                  gbInvStashDepositClicked = 0;
-                  pMsg->bHandled = 1;
-                  pMsg->dwResult = 0;
-                  Storm::SMsgBreakHandlerChain(pMsg);
-                  return;
-                }
-
-                INV_HandleHighResDropClick(nY, pMsg, nX);
-              }
-            } else {
-              ClickItemHandler(pMsg);
-              pMsg->bHandled = 1;
-              pMsg->dwResult = 0;
-              Storm::SMsgBreakHandlerChain(pMsg);
-            }
-          }
-
-          gbInvStashDepositClicked = 0;
-          gbInventoryDragInProgress = 0;
-          return;
-        }
-
-        gbInvStashDepositClicked = 1;
-        gbInvStashPageOpen = 1;
-        gShopTradeUIState = 1;
-      }
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Storm::SMsgBreakHandlerChain(pMsg);
+      return;
     }
-
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
-    Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
-    Storm::SMsgBreakHandlerChain(pMsg);
+    if (INV_IsMouseOverStashCloseBtn(nX, nY)) {
+      gnInvStashGold = 1;
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Storm::SMsgBreakHandlerChain(pMsg);
+      return;
+    }
+    if (INV_IsMouseOverStashGoldBtn(nX, nY)) {
+      gbInvStashDepositClicked = 1;
+      gbInvStashPageOpen = 1;
+      gShopTradeUIState = 1;
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Storm::SMsgBreakHandlerChain(pMsg);
+      return;
+    }
+    if (Panel::PANEL_CalculateBeltSlotIndex(pMsg) == 1) {
+      gnInvStashGold = 0;
+      gbTradeConfirmationPending = 0;
+      gShopTradeUIState = 0;
+      gbInvStashPageOpen = 0;
+      gbInventoryDragInProgress = 0;
+      gbInvStashDepositClicked = 0;
+      return;
+    }
+    if (IsInInventoryScreenRange(nX, nY)) {
+      ClickItemHandler(pMsg);
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Storm::SMsgBreakHandlerChain(pMsg);
+      gbInventoryDragInProgress = 0;
+      gbInvStashDepositClicked = 0;
+      return;
+    }
+    if (IsInBankPageScreenRange(nX, nY)) {
+      ClickItemHandler(pMsg);
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Storm::SMsgBreakHandlerChain(pMsg);
+      gbInventoryDragInProgress = 0;
+      gbInvStashDepositClicked = 0;
+      return;
+    }
+    if (INV_IsMouseOverGoldButton(nX, nY)) {
+      gnInvInventoryGold = 1;
+      gbInventoryDragInProgress = 0;
+      gbTradeConfirmationPending = 0;
+      gShopTradeUIState = 0;
+      gbInvStashPageOpen = 0;
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Storm::SMsgBreakHandlerChain(pMsg);
+      gbInventoryDragInProgress = 0;
+      gbInvStashDepositClicked = 0;
+      return;
+    }
+    if (INV_IsMouseOverStashCloseBtn(nX, nY)) {
+      gnInvStashGold = 1;
+      gbInventoryDragInProgress = 0;
+      gbTradeConfirmationPending = 0;
+      gShopTradeUIState = 0;
+      gbInvStashPageOpen = 0;
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Storm::SMsgBreakHandlerChain(pMsg);
+      gbInvStashDepositClicked = 0;
+      return;
+    }
+    if (IsInBankPageScreenRangeOpenTop(nX, nY)) {
+      gnInvStashGold = 0;
+      gbInventoryDragInProgress = 0;
+      gbTradeConfirmationPending = 0;
+      gShopTradeUIState = 0;
+      gbInvStashPageOpen = 0;
+      gbInvStashDepositClicked = 0;
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Storm::SMsgBreakHandlerChain(pMsg);
+      return;
+    }
+    INV_HandleHighResDropClick(nY, pMsg, nX);
+    gbInventoryDragInProgress = 0;
+    gbInvStashDepositClicked = 0;
 }
 
 // 1.14d mac: 000b903d
