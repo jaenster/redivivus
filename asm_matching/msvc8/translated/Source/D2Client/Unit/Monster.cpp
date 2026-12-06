@@ -509,70 +509,49 @@ static void MONSTER_SpawnRandomAttachedMissile(D2UnitStrc * pUnit) {
 // Performs class-ID-specific post-spawn setup for special/unique monsters. Handles: gnMonsterSpecialType pointer (0x96), collision-pattern reset for large monsters (0x9d/0x9e/0x13f), player targeting/facing (0x14b), BladeCreeper missile cast with owner assignment (0x19d), random attached missile (0x1f1/0x1f2/499/500), Baal teleport missile (0x23a), and random direction seeded from player RNG (0x158).
 // 1.14d mac: 001188c5
 static void MONSTER_InitSpecialMonster(D2UnitStrc * pUnit, int32_t nClassId) {
-    D2UnitStrc* pTargetUnit;
-    eD2Skills eSkill;
-    int32_t nMissileLevel;
-    D2DynamicPathStrc* pDynamicPath;
-    if (nClassId <= 0x158) {
-      uint32_t DVar1;
-      if (nClassId == 0x158) {
-        pTargetUnit = Player::GetPlayerUnit_UI();
-        DVar1 = D2_SeedRoll(&pTargetUnit->sSeed);
-        pDynamicPath = pUnit->pPath.pDynamicPath;
-        D2Common::PATH::DynamicPath::SetUnsetFlags0x40(pDynamicPath, 1);
-        D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pDynamicPath, (uint8_t)DVar1 & 0x3f);
-        D2Common::PATH::DynamicPath::SetUnsetFlags0x40(pDynamicPath, 0);
-        return;
-      }
-
-      switch (nClassId) {
-        case 0x14b:
-          pTargetUnit = Player::GetPlayerUnit_UI();
-        if (pTargetUnit) {
-          D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTargetUnit);
+    switch (nClassId) {
+      case MonsterUnitKaelan: {
+        D2UnitStrc* pPlayer = Player::GetPlayerUnit_UI();
+        if (pPlayer) {
+          D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pPlayer);
           CUnit::FaceTarget(pUnit, 0);
-          return;
         }
-
         break;
-        case 0x9d:
-
-        case 0x9e:
-
-        case 0x13f:
-          D2Common::PATH::DynamicPath::PATH_SetUnitCollisionPattern(pUnit, 5);
+      }
+      case 0x9d:
+      case 0x9e:
+      case 0x13f:
+        D2Common::PATH::DynamicPath::PATH_SetUnitCollisionPattern(pUnit, 5);
         D2Common::PATH::DynamicPath::PATH_SetMoveTestCollisionMask(pUnit->pPath.pDynamicPath, 0);
-        return;
-        case 0x96:
-          UI::npcmenu::gnMonsterSpecialType = (uint32_t)(uintptr_t)pUnit;
-        return;
-      }
-    } else {
-      switch (nClassId) {
-        case 0x1f1:
-
-        case 0x1f2:
-
-        case 499:
-
-        case 500:
-          MONSTER_SpawnRandomAttachedMissile(pUnit);
-        return;
-        case 0x19d:
-          nMissileLevel = 1;
-        eSkill = SKILL_Attack;
-        pTargetUnit = Missile::CastAttack(pUnit, MISSILE_BladeCreeper, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSkill, nMissileLevel);
-        if (pTargetUnit) {
-          D2Common::Units::StoreOwner(pTargetUnit, pUnit);
-          return;
-        }
-
         break;
-        case 0x23a:
-          nMissileLevel = 1;
-        eSkill = SKILL_Attack;
-        Missile::CastAttack(pUnit, MISSILE_Baalteleport, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSkill, nMissileLevel);
+      case MonsterUnitKashya:
+        UI::npcmenu::gnMonsterSpecialType = (uint32_t)(uintptr_t)pUnit;
+        break;
+      case 0x158: {
+        D2UnitStrc* pPlayer = Player::GetPlayerUnit_UI();
+        uint8_t nDirection = D2_SeedRoll(&pPlayer->sSeed) & 0x3f;
+        D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
+        D2Common::PATH::DynamicPath::SetUnsetFlags0x40(pDynamicPath, 1);
+        D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pDynamicPath, nDirection);
+        D2Common::PATH::DynamicPath::SetUnsetFlags0x40(pDynamicPath, 0);
+        break;
       }
+      case MonsterUnitCatapultS:
+      case MonsterUnitCatapultE:
+      case MonsterUnitCatapultSiege:
+      case MonsterUnitCatapultW:
+        MONSTER_SpawnRandomAttachedMissile(pUnit);
+        break;
+      case MonsterUnitCreeper: {
+        D2UnitStrc* pMissile = Missile::CastAttack(pUnit, MISSILE_BladeCreeper, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), SKILL_Attack, 1);
+        if (pMissile) {
+          D2Common::Units::StoreOwner(pMissile, pUnit);
+        }
+        break;
+      }
+      case MonsterUnitClone:
+        Missile::CastAttack(pUnit, MISSILE_Baalteleport, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), SKILL_Attack, 1);
+        break;
     }
 }
 

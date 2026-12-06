@@ -36,6 +36,7 @@
 #include "Source/D2Client/UI/Panel.data.h"
 #include "Source/D2Client/UI/Party.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1357,65 +1358,37 @@ static int32_t __stdcall PANEL_GetBeltBoxAtPoint(int32_t nMouseY, int32_t nMouse
 
 // 1.14d mac: 000d2683
 static void __stdcall ClickBelt(D2InventoryStrc * pInventory, int32_t nMouseX, int32_t nMouseY) {
-    BOOL BVar1;
-    uint8_t nPacketId;
-    int32_t nSoundArg1;
-    int32_t nSoundArg3;
-    uint32_t nBeltSlot;
-    nBeltSlot = PANEL_GetBeltBoxAtPoint(nMouseY, nMouseX);
+    int32_t nBeltSlot = PANEL_GetBeltBoxAtPoint(nMouseY, nMouseX);
     if (nBeltSlot == -1) {
       return;
     }
 
-    D2UnitStrc* pCursorItem_lcl;
-    pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-    D2UnitStrc* pBeltItem;
-    pBeltItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemInBeltSlot(pInventory, nBeltSlot);
-    int nItemType;
-    nItemType = Cursor::GetItemType();
-    if (nItemType == 6) {
+    D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
+    D2UnitStrc* pBeltItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemInBeltSlot(pInventory, nBeltSlot);
+    if (Cursor::GetItemType() == 6) {
       return;
     }
-    if (!pCursorItem_lcl || (nSoundArg1 = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_beltable(pCursorItem_lcl) , !nSoundArg1)) {
-      if (!pBeltItem) {
-        return;
-      }
-      if (pCursorItem_lcl) {
-        return;
+
+    if (pCursorItem && D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_beltable(pCursorItem)) {
+      BOOL bUninterruptable = UNIT::PlayerIsUnInterruptable(pCursorItem);
+      if (pBeltItem) {
+        if (!bUninterruptable) {
+          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x25, pCursorItem->nUnitGUID, D2Common::Units::GetGUIDInline(pBeltItem));
+          UNIT::ITEM_RemoveClientSide(pCursorItem);
+        }
+      } else if (!bUninterruptable) {
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x23, pCursorItem->nUnitGUID, (uint16_t)nBeltSlot);
+        UNIT::ITEM_RemoveClientSide(pCursorItem);
       }
 
-      BVar1 = UNIT::PlayerIsUnInterruptable(pBeltItem);
-      if (BVar1) {
-        return;
-      }
+      Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pCursorItem), nullptr, 0, 0, 0);
+      return;
+    }
 
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x24, pBeltItem->nUnitGUID);
+    if (pBeltItem && !pCursorItem && !UNIT::PlayerIsUnInterruptable(pBeltItem)) {
+      GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x24, D2Common::Units::GetGUIDInline(pBeltItem));
       UNIT::ITEM_RemoveClientSide(pBeltItem);
-      return;
     }
-
-    BVar1 = UNIT::PlayerIsUnInterruptable(pCursorItem_lcl);
-    if (pBeltItem) {
-      if (BVar1) {
-        goto play_item_sound;
-      }
-
-      nBeltSlot = pBeltItem->nUnitGUID;
-      nPacketId = 0x25;
-    } else {
-      if (BVar1) {
-        goto play_item_sound;
-      }
-
-      nBeltSlot &= 0xffff;
-      nPacketId = 0x23;
-    }
-
-    GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(nPacketId, pCursorItem_lcl->nUnitGUID, nBeltSlot);
-    UNIT::ITEM_RemoveClientSide(pCursorItem_lcl);
-    play_item_sound:
-    nSoundArg3 = 0;
-    Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pCursorItem_lcl), nullptr, 0, 0, nSoundArg3);
 }
 
 // 1.14d mac: 000d28f7
