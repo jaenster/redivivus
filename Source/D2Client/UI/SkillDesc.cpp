@@ -2835,7 +2835,9 @@ static void __stdcall SKILLDESC_DescLineD_AppendDuration(uint16_t * wszText, int
 }
 
 // 1.14d mac: 000e1644
-static BOOL __stdcall DamgeTypeToText(uint16_t * wszText, int32_t nMinDamage, int32_t nMaxDamage, int32_t eDamageType, uint16_t wDmgTypeStringId) {
+// Inline: SKILLDESC_DescLine29_FormatMonster and SKILLDESC_DescLineE_PerLevelBonus expand it, five other
+// callers call the out-of-line copy.
+static inline BOOL __stdcall DamgeTypeToText(uint16_t * wszText, int32_t nMinDamage, int32_t nMaxDamage, int32_t eDamageType, uint16_t wDmgTypeStringId) {
     uint16_t wszNumBuf[32];
     char szFormattedA[32];
     for (int iFill = 0; iFill < 32; iFill++) {
@@ -3372,47 +3374,20 @@ static BOOL __stdcall SKILLDESC_DescLine27_SkillElemCalc(D2UnitStrc * pUnit, uin
 }
 
 BOOL __stdcall SKILLDESC_DescLine29_FormatMonster(uint16_t * wszText, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nMaxDmgBonus) {
-    BOOL bSingleValue;
-    D2MonStatsInitStrc sMonStats;
-    char szFormattedA[32];
-    uint16_t wszFormattedW[32];
-    int nMaxDmgResult = (int)pSkillsTxt->summon;
-    D2MonStatsTxt* pMonStatsTxt = nMaxDmgResult >= 0 && nMaxDmgResult < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMaxDmgResult : nullptr;
+    int nMonStatsId = (int)pSkillsTxt->summon;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
 
-    uint8_t bVar1 = GAME::Game::GetDificulity();
-    uint32_t nDifficultyIdx = (uint32_t)bVar1;
+    D2MonStatsInitStrc sMonStats;
+    int nDifficulty = GAME::Game::GetDificulity();
     memset(&sMonStats, 0, sizeof(sMonStats));
-    int nTxtMonCount = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
-    D2MonStatsInitStrc* pnScaledStats = &sMonStats;
-    uint32_t nStatCount = 8;
-    nMaxDmgResult = (int)pMonStatsTxt->aLevel[nDifficultyIdx];
-    D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats(nTxtMonCount <= 0x124 ? -1 : 0x124, GAME::Game::GAMEDATA_GetLadderOrGameType(), nDifficultyIdx, nMaxDmgResult, nStatCount, pnScaledStats);
-    nMaxDmgResult = sMonStats.nA1MinD + nSkillLevel;
-    nTxtMonCount = sMonStats.nA1MaxD + nMaxDmgBonus;
-    for (int iFill = 0; iFill < 32; iFill++) {
-      wszFormattedW[iFill] = L'\0';
-    }
-
-    uint16_t nStringIndex = GetDamageTypeLocale((uint32_t)pSkillsTxt->EType);
-    if (!nStringIndex) {
-      return 0;
-    }
-    bSingleValue = !nMaxDmgResult ? !nTxtMonCount : nMaxDmgResult == nTxtMonCount;
-    if (!bSingleValue) {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormattedA, "%d-%d", nMaxDmgResult, nTxtMonCount);
-    } else {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormattedA, "%d", nMaxDmgResult);
-    }
-
-    D2Lang::UTF8_ConvertToWideChar(wszFormattedW, szFormattedA, 0x20);
-    uint16_t* pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(nStringIndex);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pLocalStr);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszFormattedW);
-    pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pLocalStr);
+    int nMonsterId = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x124 ? -1 : 0x124;
+    D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats(nMonsterId, GAME::Game::GAMEDATA_GetLadderOrGameType(), nDifficulty, pMonStatsTxt->aLevel[nDifficulty], 8, &sMonStats);
+    int nMin = sMonStats.nA1MinD + nSkillLevel;
+    int nMax = sMonStats.nA1MaxD + nMaxDmgBonus;
+    DamgeTypeToText(wszText, nMin, nMax, pSkillsTxt->EType, 0);
     return 1;
 }
 
@@ -3874,48 +3849,14 @@ static uint32_t __fastcall SKILLDESC_DescLineB_SignedFormat(int32_t nSkillLevel,
     return 0;
 }
 
-static int __stdcall SKILLDESC_DescLineE_PerLevelBonus(int32_t nSkillId, D2UnitStrc * pUnit, uint16_t * wszText, int32_t nSkillLevel, D2SkillsTxt * pSkillsTxt) {
-    bool bMinEqualsMax;
-    uint16_t wszDamageRange[32];
-    char szDamageRange[32];
-    int32_t nSynergyBonus = D2Common::Skills::SKILLS_GetElementalLength(pUnit, nSkillId, nSkillLevel, 0);
-    int32_t nDamage = D2Common::Skills::SERVER_MinDamage(pUnit, nSkillId, nSkillLevel, 1);
-    int nMinDamage = nDamage * nSynergyBonus >> 8;
-    nDamage = D2Common::Skills::SERVER_MaxDamage(pUnit, nSkillId, nSkillLevel, 1);
-    int nMaxDmgScaled = nDamage * nSynergyBonus >> 8;
-    SKILLDESC_FormatValueWithSign(nSynergyBonus, 0x2b0e, 0, wszText);
-    for (int iFill = 0; iFill < 32; iFill++) {
-      wszDamageRange[iFill] = L'\0';
-    }
-
-    uint16_t nStringIndex = GetDamageTypeLocale((uint32_t)pSkillsTxt->EType);
-    if (nStringIndex) {
-      uint16_t* pWszLocale;
-      if (!nMinDamage) {
-        bMinEqualsMax = false;
-        if (!nMaxDmgScaled) {
-          bMinEqualsMax = true;
-        }
-      } else {
-        bMinEqualsMax = false;
-        if (nMinDamage == nMaxDmgScaled) {
-          bMinEqualsMax = true;
-        }
-      }
-      if (!bMinEqualsMax) {
-        /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szDamageRange, "%d-%d", nMinDamage, nMaxDmgScaled);
-      } else {
-        /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szDamageRange, "%d", nMinDamage);
-      }
-
-      D2Lang::UTF8_ConvertToWideChar(wszDamageRange, szDamageRange, 0x20);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(nStringIndex);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pWszLocale);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszDamageRange);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pWszLocale);
-    }
-
+static int __stdcall SKILLDESC_DescLineE_PerLevelBonus(D2UnitStrc * pUnit, uint16_t * wszText, D2SkillsTxt * pSkillsTxt, int32_t nSkillId, int32_t nSkillLevel) {
+    int32_t nLength = D2Common::Skills::SKILLS_GetElementalLength(pUnit, nSkillId, nSkillLevel, 0);
+    int32_t nMinDamage = D2Common::Skills::SERVER_MinDamage(pUnit, nSkillId, nSkillLevel, 1);
+    int32_t nMaxDamage = D2Common::Skills::SERVER_MaxDamage(pUnit, nSkillId, nSkillLevel, 1);
+    nMinDamage = nMinDamage * nLength >> 8;
+    nMaxDamage = nMaxDamage * nLength >> 8;
+    SKILLDESC_FormatValueWithSign(nLength, 0x2b0e, 0, wszText);
+    DamgeTypeToText(wszText, nMinDamage, nMaxDamage, pSkillsTxt->EType, 0);
     return 1;
 }
 
@@ -4037,7 +3978,7 @@ BOOL __fastcall SKILLDESC_ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOut
         if ((uint16_t)nTextB != 0x1506) {
           D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
         }
-        SKILLDESC_DescLineE_PerLevelBonus(eSkill, pUnit, pwszOutput, nSkillLevel, pSkillsTxt);
+        SKILLDESC_DescLineE_PerLevelBonus(pUnit, pwszOutput, pSkillsTxt, eSkill, nSkillLevel);
         return 1;
       case 15:
         D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
