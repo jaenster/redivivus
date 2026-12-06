@@ -765,103 +765,92 @@ void __fastcall LAUNCHER_DeleteCharacterFiles(D2CharSelStrc * pCharSel, char * s
     } while (hFindFile != (HANDLE)-1);
 }
 
+// The .d2s header of versions 0x47..0x5b, before the 0x5c layout moved its fields. Only the
+// fields the character-select preview reads are named.
+struct D2SaveFileHeaderV47Strc {
+    /* 0x00 */ uint32_t dwHeader;
+    /* 0x04 */ uint32_t dwFileVersion;
+    /* 0x08 */ uint8_t nUnknown08[16];
+    /* 0x18 */ uint16_t wCharacterStatus;
+    /* 0x1A */ uint8_t nUnknown1A[8];
+    /* 0x22 */ uint8_t nPlayerClassId;
+    /* 0x23 */ uint8_t nUnknown23;
+    /* 0x24 */ uint8_t nCharacterLevel;
+    /* 0x25 */ uint8_t nUnknown25;
+    /* 0x26 */ uint8_t abAppearance1[16];
+    /* 0x36 */ uint8_t abAppearance2[16];
+};
+static_assert(offsetof(D2SaveFileHeaderV47Strc, abAppearance2) == 0x36, "the 0x47 .d2s header layout");
+
 // Loads character appearance data from a .d2s save file for display in character selection. Reads up to 8KB from the save file, validates the magic number (0xaa55aa55), extracts equipment and visual data based on save file version (pre-0x5c vs 0x5c-0x60), and writes encoded appearance info to output buffer including class, level, and equipped items. Returns 1 on success, 0 on failure.
 uint32_t __fastcall LAUNCHER_LoadCharacterAppearanceFromD2s(char * szCharacterName, uint8_t * pOutputBuffer) {
-    int i;
-    char* pbEquipSrc;
-    int32_t byOutPlayerClass;
-    uint8_t cPlayerClass;
-    uint8_t* pbWritePtr;
-    uint8_t* pbVisualSrc;
-    D2SaveFileBufferStrc sSaveFile;
-    char szSavePathBuffer[1024];
-    char szFilePath[500];
-    FILE* pFile;
-    uint32_t nLevel;
-    uint8_t* pEquipmentData;
-    uint8_t byCopyTmp;
-    uint32_t dwCopyTmp;
-    uint32_t dwCopyTmp2;
-    uint16_t wCopyTmp;
-    uint32_t nResult;
-    nResult = 0;
-    if (*szCharacterName == '\0') {
+    uint32_t nResult = 0;
+    if (!*szCharacterName) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xe9);
       exit(-1);
     }
 
+    char szSavePathBuffer[1024];
     Fog::Source::SFile::GetAndCreateSavePath(szSavePathBuffer, 0x400);
+    char szFilePath[500];
     sprintf(szFilePath, "%s%s.d2s", szSavePathBuffer, szCharacterName);
-    FILE* pSaveFile;
-    pSaveFile = fopen(szFilePath, "rb");
+    FILE* pSaveFile = fopen(szFilePath, "rb");
     if (!pSaveFile) {
       return 0;
     }
 
-    size_t nBytesRead;
-    nBytesRead = fread(&sSaveFile, 1, 0x2000, pSaveFile);
+    D2SaveFileBufferStrc sSaveFile;
+    size_t nBytesRead = fread(&sSaveFile, 1, sizeof(sSaveFile), pSaveFile);
     if (nBytesRead >= 8 && sSaveFile.sHeader.dwHeader == 0xaa55aa55) {
+      uint8_t nPlayerClass;
+      uint8_t nLevel;
+      uint32_t nStatus;
+      uint8_t* pEquipment = nullptr;
+      uint8_t* pVisual;
       if (sSaveFile.sHeader.dwFileVersion <= 0x5b) {
-        if (nBytesRead < 0x82 || sSaveFile.sHeader.dwFileVersion < 0x47) {
-          goto cleanup;
+        if (nBytesRead >= 0x82 && sSaveFile.sHeader.dwFileVersion >= 0x47) {
+          D2SaveFileHeaderV47Strc* pOldHeader = (D2SaveFileHeaderV47Strc*)&sSaveFile.sHeader;
+          nPlayerClass = pOldHeader->nPlayerClassId;
+          nLevel = pOldHeader->nCharacterLevel;
+          nStatus = pOldHeader->wCharacterStatus;
+          pEquipment = pOldHeader->abAppearance1;
+          pVisual = pOldHeader->abAppearance2;
         }
-
-        pbEquipSrc = (char*)((intptr_t)&sSaveFile.sHeader.dwCharacterStatus + 2);
-        pbVisualSrc = (uint8_t*)((intptr_t)&sSaveFile.sHeader.nTimeEx + 2);
-        cPlayerClass = sSaveFile.sHeader.szCharacterName[0xe];
-        byOutPlayerClass = sSaveFile.sHeader.dwCharacterStatus;
-      } else {
-        if (nBytesRead < 0x14f || sSaveFile.sHeader.dwFileVersion > 0x60) {
-          goto cleanup;
-        }
-
-        pbEquipSrc = sSaveFile.sHeader.pAppearance1;
-        pbVisualSrc = (uint8_t*)sSaveFile.sHeader.pAppearance2;
-        cPlayerClass = sSaveFile.sHeader.nPlayerClassId;
-        byOutPlayerClass = sSaveFile.sHeader.bCharacterLevel;
-        *(uint16_t*)((char*)&sSaveFile.sHeader.szCharacterName + 4) = (uint16_t)sSaveFile.sHeader.dwCharacterStatus;
+      } else if (nBytesRead >= sizeof(sSaveFile.sHeader) && sSaveFile.sHeader.dwFileVersion <= 0x60) {
+        nPlayerClass = sSaveFile.sHeader.nPlayerClassId;
+        nLevel = sSaveFile.sHeader.bCharacterLevel;
+        nStatus = (uint16_t)sSaveFile.sHeader.dwCharacterStatus;
+        pEquipment = (uint8_t*)sSaveFile.sHeader.pAppearance1;
+        pVisual = (uint8_t*)sSaveFile.sHeader.pAppearance2;
       }
 
-      Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pOutputBuffer, 0xe);
-      pbWritePtr = pOutputBuffer + 2;
-      if (*pbEquipSrc == '\0') {
-        i = 0;
-        do {
-          *pbWritePtr = gaNewCharDefaultAppearance[i];
-          i++;
-          pbWritePtr++;
-        } while (i < 0xb);
-      } else {
-        dwCopyTmp = *(uint32_t*)(pbEquipSrc + 4);
-        *(uint32_t*)pbWritePtr = *(uint32_t*)pbEquipSrc;
-        wCopyTmp = *(uint16_t*)(pbEquipSrc + 8);
-        byCopyTmp = pbEquipSrc[10];
-        *(uint32_t*)(pOutputBuffer + 6) = dwCopyTmp;
-        *(uint16_t*)(pOutputBuffer + 10) = wCopyTmp;
-        pOutputBuffer[0xc] = byCopyTmp;
-        pbWritePtr = pOutputBuffer + 0xd;
+      if (pEquipment) {
+        Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pOutputBuffer, 0xe);
+        pOutputBuffer += 2;
+        if (!*pEquipment) {
+          for (int i = 0; i < 11; ++i) {
+            *pOutputBuffer++ = gaNewCharDefaultAppearance[i];
+          }
+        } else {
+          memcpy(pOutputBuffer, pEquipment, 11);
+          pOutputBuffer += 11;
+        }
+        *pOutputBuffer++ = nPlayerClass + 1;
+        memcpy(pOutputBuffer, pVisual, 11);
+        pOutputBuffer += 11;
+        *pOutputBuffer++ = nLevel;
+        Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pOutputBuffer, nStatus);
+        pOutputBuffer += 2;
+        Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pOutputBuffer, 0);
+        pOutputBuffer += 2;
+        *pOutputBuffer++ = 0xff;
+        *pOutputBuffer++ = 0xff;
+        *pOutputBuffer = 0xff;
+        pOutputBuffer[1] = 0;
+        nResult = 1;
       }
-
-      dwCopyTmp = *(uint32_t*)pbVisualSrc;
-      dwCopyTmp2 = *(uint32_t*)(pbVisualSrc + 4);
-      wCopyTmp = *(uint16_t*)(pbVisualSrc + 8);
-      *pbWritePtr = cPlayerClass + 1;
-      *(uint32_t*)(pbWritePtr + 1) = dwCopyTmp;
-      cPlayerClass = pbVisualSrc[10];
-      *(uint32_t*)(pbWritePtr + 5) = dwCopyTmp2;
-      *(uint16_t*)(pbWritePtr + 9) = wCopyTmp;
-      pbWritePtr[0xb] = cPlayerClass;
-      pbWritePtr[0xc] = byOutPlayerClass;
-      Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pbWritePtr + 0xd, (uint32_t)(uint16_t)*(uint16_t*)((char*)&sSaveFile.sHeader.szCharacterName + 4));
-      Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pbWritePtr + 0xf, 0);
-      pbWritePtr[0x11] = 0xff;
-      pbWritePtr[0x12] = 0xff;
-      pbWritePtr[0x13] = 0xff;
-      pbWritePtr[0x14] = 0;
-      nResult = 1;
     }
 
-    cleanup:
     fclose(pSaveFile);
     return nResult;
 }
