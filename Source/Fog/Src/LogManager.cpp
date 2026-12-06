@@ -1430,7 +1430,8 @@ DWORD __stdcall LOGMANAGER_LogWriterThreadProc(void * lpThreadParam) {
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gLogMessageQueueCS);
       pNode = (LogMessage*)((LogList<LogMessage>*)&gLogMessageQueueHead)->m_terminator.Next();
       if (pNode) {
-        pNode->m_link.Unlink();
+        LogLink* pLink = &pNode->m_link; // steer-ok: the original unlinks through its own link pointer (ebx), apart from pNode (esi); the Mac calls STORMLIST_UnlinkNode(pLink)
+        pLink->Unlink();
         gLogMessageQueueCount--;
         gLogMessageQueueTotalBytes -= pNode->nSize;
       }

@@ -1197,14 +1197,20 @@ void __stdcall SaveCharacter() {
       return;
     }
 
+    // The magic and version are read through an 8-byte local copy of the header (as
+    // SERVER_LoadPlayerFromSaveFile does): VC8 keeps the copy in two registers, so both dwords are
+    // loaded before the magic test, as in the original.
+    struct {
+      uint32_t dwMagic;
+      uint32_t dwVersion;
+    } sPrefix;
     uint8_t* pBuffer = D2Game::Save::pRawSaveBuffer;
-    const uint32_t dwMagic = *(uint32_t*)pBuffer;
-    const uint32_t dwVersion = *(uint32_t*)(pBuffer + 4);
-    if (dwMagic != 0xaa55aa55) {
+    memcpy(&sPrefix, pBuffer, sizeof(sPrefix));
+    if (sPrefix.dwMagic != 0xaa55aa55) {
       return;
     }
 
-    if (dwVersion <= 91) {
+    if (sPrefix.dwVersion <= 91) {
       if (nSize < 0x82) {
         return;
       }
