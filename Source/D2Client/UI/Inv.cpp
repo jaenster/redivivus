@@ -4012,110 +4012,78 @@ void __stdcall INV_HandleShopMouseMove(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000b7515
 void __stdcall INV_HandleShopLeftClick(D2UIMouseMsgStrc * pMsg) {
-    BOOL BVar1;
-    int nButtonCount;
-    PD2NpcShopButtonAction pButton;
-    DWORD dwArg6;
-    DWORD dwArg7;
-    DWORD dwMode;
-    DWORD dwSell;
-    int nActionType;
-    uint16_t wButtonSelection;
-    int32_t nMouseX;
-    nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY;
-    nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    BOOL bButtonHandled;
-    bButtonHandled = FALSE;
+    const int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
+    const int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     gbInvPanelButtonPressed = 0;
     gnInvUnusedClearedOnClick = 0;
-    D2UnitStrc* pUnit;
-    pUnit = Cursor::GetCursorItem();
-    if (pUnit) {
+    if (Cursor::GetCursorItem()) {
       pMsg->bHandled = 0;
       return;
     }
-    if (gShopTradeUIState == 1) {
-      int32_t* ppDVar4;
-      if (nMouseX < pNpcInventoryScreenCoordinates.nLeft || nMouseX > pNpcInventoryScreenCoordinates.nRight || nMouseY < gnPanelOffsetY - 0x6d + ScreenSizeY || nMouseY > pNpcInventoryScreenCoordinates.nBottom || (nButtonCount = 0 , gaNpcShopButtonTable[0] <= 0)) {
-        release_buttons:
-        BVar1 = INV_CanReturnToShop();
-        if (BVar1) {
-          pUnit = UNIT::Player::GetPlayerUnit_UI();
-          pUnit = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory);
-          Cursor::ITEM_SetItemOnHand(pUnit);
-        }
-        if (gaNpcShopButtonTable[0] > 0) {
-          ppDVar4 = &gaNpcShopButtons[0].nDrawCallback;
-          nButtonCount = gaNpcShopButtonTable[0];
-          do {
-            if (*ppDVar4 == 1) {
-              *ppDVar4 = 0;
-            }
 
-            ppDVar4 += 5;
-            nButtonCount--;
-          } while (nButtonCount);
-        }
-      } else {
-        pButton = &gaNpcShopButtons[0].nActionType;
-        do {
-          if (((D2NpcShopButtonStrc*)((char*)pButton - 0xa))->nSelectedState == 1 && gnInvMouseX > gnPanelOffsetX + NPCButtonArray[nButtonCount + CurrentNpcButtonSelection * 4] && gnInvMouseX < gnPanelOffsetX + NPCButtonArray[nButtonCount + CurrentNpcButtonSelection * 4] + 0x2d && gnInvMouseY > gnPanelOffsetY - 0x6d + ScreenSizeY && gnInvMouseY < gnPanelOffsetY - 0x41 + ScreenSizeY && ((D2NpcShopButtonStrc*)((char*)pButton - 0xa))->nDrawCallback == 1) {
-            nActionType = ((D2NpcShopButtonStrc*)((char*)pButton - 0xa))->nActionType;
-            if (nActionType == 9) {
+    if (gShopTradeUIState == 1) {
+      BOOL bButtonHandled = FALSE;
+      if (nMouseX >= pNpcInventoryScreenCoordinates.nLeft && nMouseX <= pNpcInventoryScreenCoordinates.nRight && nMouseY >= ScreenSizeY + gnPanelOffsetY - 0x6d && nMouseY <= pNpcInventoryScreenCoordinates.nBottom) {
+        for (int i = 0; i < gaNpcShopButtonTable[0]; ++i) {
+          D2NpcShopButtonStrc* pButton = &gaNpcShopButtons[i];
+          if (pButton->nSelectedState != 1) {
+            continue;
+          }
+
+          if (gnInvMouseX > gnPanelOffsetX + NPCButtonArray[i + CurrentNpcButtonSelection * 4] && gnInvMouseX < gnPanelOffsetX + NPCButtonArray[i + CurrentNpcButtonSelection * 4] + 0x2d && gnInvMouseY > ScreenSizeY + gnPanelOffsetY - 0x6d && gnInvMouseY < ScreenSizeY + gnPanelOffsetY - 0x6d + 0x2c && pButton->nDrawCallback == 1) {
+            if (pButton->nActionType == 9) {
               pMsg->bHandled = 1;
               pMsg->dwResult = 0;
               Storm::SMsgBreakHandlerChain(pMsg);
               gShopTradeUIState = 0;
-              pUnit = UNIT::Player::GetPlayerUnit_UI();
-              pUnit = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory);
-              if (!pUnit) {
+              D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+              if (!D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory)) {
                 Cursor::ITEM_SetItemOnHand(nullptr);
               }
-
               npcmenu::NPCMENU_CloseShopUI();
               gnInvMouseX = 0;
               gnInvMouseY = 0;
               return;
             }
 
-            g_nCurrentInventoryPage = nActionType;
+            g_nCurrentInventoryPage = pButton->nActionType;
             if (TypeOfShopMaybe >= 5) {
               Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x22e0);
               exit(-1);
             }
 
-            wButtonSelection = ((D2NpcShopButtonStrc*)((char*)pButton - 0xa))->wCurrentSelection;
-            if (wButtonSelection == 0xe) {
+            const uint16_t wSelection = pButton->wCurrentSelection;
+            if (wSelection == 0xe) {
               INV_ResetHoverAndContextState();
               bButtonHandled = FALSE;
-            } else if (wButtonSelection == 0xc) {
+            } else if (wSelection == 0xc) {
               INV_ResetHoverAndContextState();
               bButtonHandled = FALSE;
             } else {
               bButtonHandled = TRUE;
-              if (wButtonSelection == 0x12) {
-                dwArg7 = 1;
-                dwArg6 = 1;
-                dwMode = 0;
-                dwSell = 1;
+              if (wSelection == 0x12) {
                 gbInvGambleMode = 1;
-                npcmenu::ShopAction(UNIT::Player::GetPlayerUnit_UI(), nullptr, dwSell, nMouseX, nMouseY, dwMode, dwArg6, dwArg7);
+                npcmenu::ShopAction(UNIT::Player::GetPlayerUnit_UI(), nullptr, 1, nMouseX, nMouseY, 0, 1, 1);
                 gbInvGambleMode = 0;
               } else {
-                Cursor::UI_SetCursorToSpecialIcon(((D2NpcShopButtonStrc*)((char*)pButton - 0xa))->nIconId, 0);
-                gnInvShopButton2 = (uint32_t)((D2NpcShopButtonStrc*)((char*)pButton - 0xa))->wCurrentSelection;
-                gnInvShopButton = nButtonCount;
+                Cursor::UI_SetCursorToSpecialIcon(pButton->nIconId, 0);
+                gnInvShopButton = i;
+                gnInvShopButton2 = pButton->wCurrentSelection;
               }
             }
           }
+        }
+      }
 
-          nButtonCount++;
-          pButton += 5;
-        } while (nButtonCount < gaNpcShopButtonTable[0]);
-
-        if (!bButtonHandled) {
-          goto release_buttons;
+      if (!bButtonHandled) {
+        if (INV_CanReturnToShop()) {
+          D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+          Cursor::ITEM_SetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory));
+        }
+        for (int i = 0; i < gaNpcShopButtonTable[0]; ++i) {
+          if (gaNpcShopButtons[i].nDrawCallback == 1) {
+            gaNpcShopButtons[i].nDrawCallback = 0;
+          }
         }
       }
 
@@ -4125,27 +4093,12 @@ void __stdcall INV_HandleShopLeftClick(D2UIMouseMsgStrc * pMsg) {
       gShopTradeUIState = 0;
     }
 
-    pUnit = UNIT::Player::GetPlayerUnit_UI();
-    D2InventoryStrc* pInventory = pUnit->pInventory;
-    BVar1 = Panel::PANEL_CalculateBeltSlotIndex(pMsg);
-    if (BVar1) {
-      return;
+    D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+    if (!Panel::PANEL_CalculateBeltSlotIndex(pMsg) && !D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory) && INV_IsMouseOverCloseButton(nMouseX, nMouseY)) {
+      D2InventoryStrc* pPlayerInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+      Cursor::ITEM_SetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pPlayerInventory));
+      npcmenu::NPCMENU_CloseShopUI();
     }
-
-    pUnit = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-    if (pUnit) {
-      return;
-    }
-
-    BVar1 = INV_IsMouseOverCloseButton(nMouseX, nMouseY);
-    if (!BVar1) {
-      return;
-    }
-
-    pUnit = UNIT::Player::GetPlayerUnit_UI();
-    pUnit = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory);
-    Cursor::ITEM_SetItemOnHand(pUnit);
-    npcmenu::NPCMENU_CloseShopUI();
 }
 
 // 1.14d mac: 000b78ca
