@@ -1124,7 +1124,6 @@ BOOL __fastcall Skills_SrvDoFunc_140_BaalTentacle(::SGAMEDATA * pGame, D2UnitStr
     uint32_t nOffsetY;
     uint32_t nOffsetX;
     int32_t nBaseX;
-    eD2UnitType eUnitType;
     uint32_t nSpawnYOffset;
     uint64_t uSeedRoll;
     if (!pUnit) {
@@ -1142,47 +1141,9 @@ BOOL __fastcall Skills_SrvDoFunc_140_BaalTentacle(::SGAMEDATA * pGame, D2UnitStr
     D2Common::Monsters::MONSTERS::MONSTER_GetSpawnParameters(pUnit, (int*)&nMonStatsId, &nOffsetX, &nOffsetY, &eSpawnAnimMode, (uint32_t)pGame->nDifficulty, nullptr);
     D2UnitStrc* pSpawnedMinion;
     pSpawnedMinion = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    nBaseX = pSpawnedMinion ? D2Common::Units::GetXPosFromDynamicPathUnitInline(pSpawnedMinion) : D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     int nSpawnY;
-    nSpawnY = 0;
-    if (pSpawnedMinion) {
-      eUnitType = pSpawnedMinion->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nBaseX = pSpawnedMinion->pPath.pStaticPath->nPosX;
-        goto spawn_tentacles_around_center;
-      }
-      if (pSpawnedMinion->pPath.pDynamicPath) {
-        nBaseX = D2Common::PATH::DynamicPath::GetXPos(pSpawnedMinion->pPath.pDynamicPath);
-        goto spawn_tentacles_around_center;
-      }
-    } else {
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nBaseX = pUnit->pPath.pStaticPath->nPosX;
-        goto spawn_tentacles_around_center;
-      }
-      if (pUnit->pPath.pDynamicPath) {
-        nBaseX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-        goto spawn_tentacles_around_center;
-      }
-    }
-
-    nBaseX = 0;
-    spawn_tentacles_around_center:
-    if (!pSpawnedMinion) {
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nSpawnY = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nSpawnY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      }
-    } else {
-      eUnitType = pSpawnedMinion->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nSpawnY = pSpawnedMinion->pPath.pStaticPath->nPosY;
-      } else if (pSpawnedMinion->pPath.pDynamicPath) {
-        nSpawnY = D2Common::PATH::DynamicPath::GetYPos(pSpawnedMinion->pPath.pDynamicPath);
-      }
-    }
+    nSpawnY = pSpawnedMinion ? D2Common::Units::GetYPosFromDynamicPathUnitInline(pSpawnedMinion) : D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     if (nSpawnCount <= 0) {
       return 1;
     }
@@ -1191,9 +1152,10 @@ BOOL __fastcall Skills_SrvDoFunc_140_BaalTentacle(::SGAMEDATA * pGame, D2UnitStr
       D2RoomStrc* pSpawnRoom;
       uSeedRoll = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
       nOffsetX = (int)((uint32_t)uSeedRoll % 0x12) - 9 + nBaseX;
-      sNewSeed = D2_SEED_NEXT_VAL(uSeedRoll);
-      pUnit->sSeed = sNewSeed;
-      nSpawnYOffset = sNewSeed.nSeedLow % 0x12 - 9 + nSpawnY;
+      uSeedRoll = (uint64_t)(uint32_t)uSeedRoll * 0x6ac690c5 + (uSeedRoll >> 32);
+      pUnit->sSeed.nSeedHigh = (uint32_t)(uSeedRoll >> 32);
+      pUnit->sSeed.nSeedLow = (uint32_t)uSeedRoll;
+      nSpawnYOffset = (uint32_t)uSeedRoll % 0x12 - 9 + nSpawnY;
       nOffsetY = nSpawnYOffset;
       pSpawnRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nOffsetX, nSpawnYOffset);
       if (pSpawnRoom) {
