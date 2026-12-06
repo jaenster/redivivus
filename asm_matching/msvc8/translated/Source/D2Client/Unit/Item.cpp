@@ -1086,10 +1086,12 @@ BOOL __fastcall ITEM_UpdateChargedSkillStat(D2UnitStrc * pUnit, int32_t nSkillId
 
         nChargeCount = (int)nMaxCharge <= 0 ? 0 : nMaxCharge;
         if ((int)nChargeCount >= (int)nLevel) {
-          nChargeCount = nLevel;
+          nMaxCharge = nLevel;
+        } else {
+          nMaxCharge = nChargeCount;
         }
 
-        D2Common::Stats::StatsEx::STATLIST_SetStatValueInBaseArraySafe(pStatList, UNITSTAT_item_charged_skill, (nLevel << 8) + (nChargeCount & 0xff), nStatParamPacked, pUnit);
+        D2Common::Stats::StatsEx::STATLIST_SetStatValueInBaseArraySafe(pStatList, UNITSTAT_item_charged_skill, (nLevel << 8) + (nMaxCharge & 0xff), nStatParamPacked, pUnit);
         return 1;
       }
     }
