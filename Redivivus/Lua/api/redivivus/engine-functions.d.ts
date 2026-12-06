@@ -7227,7 +7227,13 @@ export interface NS_D2Common_PATH_DynamicPath<T extends Tier> {
 }
 export interface NS_D2Common_PATH_Path<T extends Tier> {
     readonly "DRLGPATH_AdvanceAlongPathPoints": EngineFunction<(this: void, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined, bSetDirOnWaypoint: number, bForceDirection: number) => number>;
-    readonly "DRLGPATH_CalcDirectionVector": EngineFunction<(this: void, pPoint: P<T, "POINT"> | undefined, pnDirection: P<T, "uint32_t"> | undefined, nFromXfp: number, nFromYfp: number, nToXfp: number, nToYfp: number) => number>;
+    readonly "DRLGPATH_CalcDirectionVector": EngineFunction<(this: void, pPoint: P<T, "POINT"> | undefined, pnDirection: P<T, "uint32_t"> | undefined, tFrom: {
+        x: number;
+        y: number;
+    }, tTo: {
+        x: number;
+        y: number;
+    }) => number>;
     readonly "DRLGPATH_CalcPathDirection": EngineFunction<(this: void, pPoint: P<T, "POINT"> | undefined, pnDirection: P<T, "uint32_t"> | undefined, nFromX: number, nFromY: number) => void>;
     readonly "DRLGPATH_ClearPathPosition": EngineFunction<(this: void, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => void>;
     readonly "DRLGPATH_GetDirectionFromCoords": EngineFunction<(this: void, nX: number, nY: number, nNewX: number, nNewY: number) => number>;
@@ -7251,7 +7257,13 @@ export interface NS_D2Common_PATH_Path<T extends Tier> {
     readonly "PATH_CheckPathCollision": EngineFunction<(this: void, pUnit: U<T> | undefined, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => number>;
     readonly "PATH_CheckPathPointsInRoom": EngineFunction<(this: void, pPath: P<T, "D2DynamicPathStrc"> | undefined) => void>;
     readonly "PATH_ComputeDirectMovementVector": EngineFunction<(this: void, pVelOut: P<T, "int"> | undefined, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => number>;
-    readonly "PATH_ComputeDirectionFromPreciseCoords": EngineFunction<(this: void, nFromXfp: number, nFromYfp: number, nToXfp: number, nToYfp: number) => number>;
+    readonly "PATH_ComputeDirectionFromPreciseCoords": EngineFunction<(this: void, tFrom: {
+        x: number;
+        y: number;
+    }, tTo: {
+        x: number;
+        y: number;
+    }) => number>;
     readonly "PATH_ComputeMovementStep": EngineFunction<(this: void, pNewPos: P<T, "POINT"> | undefined, pnSteps: P<T, "uint32_t"> | undefined, pSkillsTxt: P<T, "D2DynamicPathStrc"> | undefined) => number>;
     readonly "PATH_ExtendPathEndpoint": EngineFunction<(this: void, pPathData: P<T, "D2PathTypeArg"> | undefined) => void>;
     readonly "PATH_GetCollisionMaskAt": EngineFunction<(this: void, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined, pUnit: U<T> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, wPosX: number, wPosY: number) => number>;

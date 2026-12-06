@@ -141,674 +141,163 @@ void __stdcall DRLGPATH_ClearPathPosition(D2DynamicPathStrc * pDynamicPath) {
 
 // Given two 16.16 fixed-point coordinate pairs (from/to), computes a unit direction POINT (pPoint->x/y) and a 0..63 direction index (returned and written to *pnParam). Determines the dominant axis (X vs Y), normalizes the minor/major ratio to a 0..0x7f index, and looks up the vector components and base direction in the gnDrlgPathDirectionX / gaPathCalcDirectionVectorX tables, then applies octant/sign corrections (axis swap, Y-negate, X-negate, +8 rotation) to produce the final 64-direction value. __fastcall. Core direction primitive used by the DRLG path-building routines.
 // 1.14d mac: 001834c5
-int __fastcall DRLGPATH_CalcDirectionVector(POINT * pPoint, uint32_t * pnDirection, uint32_t nFromXfp, uint32_t nFromYfp, uint32_t nToXfp, uint32_t nToYfp) {
+int __fastcall DRLGPATH_CalcDirectionVector(POINT * pPoint, uint32_t * pnDirection, POINT tFrom, POINT tTo) {
     // Static local variables (originally global data)
-    static D2PathDirectionVectorStrc gaPathDirectionVectors[128] = {
-    {
-        /* .nX = */ 0x0,
-        /* .nY = */ 0x1000,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x20,
-        /* .nY = */ 0xfff,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x40,
-        /* .nY = */ 0xfff,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x60,
-        /* .nY = */ 0xffe,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x80,
-        /* .nY = */ 0xffd,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0xa1,
-        /* .nY = */ 0xffc,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0xc1,
-        /* .nY = */ 0xffb,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0xe1,
-        /* .nY = */ 0xff9,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x101,
-        /* .nY = */ 0xff7,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x121,
-        /* .nY = */ 0xff5,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x141,
-        /* .nY = */ 0xff3,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x161,
-        /* .nY = */ 0xff0,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x181,
-        /* .nY = */ 0xfed,
-        /* .nDirIndex = */ 0x0
-    },
-    {
-        /* .nX = */ 0x1a1,
-        /* .nY = */ 0xfea,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x1c0,
-        /* .nY = */ 0xfe7,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x1e0,
-        /* .nY = */ 0xfe3,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x1ff,
-        /* .nY = */ 0xfdf,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x21f,
-        /* .nY = */ 0xfdb,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x23e,
-        /* .nY = */ 0xfd7,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x25e,
-        /* .nY = */ 0xfd2,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x27d,
-        /* .nY = */ 0xfce,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x29c,
-        /* .nY = */ 0xfc9,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x2bb,
-        /* .nY = */ 0xfc3,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x2d9,
-        /* .nY = */ 0xfbe,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x2f8,
-        /* .nY = */ 0xfb8,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x317,
-        /* .nY = */ 0xfb2,
-        /* .nDirIndex = */ 0x1
-    },
-    {
-        /* .nX = */ 0x335,
-        /* .nY = */ 0xfac,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x353,
-        /* .nY = */ 0xfa6,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x371,
-        /* .nY = */ 0xf9f,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x38f,
-        /* .nY = */ 0xf99,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x3ad,
-        /* .nY = */ 0xf92,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x3cb,
-        /* .nY = */ 0xf8b,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x3e8,
-        /* .nY = */ 0xf83,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x406,
-        /* .nY = */ 0xf7c,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x423,
-        /* .nY = */ 0xf74,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x440,
-        /* .nY = */ 0xf6c,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x45d,
-        /* .nY = */ 0xf64,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x479,
-        /* .nY = */ 0xf5c,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x496,
-        /* .nY = */ 0xf54,
-        /* .nDirIndex = */ 0x2
-    },
-    {
-        /* .nX = */ 0x4b2,
-        /* .nY = */ 0xf4b,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x4ce,
-        /* .nY = */ 0xf42,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x4ea,
-        /* .nY = */ 0xf39,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x506,
-        /* .nY = */ 0xf30,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x521,
-        /* .nY = */ 0xf27,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x53c,
-        /* .nY = */ 0xf1e,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x558,
-        /* .nY = */ 0xf14,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x572,
-        /* .nY = */ 0xf0b,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x58d,
-        /* .nY = */ 0xf01,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x5a8,
-        /* .nY = */ 0xef7,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x5c2,
-        /* .nY = */ 0xeed,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x5dc,
-        /* .nY = */ 0xee3,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x5f6,
-        /* .nY = */ 0xed8,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x610,
-        /* .nY = */ 0xece,
-        /* .nDirIndex = */ 0x3
-    },
-    {
-        /* .nX = */ 0x629,
-        /* .nY = */ 0xec4,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x642,
-        /* .nY = */ 0xeb9,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x65b,
-        /* .nY = */ 0xeae,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x674,
-        /* .nY = */ 0xea3,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x68d,
-        /* .nY = */ 0xe98,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x6a5,
-        /* .nY = */ 0xe8d,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x6bd,
-        /* .nY = */ 0xe82,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x6d5,
-        /* .nY = */ 0xe77,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x6ed,
-        /* .nY = */ 0xe6c,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x704,
-        /* .nY = */ 0xe60,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x71c,
-        /* .nY = */ 0xe55,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x733,
-        /* .nY = */ 0xe49,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x74a,
-        /* .nY = */ 0xe3e,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x760,
-        /* .nY = */ 0xe32,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x777,
-        /* .nY = */ 0xe26,
-        /* .nDirIndex = */ 0x4
-    },
-    {
-        /* .nX = */ 0x78d,
-        /* .nY = */ 0xe1a,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x7a3,
-        /* .nY = */ 0xe0f,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x7b9,
-        /* .nY = */ 0xe03,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x7ce,
-        /* .nY = */ 0xdf7,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x7e4,
-        /* .nY = */ 0xdeb,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x7f9,
-        /* .nY = */ 0xddf,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x80e,
-        /* .nY = */ 0xdd3,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x822,
-        /* .nY = */ 0xdc6,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x837,
-        /* .nY = */ 0xdba,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x84b,
-        /* .nY = */ 0xdae,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x85f,
-        /* .nY = */ 0xda2,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x873,
-        /* .nY = */ 0xd96,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x887,
-        /* .nY = */ 0xd89,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x89a,
-        /* .nY = */ 0xd7d,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x8ad,
-        /* .nY = */ 0xd71,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x8c0,
-        /* .nY = */ 0xd64,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x8d3,
-        /* .nY = */ 0xd58,
-        /* .nDirIndex = */ 0x5
-    },
-    {
-        /* .nX = */ 0x8e6,
-        /* .nY = */ 0xd4b,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x8f8,
-        /* .nY = */ 0xd3f,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x90a,
-        /* .nY = */ 0xd33,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x91c,
-        /* .nY = */ 0xd26,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x92e,
-        /* .nY = */ 0xd1a,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x940,
-        /* .nY = */ 0xd0d,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x951,
-        /* .nY = */ 0xd01,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x962,
-        /* .nY = */ 0xcf5,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x973,
-        /* .nY = */ 0xce8,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x984,
-        /* .nY = */ 0xcdc,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x995,
-        /* .nY = */ 0xccf,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x9a5,
-        /* .nY = */ 0xcc3,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x9b6,
-        /* .nY = */ 0xcb7,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x9c6,
-        /* .nY = */ 0xcaa,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x9d6,
-        /* .nY = */ 0xc9e,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x9e5,
-        /* .nY = */ 0xc92,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0x9f5,
-        /* .nY = */ 0xc85,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0xa04,
-        /* .nY = */ 0xc79,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0xa14,
-        /* .nY = */ 0xc6d,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0xa23,
-        /* .nY = */ 0xc61,
-        /* .nDirIndex = */ 0x6
-    },
-    {
-        /* .nX = */ 0xa31,
-        /* .nY = */ 0xc54,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xa40,
-        /* .nY = */ 0xc48,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xa4f,
-        /* .nY = */ 0xc3c,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xa5d,
-        /* .nY = */ 0xc30,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xa6b,
-        /* .nY = */ 0xc24,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xa79,
-        /* .nY = */ 0xc18,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xa87,
-        /* .nY = */ 0xc0c,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xa95,
-        /* .nY = */ 0xc00,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xaa2,
-        /* .nY = */ 0xbf4,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xab0,
-        /* .nY = */ 0xbe8,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xabd,
-        /* .nY = */ 0xbdc,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xaca,
-        /* .nY = */ 0xbd0,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xad7,
-        /* .nY = */ 0xbc4,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xae4,
-        /* .nY = */ 0xbb8,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xaf0,
-        /* .nY = */ 0xbac,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xafd,
-        /* .nY = */ 0xba1,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xb09,
-        /* .nY = */ 0xb95,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xb15,
-        /* .nY = */ 0xb89,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xb21,
-        /* .nY = */ 0xb7e,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xb2d,
-        /* .nY = */ 0xb72,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xb39,
-        /* .nY = */ 0xb67,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xb44,
-        /* .nY = */ 0xb5b,
-        /* .nDirIndex = */ 0x7
-    },
-    {
-        /* .nX = */ 0xb50,
-        /* .nY = */ 0xb50,
-        /* .nDirIndex = */ 0x7
-    }
-}; D2_STATIC_GUARD(gaPathDirectionVectors, "D2Common::PATH::Path::DRLGPATH_CalcDirectionVector::gaPathDirectionVectors");
+    // { x, y, direction } per ratio step
+    static int gaPathDirectionVectors[128 * 3] = {
+      0x0, 0x1000, 0x0,
+      0x20, 0xfff, 0x0,
+      0x40, 0xfff, 0x0,
+      0x60, 0xffe, 0x0,
+      0x80, 0xffd, 0x0,
+      0xa1, 0xffc, 0x0,
+      0xc1, 0xffb, 0x0,
+      0xe1, 0xff9, 0x0,
+      0x101, 0xff7, 0x0,
+      0x121, 0xff5, 0x0,
+      0x141, 0xff3, 0x0,
+      0x161, 0xff0, 0x0,
+      0x181, 0xfed, 0x0,
+      0x1a1, 0xfea, 0x1,
+      0x1c0, 0xfe7, 0x1,
+      0x1e0, 0xfe3, 0x1,
+      0x1ff, 0xfdf, 0x1,
+      0x21f, 0xfdb, 0x1,
+      0x23e, 0xfd7, 0x1,
+      0x25e, 0xfd2, 0x1,
+      0x27d, 0xfce, 0x1,
+      0x29c, 0xfc9, 0x1,
+      0x2bb, 0xfc3, 0x1,
+      0x2d9, 0xfbe, 0x1,
+      0x2f8, 0xfb8, 0x1,
+      0x317, 0xfb2, 0x1,
+      0x335, 0xfac, 0x2,
+      0x353, 0xfa6, 0x2,
+      0x371, 0xf9f, 0x2,
+      0x38f, 0xf99, 0x2,
+      0x3ad, 0xf92, 0x2,
+      0x3cb, 0xf8b, 0x2,
+      0x3e8, 0xf83, 0x2,
+      0x406, 0xf7c, 0x2,
+      0x423, 0xf74, 0x2,
+      0x440, 0xf6c, 0x2,
+      0x45d, 0xf64, 0x2,
+      0x479, 0xf5c, 0x2,
+      0x496, 0xf54, 0x2,
+      0x4b2, 0xf4b, 0x3,
+      0x4ce, 0xf42, 0x3,
+      0x4ea, 0xf39, 0x3,
+      0x506, 0xf30, 0x3,
+      0x521, 0xf27, 0x3,
+      0x53c, 0xf1e, 0x3,
+      0x558, 0xf14, 0x3,
+      0x572, 0xf0b, 0x3,
+      0x58d, 0xf01, 0x3,
+      0x5a8, 0xef7, 0x3,
+      0x5c2, 0xeed, 0x3,
+      0x5dc, 0xee3, 0x3,
+      0x5f6, 0xed8, 0x3,
+      0x610, 0xece, 0x3,
+      0x629, 0xec4, 0x4,
+      0x642, 0xeb9, 0x4,
+      0x65b, 0xeae, 0x4,
+      0x674, 0xea3, 0x4,
+      0x68d, 0xe98, 0x4,
+      0x6a5, 0xe8d, 0x4,
+      0x6bd, 0xe82, 0x4,
+      0x6d5, 0xe77, 0x4,
+      0x6ed, 0xe6c, 0x4,
+      0x704, 0xe60, 0x4,
+      0x71c, 0xe55, 0x4,
+      0x733, 0xe49, 0x4,
+      0x74a, 0xe3e, 0x4,
+      0x760, 0xe32, 0x4,
+      0x777, 0xe26, 0x4,
+      0x78d, 0xe1a, 0x5,
+      0x7a3, 0xe0f, 0x5,
+      0x7b9, 0xe03, 0x5,
+      0x7ce, 0xdf7, 0x5,
+      0x7e4, 0xdeb, 0x5,
+      0x7f9, 0xddf, 0x5,
+      0x80e, 0xdd3, 0x5,
+      0x822, 0xdc6, 0x5,
+      0x837, 0xdba, 0x5,
+      0x84b, 0xdae, 0x5,
+      0x85f, 0xda2, 0x5,
+      0x873, 0xd96, 0x5,
+      0x887, 0xd89, 0x5,
+      0x89a, 0xd7d, 0x5,
+      0x8ad, 0xd71, 0x5,
+      0x8c0, 0xd64, 0x5,
+      0x8d3, 0xd58, 0x5,
+      0x8e6, 0xd4b, 0x6,
+      0x8f8, 0xd3f, 0x6,
+      0x90a, 0xd33, 0x6,
+      0x91c, 0xd26, 0x6,
+      0x92e, 0xd1a, 0x6,
+      0x940, 0xd0d, 0x6,
+      0x951, 0xd01, 0x6,
+      0x962, 0xcf5, 0x6,
+      0x973, 0xce8, 0x6,
+      0x984, 0xcdc, 0x6,
+      0x995, 0xccf, 0x6,
+      0x9a5, 0xcc3, 0x6,
+      0x9b6, 0xcb7, 0x6,
+      0x9c6, 0xcaa, 0x6,
+      0x9d6, 0xc9e, 0x6,
+      0x9e5, 0xc92, 0x6,
+      0x9f5, 0xc85, 0x6,
+      0xa04, 0xc79, 0x6,
+      0xa14, 0xc6d, 0x6,
+      0xa23, 0xc61, 0x6,
+      0xa31, 0xc54, 0x7,
+      0xa40, 0xc48, 0x7,
+      0xa4f, 0xc3c, 0x7,
+      0xa5d, 0xc30, 0x7,
+      0xa6b, 0xc24, 0x7,
+      0xa79, 0xc18, 0x7,
+      0xa87, 0xc0c, 0x7,
+      0xa95, 0xc00, 0x7,
+      0xaa2, 0xbf4, 0x7,
+      0xab0, 0xbe8, 0x7,
+      0xabd, 0xbdc, 0x7,
+      0xaca, 0xbd0, 0x7,
+      0xad7, 0xbc4, 0x7,
+      0xae4, 0xbb8, 0x7,
+      0xaf0, 0xbac, 0x7,
+      0xafd, 0xba1, 0x7,
+      0xb09, 0xb95, 0x7,
+      0xb15, 0xb89, 0x7,
+      0xb21, 0xb7e, 0x7,
+      0xb2d, 0xb72, 0x7,
+      0xb39, 0xb67, 0x7,
+      0xb44, 0xb5b, 0x7,
+      0xb50, 0xb50, 0x7,
+    }; D2_STATIC_GUARD(gaPathDirectionVectors, "D2Common::PATH::Path::DRLGPATH_CalcDirectionVector::gaPathDirectionVectors");
 
     BOOL bPositiveX;
     uint32_t nMaxX;
     uint32_t nMinX;
-    if (nFromXfp <= nToXfp) {
-      nMaxX = nToXfp;
-      nMinX = nFromXfp;
+    if ((uint32_t)tFrom.x <= (uint32_t)tTo.x) {
+      nMaxX = tTo.x;
+      nMinX = tFrom.x;
       bPositiveX = TRUE;
     } else {
-      nMaxX = nFromXfp;
-      nMinX = nToXfp;
+      nMaxX = tFrom.x;
+      nMinX = tTo.x;
       bPositiveX = FALSE;
     }
 
     BOOL bPositiveY;
     uint32_t nMaxY;
     uint32_t nMinY;
-    if (nFromYfp <= nToYfp) {
-      nMaxY = nToYfp;
-      nMinY = nFromYfp;
+    if ((uint32_t)tFrom.y <= (uint32_t)tTo.y) {
+      nMaxY = tTo.y;
+      nMinY = tFrom.y;
       bPositiveY = TRUE;
     } else {
-      nMaxY = nFromYfp;
-      nMinY = nToYfp;
+      nMaxY = tFrom.y;
+      nMinY = tTo.y;
       bPositiveY = FALSE;
     }
 
@@ -832,14 +321,15 @@ int __fastcall DRLGPATH_CalcDirectionVector(POINT * pPoint, uint32_t * pnDirecti
       nRatioIndex = 0;
     }
 
-    int nDirIndex = gaPathDirectionVectors[nRatioIndex].nDirIndex;
+    const int nEntry = nRatioIndex * 3;
+    int nDirIndex = gaPathDirectionVectors[nEntry + 2];
     if (bSwapped) {
-      pPoint->y = gaPathDirectionVectors[nRatioIndex].nX;
-      pPoint->x = gaPathDirectionVectors[nRatioIndex].nY;
+      pPoint->y = gaPathDirectionVectors[nEntry];
+      pPoint->x = gaPathDirectionVectors[nEntry + 1];
       nDirIndex = (-1 - nDirIndex) & 0xf;
     } else {
-      pPoint->x = gaPathDirectionVectors[nRatioIndex].nX;
-      pPoint->y = gaPathDirectionVectors[nRatioIndex].nY;
+      pPoint->x = gaPathDirectionVectors[nEntry];
+      pPoint->y = gaPathDirectionVectors[nEntry + 1];
     }
 
     if (!bPositiveY) {
@@ -867,7 +357,7 @@ void __fastcall DRLGPATH_CalcPathDirection(POINT * pPoint, uint32_t * pnDirectio
     tStart.y = (tFrom.nY << 16) + 0x8000;
     tTarget.x = (tTo.nX << 16) + 0x8000;
     tTarget.y = (tTo.nY << 16) + 0x8000;
-    DRLGPATH_CalcDirectionVector(pPoint, pnDirection, tStart.x, tStart.y, tTarget.x, tTarget.y);
+    DRLGPATH_CalcDirectionVector(pPoint, pnDirection, tStart, tTarget);
 }
 
 // DRLGPATH_GetDirectionFromCoords - Converts tile coordinates to fixed-point and calls DRLGPATH_CalcDirectionVector. Used by GetDirectionToCoords, Skills_SrvDoFunc_062, and Update to determine facing direction.
@@ -881,31 +371,34 @@ uint32_t __stdcall DRLGPATH_GetDirectionFromCoords(uint32_t nX, int32_t nY, int3
     tStart.y = (nY << 16) + 0x8000;
     tTarget.x = (nNewX << 16) + 0x8000;
     tTarget.y = (nNewY << 16) + 0x8000;
-    DRLGPATH_CalcDirectionVector(&tVector, &nDirection, tStart.x, tStart.y, tTarget.x, tTarget.y);
+    DRLGPATH_CalcDirectionVector(&tVector, &nDirection, tStart, tTarget);
     return nDirection;
 }
 
 // The vector is written over the two From arguments: 32-bit __stdcall keeps them side by side
 // on the stack as a POINT. A 64-bit ABI spills them wherever it likes (arm64 put nFromXfp under
 // the saved frame pointer), so there the vector gets a POINT of its own.
-uint32_t __stdcall PATH_ComputeDirectionFromPreciseCoords(uint32_t nFromXfp, uint32_t nFromYfp, uint32_t nToXfp, uint32_t nToYfp) {
+uint32_t __stdcall PATH_ComputeDirectionFromPreciseCoords(POINT tFrom, POINT tTo) {
 #if D2_ARCH_X86
-    DRLGPATH_CalcDirectionVector((POINT*)&nFromXfp, &nToYfp, nFromXfp, nFromYfp, nToXfp, nToYfp);
+    DRLGPATH_CalcDirectionVector(&tFrom, (uint32_t*)&tTo.y, tFrom, tTo);
+    return tTo.y;
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
     POINT tVector;
-    DRLGPATH_CalcDirectionVector(&tVector, &nToYfp, nFromXfp, nFromYfp, nToXfp, nToYfp);
+    uint32_t nDirection;
+    DRLGPATH_CalcDirectionVector(&tVector, &nDirection, tFrom, tTo);
+    return nDirection;
 #else
 #error "Step.cpp: no argument layout for this architecture"
 #endif
-    return nToYfp;
 }
 
 // Advances a dynamic path along its path points: skips points already reached, computes the direction vector and velocity toward the current point (flips the direction index when flag 0x200 is set), and returns 1 when the last point is reached or the next step lands on the target subtile.
 // 1.14d mac: 00183682
 int32_t __fastcall DRLGPATH_AdvanceAlongPathPoints(D2DynamicPathStrc * pDynamicPath, int32_t bSetDirOnWaypoint, int32_t bForceDirection) {
+    POINT* const pFixed = &pDynamicPath->Coords.tFixed;
     uint32_t nTargetX = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nX << 0x10) + 0x8000;
     uint32_t nTargetY = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nY << 0x10) + 0x8000;
-    while (nTargetX == pDynamicPath->Coords.tFixed.x && nTargetY == pDynamicPath->Coords.tFixed.y) {
+    while (nTargetX == pFixed->x && nTargetY == pFixed->y) {
       if (pDynamicPath->nPathPointIndex >= pDynamicPath->dwPathPoints - 1) {
         pDynamicPath->nDirectionVectorX = gnPathCalcDirectionVectorX_Pad0;
         pDynamicPath->nDirectionVectorY = gnPathCalcDirectionVectorY_Pad0;
@@ -923,7 +416,10 @@ int32_t __fastcall DRLGPATH_AdvanceAlongPathPoints(D2DynamicPathStrc * pDynamicP
 
     POINT sDirVector;
     uint32_t nNewDirIndex;
-    DRLGPATH_CalcDirectionVector(&sDirVector, &nNewDirIndex, pDynamicPath->Coords.tFixed.x, pDynamicPath->Coords.tFixed.y, nTargetX, nTargetY);
+    POINT tTarget;
+    tTarget.x = nTargetX;
+    tTarget.y = nTargetY;
+    DRLGPATH_CalcDirectionVector(&sDirVector, &nNewDirIndex, *pFixed, tTarget);
     pDynamicPath->nDirectionVectorX = sDirVector.x;
     pDynamicPath->nDirectionVectorY = sDirVector.y;
     if (pDynamicPath->nFlags & 0x200U) {
@@ -932,7 +428,7 @@ int32_t __fastcall DRLGPATH_AdvanceAlongPathPoints(D2DynamicPathStrc * pDynamicP
 
     pDynamicPath->nVelocityX = pDynamicPath->dwVelocity * sDirVector.x >> 8;
     pDynamicPath->nVelocityY = pDynamicPath->dwVelocity * sDirVector.y >> 8;
-    const int bSamePos = nTargetX >> 0x10 == (uint32_t)(pDynamicPath->Coords.tFixed.x + pDynamicPath->nVelocityX) >> 0x10 && nTargetY >> 0x10 == (uint32_t)(pDynamicPath->Coords.tFixed.y + pDynamicPath->nVelocityY) >> 0x10;
+    const int bSamePos = (uint16_t)(nTargetX >> 0x10) == (uint16_t)((uint32_t)(pFixed->x + pDynamicPath->nVelocityX) >> 0x10) && (uint16_t)(nTargetY >> 0x10) == (uint16_t)((uint32_t)(pFixed->y + pDynamicPath->nVelocityY) >> 0x10);
     if (bForceDirection || bSamePos && bSetDirOnWaypoint) {
       DynamicPath::PATH_SetDirection(pDynamicPath, (uint8_t)nNewDirIndex);
     }
