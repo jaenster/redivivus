@@ -1150,214 +1150,152 @@ void __fastcall Q04_HandleNpcInteraction(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
 // 1.14d mac: 0021b0e5
 BOOL __fastcall OBJOP_A1Q4_ActivateCairnStone(D2ObjectOperateFnArg * pOperation) {
-    // Frame slots -16..-4 are ONE object: &ppRoomList is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      D2RoomStrc** ppRoomList;
-      D2QuestDataStrc* pQuestData;
-      union {
-        D2UnitStrc* pExistingPortal;
-        int nNumRooms; // the slot is reused for the adjacent-room count
-      };
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 12, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    BOOL _bQuestStateAlt;
-    D2QuestDataStrc* pDVar1;
-    bool bQuestStateAlt;
-    int32_t nStoneIdx;
-    D2RoomStrc* pUnitPlayerData;
-    D2UnitStrc* pMissileRoom;
-    bool bQuestState;
-    D2RoomStrc*** pppRoomList;
-    int* pNumRooms;
-    POINT ptStonePos;
-    D2UnitStrc* pMissileUnit;
-    D2UnitStrc* pRoomUnitIter;
-    __frame0.pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheSearchForCain);
-    if (!(D2QuestDataA1Q4Strc*)__frame0.pQuestData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x761);
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheSearchForCain);
+    if (!pQuestData) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x761);
       exit(-1);
     }
 
-    D2QuestDataA1Q4Strc* pA1Q4Data;
-    pA1Q4Data = __frame0.pQuestData->pQuestSpecificData.pA1Q4;
-    D2QuestDataA1Q4SubStrc* pSubData;
-    pSubData = (D2QuestDataA1Q4SubStrc*)pA1Q4Data;
+    D2QuestDataA1Q4Strc* pA1Q4Data = pQuestData->pQuestSpecificData.pA1Q4;
+    // The stone order and the five stone GUIDs (from nUnitGUID at 0x10) sit at the object base; see RollStonesOrder.
+    D2QuestDataA1Q4SubStrc* pSubData = (D2QuestDataA1Q4SubStrc*)pA1Q4Data;
     if (!pA1Q4Data->sSub.bStoneOrderRolled) {
       pA1Q4Data->sSub.bStoneOrderRolled = true;
-      RollStonesOrder((D2QuestDataA1Q4Strc*)__frame0.pQuestData);
+      RollStonesOrder((D2QuestDataA1Q4Strc*)pQuestData);
     }
 
-    ::SGAMEDATA* pScrollItem;
-    pScrollItem = pOperation->sArg.pGame;
-    D2UnitDataPlayerStrc* pQuestDataA1Q4;
-    pQuestDataA1Q4 = D2Common::Units::GetPlayerData(pOperation->pAttacker);
-    D2BitBufferStrc* pBitBuffer_00;
-    pBitBuffer_00 = pQuestDataA1Q4->pQuestRecord[pScrollItem->nDifficulty];
-    D2BitBufferStrc* pBitBuffer;
-    pBitBuffer = pBitBuffer_00;
-    _bQuestStateAlt = D2Common::QuestRecord::GetQuestState(pBitBuffer_00, QUEST_TheSearchForCain, QUESTSTATE_Completed);
-    if (_bQuestStateAlt == 1 || (_bQuestStateAlt = D2Common::QuestRecord::GetQuestState(pBitBuffer_00, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits) , _bQuestStateAlt == 1)) {
+    D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->pAttacker);
+    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_Completed) == 1 || D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits) == 1) {
       UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
       return 0;
     }
 
-    D2UnitStrc* pRoomListEnd;
-    pRoomListEnd = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20646b62);
-    D2QuestDataStrc* pGame;
-    pGame = __frame0.pQuestData;
-    if (!pRoomListEnd) {
-      bQuestState = !((uint16_t)pA1Q4Data->sSub.nNoScrollClickCount % 64);
-      if (bQuestState) {
-        _bQuestStateAlt = D2Common::QuestRecord::GetQuestState(pBitBuffer_00, QUEST_TheSearchForCain, QUESTSTATE_Step0x03);
-        if (!_bQuestStateAlt) {
-          _bQuestStateAlt = D2Common::QuestRecord::GetQuestState(pBitBuffer_00, QUEST_TheSearchForCain, QUESTSTATE_Step0x04);
-          if (!_bQuestStateAlt) {
-            UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x27, pOperation->pAttacker);
-          }
-        }
+    if (!ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20646b62)) {
+      if (!((uint16_t)pA1Q4Data->sSub.nNoScrollClickCount % 64) && !D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_Step0x03) && !D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_Step0x04)) {
+        UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x27, pOperation->pAttacker);
       }
 
       pA1Q4Data->sSub.nNoScrollClickCount++;
       return 0;
     }
-    if (__frame0.pQuestData->bIsNotIntroduction == '\0') {
-      return 0;
-    }
-    if (__frame0.pQuestData->nStateFlag >= 6) {
+
+    if (!pQuestData->bIsNotIntroduction || pQuestData->nStateFlag >= 6) {
       return 0;
     }
 
-    __frame0.pExistingPortal = 0;
-    if (pA1Q4Data->sSub.bRescueArmed == '\x01') {
-      __frame0.pExistingPortal = UNIT::SUnit::FindUnitFromTable(pOperation->sArg.pGame, UNIT_OBJECT, pA1Q4Data->sSub.nUnitGUID);
-      if (!pA1Q4Data->sSub.bScrollDeciphered && __frame0.pExistingPortal && __frame0.pExistingPortal->nClassId == 0x3d) {
-        if (!pGame->nStateFlag && pGame->bIsNotIntroduction == '\x01') {
-          QuestStartDebugNotify(pGame);
-          QUEST_SetStateFlag(pGame, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x793);
+    D2UnitStrc* pExistingPortal = nullptr;
+    if (pA1Q4Data->sSub.bRescueArmed == 1) {
+      pExistingPortal = UNIT::SUnit::FindUnitFromTable(pOperation->sArg.pGame, UNIT_OBJECT, pA1Q4Data->sSub.nUnitGUID);
+      if (!pA1Q4Data->sSub.bScrollDeciphered && pExistingPortal && pExistingPortal->nClassId == 0x3d) {
+        if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == 1) {
+          QuestStartDebugNotify(pQuestData);
+          QUEST_SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x793);
         }
 
-        pRoomListEnd = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20646b62);
-        if (!pRoomListEnd) {
+        if (!ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20646b62)) {
           return 0;
         }
       }
     }
-    if (pA1Q4Data->sSub.bStoneSequenceComplete == '\x01') {
+
+    if (pA1Q4Data->sSub.bStoneSequenceComplete == 1) {
       return 0;
     }
-    if (pGame->nStateFlag != 5) {
-      if (!pGame->nStateFlag && pGame->bIsNotIntroduction == '\x01') {
-        QuestStartDebugNotify(pGame);
-        QUEST_SetStateFlag(pGame, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x7a5);
+
+    if (pQuestData->nStateFlag != 5) {
+      if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == 1) {
+        QuestStartDebugNotify(pQuestData);
+        QUEST_SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x7a5);
       }
 
-      pRoomListEnd = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20646b62);
-      if (!pRoomListEnd) {
+      if (!ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20646b62)) {
         return 0;
       }
 
-      pGame->nStateFlag = 5;
+      pQuestData->nStateFlag = 5;
     }
-    if ((short int)pOperation->nObjectClassId != pSubData->aStones[pSubData->nStoneIndex]) {
+
+    if ((int16_t)pOperation->nObjectClassId != pSubData->aStones[pSubData->nStoneIndex]) {
       return 0;
     }
 
-    pRoomListEnd = pOperation->sArg.pVictim;
-    if (!pRoomListEnd) {
-      nStoneIdx = -1;
-    } else {
-      nStoneIdx = pRoomListEnd->nUnitGUID;
-    }
-
-    *(int32_t*)(pSubData->aStones + ((uint32_t)pSubData->nStoneIndex * 2 + 8)) = nStoneIdx;
+    (&pSubData->nUnitGUID)[pSubData->nStoneIndex] = GetGUIDInline(pOperation->sArg.pVictim);
     pSubData->nStoneIndex++;
-    pRoomListEnd = pOperation->sArg.pVictim;
-    if (pRoomListEnd && pRoomListEnd->eAnimMode.ePlayerMode != Death) {
+    if (pOperation->sArg.pVictim && pOperation->sArg.pVictim->eAnimMode.eObjectMode != eD2ObjectAnimMode_ns::Neutral) {
       return 0;
     }
-    if (pSubData->nStoneIndex < 5) {
-      D2Common::Units::ChangeAnimMode(pRoomListEnd, 1);
-      if (!__frame0.pExistingPortal) {
+
+    switch (pSubData->nStoneIndex) {
+      case 5:
+        break;
+      case 0:
+      case 1:
+      case 2:
+      case 3:
+      case 4:
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, eD2ObjectAnimMode_ns::Operating);
+        if (pExistingPortal) {
+          D2Common::Units::ChangeAnimMode(pExistingPortal, pSubData->nStoneIndex + 1);
+        }
+
         return 0;
-      }
-
-      D2Common::Units::ChangeAnimMode(__frame0.pExistingPortal, pSubData->nStoneIndex + 1);
-      return 0;
-    }
-    if (pSubData->nStoneIndex != 5) {
-      return 0;
+      default:
+        return 0;
     }
 
-    D2Common::Units::ChangeAnimMode(pRoomListEnd, 1);
-    int nStoneClassId;
-    nStoneClassId = 0;
-    if (__frame0.pExistingPortal) {
-      D2Common::Units::ChangeAnimMode(__frame0.pExistingPortal, 6);
+    D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, eD2ObjectAnimMode_ns::Operating);
+    if (pExistingPortal) {
+      D2Common::Units::ChangeAnimMode(pExistingPortal, 6);
     }
 
-    pA1Q4Data->sSub.bStoneSequenceComplete = '\x01';
+    pA1Q4Data->sSub.bStoneSequenceComplete = 1;
     QUEST_RemoveQuestItemFromPlayer(pOperation->sArg.pGame, pOperation->pAttacker, 0x20646b62);
     pA1Q4Data->sSub.nRewardRetryCount--;
-    __frame0.pExistingPortal = (D2UnitStrc*)&pSubData->nUnitGUID;
+    POINT ptStonePos;
     ptStonePos.x = 0;
     ptStonePos.y = 0;
-    do {
-      if (pSubData->aStones[nStoneClassId] == 0x15) {
-        pRoomListEnd = UNIT::SUnit::FindUnitFromTable(pOperation->sArg.pGame, UNIT_OBJECT, __frame0.pExistingPortal->eUnitType);
-        if (pRoomListEnd && pRoomListEnd->nClassId == 0x15) {
-          D2Common::Units::GetCoords(pRoomListEnd, &ptStonePos);
+    for (int i = 0; i < 5; i++) {
+      if (pSubData->aStones[i] == 0x15) {
+        D2UnitStrc* pStone = UNIT::SUnit::FindUnitFromTable(pOperation->sArg.pGame, UNIT_OBJECT, (&pSubData->nUnitGUID)[i]);
+        if (pStone && pStone->nClassId == 0x15) {
+          D2Common::Units::GetCoords(pStone, &ptStonePos);
         }
       }
-
-      __frame0.pExistingPortal = (D2UnitStrc*)&__frame0.pExistingPortal->nClassId;
-      nStoneClassId++;
-    } while (nStoneClassId < 5);
+    }
 
     if (!ptStonePos.x) {
-      pNumRooms = &__frame0.nNumRooms;
-      pppRoomList = &__frame0.ppRoomList;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim), pppRoomList, pNumRooms);
-      pRoomListEnd = 0;
-      pMissileRoom = (D2UnitStrc*)(intptr_t)__frame0.nNumRooms;
-      if ((uint32_t)__frame0.nNumRooms > 0) {
-        do {
-          pMissileUnit = __frame0.ppRoomList[(intptr_t)pRoomListEnd]->pUnitList;
-          do {
-            pRoomUnitIter = pMissileUnit;
-            if (!pRoomUnitIter) {
-              goto next_room;
-            }
+      D2RoomStrc** ppRoomList;
+      int nNumRooms;
+      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim), &ppRoomList, &nNumRooms);
+      for (uint32_t nRoom = 0; nRoom < (uint32_t)nNumRooms; nRoom++) {
+        D2UnitStrc* pRoomUnit = ppRoomList[nRoom]->pUnitList;
+        while (pRoomUnit) {
+          D2UnitStrc* pNext = pRoomUnit->pRoomNext;
+          if (pRoomUnit->eUnitType == UNIT_OBJECT && pRoomUnit->nClassId == 0x15) {
+            D2Common::Units::GetCoords(pRoomUnit, &ptStonePos);
+            nRoom = nNumRooms;
+            break;
+          }
 
-            pMissileUnit = pRoomUnitIter->pRoomNext;
-          } while (pRoomUnitIter->eUnitType != UNIT_OBJECT || pRoomUnitIter->nClassId != 0x15);
-
-          D2Common::Units::GetCoords(pRoomUnitIter, &ptStonePos);
-          pRoomListEnd = (D2UnitStrc*)(intptr_t)__frame0.nNumRooms;
-          pMissileRoom = (D2UnitStrc*)(intptr_t)__frame0.nNumRooms;
-          next_room:
-          pRoomListEnd = (D2UnitStrc*)((intptr_t)&pRoomListEnd->eUnitType + 1);
-        } while (pRoomListEnd < pMissileRoom);
-      }
-      if (!ptStonePos.x) {
-        goto advance_quest_step;
+          pRoomUnit = pNext;
+        }
       }
     }
 
-    pRoomListEnd = SKILLS::SkillsServer::SKILLS_CreateMissileAtTarget(pOperation->sArg.pGame, pOperation->pAttacker, SKILL_Attack, 1, MISSILE_Cairnstones, ptStonePos.x + 6, ptStonePos.y - 3);
-    if (pRoomListEnd) {
-      pUnitPlayerData = D2Common::Units::UNITS_GetRoom(pRoomListEnd);
-      D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pUnitPlayerData, 0);
+    if (ptStonePos.x) {
+      int32_t nTargetX = ptStonePos.x + 6;
+      int32_t nTargetY = ptStonePos.y - 3;
+      D2UnitStrc* pMissile = SKILLS::SkillsServer::SKILLS_CreateMissileAtTarget(pOperation->sArg.pGame, pOperation->pAttacker, SKILL_Attack, 1, MISSILE_Cairnstones, nTargetX, nTargetY);
+      if (pMissile) {
+        D2RoomStrc* pMissileRoom = D2Common::Units::UNITS_GetRoom(pMissile);
+        D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pMissileRoom, 0);
+      }
     }
 
-    advance_quest_step:
-    pDVar1 = __frame0.pQuestData;
-    if (__frame0.pQuestData->nStateFlagPrev < 4) {
-      uint16_t nPartyId;
-      __frame0.pQuestData->nQuestPacketFlags = '\0';
-      QUEST_SetStateAndBroadcast(__frame0.pQuestData, 4, pOperation->pAttacker, (::fpExecuteOnUnitFunction)Q04_NotifyQuestStateToPlayer, 1);
-      nPartyId = UNIT::SUnit::GetPartyId(pOperation->pAttacker);
+    if (pQuestData->nStateFlagPrev < 4) {
+      pQuestData->nQuestPacketFlags = 0;
+      QUEST_SetStateAndBroadcast(pQuestData, 4, pOperation->pAttacker, (::fpExecuteOnUnitFunction)Q04_NotifyQuestStateToPlayer, 1);
+      uint16_t nPartyId = UNIT::SUnit::GetPartyId(pOperation->pAttacker);
       if (nPartyId != 0xffff) {
         UNIT::Party::ExecuteFunctionForEveryPartyMember(pOperation->sArg.pGame, nPartyId, (::fpExecuteOnUnitFunction)Q04_HandleNpcInteraction, nullptr);
       }
@@ -1365,7 +1303,7 @@ BOOL __fastcall OBJOP_A1Q4_ActivateCairnStone(D2ObjectOperateFnArg * pOperation)
       D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_Step0x04);
     }
 
-    NotifyPlayersAboutEvent(pDVar1->pGame, 1);
+    NotifyPlayersAboutEvent(pQuestData->pGame, 1);
     return 0;
 }
 
