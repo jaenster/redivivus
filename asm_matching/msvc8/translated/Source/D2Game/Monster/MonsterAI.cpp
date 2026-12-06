@@ -223,10 +223,8 @@ void __fastcall FreeMonsterAi(::SGAMEDATA * pGame, D2MonsterAiStrc * pMonster) {
 // @sourcefile .\MONSTER\MonsterAI.cpp
 // 1.14d mac: 001d90d2
 static uint32_t __stdcall NPC_BeginInteraction(::SGAMEDATA * pGame, D2MonsterAiStrc * pAi, uint8_t questActionType, D2UnitStrc * pPlayer, D2UnitStrc * pNpcUnit) {
-    uint32_t _bFirstInteraction;
     BOOL bIsTrading;
     uint32_t dwTmp;
-    BOOL bFirstInteraction;
     D2GSPacketSrv0x27 npcInfoPkt;
     D2MonsterAiSubStrc* pAiSub = pAi->pAiSub;
     D2UnitStrc* pNpc = UNIT::SUnit::GetInteractedNpc(pGame, pPlayer);
@@ -257,23 +255,24 @@ static uint32_t __stdcall NPC_BeginInteraction(::SGAMEDATA * pGame, D2MonsterAiS
     D2MonsterAiSubStrc* pNewAiSub = D2_NEW_POOL_AT(pGame->pMemoryPool, D2MonsterAiSubStrc, ".\\MONSTER\\MonsterAI.cpp", 0x1c7);
     pNewAiSub->pUnit = pPlayer;
     D2MonsterAiSubStrc* pExistingAiSub = pAi->pAiSub;
+    BOOL bFirstInteraction;
     if (!pExistingAiSub) {
-      pNewAiSub->pNext = 0;
+      bFirstInteraction = TRUE;
+      pNewAiSub->pNext = nullptr;
     } else {
+      bFirstInteraction = FALSE;
       pNewAiSub->pNext = pExistingAiSub;
     }
 
-    _bFirstInteraction = (uint32_t)!pExistingAiSub;
     pAi->pAiSub = pNewAiSub;
-    D2UnitStrc* pNpcUnitTmp = pNpcUnit;
-    UNIT::SUNITNPC::SendMercForHireList(GAME::Clients::CLIENT_GetGame(pClient), pClient, pNpcUnitTmp, _bFirstInteraction);
+    UNIT::SUNITNPC::SendMercForHireList(GAME::Clients::CLIENT_GetGame(pClient), pClient, pNpcUnit, bFirstInteraction);
     UNIT::SUnit::SetInteractInfo(pPlayer, UNIT_MONSTER, pNpcUnit->nUnitGUID);
     pNewAiSub->nState = 0;
     D2GSPacketSrv0x27_TextStrc* pTxtMsg = D2Common::Text::STRUCT_AllocTxtMessageForPacket0x27(pGame->pMemoryPool);
     Quests::QUESTS::QUEST_OnNpcInteraction(pClient, pPlayer, pNpcUnit, pTxtMsg);
     npcInfoPkt.nUnitGUID = pNpcUnit->nUnitGUID;
     npcInfoPkt.nId = 0x27;
-    npcInfoPkt.eUnitType = (uint8_t)pNpcUnit->eUnitType;
+    npcInfoPkt.eUnitType = (uint8_t)D2Common::Units::GetTypeInline(pNpcUnit);
     D2Common::Text::BuildPacket0x27Messages(pTxtMsg, &npcInfoPkt.nMessageCount);
     GAME::SCmd::NET_D2GS_SERVER_Send_0x27_NpcInfo(pClient, &npcInfoPkt);
     D2Common::Text::STRUCT_FreeTxtMessageForPacket0x27(pTxtMsg);
