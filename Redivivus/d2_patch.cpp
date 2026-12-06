@@ -36,7 +36,9 @@
 #include "Redivivus/d2_trace.h"
 
 #include "Source/D2CMP/Src/LRUCache.h"
+#ifdef D2_TARGET_CLIENT
 #include "Source/D2Client/Game/SCmd.h"
+#endif
 #include "Source/D2Game/Game/CCmd.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2Common.globals.h"
@@ -128,6 +130,8 @@ void __fastcall D2PATCH_ClientMessageInGame(char* pBytes, uint32_t nSize) {
     g_pfnClientMessageInGame(pBytes, nSize);
 }
 
+// The client game is linked into the client build only; the server has no D2Client.
+#ifdef D2_TARGET_CLIENT
 // Per-opcode counts of the packets the client game dispatches, for d2ctl's `pkt`, and a
 // trace line for the first two of each opcode. NET_D2GS_CLIENT_PacketHandle_to0xAF (0045f7b0)
 // dispatches one buffer of packets per call, from its one caller,
@@ -160,6 +164,7 @@ void __fastcall D2PATCH_ClientPacketHandle(char* pBytes, uint32_t nSize) {
     CountClientPackets(pBytes, nSize);
     g_pfnClientPacketHandle(pBytes, nSize);
 }
+#endif
 
 // The originals, reached INDIRECTLY so the redirects below cannot rewrite them and
 // turn the wrappers into infinite recursion. A `CALL [mem]` is not a `CALL rel32`.
@@ -411,9 +416,11 @@ void D2PATCH_InstallAll(void) {
     D2PATCH_RedirectAllCalls((void*)&D2Game::GAME::CCmd::NET_D2GS_SERVER_ProcessClientMessage_InGame,
                              (void*)&D2PATCH_ClientMessageInGame, 1);
 
+#ifdef D2_TARGET_CLIENT
     // One call, from NET_D2GS_CLIENT_HandleAllNonVariableSizePackets (Game.cpp).
     D2PATCH_RedirectAllCalls((void*)&D2Client::GAME::SCmd::NET_D2GS_CLIENT_PacketHandle_to0xAF,
                              (void*)&D2PATCH_ClientPacketHandle, 1);
+#endif
 
     // Brand the build: the version line reads "R<Ghidra version>" (ghidra_version.cpp,
     // written by each regen) instead of "v 1.14d". This is a deliberate DIVERGENCE from
