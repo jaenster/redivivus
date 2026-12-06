@@ -135,8 +135,9 @@ BOOL __stdcall BNNEWS_SaveToCache() {
       char* pWrite = pBuffer + sizeof(uint32_t);
       *(uint32_t*)pWrite = nSaved;
       pWrite += sizeof(uint32_t);
-      for (uint32_t nEntry = g_nFirstUnreadNewsIndex; nEntry < nEnd; ++nEntry) {
-        D2BnNewsEntryStrc* pEntry = &g_nNewsMaxCacheSize.pEntries[nEntry];
+      // The copy loop walks with nFirst itself, starting again from the global.
+      for (nFirst = g_nFirstUnreadNewsIndex; nFirst < nEnd; ++nFirst) {
+        D2BnNewsEntryStrc* pEntry = &g_nNewsMaxCacheSize.pEntries[nFirst];
         *(uint32_t*)pWrite = pEntry->dwTimestamp;
         pWrite += sizeof(uint32_t);
         int nTextLen = strlen(pEntry->szText);
