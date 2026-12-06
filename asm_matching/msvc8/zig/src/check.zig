@@ -55,7 +55,7 @@ const CARVE = [_]Extent{
     .{ .s = 0x005ee260, .e = 0x005ee3b6, .roots = &.{}, .name = "AITHINK_Fn1_DeathMauler" },
     .{ .s = 0x0046a840, .e = 0x0046a940, .roots = &.{}, .name = "WindowsKeyPressedEvent" },
     .{ .s = 0x0046a940, .e = 0x0046aa1b, .roots = &.{}, .name = "INPUT_DispatchKeyCommand" },
-    // Funclets the exception tables name stay roots, even on the 16-byte grid.
+    // SEH funclets the scope tables name stay roots, even on the 16-byte grid.
     .{ .s = 0x0069ac98, .e = 0x0069adad, .roots = &.{0x0069ad80}, .name = "SEH function, __finally on the grid" },
     // SEH scope tables: an __except filter and block (SEH4, /GS) are roots, not a vtable pair.
     .{ .s = 0x00401a70, .e = 0x00401aff, .roots = &.{ 0x00401adf, 0x00401ae3 }, .name = "DebugThread __except" },
@@ -68,6 +68,13 @@ const CARVE = [_]Extent{
     // A handler that is a function of its own, called from afar, stays a start.
     .{ .s = 0x00681abf, .e = 0x00681ac8, .roots = &.{}, .name = "_unlockexit, a __finally handler" },
     .{ .s = 0x006b42f0, .e = 0x006b4c86, .roots = &.{ 0x006b4c42, 0x006b4c73 }, .name = "Direct3DCallBack catch funclets" },
+    // C++ unwind funclets live in .text$x apart from their function: each is a piece of its
+    // own, and an __ehhandler stub ends before the next function's first funclet.
+    .{ .s = 0x006ca575, .e = 0x006ca590, .roots = &.{}, .name = "__ehhandler$CleanupDebugSymbols" },
+    .{ .s = 0x006ca590, .e = 0x006ca595, .roots = &.{}, .name = "unwind funclet after a stub" },
+    .{ .s = 0x006ca026, .e = 0x006ca030, .roots = &.{}, .name = "__ehhandler stub before four funclets" },
+    .{ .s = 0x006c9df0, .e = 0x006c9e01, .roots = &.{}, .name = "LogList::NewNode unwind funclet $0" },
+    .{ .s = 0x006c9e01, .e = 0x006c9e09, .roots = &.{}, .name = "LogList::NewNode unwind funclet $2" },
 };
 
 fn rootList(out: *std.ArrayList(u8), roots: []const u32) !void {
