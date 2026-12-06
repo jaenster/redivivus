@@ -4426,27 +4426,28 @@ void __fastcall AI_Fn1_Summoner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     int32_t nDistToTarget = pAiParam->nDistanceToTarget;
     D2UnitStrc* pTarget = pAiParam->pTarget;
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    D2SeedStrc* pSeed = &pUnit->sSeed;
     if (!pAiGeneral->nArgs[0]) {
       Quests::QUESTS::A2Q6::Q13_AICallback_Summoner(pGame, pUnit);
       pAiGeneral->nArgs[0] = 1;
     }
 
-    if (nDistToTarget < 5 && (int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < pMonStats->aip[5][pGame->nDifficulty]) {
+    if (nDistToTarget < 5 && (int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[5][pGame->nDifficulty]) {
       WalkTowardsUnitOffset(pGame, pUnit, pTarget, 6, 0);
     }
 
     BOOL bUseColdSkill = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_fireresist, 0) >= D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_coldresist, 0);
     int32_t nTargetX = GetXPosFromDynamicPathUnitInline(pTarget);
     int32_t nTargetY = GetYPosFromDynamicPathUnitInline(pTarget);
-    if ((int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < pMonStats->aip[0][pGame->nDifficulty]) {
-      if (pMonStats->aSkill[4] >= 0 && (int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < pMonStats->aip[1][pGame->nDifficulty]) {
+    if ((int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[0][pGame->nDifficulty]) {
+      if (pMonStats->aSkill[4] >= 0 && (int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[1][pGame->nDifficulty]) {
         SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[4], pMonStats->aSkill[4], pTarget, nTargetX, nTargetY);
         return;
       }
 
       int32_t nMissileTargetDistance;
       D2UnitStrc* pMissileTarget = FindTargetAndDistance(pGame, pUnit, &nMissileTargetDistance, nullptr);
-      if ((int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) > pMonStats->aip[2][pGame->nDifficulty]) {
+      if ((int32_t)(D2_SeedRoll(pSeed) % 100) > pMonStats->aip[2][pGame->nDifficulty]) {
         bUseColdSkill = !bUseColdSkill;
       }
 
