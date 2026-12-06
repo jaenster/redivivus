@@ -1339,11 +1339,7 @@ static void __stdcall DAMAGE_ApplyLifeAndManaLeech(::SGAMEDATA * pGame, D2UnitSt
     if (D2Common::Units::GetTypeInline(pDefender) != UNIT_MONSTER) {
       nDrain = 100;
     } else {
-      if (!pDefender->pUnitData.pUnitDataMonster) {
-        return;
-      }
-
-      D2MonStatsTxt* pMonStats = pDefender->pUnitData.pUnitDataMonster->pMonStatsTxt;
+      D2MonStatsTxt* pMonStats = GetMonsterDataInline(pDefender) ? GetMonsterDataInline(pDefender)->pMonStatsTxt : nullptr;
       if (!pMonStats) {
         return;
       }
