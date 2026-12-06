@@ -2366,12 +2366,15 @@ BOOL __fastcall GFX_IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t
       exit(-1);
     }
 
+    // steer-ok: the original loads both screen sizes into edi/ebx here, before the centre adjust.
+    int nScreenSizeX = UI::ui::ScreenSizeX;
+    int nScreenSizeY = UI::Inv::ScreenSizeY;
     int nLeftX = pCofHeader->nXMin + nOriginX;
     if (bCenterAdjust) {
       nLeftX -= (pCofHeader->nYMax - pCofHeader->nYMin) / 2;
     }
 
-    if (nLeftX >= UI::ui::ScreenSizeX - 1) {
+    if (nLeftX >= nScreenSizeX - 1) {
       return 0;
     }
 
@@ -2383,7 +2386,7 @@ BOOL __fastcall GFX_IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t
       return 0;
     }
 
-    return pCofHeader->nYMin + nOriginY < UI::Inv::ScreenSizeY - 1;
+    return pCofHeader->nYMin + nOriginY < nScreenSizeY - 1;
 }
 
 // Registers: nAct (ECX) is passed by the caller but not read.
