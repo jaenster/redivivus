@@ -615,106 +615,71 @@ void __fastcall ITEMMODE_ApplyItemToOwner(D2UnitStrc * pOwner, D2UnitStrc * pIte
 // @blizzard sITEMSAddStatsList
 // 1.14d mac: 001b6823
 void __fastcall ITEMMODE_AddStatsList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nApply) {
-    uint32_t _bIsGem;
-    BOOL bIsGem;
-    D2ItemsTxt* pItemsTxt;
-    D2GemsTxt* pGemTxt;
-    int nItemQuality;
-    BOOL bDualWield;
-    int32_t nGemApplyIdx;
-    D2UnitStrc* pUnit_00 = pUnit2;
-    if (!pUnit2) {
+    if (!pUnit2 || D2Common::Units::GetTypeInline(pUnit) != UNIT_ITEM) {
       return;
     }
-    if (!pUnit) {
+    if (pUnit2->eUnitType == UNIT_PLAYER && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit2, STATE_playerbody)) {
       return;
-    }
-    if (pUnit->eUnitType != UNIT_ITEM) {
-      return;
-    }
-    if (pUnit2->eUnitType == UNIT_PLAYER) {
-      bDualWield = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit2, STATE_playerbody);
-      if (bDualWield) {
-        return;
-      }
     }
 
-    _bIsGem = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Gem);
-    if (_bIsGem) {
+    if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Gem)) {
       if (pUnit2->eUnitType != UNIT_ITEM) {
         return;
       }
 
-      pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId);
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId);
       if (!pItemsTxt) {
         return;
       }
 
-      pGemTxt = D2Common::DATATBLS::ItemTbls::TXT_Gems_GetLine(pItemsTxt->dwGemOffset);
-      if (!pGemTxt) {
+      D2GemsTxt* pGemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Gems_GetLine(pItemsTxt->dwGemOffset);
+      if (!pGemsTxt) {
         return;
       }
 
-      nGemApplyIdx = 0;
-      _bIsGem = D2Common::ITEMS::Items::ITEM_GetItemsTxt_bGemApplyType(pUnit2);
-      D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(2, nullptr, pUnit, (D2MagicAffixTxt*)pGemTxt, _bIsGem, nGemApplyIdx);
-    } else {
-      uint32_t bClearStat;
-      _bIsGem = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Rune);
-      if (_bIsGem) {
-        /* Apply rune stats */ if (pUnit2->eUnitType != UNIT_ITEM) {
-          return;
-        }
-
-        pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId);
-        if (!pItemsTxt) {
-          return;
-        }
-
-        pGemTxt = D2Common::DATATBLS::ItemTbls::TXT_Gems_GetLine(pItemsTxt->dwGemOffset);
-        if (!pGemTxt) {
-          return;
-        }
-
-        bClearStat = 0;
-        _bIsGem = D2Common::ITEMS::Items::ITEM_GetItemsTxt_bGemApplyType(pUnit2);
-        D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(5, pUnit2, pUnit, (D2MagicAffixTxt*)pGemTxt, _bIsGem, bClearStat);
-      } else {
-        nItemQuality = D2Common::ITEMS::Items::GetItemQuality(pUnit);
-        if (nItemQuality == 5) {
-          D2Common::ITEM_ProcessSetItemEquip(pUnit2, pUnit, 0, 0);
-        }
+      D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(2, nullptr, pUnit, (D2MagicAffixTxt*)pGemsTxt, D2Common::ITEMS::Items::ITEM_GetItemsTxt_bGemApplyType(pUnit2), 0);
+    } else if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Rune)) {
+      if (pUnit2->eUnitType != UNIT_ITEM) {
+        return;
       }
+
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId);
+      if (!pItemsTxt) {
+        return;
+      }
+
+      D2GemsTxt* pGemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Gems_GetLine(pItemsTxt->dwGemOffset);
+      if (!pGemsTxt) {
+        return;
+      }
+
+      D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(5, pUnit2, pUnit, (D2MagicAffixTxt*)pGemsTxt, D2Common::ITEMS::Items::ITEM_GetItemsTxt_bGemApplyType(pUnit2), 0);
+    } else if (D2Common::ITEMS::Items::GetItemQuality(pUnit) == QUALITY_SET) {
+      D2Common::ITEM_ProcessSetItemEquip(pUnit2, pUnit, 0, 0);
     }
 
     ITEMMODE_ApplyItemToOwner(pUnit2, pUnit);
-    D2UnitStrc* pEquippedWeapon = 0;
-    if (pUnit2->eUnitType == UNIT_PLAYER) {
+    const eD2UnitType eOwnerType = D2Common::Units::GetTypeInline(pUnit2);
+    D2UnitStrc* pEquippedWeapon = nullptr;
+    if (eOwnerType == UNIT_PLAYER) {
       pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit2->pInventory);
     }
 
-    int32_t nUnit2 = 0x1;
-    bDualWield = D2Common::Units::CanDualWield(pUnit_00);
-    if (bDualWield) {
-      if (pUnit != pEquippedWeapon) {
-        _bIsGem = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Weapon);
-        if (_bIsGem) {
-          nUnit2 = 0x0;
-        }
+    int32_t bActive = 1;
+    if (D2Common::Units::CanDualWield(pUnit2)) {
+      if (pUnit != pEquippedWeapon && D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Weapon)) {
+        bActive = 0;
       }
-
-      nItemQuality = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_BROKEN, 0x2b8, ".\\ITEMS\\ItemMode.cpp");
-    } else {
-      nItemQuality = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_BROKEN, 0x2c1, ".\\ITEMS\\ItemMode.cpp");
-    }
-    if (!nItemQuality || nApply) {
-      D2Common::Stats::StatsEx::STATLIST_SetItemStatActive(pUnit_00, pUnit, nUnit2);
-    }
-    if (!pUnit_00->pPath.pStaticPath) {
-      return;
+      if (!D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_BROKEN, 0x2b8, ".\\ITEMS\\ItemMode.cpp") || nApply) {
+        D2Common::Stats::StatsEx::STATLIST_SetItemStatActive(pUnit2, pUnit, bActive);
+      }
+    } else if (!D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_BROKEN, 0x2c1, ".\\ITEMS\\ItemMode.cpp") || nApply) {
+      D2Common::Stats::StatsEx::STATLIST_SetItemStatActive(pUnit2, pUnit, bActive);
     }
 
-    D2Common::Units::UpdateAnimSpeed(pUnit_00, ".\\ITEMS\\ItemMode.cpp", 0x2cf);
+    if (pUnit2->pPath.pStaticPath) {
+      D2Common::Units::UpdateAnimSpeed(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x2cf);
+    }
 }
 
 // 1.14d mac: 001b6a76
