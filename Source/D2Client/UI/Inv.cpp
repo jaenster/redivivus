@@ -5013,107 +5013,94 @@ void __stdcall INV_HandleCubeMouseMove(D2UIMouseMsgStrc * pMsg) {
 // Handles left-click in cube window. Sets/clears gbInventoryDragInProgress based on cursor state. Picks up item from cube grid or places item, validates cube placement rules.
 // 1.14d mac: 000b974f
 void __stdcall INV_HandleCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
-    BOOL nHitTest;
     if (g_nCurrentInventoryPage != 0xe) {
       gShopTradeUIState = 0;
       return;
     }
 
-    int32_t uMouseY;
-    uMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    int32_t uMouseX;
-    uMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+    int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+    int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
     gbInvPanelButtonPressed = 0;
     gnInvUnusedClearedOnClick = 0;
-    gnInvMouseX = uMouseX;
-    gnInvMouseY = uMouseY;
-    D2UnitStrc* pPlayerOrCursorItem;
-    pPlayerOrCursorItem = UNIT::Player::GetPlayerUnit_UI();
-    D2InventoryStrc* pInventory;
-    pInventory = pPlayerOrCursorItem->pInventory;
-    uint32_t bHoverFlag;
-    bHoverFlag = Panel::PANEL_GetBeltSlotHoverFlag();
-    if (!bHoverFlag) {
-      pPlayerOrCursorItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-      if (!pPlayerOrCursorItem) {
-        nHitTest = INV_IsMouseOverCloseButton(uMouseX, uMouseY);
-        if (nHitTest) {
-          ui::SetUIFlag(UI_CUBE, UI_RESET, 0);
-          return;
-        }
-      }
+    gnInvMouseX = nMouseX;
+    gnInvMouseY = nMouseY;
+    D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+    if (!Panel::PANEL_GetBeltSlotHoverFlag() && !D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory) && INV_IsMouseOverCloseButton(nMouseX, nMouseY)) {
+      ui::SetUIFlag(UI_CUBE, UI_RESET, 0);
+      return;
     }
-    if (INV_IsMouseOverTransmuteBtn(uMouseX, uMouseY)) {
+
+    if (INV_IsMouseOverTransmuteBtn(nMouseX, nMouseY)) {
       if (gbInvCubePageOpen) {
         gbInvCubePageOpen = 0;
         CloseCube();
       }
-    } else {
-      nHitTest = CheckSomeCoords(uMouseX, uMouseY);
-      if (nHitTest) {
-        if (gbInvCubePageOpen2) {
-          gbInvCubePageOpen2 = 0;
-          GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 0x18, 0, 0);
-        }
-
-        gbInvCubeWithdrawClicked = 0;
-        goto consume_click;
-      }
-
-      gbInvCubePageOpen = 0;
+      gShopTradeUIState = 0;
       gbInvCubeTransmuteClicked = 0;
-      gbInvCubePageOpen2 = 0;
-      gbInvCubeWithdrawClicked = 0;
-      nHitTest = Panel::PANEL_CalculateBeltSlotIndex(pMsg);
-      if (nHitTest == 1) {
-        gbInventoryDragInProgress = 0;
-        gbInvCubeTransmuteClicked = 0;
-        gbInvCubeWithdrawClicked = 0;
-        return;
-      }
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Storm::SMsgBreakHandlerChain(pMsg);
+      return;
+    }
 
-      nHitTest = INV_IsMouseOverGoldButton(uMouseX, uMouseY);
-      if (nHitTest && !gbInvGoldDialogOpen) {
-        ui::UI_ShowGoldTransactionDialog(1);
-      }
-
-      gnInvInventoryGold = 0;
-      if (!gShopTradeUIState) {
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
-        Storm::SMsgBreakHandlerChain(pMsg);
-        gShopTradeUIState = 0;
-        gbInvCubePageOpen = 0;
+    if (CheckSomeCoords(nMouseX, nMouseY)) {
+      if (gbInvCubePageOpen2) {
         gbInvCubePageOpen2 = 0;
-        gbTradeConfirmationPending = 0;
-        return;
+        GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 0x18, 0, 0);
       }
+      gbInvCubeWithdrawClicked = 0;
+      gShopTradeUIState = 0;
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Storm::SMsgBreakHandlerChain(pMsg);
+      return;
+    }
+
+    gbInvCubePageOpen = 0;
+    gbInvCubeTransmuteClicked = 0;
+    gbInvCubePageOpen2 = 0;
+    gbInvCubeWithdrawClicked = 0;
+    if (Panel::PANEL_CalculateBeltSlotIndex(pMsg) == 1) {
+      gbInventoryDragInProgress = 0;
+      gbInvCubeTransmuteClicked = 0;
+      gbInvCubeWithdrawClicked = 0;
+      return;
+    }
+
+    if (INV_IsMouseOverGoldButton(nMouseX, nMouseY) && !gbInvGoldDialogOpen) {
+      ui::UI_ShowGoldTransactionDialog(1);
+    }
+
+    gnInvInventoryGold = 0;
+    if (gShopTradeUIState) {
+      gShopTradeUIState = 0;
       if (gbInventoryDragInProgress) {
         if (gbTradeConfirmationPending) {
           gbTradeConfirmationPending = 0;
         }
-      } else {
-        if (gbInvCubeTransmuteClicked) {
-          if (gbInvCubePageOpen) {
-            gbInvCubePageOpen = 0;
-          }
-        } else {
-          if (gbInvCubeWithdrawClicked && gbInvCubePageOpen2) {
-            gbInvCubePageOpen2 = 0;
-          }
+      } else if (gbInvCubeTransmuteClicked) {
+        if (gbInvCubePageOpen) {
+          gbInvCubePageOpen = 0;
         }
+      } else if (gbInvCubeWithdrawClicked && gbInvCubePageOpen2) {
+        gbInvCubePageOpen2 = 0;
       }
-
       gbInventoryDragInProgress = 0;
       gbInvCubeWithdrawClicked = 0;
+      gbInvCubeTransmuteClicked = 0;
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Storm::SMsgBreakHandlerChain(pMsg);
+      return;
     }
 
-    gbInvCubeTransmuteClicked = 0;
-    consume_click:
-    gShopTradeUIState = 0;
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
+    gShopTradeUIState = 0;
+    gbInvCubePageOpen = 0;
+    gbInvCubePageOpen2 = 0;
+    gbTradeConfirmationPending = 0;
 }
 
 void __stdcall INV_HandleCubeRightClick(D2UIMouseMsgStrc * pMsg) {
