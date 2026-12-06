@@ -1,0 +1,57 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/Fog/Src/HighResTimer.cpp",
+  "functions": [
+    {
+      "name": "InitHighResTimer",
+      "address": "004109d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004109d0"
+        }
+      ],
+      "namespace": "Fog::Src::LogManager",
+      "calledFunctions": [
+        "InitHighResTimer",
+        "Atomic64Store",
+        "Atomic64Load",
+        "_time32",
+        "GetTickCount",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit"
+      ],
+      "usedTypes": [
+        "D2HighResTimestampStrc",
+        "int32_t",
+        "int64_t"
+      ],
+      "dh": "f7e3ddd3"
+    },
+    {
+      "name": "LOGMGR_GetHighResolutionTime",
+      "address": "00410a80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00410a80"
+        }
+      ],
+      "namespace": "Fog::Src::LogManager",
+      "calledFunctions": [
+        "LOGMGR_GetHighResolutionTime",
+        "GetTickCount",
+        "Atomic64Load",
+        "_time32",
+        "Atomic64Store"
+      ],
+      "usedTypes": [
+        "D2HighResTimestampStrc",
+        "uint32_t"
+      ],
+      "dh": "f23ae2aa"
+    }
+  ]
+}
