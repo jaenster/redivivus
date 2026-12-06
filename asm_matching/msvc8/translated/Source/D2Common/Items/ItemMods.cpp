@@ -922,51 +922,47 @@ int32_t __fastcall PropertyFunc_Charges(int32_t nType, D2UnitStrc * pUnit, D2Uni
       return 0;
     }
 
-    int32_t eSkill = pProperty->fparam;
-    if (eSkill < 0 || eSkill >= Items::sgptDataTable->nTxtSkillsCount || !(Items::sgptDataTable->pTxtSkills + eSkill)) {
-      return 0;
-    }
+    const eD2Skills eSkill = pProperty->fparam;
+    if (Skills::TXT_Skills_GetLineInline(eSkill)) {
+      int nSkillLevel = pProperty->fmax;
+      if (!nSkillLevel) {
+        nSkillLevel = (Items::ITEM_GetItemData_nItemLevel(pItemUnit) - Skills::TXT_Skills_GetReqLevel(eSkill)) / 4 + 1;
+        nSkillLevel = (nSkillLevel > 1 ? nSkillLevel : 1) < Skills::SKILL_GetMaxLevelForSkill(eSkill) ? (nSkillLevel > 1 ? nSkillLevel : 1) : Skills::SKILL_GetMaxLevelForSkill(eSkill);
+      } else if (nSkillLevel < 0) {
+        const int nReqLevel = Skills::TXT_Skills_GetReqLevel(eSkill);
+        int nLevelsPerSkillLevel = 99 - nReqLevel;
+        if (nLevelsPerSkillLevel < 1) {
+          nLevelsPerSkillLevel = 1;
+        }
 
-    int nSkillLevel = pProperty->fmax;
-    if (!nSkillLevel) {
-      int nReqLevel = Skills::TXT_Skills_GetReqLevel(eSkill);
-      nSkillLevel = (Items::ITEM_GetItemData_nItemLevel(pItemUnit) - nReqLevel) / 4 + 1;
-      nSkillLevel = (nSkillLevel > 1 ? nSkillLevel : 1) < Skills::SKILL_GetMaxLevelForSkill(eSkill) ? (nSkillLevel > 1 ? nSkillLevel : 1) : Skills::SKILL_GetMaxLevelForSkill(eSkill);
-    } else if (nSkillLevel < 0) {
-      int nReqLevel = Skills::TXT_Skills_GetReqLevel(eSkill);
-      int nLevelsPerSkillLevel = 99 - nReqLevel;
-      if (nLevelsPerSkillLevel < 1) {
-        nLevelsPerSkillLevel = 1;
+        nLevelsPerSkillLevel = -(nLevelsPerSkillLevel / nSkillLevel);
+        if (nLevelsPerSkillLevel < 1) {
+          nLevelsPerSkillLevel = 1;
+        }
+
+        nSkillLevel = (Items::ITEM_GetItemData_nItemLevel(pItemUnit) - nReqLevel) / nLevelsPerSkillLevel;
+        if (nSkillLevel <= 0) {
+          nSkillLevel = 1;
+        }
       }
 
-      nLevelsPerSkillLevel = -(nLevelsPerSkillLevel / nSkillLevel);
-      if (nLevelsPerSkillLevel < 1) {
-        nLevelsPerSkillLevel = 1;
-      }
-
-      nSkillLevel = (Items::ITEM_GetItemData_nItemLevel(pItemUnit) - nReqLevel) / nLevelsPerSkillLevel;
-      if (nSkillLevel < 1) {
-        nSkillLevel = 1;
-      }
-    }
-
-    int nMaxCharges = pProperty->fmin;
-    if (!nMaxCharges) {
-      nMaxCharges = 5;
-    } else {
-      if (nMaxCharges < 0) {
+      int nMaxCharges = pProperty->fmin;
+      if (!nMaxCharges) {
+        nMaxCharges = 5;
+      } else if (nMaxCharges < 0) {
         nMaxCharges = -nMaxCharges;
         nMaxCharges += nMaxCharges * nSkillLevel / 8;
       }
 
       nMaxCharges = (nMaxCharges > 1 ? nMaxCharges : 1) < 0xff ? (nMaxCharges > 1 ? nMaxCharges : 1) : 0xff;
+
+      const int nCharges = Seed::RANDOM_RandomNumberSelector(Items::GetItemSeed(pItemUnit), nMaxCharges - nMaxCharges / 8) + nMaxCharges / 8 + 1;
+      D2StatListExStrc* pStatsEx = ITEMMOD_GetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
+      Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, eStatCode, (nCharges & 0xff) + (nMaxCharges << 8), (uint16_t)((eSkill << D2_SHIFT_COUNT(Items::sgptDataTable->nChargedSkillLevelBits)) + (Items::sgptDataTable->dwChargedSkillLevelMask & nSkillLevel)));
+      return 1;
     }
 
-    int nMinCharges = nMaxCharges / 8;
-    int nCharges = Seed::RANDOM_RandomNumberSelector(Items::GetItemSeed(pItemUnit), nMaxCharges - nMinCharges) + 1 + nMinCharges;
-    D2StatListExStrc* pStatsEx = ITEMMOD_GetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
-    Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, eStatCode, (nCharges & 0xff) + (nMaxCharges << 8), (uint16_t)((eSkill << D2_SHIFT_COUNT(Items::sgptDataTable->nChargedSkillLevelBits)) + (Items::sgptDataTable->dwChargedSkillLevelMask & nSkillLevel)));
-    return 1;
+    return 0;
 }
 
 // Property handler that packs three sub-values from a property entry into a single stat value and adds it to the unit's stat list. Reads three fields at pPropEntry+4/+8/+0xC, applies +0x100 offsets to the second and third, validates ranges (val1 &lt; 4, val2/val3 &lt; 0x400), then computes: stat = val1 + (val3*0x400 + val2)*4 and calls D2AddStatToStatsListEx. Halts on validation failure. Used for multi-field stats such as class/tab skill bonuses.
@@ -2040,25 +2036,24 @@ uint32_t __fastcall ITEMPROP_AddSkillCharges(uint32_t nType, D2UnitStrc * pUnit,
     if (!pProperty) {
       return 0;
     }
-    if (!pUnit2 || pUnit2->eUnitType != UNIT_ITEM) {
+    if (!pUnit2) {
+      return 0;
+    }
+    if (pUnit2->eUnitType != UNIT_ITEM) {
       return 0;
     }
 
-    eD2Skills eSkill = pProperty->fparam;
-    if ((int)eSkill < 0 || (int)eSkill >= Items::sgptDataTable->nTxtSkillsCount) {
-      return 0;
-    }
-    if (!Skills::TXT_Skills_GetLine(eSkill)) {
+    const eD2Skills eSkill = pProperty->fparam;
+    if ((int)eSkill < 0 || (int)eSkill >= Items::sgptDataTable->nTxtSkillsCount || !Skills::TXT_Skills_GetLine(eSkill)) {
       return 0;
     }
 
     int nSkillLevel = pProperty->fmax;
     if (!nSkillLevel) {
-      int nReqLevel = Skills::TXT_Skills_GetReqLevel(eSkill);
-      nSkillLevel = (Items::ITEM_GetItemData_nItemLevel(pUnit2) - nReqLevel) / 4 + 1;
+      nSkillLevel = (Items::ITEM_GetItemData_nItemLevel(pUnit2) - Skills::TXT_Skills_GetReqLevel(eSkill)) / 4 + 1;
       nSkillLevel = (nSkillLevel > 1 ? nSkillLevel : 1) < Skills::SKILL_GetMaxLevelForSkill(eSkill) ? (nSkillLevel > 1 ? nSkillLevel : 1) : Skills::SKILL_GetMaxLevelForSkill(eSkill);
     } else if (nSkillLevel < 0) {
-      int nReqLevel = Skills::TXT_Skills_GetReqLevel(eSkill);
+      const int nReqLevel = Skills::TXT_Skills_GetReqLevel(eSkill);
       int nLevelsPerSkillLevel = 99 - nReqLevel;
       if (nLevelsPerSkillLevel < 1) {
         nLevelsPerSkillLevel = 1;
@@ -2070,7 +2065,7 @@ uint32_t __fastcall ITEMPROP_AddSkillCharges(uint32_t nType, D2UnitStrc * pUnit,
       }
 
       nSkillLevel = (Items::ITEM_GetItemData_nItemLevel(pUnit2) - nReqLevel) / nLevelsPerSkillLevel;
-      if (nSkillLevel < 1) {
+      if (nSkillLevel <= 0) {
         nSkillLevel = 1;
       }
     }
@@ -2078,17 +2073,14 @@ uint32_t __fastcall ITEMPROP_AddSkillCharges(uint32_t nType, D2UnitStrc * pUnit,
     int nMaxCharges = pProperty->fmin;
     if (!nMaxCharges) {
       nMaxCharges = 5;
-    } else {
-      if (nMaxCharges < 0) {
-        nMaxCharges = -nMaxCharges;
-        nMaxCharges += nMaxCharges * nSkillLevel / 8;
-      }
-
-      nMaxCharges = (nMaxCharges > 1 ? nMaxCharges : 1) < 0xff ? (nMaxCharges > 1 ? nMaxCharges : 1) : 0xff;
+    } else if (nMaxCharges < 0) {
+      nMaxCharges = -nMaxCharges;
+      nMaxCharges += nMaxCharges * nSkillLevel / 8;
     }
 
-    int nMinCharges = nMaxCharges / 8;
-    int nCharges = Seed::RANDOM_RandomNumberSelector(Items::GetItemSeed(pUnit2), nMaxCharges - nMinCharges) + 1 + nMinCharges;
+    nMaxCharges = (nMaxCharges > 1 ? nMaxCharges : 1) < 0xff ? (nMaxCharges > 1 ? nMaxCharges : 1) : 0xff;
+
+    const int nCharges = Seed::RANDOM_RandomNumberSelector(Items::GetItemSeed(pUnit2), nMaxCharges - nMaxCharges / 8) + nMaxCharges / 8 + 1;
     D2StatListExStrc* pStatsEx = ITEMMOD_GetOrCreateStatList(pUnit, pUnit2, nState, dwFlags);
     Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, (eD2UnitStat)(short int)nStatId, (nCharges & 0xff) + (nMaxCharges << 8), (uint16_t)((eSkill << D2_SHIFT_COUNT(Items::sgptDataTable->nChargedSkillLevelBits)) + (Items::sgptDataTable->dwChargedSkillLevelMask & nSkillLevel)));
     return nMaxCharges;

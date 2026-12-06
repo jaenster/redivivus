@@ -78,7 +78,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(5676, "D2Common.Drlg.Path.DRLGPATH_GetPathDirectionTripletPacked", ::D2Common::Drlg::Path::d2lua_ov_5676, 6, "vpnn", "int"),
     D2LUA_OV(5677, "D2Common.Drlg.Path.DRLGPATH_GetDirectionTriplet", ::D2Common::Drlg::Path::d2lua_ov_5677, 6, "vnnnnp", "uint32_t"),
     D2LUA_OV(5678, "D2Common.Drlg.Path.DRLGPATH_GetDirectionTripletPacked", ::D2Common::Drlg::Path::d2lua_ov_5678, 6, "vpnn", "uint32_t"),
-    D2LUA_OV(5679, "D2Common.Drlg.Path.DRLGPATH_UpdatePathVelocityAndDirection", ::D2Common::Drlg::Path::d2lua_ov_5679, 6, "np", "uint32_t"),
+    D2LUA_OV(5679, "D2Common.Drlg.Path.DRLGPATH_UpdatePathVelocityAndDirection", ::D2Common::Drlg::Path::d2lua_ov_5679, 6, "np", "D2PathSegmentStrc"),
     D2LUA_OV(5680, "D2Common.Drlg.Path.DRLGPATH_NormalizeFixedPointPair", ::D2Common::Drlg::Path::d2lua_ov_5680, 6, "vpp", "int|int"),
     D2LUA_OV(5681, "D2Common.Drlg.Path.PATH_FindPathAStar", ::D2Common::Drlg::Path::d2lua_ov_5681, 6, "np", "D2PathTypeArg"),
     D2LUA_OV(5682, "D2Common.Drlg.Path.DRLGPATH_GetSimpleDistancePacked2", ::D2Common::Drlg::Path::d2lua_ov_5682, 6, "nnn", ""),

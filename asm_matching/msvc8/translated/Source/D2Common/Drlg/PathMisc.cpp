@@ -38,36 +38,36 @@ namespace D2Common { namespace Drlg { namespace Path {
 // for obstacles. Returns 0 if a collision is detected (path blocked), 1 if the
 // path can proceed or has reached the target. Halts with an error if target
 // position is at the sentinel value -0x7FFF8000.
-uint32_t __fastcall DRLGPATH_StepPathWithCollisionCheck(D2PathTypeArg * pPathTypeArg, uint32_t * pPathData) {
+uint32_t __fastcall DRLGPATH_StepPathWithCollisionCheck(D2PathTypeArg * pPathTypeArg, D2PathSegmentStrc * pPath) {
     eCollisionFlags eCollisionResult;
     int nTmp;
     int nStepSize;
     D2RoomStrc* pRoom;
-    if (!pPathData[6]) {
+    if (!pPath->nSpeed) {
       return 0;
     }
 
-    DRLGPATH_UpdatePathVelocityAndDirection(pPathData);
-    if (!pPathData[6]) {
+    DRLGPATH_UpdatePathVelocityAndDirection(pPath);
+    if (!pPath->nSpeed) {
       return 0;
     }
 
     uint32_t nVelX;
-    nVelX = pPathData[4];
+    nVelX = pPath->nVelocityX;
     uint32_t nVelY;
-    nVelY = pPathData[5];
+    nVelY = pPath->nVelocityY;
     if (!nVelX && !nVelY) {
       return 0;
     }
 
     int nFpSrcX;
-    nFpSrcX = ((uint32_t)(uint16_t)pPathData[1] << 0x10) + 0x8000;
+    nFpSrcX = ((uint32_t)pPath->tTarget.nX << 0x10) + 0x8000;
     int nFpSrcY;
-    nFpSrcY = ((uint32_t)*(uint16_t*)((char*)pPathData + 6) << 0x10) + 0x8000;
+    nFpSrcY = ((uint32_t)pPath->tTarget.nY << 0x10) + 0x8000;
     int nFpDstX;
-    nFpDstX = ((uint32_t)*(uint16_t*)((char*)pPathData + 2) << 0x10) + 0x8000;
+    nFpDstX = ((uint32_t)pPath->tStart.nY << 0x10) + 0x8000;
     int nFpDstY;
-    nFpDstY = ((uint32_t)(uint16_t)*pPathData << 0x10) + 0x8000;
+    nFpDstY = ((uint32_t)pPath->tStart.nX << 0x10) + 0x8000;
     int nFpCurY;
     nFpCurY = nFpDstX;
     DRLGPATH_NormalizeFixedPointPair((int*)&nVelX, (int*)&nVelY);
@@ -157,73 +157,42 @@ uint32_t __fastcall DRLGPATH_StepPathWithCollisionCheck(D2PathTypeArg * pPathTyp
 // Applies a directional offset to a missile's position based on the owner's facing direction and an offset radius. Uses sin/cos lookup tables to compute the X/Y displacement.
 // 1.14d mac: 0018261f
 void __fastcall DRLGPATH_ApplyMissileOffset(D2DynamicPathStrc * pDynamicPath) {
-    uint32_t findex;
-    float fVar1;
-    short int nOffsetRadius;
-    float fOffsetRadius;
     if (!pDynamicPath) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ea);
       exit(-1);
-    } else {
-      uint8_t byDirection;
-      if (!pDynamicPath->pTargetUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1eb);
-        exit(-1);
-      }
-
-      byDirection = PATH::DynamicPath::GetDirection(pDynamicPath->pTargetUnit->pPath.pDynamicPath);
-      fOffsetRadius = (float)pDynamicPath->nMissileOffset;
-      findex = (uint32_t)byDirection * 8 + (uint32_t)pDynamicPath->nMissileOffset * -0x100 & 0x1ff;
-      fVar1 = Fog::MATH_sinTable_f32_LookupOffset(findex);
-      nOffsetRadius = (short int)(int)(fVar1 * fOffsetRadius);
-      pDynamicPath->nTargetX += nOffsetRadius;
-      fVar1 = Fog::MATH_sinTable_f32_Lookup(findex);
-      nOffsetRadius = (short int)(int)(fVar1 * fOffsetRadius);
-      pDynamicPath->nTargetY += nOffsetRadius;
-      return;
     }
+    if (!pDynamicPath->pTargetUnit) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1eb);
+      exit(-1);
+    }
+
+    int nAngle = PATH::DynamicPath::GetDirection(pDynamicPath->pTargetUnit->pPath.pDynamicPath) * 8;
+    nAngle = (nAngle - (pDynamicPath->nMissileOffset << 8)) & 0x1ff;
+    const float fOffsetRadius = pDynamicPath->nMissileOffset;
+    pDynamicPath->nTargetX += (short int)(Fog::MATH_sinTable_f32_LookupOffset(nAngle) * fOffsetRadius);
+    pDynamicPath->nTargetY += (short int)(Fog::MATH_sinTable_f32_Lookup(nAngle) * fOffsetRadius);
 }
 
-// Writes the effective target position (X at pOutPos[0], Y at pOutPos[1]) for a missile by reading its owner unit's position via pGfxDataCopy (static or dynamic path). If the missile carries a non-zero offset radius in uSideData[4], applies a direction-based polar offset using the sinTable, allowing missiles to spiral or orbit around their target point.
+// Writes the effective target position (pOutPos->nX, pOutPos->nY) for a missile by reading its owner unit's position via pGfxDataCopy (static or dynamic path). If the missile carries a non-zero offset radius in uSideData[4], applies a direction-based polar offset using the sinTable, allowing missiles to spiral or orbit around their target point.
 // 1.14d mac: 001826f7
-void __fastcall DRLGPATH_GetMissileTargetPosition(short * pOutPos, D2DynamicPathStrc * pDynamicPath) {
-    uint8_t byDirection;
-    int32_t nCoord;
-    uint32_t findex;
-    float fVar2;
-    short int nOffsetRadius;
-    D2UnitStrc* pOwner;
-    float fSpiralRadius;
+void __fastcall DRLGPATH_GetMissileTargetPosition(D2PathPointStrc * pOutPos, D2DynamicPathStrc * pDynamicPath) {
     if (!pDynamicPath) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x201);
       exit(-1);
-    } else {
-      D2UnitStrc* pDVar1;
-      pOwner = pDynamicPath->pTargetUnit;
-      if (!pOwner) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x202);
-        exit(-1);
-      }
+    }
+    if (!pDynamicPath->pTargetUnit) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x202);
+      exit(-1);
+    }
 
-      nCoord = D2Common::Units::GetXPosFromDynamicPathUnitInline(pOwner);
-      *pOutPos = nCoord;
-      pDVar1 = pDynamicPath->pTargetUnit;
-      nCoord = D2Common::Units::GetYPosFromDynamicPathUnitInline(pDVar1);
-      pOutPos[1] = nCoord;
-      if (!pDynamicPath->nMissileOffset) {
-        return;
-      }
-
-      byDirection = PATH::DynamicPath::GetDirection(pDynamicPath->pTargetUnit->pPath.pDynamicPath);
-      fSpiralRadius = (float)pDynamicPath->nMissileOffset;
-      findex = (uint32_t)byDirection * 8 + (uint32_t)pDynamicPath->nMissileOffset * -0x100 & 0x1ff;
-      fVar2 = Fog::MATH_sinTable_f32_LookupOffset(findex);
-      nOffsetRadius = (short int)(int)(fVar2 * fSpiralRadius);
-      *pOutPos += nOffsetRadius;
-      fVar2 = Fog::MATH_sinTable_f32_Lookup(findex);
-      nOffsetRadius = (short int)(int)(fVar2 * fSpiralRadius);
-      pOutPos[1] += nOffsetRadius;
-      return;
+    pOutPos->nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
+    pOutPos->nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
+    if (pDynamicPath->nMissileOffset) {
+      int nAngle = PATH::DynamicPath::GetDirection(pDynamicPath->pTargetUnit->pPath.pDynamicPath) * 8;
+      nAngle = (nAngle - (pDynamicPath->nMissileOffset << 8)) & 0x1ff;
+      const float fOffsetRadius = pDynamicPath->nMissileOffset;
+      pOutPos->nX += (short int)(Fog::MATH_sinTable_f32_LookupOffset(nAngle) * fOffsetRadius);
+      pOutPos->nY += (short int)(Fog::MATH_sinTable_f32_Lookup(nAngle) * fOffsetRadius);
     }
 }
 
@@ -332,12 +301,16 @@ static BOOL __stdcall DRLGPATH_FindNonBlockedDirectionFromTriplet(D2PathPointStr
     D2RoomStrc* pRoom = pPathTypeArg->pRoom;
     const eD2CollisionShapeType nCollisionPattern = pPathTypeArg->nCollisionPattern;
     const int nCollisionMask = pPathTypeArg->nCollisionMask;
-    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[0]].x), (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[0]].y), nCollisionPattern, nCollisionMask)) {
+    const int nX0 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[0]].x);
+    const int nY0 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[0]].y);
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, nX0, nY0, nCollisionPattern, nCollisionMask)) {
       *pnChosenDir = pnDirTriplet[0];
       return 1;
     }
 
-    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[1]].x), (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[1]].y), nCollisionPattern, nCollisionMask)) {
+    const int nX1 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[1]].x);
+    const int nY1 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[1]].y);
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, nX1, nY1, nCollisionPattern, nCollisionMask)) {
       *pnChosenDir = pnDirTriplet[1];
       return 1;
     }
@@ -347,7 +320,9 @@ static BOOL __stdcall DRLGPATH_FindNonBlockedDirectionFromTriplet(D2PathPointStr
       exit(-1);
     }
 
-    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[2]].x), (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[2]].y), nCollisionPattern, nCollisionMask)) {
+    const int nX2 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[2]].x);
+    const int nY2 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[2]].y);
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, nX2, nY2, nCollisionPattern, nCollisionMask)) {
       *pnChosenDir = pnDirTriplet[2];
       return 1;
     }

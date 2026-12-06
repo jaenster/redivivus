@@ -6013,7 +6013,7 @@ export interface NS_D2Common_Drlg<T extends Tier> {
     readonly "DRLGOUTROOM_FindPathBetweenExits": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined, nExitIndex: number) => number>;
     readonly "DRLGOUTROOM_FindRightExitPosition": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined, pOutX: P<T, "int"> | undefined, pOutY: P<T, "int"> | undefined) => void>;
     readonly "DRLGOUTROOM_FindWarpExitInColumn": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined, nX: number, pFoundX: P<T, "int"> | undefined, pFoundY: P<T, "int"> | undefined) => void>;
-    readonly "DRLGOUTROOM_GetDirectionChangeCost": EngineFunction<(this: void, pint: P<T, "int"> | undefined, dwParam2: number, dwParam3: number) => number>;
+    readonly "DRLGOUTROOM_GetDirectionChangeCost": EngineFunction<(this: void, pNode: P<T, "D2DrlgOutRoomPathNodeStrc"> | undefined, nX: number, nY: number) => number>;
     readonly "DRLGOUTROOM_GetDirectionDeltaLookup": EngineFunction<(this: void, nDirection: number, nParentDirection: number) => P<T, "uint8_t"> | undefined>;
     readonly "DRLGOUTROOM_HasOutdoorBorderFlag": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => number>;
     readonly "DRLGOUTROOM_InitAct1RoomGridCells": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined, pLevelRoom: P<T, "D2RoomExStrc"> | undefined) => void>;
@@ -6224,7 +6224,7 @@ export interface NS_D2Common_Drlg_DrlgRoom<T extends Tier> {
 export interface NS_D2Common_Drlg_DrlgVer<T extends Tier> {
     readonly "DRLGVER_AllocVertex": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, nDirection: number) => P<T, "D2DrlgVertexStrc"> | undefined>;
     readonly "DRLGVER_CreateRoomVertices": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, ppVertices: P<T, "D2DrlgVertexStrc"> | undefined, pDrlgCoord: P<T, "D2DrlgCoordStrc"> | undefined, nDirection: number, pDrlgRoomData: P<T, "D2DrlgOrthStrc"> | undefined) => void>;
-    readonly "DRLGVER_CreateVerticesFromEdges": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, pFirstVertex: P<T, "D2DrlgVertexStrc"> | undefined, pDrlgCoord: P<T, "D2DrlgCoordStrc"> | undefined, nDirection: number, pDrlgRoomData: P<T, "D2DrlgOrthStrc"> | undefined) => P<T, "D2DrlgVertexStrc"> | undefined>;
+    readonly "DRLGVER_CreateVerticesFromEdges": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, pFirstVertex: P<T, "D2DrlgVertexStrc"> | undefined, pDrlgCoord: P<T, "D2DrlgCoordStrc"> | undefined, nDirection: number, pDrlgRoomData: P<T, "D2DrlgOrthStrc"> | undefined) => void>;
     readonly "DRLGVER_FreeVertices": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, ppVertices: P<T, "D2DrlgVertexStrc"> | undefined) => void>;
     readonly "DRLGVER_SetVertexFlags": EngineFunction<(this: void, pVertex: P<T, "D2DrlgVertexStrc"> | undefined, nFlag: number) => void>;
     readonly "GetCoordDiff": EngineFunction<(this: void, pDrlgVertex: P<T, "D2DrlgVertexStrc"> | undefined, pDiffX: P<T, "int"> | undefined, pDiffY: P<T, "int"> | undefined) => void>;
@@ -6450,7 +6450,7 @@ export interface NS_D2Common_Drlg_Path<T extends Tier> {
     readonly "DRLGPATH_GetDirectionPacked": EngineFunction<(this: void, nPackedFrom: number, nPackedTo: number) => number>;
     readonly "DRLGPATH_GetDirectionTriplet": EngineFunction<(this: void, nX1: number, nY1: number, nX2: number, nY2: number, pnDirOut: P<T, "uint32_t"> | undefined) => void>;
     readonly "DRLGPATH_GetDirectionTripletPacked": EngineFunction<(this: void, pnDirOut: P<T, "uint32_t"> | undefined, nPackedSrc: number, nPackedDst: number) => void>;
-    readonly "DRLGPATH_GetMissileTargetPosition": EngineFunction<(this: void, pOutPos: P<T, "short"> | undefined, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => void>;
+    readonly "DRLGPATH_GetMissileTargetPosition": EngineFunction<(this: void, pOutPos: P<T, "D2PathPointStrc"> | undefined, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => void>;
     readonly "DRLGPATH_GetPathDirection": EngineFunction<(this: void, nX1: number, nY1: number, nX2: number, nY2: number) => number>;
     readonly "DRLGPATH_GetPathDirectionPacked": EngineFunction<(this: void, nPackedFrom: number, nPackedTo: number) => number>;
     readonly "DRLGPATH_GetPathDirectionTriplet": EngineFunction<(this: void, nX1: number, nY1: number, nX2: number, nY2: number, paDirOut: P<T, "int"> | undefined) => void>;
@@ -6479,7 +6479,7 @@ export interface NS_D2Common_Drlg_Path<T extends Tier> {
         nY: number;
     }, nPointCount: number) => number>;
     readonly "DRLGPATH_SmoothPathPoints": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;
-    readonly "DRLGPATH_StepPathWithCollisionCheck": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined, pPathData: P<T, "uint32_t"> | undefined) => number>;
+    readonly "DRLGPATH_StepPathWithCollisionCheck": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined, pPath: P<T, "D2PathSegmentStrc"> | undefined) => number>;
     readonly "DRLGPATH_TryExpandNeighborNode": EngineFunction<(this: void, nOpenList: P<T, "D2DrlgPathSearchCtxStrc"> | undefined, tNeighbor: {
         nX: number;
         nY: number;
@@ -6488,7 +6488,7 @@ export interface NS_D2Common_Drlg_Path<T extends Tier> {
         nY: number;
     }, pParentNode: P<T, "D2DrlgPathNodeStrc"> | undefined) => number>;
     readonly "DRLGPATH_TryStepWithFallbackDirections": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined, pScannerState: P<T, "D2DrlgPathScannerStrc"> | undefined) => number>;
-    readonly "DRLGPATH_UpdatePathVelocityAndDirection": EngineFunction<(this: void, pPathData: P<T, "uint32_t"> | undefined) => number>;
+    readonly "DRLGPATH_UpdatePathVelocityAndDirection": EngineFunction<(this: void, pPath: P<T, "D2PathSegmentStrc"> | undefined) => number>;
     readonly "DRLGPATH_ValidateFullPath": EngineFunction<(this: void, pPathTypeArgs: P<T, "D2PathTypeArg"> | undefined) => number>;
     readonly "PATH_FindPathAStar": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;
     readonly "PATH_FindPathAStarLocalPool": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;
@@ -6738,7 +6738,7 @@ export interface NS_D2Common_INVENTORY_Inventory<T extends Tier> {
     readonly "INVENTORY_UnlinkItemFromList": EngineFunction<(this: void, pItemListHead: P<T, "D2UnitStrc"> | undefined, pItem: U<T> | undefined) => void>;
     readonly "INVENTORY_UpdateCompositeWeaponGfx": EngineFunction<(this: void, pComponentGfx: P<T, "char"> | undefined, pComponentColors: P<T, "char"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
     readonly "INVENTORY_UpdatePrimaryWeapon": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pUnit: U<T> | undefined) => void>;
-    readonly "ITEM_GetBodyComponents": EngineFunction<(this: void, pUnit: U<T> | undefined, pComponents: P<T, "uint8_t"> | undefined) => void>;
+    readonly "ITEM_GetBodyComponents": EngineFunction<(this: void, pUnit: U<T> | undefined, pComponents: P<T, "D2ItemComponentsStrc"> | undefined) => void>;
     readonly "ITEM_GetGUID": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "ITEM_GetItemData_eD2InventoryGridType": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "ITEM_ItemsInItem": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined) => number>;

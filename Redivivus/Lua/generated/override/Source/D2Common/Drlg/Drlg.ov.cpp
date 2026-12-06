@@ -205,7 +205,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(5339, "D2Common.Drlg.DRLGOUTROOM_BuildVertexPathsWithJitter", ::D2Common::Drlg::d2lua_ov_5339, 6, "vpn", "D2DrlgLevelStrc"),
     D2LUA_OV(5340, "D2Common.Drlg.DRLGOUTROOM_LinkOutdoorRoomExits", ::D2Common::Drlg::d2lua_ov_5340, 6, "vp", "D2DrlgLevelStrc"),
     D2LUA_OV(5341, "D2Common.Drlg.DRLGOUTROOM_EstimatePathDistance", ::D2Common::Drlg::d2lua_ov_5341, 6, "nnnnn", ""),
-    D2LUA_OV(5342, "D2Common.Drlg.DRLGOUTROOM_GetDirectionChangeCost", ::D2Common::Drlg::d2lua_ov_5342, 6, "npnn", "int"),
+    D2LUA_OV(5342, "D2Common.Drlg.DRLGOUTROOM_GetDirectionChangeCost", ::D2Common::Drlg::d2lua_ov_5342, 6, "npnn", "D2DrlgOutRoomPathNodeStrc"),
     D2LUA_OV(5343, "D2Common.Drlg.DRLGOUTROOM_GetDirectionDeltaLookup", ::D2Common::Drlg::d2lua_ov_5343, 6, "pnn", "uint8_t"),
     D2LUA_OV(5344, "D2Common.Drlg.DRLGOUTROOM_AdvancePathDirection", ::D2Common::Drlg::d2lua_ov_5344, 6, "ppp", "D2DrlgOutRoomPathNodeStrc|D2DrlgOutRoomPathPoolStrc|D2DrlgOutRoomPathNodeStrc"),
     D2LUA_OV(5345, "D2Common.Drlg.DRLGOUTROOM_ValidatePathStep", ::D2Common::Drlg::d2lua_ov_5345, 6, "npnnpp", "int|D2DrlgLevelStrc|D2DrlgOutRoomPathNodeStrc"),
