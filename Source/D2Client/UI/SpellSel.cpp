@@ -123,6 +123,11 @@ static uint8_t gnSpellSelTabHighlightColor = 0; D2_STATIC_GUARD(gnSpellSelTabHig
 
 namespace D2Client::UI::SpellSel {
 
+// Returns 7. Unreferenced in 1.14d.
+int Unreferenced_004a8a20() {
+    return 7;
+}
+
 // 1.14d mac: 000ec03e
 void __stdcall SPELLSEL_Initialize() {
     // Static local variables (originally global data)
