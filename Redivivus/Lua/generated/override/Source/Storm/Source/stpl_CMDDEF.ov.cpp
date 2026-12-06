@@ -4,42 +4,42 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-constexpr auto d2lua_ov_14594 = static_cast<TSLink<CMDDEF> * (TSLink<CMDDEF>::*)(intptr_t)>(&TSLink<CMDDEF>::NextLink);
-constexpr auto d2lua_ov_14595 = static_cast<TSLink<CMDDEF> * (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)(CMDDEF *)>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::Link);
-constexpr auto d2lua_ov_14596 = static_cast<void (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)(CMDDEF *, uint32_t, CMDDEF *)>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::LinkNode);
-constexpr auto d2lua_ov_14597 = static_cast<CMDDEF * (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)(CMDDEF *)>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::Next);
-constexpr auto d2lua_ov_14598 = static_cast<void (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)(CMDDEF *)>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::UnlinkNode);
-constexpr auto d2lua_ov_14599 = static_cast<CMDDEF * (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)(CMDDEF *)>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::RawNext);
-constexpr auto d2lua_ov_14600 = static_cast<void (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)()>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::UnlinkAll);
-constexpr auto d2lua_ov_14601 = static_cast<void (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)()>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::Destructor);
-constexpr auto d2lua_ov_14602 = static_cast<CMDDEF * (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)(uint32_t, uint32_t, uint32_t)>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::NewNode);
-constexpr auto d2lua_ov_14603 = static_cast<void (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)()>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::Clear);
-constexpr auto d2lua_ov_14604 = static_cast<CMDDEF * (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)(CMDDEF *)>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::DeleteNode);
+constexpr auto d2lua_ov_14595 = static_cast<TSLink<CMDDEF> * (TSLink<CMDDEF>::*)(intptr_t)>(&TSLink<CMDDEF>::NextLink);
+constexpr auto d2lua_ov_14596 = static_cast<TSLink<CMDDEF> * (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)(CMDDEF *)>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::Link);
+constexpr auto d2lua_ov_14597 = static_cast<void (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)(CMDDEF *, uint32_t, CMDDEF *)>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::LinkNode);
+constexpr auto d2lua_ov_14598 = static_cast<CMDDEF * (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)(CMDDEF *)>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::Next);
+constexpr auto d2lua_ov_14599 = static_cast<void (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)(CMDDEF *)>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::UnlinkNode);
+constexpr auto d2lua_ov_14600 = static_cast<CMDDEF * (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)(CMDDEF *)>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::RawNext);
+constexpr auto d2lua_ov_14601 = static_cast<void (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)()>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::UnlinkAll);
+constexpr auto d2lua_ov_14602 = static_cast<void (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)()>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::Destructor);
+constexpr auto d2lua_ov_14603 = static_cast<CMDDEF * (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)(uint32_t, uint32_t, uint32_t)>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::NewNode);
+constexpr auto d2lua_ov_14604 = static_cast<void (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)()>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::Clear);
+constexpr auto d2lua_ov_14605 = static_cast<CMDDEF * (TSList<CMDDEF, TSGetLink<CMDDEF>>::*)(CMDDEF *)>(&TSList<CMDDEF, TSGetLink<CMDDEF>>::DeleteNode);
 
-D2LUA_OV_CHECK("Storm.TSLink_CMDDEF.NextLink", ::d2lua_ov_14594, "ppn");
-D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.Link", ::d2lua_ov_14595, "ppp");
-D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.LinkNode", ::d2lua_ov_14596, "vppnp");
-D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.Next", ::d2lua_ov_14597, "ppp");
-D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.UnlinkNode", ::d2lua_ov_14598, "vpp");
-D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.RawNext", ::d2lua_ov_14599, "ppp");
-D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.UnlinkAll", ::d2lua_ov_14600, "vp");
-D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.Destructor", ::d2lua_ov_14601, "vp");
-D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.NewNode", ::d2lua_ov_14602, "ppnnn");
-D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.Clear", ::d2lua_ov_14603, "vp");
-D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.DeleteNode", ::d2lua_ov_14604, "ppp");
+D2LUA_OV_CHECK("Storm.TSLink_CMDDEF.NextLink", ::d2lua_ov_14595, "ppn");
+D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.Link", ::d2lua_ov_14596, "ppp");
+D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.LinkNode", ::d2lua_ov_14597, "vppnp");
+D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.Next", ::d2lua_ov_14598, "ppp");
+D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.UnlinkNode", ::d2lua_ov_14599, "vpp");
+D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.RawNext", ::d2lua_ov_14600, "ppp");
+D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.UnlinkAll", ::d2lua_ov_14601, "vp");
+D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.Destructor", ::d2lua_ov_14602, "vp");
+D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.NewNode", ::d2lua_ov_14603, "ppnnn");
+D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.Clear", ::d2lua_ov_14604, "vp");
+D2LUA_OV_CHECK("Storm.TSList_CMDDEF_TSGetLink_CMDDEF.DeleteNode", ::d2lua_ov_14605, "ppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(14594, "Storm.TSLink_CMDDEF.NextLink", ::d2lua_ov_14594, 6, "ppn", "TSLink_CMDDEF|TSLink_CMDDEF"),
-    D2LUA_OV(14595, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.Link", ::d2lua_ov_14595, 6, "ppp", "TSLink_CMDDEF|TSList_CMDDEF_TSGetLink_CMDDEF|CMDDEF"),
-    D2LUA_OV(14596, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.LinkNode", ::d2lua_ov_14596, 6, "vppnp", "TSList_CMDDEF_TSGetLink_CMDDEF|CMDDEF|CMDDEF"),
-    D2LUA_OV(14597, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.Next", ::d2lua_ov_14597, 6, "ppp", "CMDDEF|TSList_CMDDEF_TSGetLink_CMDDEF|CMDDEF"),
-    D2LUA_OV(14598, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.UnlinkNode", ::d2lua_ov_14598, 6, "vpp", "TSList_CMDDEF_TSGetLink_CMDDEF|CMDDEF"),
-    D2LUA_OV(14599, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.RawNext", ::d2lua_ov_14599, 6, "ppp", "CMDDEF|TSList_CMDDEF_TSGetLink_CMDDEF|CMDDEF"),
-    D2LUA_OV(14600, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.UnlinkAll", ::d2lua_ov_14600, 6, "vp", "TSList_CMDDEF_TSGetLink_CMDDEF"),
-    D2LUA_OV(14601, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.Destructor", ::d2lua_ov_14601, 6, "vp", "TSList_CMDDEF_TSGetLink_CMDDEF"),
-    D2LUA_OV(14602, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.NewNode", ::d2lua_ov_14602, 6, "ppnnn", "CMDDEF|TSList_CMDDEF_TSGetLink_CMDDEF"),
-    D2LUA_OV(14603, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.Clear", ::d2lua_ov_14603, 6, "vp", "TSList_CMDDEF_TSGetLink_CMDDEF"),
-    D2LUA_OV(14604, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.DeleteNode", ::d2lua_ov_14604, 6, "ppp", "CMDDEF|TSList_CMDDEF_TSGetLink_CMDDEF|CMDDEF"),
+    D2LUA_OV(14595, "Storm.TSLink_CMDDEF.NextLink", ::d2lua_ov_14595, 6, "ppn", "TSLink_CMDDEF|TSLink_CMDDEF"),
+    D2LUA_OV(14596, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.Link", ::d2lua_ov_14596, 6, "ppp", "TSLink_CMDDEF|TSList_CMDDEF_TSGetLink_CMDDEF|CMDDEF"),
+    D2LUA_OV(14597, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.LinkNode", ::d2lua_ov_14597, 6, "vppnp", "TSList_CMDDEF_TSGetLink_CMDDEF|CMDDEF|CMDDEF"),
+    D2LUA_OV(14598, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.Next", ::d2lua_ov_14598, 6, "ppp", "CMDDEF|TSList_CMDDEF_TSGetLink_CMDDEF|CMDDEF"),
+    D2LUA_OV(14599, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.UnlinkNode", ::d2lua_ov_14599, 6, "vpp", "TSList_CMDDEF_TSGetLink_CMDDEF|CMDDEF"),
+    D2LUA_OV(14600, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.RawNext", ::d2lua_ov_14600, 6, "ppp", "CMDDEF|TSList_CMDDEF_TSGetLink_CMDDEF|CMDDEF"),
+    D2LUA_OV(14601, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.UnlinkAll", ::d2lua_ov_14601, 6, "vp", "TSList_CMDDEF_TSGetLink_CMDDEF"),
+    D2LUA_OV(14602, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.Destructor", ::d2lua_ov_14602, 6, "vp", "TSList_CMDDEF_TSGetLink_CMDDEF"),
+    D2LUA_OV(14603, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.NewNode", ::d2lua_ov_14603, 6, "ppnnn", "CMDDEF|TSList_CMDDEF_TSGetLink_CMDDEF"),
+    D2LUA_OV(14604, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.Clear", ::d2lua_ov_14604, 6, "vp", "TSList_CMDDEF_TSGetLink_CMDDEF"),
+    D2LUA_OV(14605, "Storm.TSList_CMDDEF_TSGetLink_CMDDEF.DeleteNode", ::d2lua_ov_14605, 6, "ppp", "CMDDEF|TSList_CMDDEF_TSGetLink_CMDDEF|CMDDEF"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_Source_stpl_CMDDEF = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

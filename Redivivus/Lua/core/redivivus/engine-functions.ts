@@ -13148,6 +13148,7 @@ export interface NS_D2Launch_CharSel<T extends Tier> {
     readonly "UIMENU_CharacterSelectAllGameTypes": EngineFunction<(this: void) => void>;
     readonly "UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide": EngineFunction<(this: void) => void>;
     readonly "UIMENU_SelectDifficultySinglePlayerOrTcpip": EngineFunction<(this: void, nCharLevel: number, bExpansion: number) => void>;
+    readonly "Unreferenced_00437a60": EngineFunction<(this: void) => void>;
     readonly "Unreferenced_00437f30": EngineFunction<(this: void, pszFilename: P<T, "char"> | undefined) => void>;
     readonly "Unreferenced_00438f40": EngineFunction<(this: void, szName: P<T, "char"> | undefined) => number>;
     readonly "Unreferenced_0043a7e0": EngineFunction<(this: void) => void>;
