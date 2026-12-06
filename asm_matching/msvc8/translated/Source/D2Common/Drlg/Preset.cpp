@@ -560,7 +560,15 @@ D2DrlgPresetTypeTablesStrc gPresetTypeTables = {
     }
 }; D2_GLOBAL_GUARD(gPresetTypeTables, "gPresetTypeTables");
 namespace D2Common { namespace Drlg { namespace Preset {
-D2DrlgFileCacheNodeStrc * gpDrlgFileCache = 0; D2_GLOBAL_GUARD(gpDrlgFileCache, "D2Common::Drlg::Preset::gpDrlgFileCache");
+static D2DrlgFileCacheNodeStrc * gpDrlgFileCache = 0; D2_STATIC_GUARD(gpDrlgFileCache, "D2Common::Drlg::Preset::gpDrlgFileCache");
+#if !defined(_MSC_VER) || _MSC_VER >= 1900
+// The cache head is file-static, as in the original: DRLGPRESET_FindCachedFile loads it ahead of the store through
+// ppPrevious, which VC8 only does for a static whose address never escapes. The host's diagnostics read it here; the
+// VC8 build never sees this.
+D2DrlgFileCacheNodeStrc * DRLGPRESET_GetFileCacheHead() {
+    return gpDrlgFileCache;
+}
+#endif
 _RTL_CRITICAL_SECTION lpCriticalSection_0096d610 = {0}; D2_GLOBAL_GUARD(lpCriticalSection_0096d610, "D2Common::Drlg::Preset::lpCriticalSection_0096d610");
 }}} // namespace D2Common::Drlg::Preset
 
