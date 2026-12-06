@@ -1097,76 +1097,46 @@ uint32_t __fastcall QSERVER_IsClientAllowedToJoin(uint32_t nClientId, uint32_t n
 
 // Handles a heartbeat pong response for a client identified by nClientId. Computes round-trip ping as (now - dwSendTick) - dwClientTick. In-game path: stores the sample in a 16-slot ring buffer and recomputes the rolling average across up to 16 samples. Pre-game (QServer) path: accumulates an average over up to 10 samples using 64-bit arithmetic. In both cases sends the 0x8F Pong packet back to the client and resets its timeout watchdog timestamp.
 void __fastcall SendPongByClientId(uint32_t nClientId, int32_t dwSendTick, int32_t dwClientTick, uint32_t dwUnused) {
-    DWORD dwNowTick;
-    uint32_t nSamplesToAvg;
-    D2ClientStrc* pClient;
-    uint64_t qwNewAvgPing;
-    int64_t qwPingAccum;
     ::SGAMEDATA* pGame = Server::NET_SERVER_FindGameByClientId(nClientId);
     if (pGame) {
-      pClient = pGame->pClient;
-      if (pClient) {
-        while (pClient->nClientNo != nClientId) {
-          pClient = pClient->pNext;
-          if (!pClient) {
-            Server::Unlock(pGame);
-            return;
+      for (D2ClientStrc* pClient = pGame->pClient; pClient; pClient = pClient->pNext) {
+        if (pClient->nClientNo == nClientId) {
+          const DWORD dwNowTick = GetTickCount();
+          pClient->tQServerExt.dwPingSamples[pClient->tQServerExt.nHeartbeatSampleCount & 0xf] = dwNowTick - dwSendTick - dwClientTick;
+          ++pClient->tQServerExt.nHeartbeatSampleCount;
+          uint64_t qwPingSum = 0;
+          const int nSamples = pClient->tQServerExt.nHeartbeatSampleCount > 0x10 ? 0x10 : pClient->tQServerExt.nHeartbeatSampleCount;
+          for (int nSample = 0; nSample < nSamples; ++nSample) {
+            qwPingSum += pClient->tQServerExt.dwPingSamples[nSample];
           }
+          pClient->tQServerExt.qwAveragePingTicks = qwPingSum / nSamples;
+          SCmd::NET_D2GS_SERVER_Send_0x8F_HEARTBEAT_PING(pClient, dwSendTick);
+          pClient->dwTimeOut = dwNowTick;
+          break;
         }
-
-        dwNowTick = GetTickCount();
-        pClient->tQServerExt.dwPingSamples[pClient->tQServerExt.nHeartbeatSampleCount & 0xf] = dwNowTick - dwSendTick - dwClientTick;
-        pClient->tQServerExt.nHeartbeatSampleCount++;
-        nSamplesToAvg = pClient->tQServerExt.nHeartbeatSampleCount;
-        uint64_t qwPingSum = 0;
-        if (nSamplesToAvg > 0x10) {
-          nSamplesToAvg = 0x10;
-        }
-        for (int nSample = 0; nSample < (int)nSamplesToAvg; nSample++) {
-          qwPingSum += pClient->tQServerExt.dwPingSamples[nSample];
-        }
-
-        qwNewAvgPing = qwPingSum / (int)nSamplesToAvg;
-        pClient->tQServerExt.qwAveragePingTicks = qwNewAvgPing;
-        SCmd::NET_D2GS_SERVER_Send_0x8F_HEARTBEAT_PING(pClient, dwSendTick);
-        pClient->dwTimeOut = dwNowTick;
       }
 
       Server::Unlock(pGame);
-      return;
-    }
-    if (!gQServerClientTablesInitialized) {
-      return;
-    }
-
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerClientByIdCs);
-    pClient = QServerClientBucketById[nClientId & 0xff];
-    if (pClient) {
-      while (pClient->nClientNo != nClientId) {
-        pClient = pClient->pServerNext;
-        if (!pClient) {
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerClientByIdCs);
-          return;
+    } else if (gQServerClientTablesInitialized) {
+      EnterCriticalSection(&gQServerClientByIdCs);
+      for (D2ClientStrc* pClient = QServerClientBucketById[nClientId & 0xff]; pClient; pClient = pClient->pServerNext) {
+        if (pClient->nClientNo == nClientId) {
+          const DWORD dwNowTick = GetTickCount();
+          if (pClient->tQServerExt.nHeartbeatSampleCount < 10) {
+            const int64_t qwWeighted = pClient->tQServerExt.nHeartbeatSampleCount * pClient->tQServerExt.qwAveragePingTicks;
+            const int nDelta = dwNowTick - dwSendTick - dwClientTick;
+            ++pClient->tQServerExt.nHeartbeatSampleCount;
+            pClient->tQServerExt.qwAveragePingTicks = (qwWeighted + nDelta) / pClient->tQServerExt.nHeartbeatSampleCount;
+          }
+          SCmd::NET_D2GS_SERVER_Send_0x8F_HEARTBEAT_PING(pClient, dwSendTick);
+          ++pClient->tQServerExt.nHeartbeatSampleCount;
+          pClient->dwTimeOut = dwNowTick;
+          break;
         }
       }
 
-      dwNowTick = GetTickCount();
-      nSamplesToAvg = pClient->tQServerExt.nHeartbeatSampleCount;
-      if (nSamplesToAvg < 10) {
-        qwPingAccum = (int64_t)nSamplesToAvg * (int64_t)pClient->tQServerExt.qwAveragePingTicks;
-        qwPingAccum += (int)(dwNowTick - dwSendTick - dwClientTick);
-        pClient->tQServerExt.nHeartbeatSampleCount = nSamplesToAvg + 1;
-        qwNewAvgPing = qwPingAccum / (nSamplesToAvg + 1);
-        pClient->tQServerExt.qwAveragePingTicks = qwNewAvgPing;
-      }
-
-      SCmd::NET_D2GS_SERVER_Send_0x8F_HEARTBEAT_PING(pClient, dwSendTick);
-      pClient->tQServerExt.nHeartbeatSampleCount++;
-      pClient->dwTimeOut = dwNowTick;
+      LeaveCriticalSection(&gQServerClientByIdCs);
     }
-
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerClientByIdCs);
-    return;
 }
 
 // 1.14d mac: 001aa310
