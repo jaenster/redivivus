@@ -2040,25 +2040,24 @@ uint32_t __fastcall ITEMPROP_AddSkillCharges(uint32_t nType, D2UnitStrc * pUnit,
     if (!pProperty) {
       return 0;
     }
-    if (!pUnit2 || pUnit2->eUnitType != UNIT_ITEM) {
+    if (!pUnit2) {
+      return 0;
+    }
+    if (pUnit2->eUnitType != UNIT_ITEM) {
       return 0;
     }
 
-    eD2Skills eSkill = pProperty->fparam;
-    if ((int)eSkill < 0 || (int)eSkill >= Items::sgptDataTable->nTxtSkillsCount) {
-      return 0;
-    }
-    if (!Skills::TXT_Skills_GetLine(eSkill)) {
+    const eD2Skills eSkill = pProperty->fparam;
+    if ((int)eSkill < 0 || (int)eSkill >= Items::sgptDataTable->nTxtSkillsCount || !Skills::TXT_Skills_GetLine(eSkill)) {
       return 0;
     }
 
     int nSkillLevel = pProperty->fmax;
     if (!nSkillLevel) {
-      int nReqLevel = Skills::TXT_Skills_GetReqLevel(eSkill);
-      nSkillLevel = (Items::ITEM_GetItemData_nItemLevel(pUnit2) - nReqLevel) / 4 + 1;
+      nSkillLevel = (Items::ITEM_GetItemData_nItemLevel(pUnit2) - Skills::TXT_Skills_GetReqLevel(eSkill)) / 4 + 1;
       nSkillLevel = (nSkillLevel > 1 ? nSkillLevel : 1) < Skills::SKILL_GetMaxLevelForSkill(eSkill) ? (nSkillLevel > 1 ? nSkillLevel : 1) : Skills::SKILL_GetMaxLevelForSkill(eSkill);
     } else if (nSkillLevel < 0) {
-      int nReqLevel = Skills::TXT_Skills_GetReqLevel(eSkill);
+      const int nReqLevel = Skills::TXT_Skills_GetReqLevel(eSkill);
       int nLevelsPerSkillLevel = 99 - nReqLevel;
       if (nLevelsPerSkillLevel < 1) {
         nLevelsPerSkillLevel = 1;
@@ -2070,7 +2069,7 @@ uint32_t __fastcall ITEMPROP_AddSkillCharges(uint32_t nType, D2UnitStrc * pUnit,
       }
 
       nSkillLevel = (Items::ITEM_GetItemData_nItemLevel(pUnit2) - nReqLevel) / nLevelsPerSkillLevel;
-      if (nSkillLevel < 1) {
+      if (nSkillLevel <= 0) {
         nSkillLevel = 1;
       }
     }
@@ -2078,17 +2077,14 @@ uint32_t __fastcall ITEMPROP_AddSkillCharges(uint32_t nType, D2UnitStrc * pUnit,
     int nMaxCharges = pProperty->fmin;
     if (!nMaxCharges) {
       nMaxCharges = 5;
-    } else {
-      if (nMaxCharges < 0) {
-        nMaxCharges = -nMaxCharges;
-        nMaxCharges += nMaxCharges * nSkillLevel / 8;
-      }
-
-      nMaxCharges = (nMaxCharges > 1 ? nMaxCharges : 1) < 0xff ? (nMaxCharges > 1 ? nMaxCharges : 1) : 0xff;
+    } else if (nMaxCharges < 0) {
+      nMaxCharges = -nMaxCharges;
+      nMaxCharges += nMaxCharges * nSkillLevel / 8;
     }
 
-    int nMinCharges = nMaxCharges / 8;
-    int nCharges = Seed::RANDOM_RandomNumberSelector(Items::GetItemSeed(pUnit2), nMaxCharges - nMinCharges) + 1 + nMinCharges;
+    nMaxCharges = (nMaxCharges > 1 ? nMaxCharges : 1) < 0xff ? (nMaxCharges > 1 ? nMaxCharges : 1) : 0xff;
+
+    const int nCharges = Seed::RANDOM_RandomNumberSelector(Items::GetItemSeed(pUnit2), nMaxCharges - nMaxCharges / 8) + nMaxCharges / 8 + 1;
     D2StatListExStrc* pStatsEx = ITEMMOD_GetOrCreateStatList(pUnit, pUnit2, nState, dwFlags);
     Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, (eD2UnitStat)(short int)nStatId, (nCharges & 0xff) + (nMaxCharges << 8), (uint16_t)((eSkill << D2_SHIFT_COUNT(Items::sgptDataTable->nChargedSkillLevelBits)) + (Items::sgptDataTable->dwChargedSkillLevelMask & nSkillLevel)));
     return nMaxCharges;
