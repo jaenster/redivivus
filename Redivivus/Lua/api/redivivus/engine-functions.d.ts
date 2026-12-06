@@ -4510,7 +4510,7 @@ export interface NS_D2Client_UNIT<T extends Tier> {
     readonly "ITEM_RemoveUninterruptableState": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "ITEM_ResetWeaponHandClassIds": EngineFunction<(this: void) => void>;
     readonly "ITEM_RestoreSkillSelections": EngineFunction<(this: void, pUnit: U<T> | undefined, pSkillSaveState: P<T, "int"> | undefined) => void>;
-    readonly "ITEM_SaveSkillSelections": EngineFunction<(this: void, pnSavedState: P<T, "int"> | undefined, pUnit: U<T> | undefined) => void>;
+    readonly "ITEM_SaveSkillSelections": EngineFunction<(this: void, pUnit: U<T> | undefined, pnSavedState: P<T, "int"> | undefined) => void>;
     readonly "ITEM_SaveWeaponHandClassId": EngineFunction<(this: void, pUnit: U<T> | undefined, eBodyLoc: number) => void>;
     readonly "ITEM_SetAnimModeAndPlace": EngineFunction<(this: void, pUnit: U<T> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, nX: number, nY: number, nAnimMode: number, bInitItemData: number) => void>;
     readonly "ITEM_SetItemInBodyLocation": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pItem: U<T> | undefined, eBodyLoc: number) => number>;

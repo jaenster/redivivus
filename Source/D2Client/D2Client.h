@@ -3950,7 +3950,7 @@ namespace D2Client::UI::Inv {
 extern uint32_t nScreenMode;
 } // namespace D2Client::UI::Inv
 namespace D2Client::UI::npcmenu {
-extern short nMercNameId;
+extern uint16_t nMercNameId;
 } // namespace D2Client::UI::npcmenu
 namespace D2Client::UNIT::CUnit {
 extern D2UnitStrc * pPlayerUnit;
