@@ -4,42 +4,42 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8882 = &MONREGION_PopulateMonsterTypes; }
-namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8883 = &AllocMonsterRegion; }
-namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8884 = &FreeMonsterRegion; }
-namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8885 = &ReturnMonsterRegionEntryForLevel; }
-namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8886 = &InitializeSpawnCount; }
-namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8887 = &AllocMonsterRegionForGame; }
-namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8888 = &IncreaseMonsterSpawnCount; }
-namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8889 = &DecreaseMonsterSpawnCount; }
-namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8890 = &IncreaseMonKillCount; }
-namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8891 = &DecreaseMonKillCount; }
-namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8892 = &UpdateMonsterRegion; }
+namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8881 = &MONREGION_PopulateMonsterTypes; }
+namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8882 = &AllocMonsterRegion; }
+namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8883 = &FreeMonsterRegion; }
+namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8884 = &ReturnMonsterRegionEntryForLevel; }
+namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8885 = &InitializeSpawnCount; }
+namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8886 = &AllocMonsterRegionForGame; }
+namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8887 = &IncreaseMonsterSpawnCount; }
+namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8888 = &DecreaseMonsterSpawnCount; }
+namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8889 = &IncreaseMonKillCount; }
+namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8890 = &DecreaseMonKillCount; }
+namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8891 = &UpdateMonsterRegion; }
 
-D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.MONREGION_PopulateMonsterTypes", ::D2Game::Monster::MonsterRegion::d2lua_ov_8882, "vnppp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.AllocMonsterRegion", ::D2Game::Monster::MonsterRegion::d2lua_ov_8883, "vpppnnn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.FreeMonsterRegion", ::D2Game::Monster::MonsterRegion::d2lua_ov_8884, "vpp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.ReturnMonsterRegionEntryForLevel", ::D2Game::Monster::MonsterRegion::d2lua_ov_8885, "ppn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.InitializeSpawnCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8886, "pppw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.AllocMonsterRegionForGame", ::D2Game::Monster::MonsterRegion::d2lua_ov_8887, "vp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.IncreaseMonsterSpawnCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8888, "vppwn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.DecreaseMonsterSpawnCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8889, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.IncreaseMonKillCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8890, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.DecreaseMonKillCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8891, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.UpdateMonsterRegion", ::D2Game::Monster::MonsterRegion::d2lua_ov_8892, "vpnnnnnw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.MONREGION_PopulateMonsterTypes", ::D2Game::Monster::MonsterRegion::d2lua_ov_8881, "vnppp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.AllocMonsterRegion", ::D2Game::Monster::MonsterRegion::d2lua_ov_8882, "vpppnnn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.FreeMonsterRegion", ::D2Game::Monster::MonsterRegion::d2lua_ov_8883, "vpp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.ReturnMonsterRegionEntryForLevel", ::D2Game::Monster::MonsterRegion::d2lua_ov_8884, "ppn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.InitializeSpawnCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8885, "pppw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.AllocMonsterRegionForGame", ::D2Game::Monster::MonsterRegion::d2lua_ov_8886, "vp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.IncreaseMonsterSpawnCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8887, "vppwn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.DecreaseMonsterSpawnCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8888, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.IncreaseMonKillCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8889, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.DecreaseMonKillCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8890, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.UpdateMonsterRegion", ::D2Game::Monster::MonsterRegion::d2lua_ov_8891, "vpnnnnnw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8882, "D2Game.Monster.MonsterRegion.MONREGION_PopulateMonsterTypes", ::D2Game::Monster::MonsterRegion::d2lua_ov_8882, 2, "vnppp", "D2MonsterRegionStrc|D2LevelsTxt|D2SeedStrc"),
-    D2LUA_OV(8883, "D2Game.Monster.MonsterRegion.AllocMonsterRegion", ::D2Game::Monster::MonsterRegion::d2lua_ov_8883, 2, "vpppnnn", "D2PoolManagerStrc|D2MonsterRegionStrc|D2SeedStrc"),
-    D2LUA_OV(8884, "D2Game.Monster.MonsterRegion.FreeMonsterRegion", ::D2Game::Monster::MonsterRegion::d2lua_ov_8884, 2, "vpp", "D2PoolManagerStrc|D2MonsterRegionStrc"),
-    D2LUA_OV(8885, "D2Game.Monster.MonsterRegion.ReturnMonsterRegionEntryForLevel", ::D2Game::Monster::MonsterRegion::d2lua_ov_8885, 2, "ppn", "D2MonsterRegionStrc|D2MonsterRegionStrc"),
-    D2LUA_OV(8886, "D2Game.Monster.MonsterRegion.InitializeSpawnCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8886, 2, "pppw", "D2MonsterRegionFieldStrc|D2MonsterRegionStrc|D2RoomStrc|D2UnitStrc"),
-    D2LUA_OV(8887, "D2Game.Monster.MonsterRegion.AllocMonsterRegionForGame", ::D2Game::Monster::MonsterRegion::d2lua_ov_8887, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(8888, "D2Game.Monster.MonsterRegion.IncreaseMonsterSpawnCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8888, 2, "vppwn", "D2MonsterRegionStrc|D2RoomStrc|D2UnitStrc"),
-    D2LUA_OV(8889, "D2Game.Monster.MonsterRegion.DecreaseMonsterSpawnCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8889, 2, "vpwnn", "D2MonsterRegionStrc|D2UnitStrc"),
-    D2LUA_OV(8890, "D2Game.Monster.MonsterRegion.IncreaseMonKillCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8890, 2, "vpw", "D2MonsterRegionStrc|D2UnitStrc"),
-    D2LUA_OV(8891, "D2Game.Monster.MonsterRegion.DecreaseMonKillCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8891, 2, "vpw", "D2MonsterRegionStrc|D2UnitStrc"),
-    D2LUA_OV(8892, "D2Game.Monster.MonsterRegion.UpdateMonsterRegion", ::D2Game::Monster::MonsterRegion::d2lua_ov_8892, 2, "vpnnnnnw", "D2MonsterRegionStrc|D2UnitStrc"),
+    D2LUA_OV(8881, "D2Game.Monster.MonsterRegion.MONREGION_PopulateMonsterTypes", ::D2Game::Monster::MonsterRegion::d2lua_ov_8881, 2, "vnppp", "D2MonsterRegionStrc|D2LevelsTxt|D2SeedStrc"),
+    D2LUA_OV(8882, "D2Game.Monster.MonsterRegion.AllocMonsterRegion", ::D2Game::Monster::MonsterRegion::d2lua_ov_8882, 2, "vpppnnn", "D2PoolManagerStrc|D2MonsterRegionStrc|D2SeedStrc"),
+    D2LUA_OV(8883, "D2Game.Monster.MonsterRegion.FreeMonsterRegion", ::D2Game::Monster::MonsterRegion::d2lua_ov_8883, 2, "vpp", "D2PoolManagerStrc|D2MonsterRegionStrc"),
+    D2LUA_OV(8884, "D2Game.Monster.MonsterRegion.ReturnMonsterRegionEntryForLevel", ::D2Game::Monster::MonsterRegion::d2lua_ov_8884, 2, "ppn", "D2MonsterRegionStrc|D2MonsterRegionStrc"),
+    D2LUA_OV(8885, "D2Game.Monster.MonsterRegion.InitializeSpawnCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8885, 2, "pppw", "D2MonsterRegionFieldStrc|D2MonsterRegionStrc|D2RoomStrc|D2UnitStrc"),
+    D2LUA_OV(8886, "D2Game.Monster.MonsterRegion.AllocMonsterRegionForGame", ::D2Game::Monster::MonsterRegion::d2lua_ov_8886, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(8887, "D2Game.Monster.MonsterRegion.IncreaseMonsterSpawnCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8887, 2, "vppwn", "D2MonsterRegionStrc|D2RoomStrc|D2UnitStrc"),
+    D2LUA_OV(8888, "D2Game.Monster.MonsterRegion.DecreaseMonsterSpawnCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8888, 2, "vpwnn", "D2MonsterRegionStrc|D2UnitStrc"),
+    D2LUA_OV(8889, "D2Game.Monster.MonsterRegion.IncreaseMonKillCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8889, 2, "vpw", "D2MonsterRegionStrc|D2UnitStrc"),
+    D2LUA_OV(8890, "D2Game.Monster.MonsterRegion.DecreaseMonKillCount", ::D2Game::Monster::MonsterRegion::d2lua_ov_8890, 2, "vpw", "D2MonsterRegionStrc|D2UnitStrc"),
+    D2LUA_OV(8891, "D2Game.Monster.MonsterRegion.UpdateMonsterRegion", ::D2Game::Monster::MonsterRegion::d2lua_ov_8891, 2, "vpnnnnnw", "D2MonsterRegionStrc|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Monster_MonsterRegion = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

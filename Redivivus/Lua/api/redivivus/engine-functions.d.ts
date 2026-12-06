@@ -4113,7 +4113,6 @@ export interface NS_D2Client_UI_npcmenu<T extends Tier> {
     readonly "NPCMENU_ConfirmDialogOkCallback": EngineFunction<(this: void) => number>;
     readonly "NPCMENU_ConfirmTransactionCallback": EngineFunction<(this: void) => number>;
     readonly "NPCMENU_ConfirmTransactionReturn": EngineFunction<(this: void) => number>;
-    readonly "NPCMENU_ConvertQuestId": EngineFunction<(this: void, nInput: P<T, "short"> | undefined, pResult: P<T, "uint16_t"> | undefined) => void>;
     readonly "NPCMENU_EmptyDialogDrawHandler": EngineFunction<(this: void) => number>;
     readonly "NPCMENU_EmptyDialogDrawHandler_Unref_00486e00": EngineFunction<(this: void) => number>;
     readonly "NPCMENU_EmptyDialogDrawHandler_Unref_004b2010": EngineFunction<(this: void) => number>;
