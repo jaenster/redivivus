@@ -23,6 +23,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Game/Monster/Monster.data.h"
+#include "Source/D2Game/Unit/Monster.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -324,63 +325,24 @@ void __fastcall MONSTER_InitLevelDifficultyScaling(::SGAMEDATA * pGame, D2Monste
 // Randomises the 16 visual component slots of a monster unit. Two paths: if pMonRegionField is 0 or its byte[3] is 0, iterates all 16 component indices via GetComponentsData and seeds each slot by RNG (power-of-two fast-path uses bitmask; otherwise modulo). Writes results into pUnitData->szCharName+4. If pMonRegionField has a count in byte[3], uses RANDOM_RandomNumberSelector to pick one appearance entry from the pMonRegionField table and writes it into pUnitData->sSeed/nPlayerGUID/nModSeed fields. No-ops on null unit or non-monster.
 // 1.14d mac: 001d7ef2
 void __fastcall MONSTER_RollComponentAppearance(D2MonsterRegionFieldStrc * pMonRegionField, D2UnitStrc * pUnit) {
-    D2SeedStrc DVar2;
-    uint32_t nRollResult;
-    uint8_t byComponent;
-    int nLoopCount;
-    uint32_t nComponentIndex;
-    uint8_t* pComponentData;
-    D2UnitDataMonsterStrc* pMonsterData;
-    uint64_t nSeedHighU;
-    uint32_t nSeedLow;
     if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
       return;
     }
-    if (!pMonRegionField || pMonRegionField->pad <= 0) {
-      if (false || !pUnit->pUnitData.pUnitDataMonster) {
-        pComponentData = 0;
-      } else {
-        pComponentData = pUnit->pUnitData.pUnitDataMonster->Components;
-      }
 
-      nComponentIndex = 0;
-      for (nLoopCount = 0; nLoopCount < 0x10; nLoopCount++) {
-        nRollResult = D2Common::DATATBLS::OverlayTbls::GetComponentsData(pUnit, nComponentIndex);
-        if ((int)nRollResult <= 0) {
-          byComponent = 0;
-        } else {
-          nSeedLow = pUnit->sSeed.nSeedLow;
-          nSeedHighU = (uint64_t)pUnit->sSeed.nSeedHigh;
-          if (nRollResult & nRollResult - 1) {
-            DVar2 = (D2SeedStrc)((uint64_t)nSeedLow * 0x6ac690c5 + nSeedHighU);
-            pUnit->sSeed.nSeedHigh = DVar2.nSeedHigh;
-            pUnit->sSeed.nSeedLow = DVar2.nSeedLow;
-            byComponent = (uint8_t)(DVar2.nSeedLow % nRollResult);
-          } else {
-            DVar2 = (D2SeedStrc)((uint64_t)nSeedLow * 0x6ac690c5 + nSeedHighU);
-            pUnit->sSeed.nSeedHigh = DVar2.nSeedHigh;
-            pUnit->sSeed.nSeedLow = DVar2.nSeedLow;
-            byComponent = (char)nRollResult - 1U & (uint8_t)DVar2.nSeedLow;
-          }
-        }
-
-        pComponentData[nComponentIndex] = byComponent;
-        nComponentIndex++;
+    if (pMonRegionField && pMonRegionField->pad > 0) {
+      D2MonsterRegionFieldSubStrc* pVariant = &pMonRegionField->aArray[D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, (uint32_t)pMonRegionField->pad)];
+      D2MonsterRegionFieldSubStrc* pComponents = (D2MonsterRegionFieldSubStrc*)(pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->Components : nullptr);
+      if (pComponents) {
+        *pComponents = *pVariant;
       }
     } else {
-      D2MonsterRegionFieldSubStrc* pDVar1;
-      nRollResult = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, (uint32_t)pMonRegionField->pad);
-      pDVar1 = pMonRegionField->aArray + nRollResult;
-      if (pUnit->eUnitType == UNIT_MONSTER) {
-        pMonsterData = pUnit->pUnitData.pUnitDataMonster;
-        if (pMonsterData && pMonsterData->Components) {
-          *(uint32_t*)pMonsterData->Components = *(uint32_t*)pDVar1->aComponentVariants;
-          *(uint32_t*)(pMonsterData->Components + 4) = *(uint32_t*)(pDVar1->aComponentVariants + 4);
-          *(uint32_t*)(pMonsterData->Components + 8) = *(uint32_t*)(pDVar1->aComponentVariants + 8);
-          *(uint32_t*)(pMonsterData->Components + 0xc) = *(uint32_t*)(pDVar1->aComponentVariants + 0xc);
-          return;
-        }
-      }
+      uint8_t* pComponents = pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->Components : nullptr;
+      int32_t nComponent = 0;
+      int32_t nCount = 16;
+      do {
+        pComponents[nComponent] = (uint8_t)D2_SeedRollLimited(&pUnit->sSeed, D2Common::DATATBLS::OverlayTbls::GetComponentsData(pUnit, nComponent));
+        nComponent++;
+      } while (--nCount);
     }
 }
 
@@ -496,13 +458,6 @@ void __fastcall MONSTER_KillAllInLevel(::SGAMEDATA * pGame, int32_t nAltMonClass
 #define min(a, b) (((a) < (b)) ? (a) : (b))
 #endif
 
-// MONSTER_SetComponent: stores one component slot of a monster unit, inlined into its callers.
-static inline void MONSTER_SetComponent(D2UnitStrc * pUnit, int nComponent, uint8_t nValue) {
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      pUnit->pUnitData.pUnitDataMonster->Components[nComponent] = nValue;
-    }
-}
-
 // MONSTER_GetMonStats2Txt: the monstats2 record of a monstats class, inlined into its callers.
 static D2_FORCEINLINE D2MonStats2Txt * MONSTER_GetMonStats2Txt(int nClassId) {
     if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
@@ -552,13 +507,13 @@ static void __stdcall MONSTER_InitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom,
     MONSTER_RollComponentAppearance(pMonRegionField, pUnit);
     switch (nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? nClassId : -1) {
       case 0x137:
-        MONSTER_SetComponent(pUnit, 10, (uint8_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 4));
+        UNIT::Monster::SetComponent(pUnit, 10, (uint8_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 4));
         break;
       case 0x138:
         {
           uint8_t nComponent = (uint8_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 4);
-          MONSTER_SetComponent(pUnit, 10, nComponent);
-          MONSTER_SetComponent(pUnit, 11, nComponent);
+          UNIT::Monster::SetComponent(pUnit, 10, nComponent);
+          UNIT::Monster::SetComponent(pUnit, 11, nComponent);
           break;
         }
     }
