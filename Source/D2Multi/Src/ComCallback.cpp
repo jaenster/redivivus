@@ -2297,6 +2297,18 @@ D2_INLINE BOOL __fastcall COMCALLBACK_IsCDKeyText(const uint8_t * pbText) {
     return 1;
 }
 
+// The upper-case hex digit of the low nibble of nValue.
+// 00449840 is the out-of-line copy, with no callers; COMCALLBACK_RemoveUserFromList expands it.
+D2_INLINE uint32_t __fastcall COMCALLBACK_ToHexDigit(uint32_t nValue) {
+    uint32_t nDigit = nValue & 0xf;
+    if (nDigit >= 10) {
+      nDigit += 0x37;
+    } else {
+      nDigit += 0x30;
+    }
+    return nDigit;
+}
+
 // 1.14d mac: 002dca5f
 void __fastcall COMCALLBACK_RemoveUserFromList(char * nStrBase, uint32_t * pnCarryMask) {
     uint32_t nBitMask = 1;
@@ -2310,10 +2322,8 @@ void __fastcall COMCALLBACK_RemoveUserFromList(char * nStrBase, uint32_t * pnCar
         *pnCarryMask |= nBitMask;
       }
 
-      uint32_t nNibble = nSum >> 4 & 0xf;
-      pbHexPair[-1] = nNibble >= 10 ? nNibble + 0x37 : nNibble + 0x30;
-      nNibble = nSum & 0xf;
-      *pbHexPair = nNibble >= 10 ? nNibble + 0x37 : nNibble + 0x30;
+      pbHexPair[-1] = COMCALLBACK_ToHexDigit(nSum >> 4);
+      *pbHexPair = COMCALLBACK_ToHexDigit(nSum);
       pbHexPair += 2;
       nBitMask *= 2;
     } while (--nByteCount);
@@ -2394,4 +2404,5 @@ static void * keep_00446d60 = (0 ? (COMCALLBACK_IsMaleClass(*(int *)0), (void *)
 static void * keep_00446d30 = (0 ? (COMCALLBACK_GetUserSortRank(*(D2ChannelUserStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00449320 = (0 ? (COMCALLBACK_AddChannelUserEntry(*(char * *)0, *(uint32_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_00447390 = (0 ? (COMCALLBACK_CompareAccountNames(*(char * *)0, *(char * *)0), (void *)0) : (void *)0);
+static void * keep_00449840 = (0 ? (COMCALLBACK_ToHexDigit(*(uint32_t *)0), (void *)0) : (void *)0);
 } // namespace D2Multi::ComCallback
