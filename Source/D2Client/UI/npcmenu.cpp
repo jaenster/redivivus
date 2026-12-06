@@ -4351,73 +4351,56 @@ void __stdcall NPCMENU_ExecuteShopTransaction(int32_t bSkipConfirm, uint8_t byMo
     // Static local variables (originally global data)
     static int gbNpcMenuExecutingTransaction; D2_STATIC_GUARD_BSS(gbNpcMenuExecutingTransaction, "D2Client::UI::npcmenu::NPCMENU_ExecuteShopTransaction::gbNpcMenuExecutingTransaction");
 
-    DWORD dwTickCount;
-    uint32_t nItemClassId;
-    D2ItemsTxt* pItemTxt;
-    uint8_t byTransactionCmd;
-    uint32_t dwBuyFlags;
-    POINT sDialogPos;
-    int32_t nDialogStrIdx;
-    if (gbNpcMenuTransactionPending == '\0') {
+    if (!gbNpcMenuTransactionPending) {
       Inv::INV_ReturnToShopFromRepair();
       return;
     }
 
+    uint8_t byTransactionCmd;
     switch (gNpcMenuState.nTransactionType) {
       case 1:
-        {
-          byTransactionCmd = 0x32;
-          break;
-        }
+        byTransactionCmd = 0x32;
+        break;
       case 2:
-        {
-          byTransactionCmd = 0x33;
-          break;
-        }
+        byTransactionCmd = 0x33;
+        break;
       case 3:
-        {
-          byTransactionCmd = 0x35;
-          Sound::SOUND_PlaySound(SOUND_CURSOR_AMAZON_SELECT, nullptr, 0, 0, 0);
-          break;
-        }
+        byTransactionCmd = 0x35;
+        Sound::SOUND_PlaySound(SOUND_CURSOR_AMAZON_SELECT, nullptr, 0, 0, 0);
+        break;
       default:
-        {
-          gNpcMenuState.eNpcUiState = NPCUI_SHOP;
-          Inv::INV_ReturnToShopFromRepair();
-          return;
-        }
+        gNpcMenuState.eNpcUiState = NPCUI_SHOP;
+        Inv::INV_ReturnToShopFromRepair();
+        return;
     }
 
-    D2UnitStrc* pUnit = 0;
-    eCollisionFlags eItemAnimMode = COLLIDE_NONE;
+    uint32_t nItemMode = 0;
     gNpcMenuState.nActiveContainer = 0;
-    BOOL bIsGamble = Inv::INV_GetGambleFlag();
-    if (bIsGamble) {
-      dwTickCount = GetTickCount();
-      if (dwTickCount - gbNpcMenuExecutingTransaction < 2000) {
+    D2UnitStrc* pUnit = 0;
+    if (Inv::INV_GetGambleFlag()) {
+      if (GetTickCount() - gbNpcMenuExecutingTransaction < 2000) {
         Inv::INV_ReturnToShopFromRepair();
         return;
       }
-
       gbNpcMenuExecutingTransaction = GetTickCount();
     } else {
-      D2UnitStrc* pCursorItem_lcl;
       pUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gnNpcMenuTransactionItemGUID, UNIT_ITEM);
-      if (!pUnit) {
+      if (pUnit) {
+        nItemMode = pUnit->eAnimMode.eMissileCollision;
+        if (gNpcMenuState.nTransactionType == 2) {
+          D2InventoryStrc* pInventory = gpNpcShopOwnerUnit->pInventory;
+          gNpcMenuState.nPreviousGold = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory) == pUnit;
+        }
+      } else {
         gNpcMenuState.eNpcUiState = NPCUI_SHOP;
         Inv::INV_HandleGambleMessage();
         gbNpcMenuShopTransactionActive = GetTickCount();
-        gnNpcMenuShopTransactionCost++;
+        ++gnNpcMenuShopTransactionCost;
         gbNpcMenuTransactionPending = 0;
         return;
       }
-
-      eItemAnimMode = pUnit->eAnimMode.eMissileCollision;
-      if (gNpcMenuState.nTransactionType == 2) {
-        pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(gpNpcShopOwnerUnit->pInventory);
-        gNpcMenuState.nPreviousGold = (uint32_t)(pCursorItem_lcl == pUnit);
-      }
     }
+
     if (bSkipConfirm) {
       Inv::INV_TrySetRepairMode();
     } else {
@@ -4427,59 +4410,45 @@ void __stdcall NPCMENU_ExecuteShopTransaction(int32_t bSkipConfirm, uint8_t byMo
     gNpcMenuState.eNpcUiState = NPCUI_TRANSACTION_PENDING;
     gdwNpcMenuLastClickTimestamp = GetTickCount();
     if (byTransactionCmd == 0x32) {
-      dwBuyFlags = (uint32_t)eItemAnimMode << 0x10;
       if (gNpcMenuState.nShopMode) {
-        dwBuyFlags |= 2;
+        nItemMode = ((uint32_t)(uint16_t)nItemMode << 16) | 2;
+      } else {
+        nItemMode = (uint32_t)(uint16_t)nItemMode << 16;
       }
       if (byMode & 4) {
-        if (!pUnit) {
-          nItemClassId = -1;
-        } else {
-          nItemClassId = pUnit->nClassId;
-        }
-
-        pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-        if (pItemTxt && pItemTxt->bMultibuy != '\0') {
-          dwBuyFlags |= 0x80000000;
+        D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(D2Common::Units::GetClassIdInline(pUnit));
+        if (pItemTxt && pItemTxt->bMultibuy) {
+          nItemMode |= 0x80000000;
         }
       }
-
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x32, gNpcMenuState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, dwBuyFlags, gNpcMenuState.nTransactionCost);
+      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x32, gNpcMenuState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, nItemMode, gNpcMenuState.nTransactionCost);
       gNpcMenuState.nLastTransactionGold = UNIT::SOUND_GetIdFromUnit(pUnit);
-    } else {
-      nDialogStrIdx = gNpcMenuState.nTransactionCost;
-      if (byTransactionCmd == 0x35) {
-        bIsGamble = Inv::INV_GetGambleFlag();
-        if (bIsGamble) {
-          nDialogStrIdx = -0x80000000;
-        } else {
-          if (pUnit) {
-            nDialogStrIdx = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_durability, 0);
-            byTransactionCmd = 0x35;
-          } else {
-            byTransactionCmd = 0x35;
-            nDialogStrIdx = 0;
-          }
-        }
+    } else if (byTransactionCmd == 0x35) {
+      if (Inv::INV_GetGambleFlag()) {
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(byTransactionCmd, gNpcMenuState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, (uint16_t)nItemMode, 0x80000000);
+      } else if (pUnit) {
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x35, gNpcMenuState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, (uint16_t)nItemMode, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_durability, 0));
+      } else {
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x35, gNpcMenuState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, (uint16_t)nItemMode, 0);
       }
-
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(byTransactionCmd, gNpcMenuState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, (uint32_t)eItemAnimMode, nDialogStrIdx);
+    } else {
+      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(byTransactionCmd, gNpcMenuState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, (uint16_t)nItemMode, gNpcMenuState.nTransactionCost);
     }
+
     if (gNpcMenuState.pTransactionWaitDialog) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11b6);
       exit(-1);
     }
 
+    POINT sDialogPos;
     sDialogPos.x = 0;
     sDialogPos.y = 0;
     NPCMENU_CalculateDialogPosition(&sDialogPos);
     gNpcMenuState.pTransactionWaitDialog = Dialog::AllocDialogStrc(sDialogPos.x, sDialogPos.y, NPCMENU_EmptyDialogDrawHandler, nullptr, 0, 0, 1, 0, 0, 0, 1);
-    dwTickCount = GetTickCount();
-    gNpcMenuState.nCurrentNpcClassId = dwTickCount + 60000;
+    gNpcMenuState.nCurrentNpcClassId = GetTickCount() + 60000;
     gNpcMenuState.nCurrentNpcGUID = 0;
     Dialog::DIALOG_SetHighlightStyle(gNpcMenuState.pTransactionWaitDialog, 0);
     Dialog::AddStringData(gNpcMenuState.pTransactionWaitDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd19), 0xf, 0, 0, 1, 0, 0);
-    return;
 }
 
 void __stdcall NPCMENU_CancelShopTransaction() {
