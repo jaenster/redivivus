@@ -182,23 +182,6 @@ uint16_t * __fastcall STRING_CopyWideString(uint16_t * wDestination, uint16_t * 
     return wDestination;
 }
 
-// 1.14d mac: 002ba130
-int32_t __fastcall STRING_GetWideStringLength(uint16_t * wszString) {
-    int nLength = 0;
-    if (!wszString) {
-      return nLength;
-    }
-
-    uint16_t wCurChar = *wszString;
-    while (wCurChar != L'\0') {
-      wszString++;
-      nLength++;
-      wCurChar = *wszString;
-    }
-
-    return nLength;
-}
-
 uint16_t * __fastcall UNICODE_FindSubstringNoCase(uint16_t * pwszHaystack, uint16_t * pwszNeedle) {
     uint16_t wNeedleMapped;
     uint16_t wNeedleMapped2;
