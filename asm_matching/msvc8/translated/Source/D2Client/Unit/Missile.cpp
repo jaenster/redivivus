@@ -4014,7 +4014,7 @@ int32_t __fastcall MISSILE_CltHitFn43_HfFragment2(D2UnitStrc * pUnit, D2UnitStrc
 
 // Spawns a fixed ring of 14 fragment missiles (MISSILE_Hffragment1) radiating outward from a parent missile unit, used by the Frozen Orb / Hydra-style ring-burst effect. Uses a hardcoded table of 14 (dx, dy) offset pairs to define the ring geometry; computes per-fragment travel distance via Manhattan-distance approximation to set nTotalFrames proportional to pTxtMissiles->Range. After spawning each fragment, sets its target X (from nParam) and a seeded random target Y offset (+/-11 frames) for spread. Iterates all 14 slots regardless of spawn failures.
 static void __stdcall MISSILE_CreateCircularRing(D2UnitStrc * pUnit, int32_t nTargetX) {
-    D2MissilesTxt* pRingMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(MISSILE_Hffragment1);
+    D2MissilesTxt* pRingMissileTxt = (int)MISSILE_Hffragment1 >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? nullptr : D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + MISSILE_Hffragment1;
     int32_t aRingOffsetX[14] = { -4, 2, 4, -3, -2, 3, 5, -3, -5, 5, -6, -1, 0, 6 };
     int32_t aRingOffsetY[14] = { 6, 4, -4, -2, 1, 7, 0, 3, -4, -3, 4, -5, 5, -3 };
     D2UnitStrc* pOwnerUnit = CUnit::MISSILE_GetOwnerUnit(pUnit);
