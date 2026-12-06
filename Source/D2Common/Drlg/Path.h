@@ -61,6 +61,23 @@ struct D2DrlgPathNodeStrc {
 
 #endif // D2_MODULE_D2Common
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
+// One straight path segment: DRLGPATH_UpdatePathVelocityAndDirection fills the direction and velocity
+// from the two points, DRLGPATH_StepPathWithCollisionCheck walks it in 16.16 steps.
+struct D2PathSegmentStrc {
+    /* 0x00 */ D2PathPointStrc tStart;
+    /* 0x04 */ D2PathPointStrc tTarget;
+    /* 0x08 */ POINT tDirection; // unit direction vector (DRLGPATH_CalcPathDirection)
+    /* 0x10 */ int nVelocityX; // tDirection.x * nSpeed >> 8
+    /* 0x14 */ int nVelocityY; // tDirection.y * nSpeed >> 8
+    /* 0x18 */ int nSpeed; // 0: the segment is not walked
+    /* 0x1C */ uint8_t nDirection; // 6-bit direction
+    /* 0x1D */ uint8_t _pad1D[3];
+    /* 0x20 */ uint32_t dwFlags; // 0x200: direction rotated by 0x20
+};
+static_assert(sizeof(void*) != 4 || sizeof(D2PathSegmentStrc) == 0x24, "D2PathSegmentStrc is 0x24 bytes on x86");
+
+#endif // D2_MODULE_D2Common
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 struct D2DrlgRoomAStarNodeStrc {
     /* 0x00 */ short nFCost; // A* f = g + h
     /* 0x02 */ short nHCost; // heuristic to goal
@@ -187,7 +204,7 @@ void __thiscall DRLGPATH_GetDirectionTripletPacked(uint32_t * pnDirOut, uint32_t
 // and checks for overshoot (velocity > remaining distance). Returns 0 if overshooting
 // (meaning the path would skip past the target), 1 otherwise.
 // Handles 0x200 flag for 6-bit direction wrapping (isometric adjustment).
-uint32_t __fastcall DRLGPATH_UpdatePathVelocityAndDirection(uint32_t * pPathData);
+uint32_t __fastcall DRLGPATH_UpdatePathVelocityAndDirection(struct D2PathSegmentStrc * pPath);
 // Normalizes a pair of fixed-point values to prevent overflow in subsequent math.
 // Repeatedly right-shifts both values until each fits within [-0x10000, 0x10000].
 // Used by DRLGPATH_StepPathWithCollisionCheck to keep velocity components in
@@ -200,7 +217,7 @@ void __fastcall DRLGPATH_NormalizeFixedPointPair(int * pnStepX, int * pnStepY);
 // for obstacles. Returns 0 if a collision is detected (path blocked), 1 if the
 // path can proceed or has reached the target. Halts with an error if target
 // position is at the sentinel value -0x7FFF8000.
-uint32_t __fastcall DRLGPATH_StepPathWithCollisionCheck(struct D2PathTypeArg * pPathTypeArg, uint32_t * pPathData);
+uint32_t __fastcall DRLGPATH_StepPathWithCollisionCheck(struct D2PathTypeArg * pPathTypeArg, struct D2PathSegmentStrc * pPath);
 // Applies a directional offset to a missile's position based on the owner's facing direction and an offset radius. Uses sin/cos lookup tables to compute the X/Y displacement.
 void __fastcall DRLGPATH_ApplyMissileOffset(struct D2DynamicPathStrc * pDynamicPath);
 // Writes the effective target position (pOutPos->nX, pOutPos->nY) for a missile by reading its owner unit's position via pGfxDataCopy (static or dynamic path). If the missile carries a non-zero offset radius in uSideData[4], applies a direction-based polar offset using the sinTable, allowing missiles to spiral or orbit around their target point.

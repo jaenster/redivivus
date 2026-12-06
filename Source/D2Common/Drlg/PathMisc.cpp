@@ -38,36 +38,36 @@ namespace D2Common::Drlg::Path {
 // for obstacles. Returns 0 if a collision is detected (path blocked), 1 if the
 // path can proceed or has reached the target. Halts with an error if target
 // position is at the sentinel value -0x7FFF8000.
-uint32_t __fastcall DRLGPATH_StepPathWithCollisionCheck(D2PathTypeArg * pPathTypeArg, uint32_t * pPathData) {
+uint32_t __fastcall DRLGPATH_StepPathWithCollisionCheck(D2PathTypeArg * pPathTypeArg, D2PathSegmentStrc * pPath) {
     eCollisionFlags eCollisionResult;
     int nTmp;
     int nStepSize;
     D2RoomStrc* pRoom;
-    if (!pPathData[6]) {
+    if (!pPath->nSpeed) {
       return 0;
     }
 
-    DRLGPATH_UpdatePathVelocityAndDirection(pPathData);
-    if (!pPathData[6]) {
+    DRLGPATH_UpdatePathVelocityAndDirection(pPath);
+    if (!pPath->nSpeed) {
       return 0;
     }
 
     uint32_t nVelX;
-    nVelX = pPathData[4];
+    nVelX = pPath->nVelocityX;
     uint32_t nVelY;
-    nVelY = pPathData[5];
+    nVelY = pPath->nVelocityY;
     if (!nVelX && !nVelY) {
       return 0;
     }
 
     int nFpSrcX;
-    nFpSrcX = ((uint32_t)(uint16_t)pPathData[1] << 0x10) + 0x8000;
+    nFpSrcX = ((uint32_t)pPath->tTarget.nX << 0x10) + 0x8000;
     int nFpSrcY;
-    nFpSrcY = ((uint32_t)*(uint16_t*)((char*)pPathData + 6) << 0x10) + 0x8000;
+    nFpSrcY = ((uint32_t)pPath->tTarget.nY << 0x10) + 0x8000;
     int nFpDstX;
-    nFpDstX = ((uint32_t)*(uint16_t*)((char*)pPathData + 2) << 0x10) + 0x8000;
+    nFpDstX = ((uint32_t)pPath->tStart.nY << 0x10) + 0x8000;
     int nFpDstY;
-    nFpDstY = ((uint32_t)(uint16_t)*pPathData << 0x10) + 0x8000;
+    nFpDstY = ((uint32_t)pPath->tStart.nX << 0x10) + 0x8000;
     int nFpCurY;
     nFpCurY = nFpDstX;
     DRLGPATH_NormalizeFixedPointPair((int*)&nVelX, (int*)&nVelY);
