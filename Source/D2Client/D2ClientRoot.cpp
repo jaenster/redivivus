@@ -992,6 +992,16 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x89_QUESTEVENTTRIGGER(char * pBytes) {
     Source::ClientEngine::HandleIncoming0x89((uint32_t)(uint8_t)pBytes[1]);
 }
 
+// The item on the local player's cursor, or NULL without a player. Unreferenced in 1.14d.
+D2UnitStrc * __stdcall Unreferenced_004bf990() {
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    if (pPlayer) {
+      return D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pPlayer->pInventory);
+    }
+
+    return nullptr;
+}
+
 int __stdcall TEXT_EmptyCallback() {
     return 0;
 }
