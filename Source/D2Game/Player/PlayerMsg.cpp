@@ -2761,6 +2761,10 @@ eD2ServerIncomingStatus __fastcall SCMD_0x19_PickUpToCursor(::SGAMEDATA * pGame,
     return SERVERSTATUS_OK;
 }
 
+static inline BOOL IsBodyLocValidInline(int nBodyLoc) {
+    return nBodyLoc >= BODYLOC_HEAD && nBodyLoc <= BODYLOC_GLOVES;
+}
+
 // C->S 0x1A Equip Item (9 bytes)
 // [op:1][itemGUID:u32][bodyLoc:u8][pad:3]
 // Cursor item to body location (1-10). Handles weapon swap, sockets.
@@ -2776,7 +2780,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x1A_EquipItem(::SGAMEDATA * pGame, D2Un
     if (eCursorStatus != SERVERSTATUS_OK) {
       return eCursorStatus;
     }
-    if (PLRMSG_CheckBodyLoc(nBodyLoc) != SERVERSTATUS_OK) {
+    if (!IsBodyLocValidInline(nBodyLoc)) {
       return SERVERSTATUS_BAD_DATA;
     }
 
@@ -2786,6 +2790,11 @@ eD2ServerIncomingStatus __fastcall SCMD_0x1A_EquipItem(::SGAMEDATA * pGame, D2Un
     }
 
     UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
+    // The cheat trace's item-name buffer: the release build drops the trace, but the buffer
+    // makes /GS copy the pointer parameters, so pPacket loads at entry and no local takes a
+    // parameter slot.
+    char szItemName[32];
+    (void)szItemName;
     return SERVERSTATUS_BAD_PARAMS;
 }
 
@@ -2793,10 +2802,6 @@ eD2ServerIncomingStatus __fastcall SCMD_0x1A_EquipItem(::SGAMEDATA * pGame, D2Un
 // [op:1][itemGUID:u32][bodyLoc:u8][pad:3]
 // Body location to cursor. Weapon swap logic, socket handling, sound events.
 // 1.14d mac: 002014e7
-static inline BOOL IsBodyLocValidInline(int nBodyLoc) {
-    return nBodyLoc >= BODYLOC_HEAD && nBodyLoc <= BODYLOC_GLOVES;
-}
-
 eD2ServerIncomingStatus __fastcall SCMD_0x1B_EquipToSwapSlot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2GSPacketClt0x1B_UnequipItem * pPacket, uint32_t nSize) {
     if (nSize != 9) {
       return SERVERSTATUS_BAD_PARAMS;
