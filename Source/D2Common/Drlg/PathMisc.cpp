@@ -799,79 +799,35 @@ int32_t __fastcall PATH_FindPathForceMove(D2PathTypeArg * pPathTypeArg) {
 // Pathfinding callback that computes a knockback destination for a unit. Derives displacement from source to target using the dominant-axis normalisation scaled by half the path's nDist, then raycasts (Bresenham) the resulting endpoint back through collision geometry. Writes the final reachable point into pDynamicPath->PathPoints[0] and sets dwPathPoints=1. Returns 1 if the unit actually moved, 0 if blocked at source.
 // 1.14d mac: 00181ca4
 int32_t __fastcall PATH_FindPathKnockback(D2PathTypeArg * pPathTypeArg) {
-    int nDeltaY;
-    int nAbsDY;
-    int nAbsDX;
-    int nDominantAxis;
-    D2PathPointStrc ptKnockTarget;
-    eD2UnitType eUnitType;
-    eD2UnitType eTargetUnitType;
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
-    int nKnockDist = (pDynamicPath->nDist >> 1) + 1;
-    D2UnitStrc* pTargetUnit = pDynamicPath->pTargetUnit;
-    if (pTargetUnit) {
-      int nDeltaX;
-      ptKnockTarget = pPathTypeArg->tStartCoord;
-      eUnitType = pTargetUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nDeltaX = pTargetUnit->pPath.pStaticPath->nPosX;
-      } else if (pTargetUnit->pPath.pDynamicPath) {
-        nDeltaX = PATH::DynamicPath::GetXPos(pTargetUnit->pPath.pDynamicPath);
-      } else {
-        nDeltaX = 0;
+    const int nKnockDist = (pDynamicPath->nDist >> 1) + 1;
+    D2PathPointStrc tFinal;
+    if (pDynamicPath->pTargetUnit) {
+      tFinal = pPathTypeArg->tStartCoord;
+      const int nTargetX = Units::GetXPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
+      const int nTargetY = Units::GetYPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
+      int nDeltaX = pPathTypeArg->tStartCoord.nX - nTargetX;
+      int nDeltaY = pPathTypeArg->tStartCoord.nY - nTargetY;
+      if (const int nMax = (nDeltaX < 0 ? -nDeltaX : nDeltaX) > (nDeltaY < 0 ? -nDeltaY : nDeltaY) ? (nDeltaX < 0 ? -nDeltaX : nDeltaX) : (nDeltaY < 0 ? -nDeltaY : nDeltaY)) {
+        nDeltaX = nKnockDist * nDeltaX / nMax;
+        nDeltaY = nKnockDist * nDeltaY / nMax;
       }
-
-      pTargetUnit = pDynamicPath->pTargetUnit;
-      eTargetUnitType = pTargetUnit->eUnitType;
-      if (eTargetUnitType == UNIT_OBJECT || (int)eTargetUnitType > 3 && (int)eTargetUnitType <= 5) {
-        nDeltaY = pTargetUnit->pPath.pStaticPath->nPosY;
-      } else if (pTargetUnit->pPath.pDynamicPath) {
-        nDeltaY = PATH::DynamicPath::GetYPos(pTargetUnit->pPath.pDynamicPath);
-      } else {
-        nDeltaY = 0;
-      }
-
-      nDeltaX = (uint32_t)pPathTypeArg->tStartCoord.nX - nDeltaX;
-      nDeltaY = (uint32_t)pPathTypeArg->tStartCoord.nY - nDeltaY;
-      nAbsDX = nDeltaX;
-      if (nDeltaX < 0) {
-        nAbsDX = -nDeltaX;
-      }
-
-      nAbsDY = nDeltaY;
-      if (nDeltaY < 0) {
-        nAbsDY = -nDeltaY;
-      }
-
-      nDominantAxis = nDeltaY;
-      if (nAbsDX > nAbsDY) {
-        nDominantAxis = nDeltaX;
-      }
-      if (nDominantAxis < 0) {
-        nDominantAxis = -nDominantAxis;
-      }
-      if (nDominantAxis) {
-        nDeltaX = nKnockDist * nDeltaX / nDominantAxis;
-        nDeltaY = nKnockDist * nDeltaY / nDominantAxis;
-      }
-
-      ptKnockTarget.nY += (short int)nDeltaY;
-      ptKnockTarget.nX += (short int)nDeltaX;
+      tFinal.nX += nDeltaX;
+      tFinal.nY += nDeltaY;
     } else {
-      ptKnockTarget = pPathTypeArg->tTargetCoord;
+      tFinal = pPathTypeArg->tTargetCoord;
     }
 
-    pDynamicPath->PathPoints[0] = ptKnockTarget;
-    DRLGPATH_RaycastBresenhamLine((uint32_t)d2_bits_of(pPathTypeArg->tStartCoord), &ptKnockTarget, pDynamicPath);
-    uint16_t nFinalX = ptKnockTarget.nX;
-    PATH::DynamicPath::SetSP1(pDynamicPath, ptKnockTarget.nX, ptKnockTarget.nY);
-    if (nFinalX == pPathTypeArg->tStartCoord.nX && ptKnockTarget.nY == pPathTypeArg->tStartCoord.nY) {
+    pDynamicPath->PathPoints[0] = tFinal;
+    DRLGPATH_RaycastBresenhamLine(pPathTypeArg->tStartCoord, &tFinal, pDynamicPath);
+    PATH::DynamicPath::SetSP1(pDynamicPath, tFinal.nX, tFinal.nY);
+    if (tFinal.nX == pPathTypeArg->tStartCoord.nX && tFinal.nY == pPathTypeArg->tStartCoord.nY) {
       return 0;
     }
 
-    pDynamicPath->PathPoints[0] = ptKnockTarget;
+    pDynamicPath->PathPoints[0] = tFinal;
     pDynamicPath->dwPathPoints = 1;
-    return 1;
+    return pDynamicPath->dwPathPoints;
 }
 
 // Builds a circular set of path points around the origin using sin/cos lookup tables. Generates up to 77 waypoints in a spiral pattern, stored in the static path structure. Used for circular movement patterns.
