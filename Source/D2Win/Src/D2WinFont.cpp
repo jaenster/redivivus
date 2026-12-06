@@ -417,18 +417,13 @@ static void __stdcall D2WINFONT_DrawWideString(uint16_t * wszText, int32_t nX, i
 }
 
 // Wide string renderer with custom draw mode (transparency, blending). Processes color codes, newlines, horizontal centering, glyph rendering. Returns pointer to last processed glyph data.
-static void __stdcall D2WINFONT_DrawWideStringWithDrawMode(int32_t nX, uint16_t * wszText, GLOBALPALLETE eGlobalPalette, int32_t nY, int32_t nWidth, int32_t bCenterHorizontally, DRAWMODE eDrawMode) {
-    int32_t nLineWidth;
-    D2FontGlyphStrc* pCurGlyphEntry;
-    uint16_t* pColorArgChar;
+static void __stdcall D2WINFONT_DrawWideStringWithDrawMode(uint16_t * wszText, int32_t nX, GLOBALPALLETE eGlobalPalette, int32_t nY, int32_t nWidth, int32_t bCenterHorizontally, DRAWMODE eDrawMode) {
     D2GfxDataStrc sGfxData;
-    uint16_t wszColorMarker[2];
     int32_t nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
     int nCharIndex = 0;
-    int nPositionX = nX;
+    int32_t nStartX = nX;
     if (bCenterHorizontally) {
-      nLineWidth = D2WINFONT_GetFirstLinePixelWidth((uint16_t*)wszText);
-      nPositionX = nX + (nWidth - nLineWidth >> 1);
+      nX += nWidth - D2WINFONT_GetFirstLinePixelWidth(wszText) >> 1;
     }
 
     memset(&sGfxData, 0, sizeof(sGfxData));
@@ -438,52 +433,49 @@ static void __stdcall D2WINFONT_DrawWideStringWithDrawMode(int32_t nX, uint16_t 
       return;
     }
 
+    uint16_t* pCurChar = wszText;
     do {
-      uint16_t wCharCode;
-      wCharCode = *wszText;
-      pColorArgChar = wszText + 1;
-      if ((uint16_t)*wszText < 0x100 && *wszText == L'\xff') {
-        wszColorMarker[0] = *pColorArgChar;
-        pColorArgChar = wszText + 2;
-        nLineWidth = D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsN((uint16_t*)wszColorMarker, gwFontHeightDefault, 1);
-        if (!nLineWidth) {
-          if (!(nCharIndex + 2 < nStrLen)) {
+      UnicodeChar tChar = *(UnicodeChar*)pCurChar;
+      ++pCurChar;
+      ++nCharIndex;
+      if (((UnicodeChar*)pCurChar)[-1].isPipe()) {
+        UnicodeChar tColorCode = *(UnicodeChar*)pCurChar;
+        ++nCharIndex;
+        ++pCurChar;
+        if (!D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsN((uint16_t*)&tColorCode, gwFontHeightDefault, 1)) {
+          if (nCharIndex >= nStrLen) {
             eGlobalPalette = 0;
-            nCharIndex += 2;
           } else {
-            nCharIndex += 3;
-            eGlobalPalette = (uint16_t)*pColorArgChar - 0x30;
-            pColorArgChar = wszText + 3;
+            uint16_t* pDigit = pCurChar;
+            ++nCharIndex;
+            ++pCurChar;
+            eGlobalPalette = *pDigit - '0';
             if ((int)eGlobalPalette >= 0xd) {
               eGlobalPalette = 0;
             }
           }
         } else {
-          pColorArgChar = wszText + 1;
-          pCurGlyphEntry = (*gpfnFontGetCharWidth)(wCharCode);
-          sGfxData.nFrameNumber = (int)*(uint16_t*)(pCurGlyphEntry->abUnverified + 6);
-          D2gfx::D2GFX::D2GFX_DrawShiftedImage(&sGfxData, nPositionX, nY, -1, eDrawMode, eGlobalPalette);
-          nPositionX += (uint32_t)pCurGlyphEntry->abUnverified[1];
-          nCharIndex++;
+          --nCharIndex;
+          --pCurChar;
+          D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*(const int*)&tChar);
+          sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+          D2gfx::D2GFX::D2GFX_DrawShiftedImage(&sGfxData, nX, nY, -1, eDrawMode, eGlobalPalette);
+          nX += pGlyph->abUnverified[1];
         }
-      } else if (wCharCode != L'\n') {
-        pCurGlyphEntry = (*gpfnFontGetCharWidth)(wCharCode);
-        sGfxData.nFrameNumber = (int)*(uint16_t*)(pCurGlyphEntry->abUnverified + 6);
-        D2gfx::D2GFX::D2GFX_DrawShiftedImage(&sGfxData, nPositionX, nY, -1, eDrawMode, eGlobalPalette);
-        nPositionX += (uint32_t)pCurGlyphEntry->abUnverified[1];
-        nCharIndex++;
+      } else if (tChar.wChar != L'\n') {
+        D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*(const int*)&tChar);
+        sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+        D2gfx::D2GFX::D2GFX_DrawShiftedImage(&sGfxData, nX, nY, -1, eDrawMode, eGlobalPalette);
+        nX += pGlyph->abUnverified[1];
       } else {
-        nPositionX = nX;
         if (bCenterHorizontally) {
-          nLineWidth = D2WINFONT_GetFirstLinePixelWidth((uint16_t*)pColorArgChar);
-          nPositionX = (nWidth - nLineWidth >> 1) + nX;
+          nX = (nWidth - D2WINFONT_GetFirstLinePixelWidth(pCurChar) >> 1) + nStartX;
+        } else {
+          nX = nStartX;
         }
 
-        nY += (int)((uint32_t)gaFontCache[gnLastUsedFontId].pFontTableHeader->nLineHeight * -0x10) / 10;
-        nCharIndex++;
+        nY += -0x10 * gaFontCache[gnLastUsedFontId].pFontTableHeader->nLineHeight / 10;
       }
-
-      wszText = pColorArgChar;
     } while (nCharIndex < nStrLen);
 }
 
@@ -744,16 +736,7 @@ void __fastcall D2WINFONT_DrawTextWithOptionalBackground(uint16_t * wszText, int
       nTextWidth += 8;
     }
 
-    /* DAMAGE APPLICATION: Converts D2MissileDamageDataStrc → HP loss.
-
-                         Pipeline: ToHit roll → Absorb → Resist% → DR% → HP update
-                         → Sends packet 0x95 (HP/stat update) to clients
-                         → Triggers death callbacks if HP ≤ 0
-
-                         Input: Damage packet (phys + 5 elemental types)
-                         Output: STATLIST_SetUnitStat(UNITSTAT_hitpoints)
-
-                         This connects missiles → unit stats → death. */ D2WINFONT_DrawWideStringWithDrawMode(nX, wszText, eGlobalPalette, nY, nTextWidth, bDrawBackground, eDrawMode);
+    D2WINFONT_DrawWideStringWithDrawMode(wszText, nX, eGlobalPalette, nY, nTextWidth, bDrawBackground, eDrawMode);
 }
 
 // Thunk/wrapper for DrawWideStringSimple. Direct passthrough.
