@@ -3281,35 +3281,21 @@ void __fastcall AITHINK_Fn1_SpecialCountess(::SGAMEDATA * pGame, D2UnitStrc * pU
 // Picks a random spawnable monster class from the current level's MonsterRegion table for use by generic-spawner AI. Uses pUnit's RNG seed to select an entry with genericSpawn=1; falls back to a linear scan if the random pick is invalid. Writes the chosen classId to *pClassId (the caller passes the AI's nGenericSpawnerSpecific). Always returns true.
 // 1.14d mac: 002a3c73
 bool __fastcall AI_GetRandomMonsterClassForLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int * pClassId) {
-    int nFallbackClassId;
-    D2MonsterRegionFieldStrc* pMonData;
     *pClassId = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x1c5 ? -1 : 0x1c5;
-    eD2LevelId eLevel = GetMonsterArea(pUnit);
+    const eD2LevelId eLevel = GetMonsterArea(pUnit);
     D2MonsterRegionStrc* pMonsterRegion = MonsterRegion::ReturnMonsterRegionEntryForLevel(pGame->pMonsterRegion, eLevel);
-    uint32_t nRandMonIdx = (uint32_t)pMonsterRegion->nCounter;
-    nRandMonIdx = D2_SeedRollLimited(&pUnit->sSeed, (int)nRandMonIdx);
-
-    int nClassId = pMonsterRegion->pMonData[nRandMonIdx].nClassId;
-    D2MonStatsTxt* pMonStatsTxt;
-    if ((pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr) && pMonStatsTxt->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[5]) {
+    const int nClassId = pMonsterRegion->pMonData[D2_SeedRollLimited(&pUnit->sSeed, pMonsterRegion->nCounter)].nClassId;
+    if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId), TxtMonStatsField0x0c_ns::genericSpawn)) {
       *pClassId = nClassId;
       return true;
     }
 
-    nClassId = 0;
-    if (pMonsterRegion->nCounter) {
-      pMonData = pMonsterRegion->pMonData;
-      do {
-        nFallbackClassId = pMonData->nClassId;
-        D2MonStatsTxt* pMonStatsTxt2;
-        if ((pMonStatsTxt2 = nFallbackClassId >= 0 && nFallbackClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nFallbackClassId : nullptr) && pMonStatsTxt2->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[5]) {
-          *pClassId = nFallbackClassId;
-          return true;
-        }
-
-        nClassId++;
-        pMonData++;
-      } while (nClassId < (int)(uint32_t)pMonsterRegion->nCounter);
+    for (int nIndex = 0; nIndex < pMonsterRegion->nCounter; nIndex++) {
+      const int nFallbackClassId = pMonsterRegion->pMonData[nIndex].nClassId;
+      if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nFallbackClassId), TxtMonStatsField0x0c_ns::genericSpawn)) {
+        *pClassId = nFallbackClassId;
+        return true;
+      }
     }
 
     *pClassId = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x1f0 ? -1 : 0x1f0;

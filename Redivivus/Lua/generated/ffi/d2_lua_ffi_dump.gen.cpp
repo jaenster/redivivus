@@ -509,6 +509,7 @@
 #include "Source/D2Game/Skills/SkillsServer.inline.h"
 #include "Source/D2Game/Unit/Item.h"
 #include "Source/D2Game/Unit/Monster.h"
+#include "Source/D2Game/Unit/Monster.inline.h"
 #include "Source/D2Game/Unit/Party.h"
 #include "Source/D2Game/Unit/Party.inline.h"
 #include "Source/D2Game/Unit/PlayerList.h"
