@@ -40,8 +40,8 @@ D2LUA_OV_CHECK("D2Client.Sound.SOUND_SetRightVolume", ::D2Client::Sound::d2lua_o
 D2LUA_OV_CHECK("D2Client.Sound.SOUND_DebugPrintChannels", ::D2Client::Sound::d2lua_ov_2293, "v");
 D2LUA_OV_CHECK("D2Client.Sound.SOUND_ShutdownSystem", ::D2Client::Sound::d2lua_ov_2294, "v");
 D2LUA_OV_CHECK("D2Client.Sound.SoundChaosDebug", ::D2Client::Sound::d2lua_ov_2295, "v");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_ToggleSoundMixerBinary", ::D2Client::Sound::d2lua_ov_2296, "vpp");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_CycleSoundMixerMode", ::D2Client::Sound::d2lua_ov_2297, "vpp");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_ToggleSoundMixerBinary", ::D2Client::Sound::d2lua_ov_2296, "n");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_CycleSoundMixerMode", ::D2Client::Sound::d2lua_ov_2297, "n");
 D2LUA_OV_CHECK("D2Client.Sound.SOUND_PlayFootstepSound", ::D2Client::Sound::d2lua_ov_2298, "nnnn");
 D2LUA_OV_CHECK("D2Client.Sound.Unreferenced_004e41e0", ::D2Client::Sound::d2lua_ov_2299, "n");
 D2LUA_OV_CHECK("D2Client.Sound.Unreferenced_004e4200", ::D2Client::Sound::d2lua_ov_2300, "n");
@@ -64,8 +64,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(2293, "D2Client.Sound.SOUND_DebugPrintChannels", ::D2Client::Sound::d2lua_ov_2293, 4, "v", ""),
     D2LUA_OV(2294, "D2Client.Sound.SOUND_ShutdownSystem", ::D2Client::Sound::d2lua_ov_2294, 4, "v", ""),
     D2LUA_OV(2295, "D2Client.Sound.SoundChaosDebug", ::D2Client::Sound::d2lua_ov_2295, 4, "v", ""),
-    D2LUA_OV(2296, "D2Client.Sound.SOUND_ToggleSoundMixerBinary", ::D2Client::Sound::d2lua_ov_2296, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2297, "D2Client.Sound.SOUND_CycleSoundMixerMode", ::D2Client::Sound::d2lua_ov_2297, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2296, "D2Client.Sound.SOUND_ToggleSoundMixerBinary", ::D2Client::Sound::d2lua_ov_2296, 4, "n", ""),
+    D2LUA_OV(2297, "D2Client.Sound.SOUND_CycleSoundMixerMode", ::D2Client::Sound::d2lua_ov_2297, 4, "n", ""),
     D2LUA_OV(2298, "D2Client.Sound.SOUND_PlayFootstepSound", ::D2Client::Sound::d2lua_ov_2298, 4, "nnnn", ""),
     D2LUA_OV(2299, "D2Client.Sound.Unreferenced_004e41e0", ::D2Client::Sound::d2lua_ov_2299, 4, "n", ""),
     D2LUA_OV(2300, "D2Client.Sound.Unreferenced_004e4200", ::D2Client::Sound::d2lua_ov_2300, 4, "n", ""),

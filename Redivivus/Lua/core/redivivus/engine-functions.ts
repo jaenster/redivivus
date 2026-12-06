@@ -2542,7 +2542,7 @@ export interface NS_D2Client_Sound<T extends Tier> {
     readonly "SOUND_CalculatePanning": EngineFunction<(this: void, fParam1: number, fParam2: number, fParam3: number) => number>;
     readonly "SOUND_CalculateUnitDirection": EngineFunction<(this: void, pUnit: U<T> | undefined, nSoundId: number, pfDirection: P<T, "float"> | undefined) => void>;
     readonly "SOUND_CalculateUnitDistance": EngineFunction<(this: void, pThis: number, pUnit: U<T> | undefined) => number>;
-    readonly "SOUND_CycleSoundMixerMode": EngineFunction<(this: void, pItem: P<T, "D2EscMenuItemStrc"> | undefined, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
+    readonly "SOUND_CycleSoundMixerMode": EngineFunction<(this: void) => number>;
     readonly "SOUND_DebugPrintChannels": EngineFunction<(this: void) => void>;
     readonly "SOUND_FadeOutMusic": EngineFunction<(this: void, nSoundId: number) => void>;
     readonly "SOUND_FileExists": EngineFunction<(this: void, szFileName: P<T, "char"> | undefined) => number>;
@@ -2585,7 +2585,7 @@ export interface NS_D2Client_Sound<T extends Tier> {
     readonly "SOUND_StopUnitSound": EngineFunction<(this: void, pChannel: P<T, "D2SoundChannelStrc"> | undefined) => void>;
     readonly "SOUND_StopUnitSoundByIndex": EngineFunction<(this: void, nChannelHandle: number, pUnit: U<T> | undefined, bForceStop: number) => void>;
     readonly "SOUND_TogglePauseAll": EngineFunction<(this: void) => void>;
-    readonly "SOUND_ToggleSoundMixerBinary": EngineFunction<(this: void, pItem: P<T, "D2EscMenuItemStrc"> | undefined, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
+    readonly "SOUND_ToggleSoundMixerBinary": EngineFunction<(this: void) => number>;
     readonly "SOUND_UpdateAllChannels": EngineFunction<(this: void, nFrameTime: number) => void>;
     readonly "SOUND_UpdateEnvironmentAmbience": EngineFunction<(this: void, nTick: number) => void>;
     readonly "SoundChaosDebug": EngineFunction<(this: void) => void>;
