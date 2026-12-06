@@ -2039,130 +2039,99 @@ void __fastcall SKILLDESC_DrawSkillDmgBasic(D2UnitStrc * pUnit, D2SkillStrc * pS
 
 // 1.14d mac: 000e88e0
 void __fastcall SKILLDESC_CalcAuraDamageRange(D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, int32_t * pElemType, int32_t nAuraBonusPct, uint32_t dwParam1, D2SkillStrc * pSkill, uint32_t dwParam2, D2UnitStrc * pUnit2) {
-    int32_t nMaxDmgTmp;
-    int nStatTmp;
-    BOOL eConcState;
-    int nStrDexBonus;
-    int nBonusDamage;
-    int* pnMaxDamageAlias;
-    int nUnit2;
-    int nPnMaxDamage;
     *pnMinDamage = 0;
     *pnMaxDamage = 0;
-    if (!pSkill || !pUnit2 && (!pUnit->pInventory || (pUnit2 = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory) , !pUnit2))) {
+    if (!pSkill) {
+      return;
+    }
+    if (!pUnit2) {
+      if (!pUnit->pInventory) {
+        return;
+      }
+      pUnit2 = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
+      if (!pUnit2) {
+        return;
+      }
+    }
+    if (!D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pUnit2)) {
+      return;
+    }
+    if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_MissilePotion)) {
+      int nMissileId = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wMissileType(pUnit2);
+      *pElemType = 0;
+      int nMin = D2Common::Units::Missile::GetMinDamage(nullptr, pUnit, nMissileId, 1);
+      nMin += D2Common::Units::Missile::GetMinElemDamage(nullptr, pUnit, nMissileId, 1);
+      int nMax = D2Common::Units::Missile::GetMaxDamage(nullptr, pUnit, nMissileId, 1);
+      nMax += D2Common::Units::Missile::GetMaxElemDamage(nullptr, pUnit, nMissileId, 1);
+      switch (D2Common::Units::Missile::GetElemTypeFromMissileId(nMissileId)) {
+        case 5:
+          {
+            *pElemType = 2;
+            int nLength = D2Common::Units::Missile::GetElementalLength(nullptr, pUnit, nMissileId, 1) / 25;
+            if (nLength <= 0) {
+              nLength = 1;
+            }
+            nMin /= nLength;
+            nMax /= nLength;
+            break;
+          }
+        case 4:
+          *pElemType = 3;
+          break;
+        case 1:
+          *pElemType = 1;
+          break;
+        case 2:
+          *pElemType = 4;
+          break;
+      }
+      nMin >>= 8;
+      nMax >>= 8;
+      if (nMax <= nMin) {
+        nMax = nMin;
+      }
+      *pnMinDamage = nMin;
+      *pnMaxDamage = nMax;
       return;
     }
 
-    D2UnitStrc* pWeaponUnit;
-    pWeaponUnit = pUnit2;
-    int32_t nMinDmgTmp;
-    nMinDmgTmp = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pUnit2);
-    if (!nMinDmgTmp) {
-      return;
+    int nStatBonus = 0;
+    int nAttrBonus = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wStrBonus(pUnit2);
+    if (nAttrBonus) {
+      nStatBonus = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0) * nAttrBonus / 100;
+    }
+    nAttrBonus = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wDexBonus(pUnit2);
+    if (nAttrBonus) {
+      nStatBonus += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0) * nAttrBonus / 100;
+    }
+    *pnMinDamage = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_throw_mindamage, 0);
+    *pnMaxDamage = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_throw_maxdamage, 0);
+    nStatBonus += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
+    int nMinPercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_mindamage_percent, 0);
+    int nMaxPercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
+    if (nStatBonus <= -90) {
+      nStatBonus = -90;
+    }
+    *pnMinDamage += *pnMinDamage * (nMinPercent + nStatBonus) / 100;
+    *pnMaxDamage += *pnMaxDamage * (nMaxPercent + nStatBonus) / 100;
+    int nSkillBonus = nAuraBonusPct;
+    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_throwingmastery)) {
+      nSkillBonus += D2Common::Skills::SKILLS_GetItemBonusDamage(pUnit, pUnit2, pSkill, 1);
+    }
+    *pnMinDamage += D2Common::DATATBLS::DataTbls::D2ApplyPercent(*pnMinDamage, nSkillBonus, 100);
+    *pnMaxDamage += D2Common::DATATBLS::DataTbls::D2ApplyPercent(*pnMaxDamage, nSkillBonus, 100);
+    if (*pnMaxDamage < *pnMinDamage) {
+      *pnMaxDamage = *pnMinDamage;
     }
 
-    uint32_t uIsMissilePotion;
-    uIsMissilePotion = D2Common::ITEMS::Items::ITEMS_IsA(pWeaponUnit, ITEMTYPE_MissilePotion);
-    if (!uIsMissilePotion) {
-      int sStrBonus;
-      nStrDexBonus = 0;
-      sStrBonus = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wStrBonus(pWeaponUnit);
-      if (sStrBonus) {
-        nStrDexBonus = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0);
-        nStrDexBonus = nStrDexBonus * sStrBonus / 100;
-      }
-
-      sStrBonus = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wDexBonus(pWeaponUnit);
-      if (sStrBonus) {
-        nStatTmp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
-        nStrDexBonus += nStatTmp * sStrBonus / 100;
-      }
-
-      nStatTmp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_throw_mindamage, 0);
-      *pnMinDamage = nStatTmp;
-      nStatTmp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_throw_maxdamage, 0);
-      *pnMaxDamage = nStatTmp;
-      nStatTmp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
-      nStrDexBonus += nStatTmp;
-      nStatTmp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_mindamage_percent, 0);
-      nBonusDamage = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
-      nMinDmgTmp = nAuraBonusPct;
-      pnMaxDamageAlias = pnMaxDamage;
-      if (nStrDexBonus <= -0x5a) {
-        nStrDexBonus = -0x5a;
-      }
-
-      *pnMinDamage = (nStatTmp + nStrDexBonus) * *pnMinDamage / 100 + *pnMinDamage;
-      *pnMaxDamage = (nBonusDamage + nStrDexBonus) * *pnMaxDamage / 100 + *pnMaxDamage;
-      eConcState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_throwingmastery);
-      if (eConcState) {
-        nMinDmgTmp = D2Common::Skills::SKILLS_GetItemBonusDamage(pUnit, pUnit2, pSkill, 1);
-        nMinDmgTmp += nAuraBonusPct;
-      }
-
-      nMaxDmgTmp = D2Common::DATATBLS::DataTbls::D2ApplyPercent(*pnMinDamage, nMinDmgTmp, 100);
-      *pnMinDamage = nMaxDmgTmp + *pnMinDamage;
-      nMinDmgTmp = D2Common::DATATBLS::DataTbls::D2ApplyPercent(*pnMaxDamageAlias, nMinDmgTmp, 100);
-      nStrDexBonus = *pnMaxDamageAlias;
-      *pnMaxDamageAlias = nMinDmgTmp + nStrDexBonus;
-      if (nMinDmgTmp + nStrDexBonus < *pnMinDamage) {
-        *pnMaxDamageAlias = *pnMinDamage;
-      }
-
-      nUnit2 = 0x0;
-      nPnMaxDamage = 0x0;
-      SKILLDESC_CalcElemDamageRange(pUnit, (int*)&nUnit2, (int*)&nPnMaxDamage, (uint32_t*)pElemType, pSkill);
-      if (nPnMaxDamage < nUnit2) {
-        nPnMaxDamage = nUnit2;
-      }
-
-      *pnMinDamage = (int)(nUnit2 + 0x19 + (*pnMinDamage - 0x19));
-      *pnMaxDamageAlias = (int)(nPnMaxDamage + 0x19 + (*pnMaxDamageAlias - 0x19));
-      return;
+    int nElemMin = 0;
+    int nElemMax = 0;
+    SKILLDESC_CalcElemDamageRange(pUnit, &nElemMin, &nElemMax, (uint32_t*)pElemType, pSkill);
+    if (nElemMax < nElemMin) {
+      nElemMax = nElemMin;
     }
-
-    uIsMissilePotion = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wMissileType(pWeaponUnit);
-    *pElemType = 0;
-    nMinDmgTmp = D2Common::Units::Missile::GetMinDamage(nullptr, pUnit, uIsMissilePotion, 1);
-    nMinDmgTmp += (int32_t)D2Common::Units::Missile::GetMinElemDamage(nullptr, pUnit, uIsMissilePotion, 1);
-    nUnit2 = nMinDmgTmp;
-    nMinDmgTmp = D2Common::Units::Missile::GetMaxDamage(nullptr, pUnit, uIsMissilePotion, 1);
-    nMinDmgTmp += (int32_t)D2Common::Units::Missile::GetMaxElemDamage(nullptr, pUnit, uIsMissilePotion, 1);
-    nStrDexBonus = nMinDmgTmp;
-    uint8_t byElemType;
-    byElemType = D2Common::Units::Missile::GetElemTypeFromMissileId(uIsMissilePotion);
-    switch (byElemType) {
-      case 5:
-        *pElemType = 2;
-      nMinDmgTmp = D2Common::Units::Missile::GetElementalLength(nullptr, pUnit, uIsMissilePotion, 1);
-      nStatTmp = nMinDmgTmp / 0x19;
-      if (nStatTmp <= 0) {
-        nStatTmp = 1;
-      }
-
-      nUnit2 /= nStatTmp;
-      nStrDexBonus /= nStatTmp;
-      goto store_damage_range;
-      case 4:
-        *pElemType = 3;
-      break;
-      case 1:
-        *pElemType = 1;
-      break;
-      case 2:
-        *pElemType = 4;
-      break;
-    }
-
-    store_damage_range:
-    nBonusDamage = nUnit2 >> 8;
-    nStatTmp = nStrDexBonus >> 8;
-    if (nStrDexBonus >> 8 <= nBonusDamage) {
-      nStatTmp = nBonusDamage;
-    }
-
-    *pnMinDamage = nBonusDamage;
-    *pnMaxDamage = nStatTmp;
+    *pnMinDamage += nElemMin;
+    *pnMaxDamage += nElemMax;
 }
 
 // 1.14d mac: 000e4909
