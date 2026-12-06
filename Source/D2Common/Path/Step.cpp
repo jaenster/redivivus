@@ -786,60 +786,75 @@ int __fastcall DRLGPATH_CalcDirectionVector(POINT * pPoint, uint32_t * pnDirecti
     }
 }; D2_STATIC_GUARD(gaPathDirectionVectors, "D2Common::PATH::Path::DRLGPATH_CalcDirectionVector::gaPathDirectionVectors");
 
-    int nRatioIndex;
-    uint32_t nMinXfp;
-    bool bSwappedX = nFromXfp > nToXfp;
-    if (!bSwappedX) {
-      nMinXfp = nFromXfp;
+    BOOL bPositiveX;
+    uint32_t nMaxX;
+    uint32_t nMinX;
+    if (nFromXfp <= nToXfp) {
+      nMaxX = nToXfp;
+      nMinX = nFromXfp;
+      bPositiveX = TRUE;
     } else {
-      nMinXfp = nToXfp;
-      nToXfp = nFromXfp;
+      nMaxX = nFromXfp;
+      nMinX = nToXfp;
+      bPositiveX = FALSE;
     }
 
-    uint32_t nMaxYfp = nFromYfp;
-    uint32_t nMinCoord = nToYfp;
-    if (nToYfp >= nFromYfp) {
-      nMaxYfp = nToYfp;
-      nMinCoord = nFromYfp;
+    BOOL bPositiveY;
+    uint32_t nMaxY;
+    uint32_t nMinY;
+    if (nFromYfp <= nToYfp) {
+      nMaxY = nToYfp;
+      nMinY = nFromYfp;
+      bPositiveY = TRUE;
+    } else {
+      nMaxY = nFromYfp;
+      nMinY = nToYfp;
+      bPositiveY = FALSE;
     }
 
-    bool bMajorIsY = (int)(nToXfp - nMinXfp) <= (int)(nMaxYfp - nMinCoord);
-    uint32_t nMajorMax = nMaxYfp;
-    uint32_t nMinorMin = nMinCoord;
-    if (bMajorIsY) {
-      nMajorMax = nToXfp;
-      nToXfp = nMaxYfp;
-      nMinorMin = nMinXfp;
-      nMinXfp = nMinCoord;
+    BOOL bSwapped;
+    if ((int)(nMaxX - nMinX) <= (int)(nMaxY - nMinY)) {
+      bSwapped = FALSE;
+    } else {
+      uint32_t nSwap = nMaxX;
+      nMaxX = nMaxY;
+      nMaxY = nSwap;
+      bSwapped = TRUE;
+      nSwap = nMinX;
+      nMinX = nMinY;
+      nMinY = nSwap;
     }
-    if (nToXfp - nMinXfp) {
-      nRatioIndex = (int)((nMajorMax - nMinorMin) * 0x7f) / (int)(nToXfp - nMinXfp);
+
+    int nRatioIndex;
+    if ((int)(nMaxY - nMinY) != 0) {
+      nRatioIndex = (int)(0x7f * (nMaxX - nMinX)) / (int)(nMaxY - nMinY);
     } else {
       nRatioIndex = 0;
     }
 
-    uint32_t nDirIndex = gaPathDirectionVectors[nRatioIndex].nDirIndex;
-    if (!bMajorIsY) {
+    int nDirIndex = gaPathDirectionVectors[nRatioIndex].nDirIndex;
+    if (bSwapped) {
       pPoint->y = gaPathDirectionVectors[nRatioIndex].nX;
       pPoint->x = gaPathDirectionVectors[nRatioIndex].nY;
-      nDirIndex = -nDirIndex - 1 & 0xf;
+      nDirIndex = (-1 - nDirIndex) & 0xf;
     } else {
       pPoint->x = gaPathDirectionVectors[nRatioIndex].nX;
       pPoint->y = gaPathDirectionVectors[nRatioIndex].nY;
     }
-    if (nToYfp < nFromYfp) {
+
+    if (!bPositiveY) {
       pPoint->y = -pPoint->y;
-      nDirIndex = -nDirIndex - 1 & 0x1f;
-    }
-    if (!bSwappedX) {
-      nDirIndex = (-nDirIndex - 1 & 0x3f) + 8 & 0x3f;
-    } else {
-      pPoint->x = -pPoint->x;
-      nDirIndex = nDirIndex + 8 & 0x3f;
+      nDirIndex = (-1 - nDirIndex) & 0x1f;
     }
 
-    *pnDirection = nDirIndex;
-    return nDirIndex;
+    if (bPositiveX) {
+      nDirIndex = (-1 - nDirIndex) & 0x3f;
+    } else {
+      pPoint->x = -pPoint->x;
+    }
+
+    *pnDirection = (nDirIndex + 8) & 0x3f;
+    return *pnDirection;
 }
 
 // DRLGPATH_CalcPathDirection - Wrapper for DRLGPATH_CalcDirectionVector. Converts path point coordinates to fixed-point format. Called by DRLGPATH_UpdatePathVelocityAndDirection and DRLGPATH_ScaleVelocityVector.
