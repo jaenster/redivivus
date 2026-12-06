@@ -431,68 +431,52 @@ static D2_FORCEINLINE BOOL IsInTransmogrifyBoxScreenRange(int32_t nX, int32_t nY
     return 0;
 }
 
-static void __stdcall INV_DrawGridPlacementHighlight(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, uint32_t byColor, int32_t nGridIndex, D2GridScreenCoordinates * pGridCoords) {
-    int nCheckResult;
-    D2ItemsTxt* pItemsTxt;
-    D2UnitStrc* pCollidedItemOut;
-    int nGridOut;
-    uint8_t nCollidedWidth;
-    uint8_t nItemWidth;
-    uint8_t nItemHeight;
-    uint8_t nPage = (uint8_t)byColor;
+static void __stdcall INV_DrawGridPlacementHighlight(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, uint8_t nPage, int32_t nGridIndex, D2GridScreenCoordinates * pGridCoords) {
     if (nPage == 0xff) {
       return;
     }
 
     D2UnitStrc* pCollidedItem = 0;
-    if (!(pUnit && gbInvItemUnderCursorExists)) {
+    if (!pUnit || !gbInvItemUnderCursorExists) {
       return;
     }
 
+    uint8_t nItemWidth;
+    uint8_t nItemHeight;
     D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pUnit, (char*)&nItemWidth, (char*)&nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
-    if (!(gpInventoryContextUi >= 0 && gaInventorySelectState >= 0)) {
+    if (gpInventoryContextUi < 0 || gaInventorySelectState < 0) {
       return;
     }
-    if (g_nCurrentInventoryPage == 1) {
-      nCheckResult = Cursor::GetMouseX();
-      if (nCheckResult < ui::ScreenSizeX / 2) {
-        return;
-      }
-    }
-
-    nCheckResult = Cursor::GetMouseY();
-    if (!(nCheckResult < ScreenSizeY - 0x27)) {
+    if (g_nCurrentInventoryPage == 1 && Cursor::GetMouseX() < ui::ScreenSizeX / 2) {
       return;
     }
-    if (g_nCurrentInventoryPage == 0x13) {
-      nCheckResult = Cursor::GetMouseX();
-      if (nCheckResult < ui::ScreenSizeX / 2) {
-        return;
-      }
+    if (Cursor::GetMouseY() >= ScreenSizeY - 0x27) {
+      return;
     }
-
-    nCheckResult = Cursor::GetMouseY();
-    if (!(nCheckResult < ScreenSizeY - 0x27)) {
+    if (g_nCurrentInventoryPage == 0x13 && Cursor::GetMouseX() < ui::ScreenSizeX / 2) {
+      return;
+    }
+    if (Cursor::GetMouseY() >= ScreenSizeY - 0x27) {
       return;
     }
 
-    BOOL BVar1 = D2Common::INVENTORY::Inventory::INVENTORY_CheckGridCollisions(pInventory, pUnit, gpInventoryContextUi, gaInventorySelectState, nGridIndex, &pCollidedItemOut, &nGridOut, nPage);
-    if (BVar1) {
+    D2UnitStrc* pCollidedItemOut;
+    int nGridOut;
+    if (D2Common::INVENTORY::Inventory::INVENTORY_CheckGridCollisions(pInventory, pUnit, gpInventoryContextUi, gaInventorySelectState, nGridIndex, &pCollidedItemOut, &nGridOut, nPage)) {
       DrawItemSolidBackground(pGridCoords, gpInventoryContextUi, 1, nItemWidth, nItemHeight, gaInventorySelectState);
       return;
     }
 
-    BVar1 = D2Common::INVENTORY::Inventory::INVENTORY_CheckGridOccupancy(pInventory, pUnit, gpInventoryContextUi, gaInventorySelectState, nGridIndex, &pCollidedItem, nPage, 1);
-    if (!BVar1 && (!pCollidedItem || (pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pCollidedItem->nClassId) , pItemsTxt->dwCode != 0x20786f62))) {
+    if (!D2Common::INVENTORY::Inventory::INVENTORY_CheckGridOccupancy(pInventory, pUnit, gpInventoryContextUi, gaInventorySelectState, nGridIndex, &pCollidedItem, nPage, 1)
+      && (!pCollidedItem || D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pCollidedItem ? -1 : pCollidedItem->nClassId)->dwCode != 0x20786f62)) {
       DrawItemSolidBackground(pGridCoords, gpInventoryContextUi, 0, nItemWidth, nItemHeight, gaInventorySelectState);
       return;
     }
 
-    D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pCollidedItem, (char*)&nCollidedWidth, (char*)((intptr_t)&pInventory + 3), "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
-    int32_t nColorIndex = 3;
-    int32_t nGridCol = D2Common::Units::GetYPosFromDynamicPathUnit(pCollidedItem);
-    int32_t nGridRow = D2Common::Units::GetXPosFromDynamicPathUnit(pCollidedItem);
-    DrawItemSolidBackground(pGridCoords, nGridRow, nColorIndex, nCollidedWidth, *(uint8_t*)((char*)&pInventory + 3), nGridCol);
+    uint8_t nCollidedWidth;
+    uint8_t nCollidedHeight;
+    D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pCollidedItem, (char*)&nCollidedWidth, (char*)&nCollidedHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
+    DrawItemSolidBackground(pGridCoords, D2Common::Units::GetXPosFromDynamicPathUnit(pCollidedItem), 3, nCollidedWidth, nCollidedHeight, D2Common::Units::GetYPosFromDynamicPathUnit(pCollidedItem));
 }
 
 BOOL __stdcall INV_IsPlayerInventoryMode() {
@@ -1222,7 +1206,7 @@ void __stdcall DRAW_UI_InventoryContent(D2UnitStrc * pUnit) {
     }
 
     draw_placement_highlight:
-    INV_DrawGridPlacementHighlight(pInventory, pPlayerUnit_lcl, (uint32_t)((uint32_t)((uint32_t)((int32_t)((uint32_t)((uintptr_t)pCoords >> 8) << 8) >> 8) & 0xffffffu) << 8 | (uint32_t)(uint8_t)CurrentInventoryPage), nGridIndex, pCoords);
+    INV_DrawGridPlacementHighlight(pInventory, pPlayerUnit_lcl, CurrentInventoryPage, nGridIndex, pCoords);
 }
 
 // 1.14d mac: 000b4f8a
