@@ -5726,14 +5726,15 @@ void __fastcall AI_Fn1_OblivionKnight(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     D2UnitStrc* pTarget = pAiParam->pTarget;
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     D2SeedStrc* pSeed = &pUnit->sSeed;
-    D2AiBloodLordScanStrc sBloodLordScan;
+    D2MonsterAiParameterStruct sBloodLordScanParams; // ForEach's 40-byte parameter block; the callback reads its head as a D2AiBloodLordScanStrc
+    D2AiBloodLordScanStrc& sBloodLordScan = *(D2AiBloodLordScanStrc*)&sBloodLordScanParams;
     int nFoundDistance;
     sBloodLordScan.pNearestBloodLord = nullptr;
     sBloodLordScan.pWoundedBloodLord = nullptr;
     sBloodLordScan.nMaxDistance = 2500;
     sBloodLordScan.nNearestDist = 0x7fffffff;
     sBloodLordScan.nWoundedDist = 0x7fffffff;
-    ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sBloodLordScan, (fpMonsterAiForEach)AI_OblivionKnight_ScanCallback, 1);
+    ForEach(pGame, pUnit, &sBloodLordScanParams, (fpMonsterAiForEach)AI_OblivionKnight_ScanCallback, 1);
     D2UnitStrc* pBloodLord = sBloodLordScan.pNearestBloodLord;
     if (nDistanceToTarget < pMonStatsTxt->aip[0][pGame->nDifficulty]) {
       if (pMonStatsTxt->aSkill[3] > 0) {
