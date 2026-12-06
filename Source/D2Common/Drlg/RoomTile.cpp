@@ -349,9 +349,9 @@ void __fastcall DRLGROOMTILE_FillTileData(D2RoomExStrc * pRoomEx, D2DrlgTileData
     DRLGROOMTILE_SetWallTileFlags(pTileData, 0, pRoomEx, nPosX, nGridFlags, nPosY);
 }
 
-// Allocates from floor tile array, links into floor list, calls FillTileData.
-// 1.14d mac: 001619aa
-D2_INLINE D2DrlgTileDataStrc * __fastcall DRLGROOMTILE_CreateFloorTileData(D2RoomExStrc * pRoomEx, D2DrlgTileDataStrc * * ppTileHead, int nPosX, int nPosY, uint32_t nGridFlags, D2TileLibraryEntryStrc * pTileLibEntry) {
+// The body of DRLGROOMTILE_CreateFloorTileData. DRLGROOMTILE_InitWarpCacheTiles and DRLGROOMTILE_ProcessTile
+// inline it; DRLGROOMTILE_AddTileData calls the out-of-line copy below.
+static inline D2DrlgTileDataStrc * DRLGROOMTILE_CreateFloorTileDataInline(D2RoomExStrc * pRoomEx, D2DrlgTileDataStrc * * ppTileHead, int nPosX, int nPosY, uint32_t nGridFlags, D2TileLibraryEntryStrc * pTileLibEntry) {
     D2DrlgTileGridStrc* pTileGrid = pRoomEx->pRoomTiles;
     D2DrlgTileDataStrc* pTileData = pTileGrid->sRoomTiles.pFloorTiles + pTileGrid->nFloors;
     if (ppTileHead) {
@@ -364,6 +364,12 @@ D2_INLINE D2DrlgTileDataStrc * __fastcall DRLGROOMTILE_CreateFloorTileData(D2Roo
     pTileGrid->nFloors++;
     DRLGROOMTILE_FillTileData(pRoomEx, pTileData, nPosX, nPosY, nGridFlags, pTileLibEntry);
     return pTileData;
+}
+
+// Allocates from floor tile array, links into floor list, calls FillTileData.
+// 1.14d mac: 001619aa
+D2DrlgTileDataStrc * __fastcall DRLGROOMTILE_CreateFloorTileData(D2RoomExStrc * pRoomEx, D2DrlgTileDataStrc * * ppTileHead, int nPosX, int nPosY, uint32_t nGridFlags, D2TileLibraryEntryStrc * pTileLibEntry) {
+    return DRLGROOMTILE_CreateFloorTileDataInline(pRoomEx, ppTileHead, nPosX, nPosY, nGridFlags, pTileLibEntry);
 }
 
 // Allocates the next shadow tile entry from the room's pRoofTiles array, links it into the ppTileHead list, increments the shadow count, converts world coords to room-relative and screen coords (with +0x28 Y bias), copies RGB=white, hardcodes nTileType=0xD, and maps nGridFlags bits to nFlags (flip/lighting/transition bits).
@@ -556,7 +562,7 @@ static void __stdcall DRLGROOMTILE_InitWarpCacheTiles(uint32_t nPackedTileFlags,
         for (int i = 0; i < 4; ++i) {
           uint32_t nGridFlags = (nTileSubIndex << 20) | ((i | 4) << 8);
           D2TileLibraryEntryStrc* pTileLibEntry = DRLG_FindHTile(pRoomEx, 0, nGridFlags);
-          D2DrlgTileDataStrc* pTileData = DRLGROOMTILE_CreateFloorTileData(pRoomEx, &pWarpNode->pTileListClearedOnSelect, gaWarpTileOffsetY[i * 2] + nX, gaWarpTileOffsetY[i * 2 + 1] + nY, nGridFlags, pTileLibEntry);
+          D2DrlgTileDataStrc* pTileData = DRLGROOMTILE_CreateFloorTileDataInline(pRoomEx, &pWarpNode->pTileListClearedOnSelect, gaWarpTileOffsetY[i * 2] + nX, gaWarpTileOffsetY[i * 2 + 1] + nY, nGridFlags, pTileLibEntry);
           pTileData->nFlags |= 8;
         }
 
@@ -904,7 +910,7 @@ static void __stdcall DRLGROOMTILE_ProcessTile(D2RoomExStrc * pRoom, eD2GridCell
     }
 
     if (nFlags & CELLFLAGS_0x02) {
-      DRLGROOMTILE_CreateFloorTileData(pRoom, nullptr, nX, nY, nFlags, DRLG_FindHTile(pRoom, 0, nFlags));
+      DRLGROOMTILE_CreateFloorTileDataInline(pRoom, nullptr, nX, nY, nFlags, DRLG_FindHTile(pRoom, 0, nFlags));
     } else if (bFillBlankFloor && DrlgRoom::AreXYInsideCoordinates(&pRoom->sCoords, nX, nY)) {
       uint32_t nBlankFlags = nFlags & ~CELLFLAGS_0x80 | CELLFLAGS_0x80000000;
 
