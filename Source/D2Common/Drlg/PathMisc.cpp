@@ -301,12 +301,16 @@ static BOOL __stdcall DRLGPATH_FindNonBlockedDirectionFromTriplet(D2PathPointStr
     D2RoomStrc* pRoom = pPathTypeArg->pRoom;
     const eD2CollisionShapeType nCollisionPattern = pPathTypeArg->nCollisionPattern;
     const int nCollisionMask = pPathTypeArg->nCollisionMask;
-    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[0]].x), (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[0]].y), nCollisionPattern, nCollisionMask)) {
+    const int nX0 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[0]].x);
+    const int nY0 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[0]].y);
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, nX0, nY0, nCollisionPattern, nCollisionMask)) {
       *pnChosenDir = pnDirTriplet[0];
       return 1;
     }
 
-    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[1]].x), (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[1]].y), nCollisionPattern, nCollisionMask)) {
+    const int nX1 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[1]].x);
+    const int nY1 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[1]].y);
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, nX1, nY1, nCollisionPattern, nCollisionMask)) {
       *pnChosenDir = pnDirTriplet[1];
       return 1;
     }
@@ -316,7 +320,9 @@ static BOOL __stdcall DRLGPATH_FindNonBlockedDirectionFromTriplet(D2PathPointStr
       exit(-1);
     }
 
-    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[2]].x), (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[2]].y), nCollisionPattern, nCollisionMask)) {
+    const int nX2 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[2]].x);
+    const int nY2 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[2]].y);
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, nX2, nY2, nCollisionPattern, nCollisionMask)) {
       *pnChosenDir = pnDirTriplet[2];
       return 1;
     }
