@@ -622,8 +622,8 @@ void __fastcall AI_BAAL_CountLivingMinions(D2UnitStrc * pMinion, D2UnitStrc * * 
 
 // Baal-AI helper that spawns a single weakened Baal clone minion. First counts existing "powerful skill" minions via CallForEachMinion/AI_BAAL_CountPowerfulSkills and bails if any already exist (one-clone guard). Resolves Baal's current target/owner, derives a spawn position near the target (or Baal) by jittering its X/Y with the room/unit RNG (mod 0x18 offsets), finds a valid nearby room, and spawns the clone monster (class id ~0x23a) via SpawnMonster. The clone is flagged NOXP|NOTC, restarts AI thinking, is registered as Baal's minion (AssignMinionOwner/AddMinionToList, mutual StoreOwner), and gets 1/3 of Baal's max-hp/current-hp with hpregen 0. On success increments a counter at *(nParam+0x18) and returns 1 (packed in EAX high bits); returns 0 if guard hit, owner dead, or spawn failed.
 static bool __stdcall AI_Baal_SpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, D2UnitStrc * pUnit) {
-    D2UnitStrc* pSelf = pUnit;
     int nLivingMinions = 0;
+    D2UnitStrc* pSelf = pUnit;
     Ai::AiGeneral::CallForEachMinion(pUnit, &pSelf, &nLivingMinions, (pfnMinionForEachCallback)AI_BAAL_CountLivingMinions);
     if (nLivingMinions) {
       return false;
@@ -642,32 +642,36 @@ static bool __stdcall AI_Baal_SpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * 
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     int32_t nX = pTarget ? D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget) : D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     int32_t nY = pTarget ? D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget) : D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-    nX += D2_SeedRoll(&pUnit->sSeed) % 24 - 12;
-    nY += D2_SeedRoll(&pUnit->sSeed) % 24 - 12;
-    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nX, nY);
+    D2SeedStrc* pSeed = &pUnit->sSeed;
+    D2SeedStrc sSeed = D2_SEED_NEXT(*pSeed);
+    nSpawnX = nX + sSeed.nSeedLow % 24 - 12;
+    pSeed->nSeedHigh = sSeed.nSeedHigh;
+    pSeed->nSeedLow = sSeed.nSeedLow;
+    nSpawnY = nY + D2_SeedRoll(pSeed) % 24 - 12;
+    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nSpawnX, nSpawnY);
     if (!pRoom) {
       return false;
     }
 
-    D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nX, nY);
-    D2UnitStrc* pClone = Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nCloneClassId, eSpawnMode, -1, 0);
-    if (!pClone) {
-      return false;
+    D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nSpawnX, nSpawnY);
+    D2UnitStrc* pClone = Create::SpawnMonsterAtRoomPos(pGame, pRoom, nSpawnX, nSpawnY, nCloneClassId, eSpawnMode, -1, 0);
+    if (pClone) {
+      pClone->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
+      RestartAiThink(pGame, pClone, 15);
+      Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, D2Common::Units::GetGUIDInline(pUnit), D2Common::Units::GetTypeInline(pUnit), 1, 0);
+      Ai::AiGeneral::AddMinionToList(pGame, pUnit, pClone);
+      Ai::AiGeneral::AssignMinionOwner(pGame, pClone, D2Common::Units::GetGUIDInline(pUnit), D2Common::Units::GetTypeInline(pUnit), 1, 0);
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pClone, UNITSTAT_maxhp, D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit) / 3, 0);
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pClone, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) / 3, 0);
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pClone, UNITSTAT_hpregen, 0, 0);
+      D2Common::Units::StoreOwner(pClone, pUnit);
+      D2Common::Units::StoreOwner(pUnit, pClone);
+      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x10, nullptr);
+      ++pAiGeneral->nArgs[1];
+      return true;
     }
 
-    pClone->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
-    RestartAiThink(pGame, pClone, 15);
-    Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, D2Common::Units::GetGUIDInline(pUnit), D2Common::Units::GetTypeInline(pUnit), 1, 0);
-    Ai::AiGeneral::AddMinionToList(pGame, pUnit, pClone);
-    Ai::AiGeneral::AssignMinionOwner(pGame, pClone, D2Common::Units::GetGUIDInline(pUnit), D2Common::Units::GetTypeInline(pUnit), 1, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pClone, UNITSTAT_maxhp, D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit) / 3, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pClone, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) / 3, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pClone, UNITSTAT_hpregen, 0, 0);
-    D2Common::Units::StoreOwner(pClone, pUnit);
-    D2Common::Units::StoreOwner(pUnit, pClone);
-    UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x10, nullptr);
-    ++pAiGeneral->nArgs[1];
-    return true;
+    return false;
 }
 
 // Executes a specific Baal AI action. Handles Baal clone spawning, teleport positioning, and multi-skill attack selection during the boss encounter.
