@@ -565,15 +565,16 @@ void __fastcall AddCollision_BoundingBox(D2RoomStrc * pRoom, D2BoundingBoxStrc *
     }
 }
 
-D2BoundingBoxStrc * __fastcall BoundingBox(D2BoundingBoxStrc * pBox, int32_t nX, uint32_t nVectorY, int32_t nY, uint32_t nVectorX) {
-    int nHalfWidth = nX - (nVectorX >> 1);
-    pBox->nLeft = nHalfWidth;
-    pBox->nRight = nHalfWidth - 1 + nVectorX;
-    nHalfWidth = nY - (nVectorY >> 1);
-    pBox->nBottom = nHalfWidth;
-    pBox->nTop = nHalfWidth - 1 + nVectorY;
+// No call site in 1.14d: every box built around a centre (the 3x3 ones and the vector ones) expands it, and this out-of-line copy stays.
+static inline D2BoundingBoxStrc * __fastcall BoundingBox(D2BoundingBoxStrc * pBox, int32_t nX, int32_t nY, uint32_t nVectorX, uint32_t nVectorY) {
+    pBox->nLeft = nX - (nVectorX >> 1);
+    pBox->nRight = pBox->nLeft + nVectorX - 1;
+    pBox->nBottom = nY - (nVectorY >> 1);
+    pBox->nTop = pBox->nBottom + nVectorY - 1;
     return pBox;
 }
+
+static void * keep_0064d0d0 = (0 ? (BoundingBox(*(D2BoundingBoxStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(uint32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 // ORs the collision flags of the center cell plus its four cardinal neighbours (N/S/E/W) at (nX,nY) in the room collision grid, masked by eCollisionFlag. Handles edge/boundary cases by fetching adjacent-room flags via CheckCollision_BlockPlayerMissile_Internal1 when any neighbour lies outside the current room grid. Returns the combined masked flags, or eCollisionFlag if the room/grid is missing.
 // 1.14d mac: 001365d8
@@ -654,10 +655,7 @@ static eCollisionFlags __stdcall COLLISN_CheckCellMaskOrBlocked(D2RoomStrc * pRo
 
 static eCollisionFlags __stdcall CheckCollision_BoundingBox1(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
     D2BoundingBoxStrc bbox1x1;
-    bbox1x1.nLeft = nX - 1;
-    bbox1x1.nRight = bbox1x1.nLeft + 2;
-    bbox1x1.nBottom = nY - 1;
-    bbox1x1.nTop = bbox1x1.nBottom + 2;
+    BoundingBox(&bbox1x1, nX, nY, 3, 3);
     eCollisionFlags eCollisionResult = CheckCollision_BoundingBox(pRoom, &bbox1x1, eCollisionFlag);
     return eCollisionResult;
 }
@@ -806,10 +804,7 @@ static int32_t __stdcall CheckCollision_BlockPlayer_Cross(D2RoomStrc * pRoom, in
 
 static int32_t __stdcall CheckCollision_BlockPlayer_BoundingBox1(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
     D2BoundingBoxStrc bbox1x1;
-    bbox1x1.nLeft = nX - 1;
-    bbox1x1.nRight = bbox1x1.nLeft + 2;
-    bbox1x1.nBottom = nY - 1;
-    bbox1x1.nTop = bbox1x1.nBottom + 2;
+    BoundingBox(&bbox1x1, nX, nY, 3, 3);
     int32_t iVar1 = CheckCollision_BlockPlayer_BoundingBox(pRoom, &bbox1x1, eCollisionFlag);
     return iVar1;
 }
@@ -823,10 +818,7 @@ D2_INLINE eCollisionFlags __stdcall CheckCollision_Vector(D2RoomStrc * pRoom, in
       return eBBoxCollisionResult;
     }
 
-    bboxFromVector.nLeft = nX - (nVectorX >> 1);
-    bboxFromVector.nRight = bboxFromVector.nLeft - 1 + nVectorX;
-    bboxFromVector.nBottom = nY - (nVectorY >> 1);
-    bboxFromVector.nTop = bboxFromVector.nBottom - 1 + nVectorY;
+    BoundingBox(&bboxFromVector, nX, nY, nVectorX, nVectorY);
     eBBoxCollisionResult = CheckCollision_BoundingBox(pRoom, &bboxFromVector, eCollisionFlag);
     return eBBoxCollisionResult;
 }
@@ -964,12 +956,9 @@ static void __stdcall COLLISN_ClearCellMask(D2RoomStrc * pRoom, int32_t nX, int3
 }
 
 static void __stdcall RemoveCollision_BoundingBox1(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
-    D2BoundingBoxStrc BoundingBox;
-    BoundingBox.nLeft = nX - 1;
-    BoundingBox.nRight = BoundingBox.nLeft + 2;
-    BoundingBox.nBottom = nY - 1;
-    BoundingBox.nTop = BoundingBox.nBottom + 2;
-    RemoveCollision_BoundingBox(pRoom, &BoundingBox, eCollisionFlag);
+    D2BoundingBoxStrc sBoundingBox;
+    BoundingBox(&sBoundingBox, nX, nY, 3, 3);
+    RemoveCollision_BoundingBox(pRoom, &sBoundingBox, eCollisionFlag);
 }
 
 // 1.14d mac: 00137410 D2Common::Collision::Collision::RemoveCollision_Vector
@@ -983,10 +972,7 @@ void __stdcall RemoveCollision_Vector(D2RoomStrc * pRoom, int32_t nX, int32_t nY
       return;
     }
 
-    sBoundingBox.nLeft = nX - (nVectorX >> 1);
-    sBoundingBox.nRight = sBoundingBox.nLeft - 1 + nVectorX;
-    sBoundingBox.nBottom = nY - (nVectorY >> 1);
-    sBoundingBox.nTop = sBoundingBox.nBottom - 1 + nVectorY;
+    BoundingBox(&sBoundingBox, nX, nY, nVectorX, nVectorY);
     RemoveCollision_BoundingBox(pRoom, &sBoundingBox, eCollisionFlag);
 }
 
@@ -1045,10 +1031,7 @@ static void __stdcall COLLISN_SetCellMask(D2RoomStrc * pRoom, int32_t nX, int32_
 
 static void __stdcall AddCollision_BoundingBox1(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
     D2BoundingBoxStrc sBoundingBox;
-    sBoundingBox.nLeft = nX - 1;
-    sBoundingBox.nRight = sBoundingBox.nLeft + 2;
-    sBoundingBox.nBottom = nY - 1;
-    sBoundingBox.nTop = sBoundingBox.nBottom + 2;
+    BoundingBox(&sBoundingBox, nX, nY, 3, 3);
     AddCollision_BoundingBox(pRoom, &sBoundingBox, eCollisionFlag);
 }
 
@@ -1060,10 +1043,7 @@ void __stdcall AddCollision_Vector(D2RoomStrc * pRoom, int32_t nX, int32_t nY, u
       return;
     }
 
-    sBoundingBox.nLeft = nX - (nVectorX >> 1);
-    sBoundingBox.nRight = sBoundingBox.nLeft - 1 + nVectorX;
-    sBoundingBox.nBottom = nY - (nVectorY >> 1);
-    sBoundingBox.nTop = sBoundingBox.nBottom - 1 + nVectorY;
+    BoundingBox(&sBoundingBox, nX, nY, nVectorX, nVectorY);
     AddCollision_BoundingBox(pRoom, &sBoundingBox, eCollisionFlag);
 }
 
@@ -1529,10 +1509,7 @@ void __stdcall AddCollision_Width(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD
         }
       case COLLISION_UNIT_SIZE_BIG:
         {
-          sBox.nLeft = nX - 1;
-          sBox.nRight = sBox.nLeft + 2;
-          sBox.nBottom = nY - 1;
-          sBox.nTop = sBox.nBottom + 2;
+          BoundingBox(&sBox, nX, nY, 3, 3);
           AddCollision_BoundingBox(pRoom, &sBox, eCollisionFlag);
           return;
         }

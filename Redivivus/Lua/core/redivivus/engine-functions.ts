@@ -5327,7 +5327,7 @@ export interface NS_D2Common_Collision<T extends Tier> {
     readonly "AddCollision_Vector1": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, nX: number, nY: number, eCollisionFlag: number) => void>;
     readonly "AddCollision_Width": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, nX: number, nY: number, nWidth: number, eCollisionFlag: number) => void>;
     readonly "AllocRoomCollisionGrid": EngineFunction<(this: void, pMemPool: P<T, "D2PoolManagerStrc"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined) => void>;
-    readonly "BoundingBox": EngineFunction<(this: void, pBox: P<T, "D2BoundingBoxStrc"> | undefined, nX: number, nVectorY: number, nY: number, nVectorX: number) => P<T, "D2BoundingBoxStrc"> | undefined>;
+    readonly "BoundingBox": EngineFunction<(this: void, pBox: P<T, "D2BoundingBoxStrc"> | undefined, nX: number, nY: number, nVectorX: number, nVectorY: number) => P<T, "D2BoundingBoxStrc"> | undefined>;
     readonly "BoundnigBox_AdaptBoundingBoxToGrid": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, pBoundingBox: P<T, "D2BoundingBoxStrc"> | undefined, pBoundingBoxes: P<T, "D2BoundingBoxStrc"> | undefined) => number>;
     readonly "COLLISION_FindFreeCoordSpiral": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, pPoint: P<T, "POINT"> | undefined, nUnitSize: number, eCollisionFlag: number, ppRoom: P<T, "D2RoomStrc"> | undefined) => void>;
     readonly "COLLISION_FindNearbyUnitByCallback": EngineFunction<(this: void, pUnit: U<T> | undefined, pfnCallback: P<T, "pfnUnitProximityTest"> | undefined, pCallbackParam: P<T, "void"> | undefined) => U<T> | undefined>;

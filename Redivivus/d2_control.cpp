@@ -24,6 +24,7 @@
 #include "Source/D2Client/Game/View.h"
 #include "Source/D2Client/Engine/Gfx.h"
 #include "Source/D2Common/Drlg/D2DrlgFileStrc.h"
+namespace D2Common::Drlg::Preset { D2DrlgFileCacheNodeStrc * DRLGPRESET_GetFileCacheHead(); }
 #include "Source/D2Common/Drlg/Drlg.h"
 #include "Source/D2Common/Drlg/Transform.h"
 #include "Source/D2Client/Game/Wall2.h"
@@ -801,7 +802,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         sscanf(line, "ds1ori %63s", szWant);
         int u = wsprintfA(oo, "{\"file\":\"%s\",\"layers\":[", szWant);
         int nEmitted = 0;
-        for (D2DrlgFileCacheNodeStrc* pN = D2Common::Drlg::Preset::gpDrlgFileCache;
+        for (D2DrlgFileCacheNodeStrc* pN = D2Common::Drlg::Preset::DRLGPRESET_GetFileCacheHead();
              pN && !IsBadReadPtr(pN, 0x110); pN = pN->pNext) {
             const char* nm = pN->szName; const char* base = nm;
             for (const char* q = nm; *q; q++) if (*q == '\\' || *q == '/') base = q + 1;
@@ -935,7 +936,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                     const D2DrlgMapStrc* pMap = pData->pMap;
                     if (pMap && !IsBadReadPtr(pMap, offsetof(D2DrlgMapStrc, pDrlgFile) + sizeof(pMap->pDrlgFile))) {
                         const void* pDF = pMap->pDrlgFile;
-                        for (D2DrlgFileCacheNodeStrc* pC = D2Common::Drlg::Preset::gpDrlgFileCache;
+                        for (D2DrlgFileCacheNodeStrc* pC = D2Common::Drlg::Preset::DRLGPRESET_GetFileCacheHead();
                              pC && !IsBadReadPtr(pC, 0x110); pC = pC->pNext)
                             if ((const void*)pC->pDrlgFile == pDF) {
                                 nm = pC->szName;
@@ -1150,7 +1151,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         static char do_[2048];
         int u = wsprintfA(do_, "{\"files\":[");
         int n = 0, nOneLayer = 0;
-        for (D2DrlgFileCacheNodeStrc* pN = D2Common::Drlg::Preset::gpDrlgFileCache;
+        for (D2DrlgFileCacheNodeStrc* pN = D2Common::Drlg::Preset::DRLGPRESET_GetFileCacheHead();
              pN && n < 40 && !IsBadReadPtr(pN, 0x110); pN = pN->pNext) {
             D2DrlgFileStrc* pF = pN->pDrlgFile;
             if (!pF || IsBadReadPtr(pF, 0x5c)) continue;
