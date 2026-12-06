@@ -413,8 +413,8 @@ void __thiscall PickClosestZone(D2BNetGatewayAccessStr * pThis, int32_t nGmtMinu
       }
     }
 
-    const int nBestGmt = GMT(pThis, nBestGatewayIdx);
-    const char* szBestEntry = Nth(pThis, nBestGatewayIdx);
+    int nBestGmt = GMT(pThis, nBestGatewayIdx); // steer-ok: the original reads the GMT and the name before it pushes any log argument
+    const char* szBestEntry = Nth(pThis, nBestGatewayIdx); // steer-ok: the original reads the GMT and the name before it pushes any log argument
     Bnet::BnetLog_WriteLine("Gateway %d (%s at GMT %02d) is closest to %02d.%02d", nBestGatewayIdx, szBestEntry, nBestGmt, nGmtMinutes / 60, nGmtMinutes % 60);
     Bnet::BNET_LogIndent(2, -4);
     if (pThis->pGatewayData && nBestGatewayIdx >= 1 && nBestGatewayIdx <= pThis->nGatewayCount) {
