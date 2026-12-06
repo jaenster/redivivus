@@ -1062,173 +1062,93 @@ BOOL __fastcall SERVER_CheckIfPickable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     }
 }; D2_STATIC_GUARD(gaQuestItemPickupRules, "D2Game::ITEMS::ItemMode::SERVER_CheckIfPickable::gaQuestItemPickupRules");
 
-    int32_t nClassId;
-    int nCheckResult;
-    D2UnitDataPlayerStrc* pPlayerData;
-    BOOL bQuestState;
-    D2BitBufferStrc* pQuestBits;
-    uint32_t nCorpsePlayerGUID;
-    uint32_t nQuestRuleIdx;
-    eD2Quests eQuest;
-    eD2QuestState eQuestState;
-    D2InventoryStrc* pInventory;
-    pInventory = pUnit->pInventory;
-    D2UnitStrc* pInvItemHead;
-    pInvItemHead = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory);
+    D2InventoryStrc* pInventory = pUnit->pInventory;
+    D2UnitStrc* pFirstItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory);
     if (!pInventory) {
       return 0;
     }
-    if (!pItem) {
-      nClassId = -1;
-    } else {
-      nClassId = pItem->nClassId;
-    }
 
-    D2ItemsTxt* pItemsTxt;
-    pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
+    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(D2Common::Units::GetClassIdInline(pItem));
     if (!pItemsTxt) {
       return 0;
     }
-    if (pItem && pItem->eUnitType == UNIT_ITEM) {
-      D2UniqueItemsTxt* pUniqueTxt;
-      nCheckResult = D2Common::ITEMS::Items::GetItemQuality(pItem);
-      if (nCheckResult == 7) {
-        nCheckResult = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pItem);
-        if (nCheckResult >= 0) {
-          nCheckResult = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pItem);
-          pUniqueTxt = D2Common::DATATBLS::ItemTbls::INV_GetUniqueItemsTxtLine(nCheckResult);
-          if (pUniqueTxt && pUniqueTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
-            bQuestState = ITEMMODE_CheckDuplicateQuestItem(pItem, pItemsTxt, pInvItemHead);
-            if (bQuestState) {
-              return 0;
-            }
-          }
-        }
+
+    if (pItem && pItem->eUnitType == UNIT_ITEM && D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_UNIQUE && D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pItem) >= 0) {
+      D2UniqueItemsTxt* pUniqueTxt = D2Common::DATATBLS::ItemTbls::INV_GetUniqueItemsTxtLine(D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pItem));
+      if (pUniqueTxt && pUniqueTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2] && ITEMMODE_CheckDuplicateQuestItem(pItem, pItemsTxt, pFirstItem)) {
+        return 0;
       }
     }
-    if (pItemsTxt->bQuest == '\0') {
+
+    if (!pItemsTxt->bQuest) {
       return 1;
     }
 
-    nCheckResult = pItemsTxt->dwCode;
-    if (nCheckResult == 0x20737361) {
-      pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-      pQuestBits = pPlayerData->pQuestRecord[pGame->nDifficulty];
-      eQuestState = QUESTSTATE_Step0x05;
-      eQuest = QUEST_RadamentsLair;
-    } else {
-      if (nCheckResult == 0x2034336a) {
-        eQuestState = QUESTSTATE_Completed;
-        eQuest = QUEST_TheGoldenBird;
-        bQuestState = D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), eQuest, eQuestState);
-        if (bQuestState) {
-          return 0;
-        }
-
-        goto check_quest_done_and_duplicates;
-      }
-      if (nCheckResult != 0x207a7978) {
-        if (nCheckResult == 0x20333367) {
-          eQuestState = QUESTSTATE_Step0x07;
-          eQuest = QUEST_BladeOfTheOldReligion;
-          bQuestState = D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), eQuest, eQuestState);
-          if (bQuestState) {
-            return 0;
-          }
-
-          eQuestState = QUESTSTATE_Step0x08;
-          eQuest = QUEST_BladeOfTheOldReligion;
-          bQuestState = D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x08);
-        } else {
-          if (nCheckResult != 0x20327274) {
-            goto check_quest_done_and_duplicates;
-          }
-
-          eQuestState = QUESTSTATE_Step0x08;
-          eQuest = QUEST_PrisonOfIce;
-          bQuestState = D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), eQuest, eQuestState);
-          if (!bQuestState) {
-            return 0;
-          }
-
-          eQuestState = QUESTSTATE_Step0x07;
-          eQuest = QUEST_PrisonOfIce;
-          bQuestState = D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_PrisonOfIce, QUESTSTATE_Step0x07);
-        }
-        if (bQuestState) {
-          return 0;
-        }
-
-        goto check_quest_done_and_duplicates;
-      }
-
-      eQuestState = QUESTSTATE_Step0x05;
-      eQuest = QUEST_TheGoldenBird;
-      pQuestBits = Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit);
-    }
-
-    bQuestState = D2Common::QuestRecord::GetQuestState(pQuestBits, eQuest, eQuestState);
-    if (!bQuestState) {
-      return 0;
-    }
-
-    check_quest_done_and_duplicates:
-    eQuest = pItemsTxt->bQuest - QUEST_DenOfEvil;
-    if (eQuest == QUEST_RadamentsLair) {
-      eQuestState = QUESTSTATE_Completed;
-      eQuest = QUEST_TheHoradricStaff;
-      bQuestState = D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), eQuest, eQuestState);
-      if (bQuestState && pItemsTxt->dwCode != 0x20786f62) {
+    const uint32_t dwCode = pItemsTxt->dwCode;
+    if (dwCode == 0x20737361) { // "ass"
+      D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
+      if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_RadamentsLair, QUESTSTATE_Step0x05)) {
         return 0;
       }
-    } else if (eQuest == QUEST_TheSearchForCain) {
-      eQuestState = QUESTSTATE_Completed;
-      bQuestState = D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), eQuest, eQuestState);
-      if (bQuestState && pItemsTxt->dwCode != 0x2067656c) {
+    } else if (dwCode == 0x2034336a) { // "j34"
+      if (D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_TheGoldenBird, QUESTSTATE_Completed)) {
+        return 0;
+      }
+    } else if (dwCode == 0x207a7978) { // "xyz"
+      if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_TheGoldenBird, QUESTSTATE_Step0x05)) {
+        return 0;
+      }
+    } else if (dwCode == 0x20333367) { // "g33"
+      if (D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x07)) {
+        return 0;
+      }
+      if (D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x08)) {
+        return 0;
+      }
+    } else if (dwCode == 0x20327274) { // "tr2"
+      if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_PrisonOfIce, QUESTSTATE_Step0x08)) {
+        return 0;
+      }
+      if (D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_PrisonOfIce, QUESTSTATE_Step0x07)) {
+        return 0;
+      }
+    }
+
+    const int32_t nQuest = pItemsTxt->bQuest;
+    if (nQuest - QUEST_DenOfEvil == QUEST_RadamentsLair) {
+      if (D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_TheHoradricStaff, QUESTSTATE_Completed) && pItemsTxt->dwCode != 0x20786f62) {
+        return 0;
+      }
+    } else if (nQuest - QUEST_DenOfEvil == QUEST_TheSearchForCain) {
+      if (D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_TheSearchForCain, QUESTSTATE_Completed) && pItemsTxt->dwCode != 0x2067656c) {
         return 0;
       }
     } else {
-      nQuestRuleIdx = 0;
-      do {
-        if (pItemsTxt->bQuest == gaQuestItemPickupRules[nQuestRuleIdx].nQuestItemBit) {
-          pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-          bQuestState = D2Common::QuestRecord::GetQuestState(pPlayerData->pQuestRecord[pGame->nDifficulty], gaQuestItemPickupRules[nQuestRuleIdx].eQuestId, QUESTSTATE_Completed);
-          if (bQuestState) {
+      for (uint32_t nRule = 0; nRule < _countof(gaQuestItemPickupRules); ++nRule) {
+        if (pItemsTxt->bQuest == gaQuestItemPickupRules[nRule].nQuestItemBit) {
+          D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
+          if (D2Common::QuestRecord::GetQuestState(pQuestRecord, gaQuestItemPickupRules[nRule].eQuestId, QUESTSTATE_Completed)) {
             return 0;
           }
         }
-
-        nQuestRuleIdx++;
-      } while (nQuestRuleIdx < 4);
+      }
     }
 
-    bQuestState = ITEMMODE_CheckDuplicateQuestItem(pItem, pItemsTxt, pInvItemHead);
-    if (bQuestState) {
+    if (ITEMMODE_CheckDuplicateQuestItem(pItem, pItemsTxt, pFirstItem)) {
       return 0;
     }
 
-    D2CorpseStrc* pCorpseEntry = D2Common::INVENTORY::Inventory::INVENTORY_GetCorpse(pUnit->pInventory);
-    while (true) {
-      if (!pCorpseEntry) {
-        return 1;
-      }
-
-      nCorpsePlayerGUID = D2Common::INVENTORY::Inventory::ROOMCORPSE_GetGUID(pCorpseEntry);
-      pInvItemHead = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nCorpsePlayerGUID);
-      if (pInvItemHead && pInvItemHead->pInventory) {
-        pInvItemHead = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInvItemHead->pInventory);
-        if (pInvItemHead) {
-          bQuestState = ITEMMODE_CheckDuplicateQuestItem(pItem, pItemsTxt, pInvItemHead);
-          if (bQuestState) {
-            break;
-          }
+    for (D2CorpseStrc* pCorpse = D2Common::INVENTORY::Inventory::INVENTORY_GetCorpse(pUnit->pInventory); pCorpse; pCorpse = D2Common::INVENTORY::Inventory::INVENTORY_GetNextCorpse(pCorpse)) {
+      D2UnitStrc* pPlayer = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, D2Common::INVENTORY::Inventory::ROOMCORPSE_GetGUID(pCorpse));
+      if (pPlayer && pPlayer->pInventory) {
+        D2UnitStrc* pPlayerFirstItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pPlayer->pInventory);
+        if (pPlayerFirstItem && ITEMMODE_CheckDuplicateQuestItem(pItem, pItemsTxt, pPlayerFirstItem)) {
+          return 0;
         }
       }
-
-      pCorpseEntry = D2Common::INVENTORY::Inventory::INVENTORY_GetNextCorpse(pCorpseEntry);
     }
 
-    return 0;
+    return 1;
 }
 
 // Server-side item pick-up handler: moves a ground item (identified by nItemGUID) onto the player's cursor. Validates pGame/pUnit/inventory non-null, checks cursor is empty and player not trade-busy, calls SERVER_CheckIfPickable, then either calls PickingGold for gold stacks or removes the item from the room, sets ITEMCMD_CURSOR_PICKUP_ITEM, clears its page, refreshes inventory, and fires QUEST_OnItemPickedUp. Sets pbResult=1 if item was already being picked (anim mode). Returns immediately on failure; halts on null pGame/pUnit/inventory.
