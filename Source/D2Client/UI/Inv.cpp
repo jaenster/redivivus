@@ -978,43 +978,31 @@ void __stdcall INV_DrawSocketedItems(D2UnitStrc * pUnit, D2GridScreenCoordinates
     }
 }; D2_STATIC_GUARD(gaSocketOffsets, "D2Client::UI::Inv::INV_DrawSocketedItems::gaSocketOffsets");
 
-    D2UnitStrc* pGemItem;
-    int nPositionX;
-    D2GfxDataStrc sGfxData;
-    uint8_t nItemHeight;
-    uint8_t nItemWidth;
-    BOOL bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x460, ".\\UI\\inv.cpp");
-    if (!bIsIdentified) {
+    if (!D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x460, ".\\UI\\inv.cpp")) {
       return;
     }
 
+    uint8_t nItemWidth;
+    uint8_t nItemHeight;
     D2UnitStrc* pSocketedItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory);
     D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pUnit, (char*)&nItemWidth, (char*)&nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
     uint8_t nSocketCount = D2Common::ITEMS::Items::ITEM_GetSocketsCount(pUnit);
-    int iVar1 = nItemHeight - 0xd + ((uint32_t)nItemWidth + nSocketCount * 2) * 4;
-    uint32_t nSocketIndex = 0;
-    if (D2Common::ITEMS::Items::ITEM_GetSocketsCount(pUnit) == 0) {
-      return;
-    }
-
-    do {
-      int nPositionY;
-      nPositionX = (int)((gaSocketOffsets[iVar1][nSocketIndex].nX - 1) * (uint32_t)pGridCoords->nCellWidth) / 2 + nBaseX;
-      nPositionY = (int)((*(int*)(iVar1 * 0x30 + (char*)((char*)&gaSocketOffsets + 4) + nSocketIndex * 8) + 1) * (uint32_t)pGridCoords->nCellHeight) / 2 + nBaseY;
+    const D2SocketOffsetStrc* pOffsets = gaSocketOffsets[(2 * nSocketCount + nItemWidth) * 4 + nItemHeight - 13];
+    for (uint32_t nSocketIndex = 0; nSocketIndex < D2Common::ITEMS::Items::ITEM_GetSocketsCount(pUnit); nSocketIndex++) {
+      int nPositionX = (int)((pOffsets[nSocketIndex].nX - 1) * (uint32_t)pGridCoords->nCellWidth) / 2 + nBaseX;
+      int nPositionY = (int)((pOffsets[nSocketIndex].nY + 1) * (uint32_t)pGridCoords->nCellHeight) / 2 + nBaseY;
+      D2GfxDataStrc sGfxData;
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.pDC6 = Panel::GemSocket;
       sGfxData.nDirection = 0;
       sGfxData.nFrameNumber = 0;
       D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPositionX - 1, nPositionY, -1, DRAW_VERYTRANSPARENT, nullptr);
       if (pSocketedItem) {
-        pGemItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pSocketedItem);
+        D2UnitStrc* pGemItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pSocketedItem);
         Engine::Gfx::DrawItemGfx(pGemItem, nPositionX, nPositionY - (uint32_t)pGridCoords->nCellHeight);
         pSocketedItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pSocketedItem);
       }
-
-      nSocketIndex++;
-      nSocketCount = D2Common::ITEMS::Items::ITEM_GetSocketsCount(pUnit);
-    } while (nSocketIndex < nSocketCount);
+    }
 }
 
 static BOOL INV_IsQuestItemConsumable(D2ItemsTxt * pUnit) {
