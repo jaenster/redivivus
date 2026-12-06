@@ -603,6 +603,37 @@ static void __stdcall SKILLSCLT_CltCreateMissileAtTarget(uint32_t dwSeed, uint32
     } while (nSpreadTableOffset < 0x100);
 }
 
+// GetXPosFromDynamicPathUnit as SKILLSCLT_SetMissilePathExtended expands it: the three arms meet in one
+// result that is stored once, where the D2Common twin GetXPosFromDynamicPathUnitInline stores each arm.
+static inline int32_t GetXPosFromDynamicPathUnitOneExit(D2UnitStrc * pUnit) {
+    int32_t nXPos;
+    eD2UnitType eUnitType = pUnit->eUnitType;
+    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
+      nXPos = pUnit->pPath.pStaticPath->nPosX;
+    } else if (pUnit->pPath.pDynamicPath) {
+      nXPos = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
+    } else {
+      nXPos = 0;
+    }
+
+    return nXPos;
+}
+
+// GetYPosFromDynamicPathUnit in the same one-result form.
+static inline int32_t GetYPosFromDynamicPathUnitOneExit(D2UnitStrc * pUnit) {
+    int32_t nYPos;
+    eD2UnitType eUnitType = pUnit->eUnitType;
+    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
+      nYPos = pUnit->pPath.pStaticPath->nPosY;
+    } else if (pUnit->pPath.pDynamicPath) {
+      nYPos = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
+    } else {
+      nYPos = 0;
+    }
+
+    return nYPos;
+}
+
 // Builds a serpentine (weaving) pre-computed path for a missile unit, used by skills like Guided Arrow. Caps the path at 0x4D frames, sets path type 10, then for each frame advances the direction by a randomly-seeded amplitude and sign (flipping every gapSkillDamageDescFuncTable[0x89] frames), samples gnSkillSynergiesTableIndex/Offset for X/Y deltas, and writes each resulting (nX, nY) into the missile's path-point array via GetPathPoint.
 // 1.14d mac: 000874e7
 void __fastcall SKILLSCLT_SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nInitSeed) {
@@ -619,7 +650,6 @@ void __fastcall SKILLSCLT_SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nI
     int32_t nCurY;
     int32_t nCurX;
     D2SeedStrc sSeedNext;
-    uint64_t ullSeedTemp;
     if (!pUnit) {
       return;
     }
@@ -632,37 +662,21 @@ void __fastcall SKILLSCLT_SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nI
     }
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    D2SeedStrc* pSeed = &pUnit->sSeed;
-    D2Common::Seed::InitSeed_Param_666(pSeed, (int32_t)nInitSeed);
+    D2Common::Seed::InitSeed_Param_666(&pUnit->sSeed, (int32_t)nInitSeed);
     D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 10);
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, (uint8_t)nTotalFrames);
     D2Common::PATH::DynamicPath::GetPathPoint(pDynamicPath, &pPathPoints);
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nCurX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nCurX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nCurX = 0;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nCurY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nCurY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nCurY = 0;
-    }
+    nCurX = GetXPosFromDynamicPathUnitOneExit(pUnit);
+    nCurY = GetYPosFromDynamicPathUnitOneExit(pUnit);
 
     uint32_t nSP1Y = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
-    uint32_t nCurDir = D2Common::Units::GetDirectionToCoords(pUnit, D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath), nSP1Y);
-    nCurDir &= 0xff;
-    ullSeedTemp = (uint64_t)pSeed->nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
-    nSerpentineSign = ullSeedTemp & 1 ? 0x1 : -0x1;
-    sSeedNext = D2_SEED_NEXT_VAL(ullSeedTemp);
-    *pSeed = sSeedNext;
-    nSerpentineAmp = sSeedNext.nSeedLow % 3 + gnSkillDescLayoutPos_0072d990;
+    uint32_t nCurDir = (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath), nSP1Y);
+    D2SeedStrc* pSeed = &pUnit->sSeed;
+    sSeedNext = D2_SEED_NEXT(*pSeed);
+    nSerpentineSign = sSeedNext.nSeedLow & 1 ? 0x1 : -0x1;
+    pSeed->nSeedHigh = sSeedNext.nSeedHigh;
+    pSeed->nSeedLow = sSeedNext.nSeedLow;
+    nSerpentineAmp = D2_SeedRoll(pSeed) % 3 + gnSkillDescLayoutPos_0072d990;
     for (nPathFrameIdx = 0; nPathFrameIdx < nTotalFrames; nPathFrameIdx++) {
       uint8_t byDirIndex;
       nCurDir += nSerpentineAmp * nSerpentineSign;
@@ -673,9 +687,7 @@ void __fastcall SKILLSCLT_SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nI
       pPathPoints[nPathFrameIdx].nY = (uint16_t)nCurY;
       if (!(nPathFrameIdx % gnSkillDescLayoutPos_0072d98c)) {
         nSerpentineSign = -nSerpentineSign;
-        sSeedNext = D2_SEED_NEXT(*pSeed);
-        *pSeed = sSeedNext;
-        nSerpentineAmp = sSeedNext.nSeedLow % 3 + gnSkillDescLayoutPos_0072d990;
+        nSerpentineAmp = D2_SeedRoll(&pUnit->sSeed) % 3 + gnSkillDescLayoutPos_0072d990;
       }
     }
 
