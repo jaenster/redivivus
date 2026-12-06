@@ -544,11 +544,9 @@ uint32_t __stdcall GetCpuBrandId() {
     if (DetectCpuVendor() == 1 && (nFamily >= 7 || nFamily == 6 && (nVersionInfo & 0xf0) >= 0x80)) {
 #if defined(_MSC_VER) && defined(_M_IX86)
       __asm {
-        push ebx
         mov eax, 1
         cpuid
         mov nBrandId, ebx
-        pop ebx
       }
 #else
       nBrandId = D2_Cpuid(1)[1];
