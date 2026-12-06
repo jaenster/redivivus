@@ -1937,206 +1937,147 @@ void __fastcall CLIENTS_FillCharacterPreviewInfo(D2ClientStrc * pClient, uint8_t
 // @sourcefile .\GAME\Clients.cpp
 // 1.14d mac: 001a8e10
 void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t bSavePlayer) {
-    uint16_t uVar1;
-    char* szSrcName;
-    int nStrCmp;
-    D2UnitStrc* pUnit;
-    int32_t nExpHi;
-    D2RoomStrc* pPlayerRoom;
-    BOOL bBadCodePtr;
-    int nExpHiShift;
-    uint32_t nNameHashBucket;
-    int bUnlock;
-    char szCharName[16];
-    uint32_t dwRealmToken;
-    uint16_t wCharLevel;
-    uint32_t nNextClientNo;
-    D2ClientStrc* pClientNode;
-    D2PacketListStrc* pDVar5;
-    D2ClientStrc* pNextClientNode;
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49f);
       exit(-1);
     }
 
-    D2ClientStrc* pFoundClient = SERVER_GetClientFromGmeByClientId(pGame, nClientId);
-    if (pFoundClient) {
-      CLIENTS_FillCharacterPreviewInfo(pFoundClient, (uint8_t*)&pFoundClient->nStartSkill);
+    D2ClientStrc* pClient = SERVER_GetClientFromGmeByClientId(pGame, nClientId);
+    if (pClient) {
+      CLIENTS_FillCharacterPreviewInfo(pClient, (uint8_t*)&pClient->nStartSkill);
     }
     if (bSavePlayer == 1) {
-      pFoundClient = SERVER_GetClientFromGmeByClientId(pGame, nClientId);
-      Server::SavePlayerOnCleanUp(pFoundClient, pGame);
+      Server::SavePlayerOnCleanUp(SERVER_GetClientFromGmeByClientId(pGame, nClientId), pGame);
     }
 
+    char szCharName[16];
     szCharName[0] = '\0';
+    const int nIdBucket = nClientId & 0xff;
     if (gQServerClientTablesInitialized) {
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerClientByIdCs);
-      pFoundClient = QServerClientBucketById[nClientId & 0xff];
-      if (pFoundClient) {
-        if (pFoundClient->nClientNo == nClientId) {
-          strcpy(szCharName, pFoundClient->szCharName);
-          QServerClientBucketById[nClientId & 0xff] = pFoundClient->pServerNext;
+      EnterCriticalSection(&gQServerClientByIdCs);
+      D2ClientStrc* pBucketClient = QServerClientBucketById[nIdBucket];
+      if (pBucketClient) {
+        if (pBucketClient->nClientNo == nClientId) {
+          strcpy(szCharName, pBucketClient->szCharName);
+          QServerClientBucketById[nIdBucket] = pBucketClient->pServerNext;
         } else {
-          nNextClientNo = pFoundClient->pServerNext->nClientNo;
-          while (nNextClientNo != nClientId) {
-            pFoundClient = pFoundClient->pServerNext;
-            nNextClientNo = pFoundClient->pServerNext->nClientNo;
+          D2ClientStrc* pPrevious = QServerClientBucketById[nIdBucket];
+          while (pPrevious->pServerNext->nClientNo != nClientId) {
+            pPrevious = pPrevious->pServerNext;
           }
-
-          if (!pFoundClient->pServerNext) {
+          if (!pPrevious->pServerNext) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ef);
             exit(-1);
           }
-
-          szSrcName = pFoundClient->pServerNext->szCharName;
-          strcpy(szCharName, szSrcName);
-          pFoundClient->pServerNext = pFoundClient->pServerNext->pServerNext;
+          strcpy(szCharName, pPrevious->pServerNext->szCharName);
+          pPrevious->pServerNext = pPrevious->pServerNext->pServerNext;
         }
       }
-
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerClientByIdCs);
+      LeaveCriticalSection(&gQServerClientByIdCs);
     }
 
-    pFoundClient = pGame->pClient;
-    D2ClientStrc* pRemovedClient = 0;
-    if (pFoundClient) {
-      if (pFoundClient->nClientNo == nClientId) {
-        pGame->pClient = pFoundClient->pNext;
-        pRemovedClient = pFoundClient;
+    pClient = nullptr;
+    D2ClientStrc* pCurrent = pGame->pClient;
+    if (pCurrent) {
+      if (pCurrent->nClientNo == nClientId) {
+        pClient = pCurrent;
+        pGame->pClient = pCurrent->pNext;
       } else {
-        pClientNode = pFoundClient->pNext;
-        while (true) {
-          if (!pClientNode) {
-            break;
-          }
-
-          pNextClientNode = pFoundClient->pNext;
-          if (pNextClientNode->nClientNo == nClientId) {
-            break;
-          }
-
-          pClientNode = pNextClientNode->pNext;
-          pFoundClient = pNextClientNode;
+        while (pCurrent->pNext && pCurrent->pNext->nClientNo != nClientId) {
+          pCurrent = pCurrent->pNext;
         }
-
-        pClientNode = pFoundClient->pNext;
-        if (pClientNode) {
-          pFoundClient->pNext = pClientNode->pNext;
-          pRemovedClient = pClientNode;
+        if (pCurrent->pNext) {
+          pClient = pCurrent->pNext;
+          pCurrent->pNext = pClient->pNext;
         }
       }
     }
+
     if (gQServerClientTablesInitialized) {
-      uVar1 = Fog::SMem::HashForName(szCharName);
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ nNameHashBucket = uVar1 & 0xff;
+      const int nNameBucket = Fog::SMem::HashForName(szCharName) & 0xff;
       EnterCriticalSection(&gQServerClientByNameCs);
-      if (QServerClientBucketByName[nNameHashBucket]) {
-        nExpHi = Storm::Source::SSTR::SStrCmpI(QServerClientBucketByName[nNameHashBucket]->szCharName, szCharName, 0x10);
-        if (!nExpHi) {
-          QServerClientBucketByName[nNameHashBucket] = QServerClientBucketByName[nNameHashBucket]->pNextInListByName;
+      if (QServerClientBucketByName[nNameBucket]) {
+        if (!Storm::Source::SSTR::SStrCmpI(QServerClientBucketByName[nNameBucket]->szCharName, szCharName, 0x10)) {
+          QServerClientBucketByName[nNameBucket] = QServerClientBucketByName[nNameBucket]->pNextInListByName;
         } else {
-          pFoundClient = QServerClientBucketByName[nNameHashBucket];
-          if (!pFoundClient->pNextInListByName) {
+          D2ClientStrc* pNamed = QServerClientBucketByName[nNameBucket];
+          if (!pNamed->pNextInListByName) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x526);
             exit(-1);
           }
-
-          nStrCmp = Storm::Source::SSTR::SStrCmpI(pFoundClient->pNextInListByName->szCharName, szCharName, 0x10);
-          while (true) {
-            if (!nStrCmp) {
+          while (Storm::Source::SSTR::SStrCmpI(pNamed->pNextInListByName->szCharName, szCharName, 0x10)) {
+            pNamed = pNamed->pNextInListByName;
+            if (!pNamed->pNextInListByName) {
               break;
             }
-
-            pFoundClient = pFoundClient->pNextInListByName;
-            if (!pFoundClient->pNextInListByName) {
-              break;
-            }
-
-            nStrCmp = Storm::Source::SSTR::SStrCmpI(pFoundClient->pNextInListByName->szCharName, szCharName, 0x10);
           }
-
-          if (pFoundClient->pNextInListByName) {
-            pFoundClient->pNextInListByName = pFoundClient->pNextInListByName->pNextInListByName;
+          if (pNamed->pNextInListByName) {
+            pNamed->pNextInListByName = pNamed->pNextInListByName->pNextInListByName;
           }
         }
       }
-
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerClientByNameCs);
+      LeaveCriticalSection(&gQServerClientByNameCs);
     }
-    if (pRemovedClient) {
-      Server::BroadcastPlayerLeave(pGame, pRemovedClient);
-      pUnit = CLIENTS_GetControlUnit(pRemovedClient, 0);
-      if (pUnit) {
-        nExpHi = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
-        nExpHiShift = nExpHi >> 0x1f;
-        nStrCmp = pUnit->nClassId;
-        nNameHashBucket = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
-        nNameHashBucket &= 0xffff;
-        UNIT::Party::PARTY_RemoveUnitFromParty(pGame, pUnit);
-        PLAYER::PlayerPets::FreePets(pGame, pUnit);
-        UNIT::sunitproxy::SUNITPROXY_OnClientRemoved(pGame, pUnit);
-        Quests::QUESTS::QUEST_OnPlayerDisconnect(pGame, pUnit);
-        PLAYER::PlayerTrade::PLRTRADE_AbortTrade(pGame, pUnit);
-        pPlayerRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-        if (pPlayerRoom) {
-          D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pPlayerRoom, pUnit->eUnitType, pUnit->nUnitGUID);
-        }
 
-        UNIT::SUnit::FreeServerUnit(pRemovedClient->pGame, pUnit);
-        D2Common::DUNGEON::Dungeon::DRLGROOM_SwapRoomDataForRoomEx(pPlayerRoom, nullptr);
-        D2Common::DUNGEON::Dungeon::DRLGROOM_SwapActiveRoomExBetweenLevels(pPlayerRoom, nullptr);
-        if (BattleNetServerService) {
-          /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)BattleNetServerService->fpLeaveGame);
-          if (bBadCodePtr) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a6);
-            exit(-1);
-          }
-          if (BattleNetServerService->fpLeaveGame) {
-            dwRealmToken = pRemovedClient->dwPlayerData;
-            bUnlock = pRemovedClient->dwSave;
-            wCharLevel = pRemovedClient->nCharacterStatus;
-            BattleNetServerService->fpLeaveGame(&pRemovedClient->pRealm, (int)pGame->nServerToken, nStrCmp, nNameHashBucket, nExpHi, nExpHiShift, (int)wCharLevel, pRemovedClient->szCharName, (uint8_t*)&pRemovedClient->nStartSkill, bUnlock, 0, 0, pRemovedClient->szAccName, dwRealmToken, 0, 0, 0, 0, 0, (uint8_t*)&pRemovedClient->ftFileTime);
-          }
-        }
-      } else {
-        if (BattleNetServerService) {
-          *(uint8_t*)&pRemovedClient->nStartSkill = 0;
-          /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)BattleNetServerService->fpLeaveGame);
-          if (bBadCodePtr) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ce);
-            exit(-1);
-          }
-          if (BattleNetServerService->fpLeaveGame) {
-            dwRealmToken = pRemovedClient->dwPlayerData;
-            bUnlock = pRemovedClient->dwSave;
-            wCharLevel = 0;
-            nExpHiShift = 0;
-            nExpHi = 0;
-            nNameHashBucket = 0;
-            nStrCmp = 0;
-            BattleNetServerService->fpLeaveGame(&pRemovedClient->pRealm, (int)pGame->nServerToken, nStrCmp, nNameHashBucket, nExpHi, nExpHiShift, (int)wCharLevel, pRemovedClient->szCharName, (uint8_t*)&pRemovedClient->nStartSkill, bUnlock, 0, 0, pRemovedClient->szAccName, dwRealmToken, 0, 0, 0, 0, 0, (uint8_t*)&pRemovedClient->ftFileTime);
-          }
-        }
-      }
-      if (pRemovedClient->pRoom) {
-        Level::CLIENT_RemoveFromAdjacentRooms(pRemovedClient->pRoom, pRemovedClient);
-      }
-      if (pRemovedClient->pSaveGame) {
-        D2_FREE_POOL_AT(pRemovedClient->pGame->pMemoryPool, pRemovedClient->pSaveGame, ".\\GAME\\Clients.cpp", 0x5f5);
-        pRemovedClient->pSaveGame = 0;
-      }
-
-      pDVar5 = pRemovedClient->pEmpty;
-      while (pDVar5) {
-        pDVar5 = pRemovedClient->pEmpty;
-        pRemovedClient->pEmpty = pDVar5->pNext;
-        D2_FREE_POOL_AT(nullptr, pDVar5, ".\\GAME\\Clients.cpp", 0x605);
-        pDVar5 = pRemovedClient->pEmpty;
-      }
-
-      D2_FREE_POOL_AT(pRemovedClient->pGame->pMemoryPool, pRemovedClient, ".\\GAME\\Clients.cpp", 0x608);
-      pGame->nClientsCount--;
+    if (!pClient) {
+      return;
     }
+
+    Server::BroadcastPlayerLeave(pGame, pClient);
+    D2UnitStrc* pUnit = CLIENTS_GetControlUnit(pClient, 0);
+    if (pUnit) {
+      const int64_t nExperience = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
+      const int nClassId = pUnit->nClassId;
+      const int nLevel = (uint16_t)D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
+      UNIT::Party::PARTY_RemoveUnitFromParty(pGame, pUnit);
+      PLAYER::PlayerPets::FreePets(pGame, pUnit);
+      UNIT::sunitproxy::SUNITPROXY_OnClientRemoved(pGame, pUnit);
+      Quests::QUESTS::QUEST_OnPlayerDisconnect(pGame, pUnit);
+      PLAYER::PlayerTrade::PLRTRADE_AbortTrade(pGame, pUnit);
+      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      if (pRoom) {
+        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, pUnit->eUnitType, pUnit->nUnitGUID);
+      }
+
+      UNIT::SUnit::FreeServerUnit(pClient->pGame, pUnit);
+      D2Common::DUNGEON::Dungeon::DRLGROOM_SwapRoomDataForRoomEx(pRoom, nullptr);
+      D2Common::DUNGEON::Dungeon::DRLGROOM_SwapActiveRoomExBetweenLevels(pRoom, nullptr);
+      if (BattleNetServerService) {
+        if (IsBadCodePtr((FARPROC)BattleNetServerService->fpLeaveGame)) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a6);
+          exit(-1);
+        }
+        if (BattleNetServerService->fpLeaveGame) {
+          BattleNetServerService->fpLeaveGame(&pClient->pRealm, (int)pGame->nServerToken, nClassId, nLevel, (int)nExperience, (int)(nExperience >> 32), (int)pClient->nCharacterStatus, pClient->szCharName, (uint8_t*)&pClient->nStartSkill, pClient->dwSave, 0, 0, pClient->szAccName, pClient->dwPlayerData, 0, 0, 0, 0, 0, (uint8_t*)&pClient->ftFileTime);
+        }
+      }
+    } else if (BattleNetServerService) {
+      *(uint8_t*)&pClient->nStartSkill = 0;
+      if (IsBadCodePtr((FARPROC)BattleNetServerService->fpLeaveGame)) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ce);
+        exit(-1);
+      }
+      if (BattleNetServerService->fpLeaveGame) {
+        BattleNetServerService->fpLeaveGame(&pClient->pRealm, (int)pGame->nServerToken, 0, 0, 0, 0, 0, pClient->szCharName, (uint8_t*)&pClient->nStartSkill, pClient->dwSave, 0, 0, pClient->szAccName, pClient->dwPlayerData, 0, 0, 0, 0, 0, (uint8_t*)&pClient->ftFileTime);
+      }
+    }
+
+    if (pClient->pRoom) {
+      Level::CLIENT_RemoveFromAdjacentRooms(pClient->pRoom, pClient);
+    }
+    if (pClient->pSaveGame) {
+      D2_FREE_POOL_AT(pClient->pGame->pMemoryPool, pClient->pSaveGame, ".\\GAME\\Clients.cpp", 0x5f5);
+      pClient->pSaveGame = 0;
+    }
+
+    while (pClient->pEmpty) {
+      D2PacketListStrc* pPacketList = pClient->pEmpty;
+      pClient->pEmpty = pPacketList->pNext;
+      D2_FREE_POOL_AT(nullptr, pPacketList, ".\\GAME\\Clients.cpp", 0x605);
+    }
+
+    D2_FREE_POOL_AT(pClient->pGame->pMemoryPool, pClient, ".\\GAME\\Clients.cpp", 0x608);
+    pGame->nClientsCount--;
 }
 
 // When fClientFlags bit 1 is set, looks up the unit (nAttachedUnitType, dwAttachedUnitGUID). Returns it if IsUnitNearClient, otherwise clears the bit and returns NULL. Halts (line 1977) on a NULL client.
