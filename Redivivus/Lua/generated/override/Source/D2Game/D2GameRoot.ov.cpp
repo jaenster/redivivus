@@ -38,8 +38,8 @@ D2LUA_OV_CHECK("D2Game.QSERVER_FindRoomInFirstActiveGame", ::D2Game::d2lua_ov_74
 D2LUA_OV_CHECK("D2Game.GAME_ClearGlobalFlag_Thunk", ::D2Game::d2lua_ov_7423, "v");
 D2LUA_OV_CHECK("D2Game.nullsub", ::D2Game::d2lua_ov_7424, "vpwwnn");
 D2LUA_OV_CHECK("D2Game.SUNITDMG_DebugTraceAvoidRoll", ::D2Game::d2lua_ov_7425, "vpwwnnp");
-D2LUA_OV_CHECK("D2Game.nullsub_7Arg", ::D2Game::d2lua_ov_7426, "vwnnnnpn");
-D2LUA_OV_CHECK("D2Game.nullsub_B", ::D2Game::d2lua_ov_7427, "vwnp");
+D2LUA_OV_CHECK("D2Game.nullsub_7Arg", ::D2Game::d2lua_ov_7426, "vpwwnnnnpn");
+D2LUA_OV_CHECK("D2Game.nullsub_B", ::D2Game::d2lua_ov_7427, "vpwwnp");
 D2LUA_OV_CHECK("D2Game.QSERVER_CountClientsWithStatusFlag0x20", ::D2Game::d2lua_ov_7428, "n");
 D2LUA_OV_CHECK("D2Game.QUESTS_SetDebugPrint", ::D2Game::d2lua_ov_7429, "vn");
 D2LUA_OV_CHECK("D2Game.GAME_ClearGlobalFlag", ::D2Game::d2lua_ov_7430, "v");
@@ -62,8 +62,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(7423, "D2Game.GAME_ClearGlobalFlag_Thunk", ::D2Game::d2lua_ov_7423, 2, "v", ""),
     D2LUA_OV(7424, "D2Game.nullsub", ::D2Game::d2lua_ov_7424, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(7425, "D2Game.SUNITDMG_DebugTraceAvoidRoll", ::D2Game::d2lua_ov_7425, 2, "vpwwnnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|char"),
-    D2LUA_OV(7426, "D2Game.nullsub_7Arg", ::D2Game::d2lua_ov_7426, 2, "vwnnnnpn", "D2UnitStrc|char"),
-    D2LUA_OV(7427, "D2Game.nullsub_B", ::D2Game::d2lua_ov_7427, 2, "vwnp", "D2UnitStrc|char"),
+    D2LUA_OV(7426, "D2Game.nullsub_7Arg", ::D2Game::d2lua_ov_7426, 2, "vpwwnnnnpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|char"),
+    D2LUA_OV(7427, "D2Game.nullsub_B", ::D2Game::d2lua_ov_7427, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|char"),
     D2LUA_OV(7428, "D2Game.QSERVER_CountClientsWithStatusFlag0x20", ::D2Game::d2lua_ov_7428, 2, "n", ""),
     D2LUA_OV(7429, "D2Game.QUESTS_SetDebugPrint", ::D2Game::d2lua_ov_7429, 2, "vn", ""),
     D2LUA_OV(7430, "D2Game.GAME_ClearGlobalFlag", ::D2Game::d2lua_ov_7430, 2, "v", ""),
