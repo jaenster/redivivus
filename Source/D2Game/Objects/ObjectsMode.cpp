@@ -2503,9 +2503,9 @@ BOOL __fastcall OBJOP_OperateFunction11(D2ObjectOperateFnArg * pOperation) {
 
 // Server entry-point for a player interacting with a world object. Looks up the object unit by nUnitId/pUId, reads its ObjectsTxt record, and guards against interaction while the player is trading, has interact state set, or is holding a cursor item (except for class 0x10b). Dispatches to OBJECTSOPERATEFN[pTxt->OperateFn] with a fully populated D2ObjectOperateFnArg. Skips classes 0x79, 0x7a, and 0x16. Halts with an unrecoverable error if OperateFn >= 0x65.
 // 1.14d mac: 001ef9ca
-BOOL __fastcall InteractWithObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUnitId, DWORD pUId, int * pTxt) {
+BOOL __fastcall InteractWithObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint16_t nUnitId, DWORD pUId, int * pTxt) {
     *pTxt = 1;
-    D2UnitStrc* pUnit_00 = UNIT::SUnit::FindUnitFromTable(pGame, nUnitId & 0xffff, pUId);
+    D2UnitStrc* pUnit_00 = UNIT::SUnit::FindUnitFromTable(pGame, nUnitId, pUId);
     const int nClassId = !pUnit_00 ? -1 : pUnit_00->nClassId;
     D2ObjectsTxt* pObjTxt = D2Common::Units::GetObjectTxtRecordFromObject(pUnit_00);
     if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {
