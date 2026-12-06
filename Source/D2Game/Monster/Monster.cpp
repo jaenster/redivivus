@@ -23,6 +23,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Game/Monster/Monster.data.h"
+#include "Source/D2Game/Unit/Monster.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -496,13 +497,6 @@ void __fastcall MONSTER_KillAllInLevel(::SGAMEDATA * pGame, int32_t nAltMonClass
 #define min(a, b) (((a) < (b)) ? (a) : (b))
 #endif
 
-// MONSTER_SetComponent: stores one component slot of a monster unit, inlined into its callers.
-static inline void MONSTER_SetComponent(D2UnitStrc * pUnit, int nComponent, uint8_t nValue) {
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      pUnit->pUnitData.pUnitDataMonster->Components[nComponent] = nValue;
-    }
-}
-
 // MONSTER_GetMonStats2Txt: the monstats2 record of a monstats class, inlined into its callers.
 static D2_FORCEINLINE D2MonStats2Txt * MONSTER_GetMonStats2Txt(int nClassId) {
     if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
@@ -552,13 +546,13 @@ static void __stdcall MONSTER_InitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom,
     MONSTER_RollComponentAppearance(pMonRegionField, pUnit);
     switch (nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? nClassId : -1) {
       case 0x137:
-        MONSTER_SetComponent(pUnit, 10, (uint8_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 4));
+        UNIT::Monster::SetComponent(pUnit, 10, (uint8_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 4));
         break;
       case 0x138:
         {
           uint8_t nComponent = (uint8_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 4);
-          MONSTER_SetComponent(pUnit, 10, nComponent);
-          MONSTER_SetComponent(pUnit, 11, nComponent);
+          UNIT::Monster::SetComponent(pUnit, 10, nComponent);
+          UNIT::Monster::SetComponent(pUnit, 11, nComponent);
           break;
         }
     }
