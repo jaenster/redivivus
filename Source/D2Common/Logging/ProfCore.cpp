@@ -2651,6 +2651,15 @@ void __stdcall D2ProfileDump() {
     }
 }
 
+// Dumps the profiling table, then clears every slot's time and call count. Unreferenced in 1.14d.
+void __stdcall Unreferenced_00611730() {
+    D2ProfileDump();
+    for (int i = 0; i < (int)_countof(gaProfilingDumpFrequency); i++) {
+      gaProfilingDumpFrequency[i].liTime.QuadPart = 0;
+      gaProfilingDumpFrequency[i].nCount = 0;
+    }
+}
+
 void __stdcall TXT_FreeParsedTC_Thunk() {
     DATATBLS::MonsterTbls::FreeParsedTC();
 }
