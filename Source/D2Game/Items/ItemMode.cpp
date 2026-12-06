@@ -627,7 +627,7 @@ void __fastcall ITEMMODE_AddStatsList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
         return;
       }
 
-      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId);
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(D2Common::Units::GetClassIdInline(pUnit));
       if (!pItemsTxt) {
         return;
       }
@@ -643,7 +643,7 @@ void __fastcall ITEMMODE_AddStatsList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
         return;
       }
 
-      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId);
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(D2Common::Units::GetClassIdInline(pUnit));
       if (!pItemsTxt) {
         return;
       }
@@ -670,13 +670,20 @@ void __fastcall ITEMMODE_AddStatsList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       if (pUnit != pEquippedWeapon && D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Weapon)) {
         bActive = 0;
       }
-      if (!D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_BROKEN, 0x2b8, ".\\ITEMS\\ItemMode.cpp") || nApply) {
-        D2Common::Stats::StatsEx::STATLIST_SetItemStatActive(pUnit2, pUnit, bActive);
+      if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_BROKEN, 0x2b8, ".\\ITEMS\\ItemMode.cpp") && !nApply) {
+        if (pUnit2->pPath.pStaticPath) {
+          D2Common::Units::UpdateAnimSpeed(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x2cf);
+        }
+        return;
       }
-    } else if (!D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_BROKEN, 0x2c1, ".\\ITEMS\\ItemMode.cpp") || nApply) {
-      D2Common::Stats::StatsEx::STATLIST_SetItemStatActive(pUnit2, pUnit, bActive);
+    } else if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_BROKEN, 0x2c1, ".\\ITEMS\\ItemMode.cpp") && !nApply) {
+      if (pUnit2->pPath.pStaticPath) {
+        D2Common::Units::UpdateAnimSpeed(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x2cf);
+      }
+      return;
     }
 
+    D2Common::Stats::StatsEx::STATLIST_SetItemStatActive(pUnit2, pUnit, bActive);
     if (pUnit2->pPath.pStaticPath) {
       D2Common::Units::UpdateAnimSpeed(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x2cf);
     }
@@ -4612,19 +4619,6 @@ void __fastcall ITEMMODE_ConsumeItemAndRemove(::SGAMEDATA * pGame, D2UnitStrc * 
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bcc07
 BOOL __fastcall ITEMMODE_UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nItemGUID, int32_t nScrollGUID, BOOL * bResult) {
-    uint32_t _bIsScrollType;
-    BOOL bIsScrollType;
-    eD2ItemTypes eItemType;
-    int nSkillResult;
-    eD2Skills eSkillId;
-    char bIsEquipped;
-    eD2UnitType eVar1;
-    uint16_t nStatLayerOrCount;
-    int iVar2;
-    int nScrollItemGUID;
-    int nScrollCharges;
-    int nChargesLeft;
-    int32_t nLine;
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfcf);
       exit(-1);
@@ -4634,139 +4628,111 @@ BOOL __fastcall ITEMMODE_UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       exit(-1);
     }
 
-    D2UnitStrc* pTargetItem;
-    pTargetItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
-    D2UnitStrc* pScrollItem;
-    pScrollItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nScrollGUID);
+    D2UnitStrc* pTargetItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
+    D2UnitStrc* pScrollItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nScrollGUID);
     *bResult = 0;
     if (!pScrollItem) {
-      reject_bad_params:
       *bResult = 1;
       return 0;
     }
     if (!pTargetItem || pTargetItem == pScrollItem) {
-      nLine = 0xfdd;
-      SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", nLine);
+      SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xfdd);
       return 0;
     }
-    if (pScrollItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Belt) {
-      _bIsScrollType = D2Common::ITEMS::Items::ITEMS_IsA(pScrollItem, ITEMTYPE_Scroll);
-      if (!_bIsScrollType) {
-        reject_bad_scroll:
-        *bResult = 1;
-        return 0;
-      }
+    if (D2Common::Units::GetAnimModeInline(pScrollItem) == eD2ItemAnimMode_ns::Belt && !D2Common::ITEMS::Items::ITEMS_IsA(pScrollItem, ITEMTYPE_Scroll)) {
+      *bResult = 1;
+      return 0;
     }
-
-    BOOL nResult = PLAYER::PlayerTrade::IsInteractingWithPlayer(pGame, pUnit, 1);
-    if (nResult) {
+    if (PLAYER::PlayerTrade::IsInteractingWithPlayer(pGame, pUnit, 1)) {
       *bResult = 0;
       return 0;
     }
-    if (pTargetItem->eUnitType != UNIT_ITEM) {
+    if (D2Common::Units::GetTypeInline(pTargetItem) != UNIT_ITEM || pScrollItem->eUnitType != UNIT_ITEM) {
       return 0;
     }
-    if (pScrollItem->eUnitType != UNIT_ITEM) {
-      return 0;
-    }
-
-    D2UnitStrc* pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory);
-    if (pCursorItem_lcl) {
+    if (D2Common::Units::GetTypeInline(pTargetItem) != D2Common::Units::GetTypeInline(pScrollItem)) {
+      SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1004);
       return 0;
     }
 
-    eD2ItemAnimMode eScrollAnimMode = pScrollItem->eAnimMode.eItemMode;
-    if (pTargetItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Container && pTargetItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Equipment) {
-      if (eScrollAnimMode == Belt) {
+    D2InventoryStrc* pInventory = pUnit->pInventory;
+    if (D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory)) {
+      return 0;
+    }
+
+    const eD2ItemAnimMode eTargetAnimMode = pTargetItem->eAnimMode.eItemMode;
+    const eD2ItemAnimMode eScrollAnimMode = pScrollItem->eAnimMode.eItemMode;
+    if (eTargetAnimMode != eD2ItemAnimMode_ns::Container && eTargetAnimMode != eD2ItemAnimMode_ns::Equipment) {
+      if (eScrollAnimMode == eD2ItemAnimMode_ns::Belt) {
         SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1010);
         ITEMMODE_ConsumeItemAndRemove(pGame, pUnit, pScrollItem);
-        return 0;
+      } else if (eScrollAnimMode == eD2ItemAnimMode_ns::Container) {
+        if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pScrollItem) == ITEMTYPE_Book) {
+          int32_t nQuantity = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pScrollItem, UNITSTAT_quantity, 0) - 1;
+          if (nQuantity < 0) {
+            nQuantity = 0;
+          }
+
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pScrollItem, UNITSTAT_quantity, nQuantity, 0);
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1019), pScrollItem, true, UNITSTAT_quantity, nQuantity, 0);
+        }
+      } else {
+        *bResult = 1;
       }
-      if (eScrollAnimMode == Container) {
-        eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pScrollItem);
-        if (eItemType != ITEMTYPE_Book) {
+      return 0;
+    }
+
+    if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pScrollItem) == ITEMTYPE_Book && D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pScrollItem, UNITSTAT_quantity, 0) <= 0) {
+      SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1023);
+      const uint32_t nScrollGUIDOut = D2Common::Units::GetGUIDInline(pScrollItem);
+      const eD2UnitType eScrollType = D2Common::Units::GetTypeInline(pScrollItem);
+      GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1024), 0x7c, eScrollType, nScrollGUIDOut);
+      return 0;
+    }
+
+    if (SKILLS::SkillItem::SKILLITEM_DispatchItemSpell(pGame, pUnit, pScrollItem, pTargetItem, 0, 0)) {
+      if (eScrollAnimMode == eD2ItemAnimMode_ns::Belt) {
+        const eD2Skills eSkillId = ITEMMODE_GetItemCastSkill(pScrollItem);
+        if (eSkillId != ~SKILL_Attack) {
+          ITEMMODE_DecrementBookSkillQuantity(eSkillId, pUnit);
+          ITEMMODE_ConsumeItemAndRemove(pGame, pUnit, pScrollItem);
+        } else {
+          const uint32_t nScrollGUIDOut = D2Common::Units::GetGUIDInline(pScrollItem);
+          const eD2UnitType eScrollType = D2Common::Units::GetTypeInline(pScrollItem);
+          GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1032), 0x7c, eScrollType, nScrollGUIDOut);
+        }
+
+        SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1034);
+      } else {
+        if (eScrollAnimMode != eD2ItemAnimMode_ns::Container) {
+          *bResult = 1;
           return 0;
         }
 
-        nScrollCharges = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pScrollItem, UNITSTAT_quantity, 0);
-        _bIsScrollType = nScrollCharges - 1;
-        if ((int)_bIsScrollType < 0) {
-          _bIsScrollType = 0;
-        }
-
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pScrollItem, UNITSTAT_quantity, _bIsScrollType, 0);
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1019), pScrollItem, true, 0x46, _bIsScrollType, 0);
-        return 0;
-      }
-
-      goto reject_bad_params;
-    }
-
-    eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pScrollItem);
-    if (eItemType == ITEMTYPE_Book) {
-      nSkillResult = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pScrollItem, UNITSTAT_quantity, 0);
-      if (nSkillResult <= 0) {
-        SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1023);
-        nScrollItemGUID = pScrollItem->nUnitGUID;
-        eVar1 = pScrollItem->eUnitType;
-        GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1024), 0x7c, eVar1, nScrollItemGUID);
-        return 0;
-      }
-    }
-
-    nLine = SKILLS::SkillItem::SKILLITEM_DispatchItemSpell(pGame, pUnit, pScrollItem, pTargetItem, 0, 0);
-    if (!nLine) {
-      return 1;
-    }
-    if (eScrollAnimMode == Belt) {
-      eSkillId = ITEMMODE_GetItemCastSkill(pScrollItem);
-      if (eSkillId != ~SKILL_Attack) {
-        ITEMMODE_DecrementBookSkillQuantity(eSkillId, pUnit);
-        ITEMMODE_ConsumeItemAndRemove(pGame, pUnit, pScrollItem);
-        nLine = 0x1034;
-      } else {
-        iVar2 = pScrollItem->nUnitGUID;
-        eVar1 = pScrollItem->eUnitType;
-        GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1032), 0x7c, eVar1, iVar2);
-        nLine = 0x1034;
-      }
-    } else {
-      D2ClientStrc* pClient;
-      if (eScrollAnimMode != Container) {
-        goto reject_bad_scroll;
-      }
-
-      eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pScrollItem);
-      if (eItemType == ITEMTYPE_Book) {
-        eSkillId = ITEMMODE_GetItemCastSkill(pScrollItem);
-        if (eSkillId == ~SKILL_Attack || (nChargesLeft = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pScrollItem, UNITSTAT_quantity, 0) , nChargesLeft <= 0)) {
-          ITEMMODE_ConsumeItem(pGame, pUnit, pScrollItem);
+        if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pScrollItem) == ITEMTYPE_Book) {
+          const eD2Skills eSkillId = ITEMMODE_GetItemCastSkill(pScrollItem);
+          if (eSkillId != ~SKILL_Attack && D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pScrollItem, UNITSTAT_quantity, 0) > 0) {
+            D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pScrollItem, UNITSTAT_quantity, -1, 0);
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x103c), pScrollItem, true, UNITSTAT_quantity, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pScrollItem, UNITSTAT_quantity, 0), 0);
+            ITEMMODE_DecrementBookSkillQuantity(eSkillId, pUnit);
+            const uint32_t nScrollGUIDOut = D2Common::Units::GetGUIDInline(pScrollItem);
+            const eD2UnitType eScrollType = D2Common::Units::GetTypeInline(pScrollItem);
+            GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x104a), 0x7c, eScrollType, nScrollGUIDOut);
+            SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x104c);
+            return 1;
+          }
         } else {
-          D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pScrollItem, UNITSTAT_quantity, -1, 0);
-          nStatLayerOrCount = 0;
-          _bIsScrollType = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pScrollItem, UNITSTAT_quantity, 0);
-          nLine = 0x46;
-          bIsEquipped = '\x01';
-          pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x103c);
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(pClient, pScrollItem, bIsEquipped, nLine, _bIsScrollType, nStatLayerOrCount);
-          ITEMMODE_DecrementBookSkillQuantity(eSkillId, pUnit);
-          iVar2 = pScrollItem->nUnitGUID;
-          eVar1 = pScrollItem->eUnitType;
-          GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x104a), 0x7c, eVar1, iVar2);
-        }
-      } else {
-        eSkillId = ITEMMODE_GetItemCastSkill(pScrollItem);
-        if (eSkillId != ~SKILL_Attack) {
-          ITEMMODE_DecrementBookSkillQuantity(eSkillId, pUnit);
+          const eD2Skills eSkillId = ITEMMODE_GetItemCastSkill(pScrollItem);
+          if (eSkillId != ~SKILL_Attack) {
+            ITEMMODE_DecrementBookSkillQuantity(eSkillId, pUnit);
+          }
         }
 
         ITEMMODE_ConsumeItem(pGame, pUnit, pScrollItem);
+        SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x104c);
       }
-
-      nLine = 0x104c;
     }
 
-    SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", nLine);
     return 1;
 }
 
