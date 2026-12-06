@@ -859,12 +859,12 @@ void __fastcall Q33_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2
 void __fastcall Q33_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     const int nNewLevel = pQuestArgs->sQuestArgs.sLevelChange.nNewLevel;
     const int nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
-    if (nNewLevel == 0x70) {
+    if (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x70) {
       if (pQuestData->bIsNotIntroduction && !pQuestData->nStateFlag) {
         pQuestData->nStateFlag = 1;
         Q33_CleanupQuestMonsters(pQuestData);
       }
-    } else if ((nNewLevel == 0x71 || nNewLevel == 0x72) && pQuestData->bIsNotIntroduction) {
+    } else if ((pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x71 || pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x72) && pQuestData->bIsNotIntroduction) {
       bool bStateChanged = false;
       if (pQuestData->nStateFlag <= 2) {
         QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x451);
