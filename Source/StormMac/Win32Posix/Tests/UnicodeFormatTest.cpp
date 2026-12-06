@@ -54,6 +54,8 @@ uint16_t * __fastcall UTF8_ConvertToWideChar(uint16_t * wszText, char * szText, 
 }  // namespace D2Lang
 namespace D2Lang::Unicode::UNISYS {
 uint16_t CharacterLookupTable[256];
+// Defined in strtable.cpp, which this test does not link.
+int32_t __fastcall STRING_GetWideStringLength(uint16_t *) { Unreached("STRING_GetWideStringLength"); }
 }  // namespace D2Lang::Unicode::UNISYS
 namespace D2Lang::StrTable::strtable {
 int32_t __stdcall MISC_GetLanguageCode() { return 0; }
