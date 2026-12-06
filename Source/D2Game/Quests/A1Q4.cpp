@@ -1283,11 +1283,13 @@ BOOL __fastcall OBJOP_A1Q4_ActivateCairnStone(D2ObjectOperateFnArg * pOperation)
     }
 
     if (ptStonePos.x) {
+      // steer-ok: the missile call is unchanged with or without these two; the original's later
+      // argument temps (broadcast unit, quest-record buffer, anim mode) pick eax/ecx/edx only with them.
       int32_t nTargetX = ptStonePos.x + 6;
       int32_t nTargetY = ptStonePos.y - 3;
       D2UnitStrc* pMissile = SKILLS::SkillsServer::SKILLS_CreateMissileAtTarget(pOperation->sArg.pGame, pOperation->pAttacker, SKILL_Attack, 1, MISSILE_Cairnstones, nTargetX, nTargetY);
       if (pMissile) {
-        D2RoomStrc* pMissileRoom = D2Common::Units::UNITS_GetRoom(pMissile);
+        D2RoomStrc* pMissileRoom = D2Common::Units::UNITS_GetRoom(pMissile); // steer-ok: the asm calls UNITS_GetRoom before it pushes the 0
         D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pMissileRoom, 0);
       }
     }
