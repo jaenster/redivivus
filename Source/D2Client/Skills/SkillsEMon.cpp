@@ -742,11 +742,6 @@ namespace D2Client::SKILLS::SkillsEMon {
 // @sourcefile .\SKILLS\SkillsEMon.cpp
 // 1.14d mac: 0008bf38
 BOOL __fastcall Skills_CltDoFunc_EMon_VineAttack(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    uint32_t nRandMod;
-    D2UnitStrc* pHitUnit;
-    eMissilesId nMissileId;
-    fpMissileSrvDoFuncData fpSkillValidCheck;
-    void* pNullGameArg;
     if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
       return 0;
     }
@@ -760,62 +755,53 @@ BOOL __fastcall Skills_CltDoFunc_EMon_VineAttack(D2UnitStrc * pUnit, eD2Skills e
       }
     }
 
-    eD2Skills eVineSkillId = D2Common::Skills::GetSkillId(pVineSkill, ".\\SKILLS\\SkillsEMon.cpp", 0x364);
-    int nVineSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, pVineSkill, 1);
+    const eD2Skills eVineSkillId = D2Common::Skills::GetSkillId(pVineSkill, ".\\SKILLS\\SkillsEMon.cpp", 0x364);
+    nSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, pVineSkill, 1);
     int32_t nHitCount = D2Common::Skills::SKILL_GetParam1(pVineSkill);
     D2Common::Skills::SKILL_SetParam1(pVineSkill, nHitCount + 1);
-    int32_t nTargetX = D2Common::Skills::SKILL_GetParam2(pVineSkill);
-    int32_t nTargetY = D2Common::Skills::SKILL_GetParam3(pVineSkill);
-    BOOL bVineFireCondition = FALSE;
-    D2SkillsTxt* pSkillTxt = (int)eVineSkillId >= 0 && (int)eVineSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eVineSkillId : nullptr;
+    const int32_t nTargetX = D2Common::Skills::SKILL_GetParam2(pVineSkill);
+    const int32_t nTargetY = D2Common::Skills::SKILL_GetParam3(pVineSkill);
+    BOOL bFire = FALSE;
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eVineSkillId);
     if (!pSkillTxt) {
       return 0;
     }
 
-    if (nHitCount >= D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[1], eVineSkillId, nVineSkillLvl)) {
-      bVineFireCondition = TRUE;
+    if (nHitCount >= D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[1], eVineSkillId, nSkillLvl)) {
+      bFire = TRUE;
     }
 
-    int32_t nDistToTarget = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[1], eVineSkillId, nVineSkillLvl);
-    if (D2Common::Collision::GetDistanceToXY(pUnit, nTargetX, nTargetY) >= nDistToTarget) {
-      bVineFireCondition = TRUE;
+    const int32_t nMaxDistance = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[1], eVineSkillId, nSkillLvl);
+    if (D2Common::Collision::GetDistanceToXY(pUnit, nTargetX, nTargetY) >= nMaxDistance) {
+      bFire = TRUE;
     }
 
-    switch (pUnit->eAnimMode.ePlayerMode) {
-      case eD2PlayerAnimMode_ns::Neutral:
-        {
-          if (bVineFireCondition) {
-            nTargetY = 1;
-            pNullGameArg = 0;
-            fpSkillValidCheck = (fpMissileSrvDoFuncData)SKILLSCLT_CheckSkillIsValid;
-            pHitUnit = D2Common::Collision::CallCollisionFunction(D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), fpSkillValidCheck, pNullGameArg, nTargetY);
-            if (pHitUnit) {
-              UNIT::Missile::MISSILE_ClientHitExplode(pHitUnit, nullptr, 0);
-            }
+    int32_t nMissileId;
+    switch (pUnit->eAnimMode.eMonsterMode) {
+      case eD2MonsterAnimMode_ns::Neutral:
+        if (bFire) {
+          D2UnitStrc* pHitUnit = D2Common::Collision::CallCollisionFunction(D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), (fpMissileSrvDoFuncData)SKILLSCLT_CheckSkillIsValid, nullptr, 1);
+          if (pHitUnit) {
+            UNIT::Missile::MISSILE_ClientHitExplode(pHitUnit, nullptr, 0);
           }
+        }
 
-          nMissileId = (eMissilesId)pSkillTxt->cltmissiled;
-          break;
-        }
+        nMissileId = pSkillTxt->cltmissiled;
+        break;
+
+      case eD2MonsterAnimMode_ns::Walk:
+        nMissileId = pSkillTxt->cltmissile[3] + D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 2);
+        break;
+
       default:
-        {
-          return 1;
-        }
-      case Walk:
-        {
-          nRandMod = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 2);
-          nMissileId = (int)pSkillTxt->cltmissile[3] + nRandMod;
-          break;
-        }
+        return 1;
     }
 
-    if (bVineFireCondition && (int)nMissileId > 0) {
+    if (bFire && nMissileId > 0) {
       D2Common::Skills::SKILL_SetParam1(pVineSkill, 0);
-      nHitCount = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      D2Common::Skills::SKILL_SetParam2(pVineSkill, nHitCount);
-      nHitCount = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      D2Common::Skills::SKILL_SetParam3(pVineSkill, nHitCount);
-      SKILLSEMON_CltCreateMissileAtUnit(nMissileId, eVineSkillId, nVineSkillLvl, 1, pUnit);
+      D2Common::Skills::SKILL_SetParam2(pVineSkill, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit));
+      D2Common::Skills::SKILL_SetParam3(pVineSkill, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+      SKILLSEMON_CltCreateMissileAtUnit((eMissilesId)nMissileId, eVineSkillId, nSkillLvl, 1, pUnit);
     }
 
     return 1;
