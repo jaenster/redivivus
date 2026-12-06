@@ -1254,8 +1254,7 @@ int32_t __fastcall PATH_FindPathAStarLocalPool(D2PathTypeArg * pPathTypeArg) {
       nHeuristic = (short int)nDeltaX + (short int)nDeltaY * 2;
     }
 
-    pClosestNode->tPoint.nX = DVar1.nX;
-    pClosestNode->tPoint.nY = DVar1.nY;
+    pClosestNode->tPoint = DVar1;
     pClosestNode->nHCost = nHeuristic;
     pClosestNode->nFCost = nHeuristic;
     DRLGPATH_InsertNodeSorted(&abyOpenList, pClosestNode);
