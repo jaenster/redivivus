@@ -857,7 +857,8 @@ D2_INLINE BOOL __fastcall PlayerMessage(int32_t nMessageType, D2UnitStrc * pUnit
     PLAYER_FreeUnitLightMap(pUnit);
     D2UnitStrc* pPlayerUnit = GetPlayerUnit_UI();
     if (nMessageType != 0x13) {
-      PLAYER_ApplyCurrentSkillFlags(pUnit == pPlayerUnit, pUnit);
+      BOOL bIsLocalPlayer = pUnit == pPlayerUnit; // steer-ok: inlined copies keep the flag in a register of its own (sete dl, then mov eax, edx before the push)
+      PLAYER_ApplyCurrentSkillFlags(bIsLocalPlayer, pUnit);
       D2Common::Units::SetCurrentSkill(pUnit, nullptr);
     }
 
@@ -2618,9 +2619,9 @@ void __fastcall PLAYER_ProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
         D2Common::PATH::Path::PATH_SnapPositionToTile(pDynamicPath);
         D2Common::PATH::DynamicPath::PATH_RestoreVelocityAndPathType(pDynamicPath);
         PlayerMessage(6, pUnit, &tMessage, 1);
-      } else if (pUnit->eUnitType != UNIT_PLAYER || !pUnit->pUnitData.pUnitDataPlayer || !pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId) {
+      } else if (!(D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer ? pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId : 0)) {
         PlayerMessage(7, pUnit, nullptr, 1);
-      } else {
+      } else if (pUnit->eUnitType == UNIT_PLAYER) {
         pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 1;
       }
     }

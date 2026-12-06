@@ -1339,11 +1339,7 @@ static void __stdcall DAMAGE_ApplyLifeAndManaLeech(::SGAMEDATA * pGame, D2UnitSt
     if (D2Common::Units::GetTypeInline(pDefender) != UNIT_MONSTER) {
       nDrain = 100;
     } else {
-      if (!pDefender->pUnitData.pUnitDataMonster) {
-        return;
-      }
-
-      D2MonStatsTxt* pMonStats = pDefender->pUnitData.pUnitDataMonster->pMonStatsTxt;
+      D2MonStatsTxt* pMonStats = GetMonsterDataInline(pDefender) ? GetMonsterDataInline(pDefender)->pMonStatsTxt : nullptr;
       if (!pMonStats) {
         return;
       }
@@ -2798,7 +2794,8 @@ uint32_t __fastcall DAMAGE_CheckBlockAndEvasion(::SGAMEDATA * pGame, D2UnitStrc 
 // 1.14d mac: 00280611
 BOOL __fastcall DAMAGE_ApplyAreaOfEffectDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nCenterX, int32_t nCenterY, int32_t nRadius, D2DamageStrc * pDamage, BOOL bHitOwner, BOOL bHitOwnerOwner, pfnAoEDamageFilter pfnProc, int32_t nUnitFlags) {
     BOOL bAnyHit = FALSE;
-    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nCenterX, nCenterY);
+    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nCenterX, nCenterY);
     if (!nUnitFlags) {
       nUnitFlags = 0x583;
     }

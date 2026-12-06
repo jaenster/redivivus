@@ -515,16 +515,16 @@ BOOL __fastcall Skills_CltDoFunc_Mon_JumpMissileTowardTarget(D2UnitStrc * pUnit,
     0x0
 }; D2_STATIC_GUARD(gaSkillJumpMissileData1, "D2Client::SKILLS::SkillsMon::Skills_CltDoFunc_Mon_JumpMissileTowardTarget::gaSkillJumpMissileData1");
 
-    D2SkillArgStrc sSkillArg;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
 
-    eMissilesId eCltMissileId = (eMissilesId)pSkillsTxt->cltmissile[1];
-    if ((int)eCltMissileId < 0 || (int)eCltMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+    const int nMissile = pSkillsTxt->cltmissile[1];
+    if (nMissile < 0 || nMissile >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;
     }
+
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
@@ -534,59 +534,49 @@ BOOL __fastcall Skills_CltDoFunc_Mon_JumpMissileTowardTarget(D2UnitStrc * pUnit,
       return 0;
     }
 
-    int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-    int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
-    int32_t nSrcY = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    int32_t nSrcX = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    int nDeltaX = nTargetX - nSrcY;
-    int nWalkSteps = 4;
-    if (nDeltaX < 0) {
-      nDeltaX = -nDeltaX;
-    }
-
-    int nDeltaY = nTargetY - nSrcX;
-    if (nDeltaY < 0) {
-      nDeltaY = -nDeltaY;
-    }
-
-    int nLaunchPosX = nSrcY;
-    int nLaunchPosY = nSrcX;
-    if (nDeltaX < nDeltaY) {
+    const int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+    const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+    const int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    const int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t nEndX = nTargetX;
+    int32_t nEndY = nTargetY;
+    int nSteps = 4;
+    const int nDiffX = nTargetX - nX;
+    const int nDistX = nDiffX < 0 ? -nDiffX : nDiffX;
+    const int nDiffY = nTargetY - nY;
+    const int nDistY = nDiffY < 0 ? -nDiffY : nDiffY;
+    if (nDistX < nDistY) {
+      nEndX = nX;
       do {
-        if (nLaunchPosX > nTargetX) {
-          nLaunchPosX--;
-        } else if (nLaunchPosX < nTargetX) {
-          nLaunchPosX++;
+        if (nEndX > nTargetX) {
+          --nEndX;
+        } else if (nEndX < nTargetX) {
+          ++nEndX;
         }
-
-        nWalkSteps--;
-        nLaunchPosY = nTargetY;
-      } while (nWalkSteps > 0);
+      } while (--nSteps > 0);
     } else {
+      nEndY = nY;
       do {
-        if (nLaunchPosY > nTargetY) {
-          nLaunchPosY--;
-        } else if (nLaunchPosY < nTargetY) {
-          nLaunchPosY++;
+        if (nEndY > nTargetY) {
+          --nEndY;
+        } else if (nEndY < nTargetY) {
+          ++nEndY;
         }
-
-        nWalkSteps--;
-        nLaunchPosX = nTargetX;
-      } while (nWalkSteps > 0);
+      } while (--nSteps > 0);
     }
 
+    D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
-    sSkillArg.nUnitX = nLaunchPosX - nSrcY;
-    sSkillArg.nX = sSkillArg.nUnitX / 6 - 1 + nSrcY;
-    sSkillArg.nUnitY = nLaunchPosY - nSrcX;
-    sSkillArg.nY = sSkillArg.nUnitY / 6 - 1 + nSrcX;
     sSkillArg.nFlags = 3;
-    sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.nMissileTxtNo = eCltMissileId;
+    sSkillArg.nUnitX = nEndX - nX;
+    sSkillArg.nUnitY = nEndY - nY;
+    sSkillArg.nX = nX + sSkillArg.nUnitX / 6 - 1;
+    sSkillArg.nY = nY + sSkillArg.nUnitY / 6 - 1;
     sSkillArg.eSkillNo = eSkill;
-    uint32_t nJumpDir = D2Common::Units::GetDirectionToCoords(pUnit, nLaunchPosX, nLaunchPosY);
-    D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pUnit->pPath.pDynamicPath, gaSkillJumpMissileData2[gaSkillJumpMissileData1[nJumpDir & 0x3f] & 3]);
+    sSkillArg.nSkillLevel = nSkillLvl;
+    sSkillArg.nMissileTxtNo = (eMissilesId)nMissile;
+    D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pUnit->pPath.pDynamicPath, gaSkillJumpMissileData2[gaSkillJumpMissileData1[D2Common::Units::GetDirectionToCoords(pUnit, nEndX, nEndY) & 0x3f] & 3]);
     UNIT::Missile::MakeMissile(&sSkillArg);
     return 1;
 }

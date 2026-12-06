@@ -657,8 +657,8 @@ void __fastcall CLIENT_BossDeath_BloodRaven(D2UnitStrc * pUnit) {
 // 1.14d mac: 0007f2c6
 void __fastcall CLIENT_SpawnTowerMistEffect(D2UnitStrc * pUnit) {
     D2UnitStrc* pTarget = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UNITS_GetRoom(pUnit), UNIT_OBJECT, 0x173);
-    int nX;
-    int nY;
+    uint32_t nX;
+    uint32_t nY;
     if (pTarget) {
       nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
       nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
@@ -686,8 +686,8 @@ void __fastcall CLIENT_SpawnTowerMistEffect(D2UnitStrc * pUnit) {
 // 1.14d mac: 0007f433
 void __fastcall CLIENT_SpawnOrbMistEffect(D2UnitStrc * pUnit) {
     D2UnitStrc* pTarget = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UNITS_GetRoom(pUnit), UNIT_OBJECT, 0x182);
-    int nX;
-    int nY;
+    uint32_t nX;
+    uint32_t nY;
     if (pTarget) {
       GAME::Wall2::WALL2_ScheduleSoundSequence(0x124f, 0, 0x15e, 0, 0, 0, 0);
       nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);

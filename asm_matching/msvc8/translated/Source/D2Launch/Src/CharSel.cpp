@@ -1610,7 +1610,6 @@ fail:
 // @sourcefile .\Src\CharSel.cpp
 // 1.14d mac: 002c11e5
 int __stdcall CHARSEL_CreateCharEntry(uint16_t * wszCharName, uint16_t * wszCommandString, int32_t nEntryType, uint8_t ePlayerClass) {
-    int nAnimMode;
     D2CharSelStrc* pCharSel = D2_NEW_AT(D2CharSelStrc, ".\\Src\\CharSel.cpp", 0xbaf);
     D2Lang::WideCharToUTF8(pCharSel->szCharname, (const UnicodeChar*)wszCharName, 0x100);
     D2Lang::Unicode::UNISYS::STRING_CopyWideString((uint16_t*)pCharSel->szCommandStringTable, wszCommandString);
@@ -1626,39 +1625,29 @@ int __stdcall CHARSEL_CreateCharEntry(uint16_t * wszCharName, uint16_t * wszComm
     pCharSel->bField_0x330 = 0;
     pCharSel->pCharSelCompStrc = 0;
     pCharSel->pNext = 0;
-    uint8_t* pbEquipPtr = pCharSel->abEquipSlot2;
-    int nEquipCounter = 0x10;
-    do {
-      nAnimMode = nEquipCounter;
-      pbEquipPtr[-0x10] = 0;
-      *pbEquipPtr = 0xff;
-      pbEquipPtr++;
-      nEquipCounter = nAnimMode - 1;
-    } while (nEquipCounter);
-
-    eD2PlayerClassID ePlayerClassVal = pCharSel->ePlayerClassID;
-    pCharSel->abEquipSlot1[1] = 1;
-    D2CharSelCompStrc* pCharSelComp = D2Win::Src::D2Comp::AllocCharSelectComponent((uint32_t)ePlayerClassVal, 5, pCharSel->abEquipSlot1, (char*)pCharSel->abEquipSlot2);
-    pCharSel->pCharSelCompStrc = pCharSelComp;
-    pCharSel->nEntryType = nEntryType;
-    D2Win::Src::D2Comp::D2COMP_SetAnimationSpeed(pCharSelComp, 0);
-    D2Win::Src::D2Comp::D2COMP_SetCurrentFrame(pCharSel->pCharSelCompStrc, 0);
-    D2Win::Src::D2Comp::D2COMP_SetAnimationMode(pCharSel->pCharSelCompStrc, nAnimMode + 4);
-    D2CharSelStrc* pListHead = pCharSel;
-    if (D2CharSelStrcFirst) {
-      D2CharSelStrc* pListTail;
-      pListHead = D2CharSelStrcFirst->pNext;
-      pListTail = D2CharSelStrcFirst;
-      while (pListHead) {
-        pListTail = pListTail->pNext;
-        pListHead = pListTail->pNext;
-      }
-
-      pListTail->pNext = pCharSel;
-      pListHead = D2CharSelStrcFirst;
+    for (int i = 0; i < 16; i++) {
+      pCharSel->abEquipSlot1[i] = 0;
+      pCharSel->abEquipSlot2[i] = 0xff;
     }
 
-    D2CharSelStrcFirst = pListHead;
+    pCharSel->abEquipSlot1[1] = 1;
+    pCharSel->pCharSelCompStrc = D2Win::Src::D2Comp::AllocCharSelectComponent((uint32_t)pCharSel->ePlayerClassID, 5, pCharSel->abEquipSlot1, (char*)pCharSel->abEquipSlot2);
+    pCharSel->nEntryType = nEntryType;
+    D2Win::Src::D2Comp::D2COMP_SetAnimationSpeed(pCharSel->pCharSelCompStrc, 0);
+    D2Win::Src::D2Comp::D2COMP_SetCurrentFrame(pCharSel->pCharSelCompStrc, 0);
+    D2Win::Src::D2Comp::D2COMP_SetAnimationMode(pCharSel->pCharSelCompStrc, 5);
+    if (!D2CharSelStrcFirst) {
+      D2CharSelStrcFirst = pCharSel;
+    } else {
+      D2CharSelStrc* pLast = D2CharSelStrcFirst;
+      D2CharSelStrc** ppNext = &D2CharSelStrcFirst->pNext;
+      while (pLast->pNext) {
+        pLast = *ppNext;
+        ppNext = &pLast->pNext;
+      }
+      pLast->pNext = pCharSel;
+    }
+
     TotalCurrentChars++;
     DRAW_LocalCharsInSelectionScreen0();
     return 1;

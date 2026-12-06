@@ -240,7 +240,8 @@ static void __stdcall ITEM_ApplySocketableAndEquipStats(D2UnitStrc * pItem, D2Un
     }
 
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
-      D2UnitStrc* pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
+      D2InventoryStrc* pInventory = pUnit->pInventory;
+      D2UnitStrc* pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
       if (D2Common::Units::CanDualWield(pUnit)) {
         int32_t bDualWieldActive = 1;
         if (pEquippedWeapon && pItem != pEquippedWeapon && D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Weapon)) {
@@ -1086,10 +1087,12 @@ BOOL __fastcall ITEM_UpdateChargedSkillStat(D2UnitStrc * pUnit, int32_t nSkillId
 
         nChargeCount = (int)nMaxCharge <= 0 ? 0 : nMaxCharge;
         if ((int)nChargeCount >= (int)nLevel) {
-          nChargeCount = nLevel;
+          nMaxCharge = nLevel;
+        } else {
+          nMaxCharge = nChargeCount;
         }
 
-        D2Common::Stats::StatsEx::STATLIST_SetStatValueInBaseArraySafe(pStatList, UNITSTAT_item_charged_skill, (nLevel << 8) + (nChargeCount & 0xff), nStatParamPacked, pUnit);
+        D2Common::Stats::StatsEx::STATLIST_SetStatValueInBaseArraySafe(pStatList, UNITSTAT_item_charged_skill, (nLevel << 8) + (nMaxCharge & 0xff), nStatParamPacked, pUnit);
         return 1;
       }
     }

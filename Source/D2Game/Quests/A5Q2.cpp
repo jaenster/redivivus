@@ -272,7 +272,7 @@ void __fastcall Q32_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x203, 5);
         return;
       }
-    } else if (nGossipLineIdx == -1 || nGossipLineIdx >= 0xc) {
+    } else if (gdwQuestCallbackAddressQ32[nStateFlag] == -1 || gdwQuestCallbackAddressQ32[nStateFlag] >= 0xc) {
       return;
     }
 

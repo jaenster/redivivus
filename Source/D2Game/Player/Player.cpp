@@ -883,7 +883,8 @@ static void __stdcall PLAYER_ApplyGoldPenaltyOnDeath(::SGAMEDATA * pGame, D2Unit
       GOLD_DropGoldFromInventory(pGame, pUnit2, D2Common::Units::GetGUIDInline(pUnit2), nGoldLost);
     } else {
       if (nGoldLost <= nGold) {
-        GOLD_DropGoldFromInventory(pGame, pUnit2, D2Common::Units::GetGUIDInline(pUnit2), nGold - nGoldLost);
+        const int nDropGold = nGold - nGoldLost; // steer-ok: the asm subtracts before the GUID null test
+        GOLD_DropGoldFromInventory(pGame, pUnit2, D2Common::Units::GetGUIDInline(pUnit2), nDropGold);
       } else if (pGame->nGameType != SGAMETYPE_SINGLEPLAYER) {
         int nNewBankGold = nBankGold - nGoldLost + nGold;
         if (!pUnit2) {

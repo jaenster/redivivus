@@ -131,15 +131,15 @@ BOOL __fastcall SOUNDUTIL_ReadVersionResource(LPCSTR szText, uint32_t * pnBuffer
                 char* pResource = (char*)pView + pHeader[0x2e];
                 uint32_t nResourceSize = *(uint32_t*)(pResource + 8);
                 void* pResourceData = pResource + 0xc;
-                if (!pBuffer || *pnBufferSize < nResourceSize) {
-                  *pnBufferSize = nResourceSize;
-                  SetLastError(ERROR_INSUFFICIENT_BUFFER);
-                } else {
+                if (pBuffer && *pnBufferSize >= nResourceSize) {
                   memset(pBuffer, 0, *pnBufferSize);
                   memcpy(pBuffer, pResourceData, nResourceSize);
                   *pnBufferSize = nResourceSize;
                   SetLastError(ERROR_SUCCESS);
                   bSuccess = TRUE;
+                } else {
+                  *pnBufferSize = nResourceSize;
+                  SetLastError(ERROR_INSUFFICIENT_BUFFER);
                 }
               }
             }

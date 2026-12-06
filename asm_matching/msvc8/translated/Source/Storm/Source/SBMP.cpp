@@ -400,9 +400,9 @@ static int __stdcall SBMP_WriteTGA(HANDLE hFile, uint8_t * pPixels, PALETTEENTRY
     if (nStride == nRowBytes) {
       WriteFile(hFile, pPixels, nRowBytes * nHeight, &dwBytesWritten, nullptr);
     } else {
-      for (; nHeight; --nHeight) {
-        WriteFile(hFile, pPixels, nRowBytes, &dwBytesWritten, nullptr);
-        pPixels += nStride;
+      for (uint8_t* pRow = pPixels; nHeight; --nHeight) {
+        WriteFile(hFile, pRow, nRowBytes, &dwBytesWritten, nullptr);
+        pRow += nStride;
       }
     }
 
@@ -1141,7 +1141,7 @@ BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, in
     D2_CHECK(*pszPath);
     D2_CHECKS_ASSUME_(*pszPath);
     D2_CHECK(nPixelBufferSize || !pPixels);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    D2_CHECKS_END_NO_ASSUME(SErr::SErrSetLastError(0x57), 0);
     D2MPQFileStrc* pFile;
     if (!SFile::SFileOpenFile(pszPath, &pFile)) {
       return 0;

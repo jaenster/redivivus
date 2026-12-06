@@ -32,6 +32,7 @@ namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11812 = &STRTABLE
 namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11813 = &STRTABLE_LoadAbbreviationSymbols; }
 namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11814 = &STRTABLE_LoadStringTableFile; }
 namespace D2Lang::StrTable::strtable { constexpr auto d2lua_ov_11815 = &TABLES_LoadStrings; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11816 = &STRING_GetWideStringLength; }
 
 D2LUA_OV_CHECK("D2Lang.StrTable.strtable.GetLocaleString", ::D2Lang::StrTable::strtable::d2lua_ov_11790, "pn");
 D2LUA_OV_CHECK("D2Lang.StrTable.strtable.ARCHIVE_LoadMPQFiles", ::D2Lang::StrTable::strtable::d2lua_ov_11791, "n");
@@ -61,6 +62,7 @@ D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_FormatUInt64WithAbbrev", ::D2L
 D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_LoadAbbreviationSymbols", ::D2Lang::StrTable::strtable::d2lua_ov_11813, "v");
 D2LUA_OV_CHECK("D2Lang.StrTable.strtable.STRTABLE_LoadStringTableFile", ::D2Lang::StrTable::strtable::d2lua_ov_11814, "pp");
 D2LUA_OV_CHECK("D2Lang.StrTable.strtable.TABLES_LoadStrings", ::D2Lang::StrTable::strtable::d2lua_ov_11815, "nppn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.STRING_GetWideStringLength", ::D2Lang::Unicode::UNISYS::d2lua_ov_11816, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(11790, "D2Lang.StrTable.strtable.GetLocaleString", ::D2Lang::StrTable::strtable::d2lua_ov_11790, 6, "pn", "uint16_t"),
@@ -91,6 +93,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(11813, "D2Lang.StrTable.strtable.STRTABLE_LoadAbbreviationSymbols", ::D2Lang::StrTable::strtable::d2lua_ov_11813, 6, "v", ""),
     D2LUA_OV(11814, "D2Lang.StrTable.strtable.STRTABLE_LoadStringTableFile", ::D2Lang::StrTable::strtable::d2lua_ov_11814, 6, "pp", "uint16_t|char"),
     D2LUA_OV(11815, "D2Lang.StrTable.strtable.TABLES_LoadStrings", ::D2Lang::StrTable::strtable::d2lua_ov_11815, 6, "nppn", "D2PoolManagerStrc|char"),
+    D2LUA_OV(11816, "D2Lang.Unicode.UNISYS.STRING_GetWideStringLength", ::D2Lang::Unicode::UNISYS::d2lua_ov_11816, 6, "np", "uint16_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Lang_StrTable_strtable = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

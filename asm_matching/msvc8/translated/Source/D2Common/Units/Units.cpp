@@ -3809,128 +3809,103 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 0018f4a4
 BOOL __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
-    int nWeaponAnimClass;
-    BOOL bIsShapeshifted;
-    D2ObjectsTxt* pObjTxt;
-    uint32_t dwStatFlag;
-    uint32_t nRandomSpeed;
-    D2MissilesTxt* pMissileTxt;
-    uint32_t nAnimRate;
-    uint64_t qwAnimCalc;
-    int64_t lVar1;
-    int32_t nClassId;
-    eD2UnitType eUnitType;
-    int pAnimMode;
-    short int wFrameDelta;
-    int nUnitArg;
-    D2UnitStrc* pUnit_00 = pUnitArg;
     if (!pUnitArg) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x951);
       exit(-1);
     }
 
-    {
-      short int wAnimSpeed;
-      pUnitArg->nActionFrame = 0;
-      nWeaponAnimClass = UNITS_GetFrameBonus(pUnitArg);
-      nUnitArg = pUnit_00->eAnimMode.ePlayerMode;
-      nClassId = pUnit_00->nClassId;
-      pUnit_00->nGfxCurrentFrame = nWeaponAnimClass << 8;
-      eUnitType = pUnit_00->eUnitType;
-      Skills::SKILLS_GetStateTransformGfx(pUnit_00, &eUnitType, &nClassId, &nUnitArg, ".\\UNITS\\Units.cpp", 0x958);
-      pAnimMode = nUnitArg;
-      switch (eUnitType) {
-        case UNIT_PLAYER:
-          if (nUnitArg == 0x3 || nUnitArg == 0x13) {
-            UNITS_AddRunVelocityBonus(pUnit_00, nClassId);
-          }
-        if (nUnitArg != 0x12) {
-          pUnit_00->pAnimSeq = 0;
-          UpdateAnimSpeed(pUnit_00, ".\\UNITS\\Units.cpp", 0x96a);
-          pUnit_00->nFrameCount = pUnit_00->pAnimData->nFrames << 8;
+    pUnitArg->nActionFrame = 0;
+    pUnitArg->nGfxCurrentFrame = UNITS_GetFrameBonus(pUnitArg) << 8;
+    eD2UnitType eUnitType = GetTypeInline(pUnitArg);
+    int nAnimMode = GetAnimModeInline(pUnitArg);
+    int nClassId = GetClassIdInline(pUnitArg);
+    Skills::SKILLS_GetStateTransformGfx(pUnitArg, &eUnitType, &nClassId, &nAnimMode, ".\\UNITS\\Units.cpp", 0x958);
+    switch (eUnitType) {
+      case UNIT_PLAYER:
+        if (nAnimMode == 0x3 || nAnimMode == 0x13) {
+          UNITS_AddRunVelocityBonus(pUnitArg, nClassId);
+        }
+        if (nAnimMode == 0x12) {
+          InitializeSequence(pUnitArg);
+          UpdateAnimSpeed(pUnitArg, ".\\UNITS\\Units.cpp", 0x967);
           return 1;
         }
 
-        InitializeSequence(pUnit_00);
-        UpdateAnimSpeed(pUnit_00, ".\\UNITS\\Units.cpp", 0x967);
+        pUnitArg->pAnimSeq = 0;
+        UpdateAnimSpeed(pUnitArg, ".\\UNITS\\Units.cpp", 0x96a);
+        pUnitArg->nFrameCount = pUnitArg->pAnimData->nFrames << 8;
         return 1;
-        case UNIT_MONSTER:
-          if (pUnit_00->eUnitType == UNIT_PLAYER && (bIsShapeshifted = DATATBLS::ItemStats::UNITS_IsShapeshifted(pUnit_00) , bIsShapeshifted != 0) && (nUnitArg == 0xd || nUnitArg == 0xf)) {
-            UNITS_AddRunVelocityBonus(pUnit_00, pUnit_00->nClassId);
+      case UNIT_MONSTER:
+        if (pUnitArg->eUnitType == UNIT_PLAYER && DATATBLS::ItemStats::UNITS_IsShapeshifted(pUnitArg)) {
+          switch (nAnimMode) {
+            case 0xd:
+            case 0xf:
+              UNITS_AddRunVelocityBonus(pUnitArg, pUnitArg->nClassId);
+              break;
           }
-        if (nUnitArg != 0xe) {
-          UpdateAnimSpeed(pUnit_00, ".\\UNITS\\Units.cpp", 0x980);
-          pUnit_00->pAnimSeq = 0;
-          pUnit_00->nFrameCount = pUnit_00->pAnimData->nFrames << 8;
+        }
+        if (nAnimMode == 0xe) {
+          InitializeSequence(pUnitArg);
+          UpdateAnimSpeed(pUnitArg, ".\\UNITS\\Units.cpp", 0x97e);
           return 1;
         }
 
-        InitializeSequence(pUnit_00);
-        UpdateAnimSpeed(pUnit_00, ".\\UNITS\\Units.cpp", 0x97e);
+        UpdateAnimSpeed(pUnitArg, ".\\UNITS\\Units.cpp", 0x980);
+        pUnitArg->pAnimSeq = 0;
+        pUnitArg->nFrameCount = pUnitArg->pAnimData->nFrames << 8;
         return 1;
-        case UNIT_OBJECT:
-          if (nUnitArg < 8) {
-            pObjTxt = DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit_00->nClassId);
-            pUnit_00->nFrameCount = pObjTxt->FrameCnt[pAnimMode];
-            wFrameDelta = pObjTxt->FrameDelta[pAnimMode];
-            pUnit_00->nGfxCurrentFrame = (uint32_t)pObjTxt->Start[pAnimMode] << 8;
-            if (pObjTxt->Sync) {
-              pUnit_00->nAnimSpeed = wFrameDelta;
-              return 1;
-            }
+      case UNIT_OBJECT: {
+        int nObjectMode = nAnimMode;
+        if (nObjectMode >= 8) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x98a);
+          exit(-1);
+        }
 
-            nRandomSpeed = Seed::RANDOM_RandomNumberSelector(&pUnit_00->sSeed, (int)wFrameDelta >> 3);
-            nRandomSpeed += (int)wFrameDelta - (int)(wFrameDelta >> 4);
-            nRandomSpeed = (int)nRandomSpeed <= 0 ? 0 : nRandomSpeed;
-            if ((int)nRandomSpeed >= 0x7fff) {
-              nRandomSpeed = 0x7fff;
-            }
-
-            pUnit_00->nAnimSpeed = (short int)nRandomSpeed;
-            return 1;
-          }
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x98a);
-        exit(-1);
-        case UNIT_ITEM:
-          if (nUnitArg == 0x3) {
-            pUnit_00->nAnimSpeed = 0;
-            pUnit_00->nFrameCount = 0x1100;
-            pUnit_00->nGfxCurrentFrame = 0x1000;
-            return 1;
-          }
-        if (nUnitArg == 0x5) {
-          pUnit_00->nAnimSpeed = 0x100;
-          pUnit_00->nFrameCount = 0x1100;
+        D2ObjectsTxt* pObjTxt = DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnitArg->nClassId);
+        pUnitArg->nFrameCount = pObjTxt->FrameCnt[nObjectMode];
+        short wFrameDelta = pObjTxt->FrameDelta[nObjectMode];
+        pUnitArg->nGfxCurrentFrame = (uint32_t)pObjTxt->Start[nObjectMode] << 8;
+        if (pObjTxt->Sync) {
+          pUnitArg->nAnimSpeed = wFrameDelta;
           return 1;
         }
 
+        int nFrameDelta = wFrameDelta;
+        int nAnimSpeed = nFrameDelta - (wFrameDelta >> 4) + Seed::RANDOM_RandomNumberSelector(&pUnitArg->sSeed, nFrameDelta >> 3);
+        nAnimSpeed = nAnimSpeed <= 0 ? 0 : nAnimSpeed;
+        if (nAnimSpeed >= 0x7fff) {
+          nAnimSpeed = 0x7fff;
+        }
+
+        pUnitArg->nAnimSpeed = nAnimSpeed;
+        return 1;
+      }
+      case UNIT_ITEM:
+        switch (nAnimMode) {
+          case 0x3:
+            pUnitArg->nAnimSpeed = 0;
+            pUnitArg->nFrameCount = 0x1100;
+            pUnitArg->nGfxCurrentFrame = 0x1000;
+            return 1;
+          case 0x5:
+            pUnitArg->nAnimSpeed = 0x100;
+            pUnitArg->nFrameCount = 0x1100;
+            return 1;
+        }
         break;
-        case UNIT_MISSILE:
-          pMissileTxt = DATATBLS::MissileTbls::GetMissleById(pUnit_00->nClassId);
+      case UNIT_MISSILE: {
+        D2MissilesTxt* pMissileTxt = DATATBLS::MissileTbls::GetMissleById(pUnitArg->nClassId);
         if (!pMissileTxt) {
           return 0;
         }
 
-        nAnimRate = (uint32_t)pMissileTxt->animrate;
-        if ((int)nAnimRate > 0x10000) {
-          if ((int)(nAnimRate & -16) < 0x4000) {
-            qwAnimCalc = (int64_t)(int)nAnimRate * 0x100;
-            lVar1 = (int64_t)qwAnimCalc / 0x400;
-            wAnimSpeed = (short int)lVar1;
-          } else {
-            wAnimSpeed = (short int)((int)nAnimRate / 1024 << 8);
-          }
-        } else {
-          wAnimSpeed = (short int)((int)(nAnimRate << 8) / 1024);
-        }
-
-        pUnit_00->nAnimSpeed = wAnimSpeed;
-        pUnit_00->nFrameCount = (uint32_t)pMissileTxt->AnimLen << 8;
+        pUnitArg->nAnimSpeed = DATATBLS::DataTbls::D2ApplyPercentInline(0x100, pMissileTxt->animrate, 0x400);
+        pUnitArg->nFrameCount = (uint32_t)pMissileTxt->AnimLen << 8;
         break;
       }
-
-      return 1;
     }
+
+    return 1;
 }
 
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).

@@ -867,6 +867,9 @@ BOOL __fastcall NET_SID_CLIENT_Send_0x5B_ChangeEmail(char * szText1, char * szTe
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a4);
       exit(-1);
     }
+    if (nSize1 > 0x100) {
+      nSize1 = 0x100;
+    }
 
     memcpy(szPacketBuf, szText1, nSize1);
     char* pCursor = szPacketBuf + nSize1;
@@ -875,6 +878,9 @@ BOOL __fastcall NET_SID_CLIENT_Send_0x5B_ChangeEmail(char * szText1, char * szTe
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ac);
       exit(-1);
     }
+    if (nSize2 > 0x100) {
+      nSize2 = 0x100;
+    }
 
     memcpy(pCursor, szText2, nSize2);
     pCursor += nSize2;
@@ -882,6 +888,9 @@ BOOL __fastcall NET_SID_CLIENT_Send_0x5B_ChangeEmail(char * szText1, char * szTe
     if (!(nSize3 <= 0x100)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b4);
       exit(-1);
+    }
+    if (nSize3 > 0x100) {
+      nSize3 = 0x100;
     }
 
     memcpy(pCursor, szNewEmail, nSize3);

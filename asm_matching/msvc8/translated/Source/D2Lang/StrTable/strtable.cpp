@@ -1226,3 +1226,23 @@ int __fastcall TABLES_LoadStrings(D2PoolManagerStrc * pPoolManager, char * szTex
 
 }}} // namespace D2Lang::StrTable::strtable
 
+namespace D2Lang { namespace Unicode { namespace UNISYS {
+
+// 1.14d mac: 002ba130
+int32_t __fastcall STRING_GetWideStringLength(uint16_t * wszString) {
+    int nLength = 0;
+    if (!wszString) {
+      return nLength;
+    }
+
+    uint16_t wCurChar = *wszString;
+    while (wCurChar != L'\0') {
+      wszString++;
+      nLength++;
+      wCurChar = *wszString;
+    }
+
+    return nLength;
+}
+
+}}} // namespace D2Lang::Unicode::UNISYS

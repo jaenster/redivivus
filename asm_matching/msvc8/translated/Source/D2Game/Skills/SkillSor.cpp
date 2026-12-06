@@ -1131,7 +1131,7 @@ BOOL __fastcall ITEMEVENT_SorAuraManaAbsorb(::SGAMEDATA * pGame, uint32_t nUnitE
     }
 
     int32_t nAbsorbedTotal = 0;
-    for (int nEntry = 0; nEntry < _countof(gnAuraManaAbsorbIndex); ++nEntry) {
+    for (int nEntry = 0; nEntry < (int)_countof(gnAuraManaAbsorbIndex); ++nEntry) {
       const D2ManaAbsorbFieldStrc* pAbsorbEntry = &gnAuraManaAbsorbIndex[nEntry];
       if (!pAbsorbEntry->bSecondary || bNotMonsterOnly) {
         int32_t* pnDamageField = (int32_t*)((char*)pDamage + pAbsorbEntry->nDamageFieldOffset);
@@ -1154,7 +1154,7 @@ BOOL __fastcall ITEMEVENT_SorAuraManaAbsorb(::SGAMEDATA * pGame, uint32_t nUnitE
     nCurMana = nCurMana > 0 ? nCurMana : 0;
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nCurMana, 0);
     if (pTarget && nAbsorbedTotal > 0 && pSkillTxt->prgoverlay >= 0 && pSkillTxt->prgoverlay <= D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
-      const int nDirection = D2Common::Units::GetDirectionToCoords(pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget));
+      const int nDirection = (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget));
       const int nOffset = D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2(nDirection);
       D2Common::Units::SetOverlay(pUnit, pSkillTxt->prgoverlay + nOffset, 0);
     }

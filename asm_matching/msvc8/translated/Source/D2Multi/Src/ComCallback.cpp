@@ -448,29 +448,11 @@ static D2_INLINE BOOL COMCALLBACK_IsMaleClass(int nClass) {
 // Parses BNet channel user data blob into D2ChannelUserStrc. Reads product tag (D2DV/D2XP/STAR/etc.) from pbRawData, extracts char class, experience, quest flags, merc data. Returns nCharClassId for the character portrait.
 // 1.14d mac: 002d6e7c
 static uint8_t COMCALLBACK_CreateChannelUser(uint8_t * pbRawData, uint32_t nStatusFlags, D2ChannelUserStrc * pUser) {
-    bool bIsD2Product;
-    char* pszDst;
-    int iCharDataIdx;
-    uint32_t dwProductTag;
-    uint32_t nHardcoreBit;
-    uint32_t nDeadBit;
-    uint8_t* pbFieldPtr;
-    uint8_t byCurChar;
-    char cCopied;
-    uint8_t* pbNextField;
-    uint8_t byPortraitId;
-    byPortraitId = 7;
-    bool bIsCharData;
-    bIsCharData = false;
-    uint8_t* pbScan;
-    pbScan = pbRawData;
-    pbScan = pbScan + strlen((char*)pbScan) + 1;
-    int nIndex;
-    intptr_t nCopyDelta;
-    nIndex = (int)((intptr_t)pbScan - (intptr_t)(pbRawData + 1));
+    uint8_t byPortraitId = 7;
+    BOOL bIsCharacter = FALSE;
+    int nLength = (int)strlen((char*)pbRawData);
     pUser->nFlags = 0;
     if (nStatusFlags & 2) {
-      bIsD2Product = false;
       byPortraitId = 0x13;
     } else {
       if (nStatusFlags & 8) {
@@ -489,220 +471,182 @@ static uint8_t COMCALLBACK_CreateChannelUser(uint8_t * pbRawData, uint32_t nStat
         byPortraitId = 0x15;
         goto reset_char_data;
       }
-      if (nIndex < 4) {
+      if (nLength < 4) {
         byPortraitId = 7;
         goto reset_char_data;
       }
 
-      bIsD2Product = true;
-      bIsCharData = true;
+      bIsCharacter = TRUE;
     }
-    if (nIndex >= 4) {
-      uint8_t bVar1;
-      dwProductTag = *(uint32_t*)pbRawData;
-      pbScan = pbRawData + 4;
+
+    if (nLength >= 4) {
+      uint32_t dwProductTag = *(uint32_t*)pbRawData;
+      nLength -= 4;
+      pbRawData += sizeof(uint32_t);
       pUser->nSortRank = dwProductTag;
-      if (dwProductTag <= 0x4a535452) {
-        if (dwProductTag == 0x4a535452) {
-          starcraft_product:
-          if (bIsD2Product) {
-            byPortraitId = 0xd;
-          }
-          goto reset_char_data;
-        }
-        if (dwProductTag <= 0x44325850) {
-          if (dwProductTag != 0x44325850) {
-            if (dwProductTag == 0x43484154) {
-              if (bIsD2Product) {
-                byPortraitId = 0x16;
-              }
-
-              goto reset_char_data;
-            }
-            if (dwProductTag != 0x44324456 && dwProductTag != 0x44325354) {
-              goto mark_unknown_user;
-            }
-          }
-
-          byCurChar = *pbScan;
-          if (byCurChar == '\0') {
+      switch (dwProductTag) {
+        case 0x44324456: // 'D2DV'
+        case 0x44325850: // 'D2XP'
+        case 0x44325354: // 'D2ST'
+        {
+          if (!*pbRawData) {
             if (byPortraitId == 7) {
               byPortraitId = 0x18;
             }
 
-            pszDst = pUser->szUsername;
-            pUser->nSortRank = 0x554e4b4e;
-            nCopyDelta = 0x36 - (intptr_t)pszDst;
+            pUser->nSortRank = 0x554e4b4e; // 'UNKN'
+            // The name is copied through a pointer delta, not strcpy: VC8 expands the strcpy
+            // intrinsic with the delta as dst - src, the original has (pUser - src) + 0x36.
+            char* pszSrc = pUser->szUsername;
+            intptr_t nCopyDelta = pUser->szFormattedName - pszSrc;
+            char cCopied;
             do {
-              cCopied = *pszDst;
-              pszDst[(intptr_t)pUser + nCopyDelta] = cCopied;
-              pszDst++;
-            } while (cCopied != '\0');
-
-            goto reset_char_data;
+              cCopied = *pszSrc;
+              pszSrc[nCopyDelta] = cCopied;
+              pszSrc++;
+            } while (cCopied);
+            break;
           }
-          if (nIndex - 4 <= 0) {
+          if (nLength <= 0) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x579);
             exit(-1);
           }
 
-          pszDst = pUser->szFormattedName + 0x10;
-          while (byCurChar != ',') {
-            pbScan++;
-            *pszDst = byCurChar;
-            pszDst++;
-            byCurChar = *pbScan;
+          char* pszDst = pUser->szFormattedName + 0x10;
+          while (*pbRawData != ',') {
+            *pszDst++ = *pbRawData++;
           }
 
-          pbScan++;
+          pbRawData++;
           *pszDst = '\0';
           pszDst = pUser->szFormattedName;
-          byCurChar = *pbScan;
-          while (byCurChar != ',') {
-            pbScan++;
-            *pszDst = byCurChar;
-            pszDst++;
-            byCurChar = *pbScan;
+          while (*pbRawData != ',') {
+            *pszDst++ = *pbRawData++;
           }
 
+          pbRawData++;
           *pszDst = '\0';
-          Fog::Save::SAVEFILE_ReadEncodedInt14Bit(pbScan + 1);
-          nIndex = 0;
-          pbNextField = pbScan + 3;
-          do {
-            pbFieldPtr = pbNextField;
-            iCharDataIdx = nIndex;
-            pUser->pbCharData[iCharDataIdx] = *pbFieldPtr;
-            nIndex = iCharDataIdx + 1;
-            pbNextField = pbFieldPtr + 1;
-          } while (nIndex < 0xb);
-
-          if (nIndex < 0x10) {
-            memset(pUser->pbCharData + (iCharDataIdx + 1), 0xff, 0x10 - nIndex);
+          Fog::Save::SAVEFILE_ReadEncodedInt14Bit(pbRawData);
+          pbRawData += sizeof(uint16_t);
+          int i;
+          for (i = 0; i < 11; i++) {
+            pUser->pbCharData[i] = *pbRawData++;
           }
-          if (pUser->pbCharData[0]) {
-            pUser->nCharClassId = pbFieldPtr[1] - 1;
-            nIndex = 0;
-            pbNextField = pbFieldPtr + 2;
-            do {
-              pbFieldPtr = pbNextField;
-              iCharDataIdx = nIndex;
-              pUser->szCharItems[iCharDataIdx] = *pbFieldPtr;
-              nIndex = iCharDataIdx + 1;
-              pbNextField = pbFieldPtr + 1;
-            } while (nIndex < 0xb);
-
-            if (nIndex < 0x10) {
-              memset(pUser->szCharItems + (iCharDataIdx + 1), 0xff, 0x10 - nIndex);
-            }
-
-            *(uint16_t*)(pUser->pad_0x87 + 1) = (uint16_t)pbFieldPtr[1];
-            dwProductTag = Fog::Save::SAVEFILE_ReadEncodedInt14Bit(pbFieldPtr + 2);
-            pUser->nFlags = (uint16_t)dwProductTag;
-            dwProductTag &= 0xffff;
-            pUser->nExpansionFlag = dwProductTag >> 5 & 1;
-            nHardcoreBit = dwProductTag >> 2 & 1;
-            nDeadBit = dwProductTag >> 3 & 1;
-            pUser->nHardcoreFlag = nHardcoreBit;
-            pUser->nDeadFlag = nDeadBit;
-            pUser->nLadderFlag = dwProductTag >> 6 & 1;
-            if (bIsCharData) {
-              if (!nHardcoreBit || !nDeadBit) {
-                byPortraitId = pUser->nCharClassId;
-              } else {
-                byPortraitId = COMCALLBACK_IsMaleClass(pUser->nCharClassId) ? 8 : 9;
-              }
-            }
-
-            read_level_and_progress:
-            nIndex = Fog::Save::SAVEFILE_ReadEncodedInt14Bit(pbFieldPtr + 4);
-            *(short int*)&pUser->nCharLevel = (short int)nIndex;
-            bIsD2Product = (bool)pbFieldPtr[6];
-            pUser->bIsLadder = bIsD2Product;
-            if (bIsD2Product) {
-              bIsD2Product = false;
-            }
-
-            pUser->bIsLadder = bIsD2Product;
-            bVar1 = pbFieldPtr[7];
-            pUser->abCharProgress[0] = bVar1;
-            if (bVar1 == 0xff) {
-              bVar1 = 0;
-            }
-
-            pUser->abCharProgress[0] = bVar1;
-            bVar1 = pbFieldPtr[8];
-            pUser->abCharProgress[1] = bVar1;
-            if (bVar1 == 0xff) {
-              bVar1 = 0;
-            }
-
-            pUser->abCharProgress[1] = bVar1;
-            if (bIsCharData) {
-              return byPortraitId;
-            }
-
-            goto reset_char_data;
+          // VC8 turns each fill loop into the guarded memset call the original has.
+          for (; i < 16; i++) {
+            pUser->pbCharData[i] = 0xff;
           }
-        } else if (dwProductTag == 0x4452544c || dwProductTag == 0x44534852 || dwProductTag == 0x44545354) {
-          if (bIsD2Product) {
+          if (!pUser->pbCharData[0]) {
+            goto unknown_product;
+          }
+
+          pUser->nCharClassId = *pbRawData - 1;
+          pbRawData++;
+          for (i = 0; i < 11; i++) {
+            pUser->szCharItems[i] = *pbRawData++;
+          }
+          for (; i < 16; i++) {
+            ((uint8_t*)pUser->szCharItems)[i] = 0xff;
+          }
+
+          *(uint16_t*)(pUser->pad_0x87 + 1) = *pbRawData++;
+          pUser->nFlags = Fog::Save::SAVEFILE_ReadEncodedInt14Bit(pbRawData);
+          pbRawData += sizeof(uint16_t);
+          uint32_t dwFlags = pUser->nFlags;
+          int nExpansion = dwFlags >> 5 & 1;
+          int nHardcore = dwFlags >> 2 & 1;
+          int nDead = dwFlags >> 3 & 1;
+          int nLadder = dwFlags >> 6 & 1;
+          pUser->nExpansionFlag = nExpansion;
+          pUser->nHardcoreFlag = nHardcore;
+          pUser->nDeadFlag = nDead;
+          pUser->nLadderFlag = nLadder;
+          if (bIsCharacter) {
+            if (nHardcore && nDead) {
+              byPortraitId = COMCALLBACK_IsMaleClass(pUser->nCharClassId) ? 8 : 9;
+            } else {
+              byPortraitId = pUser->nCharClassId;
+            }
+          }
+
+          *(short int*)&pUser->nCharLevel = (short int)Fog::Save::SAVEFILE_ReadEncodedInt14Bit(pbRawData);
+          pbRawData += sizeof(uint16_t);
+          // bIsLadder is a raw byte here: the original stores it and then folds 0xff to 0.
+          *(uint8_t*)&pUser->bIsLadder = *pbRawData++;
+          *(uint8_t*)&pUser->bIsLadder = *(uint8_t*)&pUser->bIsLadder == 0xff ? 0 : *(uint8_t*)&pUser->bIsLadder;
+          pUser->abCharProgress[0] = *pbRawData++;
+          pUser->abCharProgress[0] = pUser->abCharProgress[0] == 0xff ? 0 : pUser->abCharProgress[0];
+          pUser->abCharProgress[1] = *pbRawData;
+          pUser->abCharProgress[1] = pUser->abCharProgress[1] == 0xff ? 0 : pUser->abCharProgress[1];
+          if (bIsCharacter) {
+            return byPortraitId;
+          }
+          break;
+        }
+        case 0x43484154: // 'CHAT'
+          if (bIsCharacter) {
+            byPortraitId = 0x16;
+          }
+          break;
+        case 0x4452544c: // 'DRTL'
+        case 0x44534852: // 'DSHR'
+        case 0x44545354: // 'DTST'
+          if (bIsCharacter) {
             byPortraitId = 10;
           }
-
-          goto reset_char_data;
-        }
-      } else if (dwProductTag <= 0x5732424e) {
-        if (dwProductTag == 0x5732424e) {
-          if (bIsD2Product) {
-            byPortraitId = 0xf;
+          break;
+        case 0x53544152: // 'STAR'
+        case 0x53534852: // 'SSHR'
+        case 0x4a535452: // 'JSTR'
+          if (bIsCharacter) {
+            byPortraitId = 0xd;
           }
-
-          goto reset_char_data;
-        }
-        if (dwProductTag == 0x53455850) {
-          if (bIsD2Product) {
+          break;
+        case 0x53455850: // 'SEXP'
+          if (bIsCharacter) {
             byPortraitId = 0xe;
           }
-
-          goto reset_char_data;
-        }
-        if (dwProductTag == 0x53534852 || dwProductTag == 0x53544152) {
-          goto starcraft_product;
-        }
-      } else if (dwProductTag == 0x57335850 || dwProductTag == 0x57415233) {
-        if (bIsD2Product) {
-          byPortraitId = 0x10;
-        }
-
-        goto reset_char_data;
-      }
-
-      mark_unknown_user:
-      if (bIsD2Product) {
-        pszDst = pUser->szUsername;
-        pUser->nSortRank = 0x554e4b4e;
-        byPortraitId = 7;
-        nCopyDelta = 0x36 - (intptr_t)pszDst;
-        do {
-          cCopied = *pszDst;
-          pszDst[(intptr_t)pUser + nCopyDelta] = cCopied;
-          pszDst++;
-        } while (cCopied != '\0');
+          break;
+        case 0x5732424e: // 'W2BN'
+          if (bIsCharacter) {
+            byPortraitId = 0xf;
+          }
+          break;
+        default:
+        unknown_product:
+          if (bIsCharacter) {
+            pUser->nSortRank = 0x554e4b4e; // 'UNKN'
+            byPortraitId = 7;
+            char* pszSrc = pUser->szUsername;
+            intptr_t nCopyDelta = pUser->szFormattedName - pszSrc;
+            char cCopied;
+            do {
+              cCopied = *pszSrc;
+              pszSrc[nCopyDelta] = cCopied;
+              pszSrc++;
+            } while (cCopied);
+          }
+          break;
+        case 0x57415233: // 'WAR3'
+        case 0x57335850: // 'W3XP'
+          if (bIsCharacter) {
+            byPortraitId = 0x10;
+          }
+          break;
       }
     }
 
-    reset_char_data:
-    nIndex = 0;
-    do {
-      if (nIndex == 1) {
-        pUser->pbCharData[1] = 1;
+reset_char_data:
+    // szCharItems takes the unsigned 0xff: a char -1 makes VC8 hoist the constant into a register.
+    for (int i = 0; i < 16; i++) {
+      if (i == 1) {
+        pUser->pbCharData[i] = 1;
       } else {
-        pUser->pbCharData[nIndex] = 0;
+        pUser->pbCharData[i] = 0;
       }
 
-      pUser->szCharItems[nIndex] = -1;
-      nIndex++;
-    } while (nIndex < 0x10);
+      ((uint8_t*)pUser->szCharItems)[i] = 0xff;
+    }
 
     return byPortraitId;
 }
@@ -1841,63 +1785,70 @@ BOOL __stdcall COMCALLBACK_HandleUserListClick(D2ControlMsg * pnClickMsg) {
     // Static local variables (originally global data)
     static int gbLastChatSendTickPadding; D2_STATIC_GUARD_BSS(gbLastChatSendTickPadding, "D2Multi::ComCallback::COMCALLBACK_HandleUserListClick::gbLastChatSendTickPadding");
 
-    for (int nButton = 0; nButton < 11; ++nButton) {
+    // The bound test opens the search loop (as on the Mac): the clicked button falls out of it
+    // into the handler, so every path of the handler shares the one final return 1.
+    int nButton = 0;
+    for (;;) {
+      if (nButton >= 11) {
+        return 0;
+      }
       if ((::D2WinButton*)pnClickMsg->pControl == gaChatUserListButtonArray[nButton]) {
-        int nUserIndex = gnChannelUserListScrollOffset + nButton;
-        if (pnClickMsg->uMsg == 0x205) {
-          int nIndex = 0;
-          for (D2ChannelUserStrc* pUser = gpChannelUserListHead; pUser; ++nIndex, pUser = pUser->pNext) {
-            if (nIndex == nUserIndex) {
-              OOGUtilities::OOGUTIL_CloseProfileDialog();
-              char* szName = pUser->szUsername;
-              char* szAccount = Storm::Source::SSTR::SStrChr(szName, '*');
-              if (szAccount && szAccount[1]) {
-                ++szAccount;
-              } else {
-                szAccount = szName;
-              }
+        break;
+      }
+      ++nButton;
+    }
 
-              if (!strcmp(szAccount, OOGUtilities::D2IniData_multiplayer->szLastBnetAccount)) {
-                OOGUtilities::OOGUTIL_CreateEditProfileDialog(pUser->szFormattedName, pUser->nHardcoreFlag, pUser->nExpansionFlag);
-                return 1;
-              }
-
-              OOGUtilities::OOGUTIL_CreateViewProfileDialog(szName, pUser->szFormattedName, pUser->nHardcoreFlag, pUser->nExpansionFlag);
-              return 1;
-            }
+    int nUserIndex = gnChannelUserListScrollOffset + nButton;
+    if (pnClickMsg->uMsg == 0x205) {
+      int nIndex = 0;
+      for (D2ChannelUserStrc* pUser = gpChannelUserListHead; pUser; ++nIndex, pUser = pUser->pNext) {
+        if (nIndex == nUserIndex) {
+          OOGUtilities::OOGUTIL_CloseProfileDialog();
+          char* szName = pUser->szUsername;
+          char* szAccount = Storm::Source::SSTR::SStrChr(szName, '*');
+          if (szAccount && szAccount[1]) {
+            ++szAccount;
+          } else {
+            szAccount = szName;
           }
-        } else {
-          DWORD dwTick = GetTickCount();
-          if (nUserIndex == gnCurrentChannelContextId) {
-            COMCALLBACK_ClearChannelListView();
+
+          if (!strcmp(szAccount, OOGUtilities::D2IniData_multiplayer->szLastBnetAccount)) {
+            OOGUtilities::OOGUTIL_CreateEditProfileDialog(pUser->szFormattedName, pUser->nHardcoreFlag, pUser->nExpansionFlag);
             return 1;
           }
-          if (nUserIndex < gnChannelUserCount) {
-            COMCALLBACK_ClearChannelListView();
-            int nIndex = 0;
-            for (D2ChannelUserStrc* pUser = gpChannelUserListHead; pUser; ++nIndex, pUser = pUser->pNext) {
-              if (nIndex == nUserIndex) {
-                if (!pUser->pComposite) {
-                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x135);
-                  exit(-1);
-                }
 
-                uint32_t dwCompFlags = D2Win::Src::D2Comp::D2COMP_GetFlags(pUser->pComposite);
-                D2Win::Src::D2Comp::D2COMP_SetFlags(pUser->pComposite, Fog::BitBuffer::gadwBitMasks[10] | dwCompFlags);
-                gpCurrentChatRoomContext = pUser;
-                gnCurrentChannelContextId = nUserIndex;
-                gbLastChatSendTickPadding = dwTick;
-                COMCALLBACK_ClearChannelUserList();
-              }
+          OOGUtilities::OOGUTIL_CreateViewProfileDialog(szName, pUser->szFormattedName, pUser->nHardcoreFlag, pUser->nExpansionFlag);
+          return 1;
+        }
+      }
+    } else {
+      DWORD dwTick = GetTickCount();
+      if (nUserIndex == gnCurrentChannelContextId) {
+        COMCALLBACK_ClearChannelListView();
+        return 1;
+      }
+      if (nUserIndex < gnChannelUserCount) {
+        COMCALLBACK_ClearChannelListView();
+        int nIndex = 0;
+        for (D2ChannelUserStrc* pUser = gpChannelUserListHead; pUser; ++nIndex, pUser = pUser->pNext) {
+          if (nIndex == nUserIndex) {
+            if (!pUser->pComposite) {
+              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x135);
+              exit(-1);
             }
+
+            uint32_t dwCompFlags = D2Win::Src::D2Comp::D2COMP_GetFlags(pUser->pComposite);
+            D2Win::Src::D2Comp::D2COMP_SetFlags(pUser->pComposite, Fog::BitBuffer::gadwBitMasks[10] | dwCompFlags);
+            gpCurrentChatRoomContext = pUser;
+            gnCurrentChannelContextId = nUserIndex;
+            gbLastChatSendTickPadding = dwTick;
+            COMCALLBACK_ClearChannelUserList();
           }
         }
-
-        return 1;
       }
     }
 
-    return 0;
+    return 1;
 }
 
 // Handles Battle.net game list errors by auto-squelching spamming users. When chat room context exists and throttle timer expires (1000ms cooldown), extracts username from context (strips clan tag *prefix), formats "/squelch *username" command, sends to network layer, clears channel view, and optionally adds user to ignore list if not self-squelching. Returns 1 on success, 0 if network send fails.

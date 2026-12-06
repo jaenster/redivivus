@@ -2509,7 +2509,6 @@ int __stdcall UTF8_StepForwardOneChar(uint8_t * str_base, int position) {
 }
 
 static int __fastcall TRANSTBL_UnicodeToSingleByte(uint16_t * pThis, int, uint16_t * pXlatTbl, uint8_t * pbOut, int nCount) {
-    uint8_t byMapped;
     uint16_t* pSearchEntry;
     int iSearchIdx;
     if (!nCount) {
@@ -2523,7 +2522,7 @@ static int __fastcall TRANSTBL_UnicodeToSingleByte(uint16_t * pThis, int, uint16
         return (int)(pOutCur - pbOut);
       }
       if (uCodepoint < 0x100 && uCodepoint == pXlatTbl[uCodepoint]) {
-        *pOutCur = (uint8_t)*pThis;
+        *pOutCur++ = (uint8_t)*pThis++;
       } else {
         iSearchIdx = 0xff;
         pSearchEntry = (uint16_t*)(pXlatTbl + 0xfd);
@@ -2552,16 +2551,10 @@ static int __fastcall TRANSTBL_UnicodeToSingleByte(uint16_t * pThis, int, uint16
           pSearchEntry += -5;
         } while (iSearchIdx > 0);
 
-        byMapped = (uint8_t)iSearchIdx;
-        if (!iSearchIdx) {
-          byMapped = 0x3f;
-        }
-
-        *pOutCur = byMapped;
+        *pOutCur++ = (uint8_t)(iSearchIdx ? iSearchIdx : 0x3f);
+        pThis++;
       }
 
-      pThis = pThis + 1;
-      pOutCur++;
       nCount--;
       uCodepoint = *pThis;
     }
