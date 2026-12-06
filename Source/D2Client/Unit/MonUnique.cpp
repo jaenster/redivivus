@@ -1381,83 +1381,80 @@ void __fastcall MONSTER_BuildUniqueName(D2UnitStrc * pUnit, uint16_t * wszText, 
     0x0
 }; D2_STATIC_GUARD(gwMonsterSoundTableSize, "D2Client::UNIT::Monster::MONSTER_BuildUniqueName::gwMonsterSoundTableSize");
 
-    int _nSuffixId;
-    uint16_t* pszLocaleStr;
-    int32_t nWordWidth;
-    int nTotalWideLen = 0;
     *wszText = L'\0';
-    if (!((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
       return;
     }
 
-    uint8_t* pMonUModList = pUnit->pUnitData.pUnitDataMonster->MonUModList;
+    D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+    if (!pMonsterData) {
+      return;
+    }
+
+    uint8_t* pMonUModList = pMonsterData->MonUModList;
     if (!pMonUModList) {
       return;
     }
 
-    int32_t nPrevFont = IsMonsterMinion(pUnit);
-    if (nPrevFont) {
+    if (IsMonsterMinion(pUnit)) {
       if (nSuffixId) {
-        pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(nSuffixId);
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pszLocaleStr);
-        pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pszLocaleStr);
-        pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xc95);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pszLocaleStr);
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, D2Lang::StrTable::strtable::GetLocaleString(nSuffixId));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xc95));
+      } else {
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xc95));
+      }
+      return;
+    }
+
+    int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
+    int32_t nTotalPixelWidth = 0;
+    uint32_t nWordCount = 0;
+    int nTotalWideLen = 0;
+    if (nSuffixId) {
+      nWordCount = 1;
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(nSuffixId));
+      nTotalWideLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(nSuffixId));
+      nTotalPixelWidth = D2Win::Src::D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString(nSuffixId));
+    }
+
+    switch (pUnit->nClassId) {
+      case 0x2c0:
+      case 0x2c1:
+      case 0x2c2:
+      case 0x2c3:
+      case 0x2c4:
+      case 0x2c5:
+        return;
+    }
+
+    for (int i = 0; i < 9; i++) {
+      uint8_t nModId = pMonUModList[i];
+      if (!gwMonsterSoundTableSize[nModId]) {
+        continue;
+      }
+
+      if (nWordCount && nTotalWideLen + 1 < nPrefixId - 1) {
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, gnMonsterUniqueNameBuffer);
+        nTotalWideLen++;
+        nTotalPixelWidth += D2Win::Src::D2WinFont::DRAW_text0(gnMonsterUniqueNameBuffer);
+      }
+
+      if (nTotalWideLen < nPrefixId - 1) {
+        uint16_t* wszModName = D2Lang::StrTable::strtable::GetLocaleString(gwMonsterSoundTableSize[nModId]);
+        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszModName) + nTotalWideLen < nPrefixId - 1) {
+          nTotalWideLen += D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszModName);
+          nTotalPixelWidth += D2Win::Src::D2WinFont::DRAW_text0(wszModName);
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszModName);
+          nWordCount++;
+        }
+      }
+
+      if (nTotalPixelWidth > 0x1e0) {
+        D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
         return;
       }
-
-      pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xc95);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pszLocaleStr);
-      return;
     }
-
-    nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
-    int32_t nTotalPixelWidth = 0;
-    if (nSuffixId) {
-      pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(nSuffixId);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pszLocaleStr);
-      pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(nSuffixId);
-      nTotalWideLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pszLocaleStr);
-      pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(nSuffixId);
-      nTotalPixelWidth = D2Win::Src::D2WinFont::DRAW_text0(pszLocaleStr);
-    }
-
-    uint32_t nWordCount = (uint32_t)(nSuffixId != 0);
-    if (!(pUnit->nClassId < 0x2c0 || pUnit->nClassId > 0x2c5)) {
-      return;
-    }
-
-    _nSuffixId = 0;
-    do {
-      uint8_t byModId;
-      byModId = pMonUModList[_nSuffixId];
-      if (gwMonsterSoundTableSize[byModId]) {
-        if (nWordCount && nTotalWideLen + 1 < nPrefixId - 1) {
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, gnMonsterUniqueNameBuffer);
-          nWordWidth = D2Win::Src::D2WinFont::DRAW_text0(gnMonsterUniqueNameBuffer);
-          nTotalPixelWidth += nWordWidth;
-          nTotalWideLen++;
-        }
-        if (nTotalWideLen < nPrefixId - 1) {
-          pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(gwMonsterSoundTableSize[byModId]);
-          nWordWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pszLocaleStr);
-          if (nWordWidth + nTotalWideLen < nPrefixId - 1) {
-            nWordWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pszLocaleStr);
-            nTotalWideLen += nWordWidth;
-            nWordWidth = D2Win::Src::D2WinFont::DRAW_text0(pszLocaleStr);
-            nTotalPixelWidth += nWordWidth;
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pszLocaleStr);
-            nWordCount++;
-          }
-        }
-        if (nTotalPixelWidth > 0x1e0) {
-          break;
-        }
-      }
-
-      _nSuffixId++;
-    } while (_nSuffixId < 9);
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
