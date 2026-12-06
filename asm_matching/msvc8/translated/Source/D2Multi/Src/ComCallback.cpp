@@ -482,7 +482,7 @@ static uint8_t COMCALLBACK_CreateChannelUser(uint8_t * pbRawData, uint32_t nStat
     if (nLength >= 4) {
       uint32_t dwProductTag = *(uint32_t*)pbRawData;
       nLength -= 4;
-      pbRawData += 4;
+      pbRawData += sizeof(uint32_t);
       pUser->nSortRank = dwProductTag;
       switch (dwProductTag) {
         case 0x44324456: // 'D2DV'
@@ -527,7 +527,7 @@ static uint8_t COMCALLBACK_CreateChannelUser(uint8_t * pbRawData, uint32_t nStat
           pbRawData++;
           *pszDst = '\0';
           Fog::Save::SAVEFILE_ReadEncodedInt14Bit(pbRawData);
-          pbRawData += 2;
+          pbRawData += sizeof(uint16_t);
           int i;
           for (i = 0; i < 11; i++) {
             pUser->pbCharData[i] = *pbRawData++;
@@ -551,7 +551,7 @@ static uint8_t COMCALLBACK_CreateChannelUser(uint8_t * pbRawData, uint32_t nStat
 
           *(uint16_t*)(pUser->pad_0x87 + 1) = *pbRawData++;
           pUser->nFlags = Fog::Save::SAVEFILE_ReadEncodedInt14Bit(pbRawData);
-          pbRawData += 2;
+          pbRawData += sizeof(uint16_t);
           uint32_t dwFlags = pUser->nFlags;
           int nExpansion = dwFlags >> 5 & 1;
           int nHardcore = dwFlags >> 2 & 1;
@@ -570,7 +570,7 @@ static uint8_t COMCALLBACK_CreateChannelUser(uint8_t * pbRawData, uint32_t nStat
           }
 
           *(short int*)&pUser->nCharLevel = (short int)Fog::Save::SAVEFILE_ReadEncodedInt14Bit(pbRawData);
-          pbRawData += 2;
+          pbRawData += sizeof(uint16_t);
           // bIsLadder is a raw byte here: the original stores it and then folds 0xff to 0.
           *(uint8_t*)&pUser->bIsLadder = *pbRawData++;
           *(uint8_t*)&pUser->bIsLadder = *(uint8_t*)&pUser->bIsLadder == 0xff ? 0 : *(uint8_t*)&pUser->bIsLadder;
