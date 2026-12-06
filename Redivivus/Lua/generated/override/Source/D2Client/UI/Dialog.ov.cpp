@@ -4,122 +4,122 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2640 = &DIALOG_GetActualDialog; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2641 = &UI_ScrollNpcMenuList; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2642 = &DIALOG_SelectFirstClickableLine; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2643 = &DIALOG_HandleMouseUpEvent; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2644 = &DIALOG_HandleMouseDownEvent; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2645 = &INPUT_DialogClickHandler; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2646 = &INPUT_DialogMouseUp; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2647 = &INPUT_DialogMouseDown; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2648 = &DIALOG_HandleEscapeKeyEvent; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2649 = &INPUT_DialogEscapeKey; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2650 = &INPUT_DialogMouseWheel; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2651 = &INPUT_DialogConfirm; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2652 = &INPUT_DialogNavigateUp; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2653 = &INPUT_DialogNavigateDown; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2654 = &INPUT_DialogPageUp; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2655 = &INPUT_DialogPageDown; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2656 = &DIALOG_HandleEnterKeyEvent; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2657 = &INPUT_DialogEnterKey; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2658 = &INPUT_DialogKeyHandler; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2659 = &DIALOG_InitializeSystem; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2660 = &DIALOG_CleanupSystem; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2661 = &Unreferenced_004b7bc0; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2662 = &AllocDialogSub; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2663 = &DIALOG_RegisterHandler; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2664 = &AllocDialogStrcWithBackground; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2665 = &AllocDialogStrc; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2666 = &FreeDialogStrc; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2667 = &DIALOG_DrawBackground; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2668 = &DIALOG_SetSelectedLine; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2669 = &DIALOG_SetHighlightStyle; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2670 = &DIALOG_CenterStringLine; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2671 = &DIALOG_RecalculateLayout; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2672 = &DIALOG_GetSelectedIndex; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2673 = &Unreferenced_004b8590; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2674 = &Unreferenced_004b85b0; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2675 = &GetDialogCounter; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2676 = &AddStringData; }
-namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2677 = &DIALOG_ClearReceivedQuestAvailabilityPacket; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2638 = &DIALOG_GetActualDialog; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2639 = &UI_ScrollNpcMenuList; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2640 = &DIALOG_SelectFirstClickableLine; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2641 = &DIALOG_HandleMouseUpEvent; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2642 = &DIALOG_HandleMouseDownEvent; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2643 = &INPUT_DialogClickHandler; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2644 = &INPUT_DialogMouseUp; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2645 = &INPUT_DialogMouseDown; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2646 = &DIALOG_HandleEscapeKeyEvent; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2647 = &INPUT_DialogEscapeKey; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2648 = &INPUT_DialogMouseWheel; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2649 = &INPUT_DialogConfirm; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2650 = &INPUT_DialogNavigateUp; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2651 = &INPUT_DialogNavigateDown; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2652 = &INPUT_DialogPageUp; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2653 = &INPUT_DialogPageDown; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2654 = &DIALOG_HandleEnterKeyEvent; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2655 = &INPUT_DialogEnterKey; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2656 = &INPUT_DialogKeyHandler; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2657 = &DIALOG_InitializeSystem; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2658 = &DIALOG_CleanupSystem; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2659 = &Unreferenced_004b7bc0; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2660 = &AllocDialogSub; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2661 = &DIALOG_RegisterHandler; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2662 = &AllocDialogStrcWithBackground; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2663 = &AllocDialogStrc; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2664 = &FreeDialogStrc; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2665 = &DIALOG_DrawBackground; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2666 = &DIALOG_SetSelectedLine; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2667 = &DIALOG_SetHighlightStyle; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2668 = &DIALOG_CenterStringLine; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2669 = &DIALOG_RecalculateLayout; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2670 = &DIALOG_GetSelectedIndex; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2671 = &Unreferenced_004b8590; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2672 = &Unreferenced_004b85b0; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2673 = &GetDialogCounter; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2674 = &AddStringData; }
+namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2675 = &DIALOG_ClearReceivedQuestAvailabilityPacket; }
 
-D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_GetActualDialog", ::D2Client::UI::Dialog::d2lua_ov_2640, "p");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.UI_ScrollNpcMenuList", ::D2Client::UI::Dialog::d2lua_ov_2641, "vnp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_HandleMouseUpEvent", ::D2Client::UI::Dialog::d2lua_ov_2643, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_HandleMouseDownEvent", ::D2Client::UI::Dialog::d2lua_ov_2644, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogClickHandler", ::D2Client::UI::Dialog::d2lua_ov_2645, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogMouseUp", ::D2Client::UI::Dialog::d2lua_ov_2646, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogMouseDown", ::D2Client::UI::Dialog::d2lua_ov_2647, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_HandleEscapeKeyEvent", ::D2Client::UI::Dialog::d2lua_ov_2648, "vnp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogEscapeKey", ::D2Client::UI::Dialog::d2lua_ov_2649, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogMouseWheel", ::D2Client::UI::Dialog::d2lua_ov_2650, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogConfirm", ::D2Client::UI::Dialog::d2lua_ov_2651, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogNavigateUp", ::D2Client::UI::Dialog::d2lua_ov_2652, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogNavigateDown", ::D2Client::UI::Dialog::d2lua_ov_2653, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogPageUp", ::D2Client::UI::Dialog::d2lua_ov_2654, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogPageDown", ::D2Client::UI::Dialog::d2lua_ov_2655, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_HandleEnterKeyEvent", ::D2Client::UI::Dialog::d2lua_ov_2656, "npn");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogEnterKey", ::D2Client::UI::Dialog::d2lua_ov_2657, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogKeyHandler", ::D2Client::UI::Dialog::d2lua_ov_2658, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_InitializeSystem", ::D2Client::UI::Dialog::d2lua_ov_2659, "v");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_CleanupSystem", ::D2Client::UI::Dialog::d2lua_ov_2660, "v");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.Unreferenced_004b7bc0", ::D2Client::UI::Dialog::d2lua_ov_2661, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.AllocDialogSub", ::D2Client::UI::Dialog::d2lua_ov_2662, "vppnn");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_RegisterHandler", ::D2Client::UI::Dialog::d2lua_ov_2663, "v");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.AllocDialogStrcWithBackground", ::D2Client::UI::Dialog::d2lua_ov_2664, "pnnppnn");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.AllocDialogStrc", ::D2Client::UI::Dialog::d2lua_ov_2665, "pnnppnnnnnnn");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.FreeDialogStrc", ::D2Client::UI::Dialog::d2lua_ov_2666, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_DrawBackground", ::D2Client::UI::Dialog::d2lua_ov_2667, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_SetSelectedLine", ::D2Client::UI::Dialog::d2lua_ov_2668, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_SetHighlightStyle", ::D2Client::UI::Dialog::d2lua_ov_2669, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_CenterStringLine", ::D2Client::UI::Dialog::d2lua_ov_2670, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_RecalculateLayout", ::D2Client::UI::Dialog::d2lua_ov_2671, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_GetSelectedIndex", ::D2Client::UI::Dialog::d2lua_ov_2672, "np");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.Unreferenced_004b8590", ::D2Client::UI::Dialog::d2lua_ov_2673, "ppn");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.Unreferenced_004b85b0", ::D2Client::UI::Dialog::d2lua_ov_2674, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.GetDialogCounter", ::D2Client::UI::Dialog::d2lua_ov_2675, "n");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.AddStringData", ::D2Client::UI::Dialog::d2lua_ov_2676, "vppnnnnpn");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_ClearReceivedQuestAvailabilityPacket", ::D2Client::UI::Dialog::d2lua_ov_2677, "v");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_GetActualDialog", ::D2Client::UI::Dialog::d2lua_ov_2638, "p");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.UI_ScrollNpcMenuList", ::D2Client::UI::Dialog::d2lua_ov_2639, "vnp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_HandleMouseUpEvent", ::D2Client::UI::Dialog::d2lua_ov_2641, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_HandleMouseDownEvent", ::D2Client::UI::Dialog::d2lua_ov_2642, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogClickHandler", ::D2Client::UI::Dialog::d2lua_ov_2643, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogMouseUp", ::D2Client::UI::Dialog::d2lua_ov_2644, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogMouseDown", ::D2Client::UI::Dialog::d2lua_ov_2645, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_HandleEscapeKeyEvent", ::D2Client::UI::Dialog::d2lua_ov_2646, "vnp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogEscapeKey", ::D2Client::UI::Dialog::d2lua_ov_2647, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogMouseWheel", ::D2Client::UI::Dialog::d2lua_ov_2648, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogConfirm", ::D2Client::UI::Dialog::d2lua_ov_2649, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogNavigateUp", ::D2Client::UI::Dialog::d2lua_ov_2650, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogNavigateDown", ::D2Client::UI::Dialog::d2lua_ov_2651, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogPageUp", ::D2Client::UI::Dialog::d2lua_ov_2652, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogPageDown", ::D2Client::UI::Dialog::d2lua_ov_2653, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_HandleEnterKeyEvent", ::D2Client::UI::Dialog::d2lua_ov_2654, "npn");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogEnterKey", ::D2Client::UI::Dialog::d2lua_ov_2655, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogKeyHandler", ::D2Client::UI::Dialog::d2lua_ov_2656, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_InitializeSystem", ::D2Client::UI::Dialog::d2lua_ov_2657, "v");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_CleanupSystem", ::D2Client::UI::Dialog::d2lua_ov_2658, "v");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.Unreferenced_004b7bc0", ::D2Client::UI::Dialog::d2lua_ov_2659, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.AllocDialogSub", ::D2Client::UI::Dialog::d2lua_ov_2660, "vppnn");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_RegisterHandler", ::D2Client::UI::Dialog::d2lua_ov_2661, "v");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.AllocDialogStrcWithBackground", ::D2Client::UI::Dialog::d2lua_ov_2662, "pnnppnn");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.AllocDialogStrc", ::D2Client::UI::Dialog::d2lua_ov_2663, "pnnppnnnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.FreeDialogStrc", ::D2Client::UI::Dialog::d2lua_ov_2664, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_DrawBackground", ::D2Client::UI::Dialog::d2lua_ov_2665, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_SetSelectedLine", ::D2Client::UI::Dialog::d2lua_ov_2666, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_SetHighlightStyle", ::D2Client::UI::Dialog::d2lua_ov_2667, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_CenterStringLine", ::D2Client::UI::Dialog::d2lua_ov_2668, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_RecalculateLayout", ::D2Client::UI::Dialog::d2lua_ov_2669, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_GetSelectedIndex", ::D2Client::UI::Dialog::d2lua_ov_2670, "np");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.Unreferenced_004b8590", ::D2Client::UI::Dialog::d2lua_ov_2671, "ppn");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.Unreferenced_004b85b0", ::D2Client::UI::Dialog::d2lua_ov_2672, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.GetDialogCounter", ::D2Client::UI::Dialog::d2lua_ov_2673, "n");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.AddStringData", ::D2Client::UI::Dialog::d2lua_ov_2674, "vppnnnnpn");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_ClearReceivedQuestAvailabilityPacket", ::D2Client::UI::Dialog::d2lua_ov_2675, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2640, "D2Client.UI.Dialog.DIALOG_GetActualDialog", ::D2Client::UI::Dialog::d2lua_ov_2640, 4, "p", "D2DialogStrc"),
-    D2LUA_OV(2641, "D2Client.UI.Dialog.UI_ScrollNpcMenuList", ::D2Client::UI::Dialog::d2lua_ov_2641, 4, "vnp", "D2DialogStrc"),
-    D2LUA_OV_REFUSED(2642, "D2Client.UI.Dialog.DIALOG_SelectFirstClickableLine", D2LuaOv::EntryOfBytes(&::D2Client::UI::Dialog::d2lua_ov_2642, sizeof(::D2Client::UI::Dialog::d2lua_ov_2642), std::is_member_function_pointer<decltype(::D2Client::UI::Dialog::d2lua_ov_2642)>::value), 4, "vp", 3),
-    D2LUA_OV(2643, "D2Client.UI.Dialog.DIALOG_HandleMouseUpEvent", ::D2Client::UI::Dialog::d2lua_ov_2643, 4, "npp", "D2DialogStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2644, "D2Client.UI.Dialog.DIALOG_HandleMouseDownEvent", ::D2Client::UI::Dialog::d2lua_ov_2644, 4, "npp", "D2DialogStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2645, "D2Client.UI.Dialog.INPUT_DialogClickHandler", ::D2Client::UI::Dialog::d2lua_ov_2645, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2646, "D2Client.UI.Dialog.INPUT_DialogMouseUp", ::D2Client::UI::Dialog::d2lua_ov_2646, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2647, "D2Client.UI.Dialog.INPUT_DialogMouseDown", ::D2Client::UI::Dialog::d2lua_ov_2647, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2648, "D2Client.UI.Dialog.DIALOG_HandleEscapeKeyEvent", ::D2Client::UI::Dialog::d2lua_ov_2648, 4, "vnp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2649, "D2Client.UI.Dialog.INPUT_DialogEscapeKey", ::D2Client::UI::Dialog::d2lua_ov_2649, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2650, "D2Client.UI.Dialog.INPUT_DialogMouseWheel", ::D2Client::UI::Dialog::d2lua_ov_2650, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2651, "D2Client.UI.Dialog.INPUT_DialogConfirm", ::D2Client::UI::Dialog::d2lua_ov_2651, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2652, "D2Client.UI.Dialog.INPUT_DialogNavigateUp", ::D2Client::UI::Dialog::d2lua_ov_2652, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2653, "D2Client.UI.Dialog.INPUT_DialogNavigateDown", ::D2Client::UI::Dialog::d2lua_ov_2653, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2654, "D2Client.UI.Dialog.INPUT_DialogPageUp", ::D2Client::UI::Dialog::d2lua_ov_2654, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2655, "D2Client.UI.Dialog.INPUT_DialogPageDown", ::D2Client::UI::Dialog::d2lua_ov_2655, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2656, "D2Client.UI.Dialog.DIALOG_HandleEnterKeyEvent", ::D2Client::UI::Dialog::d2lua_ov_2656, 4, "npn", "void"),
-    D2LUA_OV(2657, "D2Client.UI.Dialog.INPUT_DialogEnterKey", ::D2Client::UI::Dialog::d2lua_ov_2657, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2658, "D2Client.UI.Dialog.INPUT_DialogKeyHandler", ::D2Client::UI::Dialog::d2lua_ov_2658, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2659, "D2Client.UI.Dialog.DIALOG_InitializeSystem", ::D2Client::UI::Dialog::d2lua_ov_2659, 4, "v", ""),
-    D2LUA_OV(2660, "D2Client.UI.Dialog.DIALOG_CleanupSystem", ::D2Client::UI::Dialog::d2lua_ov_2660, 4, "v", ""),
-    D2LUA_OV(2661, "D2Client.UI.Dialog.Unreferenced_004b7bc0", ::D2Client::UI::Dialog::d2lua_ov_2661, 4, "vp", "D2DialogStrc"),
-    D2LUA_OV(2662, "D2Client.UI.Dialog.AllocDialogSub", ::D2Client::UI::Dialog::d2lua_ov_2662, 4, "vppnn", "D2DialogStrc|void"),
-    D2LUA_OV(2663, "D2Client.UI.Dialog.DIALOG_RegisterHandler", ::D2Client::UI::Dialog::d2lua_ov_2663, 4, "v", ""),
-    D2LUA_OV(2664, "D2Client.UI.Dialog.AllocDialogStrcWithBackground", ::D2Client::UI::Dialog::d2lua_ov_2664, 4, "pnnppnn", "D2DialogStrc|fpDialogFunc|fpDialogFunc"),
-    D2LUA_OV(2665, "D2Client.UI.Dialog.AllocDialogStrc", ::D2Client::UI::Dialog::d2lua_ov_2665, 4, "pnnppnnnnnnn", "D2DialogStrc|fpDialogFunc|fpDialogFunc"),
-    D2LUA_OV(2666, "D2Client.UI.Dialog.FreeDialogStrc", ::D2Client::UI::Dialog::d2lua_ov_2666, 4, "vp", "D2DialogStrc"),
-    D2LUA_OV(2667, "D2Client.UI.Dialog.DIALOG_DrawBackground", ::D2Client::UI::Dialog::d2lua_ov_2667, 4, "vp", "D2DialogStrc"),
-    D2LUA_OV(2668, "D2Client.UI.Dialog.DIALOG_SetSelectedLine", ::D2Client::UI::Dialog::d2lua_ov_2668, 4, "vpn", "D2DialogStrc"),
-    D2LUA_OV(2669, "D2Client.UI.Dialog.DIALOG_SetHighlightStyle", ::D2Client::UI::Dialog::d2lua_ov_2669, 4, "vpn", "D2DialogStrc"),
-    D2LUA_OV(2670, "D2Client.UI.Dialog.DIALOG_CenterStringLine", ::D2Client::UI::Dialog::d2lua_ov_2670, 4, "vpn", "D2DialogStrc"),
-    D2LUA_OV(2671, "D2Client.UI.Dialog.DIALOG_RecalculateLayout", ::D2Client::UI::Dialog::d2lua_ov_2671, 4, "vp", "D2DialogStrc"),
-    D2LUA_OV(2672, "D2Client.UI.Dialog.DIALOG_GetSelectedIndex", ::D2Client::UI::Dialog::d2lua_ov_2672, 4, "np", "D2DialogStrc"),
-    D2LUA_OV(2673, "D2Client.UI.Dialog.Unreferenced_004b8590", ::D2Client::UI::Dialog::d2lua_ov_2673, 4, "ppn", "D2DialogStringData|D2DialogStrc"),
-    D2LUA_OV(2674, "D2Client.UI.Dialog.Unreferenced_004b85b0", ::D2Client::UI::Dialog::d2lua_ov_2674, 4, "vpp", "D2DialogStrc|RECT"),
-    D2LUA_OV(2675, "D2Client.UI.Dialog.GetDialogCounter", ::D2Client::UI::Dialog::d2lua_ov_2675, 4, "n", ""),
-    D2LUA_OV(2676, "D2Client.UI.Dialog.AddStringData", ::D2Client::UI::Dialog::d2lua_ov_2676, 4, "vppnnnnpn", "D2DialogStrc|uint16_t|fpDialogFunc"),
-    D2LUA_OV(2677, "D2Client.UI.Dialog.DIALOG_ClearReceivedQuestAvailabilityPacket", ::D2Client::UI::Dialog::d2lua_ov_2677, 4, "v", ""),
+    D2LUA_OV(2638, "D2Client.UI.Dialog.DIALOG_GetActualDialog", ::D2Client::UI::Dialog::d2lua_ov_2638, 4, "p", "D2DialogStrc"),
+    D2LUA_OV(2639, "D2Client.UI.Dialog.UI_ScrollNpcMenuList", ::D2Client::UI::Dialog::d2lua_ov_2639, 4, "vnp", "D2DialogStrc"),
+    D2LUA_OV_REFUSED(2640, "D2Client.UI.Dialog.DIALOG_SelectFirstClickableLine", D2LuaOv::EntryOfBytes(&::D2Client::UI::Dialog::d2lua_ov_2640, sizeof(::D2Client::UI::Dialog::d2lua_ov_2640), std::is_member_function_pointer<decltype(::D2Client::UI::Dialog::d2lua_ov_2640)>::value), 4, "vp", 3),
+    D2LUA_OV(2641, "D2Client.UI.Dialog.DIALOG_HandleMouseUpEvent", ::D2Client::UI::Dialog::d2lua_ov_2641, 4, "npp", "D2DialogStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2642, "D2Client.UI.Dialog.DIALOG_HandleMouseDownEvent", ::D2Client::UI::Dialog::d2lua_ov_2642, 4, "npp", "D2DialogStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2643, "D2Client.UI.Dialog.INPUT_DialogClickHandler", ::D2Client::UI::Dialog::d2lua_ov_2643, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2644, "D2Client.UI.Dialog.INPUT_DialogMouseUp", ::D2Client::UI::Dialog::d2lua_ov_2644, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2645, "D2Client.UI.Dialog.INPUT_DialogMouseDown", ::D2Client::UI::Dialog::d2lua_ov_2645, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2646, "D2Client.UI.Dialog.DIALOG_HandleEscapeKeyEvent", ::D2Client::UI::Dialog::d2lua_ov_2646, 4, "vnp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2647, "D2Client.UI.Dialog.INPUT_DialogEscapeKey", ::D2Client::UI::Dialog::d2lua_ov_2647, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2648, "D2Client.UI.Dialog.INPUT_DialogMouseWheel", ::D2Client::UI::Dialog::d2lua_ov_2648, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2649, "D2Client.UI.Dialog.INPUT_DialogConfirm", ::D2Client::UI::Dialog::d2lua_ov_2649, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2650, "D2Client.UI.Dialog.INPUT_DialogNavigateUp", ::D2Client::UI::Dialog::d2lua_ov_2650, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2651, "D2Client.UI.Dialog.INPUT_DialogNavigateDown", ::D2Client::UI::Dialog::d2lua_ov_2651, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2652, "D2Client.UI.Dialog.INPUT_DialogPageUp", ::D2Client::UI::Dialog::d2lua_ov_2652, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2653, "D2Client.UI.Dialog.INPUT_DialogPageDown", ::D2Client::UI::Dialog::d2lua_ov_2653, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2654, "D2Client.UI.Dialog.DIALOG_HandleEnterKeyEvent", ::D2Client::UI::Dialog::d2lua_ov_2654, 4, "npn", "void"),
+    D2LUA_OV(2655, "D2Client.UI.Dialog.INPUT_DialogEnterKey", ::D2Client::UI::Dialog::d2lua_ov_2655, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2656, "D2Client.UI.Dialog.INPUT_DialogKeyHandler", ::D2Client::UI::Dialog::d2lua_ov_2656, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2657, "D2Client.UI.Dialog.DIALOG_InitializeSystem", ::D2Client::UI::Dialog::d2lua_ov_2657, 4, "v", ""),
+    D2LUA_OV(2658, "D2Client.UI.Dialog.DIALOG_CleanupSystem", ::D2Client::UI::Dialog::d2lua_ov_2658, 4, "v", ""),
+    D2LUA_OV(2659, "D2Client.UI.Dialog.Unreferenced_004b7bc0", ::D2Client::UI::Dialog::d2lua_ov_2659, 4, "vp", "D2DialogStrc"),
+    D2LUA_OV(2660, "D2Client.UI.Dialog.AllocDialogSub", ::D2Client::UI::Dialog::d2lua_ov_2660, 4, "vppnn", "D2DialogStrc|void"),
+    D2LUA_OV(2661, "D2Client.UI.Dialog.DIALOG_RegisterHandler", ::D2Client::UI::Dialog::d2lua_ov_2661, 4, "v", ""),
+    D2LUA_OV(2662, "D2Client.UI.Dialog.AllocDialogStrcWithBackground", ::D2Client::UI::Dialog::d2lua_ov_2662, 4, "pnnppnn", "D2DialogStrc|fpDialogFunc|fpDialogFunc"),
+    D2LUA_OV(2663, "D2Client.UI.Dialog.AllocDialogStrc", ::D2Client::UI::Dialog::d2lua_ov_2663, 4, "pnnppnnnnnnn", "D2DialogStrc|fpDialogFunc|fpDialogFunc"),
+    D2LUA_OV(2664, "D2Client.UI.Dialog.FreeDialogStrc", ::D2Client::UI::Dialog::d2lua_ov_2664, 4, "vp", "D2DialogStrc"),
+    D2LUA_OV(2665, "D2Client.UI.Dialog.DIALOG_DrawBackground", ::D2Client::UI::Dialog::d2lua_ov_2665, 4, "vp", "D2DialogStrc"),
+    D2LUA_OV(2666, "D2Client.UI.Dialog.DIALOG_SetSelectedLine", ::D2Client::UI::Dialog::d2lua_ov_2666, 4, "vpn", "D2DialogStrc"),
+    D2LUA_OV(2667, "D2Client.UI.Dialog.DIALOG_SetHighlightStyle", ::D2Client::UI::Dialog::d2lua_ov_2667, 4, "vpn", "D2DialogStrc"),
+    D2LUA_OV(2668, "D2Client.UI.Dialog.DIALOG_CenterStringLine", ::D2Client::UI::Dialog::d2lua_ov_2668, 4, "vpn", "D2DialogStrc"),
+    D2LUA_OV(2669, "D2Client.UI.Dialog.DIALOG_RecalculateLayout", ::D2Client::UI::Dialog::d2lua_ov_2669, 4, "vp", "D2DialogStrc"),
+    D2LUA_OV(2670, "D2Client.UI.Dialog.DIALOG_GetSelectedIndex", ::D2Client::UI::Dialog::d2lua_ov_2670, 4, "np", "D2DialogStrc"),
+    D2LUA_OV(2671, "D2Client.UI.Dialog.Unreferenced_004b8590", ::D2Client::UI::Dialog::d2lua_ov_2671, 4, "ppn", "D2DialogStringData|D2DialogStrc"),
+    D2LUA_OV(2672, "D2Client.UI.Dialog.Unreferenced_004b85b0", ::D2Client::UI::Dialog::d2lua_ov_2672, 4, "vpp", "D2DialogStrc|RECT"),
+    D2LUA_OV(2673, "D2Client.UI.Dialog.GetDialogCounter", ::D2Client::UI::Dialog::d2lua_ov_2673, 4, "n", ""),
+    D2LUA_OV(2674, "D2Client.UI.Dialog.AddStringData", ::D2Client::UI::Dialog::d2lua_ov_2674, 4, "vppnnnnpn", "D2DialogStrc|uint16_t|fpDialogFunc"),
+    D2LUA_OV(2675, "D2Client.UI.Dialog.DIALOG_ClearReceivedQuestAvailabilityPacket", ::D2Client::UI::Dialog::d2lua_ov_2675, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Dialog = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

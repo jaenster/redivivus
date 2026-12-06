@@ -4,21 +4,21 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7369 = &RENDERER_D3D_InitLightingTable; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7370 = &SetGlobalLight; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7371 = &RENDERER_D3D_ApplyShadowTextureCoords; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7372 = &RENDERER_D3D_SetTextureStageColor; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7367 = &RENDERER_D3D_InitLightingTable; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7368 = &SetGlobalLight; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7369 = &RENDERER_D3D_ApplyShadowTextureCoords; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7370 = &RENDERER_D3D_SetTextureStageColor; }
 
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitLightingTable", ::D2Direct3D::Renderer::d2lua_ov_7369, "v");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.SetGlobalLight", ::D2Direct3D::Renderer::d2lua_ov_7370, "vnnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ApplyShadowTextureCoords", ::D2Direct3D::Renderer::d2lua_ov_7371, "vpnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_SetTextureStageColor", ::D2Direct3D::Renderer::d2lua_ov_7372, "vpnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitLightingTable", ::D2Direct3D::Renderer::d2lua_ov_7367, "v");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.SetGlobalLight", ::D2Direct3D::Renderer::d2lua_ov_7368, "vnnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ApplyShadowTextureCoords", ::D2Direct3D::Renderer::d2lua_ov_7369, "vpnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_SetTextureStageColor", ::D2Direct3D::Renderer::d2lua_ov_7370, "vpnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7369, "D2Direct3D.Renderer.RENDERER_D3D_InitLightingTable", ::D2Direct3D::Renderer::d2lua_ov_7369, 4, "v", ""),
-    D2LUA_OV(7370, "D2Direct3D.Renderer.SetGlobalLight", ::D2Direct3D::Renderer::d2lua_ov_7370, 4, "vnnn", ""),
-    D2LUA_OV(7371, "D2Direct3D.Renderer.RENDERER_D3D_ApplyShadowTextureCoords", ::D2Direct3D::Renderer::d2lua_ov_7371, 4, "vpnn", "D2D3DVertexStrc"),
-    D2LUA_OV(7372, "D2Direct3D.Renderer.RENDERER_D3D_SetTextureStageColor", ::D2Direct3D::Renderer::d2lua_ov_7372, 4, "vpnn", "D2D3DVertexStrc"),
+    D2LUA_OV(7367, "D2Direct3D.Renderer.RENDERER_D3D_InitLightingTable", ::D2Direct3D::Renderer::d2lua_ov_7367, 4, "v", ""),
+    D2LUA_OV(7368, "D2Direct3D.Renderer.SetGlobalLight", ::D2Direct3D::Renderer::d2lua_ov_7368, 4, "vnnn", ""),
+    D2LUA_OV(7369, "D2Direct3D.Renderer.RENDERER_D3D_ApplyShadowTextureCoords", ::D2Direct3D::Renderer::d2lua_ov_7369, 4, "vpnn", "D2D3DVertexStrc"),
+    D2LUA_OV(7370, "D2Direct3D.Renderer.RENDERER_D3D_SetTextureStageColor", ::D2Direct3D::Renderer::d2lua_ov_7370, 4, "vpnn", "D2D3DVertexStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Direct3D_Src_d3dVertex = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

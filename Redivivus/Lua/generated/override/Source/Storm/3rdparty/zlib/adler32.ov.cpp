@@ -4,21 +4,21 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::_3rdparty::zlib::adler32 { constexpr auto d2lua_ov_13682 = &adler32; }
-namespace Storm::_3rdparty::zlib::adler32 { constexpr auto d2lua_ov_13683 = &adler32_combine_; }
-namespace Storm::_3rdparty::zlib::adler32 { constexpr auto d2lua_ov_13684 = &adler32_combine; }
-namespace Storm::_3rdparty::zlib::adler32 { constexpr auto d2lua_ov_13685 = &adler32_combine64; }
+namespace Storm::_3rdparty::zlib::adler32 { constexpr auto d2lua_ov_13678 = &adler32; }
+namespace Storm::_3rdparty::zlib::adler32 { constexpr auto d2lua_ov_13679 = &adler32_combine_; }
+namespace Storm::_3rdparty::zlib::adler32 { constexpr auto d2lua_ov_13680 = &adler32_combine; }
+namespace Storm::_3rdparty::zlib::adler32 { constexpr auto d2lua_ov_13681 = &adler32_combine64; }
 
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.adler32.adler32", ::Storm::_3rdparty::zlib::adler32::d2lua_ov_13682, "nnpn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.adler32.adler32_combine_", ::Storm::_3rdparty::zlib::adler32::d2lua_ov_13683, "nnnn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.adler32.adler32_combine", ::Storm::_3rdparty::zlib::adler32::d2lua_ov_13684, "nnnn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.adler32.adler32_combine64", ::Storm::_3rdparty::zlib::adler32::d2lua_ov_13685, "nnnn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.adler32.adler32", ::Storm::_3rdparty::zlib::adler32::d2lua_ov_13678, "nnpn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.adler32.adler32_combine_", ::Storm::_3rdparty::zlib::adler32::d2lua_ov_13679, "nnnn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.adler32.adler32_combine", ::Storm::_3rdparty::zlib::adler32::d2lua_ov_13680, "nnnn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.adler32.adler32_combine64", ::Storm::_3rdparty::zlib::adler32::d2lua_ov_13681, "nnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13682, "Storm._3rdparty.zlib.adler32.adler32", ::Storm::_3rdparty::zlib::adler32::d2lua_ov_13682, 6, "nnpn", "uint8_t"),
-    D2LUA_OV(13683, "Storm._3rdparty.zlib.adler32.adler32_combine_", ::Storm::_3rdparty::zlib::adler32::d2lua_ov_13683, 6, "nnnn", ""),
-    D2LUA_OV(13684, "Storm._3rdparty.zlib.adler32.adler32_combine", ::Storm::_3rdparty::zlib::adler32::d2lua_ov_13684, 6, "nnnn", ""),
-    D2LUA_OV(13685, "Storm._3rdparty.zlib.adler32.adler32_combine64", ::Storm::_3rdparty::zlib::adler32::d2lua_ov_13685, 6, "nnnn", ""),
+    D2LUA_OV(13678, "Storm._3rdparty.zlib.adler32.adler32", ::Storm::_3rdparty::zlib::adler32::d2lua_ov_13678, 6, "nnpn", "uint8_t"),
+    D2LUA_OV(13679, "Storm._3rdparty.zlib.adler32.adler32_combine_", ::Storm::_3rdparty::zlib::adler32::d2lua_ov_13679, 6, "nnnn", ""),
+    D2LUA_OV(13680, "Storm._3rdparty.zlib.adler32.adler32_combine", ::Storm::_3rdparty::zlib::adler32::d2lua_ov_13680, 6, "nnnn", ""),
+    D2LUA_OV(13681, "Storm._3rdparty.zlib.adler32.adler32_combine64", ::Storm::_3rdparty::zlib::adler32::d2lua_ov_13681, 6, "nnnn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_3rdparty_zlib_adler32 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

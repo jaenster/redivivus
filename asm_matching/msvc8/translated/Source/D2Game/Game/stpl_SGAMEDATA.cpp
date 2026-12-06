@@ -46,16 +46,9 @@ template<> __declspec(noinline) inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>
     }
 }
 
-template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::RawNext(::SGAMEDATA * pNode) {
-    TSLink<::SGAMEDATA>* pLink = pNode ? (TSLink<::SGAMEDATA>*)((intptr_t)pNode + this->m_linkoffset) : &this->m_terminator;
-    return (::SGAMEDATA*)pLink->m_next;
-}
+template ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::RawNext(::SGAMEDATA * pNode);
 
-template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::Next(::SGAMEDATA * pNode) {
-    TSLink<::SGAMEDATA>* pLink = pNode ? (TSLink<::SGAMEDATA>*)((intptr_t)pNode + this->m_linkoffset) : &this->m_terminator;
-    intptr_t dwNext = pLink->m_next;
-    return (::SGAMEDATA*)(dwNext <= 0 ? 0 : dwNext);
-}
+template ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::Next(::SGAMEDATA * pNode);
 
 template<> void TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::Unlock(int32_t nLockedHandle) {
     if (!nLockedHandle) {
@@ -100,24 +93,13 @@ template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::DeleteNode(::SGA
 
 // Register arguments: only this (ECX, the hash table); EDX is first written at 0052e653 from [ECX+0x1c] (1.14d asm).
 template<> __declspec(noinline) inline ::SGAMEDATA * TSHashTable<SGAMEDATA, HASHKEY_NONE>::Ptr(uint32_t dwHashVal, HASHKEY_NONE * pKey) {
-    ::SGAMEDATA* pBucketHead = (::SGAMEDATA*)this->tSlotListArray.m_data[dwHashVal & this->nSlotMask].m_terminator.m_next;
-    ::SGAMEDATA* pGame = (intptr_t)pBucketHead <= 0 ? nullptr : pBucketHead;
-    while (true) {
-      if ((intptr_t)pGame <= 0) {
-        return nullptr;
-      }
+    for (::SGAMEDATA* pGame = this->tSlotListArray.OperatorIndex(dwHashVal & this->nSlotMask)->Head(); (intptr_t)pGame > 0; pGame = this->tSlotListArray.OperatorIndex(dwHashVal & this->nSlotMask)->RawNext(pGame)) {
       if (pGame->m_hashval == dwHashVal) {
-        break;
+        return pGame;
       }
-
-#if D2_ARCH_X86
-      pGame = *(::SGAMEDATA**)(pGame->szGameName + this->tSlotListArray.m_data[dwHashVal & this->nSlotMask].m_linkoffset - 0x26);
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-      pGame = (::SGAMEDATA*)((TSLink<::SGAMEDATA>*)((char*)pGame + this->tSlotListArray.m_data[dwHashVal & this->nSlotMask].m_linkoffset))->m_next;
-#endif
     }
 
-    return pGame;
+    return nullptr;
 }
 
 // Looks up a game by 32-bit token in the hash-map without acquiring locks. Calls QSERVER_HashMapLookup with token as both key and unused parameter. Returns SGAMEDATA pointer if found, otherwise NULL. Caller must hold appropriate critical section.

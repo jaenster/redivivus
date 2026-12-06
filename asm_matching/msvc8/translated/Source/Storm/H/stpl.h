@@ -72,6 +72,7 @@ public:
     /* 0x04 */ intptr_t m_next; // address of the next element (not its link), or ~address of the list terminator at the end
 
     TSLink<T>* NextLink(intptr_t nLinkOffset);
+    T* Next();
     static void __fastcall LINKEDLIST_UnlinkSelf_Unref_0044ddd0(StormLinkStrc* pNode);
     static void __fastcall LINKEDLIST_UnlinkSelf_Unref_00601c70(StormLinkStrc* pNode);
     void Unreferenced_0060e1b0();
@@ -126,6 +127,7 @@ public:
     T* NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags);
     T* RawNext(T* pNode);
     T* Next(T* pNode);
+    T* Head();
     T* DeleteNode(T* pNode);
     static void __fastcall LINKEDLIST_UnlinkSelf_Unref_00602140(StormLinkStrc* pNode);
     static StormLinkedListStrc* __fastcall Unreferenced_00602730(StormLinkedListStrc* pList);
@@ -304,6 +306,47 @@ public:
     int32_t IsForWriting(int32_t nLockedHandle);
 };
 
+// The list walk helpers every member expands (the Mac template has them inline too). Each
+// stpl_<T> unit instantiates them explicitly, which keeps the out-of-line copies 1.14d holds.
+
+// The element after this link, or null at the terminator.
+template<class T>
+inline T* TSLink<T>::Next() {
+    intptr_t nNext = this->m_next;
+    return (T*)(nNext <= 0 ? 0 : nNext);
+}
+
+// operator[]: address of element nIndex.
+template<class T>
+inline T* TSGrowableArray<T>::OperatorIndex(uint32_t nIndex) {
+    return this->m_data + nIndex;
+}
+
+// Address of pNode's link in this list, or the terminator for a null node.
+template<class T, int OFFSET>
+inline TSLink<T>* TSExplicitList<T, OFFSET>::Link(T* pNode) {
+    if (pNode) {
+      return (TSLink<T>*)((char*)pNode + this->m_linkoffset);
+    }
+
+    return &this->m_terminator;
+}
+
+template<class T, int OFFSET>
+inline T* TSExplicitList<T, OFFSET>::RawNext(T* pNode) {
+    return (T*)this->Link(pNode)->m_next;
+}
+
+template<class T, int OFFSET>
+inline T* TSExplicitList<T, OFFSET>::Next(T* pNode) {
+    return this->Link(pNode)->Next();
+}
+
+template<class T, int OFFSET>
+inline T* TSExplicitList<T, OFFSET>::Head() {
+    return this->m_terminator.Next();
+}
+
 // Members, one explicit specialization per address
 
 // TSExplicitList<CELLIST, -572662307>
@@ -352,9 +395,6 @@ template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::Ne
 // Copies pSource's link offset and resets this list's terminator to empty.
 // Byte-identical to TSExplicitList<StringEntryNode,..>::Assign 0060e370; T not proven (no xrefs), filed with the SGAMEDATA block.
 template<> void TSExplicitList<SGAMEDATA, -572662307>::Assign(TSExplicitList<::SGAMEDATA, -572662307>* pSource);
-// Address of pNode's link in this list, or the terminator for a null node.
-// Byte-identical to TSExplicitList<CELLIST,..>::Link 00602110; T not proven (no xrefs), filed with the SGAMEDATA block.
-template<> TSLink<::SGAMEDATA>* TSExplicitList<SGAMEDATA, -572662307>::Link(::SGAMEDATA * pNode);
 template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044ed40(uint32_t * param_1);
 template<> void __fastcall TSExplicitList<SGAMEDATA, -572662307>::LINKEDLIST_UnlinkSelf_Unref_0044ed50(StormLinkStrc * pNode);
 template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044ed90(uint32_t * param_1);
@@ -386,8 +426,6 @@ template<> __declspec(noinline) inline void TSExplicitList<SGAMEDATA, -572662307
 template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_00450350(uint32_t * param_1);
 template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_00450370(uint32_t * param_1);
 template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags);
-template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::RawNext(::SGAMEDATA * pNode);
-template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::Next(::SGAMEDATA * pNode);
 template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::DeleteNode(::SGAMEDATA * pNode);
 
 // TSExplicitList<StringEntryNode, -572662307>
@@ -543,8 +581,6 @@ template<> void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::C
 
 // TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>
 // operator[]: address of element nIndex (stride 0xc).
-// Byte-identical to TSGrowableArray<TSExplicitList<CELLIST,..>>::OperatorIndex 00601cc0; T from the 0xc stride, the only 12-byte array element in this block.
-template<> TSExplicitList<::SGAMEDATA, -572662307>* TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::OperatorIndex(uint32_t nIndex);
 template<> int TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Unreferenced_0044de40();
 template<> inline uint32_t TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::CalcChunkSize(uint32_t nCount);
 // Static: rounds nValue up to a multiple of nMultiple.

@@ -22,11 +22,8 @@ template<> TSLink<::SGAMEDATA>* TSLink<SGAMEDATA>::NextLink(intptr_t nLinkOffset
     return (TSLink<::SGAMEDATA>*)(nOffset + nLinkOffset);
 }
 
-// TSLink<SGAMEDATA>::Next: the next node, or NULL at the list terminator.
-// 0044ddc0 is an out-of-line COMDAT copy with no callers.
-::SGAMEDATA * __fastcall Unreferenced_0044ddc0(TSLink<::SGAMEDATA> * pLink) {
-    return pLink->m_next <= 0 ? 0 : (::SGAMEDATA*)pLink->m_next;
-}
+// 0044ddc0 is the out-of-line copy, with no callers.
+template ::SGAMEDATA * TSLink<SGAMEDATA>::Next();
 
 template<> void __fastcall TSLink<SGAMEDATA>::LINKEDLIST_UnlinkSelf_Unref_0044ddd0(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
@@ -44,9 +41,7 @@ template<> void __fastcall TSLink<SGAMEDATA>::LINKEDLIST_UnlinkSelf_Unref_0044dd
 
 // operator[]: address of element nIndex (stride 0xc).
 // Byte-identical to TSGrowableArray<TSExplicitList<CELLIST,..>>::OperatorIndex 00601cc0; T from the 0xc stride, the only 12-byte array element in this block.
-template<> TSExplicitList<::SGAMEDATA, -572662307>* TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::OperatorIndex(uint32_t nIndex) {
-    return this->m_data + nIndex;
-}
+template TSExplicitList<::SGAMEDATA, -572662307>* TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::OperatorIndex(uint32_t nIndex);
 
 // TSLink<SGAMEDATA>::Next: the next node, or NULL at the list terminator.
 // 0044de30 is an out-of-line COMDAT copy with no callers.
@@ -119,15 +114,8 @@ template<> void TSExplicitList<SGAMEDATA, -572662307>::Assign(TSExplicitList<::S
     this->m_terminator.m_next = ~(uintptr_t)pTVar1;
 }
 
-// Address of pNode's link in this list, or the terminator for a null node.
 // Byte-identical to TSExplicitList<CELLIST,..>::Link 00602110; T not proven (no xrefs), filed with the SGAMEDATA block.
-template<> TSLink<::SGAMEDATA>* TSExplicitList<SGAMEDATA, -572662307>::Link(::SGAMEDATA * pNode) {
-    if (pNode) {
-      return (TSLink<::SGAMEDATA>*)((char*)pNode + this->m_linkoffset);
-    }
-
-    return &this->m_terminator;
-}
+template TSLink<::SGAMEDATA>* TSExplicitList<SGAMEDATA, -572662307>::Link(::SGAMEDATA * pNode);
 
 template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044ed40(uint32_t * param_1) {
     *param_1 = 0;

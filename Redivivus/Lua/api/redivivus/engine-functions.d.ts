@@ -2742,7 +2742,6 @@ export interface NS_D2Client_TSExplicitList_SGAMEDATA_572662307<T extends Tier> 
     readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, pSource: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined) => P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined>;
     readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">) => void>;
     readonly "LINKEDLIST_UnlinkSelf_Unref_0044ed50": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
-    readonly "Link": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "TSLink_SGAMEDATA"> | undefined>;
     readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, pNode: P<T, "SGAMEDATA"> | undefined, nLinkType: number, pExisting: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, nLocation: number, nExtraBytes: number, dwFlags: number) => P<T, "SGAMEDATA"> | undefined>;
     readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, dwFlags: number) => P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined>;
@@ -2784,7 +2783,6 @@ export interface NS_D2Client_TSGrowableArray_TSExplicitList_SGAMEDATA_572662307<
     readonly "Clear": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307">) => void>;
     readonly "Destructor_UnwindThunk_Unref_00450f70": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307">) => void>;
     readonly "Destructor_UnwindThunk_Unref_004545a0": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307">) => void>;
-    readonly "OperatorIndex": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307">, nIndex: number) => P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined>;
     readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307">, nCount: number, bRound: number) => void>;
     readonly "RoundToMultiple": EngineFunction<(this: void, nValue: number, nMultiple: number) => number>;
     readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307">, dwFlags: number) => P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined>;
@@ -12368,8 +12366,6 @@ export interface NS_D2Game_Seed<T extends Tier> {
 }
 export interface NS_D2Game_TSExplicitList_SGAMEDATA_572662307<T extends Tier> {
     readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
-    readonly "Next": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
-    readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
 }
 export interface NS_D2Game_TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0<T extends Tier> {
     readonly "Delete": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0">, pNode: P<T, "SGAMEDATA"> | undefined) => void>;

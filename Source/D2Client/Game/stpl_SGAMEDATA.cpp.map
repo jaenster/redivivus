@@ -29,6 +29,24 @@
       ]
     },
     {
+      "name": "Next",
+      "address": "0044ddc0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0044ddc0"
+        }
+      ],
+      "namespace": "TSLink<SGAMEDATA>",
+      "calledFunctions": [
+        "Next"
+      ],
+      "usedTypes": [
+        "SGAMEDATA",
+        "TSLink<SGAMEDATA>"
+      ]
+    },
+    {
       "name": "LINKEDLIST_UnlinkSelf_Unref_0044ddd0",
       "address": "0044ddd0",
       "lines": [
