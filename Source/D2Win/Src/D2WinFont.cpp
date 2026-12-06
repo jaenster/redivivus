@@ -1201,6 +1201,7 @@ void __stdcall Draw_UnitNameUnderCursor() {
     int nY;
     int nScreenWidth;
     int nScreenHeight;
+    int nRest = 0;
     while (true) {
       nWidth = TEXT_CalculateTextWidth(DisplayedTooltip.wszString) + 8;
       nHeight = TEXT_CalculateTextHeight(DisplayedTooltip.wszString);
@@ -1239,7 +1240,7 @@ void __stdcall Draw_UnitNameUnderCursor() {
       int nFilledWidth = nWidth * DisplayedTooltip.nLoadProgress >> 7;
       int nRight = nFilledWidth + nX;
       D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nX, nY - nHeight, nRight, nY, gcTooltipBarColor, DRAW_TRANSPARENT);
-      int nRest = nWidth - nFilledWidth;
+      nRest = nWidth - nFilledWidth;
       if (nRest) {
         D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nRight, nY - nHeight, nRight + nRest, nY, 0, DRAW_LESSTRANSPARENT);
       }
