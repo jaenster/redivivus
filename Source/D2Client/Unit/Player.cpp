@@ -2619,9 +2619,9 @@ void __fastcall PLAYER_ProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
         D2Common::PATH::Path::PATH_SnapPositionToTile(pDynamicPath);
         D2Common::PATH::DynamicPath::PATH_RestoreVelocityAndPathType(pDynamicPath);
         PlayerMessage(6, pUnit, &tMessage, 1);
-      } else if (pUnit->eUnitType != UNIT_PLAYER || !pUnit->pUnitData.pUnitDataPlayer || !pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId) {
+      } else if (!(D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer ? pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId : 0)) {
         PlayerMessage(7, pUnit, nullptr, 1);
-      } else {
+      } else if (pUnit->eUnitType == UNIT_PLAYER) {
         pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 1;
       }
     }
