@@ -4,214 +4,214 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11341 = &DAMAGE_CheckMonsterTypeVsMonsterType; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11342 = &DAMAGE_RollPhysicalDamageRange; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11343 = &DAMAGE_RollElementalDamageWithBonus; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11344 = &DAMAGE_ApplyLifeDamage; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11345 = &DAMAGE_ApplyHealingToUnit; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11346 = &DAMAGE_ApplyManaToUnit; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11347 = &DAMAGE_DrainManaFromUnit; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11348 = &DAMAGE_DrainStaminaFromUnit; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11349 = &DAMAGE_ApplyStun; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11350 = &DAMAGE_ApplyPoison; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11351 = &DAMAGE_OnColdExpire; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11352 = &DAMAGE_ApplyBurning; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11353 = &DAMAGE_GetMonsterColdEffect; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11354 = &DAMAGE_ApplyCold; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11355 = &SUNITDMG_StatExpireCallback_ResumeAI; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11356 = &DAMAGE_ApplyFreeze; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11357 = &DAMAGE_CalculatePhysicalDamage; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11358 = &DAMAGE_ApplyDemonBonus; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11359 = &DAMAGE_ApplyUndeadBonusDamage; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11360 = &DAMAGE_ApplyMonsterTypeBonusDamage; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11361 = &DAMAGE_ApplyTargetArmorClassReduction; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11362 = &DAMAGE_CalculateOffensiveDamage; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11363 = &DAMAGE_CalculateResistance; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11364 = &DAMAGE_AbsorbDamageByPercent; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11365 = &DAMAGE_ApplyElementalDamageWithResist; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11366 = &DAMAGE_CalculateExperienceMultiplier; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11367 = &DAMAGE_ProcessFreezeAndPoisonImmunity; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11368 = &DAMAGE_ApplyDefensiveReduction; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11369 = &DAMAGE_GetMonsterDrainEffectiveness; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11370 = &DAMAGE_ApplyLifeAndManaLeech; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11371 = &DAMAGE_ApplyDamageToUnit; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11372 = &FreeCombat; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11373 = &DAMAGE_RemoveDamageListEntry; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11374 = &DAMAGE_AddDamageListEntry; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11375 = &DAMAGE_ShouldSkipHitRecovery; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11376 = &DAMAGE_RemoveObjectAtSameCoords; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11377 = &SERVER_KillMonster; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11378 = &DAMAGE_GetElementalDamageTypeFlags; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11379 = &DAMAGE_SetDefaultHitClass; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11380 = &DAMAGE_SetElementalHitClass; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11381 = &SERVER_GetHitCalculation; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11382 = &DAMAGE_ReduceEquipmentDurability; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11383 = &DAMAGE_ProcessCombatQueueEntry; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11384 = &DAMAGE_FindCombatEntry; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11385 = &DAMAGE_RollMinMaxDamageRange; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11386 = &DAMAGE_CheckPreventHealAndSetState; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11387 = &DAMAGE_ApplyIgnoreAndFractionalAC; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11388 = &DAMAGE_RollAttackHit; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11389 = &DAMAGE_CalculateAndApplyDamage; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11390 = &DAMAGE_GetPassiveWeaponBlock; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11391 = &DAMAGE_CheckDefenseEvasion; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11392 = &DAMAGE_CheckBlockAndEvasion; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11393 = &DAMAGE_ApplyAreaOfEffectDamage; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11394 = &DAMAGE_AddSkillBonusDamage; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11395 = &SKILL_CalculateDamageForEvent; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11396 = &EXPERIENCE_ApplyLevelDiffPenaulty; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11397 = &DAMAGE_SafeShiftMultiply; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11398 = &XP_ApplyLevelExpRatio; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11399 = &CALC_Experience; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11400 = &SERVER_CalculateExperienceForUnit; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11401 = &SERVER_PlayerUpdateExperience; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11402 = &ExperienceLoopOverPlayers; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11403 = &SERVER_PartyShareExperience; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11404 = &SERVER_GetOwnerFromMonsterUnit; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11405 = &SERVER_SEND_MercExperience; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11406 = &SERVER_KillExperience; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11407 = &DAMAGE_AwardKillExperience; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11408 = &DAMAGE_SetUnitToLevel; }
-namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11409 = &DAMAGE_CalculateHitCheck; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11342 = &DAMAGE_CheckMonsterTypeVsMonsterType; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11343 = &DAMAGE_RollPhysicalDamageRange; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11344 = &DAMAGE_RollElementalDamageWithBonus; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11345 = &DAMAGE_ApplyLifeDamage; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11346 = &DAMAGE_ApplyHealingToUnit; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11347 = &DAMAGE_ApplyManaToUnit; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11348 = &DAMAGE_DrainManaFromUnit; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11349 = &DAMAGE_DrainStaminaFromUnit; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11350 = &DAMAGE_ApplyStun; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11351 = &DAMAGE_ApplyPoison; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11352 = &DAMAGE_OnColdExpire; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11353 = &DAMAGE_ApplyBurning; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11354 = &DAMAGE_GetMonsterColdEffect; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11355 = &DAMAGE_ApplyCold; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11356 = &SUNITDMG_StatExpireCallback_ResumeAI; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11357 = &DAMAGE_ApplyFreeze; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11358 = &DAMAGE_CalculatePhysicalDamage; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11359 = &DAMAGE_ApplyDemonBonus; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11360 = &DAMAGE_ApplyUndeadBonusDamage; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11361 = &DAMAGE_ApplyMonsterTypeBonusDamage; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11362 = &DAMAGE_ApplyTargetArmorClassReduction; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11363 = &DAMAGE_CalculateOffensiveDamage; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11364 = &DAMAGE_CalculateResistance; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11365 = &DAMAGE_AbsorbDamageByPercent; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11366 = &DAMAGE_ApplyElementalDamageWithResist; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11367 = &DAMAGE_CalculateExperienceMultiplier; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11368 = &DAMAGE_ProcessFreezeAndPoisonImmunity; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11369 = &DAMAGE_ApplyDefensiveReduction; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11370 = &DAMAGE_GetMonsterDrainEffectiveness; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11371 = &DAMAGE_ApplyLifeAndManaLeech; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11372 = &DAMAGE_ApplyDamageToUnit; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11373 = &FreeCombat; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11374 = &DAMAGE_RemoveDamageListEntry; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11375 = &DAMAGE_AddDamageListEntry; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11376 = &DAMAGE_ShouldSkipHitRecovery; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11377 = &DAMAGE_RemoveObjectAtSameCoords; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11378 = &SERVER_KillMonster; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11379 = &DAMAGE_GetElementalDamageTypeFlags; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11380 = &DAMAGE_SetDefaultHitClass; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11381 = &DAMAGE_SetElementalHitClass; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11382 = &SERVER_GetHitCalculation; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11383 = &DAMAGE_ReduceEquipmentDurability; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11384 = &DAMAGE_ProcessCombatQueueEntry; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11385 = &DAMAGE_FindCombatEntry; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11386 = &DAMAGE_RollMinMaxDamageRange; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11387 = &DAMAGE_CheckPreventHealAndSetState; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11388 = &DAMAGE_ApplyIgnoreAndFractionalAC; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11389 = &DAMAGE_RollAttackHit; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11390 = &DAMAGE_CalculateAndApplyDamage; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11391 = &DAMAGE_GetPassiveWeaponBlock; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11392 = &DAMAGE_CheckDefenseEvasion; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11393 = &DAMAGE_CheckBlockAndEvasion; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11394 = &DAMAGE_ApplyAreaOfEffectDamage; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11395 = &DAMAGE_AddSkillBonusDamage; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11396 = &SKILL_CalculateDamageForEvent; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11397 = &EXPERIENCE_ApplyLevelDiffPenaulty; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11398 = &DAMAGE_SafeShiftMultiply; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11399 = &XP_ApplyLevelExpRatio; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11400 = &CALC_Experience; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11401 = &SERVER_CalculateExperienceForUnit; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11402 = &SERVER_PlayerUpdateExperience; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11403 = &ExperienceLoopOverPlayers; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11404 = &SERVER_PartyShareExperience; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11405 = &SERVER_GetOwnerFromMonsterUnit; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11406 = &SERVER_SEND_MercExperience; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11407 = &SERVER_KillExperience; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11408 = &DAMAGE_AwardKillExperience; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11409 = &DAMAGE_SetUnitToLevel; }
+namespace D2Game::UNIT::SUnitDmg { constexpr auto d2lua_ov_11410 = &DAMAGE_CalculateHitCheck; }
 
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CheckMonsterTypeVsMonsterType", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11341, "nnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_RollPhysicalDamageRange", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11342, "nnwnnnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_RollElementalDamageWithBonus", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11343, "nnnnnnwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyHealingToUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11345, "nnw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyManaToUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11346, "nnw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_DrainManaFromUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11347, "nnw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_DrainStaminaFromUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11348, "nnw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyStun", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11349, "vwnw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyPoison", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11350, "vwwnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_OnColdExpire", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11351, "vwnp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyBurning", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11352, "vwwnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_GetMonsterColdEffect", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11353, "npw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyCold", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11354, "vwnw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SUNITDMG_StatExpireCallback_ResumeAI", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11355, "vwnp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyFreeze", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11356, "vwnw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CalculatePhysicalDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11357, "nwnwnnnnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyDemonBonus", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11358, "vwwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyUndeadBonusDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11359, "vpww");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyMonsterTypeBonusDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11360, "vwpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CalculateOffensiveDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11362, "vpwwpnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CalculateResistance", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11363, "npp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_AbsorbDamageByPercent", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11364, "nppn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyElementalDamageWithResist", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11365, "npnp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CalculateExperienceMultiplier", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11366, "np");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ProcessFreezeAndPoisonImmunity", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11367, "vp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyDefensiveReduction", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11368, "vpwwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_GetMonsterDrainEffectiveness", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11369, "nwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyLifeAndManaLeech", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11370, "vpwwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyDamageToUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11371, "vpwwnp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.FreeCombat", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11372, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_RemoveDamageListEntry", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11373, "vpww");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_AddDamageListEntry", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11374, "vppww");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ShouldSkipHitRecovery", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11375, "nwpn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_RemoveObjectAtSameCoords", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11376, "vnw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_KillMonster", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11377, "vpwwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_GetElementalDamageTypeFlags", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11378, "nnp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_SetDefaultHitClass", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11379, "vwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_SetElementalHitClass", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11380, "vp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_GetHitCalculation", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11381, "vpwwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ReduceEquipmentDurability", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11382, "vpww");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ProcessCombatQueueEntry", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11383, "vpwwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_FindCombatEntry", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11384, "pww");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_RollMinMaxDamageRange", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11385, "nwpp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CheckPreventHealAndSetState", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11386, "vww");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyIgnoreAndFractionalAC", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11387, "vppww");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_RollAttackHit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11388, "nwwnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CalculateAndApplyDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11389, "vpwwpn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_GetPassiveWeaponBlock", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11390, "nw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CheckDefenseEvasion", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11391, "nnww");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CheckBlockAndEvasion", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11392, "npwwnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyAreaOfEffectDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11393, "npwnnnpnnpn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_AddSkillBonusDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11394, "vwnnp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SKILL_CalculateDamageForEvent", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11395, "vpwwnnp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.EXPERIENCE_ApplyLevelDiffPenaulty", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11396, "nnnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_SafeShiftMultiply", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11397, "nnnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.XP_ApplyLevelExpRatio", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11398, "nnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.CALC_Experience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11399, "npnwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_CalculateExperienceForUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11400, "npwnnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_PlayerUpdateExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11401, "vpwnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.ExperienceLoopOverPlayers", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11402, "vpwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_PartyShareExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11403, "vpwwnnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_GetOwnerFromMonsterUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11404, "wpww");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_SEND_MercExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11405, "vpwwnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_KillExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11406, "vpww");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_AwardKillExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11407, "vpwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_SetUnitToLevel", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11408, "vpwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CalculateHitCheck", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11409, "npwwnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CheckMonsterTypeVsMonsterType", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11342, "nnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_RollPhysicalDamageRange", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11343, "nnwnnnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_RollElementalDamageWithBonus", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11344, "nnnnnnwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyHealingToUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11346, "nnw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyManaToUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11347, "nnw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_DrainManaFromUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11348, "nnw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_DrainStaminaFromUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11349, "nnw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyStun", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11350, "vwnw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyPoison", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11351, "vwwnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_OnColdExpire", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11352, "vwnp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyBurning", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11353, "vwwnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_GetMonsterColdEffect", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11354, "npw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyCold", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11355, "vwnw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SUNITDMG_StatExpireCallback_ResumeAI", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11356, "vwnp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyFreeze", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11357, "vwnw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CalculatePhysicalDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11358, "nwnwnnnnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyDemonBonus", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11359, "vwwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyUndeadBonusDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11360, "vpww");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyMonsterTypeBonusDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11361, "vwpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CalculateOffensiveDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11363, "vpwwpnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CalculateResistance", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11364, "npp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_AbsorbDamageByPercent", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11365, "nppn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyElementalDamageWithResist", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11366, "npnp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CalculateExperienceMultiplier", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11367, "np");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ProcessFreezeAndPoisonImmunity", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11368, "vp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyDefensiveReduction", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11369, "vpwwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_GetMonsterDrainEffectiveness", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11370, "nwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyLifeAndManaLeech", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11371, "vpwwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyDamageToUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11372, "vpwwnp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.FreeCombat", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11373, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_RemoveDamageListEntry", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11374, "vpww");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_AddDamageListEntry", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11375, "vppww");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ShouldSkipHitRecovery", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11376, "nwpn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_RemoveObjectAtSameCoords", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11377, "vnw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_KillMonster", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11378, "vpwwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_GetElementalDamageTypeFlags", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11379, "nnp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_SetDefaultHitClass", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11380, "vwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_SetElementalHitClass", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11381, "vp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_GetHitCalculation", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11382, "vpwwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ReduceEquipmentDurability", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11383, "vpww");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ProcessCombatQueueEntry", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11384, "vpwwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_FindCombatEntry", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11385, "pww");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_RollMinMaxDamageRange", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11386, "nwpp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CheckPreventHealAndSetState", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11387, "vww");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyIgnoreAndFractionalAC", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11388, "vppww");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_RollAttackHit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11389, "nwwnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CalculateAndApplyDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11390, "vpwwpn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_GetPassiveWeaponBlock", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11391, "nw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CheckDefenseEvasion", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11392, "nnww");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CheckBlockAndEvasion", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11393, "npwwnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyAreaOfEffectDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11394, "npwnnnpnnpn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_AddSkillBonusDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11395, "vwnnp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SKILL_CalculateDamageForEvent", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11396, "vpwwnnp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.EXPERIENCE_ApplyLevelDiffPenaulty", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11397, "nnnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_SafeShiftMultiply", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11398, "nnnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.XP_ApplyLevelExpRatio", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11399, "nnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.CALC_Experience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11400, "npnwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_CalculateExperienceForUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11401, "npwnnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_PlayerUpdateExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11402, "vpwnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.ExperienceLoopOverPlayers", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11403, "vpwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_PartyShareExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11404, "vpwwnnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_GetOwnerFromMonsterUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11405, "wpww");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_SEND_MercExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11406, "vpwwnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_KillExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11407, "vpww");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_AwardKillExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11408, "vpwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_SetUnitToLevel", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11409, "vpwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_CalculateHitCheck", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11410, "npwwnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11341, "D2Game.UNIT.SUnitDmg.DAMAGE_CheckMonsterTypeVsMonsterType", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11341, 2, "nnn", ""),
-    D2LUA_OV(11342, "D2Game.UNIT.SUnitDmg.DAMAGE_RollPhysicalDamageRange", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11342, 2, "nnwnnnn", "D2UnitStrc"),
-    D2LUA_OV(11343, "D2Game.UNIT.SUnitDmg.DAMAGE_RollElementalDamageWithBonus", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11343, 2, "nnnnnnwn", "D2UnitStrc"),
-    D2LUA_OV_REFUSED(11344, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyLifeDamage", D2LuaOv::EntryOfBytes(&::D2Game::UNIT::SUnitDmg::d2lua_ov_11344, sizeof(::D2Game::UNIT::SUnitDmg::d2lua_ov_11344), std::is_member_function_pointer<decltype(::D2Game::UNIT::SUnitDmg::d2lua_ov_11344)>::value), 2, "vwn", 3),
-    D2LUA_OV(11345, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyHealingToUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11345, 2, "nnw", "D2UnitStrc"),
-    D2LUA_OV(11346, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyManaToUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11346, 2, "nnw", "D2UnitStrc"),
-    D2LUA_OV(11347, "D2Game.UNIT.SUnitDmg.DAMAGE_DrainManaFromUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11347, 2, "nnw", "D2UnitStrc"),
-    D2LUA_OV(11348, "D2Game.UNIT.SUnitDmg.DAMAGE_DrainStaminaFromUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11348, 2, "nnw", "D2UnitStrc"),
-    D2LUA_OV(11349, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyStun", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11349, 2, "vwnw", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11350, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyPoison", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11350, 2, "vwwnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11351, "D2Game.UNIT.SUnitDmg.DAMAGE_OnColdExpire", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11351, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(11352, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyBurning", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11352, 2, "vwwnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11353, "D2Game.UNIT.SUnitDmg.DAMAGE_GetMonsterColdEffect", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11353, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11354, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyCold", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11354, 2, "vwnw", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11355, "D2Game.UNIT.SUnitDmg.SUNITDMG_StatExpireCallback_ResumeAI", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11355, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(11356, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyFreeze", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11356, 2, "vwnw", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11357, "D2Game.UNIT.SUnitDmg.DAMAGE_CalculatePhysicalDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11357, 2, "nwnwnnnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11358, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyDemonBonus", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11358, 2, "vwwp", "D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(11359, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyUndeadBonusDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11359, 2, "vpww", "D2DamageStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11360, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyMonsterTypeBonusDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11360, 2, "vwpw", "D2UnitStrc|D2DamageStrc|D2UnitStrc"),
-    D2LUA_OV_REFUSED(11361, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyTargetArmorClassReduction", D2LuaOv::EntryOfBytes(&::D2Game::UNIT::SUnitDmg::d2lua_ov_11361, sizeof(::D2Game::UNIT::SUnitDmg::d2lua_ov_11361), std::is_member_function_pointer<decltype(::D2Game::UNIT::SUnitDmg::d2lua_ov_11361)>::value), 2, "vww", 3),
-    D2LUA_OV(11362, "D2Game.UNIT.SUnitDmg.DAMAGE_CalculateOffensiveDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11362, 2, "vpwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(11363, "D2Game.UNIT.SUnitDmg.DAMAGE_CalculateResistance", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11363, 2, "npp", "D2ResistTableEntry|D2DamageContext"),
-    D2LUA_OV(11364, "D2Game.UNIT.SUnitDmg.DAMAGE_AbsorbDamageByPercent", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11364, 2, "nppn", "D2DamageContext|D2ResistTableEntry"),
-    D2LUA_OV(11365, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyElementalDamageWithResist", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11365, 2, "npnp", "D2DamageContext|D2ResistTableEntry"),
-    D2LUA_OV(11366, "D2Game.UNIT.SUnitDmg.DAMAGE_CalculateExperienceMultiplier", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11366, 2, "np", "D2DamageContext"),
-    D2LUA_OV(11367, "D2Game.UNIT.SUnitDmg.DAMAGE_ProcessFreezeAndPoisonImmunity", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11367, 2, "vp", "D2DamageContext"),
-    D2LUA_OV(11368, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyDefensiveReduction", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11368, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(11369, "D2Game.UNIT.SUnitDmg.DAMAGE_GetMonsterDrainEffectiveness", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11369, 2, "nwp", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(11370, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyLifeAndManaLeech", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11370, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(11371, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyDamageToUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11371, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(11372, "D2Game.UNIT.SUnitDmg.FreeCombat", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11372, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11373, "D2Game.UNIT.SUnitDmg.DAMAGE_RemoveDamageListEntry", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11373, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11374, "D2Game.UNIT.SUnitDmg.DAMAGE_AddDamageListEntry", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11374, 2, "vppww", "SGAMEDATA|D2DamageStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11375, "D2Game.UNIT.SUnitDmg.DAMAGE_ShouldSkipHitRecovery", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11375, 2, "nwpn", "D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(11376, "D2Game.UNIT.SUnitDmg.DAMAGE_RemoveObjectAtSameCoords", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11376, 2, "vnw", "D2UnitStrc"),
-    D2LUA_OV(11377, "D2Game.UNIT.SUnitDmg.SERVER_KillMonster", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11377, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11378, "D2Game.UNIT.SUnitDmg.DAMAGE_GetElementalDamageTypeFlags", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11378, 2, "nnp", "D2DamageStrc"),
-    D2LUA_OV(11379, "D2Game.UNIT.SUnitDmg.DAMAGE_SetDefaultHitClass", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11379, 2, "vwp", "D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(11380, "D2Game.UNIT.SUnitDmg.DAMAGE_SetElementalHitClass", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11380, 2, "vp", "D2DamageStrc"),
-    D2LUA_OV(11381, "D2Game.UNIT.SUnitDmg.SERVER_GetHitCalculation", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11381, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(11382, "D2Game.UNIT.SUnitDmg.DAMAGE_ReduceEquipmentDurability", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11382, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11383, "D2Game.UNIT.SUnitDmg.DAMAGE_ProcessCombatQueueEntry", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11383, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11384, "D2Game.UNIT.SUnitDmg.DAMAGE_FindCombatEntry", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11384, 2, "pww", "D2DamageStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11385, "D2Game.UNIT.SUnitDmg.DAMAGE_RollMinMaxDamageRange", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11385, 2, "nwpp", "D2UnitStrc|uint32_t|uint32_t"),
-    D2LUA_OV(11386, "D2Game.UNIT.SUnitDmg.DAMAGE_CheckPreventHealAndSetState", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11386, 2, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11387, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyIgnoreAndFractionalAC", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11387, 2, "vppww", "int|int|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11388, "D2Game.UNIT.SUnitDmg.DAMAGE_RollAttackHit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11388, 2, "nwwnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11389, "D2Game.UNIT.SUnitDmg.DAMAGE_CalculateAndApplyDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11389, 2, "vpwwpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(11390, "D2Game.UNIT.SUnitDmg.DAMAGE_GetPassiveWeaponBlock", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11390, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(11391, "D2Game.UNIT.SUnitDmg.DAMAGE_CheckDefenseEvasion", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11391, 2, "nnww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11392, "D2Game.UNIT.SUnitDmg.DAMAGE_CheckBlockAndEvasion", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11392, 2, "npwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11393, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyAreaOfEffectDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11393, 2, "npwnnnpnnpn", "SGAMEDATA|D2UnitStrc|D2DamageStrc|pfnAoEDamageFilter"),
-    D2LUA_OV(11394, "D2Game.UNIT.SUnitDmg.DAMAGE_AddSkillBonusDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11394, 2, "vwnnp", "D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(11395, "D2Game.UNIT.SUnitDmg.SKILL_CalculateDamageForEvent", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11395, 2, "vpwwnnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(11396, "D2Game.UNIT.SUnitDmg.EXPERIENCE_ApplyLevelDiffPenaulty", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11396, 2, "nnnn", ""),
-    D2LUA_OV(11397, "D2Game.UNIT.SUnitDmg.DAMAGE_SafeShiftMultiply", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11397, 2, "nnnn", ""),
-    D2LUA_OV(11398, "D2Game.UNIT.SUnitDmg.XP_ApplyLevelExpRatio", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11398, 2, "nnn", ""),
-    D2LUA_OV(11399, "D2Game.UNIT.SUnitDmg.CALC_Experience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11399, 2, "npnwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11400, "D2Game.UNIT.SUnitDmg.SERVER_CalculateExperienceForUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11400, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11401, "D2Game.UNIT.SUnitDmg.SERVER_PlayerUpdateExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11401, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11402, "D2Game.UNIT.SUnitDmg.ExperienceLoopOverPlayers", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11402, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2PartyExperienceStrc"),
-    D2LUA_OV(11403, "D2Game.UNIT.SUnitDmg.SERVER_PartyShareExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11403, 2, "vpwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11404, "D2Game.UNIT.SUnitDmg.SERVER_GetOwnerFromMonsterUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11404, 2, "wpww", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11405, "D2Game.UNIT.SUnitDmg.SERVER_SEND_MercExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11405, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11406, "D2Game.UNIT.SUnitDmg.SERVER_KillExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11406, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11407, "D2Game.UNIT.SUnitDmg.DAMAGE_AwardKillExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11407, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11408, "D2Game.UNIT.SUnitDmg.DAMAGE_SetUnitToLevel", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11408, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11409, "D2Game.UNIT.SUnitDmg.DAMAGE_CalculateHitCheck", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11409, 2, "npwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11342, "D2Game.UNIT.SUnitDmg.DAMAGE_CheckMonsterTypeVsMonsterType", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11342, 2, "nnn", ""),
+    D2LUA_OV(11343, "D2Game.UNIT.SUnitDmg.DAMAGE_RollPhysicalDamageRange", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11343, 2, "nnwnnnn", "D2UnitStrc"),
+    D2LUA_OV(11344, "D2Game.UNIT.SUnitDmg.DAMAGE_RollElementalDamageWithBonus", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11344, 2, "nnnnnnwn", "D2UnitStrc"),
+    D2LUA_OV_REFUSED(11345, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyLifeDamage", D2LuaOv::EntryOfBytes(&::D2Game::UNIT::SUnitDmg::d2lua_ov_11345, sizeof(::D2Game::UNIT::SUnitDmg::d2lua_ov_11345), std::is_member_function_pointer<decltype(::D2Game::UNIT::SUnitDmg::d2lua_ov_11345)>::value), 2, "vwn", 3),
+    D2LUA_OV(11346, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyHealingToUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11346, 2, "nnw", "D2UnitStrc"),
+    D2LUA_OV(11347, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyManaToUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11347, 2, "nnw", "D2UnitStrc"),
+    D2LUA_OV(11348, "D2Game.UNIT.SUnitDmg.DAMAGE_DrainManaFromUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11348, 2, "nnw", "D2UnitStrc"),
+    D2LUA_OV(11349, "D2Game.UNIT.SUnitDmg.DAMAGE_DrainStaminaFromUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11349, 2, "nnw", "D2UnitStrc"),
+    D2LUA_OV(11350, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyStun", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11350, 2, "vwnw", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11351, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyPoison", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11351, 2, "vwwnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11352, "D2Game.UNIT.SUnitDmg.DAMAGE_OnColdExpire", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11352, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(11353, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyBurning", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11353, 2, "vwwnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11354, "D2Game.UNIT.SUnitDmg.DAMAGE_GetMonsterColdEffect", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11354, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11355, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyCold", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11355, 2, "vwnw", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11356, "D2Game.UNIT.SUnitDmg.SUNITDMG_StatExpireCallback_ResumeAI", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11356, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(11357, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyFreeze", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11357, 2, "vwnw", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11358, "D2Game.UNIT.SUnitDmg.DAMAGE_CalculatePhysicalDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11358, 2, "nwnwnnnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11359, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyDemonBonus", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11359, 2, "vwwp", "D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(11360, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyUndeadBonusDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11360, 2, "vpww", "D2DamageStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11361, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyMonsterTypeBonusDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11361, 2, "vwpw", "D2UnitStrc|D2DamageStrc|D2UnitStrc"),
+    D2LUA_OV_REFUSED(11362, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyTargetArmorClassReduction", D2LuaOv::EntryOfBytes(&::D2Game::UNIT::SUnitDmg::d2lua_ov_11362, sizeof(::D2Game::UNIT::SUnitDmg::d2lua_ov_11362), std::is_member_function_pointer<decltype(::D2Game::UNIT::SUnitDmg::d2lua_ov_11362)>::value), 2, "vww", 3),
+    D2LUA_OV(11363, "D2Game.UNIT.SUnitDmg.DAMAGE_CalculateOffensiveDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11363, 2, "vpwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(11364, "D2Game.UNIT.SUnitDmg.DAMAGE_CalculateResistance", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11364, 2, "npp", "D2ResistTableEntry|D2DamageContext"),
+    D2LUA_OV(11365, "D2Game.UNIT.SUnitDmg.DAMAGE_AbsorbDamageByPercent", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11365, 2, "nppn", "D2DamageContext|D2ResistTableEntry"),
+    D2LUA_OV(11366, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyElementalDamageWithResist", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11366, 2, "npnp", "D2DamageContext|D2ResistTableEntry"),
+    D2LUA_OV(11367, "D2Game.UNIT.SUnitDmg.DAMAGE_CalculateExperienceMultiplier", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11367, 2, "np", "D2DamageContext"),
+    D2LUA_OV(11368, "D2Game.UNIT.SUnitDmg.DAMAGE_ProcessFreezeAndPoisonImmunity", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11368, 2, "vp", "D2DamageContext"),
+    D2LUA_OV(11369, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyDefensiveReduction", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11369, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(11370, "D2Game.UNIT.SUnitDmg.DAMAGE_GetMonsterDrainEffectiveness", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11370, 2, "nwp", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(11371, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyLifeAndManaLeech", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11371, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(11372, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyDamageToUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11372, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(11373, "D2Game.UNIT.SUnitDmg.FreeCombat", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11373, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11374, "D2Game.UNIT.SUnitDmg.DAMAGE_RemoveDamageListEntry", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11374, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11375, "D2Game.UNIT.SUnitDmg.DAMAGE_AddDamageListEntry", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11375, 2, "vppww", "SGAMEDATA|D2DamageStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11376, "D2Game.UNIT.SUnitDmg.DAMAGE_ShouldSkipHitRecovery", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11376, 2, "nwpn", "D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(11377, "D2Game.UNIT.SUnitDmg.DAMAGE_RemoveObjectAtSameCoords", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11377, 2, "vnw", "D2UnitStrc"),
+    D2LUA_OV(11378, "D2Game.UNIT.SUnitDmg.SERVER_KillMonster", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11378, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11379, "D2Game.UNIT.SUnitDmg.DAMAGE_GetElementalDamageTypeFlags", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11379, 2, "nnp", "D2DamageStrc"),
+    D2LUA_OV(11380, "D2Game.UNIT.SUnitDmg.DAMAGE_SetDefaultHitClass", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11380, 2, "vwp", "D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(11381, "D2Game.UNIT.SUnitDmg.DAMAGE_SetElementalHitClass", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11381, 2, "vp", "D2DamageStrc"),
+    D2LUA_OV(11382, "D2Game.UNIT.SUnitDmg.SERVER_GetHitCalculation", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11382, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(11383, "D2Game.UNIT.SUnitDmg.DAMAGE_ReduceEquipmentDurability", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11383, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11384, "D2Game.UNIT.SUnitDmg.DAMAGE_ProcessCombatQueueEntry", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11384, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11385, "D2Game.UNIT.SUnitDmg.DAMAGE_FindCombatEntry", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11385, 2, "pww", "D2DamageStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11386, "D2Game.UNIT.SUnitDmg.DAMAGE_RollMinMaxDamageRange", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11386, 2, "nwpp", "D2UnitStrc|uint32_t|uint32_t"),
+    D2LUA_OV(11387, "D2Game.UNIT.SUnitDmg.DAMAGE_CheckPreventHealAndSetState", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11387, 2, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11388, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyIgnoreAndFractionalAC", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11388, 2, "vppww", "int|int|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11389, "D2Game.UNIT.SUnitDmg.DAMAGE_RollAttackHit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11389, 2, "nwwnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11390, "D2Game.UNIT.SUnitDmg.DAMAGE_CalculateAndApplyDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11390, 2, "vpwwpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(11391, "D2Game.UNIT.SUnitDmg.DAMAGE_GetPassiveWeaponBlock", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11391, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(11392, "D2Game.UNIT.SUnitDmg.DAMAGE_CheckDefenseEvasion", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11392, 2, "nnww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11393, "D2Game.UNIT.SUnitDmg.DAMAGE_CheckBlockAndEvasion", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11393, 2, "npwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11394, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyAreaOfEffectDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11394, 2, "npwnnnpnnpn", "SGAMEDATA|D2UnitStrc|D2DamageStrc|pfnAoEDamageFilter"),
+    D2LUA_OV(11395, "D2Game.UNIT.SUnitDmg.DAMAGE_AddSkillBonusDamage", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11395, 2, "vwnnp", "D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(11396, "D2Game.UNIT.SUnitDmg.SKILL_CalculateDamageForEvent", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11396, 2, "vpwwnnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(11397, "D2Game.UNIT.SUnitDmg.EXPERIENCE_ApplyLevelDiffPenaulty", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11397, 2, "nnnn", ""),
+    D2LUA_OV(11398, "D2Game.UNIT.SUnitDmg.DAMAGE_SafeShiftMultiply", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11398, 2, "nnnn", ""),
+    D2LUA_OV(11399, "D2Game.UNIT.SUnitDmg.XP_ApplyLevelExpRatio", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11399, 2, "nnn", ""),
+    D2LUA_OV(11400, "D2Game.UNIT.SUnitDmg.CALC_Experience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11400, 2, "npnwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11401, "D2Game.UNIT.SUnitDmg.SERVER_CalculateExperienceForUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11401, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11402, "D2Game.UNIT.SUnitDmg.SERVER_PlayerUpdateExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11402, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11403, "D2Game.UNIT.SUnitDmg.ExperienceLoopOverPlayers", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11403, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2PartyExperienceStrc"),
+    D2LUA_OV(11404, "D2Game.UNIT.SUnitDmg.SERVER_PartyShareExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11404, 2, "vpwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11405, "D2Game.UNIT.SUnitDmg.SERVER_GetOwnerFromMonsterUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11405, 2, "wpww", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11406, "D2Game.UNIT.SUnitDmg.SERVER_SEND_MercExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11406, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11407, "D2Game.UNIT.SUnitDmg.SERVER_KillExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11407, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11408, "D2Game.UNIT.SUnitDmg.DAMAGE_AwardKillExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11408, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11409, "D2Game.UNIT.SUnitDmg.DAMAGE_SetUnitToLevel", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11409, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11410, "D2Game.UNIT.SUnitDmg.DAMAGE_CalculateHitCheck", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11410, 2, "npwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Unit_SUnitDmg = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

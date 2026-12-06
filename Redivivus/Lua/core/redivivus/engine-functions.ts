@@ -8107,6 +8107,7 @@ export interface NS_D2Direct3D_Renderer<T extends Tier> {
     readonly "RENDERER_D3D_InitializeTexturePools": EngineFunction<(this: void) => void>;
     readonly "RENDERER_D3D_IsPerspectiveEnabled": EngineFunction<(this: void) => number>;
     readonly "RENDERER_D3D_IsShadowBlendingEnabled": EngineFunction<(this: void) => number>;
+    readonly "RENDERER_D3D_IsSpriteOffscreen": EngineFunction<(this: void, pSpriteInfo: P<T, "D2D3DSpriteInfoStrc"> | undefined, nPosX: number, nPosY: number) => number>;
     readonly "RENDERER_D3D_PresentSmackerFrame": EngineFunction<(this: void) => void>;
     readonly "RENDERER_D3D_ReleaseDevice": EngineFunction<(this: void) => void>;
     readonly "RENDERER_D3D_ReleaseFontTextures": EngineFunction<(this: void) => void>;
@@ -12855,6 +12856,7 @@ export interface NS_D2Glide_Renderer_Glide<T extends Tier> {
     readonly "RENDERER_GLIDE_InitWindow": EngineFunction<(this: void, nParam: number, hWnd: P<T, "HWND"> | undefined) => number>;
     readonly "RENDERER_GLIDE_IsPerspectiveEnabled": EngineFunction<(this: void) => number>;
     readonly "RENDERER_GLIDE_IsPerspectiveMode": EngineFunction<(this: void) => number>;
+    readonly "RENDERER_GLIDE_IsSpriteOffscreen": EngineFunction<(this: void, pTexInfo: P<T, "GlideTexInfoStrc"> | undefined, nPosX: number, nPosY: number) => number>;
     readonly "RENDERER_GLIDE_LoadLibrarySymbols": EngineFunction<(this: void) => number>;
     readonly "RENDERER_GLIDE_LoadLibrarySymbols_HaltTail": EngineFunction<(this: void, nLine: number) => void>;
     readonly "RENDERER_GLIDE_RoundUpToTextureSize": EngineFunction<(this: void, nSize: number) => number>;
