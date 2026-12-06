@@ -4,78 +4,78 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1689 = &FreeRosterPet; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1690 = &Unreferenced_00478a90; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1691 = &ROSTERPETS_RemoveRosterPetsBySkillID; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1692 = &AddRosterPet; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1693 = &AddRosterPetMerc; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1694 = &RemoveRosterPet; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1695 = &ROSTER_GetPetOwnerRelation; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1696 = &ROSTER_GetPetOwnershipRelation; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1697 = static_cast<D2RosterPetSeedStrc * (__fastcall *)(int32_t)>(&GetSeed); }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1698 = &ROSTER_AreUnitsHostile; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1699 = &CountRostersForUnitFilterBySkill; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1700 = &GetRosterPetGUID; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1701 = &CheckIfUnitHasRosterPet; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1702 = &ROSTER_UpdateHostileColors; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1703 = &UpdateLifeAndArea; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1704 = &GetRosterPerHPPercent; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1705 = &ROSTERPETS_GetPetData; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1706 = &Unreferenced_004790f0; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1707 = &GetRosterClass; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1708 = &GetRosterOwnerGUID; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1709 = static_cast<int32_t (__fastcall *)(int32_t)>(&GetSkillId); }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1710 = &ROSTER_IsUnitHostileToPlayer; }
-namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1711 = &ROSTER_UpdateMercHostileColors; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1690 = &FreeRosterPet; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1691 = &Unreferenced_00478a90; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1692 = &ROSTERPETS_RemoveRosterPetsBySkillID; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1693 = &AddRosterPet; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1694 = &AddRosterPetMerc; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1695 = &RemoveRosterPet; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1696 = &ROSTER_GetPetOwnerRelation; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1697 = &ROSTER_GetPetOwnershipRelation; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1698 = static_cast<D2RosterPetSeedStrc * (__fastcall *)(int32_t)>(&GetSeed); }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1699 = &ROSTER_AreUnitsHostile; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1700 = &CountRostersForUnitFilterBySkill; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1701 = &GetRosterPetGUID; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1702 = &CheckIfUnitHasRosterPet; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1703 = &ROSTER_UpdateHostileColors; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1704 = &UpdateLifeAndArea; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1705 = &GetRosterPerHPPercent; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1706 = &ROSTERPETS_GetPetData; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1707 = &Unreferenced_004790f0; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1708 = &GetRosterClass; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1709 = &GetRosterOwnerGUID; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1710 = static_cast<int32_t (__fastcall *)(int32_t)>(&GetSkillId); }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1711 = &ROSTER_IsUnitHostileToPlayer; }
+namespace D2Client::GAME::RosterPets { constexpr auto d2lua_ov_1712 = &ROSTER_UpdateMercHostileColors; }
 
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.FreeRosterPet", ::D2Client::GAME::RosterPets::d2lua_ov_1689, "v");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.Unreferenced_00478a90", ::D2Client::GAME::RosterPets::d2lua_ov_1690, "pn");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.ROSTERPETS_RemoveRosterPetsBySkillID", ::D2Client::GAME::RosterPets::d2lua_ov_1691, "vn");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.AddRosterPet", ::D2Client::GAME::RosterPets::d2lua_ov_1692, "vnnnn");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.AddRosterPetMerc", ::D2Client::GAME::RosterPets::d2lua_ov_1693, "vnnnnp");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.RemoveRosterPet", ::D2Client::GAME::RosterPets::d2lua_ov_1694, "vn");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.ROSTER_GetPetOwnerRelation", ::D2Client::GAME::RosterPets::d2lua_ov_1695, "nn");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.ROSTER_GetPetOwnershipRelation", ::D2Client::GAME::RosterPets::d2lua_ov_1696, "nn");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.GetSeed", ::D2Client::GAME::RosterPets::d2lua_ov_1697, "pn");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.ROSTER_AreUnitsHostile", ::D2Client::GAME::RosterPets::d2lua_ov_1698, "nww");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.CountRostersForUnitFilterBySkill", ::D2Client::GAME::RosterPets::d2lua_ov_1699, "nwn");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.GetRosterPetGUID", ::D2Client::GAME::RosterPets::d2lua_ov_1700, "nwnn");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.CheckIfUnitHasRosterPet", ::D2Client::GAME::RosterPets::d2lua_ov_1701, "nw");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.ROSTER_UpdateHostileColors", ::D2Client::GAME::RosterPets::d2lua_ov_1702, "v");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.UpdateLifeAndArea", ::D2Client::GAME::RosterPets::d2lua_ov_1703, "vnnn");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.GetRosterPerHPPercent", ::D2Client::GAME::RosterPets::d2lua_ov_1704, "nn");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.ROSTERPETS_GetPetData", ::D2Client::GAME::RosterPets::d2lua_ov_1705, "vnpp");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.Unreferenced_004790f0", ::D2Client::GAME::RosterPets::d2lua_ov_1706, "nn");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.GetRosterClass", ::D2Client::GAME::RosterPets::d2lua_ov_1707, "nn");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.GetRosterOwnerGUID", ::D2Client::GAME::RosterPets::d2lua_ov_1708, "nn");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.GetSkillId", ::D2Client::GAME::RosterPets::d2lua_ov_1709, "nn");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.ROSTER_IsUnitHostileToPlayer", ::D2Client::GAME::RosterPets::d2lua_ov_1710, "nw");
-D2LUA_OV_CHECK("D2Client.GAME.RosterPets.ROSTER_UpdateMercHostileColors", ::D2Client::GAME::RosterPets::d2lua_ov_1711, "vn");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.FreeRosterPet", ::D2Client::GAME::RosterPets::d2lua_ov_1690, "v");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.Unreferenced_00478a90", ::D2Client::GAME::RosterPets::d2lua_ov_1691, "pn");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.ROSTERPETS_RemoveRosterPetsBySkillID", ::D2Client::GAME::RosterPets::d2lua_ov_1692, "vn");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.AddRosterPet", ::D2Client::GAME::RosterPets::d2lua_ov_1693, "vnnnn");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.AddRosterPetMerc", ::D2Client::GAME::RosterPets::d2lua_ov_1694, "vnnnnp");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.RemoveRosterPet", ::D2Client::GAME::RosterPets::d2lua_ov_1695, "vn");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.ROSTER_GetPetOwnerRelation", ::D2Client::GAME::RosterPets::d2lua_ov_1696, "nn");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.ROSTER_GetPetOwnershipRelation", ::D2Client::GAME::RosterPets::d2lua_ov_1697, "nn");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.GetSeed", ::D2Client::GAME::RosterPets::d2lua_ov_1698, "pn");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.ROSTER_AreUnitsHostile", ::D2Client::GAME::RosterPets::d2lua_ov_1699, "nww");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.CountRostersForUnitFilterBySkill", ::D2Client::GAME::RosterPets::d2lua_ov_1700, "nwn");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.GetRosterPetGUID", ::D2Client::GAME::RosterPets::d2lua_ov_1701, "nwnn");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.CheckIfUnitHasRosterPet", ::D2Client::GAME::RosterPets::d2lua_ov_1702, "nw");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.ROSTER_UpdateHostileColors", ::D2Client::GAME::RosterPets::d2lua_ov_1703, "v");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.UpdateLifeAndArea", ::D2Client::GAME::RosterPets::d2lua_ov_1704, "vnnn");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.GetRosterPerHPPercent", ::D2Client::GAME::RosterPets::d2lua_ov_1705, "nn");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.ROSTERPETS_GetPetData", ::D2Client::GAME::RosterPets::d2lua_ov_1706, "vnpp");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.Unreferenced_004790f0", ::D2Client::GAME::RosterPets::d2lua_ov_1707, "nn");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.GetRosterClass", ::D2Client::GAME::RosterPets::d2lua_ov_1708, "nn");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.GetRosterOwnerGUID", ::D2Client::GAME::RosterPets::d2lua_ov_1709, "nn");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.GetSkillId", ::D2Client::GAME::RosterPets::d2lua_ov_1710, "nn");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.ROSTER_IsUnitHostileToPlayer", ::D2Client::GAME::RosterPets::d2lua_ov_1711, "nw");
+D2LUA_OV_CHECK("D2Client.GAME.RosterPets.ROSTER_UpdateMercHostileColors", ::D2Client::GAME::RosterPets::d2lua_ov_1712, "vn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1689, "D2Client.GAME.RosterPets.FreeRosterPet", ::D2Client::GAME::RosterPets::d2lua_ov_1689, 4, "v", ""),
-    D2LUA_OV(1690, "D2Client.GAME.RosterPets.Unreferenced_00478a90", ::D2Client::GAME::RosterPets::d2lua_ov_1690, 4, "pn", "D2RosterPetStrc"),
-    D2LUA_OV(1691, "D2Client.GAME.RosterPets.ROSTERPETS_RemoveRosterPetsBySkillID", ::D2Client::GAME::RosterPets::d2lua_ov_1691, 4, "vn", ""),
-    D2LUA_OV(1692, "D2Client.GAME.RosterPets.AddRosterPet", ::D2Client::GAME::RosterPets::d2lua_ov_1692, 4, "vnnnn", ""),
-    D2LUA_OV(1693, "D2Client.GAME.RosterPets.AddRosterPetMerc", ::D2Client::GAME::RosterPets::d2lua_ov_1693, 4, "vnnnnp", "D2RosterMercArg"),
-    D2LUA_OV(1694, "D2Client.GAME.RosterPets.RemoveRosterPet", ::D2Client::GAME::RosterPets::d2lua_ov_1694, 4, "vn", ""),
-    D2LUA_OV(1695, "D2Client.GAME.RosterPets.ROSTER_GetPetOwnerRelation", ::D2Client::GAME::RosterPets::d2lua_ov_1695, 4, "nn", ""),
-    D2LUA_OV(1696, "D2Client.GAME.RosterPets.ROSTER_GetPetOwnershipRelation", ::D2Client::GAME::RosterPets::d2lua_ov_1696, 4, "nn", ""),
-    D2LUA_OV(1697, "D2Client.GAME.RosterPets.GetSeed", ::D2Client::GAME::RosterPets::d2lua_ov_1697, 4, "pn", "D2RosterPetSeedStrc"),
-    D2LUA_OV(1698, "D2Client.GAME.RosterPets.ROSTER_AreUnitsHostile", ::D2Client::GAME::RosterPets::d2lua_ov_1698, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(1699, "D2Client.GAME.RosterPets.CountRostersForUnitFilterBySkill", ::D2Client::GAME::RosterPets::d2lua_ov_1699, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(1700, "D2Client.GAME.RosterPets.GetRosterPetGUID", ::D2Client::GAME::RosterPets::d2lua_ov_1700, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(1701, "D2Client.GAME.RosterPets.CheckIfUnitHasRosterPet", ::D2Client::GAME::RosterPets::d2lua_ov_1701, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1702, "D2Client.GAME.RosterPets.ROSTER_UpdateHostileColors", ::D2Client::GAME::RosterPets::d2lua_ov_1702, 4, "v", ""),
-    D2LUA_OV(1703, "D2Client.GAME.RosterPets.UpdateLifeAndArea", ::D2Client::GAME::RosterPets::d2lua_ov_1703, 4, "vnnn", ""),
-    D2LUA_OV(1704, "D2Client.GAME.RosterPets.GetRosterPerHPPercent", ::D2Client::GAME::RosterPets::d2lua_ov_1704, 4, "nn", ""),
-    D2LUA_OV(1705, "D2Client.GAME.RosterPets.ROSTERPETS_GetPetData", ::D2Client::GAME::RosterPets::d2lua_ov_1705, 4, "vnpp", "int|int"),
-    D2LUA_OV(1706, "D2Client.GAME.RosterPets.Unreferenced_004790f0", ::D2Client::GAME::RosterPets::d2lua_ov_1706, 4, "nn", ""),
-    D2LUA_OV(1707, "D2Client.GAME.RosterPets.GetRosterClass", ::D2Client::GAME::RosterPets::d2lua_ov_1707, 4, "nn", ""),
-    D2LUA_OV(1708, "D2Client.GAME.RosterPets.GetRosterOwnerGUID", ::D2Client::GAME::RosterPets::d2lua_ov_1708, 4, "nn", ""),
-    D2LUA_OV(1709, "D2Client.GAME.RosterPets.GetSkillId", ::D2Client::GAME::RosterPets::d2lua_ov_1709, 4, "nn", ""),
-    D2LUA_OV(1710, "D2Client.GAME.RosterPets.ROSTER_IsUnitHostileToPlayer", ::D2Client::GAME::RosterPets::d2lua_ov_1710, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1711, "D2Client.GAME.RosterPets.ROSTER_UpdateMercHostileColors", ::D2Client::GAME::RosterPets::d2lua_ov_1711, 4, "vn", ""),
+    D2LUA_OV(1690, "D2Client.GAME.RosterPets.FreeRosterPet", ::D2Client::GAME::RosterPets::d2lua_ov_1690, 4, "v", ""),
+    D2LUA_OV(1691, "D2Client.GAME.RosterPets.Unreferenced_00478a90", ::D2Client::GAME::RosterPets::d2lua_ov_1691, 4, "pn", "D2RosterPetStrc"),
+    D2LUA_OV(1692, "D2Client.GAME.RosterPets.ROSTERPETS_RemoveRosterPetsBySkillID", ::D2Client::GAME::RosterPets::d2lua_ov_1692, 4, "vn", ""),
+    D2LUA_OV(1693, "D2Client.GAME.RosterPets.AddRosterPet", ::D2Client::GAME::RosterPets::d2lua_ov_1693, 4, "vnnnn", ""),
+    D2LUA_OV(1694, "D2Client.GAME.RosterPets.AddRosterPetMerc", ::D2Client::GAME::RosterPets::d2lua_ov_1694, 4, "vnnnnp", "D2RosterMercArg"),
+    D2LUA_OV(1695, "D2Client.GAME.RosterPets.RemoveRosterPet", ::D2Client::GAME::RosterPets::d2lua_ov_1695, 4, "vn", ""),
+    D2LUA_OV(1696, "D2Client.GAME.RosterPets.ROSTER_GetPetOwnerRelation", ::D2Client::GAME::RosterPets::d2lua_ov_1696, 4, "nn", ""),
+    D2LUA_OV(1697, "D2Client.GAME.RosterPets.ROSTER_GetPetOwnershipRelation", ::D2Client::GAME::RosterPets::d2lua_ov_1697, 4, "nn", ""),
+    D2LUA_OV(1698, "D2Client.GAME.RosterPets.GetSeed", ::D2Client::GAME::RosterPets::d2lua_ov_1698, 4, "pn", "D2RosterPetSeedStrc"),
+    D2LUA_OV(1699, "D2Client.GAME.RosterPets.ROSTER_AreUnitsHostile", ::D2Client::GAME::RosterPets::d2lua_ov_1699, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(1700, "D2Client.GAME.RosterPets.CountRostersForUnitFilterBySkill", ::D2Client::GAME::RosterPets::d2lua_ov_1700, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(1701, "D2Client.GAME.RosterPets.GetRosterPetGUID", ::D2Client::GAME::RosterPets::d2lua_ov_1701, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(1702, "D2Client.GAME.RosterPets.CheckIfUnitHasRosterPet", ::D2Client::GAME::RosterPets::d2lua_ov_1702, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1703, "D2Client.GAME.RosterPets.ROSTER_UpdateHostileColors", ::D2Client::GAME::RosterPets::d2lua_ov_1703, 4, "v", ""),
+    D2LUA_OV(1704, "D2Client.GAME.RosterPets.UpdateLifeAndArea", ::D2Client::GAME::RosterPets::d2lua_ov_1704, 4, "vnnn", ""),
+    D2LUA_OV(1705, "D2Client.GAME.RosterPets.GetRosterPerHPPercent", ::D2Client::GAME::RosterPets::d2lua_ov_1705, 4, "nn", ""),
+    D2LUA_OV(1706, "D2Client.GAME.RosterPets.ROSTERPETS_GetPetData", ::D2Client::GAME::RosterPets::d2lua_ov_1706, 4, "vnpp", "int|int"),
+    D2LUA_OV(1707, "D2Client.GAME.RosterPets.Unreferenced_004790f0", ::D2Client::GAME::RosterPets::d2lua_ov_1707, 4, "nn", ""),
+    D2LUA_OV(1708, "D2Client.GAME.RosterPets.GetRosterClass", ::D2Client::GAME::RosterPets::d2lua_ov_1708, 4, "nn", ""),
+    D2LUA_OV(1709, "D2Client.GAME.RosterPets.GetRosterOwnerGUID", ::D2Client::GAME::RosterPets::d2lua_ov_1709, 4, "nn", ""),
+    D2LUA_OV(1710, "D2Client.GAME.RosterPets.GetSkillId", ::D2Client::GAME::RosterPets::d2lua_ov_1710, 4, "nn", ""),
+    D2LUA_OV(1711, "D2Client.GAME.RosterPets.ROSTER_IsUnitHostileToPlayer", ::D2Client::GAME::RosterPets::d2lua_ov_1711, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1712, "D2Client.GAME.RosterPets.ROSTER_UpdateMercHostileColors", ::D2Client::GAME::RosterPets::d2lua_ov_1712, 4, "vn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Game_RosterPets = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

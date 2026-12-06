@@ -401,44 +401,30 @@ char * __thiscall FindKey(D2BNetGatewayAccessStr * pGatewayAccess, char * szText
 
 // 1.14d mac: 00054d3a
 void __thiscall PickClosestZone(D2BNetGatewayAccessStr * pThis, int32_t nGmtMinutes) {
-    long int nGmtOffset;
-    int nGmtAbsDiff;
-    uint32_t nDiffSign;
     /* 0x118580  15  ?PickClosestZone@BNGatewayAccess@@AAEXH@Z */ Bnet::BNET_LogIndent(2, 4);
-    int nMinutes = nGmtMinutes % 0x3c;
-    Bnet::BnetLog_WriteLine("Find gateway closest to %02d.%02d", nGmtMinutes / 0x3c, nMinutes);
+    Bnet::BnetLog_WriteLine("Find gateway closest to %02d.%02d", nGmtMinutes / 60, nGmtMinutes % 60);
     int nBestGatewayIdx = 1;
     int nBestDiff = 0x564;
-    int nCurGatewayIdx = 1;
-    if (0 < pThis->nGatewayCount) {
-      uint32_t nDiff;
-      do {
-        nGmtOffset = GMT(pThis, nCurGatewayIdx);
-        nDiff = nGmtOffset * 0x3c - nGmtMinutes;
-        nDiffSign = (int)nDiff >> 0x1f;
-        nGmtAbsDiff = (nDiff ^ nDiffSign) - nDiffSign;
-        if (nGmtAbsDiff < nBestDiff) {
-          nBestGatewayIdx = nCurGatewayIdx;
-          nBestDiff = nGmtAbsDiff;
-        }
-
-        nCurGatewayIdx++;
-      } while (nCurGatewayIdx <= pThis->nGatewayCount);
+    for (int nGatewayIdx = 1; nGatewayIdx <= pThis->nGatewayCount; ++nGatewayIdx) {
+      int nDiff = abs(GMT(pThis, nGatewayIdx) * 60 - nGmtMinutes);
+      if (nDiff < nBestDiff) {
+        nBestGatewayIdx = nGatewayIdx;
+        nBestDiff = nDiff;
+      }
     }
 
-    nGmtOffset = GMT(pThis, nBestGatewayIdx);
-    char* szBestEntry = Nth(pThis, nBestGatewayIdx);
-    Bnet::BnetLog_WriteLine("Gateway %d (%s at GMT %02d) is closest to %02d.%02d", nBestGatewayIdx, szBestEntry, nGmtOffset, nGmtMinutes / 0x3c, nMinutes);
+    const int nBestGmt = GMT(pThis, nBestGatewayIdx);
+    const char* szBestEntry = Nth(pThis, nBestGatewayIdx);
+    Bnet::BnetLog_WriteLine("Gateway %d (%s at GMT %02d) is closest to %02d.%02d", nBestGatewayIdx, szBestEntry, nBestGmt, nGmtMinutes / 60, nGmtMinutes % 60);
     Bnet::BNET_LogIndent(2, -4);
-    if (!(pThis->pGatewayData && nBestGatewayIdx >= 1 && nBestGatewayIdx <= pThis->nGatewayCount)) {
-      return;
-    }
-    if (nBestGatewayIdx > 99) {
-      nBestGatewayIdx = 99;
-    }
+    if (pThis->pGatewayData && nBestGatewayIdx >= 1 && nBestGatewayIdx <= pThis->nGatewayCount) {
+      if (nBestGatewayIdx > 99) {
+        nBestGatewayIdx = 99;
+      }
 
-    pThis->nCurGatewayIdx = nBestGatewayIdx;
-    pThis->bDirty = 1;
+      pThis->nCurGatewayIdx = nBestGatewayIdx;
+      pThis->bDirty = 1;
+    }
 }
 
 // BNGatewayAccess::Load — Battle.net gateway-list loader. Asserts (ERROR_Halt, line 0x6c) when the registry gateway list isn't a 3n+1 entry count (missing/contended registry in a shared wineprefix).

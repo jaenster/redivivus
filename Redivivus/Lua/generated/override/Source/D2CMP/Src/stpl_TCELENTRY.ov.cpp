@@ -4,36 +4,36 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-constexpr auto d2lua_ov_848 = static_cast<TSLink<::TCELENTRY>* (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)(::TCELENTRY *)>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Link);
-constexpr auto d2lua_ov_849 = static_cast<void (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)(::TCELENTRY *, uint32_t, ::TCELENTRY *)>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::LinkNode);
-constexpr auto d2lua_ov_850 = static_cast<::TCELENTRY * (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)(::TCELENTRY *)>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Next);
-constexpr auto d2lua_ov_851 = static_cast<void (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)(::TCELENTRY *)>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::UnlinkNode);
-constexpr auto d2lua_ov_852 = static_cast<::TCELENTRY * (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)(::TCELENTRY *)>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::RawNext);
-constexpr auto d2lua_ov_853 = static_cast<void (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)()>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::UnlinkAll);
-constexpr auto d2lua_ov_854 = static_cast<void (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)()>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Destructor);
-constexpr auto d2lua_ov_855 = static_cast<TSList<::TCELENTRY, TSGetLink<TCELENTRY>>* (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)(TSList<::TCELENTRY, TSGetLink<TCELENTRY>>*)>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::CopyConstructor);
-constexpr auto d2lua_ov_856 = static_cast<::TCELENTRY * (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)(uint32_t, uint32_t, uint32_t)>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::NewNode);
+constexpr auto d2lua_ov_849 = static_cast<TSLink<::TCELENTRY>* (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)(::TCELENTRY *)>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Link);
+constexpr auto d2lua_ov_850 = static_cast<void (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)(::TCELENTRY *, uint32_t, ::TCELENTRY *)>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::LinkNode);
+constexpr auto d2lua_ov_851 = static_cast<::TCELENTRY * (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)(::TCELENTRY *)>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Next);
+constexpr auto d2lua_ov_852 = static_cast<void (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)(::TCELENTRY *)>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::UnlinkNode);
+constexpr auto d2lua_ov_853 = static_cast<::TCELENTRY * (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)(::TCELENTRY *)>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::RawNext);
+constexpr auto d2lua_ov_854 = static_cast<void (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)()>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::UnlinkAll);
+constexpr auto d2lua_ov_855 = static_cast<void (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)()>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Destructor);
+constexpr auto d2lua_ov_856 = static_cast<TSList<::TCELENTRY, TSGetLink<TCELENTRY>>* (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)(TSList<::TCELENTRY, TSGetLink<TCELENTRY>>*)>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::CopyConstructor);
+constexpr auto d2lua_ov_857 = static_cast<::TCELENTRY * (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)(uint32_t, uint32_t, uint32_t)>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::NewNode);
 
-D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.Link", ::d2lua_ov_848, "ppp");
-D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.LinkNode", ::d2lua_ov_849, "vppnp");
-D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.Next", ::d2lua_ov_850, "ppp");
-D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.UnlinkNode", ::d2lua_ov_851, "vpp");
-D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.RawNext", ::d2lua_ov_852, "ppp");
-D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.UnlinkAll", ::d2lua_ov_853, "vp");
-D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.Destructor", ::d2lua_ov_854, "vp");
-D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.CopyConstructor", ::d2lua_ov_855, "ppp");
-D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.NewNode", ::d2lua_ov_856, "ppnnn");
+D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.Link", ::d2lua_ov_849, "ppp");
+D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.LinkNode", ::d2lua_ov_850, "vppnp");
+D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.Next", ::d2lua_ov_851, "ppp");
+D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.UnlinkNode", ::d2lua_ov_852, "vpp");
+D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.RawNext", ::d2lua_ov_853, "ppp");
+D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.UnlinkAll", ::d2lua_ov_854, "vp");
+D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.Destructor", ::d2lua_ov_855, "vp");
+D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.CopyConstructor", ::d2lua_ov_856, "ppp");
+D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.NewNode", ::d2lua_ov_857, "ppnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(848, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.Link", ::d2lua_ov_848, 6, "ppp", "TSLink_TCELENTRY|TSList_TCELENTRY_TSGetLink_TCELENTRY|TCELENTRY"),
-    D2LUA_OV(849, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.LinkNode", ::d2lua_ov_849, 6, "vppnp", "TSList_TCELENTRY_TSGetLink_TCELENTRY|TCELENTRY|TCELENTRY"),
-    D2LUA_OV(850, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.Next", ::d2lua_ov_850, 6, "ppp", "TCELENTRY|TSList_TCELENTRY_TSGetLink_TCELENTRY|TCELENTRY"),
-    D2LUA_OV(851, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.UnlinkNode", ::d2lua_ov_851, 6, "vpp", "TSList_TCELENTRY_TSGetLink_TCELENTRY|TCELENTRY"),
-    D2LUA_OV(852, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.RawNext", ::d2lua_ov_852, 6, "ppp", "TCELENTRY|TSList_TCELENTRY_TSGetLink_TCELENTRY|TCELENTRY"),
-    D2LUA_OV(853, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.UnlinkAll", ::d2lua_ov_853, 6, "vp", "TSList_TCELENTRY_TSGetLink_TCELENTRY"),
-    D2LUA_OV(854, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.Destructor", ::d2lua_ov_854, 6, "vp", "TSList_TCELENTRY_TSGetLink_TCELENTRY"),
-    D2LUA_OV(855, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.CopyConstructor", ::d2lua_ov_855, 6, "ppp", "TSList_TCELENTRY_TSGetLink_TCELENTRY|TSList_TCELENTRY_TSGetLink_TCELENTRY|TSList_TCELENTRY_TSGetLink_TCELENTRY"),
-    D2LUA_OV(856, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.NewNode", ::d2lua_ov_856, 6, "ppnnn", "TCELENTRY|TSList_TCELENTRY_TSGetLink_TCELENTRY"),
+    D2LUA_OV(849, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.Link", ::d2lua_ov_849, 6, "ppp", "TSLink_TCELENTRY|TSList_TCELENTRY_TSGetLink_TCELENTRY|TCELENTRY"),
+    D2LUA_OV(850, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.LinkNode", ::d2lua_ov_850, 6, "vppnp", "TSList_TCELENTRY_TSGetLink_TCELENTRY|TCELENTRY|TCELENTRY"),
+    D2LUA_OV(851, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.Next", ::d2lua_ov_851, 6, "ppp", "TCELENTRY|TSList_TCELENTRY_TSGetLink_TCELENTRY|TCELENTRY"),
+    D2LUA_OV(852, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.UnlinkNode", ::d2lua_ov_852, 6, "vpp", "TSList_TCELENTRY_TSGetLink_TCELENTRY|TCELENTRY"),
+    D2LUA_OV(853, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.RawNext", ::d2lua_ov_853, 6, "ppp", "TCELENTRY|TSList_TCELENTRY_TSGetLink_TCELENTRY|TCELENTRY"),
+    D2LUA_OV(854, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.UnlinkAll", ::d2lua_ov_854, 6, "vp", "TSList_TCELENTRY_TSGetLink_TCELENTRY"),
+    D2LUA_OV(855, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.Destructor", ::d2lua_ov_855, 6, "vp", "TSList_TCELENTRY_TSGetLink_TCELENTRY"),
+    D2LUA_OV(856, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.CopyConstructor", ::d2lua_ov_856, 6, "ppp", "TSList_TCELENTRY_TSGetLink_TCELENTRY|TSList_TCELENTRY_TSGetLink_TCELENTRY|TSList_TCELENTRY_TSGetLink_TCELENTRY"),
+    D2LUA_OV(857, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.NewNode", ::d2lua_ov_857, 6, "ppnnn", "TCELENTRY|TSList_TCELENTRY_TSGetLink_TCELENTRY"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_stpl_TCELENTRY = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

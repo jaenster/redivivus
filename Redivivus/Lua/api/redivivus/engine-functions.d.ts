@@ -325,7 +325,7 @@ export interface NS_Bnclient_SRP<T extends Tier> {
     readonly "SRP_ClientComputeSharedSecret": EngineFunction<(this: void, pSrp: P<T, "D2Srp"> | undefined, pPrivateKey: P<T, "BigData"> | undefined, ppServerPublic: P<T, "BigData"> | undefined, ppPasswordHash: P<T, "BigData"> | undefined, ppSharedSecret: P<T, "BigData"> | undefined) => number>;
     readonly "SRP_ClientGenerateVerifier": EngineFunction<(this: void, pThis: P<T, "void"> | undefined, szUsername: P<T, "char"> | undefined, szPassword: P<T, "uint32_t"> | undefined, pSaltOut: P<T, "uint32_t"> | undefined, pVerifierOut: P<T, "void"> | undefined) => void>;
     readonly "SRP_ClientKeyExchange": EngineFunction<(this: void, pThis: P<T, "D2Srp"> | undefined, pContext: P<T, "D2SrpCredentialsStrc"> | undefined, pSaltBytes: P<T, "void"> | undefined, pServerPublicBytes: P<T, "void"> | undefined) => number>;
-    readonly "SRP_ClientVerifyAndComputeKey": EngineFunction<(this: void, pThis: P<T, "D2Srp"> | undefined, pContext: P<T, "D2SrpServerSessionStrc"> | undefined, pServerProof: P<T, "uint32_t"> | undefined) => void>;
+    readonly "SRP_ClientVerifyAndComputeKey": EngineFunction<(this: void, pThis: P<T, "D2Srp"> | undefined, pContext: P<T, "D2SrpServerSessionStrc"> | undefined, pServerProof: P<T, "uint32_t"> | undefined) => number>;
     readonly "SRP_ClientVerifyServerProof": EngineFunction<(this: void, pThis: P<T, "D2Srp"> | undefined, pSrpContext: P<T, "D2SrpCredentialsStrc"> | undefined, pServerProof: P<T, "uint8_t"> | undefined) => number>;
     readonly "SRP_ComputeClientProof": EngineFunction<(this: void, pThis: P<T, "D2Srp"> | undefined, szUsername: P<T, "char"> | undefined, pSalt: P<T, "void"> | undefined, pClientPublic: P<T, "void"> | undefined, pServerPublic: P<T, "void"> | undefined, pSessionKey: P<T, "void"> | undefined, pClientProofOut: P<T, "uint8_t"> | undefined) => void>;
     readonly "SRP_ComputeFinalProof": EngineFunction<(this: void, ppSrp: P<T, "D2Srp"> | undefined, pContext: P<T, "D2SrpServerSessionStrc"> | undefined) => void>;
@@ -524,7 +524,7 @@ export interface NS_D2CMP_Draw<T extends Tier> {
     readonly "DRAW_BuildAdditiveBlendTable": EngineFunction<(this: void, pPalette: P<T, "LPPALETTEENTRY"> | undefined) => void>;
     readonly "DRAW_BuildAllPaletteTables": EngineFunction<(this: void, pPaletteEntry: P<T, "tagPALETTEENTRY"> | undefined) => P<T, "LPPALETTEENTRY"> | undefined>;
     readonly "DRAW_BuildAlphaBlendTables": EngineFunction<(this: void, pPalette: P<T, "LPPALETTEENTRY"> | undefined) => void>;
-    readonly "DRAW_BuildBrightenLightnessTable": EngineFunction<(this: void, pHSLPalette: P<T, "D2HSLColorStrc"> | undefined, pPalette: P<T, "LPPALETTEENTRY"> | undefined) => void>;
+    readonly "DRAW_BuildBrightenLightnessTable": EngineFunction<(this: void, pPalette: P<T, "LPPALETTEENTRY"> | undefined, pHSLPalette: P<T, "D2HSLColorStrc"> | undefined) => void>;
     readonly "DRAW_BuildBrightenTable": EngineFunction<(this: void, pPalette: P<T, "LPPALETTEENTRY"> | undefined) => void>;
     readonly "DRAW_BuildColorTintTable": EngineFunction<(this: void, pPalette: P<T, "LPPALETTEENTRY"> | undefined) => void>;
     readonly "DRAW_BuildDarkenTable": EngineFunction<(this: void, pPalette: P<T, "LPPALETTEENTRY"> | undefined) => void>;
@@ -653,6 +653,7 @@ export interface NS_D2CMP_SRC_Codec<T extends Tier> {
     readonly "CODEC_DecompressAllFrames": EngineFunction<(this: void, pdwCompressedData: P<T, "uint32_t"> | undefined, pMemory: P<T, "D2PoolManagerStrc"> | undefined, nReadSize: number, pCelHeader: P<T, "uint8_t"> | undefined, pDecodeState: P<T, "D2CelDecodeStateStrc"> | undefined, nStartFrame: number, nFrameCount: number, pnSize: P<T, "size_t"> | undefined, szFileName: P<T, "char"> | undefined) => P<T, "void"> | undefined>;
     readonly "CODEC_DecompressFrameData": EngineFunction<(this: void, nCodecState: P<T, "D2CodecFrameBoundsStrc"> | undefined, pBitState1: P<T, "D2CodecPixelBufferEntryStrc"> | undefined, nBits1: P<T, "D2CodecBitStateStrc"> | undefined, pBitState2: P<T, "D2CodecBitStateStrc"> | undefined, nBits2: P<T, "D2CodecBitStateStrc"> | undefined, pBitState3: P<T, "D2CodecBitStateStrc"> | undefined, pBitOffsets: P<T, "D2CodecBitStateStrc"> | undefined, ppOutBuffer: P<T, "uint8_t"> | undefined, pBitsRead: P<T, "int"> | undefined) => void>;
     readonly "CODEC_EncodeRLE": EngineFunction<(this: void, pSrcImage: P<T, "D2CodecFrameComponentStrc"> | undefined, pFrameHeader: P<T, "DC6Block"> | undefined, pOutBuf: P<T, "uint8_t"> | undefined) => number>;
+    readonly "CODEC_GetRunBits": EngineFunction<(this: void, pValues: P<T, "uint8_t"> | undefined) => number>;
     readonly "CODEC_InitializeFrameIterator": EngineFunction<(this: void, pFrameBounds: P<T, "D2CodecFrameBoundsStrc"> | undefined) => void>;
     readonly "CODEC_LoadPaletteFromFile": EngineFunction<(this: void, szText: P<T, "char"> | undefined, pCelEntry: P<T, "D2CelFileCacheEntryStrc"> | undefined) => number>;
     readonly "CODEC_ReadBits": EngineFunction<(this: void, pBitState: P<T, "D2CodecBitStateStrc"> | undefined, nNumBits: number) => number>;
@@ -8193,6 +8194,7 @@ export interface NS_D2Direct3D_Renderer<T extends Tier> {
     readonly "RENDERER_D3D_InitializeTexturePools": EngineFunction<(this: void) => void>;
     readonly "RENDERER_D3D_IsPerspectiveEnabled": EngineFunction<(this: void) => number>;
     readonly "RENDERER_D3D_IsShadowBlendingEnabled": EngineFunction<(this: void) => number>;
+    readonly "RENDERER_D3D_IsSpriteOffscreen": EngineFunction<(this: void, pSpriteInfo: P<T, "D2D3DSpriteInfoStrc"> | undefined, nPosX: number, nPosY: number) => number>;
     readonly "RENDERER_D3D_PresentSmackerFrame": EngineFunction<(this: void) => void>;
     readonly "RENDERER_D3D_ReleaseDevice": EngineFunction<(this: void) => void>;
     readonly "RENDERER_D3D_ReleaseFontTextures": EngineFunction<(this: void) => void>;
@@ -12941,6 +12943,7 @@ export interface NS_D2Glide_Renderer_Glide<T extends Tier> {
     readonly "RENDERER_GLIDE_InitWindow": EngineFunction<(this: void, nParam: number, hWnd: P<T, "HWND"> | undefined) => number>;
     readonly "RENDERER_GLIDE_IsPerspectiveEnabled": EngineFunction<(this: void) => number>;
     readonly "RENDERER_GLIDE_IsPerspectiveMode": EngineFunction<(this: void) => number>;
+    readonly "RENDERER_GLIDE_IsSpriteOffscreen": EngineFunction<(this: void, pTexInfo: P<T, "GlideTexInfoStrc"> | undefined, nPosX: number, nPosY: number) => number>;
     readonly "RENDERER_GLIDE_LoadLibrarySymbols": EngineFunction<(this: void) => number>;
     readonly "RENDERER_GLIDE_LoadLibrarySymbols_HaltTail": EngineFunction<(this: void, nLine: number) => void>;
     readonly "RENDERER_GLIDE_RoundUpToTextureSize": EngineFunction<(this: void, nSize: number) => number>;

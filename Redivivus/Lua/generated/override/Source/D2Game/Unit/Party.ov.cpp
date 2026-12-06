@@ -4,75 +4,75 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11173 = &ChangeGoldForPlayer; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11174 = &AllocPartyControl; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11175 = &FreePartyControl; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11176 = &PARTY_UpdateNextPartyId; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11177 = &PARTY_CreateParty; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11178 = &PARTY_FreePartyMembers; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11179 = &PARTY_DisbandParty; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11180 = &FindPartyControlSub; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11181 = &CheckUnitGUIDInAllPartyControlSubs; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11182 = &PARTY_AddUnitToParty; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11183 = &CountPartyControlSubSize; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11184 = &CountAliveUnitsLevelSum; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11185 = &PARTY_CountLivingUnitsCallback; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11186 = &ExecuteFunctionForEveryPartyMember; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11187 = &PARTY_IteratePartyMembersInSameLevel; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11188 = &GoldCalculations; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11189 = &BroadcastAutomapAllyPartyInfo; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11190 = &GetPartyIdFromUnit; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11191 = &PARTY_RemoveUnitFromParty; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11192 = &GetPartiedUnitsLevelSum; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11193 = &PARTY_GetLivingPartyMemberCountInSameLevel; }
-namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11194 = &PARTY_SplitGoldToPartyMembers; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11175 = &ChangeGoldForPlayer; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11176 = &AllocPartyControl; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11177 = &FreePartyControl; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11178 = &PARTY_UpdateNextPartyId; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11179 = &PARTY_CreateParty; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11180 = &PARTY_FreePartyMembers; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11181 = &PARTY_DisbandParty; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11182 = &FindPartyControlSub; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11183 = &CheckUnitGUIDInAllPartyControlSubs; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11184 = &PARTY_AddUnitToParty; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11185 = &CountPartyControlSubSize; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11186 = &CountAliveUnitsLevelSum; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11187 = &PARTY_CountLivingUnitsCallback; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11188 = &ExecuteFunctionForEveryPartyMember; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11189 = &PARTY_IteratePartyMembersInSameLevel; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11190 = &GoldCalculations; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11191 = &BroadcastAutomapAllyPartyInfo; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11192 = &GetPartyIdFromUnit; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11193 = &PARTY_RemoveUnitFromParty; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11194 = &GetPartiedUnitsLevelSum; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11195 = &PARTY_GetLivingPartyMemberCountInSameLevel; }
+namespace D2Game::UNIT::Party { constexpr auto d2lua_ov_11196 = &PARTY_SplitGoldToPartyMembers; }
 
-D2LUA_OV_CHECK("D2Game.UNIT.Party.ChangeGoldForPlayer", ::D2Game::UNIT::Party::d2lua_ov_11173, "vwnn");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.AllocPartyControl", ::D2Game::UNIT::Party::d2lua_ov_11174, "vp");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.FreePartyControl", ::D2Game::UNIT::Party::d2lua_ov_11175, "vp");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_UpdateNextPartyId", ::D2Game::UNIT::Party::d2lua_ov_11176, "np");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_CreateParty", ::D2Game::UNIT::Party::d2lua_ov_11177, "np");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_FreePartyMembers", ::D2Game::UNIT::Party::d2lua_ov_11178, "vpp");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_DisbandParty", ::D2Game::UNIT::Party::d2lua_ov_11179, "vpn");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.FindPartyControlSub", ::D2Game::UNIT::Party::d2lua_ov_11180, "ppn");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.CheckUnitGUIDInAllPartyControlSubs", ::D2Game::UNIT::Party::d2lua_ov_11181, "nnp");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_AddUnitToParty", ::D2Game::UNIT::Party::d2lua_ov_11182, "npnw");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.CountPartyControlSubSize", ::D2Game::UNIT::Party::d2lua_ov_11183, "npn");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.CountAliveUnitsLevelSum", ::D2Game::UNIT::Party::d2lua_ov_11184, "nnwp");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_CountLivingUnitsCallback", ::D2Game::UNIT::Party::d2lua_ov_11185, "vpwp");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.ExecuteFunctionForEveryPartyMember", ::D2Game::UNIT::Party::d2lua_ov_11186, "vpnpp");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_IteratePartyMembersInSameLevel", ::D2Game::UNIT::Party::d2lua_ov_11187, "vpwpp");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.GoldCalculations", ::D2Game::UNIT::Party::d2lua_ov_11188, "vwppn");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.BroadcastAutomapAllyPartyInfo", ::D2Game::UNIT::Party::d2lua_ov_11189, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.GetPartyIdFromUnit", ::D2Game::UNIT::Party::d2lua_ov_11190, "npw");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_RemoveUnitFromParty", ::D2Game::UNIT::Party::d2lua_ov_11191, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.GetPartiedUnitsLevelSum", ::D2Game::UNIT::Party::d2lua_ov_11192, "npw");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_GetLivingPartyMemberCountInSameLevel", ::D2Game::UNIT::Party::d2lua_ov_11193, "npw");
-D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_SplitGoldToPartyMembers", ::D2Game::UNIT::Party::d2lua_ov_11194, "npwn");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.ChangeGoldForPlayer", ::D2Game::UNIT::Party::d2lua_ov_11175, "vwnn");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.AllocPartyControl", ::D2Game::UNIT::Party::d2lua_ov_11176, "vp");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.FreePartyControl", ::D2Game::UNIT::Party::d2lua_ov_11177, "vp");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_UpdateNextPartyId", ::D2Game::UNIT::Party::d2lua_ov_11178, "np");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_CreateParty", ::D2Game::UNIT::Party::d2lua_ov_11179, "np");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_FreePartyMembers", ::D2Game::UNIT::Party::d2lua_ov_11180, "vpp");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_DisbandParty", ::D2Game::UNIT::Party::d2lua_ov_11181, "vpn");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.FindPartyControlSub", ::D2Game::UNIT::Party::d2lua_ov_11182, "ppn");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.CheckUnitGUIDInAllPartyControlSubs", ::D2Game::UNIT::Party::d2lua_ov_11183, "nnp");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_AddUnitToParty", ::D2Game::UNIT::Party::d2lua_ov_11184, "npnw");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.CountPartyControlSubSize", ::D2Game::UNIT::Party::d2lua_ov_11185, "npn");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.CountAliveUnitsLevelSum", ::D2Game::UNIT::Party::d2lua_ov_11186, "nnwp");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_CountLivingUnitsCallback", ::D2Game::UNIT::Party::d2lua_ov_11187, "vpwp");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.ExecuteFunctionForEveryPartyMember", ::D2Game::UNIT::Party::d2lua_ov_11188, "vpnpp");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_IteratePartyMembersInSameLevel", ::D2Game::UNIT::Party::d2lua_ov_11189, "vpwpp");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.GoldCalculations", ::D2Game::UNIT::Party::d2lua_ov_11190, "vwppn");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.BroadcastAutomapAllyPartyInfo", ::D2Game::UNIT::Party::d2lua_ov_11191, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.GetPartyIdFromUnit", ::D2Game::UNIT::Party::d2lua_ov_11192, "npw");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_RemoveUnitFromParty", ::D2Game::UNIT::Party::d2lua_ov_11193, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.GetPartiedUnitsLevelSum", ::D2Game::UNIT::Party::d2lua_ov_11194, "npw");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_GetLivingPartyMemberCountInSameLevel", ::D2Game::UNIT::Party::d2lua_ov_11195, "npw");
+D2LUA_OV_CHECK("D2Game.UNIT.Party.PARTY_SplitGoldToPartyMembers", ::D2Game::UNIT::Party::d2lua_ov_11196, "npwn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11173, "D2Game.UNIT.Party.ChangeGoldForPlayer", ::D2Game::UNIT::Party::d2lua_ov_11173, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(11174, "D2Game.UNIT.Party.AllocPartyControl", ::D2Game::UNIT::Party::d2lua_ov_11174, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(11175, "D2Game.UNIT.Party.FreePartyControl", ::D2Game::UNIT::Party::d2lua_ov_11175, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(11176, "D2Game.UNIT.Party.PARTY_UpdateNextPartyId", ::D2Game::UNIT::Party::d2lua_ov_11176, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(11177, "D2Game.UNIT.Party.PARTY_CreateParty", ::D2Game::UNIT::Party::d2lua_ov_11177, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(11178, "D2Game.UNIT.Party.PARTY_FreePartyMembers", ::D2Game::UNIT::Party::d2lua_ov_11178, 2, "vpp", "D2UnitPartyControlSub|SGAMEDATA"),
-    D2LUA_OV(11179, "D2Game.UNIT.Party.PARTY_DisbandParty", ::D2Game::UNIT::Party::d2lua_ov_11179, 2, "vpn", "SGAMEDATA"),
-    D2LUA_OV(11180, "D2Game.UNIT.Party.FindPartyControlSub", ::D2Game::UNIT::Party::d2lua_ov_11180, 2, "ppn", "D2UnitPartyControlSub|SGAMEDATA"),
-    D2LUA_OV(11181, "D2Game.UNIT.Party.CheckUnitGUIDInAllPartyControlSubs", ::D2Game::UNIT::Party::d2lua_ov_11181, 2, "nnp", "D2UnitPartyControlSub"),
-    D2LUA_OV(11182, "D2Game.UNIT.Party.PARTY_AddUnitToParty", ::D2Game::UNIT::Party::d2lua_ov_11182, 2, "npnw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11183, "D2Game.UNIT.Party.CountPartyControlSubSize", ::D2Game::UNIT::Party::d2lua_ov_11183, 2, "npn", "SGAMEDATA"),
-    D2LUA_OV(11184, "D2Game.UNIT.Party.CountAliveUnitsLevelSum", ::D2Game::UNIT::Party::d2lua_ov_11184, 2, "nnwp", "D2UnitStrc|int"),
-    D2LUA_OV(11185, "D2Game.UNIT.Party.PARTY_CountLivingUnitsCallback", ::D2Game::UNIT::Party::d2lua_ov_11185, 2, "vpwp", "int32_t|D2UnitStrc|int"),
-    D2LUA_OV(11186, "D2Game.UNIT.Party.ExecuteFunctionForEveryPartyMember", ::D2Game::UNIT::Party::d2lua_ov_11186, 2, "vpnpp", "SGAMEDATA|fpExecuteOnUnitFunction|void"),
-    D2LUA_OV(11187, "D2Game.UNIT.Party.PARTY_IteratePartyMembersInSameLevel", ::D2Game::UNIT::Party::d2lua_ov_11187, 2, "vpwpp", "SGAMEDATA|D2UnitStrc|pfnPartyMemberFilter|void"),
-    D2LUA_OV(11188, "D2Game.UNIT.Party.GoldCalculations", ::D2Game::UNIT::Party::d2lua_ov_11188, 2, "vwppn", "D2UnitStrc|int|int"),
-    D2LUA_OV(11189, "D2Game.UNIT.Party.BroadcastAutomapAllyPartyInfo", ::D2Game::UNIT::Party::d2lua_ov_11189, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11190, "D2Game.UNIT.Party.GetPartyIdFromUnit", ::D2Game::UNIT::Party::d2lua_ov_11190, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11191, "D2Game.UNIT.Party.PARTY_RemoveUnitFromParty", ::D2Game::UNIT::Party::d2lua_ov_11191, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11192, "D2Game.UNIT.Party.GetPartiedUnitsLevelSum", ::D2Game::UNIT::Party::d2lua_ov_11192, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11193, "D2Game.UNIT.Party.PARTY_GetLivingPartyMemberCountInSameLevel", ::D2Game::UNIT::Party::d2lua_ov_11193, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11194, "D2Game.UNIT.Party.PARTY_SplitGoldToPartyMembers", ::D2Game::UNIT::Party::d2lua_ov_11194, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11175, "D2Game.UNIT.Party.ChangeGoldForPlayer", ::D2Game::UNIT::Party::d2lua_ov_11175, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(11176, "D2Game.UNIT.Party.AllocPartyControl", ::D2Game::UNIT::Party::d2lua_ov_11176, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(11177, "D2Game.UNIT.Party.FreePartyControl", ::D2Game::UNIT::Party::d2lua_ov_11177, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(11178, "D2Game.UNIT.Party.PARTY_UpdateNextPartyId", ::D2Game::UNIT::Party::d2lua_ov_11178, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(11179, "D2Game.UNIT.Party.PARTY_CreateParty", ::D2Game::UNIT::Party::d2lua_ov_11179, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(11180, "D2Game.UNIT.Party.PARTY_FreePartyMembers", ::D2Game::UNIT::Party::d2lua_ov_11180, 2, "vpp", "D2UnitPartyControlSub|SGAMEDATA"),
+    D2LUA_OV(11181, "D2Game.UNIT.Party.PARTY_DisbandParty", ::D2Game::UNIT::Party::d2lua_ov_11181, 2, "vpn", "SGAMEDATA"),
+    D2LUA_OV(11182, "D2Game.UNIT.Party.FindPartyControlSub", ::D2Game::UNIT::Party::d2lua_ov_11182, 2, "ppn", "D2UnitPartyControlSub|SGAMEDATA"),
+    D2LUA_OV(11183, "D2Game.UNIT.Party.CheckUnitGUIDInAllPartyControlSubs", ::D2Game::UNIT::Party::d2lua_ov_11183, 2, "nnp", "D2UnitPartyControlSub"),
+    D2LUA_OV(11184, "D2Game.UNIT.Party.PARTY_AddUnitToParty", ::D2Game::UNIT::Party::d2lua_ov_11184, 2, "npnw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11185, "D2Game.UNIT.Party.CountPartyControlSubSize", ::D2Game::UNIT::Party::d2lua_ov_11185, 2, "npn", "SGAMEDATA"),
+    D2LUA_OV(11186, "D2Game.UNIT.Party.CountAliveUnitsLevelSum", ::D2Game::UNIT::Party::d2lua_ov_11186, 2, "nnwp", "D2UnitStrc|int"),
+    D2LUA_OV(11187, "D2Game.UNIT.Party.PARTY_CountLivingUnitsCallback", ::D2Game::UNIT::Party::d2lua_ov_11187, 2, "vpwp", "int32_t|D2UnitStrc|int"),
+    D2LUA_OV(11188, "D2Game.UNIT.Party.ExecuteFunctionForEveryPartyMember", ::D2Game::UNIT::Party::d2lua_ov_11188, 2, "vpnpp", "SGAMEDATA|fpExecuteOnUnitFunction|void"),
+    D2LUA_OV(11189, "D2Game.UNIT.Party.PARTY_IteratePartyMembersInSameLevel", ::D2Game::UNIT::Party::d2lua_ov_11189, 2, "vpwpp", "SGAMEDATA|D2UnitStrc|pfnPartyMemberFilter|void"),
+    D2LUA_OV(11190, "D2Game.UNIT.Party.GoldCalculations", ::D2Game::UNIT::Party::d2lua_ov_11190, 2, "vwppn", "D2UnitStrc|int|int"),
+    D2LUA_OV(11191, "D2Game.UNIT.Party.BroadcastAutomapAllyPartyInfo", ::D2Game::UNIT::Party::d2lua_ov_11191, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11192, "D2Game.UNIT.Party.GetPartyIdFromUnit", ::D2Game::UNIT::Party::d2lua_ov_11192, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11193, "D2Game.UNIT.Party.PARTY_RemoveUnitFromParty", ::D2Game::UNIT::Party::d2lua_ov_11193, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11194, "D2Game.UNIT.Party.GetPartiedUnitsLevelSum", ::D2Game::UNIT::Party::d2lua_ov_11194, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11195, "D2Game.UNIT.Party.PARTY_GetLivingPartyMemberCountInSameLevel", ::D2Game::UNIT::Party::d2lua_ov_11195, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11196, "D2Game.UNIT.Party.PARTY_SplitGoldToPartyMembers", ::D2Game::UNIT::Party::d2lua_ov_11196, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Unit_Party = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

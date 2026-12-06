@@ -85,7 +85,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(493, "D2CMP.Draw.DRAW_BuildDarkenTable", ::D2CMP::Draw::d2lua_ov_493, 6, "vp", "LPPALETTEENTRY"),
     D2LUA_OV(494, "D2CMP.Draw.DRAW_BuildBrightenTable", ::D2CMP::Draw::d2lua_ov_494, 6, "vp", "LPPALETTEENTRY"),
     D2LUA_OV(495, "D2CMP.Draw.DRAW_BuildHSLTransformTables", ::D2CMP::Draw::d2lua_ov_495, 6, "vpp", "LPPALETTEENTRY|D2HSLColorStrc"),
-    D2LUA_OV(496, "D2CMP.Draw.DRAW_BuildBrightenLightnessTable", ::D2CMP::Draw::d2lua_ov_496, 6, "vpp", "D2HSLColorStrc|LPPALETTEENTRY"),
+    D2LUA_OV(496, "D2CMP.Draw.DRAW_BuildBrightenLightnessTable", ::D2CMP::Draw::d2lua_ov_496, 6, "vpp", "LPPALETTEENTRY|D2HSLColorStrc"),
     D2LUA_OV(497, "D2CMP.Draw.DRAW_BuildAllPaletteTables", ::D2CMP::Draw::d2lua_ov_497, 6, "pp", "LPPALETTEENTRY|tagPALETTEENTRY"),
     D2LUA_OV(498, "D2CMP.Draw.DRAW_BuildPaletteTablesWrapper", ::D2CMP::Draw::d2lua_ov_498, 6, "vpp", "tagPALETTEENTRY|uint32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),

@@ -4,18 +4,18 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Seed { constexpr auto d2lua_ov_10621 = &RollBetweenMinAndMax; }
-namespace D2Game::Seed { constexpr auto d2lua_ov_10622 = &SEED_RollRange; }
-namespace D2Game::Seed { constexpr auto d2lua_ov_10623 = &SEED_RollRangeInclusive; }
+namespace D2Game::Seed { constexpr auto d2lua_ov_10623 = &RollBetweenMinAndMax; }
+namespace D2Game::Seed { constexpr auto d2lua_ov_10624 = &SEED_RollRange; }
+namespace D2Game::Seed { constexpr auto d2lua_ov_10625 = &SEED_RollRangeInclusive; }
 
-D2LUA_OV_CHECK("D2Game.Seed.RollBetweenMinAndMax", ::D2Game::Seed::d2lua_ov_10621, "npnn");
-D2LUA_OV_CHECK("D2Game.Seed.SEED_RollRange", ::D2Game::Seed::d2lua_ov_10622, "npnn");
-D2LUA_OV_CHECK("D2Game.Seed.SEED_RollRangeInclusive", ::D2Game::Seed::d2lua_ov_10623, "npnn");
+D2LUA_OV_CHECK("D2Game.Seed.RollBetweenMinAndMax", ::D2Game::Seed::d2lua_ov_10623, "npnn");
+D2LUA_OV_CHECK("D2Game.Seed.SEED_RollRange", ::D2Game::Seed::d2lua_ov_10624, "npnn");
+D2LUA_OV_CHECK("D2Game.Seed.SEED_RollRangeInclusive", ::D2Game::Seed::d2lua_ov_10625, "npnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10621, "D2Game.Seed.RollBetweenMinAndMax", ::D2Game::Seed::d2lua_ov_10621, 2, "npnn", "D2SeedStrc"),
-    D2LUA_OV(10622, "D2Game.Seed.SEED_RollRange", ::D2Game::Seed::d2lua_ov_10622, 2, "npnn", "D2SeedStrc"),
-    D2LUA_OV(10623, "D2Game.Seed.SEED_RollRangeInclusive", ::D2Game::Seed::d2lua_ov_10623, 2, "npnn", "D2SeedStrc"),
+    D2LUA_OV(10623, "D2Game.Seed.RollBetweenMinAndMax", ::D2Game::Seed::d2lua_ov_10623, 2, "npnn", "D2SeedStrc"),
+    D2LUA_OV(10624, "D2Game.Seed.SEED_RollRange", ::D2Game::Seed::d2lua_ov_10624, 2, "npnn", "D2SeedStrc"),
+    D2LUA_OV(10625, "D2Game.Seed.SEED_RollRangeInclusive", ::D2Game::Seed::d2lua_ov_10625, 2, "npnn", "D2SeedStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Seed = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

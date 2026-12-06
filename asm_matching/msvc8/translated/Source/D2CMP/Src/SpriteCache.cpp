@@ -749,13 +749,8 @@ static DC6Block * SPRITECACHE_GetFrameBlock(D2CelCacheBlockStrc * pCacheBlock, D
 
 // @sourcefile .\SRC\SpriteCache.cpp
 static void __stdcall SPRITECACHE_LoadAndCacheDC6(D2CelFileCacheEntryStrc * pCelEntry, D2GfxDataStrc * pGfxData, D2CelCacheBlockStrc * pCacheBlock) {
-    D2GfxCellNodeStrc* pFrameSlot;
-    uint8_t* pFrameDataBase;
-    int nFrameDataOffset;
-    uint32_t nFrameIdx;
-    size_t nAllocSize;
-    char szFilePath[260];
     char szDC6Path[260];
+    char szFilePath[260];
     if (!pGfxData) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50d);
       exit(-1);
@@ -773,36 +768,30 @@ static void __stdcall SPRITECACHE_LoadAndCacheDC6(D2CelFileCacheEntryStrc * pCel
       exit(-1);
     }
 
-    nAllocSize = (uint32_t)pCacheBlock->tDecode.nFramesPerDir * (uint32_t)pCacheBlock->tDecode.nDirCount * sizeof(D2GfxCellNodeStrc);
-    pFrameSlot = (D2GfxCellNodeStrc*)D2_ALLOC_POOL_AT(D2GfxMemoryStrc_0089db60.pMemory, nAllocSize, ".\\SRC\\SpriteCache.cpp", 0x517);
-    memset(pFrameSlot, 0, nAllocSize);
-    pFrameDataBase = (uint8_t*)Fog::Src::AsyncData::ASYNCDATA_GetResult(pCacheBlock->tDecode.pAsyncData);
-    if (!pFrameDataBase) {
+    size_t nAllocSize = pCacheBlock->tDecode.nDirCount * pCacheBlock->tDecode.nFramesPerDir * sizeof(D2GfxCellNodeStrc);
+    D2GfxCellNodeStrc* pCells = (D2GfxCellNodeStrc*)D2_ALLOC_POOL_AT(D2GfxMemoryStrc_0089db60.pMemory, nAllocSize, ".\\SRC\\SpriteCache.cpp", 0x517);
+    memset(pCells, 0, nAllocSize);
+    uint8_t* pFrameData = (uint8_t*)Fog::Src::AsyncData::ASYNCDATA_GetResult(pCacheBlock->tDecode.pAsyncData);
+    if (!pFrameData) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (uint8_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x524);
       exit(-1);
     }
 
-    nFrameDataOffset = pCacheBlock->tDecode.aDirOffsets[pCacheBlock->tDecode.nStartDir];
-    nFrameIdx = 0;
-    if ((uint32_t)((uint32_t)pCacheBlock->tDecode.nFramesPerDir * (uint32_t)pCacheBlock->tDecode.nDirCount) > 0) {
-      do {
-        DC6Block* pFrameBlock = (DC6Block*)(pFrameDataBase + nFrameDataOffset);
-        if (pFrameBlock->nFlip || 0x100 < (uint32_t)pFrameBlock->nWidth || 0x100 < (uint32_t)pFrameBlock->nHeight) {
-          SPRITECACHE_FindOrLoad(szDC6Path, pGfxData);
-          SPRITECACHE_LoadDC6(szDC6Path, pGfxData, szFilePath);
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (uint8_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x58c);
-          exit(-1);
-        }
+    int nFrameDataOffset = pCacheBlock->tDecode.aDirOffsets[pCacheBlock->tDecode.nStartDir];
+    DC6Block* pFrameBlock;
+    for (uint32_t nFrame = 0; nFrame < (uint32_t)(pCacheBlock->tDecode.nDirCount * pCacheBlock->tDecode.nFramesPerDir); ++nFrame, nFrameDataOffset += pFrameBlock->nLength + pFrameBlock->nAllocSize + (int)sizeof(DC6Block) + 3) {
+      pFrameBlock = (DC6Block*)(pFrameData + nFrameDataOffset);
+      if (pFrameBlock->nFlip || (uint32_t)pFrameBlock->nWidth > 0x100 || (uint32_t)pFrameBlock->nHeight > 0x100) {
+        SPRITECACHE_FindOrLoad(szDC6Path, pGfxData);
+        SPRITECACHE_LoadDC6(szDC6Path, pGfxData, szFilePath);
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (uint8_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x58c);
+        exit(-1);
+      }
 
-        pFrameBlock->nNextBlock = (intptr_t)pFrameSlot;
-        pFrameSlot++;
-        nFrameIdx++;
-        nFrameDataOffset = nFrameDataOffset + (int)sizeof(DC6Block) + 3 + pFrameBlock->nLength + pFrameBlock->nAllocSize;
-      } while (nFrameIdx < (uint32_t)pCacheBlock->tDecode.nFramesPerDir * (uint32_t)pCacheBlock->tDecode.nDirCount);
+      pFrameBlock->nNextBlock = (intptr_t)&pCells[nFrame];
     }
 
     pCacheBlock->tDecode.bFramesBuilt = 1;
-    return;
 }
 
 void __stdcall GFXHASH_InitIgnoreList_Thunk() {
@@ -1490,12 +1479,6 @@ static void __stdcall SPRITECACHE_LoadCelFileAndCache(char * szCelPath, D2CelFil
 // Load sprite data from archive into bit buffer with decompression
 // @sourcefile .\SRC\SpriteCache.cpp
 static uint32_t __stdcall SPRITECACHE_LoadFromArchive(D2GfxDataStrc * pGfxData, int nFrameStep, D2CelCacheBlockStrc * pCacheEntry, D2CelFileCacheEntryStrc * pCelEntry, int nFrameGroupIndex, char * szFileName) {
-    int32_t* pEntryOffsetSlot;
-    uint32_t* pOffsetIter;
-    D2SpriteDecodeRequestStrc* pDecodeRequest;
-    uint32_t hArchiveHandle;
-    int32_t nLine; // steer-ok: generated form, kept as emitted
-    uint32_t nRawOffset;
     if (!pCelEntry) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x38f);
       exit(-1);
@@ -1511,13 +1494,8 @@ static uint32_t __stdcall SPRITECACHE_LoadFromArchive(D2GfxDataStrc * pGfxData, 
 
     uint32_t nStartFrame = 0;
     uint32_t nEndFrame = 0;
-    if (pGfxData->eUnitType != UNIT_MONSTER) {
-      if (pGfxData->eUnitType == UNIT_PLAYER) {
-        nStartFrame = nFrameGroupIndex * nFrameStep;
-        nEndFrame = nStartFrame + nFrameStep;
-      }
-    } else {
-      if (nFrameStep == 1 && pCelEntry->nDirections != 1) {
+    if (pGfxData->eUnitType == UNIT_MONSTER || pGfxData->eUnitType == UNIT_PLAYER) {
+      if (pGfxData->eUnitType == UNIT_MONSTER && nFrameStep == 1 && pCelEntry->nDirections != 1) {
         return -1;
       }
 
@@ -1525,79 +1503,63 @@ static uint32_t __stdcall SPRITECACHE_LoadFromArchive(D2GfxDataStrc * pGfxData, 
       nEndFrame = nStartFrame + nFrameStep;
     }
 
-    uint32_t nDataSize2 = pCelEntry->adwDirectionOffsets[nEndFrame] - pCelEntry->adwDirectionOffsets[nStartFrame];
-    uint32_t* pOffsetTable = pCelEntry->adwDirectionOffsets + nStartFrame;
-    if (!nDataSize2) {
+    uint32_t nDataSize = pCelEntry->adwDirectionOffsets[nEndFrame] - pCelEntry->adwDirectionOffsets[nStartFrame];
+    if (!nDataSize) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a9);
       exit(-1);
-    } else {
-      D2AsyncData_Line0x128* pAsyncData;
-      if (pCacheEntry->tDecode.pAsyncData) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3aa);
+    }
+    if (pCacheEntry->tDecode.pAsyncData) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3aa);
+      exit(-1);
+    }
+
+    pCacheEntry->tDecode.nDirCount = (uint8_t)nFrameStep;
+    pCacheEntry->tDecode.nStartDir = (uint8_t)(nFrameGroupIndex * nFrameStep);
+    pCacheEntry->tDecode.nFramesPerDir = (uint8_t)pCelEntry->nFramesPerDirection;
+    pCacheEntry->tDecode.nDirectionsPlus1 = (uint8_t)pCelEntry->nDirections + 1;
+    uint32_t nBaseOffset = pCelEntry->adwDirectionOffsets[nStartFrame];
+    for (uint32_t nFrame = nStartFrame; nFrame <= nEndFrame; ++nFrame) {
+      if (nFrame >= 0x21) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c1);
         exit(-1);
       }
 
-      pCacheEntry->tDecode.nStartDir = (char)nFrameGroupIndex * (uint8_t)nFrameStep;
-      pCacheEntry->tDecode.nDirCount = (uint8_t)nFrameStep;
-      pCacheEntry->tDecode.nFramesPerDir = (uint8_t)pCelEntry->nFramesPerDirection;
-      pCacheEntry->tDecode.nDirectionsPlus1 = (char)pCelEntry->nDirections + '\x01';
-      hArchiveHandle = *pOffsetTable;
-      if (nStartFrame <= nEndFrame) {
-        pEntryOffsetSlot = pCacheEntry->tDecode.aDirOffsets + nStartFrame;
-        pOffsetIter = pOffsetTable;
-        do {
-          if (nStartFrame >= 0x21) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c1);
-            exit(-1);
-          }
-
-          nRawOffset = *pOffsetIter;
-          *pEntryOffsetSlot = nRawOffset - hArchiveHandle;
-          if ((int)(nRawOffset - hArchiveHandle) < 0) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c3);
-            exit(-1);
-          }
-
-          pOffsetIter++;
-          pEntryOffsetSlot++;
-          nStartFrame++;
-        } while (nStartFrame <= nEndFrame);
+      int nOffset = pCelEntry->adwDirectionOffsets[nFrame] - nBaseOffset;
+      pCacheEntry->tDecode.aDirOffsets[nFrame] = nOffset;
+      if (nOffset < 0) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c3);
+        exit(-1);
       }
-      if (pCelEntry->byCacheFlags & 2) {
-        nLine = 0x3da;
-        D2SpriteDecodeRequestStrc tDecodeRequest;
-        memset(&tDecodeRequest, 0, sizeof(tDecodeRequest));
-        tDecodeRequest.pCelHeader = (uint8_t*)pCelEntry;
-        tDecodeRequest.nStartFrame = nFrameGroupIndex * nFrameStep;
-        pCacheEntry->tDecode.nFlags |= 4;
-        tDecodeRequest.pDecodeState = &pCacheEntry->tDecode;
-        pDecodeRequest = &tDecodeRequest;
-        hArchiveHandle = *pOffsetTable;
-        tDecodeRequest.pfnComplete = SPRITECACHE_DecodeFrameByIndex;
-        tDecodeRequest.nFrameCount = nFrameStep;
-        pAsyncData = Fog::Src::AsyncData::STRUCT_AllocAsyncData_Line0x128(D2GfxMemoryStrc_0089db60.pMemory, szFileName, 1, hArchiveHandle, nDataSize2, nullptr, (D2AsyncDataCallbackStrc*)pDecodeRequest, -2, ".\\SRC\\SpriteCache.cpp", 0x3da);
-      } else {
-        hArchiveHandle = *pOffsetTable;
-        nLine = 0x3e6;
-        pDecodeRequest = 0;
-#if D2_ARCH_X64 || D2_ARCH_ARM64
-        D2SpriteDecodeRequestStrc tWidenRequest;
-        memset(&tWidenRequest, 0, sizeof(tWidenRequest));
-        tWidenRequest.pfnComplete = SPRITECACHE_WidenRawDC6Frames;
-        tWidenRequest.pCelHeader = (uint8_t*)pCelEntry;
-        tWidenRequest.pDecodeState = &pCacheEntry->tDecode;
-        pDecodeRequest = &tWidenRequest;
-#endif
-        pAsyncData = Fog::Src::AsyncData::STRUCT_AllocAsyncData_Line0x128(D2GfxMemoryStrc_0089db60.pMemory, szFileName, 1, hArchiveHandle, nDataSize2, nullptr, (D2AsyncDataCallbackStrc*)pDecodeRequest, -2, ".\\SRC\\SpriteCache.cpp", 0x3e6);
-      }
-
-      pCacheEntry->tDecode.pAsyncData = pAsyncData;
-      if (!pAsyncData) {
-        return -1;
-      }
-
-      return nDataSize2;
     }
+
+    if (pCelEntry->byCacheFlags & 2) {
+      D2SpriteDecodeRequestStrc tDecodeRequest;
+      memset(&tDecodeRequest, 0, sizeof(tDecodeRequest));
+      tDecodeRequest.pfnComplete = SPRITECACHE_DecodeFrameByIndex;
+      tDecodeRequest.pCelHeader = (uint8_t*)pCelEntry;
+      tDecodeRequest.pDecodeState = &pCacheEntry->tDecode;
+      tDecodeRequest.nStartFrame = nFrameGroupIndex * nFrameStep;
+      tDecodeRequest.nFrameCount = nFrameStep;
+      pCacheEntry->tDecode.nFlags |= 4;
+      pCacheEntry->tDecode.pAsyncData = Fog::Src::AsyncData::STRUCT_AllocAsyncData_Line0x128(D2GfxMemoryStrc_0089db60.pMemory, szFileName, 1, pCelEntry->adwDirectionOffsets[nStartFrame], nDataSize, nullptr, (D2AsyncDataCallbackStrc*)&tDecodeRequest, -2, ".\\SRC\\SpriteCache.cpp", 0x3da);
+    } else {
+#if D2_ARCH_X64 || D2_ARCH_ARM64
+      D2SpriteDecodeRequestStrc tWidenRequest;
+      memset(&tWidenRequest, 0, sizeof(tWidenRequest));
+      tWidenRequest.pfnComplete = SPRITECACHE_WidenRawDC6Frames;
+      tWidenRequest.pCelHeader = (uint8_t*)pCelEntry;
+      tWidenRequest.pDecodeState = &pCacheEntry->tDecode;
+      pCacheEntry->tDecode.pAsyncData = Fog::Src::AsyncData::STRUCT_AllocAsyncData_Line0x128(D2GfxMemoryStrc_0089db60.pMemory, szFileName, 1, pCelEntry->adwDirectionOffsets[nStartFrame], nDataSize, nullptr, (D2AsyncDataCallbackStrc*)&tWidenRequest, -2, ".\\SRC\\SpriteCache.cpp", 0x3e6);
+#else
+      pCacheEntry->tDecode.pAsyncData = Fog::Src::AsyncData::STRUCT_AllocAsyncData_Line0x128(D2GfxMemoryStrc_0089db60.pMemory, szFileName, 1, pCelEntry->adwDirectionOffsets[nStartFrame], nDataSize, nullptr, nullptr, -2, ".\\SRC\\SpriteCache.cpp", 0x3e6);
+#endif
+    }
+
+    if (!pCacheEntry->tDecode.pAsyncData) {
+      return -1;
+    }
+
+    return nDataSize;
 }
 
 // @sourcefile .\SRC\SpriteCache.cpp

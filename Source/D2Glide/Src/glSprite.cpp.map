@@ -308,6 +308,35 @@
       ]
     },
     {
+      "name": "RENDERER_GLIDE_IsSpriteOffscreen",
+      "address": "0050ac90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0050ac90"
+        }
+      ],
+      "namespace": "D2Glide::Renderer::Glide",
+      "calledFunctions": [
+        "RENDERER_GLIDE_IsSpriteOffscreen"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pTexInfo",
+          "EDX:4"
+        ],
+        [
+          "nPosX",
+          "EAX:4"
+        ],
+        [
+          "nPosY",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "DrawPerspectiveImage",
       "address": "0050acc0",
       "lines": [
