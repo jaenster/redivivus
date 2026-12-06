@@ -716,7 +716,7 @@ static void ITEMMODE_GetEquippedWeapons(D2UnitStrc * * ppUnit1, D2UnitStrc * * p
     *ppUnit2 = 0;
 }
 
-static BOOL ITEMMODE_IsSkillUsableCheck(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
+static D2_INLINE BOOL ITEMMODE_IsSkillUsableCheck(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
     int32_t nCanUseResult = D2Common::Skills::SKILLS_CanUseSkill(pUnit, pSkill);
     switch (nCanUseResult) {
       case 2:
@@ -4320,189 +4320,154 @@ BOOL __fastcall ITEMMODE_EquipItemToBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pU
 // Server-side weapon-swap (W key / weapon switch) for a player unit. Saves and resets the active left/right switch-skill ids+owners, collects items in the swapped weapon body locations, unequips their stats, removes them from the current weapon slots and equips the alternate-set items into the R_ARM/L_ARM (etc.) body locations, updating primary weapon, sockets, item flags (RELOAD/ADDED/TAKEN/DISABLED) and update lists. Recalculates equipped item states, toggles the client's weapon-swap flag, sends the 0x97 WeaponSwitch and 0x23 skill-select packets to re-select usable left/right skills. Writes a 4-byte pbSwapDone status block. Returns 1 on success, 0 on failure (item placement/ownership errors set pbSwapDone[0]); halts on null game/unit/client.
 // @sourcefile .\ITEMS\ItemMode.cpp
 BOOL __fastcall ITEMMODE_WeaponSwap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL * pbSwapDone) {
-    BOOL bIsDisabled;
-    uint8_t bCurrentSwapState;
-    D2UnitStrc* pCurItem;
-    int32_t nPutResult;
-    BOOL nPutItemResult;
-    D2SkillStrc* pLeftSkill;
-    D2SkillStrc* pSkill;
-    D2ClientStrc* pClient;
-    eD2Skills eSkillId;
-    D2WeaponSwapSlotStrc* pSwapSlot;
-    eD2Skills eRightSkillId;
-    uint32_t nRightSkillOwner;
-    eD2Skills eLeftSkillId;
-    uint32_t nLeftSkillOwner;
-    D2InventoryStrc* pInventorySaved;
-    int nSwapSlotIdx;
-    int32_t nErrorLine;
-    D2InventoryStrc* pInventory;
-    uint16_t wSkillId;
     D2WeaponSwapSlotStrc aSwapSlots[4] = {
       {BODYLOC_R_ARM, 0, BODYLOC_SWAPPED_R_ARM, 4},
       {BODYLOC_L_ARM, 0, BODYLOC_SWAPPED_L_ARM, 4},
       {BODYLOC_SWAPPED_R_ARM, 0, BODYLOC_R_ARM, 3},
       {BODYLOC_SWAPPED_L_ARM, 0, BODYLOC_L_ARM, 3}
     };
-    ::SGAMEDATA* pGameSaved;
-    pGameSaved = pGame;
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xe1e);
       exit(-1);
-    } else if (!pUnit) {
+    }
+    if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xe1f);
       exit(-1);
-    } else {
-      *pbSwapDone = 0;
-      SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xe24);
-      pInventory = pUnit->pInventory;
-      pInventorySaved = pInventory;
-      D2Common::Units::GetSwitchLeftSkillDataResetLeftSkill(pUnit, &eLeftSkillId, (int*)&nLeftSkillOwner);
-      D2Common::Units::GetSwitchRightSkillDataResetRightSkill(pUnit, &eRightSkillId, (int*)&nRightSkillOwner);
-      D2Common::Units::InitSwitchRightSkill(pUnit);
-      D2Common::Units::InitSwitchLeftSkill(pUnit);
-      nSwapSlotIdx = 0;
-      pSwapSlot = &aSwapSlots[0];
-      do {
-        pCurItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, pSwapSlot->eSourceBodyLoc);
-        pSwapSlot->pItem = pCurItem;
-        if (pCurItem) {
-          D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pUnit, pInventory, &pSwapSlot->pItem, pSwapSlot->eSourceBodyLoc);
-          if (!pSwapSlot->pItem || pSwapSlot->pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Equipment) {
-            goto reject_bad_params;
-          }
-        }
-
-        nSwapSlotIdx++;
-        pSwapSlot++;
-      } while (nSwapSlotIdx < 4);
-
-      if (aSwapSlots[0].pItem) {
-        ITEMMODE_UnequipItemStats(pGameSaved, aSwapSlots[0].pItem, pUnit, 0, 1);
-      }
-      if (aSwapSlots[1].pItem) {
-        ITEMMODE_UnequipItemStats(pGameSaved, aSwapSlots[1].pItem, pUnit, 0, 1);
-      }
-
-      nSwapSlotIdx = 0;
-      pSwapSlot = &aSwapSlots[0];
-      do {
-        if (pSwapSlot->pItem) {
-          if (nSwapSlotIdx < 2) {
-            D2Common::INVENTORY::Inventory::INVENTORY_SwapPrimaryWeaponOnRemoval(pInventorySaved, pSwapSlot->pItem);
-          }
-
-          pCurItem = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventorySaved, pSwapSlot->pItem);
-          if (!pCurItem || pCurItem != pSwapSlot->pItem) {
-            *pbSwapDone = 1;
-            return 0;
-          }
-
-          D2Common::INVENTORY::Inventory::NullSub_2Arg(pInventorySaved, pSwapSlot->eSourceBodyLoc);
-          D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pCurItem, INVPAGE_None);
-          D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pCurItem, ITEMCMD_BODYLOC_SWAP_ITEMS, 1);
-          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pCurItem, ITEMFLAG_RELOAD, 1);
-          nPutItemResult = D2Common::ITEMS::Items::CheckItemFlag(pCurItem, ITEMFLAG_DISABLED, 0xe5b, ".\\ITEMS\\ItemMode.cpp");
-          if (nPutItemResult) {
-            D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pCurItem, ITEMFLAG_DISABLED, 0);
-          }
-
-          D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventorySaved, pCurItem);
-        }
-
-        nSwapSlotIdx++;
-        pSwapSlot++;
-      } while (nSwapSlotIdx < 4);
-
-      nSwapSlotIdx = 0;
-      pSwapSlot = &aSwapSlots[0];
-      do {
-        pCurItem = pSwapSlot->pItem;
-        if (pCurItem) {
-          nPutResult = D2Common::INVENTORY::Inventory::INVENTORY_GetItemAtBodyLoc(pInventorySaved, pCurItem, pSwapSlot->eTargetBodyLoc);
-          if (!nPutResult) {
-            *pbSwapDone = 1;
-            return 0;
-          }
-
-          nPutItemResult = D2Common::INVENTORY::Inventory::PutItemInInventory(pInventorySaved, pCurItem, pSwapSlot->nPutItemParam);
-          if (!nPutItemResult) {
-            reject_bad_params:
-            *pbSwapDone = 1;
-            return 0;
-          }
-
-          D2Common::ITEMS::Items::SetBodyLoc(pCurItem, (eD2BodyLoc)pSwapSlot->eTargetBodyLoc);
-          if (pSwapSlot->eTargetBodyLoc == BODYLOC_R_ARM || pSwapSlot->eTargetBodyLoc == BODYLOC_L_ARM) {
-            D2Common::INVENTORY::Inventory::INVENTORY_UpdatePrimaryWeapon(pInventorySaved, pCurItem);
-            ITEMMODE_AddStatsList(pGameSaved, pCurItem, pUnit, 0);
-            D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pCurItem, ITEMFLAG_ADDED, 1);
-          } else {
-            D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pCurItem, ITEMFLAG_TAKEN, 1);
-          }
-
-          pCurItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-          D2Common::Units::ChangeAnimMode(pCurItem, 1);
-          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pCurItem, ITEMFLAG_RELOAD, 1);
-          D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pCurItem, ITEMCMD_BODYLOC_SWAP_ITEMS, 1);
-          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pCurItem, ITEMFLAG_RELOAD, 1);
-          if (nSwapSlotIdx < 2) {
-            ITEMMODE_ValidateWeaponSkills(pUnit);
-          }
-        }
-
-        nSwapSlotIdx++;
-        pSwapSlot++;
-      } while (nSwapSlotIdx < 4);
-
-      ITEMS_RecalcEquippedItemStates(pGameSaved, pUnit, 0);
-      pLeftSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eLeftSkillId, nLeftSkillOwner);
-      pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eRightSkillId, nRightSkillOwner);
-      pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xe93);
-      if (!pClient) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xe94);
-        exit(-1);
-      }
-
-      bCurrentSwapState = GAME::Clients::HasWeaponSwapped(pClient);
-      GAME::Clients::SetWeaponSwap(pClient, bCurrentSwapState == '\0');
-      pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xe98);
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x97_WeaponSwitch(pClient);
-      if (!pLeftSkill || (nErrorLine = D2Common::Skills::SKILLS_CanUseSkill(pUnit, pLeftSkill) , nErrorLine == 2) || nErrorLine == 7) {
-        pLeftSkill = D2Common::Units::GetLeftSkill(pUnit);
-        if (pLeftSkill) {
-          eSkillId = D2Common::Skills::GetSkillId(pLeftSkill, ".\\ITEMS\\ItemMode.cpp", 0xea2);
-          wSkillId = (uint16_t)eSkillId;
-          nLeftSkillOwner = D2Common::Skills::GetOwnerGUID(pLeftSkill);
-        } else {
-          wSkillId = SKILL_Attack;
-          nLeftSkillOwner = -1;
-        }
-      } else {
-        SKILLS::SkillsServer::Server_SelectSkill(pUnit, 1, eLeftSkillId, nLeftSkillOwner);
-        wSkillId = (uint16_t)eLeftSkillId;
-      }
-
-      UNIT::SUnitMsg::SERVER_SendPacket0x23(pUnit, 1, wSkillId, nLeftSkillOwner);
-      if (!pSkill || (nErrorLine = D2Common::Skills::SKILLS_CanUseSkill(pUnit, pSkill) , nErrorLine == 2) || nErrorLine == 7) {
-        pLeftSkill = D2Common::Units::GetRightSkill(pUnit);
-        if (pLeftSkill) {
-          eSkillId = D2Common::Skills::GetSkillId(pLeftSkill, ".\\ITEMS\\ItemMode.cpp", 0xeb0);
-          wSkillId = (uint16_t)eSkillId;
-          nRightSkillOwner = D2Common::Skills::GetOwnerGUID(pLeftSkill);
-        } else {
-          wSkillId = SKILL_Attack;
-          nRightSkillOwner = -1;
-        }
-      } else {
-        SKILLS::SkillsServer::Server_SelectSkill(pUnit, 0, eRightSkillId, nRightSkillOwner);
-        wSkillId = (uint16_t)eRightSkillId;
-      }
-
-      UNIT::SUnitMsg::SERVER_SendPacket0x23(pUnit, 0, wSkillId, nRightSkillOwner);
-      return 1;
     }
+
+    *pbSwapDone = 0;
+    SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xe24);
+    D2InventoryStrc* pInventory = pUnit->pInventory;
+    eD2Skills eLeftSkillId;
+    int nLeftSkillOwner;
+    eD2Skills eRightSkillId;
+    int nRightSkillOwner;
+    D2Common::Units::GetSwitchLeftSkillDataResetLeftSkill(pUnit, &eLeftSkillId, &nLeftSkillOwner);
+    D2Common::Units::GetSwitchRightSkillDataResetRightSkill(pUnit, &eRightSkillId, &nRightSkillOwner);
+    D2Common::Units::InitSwitchRightSkill(pUnit);
+    D2Common::Units::InitSwitchLeftSkill(pUnit);
+
+    int i;
+    for (i = 0; i < 4; ++i) {
+      aSwapSlots[i].pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, aSwapSlots[i].eSourceBodyLoc);
+      if (aSwapSlots[i].pItem) {
+        D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pUnit, pInventory, &aSwapSlots[i].pItem, aSwapSlots[i].eSourceBodyLoc);
+        if (!aSwapSlots[i].pItem || aSwapSlots[i].pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Equipment) {
+          *pbSwapDone = 1;
+          return 0;
+        }
+      }
+    }
+
+    if (aSwapSlots[0].pItem) {
+      ITEMMODE_UnequipItemStats(pGame, aSwapSlots[0].pItem, pUnit, 0, 1);
+    }
+    if (aSwapSlots[1].pItem) {
+      ITEMMODE_UnequipItemStats(pGame, aSwapSlots[1].pItem, pUnit, 0, 1);
+    }
+
+    for (i = 0; i < 4; ++i) {
+      if (aSwapSlots[i].pItem) {
+        if (i < 2) {
+          D2Common::INVENTORY::Inventory::INVENTORY_SwapPrimaryWeaponOnRemoval(pInventory, aSwapSlots[i].pItem);
+        }
+
+        D2UnitStrc* pRemovedItem = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, aSwapSlots[i].pItem);
+        if (!pRemovedItem || pRemovedItem != aSwapSlots[i].pItem) {
+          *pbSwapDone = 1;
+          return 0;
+        }
+
+        D2Common::INVENTORY::Inventory::NullSub_2Arg(pInventory, aSwapSlots[i].eSourceBodyLoc);
+        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pRemovedItem, INVPAGE_None);
+        D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pRemovedItem, ITEMCMD_BODYLOC_SWAP_ITEMS, 1);
+        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pRemovedItem, ITEMFLAG_RELOAD, 1);
+        if (D2Common::ITEMS::Items::CheckItemFlag(pRemovedItem, ITEMFLAG_DISABLED, 0xe5b, ".\\ITEMS\\ItemMode.cpp")) {
+          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pRemovedItem, ITEMFLAG_DISABLED, 0);
+        }
+
+        D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pRemovedItem);
+      }
+    }
+
+    for (i = 0; i < 4; ++i) {
+      D2UnitStrc* pItem = aSwapSlots[i].pItem;
+      if (pItem) {
+        if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemAtBodyLoc(pInventory, pItem, aSwapSlots[i].eTargetBodyLoc)) {
+          *pbSwapDone = 1;
+          return 0;
+        }
+        if (!D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pItem, aSwapSlots[i].nPutItemParam)) {
+          *pbSwapDone = 1;
+          return 0;
+        }
+
+        D2Common::ITEMS::Items::SetBodyLoc(pItem, (eD2BodyLoc)aSwapSlots[i].eTargetBodyLoc);
+        if (aSwapSlots[i].eTargetBodyLoc == BODYLOC_R_ARM || aSwapSlots[i].eTargetBodyLoc == BODYLOC_L_ARM) {
+          D2Common::INVENTORY::Inventory::INVENTORY_UpdatePrimaryWeapon(pInventory, pItem);
+          ITEMMODE_AddStatsList(pGame, pItem, pUnit, 0);
+          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_ADDED, 1);
+        } else {
+          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_TAKEN, 1);
+        }
+
+        pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
+        D2Common::Units::ChangeAnimMode(pItem, 1);
+        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_RELOAD, 1);
+        D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pItem, ITEMCMD_BODYLOC_SWAP_ITEMS, 1);
+        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_RELOAD, 1);
+        if (i < 2) {
+          ITEMMODE_ValidateWeaponSkills(pUnit);
+        }
+      }
+    }
+
+    ITEMS_RecalcEquippedItemStates(pGame, pUnit, 0);
+    D2SkillStrc* pLeftSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eLeftSkillId, nLeftSkillOwner);
+    D2SkillStrc* pRightSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eRightSkillId, nRightSkillOwner);
+    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xe93);
+    if (!pClient) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xe94);
+      exit(-1);
+    }
+
+    GAME::Clients::SetWeaponSwap(pClient, !GAME::Clients::HasWeaponSwapped(pClient));
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x97_WeaponSwitch(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xe98));
+    if (pLeftSkill && ITEMMODE_IsSkillUsableCheck(pUnit, pLeftSkill)) {
+      SKILLS::SkillsServer::Server_SelectSkill(pUnit, 1, eLeftSkillId, nLeftSkillOwner);
+      UNIT::SUnitMsg::SERVER_SendPacket0x23(pUnit, 1, eLeftSkillId, nLeftSkillOwner);
+    } else {
+      D2SkillStrc* pSkill = D2Common::Units::GetLeftSkill(pUnit);
+      eD2Skills eSkillId;
+      int nOwner;
+      if (pSkill) {
+        eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\ITEMS\\ItemMode.cpp", 0xea2);
+        nOwner = D2Common::Skills::GetOwnerGUID(pSkill);
+      } else {
+        eSkillId = SKILL_Attack;
+        nOwner = -1;
+      }
+      UNIT::SUnitMsg::SERVER_SendPacket0x23(pUnit, 1, eSkillId, nOwner);
+    }
+
+    if (pRightSkill && ITEMMODE_IsSkillUsableCheck(pUnit, pRightSkill)) {
+      SKILLS::SkillsServer::Server_SelectSkill(pUnit, 0, eRightSkillId, nRightSkillOwner);
+      UNIT::SUnitMsg::SERVER_SendPacket0x23(pUnit, 0, eRightSkillId, nRightSkillOwner);
+    } else {
+      D2SkillStrc* pSkill = D2Common::Units::GetRightSkill(pUnit);
+      eD2Skills eSkillId;
+      int nOwner;
+      if (pSkill) {
+        eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\ITEMS\\ItemMode.cpp", 0xeb0);
+        nOwner = D2Common::Skills::GetOwnerGUID(pSkill);
+      } else {
+        eSkillId = SKILL_Attack;
+        nOwner = -1;
+      }
+      UNIT::SUnitMsg::SERVER_SendPacket0x23(pUnit, 0, eSkillId, nOwner);
+    }
+
+    return 1;
 }
 
 // Server item-mode op: swaps the item identified by nItemGUID into the player inventory grid in place of the item at nX (destX/destY). Validates both units are UNIT_ITEM, resolves the destination inventory page (rejecting cube/merc cases), unequips/relocates the old item, places the new one via INVENTORY_PlaceItemAtCoords/PutItemInInventory, reapplies socketed/charm/disabled flags and stats, and refreshes the inventory. *pdwParam is set to 1 on a recoverable placement failure. Returns 1 on success, 0 on rejection; halts via Fog ErrorManager on null pGame/pUnit or inventory-ownership errors.
