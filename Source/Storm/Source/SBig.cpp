@@ -3654,48 +3654,40 @@ BOOL __stdcall SBigIsPrime(BigData * pBigNum) {
 // @oracle Mac PPC 1.10b Storm mangled symbol .FindPrime__FR9BigBufferUiRC9BigBufferRC9BigBufferR8BigStack @1009f330 -- 5 args; callee set {Set2Exp, Add, Div, Add_Ui, Sub_Ui, IsPrime, IsOne, Gcd, Sub} matches .FindPrime's nine callees one for one. Was SBIG_GeneratePrime.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBuffer_FindPrime(int32_t nBitLength, BigBuffer * pnLowerBound, BigBuffer * pnCoprimeWith, BigStack * pStack, BigBuffer * pnPrime) {
-    uint32_t nStackBase = pStack->nUsed;
-    BigBuffer* pnStep = pStack->aBuffers + nStackBase;
-    BigBuffer* pResult = pStack->aBuffers + (nStackBase + 1);
-    pStack->nUsed = nStackBase + 3;
-    BigBuffer* pnGcd = pStack->aBuffers + (nStackBase + 2);
+    BigBuffer* pnStep = &pStack->aBuffers[pStack->nUsed++];
+    BigBuffer* pnLimit = &pStack->aBuffers[pStack->nUsed++];
+    BigBuffer* pnGcd = &pStack->aBuffers[pStack->nUsed++];
     BigBuffer_Set2Exp(nBitLength - 2, pnStep);
-    BigBuffer_Set2Exp(nBitLength - 1, pResult);
-    BigBuffer_Add(pResult, pnStep, pResult);
+    BigBuffer_Set2Exp(nBitLength - 1, pnLimit);
+    BigBuffer_Add(pnLimit, pnStep, pnLimit);
     BigBuffer_Div(pnGcd, pnPrime, pnStep, pStack, pnLowerBound);
-    BigBuffer_Add(pnPrime, pResult, pnPrime);
-    BOOL nFlag = SBIG_BigBuffer_IsLowestBitClear(pnPrime);
-    if (nFlag) {
+    BigBuffer_Add(pnPrime, pnLimit, pnPrime);
+    if (SBIG_BigBuffer_IsLowestBitClear(pnPrime)) {
       BigBuffer_Add_Ui(pnPrime, pnPrime, 1);
     }
 
-    BigBuffer_Add(pResult, pnStep, pResult);
-    BigBuffer_Sub_Ui(pResult, pResult, 2);
-    do {
-      int32_t nResult;
-      nResult = BigBuffer_IsPrime(pnPrime, pStack);
-      if (nResult) {
-        nFlag = BigBuffer_IsOne(pnCoprimeWith);
-        if (nFlag) {
-          pStack->nUsed -= 3;
-          return;
+    BigBuffer_Add(pnLimit, pnStep, pnLimit);
+    BigBuffer_Sub_Ui(pnLimit, pnLimit, 2);
+    for (;;) {
+      if (BigBuffer_IsPrime(pnPrime, pStack)) {
+        if (BigBuffer_IsOne(pnCoprimeWith)) {
+          break;
         }
 
         BigBuffer_Sub_Ui(pnGcd, pnPrime, 1);
         BigBuffer_Gcd(pnGcd, pStack, pnCoprimeWith, pnGcd);
-        nFlag = BigBuffer_IsOne(pnGcd);
-        if (nFlag) {
-          pStack->nUsed -= 3;
-          return;
+        if (BigBuffer_IsOne(pnGcd)) {
+          break;
         }
       }
 
       BigBuffer_Add_Ui(pnPrime, pnPrime, 2);
-      nResult = BigBuffer_Compare(pnPrime, pResult);
-      if (nResult > 0) {
+      if (BigBuffer_Compare(pnPrime, pnLimit) > 0) {
         BigBuffer_Sub(pnPrime, pnPrime, pnStep);
       }
-    } while (true);
+    }
+
+    pStack->nUsed -= 3;
 }
 
 // @renamed-from SBIG_GeneratePrimeWrapper (2026-08-28, Storm PowerPC oracle pass 4)

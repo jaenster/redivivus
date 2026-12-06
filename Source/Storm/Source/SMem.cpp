@@ -377,7 +377,6 @@ void __fastcall SMEM_FreeHeap(D2FogHeapDescStrc * * ppListHead) {
 static void SMEM_FreeHeapBlock(D2FogHeapBlockHdrStrc * pwBlock, D2FogHeapDescStrc * nHeap) {
     D2FogHeapBlockHdrStrc* pBlockEnd;
     int nDataSize;
-    int iVar1;
     intptr_t nAllocDataPtr;
     if (pwBlock->byFlags & 4) {
       nAllocDataPtr = *(intptr_t*)(pwBlock + 1);
@@ -389,10 +388,9 @@ static void SMEM_FreeHeapBlock(D2FogHeapBlockHdrStrc * pwBlock, D2FogHeapDescStr
         nDataSize = 0;
       }
     } else {
-      iVar1 = (uint32_t)pwBlock->wBlockSize - (uint32_t)pwBlock->byPadding;
-      nDataSize = iVar1 - 8;
+      nDataSize = pwBlock->wBlockSize - pwBlock->byPadding - 8;
       if (pwBlock->byFlags & 1) {
-        nDataSize = iVar1 - 10;
+        nDataSize -= 2;
       }
     }
 
