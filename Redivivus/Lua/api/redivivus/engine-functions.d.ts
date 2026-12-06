@@ -8171,7 +8171,7 @@ export interface NS_D2Direct3D_Renderer<T extends Tier> {
     readonly "RENDERER_D3D_ConvertPalettedTo16Bit": EngineFunction<(this: void, pSrc8Bit: P<T, "uint8_t"> | undefined, pDest16Bit: P<T, "uint16_t"> | undefined, nWidth: number, nHeight: number, nDestPitchInPixels: number, dwUnused: number) => void>;
     readonly "RENDERER_D3D_ConvertPalettedTo32Bit": EngineFunction<(this: void, pSrc8Bit: P<T, "uint8_t"> | undefined, pDest32Bit: P<T, "uint32_t"> | undefined, nWidth: number, nHeight: number, nDestPitchInPixels: number, dwParam6: number) => void>;
     readonly "RENDERER_D3D_CopySmackerRowWithAlpha": EngineFunction<(this: void, pSrc: P<T, "uint16_t"> | undefined, pDest: P<T, "uint8_t"> | undefined, nPitch: number) => void>;
-    readonly "RENDERER_D3D_CopySurfacePixels": EngineFunction<(this: void, pSrcSurface: P<T, "IDirectDrawSurface7"> | undefined, pDestSurface: P<T, "IDirectDrawSurface7"> | undefined, nHeight: number) => void>;
+    readonly "RENDERER_D3D_CopySurfacePixels": EngineFunction<(this: void, pDestSurface: P<T, "IDirectDrawSurface7"> | undefined, pSrcSurface: P<T, "IDirectDrawSurface7"> | undefined, nHeight: number) => void>;
     readonly "RENDERER_D3D_CreateFontTextures": EngineFunction<(this: void) => void>;
     readonly "RENDERER_D3D_CreateSmackerSurfaces": EngineFunction<(this: void, nParam: number) => number>;
     readonly "RENDERER_D3D_CreateSurfaceWithTexture": EngineFunction<(this: void, ppSurface: P<T, "IDirectDrawSurface7"> | undefined, ppTexture: P<T, "void"> | undefined, nWidth: number, nHeight: number) => number>;
