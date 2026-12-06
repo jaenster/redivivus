@@ -25462,6 +25462,15 @@ export interface D2RoomCollisionGridStrc {
     pMapStart: Pointer<"eCollisionFlags">;
     aMap: CArray<number>;
 }
+/** struct D2RoomCoordListStrc (Source/D2Common/D2Common.h). */
+export interface D2RoomCoordListStrc {
+    pBox: D2DrlgCoordStrc;
+    pRect: CData;
+    bNode: number;
+    nRoomActive: number;
+    nIndex: number;
+    pNext: Pointer<"D2RoomCoordListStrc">;
+}
 /** struct D2RoomExStrc (Source/D2Common/D2Common.h). */
 export interface D2RoomExStrc {
     pOrth: Pointer<"D2DrlgOrthStrc">;
@@ -30592,6 +30601,7 @@ export interface EngineRecords {
     D2RepairTypeEntryStrc: D2RepairTypeEntryStrc;
     D2ResistTableEntry: D2ResistTableEntry;
     D2RoomCollisionGridStrc: D2RoomCollisionGridStrc;
+    D2RoomCoordListStrc: D2RoomCoordListStrc;
     D2RoomExStrc: D2RoomExStrc;
     D2RoomStrc: D2RoomStrc;
     D2RosterLinkListStrc: D2RosterLinkListStrc;

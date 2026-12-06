@@ -33810,6 +33810,7 @@ static void R943() {
     D2FFI_F(pNext);
     D2FFI_S(BOOL);
     D2FFI_S(D2DrlgCoordStrc);
+    D2FFI_S(RECT);
 }
 static d2_lua_ffi_dump::Add s_tR943(&R943);
 

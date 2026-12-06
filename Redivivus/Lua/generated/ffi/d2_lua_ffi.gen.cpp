@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1396 records, arm64: 1368 records; none on any other target.
+// i686: 1397 records, arm64: 1369 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -26379,6 +26379,14 @@ static const char kPart10[] =
     "eCollisionFlags *pMapStart;\n"
     "eCollisionFlags aMap[1];\n"
     "};\n"
+    "struct __attribute__((packed)) D2RoomCoordListStrc {\n"
+    "struct D2DrlgCoordStrc pBox;\n"
+    "RECT pRect;\n"
+    "BOOL bNode;\n"
+    "BOOL nRoomActive;\n"
+    "int nIndex;\n"
+    "struct D2RoomCoordListStrc *pNext;\n"
+    "};\n"
     "#pragma pack(push, 1)\n"
     "struct D2RoomStrc {\n"
     "struct D2RoomStrc **ppRoomList;\n"
@@ -27374,6 +27382,9 @@ static const char kPart10[] =
     "uint8_t aOutputBuffer[20];\n"
     "uint32_t nBytesAvailable;\n"
     "};\n"
+    ""
+    ;
+static const char kPart11[] =
     "struct D2SrpCredentialsStrc {\n"
     "char szUsername[32];\n"
     "char szPassword[32];\n"
@@ -27386,9 +27397,6 @@ static const char kPart10[] =
     "uint8_t aSalt[32];\n"
     "uint8_t aVerifier[32];\n"
     "};\n"
-    ""
-    ;
-static const char kPart11[] =
     "struct __attribute__((packed)) D2SrpSeedEntropyStrc {\n"
     "__time32_t tTime;\n"
     "uint32_t dwSeed;\n"
@@ -29617,6 +29625,9 @@ static const char kPart11[] =
     "DWORD StackLimit;\n"
     "DWORD Reserved[5];\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "union LIGHTMAP_ApplyStaticLightWithShadow_Slotm24 {\n"
     "int nCoordYFar;\n"
     "uint32_t *pBufferRow;\n"
@@ -29629,9 +29640,6 @@ static const char kPart11[] =
     "uint64_t qwQuotient;\n"
     "uint64_t qwRemainder;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct __attribute__((packed)) ListBoxImplementation {\n"
     "struct ListBoxImplementationVtable *pVtable;\n"
     "void *pfnCharFilter;\n"
@@ -30647,7 +30655,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1396;
+static const int kRecords = 1397;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -57038,6 +57046,14 @@ static const char kPart10[] =
     "eCollisionFlags *pMapStart;\n"
     "eCollisionFlags aMap[1];\n"
     "};\n"
+    "struct __attribute__((packed)) D2RoomCoordListStrc {\n"
+    "struct D2DrlgCoordStrc pBox;\n"
+    "RECT pRect;\n"
+    "BOOL bNode;\n"
+    "BOOL nRoomActive;\n"
+    "int nIndex;\n"
+    "struct D2RoomCoordListStrc *pNext;\n"
+    "};\n"
     "#pragma pack(push, 1)\n"
     "struct D2RoomStrc {\n"
     "struct D2RoomStrc **ppRoomList;\n"
@@ -58045,14 +58061,14 @@ static const char kPart10[] =
     "uint8_t aSalt[32];\n"
     "uint8_t aVerifier[32];\n"
     "};\n"
+    ""
+    ;
+static const char kPart11[] =
     "struct __attribute__((packed)) D2SrpSeedEntropyStrc {\n"
     "__time32_t tTime;\n"
     "uint32_t dwSeed;\n"
     "int32_t nRand;\n"
     "};\n"
-    ""
-    ;
-static const char kPart11[] =
     "struct D2SrpServerSessionStrc {\n"
     "uint8_t aSalt_s[32];\n"
     "uint8_t aVerifier_v[32];\n"
@@ -60977,7 +60993,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1368;
+static const int kRecords = 1369;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;
