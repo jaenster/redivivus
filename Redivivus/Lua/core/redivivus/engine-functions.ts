@@ -3280,7 +3280,7 @@ export interface NS_D2Client_UI_Inv<T extends Tier> {
     readonly "INV_ConsumeInputEvent": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
     readonly "INV_DrawBodySlotCursorHighlight": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined) => void>;
     readonly "INV_DrawBodySlotHighlight": EngineFunction<(this: void, pSlotRect: P<T, "D2InventoryEntryStrc"> | undefined, nColorIndex: number) => void>;
-    readonly "INV_DrawGridPlacementHighlight": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pUnit: U<T> | undefined, byColor: number, nGridIndex: number, pGridCoords: P<T, "D2GridScreenCoordinates"> | undefined) => void>;
+    readonly "INV_DrawGridPlacementHighlight": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pUnit: U<T> | undefined, nPage: number, nGridIndex: number, pGridCoords: P<T, "D2GridScreenCoordinates"> | undefined) => void>;
     readonly "INV_DrawHirelingCursorHighlight": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "INV_DrawHirelingEmptySlots": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "INV_DrawHirelingEquippedItems": EngineFunction<(this: void, pMercUnit: U<T> | undefined) => void>;
@@ -3361,7 +3361,7 @@ export interface NS_D2Client_UI_Inv<T extends Tier> {
     readonly "INV_IsMouseOverCloseButton": EngineFunction<(this: void, nMouseX: number, nMouseY: number) => number>;
     readonly "INV_IsMouseOverGoldButton": EngineFunction<(this: void, nX: number, nY: number) => number>;
     readonly "INV_IsMouseOverStashCloseBtn": EngineFunction<(this: void, nMouseX: number, nMouseY: number) => number>;
-    readonly "INV_IsMouseOverStashGoldBtn": EngineFunction<(this: void, nMouseY: number, nMouseX: number) => number>;
+    readonly "INV_IsMouseOverStashGoldBtn": EngineFunction<(this: void, nMouseX: number, nMouseY: number) => number>;
     readonly "INV_IsMouseOverTransmuteBtn": EngineFunction<(this: void, nX: number, nY: number) => number>;
     readonly "INV_IsMouseOverWeaponSwapSlot": EngineFunction<(this: void, nX: number, nY: number) => number>;
     readonly "INV_IsPlayerInventoryMode": EngineFunction<(this: void) => number>;
