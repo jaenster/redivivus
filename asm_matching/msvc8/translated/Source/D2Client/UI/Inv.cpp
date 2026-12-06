@@ -3091,163 +3091,125 @@ static void __stdcall INV_UpdateBodySlotUnderCursor(int32_t nBodyLoc, D2UnitStrc
 
 // 1.14d mac: 000b5338
 void __stdcall INV_HandleMouseMove(D2UIMouseMsgStrc * pMsg) {
-    uint32_t bIsDead;
-    D2UnitStrc* pCursorItem_lcl;
-    D2GridScreenCoordinates* pGridCoords;
-    int nBodyLoc;
-    BOOL bResult;
-    bResult = GAME::Game::GAMEDATA_GetExitFlag3();
-    if (bResult || (bIsDead = UNIT::Player::IsPlayerDead() , bIsDead != 0) || !gnInventoryActiveUnitId) {
+    if (GAME::Game::GAMEDATA_GetExitFlag3() || UNIT::Player::IsPlayerDead()) {
+      pMsg->bHandled = 0;
+      return;
+    }
+    if (!gnInventoryActiveUnitId) {
       pMsg->bHandled = 0;
       return;
     }
 
-    uint32_t nMouseX;
-    nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY;
-    nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    D2UnitStrc* pPlayer;
-    pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    const int nX = pMsg->uLParam.sMousePos.nMouseX;
+    const int nY = pMsg->uLParam.sMousePos.nMouseY;
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     InitializeiInventoryPages();
-    D2InventoryStrc* pInventory;
-    pInventory = pPlayer->pInventory;
-    bool bHandled;
-    bHandled = false;
-    bResult = Panel::PANEL_CalculateBeltSlotIndex(pMsg);
-    if (!bResult) {
-      bResult = IsInInventoryScreenRange(nMouseX, nMouseY);
-      if (bResult) {
-        nBodyLoc = 0;
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
-        if ((int)nMouseX >= pInventoryGridScreenCoordinated.nPixelLeft && (int)nMouseX <= pInventoryGridScreenCoordinated.nRight && nMouseY >= pInventoryGridScreenCoordinated.nTop && nMouseY <= pInventoryGridScreenCoordinated.nBottom) {
-          pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-          INV_UpdateItemUnderCursor(pPlayer, pInventory, pCursorItem_lcl, nMouseX, nMouseY, 0, &pInventoryGridScreenCoordinated);
-          gnInvBodySlotUnderCursor = 0;
-          gnItemDescTitleMaxWidth = 1;
-          return;
-        }
-
-        while ((int)nMouseX < (int)(uint32_t)gaPlayerBodySlotScreenCoords[nBodyLoc].nLeft || (int)nMouseX > (int)(uint32_t)gaPlayerBodySlotScreenCoords[nBodyLoc].nRight || nMouseY < (int)(uint32_t)gaPlayerBodySlotScreenCoords[nBodyLoc].nTop || nMouseY > (int)(uint32_t)gaPlayerBodySlotScreenCoords[nBodyLoc].nBottom) {
-          nBodyLoc++;
-          if ((intptr_t)(uint32_t*)&gaPlayerBodySlotScreenCoords[nBodyLoc].nRight >= (intptr_t)((char*)&gaPlayerBodySlotScreenCoords + sizeof(gaPlayerBodySlotScreenCoords) + 4)) {
-            gnInvBodySlotUnderCursor = 0;
-            pMsg->bHandled = 0;
-            gnItemDescTitleMaxWidth = 1;
-            gbInvItemUnderCursorExists = 0;
-            gbInvBodySlotUnderCursorExists = 0;
-            pItemToDescribe = 0;
-            gpInvHoveredItem = 0;
-            return;
-          }
-        }
-
-        INV_UpdateBodySlotUnderCursor(nBodyLoc, pPlayer, pInventory);
+    D2InventoryStrc* pInventory = pPlayer->pInventory;
+    BOOL bHandled = FALSE;
+    if (!Panel::PANEL_CalculateBeltSlotIndex(pMsg) && IsInInventoryScreenRange(nX, nY)) {
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      int nBodyLoc = 0;
+      if (nX >= pInventoryGridScreenCoordinated.nPixelLeft && nX <= pInventoryGridScreenCoordinated.nRight && nY >= pInventoryGridScreenCoordinated.nTop && nY <= pInventoryGridScreenCoordinated.nBottom) {
+        D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
+        INV_UpdateItemUnderCursor(pPlayer, pInventory, pCursorItem, nX, nY, 0, &pInventoryGridScreenCoordinated);
+        gnInvBodySlotUnderCursor = 0;
         gnItemDescTitleMaxWidth = 1;
         return;
       }
-    }
-
-    uint8_t bySavedPage;
-    bySavedPage = CurrentInventoryPage;
-    if (g_nCurrentInventoryPage != 0xb) {
-      if (g_nCurrentInventoryPage == 0xc) {
-        bResult = IsInBankPageScreenRange(nMouseX, nMouseY);
-        if (bResult) {
-          CurrentInventoryPage = 4;
-          pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-          bResult = GAME::Game::CLIENT_CheckExpansion();
-          if (bResult) {
-            INV_UpdateItemUnderCursor(pPlayer, pInventory, pCursorItem_lcl, nMouseX, nMouseY, 4, &pBigBankPageGridScreenCoordinates);
-            CurrentInventoryPage = bySavedPage;
-            gnItemDescTitleMaxWidth = 1;
-            return;
-          }
-
-          INV_UpdateItemUnderCursor(pPlayer, pInventory, pCursorItem_lcl, nMouseX, nMouseY, 4, &pBankPageGridScreenCoordinates);
-          CurrentInventoryPage = bySavedPage;
+      for (; nBodyLoc < 11; ++nBodyLoc) {
+        if (nX >= gaPlayerBodySlotScreenCoords[nBodyLoc].nLeft && nX <= gaPlayerBodySlotScreenCoords[nBodyLoc].nRight && nY >= gaPlayerBodySlotScreenCoords[nBodyLoc].nTop && nY <= gaPlayerBodySlotScreenCoords[nBodyLoc].nBottom) {
+          INV_UpdateBodySlotUnderCursor(nBodyLoc, pPlayer, pInventory);
           gnItemDescTitleMaxWidth = 1;
           return;
         }
-
-        pMsg->bHandled = 0;
-        gbInvItemUnderCursorExists = 0;
-        gbInvBodySlotUnderCursorExists = 0;
-        pItemToDescribe = 0;
-        gpInvHoveredItem = 0;
-        CurrentInventoryPage = bySavedPage;
-        gnItemDescTitleMaxWidth = 1;
-        return;
       }
-      if (g_nCurrentInventoryPage == 0xe) {
-        bResult = IsInTransmogrifyScreenRange(nMouseX, nMouseY);
-        if (bResult) {
-          CurrentInventoryPage = 3;
-          pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-          INV_UpdateItemUnderCursor(pPlayer, pInventory, pCursorItem_lcl, nMouseX, nMouseY, 3, &pTransmogrifyBoxGridScreenCoordinates);
-          CurrentInventoryPage = bySavedPage;
-          gnItemDescTitleMaxWidth = 1;
-          return;
-        }
-
-        pMsg->bHandled = 0;
-        gbInvItemUnderCursorExists = 0;
-        gbInvBodySlotUnderCursorExists = 0;
-        pItemToDescribe = 0;
-        gpInvHoveredItem = 0;
-        CurrentInventoryPage = bySavedPage;
-        gnItemDescTitleMaxWidth = 1;
-        return;
-      }
-
-      bResult = ui::GetUIFlag(UI_MERCINV);
-      if (bResult) {
-        pMsg->bHandled = 0;
-        return;
-      }
-
+      gnInvBodySlotUnderCursor = 0;
       pMsg->bHandled = 0;
       gbInvItemUnderCursorExists = 0;
       gbInvBodySlotUnderCursorExists = 0;
       pItemToDescribe = 0;
       gpInvHoveredItem = 0;
-      gnItemDescTitleMaxWidth = 0;
-      return;
-    }
-
-    bResult = IsInTradepage1ScreenRange(nMouseX, nMouseY);
-    if (bResult) {
-      CurrentInventoryPage = 1;
-      pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-      bIsDead = 1;
-      pGridCoords = &pTradePage1GridScreenCoordinates;
-    } else {
-      bResult = IsInTradePage2ScreenRange(nMouseX, nMouseY);
-      if (!bResult) {
-        goto finish_hover;
-      }
-
-      CurrentInventoryPage = 2;
-      pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-      bIsDead = 2;
-      pGridCoords = &pTradePage2GridScreenCoordinates;
-    }
-
-    INV_UpdateItemUnderCursor(pPlayer, pInventory, pCursorItem_lcl, nMouseX, nMouseY, bIsDead, pGridCoords);
-    bHandled = true;
-    finish_hover:
-    if (!bHandled) {
-      CurrentInventoryPage = bySavedPage;
-      pMsg->bHandled = 0;
-      gpInvHoveredItem = 0;
-      pItemToDescribe = 0;
-      gbInvBodySlotUnderCursorExists = 0;
-      gbInvItemUnderCursorExists = 0;
       gnItemDescTitleMaxWidth = 1;
       return;
     }
-    gnItemDescTitleMaxWidth = 1;
-    CurrentInventoryPage = bySavedPage;
+
+    if (g_nCurrentInventoryPage == 0xb) {
+      const uint8_t nOldPage = CurrentInventoryPage;
+      if (IsInTradepage1ScreenRange(nX, nY)) {
+        CurrentInventoryPage = 1;
+        D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
+        INV_UpdateItemUnderCursor(pPlayer, pInventory, pCursorItem, nX, nY, 1, &pTradePage1GridScreenCoordinates);
+        bHandled = TRUE;
+      } else if (IsInTradePage2ScreenRange(nX, nY)) {
+        CurrentInventoryPage = 2;
+        D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
+        INV_UpdateItemUnderCursor(pPlayer, pInventory, pCursorItem, nX, nY, 2, &pTradePage2GridScreenCoordinates);
+        bHandled = TRUE;
+      }
+      CurrentInventoryPage = nOldPage;
+      if (!bHandled) {
+        pMsg->bHandled = 0;
+        gbInvItemUnderCursorExists = 0;
+        gbInvBodySlotUnderCursorExists = 0;
+        pItemToDescribe = 0;
+        gpInvHoveredItem = 0;
+      }
+      gnItemDescTitleMaxWidth = 1;
+      return;
+    }
+
+    if (g_nCurrentInventoryPage == 0xc) {
+      const uint8_t nOldPage = CurrentInventoryPage;
+      if (IsInBankPageScreenRange(nX, nY)) {
+        CurrentInventoryPage = 4;
+        D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
+        if (GAME::Game::CLIENT_CheckExpansion()) {
+          INV_UpdateItemUnderCursor(pPlayer, pInventory, pCursorItem, nX, nY, 4, &pBigBankPageGridScreenCoordinates);
+        } else {
+          INV_UpdateItemUnderCursor(pPlayer, pInventory, pCursorItem, nX, nY, 4, &pBankPageGridScreenCoordinates);
+        }
+      } else {
+        pMsg->bHandled = 0;
+        gbInvItemUnderCursorExists = 0;
+        gbInvBodySlotUnderCursorExists = 0;
+        pItemToDescribe = 0;
+        gpInvHoveredItem = 0;
+      }
+      CurrentInventoryPage = nOldPage;
+      gnItemDescTitleMaxWidth = 1;
+      return;
+    }
+
+    if (g_nCurrentInventoryPage == 0xe) {
+      const uint8_t nOldPage = CurrentInventoryPage;
+      if (IsInTransmogrifyScreenRange(nX, nY)) {
+        CurrentInventoryPage = 3;
+        D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
+        INV_UpdateItemUnderCursor(pPlayer, pInventory, pCursorItem, nX, nY, 3, &pTransmogrifyBoxGridScreenCoordinates);
+      } else {
+        pMsg->bHandled = 0;
+        gbInvItemUnderCursorExists = 0;
+        gbInvBodySlotUnderCursorExists = 0;
+        pItemToDescribe = 0;
+        gpInvHoveredItem = 0;
+      }
+      CurrentInventoryPage = nOldPage;
+      gnItemDescTitleMaxWidth = 1;
+      return;
+    }
+
+    if (ui::GetUIFlag(UI_MERCINV)) {
+      pMsg->bHandled = 0;
+      return;
+    }
+
+    pMsg->bHandled = 0;
+    gbInvItemUnderCursorExists = 0;
+    gbInvBodySlotUnderCursorExists = 0;
+    pItemToDescribe = 0;
+    gpInvHoveredItem = 0;
+    gnItemDescTitleMaxWidth = 0;
 }
 
 using ::D2Common::Units::GetClassIdInline;
