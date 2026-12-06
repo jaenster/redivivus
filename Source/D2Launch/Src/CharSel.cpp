@@ -1342,7 +1342,7 @@ void __stdcall CHARSEL_ScrollCharList(int32_t nScrollDelta) {
 BOOL __stdcall CHARSEL_HandleKeyNavExpansion(D2ControlMsg * pKeyMsg) {
     if (pKeyMsg->uMsg != 0x102) {
       switch (pKeyMsg->wParam) {
-        case VK_DOWN:
+        case 0x28:  // VK_DOWN
           if (nSelectedCharIndex < TotalCurrentChars - 1) {
             nSelectedCharIndex += 2;
             if (nSelectedCharIndex > TotalCurrentChars - 1) {
@@ -1360,7 +1360,7 @@ BOOL __stdcall CHARSEL_HandleKeyNavExpansion(D2ControlMsg * pKeyMsg) {
           }
           break;
 
-        case VK_UP:
+        case 0x26:  // VK_UP
           if (nSelectedCharIndex > 0) {
             nSelectedCharIndex -= 2;
             if (nSelectedCharIndex < 0) {
@@ -1378,7 +1378,7 @@ BOOL __stdcall CHARSEL_HandleKeyNavExpansion(D2ControlMsg * pKeyMsg) {
           }
           break;
 
-        case VK_RIGHT:
+        case 0x27:  // VK_RIGHT
           if (nSelectedCharIndex < TotalCurrentChars - 1 && nSelectedCharIndex % 2 == 0) {
             nSelectedCharIndex += 1;
             if (nSelectedCharIndex < g_nCharSelNavigationIndex) {
@@ -1389,7 +1389,7 @@ BOOL __stdcall CHARSEL_HandleKeyNavExpansion(D2ControlMsg * pKeyMsg) {
           }
           break;
 
-        case VK_LEFT:
+        case 0x25:  // VK_LEFT
           if (nSelectedCharIndex > 0 && nSelectedCharIndex % 2 != 0) {
             nSelectedCharIndex -= 1;
             if (nSelectedCharIndex < g_nCharSelNavigationIndex) {
@@ -1400,12 +1400,12 @@ BOOL __stdcall CHARSEL_HandleKeyNavExpansion(D2ControlMsg * pKeyMsg) {
           }
           break;
 
-        case VK_HOME:
+        case 0x24:  // VK_HOME
           g_nCharSelNavigationIndex = 0;
           nSelectedCharIndex = 0;
           break;
 
-        case VK_END:
+        case 0x23:  // VK_END
           if (TotalCurrentChars > gnCharSelScreenSlotCount) {
             g_nCharSelNavigationIndex = TotalCurrentChars - gnCharSelScreenSlotCount;
           }
