@@ -4,33 +4,33 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::DATATBLS::AnimTbls { constexpr auto d2lua_ov_4869 = &TXT_AllocTxt_AnimTbls; }
-namespace D2Common::DATATBLS::AnimTbls { constexpr auto d2lua_ov_4870 = &ANIMDATA_FreeAnimDataRecord; }
-namespace D2Common::DATATBLS::AnimTbls { constexpr auto d2lua_ov_4871 = &ANIMDATA_HashName; }
-namespace D2Common::DATATBLS::AnimTbls { constexpr auto d2lua_ov_4872 = &ANIMDATA_CompareNames; }
-namespace D2Common::DATATBLS::AnimTbls { constexpr auto d2lua_ov_4873 = &ANIMDATA_GetRecordByNameHash; }
-namespace D2Common::DATATBLS::AnimTbls { constexpr auto d2lua_ov_4874 = &ANIMDATA_GetAnimDataForUnit; }
-namespace D2Common::DATATBLS::AnimTbls { constexpr auto d2lua_ov_4875 = &ANIMDATA_SetAnimSpeedForUnit; }
-namespace D2Common::DATATBLS::AnimTbls { constexpr auto d2lua_ov_4876 = &ANIMDATA_GetFramesSpeedAndTrigger; }
+namespace D2Common::DATATBLS::AnimTbls { constexpr auto d2lua_ov_4868 = &TXT_AllocTxt_AnimTbls; }
+namespace D2Common::DATATBLS::AnimTbls { constexpr auto d2lua_ov_4869 = &ANIMDATA_FreeAnimDataRecord; }
+namespace D2Common::DATATBLS::AnimTbls { constexpr auto d2lua_ov_4870 = &ANIMDATA_HashName; }
+namespace D2Common::DATATBLS::AnimTbls { constexpr auto d2lua_ov_4871 = &ANIMDATA_CompareNames; }
+namespace D2Common::DATATBLS::AnimTbls { constexpr auto d2lua_ov_4872 = &ANIMDATA_GetRecordByNameHash; }
+namespace D2Common::DATATBLS::AnimTbls { constexpr auto d2lua_ov_4873 = &ANIMDATA_GetAnimDataForUnit; }
+namespace D2Common::DATATBLS::AnimTbls { constexpr auto d2lua_ov_4874 = &ANIMDATA_SetAnimSpeedForUnit; }
+namespace D2Common::DATATBLS::AnimTbls { constexpr auto d2lua_ov_4875 = &ANIMDATA_GetFramesSpeedAndTrigger; }
 
-D2LUA_OV_CHECK("D2Common.DATATBLS.AnimTbls.TXT_AllocTxt_AnimTbls", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4869, "pp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.AnimTbls.ANIMDATA_FreeAnimDataRecord", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4870, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.AnimTbls.ANIMDATA_HashName", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4871, "np");
-D2LUA_OV_CHECK("D2Common.DATATBLS.AnimTbls.ANIMDATA_CompareNames", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4872, "npp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.AnimTbls.ANIMDATA_GetRecordByNameHash", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4873, "pp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.AnimTbls.ANIMDATA_GetAnimDataForUnit", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4874, "pwnnnp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.AnimTbls.ANIMDATA_SetAnimSpeedForUnit", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4875, "vwn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.AnimTbls.ANIMDATA_GetFramesSpeedAndTrigger", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4876, "npppp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.AnimTbls.TXT_AllocTxt_AnimTbls", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4868, "pp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.AnimTbls.ANIMDATA_FreeAnimDataRecord", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4869, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.AnimTbls.ANIMDATA_HashName", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4870, "np");
+D2LUA_OV_CHECK("D2Common.DATATBLS.AnimTbls.ANIMDATA_CompareNames", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4871, "npp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.AnimTbls.ANIMDATA_GetRecordByNameHash", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4872, "pp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.AnimTbls.ANIMDATA_GetAnimDataForUnit", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4873, "pwnnnp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.AnimTbls.ANIMDATA_SetAnimSpeedForUnit", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4874, "vwn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.AnimTbls.ANIMDATA_GetFramesSpeedAndTrigger", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4875, "npppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4869, "D2Common.DATATBLS.AnimTbls.TXT_AllocTxt_AnimTbls", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4869, 6, "pp", "D2AnimDataStrc|D2PoolManagerStrc"),
-    D2LUA_OV(4870, "D2Common.DATATBLS.AnimTbls.ANIMDATA_FreeAnimDataRecord", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4870, 6, "vp", "D2AnimDataStrc"),
-    D2LUA_OV(4871, "D2Common.DATATBLS.AnimTbls.ANIMDATA_HashName", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4871, 6, "np", "LPSTR"),
-    D2LUA_OV(4872, "D2Common.DATATBLS.AnimTbls.ANIMDATA_CompareNames", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4872, 6, "npp", "uint32_t|uint32_t"),
-    D2LUA_OV(4873, "D2Common.DATATBLS.AnimTbls.ANIMDATA_GetRecordByNameHash", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4873, 6, "pp", "D2AnimDataRecordStrc|LPSTR"),
-    D2LUA_OV(4874, "D2Common.DATATBLS.AnimTbls.ANIMDATA_GetAnimDataForUnit", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4874, 6, "pwnnnp", "D2AnimDataRecordStrc|D2UnitStrc|D2InventoryStrc"),
-    D2LUA_OV(4875, "D2Common.DATATBLS.AnimTbls.ANIMDATA_SetAnimSpeedForUnit", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4875, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4876, "D2Common.DATATBLS.AnimTbls.ANIMDATA_GetFramesSpeedAndTrigger", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4876, 6, "npppp", "char|uint32_t|int|uint32_t"),
+    D2LUA_OV(4868, "D2Common.DATATBLS.AnimTbls.TXT_AllocTxt_AnimTbls", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4868, 6, "pp", "D2AnimDataStrc|D2PoolManagerStrc"),
+    D2LUA_OV(4869, "D2Common.DATATBLS.AnimTbls.ANIMDATA_FreeAnimDataRecord", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4869, 6, "vp", "D2AnimDataStrc"),
+    D2LUA_OV(4870, "D2Common.DATATBLS.AnimTbls.ANIMDATA_HashName", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4870, 6, "np", "LPSTR"),
+    D2LUA_OV(4871, "D2Common.DATATBLS.AnimTbls.ANIMDATA_CompareNames", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4871, 6, "npp", "uint32_t|uint32_t"),
+    D2LUA_OV(4872, "D2Common.DATATBLS.AnimTbls.ANIMDATA_GetRecordByNameHash", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4872, 6, "pp", "D2AnimDataRecordStrc|LPSTR"),
+    D2LUA_OV(4873, "D2Common.DATATBLS.AnimTbls.ANIMDATA_GetAnimDataForUnit", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4873, 6, "pwnnnp", "D2AnimDataRecordStrc|D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(4874, "D2Common.DATATBLS.AnimTbls.ANIMDATA_SetAnimSpeedForUnit", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4874, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4875, "D2Common.DATATBLS.AnimTbls.ANIMDATA_GetFramesSpeedAndTrigger", ::D2Common::DATATBLS::AnimTbls::d2lua_ov_4875, 6, "npppp", "char|uint32_t|int|uint32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_DataTbls_AnimTbls = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

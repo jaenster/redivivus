@@ -4,24 +4,24 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::DATATBLS::BeltsTbls { constexpr auto d2lua_ov_4885 = &LoadBeltsTxt; }
-namespace D2Common::DATATBLS::BeltsTbls { constexpr auto d2lua_ov_4886 = &FreeBeltsTxt; }
-namespace D2Common::DATATBLS::BeltsTbls { constexpr auto d2lua_ov_4887 = &TXT_Belts_GetLine; }
-namespace D2Common::DATATBLS::BeltsTbls { constexpr auto d2lua_ov_4888 = &GetBeltsLine; }
-namespace D2Common::DATATBLS::BeltsTbls { constexpr auto d2lua_ov_4889 = &GetInvRectFromBeltsTxt; }
+namespace D2Common::DATATBLS::BeltsTbls { constexpr auto d2lua_ov_4884 = &LoadBeltsTxt; }
+namespace D2Common::DATATBLS::BeltsTbls { constexpr auto d2lua_ov_4885 = &FreeBeltsTxt; }
+namespace D2Common::DATATBLS::BeltsTbls { constexpr auto d2lua_ov_4886 = &TXT_Belts_GetLine; }
+namespace D2Common::DATATBLS::BeltsTbls { constexpr auto d2lua_ov_4887 = &GetBeltsLine; }
+namespace D2Common::DATATBLS::BeltsTbls { constexpr auto d2lua_ov_4888 = &GetInvRectFromBeltsTxt; }
 
-D2LUA_OV_CHECK("D2Common.DATATBLS.BeltsTbls.LoadBeltsTxt", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4885, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.BeltsTbls.FreeBeltsTxt", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4886, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.BeltsTbls.TXT_Belts_GetLine", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4887, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.BeltsTbls.GetBeltsLine", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4888, "vnnp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.BeltsTbls.GetInvRectFromBeltsTxt", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4889, "vnnpn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.BeltsTbls.LoadBeltsTxt", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4884, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.BeltsTbls.FreeBeltsTxt", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4885, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.BeltsTbls.TXT_Belts_GetLine", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4886, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.BeltsTbls.GetBeltsLine", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4887, "vnnp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.BeltsTbls.GetInvRectFromBeltsTxt", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4888, "vnnpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4885, "D2Common.DATATBLS.BeltsTbls.LoadBeltsTxt", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4885, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4886, "D2Common.DATATBLS.BeltsTbls.FreeBeltsTxt", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4886, 6, "v", ""),
-    D2LUA_OV(4887, "D2Common.DATATBLS.BeltsTbls.TXT_Belts_GetLine", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4887, 6, "pn", "D2BeltsTxt"),
-    D2LUA_OV(4888, "D2Common.DATATBLS.BeltsTbls.GetBeltsLine", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4888, 6, "vnnp", "D2BeltsTxt"),
-    D2LUA_OV(4889, "D2Common.DATATBLS.BeltsTbls.GetInvRectFromBeltsTxt", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4889, 6, "vnnpn", "int32_t"),
+    D2LUA_OV(4884, "D2Common.DATATBLS.BeltsTbls.LoadBeltsTxt", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4884, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4885, "D2Common.DATATBLS.BeltsTbls.FreeBeltsTxt", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4885, 6, "v", ""),
+    D2LUA_OV(4886, "D2Common.DATATBLS.BeltsTbls.TXT_Belts_GetLine", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4886, 6, "pn", "D2BeltsTxt"),
+    D2LUA_OV(4887, "D2Common.DATATBLS.BeltsTbls.GetBeltsLine", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4887, 6, "vnnp", "D2BeltsTxt"),
+    D2LUA_OV(4888, "D2Common.DATATBLS.BeltsTbls.GetInvRectFromBeltsTxt", ::D2Common::DATATBLS::BeltsTbls::d2lua_ov_4888, 6, "vnnpn", "int32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_DataTbls_BeltTbls = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

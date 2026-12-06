@@ -32,6 +32,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Game/D2Game.h"
 #include "Source/D2Lang/D2Lang.h"
+#include "Source/D2Lang/Unicode/UnicodeChar.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Headers/d2_platform.h"
@@ -3339,7 +3340,7 @@ struct D2NpcMenuOptions D2NpcMenuOptions[48] = {
     }
 }; D2_GLOBAL_GUARD(D2NpcMenuOptions, "D2Client::NPC::D2NpcMenuOptions");
 }} // namespace D2Client::NPC
-static uint16_t gnNpcMenuQuestIdTable[256] = {
+uint16_t gnNpcMenuQuestIdTable[256] = {
     0x0,
     0x1,
     0x2,
@@ -3596,7 +3597,7 @@ static uint16_t gnNpcMenuQuestIdTable[256] = {
     0xdd,
     0xde,
     0x9f
-}; D2_STATIC_GUARD(gnNpcMenuQuestIdTable, "gnNpcMenuQuestIdTable");
+}; D2_GLOBAL_GUARD(gnNpcMenuQuestIdTable, "gnNpcMenuQuestIdTable");
 namespace D2Client { namespace UI { namespace npcmenu {
 D2NpcMenuStateStrc gNpcMenuState = {0}; D2_GLOBAL_GUARD(gNpcMenuState, "D2Client::UI::npcmenu::gNpcMenuState");
 }}} // namespace D2Client::UI::npcmenu
@@ -3629,15 +3630,6 @@ int32_t __stdcall NPCMENU_GetMonsterSpecialType() {
     return gnMonsterSpecialType;
 }
 
-void __fastcall NPCMENU_ConvertQuestId(short * nInput, int, uint16_t * pResult) {
-    uint16_t nConvertedId = *nInput;
-    if (nConvertedId < 0x100) {
-      *pResult = gnNpcMenuQuestIdTable[nConvertedId];
-      return;
-    }
-
-    *pResult = nConvertedId;
-}
 
 D2UnitStrc * __stdcall GetInteractedUnit() {
     if (gNpcMenuState.bInteractingWithNpc) {
@@ -6025,8 +6017,7 @@ void __stdcall NPCMENU_ShowMainMenuDialog() {
     D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszNpcName, UNIT::CUnit::GetName(gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : nullptr));
     int nNameLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszNpcName);
     for (int nCharIdx = 0; nCharIdx < nNameLength; nCharIdx++) {
-      uint16_t wChar = wszNpcName[nCharIdx];
-      wszNpcName[nCharIdx] = wChar < 0x100 ? gnNpcMenuQuestIdTable[wChar] : wChar;
+      wszNpcName[nCharIdx] = ((UnicodeChar*)&wszNpcName[nCharIdx])->toLower().wChar;
     }
 
     Dialog::AddStringData(gNpcMenuState.pMainMenuDialog, wszNpcName, 0x15, 0, 4, 1, nullptr, 0);
@@ -7459,5 +7450,6 @@ static void * keep_004b21c0 = (0 ? (NPCMENU_RemoveRowOptionSlot2(*(int *)0), (vo
 static void * keep_004b21e0 = (0 ? (NPCMENU_RemoveRowOptionSlot3(*(int *)0), (void *)0) : (void *)0);
 static void * keep_004b2200 = (0 ? (NPCMENU_RemoveRowOptionSlot4(*(int *)0), (void *)0) : (void *)0);
 static void * keep_004b2220 = (0 ? (NPCMENU_EnableCainIdentifyOption(*(int *)0), (void *)0) : (void *)0);
+static void * keep_004b15f0 = (0 ? (((UnicodeChar *)0)->toLower(), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::npcmenu

@@ -4,33 +4,33 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UNIT::Path { constexpr auto d2lua_ov_4447 = &ConfirmTarget; }
-namespace D2Client::UNIT::Path { constexpr auto d2lua_ov_4448 = &thunk_PATH_SnapPositionToTile; }
-namespace D2Client::UNIT::Path { constexpr auto d2lua_ov_4449 = &PATH_SetTargetAndCalculate; }
-namespace D2Client::UNIT::Path { constexpr auto d2lua_ov_4450 = &Unreferenced_004804d0; }
-namespace D2Client::UNIT::Path { constexpr auto d2lua_ov_4451 = &PATH_MoveUnitToPoint; }
-namespace D2Client::UNIT::Path { constexpr auto d2lua_ov_4452 = &PATH_SetTargetUnitAndCalculate; }
-namespace D2Client::UNIT::Path { constexpr auto d2lua_ov_4453 = &PATH_StepAndCreateTrailEffects; }
-namespace D2Client::UNIT::Path { constexpr auto d2lua_ov_4454 = &CLIENT_UpdateUnitFrame; }
+namespace D2Client::UNIT::Path { constexpr auto d2lua_ov_4446 = &ConfirmTarget; }
+namespace D2Client::UNIT::Path { constexpr auto d2lua_ov_4447 = &thunk_PATH_SnapPositionToTile; }
+namespace D2Client::UNIT::Path { constexpr auto d2lua_ov_4448 = &PATH_SetTargetAndCalculate; }
+namespace D2Client::UNIT::Path { constexpr auto d2lua_ov_4449 = &Unreferenced_004804d0; }
+namespace D2Client::UNIT::Path { constexpr auto d2lua_ov_4450 = &PATH_MoveUnitToPoint; }
+namespace D2Client::UNIT::Path { constexpr auto d2lua_ov_4451 = &PATH_SetTargetUnitAndCalculate; }
+namespace D2Client::UNIT::Path { constexpr auto d2lua_ov_4452 = &PATH_StepAndCreateTrailEffects; }
+namespace D2Client::UNIT::Path { constexpr auto d2lua_ov_4453 = &CLIENT_UpdateUnitFrame; }
 
-D2LUA_OV_CHECK("D2Client.UNIT.Path.ConfirmTarget", ::D2Client::UNIT::Path::d2lua_ov_4447, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Path.thunk_PATH_SnapPositionToTile", ::D2Client::UNIT::Path::d2lua_ov_4448, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Path.PATH_SetTargetAndCalculate", ::D2Client::UNIT::Path::d2lua_ov_4449, "nwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Path.Unreferenced_004804d0", ::D2Client::UNIT::Path::d2lua_ov_4450, "n");
-D2LUA_OV_CHECK("D2Client.UNIT.Path.PATH_MoveUnitToPoint", ::D2Client::UNIT::Path::d2lua_ov_4451, "vwnnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Path.PATH_SetTargetUnitAndCalculate", ::D2Client::UNIT::Path::d2lua_ov_4452, "nwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Path.PATH_StepAndCreateTrailEffects", ::D2Client::UNIT::Path::d2lua_ov_4453, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.Path.CLIENT_UpdateUnitFrame", ::D2Client::UNIT::Path::d2lua_ov_4454, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Path.ConfirmTarget", ::D2Client::UNIT::Path::d2lua_ov_4446, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Path.thunk_PATH_SnapPositionToTile", ::D2Client::UNIT::Path::d2lua_ov_4447, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Path.PATH_SetTargetAndCalculate", ::D2Client::UNIT::Path::d2lua_ov_4448, "nwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Path.Unreferenced_004804d0", ::D2Client::UNIT::Path::d2lua_ov_4449, "n");
+D2LUA_OV_CHECK("D2Client.UNIT.Path.PATH_MoveUnitToPoint", ::D2Client::UNIT::Path::d2lua_ov_4450, "vwnnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Path.PATH_SetTargetUnitAndCalculate", ::D2Client::UNIT::Path::d2lua_ov_4451, "nwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Path.PATH_StepAndCreateTrailEffects", ::D2Client::UNIT::Path::d2lua_ov_4452, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.Path.CLIENT_UpdateUnitFrame", ::D2Client::UNIT::Path::d2lua_ov_4453, "vw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4447, "D2Client.UNIT.Path.ConfirmTarget", ::D2Client::UNIT::Path::d2lua_ov_4447, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4448, "D2Client.UNIT.Path.thunk_PATH_SnapPositionToTile", ::D2Client::UNIT::Path::d2lua_ov_4448, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4449, "D2Client.UNIT.Path.PATH_SetTargetAndCalculate", ::D2Client::UNIT::Path::d2lua_ov_4449, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(4450, "D2Client.UNIT.Path.Unreferenced_004804d0", ::D2Client::UNIT::Path::d2lua_ov_4450, 4, "n", ""),
-    D2LUA_OV(4451, "D2Client.UNIT.Path.PATH_MoveUnitToPoint", ::D2Client::UNIT::Path::d2lua_ov_4451, 4, "vwnnnnn", "D2UnitStrc"),
-    D2LUA_OV(4452, "D2Client.UNIT.Path.PATH_SetTargetUnitAndCalculate", ::D2Client::UNIT::Path::d2lua_ov_4452, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(4453, "D2Client.UNIT.Path.PATH_StepAndCreateTrailEffects", ::D2Client::UNIT::Path::d2lua_ov_4453, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4454, "D2Client.UNIT.Path.CLIENT_UpdateUnitFrame", ::D2Client::UNIT::Path::d2lua_ov_4454, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4446, "D2Client.UNIT.Path.ConfirmTarget", ::D2Client::UNIT::Path::d2lua_ov_4446, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4447, "D2Client.UNIT.Path.thunk_PATH_SnapPositionToTile", ::D2Client::UNIT::Path::d2lua_ov_4447, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4448, "D2Client.UNIT.Path.PATH_SetTargetAndCalculate", ::D2Client::UNIT::Path::d2lua_ov_4448, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(4449, "D2Client.UNIT.Path.Unreferenced_004804d0", ::D2Client::UNIT::Path::d2lua_ov_4449, 4, "n", ""),
+    D2LUA_OV(4450, "D2Client.UNIT.Path.PATH_MoveUnitToPoint", ::D2Client::UNIT::Path::d2lua_ov_4450, 4, "vwnnnnn", "D2UnitStrc"),
+    D2LUA_OV(4451, "D2Client.UNIT.Path.PATH_SetTargetUnitAndCalculate", ::D2Client::UNIT::Path::d2lua_ov_4451, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(4452, "D2Client.UNIT.Path.PATH_StepAndCreateTrailEffects", ::D2Client::UNIT::Path::d2lua_ov_4452, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4453, "D2Client.UNIT.Path.CLIENT_UpdateUnitFrame", ::D2Client::UNIT::Path::d2lua_ov_4453, 4, "vw", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Unit_Path = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

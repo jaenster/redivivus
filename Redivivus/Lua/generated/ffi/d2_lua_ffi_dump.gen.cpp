@@ -42520,7 +42520,7 @@ static void R1409() {
 }
 static d2_lua_ffi_dump::Add s_tR1409(&R1409);
 
-// UnicodeChar: Source/D2Lang/Unicode/UnicodeChar.h:9
+// UnicodeChar: Source/D2Lang/Unicode/UnicodeChar.h:12
 static void R1410() {
     using namespace d2_lua_ffi_dump;
     typedef ::UnicodeChar T;
