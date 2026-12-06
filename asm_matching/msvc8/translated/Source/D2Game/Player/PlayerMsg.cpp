@@ -4639,7 +4639,9 @@ static int32_t __stdcall MERC_CanEquipItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGa
         break;
 
       case 0x167:
-        if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Shield) || D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Sword) && !D2Common::ITEMS::Items::IsTwoHanded(pUnit2)) {
+        if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Shield)) {
+          bCanEquip = TRUE;
+        } else if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Sword) && !D2Common::ITEMS::Items::IsTwoHanded(pUnit2)) {
           bCanEquip = TRUE;
         }
         break;
