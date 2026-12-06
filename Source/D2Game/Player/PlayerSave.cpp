@@ -2278,10 +2278,17 @@ int32_t __fastcall SERVER_LoadPlayerFromSaveFile(::SGAMEDATA * pGame, D2ClientSt
     if (nSavefileSize < 8) {
       return 9;
     }
-    if (pSavefile->dwHeader != 0xaa55aa55) {
+    // The header words are read through an 8-byte local copy (the Mac build calls SMemCopy here); VC8 expands the
+    // copy into two register loads.
+    struct {
+      uint32_t dwHeader;
+      uint32_t dwFileVersion;
+    } sHeader;
+    memcpy(&sHeader, pSavefile, sizeof(sHeader));
+    if (sHeader.dwHeader != 0xaa55aa55) {
       return 9;
     }
-    if (pSavefile->dwFileVersion < 0x5c) {
+    if (sHeader.dwFileVersion <= 0x5b) {
       nResult = SEVER_loadFrom_Old_Savegame(pGame, pClient, pSavefile, nSavefileSize, ppUnit, pRoom, nSpawnX, nSpawnY);
       return nResult;
     }
