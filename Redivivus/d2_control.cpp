@@ -325,7 +325,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                 "\"collpat\":\"0x%X\",\"collres\":\"0x%X\",\"size\":%d,\"dir\":%d,\"room\":\"0x%X\"}",
                 i ? "," : "", i, (int)pUnit->eAnimMode.field_1c,
                 (int)pPath->Coords.tSubtile.nPosX, (int)pPath->Coords.tSubtile.nPosY,
-                (int)pPath->nTargetX, (int)pPath->nTargetY,
+                (int)pPath->tTargetCoord.nX, (int)pPath->tTargetCoord.nY,
                 (int)pPath->nSavedTargetX, (int)pPath->nSavedTargetY,
                 (int)pPath->dwPathPoints, (int)pPath->nPathPointIndex, (int)pPath->nSavedPathPoints,
                 (int)pPath->ePathType, (int)pPath->dwPrevPathType,
@@ -574,7 +574,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                 const int nMode = (int)pUnit->eAnimMode.field_1c;
                 const int nPts = pPath ? (int)pPath->dwPathPoints : -1;
                 if (nPts > 0) nWithPath++;
-                if (pPath && (pPath->nTargetX || pPath->nTargetY)) nWithTarget++;
+                if (pPath && (pPath->tTargetCoord.nX || pPath->tTargetCoord.nY)) nWithTarget++;
                 if (nMode != 0) nMoving++;
                 nSeen++;
                 if (nSeen <= nStart || nEmitted >= nCount || u > (int)sizeof(aiOut) - 220) continue;
@@ -595,7 +595,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                     nEmitted ? "," : "", (int)pUnit->nClassId, (int)pUnit->nUnitGUID, nMode,
                     pPath ? (int)pPath->Coords.tSubtile.nPosX : -1,
                     pPath ? (int)pPath->Coords.tSubtile.nPosY : -1,
-                    pPath ? (int)pPath->nTargetX : -1, pPath ? (int)pPath->nTargetY : -1,
+                    pPath ? (int)pPath->tTargetCoord.nX : -1, pPath ? (int)pPath->tTargetCoord.nY : -1,
                     nPts, pPath ? (int)pPath->nPathPointIndex : -1,
                     pPath ? (int)pPath->ePathType : -1,
                     (unsigned)pUnit->eUnitFlags,

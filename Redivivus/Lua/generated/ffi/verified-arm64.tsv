@@ -1117,7 +1117,7 @@ C	D2PathDirectionVectorStrc	0	struct
 C	D2PathExtractFrameStrc	0	struct
 C	D2PathPointStrc	0	struct
 C	D2PathPosStrc	0	struct
-C	D2PathTypeArg	0	struct
+C	D2PathSegmentStrc	0	struct
 C	D2PathUnion	0	union
 C	D2PcxHeaderStrc	0	struct
 C	D2PcxRgbStrc	0	struct
@@ -1495,7 +1495,7 @@ C	D2WinTextBoxLineStrc	0	struct
 C	D2WinTextBoxListStateStrc	0	struct
 C	D2WinTimer	0	struct
 C	D2WinTrustData	0	struct
-C	D2WinTrustFileInfo	0	struct
+C	D2WinTrustFileInfo	1	struct
 C	D2WinWndHandlerStrc	0	struct
 C	D2WispFindScratchUnion	0	union
 C	D2XSHA1ContextStrc	0	struct
@@ -1850,7 +1850,7 @@ V	D2ClientLightPulseStrc	aefd10c9398cfe66	ok
 V	D2ClientMonAnimModeEntryStrc	98209c4fa3eb8d58	ok
 V	D2ClientSoundChannelStrc	15f326124c715f2c	ok
 V	D2ClientSpriteLoadStatusStrc	729312b5c0ac79a9	ok
-V	D2ClientStrc	1fdbf4d9633e5aff	ok
+V	D2ClientStrc	1281d22197bb4987	ok
 V	D2ClientTimerStrc	d99c62c341105bf4	ok
 V	D2ClientVisibilityBufferStrc	5f23e20e2e1456e2	ok
 V	D2ClientVisibilityEntryStrc	a2ab8878667527da	ok
@@ -1978,7 +1978,7 @@ V	D2DrlgVertexStrc	f28647d19ec2b5a2	ok
 V	D2DrlgWallLayerGridsStrc	40f9bc9187e95b41	ok
 V	D2DynamicPathCoordsStrc	f5c9622492bc8ec9	ok
 V	D2DynamicPathCoordsUnion	05171527a8d1a3fb	ok
-V	D2DynamicPathStrc	56d6cfe1b0d59a51	ok
+V	D2DynamicPathStrc	fdb29d48de633548	ok
 V	D2ElemDmgStatTripleStrc	f3627f0adbd97c61	ok
 V	D2ElemTypesTxt	023afe73f1c4279c	ok
 V	D2EndGameUiState	e500736068482ced	ok
@@ -2493,7 +2493,7 @@ V	D2PathDirectionVectorStrc	02f5e649776e0cd2	ok
 V	D2PathExtractFrameStrc	3917cd43e55a32b3	ok
 V	D2PathPointStrc	4777fc24ac1a9671	ok
 V	D2PathPosStrc	870bba1cb8c92f9c	ok
-V	D2PathTypeArg	9121039154bd48ef	ok
+V	D2PathSegmentStrc	a559c69140e16f99	ok
 V	D2PathUnion	e2a7d2d002c41e16	ok
 V	D2PcxHeaderStrc	ff6891fccbafa6e7	ok
 V	D2PcxRgbStrc	f24702bdbd4062e4	ok
