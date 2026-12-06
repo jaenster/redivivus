@@ -1362,93 +1362,65 @@ static void INPUT_ContinuePlayerMovement(D2UnderMouseStrc * pMouse) {
 // 1.14d mac: 0012368e
 static BOOL __stdcall PLAYER_CalculateMovementTarget(D2UnitStrc * pPlayerUnit, D2UnderMouseStrc * pMouseCtx) {
     // Static local variables (originally global data)
-    static int gnLastMovementTargetEntryIndex; D2_STATIC_GUARD_BSS(gnLastMovementTargetEntryIndex, "D2Client::UNIT::Player::PLAYER_CalculateMovementTarget::gnLastMovementTargetEntryIndex");
+    static uint32_t gnLastMovementTargetEntryIndex; D2_STATIC_GUARD_BSS(gnLastMovementTargetEntryIndex, "D2Client::UNIT::Player::PLAYER_CalculateMovementTarget::gnLastMovementTargetEntryIndex");
 
-    int nSrcY;
-    int nSrcX;
-    uint32_t dwFlags;
-    eD2PlayerAnimMode ePlayerMode;
-    eD2UnitType eUnitType = pPlayerUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nSrcX = pPlayerUnit->pPath.pStaticPath->nPosX;
-    } else if (pPlayerUnit->pPath.pDynamicPath) {
-      nSrcX = D2Common::PATH::DynamicPath::GetXPos(pPlayerUnit->pPath.pDynamicPath);
-    } else {
-      nSrcX = 0;
+    const int nSrcX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayerUnit);
+    const int nSrcY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayerUnit);
+    int nDeltaX = pMouseCtx->nX - nSrcX;
+    int nDeltaY = pMouseCtx->nY - nSrcY;
+    if ((nDeltaX < 0 ? -nDeltaX : nDeltaX) >= 0x100 || (nDeltaY < 0 ? -nDeltaY : nDeltaY) >= 0x100) {
+      return 0;
     }
-
-    eD2UnitType eUnitTypeForY = pPlayerUnit->eUnitType;
-    if (eUnitTypeForY == UNIT_OBJECT || (int)eUnitTypeForY > 3 && (int)eUnitTypeForY <= 5) {
-      nSrcY = pPlayerUnit->pPath.pStaticPath->nPosY;
-    } else if (pPlayerUnit->pPath.pDynamicPath) {
-      nSrcY = D2Common::PATH::DynamicPath::GetYPos(pPlayerUnit->pPath.pDynamicPath);
-    } else {
-      nSrcY = 0;
-    }
-
-    uint32_t nDeltaX = pMouseCtx->nX - nSrcX;
-    uint32_t nDeltaY = pMouseCtx->nY - nSrcY;
-    uint32_t nAbsDist = nDeltaX;
-    if ((int)nDeltaX < 0) {
-      nAbsDist = -nDeltaX;
-    }
-    if ((int)nAbsDist >= 0x100) {
+    if ((nDeltaX < 0 ? -nDeltaX : nDeltaX) < 1 && (nDeltaY < 0 ? -nDeltaY : nDeltaY) < 1) {
       return 0;
     }
 
-    nAbsDist = nDeltaY;
-    if ((int)nDeltaY < 0) {
-      nAbsDist = -nDeltaY;
-    }
-    if ((int)nAbsDist >= 0x100) {
-      return 0;
+    int nDistance = Draw::Weather::WEATHER_ApproximateDistance(nDeltaX, nDeltaY);
+    if (nDistance <= 1) {
+      nDistance = 1;
     }
 
-    nAbsDist = nDeltaX;
-    if ((int)nDeltaX < 0) {
-      nAbsDist = -nDeltaX;
-    }
-    if ((int)nAbsDist < 1) {
-      nAbsDist = nDeltaY;
-      if ((int)nDeltaY < 0) {
-        nAbsDist = -nDeltaY;
-      }
-      if ((int)nAbsDist < 1) {
-        return 0;
-      }
-    }
-
-    int nApproxDist = Draw::Weather::WEATHER_ApproximateDistance(nDeltaX, nDeltaY);
-    if (nApproxDist <= 1) {
-      nApproxDist = 1;
-    }
-
-    nAbsDist = pMouseCtx->flags;
-    uint32_t nMinMoveDist = 3;
-    if (!(nAbsDist & 4) || !(nAbsDist & 0x40)) {
-      if (nAbsDist & 8) {
-        nMinMoveDist = (uint32_t)(uint8_t)nAbsDist >> 6 & 1 | 4;
-      } else {
-        if (nAbsDist & 0x10) {
-          nMinMoveDist = 0;
-        }
+    int nMinMoveDist;
+    if (pMouseCtx->flags & 4) {
+      nMinMoveDist = 3;
+      if (pMouseCtx->flags & 0x40) {
+        nMinMoveDist = 5;
+      } else if (pMouseCtx->flags & 8) {
+        nMinMoveDist = (((uint8_t)pMouseCtx->flags >> 6) & 1) | 4;
+      } else if (pMouseCtx->flags & 0x10) {
+        nMinMoveDist = 0;
       }
     } else {
-      nMinMoveDist = 5;
+      nMinMoveDist = 3;
+      if (pMouseCtx->flags & 8) {
+        nMinMoveDist = (((uint8_t)pMouseCtx->flags >> 6) & 1) | 4;
+      } else if (pMouseCtx->flags & 0x10) {
+        nMinMoveDist = 0;
+      }
     }
-    if (nApproxDist < (int)nMinMoveDist) {
-      nDeltaX = (uint32_t)((float)nMinMoveDist / (float)nApproxDist * (float)(int)nDeltaX);
-      nDeltaY = (uint32_t)((float)nMinMoveDist / (float)nApproxDist * (float)(int)nDeltaY);
+
+    if (nDistance < nMinMoveDist) {
+      const float fScale = (float)nMinMoveDist / nDistance;
+      nDeltaX = (int)(nDeltaX * fScale);
+      nDeltaY = (int)(nDeltaY * fScale);
     }
 
     pMouseCtx->nX = nSrcX + nDeltaX;
     pMouseCtx->nY = nSrcY + nDeltaY;
-    int32_t nFrameIndex = GAME::Game::GetEntryIndex();
-    if (!(pPlayerUnit->eUnitType != UNIT_PLAYER || !(*(uint8_t*)&pMouseCtx->flags & 8) || (ePlayerMode = pPlayerUnit->eAnimMode.ePlayerMode , ePlayerMode < Walk) || ePlayerMode > eD2PlayerAnimMode_ns::Run && ePlayerMode != TownWalk || (uint32_t)(nFrameIndex - gnLastMovementTargetEntryIndex) >= 7)) {
-      return 0;
+    const uint32_t nEntryIndex = GAME::Game::GetEntryIndex();
+    if (pPlayerUnit->eUnitType == UNIT_PLAYER && (pMouseCtx->flags & 8)) {
+      switch (pPlayerUnit->eAnimMode.ePlayerMode) {
+        case eD2PlayerAnimMode_ns::Walk:
+        case eD2PlayerAnimMode_ns::Run:
+        case eD2PlayerAnimMode_ns::TownWalk:
+          if (nEntryIndex - gnLastMovementTargetEntryIndex < 7) {
+            return 0;
+          }
+          break;
+      }
     }
 
-    gnLastMovementTargetEntryIndex = nFrameIndex;
+    gnLastMovementTargetEntryIndex = nEntryIndex;
     return 1;
 }
 

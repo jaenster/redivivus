@@ -45,6 +45,7 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Game/Quests/QUESTS.twin.inline.h"
 #include "Source/D2Game/Quests/Quests/A1Q0.h"
 #include "Source/D2Game/Quests/A1Q3.h"
 #include "Source/D2Game/Quests/Quests/A1Q7.h"
@@ -126,14 +127,6 @@ namespace D2Game { namespace Quests { namespace QUESTS {
 D2UnitDataPlayerInteractedNPCStrc * __fastcall Unreferenced_00543540(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
     return pDVar1->pInteractedNPCs[pGame->nDifficulty];
-}
-
-int __fastcall Unreferenced_00543560(int nIndex) {
-    if (nIndex >= 0 && nIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtSuperUniquesSize) {
-      return D2Common::ITEMS::Items::sgptDataTable->pTxtSuperUniques[nIndex].hcIdx;
-    }
-
-    return -1;
 }
 
 // @sourcefile .\QUESTS\QUESTS.CPP
@@ -387,14 +380,6 @@ static void __stdcall QUEST_DispatchToUnit(bool bForce, D2QuestArgStrc * pCall) 
     } while (true);
 }
 
-static inline int GetSuperUniqueHcIdxInline(int nSuperUnique) {
-    if (nSuperUnique >= 0 && nSuperUnique < D2Common::ITEMS::Items::sgptDataTable->nTxtSuperUniquesSize) {
-      return D2Common::ITEMS::Items::sgptDataTable->pTxtSuperUniques[nSuperUnique].hcIdx;
-    }
-
-    return -1;
-}
-
 // Called server-side when any monster dies. Resolves the effective killer (falls back to the first client in SP if killer is null, or traces a minion back to its owner). Checks if the dead monster is a super-unique with a quest-relevant hcIdx or a special class ID (Diablo seal infectors 0xF2/0xF3, Baal 0x220, super-unique 0x187), then dispatches a QUEST_EVENT=8 (monster killed) to the resolved player unit via QUEST_DispatchToUnit.
 // 1.14d mac: 00213930
 void __fastcall QUEST_OnMonsterKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pKiller) {
@@ -430,7 +415,7 @@ void __fastcall QUEST_OnMonsterKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     bool bForce = false;
     if (Monsters::CheckMonsterType(pUnit, 2)) {
       int nBossNo = Monsters::GetBossNo(pUnit);
-      switch (GetSuperUniqueHcIdxInline(nBossNo)) {
+      switch (Unreferenced_00543560(nBossNo)) {
         case 0x1a:
         case 0x1b:
         case 0x1d:
@@ -2687,6 +2672,7 @@ static void __stdcall QUEST_AddPlayerGUIDToTrackingList(uint32_t nPlayerGUID, in
     }
 }
 
+static void * keep_00543560 = (0 ? (Unreferenced_00543560(*(int *)0), (void *)0) : (void *)0);
 static void * keep_00544f60 = (0 ? (QUEST_MarkNPCsAsIntroduced(*(::SGAMEDATA * *)0, *(int32_t * *)0, *(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00545d40 = (0 ? (QUEST_InitializeQuestDataStruct(*(::SGAMEDATA * *)0, *(uint32_t *)0, *(bool *)0, *(D2QuestDataStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00594700 = (0 ? (QUEST_AddPlayerGUIDToTrackingList(*(uint32_t *)0, *(int32_t *)0, *(D2QuestDataA1Q5Strc * *)0), (void *)0) : (void *)0);

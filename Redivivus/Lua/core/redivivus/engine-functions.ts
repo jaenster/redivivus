@@ -1961,7 +1961,7 @@ export interface NS_D2Client_GAME_SCmd<T extends Tier> {
     readonly "CLIENT_HandleConnectionRefusedPacket": EngineFunction<(this: void, pBytes: P<T, "uint8_t"> | undefined) => void>;
     readonly "DecodeIncoming0x18": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, pDest: P<T, "D2GSPacket0x18Decoded"> | undefined) => void>;
     readonly "DecodeIncoming0x95": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, pDest: P<T, "D2GSPacket0x95Decoded"> | undefined) => void>;
-    readonly "DecodeIncoming0x96": EngineFunction<(this: void, pDest: P<T, "D2GSPacket0x96Decoded"> | undefined, pBytes: P<T, "char"> | undefined) => void>;
+    readonly "DecodeIncoming0x96": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, pDest: P<T, "D2GSPacket0x96Decoded"> | undefined) => void>;
     readonly "DownloadSave": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined) => void>;
     readonly "FreeServerCmd": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "GetTxtMonStatsSize": EngineFunction<(this: void) => number>;
@@ -3280,7 +3280,7 @@ export interface NS_D2Client_UI_Inv<T extends Tier> {
     readonly "INV_ConsumeInputEvent": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
     readonly "INV_DrawBodySlotCursorHighlight": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined) => void>;
     readonly "INV_DrawBodySlotHighlight": EngineFunction<(this: void, pSlotRect: P<T, "D2InventoryEntryStrc"> | undefined, nColorIndex: number) => void>;
-    readonly "INV_DrawGridPlacementHighlight": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pUnit: U<T> | undefined, byColor: number, nGridIndex: number, pGridCoords: P<T, "D2GridScreenCoordinates"> | undefined) => void>;
+    readonly "INV_DrawGridPlacementHighlight": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pUnit: U<T> | undefined, nPage: number, nGridIndex: number, pGridCoords: P<T, "D2GridScreenCoordinates"> | undefined) => void>;
     readonly "INV_DrawHirelingCursorHighlight": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "INV_DrawHirelingEmptySlots": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "INV_DrawHirelingEquippedItems": EngineFunction<(this: void, pMercUnit: U<T> | undefined) => void>;
@@ -3361,7 +3361,7 @@ export interface NS_D2Client_UI_Inv<T extends Tier> {
     readonly "INV_IsMouseOverCloseButton": EngineFunction<(this: void, nMouseX: number, nMouseY: number) => number>;
     readonly "INV_IsMouseOverGoldButton": EngineFunction<(this: void, nX: number, nY: number) => number>;
     readonly "INV_IsMouseOverStashCloseBtn": EngineFunction<(this: void, nMouseX: number, nMouseY: number) => number>;
-    readonly "INV_IsMouseOverStashGoldBtn": EngineFunction<(this: void, nMouseY: number, nMouseX: number) => number>;
+    readonly "INV_IsMouseOverStashGoldBtn": EngineFunction<(this: void, nMouseX: number, nMouseY: number) => number>;
     readonly "INV_IsMouseOverTransmuteBtn": EngineFunction<(this: void, nX: number, nY: number) => number>;
     readonly "INV_IsMouseOverWeaponSwapSlot": EngineFunction<(this: void, nX: number, nY: number) => number>;
     readonly "INV_IsPlayerInventoryMode": EngineFunction<(this: void) => number>;
@@ -5711,7 +5711,7 @@ export interface NS_D2Common_DATATBLS_MonsterTbls<T extends Tier> {
     readonly "MONSTER_SetVelocityByIndex": EngineFunction<(this: void, nMonStatsId: number, nVelocity: number) => void>;
     readonly "ResizeParsedTCEntries": EngineFunction<(this: void, pParsedTC: P<T, "D2ParsedTreasureClassStrc"> | undefined, nCount: number) => void>;
     readonly "TC_ExtendTreasureClassSize": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => P<T, "D2ParsedTreasureClassStrc"> | undefined>;
-    readonly "TC_ExtractNextIntModifier": EngineFunction<(this: void, cSeparator: number, ppCursor: P<T, "char"> | undefined) => number>;
+    readonly "TC_ExtractNextIntModifier": EngineFunction<(this: void, ppCursor: P<T, "char"> | undefined, cSeparator: number) => number>;
     readonly "TC_GenerateAutoItemTypeTreasureClasses": EngineFunction<(this: void) => void>;
     readonly "TC_GetParsedTreasureClassByLevel": EngineFunction<(this: void, nTreasureClassId: number, nLevel: number) => P<T, "D2ParsedTreasureClassStrc"> | undefined>;
     readonly "TC_LookupTreasureClassByName": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => P<T, "D2ParsedTreasureClassStrc"> | undefined>;
@@ -9873,7 +9873,7 @@ export interface NS_D2Game_Monsters<T extends Tier> {
     readonly "MONSTER_StealPotionFromBelt": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, dwUnused1: number, bShouldTrigger: number) => void>;
     readonly "MONSTER_SuicideExplosion": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nUnused1: number, nUnused2: number) => void>;
     readonly "MONSTER_TransferEnchantments": EngineFunction<(this: void, pSrcUnit: U<T> | undefined, bAppend: number, pDstUnit: U<T> | undefined) => void>;
-    readonly "MONUMOD_RollRandomModifier": EngineFunction<(this: void, pUnit: U<T> | undefined, pUsedUModFlags: P<T, "uint8_t"> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => number>;
+    readonly "MONUMOD_RollRandomModifier": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUsedUModFlags: P<T, "uint8_t"> | undefined) => number>;
     readonly "MONUMOD_TickAlwaysRunAi": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nUModId: number, bUnique: number) => void>;
     readonly "SERVER_AwardKillExperience": EngineFunction<(this: void, pUnit: U<T> | undefined, pVictim: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "SERVER_SpawnMonster": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, nX: number, nY: number, nClassId: number, nGUID: number, nSeed: number, bIsChampion: number, bIsSuperUnique: number, nSuperUniqueId: number, mods: P<T, "char"> | undefined) => U<T> | undefined>;
@@ -10763,7 +10763,8 @@ export interface NS_D2Game_Quests_QUESTS<T extends Tier> {
     readonly "SendQuestState": EngineFunction<(this: void, pUnit: U<T> | undefined, nQuestId: number) => void>;
     readonly "SetRewardAndFinishFlags": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pQuestArgs: P<T, "D2QuestArgStrc"> | undefined) => void>;
     readonly "Unreferenced_00543540": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => P<T, "D2UnitDataPlayerInteractedNPCStrc"> | undefined>;
-    readonly "Unreferenced_00543560": EngineFunction<(this: void, nIndex: number) => number>;
+    /** Cannot be overridden: it is inlined (always_inline) at its call sites, so an override would miss them. */
+    readonly "Unreferenced_00543560": RefusedFunction;
     readonly "Unreferenced_00543690": EngineFunction<(this: void, param_1: number, param_2: number) => P<T, "int"> | undefined>;
     readonly "Unreferenced_005451b0": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "Unreferenced_005452f0": EngineFunction<(this: void, param_1: number) => number>;

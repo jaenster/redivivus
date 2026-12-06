@@ -353,8 +353,8 @@ static CRITICAL_SECTION gLogMessageQueueCS = {0}; D2_STATIC_GUARD(gLogMessageQue
 // also labelled: FileHandlesCriticalSection_Maybe
 static _RTL_CRITICAL_SECTION gLogFileCS = {0}; D2_STATIC_GUARD(gLogFileCS, "gLogFileCS");
 static StormLinkedListStrc gLogMessageQueueHead = {0}; D2_STATIC_GUARD(gLogMessageQueueHead, "gLogMessageQueueHead");
-static D2HighResTimestampStrc gHighResTimerInitTimestamp = D2HighResTimestampStrc(); D2_STATIC_GUARD(gHighResTimerInitTimestamp, "gHighResTimerInitTimestamp");
-static CRITICAL_SECTION gHighResTimerCS = {0}; D2_STATIC_GUARD(gHighResTimerCS, "gHighResTimerCS");
+D2HighResTimestampStrc gHighResTimerInitTimestamp = D2HighResTimestampStrc(); D2_STATIC_GUARD(gHighResTimerInitTimestamp, "gHighResTimerInitTimestamp");
+CRITICAL_SECTION gHighResTimerCS = {0}; D2_STATIC_GUARD(gHighResTimerCS, "gHighResTimerCS");
 
 namespace Fog { namespace Src { namespace LogManager {
 
@@ -1735,72 +1735,6 @@ int __stdcall IsWindowsNT() {
     return (uint32_t)(sVersionInfo.dwPlatformId == 2);
 }
 #endif
-
-#if D2_OS_MAC
-// 1.14d mac: 002f7257
-// The Mac build keeps no atomic 64-bit timestamp: the start time and tick are two plain stores.
-void InitHighResTimer() {
-    InitializeCriticalSection(&gHighResTimerCS);
-    __time32_t nStartSeconds = _time32(nullptr);
-    gHighResTimerInitTimestamp.dwTick = GetTickCount();
-    gHighResTimerInitTimestamp.nSeconds = nStartSeconds;
-}
-#else
-void InitHighResTimer() {
-    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gHighResTimerCS);
-    int64_t qwTestTarget = 0;
-    int64_t qwTestValue = (int64_t)0x29aull;
-    int64_t qwResult = (int64_t)0xffffffffffffffffull;
-    Atomic64Store(&qwTestTarget, &qwTestValue);
-    Atomic64Load(&qwResult, &qwTestTarget);
-    if (qwResult != 0x29a) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x3c);
-      exit(-1);
-    }
-
-    D2HighResTimestampStrc tInitTimestamp;
-    tInitTimestamp.nSeconds = _time32(nullptr);
-    tInitTimestamp.dwTick = GetTickCount();
-    Atomic64Store((int64_t*)&gHighResTimerInitTimestamp, (int64_t*)&tInitTimestamp);
-}
-#endif
-
-// Returns the current wall-clock second count in EAX (base seconds + elapsed ticks/1000). Takes no arguments: the former EBX parameter was a phantom propagated from AtomicExchange64's don't-care comparand.
-// 1.14d mac: 002f72b8
-uint32_t LOGMGR_GetHighResolutionTime() {
-#if !D2_MAC_CARBON
-    int nPriority;
-#endif
-    D2HighResTimestampStrc tRefresh;
-    D2HighResTimestampStrc tBase;
-    DWORD dwNowTick = GetTickCount();
-#if D2_OS_MAC
-    tBase = gHighResTimerInitTimestamp;
-#else
-    Atomic64Load((int64_t*)&tBase, (int64_t*)&gHighResTimerInitTimestamp);
-#endif
-    if (dwNowTick - tBase.dwTick > 30000) {
-#if !D2_MAC_CARBON
-      HANDLE hThread;
-      hThread = GetCurrentThread();
-      /* HANDLE hThread for GetThreadPriority */ nPriority = GetThreadPriority(hThread);
-      if (nPriority != 0x7fffffff) {
-        /* int nPriority for SetThreadPriority */ hThread = GetCurrentThread();
-        /* HANDLE hThread for SetThreadPriority */ SetThreadPriority(hThread, nPriority);
-      }
-#endif
-
-      tRefresh.nSeconds = _time32(nullptr);
-      tRefresh.dwTick = GetTickCount();
-#if D2_OS_MAC
-      gHighResTimerInitTimestamp = tRefresh;
-#else
-      Atomic64Store((int64_t*)&gHighResTimerInitTimestamp, (int64_t*)&tRefresh);
-#endif
-    }
-
-    return (dwNowTick - tBase.dwTick) / 1000 + tBase.nSeconds;
-}
 
 #if !defined(_WIN32)
 // 1.14d mac: 002f731d

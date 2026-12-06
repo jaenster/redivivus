@@ -2830,21 +2830,21 @@ void __stdcall QUESTLOG_OnMouseUp(D2UIMouseMsgStrc * pMsg) {
 }
 
 void StaticInit_gaQuestLogPanelRects() {
-    gaQuestLogPanelRects[0].nBottom = Inv::ScreenSizeY - 0x69;
-    gaQuestLogPanelRects[1].nBottom = Inv::ScreenSizeY - 0x69;
     gaQuestLogPanelRects[0].nTop = Inv::ScreenSizeY - 0x8c;
-    gaQuestLogPanelRects[1].nTop = Inv::ScreenSizeY - 0x8c;
-    gaQuestLogPanelRects[1].nLeft = ui::ScreenSizeX / 2 + 0x28;
-    gaQuestLogPanelRects[2].nBottom = Inv::ScreenSizeY - 0xa0;
-    gaQuestLogPanelRects[3].nBottom = Inv::ScreenSizeY - 0xa0;
-    gaQuestLogPanelRects[1].nRight = ui::ScreenSizeX / 2 + 0x4b;
-    gaQuestLogPanelRects[2].nTop = Inv::ScreenSizeY - 0xc3;
-    gaQuestLogPanelRects[3].nTop = Inv::ScreenSizeY - 0xc3;
+    gaQuestLogPanelRects[0].nBottom = Inv::ScreenSizeY - 0x69;
     gaQuestLogPanelRects[0].nTextY = Inv::ScreenSizeY - 0x8f;
+    gaQuestLogPanelRects[1].nLeft = ui::ScreenSizeX / 2 + 0x28;
+    gaQuestLogPanelRects[1].nRight = ui::ScreenSizeX / 2 + 0x4b;
+    gaQuestLogPanelRects[1].nTop = Inv::ScreenSizeY - 0x8c;
+    gaQuestLogPanelRects[1].nBottom = Inv::ScreenSizeY - 0x69;
     gaQuestLogPanelRects[1].nTextY = Inv::ScreenSizeY - 0x8f;
+    gaQuestLogPanelRects[2].nTop = Inv::ScreenSizeY - 0xc3;
+    gaQuestLogPanelRects[2].nBottom = Inv::ScreenSizeY - 0xa0;
     gaQuestLogPanelRects[2].nTextY = Inv::ScreenSizeY - 0xc6;
-    gaQuestLogPanelRects[3].nLeft = gaQuestLogPanelRects[1].nLeft;
-    gaQuestLogPanelRects[3].nRight = gaQuestLogPanelRects[1].nRight;
+    gaQuestLogPanelRects[3].nLeft = ui::ScreenSizeX / 2 + 0x28;
+    gaQuestLogPanelRects[3].nRight = ui::ScreenSizeX / 2 + 0x4b;
+    gaQuestLogPanelRects[3].nTop = Inv::ScreenSizeY - 0xc3;
+    gaQuestLogPanelRects[3].nBottom = Inv::ScreenSizeY - 0xa0;
     gaQuestLogPanelRects[3].nTextY = Inv::ScreenSizeY - 0xc6;
 }
 

@@ -4,9 +4,9 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10484 = &GetQuestBitBuffer; }
-namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10485 = &Unreferenced_00543540; }
-namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10486 = &Unreferenced_00543560; }
+namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10484 = &Unreferenced_00543560; }
+namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10485 = &GetQuestBitBuffer; }
+namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10486 = &Unreferenced_00543540; }
 namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10487 = &FreeQuestDataList; }
 namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10488 = &QUEST_AttachToUnit; }
 namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10489 = &GetQuestDataByQuestNoInternal; }
@@ -99,9 +99,8 @@ namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10575 = &QUEST_HellPo
 namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10576 = &Q32_CheckNearbyPrisoners; }
 namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10577 = &QUEST_AddPlayerGUIDToTrackingList; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.GetQuestBitBuffer", ::D2Game::Quests::QUESTS::d2lua_ov_10484, "ppw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Unreferenced_00543540", ::D2Game::Quests::QUESTS::d2lua_ov_10485, "ppw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Unreferenced_00543560", ::D2Game::Quests::QUESTS::d2lua_ov_10486, "nn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.GetQuestBitBuffer", ::D2Game::Quests::QUESTS::d2lua_ov_10485, "ppw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Unreferenced_00543540", ::D2Game::Quests::QUESTS::d2lua_ov_10486, "ppw");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.FreeQuestDataList", ::D2Game::Quests::QUESTS::d2lua_ov_10487, "vpp");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.QUEST_AttachToUnit", ::D2Game::Quests::QUESTS::d2lua_ov_10488, "nppw");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.GetQuestDataByQuestNoInternal", ::D2Game::Quests::QUESTS::d2lua_ov_10489, "ppn");
@@ -195,9 +194,9 @@ D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Q32_CheckNearbyPrisoners", ::D2Game::Quests
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.QUEST_AddPlayerGUIDToTrackingList", ::D2Game::Quests::QUESTS::d2lua_ov_10577, "vnnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10484, "D2Game.Quests.QUESTS.GetQuestBitBuffer", ::D2Game::Quests::QUESTS::d2lua_ov_10484, 2, "ppw", "D2BitBufferStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10485, "D2Game.Quests.QUESTS.Unreferenced_00543540", ::D2Game::Quests::QUESTS::d2lua_ov_10485, 2, "ppw", "D2UnitDataPlayerInteractedNPCStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10486, "D2Game.Quests.QUESTS.Unreferenced_00543560", ::D2Game::Quests::QUESTS::d2lua_ov_10486, 2, "nn", ""),
+    D2LUA_OV_REFUSED(10484, "D2Game.Quests.QUESTS.Unreferenced_00543560", D2LuaOv::EntryOfBytes(&::D2Game::Quests::QUESTS::d2lua_ov_10484, sizeof(::D2Game::Quests::QUESTS::d2lua_ov_10484), std::is_member_function_pointer<decltype(::D2Game::Quests::QUESTS::d2lua_ov_10484)>::value), 2, "nn", 3),
+    D2LUA_OV(10485, "D2Game.Quests.QUESTS.GetQuestBitBuffer", ::D2Game::Quests::QUESTS::d2lua_ov_10485, 2, "ppw", "D2BitBufferStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10486, "D2Game.Quests.QUESTS.Unreferenced_00543540", ::D2Game::Quests::QUESTS::d2lua_ov_10486, 2, "ppw", "D2UnitDataPlayerInteractedNPCStrc|SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(10487, "D2Game.Quests.QUESTS.FreeQuestDataList", ::D2Game::Quests::QUESTS::d2lua_ov_10487, 2, "vpp", "SGAMEDATA|D2UnitQuestDataListStrc"),
     D2LUA_OV(10488, "D2Game.Quests.QUESTS.QUEST_AttachToUnit", ::D2Game::Quests::QUESTS::d2lua_ov_10488, 2, "nppw", "SGAMEDATA|D2QuestDataStrc|D2UnitStrc"),
     D2LUA_OV(10489, "D2Game.Quests.QUESTS.GetQuestDataByQuestNoInternal", ::D2Game::Quests::QUESTS::d2lua_ov_10489, 2, "ppn", "D2QuestDataStrc|SGAMEDATA"),
