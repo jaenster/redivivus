@@ -335,9 +335,11 @@ void __stdcall CELCMP_FixupPointersAndPrepare(struct DC6 * pDC6, struct DC6 * * 
 void __stdcall CELCMP_DrawCelFrame(struct D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nDrawY, int32_t nClipLeft, int32_t nClipRight, BYTE * pDstBits, int32_t nDstHeight, uint32_t nDstPitch, BYTE * pRenderArg1, BYTE * pRenderArg2, BYTE * pPalette);
 void __stdcall CELCMP_DrawCelFrameFromGfxData(struct D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nDrawY, int32_t nClipLeft, int32_t nClipRight, BYTE * pDstBits, int32_t nViewportHeight, uint32_t nDstPitch, uint8_t * pLookupTable1, uint8_t * pBlendTable, int32_t nClipTop, int32_t nClipBottom, uint8_t * pLookupTable2);
 void __stdcall CELCMP_DrawCelFrameCentered(struct D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nDrawY, int32_t nClipLeft, int32_t nClipRight, BYTE * pDstBits, int32_t nDstHeight, int32_t nDstPitch, BYTE * pBlendTable, uint8_t byBlendColor);
-struct DC6Block * __stdcall CELCMP_GetDC6BlockFromGfxData(struct D2GfxDataStrc * pGfxData);
-int32_t __stdcall GetDC6Width(struct DC6Block * pDC6Block);
-int32_t __stdcall GetDC6Height(struct DC6Block * pDC6Block);
+// D2CMP exports with C linkage: under /EHsc VC8 then knows they cannot throw, so the spinner
+// constructor (004bc340) gives its spilled DC6 pointer the EH this slot, as 1.14d does.
+extern "C" struct DC6Block * __stdcall CELCMP_GetDC6BlockFromGfxData(struct D2GfxDataStrc * pGfxData);
+extern "C" int32_t __stdcall GetDC6Width(struct DC6Block * pDC6Block);
+extern "C" int32_t __stdcall GetDC6Height(struct DC6Block * pDC6Block);
 int32_t __stdcall GetDC6OffsetX(struct DC6Block * pDC6Block);
 int32_t __stdcall GetDC6OffsetY(struct DC6Block * pDC6Block);
 int32_t __stdcall IMAGE_GetFramesCount(struct DC6 * pDC6);
