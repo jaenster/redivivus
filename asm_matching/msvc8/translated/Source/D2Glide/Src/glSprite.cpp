@@ -741,6 +741,22 @@ static void RENDERER_GLIDE_SetDrawMode(int32_t nDrawMode) {
     }
 }
 
+// TRUE when a sprite at (nPosX, nPosY) lies wholly outside the window. Expanded inline by the draw
+// functions; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+static inline BOOL RENDERER_GLIDE_IsSpriteOffscreen(GlideTexInfoStrc * pTexInfo, int32_t nPosX, int32_t nPosY) {
+    nPosX += pTexInfo->nLeft;
+    if (nPosX > RENDERER_nWindowWidth || nPosX + pTexInfo->nWidth < 0) {
+        return TRUE;
+    }
+
+    nPosY += pTexInfo->nTop;
+    if (nPosY < 0 || nPosY - pTexInfo->nHeight >= RENDERER_nWindowHeight) {
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
 // Glide: draw isometric perspective image with texture filtering and lighting
 BOOL __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, DWORD dwGamma, int32_t nDrawMode, int32_t nScreenMode, BYTE * pPalette) {
     GlideTexInfoStrc textureSize;
@@ -847,18 +863,7 @@ BOOL __fastcall DrawImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, D
         return 0;
     }
 
-    int nLeft = nPosX + texInfo.nLeft;
-    if (nLeft > RENDERER_nWindowWidth) {
-        return 0;
-    }
-    if (nLeft + texInfo.nWidth < 0) {
-        return 0;
-    }
-    int nBottom = nPosY + texInfo.nTop;
-    if (nBottom < 0) {
-        return 0;
-    }
-    if (nBottom - texInfo.nHeight >= RENDERER_nWindowHeight) {
+    if (RENDERER_GLIDE_IsSpriteOffscreen(&texInfo, nPosX, nPosY)) {
         return 0;
     }
 
@@ -882,18 +887,7 @@ BOOL __fastcall DrawShiftedImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t n
         return FALSE;
     }
 
-    int nLeft = nPosX + texInfo.nLeft;
-    if (nLeft > RENDERER_nWindowWidth) {
-        return FALSE;
-    }
-    if (nLeft + texInfo.nWidth < 0) {
-        return FALSE;
-    }
-    int nBottom = nPosY + texInfo.nTop;
-    if (nBottom < 0) {
-        return FALSE;
-    }
-    if (nBottom - texInfo.nHeight >= RENDERER_nWindowHeight) {
+    if (RENDERER_GLIDE_IsSpriteOffscreen(&texInfo, nPosX, nPosY)) {
         return FALSE;
     }
 
@@ -1149,6 +1143,7 @@ void __stdcall RENDERER_GLIDE_InitSpriteCache() {
     }
 }
 
+static void * keep_0050ac90 = (0 ? (RENDERER_GLIDE_IsSpriteOffscreen(*(GlideTexInfoStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0050a220 = (0 ? (Unreferenced_0050a220(*(int32_t *)0), (void *)0) : (void *)0);
 
 static void * keep_0050a1e0 = (0 ? (RENDERER_GLIDE_RoundUpToTextureSize(*(int32_t *)0), (void *)0) : (void *)0);
