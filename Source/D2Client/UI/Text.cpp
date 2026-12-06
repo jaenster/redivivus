@@ -2300,6 +2300,24 @@ D2GSPacketSrv0x27_TextStrc * __stdcall PARTY_GetPanelInvGoldBtn() {
     return (D2GSPacketSrv0x27_TextStrc*)Party::pPanel_inv_goldbtn;
 }
 
+// Stores a unit's overhead hover text. 0049d2f0 is the out-of-line copy, with no callers;
+// TEXT_SetUnitHoverText and TEXT_ClearUnitHoverText expand it, as does the Mac.
+D2_INLINE void __fastcall TEXT_SetHoverTextOfUnit(D2UnitStrc * pUnit, D2HoverTextStrc * pHoverText) {
+    if (pUnit) {
+      pUnit->pHoverText = pHoverText;
+    }
+}
+
+// A unit's overhead hover text. 0049d300 is the out-of-line copy, with no callers;
+// TEXT_SetUnitHoverText and TEXT_ClearUnitHoverText expand it, as does the Mac.
+D2_INLINE D2HoverTextStrc * __fastcall TEXT_GetHoverTextOfUnit(D2UnitStrc * pUnit) {
+    if (!pUnit) {
+      return nullptr;
+    }
+
+    return pUnit->pHoverText;
+}
+
 static void TEXT_FreeTextLineList(D2TextLineStrc * pLine) {
     while (pLine) {
       D2TextLineStrc* pDVar1;
@@ -3533,21 +3551,21 @@ static void __stdcall TEXT_SetUnitHoverText(uint32_t dwUnused, char * szText, ui
 
     char* pszScan;
     if (strlen(szText) == 0) {
-      if (pUnit->pHoverText) {
-        D2Common::Chat::Free(nullptr, pUnit->pHoverText);
+      if (TEXT_GetHoverTextOfUnit(pUnit)) {
+        D2Common::Chat::Free(nullptr, TEXT_GetHoverTextOfUnit(pUnit));
       }
 
-      pUnit->pHoverText = 0;
+      TEXT_SetHoverTextOfUnit(pUnit, nullptr);
       return;
     }
 
     D2HoverTextStrc* pHover = D2Common::Chat::Alloc(nullptr, szText, gTextState.nTextOverheadCounter);
     D2Common::Chat::SetLanguageCode(pHover, nLanguageCode);
-    if (pUnit->pHoverText) {
-      D2Common::Chat::Free(nullptr, pUnit->pHoverText);
+    if (TEXT_GetHoverTextOfUnit(pUnit)) {
+      D2Common::Chat::Free(nullptr, TEXT_GetHoverTextOfUnit(pUnit));
     }
 
-    pUnit->pHoverText = pHover;
+    TEXT_SetHoverTextOfUnit(pUnit, pHover);
 }
 
 // Converts and displays game message - handles player names, ignore lists, colored text formatting
@@ -3722,11 +3740,11 @@ void __fastcall TEXT_ClearUnitHoverText(D2GSPacketSrv0x76 * pPacket) {
     if (!pUnit) {
       return;
     }
-    if (pUnit->pHoverText) {
-      D2Common::Chat::Free(nullptr, pUnit->pHoverText);
+    if (TEXT_GetHoverTextOfUnit(pUnit)) {
+      D2Common::Chat::Free(nullptr, TEXT_GetHoverTextOfUnit(pUnit));
     }
 
-    pUnit->pHoverText = 0;
+    TEXT_SetHoverTextOfUnit(pUnit, nullptr);
 }
 
 // 1.14d mac: 000f2e23
