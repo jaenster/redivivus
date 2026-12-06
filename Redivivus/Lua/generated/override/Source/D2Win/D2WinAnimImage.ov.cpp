@@ -4,36 +4,36 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Win { constexpr auto d2lua_ov_12700 = &FORMS_DestroyD2WinAnimImage; }
-namespace D2Win { constexpr auto d2lua_ov_12701 = &D2WINANIMIMAGE_GetCurrentState; }
-namespace D2Win { constexpr auto d2lua_ov_12702 = &D2WINANIMIMAGE_TryAdvanceToPlaying; }
-namespace D2Win { constexpr auto d2lua_ov_12703 = &D2WINANIMIMAGE_HitTest; }
-namespace D2Win { constexpr auto d2lua_ov_12704 = &D2WINANIMIMAGE_UpdateFrame; }
-namespace D2Win { constexpr auto d2lua_ov_12705 = static_cast<BOOL (__fastcall *)(::D2WinAnimImage *)>(&Draw); }
-namespace D2Win { constexpr auto d2lua_ov_12706 = &Push; }
-namespace D2Win { constexpr auto d2lua_ov_12707 = &D2WINANIMIMAGE_SetAnimate; }
-namespace D2Win { constexpr auto d2lua_ov_12708 = &D2WinAnimImage; }
+namespace D2Win { constexpr auto d2lua_ov_12702 = &FORMS_DestroyD2WinAnimImage; }
+namespace D2Win { constexpr auto d2lua_ov_12703 = &D2WINANIMIMAGE_GetCurrentState; }
+namespace D2Win { constexpr auto d2lua_ov_12704 = &D2WINANIMIMAGE_TryAdvanceToPlaying; }
+namespace D2Win { constexpr auto d2lua_ov_12705 = &D2WINANIMIMAGE_HitTest; }
+namespace D2Win { constexpr auto d2lua_ov_12706 = &D2WINANIMIMAGE_UpdateFrame; }
+namespace D2Win { constexpr auto d2lua_ov_12707 = static_cast<BOOL (__fastcall *)(::D2WinAnimImage *)>(&Draw); }
+namespace D2Win { constexpr auto d2lua_ov_12708 = &Push; }
+namespace D2Win { constexpr auto d2lua_ov_12709 = &D2WINANIMIMAGE_SetAnimate; }
+namespace D2Win { constexpr auto d2lua_ov_12710 = &D2WinAnimImage; }
 
-D2LUA_OV_CHECK("D2Win.FORMS_DestroyD2WinAnimImage", ::D2Win::d2lua_ov_12700, "np");
-D2LUA_OV_CHECK("D2Win.D2WINANIMIMAGE_GetCurrentState", ::D2Win::d2lua_ov_12701, "np");
-D2LUA_OV_CHECK("D2Win.D2WINANIMIMAGE_TryAdvanceToPlaying", ::D2Win::d2lua_ov_12702, "np");
-D2LUA_OV_CHECK("D2Win.D2WINANIMIMAGE_HitTest", ::D2Win::d2lua_ov_12703, "np");
-D2LUA_OV_CHECK("D2Win.D2WINANIMIMAGE_UpdateFrame", ::D2Win::d2lua_ov_12704, "np");
-D2LUA_OV_CHECK("D2Win.Draw", ::D2Win::d2lua_ov_12705, "np");
-D2LUA_OV_CHECK("D2Win.Push", ::D2Win::d2lua_ov_12706, "np");
-D2LUA_OV_CHECK("D2Win.D2WINANIMIMAGE_SetAnimate", ::D2Win::d2lua_ov_12707, "npn");
-D2LUA_OV_CHECK("D2Win.D2WinAnimImage", ::D2Win::d2lua_ov_12708, "pnnnnpnppnp");
+D2LUA_OV_CHECK("D2Win.FORMS_DestroyD2WinAnimImage", ::D2Win::d2lua_ov_12702, "np");
+D2LUA_OV_CHECK("D2Win.D2WINANIMIMAGE_GetCurrentState", ::D2Win::d2lua_ov_12703, "np");
+D2LUA_OV_CHECK("D2Win.D2WINANIMIMAGE_TryAdvanceToPlaying", ::D2Win::d2lua_ov_12704, "np");
+D2LUA_OV_CHECK("D2Win.D2WINANIMIMAGE_HitTest", ::D2Win::d2lua_ov_12705, "np");
+D2LUA_OV_CHECK("D2Win.D2WINANIMIMAGE_UpdateFrame", ::D2Win::d2lua_ov_12706, "np");
+D2LUA_OV_CHECK("D2Win.Draw", ::D2Win::d2lua_ov_12707, "np");
+D2LUA_OV_CHECK("D2Win.Push", ::D2Win::d2lua_ov_12708, "np");
+D2LUA_OV_CHECK("D2Win.D2WINANIMIMAGE_SetAnimate", ::D2Win::d2lua_ov_12709, "npn");
+D2LUA_OV_CHECK("D2Win.D2WinAnimImage", ::D2Win::d2lua_ov_12710, "pnnnnpnppnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12700, "D2Win.FORMS_DestroyD2WinAnimImage", ::D2Win::d2lua_ov_12700, 4, "np", "D2WinAnimImage"),
-    D2LUA_OV(12701, "D2Win.D2WINANIMIMAGE_GetCurrentState", ::D2Win::d2lua_ov_12701, 4, "np", "D2WinAnimImage"),
-    D2LUA_OV(12702, "D2Win.D2WINANIMIMAGE_TryAdvanceToPlaying", ::D2Win::d2lua_ov_12702, 4, "np", "D2WinAnimImage"),
-    D2LUA_OV(12703, "D2Win.D2WINANIMIMAGE_HitTest", ::D2Win::d2lua_ov_12703, 4, "np", "D2WinAnimImage"),
-    D2LUA_OV(12704, "D2Win.D2WINANIMIMAGE_UpdateFrame", ::D2Win::d2lua_ov_12704, 4, "np", "D2WinAnimImage"),
-    D2LUA_OV(12705, "D2Win.Draw", ::D2Win::d2lua_ov_12705, 4, "np", "D2WinAnimImage"),
-    D2LUA_OV(12706, "D2Win.Push", ::D2Win::d2lua_ov_12706, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12707, "D2Win.D2WINANIMIMAGE_SetAnimate", ::D2Win::d2lua_ov_12707, 4, "npn", "D2WinAnimImage"),
-    D2LUA_OV(12708, "D2Win.D2WinAnimImage", ::D2Win::d2lua_ov_12708, 4, "pnnnnpnppnp", "D2WinAnimImage|DC6|OnPress|FORMS_AnimFrameStrc|fpD2WinAnimImageNotify"),
+    D2LUA_OV(12702, "D2Win.FORMS_DestroyD2WinAnimImage", ::D2Win::d2lua_ov_12702, 4, "np", "D2WinAnimImage"),
+    D2LUA_OV(12703, "D2Win.D2WINANIMIMAGE_GetCurrentState", ::D2Win::d2lua_ov_12703, 4, "np", "D2WinAnimImage"),
+    D2LUA_OV(12704, "D2Win.D2WINANIMIMAGE_TryAdvanceToPlaying", ::D2Win::d2lua_ov_12704, 4, "np", "D2WinAnimImage"),
+    D2LUA_OV(12705, "D2Win.D2WINANIMIMAGE_HitTest", ::D2Win::d2lua_ov_12705, 4, "np", "D2WinAnimImage"),
+    D2LUA_OV(12706, "D2Win.D2WINANIMIMAGE_UpdateFrame", ::D2Win::d2lua_ov_12706, 4, "np", "D2WinAnimImage"),
+    D2LUA_OV(12707, "D2Win.Draw", ::D2Win::d2lua_ov_12707, 4, "np", "D2WinAnimImage"),
+    D2LUA_OV(12708, "D2Win.Push", ::D2Win::d2lua_ov_12708, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12709, "D2Win.D2WINANIMIMAGE_SetAnimate", ::D2Win::d2lua_ov_12709, 4, "npn", "D2WinAnimImage"),
+    D2LUA_OV(12710, "D2Win.D2WinAnimImage", ::D2Win::d2lua_ov_12710, 4, "pnnnnpnppnp", "D2WinAnimImage|DC6|OnPress|FORMS_AnimFrameStrc|fpD2WinAnimImageNotify"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Win_D2WinAnimImage = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

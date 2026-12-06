@@ -4,162 +4,165 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12482 = &COMCALLBACK_HandleBannerAdFile; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12483 = &Unreferenced_00446ca0; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12484 = &COMCALLBACK_GetCurrentChannelName; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12485 = &COMCALLBACK_ReturnTrue; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12486 = &COMCALLBACK_CreateChannelUser; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12487 = &COMCALLBACK_FormatChannelUserData; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12488 = &COMCALLBACK_AddOrUpdateChannelUser; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12489 = &COMCALLBACK_FormatChatMessage; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12490 = &COMCALLBACK_HandleGameListError; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12491 = &COMCALLBACK_ReturnFalse; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12492 = &COMCALLBACK_CheckUserListFlags; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12493 = &COMCALLBACK_ClearChannelUserList; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12494 = &COMCALLBACK_FormatWhisperFrom; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12495 = &COMCALLBACK_FormatWhisperTo; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12496 = &COMCALLBACK_ValidateGameJoinability; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12497 = &CHATDLG_OpenChatCommandsDialogRestoreFocus2; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12498 = &PrintChannelText; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12499 = &COMCALLBACK_AppendChatWithUser; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12500 = &COMCALLBACK_UpdateChannelUserList; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12501 = &COMCALLBACK_AddUserToChannelList; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12502 = &COMCALLBACK_ClearChannelListView; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12503 = &COMCALLBACK_HandleChannelJoin; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12504 = &COMCALLBACK_AppendServerMessage; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12505 = &COMCALLBACK_AppendChatWithColor; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12506 = &COMCALLBACK_BroadcastChatMessage; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12507 = &COMCALLBACK_HandleWhisperMessage; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12508 = &COMCALLBACK_AppendErrorMessage; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12509 = &COMCALLBACK_AppendInfoMessage; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12510 = &COMCALLBACK_HandleInfoRequest1; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12511 = &COMCALLBACK_HandleInfoRequest2; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12512 = &COMCALLBACK_ValidateWhisperTarget; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12513 = &COMCALLBACK_ProcessWhisperCommand; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12514 = &COMCALLBACK_FormatWhisperReply; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12515 = &COMCALLBACK_HandleWhisperReply; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12516 = &COMCALLBACK_ValidateEmoteTarget; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12517 = &COMCALLBACK_ProcessEmoteCommand; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12518 = &COMCALLBACK_ScrollChannelUserList; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12519 = &COMCALLBACK_HandleUserListClick; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12520 = &COMCALLBACK_HandleGameListError1; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12521 = &COMCALLBACK_HandleGameListError2; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12522 = &COMCALLBACK_CreateChannelUserEntry; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12523 = &COMCALLBACK_AddChannelUserEntry; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12524 = &COMCALLBACK_AddChannelUser; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12525 = &COMCALLBACK_OnChannelUserJoined; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12526 = &COMCALLBACK_OnChannelUserJoinedCallback; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12527 = &COMCALLBACK_RemoveChannelUser; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12528 = &COMCALLBACK_ClearAllChannelUsers; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12529 = &COMCALLBACK_HandleChannelUserLeave; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12530 = &COMCALLBACK_HandleJoinedChannel; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12531 = &COMCALLBACK_RemoveUserFromList; }
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12532 = &COMCALLBACK_DetectCDKeyInMessage; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12483 = &COMCALLBACK_HandleBannerAdFile; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12484 = &Unreferenced_00446ca0; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12485 = &COMCALLBACK_GetCurrentChannelName; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12486 = &COMCALLBACK_ReturnTrue; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12487 = &COMCALLBACK_CreateChannelUser; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12488 = &COMCALLBACK_FormatChannelUserData; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12489 = &COMCALLBACK_AddOrUpdateChannelUser; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12490 = &COMCALLBACK_FormatChatMessage; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12491 = &COMCALLBACK_HandleGameListError; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12492 = &COMCALLBACK_ReturnFalse; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12493 = &COMCALLBACK_CheckUserListFlags; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12494 = &COMCALLBACK_ClearChannelUserList; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12495 = &COMCALLBACK_FormatWhisperFrom; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12496 = &COMCALLBACK_FormatWhisperTo; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12497 = &COMCALLBACK_ValidateGameJoinability; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12498 = &CHATDLG_OpenChatCommandsDialogRestoreFocus2; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12499 = &PrintChannelText; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12500 = &COMCALLBACK_AppendChatWithUser; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12501 = &COMCALLBACK_UpdateChannelUserList; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12502 = &COMCALLBACK_AddUserToChannelList; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12503 = &COMCALLBACK_ClearChannelListView; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12504 = &COMCALLBACK_HandleChannelJoin; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12505 = &COMCALLBACK_AppendServerMessage; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12506 = &COMCALLBACK_AppendChatWithColor; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12507 = &COMCALLBACK_BroadcastChatMessage; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12508 = &COMCALLBACK_HandleWhisperMessage; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12509 = &COMCALLBACK_AppendErrorMessage; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12510 = &COMCALLBACK_AppendInfoMessage; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12511 = &COMCALLBACK_HandleInfoRequest1; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12512 = &COMCALLBACK_HandleInfoRequest2; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12513 = &COMCALLBACK_ValidateWhisperTarget; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12514 = &COMCALLBACK_ProcessWhisperCommand; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12515 = &COMCALLBACK_FormatWhisperReply; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12516 = &COMCALLBACK_HandleWhisperReply; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12517 = &COMCALLBACK_ValidateEmoteTarget; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12518 = &COMCALLBACK_ProcessEmoteCommand; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12519 = &COMCALLBACK_ScrollChannelUserList; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12520 = &COMCALLBACK_HandleUserListClick; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12521 = &COMCALLBACK_HandleGameListError1; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12522 = &COMCALLBACK_HandleGameListError2; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12523 = &COMCALLBACK_CreateChannelUserEntry; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12524 = &COMCALLBACK_AddChannelUserEntry; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12525 = &COMCALLBACK_AddChannelUser; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12526 = &COMCALLBACK_OnChannelUserJoined; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12527 = &COMCALLBACK_OnChannelUserJoinedCallback; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12528 = &COMCALLBACK_RemoveChannelUser; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12529 = &COMCALLBACK_ClearAllChannelUsers; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12530 = &COMCALLBACK_HandleChannelUserLeave; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12531 = &COMCALLBACK_HandleJoinedChannel; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12532 = &COMCALLBACK_ToHexDigit; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12533 = &COMCALLBACK_RemoveUserFromList; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12534 = &COMCALLBACK_DetectCDKeyInMessage; }
 
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleBannerAdFile", ::D2Multi::ComCallback::d2lua_ov_12482, "np");
-D2LUA_OV_CHECK("D2Multi.ComCallback.Unreferenced_00446ca0", ::D2Multi::ComCallback::d2lua_ov_12483, "n");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_GetCurrentChannelName", ::D2Multi::ComCallback::d2lua_ov_12484, "p");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ReturnTrue", ::D2Multi::ComCallback::d2lua_ov_12485, "nnnpp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_CreateChannelUser", ::D2Multi::ComCallback::d2lua_ov_12486, "npnp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_FormatChannelUserData", ::D2Multi::ComCallback::d2lua_ov_12487, "vp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AddOrUpdateChannelUser", ::D2Multi::ComCallback::d2lua_ov_12488, "vpp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_FormatChatMessage", ::D2Multi::ComCallback::d2lua_ov_12489, "vppp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleGameListError", ::D2Multi::ComCallback::d2lua_ov_12490, "nnnnp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ReturnFalse", ::D2Multi::ComCallback::d2lua_ov_12491, "nnnpp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_CheckUserListFlags", ::D2Multi::ComCallback::d2lua_ov_12492, "np");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ClearChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12493, "v");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_FormatWhisperFrom", ::D2Multi::ComCallback::d2lua_ov_12494, "vpn");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_FormatWhisperTo", ::D2Multi::ComCallback::d2lua_ov_12495, "vpn");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ValidateGameJoinability", ::D2Multi::ComCallback::d2lua_ov_12496, "n");
-D2LUA_OV_CHECK("D2Multi.ComCallback.CHATDLG_OpenChatCommandsDialogRestoreFocus2", ::D2Multi::ComCallback::d2lua_ov_12497, "np");
-D2LUA_OV_CHECK("D2Multi.ComCallback.PrintChannelText", ::D2Multi::ComCallback::d2lua_ov_12498, "npn");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AppendChatWithUser", ::D2Multi::ComCallback::d2lua_ov_12499, "vppnn");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_UpdateChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12500, "v");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AddUserToChannelList", ::D2Multi::ComCallback::d2lua_ov_12501, "vpnpp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ClearChannelListView", ::D2Multi::ComCallback::d2lua_ov_12502, "v");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleChannelJoin", ::D2Multi::ComCallback::d2lua_ov_12503, "nnnpp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AppendServerMessage", ::D2Multi::ComCallback::d2lua_ov_12504, "nnp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AppendChatWithColor", ::D2Multi::ComCallback::d2lua_ov_12505, "vpnpn");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_BroadcastChatMessage", ::D2Multi::ComCallback::d2lua_ov_12506, "vp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleWhisperMessage", ::D2Multi::ComCallback::d2lua_ov_12507, "nnnpp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AppendErrorMessage", ::D2Multi::ComCallback::d2lua_ov_12508, "nnnnp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AppendInfoMessage", ::D2Multi::ComCallback::d2lua_ov_12509, "nnnnp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleInfoRequest1", ::D2Multi::ComCallback::d2lua_ov_12510, "nnnnp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleInfoRequest2", ::D2Multi::ComCallback::d2lua_ov_12511, "nnnnp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ValidateWhisperTarget", ::D2Multi::ComCallback::d2lua_ov_12512, "vpp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ProcessWhisperCommand", ::D2Multi::ComCallback::d2lua_ov_12513, "nnnpp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_FormatWhisperReply", ::D2Multi::ComCallback::d2lua_ov_12514, "vppp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleWhisperReply", ::D2Multi::ComCallback::d2lua_ov_12515, "nnnpp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ValidateEmoteTarget", ::D2Multi::ComCallback::d2lua_ov_12516, "vpp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ProcessEmoteCommand", ::D2Multi::ComCallback::d2lua_ov_12517, "nnnpp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ScrollChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12518, "vn");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleUserListClick", ::D2Multi::ComCallback::d2lua_ov_12519, "np");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleGameListError1", ::D2Multi::ComCallback::d2lua_ov_12520, "np");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleGameListError2", ::D2Multi::ComCallback::d2lua_ov_12521, "np");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_CreateChannelUserEntry", ::D2Multi::ComCallback::d2lua_ov_12522, "pppn");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AddChannelUserEntry", ::D2Multi::ComCallback::d2lua_ov_12523, "pppn");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AddChannelUser", ::D2Multi::ComCallback::d2lua_ov_12524, "nnnpp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_OnChannelUserJoined", ::D2Multi::ComCallback::d2lua_ov_12525, "vpnp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_OnChannelUserJoinedCallback", ::D2Multi::ComCallback::d2lua_ov_12526, "nnnpp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_RemoveChannelUser", ::D2Multi::ComCallback::d2lua_ov_12527, "vp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ClearAllChannelUsers", ::D2Multi::ComCallback::d2lua_ov_12528, "v");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleChannelUserLeave", ::D2Multi::ComCallback::d2lua_ov_12529, "nnnpn");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleJoinedChannel", ::D2Multi::ComCallback::d2lua_ov_12530, "nnnnp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_RemoveUserFromList", ::D2Multi::ComCallback::d2lua_ov_12531, "vpp");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_DetectCDKeyInMessage", ::D2Multi::ComCallback::d2lua_ov_12532, "nppp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleBannerAdFile", ::D2Multi::ComCallback::d2lua_ov_12483, "np");
+D2LUA_OV_CHECK("D2Multi.ComCallback.Unreferenced_00446ca0", ::D2Multi::ComCallback::d2lua_ov_12484, "n");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_GetCurrentChannelName", ::D2Multi::ComCallback::d2lua_ov_12485, "p");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ReturnTrue", ::D2Multi::ComCallback::d2lua_ov_12486, "nnnpp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_CreateChannelUser", ::D2Multi::ComCallback::d2lua_ov_12487, "npnp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_FormatChannelUserData", ::D2Multi::ComCallback::d2lua_ov_12488, "vp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AddOrUpdateChannelUser", ::D2Multi::ComCallback::d2lua_ov_12489, "vpp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_FormatChatMessage", ::D2Multi::ComCallback::d2lua_ov_12490, "vppp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleGameListError", ::D2Multi::ComCallback::d2lua_ov_12491, "nnnnp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ReturnFalse", ::D2Multi::ComCallback::d2lua_ov_12492, "nnnpp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_CheckUserListFlags", ::D2Multi::ComCallback::d2lua_ov_12493, "np");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ClearChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12494, "v");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_FormatWhisperFrom", ::D2Multi::ComCallback::d2lua_ov_12495, "vpn");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_FormatWhisperTo", ::D2Multi::ComCallback::d2lua_ov_12496, "vpn");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ValidateGameJoinability", ::D2Multi::ComCallback::d2lua_ov_12497, "n");
+D2LUA_OV_CHECK("D2Multi.ComCallback.CHATDLG_OpenChatCommandsDialogRestoreFocus2", ::D2Multi::ComCallback::d2lua_ov_12498, "np");
+D2LUA_OV_CHECK("D2Multi.ComCallback.PrintChannelText", ::D2Multi::ComCallback::d2lua_ov_12499, "npn");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AppendChatWithUser", ::D2Multi::ComCallback::d2lua_ov_12500, "vppnn");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_UpdateChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12501, "v");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AddUserToChannelList", ::D2Multi::ComCallback::d2lua_ov_12502, "vpnpp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ClearChannelListView", ::D2Multi::ComCallback::d2lua_ov_12503, "v");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleChannelJoin", ::D2Multi::ComCallback::d2lua_ov_12504, "nnnpp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AppendServerMessage", ::D2Multi::ComCallback::d2lua_ov_12505, "nnp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AppendChatWithColor", ::D2Multi::ComCallback::d2lua_ov_12506, "vpnpn");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_BroadcastChatMessage", ::D2Multi::ComCallback::d2lua_ov_12507, "vp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleWhisperMessage", ::D2Multi::ComCallback::d2lua_ov_12508, "nnnpp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AppendErrorMessage", ::D2Multi::ComCallback::d2lua_ov_12509, "nnnnp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AppendInfoMessage", ::D2Multi::ComCallback::d2lua_ov_12510, "nnnnp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleInfoRequest1", ::D2Multi::ComCallback::d2lua_ov_12511, "nnnnp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleInfoRequest2", ::D2Multi::ComCallback::d2lua_ov_12512, "nnnnp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ValidateWhisperTarget", ::D2Multi::ComCallback::d2lua_ov_12513, "vpp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ProcessWhisperCommand", ::D2Multi::ComCallback::d2lua_ov_12514, "nnnpp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_FormatWhisperReply", ::D2Multi::ComCallback::d2lua_ov_12515, "vppp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleWhisperReply", ::D2Multi::ComCallback::d2lua_ov_12516, "nnnpp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ValidateEmoteTarget", ::D2Multi::ComCallback::d2lua_ov_12517, "vpp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ProcessEmoteCommand", ::D2Multi::ComCallback::d2lua_ov_12518, "nnnpp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ScrollChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12519, "vn");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleUserListClick", ::D2Multi::ComCallback::d2lua_ov_12520, "np");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleGameListError1", ::D2Multi::ComCallback::d2lua_ov_12521, "np");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleGameListError2", ::D2Multi::ComCallback::d2lua_ov_12522, "np");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_CreateChannelUserEntry", ::D2Multi::ComCallback::d2lua_ov_12523, "pppn");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AddChannelUserEntry", ::D2Multi::ComCallback::d2lua_ov_12524, "pppn");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AddChannelUser", ::D2Multi::ComCallback::d2lua_ov_12525, "nnnpp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_OnChannelUserJoined", ::D2Multi::ComCallback::d2lua_ov_12526, "vpnp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_OnChannelUserJoinedCallback", ::D2Multi::ComCallback::d2lua_ov_12527, "nnnpp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_RemoveChannelUser", ::D2Multi::ComCallback::d2lua_ov_12528, "vp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ClearAllChannelUsers", ::D2Multi::ComCallback::d2lua_ov_12529, "v");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleChannelUserLeave", ::D2Multi::ComCallback::d2lua_ov_12530, "nnnpn");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleJoinedChannel", ::D2Multi::ComCallback::d2lua_ov_12531, "nnnnp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ToHexDigit", ::D2Multi::ComCallback::d2lua_ov_12532, "nn");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_RemoveUserFromList", ::D2Multi::ComCallback::d2lua_ov_12533, "vpp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_DetectCDKeyInMessage", ::D2Multi::ComCallback::d2lua_ov_12534, "nppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12482, "D2Multi.ComCallback.COMCALLBACK_HandleBannerAdFile", ::D2Multi::ComCallback::d2lua_ov_12482, 4, "np", "D2BnBannerAdMsgStrc"),
-    D2LUA_OV(12483, "D2Multi.ComCallback.Unreferenced_00446ca0", ::D2Multi::ComCallback::d2lua_ov_12483, 4, "n", ""),
-    D2LUA_OV(12484, "D2Multi.ComCallback.COMCALLBACK_GetCurrentChannelName", ::D2Multi::ComCallback::d2lua_ov_12484, 4, "p", "char"),
-    D2LUA_OV(12485, "D2Multi.ComCallback.COMCALLBACK_ReturnTrue", ::D2Multi::ComCallback::d2lua_ov_12485, 4, "nnnpp", "char|char"),
-    D2LUA_OV(12486, "D2Multi.ComCallback.COMCALLBACK_CreateChannelUser", ::D2Multi::ComCallback::d2lua_ov_12486, 4, "npnp", "uint8_t|D2ChannelUserStrc"),
-    D2LUA_OV(12487, "D2Multi.ComCallback.COMCALLBACK_FormatChannelUserData", ::D2Multi::ComCallback::d2lua_ov_12487, 4, "vp", "D2ChannelUserStrc"),
-    D2LUA_OV(12488, "D2Multi.ComCallback.COMCALLBACK_AddOrUpdateChannelUser", ::D2Multi::ComCallback::d2lua_ov_12488, 4, "vpp", "char|uint8_t"),
-    D2LUA_OV(12489, "D2Multi.ComCallback.COMCALLBACK_FormatChatMessage", ::D2Multi::ComCallback::d2lua_ov_12489, 4, "vppp", "char|char|char"),
-    D2LUA_OV(12490, "D2Multi.ComCallback.COMCALLBACK_HandleGameListError", ::D2Multi::ComCallback::d2lua_ov_12490, 4, "nnnnp", "char"),
-    D2LUA_OV(12491, "D2Multi.ComCallback.COMCALLBACK_ReturnFalse", ::D2Multi::ComCallback::d2lua_ov_12491, 4, "nnnpp", "char|char"),
-    D2LUA_OV(12492, "D2Multi.ComCallback.COMCALLBACK_CheckUserListFlags", ::D2Multi::ComCallback::d2lua_ov_12492, 4, "np", "uint32_t"),
-    D2LUA_OV(12493, "D2Multi.ComCallback.COMCALLBACK_ClearChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12493, 4, "v", ""),
-    D2LUA_OV(12494, "D2Multi.ComCallback.COMCALLBACK_FormatWhisperFrom", ::D2Multi::ComCallback::d2lua_ov_12494, 4, "vpn", "uint16_t"),
-    D2LUA_OV(12495, "D2Multi.ComCallback.COMCALLBACK_FormatWhisperTo", ::D2Multi::ComCallback::d2lua_ov_12495, 4, "vpn", "uint16_t"),
-    D2LUA_OV(12496, "D2Multi.ComCallback.COMCALLBACK_ValidateGameJoinability", ::D2Multi::ComCallback::d2lua_ov_12496, 4, "n", ""),
-    D2LUA_OV(12497, "D2Multi.ComCallback.CHATDLG_OpenChatCommandsDialogRestoreFocus2", ::D2Multi::ComCallback::d2lua_ov_12497, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12498, "D2Multi.ComCallback.PrintChannelText", ::D2Multi::ComCallback::d2lua_ov_12498, 4, "npn", "char"),
-    D2LUA_OV(12499, "D2Multi.ComCallback.COMCALLBACK_AppendChatWithUser", ::D2Multi::ComCallback::d2lua_ov_12499, 4, "vppnn", "char|char"),
-    D2LUA_OV(12500, "D2Multi.ComCallback.COMCALLBACK_UpdateChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12500, 4, "v", ""),
-    D2LUA_OV(12501, "D2Multi.ComCallback.COMCALLBACK_AddUserToChannelList", ::D2Multi::ComCallback::d2lua_ov_12501, 4, "vpnpp", "D2ChannelUserStrc|char|uint8_t"),
-    D2LUA_OV(12502, "D2Multi.ComCallback.COMCALLBACK_ClearChannelListView", ::D2Multi::ComCallback::d2lua_ov_12502, 4, "v", ""),
-    D2LUA_OV(12503, "D2Multi.ComCallback.COMCALLBACK_HandleChannelJoin", ::D2Multi::ComCallback::d2lua_ov_12503, 4, "nnnpp", "char|uint8_t"),
-    D2LUA_OV(12504, "D2Multi.ComCallback.COMCALLBACK_AppendServerMessage", ::D2Multi::ComCallback::d2lua_ov_12504, 4, "nnp", "char"),
-    D2LUA_OV(12505, "D2Multi.ComCallback.COMCALLBACK_AppendChatWithColor", ::D2Multi::ComCallback::d2lua_ov_12505, 4, "vpnpn", "char|char"),
-    D2LUA_OV(12506, "D2Multi.ComCallback.COMCALLBACK_BroadcastChatMessage", ::D2Multi::ComCallback::d2lua_ov_12506, 4, "vp", "char"),
-    D2LUA_OV(12507, "D2Multi.ComCallback.COMCALLBACK_HandleWhisperMessage", ::D2Multi::ComCallback::d2lua_ov_12507, 4, "nnnpp", "char|char"),
-    D2LUA_OV(12508, "D2Multi.ComCallback.COMCALLBACK_AppendErrorMessage", ::D2Multi::ComCallback::d2lua_ov_12508, 4, "nnnnp", "char"),
-    D2LUA_OV(12509, "D2Multi.ComCallback.COMCALLBACK_AppendInfoMessage", ::D2Multi::ComCallback::d2lua_ov_12509, 4, "nnnnp", "char"),
-    D2LUA_OV(12510, "D2Multi.ComCallback.COMCALLBACK_HandleInfoRequest1", ::D2Multi::ComCallback::d2lua_ov_12510, 4, "nnnnp", "char"),
-    D2LUA_OV(12511, "D2Multi.ComCallback.COMCALLBACK_HandleInfoRequest2", ::D2Multi::ComCallback::d2lua_ov_12511, 4, "nnnnp", "char"),
-    D2LUA_OV(12512, "D2Multi.ComCallback.COMCALLBACK_ValidateWhisperTarget", ::D2Multi::ComCallback::d2lua_ov_12512, 4, "vpp", "char|char"),
-    D2LUA_OV(12513, "D2Multi.ComCallback.COMCALLBACK_ProcessWhisperCommand", ::D2Multi::ComCallback::d2lua_ov_12513, 4, "nnnpp", "char|char"),
-    D2LUA_OV(12514, "D2Multi.ComCallback.COMCALLBACK_FormatWhisperReply", ::D2Multi::ComCallback::d2lua_ov_12514, 4, "vppp", "uint8_t|uint8_t|char"),
-    D2LUA_OV(12515, "D2Multi.ComCallback.COMCALLBACK_HandleWhisperReply", ::D2Multi::ComCallback::d2lua_ov_12515, 4, "nnnpp", "char|char"),
-    D2LUA_OV(12516, "D2Multi.ComCallback.COMCALLBACK_ValidateEmoteTarget", ::D2Multi::ComCallback::d2lua_ov_12516, 4, "vpp", "char|char"),
-    D2LUA_OV(12517, "D2Multi.ComCallback.COMCALLBACK_ProcessEmoteCommand", ::D2Multi::ComCallback::d2lua_ov_12517, 4, "nnnpp", "char|char"),
-    D2LUA_OV(12518, "D2Multi.ComCallback.COMCALLBACK_ScrollChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12518, 4, "vn", ""),
-    D2LUA_OV(12519, "D2Multi.ComCallback.COMCALLBACK_HandleUserListClick", ::D2Multi::ComCallback::d2lua_ov_12519, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12520, "D2Multi.ComCallback.COMCALLBACK_HandleGameListError1", ::D2Multi::ComCallback::d2lua_ov_12520, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12521, "D2Multi.ComCallback.COMCALLBACK_HandleGameListError2", ::D2Multi::ComCallback::d2lua_ov_12521, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12522, "D2Multi.ComCallback.COMCALLBACK_CreateChannelUserEntry", ::D2Multi::ComCallback::d2lua_ov_12522, 4, "pppn", "D2ChannelUserStrc|char|uint32_t"),
-    D2LUA_OV(12523, "D2Multi.ComCallback.COMCALLBACK_AddChannelUserEntry", ::D2Multi::ComCallback::d2lua_ov_12523, 4, "pppn", "D2ChannelUserStrc|char|uint32_t"),
-    D2LUA_OV(12524, "D2Multi.ComCallback.COMCALLBACK_AddChannelUser", ::D2Multi::ComCallback::d2lua_ov_12524, 4, "nnnpp", "uint32_t|uint32_t"),
-    D2LUA_OV(12525, "D2Multi.ComCallback.COMCALLBACK_OnChannelUserJoined", ::D2Multi::ComCallback::d2lua_ov_12525, 4, "vpnp", "uint32_t|uint32_t"),
-    D2LUA_OV(12526, "D2Multi.ComCallback.COMCALLBACK_OnChannelUserJoinedCallback", ::D2Multi::ComCallback::d2lua_ov_12526, 4, "nnnpp", "uint32_t|uint32_t"),
-    D2LUA_OV(12527, "D2Multi.ComCallback.COMCALLBACK_RemoveChannelUser", ::D2Multi::ComCallback::d2lua_ov_12527, 4, "vp", "char"),
-    D2LUA_OV(12528, "D2Multi.ComCallback.COMCALLBACK_ClearAllChannelUsers", ::D2Multi::ComCallback::d2lua_ov_12528, 4, "v", ""),
-    D2LUA_OV(12529, "D2Multi.ComCallback.COMCALLBACK_HandleChannelUserLeave", ::D2Multi::ComCallback::d2lua_ov_12529, 4, "nnnpn", "uint32_t"),
-    D2LUA_OV(12530, "D2Multi.ComCallback.COMCALLBACK_HandleJoinedChannel", ::D2Multi::ComCallback::d2lua_ov_12530, 4, "nnnnp", "char"),
-    D2LUA_OV(12531, "D2Multi.ComCallback.COMCALLBACK_RemoveUserFromList", ::D2Multi::ComCallback::d2lua_ov_12531, 4, "vpp", "char|uint32_t"),
-    D2LUA_OV(12532, "D2Multi.ComCallback.COMCALLBACK_DetectCDKeyInMessage", ::D2Multi::ComCallback::d2lua_ov_12532, 4, "nppp", "char|uint32_t|uint32_t"),
+    D2LUA_OV(12483, "D2Multi.ComCallback.COMCALLBACK_HandleBannerAdFile", ::D2Multi::ComCallback::d2lua_ov_12483, 4, "np", "D2BnBannerAdMsgStrc"),
+    D2LUA_OV(12484, "D2Multi.ComCallback.Unreferenced_00446ca0", ::D2Multi::ComCallback::d2lua_ov_12484, 4, "n", ""),
+    D2LUA_OV(12485, "D2Multi.ComCallback.COMCALLBACK_GetCurrentChannelName", ::D2Multi::ComCallback::d2lua_ov_12485, 4, "p", "char"),
+    D2LUA_OV(12486, "D2Multi.ComCallback.COMCALLBACK_ReturnTrue", ::D2Multi::ComCallback::d2lua_ov_12486, 4, "nnnpp", "char|char"),
+    D2LUA_OV(12487, "D2Multi.ComCallback.COMCALLBACK_CreateChannelUser", ::D2Multi::ComCallback::d2lua_ov_12487, 4, "npnp", "uint8_t|D2ChannelUserStrc"),
+    D2LUA_OV(12488, "D2Multi.ComCallback.COMCALLBACK_FormatChannelUserData", ::D2Multi::ComCallback::d2lua_ov_12488, 4, "vp", "D2ChannelUserStrc"),
+    D2LUA_OV(12489, "D2Multi.ComCallback.COMCALLBACK_AddOrUpdateChannelUser", ::D2Multi::ComCallback::d2lua_ov_12489, 4, "vpp", "char|uint8_t"),
+    D2LUA_OV(12490, "D2Multi.ComCallback.COMCALLBACK_FormatChatMessage", ::D2Multi::ComCallback::d2lua_ov_12490, 4, "vppp", "char|char|char"),
+    D2LUA_OV(12491, "D2Multi.ComCallback.COMCALLBACK_HandleGameListError", ::D2Multi::ComCallback::d2lua_ov_12491, 4, "nnnnp", "char"),
+    D2LUA_OV(12492, "D2Multi.ComCallback.COMCALLBACK_ReturnFalse", ::D2Multi::ComCallback::d2lua_ov_12492, 4, "nnnpp", "char|char"),
+    D2LUA_OV(12493, "D2Multi.ComCallback.COMCALLBACK_CheckUserListFlags", ::D2Multi::ComCallback::d2lua_ov_12493, 4, "np", "uint32_t"),
+    D2LUA_OV(12494, "D2Multi.ComCallback.COMCALLBACK_ClearChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12494, 4, "v", ""),
+    D2LUA_OV(12495, "D2Multi.ComCallback.COMCALLBACK_FormatWhisperFrom", ::D2Multi::ComCallback::d2lua_ov_12495, 4, "vpn", "uint16_t"),
+    D2LUA_OV(12496, "D2Multi.ComCallback.COMCALLBACK_FormatWhisperTo", ::D2Multi::ComCallback::d2lua_ov_12496, 4, "vpn", "uint16_t"),
+    D2LUA_OV(12497, "D2Multi.ComCallback.COMCALLBACK_ValidateGameJoinability", ::D2Multi::ComCallback::d2lua_ov_12497, 4, "n", ""),
+    D2LUA_OV(12498, "D2Multi.ComCallback.CHATDLG_OpenChatCommandsDialogRestoreFocus2", ::D2Multi::ComCallback::d2lua_ov_12498, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12499, "D2Multi.ComCallback.PrintChannelText", ::D2Multi::ComCallback::d2lua_ov_12499, 4, "npn", "char"),
+    D2LUA_OV(12500, "D2Multi.ComCallback.COMCALLBACK_AppendChatWithUser", ::D2Multi::ComCallback::d2lua_ov_12500, 4, "vppnn", "char|char"),
+    D2LUA_OV(12501, "D2Multi.ComCallback.COMCALLBACK_UpdateChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12501, 4, "v", ""),
+    D2LUA_OV(12502, "D2Multi.ComCallback.COMCALLBACK_AddUserToChannelList", ::D2Multi::ComCallback::d2lua_ov_12502, 4, "vpnpp", "D2ChannelUserStrc|char|uint8_t"),
+    D2LUA_OV(12503, "D2Multi.ComCallback.COMCALLBACK_ClearChannelListView", ::D2Multi::ComCallback::d2lua_ov_12503, 4, "v", ""),
+    D2LUA_OV(12504, "D2Multi.ComCallback.COMCALLBACK_HandleChannelJoin", ::D2Multi::ComCallback::d2lua_ov_12504, 4, "nnnpp", "char|uint8_t"),
+    D2LUA_OV(12505, "D2Multi.ComCallback.COMCALLBACK_AppendServerMessage", ::D2Multi::ComCallback::d2lua_ov_12505, 4, "nnp", "char"),
+    D2LUA_OV(12506, "D2Multi.ComCallback.COMCALLBACK_AppendChatWithColor", ::D2Multi::ComCallback::d2lua_ov_12506, 4, "vpnpn", "char|char"),
+    D2LUA_OV(12507, "D2Multi.ComCallback.COMCALLBACK_BroadcastChatMessage", ::D2Multi::ComCallback::d2lua_ov_12507, 4, "vp", "char"),
+    D2LUA_OV(12508, "D2Multi.ComCallback.COMCALLBACK_HandleWhisperMessage", ::D2Multi::ComCallback::d2lua_ov_12508, 4, "nnnpp", "char|char"),
+    D2LUA_OV(12509, "D2Multi.ComCallback.COMCALLBACK_AppendErrorMessage", ::D2Multi::ComCallback::d2lua_ov_12509, 4, "nnnnp", "char"),
+    D2LUA_OV(12510, "D2Multi.ComCallback.COMCALLBACK_AppendInfoMessage", ::D2Multi::ComCallback::d2lua_ov_12510, 4, "nnnnp", "char"),
+    D2LUA_OV(12511, "D2Multi.ComCallback.COMCALLBACK_HandleInfoRequest1", ::D2Multi::ComCallback::d2lua_ov_12511, 4, "nnnnp", "char"),
+    D2LUA_OV(12512, "D2Multi.ComCallback.COMCALLBACK_HandleInfoRequest2", ::D2Multi::ComCallback::d2lua_ov_12512, 4, "nnnnp", "char"),
+    D2LUA_OV(12513, "D2Multi.ComCallback.COMCALLBACK_ValidateWhisperTarget", ::D2Multi::ComCallback::d2lua_ov_12513, 4, "vpp", "char|char"),
+    D2LUA_OV(12514, "D2Multi.ComCallback.COMCALLBACK_ProcessWhisperCommand", ::D2Multi::ComCallback::d2lua_ov_12514, 4, "nnnpp", "char|char"),
+    D2LUA_OV(12515, "D2Multi.ComCallback.COMCALLBACK_FormatWhisperReply", ::D2Multi::ComCallback::d2lua_ov_12515, 4, "vppp", "uint8_t|uint8_t|char"),
+    D2LUA_OV(12516, "D2Multi.ComCallback.COMCALLBACK_HandleWhisperReply", ::D2Multi::ComCallback::d2lua_ov_12516, 4, "nnnpp", "char|char"),
+    D2LUA_OV(12517, "D2Multi.ComCallback.COMCALLBACK_ValidateEmoteTarget", ::D2Multi::ComCallback::d2lua_ov_12517, 4, "vpp", "char|char"),
+    D2LUA_OV(12518, "D2Multi.ComCallback.COMCALLBACK_ProcessEmoteCommand", ::D2Multi::ComCallback::d2lua_ov_12518, 4, "nnnpp", "char|char"),
+    D2LUA_OV(12519, "D2Multi.ComCallback.COMCALLBACK_ScrollChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12519, 4, "vn", ""),
+    D2LUA_OV(12520, "D2Multi.ComCallback.COMCALLBACK_HandleUserListClick", ::D2Multi::ComCallback::d2lua_ov_12520, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12521, "D2Multi.ComCallback.COMCALLBACK_HandleGameListError1", ::D2Multi::ComCallback::d2lua_ov_12521, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12522, "D2Multi.ComCallback.COMCALLBACK_HandleGameListError2", ::D2Multi::ComCallback::d2lua_ov_12522, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12523, "D2Multi.ComCallback.COMCALLBACK_CreateChannelUserEntry", ::D2Multi::ComCallback::d2lua_ov_12523, 4, "pppn", "D2ChannelUserStrc|char|uint32_t"),
+    D2LUA_OV(12524, "D2Multi.ComCallback.COMCALLBACK_AddChannelUserEntry", ::D2Multi::ComCallback::d2lua_ov_12524, 4, "pppn", "D2ChannelUserStrc|char|uint32_t"),
+    D2LUA_OV(12525, "D2Multi.ComCallback.COMCALLBACK_AddChannelUser", ::D2Multi::ComCallback::d2lua_ov_12525, 4, "nnnpp", "uint32_t|uint32_t"),
+    D2LUA_OV(12526, "D2Multi.ComCallback.COMCALLBACK_OnChannelUserJoined", ::D2Multi::ComCallback::d2lua_ov_12526, 4, "vpnp", "uint32_t|uint32_t"),
+    D2LUA_OV(12527, "D2Multi.ComCallback.COMCALLBACK_OnChannelUserJoinedCallback", ::D2Multi::ComCallback::d2lua_ov_12527, 4, "nnnpp", "uint32_t|uint32_t"),
+    D2LUA_OV(12528, "D2Multi.ComCallback.COMCALLBACK_RemoveChannelUser", ::D2Multi::ComCallback::d2lua_ov_12528, 4, "vp", "char"),
+    D2LUA_OV(12529, "D2Multi.ComCallback.COMCALLBACK_ClearAllChannelUsers", ::D2Multi::ComCallback::d2lua_ov_12529, 4, "v", ""),
+    D2LUA_OV(12530, "D2Multi.ComCallback.COMCALLBACK_HandleChannelUserLeave", ::D2Multi::ComCallback::d2lua_ov_12530, 4, "nnnpn", "uint32_t"),
+    D2LUA_OV(12531, "D2Multi.ComCallback.COMCALLBACK_HandleJoinedChannel", ::D2Multi::ComCallback::d2lua_ov_12531, 4, "nnnnp", "char"),
+    D2LUA_OV(12532, "D2Multi.ComCallback.COMCALLBACK_ToHexDigit", ::D2Multi::ComCallback::d2lua_ov_12532, 4, "nn", ""),
+    D2LUA_OV(12533, "D2Multi.ComCallback.COMCALLBACK_RemoveUserFromList", ::D2Multi::ComCallback::d2lua_ov_12533, 4, "vpp", "char|uint32_t"),
+    D2LUA_OV(12534, "D2Multi.ComCallback.COMCALLBACK_DetectCDKeyInMessage", ::D2Multi::ComCallback::d2lua_ov_12534, 4, "nppp", "char|uint32_t|uint32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Multi_Src_ComCallback = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

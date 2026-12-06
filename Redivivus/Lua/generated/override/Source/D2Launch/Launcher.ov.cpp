@@ -4,75 +4,75 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11862 = &LAUNCHER_InitNetworkLobbyQueue; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11863 = &LAUNCHER_ClearBNetCallbacksAndShutdown; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11864 = &LAUNCHER_SetBusyFlag; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11865 = &LAUNCHER_ClearBusyFlag; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11866 = &LAUNCHER_GetBusyFlag; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11867 = &LAUNCHER_IsBnetConnectInProgress; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11868 = &LAUNCHER_CheckRevisionAndShowDialog; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11869 = &LAUNCHER_HandleBnetConnect_1; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11870 = &LAUNCHER_PumpChangePasswordResponse; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11871 = &LAUNCHER_DisconnectFromBnet; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11872 = &ShowOogErrorDialog; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11873 = &LAUNCHER_ShowOogErrorDialog_ForEnterEmail; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11874 = &CLIENT_ConnectToBattleNet; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11875 = &EnterEmailMessagePumper; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11876 = &UIMENU_MainMenuWithoutMenuButWithDiabloLogo; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11877 = &LAUNCHER_GetTime32; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11878 = &LAUNCHER_InitNewCharacterSaveFile; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11879 = &LAUNCHER_MarkCharacterHardcore; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11880 = &LAUNCHER_WriteSaveFileToD2s; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11881 = &LAUNCHER_DeleteCharacterFiles; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11882 = &LAUNCHER_LoadCharacterAppearanceFromD2s; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11883 = &UpdateSaveFileToExpansion; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11863 = &LAUNCHER_InitNetworkLobbyQueue; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11864 = &LAUNCHER_ClearBNetCallbacksAndShutdown; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11865 = &LAUNCHER_SetBusyFlag; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11866 = &LAUNCHER_ClearBusyFlag; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11867 = &LAUNCHER_GetBusyFlag; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11868 = &LAUNCHER_IsBnetConnectInProgress; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11869 = &LAUNCHER_CheckRevisionAndShowDialog; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11870 = &LAUNCHER_HandleBnetConnect_1; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11871 = &LAUNCHER_PumpChangePasswordResponse; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11872 = &LAUNCHER_DisconnectFromBnet; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11873 = &ShowOogErrorDialog; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11874 = &LAUNCHER_ShowOogErrorDialog_ForEnterEmail; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11875 = &CLIENT_ConnectToBattleNet; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11876 = &EnterEmailMessagePumper; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11877 = &UIMENU_MainMenuWithoutMenuButWithDiabloLogo; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11878 = &LAUNCHER_GetTime32; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11879 = &LAUNCHER_InitNewCharacterSaveFile; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11880 = &LAUNCHER_MarkCharacterHardcore; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11881 = &LAUNCHER_WriteSaveFileToD2s; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11882 = &LAUNCHER_DeleteCharacterFiles; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11883 = &LAUNCHER_LoadCharacterAppearanceFromD2s; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11884 = &UpdateSaveFileToExpansion; }
 
-D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_InitNetworkLobbyQueue", ::D2Launch::Launcher::d2lua_ov_11862, "np");
-D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_ClearBNetCallbacksAndShutdown", ::D2Launch::Launcher::d2lua_ov_11863, "v");
-D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_SetBusyFlag", ::D2Launch::Launcher::d2lua_ov_11864, "v");
-D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_ClearBusyFlag", ::D2Launch::Launcher::d2lua_ov_11865, "v");
-D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_GetBusyFlag", ::D2Launch::Launcher::d2lua_ov_11866, "n");
-D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_IsBnetConnectInProgress", ::D2Launch::Launcher::d2lua_ov_11867, "n");
-D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_CheckRevisionAndShowDialog", ::D2Launch::Launcher::d2lua_ov_11868, "nn");
-D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_HandleBnetConnect_1", ::D2Launch::Launcher::d2lua_ov_11869, "nn");
-D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_PumpChangePasswordResponse", ::D2Launch::Launcher::d2lua_ov_11870, "nn");
-D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_DisconnectFromBnet", ::D2Launch::Launcher::d2lua_ov_11871, "v");
-D2LUA_OV_CHECK("D2Launch.Launcher.ShowOogErrorDialog", ::D2Launch::Launcher::d2lua_ov_11872, "np");
-D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_ShowOogErrorDialog_ForEnterEmail", ::D2Launch::Launcher::d2lua_ov_11873, "vnp");
-D2LUA_OV_CHECK("D2Launch.Launcher.CLIENT_ConnectToBattleNet", ::D2Launch::Launcher::d2lua_ov_11874, "n");
-D2LUA_OV_CHECK("D2Launch.Launcher.EnterEmailMessagePumper", ::D2Launch::Launcher::d2lua_ov_11875, "npnn");
-D2LUA_OV_CHECK("D2Launch.Launcher.UIMENU_MainMenuWithoutMenuButWithDiabloLogo", ::D2Launch::Launcher::d2lua_ov_11876, "v");
-D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_GetTime32", ::D2Launch::Launcher::d2lua_ov_11877, "np");
-D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_InitNewCharacterSaveFile", ::D2Launch::Launcher::d2lua_ov_11878, "vpnpn");
-D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_MarkCharacterHardcore", ::D2Launch::Launcher::d2lua_ov_11879, "vn");
-D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_WriteSaveFileToD2s", ::D2Launch::Launcher::d2lua_ov_11880, "np");
-D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_DeleteCharacterFiles", ::D2Launch::Launcher::d2lua_ov_11881, "vpp");
-D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_LoadCharacterAppearanceFromD2s", ::D2Launch::Launcher::d2lua_ov_11882, "npp");
-D2LUA_OV_CHECK("D2Launch.Launcher.UpdateSaveFileToExpansion", ::D2Launch::Launcher::d2lua_ov_11883, "np");
+D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_InitNetworkLobbyQueue", ::D2Launch::Launcher::d2lua_ov_11863, "np");
+D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_ClearBNetCallbacksAndShutdown", ::D2Launch::Launcher::d2lua_ov_11864, "v");
+D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_SetBusyFlag", ::D2Launch::Launcher::d2lua_ov_11865, "v");
+D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_ClearBusyFlag", ::D2Launch::Launcher::d2lua_ov_11866, "v");
+D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_GetBusyFlag", ::D2Launch::Launcher::d2lua_ov_11867, "n");
+D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_IsBnetConnectInProgress", ::D2Launch::Launcher::d2lua_ov_11868, "n");
+D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_CheckRevisionAndShowDialog", ::D2Launch::Launcher::d2lua_ov_11869, "nn");
+D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_HandleBnetConnect_1", ::D2Launch::Launcher::d2lua_ov_11870, "nn");
+D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_PumpChangePasswordResponse", ::D2Launch::Launcher::d2lua_ov_11871, "nn");
+D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_DisconnectFromBnet", ::D2Launch::Launcher::d2lua_ov_11872, "v");
+D2LUA_OV_CHECK("D2Launch.Launcher.ShowOogErrorDialog", ::D2Launch::Launcher::d2lua_ov_11873, "np");
+D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_ShowOogErrorDialog_ForEnterEmail", ::D2Launch::Launcher::d2lua_ov_11874, "vnp");
+D2LUA_OV_CHECK("D2Launch.Launcher.CLIENT_ConnectToBattleNet", ::D2Launch::Launcher::d2lua_ov_11875, "n");
+D2LUA_OV_CHECK("D2Launch.Launcher.EnterEmailMessagePumper", ::D2Launch::Launcher::d2lua_ov_11876, "npnn");
+D2LUA_OV_CHECK("D2Launch.Launcher.UIMENU_MainMenuWithoutMenuButWithDiabloLogo", ::D2Launch::Launcher::d2lua_ov_11877, "v");
+D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_GetTime32", ::D2Launch::Launcher::d2lua_ov_11878, "np");
+D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_InitNewCharacterSaveFile", ::D2Launch::Launcher::d2lua_ov_11879, "vpnpn");
+D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_MarkCharacterHardcore", ::D2Launch::Launcher::d2lua_ov_11880, "vn");
+D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_WriteSaveFileToD2s", ::D2Launch::Launcher::d2lua_ov_11881, "np");
+D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_DeleteCharacterFiles", ::D2Launch::Launcher::d2lua_ov_11882, "vpp");
+D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_LoadCharacterAppearanceFromD2s", ::D2Launch::Launcher::d2lua_ov_11883, "npp");
+D2LUA_OV_CHECK("D2Launch.Launcher.UpdateSaveFileToExpansion", ::D2Launch::Launcher::d2lua_ov_11884, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11862, "D2Launch.Launcher.LAUNCHER_InitNetworkLobbyQueue", ::D2Launch::Launcher::d2lua_ov_11862, 4, "np", "D2IniConfigStrc"),
-    D2LUA_OV(11863, "D2Launch.Launcher.LAUNCHER_ClearBNetCallbacksAndShutdown", ::D2Launch::Launcher::d2lua_ov_11863, 4, "v", ""),
-    D2LUA_OV(11864, "D2Launch.Launcher.LAUNCHER_SetBusyFlag", ::D2Launch::Launcher::d2lua_ov_11864, 4, "v", ""),
-    D2LUA_OV(11865, "D2Launch.Launcher.LAUNCHER_ClearBusyFlag", ::D2Launch::Launcher::d2lua_ov_11865, 4, "v", ""),
-    D2LUA_OV(11866, "D2Launch.Launcher.LAUNCHER_GetBusyFlag", ::D2Launch::Launcher::d2lua_ov_11866, 4, "n", ""),
-    D2LUA_OV(11867, "D2Launch.Launcher.LAUNCHER_IsBnetConnectInProgress", ::D2Launch::Launcher::d2lua_ov_11867, 4, "n", ""),
-    D2LUA_OV(11868, "D2Launch.Launcher.LAUNCHER_CheckRevisionAndShowDialog", ::D2Launch::Launcher::d2lua_ov_11868, 4, "nn", ""),
-    D2LUA_OV(11869, "D2Launch.Launcher.LAUNCHER_HandleBnetConnect_1", ::D2Launch::Launcher::d2lua_ov_11869, 4, "nn", ""),
-    D2LUA_OV(11870, "D2Launch.Launcher.LAUNCHER_PumpChangePasswordResponse", ::D2Launch::Launcher::d2lua_ov_11870, 4, "nn", ""),
-    D2LUA_OV(11871, "D2Launch.Launcher.LAUNCHER_DisconnectFromBnet", ::D2Launch::Launcher::d2lua_ov_11871, 4, "v", ""),
-    D2LUA_OV(11872, "D2Launch.Launcher.ShowOogErrorDialog", ::D2Launch::Launcher::d2lua_ov_11872, 4, "np", "D2OogErrorDataStrc"),
-    D2LUA_OV(11873, "D2Launch.Launcher.LAUNCHER_ShowOogErrorDialog_ForEnterEmail", ::D2Launch::Launcher::d2lua_ov_11873, 4, "vnp", "void"),
-    D2LUA_OV(11874, "D2Launch.Launcher.CLIENT_ConnectToBattleNet", ::D2Launch::Launcher::d2lua_ov_11874, 4, "n", ""),
-    D2LUA_OV(11875, "D2Launch.Launcher.EnterEmailMessagePumper", ::D2Launch::Launcher::d2lua_ov_11875, 4, "npnn", "D2IniConfigStrc"),
-    D2LUA_OV(11876, "D2Launch.Launcher.UIMENU_MainMenuWithoutMenuButWithDiabloLogo", ::D2Launch::Launcher::d2lua_ov_11876, 4, "v", ""),
-    D2LUA_OV(11877, "D2Launch.Launcher.LAUNCHER_GetTime32", ::D2Launch::Launcher::d2lua_ov_11877, 4, "np", "__time32_t"),
-    D2LUA_OV(11878, "D2Launch.Launcher.LAUNCHER_InitNewCharacterSaveFile", ::D2Launch::Launcher::d2lua_ov_11878, 4, "vpnpn", "char|uint8_t"),
-    D2LUA_OV(11879, "D2Launch.Launcher.LAUNCHER_MarkCharacterHardcore", ::D2Launch::Launcher::d2lua_ov_11879, 4, "vn", ""),
-    D2LUA_OV(11880, "D2Launch.Launcher.LAUNCHER_WriteSaveFileToD2s", ::D2Launch::Launcher::d2lua_ov_11880, 4, "np", "char"),
-    D2LUA_OV(11881, "D2Launch.Launcher.LAUNCHER_DeleteCharacterFiles", ::D2Launch::Launcher::d2lua_ov_11881, 4, "vpp", "D2CharSelStrc|char"),
-    D2LUA_OV(11882, "D2Launch.Launcher.LAUNCHER_LoadCharacterAppearanceFromD2s", ::D2Launch::Launcher::d2lua_ov_11882, 4, "npp", "char|uint8_t"),
-    D2LUA_OV(11883, "D2Launch.Launcher.UpdateSaveFileToExpansion", ::D2Launch::Launcher::d2lua_ov_11883, 4, "np", "char"),
+    D2LUA_OV(11863, "D2Launch.Launcher.LAUNCHER_InitNetworkLobbyQueue", ::D2Launch::Launcher::d2lua_ov_11863, 4, "np", "D2IniConfigStrc"),
+    D2LUA_OV(11864, "D2Launch.Launcher.LAUNCHER_ClearBNetCallbacksAndShutdown", ::D2Launch::Launcher::d2lua_ov_11864, 4, "v", ""),
+    D2LUA_OV(11865, "D2Launch.Launcher.LAUNCHER_SetBusyFlag", ::D2Launch::Launcher::d2lua_ov_11865, 4, "v", ""),
+    D2LUA_OV(11866, "D2Launch.Launcher.LAUNCHER_ClearBusyFlag", ::D2Launch::Launcher::d2lua_ov_11866, 4, "v", ""),
+    D2LUA_OV(11867, "D2Launch.Launcher.LAUNCHER_GetBusyFlag", ::D2Launch::Launcher::d2lua_ov_11867, 4, "n", ""),
+    D2LUA_OV(11868, "D2Launch.Launcher.LAUNCHER_IsBnetConnectInProgress", ::D2Launch::Launcher::d2lua_ov_11868, 4, "n", ""),
+    D2LUA_OV(11869, "D2Launch.Launcher.LAUNCHER_CheckRevisionAndShowDialog", ::D2Launch::Launcher::d2lua_ov_11869, 4, "nn", ""),
+    D2LUA_OV(11870, "D2Launch.Launcher.LAUNCHER_HandleBnetConnect_1", ::D2Launch::Launcher::d2lua_ov_11870, 4, "nn", ""),
+    D2LUA_OV(11871, "D2Launch.Launcher.LAUNCHER_PumpChangePasswordResponse", ::D2Launch::Launcher::d2lua_ov_11871, 4, "nn", ""),
+    D2LUA_OV(11872, "D2Launch.Launcher.LAUNCHER_DisconnectFromBnet", ::D2Launch::Launcher::d2lua_ov_11872, 4, "v", ""),
+    D2LUA_OV(11873, "D2Launch.Launcher.ShowOogErrorDialog", ::D2Launch::Launcher::d2lua_ov_11873, 4, "np", "D2OogErrorDataStrc"),
+    D2LUA_OV(11874, "D2Launch.Launcher.LAUNCHER_ShowOogErrorDialog_ForEnterEmail", ::D2Launch::Launcher::d2lua_ov_11874, 4, "vnp", "void"),
+    D2LUA_OV(11875, "D2Launch.Launcher.CLIENT_ConnectToBattleNet", ::D2Launch::Launcher::d2lua_ov_11875, 4, "n", ""),
+    D2LUA_OV(11876, "D2Launch.Launcher.EnterEmailMessagePumper", ::D2Launch::Launcher::d2lua_ov_11876, 4, "npnn", "D2IniConfigStrc"),
+    D2LUA_OV(11877, "D2Launch.Launcher.UIMENU_MainMenuWithoutMenuButWithDiabloLogo", ::D2Launch::Launcher::d2lua_ov_11877, 4, "v", ""),
+    D2LUA_OV(11878, "D2Launch.Launcher.LAUNCHER_GetTime32", ::D2Launch::Launcher::d2lua_ov_11878, 4, "np", "__time32_t"),
+    D2LUA_OV(11879, "D2Launch.Launcher.LAUNCHER_InitNewCharacterSaveFile", ::D2Launch::Launcher::d2lua_ov_11879, 4, "vpnpn", "char|uint8_t"),
+    D2LUA_OV(11880, "D2Launch.Launcher.LAUNCHER_MarkCharacterHardcore", ::D2Launch::Launcher::d2lua_ov_11880, 4, "vn", ""),
+    D2LUA_OV(11881, "D2Launch.Launcher.LAUNCHER_WriteSaveFileToD2s", ::D2Launch::Launcher::d2lua_ov_11881, 4, "np", "char"),
+    D2LUA_OV(11882, "D2Launch.Launcher.LAUNCHER_DeleteCharacterFiles", ::D2Launch::Launcher::d2lua_ov_11882, 4, "vpp", "D2CharSelStrc|char"),
+    D2LUA_OV(11883, "D2Launch.Launcher.LAUNCHER_LoadCharacterAppearanceFromD2s", ::D2Launch::Launcher::d2lua_ov_11883, 4, "npp", "char|uint8_t"),
+    D2LUA_OV(11884, "D2Launch.Launcher.UpdateSaveFileToExpansion", ::D2Launch::Launcher::d2lua_ov_11884, 4, "np", "char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Launch_Launcher = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
