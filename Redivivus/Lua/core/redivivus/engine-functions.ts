@@ -5711,7 +5711,7 @@ export interface NS_D2Common_DATATBLS_MonsterTbls<T extends Tier> {
     readonly "MONSTER_SetVelocityByIndex": EngineFunction<(this: void, nMonStatsId: number, nVelocity: number) => void>;
     readonly "ResizeParsedTCEntries": EngineFunction<(this: void, pParsedTC: P<T, "D2ParsedTreasureClassStrc"> | undefined, nCount: number) => void>;
     readonly "TC_ExtendTreasureClassSize": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => P<T, "D2ParsedTreasureClassStrc"> | undefined>;
-    readonly "TC_ExtractNextIntModifier": EngineFunction<(this: void, cSeparator: number, ppCursor: P<T, "char"> | undefined) => number>;
+    readonly "TC_ExtractNextIntModifier": EngineFunction<(this: void, ppCursor: P<T, "char"> | undefined, cSeparator: number) => number>;
     readonly "TC_GenerateAutoItemTypeTreasureClasses": EngineFunction<(this: void) => void>;
     readonly "TC_GetParsedTreasureClassByLevel": EngineFunction<(this: void, nTreasureClassId: number, nLevel: number) => P<T, "D2ParsedTreasureClassStrc"> | undefined>;
     readonly "TC_LookupTreasureClassByName": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => P<T, "D2ParsedTreasureClassStrc"> | undefined>;
