@@ -1302,8 +1302,8 @@ static void __thiscall ChatCommandProcessor(uint16_t * pwInputMessage, char * ps
       if (!CHAT_CompareCaseInsensitive(pszInput, "/ignorepersist")) {
         ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
         ::IgnoreList* pSetList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-        IgnoreListVtable* pSetVtable = pSetList->_vfptr;
-        pSetVtable->SavePersistentSetting(pSetList, !pIgnoreList->_vfptr->GetPersistentSetting(pIgnoreList));
+        IgnoreList_SavePersistentSetting* ppfnSave = &pSetList->_vfptr->SavePersistentSetting; // steer-ok: the original computes the vtable slot address before the GetPersistentSetting call and loads it after
+        (*ppfnSave)(pSetList, !pIgnoreList->_vfptr->GetPersistentSetting(pIgnoreList));
         uint16_t wszText[0x104];
         Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x104, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
         D2Lang::UTF8_ConvertToWideChar(wszText, "<BattleNet>: ", 0x208);
