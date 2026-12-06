@@ -14776,7 +14776,7 @@ export interface NS_Fog_Source_SFile<T extends Tier> {
     /** Cannot be overridden: it takes a variable argument list (...), which a thunk cannot pass on. */
     readonly "ERRORMANAGER_SprintfToBuffer": RefusedFunction;
     readonly "FILETOOLS_SetLogFilePathWithoutDateAndExtension2": EngineFunction<(this: void, szSuffix: P<T, "char"> | undefined) => void>;
-    readonly "GetAndCreateSavePath": EngineFunction<(this: void, pBuffer: P<T, "char"> | undefined, nSize: number) => void>;
+    readonly "GetAndCreateSavePath": EngineFunction<(this: void, pBuffer: P<T, "char"> | undefined, nSize: number) => number>;
     readonly "GetUseDirectCommand": EngineFunction<(this: void) => number>;
     readonly "LOGFILE_StoreGameStartupInfo": EngineFunction<(this: void) => void>;
     readonly "SFILE_CalculateBufferOffset": EngineFunction<(this: void, pThis: number, nBufferOffset: number) => number>;
@@ -15176,7 +15176,7 @@ export interface NS_Fog_Src_String<T extends Tier> {
 export interface NS_Fog_Src_String_FogString<T extends Tier> {
     readonly "SMEM_TitleCaseString": EngineFunction<(this: void, pMcpData: P<T, "char"> | undefined) => void>;
     readonly "SMemEscapeString": EngineFunction<(this: void, pbDst: P<T, "uint8_t"> | undefined, pbSrc: P<T, "uint8_t"> | undefined, nBufSize: number, byQuoteChar: number) => P<T, "uint8_t"> | undefined>;
-    readonly "SMemFormat64BitWithSeparators": EngineFunction<(this: void, szText: P<T, "char"> | undefined, nWidth: number, nValueLo: number, nValueHi: number) => P<T, "char"> | undefined>;
+    readonly "SMemFormat64BitWithSeparators": EngineFunction<(this: void, szText: P<T, "char"> | undefined, nWidth: number, nValue: number) => P<T, "char"> | undefined>;
     readonly "SMemStringToUppercase": EngineFunction<(this: void, szText: P<T, "char"> | undefined, nMaxLen: number) => void>;
 }
 export interface NS_Game<T extends Tier> {
