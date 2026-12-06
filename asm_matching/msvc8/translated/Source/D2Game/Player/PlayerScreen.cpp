@@ -437,16 +437,16 @@ void __fastcall PARTYSCREEN_ToggleHostile(::SGAMEDATA * pGame, D2UnitStrc * pUni
       UNIT::PlayerList::PLAYERLIST_SetHostileDelay(pUnit, pTarget, GetTickCount() + 60000);
       PARTYSCREEN_SetHostileWithParty(pGame, pTarget, pUnit);
       Player::PLAYER_DestroyPortalPair(pGame, pUnit);
-      int nError;
-      uint16_t nPartyId = UNIT::SUnit::GetPartyId(pUnit);
-      if (nPartyId != 0xffff && nPartyId == UNIT::SUnit::GetPartyId(pTarget)) {
-        PARTYSCREEN_LeaveParty(pGame, pUnit, nullptr, 0, &nError);
-      }
-      return;
+    } else {
+      PARTYSCREEN_ClearHostileRelation(pGame, pUnit, pTarget);
+      vc8_thiscall(SendPlayerEvent)(UNIT::SUnit::SUNIT_GetClient(pTarget, ".\\PLAYER\\PartyScreen.cpp", 0x216), D2Common::Units::GetGUIDInline(pUnit), 4);
     }
 
-    PARTYSCREEN_ClearHostileRelation(pGame, pUnit, pTarget);
-    vc8_thiscall(SendPlayerEvent)(UNIT::SUnit::SUNIT_GetClient(pTarget, ".\\PLAYER\\PartyScreen.cpp", 0x216), D2Common::Units::GetGUIDInline(pUnit), 4);
+    uint16_t nPartyId;
+    if (bWantHostile && (nPartyId = UNIT::SUnit::GetPartyId(pUnit)) != 0xffff && nPartyId == UNIT::SUnit::GetPartyId(pTarget)) {
+      int nError;
+      PARTYSCREEN_LeaveParty(pGame, pUnit, nullptr, 0, &nError);
+    }
 }
 
 // 1.14d mac: 001f5e74
