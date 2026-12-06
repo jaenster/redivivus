@@ -379,8 +379,11 @@ void __fastcall SFILE_ShiftSectorTable(D2MPQBlockEntryStrc * pSectorTable, int, 
         ((D2MPQBlockEntryStrc*)(pDstExtra - offsetof(D2MPQBlockEntryStrc, abMD5[8])))->ftFileTime.dwHighDateTime = 0;
         ((D2MPQBlockEntryStrc*)(pDstExtra - offsetof(D2MPQBlockEntryStrc, abMD5[8])))->ftFileTime.dwLowDateTime = 0;
         ((D2MPQBlockEntryStrc*)(pDstExtra - offsetof(D2MPQBlockEntryStrc, abMD5[8])))->dwCRC32 = 0;
-        memset(pDstExtra - 8, 0, 8 * sizeof(pDstExtra[0]));
-        memset(pDstExtra, 0, 8 * sizeof(pDstExtra[0]));
+        // abMD5 cleared as four dword stores
+        ((uint32_t*)pDstExtra)[-2] = 0;
+        ((uint32_t*)pDstExtra)[-1] = 0;
+        ((uint32_t*)pDstExtra)[0] = 0;
+        ((uint32_t*)pDstExtra)[1] = 0;
         pDst--;
         pDstExtra -= sizeof(D2MPQBlockEntryStrc);
         nSectorsLeft--;
