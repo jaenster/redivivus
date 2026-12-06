@@ -613,15 +613,18 @@ uint32_t __fastcall MONSTER_CheckMonTypeHasFlag(D2UnitStrc * pUnit, int32_t nMon
     return 0;
 }
 
-int32_t __fastcall GetUmodConstant(int32_t nUmodId) {
-    if (nUmodId >= 0 && nUmodId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize) {
-      D2MonUModTxt* pMonUmodTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonUmod[nUmodId];
-      if (pMonUmodTxt) {
-        return pMonUmodTxt->constants;
-      }
+// Marked inline: MONSTER_SetElementalDamageFromLevel expands it, the umod handlers call this copy.
+D2_INLINE int32_t __fastcall GetUmodConstant(int32_t nUmodId) {
+    if (nUmodId < 0 || nUmodId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize) {
+      return 0;
     }
 
-    return 0;
+    D2MonUModTxt* pMonUmodTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonUmod[nUmodId];
+    if (!pMonUmodTxt) {
+      return 0;
+    }
+
+    return pMonUmodTxt->constants;
 }
 
 // 1.14d mac: 001e33cd D2Game::Monsters::Monsters::GetMonUModList
@@ -2087,98 +2090,51 @@ static void __stdcall UMOD_ApplyEnchantmentsToMonster(::SGAMEDATA * pGame, D2Roo
 
 // Computes a unit's elemental min/max damage from its level and writes it into the given stats. nParam points to a game/context struct supplying difficulty (offset 0x6d) and a hardcore/multiplayer flag (0x6a/0x74) used to index the MonLvl.DM damage column. Looks up the level-clamped MonLvl row, reads its base damage, scales min by MonUMod[0x1c].constants/100 and max by MonUMod[0x1f].constants/100, then stores them into stats eUnitStat (min) and eStat1 (max) — via STATLIST_SetUnitStat for non-monsters or D2AddStatToStatsListEx (base stats list) for monsters. If eStat2 is valid, adds the unit's current eStat2 value +0x28 the same way. Skips missiles whose missiles.txt flags2 bit 0x20 is set.
 static void __stdcall MONSTER_SetElementalDamageFromLevel(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, eD2UnitStat eStat1, eD2UnitStat eStat2, ::SGAMEDATA * pGame) {
-    int nLvlDamage;
-    uint32_t bIsMultiplayer;
     if (pUnit && pUnit->eUnitType == UNIT_MISSILE) {
-      nLvlDamage = pUnit->nClassId;
-      D2MissilesTxt* pMissilesTxt = nLvlDamage >= 0 && nLvlDamage < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nLvlDamage : nullptr;
-      if (!pMissilesTxt) {
-        return;
-      }
-      if (pMissilesTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
+      const int nMissileId = pUnit->nClassId;
+      D2MissilesTxt* pMissilesTxt = nMissileId >= 0 && nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId : nullptr;
+      if (!pMissilesTxt || pMissilesTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
         return;
       }
     }
 
-    uint32_t byGameDifficulty;
-    byGameDifficulty = pGame->nDifficulty;
-    if (byGameDifficulty > 0) {
-      if (1 < byGameDifficulty) {
-        bIsMultiplayer = 2;
-        goto add_level_damage;
-      }
-      if (byGameDifficulty > 0) {
-        bIsMultiplayer = (uint32_t)byGameDifficulty;
-        goto add_level_damage;
-      }
-    }
-
-    bIsMultiplayer = 0;
-    add_level_damage:
+    const int nDifficulty = min(max(pGame->nDifficulty, 0), 2);
+    int nLvlDmgBase;
     if (pGame->nGameType == SGAMETYPE_BNET_HOST && pGame->eGameType == GAMETYPE_SINGLEPLAYER) {
-      nLvlDamage = 0;
+      nLvlDmgBase = 0;
     } else {
-      nLvlDamage = 1;
-    }
-    int nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-    int nMinDamConst = nLevel;
-    if (nLevel <= 1) {
-      nMinDamConst = 1;
+      nLvlDmgBase = 1;
     }
 
-    int nMaxDamConst = D2Common::ITEMS::Items::sgptDataTable->nTxtMonLvlSize - 1;
-    if (nMinDamConst < nMaxDamConst && (nMaxDamConst = nLevel , nLevel <= 1)) {
-      nMaxDamConst = 1;
-    } else if (nMaxDamConst < 0) {
+    const int nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    const int nMonLvl = min(max(nLevel, 1), D2Common::ITEMS::Items::sgptDataTable->nTxtMonLvlSize - 1);
+    D2MonLvlTxt* pMonLvl = nMonLvl >= 0 && nMonLvl < D2Common::ITEMS::Items::sgptDataTable->nTxtMonLvlSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonLvl + nMonLvl : nullptr;
+    if (!pMonLvl) {
       return;
     }
 
-    D2MonLvlTxt* pMonLvlTxt = nMaxDamConst < D2Common::ITEMS::Items::sgptDataTable->nTxtMonLvlSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonLvl + nMaxDamConst : nullptr;
-    if (!pMonLvlTxt) {
-      return;
-    }
-
-    nLvlDamage = pMonLvlTxt->DM[nLvlDamage * 3 + bIsMultiplayer];
-    if (D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize <= 0x1c) {
-      nMinDamConst = 0;
-    } else {
-      nMinDamConst = 0;
-      if (D2Common::ITEMS::Items::sgptDataTable->pTxtMonUmod != (D2MonUModTxt*)-896) {
-        nMinDamConst = D2Common::ITEMS::Items::sgptDataTable->pTxtMonUmod[0x1c].constants;
-      }
-    }
-
-    nMinDamConst = nMinDamConst * nLvlDamage / 100;
-    if (D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize <= 0x1f) {
-      nLevel = 0;
-    } else {
-      nLevel = 0;
-      if (D2Common::ITEMS::Items::sgptDataTable->pTxtMonUmod != (D2MonUModTxt*)-992) {
-        nLevel = D2Common::ITEMS::Items::sgptDataTable->pTxtMonUmod[0x1f].constants;
-      }
-    }
-
-    nLvlDamage = nLevel * nLvlDamage / 100;
+    const int nDamage = pMonLvl->DM[nLvlDmgBase * 3 + nDifficulty];
+    const int nMinDamage = GetUmodConstant(0x1c) * nDamage / 100;
+    const int nMaxDamage = GetUmodConstant(0x1f) * nDamage / 100;
     D2StatListExStrc* pStatsEx = 0;
-    if (!pUnit || pUnit->eUnitType != UNIT_MONSTER) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, eUnitStat, nMinDamConst, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, eStat1, nLvlDamage, 0);
-    } else {
-      pStatsEx = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit, 1);
-      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, eUnitStat, nMinDamConst, 0);
-      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, eStat1, nLvlDamage, 0);
-    }
-    if (eStat2 == ~UNITSTAT_strength) {
-      return;
-    }
-
-    nLvlDamage = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, eStat2, 0);
     if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
-      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, eStat2, nLvlDamage + 0x28, 0);
+      pStatsEx = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit, 1);
+      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, eUnitStat, nMinDamage, 0);
+      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, eStat1, nMaxDamage, 0);
+    } else {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, eUnitStat, nMinDamage, 0);
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, eStat1, nMaxDamage, 0);
+    }
+    if (eStat2 == (eD2UnitStat)-1) {
       return;
     }
 
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, eStat2, nLvlDamage + 0x28, 0);
+    const int nLength = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, eStat2, 0) + 0x28;
+    if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
+      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, eStat2, nLength, 0);
+    } else {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, eStat2, nLength, 0);
+    }
 }
 
 // Applies the Amplify Damage curse (skill 0x42) from pUnit onto pAttacker. Validates attack eligibility and skill table bounds, then builds a D2StateExArgStrc with duration and stat values derived from skills.txt aura columns, calls SetStateWithExpiryTime to attach the state, and iterates remaining aura stats to add them to the resulting stat list.
