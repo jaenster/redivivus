@@ -85,7 +85,7 @@ D2LUA_OV_CHECK("D2Client.UNIT.ITEM_CreateItemFromGroundPacket", ::D2Client::UNIT
 D2LUA_OV_CHECK("D2Client.UNIT.ITEM_CreateItemFromBodyPacket", ::D2Client::UNIT::d2lua_ov_4079, "wnnnpp");
 D2LUA_OV_CHECK("D2Client.UNIT.Unreferenced_004c10c0", ::D2Client::UNIT::d2lua_ov_4080, "nwp");
 D2LUA_OV_CHECK("D2Client.UNIT.ITEM_CheckItemEquipRequirements", ::D2Client::UNIT::d2lua_ov_4081, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_SaveSkillSelections", ::D2Client::UNIT::d2lua_ov_4082, "vpw");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_SaveSkillSelections", ::D2Client::UNIT::d2lua_ov_4082, "vwp");
 D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RestoreSkillSelections", ::D2Client::UNIT::d2lua_ov_4083, "vwp");
 D2LUA_OV_CHECK("D2Client.UNIT.ITEM_RemoveItemFromBodyAndRecalc", ::D2Client::UNIT::d2lua_ov_4084, "vwwn");
 D2LUA_OV_CHECK("D2Client.UNIT.ITEM_ReequipItemOnBody", ::D2Client::UNIT::d2lua_ov_4085, "vwnnw");
@@ -161,7 +161,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(4079, "D2Client.UNIT.ITEM_CreateItemFromBodyPacket", ::D2Client::UNIT::d2lua_ov_4079, 4, "wnnnpp", "D2UnitStrc|uint8_t|D2UnitDataItemDetailsStrc"),
     D2LUA_OV(4080, "D2Client.UNIT.Unreferenced_004c10c0", ::D2Client::UNIT::d2lua_ov_4080, 4, "nwp", "D2UnitStrc|D2SkillStrc"),
     D2LUA_OV(4081, "D2Client.UNIT.ITEM_CheckItemEquipRequirements", ::D2Client::UNIT::d2lua_ov_4081, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4082, "D2Client.UNIT.ITEM_SaveSkillSelections", ::D2Client::UNIT::d2lua_ov_4082, 4, "vpw", "int|D2UnitStrc"),
+    D2LUA_OV(4082, "D2Client.UNIT.ITEM_SaveSkillSelections", ::D2Client::UNIT::d2lua_ov_4082, 4, "vwp", "D2UnitStrc|int"),
     D2LUA_OV(4083, "D2Client.UNIT.ITEM_RestoreSkillSelections", ::D2Client::UNIT::d2lua_ov_4083, 4, "vwp", "D2UnitStrc|int"),
     D2LUA_OV(4084, "D2Client.UNIT.ITEM_RemoveItemFromBodyAndRecalc", ::D2Client::UNIT::d2lua_ov_4084, 4, "vwwn", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(4085, "D2Client.UNIT.ITEM_ReequipItemOnBody", ::D2Client::UNIT::d2lua_ov_4085, 4, "vwnnw", "D2UnitStrc|D2UnitStrc"),

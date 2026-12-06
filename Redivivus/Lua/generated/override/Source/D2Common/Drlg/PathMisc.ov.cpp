@@ -54,9 +54,9 @@ D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_CheckRayCollisionToTarget", ::D2Comm
 D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_ValidateFullPath", ::D2Common::Drlg::Path::d2lua_ov_5715, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5695, "D2Common.Drlg.Path.DRLGPATH_StepPathWithCollisionCheck", ::D2Common::Drlg::Path::d2lua_ov_5695, 6, "npp", "D2PathTypeArg|uint32_t"),
+    D2LUA_OV(5695, "D2Common.Drlg.Path.DRLGPATH_StepPathWithCollisionCheck", ::D2Common::Drlg::Path::d2lua_ov_5695, 6, "npp", "D2PathTypeArg|D2PathSegmentStrc"),
     D2LUA_OV(5696, "D2Common.Drlg.Path.DRLGPATH_ApplyMissileOffset", ::D2Common::Drlg::Path::d2lua_ov_5696, 6, "vp", "D2DynamicPathStrc"),
-    D2LUA_OV(5697, "D2Common.Drlg.Path.DRLGPATH_GetMissileTargetPosition", ::D2Common::Drlg::Path::d2lua_ov_5697, 6, "vpp", "short|D2DynamicPathStrc"),
+    D2LUA_OV(5697, "D2Common.Drlg.Path.DRLGPATH_GetMissileTargetPosition", ::D2Common::Drlg::Path::d2lua_ov_5697, 6, "vpp", "D2PathPointStrc|D2DynamicPathStrc"),
     D2LUA_OV(5698, "D2Common.Drlg.Path.DRLGPATH_GetWeightedDistancePacked", ::D2Common::Drlg::Path::d2lua_ov_5698, 6, "nnn", ""),
     D2LUA_OV(5699, "D2Common.Drlg.Path.DRLGPATH_FindNonBlockedDirectionFromTriplet", ::D2Common::Drlg::Path::d2lua_ov_5699, 6, "ncppp", "int|int|D2PathTypeArg"),
     D2LUA_OV(5700, "D2Common.Drlg.Path.DRLGPATH_RaycastCollisionLine", ::D2Common::Drlg::Path::d2lua_ov_5700, 6, "nppcp", "D2DynamicPathStrc|POINT|D2PathPointStrc"),

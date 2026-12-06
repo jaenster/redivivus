@@ -334,7 +334,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(6067, "D2Common.INVENTORY.Inventory.ROOMCORPSE_GetGUID", ::D2Common::INVENTORY::Inventory::d2lua_ov_6067, 6, "np", "D2CorpseStrc"),
     D2LUA_OV(6068, "D2Common.INVENTORY.Inventory.CORPSE_GetMercClassId", ::D2Common::INVENTORY::Inventory::d2lua_ov_6068, 6, "np", "D2CorpseStrc"),
     D2LUA_OV(6069, "D2Common.INVENTORY.Inventory.CORPSE_GetData", ::D2Common::INVENTORY::Inventory::d2lua_ov_6069, 6, "np", "D2CorpseStrc"),
-    D2LUA_OV(6070, "D2Common.INVENTORY.Inventory.ITEM_GetBodyComponents", ::D2Common::INVENTORY::Inventory::d2lua_ov_6070, 6, "vwp", "D2UnitStrc|uint8_t"),
+    D2LUA_OV(6070, "D2Common.INVENTORY.Inventory.ITEM_GetBodyComponents", ::D2Common::INVENTORY::Inventory::d2lua_ov_6070, 6, "vwp", "D2UnitStrc|D2ItemComponentsStrc"),
     D2LUA_OV(6071, "D2Common.INVENTORY.Inventory.INVENTORY_InitializeItemTypeTable", ::D2Common::INVENTORY::Inventory::d2lua_ov_6071, 6, "v", ""),
     D2LUA_OV(6072, "D2Common.INVENTORY.Inventory.INVENTORY_GetAlternateGfxIndex", ::D2Common::INVENTORY::Inventory::d2lua_ov_6072, 6, "nnn", ""),
     D2LUA_OV(6073, "D2Common.INVENTORY.Inventory.INVENTORY_UpdateCompositeWeaponGfx", ::D2Common::INVENTORY::Inventory::d2lua_ov_6073, 6, "vppww", "char|char|D2UnitStrc|D2UnitStrc"),
