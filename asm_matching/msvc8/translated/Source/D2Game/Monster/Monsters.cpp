@@ -62,6 +62,7 @@
 #include "Source/D2Game/Monsters/Umod.h"
 #include "Source/D2Game/Player/PlayerPets.h"
 #include "Source/D2Game/Quests/QUESTS.h"
+#include "Source/D2Game/Quests/QUESTS.twin.inline.h"
 #include "Source/D2Game/Quests/A5Q3.h"
 #include "Source/D2Game/Skills/SkillsServer.h"
 #include "Source/D2Game/Unit/SUnit.h"
@@ -948,7 +949,7 @@ static int32_t MONSTER_SelectChampionMod(D2UnitStrc * pUnit, ::SGAMEDATA * pGame
 
 // Randomly selects one unique/champion modifier index from pTxtMonUmod for pUnit. Filters candidates by difficulty-tier cpick weight, champion flag, MONSTER_CanApplyUniqueModifier eligibility, and whether the slot in pD2MonUModTxt is already occupied. Performs a weighted random draw using the unit's seed; returns the selected modifier index (0-based) or 0 on failure.
 // 1.14d mac: 001e47d4
-static int32_t __stdcall MONUMOD_RollRandomModifier(D2UnitStrc * pUnit, uint8_t * pUsedUModFlags, ::SGAMEDATA * pGame) {
+static int32_t __stdcall MONUMOD_RollRandomModifier(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * pUsedUModFlags) {
     int aCandidateTable[512];
     if (!pGame || pGame->nDifficulty >= 3) {
       return 0;
@@ -1048,7 +1049,7 @@ void __fastcall MONSTER_RollAndAssignUMods(D2UnitStrc * pThis, int, ::SGAMEDATA 
 
     pUModList += nActiveUMods;
     while (nNumRolls) {
-      const int nUMod = MONUMOD_RollRandomModifier(pThis, aUsedUmodTable, pGame);
+      const int nUMod = MONUMOD_RollRandomModifier(pGame, pThis, aUsedUmodTable);
       if (!nUMod) {
         break;
       }
@@ -3614,13 +3615,12 @@ D2UnitStrc * __fastcall SPAWN_UniqueMonster(::SGAMEDATA * pGame, D2RoomStrc * pR
     int nDiffUModCount;
     uint8_t abUsedUMods[256];
     BOOL bHasAuraEnchant;
-    eD2QuestsInternal eQuestId;
     if (pGame->nDifficulty >= 3) {
       return nullptr;
     }
 
     D2SuperUniquesTxt* pSuperUniquesTxt = D2Common::DATATBLS::MonsterTbls::TXT_SuperUniques_GetLine(nClassId);
-    if (!pSuperUniquesTxt || pSuperUniquesTxt->Class < 0 || pSuperUniquesTxt->Stacks == '\0' && (uint8_t)Fog::BitBuffer::gadwBitMasks[nClassId & 7] & pGame->nBossFlagList[nClassId >> 3]) {
+    if (!pSuperUniquesTxt || pSuperUniquesTxt->Class < 0 || pSuperUniquesTxt->Stacks == '\0' && pGame->nBossFlagList[nClassId >> 3] & Fog::BitBuffer::gadwBitMasks[nClassId & 7]) {
       return nullptr;
     }
     if (pSuperUniquesTxt->AutoPos != '\0') {
@@ -3639,10 +3639,11 @@ D2UnitStrc * __fastcall SPAWN_UniqueMonster(::SGAMEDATA * pGame, D2RoomStrc * pR
     }
 
     pGame->nBossFlagList[nClassId >> 3] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[nClassId & 7];
-    if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      uint16_t* pMonsterType;
-      pMonsterType = &pUnit->pUnitData.pUnitDataMonster->eMonsterType;
-      *pMonsterType |= 2;
+    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
+      D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+      if (pMonsterData) {
+        pMonsterData->eMonsterType |= 2;
+      }
     }
 
     MONSTER_SetMonsterDataField0x26(pUnit, (int16_t)nClassId);
@@ -3663,10 +3664,8 @@ D2UnitStrc * __fastcall SPAWN_UniqueMonster(::SGAMEDATA * pGame, D2RoomStrc * pR
       }
       if (nUModIdx == 0x1e) {
         bHasAuraEnchant = TRUE;
-        *pUModList = (uint8_t)nUModIdx;
-        abUsedUMods[nUModIdx] = '\x01';
-        pUModList++;
-      } else if (nUModIdx != 0x18) {
+      }
+      if (nUModIdx != 0x18) {
         *pUModList = (uint8_t)nUModIdx;
         abUsedUMods[nUModIdx] = '\x01';
         pUModList++;
@@ -3679,7 +3678,7 @@ D2UnitStrc * __fastcall SPAWN_UniqueMonster(::SGAMEDATA * pGame, D2RoomStrc * pR
     nDiffUModCount = 0;
     if (pGame->nDifficulty > 0) {
       do {
-        nUModCount = MONUMOD_RollRandomModifier(pUnit, abUsedUMods, pGame);
+        nUModCount = MONUMOD_RollRandomModifier(pGame, pUnit, abUsedUMods);
         if (!nUModCount) {
           break;
         }
@@ -3708,80 +3707,59 @@ D2UnitStrc * __fastcall SPAWN_UniqueMonster(::SGAMEDATA * pGame, D2RoomStrc * pR
     } else {
       pMonsterAiGeneral = 0;
     }
-    if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtSuperUniquesSize) {
-      nGroupMin = -1;
-    } else {
-      nGroupMin = D2Common::ITEMS::Items::sgptDataTable->pTxtSuperUniques[nClassId].hcIdx;
-    }
-
-    switch (nGroupMin) {
+    switch (Quests::QUESTS::Unreferenced_00543560(nClassId)) {
       case 6:
         D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_corpse_noselect, 1);
-      Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_ForgottenTower);
-      Monster::AI::AttachCorrectAiFunctionToMonster(pGame, pUnit, pMonsterAiGeneral, 0xd);
-      InitUmods(pGame, pUnit, 0x16, 1);
-      return pUnit;
+        Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_ForgottenTower);
+        Monster::AI::AttachCorrectAiFunctionToMonster(pGame, pUnit, pMonsterAiGeneral, 0xd);
+        break;
       case 0x1a:
-
       case 0x1b:
-
       case 0x1d:
-        eQuestId = QUESTINT_TheBlackenedTemple;
-      break;
+        Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_TheBlackenedTemple);
+        Quests::QUESTS::QUEST_OnUniqueMonsterSpawned(pGame, pUnit);
+        break;
       case 0x24:
-
       case 0x25:
-
       case 0x26:
         Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_TerrorsEnd);
-      InitUmods(pGame, pUnit, 0x16, 1);
-      return pUnit;
+        break;
       case 0x27:
         Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_TheSearchForCain);
-      InitUmods(pGame, pUnit, 0x16, 1);
-      return pUnit;
+        break;
       case 10:
-        nBoneCount = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 5);
-      for (nGroupMin = nBoneCount + 2; nGroupMin; nGroupMin--) {
-        Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 4, eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
-      }
+        for (nBoneCount = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 5) + 2; nBoneCount; nBoneCount--) {
+          Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 4, eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
+        }
 
-      Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 0x114, eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
-      Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 0x17e, eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
-      Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 0x181, eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
-      Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 0x185, eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
-      InitUmods(pGame, pUnit, 0x16, 1);
-      return pUnit;
+        Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 0x114, eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
+        Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 0x17e, eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
+        Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 0x181, eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
+        Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, 0x185, eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
+        break;
       case 0x2a:
         Monster::Create::SpawnMinions_BySlot(pGame, pUnit, 0x1c5, eD2MonsterAnimMode_ns::Neutral, 0x14, 0x14, 0);
-      Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_SiegeOnHaggorath);
-      Quests::QUESTS::QUEST_OnUniqueMonsterSpawned(pGame, pUnit);
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_corpse_noselect, 1);
-      InitUmods(pGame, pUnit, 0x16, 1);
-      return pUnit;
+        Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_SiegeOnHaggorath);
+        Quests::QUESTS::QUEST_OnUniqueMonsterSpawned(pGame, pUnit);
+        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_corpse_noselect, 1);
+        break;
       case 0x2b:
-
       case 0x2c:
-
       case 0x2d:
-        eQuestId = QUESTINT_RiteOfPassage;
-      break;
+        Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_RiteOfPassage);
+        Quests::QUESTS::QUEST_OnUniqueMonsterSpawned(pGame, pUnit);
+        break;
       case 0x3c:
-        Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, pUnit->nUnitGUID, UNIT_MONSTER, 1, 0);
-      nUModCount = D2Common::Monsters::MONSTERS::GetMonsterBaseId(D2Common::Units::UNITS_GetRoom(pUnit), 0x1c5);
-      Monster::Create::SpawnMinions_BySlot(pGame, pUnit, nUModCount, eD2MonsterAnimMode_ns::Neutral, 10, 0x14, 0x40);
-      Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_BetrayalOfHaggorath);
-      InitUmods(pGame, pUnit, 0x16, 1);
-      return pUnit;
+        Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, D2Common::Units::GetGUIDInline(pUnit), UNIT_MONSTER, 1, 0);
+        nUModCount = D2Common::Monsters::MONSTERS::GetMonsterBaseId(D2Common::Units::UNITS_GetRoom(pUnit), 0x1c5);
+        Monster::Create::SpawnMinions_BySlot(pGame, pUnit, nUModCount, eD2MonsterAnimMode_ns::Neutral, 10, 0x14, 0x40);
+        Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, QUESTINT_BetrayalOfHaggorath);
+        break;
       case 0x3e:
         Monster::Create::SpawnMinions_BySlot(pGame, pUnit, 0x17d, eD2MonsterAnimMode_ns::Neutral, 0x14, 10, 0x40);
-      default:
-        InitUmods(pGame, pUnit, 0x16, 1);
-      return pUnit;
+        break;
     }
 
-    Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, eQuestId);
-    Quests::QUESTS::QUEST_OnUniqueMonsterSpawned(pGame, pUnit);
     InitUmods(pGame, pUnit, 0x16, 1);
     return pUnit;
 }

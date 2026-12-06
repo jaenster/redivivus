@@ -134,7 +134,7 @@ D2LUA_OV_CHECK("D2Game.Monsters.CheckMonUModList", ::D2Game::Monsters::d2lua_ov_
 D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_GetBossNo", ::D2Game::Monsters::d2lua_ov_8913, "npw");
 D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CanApplyUniqueModifier", ::D2Game::Monsters::d2lua_ov_8914, "npnw");
 D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SelectChampionMod", ::D2Game::Monsters::d2lua_ov_8915, "nwp");
-D2LUA_OV_CHECK("D2Game.Monsters.MONUMOD_RollRandomModifier", ::D2Game::Monsters::d2lua_ov_8916, "nwpp");
+D2LUA_OV_CHECK("D2Game.Monsters.MONUMOD_RollRandomModifier", ::D2Game::Monsters::d2lua_ov_8916, "npwp");
 D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_RollAndAssignUMods", ::D2Game::Monsters::d2lua_ov_8917, "vwpn");
 D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_TransferEnchantments", ::D2Game::Monsters::d2lua_ov_8918, "vwnw");
 D2LUA_OV_CHECK("D2Game.Monsters.SERVER_SpawnMonsterInternal", ::D2Game::Monsters::d2lua_ov_8919, "wnpppnnnn");
@@ -243,7 +243,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(8913, "D2Game.Monsters.MONSTER_GetBossNo", ::D2Game::Monsters::d2lua_ov_8913, 2, "npw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(8914, "D2Game.Monsters.MONSTER_CanApplyUniqueModifier", ::D2Game::Monsters::d2lua_ov_8914, 2, "npnw", "D2MonUModTxt|D2UnitStrc"),
     D2LUA_OV(8915, "D2Game.Monsters.MONSTER_SelectChampionMod", ::D2Game::Monsters::d2lua_ov_8915, 2, "nwp", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(8916, "D2Game.Monsters.MONUMOD_RollRandomModifier", ::D2Game::Monsters::d2lua_ov_8916, 2, "nwpp", "D2UnitStrc|uint8_t|SGAMEDATA"),
+    D2LUA_OV(8916, "D2Game.Monsters.MONUMOD_RollRandomModifier", ::D2Game::Monsters::d2lua_ov_8916, 2, "npwp", "SGAMEDATA|D2UnitStrc|uint8_t"),
     D2LUA_OV(8917, "D2Game.Monsters.MONSTER_RollAndAssignUMods", ::D2Game::Monsters::d2lua_ov_8917, 2, "vwpn", "D2UnitStrc|SGAMEDATA"),
     D2LUA_OV(8918, "D2Game.Monsters.MONSTER_TransferEnchantments", ::D2Game::Monsters::d2lua_ov_8918, 2, "vwnw", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(8919, "D2Game.Monsters.SERVER_SpawnMonsterInternal", ::D2Game::Monsters::d2lua_ov_8919, 2, "wnpppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc|D2RoomCoordListStrc"),
