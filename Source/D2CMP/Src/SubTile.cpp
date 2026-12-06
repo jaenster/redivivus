@@ -460,4 +460,14 @@ void __fastcall CELCMP_CompressAllFramesWithColorKey(D2TileLibraryEntryStrc * pS
     }
 }
 
+// Hands each of the 0x400 three-byte pixels of an uncompressed subtile to pfnVisit, packed as
+// (p[2] << 16) + (p[1] << 8) + p[0]. Unreferenced in 1.14d.
+void __fastcall Unreferenced_0060dc30(D2GroundSubTileStrc * pSubTile, void (__stdcall * pfnVisit)(uint32_t nColor)) {
+    uint8_t* pPixel = pSubTile->pPixelData;
+    for (int i = 0; i < 0x400; i++) {
+      pfnVisit((((pPixel[2] << 8) + pPixel[1]) << 8) + pPixel[0]);
+      pPixel += 3;
+    }
+}
+
 } // namespace D2CMP::SRC::SubTile
