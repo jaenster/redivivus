@@ -353,6 +353,13 @@ static CRITICAL_SECTION gLogMessageQueueCS = {0}; D2_STATIC_GUARD(gLogMessageQue
 // also labelled: FileHandlesCriticalSection_Maybe
 static _RTL_CRITICAL_SECTION gLogFileCS = {0}; D2_STATIC_GUARD(gLogFileCS, "gLogFileCS");
 static StormLinkedListStrc gLogMessageQueueHead = {0}; D2_STATIC_GUARD(gLogMessageQueueHead, "gLogMessageQueueHead");
+// Atomic64Store and Atomic64Load treat the stamp as one 64-bit word. LOCK CMPXCHG8B takes
+// any address; a 64-bit atomic elsewhere (arm64) faults with SIGBUS unless the word is
+// 8-aligned, and with external linkage in position-independent code the compiler no
+// longer raises the struct's 4-byte alignment on its own.
+#if defined(__GNUC__)
+__attribute__((aligned(8)))
+#endif
 D2HighResTimestampStrc gHighResTimerInitTimestamp = D2HighResTimestampStrc(); D2_STATIC_GUARD(gHighResTimerInitTimestamp, "gHighResTimerInitTimestamp");
 CRITICAL_SECTION gHighResTimerCS = {0}; D2_STATIC_GUARD(gHighResTimerCS, "gHighResTimerCS");
 
