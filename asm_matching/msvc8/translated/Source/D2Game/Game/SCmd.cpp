@@ -749,19 +749,22 @@ void __fastcall NET_D2GS_SERVER_Send_0x9E_0x9F_0xA0_MercAttribute(D2ClientStrc *
       exit(-1);
     }
 
-    aPacket.nStatId = (uint8_t)nValue;
+    const BOOL bFitsWord = dwMercGUID < 0xffff;
     if (dwMercGUID < 0xff) {
       aPacket.nPacketId = 0x9e;
+      aPacket.nStatId = (uint8_t)nValue;
       aPacket.dwMercGUID = GetGUIDInline(pUnit);
       aPacket.uValue.nValue8 = (uint8_t)dwMercGUID;
       SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 7);
-    } else if (dwMercGUID < 0xffff) {
+    } else if (bFitsWord) {
       aPacket.nPacketId = 0x9f;
+      aPacket.nStatId = (uint8_t)nValue;
       aPacket.dwMercGUID = GetGUIDInline(pUnit);
       aPacket.uValue.nValue16 = (uint16_t)dwMercGUID;
       SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 8);
     } else {
       aPacket.nPacketId = 0xa0;
+      aPacket.nStatId = (uint8_t)nValue;
       aPacket.dwMercGUID = GetGUIDInline(pUnit);
       aPacket.uValue.nValue32 = dwMercGUID;
       SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 10);
@@ -777,21 +780,23 @@ void __fastcall NET_D2GS_SERVER_Send_0xA1_0xA2_0xA0_MercExperience(D2ClientStrc 
       exit(-1);
     }
 
-    uint32_t nExpDelta = nMaxExp - nMercGUID;
-    const BOOL bWordDelta = nExpDelta < 0xffff;
-    aPacket.nStatId = (uint8_t)nExp;
-    if (nExpDelta < 0xff) {
+    nMaxExp -= nMercGUID;
+    const BOOL bWordDelta = nMaxExp < 0xffff;
+    if (nMaxExp < 0xff) {
       aPacket.nPacketId = 0xa1;
+      aPacket.nStatId = (uint8_t)nExp;
       aPacket.dwMercGUID = GetGUIDInline(pUnit);
-      aPacket.uValue.nValue8 = (uint8_t)nExpDelta;
+      aPacket.uValue.nValue8 = (uint8_t)nMaxExp;
       SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 7);
     } else if (bWordDelta) {
       aPacket.nPacketId = 0xa2;
+      aPacket.nStatId = (uint8_t)nExp;
       aPacket.dwMercGUID = GetGUIDInline(pUnit);
-      aPacket.uValue.nValue16 = (uint16_t)nExpDelta;
+      aPacket.uValue.nValue16 = (uint16_t)nMaxExp;
       SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 8);
     } else {
       aPacket.nPacketId = 0xa0;
+      aPacket.nStatId = (uint8_t)nExp;
       aPacket.dwMercGUID = GetGUIDInline(pUnit);
       aPacket.uValue.nValue32 = nMercGUID;
       SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 10);

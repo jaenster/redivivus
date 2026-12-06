@@ -6392,7 +6392,7 @@ export interface NS_D2Common_Drlg_Path<T extends Tier> {
     readonly "DRLGPATH_CheckRayCollisionToTarget": EngineFunction<(this: void, tStartCoord: { nX: number; nY: number }, tTargetCoord: { nX: number; nY: number }, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => number>;
     readonly "DRLGPATH_CheckSurroundingCollisions": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;
     readonly "DRLGPATH_CheckTargetReachable": EngineFunction<(this: void, pTargetPos: P<T, "D2PathPointStrc"> | undefined, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => number>;
-    readonly "DRLGPATH_ExpandAllNeighbors": EngineFunction<(this: void, pCurNode: P<T, "D2DrlgPathNodeStrc"> | undefined, pOpenList: P<T, "D2DrlgPathSearchCtxStrc"> | undefined, nPackedTarget: number, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;
+    readonly "DRLGPATH_ExpandAllNeighbors": EngineFunction<(this: void, pCurNode: P<T, "D2DrlgPathNodeStrc"> | undefined, pOpenList: P<T, "D2DrlgPathSearchCtxStrc"> | undefined, tTarget: { nX: number; nY: number }, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;
     readonly "DRLGPATH_ExtractPathFromResult": EngineFunction<(this: void, nPathCtx: P<T, "D2PathTypeArg"> | undefined, nCurNode: P<T, "D2DrlgRoomAStarNodeStrc"> | undefined) => number>;
     readonly "DRLGPATH_ExtractPathFromResult2": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined, pCurNode: P<T, "D2DrlgPathNodeStrc"> | undefined) => number>;
     readonly "DRLGPATH_FindNodeInClosedList": EngineFunction<(this: void, nOpenListBase: P<T, "D2DrlgPathSearchCtxStrc"> | undefined, nPackedPos: { nX: number; nY: number }) => P<T, "D2DrlgPathNodeStrc"> | undefined>;
@@ -6431,7 +6431,7 @@ export interface NS_D2Common_Drlg_Path<T extends Tier> {
     readonly "DRLGPATH_SimplifyCollinearWaypoints": EngineFunction<(this: void, pDstPoints: P<T, "D2PathPointStrc"> | undefined, pSrcPoints: P<T, "D2PathPointStrc"> | undefined, tStart: { nX: number; nY: number }, nPointCount: number) => number>;
     readonly "DRLGPATH_SmoothPathPoints": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;
     readonly "DRLGPATH_StepPathWithCollisionCheck": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined, pPathData: P<T, "uint32_t"> | undefined) => number>;
-    readonly "DRLGPATH_TryExpandNeighborNode": EngineFunction<(this: void, nOpenList: P<T, "D2DrlgPathSearchCtxStrc"> | undefined, nPackedNeighbor: number, nPackedTarget: number, pParentNode: P<T, "D2DrlgPathNodeStrc"> | undefined) => number>;
+    readonly "DRLGPATH_TryExpandNeighborNode": EngineFunction<(this: void, nOpenList: P<T, "D2DrlgPathSearchCtxStrc"> | undefined, tNeighbor: { nX: number; nY: number }, tTarget: { nX: number; nY: number }, pParentNode: P<T, "D2DrlgPathNodeStrc"> | undefined) => number>;
     readonly "DRLGPATH_TryStepWithFallbackDirections": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined, pScannerState: P<T, "D2DrlgPathScannerStrc"> | undefined) => number>;
     readonly "DRLGPATH_UpdatePathVelocityAndDirection": EngineFunction<(this: void, pPathData: P<T, "uint32_t"> | undefined) => number>;
     readonly "DRLGPATH_ValidateFullPath": EngineFunction<(this: void, pPathTypeArgs: P<T, "D2PathTypeArg"> | undefined) => number>;
