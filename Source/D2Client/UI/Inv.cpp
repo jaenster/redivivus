@@ -3399,12 +3399,6 @@ void __fastcall INV_ClearItemDescription(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 000af740
 void __stdcall INV_SetShopPageFromNpc(uint8_t byPage) {
-    D2UnitStrc* pCarriedItem;
-    D2NpcShopTabStrc* pTabState;
-    uint8_t byNextPage;
-    int anPageItemCount[5];
-    int32_t nNpcGuid;
-    int nCount;
     if (byPage >= 5) {
       byPage = 0;
     }
@@ -3412,64 +3406,47 @@ void __stdcall INV_SetShopPageFromNpc(uint8_t byPage) {
       return;
     }
 
-    BOOL bHasGuid = npcmenu::GetInteractedUnitGuid(&nNpcGuid);
-    if (!bHasGuid) {
+    int32_t nNpcGuid;
+    if (!npcmenu::GetInteractedUnitGuid(&nNpcGuid)) {
       return;
     }
 
-    D2UnitStrc* pItem = UNIT::CUnit::UNITS_FindClientSideUnit(nNpcGuid, UNIT_MONSTER);
-    if (!(pItem && pItem->pInventory)) {
+    D2UnitStrc* pNpc = UNIT::CUnit::UNITS_FindClientSideUnit(nNpcGuid, UNIT_MONSTER);
+    if (!pNpc || !pNpc->pInventory) {
       return;
     }
 
-    pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pItem->pInventory);
-    memset(anPageItemCount, 0, 5 * sizeof(anPageItemCount[0]));
-    int nTabCount = AmountOfNPCTabs;
-    while (true) {
-      eInventoryPage ePage;
-      AmountOfNPCTabs = nTabCount;
-      if (!pItem) {
-        break;
+    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pNpc->pInventory);
+    int anPageItemCount[5];
+    memset(anPageItemCount, 0, sizeof(anPageItemCount));
+    for (; pItem; pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItem)) {
+      uint8_t nPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(D2Common::INVENTORY::Inventory::GetCarriedItem(pItem));
+      if (nPage < INVPAGE_Monster) {
+        anPageItemCount[nPage]++;
       }
-
-      pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
-      ePage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pCarriedItem);
-      if (ePage < INVPAGE_Monster) {
-        anPageItemCount[ePage]++;
-      }
-
-      pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItem);
-      nTabCount = AmountOfNPCTabs;
     }
 
-    int nScanCount = 0;
-    uint8_t nNextPage = (uint32_t)byPage;
-    int nTabIdx = 0;
+    int nTries = 0;
     CurrentInventoryPage = byPage;
-    if (nTabCount > 0) {
-      pTabState = &gaNpcShopTabs[0];
-      do {
-        nCount = anPageItemCount[nTabIdx];
-        pTabState->nSelected = 0;
-        nTabIdx++;
-        pTabState->nHasItems = (uint32_t)(nCount != 0);
-        pTabState++;
-      } while (nTabIdx < nTabCount);
+    for (int i = 0; i < AmountOfNPCTabs; i++) {
+      gaNpcShopTabs[i].nSelected = 0;
+      gaNpcShopTabs[i].nHasItems = anPageItemCount[i] != 0;
     }
+
     if (!anPageItemCount[byPage]) {
       do {
-        byNextPage = (char)nNextPage + 1;
-        nNextPage = byNextPage;
-        nScanCount++;
-        if (byNextPage > TypeOfShopMaybe || byNextPage == 0xff) {
-          nNextPage = 0;
+        CurrentInventoryPage++;
+        nTries++;
+        if (CurrentInventoryPage > TypeOfShopMaybe || CurrentInventoryPage == 0xff) {
+          CurrentInventoryPage = 0;
         }
-      } while (!anPageItemCount[nNextPage] && nScanCount < 4);
-
-      CurrentInventoryPage = nNextPage;
+        if (anPageItemCount[CurrentInventoryPage]) {
+          break;
+        }
+      } while (nTries < 4);
     }
 
-    gaNpcShopTabs[nNextPage].nSelected = 1;
+    gaNpcShopTabs[CurrentInventoryPage].nSelected = 1;
 }
 
 // 1.14d mac: 000b61d5
