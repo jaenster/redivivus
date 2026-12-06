@@ -4,62 +4,62 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::Source::SLog { constexpr auto d2lua_ov_14440 = &SLOG_FlushLog; }
-namespace Storm::Source::SLog { constexpr auto d2lua_ov_14441 = &SLOG_LockLog; }
-namespace Storm::Source::SLog { constexpr auto d2lua_ov_14442 = &SLOG_OutputIndent; }
-namespace Storm::Source::SLog { constexpr auto d2lua_ov_14443 = &SLOG_OutputReturn; }
-namespace Storm::Source::SLog { constexpr auto d2lua_ov_14444 = &SLOG_OutputTime; }
-namespace Storm::Source::SLog { constexpr auto d2lua_ov_14445 = &SLOG_UnlockDeleteLog; }
-namespace Storm::Source::SLog { constexpr auto d2lua_ov_14446 = &SLOG_UnlockLog; }
-namespace Storm::Source::SLog { constexpr auto d2lua_ov_14447 = &SLogClose; }
-namespace Storm::Source::SLog { constexpr auto d2lua_ov_14448 = &SLogCreate; }
-namespace Storm::Source::SLog { constexpr auto d2lua_ov_14449 = &SLogDump; }
-namespace Storm::Source::SLog { constexpr auto d2lua_ov_14450 = &SLogFlush; }
-namespace Storm::Source::SLog { constexpr auto d2lua_ov_14451 = &SLogFlushAll; }
-namespace Storm::Source::SLog { constexpr auto d2lua_ov_14452 = &SLogInitialize; }
-namespace Storm::Source::SLog { constexpr auto d2lua_ov_14454 = &SLogSetAbsIndent; }
-namespace Storm::Source::SLog { constexpr auto d2lua_ov_14455 = &SLogSetIndent; }
-namespace Storm::Source::SLog { constexpr auto d2lua_ov_14456 = &SLogSetTimestamp; }
-namespace Storm::Source::SLog { constexpr auto d2lua_ov_14458 = &SLogDestroy; }
+namespace Storm::Source::SLog { constexpr auto d2lua_ov_14441 = &SLOG_FlushLog; }
+namespace Storm::Source::SLog { constexpr auto d2lua_ov_14442 = &SLOG_LockLog; }
+namespace Storm::Source::SLog { constexpr auto d2lua_ov_14443 = &SLOG_OutputIndent; }
+namespace Storm::Source::SLog { constexpr auto d2lua_ov_14444 = &SLOG_OutputReturn; }
+namespace Storm::Source::SLog { constexpr auto d2lua_ov_14445 = &SLOG_OutputTime; }
+namespace Storm::Source::SLog { constexpr auto d2lua_ov_14446 = &SLOG_UnlockDeleteLog; }
+namespace Storm::Source::SLog { constexpr auto d2lua_ov_14447 = &SLOG_UnlockLog; }
+namespace Storm::Source::SLog { constexpr auto d2lua_ov_14448 = &SLogClose; }
+namespace Storm::Source::SLog { constexpr auto d2lua_ov_14449 = &SLogCreate; }
+namespace Storm::Source::SLog { constexpr auto d2lua_ov_14450 = &SLogDump; }
+namespace Storm::Source::SLog { constexpr auto d2lua_ov_14451 = &SLogFlush; }
+namespace Storm::Source::SLog { constexpr auto d2lua_ov_14452 = &SLogFlushAll; }
+namespace Storm::Source::SLog { constexpr auto d2lua_ov_14453 = &SLogInitialize; }
+namespace Storm::Source::SLog { constexpr auto d2lua_ov_14455 = &SLogSetAbsIndent; }
+namespace Storm::Source::SLog { constexpr auto d2lua_ov_14456 = &SLogSetIndent; }
+namespace Storm::Source::SLog { constexpr auto d2lua_ov_14457 = &SLogSetTimestamp; }
+namespace Storm::Source::SLog { constexpr auto d2lua_ov_14459 = &SLogDestroy; }
 
-D2LUA_OV_CHECK("Storm.Source.SLog.SLOG_FlushLog", ::Storm::Source::SLog::d2lua_ov_14440, "vp");
-D2LUA_OV_CHECK("Storm.Source.SLog.SLOG_LockLog", ::Storm::Source::SLog::d2lua_ov_14441, "ppnn");
-D2LUA_OV_CHECK("Storm.Source.SLog.SLOG_OutputIndent", ::Storm::Source::SLog::d2lua_ov_14442, "vp");
-D2LUA_OV_CHECK("Storm.Source.SLog.SLOG_OutputReturn", ::Storm::Source::SLog::d2lua_ov_14443, "vp");
-D2LUA_OV_CHECK("Storm.Source.SLog.SLOG_OutputTime", ::Storm::Source::SLog::d2lua_ov_14444, "vnp");
-D2LUA_OV_CHECK("Storm.Source.SLog.SLOG_UnlockDeleteLog", ::Storm::Source::SLog::d2lua_ov_14445, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SLog.SLOG_UnlockLog", ::Storm::Source::SLog::d2lua_ov_14446, "vn");
-D2LUA_OV_CHECK("Storm.Source.SLog.SLogClose", ::Storm::Source::SLog::d2lua_ov_14447, "vn");
-D2LUA_OV_CHECK("Storm.Source.SLog.SLogCreate", ::Storm::Source::SLog::d2lua_ov_14448, "npnp");
-D2LUA_OV_CHECK("Storm.Source.SLog.SLogDump", ::Storm::Source::SLog::d2lua_ov_14449, "vnpn");
-D2LUA_OV_CHECK("Storm.Source.SLog.SLogFlush", ::Storm::Source::SLog::d2lua_ov_14450, "vn");
-D2LUA_OV_CHECK("Storm.Source.SLog.SLogFlushAll", ::Storm::Source::SLog::d2lua_ov_14451, "v");
-D2LUA_OV_CHECK("Storm.Source.SLog.SLogInitialize", ::Storm::Source::SLog::d2lua_ov_14452, "v");
-D2LUA_OV_CHECK("Storm.Source.SLog.SLogSetAbsIndent", ::Storm::Source::SLog::d2lua_ov_14454, "nnn");
-D2LUA_OV_CHECK("Storm.Source.SLog.SLogSetIndent", ::Storm::Source::SLog::d2lua_ov_14455, "nnn");
-D2LUA_OV_CHECK("Storm.Source.SLog.SLogSetTimestamp", ::Storm::Source::SLog::d2lua_ov_14456, "vnn");
-D2LUA_OV_CHECK("Storm.Source.SLog.SLogDestroy", ::Storm::Source::SLog::d2lua_ov_14458, "v");
+D2LUA_OV_CHECK("Storm.Source.SLog.SLOG_FlushLog", ::Storm::Source::SLog::d2lua_ov_14441, "vp");
+D2LUA_OV_CHECK("Storm.Source.SLog.SLOG_LockLog", ::Storm::Source::SLog::d2lua_ov_14442, "ppnn");
+D2LUA_OV_CHECK("Storm.Source.SLog.SLOG_OutputIndent", ::Storm::Source::SLog::d2lua_ov_14443, "vp");
+D2LUA_OV_CHECK("Storm.Source.SLog.SLOG_OutputReturn", ::Storm::Source::SLog::d2lua_ov_14444, "vp");
+D2LUA_OV_CHECK("Storm.Source.SLog.SLOG_OutputTime", ::Storm::Source::SLog::d2lua_ov_14445, "vnp");
+D2LUA_OV_CHECK("Storm.Source.SLog.SLOG_UnlockDeleteLog", ::Storm::Source::SLog::d2lua_ov_14446, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SLog.SLOG_UnlockLog", ::Storm::Source::SLog::d2lua_ov_14447, "vn");
+D2LUA_OV_CHECK("Storm.Source.SLog.SLogClose", ::Storm::Source::SLog::d2lua_ov_14448, "vn");
+D2LUA_OV_CHECK("Storm.Source.SLog.SLogCreate", ::Storm::Source::SLog::d2lua_ov_14449, "npnp");
+D2LUA_OV_CHECK("Storm.Source.SLog.SLogDump", ::Storm::Source::SLog::d2lua_ov_14450, "vnpn");
+D2LUA_OV_CHECK("Storm.Source.SLog.SLogFlush", ::Storm::Source::SLog::d2lua_ov_14451, "vn");
+D2LUA_OV_CHECK("Storm.Source.SLog.SLogFlushAll", ::Storm::Source::SLog::d2lua_ov_14452, "v");
+D2LUA_OV_CHECK("Storm.Source.SLog.SLogInitialize", ::Storm::Source::SLog::d2lua_ov_14453, "v");
+D2LUA_OV_CHECK("Storm.Source.SLog.SLogSetAbsIndent", ::Storm::Source::SLog::d2lua_ov_14455, "nnn");
+D2LUA_OV_CHECK("Storm.Source.SLog.SLogSetIndent", ::Storm::Source::SLog::d2lua_ov_14456, "nnn");
+D2LUA_OV_CHECK("Storm.Source.SLog.SLogSetTimestamp", ::Storm::Source::SLog::d2lua_ov_14457, "vnn");
+D2LUA_OV_CHECK("Storm.Source.SLog.SLogDestroy", ::Storm::Source::SLog::d2lua_ov_14459, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(14440, "Storm.Source.SLog.SLOG_FlushLog", ::Storm::Source::SLog::d2lua_ov_14440, 6, "vp", "D2SLogStrc"),
-    D2LUA_OV(14441, "Storm.Source.SLog.SLOG_LockLog", ::Storm::Source::SLog::d2lua_ov_14441, 6, "ppnn", "D2SLogStrc|uint32_t"),
-    D2LUA_OV(14442, "Storm.Source.SLog.SLOG_OutputIndent", ::Storm::Source::SLog::d2lua_ov_14442, 6, "vp", "D2SLogStrc"),
-    D2LUA_OV(14443, "Storm.Source.SLog.SLOG_OutputReturn", ::Storm::Source::SLog::d2lua_ov_14443, 6, "vp", "D2SLogStrc"),
-    D2LUA_OV(14444, "Storm.Source.SLog.SLOG_OutputTime", ::Storm::Source::SLog::d2lua_ov_14444, 6, "vnp", "D2SLogStrc"),
-    D2LUA_OV(14445, "Storm.Source.SLog.SLOG_UnlockDeleteLog", ::Storm::Source::SLog::d2lua_ov_14445, 6, "vpn", "LPVOID"),
-    D2LUA_OV(14446, "Storm.Source.SLog.SLOG_UnlockLog", ::Storm::Source::SLog::d2lua_ov_14446, 6, "vn", ""),
-    D2LUA_OV(14447, "Storm.Source.SLog.SLogClose", ::Storm::Source::SLog::d2lua_ov_14447, 6, "vn", ""),
-    D2LUA_OV(14448, "Storm.Source.SLog.SLogCreate", ::Storm::Source::SLog::d2lua_ov_14448, 6, "npnp", "LPCSTR|int"),
-    D2LUA_OV(14449, "Storm.Source.SLog.SLogDump", ::Storm::Source::SLog::d2lua_ov_14449, 6, "vnpn", "uint8_t"),
-    D2LUA_OV(14450, "Storm.Source.SLog.SLogFlush", ::Storm::Source::SLog::d2lua_ov_14450, 6, "vn", ""),
-    D2LUA_OV(14451, "Storm.Source.SLog.SLogFlushAll", ::Storm::Source::SLog::d2lua_ov_14451, 6, "v", ""),
-    D2LUA_OV(14452, "Storm.Source.SLog.SLogInitialize", ::Storm::Source::SLog::d2lua_ov_14452, 6, "v", ""),
-    D2LUA_OV_REFUSED(14453, "Storm.Source.SLog.SLogPend", nullptr, 6, "vnp", 1),
-    D2LUA_OV(14454, "Storm.Source.SLog.SLogSetAbsIndent", ::Storm::Source::SLog::d2lua_ov_14454, 6, "nnn", ""),
-    D2LUA_OV(14455, "Storm.Source.SLog.SLogSetIndent", ::Storm::Source::SLog::d2lua_ov_14455, 6, "nnn", ""),
-    D2LUA_OV(14456, "Storm.Source.SLog.SLogSetTimestamp", ::Storm::Source::SLog::d2lua_ov_14456, 6, "vnn", ""),
-    D2LUA_OV_REFUSED(14457, "Storm.Source.SLog.SLogWrite", nullptr, 6, "vnp", 1),
-    D2LUA_OV(14458, "Storm.Source.SLog.SLogDestroy", ::Storm::Source::SLog::d2lua_ov_14458, 6, "v", ""),
+    D2LUA_OV(14441, "Storm.Source.SLog.SLOG_FlushLog", ::Storm::Source::SLog::d2lua_ov_14441, 6, "vp", "D2SLogStrc"),
+    D2LUA_OV(14442, "Storm.Source.SLog.SLOG_LockLog", ::Storm::Source::SLog::d2lua_ov_14442, 6, "ppnn", "D2SLogStrc|uint32_t"),
+    D2LUA_OV(14443, "Storm.Source.SLog.SLOG_OutputIndent", ::Storm::Source::SLog::d2lua_ov_14443, 6, "vp", "D2SLogStrc"),
+    D2LUA_OV(14444, "Storm.Source.SLog.SLOG_OutputReturn", ::Storm::Source::SLog::d2lua_ov_14444, 6, "vp", "D2SLogStrc"),
+    D2LUA_OV(14445, "Storm.Source.SLog.SLOG_OutputTime", ::Storm::Source::SLog::d2lua_ov_14445, 6, "vnp", "D2SLogStrc"),
+    D2LUA_OV(14446, "Storm.Source.SLog.SLOG_UnlockDeleteLog", ::Storm::Source::SLog::d2lua_ov_14446, 6, "vpn", "LPVOID"),
+    D2LUA_OV(14447, "Storm.Source.SLog.SLOG_UnlockLog", ::Storm::Source::SLog::d2lua_ov_14447, 6, "vn", ""),
+    D2LUA_OV(14448, "Storm.Source.SLog.SLogClose", ::Storm::Source::SLog::d2lua_ov_14448, 6, "vn", ""),
+    D2LUA_OV(14449, "Storm.Source.SLog.SLogCreate", ::Storm::Source::SLog::d2lua_ov_14449, 6, "npnp", "LPCSTR|int"),
+    D2LUA_OV(14450, "Storm.Source.SLog.SLogDump", ::Storm::Source::SLog::d2lua_ov_14450, 6, "vnpn", "uint8_t"),
+    D2LUA_OV(14451, "Storm.Source.SLog.SLogFlush", ::Storm::Source::SLog::d2lua_ov_14451, 6, "vn", ""),
+    D2LUA_OV(14452, "Storm.Source.SLog.SLogFlushAll", ::Storm::Source::SLog::d2lua_ov_14452, 6, "v", ""),
+    D2LUA_OV(14453, "Storm.Source.SLog.SLogInitialize", ::Storm::Source::SLog::d2lua_ov_14453, 6, "v", ""),
+    D2LUA_OV_REFUSED(14454, "Storm.Source.SLog.SLogPend", nullptr, 6, "vnp", 1),
+    D2LUA_OV(14455, "Storm.Source.SLog.SLogSetAbsIndent", ::Storm::Source::SLog::d2lua_ov_14455, 6, "nnn", ""),
+    D2LUA_OV(14456, "Storm.Source.SLog.SLogSetIndent", ::Storm::Source::SLog::d2lua_ov_14456, 6, "nnn", ""),
+    D2LUA_OV(14457, "Storm.Source.SLog.SLogSetTimestamp", ::Storm::Source::SLog::d2lua_ov_14457, 6, "vnn", ""),
+    D2LUA_OV_REFUSED(14458, "Storm.Source.SLog.SLogWrite", nullptr, 6, "vnp", 1),
+    D2LUA_OV(14459, "Storm.Source.SLog.SLogDestroy", ::Storm::Source::SLog::d2lua_ov_14459, 6, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_Source_SLog = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

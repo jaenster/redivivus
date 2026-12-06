@@ -14009,6 +14009,7 @@ export interface NS_D2Sound_Src<T extends Tier> {
     readonly "D2SoundSmp": NS_D2Sound_Src_D2SoundSmp<T>;
 }
 export interface NS_D2Sound_Src_D2SoundFast<T extends Tier> {
+    readonly "SOUNDSTRM_PlayMusicFile": EngineFunction<(this: void, szFile: P<T, "char"> | undefined, bIsLooping: number) => number>;
     readonly "SOUND_FadeOutAllSoundEffects": EngineFunction<(this: void) => void>;
     readonly "SOUND_FadeOutMusic": EngineFunction<(this: void) => void>;
     readonly "SOUND_FreeSoundEffectBuffers": EngineFunction<(this: void) => void>;
