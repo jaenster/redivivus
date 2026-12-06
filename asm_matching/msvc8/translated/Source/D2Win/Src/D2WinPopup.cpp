@@ -37,7 +37,7 @@ typedef BOOL (__fastcall *Draw)(D2ControlStrc * pControl);
 typedef BOOL (__fastcall *DrawEx)(D2ControlStrc * pControl);
 #endif
 
-static ::D2WinPopup * gpD2WinPopupControl = 0; D2_STATIC_GUARD(gpD2WinPopupControl, "gpD2WinPopupControl");
+::D2WinPopup * gpD2WinPopupControl = 0; D2_GLOBAL_GUARD(gpD2WinPopupControl, "gpD2WinPopupControl");
 
 namespace D2Win { namespace Src { namespace D2WinPopup {
 
@@ -85,12 +85,8 @@ BOOL __stdcall D2WINPOPUP_AddMessage(D2WinPopupEntry * pEntry) {
     pPopup->wszMessages[pPopup->nMessageCount] = *pEntry;
     D2WinFont::SetAndReturnLastFont(1);
     int32_t nWidth = D2WinFont::DRAW_text0(pEntry->wszText);
-    if (pPopup->sControl.dwSizeX > nWidth) {
-      nWidth = pPopup->sControl.dwSizeX;
-    }
-
+    pPopup->sControl.dwSizeX = pPopup->sControl.dwSizeX > nWidth ? pPopup->sControl.dwSizeX : nWidth;
     pPopup->nMessageCount++;
-    pPopup->sControl.dwSizeX = nWidth;
     pPopup->sControl.dwSizeY = pPopup->nMessageCount * 0x14;
     return 1;
 }
