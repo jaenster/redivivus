@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1399 records, arm64: 1367 records; none on any other target.
+// i686: 1398 records, arm64: 1366 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -10329,28 +10329,6 @@ static const char kPart5[] =
     "int32_t field_0x20;\n"
     "int32_t field_0x24;\n"
     "int32_t field_0x28;\n"
-    "};\n"
-    "struct __attribute__((packed)) D2GfxDataStrc {\n"
-    "int nFrameNumber;\n"
-    "uint8_t dwFlags;\n"
-    "uint8_t nComponentType;\n"
-    "uint8_t pad_0x6[2];\n"
-    "eD2UnitType eUnitType;\n"
-    "int nClassId;\n"
-    "int nMode;\n"
-    "int nOverlayId;\n"
-    "uint32_t nUnitToken;\n"
-    "uint32_t nCompositToken;\n"
-    "uint32_t nArmorToken;\n"
-    "uint32_t nModeToken;\n"
-    "uint32_t nWeaponClass;\n"
-    "char *szFilename;\n"
-    "uint32_t nFrameCount;\n"
-    "struct DC6 *pDC6;\n"
-    "int bLoaded;\n"
-    "struct DC6Block *pDC6Block;\n"
-    "int nDirection;\n"
-    "uint32_t dwRenderFlags;\n"
     "};\n"
     "struct D2GfxHashEntryStrc {\n"
     "uint32_t nHashKey;\n"
@@ -30736,7 +30714,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1399;
+static const int kRecords = 1398;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -40986,28 +40964,6 @@ static const char kPart5[] =
     "int32_t field_0x20;\n"
     "int32_t field_0x24;\n"
     "int32_t field_0x28;\n"
-    "};\n"
-    "struct __attribute__((packed)) D2GfxDataStrc {\n"
-    "int nFrameNumber;\n"
-    "uint8_t dwFlags;\n"
-    "uint8_t nComponentType;\n"
-    "uint8_t pad_0x6[2];\n"
-    "eD2UnitType eUnitType;\n"
-    "int nClassId;\n"
-    "int nMode;\n"
-    "int nOverlayId;\n"
-    "uint32_t nUnitToken;\n"
-    "uint32_t nCompositToken;\n"
-    "uint32_t nArmorToken;\n"
-    "uint32_t nModeToken;\n"
-    "uint32_t nWeaponClass;\n"
-    "char *szFilename;\n"
-    "uint32_t nFrameCount;\n"
-    "struct DC6 *pDC6;\n"
-    "int bLoaded;\n"
-    "struct DC6Block *pDC6Block;\n"
-    "int nDirection;\n"
-    "uint32_t dwRenderFlags;\n"
     "};\n"
     "struct D2GfxHashEntryStrc {\n"
     "uint32_t nHashKey;\n"
@@ -61003,7 +60959,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1367;
+static const int kRecords = 1366;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;
