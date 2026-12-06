@@ -999,32 +999,36 @@ static BOOL __stdcall PATH_ComputeDirectMovementVector(int * pVelOut, D2DynamicP
 
 // Traces a straight-line path from the dynamic path's current position by (nStartX, nStartY) fixed-point steps, checking collision at each cell transition via PATH_CheckCollisionOnStep. On collision writes the last valid cell centre into pFinalCoords and step count into pNumStepsTraced and returns 1; if the endpoint is reached without collision returns 0 with the full target coords. Optionally records each crossed cell in pDynamicPath->SaveCoords (flag 0x20000).
 // Stack-slot reuse: the nStartY slot holds the packed next cell (nextCellY << 16 | nextCellX) passed to PATH_CheckCollisionOnStep.
-static BOOL __stdcall PATH_TraceCollisionPath(int32_t nStepX, int32_t nStepY, uint32_t * pFinalCoords, uint32_t * pNumStepsTraced, D2DynamicPathStrc * pDynamicPath) {
+static BOOL __stdcall PATH_TraceCollisionPath(D2CoordStrc tDelta, POINT * pFinalCoords, uint32_t * pNumStepsTraced, D2DynamicPathStrc * pDynamicPath) {
     pDynamicPath->nSaveCoordsSize = 0;
-    int32_t nNormStepX = nStepX;
-    int32_t nNormStepY = nStepY;
-    Drlg::Path::DRLGPATH_NormalizeFixedPointPair(&nNormStepX, &nNormStepY);
+    D2CoordStrc tStep;
+    tStep.nX = tDelta.nX;
+    tStep.nY = tDelta.nY;
+    Drlg::Path::DRLGPATH_NormalizeFixedPointPair(&tStep.nX, &tStep.nY);
+
     uint32_t nCurPosX = pDynamicPath->Coords.tFixed.x;
     uint32_t nCurPosY = pDynamicPath->Coords.tFixed.y;
     D2PathPointStrc tCurCell;
     tCurCell.nX = (uint16_t)(nCurPosX >> 0x10);
     tCurCell.nY = (uint16_t)(nCurPosY >> 0x10);
-    uint32_t nTargetPosY = nCurPosY + nStepY;
-    uint32_t nTargetPosX = nCurPosX + nStepX;
+    POINT tTarget = pDynamicPath->Coords.tFixed;
+    tTarget.y += tDelta.nY;
+    tTarget.x += tDelta.nX;
     D2PathPointStrc tTargetCell;
-    tTargetCell.nY = (uint16_t)(nTargetPosY >> 0x10);
-    uint32_t bSaveCoords = pDynamicPath->nFlags & 0x20000;
-    tTargetCell.nX = (uint16_t)(nTargetPosX >> 0x10);
+    tTargetCell.nX = (uint16_t)((uint32_t)tTarget.x >> 0x10);
+    tTargetCell.nY = (uint16_t)((uint32_t)tTarget.y >> 0x10);
+    const uint32_t bSaveCoords = pDynamicPath->nFlags & 0x20000;
     while (tCurCell.nX != tTargetCell.nX || tCurCell.nY != tTargetCell.nY) {
-      uint32_t nNextPosX = nNormStepX + nCurPosX;
-      uint32_t nNextPosY = nNormStepY + nCurPosY;
+      POINT tNext;
+      tNext.x = nCurPosX + tStep.nX;
+      tNext.y = nCurPosY + tStep.nY;
       D2PathPointStrc tNextCell;
-      tNextCell.nX = (uint16_t)(nNextPosX >> 0x10);
-      tNextCell.nY = (uint16_t)(nNextPosY >> 0x10);
+      tNextCell.nX = (uint16_t)((uint32_t)tNext.x >> 0x10);
+      tNextCell.nY = (uint16_t)((uint32_t)tNext.y >> 0x10);
       if (tCurCell.nX != tNextCell.nX || tCurCell.nY != tNextCell.nY) {
         if (!PATH_CheckCollisionOnStep(tNextCell, tCurCell, pDynamicPath)) {
-          *pFinalCoords = (nCurPosX & 0xffff0000) + 0x8000;
-          pFinalCoords[1] = (nCurPosY & 0xffff0000) + 0x8000;
+          pFinalCoords->x = (nCurPosX & 0xffff0000) + 0x8000;
+          pFinalCoords->y = (nCurPosY & 0xffff0000) + 0x8000;
           *pNumStepsTraced = pDynamicPath->nSaveCoordsSize;
           return 1;
         }
@@ -1038,17 +1042,16 @@ static BOOL __stdcall PATH_TraceCollisionPath(int32_t nStepX, int32_t nStepY, ui
         }
       }
 
+      nCurPosX = tNext.x;
+      nCurPosY = tNext.y;
       tCurCell = tNextCell;
-      nCurPosX = nNextPosX;
-      nCurPosY = nNextPosY;
     }
 
     if (pDynamicPath->nSaveCoordsSize) {
       pDynamicPath->nFlags |= 8;
     }
 
-    *pFinalCoords = nTargetPosX;
-    pFinalCoords[1] = nTargetPosY;
+    *pFinalCoords = tTarget;
     *pNumStepsTraced = pDynamicPath->nSaveCoordsSize;
     return 0;
 }
@@ -1280,18 +1283,18 @@ void __stdcall PATH_MoveUnitToUnitPosition(D2UnitStrc * pUnit, D2UnitStrc * pTar
     }
 }
 
-// Advances a dynamic path one sub-tile step. Calls PATH_ComputeDirectMovementVector to get the delta, adds it to the current sub-tile position, then calls PATH_TraceCollisionPath if the integer tile cell changed. On collision: if a mover monster owns the path, calls PATH_RecalculatePath; otherwise snaps direction registers. Writes the new sub-tile X/Y into pnOutX[0]/[1]. Returns true if the path is still in motion, false if stopped or collided without rerouting.
-static BOOL __stdcall PATH_ComputeMovementStep(uint32_t * pnOutX, uint32_t * pnOutY, D2DynamicPathStrc * pSkillsTxt) {
+// Advances a dynamic path one sub-tile step. Calls PATH_ComputeDirectMovementVector to get the delta, adds it to the current sub-tile position, then calls PATH_TraceCollisionPath if the integer tile cell changed. On collision: if a mover monster owns the path, calls PATH_RecalculatePath; otherwise snaps direction registers. Writes the new fixed-point position into *pNewPos. Returns true if the path is still in motion, false if stopped or collided without rerouting.
+static BOOL __stdcall PATH_ComputeMovementStep(POINT * pNewPos, uint32_t * pnSteps, D2DynamicPathStrc * pSkillsTxt) {
     D2UnitStrc* pUnit = pSkillsTxt->pOwner;
     pSkillsTxt->eCollisionFlag = 0;
-    *pnOutY = 0;
+    *pnSteps = 0;
 
     const BOOL bRecalcOnCollision = pUnit && pUnit->eUnitType == UNIT_MONSTER && (pSkillsTxt->nFlags & 0x10);
     if (!pSkillsTxt->nVelocityX && !pSkillsTxt->nVelocityY) {
       pSkillsTxt->dwPathPoints = 0;
       pSkillsTxt->nPathPointIndex = 0;
-      pnOutX[0] = (pSkillsTxt->Coords.tFixed.x & 0xffff0000U) + 0x8000;
-      pnOutX[1] = (pSkillsTxt->Coords.tFixed.y & 0xffff0000U) + 0x8000;
+      pNewPos->x = (pSkillsTxt->Coords.tFixed.x & 0xffff0000U) + 0x8000;
+      pNewPos->y = (pSkillsTxt->Coords.tFixed.y & 0xffff0000U) + 0x8000;
       return FALSE;
     }
 
@@ -1313,7 +1316,7 @@ static BOOL __stdcall PATH_ComputeMovementStep(uint32_t * pnOutX, uint32_t * pnO
         pSkillsTxt->nDist--;
       }
 
-      if (PATH_TraceCollisionPath(sVelocity.nX, sVelocity.nY, pnOutX, pnOutY, pSkillsTxt)) {
+      if (PATH_TraceCollisionPath(sVelocity, pNewPos, pnSteps, pSkillsTxt)) {
         if (bRecalcOnCollision) {
           return !PATH_RecalculatePath(pUnit, pSkillsTxt->pTargetUnit != nullptr);
         }
@@ -1323,8 +1326,8 @@ static BOOL __stdcall PATH_ComputeMovementStep(uint32_t * pnOutX, uint32_t * pnO
       }
     }
 
-    pnOutX[0] = aNewFixed[0];
-    pnOutX[1] = aNewFixed[1];
+    pNewPos->x = aNewFixed[0];
+    pNewPos->y = aNewFixed[1];
     if (bReachedPoint) {
       pSkillsTxt->nPathPointIndex++;
       return TRUE;
@@ -1382,7 +1385,7 @@ BOOL __stdcall PATH_AdvanceUnitAlongPath(D2UnitStrc * pUnit, int pExternalPath) 
       POINT tNewPos;
       PATH_UpdateVelocityWithAcceleration(pExternalPath, pDynamicPath);
       if (pDynamicPath->nVelocityX || pDynamicPath->nVelocityY) {
-        PATH_ComputeMovementStep((uint32_t*)&tNewPos, &nSteps, pDynamicPath);
+        PATH_ComputeMovementStep(&tNewPos, &nSteps, pDynamicPath);
         DRLGPATH_SetPathPosition(tNewPos, nullptr, pDynamicPath);
         if (pDynamicPath->ePathType != 4 && pDynamicPath->nPathPointIndex < pDynamicPath->dwPathPoints) {
           DRLGPATH_AdvanceAlongPathPoints(pDynamicPath, 1, 1);

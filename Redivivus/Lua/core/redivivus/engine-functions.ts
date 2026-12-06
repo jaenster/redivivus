@@ -7186,7 +7186,7 @@ export interface NS_D2Common_PATH_Path<T extends Tier> {
     readonly "PATH_CheckPathPointsInRoom": EngineFunction<(this: void, pPath: P<T, "D2DynamicPathStrc"> | undefined) => void>;
     readonly "PATH_ComputeDirectMovementVector": EngineFunction<(this: void, pVelOut: P<T, "int"> | undefined, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => number>;
     readonly "PATH_ComputeDirectionFromPreciseCoords": EngineFunction<(this: void, nFromXfp: number, nFromYfp: number, nToXfp: number, nToYfp: number) => number>;
-    readonly "PATH_ComputeMovementStep": EngineFunction<(this: void, pnOutX: P<T, "uint32_t"> | undefined, pnOutY: P<T, "uint32_t"> | undefined, pSkillsTxt: P<T, "D2DynamicPathStrc"> | undefined) => number>;
+    readonly "PATH_ComputeMovementStep": EngineFunction<(this: void, pNewPos: P<T, "POINT"> | undefined, pnSteps: P<T, "uint32_t"> | undefined, pSkillsTxt: P<T, "D2DynamicPathStrc"> | undefined) => number>;
     readonly "PATH_ExtendPathEndpoint": EngineFunction<(this: void, pPathData: P<T, "D2PathTypeArg"> | undefined) => void>;
     readonly "PATH_GetCollisionMaskAt": EngineFunction<(this: void, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined, pUnit: U<T> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, wPosX: number, wPosY: number) => number>;
     readonly "PATH_GetCollisionTypeAt": EngineFunction<(this: void, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined, dwUnused: U<T> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, wPosX: number, wPosY: number) => number>;
@@ -7201,7 +7201,7 @@ export interface NS_D2Common_PATH_Path<T extends Tier> {
     readonly "PATH_ResetPathState": EngineFunction<(this: void, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => void>;
     readonly "PATH_SnapPositionToTile": EngineFunction<(this: void, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => void>;
     readonly "PATH_TestLineOfSight": EngineFunction<(this: void, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined, pUnit: U<T> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, nTargetX: number, nTargetY: number) => number>;
-    readonly "PATH_TraceCollisionPath": EngineFunction<(this: void, nStepX: number, nStepY: number, pFinalCoords: P<T, "uint32_t"> | undefined, pNumStepsTraced: P<T, "uint32_t"> | undefined, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => number>;
+    readonly "PATH_TraceCollisionPath": EngineFunction<(this: void, tDelta: { nX: number; nY: number }, pFinalCoords: P<T, "POINT"> | undefined, pNumStepsTraced: P<T, "uint32_t"> | undefined, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => number>;
     readonly "PATH_UpdateVelocityWithAcceleration": EngineFunction<(this: void, nStepScale: number, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => void>;
     readonly "Unreferenced_00650800": EngineFunction<(this: void, pUnit: U<T> | undefined) => P<T, "D2DynamicPathStrc"> | undefined>;
 }
