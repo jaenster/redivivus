@@ -1277,55 +1277,29 @@ static void __stdcall BigBuffer_Add_Ui(BigBuffer * pDest, BigBuffer * pSource, u
 // @oracle Mac PPC 1.10b Storm mangled symbol .Add__FR9BigBufferRC9BigBufferRC9BigBuffer @100a01a0 -- sole target of SBigAdd's forwarder in both builds; 3 buffer args.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBuffer_Add(BigBuffer * pSourceA, BigBuffer * pSourceB, BigBuffer * pDest) {
-    uint32_t nWordB;
-    uint32_t nGranularity;
-    int i;
-    uint32_t nNewCapacity;
-    uint32_t nDestIndex;
-    uint32_t nCarry = 0;
-    for (i = 0; nCarry || pSourceA->nStartWord + i < pSourceA->nCount || pSourceB->nStartWord + i < pSourceB->nCount; i++) {
-      uint32_t nSum;
-      nDestIndex = pSourceA->nStartWord + i;
-      if (nDestIndex < pSourceA->nCount) {
-        nDestIndex = pSourceA->pData[nDestIndex];
-      } else {
-        nDestIndex = 0;
-      }
-
-      nWordB = pSourceB->nStartWord + i;
-      if (nWordB < pSourceB->nCount) {
-        nWordB = pSourceB->pData[nWordB];
-      } else {
-        nWordB = 0;
-      }
-
-      nSum = nCarry + (nWordB + nDestIndex);
-      nCarry = (uint32_t)((uint32_t)((uint32_t)nWordB + (uint32_t)nDestIndex) < (uint32_t)nWordB) + (uint32_t)((uint32_t)((uint32_t)nCarry + (uint32_t)(nWordB + nDestIndex)) < (uint32_t)nCarry);
-      nDestIndex = pDest->nStartWord + i;
-      if (nDestIndex >= pDest->nCount) {
-        nWordB = nDestIndex + 1;
-        if (nWordB > pDest->nCapacity) {
-          nGranularity = pDest->nGrowStep;
-          if (!nGranularity) {
-            nGranularity = ((TSGrowableArray<uint32_t>*)pDest)->CalcChunkSize(nWordB);
-          }
-
-          nNewCapacity = nWordB;
-          if (nWordB % nGranularity) {
-            nNewCapacity = nGranularity - nWordB % nGranularity + nWordB;
-          }
-
-          TSFixedArray_Ui_ReallocData(pDest, nNewCapacity);
-        }
-
-        SMem::SMemZero(pDest->pData + pDest->nCount, (nDestIndex + 1 - pDest->nCount) * sizeof(*pDest->pData));
-        pDest->nCount = nWordB;
-      }
-
-      pDest->pData[pDest->nStartWord + i] = nSum;
+    uint64_t nCarry = 0;
+    uint32_t i = 0;
+    for (; nCarry || BigBuffer_IsUsed(pSourceA, i) || BigBuffer_IsUsed(pSourceB, i); i++) {
+      nCarry += (uint64_t)BigBuffer_Get(pSourceA, i) + BigBuffer_Get(pSourceB, i);
+      *BigBuffer_At(pDest, i) = SBIG_ExtractLowPart(&nCarry);
     }
 
-    BigBuffer_SetCount(pDest, i);
+    uint32_t nNewCount = pDest->nStartWord + i;
+    if (nNewCount > pDest->nCount && nNewCount > pDest->nCapacity) {
+      uint32_t nGranularity = pDest->nGrowStep;
+      if (!nGranularity) {
+        nGranularity = ((TSGrowableArray<uint32_t>*)pDest)->CalcChunkSize(nNewCount);
+      }
+
+      uint32_t nNewCapacity = nNewCount;
+      if (nNewCount % nGranularity) {
+        nNewCapacity = nGranularity - nNewCount % nGranularity + nNewCount;
+      }
+
+      TSFixedArray_Ui_ReallocData(pDest, nNewCapacity);
+    }
+
+    pDest->nCount = nNewCount;
 }
 
 // @renamed-from SBIG_BitwiseAnd (2026-08-28, Storm PowerPC oracle pass 4)
