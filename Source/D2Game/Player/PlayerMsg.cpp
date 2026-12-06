@@ -4624,7 +4624,8 @@ static int32_t __stdcall MERC_CanEquipItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGa
       bCanEquip = TRUE;
     }
 
-    switch (D2Common::Units::GetClassIdInline(pUnit)) {
+    const uint32_t nMercClassId = D2Common::Units::GetClassIdInline(pUnit);
+    switch (nMercClassId) {
       case 0x10f:
         if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Bow)) {
           bCanEquip = TRUE;

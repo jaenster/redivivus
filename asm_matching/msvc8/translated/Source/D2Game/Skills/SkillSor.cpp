@@ -1131,7 +1131,8 @@ BOOL __fastcall ITEMEVENT_SorAuraManaAbsorb(::SGAMEDATA * pGame, uint32_t nUnitE
     }
 
     int32_t nAbsorbedTotal = 0;
-    for (const D2ManaAbsorbFieldStrc* pAbsorbEntry = gnAuraManaAbsorbIndex; pAbsorbEntry < &gnAuraManaAbsorbIndex[_countof(gnAuraManaAbsorbIndex)]; ++pAbsorbEntry) {
+    for (int nEntry = 0; nEntry < _countof(gnAuraManaAbsorbIndex); ++nEntry) {
+      const D2ManaAbsorbFieldStrc* pAbsorbEntry = &gnAuraManaAbsorbIndex[nEntry];
       if (!pAbsorbEntry->bSecondary || bNotMonsterOnly) {
         int32_t* pnDamageField = (int32_t*)((char*)pDamage + pAbsorbEntry->nDamageFieldOffset);
         const int32_t nValue = *pnDamageField;

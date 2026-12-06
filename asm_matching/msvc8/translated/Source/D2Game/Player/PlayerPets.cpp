@@ -1337,15 +1337,18 @@ static BOOL __stdcall KillPetOnRecast(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 // Handles re-cast of a summoning skill onto an existing pet unit (pPet may be null for a fresh summon). Removes conflicting pets by group, trims excess via PETS_SetMaxAndTrimExcess, checks for valid recast via KillPetOnRecast, then iterates all units calling SummonAndAssign to bind the new/existing minion to the owner. pPet==null summons a fresh minion; non-null re-assigns the specified monster.
 // 1.14d mac: 001f9b42
 void __fastcall SKILL_ResummonPet(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pPet, int32_t nPetTypeId, int32_t nSkillCalc) {
-    D2PetArguments petArgs;
-    if (!(pOwner && pOwner->eUnitType == UNIT_PLAYER && nPetTypeId > 0 && nPetTypeId < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize)) {
+    if (D2Common::Units::GetTypeInline(pOwner) != UNIT_PLAYER) {
+      return;
+    }
+
+    if (nPetTypeId <= 0 || nPetTypeId >= D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize) {
       return;
     }
 
     PLAYERPETS_RemoveConflictingPetsByGroup(nPetTypeId, pGame, pOwner);
     PETS_SetMaxAndTrimExcess(pGame, pOwner, nPetTypeId, nSkillCalc);
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOwner);
-    if (!(pPlayerData && pPlayerData->pPets)) {
+    if (!pPlayerData || !pPlayerData->pPets) {
       return;
     }
 
@@ -1354,27 +1357,19 @@ void __fastcall SKILL_ResummonPet(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2Un
       return;
     }
 
+    D2PetArguments petArgs;
     petArgs.nSeed = 0;
     petArgs.nNameId = 0;
     petArgs.nType = 0;
-    BOOL bRecastOk = KillPetOnRecast(pGame, pOwner, pPetList, pPet, &petArgs);
-    if (!bRecastOk) {
-      return;
+    if (KillPetOnRecast(pGame, pOwner, pPetList, pPet, &petArgs)) {
+      D2PetArgStrc sPetArgs;
+      memset(&sPetArgs, 0, sizeof(sPetArgs));
+      sPetArgs.nPetType = nPetTypeId;
+      sPetArgs.nPetGUID = D2Common::Units::GetGUIDInline(pPet);
+      sPetArgs.nPetClassId = (uint16_t)D2Common::Units::GetClassIdInline(pPet);
+      sPetArgs.nOwnerGUID = pOwner->nUnitGUID;
+      UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)PLAYERPETS_SendPetUpdateCallback, &sPetArgs);
     }
-
-    D2PetArgStrc sPetArgs = {0};
-    sPetArgs.nPetType = nPetTypeId;
-    if (!pPet) {
-      sPetArgs.nPetGUID = -1;
-      sPetArgs.nPetClassId = 0xffff;
-    } else {
-      sPetArgs.nPetGUID = pPet->nUnitGUID;
-      sPetArgs.nPetClassId = (uint16_t)pPet->nClassId;
-    }
-
-    sPetArgs.nOwnerGUID = pOwner->nUnitGUID;
-    sPetArgs._pad0A = 0;
-    UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)PLAYERPETS_SendPetUpdateCallback, &sPetArgs);
 }
 
 // Re-summons a pet of nPetType for pPlayer, replacing the existing pPet. Validates player data and pet list bounds, calls KillPetOnRecast to despawn the old pet, then iterates all units via IterateAllUnits/SummonAndAssign to spawn and register the new minion with the saved seed/nameId/type arguments from pPetArgs. Aborts with a fatal error if pPlayerData is null.
