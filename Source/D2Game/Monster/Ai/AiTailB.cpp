@@ -265,8 +265,16 @@ BOOL __fastcall MONSTERAI_FindRandomWalkPoint(::SGAMEDATA * pGame, D2UnitStrc * 
     const eD2CollisionShapeType nType = D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit);
     const int32_t eCollisionFlag = D2Common::PATH::DynamicPath::GetCollisionType(pUnit->pPath.pDynamicPath);
     for (int i = 0; i < 10; ++i) {
-      const int nX = nUnitX + D2_SeedRoll(pSeed) % 40 - 20;
-      const int nY = nUnitY + D2_SeedRoll(pSeed) % 40 - 20;
+      // Both seed rolls are written out: VC8 then keeps the first roll's result in registers for the
+      // second and drops its stores, as the original does; through an inline call it stores and reloads.
+      uint64_t lSeed = (uint64_t)pSeed->nSeedLow * 0x6ac690c5u + pSeed->nSeedHigh;
+      pSeed->nSeedHigh = (uint32_t)(lSeed >> 32);
+      pSeed->nSeedLow = (uint32_t)lSeed;
+      const int nX = nUnitX + (uint32_t)lSeed % 40 - 20;
+      lSeed = (uint64_t)pSeed->nSeedLow * 0x6ac690c5u + pSeed->nSeedHigh;
+      pSeed->nSeedHigh = (uint32_t)(lSeed >> 32);
+      pSeed->nSeedLow = (uint32_t)lSeed;
+      const int nY = nUnitY + (uint32_t)lSeed % 40 - 20;
       if (D2Common::Collision::CheckCollision_BlockAll_Type(pRoom, nX, nY, nType, eCollisionFlag) == COLLIDE_NONE) {
         D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nX, nY);
         return 1;
