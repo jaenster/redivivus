@@ -3311,64 +3311,6 @@ export interface D2DynamicPathCoordsUnion {
     tSubtile: D2DynamicPathCoordsStrc;
     tFixed: CData;
 }
-/** struct D2DynamicPathStrc (Source/D2Common/D2Common.h). */
-export interface D2DynamicPathStrc {
-    Coords: D2DynamicPathCoordsUnion;
-    ScreenPos: CData;
-    nTargetX: number;
-    nTargetY: number;
-    nPrevTargetX: number;
-    nPrevTargetY: number;
-    nSavedTargetX: number;
-    nSavedTargetY: number;
-    pRoom: Pointer<"D2RoomStrc">;
-    pRoomNext: Pointer<"D2RoomStrc">;
-    nPathPointIndex: number;
-    dwPathPoints: number;
-    pServerPath: Pointer<"D2DynamicPathStrc">;
-    pOwner: Pointer<"D2UnitStrc">;
-    nFlags: number;
-    nSavedPathPoints: number;
-    ePathType: number;
-    dwPrevPathType: number;
-    nUnitSize: number;
-    nCollisionPattern: number;
-    nCollisionFlag: number;
-    nMoveTestCollisionMask: number;
-    eCollisionFlag: number;
-    _pad56: number;
-    pTargetUnit: Pointer<"D2UnitStrc">;
-    eTargetType: number;
-    nTargetGUID: number;
-    nDirection: number;
-    nNewDirection: number;
-    nDiffDirection: number;
-    nMissileSubOffset: number;
-    nMissileOffset: number;
-    _pad69: number;
-    nDirectionVectorX: number;
-    nDirectionVectorY: number;
-    nVelocityX: number;
-    nVelocityY: number;
-    _pad7A: number;
-    dwVelocity: number;
-    nCurrentVelocity: number;
-    nMaxVelocity: number;
-    nAcceleration: number;
-    nAccelerationCounter: number;
-    nDist: number;
-    nDistMax: number;
-    nIdaStarVariable: number;
-    nStepNum: number;
-    nDistance: number;
-    _pad95: number;
-    _pad96: number;
-    _pad97: number;
-    nDirOffset: number;
-    PathPoints: CArray<D2PathPointStrc>;
-    nSaveCoordsSize: number;
-    SaveCoords: CArray<D2PathPointStrc>;
-}
 /** struct D2ElemDmgStatTripleStrc (Source/D2Client/D2Client.h). */
 export interface D2ElemDmgStatTripleStrc {
     nMinDamageStat: number;
@@ -9133,29 +9075,6 @@ export interface D2GfxCellNodeStrc {
     field_0x20: number;
     field_0x24: number;
     field_0x28: number;
-}
-/** struct D2GfxDataStrc (Source/D2Client/D2Client.h). */
-export interface D2GfxDataStrc {
-    nFrameNumber: number;
-    dwFlags: number;
-    nComponentType: number;
-    pad_0x6: CArray<number>;
-    eUnitType: number;
-    nClassId: number;
-    nMode: number;
-    nOverlayId: number;
-    nUnitToken: number;
-    nCompositToken: number;
-    nArmorToken: number;
-    nModeToken: number;
-    nWeaponClass: number;
-    szFilename: Pointer<"char">;
-    nFrameCount: number;
-    pDC6: Pointer<"DC6">;
-    bLoaded: number;
-    pDC6Block: Pointer<"DC6Block">;
-    nDirection: number;
-    dwRenderFlags: number;
 }
 /** struct D2GfxHashEntryStrc (Source/D2CMP/D2CMP.h). */
 export interface D2GfxHashEntryStrc {
@@ -30058,7 +29977,6 @@ export interface EngineRecords {
     D2DrlgWallLayerGridsStrc: D2DrlgWallLayerGridsStrc;
     D2DynamicPathCoordsStrc: D2DynamicPathCoordsStrc;
     D2DynamicPathCoordsUnion: D2DynamicPathCoordsUnion;
-    D2DynamicPathStrc: D2DynamicPathStrc;
     D2ElemDmgStatTripleStrc: D2ElemDmgStatTripleStrc;
     D2ElemTypesTxt: D2ElemTypesTxt;
     D2EndGameUiState: D2EndGameUiState;
@@ -30320,7 +30238,6 @@ export interface EngineRecords {
     D2GemsTxt: D2GemsTxt;
     D2GfxCellModeCacheStrc: D2GfxCellModeCacheStrc;
     D2GfxCellNodeStrc: D2GfxCellNodeStrc;
-    D2GfxDataStrc: D2GfxDataStrc;
     D2GfxHashEntryStrc: D2GfxHashEntryStrc;
     D2GfxHashTableStrc: D2GfxHashTableStrc;
     D2GfxHelperStrc: D2GfxHelperStrc;

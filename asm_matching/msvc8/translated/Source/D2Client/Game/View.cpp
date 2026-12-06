@@ -864,77 +864,63 @@ namespace D2Client { namespace GAME { namespace Draw {
 
 // Client-side render pass: iterates the under-floor wall-tile node list in a Wall2 cell, expires fade transitions whose timer has elapsed, then draws each visible tile (flag mask 0x1c000 set, 0x408 clear) via D2GFX_DrawWallTile or D2GFX_DrawTransWallTile depending on alpha. Samples DRAW_CoordIsInCoord for per-light RGBA values and fills a local D2GfxLightStrc array. Accounts for perspective vs. isometric screen-coordinate calculation.
 static void __stdcall WALL2_DrawUnderFloorTiles(D2GameViewStrc * pViewData, D2Wall2CellStrc * pWall2Cell) {
-    uint8_t nAlpha;
-    uint8_t byMaskedIntensity;
-    int nScreenX;
-    uint32_t nLightIdx;
-    int nScreenY;
-    int32_t* pIntensityRow;
-    bool bMoreLights;
-    D2GfxLightStrc aWallLightSamples[8];
-    uint32_t dwAlphaByte;
-    uint32_t nLightCount;
-    uint32_t dwAlpha;
-    D2Wall2DrawEntryStrc* pWallTileNode;
-    uint8_t byColorRG[2];
-    uint8_t byBlue;
-    D2DrlgTileDataStrc* pTileEntry;
     if (!pWall2Cell->pUnderFloorList) {
       return;
     }
 
-    uint32_t nBorderType = UI::Path::DRAW_GetTypeOfBorder();
-    uint32_t bIsPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
-    uint32_t dwTickCount = GetTickCount();
-    for (pWallTileNode = pWall2Cell->pUnderFloorList; pWallTileNode; pWallTileNode = pWallTileNode->pNext) {
-      D2GfxLightStrc sLight;
-      pTileEntry = (D2DrlgTileDataStrc*)pWallTileNode->pData;
-      if (pTileEntry->nTransitionFlags & 4U && dwTickCount >= (uint32_t)pTileEntry->nFadeEndTime) {
-        pTileEntry->nFlags |= 8;
-        pTileEntry->nTransitionFlags &= -5;
+    const int nBorderType = UI::Path::DRAW_GetTypeOfBorder();
+    const int bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    const uint32_t dwTickCount = GetTickCount();
+    for (D2Wall2DrawEntryStrc* pEntry = pWall2Cell->pUnderFloorList; pEntry; pEntry = pEntry->pNext) {
+      D2DrlgTileDataStrc* pTileData = (D2DrlgTileDataStrc*)pEntry->pData;
+      if ((pTileData->nTransitionFlags & 4) && dwTickCount >= (uint32_t)pTileData->nFadeEndTime) {
+        pTileData->nTransitionFlags &= ~4;
+        pTileData->nFlags |= 8;
       }
-      if (!(pTileEntry->nFlags & 0x408U) && pTileEntry->nFlags & 0x1c000U) {
-        nScreenX = pTileEntry->pTileLibraryEntry->nDirection;
-        nLightCount = gnIntensityTableModes[nScreenX];
-        if (pTileEntry->nTransitionFlags & 1) {
-          pIntensityRow = aIntensityTable_Mode1 + nScreenX * 0xc;
-        } else {
-          pIntensityRow = aIntensityTable_Mode0 + nScreenX * 0xc;
-        }
+      if (pTileData->nFlags & 0x408) {
+        continue;
+      }
+      if (!(pTileData->nFlags & 0x1c000)) {
+        continue;
+      }
 
-        nLightIdx = 0;
-        if (nLightCount > 0) {
-          do {
-            View::DRAW_CoordIsInCoord(pWallTileNode->nX + pIntensityRow[nLightIdx * 2] * 8, pWallTileNode->nY + pIntensityRow[nLightIdx * 2 + 1] * 8, (uint8_t*)&dwAlpha, byColorRG, byColorRG + 1, &byBlue);
-            byMaskedIntensity = (uint8_t)dwAlpha ? (uint8_t)dwAlpha : 0;
-            dwAlpha = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&dwAlpha + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)byMaskedIntensity);
-            sLight.nRed = byColorRG[0];
-            sLight.nGreen = byColorRG[1];
-            sLight.nBlue = byBlue;
-            sLight.nIntensity = byMaskedIntensity;
-            bMoreLights = nLightIdx + 1 < nLightCount;
-            aWallLightSamples[nLightIdx] = sLight;
-            nLightIdx++;
-          } while (bMoreLights);
-        }
+      const int nDirection = pTileData->pTileLibraryEntry->nDirection;
+      const uint32_t nLightCount = gnIntensityTableModes[nDirection];
+      int32_t* pOffsets;
+      if (pTileData->nTransitionFlags & 1) {
+        pOffsets = &aIntensityTable_Mode1[nDirection * 12];
+      } else {
+        pOffsets = &aIntensityTable_Mode0[nDirection * 12];
+      }
+      D2GfxLightStrc aLights[8];
+      for (uint32_t i = 0; i < nLightCount; i++) {
+        uint8_t nIntensity;
+        uint8_t nRed;
+        uint8_t nGreen;
+        uint8_t nBlue;
+        View::DRAW_CoordIsInCoord(pEntry->nX + 8 * pOffsets[i * 2], pEntry->nY + 8 * pOffsets[i * 2 + 1], &nIntensity, &nRed, &nGreen, &nBlue);
+        nIntensity = nIntensity > 0 ? nIntensity : 0;
+        aLights[i] = (nBlue << 24) | (nGreen << 16) | (nRed << 8) | nIntensity;
+      }
 
-        nAlpha = pTileEntry->nCurrentAlpha;
-        dwAlphaByte = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&dwAlphaByte + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)nAlpha);
-        if (bIsPerspective) {
-          nScreenX = pWallTileNode->nX;
-          nScreenY = pWallTileNode->nY;
-        } else {
-          nScreenX = pViewData->pView.left - pViewData->nCenterX + pTileEntry->nScreenX;
-          nScreenY = pTileEntry->nScreenY - pViewData->nCenterY + pViewData->pView.top;
-        }
-        if (nAlpha != 0xff) {
-          nScreenX = D2gfx::D2GFX::D2GFX_DrawTransWallTile(pTileEntry->pTileLibraryEntry, nScreenX, nScreenY, aWallLightSamples, nBorderType, nAlpha);
-        } else {
-          nScreenX = D2gfx::D2GFX::D2GFX_DrawWallTile(pTileEntry->pTileLibraryEntry, nScreenX, nScreenY, aWallLightSamples, nBorderType);
-        }
-        if (nScreenX) {
-          pTileEntry->nFlags |= 0x20000;
-        }
+      const uint8_t nAlpha = pTileData->nCurrentAlpha;
+      int nScreenX;
+      int nScreenY;
+      if (bPerspective) {
+        nScreenX = pEntry->nX;
+        nScreenY = pEntry->nY;
+      } else {
+        nScreenX = pViewData->pView.left - pViewData->nCenterX + pTileData->nScreenX;
+        nScreenY = pTileData->nScreenY - pViewData->nCenterY + pViewData->pView.top;
+      }
+      BOOL bDrawn;
+      if (nAlpha != 0xff) {
+        bDrawn = D2gfx::D2GFX::D2GFX_DrawTransWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, aLights, nBorderType, nAlpha);
+      } else {
+        bDrawn = D2gfx::D2GFX::D2GFX_DrawWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, aLights, nBorderType);
+      }
+      if (bDrawn) {
+        pTileData->nFlags |= 0x20000;
       }
     }
 }

@@ -607,7 +607,7 @@ uint32_t __stdcall PATH_RecalculatePath(D2UnitStrc * pUnit, int32_t bHasTargetUn
                 pDynamicPath->ePathType = 0xd;
               } else {
                 pDynamicPath->ePathType = 2;
-                memcpy(&pDynamicPath->nTargetX, &pDynamicPath->nSavedTargetX, sizeof(D2PathPointStrc));
+                memcpy(&pDynamicPath->tTargetCoord.nX, &pDynamicPath->nSavedTargetX, sizeof(D2PathPointStrc));
               }
 
               bPathCalcOk = DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
@@ -723,7 +723,7 @@ BOOL __stdcall PATH_HasReachedTarget(D2UnitStrc * pUnit) {
         return 1;
       }
     }
-    if (!(pDynamicPath->Coords.tSubtile.nPosX != pDynamicPath->nTargetX || pDynamicPath->Coords.tSubtile.nPosY != pDynamicPath->nTargetY)) {
+    if (!(pDynamicPath->Coords.tSubtile.nPosX != pDynamicPath->tTargetCoord.nX || pDynamicPath->Coords.tSubtile.nPosY != pDynamicPath->tTargetCoord.nY)) {
       return 1;
     }
 
