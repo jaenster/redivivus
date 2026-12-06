@@ -462,119 +462,72 @@ static void __stdcall GAME_OnClientRoomChange(D2RoomStrc * pRoom, D2ClientStrc *
 
 // Inserts a player unit into a client's bounded nearest-units list kept sorted by Manhattan distance. Computes |nX-unitX|+|nY-unitY| using the unit's static (objects) or dynamic path position, then maintains an intrusive singly-linked sorted list of up to nMaxSlots entries (each entry = {pUnit, dist, nextLink}, head link at pSortList[2]; current count at pClient->nPacketBuffer+500). If full and the new unit is nearer than the farthest, evicts the tail; otherwise allocates the next free slot. Splices the entry into distance order and updates *ppnMaxDist (the running worst kept distance). Only acts on UNIT_PLAYER units. Custom calling convention: nX in EAX, pSortList in ESI, rest on stack.
 static void __stdcall CLIENT_AddUnitToProximitySortedList(int32_t nX, D2UnitStrc * pUnit, int32_t nY, int32_t * ppnMaxDist, D2ClientStrc * pClient, uint32_t nMaxSlots, D2UnitProximityNodeStrc * pNodes) {
-    int nDeltaX;
-    int nDeltaY;
-    uint32_t nSlotIdx;
-    uint32_t* pnCurSlotLink;
-    uint32_t* pnTailSlotLink;
-    if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER)) {
-      return;
-    }
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nDeltaX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nDeltaX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nDeltaX = 0;
-    }
-
-    nDeltaX = nX - nDeltaX;
-    if (nDeltaX < 0) {
-      nDeltaX = -nDeltaX;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nDeltaY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nDeltaY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nDeltaY = 0;
-    }
-
-    nDeltaY = nY - nDeltaY;
-    if (nDeltaY < 0) {
-      nDeltaY = -nDeltaY;
-    }
-
-    uint32_t pnManhattanDist = nDeltaX + nDeltaY;
-    if (!(pClient->nPacketBuffer.nCount < nMaxSlots || pnManhattanDist < (uint32_t)*ppnMaxDist)) {
+    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_PLAYER) {
       return;
     }
 
-    uint32_t nFreeSlot = pNodes->nNext;
+    const int nDeltaX = nX - D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    const int nAbsDeltaX = nDeltaX < 0 ? -nDeltaX : nDeltaX;
+    const int nDeltaY = nY - D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    const int nAbsDeltaY = nDeltaY < 0 ? -nDeltaY : nDeltaY;
+    const uint32_t nDistance = nAbsDeltaY + nAbsDeltaX;
+    if (pClient->nPacketBuffer.nCount >= nMaxSlots && nDistance >= (uint32_t)*ppnMaxDist) {
+      return;
+    }
+
     uint32_t nPrevSlot = 0;
-    D2UnitProximityNodeStrc* pPrevNode = pNodes;
-    while (true) {
-      if (!nFreeSlot) {
+    while (pNodes[nPrevSlot].nNext) {
+      if (nDistance <= pNodes[pNodes[nPrevSlot].nNext].nDistance) {
         break;
       }
-
-      nSlotIdx = pPrevNode->nNext;
-      if (pnManhattanDist <= pNodes[nSlotIdx].nDistance) {
-        break;
-      }
-
-      nFreeSlot = pNodes[nSlotIdx].nNext;
-      pPrevNode = pNodes + nSlotIdx;
-      nPrevSlot = nSlotIdx;
+      nPrevSlot = pNodes[nPrevSlot].nNext;
     }
 
-    nFreeSlot = pClient->nPacketBuffer.nCount;
-    if (nFreeSlot == nMaxSlots) {
-      pnTailSlotLink = &pNodes->nNext;
-      nSlotIdx = 0;
-      nFreeSlot = pNodes[pNodes->nNext].nNext;
-      while (nFreeSlot) {
-        nSlotIdx = *pnTailSlotLink;
-        pnTailSlotLink = &pNodes[nSlotIdx].nNext;
-        nFreeSlot = pNodes[*pnTailSlotLink].nNext;
+    uint32_t nNewSlot;
+    if (pClient->nPacketBuffer.nCount == nMaxSlots) {
+      uint32_t nLastSlot = 0;
+      if (pNodes[pNodes[0].nNext].nNext) {
+        uint32_t* pnLink = &pNodes[0].nNext;
+        do {
+          nLastSlot = *pnLink;
+          pnLink = &pNodes[nLastSlot].nNext;
+        } while (pNodes[pNodes[nLastSlot].nNext].nNext);
       }
 
-      nFreeSlot = pNodes[nSlotIdx].nNext;
-      if (pClient->nPacketBuffer.nCount && pnManhattanDist >= pNodes[nFreeSlot].nDistance) {
+      D2UnitProximityNodeStrc* pLastNode = &pNodes[nLastSlot];
+      nNewSlot = pLastNode->nNext;
+      if (pClient->nPacketBuffer.nCount && nDistance >= pNodes[nNewSlot].nDistance) {
         return;
       }
       if (pClient->nPacketBuffer.nCount == 1) {
-        *ppnMaxDist = pnManhattanDist;
-        pNodes[nSlotIdx].nNext = 0;
+        *ppnMaxDist = nDistance;
       } else {
-        *ppnMaxDist = pNodes[nSlotIdx].nDistance;
-        pNodes[nSlotIdx].nNext = 0;
+        *ppnMaxDist = pLastNode->nDistance;
       }
+      pLastNode->nNext = 0;
     } else {
-      pClient->nPacketBuffer.nCount = nFreeSlot + 1;
-    }
-    if (!nPrevSlot && pnManhattanDist < pNodes->nDistance) {
-      D2UnitProximityNodeStrc* pSlotEntry;
-      switch (pClient->nPacketBuffer.nCount) {
-        default:
-          {
-            pSlotEntry = &pNodes[nFreeSlot];
-            pSlotEntry->nNext = pNodes->nNext;
-            pSlotEntry->pUnit = pNodes->pUnit;
-            pSlotEntry->nDistance = pNodes->nDistance;
-          }
-        case 1:
-          {
-            pNodes->nNext = nFreeSlot;
-            nFreeSlot = 0;
-            break;
-          }
-      }
-    } else {
-      pNodes[nFreeSlot].nNext = pNodes[nPrevSlot].nNext;
-      pNodes[nPrevSlot].nNext = nFreeSlot;
+      nNewSlot = pClient->nPacketBuffer.nCount;
+      pClient->nPacketBuffer.nCount = nNewSlot + 1;
     }
 
-    pNodes[nFreeSlot].nDistance = pnManhattanDist;
-    pNodes[nFreeSlot].pUnit = pUnit;
-    if (pnManhattanDist <= (uint32_t)*ppnMaxDist) {
-      return;
+    if (!nPrevSlot && nDistance < pNodes[0].nDistance) {
+      if (pClient->nPacketBuffer.nCount - 1 != 0) {
+        pNodes[nNewSlot].nNext = pNodes[0].nNext;
+        pNodes[nNewSlot].pUnit = pNodes[0].pUnit;
+        pNodes[nNewSlot].nDistance = pNodes[0].nDistance;
+      }
+      pNodes[0].nNext = nNewSlot;
+      nNewSlot = 0;
+    } else {
+      pNodes[nNewSlot].nNext = pNodes[nPrevSlot].nNext;
+      pNodes[nPrevSlot].nNext = nNewSlot;
     }
 
-    *ppnMaxDist = pnManhattanDist;
+    pNodes[nNewSlot].nDistance = nDistance;
+    pNodes[nNewSlot].pUnit = pUnit;
+    if (nDistance > (uint32_t)*ppnMaxDist) {
+      *ppnMaxDist = nDistance;
+    }
 }
 
 // Serialises a proximity-sorted unit list into the client's nPacketBuffer for the visibility update packet. Iterates slots in the sort list writing 9-byte records: unit type (byte), GUID (dword), X position (word), Y position (word). Increments the buffer count per slot and follows the linked sort-list until a null slot is encountered. Called by GAME_CollectNearbyUnitPositions after building the sorted list.
