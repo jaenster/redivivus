@@ -2495,6 +2495,12 @@ int gaAmbientMusicLevelSetTable[168] = {
 
 namespace D2Client { namespace UNIT { namespace UnitSnd {
 
+// The number of Levels.txt records. 004ca270 is the out-of-line copy, with no callers;
+// SOUND_UpdateAmbientMusic expands it, as does the Mac.
+D2_INLINE int __fastcall UNITSND_GetLevelsTxtCount() {
+    return D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize;
+}
+
 // 1.14d mac: 00128cfe
 static DWORD GetSndUnitClassId(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType;
@@ -4161,7 +4167,7 @@ void __stdcall SOUND_UpdateAmbientMusic() {
 
     eD2LevelId eCurrentLevelId;
     eCurrentLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    if ((int)eCurrentLevelId >= D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize) {
+    if ((int)eCurrentLevelId >= UNITSND_GetLevelsTxtCount()) {
       return;
     }
     if (eCurrentLevelId == geLastProcessedAmbientMusicLevelId) {
