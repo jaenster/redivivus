@@ -4,60 +4,60 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13770 = &SHA1_Rotl; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13771 = &SHA1_Round1; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13772 = &SHA1_Round2; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13773 = &SHA1_Round3; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13774 = &SHA1_Round4; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13775 = &Unreferenced_00425830; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13776 = &Sha1_Pump; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13777 = &Sha1_Initialize; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13778 = &Sha1_Append; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13779 = &SSIG_StoreBigEndian64; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13780 = &Unreferenced_00425ee0; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13781 = &Sha1_Finalize; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13782 = &SSIGNATURE_RsaPowMod; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13783 = &SSIGNATURE_RsaExportZeroPadded; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13784 = &SSIGNATURE_RsaLoadComponent; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13785 = &CryptRSA_Prepare; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13786 = &CryptRSA_Process; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13771 = &SHA1_Rotl; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13772 = &SHA1_Round1; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13773 = &SHA1_Round2; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13774 = &SHA1_Round3; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13775 = &SHA1_Round4; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13776 = &Unreferenced_00425830; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13777 = &Sha1_Pump; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13778 = &Sha1_Initialize; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13779 = &Sha1_Append; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13780 = &SSIG_StoreBigEndian64; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13781 = &Unreferenced_00425ee0; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13782 = &Sha1_Finalize; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13783 = &SSIGNATURE_RsaPowMod; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13784 = &SSIGNATURE_RsaExportZeroPadded; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13785 = &SSIGNATURE_RsaLoadComponent; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13786 = &CryptRSA_Prepare; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_13787 = &CryptRSA_Process; }
 
-D2LUA_OV_CHECK("Storm.Source.SSignature.SHA1_Rotl", ::Storm::Source::SSignature::d2lua_ov_13770, "nnn");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SHA1_Round1", ::Storm::Source::SSignature::d2lua_ov_13771, "vnpnnpp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SHA1_Round2", ::Storm::Source::SSignature::d2lua_ov_13772, "vnpnnpp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SHA1_Round3", ::Storm::Source::SSignature::d2lua_ov_13773, "vnpnnpp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SHA1_Round4", ::Storm::Source::SSignature::d2lua_ov_13774, "vnpnnpp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.Unreferenced_00425830", ::Storm::Source::SSignature::d2lua_ov_13775, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.Sha1_Pump", ::Storm::Source::SSignature::d2lua_ov_13776, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.Sha1_Initialize", ::Storm::Source::SSignature::d2lua_ov_13777, "vp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.Sha1_Append", ::Storm::Source::SSignature::d2lua_ov_13778, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_StoreBigEndian64", ::Storm::Source::SSignature::d2lua_ov_13779, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SSignature.Unreferenced_00425ee0", ::Storm::Source::SSignature::d2lua_ov_13780, "vnp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.Sha1_Finalize", ::Storm::Source::SSignature::d2lua_ov_13781, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SSIGNATURE_RsaPowMod", ::Storm::Source::SSignature::d2lua_ov_13782, "ppppp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SSIGNATURE_RsaExportZeroPadded", ::Storm::Source::SSignature::d2lua_ov_13783, "pppn");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SSIGNATURE_RsaLoadComponent", ::Storm::Source::SSignature::d2lua_ov_13784, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SSignature.CryptRSA_Prepare", ::Storm::Source::SSignature::d2lua_ov_13785, "vppnpn");
-D2LUA_OV_CHECK("Storm.Source.SSignature.CryptRSA_Process", ::Storm::Source::SSignature::d2lua_ov_13786, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SHA1_Rotl", ::Storm::Source::SSignature::d2lua_ov_13771, "nnn");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SHA1_Round1", ::Storm::Source::SSignature::d2lua_ov_13772, "vnpnnpp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SHA1_Round2", ::Storm::Source::SSignature::d2lua_ov_13773, "vnpnnpp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SHA1_Round3", ::Storm::Source::SSignature::d2lua_ov_13774, "vnpnnpp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SHA1_Round4", ::Storm::Source::SSignature::d2lua_ov_13775, "vnpnnpp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.Unreferenced_00425830", ::Storm::Source::SSignature::d2lua_ov_13776, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.Sha1_Pump", ::Storm::Source::SSignature::d2lua_ov_13777, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.Sha1_Initialize", ::Storm::Source::SSignature::d2lua_ov_13778, "vp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.Sha1_Append", ::Storm::Source::SSignature::d2lua_ov_13779, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_StoreBigEndian64", ::Storm::Source::SSignature::d2lua_ov_13780, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SSignature.Unreferenced_00425ee0", ::Storm::Source::SSignature::d2lua_ov_13781, "vnp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.Sha1_Finalize", ::Storm::Source::SSignature::d2lua_ov_13782, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SSIGNATURE_RsaPowMod", ::Storm::Source::SSignature::d2lua_ov_13783, "ppppp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SSIGNATURE_RsaExportZeroPadded", ::Storm::Source::SSignature::d2lua_ov_13784, "pppn");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SSIGNATURE_RsaLoadComponent", ::Storm::Source::SSignature::d2lua_ov_13785, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SSignature.CryptRSA_Prepare", ::Storm::Source::SSignature::d2lua_ov_13786, "vppnpn");
+D2LUA_OV_CHECK("Storm.Source.SSignature.CryptRSA_Process", ::Storm::Source::SSignature::d2lua_ov_13787, "vppn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13770, "Storm.Source.SSignature.SHA1_Rotl", ::Storm::Source::SSignature::d2lua_ov_13770, 6, "nnn", ""),
-    D2LUA_OV(13771, "Storm.Source.SSignature.SHA1_Round1", ::Storm::Source::SSignature::d2lua_ov_13771, 6, "vnpnnpp", "uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(13772, "Storm.Source.SSignature.SHA1_Round2", ::Storm::Source::SSignature::d2lua_ov_13772, 6, "vnpnnpp", "uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(13773, "Storm.Source.SSignature.SHA1_Round3", ::Storm::Source::SSignature::d2lua_ov_13773, 6, "vnpnnpp", "uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(13774, "Storm.Source.SSignature.SHA1_Round4", ::Storm::Source::SSignature::d2lua_ov_13774, 6, "vnpnnpp", "uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(13775, "Storm.Source.SSignature.Unreferenced_00425830", ::Storm::Source::SSignature::d2lua_ov_13775, 6, "vpp", "uint32_t|uint8_t"),
-    D2LUA_OV(13776, "Storm.Source.SSignature.Sha1_Pump", ::Storm::Source::SSignature::d2lua_ov_13776, 6, "vpp", "uint32_t|uint8_t"),
-    D2LUA_OV(13777, "Storm.Source.SSignature.Sha1_Initialize", ::Storm::Source::SSignature::d2lua_ov_13777, 6, "vp", "D2Sha1ContextStrc"),
-    D2LUA_OV(13778, "Storm.Source.SSignature.Sha1_Append", ::Storm::Source::SSignature::d2lua_ov_13778, 6, "vppn", "D2Sha1ContextStrc|uint8_t"),
-    D2LUA_OV(13779, "Storm.Source.SSignature.SSIG_StoreBigEndian64", ::Storm::Source::SSignature::d2lua_ov_13779, 6, "vpn", "uint8_t"),
-    D2LUA_OV(13780, "Storm.Source.SSignature.Unreferenced_00425ee0", ::Storm::Source::SSignature::d2lua_ov_13780, 6, "vnp", "uint8_t"),
-    D2LUA_OV(13781, "Storm.Source.SSignature.Sha1_Finalize", ::Storm::Source::SSignature::d2lua_ov_13781, 6, "vpp", "D2Sha1ContextStrc|uint8_t"),
-    D2LUA_OV(13782, "Storm.Source.SSignature.SSIGNATURE_RsaPowMod", ::Storm::Source::SSignature::d2lua_ov_13782, 6, "ppppp", "BigData|BigData|BigData|BigData|BigData"),
-    D2LUA_OV(13783, "Storm.Source.SSignature.SSIGNATURE_RsaExportZeroPadded", ::Storm::Source::SSignature::d2lua_ov_13783, 6, "pppn", "void|BigData|uint8_t"),
-    D2LUA_OV(13784, "Storm.Source.SSignature.SSIGNATURE_RsaLoadComponent", ::Storm::Source::SSignature::d2lua_ov_13784, 6, "vppn", "BigData|void"),
-    D2LUA_OV(13785, "Storm.Source.SSignature.CryptRSA_Prepare", ::Storm::Source::SSignature::d2lua_ov_13785, 6, "vppnpn", "BigData|void|void"),
-    D2LUA_OV(13786, "Storm.Source.SSignature.CryptRSA_Process", ::Storm::Source::SSignature::d2lua_ov_13786, 6, "vppn", "BigData|uint8_t"),
+    D2LUA_OV(13771, "Storm.Source.SSignature.SHA1_Rotl", ::Storm::Source::SSignature::d2lua_ov_13771, 6, "nnn", ""),
+    D2LUA_OV(13772, "Storm.Source.SSignature.SHA1_Round1", ::Storm::Source::SSignature::d2lua_ov_13772, 6, "vnpnnpp", "uint32_t|uint32_t|uint32_t"),
+    D2LUA_OV(13773, "Storm.Source.SSignature.SHA1_Round2", ::Storm::Source::SSignature::d2lua_ov_13773, 6, "vnpnnpp", "uint32_t|uint32_t|uint32_t"),
+    D2LUA_OV(13774, "Storm.Source.SSignature.SHA1_Round3", ::Storm::Source::SSignature::d2lua_ov_13774, 6, "vnpnnpp", "uint32_t|uint32_t|uint32_t"),
+    D2LUA_OV(13775, "Storm.Source.SSignature.SHA1_Round4", ::Storm::Source::SSignature::d2lua_ov_13775, 6, "vnpnnpp", "uint32_t|uint32_t|uint32_t"),
+    D2LUA_OV(13776, "Storm.Source.SSignature.Unreferenced_00425830", ::Storm::Source::SSignature::d2lua_ov_13776, 6, "vpp", "uint32_t|uint8_t"),
+    D2LUA_OV(13777, "Storm.Source.SSignature.Sha1_Pump", ::Storm::Source::SSignature::d2lua_ov_13777, 6, "vpp", "uint32_t|uint8_t"),
+    D2LUA_OV(13778, "Storm.Source.SSignature.Sha1_Initialize", ::Storm::Source::SSignature::d2lua_ov_13778, 6, "vp", "D2Sha1ContextStrc"),
+    D2LUA_OV(13779, "Storm.Source.SSignature.Sha1_Append", ::Storm::Source::SSignature::d2lua_ov_13779, 6, "vppn", "D2Sha1ContextStrc|uint8_t"),
+    D2LUA_OV(13780, "Storm.Source.SSignature.SSIG_StoreBigEndian64", ::Storm::Source::SSignature::d2lua_ov_13780, 6, "vpn", "uint8_t"),
+    D2LUA_OV(13781, "Storm.Source.SSignature.Unreferenced_00425ee0", ::Storm::Source::SSignature::d2lua_ov_13781, 6, "vnp", "uint8_t"),
+    D2LUA_OV(13782, "Storm.Source.SSignature.Sha1_Finalize", ::Storm::Source::SSignature::d2lua_ov_13782, 6, "vpp", "D2Sha1ContextStrc|uint8_t"),
+    D2LUA_OV(13783, "Storm.Source.SSignature.SSIGNATURE_RsaPowMod", ::Storm::Source::SSignature::d2lua_ov_13783, 6, "ppppp", "BigData|BigData|BigData|BigData|BigData"),
+    D2LUA_OV(13784, "Storm.Source.SSignature.SSIGNATURE_RsaExportZeroPadded", ::Storm::Source::SSignature::d2lua_ov_13784, 6, "pppn", "void|BigData|uint8_t"),
+    D2LUA_OV(13785, "Storm.Source.SSignature.SSIGNATURE_RsaLoadComponent", ::Storm::Source::SSignature::d2lua_ov_13785, 6, "vppn", "BigData|void"),
+    D2LUA_OV(13786, "Storm.Source.SSignature.CryptRSA_Prepare", ::Storm::Source::SSignature::d2lua_ov_13786, 6, "vppnpn", "BigData|void|void"),
+    D2LUA_OV(13787, "Storm.Source.SSignature.CryptRSA_Process", ::Storm::Source::SSignature::d2lua_ov_13787, 6, "vppn", "BigData|uint8_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_Source_Crypt = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

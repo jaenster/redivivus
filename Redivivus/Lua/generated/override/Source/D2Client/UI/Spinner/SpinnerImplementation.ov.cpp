@@ -55,7 +55,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3429, "D2Client.UI.Spinner.SpinnerImplementation.OnRightArrow", ::D2Client::UI::Spinner::SpinnerImplementation::d2lua_ov_3429, 4, "npp", "SpinnerImplementation|D2UIMouseMsgStrc"),
     D2LUA_OV(3430, "D2Client.UI.Spinner.SpinnerImplementation.OnLeftArrow", ::D2Client::UI::Spinner::SpinnerImplementation::d2lua_ov_3430, 4, "npp", "SpinnerImplementation|D2UIMouseMsgStrc"),
     D2LUA_OV(3431, "D2Client.UI.Spinner.SpinnerImplementation.ScalarDeletingDestructor", ::D2Client::UI::Spinner::SpinnerImplementation::d2lua_ov_3431, 4, "ppn", "SpinnerImplementation|SpinnerImplementation"),
-    D2LUA_OV_REFUSED(14665, "D2Client.SpinnerImplementationClass.Constructor", nullptr, 4, "vpnnnp", 9),
+    D2LUA_OV_REFUSED(14666, "D2Client.SpinnerImplementationClass.Constructor", nullptr, 4, "vpnnnp", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Spinner_SpinnerImplementation = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
