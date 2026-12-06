@@ -347,60 +347,53 @@ BOOL __stdcall FOG_GetTxtLinkRecord(D2TxtLinkStrc * pTxtLink, int nRecordId, cha
 
 // 1.14d mac: 002f225c
 uint32_t __stdcall FOG_AddTxtLinkRecord(D2TxtLinkStrc * pTxtLink, uint32_t nItemCode) {
-    int nMidIndex;
-    int nLowIndex;
-    int nHighIndex;
-    uint32_t nNewRecordIndex;
-    uint32_t pMidItemCode;
     if (!pTxtLink) {
       ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x3d1);
       exit(-1);
     }
+
     if (pTxtLink->pTxtLinkNode) {
       ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x3d8);
       exit(-1);
     }
 
-    D2TxtLinkSub0x08Strc* pNewTxtLinkSub0x08;
     if (pTxtLink->nCapacity <= pTxtLink->nRecords) {
-      nLowIndex = pTxtLink->nCapacity + 0x40;
-      pNewTxtLinkSub0x08 = (D2TxtLinkSub0x08Strc*)D2_REALLOC_POOL_AT(nullptr, pTxtLink->pTxtLinkSub0x08, nLowIndex * sizeof(D2TxtLinkSub0x08Strc), ".\\Src\\Excel\\Excel.cpp", 0x3df);
+      int nNewCapacity = pTxtLink->nCapacity + 0x40;
+      D2TxtLinkSub0x08Strc* pNewTxtLinkSub0x08 = (D2TxtLinkSub0x08Strc*)D2_REALLOC_POOL_AT(nullptr, pTxtLink->pTxtLinkSub0x08, nNewCapacity * 8, ".\\Src\\Excel\\Excel.cpp", 0x3df);
       pTxtLink->pTxtLinkSub0x08 = pNewTxtLinkSub0x08;
-      memset(pNewTxtLinkSub0x08 + pTxtLink->nCapacity, 0, 0x40 * sizeof(D2TxtLinkSub0x08Strc));
-      pTxtLink->nCapacity = nLowIndex;
+      memset(pNewTxtLinkSub0x08 + pTxtLink->nCapacity, 0, 0x200);
+      pTxtLink->nCapacity = nNewCapacity;
     }
 
-    do {
-      nLowIndex = 0;
-      nHighIndex = pTxtLink->nRecords;
-      do {
-        while (true) {
-          if (nLowIndex >= nHighIndex) {
-            if (nLowIndex < pTxtLink->nRecords) {
-              memmove(pTxtLink->pTxtLinkSub0x08 + nLowIndex + 1, pTxtLink->pTxtLinkSub0x08 + nLowIndex, (pTxtLink->nRecords - nLowIndex) * sizeof(D2TxtLinkSub0x08Strc));
-            }
-
-            *(uint32_t*)pTxtLink->pTxtLinkSub0x08[nLowIndex].szItemCode = nItemCode;
-            pTxtLink->pTxtLinkSub0x08[nLowIndex].nRecords = pTxtLink->nRecords;
-            nNewRecordIndex = pTxtLink->pTxtLinkSub0x08[nLowIndex].nRecords;
-            pTxtLink->nRecords++;
-            return nNewRecordIndex;
+    while (true) {
+      int nLowIndex = 0;
+      int nHighIndex = pTxtLink->nRecords;
+      while (true) {
+        if (nLowIndex >= nHighIndex) {
+          if (nLowIndex < pTxtLink->nRecords) {
+            memmove(pTxtLink->pTxtLinkSub0x08 + nLowIndex + 1, pTxtLink->pTxtLinkSub0x08 + nLowIndex, (pTxtLink->nRecords - nLowIndex) * 8);
           }
 
-          nMidIndex = (nHighIndex - nLowIndex) / 2 + nLowIndex;
-          pMidItemCode = *(uint32_t*)pTxtLink->pTxtLinkSub0x08[nMidIndex].szItemCode;
-          if (nItemCode <= pMidItemCode) {
-            break;
-          }
-
-          nLowIndex = nMidIndex + 1;
+          *(uint32_t*)pTxtLink->pTxtLinkSub0x08[nLowIndex].szItemCode = nItemCode;
+          pTxtLink->pTxtLinkSub0x08[nLowIndex].nRecords = pTxtLink->nRecords;
+          uint32_t nNewRecordIndex = pTxtLink->pTxtLinkSub0x08[nLowIndex].nRecords;
+          pTxtLink->nRecords++;
+          return nNewRecordIndex;
         }
 
-        nHighIndex = nMidIndex;
-      } while (nItemCode < pMidItemCode);
+        int nMidIndex = (nHighIndex - nLowIndex) / 2 + nLowIndex;
+        uint32_t nMidItemCode = *(uint32_t*)pTxtLink->pTxtLinkSub0x08[nMidIndex].szItemCode;
+        if (nItemCode > nMidItemCode) {
+          nLowIndex = nMidIndex + 1;
+        } else if (nItemCode < nMidItemCode) {
+          nHighIndex = nMidIndex;
+        } else {
+          break;
+        }
+      }
 
       nItemCode++;
-    } while (true);
+    }
 }
 
 char * __fastcall FOG_GetRecordField(D2TxtLinkNodeStrc * pClientSideData, int nLinkIndex) {
