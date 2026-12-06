@@ -234,8 +234,9 @@ BOOL __stdcall D2GFX_GetFixAspect() {
     return bAspect;
 }
 
+// D2GFX_Initialize expands it on both builds; D2Client calls this out-of-line copy.
 // 1.14d mac: 002b4b51
-void __stdcall D2GFX_SetPerspectiveCapable(BOOL bResult) {
+D2_INLINE void __stdcall D2GFX_SetPerspectiveCapable(BOOL bResult) {
     if (eRendererMode < 4) {
       bResult = FALSE;
     }
@@ -390,30 +391,25 @@ BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2Rende
       D2Hell::FAULT_ShowFormattedErrorWithArgs(dwLastError);
       return 0;
     }
-    BOOL bIsExpansion;
 #else
-    WNDCLASSA wndClass;
     ghD2GFXInstance = hInstance;
     gpfnWndProc = pfWndProc;
+    WNDCLASSA wndClass;
+    wndClass.style = eRenderedMode == RENDERED_Unused5 ? CS_OWNDC : 0;
     wndClass.lpfnWndProc = pfWndProc;
     wndClass.cbClsExtra = 0;
-    wndClass.style = eRenderedMode == RENDERED_Unused5 ? 0x20 : 0;
     wndClass.cbWndExtra = 0;
     wndClass.hInstance = hInstance;
-    BOOL bIsExpansion = Fog::D2CheckExpansionGame();
-    /* UINT fuLoad for LoadImageA */ /* int cy for LoadImageA */ /* int cx for LoadImageA */ /* UINT type for LoadImageA */ /* LPCSTR name for LoadImageA */ /* HINSTANCE hInst for LoadImageA */ wndClass.hIcon = (HICON)LoadImageA(ghD2GFXInstance, bIsExpansion != 0 ? MAKEINTRESOURCEA(0x67) : MAKEINTRESOURCEA(0x66), 1, 0, 0, 0);
-    /* LPCSTR lpCursorName for LoadCursorA */ /* HINSTANCE hInstance for LoadCursorA */ wndClass.hCursor = LoadCursorA((HINSTANCE)0x0, MAKEINTRESOURCEA(0x7f00));
-    /* int i for GetStockObject */ wndClass.hbrBackground = (HBRUSH)GetStockObject(5);
-    /* WNDCLASSA * lpWndClass for RegisterClassA */ wndClass.lpszMenuName = (LPCSTR)0x0;
+    const int nIconId = Fog::D2CheckExpansionGame() ? 0x67 : 0x66;
+    wndClass.hIcon = (HICON)LoadImageA(ghD2GFXInstance, MAKEINTRESOURCEA(nIconId), IMAGE_ICON, 0, 0, 0);
+    wndClass.hCursor = LoadCursorA(nullptr, IDC_ARROW);
+    wndClass.hbrBackground = (HBRUSH)GetStockObject(NULL_BRUSH);
+    wndClass.lpszMenuName = nullptr;
     wndClass.lpszClassName = gpszWindowClassName;
-    uint16_t nAtom = RegisterClassA(&wndClass);
-    if (!nAtom) {
-      DWORD dwLastError;
-      dwLastError = GetLastError();
-      D2Hell::FAULT_ShowFormattedErrorWithArgs(dwLastError);
+    if (!RegisterClassA(&wndClass)) {
+      D2Hell::FAULT_ShowFormattedErrorWithArgs(GetLastError());
       return 0;
     }
-
 #endif
 
     D2GFX_SetupRenderFunctions();
@@ -428,8 +424,7 @@ BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2Rende
 
     RENDERER_CurrentRenderedFunctions = pRendererFns;
     pRendererFns->nfpSetOption(8, (uint32_t)(bWindowed == 1));
-    bIsExpansion = RENDERER_CurrentRenderedFunctions->nfpInitialize(hInstance);
-    if (!bIsExpansion) {
+    if (!RENDERER_CurrentRenderedFunctions->nfpInitialize(hInstance)) {
 #if D2_OS_MAC
       // 1.14d mac: 002b4975 reports nothing when the first initialise fails.
       return 0;
@@ -438,23 +433,18 @@ BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2Rende
       return 0;
 #endif
     }
-    if (eRendererMode < 4) {
-      D2GFXRenderedData.bPerspectiveCapable = 0;
+
+    D2GFX_SetPerspectiveCapable(D2GFXRenderedData.bPerspectiveCapable);
+    BOOL bResult = RENDERER_CurrentRenderedFunctions->nfpInitPerspective(&D2GFXRenderedData, &D2GfxHelperStrc_0072da60);
+    if (!bResult) {
+      if (!RENDERER_CurrentRenderedFunctions->nfpInitialize(hInstance)) {
+        Fog::Src::ErrorManager::FOG_ErrorHandler(ERROR_RegistryError, nullptr, 0, "%s", s_Error_1__Diablo_II_is_unable_to_p_0072daa8);
+      } else {
+        bResult = RENDERER_CurrentRenderedFunctions->nfpInitPerspective(&D2GFXRenderedData, &D2GfxHelperStrc_0072da60);
+      }
     }
 
-    bIsExpansion = RENDERER_CurrentRenderedFunctions->nfpInitPerspective(&D2GFXRenderedData, &D2GfxHelperStrc_0072da60);
-    if (bIsExpansion) {
-      return bIsExpansion;
-    }
-
-    bIsExpansion = RENDERER_CurrentRenderedFunctions->nfpInitialize(hInstance);
-    if (!bIsExpansion) {
-      Fog::Src::ErrorManager::FOG_ErrorHandler(ERROR_RegistryError, nullptr, 0, "%s", s_Error_1__Diablo_II_is_unable_to_p_0072daa8);
-      return 0;
-    }
-
-    bIsExpansion = RENDERER_CurrentRenderedFunctions->nfpInitPerspective(&D2GFXRenderedData, &D2GfxHelperStrc_0072da60);
-    return bIsExpansion;
+    return bResult;
 }
 
 void __stdcall RENDERER_TogglePerspective() {
