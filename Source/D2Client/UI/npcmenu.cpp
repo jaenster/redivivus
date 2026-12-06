@@ -6777,111 +6777,53 @@ int __stdcall NPCMENU_EnableKashyaHireOption() {
 // bAddTradeOption: 0 removes the trade option from the NPC's menu, nonzero inserts it (before the hire option).
 // 1.14d mac: 000c90fb
 static BOOL __stdcall NPCMENU_ConfigureMenuOption(BOOL bAddTradeOption, int32_t nNpcMenuOptionId) {
-    D2NpcMenuOptionFunc* pdwCallbackSlot;
-    int nOptionsCount;
-    D2NpcMenuOptionFunc* pnCallbackSlot;
-    int nOptionIdx;
-    D2NpcMenuOptionFunc* ppfnCallback;
-    uint16_t* pwStringIdSlot;
-    short int* pnOptionStringIdSlot;
-    BOOL bIsExpansion = Fog::D2CheckExpansionGame();
-    if (bIsExpansion) {
-      bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
-      if (bIsExpansion) {
-        if (bAddTradeOption) {
-          nOptionsCount = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount;
-          nOptionIdx = 0;
-          if (nOptionsCount > 0) {
-            ppfnCallback = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback;
-            do {
-              if (*ppfnCallback == NPCMENU_RequestMercResurrect) {
-                return 1;
-              }
+    if (!Fog::D2CheckExpansionGame() || !GAME::Game::CLIENT_CheckExpansion()) {
+      return 0;
+    }
 
-              nOptionIdx++;
-              ppfnCallback++;
-            } while (nOptionIdx < nOptionsCount);
-          }
-
-          nOptionIdx = 0;
-          if (nOptionsCount > 0) {
-            ppfnCallback = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback;
-            do {
-              if (*ppfnCallback == NPCMENU_BuildMercHireMenu) {
-                nOptionsCount--;
-                if (nOptionsCount >= nOptionIdx) {
-                  pwStringIdSlot = (uint16_t*)&NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[nOptionsCount + 1];
-                  pdwCallbackSlot = &NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[nOptionsCount + 1];
-                  nOptionsCount = nOptionsCount - nOptionIdx + 1;
-                  do {
-                    *pdwCallbackSlot = pdwCallbackSlot[-1];
-                    *pwStringIdSlot = pwStringIdSlot[-1];
-                    pdwCallbackSlot--;
-                    pwStringIdSlot--;
-                    nOptionsCount--;
-                  } while (nOptionsCount);
-                }
-
-                NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount++;
-                NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[nOptionIdx] = NPCMENU_RequestMercResurrect;
-                NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[nOptionIdx] = 0x1507;
-                return 1;
-              }
-
-              nOptionIdx++;
-              ppfnCallback++;
-            } while (nOptionIdx < nOptionsCount);
-          }
-
-          nOptionsCount--;
-          pwStringIdSlot = (uint16_t*)&NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[nOptionsCount + 1];
-          pdwCallbackSlot = &NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[nOptionsCount + 1];
-          for (nOptionIdx = 0; nOptionIdx < 1; nOptionIdx++) {
-            *pdwCallbackSlot = pdwCallbackSlot[-1];
-            *pwStringIdSlot = pwStringIdSlot[-1];
-            pdwCallbackSlot--;
-            pwStringIdSlot--;
-          }
-
-          NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount++;
-          NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[nOptionsCount] = NPCMENU_RequestMercResurrect;
-          NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[nOptionsCount] = 0x1507;
-        } else {
-          nOptionsCount = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount;
-          nOptionIdx = 0;
-          if (nOptionsCount > 0) {
-            ppfnCallback = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback;
-            do {
-              if (*ppfnCallback == NPCMENU_RequestMercResurrect) {
-                if (nOptionIdx < nOptionsCount - 1) {
-                  pnOptionStringIdSlot = &NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[nOptionIdx];
-                  pnCallbackSlot = &NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[nOptionIdx];
-                  do {
-                    *pnCallbackSlot = pnCallbackSlot[1];
-                    *pnOptionStringIdSlot = pnOptionStringIdSlot[1];
-                    nOptionIdx++;
-                    pnCallbackSlot++;
-                    pnOptionStringIdSlot++;
-                  } while (nOptionIdx < NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount - 1);
-                }
-
-                NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount--;
-                return 1;
-              }
-
-              nOptionIdx++;
-              ppfnCallback++;
-            } while (nOptionIdx < nOptionsCount);
-
-            return 1;
-          }
+    if (bAddTradeOption) {
+      for (int i = 0; i < NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount; i++) {
+        if (NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[i] == NPCMENU_RequestMercResurrect) {
+          return 1;
         }
+      }
 
+      for (int i = 0; i < NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount; i++) {
+        if (NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[i] == NPCMENU_BuildMercHireMenu) {
+          for (int j = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount - 1; j >= i; j--) {
+            NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[j + 1] = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[j];
+            NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[j + 1] = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[j];
+          }
+          NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount++;
+          NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[i] = NPCMENU_RequestMercResurrect;
+          NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[i] = 0x1507;
+          return 1;
+        }
+      }
+
+      int nPos = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount - 1;
+      for (int j = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount - 1; j >= nPos; j--) {
+        NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[j + 1] = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[j];
+        NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[j + 1] = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[j];
+      }
+      NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount++;
+      NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[nPos] = NPCMENU_RequestMercResurrect;
+      NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[nPos] = 0x1507;
+      return 1;
+    }
+
+    for (int i = 0; i < NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount; i++) {
+      if (NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[i] == NPCMENU_RequestMercResurrect) {
+        for (int j = i; j < NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount - 1; j++) {
+          NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[j] = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[j + 1];
+          NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[j] = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[j + 1];
+        }
+        NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount--;
         return 1;
       }
     }
 
-    return 0;
+    return 1;
 }
 
 // Warriv (monstats 155) menu row 13: adds option string 3382 (WarrivMenu1b, "Go East") with callback 004b5140.
