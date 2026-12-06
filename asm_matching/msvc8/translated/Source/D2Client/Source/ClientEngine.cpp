@@ -1799,11 +1799,12 @@ static void __stdcall CLIENT_MonsterAi_CorpseSeekerBehavior(uint32_t nTargetDist
     }
 
     __frame0.pCorpsePoint = 0;
+    __frame0.nClosestDist = 0;
     if (nTargetDistance > 7) {
-      __frame0.nClosestDist = 0;
       CLIENT_ForEachUnitInAdjacentRooms(pUnit, &__frame0.pCorpsePoint, &__frame0.nClosestDist, (fnRoomUnitScanCallback)CLIENT_FindNearbyCorpseCallback);
     }
 
+    D2SeedStrc* pSeed = &pUnit->sSeed;
     int* pnAiData = UNIT::Monster::MONSTER_GetAiDataPtr(pUnit);
     if (!pnAiData) {
       pnAiDelay = UNIT::Monster::GetMonsterAi(pUnit);
@@ -1814,39 +1815,39 @@ static void __stdcall CLIENT_MonsterAi_CorpseSeekerBehavior(uint32_t nTargetDist
       CLIENT_SendMonsterWanderMessage(pUnit);
       return;
     }
-    if (!__frame0.pCorpsePoint || nTargetDistance <= 7) {
+    if ((__frame0.pCorpsePoint && nTargetDistance > 7) || *pnAiData) {
       if (!*pnAiData) {
-        nResult = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-        if ((int)nResult < 0x4b) {
-          pnAiDelay = UNIT::Monster::GetMonsterAi(pUnit);
-          if (pnAiDelay) {
-            *pnAiDelay = 0x1e;
-          }
-
-          CLIENT_SendMonsterWanderMessage(pUnit);
-          return;
-        }
-
-        CLIENT_SendMonsterMoveToRandomNearbyPosMessage(5, 1, 0, pUnit);
+        CLIENT_SendMonsterMoveToUnitMessage(0, 6, pUnit, __frame0.pCorpsePoint);
+        *pnAiData = 1;
         return;
       }
-    } else if (!*pnAiData) {
-      CLIENT_SendMonsterMoveToUnitMessage(0, 6, pUnit, __frame0.pCorpsePoint);
-      *pnAiData = 1;
+
+      nResult = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100);
+      if ((int)nResult < 0x14) {
+        *pnAiData = 0;
+      }
+
+      pnAiDelay = UNIT::Monster::GetMonsterAi(pUnit);
+      if (pnAiDelay) {
+        *pnAiDelay = 0x20;
+      }
+
+      CLIENT_SendMonsterWanderMessage(pUnit);
       return;
     }
 
-    nResult = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-    if ((int)nResult < 0x14) {
-      *pnAiData = 0;
+    nResult = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100);
+    if ((int)nResult < 0x4b) {
+      pnAiDelay = UNIT::Monster::GetMonsterAi(pUnit);
+      if (pnAiDelay) {
+        *pnAiDelay = 0x1e;
+      }
+
+      CLIENT_SendMonsterWanderMessage(pUnit);
+      return;
     }
 
-    pnAiDelay = UNIT::Monster::GetMonsterAi(pUnit);
-    if (pnAiDelay) {
-      *pnAiDelay = 0x20;
-    }
-
-    CLIENT_SendMonsterWanderMessage(pUnit);
+    CLIENT_SendMonsterMoveToRandomNearbyPosMessage(5, 1, 0, pUnit);
     return;
 }
 
