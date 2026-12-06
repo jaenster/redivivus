@@ -240,7 +240,8 @@ static void __stdcall ITEM_ApplySocketableAndEquipStats(D2UnitStrc * pItem, D2Un
     }
 
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
-      D2UnitStrc* pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
+      D2InventoryStrc* pInventory = pUnit->pInventory;
+      D2UnitStrc* pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
       if (D2Common::Units::CanDualWield(pUnit)) {
         int32_t bDualWieldActive = 1;
         if (pEquippedWeapon && pItem != pEquippedWeapon && D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Weapon)) {
