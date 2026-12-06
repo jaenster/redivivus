@@ -2544,68 +2544,51 @@ void __fastcall CMONSTERS_SetSpawnerMonsterClass(D2GSPacketSrv0x98 * pPacket) {
 // Client-side monster animation tick / end-of-cycle event dispatcher. Fires MonsterMessage(9) when SplEndDeath is set and both target coords are zero at the end of the frame cycle. Then switches on mode (nParam+4): advances the frame, clears collision/size, sets a path-point flag, or resets size to 0x100 depending on mode 0-3.
 // 1.14d mac: 00119363
 uint32_t __fastcall CLIENT_UpdateMonsterAnimByMode(D2UnitStrc * pUnit, D2ClientMonAnimModeEntryStrc * pAnimModeEntry) {
-    uint32_t nResult;
-    int nClassId;
     if (!pUnit) {
       return 0;
     }
-    if (pUnit->eUnitType == UNIT_MONSTER) {
-      nClassId = pUnit->nClassId;
-      if (nClassId < 0) {
+    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
+      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(pUnit->nClassId);
+      if (!pMonStatsTxt) {
         return 0;
       }
-      if (nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-        return 0;
-      }
-      if (!(D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId)) {
-        return 0;
-      }
-
-      switch (D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].SplEndDeath) {
-        case '\x01':
-          {
-            if (pUnit->eAnimMode.ePlayerMode == Death) {
-              nResult = D2Common::Units::IsAtEndOfFrameCycle(pUnit);
-              if (nResult) {
-                D2ServerMessageHandleStrc nMsgOwnerGUID = {0};
-                MonsterMessage(9, pUnit, &nMsgOwnerGUID);
-              }
-            }
-
-            break;
+      switch (pMonStatsTxt->SplEndDeath) {
+        case 1:
+          if (pUnit->eAnimMode.ePlayerMode == Death && D2Common::Units::IsAtEndOfFrameCycle(pUnit)) {
+            D2ServerMessageHandleStrc tMessage;
+            memset(&tMessage, 0, sizeof(tMessage));
+            MonsterMessage(9, pUnit, &tMessage);
           }
+          break;
       }
     }
 
-    nResult = 0;
+    uint32_t nResult = 0;
     switch (pAnimModeEntry->nField4) {
+      case 0:
+        D2Common::Units::AdvanceAnimFrame(pUnit);
+        break;
       case 1:
         nResult = D2Common::Units::IsAtEndOfFrameCycle(pUnit);
-      if (!nResult) {
-        D2Common::Units::AdvanceAnimFrame(pUnit);
-        return 0;
-      }
-
-      break;
+        if (!nResult) {
+          D2Common::Units::AdvanceAnimFrame(pUnit);
+        }
+        break;
       case 2:
-        nResult = D2Common::Units::IsAtEndOfFrameCycle(pUnit);
-      if (nResult) {
+        if (!D2Common::Units::IsAtEndOfFrameCycle(pUnit)) {
+          D2Common::Units::AdvanceAnimFrame(pUnit);
+          break;
+        }
         pUnit->nGfxCurrentFrame = pUnit->nFrameCount - 0x100;
         pUnit->nAnimSpeed = 0;
         if (pUnit->eAnimMode.ePlayerMode == Death) {
           pUnit->eUnitFlags |= UNITFLAG_DRAWSHADOW;
-          return 0;
         }
-
-        return 0;
-      }
-
-      case 0:
-        D2Common::Units::AdvanceAnimFrame(pUnit);
-      return 0;
+        break;
       case 3:
         pUnit->nGfxCurrentFrame = 0x100;
-      pUnit->nAnimSpeed = 0;
+        pUnit->nAnimSpeed = 0;
+        break;
     }
 
     return nResult;
