@@ -44,6 +44,11 @@ static _RTL_CRITICAL_SECTION lpCriticalSection_0088caa8 = {}; D2_STATIC_GUARD(lp
 
 namespace D2Game::GAME::Task {
 
+// Whether the list at pHead is empty (its last node is the head itself). Unreferenced in 1.14d.
+BOOL __fastcall Unreferenced_005641d0(D2LinkNodeStrc * pHead) {
+    return pHead->pPrev == pHead;
+}
+
 // Returns the node before pHead (the list's last node), or NULL when the list is empty.
 // Unreferenced out-of-line copy at 005641f0; the queue readers expand it.
 D2_INLINE D2LinkNodeStrc * __fastcall LINKLIST_GetLast(D2LinkNodeStrc * pHead) {
@@ -432,6 +437,11 @@ void __stdcall TASK_FreeAllSlots() {
 
 void __fastcall TASK_Nop_Unref_00564940(D2UnitStrc * pItem) {
 
+}
+
+// Clears the dword at pValue; the first register argument is not read. Unreferenced in 1.14d.
+void __fastcall Unreferenced_00564950(void * pUnused, uint32_t * pValue) {
+    *pValue = 0;
 }
 
 // @sourcefile .\GAME\Task.cpp
