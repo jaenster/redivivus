@@ -134,7 +134,7 @@
 3	Source/D2MCPClient/Src/McpConnect.cpp
 5	Source/D2Multi/OOGUtilities.cpp
 9	Source/D2Multi/Src/ChatDlg.cpp
-3	Source/D2Multi/Src/ComCallback.cpp
+1	Source/D2Multi/Src/ComCallback.cpp
 1	Source/D2Net/Src/Client.cpp
 2	Source/D2OpenGL/Src/COGLAGPTextures.cpp
 6	Source/D2OpenGL/Src/oglBlocks.cpp
