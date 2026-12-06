@@ -79,11 +79,7 @@ __declspec(noinline) inline int32_t __fastcall TXT_MonStats_GetBaseId(D2UnitStrc
 
     int nClassId = pUnit->nClassId;
     D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
-    if (!pMonStatsTxt) {
-      return nClassId;
-    }
-
-    return (int)pMonStatsTxt->BaseId;
+    return !pMonStatsTxt ? nClassId : (int)pMonStatsTxt->BaseId;
 }
 
 // The parameter arrives in a whole register; typing it from the single byte the body reads made the decompiler splice the indeterminate upper bytes back in as an uninitialised local, which then indexed an array with garbage in its high bits.
