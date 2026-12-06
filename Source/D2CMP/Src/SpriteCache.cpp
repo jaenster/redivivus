@@ -508,109 +508,76 @@ static D2CelFileCacheEntryStrc * __stdcall SPRITECACHE_LoadDCC(char * szText, ch
     // Static local variables (originally global data)
     static uint32_t gdwSpriteCacheThreshold[16384] = {}; D2_STATIC_GUARD(gdwSpriteCacheThreshold, "D2CMP::SRC::SpriteCache::SPRITECACHE_LoadDCC::gdwSpriteCacheThreshold");
 
-    // Frame slots -32..-4 are ONE object: &nFileVersion is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint32_t nFileVersion;
-      uint32_t nPaletteIndex;
-      uint32_t nDirCount;
-      uint32_t nFrameType;
-      uint32_t pFrameData;
-      uint32_t nFrameCount;
-      uint32_t nHeaderFlags;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 28, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    D2LRUCacheNodeStrc* ppLruSlot;
-    int iVar1;
-    DWORD nLastPaletteEntry;
-    uint32_t nFrameIdx;
-    D2CelFileCacheEntryStrc* pCacheEntry;
-    char cFilenameChar;
+    D2CelFileCacheEntryStrc* pCacheEntry = nullptr;
     *szText = '\0';
-    BOOL bSuccess = SPRITECACHE_FindOrLoad(szCelName, pGfxData);
-    if (!bSuccess) {
+    if (!SPRITECACHE_FindOrLoad(szCelName, pGfxData)) {
       return nullptr;
     }
 
-    D2CelDataHashEntryStrc* nCelHashEntry = CelDataHash::CELDATAHASH_FindByFilename(&gaCelDataHashTable, szCelName);
-    if (nCelHashEntry) {
-      LRUCache::LRUCACHE_MoveToFront(&gCelDataCacheLru, (D2LRUCacheNodeStrc*)nCelHashEntry->pData);
-      pCacheEntry = *(D2CelFileCacheEntryStrc**)nCelHashEntry->pData;
+    D2CelDataHashEntryStrc* pHashEntry = CelDataHash::CELDATAHASH_FindByFilename(&gaCelDataHashTable, szCelName);
+    if (pHashEntry) {
+      LRUCache::LRUCACHE_MoveToFront(&gCelDataCacheLru, (D2LRUCacheNodeStrc*)pHashEntry->pData);
+      pCacheEntry = *(D2CelFileCacheEntryStrc**)pHashEntry->pData;
     } else {
-      D2CelDataHashEntryStrc* pNewHashEntry;
-      bSuccess = SPRITECACHE_LoadDC6(szCelName, pGfxData, szText);
-      if (!bSuccess) {
+      if (!SPRITECACHE_LoadDC6(szCelName, pGfxData, szText)) {
         return nullptr;
       }
 
-      pNewHashEntry = CelDataHash::CELDATAHASH_AllocEntry((D2PoolManagerStrc*)gCelDataCacheLru.pAllocator, &gaCelDataHashTable, nullptr, szCelName);
-      if (!pNewHashEntry) {
+      pHashEntry = CelDataHash::CELDATAHASH_AllocEntry((D2PoolManagerStrc*)gCelDataCacheLru.pAllocator, &gaCelDataHashTable, nullptr, szCelName);
+      if (!pHashEntry) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x413);
         exit(-1);
       }
 
-      ppLruSlot = LRUCache::LRUCACHE_GetOrAlloc(&gCelDataCacheLru, sizeof(D2CelFileCacheEntryStrc), pNewHashEntry);
-      pNewHashEntry->pData = ppLruSlot;
-      if (!ppLruSlot) {
+      pHashEntry->pData = LRUCache::LRUCACHE_GetOrAlloc(&gCelDataCacheLru, sizeof(D2CelFileCacheEntryStrc), pHashEntry);
+      if (!pHashEntry->pData) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x418);
         exit(-1);
       }
 
-      pCacheEntry = (D2CelFileCacheEntryStrc*)ppLruSlot->pBuf;
+      pCacheEntry = *(D2CelFileCacheEntryStrc**)pHashEntry->pData;
       memset(pCacheEntry, 0, sizeof(*pCacheEntry));
-      char* pszCelNameDst = pCacheEntry->szCelName;
-      do {
-        cFilenameChar = *szCelName;
-        *pszCelNameDst = cFilenameChar;
-        pszCelNameDst++;
-        szCelName++;
-      } while (cFilenameChar != '\0');
-
+      strcpy(pCacheEntry->szCelName, szCelName);
       if (pGfxData->dwRenderFlags & 1) {
-        iVar1 = Codec::CODEC_LoadPaletteFromFile(szText, pCacheEntry);
-        if (!iVar1) {
+        if (!Codec::CODEC_LoadPaletteFromFile(szText, pCacheEntry)) {
           pCacheEntry->byCacheFlags |= 1;
         }
       } else {
         Fog::Source::SFile::ARCHIVE_OpenD2FileWrap(szText, (D2MPQFileStrc**)&szText);
-        if (!szText) {
-          pCacheEntry->byCacheFlags |= 1;
-        } else {
-          __frame0.nFileVersion = 0;
-          __frame0.nPaletteIndex = 0;
-          __frame0.nDirCount = 0;
-          __frame0.nFrameType = 0;
-          __frame0.pFrameData = 0;
-          __frame0.nFrameCount = 0;
-          __frame0.nHeaderFlags = 0;
-          Fog::Source::SFile::ERRORMANAGER_FReadFile((D2MPQFileStrc*)szText, &__frame0.nFileVersion, 0x18, nullptr, (LPOVERLAPPED)0x0, nullptr, 0);
-          nLastPaletteEntry = Fog::Source::SFile::ERRORMANAGER_FGetFileSize((D2MPQFileStrc*)szText, (LPDWORD)0x0);
-          pCacheEntry->nFramesPerDirection = __frame0.nFrameCount;
-          pCacheEntry->dwFlags = __frame0.nPaletteIndex;
-          pCacheEntry->dwVersion = __frame0.nFileVersion;
-          pCacheEntry->nDirections = __frame0.pFrameData;
-          pCacheEntry->dwEncoding = __frame0.nDirCount;
-          if (__frame0.nFrameCount * __frame0.pFrameData >= 0x4000) {
+        if (szText) {
+          uint32_t aHeader[7];
+          memset(aHeader, 0, sizeof(aHeader));
+          Fog::Source::SFile::ERRORMANAGER_FReadFile((D2MPQFileStrc*)szText, aHeader, 0x18, nullptr, nullptr, nullptr, 0);
+          uint32_t nFileSize = Fog::Source::SFile::ERRORMANAGER_FGetFileSize((D2MPQFileStrc*)szText, nullptr);
+          pCacheEntry->nDirections = aHeader[4];
+          pCacheEntry->nFramesPerDirection = aHeader[5];
+          pCacheEntry->dwFlags = aHeader[1];
+          pCacheEntry->dwVersion = aHeader[0];
+          pCacheEntry->dwEncoding = aHeader[2];
+          uint32_t nTotalFrames = pCacheEntry->nFramesPerDirection * pCacheEntry->nDirections;
+          if (nTotalFrames >= 0x4000) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x444);
             exit(-1);
           }
 
-          Fog::Source::SFile::ERRORMANAGER_FReadFile((D2MPQFileStrc*)szText, gdwSpriteCacheThreshold, __frame0.nFrameCount * __frame0.pFrameData * 4, nullptr, (LPOVERLAPPED)0x0, nullptr, 0);
+          Fog::Source::SFile::ERRORMANAGER_FReadFile((D2MPQFileStrc*)szText, gdwSpriteCacheThreshold, nTotalFrames * sizeof(uint32_t), nullptr, nullptr, nullptr, 0);
           Fog::Source::SFile::ERRORMANAGER_FCloseFile((D2MPQFileStrc*)szText);
           if (pCacheEntry->nDirections >= 0x21) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x449);
             exit(-1);
           }
 
-          for (nFrameIdx = 0; nFrameIdx < pCacheEntry->nDirections; nFrameIdx++) {
-            pCacheEntry->adwDirectionOffsets[nFrameIdx] = gdwSpriteCacheThreshold[pCacheEntry->nFramesPerDirection * nFrameIdx];
+          for (uint32_t nDirection = 0; nDirection < pCacheEntry->nDirections; nDirection++) {
+            pCacheEntry->adwDirectionOffsets[nDirection] = gdwSpriteCacheThreshold[nDirection * pCacheEntry->nFramesPerDirection];
           }
 
-          pCacheEntry->adwDirectionOffsets[pCacheEntry->nDirections] = nLastPaletteEntry;
+          pCacheEntry->adwDirectionOffsets[pCacheEntry->nDirections] = nFileSize;
+        } else {
+          pCacheEntry->byCacheFlags |= 1;
         }
       }
     }
+
     if (!pCacheEntry) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45c);
       exit(-1);
