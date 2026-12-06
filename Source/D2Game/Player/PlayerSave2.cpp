@@ -1125,7 +1125,14 @@ D2UnitStrc * __fastcall LoadMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Merc
       return nullptr;
     }
 
-    D2MercSaveDataStrc sMercSave = *pMercSaveData;
+    // The original copies the record into a dword buffer (Mac 0020ccff: SMemCopy(&saveBuf, pMercSaveData, 0x20)):
+    // VC8 then reads wHirelingId with one movzx, where a struct copy makes it load the dword at +8 and shift.
+    union {
+      uint32_t aDwords[sizeof(D2MercSaveDataStrc) / sizeof(uint32_t)];
+      D2MercSaveDataStrc sRecord;
+    } uMercSave;
+    memcpy(uMercSave.aDwords, pMercSaveData, sizeof(uMercSave.aDwords));
+    D2MercSaveDataStrc& sMercSave = uMercSave.sRecord;
     D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, sMercSave.wHirelingId, 1);
     if (!pHirelingTxt) {
       return nullptr;
