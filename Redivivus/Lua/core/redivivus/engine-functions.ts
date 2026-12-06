@@ -5125,7 +5125,7 @@ export interface NS_D2Client_Warden<T extends Tier> {
     readonly "WARDEN_SetGlobalFlag": EngineFunction<(this: void, dwParam: number) => void>;
     readonly "WARDEN_Tick": EngineFunction<(this: void, dwTickArg: number) => void>;
     readonly "WARDEN_UnloadActiveModule": EngineFunction<(this: void) => void>;
-    readonly "WARDEN_VerifyModuleSignature": EngineFunction<(this: void, nKeySize: number, szModuleName: P<T, "char"> | undefined, pData: P<T, "uint8_t"> | undefined, pModulus: P<T, "void"> | undefined, pExponent: P<T, "void"> | undefined, nExponentLen: number, nSigDataLen: number, nTotalLen: number) => number>;
+    readonly "WARDEN_VerifyModuleSignature": EngineFunction<(this: void, nTotalLen: number, szModuleName: P<T, "char"> | undefined, pData: P<T, "uint8_t"> | undefined, pModulus: P<T, "void"> | undefined, pExponent: P<T, "void"> | undefined, nExponentLen: number, nSigDataLen: number, nKeySize: number) => number>;
 }
 export interface NS_D2Client_WardenClient<T extends Tier> {
     readonly "AllocateMemory": EngineFunction<(this: void, self: P<T, "WardenClient">, nSize: number) => P<T, "void"> | undefined>;
