@@ -122,28 +122,22 @@ void __stdcall MONSTERTBLS_AllocateTransformArrays(int32_t nMonStatsSize) {
 }
 
 void __stdcall MONSTERTBLS_FreeTransformArrays() {
-    int nEntryOffset;
-    D2MonStatsTxt* pMonStats;
-    short int sBaseId;
-    short int sNextInClass;
-    short int nMonIdx = 0;
-    for (nEntryOffset = 0; nEntryOffset < sgtDataTable.nTxtMonStatsSize; nEntryOffset = (int)nMonIdx) {
-      int nClassIdx;
-      nClassIdx = 0;
-      pMonStats = sgtDataTable.pTxtMonStats;
-      sNextInClass = sgtDataTable.pTxtMonStats[nEntryOffset].BaseId;
+    for (short int nMonIdx = 0; nMonIdx < sgtDataTable.nTxtMonStatsSize; nMonIdx++) {
+      D2MonStatsTxt* pMonStats = sgtDataTable.pTxtMonStats;
+      short int nClassMember = pMonStats[nMonIdx].BaseId;
+      int nChainId = 0;
+      short int nNextInClass;
       do {
-        if (sNextInClass == nMonIdx) {
-          pMonStats[nEntryOffset].nChainId = (uint8_t)nClassIdx;
+        if (nClassMember == nMonIdx) {
+          pMonStats[nMonIdx].nChainId = (uint8_t)nChainId;
           pMonStats = sgtDataTable.pTxtMonStats;
         }
 
-        sBaseId = pMonStats[sNextInClass].NextInClass;
-        nClassIdx++;
-      } while (sNextInClass != sBaseId && nClassIdx <= 0xff && (sNextInClass = sBaseId , sBaseId >= 0));
+        nNextInClass = pMonStats[nClassMember].NextInClass;
+        nChainId++;
+      } while (nClassMember != nNextInClass && nChainId <= 0xff && (nClassMember = nNextInClass, nNextInClass >= 0));
 
-      nMonIdx++;
-      pMonStats[nEntryOffset].nMaxChainId = (uint8_t)nClassIdx;
+      pMonStats[nMonIdx].nMaxChainId = (uint8_t)nChainId;
     }
 }
 

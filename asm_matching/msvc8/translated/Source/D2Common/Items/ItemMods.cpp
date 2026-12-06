@@ -918,91 +918,54 @@ int32_t __fastcall PropertyFunc_AllSkills(int32_t nType, D2UnitStrc * pUnit, D2U
 // - Packed value encodes all 3 fields into one stat
 // 1.14d mac: 0016f106
 int32_t __fastcall PropertyFunc_Charges(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
-    int32_t nReqLevel;
-    int32_t nItemLevel;
-    int nClampedSkillLevel;
-    int nSkillLevel;
-    int nChargesDiv8;
-    bool bSignedLessOrEqual;
     if (!pProperty) {
       return 0;
     }
 
-    int32_t eSkill;
-    eSkill = pProperty->fparam;
+    int32_t eSkill = pProperty->fparam;
     if (eSkill < 0 || eSkill >= Items::sgptDataTable->nTxtSkillsCount || !(Items::sgptDataTable->pTxtSkills + eSkill)) {
       return 0;
     }
 
-    int nChargeSkillLevel;
-    nChargeSkillLevel = pProperty->fmax;
-    if (!nChargeSkillLevel) {
-      nReqLevel = Skills::TXT_Skills_GetReqLevel(eSkill);
-      nItemLevel = Items::ITEM_GetItemData_nItemLevel(pItemUnit);
-      nSkillLevel = (nItemLevel - nReqLevel) / 4;
-      nChargeSkillLevel = nSkillLevel + 1;
-      nClampedSkillLevel = nChargeSkillLevel;
-      if (nChargeSkillLevel <= 1) {
-        nClampedSkillLevel = 1;
-      }
-
-      nReqLevel = Skills::SKILL_GetMaxLevelForSkill(eSkill);
-      if (nClampedSkillLevel < nReqLevel) {
-        bSignedLessOrEqual = nChargeSkillLevel <= 1;
-        if (bSignedLessOrEqual) {
-          nChargeSkillLevel = 1;
-        }
-      } else {
-        nChargeSkillLevel = Skills::SKILL_GetMaxLevelForSkill(eSkill);
-      }
-    } else if (nChargeSkillLevel < 0) {
-      nReqLevel = Skills::TXT_Skills_GetReqLevel(eSkill);
-      nSkillLevel = 99 - nReqLevel;
-      if (nSkillLevel < 1) {
-        nSkillLevel = 1;
-      }
-
-      nSkillLevel = -(nSkillLevel / nChargeSkillLevel);
-      if (nSkillLevel < 1) {
-        nSkillLevel = 1;
-      }
-
-      nItemLevel = Items::ITEM_GetItemData_nItemLevel(pItemUnit);
-      nSkillLevel = (nItemLevel - nReqLevel) / nSkillLevel;
-      nChargeSkillLevel = nSkillLevel;
-      bSignedLessOrEqual = nSkillLevel <= 0;
-      if (bSignedLessOrEqual) {
-        nChargeSkillLevel = 1;
-      }
-    }
-
-    nSkillLevel = pProperty->fmin;
+    int nSkillLevel = pProperty->fmax;
     if (!nSkillLevel) {
-      nSkillLevel = 5;
-      goto add_charged_skill_stat;
-    }
-    if (nSkillLevel < 0) {
-      nClampedSkillLevel = -nSkillLevel * nChargeSkillLevel;
-      nSkillLevel = -nSkillLevel + nClampedSkillLevel / 8;
-    }
-    if (nSkillLevel > 1) {
-      if (nSkillLevel >= 0xff) {
-        nSkillLevel = 0xff;
-        goto add_charged_skill_stat;
+      int nReqLevel = Skills::TXT_Skills_GetReqLevel(eSkill);
+      nSkillLevel = (Items::ITEM_GetItemData_nItemLevel(pItemUnit) - nReqLevel) / 4 + 1;
+      nSkillLevel = (nSkillLevel > 1 ? nSkillLevel : 1) < Skills::SKILL_GetMaxLevelForSkill(eSkill) ? (nSkillLevel > 1 ? nSkillLevel : 1) : Skills::SKILL_GetMaxLevelForSkill(eSkill);
+    } else if (nSkillLevel < 0) {
+      int nReqLevel = Skills::TXT_Skills_GetReqLevel(eSkill);
+      int nLevelsPerSkillLevel = 99 - nReqLevel;
+      if (nLevelsPerSkillLevel < 1) {
+        nLevelsPerSkillLevel = 1;
       }
-      if (nSkillLevel > 1) {
-        goto add_charged_skill_stat;
+
+      nLevelsPerSkillLevel = -(nLevelsPerSkillLevel / nSkillLevel);
+      if (nLevelsPerSkillLevel < 1) {
+        nLevelsPerSkillLevel = 1;
+      }
+
+      nSkillLevel = (Items::ITEM_GetItemData_nItemLevel(pItemUnit) - nReqLevel) / nLevelsPerSkillLevel;
+      if (nSkillLevel < 1) {
+        nSkillLevel = 1;
       }
     }
 
-    nSkillLevel = 1;
-    add_charged_skill_stat:
-    nChargesDiv8 = nSkillLevel / 8;
-    D2SeedStrc* pSeed = Items::GetItemSeed(pItemUnit);
-    uint32_t nRandChargeOffset = Seed::RANDOM_RandomNumberSelector(pSeed, nSkillLevel - nChargesDiv8);
+    int nMaxCharges = pProperty->fmin;
+    if (!nMaxCharges) {
+      nMaxCharges = 5;
+    } else {
+      if (nMaxCharges < 0) {
+        nMaxCharges = -nMaxCharges;
+        nMaxCharges += nMaxCharges * nSkillLevel / 8;
+      }
+
+      nMaxCharges = (nMaxCharges > 1 ? nMaxCharges : 1) < 0xff ? (nMaxCharges > 1 ? nMaxCharges : 1) : 0xff;
+    }
+
+    int nMinCharges = nMaxCharges / 8;
+    int nCharges = Seed::RANDOM_RandomNumberSelector(Items::GetItemSeed(pItemUnit), nMaxCharges - nMinCharges) + 1 + nMinCharges;
     D2StatListExStrc* pStatsEx = ITEMMOD_GetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
-    nClampedSkillLevel = eSkill << D2_SHIFT_COUNT(Items::sgptDataTable->nChargedSkillLevelBits);
-    Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, eStatCode, (nRandChargeOffset + 1 + nChargesDiv8 & 0xff) + nSkillLevel * 0x100, (uint32_t)((uint32_t)(uint16_t)(short int)((uint32_t)nClampedSkillLevel >> 0x10) << 16 | (uint32_t)(uint16_t)((short int)nClampedSkillLevel + ((uint16_t)Items::sgptDataTable->dwChargedSkillLevelMask & (uint16_t)nChargeSkillLevel))));
+    Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, eStatCode, (nCharges & 0xff) + (nMaxCharges << 8), (uint16_t)((eSkill << D2_SHIFT_COUNT(Items::sgptDataTable->nChargedSkillLevelBits)) + (Items::sgptDataTable->dwChargedSkillLevelMask & nSkillLevel)));
     return 1;
 }
 
@@ -2074,11 +2037,6 @@ uint32_t __fastcall ITEMPROP_SetSockets(uint32_t dwParam1, D2UnitStrc * pUnit, D
 // Item-property applier for "skill charges" / charged-skill modifiers (the prop pointed to by nParam1 holds skill id at +4, charge spec at +8, level spec at +0xc). Validates pUnit2 is an item and the skill id is valid. Resolves the granted skill level: explicit value, or derived from (item level - skill req level)/4 +1 (clamped to 1..skill max level), or a negative spec meaning a per-level scaling. Resolves the max charge count (explicit, default 5, or per-skill-level computed), clamped to 1..0xff. Rolls a random initial current-charge count from the item seed (RANDOM_RandomNumberSelector). Then adds the charges stat onto the item's stat list (ITEMMOD_GetOrCreateStatList + D2AddStatToStatsListEx), packing current/max charges and the skill id+level into the stat value/param using the itemstatcost shift fields. Returns the max charge count (0 on validation failure).
 // 1.14d mac: 0016cfae
 uint32_t __fastcall ITEMPROP_AddSkillCharges(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
-    int32_t nReqLevel;
-    int32_t nItemLevel;
-    int nSkillLvlClamped;
-    int nSkillLevel;
-    bool bSignedLessOrEqual;
     if (!pProperty) {
       return 0;
     }
@@ -2086,89 +2044,54 @@ uint32_t __fastcall ITEMPROP_AddSkillCharges(uint32_t nType, D2UnitStrc * pUnit,
       return 0;
     }
 
-    eD2Skills eSkill;
-    eSkill = pProperty->fparam;
+    eD2Skills eSkill = pProperty->fparam;
     if ((int)eSkill < 0 || (int)eSkill >= Items::sgptDataTable->nTxtSkillsCount) {
       return 0;
     }
-
-    D2SkillsTxt* pSkillsTxt;
-    pSkillsTxt = Skills::TXT_Skills_GetLine(eSkill);
-    if (!pSkillsTxt) {
+    if (!Skills::TXT_Skills_GetLine(eSkill)) {
       return 0;
     }
 
-    int nComputedSkillLevel;
-    nComputedSkillLevel = pProperty->fmax;
-    if (!nComputedSkillLevel) {
-      nReqLevel = Skills::TXT_Skills_GetReqLevel(eSkill);
-      nItemLevel = Items::ITEM_GetItemData_nItemLevel(pUnit2);
-      nSkillLevel = (nItemLevel - nReqLevel) / 4;
-      nComputedSkillLevel = nSkillLevel + 1;
-      nSkillLvlClamped = nComputedSkillLevel;
-      if (nComputedSkillLevel <= 1) {
-        nSkillLvlClamped = 1;
+    int nSkillLevel = pProperty->fmax;
+    if (!nSkillLevel) {
+      int nReqLevel = Skills::TXT_Skills_GetReqLevel(eSkill);
+      nSkillLevel = (Items::ITEM_GetItemData_nItemLevel(pUnit2) - nReqLevel) / 4 + 1;
+      nSkillLevel = (nSkillLevel > 1 ? nSkillLevel : 1) < Skills::SKILL_GetMaxLevelForSkill(eSkill) ? (nSkillLevel > 1 ? nSkillLevel : 1) : Skills::SKILL_GetMaxLevelForSkill(eSkill);
+    } else if (nSkillLevel < 0) {
+      int nReqLevel = Skills::TXT_Skills_GetReqLevel(eSkill);
+      int nLevelsPerSkillLevel = 99 - nReqLevel;
+      if (nLevelsPerSkillLevel < 1) {
+        nLevelsPerSkillLevel = 1;
       }
 
-      nReqLevel = Skills::SKILL_GetMaxLevelForSkill(eSkill);
-      if (nSkillLvlClamped < nReqLevel) {
-        bSignedLessOrEqual = nComputedSkillLevel <= 1;
-        if (bSignedLessOrEqual) {
-          nComputedSkillLevel = 1;
-        }
-      } else {
-        nComputedSkillLevel = Skills::SKILL_GetMaxLevelForSkill(eSkill);
+      nLevelsPerSkillLevel = -(nLevelsPerSkillLevel / nSkillLevel);
+      if (nLevelsPerSkillLevel < 1) {
+        nLevelsPerSkillLevel = 1;
       }
-    } else if (nComputedSkillLevel < 0) {
-      nReqLevel = Skills::TXT_Skills_GetReqLevel(eSkill);
-      nSkillLevel = 99 - nReqLevel;
+
+      nSkillLevel = (Items::ITEM_GetItemData_nItemLevel(pUnit2) - nReqLevel) / nLevelsPerSkillLevel;
       if (nSkillLevel < 1) {
         nSkillLevel = 1;
       }
-
-      nSkillLevel = -(nSkillLevel / nComputedSkillLevel);
-      if (nSkillLevel < 1) {
-        nSkillLevel = 1;
-      }
-
-      nItemLevel = Items::ITEM_GetItemData_nItemLevel(pUnit2);
-      nSkillLevel = (nItemLevel - nReqLevel) / nSkillLevel;
-      nComputedSkillLevel = nSkillLevel;
-      bSignedLessOrEqual = nSkillLevel <= 0;
-      if (bSignedLessOrEqual) {
-        nComputedSkillLevel = 1;
-      }
     }
 
-    uint32_t nMaxChargeCount;
-    nMaxChargeCount = pProperty->fmin;
-    if (!nMaxChargeCount) {
-      nMaxChargeCount = 5;
-      goto add_charged_skill_stat;
-    }
-    if ((int)nMaxChargeCount < 0) {
-      nSkillLevel = -nMaxChargeCount * nComputedSkillLevel;
-      nMaxChargeCount = -nMaxChargeCount + nSkillLevel / 8;
-    }
-    if ((int)nMaxChargeCount > 1) {
-      if ((int)nMaxChargeCount >= 0xff) {
-        nMaxChargeCount = 0xff;
-        goto add_charged_skill_stat;
+    int nMaxCharges = pProperty->fmin;
+    if (!nMaxCharges) {
+      nMaxCharges = 5;
+    } else {
+      if (nMaxCharges < 0) {
+        nMaxCharges = -nMaxCharges;
+        nMaxCharges += nMaxCharges * nSkillLevel / 8;
       }
-      if ((int)nMaxChargeCount > 1) {
-        goto add_charged_skill_stat;
-      }
+
+      nMaxCharges = (nMaxCharges > 1 ? nMaxCharges : 1) < 0xff ? (nMaxCharges > 1 ? nMaxCharges : 1) : 0xff;
     }
 
-    nMaxChargeCount = 1;
-    add_charged_skill_stat:
-    nSkillLvlClamped = (int)nMaxChargeCount / 8;
-    D2SeedStrc* pItemSeed = Items::GetItemSeed(pUnit2);
-    uint32_t nRolledInitCharges = Seed::RANDOM_RandomNumberSelector(pItemSeed, nMaxChargeCount - nSkillLvlClamped);
+    int nMinCharges = nMaxCharges / 8;
+    int nCharges = Seed::RANDOM_RandomNumberSelector(Items::GetItemSeed(pUnit2), nMaxCharges - nMinCharges) + 1 + nMinCharges;
     D2StatListExStrc* pStatsEx = ITEMMOD_GetOrCreateStatList(pUnit, pUnit2, nState, dwFlags);
-    nSkillLevel = eSkill << D2_SHIFT_COUNT(Items::sgptDataTable->nChargedSkillLevelBits);
-    Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, (int)(short int)nStatId, (nRolledInitCharges + 1 + nSkillLvlClamped & 0xff) + (nMaxChargeCount << 8), (uint32_t)((uint32_t)(uint16_t)(short int)((uint32_t)nSkillLevel >> 0x10) << 16 | (uint32_t)(uint16_t)((short int)nSkillLevel + ((uint16_t)Items::sgptDataTable->dwChargedSkillLevelMask & (uint16_t)nComputedSkillLevel))));
-    return nMaxChargeCount;
+    Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, (eD2UnitStat)(short int)nStatId, (nCharges & 0xff) + (nMaxCharges << 8), (uint16_t)((eSkill << D2_SHIFT_COUNT(Items::sgptDataTable->nChargedSkillLevelBits)) + (Items::sgptDataTable->dwChargedSkillLevelMask & nSkillLevel)));
+    return nMaxCharges;
 }
 
 // Adds a timed (duration-encoded) stat to an item's stat list. Validates the stat ID, clamps min/max duration values to [0, 0x3FF], rolls the charge count from the prop entry (clamped to [0,3]), packs duration and count into a combined value, then writes it via D2AddStatToStatsListEx. Used for item properties that carry a duration component (e.g. timed skill charges). Returns the clamped max timer value on success, 0 on failure.

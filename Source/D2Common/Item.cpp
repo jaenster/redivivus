@@ -148,62 +148,50 @@ BOOL __fastcall ITEM_UpdateSetItemStates(D2UnitStrc * pUnit, uint32_t nEquippedM
 // Manages a set-bonus stat list on pUnit for the set item pUnit2. nMode=0: allocate (if needed) and apply ITEMMOD_ApplySetBonuses into one of 6 gaSetItemBonusStates slots. nMode=1: locate and free the matching stat list. Guards against applying bonuses to items that are themselves magic-or-better quality.
 // 1.14d mac: 0017b529
 BOOL __fastcall ITEM_ManageSetBonusStatList(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nMode) {
-    D2StatListExStrc* pStatList;
-    int nExistingSetId;
-    eD2States eState;
-    if (!(nMode <= 1 && pUnit && (pUnit2 ? pUnit2->eUnitType : UNIT_COUNT) == UNIT_ITEM)) {
+    if (nMode > 1) {
+      return 0;
+    }
+    if (!pUnit) {
+      return 0;
+    }
+    if (!pUnit2 || pUnit2->eUnitType != UNIT_ITEM) {
+      return 0;
+    }
+    if (ITEMS::Items::GetItemQuality(pUnit2) != 5) {
+      return 0;
+    }
+    if (pUnit->eUnitType == UNIT_ITEM && ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pUnit)) {
       return 0;
     }
 
-    int nSetId;
-    nSetId = ITEMS::Items::GetItemQuality(pUnit2);
-    if (nSetId != 5) {
-      return 0;
-    }
-    if (pUnit->eUnitType == UNIT_ITEM) {
-      int32_t iVar1;
-      iVar1 = ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pUnit);
-      if (iVar1) {
-        return 0;
-      }
-    }
-
-    nSetId = ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit2);
-    D2SetItemsTxt* pSetItemTxt;
-    pSetItemTxt = DATATBLS::ItemTbls::GetSetItemsLine(nSetId);
+    D2SetItemsTxt* pSetItemTxt = DATATBLS::ItemTbls::GetSetItemsLine(ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit2));
     if (!pSetItemTxt) {
       return 0;
     }
 
-    nSetId = (int)pSetItemTxt->set;
-    if (!(nSetId >= 0 && nSetId < ITEMS::Items::sgptDataTable->nTxtSetsSize)) {
+    int nSetId = pSetItemTxt->set;
+    if (nSetId < 0 || nSetId >= ITEMS::Items::sgptDataTable->nTxtSetsSize) {
       return 0;
     }
 
-    int nFreeSlot;
-    nFreeSlot = -1;
-    int nBonusSlotIdx;
-    nBonusSlotIdx = 0;
-    do {
-      eState = gaSetItemBonusStates[nBonusSlotIdx];
+    eD2States eState;
+    D2StatListExStrc* pStatList;
+    int nFreeSlot = -1;
+    for (int nSlot = 0; nSlot < 6; nSlot++) {
+      eState = gaSetItemBonusStates[nSlot];
       pStatList = Stats::StatsEx::GetStatsByState(pUnit, eState);
       if (pStatList) {
-        nExistingSetId = Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_value, 0);
-        if (nSetId == nExistingSetId) {
+        if (nSetId == Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_value, 0)) {
           if (!nMode) {
             Stats::StatsEx::STATLIST_RemoveAllStats(pStatList);
           }
 
           goto apply_or_remove_set_bonus;
         }
-      } else {
-        if (nFreeSlot < 0) {
-          nFreeSlot = nBonusSlotIdx;
-        }
+      } else if (nFreeSlot < 0) {
+        nFreeSlot = nSlot;
       }
-
-      nBonusSlotIdx++;
-    } while (nBonusSlotIdx < 6);
+    }
 
     if (nMode == 1 || nFreeSlot < 0) {
       return 0;
@@ -218,7 +206,7 @@ BOOL __fastcall ITEM_ManageSetBonusStatList(D2UnitStrc * pUnit, D2UnitStrc * pUn
       case 0:
         Stats::StatsEx::STATLIST_AddStatValue(pStatList, UNITSTAT_value, nSetId, 0);
         ITEMS::ItemMods::ITEMMOD_ApplySetBonuses(pUnit, pUnit2, eState);
-        break;
+        return 1;
       case 1:
         Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pStatList);
         Stats::StatsEx::FreeStatList(&pStatList->sStatList);
