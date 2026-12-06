@@ -1159,7 +1159,7 @@ static uint32_t PATH_CheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
     tCoord.nX = pDynamicPath->Coords.tSubtile.nPosX;
     tCoord.nY = pDynamicPath->Coords.tSubtile.nPosY;
     D2PathPointStrc tTarget;
-    Drlg::Path::DRLGPATH_GetMissileTargetPosition((short int*)&tTarget, pDynamicPath);
+    Drlg::Path::DRLGPATH_GetMissileTargetPosition(&tTarget, pDynamicPath);
     pTargetUnit = pDynamicPath->pTargetUnit;
     if (pTargetUnit && (int)pTargetUnit->eUnitType >= 0 && (int)pTargetUnit->eUnitType <= 1) {
       int nDeltaX = (uint16_t)pDynamicPath->nPrevTargetX - tTarget.nX;
