@@ -497,119 +497,90 @@ void __fastcall DrawFloorByViewAndFloor(D2DrawFloorStrc * pDrawFloor, int, D2Gam
 // Renders roof tiles for current game view with lighting intensity flags and alpha blending
 // 1.14d mac: 00060489
 void __fastcall dRoofDraw(D2GameViewStrc * pGameView) {
-    int nFadeCalc;
-    uint32_t nRoofFlags;
-    int nWorldXpos;
-    D2GfxLightExStrc aRoofLightGrid8x8[64];
-    D2GfxLightExStrc aRoofLightGrid6x6[36];
-    int nPassCount;
-    int nCellsLeft;
-    uint32_t nRenderLayer;
-    uint32_t nSavedLayerMask;
-    D2Wall2DrawEntryStrc** pCellEntry;
-    int32_t nScreenY;
-    D2TileLibraryEntryStrc* nRoomIdx;
-    uint32_t nBorderType;
-    D2Wall2DrawEntryStrc* pRoofNode;
-    int32_t nWorldY;
-    D2DrlgTileDataStrc* pRoofEntry;
-    int nAlpha;
-    D2GfxLightExStrc* pLight;
-    D2TileLibraryEntryStrc* pTile;
-    D2GameViewStrc* pGameViewSaved = pGameView;
     uint32_t dwTickCount = GetTickCount();
     int nEngine = Rendering::GetCurrentEngine();
-    uint32_t bIsPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    BOOL bIsPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
     BOOL bLowQuality = D2gfx::D2GFX::D2GFX_GetLowQuality();
     int nOffsetX = 0x50 - pGameView->nCenterX;
     int nOffsetY = -0x50 - pGameView->nCenterY;
-    int nGridTotal = pGameView->sWall2.nWall2GridDim;
-    nGridTotal *= nGridTotal;
-    nPassCount = nGridTotal;
-    nBorderType = UI::Path::DRAW_GetTypeOfBorder();
-    nRenderLayer = 1;
-    nCellsLeft = nGridTotal;
-    do {
-      uint32_t nLayerMask;
-      nLayerMask = nRenderLayer << 0xe;
-      nGridTotal = nCellsLeft;
-      if (nCellsLeft) {
-        pCellEntry = &pGameView->sWall2.pWall2->pRoofPassList;
-        nSavedLayerMask = nLayerMask;
-        do {
-          nCellsLeft--;
-          for (pRoofNode = *pCellEntry; pRoofNode; pRoofNode = pRoofNode->pNext) {
-            pRoofEntry = (D2DrlgTileDataStrc*)pRoofNode->pData;
-            nRoofFlags = pRoofEntry->nFlags;
-            if ((nRoofFlags & nLayerMask) == nLayerMask) {
-              if (pRoofEntry->nTransitionFlags & 2U) {
-                if (nEngine < 4 || dwTickCount >= (uint32_t)pRoofEntry->nFadeEndTime) {
-                  pRoofEntry->nCurrentAlpha = pRoofEntry->nAlphaEnd;
-                  pRoofEntry->nTransitionFlags &= -3;
-                } else {
-                  nGridTotal = ((uint32_t)pRoofEntry->nAlphaEnd - (uint32_t)pRoofEntry->nAlphaStart) * (dwTickCount - pRoofEntry->nFadeEndTime + 500);
-                  pRoofEntry->nCurrentAlpha = (char)(nGridTotal / 500) + pRoofEntry->nAlphaStart;
-                }
-                if (pRoofEntry->nCurrentAlpha == '\0') {
-                  nRoofFlags |= 0x400;
-                } else {
-                  nRoofFlags &= -1025;
-                }
+    uint32_t nCellCount = pGameView->sWall2.nWall2GridDim * pGameView->sWall2.nWall2GridDim;
+    uint32_t nBorderType = UI::Path::DRAW_GetTypeOfBorder();
+    D2GfxLightExStrc aRoofLightGrid8x8[64];
+    D2GfxLightExStrc aRoofLightGrid6x6[36];
 
-                pRoofEntry->nFlags = nRoofFlags;
-              }
-              if (!(pRoofEntry->nFlags & 0x408U)) {
-                nRoomIdx = pRoofEntry->pTileLibraryEntry;
-                nScreenY = pRoofEntry->nScreenX + nOffsetX;
-                nGridTotal = pRoofEntry->nScreenY - (uint32_t)nRoomIdx->nRoofHeight + nOffsetY;
-                if (!&pGameViewSaved->rcExtendedView) {
-                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
-                  exit(-1);
-                }
-                if (nScreenY >= pGameViewSaved->rcExtendedView.left && nScreenY < pGameViewSaved->rcExtendedView.right && nGridTotal >= pGameViewSaved->rcExtendedView.top && nGridTotal < pGameViewSaved->rcExtendedView.bottom) {
-                  nWorldY = pRoofNode->nY >> 3;
-                  nWorldXpos = pRoofNode->nX >> 3;
-                  nFadeCalc = Rendering::GetCurrentEngine();
-                  if (nFadeCalc < 4) {
-                    GetIntensityFlagsForTile(nWorldXpos, nWorldY, (uint32_t)nRoomIdx->nRoofHeight, aRoofLightGrid8x8);
-                    nAlpha = pRoofEntry->nCurrentAlpha;
-                    pTile = pRoofEntry->pTileLibraryEntry;
-                    pLight = aRoofLightGrid8x8;
-                  } else {
-                    if (bIsPerspective) {
-                      DRAW_CalcRoofLightPerspective(aRoofLightGrid6x6, nWorldXpos, nWorldY, (uint32_t)nRoomIdx->nRoofHeight, nBorderType, bLowQuality);
-                    } else {
-                      DRAW_CalcRoofLightOrtho(aRoofLightGrid6x6, nScreenY, nGridTotal, nWorldXpos, nWorldY, (uint32_t)nRoomIdx->nRoofHeight, nBorderType, bLowQuality);
-                    }
-
-                    nAlpha = pRoofEntry->nCurrentAlpha;
-                    pTile = pRoofEntry->pTileLibraryEntry;
-                    pLight = aRoofLightGrid6x6;
-                  }
-
-                  D2gfx::D2GFX::D2GFX_DrawGroundTile(pTile, pLight, nScreenY, nGridTotal, nWorldXpos, nWorldY, nAlpha, nBorderType, nullptr);
-                  pRoofEntry->nFlags |= 0x20000;
-                }
-              }
-            }
-
-            nLayerMask = nSavedLayerMask;
-            nGridTotal = nPassCount;
-            pGameView = pGameViewSaved;
+    for (uint32_t nRenderLayer = 1; nRenderLayer <= 4; nRenderLayer++) {
+      uint32_t nLayerMask = nRenderLayer << 14;
+      D2Wall2CellStrc* pCell = pGameView->sWall2.pWall2;
+      uint32_t nCellsLeft = nCellCount;
+      while (nCellsLeft--) {
+        for (D2Wall2DrawEntryStrc* pRoofNode = pCell->pRoofPassList; pRoofNode; pRoofNode = pRoofNode->pNext) {
+          D2DrlgTileDataStrc* pRoofEntry = (D2DrlgTileDataStrc*)pRoofNode->pData;
+          uint32_t nRoofFlags = pRoofEntry->nFlags;
+          if ((nRoofFlags & nLayerMask) != nLayerMask) {
+            continue;
           }
 
-#if D2_ARCH_X86
-          pCellEntry += 9;
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-          // The x86 body steps one 0x24-byte D2Wall2CellStrc as 9 list-head slots; the heads are pointers on x64.
-          pCellEntry = (D2Wall2DrawEntryStrc**)((char*)pCellEntry + sizeof(D2Wall2CellStrc));
-#endif
-        } while (nCellsLeft);
-      }
+          uint32_t nTransitionFlags = pRoofEntry->nTransitionFlags;
+          if (nTransitionFlags & 2) {
+            if (nEngine >= 4) {
+              if (dwTickCount >= (uint32_t)pRoofEntry->nFadeEndTime) {
+                uint8_t nAlphaEnd = pRoofEntry->nAlphaEnd;
+                pRoofEntry->nCurrentAlpha = nAlphaEnd;
+                pRoofEntry->nTransitionFlags = nTransitionFlags & ~2u;
+              } else {
+                pRoofEntry->nCurrentAlpha = pRoofEntry->nAlphaStart + (pRoofEntry->nAlphaEnd - pRoofEntry->nAlphaStart) * (int)(dwTickCount - pRoofEntry->nFadeEndTime + 500) / 500;
+              }
+            } else {
+              uint8_t nAlphaEnd = pRoofEntry->nAlphaEnd;
+              pRoofEntry->nTransitionFlags = nTransitionFlags & ~2u;
+              pRoofEntry->nCurrentAlpha = nAlphaEnd;
+            }
 
-      nRenderLayer++;
-      nCellsLeft = nGridTotal;
-    } while (nRenderLayer <= 4);
+            if (!pRoofEntry->nCurrentAlpha) {
+              pRoofEntry->nFlags = nRoofFlags | 0x400;
+            } else {
+              pRoofEntry->nFlags = nRoofFlags & ~0x400u;
+            }
+          }
+
+          if (pRoofEntry->nFlags & 0x408) {
+            continue;
+          }
+
+          D2TileLibraryEntryStrc* pTile = pRoofEntry->pTileLibraryEntry;
+          int nScreenX = pRoofEntry->nScreenX + nOffsetX;
+          int nScreenY = pRoofEntry->nScreenY - pTile->nRoofHeight + nOffsetY;
+          tagRECT* pViewRect = &pGameView->rcExtendedView;
+          if (!pViewRect) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
+            exit(-1);
+          }
+
+          if (nScreenX < pViewRect->left || nScreenX >= pViewRect->right || nScreenY < pViewRect->top || nScreenY >= pViewRect->bottom) {
+            continue;
+          }
+
+          int nWorldX = pRoofNode->nX >> 3;
+          int nWorldY = pRoofNode->nY >> 3;
+          if (Rendering::GetCurrentEngine() < 4) {
+            GetIntensityFlagsForTile(nWorldX, nWorldY, pTile->nRoofHeight, aRoofLightGrid8x8);
+            D2gfx::D2GFX::D2GFX_DrawGroundTile(pRoofEntry->pTileLibraryEntry, aRoofLightGrid8x8, nScreenX, nScreenY, nWorldX, nWorldY, pRoofEntry->nCurrentAlpha, nBorderType, nullptr);
+          } else {
+            if (bIsPerspective) {
+              DRAW_CalcRoofLightPerspective(aRoofLightGrid6x6, nWorldX, nWorldY, pTile->nRoofHeight, nBorderType, bLowQuality);
+            } else {
+              DRAW_CalcRoofLightOrtho(aRoofLightGrid6x6, nScreenX, nScreenY, nWorldX, nWorldY, pTile->nRoofHeight, nBorderType, bLowQuality);
+            }
+
+            D2gfx::D2GFX::D2GFX_DrawGroundTile(pRoofEntry->pTileLibraryEntry, aRoofLightGrid6x6, nScreenX, nScreenY, nWorldX, nWorldY, pRoofEntry->nCurrentAlpha, nBorderType, nullptr);
+          }
+
+          pRoofEntry->nFlags |= 0x20000;
+        }
+
+        pCell++;
+      }
+    }
 }
 
 static void * keep_004ddec0 = (0 ? (DRAW_SetFloorLightGridFullBright(*(D2GfxLightExStrc * *)0), (void *)0) : (void *)0);
