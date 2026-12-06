@@ -41,11 +41,11 @@ const CARVE = [_]Extent{
     // A branch past a padded start into its body: the switch table lies beyond.
     .{ .s = 0x00626200, .e = 0x006266bc, .roots = &.{}, .name = "STATLIST_CalcCombinedStatValue" },
     // An SEH prolog starts a function nothing calls (_tsopen_helper); its __finally funclet
-    // is its root, not _tsopen_nolock's.
+    // is its root, not _tsopen_nolock's, and the funclet body the normal path calls is in it.
     .{ .s = 0x0069b08a, .e = 0x0069b7e3, .roots = &.{}, .name = "_tsopen_nolock" },
-    .{ .s = 0x0069b7e3, .e = 0x0069b85f, .roots = &.{0x0069b85d}, .name = "_tsopen_helper" },
+    .{ .s = 0x0069b7e3, .e = 0x0069b890, .roots = &.{0x0069b85d}, .name = "_tsopen_helper" },
     .{ .s = 0x006a8b91, .e = 0x006a92eb, .roots = &.{}, .name = "_tsopen_nolock (wopen)" },
-    .{ .s = 0x006a92eb, .e = 0x006a9367, .roots = &.{0x006a9365}, .name = "_tsopen_helper (wopen)" },
+    .{ .s = 0x006a92eb, .e = 0x006a93a1, .roots = &.{0x006a9365}, .name = "_tsopen_helper (wopen)" },
     // Reached only by a tail jump (the unwind thunk at 00604460), right after its
     // predecessor's ret with no padding.
     .{ .s = 0x006043a0, .e = 0x006043b0, .roots = &.{}, .name = "TSGrowableArray<CELLIST> constructor" },
@@ -56,7 +56,17 @@ const CARVE = [_]Extent{
     .{ .s = 0x0046a840, .e = 0x0046a940, .roots = &.{}, .name = "WindowsKeyPressedEvent" },
     .{ .s = 0x0046a940, .e = 0x0046aa1b, .roots = &.{}, .name = "INPUT_DispatchKeyCommand" },
     // Funclets the exception tables name stay roots, even on the 16-byte grid.
-    .{ .s = 0x0069ac98, .e = 0x0069ad85, .roots = &.{0x0069ad80}, .name = "SEH function, __finally on the grid" },
+    .{ .s = 0x0069ac98, .e = 0x0069adad, .roots = &.{0x0069ad80}, .name = "SEH function, __finally on the grid" },
+    // SEH scope tables: an __except filter and block (SEH4, /GS) are roots, not a vtable pair.
+    .{ .s = 0x00401a70, .e = 0x00401aff, .roots = &.{ 0x00401adf, 0x00401ae3 }, .name = "DebugThread __except" },
+    // The same for SEH3 (/GS-, _except_handler3: the records from the table's start).
+    .{ .s = 0x004e0730, .e = 0x004e09b0, .roots = &.{ 0x004e0977, 0x004e097d }, .name = "WARDEN_DecryptModule __except" },
+    // A __finally block the normal path calls two bytes past its entry (`xor ebx, ebx` first).
+    .{ .s = 0x00517c30, .e = 0x00517e39, .roots = &.{0x00517df3}, .name = "D2FILE_GetSignerOrganization __finally" },
+    // `call $+5; pop` reads EIP: the next instruction is no function start.
+    .{ .s = 0x0040d7d0, .e = 0x0040d872, .roots = &.{}, .name = "TriggerManualStackDump call $+5" },
+    // A handler that is a function of its own, called from afar, stays a start.
+    .{ .s = 0x00681abf, .e = 0x00681ac8, .roots = &.{}, .name = "_unlockexit, a __finally handler" },
     .{ .s = 0x006b42f0, .e = 0x006b4c86, .roots = &.{ 0x006b4c42, 0x006b4c73 }, .name = "Direct3DCallBack catch funclets" },
 };
 

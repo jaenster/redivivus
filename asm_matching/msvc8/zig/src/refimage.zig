@@ -134,7 +134,56 @@ pub const Reference = struct {
         };
     }
 
+    /// The filters and handlers an SEH scope table names. VC8 lays them out inside their
+    /// function: an __except filter returns to the runtime, an __except block resumes in the
+    /// function's body, a __finally block is called from the body on the normal path. None of
+    /// them is a function of its own. With /GS the frame is SEH4 (`push -2`, _except_handler4:
+    /// 16 bytes of cookie offsets, then the records); with /GS- it is SEH3 (`push -1`,
+    /// _except_handler3: the records from the table's start). A record is {enclosing level,
+    /// filter, handler}.
+    fn sehScopeTargets(r: *Reference, ptrs: *const std.AutoHashMapUnmanaged(u32, u32), out: *std.AutoHashMapUnmanaged(u32, void)) !void {
+        const code = r.code;
+        // A frame is `push -2; push table; push handler; mov eax, fs:[0]` (inline) or
+        // `push size; push table; call P` with P the shared prolog (called from 8+ such sites).
+        const Site = struct { tbl: u32, callee: ?u32, seh3: bool };
+        var found: std.ArrayList(Site) = .empty;
+        var per_callee: std.AutoHashMapUnmanaged(u32, u32) = .empty;
+        var k: usize = 0;
+        while (k + 17 < code.len) : (k += 1) {
+            var q: usize = undefined;
+            if (code[k] == 0x6A) q = k + 2 else if (code[k] == 0x68 and !r.img.relocs.contains(r.ts + @as(u32, @intCast(k)) + 1)) q = k + 5 else continue;
+            if (code[q] != 0x68 or !r.img.relocs.contains(r.ts + @as(u32, @intCast(q)) + 1)) continue;
+            const tbl = r.u32c(q + 1);
+            if (r.img.sectionAt(tbl) == null or r.inText(tbl)) continue;
+            if (code[k] == 0x6A and (code[k + 1] == 0xFE or code[k + 1] == 0xFF) and code[q + 5] == 0x68 and
+                std.mem.eql(u8, code[q + 10 .. q + 16], &.{ 0x64, 0xA1, 0, 0, 0, 0 }))
+            {
+                try found.append(gpa, .{ .tbl = tbl, .callee = null, .seh3 = code[k + 1] == 0xFF });
+            } else if (code[q + 5] == 0xE8) {
+                const rel: i32 = @bitCast(r.u32c(q + 6));
+                const callee: u32 = @bitCast(@as(i32, @bitCast(r.ts + @as(u32, @intCast(q)) + 10)) +% rel);
+                try found.append(gpa, .{ .tbl = tbl, .callee = callee, .seh3 = (r.img.u32At(tbl) orelse 0) == 0xFFFFFFFF });
+                const g = try per_callee.getOrPut(gpa, callee);
+                if (!g.found_existing) g.value_ptr.* = 0;
+                g.value_ptr.* += 1;
+            }
+        }
+        for (found.items) |site| {
+            if (site.callee) |c| if ((per_callee.get(c) orelse 0) < 8) continue;
+            const top: u32 = if (site.seh3) 0xFFFFFFFF else 0xFFFFFFFE;
+            var rec = if (site.seh3) site.tbl else site.tbl +% 16;
+            while (true) : (rec +%= 12) {
+                const lvl = r.img.u32At(rec) orelse break;
+                const h = ptrs.get(rec +% 8) orelse break;
+                if (!(lvl == top or lvl < 0x100)) break;
+                try out.put(gpa, h, {});
+                if (ptrs.get(rec +% 4)) |f| try out.put(gpa, f, {});
+            }
+        }
+    }
+
     fn ehTargets(r: *Reference, ptrs: *const std.AutoHashMapUnmanaged(u32, u32), out: *std.AutoHashMapUnmanaged(u32, void)) !void {
+        try r.sehScopeTargets(ptrs, out);
         const code = r.code;
         var k: usize = 0;
         while (k + 12 < code.len) : (k += 1) {
@@ -218,10 +267,39 @@ pub const Reference = struct {
                 const v = img.u32At(rv) orelse continue;
                 if (r.inText(v)) try data_ptrs.put(gpa, rv, v);
             }
+        }
+        // An SEH4 scope record holds its filter and handler side by side, which reads like a
+        // vtable; they are entries into their function, not starts.
+        var scope: std.AutoHashMapUnmanaged(u32, void) = .empty;
+        try r.sehScopeTargets(&data_ptrs, &scope);
+        {
             var dit = data_ptrs.iterator();
             while (dit.next()) |e| {
-                if (data_ptrs.contains(e.key_ptr.* -% 4) or data_ptrs.contains(e.key_ptr.* +% 4)) try add(&why, e.value_ptr.*, W.vtbl);
+                const adjacent = data_ptrs.contains(e.key_ptr.* -% 4) or data_ptrs.contains(e.key_ptr.* +% 4);
+                if (adjacent and !scope.contains(e.value_ptr.*)) try add(&why, e.value_ptr.*, W.vtbl);
                 try others.put(gpa, e.value_ptr.*, {});
+            }
+        }
+        // A __finally block is also called from its function's body on the normal path, just
+        // ahead of it, at its entry or a few straight-line instructions past it (the entry
+        // re-materialises a register first): those call targets are in the function, not starts.
+        // A handler that is a function of its own (the CRT's __finally { _unlockexit(); } names
+        // _unlockexit itself) is called from afar and stays a start.
+        var scope_run: std.AutoHashMapUnmanaged(u32, void) = .empty;
+        {
+            var sit = scope.keyIterator();
+            while (sit.next()) |h| {
+                if (!r.inText(h.*)) continue;
+                var g = try r.d.decode(gpa, r.code, ts, h.*, te, r, null);
+                defer g.deinit(gpa);
+                var at = h.*;
+                for (g.insns.items) |ins| {
+                    if (ins.addr < at) continue;
+                    if (ins.addr != at) break;
+                    try scope_run.put(gpa, ins.addr, {});
+                    if (ins.kind != .other) break;
+                    at = ins.addr + ins.size;
+                }
             }
         }
         var seh_all: std.AutoHashMapUnmanaged(u32, void) = .empty;
@@ -237,13 +315,36 @@ pub const Reference = struct {
                 for (starts, 0..) |s, i| {
                     const limit = if (i + 1 < starts.len) starts[i + 1] else te;
                     const f = try r.fn_(s, limit);
-                    for (f.calls.items) |cl| if (r.inText(cl.t)) try calls.put(gpa, cl.t, {});
+                    for (f.calls.items) |cl| {
+                        if (!r.inText(cl.t)) continue;
+                        if (scope_run.contains(cl.t) and cl.t > cl.at and cl.t - cl.at <= 64) continue;
+                        // `call $+5; pop` reads EIP: the target is the next instruction, a pop.
+                        if (cl.t == cl.at + 5) {
+                            const b = r.code[cl.t - ts];
+                            if ((b >= 0x58 and b <= 0x5F) or b == 0x8F) continue;
+                        }
+                        try calls.put(gpa, cl.t, {});
+                    }
                     if (f.insns.items.len > 0 and i + 1 < starts.len) {
                         const last = f.insns.items[f.insns.items.len - 1];
                         const end = last.addr + last.size;
                         if (end > limit or (end == limit and !last.terminates())) try fall.put(gpa, limit, {});
                         const beyond = if (i + 2 < starts.len) starts[i + 2] else te;
                         for (f.exits.items) |e| if (e.t) |t| if (limit < t and t < beyond) try fall.put(gpa, limit, {});
+                    }
+                }
+                // The funclets are no starts, but what they call is.
+                var hit = scope.keyIterator();
+                while (hit.next()) |h| {
+                    if (!r.inText(h.*) or why.contains(h.*)) continue;
+                    const i = floorIdx(starts, h.*) orelse continue;
+                    const limit = if (i + 1 < starts.len) starts[i + 1] else te;
+                    if (h.* >= limit) continue;
+                    const g = try r.fn_(h.*, limit);
+                    for (g.calls.items) |cl| {
+                        if (!r.inText(cl.t)) continue;
+                        if (scope_run.contains(cl.t) and cl.t > cl.at and cl.t - cl.at <= 64) continue;
+                        try calls.put(gpa, cl.t, {});
                     }
                 }
                 var changed = false;
@@ -312,6 +413,19 @@ pub const Reference = struct {
             // out after its function's body is an entry into that function, not one of its own.
             for (starts) |s| {
                 const e = ends.get(s).?;
+                if (e % 16 != 0 or e >= te) continue;
+                if (reached.contains(e) or why.contains(e) or others.contains(e) or eh.contains(e)) continue;
+                if (r.code[e - ts] == 0xCC) continue;
+                try pending.append(gpa, .{ .a = e, .w = W.next });
+            }
+            // The same where a function ends with an SEH funclet laid out after its body.
+            var fit2 = scope.keyIterator();
+            while (fit2.next()) |h| {
+                if (!r.inText(h.*) or why.contains(h.*)) continue;
+                const i = floorIdx(starts, h.*) orelse continue;
+                const limit = if (i + 1 < starts.len) starts[i + 1] else te;
+                if (h.* >= limit) continue;
+                const e = (try r.fn_(h.*, limit)).end;
                 if (e % 16 != 0 or e >= te) continue;
                 if (reached.contains(e) or why.contains(e) or others.contains(e) or eh.contains(e)) continue;
                 if (r.code[e - ts] == 0xCC) continue;
