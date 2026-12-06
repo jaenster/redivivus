@@ -106,43 +106,42 @@ void __fastcall SOUNDUTIL_AppendToLinkedList(D2SoundListNodeStrc * * ppListHead,
 // Not in the 1.14d Mac binary: it reads the version resource of a Windows driver file.
 #if defined(_WIN32)
 BOOL __fastcall SOUNDUTIL_ReadVersionResource(LPCSTR szText, uint32_t * pnBufferSize, void * pBuffer) {
-    uint32_t* pnBufferSizeSaved;
-    HANDLE hFileSaved;
-    int nResourceOffset;
-    uint32_t nResourceSize;
-    HANDLE hMapping = (HANDLE)0x0;
-    LPVOID pView = (LPVOID)0x0;
-    int bSuccess = 0;
-    HANDLE hFile;
+    HANDLE hFile = nullptr;
+    HANDLE hMapping = nullptr;
+    LPVOID pView = nullptr;
+    BOOL bSuccess = FALSE;
     // __try / __finally: scope table 007011b0; the termination handler 00516bfc and the normal path both run 00516c01
     D2_SEH_TRY
-      hFile = CreateFileA(szText, 0x80000000, 1, (LPSECURITY_ATTRIBUTES)0x0, 3, 0, (HANDLE)0x0);
-      /* LPCSTR lpName for CreateFileMappingA */ /* DWORD dwMaximumSizeLow for CreateFileMappingA */ /* DWORD dwMaximumSizeHigh for CreateFileMappingA */ /* DWORD flProtect for CreateFileMappingA */ /* LPSECURITY_ATTRIBUTES lpFileMappingAttributes for CreateFileMappingA */ /* HANDLE hFile for CreateFileMappingA */ /* SIZE_T dwNumberOfBytesToMap for MapViewOfFile */ /* DWORD dwFileOffsetLow for MapViewOfFile */ /* DWORD dwFileOffsetHigh for MapViewOfFile */ /* DWORD dwDesiredAccess for MapViewOfFile */ /* HANDLE hFileMappingObject for MapViewOfFile */ if (hFile != (HANDLE)-1) {
-        int* pPeHeader;
-        hMapping = CreateFileMappingA(hFile, (LPSECURITY_ATTRIBUTES)0x0, 2, 0, 0, (LPCSTR)0x0);
+      hFile = CreateFileA(szText, GENERIC_READ, FILE_SHARE_READ, (LPSECURITY_ATTRIBUTES)nullptr, OPEN_EXISTING, 0, (HANDLE)nullptr);
+      if (hFile != INVALID_HANDLE_VALUE) {
+        hMapping = CreateFileMappingA(hFile, (LPSECURITY_ATTRIBUTES)nullptr, PAGE_READONLY, 0, 0, (LPCSTR)nullptr);
         if (hMapping) {
-          pView = MapViewOfFile(hMapping, 4, 0, 0, 0);
+          pView = MapViewOfFile(hMapping, FILE_MAP_READ, 0, 0, 0);
           if (pView) {
-            if (*(short int*)pView == 0x5a4d && (pPeHeader = (int*)(((IMAGE_DOS_HEADER*)pView)->e_lfanew + (intptr_t)pView) , *pPeHeader == 0x454c)) {
-              if (!pPeHeader[0x2f]) {
+            if (((IMAGE_DOS_HEADER*)pView)->e_magic != IMAGE_DOS_SIGNATURE) {
+              SetLastError(ERROR_BAD_FORMAT);
+            } else {
+              int* pHeader = (int*)((char*)pView + ((IMAGE_DOS_HEADER*)pView)->e_lfanew);
+              if (*pHeader != 0x454c) {
+                SetLastError(ERROR_BAD_FORMAT);
+              } else if (!pHeader[0x2f]) {
                 *pnBufferSize = 0;
-                /* DWORD dwErrCode for SetLastError */ SetLastError(0x714);
+                SetLastError(ERROR_RESOURCE_DATA_NOT_FOUND);
               } else {
-                nResourceOffset = pPeHeader[0x2e];
-                nResourceSize = *(uint32_t*)((char*)pView + (nResourceOffset + 8));
+                char* pResource = (char*)pView + pHeader[0x2e];
+                uint32_t nResourceSize = *(uint32_t*)(pResource + 8);
+                void* pResourceData = pResource + 0xc;
                 if (!pBuffer || *pnBufferSize < nResourceSize) {
                   *pnBufferSize = nResourceSize;
-                  /* DWORD dwErrCode for SetLastError */ SetLastError(0x7a);
+                  SetLastError(ERROR_INSUFFICIENT_BUFFER);
                 } else {
                   memset(pBuffer, 0, *pnBufferSize);
-                  memcpy(pBuffer, (void*)((char*)pView + (nResourceOffset + 0xc)), nResourceSize);
+                  memcpy(pBuffer, pResourceData, nResourceSize);
                   *pnBufferSize = nResourceSize;
-                  /* DWORD dwErrCode for SetLastError */ SetLastError(0);
-                  bSuccess = 1;
+                  SetLastError(ERROR_SUCCESS);
+                  bSuccess = TRUE;
                 }
               }
-            } else {
-              /* DWORD dwErrCode for SetLastError */ SetLastError(0xb);
             }
           }
         }
@@ -155,7 +154,7 @@ BOOL __fastcall SOUNDUTIL_ReadVersionResource(LPCSTR szText, uint32_t * pnBuffer
       if (hMapping) {
         CloseHandle(hMapping);
       }
-      if (hFile != (HANDLE)-1) {
+      if (hFile != INVALID_HANDLE_VALUE) {
         CloseHandle(hFile);
       }
 
