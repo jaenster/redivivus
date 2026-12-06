@@ -41,9 +41,6 @@ typedef LANGID (WINAPI *pfnGetSystemDefaultUILanguage)(void);
 #endif
 
 namespace Bnclient { namespace _net_sid {
-char * KeyClassic = 0; D2_GLOBAL_GUARD(KeyClassic, "Bnclient::_net_sid::KeyClassic");
-char * KeyExpansion = 0; D2_GLOBAL_GUARD(KeyExpansion, "Bnclient::_net_sid::KeyExpansion");
-char * KeyOwner = 0; D2_GLOBAL_GUARD(KeyOwner, "Bnclient::_net_sid::KeyOwner");
 
 // 1.14d mac: 00055ce0
 int __fastcall SID_GetState(intptr_t * pOutState) {
@@ -1973,11 +1970,6 @@ void __fastcall NET_SID_CLIENT_GenerateRandomString(char * szOutBuf, int32_t nLe
     uint32_t _Seed = _time32(nullptr);
     srand(_Seed);
     szOutBuf[nLength - 1] = '\0';
-}
-
-// 1.14d mac: 0005b455
-char * __stdcall NET_SID_CLIENT_GetCdKeyOwner() {
-    return KeyOwner;
 }
 
 static void * keep_00521b40 = (0 ? (NET_SID_GetTime32_00521b40(*(__time32_t * *)0), (void *)0) : (void *)0);

@@ -4,6 +4,21 @@
   "file": "Source/D2Client/Unit/UnitSnd.cpp",
   "functions": [
     {
+      "name": "UNITSND_GetLevelsTxtCount",
+      "address": "004ca270",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004ca270"
+        }
+      ],
+      "namespace": "D2Client::UNIT::UnitSnd",
+      "calledFunctions": [
+        "UNITSND_GetLevelsTxtCount"
+      ],
+      "paramStorage": []
+    },
+    {
       "name": "GetSndUnitClassId",
       "address": "004ca2c0",
       "lines": [

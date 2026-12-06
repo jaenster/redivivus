@@ -4,27 +4,27 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7307 = &RENDERER_D3D_InitPerspectiveTransformTable; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7308 = &RENDERER_D3D_IsPerspectiveEnabled; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7309 = static_cast<void (__fastcall *)(int, int)>(&SetPerspectiveScale); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7310 = static_cast<void (__fastcall *)(int, int, int, int *, int *)>(&AdjustPerspectivePosition); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7311 = static_cast<void (__fastcall *)(int, int, int, int *, int *, BOOL)>(&PerspectiveScalePosition); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7312 = &SetDefaultPerspectiveFactor; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7308 = &RENDERER_D3D_InitPerspectiveTransformTable; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7309 = &RENDERER_D3D_IsPerspectiveEnabled; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7310 = static_cast<void (__fastcall *)(int, int)>(&SetPerspectiveScale); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7311 = static_cast<void (__fastcall *)(int, int, int, int *, int *)>(&AdjustPerspectivePosition); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7312 = static_cast<void (__fastcall *)(int, int, int, int *, int *, BOOL)>(&PerspectiveScalePosition); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7313 = &SetDefaultPerspectiveFactor; }
 
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitPerspectiveTransformTable", ::D2Direct3D::Renderer::d2lua_ov_7307, "v");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_IsPerspectiveEnabled", ::D2Direct3D::Renderer::d2lua_ov_7308, "n");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.SetPerspectiveScale", ::D2Direct3D::Renderer::d2lua_ov_7309, "vnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.AdjustPerspectivePosition", ::D2Direct3D::Renderer::d2lua_ov_7310, "vnnnpp");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.PerspectiveScalePosition", ::D2Direct3D::Renderer::d2lua_ov_7311, "vnnnppn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.SetDefaultPerspectiveFactor", ::D2Direct3D::Renderer::d2lua_ov_7312, "v");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitPerspectiveTransformTable", ::D2Direct3D::Renderer::d2lua_ov_7308, "v");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_IsPerspectiveEnabled", ::D2Direct3D::Renderer::d2lua_ov_7309, "n");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.SetPerspectiveScale", ::D2Direct3D::Renderer::d2lua_ov_7310, "vnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.AdjustPerspectivePosition", ::D2Direct3D::Renderer::d2lua_ov_7311, "vnnnpp");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.PerspectiveScalePosition", ::D2Direct3D::Renderer::d2lua_ov_7312, "vnnnppn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.SetDefaultPerspectiveFactor", ::D2Direct3D::Renderer::d2lua_ov_7313, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7307, "D2Direct3D.Renderer.RENDERER_D3D_InitPerspectiveTransformTable", ::D2Direct3D::Renderer::d2lua_ov_7307, 4, "v", ""),
-    D2LUA_OV(7308, "D2Direct3D.Renderer.RENDERER_D3D_IsPerspectiveEnabled", ::D2Direct3D::Renderer::d2lua_ov_7308, 4, "n", ""),
-    D2LUA_OV(7309, "D2Direct3D.Renderer.SetPerspectiveScale", ::D2Direct3D::Renderer::d2lua_ov_7309, 4, "vnn", ""),
-    D2LUA_OV(7310, "D2Direct3D.Renderer.AdjustPerspectivePosition", ::D2Direct3D::Renderer::d2lua_ov_7310, 4, "vnnnpp", "int|int"),
-    D2LUA_OV(7311, "D2Direct3D.Renderer.PerspectiveScalePosition", ::D2Direct3D::Renderer::d2lua_ov_7311, 4, "vnnnppn", "int|int"),
-    D2LUA_OV(7312, "D2Direct3D.Renderer.SetDefaultPerspectiveFactor", ::D2Direct3D::Renderer::d2lua_ov_7312, 4, "v", ""),
+    D2LUA_OV(7308, "D2Direct3D.Renderer.RENDERER_D3D_InitPerspectiveTransformTable", ::D2Direct3D::Renderer::d2lua_ov_7308, 4, "v", ""),
+    D2LUA_OV(7309, "D2Direct3D.Renderer.RENDERER_D3D_IsPerspectiveEnabled", ::D2Direct3D::Renderer::d2lua_ov_7309, 4, "n", ""),
+    D2LUA_OV(7310, "D2Direct3D.Renderer.SetPerspectiveScale", ::D2Direct3D::Renderer::d2lua_ov_7310, 4, "vnn", ""),
+    D2LUA_OV(7311, "D2Direct3D.Renderer.AdjustPerspectivePosition", ::D2Direct3D::Renderer::d2lua_ov_7311, 4, "vnnnpp", "int|int"),
+    D2LUA_OV(7312, "D2Direct3D.Renderer.PerspectiveScalePosition", ::D2Direct3D::Renderer::d2lua_ov_7312, 4, "vnnnppn", "int|int"),
+    D2LUA_OV(7313, "D2Direct3D.Renderer.SetDefaultPerspectiveFactor", ::D2Direct3D::Renderer::d2lua_ov_7313, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Direct3D_Src_d3dPerspective = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

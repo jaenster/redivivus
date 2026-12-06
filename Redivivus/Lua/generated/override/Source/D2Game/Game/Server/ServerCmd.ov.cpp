@@ -4,33 +4,33 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::GAME::Server::ServerCmd { constexpr auto d2lua_ov_7963 = &WriteValueBySize; }
-namespace D2Game::GAME::Server::ServerCmd { constexpr auto d2lua_ov_7964 = &Unreferenced_0053b140; }
-namespace D2Game::GAME::Server::ServerCmd { constexpr auto d2lua_ov_7965 = &Unreferenced_0053b180; }
-namespace D2Game::GAME::Server::ServerCmd { constexpr auto d2lua_ov_7966 = &thunk_NET_D2GS_SERVER_SendPacketToClient; }
-namespace D2Game::GAME::Server::ServerCmd { constexpr auto d2lua_ov_7967 = &SERVERCMD_SendBufferToClient; }
-namespace D2Game::GAME::Server::ServerCmd { constexpr auto d2lua_ov_7968 = &NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated; }
-namespace D2Game::GAME::Server::ServerCmd { constexpr auto d2lua_ov_7969 = &SERVERCMD_SendSingleBytePacket; }
-namespace D2Game::GAME::Server::ServerCmd { constexpr auto d2lua_ov_7970 = &NET_D2GS_SERVER_Send_0xB4_ConnectionRefused; }
+namespace D2Game::GAME::Server::ServerCmd { constexpr auto d2lua_ov_7964 = &WriteValueBySize; }
+namespace D2Game::GAME::Server::ServerCmd { constexpr auto d2lua_ov_7965 = &Unreferenced_0053b140; }
+namespace D2Game::GAME::Server::ServerCmd { constexpr auto d2lua_ov_7966 = &Unreferenced_0053b180; }
+namespace D2Game::GAME::Server::ServerCmd { constexpr auto d2lua_ov_7967 = &thunk_NET_D2GS_SERVER_SendPacketToClient; }
+namespace D2Game::GAME::Server::ServerCmd { constexpr auto d2lua_ov_7968 = &SERVERCMD_SendBufferToClient; }
+namespace D2Game::GAME::Server::ServerCmd { constexpr auto d2lua_ov_7969 = &NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated; }
+namespace D2Game::GAME::Server::ServerCmd { constexpr auto d2lua_ov_7970 = &SERVERCMD_SendSingleBytePacket; }
+namespace D2Game::GAME::Server::ServerCmd { constexpr auto d2lua_ov_7971 = &NET_D2GS_SERVER_Send_0xB4_ConnectionRefused; }
 
-D2LUA_OV_CHECK("D2Game.GAME.Server.ServerCmd.WriteValueBySize", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7963, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.Server.ServerCmd.Unreferenced_0053b140", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7964, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.Server.ServerCmd.Unreferenced_0053b180", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7965, "pw");
-D2LUA_OV_CHECK("D2Game.GAME.Server.ServerCmd.thunk_NET_D2GS_SERVER_SendPacketToClient", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7966, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.Server.ServerCmd.SERVERCMD_SendBufferToClient", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7967, "nnnnp");
-D2LUA_OV_CHECK("D2Game.GAME.Server.ServerCmd.NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7968, "vn");
-D2LUA_OV_CHECK("D2Game.GAME.Server.ServerCmd.SERVERCMD_SendSingleBytePacket", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7969, "vn");
-D2LUA_OV_CHECK("D2Game.GAME.Server.ServerCmd.NET_D2GS_SERVER_Send_0xB4_ConnectionRefused", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7970, "vnn");
+D2LUA_OV_CHECK("D2Game.GAME.Server.ServerCmd.WriteValueBySize", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7964, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.Server.ServerCmd.Unreferenced_0053b140", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7965, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.Server.ServerCmd.Unreferenced_0053b180", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7966, "pw");
+D2LUA_OV_CHECK("D2Game.GAME.Server.ServerCmd.thunk_NET_D2GS_SERVER_SendPacketToClient", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7967, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.Server.ServerCmd.SERVERCMD_SendBufferToClient", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7968, "nnnnp");
+D2LUA_OV_CHECK("D2Game.GAME.Server.ServerCmd.NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7969, "vn");
+D2LUA_OV_CHECK("D2Game.GAME.Server.ServerCmd.SERVERCMD_SendSingleBytePacket", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7970, "vn");
+D2LUA_OV_CHECK("D2Game.GAME.Server.ServerCmd.NET_D2GS_SERVER_Send_0xB4_ConnectionRefused", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7971, "vnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7963, "D2Game.GAME.Server.ServerCmd.WriteValueBySize", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7963, 2, "vpn", "D2BitBufferStrc"),
-    D2LUA_OV(7964, "D2Game.GAME.Server.ServerCmd.Unreferenced_0053b140", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7964, 2, "vpn", "D2BitBufferStrc"),
-    D2LUA_OV(7965, "D2Game.GAME.Server.ServerCmd.Unreferenced_0053b180", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7965, 2, "pw", "int|D2UnitStrc"),
-    D2LUA_OV(7966, "D2Game.GAME.Server.ServerCmd.thunk_NET_D2GS_SERVER_SendPacketToClient", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7966, 2, "vpn", "char"),
-    D2LUA_OV(7967, "D2Game.GAME.Server.ServerCmd.SERVERCMD_SendBufferToClient", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7967, 2, "nnnnp", "char"),
-    D2LUA_OV(7968, "D2Game.GAME.Server.ServerCmd.NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7968, 2, "vn", ""),
-    D2LUA_OV(7969, "D2Game.GAME.Server.ServerCmd.SERVERCMD_SendSingleBytePacket", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7969, 2, "vn", ""),
-    D2LUA_OV(7970, "D2Game.GAME.Server.ServerCmd.NET_D2GS_SERVER_Send_0xB4_ConnectionRefused", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7970, 2, "vnn", ""),
+    D2LUA_OV(7964, "D2Game.GAME.Server.ServerCmd.WriteValueBySize", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7964, 2, "vpn", "D2BitBufferStrc"),
+    D2LUA_OV(7965, "D2Game.GAME.Server.ServerCmd.Unreferenced_0053b140", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7965, 2, "vpn", "D2BitBufferStrc"),
+    D2LUA_OV(7966, "D2Game.GAME.Server.ServerCmd.Unreferenced_0053b180", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7966, 2, "pw", "int|D2UnitStrc"),
+    D2LUA_OV(7967, "D2Game.GAME.Server.ServerCmd.thunk_NET_D2GS_SERVER_SendPacketToClient", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7967, 2, "vpn", "char"),
+    D2LUA_OV(7968, "D2Game.GAME.Server.ServerCmd.SERVERCMD_SendBufferToClient", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7968, 2, "nnnnp", "char"),
+    D2LUA_OV(7969, "D2Game.GAME.Server.ServerCmd.NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7969, 2, "vn", ""),
+    D2LUA_OV(7970, "D2Game.GAME.Server.ServerCmd.SERVERCMD_SendSingleBytePacket", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7970, 2, "vn", ""),
+    D2LUA_OV(7971, "D2Game.GAME.Server.ServerCmd.NET_D2GS_SERVER_Send_0xB4_ConnectionRefused", ::D2Game::GAME::Server::ServerCmd::d2lua_ov_7971, 2, "vnn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Game_Server_ServerCmd = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

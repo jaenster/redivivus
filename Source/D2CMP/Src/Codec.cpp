@@ -634,6 +634,20 @@ void __stdcall CODEC_DecompressFrameData(D2CodecFrameBoundsStrc * nCodecState, D
     ppOutBuffer[1] = pOutPixelCursor - (intptr_t)*ppOutBuffer;
 }
 
+// A decoded byte run: the bytes and how many there are.
+struct D2CodecRemapBufferStrc {
+    uint8_t* pData;
+    int nSize;
+};
+
+// Maps every byte of a run through a lookup table. 0060bd90 is the out-of-line copy, with no
+// callers; CODEC_DecompressAllFrames expands it.
+static inline void CODEC_RemapBytes(D2CodecRemapBufferStrc * pBuffer, uint8_t * pLookup) {
+    for (int i = 0; i < pBuffer->nSize; i++) {
+      pBuffer->pData[i] = pLookup[pBuffer->pData[i]];
+    }
+}
+
 // 1.14d mac: 0012cb82
 BOOL __fastcall CODEC_EncodeRLE(D2CodecFrameComponentStrc * pSrcImage, DC6Block * pFrameHeader, uint8_t * pOutBuf) {
     uint8_t* pDst = pOutBuf;
@@ -760,11 +774,10 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
       uint32_t nLocal_330;
     };
     static_assert(sizeof(void*) != 4 || sizeof(local_330_u) == 4, "local_330_u must stay one 4-byte frame slot");
-    // Frame slots -848..-808 are ONE object: &pRemapOutputBuf is passed out and the callee reaches the rest by byte offset.
+    // Frame slots -848..-808 are ONE object: &sRemapOutput is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
-      uint8_t* pRemapOutputBuf;
-      int nRemapByteCount;
+      D2CodecRemapBufferStrc sRemapOutput;
       uint32_t local_348;
       int nEndFrame;
       void* pComponentTableEnd;
@@ -1160,8 +1173,8 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
         sPixelCodeBits.nReserved08 = sBitState.nReserved08;
         sEqualCellBits.pStreamStart = sBitState.pStreamStart;
         local_318.nLocal_318 = 0x0;
-        __frame0.pRemapOutputBuf = gaCodecFrameWorkBuffer2;
-        __frame0.nRemapByteCount = 0;
+        __frame0.sRemapOutput.pData = gaCodecFrameWorkBuffer2;
+        __frame0.sRemapOutput.nSize = 0;
         sEqualCellBits.nReserved08 = sBitState.nReserved08;
         sEqualCellBits.pCurWord = pdwBitCursor;
         sEqualCellBits.nBitOffset = iVar2;
@@ -1169,13 +1182,11 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
         sEqualCellBitsPass2.pCurWord = pdwBitCursor;
         sEqualCellBitsPass2.nBitOffset = iVar2;
         sBitState.pCurWord = sPixelCodeBits.pCurWord;
-        CODEC_DecompressFrameData(&sFrameBounds, gaCodecFrameDecodeBuffer, __frame0.local_32c ? (D2CodecBitStateStrc*)&sEqualCellBits : nullptr, &sPixelMaskBits, local_314 ? (D2CodecBitStateStrc*)&sEncodingTypeBits : nullptr, nRawPixelBits ? (D2CodecBitStateStrc*)&sRawPixelBits : nullptr, &sPixelCodeBits, &__frame0.pRemapOutputBuf, (int*)&local_318.nLocal_318);
+        CODEC_DecompressFrameData(&sFrameBounds, gaCodecFrameDecodeBuffer, __frame0.local_32c ? (D2CodecBitStateStrc*)&sEqualCellBits : nullptr, &sPixelMaskBits, local_314 ? (D2CodecBitStateStrc*)&sEncodingTypeBits : nullptr, nRawPixelBits ? (D2CodecBitStateStrc*)&sRawPixelBits : nullptr, &sPixelCodeBits, &__frame0.sRemapOutput.pData, (int*)&local_318.nLocal_318);
         local_318.nLocal_318 += nBitPos & 0x1f;
         sBitState.pCurWord += (int)local_318.nLocal_318 / 32;
         uVar10 = local_318.nLocal_318 & 0x1f;
-        for (iVar6 = 0; iVar6 < __frame0.nRemapByteCount; iVar6++) {
-          __frame0.pRemapOutputBuf[iVar6] = aInversePaletteLUT[__frame0.pRemapOutputBuf[iVar6]];
-        }
+        CODEC_RemapBytes(&__frame0.sRemapOutput, aInversePaletteLUT);
 
         if ((void*)gCodecFrameWorkBuffer < __frame0.pComponentTableEnd) {
           pComp = gCodecFrameWorkBuffer;
@@ -1200,7 +1211,7 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
           } while (iVar6);
         }
 
-        local_318.pLocal_318 = __frame0.pRemapOutputBuf;
+        local_318.pLocal_318 = __frame0.sRemapOutput.pData;
         sBitState.nBitOffset = uVar10;
         if (sFrameBounds.nFrameCount) {
           memset(&aFrameIterState, 0, sizeof(aFrameIterState));
@@ -1268,5 +1279,7 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
 static void * keep_0060b480 = (0 ? (CODEC_BeginFrameIterator(*(D2CodecFrameBoundsStrc * *)0, *(D2CodecFrameIterStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0060b280 = (0 ? (CODEC_ReadBitsWithTransparency(*(uint32_t *)0, *(D2CodecBitStateStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0060b5f0 = (0 ? (CODEC_BuildInversePalette(*(uint8_t * *)0, *(const uint8_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
+
+static void * keep_0060bd90 = (0 ? (CODEC_RemapBytes(*(D2CodecRemapBufferStrc * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 
 } // namespace D2CMP::SRC::Codec

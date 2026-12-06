@@ -4,242 +4,242 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Src { constexpr auto d2lua_ov_13512 = &_NullSubRet8_Unref_004080a0; }
-namespace Fog::Src { constexpr auto d2lua_ov_13513 = &_NullSubRet4_Unref_006bc850; }
-namespace Fog::Src { constexpr auto d2lua_ov_13516 = &_unused_SetupDefaultValues; }
-namespace Fog::Src { constexpr auto d2lua_ov_13517 = &StartListening; }
-namespace Fog::Src { constexpr auto d2lua_ov_13518 = &SwapWorkerSlotValue; }
-namespace Fog::Src { constexpr auto d2lua_ov_13519 = &ClearModePacketQueues; }
-namespace Fog::Src { constexpr auto d2lua_ov_13520 = &GetConnectedClients; }
-namespace Fog::Src { constexpr auto d2lua_ov_13521 = &IsSingleplayer; }
-namespace Fog::Src { constexpr auto d2lua_ov_13522 = &SetPerIpConnectionLimit; }
-namespace Fog::Src { constexpr auto d2lua_ov_13523 = static_cast<DWORD (__stdcall *)(D2QServerStrc *, DWORD)>(&WaitForEmptyEvent); }
-namespace Fog::Src { constexpr auto d2lua_ov_13524 = &EnterCriticalSection_QServer; }
-namespace Fog::Src { constexpr auto d2lua_ov_13525 = &LeaveCriticalSection_QServer; }
-namespace Fog::Src { constexpr auto d2lua_ov_13526 = &FindClientByClientId; }
-namespace Fog::Src { constexpr auto d2lua_ov_13527 = &FindClientBySocket; }
-namespace Fog::Src { constexpr auto d2lua_ov_13528 = &IncrementClientRefCount; }
-namespace Fog::Src { constexpr auto d2lua_ov_13529 = &NET_QServerClientPacket_FreeAllPackets; }
-namespace Fog::Src { constexpr auto d2lua_ov_13530 = &LogHackList; }
-namespace Fog::Src { constexpr auto d2lua_ov_13531 = &SweepExpiredHackEntries; }
-namespace Fog::Src { constexpr auto d2lua_ov_13532 = &HACKL_RemoveIpFromHacklist; }
-namespace Fog::Src { constexpr auto d2lua_ov_13533 = &HACKL_CheckAndResetHacklistEntry; }
-namespace Fog::Src { constexpr auto d2lua_ov_13534 = &IsPerIpLimitReached; }
-namespace Fog::Src { constexpr auto d2lua_ov_13535 = &CountQueuedPacketsInMode; }
-namespace Fog::Src { constexpr auto d2lua_ov_13536 = &DequeueModePacket; }
-namespace Fog::Src { constexpr auto d2lua_ov_13537 = &WaitForEmptyEventOrPumpIo; }
-namespace Fog::Src { constexpr auto d2lua_ov_13538 = &GetTokenHashMapByTokenId; }
-namespace Fog::Src { constexpr auto d2lua_ov_13539 = &GetClientLocalIpByToken; }
-namespace Fog::Src { constexpr auto d2lua_ov_13540 = &GetClientLocalPortByToken; }
-namespace Fog::Src { constexpr auto d2lua_ov_13541 = &GetClientPeerIpByToken; }
-namespace Fog::Src { constexpr auto d2lua_ov_13542 = &GetClientPeerPortByToken; }
-namespace Fog::Src { constexpr auto d2lua_ov_13543 = &GetClientIpStringByClientId; }
-namespace Fog::Src { constexpr auto d2lua_ov_13544 = &GetClientIpByToken; }
-namespace Fog::Src { constexpr auto d2lua_ov_13545 = &ProbePeerNameByToken; }
-namespace Fog::Src { constexpr auto d2lua_ov_13546 = &GetClientSocketByToken; }
-namespace Fog::Src { constexpr auto d2lua_ov_13547 = &QSHackUnlistIP; }
-namespace Fog::Src { constexpr auto d2lua_ov_13548 = &QSHackListSize; }
-namespace Fog::Src { constexpr auto d2lua_ov_13549 = &SetHacklistLineHook; }
-namespace Fog::Src { constexpr auto d2lua_ov_13550 = &SetReservedHook; }
-namespace Fog::Src { constexpr auto d2lua_ov_13551 = &SetClientServerTokenByClientId; }
-namespace Fog::Src { constexpr auto d2lua_ov_13552 = &GetClientServerTokenByClientId; }
-namespace Fog::Src { constexpr auto d2lua_ov_13553 = &FreeHacklistBuckets; }
-namespace Fog::Src { constexpr auto d2lua_ov_13554 = &Unreferenced_006bf170; }
-namespace Fog::Src { constexpr auto d2lua_ov_13555 = &IncrementPerIpConnCount; }
-namespace Fog::Src { constexpr auto d2lua_ov_13556 = &NET_QServer_DecrementPerIpConnectionCount; }
-namespace Fog::Src { constexpr auto d2lua_ov_13557 = &PruneIpRateList; }
-namespace Fog::Src { constexpr auto d2lua_ov_13558 = &FreeIpRateList; }
-namespace Fog::Src { constexpr auto d2lua_ov_13559 = &QSERVER_EnqueueClientPacket; }
-namespace Fog::Src { constexpr auto d2lua_ov_13560 = &SetHackMode; }
-namespace Fog::Src { constexpr auto d2lua_ov_13561 = &SendToClient; }
-namespace Fog::Src { constexpr auto d2lua_ov_13562 = &Listen98Nt; }
-namespace Fog::Src { constexpr auto d2lua_ov_13563 = &CountAllQueuedPackets; }
-namespace Fog::Src { constexpr auto d2lua_ov_13564 = &_NullSubRet4; }
-namespace Fog::Src { constexpr auto d2lua_ov_13565 = static_cast<void (__stdcall *)(D2QServerStrc *, uint32_t)>(&_NullSubRet8); }
-namespace Fog::Src { constexpr auto d2lua_ov_13566 = &AddGameTokenFilter; }
-namespace Fog::Src { constexpr auto d2lua_ov_13567 = &MatchesGameTokenFilter; }
-namespace Fog::Src { constexpr auto d2lua_ov_13568 = &MatchesGameTokenFilter_Thunk; }
-namespace Fog::Src { constexpr auto d2lua_ov_13569 = &CopyWorkerTelemetrySnapshot; }
-namespace Fog::Src { constexpr auto d2lua_ov_13570 = &_NullSub_Unref_006bf740; }
-namespace Fog::Src { constexpr auto d2lua_ov_13571 = &_NullSub; }
-namespace Fog::Src { constexpr auto d2lua_ov_13572 = &NET_QServer_Init; }
-namespace Fog::Src { constexpr auto d2lua_ov_13573 = &BroadcastToAllClients; }
-namespace Fog::Src { constexpr auto d2lua_ov_13574 = &AddClient; }
-namespace Fog::Src { constexpr auto d2lua_ov_13575 = &RemoveClient; }
-namespace Fog::Src { constexpr auto d2lua_ov_13576 = &BanIpAddress; }
-namespace Fog::Src { constexpr auto d2lua_ov_13577 = &CheckIpConnectionRate; }
-namespace Fog::Src { constexpr auto d2lua_ov_13578 = &QSSpamCheck; }
-namespace Fog::Src { constexpr auto d2lua_ov_13579 = &SendToClientById; }
-namespace Fog::Src { constexpr auto d2lua_ov_13580 = &Shutdown; }
-namespace Fog::Src { constexpr auto d2lua_ov_13581 = &RemoveClientAndClearLog; }
-namespace Fog::Src { constexpr auto d2lua_ov_13582 = &SendPacketByClientId; }
-namespace Fog::Src { constexpr auto d2lua_ov_13583 = &CloseRemoteConnection; }
-namespace Fog::Src { constexpr auto d2lua_ov_13584 = &BanClient; }
-namespace Fog::Src { constexpr auto d2lua_ov_13585 = &DisconnectAndBanIp; }
-namespace Fog::Src { constexpr auto d2lua_ov_13586 = &thunk_CloseRemoteConnection; }
-namespace Fog::Src { constexpr auto d2lua_ov_13587 = &QSDisconnectIP; }
-namespace Fog::Src { constexpr auto d2lua_ov_13588 = &HACKL_DisconnectAndBanClient; }
-namespace Fog::Src { constexpr auto d2lua_ov_13589 = &CheckIfPlayerIsBannedByAddress; }
-namespace Fog::Src { constexpr auto d2lua_ov_13590 = &RecvForClient; }
+namespace Fog::Src { constexpr auto d2lua_ov_13513 = &_NullSubRet8_Unref_004080a0; }
+namespace Fog::Src { constexpr auto d2lua_ov_13514 = &_NullSubRet4_Unref_006bc850; }
+namespace Fog::Src { constexpr auto d2lua_ov_13517 = &_unused_SetupDefaultValues; }
+namespace Fog::Src { constexpr auto d2lua_ov_13518 = &StartListening; }
+namespace Fog::Src { constexpr auto d2lua_ov_13519 = &SwapWorkerSlotValue; }
+namespace Fog::Src { constexpr auto d2lua_ov_13520 = &ClearModePacketQueues; }
+namespace Fog::Src { constexpr auto d2lua_ov_13521 = &GetConnectedClients; }
+namespace Fog::Src { constexpr auto d2lua_ov_13522 = &IsSingleplayer; }
+namespace Fog::Src { constexpr auto d2lua_ov_13523 = &SetPerIpConnectionLimit; }
+namespace Fog::Src { constexpr auto d2lua_ov_13524 = static_cast<DWORD (__stdcall *)(D2QServerStrc *, DWORD)>(&WaitForEmptyEvent); }
+namespace Fog::Src { constexpr auto d2lua_ov_13525 = &EnterCriticalSection_QServer; }
+namespace Fog::Src { constexpr auto d2lua_ov_13526 = &LeaveCriticalSection_QServer; }
+namespace Fog::Src { constexpr auto d2lua_ov_13527 = &FindClientByClientId; }
+namespace Fog::Src { constexpr auto d2lua_ov_13528 = &FindClientBySocket; }
+namespace Fog::Src { constexpr auto d2lua_ov_13529 = &IncrementClientRefCount; }
+namespace Fog::Src { constexpr auto d2lua_ov_13530 = &NET_QServerClientPacket_FreeAllPackets; }
+namespace Fog::Src { constexpr auto d2lua_ov_13531 = &LogHackList; }
+namespace Fog::Src { constexpr auto d2lua_ov_13532 = &SweepExpiredHackEntries; }
+namespace Fog::Src { constexpr auto d2lua_ov_13533 = &HACKL_RemoveIpFromHacklist; }
+namespace Fog::Src { constexpr auto d2lua_ov_13534 = &HACKL_CheckAndResetHacklistEntry; }
+namespace Fog::Src { constexpr auto d2lua_ov_13535 = &IsPerIpLimitReached; }
+namespace Fog::Src { constexpr auto d2lua_ov_13536 = &CountQueuedPacketsInMode; }
+namespace Fog::Src { constexpr auto d2lua_ov_13537 = &DequeueModePacket; }
+namespace Fog::Src { constexpr auto d2lua_ov_13538 = &WaitForEmptyEventOrPumpIo; }
+namespace Fog::Src { constexpr auto d2lua_ov_13539 = &GetTokenHashMapByTokenId; }
+namespace Fog::Src { constexpr auto d2lua_ov_13540 = &GetClientLocalIpByToken; }
+namespace Fog::Src { constexpr auto d2lua_ov_13541 = &GetClientLocalPortByToken; }
+namespace Fog::Src { constexpr auto d2lua_ov_13542 = &GetClientPeerIpByToken; }
+namespace Fog::Src { constexpr auto d2lua_ov_13543 = &GetClientPeerPortByToken; }
+namespace Fog::Src { constexpr auto d2lua_ov_13544 = &GetClientIpStringByClientId; }
+namespace Fog::Src { constexpr auto d2lua_ov_13545 = &GetClientIpByToken; }
+namespace Fog::Src { constexpr auto d2lua_ov_13546 = &ProbePeerNameByToken; }
+namespace Fog::Src { constexpr auto d2lua_ov_13547 = &GetClientSocketByToken; }
+namespace Fog::Src { constexpr auto d2lua_ov_13548 = &QSHackUnlistIP; }
+namespace Fog::Src { constexpr auto d2lua_ov_13549 = &QSHackListSize; }
+namespace Fog::Src { constexpr auto d2lua_ov_13550 = &SetHacklistLineHook; }
+namespace Fog::Src { constexpr auto d2lua_ov_13551 = &SetReservedHook; }
+namespace Fog::Src { constexpr auto d2lua_ov_13552 = &SetClientServerTokenByClientId; }
+namespace Fog::Src { constexpr auto d2lua_ov_13553 = &GetClientServerTokenByClientId; }
+namespace Fog::Src { constexpr auto d2lua_ov_13554 = &FreeHacklistBuckets; }
+namespace Fog::Src { constexpr auto d2lua_ov_13555 = &Unreferenced_006bf170; }
+namespace Fog::Src { constexpr auto d2lua_ov_13556 = &IncrementPerIpConnCount; }
+namespace Fog::Src { constexpr auto d2lua_ov_13557 = &NET_QServer_DecrementPerIpConnectionCount; }
+namespace Fog::Src { constexpr auto d2lua_ov_13558 = &PruneIpRateList; }
+namespace Fog::Src { constexpr auto d2lua_ov_13559 = &FreeIpRateList; }
+namespace Fog::Src { constexpr auto d2lua_ov_13560 = &QSERVER_EnqueueClientPacket; }
+namespace Fog::Src { constexpr auto d2lua_ov_13561 = &SetHackMode; }
+namespace Fog::Src { constexpr auto d2lua_ov_13562 = &SendToClient; }
+namespace Fog::Src { constexpr auto d2lua_ov_13563 = &Listen98Nt; }
+namespace Fog::Src { constexpr auto d2lua_ov_13564 = &CountAllQueuedPackets; }
+namespace Fog::Src { constexpr auto d2lua_ov_13565 = &_NullSubRet4; }
+namespace Fog::Src { constexpr auto d2lua_ov_13566 = static_cast<void (__stdcall *)(D2QServerStrc *, uint32_t)>(&_NullSubRet8); }
+namespace Fog::Src { constexpr auto d2lua_ov_13567 = &AddGameTokenFilter; }
+namespace Fog::Src { constexpr auto d2lua_ov_13568 = &MatchesGameTokenFilter; }
+namespace Fog::Src { constexpr auto d2lua_ov_13569 = &MatchesGameTokenFilter_Thunk; }
+namespace Fog::Src { constexpr auto d2lua_ov_13570 = &CopyWorkerTelemetrySnapshot; }
+namespace Fog::Src { constexpr auto d2lua_ov_13571 = &_NullSub_Unref_006bf740; }
+namespace Fog::Src { constexpr auto d2lua_ov_13572 = &_NullSub; }
+namespace Fog::Src { constexpr auto d2lua_ov_13573 = &NET_QServer_Init; }
+namespace Fog::Src { constexpr auto d2lua_ov_13574 = &BroadcastToAllClients; }
+namespace Fog::Src { constexpr auto d2lua_ov_13575 = &AddClient; }
+namespace Fog::Src { constexpr auto d2lua_ov_13576 = &RemoveClient; }
+namespace Fog::Src { constexpr auto d2lua_ov_13577 = &BanIpAddress; }
+namespace Fog::Src { constexpr auto d2lua_ov_13578 = &CheckIpConnectionRate; }
+namespace Fog::Src { constexpr auto d2lua_ov_13579 = &QSSpamCheck; }
+namespace Fog::Src { constexpr auto d2lua_ov_13580 = &SendToClientById; }
+namespace Fog::Src { constexpr auto d2lua_ov_13581 = &Shutdown; }
+namespace Fog::Src { constexpr auto d2lua_ov_13582 = &RemoveClientAndClearLog; }
+namespace Fog::Src { constexpr auto d2lua_ov_13583 = &SendPacketByClientId; }
+namespace Fog::Src { constexpr auto d2lua_ov_13584 = &CloseRemoteConnection; }
+namespace Fog::Src { constexpr auto d2lua_ov_13585 = &BanClient; }
+namespace Fog::Src { constexpr auto d2lua_ov_13586 = &DisconnectAndBanIp; }
+namespace Fog::Src { constexpr auto d2lua_ov_13587 = &thunk_CloseRemoteConnection; }
+namespace Fog::Src { constexpr auto d2lua_ov_13588 = &QSDisconnectIP; }
+namespace Fog::Src { constexpr auto d2lua_ov_13589 = &HACKL_DisconnectAndBanClient; }
+namespace Fog::Src { constexpr auto d2lua_ov_13590 = &CheckIfPlayerIsBannedByAddress; }
+namespace Fog::Src { constexpr auto d2lua_ov_13591 = &RecvForClient; }
 
-D2LUA_OV_CHECK("Fog.Src._NullSubRet8_Unref_004080a0", ::Fog::Src::d2lua_ov_13512, "vpn");
-D2LUA_OV_CHECK("Fog.Src._NullSubRet4_Unref_006bc850", ::Fog::Src::d2lua_ov_13513, "vn");
-D2LUA_OV_CHECK("Fog.Src._unused_SetupDefaultValues", ::Fog::Src::d2lua_ov_13516, "vp");
-D2LUA_OV_CHECK("Fog.Src.StartListening", ::Fog::Src::d2lua_ov_13517, "vpn");
-D2LUA_OV_CHECK("Fog.Src.SwapWorkerSlotValue", ::Fog::Src::d2lua_ov_13518, "npnn");
-D2LUA_OV_CHECK("Fog.Src.ClearModePacketQueues", ::Fog::Src::d2lua_ov_13519, "np");
-D2LUA_OV_CHECK("Fog.Src.GetConnectedClients", ::Fog::Src::d2lua_ov_13520, "np");
-D2LUA_OV_CHECK("Fog.Src.IsSingleplayer", ::Fog::Src::d2lua_ov_13521, "np");
-D2LUA_OV_CHECK("Fog.Src.SetPerIpConnectionLimit", ::Fog::Src::d2lua_ov_13522, "vpn");
-D2LUA_OV_CHECK("Fog.Src.WaitForEmptyEvent", ::Fog::Src::d2lua_ov_13523, "npn");
-D2LUA_OV_CHECK("Fog.Src.EnterCriticalSection_QServer", ::Fog::Src::d2lua_ov_13524, "ppp");
-D2LUA_OV_CHECK("Fog.Src.LeaveCriticalSection_QServer", ::Fog::Src::d2lua_ov_13525, "vp");
-D2LUA_OV_CHECK("Fog.Src.FindClientByClientId", ::Fog::Src::d2lua_ov_13526, "ppn");
-D2LUA_OV_CHECK("Fog.Src.FindClientBySocket", ::Fog::Src::d2lua_ov_13527, "ppn");
-D2LUA_OV_CHECK("Fog.Src.IncrementClientRefCount", ::Fog::Src::d2lua_ov_13528, "vpp");
-D2LUA_OV_CHECK("Fog.Src.NET_QServerClientPacket_FreeAllPackets", ::Fog::Src::d2lua_ov_13529, "vp");
-D2LUA_OV_CHECK("Fog.Src.LogHackList", ::Fog::Src::d2lua_ov_13530, "vn");
-D2LUA_OV_CHECK("Fog.Src.SweepExpiredHackEntries", ::Fog::Src::d2lua_ov_13531, "vp");
-D2LUA_OV_CHECK("Fog.Src.HACKL_RemoveIpFromHacklist", ::Fog::Src::d2lua_ov_13532, "vppnn");
-D2LUA_OV_CHECK("Fog.Src.HACKL_CheckAndResetHacklistEntry", ::Fog::Src::d2lua_ov_13533, "npn");
-D2LUA_OV_CHECK("Fog.Src.IsPerIpLimitReached", ::Fog::Src::d2lua_ov_13534, "npp");
-D2LUA_OV_CHECK("Fog.Src.CountQueuedPacketsInMode", ::Fog::Src::d2lua_ov_13535, "npn");
-D2LUA_OV_CHECK("Fog.Src.DequeueModePacket", ::Fog::Src::d2lua_ov_13536, "npnpn");
-D2LUA_OV_CHECK("Fog.Src.WaitForEmptyEventOrPumpIo", ::Fog::Src::d2lua_ov_13537, "npn");
-D2LUA_OV_CHECK("Fog.Src.GetTokenHashMapByTokenId", ::Fog::Src::d2lua_ov_13538, "ppnp");
-D2LUA_OV_CHECK("Fog.Src.GetClientLocalIpByToken", ::Fog::Src::d2lua_ov_13539, "npn");
-D2LUA_OV_CHECK("Fog.Src.GetClientLocalPortByToken", ::Fog::Src::d2lua_ov_13540, "npn");
-D2LUA_OV_CHECK("Fog.Src.GetClientPeerIpByToken", ::Fog::Src::d2lua_ov_13541, "npn");
-D2LUA_OV_CHECK("Fog.Src.GetClientPeerPortByToken", ::Fog::Src::d2lua_ov_13542, "npn");
-D2LUA_OV_CHECK("Fog.Src.GetClientIpStringByClientId", ::Fog::Src::d2lua_ov_13543, "vpnpn");
-D2LUA_OV_CHECK("Fog.Src.GetClientIpByToken", ::Fog::Src::d2lua_ov_13544, "npn");
-D2LUA_OV_CHECK("Fog.Src.ProbePeerNameByToken", ::Fog::Src::d2lua_ov_13545, "npn");
-D2LUA_OV_CHECK("Fog.Src.GetClientSocketByToken", ::Fog::Src::d2lua_ov_13546, "npn");
-static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::Fog::Src::d2lua_ov_13547)::Kinds()), "Fog.Src.QSHackUnlistIP takes or returns a record by value");
-D2LUA_OV_CHECK("Fog.Src.QSHackListSize", ::Fog::Src::d2lua_ov_13548, "vppn");
-D2LUA_OV_CHECK("Fog.Src.SetHacklistLineHook", ::Fog::Src::d2lua_ov_13549, "vpp");
-D2LUA_OV_CHECK("Fog.Src.SetReservedHook", ::Fog::Src::d2lua_ov_13550, "vpp");
-D2LUA_OV_CHECK("Fog.Src.SetClientServerTokenByClientId", ::Fog::Src::d2lua_ov_13551, "vpnn");
-D2LUA_OV_CHECK("Fog.Src.GetClientServerTokenByClientId", ::Fog::Src::d2lua_ov_13552, "npn");
-D2LUA_OV_CHECK("Fog.Src.FreeHacklistBuckets", ::Fog::Src::d2lua_ov_13553, "vp");
-D2LUA_OV_CHECK("Fog.Src.Unreferenced_006bf170", ::Fog::Src::d2lua_ov_13554, "vp");
-D2LUA_OV_CHECK("Fog.Src.IncrementPerIpConnCount", ::Fog::Src::d2lua_ov_13555, "npp");
-D2LUA_OV_CHECK("Fog.Src.NET_QServer_DecrementPerIpConnectionCount", ::Fog::Src::d2lua_ov_13556, "npp");
-D2LUA_OV_CHECK("Fog.Src.PruneIpRateList", ::Fog::Src::d2lua_ov_13557, "np");
-D2LUA_OV_CHECK("Fog.Src.FreeIpRateList", ::Fog::Src::d2lua_ov_13558, "vp");
-D2LUA_OV_CHECK("Fog.Src.QSERVER_EnqueueClientPacket", ::Fog::Src::d2lua_ov_13559, "nppnn");
-D2LUA_OV_CHECK("Fog.Src.SetHackMode", ::Fog::Src::d2lua_ov_13560, "vpn");
-D2LUA_OV_CHECK("Fog.Src.SendToClient", ::Fog::Src::d2lua_ov_13561, "npppn");
-D2LUA_OV_CHECK("Fog.Src.Listen98Nt", ::Fog::Src::d2lua_ov_13562, "vpn");
-D2LUA_OV_CHECK("Fog.Src.CountAllQueuedPackets", ::Fog::Src::d2lua_ov_13563, "np");
-D2LUA_OV_CHECK("Fog.Src._NullSubRet4", ::Fog::Src::d2lua_ov_13564, "vp");
-D2LUA_OV_CHECK("Fog.Src._NullSubRet8", ::Fog::Src::d2lua_ov_13565, "vpn");
-D2LUA_OV_CHECK("Fog.Src.AddGameTokenFilter", ::Fog::Src::d2lua_ov_13566, "vpnn");
-D2LUA_OV_CHECK("Fog.Src.MatchesGameTokenFilter", ::Fog::Src::d2lua_ov_13567, "npn");
-D2LUA_OV_CHECK("Fog.Src.MatchesGameTokenFilter_Thunk", ::Fog::Src::d2lua_ov_13568, "npn");
-D2LUA_OV_CHECK("Fog.Src.CopyWorkerTelemetrySnapshot", ::Fog::Src::d2lua_ov_13569, "vppn");
-D2LUA_OV_CHECK("Fog.Src._NullSub_Unref_006bf740", ::Fog::Src::d2lua_ov_13570, "v");
-D2LUA_OV_CHECK("Fog.Src._NullSub", ::Fog::Src::d2lua_ov_13571, "v");
-D2LUA_OV_CHECK("Fog.Src.NET_QServer_Init", ::Fog::Src::d2lua_ov_13572, "pnnnnpppp");
-D2LUA_OV_CHECK("Fog.Src.BroadcastToAllClients", ::Fog::Src::d2lua_ov_13573, "nppn");
-D2LUA_OV_CHECK("Fog.Src.AddClient", ::Fog::Src::d2lua_ov_13574, "ppnn");
-D2LUA_OV_CHECK("Fog.Src.RemoveClient", ::Fog::Src::d2lua_ov_13575, "vpn");
-D2LUA_OV_CHECK("Fog.Src.BanIpAddress", ::Fog::Src::d2lua_ov_13576, "vppnn");
-D2LUA_OV_CHECK("Fog.Src.CheckIpConnectionRate", ::Fog::Src::d2lua_ov_13577, "npp");
-D2LUA_OV_CHECK("Fog.Src.QSSpamCheck", ::Fog::Src::d2lua_ov_13578, "nppn");
-D2LUA_OV_CHECK("Fog.Src.SendToClientById", ::Fog::Src::d2lua_ov_13579, "npnpn");
-D2LUA_OV_CHECK("Fog.Src.Shutdown", ::Fog::Src::d2lua_ov_13580, "nppn");
-D2LUA_OV_CHECK("Fog.Src.RemoveClientAndClearLog", ::Fog::Src::d2lua_ov_13581, "vpp");
-D2LUA_OV_CHECK("Fog.Src.SendPacketByClientId", ::Fog::Src::d2lua_ov_13582, "npnpn");
-D2LUA_OV_CHECK("Fog.Src.CloseRemoteConnection", ::Fog::Src::d2lua_ov_13583, "vpnpn");
-D2LUA_OV_CHECK("Fog.Src.BanClient", ::Fog::Src::d2lua_ov_13584, "vpnpn");
-D2LUA_OV_CHECK("Fog.Src.DisconnectAndBanIp", ::Fog::Src::d2lua_ov_13585, "vpnpn");
-D2LUA_OV_CHECK("Fog.Src.thunk_CloseRemoteConnection", ::Fog::Src::d2lua_ov_13586, "vpnpn");
-static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::Fog::Src::d2lua_ov_13587)::Kinds()), "Fog.Src.QSDisconnectIP takes or returns a record by value");
-D2LUA_OV_CHECK("Fog.Src.HACKL_DisconnectAndBanClient", ::Fog::Src::d2lua_ov_13588, "vnpnp");
-D2LUA_OV_CHECK("Fog.Src.CheckIfPlayerIsBannedByAddress", ::Fog::Src::d2lua_ov_13589, "npppn");
-D2LUA_OV_CHECK("Fog.Src.RecvForClient", ::Fog::Src::d2lua_ov_13590, "vpp");
+D2LUA_OV_CHECK("Fog.Src._NullSubRet8_Unref_004080a0", ::Fog::Src::d2lua_ov_13513, "vpn");
+D2LUA_OV_CHECK("Fog.Src._NullSubRet4_Unref_006bc850", ::Fog::Src::d2lua_ov_13514, "vn");
+D2LUA_OV_CHECK("Fog.Src._unused_SetupDefaultValues", ::Fog::Src::d2lua_ov_13517, "vp");
+D2LUA_OV_CHECK("Fog.Src.StartListening", ::Fog::Src::d2lua_ov_13518, "vpn");
+D2LUA_OV_CHECK("Fog.Src.SwapWorkerSlotValue", ::Fog::Src::d2lua_ov_13519, "npnn");
+D2LUA_OV_CHECK("Fog.Src.ClearModePacketQueues", ::Fog::Src::d2lua_ov_13520, "np");
+D2LUA_OV_CHECK("Fog.Src.GetConnectedClients", ::Fog::Src::d2lua_ov_13521, "np");
+D2LUA_OV_CHECK("Fog.Src.IsSingleplayer", ::Fog::Src::d2lua_ov_13522, "np");
+D2LUA_OV_CHECK("Fog.Src.SetPerIpConnectionLimit", ::Fog::Src::d2lua_ov_13523, "vpn");
+D2LUA_OV_CHECK("Fog.Src.WaitForEmptyEvent", ::Fog::Src::d2lua_ov_13524, "npn");
+D2LUA_OV_CHECK("Fog.Src.EnterCriticalSection_QServer", ::Fog::Src::d2lua_ov_13525, "ppp");
+D2LUA_OV_CHECK("Fog.Src.LeaveCriticalSection_QServer", ::Fog::Src::d2lua_ov_13526, "vp");
+D2LUA_OV_CHECK("Fog.Src.FindClientByClientId", ::Fog::Src::d2lua_ov_13527, "ppn");
+D2LUA_OV_CHECK("Fog.Src.FindClientBySocket", ::Fog::Src::d2lua_ov_13528, "ppn");
+D2LUA_OV_CHECK("Fog.Src.IncrementClientRefCount", ::Fog::Src::d2lua_ov_13529, "vpp");
+D2LUA_OV_CHECK("Fog.Src.NET_QServerClientPacket_FreeAllPackets", ::Fog::Src::d2lua_ov_13530, "vp");
+D2LUA_OV_CHECK("Fog.Src.LogHackList", ::Fog::Src::d2lua_ov_13531, "vn");
+D2LUA_OV_CHECK("Fog.Src.SweepExpiredHackEntries", ::Fog::Src::d2lua_ov_13532, "vp");
+D2LUA_OV_CHECK("Fog.Src.HACKL_RemoveIpFromHacklist", ::Fog::Src::d2lua_ov_13533, "vppnn");
+D2LUA_OV_CHECK("Fog.Src.HACKL_CheckAndResetHacklistEntry", ::Fog::Src::d2lua_ov_13534, "npn");
+D2LUA_OV_CHECK("Fog.Src.IsPerIpLimitReached", ::Fog::Src::d2lua_ov_13535, "npp");
+D2LUA_OV_CHECK("Fog.Src.CountQueuedPacketsInMode", ::Fog::Src::d2lua_ov_13536, "npn");
+D2LUA_OV_CHECK("Fog.Src.DequeueModePacket", ::Fog::Src::d2lua_ov_13537, "npnpn");
+D2LUA_OV_CHECK("Fog.Src.WaitForEmptyEventOrPumpIo", ::Fog::Src::d2lua_ov_13538, "npn");
+D2LUA_OV_CHECK("Fog.Src.GetTokenHashMapByTokenId", ::Fog::Src::d2lua_ov_13539, "ppnp");
+D2LUA_OV_CHECK("Fog.Src.GetClientLocalIpByToken", ::Fog::Src::d2lua_ov_13540, "npn");
+D2LUA_OV_CHECK("Fog.Src.GetClientLocalPortByToken", ::Fog::Src::d2lua_ov_13541, "npn");
+D2LUA_OV_CHECK("Fog.Src.GetClientPeerIpByToken", ::Fog::Src::d2lua_ov_13542, "npn");
+D2LUA_OV_CHECK("Fog.Src.GetClientPeerPortByToken", ::Fog::Src::d2lua_ov_13543, "npn");
+D2LUA_OV_CHECK("Fog.Src.GetClientIpStringByClientId", ::Fog::Src::d2lua_ov_13544, "vpnpn");
+D2LUA_OV_CHECK("Fog.Src.GetClientIpByToken", ::Fog::Src::d2lua_ov_13545, "npn");
+D2LUA_OV_CHECK("Fog.Src.ProbePeerNameByToken", ::Fog::Src::d2lua_ov_13546, "npn");
+D2LUA_OV_CHECK("Fog.Src.GetClientSocketByToken", ::Fog::Src::d2lua_ov_13547, "npn");
+static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::Fog::Src::d2lua_ov_13548)::Kinds()), "Fog.Src.QSHackUnlistIP takes or returns a record by value");
+D2LUA_OV_CHECK("Fog.Src.QSHackListSize", ::Fog::Src::d2lua_ov_13549, "vppn");
+D2LUA_OV_CHECK("Fog.Src.SetHacklistLineHook", ::Fog::Src::d2lua_ov_13550, "vpp");
+D2LUA_OV_CHECK("Fog.Src.SetReservedHook", ::Fog::Src::d2lua_ov_13551, "vpp");
+D2LUA_OV_CHECK("Fog.Src.SetClientServerTokenByClientId", ::Fog::Src::d2lua_ov_13552, "vpnn");
+D2LUA_OV_CHECK("Fog.Src.GetClientServerTokenByClientId", ::Fog::Src::d2lua_ov_13553, "npn");
+D2LUA_OV_CHECK("Fog.Src.FreeHacklistBuckets", ::Fog::Src::d2lua_ov_13554, "vp");
+D2LUA_OV_CHECK("Fog.Src.Unreferenced_006bf170", ::Fog::Src::d2lua_ov_13555, "vp");
+D2LUA_OV_CHECK("Fog.Src.IncrementPerIpConnCount", ::Fog::Src::d2lua_ov_13556, "npp");
+D2LUA_OV_CHECK("Fog.Src.NET_QServer_DecrementPerIpConnectionCount", ::Fog::Src::d2lua_ov_13557, "npp");
+D2LUA_OV_CHECK("Fog.Src.PruneIpRateList", ::Fog::Src::d2lua_ov_13558, "np");
+D2LUA_OV_CHECK("Fog.Src.FreeIpRateList", ::Fog::Src::d2lua_ov_13559, "vp");
+D2LUA_OV_CHECK("Fog.Src.QSERVER_EnqueueClientPacket", ::Fog::Src::d2lua_ov_13560, "nppnn");
+D2LUA_OV_CHECK("Fog.Src.SetHackMode", ::Fog::Src::d2lua_ov_13561, "vpn");
+D2LUA_OV_CHECK("Fog.Src.SendToClient", ::Fog::Src::d2lua_ov_13562, "npppn");
+D2LUA_OV_CHECK("Fog.Src.Listen98Nt", ::Fog::Src::d2lua_ov_13563, "vpn");
+D2LUA_OV_CHECK("Fog.Src.CountAllQueuedPackets", ::Fog::Src::d2lua_ov_13564, "np");
+D2LUA_OV_CHECK("Fog.Src._NullSubRet4", ::Fog::Src::d2lua_ov_13565, "vp");
+D2LUA_OV_CHECK("Fog.Src._NullSubRet8", ::Fog::Src::d2lua_ov_13566, "vpn");
+D2LUA_OV_CHECK("Fog.Src.AddGameTokenFilter", ::Fog::Src::d2lua_ov_13567, "vpnn");
+D2LUA_OV_CHECK("Fog.Src.MatchesGameTokenFilter", ::Fog::Src::d2lua_ov_13568, "npn");
+D2LUA_OV_CHECK("Fog.Src.MatchesGameTokenFilter_Thunk", ::Fog::Src::d2lua_ov_13569, "npn");
+D2LUA_OV_CHECK("Fog.Src.CopyWorkerTelemetrySnapshot", ::Fog::Src::d2lua_ov_13570, "vppn");
+D2LUA_OV_CHECK("Fog.Src._NullSub_Unref_006bf740", ::Fog::Src::d2lua_ov_13571, "v");
+D2LUA_OV_CHECK("Fog.Src._NullSub", ::Fog::Src::d2lua_ov_13572, "v");
+D2LUA_OV_CHECK("Fog.Src.NET_QServer_Init", ::Fog::Src::d2lua_ov_13573, "pnnnnpppp");
+D2LUA_OV_CHECK("Fog.Src.BroadcastToAllClients", ::Fog::Src::d2lua_ov_13574, "nppn");
+D2LUA_OV_CHECK("Fog.Src.AddClient", ::Fog::Src::d2lua_ov_13575, "ppnn");
+D2LUA_OV_CHECK("Fog.Src.RemoveClient", ::Fog::Src::d2lua_ov_13576, "vpn");
+D2LUA_OV_CHECK("Fog.Src.BanIpAddress", ::Fog::Src::d2lua_ov_13577, "vppnn");
+D2LUA_OV_CHECK("Fog.Src.CheckIpConnectionRate", ::Fog::Src::d2lua_ov_13578, "npp");
+D2LUA_OV_CHECK("Fog.Src.QSSpamCheck", ::Fog::Src::d2lua_ov_13579, "nppn");
+D2LUA_OV_CHECK("Fog.Src.SendToClientById", ::Fog::Src::d2lua_ov_13580, "npnpn");
+D2LUA_OV_CHECK("Fog.Src.Shutdown", ::Fog::Src::d2lua_ov_13581, "nppn");
+D2LUA_OV_CHECK("Fog.Src.RemoveClientAndClearLog", ::Fog::Src::d2lua_ov_13582, "vpp");
+D2LUA_OV_CHECK("Fog.Src.SendPacketByClientId", ::Fog::Src::d2lua_ov_13583, "npnpn");
+D2LUA_OV_CHECK("Fog.Src.CloseRemoteConnection", ::Fog::Src::d2lua_ov_13584, "vpnpn");
+D2LUA_OV_CHECK("Fog.Src.BanClient", ::Fog::Src::d2lua_ov_13585, "vpnpn");
+D2LUA_OV_CHECK("Fog.Src.DisconnectAndBanIp", ::Fog::Src::d2lua_ov_13586, "vpnpn");
+D2LUA_OV_CHECK("Fog.Src.thunk_CloseRemoteConnection", ::Fog::Src::d2lua_ov_13587, "vpnpn");
+static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::Fog::Src::d2lua_ov_13588)::Kinds()), "Fog.Src.QSDisconnectIP takes or returns a record by value");
+D2LUA_OV_CHECK("Fog.Src.HACKL_DisconnectAndBanClient", ::Fog::Src::d2lua_ov_13589, "vnpnp");
+D2LUA_OV_CHECK("Fog.Src.CheckIfPlayerIsBannedByAddress", ::Fog::Src::d2lua_ov_13590, "npppn");
+D2LUA_OV_CHECK("Fog.Src.RecvForClient", ::Fog::Src::d2lua_ov_13591, "vpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13512, "Fog.Src._NullSubRet8_Unref_004080a0", ::Fog::Src::d2lua_ov_13512, 6, "vpn", "D2QServerStrc"),
-    D2LUA_OV(13513, "Fog.Src._NullSubRet4_Unref_006bc850", ::Fog::Src::d2lua_ov_13513, 6, "vn", ""),
-    D2LUA_OV_REFUSED(13514, "Fog.Src._NullSubTrace", nullptr, 6, "vpp", 1),
-    D2LUA_OV_REFUSED(13515, "Fog.Src.QSERVER_LOG", nullptr, 6, "vpp", 1),
-    D2LUA_OV(13516, "Fog.Src._unused_SetupDefaultValues", ::Fog::Src::d2lua_ov_13516, 6, "vp", "int"),
-    D2LUA_OV(13517, "Fog.Src.StartListening", ::Fog::Src::d2lua_ov_13517, 6, "vpn", "D2QServerStrc"),
-    D2LUA_OV(13518, "Fog.Src.SwapWorkerSlotValue", ::Fog::Src::d2lua_ov_13518, 6, "npnn", "D2QServerStrc"),
-    D2LUA_OV(13519, "Fog.Src.ClearModePacketQueues", ::Fog::Src::d2lua_ov_13519, 6, "np", "D2QServerStrc"),
-    D2LUA_OV(13520, "Fog.Src.GetConnectedClients", ::Fog::Src::d2lua_ov_13520, 6, "np", "D2QServerStrc"),
-    D2LUA_OV(13521, "Fog.Src.IsSingleplayer", ::Fog::Src::d2lua_ov_13521, 6, "np", "D2QServerStrc"),
-    D2LUA_OV(13522, "Fog.Src.SetPerIpConnectionLimit", ::Fog::Src::d2lua_ov_13522, 6, "vpn", "D2QServerStrc"),
-    D2LUA_OV(13523, "Fog.Src.WaitForEmptyEvent", ::Fog::Src::d2lua_ov_13523, 6, "npn", "D2QServerStrc"),
-    D2LUA_OV(13524, "Fog.Src.EnterCriticalSection_QServer", ::Fog::Src::d2lua_ov_13524, 6, "ppp", "FogCritSectLockStrc|FogCritSectLockStrc|LPCRITICAL_SECTION"),
-    D2LUA_OV(13525, "Fog.Src.LeaveCriticalSection_QServer", ::Fog::Src::d2lua_ov_13525, 6, "vp", "FogCritSectLockStrc"),
-    D2LUA_OV(13526, "Fog.Src.FindClientByClientId", ::Fog::Src::d2lua_ov_13526, 6, "ppn", "D2QServerClientConnectionStrc|D2QServerStrc"),
-    D2LUA_OV(13527, "Fog.Src.FindClientBySocket", ::Fog::Src::d2lua_ov_13527, 6, "ppn", "D2QServerClientConnectionStrc|D2QServerStrc"),
-    D2LUA_OV(13528, "Fog.Src.IncrementClientRefCount", ::Fog::Src::d2lua_ov_13528, 6, "vpp", "D2QServerStrc|D2QServerClientConnectionStrc"),
-    D2LUA_OV(13529, "Fog.Src.NET_QServerClientPacket_FreeAllPackets", ::Fog::Src::d2lua_ov_13529, 6, "vp", "D2QServerClientConnectionStrc"),
-    D2LUA_OV(13530, "Fog.Src.LogHackList", ::Fog::Src::d2lua_ov_13530, 6, "vn", ""),
-    D2LUA_OV(13531, "Fog.Src.SweepExpiredHackEntries", ::Fog::Src::d2lua_ov_13531, 6, "vp", "D2QServerStrc"),
-    D2LUA_OV(13532, "Fog.Src.HACKL_RemoveIpFromHacklist", ::Fog::Src::d2lua_ov_13532, 6, "vppnn", "D2QServerStrc|char"),
-    D2LUA_OV(13533, "Fog.Src.HACKL_CheckAndResetHacklistEntry", ::Fog::Src::d2lua_ov_13533, 6, "npn", "D2QServerStrc"),
-    D2LUA_OV(13534, "Fog.Src.IsPerIpLimitReached", ::Fog::Src::d2lua_ov_13534, 6, "npp", "D2QServerStrc|in_addr"),
-    D2LUA_OV(13535, "Fog.Src.CountQueuedPacketsInMode", ::Fog::Src::d2lua_ov_13535, 6, "npn", "D2QServerStrc"),
-    D2LUA_OV(13536, "Fog.Src.DequeueModePacket", ::Fog::Src::d2lua_ov_13536, 6, "npnpn", "D2QServerStrc|char"),
-    D2LUA_OV(13537, "Fog.Src.WaitForEmptyEventOrPumpIo", ::Fog::Src::d2lua_ov_13537, 6, "npn", "D2QServerStrc"),
-    D2LUA_OV(13538, "Fog.Src.GetTokenHashMapByTokenId", ::Fog::Src::d2lua_ov_13538, 6, "ppnp", "D2QServerClientConnectionStrc|D2QServerStrc|D2TSExplicitListHeadStrc"),
-    D2LUA_OV(13539, "Fog.Src.GetClientLocalIpByToken", ::Fog::Src::d2lua_ov_13539, 6, "npn", "D2QServerStrc"),
-    D2LUA_OV(13540, "Fog.Src.GetClientLocalPortByToken", ::Fog::Src::d2lua_ov_13540, 6, "npn", "D2QServerStrc"),
-    D2LUA_OV(13541, "Fog.Src.GetClientPeerIpByToken", ::Fog::Src::d2lua_ov_13541, 6, "npn", "D2QServerStrc"),
-    D2LUA_OV(13542, "Fog.Src.GetClientPeerPortByToken", ::Fog::Src::d2lua_ov_13542, 6, "npn", "D2QServerStrc"),
-    D2LUA_OV(13543, "Fog.Src.GetClientIpStringByClientId", ::Fog::Src::d2lua_ov_13543, 6, "vpnpn", "D2QServerStrc|char"),
-    D2LUA_OV(13544, "Fog.Src.GetClientIpByToken", ::Fog::Src::d2lua_ov_13544, 6, "npn", "D2QServerStrc"),
-    D2LUA_OV(13545, "Fog.Src.ProbePeerNameByToken", ::Fog::Src::d2lua_ov_13545, 6, "npn", "D2QServerStrc"),
-    D2LUA_OV(13546, "Fog.Src.GetClientSocketByToken", ::Fog::Src::d2lua_ov_13546, 6, "npn", "D2QServerStrc"),
-    D2LUA_OV_REFUSED(13547, "Fog.Src.QSHackUnlistIP", D2LuaOv::EntryOfBytes(&::Fog::Src::d2lua_ov_13547, sizeof(::Fog::Src::d2lua_ov_13547), std::is_member_function_pointer<decltype(::Fog::Src::d2lua_ov_13547)>::value), 6, "vpxpn", 2),
-    D2LUA_OV(13548, "Fog.Src.QSHackListSize", ::Fog::Src::d2lua_ov_13548, 6, "vppn", "D2QServerStrc|char"),
-    D2LUA_OV(13549, "Fog.Src.SetHacklistLineHook", ::Fog::Src::d2lua_ov_13549, 6, "vpp", "D2QServerStrc|fpD2QServerLineHook"),
-    D2LUA_OV(13550, "Fog.Src.SetReservedHook", ::Fog::Src::d2lua_ov_13550, 6, "vpp", "D2QServerStrc|void"),
-    D2LUA_OV(13551, "Fog.Src.SetClientServerTokenByClientId", ::Fog::Src::d2lua_ov_13551, 6, "vpnn", "D2QServerStrc"),
-    D2LUA_OV(13552, "Fog.Src.GetClientServerTokenByClientId", ::Fog::Src::d2lua_ov_13552, 6, "npn", "D2QServerStrc"),
-    D2LUA_OV(13553, "Fog.Src.FreeHacklistBuckets", ::Fog::Src::d2lua_ov_13553, 6, "vp", "D2QServerStrc"),
-    D2LUA_OV(13554, "Fog.Src.Unreferenced_006bf170", ::Fog::Src::d2lua_ov_13554, 6, "vp", "D2QServerStrc"),
-    D2LUA_OV(13555, "Fog.Src.IncrementPerIpConnCount", ::Fog::Src::d2lua_ov_13555, 6, "npp", "D2QServerStrc|in_addr"),
-    D2LUA_OV(13556, "Fog.Src.NET_QServer_DecrementPerIpConnectionCount", ::Fog::Src::d2lua_ov_13556, 6, "npp", "in_addr|D2QServerStrc"),
-    D2LUA_OV(13557, "Fog.Src.PruneIpRateList", ::Fog::Src::d2lua_ov_13557, 6, "np", "D2QServerStrc"),
-    D2LUA_OV(13558, "Fog.Src.FreeIpRateList", ::Fog::Src::d2lua_ov_13558, 6, "vp", "D2QServerStrc"),
-    D2LUA_OV(13559, "Fog.Src.QSERVER_EnqueueClientPacket", ::Fog::Src::d2lua_ov_13559, 6, "nppnn", "D2QServerStrc|char"),
-    D2LUA_OV(13560, "Fog.Src.SetHackMode", ::Fog::Src::d2lua_ov_13560, 6, "vpn", "D2QServerStrc"),
-    D2LUA_OV(13561, "Fog.Src.SendToClient", ::Fog::Src::d2lua_ov_13561, 6, "npppn", "D2QServerStrc|D2QServerClientConnectionStrc|char"),
-    D2LUA_OV(13562, "Fog.Src.Listen98Nt", ::Fog::Src::d2lua_ov_13562, 6, "vpn", "D2QServerStrc"),
-    D2LUA_OV(13563, "Fog.Src.CountAllQueuedPackets", ::Fog::Src::d2lua_ov_13563, 6, "np", "D2QServerStrc"),
-    D2LUA_OV(13564, "Fog.Src._NullSubRet4", ::Fog::Src::d2lua_ov_13564, 6, "vp", "D2QServerStrc"),
-    D2LUA_OV(13565, "Fog.Src._NullSubRet8", ::Fog::Src::d2lua_ov_13565, 6, "vpn", "D2QServerStrc"),
-    D2LUA_OV(13566, "Fog.Src.AddGameTokenFilter", ::Fog::Src::d2lua_ov_13566, 6, "vpnn", "D2QServerStrc"),
-    D2LUA_OV(13567, "Fog.Src.MatchesGameTokenFilter", ::Fog::Src::d2lua_ov_13567, 6, "npn", "D2QServerStrc"),
-    D2LUA_OV(13568, "Fog.Src.MatchesGameTokenFilter_Thunk", ::Fog::Src::d2lua_ov_13568, 6, "npn", "D2QServerStrc"),
-    D2LUA_OV(13569, "Fog.Src.CopyWorkerTelemetrySnapshot", ::Fog::Src::d2lua_ov_13569, 6, "vppn", "D2QServerStrc|D2QServerWorkerTelemetryStrc"),
-    D2LUA_OV(13570, "Fog.Src._NullSub_Unref_006bf740", ::Fog::Src::d2lua_ov_13570, 6, "v", ""),
-    D2LUA_OV(13571, "Fog.Src._NullSub", ::Fog::Src::d2lua_ov_13571, 6, "v", ""),
-    D2LUA_OV(13572, "Fog.Src.NET_QServer_Init", ::Fog::Src::d2lua_ov_13572, 6, "pnnnnpppp", "D2QServerStrc|fpD2QServerPacketClassifier|fpD2QServerSourceLineHook|fpD2QServerSourceLineHook|fpD2QServerSinglePlayerSendHook"),
-    D2LUA_OV(13573, "Fog.Src.BroadcastToAllClients", ::Fog::Src::d2lua_ov_13573, 6, "nppn", "D2QServerStrc|char"),
-    D2LUA_OV(13574, "Fog.Src.AddClient", ::Fog::Src::d2lua_ov_13574, 6, "ppnn", "D2QServerClientContainerStrc|D2QServerStrc"),
-    D2LUA_OV(13575, "Fog.Src.RemoveClient", ::Fog::Src::d2lua_ov_13575, 6, "vpn", "D2QServerStrc"),
-    D2LUA_OV(13576, "Fog.Src.BanIpAddress", ::Fog::Src::d2lua_ov_13576, 6, "vppnn", "D2QServerStrc|char"),
-    D2LUA_OV(13577, "Fog.Src.CheckIpConnectionRate", ::Fog::Src::d2lua_ov_13577, 6, "npp", "D2QServerStrc|in_addr"),
-    D2LUA_OV(13578, "Fog.Src.QSSpamCheck", ::Fog::Src::d2lua_ov_13578, 6, "nppn", "D2QServerClientConnectionStrc|D2QServerStrc"),
-    D2LUA_OV(13579, "Fog.Src.SendToClientById", ::Fog::Src::d2lua_ov_13579, 6, "npnpn", "D2QServerStrc|char"),
-    D2LUA_OV(13580, "Fog.Src.Shutdown", ::Fog::Src::d2lua_ov_13580, 6, "nppn", "D2QServerStrc|char"),
-    D2LUA_OV(13581, "Fog.Src.RemoveClientAndClearLog", ::Fog::Src::d2lua_ov_13581, 6, "vpp", "D2QServerStrc|D2QServerClientConnectionStrc"),
-    D2LUA_OV(13582, "Fog.Src.SendPacketByClientId", ::Fog::Src::d2lua_ov_13582, 6, "npnpn", "D2QServerStrc|char"),
-    D2LUA_OV(13583, "Fog.Src.CloseRemoteConnection", ::Fog::Src::d2lua_ov_13583, 6, "vpnpn", "D2QServerStrc|char"),
-    D2LUA_OV(13584, "Fog.Src.BanClient", ::Fog::Src::d2lua_ov_13584, 6, "vpnpn", "D2QServerStrc|char"),
-    D2LUA_OV(13585, "Fog.Src.DisconnectAndBanIp", ::Fog::Src::d2lua_ov_13585, 6, "vpnpn", "D2QServerStrc|char"),
-    D2LUA_OV(13586, "Fog.Src.thunk_CloseRemoteConnection", ::Fog::Src::d2lua_ov_13586, 6, "vpnpn", "D2QServerStrc|char"),
-    D2LUA_OV_REFUSED(13587, "Fog.Src.QSDisconnectIP", D2LuaOv::EntryOfBytes(&::Fog::Src::d2lua_ov_13587, sizeof(::Fog::Src::d2lua_ov_13587), std::is_member_function_pointer<decltype(::Fog::Src::d2lua_ov_13587)>::value), 6, "vpxpn", 2),
-    D2LUA_OV(13588, "Fog.Src.HACKL_DisconnectAndBanClient", ::Fog::Src::d2lua_ov_13588, 6, "vnpnp", "char|D2QServerStrc"),
-    D2LUA_OV(13589, "Fog.Src.CheckIfPlayerIsBannedByAddress", ::Fog::Src::d2lua_ov_13589, 6, "npppn", "D2QServerStrc|in_addr|char"),
-    D2LUA_OV(13590, "Fog.Src.RecvForClient", ::Fog::Src::d2lua_ov_13590, 6, "vpp", "D2QServerStrc|D2QServerClientConnectionStrc"),
+    D2LUA_OV(13513, "Fog.Src._NullSubRet8_Unref_004080a0", ::Fog::Src::d2lua_ov_13513, 6, "vpn", "D2QServerStrc"),
+    D2LUA_OV(13514, "Fog.Src._NullSubRet4_Unref_006bc850", ::Fog::Src::d2lua_ov_13514, 6, "vn", ""),
+    D2LUA_OV_REFUSED(13515, "Fog.Src._NullSubTrace", nullptr, 6, "vpp", 1),
+    D2LUA_OV_REFUSED(13516, "Fog.Src.QSERVER_LOG", nullptr, 6, "vpp", 1),
+    D2LUA_OV(13517, "Fog.Src._unused_SetupDefaultValues", ::Fog::Src::d2lua_ov_13517, 6, "vp", "int"),
+    D2LUA_OV(13518, "Fog.Src.StartListening", ::Fog::Src::d2lua_ov_13518, 6, "vpn", "D2QServerStrc"),
+    D2LUA_OV(13519, "Fog.Src.SwapWorkerSlotValue", ::Fog::Src::d2lua_ov_13519, 6, "npnn", "D2QServerStrc"),
+    D2LUA_OV(13520, "Fog.Src.ClearModePacketQueues", ::Fog::Src::d2lua_ov_13520, 6, "np", "D2QServerStrc"),
+    D2LUA_OV(13521, "Fog.Src.GetConnectedClients", ::Fog::Src::d2lua_ov_13521, 6, "np", "D2QServerStrc"),
+    D2LUA_OV(13522, "Fog.Src.IsSingleplayer", ::Fog::Src::d2lua_ov_13522, 6, "np", "D2QServerStrc"),
+    D2LUA_OV(13523, "Fog.Src.SetPerIpConnectionLimit", ::Fog::Src::d2lua_ov_13523, 6, "vpn", "D2QServerStrc"),
+    D2LUA_OV(13524, "Fog.Src.WaitForEmptyEvent", ::Fog::Src::d2lua_ov_13524, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV(13525, "Fog.Src.EnterCriticalSection_QServer", ::Fog::Src::d2lua_ov_13525, 6, "ppp", "FogCritSectLockStrc|FogCritSectLockStrc|LPCRITICAL_SECTION"),
+    D2LUA_OV(13526, "Fog.Src.LeaveCriticalSection_QServer", ::Fog::Src::d2lua_ov_13526, 6, "vp", "FogCritSectLockStrc"),
+    D2LUA_OV(13527, "Fog.Src.FindClientByClientId", ::Fog::Src::d2lua_ov_13527, 6, "ppn", "D2QServerClientConnectionStrc|D2QServerStrc"),
+    D2LUA_OV(13528, "Fog.Src.FindClientBySocket", ::Fog::Src::d2lua_ov_13528, 6, "ppn", "D2QServerClientConnectionStrc|D2QServerStrc"),
+    D2LUA_OV(13529, "Fog.Src.IncrementClientRefCount", ::Fog::Src::d2lua_ov_13529, 6, "vpp", "D2QServerStrc|D2QServerClientConnectionStrc"),
+    D2LUA_OV(13530, "Fog.Src.NET_QServerClientPacket_FreeAllPackets", ::Fog::Src::d2lua_ov_13530, 6, "vp", "D2QServerClientConnectionStrc"),
+    D2LUA_OV(13531, "Fog.Src.LogHackList", ::Fog::Src::d2lua_ov_13531, 6, "vn", ""),
+    D2LUA_OV(13532, "Fog.Src.SweepExpiredHackEntries", ::Fog::Src::d2lua_ov_13532, 6, "vp", "D2QServerStrc"),
+    D2LUA_OV(13533, "Fog.Src.HACKL_RemoveIpFromHacklist", ::Fog::Src::d2lua_ov_13533, 6, "vppnn", "D2QServerStrc|char"),
+    D2LUA_OV(13534, "Fog.Src.HACKL_CheckAndResetHacklistEntry", ::Fog::Src::d2lua_ov_13534, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV(13535, "Fog.Src.IsPerIpLimitReached", ::Fog::Src::d2lua_ov_13535, 6, "npp", "D2QServerStrc|in_addr"),
+    D2LUA_OV(13536, "Fog.Src.CountQueuedPacketsInMode", ::Fog::Src::d2lua_ov_13536, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV(13537, "Fog.Src.DequeueModePacket", ::Fog::Src::d2lua_ov_13537, 6, "npnpn", "D2QServerStrc|char"),
+    D2LUA_OV(13538, "Fog.Src.WaitForEmptyEventOrPumpIo", ::Fog::Src::d2lua_ov_13538, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV(13539, "Fog.Src.GetTokenHashMapByTokenId", ::Fog::Src::d2lua_ov_13539, 6, "ppnp", "D2QServerClientConnectionStrc|D2QServerStrc|D2TSExplicitListHeadStrc"),
+    D2LUA_OV(13540, "Fog.Src.GetClientLocalIpByToken", ::Fog::Src::d2lua_ov_13540, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV(13541, "Fog.Src.GetClientLocalPortByToken", ::Fog::Src::d2lua_ov_13541, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV(13542, "Fog.Src.GetClientPeerIpByToken", ::Fog::Src::d2lua_ov_13542, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV(13543, "Fog.Src.GetClientPeerPortByToken", ::Fog::Src::d2lua_ov_13543, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV(13544, "Fog.Src.GetClientIpStringByClientId", ::Fog::Src::d2lua_ov_13544, 6, "vpnpn", "D2QServerStrc|char"),
+    D2LUA_OV(13545, "Fog.Src.GetClientIpByToken", ::Fog::Src::d2lua_ov_13545, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV(13546, "Fog.Src.ProbePeerNameByToken", ::Fog::Src::d2lua_ov_13546, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV(13547, "Fog.Src.GetClientSocketByToken", ::Fog::Src::d2lua_ov_13547, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV_REFUSED(13548, "Fog.Src.QSHackUnlistIP", D2LuaOv::EntryOfBytes(&::Fog::Src::d2lua_ov_13548, sizeof(::Fog::Src::d2lua_ov_13548), std::is_member_function_pointer<decltype(::Fog::Src::d2lua_ov_13548)>::value), 6, "vpxpn", 2),
+    D2LUA_OV(13549, "Fog.Src.QSHackListSize", ::Fog::Src::d2lua_ov_13549, 6, "vppn", "D2QServerStrc|char"),
+    D2LUA_OV(13550, "Fog.Src.SetHacklistLineHook", ::Fog::Src::d2lua_ov_13550, 6, "vpp", "D2QServerStrc|fpD2QServerLineHook"),
+    D2LUA_OV(13551, "Fog.Src.SetReservedHook", ::Fog::Src::d2lua_ov_13551, 6, "vpp", "D2QServerStrc|void"),
+    D2LUA_OV(13552, "Fog.Src.SetClientServerTokenByClientId", ::Fog::Src::d2lua_ov_13552, 6, "vpnn", "D2QServerStrc"),
+    D2LUA_OV(13553, "Fog.Src.GetClientServerTokenByClientId", ::Fog::Src::d2lua_ov_13553, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV(13554, "Fog.Src.FreeHacklistBuckets", ::Fog::Src::d2lua_ov_13554, 6, "vp", "D2QServerStrc"),
+    D2LUA_OV(13555, "Fog.Src.Unreferenced_006bf170", ::Fog::Src::d2lua_ov_13555, 6, "vp", "D2QServerStrc"),
+    D2LUA_OV(13556, "Fog.Src.IncrementPerIpConnCount", ::Fog::Src::d2lua_ov_13556, 6, "npp", "D2QServerStrc|in_addr"),
+    D2LUA_OV(13557, "Fog.Src.NET_QServer_DecrementPerIpConnectionCount", ::Fog::Src::d2lua_ov_13557, 6, "npp", "in_addr|D2QServerStrc"),
+    D2LUA_OV(13558, "Fog.Src.PruneIpRateList", ::Fog::Src::d2lua_ov_13558, 6, "np", "D2QServerStrc"),
+    D2LUA_OV(13559, "Fog.Src.FreeIpRateList", ::Fog::Src::d2lua_ov_13559, 6, "vp", "D2QServerStrc"),
+    D2LUA_OV(13560, "Fog.Src.QSERVER_EnqueueClientPacket", ::Fog::Src::d2lua_ov_13560, 6, "nppnn", "D2QServerStrc|char"),
+    D2LUA_OV(13561, "Fog.Src.SetHackMode", ::Fog::Src::d2lua_ov_13561, 6, "vpn", "D2QServerStrc"),
+    D2LUA_OV(13562, "Fog.Src.SendToClient", ::Fog::Src::d2lua_ov_13562, 6, "npppn", "D2QServerStrc|D2QServerClientConnectionStrc|char"),
+    D2LUA_OV(13563, "Fog.Src.Listen98Nt", ::Fog::Src::d2lua_ov_13563, 6, "vpn", "D2QServerStrc"),
+    D2LUA_OV(13564, "Fog.Src.CountAllQueuedPackets", ::Fog::Src::d2lua_ov_13564, 6, "np", "D2QServerStrc"),
+    D2LUA_OV(13565, "Fog.Src._NullSubRet4", ::Fog::Src::d2lua_ov_13565, 6, "vp", "D2QServerStrc"),
+    D2LUA_OV(13566, "Fog.Src._NullSubRet8", ::Fog::Src::d2lua_ov_13566, 6, "vpn", "D2QServerStrc"),
+    D2LUA_OV(13567, "Fog.Src.AddGameTokenFilter", ::Fog::Src::d2lua_ov_13567, 6, "vpnn", "D2QServerStrc"),
+    D2LUA_OV(13568, "Fog.Src.MatchesGameTokenFilter", ::Fog::Src::d2lua_ov_13568, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV(13569, "Fog.Src.MatchesGameTokenFilter_Thunk", ::Fog::Src::d2lua_ov_13569, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV(13570, "Fog.Src.CopyWorkerTelemetrySnapshot", ::Fog::Src::d2lua_ov_13570, 6, "vppn", "D2QServerStrc|D2QServerWorkerTelemetryStrc"),
+    D2LUA_OV(13571, "Fog.Src._NullSub_Unref_006bf740", ::Fog::Src::d2lua_ov_13571, 6, "v", ""),
+    D2LUA_OV(13572, "Fog.Src._NullSub", ::Fog::Src::d2lua_ov_13572, 6, "v", ""),
+    D2LUA_OV(13573, "Fog.Src.NET_QServer_Init", ::Fog::Src::d2lua_ov_13573, 6, "pnnnnpppp", "D2QServerStrc|fpD2QServerPacketClassifier|fpD2QServerSourceLineHook|fpD2QServerSourceLineHook|fpD2QServerSinglePlayerSendHook"),
+    D2LUA_OV(13574, "Fog.Src.BroadcastToAllClients", ::Fog::Src::d2lua_ov_13574, 6, "nppn", "D2QServerStrc|char"),
+    D2LUA_OV(13575, "Fog.Src.AddClient", ::Fog::Src::d2lua_ov_13575, 6, "ppnn", "D2QServerClientContainerStrc|D2QServerStrc"),
+    D2LUA_OV(13576, "Fog.Src.RemoveClient", ::Fog::Src::d2lua_ov_13576, 6, "vpn", "D2QServerStrc"),
+    D2LUA_OV(13577, "Fog.Src.BanIpAddress", ::Fog::Src::d2lua_ov_13577, 6, "vppnn", "D2QServerStrc|char"),
+    D2LUA_OV(13578, "Fog.Src.CheckIpConnectionRate", ::Fog::Src::d2lua_ov_13578, 6, "npp", "D2QServerStrc|in_addr"),
+    D2LUA_OV(13579, "Fog.Src.QSSpamCheck", ::Fog::Src::d2lua_ov_13579, 6, "nppn", "D2QServerClientConnectionStrc|D2QServerStrc"),
+    D2LUA_OV(13580, "Fog.Src.SendToClientById", ::Fog::Src::d2lua_ov_13580, 6, "npnpn", "D2QServerStrc|char"),
+    D2LUA_OV(13581, "Fog.Src.Shutdown", ::Fog::Src::d2lua_ov_13581, 6, "nppn", "D2QServerStrc|char"),
+    D2LUA_OV(13582, "Fog.Src.RemoveClientAndClearLog", ::Fog::Src::d2lua_ov_13582, 6, "vpp", "D2QServerStrc|D2QServerClientConnectionStrc"),
+    D2LUA_OV(13583, "Fog.Src.SendPacketByClientId", ::Fog::Src::d2lua_ov_13583, 6, "npnpn", "D2QServerStrc|char"),
+    D2LUA_OV(13584, "Fog.Src.CloseRemoteConnection", ::Fog::Src::d2lua_ov_13584, 6, "vpnpn", "D2QServerStrc|char"),
+    D2LUA_OV(13585, "Fog.Src.BanClient", ::Fog::Src::d2lua_ov_13585, 6, "vpnpn", "D2QServerStrc|char"),
+    D2LUA_OV(13586, "Fog.Src.DisconnectAndBanIp", ::Fog::Src::d2lua_ov_13586, 6, "vpnpn", "D2QServerStrc|char"),
+    D2LUA_OV(13587, "Fog.Src.thunk_CloseRemoteConnection", ::Fog::Src::d2lua_ov_13587, 6, "vpnpn", "D2QServerStrc|char"),
+    D2LUA_OV_REFUSED(13588, "Fog.Src.QSDisconnectIP", D2LuaOv::EntryOfBytes(&::Fog::Src::d2lua_ov_13588, sizeof(::Fog::Src::d2lua_ov_13588), std::is_member_function_pointer<decltype(::Fog::Src::d2lua_ov_13588)>::value), 6, "vpxpn", 2),
+    D2LUA_OV(13589, "Fog.Src.HACKL_DisconnectAndBanClient", ::Fog::Src::d2lua_ov_13589, 6, "vnpnp", "char|D2QServerStrc"),
+    D2LUA_OV(13590, "Fog.Src.CheckIfPlayerIsBannedByAddress", ::Fog::Src::d2lua_ov_13590, 6, "npppn", "D2QServerStrc|in_addr|char"),
+    D2LUA_OV(13591, "Fog.Src.RecvForClient", ::Fog::Src::d2lua_ov_13591, 6, "vpp", "D2QServerStrc|D2QServerClientConnectionStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Src_QServer_QServer = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

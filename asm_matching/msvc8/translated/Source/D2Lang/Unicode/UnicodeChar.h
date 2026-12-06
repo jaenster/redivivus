@@ -26,4 +26,10 @@ struct UnicodeChar {
 
         return 0;
     }
+
+    // Unicode::isASCII: below 0x80. 0049d2e0 is the out-of-line copy, with no callers;
+    // TEXT_ConvertCharToWideWithLanguage expands it.
+    int isASCII() const {
+        return wChar < 0x80;
+    }
 };

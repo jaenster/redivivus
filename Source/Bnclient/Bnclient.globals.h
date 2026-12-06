@@ -33,9 +33,6 @@ namespace Bnclient::_net_sid {
 extern uint8_t gaNetSidSubstitutionBox[480];
 extern char g_szBnetConnectionStateString[128];
 extern uintptr_t g_nBattleNetConnectionData;
-extern char * KeyClassic;
-extern char * KeyExpansion;
-extern char * KeyOwner;
 } // namespace Bnclient::_net_sid
 namespace Bnclient::BnDownload {
 extern unsigned int gnNetworkSendState;

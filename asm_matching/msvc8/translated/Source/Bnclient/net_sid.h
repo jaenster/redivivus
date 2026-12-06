@@ -393,6 +393,7 @@ void __fastcall NET_SID_CLIENT_EncodeBuffer(uint32_t * pdwData, uint32_t nDataSi
 void __stdcall DecodeAndLoadKeys();
 void __stdcall FreeKeys();
 uint32_t __stdcall NET_SID_CLIENT_GetProductId();
+uint32_t __stdcall NET_SID_CLIENT_HashKeyClassic();
 char * __stdcall NET_SID_CLIENT_GetCdKeyOwner();
 char * __fastcall NET_SID_CLIENT_GetCdKeyByType(int32_t nProductType);
 void __fastcall NET_SID_CLIENT_GetSHAState(int32_t nCtxIndex, uint32_t * pdwStateOut);
