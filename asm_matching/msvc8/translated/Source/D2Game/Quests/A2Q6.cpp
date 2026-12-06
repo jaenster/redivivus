@@ -148,7 +148,7 @@ void __fastcall Q14_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       if (QUEST_GetQuestRecordState(pQuestData->pGame, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted) == 1) {
         return;
       }
-    } else if (nMessageIndex == -1 || nMessageIndex >= 8) {
+    } else if (gdwQ12QuestStateMessages[nStateFlag] == -1 || gdwQ12QuestStateMessages[nStateFlag] >= 8) {
       return;
     }
 
