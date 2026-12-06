@@ -1309,10 +1309,13 @@ static void __stdcall RemoveClient(D2QServerStrc * pQServer, uint32_t nClientTok
 
     if (!pClient) {
       _NullSubTrace("", "[sRemoveClient]  Couldn\'t remove TCLIENT %d %s from IP-hash", nClientToken, inet_ntoa(*pClientIp));
-    } else if (pClient != *ppIpHashBucket) {
-      pPrevClient->pNextByIpHash = pClient->pNextByIpHash;
     } else {
-      *ppIpHashBucket = pClient->pNextByIpHash;
+      D2QServerClientConnectionStrc* pNextClient = pClient->pNextByIpHash;
+      if (pClient != *ppIpHashBucket) {
+        pPrevClient->pNextByIpHash = pNextClient;
+      } else {
+        *ppIpHashBucket = pNextClient;
+      }
     }
 
     LeaveCriticalSection(&pQServer->csTokenHash);
