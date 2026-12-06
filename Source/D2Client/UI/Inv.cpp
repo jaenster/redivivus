@@ -3690,129 +3690,102 @@ void __stdcall PANEL_ClearInvMousePosition() {
 
 // Draws gold amount and coin icon in inventory UI for three contexts: stash (param=0), inventory (param=1), and trade (param=2). Retrieves player's gold from appropriate stat (UNITSTAT_goldbank for stash, UNITSTAT_gold for inventory), formats the number, renders text and animated coin icon at context-specific screen coordinates.
 void __fastcall DRAW_UI_INVENTORY_Gold(int32_t nGoldPanelMode) {
-    D2UnitStrc* pPlayerUnit_lcl;
-    uint16_t* pwString;
-    int32_t iTmp;
-    int nCoinY;
-    char szGoldAmountBuffer[20];
+    const int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     D2GfxDataStrc sGfxData;
-    uint16_t wszGoldText[20];
-    int32_t nLastFont;
-    int nGoldX;
-    int nGoldAmount;
-    uint32_t nCoinFrame;
-    int nButtonX;
-    int nGoldY;
-    int nCoinX;
-    int nTooltipY;
-    eD2UnitStat eStatType;
-    int32_t nColorFlag;
-    int32_t nPrevFont;
-    nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-    int nTextY;
-    nTextY = 0;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.nDirection = 0;
-    uint16_t nLayer;
-    nLayer = 0;
-    if (nGoldPanelMode) {
-      if (nGoldPanelMode != 1) {
-        eStatType = UNITSTAT_goldbank;
-        pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-        nGoldAmount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayerUnit_lcl, eStatType, nLayer);
-        pwString = D2Lang::StrTable::strtable::GetLocaleString(0xcf3);
-        iTmp = D2Win::Src::D2WinFont::DRAW_text0(pwString);
-        nGoldY = iTmp + 0x15 + gnPanelOffsetX;
-        nCoinY = gnPanelOffsetY - 0x6a + ScreenSizeY;
-        nButtonX = 0;
-        nCoinFrame = 0;
+
+    int nGoldAmount;
+    int nTextX;
+    int nTextY;
+    int nCoinX;
+    int nCoinY;
+    uint32_t nCoinFrame;
+    switch (nGoldPanelMode) {
+      case 0:
+        nGoldAmount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_goldbank, 0);
+        nTextX = gnPanelOffsetX + 0xa5;
+        if (GAME::Game::CLIENT_CheckExpansion()) {
+          nTextY = ScreenSizeY + gnPanelOffsetY - 0x1b8;
+          nCoinY = ScreenSizeY + gnPanelOffsetY - 0x1b6;
+        } else {
+          nTextY = ScreenSizeY + gnPanelOffsetY - 0xf4;
+          nCoinY = ScreenSizeY + gnPanelOffsetY - 0xf2;
+        }
+        nCoinX = gnPanelOffsetX + 0x49;
+        nCoinFrame = gnInvStashGold != 0;
+        if (GAME::Game::CLIENT_CheckExpansion()) {
+          if (INV_IsMouseInRect(gnPanelOffsetX + 0x49, ScreenSizeY + gnPanelOffsetY - 0x1b6, 0x14, 0x12)) {
+            D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x101c), gnPanelOffsetX + 0x35, ScreenSizeY + gnPanelOffsetY - 0x1ca, 0, 0);
+          }
+        } else {
+          if (INV_IsMouseInRect(gnPanelOffsetX + 0x49, ScreenSizeY + gnPanelOffsetY - 0xf2, 0x14, 0x12)) {
+            D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x101c), gnPanelOffsetX + 0x35, ScreenSizeY + gnPanelOffsetY - 0x106, 0, 0);
+          }
+        }
+        break;
+
+      case 1:
+        nGoldAmount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
+        nTextX = ui::ScreenSizeX - gnPanelOffsetX - 0xd4;
+        nTextY = ScreenSizeY + gnPanelOffsetY - 0x48;
+        nCoinY = ScreenSizeY + gnPanelOffsetY - 0x45;
+        nCoinX = ui::ScreenSizeX - gnPanelOffsetX - 0xed;
+        nCoinFrame = gnInvInventoryGold != 0;
+        break;
+
+      default:
+        nGoldAmount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_goldbank, 0);
+        nTextX = D2Win::Src::D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString(0xcf3)) + gnPanelOffsetX + 0x15;
+        nTextY = ScreenSizeY + gnPanelOffsetY - 0x6a;
         nCoinX = 0;
-        sGfxData.nFrameNumber = 0;
-        if (nGoldPanelMode == 3) {
-          goto draw_coin_or_label;
+        nCoinY = 0;
+        nCoinFrame = 0;
+        break;
+    }
+
+    if (nGoldPanelMode != 3) {
+      uint16_t wszGoldText[20];
+      for (int i = 0; i < 20; i++) {
+        wszGoldText[i] = 0;
+      }
+      char szGoldAmountBuffer[20];
+      Storm::Source::SSTR::SStrPrintf(szGoldAmountBuffer, 0x14, "%d", nGoldAmount);
+      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszGoldText, szGoldAmountBuffer, 0x13);
+      if (nGoldPanelMode == 2) {
+        nTextX = gnPanelOffsetX - D2Win::Src::D2WinFont::DRAW_text0(wszGoldText) + 0xc6;
+      }
+      D2Win::Src::D2WinFont::DRAW_text(wszGoldText, nTextX, nTextY, 0, 0);
+    }
+
+    switch (nGoldPanelMode) {
+      case 0:
+        if (gnInvStashGold) {
+          ++nCoinY;
         }
-      } else {
-        eStatType = UNITSTAT_gold;
-        pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-        nGoldAmount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayerUnit_lcl, eStatType, nLayer);
-        nCoinY = gnPanelOffsetY - 0x48 + ScreenSizeY;
-        nGoldY = ui::ScreenSizeX - gnPanelOffsetX - 0xd4;
-        nButtonX = ui::ScreenSizeX - gnPanelOffsetX - 0xed;
-        nCoinFrame = (uint32_t)(gnInvInventoryGold != 0);
-        nTextY = gnPanelOffsetY - 0x45 + ScreenSizeY;
-      }
-    } else {
-      BOOL bIsExpansionGfx;
-      eStatType = UNITSTAT_goldbank;
-      pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-      nGoldAmount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayerUnit_lcl, eStatType, nLayer);
-      nGoldY = gnPanelOffsetX + 0xa5;
-      bIsExpansionGfx = GAME::Game::CLIENT_CheckExpansion();
-      if (bIsExpansionGfx) {
-        nCoinY = gnPanelOffsetY - 0x1b8;
-        nTextY = gnPanelOffsetY - 0x1b6;
-      } else {
-        nCoinY = gnPanelOffsetY - 0xf4;
-        nTextY = gnPanelOffsetY - 0xf2;
-      }
+        nCoinX += 2;
+        nCoinY -= 2;
+        sGfxData.pDC6 = gpInvGoldCoinImage;
+        sGfxData.nFrameNumber = nCoinFrame;
+        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nCoinX, nCoinY, -1, DRAW_SOLID, nullptr);
+        break;
 
-      nCoinY += ScreenSizeY;
-      nTextY += ScreenSizeY;
-      nButtonX = gnPanelOffsetX + 0x49;
-      nCoinFrame = (uint32_t)(gnInvStashGold != 0);
-      bIsExpansionGfx = GAME::Game::CLIENT_CheckExpansion();
-      if (bIsExpansionGfx) {
-        bIsExpansionGfx = INV_IsMouseInRect(gnPanelOffsetX + 0x49, gnPanelOffsetY - 0x1b6 + ScreenSizeY, 0x14, 0x12);
-        if (bIsExpansionGfx) {
-          nTooltipY = gnPanelOffsetY - 0x1ca + ScreenSizeY;
-          show_gold_button_tooltip:
-          nColorFlag = 0;
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x101c), gnPanelOffsetX + 0x35, nTooltipY, 0, nColorFlag);
+      case 1:
+        if (gnInvInventoryGold) {
+          ++nCoinY;
         }
-      } else {
-        bIsExpansionGfx = INV_IsMouseInRect(gnPanelOffsetX + 0x49, gnPanelOffsetY - 0xf2 + ScreenSizeY, 0x14, 0x12);
-        if (bIsExpansionGfx) {
-          nTooltipY = gnPanelOffsetY - 0x106 + ScreenSizeY;
-          goto show_gold_button_tooltip;
-        }
-      }
+        nCoinX += 1;
+        nCoinY -= 2;
+        sGfxData.pDC6 = gpInvGoldCoinImage;
+        sGfxData.nFrameNumber = nCoinFrame;
+        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nCoinX, nCoinY, -1, DRAW_SOLID, nullptr);
+        break;
+
+      default:
+        D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xcf3), gnPanelOffsetX + 0x15, nTextY, 0, 0);
+        break;
     }
 
-    for (int iFill = 0; iFill < 20; iFill++) {
-      wszGoldText[iFill] = L'\0';
-    }
-
-    Storm::Source::SSTR::SStrPrintf(szGoldAmountBuffer, 0x14, "%d", nGoldAmount);
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszGoldText, szGoldAmountBuffer, 0x13);
-    if (nGoldPanelMode == 2) {
-      iTmp = D2Win::Src::D2WinFont::DRAW_text0(wszGoldText);
-      nGoldY = gnPanelOffsetX - iTmp + 0xc6;
-    }
-
-    D2Win::Src::D2WinFont::DRAW_text(wszGoldText, nGoldY, nCoinY, 0, 0);
-    nCoinX = nButtonX;
-    sGfxData.nFrameNumber = nCoinFrame;
-    draw_coin_or_label:
-    if (!nGoldPanelMode) {
-      if (gnInvStashGold) {
-        nTextY++;
-      }
-
-      iTmp = nCoinX + 2;
-    } else {
-      if (nGoldPanelMode != 1) {
-        D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xcf3), gnPanelOffsetX + 0x15, nCoinY, 0, 0);
-        D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
-        return;
-      }
-      if (gnInvInventoryGold) {
-        nTextY++;
-      }
-
-      iTmp = nCoinX + 1;
-    }
-    sGfxData.pDC6 = gpInvGoldCoinImage;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, iTmp, nTextY - 2, -1, DRAW_SOLID, nullptr);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
 
