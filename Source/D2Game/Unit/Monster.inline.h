@@ -10,7 +10,7 @@ namespace D2Game::UNIT::Monster {
 
 // Every caller expands it (MERC_HireAndReplaceMerc and the component roll, on Windows and on the Mac);
 // 1.14d also keeps an unreferenced out-of-line copy (keep_ in Monster.cpp).
-D2_INLINE void __fastcall SetComponent(D2UnitStrc * pUnit, uint8_t nComponent, uint8_t nValue) {
+inline void __fastcall SetComponent(D2UnitStrc * pUnit, uint8_t nComponent, uint8_t nValue) {
     if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER && nComponent < 0x10 && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
