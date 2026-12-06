@@ -368,108 +368,66 @@ void __fastcall BNNEWS_SetNewsEntryCount(D2BnNewsTableStrc * pNewsTable, int, ui
 // Parses news entries from Battle.net packet containing: count(1), unknown(4), motd_timestamp(4), timestamp(4), then array of entries. Each entry: entry_id(4), message(null-terminated). Maintains sorted cache (up to 256 entries) in gpBNetNewsCache, each 0x408 bytes with entry_id at +4 and message at +8. Special case: entry_id=0 triggers callback g_pfnMotdCallback for MOTD. Sorts by entry_id descending, calculates first unread index (g_nFirstUnreadNewsIndex) based on motd_timestamp, saves to disk cache, and invokes UI callbacks.
 // 1.14d mac: 0005c676
 BOOL __fastcall NET_SID_CLIENT_Incoming0x46(char * pBytes, uint32_t nSize) {
-    int iVar1;
-    uint32_t* puVar2;
-    int nCacheByteOffset;
-    uint32_t dwCachedEntryId;
-    int iVar3;
-    int nCopyCount;
-    uint32_t nInsertIndex;
-    uint32_t* pSrcEntry;
-    uint32_t* pMessageText;
-    char* pDstEntry;
-    uint32_t dwEntryId;
-    uint32_t nEntryCount;
-    nEntryCount = (uint32_t)*pBytes;
-    uint32_t dwMotdTimestamp;
-    dwMotdTimestamp = *(uint32_t*)(pBytes + 5);
-    uint32_t dwNewestNewsTimestamp; // steer-ok: generated form, kept as emitted
-    dwNewestNewsTimestamp = *(uint32_t*)(pBytes + 9);
-    uint32_t* pEntryData;
-    pEntryData = (uint32_t*)(pBytes + 0xd);
+    uint32_t nEntryCount = (uint32_t)*pBytes;
+    char* pData = pBytes + 5;
+    uint32_t dwMotdTimestamp = *(uint32_t*)pData;
+    pData += 4;
+    uint32_t dwNewestNewsTimestamp = *(uint32_t*)pData;
+    pData += 4;
     if (nEntryCount > 0x100) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x77);
       exit(-1);
     }
 
-    for (; nEntryCount > 0; nEntryCount--) {
-      dwEntryId = *pEntryData;
-      pMessageText = pEntryData + 1;
-      pEntryData = pMessageText;
-      do {
-        nInsertIndex = *pEntryData;
-        pEntryData = (uint32_t*)((char*)pEntryData + 1);
-      } while ((char)nInsertIndex != '\0');
+    for (uint32_t nEntry = 0; nEntry < nEntryCount; nEntry++) {
+      uint32_t nCount = g_nNewsMaxCacheSize.nCount;
+      uint32_t dwEntryId = *(uint32_t*)pData;
+      pData += 4;
+      char* szMessage = pData;
+      while (*pData++) {
+      }
 
       if (dwEntryId) {
-        if (g_nNewsMaxCacheSize.nCount) {
-          puVar2 = &g_nNewsMaxCacheSize.pEntries[g_nNewsMaxCacheSize.nCount].dwTimestamp;
-          nInsertIndex = g_nNewsMaxCacheSize.nCount;
-          do {
-            dwCachedEntryId = puVar2[-0x102];
-            nInsertIndex--;
-            if (dwCachedEntryId <= dwEntryId && dwEntryId != dwCachedEntryId) {
-              goto insert_news_entry;
-            }
-            if (dwEntryId == dwCachedEntryId) {
-              puVar2[-0x103] = 0;
-              strncpy((char*)(puVar2 - 0x101), (char*)pMessageText, 0x400);
-              goto next_news_entry;
-            }
+        uint32_t nIndex = nCount;
+        while (nIndex--) {
+          D2BnNewsEntryStrc* pEntry = &g_nNewsMaxCacheSize.pEntries[nIndex];
+          if (dwEntryId > pEntry->dwTimestamp) {
+            break;
+          }
 
-            puVar2 += -0x102;
-          } while (nInsertIndex);
+          if (dwEntryId == pEntry->dwTimestamp) {
+            pEntry->dwFlags = 0;
+            strncpy(pEntry->szText, szMessage, 0x400);
+            goto next_news_entry;
+          }
         }
 
-        nInsertIndex = -1;
-        insert_news_entry:
-        nInsertIndex++;
-        vc8_thiscall(BNNEWS_SetNewsEntryCount)(&g_nNewsMaxCacheSize, g_nNewsMaxCacheSize.nCount + 1);
-        dwCachedEntryId = g_nNewsMaxCacheSize.nCount - 1;
-        if (dwCachedEntryId > nInsertIndex) {
-          nCacheByteOffset = dwCachedEntryId * 0x408;
-          iVar3 = dwCachedEntryId - nInsertIndex;
-          do {
-            iVar1 = nCacheByteOffset - 8;
-            nCacheByteOffset += -0x408;
-            iVar3--;
-            pSrcEntry = (uint32_t*)(g_nNewsMaxCacheSize.pEntries->szText + iVar1 - 0x408);
-            pDstEntry = g_nNewsMaxCacheSize.pEntries->szText + iVar1;
-            for (nCopyCount = 0x102; nCopyCount; nCopyCount--) {
-              *(uint32_t*)pDstEntry = *pSrcEntry;
-              pSrcEntry++;
-              pDstEntry += 4;
-            }
-          } while (iVar3);
+        nIndex++;
+        vc8_thiscall(BNNEWS_SetNewsEntryCount)(&g_nNewsMaxCacheSize, nCount + 1);
+        for (uint32_t nMove = g_nNewsMaxCacheSize.nCount - 1; nMove > nIndex; nMove--) {
+          g_nNewsMaxCacheSize.pEntries[nMove] = g_nNewsMaxCacheSize.pEntries[nMove - 1];
         }
 
-        g_nNewsMaxCacheSize.pEntries[nInsertIndex].dwFlags = 0;
-        g_nNewsMaxCacheSize.pEntries[nInsertIndex].dwTimestamp = dwEntryId;
-        strncpy(g_nNewsMaxCacheSize.pEntries[nInsertIndex].szText, (char*)pMessageText, 0x400);
-      } else {
-        if (g_pfnMotdCallback) {
-          (*g_pfnMotdCallback)(0, (char*)pMessageText);
-        }
+        g_nNewsMaxCacheSize.pEntries[nIndex].dwFlags = 0;
+        g_nNewsMaxCacheSize.pEntries[nIndex].dwTimestamp = dwEntryId;
+        strncpy(g_nNewsMaxCacheSize.pEntries[nIndex].szText, szMessage, 0x400);
+      } else if (g_pfnMotdCallback) {
+        g_pfnMotdCallback(0, szMessage);
       }
 
       next_news_entry:
       ;
     }
 
-    g_nFirstUnreadNewsIndex = 0;
-    if (g_nNewsMaxCacheSize.nCount > 0) {
-      puVar2 = &g_nNewsMaxCacheSize.pEntries->dwTimestamp;
-      do {
-        if (*puVar2 >= dwMotdTimestamp) {
-          break;
-        }
-
-        g_nFirstUnreadNewsIndex++;
-        puVar2 += 0x102;
-      } while (g_nFirstUnreadNewsIndex < g_nNewsMaxCacheSize.nCount);
+    g_dwNewsTimestamp = dwNewestNewsTimestamp;
+    uint32_t nFirstUnread;
+    for (nFirstUnread = 0; nFirstUnread < g_nNewsMaxCacheSize.nCount; nFirstUnread++) {
+      if (g_nNewsMaxCacheSize.pEntries[nFirstUnread].dwTimestamp >= dwMotdTimestamp) {
+        break;
+      }
     }
 
-    g_dwNewsTimestamp = dwNewestNewsTimestamp;
+    g_nFirstUnreadNewsIndex = nFirstUnread;
     BNNEWS_SaveToCache();
     BNNEWS_InvokeCallbacks();
     return 1;
