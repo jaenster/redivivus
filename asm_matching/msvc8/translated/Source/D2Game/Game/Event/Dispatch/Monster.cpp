@@ -182,6 +182,19 @@ void __fastcall BarbFindItemSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
 // Special cases for bosses: Baal(0x76,0xe6,0xe7), Diablo(0x6e), Duriel(0xf7), Mephisto(0x88), Baal2(0x193)
 // Executes AI at specific animation frames (SplEndGeneric flag)
 // Clears uninterruptable state and resets to neutral on completion
+// The BaseId of a MonStats line as this function expands it; a class id without a line is its own base.
+static inline int32_t MONSTER_GetClassBaseIdInline(int32_t nClassId) {
+    const D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
+    int32_t nBaseId;
+    if (!pMonStatsTxt) {
+      nBaseId = nClassId;
+    } else {
+      nBaseId = pMonStatsTxt->BaseId;
+    }
+
+    return nBaseId;
+}
+
 // 1.14d mac: 001dc03f
 void __fastcall MONSTER_EndOfFrameAiDispatch(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     // Static local variables (originally global data)
@@ -204,8 +217,8 @@ void __fastcall MONSTER_EndOfFrameAiDispatch(::SGAMEDATA * pGame, D2UnitStrc * p
     0x1
 }; D2_STATIC_GUARD(UnknownModeValueArray, "D2Game::GAME::Event::Dispatch::Monster::MONSTER_EndOfFrameAiDispatch::UnknownModeValueArray");
 
-    const eD2MonsterAnimMode eAnimMode = pUnit ? pUnit->eAnimMode.eMonsterMode : eD2MonsterAnimMode_ns::Death;
-    const int32_t nClassBaseId = D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER ? D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(pUnit->nClassId) : -1;
+    const eD2MonsterAnimMode eAnimMode = !pUnit ? eD2MonsterAnimMode_ns::Death : pUnit->eAnimMode.eMonsterMode;
+    const int32_t nClassBaseId = D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER ? MONSTER_GetClassBaseIdInline(pUnit->nClassId) : -1;
     const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(nClassBaseId);
     const D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassBaseId);
     if (pMonStatsTxt->SplEndGeneric) {
