@@ -4567,7 +4567,12 @@ void __stdcall SaveCharAppearance(D2UnitStrc * pUnit, char * pArray1, char * pAr
       return;
     }
 
-    for (D2UnitStrc* pItem = pInventory->pFirstItem; pItem; pItem = INVENTORY_GetNextItem(pItem)) {
+    D2UnitStrc* pItem = pInventory->pFirstItem;
+    if (!pItem) {
+      return;
+    }
+
+    do {
       if (pItem->eUnitType == UNIT_ITEM && pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Equipment) {
         D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pItem));
         if (!pItemsTxt) {
@@ -4609,7 +4614,7 @@ void __stdcall SaveCharAppearance(D2UnitStrc * pUnit, char * pArray1, char * pAr
           INVENTORY_SetEquippedItemAppearance(pUnit, pArray1, pArray2, pItem);
         }
       }
-    }
+    } while ((pItem = INVENTORY_GetNextItem(pItem)) != nullptr);
 }
 
 void __stdcall NullSub_Unref_00643610(D2InventoryStrc * pInventory) {
