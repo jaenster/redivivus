@@ -1331,151 +1331,109 @@ uint32_t __thiscall DAMAGE_GetMonsterDrainEffectiveness(D2UnitStrc * pMonster, :
 // Connects offensive damage → attacker HP/mana restoration.
 // @sourcefile .\UNIT\SUnitDmg.cpp
 static void __stdcall DAMAGE_ApplyLifeAndManaLeech(::SGAMEDATA * pGame, D2UnitStrc * pDefender, D2UnitStrc * pAttacker, D2DamageStrc * pDmgStrc) {
-    ::SGAMEDATA* pGameFromUnit;
-    D2DifficultyLevelsTxt* pDiffLevels;
-    uint32_t uMercType;
-    uint32_t nMercType;
-    int32_t nStamLeechAmt;
-    int32_t nMaxHpCap;
-    int nCurHp;
-    int32_t nLifeLeechAmt;
-    int nMaxHp;
-    int32_t nManaStat;
-    uD2UnitMode eAnimMode;
-    eD2UnitType eUnitType;
-    D2MonStatsTxt* pMonStats;
-    int32_t nDefender;
-    D2UnitStrc* pDefenderSaved;
-    pDefenderSaved = pDefender;
     if (!pDmgStrc->dwLifeLeech && !pDmgStrc->dwManaLeech) {
       return;
     }
-    if ((pDefender ? pDefender->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
-      nDefender = 0x64;
+
+    int nDrain;
+    if (D2Common::Units::GetTypeInline(pDefender) != UNIT_MONSTER) {
+      nDrain = 100;
     } else {
       if (!pDefender->pUnitData.pUnitDataMonster) {
         return;
       }
 
-      pMonStats = pDefender->pUnitData.pUnitDataMonster->pMonStatsTxt;
+      D2MonStatsTxt* pMonStats = pDefender->pUnitData.pUnitDataMonster->pMonStatsTxt;
       if (!pMonStats) {
         return;
       }
 
-      nDefender = (int32_t)(uint32_t)pMonStats->aDrain[pGame->nDifficulty];
-      if (!nDefender) {
+      nDrain = pMonStats->aDrain[pGame->nDifficulty];
+      if (nDrain <= 0) {
         return;
       }
     }
 
-    pDmgStrc->dwLifeLeech <<= 6;
-    pDmgStrc->dwManaLeech <<= 6;
-    if (pAttacker) {
-      if (pAttacker->eUnitType == UNIT_PLAYER) {
-        pGameFromUnit = SUnit::GetGamePointer(pAttacker);
-        pDiffLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGameFromUnit->nDifficulty);
-        if (pDiffLevels->LifeStealDivisor) {
-          pDmgStrc->dwLifeLeech /= pDiffLevels->LifeStealDivisor;
-        }
-        if (pDiffLevels->ManaStealDivisor) {
-          pDmgStrc->dwManaLeech /= pDiffLevels->ManaStealDivisor;
-        }
-      } else if (pAttacker->eUnitType != UNIT_MONSTER || (nMercType = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pAttacker) , !nMercType)) {
-        eUnitType = pAttacker->eUnitType;
-        goto apply_monster_drain;
+    pDmgStrc->dwLifeLeech *= 64;
+    pDmgStrc->dwManaLeech *= 64;
+    if (pAttacker && pAttacker->eUnitType == UNIT_PLAYER) {
+      ::SGAMEDATA* pAttackerGame = SUnit::GetGamePointer(pAttacker);
+      D2DifficultyLevelsTxt* pDiffLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(pAttackerGame->nDifficulty);
+      if (pDiffLevels->LifeStealDivisor) {
+        pDmgStrc->dwLifeLeech /= pDiffLevels->LifeStealDivisor;
       }
-    } else {
-      eUnitType = UNIT_COUNT;
-      apply_monster_drain:
-      if (!pAttacker) {
-        nManaStat = -1;
-        eAnimMode.ePlayerMode = Death;
-      } else {
-        nManaStat = pAttacker->nClassId;
-        eAnimMode = pAttacker->eAnimMode;
+      if (pDiffLevels->ManaStealDivisor) {
+        pDmgStrc->dwManaLeech /= pDiffLevels->ManaStealDivisor;
       }
-      D2Common::Skills::SKILLS_GetStateTransformGfx(pAttacker, &eUnitType, &nManaStat, (int*)&eAnimMode.ePlayerMode, ".\\UNIT\\SUnitDmg.cpp", 0x64c);
-      if (eUnitType != UNIT_PLAYER) {
-        nManaStat = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pDefenderSaved, UNITSTAT_mana, 0);
-        eAnimMode.ePlayerMode = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pDefenderSaved, UNITSTAT_stamina, 0);
-        nLifeLeechAmt = pDmgStrc->dwLifeLeech / 64;
-        nMaxHp = pDmgStrc->dwManaLeech / 64;
-        pDmgStrc->dwLifeLeech = nLifeLeechAmt;
-        pDmgStrc->dwManaLeech = nMaxHp;
-        if (nLifeLeechAmt >= pDmgStrc->dwPhysDamage) {
-          nLifeLeechAmt = pDmgStrc->dwPhysDamage;
-        }
-        if (nMaxHp >= nManaStat) {
-          nMaxHp = nManaStat;
+    } else if (!pAttacker || pAttacker->eUnitType != UNIT_MONSTER || !D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pAttacker)) {
+      eD2UnitType eAttackerType;
+      {
+        eD2UnitType eTransformType = D2Common::Units::GetTypeInline(pAttacker);
+        int nAttackerClassId = D2Common::Units::GetClassIdInline(pAttacker);
+        int nAttackerMode = D2Common::Units::GetAnimModeInline(pAttacker);
+        D2Common::Skills::SKILLS_GetStateTransformGfx(pAttacker, &eTransformType, &nAttackerClassId, &nAttackerMode, ".\\UNIT\\SUnitDmg.cpp", 0x64c);
+        eAttackerType = eTransformType;
+      }
+      if (eAttackerType != UNIT_PLAYER) {
+        const int nMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pDefender, UNITSTAT_mana, 0);
+        const int nStamina = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pDefender, UNITSTAT_stamina, 0);
+        pDmgStrc->dwLifeLeech /= 64;
+        pDmgStrc->dwManaLeech /= 64;
+        int nLeech = 0;
+        nLeech += pDmgStrc->dwLifeLeech < pDmgStrc->dwPhysDamage ? pDmgStrc->dwLifeLeech : pDmgStrc->dwPhysDamage;
+        nLeech += pDmgStrc->dwManaLeech < nMana ? pDmgStrc->dwManaLeech : nMana;
+        nLeech += pDmgStrc->dwStamLeech < nStamina ? pDmgStrc->dwStamLeech : nStamina;
+        if (nLeech) {
+          if (nDrain != 100) {
+            nLeech = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nLeech, nDrain, 100);
+          }
+
+          const int nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pAttacker);
+          const int nHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pAttacker, UNITSTAT_hitpoints, 0);
+          nLeech = nLeech < nMaxHp - nHp ? nLeech : nMaxHp - nHp;
+          if (nLeech > 0) {
+            D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pAttacker, UNITSTAT_hitpoints, nLeech, 0);
+            D2Common::Units::SetOverlay(pAttacker, 0x97, 0);
+          }
         }
 
-        nStamLeechAmt = eAnimMode.ePlayerMode;
-        if (pDmgStrc->dwStamLeech < (int)eAnimMode.ePlayerMode) {
-          nStamLeechAmt = pDmgStrc->dwStamLeech;
-        }
-
-        nMaxHp = nLifeLeechAmt + nMaxHp + nStamLeechAmt;
-        if (!nMaxHp) {
-          return;
-        }
-        if (nDefender != 0x64) {
-          nMaxHp = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMaxHp, nDefender, 100);
-        }
-
-        nMaxHpCap = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pAttacker);
-        nCurHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pAttacker, UNITSTAT_hitpoints, 0);
-        if (nMaxHp >= nMaxHpCap - nCurHp) {
-          nMaxHp = nMaxHpCap - nCurHp;
-        }
-        if (nMaxHp <= 0) {
-          return;
-        }
-
-        D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pAttacker, UNITSTAT_hitpoints, nMaxHp, 0);
-        goto set_leech_overlay;
+        return;
       }
     }
 
-    nManaStat = pDmgStrc->dwPhysDamage;
-    eUnitType = UNIT_PLAYER;
-    if (nManaStat <= 0) {
+    BOOL bManaLeeched = FALSE;
+    const int nPhysDamage = pDmgStrc->dwPhysDamage;
+    if (nPhysDamage <= 0) {
       return;
     }
     if (pDmgStrc->dwManaLeech) {
-      int32_t nLeechAmount;
-      nLeechAmount = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nManaStat, pDmgStrc->dwManaLeech, 100);
-      if (nDefender != 0x64) {
-        nLeechAmount = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nLeechAmount, nDefender, 100);
+      int nLeechedMana = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nPhysDamage, pDmgStrc->dwManaLeech, 100);
+      if (nDrain != 100) {
+        nLeechedMana = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nLeechedMana, nDrain, 100);
       }
 
-      DAMAGE_ApplyManaToUnit(nLeechAmount / 64, pAttacker);
-      eUnitType = UNIT_MONSTER;
+      DAMAGE_ApplyManaToUnit(nLeechedMana / 64, pAttacker);
+      bManaLeeched = TRUE;
     }
     if (pDmgStrc->dwLifeLeech) {
-      nMaxHp = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nManaStat, pDmgStrc->dwLifeLeech, 100);
-      if (nDefender != 0x64) {
-        nMaxHp = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMaxHp, nDefender, 100);
+      int nLeechedLife = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nPhysDamage, pDmgStrc->dwLifeLeech, 100);
+      if (nDrain != 100) {
+        nLeechedLife = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nLeechedLife, nDrain, 100);
       }
 
-      DAMAGE_ApplyHealingToUnit(nMaxHp / 64, pAttacker);
-      if (eUnitType == UNIT_PLAYER) {
-        set_leech_overlay:
+      DAMAGE_ApplyHealingToUnit(nLeechedLife / 64, pAttacker);
+      if (bManaLeeched) {
+        if (!D2Common::Seed::UNIT_GetModuloFromSeed(&pAttacker->sSeed, 2)) {
+          D2Common::Units::SetOverlay(pAttacker, 0x97, 0);
+        } else {
+          D2Common::Units::SetOverlay(pAttacker, 0x98, 0);
+        }
+      } else {
         D2Common::Units::SetOverlay(pAttacker, 0x97, 0);
-        return;
       }
-
-      uMercType = D2Common::Seed::UNIT_GetModuloFromSeed(&pAttacker->sSeed, 2);
-      if (!uMercType) {
-        D2Common::Units::SetOverlay(pAttacker, 0x97, 0);
-        return;
-      }
-    } else {
-      if (eUnitType == UNIT_PLAYER) {
-        return;
-      }
+    } else if (bManaLeeched) {
+      D2Common::Units::SetOverlay(pAttacker, 0x98, 0);
     }
-
-    D2Common::Units::SetOverlay(pAttacker, 0x98, 0);
 }
 
 // Core server-side damage-application routine. Validates the attacker can hit the victim (UNITS_CheckIfCanAttackTarget, town/killable rules) then optionally applies defensive reduction, dispatches hit/got-hit unit events, clamps physical damage to current HP, runs life/mana leech, healing, then subtracts total damage from the victim's hitpoints (clamping the sub-256 remainder to 0). Also applies drain (mana/stamina) and status effects: stun, cold, freeze, poison, burning. Sets wResultFlags death bit (2) when HP reaches 0, otherwise schedules HP-regen events for monsters and clears Assassin charge-up states; dispatches death events on kill. Mutates pDamage and victim stats in place.
