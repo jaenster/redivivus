@@ -3797,8 +3797,7 @@ int __fastcall D2COMP_DrawUnitNameAndTitle(D2CharSelCompStrc * pCompUnit) {
     static int gnItemQuality_Set = 0x7d; D2_STATIC_GUARD(gnItemQuality_Set, "D2Win::Src::D2Comp::D2COMP_DrawUnitNameAndTitle::gnItemQuality_Set");
 
     char* szTitlePrefix;
-    int i;
-    uint16_t* pWCharClear;
+    int nTextY;
     uint16_t wszTitlePrefix[256];
     uint16_t wszTempAppend[256];
     uint16_t wszTitleText[256];
@@ -3817,16 +3816,13 @@ int __fastcall D2COMP_DrawUnitNameAndTitle(D2CharSelCompStrc * pCompUnit) {
     uint32_t dwUnitFlags = pCompUnit->nFlags;
     int bDrawn = 0;
     if (Fog::BitBuffer::gadwBitMasks[1] & dwUnitFlags) {
-      bDrawn = pCompUnit->nScreenY;
-      pWCharClear = wszTitleText;
-      for (i = 0x80; i; i--) {
-        pWCharClear[0] = L'\0';
-        pWCharClear[1] = L'\0';
-        pWCharClear += 2;
+      nTextY = pCompUnit->nScreenY;
+      for (int i = 0; i < 0x100; i++) {
+        wszTitleText[i] = L'\0';
       }
 
       dwGameType = pCompUnit->nPlayerClassId;
-      i = bDrawn + 6;
+      nTextY += 6;
       nDrawColor = 0;
       bDrawShadow = 0;
       if (dwGameType == 0x14) {
@@ -3839,7 +3835,7 @@ int __fastcall D2COMP_DrawUnitNameAndTitle(D2CharSelCompStrc * pCompUnit) {
         nDrawColor = 1;
       }
       if (Fog::BitBuffer::gadwBitMasks[8] & dwUnitFlags) {
-        i = bDrawn + 0x15;
+        nTextY += 0xf;
       }
       if (!(Fog::BitBuffer::gadwBitMasks[6] & dwUnitFlags) && !(Fog::BitBuffer::gadwBitMasks[7] & dwUnitFlags)) {
         dwProductCode = pCompUnit->dwProductCode;
@@ -3877,10 +3873,10 @@ int __fastcall D2COMP_DrawUnitNameAndTitle(D2CharSelCompStrc * pCompUnit) {
       D2COMP_TruncateStringToFitWidth(wszTitleText, 0x78);
       D2WinFont::TEXT_CalcTextDimensions(wszTitleText, &nTextWidth, &nTextHeight);
       if (bDrawShadow) {
-        D2WinFont::DRAW_text(wszTitleText, pCompUnit->nScreenX - (nTextWidth >> 1) - 1, i - 1, 6, 0);
+        D2WinFont::DRAW_text(wszTitleText, pCompUnit->nScreenX - (nTextWidth >> 1) - 1, nTextY - 1, 6, 0);
       }
 
-      D2WinFont::DRAW_text(wszTitleText, pCompUnit->nScreenX - (nTextWidth >> 1), i, nDrawColor, 0);
+      D2WinFont::DRAW_text(wszTitleText, pCompUnit->nScreenX - (nTextWidth >> 1), nTextY, nDrawColor, 0);
       bDrawn = 1;
     }
 

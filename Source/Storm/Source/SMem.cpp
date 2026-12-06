@@ -791,9 +791,13 @@ int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_
 #if D2_ARCH_X86
     D2_CHECKS_BEGIN;
     D2_CHECK(nHeapId);
+    D2_CHECKS_ASSUME_(nHeapId);
     D2_CHECK(ppOutBlock);
+    D2_CHECKS_ASSUME_(ppOutBlock);
     D2_CHECK(pnInfo);
+    D2_CHECKS_ASSUME_(pnInfo);
     D2_CHECK(*pnInfo == sizeof(SMemBlockDetailsStrc));
+    D2_CHECKS_ASSUME_(*pnInfo == sizeof(SMemBlockDetailsStrc));
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
 
     SMemZero(pnInfo + 1, *pnInfo - offsetof(SMemBlockDetailsStrc, pBlock));

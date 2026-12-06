@@ -4414,205 +4414,142 @@ BOOL __fastcall SKILLDESC_ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOut
 // ESI is not an argument: saved at 004eef12 PUSH ESI, then set from EDX.
 // 1.14d mac: 000e5831
 void __fastcall SKILLDESC_BuildSkillTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nScreenX, int32_t nScreenY) {
-    BOOL nLineResult;
-    uint16_t wStrId;
-    int nIter;
-    uint16_t wszSkillNameBuf[1024];
-    uint16_t wszTooltipBuf[1024];
-    char szLevelBuf[32];
-    int nTooltipWidth;
-    uint16_t wszLevelBuf[32];
     int nTooltipHeight;
-    int bAtMaxLevel;
-    int32_t nNextSkillLevel;
-    int bIsPassive;
-    D2SkillsTxt* pSkillTxt2;
-    D2SkillsTxt* pSkillTxt;
-    bool bSectionHasDescLine;
+    int nTooltipWidth;
+    char szNumber[32];
     if (!pUnit) {
       return;
     }
-    if ((int)eSkill < 0) {
-      return;
-    }
-    if ((int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-      return;
-    }
 
-    int nSkillTxtOffset;
-    nSkillTxtOffset = eSkill * 0x23c;
-    D2SkillsTxt* pSkillsTxt;
-    pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return;
     }
 
-    D2UnitStrc* pUnitLocal;
-    pUnitLocal = pUnit;
-    D2SkillStrc* pSkill;
-    pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
-    if (!pSkill || (nIter = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) , !nIter)) {
-      bIsPassive = 0;
-    } else {
-      nIter = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
-      bIsPassive = 1;
-      if (nIter) {
-        bIsPassive = 0;
+    D2SkillStrc* pBonusSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
+    BOOL bBonusOnly;
+    if (pBonusSkill) {
+      if (D2Common::Skills::GetSkillLevel(pUnit, pBonusSkill, 1) && !D2Common::Skills::GetSkillLevel(pUnit, pBonusSkill, 0)) {
+        bBonusOnly = 1;
+      } else {
+        bBonusOnly = 0;
       }
+    } else {
+      bBonusOnly = 0;
     }
 
-    for (nIter = 0; nIter < 0x400; nIter++) {
-      wszTooltipBuf[nIter] = L'\0';
+    uint16_t wszTooltip[1024];
+    for (int i = 0; i < 1024; i++) {
+      wszTooltip[i] = L'\0';
     }
 
-    for (int iFill = 0; iFill < 32; iFill++) {
-      wszLevelBuf[iFill] = L'\0';
+    uint16_t wszNumber[32];
+    for (int i = 0; i < 32; i++) {
+      wszNumber[i] = L'\0';
     }
 
-    uint16_t* pWszLocale;
-    pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x109c);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszTooltipBuf, pWszLocale);
-    pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
-    if (pSkill) {
-      int32_t nMaxSkillLevel;
-      nIter = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
-      nMaxSkillLevel = D2Common::Skills::SKILL_GetMaxLevelForSkill(eSkill);
+    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x109c));
+    D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
+    BOOL bAtMaxLevel;
+    if (pSkill && D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0) >= D2Common::Skills::SKILL_GetMaxLevelForSkill(eSkill)) {
       bAtMaxLevel = 1;
-      if (nIter >= nMaxSkillLevel) {
-        goto append_dsc3_lines;
+    } else {
+      bAtMaxLevel = 0;
+    }
+
+    BOOL bAnyLine = 0;
+    for (int nLine = 16; nLine >= 10; nLine--) {
+      if (SKILLDESC_ProcessDescLine(pUnit, wszTooltip, pSkillsTxt, eSkill, nSkillLevel + 1, nCalcIndex, nLine, 0)) {
+        bAnyLine = 1;
       }
     }
 
-    bAtMaxLevel = 0;
-    append_dsc3_lines:
-    nNextSkillLevel = nSkillLevel + 1;
-    int bAnyDescLine = 0;
-    nIter = 0x10;
-    do {
-      nLineResult = SKILLDESC_ProcessDescLine(pUnitLocal, wszTooltipBuf, pSkillsTxt, eSkill, nNextSkillLevel, nCalcIndex, nIter, 0);
-      if (nLineResult) {
-        bAnyDescLine = 1;
-      }
-
-      nIter--;
-    } while (nIter >= 10);
-
-    if (bAnyDescLine) {
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
+    if (bAnyLine) {
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
     }
+
     if (!bAtMaxLevel) {
-      bSectionHasDescLine = false;
-      nIter = 0;
-      do {
-        nLineResult = SKILLDESC_ProcessDescLine(pUnitLocal, wszTooltipBuf, pSkillsTxt, eSkill, nNextSkillLevel, nCalcIndex, nIter, 0);
-        if (nLineResult) {
-          bSectionHasDescLine = true;
+      BOOL bNextLine = 0;
+      for (int nLine = 0; nLine < 6; nLine++) {
+        if (SKILLDESC_ProcessDescLine(pUnit, wszTooltip, pSkillsTxt, eSkill, nSkillLevel + 1, nCalcIndex, nLine, 0)) {
+          bNextLine = 1;
+        }
+      }
+
+      if (bNextLine) {
+        if (nSkillLevel) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x109d));
+        } else {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x10ad));
         }
 
-        nIter++;
-      } while (nIter < 6);
-
-      if (bSectionHasDescLine) {
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(nSkillLevel ? 0x109d : 0x10ad);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
       }
     }
 
-    nIter = 0;
     if (nSkillLevel > 0) {
-      bSectionHasDescLine = false;
-      do {
-        nLineResult = SKILLDESC_ProcessDescLine(pUnitLocal, wszTooltipBuf, pSkillsTxt, eSkill, nSkillLevel, nCalcIndex, nIter, 0);
-        if (nLineResult) {
-          bSectionHasDescLine = true;
+      BOOL bCurrentLine = 0;
+      for (int nLine = 0; nLine < 6; nLine++) {
+        if (SKILLDESC_ProcessDescLine(pUnit, wszTooltip, pSkillsTxt, eSkill, nSkillLevel, nCalcIndex, nLine, 0)) {
+          bCurrentLine = 1;
+        }
+      }
+
+      if (bCurrentLine) {
+        wsprintfA(szNumber, "%d", nSkillLevel);
+        D2Lang::UTF8_ConvertToWideChar(wszNumber, szNumber, 32);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x109e));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, wszNumber);
+        if (bBonusOnly) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1112));
         }
 
-        nIter++;
-      } while (nIter < 6);
-
-      if (bSectionHasDescLine) {
-        /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szLevelBuf, "%d", nSkillLevel);
-        D2Lang::UTF8_ConvertToWideChar(wszLevelBuf, szLevelBuf, 0x20);
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x109e);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, wszLevelBuf);
-        if (bIsPassive) {
-          pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x1112);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-        }
-
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
       }
     }
 
-    bSectionHasDescLine = false;
-    nIter = 6;
-    do {
-      nLineResult = SKILLDESC_ProcessDescLine(pUnitLocal, wszTooltipBuf, pSkillsTxt, eSkill, nNextSkillLevel, nCalcIndex, nIter, 0);
-      if (nLineResult) {
-        bSectionHasDescLine = true;
+    BOOL bDescLine = 0;
+    for (int nLine = 6; nLine < 10; nLine++) {
+      if (SKILLDESC_ProcessDescLine(pUnit, wszTooltip, pSkillsTxt, eSkill, nSkillLevel + 1, nCalcIndex, nLine, 0)) {
+        bDescLine = 1;
       }
-
-      nIter++;
-    } while (nIter < 10);
-
-    if (bSectionHasDescLine) {
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
     }
 
-    D2SkillDescTxt* pSkillDescTxt;
-    if ((int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount && (pSkillTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill , pSkillTxt != nullptr) && (nIter = pSkillTxt->skilldesc , pSkillDescTxt = nIter >= 0 && nIter < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nIter : nullptr)) {
-      wStrId = pSkillDescTxt->strLong;
-    } else {
-      wStrId = 0x1506;
+    if (bDescLine) {
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
     }
 
-    pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wStrId);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-    pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-    memset(wszSkillNameBuf, 0, sizeof(wszSkillNameBuf));
-
-    if ((int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount && (pSkillTxt2 = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill , pSkillTxt2 != nullptr) && (nIter = pSkillTxt2->skilldesc , nIter >= 0 && nIter < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize && D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nIter)) {
-      wStrId = D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc[nIter].strName;
-    } else {
-      wStrId = 0x1506;
+    D2SkillsTxt* pDescSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    int nSkillDescId;
+    D2SkillDescTxt* pSkillDescTxt = pDescSkillsTxt && (nSkillDescId = pDescSkillsTxt->skilldesc , nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize) ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(!pSkillDescTxt ? 0x1506 : pSkillDescTxt->strLong));
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+    uint16_t wszSkillName[1024];
+    for (int i = 0; i < 1024; i++) {
+      wszSkillName[i] = L'\0';
     }
 
-    pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wStrId);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszSkillNameBuf, pWszLocale);
-    ui::AppendAsWideChar(wszSkillNameBuf, 2);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, wszSkillNameBuf);
-    if (bIsPassive) {
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x1113);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
+    pDescSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    pSkillDescTxt = pDescSkillsTxt && (nSkillDescId = pDescSkillsTxt->skilldesc , nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize) ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
+    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszSkillName, D2Lang::StrTable::strtable::GetLocaleString(!pSkillDescTxt ? 0x1506 : pSkillDescTxt->strName));
+    ui::AppendAsWideChar(wszSkillName, 2);
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, wszSkillName);
+    if (bBonusOnly) {
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1113));
     }
 
-    nIter = SKILLDESC_HasAnyClassSkill(pUnitLocal);
-    if (!nIter) {
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x1114);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
+    if (!SKILLDESC_HasAnyClassSkill(pUnit)) {
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1114));
     }
 
-    D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(wszTooltipBuf, &nTooltipWidth, &nTooltipHeight);
-    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltipBuf, nScreenX - 0x18, nTooltipHeight + 3 + nScreenY, 0, 0);
+    D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(wszTooltip, &nTooltipWidth, &nTooltipHeight);
+    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, nScreenX - 0x18, nTooltipHeight + 3 + nScreenY, 0, 0);
 }
 
 static inline D2SkillsTxt* SKILLDESC_GetSkillsTxt(eD2Skills eSkill) {
