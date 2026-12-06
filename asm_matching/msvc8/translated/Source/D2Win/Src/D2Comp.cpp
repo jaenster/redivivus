@@ -2579,144 +2579,129 @@ BOOL __fastcall D2COMP_DrawCompositeUnit(D2CharSelCompStrc * pCompUnit, int32_t 
     static int gnUniqueCursorFrame; D2_STATIC_GUARD_BSS(gnUniqueCursorFrame, "D2Win::Src::D2Comp::D2COMP_DrawCompositeUnit::gnUniqueCursorFrame");
     static int gnPentaSpinCursorFrame; D2_STATIC_GUARD_BSS(gnPentaSpinCursorFrame, "D2Win::Src::D2Comp::D2COMP_DrawCompositeUnit::gnPentaSpinCursorFrame");
 
-    uint32_t uVar2;
-    uint8_t bVar3;
-    D2CompCofListNodeStrc* pCOFEntry;
-    uint8_t* pLayerFlags;
-    D2GamePalShiftGreenBloodStrc* pPalette;
-    DWORD dwTickCount;
-    int nLayerIndex;
-    D2GamePalShiftGreenBloodStrc sPalShift;
-    D2GfxDataStrc sGfxData;
-    int nWeaponClass;
-    uint8_t* nLayerTypeListOffset;
-    uint8_t* pLayerTypeList;
-    uint32_t nComponentType;
-    DRAWMODE eDrawMode;
-    uint8_t* pCOFLayerData;
-    DC6* pUniqueCursorDC6 = gpPentaSpinCursorDC6;
-    int32_t nDrawColorSaved = nDrawColor;
     if (!pCompUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f3);
       exit(-1);
     }
+    if (!(pCompUnit->nFlags & Fog::BitBuffer::gadwBitMasks[0])) {
+      return FALSE;
+    }
 
-    {
-      D2CharSelCompFlags DVar1;
-      if (!(Fog::BitBuffer::gadwBitMasks[0] & pCompUnit->nFlags)) {
-        return FALSE;
-      }
-      if (Fog::BitBuffer::gadwBitMasks[10] & pCompUnit->nFlags) {
-        if (!gpPentaSpinCursorDC6) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5fe);
-          exit(-1);
-        }
-
-        memset(&sGfxData, 0, sizeof(sGfxData));
-        sGfxData.nFrameNumber = gnPentaSpinCursorFrame;
-        sGfxData.pDC6 = pUniqueCursorDC6;
-        sGfxData.nDirection = 0;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pCompUnit->nScreenX + 5, pCompUnit->nScreenY - 5, -1, DRAW_LIGHTTRANSPARENT, nullptr);
-      }
-
-      pUniqueCursorDC6 = pCompUnit->pGuildEmblemImage;
-      if (pUniqueCursorDC6) {
-        sPalShift.abyRemap[1] = pCompUnit->nGuildEmblemColor1;
-        sPalShift.abyRemap[2] = pCompUnit->nGuildEmblemColor2;
-        memset(&sGfxData, 0, sizeof(sGfxData));
-        sGfxData.pDC6 = pUniqueCursorDC6;
-        sGfxData.nDirection = 0;
-        sGfxData.nFrameNumber = 0;
-        sGfxData.bLoaded = 1;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pCompUnit->nScreenX - 0x14, pCompUnit->nScreenY - 0x3c, -1, DRAW_SOLID, &sPalShift);
-      }
-      if (!pCompUnit->ppCofCacheEntries) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x622);
+    D2GfxDataStrc sGfxData;
+    if (pCompUnit->nFlags & Fog::BitBuffer::gadwBitMasks[10]) {
+      DC6* pPentaSpinDC6 = gpPentaSpinCursorDC6;
+      if (!pPentaSpinDC6) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5fe);
         exit(-1);
-      } else {
-        pCOFEntry = D2COMP_FindCOFEntryByModeAndWeapon(pCompUnit->ppCofCacheEntries, pCompUnit->nAnimMode, gaCompWeaponClassTokens[pCompUnit->nWeaponClass]);
-        if (!pCOFEntry) {
-          return FALSE;
-        }
+      }
 
-        pCOFLayerData = pCOFEntry->pCacheEntry->pCofData;
-        if (!pCOFLayerData) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62b);
-          exit(-1);
-        } else {
-          pLayerFlags = (uint8_t*)D2COMP_AssertNotNull(pCOFLayerData);
-          nWeaponClass = (int)pCompUnit->nCurrentFrameFixed >> 8;
-          pLayerTypeList = pLayerFlags;
-          nLayerTypeListOffset = D2COMP_ValidateCOFLayerData((uint32_t)pCompUnit->nAnimSpeed, nWeaponClass, pCOFLayerData);
-          if (!nLayerTypeListOffset) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x630);
-            exit(-1);
-          }
+      memset(&sGfxData, 0, sizeof(sGfxData));
+      sGfxData.nFrameNumber = gnPentaSpinCursorFrame;
+      sGfxData.pDC6 = pPentaSpinDC6;
+      sGfxData.nDirection = 0;
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pCompUnit->nScreenX + 5, pCompUnit->nScreenY - 5, -1, DRAW_LIGHTTRANSPARENT, nullptr);
+    }
 
-          DVar1 = pCompUnit->nFlags;
-          if (Fog::BitBuffer::gadwBitMasks[5] & DVar1 && Fog::BitBuffer::gadwBitMasks[4] & DVar1 || (eDrawMode = DRAW_SOLID , (Fog::BitBuffer::gadwBitMasks[0xd] & DVar1) != 0)) {
-            eDrawMode = DRAW_TRANSPARENT;
-          }
+    DC6* pEmblemDC6 = pCompUnit->pGuildEmblemImage;
+    if (pEmblemDC6) {
+      D2GamePalShiftGreenBloodStrc sPalShift;
+      sPalShift.abyRemap[1] = pCompUnit->nGuildEmblemColor1;
+      sPalShift.abyRemap[2] = pCompUnit->nGuildEmblemColor2;
+      memset(&sGfxData, 0, sizeof(sGfxData));
+      sGfxData.pDC6 = pEmblemDC6;
+      sGfxData.nDirection = 0;
+      sGfxData.nFrameNumber = 0;
+      sGfxData.bLoaded = 1;
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pCompUnit->nScreenX - 0x14, pCompUnit->nScreenY - 0x3c, -1, DRAW_SOLID, &sPalShift);
+    }
 
-          nLayerIndex = 0;
-          if (*pLayerFlags > 0) {
-            do {
-              nComponentType = (uint32_t)nLayerTypeListOffset[nLayerIndex];
-              memset(&sGfxData, 0, sizeof(sGfxData));
-              bVar3 = D2COMP_ValidateComponentType((uint32_t)pCompUnit->nNumDirections, pCompUnit->nAnimSpeed);
-              uVar2 = nComponentType;
-              sGfxData.nFrameNumber = nWeaponClass;
-              sGfxData.pDC6 = 0;
-              sGfxData.nDirection = (int)bVar3;
-              sGfxData.nComponentType = (uint8_t)nComponentType;
-              D2COMP_PopulateComponentFromCOF(pCompUnit, &sGfxData);
-              sGfxData.dwRenderFlags |= 2;
-              pPalette = 0;
-              if (pCompUnit->nComponentTransforms[uVar2] != 0xff) {
-                pPalette = (D2GamePalShiftGreenBloodStrc*)D2COMP_GetPaletteTransformTable(pCompUnit->nComponentTransforms[uVar2]);
-              }
+    if (!pCompUnit->ppCofCacheEntries) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x622);
+      exit(-1);
+    }
 
-              D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pCompUnit->nScreenX, pCompUnit->nScreenY, nDrawColorSaved, eDrawMode, pPalette);
-              nLayerIndex++;
-            } while (nLayerIndex < (int)(uint32_t)*pLayerTypeList);
-          }
+    int32_t nAnimMode = pCompUnit->nAnimMode;
+    D2CompCofListNodeStrc* pCOFEntry = D2COMP_FindCOFEntryByModeAndWeapon(pCompUnit->ppCofCacheEntries, nAnimMode, gaCompWeaponClassTokens[pCompUnit->nWeaponClass]);
+    if (!pCOFEntry) {
+      return FALSE;
+    }
 
-          pCompUnit->nCurrentFrameFixed += pCompUnit->nFrameIncrement;
-          if ((int)pCompUnit->nCurrentFrameFixed >> 8 >= (int)(pCompUnit->nNumFrames - 1)) {
-            pCompUnit->nCurrentFrameFixed = 0;
-          }
+    uint8_t* pCOFLayerData = pCOFEntry->pCacheEntry->pCofData;
+    if (!pCOFLayerData) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62b);
+      exit(-1);
+    }
 
-          dwTickCount = GetTickCount();
-          pUniqueCursorDC6 = gpUniqueCursorDC6;
-          if (dwTickCount > gnUniqueCursorAnimTick) {
-            gnUniqueCursorAnimTick = dwTickCount + 0x42;
-            gnUniqueCursorFrame++;
-            if (gnUniqueCursorFrame >= gnUniqueCursorMaxFrames) {
-              gnUniqueCursorFrame = 0;
-            }
+    uint8_t* pCOFHeader = (uint8_t*)D2COMP_AssertNotNull(pCOFLayerData);
+    int nFrame = (int)pCompUnit->nCurrentFrameFixed >> 8;
+    uint8_t* pLayerOrder = D2COMP_ValidateCOFLayerData((uint32_t)pCompUnit->nAnimSpeed, nFrame, pCOFLayerData);
+    if (!pLayerOrder) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x630);
+      exit(-1);
+    }
 
-            gnPentaSpinCursorFrame++;
-            if (gnPentaSpinCursorFrame >= gnPentaSpinCursorMaxFrames) {
-              gnPentaSpinCursorFrame = 0;
-            }
-          }
-          if (!(pCompUnit->nFlags & Fog::BitBuffer::gadwBitMasks[9])) {
-            return TRUE;
-          }
-          if (!gpUniqueCursorDC6) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x671);
-            exit(-1);
-          }
-
-          memset(&sGfxData, 0, sizeof(sGfxData));
-          sGfxData.nFrameNumber = gnUniqueCursorFrame;
-          sGfxData.pDC6 = pUniqueCursorDC6;
-          sGfxData.nDirection = 0;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pCompUnit->nScreenX, pCompUnit->nScreenY + 10, -1, DRAW_LIGHTTRANSPARENT, nullptr);
-          return TRUE;
-        }
+    DRAWMODE eDrawMode;
+    if (pCompUnit->nFlags & Fog::BitBuffer::gadwBitMasks[5] && pCompUnit->nFlags & Fog::BitBuffer::gadwBitMasks[4]) {
+      eDrawMode = DRAW_TRANSPARENT;
+    } else {
+      eDrawMode = DRAW_SOLID;
+      if (pCompUnit->nFlags & Fog::BitBuffer::gadwBitMasks[0xd]) {
+        eDrawMode = DRAW_TRANSPARENT;
       }
     }
+
+    for (int nLayerIndex = 0; nLayerIndex < *pCOFHeader; nLayerIndex++) {
+      int nComponent = pLayerOrder[nLayerIndex];
+      memset(&sGfxData, 0, sizeof(sGfxData));
+      int nDirection = D2COMP_ValidateComponentType((uint32_t)pCompUnit->nNumDirections, pCompUnit->nAnimSpeed);
+      sGfxData.nFrameNumber = nFrame;
+      sGfxData.pDC6 = 0;
+      sGfxData.nDirection = nDirection;
+      sGfxData.nComponentType = (uint8_t)nComponent;
+      D2COMP_PopulateComponentFromCOF(pCompUnit, &sGfxData);
+      sGfxData.dwRenderFlags |= 2;
+      int nTransform = pCompUnit->nComponentTransforms[nComponent];
+      D2GamePalShiftGreenBloodStrc* pPalette = 0;
+      if (nTransform != 0xff) {
+        pPalette = (D2GamePalShiftGreenBloodStrc*)D2COMP_GetPaletteTransformTable(nTransform);
+      }
+
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pCompUnit->nScreenX, pCompUnit->nScreenY, nDrawColor, eDrawMode, pPalette);
+    }
+
+    pCompUnit->nCurrentFrameFixed += pCompUnit->nFrameIncrement;
+    if ((int)pCompUnit->nCurrentFrameFixed >> 8 >= (int)(pCompUnit->nNumFrames - 1)) {
+      pCompUnit->nCurrentFrameFixed = 0;
+    }
+
+    DWORD dwTickCount = GetTickCount();
+    if (dwTickCount > gnUniqueCursorAnimTick) {
+      gnUniqueCursorAnimTick = dwTickCount + 0x42;
+      gnUniqueCursorFrame++;
+      if (gnUniqueCursorFrame >= gnUniqueCursorMaxFrames) {
+        gnUniqueCursorFrame = 0;
+      }
+
+      gnPentaSpinCursorFrame++;
+      if (gnPentaSpinCursorFrame >= gnPentaSpinCursorMaxFrames) {
+        gnPentaSpinCursorFrame = 0;
+      }
+    }
+
+    if (pCompUnit->nFlags & Fog::BitBuffer::gadwBitMasks[9]) {
+      DC6* pUniqueCursorDC6 = gpUniqueCursorDC6;
+      if (!pUniqueCursorDC6) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x671);
+        exit(-1);
+      }
+
+      memset(&sGfxData, 0, sizeof(sGfxData));
+      sGfxData.nFrameNumber = gnUniqueCursorFrame;
+      sGfxData.pDC6 = pUniqueCursorDC6;
+      sGfxData.nDirection = 0;
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pCompUnit->nScreenX, pCompUnit->nScreenY + 10, -1, DRAW_LIGHTTRANSPARENT, nullptr);
+    }
+
     return TRUE;
 }
 
