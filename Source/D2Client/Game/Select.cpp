@@ -344,17 +344,12 @@ static BOOL __stdcall SELECT_IsWarpDoubleClicked(int32_t nClick1X, D2UnitStrc * 
     }
 
     uint32_t uTickCount = Game::GAMEDATA_GetGlobalTickCount();
-    uint32_t uDeadline = Game::GAME_GetSyncTickCount();
-    if (uTickCount < uDeadline) {
-      uTickCount = Game::GAMEDATA_GetGlobalTickCount();
-      uTickCount += 500;
-      Game::GAME_SetSyncTickCount(uTickCount);
+    if (uTickCount < Game::GAME_GetSyncTickCount()) {
+      Game::GAME_SetSyncTickCount(Game::GAMEDATA_GetGlobalTickCount() + 500);
       return 1;
     }
     if (!*pnDoubleClickState) {
-      uTickCount = Game::GAMEDATA_GetGlobalTickCount();
-      uTickCount += 500;
-      Game::GAME_SetSyncTickCount(uTickCount);
+      Game::GAME_SetSyncTickCount(Game::GAMEDATA_GetGlobalTickCount() + 500);
       *pnDoubleClickState = 1;
     }
 
