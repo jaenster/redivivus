@@ -4804,7 +4804,11 @@ uint32_t __stdcall DRAW_IsDialogActive() {
 }
 
 uint32_t * __fastcall Unreferenced_004549d0(uint32_t * pData) {
-    memset(pData, 0, 0xa0);
+    uint16_t* pChars = (uint16_t*)pData;
+    for (int i = 0; i < 0x50; i++) {
+      pChars[i] = 0;
+    }
+
     return pData;
 }
 
