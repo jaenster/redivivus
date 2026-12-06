@@ -6570,30 +6570,20 @@ static BOOL MAINMENU_IsD2GSJoinErrorRecoverable(int32_t nErrorCode) {
 }
 
 uint32_t __stdcall MAINMENU_PollMCPThreadStatus() {
-    BOOL bRecoverable;
-    DWORD dwWaitResult;
     if (gnMCPConnectThreadHandle) {
       return 1;
     }
 
-    HANDLE hHandle = D2MCPClient::McpConnect::GetMCPThread();
-    if (!hHandle) {
-      return 2;
-    }
-
-    int32_t nJoinResult;
-    dwWaitResult = WaitForSingleObject(D2MCPClient::McpConnect::GetMCPThread(), 0);
-    if (dwWaitResult) {
-      if (dwWaitResult != WAIT_TIMEOUT) {
-        return 2;
+    if (D2MCPClient::McpConnect::GetMCPThread()) {
+      switch (WaitForSingleObject(D2MCPClient::McpConnect::GetMCPThread(), 0)) {
+        case WAIT_OBJECT_0:
+          return MAINMENU_IsD2GSJoinErrorRecoverable(D2MCPClient::McpConnect::GetD2GSJoinResult()) ? 2 : 0;
+        case WAIT_TIMEOUT:
+          return 3;
       }
-
-      return 3;
     }
 
-    nJoinResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
-    bRecoverable = MAINMENU_IsD2GSJoinErrorRecoverable(nJoinResult);
-    return bRecoverable ? 2 : 0;
+    return 2;
 }
 
 // 1.14d mac: 002cb04b
