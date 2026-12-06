@@ -86,8 +86,10 @@ static int32_t __stdcall DRLGPATH_BuildBresenhamPointList(D2PathPointStrc tStart
           return 0;
         }
 
+        // The X-major walk counts its steps down in nMaxSteps itself (the counter lives in that
+        // parameter's home), with the error term in the other dead parameter slot.
         int nError = 0;
-        int nRemaining = nDeltaX;
+        nMaxSteps = nDeltaX;
         do {
           nX += nStepX;
           nError += nDeltaY;
@@ -98,8 +100,8 @@ static int32_t __stdcall DRLGPATH_BuildBresenhamPointList(D2PathPointStrc tStart
           pPoints[nPoints].nX = nX;
           pPoints[nPoints].nY = nY;
           ++nPoints;
-          --nRemaining;
-        } while (nRemaining);
+          --nMaxSteps;
+        } while (nMaxSteps);
       } else {
         *pnInitDir = nStepY <= 0 ? 0 : 2;
         if (nDeltaY > nMaxSteps) {
