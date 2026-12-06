@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1401 records, arm64: 1369 records; none on any other target.
+// i686: 1400 records, arm64: 1368 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -29020,12 +29020,6 @@ static const char kPart11[] =
     "uint32_t dwProvFlags;\n"
     "uint32_t dwUIContext;\n"
     "};\n"
-    "struct __attribute__((packed)) D2WinTrustFileInfo {\n"
-    "DWORD cbStruct;\n"
-    "LPCWSTR pcwszFilePath;\n"
-    "HANDLE hFile;\n"
-    "struct GUID *pgKnownSubject;\n"
-    "};\n"
     "struct D2WinWndHandlerStrc {\n"
     "int32_t nType;\n"
     "int32_t nMessage;\n"
@@ -29775,9 +29769,6 @@ static const char kPart11[] =
     "int jquality;\n"
     "uint8_t unmodelled_tail[19948];\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct KDHELP {\n"
     "DWORD Thread;\n"
     "DWORD ThCallbackStack;\n"
@@ -29792,6 +29783,9 @@ static const char kPart12[] =
     "DWORD StackLimit;\n"
     "DWORD Reserved[5];\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "union LIGHTMAP_ApplyStaticLightWithShadow_Slotm24 {\n"
     "int nCoordYFar;\n"
     "uint32_t *pBufferRow;\n"
@@ -30819,7 +30813,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1401;
+static const int kRecords = 1400;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -59705,12 +59699,6 @@ static const char kPart11[] =
     "uint32_t dwProvFlags;\n"
     "uint32_t dwUIContext;\n"
     "};\n"
-    "struct __attribute__((packed)) D2WinTrustFileInfo {\n"
-    "DWORD cbStruct;\n"
-    "LPCWSTR pcwszFilePath;\n"
-    "HANDLE hFile;\n"
-    "struct GUID *pgKnownSubject;\n"
-    "};\n"
     "struct D2WinWndHandlerStrc {\n"
     "int32_t nType;\n"
     "int32_t nMessage;\n"
@@ -61169,7 +61157,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1369;
+static const int kRecords = 1368;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;
