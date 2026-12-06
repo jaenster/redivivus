@@ -386,7 +386,7 @@ int32_t __fastcall ITEM_CheckItemEquipRequirements(D2UnitStrc * pUnit, D2UnitStr
 }
 
 // @sourcefile .\UNIT\Item.cpp
-static void ITEM_SaveSkillSelections(int * pnSavedState, D2UnitStrc * pUnit) {
+static void ITEM_SaveSkillSelections(D2UnitStrc * pUnit, int * pnSavedState) {
     int32_t nSkillOwnerGUID;
     eD2Skills eSkillId;
     int nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
@@ -540,7 +540,7 @@ static void ITEM_RecalcAllEquippedItems_EBX(D2UnitStrc * pUnit) {
 
     int nSkillState[7];
     BOOL bChanged = FALSE;
-    ITEM_SaveSkillSelections(nSkillState, pUnit);
+    ITEM_SaveSkillSelections(pUnit, nSkillState);
     for (D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory); pNode; pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pNode)) {
       D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
       if (pItem && D2Common::INVENTORY::Inventory::ITEM_GetItemData_eD2InventoryGridType(pNode) == 1 && D2Common::ITEMS::Items::ITEM_IsActiveCharm(pItem, pUnit)
