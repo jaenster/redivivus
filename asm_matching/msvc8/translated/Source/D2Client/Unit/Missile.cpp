@@ -7329,13 +7329,14 @@ void __fastcall MISSILE_CltDoFn42_IzualControl(D2UnitStrc * pUnit) {
       D2SeedStrc* pSeed = &pUnit->sSeed;
       if (pOwner) {
         const int nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pOwner) + D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 10) - 5;
+        const int nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pOwner) + D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 10) - 5;
         D2SkillArgStrc sSkillArg;
         memset(&sSkillArg, 0, sizeof(sSkillArg));
         sSkillArg.nUnitX = nTargetX;
         sSkillArg.nFlags = 0x20;
         sSkillArg.pOwner = pOwner;
         sSkillArg.pMissile = pUnit;
-        sSkillArg.nUnitY = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 10) - 5 + D2Common::Units::GetYPosFromDynamicPathUnit(pOwner);
+        sSkillArg.nUnitY = nTargetY;
         sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
         sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
         sSkillArg.nMissileTxtNo = MISSILE_IzualLightning;
