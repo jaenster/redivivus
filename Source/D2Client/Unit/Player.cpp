@@ -857,7 +857,8 @@ D2_INLINE BOOL __fastcall PlayerMessage(int32_t nMessageType, D2UnitStrc * pUnit
     PLAYER_FreeUnitLightMap(pUnit);
     D2UnitStrc* pPlayerUnit = GetPlayerUnit_UI();
     if (nMessageType != 0x13) {
-      PLAYER_ApplyCurrentSkillFlags(pUnit == pPlayerUnit, pUnit);
+      BOOL bIsLocalPlayer = pUnit == pPlayerUnit; // steer-ok: inlined copies keep the flag in a register of its own (sete dl, then mov eax, edx before the push)
+      PLAYER_ApplyCurrentSkillFlags(bIsLocalPlayer, pUnit);
       D2Common::Units::SetCurrentSkill(pUnit, nullptr);
     }
 
