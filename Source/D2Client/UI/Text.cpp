@@ -10,6 +10,7 @@
 #include "Source/D2Client/Game/Game.h"
 #include "Source/D2Client/Game/Msg.h"
 #include "Source/D2Client/Game/Roster.h"
+#include "Source/D2Lang/Unicode/UnicodeChar.h"
 #include "Source/D2Client/Game/SCmd.h"
 #include "Source/D2Client/Game/Select.h"
 #include "Source/D2Client/Game/Sound.h"
@@ -2989,7 +2990,7 @@ static bool TEXT_ConvertCharToWideWithLanguage(uint32_t nLanguage, uint16_t * pw
     }
 
     for (; *pwszDest; ++pwszDest) {
-      if (*pwszDest >= 0x80) {
+      if (!((UnicodeChar*)pwszDest)->isASCII()) {
         return false;
       }
     }
