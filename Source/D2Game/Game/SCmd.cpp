@@ -2239,6 +2239,21 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_10(D2UnitStrc * p
     return p->eUnitFlagsEx >> 10 & 1;
 }
 
+// The 0xAC add-monster packet: a fixed head, then the bit stream of mode, components, unique info and stats.
+#pragma pack(push, 1)
+struct D2GSPacketSrv0xAC {
+    /* 0x00 */ uint8_t nPacketId;
+    /* 0x01 */ uint32_t nUnitGUID;
+    /* 0x05 */ uint16_t nClassId;
+    /* 0x07 */ uint16_t nPosX;
+    /* 0x09 */ uint16_t nPosY;
+    /* 0x0B */ uint8_t nLifePercent;
+    /* 0x0C */ uint8_t nPacketSize;
+    /* 0x0D */ uint8_t aBitStream[0xf4];
+};
+#pragma pack(pop)
+static_assert(sizeof(D2GSPacketSrv0xAC) == 0x101, "D2GSPacketSrv0xAC is 0x101 bytes");
+
 // Server-to-client packet builder/sender for D2GS message 0xAC (spawn/add a monster on the client). For a UNIT_MONSTER, bit-packs into a temp BitBuffer: animation mode (clamped to Attack2/Block/Kick/Death/Neutral), component/equipment indices, boss/champion/unique/superunique/minion/ghostly type flags, superunique boss number, the UMod list, the monster name seed, pet ownership (owner GUID when the owner is a player whose pet type==7), an optional owner GUID for player-owned units, and the network-visible stat list (only stats flagged ITEMSTATCOSTFLAG_SEND_OTHER, written using each stat's sendBits/sendParamBits). Prepends the 0xAC header (id, GUID, classId, X/Y, hp%, total size) and dispatches via NET_D2GS_SERVER_SendPacket_Helper to the given client. No-op for null/non-monster units. Stack-guarded.
 void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = UNIT_COUNT;
@@ -2249,10 +2264,10 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
       return;
     }
 
-    uint8_t aPacket[260];
-    aPacket[0] = 0xac;
-    *(uint32_t*)(aPacket + 1) = pUnit->nUnitGUID;
-    *(uint16_t*)(aPacket + 5) = (uint16_t)pUnit->nClassId;
+    D2GSPacketSrv0xAC tPacket;
+    tPacket.nPacketId = 0xac;
+    tPacket.nUnitGUID = pUnit->nUnitGUID;
+    tPacket.nClassId = (uint16_t)D2Common::Units::GetClassIdInline(pUnit);
     int nPosX;
     switch ((int)pUnit->eUnitType) {
       case UNIT_OBJECT:
@@ -2265,7 +2280,7 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
         break;
     }
 
-    *(uint16_t*)(aPacket + 7) = (uint16_t)nPosX;
+    tPacket.nPosX = (uint16_t)nPosX;
     int nPosY;
     switch ((int)pUnit->eUnitType) {
       case UNIT_OBJECT:
@@ -2278,10 +2293,10 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
         break;
     }
 
-    *(uint16_t*)(aPacket + 9) = (uint16_t)nPosY;
-    aPacket[0xb] = Monsters::MONSTER_GetHpPercent128(pUnit);
+    tPacket.nPosY = (uint16_t)nPosY;
+    tPacket.nLifePercent = Monsters::MONSTER_GetHpPercent128(pUnit);
     D2BitBufferStrc bitBuffer;
-    Fog::BitBuffer::InitBitBuffer(&bitBuffer, aPacket + 0xd, 0xf4);
+    Fog::BitBuffer::InitBitBuffer(&bitBuffer, tPacket.aBitStream, sizeof(tPacket.aBitStream));
     if (pUnit->eAnimMode.ePlayerMode == eD2MonsterAnimMode_ns::Skill1) {
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, pUnit->eAnimMode.ePlayerMode, 4);
     } else if (pUnit->eAnimMode.ePlayerMode == eD2MonsterAnimMode_ns::Skill2) {
@@ -2354,7 +2369,7 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 8);
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, Monsters::GetNameSeed(pUnit), 16);
       D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
-      if (pOwner && pOwner->eUnitType == UNIT_PLAYER && PLAYER::PlayerPets::GetOwnersPetType(pOwner, *(uint32_t*)(aPacket + 1)) == 7) {
+      if (pOwner && pOwner->eUnitType == UNIT_PLAYER && PLAYER::PlayerPets::GetOwnersPetType(pOwner, tPacket.nUnitGUID) == 7) {
         Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
         Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, pOwner->nUnitGUID, 32);
       } else {
@@ -2412,8 +2427,8 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
     Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 1);
     send_packet:
     int nPacketSize = Fog::BitBuffer::GetNextPositon(&bitBuffer) + 13;
-    aPacket[0xc] = (uint8_t)nPacketSize;
-    SCMD_QueuePacketForClient(pClient, aPacket, nPacketSize);
+    tPacket.nPacketSize = (uint8_t)nPacketSize;
+    SCMD_QueuePacketForClient(pClient, (uint8_t*)&tPacket, nPacketSize);
 }
 
 // Server-to-client Warden anti-cheat module packet. Opcode 0xAE, variable size (max 510 bytes).
