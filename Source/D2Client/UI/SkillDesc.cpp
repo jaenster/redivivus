@@ -3416,20 +3416,22 @@ BOOL __stdcall SKILLDESC_DescLine29_FormatMonster(uint16_t * wszText, D2SkillsTx
     return 1;
 }
 
+static inline int32_t SKILLDESC_GetPassivePct(D2SkillsTxt * pSkillsTxt, int32_t nLevel) {
+    if (!pSkillsTxt) {
+        return 0;
+    }
+    if (nLevel <= 0) {
+        return 0;
+    }
+    return pSkillsTxt->Param[0] + (nLevel - 1) * pSkillsTxt->Param[1];
+}
+
 static int SKILLDESC_DescLine2D_SkillPassive(int32_t nSkillLevel, int32_t nSkillId, uint16_t * wszText) {
     if (nSkillLevel > 1) {
       const int nLevel = nSkillLevel - 1;
       D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
-      int32_t nPassivePct;
-      if (!pSkillsTxt) {
-        nPassivePct = 0;
-      } else if (nLevel <= 0) {
-        nPassivePct = 0;
-      } else {
-        nPassivePct = pSkillsTxt->Param[0] + (nLevel - 1) * pSkillsTxt->Param[1];
-      }
 
-      SKILLDESC_FormatValuePercentage(nPassivePct, 0x10d5, 0, wszText);
+      SKILLDESC_FormatValuePercentage(SKILLDESC_GetPassivePct(pSkillsTxt, nLevel), 0x10d5, 0, wszText);
       D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x110d));
       D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
     }
