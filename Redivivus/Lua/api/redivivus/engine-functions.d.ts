@@ -14851,8 +14851,8 @@ export interface NS_Fog_Skills<T extends Tier> {
     readonly "SKILLS_ParseSkillDescription": EngineFunction<(this: void, nParserContext: P<T, "D2SkillCalcOperandStackStrc"> | undefined, szToken: P<T, "char"> | undefined, pTokenType: P<T, "uint8_t"> | undefined, pnTokenValue: P<T, "int"> | undefined, pFuncLookup: P<T, "CalcGetKeyWordToNumber_t"> | undefined, pfnSkillLookup: P<T, "CalcGetLinkerIndex_t"> | undefined) => P<T, "char"> | undefined>;
     readonly "SKILLS_PopValue": EngineFunction<(this: void, pStack: P<T, "D2CalcValueStackStrc"> | undefined) => number>;
     readonly "SKILLS_PushValue": EngineFunction<(this: void, pStack: P<T, "D2CalcValueStackStrc"> | undefined, nValue: number) => void>;
-    readonly "SKILLS_WriteValueToBuffer": EngineFunction<(this: void, pWritePtr: P<T, "uint8_t"> | undefined, pBase: P<T, "uint8_t"> | undefined, nValue: number, nBufferSize: number, pStruct: P<T, "D2QuestDataA5Q2Strc"> | undefined) => P<T, "uint8_t"> | undefined>;
-    readonly "SKILLS_WriteValueToBuffer2": EngineFunction<(this: void, pWritePtr: P<T, "uint8_t"> | undefined, pBase: P<T, "uint8_t"> | undefined, nValue: number, nBufferSize: number, pStruct: P<T, "D2QuestDataA5Q2Strc"> | undefined) => P<T, "uint8_t"> | undefined>;
+    readonly "SKILLS_WriteValueToBuffer": EngineFunction<(this: void, pWritePtr: P<T, "uint8_t"> | undefined, pBase: P<T, "uint8_t"> | undefined, nBufferSize: number, pOperatorStack: P<T, "D2SkillCalcOperandStackStrc"> | undefined, nValue: number) => P<T, "uint8_t"> | undefined>;
+    readonly "SKILLS_WriteValueToBuffer2": EngineFunction<(this: void, pWritePtr: P<T, "uint8_t"> | undefined, pBase: P<T, "uint8_t"> | undefined, nBufferSize: number, pOperatorStack: P<T, "D2SkillCalcOperandStackStrc"> | undefined, nValue: number) => P<T, "uint8_t"> | undefined>;
 }
 export interface NS_Fog_Source<T extends Tier> {
     readonly "SFile": NS_Fog_Source_SFile<T>;
@@ -14868,7 +14868,7 @@ export interface NS_Fog_Source_SFile<T extends Tier> {
     /** Cannot be overridden: it takes a variable argument list (...), which a thunk cannot pass on. */
     readonly "ERRORMANAGER_SprintfToBuffer": RefusedFunction;
     readonly "FILETOOLS_SetLogFilePathWithoutDateAndExtension2": EngineFunction<(this: void, szSuffix: P<T, "char"> | undefined) => void>;
-    readonly "GetAndCreateSavePath": EngineFunction<(this: void, pBuffer: P<T, "char"> | undefined, nSize: number) => void>;
+    readonly "GetAndCreateSavePath": EngineFunction<(this: void, pBuffer: P<T, "char"> | undefined, nSize: number) => number>;
     readonly "GetUseDirectCommand": EngineFunction<(this: void) => number>;
     readonly "LOGFILE_StoreGameStartupInfo": EngineFunction<(this: void) => void>;
     readonly "SFILE_CalculateBufferOffset": EngineFunction<(this: void, pThis: number, nBufferOffset: number) => number>;
@@ -15268,7 +15268,7 @@ export interface NS_Fog_Src_String<T extends Tier> {
 export interface NS_Fog_Src_String_FogString<T extends Tier> {
     readonly "SMEM_TitleCaseString": EngineFunction<(this: void, pMcpData: P<T, "char"> | undefined) => void>;
     readonly "SMemEscapeString": EngineFunction<(this: void, pbDst: P<T, "uint8_t"> | undefined, pbSrc: P<T, "uint8_t"> | undefined, nBufSize: number, byQuoteChar: number) => P<T, "uint8_t"> | undefined>;
-    readonly "SMemFormat64BitWithSeparators": EngineFunction<(this: void, szText: P<T, "char"> | undefined, nWidth: number, nValueLo: number, nValueHi: number) => P<T, "char"> | undefined>;
+    readonly "SMemFormat64BitWithSeparators": EngineFunction<(this: void, szText: P<T, "char"> | undefined, nWidth: number, nValue: number) => P<T, "char"> | undefined>;
     readonly "SMemStringToUppercase": EngineFunction<(this: void, szText: P<T, "char"> | undefined, nMaxLen: number) => void>;
 }
 export interface NS_Game<T extends Tier> {
@@ -16044,7 +16044,7 @@ export interface NS_Storm_Source_SMem<T extends Tier> {
     readonly "SMEM_FreeHeap": EngineFunction<(this: void, ppListHead: P<T, "D2FogHeapDescStrc"> | undefined) => void>;
     readonly "SMEM_FreeHeapBlock": EngineFunction<(this: void, pwBlock: P<T, "D2FogHeapBlockHdrStrc"> | undefined, nHeap: P<T, "D2FogHeapDescStrc"> | undefined) => void>;
     readonly "SMEM_GetHandleByCaller": EngineFunction<(this: void, pszName: P<T, "char"> | undefined, dwHashSeed: number) => number>;
-    readonly "SMEM_GrowCommitSize": EngineFunction<(this: void, nTargetOffset: number, pHeap: P<T, "D2FogHeapDescStrc"> | undefined) => number>;
+    readonly "SMEM_GrowCommitSize": EngineFunction<(this: void, pHeap: P<T, "D2FogHeapDescStrc"> | undefined, nTargetOffset: number) => number>;
     readonly "SMEM_HeapHashFromBlock": EngineFunction<(this: void, pBlock: P<T, "D2FogHeapBlockHdrStrc"> | undefined) => number>;
     readonly "SMEM_LockHeapByBlockPtr": EngineFunction<(this: void, pnOutBucket: P<T, "uint32_t"> | undefined, pBlockHdr: P<T, "D2FogHeapBlockHdrStrc"> | undefined) => P<T, "D2FogHeapDescStrc"> | undefined>;
     readonly "SMEM_SatisfyAllocRequest": EngineFunction<(this: void, pHeap: P<T, "D2FogHeapDescStrc"> | undefined, nFlags: number, nSize: number, pnLockIndex: P<T, "int"> | undefined) => P<T, "uint32_t"> | undefined>;

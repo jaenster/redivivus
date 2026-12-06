@@ -161,82 +161,47 @@ void __fastcall FOG_ArrayFreeAtIndex(D2DataArrayStrc * pDataArray, int nHandle) 
 }
 
 void __fastcall FOG_FillArrayWithRandomInts(int nArrayOffset, uint32_t * pArrayData, double fParam, int nElementSize, int nCount, int nMaxValue) {
-    uint8_t* pByteOut;
-    long double fParamF10;
-    long double fHundredF10;
-    long double fCountMinus1;
-    long double fLinearClamped;
-    long double fLinearCandidate;
-    long double fTmp;
-    double fTmp1;
-    double dCountMinus1;
-    int* pElementSize;
-    int pElemSize = nElementSize;
-    if (!(nElementSize == 1 || nElementSize == 2 || nElementSize == 4)) {
+    if (nElementSize != 1 && nElementSize != 2 && nElementSize != 4) {
       ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xe);
       exit(-1);
     }
 
-    {
-      int nOutValue;
-      if (nArrayOffset < 0) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xf);
-        exit(-1);
-      } else {
-        fTmp = (long double)0;
-        fParamF10 = (long double)fParam;
-        if (fTmp <= fParamF10) {
-          fHundredF10 = (long double)100.0;
-          if (fParamF10 <= fHundredF10) {
-            fCountMinus1 = (long double)nCount - (long double)1.0;
-            dCountMinus1 = (double)fCountMinus1;
-            pByteOut = (uint8_t*)pArrayData;
-            pElementSize = (int*)pArrayData;
-            if (fTmp < fCountMinus1 == (fTmp == fCountMinus1)) {
-              return;
-            }
+    if (nArrayOffset < 0) {
+      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xf);
+      exit(-1);
+    }
 
-            do {
-              fTmp1 = (double)fTmp;
-              fLinearClamped = (long double)nMaxValue;
-              fLinearCandidate = fTmp * (long double)(double)((long double)nArrayOffset / fHundredF10) * fLinearClamped / fCountMinus1;
-              if (fLinearCandidate < fLinearClamped) {
-                fLinearClamped = fLinearCandidate;
-              }
+    if (!(fParam >= 0.0 && fParam <= 100.0)) {
+      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x10);
+      exit(-1);
+    }
 
-              fTmp = pow((double)(fTmp / fCountMinus1), (double)(fHundredF10 / (long double)nArrayOffset));
-              nOutValue = (int)(((long double)(double)fLinearClamped * (long double)fParam + fTmp * (long double)nMaxValue * (long double)(double)(fHundredF10 - fParamF10)) / (long double)100.0);
-              switch (pElemSize) {
-                case 1:
-                  {
-                    *pByteOut = (uint8_t)nOutValue;
-                    pByteOut++;
-                    break;
-                  }
-                case 2:
-                  {
-                    *(short int*)pArrayData = (short int)nOutValue;
-                    pArrayData = (uint32_t*)((short int*)pArrayData + 1);
-                    break;
-                  }
-                case 4:
-                  {
-                    *pElementSize = nOutValue;
-                    pElementSize += 1;
-                    break;
-                  }
-              }
-
-              fTmp = (long double)fTmp1 + (long double)1.0;
-              fCountMinus1 = (long double)dCountMinus1;
-            } while (fTmp <= fCountMinus1);
-
-            return;
-          }
-        }
-
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x10);
-        exit(-1);
+    uint8_t* pByteOut = (uint8_t*)pArrayData;
+    uint16_t* pWordOut = (uint16_t*)pArrayData;
+    uint32_t* pDwordOut = pArrayData;
+    double fCurveWeight = 100.0 - fParam;
+    double fLinearScale = (double)nArrayOffset / 100.0;
+    double fCurveExponent = 100.0 / (double)nArrayOffset;
+    double fLast = (double)nCount - 1.0;
+    double fMax = (double)nMaxValue;
+    for (double fIndex = 0.0; fIndex <= fLast; fIndex += 1.0) {
+      double fLinear = fIndex * fLinearScale * fMax / fLast;
+      double fClamped = fLinear < fMax ? fLinear : fMax;
+      double fCurve = pow(fIndex / fLast, fCurveExponent);
+      int nOutValue = (int)((fClamped * fParam + fCurve * fMax * fCurveWeight) / 100.0);
+      switch (nElementSize) {
+        case 1:
+          *pByteOut = (uint8_t)nOutValue;
+          pByteOut++;
+          break;
+        case 2:
+          *pWordOut = (uint16_t)nOutValue;
+          pWordOut++;
+          break;
+        case 4:
+          *pDwordOut = (uint32_t)nOutValue;
+          pDwordOut++;
+          break;
       }
     }
 }
