@@ -3887,6 +3887,30 @@
       ]
     },
     {
+      "name": "BITMANIP_ReadInline",
+      "address": "0062a960",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0062a960"
+        }
+      ],
+      "namespace": "D2Common::ITEMS::Items",
+      "calledFunctions": [
+        "ReadUnsigned"
+      ],
+      "paramStorage": [
+        [
+          "pBitBuffer",
+          "ECX:4"
+        ],
+        [
+          "nBits",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "ITEMS_DeserializeItemHeader",
       "address": "0062a970",
       "lines": [
