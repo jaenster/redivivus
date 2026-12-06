@@ -953,143 +953,108 @@ void __fastcall SPELLSEL_DrawSkillGrid(D2UnitStrc * pUnit, int32_t nGridStartX, 
     static int gnSpellSelGridDrawX1; D2_STATIC_GUARD_BSS(gnSpellSelGridDrawX1, "D2Client::UI::SpellSel::SPELLSEL_DrawSkillGrid::gnSpellSelGridDrawX1");
     static int gnSpellSelGridDrawX2; D2_STATIC_GUARD_BSS(gnSpellSelGridDrawX2, "D2Client::UI::SpellSel::SPELLSEL_DrawSkillGrid::gnSpellSelGridDrawX2");
     static int gnSpellSelGridDrawX3; D2_STATIC_GUARD_BSS(gnSpellSelGridDrawX3, "D2Client::UI::SpellSel::SPELLSEL_DrawSkillGrid::gnSpellSelGridDrawX3");
-    static uint8_t gnSpellSelGridDrawX4[16] = {}; D2_STATIC_GUARD(gnSpellSelGridDrawX4, "D2Client::UI::SpellSel::SPELLSEL_DrawSkillGrid::gnSpellSelGridDrawX4");
+    static int gnSpellSelGridDrawX4; D2_STATIC_GUARD_BSS(gnSpellSelGridDrawX4, "D2Client::UI::SpellSel::SPELLSEL_DrawSkillGrid::gnSpellSelGridDrawX4");
 
-    D2SkillStrc* pCurSkill;
-    int nSkillId;
-    uint32_t dwSkillFlags;
-    BOOL bIsChargedOrValid;
-    GLOBALPALLETE nGlobalPaletteShift;
-    D2SkillDescTxt* pSkillDescTxt;
-    char aListPoolSeen[256];
-    D2SkillStrc* pNextSkill;
-    int32_t nChargeQty;
-    int32_t nOwnerGUID;
-    int32_t nChargesLeft;
-    D2SkillsTxt* pSkillsTxt;
-    int nCurX;
-    int32_t nCanUse;
-    int nTooltipX;
-    int nCurY;
-    nCurY = Inv::ScreenSizeY - 0x56;
-    int nLastRow;
-    nLastRow = 0;
-    int nStartX;
-    nStartX = nGridStartX;
-    D2UnitStrc* pLocalUnit;
-    pLocalUnit = pUnit;
-    memset(aListPoolSeen, 0, 0x100);
-    int nRow;
-    nRow = 0;
-    uint32_t uVar1;
-    uVar1 = *(uint32_t*)(char*)&gnSpellSelGridDrawX4;
-    do {
-      int nXStep;
-      nXStep = bWeaponSwap ? 0x30 : -0x30;
-      *(uint32_t*)(char*)&gnSpellSelGridDrawX4 = uVar1;
-      nCurX = nStartX;
-      pCurSkill = D2Common::Units::GetFirstSkill(pLocalUnit);
-      for (uVar1 = *(uint32_t*)(char*)&gnSpellSelGridDrawX4; pCurSkill; pCurSkill = pNextSkill , uVar1 = *(uint32_t*)(char*)&gnSpellSelGridDrawX4) {
-        *(uint32_t*)(char*)&gnSpellSelGridDrawX4 = uVar1;
+    int nCurY = Inv::ScreenSizeY - 0x56;
+    int nLastRow = 0;
+    const int nXStep = bWeaponSwap ? 0x30 : -0x30;
+    uint8_t aListPoolSeen[0x100];
+    memset(aListPoolSeen, 0, sizeof(aListPoolSeen));
+    for (int nRow = 0; nRow < 5; ++nRow) {
+      int nCurX = nGridStartX;
+      D2SkillStrc* pNextSkill;
+      for (D2SkillStrc* pCurSkill = D2Common::Units::GetFirstSkill(pUnit); pCurSkill; pCurSkill = pNextSkill) {
         pNextSkill = D2Common::Skills::GetNext(pCurSkill);
-        pSkillsTxt = D2Common::Skills::GetSkillsTxt(pCurSkill);
-        if (pSkillsTxt) {
-          nSkillId = (int)pSkillsTxt->skill;
-          D2SkillsTxt* pSkillsTxt2;
-          pSkillsTxt2 = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
-          if (pSkillsTxt2) {
-            nSkillId = (int)pSkillsTxt2->skilldesc;
-            pSkillDescTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillId : nullptr;
-            if (pSkillDescTxt && (!bWeaponSwap || pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6]) && !(pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4])) {
-              dwSkillFlags = D2Common::Skills::SKILL_GetFlags(pCurSkill);
-              if (!(dwSkillFlags & 8)) {
-                nOwnerGUID = -1;
-                nChargesLeft = 0;
-                nChargeQty = 0;
-                bIsChargedOrValid = D2Common::Skills::SKILLS_GetSkillData(pCurSkill, &nOwnerGUID, nullptr, nullptr, &nChargesLeft);
-                if (!bWeaponSwap && !bIsChargedOrValid) {
-                  nChargeQty = D2Common::Skills::SKILL_GetQuantity(pCurSkill);
-                  if (nChargeQty > 0 && pSkillsTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
-                    bIsChargedOrValid = 1;
-                  }
-                }
-                if (nRow < 4) {
-                  if (!bIsChargedOrValid && nRow == (char)pSkillDescTxt->ListRow) {
-                    draw_skill:
-                    nCanUse = UNIT::PlrSkills::PLRSKILLS_CanUseSkillCheck(pLocalUnit, pCurSkill);
-                    if (nCanUse) {
-                      nGlobalPaletteShift = (nCanUse != 6 ? -3 : 0) + PALETTE_GOLD;
-                    } else {
-                      nGlobalPaletteShift = 0;
-                    }
-                    if (nLastRow < nRow) {
-                      nCurY += -0x30;
-                      nLastRow = nRow;
-                    }
-                    if (pSkillDescTxt->ListPool > 0) {
-                      dwSkillFlags = (uint32_t)pSkillDescTxt->ListPool;
-                      if ((int32_t)dwSkillFlags < 0x100) {
-                        if ((uint8_t)aListPoolSeen[dwSkillFlags] > '\0') {
-                          continue;
-                        }
-
-                        aListPoolSeen[dwSkillFlags] = '\x01';
-                      }
-                    }
-                    if (!bShowTooltips) {
-                      if (!bChargedOnly) {
-                        SpellSel::SPELLSEL_DrawSkillIcon(&pSkillsTxt->skill, nOwnerGUID, nChargesLeft, nGlobalPaletteShift, nCurX, nCurY, bWeaponSwap);
-                      }
-
-                      nCurX = SPELLSEL_RegisterSkillSlot(nCurY, bWeaponSwap, nGlobalPaletteShift, pCurSkill, nCurX);
-                    } else {
-                      if (!nChargeQty) {
-                        nCanUse = nChargesLeft;
-                        nSkillId = nCurX;
-                        nTooltipX = nCurY;
-                        SPELLSEL_DrawSkillTooltip(&pSkillsTxt->skill, nGlobalPaletteShift, D2Common::Skills::GetSkillLevel(pLocalUnit, pCurSkill, 1), nCanUse, nSkillId, nTooltipX);
-                      } else {
-                        SPELLSEL_DrawSkillRequirementTooltip(&pSkillsTxt->skill, nGlobalPaletteShift, nChargeQty, nCurX, nCurY);
-                      }
-
-                      nCurX += nXStep;
-                    }
-
-                    switch (nRow) {
-                      case 1:
-                        gnSpellSelGridDrawX1 = nCurY;
-                      break;
-                      case 2:
-                        gnSpellSelGridDrawX2 = nCurY;
-                      break;
-                      case 3:
-                        gnSpellSelGridDrawX3 = nCurY;
-                      break;
-                      case 4:
-                        gnSpellSelGridDrawX4[0] = (uint8_t)nCurY;
-                      gnSpellSelGridDrawX4[1] = *(uint8_t*)((char*)&nCurY + 1);
-                      gnSpellSelGridDrawX4[2] = *(uint8_t*)((char*)&nCurY + 2);
-                      gnSpellSelGridDrawX4[3] = *(uint8_t*)((char*)&nCurY + 3);
-                    }
-                  }
-                } else if (bIsChargedOrValid) {
-                  goto draw_skill;
-                }
-              }
-            }
+        D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetSkillsTxt(pCurSkill);
+        if (!pSkillsTxt) {
+          continue;
+        }
+        int nSkillId = pSkillsTxt->skill;
+        D2SkillsTxt* pSkillsTxt2 = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+        D2SkillDescTxt* pSkillDescTxt = nullptr;
+        if (pSkillsTxt2) {
+          int nDescId = pSkillsTxt2->skilldesc;
+          pSkillDescTxt = nDescId >= 0 && nDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nDescId : nullptr;
+        }
+        if (!pSkillDescTxt) {
+          continue;
+        }
+        if (bWeaponSwap && !(pSkillsTxt->aFlagBytes[3] & Fog::BitBuffer::gadwBitMasks[6])) {
+          continue;
+        }
+        if (pSkillsTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[4]) {
+          continue;
+        }
+        if (D2Common::Skills::SKILL_GetFlags(pCurSkill) & 8) {
+          continue;
+        }
+        int32_t nOwnerGUID = -1;
+        int32_t nChargesLeft = 0;
+        int32_t nChargeQty = 0;
+        BOOL bIsCharged = D2Common::Skills::SKILLS_GetSkillData(pCurSkill, &nOwnerGUID, nullptr, nullptr, &nChargesLeft);
+        if (!bWeaponSwap && !bIsCharged) {
+          nChargeQty = D2Common::Skills::SKILL_GetQuantity(pCurSkill);
+          if (nChargeQty > 0 && (pSkillsTxt->aFlagBytes[4] & Fog::BitBuffer::gadwBitMasks[4])) {
+            bIsCharged = 1;
           }
         }
-      }
+        if (nRow < 4) {
+          if (bIsCharged) {
+            continue;
+          }
+          if (nRow != pSkillDescTxt->ListRow) {
+            continue;
+          }
+        } else if (!bIsCharged) {
+          continue;
+        }
 
-      gnSpellSelGridDrawX4[0] = (uint8_t)uVar1;
-      gnSpellSelGridDrawX4[1] = (uint8_t)((uint32_t)uVar1 >> 8);
-      gnSpellSelGridDrawX4[2] = (uint8_t)((uint32_t)uVar1 >> 16);
-      gnSpellSelGridDrawX4[3] = (uint8_t)((uint32_t)uVar1 >> 24);
-      nRow++;
-      if (nRow >= 5) {
-        return;
+        GLOBALPALLETE nPalette;
+        const int32_t nCanUse = UNIT::PlrSkills::PLRSKILLS_CanUseSkillCheck(pUnit, pCurSkill);
+        if (nCanUse) {
+          nPalette = nCanUse == 6 ? PALETTE_GOLD : (GLOBALPALLETE)(PALETTE_GOLD - 3);
+        } else {
+          nPalette = (GLOBALPALLETE)0;
+        }
+        if (nLastRow < nRow) {
+          nCurY -= 0x30;
+          nLastRow = nRow;
+        }
+        if (pSkillDescTxt->ListPool > 0 && pSkillDescTxt->ListPool < 0x100) {
+          if (aListPoolSeen[pSkillDescTxt->ListPool] > 0) {
+            continue;
+          }
+          aListPoolSeen[pSkillDescTxt->ListPool] = 1;
+        }
+        if (!bShowTooltips) {
+          if (!bChargedOnly) {
+            SpellSel::SPELLSEL_DrawSkillIcon(&pSkillsTxt->skill, nOwnerGUID, nChargesLeft, nPalette, nCurX, nCurY, bWeaponSwap);
+          }
+          nCurX = SPELLSEL_RegisterSkillSlot(nCurY, bWeaponSwap, nPalette, pCurSkill, nCurX);
+        } else {
+          if (!nChargeQty) {
+            SPELLSEL_DrawSkillTooltip(&pSkillsTxt->skill, nPalette, D2Common::Skills::GetSkillLevel(pUnit, pCurSkill, 1), nChargesLeft, nCurX, nCurY);
+          } else {
+            SPELLSEL_DrawSkillRequirementTooltip(&pSkillsTxt->skill, nPalette, nChargeQty, nCurX, nCurY);
+          }
+          nCurX += nXStep;
+        }
+        switch (nRow) {
+          case 1:
+            gnSpellSelGridDrawX1 = nCurY;
+            break;
+          case 2:
+            gnSpellSelGridDrawX2 = nCurY;
+            break;
+          case 3:
+            gnSpellSelGridDrawX3 = nCurY;
+            break;
+          case 4:
+            gnSpellSelGridDrawX4 = nCurY;
+            break;
+        }
       }
-    } while (true);
+    }
 }
 
 // 1.14d mac: 000ed6c7
