@@ -112,7 +112,6 @@ namespace D2Client { namespace UI { namespace npcmenu {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 int __stdcall NPCMENU_EmptyDialogDrawHandler_Unref_00486e00();
 int32_t __stdcall NPCMENU_GetMonsterSpecialType();
-void __fastcall NPCMENU_ConvertQuestId(short * nInput, int, uint16_t * pResult);
 struct D2UnitStrc * __stdcall GetInteractedUnit();
 int32_t __stdcall GetInteractedUnitClassId();
 void __stdcall NPCMENU_SelectRandomDialogOption(struct D2NPCSpeechStrc * pSpeech);
