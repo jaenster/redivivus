@@ -2321,7 +2321,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x95_PLAYERCOMMONSTATCHANGE_MEDIUM(char 
 }
 
 // 1.14d mac: 00077501
-static void __stdcall DecodeIncoming0x96(D2GSPacket0x96Decoded * pDest, char * pBytes) {
+static void __stdcall DecodeIncoming0x96(char * pBytes, D2GSPacket0x96Decoded * pDest) {
     D2BitBufferStrc sBitBuf;
     Fog::BitBuffer::InitBitBuffer(&sBitBuf, (uint8_t*)pBytes, 9);
     uint32_t nField = Fog::BitBuffer::ReadUnsigned(&sBitBuf, 8);
@@ -2341,7 +2341,7 @@ static void __stdcall DecodeIncoming0x96(D2GSPacket0x96Decoded * pDest, char * p
 // 1.14d mac: 000798b0
 void __fastcall NET_D2GS_CLIENT_Incoming0x96_UpdateStaminaAndPosition(char * pBytes) {
     D2GSPacket0x96Decoded sDecoded;
-    DecodeIncoming0x96(&sDecoded, pBytes);
+    DecodeIncoming0x96(pBytes, &sDecoded);
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_Net();
     if (!pUnit) {
       return;
@@ -3719,12 +3719,15 @@ void __fastcall NET_D2GS_CLIENT_PacketHandle_to0xAF(char * pBytes, uint32_t nSiz
         if (pEntry->fpIncomingHandlerUnit) {
           int32_t nUnitId;
           eD2UnitType eUnitType;
-          if (nPacketId >= 0x67 && nPacketId <= 0x6d) {
-            nUnitId = *(int32_t*)(pPacket + 1);
-            eUnitType = UNIT_MONSTER;
-          } else {
-            nUnitId = *(int32_t*)(pPacket + 2);
-            eUnitType = (eD2UnitType)(uint8_t)pPacket[1];
+          switch (nPacketId) {
+            case 0x67: case 0x68: case 0x69: case 0x6a: case 0x6b: case 0x6c: case 0x6d:
+              nUnitId = *(int32_t*)(pPacket + 1);
+              eUnitType = UNIT_MONSTER;
+              break;
+            default:
+              nUnitId = *(int32_t*)(pPacket + 2);
+              eUnitType = (eD2UnitType)(uint8_t)pPacket[1];
+              break;
           }
           D2UnitStrc* pUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nUnitId, eUnitType);
           if (pUnit) {
@@ -3732,22 +3735,27 @@ void __fastcall NET_D2GS_CLIENT_PacketHandle_to0xAF(char * pBytes, uint32_t nSiz
           }
         }
 
-        uint8_t decodeBuffer[16];
         switch (nPacketId) {
-          case 0x18:
-            DecodeIncoming0x18(pPacket, (D2GSPacket0x18Decoded*)decodeBuffer);
-          break;
-          case 0x95:
-            DecodeIncoming0x95(pPacket, (D2GSPacket0x95Decoded*)decodeBuffer);
-          break;
-          case 0x96:
-            DecodeIncoming0x96((D2GSPacket0x96Decoded*)(decodeBuffer + 4), pPacket);
-          break;
+          case 0x18: {
+            D2GSPacket0x18Decoded sDecoded;
+            DecodeIncoming0x18(pPacket, &sDecoded);
+            break;
+          }
+          case 0x95: {
+            D2GSPacket0x95Decoded sDecoded;
+            DecodeIncoming0x95(pPacket, &sDecoded);
+            break;
+          }
+          case 0x96: {
+            D2GSPacket0x96Decoded sDecoded;
+            DecodeIncoming0x96(pPacket, &sDecoded);
+            break;
+          }
           case 0xd:
-            if (pPacket[1] == 1) {
+            if (pPacket[1] == UNIT_MONSTER) {
               UNIT::CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pPacket + 2), UNIT_MONSTER);
             }
-          break;
+            break;
         }
 
         if (pEntry->fpIncomingHandler) {
