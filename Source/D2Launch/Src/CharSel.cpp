@@ -213,6 +213,14 @@ void __stdcall UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide() {
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(gnCharSelImageOffset, 1);
 }
 
+// Clears the realm list's highlight. Windows expands it in its callers; the out-of-line copy at
+// 00437c90 has none.
+static inline void CHARSEL_ResetRealmLineColors() {
+    if (gnCharSelSelectedIndex) {
+      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineColor(gpWinTextBoxRealmSelect, -1, 4);
+    }
+}
+
 static void CHARSEL_SelectRealmInDropdown(char * szText) {
     char* pszRealmName;
     int32_t nCmp;
@@ -1493,11 +1501,7 @@ static void CHARSEL_SetStatusMessage(int32_t nStatusCode) {
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(gpCharSelStatusTextBox);
     D2Win::Src::D2WinTextBox::SetText(gpCharSelStatusTextBox, D2Lang::StrTable::strtable::GetLocaleString(wLocaleStrId), 4, false, 0);
     D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(gpControlCharSelArrows, 0);
-    if (!gnCharSelSelectedIndex) {
-      return;
-    }
-
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineColor(gpWinTextBoxRealmSelect, -1, 4);
+    CHARSEL_ResetRealmLineColors();
 }
 
 // 1.14d mac: 002c0961
@@ -1836,9 +1840,7 @@ BOOL __stdcall CHARSEL_OnPressPumpRealmCharListLoad(D2ControlMsg * pControlMsg) 
     char* szText;
     switch (gnCharSelBNetLoadState) {
       case 1:
-        if (gnCharSelSelectedIndex) {
-          D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineColor(gpWinTextBoxRealmSelect, -1, 4);
-        }
+        CHARSEL_ResetRealmLineColors();
 
         CHARSEL_SelectRealmInDropdown(gszPendingRealmName);
         MainMenus::MAINMENU_ConnectToRealm((uint8_t*)gszPendingRealmName, 1);
@@ -1866,9 +1868,7 @@ BOOL __stdcall CHARSEL_OnPressPumpRealmCharListLoad(D2ControlMsg * pControlMsg) 
         szText = (char*)D2MCPClient::McpConnect::MCPCONNECT_GetCharListPacket();
         if (szText) {
           gnCharSelBNetLoadState = 0;
-          if (gnCharSelSelectedIndex) {
-            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineColor(gpWinTextBoxRealmSelect, -1, 4);
-          }
+          CHARSEL_ResetRealmLineColors();
 
           CHARSEL_ParseRealmCharList(gszPendingRealmName, szText, 1);
         }
@@ -2332,5 +2332,6 @@ void __stdcall CHARSEL_ClearSelectionScreen() {
 #endif
 
 static void * keep_00437a00 = (0 ? (MAINMENU_GetRealmNameIfValid(*(int *)0), (void *)0) : (void *)0);
+static void * keep_00437c90 = (0 ? (CHARSEL_ResetRealmLineColors(), (void *)0) : (void *)0);
 
 } // namespace D2Launch::CharSel
