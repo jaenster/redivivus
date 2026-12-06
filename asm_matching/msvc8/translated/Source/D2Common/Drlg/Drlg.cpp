@@ -1065,9 +1065,17 @@ D2DrlgStrc * __fastcall DRLG_AllocDrlgActMisc(D2DrlgActStrc * pAct, eAct nActNo,
     if (nActNo == ACT_II) {
       uint32_t nStaffLevelOffset;
       uint32_t nBossLevelOffset;
+      // Both seed rolls are written out: VC8 then keeps each roll's result in registers for the next
+      // and drops the first roll's stores, as the original does; through an inline call it stores and reloads.
       do {
-        nStaffLevelOffset = D2_SeedRoll(&pDrlgActMisc->nSeed) % 7;
-        nBossLevelOffset = D2_SeedRoll(&pDrlgActMisc->nSeed) % 7;
+        uint64_t lSeed = (uint64_t)pDrlgActMisc->nSeed.nSeedLow * 0x6ac690c5u + pDrlgActMisc->nSeed.nSeedHigh;
+        pDrlgActMisc->nSeed.nSeedHigh = (uint32_t)(lSeed >> 32);
+        pDrlgActMisc->nSeed.nSeedLow = (uint32_t)lSeed;
+        nStaffLevelOffset = (uint32_t)lSeed % 7;
+        lSeed = (uint64_t)pDrlgActMisc->nSeed.nSeedLow * 0x6ac690c5u + pDrlgActMisc->nSeed.nSeedHigh;
+        pDrlgActMisc->nSeed.nSeedHigh = (uint32_t)(lSeed >> 32);
+        pDrlgActMisc->nSeed.nSeedLow = (uint32_t)lSeed;
+        nBossLevelOffset = (uint32_t)lSeed % 7;
       } while (nStaffLevelOffset == nBossLevelOffset);
 
       pDrlgActMisc->nStaffTombLevel = nStaffLevelOffset + 0x42;
