@@ -2505,10 +2505,7 @@ void __stdcall CELCMP_AddCelFrameToCache(uint32_t nCelListKey, uint32_t * pSrcPi
       pCacheEntry->nWidth = dwPixelWidth;
       pCacheEntry->nOffsetY = nOffsetY;
       pCacheEntry->dwArg7 = nParam7;
-      uRowPitch = dwPixelWidth * 3;
-      if (!(pHashEntry->dwFlags & 4)) {
-        uRowPitch = dwPixelWidth;
-      }
+      uRowPitch = pHashEntry->dwFlags & 4 ? dwPixelWidth * 3 : dwPixelWidth;
 
       pPixelBuf = (uint8_t*)D2_ALLOC_AT(uRowPitch * nHeight, ".\\SRC\\CelCmp.cpp", 0x239);
       pCacheEntry->pPixels = pPixelBuf;
