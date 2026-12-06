@@ -1410,110 +1410,83 @@ static void __thiscall ChatCommandProcessor(uint16_t * pwInputMessage, char * ps
 
 // 1.14d mac: 0009f13d
 void __stdcall INPUT_HandleChatCharInput(D2UIMouseMsgStrc * pMsg) {
-    uint16_t** ppWVar2;
-    BOOL bIsValidChar;
-    D2TextLineStrc* pWrapList;
-    int32_t nTrimmedLen;
-    int nLineWidth;
-    int32_t nScanIdx;
-    char szMultiByteText[260];
-    int32_t nSavedFont;
-    uint32_t nWrapLineCount;
     if (gnChatInputTextLength < 1) {
       return;
     }
 
-    int nTextLength;
-    nTextLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwszChatInputText);
-    uint32_t wInputChar;
-    wInputChar = (uint32_t)pMsg->nWParam;
-    int nSavedLength;
-    nSavedLength = nTextLength;
-    if (wInputChar != 8) {
-      D2TextLineStrc* pDVar1;
-      switch (wInputChar) {
-        case 0xd:
-          {
-            nScanIdx = 0;
-            while (true) {
-              if ((uint16_t)gwszChatInputText[nScanIdx] >= 0x100) {
-                break;
-              }
+    int nTextLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwszChatInputText);
+    switch (pMsg->nWParam) {
+      case 8:
+        if (gnChatInputTextCursorPosition > 0) {
+          gnChatInputTextCursorPosition--;
+          gwszChatInputText[gnChatInputTextCursorPosition] = L'\0';
+        }
+        break;
+      case 0x1b:
+        ui::SetUIFlag(UI_CHATBOX, UI_RESET, 0);
+        break;
+      case 0xd: {
+        int nScanIdx = 0;
+        while ((uint16_t)gwszChatInputText[nScanIdx] < 0x100 && isspace((uint16_t)gwszChatInputText[nScanIdx])) {
+          nScanIdx++;
+        }
 
-              nTextLength = isspace((uint32_t)(uint16_t)gwszChatInputText[nScanIdx]);
-              if (!nTextLength) {
-                break;
-              }
+        if (!D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwszChatInputText + nScanIdx)) {
+          ui::SetUIFlag(UI_CHATBOX, UI_RESET, 0);
+          break;
+        }
 
-              nScanIdx++;
-            }
-
-            nTrimmedLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwszChatInputText + nScanIdx);
-            if (nTrimmedLen) {
-              CHAT_AddToHistory(gwszChatInputText + nScanIdx);
-              /* LPBOOL lpUsedDefaultChar for WideCharToMultiByte */ /* LPCSTR lpDefaultChar for WideCharToMultiByte */ /* int cbMultiByte for WideCharToMultiByte */ /* LPSTR lpMultiByteStr for WideCharToMultiByte */ /* int cchWideChar for WideCharToMultiByte */ /* LPCWSTR lpWideCharStr for WideCharToMultiByte */ /* DWORD dwFlags for WideCharToMultiByte */ /* UINT CodePage for WideCharToMultiByte */ 
+        CHAT_AddToHistory(gwszChatInputText + nScanIdx);
+        char szMultiByteText[260];
 #if !defined(_WIN32) && D2_MAC_CARBON
 #define CHAT_INPUT_TO_MULTIBYTE() MAC_ConvertUnicodeToText((const char*)gwszChatInputText, szMultiByteText, D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwszChatInputText), 0x101, -0x80)
 #else
 #define CHAT_INPUT_TO_MULTIBYTE() WideCharToMultiByte(0, 0x250, (LPCWSTR)gwszChatInputText, -1, szMultiByteText, 0x100, (LPCSTR)0x0, (LPBOOL)0x0)
 #endif
-              CHAT_INPUT_TO_MULTIBYTE();
-              ChatCommandProcessor(gwszChatInputText, szMultiByteText, nScanIdx);
-              goto consume_message;
-            }
-          }
-        case 0x1b:
-          {
-            ui::SetUIFlag(UI_CHATBOX, UI_RESET, 0);
-            break;
-          }
-        default:
-          {
-            if ((gbChatInputEnabled || (bIsValidChar = D2Win::Src::D2WinFont::D2WINFONT_IsFontCharacterValid((uint8_t)wInputChar) , bIsValidChar != 0)) && gnChatInputTextCursorPosition < 0xff && nTextLength < 0xff) {
-              nSavedFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
-              pWrapList = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(gwszChatInputText, (int*)&nWrapLineCount, ui::ScreenSizeX - 0x109);
-              nLineWidth = 0;
-              pDVar1 = pWrapList;
-              while (pDVar1) {
-                ppWVar2 = &pDVar1->wszLine;
-                pDVar1 = pDVar1->pNext;
-                nLineWidth = D2Win::Src::D2WinFont::DRAW_text0(*ppWVar2);
-                nTextLength = nSavedLength;
-              }
-
-              D2Win::Src::D2WinFont::D2WINFONT_FreeWordWrapList((void**)&pWrapList->wszLine);
-              if (nWrapLineCount <= 3 && (nWrapLineCount != 3 || nLineWidth <= ui::ScreenSizeX - 0x113)) {
-                nLineWidth = ui::ScreenSizeX - 0x109;
-                gwszChatInputText[nTextLength] = (uint16_t)pMsg->nWParam;
-                pWrapList = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(gwszChatInputText, (int*)&nWrapLineCount, nLineWidth);
-                nTextLength = 0;
-                pDVar1 = pWrapList;
-                while (pDVar1) {
-                  ppWVar2 = &pDVar1->wszLine;
-                  pDVar1 = pDVar1->pNext;
-                  nTextLength = D2Win::Src::D2WinFont::DRAW_text0(*ppWVar2);
-                }
-
-                D2Win::Src::D2WinFont::D2WINFONT_FreeWordWrapList((void**)&pWrapList->wszLine);
-                if (nWrapLineCount != 3 || nTextLength < ui::ScreenSizeX - 0x113) {
-                  gnChatInputTextCursorPosition++;
-                }
-              }
-
-              D2Win::Src::D2WinFont::SetAndReturnLastFont(nSavedFont);
-            }
-
-            goto consume_message;
-          }
+        CHAT_INPUT_TO_MULTIBYTE();
+        ChatCommandProcessor(gwszChatInputText, szMultiByteText, nScanIdx);
+        break;
       }
-    } else {
-      if (gnChatInputTextCursorPosition > 0) {
-        gnChatInputTextCursorPosition--;
-        gwszChatInputText[gnChatInputTextCursorPosition] = L'\0';
+      default: {
+        if (!gbChatInputEnabled && !D2Win::Src::D2WinFont::D2WINFONT_IsFontCharacterValid((uint8_t)pMsg->nWParam)) {
+          break;
+        }
+        if (gnChatInputTextCursorPosition >= 0xff || nTextLength >= 0xff) {
+          break;
+        }
+
+        int32_t nSavedFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
+        uint32_t nWrapLineCount;
+        D2TextLineStrc* pWrapList = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(gwszChatInputText, (int*)&nWrapLineCount, ui::ScreenSizeX - 0x109);
+        int nLineWidth = 0;
+        for (D2TextLineStrc* pLine = pWrapList; pLine;) {
+          D2TextLineStrc* pNext = pLine->pNext;
+          nLineWidth = D2Win::Src::D2WinFont::DRAW_text0(pLine->wszLine);
+          pLine = pNext;
+        }
+
+        D2Win::Src::D2WinFont::D2WINFONT_FreeWordWrapList((void**)&pWrapList->wszLine);
+        if (nWrapLineCount <= 3 && (nWrapLineCount != 3 || nLineWidth <= ui::ScreenSizeX - 0x113)) {
+          gwszChatInputText[nTextLength] = (uint16_t)pMsg->nWParam;
+          pWrapList = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(gwszChatInputText, (int*)&nWrapLineCount, ui::ScreenSizeX - 0x109);
+          nLineWidth = 0;
+          for (D2TextLineStrc* pLine = pWrapList; pLine;) {
+            D2TextLineStrc* pNext = pLine->pNext;
+            nLineWidth = D2Win::Src::D2WinFont::DRAW_text0(pLine->wszLine);
+            pLine = pNext;
+          }
+
+          D2Win::Src::D2WinFont::D2WINFONT_FreeWordWrapList((void**)&pWrapList->wszLine);
+          if (nWrapLineCount != 3 || nLineWidth < ui::ScreenSizeX - 0x113) {
+            gnChatInputTextCursorPosition++;
+          }
+        }
+
+        D2Win::Src::D2WinFont::SetAndReturnLastFont(nSavedFont);
+        break;
       }
     }
 
-    consume_message:
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
