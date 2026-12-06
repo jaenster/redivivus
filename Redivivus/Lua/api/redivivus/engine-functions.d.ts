@@ -7227,7 +7227,13 @@ export interface NS_D2Common_PATH_DynamicPath<T extends Tier> {
 }
 export interface NS_D2Common_PATH_Path<T extends Tier> {
     readonly "DRLGPATH_AdvanceAlongPathPoints": EngineFunction<(this: void, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined, bSetDirOnWaypoint: number, bForceDirection: number) => number>;
-    readonly "DRLGPATH_CalcDirectionVector": EngineFunction<(this: void, pPoint: P<T, "POINT"> | undefined, pnDirection: P<T, "uint32_t"> | undefined, nFromXfp: number, nFromYfp: number, nToXfp: number, nToYfp: number) => number>;
+    readonly "DRLGPATH_CalcDirectionVector": EngineFunction<(this: void, tFrom: {
+        x: number;
+        y: number;
+    }, tTo: {
+        x: number;
+        y: number;
+    }, pPoint: P<T, "POINT"> | undefined, pnDirection: P<T, "uint32_t"> | undefined) => number>;
     readonly "DRLGPATH_CalcPathDirection": EngineFunction<(this: void, pPoint: P<T, "POINT"> | undefined, pnDirection: P<T, "uint32_t"> | undefined, nFromX: number, nFromY: number) => void>;
     readonly "DRLGPATH_ClearPathPosition": EngineFunction<(this: void, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => void>;
     readonly "DRLGPATH_GetDirectionFromCoords": EngineFunction<(this: void, nX: number, nY: number, nNewX: number, nNewY: number) => number>;

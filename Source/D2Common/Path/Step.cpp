@@ -141,7 +141,7 @@ void __stdcall DRLGPATH_ClearPathPosition(D2DynamicPathStrc * pDynamicPath) {
 
 // Given two 16.16 fixed-point coordinate pairs (from/to), computes a unit direction POINT (pPoint->x/y) and a 0..63 direction index (returned and written to *pnParam). Determines the dominant axis (X vs Y), normalizes the minor/major ratio to a 0..0x7f index, and looks up the vector components and base direction in the gnDrlgPathDirectionX / gaPathCalcDirectionVectorX tables, then applies octant/sign corrections (axis swap, Y-negate, X-negate, +8 rotation) to produce the final 64-direction value. __fastcall. Core direction primitive used by the DRLG path-building routines.
 // 1.14d mac: 001834c5
-int __fastcall DRLGPATH_CalcDirectionVector(POINT * pPoint, uint32_t * pnDirection, uint32_t nFromXfp, uint32_t nFromYfp, uint32_t nToXfp, uint32_t nToYfp) {
+int __fastcall DRLGPATH_CalcDirectionVector(POINT tFrom, POINT tTo, POINT * pPoint, uint32_t * pnDirection) {
     // Static local variables (originally global data)
     static D2PathDirectionVectorStrc gaPathDirectionVectors[128] = {
     {
@@ -789,26 +789,26 @@ int __fastcall DRLGPATH_CalcDirectionVector(POINT * pPoint, uint32_t * pnDirecti
     BOOL bPositiveX;
     uint32_t nMaxX;
     uint32_t nMinX;
-    if (nFromXfp <= nToXfp) {
-      nMaxX = nToXfp;
-      nMinX = nFromXfp;
+    if ((uint32_t)tFrom.x <= (uint32_t)tTo.x) {
+      nMaxX = tTo.x;
+      nMinX = tFrom.x;
       bPositiveX = TRUE;
     } else {
-      nMaxX = nFromXfp;
-      nMinX = nToXfp;
+      nMaxX = tFrom.x;
+      nMinX = tTo.x;
       bPositiveX = FALSE;
     }
 
     BOOL bPositiveY;
     uint32_t nMaxY;
     uint32_t nMinY;
-    if (nFromYfp <= nToYfp) {
-      nMaxY = nToYfp;
-      nMinY = nFromYfp;
+    if ((uint32_t)tFrom.y <= (uint32_t)tTo.y) {
+      nMaxY = tTo.y;
+      nMinY = tFrom.y;
       bPositiveY = TRUE;
     } else {
-      nMaxY = nFromYfp;
-      nMinY = nToYfp;
+      nMaxY = tFrom.y;
+      nMinY = tTo.y;
       bPositiveY = FALSE;
     }
 
@@ -867,7 +867,7 @@ void __fastcall DRLGPATH_CalcPathDirection(POINT * pPoint, uint32_t * pnDirectio
     tStart.y = (tFrom.nY << 16) + 0x8000;
     tTarget.x = (tTo.nX << 16) + 0x8000;
     tTarget.y = (tTo.nY << 16) + 0x8000;
-    DRLGPATH_CalcDirectionVector(pPoint, pnDirection, tStart.x, tStart.y, tTarget.x, tTarget.y);
+    DRLGPATH_CalcDirectionVector(tStart, tTarget, pPoint, pnDirection);
 }
 
 // DRLGPATH_GetDirectionFromCoords - Converts tile coordinates to fixed-point and calls DRLGPATH_CalcDirectionVector. Used by GetDirectionToCoords, Skills_SrvDoFunc_062, and Update to determine facing direction.
@@ -881,19 +881,26 @@ uint32_t __stdcall DRLGPATH_GetDirectionFromCoords(uint32_t nX, int32_t nY, int3
     tStart.y = (nY << 16) + 0x8000;
     tTarget.x = (nNewX << 16) + 0x8000;
     tTarget.y = (nNewY << 16) + 0x8000;
-    DRLGPATH_CalcDirectionVector(&tVector, &nDirection, tStart.x, tStart.y, tTarget.x, tTarget.y);
+    DRLGPATH_CalcDirectionVector(tStart, tTarget, &tVector, &nDirection);
     return nDirection;
 }
 
-// The vector is written over the two From arguments: 32-bit __stdcall keeps them side by side
-// on the stack as a POINT. A 64-bit ABI spills them wherever it likes (arm64 put nFromXfp under
-// the saved frame pointer), so there the vector gets a POINT of its own.
+// The From and To pairs are passed on as POINTs and the vector is written over the two From
+// arguments: 32-bit __stdcall keeps each pair side by side on the stack as a POINT. A 64-bit ABI
+// spills them wherever it likes (arm64 put nFromXfp under the saved frame pointer), so there each
+// pair and the vector get a POINT of their own.
 uint32_t __stdcall PATH_ComputeDirectionFromPreciseCoords(uint32_t nFromXfp, uint32_t nFromYfp, uint32_t nToXfp, uint32_t nToYfp) {
 #if D2_ARCH_X86
-    DRLGPATH_CalcDirectionVector((POINT*)&nFromXfp, &nToYfp, nFromXfp, nFromYfp, nToXfp, nToYfp);
+    DRLGPATH_CalcDirectionVector(*(POINT*)&nFromXfp, *(POINT*)&nToXfp, (POINT*)&nFromXfp, &nToYfp);
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
+    POINT tFrom;
+    tFrom.x = nFromXfp;
+    tFrom.y = nFromYfp;
+    POINT tTo;
+    tTo.x = nToXfp;
+    tTo.y = nToYfp;
     POINT tVector;
-    DRLGPATH_CalcDirectionVector(&tVector, &nToYfp, nFromXfp, nFromYfp, nToXfp, nToYfp);
+    DRLGPATH_CalcDirectionVector(tFrom, tTo, &tVector, &nToYfp);
 #else
 #error "Step.cpp: no argument layout for this architecture"
 #endif
@@ -923,16 +930,21 @@ int32_t __fastcall DRLGPATH_AdvanceAlongPathPoints(D2DynamicPathStrc * pDynamicP
 
     POINT sDirVector;
     uint32_t nNewDirIndex;
-    DRLGPATH_CalcDirectionVector(&sDirVector, &nNewDirIndex, pDynamicPath->Coords.tFixed.x, pDynamicPath->Coords.tFixed.y, nTargetX, nTargetY);
+    POINT tTarget;
+    tTarget.x = nTargetX;
+    tTarget.y = nTargetY;
+    DRLGPATH_CalcDirectionVector(pDynamicPath->Coords.tFixed, tTarget, &sDirVector, &nNewDirIndex);
     pDynamicPath->nDirectionVectorX = sDirVector.x;
     pDynamicPath->nDirectionVectorY = sDirVector.y;
     if (pDynamicPath->nFlags & 0x200U) {
       nNewDirIndex = nNewDirIndex - 0x20 & 0x3f;
     }
 
-    pDynamicPath->nVelocityX = pDynamicPath->dwVelocity * sDirVector.x >> 8;
-    pDynamicPath->nVelocityY = pDynamicPath->dwVelocity * sDirVector.y >> 8;
-    const int bSamePos = nTargetX >> 0x10 == (uint32_t)(pDynamicPath->Coords.tFixed.x + pDynamicPath->nVelocityX) >> 0x10 && nTargetY >> 0x10 == (uint32_t)(pDynamicPath->Coords.tFixed.y + pDynamicPath->nVelocityY) >> 0x10;
+    const int nVelocityX = pDynamicPath->dwVelocity * sDirVector.x >> 8;
+    pDynamicPath->nVelocityX = nVelocityX;
+    const int nVelocityY = pDynamicPath->dwVelocity * sDirVector.y >> 8;
+    pDynamicPath->nVelocityY = nVelocityY;
+    const int bSamePos = (uint16_t)(nTargetX >> 0x10) == (uint16_t)((uint32_t)(pDynamicPath->Coords.tFixed.x + nVelocityX) >> 0x10) && (uint16_t)(nTargetY >> 0x10) == (uint16_t)((uint32_t)(pDynamicPath->Coords.tFixed.y + nVelocityY) >> 0x10);
     if (bForceDirection || bSamePos && bSetDirOnWaypoint) {
       DynamicPath::PATH_SetDirection(pDynamicPath, (uint8_t)nNewDirIndex);
     }
