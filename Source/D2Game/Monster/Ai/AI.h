@@ -547,7 +547,7 @@ struct D2UnitStrc * __fastcall MONSTERAI_GetTarget_Hidden(::SGAMEDATA * pGame, s
 // Server-side skill cast at a target position. Validates mana/cooldown, deducts mana, starts cast animation, dispatches to skill handler. nParam=0 for normal cast, nTargetX/Y for positional targeting.
 BOOL __fastcall SERVER_UNIT_CastSkill(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t nSkillMode, eD2Skills eSkill, struct D2UnitStrc * pTarget, int32_t nTargetX, int32_t nTargetY);
 // Initiates a monster walk/run move toward a target unit or explicit (nX,nY) coordinate. Downgrades Run to Walk if the monster is Decrepit. Sets step count, dispatches lifecycle transition. nFlags bit 0: sets AI flag 0x40; bit 1: RNG-based wander-or-plan; bit 2: re-fires AI think timer on fail.
-int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, eD2MonsterAnimMode nAnimMode, int32_t nX, int32_t nY, uint8_t nSteps, uint8_t nFlags);
+int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, eD2MonsterAnimMode nAnimMode, int32_t nX, int32_t nY, uint8_t nSteps, uint16_t nFlags);
 // Thin wrapper tail-calling StartMonsterMove (already fixed to return int32_t), dropping the result.
 int32_t __fastcall MONSTERAI_CommandWalkToUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint8_t nFlags);
 void __fastcall MONSTERAI_WalkToUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
