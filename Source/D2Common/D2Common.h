@@ -1370,8 +1370,7 @@ struct D2PathPointStrc {
 struct D2DynamicPathStrc {
     /* 0x000 */ D2DynamicPathCoordsUnion Coords; // Fixed-point world pos (hi=tile, lo=subtile)
     /* 0x008 */ POINT ScreenPos; // Screen X/Y derived from world coords
-    /* 0x010 */ uint16_t nTargetX; // Target tile X
-    /* 0x012 */ uint16_t nTargetY; // Target tile Y
+    /* 0x010 */ D2PathPointStrc tTargetCoord; // Target subtile X/Y; read and copied as one dword (0x0064939b, 0x00649a5d, 0x0067a2bc)
     /* 0x014 */ short nPrevTargetX; // Previous target tile X
     /* 0x016 */ short nPrevTargetY; // Previous target tile Y
     /* 0x018 */ uint16_t nSavedTargetX; // Saved/final target tile X
