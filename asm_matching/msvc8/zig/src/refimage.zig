@@ -10,7 +10,7 @@ const util = @import("util.zig");
 const gpa = util.gpa;
 
 // Reasons, in the alphabetical order Python's sorted() joins them.
-const WHY = [_][]const u8{ "call", "data", "entry", "export", "fptr", "jmp", "next", "pad", "seed", "seh", "vtbl" };
+const WHY = [_][]const u8{ "call", "data", "entry", "export", "fptr", "jmp", "next", "pad", "seed", "seh", "unwind", "vtbl" };
 const W = struct {
     const call = 1 << 0;
     const data = 1 << 1;
@@ -22,7 +22,8 @@ const W = struct {
     const pad = 1 << 7;
     const seed = 1 << 8;
     const seh = 1 << 9;
-    const vtbl = 1 << 10;
+    const unwind = 1 << 10;
+    const vtbl = 1 << 11;
 };
 
 /// One row of functions.tsv.
@@ -182,7 +183,9 @@ pub const Reference = struct {
         }
     }
 
-    fn ehTargets(r: *Reference, ptrs: *const std.AutoHashMapUnmanaged(u32, u32), out: *std.AutoHashMapUnmanaged(u32, void)) !void {
+    /// The code the exception tables name: SEH filters and handlers, and from each C++ FuncInfo
+    /// the catch blocks and the unwind funclets. The unwind funclets go to `unwind` too.
+    fn ehTargets(r: *Reference, ptrs: *const std.AutoHashMapUnmanaged(u32, u32), out: *std.AutoHashMapUnmanaged(u32, void), unwind: *std.AutoHashMapUnmanaged(u32, void)) !void {
         try r.sehScopeTargets(ptrs, out);
         const code = r.code;
         var k: usize = 0;
@@ -218,7 +221,10 @@ pub const Reference = struct {
                 const ptry = std.mem.readInt(u32, buf[o + 16 ..][0..4], .little);
                 if (nstate > 0x1000 or ntry > 0x100) continue;
                 if (punw != 0 and r.img.relocs.contains(fi + 8)) {
-                    for (0..nstate) |j| if (ptrs.get(punw +% 8 * @as(u32, @intCast(j)) +% 4)) |a| try out.put(gpa, a, {});
+                    for (0..nstate) |j| if (ptrs.get(punw +% 8 * @as(u32, @intCast(j)) +% 4)) |a| {
+                        try out.put(gpa, a, {});
+                        try unwind.put(gpa, a, {});
+                    };
                 }
                 if (ptry != 0 and r.img.relocs.contains(fi + 16)) {
                     for (0..ntry) |j| {
@@ -305,7 +311,18 @@ pub const Reference = struct {
         var seh_all: std.AutoHashMapUnmanaged(u32, void) = .empty;
         try r.sehPrologs(&data_ptrs, &seh_all);
         var eh: std.AutoHashMapUnmanaged(u32, void) = .empty;
-        try r.ehTargets(&data_ptrs, &eh);
+        var unwind: std.AutoHashMapUnmanaged(u32, void) = .empty;
+        try r.ehTargets(&data_ptrs, &eh, &unwind);
+        // A C++ unwind funclet (`__unwindfunclet$f$n`) is no entry into its function: VC8 emits
+        // each one, and the __ehhandler stub after them, as code of its own in .text$x, apart from
+        // the function's COMDAT. Read as a root, it joined whatever piece preceded it, so each
+        // __ehhandler stub carried the next function's first funclet and compared longer than
+        // ours. Each funclet is a piece of its own. Catch blocks and SEH funclets stay roots: VC8
+        // lays those out inside their function.
+        {
+            var uit = unwind.keyIterator();
+            while (uit.next()) |u| if (r.inText(u.*)) try add(&why, u.*, W.unwind);
+        }
 
         while (true) {
             while (true) {
@@ -409,7 +426,7 @@ pub const Reference = struct {
             // one, so the pad rule cannot see that one's start; nothing may call it either (an
             // unreferenced function the link keeps, one reached through a table the carve does
             // not read). Its start is where the decoded function before it ends. Code that data
-            // points at is left to the rule for it above: an SEH __finally or C++ EH funclet laid
+            // points at is left to the rule for it above: an SEH __finally or C++ catch block laid
             // out after its function's body is an entry into that function, not one of its own.
             for (starts) |s| {
                 const e = ends.get(s).?;
