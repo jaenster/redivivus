@@ -2403,70 +2403,27 @@ void __fastcall CLIENT_WarpPlayerAndContinueMove(D2UnitStrc * pUnit, D2RoomStrc 
 
 // Client-side stamina-depletion handler for the local player. When the player's stamina hits 0, cancels any active run/walk: if chasing a unit target, re-issues a follow message; otherwise captures the current destination, frees any pending light map, resets the current skill, and transitions the unit to Walk or TownWalk mode (or falls back to CLIENT_SetAnimModeAndMoveToCurrentPos if no valid path target). No-ops for non-local or non-zero stamina units.
 static void CLIENT_CancelRunAndWalk(D2UnitStrc * pUnit) {
-    eD2PlayerAnimMode nAnimMode;
-    eD2PlayerAnimMode eNeutralMode;
-    D2ServerMessageHandleStrc nStaminaOrDestX;
-    D2UnitStrc* pPlayerUnit_lcl = GetPlayerUnit_Net();
-    if (pUnit != pPlayerUnit_lcl) {
+    if (pUnit != GetPlayerUnit_Net()) {
+      return;
+    }
+    if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_stamina, 0)) {
       return;
     }
 
-    nStaminaOrDestX.nSkillId = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_stamina, 0);
-    if (nStaminaOrDestX.nSkillId) {
-      return;
-    }
-
+    D2ServerMessageHandleStrc tMessage;
+    memset(&tMessage, 0, sizeof(tMessage));
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    nStaminaOrDestX.nItemId = nStaminaOrDestX.nSkillId;
-    nStaminaOrDestX.nTargetUnitType = nStaminaOrDestX.nSkillId;
-    nStaminaOrDestX.nTargetUnitId = nStaminaOrDestX.nSkillId;
-    nStaminaOrDestX.nSkillLvl = nStaminaOrDestX.nSkillId;
-    nStaminaOrDestX.nMaxDistance = nStaminaOrDestX.nSkillId;
-    nStaminaOrDestX.nTargetX = nStaminaOrDestX.nSkillId;
-    pPlayerUnit_lcl = CUnit::GetConfirmedTargetUnit(pUnit);
-    D2UnitStrc* pPathTargetUnit = D2Common::PATH::DynamicPath::GetTargetUnit(pDynamicPath);
-    if (pPathTargetUnit) {
-      nStaminaOrDestX.nSkillId = UNIT_COUNT;
-      if (pPlayerUnit_lcl) {
-        nStaminaOrDestX.nSkillId = pPlayerUnit_lcl->eUnitType;
-        nStaminaOrDestX.nItemId = pPlayerUnit_lcl->nUnitGUID;
-      } else {
-        nStaminaOrDestX.nItemId = -1;
-      }
-
-      PlayerMessage(0, pUnit, &nStaminaOrDestX, 0);
+    D2UnitStrc* pTargetUnit = CUnit::GetConfirmedTargetUnit(pUnit);
+    if (D2Common::PATH::DynamicPath::GetTargetUnit(pDynamicPath)) {
+      tMessage.nSkillId = D2Common::Units::GetTypeInline(pTargetUnit);
+      tMessage.nItemId = D2Common::Units::GetGUIDInline(pTargetUnit);
+      PlayerMessage(0, pUnit, &tMessage, 0);
       return;
     }
 
-    nStaminaOrDestX.nSkillId = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
-    nStaminaOrDestX.nItemId = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
-    PLAYER_FreeUnitLightMap(pUnit);
-
-    pPlayerUnit_lcl = GetPlayerUnit_UI();
-    PLAYER_ApplyCurrentSkillFlags((uint32_t)(pUnit == pPlayerUnit_lcl), pUnit);
-    D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-    if (pUnit->eAnimMode.ePlayerMode == KnockBack) {
-      return;
-    }
-
-    D2Common::PATH::DynamicPath::PATH_RestoreVelocityAndPathType(pUnit->pPath.pDynamicPath);
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    BOOL bRoomInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-    if (bRoomInTown) {
-      eNeutralMode = TownNeutral;
-      nAnimMode = TownWalk;
-    } else {
-      eNeutralMode = eD2PlayerAnimMode_ns::Neutral;
-      nAnimMode = Walk;
-    }
-
-    uint32_t bTargetSet = Path::PATH_SetTargetAndCalculate(pUnit, nStaminaOrDestX.nSkillId, nStaminaOrDestX.nItemId);
-    if (bTargetSet) {
-      UnitMode::UNITMODE_SetAnimMode(pUnit, nAnimMode);
-      return;
-    }
-
-    CLIENT_SetAnimModeAndMoveToCurrentPos(pUnit, eNeutralMode, 1);
+    tMessage.nSkillId = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
+    tMessage.nItemId = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
+    PlayerMessage(1, pUnit, &tMessage, 0);
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
