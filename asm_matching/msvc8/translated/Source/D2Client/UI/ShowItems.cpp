@@ -148,10 +148,7 @@ namespace D2Client { namespace UI { namespace ShowItems {
 
 // 1.14d mac: 000dcd60
 BOOL __fastcall UI_DrawGroundItemTooltip(int * pnX, int * pnY, int * pnRight, int * pnBottom, int32_t nPlacementMode, int32_t nMaxX, int32_t nMinX) {
-    int nOverlapDelta;
-    BOOL bOverlapX;
-    BOOL bOverlapY;
-    int nScreenBottom = Inv::ScreenSizeY - 0x30;
+    int nMaxY = Inv::ScreenSizeY - 0x30;
     if (*pnX < nMinX) {
       *pnRight += nMinX - *pnX;
       *pnX = 6;
@@ -160,73 +157,50 @@ BOOL __fastcall UI_DrawGroundItemTooltip(int * pnX, int * pnY, int * pnRight, in
       *pnBottom += 6 - *pnY;
       *pnY = 6;
     }
-
-    int iEntry = *pnRight;
-    if (iEntry >= nMaxX) {
-      nOverlapDelta = iEntry - nMaxX + 1;
-      *pnRight = iEntry - nOverlapDelta;
-      *pnX -= nOverlapDelta;
+    if (*pnRight >= nMaxX) {
+      int nDelta = *pnRight - nMaxX + 1;
+      *pnRight -= nDelta;
+      *pnX -= nDelta;
+    }
+    if (*pnBottom >= nMaxY) {
+      int nDelta = *pnBottom - nMaxY;
+      *pnBottom -= nDelta;
+      *pnY -= nDelta;
     }
 
-    iEntry = *pnBottom;
-    if (iEntry >= nScreenBottom) {
-      *pnBottom = iEntry - (iEntry - nScreenBottom);
-      *pnY -= iEntry - nScreenBottom;
-    }
     if (gItemDrawFlags >= 0x20) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47);
       exit(-1);
     }
 
-    iEntry = 0;
-    if (gItemDrawFlags <= 0) {
-      return 1;
+    for (int i = 0; i < gItemDrawFlags; i++) {
+      BOOL bOverlapX = *pnX <= gaGroundItemLabels[i].nRight && *pnRight >= gaGroundItemLabels[i].nLeft;
+      BOOL bOverlapY = *pnY <= gaGroundItemLabels[i].nBottom && *pnBottom >= gaGroundItemLabels[i].nTop;
+      if (bOverlapX && bOverlapY) {
+        int nDelta;
+        if (nPlacementMode > 6) {
+          if ((*pnRight - *pnX) / 2 && *pnX >= nMaxX) {
+            nDelta = gaGroundItemLabels[i].nLeft - *pnRight - 1;
+          } else {
+            nDelta = gaGroundItemLabels[i].nRight - *pnX + 1;
+          }
+          *pnX += nDelta;
+          *pnRight += nDelta;
+          return FALSE;
+        }
+
+        if ((*pnBottom - *pnY) / 2 && *pnY <= nMaxY) {
+          nDelta = gaGroundItemLabels[i].nTop - *pnBottom - 3;
+        } else {
+          nDelta = gaGroundItemLabels[i].nBottom - *pnY + 5;
+        }
+        *pnY += nDelta;
+        *pnBottom += nDelta;
+        return FALSE;
+      }
     }
 
-    nOverlapDelta = *pnY;
-    int nTooltipIdx = *pnX;
-    do {
-      if (nTooltipIdx > (int)(uint32_t)gaGroundItemLabels[iEntry].nRight || *pnRight < (int)(uint32_t)gaGroundItemLabels[iEntry].nLeft) {
-        bOverlapX = FALSE;
-      } else {
-        bOverlapX = TRUE;
-      }
-      if (nOverlapDelta > (int)(uint32_t)gaGroundItemLabels[iEntry].nBottom || *pnBottom < (int)(uint32_t)gaGroundItemLabels[iEntry].nTop) {
-        bOverlapY = FALSE;
-      } else {
-        bOverlapY = TRUE;
-      }
-      if (bOverlapX && bOverlapY) {
-        if (nPlacementMode <= 6) {
-          if ((*pnBottom - nOverlapDelta) / 2 && nOverlapDelta <= nScreenBottom) {
-            nScreenBottom = gaGroundItemLabels[iEntry].nTop - *pnBottom - 3;
-            *pnY = nOverlapDelta + nScreenBottom;
-            *pnBottom += nScreenBottom;
-            return 0;
-          }
-
-          nScreenBottom = gaGroundItemLabels[iEntry].nBottom - nOverlapDelta + 5;
-          *pnY = nOverlapDelta + nScreenBottom;
-          *pnBottom += nScreenBottom;
-          return 0;
-        }
-        if ((*pnRight - nTooltipIdx) / 2 && nTooltipIdx >= nMaxX) {
-          nScreenBottom = gaGroundItemLabels[iEntry].nLeft - *pnRight - 1;
-          *pnX = nTooltipIdx + nScreenBottom;
-          *pnRight += nScreenBottom;
-          return 0;
-        }
-
-        nScreenBottom = gaGroundItemLabels[iEntry].nRight - nTooltipIdx + 1;
-        *pnX = nTooltipIdx + nScreenBottom;
-        *pnRight += nScreenBottom;
-        return 0;
-      }
-
-      iEntry++;
-    } while (iEntry < gItemDrawFlags);
-
-    return 1;
+    return TRUE;
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.

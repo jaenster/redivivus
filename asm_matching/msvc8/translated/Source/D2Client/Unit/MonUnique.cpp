@@ -333,109 +333,97 @@ void __fastcall MONUNIQUE_ApplyModifierBloodRaven(D2UnitStrc * pUnit, int32_t eM
 // Applies a unique/champion monster resistance modifier to a unit (eModifier = the monster modifier/affix id). For mod 0x1c (stone skin) also doubles armorclass. Reads the unit's current fire/light/cold/poison/magic/damage resists and counts how many are already >=100 (maxed); if 2+ are maxed it skips additive mods (prevents over-stacking). mod 8 = +40 cold/fire/light (cold-resistant style), mod 0x1b = +20 to those, mods 9/0x12/0x11/0x17 = +75 single elemental resist, 0x19 = +20 magic resist, 0x1c = +50 damage resist. Does nothing unless bApply is non-zero. Mutates unit stats via STATLIST_SetUnitStat and returns nothing. __fastcall: pUnit in ECX, eModifier in EDX, bApply on the stack.
 // 1.14d mac: 0011cf31
 void __fastcall SetResistances(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
-    int nFireRes;
     if (!bApply) {
       return;
     }
+
     if (eModifier == 0x1c) {
-      nFireRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_armorclass, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_armorclass, nFireRes * 2, 0);
+      int nArmorClass = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_armorclass, 0) * 2;
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_armorclass, nArmorClass, 0);
     }
 
-    nFireRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_fireresist, 0);
+    int nImmunities = 0;
+    int nFireRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_fireresist, 0);
     int nLightRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_lightresist, 0);
     int nColdRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_coldresist, 0);
     int nPoisonRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonresist, 0);
-    int nDmgRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damageresist, 0);
-    int nCurMagicRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_magicresist, 0);
-    bApply = 0;
-    if (99 < nFireRes) {
-      bApply = 1;
+    int nDamageRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damageresist, 0);
+    int nMagicRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_magicresist, 0);
+    if (nFireRes >= 100) {
+      nImmunities++;
     }
-    if (99 < nLightRes) {
-      bApply++;
+    if (nLightRes >= 100) {
+      nImmunities++;
     }
-    if (99 < nColdRes) {
-      bApply++;
+    if (nColdRes >= 100) {
+      nImmunities++;
     }
-    if (99 < nPoisonRes) {
-      bApply++;
+    if (nPoisonRes >= 100) {
+      nImmunities++;
     }
-    if (99 < nDmgRes) {
-      bApply++;
+    if (nDamageRes >= 100) {
+      nImmunities++;
     }
-    if (nCurMagicRes >= 100) {
-      bApply++;
+    if (nMagicRes >= 100) {
+      nImmunities++;
     }
-    if ((int32_t)(uint32_t)bApply >= 2) {
+
+    if (nImmunities >= 2) {
       return;
     }
+
     if (eModifier == 8) {
       if (nColdRes < 100) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nColdRes + 0x28, 0);
-        if (nColdRes + 0x28 >= 100) {
-          bApply++;
+        int nNewColdRes = nColdRes + 40;
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nNewColdRes, 0);
+        if (nNewColdRes >= 100) {
+          nImmunities++;
         }
       }
-      if ((int32_t)(uint32_t)bApply < 2) {
+      if (nImmunities < 2) {
         if (nFireRes < 100) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nFireRes + 0x28, 0);
-          if (nFireRes + 0x28 >= 100) {
-            bApply++;
+          int nNewFireRes = nFireRes + 40;
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nNewFireRes, 0);
+          if (nNewFireRes >= 100) {
+            nImmunities++;
           }
         }
-        if ((int32_t)(uint32_t)bApply < 2 && nLightRes < 100) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 0x28, 0);
-          if (nLightRes + 0x28 >= 100) {
-            return;
-          }
+        if (nImmunities < 2 && nLightRes < 100) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 40, 0);
         }
       }
-    } else {
-      if (eModifier == 9) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nFireRes + 0x4b, 0);
-        return;
+    } else if (eModifier == 9) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nFireRes + 75, 0);
+    } else if (eModifier == 0x12) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nColdRes + 75, 0);
+    } else if (eModifier == 0x11) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 75, 0);
+    } else if (eModifier == 0x17) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_poisonresist, nPoisonRes + 75, 0);
+    } else if (eModifier == 0x19) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_magicresist, nMagicRes + 20, 0);
+    } else if (eModifier == 0x1b) {
+      if (nColdRes < 75) {
+        int nNewColdRes = nColdRes + 20;
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nNewColdRes, 0);
+        if (nNewColdRes >= 100) {
+          nImmunities++;
+        }
       }
-      if (eModifier == 0x12) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nColdRes + 0x4b, 0);
-        return;
-      }
-      if (eModifier == 0x11) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 0x4b, 0);
-        return;
-      }
-      if (eModifier == 0x17) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_poisonresist, nPoisonRes + 0x4b, 0);
-        return;
-      }
-      if (eModifier == 0x19) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_magicresist, nCurMagicRes + 0x14, 0);
-        return;
-      }
-      if (eModifier == 0x1b) {
-        if (nColdRes < 0x4b) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nColdRes + 0x14, 0);
-          if (nColdRes + 0x14 >= 100) {
-            bApply++;
+      if (nImmunities < 2) {
+        if (nFireRes < 75) {
+          int nNewFireRes = nFireRes + 20;
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nNewFireRes, 0);
+          if (nNewFireRes >= 100) {
+            nImmunities++;
           }
         }
-        if ((int32_t)(uint32_t)bApply < 2) {
-          if (nFireRes < 0x4b) {
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nFireRes + 0x14, 0);
-            if (nFireRes + 0x14 >= 100) {
-              bApply++;
-            }
-          }
-          if ((int32_t)(uint32_t)bApply < 2 && nLightRes < 0x4b) {
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 0x14, 0);
-            if (nLightRes + 0x14 >= 100) {
-              return;
-            }
-          }
+        if (nImmunities < 2 && nLightRes < 75) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 20, 0);
         }
-      } else if (eModifier == 0x1c) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_damageresist, nDmgRes + 0x32, 0);
       }
+    } else if (eModifier == 0x1c) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_damageresist, nDamageRes + 50, 0);
     }
 }
 
