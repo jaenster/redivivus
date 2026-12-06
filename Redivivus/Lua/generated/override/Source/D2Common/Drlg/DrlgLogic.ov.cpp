@@ -4,6 +4,7 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
+namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5398 = &DRLGGRID_FloodFillGridCoords; }
 namespace D2Common::Drlg::DrlgLogic { constexpr auto d2lua_ov_5399 = &DRLGLOGIC_PopulateGridCoordIndices; }
 namespace D2Common::Drlg::DrlgLogic { constexpr auto d2lua_ov_5400 = &DRLGLOGIC_GetGridFlagsAtWorldPos; }
 namespace D2Common::Drlg::DrlgLogic { constexpr auto d2lua_ov_5401 = &AllocEmptyDrlgCoordList_Unused; }
@@ -33,6 +34,7 @@ namespace D2Common::Drlg::DrlgLogic { constexpr auto d2lua_ov_5417 = &DRLGLOGIC_
 #endif
 namespace D2Common::Drlg::DrlgLogic { constexpr auto d2lua_ov_5418 = &DRLGLOGIC_BuildRoomCoordList; }
 
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.DRLGGRID_FloodFillGridCoords", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5398, "vpnnn");
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgLogic.DRLGLOGIC_PopulateGridCoordIndices", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5399, "vp");
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgLogic.DRLGLOGIC_GetGridFlagsAtWorldPos", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5400, "vppnn");
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgLogic.AllocEmptyDrlgCoordList_Unused", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5401, "ppp");
@@ -63,6 +65,7 @@ D2LUA_OV_CHECK("D2Common.Drlg.DrlgLogic.DRLGLOGIC_LinkBorderCoordLists", ::D2Com
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgLogic.DRLGLOGIC_BuildRoomCoordList", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5418, "vpppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
+    D2LUA_OV(5398, "D2Common.Drlg.DrlgGrid.DRLGGRID_FloodFillGridCoords", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5398, 6, "vpnnn", "D2DrlgCoordIndexCtxStrc"),
     D2LUA_OV(5399, "D2Common.Drlg.DrlgLogic.DRLGLOGIC_PopulateGridCoordIndices", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5399, 6, "vp", "D2DrlgCoordIndexCtxStrc"),
     D2LUA_OV(5400, "D2Common.Drlg.DrlgLogic.DRLGLOGIC_GetGridFlagsAtWorldPos", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5400, 6, "vppnn", "D2RoomExStrc|D2DrlgTileDataStrc"),
     D2LUA_OV(5401, "D2Common.Drlg.DrlgLogic.AllocEmptyDrlgCoordList_Unused", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5401, 6, "ppp", "D2DrlgCoordListStrc|D2PoolManagerStrc|D2RoomExStrc"),
