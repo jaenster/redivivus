@@ -8297,8 +8297,8 @@ export interface NS_D2Game<T extends Tier> {
     readonly "SUNITDMG_DebugTraceAvoidRoll": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, dwParam1: U<T> | undefined, dwParam2: number, dwParam3: number, dwParam4: P<T, "char"> | undefined) => void>;
     readonly "TASK_InitializeClock": EngineFunction<(this: void) => void>;
     readonly "nullsub": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pAttacker: U<T> | undefined, pDefender: U<T> | undefined, nChance: number, nRoll: number) => void>;
-    readonly "nullsub_7Arg": EngineFunction<(this: void, pUnit: U<T> | undefined, dwParam2: number, dwParam3: number, dwParam4: number, dwParam5: number, dwParam6: P<T, "char"> | undefined, dwParam7: number) => void>;
-    readonly "nullsub_B": EngineFunction<(this: void, pUnit: U<T> | undefined, dwParam2: number, dwParam3: P<T, "char"> | undefined) => void>;
+    readonly "nullsub_7Arg": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pAttacker: U<T> | undefined, pUnit: U<T> | undefined, dwParam2: number, dwParam3: number, dwParam4: number, dwParam5: number, dwParam6: P<T, "char"> | undefined, dwParam7: number) => void>;
+    readonly "nullsub_B": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pAttacker: U<T> | undefined, pUnit: U<T> | undefined, dwParam2: number, dwParam3: P<T, "char"> | undefined) => void>;
     readonly "thunk_QSERVER_CountClientsWithStatusFlag0x20": EngineFunction<(this: void) => number>;
 }
 export interface NS_D2Game_Ai<T extends Tier> {

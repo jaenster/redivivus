@@ -352,8 +352,11 @@ static inline BOOL __fastcall MONSTERMODE_IsActionFrame(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Sequence) {
       return ::D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_SKSRVDOFUNC);
     }
+    if (pUnit->nActionFrame == 1) {
+      return 1;
+    }
 
-    return pUnit->nActionFrame == 1;
+    return 0;
 }
 
 // Death transition handler for a monster unit. Frees hover-text, calls RemoveMinionsFromAiIfFlag1Set2Not, clears targeting flags (ISVALIDTARGET, CANBEATTACKED), recalculates stats, filters states by boss context, removes light state targetability, optionally enables corpse collision (if deadCol flag not set in MonStats2), sets final facing direction, and starts regen timers via MONSTER_StartAiAndRegenTimers.
