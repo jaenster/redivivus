@@ -40,8 +40,8 @@ void __fastcall INV_SubstituteFormatToken(uint16_t * wszText, int32_t nTokenInde
     for (int i = 0; i < nTextLen - 1; i++) {
         if (wszText[i] == L'%' && wszText[i + 1] == nTokenChar) {
             D2Lang::Unicode::UNISYS::AppendToBuffer(wszWorkBuffer, wszReplacement);
-            int nWorkLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszWorkBuffer);
-            if (wszWorkBuffer[nWorkLen - 1] == L' ' && wszText[i + 2] == L' ') {
+            uint16_t* pWorkEnd = &wszWorkBuffer[D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszWorkBuffer) - 1];
+            if (*pWorkEnd == L' ' && wszText[i + 2] == L' ') {
                 D2Lang::Unicode::UNISYS::AppendToBuffer(wszWorkBuffer, &wszText[i + 3]);
             } else {
                 D2Lang::Unicode::UNISYS::AppendToBuffer(wszWorkBuffer, &wszText[i + 2]);
