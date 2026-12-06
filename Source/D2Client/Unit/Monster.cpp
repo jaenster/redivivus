@@ -866,45 +866,37 @@ void __fastcall MONSTER_TransformToClassId(D2UnitStrc * pUnit, int32_t nClassId)
 
 // Spawns a spread of missiles for Fetish monsters (BaseId 0x3f). Reads the difficulty-scaled count from MonStatsTxt TreasureClass, seeds an RNG from the unit GUID, and fires nMissileId missiles at alternating X/Y offsets (±5 tiles) around (nTargetX, nTargetY) via MakeMissile.
 void __stdcall MONSTER_SpawnFetishMissileSpread(D2UnitStrc * pUnit, eMissilesId nMissileId, int32_t nTargetX, int32_t nTargetY) {
-    D2SeedStrc sSeed;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
+    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
+      return;
+    }
+
+    int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(pUnit->nClassId);
+    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || nBaseId != MonsterUnitQuillRat1) {
       return;
     }
 
     int nClassId = pUnit->nClassId;
-    int nFetishBaseId = nClassId;
     D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
-    if (pMonStatsTxt) {
-      nFetishBaseId = (int)pMonStatsTxt->BaseId;
-    }
-    if (!(nFetishBaseId >= 0 && nFetishBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nFetishBaseId == 0x3f && nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    if (!pMonStatsTxt) {
       return;
     }
 
-    D2MonStatsTxt* pMonStats = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats;
-    if (!(pMonStats + nClassId)) {
-      return;
-    }
-
-    nFetishBaseId = 5;
-    int nSpreadOffsetX = 5;
+    int nOffsetX = 5;
+    int nOffsetY = 5;
+    D2SeedStrc sSeed;
     D2Common::Seed::SEED_InitDefault(&sSeed);
     D2Common::Seed::InitSeed_Param_666(&sSeed, 0x53454953);
     sSeed.nSeedHigh = pUnit->nUnitGUID;
-    uint8_t bVar1 = GAME::Game::GetDificulity();
-    for (nClassId = (int)pMonStats[nClassId].aip[2][bVar1]; nClassId > 0; nClassId--) {
-      uint64_t nSeedStep;
-      nSeedStep = (uint64_t)sSeed.nSeedLow * 0x6ac690c5 + ((uint64_t)d2_bits_of(sSeed) >> 0x20);
-      if (nSeedStep & 1) {
-        nSpreadOffsetX = -nSpreadOffsetX;
+    for (int nCount = pMonStatsTxt->aip[2][GAME::Game::GetDificulity()]; nCount > 0; nCount--) {
+      if (D2_SeedRoll(&sSeed) & 1) {
+        nOffsetX = -nOffsetX;
       }
 
-      sSeed = D2_SEED_NEXT_VAL(nSeedStep);
-      if (sSeed.nSeedLow & 1) {
-        nFetishBaseId = -nFetishBaseId;
+      if (D2_SeedRoll(&sSeed) & 1) {
+        nOffsetY = -nOffsetY;
       }
 
-      Missile::MakeMissileAtXY(pUnit, nMissileId, nSpreadOffsetX + nTargetX, nFetishBaseId + nTargetY, SKILL_Attack, 1);
+      Missile::MakeMissileAtXY(pUnit, nMissileId, nTargetX + nOffsetX, nTargetY + nOffsetY, SKILL_Attack, 1);
     }
 }
 
