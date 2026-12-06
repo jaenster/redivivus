@@ -695,32 +695,40 @@ static BOOL __stdcall RENDERER_D3D_BuildWallTileVerticesNoPerspective(D2TileLibr
     }
 
     nPosY += 32;
-    for (int i = 0; i < pTile->nSubTiles; ++i) {
-      const int nOffsetX = pTile->pSubTiles[i].nOffsetX;
-      const int nX = nPosX + nOffsetX;
-      const int nY = nPosY + pTile->pSubTiles[i].nOffsetY;
-      if (nX >= tClip.left && nX < tClip.right && nY >= tClip.top && nY < tClip.bottom) {
-        const int nColumn = nOffsetX >> 5;
-        const uint32_t nLeftLight = pLight[nColumn];
-        const uint32_t nRightLight = pLight[nColumn + 1];
-        const int nTop = nY - 32;
-        const int nRight = nX + 32;
-        bRendered = 1;
-        d3dFloorCache::D3D_RenderSubtileToTexture(&pTile->pSubTiles[i]);
-        gaD3DPerspectiveVertices[0].fX = (float)nX;
-        gaD3DPerspectiveVertices[0].fY = (float)nTop;
-        gaD3DPerspectiveVertices[1].fX = (float)nX;
-        gaD3DPerspectiveVertices[1].fY = (float)nY;
-        gaD3DPerspectiveVertices[2].fX = (float)nRight;
-        gaD3DPerspectiveVertices[2].fY = (float)nY;
-        gaD3DPerspectiveVertices[3].fX = (float)nRight;
-        gaD3DPerspectiveVertices[3].fY = (float)nTop;
-        RENDERER_D3D_SetTextureStageColor(&gaD3DPerspectiveVertices[0], nLeftLight, nAlpha);
-        RENDERER_D3D_SetTextureStageColor(&gaD3DPerspectiveVertices[1], nLeftLight, nAlpha);
-        RENDERER_D3D_SetTextureStageColor(&gaD3DPerspectiveVertices[2], nRightLight, nAlpha);
-        RENDERER_D3D_SetTextureStageColor(&gaD3DPerspectiveVertices[3], nRightLight, nAlpha);
-        g_pD3DDevice->DrawPrimitive(6, 0x1c4, gaD3DPerspectiveVertices, 4, 0x1c);
-      }
+    // The original walks pSubTiles by a byte offset with its own stack slot, zeroed only once the loop is
+    // known to run. Indexing pSubTiles[i] lets VC8 keep i * sizeof in a register across the back edge.
+    int i = 0;
+    if (pTile->nSubTiles > 0) {
+      int nSubTileOffset = 0;
+      do {
+        const int nOffsetX = ((D2GroundSubTileStrc*)((char*)pTile->pSubTiles + nSubTileOffset))->nOffsetX;
+        const int nX = nPosX + nOffsetX;
+        const int nY = nPosY + ((D2GroundSubTileStrc*)((char*)pTile->pSubTiles + nSubTileOffset))->nOffsetY;
+        if (nX >= tClip.left && nX < tClip.right && nY >= tClip.top && nY < tClip.bottom) {
+          const int nColumn = nOffsetX >> 5;
+          const uint32_t nLeftLight = pLight[nColumn];
+          const uint32_t nRightLight = pLight[nColumn + 1];
+          const int nTop = nY - 32;
+          const int nRight = nX + 32;
+          bRendered = 1;
+          d3dFloorCache::D3D_RenderSubtileToTexture((D2GroundSubTileStrc*)((char*)pTile->pSubTiles + nSubTileOffset));
+          gaD3DPerspectiveVertices[0].fX = (float)nX;
+          gaD3DPerspectiveVertices[0].fY = (float)nTop;
+          gaD3DPerspectiveVertices[1].fX = (float)nX;
+          gaD3DPerspectiveVertices[1].fY = (float)nY;
+          gaD3DPerspectiveVertices[2].fX = (float)nRight;
+          gaD3DPerspectiveVertices[2].fY = (float)nY;
+          gaD3DPerspectiveVertices[3].fX = (float)nRight;
+          gaD3DPerspectiveVertices[3].fY = (float)nTop;
+          RENDERER_D3D_SetTextureStageColor(&gaD3DPerspectiveVertices[0], nLeftLight, nAlpha);
+          RENDERER_D3D_SetTextureStageColor(&gaD3DPerspectiveVertices[1], nLeftLight, nAlpha);
+          RENDERER_D3D_SetTextureStageColor(&gaD3DPerspectiveVertices[2], nRightLight, nAlpha);
+          RENDERER_D3D_SetTextureStageColor(&gaD3DPerspectiveVertices[3], nRightLight, nAlpha);
+          g_pD3DDevice->DrawPrimitive(6, 0x1c4, gaD3DPerspectiveVertices, 4, 0x1c);
+        }
+        nSubTileOffset += sizeof(D2GroundSubTileStrc);
+        ++i;
+      } while (i < pTile->nSubTiles);
     }
 
     return bRendered;
