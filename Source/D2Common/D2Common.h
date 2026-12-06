@@ -7016,7 +7016,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2RoomCollisionGridStrc {
 #define D2_DEFINED_D2RoomCoordListStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2RoomCoordListStrc {
     /* 0x00 */ D2DrlgCoordStrc pBox;
-    /* 0x10 */ RECT pRect;
+    /* 0x10 */ D2DrlgCoordStrc pRect;
     /* 0x20 */ BOOL bNode;
     /* 0x24 */ BOOL nRoomActive;
     /* 0x28 */ int nIndex;
