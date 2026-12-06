@@ -61,6 +61,23 @@ struct D2DrlgPathNodeStrc {
 
 #endif // D2_MODULE_D2Common
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
+// One straight path segment: DRLGPATH_UpdatePathVelocityAndDirection fills the direction and velocity
+// from the two points, DRLGPATH_StepPathWithCollisionCheck walks it in 16.16 steps.
+struct D2PathSegmentStrc {
+    /* 0x00 */ D2PathPointStrc tStart;
+    /* 0x04 */ D2PathPointStrc tTarget;
+    /* 0x08 */ POINT tDirection; // unit direction vector (DRLGPATH_CalcPathDirection)
+    /* 0x10 */ int nVelocityX; // tDirection.x * nSpeed >> 8
+    /* 0x14 */ int nVelocityY; // tDirection.y * nSpeed >> 8
+    /* 0x18 */ int nSpeed; // 0: the segment is not walked
+    /* 0x1C */ uint8_t nDirection; // 6-bit direction
+    /* 0x1D */ uint8_t _pad1D[3];
+    /* 0x20 */ uint32_t dwFlags; // 0x200: direction rotated by 0x20
+};
+static_assert(sizeof(void*) != 4 || sizeof(D2PathSegmentStrc) == 0x24, "D2PathSegmentStrc is 0x24 bytes on x86");
+
+#endif // D2_MODULE_D2Common
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 struct D2DrlgRoomAStarNodeStrc {
     /* 0x00 */ short nFCost; // A* f = g + h
     /* 0x02 */ short nHCost; // heuristic to goal
@@ -187,7 +204,7 @@ void __thiscall DRLGPATH_GetDirectionTripletPacked(uint32_t * pnDirOut, uint32_t
 // and checks for overshoot (velocity > remaining distance). Returns 0 if overshooting
 // (meaning the path would skip past the target), 1 otherwise.
 // Handles 0x200 flag for 6-bit direction wrapping (isometric adjustment).
-uint32_t __fastcall DRLGPATH_UpdatePathVelocityAndDirection(uint32_t * pPathData);
+uint32_t __fastcall DRLGPATH_UpdatePathVelocityAndDirection(struct D2PathSegmentStrc * pPath);
 // Normalizes a pair of fixed-point values to prevent overflow in subsequent math.
 // Repeatedly right-shifts both values until each fits within [-0x10000, 0x10000].
 // Used by DRLGPATH_StepPathWithCollisionCheck to keep velocity components in
@@ -200,11 +217,11 @@ void __fastcall DRLGPATH_NormalizeFixedPointPair(int * pnStepX, int * pnStepY);
 // for obstacles. Returns 0 if a collision is detected (path blocked), 1 if the
 // path can proceed or has reached the target. Halts with an error if target
 // position is at the sentinel value -0x7FFF8000.
-uint32_t __fastcall DRLGPATH_StepPathWithCollisionCheck(struct D2PathTypeArg * pPathTypeArg, uint32_t * pPathData);
+uint32_t __fastcall DRLGPATH_StepPathWithCollisionCheck(struct D2PathTypeArg * pPathTypeArg, struct D2PathSegmentStrc * pPath);
 // Applies a directional offset to a missile's position based on the owner's facing direction and an offset radius. Uses sin/cos lookup tables to compute the X/Y displacement.
 void __fastcall DRLGPATH_ApplyMissileOffset(struct D2DynamicPathStrc * pDynamicPath);
-// Writes the effective target position (X at pOutPos[0], Y at pOutPos[1]) for a missile by reading its owner unit's position via pGfxDataCopy (static or dynamic path). If the missile carries a non-zero offset radius in uSideData[4], applies a direction-based polar offset using the sinTable, allowing missiles to spiral or orbit around their target point.
-void __fastcall DRLGPATH_GetMissileTargetPosition(short * pOutPos, struct D2DynamicPathStrc * pDynamicPath);
+// Writes the effective target position (pOutPos->nX, pOutPos->nY) for a missile by reading its owner unit's position via pGfxDataCopy (static or dynamic path). If the missile carries a non-zero offset radius in uSideData[4], applies a direction-based polar offset using the sinTable, allowing missiles to spiral or orbit around their target point.
+void __fastcall DRLGPATH_GetMissileTargetPosition(struct D2PathPointStrc * pOutPos, struct D2DynamicPathStrc * pDynamicPath);
 // Computes a weighted distance between two packed coordinates. Uses a lookup table for distances within 8 tiles, falls back to a simple heuristic (minor + major*2) for larger distances.
 int32_t __stdcall DRLGPATH_GetWeightedDistancePacked(uint32_t nPackedPos1, uint32_t nPackedPos2);
 // Smooths a path by iterating through waypoints, choosing the best non-blocked direction at each step using direction triplets and collision checks. Builds a refined path with fewer unnecessary turns. Returns the waypoint count, which it also stores into pDynamicPath->dwPathPoints - the tail is MOV [ECX+0x28],EAX at 00679c71, so the count is live in EAX at the RET. PATH_FindPathToward tail-returns it for the nDirOffset case; typing this void made that caller return an uninitialised local, which reached PATH_CalculatePath as a waypoint count of ~2e9 and indexed PathPoints[] off the end.
@@ -222,7 +239,7 @@ int32_t __fastcall PATH_FindPathKnockback(struct D2PathTypeArg * pPathTypeArg);
 // Builds a circular set of path points around the origin using sin/cos lookup tables. Generates up to 77 waypoints in a spiral pattern, stored in the static path structure. Used for circular movement patterns.
 int32_t __fastcall DRLGPATH_BuildCircularPathPoints(struct D2DynamicPathStrc * pStaticPath, struct D2SeedStrc * pSeed);
 // Builds a set of randomized path waypoints using a seed-based random direction offset. Computes direction triplets and applies random perturbations to create organic-looking movement paths.
-void __fastcall DRLGPATH_BuildRandomizedPathPoints(struct D2DynamicPathStrc * pPathStrc, struct D2SeedStrc * pDynamicPath);
+void __fastcall DRLGPATH_BuildRandomizedPathPoints(struct D2DynamicPathStrc * pPathStrc, struct D2SeedStrc * pSeed);
 // Scales a direction vector by a velocity factor (fixed-point). Computes a normalized velocity direction and validates the resulting magnitude does not exceed 0x200000.
 void __fastcall DRLGPATH_ScaleVelocityVector(int32_t nVelocityScale, POINT * pPoint, uint32_t nPackedSrc, uint32_t nPackedDst);
 // Validates an entire path by checking collision between each consecutive pair of waypoints. For adjacent tiles, does a direct collision check; for distant tiles, uses ray collision testing. Returns 1 if valid, 0 if any segment is blocked.
@@ -236,7 +253,7 @@ int32_t __thiscall DRLGPATH_FindPathAStar(struct D2DrlgRoomCoordsStrc * pRoomCoo
 // Wrapper that computes the bounding box for A* search by merging the current room and (optionally) the next room extents, padding 10 tiles on any axis that didn't change, then delegates to DRLGPATH_FindPathAStar. nIdaStarVariable is doubled on entry (IDA* depth scaling). Returns the path length from the inner call.
 int32_t __fastcall PATH_FindPathAStar(struct D2PathTypeArg * pPathTypeArg);
 // Alternate simple distance heuristic between two packed coordinates. Same formula as DRLGPATH_GetSimpleDistancePacked but used by the secondary A* pathfinder (PathTypeFunc_01).
-int32_t __stdcall DRLGPATH_GetSimpleDistancePacked2(uint32_t nPackedPos, uint32_t nPackedTarget);
+uint16_t __stdcall DRLGPATH_GetSimpleDistancePacked2(uint32_t nPackedPos, uint32_t nPackedTarget);
 // Searches the open list hash table for a node matching the given packed position. Returns the node if found, NULL otherwise.
 struct D2DrlgPathNodeStrc * __stdcall DRLGPATH_FindNodeInOpenList(struct D2DrlgPathSearchCtxStrc * nOpenListBase, D2PathPointStrc nPackedPos);
 // Searches the closed list hash table (offset 0x200 from the open list) for a node matching the given packed position. Returns the node if found, NULL otherwise.

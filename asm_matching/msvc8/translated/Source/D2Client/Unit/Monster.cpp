@@ -866,45 +866,37 @@ void __fastcall MONSTER_TransformToClassId(D2UnitStrc * pUnit, int32_t nClassId)
 
 // Spawns a spread of missiles for Fetish monsters (BaseId 0x3f). Reads the difficulty-scaled count from MonStatsTxt TreasureClass, seeds an RNG from the unit GUID, and fires nMissileId missiles at alternating X/Y offsets (±5 tiles) around (nTargetX, nTargetY) via MakeMissile.
 void __stdcall MONSTER_SpawnFetishMissileSpread(D2UnitStrc * pUnit, eMissilesId nMissileId, int32_t nTargetX, int32_t nTargetY) {
-    D2SeedStrc sSeed;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
+    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
+      return;
+    }
+
+    int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(pUnit->nClassId);
+    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || nBaseId != MonsterUnitQuillRat1) {
       return;
     }
 
     int nClassId = pUnit->nClassId;
-    int nFetishBaseId = nClassId;
     D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
-    if (pMonStatsTxt) {
-      nFetishBaseId = (int)pMonStatsTxt->BaseId;
-    }
-    if (!(nFetishBaseId >= 0 && nFetishBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nFetishBaseId == 0x3f && nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    if (!pMonStatsTxt) {
       return;
     }
 
-    D2MonStatsTxt* pMonStats = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats;
-    if (!(pMonStats + nClassId)) {
-      return;
-    }
-
-    nFetishBaseId = 5;
-    int nSpreadOffsetX = 5;
+    int nOffsetX = 5;
+    int nOffsetY = 5;
+    D2SeedStrc sSeed;
     D2Common::Seed::SEED_InitDefault(&sSeed);
     D2Common::Seed::InitSeed_Param_666(&sSeed, 0x53454953);
     sSeed.nSeedHigh = pUnit->nUnitGUID;
-    uint8_t bVar1 = GAME::Game::GetDificulity();
-    for (nClassId = (int)pMonStats[nClassId].aip[2][bVar1]; nClassId > 0; nClassId--) {
-      uint64_t nSeedStep;
-      nSeedStep = (uint64_t)sSeed.nSeedLow * 0x6ac690c5 + ((uint64_t)d2_bits_of(sSeed) >> 0x20);
-      if (nSeedStep & 1) {
-        nSpreadOffsetX = -nSpreadOffsetX;
+    for (int nCount = pMonStatsTxt->aip[2][GAME::Game::GetDificulity()]; nCount > 0; nCount--) {
+      if (D2_SeedRoll(&sSeed) & 1) {
+        nOffsetX = -nOffsetX;
       }
 
-      sSeed = D2_SEED_NEXT_VAL(nSeedStep);
-      if (sSeed.nSeedLow & 1) {
-        nFetishBaseId = -nFetishBaseId;
+      if (D2_SeedRoll(&sSeed) & 1) {
+        nOffsetY = -nOffsetY;
       }
 
-      Missile::MakeMissileAtXY(pUnit, nMissileId, nSpreadOffsetX + nTargetX, nFetishBaseId + nTargetY, SKILL_Attack, 1);
+      Missile::MakeMissileAtXY(pUnit, nMissileId, nTargetX + nOffsetX, nTargetY + nOffsetY, SKILL_Attack, 1);
     }
 }
 
@@ -1245,126 +1237,101 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) 
 
 // Called when a monster's skill/action animation completes (eAnimMode is one of the Skill1-3/attack/cast modes). Looks up the monster's base MonStats id and, with per-class special-case logic, decides the next animation mode. Skill1 (non-class-0x4e) snaps the unit's dynamic path to tile, restores velocity/path type and switches to Run. Otherwise it faces the confirmed target, and depending on the current anim mode and class id either: loops the current animation (returns without change for certain classes), transitions caster class 0x88 from Cast to Throw, fires special missiles for class 0x1f1 on GetHit (MONSTER_ExplodeOwnerMissile + SpawnRandomAttachedMissile), or transitions classes 0x193/0x194 into Attack2. Default fallthrough sets Neutral and re-inits the anim (InitAnimMode). No return; mutates unit anim state.
 static void MONSTER_HandleSkillAnimEnd(D2UnitStrc * pUnit) {
-    uint32_t bHasPathActive;
-    D2DynamicPathStrc* pDynamicPath;
-    if (!pUnit) {
-      return;
-    }
-    if (pUnit->eUnitType != UNIT_MONSTER) {
+    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return;
     }
 
-    eD2PlayerAnimMode eAnimMode;
-    eAnimMode = pUnit->eAnimMode.ePlayerMode;
-    if (eD2PlayerAnimMode_ns::Skill3 < eAnimMode) {
+    eD2MonsterAnimMode eAnimMode = pUnit->eAnimMode.eMonsterMode;
+    if (eAnimMode >= 0x10) {
       return;
     }
 
-    int32_t nMonBaseClassId;
-    nMonBaseClassId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pUnit);
-    if (nMonBaseClassId < 0 || nMonBaseClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      nMonBaseClassId = -1;
-    }
-    if (eAnimMode == eD2PlayerAnimMode_ns::Skill1 && nMonBaseClassId != 0x4e) {
-      pDynamicPath = pUnit->pPath.pDynamicPath;
-      if (!pDynamicPath) {
-        return;
+    int nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pUnit);
+    int nMonsterId = nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? nBaseId : -1;
+    if (eAnimMode == eD2MonsterAnimMode_ns::Knockback && nMonsterId != 0x4e) {
+      D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
+      if (pDynamicPath) {
+        D2Common::PATH::Path::PATH_SnapPositionToTile(pDynamicPath);
+        D2Common::PATH::DynamicPath::SetUnsetFlags0x20(pDynamicPath, 0);
+        D2Common::PATH::DynamicPath::PATH_RestoreVelocityAndPathType(pDynamicPath);
+        UnitMode::UNITMODE_SetAnimMode(pUnit, eD2MonsterAnimMode_ns::GetHit);
       }
-
-      D2Common::PATH::Path::PATH_SnapPositionToTile(pDynamicPath);
-      D2Common::PATH::DynamicPath::SetUnsetFlags0x20(pDynamicPath, 0);
-      D2Common::PATH::DynamicPath::PATH_RestoreVelocityAndPathType(pDynamicPath);
-      UnitMode::UNITMODE_SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Run);
       return;
     }
 
-    D2UnitStrc* pTarget;
-    pTarget = CUnit::GetConfirmedTargetUnit(pUnit);
-    if (pTarget) {
+    if (CUnit::GetConfirmedTargetUnit(pUnit)) {
       CUnit::FaceTarget(pUnit, 0);
     }
 
-    D2MonStatsTxt* pMonStats;
-    pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nMonBaseClassId);
-    if (!pMonStats) {
+    D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nMonsterId);
+    if (!pMonStatsTxt) {
       return;
     }
-    if (!(pMonStats->SplClientEnd == '\0' || false)) {
-      bool bLoopAnimMode;
-      switch (pUnit->eAnimMode.ePlayerMode) {
-        case eD2PlayerAnimMode_ns::Attack2:
-          if (nMonBaseClassId == 0x6e) {
+
+    if (pMonStatsTxt->SplClientEnd) {
+      switch (D2Common::Units::GetAnimModeInline(pUnit)) {
+        case eD2MonsterAnimMode_ns::Skill1:
+          if (nMonsterId == 0x6e) {
             return;
           }
-        goto trapped_soul_to_skill1;
-        case eD2PlayerAnimMode_ns::Cast:
-          if (nMonBaseClassId == 0x88) {
-            UnitMode::UNITMODE_SetAnimMode(pUnit, Throw);
+        case eD2MonsterAnimMode_ns::Attack2:
+        case eD2MonsterAnimMode_ns::Skill2:
+          if (nMonsterId == 0x193 || nMonsterId == 0x194) {
+            UnitMode::UNITMODE_SetAnimMode(pUnit, eD2MonsterAnimMode_ns::Skill1);
             D2Common::Units::InitAnimMode(pUnit);
             return;
           }
-        goto return_to_neutral;
-        case Throw:
-          bLoopAnimMode = nMonBaseClassId == 0x88;
-        break;
-        case Walk:
-          if (nMonBaseClassId == 0xe7) {
+          break;
+        case eD2MonsterAnimMode_ns::Skill3:
+          if (nMonsterId == 0x88) {
+            UnitMode::UNITMODE_SetAnimMode(pUnit, eD2MonsterAnimMode_ns::Skill4);
+            D2Common::Units::InitAnimMode(pUnit);
             return;
           }
-        bLoopAnimMode = nMonBaseClassId == 0x76;
-        break;
-        default:
-          goto return_to_neutral;
-        case eD2PlayerAnimMode_ns::GetHit:
-          if (nMonBaseClassId != 0x193 && nMonBaseClassId != 0x194) {
-            if (nMonBaseClassId == 0x1f1) {
-              MONSTER_ExplodeOwnerMissile(pUnit);
-              MONSTER_SpawnRandomAttachedMissile(pUnit);
-            }
-
-            goto return_to_neutral;
+          break;
+        case eD2MonsterAnimMode_ns::Skill4:
+          if (nMonsterId == 0x88) {
+            return;
           }
-        UnitMode::UNITMODE_SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Attack2);
-        D2Common::Units::InitAnimMode(pUnit);
-        return;
-        case TownNeutral:
-
-        case eD2PlayerAnimMode_ns::Block:
-          goto trapped_soul_to_skill1;
-        case eD2PlayerAnimMode_ns::Skill2:
-          bLoopAnimMode = nMonBaseClassId == 0xf7;
-        break;
-        case Kick:
-          bLoopAnimMode = nMonBaseClassId == 0x11c;
-        break;
-      }
-
-      if (bLoopAnimMode) {
-        return;
+          break;
+        case eD2MonsterAnimMode_ns::Walk:
+          if (nMonsterId == 0xe7 || nMonsterId == 0x76) {
+            return;
+          }
+          break;
+        case eD2MonsterAnimMode_ns::Attack1:
+          if (nMonsterId == 0x193 || nMonsterId == 0x194) {
+            UnitMode::UNITMODE_SetAnimMode(pUnit, eD2MonsterAnimMode_ns::Skill1);
+            D2Common::Units::InitAnimMode(pUnit);
+            return;
+          }
+          if (nMonsterId == 0x1f1) {
+            MONSTER_ExplodeOwnerMissile(pUnit);
+            MONSTER_SpawnRandomAttachedMissile(pUnit);
+          }
+          break;
+        case eD2MonsterAnimMode_ns::Sequence:
+          if (nMonsterId == 0xf7) {
+            return;
+          }
+          break;
+        case eD2MonsterAnimMode_ns::Dead:
+          if (nMonsterId == 0x11c) {
+            return;
+          }
+          break;
       }
     }
 
-    return_to_neutral:
-    if (!(pUnit->eUnitFlags >> 0x15 & 1)) {
-      bHasPathActive = D2Common::Units::CheckFlagWithMask(pUnit, 0x2000);
-      if (bHasPathActive) {
-        return;
-      }
-
-      UnitMode::UNITMODE_SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
+    if (D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_ISASYNC)) {
+      UnitMode::UNITMODE_SetAnimMode(pUnit, eD2MonsterAnimMode_ns::Neutral);
       D2Common::Units::InitAnimMode(pUnit);
       return;
     }
-    UnitMode::UNITMODE_SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
-    D2Common::Units::InitAnimMode(pUnit);
-    return;
-    trapped_soul_to_skill1:
-    if (nMonBaseClassId == 0x193 || nMonBaseClassId == 0x194) {
-      UnitMode::UNITMODE_SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Attack2);
+    if (!D2Common::Units::CheckFlagWithMask(pUnit, 0x2000)) {
+      UnitMode::UNITMODE_SetAnimMode(pUnit, eD2MonsterAnimMode_ns::Neutral);
       D2Common::Units::InitAnimMode(pUnit);
-      return;
     }
-    goto return_to_neutral;
 }
 
 // Spawns blood-trail particle missiles behind a bleeding running monster. Uses the unit seed to probabilistically skip frames (1/25, and 1/3 while running). Only proceeds for UNIT_MONSTER whose MonStats2 byBleed flag is set; spawn count comes from the item_extrablood stat or the passed default. For each drop it picks a direction-biased offset slot, scans the 8 collision-offset slots (gTxtCompilationMemPool tables) for a non-blocking tile near the unit's path X/Y, rolls a blood-missile variant (MISSILE_Blood1 + byBleed range), and creates it via MakeMissile. Advances the seed throughout; return value is a leftover register, not meaningful.

@@ -1370,8 +1370,7 @@ struct D2PathPointStrc {
 struct D2DynamicPathStrc {
     /* 0x000 */ D2DynamicPathCoordsUnion Coords; // Fixed-point world pos (hi=tile, lo=subtile)
     /* 0x008 */ POINT ScreenPos; // Screen X/Y derived from world coords
-    /* 0x010 */ uint16_t nTargetX; // Target tile X
-    /* 0x012 */ uint16_t nTargetY; // Target tile Y
+    /* 0x010 */ D2PathPointStrc tTargetCoord; // Target subtile X/Y; read and copied as one dword (0x0064939b, 0x00649a5d, 0x0067a2bc)
     /* 0x014 */ short nPrevTargetX; // Previous target tile X
     /* 0x016 */ short nPrevTargetY; // Previous target tile Y
     /* 0x018 */ uint16_t nSavedTargetX; // Saved/final target tile X
@@ -9817,7 +9816,7 @@ __declspec(noinline) inline int32_t __fastcall GetSkilParam3(eD2Skills eSkill) {
 #endif // D2_DEFINED_INLINE_004efc80
 #ifndef D2_DEFINED_INLINE_004efcb0
 #define D2_DEFINED_INLINE_004efcb0
-__declspec(noinline) inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel) {
+inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel) {
     D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;

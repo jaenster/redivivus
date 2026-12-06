@@ -2775,7 +2775,17 @@ eD2UnitType __stdcall CORPSE_GetData(D2CorpseStrc * pRoom) {
     return pRoom->eUnitType;
 }
 
-static void ITEM_GetBodyComponents(D2UnitStrc * pUnit, uint8_t * pComponents) {
+// The six armour component indices an item draws with, copied from its Items.txt line.
+struct D2ItemComponentsStrc {
+    uint8_t nRArm;
+    uint8_t nLArm;
+    uint8_t nTorso;
+    uint8_t nLegs;
+    uint8_t nRSPad;
+    uint8_t nLSPad;
+};
+
+static void ITEM_GetBodyComponents(D2UnitStrc * pUnit, D2ItemComponentsStrc * pComponents) {
     if (pUnit) {
       int nClassId = pUnit->nClassId;
       D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
@@ -2784,16 +2794,16 @@ static void ITEM_GetBodyComponents(D2UnitStrc * pUnit, uint8_t * pComponents) {
         exit(-1);
       }
 
-      *pComponents = pItemsTxt->bRArm;
-      pComponents[1] = pItemsTxt->bLArm;
-      pComponents[2] = pItemsTxt->bTorso;
-      pComponents[3] = pItemsTxt->bLegs;
-      pComponents[4] = pItemsTxt->bRSPad;
-      pComponents[5] = pItemsTxt->bLSPad;
+      pComponents->nRArm = pItemsTxt->bRArm;
+      pComponents->nLArm = pItemsTxt->bLArm;
+      pComponents->nTorso = pItemsTxt->bTorso;
+      pComponents->nLegs = pItemsTxt->bLegs;
+      pComponents->nRSPad = pItemsTxt->bRSPad;
+      pComponents->nLSPad = pItemsTxt->bLSPad;
       return;
     }
 
-    memset(pComponents, 0, 6 * sizeof(pComponents[0]));
+    memset(pComponents, 0, sizeof(*pComponents));
     return;
 }
 
@@ -4552,84 +4562,59 @@ void __stdcall GetCurrentItemOnBodyLocation(D2UnitStrc * pUnit, D2InventoryStrc 
 // Walks pUnit's inventory and builds the visual appearance arrays (pArray1=component gfx indices, pArray2=colors) from equipped items. Handles head/arms (circlet check) and torso (body-component transform loop). Used to snapshot a character's look for encoding into a packet or save record.
 // 1.14d mac: 001698a1
 void __stdcall SaveCharAppearance(D2UnitStrc * pUnit, char * pArray1, char * pArray2) {
-    eD2BodyLoc eBodyLocation;
-    bool bHasAppearanceColors;
-    D2ItemsTxt* pItemsTxt;
-    uint32_t nTransformOrTypeCheck;
-    D2ArmTypeTxt* pArmTypeTxt;
-    int32_t nErrorAddrOrClassId;
-    uint32_t nAltGfxIdx;
-    uint8_t* nColor_lcl;
-    char* pColor;
-    uint32_t nBodyPartIdx;
-    D2UnitDataItemStrc* pItemData;
-    BOOL BVar1;
     D2InventoryStrc* pInventory = pUnit->pInventory;
     if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
       return;
     }
 
-    D2UnitStrc* pCurItem = pInventory->pFirstItem;
-    while (pCurItem) {
-      uint8_t aBodyComponents[6];
-      if (pCurItem->eUnitType == UNIT_ITEM && pCurItem->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral) {
-        pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pCurItem->nClassId);
+    D2UnitStrc* pItem = pInventory->pFirstItem;
+    if (!pItem) {
+      return;
+    }
+
+    do {
+      if (pItem->eUnitType == UNIT_ITEM && pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Equipment) {
+        D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pItem));
         if (!pItemsTxt) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1446);
           exit(-1);
         }
 
-        eBodyLocation = ITEMS::Items::GetBodyLocation(pCurItem);
-        if (eBodyLocation == BODYLOC_HEAD || eBodyLocation == BODYLOC_R_ARM || eBodyLocation == BODYLOC_L_ARM) {
-          nAltGfxIdx = ITEMS::Items::ITEMS_CheckItemTypeEquivalence((int)pItemsTxt->wType, ITEMTYPE_Circlet);
-          if (!nAltGfxIdx) {
-            INVENTORY_SetEquippedItemAppearance(pUnit, pArray1, pArray2, pCurItem);
-          }
-        } else if (eBodyLocation == BODYLOC_TORSO) {
-          ITEM_GetBodyComponents(pCurItem, aBodyComponents);
-          nBodyPartIdx = 0;
-          pColor = pArray2;
-          do {
-            BVar1 = COMPOSIT::Composit::DoesBodyHaveAppearanceColors(nBodyPartIdx);
-            if (BVar1) {
-              nTransformOrTypeCheck = COMPOSIT::Composit::COMPOSIT_GetBodyPartTransform(nBodyPartIdx, aBodyComponents);
-              pArmTypeTxt = DATATBLS::TokTbls::TxtGetArmTypeLine(nTransformOrTypeCheck);
-              nErrorAddrOrClassId = Units::GetClassId(pCurItem);
-              if (nErrorAddrOrClassId <= 0 || (nAltGfxIdx = INVENTORY_GetAlternateGfxIndex(*(int32_t*)pArmTypeTxt->token, *(int32_t*)pArmTypeTxt->token) , !nAltGfxIdx)) {
-                if (nBodyPartIdx < 0x10) {
-                  pColor[(intptr_t)pArray1 - (intptr_t)pArray2] = -1;
-                  *pColor = -1;
+        const uint8_t nBodyLoc = ITEMS::Items::GetBodyLocation(pItem);
+        if (nBodyLoc != BODYLOC_HEAD && nBodyLoc != BODYLOC_R_ARM && nBodyLoc != BODYLOC_L_ARM) {
+          if (nBodyLoc == BODYLOC_TORSO) {
+            D2ItemComponentsStrc sBodyComponents;
+            ITEM_GetBodyComponents(pItem, &sBodyComponents);
+            for (uint32_t nBodyPart = 0; nBodyPart < 0x10; ++nBodyPart) {
+              if (COMPOSIT::Composit::DoesBodyHaveAppearanceColors(nBodyPart)) {
+                D2ArmTypeTxt* pArmTypeTxt = DATATBLS::TokTbls::TxtGetArmTypeLine(COMPOSIT::Composit::COMPOSIT_GetBodyPartTransform(nBodyPart, (uint8_t*)&sBodyComponents));
+                if (Units::GetClassId(pItem) > 0) {
+                  const int32_t nToken = *(int32_t*)pArmTypeTxt->token;
+                  const uint32_t nAltGfxIdx = INVENTORY_GetAlternateGfxIndex(nToken, nToken);
+                  if (nAltGfxIdx) {
+                    if (nBodyPart < 0x10) {
+                      pArray1[nBodyPart] = (char)nAltGfxIdx;
+                      if (!ITEMS::Items::GetItemColor(pUnit, pItem, &pArray2[nBodyPart], 0)) {
+                        pArray2[nBodyPart] = -1;
+                      } else {
+                        ++pArray2[nBodyPart];
+                      }
+                    }
+                    continue;
+                  }
                 }
-              } else if (nBodyPartIdx < 0x10) {
-                pColor[(intptr_t)pArray1 - (intptr_t)pArray2] = (char)nAltGfxIdx;
-                nColor_lcl = ITEMS::Items::GetItemColor(pUnit, pCurItem, pColor, 0);
-                if (!nColor_lcl) {
-                  *pColor = -1;
-                } else {
-                  *pColor += '\x01';
+                if (nBodyPart < 0x10) {
+                  pArray1[nBodyPart] = -1;
+                  pArray2[nBodyPart] = -1;
                 }
               }
             }
-
-            nBodyPartIdx++;
-            pColor++;
-          } while (nBodyPartIdx < 0x10);
+          }
+        } else if (!ITEMS::Items::ITEMS_CheckItemTypeEquivalence((int)pItemsTxt->wType, ITEMTYPE_Circlet)) {
+          INVENTORY_SetEquippedItemAppearance(pUnit, pArray1, pArray2, pItem);
         }
       }
-      if (pCurItem->eUnitType != UNIT_ITEM) {
-        return;
-      }
-
-      pItemData = pCurItem->pUnitData.pUnitDataItem;
-      if (!pItemData) {
-        return;
-      }
-      if (pItemData == (D2UnitDataItemStrc*)-92) {
-        return;
-      }
-
-      pCurItem = pItemData->sInvNode.pNextItem;
-    }
+    } while ((pItem = INVENTORY_GetNextItem(pItem)) != nullptr);
 }
 
 void __stdcall NullSub_Unref_00643610(D2InventoryStrc * pInventory) {

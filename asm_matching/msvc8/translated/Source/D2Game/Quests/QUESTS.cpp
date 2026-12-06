@@ -2199,116 +2199,79 @@ void __fastcall RemoveQuestTimer(D2QuestDataStrc * pQuestData, QUESTUPDATE pQues
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 002140d8
 void __fastcall RefreshQuestDataForUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    // Frame slots -69..-9 are ONE object: &byStatusFilter is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint8_t byStatusFilter;
+    uint8_t byStatusFilter;
+    struct {
       uint8_t byMsgId52;
-      char aQuestStateArray[41];
-      uint8_t __pad43[2];
-      D2GSPacketSrv0x50 sPacket50;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 60, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint32_t nUpdateTypeVal;
-    BOOL bTmpBool;
-    eD2LevelId eLevelId;
-    bool bNeedSpecialMsg;
-    int32_t dwErrorLine;
-    D2QuestDataStrc* pGameQuestData;
-    D2UnitDataPlayerStrc* pPlayerData;
-    D2BitBufferStrc* pBitBuffer2;
+      uint8_t aQuestStateArray[0x29];
+    } sPacket52;
     /* Send player quest states info to client */ QUEST_SendQuestInfoToUnit(pGame, pUnit);
     D2ClientStrc* pClientData = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x49a);
-    __frame0.byMsgId52 = 0x52;
-    memset(__frame0.aQuestStateArray, 0, sizeof(__frame0.aQuestStateArray));
+    sPacket52.byMsgId52 = 0x52;
+    memset(sPacket52.aQuestStateArray, 0, sizeof(sPacket52.aQuestStateArray));
     D2QuestControlStrc* pQuestControl = pGame->pQuestControl;
-    if (pQuestControl) {
-      void* nAddress;
-      pGameQuestData = pQuestControl->pQuestData;
-      pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-      pBitBuffer2 = pPlayerData->pQuestRecord[pGame->nDifficulty];
-      /* Retrieve latest quest (in sequence) */ for (; pGameQuestData; pGameQuestData = pGameQuestData->pPrev) {
-        if ((int)pGameQuestData->nQuestNoInternal >= 0x29) {
-          /* End of quest array - matching quest not found - error */ dwErrorLine = 0x4b3;
-          nAddress = Fog::Src::ErrorManager::GetInstructionPointer();
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", nAddress, dwErrorLine);
-          exit(-1);
-        }
-        if (pGameQuestData->nStateFlagPrev) {
-          /* Get the quest first mandatory state: State 4 if exists */ if (!pGameQuestData->fpStatusFilter) {
-            /* If there is no State 4, maybe State 2 ? */ QUEST_GetQuestLogDisplayState(pGameQuestData, (uint8_t*)(__frame0.aQuestStateArray + pGameQuestData->nQuestIdReal), pBitBuffer2);
-          } else {
-            /* FARPROC lpfn for IsBadCodePtr */ bTmpBool = IsBadCodePtr((FARPROC)pGameQuestData->fpStatusFilter);
-            if (bTmpBool) {
-              /* Invalid address: error */ dwErrorLine = 0x4cb;
-              nAddress = Fog::Src::ErrorManager::GetInstructionPointer();
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", nAddress, dwErrorLine);
-              exit(-1);
-            }
-
-            bNeedSpecialMsg = pGameQuestData->fpStatusFilter(pGameQuestData, pUnit, pQuestControl->pQuestFlags, pBitBuffer2, &__frame0.byStatusFilter);
-            if (bNeedSpecialMsg) {
-              __frame0.aQuestStateArray[pGameQuestData->nQuestIdReal] = __frame0.byStatusFilter;
-            }
-          }
-        }
-      }
-
-      bNeedSpecialMsg = false;
-      __frame0.sPacket50.nPacketId = '\0';
-      __frame0.sPacket50.nMessageType = 0;
-      *(uint8_t*)(char*)&__frame0.sPacket50.aPayload[0] = 0;
-      *(uint8_t*)((char*)&__frame0.sPacket50.aPayload[0] + 1) = 0;
-      __frame0.sPacket50.aPayload[1] = 0;
-      *(uint8_t*)(char*)&__frame0.sPacket50.aPayload[2] = 0;
-      *(uint32_t*)((char*)&__frame0.sPacket50.aPayload + 5) = 0;
-      *(uint16_t*)((char*)&__frame0.sPacket50.aPayload + 9) = 0;
-      *(uint8_t*)((char*)&__frame0.sPacket50.aPayload[5] + 1) = 0;
-      if (__frame0.aQuestStateArray[1] != '\0' && pGame->pQuestControl) {
-        for (pGameQuestData = pGame->pQuestControl->pQuestData; pGameQuestData; pGameQuestData = pGameQuestData->pPrev) {
-          /* If player started Act1 Q1, a special msg with remaining monsters in Den count
-                         should be sent */ if (pGameQuestData->nQuestNoInternal == QUESTINT_DenOfEvil) {
-            bNeedSpecialMsg = true;
-            nUpdateTypeVal = A1Q1::GetDenMonstersLeftToKillCount(pGameQuestData);
-            *(uint8_t*)(char*)&__frame0.sPacket50.aPayload[0] = (uint8_t)nUpdateTypeVal;
-            *(uint8_t*)((char*)&__frame0.sPacket50.aPayload[0] + 1) = (uint8_t)(nUpdateTypeVal >> 8);
-            break;
-          }
-        }
-      }
-      if (__frame0.aQuestStateArray[0x24] != '\0' && pGame->pQuestControl) {
-        for (pGameQuestData = pGame->pQuestControl->pQuestData; pGameQuestData; pGameQuestData = pGameQuestData->pPrev) {
-          /* If player started Act5 Q2, a special msg with remaining barbs to free count
-                         should be sent */ if (pGameQuestData->nQuestNoInternal == QUESTINT_RescueOnMountArreat) {
-            bNeedSpecialMsg = true;
-            dwErrorLine = A5Q2::Q32_GetRemainingPrisonersCount(pGameQuestData);
-            *(uint8_t*)(char*)&__frame0.sPacket50.aPayload[2] = (uint8_t)dwErrorLine;
-            *(uint8_t*)((char*)&__frame0.sPacket50.aPayload[2] + 1) = (uint8_t)(dwErrorLine >> 8);
-            break;
-          }
-        }
-      }
-
-      bTmpBool = D2Common::QuestRecord::GetQuestState(pBitBuffer2, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
-      if (!bTmpBool && (bTmpBool = D2Common::QuestRecord::GetQuestState(pBitBuffer2, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted) , !bTmpBool) || !pGame->pAct[1]) {
-        /* If Act2 not yet reached or summoner is not dead (for quest), only set
-                         SpecialMsg (0x50) if it contains data */ if (bNeedSpecialMsg) {
-          /* Common code for sending a 0x50 (Quest Special) msg */ __frame0.sPacket50.nPacketId = 'P';
-          __frame0.sPacket50.nMessageType = 1;
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x50_QuestSpecial(pClientData, &__frame0.sPacket50);
-        }
-      } else {
-        /* If summoner is dead, msg SpecialMsg (0x50) is always sent with the info about
-                         Tal Rasha's Tomb symbol */ eLevelId = D2Common::DUNGEON::Dungeon::GetHoradricStaffTombLevelId(pGame->pAct[1]);
-        __frame0.sPacket50.aPayload[1] = (short int)eLevelId - 0x42;
-        /* Common code for sending a 0x50 (Quest Special) msg */ __frame0.sPacket50.nPacketId = 'P';
-        __frame0.sPacket50.nMessageType = 1;
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x50_QuestSpecial(pClientData, &__frame0.sPacket50);
-      }
-
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x52_PlayerQuestLog(pClientData, &__frame0.byMsgId52);
+    if (!pQuestControl) {
+      return;
     }
+
+    D2QuestDataStrc* pGameQuestData = pQuestControl->pQuestData;
+    D2BitBufferStrc* pBitBuffer2 = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
+    /* Retrieve latest quest (in sequence) */ for (; pGameQuestData; pGameQuestData = pGameQuestData->pPrev) {
+      if ((int)pGameQuestData->nQuestNoInternal >= 0x29) {
+        /* End of quest array - matching quest not found - error */ Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b3);
+        exit(-1);
+      }
+
+      if (pGameQuestData->nStateFlagPrev) {
+        if (!pGameQuestData->fpStatusFilter) {
+          QUEST_GetQuestLogDisplayState(pGameQuestData, &sPacket52.aQuestStateArray[pGameQuestData->nQuestIdReal], pBitBuffer2);
+        } else {
+          if (IsBadCodePtr((FARPROC)pGameQuestData->fpStatusFilter)) {
+            /* Invalid address: error */ Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x4cb);
+            exit(-1);
+          }
+
+          if (pGameQuestData->fpStatusFilter(pGameQuestData, pUnit, pQuestControl->pQuestFlags, pBitBuffer2, &byStatusFilter) == true) {
+            sPacket52.aQuestStateArray[pGameQuestData->nQuestIdReal] = byStatusFilter;
+          }
+        }
+      }
+    }
+
+    bool bNeedSpecialMsg = false;
+    D2GSPacketSrv0x50 sPacket50;
+    memset(&sPacket50, 0, sizeof(sPacket50));
+    if (sPacket52.aQuestStateArray[QUEST_DenOfEvil] && pGame->pQuestControl) {
+      for (pGameQuestData = pGame->pQuestControl->pQuestData; pGameQuestData; pGameQuestData = pGameQuestData->pPrev) {
+        /* If player started Act1 Q1, a special msg with remaining monsters in Den count should be sent */ if (pGameQuestData->nQuestNoInternal == QUESTINT_DenOfEvil) {
+          bNeedSpecialMsg = true;
+          sPacket50.aPayload[0] = (uint16_t)A1Q1::GetDenMonstersLeftToKillCount(pGameQuestData);
+          break;
+        }
+      }
+    }
+
+    if (sPacket52.aQuestStateArray[QUEST_RescueOnMountArreat] && pGame->pQuestControl) {
+      for (pGameQuestData = pGame->pQuestControl->pQuestData; pGameQuestData; pGameQuestData = pGameQuestData->pPrev) {
+        /* If player started Act5 Q2, a special msg with remaining barbs to free count should be sent */ if (pGameQuestData->nQuestNoInternal == QUESTINT_RescueOnMountArreat) {
+          bNeedSpecialMsg = true;
+          sPacket50.aPayload[2] = (uint16_t)A5Q2::Q32_GetRemainingPrisonersCount(pGameQuestData);
+          break;
+        }
+      }
+    }
+
+    if ((D2Common::QuestRecord::GetQuestState(pBitBuffer2, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed) || D2Common::QuestRecord::GetQuestState(pBitBuffer2, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted)) && pGame->pAct[1]) {
+      /* If summoner is dead, msg SpecialMsg (0x50) is always sent with the info about Tal Rasha's Tomb symbol */ sPacket50.aPayload[1] = (uint16_t)(D2Common::DUNGEON::Dungeon::GetHoradricStaffTombLevelId(pGame->pAct[1]) - 0x42);
+      sPacket50.nPacketId = 0x50;
+      sPacket50.nMessageType = 1;
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x50_QuestSpecial(pClientData, &sPacket50);
+    } else if (bNeedSpecialMsg) {
+      /* If Act2 not yet reached or summoner is not dead (for quest), only send SpecialMsg (0x50) if it contains data */ sPacket50.nPacketId = 0x50;
+      sPacket50.nMessageType = 1;
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x50_QuestSpecial(pClientData, &sPacket50);
+    }
+
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x52_PlayerQuestLog(pClientData, &sPacket52.byMsgId52);
 }
 
 // Server-side quest initialization run when a player joins/enters the game. On first call (bPickedSet==0) it picks the quest set: for fresh games (nExperienceFrame==0) handles reconnect carry-over of completed quests (gbQuestReconnectMode), fires each quest's join-init handler (state-fn index 0xD), then runs the act-quest sequence filters (Den of Evil, Radament, Golden Bird, Fallen Angel, Siege/Haggorath) via fpSequenceFilter. On subsequent calls fires handler index 0xE. Always sends the client its quest UI state: 0x5E (quest availability per extended quest's bIsNotIntroduction), 0x28 (PlayerQuestInfo from the difficulty's quest record), 0x29 (quest-log prep), and 0x89 (unique events) if Den-of-Evil QuestDataBool is set. Halts via ERROR_UnrecoverableInternalError on bad handler pointers.

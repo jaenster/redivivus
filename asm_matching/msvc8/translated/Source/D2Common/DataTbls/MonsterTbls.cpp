@@ -73,52 +73,38 @@ static inline void FilterNameString(char * szText1, char * szText2) {
 
 // Post-processes all MonStats entries after TXT load: for each monster resolves its base MonStats ID (fixing out-of-range back-references), then queries AnimData to compute and store the scaled walk-anim frame count (offset +0x26) and run-anim frame count (offset +0x28), clamped to 0x7FFF, accounting for Velocity/Run speed overrides from the base monster.
 void __stdcall MONSTERTBLS_AllocateTransformArrays(int32_t nMonStatsSize) {
-    int pAnimDataRecord;
-    uint32_t nScaledFrames;
-    uint32_t nBaseMonStatsId;
-    uint32_t nMonIdx = 0;
+    int nMonIdx = 0;
     if (nMonStatsSize <= 0) {
       return;
     }
 
     do {
-      D2AnimDataRecordStrc* pAnimData;
-      nBaseMonStatsId = (uint32_t)sgtDataTable.pTxtMonStats[nMonIdx].BaseId;
-      if ((int)nBaseMonStatsId < 0 || (int)nBaseMonStatsId >= nMonStatsSize) {
+      int nBaseMonStatsId = sgtDataTable.pTxtMonStats[nMonIdx].BaseId;
+      if (nBaseMonStatsId < 0 || nBaseMonStatsId >= nMonStatsSize) {
         sgtDataTable.pTxtMonStats[nMonIdx].BaseId = (short int)nMonIdx;
         nBaseMonStatsId = nMonIdx;
       }
 
-      pAnimData = AnimTbls::ANIMDATA_GetAnimDataForUnit(nullptr, nBaseMonStatsId, 2, 1, nullptr);
-      pAnimDataRecord = pAnimData->nAnimSpeed;
+      D2AnimDataRecordStrc* pAnimData = AnimTbls::ANIMDATA_GetAnimDataForUnit(nullptr, nBaseMonStatsId, 2, 1, nullptr);
+      uint32_t nSpeed = pAnimData->nAnimSpeed;
       if (nBaseMonStatsId != nMonIdx && sgtDataTable.pTxtMonStats[nBaseMonStatsId].Velocity > 0) {
-        pAnimDataRecord = (uint32_t)(sgtDataTable.pTxtMonStats[nMonIdx].Velocity * pAnimDataRecord) / (uint32_t)(int)sgtDataTable.pTxtMonStats[nBaseMonStatsId].Velocity;
+        nSpeed = sgtDataTable.pTxtMonStats[nMonIdx].Velocity * nSpeed / sgtDataTable.pTxtMonStats[nBaseMonStatsId].Velocity;
       }
+      nSpeed = nSpeed > 0 ? nSpeed : 0;
+      sgtDataTable.pTxtMonStats[nMonIdx].wWalkAnimSpeed = (short int)(nSpeed < 0x7fff ? nSpeed : 0x7fff);
 
-      nScaledFrames = pAnimDataRecord ? pAnimDataRecord : 0;
-      if (nScaledFrames >= 0x7fff) {
-        nScaledFrames = 0x7fff;
-      }
-
-      sgtDataTable.pTxtMonStats[nMonIdx].wWalkAnimSpeed = (short int)nScaledFrames;
-      if ((int)nMonIdx >= 0x19a) {
-        pAnimData = AnimTbls::ANIMDATA_GetAnimDataForUnit(nullptr, nBaseMonStatsId, 0xf, 1, nullptr);
-        nScaledFrames = pAnimData->nAnimSpeed;
+      if (nMonIdx >= 0x19a) {
+        nSpeed = AnimTbls::ANIMDATA_GetAnimDataForUnit(nullptr, nBaseMonStatsId, 0xf, 1, nullptr)->nAnimSpeed;
       } else {
-        nScaledFrames = (int)sgtDataTable.pTxtMonStats[nBaseMonStatsId].wWalkAnimSpeed / 2;
+        nSpeed = sgtDataTable.pTxtMonStats[nBaseMonStatsId].wWalkAnimSpeed / 2;
       }
       if (nBaseMonStatsId != nMonIdx && sgtDataTable.pTxtMonStats[nBaseMonStatsId].Run > 0) {
-        nScaledFrames = (int)sgtDataTable.pTxtMonStats[nMonIdx].Run * nScaledFrames / (uint32_t)(int)sgtDataTable.pTxtMonStats[nBaseMonStatsId].Run;
+        nSpeed = sgtDataTable.pTxtMonStats[nMonIdx].Run * nSpeed / sgtDataTable.pTxtMonStats[nBaseMonStatsId].Run;
       }
-
-      nScaledFrames = nScaledFrames ? nScaledFrames : 0;
-      if (nScaledFrames >= 0x7fff) {
-        nScaledFrames = 0x7fff;
-      }
-
-      sgtDataTable.pTxtMonStats[nMonIdx].wRunAnimSpeed = (short int)nScaledFrames;
+      nSpeed = nSpeed > 0 ? nSpeed : 0;
+      sgtDataTable.pTxtMonStats[nMonIdx].wRunAnimSpeed = (short int)(nSpeed < 0x7fff ? nSpeed : 0x7fff);
       nMonIdx++;
-    } while ((int)nMonIdx < nMonStatsSize);
+    } while (nMonIdx < nMonStatsSize);
 }
 
 void __stdcall MONSTERTBLS_FreeTransformArrays() {

@@ -269,6 +269,8 @@ static LONG TraceReport(EXCEPTION_POINTERS* pExc) {
     wsprintfA(szLine, "D2FAULT rip=%p rbp=%p rsp=%p\n", (void*)pCtx->Rip, (void*)pCtx->Rbp, (void*)pCtx->Rsp);
     OutputDebugStringA(szLine);
     if (pLog) { fputs(szLine, pLog); fflush(pLog); }
+    wsprintfA(szLine, "D2FAULT tid=%lu rax=%p rbx=%p rcx=%p rdx=%p rsi=%p rdi=%p r8=%p r9=%p\n", GetCurrentThreadId(), (void*)pCtx->Rax, (void*)pCtx->Rbx, (void*)pCtx->Rcx, (void*)pCtx->Rdx, (void*)pCtx->Rsi, (void*)pCtx->Rdi, (void*)pCtx->R8, (void*)pCtx->R9);
+    if (pLog) { fputs(szLine, pLog); fflush(pLog); }
 
     UINT_PTR nLo = (UINT_PTR)hBase;
     IMAGE_NT_HEADERS* pNt = (IMAGE_NT_HEADERS*)((char*)hBase + ((IMAGE_DOS_HEADER*)hBase)->e_lfanew);

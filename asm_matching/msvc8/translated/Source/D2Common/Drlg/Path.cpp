@@ -654,47 +654,32 @@ void __fastcall DRLGPATH_GetDirectionTripletPacked(uint32_t * pnDirOut, int, uin
 // and checks for overshoot (velocity > remaining distance). Returns 0 if overshooting
 // (meaning the path would skip past the target), 1 otherwise.
 // Handles 0x200 flag for 6-bit direction wrapping (isometric adjustment).
-uint32_t __fastcall DRLGPATH_UpdatePathVelocityAndDirection(uint32_t * pPathData) {
-    uint32_t nVelY;
-    int nDistX;
-    int nDistY;
-    uint32_t nDirection;
-    if ((short int)*pPathData == (short int)pPathData[1] && *(short int*)((char*)pPathData + 2) == *(short int*)((char*)pPathData + 6)) {
-      memset(pPathData + 2, 0, 5 * sizeof(pPathData[0]));
-    } else {
-      uint32_t nVelX;
-      PATH::Path::DRLGPATH_CalcPathDirection((POINT*)(pPathData + 2), &nDirection, *pPathData, pPathData[1]);
-      *(char*)(pPathData + 7) = (char)nDirection;
-      if (pPathData[8] & 0x200) {
-        *(uint8_t*)(pPathData + 7) = (char)nDirection - 0x20U & 0x3f;
-      }
-
-      nVelX = (int)(((POINT*)(pPathData + 2))->x * pPathData[6]) >> 8;
-      nVelY = (int)(pPathData[3] * pPathData[6]) >> 8;
-      pPathData[4] = nVelX;
-      pPathData[5] = nVelY;
-      if ((int)nVelX < 0) {
-        nVelX = -nVelX;
-      }
-
-      nDistX = (uint32_t)(uint16_t)*pPathData - (uint32_t)(uint16_t)pPathData[1];
-      if (nDistX < 0) {
-        nDistX = -nDistX;
-      }
-      if ((int)nVelY < 0) {
-        nVelY = -nVelY;
-      }
-
-      nDistY = (uint32_t)*(uint16_t*)((char*)pPathData + 2) - (uint32_t)*(uint16_t*)((char*)pPathData + 6);
-      if (nDistY < 0) {
-        nDistY = -nDistY;
-      }
-      if ((int)nVelX > nDistX * 0x10000 && (int)nVelY > nDistY * 0x10000) {
-        return 0;
-      }
+uint32_t __fastcall DRLGPATH_UpdatePathVelocityAndDirection(D2PathSegmentStrc * pPath) {
+    if (pPath->tStart.nX == pPath->tTarget.nX && pPath->tStart.nY == pPath->tTarget.nY) {
+      pPath->tDirection.x = 0;
+      pPath->tDirection.y = 0;
+      pPath->nVelocityX = 0;
+      pPath->nVelocityY = 0;
+      pPath->nSpeed = 0;
+      return 1;
     }
 
-    return 1;
+    uint32_t nDirection;
+    PATH::Path::DRLGPATH_CalcPathDirection(&pPath->tDirection, &nDirection, pPath->tStart, pPath->tTarget);
+    pPath->nDirection = (uint8_t)nDirection;
+    if (pPath->dwFlags & 0x200) {
+      pPath->nDirection = (pPath->nDirection - 0x20) & 0x3f;
+    }
+
+    pPath->nVelocityX = (pPath->tDirection.x * pPath->nSpeed) >> 8;
+    pPath->nVelocityY = (pPath->tDirection.y * pPath->nSpeed) >> 8;
+    const int nAbsVelX = pPath->nVelocityX < 0 ? -pPath->nVelocityX : pPath->nVelocityX;
+    const int nDistX = pPath->tStart.nX - pPath->tTarget.nX;
+    const int nRangeX = (nDistX < 0 ? -nDistX : nDistX) << 16;
+    const int nAbsVelY = pPath->nVelocityY < 0 ? -pPath->nVelocityY : pPath->nVelocityY;
+    const int nDistY = pPath->tStart.nY - pPath->tTarget.nY;
+    const int nAbsDistY = nDistY < 0 ? -nDistY : nDistY;
+    return nAbsVelX <= nRangeX || nAbsVelY <= nAbsDistY << 16;
 }
 
 // Normalizes a pair of fixed-point values to prevent overflow in subsequent math.
@@ -777,7 +762,7 @@ int32_t __fastcall PATH_FindPathAStar(D2PathTypeArg * pPathTypeArg) {
 }
 
 // Alternate simple distance heuristic between two packed coordinates. Same formula as DRLGPATH_GetSimpleDistancePacked but used by the secondary A* pathfinder (PathTypeFunc_01).
-int32_t __stdcall DRLGPATH_GetSimpleDistancePacked2(uint32_t nPackedPos, uint32_t nPackedTarget) {
+D2_INLINE uint16_t __stdcall DRLGPATH_GetSimpleDistancePacked2(uint32_t nPackedPos, uint32_t nPackedTarget) {
     int nAbsDX = (uint16_t)nPackedPos - (uint16_t)nPackedTarget;
     if (nAbsDX < 0) {
       nAbsDX = -nAbsDX;
@@ -914,7 +899,7 @@ static void DRLGPATH_PropagateNodeCosts(D2DrlgPathNodeStrc * pStartNode, D2DrlgP
 }
 
 // Allocates a new path node from the pre-allocated node pool (max 200 nodes). Returns NULL if the pool is exhausted. Each node is 0x38 bytes and is zero-initialized.
-D2DrlgPathNodeStrc * __fastcall DRLGPATH_AllocPathNode(D2DrlgPathSearchCtxStrc * nPathCtx) {
+D2_INLINE D2DrlgPathNodeStrc * __fastcall DRLGPATH_AllocPathNode(D2DrlgPathSearchCtxStrc * nPathCtx) {
     int nPoolIndex = nPathCtx->nPoolCount;
     if (nPoolIndex == 200) {
       return nullptr;
@@ -928,202 +913,157 @@ D2DrlgPathNodeStrc * __fastcall DRLGPATH_AllocPathNode(D2DrlgPathSearchCtxStrc *
 
 // Attempts to expand a neighbor node in the A* search. Checks if the node exists in open or closed lists, creates new nodes as needed, and updates costs if a better path is found. Links the node as a child of the parent (up to 8 children).
 // 1.14d mac: 0017e166
-static BOOL __stdcall DRLGPATH_TryExpandNeighborNode(D2DrlgPathSearchCtxStrc * nOpenList, uint32_t nPackedNeighbor, uint32_t nPackedTarget, D2DrlgPathNodeStrc * pParentNode) {
-    short int nEdgeCost;
-    D2DrlgPathNodeStrc* pNewNode;
-    int32_t nHCost;
-    if (pParentNode->tPoint.nX == (uint16_t)nPackedNeighbor || (nEdgeCost = 3 , pParentNode->tPoint.nY == (uint16_t)(nPackedNeighbor >> 0x10))) {
-      nEdgeCost = 2;
-    }
+static BOOL __stdcall DRLGPATH_TryExpandNeighborNode(D2DrlgPathSearchCtxStrc * nOpenList, D2PathPointStrc tNeighbor, D2PathPointStrc tTarget, D2DrlgPathNodeStrc * pParentNode) {
+    const short int nStepCost = (pParentNode->tPoint.nX == tNeighbor.nX || pParentNode->tPoint.nY == tNeighbor.nY) ? 2 : 3;
+    const short int nEdgeCost = pParentNode->nGCost + nStepCost;
 
-    nEdgeCost = pParentNode->nGCost + nEdgeCost;
-    D2DrlgPathNodeStrc* pExistingNode = DRLGPATH_FindNodeInOpenList(nOpenList, (D2PathPointStrc)nPackedNeighbor);
-    if (pExistingNode) {
+    D2DrlgPathNodeStrc* pNode = DRLGPATH_FindNodeInOpenList(nOpenList, tNeighbor);
+    if (pNode) {
       if (!pParentNode->pChildren[0]) {
-        pParentNode->pChildren[0] = pExistingNode;
+        pParentNode->pChildren[0] = pNode;
       } else if (!pParentNode->pChildren[1]) {
-        pParentNode->pChildren[1] = pExistingNode;
+        pParentNode->pChildren[1] = pNode;
       } else if (!pParentNode->pChildren[2]) {
-        pParentNode->pChildren[2] = pExistingNode;
+        pParentNode->pChildren[2] = pNode;
       } else if (!pParentNode->pChildren[3]) {
-        pParentNode->pChildren[3] = pExistingNode;
+        pParentNode->pChildren[3] = pNode;
       } else if (!pParentNode->pChildren[4]) {
-        pParentNode->pChildren[4] = pExistingNode;
+        pParentNode->pChildren[4] = pNode;
       } else if (!pParentNode->pChildren[5]) {
-        pParentNode->pChildren[5] = pExistingNode;
+        pParentNode->pChildren[5] = pNode;
       } else if (!pParentNode->pChildren[6]) {
-        pParentNode->pChildren[6] = pExistingNode;
+        pParentNode->pChildren[6] = pNode;
       } else if (!pParentNode->pChildren[7]) {
-        pParentNode->pChildren[7] = pExistingNode;
+        pParentNode->pChildren[7] = pNode;
       }
-      if (nEdgeCost < pExistingNode->nGCost) {
-        pExistingNode->pParent = pParentNode;
-        pExistingNode->nGCost = nEdgeCost;
-        pExistingNode->nFCost = pExistingNode->nHCost + nEdgeCost;
-        return 1;
-      }
-    } else {
-      D2DrlgPathNodeStrc* pClosedNode;
-      pClosedNode = DRLGPATH_FindNodeInClosedList(nOpenList, (D2PathPointStrc)nPackedNeighbor);
-      if (pClosedNode) {
-        if (!pParentNode->pChildren[0]) {
-          pParentNode->pChildren[0] = pClosedNode;
-        } else if (!pParentNode->pChildren[1]) {
-          pParentNode->pChildren[1] = pClosedNode;
-        } else if (!pParentNode->pChildren[2]) {
-          pParentNode->pChildren[2] = pClosedNode;
-        } else if (!pParentNode->pChildren[3]) {
-          pParentNode->pChildren[3] = pClosedNode;
-        } else if (!pParentNode->pChildren[4]) {
-          pParentNode->pChildren[4] = pClosedNode;
-        } else if (!pParentNode->pChildren[5]) {
-          pParentNode->pChildren[5] = pClosedNode;
-        } else if (!pParentNode->pChildren[6]) {
-          pParentNode->pChildren[6] = pClosedNode;
-        } else if (!pParentNode->pChildren[7]) {
-          pParentNode->pChildren[7] = pClosedNode;
-        }
-        if (nEdgeCost < pClosedNode->nGCost) {
-          pClosedNode->nFCost = pClosedNode->nHCost + nEdgeCost;
-          pClosedNode->pParent = pParentNode;
-          pClosedNode->nGCost = nEdgeCost;
-          DRLGPATH_PropagateNodeCosts(pClosedNode, nOpenList);
-          return 1;
-        }
-      } else {
-        pNewNode = DRLGPATH_AllocPathNode(nOpenList);
-        if (!pNewNode) {
-          return 0;
-        }
 
-        pNewNode->pParent = pParentNode;
-        pNewNode->nGCost = nEdgeCost;
-        nHCost = DRLGPATH_GetSimpleDistancePacked2(nPackedNeighbor, nPackedTarget);
-        pNewNode->nHCost = (short int)nHCost;
-        pNewNode->tPoint.nX = (uint16_t)nPackedNeighbor;
-        pNewNode->tPoint.nY = *(uint16_t*)((char*)&nPackedNeighbor + 2);
-        pNewNode->nFCost = (short int)nHCost + nEdgeCost;
-        DRLGPATH_InsertNodeSorted(nOpenList, pNewNode);
-        if (!pParentNode->pChildren[0]) {
-          pParentNode->pChildren[0] = pNewNode;
-          return 1;
-        }
-        if (!pParentNode->pChildren[1]) {
-          pParentNode->pChildren[1] = pNewNode;
-          return 1;
-        }
-        if (!pParentNode->pChildren[2]) {
-          pParentNode->pChildren[2] = pNewNode;
-          return 1;
-        }
-        if (!pParentNode->pChildren[3]) {
-          pParentNode->pChildren[3] = pNewNode;
-          return 1;
-        }
-        if (!pParentNode->pChildren[4]) {
-          pParentNode->pChildren[4] = pNewNode;
-          return 1;
-        }
-        if (!pParentNode->pChildren[5]) {
-          pParentNode->pChildren[5] = pNewNode;
-          return 1;
-        }
-        if (!pParentNode->pChildren[6]) {
-          pParentNode->pChildren[6] = pNewNode;
-          return 1;
-        }
-        if (!pParentNode->pChildren[7]) {
-          pParentNode->pChildren[7] = pNewNode;
-        }
+      if (nEdgeCost < pNode->nGCost) {
+        pNode->pParent = pParentNode;
+        pNode->nGCost = nEdgeCost;
+        pNode->nFCost = nEdgeCost + pNode->nHCost;
       }
+
+      return TRUE;
     }
 
-    return 1;
+    pNode = DRLGPATH_FindNodeInClosedList(nOpenList, tNeighbor);
+    if (pNode) {
+      if (!pParentNode->pChildren[0]) {
+        pParentNode->pChildren[0] = pNode;
+      } else if (!pParentNode->pChildren[1]) {
+        pParentNode->pChildren[1] = pNode;
+      } else if (!pParentNode->pChildren[2]) {
+        pParentNode->pChildren[2] = pNode;
+      } else if (!pParentNode->pChildren[3]) {
+        pParentNode->pChildren[3] = pNode;
+      } else if (!pParentNode->pChildren[4]) {
+        pParentNode->pChildren[4] = pNode;
+      } else if (!pParentNode->pChildren[5]) {
+        pParentNode->pChildren[5] = pNode;
+      } else if (!pParentNode->pChildren[6]) {
+        pParentNode->pChildren[6] = pNode;
+      } else if (!pParentNode->pChildren[7]) {
+        pParentNode->pChildren[7] = pNode;
+      }
+
+      if (nEdgeCost < pNode->nGCost) {
+        pNode->nFCost = pNode->nHCost + nEdgeCost;
+        pNode->pParent = pParentNode;
+        pNode->nGCost = nEdgeCost;
+        DRLGPATH_PropagateNodeCosts(pNode, nOpenList);
+      }
+
+      return TRUE;
+    }
+
+    pNode = DRLGPATH_AllocPathNode(nOpenList);
+    if (!pNode) {
+      return FALSE;
+    }
+
+    pNode->pParent = pParentNode;
+    pNode->nGCost = nEdgeCost;
+    pNode->nHCost = DRLGPATH_GetSimpleDistancePacked2(tNeighbor, tTarget);
+    pNode->tPoint = tNeighbor;
+    pNode->nFCost = pNode->nHCost + nEdgeCost;
+    DRLGPATH_InsertNodeSorted(nOpenList, pNode);
+    if (!pParentNode->pChildren[0]) {
+      pParentNode->pChildren[0] = pNode;
+    } else if (!pParentNode->pChildren[1]) {
+      pParentNode->pChildren[1] = pNode;
+    } else if (!pParentNode->pChildren[2]) {
+      pParentNode->pChildren[2] = pNode;
+    } else if (!pParentNode->pChildren[3]) {
+      pParentNode->pChildren[3] = pNode;
+    } else if (!pParentNode->pChildren[4]) {
+      pParentNode->pChildren[4] = pNode;
+    } else if (!pParentNode->pChildren[5]) {
+      pParentNode->pChildren[5] = pNode;
+    } else if (!pParentNode->pChildren[6]) {
+      pParentNode->pChildren[6] = pNode;
+    } else if (!pParentNode->pChildren[7]) {
+      pParentNode->pChildren[7] = pNode;
+    }
+
+    return TRUE;
 }
 
 // Already documented: "Expands all 8 directional neighbors of a node in the A* grid search. For each neighbor (diagonal and cardinal), checks collision and calls TryExpandNeighborNode. Called by PathTypeFunc_01."
-static BOOL __stdcall DRLGPATH_ExpandAllNeighbors(D2DrlgPathNodeStrc * pCurNode, D2DrlgPathSearchCtxStrc * pOpenList, uint32_t nPackedTarget, D2PathTypeArg * pPathTypeArg) {
-    BOOL nExpandResult2;
-    eCollisionFlags eCollisionFlag;
-    int32_t iVar2 = pPathTypeArg->nCollisionMask;
+static BOOL __stdcall DRLGPATH_ExpandAllNeighbors(D2DrlgPathNodeStrc * pCurNode, D2DrlgPathSearchCtxStrc * pOpenList, D2PathPointStrc tTarget, D2PathTypeArg * pPathTypeArg) {
     D2RoomStrc* pRoom = pPathTypeArg->pRoom;
-    int32_t nUnitWidth = pPathTypeArg->nCollisionPattern;
-    uint32_t nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)(pCurNode->tPoint.nY - 1) << 16 | (uint32_t)(uint16_t)(pCurNode->tPoint.nX - 1));
-    int32_t iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)(pCurNode->tPoint.nX - 1), (uint32_t)(uint16_t)(pCurNode->tPoint.nY - 1), nUnitWidth, iVar2);
-    if (!iVar1) {
-      int32_t bExpandOk;
-      bExpandOk = DRLGPATH_TryExpandNeighborNode(pOpenList, nPackedNeighbor, nPackedTarget, pCurNode);
-      if (!bExpandOk) {
-        return 0;
-      }
+    const int32_t nCollisionPattern = pPathTypeArg->nCollisionPattern;
+    const int32_t nCollisionMask = pPathTypeArg->nCollisionMask;
+    D2PathPointStrc tNeighbor;
+
+    tNeighbor.nX = pCurNode->tPoint.nX - 1;
+    tNeighbor.nY = pCurNode->tPoint.nY - 1;
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, tNeighbor.nX, tNeighbor.nY, nCollisionPattern, nCollisionMask) && !DRLGPATH_TryExpandNeighborNode(pOpenList, tNeighbor, tTarget, pCurNode)) {
+      return FALSE;
     }
 
-    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)(pCurNode->tPoint.nY + 1) << 16 | (uint32_t)(uint16_t)(pCurNode->tPoint.nX - 1));
-    iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)(pCurNode->tPoint.nX - 1), (uint32_t)(uint16_t)(pCurNode->tPoint.nY + 1), nUnitWidth, iVar2);
-    if (!iVar1) {
-      nExpandResult2 = DRLGPATH_TryExpandNeighborNode(pOpenList, nPackedNeighbor, nPackedTarget, pCurNode);
-      if (!nExpandResult2) {
-        return 0;
-      }
+    tNeighbor.nX = pCurNode->tPoint.nX - 1;
+    tNeighbor.nY = pCurNode->tPoint.nY + 1;
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, tNeighbor.nX, tNeighbor.nY, nCollisionPattern, nCollisionMask) && !DRLGPATH_TryExpandNeighborNode(pOpenList, tNeighbor, tTarget, pCurNode)) {
+      return FALSE;
     }
 
-    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)(pCurNode->tPoint.nY - 1) << 16 | (uint32_t)(uint16_t)(pCurNode->tPoint.nX + 1));
-    iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)(pCurNode->tPoint.nX + 1), (uint32_t)(uint16_t)(pCurNode->tPoint.nY - 1), nUnitWidth, iVar2);
-    if (!iVar1) {
-      nExpandResult2 = DRLGPATH_TryExpandNeighborNode(pOpenList, nPackedNeighbor, nPackedTarget, pCurNode);
-      if (!nExpandResult2) {
-        return 0;
-      }
+    tNeighbor.nX = pCurNode->tPoint.nX + 1;
+    tNeighbor.nY = pCurNode->tPoint.nY - 1;
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, tNeighbor.nX, tNeighbor.nY, nCollisionPattern, nCollisionMask) && !DRLGPATH_TryExpandNeighborNode(pOpenList, tNeighbor, tTarget, pCurNode)) {
+      return FALSE;
     }
 
-    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)(pCurNode->tPoint.nY + 1) << 16 | (uint32_t)(uint16_t)(pCurNode->tPoint.nX + 1));
-    iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)(pCurNode->tPoint.nX + 1), (uint32_t)(uint16_t)(pCurNode->tPoint.nY + 1), nUnitWidth, iVar2);
-    if (!iVar1) {
-      nExpandResult2 = DRLGPATH_TryExpandNeighborNode(pOpenList, nPackedNeighbor, nPackedTarget, pCurNode);
-      if (!nExpandResult2) {
-        return 0;
-      }
+    tNeighbor.nX = pCurNode->tPoint.nX + 1;
+    tNeighbor.nY = pCurNode->tPoint.nY + 1;
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, tNeighbor.nX, tNeighbor.nY, nCollisionPattern, nCollisionMask) && !DRLGPATH_TryExpandNeighborNode(pOpenList, tNeighbor, tTarget, pCurNode)) {
+      return FALSE;
     }
 
-    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)pCurNode->tPoint.nY << 16 | (uint32_t)(uint16_t)(pCurNode->tPoint.nX - 1));
-    iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)(pCurNode->tPoint.nX - 1), (uint32_t)pCurNode->tPoint.nY, nUnitWidth, iVar2);
-    if (!iVar1) {
-      nExpandResult2 = DRLGPATH_TryExpandNeighborNode(pOpenList, nPackedNeighbor, nPackedTarget, pCurNode);
-      if (!nExpandResult2) {
-        return 0;
-      }
+    tNeighbor.nX = pCurNode->tPoint.nX - 1;
+    tNeighbor.nY = pCurNode->tPoint.nY;
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, tNeighbor.nX, tNeighbor.nY, nCollisionPattern, nCollisionMask) && !DRLGPATH_TryExpandNeighborNode(pOpenList, tNeighbor, tTarget, pCurNode)) {
+      return FALSE;
     }
 
-    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)(pCurNode->tPoint.nY - 1) << 16 | (uint32_t)(uint16_t)pCurNode->tPoint.nX);
-    iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)pCurNode->tPoint.nX, (uint32_t)(uint16_t)(pCurNode->tPoint.nY - 1), nUnitWidth, iVar2);
-    if (!iVar1) {
-      nExpandResult2 = DRLGPATH_TryExpandNeighborNode(pOpenList, nPackedNeighbor, nPackedTarget, pCurNode);
-      if (!nExpandResult2) {
-        return 0;
-      }
+    tNeighbor.nX = pCurNode->tPoint.nX;
+    tNeighbor.nY = pCurNode->tPoint.nY - 1;
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, tNeighbor.nX, tNeighbor.nY, nCollisionPattern, nCollisionMask) && !DRLGPATH_TryExpandNeighborNode(pOpenList, tNeighbor, tTarget, pCurNode)) {
+      return FALSE;
     }
 
-    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)pCurNode->tPoint.nY << 16 | (uint32_t)(uint16_t)(pCurNode->tPoint.nX + 1));
-    iVar1 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)(uint16_t)(pCurNode->tPoint.nX + 1), (uint32_t)pCurNode->tPoint.nY, nUnitWidth, iVar2);
-    if (!iVar1) {
-      nExpandResult2 = DRLGPATH_TryExpandNeighborNode(pOpenList, nPackedNeighbor, nPackedTarget, pCurNode);
-      if (!nExpandResult2) {
-        return 0;
-      }
+    tNeighbor.nX = pCurNode->tPoint.nX + 1;
+    tNeighbor.nY = pCurNode->tPoint.nY;
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, tNeighbor.nX, tNeighbor.nY, nCollisionPattern, nCollisionMask) && !DRLGPATH_TryExpandNeighborNode(pOpenList, tNeighbor, tTarget, pCurNode)) {
+      return FALSE;
     }
 
-    nPackedNeighbor = (uint32_t)((uint32_t)(uint16_t)(pCurNode->tPoint.nY + 1) << 16 | (uint32_t)(uint16_t)pCurNode->tPoint.nX);
-    iVar2 = Collision::CheckCollision_BlockPlayer_Type(pRoom, (uint32_t)pCurNode->tPoint.nX, (uint32_t)(uint16_t)(pCurNode->tPoint.nY + 1), nUnitWidth, iVar2);
-    if (iVar2) {
-      return 1;
+    tNeighbor.nX = pCurNode->tPoint.nX;
+    tNeighbor.nY = pCurNode->tPoint.nY + 1;
+    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, tNeighbor.nX, tNeighbor.nY, nCollisionPattern, nCollisionMask) && !DRLGPATH_TryExpandNeighborNode(pOpenList, tNeighbor, tTarget, pCurNode)) {
+      return FALSE;
     }
 
-    nExpandResult2 = DRLGPATH_TryExpandNeighborNode(pOpenList, nPackedNeighbor, nPackedTarget, pCurNode);
-    if (nExpandResult2) {
-      return 1;
-    }
-
-    return 0;
+    return TRUE;
 }
 
 // Extracts a path from the A* grid search result by walking parent pointers. Similar to ExtractPathFromResult but used by the grid-based A* (PathTypeFunc_01). Returns the number of waypoints (max 77).
@@ -1211,80 +1151,48 @@ static int32_t DRLGPATH_CheckSurroundingCollisions(D2PathTypeArg * pPathTypeArg)
 // Fallback A* used when the greedy directional search does not reach the destination and the squared distance is under 0x145. The whole search state is ONE 0x32EC-byte frame object whose base is handed to every helper, which then reach the rest by byte offset: DRLGPATH_AllocPathNode takes the pool count at base+0x2FC4 and node n at base+0x404+n*0x38; DRLGPATH_InsertNodeSorted and PopBestNodeFromOpenList use the closed buckets at base+0x200 and the sorted head at base+0x400; DRLGPATH_PropagateNodeCosts uses the queue at base+0x2FC8 and its count at base+0x32E8. Split into separate locals the helpers wrote nodes over unrelated stack and read the list head out of garbage, which faulted on every player move long enough to need the A* fallback and on NPC paths.
 // 1.14d mac: 0017d7ec
 int32_t __fastcall PATH_FindPathAStarLocalPool(D2PathTypeArg * pPathTypeArg) {
-    int32_t nExtractResult;
-    D2DrlgPathSearchCtxStrc abyOpenList;
-    int32_t nPathLength;
-    short int nHeuristic;
-    int32_t iVar2 = DRLGPATH_CheckSurroundingCollisions(pPathTypeArg);
-    if (!iVar2) {
+    if (!DRLGPATH_CheckSurroundingCollisions(pPathTypeArg)) {
       return 0;
     }
 
-    D2DrlgPathNodeStrc* pClosestNode = 0;
-    abyOpenList.nPoolCount = 0;
-    abyOpenList.pSortedHead = 0;
-    abyOpenList.nPropagateCount = 0;
+    int32_t nResult = 0;
+    D2DrlgPathSearchCtxStrc tSearchCtx;
+    tSearchCtx.nPoolCount = 0;
+    tSearchCtx.pSortedHead = 0;
+    tSearchCtx.nPropagateCount = 0;
 #if D2_ARCH_X86
-    memset(&abyOpenList, 0, 0x200);
+    memset(&tSearchCtx, 0, 0x200);
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
-    memset(&abyOpenList, 0, sizeof(abyOpenList));
+    memset(&tSearchCtx, 0, sizeof(tSearchCtx));
 #endif
-    memset(abyOpenList.apClosedBuckets, 0, sizeof(abyOpenList.apClosedBuckets));
-    D2PathPointStrc DVar1 = pPathTypeArg->tStartCoord;
-    D2PathPointStrc nStartPacked = pPathTypeArg->tTargetCoord;
-    if (abyOpenList.nPoolCount != 200) {
-      pClosestNode = abyOpenList.aNodePool + abyOpenList.nPoolCount;
-      abyOpenList.nPoolCount++;
-      memset(pClosestNode, 0, sizeof(D2DrlgPathNodeStrc));
-    }
+    memset(tSearchCtx.apClosedBuckets, 0, sizeof(tSearchCtx.apClosedBuckets));
 
-    int32_t nDeltaX = (uint16_t)(uint32_t)d2_bits_of(DVar1) - (uint16_t)(uint32_t)d2_bits_of(nStartPacked);
-    pClosestNode->nGCost = 0;
-    if (nDeltaX < 0) {
-      nDeltaX = -nDeltaX;
-    }
+    const D2PathPointStrc tStartCoord = pPathTypeArg->tStartCoord;
+    const D2PathPointStrc tTargetCoord = pPathTypeArg->tTargetCoord;
+    D2DrlgPathNodeStrc* pStartNode = DRLGPATH_AllocPathNode(&tSearchCtx);
+    pStartNode->nGCost = 0;
+    const uint16_t nHeuristic = DRLGPATH_GetSimpleDistancePacked2(tStartCoord, tTargetCoord);
+    pStartNode->nHCost = nHeuristic;
+    pStartNode->nFCost = nHeuristic;
+    pStartNode->tPoint = tStartCoord;
+    DRLGPATH_InsertNodeSorted(&tSearchCtx, pStartNode);
 
-    int32_t nDeltaY = ((uint32_t)d2_bits_of(DVar1) >> 0x10) - ((uint32_t)d2_bits_of(nStartPacked) >> 0x10);
-    if (nDeltaY < 0) {
-      nDeltaY = -nDeltaY;
-    }
-    if (!(nDeltaX < nDeltaY)) {
-      nHeuristic = (short int)nDeltaY + (short int)nDeltaX * 2;
-    } else {
-      nHeuristic = (short int)nDeltaX + (short int)nDeltaY * 2;
-    }
+    D2DrlgPathNodeStrc* pClosestNode = nullptr;
+    for (D2DrlgPathNodeStrc* pCurNode = DRLGPATH_PopBestNodeFromOpenList(&tSearchCtx); pCurNode; pCurNode = DRLGPATH_PopBestNodeFromOpenList(&tSearchCtx)) {
+      if (!pClosestNode || pCurNode->nHCost < pClosestNode->nHCost || pCurNode->nHCost == pClosestNode->nHCost && (int)pCurNode->nGCost > pClosestNode->nGCost + 5) {
+        pClosestNode = pCurNode;
+      }
 
-    pClosestNode->tPoint = DVar1;
-    pClosestNode->nHCost = nHeuristic;
-    pClosestNode->nFCost = nHeuristic;
-    DRLGPATH_InsertNodeSorted(&abyOpenList, pClosestNode);
-    pClosestNode = 0;
-    D2DrlgPathNodeStrc* pBestNodeOut = DRLGPATH_PopBestNodeFromOpenList(&abyOpenList);
-    if (pBestNodeOut) {
-      BOOL bExpandedAny;
-      do {
-        if (!pClosestNode || pBestNodeOut->nHCost < pClosestNode->nHCost || pBestNodeOut->nHCost == pClosestNode->nHCost && (int)pBestNodeOut->nGCost > pClosestNode->nGCost + 5) {
-          pClosestNode = pBestNodeOut;
-        }
-        if (!pBestNodeOut->nHCost) {
-          break;
-        }
-
-        bExpandedAny = DRLGPATH_ExpandAllNeighbors(pBestNodeOut, &abyOpenList, (uint32_t)d2_bits_of(nStartPacked), pPathTypeArg);
-        if (!bExpandedAny) {
-          break;
-        }
-
-        pBestNodeOut = DRLGPATH_PopBestNodeFromOpenList(&abyOpenList);
-      } while (pBestNodeOut);
-
-      if (pClosestNode) {
-        nExtractResult = DRLGPATH_ExtractPathFromResult2(pPathTypeArg, pClosestNode);
-        return nExtractResult;
+      if (!pCurNode->nHCost || !DRLGPATH_ExpandAllNeighbors(pCurNode, &tSearchCtx, tTargetCoord, pPathTypeArg)) {
+        break;
       }
     }
 
-    return 0;
+    if (pClosestNode) {
+      nResult = DRLGPATH_ExtractPathFromResult2(pPathTypeArg, pClosestNode);
+    }
+
+    return nResult;
 }
 
 static void * keep_0067aea0 = (0 ? (DRLGPATH_AddNodeToClosedListInline(*(D2DrlgPathSearchCtxStrc * *)0, *(D2DrlgPathNodeStrc * *)0), (void *)0) : (void *)0);

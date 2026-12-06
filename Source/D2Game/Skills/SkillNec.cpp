@@ -1798,122 +1798,103 @@ static int32_t SKILLNEC_AddHitpoints(D2UnitStrc * pUnit, int32_t nHpAmount) {
 // Item/skill event handler (__fastcall) implementing a Thorns-style reflect aura with conditional life steal. Validates pTarget/pUnit (must be PLAYER or MONSTER, alive) and an incoming-damage param (>0). Looks up the skill's auratargetstate; only fires if pUnit carries that aura state. Computes reflected physical damage as a percent (D2ApplyPercent) of the incoming damage using a skill calc index chosen by whether owner is merc/player and target is player, then applies it to the target via DAMAGE_ApplyDamageToUnit + SERVER_GetHitCalculation. For a specific monster class (0x122, neutral alignment) it also steals a portion of dealt damage back as hitpoints to the owner and/or pUnit (SKILLNEC_AddHitpoints) and plays overlay 0x97. Returns TRUE if processed, FALSE on validation failure.
 // 1.14d mac: 00266886
 BOOL __fastcall ITEMEVENT_AuraThornsWithLifeSteal(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2UnitStrc* pOwnerUnit;
-    uint32_t nMercTypeId;
-    int32_t nThornsCalc;
-    D2MonStatsTxt* pMonData;
-    int nThornsOrCalcIdx;
-    int32_t nHealAmt;
-    uint8_t byLifeStealPctMon;
-    D2DamageStrc sDamage;
-    if (!pTarget || !pUnit || pUnit->eUnitType != UNIT_PLAYER && pUnit->eUnitType != UNIT_MONSTER) {
+    if (!pTarget || !pUnit) {
+      return 0;
+    }
+    if (pUnit->eUnitType != UNIT_PLAYER && pUnit->eUnitType != UNIT_MONSTER) {
+      return 0;
+    }
+    if (UNIT::SUnit::CheckForModeZeroDeath(pUnit) || !pDamage || pDamage->dwPhysDamage <= 0) {
       return 0;
     }
 
-    BOOL bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
-    if (bIsDead || !pDamage) {
-      return 0;
-    }
-    if (pDamage->dwPhysDamage <= 0) {
-      return 0;
-    }
-
+    int32_t nLevel = nSkillLvl;
     D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
-    if (nSkillLvl < 0) {
-      nSkillLvl = 1;
+    if (nLevel < 0) {
+      nLevel = 1;
+    }
+    if (pSkillTxt->auratargetstate < 0 || pSkillTxt->auratargetstate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize || !D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, pSkillTxt->auratargetstate)) {
+      return 0;
     }
 
-    short int wAuraTargetState = pSkillTxt->auratargetstate;
-    if (wAuraTargetState >= 0 && (int)wAuraTargetState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-      D2StatListExStrc* pStatList;
-      bIsDead = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)wAuraTargetState);
-      if (bIsDead) {
-        pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->auratargetstate);
-        if (pStatList) {
-          nMercTypeId = D2Common::Stats::StatsEx::GetOwnerGUID(pStatList);
-          pOwnerUnit = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Stats::StatsEx::GetOwnerType(pStatList), nMercTypeId);
-          if (pUnit->eUnitType == UNIT_PLAYER || (nMercTypeId = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit) , nMercTypeId != 0)) {
-            if (pTarget->eUnitType == UNIT_PLAYER) {
-              nThornsOrCalcIdx = pSkillTxt->calc[1];
-            } else {
-              nThornsOrCalcIdx = pSkillTxt->calc[2];
-            }
-          } else {
-            nThornsOrCalcIdx = pSkillTxt->calc[0];
-          }
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, pSkillTxt->auratargetstate);
+    if (!pStatList) {
+      return 0;
+    }
 
-          nThornsCalc = D2Common::Skills::D2GetSkillCalc(pOwnerUnit, nThornsOrCalcIdx, eSkill, nSkillLvl);
-          memset(&sDamage, 0, sizeof(sDamage));
-          sDamage.dwPhysDamage = D2Common::DATATBLS::DataTbls::D2ApplyPercent(pDamage->dwPhysDamage, nThornsCalc, 100);
-          sDamage.wResultFlags = sDamage.wResultFlags | pSkillTxt->ResultFlags | 0x20U;
-          sDamage.dwHitFlags |= pSkillTxt->HitFlags;
-          sDamage.dwHitClass = pSkillTxt->HitClass;
-          UNIT::SUnitDmg::DAMAGE_ApplyDamageToUnit(pGame, pTarget, pUnit, 1, &sDamage);
-          UNIT::SUnitDmg::SERVER_GetHitCalculation(pGame, pTarget, pUnit, &sDamage);
-          if (!(pTarget->eUnitType == UNIT_MONSTER && pTarget->nClassId == 0x122)) {
-            return 1;
-          }
+    D2UnitStrc* pStateOwner = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Stats::StatsEx::GetOwnerType(pStatList), D2Common::Stats::StatsEx::GetOwnerGUID(pStatList));
+    int32_t nDamagePercent;
+    if (pUnit->eUnitType == UNIT_PLAYER || D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit)) {
+      if (pTarget->eUnitType == UNIT_PLAYER) {
+        nDamagePercent = D2Common::Skills::D2GetSkillCalc(pStateOwner, pSkillTxt->calc[1], eSkill, nLevel);
+      } else {
+        nDamagePercent = D2Common::Skills::D2GetSkillCalc(pStateOwner, pSkillTxt->calc[2], eSkill, nLevel);
+      }
+    } else {
+      nDamagePercent = D2Common::Skills::D2GetSkillCalc(pStateOwner, pSkillTxt->calc[0], eSkill, nLevel);
+    }
 
-          byLifeStealPctMon = 100;
-          pMonData = ITEMS::ItemMode::GetMonsterData(pTarget);
-          if (!pMonData) {
-            return 1;
-          }
+    D2DamageStrc sDamage;
+    memset(&sDamage, 0, sizeof(sDamage));
+    sDamage.dwPhysDamage = D2Common::DATATBLS::DataTbls::D2ApplyPercent(pDamage->dwPhysDamage, nDamagePercent, 100);
+    sDamage.wResultFlags |= pSkillTxt->ResultFlags | 0x20;
+    sDamage.dwHitFlags |= pSkillTxt->HitFlags;
+    sDamage.dwHitClass = pSkillTxt->HitClass;
+    UNIT::SUnitDmg::DAMAGE_ApplyDamageToUnit(pGame, pTarget, pUnit, 1, &sDamage);
+    UNIT::SUnitDmg::SERVER_GetHitCalculation(pGame, pTarget, pUnit, &sDamage);
+    if (GetTypeInline(pTarget) != UNIT_MONSTER || pTarget->nClassId != 0x122) {
+      return 1;
+    }
 
-          byLifeStealPctMon = pMonData->aDrain[pGame->nDifficulty];
-          if (byLifeStealPctMon <= 0) {
-            return 1;
-          }
+    uint8_t nDrain = 100;
+    if (pTarget->eUnitType == UNIT_MONSTER) {
+      D2MonStatsTxt* pMonStatsTxt = ITEMS::ItemMode::GetMonsterData(pTarget);
+      if (!pMonStatsTxt) {
+        return 1;
+      }
 
-          nThornsCalc = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pTarget);
-          if (nThornsCalc) {
-            return 1;
-          }
-
-          nThornsOrCalcIdx = sDamage.dwPhysDamage;
-          if (byLifeStealPctMon != 100) {
-            nThornsOrCalcIdx = D2Common::DATATBLS::DataTbls::D2ApplyPercent(sDamage.dwPhysDamage, (uint32_t)byLifeStealPctMon, 100);
-          }
-
-          pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
-          if (!(!pOwnerUnit || (bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pOwnerUnit) , !bIsDead))) {
-            return 1;
-          }
-
-          bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
-          if (bIsDead) {
-            return 1;
-          }
-
-          nThornsCalc = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nThornsOrCalcIdx, 0x14, 100);
-          if (nThornsCalc <= 0) {
-            return 1;
-          }
-          if (pOwnerUnit) {
-            nHealAmt = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nThornsCalc, 0x32, 100);
-            nHealAmt = SKILLNEC_AddHitpoints(pOwnerUnit, nHealAmt);
-            nThornsCalc -= nHealAmt;
-          }
-
-          nHealAmt = SKILLNEC_AddHitpoints(pUnit, nThornsCalc);
-          if (pOwnerUnit && nThornsCalc - nHealAmt > 0) {
-            SKILLNEC_AddHitpoints(pOwnerUnit, nThornsCalc - nHealAmt);
-          }
-
-          D2Common::Units::SetOverlay(pUnit, 0x97, 0);
-          if (pOwnerUnit) {
-            D2Common::Units::SetOverlay(pOwnerUnit, 0x97, 0);
-          }
-
-          return 1;
-        }
+      nDrain = pMonStatsTxt->aDrain[pGame->nDifficulty];
+      if (nDrain <= 0) {
+        return 1;
       }
     }
 
-    return 0;
+    if (D2Common::Stats::StatsEx::STATSEX_GetAlignment(pTarget)) {
+      return 1;
+    }
+
+    int32_t nBaseDamage = sDamage.dwPhysDamage;
+    if (nDrain != 100) {
+      nBaseDamage = D2Common::DATATBLS::DataTbls::D2ApplyPercent(sDamage.dwPhysDamage, nDrain, 100);
+    }
+
+    D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
+    if (pOwner && UNIT::SUnit::CheckForModeZeroDeath(pOwner) || UNIT::SUnit::CheckForModeZeroDeath(pUnit)) {
+      return 1;
+    }
+
+    int32_t nLifeSteal = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nBaseDamage, 20, 100);
+    if (nLifeSteal <= 0) {
+      return 1;
+    }
+    if (pOwner) {
+      nLifeSteal -= SKILLNEC_AddHitpoints(pOwner, D2Common::DATATBLS::DataTbls::D2ApplyPercent(nLifeSteal, 50, 100));
+    }
+
+    nLifeSteal -= SKILLNEC_AddHitpoints(pUnit, nLifeSteal);
+    if (pOwner && nLifeSteal > 0) {
+      SKILLNEC_AddHitpoints(pOwner, nLifeSteal);
+    }
+
+    D2Common::Units::SetOverlay(pUnit, 0x97, 0);
+    if (pOwner) {
+      D2Common::Units::SetOverlay(pOwner, 0x97, 0);
+    }
+
+    return 1;
 }
 
 // Item-event callback for aura-based healing (e.g. Necromancer Life Tap). Given a target unit, looks up the aura's target state on pUnit to find the caster's stat list, computes heal amount via the skill's calc[0] expression scaled by a percentage from pParam, clamps result to [1, maxHP], and writes it back via STATLIST_SetUnitStat UNITSTAT_hitpoints. Also plays the skill's prgoverlay effect on the target. Returns TRUE if heal was applied.

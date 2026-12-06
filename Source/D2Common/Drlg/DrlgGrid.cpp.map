@@ -388,48 +388,6 @@
       ]
     },
     {
-      "name": "DRLGGRID_FloodFillGridCoords",
-      "address": "0066c3d0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0066c3d0"
-        }
-      ],
-      "namespace": "D2Common::Drlg::DrlgGrid",
-      "calledFunctions": [
-        "DRLGGRID_FloodFillGridCoords",
-        "DRLGCOORDS_IsPointInside",
-        "GetGridFlags",
-        "AlterGridFlag",
-        "DRLGGRID_IsGridValid"
-      ],
-      "usedTypes": [
-        "D2DrlgCoordIndexCtxStrc",
-        "D2DrlgCoordsStrc",
-        "uint32_t"
-      ],
-      "dh": "ff01078b",
-      "paramStorage": [
-        [
-          "pFloodFillContext",
-          "ECX:4"
-        ],
-        [
-          "nX",
-          "EDX:4"
-        ],
-        [
-          "nY",
-          "Stack[0x4]:4"
-        ],
-        [
-          "nDirection",
-          "Stack[0x8]:4"
-        ]
-      ]
-    },
-    {
       "name": "OverwriteFlag",
       "address": "0067c420",
       "lines": [

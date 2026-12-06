@@ -673,14 +673,14 @@ D2UnitStrc * __fastcall PLRMODES_CreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc 
     int nExperience = D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(GAME::Clients::GetExperienceLoss(pClient), 75, 100);
     GAME::Clients::SetExperienceLoss(pClient, 0);
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pCorpse, UNITSTAT_experience, nExperience, 0);
-    D2Common::INVENTORY::Inventory::INVENTORY_AddCorpse(pInventory, pCorpse->nUnitGUID, 0, UNIT_MONSTER);
+    D2Common::INVENTORY::Inventory::INVENTORY_AddCorpse(pInventory, GetGUIDInline(pCorpse), 0, UNIT_MONSTER);
     D2InventoryStrc* pCorpseInventory = pCorpse->pInventory;
-    if (pCorpse->nUnitGUID == pUnit->nUnitGUID) {
+    if (GetGUIDInline(pCorpse) == GetGUIDInline(pUnit)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31a);
       exit(-1);
     }
 
-    D2Common::INVENTORY::Inventory::INVENTORY_SetOwnerGUID(pCorpseInventory, pUnit->nUnitGUID);
+    D2Common::INVENTORY::Inventory::INVENTORY_SetOwnerGUID(pCorpseInventory, GetGUIDInline(pUnit));
     // -1 is the cursor item, then every body location.
     for (int nBodyLoc = -1; nBodyLoc < 0xd; nBodyLoc++) {
       D2UnitStrc* pItem;
@@ -766,7 +766,7 @@ D2UnitStrc * __fastcall PLRMODES_CreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc 
 
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
     SERVERUNIT_GoldAmmountForDeadBody(pGame, pUnit, pCorpse, nGold, 1);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender(pGame, pUnit->nUnitGUID, pCorpse->nUnitGUID, true);
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender(pGame, GetGUIDInline(pUnit), GetGUIDInline(pCorpse), true);
     return pCorpse;
 }
 

@@ -304,31 +304,6 @@
       ]
     },
     {
-      "name": "STRING_GetWideStringLength",
-      "address": "00526800",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00526800"
-        }
-      ],
-      "namespace": "D2Lang::Unicode::UNISYS",
-      "calledFunctions": [
-        "STRING_GetWideStringLength"
-      ],
-      "usedTypes": [
-        "WCHAR",
-        "int32_t"
-      ],
-      "dh": "562fb054",
-      "paramStorage": [
-        [
-          "wszString",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
       "name": "UNICODE_FindSubstringNoCase",
       "address": "00526820",
       "lines": [

@@ -251,14 +251,6 @@ static void __stdcall CLIENT_SetAnimModeAndMoveToCurrentPos(D2UnitStrc * pUnit, 
 // Client-side reaction handler invoked when a unit stat changes; dwStatIdAndSubIndex packs the stat id (high 16 bits, eD2UnitStat) and a sub-index (low 16 bits), nValue is the new value. Dispatches on stat id: item_lightradius/item_lightcolor update the unit's rendered light; item_nonclassskill/item_singleskill add or remove a granted skill on a player (AddSkill when newly granted and class-eligible, SKILL_RemoveSkillCallback when value drops to 0 and skill level is gone); item_charged_skill adds/removes a charged item skill (decoding charge level/max from the sub-index and item charge count, gated on the item owner matching the player). All other stats are no-ops here. Player/UI-side only.
 // @sourcefile .\UNIT\Player.cpp
 void __fastcall CLIENT_OnStatChanged(uint32_t dwUnused, D2UnitStrc * pUnit, D2UnitStrc * pItem, uint32_t dwStatIdAndSubIndex, uint32_t dwUnused2, int32_t nValue) {
-    D2SkillStrc* pSkill;
-    D2SkillsTxt* pSkillsTxt;
-    uint32_t nChargeCount;
-    D2UnitStrc* pOwner;
-    uint32_t nChargeMax;
-    eD2Skills eSkill;
-    int nSkillIdOrLevel;
-    int32_t nItemGUID;
     if (!pUnit) {
       return;
     }
@@ -267,273 +259,44 @@ void __fastcall CLIENT_OnStatChanged(uint32_t dwUnused, D2UnitStrc * pUnit, D2Un
     switch (eUnitStat) {
       case UNITSTAT_item_lightradius:
         Engine::CLIENT_UpdateUnitLightRadius(pUnit, nValue);
-      return;
+        break;
       case UNITSTAT_item_lightcolor:
         Engine::CLIENT_SetUnitLightColor(pUnit, nValue);
-      return;
-      case UNITSTAT_item_req_percent:
-
-      case UNITSTAT_item_levelreq:
-
-      case UNITSTAT_item_fasterattackrate:
-
-      case UNITSTAT_item_levelreqpct:
-
-      case UNITSTAT_lastblockframe:
-
-      case UNITSTAT_item_fastermovevelocity:
-
-      case UNITSTAT_state:
-
-      case UNITSTAT_item_fastergethitrate:
-
-      case UNITSTAT_monster_playercount:
-
-      case UNITSTAT_skill_poison_override_length:
-
-      case UNITSTAT_item_fasterblockrate:
-
-      case UNITSTAT_skill_bypass_undead:
-
-      case UNITSTAT_skill_bypass_demons:
-
-      case UNITSTAT_item_fastercastrate:
-
-      case UNITSTAT_skill_bypass_beasts:
-
-      case UNITSTAT_item_restinpeace:
-
-      case UNITSTAT_curse_resistance:
-
-      case UNITSTAT_item_poisonlengthresist:
-
-      case UNITSTAT_item_normaldamage:
-
-      case UNITSTAT_item_howl:
-
-      case UNITSTAT_item_stupidity:
-
-      case UNITSTAT_item_damagetomana:
-
-      case UNITSTAT_item_ignoretargetac:
-
-      case UNITSTAT_item_fractionaltargetac:
-
-      case UNITSTAT_item_preventheal:
-
-      case UNITSTAT_item_halffreezeduration:
-
-      case UNITSTAT_item_tohit_percent:
-
-      case UNITSTAT_item_damagetargetac:
-
-      case UNITSTAT_item_demondamage_percent:
-
-      case UNITSTAT_item_undeaddamage_percent:
-
-      case UNITSTAT_item_demon_tohit:
-
-      case UNITSTAT_item_undead_tohit:
-
-      case UNITSTAT_item_throwable:
-
-      case UNITSTAT_item_elemskill:
-
-      case UNITSTAT_item_allskills:
-
-      case UNITSTAT_item_attackertakeslightdamage:
-
-      case UNITSTAT_ironmaiden_level:
-
-      case UNITSTAT_lifetap_level:
-
-      case UNITSTAT_thorns_percent:
-
-      case UNITSTAT_bonearmor:
-
-      case UNITSTAT_bonearmormax:
-
-      case UNITSTAT_item_freeze:
-
-      case UNITSTAT_item_openwounds:
-
-      case UNITSTAT_item_crushingblow:
-
-      case UNITSTAT_item_kickdamage:
-
-      case UNITSTAT_item_manaafterkill:
-
-      case UNITSTAT_item_healafterdemonkill:
-
-      case UNITSTAT_item_extrablood:
-
-      case UNITSTAT_item_deadlystrike:
-
-      case UNITSTAT_item_absorbfire_percent:
-
-      case UNITSTAT_item_absorbfire:
-
-      case UNITSTAT_item_absorblight_percent:
-
-      case UNITSTAT_item_absorblight:
-
-      case UNITSTAT_item_absorbmagic_percent:
-
-      case UNITSTAT_item_absorbmagic:
-
-      case UNITSTAT_item_absorbcold_percent:
-
-      case UNITSTAT_item_absorbcold:
-
-      case UNITSTAT_item_slow:
-
-      case UNITSTAT_item_aura:
-
-      case UNITSTAT_item_indesctructible:
-
-      case UNITSTAT_item_cannotbefrozen:
-
-      case UNITSTAT_item_staminadrainpct:
-
-      case UNITSTAT_item_reanimate:
-
-      case UNITSTAT_item_pierce:
-
-      case UNITSTAT_item_magicarrow:
-
-      case UNITSTAT_item_explosivearrow:
-
-      case UNITSTAT_item_throw_mindamage:
-
-      case UNITSTAT_item_throw_maxdamage:
-
-      case UNITSTAT_skill_handofathena:
-
-      case UNITSTAT_skill_staminapercent:
-
-      case UNITSTAT_skill_passive_staminapercent:
-
-      case UNITSTAT_skill_concentration:
-
-      case UNITSTAT_skill_enchant:
-
-      case UNITSTAT_skill_pierce:
-
-      case UNITSTAT_skill_conviction:
-
-      case UNITSTAT_skill_chillingarmor:
-
-      case UNITSTAT_skill_frenzy:
-
-      case UNITSTAT_skill_decrepify:
-
-      case UNITSTAT_skill_armor_percent:
-
-      case UNITSTAT_alignment:
-
-      case UNITSTAT_target0:
-
-      case UNITSTAT_target1:
-
-      case UNITSTAT_goldlost:
-
-      case UNITSTAT_conversion_level:
-
-      case UNITSTAT_conversion_maxhp:
-
-      case UNITSTAT_unit_dooverlay:
-
-      case UNITSTAT_attack_vs_montype:
-
-      case UNITSTAT_damage_vs_montype:
-
-      case UNITSTAT_fade:
-
-      case UNITSTAT_armor_override_percent:
-
-      case UNITSTAT_unused183:
-
-      case UNITSTAT_unused184:
-
-      case UNITSTAT_unused185:
-
-      case UNITSTAT_unused186:
-
-      case UNITSTAT_unused187:
-
-      case UNITSTAT_item_addskill_tab:
-
-      case UNITSTAT_unused189:
-
-      case UNITSTAT_unused190:
-
-      case UNITSTAT_unused191:
-
-      case UNITSTAT_unused192:
-
-      case UNITSTAT_unused193:
-
-      case UNITSTAT_item_numsockets:
-
-      case UNITSTAT_item_skillonattack:
-
-      case UNITSTAT_item_skillonkill:
-
-      case UNITSTAT_item_skillondeath:
-
-      case UNITSTAT_item_skillonhit:
-
-      case UNITSTAT_item_skillonlevelup:
-
-      case UNITSTAT_unused200:
-
-      case UNITSTAT_item_skillongethit:
-
-      case UNITSTAT_unused202:
-
-      case UNITSTAT_unused203:
         break;
       case UNITSTAT_item_nonclassskill:
 
       case UNITSTAT_item_singleskill:
-        if (pUnit->eUnitType == UNIT_PLAYER) {
-          eSkill = (uint16_t)dwStatIdAndSubIndex;
-          pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
+        if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
+          int nSkillId = (uint16_t)dwStatIdAndSubIndex;
+          D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, nSkillId, -1);
           if (!nValue) {
-            if (pSkill) {
-              nSkillIdOrLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
-              if (nSkillIdOrLevel <= 0) {
-                D2Common::Skills::SKILL_RemoveSkillCallback(pUnit, eSkill, ".\\UNIT\\Player.cpp", 0xdd);
-                return;
-              }
+            if (pSkill && D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0) <= 0) {
+              D2Common::Skills::SKILL_RemoveSkillCallback(pUnit, nSkillId, ".\\UNIT\\Player.cpp", 0xdd);
             }
-          } else if (!pSkill && (pSkillsTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill) , eUnitStat == UNITSTAT_item_nonclassskill || pSkillsTxt && (int)pSkillsTxt->charclass == pUnit->nClassId)) {
-            D2Common::Skills::AddSkill(pUnit, eSkill, 0, 0, ".\\UNIT\\Player.cpp", 0xe8);
-            return;
+          } else if (!pSkill) {
+            D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLine((eD2Skills)nSkillId);
+            if (eUnitStat == UNITSTAT_item_nonclassskill || pSkillsTxt && (int)pSkillsTxt->charclass == D2Common::Units::GetClassIdInline(pUnit)) {
+              D2Common::Skills::AddSkill(pUnit, nSkillId, 0, 0, ".\\UNIT\\Player.cpp", 0xe8);
+            }
           }
         }
-      break;
+        break;
       case UNITSTAT_item_charged_skill:
-        if (pUnit->eUnitType == UNIT_PLAYER) {
-          nSkillIdOrLevel = (int)(uint16_t)dwStatIdAndSubIndex >> D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits);
-          nChargeMax = (uint16_t)(D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask & dwStatIdAndSubIndex);
+        if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
+          int nLayer = (uint16_t)dwStatIdAndSubIndex;
+          int nSkillId = nLayer >> D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits;
+          int nSkillLevel = nLayer & D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask;
           if (pItem) {
-            nItemGUID = pItem->nUnitGUID;
-            nChargeCount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, eUnitStat, (uint16_t)dwStatIdAndSubIndex);
-            if (nChargeCount & 0xff) {
-              pOwner = D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pItem, nullptr);
-              if (pOwner == pUnit) {
-                D2Common::Skills::thunk_SKILLS_AddOrRemoveItemSkill(pUnit, nItemGUID, nSkillIdOrLevel, nChargeMax, nChargeCount & 0xff, 0);
-                return;
-              }
+            int nItemGUID = pItem->nUnitGUID;
+            int nCharges = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, eUnitStat, nLayer) & 0xff;
+            if (nCharges > 0 && D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pItem, nullptr) == pUnit) {
+              D2Common::Skills::thunk_SKILLS_AddOrRemoveItemSkill(pUnit, nItemGUID, nSkillId, nSkillLevel, nCharges, 0);
+            } else {
+              D2Common::Skills::thunk_SKILLS_AddOrRemoveItemSkill(pUnit, nItemGUID, nSkillId, nSkillLevel, 0, 1);
             }
-
-            D2Common::Skills::thunk_SKILLS_AddOrRemoveItemSkill(pUnit, nItemGUID, nSkillIdOrLevel, nChargeMax, 0, 1);
           }
         }
-      break;
-      default:
-        return;
+        break;
     }
 }
 
@@ -2619,9 +2382,9 @@ void __fastcall PLAYER_ProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
         D2Common::PATH::Path::PATH_SnapPositionToTile(pDynamicPath);
         D2Common::PATH::DynamicPath::PATH_RestoreVelocityAndPathType(pDynamicPath);
         PlayerMessage(6, pUnit, &tMessage, 1);
-      } else if (pUnit->eUnitType != UNIT_PLAYER || !pUnit->pUnitData.pUnitDataPlayer || !pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId) {
+      } else if (!(D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer ? pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId : 0)) {
         PlayerMessage(7, pUnit, nullptr, 1);
-      } else {
+      } else if (pUnit->eUnitType == UNIT_PLAYER) {
         pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 1;
       }
     }

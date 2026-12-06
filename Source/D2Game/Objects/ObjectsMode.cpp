@@ -2503,9 +2503,9 @@ BOOL __fastcall OBJOP_OperateFunction11(D2ObjectOperateFnArg * pOperation) {
 
 // Server entry-point for a player interacting with a world object. Looks up the object unit by nUnitId/pUId, reads its ObjectsTxt record, and guards against interaction while the player is trading, has interact state set, or is holding a cursor item (except for class 0x10b). Dispatches to OBJECTSOPERATEFN[pTxt->OperateFn] with a fully populated D2ObjectOperateFnArg. Skips classes 0x79, 0x7a, and 0x16. Halts with an unrecoverable error if OperateFn >= 0x65.
 // 1.14d mac: 001ef9ca
-BOOL __fastcall InteractWithObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUnitId, DWORD pUId, int * pTxt) {
+BOOL __fastcall InteractWithObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint16_t nUnitId, DWORD pUId, int * pTxt) {
     *pTxt = 1;
-    D2UnitStrc* pUnit_00 = UNIT::SUnit::FindUnitFromTable(pGame, nUnitId & 0xffff, pUId);
+    D2UnitStrc* pUnit_00 = UNIT::SUnit::FindUnitFromTable(pGame, nUnitId, pUId);
     const int nClassId = !pUnit_00 ? -1 : pUnit_00->nClassId;
     D2ObjectsTxt* pObjTxt = D2Common::Units::GetObjectTxtRecordFromObject(pUnit_00);
     if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {
@@ -3155,89 +3155,73 @@ static uint32_t __stdcall OBJMODE_DispatchOperateFunction(::SGAMEDATA * pGame, u
 // Server-side handler for the 0x44 object-interaction packet (well/Horadric-orifice/quest container). Resolves the player, object and item units by GUID. For nParam==2 sends the 0x58 OpenUI response (result 1) and clears interaction. For nParam==3 it tries to consume an item: special-cases the Horadric Orifice object (classId 0x98) requiring the "tsh " (Horadric Staff) item code, otherwise moves the item to the player's cursor; on success dispatches the object's operate function (or the orifice's Q14_OnStaffUsedInOrifice for A2Q7), sends OpenUI result 5 and schedules the object anim event; on failure sends result 4. Returns 1.
 // @sourcefile .\OBJECTS\ObjMode.cpp
 int __fastcall _x44PacketHandler(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWORD dwObjectGUID, DWORD dwItemGUID, uint16_t nParam) {
-    D2ClientStrc* pClient;
-    uint32_t nItemClassId;
-    D2ItemsTxt* pTxtItem;
-    BOOL bToCursor;
-    uint32_t dwDispatchResult;
-    D2ObjectsTxt* pTxtObjects;
     D2GSPacketSrv0x58 sPacket;
-    D2UnitStrc* pObject;
-    pObject = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, dwObjectGUID);
-    D2UnitStrc* pPlayer;
-    pPlayer = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, dwPlayerGUID);
-    D2UnitStrc* pItem;
-    pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
+    D2UnitStrc* pObject = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, dwObjectGUID);
+    D2UnitStrc* pPlayer = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, dwPlayerGUID);
+    D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
     if (pPlayer) {
-      if (pObject) {
-        pClient = UNIT::SUnit::SUNIT_GetClient(pPlayer, ".\\OBJECTS\\ObjMode.cpp", 0x1135);
-        sPacket.nUnitGUID = dwObjectGUID;
-        sPacket.nPacketId = 'X';
-        switch (nParam) {
-          case 2:
-            {
-              sPacket.nUIType = '\x01';
+      if (!pObject) {
+        return 1;
+      }
+
+      D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pPlayer, ".\\OBJECTS\\ObjMode.cpp", 0x1135);
+      sPacket.nPacketId = 'X';
+      sPacket.nUnitGUID = dwObjectGUID;
+      switch (nParam) {
+        case 2:
+          sPacket.nUIType = 1;
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+          D2Common::Units::ChangeAnimMode(pObject, 0);
+          UNIT::SUnit::ClearInteractInfo(pPlayer);
+          return 1;
+
+        case 3: {
+          D2ItemsTxt* pTxtItem = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(GetClassIdInline(pItem));
+          if (GetClassIdInline(pObject) == 0x98) {
+            if (pTxtItem->dwCode != 0x20747368) {
+              sPacket.nUIType = 4;
               GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
-              D2Common::Units::ChangeAnimMode(pObject, 0);
-              UNIT::SUnit::ClearInteractInfo(pPlayer);
               return 1;
             }
-          case 3:
-            {
-              if (!pItem) {
-                nItemClassId = -1;
-              } else {
-                nItemClassId = pItem->nClassId;
-              }
+          } else if (!ITEMS::ItemMode::ITEMMODE_RemoveItemIfOnCursor(pGame, pPlayer, pItem)) {
+            sPacket.nUIType = 4;
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+            return 1;
+          }
 
-              pTxtItem = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-              if (pObject->nClassId == 0x98) {
-                if (pTxtItem->dwCode == 0x20747368) {
-                  accept_item_and_operate:
-                  sPacket.nUIType = '\x05';
-                  UNIT::SUnit::ClearInteractInfo(pPlayer);
-                  if (pObject->nClassId == 0x98) {
-                    sPacket.nUIState = '\x01';
-                  } else {
-                    dwDispatchResult = OBJMODE_DispatchOperateFunction(pGame, (uint8_t)pTxtItem->bSubType, pPlayer);
-                    sPacket.nUIState = (uint8_t)dwDispatchResult;
-                  }
+          sPacket.nUIType = 5;
+          UNIT::SUnit::ClearInteractInfo(pPlayer);
+          if (pObject->nClassId == 0x98) {
+            sPacket.nUIState = 1;
+          } else {
+            sPacket.nUIState = (uint8_t)OBJMODE_DispatchOperateFunction(pGame, (uint8_t)pTxtItem->bSubType, pPlayer);
+          }
 
-                  GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
-                  if (sPacket.nUIState == '\x01') {
-                    D2Common::Units::ChangeAnimMode(pObject, 1);
-                    pTxtObjects = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pObject->nClassId);
-                    if (pObject->nClassId == 0x98) {
-                      D2Common::Units::ChangeAnimMode(pObject, 2);
-                      Quests::QUESTS::A2Q6::Q14_OnStaffUsedInOrifice(pGame, pPlayer, pObject);
-                      return 1;
-                    }
-
-                    GAME::Event::SetEvent(pGame, pObject, 1, (pTxtObjects->FrameCnt[1] >> 8) + 1 + pGame->dwGameFrame, 0, 0);
-                    return 1;
-                  }
-
-                  D2Common::Units::ChangeAnimMode(pObject, 0);
-                  return 1;
-                }
-              } else {
-                bToCursor = ITEMS::ItemMode::ITEMMODE_RemoveItemIfOnCursor(pGame, pPlayer, pItem);
-                if (bToCursor) {
-                  goto accept_item_and_operate;
-                }
-              }
-
-              sPacket.nUIType = '\x04';
-              GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
-              break;
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+          if (sPacket.nUIState == 1) {
+            D2Common::Units::ChangeAnimMode(pObject, 1);
+            D2ObjectsTxt* pTxtObjects = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pObject->nClassId);
+            if (pObject->nClassId == 0x98) {
+              D2Common::Units::ChangeAnimMode(pObject, 2);
+              Quests::QUESTS::A2Q6::Q14_OnStaffUsedInOrifice(pGame, pPlayer, pObject);
+              return 1;
             }
+
+            GAME::Event::SetEvent(pGame, pObject, 1, pGame->dwGameFrame + (pTxtObjects->FrameCnt[1] >> 8) + 1, 0, 0);
+            return 1;
+          }
+
+          D2Common::Units::ChangeAnimMode(pObject, 0);
+          return 1;
         }
       }
-    } else {
-      if (!pObject) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1109);
-        exit(-1);
-      }
+
+      return 1;
+    }
+
+    if (!pObject) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1109);
+      exit(-1);
     }
 
     return 1;

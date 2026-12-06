@@ -31,8 +31,14 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GfxDataStrc {
     /* 0x0C */ int nClassId; // Unit class ID
     /* 0x10 */ int nMode; // Animation mode index
     /* 0x14 */ int nOverlayId; // Overlay texture ID (used for UNIT_WARP/overlays)
-    /* 0x18 */ uint32_t nUnitToken; // Four-character COF token for the unit, the first of the token group with nCompositToken / nArmorToken / nModeToken. GFXUTIL_GetUnitToken @004daa00 returns it in EAX as a dword (MOV EAX,[EAX+0x10] / [EAX+0x20]); it was typed void * and its one caller round-tripped the dword through a float conversion.
-    /* 0x1C */ uint32_t nCompositToken; // Composit token (from gTxtCompositTokens indexed by component type)
+    /* 0x18 */ union {
+        /* 0x18 */ uint32_t nUnitToken; // Four-character COF token for the unit, the first of the token group with nCompositToken / nArmorToken / nModeToken. GFXUTIL_GetUnitToken @004daa00 returns it in EAX as a dword (MOV EAX,[EAX+0x10] / [EAX+0x20]); it was typed void * and its one caller round-tripped the dword through a float conversion.
+        /* 0x18 */ char szUnitToken[4]; // the same token read byte by byte: SPRITECACHE_LoadDC6 @005fe610 builds the path from the bytes at +0x18..+0x1a (MOVZX byte loads)
+    };
+    /* 0x1C */ union {
+        /* 0x1C */ uint32_t nCompositToken; // Composit token (from gTxtCompositTokens indexed by component type)
+        /* 0x1C */ char szCompositToken[4]; // byte view: SPRITECACHE_LoadDC6 @005fe610 reads +0x1c..+0x1e as bytes
+    };
     /* 0x20 */ uint32_t nArmorToken; // Weapon/armor token string (4-char, e.g. lit, xxx)
     /* 0x24 */ uint32_t nModeToken; // Mode token (from gPlrModeTokens/gMonModeTokens/gObjModeTokens)
     /* 0x28 */ uint32_t nWeaponClass; // Weapon class / COF weapon configuration index

@@ -565,6 +565,22 @@ static uint8_t __stdcall SetDrawModeAndGetAlpha(int nDrawMode) {
     return nAlpha;
 }
 
+// TRUE when a sprite at (nPosX, nPosY) lies wholly outside the window. Expanded inline by the draw
+// functions; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+static inline BOOL RENDERER_D3D_IsSpriteOffscreen(D2D3DSpriteInfoStrc * pSpriteInfo, int nPosX, int nPosY) {
+    nPosX += pSpriteInfo->nOffsetX;
+    if (nPosX > RENDERER_nWindowWidth || nPosX + pSpriteInfo->nWidth < 0) {
+      return TRUE;
+    }
+
+    nPosY += pSpriteInfo->nOffsetY;
+    if (nPosY < 0 || nPosY - pSpriteInfo->nHeight >= RENDERER_nWindowHeight) {
+      return TRUE;
+    }
+
+    return FALSE;
+}
+
 BOOL __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwGamma, int nDrawMode, int nScreenMode, BYTE * pPalette) {
     D2D3DSpriteInfoStrc spriteInfo;
     D2D3DVertexStrc aVertices[4];
@@ -677,19 +693,7 @@ BOOL __fastcall DrawImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwG
       return 0;
     }
 
-    int32_t nX = aSpriteInfo.nOffsetX + nPosX;
-    if (nX > RENDERER_nWindowWidth) {
-      return 0;
-    }
-    if (aSpriteInfo.nWidth + nX < 0) {
-      return 0;
-    }
-
-    int32_t nY = aSpriteInfo.nOffsetY + nPosY;
-    if (nY < 0) {
-      return 0;
-    }
-    if (nY - aSpriteInfo.nHeight >= RENDERER_nWindowHeight) {
+    if (RENDERER_D3D_IsSpriteOffscreen(&aSpriteInfo, nPosX, nPosY)) {
       return 0;
     }
 
@@ -714,19 +718,7 @@ BOOL __fastcall DrawShiftedImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DW
       return 0;
     }
 
-    int32_t nX = aSpriteInfo.nOffsetX + nPosX;
-    if (nX > RENDERER_nWindowWidth) {
-      return 0;
-    }
-    if (aSpriteInfo.nWidth + nX < 0) {
-      return 0;
-    }
-
-    int32_t nY = aSpriteInfo.nOffsetY + nPosY;
-    if (nY < 0) {
-      return 0;
-    }
-    if (nY - aSpriteInfo.nHeight >= RENDERER_nWindowHeight) {
+    if (RENDERER_D3D_IsSpriteOffscreen(&aSpriteInfo, nPosX, nPosY)) {
       return 0;
     }
 
@@ -975,5 +967,7 @@ void __stdcall RENDERER_D3D_InitializeTexturePools() {
       }
     }
 }
+
+static void * keep_006b6700 = (0 ? (RENDERER_D3D_IsSpriteOffscreen(*(D2D3DSpriteInfoStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Direct3D::Renderer

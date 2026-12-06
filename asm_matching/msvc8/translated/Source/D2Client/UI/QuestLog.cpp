@@ -1867,8 +1867,6 @@ void __fastcall QUESTLOG_HandleQuestStatePacket(uint32_t dwUnused, D2GSPacketSrv
     int32_t nQuestIndex2;
     uint8_t byToggleFlags;
     short int nPacketValue;
-    int nPrevMonsterCount;
-    nPrevMonsterCount = gQuestLog.MonstersleftInDenOfEvil;
     if (pPacket) {
       uint16_t* pText;
       byToggleFlags = pPacket->nAlertFlags;
@@ -1956,7 +1954,9 @@ void __fastcall QUESTLOG_HandleQuestStatePacket(uint32_t dwUnused, D2GSPacketSrv
         return;
       }
       if (byToggleFlags & 0x20) {
-        if (pPacket->nQuestId != 0x20) {
+        if (pPacket->nQuestId == 0x20) {
+          gQuestLog.pQuestLogData = pPacket->nExtra;
+        } else {
           if (pPacket->nQuestId == 0x21) {
             UNIT::CUnit::CUNIT_IterateMissilesWithCallback((fnUnitIterCallback)QUESTLOG_ClearMissileFlagCb_Missile527);
             return;
@@ -1976,37 +1976,32 @@ void __fastcall QUESTLOG_HandleQuestStatePacket(uint32_t dwUnused, D2GSPacketSrv
           }
 
           gQuestLog.MonstersleftInDenOfEvil = pPacket->nExtra;
-          if (gQuestLog.MonstersleftInDenOfEvil <= 5 && gQuestLog.MonstersleftInDenOfEvil >= 0) {
-            if (gQuestLog.MonstersleftInDenOfEvil == 5) {
-              nPrevMonsterCount = 5;
-              if (pPacket->nQuestId == 0x17) {
-                nPacketValue = pPacket->nExtra;
-                nQuestIndex = 1;
-                if (nPacketValue >= 1) {
-                  nQuestIndex = (int32_t)nPacketValue;
-                }
-
-                Source::ClientEngine::CLIENT_SetQuestGameEndTimer(nQuestIndex);
-                return;
-              }
-
-              goto notify_quest_update;
-            }
-          } else {
+          if (gQuestLog.MonstersleftInDenOfEvil > 5 || gQuestLog.MonstersleftInDenOfEvil < 0) {
             gQuestLog.MonstersleftInDenOfEvil = 0x29a;
           }
 
-          nQuestIndex = QUESTLOG_FindQuestIndexById(1);
-          gQuestLog.anQuestStepArray1[nQuestIndex] = pPacket->nFilterStatus;
-          return;
-        }
+          if (gQuestLog.MonstersleftInDenOfEvil != 5) {
+            nQuestIndex = QUESTLOG_FindQuestIndexById(1);
+            gQuestLog.anQuestStepArray1[nQuestIndex] = pPacket->nFilterStatus;
+            return;
+          }
 
-        gQuestLog.pQuestLogData = pPacket->nExtra;
+          if (pPacket->nQuestId == 0x17) {
+            nPacketValue = pPacket->nExtra;
+            if (nPacketValue < 1) {
+              nQuestIndex = 1;
+            } else {
+              nQuestIndex = (int32_t)nPacketValue;
+            }
+
+            Source::ClientEngine::CLIENT_SetQuestGameEndTimer(nQuestIndex);
+            return;
+          }
+        }
       }
     }
 
     notify_quest_update:
-    gQuestLog.MonstersleftInDenOfEvil = nPrevMonsterCount;
     if (!gQuestLog.bQuestLogOpen) {
       nSetFlagResult = ui::SetUIFlag(UI_QUESTLOG, UI_SET, 0);
       if (nSetFlagResult == 1) {
@@ -2020,8 +2015,11 @@ void __fastcall QUESTLOG_HandleQuestStatePacket(uint32_t dwUnused, D2GSPacketSrv
         nQuestIndex = QUESTLOG_FindQuestIndexById((uint32_t)pPacket->nQuestId);
         if (nQuestIndex != -1) {
           gQuestLog.anQuestStepArray1[nQuestIndex] = pPacket->nFilterStatus;
-          if (gQuestLog.bQuestLogButtonDown == '\0' && (uint32_t)gaQuestInfoTable[nQuestIndex].nAct == gQuestLog.nQuestLogActiveAct_b) {
-            gQuestLog.nQuestLogActiveAct = (uint32_t)gaQuestInfoTable[nQuestIndex].nQuestIndexInAct;
+          if (gQuestLog.bQuestLogButtonDown == '\0') {
+            D2QuestLogInfoStrc* pQuestInfo = &gaQuestInfoTable[nQuestIndex];
+            if ((uint32_t)pQuestInfo->nAct == gQuestLog.nQuestLogActiveAct_b) {
+              gQuestLog.nQuestLogActiveAct = (uint32_t)pQuestInfo->nQuestIndexInAct;
+            }
           }
         }
       }

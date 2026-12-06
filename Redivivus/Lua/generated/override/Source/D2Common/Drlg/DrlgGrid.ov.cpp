@@ -4,23 +4,22 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5355 = &ResetGrid_Unref_0040f570; }
-namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5356 = &ResetGrid_Unref_00416810; }
-namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5357 = &ResetGrid_Unref_00416890; }
-namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5358 = &ResetGrid_Unref_004168b0; }
-namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5359 = &ResetGrid_Unref_00416960; }
-namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5360 = &ResetGrid_Unref_004169a0; }
-namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5361 = &ResetGrid_Unref_0041c390; }
-namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5362 = &ResetGrid_Unref_004203e0; }
-namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5363 = &ResetGrid_Unref_0044be20; }
-namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5364 = &ResetGrid_Unref_0044de50; }
-namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5365 = &ResetGrid_Unref_0044dee0; }
-namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5366 = &ResetGrid_Unref_0045ba70; }
-namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5367 = &ResetGrid_Unref_00601bb0; }
-namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5368 = &ResetGrid_Unref_00601d20; }
-namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5369 = &ResetGrid_Unref_00601db0; }
-namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5370 = &ResetGrid_Unref_0060e290; }
-namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5371 = &DRLGGRID_FloodFillGridCoords; }
+namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5356 = &ResetGrid_Unref_0040f570; }
+namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5357 = &ResetGrid_Unref_00416810; }
+namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5358 = &ResetGrid_Unref_00416890; }
+namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5359 = &ResetGrid_Unref_004168b0; }
+namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5360 = &ResetGrid_Unref_00416960; }
+namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5361 = &ResetGrid_Unref_004169a0; }
+namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5362 = &ResetGrid_Unref_0041c390; }
+namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5363 = &ResetGrid_Unref_004203e0; }
+namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5364 = &ResetGrid_Unref_0044be20; }
+namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5365 = &ResetGrid_Unref_0044de50; }
+namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5366 = &ResetGrid_Unref_0044dee0; }
+namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5367 = &ResetGrid_Unref_0045ba70; }
+namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5368 = &ResetGrid_Unref_00601bb0; }
+namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5369 = &ResetGrid_Unref_00601d20; }
+namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5370 = &ResetGrid_Unref_00601db0; }
+namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5371 = &ResetGrid_Unref_0060e290; }
 namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5372 = &OverwriteFlag; }
 namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5373 = &OrFlag; }
 namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5374 = &AndFlag; }
@@ -49,23 +48,22 @@ namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5396 = &DRLGGRID_Fr
 namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5397 = &ResetGrid; }
 namespace D2Common::Drlg::DrlgGrid { constexpr auto d2lua_ov_5398 = &ResetGrid_Unref_006c4030; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0040f570", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5355, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00416810", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5356, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00416890", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5357, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_004168b0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5358, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00416960", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5359, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_004169a0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5360, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0041c390", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5361, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_004203e0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5362, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0044be20", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5363, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0044de50", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5364, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0044dee0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5365, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0045ba70", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5366, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00601bb0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5367, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00601d20", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5368, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00601db0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5369, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0060e290", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5370, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.DRLGGRID_FloodFillGridCoords", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5371, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0040f570", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5356, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00416810", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5357, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00416890", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5358, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_004168b0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5359, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00416960", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5360, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_004169a0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5361, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0041c390", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5362, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_004203e0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5363, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0044be20", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5364, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0044de50", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5365, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0044dee0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5366, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0045ba70", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5367, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00601bb0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5368, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00601d20", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5369, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00601db0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5370, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0060e290", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5371, "vp");
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.OverwriteFlag", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5372, "vpn");
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.OrFlag", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5373, "vpn");
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.AndFlag", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5374, "vpn");
@@ -95,23 +93,22 @@ D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid", ::D2Common::Drlg::DrlgGrid::d
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgGrid.ResetGrid_Unref_006c4030", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5398, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5355, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0040f570", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5355, 6, "vp", "D2DrlgGridStrc"),
-    D2LUA_OV(5356, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00416810", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5356, 6, "vp", "D2DrlgGridStrc"),
-    D2LUA_OV(5357, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00416890", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5357, 6, "vp", "D2DrlgGridStrc"),
-    D2LUA_OV(5358, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_004168b0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5358, 6, "vp", "D2DrlgGridStrc"),
-    D2LUA_OV(5359, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00416960", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5359, 6, "vp", "D2DrlgGridStrc"),
-    D2LUA_OV(5360, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_004169a0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5360, 6, "vp", "D2DrlgGridStrc"),
-    D2LUA_OV(5361, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0041c390", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5361, 6, "vp", "D2DrlgGridStrc"),
-    D2LUA_OV(5362, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_004203e0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5362, 6, "vp", "D2DrlgGridStrc"),
-    D2LUA_OV(5363, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0044be20", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5363, 6, "vp", "D2DrlgGridStrc"),
-    D2LUA_OV(5364, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0044de50", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5364, 6, "vp", "D2DrlgGridStrc"),
-    D2LUA_OV(5365, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0044dee0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5365, 6, "vp", "D2DrlgGridStrc"),
-    D2LUA_OV(5366, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0045ba70", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5366, 6, "vp", "D2DrlgGridStrc"),
-    D2LUA_OV(5367, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00601bb0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5367, 6, "vp", "D2DrlgGridStrc"),
-    D2LUA_OV(5368, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00601d20", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5368, 6, "vp", "D2DrlgGridStrc"),
-    D2LUA_OV(5369, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00601db0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5369, 6, "vp", "D2DrlgGridStrc"),
-    D2LUA_OV(5370, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0060e290", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5370, 6, "vp", "D2DrlgGridStrc"),
-    D2LUA_OV(5371, "D2Common.Drlg.DrlgGrid.DRLGGRID_FloodFillGridCoords", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5371, 6, "vpnnn", "D2DrlgCoordIndexCtxStrc"),
+    D2LUA_OV(5356, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0040f570", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5356, 6, "vp", "D2DrlgGridStrc"),
+    D2LUA_OV(5357, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00416810", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5357, 6, "vp", "D2DrlgGridStrc"),
+    D2LUA_OV(5358, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00416890", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5358, 6, "vp", "D2DrlgGridStrc"),
+    D2LUA_OV(5359, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_004168b0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5359, 6, "vp", "D2DrlgGridStrc"),
+    D2LUA_OV(5360, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00416960", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5360, 6, "vp", "D2DrlgGridStrc"),
+    D2LUA_OV(5361, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_004169a0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5361, 6, "vp", "D2DrlgGridStrc"),
+    D2LUA_OV(5362, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0041c390", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5362, 6, "vp", "D2DrlgGridStrc"),
+    D2LUA_OV(5363, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_004203e0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5363, 6, "vp", "D2DrlgGridStrc"),
+    D2LUA_OV(5364, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0044be20", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5364, 6, "vp", "D2DrlgGridStrc"),
+    D2LUA_OV(5365, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0044de50", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5365, 6, "vp", "D2DrlgGridStrc"),
+    D2LUA_OV(5366, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0044dee0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5366, 6, "vp", "D2DrlgGridStrc"),
+    D2LUA_OV(5367, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0045ba70", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5367, 6, "vp", "D2DrlgGridStrc"),
+    D2LUA_OV(5368, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00601bb0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5368, 6, "vp", "D2DrlgGridStrc"),
+    D2LUA_OV(5369, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00601d20", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5369, 6, "vp", "D2DrlgGridStrc"),
+    D2LUA_OV(5370, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_00601db0", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5370, 6, "vp", "D2DrlgGridStrc"),
+    D2LUA_OV(5371, "D2Common.Drlg.DrlgGrid.ResetGrid_Unref_0060e290", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5371, 6, "vp", "D2DrlgGridStrc"),
     D2LUA_OV(5372, "D2Common.Drlg.DrlgGrid.OverwriteFlag", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5372, 6, "vpn", "int"),
     D2LUA_OV(5373, "D2Common.Drlg.DrlgGrid.OrFlag", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5373, 6, "vpn", "int"),
     D2LUA_OV(5374, "D2Common.Drlg.DrlgGrid.AndFlag", ::D2Common::Drlg::DrlgGrid::d2lua_ov_5374, 6, "vpn", "int"),

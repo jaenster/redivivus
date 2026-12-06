@@ -4,111 +4,111 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::Warden { constexpr auto d2lua_ov_4639 = &WARDEN_RC4Decrypt; }
-namespace D2Client::Warden { constexpr auto d2lua_ov_4640 = &WARDEN_CheckSignatureMagic; }
-namespace D2Client::Warden { constexpr auto d2lua_ov_4641 = &WARDEN_ComputeModuleHash; }
-namespace D2Client::Warden { constexpr auto d2lua_ov_4642 = &WARDEN_VerifyModuleSignature; }
-namespace D2Client::Warden { constexpr auto d2lua_ov_4643 = &Unreferenced_0047fbc0; }
-namespace D2Client::Warden { constexpr auto d2lua_ov_4644 = &WARDEN_CbAllocModuleStruct; }
-namespace D2Client::Warden { constexpr auto d2lua_ov_4645 = &WARDEN_CbFreeModuleStruct; }
-namespace D2Client::Warden { constexpr auto d2lua_ov_4646 = &WARDEN_DestroyModuleObject; }
-namespace D2Client::Warden { constexpr auto d2lua_ov_4647 = &WARDEN_DecryptAndLoadModule; }
-namespace D2Client::Warden { constexpr auto d2lua_ov_4648 = &WARDEN_ResolveAndLoadModule; }
+namespace D2Client::Warden { constexpr auto d2lua_ov_4640 = &WARDEN_RC4Decrypt; }
+namespace D2Client::Warden { constexpr auto d2lua_ov_4641 = &WARDEN_CheckSignatureMagic; }
+namespace D2Client::Warden { constexpr auto d2lua_ov_4642 = &WARDEN_ComputeModuleHash; }
+namespace D2Client::Warden { constexpr auto d2lua_ov_4643 = &WARDEN_VerifyModuleSignature; }
+namespace D2Client::Warden { constexpr auto d2lua_ov_4644 = &Unreferenced_0047fbc0; }
+namespace D2Client::Warden { constexpr auto d2lua_ov_4645 = &WARDEN_CbAllocModuleStruct; }
+namespace D2Client::Warden { constexpr auto d2lua_ov_4646 = &WARDEN_CbFreeModuleStruct; }
+namespace D2Client::Warden { constexpr auto d2lua_ov_4647 = &WARDEN_DestroyModuleObject; }
+namespace D2Client::Warden { constexpr auto d2lua_ov_4648 = &WARDEN_DecryptAndLoadModule; }
+namespace D2Client::Warden { constexpr auto d2lua_ov_4649 = &WARDEN_ResolveAndLoadModule; }
 #if !(!defined(_WIN32))
-namespace D2Client::Warden { constexpr auto d2lua_ov_4649 = &WARDEN_DownloadModule; }
+namespace D2Client::Warden { constexpr auto d2lua_ov_4650 = &WARDEN_DownloadModule; }
 #endif
-constexpr auto d2lua_ov_4650 = static_cast<void (WardenClient::*)(void *, uint32_t)>(&WardenClient::SendPacket);
-constexpr auto d2lua_ov_4651 = static_cast<bool (WardenClient::*)(uint8_t *, void *)>(&WardenClient::CheckModule);
+constexpr auto d2lua_ov_4651 = static_cast<void (WardenClient::*)(void *, uint32_t)>(&WardenClient::SendPacket);
+constexpr auto d2lua_ov_4652 = static_cast<bool (WardenClient::*)(uint8_t *, void *)>(&WardenClient::CheckModule);
 #if !(!defined(_WIN32))
-constexpr auto d2lua_ov_4652 = static_cast<void (WardenClient::*)(uint8_t *, void *, uint32_t)>(&WardenClient::LoadModule);
+constexpr auto d2lua_ov_4653 = static_cast<void (WardenClient::*)(uint8_t *, void *, uint32_t)>(&WardenClient::LoadModule);
 #endif
-constexpr auto d2lua_ov_4653 = static_cast<void * (WardenClient::*)(uint32_t)>(&WardenClient::AllocateMemory);
-constexpr auto d2lua_ov_4654 = static_cast<void (WardenClient::*)(void *)>(&WardenClient::FreeMemory);
-constexpr auto d2lua_ov_4655 = static_cast<void (WardenClient::*)(void *, uint32_t)>(&WardenClient::SetRC4Data);
-constexpr auto d2lua_ov_4656 = static_cast<bool (WardenClient::*)(void *, uint32_t *)>(&WardenClient::GetRC4Data);
-namespace D2Client::Warden { constexpr auto d2lua_ov_4657 = &WARDEN_UnloadActiveModule; }
-namespace D2Client::Warden { constexpr auto d2lua_ov_4658 = &WARDEN_ActivatePendingModule; }
-namespace D2Client::Warden { constexpr auto d2lua_ov_4659 = &WARDEN_HandleServerPacket; }
-namespace D2Client::Warden { constexpr auto d2lua_ov_4660 = &WARDEN_Tick; }
-namespace D2Client::Warden { constexpr auto d2lua_ov_4661 = &WARDEN_Cleanup; }
-namespace D2Client::Warden { constexpr auto d2lua_ov_4662 = &WARDEN_Initialize; }
-namespace D2Client::Warden { constexpr auto d2lua_ov_4663 = &WARDEN_SetGlobalFlag; }
-namespace D2Client::Warden { constexpr auto d2lua_ov_4664 = &WARDEN_FreeModuleLibraries; }
-struct D2LuaOvProbe_D2Client_Warden_WardenClient_4650 : D2LuaOv::ClassOf<decltype(::d2lua_ov_4650)> {
+constexpr auto d2lua_ov_4654 = static_cast<void * (WardenClient::*)(uint32_t)>(&WardenClient::AllocateMemory);
+constexpr auto d2lua_ov_4655 = static_cast<void (WardenClient::*)(void *)>(&WardenClient::FreeMemory);
+constexpr auto d2lua_ov_4656 = static_cast<void (WardenClient::*)(void *, uint32_t)>(&WardenClient::SetRC4Data);
+constexpr auto d2lua_ov_4657 = static_cast<bool (WardenClient::*)(void *, uint32_t *)>(&WardenClient::GetRC4Data);
+namespace D2Client::Warden { constexpr auto d2lua_ov_4658 = &WARDEN_UnloadActiveModule; }
+namespace D2Client::Warden { constexpr auto d2lua_ov_4659 = &WARDEN_ActivatePendingModule; }
+namespace D2Client::Warden { constexpr auto d2lua_ov_4660 = &WARDEN_HandleServerPacket; }
+namespace D2Client::Warden { constexpr auto d2lua_ov_4661 = &WARDEN_Tick; }
+namespace D2Client::Warden { constexpr auto d2lua_ov_4662 = &WARDEN_Cleanup; }
+namespace D2Client::Warden { constexpr auto d2lua_ov_4663 = &WARDEN_Initialize; }
+namespace D2Client::Warden { constexpr auto d2lua_ov_4664 = &WARDEN_SetGlobalFlag; }
+namespace D2Client::Warden { constexpr auto d2lua_ov_4665 = &WARDEN_FreeModuleLibraries; }
+struct D2LuaOvProbe_D2Client_Warden_WardenClient_4651 : D2LuaOv::ClassOf<decltype(::d2lua_ov_4651)> {
     virtual void D2LuaOvKey();
 };
-void D2LuaOvProbe_D2Client_Warden_WardenClient_4650::D2LuaOvKey() {}
-extern const void* const d2lua_ovvt_4650[] __asm__(D2LUA_OV_SYMBOL("_ZTV46D2LuaOvProbe_D2Client_Warden_WardenClient_4650"));
+void D2LuaOvProbe_D2Client_Warden_WardenClient_4651::D2LuaOvKey() {}
+extern const void* const d2lua_ovvt_4651[] __asm__(D2LUA_OV_SYMBOL("_ZTV46D2LuaOvProbe_D2Client_Warden_WardenClient_4651"));
 #if !(!defined(_WIN32))
-struct D2LuaOvProbe_D2Client_Warden_WardenClient_4652 : D2LuaOv::ClassOf<decltype(::d2lua_ov_4652)> {
+struct D2LuaOvProbe_D2Client_Warden_WardenClient_4653 : D2LuaOv::ClassOf<decltype(::d2lua_ov_4653)> {
     virtual void D2LuaOvKey();
 };
-void D2LuaOvProbe_D2Client_Warden_WardenClient_4652::D2LuaOvKey() {}
-extern const void* const d2lua_ovvt_4652[] __asm__(D2LUA_OV_SYMBOL("_ZTV46D2LuaOvProbe_D2Client_Warden_WardenClient_4652"));
+void D2LuaOvProbe_D2Client_Warden_WardenClient_4653::D2LuaOvKey() {}
+extern const void* const d2lua_ovvt_4653[] __asm__(D2LUA_OV_SYMBOL("_ZTV46D2LuaOvProbe_D2Client_Warden_WardenClient_4653"));
 #endif
 
-D2LUA_OV_CHECK("D2Client.Warden.WARDEN_RC4Decrypt", ::D2Client::Warden::d2lua_ov_4639, "vppn");
-D2LUA_OV_CHECK("D2Client.Warden.WARDEN_CheckSignatureMagic", ::D2Client::Warden::d2lua_ov_4640, "nnnpp");
-D2LUA_OV_CHECK("D2Client.Warden.WARDEN_ComputeModuleHash", ::D2Client::Warden::d2lua_ov_4641, "vpppnn");
-D2LUA_OV_CHECK("D2Client.Warden.WARDEN_VerifyModuleSignature", ::D2Client::Warden::d2lua_ov_4642, "nnppppnnn");
-D2LUA_OV_CHECK("D2Client.Warden.Unreferenced_0047fbc0", ::D2Client::Warden::d2lua_ov_4643, "pp");
-D2LUA_OV_CHECK("D2Client.Warden.WARDEN_CbAllocModuleStruct", ::D2Client::Warden::d2lua_ov_4644, "vn");
-D2LUA_OV_CHECK("D2Client.Warden.WARDEN_CbFreeModuleStruct", ::D2Client::Warden::d2lua_ov_4645, "vp");
-D2LUA_OV_CHECK("D2Client.Warden.WARDEN_DestroyModuleObject", ::D2Client::Warden::d2lua_ov_4646, "ppn");
-D2LUA_OV_CHECK("D2Client.Warden.WARDEN_DecryptAndLoadModule", ::D2Client::Warden::d2lua_ov_4647, "nppn");
-D2LUA_OV_CHECK("D2Client.Warden.WARDEN_ResolveAndLoadModule", ::D2Client::Warden::d2lua_ov_4648, "npp");
+D2LUA_OV_CHECK("D2Client.Warden.WARDEN_RC4Decrypt", ::D2Client::Warden::d2lua_ov_4640, "vppn");
+D2LUA_OV_CHECK("D2Client.Warden.WARDEN_CheckSignatureMagic", ::D2Client::Warden::d2lua_ov_4641, "nnnpp");
+D2LUA_OV_CHECK("D2Client.Warden.WARDEN_ComputeModuleHash", ::D2Client::Warden::d2lua_ov_4642, "vpppnn");
+D2LUA_OV_CHECK("D2Client.Warden.WARDEN_VerifyModuleSignature", ::D2Client::Warden::d2lua_ov_4643, "nnppppnnn");
+D2LUA_OV_CHECK("D2Client.Warden.Unreferenced_0047fbc0", ::D2Client::Warden::d2lua_ov_4644, "pp");
+D2LUA_OV_CHECK("D2Client.Warden.WARDEN_CbAllocModuleStruct", ::D2Client::Warden::d2lua_ov_4645, "vn");
+D2LUA_OV_CHECK("D2Client.Warden.WARDEN_CbFreeModuleStruct", ::D2Client::Warden::d2lua_ov_4646, "vp");
+D2LUA_OV_CHECK("D2Client.Warden.WARDEN_DestroyModuleObject", ::D2Client::Warden::d2lua_ov_4647, "ppn");
+D2LUA_OV_CHECK("D2Client.Warden.WARDEN_DecryptAndLoadModule", ::D2Client::Warden::d2lua_ov_4648, "nppn");
+D2LUA_OV_CHECK("D2Client.Warden.WARDEN_ResolveAndLoadModule", ::D2Client::Warden::d2lua_ov_4649, "npp");
 #if !(!defined(_WIN32))
-D2LUA_OV_CHECK("D2Client.Warden.WARDEN_DownloadModule", ::D2Client::Warden::d2lua_ov_4649, "nppn");
+D2LUA_OV_CHECK("D2Client.Warden.WARDEN_DownloadModule", ::D2Client::Warden::d2lua_ov_4650, "nppn");
 #endif
-D2LUA_OV_CHECK("D2Client.WardenClient.SendPacket", ::d2lua_ov_4650, "vppn");
-D2LUA_OV_CHECK("D2Client.WardenClient.CheckModule", ::d2lua_ov_4651, "bppp");
+D2LUA_OV_CHECK("D2Client.WardenClient.SendPacket", ::d2lua_ov_4651, "vppn");
+D2LUA_OV_CHECK("D2Client.WardenClient.CheckModule", ::d2lua_ov_4652, "bppp");
 #if !(!defined(_WIN32))
-D2LUA_OV_CHECK("D2Client.WardenClient.LoadModule", ::d2lua_ov_4652, "vpppn");
+D2LUA_OV_CHECK("D2Client.WardenClient.LoadModule", ::d2lua_ov_4653, "vpppn");
 #endif
-D2LUA_OV_CHECK("D2Client.WardenClient.AllocateMemory", ::d2lua_ov_4653, "ppn");
-D2LUA_OV_CHECK("D2Client.WardenClient.FreeMemory", ::d2lua_ov_4654, "vpp");
-D2LUA_OV_CHECK("D2Client.WardenClient.SetRC4Data", ::d2lua_ov_4655, "vppn");
-D2LUA_OV_CHECK("D2Client.WardenClient.GetRC4Data", ::d2lua_ov_4656, "bppp");
-D2LUA_OV_CHECK("D2Client.Warden.WARDEN_UnloadActiveModule", ::D2Client::Warden::d2lua_ov_4657, "v");
-D2LUA_OV_CHECK("D2Client.Warden.WARDEN_ActivatePendingModule", ::D2Client::Warden::d2lua_ov_4658, "v");
-D2LUA_OV_CHECK("D2Client.Warden.WARDEN_HandleServerPacket", ::D2Client::Warden::d2lua_ov_4659, "vpn");
-D2LUA_OV_CHECK("D2Client.Warden.WARDEN_Tick", ::D2Client::Warden::d2lua_ov_4660, "vn");
-D2LUA_OV_CHECK("D2Client.Warden.WARDEN_Cleanup", ::D2Client::Warden::d2lua_ov_4661, "v");
-D2LUA_OV_CHECK("D2Client.Warden.WARDEN_Initialize", ::D2Client::Warden::d2lua_ov_4662, "nn");
-D2LUA_OV_CHECK("D2Client.Warden.WARDEN_SetGlobalFlag", ::D2Client::Warden::d2lua_ov_4663, "vn");
-D2LUA_OV_CHECK("D2Client.Warden.WARDEN_FreeModuleLibraries", ::D2Client::Warden::d2lua_ov_4664, "vp");
+D2LUA_OV_CHECK("D2Client.WardenClient.AllocateMemory", ::d2lua_ov_4654, "ppn");
+D2LUA_OV_CHECK("D2Client.WardenClient.FreeMemory", ::d2lua_ov_4655, "vpp");
+D2LUA_OV_CHECK("D2Client.WardenClient.SetRC4Data", ::d2lua_ov_4656, "vppn");
+D2LUA_OV_CHECK("D2Client.WardenClient.GetRC4Data", ::d2lua_ov_4657, "bppp");
+D2LUA_OV_CHECK("D2Client.Warden.WARDEN_UnloadActiveModule", ::D2Client::Warden::d2lua_ov_4658, "v");
+D2LUA_OV_CHECK("D2Client.Warden.WARDEN_ActivatePendingModule", ::D2Client::Warden::d2lua_ov_4659, "v");
+D2LUA_OV_CHECK("D2Client.Warden.WARDEN_HandleServerPacket", ::D2Client::Warden::d2lua_ov_4660, "vpn");
+D2LUA_OV_CHECK("D2Client.Warden.WARDEN_Tick", ::D2Client::Warden::d2lua_ov_4661, "vn");
+D2LUA_OV_CHECK("D2Client.Warden.WARDEN_Cleanup", ::D2Client::Warden::d2lua_ov_4662, "v");
+D2LUA_OV_CHECK("D2Client.Warden.WARDEN_Initialize", ::D2Client::Warden::d2lua_ov_4663, "nn");
+D2LUA_OV_CHECK("D2Client.Warden.WARDEN_SetGlobalFlag", ::D2Client::Warden::d2lua_ov_4664, "vn");
+D2LUA_OV_CHECK("D2Client.Warden.WARDEN_FreeModuleLibraries", ::D2Client::Warden::d2lua_ov_4665, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4639, "D2Client.Warden.WARDEN_RC4Decrypt", ::D2Client::Warden::d2lua_ov_4639, 4, "vppn", "D2RC4StateStrc|uint8_t"),
-    D2LUA_OV(4640, "D2Client.Warden.WARDEN_CheckSignatureMagic", ::D2Client::Warden::d2lua_ov_4640, 4, "nnnpp", "uint8_t|int"),
-    D2LUA_OV(4641, "D2Client.Warden.WARDEN_ComputeModuleHash", ::D2Client::Warden::d2lua_ov_4641, 4, "vpppnn", "char|uint8_t|uint8_t"),
-    D2LUA_OV(4642, "D2Client.Warden.WARDEN_VerifyModuleSignature", ::D2Client::Warden::d2lua_ov_4642, 4, "nnppppnnn", "char|uint8_t|void|void"),
-    D2LUA_OV(4643, "D2Client.Warden.Unreferenced_0047fbc0", ::D2Client::Warden::d2lua_ov_4643, 4, "pp", "D2WardenModuleStrc|D2WardenModuleStrc"),
-    D2LUA_OV(4644, "D2Client.Warden.WARDEN_CbAllocModuleStruct", ::D2Client::Warden::d2lua_ov_4644, 4, "vn", ""),
-    D2LUA_OV(4645, "D2Client.Warden.WARDEN_CbFreeModuleStruct", ::D2Client::Warden::d2lua_ov_4645, 4, "vp", "void"),
-    D2LUA_OV(4646, "D2Client.Warden.WARDEN_DestroyModuleObject", ::D2Client::Warden::d2lua_ov_4646, 4, "ppn", "D2WardenModuleStrc|D2WardenModuleStrc"),
-    D2LUA_OV(4647, "D2Client.Warden.WARDEN_DecryptAndLoadModule", ::D2Client::Warden::d2lua_ov_4647, 4, "nppn", "void|void"),
-    D2LUA_OV(4648, "D2Client.Warden.WARDEN_ResolveAndLoadModule", ::D2Client::Warden::d2lua_ov_4648, 4, "npp", "void|uint8_t"),
+    D2LUA_OV(4640, "D2Client.Warden.WARDEN_RC4Decrypt", ::D2Client::Warden::d2lua_ov_4640, 4, "vppn", "D2RC4StateStrc|uint8_t"),
+    D2LUA_OV(4641, "D2Client.Warden.WARDEN_CheckSignatureMagic", ::D2Client::Warden::d2lua_ov_4641, 4, "nnnpp", "uint8_t|int"),
+    D2LUA_OV(4642, "D2Client.Warden.WARDEN_ComputeModuleHash", ::D2Client::Warden::d2lua_ov_4642, 4, "vpppnn", "char|uint8_t|uint8_t"),
+    D2LUA_OV(4643, "D2Client.Warden.WARDEN_VerifyModuleSignature", ::D2Client::Warden::d2lua_ov_4643, 4, "nnppppnnn", "char|uint8_t|void|void"),
+    D2LUA_OV(4644, "D2Client.Warden.Unreferenced_0047fbc0", ::D2Client::Warden::d2lua_ov_4644, 4, "pp", "D2WardenModuleStrc|D2WardenModuleStrc"),
+    D2LUA_OV(4645, "D2Client.Warden.WARDEN_CbAllocModuleStruct", ::D2Client::Warden::d2lua_ov_4645, 4, "vn", ""),
+    D2LUA_OV(4646, "D2Client.Warden.WARDEN_CbFreeModuleStruct", ::D2Client::Warden::d2lua_ov_4646, 4, "vp", "void"),
+    D2LUA_OV(4647, "D2Client.Warden.WARDEN_DestroyModuleObject", ::D2Client::Warden::d2lua_ov_4647, 4, "ppn", "D2WardenModuleStrc|D2WardenModuleStrc"),
+    D2LUA_OV(4648, "D2Client.Warden.WARDEN_DecryptAndLoadModule", ::D2Client::Warden::d2lua_ov_4648, 4, "nppn", "void|void"),
+    D2LUA_OV(4649, "D2Client.Warden.WARDEN_ResolveAndLoadModule", ::D2Client::Warden::d2lua_ov_4649, 4, "npp", "void|uint8_t"),
 #if !(!defined(_WIN32))
-    D2LUA_OV(4649, "D2Client.Warden.WARDEN_DownloadModule", ::D2Client::Warden::d2lua_ov_4649, 4, "nppn", "char|void"),
+    D2LUA_OV(4650, "D2Client.Warden.WARDEN_DownloadModule", ::D2Client::Warden::d2lua_ov_4650, 4, "nppn", "char|void"),
 #endif
-    D2LUA_OV_V(4650, "D2Client.WardenClient.SendPacket", ::d2lua_ov_4650, d2lua_ovvt_4650, 4, "vppn", "WardenClient|void"),
-    D2LUA_OV_V(4651, "D2Client.WardenClient.CheckModule", ::d2lua_ov_4651, d2lua_ovvt_4650, 4, "bppp", "WardenClient|uint8_t|void"),
+    D2LUA_OV_V(4651, "D2Client.WardenClient.SendPacket", ::d2lua_ov_4651, d2lua_ovvt_4651, 4, "vppn", "WardenClient|void"),
+    D2LUA_OV_V(4652, "D2Client.WardenClient.CheckModule", ::d2lua_ov_4652, d2lua_ovvt_4651, 4, "bppp", "WardenClient|uint8_t|void"),
 #if !(!defined(_WIN32))
-    D2LUA_OV_V(4652, "D2Client.WardenClient.LoadModule", ::d2lua_ov_4652, d2lua_ovvt_4652, 4, "vpppn", "WardenClient|uint8_t|void"),
+    D2LUA_OV_V(4653, "D2Client.WardenClient.LoadModule", ::d2lua_ov_4653, d2lua_ovvt_4653, 4, "vpppn", "WardenClient|uint8_t|void"),
 #endif
-    D2LUA_OV_V(4653, "D2Client.WardenClient.AllocateMemory", ::d2lua_ov_4653, d2lua_ovvt_4650, 4, "ppn", "void|WardenClient"),
-    D2LUA_OV_V(4654, "D2Client.WardenClient.FreeMemory", ::d2lua_ov_4654, d2lua_ovvt_4650, 4, "vpp", "WardenClient|void"),
-    D2LUA_OV_V(4655, "D2Client.WardenClient.SetRC4Data", ::d2lua_ov_4655, d2lua_ovvt_4650, 4, "vppn", "WardenClient|void"),
-    D2LUA_OV_V(4656, "D2Client.WardenClient.GetRC4Data", ::d2lua_ov_4656, d2lua_ovvt_4650, 4, "bppp", "WardenClient|void|uint32_t"),
-    D2LUA_OV(4657, "D2Client.Warden.WARDEN_UnloadActiveModule", ::D2Client::Warden::d2lua_ov_4657, 4, "v", ""),
-    D2LUA_OV(4658, "D2Client.Warden.WARDEN_ActivatePendingModule", ::D2Client::Warden::d2lua_ov_4658, 4, "v", ""),
-    D2LUA_OV(4659, "D2Client.Warden.WARDEN_HandleServerPacket", ::D2Client::Warden::d2lua_ov_4659, 4, "vpn", "void"),
-    D2LUA_OV(4660, "D2Client.Warden.WARDEN_Tick", ::D2Client::Warden::d2lua_ov_4660, 4, "vn", ""),
-    D2LUA_OV(4661, "D2Client.Warden.WARDEN_Cleanup", ::D2Client::Warden::d2lua_ov_4661, 4, "v", ""),
-    D2LUA_OV(4662, "D2Client.Warden.WARDEN_Initialize", ::D2Client::Warden::d2lua_ov_4662, 4, "nn", ""),
-    D2LUA_OV(4663, "D2Client.Warden.WARDEN_SetGlobalFlag", ::D2Client::Warden::d2lua_ov_4663, 4, "vn", ""),
-    D2LUA_OV(4664, "D2Client.Warden.WARDEN_FreeModuleLibraries", ::D2Client::Warden::d2lua_ov_4664, 4, "vp", "D2WardenModuleStrc"),
+    D2LUA_OV_V(4654, "D2Client.WardenClient.AllocateMemory", ::d2lua_ov_4654, d2lua_ovvt_4651, 4, "ppn", "void|WardenClient"),
+    D2LUA_OV_V(4655, "D2Client.WardenClient.FreeMemory", ::d2lua_ov_4655, d2lua_ovvt_4651, 4, "vpp", "WardenClient|void"),
+    D2LUA_OV_V(4656, "D2Client.WardenClient.SetRC4Data", ::d2lua_ov_4656, d2lua_ovvt_4651, 4, "vppn", "WardenClient|void"),
+    D2LUA_OV_V(4657, "D2Client.WardenClient.GetRC4Data", ::d2lua_ov_4657, d2lua_ovvt_4651, 4, "bppp", "WardenClient|void|uint32_t"),
+    D2LUA_OV(4658, "D2Client.Warden.WARDEN_UnloadActiveModule", ::D2Client::Warden::d2lua_ov_4658, 4, "v", ""),
+    D2LUA_OV(4659, "D2Client.Warden.WARDEN_ActivatePendingModule", ::D2Client::Warden::d2lua_ov_4659, 4, "v", ""),
+    D2LUA_OV(4660, "D2Client.Warden.WARDEN_HandleServerPacket", ::D2Client::Warden::d2lua_ov_4660, 4, "vpn", "void"),
+    D2LUA_OV(4661, "D2Client.Warden.WARDEN_Tick", ::D2Client::Warden::d2lua_ov_4661, 4, "vn", ""),
+    D2LUA_OV(4662, "D2Client.Warden.WARDEN_Cleanup", ::D2Client::Warden::d2lua_ov_4662, 4, "v", ""),
+    D2LUA_OV(4663, "D2Client.Warden.WARDEN_Initialize", ::D2Client::Warden::d2lua_ov_4663, 4, "nn", ""),
+    D2LUA_OV(4664, "D2Client.Warden.WARDEN_SetGlobalFlag", ::D2Client::Warden::d2lua_ov_4664, 4, "vn", ""),
+    D2LUA_OV(4665, "D2Client.Warden.WARDEN_FreeModuleLibraries", ::D2Client::Warden::d2lua_ov_4665, 4, "vp", "D2WardenModuleStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Warden_WardenClient = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

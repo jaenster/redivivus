@@ -1956,7 +1956,7 @@ static inline D2DrlgOutRoomPathNodeStrc * DRLGOUTROOM_AllocPathNodeInline(D2Drlg
     return pNode;
 }
 
-static int __stdcall DRLGOUTROOM_EstimatePathDistance(int nX1, int nY1, int nX2, int nY2) {
+static inline int __stdcall DRLGOUTROOM_EstimatePathDistance(int nX1, int nY1, int nX2, int nY2) {
     int nDx = nX1 - nX2;
     if (nDx < 0) {
       nDx = -nDx;
@@ -1970,19 +1970,13 @@ static int __stdcall DRLGOUTROOM_EstimatePathDistance(int nX1, int nY1, int nX2,
     return min(nDx, nDy) + max(nDx, nDy) * 2; // steer-ok: windef.h min/max macros
 }
 
-// NOTE: Register params: pint (EAX): int *
-static int32_t __stdcall DRLGOUTROOM_GetDirectionChangeCost(int * pint, int dwParam2, int dwParam3) {
-    int32_t nCost;
-    if (!(pint[3] == dwParam2 || (nCost = 3 , pint[4] == dwParam3))) {
-      return nCost;
-    }
-
-    nCost = 2;
-    return nCost;
+// NOTE: Register params: pNode (EAX)
+static inline int32_t __stdcall DRLGOUTROOM_GetDirectionChangeCost(D2DrlgOutRoomPathNodeStrc * pNode, int nX, int nY) {
+    return pNode->nX == nX || pNode->nY == nY ? 2 : 3;
 }
 
 // Direction delta lookup from table based on (dir2-dir1)&3.
-static uint8_t * __stdcall DRLGOUTROOM_GetDirectionDeltaLookup(char nDirection, char nParentDirection) {
+static inline uint8_t * __stdcall DRLGOUTROOM_GetDirectionDeltaLookup(char nDirection, char nParentDirection) {
     return gaOutRoomPathDirectionDelta + ((uint8_t)(nParentDirection - nDirection) & 3) * 4;
 }
 
@@ -2032,86 +2026,54 @@ static BOOL __stdcall DRLGOUTROOM_ValidatePathStep(int * pTargetCoords, int nX, 
 // Core A* loop: expands nodes, computes f=g+h, uses 900-node pool.
 // 1.14d mac: 0015834a
 D2DrlgOutRoomPathNodeStrc * __stdcall DRLGOUTROOM_PathSearchStep(D2DrlgOutRoomPathPoolStrc * ppNodeList, int32_t nMaxFCost, D2DrlgLevelStrc * pLevelCtx, int * pnTargetPos) {
-    char cDirHalfStep;
-    int nMoveCost;
-    int nFCost;
-    int nHCost;
-    D2DrlgOutRoomPathNodeStrc* ppNewNodeSlot;
-    int nNextY;
-    int nNextX;
-    int nHMin;
-    uint8_t cParentDirOff;
-    D2DrlgOutRoomPathNodeStrc* pAdvancedNode = ppNodeList->pHead;
-    int nStartX = *pnTargetPos;
-    int nStartY = pnTargetPos[1];
-    do {
-      BOOL bStepValid2;
-      if (pAdvancedNode->nX == nStartX && pAdvancedNode->nY == nStartY) {
-        return pAdvancedNode;
+    D2DrlgOutRoomPathNodeStrc* pNode = ppNodeList->pHead;
+    const int nTargetX = pnTargetPos[0];
+    const int nTargetY = pnTargetPos[1];
+    while (true) {
+      if (pNode->nX == nTargetX && pNode->nY == nTargetY) {
+        return pNode;
       }
 
-      nNextY = (int)(char)gaOutRoomPathDirectionDelta[pAdvancedNode->nDirection + 0x10] + pAdvancedNode->nY;
-      nNextX = (int)(char)gaOutRoomPathDirectionDelta[pAdvancedNode->nDirection + 0x14] + pAdvancedNode->nX;
-      bStepValid2 = DRLGOUTROOM_ValidatePathStep(pnTargetPos, nNextX, nNextY, pLevelCtx, pAdvancedNode);
-      if (bStepValid2) {
-        if (pAdvancedNode->nX == nNextX || (nMoveCost = 3 , pAdvancedNode->nY == nNextY)) {
-          nMoveCost = 2;
+      const int nX = (char)gaOutRoomPathDirectionDelta[pNode->nDirection + 0x14] + pNode->nX;
+      const int nY = (char)gaOutRoomPathDirectionDelta[pNode->nDirection + 0x10] + pNode->nY;
+      if (!DRLGOUTROOM_ValidatePathStep(pnTargetPos, nX, nY, pLevelCtx, pNode)) {
+        pNode = DRLGOUTROOM_AdvancePathDirection(ppNodeList, pNode);
+        if (!pNode) {
+          return nullptr;
         }
-
-        nMoveCost = pAdvancedNode->nGCost + nMoveCost;
-        nFCost = nNextX - nStartX;
-        if (nFCost < 0) {
-          nFCost = -nFCost;
-        }
-
-        nHCost = nNextY - nStartY;
-        if (nHCost < 0) {
-          nHCost = -nHCost;
-        }
-
-        nHMin = nFCost;
-        if (nFCost >= nHCost) {
-          nHMin = nHCost;
-          if (nFCost > nHCost) {
-            nHCost = nFCost;
-          }
-        }
-
-        nHMin += nHCost * 2;
-        nFCost = nHMin + nMoveCost;
-        if (nFCost <= nMaxFCost) {
-          if (!pAdvancedNode->pChild) {
-            ppNewNodeSlot = DRLGOUTROOM_AllocPathNodeInline(ppNodeList);
-
-            pAdvancedNode->pChild = ppNewNodeSlot;
-            if (!ppNewNodeSlot) {
-              return nullptr;
-            }
-
-            ppNewNodeSlot->pParent = pAdvancedNode;
-          }
-
-          pAdvancedNode = pAdvancedNode->pChild;
-          pAdvancedNode->nHCost = nHMin;
-          pAdvancedNode->nFCost = nFCost;
-          pAdvancedNode->nGCost = nMoveCost;
-          pAdvancedNode->nDirStepCount = 0;
-          nMoveCost = Path::DRLGPATH_GetPathDirection(nNextX, nNextY, nStartX, nStartY);
-          cParentDirOff = pAdvancedNode->pParent->nDirection;
-          cDirHalfStep = (char)(nMoveCost / 2);
-          pAdvancedNode->pDirDelta = (char*)(gaOutRoomPathDirectionDelta + ((uint8_t)(cParentDirOff - cDirHalfStep) & 3) * 4);
-          pAdvancedNode->nDirection = gaOutRoomPathDirectionDelta[((uint8_t)(cParentDirOff - cDirHalfStep) & 3) * 4] + cDirHalfStep & 3;
-          pAdvancedNode->nX = nNextX;
-          pAdvancedNode->nY = nNextY;
-          continue;
-        }
+        continue;
       }
 
-      pAdvancedNode = DRLGOUTROOM_AdvancePathDirection(ppNodeList, pAdvancedNode);
-      if (!pAdvancedNode) {
-        return nullptr;
+      const int nGCost = pNode->nGCost + DRLGOUTROOM_GetDirectionChangeCost(pNode, nX, nY);
+      const int nHCost = DRLGOUTROOM_EstimatePathDistance(nX, nY, nTargetX, nTargetY);
+      const int nFCost = nHCost + nGCost;
+      if (nFCost > nMaxFCost) {
+        pNode = DRLGOUTROOM_AdvancePathDirection(ppNodeList, pNode);
+        if (!pNode) {
+          return nullptr;
+        }
+        continue;
       }
-    } while (true);
+
+      if (!pNode->pChild) {
+        pNode->pChild = DRLGOUTROOM_AllocPathNodeInline(ppNodeList);
+        if (!pNode->pChild) {
+          return nullptr;
+        }
+        pNode->pChild->pParent = pNode;
+      }
+
+      pNode = pNode->pChild;
+      pNode->nHCost = nHCost;
+      pNode->nFCost = nFCost;
+      pNode->nGCost = nGCost;
+      pNode->nDirStepCount = 0;
+      const int nHalfDirection = Path::DRLGPATH_GetPathDirection(nX, nY, nTargetX, nTargetY) / 2;
+      pNode->pDirDelta = (char*)DRLGOUTROOM_GetDirectionDeltaLookup((char)nHalfDirection, pNode->pParent->nDirection);
+      pNode->nDirection = (*pNode->pDirDelta + nHalfDirection) & 3;
+      pNode->nX = nX;
+      pNode->nY = nY;
+    }
 }
 
 // DRLG level-generation: builds the room-graph path connecting wilderness level exit pair nExitIndex (aExitPoints2 start -> aExitPoints3 target, both converted from world to 8-unit grid coords). If the two exits are adjacent (Manhattan <=1) it just allocates two vertices directly. Otherwise runs an iterative A*-style search (DRLGOUTROOM_PathSearchStep over a ~9000-int node pool, growing the cost bound each pass) and, on success, walks the result node chain allocating a D2DrlgVertexStrc list into pWildData->pAdjacentVertices[nExitIndex] (positions from node[3]/[4]). Returns TRUE if a path was built, FALSE if no path within the cost budget. Vertices come from the level's DRLG memory pool.
@@ -2214,7 +2176,7 @@ static void * keep_0067d7e0 = (0 ? (DRLGOUTROOM_SetupRoomCoordsFromTable(*(D2Drl
 static void * keep_00680950 = (0 ? (DRLGOUTROOM_SlideGridNeighborBuffer(*(D2DrlgGridStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(int * *)0), (void *)0) : (void *)0);
 static void * keep_00681490 = (0 ? (DRLGOUTROOM_AllocPathNodeInline(*(D2DrlgOutRoomPathPoolStrc * *)0), (void *)0) : (void *)0);
 static void * keep_006814e0 = (0 ? (DRLGOUTROOM_EstimatePathDistance(*(int *)0, *(int *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_00681510 = (0 ? (DRLGOUTROOM_GetDirectionChangeCost(*(int * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_00681510 = (0 ? (DRLGOUTROOM_GetDirectionChangeCost(*(D2DrlgOutRoomPathNodeStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_00681540 = (0 ? (DRLGOUTROOM_GetDirectionDeltaLookup(*(char *)0, *(char *)0), (void *)0) : (void *)0);
 
 static void * keep_00642780 = (0 ? (Unreferenced_00642780(*(D2DrlgStrc * *)0), (void *)0) : (void *)0);

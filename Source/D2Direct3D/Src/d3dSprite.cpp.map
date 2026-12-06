@@ -277,6 +277,35 @@
       ]
     },
     {
+      "name": "RENDERER_D3D_IsSpriteOffscreen",
+      "address": "006b6700",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006b6700"
+        }
+      ],
+      "namespace": "D2Direct3D::Renderer::Direct3D",
+      "calledFunctions": [
+        "RENDERER_D3D_IsSpriteOffscreen"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pSpriteInfo",
+          "EDX:4"
+        ],
+        [
+          "nPosX",
+          "EAX:4"
+        ],
+        [
+          "nPosY",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "DrawPerspectiveImage",
       "address": "006b6730",
       "lines": [
