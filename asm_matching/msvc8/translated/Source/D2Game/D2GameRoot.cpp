@@ -115,6 +115,13 @@ void __stdcall GAME_ClearGlobalFlag_Thunk() {
     GAME_ClearGlobalFlag();
 }
 
+// Empties the string at szText and returns it; the first register argument is not read.
+// Unreferenced in 1.14d.
+char * __fastcall Unreferenced_005347a0(void * pUnused, char * szText) {
+    *szText = 0;
+    return szText;
+}
+
 void __fastcall nullsub(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pDefender, int32_t nChance, int32_t nRoll) {
 
 }
