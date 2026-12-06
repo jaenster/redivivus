@@ -325,63 +325,24 @@ void __fastcall MONSTER_InitLevelDifficultyScaling(::SGAMEDATA * pGame, D2Monste
 // Randomises the 16 visual component slots of a monster unit. Two paths: if pMonRegionField is 0 or its byte[3] is 0, iterates all 16 component indices via GetComponentsData and seeds each slot by RNG (power-of-two fast-path uses bitmask; otherwise modulo). Writes results into pUnitData->szCharName+4. If pMonRegionField has a count in byte[3], uses RANDOM_RandomNumberSelector to pick one appearance entry from the pMonRegionField table and writes it into pUnitData->sSeed/nPlayerGUID/nModSeed fields. No-ops on null unit or non-monster.
 // 1.14d mac: 001d7ef2
 void __fastcall MONSTER_RollComponentAppearance(D2MonsterRegionFieldStrc * pMonRegionField, D2UnitStrc * pUnit) {
-    D2SeedStrc DVar2;
-    uint32_t nRollResult;
-    uint8_t byComponent;
-    int nLoopCount;
-    uint32_t nComponentIndex;
-    uint8_t* pComponentData;
-    D2UnitDataMonsterStrc* pMonsterData;
-    uint64_t nSeedHighU;
-    uint32_t nSeedLow;
     if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
       return;
     }
-    if (!pMonRegionField || pMonRegionField->pad <= 0) {
-      if (false || !pUnit->pUnitData.pUnitDataMonster) {
-        pComponentData = 0;
-      } else {
-        pComponentData = pUnit->pUnitData.pUnitDataMonster->Components;
-      }
 
-      nComponentIndex = 0;
-      for (nLoopCount = 0; nLoopCount < 0x10; nLoopCount++) {
-        nRollResult = D2Common::DATATBLS::OverlayTbls::GetComponentsData(pUnit, nComponentIndex);
-        if ((int)nRollResult <= 0) {
-          byComponent = 0;
-        } else {
-          nSeedLow = pUnit->sSeed.nSeedLow;
-          nSeedHighU = (uint64_t)pUnit->sSeed.nSeedHigh;
-          if (nRollResult & nRollResult - 1) {
-            DVar2 = (D2SeedStrc)((uint64_t)nSeedLow * 0x6ac690c5 + nSeedHighU);
-            pUnit->sSeed.nSeedHigh = DVar2.nSeedHigh;
-            pUnit->sSeed.nSeedLow = DVar2.nSeedLow;
-            byComponent = (uint8_t)(DVar2.nSeedLow % nRollResult);
-          } else {
-            DVar2 = (D2SeedStrc)((uint64_t)nSeedLow * 0x6ac690c5 + nSeedHighU);
-            pUnit->sSeed.nSeedHigh = DVar2.nSeedHigh;
-            pUnit->sSeed.nSeedLow = DVar2.nSeedLow;
-            byComponent = (char)nRollResult - 1U & (uint8_t)DVar2.nSeedLow;
-          }
-        }
-
-        pComponentData[nComponentIndex] = byComponent;
-        nComponentIndex++;
+    if (pMonRegionField && pMonRegionField->pad > 0) {
+      D2MonsterRegionFieldSubStrc* pVariant = &pMonRegionField->aArray[D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, (uint32_t)pMonRegionField->pad)];
+      D2MonsterRegionFieldSubStrc* pComponents = (D2MonsterRegionFieldSubStrc*)(pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->Components : nullptr);
+      if (pComponents) {
+        *pComponents = *pVariant;
       }
     } else {
-      D2MonsterRegionFieldSubStrc* pDVar1;
-      nRollResult = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, (uint32_t)pMonRegionField->pad);
-      pDVar1 = pMonRegionField->aArray + nRollResult;
-      if (pUnit->eUnitType == UNIT_MONSTER) {
-        pMonsterData = pUnit->pUnitData.pUnitDataMonster;
-        if (pMonsterData && pMonsterData->Components) {
-          *(uint32_t*)pMonsterData->Components = *(uint32_t*)pDVar1->aComponentVariants;
-          *(uint32_t*)(pMonsterData->Components + 4) = *(uint32_t*)(pDVar1->aComponentVariants + 4);
-          *(uint32_t*)(pMonsterData->Components + 8) = *(uint32_t*)(pDVar1->aComponentVariants + 8);
-          *(uint32_t*)(pMonsterData->Components + 0xc) = *(uint32_t*)(pDVar1->aComponentVariants + 0xc);
-          return;
-        }
-      }
+      uint8_t* pComponents = pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->Components : nullptr;
+      int32_t nComponent = 0;
+      int32_t nCount = 16;
+      do {
+        pComponents[nComponent] = (uint8_t)D2_SeedRollLimited(&pUnit->sSeed, D2Common::DATATBLS::OverlayTbls::GetComponentsData(pUnit, nComponent));
+        nComponent++;
+      } while (--nCount);
     }
 }
 
