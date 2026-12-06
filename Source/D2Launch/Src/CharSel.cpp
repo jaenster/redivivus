@@ -1340,133 +1340,85 @@ void __stdcall CHARSEL_ScrollCharList(int32_t nScrollDelta) {
 
 // 1.14d mac: 002c049e
 BOOL __stdcall CHARSEL_HandleKeyNavExpansion(D2ControlMsg * pKeyMsg) {
-    uint32_t nNewSelectedIndex;
-    uint32_t nCandidateIndex;
-    bool bIsEvenColumn;
-    if (pKeyMsg->uMsg == 0x102) {
-      return 0;
-    }
-
-    switch (pKeyMsg->wParam) {
-      case 0x28:
-        if (nSelectedCharIndex < TotalCurrentChars - 1 && (nNewSelectedIndex = nSelectedCharIndex + 2 , (int)nNewSelectedIndex <= TotalCurrentChars - 1)) {
-          nSelectedCharIndex = nNewSelectedIndex;
-          if ((int)nNewSelectedIndex < g_nCharSelNavigationIndex) {
-            goto scroll_view_to;
-          }
-          if ((int)nNewSelectedIndex > gnCharSelScreenSlotCount - 1 + g_nCharSelNavigationIndex) {
-            nCandidateIndex = nNewSelectedIndex & 0x80000001;
-            bIsEvenColumn = !nCandidateIndex;
-            if ((int)nCandidateIndex < 0) {
-              bIsEvenColumn = (nCandidateIndex - 1 | -2) == -1;
-            }
-            if (bIsEvenColumn) {
-              g_nCharSelNavigationIndex = nNewSelectedIndex - gnCharSelScreenSlotCount + 2;
+    if (pKeyMsg->uMsg != 0x102) {
+      switch (pKeyMsg->wParam) {
+        case VK_DOWN:
+          if (nSelectedCharIndex < TotalCurrentChars - 1) {
+            nSelectedCharIndex += 2;
+            if (nSelectedCharIndex > TotalCurrentChars - 1) {
+              nSelectedCharIndex -= 2;
+            } else if (nSelectedCharIndex < g_nCharSelNavigationIndex) {
+              g_nCharSelNavigationIndex = nSelectedCharIndex;
+            } else if (nSelectedCharIndex > g_nCharSelNavigationIndex + gnCharSelScreenSlotCount - 1) {
+              if (nSelectedCharIndex % 2 == 0) {
+                g_nCharSelNavigationIndex = nSelectedCharIndex - gnCharSelScreenSlotCount + 2;
+              } else {
+                g_nCharSelNavigationIndex = nSelectedCharIndex - gnCharSelScreenSlotCount + 1;
+              }
               CHARSEL_ScrollCharList(1);
-              DRAW_LocalCharsInSelectionScreen0();
-              CHARSEL_UpdateSelectedCharDisplay();
-              return 1;
             }
-
-            g_nCharSelNavigationIndex = nNewSelectedIndex - gnCharSelScreenSlotCount + 1;
-            CHARSEL_ScrollCharList(1);
-            DRAW_LocalCharsInSelectionScreen0();
-            CHARSEL_UpdateSelectedCharDisplay();
-            return 1;
           }
-        }
-      break;
-      case 0x26:
-        if (nSelectedCharIndex <= 0 || (nCandidateIndex = nSelectedCharIndex - 2 , (int)nCandidateIndex < 0)) {
           break;
-        }
-      if ((int)nCandidateIndex < g_nCharSelNavigationIndex) {
-        nNewSelectedIndex = nCandidateIndex & 0x80000001;
-        bIsEvenColumn = !nNewSelectedIndex;
-        if ((int)nNewSelectedIndex < 0) {
-          bIsEvenColumn = (nNewSelectedIndex - 1 | -2) == -1;
-        }
 
-        g_nCharSelNavigationIndex = nCandidateIndex;
-        if (!bIsEvenColumn) {
-          g_nCharSelNavigationIndex = nSelectedCharIndex - 3;
-        }
-
-        nSelectedCharIndex = nCandidateIndex;
-        CHARSEL_ScrollCharList(-1);
-        DRAW_LocalCharsInSelectionScreen0();
-        CHARSEL_UpdateSelectedCharDisplay();
-        return 1;
-      }
-
-      nSelectedCharIndex = nCandidateIndex;
-      if ((int)nCandidateIndex <= gnCharSelScreenSlotCount - 1 + g_nCharSelNavigationIndex) {
-        break;
-      }
-
-      nNewSelectedIndex = nCandidateIndex - gnCharSelScreenSlotCount + 2;
-      goto scroll_view_to;
-      case 0x27:
-        if (nSelectedCharIndex >= TotalCurrentChars - 1) {
+        case VK_UP:
+          if (nSelectedCharIndex > 0) {
+            nSelectedCharIndex -= 2;
+            if (nSelectedCharIndex < 0) {
+              nSelectedCharIndex += 2;
+            } else if (nSelectedCharIndex < g_nCharSelNavigationIndex) {
+              if (nSelectedCharIndex % 2 != 0) {
+                g_nCharSelNavigationIndex = nSelectedCharIndex - 1;
+              } else {
+                g_nCharSelNavigationIndex = nSelectedCharIndex;
+              }
+              CHARSEL_ScrollCharList(-1);
+            } else if (nSelectedCharIndex > g_nCharSelNavigationIndex + gnCharSelScreenSlotCount - 1) {
+              g_nCharSelNavigationIndex = nSelectedCharIndex - gnCharSelScreenSlotCount + 2;
+            }
+          }
           break;
-        }
-      nNewSelectedIndex = nSelectedCharIndex & 0x80000001;
-      bIsEvenColumn = !nNewSelectedIndex;
-      if ((int)nNewSelectedIndex < 0) {
-        bIsEvenColumn = (nNewSelectedIndex - 1 | -2) == -1;
-      }
-      if (!bIsEvenColumn) {
-        break;
-      }
 
-      nNewSelectedIndex = nSelectedCharIndex + 1;
-      select_and_scroll_into_view:
-      nSelectedCharIndex = nNewSelectedIndex;
-      if ((int)nNewSelectedIndex < g_nCharSelNavigationIndex) {
-        scroll_view_to:
-        g_nCharSelNavigationIndex = nNewSelectedIndex;
-        DRAW_LocalCharsInSelectionScreen0();
-        CHARSEL_UpdateSelectedCharDisplay();
-        return 1;
-      }
-      if ((int)nNewSelectedIndex > gnCharSelScreenSlotCount - 1 + g_nCharSelNavigationIndex) {
-        g_nCharSelNavigationIndex = nNewSelectedIndex - gnCharSelScreenSlotCount + 1;
-        DRAW_LocalCharsInSelectionScreen0();
-        CHARSEL_UpdateSelectedCharDisplay();
-        return 1;
-      }
-
-      break;
-      case 0x25:
-        if (nSelectedCharIndex <= 0) {
+        case VK_RIGHT:
+          if (nSelectedCharIndex < TotalCurrentChars - 1 && nSelectedCharIndex % 2 == 0) {
+            nSelectedCharIndex += 1;
+            if (nSelectedCharIndex < g_nCharSelNavigationIndex) {
+              g_nCharSelNavigationIndex = nSelectedCharIndex;
+            } else if (nSelectedCharIndex > g_nCharSelNavigationIndex + gnCharSelScreenSlotCount - 1) {
+              g_nCharSelNavigationIndex = nSelectedCharIndex - gnCharSelScreenSlotCount + 1;
+            }
+          }
           break;
-        }
-      nNewSelectedIndex = nSelectedCharIndex & 0x80000001;
-      bIsEvenColumn = !nNewSelectedIndex;
-      if ((int)nNewSelectedIndex < 0) {
-        bIsEvenColumn = (nNewSelectedIndex - 1 | -2) == -1;
-      }
-      if (bIsEvenColumn) {
-        break;
+
+        case VK_LEFT:
+          if (nSelectedCharIndex > 0 && nSelectedCharIndex % 2 != 0) {
+            nSelectedCharIndex -= 1;
+            if (nSelectedCharIndex < g_nCharSelNavigationIndex) {
+              g_nCharSelNavigationIndex = nSelectedCharIndex;
+            } else if (nSelectedCharIndex > g_nCharSelNavigationIndex + gnCharSelScreenSlotCount - 1) {
+              g_nCharSelNavigationIndex = nSelectedCharIndex - gnCharSelScreenSlotCount + 1;
+            }
+          }
+          break;
+
+        case VK_HOME:
+          g_nCharSelNavigationIndex = 0;
+          nSelectedCharIndex = 0;
+          break;
+
+        case VK_END:
+          if (TotalCurrentChars > gnCharSelScreenSlotCount) {
+            g_nCharSelNavigationIndex = TotalCurrentChars - gnCharSelScreenSlotCount;
+          }
+          nSelectedCharIndex = TotalCurrentChars - 1;
+          break;
       }
 
-      nNewSelectedIndex = nSelectedCharIndex - 1;
-      goto select_and_scroll_into_view;
-      case 0x24:
-        nSelectedCharIndex = 0;
-      g_nCharSelNavigationIndex = 0;
-      break;
-      case 0x23:
-        if (TotalCurrentChars > gnCharSelScreenSlotCount) {
-          g_nCharSelNavigationIndex = TotalCurrentChars - gnCharSelScreenSlotCount;
-        }
-      nSelectedCharIndex = TotalCurrentChars - 1;
-      break;
+      DRAW_LocalCharsInSelectionScreen0();
+      CHARSEL_UpdateSelectedCharDisplay();
+      return 1;
     }
 
-    DRAW_LocalCharsInSelectionScreen0();
-    CHARSEL_UpdateSelectedCharDisplay();
-    return 1;
+    return 0;
 }
 
 // 1.14d mac: 002c06a4
