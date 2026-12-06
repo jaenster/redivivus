@@ -4,78 +4,78 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8765 = &TXT_MonStats_GetBaseId_NoChecks; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8766 = &MONSTER_FindUnitInPartySlot; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8767 = &MONSTER_SetClearPartyFlags; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8768 = &MONSTER_EquipFromClassTable; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8769 = &MONSTER_OnCreateAttachQuests; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8770 = &MONSTER_ApplySpecialUmods; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8771 = &SpawnMonsterAtUnit; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8772 = &SpawnMonsterBase; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8773 = &SpawnMinions_BySlot; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8774 = &SpawnMinions_ByPattern; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8775 = &FindDiagonalNonCollisionCoords; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8776 = &MONSTER_SpawnMinionGroup; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8777 = &CreateMonster; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8778 = &SpawnMonsterAtRoomPos; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8779 = &SpawnMonsterAtCoordList; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8780 = &SpawnMonsterInRoomCoordList; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8781 = &SpawnMonsterAtRoomPosSimple; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8782 = &SpawnMonsterAtRoomPosGuid; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8783 = &SpawnMonsterSetOwnOwner; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8784 = &SpawnMinions_AtXY; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8785 = &SpawnMonsterAtUnitOffset; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8786 = &MONSTER_SpawnPredefinedAtUnit; }
-namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8787 = &SpawnRandomMonster; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8766 = &TXT_MonStats_GetBaseId_NoChecks; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8767 = &MONSTER_FindUnitInPartySlot; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8768 = &MONSTER_SetClearPartyFlags; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8769 = &MONSTER_EquipFromClassTable; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8770 = &MONSTER_OnCreateAttachQuests; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8771 = &MONSTER_ApplySpecialUmods; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8772 = &SpawnMonsterAtUnit; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8773 = &SpawnMonsterBase; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8774 = &SpawnMinions_BySlot; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8775 = &SpawnMinions_ByPattern; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8776 = &FindDiagonalNonCollisionCoords; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8777 = &MONSTER_SpawnMinionGroup; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8778 = &CreateMonster; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8779 = &SpawnMonsterAtRoomPos; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8780 = &SpawnMonsterAtCoordList; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8781 = &SpawnMonsterInRoomCoordList; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8782 = &SpawnMonsterAtRoomPosSimple; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8783 = &SpawnMonsterAtRoomPosGuid; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8784 = &SpawnMonsterSetOwnOwner; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8785 = &SpawnMinions_AtXY; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8786 = &SpawnMonsterAtUnitOffset; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8787 = &MONSTER_SpawnPredefinedAtUnit; }
+namespace D2Game::Monster::Create { constexpr auto d2lua_ov_8788 = &SpawnRandomMonster; }
 
-D2LUA_OV_CHECK("D2Game.Monster.Create.TXT_MonStats_GetBaseId_NoChecks", ::D2Game::Monster::Create::d2lua_ov_8765, "nn");
-D2LUA_OV_CHECK("D2Game.Monster.Create.MONSTER_FindUnitInPartySlot", ::D2Game::Monster::Create::d2lua_ov_8766, "pwp");
-D2LUA_OV_CHECK("D2Game.Monster.Create.MONSTER_SetClearPartyFlags", ::D2Game::Monster::Create::d2lua_ov_8767, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Monster.Create.MONSTER_EquipFromClassTable", ::D2Game::Monster::Create::d2lua_ov_8768, "vw");
-D2LUA_OV_CHECK("D2Game.Monster.Create.MONSTER_OnCreateAttachQuests", ::D2Game::Monster::Create::d2lua_ov_8769, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.Create.MONSTER_ApplySpecialUmods", ::D2Game::Monster::Create::d2lua_ov_8770, "vwp");
-D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterAtUnit", ::D2Game::Monster::Create::d2lua_ov_8771, "wpwnnnn");
-D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterBase", ::D2Game::Monster::Create::d2lua_ov_8772, "wpwnnnn");
-D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMinions_BySlot", ::D2Game::Monster::Create::d2lua_ov_8773, "npwnnnnn");
-D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMinions_ByPattern", ::D2Game::Monster::Create::d2lua_ov_8774, "npwnnnnn");
-D2LUA_OV_CHECK("D2Game.Monster.Create.FindDiagonalNonCollisionCoords", ::D2Game::Monster::Create::d2lua_ov_8775, "nppp");
-D2LUA_OV_CHECK("D2Game.Monster.Create.MONSTER_SpawnMinionGroup", ::D2Game::Monster::Create::d2lua_ov_8776, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.Create.CreateMonster", ::D2Game::Monster::Create::d2lua_ov_8777, "wp");
-D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterAtRoomPos", ::D2Game::Monster::Create::d2lua_ov_8778, "wppnnnnnn");
-D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterAtCoordList", ::D2Game::Monster::Create::d2lua_ov_8779, "wppwnnnn");
-D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterInRoomCoordList", ::D2Game::Monster::Create::d2lua_ov_8780, "wpppnnnnnn");
-D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterAtRoomPosSimple", ::D2Game::Monster::Create::d2lua_ov_8781, "wppnnnnn");
-D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterAtRoomPosGuid", ::D2Game::Monster::Create::d2lua_ov_8782, "wppnnnnnnn");
-D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterSetOwnOwner", ::D2Game::Monster::Create::d2lua_ov_8783, "wppnnnnnnn");
-D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMinions_AtXY", ::D2Game::Monster::Create::d2lua_ov_8784, "npwnnnnnnn");
-D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterAtUnitOffset", ::D2Game::Monster::Create::d2lua_ov_8785, "nppnnwnnpn");
-D2LUA_OV_CHECK("D2Game.Monster.Create.MONSTER_SpawnPredefinedAtUnit", ::D2Game::Monster::Create::d2lua_ov_8786, "nppnnwnn");
-D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnRandomMonster", ::D2Game::Monster::Create::d2lua_ov_8787, "nppnn");
+D2LUA_OV_CHECK("D2Game.Monster.Create.TXT_MonStats_GetBaseId_NoChecks", ::D2Game::Monster::Create::d2lua_ov_8766, "nn");
+D2LUA_OV_CHECK("D2Game.Monster.Create.MONSTER_FindUnitInPartySlot", ::D2Game::Monster::Create::d2lua_ov_8767, "pwp");
+D2LUA_OV_CHECK("D2Game.Monster.Create.MONSTER_SetClearPartyFlags", ::D2Game::Monster::Create::d2lua_ov_8768, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Monster.Create.MONSTER_EquipFromClassTable", ::D2Game::Monster::Create::d2lua_ov_8769, "vw");
+D2LUA_OV_CHECK("D2Game.Monster.Create.MONSTER_OnCreateAttachQuests", ::D2Game::Monster::Create::d2lua_ov_8770, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.Create.MONSTER_ApplySpecialUmods", ::D2Game::Monster::Create::d2lua_ov_8771, "vwp");
+D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterAtUnit", ::D2Game::Monster::Create::d2lua_ov_8772, "wpwnnnn");
+D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterBase", ::D2Game::Monster::Create::d2lua_ov_8773, "wpwnnnn");
+D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMinions_BySlot", ::D2Game::Monster::Create::d2lua_ov_8774, "npwnnnnn");
+D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMinions_ByPattern", ::D2Game::Monster::Create::d2lua_ov_8775, "npwnnnnn");
+D2LUA_OV_CHECK("D2Game.Monster.Create.FindDiagonalNonCollisionCoords", ::D2Game::Monster::Create::d2lua_ov_8776, "nppp");
+D2LUA_OV_CHECK("D2Game.Monster.Create.MONSTER_SpawnMinionGroup", ::D2Game::Monster::Create::d2lua_ov_8777, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.Create.CreateMonster", ::D2Game::Monster::Create::d2lua_ov_8778, "wp");
+D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterAtRoomPos", ::D2Game::Monster::Create::d2lua_ov_8779, "wppnnnnnn");
+D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterAtCoordList", ::D2Game::Monster::Create::d2lua_ov_8780, "wppwnnnn");
+D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterInRoomCoordList", ::D2Game::Monster::Create::d2lua_ov_8781, "wpppnnnnnn");
+D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterAtRoomPosSimple", ::D2Game::Monster::Create::d2lua_ov_8782, "wppnnnnn");
+D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterAtRoomPosGuid", ::D2Game::Monster::Create::d2lua_ov_8783, "wppnnnnnnn");
+D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterSetOwnOwner", ::D2Game::Monster::Create::d2lua_ov_8784, "wppnnnnnnn");
+D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMinions_AtXY", ::D2Game::Monster::Create::d2lua_ov_8785, "npwnnnnnnn");
+D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterAtUnitOffset", ::D2Game::Monster::Create::d2lua_ov_8786, "nppnnwnnpn");
+D2LUA_OV_CHECK("D2Game.Monster.Create.MONSTER_SpawnPredefinedAtUnit", ::D2Game::Monster::Create::d2lua_ov_8787, "nppnnwnn");
+D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnRandomMonster", ::D2Game::Monster::Create::d2lua_ov_8788, "nppnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8765, "D2Game.Monster.Create.TXT_MonStats_GetBaseId_NoChecks", ::D2Game::Monster::Create::d2lua_ov_8765, 2, "nn", ""),
-    D2LUA_OV(8766, "D2Game.Monster.Create.MONSTER_FindUnitInPartySlot", ::D2Game::Monster::Create::d2lua_ov_8766, 2, "pwp", "int|D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(8767, "D2Game.Monster.Create.MONSTER_SetClearPartyFlags", ::D2Game::Monster::Create::d2lua_ov_8767, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8768, "D2Game.Monster.Create.MONSTER_EquipFromClassTable", ::D2Game::Monster::Create::d2lua_ov_8768, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(8769, "D2Game.Monster.Create.MONSTER_OnCreateAttachQuests", ::D2Game::Monster::Create::d2lua_ov_8769, 2, "vpw", "D2UnknownCreateMonsterStrc|D2UnitStrc"),
-    D2LUA_OV(8770, "D2Game.Monster.Create.MONSTER_ApplySpecialUmods", ::D2Game::Monster::Create::d2lua_ov_8770, 2, "vwp", "D2UnitStrc|D2UnknownCreateMonsterStrc"),
-    D2LUA_OV(8771, "D2Game.Monster.Create.SpawnMonsterAtUnit", ::D2Game::Monster::Create::d2lua_ov_8771, 2, "wpwnnnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8772, "D2Game.Monster.Create.SpawnMonsterBase", ::D2Game::Monster::Create::d2lua_ov_8772, 2, "wpwnnnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8773, "D2Game.Monster.Create.SpawnMinions_BySlot", ::D2Game::Monster::Create::d2lua_ov_8773, 2, "npwnnnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8774, "D2Game.Monster.Create.SpawnMinions_ByPattern", ::D2Game::Monster::Create::d2lua_ov_8774, 2, "npwnnnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8775, "D2Game.Monster.Create.FindDiagonalNonCollisionCoords", ::D2Game::Monster::Create::d2lua_ov_8775, 2, "nppp", "D2RoomStrc|int|int"),
-    D2LUA_OV(8776, "D2Game.Monster.Create.MONSTER_SpawnMinionGroup", ::D2Game::Monster::Create::d2lua_ov_8776, 2, "vpw", "D2UnknownCreateMonsterStrc|D2UnitStrc"),
-    D2LUA_OV(8777, "D2Game.Monster.Create.CreateMonster", ::D2Game::Monster::Create::d2lua_ov_8777, 2, "wp", "D2UnitStrc|D2UnknownCreateMonsterStrc"),
-    D2LUA_OV(8778, "D2Game.Monster.Create.SpawnMonsterAtRoomPos", ::D2Game::Monster::Create::d2lua_ov_8778, 2, "wppnnnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8779, "D2Game.Monster.Create.SpawnMonsterAtCoordList", ::D2Game::Monster::Create::d2lua_ov_8779, 2, "wppwnnnn", "D2UnitStrc|SGAMEDATA|D2RoomCoordListStrc|D2UnitStrc"),
-    D2LUA_OV(8780, "D2Game.Monster.Create.SpawnMonsterInRoomCoordList", ::D2Game::Monster::Create::d2lua_ov_8780, 2, "wpppnnnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc|D2RoomCoordListStrc"),
-    D2LUA_OV(8781, "D2Game.Monster.Create.SpawnMonsterAtRoomPosSimple", ::D2Game::Monster::Create::d2lua_ov_8781, 2, "wppnnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8782, "D2Game.Monster.Create.SpawnMonsterAtRoomPosGuid", ::D2Game::Monster::Create::d2lua_ov_8782, 2, "wppnnnnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8783, "D2Game.Monster.Create.SpawnMonsterSetOwnOwner", ::D2Game::Monster::Create::d2lua_ov_8783, 2, "wppnnnnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(8784, "D2Game.Monster.Create.SpawnMinions_AtXY", ::D2Game::Monster::Create::d2lua_ov_8784, 2, "npwnnnnnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8785, "D2Game.Monster.Create.SpawnMonsterAtUnitOffset", ::D2Game::Monster::Create::d2lua_ov_8785, 2, "nppnnwnnpn", "SGAMEDATA|D2RoomStrc|D2UnitStrc|int"),
-    D2LUA_OV(8786, "D2Game.Monster.Create.MONSTER_SpawnPredefinedAtUnit", ::D2Game::Monster::Create::d2lua_ov_8786, 2, "nppnnwnn", "SGAMEDATA|D2RoomStrc|D2UnitStrc"),
-    D2LUA_OV(8787, "D2Game.Monster.Create.SpawnRandomMonster", ::D2Game::Monster::Create::d2lua_ov_8787, 2, "nppnn", "SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8766, "D2Game.Monster.Create.TXT_MonStats_GetBaseId_NoChecks", ::D2Game::Monster::Create::d2lua_ov_8766, 2, "nn", ""),
+    D2LUA_OV(8767, "D2Game.Monster.Create.MONSTER_FindUnitInPartySlot", ::D2Game::Monster::Create::d2lua_ov_8767, 2, "pwp", "int|D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(8768, "D2Game.Monster.Create.MONSTER_SetClearPartyFlags", ::D2Game::Monster::Create::d2lua_ov_8768, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8769, "D2Game.Monster.Create.MONSTER_EquipFromClassTable", ::D2Game::Monster::Create::d2lua_ov_8769, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(8770, "D2Game.Monster.Create.MONSTER_OnCreateAttachQuests", ::D2Game::Monster::Create::d2lua_ov_8770, 2, "vpw", "D2UnknownCreateMonsterStrc|D2UnitStrc"),
+    D2LUA_OV(8771, "D2Game.Monster.Create.MONSTER_ApplySpecialUmods", ::D2Game::Monster::Create::d2lua_ov_8771, 2, "vwp", "D2UnitStrc|D2UnknownCreateMonsterStrc"),
+    D2LUA_OV(8772, "D2Game.Monster.Create.SpawnMonsterAtUnit", ::D2Game::Monster::Create::d2lua_ov_8772, 2, "wpwnnnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8773, "D2Game.Monster.Create.SpawnMonsterBase", ::D2Game::Monster::Create::d2lua_ov_8773, 2, "wpwnnnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8774, "D2Game.Monster.Create.SpawnMinions_BySlot", ::D2Game::Monster::Create::d2lua_ov_8774, 2, "npwnnnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8775, "D2Game.Monster.Create.SpawnMinions_ByPattern", ::D2Game::Monster::Create::d2lua_ov_8775, 2, "npwnnnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8776, "D2Game.Monster.Create.FindDiagonalNonCollisionCoords", ::D2Game::Monster::Create::d2lua_ov_8776, 2, "nppp", "D2RoomStrc|int|int"),
+    D2LUA_OV(8777, "D2Game.Monster.Create.MONSTER_SpawnMinionGroup", ::D2Game::Monster::Create::d2lua_ov_8777, 2, "vpw", "D2UnknownCreateMonsterStrc|D2UnitStrc"),
+    D2LUA_OV(8778, "D2Game.Monster.Create.CreateMonster", ::D2Game::Monster::Create::d2lua_ov_8778, 2, "wp", "D2UnitStrc|D2UnknownCreateMonsterStrc"),
+    D2LUA_OV(8779, "D2Game.Monster.Create.SpawnMonsterAtRoomPos", ::D2Game::Monster::Create::d2lua_ov_8779, 2, "wppnnnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8780, "D2Game.Monster.Create.SpawnMonsterAtCoordList", ::D2Game::Monster::Create::d2lua_ov_8780, 2, "wppwnnnn", "D2UnitStrc|SGAMEDATA|D2RoomCoordListStrc|D2UnitStrc"),
+    D2LUA_OV(8781, "D2Game.Monster.Create.SpawnMonsterInRoomCoordList", ::D2Game::Monster::Create::d2lua_ov_8781, 2, "wpppnnnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc|D2RoomCoordListStrc"),
+    D2LUA_OV(8782, "D2Game.Monster.Create.SpawnMonsterAtRoomPosSimple", ::D2Game::Monster::Create::d2lua_ov_8782, 2, "wppnnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8783, "D2Game.Monster.Create.SpawnMonsterAtRoomPosGuid", ::D2Game::Monster::Create::d2lua_ov_8783, 2, "wppnnnnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8784, "D2Game.Monster.Create.SpawnMonsterSetOwnOwner", ::D2Game::Monster::Create::d2lua_ov_8784, 2, "wppnnnnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(8785, "D2Game.Monster.Create.SpawnMinions_AtXY", ::D2Game::Monster::Create::d2lua_ov_8785, 2, "npwnnnnnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8786, "D2Game.Monster.Create.SpawnMonsterAtUnitOffset", ::D2Game::Monster::Create::d2lua_ov_8786, 2, "nppnnwnnpn", "SGAMEDATA|D2RoomStrc|D2UnitStrc|int"),
+    D2LUA_OV(8787, "D2Game.Monster.Create.MONSTER_SpawnPredefinedAtUnit", ::D2Game::Monster::Create::d2lua_ov_8787, 2, "nppnnwnn", "SGAMEDATA|D2RoomStrc|D2UnitStrc"),
+    D2LUA_OV(8788, "D2Game.Monster.Create.SpawnRandomMonster", ::D2Game::Monster::Create::d2lua_ov_8788, 2, "nppnn", "SGAMEDATA|D2RoomStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Monster_Create = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,84 +4,84 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_881 = &ClientAppModeQueue; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_882 = &CLIENTMODE_GetCurrentAppMode; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_883 = &CmdLine_ShowHelpIfNotDeveloper; }
-namespace D2Client { constexpr auto d2lua_ov_884 = &WINMAIN_TestMemoryAccess; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_885 = &CmdLine_StopRecordingSetFlags; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_886 = &CmdLine_EnableRecording; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_887 = &CmdLine_ShowHelpCallback; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_888 = &CLIENTMODEIN_CmdLineCallback_ShowHelp; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_889 = &CmdLine_SaveDefaultCommandLine; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_890 = &CmdLine_SetAppMode; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_891 = &LoadDataForGameAndSetupServer; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_882 = &ClientAppModeQueue; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_883 = &CLIENTMODE_GetCurrentAppMode; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_884 = &CmdLine_ShowHelpIfNotDeveloper; }
+namespace D2Client { constexpr auto d2lua_ov_885 = &WINMAIN_TestMemoryAccess; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_886 = &CmdLine_StopRecordingSetFlags; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_887 = &CmdLine_EnableRecording; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_888 = &CmdLine_ShowHelpCallback; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_889 = &CLIENTMODEIN_CmdLineCallback_ShowHelp; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_890 = &CmdLine_SaveDefaultCommandLine; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_891 = &CmdLine_SetAppMode; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_892 = &LoadDataForGameAndSetupServer; }
 #if !D2_MAC_CARBON
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_892 = &Unreferenced_0044b780; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_893 = &Unreferenced_0044b780; }
 #endif
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_893 = &D2IniData_Getter; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_894 = &CLIENT_GetBNetClientCallbacks; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_895 = &CLIENTMODE_GetGamePasswordPart1; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_896 = &CLIENTMODE_GetGamePasswordPart2; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_897 = &CLIENTMODE_GetGamePasswordPart3; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_898 = &CLIENTMODE_IsHardcoreCharacter; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_899 = &CLIENTMODE_SetCharacterDied; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_900 = &D2CLIENT_SetExitVar1; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_901 = &GAME_GetQuitGame; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_902 = &fAPPMODE_client_ReturnAppMode; }
-namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_903 = &StaticInit_gpszCmdLineCaptionStr; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_894 = &D2IniData_Getter; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_895 = &CLIENT_GetBNetClientCallbacks; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_896 = &CLIENTMODE_GetGamePasswordPart1; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_897 = &CLIENTMODE_GetGamePasswordPart2; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_898 = &CLIENTMODE_GetGamePasswordPart3; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_899 = &CLIENTMODE_IsHardcoreCharacter; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_900 = &CLIENTMODE_SetCharacterDied; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_901 = &D2CLIENT_SetExitVar1; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_902 = &GAME_GetQuitGame; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_903 = &fAPPMODE_client_ReturnAppMode; }
+namespace D2Client::ClientModeInGame { constexpr auto d2lua_ov_904 = &StaticInit_gpszCmdLineCaptionStr; }
 
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.ClientAppModeQueue", ::D2Client::ClientModeInGame::d2lua_ov_881, "vn");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODE_GetCurrentAppMode", ::D2Client::ClientModeInGame::d2lua_ov_882, "n");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.CmdLine_ShowHelpIfNotDeveloper", ::D2Client::ClientModeInGame::d2lua_ov_883, "npp");
-D2LUA_OV_CHECK("D2Client.WINMAIN_TestMemoryAccess", ::D2Client::d2lua_ov_884, "npp");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.CmdLine_StopRecordingSetFlags", ::D2Client::ClientModeInGame::d2lua_ov_885, "npp");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.CmdLine_EnableRecording", ::D2Client::ClientModeInGame::d2lua_ov_886, "npp");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.CmdLine_ShowHelpCallback", ::D2Client::ClientModeInGame::d2lua_ov_887, "nn");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODEIN_CmdLineCallback_ShowHelp", ::D2Client::ClientModeInGame::d2lua_ov_888, "vp");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.CmdLine_SaveDefaultCommandLine", ::D2Client::ClientModeInGame::d2lua_ov_889, "npp");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.CmdLine_SetAppMode", ::D2Client::ClientModeInGame::d2lua_ov_890, "npp");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.LoadDataForGameAndSetupServer", ::D2Client::ClientModeInGame::d2lua_ov_891, "np");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.ClientAppModeQueue", ::D2Client::ClientModeInGame::d2lua_ov_882, "vn");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODE_GetCurrentAppMode", ::D2Client::ClientModeInGame::d2lua_ov_883, "n");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.CmdLine_ShowHelpIfNotDeveloper", ::D2Client::ClientModeInGame::d2lua_ov_884, "npp");
+D2LUA_OV_CHECK("D2Client.WINMAIN_TestMemoryAccess", ::D2Client::d2lua_ov_885, "npp");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.CmdLine_StopRecordingSetFlags", ::D2Client::ClientModeInGame::d2lua_ov_886, "npp");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.CmdLine_EnableRecording", ::D2Client::ClientModeInGame::d2lua_ov_887, "npp");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.CmdLine_ShowHelpCallback", ::D2Client::ClientModeInGame::d2lua_ov_888, "nn");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODEIN_CmdLineCallback_ShowHelp", ::D2Client::ClientModeInGame::d2lua_ov_889, "vp");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.CmdLine_SaveDefaultCommandLine", ::D2Client::ClientModeInGame::d2lua_ov_890, "npp");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.CmdLine_SetAppMode", ::D2Client::ClientModeInGame::d2lua_ov_891, "npp");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.LoadDataForGameAndSetupServer", ::D2Client::ClientModeInGame::d2lua_ov_892, "np");
 #if !D2_MAC_CARBON
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.Unreferenced_0044b780", ::D2Client::ClientModeInGame::d2lua_ov_892, "v");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.Unreferenced_0044b780", ::D2Client::ClientModeInGame::d2lua_ov_893, "v");
 #endif
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.D2IniData_Getter", ::D2Client::ClientModeInGame::d2lua_ov_893, "p");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENT_GetBNetClientCallbacks", ::D2Client::ClientModeInGame::d2lua_ov_894, "p");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODE_GetGamePasswordPart1", ::D2Client::ClientModeInGame::d2lua_ov_895, "p");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODE_GetGamePasswordPart2", ::D2Client::ClientModeInGame::d2lua_ov_896, "p");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODE_GetGamePasswordPart3", ::D2Client::ClientModeInGame::d2lua_ov_897, "p");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODE_IsHardcoreCharacter", ::D2Client::ClientModeInGame::d2lua_ov_898, "n");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODE_SetCharacterDied", ::D2Client::ClientModeInGame::d2lua_ov_899, "v");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.D2CLIENT_SetExitVar1", ::D2Client::ClientModeInGame::d2lua_ov_900, "vn");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.GAME_GetQuitGame", ::D2Client::ClientModeInGame::d2lua_ov_901, "n");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.fAPPMODE_client_ReturnAppMode", ::D2Client::ClientModeInGame::d2lua_ov_902, "npp");
-D2LUA_OV_CHECK("D2Client.ClientModeInGame.StaticInit_gpszCmdLineCaptionStr", ::D2Client::ClientModeInGame::d2lua_ov_903, "v");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.D2IniData_Getter", ::D2Client::ClientModeInGame::d2lua_ov_894, "p");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENT_GetBNetClientCallbacks", ::D2Client::ClientModeInGame::d2lua_ov_895, "p");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODE_GetGamePasswordPart1", ::D2Client::ClientModeInGame::d2lua_ov_896, "p");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODE_GetGamePasswordPart2", ::D2Client::ClientModeInGame::d2lua_ov_897, "p");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODE_GetGamePasswordPart3", ::D2Client::ClientModeInGame::d2lua_ov_898, "p");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODE_IsHardcoreCharacter", ::D2Client::ClientModeInGame::d2lua_ov_899, "n");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.CLIENTMODE_SetCharacterDied", ::D2Client::ClientModeInGame::d2lua_ov_900, "v");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.D2CLIENT_SetExitVar1", ::D2Client::ClientModeInGame::d2lua_ov_901, "vn");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.GAME_GetQuitGame", ::D2Client::ClientModeInGame::d2lua_ov_902, "n");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.fAPPMODE_client_ReturnAppMode", ::D2Client::ClientModeInGame::d2lua_ov_903, "npp");
+D2LUA_OV_CHECK("D2Client.ClientModeInGame.StaticInit_gpszCmdLineCaptionStr", ::D2Client::ClientModeInGame::d2lua_ov_904, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(881, "D2Client.ClientModeInGame.ClientAppModeQueue", ::D2Client::ClientModeInGame::d2lua_ov_881, 4, "vn", ""),
-    D2LUA_OV(882, "D2Client.ClientModeInGame.CLIENTMODE_GetCurrentAppMode", ::D2Client::ClientModeInGame::d2lua_ov_882, 4, "n", ""),
-    D2LUA_OV(883, "D2Client.ClientModeInGame.CmdLine_ShowHelpIfNotDeveloper", ::D2Client::ClientModeInGame::d2lua_ov_883, 4, "npp", "CMDPARAMS|char"),
-    D2LUA_OV(884, "D2Client.WINMAIN_TestMemoryAccess", ::D2Client::d2lua_ov_884, 4, "npp", "CMDPARAMS|char"),
-    D2LUA_OV(885, "D2Client.ClientModeInGame.CmdLine_StopRecordingSetFlags", ::D2Client::ClientModeInGame::d2lua_ov_885, 4, "npp", "CMDPARAMS|char"),
-    D2LUA_OV(886, "D2Client.ClientModeInGame.CmdLine_EnableRecording", ::D2Client::ClientModeInGame::d2lua_ov_886, 4, "npp", "CMDPARAMS|char"),
-    D2LUA_OV(887, "D2Client.ClientModeInGame.CmdLine_ShowHelpCallback", ::D2Client::ClientModeInGame::d2lua_ov_887, 4, "nn", ""),
-    D2LUA_OV(888, "D2Client.ClientModeInGame.CLIENTMODEIN_CmdLineCallback_ShowHelp", ::D2Client::ClientModeInGame::d2lua_ov_888, 4, "vp", "uint32_t"),
-    D2LUA_OV(889, "D2Client.ClientModeInGame.CmdLine_SaveDefaultCommandLine", ::D2Client::ClientModeInGame::d2lua_ov_889, 4, "npp", "CMDPARAMS|char"),
-    D2LUA_OV(890, "D2Client.ClientModeInGame.CmdLine_SetAppMode", ::D2Client::ClientModeInGame::d2lua_ov_890, 4, "npp", "CMDPARAMS|char"),
-    D2LUA_OV(891, "D2Client.ClientModeInGame.LoadDataForGameAndSetupServer", ::D2Client::ClientModeInGame::d2lua_ov_891, 4, "np", "D2IniConfigStrc"),
+    D2LUA_OV(882, "D2Client.ClientModeInGame.ClientAppModeQueue", ::D2Client::ClientModeInGame::d2lua_ov_882, 4, "vn", ""),
+    D2LUA_OV(883, "D2Client.ClientModeInGame.CLIENTMODE_GetCurrentAppMode", ::D2Client::ClientModeInGame::d2lua_ov_883, 4, "n", ""),
+    D2LUA_OV(884, "D2Client.ClientModeInGame.CmdLine_ShowHelpIfNotDeveloper", ::D2Client::ClientModeInGame::d2lua_ov_884, 4, "npp", "CMDPARAMS|char"),
+    D2LUA_OV(885, "D2Client.WINMAIN_TestMemoryAccess", ::D2Client::d2lua_ov_885, 4, "npp", "CMDPARAMS|char"),
+    D2LUA_OV(886, "D2Client.ClientModeInGame.CmdLine_StopRecordingSetFlags", ::D2Client::ClientModeInGame::d2lua_ov_886, 4, "npp", "CMDPARAMS|char"),
+    D2LUA_OV(887, "D2Client.ClientModeInGame.CmdLine_EnableRecording", ::D2Client::ClientModeInGame::d2lua_ov_887, 4, "npp", "CMDPARAMS|char"),
+    D2LUA_OV(888, "D2Client.ClientModeInGame.CmdLine_ShowHelpCallback", ::D2Client::ClientModeInGame::d2lua_ov_888, 4, "nn", ""),
+    D2LUA_OV(889, "D2Client.ClientModeInGame.CLIENTMODEIN_CmdLineCallback_ShowHelp", ::D2Client::ClientModeInGame::d2lua_ov_889, 4, "vp", "uint32_t"),
+    D2LUA_OV(890, "D2Client.ClientModeInGame.CmdLine_SaveDefaultCommandLine", ::D2Client::ClientModeInGame::d2lua_ov_890, 4, "npp", "CMDPARAMS|char"),
+    D2LUA_OV(891, "D2Client.ClientModeInGame.CmdLine_SetAppMode", ::D2Client::ClientModeInGame::d2lua_ov_891, 4, "npp", "CMDPARAMS|char"),
+    D2LUA_OV(892, "D2Client.ClientModeInGame.LoadDataForGameAndSetupServer", ::D2Client::ClientModeInGame::d2lua_ov_892, 4, "np", "D2IniConfigStrc"),
 #if !D2_MAC_CARBON
-    D2LUA_OV(892, "D2Client.ClientModeInGame.Unreferenced_0044b780", ::D2Client::ClientModeInGame::d2lua_ov_892, 4, "v", ""),
+    D2LUA_OV(893, "D2Client.ClientModeInGame.Unreferenced_0044b780", ::D2Client::ClientModeInGame::d2lua_ov_893, 4, "v", ""),
 #endif
-    D2LUA_OV(893, "D2Client.ClientModeInGame.D2IniData_Getter", ::D2Client::ClientModeInGame::d2lua_ov_893, 4, "p", "D2IniConfigStrc"),
-    D2LUA_OV(894, "D2Client.ClientModeInGame.CLIENT_GetBNetClientCallbacks", ::D2Client::ClientModeInGame::d2lua_ov_894, 4, "p", "D2BNetClientCallbacksStrc"),
-    D2LUA_OV(895, "D2Client.ClientModeInGame.CLIENTMODE_GetGamePasswordPart1", ::D2Client::ClientModeInGame::d2lua_ov_895, 4, "p", "char"),
-    D2LUA_OV(896, "D2Client.ClientModeInGame.CLIENTMODE_GetGamePasswordPart2", ::D2Client::ClientModeInGame::d2lua_ov_896, 4, "p", "char"),
-    D2LUA_OV(897, "D2Client.ClientModeInGame.CLIENTMODE_GetGamePasswordPart3", ::D2Client::ClientModeInGame::d2lua_ov_897, 4, "p", "char"),
-    D2LUA_OV(898, "D2Client.ClientModeInGame.CLIENTMODE_IsHardcoreCharacter", ::D2Client::ClientModeInGame::d2lua_ov_898, 4, "n", ""),
-    D2LUA_OV(899, "D2Client.ClientModeInGame.CLIENTMODE_SetCharacterDied", ::D2Client::ClientModeInGame::d2lua_ov_899, 4, "v", ""),
-    D2LUA_OV(900, "D2Client.ClientModeInGame.D2CLIENT_SetExitVar1", ::D2Client::ClientModeInGame::d2lua_ov_900, 4, "vn", ""),
-    D2LUA_OV(901, "D2Client.ClientModeInGame.GAME_GetQuitGame", ::D2Client::ClientModeInGame::d2lua_ov_901, 4, "n", ""),
-    D2LUA_OV(902, "D2Client.ClientModeInGame.fAPPMODE_client_ReturnAppMode", ::D2Client::ClientModeInGame::d2lua_ov_902, 4, "npp", "HMODULE|D2IniConfigStrc"),
-    D2LUA_OV(903, "D2Client.ClientModeInGame.StaticInit_gpszCmdLineCaptionStr", ::D2Client::ClientModeInGame::d2lua_ov_903, 4, "v", ""),
+    D2LUA_OV(894, "D2Client.ClientModeInGame.D2IniData_Getter", ::D2Client::ClientModeInGame::d2lua_ov_894, 4, "p", "D2IniConfigStrc"),
+    D2LUA_OV(895, "D2Client.ClientModeInGame.CLIENT_GetBNetClientCallbacks", ::D2Client::ClientModeInGame::d2lua_ov_895, 4, "p", "D2BNetClientCallbacksStrc"),
+    D2LUA_OV(896, "D2Client.ClientModeInGame.CLIENTMODE_GetGamePasswordPart1", ::D2Client::ClientModeInGame::d2lua_ov_896, 4, "p", "char"),
+    D2LUA_OV(897, "D2Client.ClientModeInGame.CLIENTMODE_GetGamePasswordPart2", ::D2Client::ClientModeInGame::d2lua_ov_897, 4, "p", "char"),
+    D2LUA_OV(898, "D2Client.ClientModeInGame.CLIENTMODE_GetGamePasswordPart3", ::D2Client::ClientModeInGame::d2lua_ov_898, 4, "p", "char"),
+    D2LUA_OV(899, "D2Client.ClientModeInGame.CLIENTMODE_IsHardcoreCharacter", ::D2Client::ClientModeInGame::d2lua_ov_899, 4, "n", ""),
+    D2LUA_OV(900, "D2Client.ClientModeInGame.CLIENTMODE_SetCharacterDied", ::D2Client::ClientModeInGame::d2lua_ov_900, 4, "v", ""),
+    D2LUA_OV(901, "D2Client.ClientModeInGame.D2CLIENT_SetExitVar1", ::D2Client::ClientModeInGame::d2lua_ov_901, 4, "vn", ""),
+    D2LUA_OV(902, "D2Client.ClientModeInGame.GAME_GetQuitGame", ::D2Client::ClientModeInGame::d2lua_ov_902, 4, "n", ""),
+    D2LUA_OV(903, "D2Client.ClientModeInGame.fAPPMODE_client_ReturnAppMode", ::D2Client::ClientModeInGame::d2lua_ov_903, 4, "npp", "HMODULE|D2IniConfigStrc"),
+    D2LUA_OV(904, "D2Client.ClientModeInGame.StaticInit_gpszCmdLineCaptionStr", ::D2Client::ClientModeInGame::d2lua_ov_904, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Core_WINMAIN = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

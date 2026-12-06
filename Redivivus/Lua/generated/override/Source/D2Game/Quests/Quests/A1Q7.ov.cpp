@@ -4,24 +4,24 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A1Q7 { constexpr auto d2lua_ov_10581 = &Q07_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A1Q7 { constexpr auto d2lua_ov_10582 = &Q07_Callback08_MonsterKilled; }
-namespace D2Game::Quests::QUESTS::A1Q7 { constexpr auto d2lua_ov_10583 = &Q07_StatusFilter; }
-namespace D2Game::Quests::QUESTS::A1Q7 { constexpr auto d2lua_ov_10584 = &Q07_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A1Q7 { constexpr auto d2lua_ov_10585 = &Q07_InitData; }
+namespace D2Game::Quests::QUESTS::A1Q7 { constexpr auto d2lua_ov_10582 = &Q07_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A1Q7 { constexpr auto d2lua_ov_10583 = &Q07_Callback08_MonsterKilled; }
+namespace D2Game::Quests::QUESTS::A1Q7 { constexpr auto d2lua_ov_10584 = &Q07_StatusFilter; }
+namespace D2Game::Quests::QUESTS::A1Q7 { constexpr auto d2lua_ov_10585 = &Q07_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A1Q7 { constexpr auto d2lua_ov_10586 = &Q07_InitData; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q7.Q07_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10581, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q7.Q07_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10582, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q7.Q07_StatusFilter", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10583, "bpwppp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q7.Q07_ActiveFilter", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10584, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q7.Q07_InitData", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10585, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q7.Q07_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10582, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q7.Q07_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10583, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q7.Q07_StatusFilter", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10584, "bpwppp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q7.Q07_ActiveFilter", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10585, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q7.Q07_InitData", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10586, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10581, "D2Game.Quests.QUESTS.A1Q7.Q07_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10581, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10582, "D2Game.Quests.QUESTS.A1Q7.Q07_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10582, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10583, "D2Game.Quests.QUESTS.A1Q7.Q07_StatusFilter", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10583, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
-    D2LUA_OV(10584, "D2Game.Quests.QUESTS.A1Q7.Q07_ActiveFilter", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10584, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(10585, "D2Game.Quests.QUESTS.A1Q7.Q07_InitData", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10585, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(10582, "D2Game.Quests.QUESTS.A1Q7.Q07_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10582, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10583, "D2Game.Quests.QUESTS.A1Q7.Q07_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10583, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10584, "D2Game.Quests.QUESTS.A1Q7.Q07_StatusFilter", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10584, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
+    D2LUA_OV(10585, "D2Game.Quests.QUESTS.A1Q7.Q07_ActiveFilter", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10585, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(10586, "D2Game.Quests.QUESTS.A1Q7.Q07_InitData", ::D2Game::Quests::QUESTS::A1Q7::d2lua_ov_10586, 2, "vp", "D2QuestDataStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_Quests_A1Q7 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
