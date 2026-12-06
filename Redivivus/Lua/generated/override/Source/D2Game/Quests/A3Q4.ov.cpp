@@ -4,60 +4,60 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10120 = &Q21_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10121 = &Q21_PlayerNotifyCompleted; }
-namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10122 = &Q21_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10123 = &Q21_Callback03_ChangedLevel; }
-namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10124 = &Q21_Callback02_NpcDeactivate; }
-namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10125 = &Q21_StatusFilter; }
-namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10126 = &Q21_PlayerSetGoldenBirdQuestState; }
-namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10127 = &Q21_PartySetGoldenBirdState; }
-namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10128 = &Q21_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10129 = &Q21_Callback04_ItemPickedUp; }
-namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10130 = &Q21_SequenceFilter; }
-namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10131 = &Q21_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10132 = &Q21_Callback10_PlayerLeavesGame; }
-namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10133 = &Q21_Callback09_PlayerDroppedWithQuestItem; }
-namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10134 = &Q21_Callback14_PlayerJoinedGame; }
-namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10135 = &Q21_InitData; }
-namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10136 = &Q21_Callback08_MonsterKilled; }
+namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10121 = &Q21_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10122 = &Q21_PlayerNotifyCompleted; }
+namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10123 = &Q21_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10124 = &Q21_Callback03_ChangedLevel; }
+namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10125 = &Q21_Callback02_NpcDeactivate; }
+namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10126 = &Q21_StatusFilter; }
+namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10127 = &Q21_PlayerSetGoldenBirdQuestState; }
+namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10128 = &Q21_PartySetGoldenBirdState; }
+namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10129 = &Q21_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10130 = &Q21_Callback04_ItemPickedUp; }
+namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10131 = &Q21_SequenceFilter; }
+namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10132 = &Q21_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10133 = &Q21_Callback10_PlayerLeavesGame; }
+namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10134 = &Q21_Callback09_PlayerDroppedWithQuestItem; }
+namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10135 = &Q21_Callback14_PlayerJoinedGame; }
+namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10136 = &Q21_InitData; }
+namespace D2Game::Quests::QUESTS::A3Q4 { constexpr auto d2lua_ov_10137 = &Q21_Callback08_MonsterKilled; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10120, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10121, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10122, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10123, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10124, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_StatusFilter", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10125, "bpwppp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_PlayerSetGoldenBirdQuestState", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10126, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_PartySetGoldenBirdState", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10127, "npw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10128, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10129, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10130, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10131, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10132, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10133, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10134, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_InitData", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10135, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10136, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10121, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10122, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10123, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10124, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10125, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_StatusFilter", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10126, "bpwppp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_PlayerSetGoldenBirdQuestState", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10127, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_PartySetGoldenBirdState", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10128, "npw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10129, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10130, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10131, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10132, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10133, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10134, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10135, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_InitData", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10136, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q4.Q21_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10137, "vpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10120, "D2Game.Quests.QUESTS.A3Q4.Q21_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10120, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(10121, "D2Game.Quests.QUESTS.A3Q4.Q21_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10121, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10122, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10122, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10123, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10123, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10124, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10124, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10125, "D2Game.Quests.QUESTS.A3Q4.Q21_StatusFilter", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10125, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
-    D2LUA_OV(10126, "D2Game.Quests.QUESTS.A3Q4.Q21_PlayerSetGoldenBirdQuestState", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10126, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10127, "D2Game.Quests.QUESTS.A3Q4.Q21_PartySetGoldenBirdState", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10127, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10128, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10128, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10129, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10129, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10130, "D2Game.Quests.QUESTS.A3Q4.Q21_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10130, 2, "bp", "D2QuestDataStrc"),
-    D2LUA_OV(10131, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10131, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10132, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10132, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10133, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10133, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10134, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10134, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10135, "D2Game.Quests.QUESTS.A3Q4.Q21_InitData", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10135, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(10136, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10136, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10121, "D2Game.Quests.QUESTS.A3Q4.Q21_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10121, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(10122, "D2Game.Quests.QUESTS.A3Q4.Q21_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10122, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10123, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10123, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10124, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10124, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10125, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10125, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10126, "D2Game.Quests.QUESTS.A3Q4.Q21_StatusFilter", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10126, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
+    D2LUA_OV(10127, "D2Game.Quests.QUESTS.A3Q4.Q21_PlayerSetGoldenBirdQuestState", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10127, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10128, "D2Game.Quests.QUESTS.A3Q4.Q21_PartySetGoldenBirdState", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10128, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10129, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10129, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10130, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10130, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10131, "D2Game.Quests.QUESTS.A3Q4.Q21_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10131, 2, "bp", "D2QuestDataStrc"),
+    D2LUA_OV(10132, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10132, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10133, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10133, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10134, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10134, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10135, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10135, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10136, "D2Game.Quests.QUESTS.A3Q4.Q21_InitData", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10136, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(10137, "D2Game.Quests.QUESTS.A3Q4.Q21_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A3Q4::d2lua_ov_10137, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A3Q4 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

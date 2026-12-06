@@ -5084,6 +5084,7 @@ export interface NS_D2Client_UNIT_UnitSnd<T extends Tier> {
     readonly "UNITSND_GetGroundMaterial": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "UNITSND_GetGroundMaterialType": EngineFunction<(this: void, pUnit: P<T, "D2DrlgTileDataStrc"> | undefined) => number>;
     readonly "UNITSND_GetHitSound": EngineFunction<(this: void, pSoundTable: U<T> | undefined, nAnimMode: number) => number>;
+    readonly "UNITSND_GetLevelsTxtCount": EngineFunction<(this: void) => number>;
     readonly "UNITSND_GetMissileLoopSound": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "UNITSND_GetMissileSound": EngineFunction<(this: void, pUnit: U<T> | undefined, nSound: number) => number>;
     readonly "UNITSND_GetModeChangeSound": EngineFunction<(this: void, nPrevMode: number, pUnit: U<T> | undefined, nNewMode: number) => number>;
