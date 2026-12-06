@@ -1961,7 +1961,7 @@ export interface NS_D2Client_GAME_SCmd<T extends Tier> {
     readonly "CLIENT_HandleConnectionRefusedPacket": EngineFunction<(this: void, pBytes: P<T, "uint8_t"> | undefined) => void>;
     readonly "DecodeIncoming0x18": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, pDest: P<T, "D2GSPacket0x18Decoded"> | undefined) => void>;
     readonly "DecodeIncoming0x95": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, pDest: P<T, "D2GSPacket0x95Decoded"> | undefined) => void>;
-    readonly "DecodeIncoming0x96": EngineFunction<(this: void, pDest: P<T, "D2GSPacket0x96Decoded"> | undefined, pBytes: P<T, "char"> | undefined) => void>;
+    readonly "DecodeIncoming0x96": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, pDest: P<T, "D2GSPacket0x96Decoded"> | undefined) => void>;
     readonly "DownloadSave": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined) => void>;
     readonly "FreeServerCmd": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "GetTxtMonStatsSize": EngineFunction<(this: void) => number>;

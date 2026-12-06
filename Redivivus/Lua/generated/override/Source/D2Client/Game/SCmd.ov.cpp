@@ -376,7 +376,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(1783, "D2Client.GAME.SCmd.NET_D2GS_CLIENT_Incoming0x18_PLAYERCOMMONSTATCHANGE_BIG", ::D2Client::GAME::SCmd::d2lua_ov_1783, 4, "vp", "char"),
     D2LUA_OV(1784, "D2Client.GAME.SCmd.DecodeIncoming0x95", ::D2Client::GAME::SCmd::d2lua_ov_1784, 4, "vpp", "char|D2GSPacket0x95Decoded"),
     D2LUA_OV(1785, "D2Client.GAME.SCmd.NET_D2GS_CLIENT_Incoming0x95_PLAYERCOMMONSTATCHANGE_MEDIUM", ::D2Client::GAME::SCmd::d2lua_ov_1785, 4, "vp", "char"),
-    D2LUA_OV(1786, "D2Client.GAME.SCmd.DecodeIncoming0x96", ::D2Client::GAME::SCmd::d2lua_ov_1786, 4, "vpp", "D2GSPacket0x96Decoded|char"),
+    D2LUA_OV(1786, "D2Client.GAME.SCmd.DecodeIncoming0x96", ::D2Client::GAME::SCmd::d2lua_ov_1786, 4, "vpp", "char|D2GSPacket0x96Decoded"),
     D2LUA_OV(1787, "D2Client.GAME.SCmd.NET_D2GS_CLIENT_Incoming0x96_UpdateStaminaAndPosition", ::D2Client::GAME::SCmd::d2lua_ov_1787, 4, "vp", "char"),
     D2LUA_OV(1788, "D2Client.GAME.SCmd.NET_D2GS_CLIENT_Incoming0x21_SETSKILLLEVEL", ::D2Client::GAME::SCmd::d2lua_ov_1788, 4, "vp", "char"),
     D2LUA_OV(1789, "D2Client.GAME.SCmd.NET_D2GS_CLIENT_RecvSkillTabBonusDelta", ::D2Client::GAME::SCmd::d2lua_ov_1789, 4, "vp", "char"),
