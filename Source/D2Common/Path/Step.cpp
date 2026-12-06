@@ -1267,54 +1267,55 @@ void __stdcall PATH_MoveUnitToUnitPosition(D2UnitStrc * pUnit, D2UnitStrc * pTar
 
 // Advances a dynamic path one sub-tile step. Calls PATH_ComputeDirectMovementVector to get the delta, adds it to the current sub-tile position, then calls PATH_TraceCollisionPath if the integer tile cell changed. On collision: if a mover monster owns the path, calls PATH_RecalculatePath; otherwise snaps direction registers. Writes the new sub-tile X/Y into pnOutX[0]/[1]. Returns true if the path is still in motion, false if stopped or collided without rerouting.
 static BOOL __stdcall PATH_ComputeMovementStep(uint32_t * pnOutX, uint32_t * pnOutY, D2DynamicPathStrc * pSkillsTxt) {
-    uint32_t nRecalcResult;
-    D2CoordStrc sVelocity;
-    BOOL bRecalcOnCollision;
     D2UnitStrc* pUnit = pSkillsTxt->pOwner;
     pSkillsTxt->eCollisionFlag = 0;
     *pnOutY = 0;
-    if (!pUnit || pUnit->eUnitType != UNIT_MONSTER || (bRecalcOnCollision = TRUE , !(pSkillsTxt->nFlags & 0x10))) {
-      bRecalcOnCollision = FALSE;
-    }
+
+    const BOOL bRecalcOnCollision = pUnit && pUnit->eUnitType == UNIT_MONSTER && (pSkillsTxt->nFlags & 0x10);
     if (!pSkillsTxt->nVelocityX && !pSkillsTxt->nVelocityY) {
       pSkillsTxt->dwPathPoints = 0;
       pSkillsTxt->nPathPointIndex = 0;
-      *pnOutX = (pSkillsTxt->Coords.tFixed.x & 0xffff0000U) + 0x8000;
+      pnOutX[0] = (pSkillsTxt->Coords.tFixed.x & 0xffff0000U) + 0x8000;
       pnOutX[1] = (pSkillsTxt->Coords.tFixed.y & 0xffff0000U) + 0x8000;
-      return 0;
+      return FALSE;
     }
 
-    BOOL BVar1 = PATH_ComputeDirectMovementVector(&sVelocity.nX, pSkillsTxt);
-    int nOldFixedY = pSkillsTxt->Coords.tFixed.y;
-    int nOldFixedX = pSkillsTxt->Coords.tFixed.x;
-    uint32_t nNewSubX = sVelocity.nX + nOldFixedX;
-    uint32_t nNewSubY = sVelocity.nY + nOldFixedY;
-    if ((short int)((uint32_t)nOldFixedX >> 0x10) != (short int)(nNewSubX >> 0x10) || (short int)((uint32_t)nOldFixedY >> 0x10) != (short int)(nNewSubY >> 0x10)) {
-      BOOL bCollisionResult;
+    D2CoordStrc sVelocity;
+    const BOOL bReachedPoint = PATH_ComputeDirectMovementVector(&sVelocity.nX, pSkillsTxt);
+    const uint32_t nOldFixedX = pSkillsTxt->Coords.tFixed.x;
+    const uint32_t nOldFixedY = pSkillsTxt->Coords.tFixed.y;
+    uint32_t aNewFixed[2];
+    aNewFixed[0] = sVelocity.nX + nOldFixedX;
+    aNewFixed[1] = sVelocity.nY + nOldFixedY;
+    D2PathPointStrc tOldPos;
+    tOldPos.nX = nOldFixedX >> 16;
+    tOldPos.nY = nOldFixedY >> 16;
+    D2PathPointStrc tNewPos;
+    tNewPos.nX = aNewFixed[0] >> 16;
+    tNewPos.nY = aNewFixed[1] >> 16;
+    if (tOldPos.nX != tNewPos.nX || tOldPos.nY != tNewPos.nY) {
       if (pSkillsTxt->nDist && pSkillsTxt->ePathType != 8 && pSkillsTxt->ePathType != 0xb) {
         pSkillsTxt->nDist--;
       }
 
-      bCollisionResult = PATH_TraceCollisionPath(sVelocity.nX, sVelocity.nY, pnOutX, pnOutY, pSkillsTxt);
-      if (bCollisionResult) {
+      if (PATH_TraceCollisionPath(sVelocity.nX, sVelocity.nY, pnOutX, pnOutY, pSkillsTxt)) {
         if (bRecalcOnCollision) {
-          nRecalcResult = PATH_RecalculatePath(pUnit, (uint32_t)(pSkillsTxt->pTargetUnit != 0));
-          return nRecalcResult != 0 ? 0 : 1;
+          return !PATH_RecalculatePath(pUnit, pSkillsTxt->pTargetUnit != nullptr);
         }
 
         pSkillsTxt->nPathPointIndex = pSkillsTxt->dwPathPoints;
-        return 0;
+        return FALSE;
       }
     }
 
-    *pnOutX = nNewSubX;
-    pnOutX[1] = nNewSubY;
-    if (BVar1) {
+    pnOutX[0] = aNewFixed[0];
+    pnOutX[1] = aNewFixed[1];
+    if (bReachedPoint) {
       pSkillsTxt->nPathPointIndex++;
-      return 1;
+      return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
 static void PATH_ResetPathState(D2DynamicPathStrc * pDynamicPath) {
@@ -1362,10 +1363,11 @@ BOOL __stdcall PATH_AdvanceUnitAlongPath(D2UnitStrc * pUnit, int pExternalPath) 
       pDynamicPath->eCollisionFlag = 0;
     }
     if (nPathFlags & 0x20 && pDynamicPath->dwPathPoints > 0 && pDynamicPath->dwVelocity && (pDynamicPath->nFlags & 0x40000 || (nTargetReached = PATH_CheckIfTargetReached(pDynamicPath) , nTargetReached != 0)) && pDynamicPath->nPathPointIndex < pDynamicPath->dwPathPoints) {
+      uint32_t nSteps;
       POINT tNewPos;
       PATH_UpdateVelocityWithAcceleration(pExternalPath, pDynamicPath);
       if (pDynamicPath->nVelocityX || pDynamicPath->nVelocityY) {
-        PATH_ComputeMovementStep((uint32_t*)&tNewPos, (uint32_t*)&pUnit, pDynamicPath);
+        PATH_ComputeMovementStep((uint32_t*)&tNewPos, &nSteps, pDynamicPath);
         DRLGPATH_SetPathPosition(tNewPos, nullptr, pDynamicPath);
         if (pDynamicPath->ePathType != 4 && pDynamicPath->nPathPointIndex < pDynamicPath->dwPathPoints) {
           DRLGPATH_AdvanceAlongPathPoints(pDynamicPath, 1, 1);
