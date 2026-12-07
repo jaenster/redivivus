@@ -652,6 +652,7 @@
 #include "Source/Fog/Fog.h"
 #include "Source/Fog/FogRoot.h"
 #include "Source/Fog/Memory.h"
+#include "Source/Fog/Memory.inline.h"
 #include "Source/Fog/QServer.h"
 #include "Source/Fog/SMem.h"
 #include "Source/Fog/Save.h"
