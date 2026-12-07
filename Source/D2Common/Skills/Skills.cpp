@@ -2147,8 +2147,8 @@ uint32_t __stdcall SKILL_FindTeleportPosition(D2UnitStrc * pUnit, D2UnitStrc * p
 
     int32_t nUnitX = Units::GetXPosFromDynamicPathUnitInline(pUnit);
     int32_t nUnitY = Units::GetYPosFromDynamicPathUnitInline(pUnit);
-    int32_t nTargetX;
-    int32_t nTargetY;
+    uint32_t nTargetX;
+    uint32_t nTargetY;
     if (pUnit2) {
       nTargetX = Units::GetXPosFromDynamicPathUnitInline(pUnit2);
       nTargetY = Units::GetYPosFromDynamicPathUnitInline(pUnit2);
@@ -2162,15 +2162,16 @@ uint32_t __stdcall SKILL_FindTeleportPosition(D2UnitStrc * pUnit, D2UnitStrc * p
       return 0;
     }
 
-    int32_t nX = (nTargetX - nUnitX) * 2 / nDistance + nTargetX;
-    int32_t nY = (nTargetY - nUnitY) * 2 / nDistance + nTargetY;
+    uint32_t nX = (int32_t)((nTargetX - nUnitX) * 2) / nDistance + nTargetX;
+    uint32_t nY = (int32_t)((nTargetY - nUnitY) * 2) / nDistance + nTargetY;
     D2RoomStrc* pRoom = Units::UNITS_GetRoom(pUnit);
     if (!pRoom) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10be);
       exit(-1);
     }
 
-    if (Collision::CheckCollision_BlockPlayer_Type(pRoom, nX, nY, PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), 0x1c09)) {
+    eD2CollisionShapeType nPattern = PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit);
+    if (Collision::CheckCollision_BlockPlayer_Type(pRoom, nX, nY, nPattern, 0x1c09)) {
       POINT ptFreeCoord;
       ptFreeCoord.x = nTargetX;
       ptFreeCoord.y = nTargetY;
