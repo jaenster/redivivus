@@ -6419,7 +6419,7 @@ inline int __stdcall UI_GetControlConfigRowCount() {
 }
 
 // 1.14d mac: 000cdbd0
-void __fastcall UI_ScrollConfigListVertical(int32_t nSteps) {
+D2_INLINE void __fastcall UI_ScrollConfigListVertical(int32_t nSteps) {
     if (nSteps < -1) {
       for (int32_t i = nSteps; i < 0; i++) {
         UI_ScrollConfigListVertical(-1);
@@ -6680,7 +6680,7 @@ static BOOL UI_IsMouseOverActiveControlConfigButton(int32_t nMouseX, int32_t nMo
     return 0;
 }
 
-uint32_t __fastcall Unreferenced_004a4aa0(int32_t nIgnoredRegion) {
+D2_INLINE uint32_t __fastcall Unreferenced_004a4aa0(int32_t nIgnoredRegion) {
     int iVar1 = 0;
     while (!gaControlConfigRegionMouseState[iVar1] || iVar1 == nIgnoredRegion) {
       iVar1++;
@@ -6700,221 +6700,93 @@ void __stdcall UI_UpdateConfigControlsState(int32_t nMouseXStack, int32_t nMouse
     static int gbUICtrlConfigNeedRefresh; D2_STATIC_GUARD_BSS(gbUICtrlConfigNeedRefresh, "D2Client::UI::ui::UI_UpdateConfigControlsState::gbUICtrlConfigNeedRefresh");
     static int gbUICtrlConfigPendingKey; D2_STATIC_GUARD_BSS(gbUICtrlConfigPendingKey, "D2Client::UI::ui::UI_UpdateConfigControlsState::gbUICtrlConfigPendingKey");
 
-    uint32_t* pdwRegionState;
-    uint32_t dwNowTick;
-    DWORD dwTickCount;
-    int64_t nMaxScrollRows;
-    int nPrevSelection;
     gnUICtrlConfigActiveButton = 3;
     if (gnUICtrlConfigButton3State) {
-      gnUICtrlConfigActiveButton = 3;
       return;
     }
 
-    int nMouseInTopScroll;
-    nMouseInTopScroll = UI_IsMouseInControlConfigArea(nMouseXStack, nMouseYStack);
-    int nMouseInBottomScroll;
-    nMouseInBottomScroll = UI_IsMouseOnUpArrow(nMouseXStack, nMouseYStack);
-    int nMouseInLeftScroll;
-    nMouseInLeftScroll = UI_IsMouseOnDownArrow(nMouseXStack, nMouseYStack);
-    int nMouseInRightScroll;
-    nMouseInRightScroll = UI_IsMouseOnScrollBar(nMouseXStack, nMouseYStack);
-    int nMouseInScrollbar;
-    nMouseInScrollbar = UI_IsMouseOnScrollThumb(nMouseXStack, nMouseYStack);
-    int nMouseInButton;
-    nMouseInButton = UI_IsMouseBelowScrollThumb(nMouseXStack, nMouseYStack);
-    int32_t nHoveredTab;
-    nHoveredTab = UI_GetControlConfigTabIndex(nMouseXStack, nMouseYStack);
-    int* pButtonState;
-    pButtonState = gaControlConfigRegionMouseState;
-    do {
-      if (*pButtonState && pButtonState != &gnUICtrlConfigHoveredControl) {
-        goto handle_list_area;
-      }
-
-      pButtonState++;
-    } while ((intptr_t)pButtonState < (intptr_t)((char*)&gaControlConfigRegionMouseState + sizeof(gaControlConfigRegionMouseState)));
-
-    if (!nMouseInTopScroll && !nMouseInBottomScroll && !nMouseInLeftScroll && !nMouseInRightScroll && !nMouseInScrollbar && !nMouseInButton && nHoveredTab == 3) {
+    int bInList = UI_IsMouseInControlConfigArea(nMouseXStack, nMouseYStack);
+    int bOnUpArrow = UI_IsMouseOnUpArrow(nMouseXStack, nMouseYStack);
+    int bOnDownArrow = UI_IsMouseOnDownArrow(nMouseXStack, nMouseYStack);
+    int bAboveThumb = UI_IsMouseOnScrollBar(nMouseXStack, nMouseYStack);
+    int bOnThumb = UI_IsMouseOnScrollThumb(nMouseXStack, nMouseYStack);
+    int bBelowThumb = UI_IsMouseBelowScrollThumb(nMouseXStack, nMouseYStack);
+    int bOnButton = UI_GetControlConfigTabIndex(nMouseXStack, nMouseYStack) != 3;
+    if (Unreferenced_004a4aa0(7) && !bInList && !bOnUpArrow && !bOnDownArrow && !bAboveThumb && !bOnThumb && !bBelowThumb && !bOnButton) {
       gnUICtrlConfigButton3State = gnUICtrlConfigMouseButtonState;
       return;
     }
 
-    handle_list_area:
-    pdwRegionState = (uint32_t*)gaControlConfigRegionMouseState;
-    do {
-      if (*pdwRegionState && pdwRegionState != (uint32_t*)gaControlConfigRegionMouseState) {
-        goto handle_up_arrow;
-      }
-
-      pdwRegionState++;
-    } while ((intptr_t)pdwRegionState < (intptr_t)((char*)&gaControlConfigRegionMouseState + sizeof(gaControlConfigRegionMouseState)));
-
-    if (nMouseInTopScroll || gaControlConfigRegionMouseState[0]) {
-      int32_t nRowAtY;
+    if (Unreferenced_004a4aa0(0) && (bInList || gaControlConfigRegionMouseState[0])) {
       gaControlConfigRegionMouseState[0] = gnUICtrlConfigMouseButtonState;
       if (gnUICtrlConfigMouseButtonState) {
-        nMouseInTopScroll = (WindowSizeY - 0x1a4) / 2;
-        if (nMouseYStack < nMouseInTopScroll + 0x28) {
+        int nListTop = UI_CTRLCFG_LIST_TOP();
+        if (nMouseYStack < nListTop + 0x28) {
           UI_ScrollConfigListHorizontal(-1);
         }
-        if (nMouseYStack > nMouseInTopScroll + 0x136) {
+        if (nMouseYStack > nListTop + 0x136) {
           UI_ScrollConfigListHorizontal(1);
         }
 
-        nPrevSelection = g_ControlConfigUIState;
-        nMouseInTopScroll = nConfigControlSelected;
-        nRowAtY = UI_GetControlConfigRowAtY(nMouseYStack);
-        g_ControlConfigUIState = nRowAtY;
+        int nPrevColumn = nConfigControlSelected;
+        int nPrevRow = g_ControlConfigUIState;
+        int nRow = UI_GetControlConfigRowAtY(nMouseYStack);
+        g_ControlConfigUIState = nRow;
         nConfigControlSelected = UI_IsMouseInRightColumn(nMouseXStack);
-        if (gpStatDescriptorTable[nRowAtY].nCmdIndex == 0x39) {
-          nConfigControlSelected = nMouseInTopScroll;
-          g_ControlConfigUIState = nPrevSelection;
+        if (gpStatDescriptorTable[nRow].nCmdIndex == 0x39) {
+          nConfigControlSelected = nPrevColumn;
+          g_ControlConfigUIState = nPrevRow;
         }
       }
     }
 
-    handle_up_arrow:
-    pButtonState = gaControlConfigRegionMouseState;
-    do {
-      if (*pButtonState && pButtonState != gaControlConfigRegionMouseState + 1) {
-        goto handle_down_arrow;
-      }
-
-      pButtonState++;
-    } while ((intptr_t)pButtonState < (intptr_t)((char*)&gaControlConfigRegionMouseState + sizeof(gaControlConfigRegionMouseState)));
-
-    if (nMouseInBottomScroll) {
+    if (Unreferenced_004a4aa0(1) && bOnUpArrow) {
       gaControlConfigRegionMouseState[1] = gnUICtrlConfigMouseButtonState;
-      if (gnUICtrlConfigMouseButtonState) {
-        dwNowTick = GetTickCount();
-        if (dwNowTick > gbUICtrlConfigPendingKey + 0x32U) {
-          gbUICtrlConfigPendingKey = GetTickCount();
-          nMaxScrollRows = UI_GetControlConfigRowCount();
-          nMouseInTopScroll = gnUICtrlConfigScrollOffset;
-          if (gnUICtrlConfigScrollOffset > 0) {
-            nMouseInTopScroll = gnUICtrlConfigScrollOffset - 1;
-          }
-          if (nMouseInTopScroll >= 0) {
-            gnUICtrlConfigScrollOffset = nMouseInTopScroll;
-          }
-
-          gnUICtrlConfigScrollPosition = (gnUICtrlConfigScrollMaxLines * -0xc + 0xf6) * gnUICtrlConfigScrollOffset / (int)nMaxScrollRows + 0x2f + (WindowSizeY - 0x1a4) / 2;
-        }
+      if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
+        gbUICtrlConfigPendingKey = GetTickCount();
+        UI_ScrollConfigListVertical(-1);
       }
     }
 
-    handle_down_arrow:
-    pButtonState = gaControlConfigRegionMouseState;
-    do {
-      if (*pButtonState && pButtonState != gaControlConfigRegionMouseState + 2) {
-        goto handle_page_up;
-      }
-
-      pButtonState++;
-    } while ((intptr_t)pButtonState < (intptr_t)((char*)&gaControlConfigRegionMouseState + sizeof(gaControlConfigRegionMouseState)));
-
-    if (nMouseInLeftScroll) {
+    if (Unreferenced_004a4aa0(2) && bOnDownArrow) {
       gaControlConfigRegionMouseState[2] = gnUICtrlConfigMouseButtonState;
-      if (gnUICtrlConfigMouseButtonState) {
-        dwTickCount = GetTickCount();
-        if (dwTickCount > gbUICtrlConfigPendingKey + 0x32U) {
-          gbUICtrlConfigPendingKey = GetTickCount();
-          nMaxScrollRows = UI_GetControlConfigRowCount();
-          nMouseInBottomScroll = (int)nMaxScrollRows;
-          nMouseInTopScroll = gnUICtrlConfigScrollOffset;
-          if (gnUICtrlConfigScrollOffset < nMouseInBottomScroll) {
-            nMouseInTopScroll = gnUICtrlConfigScrollOffset + 1;
-          }
-          if (nMouseInTopScroll <= nMouseInBottomScroll) {
-            gnUICtrlConfigScrollOffset = nMouseInTopScroll;
-          }
-
-          gnUICtrlConfigScrollPosition = (gnUICtrlConfigScrollMaxLines * -0xc + 0xf6) * gnUICtrlConfigScrollOffset / nMouseInBottomScroll + 0x2f + (WindowSizeY - 0x1a4) / 2;
-        }
+      if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
+        gbUICtrlConfigPendingKey = GetTickCount();
+        UI_ScrollConfigListVertical(1);
       }
     }
 
-    handle_page_up:
-    pButtonState = gaControlConfigRegionMouseState;
-    do {
-      if (*pButtonState && pButtonState != gaControlConfigRegionMouseState + 3) {
-        goto handle_scroll_thumb;
-      }
-
-      pButtonState++;
-    } while ((intptr_t)pButtonState < (intptr_t)((char*)&gaControlConfigRegionMouseState + sizeof(gaControlConfigRegionMouseState)));
-
-    if (nMouseInRightScroll) {
+    if (Unreferenced_004a4aa0(3) && bAboveThumb) {
       gaControlConfigRegionMouseState[3] = gnUICtrlConfigMouseButtonState;
+      if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
+        gbUICtrlConfigPendingKey = GetTickCount();
+        UI_ScrollConfigListVertical(1 - UI_CTRLCFG_VISIBLE_LINES());
+      }
+    }
+
+    if (Unreferenced_004a4aa0(4) && (bOnThumb || gaControlConfigRegionMouseState[4])) {
+      if (bOnThumb && !gaControlConfigRegionMouseState[4] && gnUICtrlConfigMouseButtonState) {
+        gnUICtrlConfigHoveredControl = gnUICtrlConfigScrollPosition;
+        gbUICtrlConfigNeedRefresh = nMouseYStack;
+      }
+
+      gaControlConfigRegionMouseState[4] = gnUICtrlConfigMouseButtonState;
       if (gnUICtrlConfigMouseButtonState) {
-        dwTickCount = GetTickCount();
-        if (dwTickCount > gbUICtrlConfigPendingKey + 0x32U) {
-          gbUICtrlConfigPendingKey = GetTickCount();
-          UI_ScrollConfigListVertical(-0xe);
-        }
+        UI_ScrollConfigListVertical((gnUICtrlConfigHoveredControl - UI_CTRLCFG_LIST_TOP() - gbUICtrlConfigNeedRefresh + nMouseYStack - 0x2f) * (gnUICtrlConfigColumnWidth + 1) / UI_CTRLCFG_TRACK_SPAN() - gnUICtrlConfigScrollOffset);
       }
     }
 
-    handle_scroll_thumb:
-    nMouseInTopScroll = gnUICtrlConfigMouseButtonState;
-    pButtonState = gaControlConfigRegionMouseState;
-    do {
-      if (*pButtonState && pButtonState != gaControlConfigRegionMouseState + 4) {
-        goto handle_page_down;
-      }
-
-      pButtonState++;
-    } while ((intptr_t)pButtonState < (intptr_t)((char*)&gaControlConfigRegionMouseState + sizeof(gaControlConfigRegionMouseState)));
-
-    if (!nMouseInScrollbar) {
-      if (!gaControlConfigRegionMouseState[4]) {
-        goto handle_page_down;
-      }
-    } else if (!gaControlConfigRegionMouseState[4] && gnUICtrlConfigMouseButtonState) {
-      gnUICtrlConfigHoveredControl = gnUICtrlConfigScrollPosition;
-      gbUICtrlConfigNeedRefresh = nMouseYStack;
-    }
-
-    gaControlConfigRegionMouseState[4] = gnUICtrlConfigMouseButtonState;
-    if (gnUICtrlConfigMouseButtonState) {
-      UI_ScrollConfigListVertical((gnUICtrlConfigHoveredControl - (WindowSizeY - 0x1a4) / 2 - gbUICtrlConfigNeedRefresh - 0x2f + nMouseYStack) * (gnUICtrlConfigColumnWidth + 1) / (gnUICtrlConfigScrollMaxLines * -0xc + 0xf6) - gnUICtrlConfigScrollOffset);
-    }
-
-    handle_page_down:
-    pButtonState = gaControlConfigRegionMouseState;
-    do {
-      if (*pButtonState && pButtonState != gaControlConfigRegionMouseState + 5) {
-        goto handle_tab_buttons;
-      }
-
-      pButtonState++;
-    } while ((intptr_t)pButtonState < (intptr_t)((char*)&gaControlConfigRegionMouseState + sizeof(gaControlConfigRegionMouseState)));
-
-    if (nMouseInButton) {
-      gaControlConfigRegionMouseState[5] = nMouseInTopScroll;
-      if (nMouseInTopScroll) {
-        dwTickCount = GetTickCount();
-        if (dwTickCount > gbUICtrlConfigPendingKey + 0x32U) {
-          gbUICtrlConfigPendingKey = GetTickCount();
-          UI_ScrollConfigListVertical(0xe);
-        }
+    if (Unreferenced_004a4aa0(5) && bBelowThumb) {
+      gaControlConfigRegionMouseState[5] = gnUICtrlConfigMouseButtonState;
+      if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
+        gbUICtrlConfigPendingKey = GetTickCount();
+        UI_ScrollConfigListVertical(UI_CTRLCFG_VISIBLE_LINES() - 1);
       }
     }
 
-    handle_tab_buttons:
-    pButtonState = gaControlConfigRegionMouseState;
-    while (!*pButtonState || pButtonState == gaControlConfigRegionMouseState + 6) {
-      pButtonState++;
-      if ((intptr_t)pButtonState >= (intptr_t)((char*)&gaControlConfigRegionMouseState + sizeof(gaControlConfigRegionMouseState))) {
-        if (nHoveredTab == 3) {
-          return;
-        }
-
-        gaControlConfigRegionMouseState[6] = gnUICtrlConfigMouseButtonState;
-        gnUICtrlConfigActiveButton = UI_GetControlConfigTabIndex(nMouseXStack, nMouseYStack);
-        return;
-      }
+    if (Unreferenced_004a4aa0(6) && bOnButton) {
+      gaControlConfigRegionMouseState[6] = gnUICtrlConfigMouseButtonState;
+      gnUICtrlConfigActiveButton = UI_GetControlConfigTabIndex(nMouseXStack, nMouseYStack);
     }
 }
 
@@ -8321,5 +8193,6 @@ static void * keep_004535f0 = (0 ? (UI_SetButtonKeyBinding(*(D2UIKeyBindingSetSt
 static void * keep_0049d310 = (0 ? (UI_ReadLineFromShortArray(*(short * *)0, *(int32_t *)0, *(short * * *)0), (void *)0) : (void *)0);
 static void * keep_004a4a00 = (0 ? (UI_IsMouseOverControlConfigTab(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004a4a80 = (0 ? (UI_IsMouseOverActiveControlConfigButton(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004a4aa0 = (0 ? (Unreferenced_004a4aa0(*(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::ui

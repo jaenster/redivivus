@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1393 records, arm64: 1365 records; none on any other target.
+// i686: 1391 records, arm64: 1363 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -2182,18 +2182,6 @@ static const char kPart1[] =
     "int nCellNo[4];\n"
     "int nSize;\n"
     "};\n"
-    "struct D2AutomapCellStrc {\n"
-    "bool fSaved;\n"
-    "uint8_t field_0x1;\n"
-    "uint8_t field_0x2;\n"
-    "uint8_t field_0x3;\n"
-    "short nCellNo;\n"
-    "short xPixel;\n"
-    "short yPixel;\n"
-    "short wWeight;\n"
-    "struct D2AutomapCellStrc *pLess;\n"
-    "struct D2AutomapCellStrc *pMore;\n"
-    "};\n"
     "struct D2AutomapDrawCtxStrc {\n"
     "struct DC6 *pDC6;\n"
     "int nClipLeft;\n"
@@ -2228,10 +2216,6 @@ static const char kPart1[] =
     "struct D2AutomapRelatedTxt {\n"
     "int nIndex;\n"
     "int nCount;\n"
-    "};\n"
-    "struct __attribute__((packed)) D2AutomapStrc {\n"
-    "struct D2AutomapCellStrc pAutomapCellList[512];\n"
-    "struct D2AutomapStrc *pNext;\n"
     "};\n"
     "struct __attribute__((packed)) D2AutomapTxt {\n"
     "char LevelName[16];\n"
@@ -30571,7 +30555,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1393;
+static const int kRecords = 1391;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -32713,18 +32697,6 @@ static const char kPart1[] =
     "int nCellNo[4];\n"
     "int nSize;\n"
     "};\n"
-    "struct D2AutomapCellStrc {\n"
-    "bool fSaved;\n"
-    "uint8_t field_0x1;\n"
-    "uint8_t field_0x2;\n"
-    "uint8_t field_0x3;\n"
-    "short nCellNo;\n"
-    "short xPixel;\n"
-    "short yPixel;\n"
-    "short wWeight;\n"
-    "struct D2AutomapCellStrc *pLess;\n"
-    "struct D2AutomapCellStrc *pMore;\n"
-    "};\n"
     "struct D2AutomapDrawCtxStrc {\n"
     "struct DC6 *pDC6;\n"
     "int nClipLeft;\n"
@@ -32759,10 +32731,6 @@ static const char kPart1[] =
     "struct D2AutomapRelatedTxt {\n"
     "int nIndex;\n"
     "int nCount;\n"
-    "};\n"
-    "struct __attribute__((packed)) D2AutomapStrc {\n"
-    "struct D2AutomapCellStrc pAutomapCellList[512];\n"
-    "struct D2AutomapStrc *pNext;\n"
     "};\n"
     "struct __attribute__((packed)) D2AutomapTxt {\n"
     "char LevelName[16];\n"
@@ -34282,9 +34250,6 @@ static const char kPart1[] =
     "int nRoomDataFreeGenerationA;\n"
     "int nRoomDataGenerationA;\n"
     "};\n"
-    ""
-    ;
-static const char kPart2[] =
     "struct __attribute__((packed)) D2DccFileHeaderStrc {\n"
     "char nSignature;\n"
     "uint8_t nVersion;\n"
@@ -34293,6 +34258,9 @@ static const char kPart2[] =
     "uint32_t nTag;\n"
     "uint32_t nFinalDc6Size;\n"
     "};\n"
+    ""
+    ;
+static const char kPart2[] =
     "struct D2DebugModuleInfo {\n"
     "uint32_t pBase;\n"
     "uint32_t dwField04;\n"
@@ -60825,7 +60793,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1365;
+static const int kRecords = 1363;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;
