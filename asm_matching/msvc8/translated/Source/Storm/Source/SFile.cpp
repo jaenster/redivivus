@@ -4276,61 +4276,62 @@ int __stdcall SFILE_CancelRequest(void * hFileHandle, D2MPQFileStrc * pMPQFile) 
     return nCancelled;
 }
 
+// TSLink<T>::Prev() on a request: the request queued before it, or NULL at the head.
+static inline D2StormAsyncOpStrc* SFILE_GetPrevRequest(D2StormAsyncOpStrc* pRequest) {
+    StormLinkStrc* pPrevLink = pRequest->pPrevLink->pPrevLink;
+    return pPrevLink->pNext > 0 ? (D2StormAsyncOpStrc*)pPrevLink->pNext : nullptr;
+}
+
 void __stdcall SFILE_CheckRequests(D2ArchiveStrc * nFileHandle, uint32_t nCurrentFilePos, D2StormAsyncOpStrc * * ppReadyRequest, D2StormAsyncOpStrc * * ppTimeoutRequest, int32_t * ppMinTimeout) {
-    int32_t nTimeRemaining;
-    uint32_t nReadAhead;
-    D2ArchiveStrc* nFileCtx;
-    *ppReadyRequest = 0;
-    *ppTimeoutRequest = 0;
+    *ppReadyRequest = nullptr;
+    *ppTimeoutRequest = nullptr;
     *ppMinTimeout = 0x7fffffff;
-    uint32_t nBestSeek = -1;
+    uint32_t nBestSeek = (uint32_t)-1;
     DWORD dwTickNow = GetTickCount();
-    D2StormAsyncOpStrc* pRequest = (D2StormAsyncOpStrc*)(gSFileAsyncReqQueue.head.pNext <= 0 ? 0 : gSFileAsyncReqQueue.head.pNext);
-    do {
-      intptr_t nPrevItem;
-      uint32_t nSeekDistance;
-      if ((intptr_t)pRequest <= 0) {
-        return;
+    D2StormAsyncOpStrc* pRequest;
+    D2StormAsyncOpStrc* iterate_delete;
+    // ITERATELIST: the macro's second loop variable iterate_delete is never set here.
+    for (pRequest = (D2StormAsyncOpStrc*)STORMLIST_Head(&gSFileAsyncReqQueue), iterate_delete = nullptr; (intptr_t)pRequest > 0; iterate_delete ? (pRequest = nullptr, iterate_delete = nullptr, pRequest) : pRequest = pRequest->pNext) {
+      // A request reading into the same buffer as the one queued before it waits for that one.
+      if (pRequest->pReadBufferBase && SFILE_GetPrevRequest(pRequest) && pRequest->pReadBufferBase == SFILE_GetPrevRequest(pRequest)->pReadBufferBase) {
+        continue;
       }
-      if (!pRequest->pReadBufferBase || (nPrevItem = pRequest->pPrevLink->pPrevLink->pNext , nPrevItem <= 0) || pRequest->pReadBufferBase != ((D2StormAsyncOpStrc*)nPrevItem)->pReadBufferBase) {
-        nSeekDistance = 0;
-        if (!gbSFileSeekOptimization || pRequest->pParentStream) {
-          *ppReadyRequest = pRequest;
-          nBestSeek = nSeekDistance;
-        } else {
-          nFileCtx = pRequest->pFile->pArchive;
-          nReadAhead = 0;
-          if (nFileCtx && nCurrentFilePos > nFileCtx->nSectorSize) {
-            nReadAhead = nCurrentFilePos - nFileCtx->nSectorSize;
-          }
-          if (nFileCtx == nFileHandle) {
-            nSeekDistance = pRequest->nSeekFilePos;
-            if (nSeekDistance < nReadAhead) {
-              nSeekDistance += 0x8000000;
-            } else {
-              nSeekDistance -= nReadAhead;
-            }
+
+      uint32_t nSeekDistance = 0;
+      if (gbSFileSeekOptimization && !pRequest->pParentStream) {
+        D2ArchiveStrc* pArchive = pRequest->pFile->pArchive;
+        uint32_t nReadAhead = 0;
+        if (pArchive && nCurrentFilePos > pArchive->nSectorSize) {
+          nReadAhead = nCurrentFilePos - pArchive->nSectorSize;
+        }
+
+        if (pArchive == nFileHandle) {
+          nSeekDistance = pRequest->nSeekFilePos;
+          if (nSeekDistance < nReadAhead) {
+            nSeekDistance += 0x8000000;
           } else {
-            nSeekDistance = -2;
+            nSeekDistance -= nReadAhead;
           }
-          if (nSeekDistance <= nBestSeek) {
-            *ppReadyRequest = pRequest;
-            nBestSeek = nSeekDistance;
-          }
-        }
-
-        nTimeRemaining = pRequest->dwDueTick - dwTickNow;
-        if (pRequest->bUrgent && nTimeRemaining >= 1000) {
-          nTimeRemaining = 1000;
-        }
-        if (nTimeRemaining < *ppMinTimeout) {
-          *ppMinTimeout = nTimeRemaining;
-          *ppTimeoutRequest = pRequest;
+        } else {
+          nSeekDistance = (uint32_t)-2;
         }
       }
 
-      pRequest = pRequest->pNext;
-    } while (true);
+      if (nSeekDistance <= nBestSeek) {
+        nBestSeek = nSeekDistance;
+        *ppReadyRequest = pRequest;
+      }
+
+      int32_t nTimeRemaining = pRequest->dwDueTick - dwTickNow;
+      if (pRequest->bUrgent && nTimeRemaining >= 1000) {
+        nTimeRemaining = 1000;
+      }
+
+      if (nTimeRemaining < *ppMinTimeout) {
+        *ppMinTimeout = nTimeRemaining;
+        *ppTimeoutRequest = pRequest;
+      }
+    }
 }
 
 // Async I/O worker thread (lpStartAddress for CreateThread). Main loop: process cancelled requests, select next request (priority vs normal queue), read file via SFILE_ReadFileBytes/SFILE_SyncReadFile, invoke completion callbacks, signal hCompletionEvent, and free request when done. Throttles based on gnSFileDataChunkSize/gnSFileAsyncBudgetBytesPerSec. Exits when gbAsyncIOWorkerShutdown shutdown flag is set. Updates gpCurrentAsyncIORequest during execution.
