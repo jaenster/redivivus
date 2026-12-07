@@ -438,9 +438,9 @@ uint32_t __stdcall SFileLoadFileEx(struct D2ArchiveStrc * pArchive, char * pFile
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileOpenArchive (SFILE.CPP)
 #if !defined(_WIN32) && D2_MAC_CARBON
-int __stdcall SFileOpenArchive(const char * szArchiveName, int * pUserData, uint32_t nFlags, struct D2ArchiveStrc * * ppArchive);
+int __stdcall SFileOpenArchive(const char * szArchiveName, uint32_t nPriority, uint32_t nFlags, struct D2ArchiveStrc * * ppArchive);
 #else
-int __stdcall SFileOpenArchive(char * szArchiveName, int * pUserData, uint32_t nFlags, struct D2ArchiveStrc * * ppArchive);
+int __stdcall SFileOpenArchive(char * szArchiveName, uint32_t nPriority, uint32_t nFlags, struct D2ArchiveStrc * * ppArchive);
 #endif
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
@@ -699,7 +699,7 @@ BOOL __stdcall SFileDdaBegin(struct D2MPQFileStrc * hFile, uint32_t dwBufferByte
 // @sourcefile .\SOURCE\SFILE.CPP
 // Opens an MPQ that is stored as a file inside another archive.
 // Name from the PowerPC 1.13c Storm traceback table (exported SFileOpenFileAsArchive @1001a4a0).
-int __stdcall SFileOpenFileAsArchive(struct D2ArchiveStrc * pParentArchive, char * szFileName, int * pUserData, uint32_t nFlags, struct D2ArchiveStrc * * ppArchive);
+int __stdcall SFileOpenFileAsArchive(struct D2ArchiveStrc * pParentArchive, char * szFileName, uint32_t nPriority, uint32_t nFlags, struct D2ArchiveStrc * * ppArchive);
 // CRC-32 over a buffer, chained through a running value.
 // Name from the PowerPC 1.13c Storm traceback table (CrcBuffer @100a2330).
 void __fastcall CrcBuffer(uint8_t * pbData, int32_t nLength, uint32_t * pdwCrc, uint8_t byFlags);
