@@ -22735,7 +22735,7 @@ static void R621() {
     const char* const N = "D2ItemDupeCacheEntryStrc";
     const int V = 0;
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
-    D2FFI_F(szCode);
+    D2FFI_F(dwCode);
     D2FFI_F(dwFileIndex);
     D2FFI_F(nItemLevel);
     D2FFI_F(nInitSeed);
