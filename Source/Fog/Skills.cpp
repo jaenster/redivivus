@@ -598,8 +598,7 @@ int __stdcall SKILLS_ParseCalcExpression(char * szExpressionString, uint8_t * pb
       switch (nToken) {
         case TOKEN_PAREN_OPEN:
           if (sOpStack.nTop >= 64) {
-            *pbByteCodeOutput = 0;
-            return 0;
+            goto fail;
           }
 
           sOpStack.abTokenTypes[sOpStack.nTop++] = AST_Parenthesis_Open;
@@ -607,8 +606,7 @@ int __stdcall SKILLS_ParseCalcExpression(char * szExpressionString, uint8_t * pb
         case TOKEN_PAREN_CLOSE: {
           int nTop = sOpStack.nTop;
           if (nTop <= 0) {
-            *pbByteCodeOutput = 0;
-            return 0;
+            goto fail;
           }
 
           uint8_t* pTokenTypes = &sOpStack.abTokenTypes[-1];
@@ -621,8 +619,7 @@ int __stdcall SKILLS_ParseCalcExpression(char * szExpressionString, uint8_t * pb
             uint32_t nFunctionArg = sOpStack.adwTokenValues[nTop - 1];
             int nOperands = SKILLS_GetOpcodePrecedence(nOp, pOpcodeInfo, nFunctionArg);
             if (sOpStack.nPrecedenceDepth < nOperands || pbWritePtr - pbByteCodeOutput >= nMaxOutputSize) {
-              *pbByteCodeOutput = 0;
-              return 0;
+              goto fail;
             }
 
             sOpStack.nPrecedenceDepth = sOpStack.nPrecedenceDepth + 1 - nOperands;
@@ -630,8 +627,7 @@ int __stdcall SKILLS_ParseCalcExpression(char * szExpressionString, uint8_t * pb
             pbWritePtr++;
             if (nOp == AST_CallbackTable) {
               if (pbWritePtr - pbByteCodeOutput >= nMaxOutputSize) {
-                *pbByteCodeOutput = 0;
-                return 0;
+                goto fail;
               }
 
               *pbWritePtr = (uint8_t)nFunctionArg;
@@ -643,8 +639,7 @@ int __stdcall SKILLS_ParseCalcExpression(char * szExpressionString, uint8_t * pb
           } while (nTop > 0);
 
           if (nTop <= 0) {
-            *pbByteCodeOutput = 0;
-            return 0;
+            goto fail;
           }
 
           {
@@ -654,8 +649,7 @@ int __stdcall SKILLS_ParseCalcExpression(char * szExpressionString, uint8_t * pb
             } else if (nOp == AST_CallbackTable) {
               --nTop;
             } else {
-              *pbByteCodeOutput = 0;
-              return 0;
+              goto fail;
             }
 
             sOpStack.nTop = nTop;
@@ -747,8 +741,7 @@ int __stdcall SKILLS_ParseCalcExpression(char * szExpressionString, uint8_t * pb
       }
 
       if (!pbWritePtr) {
-        *pbByteCodeOutput = 0;
-        return 0;
+        goto fail;
       }
     }
 
@@ -763,6 +756,7 @@ int __stdcall SKILLS_ParseCalcExpression(char * szExpressionString, uint8_t * pb
       return (int)(pbWritePtr - pbByteCodeOutput);
     }
 
+fail:
     *pbByteCodeOutput = 0;
     return 0;
 }
