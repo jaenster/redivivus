@@ -5957,66 +5957,46 @@ void __fastcall MISSILE_CltDoFn20_FrozenOrbNova(D2UnitStrc * pUnit) {
 // Client-side per-frame do-function for missile type 021. On the first frame (TargetX==0), spawns a CltSubMissile1 child missile at a seeded random offset within +/-CltParam1 tiles of the owner, storing the chosen X/Y offsets into the child's TargetX/Y; if both offsets are zero a non-zero fallback is forced. Decrements TargetX each frame as a countdown, then delegates movement to Missiles_CltDoFunc_001. Removes the missile client-side if the TXT record or sub-missile index is invalid.
 // 1.14d mac: 0010a696
 void __fastcall MISSILE_CltDoFn21_BrDeathControl(D2UnitStrc * pUnit) {
-    int nClassId;
-    uint32_t uRandVal;
-    uint32_t uRandRange;
-    int32_t nTargetX;
-    D2MissilesTxt* pMissileTxt;
-    D2SkillArgStrc sSkillArg;
-    D2UnitStrc* pOwner;
-    pMissileTxt = 0;
-    if (pUnit) {
-      nClassId = pUnit->nClassId;
-      pMissileTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr;
-    }
-    if (!pMissileTxt) {
-      MISSILE_RemoveClientSide(pUnit);
-      return;
-    }
-    if (pMissileTxt->CltSubMissile1 < 0) {
+    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(pUnit ? pUnit->nClassId : -1);
+    if (!pMissileTxt || pMissileTxt->CltSubMissile1 < 0) {
       MISSILE_RemoveClientSide(pUnit);
       return;
     }
 
-    pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
+    D2UnitStrc* pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
     if (pOwner) {
-      nClassId = D2Common::Units::Missile::GetTargetX(pUnit);
-      if (!nClassId) {
+      int nTimer = D2Common::Units::Missile::GetTargetX(pUnit);
+      if (!nTimer) {
+        D2SkillArgStrc sSkillArg;
         memset(&sSkillArg, 0, sizeof(sSkillArg));
-        sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
         sSkillArg.nFlags = 2;
+        sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
         sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
         sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-        nClassId = pMissileTxt->CltParam1;
         sSkillArg.pOwner = pOwner;
         sSkillArg.pMissile = pOwner;
-        uRandVal = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nClassId * 2 + 1);
-        uRandRange = pMissileTxt->CltParam1;
-        nTargetX = uRandVal - nClassId;
-        sSkillArg.nUnitX = nTargetX;
-        uRandVal = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nClassId * 2 + 1);
-        nClassId = uRandVal - uRandRange;
-        sSkillArg.nUnitY = nClassId;
-        if (!nTargetX && !nClassId) {
-          uRandRange = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, uRandRange);
-          nTargetX = uRandRange + 1;
-          sSkillArg.nUnitX = nTargetX;
+        int nOffsetX = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 2 * pMissileTxt->CltParam1 + 1) - pMissileTxt->CltParam1;
+        sSkillArg.nUnitX = nOffsetX;
+        int nOffsetY = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 2 * pMissileTxt->CltParam1 + 1) - pMissileTxt->CltParam1;
+        sSkillArg.nUnitY = nOffsetY;
+        if (!nOffsetX && !nOffsetY) {
+          nOffsetX = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, pMissileTxt->CltParam1) + 1;
+          sSkillArg.nUnitX = nOffsetX;
         }
 
-        pOwner = Missile::MakeMissile(&sSkillArg);
-        if (pOwner) {
-          D2Common::Units::Missile::SetTargetX(pOwner, nTargetX);
-          D2Common::Units::Missile::SetTargetY(pOwner, nClassId);
+        D2UnitStrc* pSubMissile = Missile::MakeMissile(&sSkillArg);
+        if (pSubMissile) {
+          D2Common::Units::Missile::SetTargetX(pSubMissile, nOffsetX);
+          D2Common::Units::Missile::SetTargetY(pSubMissile, nOffsetY);
         }
 
-        nClassId = MISSILE_GetSpeedByRemainingFrames(pUnit);
+        nTimer = MISSILE_GetSpeedByRemainingFrames(pUnit);
       }
 
-      D2Common::Units::Missile::SetTargetX(pUnit, nClassId - 1);
+      D2Common::Units::Missile::SetTargetX(pUnit, nTimer - 1);
     }
 
     MISSILE_CltDoFn01_BasicMissile(pUnit);
-    return;
 }
 
 // Client-side per-frame tick for missile 022 (Weave/Tornado-style). Spawns a sub-missile via CltSubMissile1 on collision-flag hit, then every CltParam1 frames randomly perturbs the missile's direction by rotating (targetX,targetY) 90 degrees and scaling by 3/4. Falls through to Missiles_CltDoFunc_001 for standard movement.
