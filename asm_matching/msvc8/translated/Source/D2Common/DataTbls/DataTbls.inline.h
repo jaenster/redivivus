@@ -45,18 +45,18 @@ __declspec(noinline) inline int32_t __fastcall D2ApplyPercent(int32_t nValue, in
       return 0;
     }
     if (nValue > 0x100000) {
-      if (n100Percent <= nValue >> 4) {
-        return nValue / n100Percent * nPercent;
+      if (n100Percent > nValue >> 4) {
+        return (int32_t)((int64_t)nValue * nPercent / n100Percent);
       }
-    } else if (nPercent > 0x10000) {
-      if (n100Percent <= nPercent >> 4) {
-        return nPercent / n100Percent * nValue;
-      }
-    } else {
-      return nValue * nPercent / n100Percent;
+      return nValue / n100Percent * nPercent;
     }
-
-    return (int32_t)((int64_t)nValue * nPercent / n100Percent);
+    if (nPercent > 0x10000) {
+      if (n100Percent > nPercent >> 4) {
+        return (int32_t)((int64_t)nValue * nPercent / n100Percent);
+      }
+      return nPercent / n100Percent * nValue;
+    }
+    return nValue * nPercent / n100Percent;
 }
 #endif // D2_DEFINED_INLINE_00483360
 
