@@ -383,15 +383,17 @@ void __fastcall MONMODE_EndKnockback(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(nClassId)) == MonsterUnitSandLeaper) {
-      int32_t nFrame;
-      if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_stunned)) {
-        nFrame = pGame->dwGameFrame + 45;
-      } else {
-        nFrame = pGame->dwGameFrame + 15;
+    switch (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetUnitBaseIdInline(pUnit)) {
+      case MonsterUnitSandLeaper: {
+        int32_t nFrame;
+        if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_stunned)) {
+          nFrame = pGame->dwGameFrame + 45;
+        } else {
+          nFrame = pGame->dwGameFrame + 15;
+        }
+        SetEvent(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, nFrame, 0, 0);
+        return;
       }
-      SetEvent(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, nFrame, 0, 0);
-      return;
     }
 
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
