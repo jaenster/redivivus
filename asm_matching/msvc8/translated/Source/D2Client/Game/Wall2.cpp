@@ -752,11 +752,11 @@ static int32_t __stdcall WALL2_IsTileOccludingPlayer(D2DrlgTileDataStrc * pTileD
       if (pRoomCoordList->nIndex == gnPlayerTileGridIndex) {
         return 0;
       }
-      if (UNIT_CenterXCoordsDiv5 < pRoomCoordList->pBox.nPosX) {
+      if (UNIT_CenterXCoordsDiv5 < pRoomCoordList->pBox.left) {
         return 1;
       }
 
-      return UNIT_CenterYCoordsDiv5 < pRoomCoordList->pBox.nPosY;
+      return UNIT_CenterYCoordsDiv5 < pRoomCoordList->pBox.top;
     }
 
     D2DrlgRoomCoordsStrc roomCoords;

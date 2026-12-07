@@ -2042,7 +2042,7 @@ static void R68() {
 }
 static d2_lua_ffi_dump::Add s_tR68(&R68);
 
-// D2AmbientSoundEntryStrc: Source/D2Sound/Src/D2SoundFast.data.h:20
+// D2AmbientSoundEntryStrc: Source/D2Sound/Src/D2SoundFast.data.h:19
 static void R69() {
     using namespace d2_lua_ffi_dump;
     using namespace ::D2Sound::Src::D2SoundFast;
@@ -33808,7 +33808,6 @@ static void R943() {
     D2FFI_F(nIndex);
     D2FFI_F(pNext);
     D2FFI_S(BOOL);
-    D2FFI_S(D2DrlgCoordStrc);
     D2FFI_S(RECT);
 }
 static d2_lua_ffi_dump::Add s_tR943(&R943);

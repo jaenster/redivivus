@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1394 records, arm64: 1366 records; none on any other target.
+// i686: 1393 records, arm64: 1365 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -26369,14 +26369,6 @@ static const char kPart10[] =
     "eCollisionFlags *pMapStart;\n"
     "eCollisionFlags aMap[1];\n"
     "};\n"
-    "struct __attribute__((packed)) D2RoomCoordListStrc {\n"
-    "struct D2DrlgCoordStrc pBox;\n"
-    "RECT pRect;\n"
-    "BOOL bNode;\n"
-    "BOOL nRoomActive;\n"
-    "int nIndex;\n"
-    "struct D2RoomCoordListStrc *pNext;\n"
-    "};\n"
     "#pragma pack(push, 1)\n"
     "struct D2RoomStrc {\n"
     "struct D2RoomStrc **ppRoomList;\n"
@@ -30579,7 +30571,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1394;
+static const int kRecords = 1393;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -56960,14 +56952,6 @@ static const char kPart10[] =
     "eCollisionFlags *pMapStart;\n"
     "eCollisionFlags aMap[1];\n"
     "};\n"
-    "struct __attribute__((packed)) D2RoomCoordListStrc {\n"
-    "struct D2DrlgCoordStrc pBox;\n"
-    "RECT pRect;\n"
-    "BOOL bNode;\n"
-    "BOOL nRoomActive;\n"
-    "int nIndex;\n"
-    "struct D2RoomCoordListStrc *pNext;\n"
-    "};\n"
     "#pragma pack(push, 1)\n"
     "struct D2RoomStrc {\n"
     "struct D2RoomStrc **ppRoomList;\n"
@@ -57957,9 +57941,6 @@ static const char kPart10[] =
     "struct D2StatKeyStrc sKey;\n"
     "int32_t nPackedStatId;\n"
     "};\n"
-    ""
-    ;
-static const char kPart11[] =
     "struct __attribute__((packed)) D2StatListStrc {\n"
     "struct D2PoolManagerStrc *pMemory;\n"
     "struct D2UnitStrc *pUnitAttached;\n"
@@ -57976,6 +57957,9 @@ static const char kPart11[] =
     "struct D2StatListExStrc *pParent;\n"
     "void *fpExpire;\n"
     "};\n"
+    ""
+    ;
+static const char kPart11[] =
     "struct __attribute__((packed)) D2StatListExStrc {\n"
     "struct D2StatListStrc sStatList;\n"
     "struct D2StatListExStrc *pActiveHead;\n"
@@ -60209,9 +60193,6 @@ static const char kPart11[] =
     "int16_t *pnCltPrgFunc;\n"
     "int32_t nMissileX;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct SMemBlockDetailsStrc {\n"
     "DWORD dwSize;\n"
     "void *pBlock;\n"
@@ -60233,6 +60214,9 @@ static const char kPart12[] =
     "uint32_t nAllocatedBlocks;\n"
     "uint32_t dwAllocatedBytes;\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct SMemHeapStatsStrc {\n"
     "int field_0x0;\n"
     "int field_0x4;\n"
@@ -60841,7 +60825,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1366;
+static const int kRecords = 1365;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;

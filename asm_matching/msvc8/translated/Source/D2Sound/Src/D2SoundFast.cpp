@@ -30,7 +30,9 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2SoundWavCacheEntryStrc) == 0x60, 
 
 
 namespace D2Sound { namespace Src { namespace D2SoundFast {
-int gnAmbientSoundEntryCount = 0x8; D2_GLOBAL_GUARD(gnAmbientSoundEntryCount, "D2Sound::Src::D2SoundFast::gnAmbientSoundEntryCount");
+// The ambient count belongs to this file alone: the original keeps it file-static, which lets VC8
+// keep the count read for the random pick live into the next scan (SOUND_PlayNextAmbientSound).
+static int gnAmbientSoundEntryCount = 0x8; D2_STATIC_GUARD(gnAmbientSoundEntryCount, "D2Sound::Src::D2SoundFast::gnAmbientSoundEntryCount");
 D2AmbientSoundEntryStrc gAmbientSoundTable[8] = {
     { (char*)"data\\global\\music\\common\\options.wav", 0x0 },
     { (char*)"data\\global\\music\\act1\\caves.wav", 0x0 },
@@ -52,6 +54,15 @@ D2AmbientSoundEntryStrc gaAmbientSoundEntryTable[8] = {
     { (char*)"data\\global\\music\\act4\\diablo.wav", 0x0 }
 }; D2_GLOBAL_GUARD(gaAmbientSoundEntryTable, "D2Sound::Src::D2SoundFast::gaAmbientSoundEntryTable");
 uint32_t gnAmbientSoundCount = 0x8; D2_GLOBAL_GUARD(gnAmbientSoundCount, "D2Sound::Src::D2SoundFast::gnAmbientSoundCount");
+// The music stream buffer belongs to this file alone (00881794, beside its other statics): the
+// original keeps it file-static, so VC8 may read it ahead of a store through an entry pointer
+// (SOUND_PlayNextAmbientSound). The Mac reaches it by direct PIC from the same unit too; the tree's
+// Mac build still keeps the play step in D2SoundStrm.cpp, so it stays external there.
+#if defined(_WIN32) || !D2_OS_MAC
+static D2SoundSmpStrc * gpMusicStreamBuffer = 0; D2_STATIC_GUARD(gpMusicStreamBuffer, "D2Sound::Src::D2SoundFast::gpMusicStreamBuffer");
+#else
+D2SoundSmpStrc * gpMusicStreamBuffer = 0; D2_GLOBAL_GUARD(gpMusicStreamBuffer, "D2Sound::Src::D2SoundFast::gpMusicStreamBuffer");
+#endif
 }}} // namespace D2Sound::Src::D2SoundFast
 static uint32_t gnMusicEnabled = 0; D2_STATIC_GUARD(gnMusicEnabled, "gnMusicEnabled");
 static uint32_t gbSoundFastPathActive = 0; D2_STATIC_GUARD(gbSoundFastPathActive, "gbSoundFastPathActive");
@@ -120,6 +131,35 @@ static D2AmbientSoundEntryStrc * SOUND_GetAmbientSoundEntry(int32_t nIndex) {
     }
 #endif
 }
+
+}}} // namespace D2Sound::Src::D2SoundFast
+namespace D2Sound { namespace Sound {
+
+// The music buffer's setup and teardown sit in this file's address run in both builds
+// (00514780/005147b0 between SOUND_GetAmbientSoundEntry and the play step; the Mac's 002e9921 in
+// the same unit as SOUND_StopMusic), the only writers of the file-static stream buffer.
+void __fastcall SOUND_InitMusicBuffer(BOOL bSoundInBackground) {
+    // Static local variables (originally global data)
+    static uint32_t gnMusicBufferSize; D2_STATIC_GUARD_BSS(gnMusicBufferSize, "D2Sound::Sound::SOUND_InitMusicBuffer::gnMusicBufferSize");
+
+    gnMusicBufferSize = bSoundInBackground;
+    IDirectSound* pArchive = SOUND_GetDirectSoundDevice();
+    Storm::Source::SFile::SFileDdaInitialize(pArchive);
+    Src::D2SoundFast::gpMusicStreamBuffer = Src::D2SoundSmp::CallSounds(1, gnMusicBufferSize);
+}
+
+// 1.14d mac: 002e9921
+void __stdcall SOUND_FreeMusicBuffer() {
+    if (Src::D2SoundFast::gpMusicStreamBuffer) {
+      Src::D2SoundSmp::SOUNDSMP_Destroy(Src::D2SoundFast::gpMusicStreamBuffer);
+      Src::D2SoundFast::gpMusicStreamBuffer = 0;
+    }
+
+    Storm::Source::SFile::SFileDdaDestroy();
+}
+
+}} // namespace D2Sound::Sound
+namespace D2Sound { namespace Src { namespace D2SoundFast {
 
 #if defined(_WIN32) || !D2_OS_MAC
 // The music stream's play step. The Mac keeps it out of line in D2SoundStrm.cpp (002e9952);
@@ -300,108 +340,69 @@ int __stdcall SOUND_PlayNextAmbientSound() {
 }
 #else
 int __stdcall SOUND_PlayNextAmbientSound() {
-    uint32_t dwVolume;
     D2AmbientSoundEntryStrc* pAmbientEntry;
-    BOOL BVar1;
-    int nRandIdx;
-    DWORD dwLanguageCode;
-    bool bHasStreamBuffer;
     int32_t nAmbientIdx;
-    char* szSoundFile;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
-    if (!gpMusicStreamBuffer || (dwVolume = D2SoundSmp::SOUNDSMP_GetEffectiveVolume() , !dwVolume) || gpMusicStreamBuffer && (dwVolume = D2SoundSmp::SOUNDSMP_IsStreaming(gpMusicStreamBuffer) , dwVolume != 0)) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSoundSmpCs);
+    EnterCriticalSection(&gSoundSmpCs);
+    if (!gpMusicStreamBuffer || !D2SoundSmp::SOUNDSMP_GetEffectiveVolume() || gpMusicStreamBuffer && D2SoundSmp::SOUNDSMP_IsStreaming(gpMusicStreamBuffer)) {
+      LeaveCriticalSection(&gSoundSmpCs);
       return 0;
     }
 
-    bool bResetDone;
-    bResetDone = false;
-    int nAmbientCount;
-    nAmbientCount = gnAmbientSoundEntryCount;
-    do {
-      nAmbientIdx = 0;
-      if (nAmbientCount > 0) {
-        do {
-          pAmbientEntry = SOUND_GetAmbientSoundEntry(nAmbientIdx);
-          if (!pAmbientEntry->bPlayed) {
-            goto play_unplayed_track;
-          }
-
-          nAmbientIdx++;
-        } while (nAmbientIdx < gnAmbientSoundEntryCount);
+    BOOL bResetDone = FALSE;
+    while (true) {
+      for (nAmbientIdx = 0; nAmbientIdx < gnAmbientSoundEntryCount; nAmbientIdx++) {
+        pAmbientEntry = SOUND_GetAmbientSoundEntry(nAmbientIdx);
+        if (!pAmbientEntry->bPlayed) {
+          goto play_unplayed_track;
+        }
       }
       if (bResetDone) {
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ gnMusicEnabled = 0;
+        gnMusicEnabled = 0;
         LeaveCriticalSection(&gSoundSmpCs);
         return 0;
       }
 
       SOUND_ResetAmbientSoundFlags();
-      bResetDone = true;
+      bResetDone = TRUE;
       play_unplayed_track:
-      if (!gbSoundFastPathActive) {
-        nRandIdx = rand();
-        nRandIdx %= gnAmbientSoundEntryCount;
-        nAmbientCount = gnAmbientSoundEntryCount;
-        dwLanguageCode = gnAmbientSoundLanguageCode;
+      if (gbSoundFastPathActive) {
+        pAmbientEntry = SOUND_GetAmbientSoundEntry(0);
+        gbSoundFastPathActive = 0;
+      } else {
+        int nRandIdx = rand() % gnAmbientSoundEntryCount;
         while (true) {
           if (!gbAmbientSoundLangInitialized) {
             gbAmbientSoundLangInitialized = 1;
-            dwLanguageCode = SOUND_GetLanguageCode();
-            nAmbientCount = gnAmbientSoundEntryCount;
-            gnAmbientSoundLanguageCode = dwLanguageCode;
+            gnAmbientSoundLanguageCode = SOUND_GetLanguageCode();
           }
-          if (nAmbientCount != gnAmbientSoundCount) {
+          if (gnAmbientSoundEntryCount != gnAmbientSoundCount) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
             exit(-1);
           }
-          if (nRandIdx >= nAmbientCount) {
+          if (nRandIdx >= gnAmbientSoundEntryCount) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
             exit(-1);
           }
-
-          pAmbientEntry = gaAmbientSoundEntryTable + nRandIdx;
-          if (!dwLanguageCode) {
-            pAmbientEntry = gAmbientSoundTable + nRandIdx;
+          if (gnAmbientSoundLanguageCode) {
+            pAmbientEntry = &gaAmbientSoundEntryTable[nRandIdx];
+          } else {
+            pAmbientEntry = &gAmbientSoundTable[nRandIdx];
           }
-          if (pAmbientEntry->bPlayed) {
-            nRandIdx++;
-            if (nRandIdx >= nAmbientCount) {
-              nRandIdx = 0;
-            }
-
-            continue;
+          if (!pAmbientEntry->bPlayed) {
+            break;
           }
-
-          break;
+          if (++nRandIdx >= gnAmbientSoundEntryCount) {
+            nRandIdx = 0;
+          }
         }
-      } else {
-        pAmbientEntry = SOUND_GetAmbientSoundEntry(0);
-        gbSoundFastPathActive = 0;
-        nAmbientCount = gnAmbientSoundEntryCount;
       }
-      bHasStreamBuffer = gpMusicStreamBuffer != 0;
-      szSoundFile = pAmbientEntry->szFilename;
+
       pAmbientEntry->bPlayed = 1;
-      if (bHasStreamBuffer) {
-        dwVolume = D2SoundSmp::SOUNDSMP_GetEffectiveVolume();
-        nAmbientCount = gnAmbientSoundEntryCount;
-        if (dwVolume) {
-          dwVolume = D2SoundSmp::SOUNDSMP_IsStreaming(gpMusicStreamBuffer);
-          nAmbientCount = gnAmbientSoundEntryCount;
-          if (!dwVolume && szSoundFile) {
-            D2SoundSmp::SOUNDSMP_Reset(gpMusicStreamBuffer);
-            D2SoundSmp::SOUNDSMP_SetVolume(gpMusicStreamBuffer, 0x6e);
-            BVar1 = D2SoundSmp::SOUNDSMP_OpenAndStreamFile(gpMusicStreamBuffer, szSoundFile, 0, 0);
-            nAmbientCount = gnAmbientSoundEntryCount;
-            if (BVar1) {
-              /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSoundSmpCs);
-              return 1;
-            }
-          }
-        }
+      if (SOUNDSTRM_PlayMusicFile(pAmbientEntry->szFilename, 0)) {
+        LeaveCriticalSection(&gSoundSmpCs);
+        return 1;
       }
-    } while (true);
+    }
 }
 #endif
 

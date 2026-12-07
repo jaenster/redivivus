@@ -569,7 +569,7 @@ static BOOL __stdcall INVENTORY_PlaceItemInGrid(D2InventoryStrc * pInventory, D2
 
     if (Units::GetAnimModeInline(pUnit) == eD2ItemAnimMode_ns::Ground && Units::UNITS_GetRoom(pUnit)) {
       if (Units::CheckFlagWithMask(pUnit, UNITFLAGEX_SERVERUNIT)) {
-        DUNGEON::Dungeon::AllocDrlgDelete(Units::UNITS_GetRoom(pUnit), pUnit->eUnitType, pUnit->nUnitGUID);
+        DUNGEON::Dungeon::AllocDrlgDelete(Units::UNITS_GetRoom(pUnit), Units::GetTypeInline(pUnit), Units::GetGUIDInline(pUnit));
       }
 
       Units::RemoveCollision_Vector(pUnit);
@@ -588,7 +588,7 @@ static BOOL __stdcall INVENTORY_PlaceItemInGrid(D2InventoryStrc * pInventory, D2
     Units::SetYForStaticUnit(pUnit, nY);
 
     if (pInventory->pOwner && pInventory->pOwner->eUnitType == UNIT_PLAYER) {
-      ITEMS::Items::ITEM_SetItemData_nPlayerGUID(pUnit, pInventory->pOwner->nUnitGUID);
+      ITEMS::Items::ITEM_SetItemData_nPlayerGUID(pUnit, Units::GetGUIDInline(pInventory->pOwner));
     } else {
       ITEMS::Items::ITEM_SetItemData_nPlayerGUID(pUnit, -1);
     }
