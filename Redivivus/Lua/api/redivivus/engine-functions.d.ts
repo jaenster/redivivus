@@ -4531,7 +4531,7 @@ export interface NS_D2Client_UNIT_CUnit<T extends Tier> {
     readonly "CLIENT_ClearChangedStatFlags_Thunk": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "CLIENT_PlaySkillVisualEffect": EngineFunction<(this: void, pUnit: U<T> | undefined, nEffectId: number) => void>;
     readonly "CLIENT_SendIdlePlayerMessage": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
-    readonly "CLIENT_SyncPathFromServer": EngineFunction<(this: void, pDynamicPath: U<T> | undefined) => void>;
+    readonly "CLIENT_SyncPathFromServer": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "CLIENT_TeleportUnitToPosition": EngineFunction<(this: void, pUnit: U<T> | undefined, nX: number, nY: number, bWarpFade: number) => void>;
     readonly "CLIENT_TurnPlayerToFaceUnit": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "CLIENT_UpdateUnitGfxState": EngineFunction<(this: void) => void>;

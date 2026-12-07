@@ -1346,229 +1346,181 @@ uint32_t __fastcall SKILL_IsTargetAlliedUnit(D2UnitStrc * pUnit, int * pnSkillPa
 
 // Single-player only (halts otherwise): copies an incoming server-authoritative dynamic path snapshot onto the corresponding local client unit's path. Resolves the local unit by type/GUID via QSERVER_FindUnitInFirstActiveGame, then bulk-copies coords, screen pos, path points, target/prev/saved targets, velocity/acceleration, distance, direction vectors and the 0x20 path flags from the local path into the server-path buffer (pServerPath), fixing up the room via DRLGROOM_FindBetterNearbyRoom + PATH_GetCollisionTypeAt if the tile changed. Then reconciles animation mode (Neutral/Walk/Run/Town* transitions, town-awareness) and skill-cast flags between the two paths and triggers a unit update. Clears the path's 0x2000 flag on exit. Effectively the SP-loopback bridge keeping client and 'server' unit paths in sync.
 // 1.14d mac: 000fe176
-void __fastcall CLIENT_SyncPathFromServer(D2UnitStrc * pDynamicPath) {
-    DWORD nUnitGUID;
-    D2RoomStrc* pBetterRoom;
-    BOOL bIsInTown;
-    D2SkillStrc* pSkill;
-    D2SkillStrc* pUnitSkill;
-    eD2UnitType eUnitType;
+void __fastcall CLIENT_SyncPathFromServer(D2UnitStrc * pUnit) {
     if (eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbaa);
       exit(-1);
     }
-    if (!pDynamicPath) {
-      eUnitType = UNIT_COUNT;
-      nUnitGUID = -1;
-    } else {
-      eUnitType = pDynamicPath->eUnitType;
-      nUnitGUID = pDynamicPath->nUnitGUID;
-    }
 
-    D2UnitStrc* pUnit;
-    pUnit = D2Game::QSERVER_FindUnitInFirstActiveGame(eUnitType, nUnitGUID);
-    if (!pUnit) {
+    eD2UnitType eUnitType = !pUnit ? UNIT_COUNT : pUnit->eUnitType;
+    DWORD nUnitGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    D2UnitStrc* pServerUnit = D2Game::QSERVER_FindUnitInFirstActiveGame(eUnitType, nUnitGUID);
+    if (!pServerUnit) {
       return;
     }
 
-    D2DynamicPathStrc* pLocalPath;
-    pLocalPath = pUnit->pPath.pDynamicPath;
-    D2DynamicPathStrc* pCurPath;
-    pCurPath = pDynamicPath->pPath.pDynamicPath;
-    D2RoomStrc* pRoom;
-    pRoom = D2Common::Units::UNITS_GetRoom(pDynamicPath);
+    D2DynamicPathStrc* pSrcPath = pServerUnit->pPath.pDynamicPath;
+    D2DynamicPathStrc* pDstPath = pUnit->pPath.pDynamicPath;
+    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    uint32_t nX;
-    nX = (uint32_t)(uint16_t)pLocalPath->Coords.tSubtile.nPosX;
-    uint32_t nSkillFlagsLocal;
-    nSkillFlagsLocal = (uint32_t)pLocalPath->Coords.tSubtile.nPosY;
-    if (nX != (uint16_t)pCurPath->Coords.tSubtile.nPosX || nSkillFlagsLocal != pCurPath->Coords.tSubtile.nPosY) {
-      pBetterRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nSkillFlagsLocal);
-      if (!pBetterRoom) {
+    int nX = (uint16_t)pSrcPath->Coords.tSubtile.nPosX;
+    int nY = (uint16_t)pSrcPath->Coords.tSubtile.nPosY;
+    if (nX != (uint16_t)pDstPath->Coords.tSubtile.nPosX || nY != (uint16_t)pDstPath->Coords.tSubtile.nPosY) {
+      if (!D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY)) {
         return;
       }
 
-      D2Common::PATH::Path::PATH_GetCollisionTypeAt(pCurPath, pDynamicPath, pRoom, nX, nSkillFlagsLocal);
+      D2Common::PATH::Path::PATH_GetCollisionTypeAt(pDstPath, pUnit, pRoom, nX, nY);
     }
 
-    pCurPath->Coords.tFixed.x = pLocalPath->Coords.tFixed.x;
-    pCurPath->Coords.tFixed.y = pLocalPath->Coords.tFixed.y;
-    pCurPath->ScreenPos.x = pLocalPath->ScreenPos.x;
-    pCurPath->ScreenPos.y = pLocalPath->ScreenPos.y;
-    pCurPath->nPathPointIndex = pLocalPath->nPathPointIndex;
-    pCurPath->dwPathPoints = pLocalPath->dwPathPoints;
-    pCurPath->nSavedPathPoints = pLocalPath->nSavedPathPoints;
-    short int nTmpY;
-    nTmpY = pLocalPath->tTargetCoord.nY;
-    pCurPath->tTargetCoord.nX = pLocalPath->tTargetCoord.nX;
-    pCurPath->tTargetCoord.nY = nTmpY;
-    nTmpY = pLocalPath->nPrevTargetY;
-    pCurPath->nPrevTargetX = pLocalPath->nPrevTargetX;
-    pCurPath->nPrevTargetY = nTmpY;
-    nTmpY = pLocalPath->nSavedTargetY;
-    pCurPath->nSavedTargetX = pLocalPath->nSavedTargetX;
-    pCurPath->nSavedTargetY = nTmpY;
-    pCurPath->eTargetType = pLocalPath->eTargetType;
-    pCurPath->nTargetGUID = pLocalPath->nTargetGUID;
-    pCurPath->nMissileSubOffset = pLocalPath->nMissileSubOffset;
-    pCurPath->nMissileOffset = pLocalPath->nMissileOffset;
-    pCurPath->dwVelocity = pLocalPath->dwVelocity;
-    pCurPath->nCurrentVelocity = pLocalPath->nCurrentVelocity;
-    pCurPath->nMaxVelocity = pLocalPath->nMaxVelocity;
-    pCurPath->nAcceleration = pLocalPath->nAcceleration;
-    pCurPath->nAccelerationCounter = pLocalPath->nAccelerationCounter;
-    pCurPath->nDistMax = pLocalPath->nDistMax;
-    pCurPath->nIdaStarVariable = pLocalPath->nIdaStarVariable;
-    pCurPath->nStepNum = pLocalPath->nStepNum;
-    pCurPath->nDistance = pLocalPath->nDistance;
-    pCurPath->nDirOffset = pLocalPath->nDirOffset;
-    pCurPath->nDirectionVectorX = pLocalPath->nDirectionVectorX;
-    pCurPath->nDirectionVectorY = pLocalPath->nDirectionVectorY;
-    if (pLocalPath->dwPathPoints) {
-      memcpy(pCurPath->PathPoints, pLocalPath->PathPoints, pLocalPath->dwPathPoints * sizeof(pCurPath->PathPoints[0]));
+    pDstPath->Coords.tFixed.x = pSrcPath->Coords.tFixed.x;
+    pDstPath->Coords.tFixed.y = pSrcPath->Coords.tFixed.y;
+    pDstPath->ScreenPos.x = pSrcPath->ScreenPos.x;
+    pDstPath->ScreenPos.y = pSrcPath->ScreenPos.y;
+    pDstPath->nPathPointIndex = pSrcPath->nPathPointIndex;
+    pDstPath->dwPathPoints = pSrcPath->dwPathPoints;
+    pDstPath->nSavedPathPoints = pSrcPath->nSavedPathPoints;
+    pDstPath->tTargetCoord = pSrcPath->tTargetCoord;
+    pDstPath->nPrevTargetX = pSrcPath->nPrevTargetX;
+    pDstPath->nPrevTargetY = pSrcPath->nPrevTargetY;
+    pDstPath->nSavedTargetX = pSrcPath->nSavedTargetX;
+    pDstPath->nSavedTargetY = pSrcPath->nSavedTargetY;
+    pDstPath->eTargetType = pSrcPath->eTargetType;
+    pDstPath->nTargetGUID = pSrcPath->nTargetGUID;
+    pDstPath->nMissileSubOffset = pSrcPath->nMissileSubOffset;
+    pDstPath->nMissileOffset = pSrcPath->nMissileOffset;
+    pDstPath->dwVelocity = pSrcPath->dwVelocity;
+    pDstPath->nCurrentVelocity = pSrcPath->nCurrentVelocity;
+    pDstPath->nMaxVelocity = pSrcPath->nMaxVelocity;
+    pDstPath->nAcceleration = pSrcPath->nAcceleration;
+    pDstPath->nAccelerationCounter = pSrcPath->nAccelerationCounter;
+    pDstPath->nDistMax = pSrcPath->nDistMax;
+    pDstPath->nIdaStarVariable = pSrcPath->nIdaStarVariable;
+    pDstPath->nStepNum = pSrcPath->nStepNum;
+    pDstPath->nDistance = pSrcPath->nDistance;
+    pDstPath->nDirOffset = pSrcPath->nDirOffset;
+    pDstPath->nDirectionVectorX = pSrcPath->nDirectionVectorX;
+    pDstPath->nDirectionVectorY = pSrcPath->nDirectionVectorY;
+    if (pSrcPath->dwPathPoints) {
+      memcpy(pDstPath->PathPoints, pSrcPath->PathPoints, pSrcPath->dwPathPoints * sizeof(pDstPath->PathPoints[0]));
     }
-    if (pLocalPath->nSaveCoordsSize) {
-      memcpy(pCurPath->SaveCoords, pLocalPath->SaveCoords, pLocalPath->nSaveCoordsSize * sizeof(pCurPath->SaveCoords[0]));
+    if (pSrcPath->nSaveCoordsSize) {
+      memcpy(pDstPath->SaveCoords, pSrcPath->SaveCoords, pSrcPath->nSaveCoordsSize * sizeof(pDstPath->SaveCoords[0]));
     }
 
-    pCurPath->nSaveCoordsSize = pLocalPath->nSaveCoordsSize;
-    int ePathType;
-    ePathType = pLocalPath->ePathType;
-    if (ePathType != 8 && ePathType != 0xb) {
-      pCurPath->ePathType = ePathType;
+    pDstPath->nSaveCoordsSize = pSrcPath->nSaveCoordsSize;
+    if (pSrcPath->ePathType != 8 && pSrcPath->ePathType != 0xb) {
+      pDstPath->ePathType = pSrcPath->ePathType;
+    }
+    if (pSrcPath->dwPrevPathType != 8 && pSrcPath->dwPrevPathType != 0xb) {
+      pDstPath->dwPrevPathType = pSrcPath->dwPrevPathType;
     }
 
-    ePathType = pLocalPath->dwPrevPathType;
-    if (ePathType != 8 && ePathType != 0xb) {
-      pCurPath->dwPrevPathType = ePathType;
-    }
-
-    pCurPath->dwPrevPathType = pLocalPath->dwPrevPathType;
-    pCurPath->nUnitSize = pLocalPath->nUnitSize;
-    uint32_t dwPathFlags;
-    dwPathFlags = D2Common::PATH::DynamicPath::PATH_GetFlags0x20(pLocalPath);
-    D2Common::PATH::DynamicPath::SetUnsetFlags0x20(pCurPath, dwPathFlags);
-    eD2PlayerAnimMode eCurrentMode;
-    eCurrentMode = pDynamicPath->eAnimMode.ePlayerMode;
-    eD2PlayerAnimMode nAnimMode;
-    nAnimMode = pUnit->eAnimMode.ePlayerMode;
-    if (eCurrentMode == nAnimMode) {
-      goto clear_path_flag;
-    }
-
-    switch (pDynamicPath->eUnitType) {
-      default:
-        {
-          goto clear_path_flag;
-        }
-      case UNIT_MONSTER:
-        {
-          if (nAnimMode != eD2PlayerAnimMode_ns::Neutral) {
-            if (nAnimMode != Walk) {
-              if (nAnimMode != eD2PlayerAnimMode_ns::Skill3 || eCurrentMode != eD2PlayerAnimMode_ns::Neutral) {
-                goto clear_path_flag;
-              }
-
-              nAnimMode = eD2PlayerAnimMode_ns::Skill3;
-            } else {
-              switch (eCurrentMode) {
-                default:
-                  {
-                    goto clear_path_flag;
-                  }
-                case eD2PlayerAnimMode_ns::Neutral:
-                  {
-                    LAB_004652d3:
-                    nAnimMode = Walk;
-                    break;
-                  }
-              }
-            }
-          } else {
-            switch (eCurrentMode) {
-              default:
-                {
-                  goto clear_path_flag;
-                }
-              case Walk:
-                case eD2PlayerAnimMode_ns::Skill3:
-                  {
-                    LAB_004652e8:
-                    nAnimMode = eD2PlayerAnimMode_ns::Neutral;
-                    break;
-                  }
-            }
-          }
-
-          goto LAB_004653bb;
-        }
-      case UNIT_PLAYER:
-        {
-          switch (nAnimMode) {
+    pDstPath->dwPrevPathType = pSrcPath->dwPrevPathType;
+    pDstPath->nUnitSize = pSrcPath->nUnitSize;
+    D2Common::PATH::DynamicPath::SetUnsetFlags0x20(pDstPath, D2Common::PATH::DynamicPath::PATH_GetFlags0x20(pSrcPath));
+    eD2PlayerAnimMode eMode = pUnit->eAnimMode.ePlayerMode;
+    eD2PlayerAnimMode eServerMode = pServerUnit->eAnimMode.ePlayerMode;
+    if (eMode != eServerMode) {
+      switch (pUnit->eUnitType) {
+        case UNIT_PLAYER:
+          switch (D2Common::Units::GetAnimMode(pServerUnit)) {
             case Walk:
-
             case TownWalk:
-              if (eCurrentMode != eD2PlayerAnimMode_ns::Neutral && eCurrentMode != TownNeutral) {
-                goto clear_path_flag;
-              }
-            pRoom = D2Common::Units::UNITS_GetRoom(pDynamicPath);
-            bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-            if (!bIsInTown) {
-              goto LAB_004652d3;
-            }
-
-            nAnimMode = TownWalk;
-            break;
-            case eD2PlayerAnimMode_ns::Run:
-              if (eCurrentMode != eD2PlayerAnimMode_ns::Neutral && eCurrentMode != eD2PlayerAnimMode_ns::Run && eCurrentMode != TownNeutral) {
-                goto clear_path_flag;
-              }
-            nAnimMode = eD2PlayerAnimMode_ns::Run;
-            break;
-            case eD2PlayerAnimMode_ns::Neutral:
-
-            case TownNeutral:
-              if (eCurrentMode < Walk || eCurrentMode > eD2PlayerAnimMode_ns::Run && eCurrentMode != TownWalk) {
-                goto clear_path_flag;
-              }
-            pRoom = D2Common::Units::UNITS_GetRoom(pDynamicPath);
-            bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-            if (!bIsInTown) {
-              goto LAB_004652e8;
-            }
-
-            nAnimMode = TownNeutral;
-            break;
-            default:
-              if (eCurrentMode != KnockBack) {
-                pSkill = D2Common::Units::GetCurrentSkill(pDynamicPath);
-                pUnitSkill = D2Common::Units::GetCurrentSkill(pUnit);
-                if (pSkill && (!pUnitSkill || (nSkillFlagsLocal = D2Common::Skills::SKILL_GetFlags(pUnitSkill) , !(nSkillFlagsLocal & 1)) || (nSkillFlagsLocal = D2Common::Skills::SKILL_GetFlags(pUnitSkill) , (nSkillFlagsLocal & 2) != 0))) {
-                  nSkillFlagsLocal = D2Common::Skills::SKILL_GetFlags(pSkill);
-                  if (nSkillFlagsLocal & 1) {
-                    D2Common::Skills::SKILL_SetFlags(pSkill, nSkillFlagsLocal | 2);
-                    D2Common::PATH::DynamicPath::PATH_SetOrClearFlag0x2000(pDynamicPath, 0);
-                    return;
+              switch (eMode) {
+                case eD2PlayerAnimMode_ns::Neutral:
+                case TownNeutral:
+                  if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
+                    D2Common::Units::ChangeAnimMode(pUnit, TownWalk);
+                  } else {
+                    D2Common::Units::ChangeAnimMode(pUnit, Walk);
                   }
+                  break;
+              }
+              break;
+            case eD2PlayerAnimMode_ns::Run:
+              switch (eMode) {
+                case eD2PlayerAnimMode_ns::Neutral:
+                case eD2PlayerAnimMode_ns::Run:
+                case TownNeutral:
+                  D2Common::Units::ChangeAnimMode(pUnit, eD2PlayerAnimMode_ns::Run);
+                  break;
+              }
+              break;
+            case eD2PlayerAnimMode_ns::Neutral:
+            case TownNeutral:
+              switch (eMode) {
+                case Walk:
+                case eD2PlayerAnimMode_ns::Run:
+                case TownWalk:
+                  if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
+                    D2Common::Units::ChangeAnimMode(pUnit, TownNeutral);
+                  } else {
+                    D2Common::Units::ChangeAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
+                  }
+                  break;
+              }
+              break;
+            case eD2PlayerAnimMode_ns::Sequence:
+              break;
+            default:
+              if (eMode != KnockBack) {
+                D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
+                D2SkillStrc* pServerSkill = D2Common::Units::GetCurrentSkill(pServerUnit);
+                if (!pSkill) {
+                  break;
+                }
+                if (pServerSkill && (D2Common::Skills::SKILL_GetFlags(pServerSkill) & 1) && !(D2Common::Skills::SKILL_GetFlags(pServerSkill) & 2)) {
+                  break;
                 }
 
-                goto clear_path_flag;
-              }
-            break;
-            case eD2PlayerAnimMode_ns::Sequence:
-              goto clear_path_flag;
-          }
+                uint32_t nFlags = D2Common::Skills::SKILL_GetFlags(pSkill);
+                if (!(nFlags & 1)) {
+                  break;
+                }
 
-          LAB_004653bb:
-          D2Common::Units::ChangeAnimMode(pDynamicPath, nAnimMode);
-          clear_path_flag:
-          D2Common::PATH::DynamicPath::PATH_SetOrClearFlag0x2000(pDynamicPath, 0);
-          return;
-        }
+                D2Common::Skills::SKILL_SetFlags(pSkill, nFlags | 2);
+                D2Common::PATH::DynamicPath::PATH_SetOrClearFlag0x2000(pUnit, 0);
+                return;
+              }
+
+              D2Common::Units::ChangeAnimMode(pUnit, eServerMode);
+              break;
+          }
+          break;
+        case UNIT_MONSTER:
+          switch (eServerMode) {
+            case 1:
+              switch (eMode) {
+                case 2:
+                case 15:
+                  D2Common::Units::ChangeAnimMode(pUnit, (eD2PlayerAnimMode)1);
+                  break;
+              }
+              break;
+            case 2:
+              switch (eMode) {
+                case 1:
+                  D2Common::Units::ChangeAnimMode(pUnit, (eD2PlayerAnimMode)2);
+                  break;
+              }
+              break;
+            case 15:
+              switch (eMode) {
+                case 1:
+                  D2Common::Units::ChangeAnimMode(pUnit, (eD2PlayerAnimMode)15);
+                  break;
+              }
+              break;
+          }
+          break;
+      }
     }
+
+    D2Common::PATH::DynamicPath::PATH_SetOrClearFlag0x2000(pUnit, 0);
 }
 
 // 1.14d mac: 0010066b
