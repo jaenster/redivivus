@@ -13647,7 +13647,7 @@ export interface NS_D2Multi_ComCallback<T extends Tier> {
     readonly "COMCALLBACK_AddChannelUser": EngineFunction<(this: void, dwStatusFlags: number, dwCbArg2: number, pszUsername: P<T, "uint32_t"> | undefined, pCharData: P<T, "uint32_t"> | undefined) => number>;
     readonly "COMCALLBACK_AddChannelUserEntry": EngineFunction<(this: void, szUsername: P<T, "char"> | undefined, pCharData: P<T, "uint32_t"> | undefined, dwStatusFlags: number) => P<T, "D2ChannelUserStrc"> | undefined>;
     readonly "COMCALLBACK_AddOrUpdateChannelUser": EngineFunction<(this: void, szUsername: P<T, "char"> | undefined, pbRawData: P<T, "uint8_t"> | undefined) => void>;
-    readonly "COMCALLBACK_AddUserToChannelList": EngineFunction<(this: void, pChannelUser: P<T, "D2ChannelUserStrc"> | undefined, nStatusFlags: number, szUsername: P<T, "char"> | undefined, pbRawData: P<T, "uint8_t"> | undefined) => void>;
+    readonly "COMCALLBACK_AddUserToChannelList": EngineFunction<(this: void, pChannelUser: P<T, "D2ChannelUserStrc"> | undefined, szUsername: P<T, "char"> | undefined, pbRawData: P<T, "uint8_t"> | undefined, nStatusFlags: number) => void>;
     readonly "COMCALLBACK_AppendChatWithColor": EngineFunction<(this: void, szUsername: P<T, "char"> | undefined, nColor: number, szMessage: P<T, "char"> | undefined, nParam: number) => void>;
     readonly "COMCALLBACK_AppendChatWithUser": EngineFunction<(this: void, szUsername: P<T, "char"> | undefined, szMessage: P<T, "char"> | undefined, dwToTarget: number, nColor: number) => void>;
     readonly "COMCALLBACK_AppendErrorMessage": EngineFunction<(this: void, dwCbArg1: number, dwCbArg2: number, dwParam: number, szText: P<T, "char"> | undefined) => number>;
