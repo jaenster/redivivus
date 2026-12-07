@@ -10,6 +10,7 @@
 #include "Source/D2Client/D2LightMapStrc.h"
 #include "Source/D2Client/Draw/dLightMap.h"
 #include "Source/D2Client/Engine/GfxUtil.h"
+#include "Source/D2Headers/D2MinMax.h"
 #include "Source/D2Client/Engine/Particle.h"
 #include "Source/D2Client/Game/Game.h"
 #include "Source/D2Client/Game/PalShift.h"
@@ -2570,7 +2571,7 @@ static inline uint8_t* GFX_FindCofDataByMode(D2UnitStrc* pUnit, int32_t nAnimMod
 #define GFX_MIN(a, b) ((a) < (b) ? (a) : (b))
 
 // @sourcefile .\ENGINE\Gfx.cpp
-static D2GfxInfoUnkStrc * __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightColor, int32_t bTransparent, int32_t bDrawStates, int32_t nWorldY, D2UnitStrc * pUnit) {
+static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightColor, int32_t bTransparent, int32_t bDrawStates, int32_t nWorldY, D2UnitStrc * pUnit) {
     eD2UnitType eType = UNIT_COUNT;
     if (pUnit) {
       eType = pUnit->eUnitType;
@@ -2607,7 +2608,7 @@ static D2GfxInfoUnkStrc * __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint
       if (bPerspToggled) {
         D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(bPerspCapable);
       }
-      return nullptr;
+      return 0;
     }
 
     if (bDrawStates) {
@@ -2633,12 +2634,12 @@ static D2GfxInfoUnkStrc * __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint
     int32_t nTransformGfx;
     uint32_t nWeaponClass = D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventory, (uint32_t*)&nTransformGfx, nSeqMode, 0);
     if (!GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1) && !GFX_EnsureUnitCofLoaded(pUnit, nWeaponClass, -1)) {
-      return nullptr;
+      return 0;
     }
 
     uint8_t* pCofData = GFX_FindCofDataByMode(pUnit, nSeqMode);
     if (!pCofData) {
-      return nullptr;
+      return 0;
     }
 
     uint8_t* pCofIdentity = (uint8_t*)GfxUtil::GFXUTIL_Identity(pCofData);
@@ -2743,7 +2744,7 @@ static D2GfxInfoUnkStrc * __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint
     if (bPerspToggled) {
       D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(bPerspCapable);
     }
-    return (D2GfxInfoUnkStrc*)0x1;
+    return 1;
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
@@ -2890,7 +2891,7 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
     nDrawX = nScreenX - UI::Path::DRAW_GetWorldOffsetX() - 2;
     nDrawY = nScreenY - UI::Path::DRAW_GetWorldOffsetY();
     if (pUnit && pUnit->eUnitType == UNIT_OBJECT) {
-      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
+      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(D2Common::Units::GetClassIdInline(pUnit));
       nDrawX += pObjectsTxt->Xoffset;
       nDrawY += pObjectsTxt->Yoffset;
     }
@@ -3129,201 +3130,142 @@ BOOL __fastcall GFX_DrawUnitSelectionShape(D2UnitStrc * pUnit) {
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00066a50
-BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bIsSelected, DRAWMODE nScreenY, int32_t pPalShift, int32_t bDrawStates) {
-    uint8_t byDirection;
-    D2GfxInfoUnkStrc* pGfxResult;
-    D2UnitStrc* pPlayerUnit_lcl;
-    eD2ItemTypes eItemType;
-    uint32_t nDirOrGoldTier;
-    int nPaletteOrFlag;
-    int32_t nErrLine;
-    D2MissilesTxt* pMissilesTxt;
-    BOOL BVar1;
-    D2GamePalShiftGreenBloodStrc* pActPalShift;
-    int nDrawY;
-    DRAWMODE eDrawMode;
-    D2GfxDataStrc sGfxData;
-    int nFrameOut;
-    int nFrameMetricY;
-    int32_t nFrame;
-    int nClassId;
-    D2GamePalShiftGreenBloodStrc* pGamePalShiftGreenBlood;
-    uint32_t nGammaCopy;
-    nGammaCopy = nGamma;
-    uint32_t bPerspective;
-    bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t nX, int32_t nY, int32_t pPalShift, int32_t bDrawStates) {
+    const uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
     if (pUnit && pUnit->eUnitType == UNIT_WARP) {
       return 0;
     }
 
-    uint32_t nGfxTimerOrBorder;
-    nGfxTimerOrBorder = UNIT::CUnit::DecrementGfxTimer(pUnit);
-    if (nGfxTimerOrBorder) {
+    if (UNIT::CUnit::DecrementGfxTimer(pUnit)) {
       GFX_DrawUnitSelectionShape(pUnit);
     }
 
-    eD2UnitType eUnitType;
-    eUnitType = UNIT_COUNT;
-    if (pUnit) {
-      eUnitType = pUnit->eUnitType;
-      nClassId = pUnit->nClassId;
-    } else {
-      nClassId = -1;
-    }
-
-    int32_t nAnimMode;
-    nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
+    eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+    int nClassId = D2Common::Units::GetClassIdInline(pUnit);
+    int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0xaf0);
-    int nXoffset;
-    nXoffset = 0;
-    int nYoffset;
-    nYoffset = 0;
-    int32_t nCallResult;
-    nCallResult = Particle::PARTICLE_GetX(pUnit);
-    bIsSelected += nCallResult;
-    nCallResult = Particle::PARTICLE_GetY(pUnit);
-    nDrawY = nScreenY + nCallResult;
-    nCallResult = Particle::PARTICLE_GetScreenZ(pUnit);
-    nDrawY += nCallResult;
+
+    int nOffsetX = 0;
+    int nOffsetY = 0;
+    nX += Particle::PARTICLE_GetX(pUnit);
+    nY += Particle::PARTICLE_GetY(pUnit);
+    nY += Particle::PARTICLE_GetScreenZ(pUnit);
     if (eUnitType == UNIT_OBJECT) {
-      D2ObjectsTxt* pObjectsTxt;
-      pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
+      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
       if (!pObjectsTxt) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xafd);
         exit(-1);
       }
+
       if (!pObjectsTxt->Draw) {
         return 0;
       }
 
-      nXoffset = pObjectsTxt->Xoffset;
-      nYoffset = pObjectsTxt->Yoffset;
-      bIsSelected += nXoffset;
-      nDrawY += nYoffset;
+      nOffsetX = pObjectsTxt->Xoffset;
+      nOffsetY = pObjectsTxt->Yoffset;
+      nX += pObjectsTxt->Xoffset;
+      nY += pObjectsTxt->Yoffset;
     }
 
-    nPaletteOrFlag = GfxUtil::GFXUTIL_IsValidUnitType(pUnit);
-    if (nPaletteOrFlag) {
-      pGfxResult = GFX_DrawUnitComponents(bIsSelected, nGammaCopy, pPalShift, bDrawStates, nDrawY, pUnit);
-      return pGfxResult != 0;
+    if (GfxUtil::GFXUTIL_IsValidUnitType(pUnit)) {
+      return GFX_DrawUnitComponents(nX, nGamma, pPalShift, bDrawStates, nY, pUnit);
     }
 
-    byDirection = D2Common::Units::GetDirection(pUnit);
-    nScreenY = (uint32_t)((uint32_t)(uint8_t)byDirection << 24 | (uint32_t)((uint32_t)nScreenY & 0xffffffu));
-    D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrame, &nFrameMetricY);
-    nPaletteOrFlag = pUnit->uSideData.pClientSide.nPaletteIndex;
-    pGamePalShiftGreenBlood = 0;
-    if (nPaletteOrFlag) {
-      pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-      if (pUnit != pPlayerUnit_lcl) {
-        pGamePalShiftGreenBlood = (D2GamePalShiftGreenBloodStrc*)D2Win::Src::D2WinPalette::D2WINPAL_GetActPalettePointer(nPaletteOrFlag - 1);
-      }
+    const uint8_t nDirection = D2Common::Units::GetDirection(pUnit);
+    int32_t nFrame;
+    int nFrameCount;
+    D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrame, &nFrameCount);
+
+    const int nPaletteIndex = pUnit->uSideData.pClientSide.nPaletteIndex;
+    D2GamePalShiftGreenBloodStrc* pPaletteShift = nullptr;
+    if (nPaletteIndex && pUnit != UNIT::Player::GetPlayerUnit_UI()) {
+      pPaletteShift = (D2GamePalShiftGreenBloodStrc*)D2Win::Src::D2WinPalette::D2WINPAL_GetActPalettePointer(nPaletteIndex - 1);
     }
 
-    nDirOrGoldTier = nScreenY >> 0x18;
-    if (eUnitType == UNIT_ITEM) {
-      eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit);
-      if (eItemType == ITEMTYPE_Gold) {
-        nDirOrGoldTier = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-        if (nDirOrGoldTier < 100) {
-          nDirOrGoldTier = 0;
-        } else if (nDirOrGoldTier < 500) {
-          nDirOrGoldTier = 1;
-        } else {
-          nDirOrGoldTier = nDirOrGoldTier < 5000 ? 2 : 3;
-        }
-      }
-    }
-
-    memset(&sGfxData, 0, sizeof(sGfxData));
-    nCallResult = GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, nDirOrGoldTier, nFrame, &nFrameOut, '\x01', -1);
-    if (!nCallResult) {
-      return 0;
-    }
-
-    nPaletteOrFlag = D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1);
-    if (!nPaletteOrFlag) {
-      return 0;
-    }
-
-    nCallResult = UI::Path::DRAW_GetWorldOffsetX();
-    nCallResult = nXoffset + bIsSelected - nCallResult;
-    nErrLine = UI::Path::DRAW_GetWorldOffsetY();
-    nDrawY = nDrawY + nYoffset - nErrLine;
-    if (bPerspective) {
-      nGfxTimerOrBorder = UI::Path::DRAW_GetTypeOfBorder();
-      switch (nGfxTimerOrBorder) {
-        case 1:
-          {
-            nPaletteOrFlag = -(UI::ui::ScreenSizeX / 4);
-            break;
-          }
-        default:
-          {
-            goto draw_sprite;
-          }
-        case 2:
-          {
-            nPaletteOrFlag = UI::ui::ScreenSizeX / 4;
-            break;
-          }
-      }
-
-      nCallResult += nPaletteOrFlag;
-    }
-
-    draw_sprite:
-    pPlayerUnit_lcl = GAME::Select::GetSelectedUnit();
-    bIsSelected = (uint32_t)(pPlayerUnit_lcl == pUnit);
-    if (bIsSelected) {
-      nDirOrGoldTier = (uint32_t)(uint8_t)nGammaCopy * 2;
-      if (nDirOrGoldTier > 0x40) {
-        if (nDirOrGoldTier >= 0xff) {
-          nDirOrGoldTier = 0xff;
-        }
+    uint32_t nCelDirection = nDirection;
+    if (eUnitType == UNIT_ITEM && D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit) == ITEMTYPE_Gold) {
+      const uint32_t nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
+      if (nGold < 100) {
+        nCelDirection = 0;
+      } else if (nGold < 500) {
+        nCelDirection = 1;
       } else {
-        nDirOrGoldTier = 0x40;
+        nCelDirection = nGold < 5000 ? 2 : 3;
       }
-
-      nGammaCopy = nGammaCopy & -256 | nDirOrGoldTier;
     }
+
+    D2GfxDataStrc sGfxData;
+    memset(&sGfxData, 0, sizeof(sGfxData));
+    int nFrameOut;
+    if (!GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, nCelDirection, nFrame, &nFrameOut, 1, -1)) {
+      return 0;
+    }
+
+    if (!D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1)) {
+      return 0;
+    }
+
+    int nDrawX = nOffsetX + nX - UI::Path::DRAW_GetWorldOffsetX();
+    const int nDrawY = nOffsetY + nY - UI::Path::DRAW_GetWorldOffsetY();
+    if (bPerspective) {
+      switch (UI::Path::DRAW_GetTypeOfBorder()) {
+        case 1:
+          nDrawX -= UI::ui::ScreenSizeX / 4;
+          break;
+        case 2:
+          nDrawX += UI::ui::ScreenSizeX / 4;
+          break;
+      }
+    }
+
+    const BOOL bSelected = GAME::Select::GetSelectedUnit() == pUnit;
+    if (bSelected) {
+      uint32_t nAlpha = (nGamma & 0xff) * 2;
+      nAlpha = D2_MIN(D2_MAX(nAlpha, 0x40u), 0xffu);
+
+      nGamma = nGamma & 0xffffff00 | nAlpha;
+    }
+
     if (eUnitType == UNIT_MISSILE) {
-      pMissilesTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(pUnit->nClassId);
-      eDrawMode = DRAW_SOLID;
-      if (pMissilesTxt->Trans == '\x01') {
+      D2MissilesTxt* pMissilesTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(pUnit->nClassId);
+      DRAWMODE eDrawMode = DRAW_SOLID;
+      if (pMissilesTxt->Trans == 1) {
         eDrawMode = DRAW_LIGHTTRANSPARENT;
       }
-      if (pMissilesTxt->Trans == '\x02') {
+      if (pMissilesTxt->Trans == 2) {
         eDrawMode = DRAW_DARKTRANSPARENT;
       }
-      if (bIsSelected) {
+      if (bSelected) {
         eDrawMode = DRAW_LIGHTERSOLID;
       }
 
-      pActPalShift = pGamePalShiftGreenBlood;
-      if (pMissilesTxt->LocalBlood != '\0') {
-        BVar1 = GAME::Game::GAMEDATA_GetBloodFlag();
-        pActPalShift = pGamePalShiftGreenBlood;
-        if (BVar1) {
-          pActPalShift = GAME::PalShift::PALSHIFT_GetGreenBloodTable();
-        }
+      D2GamePalShiftGreenBloodStrc* pPalette;
+      if (pMissilesTxt->LocalBlood && GAME::Game::GAMEDATA_GetBloodFlag()) {
+        pPalette = GAME::PalShift::PALSHIFT_GetGreenBloodTable();
+      } else {
+        pPalette = pPaletteShift;
       }
 
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nCallResult, nDrawY, nGammaCopy, eDrawMode, pActPalShift);
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nDrawX, nDrawY, nGamma, eDrawMode, pPalette);
       return 1;
     }
 
-    nScreenY = DRAW_SOLID;
-    if (bIsSelected) {
-      nScreenY = DRAW_LIGHTERSOLID;
-    }
-    if (eUnitType != UNIT_ITEM || (pActPalShift = (D2GamePalShiftGreenBloodStrc*)D2Common::ITEMS::Items::GetItemColor(nullptr, pUnit, (char*)((intptr_t)&bIsSelected + 3), 0) , !pActPalShift)) {
-      pActPalShift = pGamePalShiftGreenBlood;
+    DRAWMODE eDrawMode = DRAW_SOLID;
+    if (bSelected) {
+      eDrawMode = DRAW_LIGHTERSOLID;
     }
 
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nCallResult, nDrawY, nGammaCopy, nScreenY, pActPalShift);
+    D2GamePalShiftGreenBloodStrc* pPalette;
+    {
+      char nItemColor;
+      if (eUnitType != UNIT_ITEM || !(pPalette = (D2GamePalShiftGreenBloodStrc*)D2Common::ITEMS::Items::GetItemColor(nullptr, pUnit, &nItemColor, 0))) {
+        pPalette = pPaletteShift;
+      }
+    }
+
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nDrawX, nDrawY, nGamma, eDrawMode, pPalette);
     if (bDrawStates) {
-      DRAW_UNIT_States(pUnit, nGammaCopy, 0, -1, -1, 0);
+      DRAW_UNIT_States(pUnit, nGamma, 0, -1, -1, 0);
     }
 
     return 1;

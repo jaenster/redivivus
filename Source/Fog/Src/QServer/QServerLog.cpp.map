@@ -1,0 +1,37 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/Fog/Src/QServer/QServerLog.cpp",
+  "functions": [
+    {
+      "name": "_NullSubTrace",
+      "address": "006be2f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006be2f0"
+        }
+      ],
+      "namespace": "Fog::Src::QServer::QServer",
+      "calledFunctions": [
+        "_NullSubTrace"
+      ],
+      "dh": "eb87dbb0"
+    },
+    {
+      "name": "QSERVER_LOG",
+      "address": "006be300",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006be300"
+        }
+      ],
+      "namespace": "Fog::Src::QServer::QServer",
+      "calledFunctions": [
+        "QSERVER_LOG"
+      ],
+      "dh": "1b69b5b7"
+    }
+  ]
+}
