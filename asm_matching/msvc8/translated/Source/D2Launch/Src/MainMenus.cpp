@@ -8261,7 +8261,7 @@ void __stdcall PlaysBlizzardNorthCutScene() {
       bBnetRegEntry = MAINMENU_ReadBattleNetRegistry();
       if (!bBnetRegEntry) {
         pVideoArchive = nullptr;
-        Storm::Source::SFile::SFileOpenArchive("d2video.mpq", (int*)0x64, 0, &pVideoArchive);
+        Storm::Source::SFile::SFileOpenArchive("d2video.mpq", 0x64, 0, &pVideoArchive);
         if (pVideoArchive) {
           MAINMENU_PlayD2Intro();
           Storm::Source::SFile::SFileCloseArchive(pVideoArchive);

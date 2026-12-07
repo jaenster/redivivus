@@ -261,88 +261,61 @@ void * __fastcall D2FILE_AllocAndLoadD2File(D2PoolManagerStrc * pMemory, char * 
 }
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-static int __stdcall FindMPQOnCd(char * pszMpqName, int * pnPriority, D2ArchiveStrc * * ppArchive, LPSTR szText) {
-    char* pcNextBackslash;
-    DWORD dwDriveStringsLen;
-    UINT nDriveType;
-    BOOL bVolumeInfoOk;
-    char szDriveStrings[260];
-    LPCSTR szCurrentDrive;
-    /* DWORD nSize for GetModuleFileNameA */ /* LPSTR lpFilename for GetModuleFileNameA */ /* HMODULE hModule for GetModuleFileNameA */ GetModuleFileNameA((HMODULE)0x0, szText, 0x104);
-    szText[0x103] = '\0';
-    char cCurrentChar;
-    cCurrentChar = *szText;
-    char* pcLastComponent;
-    pcLastComponent = szText;
-    while (cCurrentChar != '\0') {
-      pcNextBackslash = Storm::Source::SSTR::SStrChr(pcLastComponent + 1, '\\');
-      if (!pcNextBackslash) {
-        break;
-      }
-
-      pcLastComponent = Storm::Source::SSTR::SStrChr(pcLastComponent + 1, '\\');
-      cCurrentChar = *pcLastComponent;
+static int __stdcall FindMPQOnCd(char * pszMpqName, uint32_t nPriority, D2ArchiveStrc * * ppArchive, LPSTR szText) {
+    // First the directory the game was started from.
+    GetModuleFileNameA(nullptr, szText, MAX_PATH);
+    szText[MAX_PATH - 1] = '\0';
+    char* pszLastSlash = szText;
+    while (*pszLastSlash && Storm::Source::SSTR::SStrChr(pszLastSlash + 1, '\\')) {
+      pszLastSlash = Storm::Source::SSTR::SStrChr(pszLastSlash + 1, '\\');
     }
 
-    *pcLastComponent = '\0';
+    *pszLastSlash = '\0';
     Storm::Source::SSTR::SStrPack(szText, "\\", 0x7fffffff);
     Storm::Source::SSTR::SStrPack(szText, pszMpqName, 0x7fffffff);
-    int bOpenArchiveCdOk;
-    bOpenArchiveCdOk = Storm::Source::SFile::SFileOpenArchive(szText, pnPriority, 2, ppArchive);
-    if (bOpenArchiveCdOk) {
-      archive_opened:
-      bOpenArchiveCdOk = 1;
-    } else {
-      /* LPSTR lpBuffer for GetLogicalDriveStringsA */ /* DWORD nBufferLength for GetLogicalDriveStringsA */ dwDriveStringsLen = GetLogicalDriveStringsA(0x104, szDriveStrings);
-      if (dwDriveStringsLen && dwDriveStringsLen < 0x105) {
-        cCurrentChar = *pszMpqName;
-        while (cCurrentChar == '\\') {
-          pszMpqName++;
-          cCurrentChar = *pszMpqName;
-        }
-
-        szCurrentDrive = szDriveStrings;
-        while (true) {
-          pcLastComponent = (char*)szCurrentDrive;
-          if (szDriveStrings[0] == '\0') {
-            break;
-          }
-
-          pcLastComponent = pcLastComponent + strlen(pcLastComponent) + 1;
-          /* LPCSTR lpRootPathName for GetDriveTypeA */ nDriveType = GetDriveTypeA(szCurrentDrive);
-          /* DWORD nFileSystemNameSize for GetVolumeInformationA */ /* LPSTR lpFileSystemNameBuffer for GetVolumeInformationA */ /* LPDWORD lpFileSystemFlags for GetVolumeInformationA */ /* LPDWORD lpMaximumComponentLength for GetVolumeInformationA */ /* LPDWORD lpVolumeSerialNumber for GetVolumeInformationA */ /* DWORD nVolumeNameSize for GetVolumeInformationA */ /* LPSTR lpVolumeNameBuffer for GetVolumeInformationA */ /* LPCSTR lpRootPathName for GetVolumeInformationA */ if (nDriveType == 5) {
-            bVolumeInfoOk = GetVolumeInformationA(szCurrentDrive, (LPSTR)0x0, 0, (LPDWORD)0x0, (LPDWORD)0x0, (LPDWORD)0x0, (LPSTR)0x0, 0);
-            if (bVolumeInfoOk) {
-              Storm::Source::SSTR::SStrCopy(szText, (char*)szCurrentDrive, 0x7fffffff);
-              Storm::Source::SSTR::SStrPack(szText, pszMpqName, 0x7fffffff);
-              bOpenArchiveCdOk = Storm::Source::SFile::SFileOpenArchive(szText, pnPriority, 2, ppArchive);
-              if (bOpenArchiveCdOk) {
-                goto archive_opened;
-              }
-            }
-          }
-
-          szCurrentDrive = pcLastComponent;
-          szDriveStrings[0] = *pcLastComponent;
-        }
-      }
-
-      bOpenArchiveCdOk = 0;
+    if (Storm::Source::SFile::SFileOpenArchive(szText, nPriority, 2, ppArchive)) {
+      return 1;
     }
 
-    return bOpenArchiveCdOk;
+    // Then the root of every CD-ROM drive that has a disc in it.
+    char szDrives[MAX_PATH];
+    DWORD dwLen = GetLogicalDriveStringsA(MAX_PATH, szDrives);
+    if (!dwLen || dwLen > MAX_PATH) {
+      return 0;
+    }
+
+    while (*pszMpqName == '\\') {
+      pszMpqName++;
+    }
+
+    char* pszCursor = szDrives;
+    while (*pszCursor) {
+      char* pszDrive = pszCursor;
+      while (*pszCursor++) {
+      }
+
+      if (GetDriveTypeA(pszDrive) == DRIVE_CDROM && GetVolumeInformationA(pszDrive, nullptr, 0, nullptr, nullptr, nullptr, nullptr, 0)) {
+        Storm::Source::SSTR::SStrCopy(szText, pszDrive, 0x7fffffff);
+        Storm::Source::SSTR::SStrPack(szText, pszMpqName, 0x7fffffff);
+        if (Storm::Source::SFile::SFileOpenArchive(szText, nPriority, 2, ppArchive)) {
+          return 1;
+        }
+      }
+    }
+
+    return 0;
 }
 #endif
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-static D2ArchiveStrc * __stdcall FindMpqFromDiskOrCd(char * pszMpqName, int * pnPriority, D2ArchiveStrc * pArchive, LPSTR szText) {
+static D2ArchiveStrc * __stdcall FindMpqFromDiskOrCd(char * pszMpqName, uint32_t nPriority, D2ArchiveStrc * pArchive, LPSTR szText) {
     uint32_t nFlags = 2;
     if (pArchive) { // on entry the slot is the "also search the CD" flag
       nFlags = 3;
     }
 
     Storm::Source::SSTR::SStrCopy(szText, pszMpqName, 0x7fffffff);
-    int bOpenedFromCd = Storm::Source::SFile::SFileOpenArchive(szText, pnPriority, nFlags, &pArchive);
+    int bOpenedFromCd = Storm::Source::SFile::SFileOpenArchive(szText, nPriority, nFlags, &pArchive);
     if (bOpenedFromCd) {
       return pArchive;
     }
@@ -358,13 +331,13 @@ static D2ArchiveStrc * __stdcall FindMpqFromDiskOrCd(char * pszMpqName, int * pn
     }
 
     Storm::Source::SSTR::SStrPack(szText, pszMpqName, 0x7fffffff);
-    bOpenedFromCd = Storm::Source::SFile::SFileOpenArchive(szText, pnPriority, nFlags, &pArchive);
+    bOpenedFromCd = Storm::Source::SFile::SFileOpenArchive(szText, nPriority, nFlags, &pArchive);
     if (bOpenedFromCd) {
       return pArchive;
     }
 
     {
-      bOpenedFromCd = FindMPQOnCd(pszMpqName, pnPriority, &pArchive, szText);
+      bOpenedFromCd = FindMPQOnCd(pszMpqName, nPriority, &pArchive, szText);
       pArchive = bOpenedFromCd ? pArchive : nullptr;
     }
     return pArchive;
@@ -379,7 +352,7 @@ D2FogArchiveStrc * __fastcall ARCHIVE_LoadMPQ(char * szMpqFileName, int32_t nZer
     pFogArchive->hArchive = 0;
     while (true) {
       D2ArchiveStrc* pArchive;
-      pArchive = FindMpqFromDiskOrCd(szMpqFileName, (int*)(intptr_t)nTimeTBC, (D2ArchiveStrc*)(intptr_t)nZero, pFogArchive->szArchivePath);
+      pArchive = FindMpqFromDiskOrCd(szMpqFileName, nTimeTBC, (D2ArchiveStrc*)(intptr_t)nZero, pFogArchive->szArchivePath);
       pFogArchive->hArchive = pArchive;
       if (pArchive) {
         return pFogArchive;
@@ -3544,7 +3517,7 @@ D2FogArchiveStrc* D2Hell::ARCHIVE_LoadMPQ(char* szMpqFileName, int32_t nZero, ::
     do {
         D2ArchiveStrc* pArchive;
         Storm::Source::SSTR::SStrCopy(szPath, szMpqFileName, 0x7fffffff);
-        int bOpened = Storm::Source::SFile::SFileOpenArchive(szPath, (int*)(intptr_t)nTimeTBC, nFlags, &pArchive);
+        int bOpened = Storm::Source::SFile::SFileOpenArchive(szPath, nTimeTBC, nFlags, &pArchive);
         if (!bOpened) {
             if (!GetModuleFileName(0, szPath, MAX_PATH)) {
                 *szPath = '\0';
@@ -3554,7 +3527,7 @@ D2FogArchiveStrc* D2Hell::ARCHIVE_LoadMPQ(char* szMpqFileName, int32_t nZero, ::
                 pszLastBackslash[1] = '\0';
             }
             Storm::Source::SSTR::SStrPack(szPath, szMpqFileName, 0x7fffffff);
-            bOpened = Storm::Source::SFile::SFileOpenArchive(szPath, (int*)(intptr_t)nTimeTBC, nFlags, &pArchive);
+            bOpened = Storm::Source::SFile::SFileOpenArchive(szPath, nTimeTBC, nFlags, &pArchive);
             if (!bOpened) {
                 GetModuleFileName(0, szPath, MAX_PATH);
                 pFogArchive->szArchivePath[MAX_PATH - 1] = '\0';
@@ -3569,7 +3542,7 @@ D2FogArchiveStrc* D2Hell::ARCHIVE_LoadMPQ(char* szMpqFileName, int32_t nZero, ::
                 Storm::Source::SSTR::SStrPack(szPath, "\\", 0x7fffffff);
                 Storm::Source::SSTR::SStrPack(szPath, szMpqFileName, 0x7fffffff);
                 bool bNotFound = false;
-                bOpened = Storm::Source::SFile::SFileOpenArchive(szPath, (int*)(intptr_t)nTimeTBC, 2, &pArchive);
+                bOpened = Storm::Source::SFile::SFileOpenArchive(szPath, nTimeTBC, 2, &pArchive);
                 if (!bOpened) {
                     HParamBlockRec tParam;
                     Str255 szVolumeName;
@@ -3588,7 +3561,7 @@ D2FogArchiveStrc* D2Hell::ARCHIVE_LoadMPQ(char* szMpqFileName, int32_t nZero, ::
                             memcpy(szMpqName + 1, szMpqFileName, nLen + 1);
                             szMpqName[0] = (unsigned char)nLen;
                             PATH_MakeMacPathToken(szPath, szMpqName, tParam.volumeParam.ioVRefNum, 2, 0x3f3f3f3f, 0x3f3f3f3f);
-                            if (Storm::Source::SFile::SFileOpenArchive(szPath, (int*)(intptr_t)nTimeTBC, 2, &pArchive)) {
+                            if (Storm::Source::SFile::SFileOpenArchive(szPath, nTimeTBC, 2, &pArchive)) {
                                 goto opened;
                             }
                         }
