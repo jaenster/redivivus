@@ -1334,163 +1334,126 @@ static int32_t __stdcall SKILLS_CastSkillClient(D2UnitStrc * pUnit, eD2Skills eS
     nullptr
 }; D2_STATIC_GUARD(SKILLCLTSTFUNCS, "D2Client::SKILLS::Skills::SKILLS_CastSkillClient::SKILLCLTSTFUNCS");
 
-    int _eLoSCollisionType;
-    eCollisionFlags eLoSCollisionType;
-    eD2Skills eActiveSkillId;
-    D2UnitStrc* pLocalPlayerUnit;
-    uint32_t nSoundOrAllied;
-    BOOL bInTown;
-    eD2PlayerAnimMode eAnimMode;
-    eD2Sounds eCastSound;
-    int bHasOverlay;
-    D2ServerMessageHandleStrc sCancelHandleMsg;
-    int32_t nSkillOwnerGUID;
-    LONG nTargetX;
-    eD2Skills eSkillResult;
-    D2SkillsTxt* pSkillTxt;
-    pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
 
-    D2SkillsTxt* pSkillTxtOrig;
-    pSkillTxtOrig = pSkillTxt;
-    if (pSkillTxt->lineofsight != '\0') {
-      bInTown = GetCooordinates(pUnit, (int32_t*)&nTargetX, (int32_t*)&eSkillResult);
-      if (bInTown) {
+    if (pSkillTxt->lineofsight) {
+      int32_t nTargetX;
+      int32_t nTargetY;
+      if (GetCooordinates(pUnit, &nTargetX, &nTargetY)) {
+        int32_t eCollisionMask;
         switch (pSkillTxt->lineofsight) {
-          case '\x01':
-            _eLoSCollisionType = 4;
-          break;
-          case '\x02':
-            _eLoSCollisionType = 0x1c09;
-          break;
-          case '\x03':
-            _eLoSCollisionType = 0x180;
-          break;
-          case '\x04':
-            _eLoSCollisionType = 0x804;
-          break;
-          case '\x05':
-            _eLoSCollisionType = 0x805;
-          break;
+          case 1:
+            eCollisionMask = 4;
+            break;
+          case 2:
+            eCollisionMask = 0x1c09;
+            break;
+          case 3:
+            eCollisionMask = 0x180;
+            break;
+          case 4:
+            eCollisionMask = 0x804;
+            break;
+          case 5:
+            eCollisionMask = 0x805;
+            break;
           default:
             return 0;
         }
 
-        nSoundOrAllied = D2Common::Skills::SKILLS_HasLineOfSightToUnit(nTargetX, eSkillResult, pUnit, _eLoSCollisionType);
-        if (!nSoundOrAllied) {
+        if (!D2Common::Skills::SKILLS_HasLineOfSightToUnit(nTargetX, nTargetY, pUnit, eCollisionMask)) {
           return 0;
         }
       }
     }
 
-    int32_t bCanTargetDead;
-    bCanTargetDead = SKILL_CanTargetDeadMonster(pUnit, eSkill);
-    if (!bCanTargetDead) {
+    if (!SKILL_CanTargetDeadMonster(pUnit, eSkill)) {
       return 0;
     }
 
-    D2SkillStrc* pCurrentSkill;
-    pCurrentSkill = D2Common::Units::GetCurrentSkill(pUnit);
-    if (!pCurrentSkill || (eActiveSkillId = D2Common::Skills::GetSkillId(pCurrentSkill, ".\\SKILLS\\Skills.cpp", 0x504) , eActiveSkillId != eSkill)) {
-      pCurrentSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, nOwnerGUID);
-      if (!pCurrentSkill) {
+    D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
+    if (!pSkill || D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0x504) != eSkill) {
+      pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, nOwnerGUID);
+      if (!pSkill) {
         D2Common::Skills::AllocSkill(pUnit, eSkill);
-        pCurrentSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, nOwnerGUID);
-        if (pCurrentSkill) {
-          pLocalPlayerUnit = UNIT::Player::GetPlayerUnit_UI();
-          if (pUnit == pLocalPlayerUnit && nOwnerGUID == -1) {
-            D2Common::Skills::SKILL_SetFlags(pCurrentSkill, 8);
-          }
+        pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, nOwnerGUID);
+        if (pSkill && pUnit == UNIT::Player::GetPlayerUnit_UI() && nOwnerGUID == -1) {
+          D2Common::Skills::SKILL_SetFlags(pSkill, 8);
         }
 
-        eSkillResult = D2Common::Skills::SKILL_GetMaxLevelForSkill(eSkill);
-        if ((int)nSkillLevel > (int)eSkillResult) {
-          D2Common::Skills::AddSkill(pUnit, eSkill, eSkillResult, 0, ".\\SKILLS\\Skills.cpp", 0x513);
-          D2Common::Skills::SKILLS_SetSkillLevelBonus(pUnit, eSkill, nSkillLevel - eSkillResult);
+        const int32_t nMaxLevel = D2Common::Skills::SKILL_GetMaxLevelForSkill(eSkill);
+        if ((int32_t)nSkillLevel > nMaxLevel) {
+          D2Common::Skills::AddSkill(pUnit, eSkill, nMaxLevel, 0, ".\\SKILLS\\Skills.cpp", 0x513);
+          D2Common::Skills::SKILLS_SetSkillLevelBonus(pUnit, eSkill, nSkillLevel - nMaxLevel);
         } else {
           D2Common::Skills::AddSkill(pUnit, eSkill, nSkillLevel, 0, ".\\SKILLS\\Skills.cpp", 0x518);
         }
-        if (!pCurrentSkill) {
+
+        if (!pSkill) {
           return 0;
         }
       }
 
-      D2Common::Units::SetCurrentSkill(pUnit, pCurrentSkill);
+      D2Common::Units::SetCurrentSkill(pUnit, pSkill);
     }
+
     if (nOwnerGUID != -1) {
-      bInTown = D2Common::Skills::SKILLS_GetSkillData(pCurrentSkill, &nSkillOwnerGUID, &eSkillResult, (int32_t*)&nSkillLevel, (int32_t*)&nTargetX);
-      if (!bInTown) {
-        return 0;
-      }
-      if (!nTargetX) {
+      int32_t nItemOwnerGUID;
+      eD2Skills eItemSkill;
+      int32_t nCharges;
+      if (!D2Common::Skills::SKILLS_GetSkillData(pSkill, &nItemOwnerGUID, &eItemSkill, (int32_t*)&nSkillLevel, &nCharges) || !nCharges) {
         return 0;
       }
     }
 
-    pLocalPlayerUnit = UNIT::Player::GetPlayerUnit_UI();
-    if (pUnit != pLocalPlayerUnit) {
-      eSkillResult = D2Common::Skills::SKILL_GetMaxLevelForSkill(eSkill);
-      if ((int)nSkillLevel > (int)eSkillResult) {
-        D2Common::Skills::AddSkill(pUnit, eSkill, eSkillResult, 0, ".\\SKILLS\\Skills.cpp", 0x53a);
-        D2Common::Skills::SKILLS_SetSkillLevelBonus(pUnit, eSkill, nSkillLevel - eSkillResult);
+    if (pUnit != UNIT::Player::GetPlayerUnit_UI()) {
+      const int32_t nMaxLevel = D2Common::Skills::SKILL_GetMaxLevelForSkill(eSkill);
+      if ((int32_t)nSkillLevel > nMaxLevel) {
+        D2Common::Skills::AddSkill(pUnit, eSkill, nMaxLevel, 0, ".\\SKILLS\\Skills.cpp", 0x53a);
+        D2Common::Skills::SKILLS_SetSkillLevelBonus(pUnit, eSkill, nSkillLevel - nMaxLevel);
       } else {
         D2Common::Skills::AddSkill(pUnit, eSkill, nSkillLevel, 0, ".\\SKILLS\\Skills.cpp", 0x53f);
       }
     } else {
-      nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pCurrentSkill, 1);
+      nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
     }
 
-    pLocalPlayerUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if (pLocalPlayerUnit && !(pSkillTxtOrig->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
-      nSoundOrAllied = UNIT::CUnit::SKILL_IsTargetAlliedUnit(pUnit, (int*)pLocalPlayerUnit);
-      if (nSoundOrAllied) {
-        return 0;
-      }
+    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    if (pTarget && !(pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) && UNIT::CUnit::SKILL_IsTargetAlliedUnit(pUnit, (int*)pTarget)) {
+      return 0;
     }
-    if (!(pSkillTxtOrig->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-      D2RoomStrc* pCurRoom;
-      pCurRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      bInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pCurRoom);
-      if (bInTown) {
-        D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-        sCancelHandleMsg.nSkillId = 0;
-        sCancelHandleMsg.nItemId = 0;
-        sCancelHandleMsg.nTargetUnitType = 0;
-        sCancelHandleMsg.nTargetUnitId = 0;
-        sCancelHandleMsg.nSkillLvl = 0;
-        sCancelHandleMsg.nMaxDistance = 0;
-        sCancelHandleMsg.nTargetX = 0;
-        UNIT::UnitMode::HandleMessage(7, pUnit, &sCancelHandleMsg, 0);
-        pLocalPlayerUnit = UNIT::Player::GetPlayerUnit_UI();
-        if (pUnit != pLocalPlayerUnit) {
-          return 0;
-        }
 
+    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
+      D2Common::Units::SetCurrentSkill(pUnit, nullptr);
+      D2ServerMessageHandleStrc sCancelHandleMsg;
+      memset(&sCancelHandleMsg, 0, sizeof(sCancelHandleMsg));
+      UNIT::UnitMode::HandleMessage(7, pUnit, &sCancelHandleMsg, 0);
+      if (pUnit == UNIT::Player::GetPlayerUnit_UI()) {
         UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x18);
-        return 0;
       }
+      return 0;
     }
-    if (!pUnit || (char)pUnit->eUnitType != UNIT_PLAYER || eSkill != SKILL_Attack) {
-      eAnimMode = D2Common::Skills::GetSkillMode(pUnit, pCurrentSkill);
-    } else {
+
+    eD2PlayerAnimMode eAnimMode;
+    if (pUnit && (char)pUnit->eUnitType == UNIT_PLAYER && eSkill == SKILL_Attack) {
       eAnimMode = PLAYER_ChooseAttackAnimation(pUnit);
+    } else {
+      eAnimMode = D2Common::Skills::GetSkillMode(pUnit, pSkill);
     }
-    if (eAnimMode == Death) {
-      bInTown = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno);
-      if (bInTown && pSkillTxtOrig->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3] || !pUnit || pUnit->eUnitType != UNIT_PLAYER && pUnit->eUnitType != UNIT_MONSTER) {
-        goto run_client_start;
+
+    if (eAnimMode != Death) {
+      UNIT::UnitMode::UNITMODE_SetAnimMode(pUnit, eAnimMode);
+    } else if (!D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno) || !(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3])) {
+      if (pUnit && (pUnit->eUnitType == UNIT_PLAYER || pUnit->eUnitType == UNIT_MONSTER)) {
+        UNIT::UnitMode::UNITMODE_SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
       }
-
-      eAnimMode = eD2PlayerAnimMode_ns::Neutral;
     }
 
-    UNIT::UnitMode::UNITMODE_SetAnimMode(pUnit, eAnimMode);
-    run_client_start:
-    pSkillTxt = pSkillTxtOrig;
-    short int nCltFuncIdx = pSkillTxtOrig->cltstfunc;
-    eSkillResult = SKILL_Kick;
+    eD2Skills eSkillResult = SKILL_Kick;
+    const short nCltFuncIdx = pSkillTxt->cltstfunc;
     if (nCltFuncIdx >= 0 && nCltFuncIdx < SKILLCLTSTFUNCS_SIZE && SKILLCLTSTFUNCS[nCltFuncIdx]) {
       eSkillResult = (*SKILLCLTSTFUNCS[nCltFuncIdx])(pUnit, eSkill, nSkillLevel);
       if (eSkillResult == SKILL_Attack) {
@@ -1498,65 +1461,58 @@ static int32_t __stdcall SKILLS_CastSkillClient(D2UnitStrc * pUnit, eD2Skills eS
         if (pUnit && (pUnit->eUnitType == UNIT_PLAYER || pUnit->eUnitType == UNIT_MONSTER)) {
           UNIT::UnitMode::UNITMODE_SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
         }
-        if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
-          return eSkillResult;
+      }
+    }
+
+    if (eSkillResult != SKILL_Attack || !(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4])) {
+      short nStartSound = pSkillTxt->stsound;
+      if (nOwnerGUID != -1 && pSkillTxt->ItemCastSound > 0) {
+        nStartSound = pSkillTxt->ItemCastSound;
+      }
+      if (nStartSound > 0) {
+        if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
+          const uint32_t nHitClass = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
+          UNIT::UnitSnd::UNITSND_GetSkillStartSound(pUnit, nHitClass);
+          const int32_t nDelay = UNIT::UnitSnd::UNITSND_GetSkillStartSound(pUnit, nHitClass) - 3;
+          Sound::SOUND_PlaySound((eD2Sounds)nStartSound, pUnit, nDelay, 0, 0);
+        } else {
+          Sound::SOUND_PlaySound((eD2Sounds)nStartSound, pUnit, 0, 0, 0);
         }
       }
-    }
 
-    nCltFuncIdx = pSkillTxt->stsound;
-    if (nOwnerGUID != -1 && pSkillTxt->ItemCastSound > 0) {
-      nCltFuncIdx = pSkillTxt->ItemCastSound;
-    }
-    if (nCltFuncIdx > 0) {
-      if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
-        nSoundOrAllied = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
-        UNIT::UnitSnd::UNITSND_GetSkillStartSound(pUnit, nSoundOrAllied);
-        nSoundOrAllied = UNIT::UnitSnd::UNITSND_GetSkillStartSound(pUnit, nSoundOrAllied);
-        Sound::SOUND_PlaySound((int)nCltFuncIdx, pUnit, nSoundOrAllied - 3, 0, 0);
-        pSkillTxt = pSkillTxtOrig;
-      } else {
-        Sound::SOUND_PlaySound((int)nCltFuncIdx, pUnit, 0, 0, 0);
-      }
-    }
-    if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6]) {
-      nSoundOrAllied = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
-      eCastSound = UNIT::UnitSnd::UNITSND_GetSkillCastSound(pUnit, nSoundOrAllied);
-      if (eCastSound != SOUND_NONE) {
-        nSoundOrAllied = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
-        UNIT::UnitSnd::UNITSND_GetSkillStartSound(pUnit, nSoundOrAllied);
-        nSoundOrAllied = UNIT::UnitSnd::UNITSND_GetSkillStartSound(pUnit, nSoundOrAllied);
-        Sound::SOUND_PlaySound(eCastSound, pUnit, nSoundOrAllied, 0, 0);
-      }
-    }
-
-    nCltFuncIdx = pSkillTxtOrig->stsoundclass;
-    if ((nOwnerGUID == -1 || pSkillTxtOrig->ItemCastSound <= 0) && nCltFuncIdx > 0 && pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->nClassId == (uint32_t)(uint8_t)pSkillTxtOrig->charclass) {
-      if (pSkillTxtOrig->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
-        nSoundOrAllied = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
-        UNIT::UnitSnd::UNITSND_GetSkillStartSound(pUnit, nSoundOrAllied);
-        nSoundOrAllied = UNIT::UnitSnd::UNITSND_GetSkillStartSound(pUnit, nSoundOrAllied);
-        bHasOverlay = nSoundOrAllied - 3;
-      } else {
-        bHasOverlay = 0;
+      if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6]) {
+        const eD2Sounds eCastSound = UNIT::UnitSnd::UNITSND_GetSkillCastSound(pUnit, D2Common::Units::GetHitClassForPlayerOrMonster(pUnit));
+        if (eCastSound != SOUND_NONE) {
+          const uint32_t nHitClass = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
+          UNIT::UnitSnd::UNITSND_GetSkillStartSound(pUnit, nHitClass);
+          const int32_t nDelay = UNIT::UnitSnd::UNITSND_GetSkillStartSound(pUnit, nHitClass);
+          Sound::SOUND_PlaySound(eCastSound, pUnit, nDelay, 0, 0);
+        }
       }
 
-      Sound::SOUND_PlaySound((int)nCltFuncIdx, pUnit, bHasOverlay, 0, 0);
-    }
+      const short nClassSound = pSkillTxt->stsoundclass;
+      if ((nOwnerGUID == -1 || pSkillTxt->ItemCastSound <= 0) && nClassSound > 0 && D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && D2Common::Units::GetClassIdInline(pUnit) == (uint8_t)pSkillTxt->charclass) {
+        if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
+          const uint32_t nHitClass = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
+          UNIT::UnitSnd::UNITSND_GetSkillStartSound(pUnit, nHitClass);
+          const int32_t nDelay = UNIT::UnitSnd::UNITSND_GetSkillStartSound(pUnit, nHitClass) - 3;
+          Sound::SOUND_PlaySound((eD2Sounds)nClassSound, pUnit, nDelay, 0, 0);
+        } else {
+          Sound::SOUND_PlaySound((eD2Sounds)nClassSound, pUnit, 0, 0, 0);
+        }
+      }
 
-    pSkillTxt = pSkillTxtOrig;
-    eOverlayId eCastOverlayId = (eOverlayId)pSkillTxtOrig->castoverlay;
-    if (nOwnerGUID != -1 && pSkillTxtOrig->ItemCastOverlay > 0) {
-      eCastOverlayId = (eOverlayId)pSkillTxtOrig->ItemCastOverlay;
-    }
-    if ((int)eCastOverlayId > 0 && (int)eCastOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
-      bInTown = Engine::Gfx::GFX_HasOverlayOfType(pUnit, eCastOverlayId);
-      if (!bInTown) {
-        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, eCastOverlayId, 2, 0, 0, 0, 0, 0);
+      int nCastOverlay = pSkillTxt->castoverlay;
+      if (nOwnerGUID != -1 && pSkillTxt->ItemCastOverlay > 0) {
+        nCastOverlay = pSkillTxt->ItemCastOverlay;
+      }
+      if (nCastOverlay > 0 && nCastOverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize && !Engine::Gfx::GFX_HasOverlayOfType(pUnit, (eOverlayId)nCastOverlay)) {
+        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, (eOverlayId)nCastOverlay, 2, 0, 0, 0, 0, 0);
       }
     }
+
     if (eSkillResult != SKILL_Attack && pSkillTxt->cltmissile[0] > 0) {
-      AssignProperLight(pUnit, (int)pSkillTxt->cltmissile[0]);
+      AssignProperLight(pUnit, pSkillTxt->cltmissile[0]);
     }
 
     return eSkillResult;

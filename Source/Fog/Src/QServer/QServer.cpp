@@ -97,23 +97,6 @@ void __stdcall _NullSubRet4_Unref_006bc850(uint32_t dwArg1) {
 
 }
 
-// The body here is a bare
-// RET (byte c3) - __cdecl, so the caller cleans up. Every call site pushes a tag pointer
-// (006cc837, the empty string) followed by a printf-style format and its arguments:
-// "[sRemoveClient]  Couldn't remove TCLIENT id = %d" and "...  Couldn't remove TCLIENT %d %s
-// from IP-hash" from QServer::RemoveClient, and "GQCS1b nClientId %d does not match
-// overlapped ptClient 0x%08X %d" from QServerNT::PumpIoCompletionQueueForWorker. That makes
-// this the stubbed-out varargs error-trace hook rather than a generic no-op.
-// 006bf750 - also a bare RET, but its single call site in QServerNT::AcceptThreadMain pushes
-// nothing - is _NullSub.
-void __cdecl _NullSubTrace(const char* szModule, const char* szFormat, ...) {
-
-}
-
-void QSERVER_LOG(char * szModul, char * szFormatString, ...) {
-
-}
-
 void __stdcall _unused_SetupDefaultValues(int * pnQServerSettings) {
     int nBucketSize = pnQServerSettings[0];
     TokenHashMapBucketSize = nBucketSize;
@@ -1295,7 +1278,8 @@ static void __stdcall RemoveClient(D2QServerStrc * pQServer, uint32_t nClientTok
     in_addr* pClientIp = &pClient->ipAddress;
     QSERVER_LOG("QSRV", "[sRemoveClient]  Remove client %d %s refcount=%d life=%d", nClientToken, inet_ntoa(*pClientIp), pClient->nRefCount, LogManager::LOGMGR_GetHighResolutionTime() - pClient->dwCreatedTick);
     EnterCriticalSection(&pQServer->csTokenHash);
-    D2QServerClientIpHashBucketTable ppIpHashBucket = pQServer->pIpHashBuckets + (pClientIp->S_un.S_addr & pQServer->nClientHashMask);
+    uint32_t nIpBucketIdx = pClientIp->S_un.S_addr & pQServer->nClientHashMask;
+    D2QServerClientIpHashBucketTable ppIpHashBucket = pQServer->pIpHashBuckets + nIpBucketIdx;
     pPrevClient = nullptr;
     pClient = *ppIpHashBucket;
     while (pClient) {
@@ -1311,7 +1295,7 @@ static void __stdcall RemoveClient(D2QServerStrc * pQServer, uint32_t nClientTok
       _NullSubTrace("", "[sRemoveClient]  Couldn\'t remove TCLIENT %d %s from IP-hash", nClientToken, inet_ntoa(*pClientIp));
     } else {
       D2QServerClientConnectionStrc* pNextClient = pClient->pNextByIpHash;
-      if (pClient != *ppIpHashBucket) {
+      if (pClient != pQServer->pIpHashBuckets[nIpBucketIdx]) {
         pPrevClient->pNextByIpHash = pNextClient;
       } else {
         *ppIpHashBucket = pNextClient;

@@ -4,7 +4,7 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Memory { constexpr auto d2lua_ov_13244 = &BitLength; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13243 = &BitLength; }
 namespace Fog::Memory { constexpr auto d2lua_ov_13245 = &ComputeSizeClassIndex; }
 namespace Fog::Memory { constexpr auto d2lua_ov_13246 = &GetPoolBlockSize; }
 namespace Fog::Memory { constexpr auto d2lua_ov_13247 = &FindFirstFreeBit; }
@@ -43,7 +43,7 @@ namespace Fog::Memory { constexpr auto d2lua_ov_13271 = &AllocServerMemory; }
 namespace Fog::Memory { constexpr auto d2lua_ov_13272 = &FreeServerMemory; }
 namespace Fog::Memory { constexpr auto d2lua_ov_13273 = &ReAllocServerMemory; }
 
-D2LUA_OV_CHECK("Fog.Memory.BitLength", ::Fog::Memory::d2lua_ov_13244, "nn");
+D2LUA_OV_CHECK("Fog.Memory.BitLength", ::Fog::Memory::d2lua_ov_13243, "nn");
 D2LUA_OV_CHECK("Fog.Memory.ComputeSizeClassIndex", ::Fog::Memory::d2lua_ov_13245, "nn");
 D2LUA_OV_CHECK("Fog.Memory.GetPoolBlockSize", ::Fog::Memory::d2lua_ov_13246, "nn");
 D2LUA_OV_CHECK("Fog.Memory.FindFirstFreeBit", ::Fog::Memory::d2lua_ov_13247, "nn");
@@ -83,10 +83,10 @@ D2LUA_OV_CHECK("Fog.Memory.FreeServerMemory", ::Fog::Memory::d2lua_ov_13272, "np
 D2LUA_OV_CHECK("Fog.Memory.ReAllocServerMemory", ::Fog::Memory::d2lua_ov_13273, "pppnpnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
+    D2LUA_OV(13243, "Fog.Memory.BitLength", ::Fog::Memory::d2lua_ov_13243, 6, "nn", ""),
 #if defined(_WIN32)
-    D2LUA_OV_REFUSED(13243, "Fog.Memory.OutOfMemoryHandler", nullptr, 6, "vp", 1),
+    D2LUA_OV_REFUSED(13244, "Fog.Memory.OutOfMemoryHandler", nullptr, 6, "vp", 1),
 #endif
-    D2LUA_OV(13244, "Fog.Memory.BitLength", ::Fog::Memory::d2lua_ov_13244, 6, "nn", ""),
     D2LUA_OV(13245, "Fog.Memory.ComputeSizeClassIndex", ::Fog::Memory::d2lua_ov_13245, 6, "nn", ""),
     D2LUA_OV(13246, "Fog.Memory.GetPoolBlockSize", ::Fog::Memory::d2lua_ov_13246, 6, "nn", ""),
     D2LUA_OV(13247, "Fog.Memory.FindFirstFreeBit", ::Fog::Memory::d2lua_ov_13247, 6, "nn", ""),

@@ -4,6 +4,7 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
+namespace D2Sound::Sound { constexpr auto d2lua_ov_12667 = &SOUND_StopSoundThread; }
 namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12668 = &SOUNDSMP_WriteToBuffer; }
 namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12669 = &SOUNDSMP_ClearBuffer; }
 #if !defined(_WIN32) && D2_MAC_CARBON
@@ -38,6 +39,7 @@ namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12696 = &SOUNDSMP_R
 namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12697 = &D2SOUNDSMP_SoundUpdateThreadProc; }
 namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12698 = &SOUNDSMP_CreateSoundThread; }
 
+D2LUA_OV_CHECK("D2Sound.Sound.SOUND_StopSoundThread", ::D2Sound::Sound::d2lua_ov_12667, "v");
 D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_WriteToBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12668, "npnnn");
 D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_ClearBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12669, "npnn");
 #if !defined(_WIN32) && D2_MAC_CARBON
@@ -73,6 +75,7 @@ D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.D2SOUNDSMP_SoundUpdateThreadProc", ::D2So
 D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_CreateSoundThread", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12698, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
+    D2LUA_OV(12667, "D2Sound.Sound.SOUND_StopSoundThread", ::D2Sound::Sound::d2lua_ov_12667, 4, "v", ""),
     D2LUA_OV(12668, "D2Sound.Src.D2SoundSmp.SOUNDSMP_WriteToBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12668, 4, "npnnn", "D2SoundSmpStrc"),
     D2LUA_OV(12669, "D2Sound.Src.D2SoundSmp.SOUNDSMP_ClearBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12669, 4, "npnn", "IDirectSoundBuffer"),
 #if !defined(_WIN32) && D2_MAC_CARBON

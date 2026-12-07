@@ -76,6 +76,7 @@ set(D2_MODULE_Fog_UNITS
     Source/Fog/Src/D2QSSocket.cpp  # 006bc010, 2 runs
     Source/Fog/Src/DataArrays.cpp  # 006bca10, 2 runs
     Source/Fog/Src/Excel/Excel.cpp  # 006bcda0, 1 run
+    Source/Fog/Src/QServer/QServerLog.cpp  # 006be2f0, 1 run
     Source/Fog/Skills.cpp  # 006c0b80, 1 run
     Source/Fog/Src/D2QSQueue.cpp  # 006c1f60, 1 run
     Source/Fog/Src/QServer/QServerNT.cpp  # 006c2110, 1 run
@@ -243,6 +244,7 @@ set(D2_MODULE_D2Client_UNITS
     Source/D2Client/Unit/MonUnique.cpp  # 004ac740, 4 runs
     Source/D2Client/Unit/Monster.cpp  # 004add90, 4 runs
     Source/D2Client/Unit/Object.cpp  # 004b1d50, 2 runs
+    Source/D2Client/UI/NpcSpeech.cpp  # 004b1d70, 1 run
     Source/D2Client/UI/npcmenu/Merc.cpp  # 004b3240, 5 runs
     Source/D2Client/UI/Dialog.cpp  # 004b70f0, 2 runs
     Source/D2Client/UI/Trade.cpp  # 004b8a30, 2 runs
@@ -543,6 +545,8 @@ set(D2_MODULE_Bnclient_UNITS
     Source/Bnclient/BnDownload.cpp  # 0051e440, 3 runs
     Source/Bnclient/net_sid.cpp  # 005205f0, 4 runs
     Source/Bnclient/grid.cpp  # 00522c30, 1 run
+    Source/Bnclient/XSha1.cpp  # 00523af0, 1 run
+    Source/Bnclient/Idea.cpp  # 005242c0, 1 run
     Source/Bnclient/SRP/SRP.cpp  # 00527dc0, 4 runs
     Source/Bnclient/BnclientRoot.cpp  # 00528530, 1 run
     Source/Bnclient/SHA1.cpp  # 00528c90, 1 run

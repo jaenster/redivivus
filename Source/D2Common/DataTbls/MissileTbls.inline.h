@@ -21,21 +21,21 @@ namespace D2Common::DATATBLS::MissileTbls {
 #ifndef D2_DEFINED_INLINE_0046ace0
 #define D2_DEFINED_INLINE_0046ace0
 __attribute__((noinline)) inline D2MissilesTxt * __fastcall GetMissleById(int32_t nMissileId) {
-    if (nMissileId >= 0 && nMissileId < ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
-      return ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId;
+    if (nMissileId < 0 || nMissileId >= ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+      return nullptr;
     }
 
-    return nullptr;
+    return ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId;
 }
 #endif // D2_DEFINED_INLINE_0046ace0
 
 // GetMissleById as the game inlines it at its call sites.
 static inline D2MissilesTxt * GetMissleByIdInline(int32_t nMissileId) {
-    if (nMissileId >= 0 && nMissileId < ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
-      return ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId;
+    if (nMissileId < 0 || nMissileId >= ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+      return nullptr;
     }
 
-    return nullptr;
+    return ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId;
 }
 
 } // namespace D2Common::DATATBLS::MissileTbls

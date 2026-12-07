@@ -3355,102 +3355,69 @@ void __stdcall ApplyRuneAndGemStats(uint32_t nType, D2UnitStrc * pUnit2, D2UnitS
     static int gnPropertyFunctionIndexByCode[7] = { 0x0, 0x0, 0xa5, 0xa6, 0xa7, 0xa8, 0xa9 }; D2_STATIC_GUARD(gnPropertyFunctionIndexByCode, "D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats::gnPropertyFunctionIndexByCode");
     static uint32_t gdwPropertyFunctionCountByVersion[7] = { 0x40, 0x40, 0x2040, 0x2040, 0x2040, 0x2040, 0x2040 }; D2_STATIC_GUARD(gdwPropertyFunctionCountByVersion, "D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats::gdwPropertyFunctionCountByVersion");
 
-    uint16_t wItemVersion;
-    D2UniqueItemsTxt* pUniqueLine;
-    int nPropIter;
-    D2SetItemsTxt* pSetItemLine;
-    uint32_t nStatCount;
-    uint32_t nBonusSetIdx;
-    D2SetsTxtFStrc* pPropEntry;
-    uint32_t nPropIdx = 0;
     int nPropCount = 0;
     switch (nType) {
       case 0:
-
       case 2:
-
       case 5:
         nPropCount = 3;
-      break;
+        break;
       case 1:
         nPropCount = 2;
-      break;
+        break;
       case 3:
-        nPropIter = Items::ITEM_GetItemData_nFileIndex(pUnit);
-      if (nPropIter >= 0) {
-        nPropIter = Items::ITEM_GetItemData_nFileIndex(pUnit);
-        pUniqueLine = DATATBLS::ItemTbls::INV_GetUniqueItemsTxtLine(nPropIter);
-        if (pUniqueLine) {
-          pPropEntry = (D2SetsTxtFStrc*)pUniqueLine->sEntry;
-          for (nPropIter = 0; nPropIter < 0xc; nPropIter++) {
-            ITEMMOD_ApplyPropertyToUnitStats(3, nullptr, pPropEntry, pUnit, nullptr, 0, 0, bClearStat, 0, 0x40, nullptr);
-            pPropEntry++;
+        if (Items::ITEM_GetItemData_nFileIndex(pUnit) >= 0) {
+          D2UniqueItemsTxt* pUniqueLine = DATATBLS::ItemTbls::INV_GetUniqueItemsTxtLine(Items::ITEM_GetItemData_nFileIndex(pUnit));
+          if (pUniqueLine) {
+            for (int nProp = 0; nProp < 12; ++nProp) {
+              ITEMMOD_ApplyPropertyToUnitStats(3, nullptr, &((D2SetsTxtFStrc*)pUniqueLine->sEntry)[nProp], pUnit, nullptr, 0, 0, bClearStat, 0, 0x40, nullptr);
+            }
+            return;
           }
-
+        }
+        break;
+      case 4: {
+        D2SetItemsTxt* pSetItemLine = DATATBLS::ItemTbls::GetSetItemsLine(Items::ITEM_GetItemData_nFileIndex(pUnit));
+        if (!pSetItemLine) {
           return;
         }
-      }
 
-      break;
-      case 4:
-        nPropIter = Items::ITEM_GetItemData_nFileIndex(pUnit);
-      pSetItemLine = DATATBLS::ItemTbls::GetSetItemsLine(nPropIter);
-      if (!pSetItemLine) {
-        return;
-      }
-
-      wItemVersion = Items::ITEM_GetItemData_wItemVersion(pUnit);
-      pPropEntry = (D2SetsTxtFStrc*)pSetItemLine->sEntry;
-      if (!wItemVersion) {
-        for (nPropIter = 0; nPropIter < 2; nPropIter++) {
-          ITEMMOD_ApplyPropertyToUnitStats(4, nullptr, pPropEntry, pUnit, nullptr, 0, 0, bClearStat, 0, 0x40, nullptr);
-          pPropEntry++;
+        if (!Items::ITEM_GetItemData_wItemVersion(pUnit)) {
+          for (int nProp = 0; nProp < 2; ++nProp) {
+            ITEMMOD_ApplyPropertyToUnitStats(4, nullptr, &((D2SetsTxtFStrc*)pSetItemLine->sEntry)[nProp], pUnit, nullptr, 0, 0, bClearStat, 0, 0x40, nullptr);
+          }
+          return;
         }
 
-        return;
-      }
-
-      for (nPropIter = 0; nPropIter < 9; nPropIter++) {
-        ITEMMOD_ApplyPropertyToUnitStats(4, nullptr, pPropEntry, pUnit, nullptr, 0, 0, bClearStat, 0, 0x40, nullptr);
-        pPropEntry++;
-      }
-
-      pPropEntry = (D2SetsTxtFStrc*)pSetItemLine->sEntryEx;
-      nBonusSetIdx = 0;
-      do {
-        nPropIter = (nBonusSetIdx >> 1) + 2;
-        nStatCount = 0x40;
-        if (pSetItemLine->addFunc) {
-          nStatCount = gdwPropertyFunctionCountByVersion[nPropIter];
-          nPropIter = gnPropertyFunctionIndexByCode[nPropIter];
-        } else {
-          nPropIter = 0;
+        for (int nProp = 0; nProp < 9; ++nProp) {
+          ITEMMOD_ApplyPropertyToUnitStats(4, nullptr, &((D2SetsTxtFStrc*)pSetItemLine->sEntry)[nProp], pUnit, nullptr, 0, 0, bClearStat, 0, 0x40, nullptr);
         }
 
-        ITEMMOD_ApplyPropertyToUnitStats(4, nullptr, pPropEntry, pUnit, nullptr, 0, 0, bClearStat, nPropIter, nStatCount, nullptr);
-        nBonusSetIdx++;
-        pPropEntry++;
-      } while ((int)nBonusSetIdx < 10);
-
-      return;
-    }
-
-    if (!nPropCount) {
-      return;
-    }
-
-    do {
-      pPropEntry = (D2SetsTxtFStrc*)ITEMMOD_GetPropertyFromAffix(pMagicAffixLine, nGemModType, nPropIdx, nType);
-      if (!pPropEntry) {
+        for (int nBonus = 0; nBonus < 10; ++nBonus) {
+          const int nIndex = nBonus / 2 + 2;
+          uint32_t dwFlags;
+          int nState;
+          if (pSetItemLine->addFunc) {
+            dwFlags = gdwPropertyFunctionCountByVersion[nIndex];
+            nState = gnPropertyFunctionIndexByCode[nIndex];
+          } else {
+            dwFlags = 0x40;
+            nState = 0;
+          }
+          ITEMMOD_ApplyPropertyToUnitStats(4, nullptr, &((D2SetsTxtFStrc*)pSetItemLine->sEntryEx)[nBonus], pUnit, nullptr, 0, 0, bClearStat, nState, dwFlags, nullptr);
+        }
         return;
       }
-      if (pPropEntry->fcode < 0) {
-        return;
+    }
+
+    for (int nProp = 0; nProp < nPropCount; ++nProp) {
+      D2SetsTxtFStrc* pPropEntry = (D2SetsTxtFStrc*)ITEMMOD_GetPropertyFromAffix(pMagicAffixLine, nGemModType, nProp, nType);
+      if (!pPropEntry || pPropEntry->fcode < 0) {
+        break;
       }
 
-      ITEMMOD_ApplyPropertyToUnitStats(nType, nullptr, pPropEntry, pUnit, pMagicAffixLine, nPropIdx, nGemModType, bClearStat, 0, 0x40, pUnit2);
-      nPropIdx++;
-    } while ((int)nPropIdx < nPropCount);
+      ITEMMOD_ApplyPropertyToUnitStats(nType, nullptr, pPropEntry, pUnit, pMagicAffixLine, nProp, nGemModType, bClearStat, 0, 0x40, pUnit2);
+    }
 }
 
 // 1.14d mac: 0016b692

@@ -378,8 +378,8 @@ void __stdcall DRLGLOGIC_BuildCoordRegions(D2RoomExStrc * pRoomEx, D2DrlgCoordLi
           pCoord->bNode = (nFlags & 0x20000000) == 0x20000000;
           pCoord->pNext = pCoordList->pCoord;
           pCoordList->pCoord = pCoord;
-          pCoord->pBox.nPosX = nX;
-          pCoord->pBox.nPosY = nY;
+          pCoord->pBox.left = nX;
+          pCoord->pBox.top = nY;
           int nRight;
           for (nRight = nX; nRight < nWidth; ++nRight) {
             if (nIndex != (DrlgGrid::GetGridFlags(&pCoordList->sOrientationGrid, nRight, nY) & 0xfffffff)) {
@@ -390,12 +390,12 @@ void __stdcall DRLGLOGIC_BuildCoordRegions(D2RoomExStrc * pRoomEx, D2DrlgCoordLi
               break;
             }
           }
-          pCoord->pBox.nWidth = nRight;
+          pCoord->pBox.right = nRight;
 
           BOOL bBreak = FALSE;
           int nRow;
           for (nRow = nY; !bBreak && nRow < nHeight; ++nRow) {
-            for (int nScanX = nX; nScanX < pCoord->pBox.nWidth; ++nScanX) {
+            for (int nScanX = nX; nScanX < pCoord->pBox.right; ++nScanX) {
               if (nIndex != (DrlgGrid::GetGridFlags(&pCoordList->sOrientationGrid, nScanX, nRow) & 0xfffffff) || DRLGLOGIC_GetCoordIndexCell(&pCoordList->sCoordIndexGrid, nScanX, nRow)) {
                 bBreak = TRUE;
                 --nRow;
@@ -403,22 +403,19 @@ void __stdcall DRLGLOGIC_BuildCoordRegions(D2RoomExStrc * pRoomEx, D2DrlgCoordLi
               }
             }
           }
-          pCoord->pBox.nHeight = nRow;
+          pCoord->pBox.bottom = nRow;
 
-          for (nRow = pCoord->pBox.nPosY; nRow < pCoord->pBox.nHeight; ++nRow) {
-            for (int nCellX = pCoord->pBox.nPosX; nCellX < pCoord->pBox.nWidth; ++nCellX) {
+          for (nRow = pCoord->pBox.top; nRow < pCoord->pBox.bottom; ++nRow) {
+            for (int nCellX = pCoord->pBox.left; nCellX < pCoord->pBox.right; ++nCellX) {
               DRLGLOGIC_SetCoordIndexCell(&pCoordList->sCoordIndexGrid, nCellX, nRow, pCoord);
             }
           }
 
-          pCoord->pBox.nPosY += pRoomEx->sCoords.WorldPosition.y;
-          pCoord->pBox.nHeight += pRoomEx->sCoords.WorldPosition.y;
-          pCoord->pBox.nPosX += pRoomEx->sCoords.WorldPosition.x;
-          pCoord->pBox.nWidth += pRoomEx->sCoords.WorldPosition.x;
-          pCoord->pRect.left = pCoord->pBox.nPosX;
-          pCoord->pRect.top = pCoord->pBox.nPosY;
-          pCoord->pRect.right = pCoord->pBox.nWidth;
-          pCoord->pRect.bottom = pCoord->pBox.nHeight;
+          pCoord->pBox.top += pRoomEx->sCoords.WorldPosition.y;
+          pCoord->pBox.bottom += pRoomEx->sCoords.WorldPosition.y;
+          pCoord->pBox.left += pRoomEx->sCoords.WorldPosition.x;
+          pCoord->pBox.right += pRoomEx->sCoords.WorldPosition.x;
+          pCoord->pRect = pCoord->pBox;
           if (pCoord->pRect.right >= pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x) {
             pCoord->pRect.right = pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x;
           }
@@ -453,10 +450,10 @@ void __fastcall AllocDrlgCoordList(D2RoomExStrc * pRoomEx) {
     pCoordList->pCoord = pCoord;
     memset(pCoord, 0, pCoordList->nListSize * sizeof(D2RoomCoordListStrc));
     pCoordList->pCoord->nIndex = pLevel->nLastRoomExCoordsIndex;
-    pCoordList->pCoord->pBox.nPosY = pRoomEx->sCoords.WorldPosition.y;
-    pCoordList->pCoord->pBox.nHeight = pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y;
-    pCoordList->pCoord->pBox.nPosX = pRoomEx->sCoords.WorldPosition.x;
-    pCoordList->pCoord->pBox.nWidth = pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x;
+    pCoordList->pCoord->pBox.top = pRoomEx->sCoords.WorldPosition.y;
+    pCoordList->pCoord->pBox.bottom = pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y;
+    pCoordList->pCoord->pBox.left = pRoomEx->sCoords.WorldPosition.x;
+    pCoordList->pCoord->pBox.right = pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x;
     pCoordList->pCoord->pRect.top = pRoomEx->sCoords.WorldPosition.y;
     pCoordList->pCoord->pRect.bottom = pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y;
     pCoordList->pCoord->pRect.left = pRoomEx->sCoords.WorldPosition.x;
