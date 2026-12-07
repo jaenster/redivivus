@@ -1341,134 +1341,65 @@ void __fastcall MONSTER_SpawnBloodParticles(D2UnitStrc * pUnit, int nDefaultCoun
     static int INT_ARRAY_006da5f0[8] = { 0x2, 0x1, 0x0, -0x1, -0x2, -0x1, 0x0, 0x1 }; D2_STATIC_GUARD(INT_ARRAY_006da5f0, "D2Client::UNIT::Monster::MONSTER_SpawnBloodParticles::INT_ARRAY_006da5f0");
     static int INT_ARRAY_006da610[8] = { 0x0, -0x1, -0x2, -0x1, 0x0, 0x1, 0x2, 0x1 }; D2_STATIC_GUARD(INT_ARRAY_006da610, "D2Client::UNIT::Monster::MONSTER_SpawnBloodParticles::INT_ARRAY_006da610");
 
-    uint8_t nDirection;
-    eCollisionFlags eCollision;
-    uint32_t nBloodCount;
-    D2RoomStrc* pRoom;
-    uint32_t pDirLimit;
-    int nPosY;
-    uint32_t nSeedHigh;
-    uint32_t nSeedLowTmp;
-    eD2UnitType eUnitType;
-    int64_t lSeedProduct;
-    int pBloodOffsetX;
-    int pBloodOffsetY;
-    uint32_t sNextSeed;
-    if (nBloodDirSlot) {
-      sNextSeed = D2_SeedRoll(&pUnit->sSeed);
-      if (sNextSeed % 0x19 != 0) {
-        return;
+    if (nBloodDirSlot && D2_SeedRoll(&pUnit->sSeed) % 25) {
+      return;
+    }
+
+    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run && D2_SeedRoll(&pUnit->sSeed) % 3) {
+      return;
+    }
+
+    int nCount = nDefaultCount;
+    const int nExtraBlood = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_extrablood, 0);
+    if (nExtraBlood) {
+      nCount = nExtraBlood;
+    }
+
+    D2MonStats2Txt* pMonStats2 = nullptr;
+    if (pUnit) {
+      int nClassId = pUnit->nClassId;
+      if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+        int nMonStatsEx = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
+        pMonStats2 = nMonStatsEx >= 0 && nMonStatsEx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsEx : nullptr;
       }
     }
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run) {
-      sNextSeed = D2_SeedRoll(&pUnit->sSeed);
-      if (sNextSeed % 3 != 0) {
-        return;
-      }
-    }
-
-    int nMonStats2Idx = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_extrablood, 0);
-    int nBloodSpawnCount = nDefaultCount;
-    if (nMonStats2Idx) {
-      nBloodSpawnCount = nMonStats2Idx;
-    }
-    if (!pUnit) {
+    if (!pMonStats2 || pMonStats2->byBleed <= 0) {
       return;
     }
 
-    int nDirWeightedIdx = pUnit->nClassId;
-    if (!(nDirWeightedIdx >= 0 && nDirWeightedIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
-      return;
-    }
-
-    nDirWeightedIdx = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nDirWeightedIdx].MonStatsEx;
-    D2MonStats2Txt* pMonStats2 = nDirWeightedIdx >= 0 && nDirWeightedIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nDirWeightedIdx : nullptr;
-    if (!(pMonStats2 && pMonStats2->byBleed > 0)) {
-      return;
-    }
-
-    int nBloodMissilesSpawned = 0;
-    if (nBloodSpawnCount <= 0) {
-      return;
-    }
-
-    do {
-      int32_t nVelocity;
-      nVelocity = D2Common::PATH::DynamicPath::GetVelocity(pUnit->pPath.pDynamicPath);
-      if (nVelocity) {
-        nDirection = D2Common::Units::GetDirection(pUnit);
-        sNextSeed = D2_SeedRoll(&pUnit->sSeed);
-        nDirWeightedIdx = (int)((uint64_t)sNextSeed * 0x24924925 >> 0x20);
-        nBloodCount = ((sNextSeed - nDirWeightedIdx >> 1) + nDirWeightedIdx >> 2) + sNextSeed - 3 + (uint32_t)(nDirection >> 3);
+    for (int i = 0; i < nCount; ++i) {
+      int nDirection;
+      if (D2Common::PATH::DynamicPath::GetVelocity(pUnit->pPath.pDynamicPath)) {
+        const int nUnitDirection = D2Common::Units::GetDirection(pUnit) >> 3;
+        nDirection = (nUnitDirection + D2_SeedRoll(&pUnit->sSeed) % 7 - 3) & 7;
       } else {
-        sNextSeed = D2_SeedRoll(&pUnit->sSeed);
-        nBloodCount = sNextSeed;
+        nDirection = D2_SeedRollLimited(&pUnit->sSeed, 8);
       }
 
-      nBloodDirSlot = nBloodCount & 7;
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      pDirLimit = nBloodDirSlot - 1U & 7;
-      if (nBloodDirSlot == pDirLimit) {
+      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      int nDir = nDirection;
+      const int nLastDirection = (nDirection - 1) & 7;
+      if (nDir == nLastDirection) {
         return;
       }
 
+      int nX;
+      int nY;
       while (true) {
-        eUnitType = pUnit->eUnitType;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          nDirWeightedIdx = pUnit->pPath.pStaticPath->nPosX;
-        } else if (pUnit->pPath.pDynamicPath) {
-          nDirWeightedIdx = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-        } else {
-          nDirWeightedIdx = 0;
-        }
-
-        pBloodOffsetX = INT_ARRAY_006da610[nBloodDirSlot];
-        eUnitType = pUnit->eUnitType;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          nPosY = pUnit->pPath.pStaticPath->nPosY;
-        } else if (pUnit->pPath.pDynamicPath) {
-          nPosY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-        } else {
-          nPosY = 0;
-        }
-
-        pBloodOffsetY = INT_ARRAY_006da5f0[nBloodDirSlot];
-        eCollision = D2Common::Collision::CheckCollision_BlockPlayerMissile(pRoom, pBloodOffsetX + nDirWeightedIdx, pBloodOffsetY + nPosY, COLLIDE_BLOCK_PLAYER);
-        if (eCollision == COLLIDE_NONE) {
+        nX = INT_ARRAY_006da610[nDir] + D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+        nY = INT_ARRAY_006da5f0[nDir] + D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+        if (!D2Common::Collision::CheckCollision_BlockPlayerMissile(pRoom, nX, nY, COLLIDE_BLOCK_PLAYER)) {
           break;
         }
 
-        nBloodDirSlot = nBloodDirSlot + 1U & 7;
-        if (nBloodDirSlot == pDirLimit) {
+        nDir = (nDir + 1) & 7;
+        if (nDir == nLastDirection) {
           return;
         }
       }
 
-      nBloodCount = (uint32_t)pMonStats2->byBleed * 2;
-      if (!pMonStats2->byBleed) {
-        nSeedLowTmp = 0;
-      } else {
-        nSeedLowTmp = pUnit->sSeed.nSeedLow;
-        if (nBloodCount & nBloodCount - 1) {
-          lSeedProduct = (uint64_t)nSeedLowTmp * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
-          nSeedLowTmp = (uint32_t)lSeedProduct;
-          nSeedHigh = (uint32_t)((uint64_t)lSeedProduct >> 0x20);
-          pUnit->sSeed.nSeedLow = nSeedLowTmp;
-          nSeedLowTmp %= nBloodCount;
-        } else {
-          lSeedProduct = (uint64_t)nSeedLowTmp * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
-          nSeedLowTmp = (uint32_t)lSeedProduct;
-          nSeedHigh = (uint32_t)((uint64_t)lSeedProduct >> 0x20);
-          pUnit->sSeed.nSeedLow = nSeedLowTmp;
-          nSeedLowTmp = nBloodCount - 1 & nSeedLowTmp;
-        }
-
-        pUnit->sSeed.nSeedHigh = nSeedHigh;
-      }
-
-      Missile::MakeMissileAtXY(pUnit, nSeedLowTmp + MISSILE_Blood1, pBloodOffsetX + nDirWeightedIdx, pBloodOffsetY + nPosY, SKILL_Attack, 1);
-      nBloodMissilesSpawned++;
-    } while (nBloodMissilesSpawned < nBloodSpawnCount);
+      Missile::MakeMissileAtXY(pUnit, MISSILE_Blood1 + D2_SeedRollLimited(&pUnit->sSeed, 2 * pMonStats2->byBleed), nX, nY, SKILL_Attack, 1);
+    }
 }
 
 // 1.14d mac: 0011c449

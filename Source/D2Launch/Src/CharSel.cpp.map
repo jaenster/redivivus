@@ -172,6 +172,21 @@
       "dh": "df88b297"
     },
     {
+      "name": "CHARSEL_ResetRealmLineColors",
+      "address": "00437c90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00437c90"
+        }
+      ],
+      "namespace": "D2Launch::CharSel",
+      "calledFunctions": [
+        "CHARSEL_ResetRealmLineColors",
+        "D2WINTEXTBOX_SetLineColor"
+      ]
+    },
+    {
       "name": "CHARSEL_SelectRealmInDropdown",
       "address": "00437cb0",
       "lines": [

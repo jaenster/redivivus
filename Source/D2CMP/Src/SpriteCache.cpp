@@ -336,39 +336,40 @@ static BOOL SPRITECACHE_FindOrLoad(char * szText, D2GfxDataStrc * pGfxData) {
           }
           *szText = '\0';
         }
-        switch (pGfxData->eUnitType) {
-          case UNIT_MONSTER:
-            switch (pGfxData->nClassId) {
-              case MonsterUnitDiablo:
-              case MonsterUnitSandMaggotQueen:
-              case MonsterUnitDiabloClone:
-              case MonsterUnitCrab:
-              case MonsterUnitStairs:
-              case MonsterUnitClone:
-              case MonsterUnitUberDiablo:
-              case MonsterUnitUberBaal:
-                if (!pGfxData->nMode) {
-                  return 1;
-                }
-                break;
-              case MonsterUnitMephisto:
-              case MonsterUnitTyrael2:
-              case MonsterUnitTyrael:
-              case MonsterUnitTyrael3:
-              case MonsterUnitUberMephisto:
-                return 1;
-            }
-            break;
-          case UNIT_OBJECT:
-            switch (pGfxData->nClassId) {
-              case 0x156:
-              case 0x233:
-                return 1;
-            }
-            break;
-        }
-        if (gbUseCompressedData) {
-          pGfxData->dwRenderFlags |= 1;
+        {
+          BOOL bUseCompressed = gbUseCompressedData;
+          switch (pGfxData->eUnitType) {
+            case UNIT_MONSTER:
+              switch (pGfxData->nClassId) {
+                case MonsterUnitDiablo:
+                case MonsterUnitSandMaggotQueen:
+                case MonsterUnitDiabloClone:
+                case MonsterUnitCrab:
+                case MonsterUnitStairs:
+                case MonsterUnitClone:
+                case MonsterUnitUberDiablo:
+                case MonsterUnitUberBaal:
+                  if (pGfxData->nMode) {
+                    break;
+                  }
+                case MonsterUnitMephisto:
+                case MonsterUnitTyrael2:
+                case MonsterUnitTyrael:
+                case MonsterUnitTyrael3:
+                case MonsterUnitUberMephisto:
+                  bUseCompressed = 0;
+                  break;
+              }
+              break;
+            case UNIT_OBJECT:
+              if (pGfxData->nClassId == 0x156 || pGfxData->nClassId == 0x233) {
+                bUseCompressed = 0;
+              }
+              break;
+          }
+          if (bUseCompressed) {
+            pGfxData->dwRenderFlags |= 1;
+          }
         }
         return 1;
     }

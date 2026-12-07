@@ -95,7 +95,14 @@ static D2SkillDescAttackFunc gpSkillDescAttackFuncTable[18] = {
     nullptr,
     nullptr
 }; D2_STATIC_GUARD(gpSkillDescAttackFuncTable, "gpSkillDescAttackFuncTable");
-static int32_t gaSkillDescLayoutPositions[36] = {
+// One text line of the skill page: its left edge, baseline and right edge.
+struct D2SkillDescTextPosStrc {
+    int32_t nLeft;
+    int32_t nY;
+    int32_t nRight;
+};
+
+static D2SkillDescTextPosStrc gaSkillDescLayoutPositions[12] = {
     0xa2,
     0x5d,
     0x102,
@@ -3418,143 +3425,94 @@ static BOOL SKILLDESC_IsSkillGrantedOnly(D2UnitStrc * pUnit, eD2Skills eSkill) {
 // @sourcefile .\UI\SkillDesc.cpp
 // 1.14d mac: 000e6927
 void __fastcall SKILLDESC_DrawSkillInfo(D2UnitStrc * pPlayerUnit, D2SkillStrc * pActiveSkill, int32_t nLayoutIndex) {
-    // Frame slots -40..-4 are ONE object: &nMaxDamageColor is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int32_t nMaxDamageColor;
-      int nSkillLevel;
-      D2SkillsTxt* pSkillsTxt;
-      int32_t nMinDamageColor;
-      D2SkillDescTxt* pSkillDescTxt;
-      int bShowAttack;
-      int bShowDamage;
-      int32_t nMaxDamageValue;
-      int32_t nMinDamageValue;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 36, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    int bTextWrapped;
-    int pDrawXRight;
-    uint16_t wszFormattedText[200];
-    uint16_t wszMaxDamage[32];
-    uint16_t wszMinDamage[32];
-    char szNumberBuffer[32];
-    uint16_t wszSkillName[32];
-    D2UnitStrc* pUnit = pPlayerUnit;
-    __frame0.pSkillsTxt = D2Common::Skills::GetSkillsTxt(pActiveSkill);
-    if (!__frame0.pSkillsTxt) {
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetSkillsTxt(pActiveSkill);
+    if (!pSkillsTxt) {
       return;
     }
-
-    __frame0.nSkillLevel = D2Common::Skills::GetSkillLevel(pPlayerUnit, pActiveSkill, 1);
-    eD2Skills eSkillId = D2Common::Skills::GetSkillId(pActiveSkill, ".\\UI\\SkillDesc.cpp", 0x1588);
-    eD2Skills eSavedSkillId = eSkillId;
-    __frame0.pSkillDescTxt = D2Common::Skills::GetSkillDescription(eSkillId);
-    if (!__frame0.pSkillDescTxt) {
+    const int nSkillLevel = D2Common::Skills::GetSkillLevel(pPlayerUnit, pActiveSkill, 1);
+    const eD2Skills eSkillId = D2Common::Skills::GetSkillId(pActiveSkill, ".\\UI\\SkillDesc.cpp", 0x1588);
+    D2SkillDescTxt* pSkillDescTxt = D2Common::Skills::GetSkillDescription(eSkillId);
+    if (!pSkillDescTxt) {
       return;
     }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
-    for (int iFill = 0; iFill < 32; iFill++) {
-      wszSkillName[iFill] = L'\0';
+    uint16_t wszSkillName[32];
+    for (int i = 0; i < 32; i++) {
+      wszSkillName[i] = L'\0';
     }
-
-    uint16_t wAltDescStrId = GetAltSkillDescription(eSkillId);
-    uint16_t* pwszLocalizedString = D2Lang::StrTable::strtable::GetLocaleString(wAltDescStrId);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszSkillName, pwszLocalizedString);
+    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszSkillName, D2Lang::StrTable::strtable::GetLocaleString(GetAltSkillDescription(eSkillId)));
     ui::UI_TranslateWideCharacterLookup(wszSkillName);
-    ui::UI_DrawTextCentered(gaSkillDescLayoutPositions[nLayoutIndex * 3] + Inv::gnPanelOffsetX, gaSkillDescLayoutPositions[nLayoutIndex * 3 + 1] + Inv::gnPanelOffsetY - 480 + Inv::ScreenSizeY, gaSkillDescLayoutPositions[nLayoutIndex * 3 + 2] + Inv::gnPanelOffsetX, wszSkillName, 0);
-    __frame0.bShowDamage = 0;
-    __frame0.bShowAttack = 0;
-    int32_t nCanUseResult = UNIT::PlrSkills::PLRSKILLS_CanUseSkillCheck(pPlayerUnit, pActiveSkill);
-    int32_t nSavedIndex = nLayoutIndex;
-    switch (nCanUseResult) {
+    int nIndex = nLayoutIndex;
+    ui::UI_DrawTextCentered(gaSkillDescLayoutPositions[nIndex].nLeft + Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY + gaSkillDescLayoutPositions[nIndex].nY - 480, gaSkillDescLayoutPositions[nIndex].nRight + Inv::gnPanelOffsetX, wszSkillName, 0);
+    int bShowDamage = 0;
+    int bShowAttack = 0;
+    switch (UNIT::PlrSkills::PLRSKILLS_CanUseSkillCheck(pPlayerUnit, pActiveSkill)) {
       case 0:
-
       case 1:
-
       case 6:
-
       case 8:
-        __frame0.bShowDamage = 1;
-      __frame0.bShowAttack = 1;
+        bShowDamage = 1;
+        bShowAttack = 1;
+        break;
     }
-
-    if (__frame0.pSkillDescTxt->descdam >= 0x90 || !gapSkillDamageDescFuncTable[__frame0.pSkillDescTxt->descdam]) {
-      __frame0.bShowDamage = 0;
+    if (pSkillDescTxt->descdam >= 144 || !gapSkillDamageDescFuncTable[pSkillDescTxt->descdam]) {
+      bShowDamage = 0;
     }
-    if (__frame0.pSkillDescTxt->descatt >= 0x48 || !gpSkillDescAttackFuncTable[__frame0.pSkillDescTxt->descatt]) {
-      __frame0.bShowAttack = 0;
+    if (pSkillDescTxt->descatt >= 72 || !gpSkillDescAttackFuncTable[pSkillDescTxt->descatt]) {
+      bShowAttack = 0;
     }
-
-    int nLayoutOff = nLayoutIndex + 1;
-    uint16_t* pwszWrappedText;
-    if (__frame0.bShowDamage) {
-      ui::UI_DrawTextCentered(gaSkillDescLayoutPositions[nLayoutOff * 3] + Inv::gnPanelOffsetX, gaSkillDescLayoutPositions[nLayoutOff * 3 + 1] + Inv::gnPanelOffsetY - 0x1e0 + Inv::ScreenSizeY, gaSkillDescLayoutPositions[nLayoutOff * 3 + 2] + Inv::gnPanelOffsetX, D2Lang::StrTable::strtable::GetLocaleString(0xfdd), 0);
-      pPlayerUnit = pUnit;
+    ++nIndex;
+    if (bShowDamage) {
+      ui::UI_DrawTextCentered(gaSkillDescLayoutPositions[nIndex].nLeft + Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY + gaSkillDescLayoutPositions[nIndex].nY - 480, gaSkillDescLayoutPositions[nIndex].nRight + Inv::gnPanelOffsetX, D2Lang::StrTable::strtable::GetLocaleString(0xfdd), 0);
     }
-
-    nLayoutOff = nSavedIndex + 2;
-    if (__frame0.bShowDamage) {
-      (*gapSkillDamageDescFuncTable[__frame0.pSkillDescTxt->descdam])(pPlayerUnit, pActiveSkill, __frame0.pSkillsTxt, __frame0.nSkillLevel, gaSkillDescLayoutPositions[nLayoutOff * 3], gaSkillDescLayoutPositions[nLayoutOff * 3 + 1], gaSkillDescLayoutPositions[nLayoutOff * 3 + 2]);
+    ++nIndex;
+    if (bShowDamage) {
+      gapSkillDamageDescFuncTable[pSkillDescTxt->descdam](pPlayerUnit, pActiveSkill, pSkillsTxt, nSkillLevel, gaSkillDescLayoutPositions[nIndex].nLeft, gaSkillDescLayoutPositions[nIndex].nY, gaSkillDescLayoutPositions[nIndex].nRight);
     }
-    if (!__frame0.bShowAttack) {
+    if (!bShowAttack) {
       return;
     }
 
+    uint16_t wszFormattedText[200];
     Fog::File::CONTAINER_InitializeBuffer(wszFormattedText, 2, 200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    __frame0.nMinDamageValue = 0;
-    __frame0.nMaxDamageValue = 0;
-    __frame0.nMinDamageColor = 0;
-    __frame0.nMaxDamageColor = 0;
-    (*gpSkillDescAttackFuncTable[__frame0.pSkillDescTxt->descatt])(pPlayerUnit, pActiveSkill, __frame0.pSkillsTxt, __frame0.nSkillLevel, &__frame0.nMinDamageValue, &__frame0.nMinDamageColor, &__frame0.nMaxDamageValue, &__frame0.nMaxDamageColor);
-    nLayoutOff = nSavedIndex + 3;
-    if (__frame0.nMinDamageValue || __frame0.nMaxDamageValue) {
-      uint16_t* pwszFormatString;
+    int32_t nMinDamageValue = 0;
+    int32_t nMaxDamageValue = 0;
+    int32_t nMinDamageColor = 0;
+    int32_t nMaxDamageColor = 0;
+    gpSkillDescAttackFuncTable[pSkillDescTxt->descatt](pPlayerUnit, pActiveSkill, pSkillsTxt, nSkillLevel, &nMinDamageValue, &nMinDamageColor, &nMaxDamageValue, &nMaxDamageColor);
+    ++nIndex;
+    if (nMinDamageValue || nMaxDamageValue) {
       D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
-      if (eSavedSkillId != SKILL_Attack) {
-        pwszLocalizedString = wszSkillName;
-        pwszFormatString = D2Lang::StrTable::strtable::GetLocaleString(0xfdf);
+      if (eSkillId) {
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(200, wszFormattedText, D2Lang::StrTable::strtable::GetLocaleString(0xfdf), wszSkillName);
       } else {
-        pwszLocalizedString = wszSkillName;
-        pwszFormatString = D2Lang::StrTable::strtable::GetLocaleString(0xfe1);
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(200, wszFormattedText, D2Lang::StrTable::strtable::GetLocaleString(0xfe1), wszSkillName);
       }
-
-      D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(200, wszFormattedText, pwszFormatString, pwszLocalizedString);
       wszFormattedText[199] = L'\0';
-      bTextWrapped = ui::UI_AppendColorCodeToString(wszFormattedText, &pwszWrappedText);
-      if (bTextWrapped) {
-        ui::UI_DrawTextCentered(gaSkillDescLayoutPositions[nLayoutOff * 3] + Inv::gnPanelOffsetX, Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e4 + gaSkillDescLayoutPositions[nLayoutOff * 3 + 1], gaSkillDescLayoutPositions[nLayoutOff * 3 + 2] + Inv::gnPanelOffsetX, wszFormattedText, 0);
-        pDrawXRight = gaSkillDescLayoutPositions[nLayoutOff * 3 + 2] + Inv::gnPanelOffsetX;
-        bTextWrapped = Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1dc + gaSkillDescLayoutPositions[nLayoutOff * 3 + 1];
-        nCanUseResult = gaSkillDescLayoutPositions[nLayoutOff * 3] + Inv::gnPanelOffsetX;
-        pwszLocalizedString = pwszWrappedText;
+      uint16_t* pwszNextLine;
+      if (ui::UI_AppendColorCodeToString(wszFormattedText, &pwszNextLine)) {
+        ui::UI_DrawTextCentered(gaSkillDescLayoutPositions[nIndex].nLeft + Inv::gnPanelOffsetX, Inv::gnPanelOffsetY + Inv::ScreenSizeY + gaSkillDescLayoutPositions[nIndex].nY - 484, gaSkillDescLayoutPositions[nIndex].nRight + Inv::gnPanelOffsetX, wszFormattedText, 0);
+        ui::UI_DrawTextCentered(gaSkillDescLayoutPositions[nIndex].nLeft + Inv::gnPanelOffsetX, Inv::gnPanelOffsetY + Inv::ScreenSizeY + gaSkillDescLayoutPositions[nIndex].nY - 476, gaSkillDescLayoutPositions[nIndex].nRight + Inv::gnPanelOffsetX, pwszNextLine, 0);
       } else {
-        pwszLocalizedString = wszSkillName;
-        pDrawXRight = gaSkillDescLayoutPositions[nLayoutOff * 3 + 2] + Inv::gnPanelOffsetX;
-        bTextWrapped = gaSkillDescLayoutPositions[nLayoutOff * 3 + 1] + Inv::gnPanelOffsetY - 0x1e0 + Inv::ScreenSizeY;
-        nCanUseResult = gaSkillDescLayoutPositions[nLayoutOff * 3] + Inv::gnPanelOffsetX;
+        ui::UI_DrawTextCentered(gaSkillDescLayoutPositions[nIndex].nLeft + Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY + gaSkillDescLayoutPositions[nIndex].nY - 480, gaSkillDescLayoutPositions[nIndex].nRight + Inv::gnPanelOffsetX, wszSkillName, 0);
       }
-
-      ui::UI_DrawTextCentered(nCanUseResult, bTextWrapped, pDrawXRight, pwszLocalizedString, 0);
     }
-
-    nLayoutOff = nSavedIndex + 5;
-    if (__frame0.nMaxDamageValue) {
+    nIndex += 2;
+    if (nMaxDamageValue) {
+      uint16_t wszMinDamage[32];
       Fog::File::CONTAINER_InitializeBuffer(wszMinDamage, 2, 0x20, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      uint16_t wszMaxDamage[32];
       Fog::File::CONTAINER_InitializeBuffer(wszMaxDamage, 2, 0x20, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szNumberBuffer, "%d", __frame0.nMinDamageValue);
+      char szNumberBuffer[32];
+      wsprintfA(szNumberBuffer, "%d", nMinDamageValue);
       D2Lang::UTF8_ConvertToWideChar(wszMinDamage, szNumberBuffer, 0x20);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szNumberBuffer, "%d", __frame0.nMaxDamageValue);
+      wsprintfA(szNumberBuffer, "%d", nMaxDamageValue);
       D2Lang::UTF8_ConvertToWideChar(wszMaxDamage, szNumberBuffer, 0x20);
-      SKILLDESC_DrawTwoLineText(wszMinDamage, wszMaxDamage, gaSkillDescLayoutPositions[nLayoutOff * 3], gaSkillDescLayoutPositions[nLayoutOff * 3 + 1], gaSkillDescLayoutPositions[nLayoutOff * 3 + 2], __frame0.nMinDamageColor, __frame0.nMaxDamageColor);
-      return;
+      SKILLDESC_DrawTwoLineText(wszMinDamage, wszMaxDamage, gaSkillDescLayoutPositions[nIndex].nLeft, gaSkillDescLayoutPositions[nIndex].nY, gaSkillDescLayoutPositions[nIndex].nRight, nMinDamageColor, nMaxDamageColor);
+    } else if (nMinDamageValue) {
+      SKILLDESC_DrawSingleNumber(nMinDamageColor, gaSkillDescLayoutPositions[nIndex].nLeft, gaSkillDescLayoutPositions[nIndex].nY, gaSkillDescLayoutPositions[nIndex].nRight, nMinDamageValue);
     }
-    if (!__frame0.nMinDamageValue) {
-      return;
-    }
-
-    SKILLDESC_DrawSingleNumber(__frame0.nMinDamageColor, gaSkillDescLayoutPositions[nLayoutOff * 3], gaSkillDescLayoutPositions[nLayoutOff * 3 + 1], gaSkillDescLayoutPositions[nLayoutOff * 3 + 2], __frame0.nMinDamageValue);
 }
 
 // 1.14d mac: 000e7117
@@ -3568,8 +3526,8 @@ void __fastcall DRAW_UI_STAT_Damage(D2UnitStrc * pUnit) {
       if ((int)nLanguageCode >= 6) {
         nLanguageCode = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
         if ((int)nLanguageCode <= 9) {
-          gaSkillDescLayoutPositions[1]--;
-          gaSkillDescLayoutPositions[0x13]--;
+          gaSkillDescLayoutPositions[0].nY--;
+          gaSkillDescLayoutPositions[6].nY--;
         }
       }
 

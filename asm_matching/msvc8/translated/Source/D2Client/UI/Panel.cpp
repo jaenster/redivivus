@@ -1959,190 +1959,108 @@ void __stdcall INPUT_PanelLeftClickUp(D2UIMouseMsgStrc * pMsg) {
     // Static local variables (originally global data)
     static uint32_t gpPanelMenuButtonState; D2_STATIC_GUARD_BSS(gpPanelMenuButtonState, "D2Client::UI::Panel::INPUT_PanelLeftClickUp::gpPanelMenuButtonState");
 
-    uint32_t bIsDead;
-    int iVar1;
-    BOOL bFlag = GAME::Game::GAMEDATA_GetExitFlag3();
-    if (bFlag || (bIsDead = UNIT::Player::IsPlayerDead() , bIsDead != 0)) {
+    if (GAME::Game::GAMEDATA_GetExitFlag3() || UNIT::Player::IsPlayerDead()) {
       pMsg->bHandled = 0;
       return;
     }
 
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+    const int32_t nX = pMsg->uLParam.sMousePos.nMouseX;
+    const int32_t nY = pMsg->uLParam.sMousePos.nMouseY;
     gbPanelRightBeltArrowClicked = 0;
     gbPanelLeftBeltArrowClicked = 0;
     if (gpPanelClickedButton) {
       if (gnPanelBeltRowsExpanded) {
-        bFlag = PANEL_CalculateBeltSlotIndex(pMsg);
-        if (bFlag) {
-          iVar1 = Cursor::GetItemType();
-          if (iVar1 == 6) {
+        if (PANEL_CalculateBeltSlotIndex(pMsg)) {
+          if (Cursor::GetItemType() == 6) {
             ui::UI_DropCursorItemOnGround();
-          } else {
-            iVar1 = Cursor::GetItemType();
-            if (iVar1 == 8) {
-              GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, -1);
-            }
+          } else if (Cursor::GetItemType() == 8) {
+            GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, -1);
           }
-
-          ClickBelt(pPlayer->pInventory, nMouseX, nMouseY);
+          ClickBelt(pPlayer->pInventory, nX, nY);
           pMsg->bHandled = 1;
           pMsg->dwResult = 0;
           Storm::SMsgBreakHandlerChain(pMsg);
-          gpPanelClickedButton = 0;
-          gpPanelMenuButton = 0;
-          gbPanelRunButtonPressed = 0;
-          return;
-        }
-
-        iVar1 = ui::ScreenSizeX / 2;
-        if (nMouseX >= iVar1 - 8 && nMouseX <= iVar1 + 5 && nMouseY >= Inv::ScreenSizeY - 0x27 && nMouseY <= Inv::ScreenSizeY - 0xd) {
-          bFlag = ui::GetUIFlag(UI_MINIPANEL);
-          if (bFlag) {
+        } else if (nX >= ui::ScreenSizeX / 2 - 8 && nX <= ui::ScreenSizeX / 2 + 5 && nY >= Inv::ScreenSizeY - 39 && nY <= Inv::ScreenSizeY - 13) {
+          if (ui::GetUIFlag(UI_MINIPANEL)) {
             ui::SetUIFlag(UI_MINIPANEL, UI_RESET, 0);
-            gpPanelClickedButton = 0;
-            gpPanelMenuButton = 0;
-            gbPanelRunButtonPressed = 0;
-            return;
+          } else {
+            ui::SetUIFlag(UI_MINIPANEL, UI_TOGGLE, 0);
           }
-
-          ui::SetUIFlag(UI_MINIPANEL, UI_TOGGLE, 0);
-          gpPanelClickedButton = 0;
-          gpPanelMenuButton = 0;
-          gbPanelRunButtonPressed = 0;
-          return;
-        }
-        if (nMouseX - 0x75U <= 0x30 && nMouseY >= Inv::ScreenSizeY - 0x30 && nMouseY <= Inv::ScreenSizeY) {
+        } else if (nX >= 117 && nX <= 165 && nY >= Inv::ScreenSizeY - 48 && nY <= Inv::ScreenSizeY) {
           ui::SetUIFlag(UI_SKILLSELECT, UI_TOGGLE, 0);
           SpellSel::SPELLSEL_SetMouseHandFlag(1);
-          gpPanelClickedButton = 0;
-          gpPanelMenuButton = 0;
-          gbPanelRunButtonPressed = 0;
-          return;
-        }
-        if (nMouseX >= ui::ScreenSizeX - 0xa5 && nMouseX <= ui::ScreenSizeX - 0x75 && nMouseY >= Inv::ScreenSizeY - 0x30 && nMouseY <= Inv::ScreenSizeY) {
+        } else if (nX >= ui::ScreenSizeX - 165 && nX <= ui::ScreenSizeX - 117 && nY >= Inv::ScreenSizeY - 48 && nY <= Inv::ScreenSizeY) {
           ui::SetUIFlag(UI_SKILLSELECT, UI_TOGGLE, 0);
           SpellSel::SPELLSEL_SetMouseHandFlag(0);
-          gpPanelClickedButton = 0;
-          gpPanelMenuButton = 0;
-          gbPanelRunButtonPressed = 0;
-          return;
+        } else if (nX >= ui::ScreenSizeX / 2 - 145 && nX <= ui::ScreenSizeX / 2 - 128 && nY >= Inv::ScreenSizeY - 28 && nY <= Inv::ScreenSizeY - 8) {
+          GAME::Game::SetGlobalAlwaysRun(!GAME::Game::GetGlobalAlwaysRun());
         }
-        if (nMouseX >= iVar1 - 0x91 && nMouseX <= iVar1 - 0x80 && nMouseY >= Inv::ScreenSizeY - 0x1c && nMouseY <= Inv::ScreenSizeY - 8) {
-          bFlag = GAME::Game::GetGlobalAlwaysRun();
-          GAME::Game::SetGlobalAlwaysRun((uint32_t)!bFlag);
-        }
-
         gpPanelClickedButton = 0;
-        gpPanelMenuButton = 0;
-        gbPanelRunButtonPressed = 0;
-        return;
-      }
-
-      eD2UIvarsSetType eSetType;
-      if (!(nMouseY <= Inv::ScreenSizeY - 0x30)) {
-        iVar1 = ui::ScreenSizeX / 2;
-        if (nMouseX < iVar1 + 0x17 || nMouseX > iVar1 + 0x91 || nMouseY < Inv::ScreenSizeY - 0x27 || nMouseY > Inv::ScreenSizeY - 10) {
-          if (nMouseX - 0x75U <= 0x30 && nMouseY <= Inv::ScreenSizeY) {
-            iVar1 = Cursor::GetItemType();
-            if (iVar1 == 6) {
-              ui::UI_DropCursorItemOnGround();
-            } else {
-              iVar1 = Cursor::GetItemType();
-              if (iVar1 == 8) {
-                GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, -1);
-              }
-            }
-
-            bFlag = ui::GetUIFlag(UI_SKILLSELECT);
-            if (bFlag) {
-              ui::SetUIFlag(UI_SKILLSELECT, UI_RESET, 0);
-              SpellSel::SPELLSEL_SetMouseHandFlag(1);
-            } else {
-              ui::SetUIFlag(UI_SKILLSELECT, UI_SET, 0);
-              SpellSel::SPELLSEL_SetMouseHandFlag(1);
-            }
-          } else if (nMouseX < ui::ScreenSizeX - 0xa5 || nMouseX > ui::ScreenSizeX - 0x75 || nMouseY > Inv::ScreenSizeY) {
-            if (nMouseX < iVar1 - 0x91 || nMouseX > iVar1 - 0x80 || nMouseY < Inv::ScreenSizeY - 0x1c || nMouseY > Inv::ScreenSizeY - 8) {
-              if (nMouseX >= iVar1 - 8 && nMouseX <= iVar1 + 5 && nMouseY >= Inv::ScreenSizeY - 0x27 && nMouseY <= Inv::ScreenSizeY - 0xd) {
-                bFlag = ui::GetUIFlag(UI_MINIPANEL);
-                eSetType = UI_RESET;
-                if (!bFlag) {
-                  eSetType = UI_TOGGLE;
-                }
-
-                ui::SetUIFlag(UI_MINIPANEL, eSetType, 0);
-                if (gpPanelMenuButton) {
-                  gpPanelMenuButtonState = (uint32_t)!gpPanelMenuButtonState;
-                }
-              }
-            } else {
-              bFlag = GAME::Game::GetGlobalAlwaysRun();
-              GAME::Game::SetGlobalAlwaysRun((uint32_t)!bFlag);
-            }
-          } else {
-            iVar1 = Cursor::GetItemType();
-            if (iVar1 == 6) {
-              ui::UI_DropCursorItemOnGround();
-            } else {
-              iVar1 = Cursor::GetItemType();
-              if (iVar1 == 8) {
-                GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, -1);
-              }
-            }
-
-            bFlag = ui::GetUIFlag(UI_SKILLSELECT);
-            if (bFlag) {
-              ui::SetUIFlag(UI_SKILLSELECT, UI_RESET, 0);
-              SpellSel::SPELLSEL_SetMouseHandFlag(0);
-            } else {
-              ui::SetUIFlag(UI_SKILLSELECT, UI_SET, 0);
-              SpellSel::SPELLSEL_SetMouseHandFlag(0);
-            }
-          }
-        } else {
-          iVar1 = Cursor::GetItemType();
-          if (iVar1 == 6) {
+      } else if (nY > Inv::ScreenSizeY - 48) {
+        if (nX >= ui::ScreenSizeX / 2 + 23 && nX <= ui::ScreenSizeX / 2 + 145 && nY >= Inv::ScreenSizeY - 39 && nY <= Inv::ScreenSizeY - 10) {
+          if (Cursor::GetItemType() == 6) {
             ui::UI_DropCursorItemOnGround();
-            ClickBelt(pPlayer->pInventory, nMouseX, nMouseY);
+          } else if (Cursor::GetItemType() == 8) {
+            GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, -1);
+          }
+          ClickBelt(pPlayer->pInventory, nX, nY);
+        } else if (nX >= 117 && nX <= 165 && nY <= Inv::ScreenSizeY) {
+          if (Cursor::GetItemType() == 6) {
+            ui::UI_DropCursorItemOnGround();
+          } else if (Cursor::GetItemType() == 8) {
+            GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, -1);
+          }
+          if (ui::GetUIFlag(UI_SKILLSELECT)) {
+            ui::SetUIFlag(UI_SKILLSELECT, UI_RESET, 0);
           } else {
-            iVar1 = Cursor::GetItemType();
-            if (iVar1 == 8) {
-              GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, -1);
-            }
-
-            ClickBelt(pPlayer->pInventory, nMouseX, nMouseY);
+            ui::SetUIFlag(UI_SKILLSELECT, UI_SET, 0);
+          }
+          SpellSel::SPELLSEL_SetMouseHandFlag(1);
+        } else if (nX >= ui::ScreenSizeX - 165 && nX <= ui::ScreenSizeX - 117 && nY <= Inv::ScreenSizeY) {
+          if (Cursor::GetItemType() == 6) {
+            ui::UI_DropCursorItemOnGround();
+          } else if (Cursor::GetItemType() == 8) {
+            GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, -1);
+          }
+          if (ui::GetUIFlag(UI_SKILLSELECT)) {
+            ui::SetUIFlag(UI_SKILLSELECT, UI_RESET, 0);
+          } else {
+            ui::SetUIFlag(UI_SKILLSELECT, UI_SET, 0);
+          }
+          SpellSel::SPELLSEL_SetMouseHandFlag(0);
+        } else if (nX >= ui::ScreenSizeX / 2 - 145 && nX <= ui::ScreenSizeX / 2 - 128 && nY >= Inv::ScreenSizeY - 28 && nY <= Inv::ScreenSizeY - 8) {
+          GAME::Game::SetGlobalAlwaysRun(!GAME::Game::GetGlobalAlwaysRun());
+        } else if (nX >= ui::ScreenSizeX / 2 - 8 && nX <= ui::ScreenSizeX / 2 + 5 && nY >= Inv::ScreenSizeY - 39 && nY <= Inv::ScreenSizeY - 13) {
+          if (ui::GetUIFlag(UI_MINIPANEL)) {
+            ui::SetUIFlag(UI_MINIPANEL, UI_RESET, 0);
+          } else {
+            ui::SetUIFlag(UI_MINIPANEL, UI_TOGGLE, 0);
+          }
+          if (gpPanelMenuButton) {
+            gpPanelMenuButtonState = !gpPanelMenuButtonState;
           }
         }
-
         gpPanelClickedButton = 0;
         gbPanelClickProcessed = 0;
         pMsg->bHandled = 1;
         pMsg->dwResult = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
-        gpPanelMenuButton = 0;
-        gbPanelRunButtonPressed = 0;
-        return;
+      } else {
+        pMsg->bHandled = 0;
       }
-
+    } else {
+      if ((nX >= 117 && nX <= 165 && nY >= Inv::ScreenSizeY - 48 && nY <= Inv::ScreenSizeY)
+        || (nX >= ui::ScreenSizeX - 165 && nX <= ui::ScreenSizeX - 117 && nY >= Inv::ScreenSizeY - 48 && nY <= Inv::ScreenSizeY)) {
+        if (ui::GetUIFlag(UI_SKILLSELECT)) {
+          ui::SetUIFlag(UI_SKILLSELECT, UI_RESET, 0);
+        }
+      }
+      gpPanelClickedButton = 0;
       pMsg->bHandled = 0;
-      gpPanelMenuButton = 0;
-      gbPanelRunButtonPressed = 0;
-      return;
     }
-    if (nMouseX - 0x75U <= 0x30 && nMouseY >= Inv::ScreenSizeY - 0x30 && nMouseY <= Inv::ScreenSizeY || nMouseX >= ui::ScreenSizeX - 0xa5 && nMouseX <= ui::ScreenSizeX - 0x75 && nMouseY >= Inv::ScreenSizeY - 0x30 && nMouseY <= Inv::ScreenSizeY) {
-      bFlag = ui::GetUIFlag(UI_SKILLSELECT);
-      if (bFlag) {
-        ui::SetUIFlag(UI_SKILLSELECT, UI_RESET, 0);
-      }
-    }
-
-    gpPanelClickedButton = 0;
-    pMsg->bHandled = 0;
     gpPanelMenuButton = 0;
     gbPanelRunButtonPressed = 0;
-    return;
 }
 
 void __stdcall PANEL_UpdatePanelFromMode(D2UIMouseMsgStrc * pMsg) {

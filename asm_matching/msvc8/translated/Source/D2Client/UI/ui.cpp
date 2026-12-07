@@ -4853,191 +4853,101 @@ void __stdcall DRAW_MonsterUnderCursorImmunites() {
 }
 
 void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
+    const int32_t nFontId = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
+    const int nClassId = !pUnit ? -1 : pUnit->nClassId;
+    D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    BOOL bDead = 0;
     D2MonStats2Txt* pMonStats2;
-    uint16_t* pwszStr;
-    BOOL bResult;
-    uint32_t nResult;
-    int32_t nHpBarValue;
-    int i;
-    D2MonStatsTxt* pMonStats;
-    int nClassId;
-    uint16_t wMonTypeStrId;
-    uint16_t wszNameBuf[2048];
-    uint16_t wszDescBuf[512];
-    int anViewportBounds[4];
-    uint16_t wszParen[2];
-    int32_t nTextWidth;
-    DWORD nNameColor;
-    nNameColor = 0x454add;
-    int32_t nFontId;
-    nFontId = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-    if (!pUnit) {
-      nClassId = -1;
-    } else {
-      nClassId = pUnit->nClassId;
-      if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-        pMonStats = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
-        goto draw_hover_unit_label;
-      }
+    uint16_t wszNameBuf[0x800];
+    for (int i = 0; i < 0x800; i++) {
+      wszNameBuf[i] = 0;
     }
-
-    pMonStats = 0;
-    draw_hover_unit_label:
-    for (i = 0; i < 0x800; i++) {
-      wszNameBuf[i] = L'\0';
-    }
-    int bIsMercenary = 0;
-    if (!(Fog::BitBuffer::gadwBitMasks[1] & pMonStats->aFlagBytes[1]) && Fog::BitBuffer::gadwBitMasks[7] & pMonStats->aFlagBytes[1] && pMonStats->NameStr) {
-      D2RoomStrc* pRoom;
-      if (!pUnit) {
-        i = -1;
-      } else {
-        i = pUnit->nClassId;
-      }
-
-      pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(i);
+    if (!(Fog::BitBuffer::gadwBitMasks[1] & pMonStats->aFlagBytes[1]) && (Fog::BitBuffer::gadwBitMasks[7] & pMonStats->aFlagBytes[1]) && pMonStats->NameStr) {
+      pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(!pUnit ? -1 : pUnit->nClassId);
       if (pMonStats2) {
-        gnMercenaryHealthBarScreenY -= (uint32_t)pMonStats2->pixHeight;
+        gnMercenaryHealthBarScreenY -= pMonStats2->pixHeight;
       }
-
-      pwszStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszNameBuf, pwszStr);
-      pwszStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszNameBuf, pwszStr);
-      pwszStr = UNIT::CUnit::GetName(pUnit);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszNameBuf, pwszStr);
-      pwszStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszNameBuf, pwszStr);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszNameBuf, UNIT::CUnit::GetName(pUnit));
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
       if (pUnit && pUnit->eAnimMode.ePlayerMode == Kick) {
-        pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-        bResult = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-        if (bResult) {
+        if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
           return;
         }
-
-        bIsMercenary = 1;
-        nResult = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
-        if (!nResult) {
-          pwszStr = D2Lang::StrTable::strtable::GetLocaleString(0x90b);
+        bDead = 1;
+        if (!D2Lang::StrTable::strtable::MISC_GetLanguageCode()) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0x90b));
         } else {
+          uint16_t wszParen[2];
           Fog::File::CONTAINER_InitializeBuffer(wszParen, 2, 2, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-          *(uint16_t*)(char*)&nNameColor = 0x28;
-          D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszParen, (char*)&nNameColor, 2);
+          char szParen[] = "(";
+          D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszParen, szParen, 2);
           D2Lang::Unicode::UNISYS::AppendToBuffer(wszNameBuf, wszParen);
-          pwszStr = D2Lang::StrTable::strtable::GetLocaleString(0x90b);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszNameBuf, pwszStr);
-          nNameColor = (uint32_t)((uint32_t)(uint16_t)*(uint16_t*)((char*)&nNameColor + 2) << 16 | (uint32_t)(uint16_t)0x29);
-          D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszParen, (char*)&nNameColor, 2);
-          pwszStr = wszParen;
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0x90b));
+          strcpy(szParen, ")");
+          D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszParen, szParen, 2);
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszNameBuf, wszParen);
         }
-
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszNameBuf, pwszStr);
-        pwszStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszNameBuf, pwszStr);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
       }
-
-      pwszStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszNameBuf, pwszStr);
-      nHpBarValue = UI_GetMonsterHpBarValue(pUnit);
-      nNameColor = 0;
-      bResult = UNIT::Monster::IsMonsterUnique(pUnit);
-      if (bResult) {
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+      const int32_t nHpBarValue = UI_GetMonsterHpBarValue(pUnit);
+      int nNameColor = 0;
+      if (UNIT::Monster::IsMonsterUnique(pUnit)) {
         nNameColor = 4;
       }
-
-      bResult = UNIT::Monster::IsMonsterChampion(pUnit);
-      if (bResult) {
+      if (UNIT::Monster::IsMonsterChampion(pUnit)) {
         nNameColor = 3;
       }
-      if (bIsMercenary) {
+      if (bDead) {
         nNameColor = 1;
       }
       if (nClassId == 0xf3 || nClassId == 0x14d || nClassId == 0xf2 || nClassId == 0xd3 || nClassId == 0x220 || nClassId == 0x23a || nClassId == 0xe5 || nClassId == 0x2c4 || nClassId == 0x2c3 || nClassId == 0x2c2 || nClassId == 0x2c1 || nClassId == 0x2c5 || nClassId == 0x2c0) {
         nNameColor = 4;
       }
-
-      nResult = DRAW_GetVisibleViewportBounds(anViewportBounds);
-      if (nResult) {
-        nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszNameBuf);
-        D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField(wszNameBuf, (anViewportBounds[0] + anViewportBounds[2] >> 1) - (nTextWidth >> 1), 0x20, nNameColor, 0, nHpBarValue);
-        if (!bIsMercenary) {
-          if (!pUnit) {
-            nClassId = -1;
-          } else {
-            nClassId = pUnit->nClassId;
-          }
-
-          pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
-          wMonTypeStrId = 0;
-          nResult = D2Common::Monsters::MONSTERS::IsDemon(pUnit);
-          if (nResult) {
+      int anViewportBounds[4];
+      if (DRAW_GetVisibleViewportBounds(anViewportBounds)) {
+        const int nX = ((anViewportBounds[2] + anViewportBounds[0]) >> 1) - (D2Win::Src::D2WinFont::DRAW_text0(wszNameBuf) >> 1);
+        D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField(wszNameBuf, nX, 0x20, nNameColor, 0, nHpBarValue);
+        if (!bDead) {
+          D2MonStatsTxt* pMonStatsLine = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(!pUnit ? -1 : pUnit->nClassId);
+          uint16_t wMonTypeStrId = 0;
+          if (D2Common::Monsters::MONSTERS::IsDemon(pUnit)) {
             wMonTypeStrId = 0x275e;
-          } else {
-            bResult = D2Common::Monsters::MONSTERS::MONSTER_IsMonsterUndead(pUnit);
-            if (bResult) {
-              wMonTypeStrId = 0x275d;
-            }
+          } else if (D2Common::Monsters::MONSTERS::MONSTER_IsMonsterUndead(pUnit)) {
+            wMonTypeStrId = 0x275d;
           }
-
-          bResult = UI_GetUniqueMonsterName(pUnit, wMonTypeStrId);
-          if (!bResult) {
+          if (!UI_GetUniqueMonsterName(pUnit, wMonTypeStrId)) {
             if (wMonTypeStrId) {
+              uint16_t wszDescBuf[0x200];
               Fog::File::CONTAINER_InitializeBuffer(wszDescBuf, 2, 0x200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-              pwszStr = D2Lang::StrTable::strtable::GetLocaleString(wMonTypeStrId);
-              D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszDescBuf, pwszStr);
-              pwszStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(wszDescBuf, pwszStr);
-              if (pMonStats->DescStr != 0x1506) {
-                pwszStr = D2Lang::StrTable::strtable::GetLocaleString(pMonStats->DescStr);
-                D2Lang::Unicode::UNISYS::AppendToBuffer(wszDescBuf, pwszStr);
+              D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszDescBuf, D2Lang::StrTable::strtable::GetLocaleString(wMonTypeStrId));
+              D2Lang::Unicode::UNISYS::AppendToBuffer(wszDescBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+              if (pMonStatsLine->DescStr != 0x1506) {
+                D2Lang::Unicode::UNISYS::AppendToBuffer(wszDescBuf, D2Lang::StrTable::strtable::GetLocaleString(pMonStatsLine->DescStr));
               }
-
               UI_StoreGlobalUIText(wszDescBuf, nNameColor);
-              UI_BuildUberBossImmunityString(pUnit);
-              D2Win::Src::D2WinFont::SetAndReturnLastFont(nFontId);
-              return;
-            }
-            if (pMonStats->DescStr != 0x1506) {
-              pwszStr = D2Lang::StrTable::strtable::GetLocaleString(pMonStats->DescStr);
-              UI_StoreGlobalUIText(pwszStr, nNameColor);
+            } else if (pMonStatsLine->DescStr != 0x1506) {
+              UI_StoreGlobalUIText(D2Lang::StrTable::strtable::GetLocaleString(pMonStatsLine->DescStr), nNameColor);
             }
           }
-
           UI_BuildUberBossImmunityString(pUnit);
-          D2Win::Src::D2WinFont::SetAndReturnLastFont(nFontId);
-          return;
+        } else {
+          gnMonsterHealthBarValue[0] = 0;
         }
-
-        gnMonsterHealthBarValue[0] = 0;
-        D2Win::Src::D2WinFont::SetAndReturnLastFont(nFontId);
-        return;
       }
     } else {
       gnMonsterHealthBarValue[0] = 0;
-      bResult = npcmenu::GetInteractedUnitGuid(&bIsMercenary);
-      if (!bResult) {
-        nResult = Text::TEXT_IsScrollingTextActive();
-        if (!nResult) {
-          if (!pUnit) {
-            nClassId = -1;
-          } else {
-            nClassId = pUnit->nClassId;
-          }
-
-          pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nClassId);
-          if (pMonStats2) {
-            gnMercenaryHealthBarScreenY -= (uint32_t)pMonStats2->pixHeight;
-          }
-
-          nTextWidth = 1;
-          nHpBarValue = 0;
-          nClassId = gnMercenaryHealthBarScreenY;
-          pwszStr = UNIT::CUnit::GetName(pUnit);
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszStr, nHealthBarScreenX, nClassId, nHpBarValue, nTextWidth);
+      int nInteractGuid;
+      if (!npcmenu::GetInteractedUnitGuid(&nInteractGuid) && !Text::TEXT_IsScrollingTextActive()) {
+        pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(!pUnit ? -1 : pUnit->nClassId);
+        if (pMonStats2) {
+          gnMercenaryHealthBarScreenY -= pMonStats2->pixHeight;
         }
+        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(UNIT::CUnit::GetName(pUnit), nHealthBarScreenX, gnMercenaryHealthBarScreenY, 0, 1);
       }
     }
-
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nFontId);
 }
 
@@ -6143,6 +6053,24 @@ static void __stdcall UI_ReadLineFromShortArray(short * pnDest, int32_t nMaxChar
     }
 }
 
+static inline int UI_GetConfigListTop() {
+    return (WindowSizeY - 0x1a4) / 2;
+}
+
+// The key-binding list's row count, the rows it shows and the scroll track's cell count. The
+// binary keeps the list-top arithmetic these expand to instead of folding it to a constant.
+static inline int UI_GetConfigListRows() {
+    return ((UI_GetConfigListTop() + 0x16c) - (UI_GetConfigListTop() + 0x28)) / 0x12;
+}
+
+static inline int UI_GetConfigVisibleLines() {
+    return UI_GetConfigListRows() - 3;
+}
+
+static inline int UI_GetConfigTrackCels() {
+    return (UI_GetConfigListRows() * 0x12 - 0x4e) / 0xc + 1;
+}
+
 void __stdcall UI_InitializeStatDescriptionPointers() {
     // Static local variables (originally global data)
     static D2ConfigControlDescStrc gaConfigControlBindingsExpansion[62] = {
@@ -6458,19 +6386,17 @@ void __stdcall UI_InitializeStatDescriptionPointers() {
     }
 }; D2_STATIC_GUARD(gaConfigControlBindingsExpansion, "D2Client::UI::ui::UI_InitializeStatDescriptionPointers::gaConfigControlBindingsExpansion");
 
-    BOOL bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
-    if (bIsExpansion) {
+    if (GAME::Game::CLIENT_CheckExpansion()) {
       gpStatDescriptorTable = gaConfigControlBindingsExpansion;
       gnUICtrlConfigTotalRows = 0x3e;
-      gnUICtrlConfigColumnWidth = 0x2f;
-      gnUICtrlConfigScrollMaxLines = 5;
-      return;
+      gnUICtrlConfigScrollMaxLines = UI_GetConfigTrackCels() * UI_GetConfigVisibleLines() / gnUICtrlConfigTotalRows;
+      gnUICtrlConfigColumnWidth = gnUICtrlConfigTotalRows - UI_GetConfigVisibleLines();
+    } else {
+      gpStatDescriptorTable = gaConfigControlBindings;
+      gnUICtrlConfigTotalRows = 0x33;
+      gnUICtrlConfigScrollMaxLines = UI_GetConfigTrackCels() * UI_GetConfigVisibleLines() / gnUICtrlConfigTotalRows;
+      gnUICtrlConfigColumnWidth = gnUICtrlConfigTotalRows - UI_GetConfigVisibleLines();
     }
-
-    gpStatDescriptorTable = gaConfigControlBindings;
-    gnUICtrlConfigTotalRows = 0x33;
-    gnUICtrlConfigColumnWidth = 0x24;
-    gnUICtrlConfigScrollMaxLines = 6;
 }
 
 // Control-configuration panel geometry: the list box, its scroll track and the visible line count.
@@ -6660,10 +6586,6 @@ static inline int UI_GetConfigPanelLeft() {
 
 static inline int UI_GetConfigPanelRight() {
     return UI_GetConfigPanelLeft() + (ScreenSizeX - UI_GetConfigPanelLeft() * 2);
-}
-
-static inline int UI_GetConfigListTop() {
-    return (WindowSizeY - 0x1a4) / 2;
 }
 
 // 1.14d mac: 000cd820
