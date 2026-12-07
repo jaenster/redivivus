@@ -9328,6 +9328,7 @@ void StaticInit_gpInvRecipeScrollImage() {
 static void * keep_00483c20 = (0 ? (IsInTransmogrifyBoxScreenRange(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00486640 = (0 ? (INV_FormatCharmDesc(*(uint16_t * *)0), (void *)0) : (void *)0);
 static void * keep_00487ba0 = (0 ? (INV_HandleShopAction(*(DWORD *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0, *(DWORD *)0, *(DWORD *)0, *(DWORD *)0, *(DWORD *)0), (void *)0) : (void *)0);
+static void * keep_0048b640 = (0 ? (Unreferenced_0048b640(), (void *)0) : (void *)0);
 static void * keep_00487da0 = (0 ? (INV_SetNpcButtonRepairAll(*(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00487de0 = (0 ? (INV_SetNpcButtonRepair(*(int32_t *)0), (void *)0) : (void *)0);
 
