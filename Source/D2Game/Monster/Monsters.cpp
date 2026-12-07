@@ -150,6 +150,7 @@
 #include "Source/D2Game/Quests/Quests/Quest40.h"
 #include "Source/D2Game/Skills/SkillSor.h"
 #include "Source/Fog/Src/Safesock.h"
+#include "Source/D2Headers/D2MinMax.h"
 
 #ifndef min
 #define min(a, b) (((a) < (b)) ? (a) : (b))
@@ -3087,10 +3088,7 @@ void __fastcall UMOD_SetLevelAndAttackRating(::SGAMEDATA * pGame, D2UnitStrc * p
       }
     }
 
-    int nToHit = nMonLevel + 50;
-    if (nToHit >= 90) {
-      nToHit = 90;
-    }
+    const int nToHit = D2_MIN(nMonLevel + 50, 90);
 
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_level, nMonLevel, 0);
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_tohit, nToHit, 0);
@@ -3111,11 +3109,7 @@ void __fastcall UMOD_SetLevelAndAttackRating(::SGAMEDATA * pGame, D2UnitStrc * p
       case 0x147:
       case 0x148:
         {
-          int nMinDamage = (nMonLevel >> 1) + 1;
-          if (nMonLevel < nMinDamage) {
-            nMinDamage = nMonLevel;
-          }
-
+          const int nMinDamage = D2_MIN(nMonLevel, (nMonLevel >> 1) + 1);
           D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_mindamage, nMinDamage, 0);
           D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_maxdamage, nMonLevel, 0);
           break;
