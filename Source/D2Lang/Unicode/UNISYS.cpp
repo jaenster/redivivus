@@ -183,76 +183,51 @@ uint16_t * __fastcall STRING_CopyWideString(uint16_t * wDestination, uint16_t * 
 }
 
 uint16_t * __fastcall UNICODE_FindSubstringNoCase(uint16_t * pwszHaystack, uint16_t * pwszNeedle) {
-    uint16_t wNeedleMapped;
-    uint16_t wNeedleMapped2;
-    int nMatchOffset;
-    uint16_t wHayMapped;
     if (!pwszHaystack || !pwszNeedle) {
       return nullptr;
     }
 
-    uint16_t wHayCur = *pwszHaystack;
-    uint16_t* pNeedleCur = (uint16_t*)pwszNeedle;
+    UnicodeChar wHayChar = *pwszHaystack;
+    int nMatchOffset;
     while (true) {
-      uint16_t wNeedleCur;
-      wNeedleCur = *pNeedleCur;
-      while (true) {
-        wHayMapped = wHayCur;
-        if ((uint16_t)wHayCur < 0x100) {
-          wHayMapped = CharacterLookupTable[(uint16_t)wHayCur];
-        }
-
-        wNeedleMapped = wNeedleCur;
-        if ((uint16_t)wNeedleCur < 0x100) {
-          wNeedleMapped = CharacterLookupTable[(uint16_t)wNeedleCur];
-        }
-        if (wHayMapped == wNeedleMapped) {
-          break;
-        }
-
-        wHayCur = pwszHaystack[1];
-        pwszHaystack++;
-        if (wHayCur == L'\0') {
+      UnicodeChar wFirst = *pwszNeedle;
+      while (wHayChar.toUpper().wChar != wFirst.toUpper().wChar) {
+        wHayChar = *++pwszHaystack;
+        if (!wHayChar.wChar) {
           return nullptr;
         }
       }
 
       nMatchOffset = 0;
       while (true) {
-        wNeedleCur = *pwszHaystack;
-        wHayMapped = *pNeedleCur;
-        wNeedleMapped = wNeedleCur;
-        if ((uint16_t)wNeedleCur < 0x100) {
-          wNeedleMapped = CharacterLookupTable[(uint16_t)wNeedleCur];
-        }
-
-        wNeedleMapped2 = wHayMapped;
-        if ((uint16_t)wHayMapped < 0x100) {
-          wNeedleMapped2 = CharacterLookupTable[(uint16_t)wHayMapped];
-        }
-        if (wNeedleMapped != wNeedleMapped2 || wNeedleCur == L'\0') {
+        uint16_t wHay = *pwszHaystack;
+        uint16_t wNeedle = *pwszNeedle;
+        if (UnicodeChar(wHay).toUpper().wChar != UnicodeChar(wNeedle).toUpper().wChar || !wHay) {
           break;
         }
-        if (wHayMapped == L'\0') {
-          return pwszHaystack - nMatchOffset;
+
+        if (!wNeedle) {
+          goto found;
         }
 
-        pNeedleCur++;
+        pwszNeedle++;
         pwszHaystack++;
         nMatchOffset++;
       }
 
-      if (*pNeedleCur == L'\0') {
+      if (!*pwszNeedle) {
         break;
       }
-      if (*pwszHaystack == L'\0') {
+
+      if (!*pwszHaystack) {
         return nullptr;
       }
 
       pwszHaystack += 1 - nMatchOffset;
-      pNeedleCur += -nMatchOffset;
+      pwszNeedle -= nMatchOffset;
     }
 
+found:
     return pwszHaystack - nMatchOffset;
 }
 
