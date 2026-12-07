@@ -1520,7 +1520,9 @@ static int32_t GetDiminishedStat(D2UnitStrc * pUnit, int32_t nIndex) {
 }
 
 // 1.14d mac: 00190750
-D2_INLINE void __stdcall SetAnimationSpeed(D2UnitStrc * pUnit, int32_t nSpeed) {
+// Forced inline: UpdateAnimSpeed expands it at every site on both builds (the Mac calls it only from other
+// modules), under more dominating conditions than plain /Ob1 inline expands a two-branch clamp at.
+D2_FORCEINLINE_EXPORTED void __stdcall SetAnimationSpeed(D2UnitStrc * pUnit, int32_t nSpeed) {
     uint32_t nClampedSpeed = nSpeed <= 0 ? 0 : nSpeed;
     pUnit->nAnimSpeed = (int)nClampedSpeed < 0x7fff ? nClampedSpeed : 0x7fff;
 }
@@ -3779,14 +3781,8 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
         nFrameTime = pAnimData->nAnimSpeed;
       }
 
-      int32_t nSpeed = nRate * nFrameTime / 100;
-      nSpeed = nSpeed > 0 ? nSpeed : 0;
-      if (nSpeed >= 0x7fff) {
-        nSpeed = 0x7fff;
-      }
-
-      pUnit->nSeqAnimSpeed = (short)nSpeed;
-      pUnit->nAnimSpeed = (short)nSpeed;
+      SetAnimationSpeed(pUnit, nRate * nFrameTime / 100);
+      pUnit->nSeqAnimSpeed = pUnit->nAnimSpeed;
       return;
     }
 
