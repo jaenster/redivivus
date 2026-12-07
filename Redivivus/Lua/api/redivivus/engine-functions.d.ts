@@ -9040,7 +9040,7 @@ export interface NS_D2Game_ITEMS_ItemMode<T extends Tier> {
     readonly "ITEMMODE_RemoveItemFromBelt": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pBeltItem: U<T> | undefined) => void>;
     readonly "ITEMMODE_RemoveItemIfOnCursor": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined, pItem: U<T> | undefined) => number>;
     readonly "ITEMMODE_RemoveItemStates": EngineFunction<(this: void, pOwner: U<T> | undefined, pItem: U<T> | undefined) => void>;
-    readonly "ITEMMODE_RemoveItemsFromCube": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
+    readonly "ITEMMODE_RemoveItemsFromCube": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pCube: U<T> | undefined, pPlayer: U<T> | undefined) => void>;
     readonly "ITEMMODE_RemoveItemsFromCube_HaltTail": EngineFunction<(this: void, nLine: number) => void>;
     readonly "ITEMMODE_ReplenishItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pItem: U<T> | undefined) => void>;
     readonly "ITEMMODE_ReplenishItemStat": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pItem: U<T> | undefined, eRateStat: number, eValueStat: number, nMaxValue: number) => number>;
