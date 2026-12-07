@@ -80,6 +80,7 @@
 #include "Source/Fog/BitBuffer.h"
 #include "Source/Fog/D2PoolManagerStrc.h"
 #include "Source/Fog/Memory.h"
+#include "Source/Fog/Memory.inline.h"
 #include "Source/Fog/Save.h"
 #include "Source/Fog/Src/ErrorManager.h"
 #include "Source/Storm/Storm.h"
@@ -2317,23 +2318,7 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
         for (int i = 0; i < 16; i++) {
           uint8_t nComponent = pComponents[i];
           int nComponentCount = D2Common::DATATBLS::OverlayTbls::GetComponentsData(pUnit, i);
-          int nBits;
-          if (nComponentCount < 3) {
-            nBits = 1;
-          } else {
-            uint32_t nMaxValue = nComponentCount - 1;
-            if (!nMaxValue) {
-              nBits = 0;
-            } else {
-              int nHighBit = 31;
-              while (!(nMaxValue >> nHighBit)) {
-                nHighBit--;
-              }
-
-              nBits = nHighBit + 1;
-            }
-          }
-
+          uint32_t nBits = nComponentCount < 3 ? 1 : Fog::Memory::BitLength(nComponentCount - 1);
           Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, nComponent, nBits);
         }
       }
