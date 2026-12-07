@@ -61,7 +61,7 @@ static ::D2WinTextBox * gpaCharSelectDisplay = 0; D2_STATIC_GUARD(gpaCharSelectD
 static D2ControlStrc * gpCtlCharSelectGameTypeBtn = 0; D2_STATIC_GUARD(gpCtlCharSelectGameTypeBtn, "gpCtlCharSelectGameTypeBtn");
 static char gszLocalSaveFilenameBuffer[256] = {}; D2_STATIC_GUARD(gszLocalSaveFilenameBuffer, "gszLocalSaveFilenameBuffer");
 static D2ControlStrc * gpCtlCharSelDeleteButton = 0; D2_STATIC_GUARD(gpCtlCharSelDeleteButton, "gpCtlCharSelDeleteButton");
-uint32_t gnCharSelSelectedIndex = 0; D2_GLOBAL_GUARD(gnCharSelSelectedIndex, "gnCharSelSelectedIndex");
+static uint32_t gnCharSelSelectedIndex = 0; D2_STATIC_GUARD(gnCharSelSelectedIndex, "gnCharSelSelectedIndex");
 static ::D2WinTextBox * gpCharSelExpansionToggle = 0; D2_STATIC_GUARD(gpCharSelExpansionToggle, "gpCharSelExpansionToggle");
 static D2ControlStrc * gnCharSelImageOffset = 0; D2_STATIC_GUARD(gnCharSelImageOffset, "gnCharSelImageOffset");
 static ::D2WinImage * gpControlCharSelImage = 0; D2_STATIC_GUARD(gpControlCharSelImage, "gpControlCharSelImage");
@@ -84,7 +84,7 @@ static uint32_t gbCharSelScreenWaitTimeout = 0; D2_STATIC_GUARD(gbCharSelScreenW
 static uint32_t gbCharSelArrowsHidden = 0; D2_STATIC_GUARD(gbCharSelArrowsHidden, "gbCharSelArrowsHidden");
 static D2CharSelStrc * gpCharSelPendingEntry = 0; D2_STATIC_GUARD(gpCharSelPendingEntry, "gpCharSelPendingEntry");
 namespace D2Launch::CharSel {
-int TotalCurrentChars = 0; D2_GLOBAL_GUARD(TotalCurrentChars, "D2Launch::CharSel::TotalCurrentChars");
+static int TotalCurrentChars = 0; D2_STATIC_GUARD(TotalCurrentChars, "D2Launch::CharSel::TotalCurrentChars");
 } // namespace D2Launch::CharSel
 static int32_t g_nCharSelNavigationIndex = 0; D2_STATIC_GUARD(g_nCharSelNavigationIndex, "g_nCharSelNavigationIndex");
 static uint32_t gpCharSelScrollbar = 0; D2_STATIC_GUARD(gpCharSelScrollbar, "gpCharSelScrollbar");

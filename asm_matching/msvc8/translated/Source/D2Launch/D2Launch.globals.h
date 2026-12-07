@@ -25,7 +25,6 @@ struct D2WinTextBox;
 namespace D2Launch { namespace CharSel {
 extern char * gaFrontEndPaletteFiles[4];
 extern ::D2WinTextBox * gpWinTextBoxRealmSelect;
-extern int TotalCurrentChars;
 }} // namespace D2Launch::CharSel
 namespace D2Launch { namespace Launcher {
 extern D2BNetClientCallbacksStrc * gpBNetCallbacks;

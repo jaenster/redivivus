@@ -2248,6 +2248,14 @@ extern "C" void D2CONTROL_Start(void) {
 }
 
 
+// Entries in the character select list. TotalCurrentChars, which counts the same list, is
+// file-static in CharSel.cpp, so the list is counted here.
+static unsigned D2CONTROL_CountCharSelEntries(void) {
+    unsigned nCount = 0;
+    for (D2CharSelStrc* pChar = D2Launch::CharSel::D2CharSelStrcFirst; pChar; pChar = pChar->pNext) nCount++;
+    return nCount;
+}
+
 // One step of the `enter` sequence per frame. Each call returns to the game so the
 // frames the previous step needs actually run - the character list is populated by
 // the normal out-of-game loop, not by the call that starts it.
@@ -2272,7 +2280,7 @@ static void D2CONTROL_StepEnter(void) {
 
     case 2:
         // The saves are enumerated over the following frames, not synchronously.
-        if (D2Launch::CharSel::TotalCurrentChars == 0) {
+        if (!D2Launch::CharSel::D2CharSelStrcFirst) {
             if (--g_enterWait > 0) return;
             lstrcpynA(g_enterNote, "no characters found", sizeof(g_enterNote));
             InterlockedExchange(&g_enterStep, -1);
@@ -2606,7 +2614,7 @@ extern "C" void D2CONTROL_Pump(void) {
         "\"player\":\"0x%X\",\"ingame\":%d,\"enter\":%ld,\"chars\":%u,\"lvl\":%d,\"act\":%d,\"loaded\":%d,\"note\":\"%s\"}",
         frame, (unsigned)(UINT_PTR)hWnd, (int)D2Client::ClientModeInGame::gdwAppMode,
         (unsigned)(UINT_PTR)D2Client::UNIT::CUnit::pPlayerUnit, D2Client::UNIT::CUnit::pPlayerUnit ? 1 : 0,
-        g_enterStep, (unsigned)D2Launch::CharSel::TotalCurrentChars,
+        g_enterStep, D2CONTROL_CountCharSelEntries(),
         nPlayerLevelId, nPlayerAct, (int)D2Client::GAME::Game::ServerLoadingComplete, g_enterNote);
     LeaveCriticalSection(&g_cs);
 
