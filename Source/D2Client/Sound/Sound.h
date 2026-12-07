@@ -63,15 +63,21 @@ struct IDirectSound3DBufferVtbl;
 struct IKsPropertySetVtbl;
 
 // Data types
+#ifndef D2_DEFINED_D2SoundPositionStrc
+#define D2_DEFINED_D2SoundPositionStrc
+struct D2SoundPositionStrc {
+    /* 0x00 */ float fX;
+    /* 0x04 */ float fY;
+    /* 0x08 */ float fZ;
+};
+#endif // D2_DEFINED_D2SoundPositionStrc
 #ifndef D2_DEFINED_D2ClientSoundChannelStrc
 #define D2_DEFINED_D2ClientSoundChannelStrc
 struct D2ClientSoundChannelStrc {
     /* 0x00 */ struct D2SoundSmpStrc * pSoundSmp; // sample instance
     /* 0x04 */ int32_t nChannelType; // 0/1/2/6 speaker-config channel type
     /* 0x08 */ struct D2SoundChannelStrc * pActiveSound; // active sound request; +4 sound id, +0x2c/+0x30 state, +0x34 priority, +0x41 stream progress
-    /* 0x0C */ float dwLastPosX;
-    /* 0x10 */ float dwLastPosY;
-    /* 0x14 */ float dwLastPosZ;
+    /* 0x0C */ struct D2SoundPositionStrc sLastPosition; // position the mix was last computed for
     /* 0x18 */ int32_t nLastVolume;
     /* 0x1C */ float dwLastEaxObstruction;
 };
@@ -91,9 +97,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SoundChannelStrc {
     /* 0x00 */ int * pListNode; // linked-list node ptr (dereferenced as *pChannel = channel data)
     /* 0x04 */ int nSoundId; // eD2Sounds id
     /* 0x08 */ int nChannelHandle; // sound system channel handle
-    /* 0x0C */ float fPosX; // 3D position X
-    /* 0x10 */ float fPosY; // 3D position Y
-    /* 0x14 */ float fPosZ; // 3D position Z
+    /* 0x0C */ struct D2SoundPositionStrc sPosition; // 3D position
     /* 0x18 */ float fPanResult; // calculated pan/hypotenuse
     /* 0x1C */ int nPriority; // channel priority (set by SOUND_SetChannelPriority)
     /* 0x20 */ float fUnitDistance; // unit distance (pChannel[8])

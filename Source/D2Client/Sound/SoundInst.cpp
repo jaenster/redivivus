@@ -312,7 +312,7 @@ D2_INLINE float __thiscall SOUND_CalculateUnitDistance(int32_t pThis, D2UnitStrc
 
 static void SOUND_Calculate3DPosition(D2SoundChannelStrc * pChannel, float * pfPosition) {
     if (pChannel && pfPosition) {
-      memcpy(&pChannel->fPosX, pfPosition, offsetof(D2SoundChannelStrc, fPanResult) - offsetof(D2SoundChannelStrc, fPosX));
+      memcpy(&pChannel->sPosition, pfPosition, sizeof(pChannel->sPosition));
       float fPanX = SOUND_CalculatePanning(pfPosition[0], -2000.0, 2000.0);
       float fPanY = SOUND_CalculatePanning(pfPosition[1], -2000.0, 2000.0);
       pChannel->fPanResult = _Utils::CalculateHypotenusePowered(fPanX, fPanY);
@@ -874,7 +874,7 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
             nListKey = pChannel->pUnitList->nItemKey;
           }
 
-          const BOOL bHasPosition = pChannel->fPosX != 0.0f || pChannel->fPosY != 0.0f || pChannel->fPosZ != 0.0f;
+          const BOOL bHasPosition = pChannel->sPosition.fX != 0.0f || pChannel->sPosition.fY != 0.0f || pChannel->sPosition.fZ != 0.0f;
           if (pSoundsTxt->Defer_Inst || pSoundsTxt->Stop_Inst) {
             pRival = SOUND_SetChannelProperties(pSoundsTxt->nGroupStartIndex, nListKey, pChannel);
           }
