@@ -467,6 +467,7 @@ Source/D2Common/Inventory/Inventory	D2Common::INVENTORY::Inventory::GetItemInvNo
 Source/D2Common/Inventory/Inventory	D2Common::INVENTORY::Inventory::INVENTORY_CanItemBePlacedAtPosInline	24 insns
 Source/D2Common/Inventory/Inventory	D2Common::INVENTORY::Inventory::GetItemDataInline	8 insns
 Source/D2Common/Items/ItemMods	D2Common::Skills::TXT_Skills_GetLineInline	10 insns
+Source/D2Common/Items/ItemMods	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Common/Items/ItemMods	D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline	10 insns
 Source/D2Common/Items/ItemMods	D2Common::ITEMS::Items::ITEMS_GetItemStatCostTxtInline	10 insns
 Source/D2Common/Items/ItemMods	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
@@ -1161,6 +1162,7 @@ Source/D2Game/Unit/sunitproxy	D2_StormNextLink	12 insns
 Source/D2Game/Unit/sunitproxy	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Game/Unit/sunitproxy	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
 Source/D2Game/Unit/sunitproxy	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
+Source/D2Gdi/Renderer/Windowed	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_AbsDelta	7 insns
 Source/D2Gdi/Renderer/Windowed	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_RemapSmackerRow	15 insns
 Source/D2Glide/Renderer/Glide	D2GfxLightStrc::operator?B	2 insns
 Source/D2Glide/Renderer/Glide	D2Glide::Renderer::Glide::RENDERER_GLIDE_LoadLibrarySymbols_HaltTail	12 insns
@@ -1168,6 +1170,7 @@ Source/D2Glide/Renderer/Glide	D2Glide::Renderer::Glide::RENDERER_GLIDE_SetGround
 Source/D2Glide/Renderer/Glide	UD2GfxLightStrc::$d2_bits_of::operator?	2 insns
 Source/D2Glide/Src/glSmack	D2Glide::Renderer::Glide::GLSMACK_PackRgb565	14 insns
 Source/D2Glide/Src/glSubtileCache	D2Glide::glSubtileCache::GLSUBTILE_RemoveNodeFromHeadInline	22 insns
+Source/D2Hell/D2HellRoot	operator?_U	7 insns
 Source/D2Hell/D2HellRoot	D2Hell::D2FILE_ReadFile_HaltTail	11 insns
 Source/D2Hell/D2HellRoot	D2Hell::D2FILE_OpenAndReadFile	35 insns
 Source/D2Hell/D2HellRoot	D2Hell::FAULT_TerminateCurrentProcess	5 insns
@@ -1301,6 +1304,7 @@ Source/Storm/Source/SFile	Storm::Source::SFile::STORMLIST_Head	7 insns
 Source/Storm/Source/SFile	Storm::Source::SFile::StormLinkNext	7 insns
 Source/Storm/Source/SFile	Storm::Source::SFile::StormListIsEmpty	11 insns
 Source/Storm/Source/SFile	Storm::Source::SFile::SFILE_OpenDiskFile	52 insns
+Source/Storm/Source/SFile	Storm::Source::SFile::SFILE_GetPrevRequest	9 insns
 Source/Storm/Source/SFile	TSLinkedNode<>::operator?3	10 insns
 Source/Storm/Source/SFile	TSLinkedNode<>::operator?3	10 insns
 Source/Storm/Source/SFile	STORMLINK_Unlink	20 insns

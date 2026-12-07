@@ -738,7 +738,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0041a110	0041a2b7	Storm::Source::SFile::SFileDestroy	Source/Storm/Source/SFile	sourcemap	124	124	0	1.000	MATCH	20 refs unverified	412	0
 0041a2c0	0041a300	Storm::Source::SFile::SFILE_DeleteAsyncRequestGetNext	Source/Storm/Source/SFile	sourcemap	28	28	0	0.964	MATCH	1 refs unverified	64	0
 0041a300	0041a442	Storm::Source::SFile::SFILE_CancelRequest	Source/Storm/Source/SFile	sourcemap	112	112	0	0.982	MATCH	9 refs unverified	322	0
-0041a450	0041a54f	Storm::Source::SFile::SFILE_CheckRequests	Source/Storm/Source/SFile	sourcemap	92	85	0	0.508	OUR-7		151	75
+0041a450	0041a54f	Storm::Source::SFile::SFILE_CheckRequests	Source/Storm/Source/SFile	sourcemap	92	92	0	1.000	MATCH	2 refs unverified	255	0
 0041a550	0041a876	Storm::Source::SFile::SFILE_CdThreadProc	Source/Storm/Source/SFile	sourcemap	246	246	0	1.000	MATCH	26 refs unverified	803	0
 0041a880	0041a8c3	Storm::Source::SFile::SFILE_CreateCdThread	Source/Storm/Source/SFile	sourcemap	20	20	0	1.000	MATCH	4 refs unverified	67	0
 0041a8d0	0041a8ed	Storm::Source::SFile::Unreferenced_0041a8d0	Source/Storm/Source/SFile	sourcemap	12	12	0	1.000	MATCH	2 refs unverified	29	0
@@ -2424,7 +2424,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004549f0	00454a6e	D2Client::UI::ui::DRAW_CenteredText	Source/D2Client/UI/ui	sourcemap	43	43	0	1.000	MATCH		126	0
 00454a70	00454acf	D2Client::UI::ui::DRAW_MonsterUnderCursorImmunites	Source/D2Client/UI/ui	sourcemap	31	31	0	1.000	MATCH	6 refs unverified	95	0
 00454ad0	00454f26	D2Client::UI::ui::DRAW_MonsterHealthBar	Source/D2Client/UI/ui	sourcemap	308	308	0	1.000	MATCH	9 refs unverified	1110	0
-00454f30	004554a8	D2Client::UI::ui::DRAW_UnitUnderMouse	Source/D2Client/UI/ui	sourcemap	421	422	0	0.989	OUR+1	1 table entries differ	1342	26
+00454f30	004554a8	D2Client::UI::ui::DRAW_UnitUnderMouse	Source/D2Client/UI/ui	sourcemap	421	422	0	0.992	OUR+1	1 table entries differ	1345	26
 004554b0	0045550d	D2Client::UI::ui::DRAW_UnitUModsUnderCursor	Source/D2Client/UI/ui	sourcemap	35	35	0	1.000	MATCH	2 refs unverified	93	0
 00455510	00455711	D2Client::UI::ui::DRAW_Overlay_EnteringAreaX	Source/D2Client/UI/ui	sourcemap	155	155	0	0.994	MATCH	26 refs unverified	513	0
 00455720	00455ad8	D2Client::UI::ui::SetUiFlagInit	Source/D2Client/UI/ui	sourcemap	237	237	0	1.000	MATCH	35 refs unverified	797	0
@@ -3712,7 +3712,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00483310	00483335	D2Client::INV_ResetItemDescFlags	Source/D2Client/Sound/SoundHdr	sourcemap	8	8	0	1.000	MATCH	4 refs unverified	37	0
 00483340	00483348	D2Client::INV_SetItemDescHighlight	Source/D2Client/Sound/SoundHdr	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	8	0
 00483350	00483356	D2Client::INV_GetItemDescDirtyFlag	Source/D2Client/Sound/SoundHdr	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00483360	004833da	D2Common::DATATBLS::DataTbls::D2ApplyPercent	Source/D2Client/UI/Inv	sourcemap	63	63	53	0.841	INSN_COUNT_MATCH	2 refs differ	104	0
+00483360	004833da	D2Common::DATATBLS::DataTbls::D2ApplyPercent	Source/D2Client/UI/Inv	sourcemap	63	63	0	1.000	MATCH		122	0
 004833e0	00483404	D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLine	Source/D2Client/Skills/SkillsBar	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	36	0
 00483410	00483434	D2Common::DATATBLS::ItemTbls::GetSetsLine	Source/D2Client/UI/Inv	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	36	0
 00483440	00483464	D2Common::DATATBLS::ItemTbls::GetSetItemsLine	Source/D2Client/UI/Inv	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	36	0
@@ -3779,7 +3779,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00486ef0	00486ff9	D2Client::UI::Inv::INV_HandleInventoryRightClick	Source/D2Client/UI/Inv	sourcemap	80	80	0	1.000	MATCH	14 refs unverified	265	0
 00487000	0048722a	D2Client::UI::Inv::INV_UpdateItemUnderCursor	Source/D2Client/UI/Inv	sourcemap	197	197	0	1.000	MATCH	16 refs unverified	554	0
 00487230	00487391	D2Client::UI::Inv::INV_UpdateBodySlotUnderCursor	Source/D2Client/UI/Inv	sourcemap	122	122	0	1.000	MATCH	22 refs unverified	353	0
-004873a0	0048773d	D2Client::UI::Inv::INV_HandleMouseMove	Source/D2Client/UI/Inv	sourcemap	290	290	6	0.997	INSN_COUNT_MATCH	54 refs unverified	924	0
+004873a0	0048773d	D2Client::UI::Inv::INV_HandleMouseMove	Source/D2Client/UI/Inv	sourcemap	290	290	0	1.000	MATCH	54 refs unverified	925	0
 00487740	00487981	D2Client::UI::Inv::ClickItemRight	Source/D2Client/UI/Inv	sourcemap	200	200	0	1.000	MATCH	14 refs unverified	577	0
 00487990	004879c8	D2Client::UI::Inv::INV_ResetHoverAndContextState	Source/D2Client/UI/Inv	sourcemap	13	13	0	1.000	MATCH	10 refs unverified	56	0
 004879d0	00487a10	D2Client::UI::Inv::INV_ClearItemDescription	Source/D2Client/UI/Inv	sourcemap	15	15	0	1.000	MATCH	11 refs unverified	64	0
@@ -3862,7 +3862,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0048a600	0048a62c	D2Client::UI::Inv::INV_FreeItemGfxCache	Source/D2Client/UI/Inv	sourcemap	12	12	0	1.000	MATCH	5 refs unverified	44	0
 0048a630	0048a674	D2Client::UI::Inv::INV_HandleGambleMessage	Source/D2Client/UI/Inv	sourcemap	19	19	0	1.000	MATCH	1 refs unverified	68	0
 0048a680	0048a68b	D2Client::UI::Inv::INV_ResetOverlayFlag	Source/D2Client/UI/Inv	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
-0048a690	0048a69c	D2Client::UI::Panel::INV_HasItemToDescribe	Source/D2Client/UI/Panel	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	12	0
+0048a690	0048a69c	D2Client::UI::Panel::INV_HasItemToDescribe	Source/D2Client/UI/Inv	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	12	0
 0048a6a0	0048a6da	D2Client::UI::Inv::INV_ResetShopState	Source/D2Client/UI/Inv	sourcemap	18	18	0	1.000	MATCH	4 refs unverified	58	0
 0048a6e0	0048a6eb	D2Client::UI::Inv::INV_SetItemDescPending	Source/D2Client/UI/Inv	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
 0048a6f0	0048a6fb	D2Client::UI::Inv::INV_ClearItemDescPending	Source/D2Client/UI/Inv	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
@@ -3897,7 +3897,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00490780	00490b9c	D2Client::UI::Inv::EQUIP_ItemRight	Source/D2Client/UI/Inv	sourcemap	342	342	0	1.000	MATCH	10 refs unverified	1020	0
 00490ba0	00490fbc	D2Client::UI::Inv::EQUIP_ItemLeft	Source/D2Client/UI/Inv	sourcemap	342	342	0	1.000	MATCH	9 refs unverified	1019	0
 00490fc0	0049129c	D2Client::UI::Inv::EQUIP_ItemDefault	Source/D2Client/UI/Inv	sourcemap	246	246	0	1.000	MATCH	6 refs unverified	705	0
-004912a0	004917bf	D2Client::UI::Inv::ClickItemHandler	Source/D2Client/UI/Inv	sourcemap	402	395	0	0.645	OUR-7		874	265
+004912a0	004917bf	D2Client::UI::Inv::ClickItemHandler	Source/D2Client/UI/Inv	sourcemap	402	403	0	0.860	OUR+1		1274	37
 004917c0	00491934	D2Client::UI::Inv::INPUT_InventoryRightClick	Source/D2Client/UI/Inv	sourcemap	126	126	0	1.000	MATCH	11 refs unverified	372	0
 00491940	00491ac3	D2Client::UI::Inv::SelectDefaultTabForNPC	Source/D2Client/UI/Inv	sourcemap	72	72	0	1.000	MATCH	13 refs unverified	261	0
 00491ad0	00491d11	D2Client::UI::Inv::INV_HandleRightClick	Source/D2Client/UI/Inv	sourcemap	171	167	0	0.793	OUR-4		465	88
@@ -5675,7 +5675,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004e84f0	004e85b7	D2Client::UI::SkillDesc::SKILLDESC_FormatSkillCalcValue	Source/D2Client/UI/SkillDesc	sourcemap	63	63	0	1.000	MATCH		199	0
 004e85c0	004e86e2	D2Client::UI::SkillDesc::SKILLDESC_DescLine1_SkillParams	Source/D2Client/UI/SkillDesc	sourcemap	113	114	0	0.643	OUR+1		176	45
 004e86f0	004e8993	D2Client::UI::SkillDesc::SKILLDESC_CalcWeaponDamageRange	Source/D2Client/UI/SkillDesc	sourcemap	262	257	0	0.724	OUR-5		515	40
-004e89a0	004e8d88	D2Client::UI::SkillDesc::SKILLDESC_CalcElemDamageRange	Source/D2Client/UI/SkillDesc	sourcemap	369	369	0	0.997	MATCH	4 refs unverified	1000	0
+004e89a0	004e8d88	D2Client::UI::SkillDesc::SKILLDESC_CalcElemDamageRange	Source/D2Client/UI/SkillDesc	sourcemap	369	369	4	0.995	INSN_MATCH	4 refs unverified	997	0
 004e8d90	004e8eb8	D2Client::UI::SkillDesc::AdjustDamageByType	Source/D2Client/UI/SkillDesc	sourcemap	103	103	0	1.000	MATCH		258	0
 004e8ec0	004e8fdf	D2Client::UI::SkillDesc::SKILLDESC_CalcAttackRateBonus	Source/D2Client/UI/SkillDesc	sourcemap	107	107	0	1.000	MATCH	1 refs unverified	287	0
 004e8fe0	004e9000	D2Client::UI::SkillDesc::SKILLDESC_CalcAttackRateForWeapon	Source/D2Client/UI/SkillDesc	sourcemap	16	16	0	1.000	MATCH		32	0
@@ -6699,7 +6699,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005179a4	005179b3	D2Hell::D2MEM_VirtualFree	Source/D2Hell/D2HellRoot	sourcemap	5	5	0	1.000	MATCH		15	0
 005179b3	00517a36	D2Hell::D2MEM_CopyRows	Source/D2Hell/D2HellRoot	sourcemap	56	56	0	1.000	MATCH		131	0
 00517abb	00517ad6	D2Hell::D2MEM_FindLowestSetBit	Source/D2Hell/D2HellRoot	sourcemap	14	14	0	1.000	MATCH		27	0
-00517ad6	00517c30	D2Hell::D2FILE_VerifySignatureWinTrust	Source/D2Hell/D2HellRoot	sourcemap	131	134	0	0.762	OUR+3		283	49
+00517ad6	00517c30	D2Hell::D2FILE_VerifySignatureWinTrust	Source/D2Hell/D2HellRoot	sourcemap	131	131	0	1.000	MATCH	2 refs unverified	346	0
 00517c30	00517e39	D2Hell::D2FILE_GetSignerOrganization	Source/D2Hell/D2HellRoot	sourcemap	189	195	0	0.698	OUR+6		359	143
 00517e40	00517e59	D2Client::BNGatewayAccess::operator_	Source/D2Client/BNGatewayAccess	exact	13	13	0	1.000	MATCH		25	0
 00517e60	00517ecc	Bnclient::BNGatewayAccess::GetSystemTimeZone	Source/Bnclient/BNetGW	sourcemap	30	30	0	1.000	MATCH	1 refs unverified	108	0
@@ -7422,7 +7422,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00532e70	00532e8f	D2Game::PLAYER::PlayerSave::PLAYERSAVE_RestoreSkillLevel	Source/D2Game/Player/PlayerSave	sourcemap	13	13	0	1.000	MATCH		31	0
 00532e90	00532f2a	D2Game::PLAYER::PlayerSave::_oldSaveGameLoadingPart6	Source/D2Game/Player/PlayerSave	sourcemap	61	61	0	1.000	MATCH		154	0
 00532f30	0053334f	D2Game::PLAYER::PlayerSave::PLAYERSAVE_ParseItemFromBuffer	Source/D2Game/Player/PlayerSave	sourcemap	369	369	0	1.000	MATCH		1055	0
-00533350	005335da	D2Game::PLAYER::PlayerSave::PLRSAVE_RestoreItemsFromStream	Source/D2Game/Player/PlayerSave	sourcemap	227	231	0	0.437	OUR+4		277	201
+00533350	005335da	D2Game::PLAYER::PlayerSave::PLRSAVE_RestoreItemsFromStream	Source/D2Game/Player/PlayerSave	sourcemap	227	227	0	1.000	MATCH	1 refs unverified	650	0
 005335e0	005337e5	D2Game::PLAYER::PlayerSave::PLRSAVE_LoadItemListFromStream	Source/D2Game/Player/PlayerSave	sourcemap	195	195	0	1.000	MATCH		517	0
 005337f0	00533845	D2Game::PLAYER::PlayerSave::PLRSAVE_DispatchItemLoadByFormat	Source/D2Game/Player/PlayerSave	sourcemap	39	39	0	1.000	MATCH		85	0
 00533850	0053399d	D2Game::PLAYER::PlayerSave::_oldSaveGameLoadingPart7_part1	Source/D2Game/Player/PlayerSave	sourcemap	129	129	0	1.000	MATCH		333	0
@@ -7720,10 +7720,10 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0053cb80	0053cbd6	D2Game::GAME::SCmd::NET_D2GS_SERVER_Send_0x81_UPDATEPETPARAMS	Source/D2Game/Game/SCmd	sourcemap	32	32	0	1.000	MATCH		86	0
 0053cbe0	0053cc08	D2Game::GAME::SCmd::NET_D2GS_SERVER_Send_0x79_TRADEGOLD	Source/D2Game/Game/SCmd	sourcemap	17	17	0	1.000	MATCH		40	0
 0053cc10	0053cc3c	D2Game::GAME::SCmd::SCMD_ShouldSendLifeUpdate	Source/D2Game/Game/SCmd	sourcemap	17	17	0	1.000	MATCH		44	0
-0053cc40	0053cc81	D2Game::GAME::SCmd::SCMD_ShouldSendPetLifeUpdate	Source/D2Game/Game/SCmd	sourcemap	29	25	0	0.556	OUR-4		37	23
+0053cc40	0053cc81	D2Game::GAME::SCmd::SCMD_ShouldSendPetLifeUpdate	Source/D2Game/Game/SCmd	sourcemap	29	29	0	1.000	MATCH		65	0
 0053cc90	0053cd7d	D2Game::GAME::SCmd::SCMD_ShouldSendPartyLifeUpdate	Source/D2Game/Game/SCmd	sourcemap	87	87	0	1.000	MATCH		237	0
-0053cd80	0053cde4	D2Game::GAME::SCmd::SCMD_DispatchUnitPartyData	Source/D2Game/Game/SCmd	sourcemap	41	45	0	0.558	OUR+4		74	22
-0053cdf0	0053cee6	D2Game::GAME::SCmd::NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo	Source/D2Game/Game/SCmd	sourcemap	89	88	0	0.938	OUR-1		242	2
+0053cd80	0053cde4	D2Game::GAME::SCmd::SCMD_DispatchUnitPartyData	Source/D2Game/Game/SCmd	sourcemap	41	41	0	0.976	MATCH	1 refs unverified	100	0
+0053cdf0	0053cee6	D2Game::GAME::SCmd::NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo	Source/D2Game/Game/SCmd	sourcemap	89	89	2	0.978	INSN_MATCH	1 refs unverified	244	0
 0053cef0	0053d00c	D2Game::GAME::SCmd::NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX	Source/D2Game/Game/SCmd	sourcemap	94	94	0	0.989	MATCH	2 refs unverified	284	0
 0053d010	0053d08a	D2Game::GAME::SCmd::Send0x9DRemoveItemFromContainer	Source/D2Game/Game/SCmd	sourcemap	47	47	0	0.979	MATCH	1 refs unverified	122	0
 0053d090	0053d0a8	D2Game::GAME::SCmd::Send0x9DItemEquip	Source/D2Game/Game/SCmd	sourcemap	11	11	0	1.000	MATCH		24	0
@@ -9004,7 +9004,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0057ce30	0057ce9b	D2Game::UNIT::SUnitDmg::DAMAGE_GetElementalDamageTypeFlags	Source/D2Game/Unit/SUnitDmg	sourcemap	37	37	0	0.946	MATCH	4 refs unverified	107	0
 0057cea0	0057ceb5	D2Game::UNIT::SUnitDmg::DAMAGE_SetDefaultHitClass	Source/D2Game/Unit/SUnitDmg	sourcemap	7	7	0	1.000	MATCH		21	0
 0057cec0	0057ceda	D2Game::UNIT::SUnitDmg::DAMAGE_SetElementalHitClass	Source/D2Game/Unit/SUnitDmg	sourcemap	11	11	0	1.000	MATCH		26	0
-0057cee0	0057d3c6	D2Game::UNIT::SUnitDmg::SERVER_GetHitCalculation	Source/D2Game/Unit/SUnitDmg	sourcemap	464	476	0	0.613	OUR+12		764	196
+0057cee0	0057d3c6	D2Game::UNIT::SUnitDmg::SERVER_GetHitCalculation	Source/D2Game/Unit/SUnitDmg	sourcemap	464	464	0	1.000	MATCH	1 refs unverified	1254	0
 0057d3d0	0057d4e6	D2Game::UNIT::SUnitDmg::DAMAGE_ReduceEquipmentDurability	Source/D2Game/Unit/SUnitDmg	sourcemap	101	101	0	1.000	MATCH	6 refs unverified	278	0
 0057d4f0	0057d686	D2Game::UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry	Source/D2Game/Unit/SUnitDmg	sourcemap	156	156	0	1.000	MATCH		406	0
 0057d690	0057d6fc	D2Game::UNIT::SUnitDmg::DAMAGE_FindCombatEntry	Source/D2Game/Unit/SUnitDmg	sourcemap	46	46	0	1.000	MATCH		108	0
@@ -9928,7 +9928,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005a3910	005a3a77	D2Game::Monsters::MONSTER_SelfResurrect	Source/D2Game/Monster/Monsters	sourcemap	124	124	0	1.000	MATCH	1 refs unverified	359	0
 005a3a80	005a3a97	D2Game::Monsters::MONSTER_ShatterOnDeath	Source/D2Game/Monster/Monsters	sourcemap	9	9	0	1.000	MATCH		23	0
 005a3aa0	005a3b4a	D2Game::Monsters::MONSTER_HandleMinionDeath	Source/D2Game/Monster/Monsters	sourcemap	75	75	0	1.000	MATCH		170	0
-005a3b50	005a3d20	D2Game::Monsters::UMOD_SetLevelAndAttackRating	Source/D2Game/Monster/Monsters	sourcemap	164	164	45	0.726	INSN_MATCH	1 refs unverified	314	74
+005a3b50	005a3d20	D2Game::Monsters::UMOD_SetLevelAndAttackRating	Source/D2Game/Monster/Monsters	sourcemap	164	164	0	0.994	MATCH	1 refs unverified	400	0
 005a3d20	005a3e6a	D2Game::Monsters::MONSTER_AoEPhysicalDamage	Source/D2Game/Monster/Monsters	sourcemap	127	127	0	1.000	MATCH	1 refs unverified	330	0
 005a3e70	005a3ee7	D2Game::Monsters::MONSTER_HandleModeTransition	Source/D2Game/Monster/Monsters	sourcemap	52	52	0	1.000	MATCH		119	0
 005a3ef0	005a41f5	D2Game::Monsters::MONSTER_SuicideExplosion	Source/D2Game/Monster/Monsters	sourcemap	286	286	0	1.000	MATCH	1 refs unverified	773	0
@@ -11727,7 +11727,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0060b9a0	0060bd87	D2CMP::SRC::Codec::CODEC_DecompressFrameData	Source/D2CMP/Src/Codec	sourcemap	321	337	0	0.322	OUR+16		324	384
 0060bd90	0060bdad	D2CMP::SRC::Codec::CODEC_RemapBytes	Source/D2CMP/Src/Codec	exact	12	12	0	1.000	MATCH		29	0
 0060bdb0	0060bf14	D2CMP::SRC::Codec::CODEC_EncodeRLE	Source/D2CMP/Src/Codec	sourcemap	129	129	0	1.000	MATCH	1 refs unverified	356	0
-0060bf20	0060bfee	D2CMP::SRC::Codec::CODEC_LoadPaletteFromFile	Source/D2CMP/Src/Codec	sourcemap	82	81	0	0.798	OUR-1		173	11
+0060bf20	0060bfee	D2CMP::SRC::Codec::CODEC_LoadPaletteFromFile	Source/D2CMP/Src/Codec	sourcemap	82	82	0	1.000	MATCH		206	0
 0060bff0	0060cd24	D2CMP::SRC::Codec::CODEC_DecompressAllFrames	Source/D2CMP/Src/Codec	sourcemap	891	880	0	0.180	OUR-11		583	989
 0060cd30	0060cd4c	D2CMP::SRC::CelCmp::GFX_InitGlobalCriticalSection	Source/D2CMP/Src/CelCmp	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	28	0
 0060cd50	0060cd6b	D2CMP::SRC::CelCmp::GFX_DestroyGlobalCriticalSection	Source/D2CMP/Src/CelCmp	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
@@ -11751,9 +11751,9 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0060d7e0	0060d83a	D2CMP::SRC::SubTile::SUBTILE_CheckIfIsometricEmpty	Source/D2CMP/Src/SubTile	sourcemap	39	39	0	1.000	MATCH		90	0
 0060d840	0060d9b8	D2CMP::SRC::SubTile::SUBTILE_CompressIsometricShape	Source/D2CMP/Src/SubTile	sourcemap	129	129	0	0.992	MATCH	2 refs unverified	376	0
 0060d9c0	0060da7e	D2CMP::SRC::SubTile::SUBTILE_ExtractIsometricPixels	Source/D2CMP/Src/SubTile	sourcemap	63	63	0	0.984	MATCH	2 refs unverified	190	0
-0060da80	0060db11	D2CMP::SRC::SubTile::SUBTILE_CompressWithColorKey	Source/D2CMP/Src/SubTile	sourcemap	51	45	0	0.812	OUR-6		126	8
+0060da80	0060db11	D2CMP::SRC::SubTile::SUBTILE_CompressWithColorKey	Source/D2CMP/Src/SubTile	sourcemap	51	51	0	1.000	MATCH		145	0
 0060db20	0060db59	D2CMP::SRC::SubTile::SUBTILE_RecompressExisting	Source/D2CMP/Src/SubTile	sourcemap	23	23	0	1.000	MATCH		57	0
-0060db60	0060dc25	D2CMP::SRC::SubTile::CELCMP_CompressAllFramesWithColorKey	Source/D2CMP/Src/SubTile	sourcemap	71	81	0	0.579	OUR+10		132	55
+0060db60	0060dc25	D2CMP::SRC::SubTile::CELCMP_CompressAllFramesWithColorKey	Source/D2CMP/Src/SubTile	sourcemap	71	71	0	0.986	MATCH	1 refs unverified	197	0
 0060dc30	0060dc64	D2CMP::SRC::SubTile::Unreferenced_0060dc30	Source/D2CMP/Src/SubTile	name	23	23	0	1.000	MATCH		52	0
 0060dc70	0060dc88	Constructor_Unreferenced	Source/D2Common/stpl_HASHKEY_STRI	sourcemap	12	12	0	1.000	MATCH		24	0
 0060dc90	0060dca9	HASHKEY_STRI::Destructor_Unref_0060dc90	Source/D2Common/stpl_HASHKEY_STRI	sourcemap	9	9	0	1.000	MATCH		25	0
@@ -13069,7 +13069,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00645bc0	00645c0d	D2Common::Skills::SKILLS_GetParam23WithDiminishing	Source/D2Common/Skills/Skills	sourcemap	26	26	0	1.000	MATCH	1 refs unverified	77	0
 00645c10	00645c5d	D2Common::Skills::SKILLS_GetParam45WithDiminishing	Source/D2Common/Skills/Skills	sourcemap	26	26	0	1.000	MATCH	1 refs unverified	77	0
 00645c60	00645c96	D2Common::Skills::SKILLS_IsCoordInTown	Source/D2Common/Skills/Skills	sourcemap	23	23	0	1.000	MATCH		54	0
-00645ca0	00645ef1	D2Common::Skills::SKILL_FindTeleportPosition	Source/D2Common/Skills/Skills	sourcemap	237	243	0	0.421	OUR+6		285	192
+00645ca0	00645ef1	D2Common::Skills::SKILL_FindTeleportPosition	Source/D2Common/Skills/Skills	sourcemap	237	237	0	0.996	MATCH	1 refs unverified	593	0
 00645f00	00645fa4	D2Common::Skills::SKILL_GetArrowModifierSkill	Source/D2Common/Skills/Skills	sourcemap	66	66	0	1.000	MATCH		164	0
 00645fb0	00645fec	D2Common::Skills::SKILLS_CheckSkillFlagBit1	Source/D2Common/Skills/Skills	sourcemap	19	19	0	1.000	MATCH	2 refs unverified	60	0
 00645ff0	00645ff5	D2Client::UI::ListBox::ListBoxImplementation::OnRightArrow_Unref_00645ff0	Source/D2Client/UI/ListBox/ListBoxImplementation	sourcemap	2	2	0	1.000	MATCH		5	0
@@ -13533,7 +13533,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0065cb40	0065cb56	D2Common::ITEMS::ItemMods::ITEMMODS_PackSkillLevelChance	Source/D2Common/Items/ItemMods	sourcemap	9	9	0	1.000	MATCH		22	0
 0065cb60	0065cbcb	D2Common::ITEMS::ItemMods::ITEMMODS_UnpackSkillTab	Source/D2Common/Items/ItemMods	sourcemap	43	43	0	0.977	MATCH	1 refs unverified	107	0
 0065cbd0	0065cbeb	D2Common::ITEMS::ItemMods::ITEMMODS_GetQualityField3	Source/D2Common/Items/ItemMods	sourcemap	11	11	0	1.000	MATCH		27	0
-0065cbf0	0065cca0	D2Common::ITEMS::ItemMods::ITEMMOD_GetOrCreateStatList	Source/D2Common/Items/ItemMods	sourcemap	75	75	11	0.827	INSN_MATCH	1 refs unverified	153	18
+0065cbf0	0065cca0	D2Common::ITEMS::ItemMods::ITEMMOD_GetOrCreateStatList	Source/D2Common/Items/ItemMods	sourcemap	75	75	0	0.987	MATCH	1 refs unverified	176	0
 0065cca0	0065ccb3	D2Common::ITEMS::ItemMods::Unreferenced_0065cca0	Source/D2Common/Items/ItemMods	sourcemap	8	8	0	1.000	MATCH		19	0
 0065ccc0	0065ce40	D2Common::ITEMS::ItemMods::ITEMMOD_MaximizeStatForEnhanced	Source/D2Common/Items/ItemMods	sourcemap	124	124	0	1.000	MATCH		349	0
 0065ce40	0065cf3c	D2Common::ITEMS::ItemMods::ITEMMOD_ScaleValueForStatType	Source/D2Common/Items/ItemMods	sourcemap	7	7	0	1.000	MATCH		28	0
@@ -13555,7 +13555,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0065dbc0	0065dd77	D2Common::ITEMS::ItemMods::PropertyFunc_Charges	Source/D2Common/Items/ItemMods	sourcemap	157	157	22	0.822	INSN_COUNT_MATCH	2 refs unverified	397	37
 0065dd80	0065de38	D2Common::ITEMS::ItemMods::PropertyFunc_PackedStat	Source/D2Common/Items/ItemMods	sourcemap	61	61	0	0.984	MATCH	1 refs unverified	184	0
 0065de40	0065e06f	D2Common::ITEMS::ItemMods::PropertyFunc_MinMaxDamagePair	Source/D2Common/Items/ItemMods	sourcemap	215	215	0	0.995	MATCH	1 refs unverified	559	0
-0065e070	0065e170	D2Common::ITEMS::ItemMods::ITEMMOD_ApplyTripleStat	Source/D2Common/Items/ItemMods	sourcemap	100	103	0	0.690	OUR+3		195	28
+0065e070	0065e170	D2Common::ITEMS::ItemMods::ITEMMOD_ApplyTripleStat	Source/D2Common/Items/ItemMods	sourcemap	100	100	0	0.990	MATCH	1 refs unverified	256	0
 0065e170	0065e22e	D2Common::ITEMS::ItemMods::PropertyFunc_SingleSkillBonus	Source/D2Common/Items/ItemMods	sourcemap	83	83	0	1.000	MATCH	1 refs unverified	190	0
 0065e230	0065e2ce	D2Common::ITEMS::ItemMods::PropertyFunc_ElemSkillBonus	Source/D2Common/Items/ItemMods	sourcemap	71	71	0	1.000	MATCH		158	0
 0065e2d0	0065e436	D2Common::ITEMS::ItemMods::PropertyFunc_ClassSkillsBonus	Source/D2Common/Items/ItemMods	sourcemap	91	91	0	1.000	MATCH		227	0
@@ -15147,7 +15147,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006bed40	006bed89	Fog::Src::GetClientPeerPortByToken	Source/Fog/Src/QServer/QServer	sourcemap	27	27	0	1.000	MATCH	1 refs unverified	73	0
 006bed90	006bee11	Fog::Src::GetClientIpStringByClientId	Source/Fog/Src/QServer/QServer	sourcemap	56	56	0	1.000	MATCH	1 refs unverified	129	0
 006bee20	006bee8b	Fog::Src::GetClientIpByToken	Source/Fog/Src/QServer/QServer	sourcemap	48	48	0	1.000	MATCH		107	0
-006bee90	006bef39	Fog::Src::ProbePeerNameByToken	Source/Fog/Src/QServer/QServer	sourcemap	68	67	0	0.933	OUR-1		153	7
+006bee90	006bef39	Fog::Src::ProbePeerNameByToken	Source/Fog/Src/QServer/QServer	sourcemap	68	68	0	1.000	MATCH	2 refs unverified	169	0
 006bef40	006befac	Fog::Src::GetClientSocketByToken	Source/Fog/Src/QServer/QServer	sourcemap	48	48	0	1.000	MATCH		108	0
 006befb0	006beff9	Fog::Src::QSHackUnlistIP	Source/Fog/Src/QServer/QServer	sourcemap	30	30	0	1.000	MATCH	1 refs unverified	73	0
 006bf000	006bf034	Fog::Src::QSHackListSize	Source/Fog/Src/QServer/QServer	sourcemap	17	17	0	1.000	MATCH		52	0
@@ -15353,7 +15353,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006c80b0	006c80ef	D2Gdi::Renderer::Windowed::ResizeWindow	Source/D2Gdi/Renderer/Windowed	sourcemap	20	20	0	1.000	MATCH	3 refs unverified	63	0
 006c80f0	006c80f3	D2Gdi::Renderer::Windowed::ActivateWindow	Source/D2Gdi/Renderer/Windowed	sourcemap	2	2	0	1.000	MATCH		3	0
 006c8100	006c8103	D2Gdi::Renderer::Windowed::SetOption	Source/D2Gdi/Renderer/Windowed	sourcemap	2	2	0	1.000	MATCH		3	0
-006c8110	006c8183	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_FindNearestPaletteIndex	Source/D2Gdi/Renderer/Windowed	sourcemap	42	40	0	0.683	OUR-2		72	32
+006c8110	006c8183	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_FindNearestPaletteIndex	Source/D2Gdi/Renderer/Windowed	sourcemap	42	42	0	1.000	MATCH	3 refs unverified	112	0
 006c8190	006c8193	D2Gdi::Renderer::Windowed::GetRendererStatistics	Source/D2Gdi/Renderer/Windowed	sourcemap	2	2	0	1.000	MATCH		3	0
 006c81a0	006c81dc	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_GetPalette	Source/D2Gdi/Renderer/Windowed	sourcemap	18	18	0	0.944	MATCH	3 refs unverified	60	0
 006c81e0	006c823d	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_GetFramebufferInfo	Source/D2Gdi/Renderer/Windowed	sourcemap	31	31	0	0.968	MATCH	4 refs unverified	93	0

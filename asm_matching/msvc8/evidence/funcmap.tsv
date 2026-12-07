@@ -2370,7 +2370,7 @@ start	end	name	tu	symbol	method	detail
 004527d0	00452ae8	D2Client::UI::ui::UI_FormatItemNameWithQuality	Source/D2Client/UI/ui	?UI_FormatItemNameWithQuality@ui@UI@D2Client@@YIXPAUD2UnitStrc@@PAGH@Z	sourcemap	sourcemap ui.cpp.map
 00452af0	00452bda	D2Client::UI::ui::UI_FormatPlayerNameAndStatus	Source/D2Client/UI/ui	?UI_FormatPlayerNameAndStatus@ui@UI@D2Client@@YGXPAUD2UnitStrc@@PAGHPAH2@Z	sourcemap	sourcemap ui.cpp.map
 00452be0	00452c69	D2Client::UI::ui::UI_ShowMonsterNameBar	Source/D2Client/UI/ui	?UI_ShowMonsterNameBar@ui@UI@D2Client@@YGXHPAUD2UnitStrc@@@Z	sourcemap	sourcemap ui.cpp.map
-00452c70	00452d18	D2Client::UI::ui::UI_GetRosterPlayerInfoForDisplay	Source/D2Client/UI/ui	?UI_GetRosterPlayerInfoForDisplay@ui@UI@D2Client@@YGIPAGPAH1PAUD2UnitStrc@@@Z	sourcemap	sourcemap ui.cpp.map
+00452c70	00452d18	D2Client::UI::ui::UI_GetRosterPlayerInfoForDisplay	Source/D2Client/UI/ui	?UI_GetRosterPlayerInfoForDisplay@ui@UI@D2Client@@YGIPAGPAHPAUD2UnitStrc@@1@Z	sourcemap	sourcemap ui.cpp.map
 00452d20	00452e43	D2Client::UI::ui::UI_DrawMercenaryHealthBar	Source/D2Client/UI/ui	?UI_DrawMercenaryHealthBar@ui@UI@D2Client@@YGXXZ	sourcemap	sourcemap ui.cpp.map
 00452e50	00453056	D2Client::UI::ui::DRAW_Direct_RectFrame	Source/D2Client/UI/ui	?DRAW_Direct_RectFrame@ui@UI@D2Client@@YIXPAUtagRECT@@@Z	sourcemap	sourcemap ui.cpp.map
 00453060	004530f6	D2Client::UI::ui::UI_DrawStoredTooltip	Source/D2Client/UI/ui	?UI_DrawStoredTooltip@ui@UI@D2Client@@YGXXZ	sourcemap	sourcemap ui.cpp.map
@@ -3862,7 +3862,7 @@ start	end	name	tu	symbol	method	detail
 0048a600	0048a62c	D2Client::UI::Inv::INV_FreeItemGfxCache	Source/D2Client/UI/Inv	?INV_FreeItemGfxCache@Inv@UI@D2Client@@YGXXZ	sourcemap	sourcemap Inv.cpp.map
 0048a630	0048a674	D2Client::UI::Inv::INV_HandleGambleMessage	Source/D2Client/UI/Inv	?INV_HandleGambleMessage@Inv@UI@D2Client@@YAXXZ	sourcemap	sourcemap Inv.cpp.map
 0048a680	0048a68b	D2Client::UI::Inv::INV_ResetOverlayFlag	Source/D2Client/UI/Inv	?INV_ResetOverlayFlag@Inv@UI@D2Client@@YGXXZ	sourcemap	sourcemap Inv.cpp.map
-0048a690	0048a69c	D2Client::UI::Panel::INV_HasItemToDescribe	Source/D2Client/UI/Panel	?INV_HasItemToDescribe@Panel@UI@D2Client@@YGIXZ	sourcemap	sourcemap Panel.cpp.map
+0048a690	0048a69c	D2Client::UI::Panel::INV_HasItemToDescribe	Source/D2Client/UI/Inv	?INV_HasItemToDescribe@Panel@UI@D2Client@@YGIXZ	sourcemap	sourcemap Inv.cpp.map
 0048a6a0	0048a6da	D2Client::UI::Inv::INV_ResetShopState	Source/D2Client/UI/Inv	?INV_ResetShopState@Inv@UI@D2Client@@YGXXZ	sourcemap	sourcemap Inv.cpp.map
 0048a6e0	0048a6eb	D2Client::UI::Inv::INV_SetItemDescPending	Source/D2Client/UI/Inv	?INV_SetItemDescPending@Inv@UI@D2Client@@YGXXZ	sourcemap	sourcemap Inv.cpp.map
 0048a6f0	0048a6fb	D2Client::UI::Inv::INV_ClearItemDescPending	Source/D2Client/UI/Inv	?INV_ClearItemDescPending@Inv@UI@D2Client@@YGXXZ	sourcemap	sourcemap Inv.cpp.map
@@ -11751,7 +11751,7 @@ start	end	name	tu	symbol	method	detail
 0060d7e0	0060d83a	D2CMP::SRC::SubTile::SUBTILE_CheckIfIsometricEmpty	Source/D2CMP/Src/SubTile	?SUBTILE_CheckIfIsometricEmpty@SubTile@SRC@D2CMP@@YAHPAE@Z	sourcemap	sourcemap SubTile.cpp.map
 0060d840	0060d9b8	D2CMP::SRC::SubTile::SUBTILE_CompressIsometricShape	Source/D2CMP/Src/SubTile	?SUBTILE_CompressIsometricShape@SubTile@SRC@D2CMP@@YGXPAUD2GroundSubTileStrc@@PAD@Z	sourcemap	sourcemap SubTile.cpp.map
 0060d9c0	0060da7e	D2CMP::SRC::SubTile::SUBTILE_ExtractIsometricPixels	Source/D2CMP/Src/SubTile	?SUBTILE_ExtractIsometricPixels@SubTile@SRC@D2CMP@@YGXPAUD2GroundSubTileStrc@@PAE@Z	sourcemap	sourcemap SubTile.cpp.map
-0060da80	0060db11	D2CMP::SRC::SubTile::SUBTILE_CompressWithColorKey	Source/D2CMP/Src/SubTile	?SUBTILE_CompressWithColorKey@SubTile@SRC@D2CMP@@YGXP6GEEEE@ZPAUD2GroundSubTileStrc@@1I@Z	sourcemap	sourcemap SubTile.cpp.map
+0060da80	0060db11	D2CMP::SRC::SubTile::SUBTILE_CompressWithColorKey	Source/D2CMP/Src/SubTile	?SUBTILE_CompressWithColorKey@SubTile@SRC@D2CMP@@YGXP6GEEEE@ZPAUD2GroundSubTileStrc@@1UtagPALETTEENTRY@@@Z	sourcemap	sourcemap SubTile.cpp.map
 0060db20	0060db59	D2CMP::SRC::SubTile::SUBTILE_RecompressExisting	Source/D2CMP/Src/SubTile	?SUBTILE_RecompressExisting@SubTile@SRC@D2CMP@@YIXPAUD2GroundSubTileStrc@@@Z	sourcemap	sourcemap SubTile.cpp.map
 0060db60	0060dc25	D2CMP::SRC::SubTile::CELCMP_CompressAllFramesWithColorKey	Source/D2CMP/Src/SubTile	?CELCMP_CompressAllFramesWithColorKey@SubTile@SRC@D2CMP@@YIXPAUD2TileLibraryEntryStrc@@0IPAE@Z	sourcemap	sourcemap SubTile.cpp.map
 0060dc30	0060dc64	D2CMP::SRC::SubTile::Unreferenced_0060dc30	Source/D2CMP/Src/SubTile	?Unreferenced_0060dc30@SubTile@SRC@D2CMP@@YIXPAUD2GroundSubTileStrc@@P6GXI@Z@Z	name	name Unreferenced_0060dc30
@@ -14515,7 +14515,7 @@ start	end	name	tu	symbol	method	detail
 006bed40	006bed89	Fog::Src::GetClientPeerPortByToken	Source/Fog/Src/QServer/QServer	?GetClientPeerPortByToken@Src@Fog@@YGGPAUD2QServerStrc@@I@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bed90	006bee11	Fog::Src::GetClientIpStringByClientId	Source/Fog/Src/QServer/QServer	?GetClientIpStringByClientId@Src@Fog@@YGXPAUD2QServerStrc@@HPADH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bee20	006bee8b	Fog::Src::GetClientIpByToken	Source/Fog/Src/QServer/QServer	?GetClientIpByToken@Src@Fog@@YGIPAUD2QServerStrc@@I@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006bee90	006bef39	Fog::Src::ProbePeerNameByToken	Source/Fog/Src/QServer/QServer	?ProbePeerNameByToken@Src@Fog@@YGIPAUD2QServerStrc@@I@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006bee90	006bef39	Fog::Src::ProbePeerNameByToken	Source/Fog/Src/QServer/QServer	?ProbePeerNameByToken@Src@Fog@@YGIPAUD2QServerStrc@@PAX@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bef40	006befac	Fog::Src::GetClientSocketByToken	Source/Fog/Src/QServer/QServer	?GetClientSocketByToken@Src@Fog@@YGIPAUD2QServerStrc@@I@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006befb0	006beff9	Fog::Src::QSHackUnlistIP	Source/Fog/Src/QServer/QServer	?QSHackUnlistIP@Src@Fog@@YGXPAUD2QServerStrc@@Uin_addr@@PADI@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf000	006bf034	Fog::Src::QSHackListSize	Source/Fog/Src/QServer/QServer	?QSHackListSize@Src@Fog@@YGXPAUD2QServerStrc@@PADI@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
