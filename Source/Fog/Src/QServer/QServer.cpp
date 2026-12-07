@@ -636,12 +636,12 @@ uint32_t __stdcall GetClientIpByToken(D2QServerStrc * pQServer, uint32_t nToken)
     return 0;
 }
 
-uint32_t __stdcall ProbePeerNameByToken(D2QServerStrc * pQServer, uint32_t nToken) {
-    const uint32_t nBucketId = pQServer->nClientHashMask & nToken;
+uint32_t __stdcall ProbePeerNameByToken(D2QServerStrc * pQServer, void * pToken) {
+    const uint32_t nBucketId = pQServer->nClientHashMask & (uint32_t)(uintptr_t)pToken;
     EnterCriticalSection(pQServer->pClientBucketLocks + nBucketId);
     D2QServerClientConnectionStrc* pClient = pQServer->pQServerClientList[nBucketId];
     while (pClient) {
-      if (pClient->nClientToken == nToken) {
+      if (pClient->nClientToken == (int)(intptr_t)pToken) {
         SOCKET s = pClient->socket;
         LeaveCriticalSection(pQServer->pClientBucketLocks + nBucketId);
         sockaddr_in sPeerAddr;
