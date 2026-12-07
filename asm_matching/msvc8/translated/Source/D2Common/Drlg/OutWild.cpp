@@ -315,7 +315,13 @@ void __stdcall DRLGOUTROOM_FillBorderCornersAndPresets(D2DrlgLevelStrc * pLevel)
       if (nRand / 2) {
         nCornerY = 3;
       }
-      Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nCornerX, nCornerY, pLevel->eD2LevelId == 2 ? 0x34 : 0x33, -1, 0);
+      int nPresetId;
+      if (pLevel->eD2LevelId == 2) {
+        nPresetId = 0x34;
+      } else {
+        nPresetId = 0x33;
+      }
+      Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nCornerX, nCornerY, nPresetId, -1, 0);
       pWildData->dwFlags |= 0x40;
     }
 }
