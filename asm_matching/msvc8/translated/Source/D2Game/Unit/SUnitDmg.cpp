@@ -164,7 +164,7 @@ static int32_t __stdcall DAMAGE_ApplyManaToUnit(int32_t nManaAmount, D2UnitStrc 
     return nMaxMana - nCurMana;
 }
 
-static uint32_t DAMAGE_DrainManaFromUnit(uint32_t nManaDrain, D2UnitStrc * pUnit) {
+static uint32_t DAMAGE_DrainManaFromUnit(D2UnitStrc * pUnit, uint32_t nManaDrain) {
     if ((int)nManaDrain <= 0) {
       return 0;
     }
@@ -1505,7 +1505,7 @@ void __fastcall DAMAGE_ApplyDamageToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
     DAMAGE_ApplyHealingToUnit(pDamage->dwAbsLife, pVictim);
     DAMAGE_ApplyLifeDamage(pVictim, pDamage->dwDmgTotal);
-    DAMAGE_DrainManaFromUnit(pDamage->dwManaLeech, pVictim);
+    DAMAGE_DrainManaFromUnit(pVictim, pDamage->dwManaLeech);
     DAMAGE_DrainStaminaFromUnit(pDamage->dwStamLeech, pVictim);
     DAMAGE_ApplyStun(pUnit, pDamage->dwStunLen, pVictim);
     DAMAGE_ApplyCold(pUnit, pDamage->dwColdLength, pVictim);

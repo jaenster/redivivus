@@ -79,7 +79,7 @@ D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_RollPhysicalDamageRange", ::D2Game::
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_RollElementalDamageWithBonus", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11344, "nnnnnnwn");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyHealingToUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11346, "nnw");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyManaToUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11347, "nnw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_DrainManaFromUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11348, "nnw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_DrainManaFromUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11348, "nwn");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_DrainStaminaFromUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11349, "nnw");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyStun", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11350, "vwnw");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_ApplyPoison", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11351, "vwwnn");
@@ -149,7 +149,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV_REFUSED(11345, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyLifeDamage", D2LuaOv::EntryOfBytes(&::D2Game::UNIT::SUnitDmg::d2lua_ov_11345, sizeof(::D2Game::UNIT::SUnitDmg::d2lua_ov_11345), std::is_member_function_pointer<decltype(::D2Game::UNIT::SUnitDmg::d2lua_ov_11345)>::value), 2, "vwn", 3),
     D2LUA_OV(11346, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyHealingToUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11346, 2, "nnw", "D2UnitStrc"),
     D2LUA_OV(11347, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyManaToUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11347, 2, "nnw", "D2UnitStrc"),
-    D2LUA_OV(11348, "D2Game.UNIT.SUnitDmg.DAMAGE_DrainManaFromUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11348, 2, "nnw", "D2UnitStrc"),
+    D2LUA_OV(11348, "D2Game.UNIT.SUnitDmg.DAMAGE_DrainManaFromUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11348, 2, "nwn", "D2UnitStrc"),
     D2LUA_OV(11349, "D2Game.UNIT.SUnitDmg.DAMAGE_DrainStaminaFromUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11349, 2, "nnw", "D2UnitStrc"),
     D2LUA_OV(11350, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyStun", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11350, 2, "vwnw", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(11351, "D2Game.UNIT.SUnitDmg.DAMAGE_ApplyPoison", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11351, 2, "vwwnn", "D2UnitStrc|D2UnitStrc"),

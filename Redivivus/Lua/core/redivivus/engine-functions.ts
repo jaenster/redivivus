@@ -12542,7 +12542,7 @@ export interface NS_D2Game_UNIT_SUnitDmg<T extends Tier> {
     readonly "DAMAGE_CheckDefenseEvasion": EngineFunction<(this: void, bIsMissile: number, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "DAMAGE_CheckMonsterTypeVsMonsterType": EngineFunction<(this: void, nMonTypeA: number, nMonTypeB: number) => number>;
     readonly "DAMAGE_CheckPreventHealAndSetState": EngineFunction<(this: void, pDefender: U<T> | undefined, pAttacker: U<T> | undefined) => void>;
-    readonly "DAMAGE_DrainManaFromUnit": EngineFunction<(this: void, nManaDrain: number, pUnit: U<T> | undefined) => number>;
+    readonly "DAMAGE_DrainManaFromUnit": EngineFunction<(this: void, pUnit: U<T> | undefined, nManaDrain: number) => number>;
     readonly "DAMAGE_DrainStaminaFromUnit": EngineFunction<(this: void, nStaminaDrain: number, pUnit: U<T> | undefined) => number>;
     readonly "DAMAGE_FindCombatEntry": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => P<T, "D2DamageStrc"> | undefined>;
     readonly "DAMAGE_GetElementalDamageTypeFlags": EngineFunction<(this: void, dwHitClass: number, pDamage: P<T, "D2DamageStrc"> | undefined) => number>;
