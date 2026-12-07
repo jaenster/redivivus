@@ -1156,6 +1156,21 @@
       "dh": "f1318b9d"
     },
     {
+      "name": "DATATBLS_GetMonItemPercentDataTables",
+      "address": "00654fd0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00654fd0"
+        }
+      ],
+      "namespace": "D2Common::DATATBLS::ItemTbls",
+      "calledFunctions": [
+        "DATATBLS_GetMonItemPercentDataTables"
+      ],
+      "dh": "e505c9bf"
+    },
+    {
       "name": "DATATBLS_GetMonItemPercentTxtRecord",
       "address": "00654fe0",
       "lines": [
