@@ -903,7 +903,7 @@ static void __stdcall GFXUTIL_UpdateDirectionForMode(uint32_t nDirection, int32_
     }
 }
 
-static void GFXUTIL_ConvertDirectionBits(int32_t nFromDirs, int32_t nToDirs, uint32_t * pnDirection) {
+static void GFXUTIL_ConvertDirectionBits(int32_t nToDirs, int32_t nFromDirs, uint32_t * pnDirection) {
     uint32_t nDirection;
     if (nToDirs == 8) {
       if (nFromDirs == 4) {
@@ -930,7 +930,7 @@ void __fastcall GFXUTIL_CalcDirectionAndFrame(D2UnitStrc * pUnit, int32_t nAnimD
     _cNumDirs = GFXUTIL_GetNumDirectionsForUnit(pUnit, nAnimDir, nCofComponent, nTypeId);
     *pnNumDirections = _cNumDirs;
     if (nAnimMode) {
-      GFXUTIL_ConvertDirectionBits(_cNumDirs, nNumDirs, pnDirection);
+      GFXUTIL_ConvertDirectionBits(nNumDirs, _cNumDirs, pnDirection);
       GFXUTIL_UpdateDirectionForMode(*pnDirection, nAnimMode, pUnit, *pnNumDirections, nNumDirs);
     }
 
