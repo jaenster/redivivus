@@ -274,7 +274,6 @@ extern int32_t gpInventoryContextUi;
 extern int gnPanelOffsetX;
 extern int gnPanelOffsetY;
 extern int g_nCurrentInventoryPage;
-extern D2UnitStrc * pItemToDescribe;
 extern uint32_t gbInvExpansionTabVisible;
 extern uint32_t gpInvItemDescPending;
 }}} // namespace D2Client::UI::Inv
