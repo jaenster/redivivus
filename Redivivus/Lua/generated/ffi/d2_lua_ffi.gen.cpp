@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1391 records, arm64: 1363 records; none on any other target.
+// i686: 1390 records, arm64: 1362 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -4699,25 +4699,6 @@ static const char kPart2[] =
     "int nRowHeight;\n"
     "int nStarOffset;\n"
     "int nBarYOffset;\n"
-    "};\n"
-    "struct D2EscMenuItemStrc {\n"
-    "int nMenuItemType;\n"
-    "int nExpansionOnly;\n"
-    "int nYPosition;\n"
-    "char szLocalizedImagePath[260];\n"
-    "void *fpVisibilityCheck;\n"
-    "void *fpClickCallback;\n"
-    "void *fpInitCallback;\n"
-    "void *fpDrawCallback;\n"
-    "uint32_t nSubImageCount;\n"
-    "uint32_t nImageIndex;\n"
-    "int bSelected;\n"
-    "char szSubImage1Path[260];\n"
-    "char szSubImage2Path[260];\n"
-    "char szSubImage3Path[260];\n"
-    "char szSubImage4Path[260];\n"
-    "struct DC6 *pDC6Main;\n"
-    "struct DC6 *pDC6SubImages[4];\n"
     "};\n"
     "struct D2EscMenuUIFlagStrc {\n"
     "int nEnabled;\n"
@@ -30555,7 +30536,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1391;
+static const int kRecords = 1390;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -35306,25 +35287,6 @@ static const char kPart2[] =
     "int nRowHeight;\n"
     "int nStarOffset;\n"
     "int nBarYOffset;\n"
-    "};\n"
-    "struct D2EscMenuItemStrc {\n"
-    "int nMenuItemType;\n"
-    "int nExpansionOnly;\n"
-    "int nYPosition;\n"
-    "char szLocalizedImagePath[260];\n"
-    "void *fpVisibilityCheck;\n"
-    "void *fpClickCallback;\n"
-    "void *fpInitCallback;\n"
-    "void *fpDrawCallback;\n"
-    "uint32_t nSubImageCount;\n"
-    "uint32_t nImageIndex;\n"
-    "int bSelected;\n"
-    "char szSubImage1Path[260];\n"
-    "char szSubImage2Path[260];\n"
-    "char szSubImage3Path[260];\n"
-    "char szSubImage4Path[260];\n"
-    "struct DC6 *pDC6Main;\n"
-    "struct DC6 *pDC6SubImages[4];\n"
     "};\n"
     "struct D2EscMenuUIFlagStrc {\n"
     "int nEnabled;\n"
@@ -60793,7 +60755,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1363;
+static const int kRecords = 1362;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;

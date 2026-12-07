@@ -3297,26 +3297,6 @@ export interface D2EscMenuHeaderStrc {
     nStarOffset: number;
     nBarYOffset: number;
 }
-/** struct D2EscMenuItemStrc (Source/D2Client/D2Client.h). */
-export interface D2EscMenuItemStrc {
-    nMenuItemType: number;
-    nExpansionOnly: number;
-    nYPosition: number;
-    szLocalizedImagePath: CArray<number>;
-    fpVisibilityCheck: Pointer<"void">;
-    fpClickCallback: Pointer<"void">;
-    fpInitCallback: Pointer<"void">;
-    fpDrawCallback: Pointer<"void">;
-    nSubImageCount: number;
-    nImageIndex: number;
-    bSelected: number;
-    szSubImage1Path: CArray<number>;
-    szSubImage2Path: CArray<number>;
-    szSubImage3Path: CArray<number>;
-    szSubImage4Path: CArray<number>;
-    pDC6Main: Pointer<"DC6">;
-    pDC6SubImages: CArray<Pointer<"DC6">>;
-}
 /** struct D2EscMenuUIFlagStrc (Source/D2Client/D2Client.h). */
 export interface D2EscMenuUIFlagStrc {
     nEnabled: number;
@@ -29864,7 +29844,6 @@ export interface EngineRecords {
     D2ElemTypesTxt: D2ElemTypesTxt;
     D2EndGameUiState: D2EndGameUiState;
     D2EscMenuHeaderStrc: D2EscMenuHeaderStrc;
-    D2EscMenuItemStrc: D2EscMenuItemStrc;
     D2EscMenuUIFlagStrc: D2EscMenuUIFlagStrc;
     D2EventControlStrc: D2EventControlStrc;
     D2EventEntryStrc: D2EventEntryStrc;
