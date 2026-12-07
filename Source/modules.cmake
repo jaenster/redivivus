@@ -76,6 +76,7 @@ set(D2_MODULE_Fog_UNITS
     Source/Fog/Src/D2QSSocket.cpp  # 006bc010, 2 runs
     Source/Fog/Src/DataArrays.cpp  # 006bca10, 2 runs
     Source/Fog/Src/Excel/Excel.cpp  # 006bcda0, 1 run
+    Source/Fog/Src/QServer/QServerLog.cpp  # 006be2f0, 1 run
     Source/Fog/Skills.cpp  # 006c0b80, 1 run
     Source/Fog/Src/D2QSQueue.cpp  # 006c1f60, 1 run
     Source/Fog/Src/QServer/QServerNT.cpp  # 006c2110, 1 run

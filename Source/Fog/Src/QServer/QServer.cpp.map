@@ -53,36 +53,6 @@
       ]
     },
     {
-      "name": "_NullSubTrace",
-      "address": "006be2f0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006be2f0"
-        }
-      ],
-      "namespace": "Fog::Src::QServer::QServer",
-      "calledFunctions": [
-        "_NullSubTrace"
-      ],
-      "dh": "eb87dbb0"
-    },
-    {
-      "name": "QSERVER_LOG",
-      "address": "006be300",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006be300"
-        }
-      ],
-      "namespace": "Fog::Src::QServer::QServer",
-      "calledFunctions": [
-        "QSERVER_LOG"
-      ],
-      "dh": "1b69b5b7"
-    },
-    {
       "name": "_unused_SetupDefaultValues",
       "address": "006be310",
       "lines": [
