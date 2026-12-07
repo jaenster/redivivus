@@ -392,64 +392,34 @@ void __fastcall SUBTILE_RecompressExisting(D2GroundSubTileStrc * pSubTileEntry) 
 }
 
 void __fastcall CELCMP_CompressAllFramesWithColorKey(D2TileLibraryEntryStrc * pSrcCelFile, D2TileLibraryEntryStrc * pDstCelFile, uint32_t dwColorKey, uint8_t * pfnGetPaletteIndex) {
-    uint8_t* pbVar1;
-    uint8_t bVar2;
-    uint8_t bVar3;
-    uint16_t uVar4;
-    D2GroundSubTileStrc* pSrcFrameData;
-    D2GroundSubTileStrc* pDstFrame;
-    int iFrame;
-    uint32_t dwPacked;
     if (!pSrcCelFile) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ec);
       exit(-1);
-    } else if (!pDstCelFile) {
+    }
+    if (!pDstCelFile) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ed);
       exit(-1);
-    } else if (!pfnGetPaletteIndex) {
+    }
+    if (!pfnGetPaletteIndex) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ee);
       exit(-1);
-    } else {
-      if (!(pSrcCelFile->field14_0x44 & 0x80000)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ef);
-        exit(-1);
-      }
+    }
+    if (!(((uint8_t*)&pSrcCelFile->field14_0x44)[2] & 8)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ef);
+      exit(-1);
+    }
 
-      iFrame = 0;
-      if (pSrcCelFile->nSubTiles <= 0) {
-        return;
-      }
-
-      do {
-        dwPacked = *(uint32_t*)&pSrcCelFile->pSubTiles[iFrame].nOffsetX;
-        pSrcFrameData = &pSrcCelFile->pSubTiles[iFrame];
-        pDstFrame = &pDstCelFile->pSubTiles[iFrame];
-        pDstFrame->nOffsetX = (short int)dwPacked;
-        pDstFrame->nOffsetY = (short int)((uint32_t)dwPacked >> 0x10);
-        bVar2 = pSrcFrameData->nSubIdxLo;
-        bVar3 = pSrcFrameData->nSubIdxHi;
-        pDstFrame->nTextureCacheIndex = pSrcFrameData->nTextureCacheIndex;
-        pDstFrame->nSubIdxLo = bVar2;
-        pDstFrame->nSubIdxHi = bVar3;
-        uVar4 = pSrcFrameData->wDataLength;
-        pDstFrame->wFormat = pSrcFrameData->wFormat;
-        pDstFrame->wDataLength = uVar4;
-        uVar4 = pSrcFrameData->wField0E;
-        *(uint16_t*)&pDstFrame->field_0xc = *(uint16_t*)&pSrcFrameData->field_0xc;
-        pDstFrame->wField0E = uVar4;
-        pDstFrame->pPixelData = 0;
-        if (pSrcFrameData->pPixelData) {
-          SUBTILE_CompressWithColorKey((pfnRGBToPaletteIndex)pfnGetPaletteIndex, pSrcFrameData, pDstFrame, *(PALETTEENTRY*)&dwColorKey);
-          if (pDstFrame->wFormat & 4) {
-            pbVar1 = (uint8_t*)((intptr_t)&pDstCelFile->field14_0x44 + 2);
-            *pbVar1 |= 0x10;
-          }
+    for (int iFrame = 0; iFrame < pSrcCelFile->nSubTiles; iFrame++) {
+      D2GroundSubTileStrc* pDstFrame = &pDstCelFile->pSubTiles[iFrame];
+      D2GroundSubTileStrc* pSrcFrameData = &pSrcCelFile->pSubTiles[iFrame];
+      *pDstFrame = *pSrcFrameData;
+      pDstFrame->pPixelData = nullptr;
+      if (pSrcFrameData->pPixelData) {
+        SUBTILE_CompressWithColorKey((pfnRGBToPaletteIndex)pfnGetPaletteIndex, pSrcFrameData, pDstFrame, *(PALETTEENTRY*)&dwColorKey);
+        if (pDstFrame->wFormat & 4) {
+          ((uint8_t*)&pDstCelFile->field14_0x44)[2] |= 0x10;
         }
-
-        iFrame++;
-      } while (iFrame < pSrcCelFile->nSubTiles);
-
-      return;
+      }
     }
 }
 
