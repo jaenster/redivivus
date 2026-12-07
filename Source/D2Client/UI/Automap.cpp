@@ -1737,161 +1737,115 @@ void __stdcall AUTOMAP_RevealTownCallback(eD2LevelId eLevel, uint32_t nCellNo, i
     AUTOMAP_AddLayer(nPrevLayer);
 }
 
+// The absolute value. Unreferenced in 1.14d: AUTOMAP_DrawCellTree expands it.
+static inline int Unreferenced_00457450(int nValue) {
+    return nValue < 0 ? -nValue : nValue;
+}
+
 // Recursively draws automap cell tree using AVL node traversal. Applies fade effects, draws tiles with alpha based on game state. Checks viewport clipping and player proximity for highlight.
 // 1.14d mac: 0009b92e
 void __fastcall AUTOMAP_DrawCellTree(D2AutomapCellStrc * pCell, D2AutomapDrawCtxStrc * apDC6Layers) {
-    uint32_t eBorderType;
-    int32_t eFade;
-    D2UnitStrc* pPlayer;
-    int nHalfWidth;
-    int nPosX;
-    int nScreenX;
-    int nBorderOffsetX;
-    int nScreenY;
-    int nHalfHeight;
-    int nScreenY2;
-    D2GfxDataStrc sGfxData;
-    D2GfxTileRectStrc sClipRect;
-    int32_t nDrawMode;
-    do {
-      if (!pCell) {
-        return;
-      }
+    if (!pCell) {
+      return;
+    }
 
-      nBorderOffsetX = 0;
-      eBorderType = Path::DRAW_GetTypeOfBorder();
-      switch (eBorderType) {
+    int nBorderOffsetX = 0;
+    switch (Path::DRAW_GetTypeOfBorder()) {
+      case 1:
+        nBorderOffsetX = -(ui::ScreenSizeX / 4);
+        break;
+      case 2:
+        nBorderOffsetX = ui::ScreenSizeX / 4;
+        break;
+    }
+
+    int nPosX = pCell->xPixel * 10 / nAutoMapZoomDivisor;
+    int nPosY = pCell->yPixel * 10 / nAutoMapZoomDivisor;
+    nPosX -= nAutoMapScrollX;
+    nPosY -= nAutoMapScrollY;
+    if (nPosY >= apDC6Layers->nClipTop) {
+      AUTOMAP_DrawCellTree(pCell->pLess, apDC6Layers);
+    }
+
+    if (nPosY >= apDC6Layers->nClipTop && nPosY <= apDC6Layers->nClipBottom && nPosX >= apDC6Layers->nClipLeft && nPosX <= apDC6Layers->nClipRight) {
+      int32_t nDrawMode = 5;
+      D2GfxDataStrc sGfxData;
+      memset(&sGfxData, 0, sizeof(sGfxData));
+      sGfxData.nFrameNumber = pCell->nCellNo;
+      sGfxData.pDC6 = apDC6Layers->pDC6;
+      sGfxData.nDirection = 0;
+      switch (AUTOMAP_GetFade()) {
         case 1:
-          {
-            nBorderOffsetX = -(ui::ScreenSizeX / 4);
-            break;
-          }
-        case 2:
-          {
-            nBorderOffsetX = ui::ScreenSizeX / 4;
-            break;
-          }
-      }
-
-      nPosX = pCell->xPixel * 10 / nAutoMapZoomDivisor - nAutoMapScrollX;
-      nScreenY = pCell->yPixel * 10 / nAutoMapZoomDivisor - nAutoMapScrollY;
-      if (nScreenY >= apDC6Layers->nClipTop) {
-        AUTOMAP_DrawCellTree(pCell->pLess, apDC6Layers);
-        if (nScreenY >= apDC6Layers->nClipTop) {
-          if (nScreenY > apDC6Layers->nClipBottom) {
-            return;
-          }
-          if (nPosX >= apDC6Layers->nClipLeft && nPosX <= apDC6Layers->nClipRight) {
-            nDrawMode = 5;
-            memset(&sGfxData, 0, sizeof(sGfxData));
-            sGfxData.nFrameNumber = (int)pCell->nCellNo;
-            sGfxData.pDC6 = apDC6Layers->pDC6;
-            sGfxData.nDirection = 0;
-            eFade = AUTOMAP_GetFade();
-            switch (eFade) {
-              case 1:
-                {
-                  if (apDC6Layers->pDC6 == pAutoMapDC6[0] && !MiniMapType) {
-                    nScreenX = apDC6Layers->nOffsetX + nPosX;
-                    nScreenY2 = apDC6Layers->nOffsetY + nScreenY;
-                    nHalfHeight = ui::WindowSizeY / 2;
-                    nHalfWidth = SpellSel::WindowSizeX / 2;
-                    if (nScreenX >= nHalfWidth - 0x8c + nBorderOffsetX && nScreenX <= nHalfWidth + 0x8c + nBorderOffsetX && nScreenY2 >= nHalfHeight - 0x96 && nScreenY2 <= nHalfHeight + 0x82) {
-                      nBorderOffsetX = nHalfWidth - nScreenX + nBorderOffsetX;
-                      if (nBorderOffsetX < 0) {
-                        nBorderOffsetX = -nBorderOffsetX;
-                      }
-
-                      nScreenY2 = nHalfHeight - 10 - nScreenY2;
-                      if (nScreenY2 < 0) {
-                        nScreenY2 = -nScreenY2;
-                      }
-                      if (nBorderOffsetX > nScreenY2) {
-                        nScreenY2 += nBorderOffsetX * 2;
-                      } else {
-                        nScreenY2 = nBorderOffsetX + nScreenY2 * 2;
-                      }
-
-                      nScreenY2 /= 2;
-                      if (nScreenY2 < 0x96) {
-                        eFade = AUTOMAP_GetFade();
-                        nDrawMode = eFade != 2 ? 2 : 1;
-                        if (nScreenY2 < 100) {
-                          nDrawMode = 1;
-                          if (nScreenY2 < 0x32) {
-                            nDrawMode = 0;
-                          }
-                        }
-                      }
-                    }
+          if (apDC6Layers->pDC6 == pAutoMapDC6[0] && !MiniMapType) {
+            int nScreenX = apDC6Layers->nOffsetX + nPosX;
+            int nScreenY = apDC6Layers->nOffsetY + nPosY;
+            int nHalfHeight = ui::WindowSizeY / 2;
+            int nCenterY = nHalfHeight - 10;
+            int nHalfWidth = SpellSel::WindowSizeX / 2;
+            if (nScreenX >= nHalfWidth + nBorderOffsetX - 0x8c && nScreenX <= nHalfWidth + nBorderOffsetX + 0x8c && nScreenY >= nHalfHeight - 0x96 && nScreenY <= nHalfHeight + 0x82) {
+              int nDistX = Unreferenced_00457450(nHalfWidth - nScreenX + nBorderOffsetX);
+              int nDistY = Unreferenced_00457450(nCenterY - nScreenY);
+              int nDist = (nDistX > nDistY ? nDistY + 2 * nDistX : nDistX + 2 * nDistY) / 2;
+              if (nDist < 0x96) {
+                nDrawMode = AUTOMAP_GetFade() == 2 ? 1 : 2;
+                if (nDist < 100) {
+                  nDrawMode = 1;
+                  if (nDist < 0x32) {
+                    nDrawMode = 0;
                   }
-
-                  break;
                 }
-              case 2:
-                {
-                  LAB_0045957e:
+              }
+            }
+          }
+          break;
+        case 2:
+          nDrawMode = 1;
+          break;
+        case 3:
+          switch (UNIT::Player::GetPlayerUnit_UI()->nAct) {
+            case ACT_I:
+            case ACT_III:
+              switch (MiniMapType) {
+                case 1:
                   nDrawMode = 1;
                   break;
-                }
-              case 3:
-                {
-                  pPlayer = UNIT::Player::GetPlayerUnit_UI();
-                  switch (pPlayer->nAct) {
-                    case ACT_I:
-                      case ACT_III:
-                        {
-                          switch (MiniMapType) {
-                            case 1:
-                              {
-                                goto LAB_0045957e;
-                              }
-                          }
-
-                          nDrawMode = 2;
-                          break;
-                        }
-                  }
-
+                default:
+                  nDrawMode = 2;
                   break;
-                }
-            }
-
-            switch (MiniMapType) {
-              case 1:
-                {
-                  if (AutoMapLeft) {
-                    sClipRect.nX0 = 0;
-                    eBorderType = Hireables::HIREABLE_IsNotInMercPurchaseMode();
-                    sClipRect.nY0 = eBorderType ? 0x4b : -0x15;
-                  } else {
-                    sClipRect.nX0 = ui::ScreenSizeX - 0x119;
-                    sClipRect.nY0 = 0x39;
-                  }
-
-                  sClipRect.nX1 = sClipRect.nX0 + 0x117;
-                  sClipRect.nY1 = sClipRect.nY0 + 0xe1;
-                  break;
-                }
-              default:
-                {
-                  sClipRect.nX1 = ui::ScreenSizeX - 1;
-                  sClipRect.nY1 = Inv::ScreenSizeY - 1;
-                  sClipRect.nX0 = 0;
-                  sClipRect.nY0 = 0;
-                }
-            }
-
-            /* Draws all non units (so walls and stuff) */ D2gfx::D2GFX::D2GFX_DrawSprite6(&sGfxData, nPosX, nScreenY, &sClipRect, nDrawMode);
+              }
+              break;
           }
-        }
-      }
-      if (nScreenY > apDC6Layers->nClipBottom) {
-        return;
+          break;
       }
 
-      pCell = pCell->pMore;
-    } while (true);
+      D2GfxTileRectStrc sClipRect;
+      switch (MiniMapType) {
+        case 1:
+          if (AutoMapLeft) {
+            sClipRect.nX0 = 0;
+            sClipRect.nY0 = (Hireables::HIREABLE_IsNotInMercPurchaseMode() ? 0x60 : 0) - 0x15;
+          } else {
+            sClipRect.nX0 = ui::ScreenSizeX - 0x119;
+            sClipRect.nY0 = 0x39;
+          }
+
+          sClipRect.nX1 = sClipRect.nX0 + 0x117;
+          sClipRect.nY1 = sClipRect.nY0 + 0xe1;
+          break;
+        default:
+          sClipRect.nX0 = 0;
+          sClipRect.nX1 = ui::ScreenSizeX - 1;
+          sClipRect.nY0 = 0;
+          sClipRect.nY1 = Inv::ScreenSizeY - 1;
+          break;
+      }
+
+      D2gfx::D2GFX::D2GFX_DrawSprite6(&sGfxData, nPosX, nPosY, &sClipRect, nDrawMode);
+    }
+
+    if (nPosY <= apDC6Layers->nClipBottom) {
+      AUTOMAP_DrawCellTree(pCell->pMore, apDC6Layers);
+    }
 }
 
 // AUTOMAP_DrawMap - Renders all automap cell sprites.
@@ -2976,6 +2930,7 @@ BOOL __stdcall AUTOMAP_GetParty_ForEscMenuItem() {
     return ::D2Client::UI::Automap::AUTOMAP_GetParty();
 }
 
+static void * keep_00457450 = (0 ? (Unreferenced_00457450(*(int *)0), (void *)0) : (void *)0);
 static void * keep_00457810 = (0 ? (AUTOMAP_SubtractScroll(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::Automap
