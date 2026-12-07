@@ -781,7 +781,12 @@ export interface NS_D2CMP_SRC_SubTile<T extends Tier> {
     readonly "SUBTILE_CheckIfIsometricEmpty": EngineFunction<(this: void, pSubTileData: P<T, "uint8_t"> | undefined) => number>;
     readonly "SUBTILE_CompressIsometricShape": EngineFunction<(this: void, pSubTileEntry: P<T, "D2GroundSubTileStrc"> | undefined, pPixelData: P<T, "char"> | undefined) => void>;
     readonly "SUBTILE_CompressToRLE": EngineFunction<(this: void, pDataStart: P<T, "char"> | undefined, ppCompressedEnd: P<T, "uint32_t"> | undefined) => P<T, "char"> | undefined>;
-    readonly "SUBTILE_CompressWithColorKey": EngineFunction<(this: void, pfnGetPaletteIndex: P<T, "pfnRGBToPaletteIndex"> | undefined, pSrcSubTile: P<T, "D2GroundSubTileStrc"> | undefined, pDstSubTile: P<T, "D2GroundSubTileStrc"> | undefined, dwColorKey: number) => void>;
+    readonly "SUBTILE_CompressWithColorKey": EngineFunction<(this: void, pfnGetPaletteIndex: P<T, "pfnRGBToPaletteIndex"> | undefined, pSrcSubTile: P<T, "D2GroundSubTileStrc"> | undefined, pDstSubTile: P<T, "D2GroundSubTileStrc"> | undefined, tColorKey: {
+        peRed: number;
+        peGreen: number;
+        peBlue: number;
+        peFlags: number;
+    }) => void>;
     readonly "SUBTILE_ConvertRGBToIndexed": EngineFunction<(this: void, pSrcRGBData: P<T, "char"> | undefined, nRGBDataSize: number, dwColorKey: number, pfnGetPaletteIndex: P<T, "pfnRGBToPaletteIndex"> | undefined) => P<T, "char"> | undefined>;
     readonly "SUBTILE_ConvertToIndexed": EngineFunction<(this: void, pDstFrame: P<T, "D2GroundSubTileStrc"> | undefined, pSrcFrame: P<T, "D2GroundSubTileStrc"> | undefined, dwColorKey: number, pfnGetPaletteIndex: P<T, "pfnRGBToPaletteIndex"> | undefined) => void>;
     readonly "SUBTILE_CountRunLength": EngineFunction<(this: void, byRunValue: number, pCur: P<T, "char"> | undefined, pEnd: P<T, "char"> | undefined, nMaxRunLen: number, pbAtEnd: P<T, "BOOL"> | undefined, pbExactMatch: P<T, "uint32_t"> | undefined) => number>;

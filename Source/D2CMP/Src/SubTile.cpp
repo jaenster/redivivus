@@ -360,8 +360,8 @@ void __stdcall SUBTILE_ExtractIsometricPixels(D2GroundSubTileStrc * pSubTileEntr
     pSubTileEntry->pPixelData = pPixelBuf;
 }
 
-static void __stdcall SUBTILE_CompressWithColorKey(pfnRGBToPaletteIndex pfnGetPaletteIndex, D2GroundSubTileStrc * pSrcSubTile, D2GroundSubTileStrc * pDstSubTile, uint32_t dwColorKey) {
-    uint8_t* pPixels = (uint8_t*)SUBTILE_ConvertRGBToIndexed((char*)pSrcSubTile->pPixelData, (uint32_t)pSrcSubTile->wDataLength, dwColorKey, pfnGetPaletteIndex);
+static void __stdcall SUBTILE_CompressWithColorKey(pfnRGBToPaletteIndex pfnGetPaletteIndex, D2GroundSubTileStrc * pSrcSubTile, D2GroundSubTileStrc * pDstSubTile, PALETTEENTRY tColorKey) {
+    uint8_t* pPixels = (uint8_t*)SUBTILE_ConvertRGBToIndexed((char*)pSrcSubTile->pPixelData, (uint32_t)pSrcSubTile->wDataLength, *(uint32_t*)&tColorKey, pfnGetPaletteIndex);
     if (Unreferenced_0060d7c0(pPixels)) {
       pDstSubTile->wFormat = 0;
       pDstSubTile->wDataLength = 0;
@@ -439,7 +439,7 @@ void __fastcall CELCMP_CompressAllFramesWithColorKey(D2TileLibraryEntryStrc * pS
         pDstFrame->wField0E = uVar4;
         pDstFrame->pPixelData = 0;
         if (pSrcFrameData->pPixelData) {
-          SUBTILE_CompressWithColorKey((pfnRGBToPaletteIndex)pfnGetPaletteIndex, pSrcFrameData, pDstFrame, dwColorKey);
+          SUBTILE_CompressWithColorKey((pfnRGBToPaletteIndex)pfnGetPaletteIndex, pSrcFrameData, pDstFrame, *(PALETTEENTRY*)&dwColorKey);
           if (pDstFrame->wFormat & 4) {
             pbVar1 = (uint8_t*)((intptr_t)&pDstCelFile->field14_0x44 + 2);
             *pbVar1 |= 0x10;
