@@ -89,8 +89,32 @@ static double gnSoundAttenuation_Max = 0.00009999999747378752; D2_STATIC_GUARD(g
 static int32_t gnSoundGlobalVolume = 0xff; D2_STATIC_GUARD(gnSoundGlobalVolume, "gnSoundGlobalVolume");
 static uint32_t g_nSoundSampleParam = 0; D2_STATIC_GUARD(g_nSoundSampleParam, "g_nSoundSampleParam");
 static D2SoundListNodeStrc * gpSoundSampleList = 0; D2_STATIC_GUARD(gpSoundSampleList, "gpSoundSampleList");
-HANDLE ghSoundThreadStopEvent = 0; D2_GLOBAL_GUARD(ghSoundThreadStopEvent, "ghSoundThreadStopEvent");
-HANDLE ghSoundThread = 0; D2_GLOBAL_GUARD(ghSoundThread, "ghSoundThread");
+// @data ghSoundThreadStopEvent
+// @wasnamed ghSoundThread
+// @evidence Stores the result of CreateEventA at 0051654a - an EVENT, not a thread.
+// SetEvent(it) at 00515129 and CloseHandle at 00515148. The genuine thread handle is 00881810, which
+// stores CreateThread at 00516566 and is the one passed to WaitForSingleObject at 0051513a.
+static HANDLE ghSoundThreadStopEvent = 0; D2_STATIC_GUARD(ghSoundThreadStopEvent, "ghSoundThreadStopEvent");
+static HANDLE ghSoundThread = 0; D2_STATIC_GUARD(ghSoundThread, "ghSoundThread");
+
+// The sound thread's stop sits at 00515120, right before this file's first function, and on the
+// Mac in the same unit as the thread it stops (002e87df); the thread handles are this file's own.
+namespace D2Sound::Sound {
+
+void __stdcall SOUND_StopSoundThread() {
+    if (!(ghSoundThread && ghSoundThreadStopEvent)) {
+      return;
+    }
+
+    SetEvent(ghSoundThreadStopEvent);
+    WaitForSingleObject(ghSoundThread, -1);
+    CloseHandle(ghSoundThreadStopEvent);
+    CloseHandle(ghSoundThread);
+    ghSoundThreadStopEvent = (HANDLE)0x0;
+    ghSoundThread = (HANDLE)0x0;
+}
+
+} // namespace D2Sound::Sound
 
 namespace D2Sound::Src::D2SoundSmp {
 

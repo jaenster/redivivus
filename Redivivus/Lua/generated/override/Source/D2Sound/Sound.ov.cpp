@@ -13,7 +13,6 @@ namespace D2Sound::Sound { constexpr auto d2lua_ov_12632 = &SOUND_InitDirectSoun
 #if D2_MAC_CARBON
 namespace D2Sound::Sound { constexpr auto d2lua_ov_12633 = &SOUND_Initialize; }
 #endif
-namespace D2Sound::Sound { constexpr auto d2lua_ov_12634 = &SOUND_StopSoundThread; }
 
 D2LUA_OV_CHECK("D2Sound.Sound.SOUND_ReleaseEAXInterfaces", ::D2Sound::Sound::d2lua_ov_12629, "v");
 D2LUA_OV_CHECK("D2Sound.Sound.SOUND_ApplyEAXEnvironment", ::D2Sound::Sound::d2lua_ov_12630, "vp");
@@ -24,7 +23,6 @@ D2LUA_OV_CHECK("D2Sound.Sound.SOUND_InitDirectSound", ::D2Sound::Sound::d2lua_ov
 #if D2_MAC_CARBON
 D2LUA_OV_CHECK("D2Sound.Sound.SOUND_Initialize", ::D2Sound::Sound::d2lua_ov_12633, "vnn");
 #endif
-D2LUA_OV_CHECK("D2Sound.Sound.SOUND_StopSoundThread", ::D2Sound::Sound::d2lua_ov_12634, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(12629, "D2Sound.Sound.SOUND_ReleaseEAXInterfaces", ::D2Sound::Sound::d2lua_ov_12629, 4, "v", ""),
@@ -36,7 +34,6 @@ static const D2LuaOvEntry s_aEntries[] = {
 #if D2_MAC_CARBON
     D2LUA_OV(12633, "D2Sound.Sound.SOUND_Initialize", ::D2Sound::Sound::d2lua_ov_12633, 4, "vnn", ""),
 #endif
-    D2LUA_OV(12634, "D2Sound.Sound.SOUND_StopSoundThread", ::D2Sound::Sound::d2lua_ov_12634, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Sound_Sound = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
