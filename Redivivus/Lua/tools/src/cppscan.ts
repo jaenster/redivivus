@@ -230,7 +230,7 @@ export function parseHead(head: string): Omit<FunctionHead, "namespace" | "condi
         .replace(/__attribute__\s*\(\((?:[^()]|\([^()]*\))*\)\)/g, " ")
         .replace(/\[\[[^\]]*\]\]/g, " ")
         .replace(/__declspec\s*\([^)]*\)/g, " ")
-        .replace(/\b(static|inline|extern|virtual|constexpr|explicit|friend|D2_FORCEINLINE|D2_SEED_ROLL_INLINE|__forceinline|D2_INLINE|D2_NOINLINE|__inline|__cdecl|__stdcall|__fastcall|__thiscall|WINAPI|CALLBACK|APIENTRY|STDCALL)\b/g, " ")
+        .replace(/\b(static|inline|extern|virtual|constexpr|explicit|friend|D2_FORCEINLINE|D2_SEED_ROLL_INLINE|__forceinline|D2_INLINE|D2_FORCEINLINE_EXPORTED|D2_NOINLINE|__inline|__cdecl|__stdcall|__fastcall|__thiscall|WINAPI|CALLBACK|APIENTRY|STDCALL)\b/g, " ")
         .replace(/\s+/g, " ")
         .trim();
     if (/\bWINAPI\b|\bCALLBACK\b|\bAPIENTRY\b/.test(words)) conv = "__stdcall";
