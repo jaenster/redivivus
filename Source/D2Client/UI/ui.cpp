@@ -3342,138 +3342,100 @@ static void UI_BuildUberBossImmunityString(D2UnitStrc * pUnit) {
 // @sourcefile .\UI\ui.cpp
 // 1.14d mac: 000f5a08
 void __fastcall UI_FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxLength) {
-    // Frame slots -560..-32 are ONE object: &wszItemName is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    #pragma pack(push, 1)
-    struct __frame0_t {
-      uint16_t wszItemName;
-      uint8_t wszItemNameTail[254];
-      uint16_t wszGoldName;
-      uint32_t wszGoldNameTail[63];
-      uint8_t __pad510[2];
-      char szGoldAmount[12];
-      uint16_t* pBaseName;
-    };
-    #pragma pack(pop)
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 528, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    int nQuality;
-    BOOL bHasFlag;
-    D2ItemsTxt* pItemTxt;
-    uint32_t bIsRune;
-    eD2ItemTypes eItemType;
-    uint16_t* pTmpStr;
-    int32_t nStrLen;
-    uint32_t* pDwFill;
-    uint16_t wszGoldAmount[10];
-    uint16_t* pOutput;
-    int nColorCode;
-    gnMercenaryHealthBarScreenY += -0x10;
+    gnMercenaryHealthBarScreenY -= 0x10;
     if (!pUnit) {
       return;
     }
 
-    pOutput = wszText;
-    __frame0.pBaseName = UNIT::CUnit::GetName(pUnit);
-    nColorCode = 0;
-    nQuality = D2Common::ITEMS::Items::GetItemQuality(pUnit);
-    switch (nQuality) {
+    uint16_t* wszBaseName = UNIT::CUnit::GetName(pUnit);
+    int nColor = 0;
+    switch (D2Common::ITEMS::Items::GetItemQuality(pUnit)) {
       case 6:
-        nColorCode = 9;
-      break;
+        nColor = 9;
+        break;
       case 8:
-        nColorCode = 8;
-      break;
+        nColor = 8;
+        break;
       case 9:
-        nColorCode = 10;
-      break;
+        nColor = 10;
+        break;
       case 4:
-        nColorCode = 3;
-      break;
+        nColor = 3;
+        break;
       case 5:
-        nColorCode = 2;
-      break;
+        nColor = 2;
+        break;
       case 7:
-        nColorCode = 4;
-      break;
+        nColor = 4;
+        break;
       default:
-        bHasFlag = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_SOCKETED, 0x5aa, ".\\UI\\ui.cpp");
-      if (bHasFlag || (bHasFlag = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_ETHEREAL, 0x5ae, ".\\UI\\ui.cpp") , bHasFlag != 0)) {
-        nColorCode = 5;
-      }
+        if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_SOCKETED, 0x5aa, ".\\UI\\ui.cpp")) {
+          nColor = 5;
+        } else if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_ETHEREAL, 0x5ae, ".\\UI\\ui.cpp")) {
+          nColor = 5;
+        }
+        break;
     }
 
-    pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId);
-    if (pItemTxt->bQuest != '\0' && pItemTxt->dwCode != 0x2067656c) {
-      nColorCode = 4;
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId);
+    if (pItemTxt->bQuest && pItemTxt->dwCode != 0x2067656c) {
+      nColor = 4;
     }
 
-    nQuality = pItemTxt->dwCode;
-    if (nQuality == 0x20686563 || nQuality == 0x20746562 || nQuality == 0x20736574 || nQuality == 0x20646566 || nQuality == 0x20616f74 || nQuality == 0x206e6864 || nQuality == 0x20796562 || nQuality == 0x2072626d || nQuality == 0x20316b70 || nQuality == 0x20326b70 || nQuality == 0x20336b70 || (bIsRune = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Rune) , bIsRune != 0)) {
-      nColorCode = 8;
+    uint32_t dwCode = pItemTxt->dwCode;
+    if (dwCode == 0x20686563 || dwCode == 0x20746562 || dwCode == 0x20736574 || dwCode == 0x20646566 || dwCode == 0x20616f74 || dwCode == 0x206e6864 || dwCode == 0x20796562 || dwCode == 0x2072626d || dwCode == 0x20316b70 || dwCode == 0x20326b70 || dwCode == 0x20336b70 || D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Rune)) {
+      nColor = 8;
     }
 
-    __frame0.wszGoldName = L'\0';
-    pDwFill = __frame0.wszGoldNameTail;
-    for (nQuality = 0x3f; nQuality; nQuality--) {
-      *pDwFill = 0;
-      pDwFill++;
-    }
-
-    *(uint16_t*)pDwFill = 0;
-    eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit);
-    if (eItemType == ITEMTYPE_Gold) {
-      nQuality = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wszGoldAmount[0] = L'\0';
-      wszGoldAmount[1] = 0;
-      wszGoldAmount[2] = 0;
-      wszGoldAmount[3] = 0;
-      wszGoldAmount[4] = 0;
-      wszGoldAmount[5] = 0;
-      wszGoldAmount[6] = 0;
-      wszGoldAmount[7] = 0;
-      wszGoldAmount[8] = 0;
-      wszGoldAmount[9] = 0;
-      wsprintfA(__frame0.szGoldAmount, "%i", nQuality);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszGoldAmount, __frame0.szGoldAmount, 9);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(&__frame0.wszGoldName, wszGoldAmount);
-      pTmpStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(&__frame0.wszGoldName, pTmpStr);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(&__frame0.wszGoldName, __frame0.pBaseName);
-      pTmpStr = pOutput;
-      if (!pOutput) {
-        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(&__frame0.wszGoldName, nHealthBarScreenX, gnMercenaryHealthBarScreenY, nColorCode, 1);
+    uint16_t wszName[0x80] = {0};
+    if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit) == ITEMTYPE_Gold) {
+      char szGold[12];
+      int nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
+      uint16_t wszGold[10];
+      wszGold[0] = 0;
+      wszGold[1] = 0;
+      wszGold[2] = 0;
+      wszGold[3] = 0;
+      wszGold[4] = 0;
+      wszGold[5] = 0;
+      wszGold[6] = 0;
+      wszGold[7] = 0;
+      wszGold[8] = 0;
+      wszGold[9] = 0;
+      wsprintfA(szGold, "%i", nGold);
+      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszGold, szGold, 9);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszName, wszGold);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszName, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszName, wszBaseName);
+      if (!wszText) {
+        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY, nColor, 1);
         return;
       }
 
-      AppendAsWideChar(&__frame0.wszGoldName, nColorCode);
-      nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(&__frame0.wszGoldName);
-      if (!(nStrLen < nMaxLength)) {
+      AppendAsWideChar(wszName, nColor);
+      if (!(D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszName) < nMaxLength)) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5e0);
         exit(-1);
       }
 
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(pTmpStr, &__frame0.wszGoldName);
-      return;
-    } else {
-      __frame0.wszItemName = L'\0';
-      Fog::File::CONTAINER_InitializeBuffer(__frame0.wszItemNameTail, 2, 0x7f, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      Inv::GetItemName(pUnit, &__frame0.wszItemName, 0x100);
-      pTmpStr = pOutput;
-      if (!pOutput) {
-        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(&__frame0.wszItemName, nHealthBarScreenX, gnMercenaryHealthBarScreenY, nColorCode, 1);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, wszName);
+    } else if (pUnit) {
+      uint16_t wszItemName[0x80];
+      wszItemName[0] = 0;
+      Fog::File::CONTAINER_InitializeBuffer(&wszItemName[1], sizeof(wszItemName[0]), _countof(wszItemName) - 1, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      Inv::GetItemName(pUnit, wszItemName, 0x100);
+      if (!wszText) {
+        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszItemName, nHealthBarScreenX, gnMercenaryHealthBarScreenY, nColor, 1);
         return;
       }
 
-      AppendAsWideChar(&__frame0.wszItemName, nColorCode);
-      nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(&__frame0.wszItemName);
-      if (!(nStrLen < nMaxLength)) {
+      AppendAsWideChar(wszItemName, nColor);
+      if (!(D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszItemName) < nMaxLength)) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5eb);
         exit(-1);
       }
 
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(pTmpStr, &__frame0.wszItemName);
-      return;
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, wszItemName);
     }
 }
 
@@ -6419,7 +6381,7 @@ inline int __stdcall UI_GetControlConfigRowCount() {
 }
 
 // 1.14d mac: 000cdbd0
-void __fastcall UI_ScrollConfigListVertical(int32_t nSteps) {
+D2_INLINE void __fastcall UI_ScrollConfigListVertical(int32_t nSteps) {
     if (nSteps < -1) {
       for (int32_t i = nSteps; i < 0; i++) {
         UI_ScrollConfigListVertical(-1);
@@ -6680,7 +6642,7 @@ static BOOL UI_IsMouseOverActiveControlConfigButton(int32_t nMouseX, int32_t nMo
     return 0;
 }
 
-uint32_t __fastcall Unreferenced_004a4aa0(int32_t nIgnoredRegion) {
+D2_INLINE uint32_t __fastcall Unreferenced_004a4aa0(int32_t nIgnoredRegion) {
     int iVar1 = 0;
     while (!gaControlConfigRegionMouseState[iVar1] || iVar1 == nIgnoredRegion) {
       iVar1++;
@@ -6700,221 +6662,93 @@ void __stdcall UI_UpdateConfigControlsState(int32_t nMouseXStack, int32_t nMouse
     static int gbUICtrlConfigNeedRefresh; D2_STATIC_GUARD_BSS(gbUICtrlConfigNeedRefresh, "D2Client::UI::ui::UI_UpdateConfigControlsState::gbUICtrlConfigNeedRefresh");
     static int gbUICtrlConfigPendingKey; D2_STATIC_GUARD_BSS(gbUICtrlConfigPendingKey, "D2Client::UI::ui::UI_UpdateConfigControlsState::gbUICtrlConfigPendingKey");
 
-    uint32_t* pdwRegionState;
-    uint32_t dwNowTick;
-    DWORD dwTickCount;
-    int64_t nMaxScrollRows;
-    int nPrevSelection;
     gnUICtrlConfigActiveButton = 3;
     if (gnUICtrlConfigButton3State) {
-      gnUICtrlConfigActiveButton = 3;
       return;
     }
 
-    int nMouseInTopScroll;
-    nMouseInTopScroll = UI_IsMouseInControlConfigArea(nMouseXStack, nMouseYStack);
-    int nMouseInBottomScroll;
-    nMouseInBottomScroll = UI_IsMouseOnUpArrow(nMouseXStack, nMouseYStack);
-    int nMouseInLeftScroll;
-    nMouseInLeftScroll = UI_IsMouseOnDownArrow(nMouseXStack, nMouseYStack);
-    int nMouseInRightScroll;
-    nMouseInRightScroll = UI_IsMouseOnScrollBar(nMouseXStack, nMouseYStack);
-    int nMouseInScrollbar;
-    nMouseInScrollbar = UI_IsMouseOnScrollThumb(nMouseXStack, nMouseYStack);
-    int nMouseInButton;
-    nMouseInButton = UI_IsMouseBelowScrollThumb(nMouseXStack, nMouseYStack);
-    int32_t nHoveredTab;
-    nHoveredTab = UI_GetControlConfigTabIndex(nMouseXStack, nMouseYStack);
-    int* pButtonState;
-    pButtonState = gaControlConfigRegionMouseState;
-    do {
-      if (*pButtonState && pButtonState != &gnUICtrlConfigHoveredControl) {
-        goto handle_list_area;
-      }
-
-      pButtonState++;
-    } while ((intptr_t)pButtonState < (intptr_t)((char*)&gaControlConfigRegionMouseState + sizeof(gaControlConfigRegionMouseState)));
-
-    if (!nMouseInTopScroll && !nMouseInBottomScroll && !nMouseInLeftScroll && !nMouseInRightScroll && !nMouseInScrollbar && !nMouseInButton && nHoveredTab == 3) {
+    int bInList = UI_IsMouseInControlConfigArea(nMouseXStack, nMouseYStack);
+    int bOnUpArrow = UI_IsMouseOnUpArrow(nMouseXStack, nMouseYStack);
+    int bOnDownArrow = UI_IsMouseOnDownArrow(nMouseXStack, nMouseYStack);
+    int bAboveThumb = UI_IsMouseOnScrollBar(nMouseXStack, nMouseYStack);
+    int bOnThumb = UI_IsMouseOnScrollThumb(nMouseXStack, nMouseYStack);
+    int bBelowThumb = UI_IsMouseBelowScrollThumb(nMouseXStack, nMouseYStack);
+    int bOnButton = UI_GetControlConfigTabIndex(nMouseXStack, nMouseYStack) != 3;
+    if (Unreferenced_004a4aa0(7) && !bInList && !bOnUpArrow && !bOnDownArrow && !bAboveThumb && !bOnThumb && !bBelowThumb && !bOnButton) {
       gnUICtrlConfigButton3State = gnUICtrlConfigMouseButtonState;
       return;
     }
 
-    handle_list_area:
-    pdwRegionState = (uint32_t*)gaControlConfigRegionMouseState;
-    do {
-      if (*pdwRegionState && pdwRegionState != (uint32_t*)gaControlConfigRegionMouseState) {
-        goto handle_up_arrow;
-      }
-
-      pdwRegionState++;
-    } while ((intptr_t)pdwRegionState < (intptr_t)((char*)&gaControlConfigRegionMouseState + sizeof(gaControlConfigRegionMouseState)));
-
-    if (nMouseInTopScroll || gaControlConfigRegionMouseState[0]) {
-      int32_t nRowAtY;
+    if (Unreferenced_004a4aa0(0) && (bInList || gaControlConfigRegionMouseState[0])) {
       gaControlConfigRegionMouseState[0] = gnUICtrlConfigMouseButtonState;
       if (gnUICtrlConfigMouseButtonState) {
-        nMouseInTopScroll = (WindowSizeY - 0x1a4) / 2;
-        if (nMouseYStack < nMouseInTopScroll + 0x28) {
+        int nListTop = UI_CTRLCFG_LIST_TOP();
+        if (nMouseYStack < nListTop + 0x28) {
           UI_ScrollConfigListHorizontal(-1);
         }
-        if (nMouseYStack > nMouseInTopScroll + 0x136) {
+        if (nMouseYStack > nListTop + 0x136) {
           UI_ScrollConfigListHorizontal(1);
         }
 
-        nPrevSelection = g_ControlConfigUIState;
-        nMouseInTopScroll = nConfigControlSelected;
-        nRowAtY = UI_GetControlConfigRowAtY(nMouseYStack);
-        g_ControlConfigUIState = nRowAtY;
+        int nPrevColumn = nConfigControlSelected;
+        int nPrevRow = g_ControlConfigUIState;
+        int nRow = UI_GetControlConfigRowAtY(nMouseYStack);
+        g_ControlConfigUIState = nRow;
         nConfigControlSelected = UI_IsMouseInRightColumn(nMouseXStack);
-        if (gpStatDescriptorTable[nRowAtY].nCmdIndex == 0x39) {
-          nConfigControlSelected = nMouseInTopScroll;
-          g_ControlConfigUIState = nPrevSelection;
+        if (gpStatDescriptorTable[nRow].nCmdIndex == 0x39) {
+          nConfigControlSelected = nPrevColumn;
+          g_ControlConfigUIState = nPrevRow;
         }
       }
     }
 
-    handle_up_arrow:
-    pButtonState = gaControlConfigRegionMouseState;
-    do {
-      if (*pButtonState && pButtonState != gaControlConfigRegionMouseState + 1) {
-        goto handle_down_arrow;
-      }
-
-      pButtonState++;
-    } while ((intptr_t)pButtonState < (intptr_t)((char*)&gaControlConfigRegionMouseState + sizeof(gaControlConfigRegionMouseState)));
-
-    if (nMouseInBottomScroll) {
+    if (Unreferenced_004a4aa0(1) && bOnUpArrow) {
       gaControlConfigRegionMouseState[1] = gnUICtrlConfigMouseButtonState;
-      if (gnUICtrlConfigMouseButtonState) {
-        dwNowTick = GetTickCount();
-        if (dwNowTick > gbUICtrlConfigPendingKey + 0x32U) {
-          gbUICtrlConfigPendingKey = GetTickCount();
-          nMaxScrollRows = UI_GetControlConfigRowCount();
-          nMouseInTopScroll = gnUICtrlConfigScrollOffset;
-          if (gnUICtrlConfigScrollOffset > 0) {
-            nMouseInTopScroll = gnUICtrlConfigScrollOffset - 1;
-          }
-          if (nMouseInTopScroll >= 0) {
-            gnUICtrlConfigScrollOffset = nMouseInTopScroll;
-          }
-
-          gnUICtrlConfigScrollPosition = (gnUICtrlConfigScrollMaxLines * -0xc + 0xf6) * gnUICtrlConfigScrollOffset / (int)nMaxScrollRows + 0x2f + (WindowSizeY - 0x1a4) / 2;
-        }
+      if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
+        gbUICtrlConfigPendingKey = GetTickCount();
+        UI_ScrollConfigListVertical(-1);
       }
     }
 
-    handle_down_arrow:
-    pButtonState = gaControlConfigRegionMouseState;
-    do {
-      if (*pButtonState && pButtonState != gaControlConfigRegionMouseState + 2) {
-        goto handle_page_up;
-      }
-
-      pButtonState++;
-    } while ((intptr_t)pButtonState < (intptr_t)((char*)&gaControlConfigRegionMouseState + sizeof(gaControlConfigRegionMouseState)));
-
-    if (nMouseInLeftScroll) {
+    if (Unreferenced_004a4aa0(2) && bOnDownArrow) {
       gaControlConfigRegionMouseState[2] = gnUICtrlConfigMouseButtonState;
-      if (gnUICtrlConfigMouseButtonState) {
-        dwTickCount = GetTickCount();
-        if (dwTickCount > gbUICtrlConfigPendingKey + 0x32U) {
-          gbUICtrlConfigPendingKey = GetTickCount();
-          nMaxScrollRows = UI_GetControlConfigRowCount();
-          nMouseInBottomScroll = (int)nMaxScrollRows;
-          nMouseInTopScroll = gnUICtrlConfigScrollOffset;
-          if (gnUICtrlConfigScrollOffset < nMouseInBottomScroll) {
-            nMouseInTopScroll = gnUICtrlConfigScrollOffset + 1;
-          }
-          if (nMouseInTopScroll <= nMouseInBottomScroll) {
-            gnUICtrlConfigScrollOffset = nMouseInTopScroll;
-          }
-
-          gnUICtrlConfigScrollPosition = (gnUICtrlConfigScrollMaxLines * -0xc + 0xf6) * gnUICtrlConfigScrollOffset / nMouseInBottomScroll + 0x2f + (WindowSizeY - 0x1a4) / 2;
-        }
+      if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
+        gbUICtrlConfigPendingKey = GetTickCount();
+        UI_ScrollConfigListVertical(1);
       }
     }
 
-    handle_page_up:
-    pButtonState = gaControlConfigRegionMouseState;
-    do {
-      if (*pButtonState && pButtonState != gaControlConfigRegionMouseState + 3) {
-        goto handle_scroll_thumb;
-      }
-
-      pButtonState++;
-    } while ((intptr_t)pButtonState < (intptr_t)((char*)&gaControlConfigRegionMouseState + sizeof(gaControlConfigRegionMouseState)));
-
-    if (nMouseInRightScroll) {
+    if (Unreferenced_004a4aa0(3) && bAboveThumb) {
       gaControlConfigRegionMouseState[3] = gnUICtrlConfigMouseButtonState;
+      if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
+        gbUICtrlConfigPendingKey = GetTickCount();
+        UI_ScrollConfigListVertical(1 - UI_CTRLCFG_VISIBLE_LINES());
+      }
+    }
+
+    if (Unreferenced_004a4aa0(4) && (bOnThumb || gaControlConfigRegionMouseState[4])) {
+      if (bOnThumb && !gaControlConfigRegionMouseState[4] && gnUICtrlConfigMouseButtonState) {
+        gnUICtrlConfigHoveredControl = gnUICtrlConfigScrollPosition;
+        gbUICtrlConfigNeedRefresh = nMouseYStack;
+      }
+
+      gaControlConfigRegionMouseState[4] = gnUICtrlConfigMouseButtonState;
       if (gnUICtrlConfigMouseButtonState) {
-        dwTickCount = GetTickCount();
-        if (dwTickCount > gbUICtrlConfigPendingKey + 0x32U) {
-          gbUICtrlConfigPendingKey = GetTickCount();
-          UI_ScrollConfigListVertical(-0xe);
-        }
+        UI_ScrollConfigListVertical((gnUICtrlConfigHoveredControl - UI_CTRLCFG_LIST_TOP() - gbUICtrlConfigNeedRefresh + nMouseYStack - 0x2f) * (gnUICtrlConfigColumnWidth + 1) / UI_CTRLCFG_TRACK_SPAN() - gnUICtrlConfigScrollOffset);
       }
     }
 
-    handle_scroll_thumb:
-    nMouseInTopScroll = gnUICtrlConfigMouseButtonState;
-    pButtonState = gaControlConfigRegionMouseState;
-    do {
-      if (*pButtonState && pButtonState != gaControlConfigRegionMouseState + 4) {
-        goto handle_page_down;
-      }
-
-      pButtonState++;
-    } while ((intptr_t)pButtonState < (intptr_t)((char*)&gaControlConfigRegionMouseState + sizeof(gaControlConfigRegionMouseState)));
-
-    if (!nMouseInScrollbar) {
-      if (!gaControlConfigRegionMouseState[4]) {
-        goto handle_page_down;
-      }
-    } else if (!gaControlConfigRegionMouseState[4] && gnUICtrlConfigMouseButtonState) {
-      gnUICtrlConfigHoveredControl = gnUICtrlConfigScrollPosition;
-      gbUICtrlConfigNeedRefresh = nMouseYStack;
-    }
-
-    gaControlConfigRegionMouseState[4] = gnUICtrlConfigMouseButtonState;
-    if (gnUICtrlConfigMouseButtonState) {
-      UI_ScrollConfigListVertical((gnUICtrlConfigHoveredControl - (WindowSizeY - 0x1a4) / 2 - gbUICtrlConfigNeedRefresh - 0x2f + nMouseYStack) * (gnUICtrlConfigColumnWidth + 1) / (gnUICtrlConfigScrollMaxLines * -0xc + 0xf6) - gnUICtrlConfigScrollOffset);
-    }
-
-    handle_page_down:
-    pButtonState = gaControlConfigRegionMouseState;
-    do {
-      if (*pButtonState && pButtonState != gaControlConfigRegionMouseState + 5) {
-        goto handle_tab_buttons;
-      }
-
-      pButtonState++;
-    } while ((intptr_t)pButtonState < (intptr_t)((char*)&gaControlConfigRegionMouseState + sizeof(gaControlConfigRegionMouseState)));
-
-    if (nMouseInButton) {
-      gaControlConfigRegionMouseState[5] = nMouseInTopScroll;
-      if (nMouseInTopScroll) {
-        dwTickCount = GetTickCount();
-        if (dwTickCount > gbUICtrlConfigPendingKey + 0x32U) {
-          gbUICtrlConfigPendingKey = GetTickCount();
-          UI_ScrollConfigListVertical(0xe);
-        }
+    if (Unreferenced_004a4aa0(5) && bBelowThumb) {
+      gaControlConfigRegionMouseState[5] = gnUICtrlConfigMouseButtonState;
+      if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
+        gbUICtrlConfigPendingKey = GetTickCount();
+        UI_ScrollConfigListVertical(UI_CTRLCFG_VISIBLE_LINES() - 1);
       }
     }
 
-    handle_tab_buttons:
-    pButtonState = gaControlConfigRegionMouseState;
-    while (!*pButtonState || pButtonState == gaControlConfigRegionMouseState + 6) {
-      pButtonState++;
-      if ((intptr_t)pButtonState >= (intptr_t)((char*)&gaControlConfigRegionMouseState + sizeof(gaControlConfigRegionMouseState))) {
-        if (nHoveredTab == 3) {
-          return;
-        }
-
-        gaControlConfigRegionMouseState[6] = gnUICtrlConfigMouseButtonState;
-        gnUICtrlConfigActiveButton = UI_GetControlConfigTabIndex(nMouseXStack, nMouseYStack);
-        return;
-      }
+    if (Unreferenced_004a4aa0(6) && bOnButton) {
+      gaControlConfigRegionMouseState[6] = gnUICtrlConfigMouseButtonState;
+      gnUICtrlConfigActiveButton = UI_GetControlConfigTabIndex(nMouseXStack, nMouseYStack);
     }
 }
 
@@ -8321,5 +8155,6 @@ static void * keep_004535f0 = (0 ? (UI_SetButtonKeyBinding(*(D2UIKeyBindingSetSt
 static void * keep_0049d310 = (0 ? (UI_ReadLineFromShortArray(*(short * *)0, *(int32_t *)0, *(short * * *)0), (void *)0) : (void *)0);
 static void * keep_004a4a00 = (0 ? (UI_IsMouseOverControlConfigTab(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004a4a80 = (0 ? (UI_IsMouseOverActiveControlConfigButton(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004a4aa0 = (0 ? (Unreferenced_004a4aa0(*(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::ui

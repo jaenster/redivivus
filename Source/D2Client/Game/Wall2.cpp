@@ -321,135 +321,94 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_18(D2UnitStrc * p
 
 // Client-side world-render entry for a single unit. Performs visibility culling first: skips drawing if the no-draw flag is set, a dead player whose body has no playerbody state, or a player/merc with attached/invis state; honors perspective bounds and a line-of-sight check. Computes screen X/Y (perspective-scaled with world offsets, or target X/Y otherwise) then dispatches by unit type to the gfx draw routine DRAW_WORLD_Unit_1: players run the whip/leap skill-trail pre/post hooks; monsters pass an IsMonsterGhostly palette-shift flag and run charge-trail hooks; missiles apply the MissilesTxt x/y/z offsets. On a successful draw sets UNITFLAG_AUTOMAP on the unit. Restores the default perspective factor on exit when perspective was active.
 // 1.14d mac: 00126ea2
-void __fastcall DRAW_WORLD_Unit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t nDrawLayer) {
-    uint32_t bInViewBounds;
-    int32_t nAnimMode;
-    D2MissilesTxt* pMissileTxt;
-    int nMissileId;
-    BOOL bOrder;
-    DRAWMODE nDrawY;
-    eD2UnitType eLocalUnitType;
-    DRAWMODE nDrawX;
-    uint32_t bPerspective;
-    bPerspective = nDrawLayer;
-    if (!nDrawLayer) {
-      if (pUnit) {
-        if (FlagBit_D2UnitStrc_eUnitFlagsEx_18(pUnit)) {
-          return;
-        }
-
-        goto cull_hidden_units;
-      }
-    } else {
-      cull_hidden_units:
-      if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead && (bOrder = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody) , !bOrder)) {
-        return;
-      }
-      if (!bPerspective && pUnit && (int)pUnit->eUnitType > 0 && (int)pUnit->eUnitType <= 2) {
-        bOrder = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_attached);
-        if (bOrder) {
-          return;
-        }
-
-        bOrder = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_invis);
-        if (bOrder) {
-          return;
-        }
-      }
-    }
-
-    bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
-    int32_t nPrecisionX;
-    nPrecisionX = D2Common::Units::GetPrecisionX(pUnit);
-    int32_t nYpos;
-    nYpos = D2Common::Units::GetPrecisionY(pUnit);
-    if (bPerspective) {
-      bInViewBounds = D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(nPrecisionX, nYpos);
-      if (!bInViewBounds) {
-        return;
-      }
-    }
-
-    bInViewBounds = DRAW_WORLD_IsUnitInLineOfSight(pUnit);
-    if (!bInViewBounds) {
+void __fastcall DRAW_WORLD_Unit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bForce) {
+    int nY;
+    int nScaledY;
+    int nX;
+    if (!bForce && FlagBit_D2UnitStrc_eUnitFlagsEx_18(pUnit)) {
       return;
     }
-    if (!pUnit) {
-      eLocalUnitType = UNIT_COUNT;
-    } else {
-      eLocalUnitType = pUnit->eUnitType;
+
+    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead && !D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody)) {
+      return;
     }
+
+    if (!bForce && pUnit && (int)pUnit->eUnitType > 0 && (int)pUnit->eUnitType <= 2) {
+      if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_attached)) {
+        return;
+      }
+      if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_invis)) {
+        return;
+      }
+    }
+
+    const uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    const int nPrecisionX = D2Common::Units::GetPrecisionX(pUnit);
+    const int nPrecisionY = D2Common::Units::GetPrecisionY(pUnit);
+    if (bPerspective && !D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(nPrecisionX, nPrecisionY)) {
+      return;
+    }
+
+    if (!DRAW_WORLD_IsUnitInLineOfSight(pUnit)) {
+      return;
+    }
+
+    const eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
     if (bPerspective) {
-      D2ObjectsTxt* pObjTxt;
-      bOrder = 0;
+      BOOL bOrder = 0;
       if (pUnit && pUnit->eUnitType == UNIT_OBJECT) {
-        pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
-        nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-        if (pObjTxt->OrderFlag[nAnimMode] == '\x02') {
+        D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(D2Common::Units::GetClassIdInline(pUnit));
+        const int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
+        if (pObjectsTxt->OrderFlag[nAnimMode] == 2) {
           bOrder = 1;
         }
       }
-
-      D2gfx::D2GFX::D2GFX_PerspecitveScalePosition(nPrecisionX, nYpos, 0x60, (int*)&nDrawLayer, (int*)&nDrawX, bOrder);
-      nPrecisionX = UI::Path::DRAW_GetWorldOffsetX();
-      nDrawLayer += nPrecisionX;
-      nPrecisionX = UI::Path::DRAW_GetWorldOffsetY();
-      nDrawY = nDrawX + nPrecisionX;
+      D2gfx::D2GFX::D2GFX_PerspecitveScalePosition(nPrecisionX, nPrecisionY, 0x60, &nX, &nScaledY, bOrder);
+      nX += UI::Path::DRAW_GetWorldOffsetX();
+      nScaledY += UI::Path::DRAW_GetWorldOffsetY();
+      nY = nScaledY;
     } else {
-      nDrawLayer = D2Common::Units::GetScreenX(pUnit);
-      nDrawY = D2Common::Units::GetScreenY(pUnit);
+      nX = D2Common::Units::GetScreenX(pUnit);
+      nY = D2Common::Units::GetScreenY(pUnit);
+      nScaledY = nY;
     }
 
-    nDrawX = nDrawY;
-    if (eLocalUnitType != UNIT_PLAYER) {
-      if (eLocalUnitType != UNIT_MONSTER) {
-        bInViewBounds = nDrawLayer;
-        if (eLocalUnitType == UNIT_MISSILE) {
-          if (!pUnit) {
-            nMissileId = -1;
-          } else {
-            nMissileId = pUnit->nClassId;
-          }
-
-          pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(nMissileId);
-          if (!pMissileTxt) {
-            goto restore_perspective;
-          }
-
-          nDrawY = (int)pMissileTxt->yoffset + ((int)pMissileTxt->zoffset + nDrawY);
-          bInViewBounds = (int)pMissileTxt->xoffset + nDrawLayer;
-        }
-
-        bOrder = Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, bInViewBounds, nDrawY, 0, 1);
-        if (bOrder && pUnit) {
+    BOOL bGhostly = 0;
+    switch (eUnitType) {
+      case UNIT_PLAYER:
+        UNIT::PlrSkills::PLRSKILLS_CheckSkillWhipAndLeap(pUnit, nGamma);
+        if (Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, nX, nScaledY, 0, 1) && pUnit) {
           pUnit->eUnitFlags |= UNITFLAG_AUTOMAP;
         }
-      } else {
-        nPrecisionX = UNIT::Monster::IsMonsterGhostly(pUnit);
-        uint32_t nTest = 0;
-        if (nPrecisionX != 0) {
-          nTest = 1;
+        UNIT::PlrSkills::PLRSKILLS_DrawSkillTrail_Secondary(pUnit, nGamma);
+        break;
+      case UNIT_MONSTER:
+        if (UNIT::Monster::IsMonsterGhostly(pUnit)) {
+          bGhostly = 1;
         }
-
         UNIT::PlrSkills::PLRSKILLS_DrawChargeTrailIfPrimary(pUnit, nGamma);
-        bOrder = Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, nDrawLayer, nDrawX, nTest, 1);
-        if (bOrder && pUnit) {
+        if (Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, nX, nScaledY, bGhostly, 1) && pUnit) {
           pUnit->eUnitFlags |= UNITFLAG_AUTOMAP;
         }
-
         UNIT::PlrSkills::PLRSKILLS_DrawChargeTrailIfSecondary(pUnit, nGamma);
+        break;
+      case UNIT_MISSILE: {
+        D2MissilesTxt* pMissilesTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(D2Common::Units::GetClassIdInline(pUnit));
+        if (!pMissilesTxt) {
+          break;
+        }
+        if (Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, nX + pMissilesTxt->xoffset, nY + pMissilesTxt->yoffset + pMissilesTxt->zoffset, 0, 1) && pUnit) {
+          pUnit->eUnitFlags |= UNITFLAG_AUTOMAP;
+        }
+        break;
       }
-    } else {
-      UNIT::PlrSkills::PLRSKILLS_CheckSkillWhipAndLeap(pUnit, nGamma);
-      bOrder = Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, nDrawLayer, nDrawX, 0, 1);
-      if (bOrder && pUnit) {
-        pUnit->eUnitFlags |= UNITFLAG_AUTOMAP;
-      }
-
-      UNIT::PlrSkills::PLRSKILLS_DrawSkillTrail_Secondary(pUnit, nGamma);
+      default:
+        if (Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, nX, nY, bGhostly, 1) && pUnit) {
+          pUnit->eUnitFlags |= UNITFLAG_AUTOMAP;
+        }
+        break;
     }
 
-    restore_perspective:
     if (bPerspective) {
       D2gfx::D2GFX::D2GFX_SetDefaultPerspectiveFactor();
     }
@@ -752,11 +711,11 @@ static int32_t __stdcall WALL2_IsTileOccludingPlayer(D2DrlgTileDataStrc * pTileD
       if (pRoomCoordList->nIndex == gnPlayerTileGridIndex) {
         return 0;
       }
-      if (UNIT_CenterXCoordsDiv5 < pRoomCoordList->pBox.nPosX) {
+      if (UNIT_CenterXCoordsDiv5 < pRoomCoordList->pBox.left) {
         return 1;
       }
 
-      return UNIT_CenterYCoordsDiv5 < pRoomCoordList->pBox.nPosY;
+      return UNIT_CenterYCoordsDiv5 < pRoomCoordList->pBox.top;
     }
 
     D2DrlgRoomCoordsStrc roomCoords;

@@ -511,7 +511,7 @@ static uint32_t __stdcall CUNIT_IsClickInSpriteBounds(int32_t nClickY, D2UnitStr
 
 // Computes the screen-space bounding rectangle [left, top, right, bottom] for a unit's sprite at the given animation frame and mode. Loads the DC6 cel via SPRITECACHE_GetOrLoadSprite, reads DC6 offset/width/height, maps to target-screen coords, enforces a minimum 32x32 extent, and applies particle-system offsets. Returns 1 on success, 0 if the anim mode is absent or the sprite cannot be loaded.
 // 1.14d mac: 000ff615
-static uint32_t __stdcall CUNIT_CalculateSpriteBounds(uint32_t nFrame, uint32_t nAnimMode, D2UnitStrc * pUnit, int * pBoundsRect) {
+static uint32_t __stdcall CUNIT_CalculateSpriteBounds(D2UnitStrc * pUnit, uint32_t nAnimMode, uint32_t nFrame, int * pBoundsRect) {
     if (Engine::GfxUtil::GFXUTIL_UnitHasAnimMode(pUnit, nAnimMode)) {
       D2GfxDataStrc sGfxData;
       memset(&sGfxData, 0, sizeof(sGfxData));
@@ -1346,229 +1346,181 @@ uint32_t __fastcall SKILL_IsTargetAlliedUnit(D2UnitStrc * pUnit, int * pnSkillPa
 
 // Single-player only (halts otherwise): copies an incoming server-authoritative dynamic path snapshot onto the corresponding local client unit's path. Resolves the local unit by type/GUID via QSERVER_FindUnitInFirstActiveGame, then bulk-copies coords, screen pos, path points, target/prev/saved targets, velocity/acceleration, distance, direction vectors and the 0x20 path flags from the local path into the server-path buffer (pServerPath), fixing up the room via DRLGROOM_FindBetterNearbyRoom + PATH_GetCollisionTypeAt if the tile changed. Then reconciles animation mode (Neutral/Walk/Run/Town* transitions, town-awareness) and skill-cast flags between the two paths and triggers a unit update. Clears the path's 0x2000 flag on exit. Effectively the SP-loopback bridge keeping client and 'server' unit paths in sync.
 // 1.14d mac: 000fe176
-void __fastcall CLIENT_SyncPathFromServer(D2UnitStrc * pDynamicPath) {
-    DWORD nUnitGUID;
-    D2RoomStrc* pBetterRoom;
-    BOOL bIsInTown;
-    D2SkillStrc* pSkill;
-    D2SkillStrc* pUnitSkill;
-    eD2UnitType eUnitType;
+void __fastcall CLIENT_SyncPathFromServer(D2UnitStrc * pUnit) {
     if (eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbaa);
       exit(-1);
     }
-    if (!pDynamicPath) {
-      eUnitType = UNIT_COUNT;
-      nUnitGUID = -1;
-    } else {
-      eUnitType = pDynamicPath->eUnitType;
-      nUnitGUID = pDynamicPath->nUnitGUID;
-    }
 
-    D2UnitStrc* pUnit;
-    pUnit = D2Game::QSERVER_FindUnitInFirstActiveGame(eUnitType, nUnitGUID);
-    if (!pUnit) {
+    eD2UnitType eUnitType = !pUnit ? UNIT_COUNT : pUnit->eUnitType;
+    DWORD nUnitGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    D2UnitStrc* pServerUnit = D2Game::QSERVER_FindUnitInFirstActiveGame(eUnitType, nUnitGUID);
+    if (!pServerUnit) {
       return;
     }
 
-    D2DynamicPathStrc* pLocalPath;
-    pLocalPath = pUnit->pPath.pDynamicPath;
-    D2DynamicPathStrc* pCurPath;
-    pCurPath = pDynamicPath->pPath.pDynamicPath;
-    D2RoomStrc* pRoom;
-    pRoom = D2Common::Units::UNITS_GetRoom(pDynamicPath);
+    D2DynamicPathStrc* pSrcPath = pServerUnit->pPath.pDynamicPath;
+    D2DynamicPathStrc* pDstPath = pUnit->pPath.pDynamicPath;
+    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    uint32_t nX;
-    nX = (uint32_t)(uint16_t)pLocalPath->Coords.tSubtile.nPosX;
-    uint32_t nSkillFlagsLocal;
-    nSkillFlagsLocal = (uint32_t)pLocalPath->Coords.tSubtile.nPosY;
-    if (nX != (uint16_t)pCurPath->Coords.tSubtile.nPosX || nSkillFlagsLocal != pCurPath->Coords.tSubtile.nPosY) {
-      pBetterRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nSkillFlagsLocal);
-      if (!pBetterRoom) {
+    int nX = (uint16_t)pSrcPath->Coords.tSubtile.nPosX;
+    int nY = (uint16_t)pSrcPath->Coords.tSubtile.nPosY;
+    if (nX != (uint16_t)pDstPath->Coords.tSubtile.nPosX || nY != (uint16_t)pDstPath->Coords.tSubtile.nPosY) {
+      if (!D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY)) {
         return;
       }
 
-      D2Common::PATH::Path::PATH_GetCollisionTypeAt(pCurPath, pDynamicPath, pRoom, nX, nSkillFlagsLocal);
+      D2Common::PATH::Path::PATH_GetCollisionTypeAt(pDstPath, pUnit, pRoom, nX, nY);
     }
 
-    pCurPath->Coords.tFixed.x = pLocalPath->Coords.tFixed.x;
-    pCurPath->Coords.tFixed.y = pLocalPath->Coords.tFixed.y;
-    pCurPath->ScreenPos.x = pLocalPath->ScreenPos.x;
-    pCurPath->ScreenPos.y = pLocalPath->ScreenPos.y;
-    pCurPath->nPathPointIndex = pLocalPath->nPathPointIndex;
-    pCurPath->dwPathPoints = pLocalPath->dwPathPoints;
-    pCurPath->nSavedPathPoints = pLocalPath->nSavedPathPoints;
-    short int nTmpY;
-    nTmpY = pLocalPath->tTargetCoord.nY;
-    pCurPath->tTargetCoord.nX = pLocalPath->tTargetCoord.nX;
-    pCurPath->tTargetCoord.nY = nTmpY;
-    nTmpY = pLocalPath->nPrevTargetY;
-    pCurPath->nPrevTargetX = pLocalPath->nPrevTargetX;
-    pCurPath->nPrevTargetY = nTmpY;
-    nTmpY = pLocalPath->nSavedTargetY;
-    pCurPath->nSavedTargetX = pLocalPath->nSavedTargetX;
-    pCurPath->nSavedTargetY = nTmpY;
-    pCurPath->eTargetType = pLocalPath->eTargetType;
-    pCurPath->nTargetGUID = pLocalPath->nTargetGUID;
-    pCurPath->nMissileSubOffset = pLocalPath->nMissileSubOffset;
-    pCurPath->nMissileOffset = pLocalPath->nMissileOffset;
-    pCurPath->dwVelocity = pLocalPath->dwVelocity;
-    pCurPath->nCurrentVelocity = pLocalPath->nCurrentVelocity;
-    pCurPath->nMaxVelocity = pLocalPath->nMaxVelocity;
-    pCurPath->nAcceleration = pLocalPath->nAcceleration;
-    pCurPath->nAccelerationCounter = pLocalPath->nAccelerationCounter;
-    pCurPath->nDistMax = pLocalPath->nDistMax;
-    pCurPath->nIdaStarVariable = pLocalPath->nIdaStarVariable;
-    pCurPath->nStepNum = pLocalPath->nStepNum;
-    pCurPath->nDistance = pLocalPath->nDistance;
-    pCurPath->nDirOffset = pLocalPath->nDirOffset;
-    pCurPath->nDirectionVectorX = pLocalPath->nDirectionVectorX;
-    pCurPath->nDirectionVectorY = pLocalPath->nDirectionVectorY;
-    if (pLocalPath->dwPathPoints) {
-      memcpy(pCurPath->PathPoints, pLocalPath->PathPoints, pLocalPath->dwPathPoints * sizeof(pCurPath->PathPoints[0]));
+    pDstPath->Coords.tFixed.x = pSrcPath->Coords.tFixed.x;
+    pDstPath->Coords.tFixed.y = pSrcPath->Coords.tFixed.y;
+    pDstPath->ScreenPos.x = pSrcPath->ScreenPos.x;
+    pDstPath->ScreenPos.y = pSrcPath->ScreenPos.y;
+    pDstPath->nPathPointIndex = pSrcPath->nPathPointIndex;
+    pDstPath->dwPathPoints = pSrcPath->dwPathPoints;
+    pDstPath->nSavedPathPoints = pSrcPath->nSavedPathPoints;
+    pDstPath->tTargetCoord = pSrcPath->tTargetCoord;
+    pDstPath->nPrevTargetX = pSrcPath->nPrevTargetX;
+    pDstPath->nPrevTargetY = pSrcPath->nPrevTargetY;
+    pDstPath->nSavedTargetX = pSrcPath->nSavedTargetX;
+    pDstPath->nSavedTargetY = pSrcPath->nSavedTargetY;
+    pDstPath->eTargetType = pSrcPath->eTargetType;
+    pDstPath->nTargetGUID = pSrcPath->nTargetGUID;
+    pDstPath->nMissileSubOffset = pSrcPath->nMissileSubOffset;
+    pDstPath->nMissileOffset = pSrcPath->nMissileOffset;
+    pDstPath->dwVelocity = pSrcPath->dwVelocity;
+    pDstPath->nCurrentVelocity = pSrcPath->nCurrentVelocity;
+    pDstPath->nMaxVelocity = pSrcPath->nMaxVelocity;
+    pDstPath->nAcceleration = pSrcPath->nAcceleration;
+    pDstPath->nAccelerationCounter = pSrcPath->nAccelerationCounter;
+    pDstPath->nDistMax = pSrcPath->nDistMax;
+    pDstPath->nIdaStarVariable = pSrcPath->nIdaStarVariable;
+    pDstPath->nStepNum = pSrcPath->nStepNum;
+    pDstPath->nDistance = pSrcPath->nDistance;
+    pDstPath->nDirOffset = pSrcPath->nDirOffset;
+    pDstPath->nDirectionVectorX = pSrcPath->nDirectionVectorX;
+    pDstPath->nDirectionVectorY = pSrcPath->nDirectionVectorY;
+    if (pSrcPath->dwPathPoints) {
+      memcpy(pDstPath->PathPoints, pSrcPath->PathPoints, pSrcPath->dwPathPoints * sizeof(pDstPath->PathPoints[0]));
     }
-    if (pLocalPath->nSaveCoordsSize) {
-      memcpy(pCurPath->SaveCoords, pLocalPath->SaveCoords, pLocalPath->nSaveCoordsSize * sizeof(pCurPath->SaveCoords[0]));
+    if (pSrcPath->nSaveCoordsSize) {
+      memcpy(pDstPath->SaveCoords, pSrcPath->SaveCoords, pSrcPath->nSaveCoordsSize * sizeof(pDstPath->SaveCoords[0]));
     }
 
-    pCurPath->nSaveCoordsSize = pLocalPath->nSaveCoordsSize;
-    int ePathType;
-    ePathType = pLocalPath->ePathType;
-    if (ePathType != 8 && ePathType != 0xb) {
-      pCurPath->ePathType = ePathType;
+    pDstPath->nSaveCoordsSize = pSrcPath->nSaveCoordsSize;
+    if (pSrcPath->ePathType != 8 && pSrcPath->ePathType != 0xb) {
+      pDstPath->ePathType = pSrcPath->ePathType;
+    }
+    if (pSrcPath->dwPrevPathType != 8 && pSrcPath->dwPrevPathType != 0xb) {
+      pDstPath->dwPrevPathType = pSrcPath->dwPrevPathType;
     }
 
-    ePathType = pLocalPath->dwPrevPathType;
-    if (ePathType != 8 && ePathType != 0xb) {
-      pCurPath->dwPrevPathType = ePathType;
-    }
-
-    pCurPath->dwPrevPathType = pLocalPath->dwPrevPathType;
-    pCurPath->nUnitSize = pLocalPath->nUnitSize;
-    uint32_t dwPathFlags;
-    dwPathFlags = D2Common::PATH::DynamicPath::PATH_GetFlags0x20(pLocalPath);
-    D2Common::PATH::DynamicPath::SetUnsetFlags0x20(pCurPath, dwPathFlags);
-    eD2PlayerAnimMode eCurrentMode;
-    eCurrentMode = pDynamicPath->eAnimMode.ePlayerMode;
-    eD2PlayerAnimMode nAnimMode;
-    nAnimMode = pUnit->eAnimMode.ePlayerMode;
-    if (eCurrentMode == nAnimMode) {
-      goto clear_path_flag;
-    }
-
-    switch (pDynamicPath->eUnitType) {
-      default:
-        {
-          goto clear_path_flag;
-        }
-      case UNIT_MONSTER:
-        {
-          if (nAnimMode != eD2PlayerAnimMode_ns::Neutral) {
-            if (nAnimMode != Walk) {
-              if (nAnimMode != eD2PlayerAnimMode_ns::Skill3 || eCurrentMode != eD2PlayerAnimMode_ns::Neutral) {
-                goto clear_path_flag;
-              }
-
-              nAnimMode = eD2PlayerAnimMode_ns::Skill3;
-            } else {
-              switch (eCurrentMode) {
-                default:
-                  {
-                    goto clear_path_flag;
-                  }
-                case eD2PlayerAnimMode_ns::Neutral:
-                  {
-                    LAB_004652d3:
-                    nAnimMode = Walk;
-                    break;
-                  }
-              }
-            }
-          } else {
-            switch (eCurrentMode) {
-              default:
-                {
-                  goto clear_path_flag;
-                }
-              case Walk:
-                case eD2PlayerAnimMode_ns::Skill3:
-                  {
-                    LAB_004652e8:
-                    nAnimMode = eD2PlayerAnimMode_ns::Neutral;
-                    break;
-                  }
-            }
-          }
-
-          goto LAB_004653bb;
-        }
-      case UNIT_PLAYER:
-        {
-          switch (nAnimMode) {
+    pDstPath->dwPrevPathType = pSrcPath->dwPrevPathType;
+    pDstPath->nUnitSize = pSrcPath->nUnitSize;
+    D2Common::PATH::DynamicPath::SetUnsetFlags0x20(pDstPath, D2Common::PATH::DynamicPath::PATH_GetFlags0x20(pSrcPath));
+    eD2PlayerAnimMode eMode = pUnit->eAnimMode.ePlayerMode;
+    eD2PlayerAnimMode eServerMode = pServerUnit->eAnimMode.ePlayerMode;
+    if (eMode != eServerMode) {
+      switch (pUnit->eUnitType) {
+        case UNIT_PLAYER:
+          switch (D2Common::Units::GetAnimMode(pServerUnit)) {
             case Walk:
-
             case TownWalk:
-              if (eCurrentMode != eD2PlayerAnimMode_ns::Neutral && eCurrentMode != TownNeutral) {
-                goto clear_path_flag;
-              }
-            pRoom = D2Common::Units::UNITS_GetRoom(pDynamicPath);
-            bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-            if (!bIsInTown) {
-              goto LAB_004652d3;
-            }
-
-            nAnimMode = TownWalk;
-            break;
-            case eD2PlayerAnimMode_ns::Run:
-              if (eCurrentMode != eD2PlayerAnimMode_ns::Neutral && eCurrentMode != eD2PlayerAnimMode_ns::Run && eCurrentMode != TownNeutral) {
-                goto clear_path_flag;
-              }
-            nAnimMode = eD2PlayerAnimMode_ns::Run;
-            break;
-            case eD2PlayerAnimMode_ns::Neutral:
-
-            case TownNeutral:
-              if (eCurrentMode < Walk || eCurrentMode > eD2PlayerAnimMode_ns::Run && eCurrentMode != TownWalk) {
-                goto clear_path_flag;
-              }
-            pRoom = D2Common::Units::UNITS_GetRoom(pDynamicPath);
-            bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-            if (!bIsInTown) {
-              goto LAB_004652e8;
-            }
-
-            nAnimMode = TownNeutral;
-            break;
-            default:
-              if (eCurrentMode != KnockBack) {
-                pSkill = D2Common::Units::GetCurrentSkill(pDynamicPath);
-                pUnitSkill = D2Common::Units::GetCurrentSkill(pUnit);
-                if (pSkill && (!pUnitSkill || (nSkillFlagsLocal = D2Common::Skills::SKILL_GetFlags(pUnitSkill) , !(nSkillFlagsLocal & 1)) || (nSkillFlagsLocal = D2Common::Skills::SKILL_GetFlags(pUnitSkill) , (nSkillFlagsLocal & 2) != 0))) {
-                  nSkillFlagsLocal = D2Common::Skills::SKILL_GetFlags(pSkill);
-                  if (nSkillFlagsLocal & 1) {
-                    D2Common::Skills::SKILL_SetFlags(pSkill, nSkillFlagsLocal | 2);
-                    D2Common::PATH::DynamicPath::PATH_SetOrClearFlag0x2000(pDynamicPath, 0);
-                    return;
+              switch (eMode) {
+                case eD2PlayerAnimMode_ns::Neutral:
+                case TownNeutral:
+                  if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
+                    D2Common::Units::ChangeAnimMode(pUnit, TownWalk);
+                  } else {
+                    D2Common::Units::ChangeAnimMode(pUnit, Walk);
                   }
+                  break;
+              }
+              break;
+            case eD2PlayerAnimMode_ns::Run:
+              switch (eMode) {
+                case eD2PlayerAnimMode_ns::Neutral:
+                case eD2PlayerAnimMode_ns::Run:
+                case TownNeutral:
+                  D2Common::Units::ChangeAnimMode(pUnit, eD2PlayerAnimMode_ns::Run);
+                  break;
+              }
+              break;
+            case eD2PlayerAnimMode_ns::Neutral:
+            case TownNeutral:
+              switch (eMode) {
+                case Walk:
+                case eD2PlayerAnimMode_ns::Run:
+                case TownWalk:
+                  if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
+                    D2Common::Units::ChangeAnimMode(pUnit, TownNeutral);
+                  } else {
+                    D2Common::Units::ChangeAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
+                  }
+                  break;
+              }
+              break;
+            case eD2PlayerAnimMode_ns::Sequence:
+              break;
+            default:
+              if (eMode != KnockBack) {
+                D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
+                D2SkillStrc* pServerSkill = D2Common::Units::GetCurrentSkill(pServerUnit);
+                if (!pSkill) {
+                  break;
+                }
+                if (pServerSkill && (D2Common::Skills::SKILL_GetFlags(pServerSkill) & 1) && !(D2Common::Skills::SKILL_GetFlags(pServerSkill) & 2)) {
+                  break;
                 }
 
-                goto clear_path_flag;
-              }
-            break;
-            case eD2PlayerAnimMode_ns::Sequence:
-              goto clear_path_flag;
-          }
+                uint32_t nFlags = D2Common::Skills::SKILL_GetFlags(pSkill);
+                if (!(nFlags & 1)) {
+                  break;
+                }
 
-          LAB_004653bb:
-          D2Common::Units::ChangeAnimMode(pDynamicPath, nAnimMode);
-          clear_path_flag:
-          D2Common::PATH::DynamicPath::PATH_SetOrClearFlag0x2000(pDynamicPath, 0);
-          return;
-        }
+                D2Common::Skills::SKILL_SetFlags(pSkill, nFlags | 2);
+                D2Common::PATH::DynamicPath::PATH_SetOrClearFlag0x2000(pUnit, 0);
+                return;
+              }
+
+              D2Common::Units::ChangeAnimMode(pUnit, eServerMode);
+              break;
+          }
+          break;
+        case UNIT_MONSTER:
+          switch (eServerMode) {
+            case 1:
+              switch (eMode) {
+                case 2:
+                case 15:
+                  D2Common::Units::ChangeAnimMode(pUnit, (eD2PlayerAnimMode)1);
+                  break;
+              }
+              break;
+            case 2:
+              switch (eMode) {
+                case 1:
+                  D2Common::Units::ChangeAnimMode(pUnit, (eD2PlayerAnimMode)2);
+                  break;
+              }
+              break;
+            case 15:
+              switch (eMode) {
+                case 1:
+                  D2Common::Units::ChangeAnimMode(pUnit, (eD2PlayerAnimMode)15);
+                  break;
+              }
+              break;
+          }
+          break;
+      }
     }
+
+    D2Common::PATH::DynamicPath::PATH_SetOrClearFlag0x2000(pUnit, 0);
 }
 
 // 1.14d mac: 0010066b
@@ -2566,230 +2518,158 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p)
 // @sourcefile .\UNIT\CUnit.cpp
 // 1.14d mac: 000fe9d5
 uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t nClickY, D2ObjectsTxt * pObjectsTxt) {
-    POINT pt;
-    BOOL bInRect;
-    D2MonStats2Txt* pMonStats2;
-    D2UnitStrc* pUnitTmp;
-    pUnitTmp = pUnit;
-    RECT rcBounds;
-    int anFrameMetrics[2];
-    uint32_t nFrameCount;
-    uint8_t byTotalPieces;
-    eD2PlayerAnimMode ePlayerAnimMode;
-    D2UnitStrc* pUnitSaved;
-    pUnitSaved = pUnit;
-    int32_t nClickXSaved;
-    nClickXSaved = nClickX;
-    int nResult;
-    nResult = Cursor::GetMouseX();
-    uint32_t uResult;
-    uint32_t nPieceIdx;
-    uResult = UI::Path::DRAW_GetTypeOfBorder();
-    D2UnitStrc* pPlayerUnitLocal;
-    pPlayerUnitLocal = pPlayerUnit;
-    switch (uResult) {
-      case 1:
-        {
-          if (nResult >= UI::ui::ScreenSizeX / 2) {
-            return 0;
-          }
-
-          break;
-        }
-      case 2:
-        {
-          if (nResult < UI::ui::ScreenSizeX / 2) {
-            return 0;
-          }
-
-          break;
-        }
+    int nMouseX = Cursor::GetMouseX();
+    switch (UI::Path::DRAW_GetTypeOfBorder()) {
       case 3:
-        {
+        return 0;
+      case 1:
+        if (nMouseX >= UI::ui::ScreenSizeX / 2) {
           return 0;
         }
+        break;
+      case 2:
+        if (nMouseX < UI::ui::ScreenSizeX / 2) {
+          return 0;
+        }
+        break;
     }
 
+    D2UnitStrc* pPlayer = pPlayerUnit;
     if (pUnit && FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
       return 0;
     }
 
-    uResult = CanInteractWith(pPlayerUnit, pUnit);
-    if (!uResult) {
-      uResult = SKILL_IsTargetOwnedPet(pPlayerUnitLocal, (int*)pUnit);
-      if (!uResult) {
-        uResult = SKILL_IsTargetAlliedUnit(pPlayerUnitLocal, (int*)pUnit);
-        if (!uResult) {
-          return 0;
-        }
-      }
+    if (!CanInteractWith(pPlayer, pUnit) && !SKILL_IsTargetOwnedPet(pPlayer, (int*)pUnit) && !SKILL_IsTargetAlliedUnit(pPlayer, (int*)pUnit)) {
+      return 0;
     }
 
-    int bSelectable;
-    bSelectable = 0;
-    uResult = SKILL_CheckActiveSkillSelectProc(pPlayerUnitLocal, pUnit);
-    if (uResult) {
+    int bSelectable = 0;
+    if (SKILL_CheckActiveSkillSelectProc(pPlayer, pUnit)) {
       if (!pUnit) {
         return 0;
       }
-      if (FlagBit_D2UnitStrc_eUnitFlags_1(pUnit)) {
+      if (FlagBit_D2UnitStrc_eUnitFlags_1(pUnit) || (pUnit->eUnitType == UNIT_MONSTER && IsActive(pUnit) && D2Common::Units::CheckFlags(pUnit, UNITFLAG_CANBEATTACKED))) {
         bSelectable = 1;
-      } else {
-        if (pUnit->eUnitType == UNIT_MONSTER) {
-          nResult = IsActive(pUnit);
-          if (nResult) {
-            uResult = D2Common::Units::CheckFlags(pUnitTmp, UNITFLAG_CANBEATTACKED);
-            if (uResult) {
-              bSelectable = 1;
-            }
-          }
-        }
       }
     } else {
       if (!pUnit) {
         return 0;
       }
-
-      uResult = pUnit->eUnitFlags >> 1 & 1;
-      if (uResult) {
+      if (FlagBit_D2UnitStrc_eUnitFlags_1(pUnit)) {
         bSelectable = 1;
       }
     }
-    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_7(pUnit)) {
-      return 0;
-    }
-    if (!bSelectable) {
+
+    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_7(pUnit) || !bSelectable) {
       return 0;
     }
     if (!pObjectsTxt) {
       return 1;
     }
 
-    int32_t nAnimOrSeqMode;
-    nAnimOrSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    int nClassId;
-    nClassId = pUnit->nClassId;
-    eD2UnitType eUnitType;
-    eUnitType = pUnit->eUnitType;
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimOrSeqMode, ".\\UNIT\\CUnit.cpp", 0x6ed);
-    pObjectsTxt = 0;
-    int32_t nScreenX;
-    nScreenX = D2Common::Units::GetScreenX(pUnit);
-    int32_t nOriginY;
-    nOriginY = D2Common::Units::GetScreenY(pUnit);
+    int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
+    int nClassId = pUnit->nClassId;
+    eD2UnitType eUnitType = pUnit->eUnitType;
+    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNIT\\CUnit.cpp", 0x6ed);
+    D2ObjectsTxt* pObjectTxt = nullptr;
+    int32_t nScreenX = D2Common::Units::GetScreenX(pUnit);
+    int32_t nScreenY = D2Common::Units::GetScreenY(pUnit);
     switch (eUnitType) {
-      case UNIT_PLAYER:
-        goto check_gfx_bounds;
-      case UNIT_MONSTER:
-        pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nClassId);
-      if (pMonStats2->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
-        rcBounds.left = pMonStats2->nHtLeft + nScreenX;
-        rcBounds.right = pMonStats2->nHtWidth + rcBounds.left;
-        rcBounds.top = pMonStats2->nHtTop + nOriginY;
-        rcBounds.bottom = pMonStats2->nHtHeight + rcBounds.top;
-        /* POINT pt for PtInRect */ pt.y = nClickY;
-        pt.x = nClickXSaved;
-        /* RECT * lprc for PtInRect */ bInRect = PtInRect(&rcBounds, pt);
-        return (uint32_t)(bInRect != 0);
-      }
-
-      check_gfx_bounds:
-      bInRect = Engine::Gfx::GFX_IsUnitInsideBounds(pUnit, nScreenX, nOriginY, nClickXSaved, nClickY);
-      if (!bInRect) {
-        return 0;
-      }
-
-      break;
-      case UNIT_OBJECT:
-        pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
-      bInRect = Engine::Gfx::GFX_IsUnitInsideBounds(pUnit, nScreenX, nOriginY, nClickXSaved, nClickY);
-      if (!bInRect && !pObjectsTxt->IsDoor && !pObjectsTxt->CollisionSubst) {
-        return 0;
-      }
-
-      break;
-      case UNIT_ITEM:
-        if (pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Run) {
+      case UNIT_MONSTER: {
+        D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nClassId);
+        if (pMonStats2->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
+          RECT rcBox;
+          int nTop = nScreenY + pMonStats2->nHtTop;
+          int nLeft = nScreenX + pMonStats2->nHtLeft;
+          rcBox.left = nLeft;
+          rcBox.top = nTop;
+          rcBox.right = nLeft + pMonStats2->nHtWidth;
+          rcBox.bottom = nTop + pMonStats2->nHtHeight;
+          POINT pt = {nClickX, nClickY};
+          return PtInRect(&rcBox, pt) != 0;
+        }
+        if (!Engine::Gfx::GFX_IsUnitInsideBounds(pUnit, nScreenX, nScreenY, nClickX, nClickY)) {
           return 0;
         }
-      bInRect = UI::ui::GetUIFlag(UI_HOLDALT);
-      if (bInRect) {
-        return 0;
+        break;
       }
-
-      break;
+      case UNIT_PLAYER:
+        if (!Engine::Gfx::GFX_IsUnitInsideBounds(pUnit, nScreenX, nScreenY, nClickX, nClickY)) {
+          return 0;
+        }
+        break;
+      case UNIT_OBJECT:
+        pObjectTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
+        if (!Engine::Gfx::GFX_IsUnitInsideBounds(pUnit, nScreenX, nScreenY, nClickX, nClickY) && !pObjectTxt->IsDoor && !pObjectTxt->CollisionSubst) {
+          return 0;
+        }
+        break;
+      case UNIT_ITEM:
+        if (pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Run || UI::ui::GetUIFlag(UI_HOLDALT)) {
+          return 0;
+        }
+        break;
       case UNIT_WARP:
-        uResult = WARP_IsPointInClickArea(pUnit, nClickXSaved, nClickY);
-      return uResult;
-      default:
-        pObjectsTxt = 0;
-      break;
+        return WARP_IsPointInClickArea(pUnit, nClickX, nClickY);
     }
 
-    bool bMultiPiece;
-    bMultiPiece = false;
-    if (eUnitType != UNIT_PLAYER) {
-      if (eUnitType != UNIT_MONSTER) {
-        if (eUnitType != UNIT_OBJECT) {
-          goto test_frame_bounds;
-        }
-        if (!pObjectsTxt) {
+    int bAllPieces = 0;
+    switch (eUnitType) {
+      case UNIT_OBJECT:
+        if (!pObjectTxt) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x741);
           exit(-1);
         }
-        if (pObjectsTxt->IsDoor) {
-          ePlayerAnimMode = pUnit->eAnimMode.ePlayerMode;
-          if (ePlayerAnimMode == Walk || ePlayerAnimMode == eD2PlayerAnimMode_ns::GetHit || ePlayerAnimMode == TownNeutral) {
-            uResult = CUNIT_IsClickInSpriteBounds(nClickY, pUnitSaved, pObjectsTxt, nClickXSaved);
-            return uResult;
+        if (pObjectTxt->IsDoor) {
+          if (pUnit->eAnimMode.ePlayerMode == Walk || pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::GetHit || pUnit->eAnimMode.ePlayerMode == TownNeutral) {
+            return CUNIT_IsClickInSpriteBounds(nClickY, pUnit, pObjectTxt, nClickX);
           }
-        } else {
-          if (pObjectsTxt->CollisionSubst) {
-            uResult = CUNIT_IsClickInSpriteBounds(nClickY, pUnitSaved, pObjectsTxt, nClickXSaved);
-            return uResult;
-          }
+        } else if (pObjectTxt->CollisionSubst) {
+          return CUNIT_IsClickInSpriteBounds(nClickY, pUnit, pObjectTxt, nClickX);
         }
-
-        byTotalPieces = pObjectsTxt->TotalPieces;
-      } else {
-        pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nClassId);
-        if (!pMonStats2) {
-          goto test_frame_bounds;
+        if (pObjectTxt->TotalPieces > 1) {
+          bAllPieces = 1;
         }
-
-        byTotalPieces = pMonStats2->TotalPieces;
+        break;
+      case UNIT_MONSTER: {
+        D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nClassId);
+        if (pMonStats2 && pMonStats2->TotalPieces > 1) {
+          bAllPieces = 1;
+        }
+        break;
       }
-      if (byTotalPieces < 2) {
-        goto test_frame_bounds;
-      }
+      case UNIT_PLAYER:
+        bAllPieces = 1;
+        break;
     }
 
-    bMultiPiece = true;
-    test_frame_bounds:
-    D2Common::Units::GetShiftedFrameMetrics(pUnit, (int*)&nFrameCount, anFrameMetrics);
+    int nFrame;
+    int nFrameCount;
+    RECT rcBounds;
+    D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrame, &nFrameCount);
     rcBounds.left = 0;
     rcBounds.top = 0;
     rcBounds.right = 0;
     rcBounds.bottom = 0;
-    if (!(pUnit->eUnitType != UNIT_PLAYER || pUnit->nClassId != 4 || pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Sequence)) {
+    if (pUnit->eUnitType == UNIT_PLAYER && pUnit->nClassId == 4 && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Sequence) {
       return 1;
     }
-    if (bMultiPiece) {
-      nPieceIdx = 0;
-      while ((uResult = CUNIT_CalculateSpriteBounds(nFrameCount, nPieceIdx, pUnit, (int*)&rcBounds.left) , !uResult || (uResult = Engine::GfxUtil::GFXUTIL_GetUnitCofDirectionOnScreen(pUnit, nPieceIdx) , !uResult)) || nClickXSaved < rcBounds.left || nClickXSaved > rcBounds.right || nClickY < rcBounds.bottom || nClickY > rcBounds.top) {
-        nPieceIdx++;
-        if (0xf < nPieceIdx) {
-          return 0;
+
+    if (bAllPieces) {
+      for (uint32_t nPiece = 0; nPiece < 16; nPiece++) {
+        if (CUNIT_CalculateSpriteBounds(pUnit, nPiece, nFrame, (int*)&rcBounds) && Engine::GfxUtil::GFXUTIL_GetUnitCofDirectionOnScreen(pUnit, nPiece) && nClickX >= rcBounds.left && nClickX <= rcBounds.right && nClickY >= rcBounds.bottom && nClickY <= rcBounds.top) {
+          return 1;
         }
       }
-    } else {
-      uResult = CUNIT_CalculateSpriteBounds(nFrameCount, 1, pUnit, (int*)&rcBounds.left);
-      if (!uResult || nClickXSaved < rcBounds.left || nClickXSaved > rcBounds.right || nClickY < rcBounds.bottom || nClickY > rcBounds.top) {
-        return 0;
-      }
+
+      return 0;
     }
 
-    return 1;
+    if (CUNIT_CalculateSpriteBounds(pUnit, 1, nFrame, (int*)&rcBounds) && nClickX >= rcBounds.left && nClickX <= rcBounds.right && nClickY >= rcBounds.bottom && nClickY <= rcBounds.top) {
+      return 1;
+    }
+
+    return 0;
 }
 
 // Removes all items from pUnit's inventory: for each item, strips its stats from the owner via ITEM_RemoveItemStatsFromOwner, then removes it from the server-side hash table. If bCheckInventory!=0, skips items that are genuinely still in the inventory. Halts on type mismatch or broken inventory linkage.

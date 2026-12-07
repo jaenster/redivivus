@@ -1324,7 +1324,7 @@ void __stdcall COMCALLBACK_UpdateChannelUserList() {
 
 // Adds channel user to the visual list: stores status flags, parses raw data via CreateChannelUser, copies username, creates D2COMP composite, formats display data, updates channel user list UI.
 // 1.14d mac: 002d5e02
-static void __stdcall COMCALLBACK_AddUserToChannelList(D2ChannelUserStrc * pChannelUser, uint32_t nStatusFlags, char * szUsername, uint8_t * pbRawData) {
+static void __stdcall COMCALLBACK_AddUserToChannelList(D2ChannelUserStrc * pChannelUser, char * szUsername, uint8_t * pbRawData, uint32_t nStatusFlags) {
     pChannelUser->nStatusFlags = nStatusFlags;
     uint8_t nCharClass = COMCALLBACK_CreateChannelUser(pbRawData, nStatusFlags, pChannelUser);
     Storm::Source::SSTR::SStrCopy(pChannelUser->szUsername, szUsername, 0x7fffffff);
@@ -1368,7 +1368,7 @@ BOOL __fastcall COMCALLBACK_HandleChannelJoin(uint32_t dwUnused, uint32_t dwCbAr
     if (gpChannelUserListHead) {
       do {
         if (!strcmp(pChannelUser->szUsername, szUsername)) {
-          COMCALLBACK_AddUserToChannelList(pChannelUser, dwUnused, szUsername, pbRawData);
+          COMCALLBACK_AddUserToChannelList(pChannelUser, szUsername, pbRawData, dwUnused);
           return 1;
         }
 
@@ -1946,7 +1946,7 @@ D2ChannelUserStrc * __stdcall COMCALLBACK_CreateChannelUserEntry(char * szUserna
     if (gpChannelUserListHead) {
       while (pUser) {
         if (!COMCALLBACK_CompareAccountNames(pUser->szUsername, szUsername)) {
-          COMCALLBACK_AddUserToChannelList(pUser, dwStatusFlags, szUsername, (uint8_t*)pCharDataAndItems);
+          COMCALLBACK_AddUserToChannelList(pUser, szUsername, (uint8_t*)pCharDataAndItems, dwStatusFlags);
           return pUser;
         }
 

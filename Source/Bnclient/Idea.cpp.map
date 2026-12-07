@@ -1,0 +1,237 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/Bnclient/Idea.cpp",
+  "functions": [
+    {
+      "name": "NET_SID_CLIENT_IDEAMul",
+      "address": "005242c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005242c0"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "NET_SID_CLIENT_IDEAMul"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "nA",
+          "ECX:4"
+        ],
+        [
+          "nB",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "NET_SID_CLIENT_IDEAMultInverse",
+      "address": "005242f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005242f0"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "NET_SID_CLIENT_IDEAMultInverse"
+      ],
+      "usedTypes": [
+        "uint32_t",
+        "uint64_t"
+      ],
+      "dh": "3903fda9",
+      "paramStorage": [
+        [
+          "value",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "NET_SID_CLIENT_IDEAExpandKey",
+      "address": "00524360",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00524360"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "NET_SID_CLIENT_IDEAExpandKey"
+      ],
+      "usedTypes": [
+        "uint16_t",
+        "uint32_t"
+      ],
+      "dh": "8d92bb03",
+      "paramStorage": [
+        [
+          "pUserKey",
+          "ECX:4"
+        ],
+        [
+          "pExpandedSubkeys",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "NET_SID_CLIENT_IDEAInvertKey",
+      "address": "005243e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005243e0"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "NET_SID_CLIENT_IDEAInvertKey",
+        "NET_SID_CLIENT_IDEAMultInverse",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "uint16_t",
+        "uint32_t"
+      ],
+      "dh": "6d4b90d4",
+      "paramStorage": [
+        [
+          "pEncryptKey",
+          "ECX:4"
+        ],
+        [
+          "pDecryptKey",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "NET_SID_CLIENT_IDEACrypt",
+      "address": "00524540",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00524540"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "NET_SID_CLIENT_IDEACrypt"
+      ],
+      "usedTypes": [
+        "uint16_t",
+        "uint32_t"
+      ],
+      "dh": "adecdb9d",
+      "paramStorage": [
+        [
+          "pPlaintext",
+          "ECX:4"
+        ],
+        [
+          "pCiphertext",
+          "EDX:4"
+        ],
+        [
+          "pSubkeys",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "NET_SID_CLIENT_ClearIDEAContexts",
+      "address": "00524740",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00524740"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "NET_SID_CLIENT_ClearIDEAContexts",
+        "memset"
+      ],
+      "dh": "c04312dc"
+    },
+    {
+      "name": "NET_SID_CLIENT_IDEAEncryptDecrypt",
+      "address": "00524760",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00524760"
+        }
+      ],
+      "namespace": "Bnclient",
+      "calledFunctions": [
+        "NET_SID_CLIENT_IDEAEncryptDecrypt",
+        "NET_SID_CLIENT_IDEACrypt"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint16_t"
+      ],
+      "dh": "f58b2158",
+      "paramStorage": [
+        [
+          "nKeyScheduleIdx",
+          "ECX:4"
+        ],
+        [
+          "pPlaintext",
+          "EDX:4"
+        ],
+        [
+          "pCiphertext",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "NET_SID_CLIENT_SetupIDEAKey",
+      "address": "00524780",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00524780"
+        }
+      ],
+      "namespace": "Bnclient",
+      "calledFunctions": [
+        "NET_SID_CLIENT_SetupIDEAKey",
+        "NET_SID_CLIENT_IDEAExpandKey",
+        "__security_check_cookie",
+        "NET_SID_CLIENT_IDEAInvertKey"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint16_t",
+        "uint32_t"
+      ],
+      "dh": "ae2165b5",
+      "paramStorage": [
+        [
+          "nKeyScheduleIdx",
+          "ECX:4"
+        ],
+        [
+          "bEncryptMode",
+          "EDX:4"
+        ],
+        [
+          "pdwKeyMaterial",
+          "Stack[0x4]:4"
+        ]
+      ]
+    }
+  ]
+}

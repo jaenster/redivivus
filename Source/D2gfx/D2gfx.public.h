@@ -202,7 +202,7 @@ void __stdcall D2GFX_DrawRect(RECT * pRect, BYTE nPaletteIndex);
 void __stdcall D2GFX_DrawRectEx(RECT * pRect, BYTE nPaletteIndex);
 void __stdcall D2GFX_DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE nColor, DRAWMODE nDrawMode);
 void __stdcall D2GFX_DrawSolidRectAlpha(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, DWORD dwColor, DWORD nAlpha);
-void __stdcall D2GFX_DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, DWORD nColor, DWORD nAlpha);
+void __stdcall D2GFX_DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE nColor, BYTE nAlpha);
 void __stdcall D2GFX_ClearScreen(BOOL bPartial);
 void __stdcall D2GFX_SetPalette(LPPALETTEENTRY pPalette);
 void __stdcall D2GFX_SetPaletteTable(BYTE * * ppPaletteTable);
