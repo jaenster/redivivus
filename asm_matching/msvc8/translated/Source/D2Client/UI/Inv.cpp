@@ -332,7 +332,7 @@ void __stdcall InitializeColors() {
 }
 
 // 1.14d mac: 000bf2a5
-static void __stdcall DrawItemSolidBackground(D2GridScreenCoordinates * pCoords, int32_t nCellX, int32_t nColorIndex, uint8_t nItemWidth, uint8_t nItemHeight, int32_t nCellY) {
+static void __stdcall DrawItemSolidBackground(D2GridScreenCoordinates * pCoords, int32_t nCellX, int32_t nCellY, uint8_t nItemWidth, uint8_t nItemHeight, int32_t nColorIndex) {
     for (int nRow = nCellY; nRow < nCellY + nItemHeight; ++nRow) {
       for (int nColumn = nCellX; nColumn < nCellX + nItemWidth; ++nColumn) {
         int nStartX = pCoords->nCellWidth * nColumn + pCoords->nPixelLeft;
@@ -463,20 +463,20 @@ static void __stdcall INV_DrawGridPlacementHighlight(D2InventoryStrc * pInventor
     D2UnitStrc* pCollidedItemOut;
     int nGridOut;
     if (D2Common::INVENTORY::Inventory::INVENTORY_CheckGridCollisions(pInventory, pUnit, gpInventoryContextUi, gaInventorySelectState, nGridIndex, &pCollidedItemOut, &nGridOut, nPage)) {
-      DrawItemSolidBackground(pGridCoords, gpInventoryContextUi, 1, nItemWidth, nItemHeight, gaInventorySelectState);
+      DrawItemSolidBackground(pGridCoords, gpInventoryContextUi, gaInventorySelectState, nItemWidth, nItemHeight, 1);
       return;
-    }
+    } else {
+      if (!D2Common::INVENTORY::Inventory::INVENTORY_CheckGridOccupancy(pInventory, pUnit, gpInventoryContextUi, gaInventorySelectState, nGridIndex, &pCollidedItem, nPage, 1)
+        && (!pCollidedItem || D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pCollidedItem ? -1 : pCollidedItem->nClassId)->dwCode != 0x20786f62)) {
+        DrawItemSolidBackground(pGridCoords, gpInventoryContextUi, gaInventorySelectState, nItemWidth, nItemHeight, 0);
+        return;
+      }
 
-    if (!D2Common::INVENTORY::Inventory::INVENTORY_CheckGridOccupancy(pInventory, pUnit, gpInventoryContextUi, gaInventorySelectState, nGridIndex, &pCollidedItem, nPage, 1)
-      && (!pCollidedItem || D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pCollidedItem ? -1 : pCollidedItem->nClassId)->dwCode != 0x20786f62)) {
-      DrawItemSolidBackground(pGridCoords, gpInventoryContextUi, 0, nItemWidth, nItemHeight, gaInventorySelectState);
-      return;
+      uint8_t nCollidedWidth;
+      uint8_t nCollidedHeight;
+      D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pCollidedItem, (char*)&nCollidedWidth, (char*)&nCollidedHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
+      DrawItemSolidBackground(pGridCoords, D2Common::Units::GetXPosFromDynamicPathUnit(pCollidedItem), D2Common::Units::GetYPosFromDynamicPathUnit(pCollidedItem), nCollidedWidth, nCollidedHeight, 3);
     }
-
-    uint8_t nCollidedWidth;
-    uint8_t nCollidedHeight;
-    D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pCollidedItem, (char*)&nCollidedWidth, (char*)&nCollidedHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
-    DrawItemSolidBackground(pGridCoords, D2Common::Units::GetXPosFromDynamicPathUnit(pCollidedItem), 3, nCollidedWidth, nCollidedHeight, D2Common::Units::GetYPosFromDynamicPathUnit(pCollidedItem));
 }
 
 BOOL __stdcall INV_IsPlayerInventoryMode() {
@@ -1118,7 +1118,7 @@ void __stdcall DRAW_UI_InventoryContent(D2UnitStrc * pUnit) {
                 nBgColor = 1;
               }
 
-              DrawItemSolidBackground(pCoords, nX, nBgColor, nItemWidth, nItemHeight, nY);
+              DrawItemSolidBackground(pCoords, nX, nY, nItemWidth, nItemHeight, nBgColor);
               Engine::Gfx::DrawItemGfx(pItem, (uint32_t)pCoords->nCellWidth * nX + pCoords->nPixelLeft, (uint32_t)pCoords->nCellHeight * nY + pCoords->nTop);
               iVar1 = D2Common::ITEMS::Items::ITEM_GetItemsTxt_bHasInv(pItem);
               if (iVar1) {
@@ -1150,7 +1150,7 @@ void __stdcall DRAW_UI_InventoryContent(D2UnitStrc * pUnit) {
                 }
               }
 
-              DrawItemSolidBackground(pCoords, nX, iVar1, nItemWidth, nItemHeight, nY);
+              DrawItemSolidBackground(pCoords, nX, nY, nItemWidth, nItemHeight, iVar1);
               Engine::Gfx::DrawItemGfx(pItem, (uint32_t)pCoords->nCellWidth * nX + pCoords->nPixelLeft, (uint32_t)pCoords->nCellHeight * nY + pCoords->nTop);
             }
           }
