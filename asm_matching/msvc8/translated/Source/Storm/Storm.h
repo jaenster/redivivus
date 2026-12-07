@@ -1068,9 +1068,9 @@ uint32_t __stdcall SFileLoadFileEx(struct D2ArchiveStrc * pArchive, char * pFile
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileOpenArchive (SFILE.CPP)
 #if !defined(_WIN32) && D2_MAC_CARBON
-int __stdcall SFileOpenArchive(const char * szArchiveName, int * pUserData, uint32_t nFlags, struct D2ArchiveStrc * * ppArchive);
+int __stdcall SFileOpenArchive(const char * szArchiveName, uint32_t nPriority, uint32_t nFlags, struct D2ArchiveStrc * * ppArchive);
 #else
-int __stdcall SFileOpenArchive(char * szArchiveName, int * pUserData, uint32_t nFlags, struct D2ArchiveStrc * * ppArchive);
+int __stdcall SFileOpenArchive(char * szArchiveName, uint32_t nPriority, uint32_t nFlags, struct D2ArchiveStrc * * ppArchive);
 #endif
 }}} // namespace Storm::Source::SFile
 namespace Storm { namespace Source { namespace SLog {
