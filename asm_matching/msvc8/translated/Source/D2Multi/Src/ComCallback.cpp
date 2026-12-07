@@ -1942,115 +1942,84 @@ D2ChannelUserStrc * __stdcall COMCALLBACK_CreateChannelUserEntry(char * szUserna
     // Static local variables (originally global data)
     static uint32_t gbChannelUserSeedInitialized; D2_STATIC_GUARD_BSS(gbChannelUserSeedInitialized, "D2Multi::ComCallback::COMCALLBACK_CreateChannelUserEntry::gbChannelUserSeedInitialized");
 
-    char* pszNameScan;
-    int nResult;
-    BOOL bIsExpansion;
-    D2CharSelCompStrc* pComposite;
-    DWORD dwTick;
-    int nRandFrame;
-    uint16_t* pwszClear;
-    uint16_t wszChannelTitleBuffer[576];
+    D2ChannelUserStrc* pUser = gpChannelUserListHead;
+    if (gpChannelUserListHead) {
+      while (pUser) {
+        if (!COMCALLBACK_CompareAccountNames(pUser->szUsername, szUsername)) {
+          COMCALLBACK_AddUserToChannelList(pUser, dwStatusFlags, szUsername, (uint8_t*)pCharDataAndItems);
+          return pUser;
+        }
+
+        pUser = pUser->pNext;
+      }
+    }
+
+    pUser = D2_NEW_AT(D2ChannelUserStrc, ".\\Src\\ComCallback.cpp", 0x6d4);
+    memset(pUser, 0, sizeof(*pUser));
+    strcpy(pUser->szUsername, szUsername);
+    pUser->nStatusFlags = dwStatusFlags;
+    uint8_t nCharClassId = COMCALLBACK_CreateChannelUser((uint8_t*)pCharDataAndItems, dwStatusFlags, pUser);
+    int nMode = 5;
+    if (pUser->nFlags & 4 && !(pUser->nFlags & 8) && !(pUser->nStatusFlags & 2) && (Fog::D2CheckExpansionGame() || nCharClassId < 5)) {
+      nMode = 1;
+    }
+
+    pUser->pComposite = D2Win::Src::D2Comp::AllocCharSelectComponent(nCharClassId, nMode, pUser->pbCharData, pUser->szCharItems);
+    if (!pUser->pComposite) {
+      pUser->nCharClassId = 7;
+      for (int i = 0; i < 0x10; i++) {
+        if (i == 1) {
+          pUser->pbCharData[i] = 1;
+        } else {
+          pUser->pbCharData[i] = 0;
+        }
+
+        pUser->szCharItems[i] = -1;
+      }
+
+      pUser->pComposite = D2Win::Src::D2Comp::AllocCharSelectComponent(pUser->nCharClassId, 5, pUser->pbCharData, pUser->szCharItems);
+    }
+
+    if (!pUser->pComposite) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x708);
+      exit(-1);
+    }
+
+    D2Win::Src::D2Comp::D2COMP_SetScreenY(pUser->pComposite, 0x23b);
+    D2Win::Src::D2Comp::D2COMP_SetAnimationSpeed(pUser->pComposite, 0);
+    if (!gbChannelUserSeedInitialized) {
+      srand(GetTickCount());
+      gbChannelUserSeedInitialized = 1;
+    }
+
+    int nFrames = D2Win::Src::D2Comp::D2COMP_GetNumFrames(pUser->pComposite) << 8;
+    D2Win::Src::D2Comp::D2COMP_SetCurrentFrame(pUser->pComposite, rand() % nFrames);
+    COMCALLBACK_FormatChannelUserData(pUser);
+    if (gpChannelUserListHead) {
+      D2ChannelUserStrc* pTail = gpChannelUserListHead;
+      while (pTail->pNext) {
+        pTail = pTail->pNext;
+      }
+
+      pTail->pNext = pUser;
+    } else {
+      gpChannelUserListHead = pUser;
+    }
+
+    COMCALLBACK_AddOrUpdateChannelUser(pUser->szUsername, (uint8_t*)pUser->szFormattedName);
     char szChannelUserCount[256];
-    char cNameChar;
-    uint8_t ch2;
-    D2ChannelUserStrc* pTail;
-    D2ChannelUserStrc* pUser;
-    uint8_t* pbScanName;
-    D2ChannelUserStrc* pNewUser = gpChannelUserListHead;
-    do {
-      if (!pNewUser) {
-        pNewUser = D2_NEW_AT(D2ChannelUserStrc, ".\\Src\\ComCallback.cpp", 0x6d4);
-        memset(pNewUser, 0, sizeof(*pNewUser));
-        intptr_t nDstOffset = pNewUser->szUsername - szUsername;
-        do {
-          cNameChar = *szUsername;
-          szUsername[nDstOffset] = cNameChar;
-          szUsername++;
-        } while (cNameChar != '\0');
+    gnChannelUserCount++;
+    sprintf(szChannelUserCount, "%s (%d)", gszCurrentChannelName, gnChannelUserCount);
+    uint16_t wszChannelTitleBuffer[576];
+    for (int i = 0; i < (int)_countof(wszChannelTitleBuffer); i++) {
+      wszChannelTitleBuffer[i] = L'\0';
+    }
 
-        pNewUser->nStatusFlags = dwStatusFlags;
-        ch2 = COMCALLBACK_CreateChannelUser((uint8_t*)pCharDataAndItems, dwStatusFlags, pNewUser);
-        dwStatusFlags = 5;
-        if (pNewUser->nFlags & 4 && !(pNewUser->nFlags & 8) && !(pNewUser->nStatusFlags & 2)) {
-          bIsExpansion = Fog::D2CheckExpansionGame();
-          if (bIsExpansion || ch2 < 5) {
-            dwStatusFlags = 1;
-          }
-        }
-
-        pszNameScan = pNewUser->szCharItems;
-        pbScanName = pNewUser->pbCharData;
-        pComposite = D2Win::Src::D2Comp::AllocCharSelectComponent((uint32_t)ch2, dwStatusFlags, pbScanName, pszNameScan);
-        pNewUser->pComposite = pComposite;
-        if (!pComposite) {
-          pNewUser->nCharClassId = 7;
-          nResult = 0;
-          do {
-            if (nResult == 1) {
-              pNewUser->pbCharData[1] = 1;
-            } else {
-              pbScanName[nResult] = 0;
-            }
-
-            pszNameScan[nResult] = -1;
-            nResult++;
-          } while (nResult < 0x10);
-
-          pComposite = D2Win::Src::D2Comp::AllocCharSelectComponent((uint32_t)pNewUser->nCharClassId, 5, pbScanName, pszNameScan);
-          pNewUser->pComposite = pComposite;
-        }
-        if (!pNewUser->pComposite) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x708);
-          exit(-1);
-        }
-
-        D2Win::Src::D2Comp::D2COMP_SetScreenY(pNewUser->pComposite, 0x23b);
-        D2Win::Src::D2Comp::D2COMP_SetAnimationSpeed(pNewUser->pComposite, 0);
-        if (!gbChannelUserSeedInitialized) {
-          dwTick = GetTickCount();
-          srand(dwTick);
-          gbChannelUserSeedInitialized = 1;
-        }
-
-        nResult = D2Win::Src::D2Comp::D2COMP_GetNumFrames(pNewUser->pComposite);
-        nRandFrame = rand();
-        D2Win::Src::D2Comp::D2COMP_SetCurrentFrame(pNewUser->pComposite, nRandFrame % (nResult << 8));
-        COMCALLBACK_FormatChannelUserData(pNewUser);
-        pUser = pNewUser;
-        if (gpChannelUserListHead) {
-          pUser = gpChannelUserListHead->pNext;
-          pTail = gpChannelUserListHead;
-          while (pUser) {
-            pTail = pTail->pNext;
-            pUser = pTail->pNext;
-          }
-
-          pTail->pNext = pNewUser;
-          pUser = gpChannelUserListHead;
-        }
-
-        gpChannelUserListHead = pUser;
-        COMCALLBACK_AddOrUpdateChannelUser(pNewUser->szUsername, (uint8_t*)pNewUser->szFormattedName);
-        gnChannelUserCount++;
-        sprintf(szChannelUserCount, "%s (%d)", gszCurrentChannelName, gnChannelUserCount);
-        for (nResult = 0; nResult < (int)_countof(wszChannelTitleBuffer); nResult++) {
-          wszChannelTitleBuffer[nResult] = L'\0';
-        }
-
-        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszChannelTitleBuffer, szChannelUserCount, 0x240);
-        ChatDlg::FORMS_DisplayBattleNetNews(wszChannelTitleBuffer);
-        COMCALLBACK_ScrollChannelUserList(0);
-        COMCALLBACK_UpdateChannelUserList();
-        return pNewUser;
-      }
-
-      if (!COMCALLBACK_CompareAccountNames(pNewUser->szUsername, szUsername)) {
-        COMCALLBACK_AddUserToChannelList(pNewUser, dwStatusFlags, szUsername, (uint8_t*)pCharDataAndItems);
-        return pNewUser;
-      }
-
-      pNewUser = pNewUser->pNext;
-    } while (true);
+    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszChannelTitleBuffer, szChannelUserCount, 0x240);
+    ChatDlg::FORMS_DisplayBattleNetNews(wszChannelTitleBuffer);
+    COMCALLBACK_ScrollChannelUserList(0);
+    COMCALLBACK_UpdateChannelUserList();
+    return pUser;
 }
 
 // Creates the channel user entry for a joining user, as COMCALLBACK_AddChannelUser does. Unreferenced in 1.14d.

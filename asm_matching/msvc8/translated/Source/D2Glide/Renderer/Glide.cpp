@@ -1176,7 +1176,7 @@ void __fastcall ClearScreen(BOOL bPartial) {
     (*GLIDEDLL_grBufferClear_12)(0, '\0', 0);
 }
 
-static void __stdcall RENDERER_GLIDE_CalculateScreenBounds(int32_t nViewportMode, int32_t nScreenPanels, RECT * pnBounds, int * pnXOffset) {
+static inline void __stdcall RENDERER_GLIDE_CalculateScreenBounds(int32_t nViewportMode, int32_t nScreenPanels, RECT * pnBounds, int * pnXOffset) {
     if (!pnBounds) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x54);
         exit(-1);
@@ -1404,57 +1404,39 @@ BOOL __fastcall DrawShadowTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, in
 }
 
 BOOL __fastcall RENDERER_GLIDE_DrawWallTileSimple(int32_t nScreenPanels, int, D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pColorTable) {
-    int nScreenY;
-    int nScreenX;
-    D2GfxLightStrc dwColor0;
-    D2GfxLightStrc dwColor1;
-    short int* psSubtile;
-    int nWindowMaxY = RENDERER_nWindowHeight - 0xf;
     BOOL bDrawn = 0;
-    int nWindowMaxX = RENDERER_nWindowWidth;
-    int nWindowMinX = -0x20;
-    if (nScreenPanels == 1) {
-      nWindowMaxX = RENDERER_nWindowWidth - RENDERER_nWindowWidth / 2;
-    } else if (nScreenPanels == 2) {
-      nWindowMinX = RENDERER_nWindowWidth / 2 - 0x20;
+    RECT tBounds;
+    RENDERER_GLIDE_CalculateScreenBounds(0, nScreenPanels, &tBounds, nullptr);
+    nPosY += 0x20;
+    for (int i = 0; i < pTile->nSubTiles; i++) {
+      int nSubtileX = pTile->pSubTiles[i].nOffsetX;
+      int nScreenX = nPosX + nSubtileX;
+      int nScreenY = pTile->pSubTiles[i].nOffsetY + nPosY;
+      if (nScreenX >= tBounds.left && nScreenX < tBounds.right && nScreenY >= tBounds.top && nScreenY < tBounds.bottom) {
+        int nColumn = nSubtileX >> 5;
+        D2GfxLightStrc dwColor0 = pColorTable[nColumn];
+        D2GfxLightStrc dwColor1 = pColorTable[nColumn + 1];
+        int nTopY = nScreenY - 0x20;
+        int nRightX = nScreenX + 0x20;
+        bDrawn = 1;
+        glBlocks::GLBLOCKS_LoadWallSubtileTexture(&pTile->pSubTiles[i]);
+        gGlidePerspectiveVertexBuffer[0].fX = (float)nScreenX;
+        gGlidePerspectiveVertexBuffer[0].fY = (float)nTopY;
+        gGlidePerspectiveVertexBuffer[1].fX = (float)nScreenX;
+        gGlidePerspectiveVertexBuffer[1].fY = (float)nScreenY;
+        gGlidePerspectiveVertexBuffer[2].fX = (float)nRightX;
+        gGlidePerspectiveVertexBuffer[2].fY = (float)nScreenY;
+        gGlidePerspectiveVertexBuffer[3].fX = (float)nRightX;
+        gGlidePerspectiveVertexBuffer[3].fY = (float)nTopY;
+        RENDERER_GLIDE_ApplyColorLighting(gGlidePerspectiveVertexBuffer, (uint32_t)d2_bits_of(dwColor0));
+        RENDERER_GLIDE_ApplyColorLighting(gGlidePerspectiveVertexBuffer + 1, (uint32_t)d2_bits_of(dwColor0));
+        RENDERER_GLIDE_ApplyColorLighting(gGlidePerspectiveVertexBuffer + 2, (uint32_t)d2_bits_of(dwColor1));
+        RENDERER_GLIDE_ApplyColorLighting(gGlidePerspectiveVertexBuffer + 3, (uint32_t)d2_bits_of(dwColor1));
+        (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, gGlidePerspectiveVertexBuffer, 0x1c);
+      }
     }
 
-    int nSubtileIdx = 0;
-    if (pTile->nSubTiles > 0) {
-      int nSubtileX;
-      do {
-        psSubtile = &pTile->pSubTiles[nSubtileIdx].nOffsetX;
-        nSubtileX = (int)*psSubtile;
-        nScreenY = (int)psSubtile[1] + (nPosY + 0x20);
-        nScreenX = nPosX + nSubtileX;
-        if (nScreenX >= nWindowMinX && nScreenX < nWindowMaxX && nScreenY >= 0 && nScreenY < nWindowMaxY) {
-          nSubtileX >>= 5;
-          dwColor0 = pColorTable[nSubtileX];
-          dwColor1 = pColorTable[nSubtileX + 1];
-          bDrawn = 1;
-          glBlocks::GLBLOCKS_LoadWallSubtileTexture(&pTile->pSubTiles[nSubtileIdx]);
-          gGlidePerspectiveVertexBuffer[0].fX = (float)nScreenX;
-          gGlidePerspectiveVertexBuffer[0].fY = (float)(nScreenY - 0x20);
-          gGlidePerspectiveVertexBuffer[1].fY = (float)nScreenY;
-          gGlidePerspectiveVertexBuffer[2].fX = (float)(nScreenX + 0x20);
-          gGlidePerspectiveVertexBuffer[1].fX = gGlidePerspectiveVertexBuffer[0].fX;
-          gGlidePerspectiveVertexBuffer[2].fY = gGlidePerspectiveVertexBuffer[1].fY;
-          gGlidePerspectiveVertexBuffer[3].fX = gGlidePerspectiveVertexBuffer[2].fX;
-          gGlidePerspectiveVertexBuffer[3].fY = gGlidePerspectiveVertexBuffer[0].fY;
-          RENDERER_GLIDE_ApplyColorLighting(gGlidePerspectiveVertexBuffer, (uint32_t)d2_bits_of(dwColor0));
-          RENDERER_GLIDE_ApplyColorLighting(gGlidePerspectiveVertexBuffer + 1, (uint32_t)d2_bits_of(dwColor0));
-          RENDERER_GLIDE_ApplyColorLighting(gGlidePerspectiveVertexBuffer + 2, (uint32_t)d2_bits_of(dwColor1));
-          RENDERER_GLIDE_ApplyColorLighting(gGlidePerspectiveVertexBuffer + 3, (uint32_t)d2_bits_of(dwColor1));
-          (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, gGlidePerspectiveVertexBuffer, 0x1c);
-        }
-
-        nSubtileIdx++;
-      } while (nSubtileIdx < pTile->nSubTiles);
-
-      return bDrawn;
-    }
-
-    return 0;
+    return bDrawn;
 }
 
 // Draw wall tile with perspective projection in Glide renderer. Calculates 4 corner positions, tests screen bounds, applies color averaging and texturing. Returns 1 if tile was drawn, 0 otherwise.

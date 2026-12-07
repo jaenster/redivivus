@@ -1375,96 +1375,69 @@ static D2AutomapLayerStrc * AUTOMAP_AddLayer(int32_t nLayer) {
     return pLayer;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_29(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 29 & 1;
-}
-
 void __stdcall AUTOMAP_RevealUnitsInRoom(D2RoomStrc * pRoom, D2AutomapCellStrc * * pAutomapCell) {
-    eAct neAct;
-    D2ObjectsTxt* pObjectTxt;
-    eD2LevelId eLevelId;
-    int nAutomapCel;
-    int nClassId;
-    D2UnitStrc* pUnit;
-    for (pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+    for (D2UnitStrc* pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+      uint32_t bOnAutomap = D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_AUTOMAP);
+      eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
       if (!bAutoMapRevealAll) {
-        if (pUnit->eUnitFlags >> 0x1c & 1) {
-          if (!pUnit) {
-            goto add_unit_cell;
-          }
-          if (!FlagBit_D2UnitStrc_eUnitFlags_29(pUnit)) {
-            goto mark_on_automap;
-          }
+        if (!bOnAutomap) {
+          continue;
         }
-      } else {
-        mark_on_automap:
-        if (pUnit) {
-          pUnit->eUnitFlags |= UNITFLAG_AUTOMAP2;
+        if (D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_AUTOMAP2)) {
+          continue;
         }
-        add_unit_cell:
-        if (pUnit->eUnitType == UNIT_MONSTER) {
+      }
+      if (pUnit) {
+        pUnit->eUnitFlags |= UNITFLAG_AUTOMAP2;
+      }
+
+      switch (eUnitType) {
+        case UNIT_MONSTER:
           if (pUnit) {
-            nAutomapCel = pUnit->nClassId;
-            if (nAutomapCel >= 0 && nAutomapCel < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-              nAutomapCel = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nAutomapCel].MonStatsEx;
-              D2MonStats2Txt* pMonStatsExTxt = nAutomapCel >= 0 && nAutomapCel < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nAutomapCel : nullptr;
-              if (pMonStatsExTxt) {
-                nAutomapCel = pMonStatsExTxt->nAutomapCel;
-                if (nAutomapCel) {
-                  AUTOMAP_AddCellForUnit(nAutomapCel, pAutomapCell, pUnit);
-                }
+            int nClassId = pUnit->nClassId;
+            if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+              int nMonStatsEx = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
+              D2MonStats2Txt* pMonStatsExTxt = nMonStatsEx >= 0 && nMonStatsEx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsEx : nullptr;
+              if (pMonStatsExTxt && pMonStatsExTxt->nAutomapCel) {
+                AUTOMAP_AddCellForUnit(pMonStatsExTxt->nAutomapCel, pAutomapCell, pUnit);
               }
             }
           }
-        } else if (pUnit->eUnitType == UNIT_OBJECT) {
-          if (!pUnit) {
-            nClassId = -1;
-          } else {
-            nClassId = pUnit->nClassId;
-          }
+          break;
+        case UNIT_OBJECT:
+          {
+            int nClassId = D2Common::Units::GetClassIdInline(pUnit);
+            D2ObjectsTxt* pObjectTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
+            int nAutomapCel = pObjectTxt->AutoMap;
+            if (!nAutomapCel) {
+              break;
+            }
 
-          pObjectTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
-          nAutomapCel = pObjectTxt->AutoMap;
-          if (nAutomapCel) {
             switch (nClassId) {
+              default:
+                AUTOMAP_AddCellForUnit(nAutomapCel, pAutomapCell, pUnit);
+                break;
+              case 0x192:
+                if (D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom) == LEVEL_ArcaneSanctuary) {
+                  AUTOMAP_AddCellForUnit(pObjectTxt->AutoMap, pAutomapCell, pUnit);
+                }
+                break;
+              case 0x16e:
+                if (D2Common::Units::GetAnimModeInline(pUnit) == eD2ObjectAnimMode_ns::Opened) {
+                  AUTOMAP_AddCellForUnit(nAutomapCel, pAutomapCell, pUnit);
+                }
+                break;
               case 0x10b:
                 {
-                  eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-                  neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
-                  if (neAct != ACT_III && neAct != ACT_IV) {
-                    continue;
+                  eAct nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
+                  if (nAct == ACT_III || nAct == ACT_IV) {
+                    AUTOMAP_AddCellForUnit(pObjectTxt->AutoMap, pAutomapCell, pUnit);
                   }
-
-                  nAutomapCel = pObjectTxt->AutoMap;
-                  break;
-                }
-              case 0x16e:
-                {
-                  if (!pUnit || pUnit->eAnimMode.ePlayerMode != Walk) {
-                    continue;
-                  }
-
-                  break;
-                }
-              case 0x192:
-                {
-                  eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-                  if (eLevelId != LEVEL_ArcaneSanctuary) {
-                    continue;
-                  }
-
-                  nAutomapCel = pObjectTxt->AutoMap;
                   break;
                 }
             }
-
-            AUTOMAP_AddCellForUnit(nAutomapCel, pAutomapCell, pUnit);
+            break;
           }
-        }
       }
     }
 }

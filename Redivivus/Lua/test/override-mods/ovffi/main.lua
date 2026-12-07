@@ -13,13 +13,13 @@ return { patch = function(engine)
     local function size(t) return try(function() return ffi.sizeof("struct " .. t) or "x" end) end
     local function offset(t, f) return try(function() return ffi.offsetof("struct " .. t, f) or "x" end) end
     shared.log("ffi layout", size("D2UnitStrc"), offset("D2UnitStrc", "nUnitGUID"), size("D2SkillStrc"), offset("D2SkillStrc", "nPar1"),
-        size("D2DynamicPathStrc"), offset("D2DynamicPathStrc", "nTargetY"), size("D2RoomStrc"), offset("D2RoomStrc", "nIdleTicks"),
+        size("D2DynamicPathStrc"), offset("D2DynamicPathStrc", "nSavedTargetY"), size("D2RoomStrc"), offset("D2RoomStrc", "nIdleTicks"),
         size("D2StatListStrc"), offset("D2StatListStrc", "nFlags"))
     raw.TestShared.Records.override(function(next, s, p, r, l)
-        shared.log("ffi records", tostring(ffi.typeof(s)), try(function() return s.nMode end), try(function() return p.nTargetX end),
+        shared.log("ffi records", tostring(ffi.typeof(s)), try(function() return s.nMode end), try(function() return p.nSavedTargetX end),
             try(function() return r.nClientsMax end), try(function() return l.nOwnerGUID end))
         try(function() s.nPar1 = 77 end)
-        try(function() p.nTargetY = 1234 end)
+        try(function() p.nSavedTargetY = 1234 end)
         try(function() r.nIdleTicks = 9 end)
         try(function() l.nFlags = 0x55 end)
         return next(s, p, r, l) + 100
