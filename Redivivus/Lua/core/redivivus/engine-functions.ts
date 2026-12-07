@@ -3255,7 +3255,7 @@ export interface NS_D2Client_UI_Inv<T extends Tier> {
     readonly "DRAW_UI_Inventory": EngineFunction<(this: void) => void>;
     readonly "DRAW_UI_InventoryContent": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "DRAW_UI_Inventory_DrawShop": EngineFunction<(this: void) => void>;
-    readonly "DrawItemSolidBackground": EngineFunction<(this: void, pCoords: P<T, "D2GridScreenCoordinates"> | undefined, nCellX: number, nColorIndex: number, nItemWidth: number, nItemHeight: number, nCellY: number) => void>;
+    readonly "DrawItemSolidBackground": EngineFunction<(this: void, pCoords: P<T, "D2GridScreenCoordinates"> | undefined, nCellX: number, nCellY: number, nItemWidth: number, nItemHeight: number, nColorIndex: number) => void>;
     readonly "DrawMercInventory": EngineFunction<(this: void) => void>;
     readonly "EQUIP_ItemDefault": EngineFunction<(this: void, pUnit: U<T> | undefined, pInventory: P<T, "D2InventoryStrc"> | undefined, bodyLocation: number) => number>;
     readonly "EQUIP_ItemLeft": EngineFunction<(this: void, pUnit: U<T> | undefined, pInventory: P<T, "D2InventoryStrc"> | undefined, nBodySlot: number) => number>;
