@@ -16804,14 +16804,6 @@ export interface D2ItemClassCandidateStrc {
     nItemsTxtIdx: number;
     pItemsTxt: Pointer<"D2ItemsTxt">;
 }
-/** struct D2ItemDupeCacheEntryStrc (Source/D2Game/Player/PlayerSave.h). */
-export interface D2ItemDupeCacheEntryStrc {
-    szCode: CArray<number>;
-    dwFileIndex: number;
-    nItemLevel: number;
-    nInitSeed: number;
-    nModSeed: number;
-}
 /** struct D2ItemGenContextStrc (Source/D2Game/D2Game.h). */
 export interface D2ItemGenContextStrc {
     pUnit: Pointer<"D2UnitStrc">;
@@ -29971,7 +29963,6 @@ export interface EngineRecords {
     D2InventoryTxt: D2InventoryTxt;
     D2ItemCalcContextStrc: D2ItemCalcContextStrc;
     D2ItemClassCandidateStrc: D2ItemClassCandidateStrc;
-    D2ItemDupeCacheEntryStrc: D2ItemDupeCacheEntryStrc;
     D2ItemGenContextStrc: D2ItemGenContextStrc;
     D2ItemInventoryNodeStrc: D2ItemInventoryNodeStrc;
     D2ItemRatioTxt: D2ItemRatioTxt;

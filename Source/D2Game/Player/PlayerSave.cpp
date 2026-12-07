@@ -1569,140 +1569,108 @@ int32_t __fastcall PLAYERSAVE_ParseItemFromBuffer(D2UnknownItemRelatedStruct * p
 }
 
 // Restores a player's item list from a save-game byte stream during load. Expects a "JM" (0x4D4A) section header followed by a uint16 item count; for each item validates the per-item "JM" tag, parses the record via PLAYERSAVE_ParseItemFromBuffer into a temp item struct, then instantiates it through PLRSAVE_RestoreItemFromSaveData (nItemMode==0, inventory items) or PLRSAVE_RestoreEquippedItem (equipped items). Maintains a large on-stack uniqueness cache (5119 ints, 5 fields/entry: render flags, armor token, class, weapon class, filename ptr) to dedupe identical gfx records, and recurses into socketed/nested sub-items. Writes total bytes consumed back through pBytesRead. Bails (GuardStack 0xe) on any missing JM header. Server-side __fastcall.
-int __fastcall PLRSAVE_RestoreItemsFromStream(::SGAMEDATA * pGame, D2UnitStrc * pUnit, short * pStreamData, uint32_t nUnused4, uint32_t nUnused5, int32_t nItemMode, int * pBytesRead) {
-    int32_t nItemBytesRead;
-    int* pCacheWrite;
-    int nSubSocketIdx;
-    int32_t nItemBitSize;
-    int* pCacheIter;
-    int nCacheIdx;
-    uint32_t nItemCount;
-    int* pBytesReadOut;
-    uint32_t nSubSocketCount;
-    int nSubItemIndex;
-    D2UnitStrc* pLastItem;
-    uint32_t nBytesAfterItem;
-    D2UnknownItemRelatedStruct sItemRecord;
-    D2UnitStrc* pUnitLocal;
-    pUnitLocal = pUnit;
-    ::SGAMEDATA* pGameLocal;
-    pGameLocal = pGame;
-    if (*pStreamData != 0x4d4a) {
+int __fastcall PLRSAVE_RestoreItemsFromStream(::SGAMEDATA * pGame, D2UnitStrc * pUnit, short * pStreamData, uint32_t nUnused4, uint32_t nStreamSize, int32_t nItemMode, int * pBytesRead) {
+    // Records already restored, by code, file index, level and seeds.
+    D2ItemDupeCacheEntryStrc aDupeCache[1024];
+    char* pStreamPos = (char*)pStreamData;
+    if (*(short*)pStreamPos != 0x4d4a) {
       return 0xe;
     }
 
-    uint16_t nHeaderItemCount;
-    nHeaderItemCount = pStreamData[1];
-    int nTotalBytesRead;
-    nTotalBytesRead = 4;
-    char* pStreamPos;
-    pStreamPos = (char*)(pStreamData + 2);
-    int nSubItemCount;
-    nSubItemCount = 0;
-    uint32_t nItemIndex;
-    nItemIndex = 0;
-    if (nHeaderItemCount <= 0) {
-      store_bytes_read:
-      *pBytesRead = nTotalBytesRead;
-      nSubSocketIdx = 0;
-      return nSubSocketIdx;
-    }
-
-    while (true) {
-      D2ItemDupeCacheEntryStrc aDupeCache[1024];
+    pStreamPos += 2;
+    uint16_t nItems = *(uint16_t*)pStreamPos;
+    pStreamPos += 2;
+    // The remaining size is counted down as records are read, but nothing reads it.
+    nStreamSize -= 4;
+    int nBytesRead = 4;
+    int nCached = 0;
+    for (uint32_t nItem = 0; nItem < nItems; nItem++) {
+      D2UnknownItemRelatedStruct sItemRecord;
+      D2UnitStrc* pLastItem;
+      uint32_t nSockets;
+      int nRead;
       memset(&sItemRecord, 0, sizeof(sItemRecord));
-      if (*(short int*)pStreamPos != 0x4d4a) {
+      if (*(short*)pStreamPos != 0x4d4a) {
         return 0xe;
       }
 
-      nItemBytesRead = PLAYERSAVE_ParseItemFromBuffer(&sItemRecord, (pStreamPos + 2));
-      pStreamPos = pStreamPos + 2 + nItemBytesRead;
-      nTotalBytesRead = nTotalBytesRead + 2 + nItemBytesRead;
-      nCacheIdx = 0;
-      if (nSubItemCount > 0) {
-        pCacheWrite = &aDupeCache[nSubItemCount].dwFileIndex;
-        pCacheIter = &aDupeCache[0].dwFileIndex;
-        do {
-          pUnit = pUnitLocal;
-          if (*(int*)sItemRecord.szCode == pCacheIter[-1] && sItemRecord.dwFileIndex == *pCacheIter && sItemRecord.nItemLevel == (uint32_t)pCacheIter[1] && sItemRecord.nInitSeed == (uint32_t)pCacheIter[2] && sItemRecord.nModSeed == (uint32_t)pCacheIter[3]) {
-            nSubSocketIdx = 0;
-            if (sItemRecord.nStorageType <= 0) {
-              goto next_item;
+      pStreamPos += 2;
+      nRead = PLAYERSAVE_ParseItemFromBuffer(&sItemRecord, pStreamPos);
+      nStreamSize -= nRead + 2;
+      pStreamPos += nRead;
+      nBytesRead += nRead + 2;
+      for (int nCacheIdx = 0; nCacheIdx < nCached; nCacheIdx++) {
+        if (*(uint32_t*)sItemRecord.szCode == aDupeCache[nCacheIdx].dwCode && sItemRecord.dwFileIndex == aDupeCache[nCacheIdx].dwFileIndex && sItemRecord.nItemLevel == aDupeCache[nCacheIdx].nItemLevel
+            && sItemRecord.nInitSeed == aDupeCache[nCacheIdx].nInitSeed && sItemRecord.nModSeed == aDupeCache[nCacheIdx].nModSeed) {
+          // A copy of an item already restored: skip the records of what is socketed in it as well.
+          for (int nSkip = 0; nSkip < sItemRecord.nStorageType; nSkip++) {
+            memset(&sItemRecord, 0, sizeof(sItemRecord));
+            if (*(short*)pStreamPos != 0x4d4a) {
+              return 0xe;
             }
 
-            goto skip_duplicate_sub_item;
+            pStreamPos += 2;
+            nRead = PLAYERSAVE_ParseItemFromBuffer(&sItemRecord, pStreamPos);
+            nStreamSize -= nRead + 2;
+            pStreamPos += nRead;
+            nBytesRead += nRead + 2;
           }
 
-          pCacheWrite[-1] = *(int*)sItemRecord.szCode;
-          *pCacheWrite = sItemRecord.dwFileIndex;
-          pCacheWrite[1] = sItemRecord.nItemLevel;
-          pCacheWrite[2] = sItemRecord.nInitSeed;
-          pCacheWrite[3] = sItemRecord.nModSeed;
-          nSubItemCount++;
-          nCacheIdx++;
-          pCacheWrite += 5;
-          pCacheIter += 5;
-        } while (nCacheIdx < nSubItemCount);
-      }
-
-      nBytesAfterItem = 0;
-      pLastItem = 0;
-      if (nItemMode) {
-        nSubSocketIdx = PLRSAVE_RestoreEquippedItem(pGameLocal, &sItemRecord, &pLastItem, &nBytesAfterItem, pUnit);
-        if (nSubSocketIdx) {
-          return nSubSocketIdx;
-        }
-      } else {
-        nSubSocketIdx = PLRSAVE_RestoreItemFromSaveData(pGameLocal, pUnit, &sItemRecord, &pLastItem, &nBytesAfterItem);
-        if (nSubSocketIdx) {
           goto next_item;
         }
+
+        // A record is cached only from inside this scan, and the scan never runs on an empty cache,
+        // so nothing is ever cached and no item is skipped.
+        aDupeCache[nCached].dwCode = *(uint32_t*)sItemRecord.szCode;
+        aDupeCache[nCached].dwFileIndex = sItemRecord.dwFileIndex;
+        aDupeCache[nCached].nItemLevel = sItemRecord.nItemLevel;
+        aDupeCache[nCached].nInitSeed = sItemRecord.nInitSeed;
+        aDupeCache[nCached].nModSeed = sItemRecord.nModSeed;
+        nCached++;
       }
 
-      for (nSubItemIndex = 0; nSubItemIndex < (int)nBytesAfterItem; nSubItemIndex++) {
+      nSockets = 0;
+      pLastItem = nullptr;
+      if (nItemMode) {
+        int nResult = PLRSAVE_RestoreEquippedItem(pGame, &sItemRecord, &pLastItem, &nSockets, pUnit);
+        if (nResult) {
+          return nResult;
+        }
+      } else if (PLRSAVE_RestoreItemFromSaveData(pGame, pUnit, &sItemRecord, &pLastItem, &nSockets)) {
+        continue;
+      }
+
+      // Then the items socketed in it.
+      for (int nSocket = 0; nSocket < (int)nSockets; nSocket++) {
         memset(&sItemRecord, 0, sizeof(sItemRecord));
-        if (*(short int*)pStreamPos != 0x4d4a) {
+        if (*(short*)pStreamPos != 0x4d4a) {
           return 0xe;
         }
 
-        nItemBytesRead = PLAYERSAVE_ParseItemFromBuffer(&sItemRecord, (pStreamPos + 2));
-        pStreamPos = pStreamPos + 2 + nItemBytesRead;
-        nTotalBytesRead = nTotalBytesRead + 2 + nItemBytesRead;
+        pStreamPos += 2;
+        nRead = PLAYERSAVE_ParseItemFromBuffer(&sItemRecord, pStreamPos);
+        nStreamSize -= nRead + 2;
+        pStreamPos += nRead;
+        nBytesRead += nRead + 2;
+        int nResult;
         if (nItemMode) {
-          nSubSocketIdx = PLRSAVE_RestoreEquippedItem(pGameLocal, &sItemRecord, &pLastItem, &nSubSocketCount, pUnit);
+          uint32_t nSubSockets;
+          nResult = PLRSAVE_RestoreEquippedItem(pGame, &sItemRecord, &pLastItem, &nSubSockets, pUnit);
         } else {
-          nSubSocketIdx = PLRSAVE_RestoreItemFromSaveData(pGameLocal, pUnit, &sItemRecord, &pLastItem, &nSubSocketCount);
+          uint32_t nSubSockets;
+          nResult = PLRSAVE_RestoreItemFromSaveData(pGame, pUnit, &sItemRecord, &pLastItem, &nSubSockets);
         }
-        if (nSubSocketIdx) {
-          return nSubSocketIdx;
+
+        if (nResult) {
+          return nResult;
         }
       }
 
-      next_item:
-      nItemIndex++;
-      if (nItemIndex >= nHeaderItemCount) {
-        goto store_bytes_read;
-      }
+      next_item:;
     }
 
-    while (true) {
-      nItemBitSize = PLAYERSAVE_ParseItemFromBuffer(&sItemRecord, (pStreamPos + 2));
-      nSubSocketIdx++;
-      pStreamPos = pStreamPos + 2 + nItemBitSize;
-      nTotalBytesRead = nTotalBytesRead + 2 + nItemBitSize;
-      pUnit = pUnitLocal;
-      if (nSubSocketIdx >= (int)(uint32_t)sItemRecord.nStorageType) {
-        break;
-      }
-
-      skip_duplicate_sub_item:
-      memset(&sItemRecord, 0, sizeof(sItemRecord));
-      if (*(short int*)pStreamPos != 0x4d4a) {
-        return 0xe;
-      }
-    }
-
-    goto next_item;
+    *pBytesRead = nBytesRead;
+    return 0;
 }
 
 // Deserializes a save-file item list from the bit stream and rebuilds the units. pItem must be the 'JM' list header (count follows); iterates nItemCount items, parsing each with ReadInfoFromStreamVersioned + ITEM_CreateFromSaveData (format eItemFormat), then attaching it to pUnit via PLRSAVE_RestoreItemToUnit or, when bUsePageHandler set, SetPageAndQuestHandler. For each item also reads its socketed/contained items (usedSockets) and attaches them to the parent. Frees units that fail to restore, and strips items whose runeword no longer validates. Writes bytes-consumed back through ppnShort. Returns 0 on success, 0xe on a parse/format error.
