@@ -1536,10 +1536,7 @@ static void DRLGMAZE_GenerateSewerLevel(D2DrlgLevelStrc * pDrlgLevelStrc) {
         pRoomEx = DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, TRUE, 2);
         pRoomEx = DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, TRUE, 2);
         pRoomEx = DRLGMAZE_AllocRoomExAndPickPreset(pRoomEx, eDir, 0x150, 0, 1);
-        D2RoomExStrc* pLastRoomEx = AllocateRoomEx(pRoomEx, eDir, FALSE);
-        if (pLastRoomEx) {
-          DRLGMAZE_PickRoomPreset(pLastRoomEx, 1);
-        }
+        DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, FALSE, eDir);
 
         ReplaceRoom(pDrlgLevelStrc, gaDrlgSewerReplacements_C + nVariant, &nVariant);
         break;

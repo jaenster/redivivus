@@ -96,6 +96,13 @@ BOOL GetDiskFreeSpaceExA(LPCSTR lpDirectoryName, PULARGE_INTEGER lpFreeBytesAvai
                          PULARGE_INTEGER lpTotalNumberOfBytes, PULARGE_INTEGER lpTotalNumberOfFreeBytes);
 #define GetDiskFreeSpaceEx GetDiskFreeSpaceExA
 DWORD GetLogicalDriveStringsA(DWORD nBufferLength, LPSTR lpBuffer);
+#define DRIVE_UNKNOWN 0
+#define DRIVE_NO_ROOT_DIR 1
+#define DRIVE_REMOVABLE 2
+#define DRIVE_FIXED 3
+#define DRIVE_REMOTE 4
+#define DRIVE_CDROM 5
+#define DRIVE_RAMDISK 6
 UINT GetDriveTypeA(LPCSTR lpRootPathName);
 BOOL GetVolumeInformationA(LPCSTR lpRootPathName, LPSTR lpVolumeNameBuffer, DWORD nVolumeNameSize,
                            LPDWORD lpVolumeSerialNumber, LPDWORD lpMaximumComponentLength,
@@ -170,6 +177,7 @@ BOOL PostQueuedCompletionStatus(HANDLE CompletionPort, DWORD dwNumberOfBytesTran
                                 LPOVERLAPPED lpOverlapped);
 HANDLE GetCurrentThread(void);
 int GetThreadPriority(HANDLE hThread);
+#define THREAD_PRIORITY_ERROR_RETURN 0x7FFFFFFF  // MAXLONG: GetThreadPriority's failure value
 
 // ---- memory ----
 #define MEM_FREE 0x00010000

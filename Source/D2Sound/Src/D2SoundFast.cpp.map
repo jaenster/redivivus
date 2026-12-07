@@ -32,6 +32,69 @@
       ]
     },
     {
+      "name": "SOUND_InitMusicBuffer",
+      "address": "00514780",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00514780"
+        }
+      ],
+      "namespace": "D2Sound::Sound",
+      "calledFunctions": [
+        "SOUND_InitMusicBuffer",
+        "SOUND_GetDirectSoundDevice",
+        "SFileDdaInitialize",
+        "CallSounds"
+      ],
+      "usedTypes": [
+        "IDirectSound"
+      ],
+      "dh": "937d8de3",
+      "paramStorage": [
+        [
+          "bSoundInBackground",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "SOUND_FreeMusicBuffer",
+      "address": "005147b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005147b0"
+        }
+      ],
+      "namespace": "D2Sound::Sound",
+      "calledFunctions": [
+        "SOUND_FreeMusicBuffer",
+        "SOUNDSMP_Destroy",
+        "SFileDdaDestroy"
+      ],
+      "dh": "2d82e495"
+    },
+    {
+      "name": "SOUNDSTRM_PlayMusicFile",
+      "address": "005147d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005147d0"
+        }
+      ],
+      "namespace": "D2Sound::Src::D2SoundFast",
+      "calledFunctions": [
+        "SOUNDSTRM_PlayMusicFile",
+        "SOUNDSMP_GetEffectiveVolume",
+        "SOUNDSMP_IsStreaming",
+        "SOUNDSMP_Reset",
+        "SOUNDSMP_SetVolume",
+        "SOUNDSMP_OpenAndStreamFile"
+      ]
+    },
+    {
       "name": "SOUND_IsAmbientStreaming",
       "address": "00514840",
       "lines": [

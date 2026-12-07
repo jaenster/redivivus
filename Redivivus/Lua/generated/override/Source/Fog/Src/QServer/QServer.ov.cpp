@@ -4,8 +4,8 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Src { constexpr auto d2lua_ov_13518 = &_NullSubRet8_Unref_004080a0; }
-namespace Fog::Src { constexpr auto d2lua_ov_13519 = &_NullSubRet4_Unref_006bc850; }
+namespace Fog::Src { constexpr auto d2lua_ov_13520 = &_NullSubRet8_Unref_004080a0; }
+namespace Fog::Src { constexpr auto d2lua_ov_13521 = &_NullSubRet4_Unref_006bc850; }
 namespace Fog::Src { constexpr auto d2lua_ov_13522 = &_unused_SetupDefaultValues; }
 namespace Fog::Src { constexpr auto d2lua_ov_13523 = &StartListening; }
 namespace Fog::Src { constexpr auto d2lua_ov_13524 = &SwapWorkerSlotValue; }
@@ -82,8 +82,8 @@ namespace Fog::Src { constexpr auto d2lua_ov_13594 = &HACKL_DisconnectAndBanClie
 namespace Fog::Src { constexpr auto d2lua_ov_13595 = &CheckIfPlayerIsBannedByAddress; }
 namespace Fog::Src { constexpr auto d2lua_ov_13596 = &RecvForClient; }
 
-D2LUA_OV_CHECK("Fog.Src._NullSubRet8_Unref_004080a0", ::Fog::Src::d2lua_ov_13518, "vpn");
-D2LUA_OV_CHECK("Fog.Src._NullSubRet4_Unref_006bc850", ::Fog::Src::d2lua_ov_13519, "vn");
+D2LUA_OV_CHECK("Fog.Src._NullSubRet8_Unref_004080a0", ::Fog::Src::d2lua_ov_13520, "vpn");
+D2LUA_OV_CHECK("Fog.Src._NullSubRet4_Unref_006bc850", ::Fog::Src::d2lua_ov_13521, "vn");
 D2LUA_OV_CHECK("Fog.Src._unused_SetupDefaultValues", ::Fog::Src::d2lua_ov_13522, "vp");
 D2LUA_OV_CHECK("Fog.Src.StartListening", ::Fog::Src::d2lua_ov_13523, "vpn");
 D2LUA_OV_CHECK("Fog.Src.SwapWorkerSlotValue", ::Fog::Src::d2lua_ov_13524, "npnn");
@@ -161,10 +161,8 @@ D2LUA_OV_CHECK("Fog.Src.CheckIfPlayerIsBannedByAddress", ::Fog::Src::d2lua_ov_13
 D2LUA_OV_CHECK("Fog.Src.RecvForClient", ::Fog::Src::d2lua_ov_13596, "vpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13518, "Fog.Src._NullSubRet8_Unref_004080a0", ::Fog::Src::d2lua_ov_13518, 6, "vpn", "D2QServerStrc"),
-    D2LUA_OV(13519, "Fog.Src._NullSubRet4_Unref_006bc850", ::Fog::Src::d2lua_ov_13519, 6, "vn", ""),
-    D2LUA_OV_REFUSED(13520, "Fog.Src._NullSubTrace", nullptr, 6, "vpp", 1),
-    D2LUA_OV_REFUSED(13521, "Fog.Src.QSERVER_LOG", nullptr, 6, "vpp", 1),
+    D2LUA_OV(13520, "Fog.Src._NullSubRet8_Unref_004080a0", ::Fog::Src::d2lua_ov_13520, 6, "vpn", "D2QServerStrc"),
+    D2LUA_OV(13521, "Fog.Src._NullSubRet4_Unref_006bc850", ::Fog::Src::d2lua_ov_13521, 6, "vn", ""),
     D2LUA_OV(13522, "Fog.Src._unused_SetupDefaultValues", ::Fog::Src::d2lua_ov_13522, 6, "vp", "int"),
     D2LUA_OV(13523, "Fog.Src.StartListening", ::Fog::Src::d2lua_ov_13523, 6, "vpn", "D2QServerStrc"),
     D2LUA_OV(13524, "Fog.Src.SwapWorkerSlotValue", ::Fog::Src::d2lua_ov_13524, 6, "npnn", "D2QServerStrc"),

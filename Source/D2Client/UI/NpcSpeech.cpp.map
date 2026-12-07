@@ -1,0 +1,25 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/D2Client/UI/NpcSpeech.cpp",
+  "functions": [
+    {
+      "name": "CheckSpeachVersusInteractedUnit",
+      "address": "004b1d70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004b1d70"
+        }
+      ],
+      "namespace": "D2Client::UI::npcmenu",
+      "calledFunctions": [
+        "CheckSpeachVersusInteractedUnit"
+      ],
+      "usedTypes": [
+        "D2NPCSpeechStrc"
+      ],
+      "dh": "b2bbe8ec"
+    }
+  ]
+}

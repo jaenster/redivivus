@@ -160,6 +160,7 @@
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/StormRoot.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Client/UI/Automap.h"
 #include "Source/D2Common/DataTbls/MissileTbls.inline.h"
 #include "Source/D2Common/Unit.h"
@@ -320,135 +321,94 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_18(D2UnitStrc * p
 
 // Client-side world-render entry for a single unit. Performs visibility culling first: skips drawing if the no-draw flag is set, a dead player whose body has no playerbody state, or a player/merc with attached/invis state; honors perspective bounds and a line-of-sight check. Computes screen X/Y (perspective-scaled with world offsets, or target X/Y otherwise) then dispatches by unit type to the gfx draw routine DRAW_WORLD_Unit_1: players run the whip/leap skill-trail pre/post hooks; monsters pass an IsMonsterGhostly palette-shift flag and run charge-trail hooks; missiles apply the MissilesTxt x/y/z offsets. On a successful draw sets UNITFLAG_AUTOMAP on the unit. Restores the default perspective factor on exit when perspective was active.
 // 1.14d mac: 00126ea2
-void __fastcall DRAW_WORLD_Unit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t nDrawLayer) {
-    uint32_t bInViewBounds;
-    int32_t nAnimMode;
-    D2MissilesTxt* pMissileTxt;
-    int nMissileId;
-    BOOL bOrder;
-    DRAWMODE nDrawY;
-    eD2UnitType eLocalUnitType;
-    DRAWMODE nDrawX;
-    uint32_t bPerspective;
-    bPerspective = nDrawLayer;
-    if (!nDrawLayer) {
-      if (pUnit) {
-        if (FlagBit_D2UnitStrc_eUnitFlagsEx_18(pUnit)) {
-          return;
-        }
-
-        goto cull_hidden_units;
-      }
-    } else {
-      cull_hidden_units:
-      if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead && (bOrder = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody) , !bOrder)) {
-        return;
-      }
-      if (!bPerspective && pUnit && (int)pUnit->eUnitType > 0 && (int)pUnit->eUnitType <= 2) {
-        bOrder = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_attached);
-        if (bOrder) {
-          return;
-        }
-
-        bOrder = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_invis);
-        if (bOrder) {
-          return;
-        }
-      }
-    }
-
-    bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
-    int32_t nPrecisionX;
-    nPrecisionX = D2Common::Units::GetPrecisionX(pUnit);
-    int32_t nYpos;
-    nYpos = D2Common::Units::GetPrecisionY(pUnit);
-    if (bPerspective) {
-      bInViewBounds = D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(nPrecisionX, nYpos);
-      if (!bInViewBounds) {
-        return;
-      }
-    }
-
-    bInViewBounds = DRAW_WORLD_IsUnitInLineOfSight(pUnit);
-    if (!bInViewBounds) {
+void __fastcall DRAW_WORLD_Unit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bForce) {
+    int nY;
+    int nScaledY;
+    int nX;
+    if (!bForce && FlagBit_D2UnitStrc_eUnitFlagsEx_18(pUnit)) {
       return;
     }
-    if (!pUnit) {
-      eLocalUnitType = UNIT_COUNT;
-    } else {
-      eLocalUnitType = pUnit->eUnitType;
+
+    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead && !D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody)) {
+      return;
     }
+
+    if (!bForce && pUnit && (int)pUnit->eUnitType > 0 && (int)pUnit->eUnitType <= 2) {
+      if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_attached)) {
+        return;
+      }
+      if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_invis)) {
+        return;
+      }
+    }
+
+    const uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    const int nPrecisionX = D2Common::Units::GetPrecisionX(pUnit);
+    const int nPrecisionY = D2Common::Units::GetPrecisionY(pUnit);
+    if (bPerspective && !D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(nPrecisionX, nPrecisionY)) {
+      return;
+    }
+
+    if (!DRAW_WORLD_IsUnitInLineOfSight(pUnit)) {
+      return;
+    }
+
+    const eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
     if (bPerspective) {
-      D2ObjectsTxt* pObjTxt;
-      bOrder = 0;
+      BOOL bOrder = 0;
       if (pUnit && pUnit->eUnitType == UNIT_OBJECT) {
-        pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
-        nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-        if (pObjTxt->OrderFlag[nAnimMode] == '\x02') {
+        D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(D2Common::Units::GetClassIdInline(pUnit));
+        const int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
+        if (pObjectsTxt->OrderFlag[nAnimMode] == 2) {
           bOrder = 1;
         }
       }
-
-      D2gfx::D2GFX::D2GFX_PerspecitveScalePosition(nPrecisionX, nYpos, 0x60, (int*)&nDrawLayer, (int*)&nDrawX, bOrder);
-      nPrecisionX = UI::Path::DRAW_GetWorldOffsetX();
-      nDrawLayer += nPrecisionX;
-      nPrecisionX = UI::Path::DRAW_GetWorldOffsetY();
-      nDrawY = nDrawX + nPrecisionX;
+      D2gfx::D2GFX::D2GFX_PerspecitveScalePosition(nPrecisionX, nPrecisionY, 0x60, &nX, &nScaledY, bOrder);
+      nX += UI::Path::DRAW_GetWorldOffsetX();
+      nScaledY += UI::Path::DRAW_GetWorldOffsetY();
+      nY = nScaledY;
     } else {
-      nDrawLayer = D2Common::Units::GetScreenX(pUnit);
-      nDrawY = D2Common::Units::GetScreenY(pUnit);
+      nX = D2Common::Units::GetScreenX(pUnit);
+      nY = D2Common::Units::GetScreenY(pUnit);
+      nScaledY = nY;
     }
 
-    nDrawX = nDrawY;
-    if (eLocalUnitType != UNIT_PLAYER) {
-      if (eLocalUnitType != UNIT_MONSTER) {
-        bInViewBounds = nDrawLayer;
-        if (eLocalUnitType == UNIT_MISSILE) {
-          if (!pUnit) {
-            nMissileId = -1;
-          } else {
-            nMissileId = pUnit->nClassId;
-          }
-
-          pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(nMissileId);
-          if (!pMissileTxt) {
-            goto restore_perspective;
-          }
-
-          nDrawY = (int)pMissileTxt->yoffset + ((int)pMissileTxt->zoffset + nDrawY);
-          bInViewBounds = (int)pMissileTxt->xoffset + nDrawLayer;
-        }
-
-        bOrder = Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, bInViewBounds, nDrawY, 0, 1);
-        if (bOrder && pUnit) {
+    BOOL bGhostly = 0;
+    switch (eUnitType) {
+      case UNIT_PLAYER:
+        UNIT::PlrSkills::PLRSKILLS_CheckSkillWhipAndLeap(pUnit, nGamma);
+        if (Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, nX, nScaledY, 0, 1) && pUnit) {
           pUnit->eUnitFlags |= UNITFLAG_AUTOMAP;
         }
-      } else {
-        nPrecisionX = UNIT::Monster::IsMonsterGhostly(pUnit);
-        uint32_t nTest = 0;
-        if (nPrecisionX != 0) {
-          nTest = 1;
+        UNIT::PlrSkills::PLRSKILLS_DrawSkillTrail_Secondary(pUnit, nGamma);
+        break;
+      case UNIT_MONSTER:
+        if (UNIT::Monster::IsMonsterGhostly(pUnit)) {
+          bGhostly = 1;
         }
-
         UNIT::PlrSkills::PLRSKILLS_DrawChargeTrailIfPrimary(pUnit, nGamma);
-        bOrder = Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, nDrawLayer, nDrawX, nTest, 1);
-        if (bOrder && pUnit) {
+        if (Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, nX, nScaledY, bGhostly, 1) && pUnit) {
           pUnit->eUnitFlags |= UNITFLAG_AUTOMAP;
         }
-
         UNIT::PlrSkills::PLRSKILLS_DrawChargeTrailIfSecondary(pUnit, nGamma);
+        break;
+      case UNIT_MISSILE: {
+        D2MissilesTxt* pMissilesTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(D2Common::Units::GetClassIdInline(pUnit));
+        if (!pMissilesTxt) {
+          break;
+        }
+        if (Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, nX + pMissilesTxt->xoffset, nY + pMissilesTxt->yoffset + pMissilesTxt->zoffset, 0, 1) && pUnit) {
+          pUnit->eUnitFlags |= UNITFLAG_AUTOMAP;
+        }
+        break;
       }
-    } else {
-      UNIT::PlrSkills::PLRSKILLS_CheckSkillWhipAndLeap(pUnit, nGamma);
-      bOrder = Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, nDrawLayer, nDrawX, 0, 1);
-      if (bOrder && pUnit) {
-        pUnit->eUnitFlags |= UNITFLAG_AUTOMAP;
-      }
-
-      UNIT::PlrSkills::PLRSKILLS_DrawSkillTrail_Secondary(pUnit, nGamma);
+      default:
+        if (Engine::Gfx::DRAW_WORLD_Unit_1(pUnit, nGamma, nX, nY, bGhostly, 1) && pUnit) {
+          pUnit->eUnitFlags |= UNITFLAG_AUTOMAP;
+        }
+        break;
     }
 
-    restore_perspective:
     if (bPerspective) {
       D2gfx::D2GFX::D2GFX_SetDefaultPerspectiveFactor();
     }
@@ -751,11 +711,11 @@ static int32_t __stdcall WALL2_IsTileOccludingPlayer(D2DrlgTileDataStrc * pTileD
       if (pRoomCoordList->nIndex == gnPlayerTileGridIndex) {
         return 0;
       }
-      if (UNIT_CenterXCoordsDiv5 < pRoomCoordList->pBox.nPosX) {
+      if (UNIT_CenterXCoordsDiv5 < pRoomCoordList->pBox.left) {
         return 1;
       }
 
-      return UNIT_CenterYCoordsDiv5 < pRoomCoordList->pBox.nPosY;
+      return UNIT_CenterYCoordsDiv5 < pRoomCoordList->pBox.top;
     }
 
     D2DrlgRoomCoordsStrc roomCoords;
@@ -1124,127 +1084,134 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p)
 // Client-side draw-list builder for a single dungeon room within the wall2 (low-perspective wall/roof culling) view. Given pRoom and pnParam (game-view ptr + screen cull rectangle), early-rejects rooms outside the minimap rect, then walks the room's wall tiles and roof tiles: for each on-screen tile it computes iso grid coords (DRLG_OrthToIsoCoordsDiv160), clears the grid cell's dwFlags, and dispatches to WALL2_AddShadowPassTile/AddRoofTile/AddLowerWallTile/AddWallTile by tile type/flags. Then (when pnParam[6]==0) inserts each unit in the room into its grid cell (draw/draw-below/shadow) based on alive state and unit flags. Halts via Fog error if a unit's grid index is out of range. Always returns 1.
 // 1.14d mac: 0007e086
 BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawContextStrc * pDrawContext) {
-    int nRoofHeightIdx2;
-    int nScreenYAdj;
-    BOOL bInDrawGrid;
-    D2UnitStrc* pUnit;
-    int nRoofHeightIdx;
-    RECT nMinimapLeft;
-    int nIsoY;
-    int nIsoX;
-    uint32_t nTileCount;
+    D2Wall2DrawListStrc* pWall2 = &pDrawContext->pGameView->sWall2;
+    RECT rcRoom;
+    D2Common::DUNGEON::Dungeon::DRLGROOM_GetMinimapRect(pRoom, (int32_t*)&rcRoom);
+    if (rcRoom.left > pDrawContext->rcCull.right) {
+      return 1;
+    }
+    if (rcRoom.top > pDrawContext->rcCull.bottom + 400) {
+      return 1;
+    }
+    if (rcRoom.right < pDrawContext->rcCull.left - 200) {
+      return 1;
+    }
+    if (rcRoom.bottom < pDrawContext->rcCull.top) {
+      return 1;
+    }
+
     uint32_t nTileIdx;
-    int32_t nLine;
-    D2Wall2CellStrc* pGridCellVoid;
-    D2TileLibraryEntryStrc* pTileLibEntry;
-    int32_t nRoom;
-    int32_t nDrawContext;
-    D2Wall2DrawContextStrc* pDVar1 = pDrawContext;
-    D2RoomStrc* pRoom_00 = pRoom;
-    D2GameViewStrc* pGameView = pDrawContext->pGameView;
-    D2Wall2DrawListStrc* pAllocBase = &pGameView->sWall2;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetMinimapRect(pRoom, (int32_t*)&nMinimapLeft.left);
-    if (nMinimapLeft.left <= pDVar1->rcCull.right && nMinimapLeft.top <= pDVar1->rcCull.bottom + 400 && nMinimapLeft.right >= pDVar1->rcCull.left - 200 && nMinimapLeft.bottom >= pDVar1->rcCull.top) {
-      D2DrlgTileDataStrc* pTileData;
-      pTileData = D2Common::DUNGEON::Dungeon::DRLGROOM_GetWallTilesFromRoom(pRoom_00, (int*)&nTileCount);
-      nTileIdx = 0;
-      if (nTileCount > 0) {
-        do {
-          pTileLibEntry = pTileData->pTileLibraryEntry;
-          nRoofHeightIdx2 = D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetRoofHeightIndex(pTileLibEntry);
-          D2Common::Drlg::Transform::DRLG_OrthToIsoCoordsDiv160(pTileData->nScreenX, pTileData->nScreenY, &nIsoX, &nIsoY);
-          nRoofHeightIdx = nIsoY - 1;
-          nIsoY = nRoofHeightIdx;
-          if (pTileData->nScreenX <= pDrawContext->rcCull.right && pTileData->nScreenX + 0xa0 >= pDrawContext->rcCull.left) {
-            nScreenYAdj = pTileData->nScreenY - (uint32_t)pTileLibEntry->nRoofHeight;
-            if (nRoofHeightIdx2 + nScreenYAdj <= pDrawContext->rcCull.bottom && nScreenYAdj - nRoofHeightIdx2 >= pDrawContext->rcCull.top) {
-              bInDrawGrid = WALL2_IsInDrawGrid(nIsoX, nRoofHeightIdx, pAllocBase);
-              if (bInDrawGrid) {
-                nIsoY = nRoofHeightIdx - pGameView->sWall2.nWall2GridOriginY;
-                nIsoX -= pGameView->sWall2.nWall2GridOriginX;
-                pGridCellVoid = pGameView->sWall2.pWall2 + (pGameView->sWall2.nWall2GridDim * nIsoY + nIsoX);
-                pGridCellVoid->dwFlags = 0;
-                if (!(pTileData->nFlags & 0x1c000U)) {
-                  WALL2_AddShadowPassTile(pGridCellVoid, pRoom, pTileData, pAllocBase);
-                } else if (pTileData->nTileType != 0xf) {
-                  if (pTileData->nTileType - 0x10U <= 3) {
-                    WALL2_AddLowerWallTile(pAllocBase, pGridCellVoid, pRoom, pTileData);
-                  } else {
-                    WALL2_AddWallTile(pAllocBase, pGridCellVoid, pRoom, pTileData);
-                  }
-                } else {
-                  WALL2_AddRoofTile(pAllocBase, pGridCellVoid, pRoom, pTileData);
-                }
-              }
-            }
-          }
-
-          nTileIdx++;
-          pTileData++;
-          pDVar1 = pDrawContext;
-          pRoom_00 = pRoom;
-        } while (nTileIdx < nTileCount);
+    uint32_t nTileCount;
+    D2DrlgTileDataStrc* pTiles = D2Common::DUNGEON::Dungeon::DRLGROOM_GetWallTilesFromRoom(pRoom, (int*)&nTileCount);
+    for (nTileIdx = 0; nTileIdx < nTileCount; nTileIdx++) {
+      D2DrlgTileDataStrc* pTile = &pTiles[nTileIdx];
+      D2TileLibraryEntryStrc* pTileLibEntry = pTile->pTileLibraryEntry;
+      int nHeight = D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetRoofHeightIndex(pTileLibEntry);
+      int nIsoY;
+      int nIsoX;
+      D2Common::Drlg::Transform::DRLG_OrthToIsoCoordsDiv160(pTile->nScreenX, pTile->nScreenY, &nIsoX, &nIsoY);
+      nIsoY--;
+      if (pTile->nScreenX > pDrawContext->rcCull.right) {
+        continue;
       }
-
-      pTileData = D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoofTilesFromRoom(pRoom_00, (int*)&nTileCount);
-      nTileIdx = 0;
-      if (nTileCount > 0) {
-        do {
-          nRoofHeightIdx2 = D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetRoofHeightIndex(pTileData->pTileLibraryEntry);
-          D2Common::Drlg::Transform::DRLG_OrthToIsoCoordsDiv160(pTileData->nScreenX, pTileData->nScreenY, &nIsoY, &nIsoX);
-          nRoofHeightIdx = nIsoX - 1;
-          nIsoX = nRoofHeightIdx;
-          if (pTileData->nScreenX <= pDrawContext->rcCull.right && pTileData->nScreenX + 0xa0 >= pDrawContext->rcCull.left && nRoofHeightIdx2 + pTileData->nScreenY <= pDrawContext->rcCull.bottom && pTileData->nScreenY - nRoofHeightIdx2 >= pDrawContext->rcCull.top) {
-            bInDrawGrid = WALL2_IsInDrawGrid(nIsoY, nRoofHeightIdx, pAllocBase);
-            if (bInDrawGrid) {
-              nIsoX = nRoofHeightIdx - pGameView->sWall2.nWall2GridOriginY;
-              nIsoY -= pGameView->sWall2.nWall2GridOriginX;
-              WALL2_AddShadowPassTile(pGameView->sWall2.pWall2 + (pGameView->sWall2.nWall2GridDim * nIsoX + nIsoY), pRoom, pTileData, pAllocBase);
-            }
-          }
-
-          nTileIdx++;
-          pTileData++;
-          pDVar1 = pDrawContext;
-          pRoom_00 = pRoom;
-        } while (nTileIdx < nTileCount);
+      if (pTile->nScreenX + 160 < pDrawContext->rcCull.left) {
+        continue;
       }
-      if (!pDVar1->nTickCount) {
-        for (pUnit = D2Common::DUNGEON::Dungeon::DRLGROOM_GetFirstUnitInRoom(pRoom_00); pUnit; pUnit = pUnit->pRoomNext) {
-          nRoom = D2Common::Units::GetScreenX(pUnit);
-          nDrawContext = D2Common::Units::GetScreenY(pUnit);
-          D2Common::Drlg::Transform::DRLG_OrthToIsoCoordsDiv160(nRoom, nDrawContext, &nRoom, &nDrawContext);
-          if (WALL2_IsInDrawGrid(nRoom, nDrawContext, pAllocBase)) {
-            nRoom -= pGameView->sWall2.nWall2GridOriginX;
-            nDrawContext -= pGameView->sWall2.nWall2GridOriginY;
-            if (nRoom < 0 || nRoom >= pGameView->sWall2.nWall2GridDim) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x300);
-              exit(-1);
-            }
-            if (nDrawContext < 0 || nDrawContext >= pGameView->sWall2.nWall2GridDim) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x301);
-              exit(-1);
-            }
-
-            pGridCellVoid = pGameView->sWall2.pWall2 + (pGameView->sWall2.nWall2GridDim * nDrawContext + nRoom);
-            nLine = UNIT::CUnit::IsAlive(pUnit);
-            if (nLine) {
-              WALL2_InsertUnitDraw(pGridCellVoid, pUnit, pAllocBase);
-            } else {
-              if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlags_20(pUnit)) {
-                WALL2_InsertUnitDrawBelow(pAllocBase, pUnit, pGridCellVoid);
-                if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_7(pUnit)) {
-                  WALL2_InsertUnitShadowDraw(pGridCellVoid, pUnit, pAllocBase);
-                }
-              } else {
-                WALL2_InsertUnitDraw(pGridCellVoid, pUnit, pAllocBase);
-              }
-            }
-          }
+      int nScreenY = pTile->nScreenY - pTileLibEntry->nRoofHeight;
+      if (nScreenY + nHeight > pDrawContext->rcCull.bottom) {
+        continue;
+      }
+      if (nScreenY - nHeight < pDrawContext->rcCull.top) {
+        continue;
+      }
+      if (!WALL2_IsInDrawGrid(nIsoX, nIsoY, pWall2)) {
+        continue;
+      }
+      nIsoX -= pWall2->nWall2GridOriginX;
+      nIsoY -= pWall2->nWall2GridOriginY;
+      D2Wall2CellStrc* pCell = &pWall2->pWall2[nIsoX + pWall2->nWall2GridDim * nIsoY];
+      pCell->dwFlags = 0;
+      if (!(pTile->nFlags & 0x1c000)) {
+        WALL2_AddShadowPassTile(pCell, pRoom, pTile, pWall2);
+      } else {
+        switch (pTile->nTileType) {
+          case 15:
+            WALL2_AddRoofTile(pWall2, pCell, pRoom, pTile);
+            break;
+          case 16:
+          case 17:
+          case 18:
+          case 19:
+            WALL2_AddLowerWallTile(pWall2, pCell, pRoom, pTile);
+            break;
+          default:
+            WALL2_AddWallTile(pWall2, pCell, pRoom, pTile);
+            break;
         }
       }
     }
 
+    pTiles = D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoofTilesFromRoom(pRoom, (int*)&nTileCount);
+    for (nTileIdx = 0; nTileIdx < nTileCount; nTileIdx++) {
+      D2DrlgTileDataStrc* pTile = &pTiles[nTileIdx];
+      int nHeight = D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetRoofHeightIndex(pTile->pTileLibraryEntry);
+      int nIsoY;
+      int nIsoX;
+      D2Common::Drlg::Transform::DRLG_OrthToIsoCoordsDiv160(pTile->nScreenX, pTile->nScreenY, &nIsoX, &nIsoY);
+      nIsoY--;
+      if (pTile->nScreenX > pDrawContext->rcCull.right) {
+        continue;
+      }
+      if (pTile->nScreenX + 160 < pDrawContext->rcCull.left) {
+        continue;
+      }
+      if (pTile->nScreenY + nHeight > pDrawContext->rcCull.bottom) {
+        continue;
+      }
+      if (pTile->nScreenY - nHeight < pDrawContext->rcCull.top) {
+        continue;
+      }
+      if (!WALL2_IsInDrawGrid(nIsoX, nIsoY, pWall2)) {
+        continue;
+      }
+      nIsoX -= pWall2->nWall2GridOriginX;
+      nIsoY -= pWall2->nWall2GridOriginY;
+      WALL2_AddShadowPassTile(&pWall2->pWall2[nIsoX + pWall2->nWall2GridDim * nIsoY], pRoom, pTile, pWall2);
+    }
+
+    if (pDrawContext->nTickCount) {
+      return 1;
+    }
+
+    for (D2UnitStrc* pUnit = D2Common::DUNGEON::Dungeon::DRLGROOM_GetFirstUnitInRoom(pRoom); pUnit; pUnit = pUnit->pRoomNext) {
+      int nIsoX = D2Common::Units::GetScreenX(pUnit);
+      int nIsoY = D2Common::Units::GetScreenY(pUnit);
+      D2Common::Drlg::Transform::DRLG_OrthToIsoCoordsDiv160(nIsoX, nIsoY, &nIsoX, &nIsoY);
+      if (!WALL2_IsInDrawGrid(nIsoX, nIsoY, pWall2)) {
+        continue;
+      }
+      nIsoX -= pWall2->nWall2GridOriginX;
+      nIsoY -= pWall2->nWall2GridOriginY;
+      if (nIsoX < 0 || nIsoX >= pWall2->nWall2GridDim) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x300);
+        exit(-1);
+      }
+      if (nIsoY < 0 || nIsoY >= pWall2->nWall2GridDim) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x301);
+        exit(-1);
+      }
+      D2Wall2CellStrc* pCell = &pWall2->pWall2[nIsoX + pWall2->nWall2GridDim * nIsoY];
+      if (UNIT::CUnit::IsAlive(pUnit)) {
+        WALL2_InsertUnitDraw(pCell, pUnit, pWall2);
+      } else if (FlagBit_D2UnitStrc_eUnitFlags_20(pUnit)) {
+        WALL2_InsertUnitDraw(pCell, pUnit, pWall2);
+      } else {
+        WALL2_InsertUnitDrawBelow(pWall2, pUnit, pCell);
+        if (FlagBit_D2UnitStrc_eUnitFlagsEx_7(pUnit)) {
+          WALL2_InsertUnitShadowDraw(pCell, pUnit, pWall2);
+        }
+      }
+    }
     return 1;
 }
 
@@ -1252,122 +1219,51 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
 // 1.14d mac: 0007dd1c
 void __fastcall WALL2_BuildSceneDrawList(D2GameViewStrc * pGameView, uint32_t nTickCount) {
     // Static local variables (originally global data)
-    static int RECT_left; D2_STATIC_GUARD_BSS(RECT_left, "D2Client::GAME::Wall2::WALL2_BuildSceneDrawList::RECT_left");
-    static int RECT_top; D2_STATIC_GUARD_BSS(RECT_top, "D2Client::GAME::Wall2::WALL2_BuildSceneDrawList::RECT_top");
-    static int RECT_right; D2_STATIC_GUARD_BSS(RECT_right, "D2Client::GAME::Wall2::WALL2_BuildSceneDrawList::RECT_right");
-    static int RECT_Bottom; D2_STATIC_GUARD_BSS(RECT_Bottom, "D2Client::GAME::Wall2::WALL2_BuildSceneDrawList::RECT_Bottom");
+    static RECT rcLastCull; D2_STATIC_GUARD_BSS(rcLastCull, "D2Client::GAME::Wall2::WALL2_BuildSceneDrawList::rcLastCull");
 
-    int yTop;
-    D2UnitStrc* pUnit;
-    int xLeft;
-    int nViewWidth;
-    uint32_t nGridRowIdx;
-    D2Wall2DrawContextStrc pGameViewLocal;
-    int nIsoY;
-    int nIsoX;
-    eD2UnitType eUnitType;
     WALL2_AllocDrawList(pGameView);
-    pGameViewLocal.pGameView = pGameView;
-    pGameViewLocal.nTickCount = nTickCount;
-    uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
-    int nPlayerX = pGameView->nCenterX;
-    int nPlayerY = pGameView->nCenterY;
-    if (bPerspective) {
-      nViewWidth = pGameView->pView.right - pGameView->pView.left + 0x30;
-      yTop = nPlayerY - 0x30;
-      xLeft = nPlayerX - 0x30;
+    D2Wall2DrawContextStrc sContext;
+    sContext.pGameView = pGameView;
+    sContext.nTickCount = nTickCount;
+    if (D2gfx::D2GFX::D2GFX_IsPerspectiveActive()) {
+      SetRect(&sContext.rcCull, pGameView->nCenterX - 0x30, pGameView->nCenterY - 0x30, pGameView->pView.right - pGameView->pView.left + pGameView->nCenterX + 0x30, pGameView->pView.bottom - pGameView->pView.top + pGameView->nCenterY);
     } else {
-      nViewWidth = pGameView->pView.right - pGameView->pView.left;
-      yTop = nPlayerY;
-      xLeft = nPlayerX;
+      SetRect(&sContext.rcCull, pGameView->nCenterX, pGameView->nCenterY, pGameView->pView.right - pGameView->pView.left + pGameView->nCenterX, pGameView->pView.bottom - pGameView->pView.top + pGameView->nCenterY);
     }
-
-    /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&pGameViewLocal.rcCull, xLeft, yTop, nViewWidth + nPlayerX, pGameView->pView.bottom - pGameView->pView.top + nPlayerY);
-    RECT_left = pGameViewLocal.rcCull.left;
-    RECT_Bottom = pGameViewLocal.rcCull.bottom;
-    D2Wall2CellStrc* pGridCellIter = pGameView->sWall2.pWall2;
-    RECT_top = pGameViewLocal.rcCull.top;
-    RECT_right = pGameViewLocal.rcCull.right;
+    rcLastCull = sContext.rcCull;
     pGameView->sWall2.nWall2EntryCount = 0;
     pGameView->sWall2.dwWall2PassMask = 0;
-    if (!pGridCellIter) {
+    if (!pGameView->sWall2.pWall2) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x33c);
       exit(-1);
-    } else {
-      uint32_t nGridColIdx;
-      memset(pGridCellIter, 0, pGameView->sWall2.nWall2CellCount * sizeof(D2Wall2CellStrc));
-      D2Common::Drlg::Transform::DRLG_OrthToIsoCoordsDiv160(pGameView->nCenterX, pGameView->nCenterY, &nIsoY, &nIsoX);
-      nIsoX -= pGameView->sWall2.nWall2GridWidth;
-      nIsoY += -3;
-      nGridRowIdx = 0;
-      pGameView->sWall2.nWall2GridOriginX = nIsoY;
-      pGridCellIter = pGameView->sWall2.pWall2;
-      pGameView->sWall2.nWall2GridOriginY = nIsoX;
-      if ((uint32_t)pGameView->sWall2.nWall2GridDim > 0) {
-        do {
-          nGridColIdx = 0;
-          if ((uint32_t)pGameView->sWall2.nWall2GridDim > 0) {
-            do {
-              pGridCellIter->nGridIsoX = nIsoY + nGridColIdx;
-              pGridCellIter->nGridIsoY = nIsoX + nGridRowIdx;
-              nGridColIdx++;
-              pGridCellIter++;
-            } while (nGridColIdx < (uint32_t)pGameView->sWall2.nWall2GridDim);
-          }
-
-          nGridRowIdx++;
-        } while (nGridRowIdx < (uint32_t)pGameView->sWall2.nWall2GridDim);
-      }
-
-      pUnit = UNIT::Player::GetPlayerUnit_UI();
-      if (!pUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x351);
-        exit(-1);
-      }
-
-      pGameViewLocal.pRoom = UNIT::CUnit::GetCurrentRoom();
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nGridRowIdx = pUnit->pPath.pStaticPath->nPosX;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nGridRowIdx = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nGridRowIdx = 0;
-      }
-
-      eUnitType = pUnit->eUnitType;
-      UNIT_CenterXCoordsDiv5 = nGridRowIdx / 5;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nGridRowIdx = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nGridRowIdx = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nGridRowIdx = 0;
-      }
-
-      eUnitType = pUnit->eUnitType;
-      UNIT_CenterYCoordsDiv5 = nGridRowIdx / 5;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nPlayerX = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nPlayerX = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nPlayerX = 0;
-      }
-
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nPlayerY = pUnit->pPath.pStaticPath->nPosX;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nPlayerY = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nPlayerY = 0;
-      }
-
-      gnPlayerTileGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UNITS_GetRoom(pUnit), nPlayerY, nPlayerX);
-      D2Common::DUNGEON::Dungeon::CallRoomCallback(pGameViewLocal.pRoom, (ROOMCALLBACKFN)WALL2_CollectRoomTilesAndUnits, &pGameViewLocal);
-      return;
     }
+    memset(pGameView->sWall2.pWall2, 0, pGameView->sWall2.nWall2CellCount * sizeof(D2Wall2CellStrc));
+    D2CoordStrc sIsoOrigin;
+    D2Common::Drlg::Transform::DRLG_OrthToIsoCoordsDiv160(pGameView->nCenterX, pGameView->nCenterY, &sIsoOrigin.nX, &sIsoOrigin.nY);
+    sIsoOrigin.nX -= 3;
+    sIsoOrigin.nY -= pGameView->sWall2.nWall2GridWidth;
+    pGameView->sWall2.nWall2GridOriginX = sIsoOrigin.nX;
+    pGameView->sWall2.nWall2GridOriginY = sIsoOrigin.nY;
+    D2Wall2CellStrc* pCell = pGameView->sWall2.pWall2;
+    for (uint32_t nRow = 0; nRow < (uint32_t)pGameView->sWall2.nWall2GridDim; nRow++) {
+      for (uint32_t nColumn = 0; nColumn < (uint32_t)pGameView->sWall2.nWall2GridDim; nColumn++) {
+        pCell->nGridIsoX = sIsoOrigin.nX + nColumn;
+        pCell->nGridIsoY = sIsoOrigin.nY + nRow;
+        pCell++;
+      }
+    }
+
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    if (!pPlayer) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x351);
+      exit(-1);
+    }
+
+    sContext.pRoom = UNIT::CUnit::GetCurrentRoom();
+    UNIT_CenterXCoordsDiv5 = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer) / 5;
+    UNIT_CenterYCoordsDiv5 = D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayer) / 5;
+    gnPlayerTileGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UNITS_GetRoom(pPlayer), D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer), D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayer));
+    D2Common::DUNGEON::Dungeon::CallRoomCallback(sContext.pRoom, (ROOMCALLBACKFN)WALL2_CollectRoomTilesAndUnits, &sContext);
 }
 
 intptr_t __fastcall Unreferenced_004dddd0(intptr_t param_1) {

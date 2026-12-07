@@ -156,7 +156,7 @@ int __fastcall Unreferenced_00457ac0(struct D2AutomapCellStrc * pCellA, struct D
 int32_t __fastcall AUTOMAP_InsertCellIntoTree(struct D2AutomapCellStrc * pAutomapCell1, struct D2AutomapCellStrc * * pAutomapCell2);
 // @sourcefile .\UI\automap.cpp
 struct D2AutomapCellStrc * __stdcall AUTOMAP_AllocCell();
-void __stdcall AUTOMAP_AddCellByCoords(int16_t nCellNo, int16_t nPixelX, int16_t nPixelY, struct D2AutomapCellStrc * * pAutomapCell1, struct D2AutomapCellStrc * pAutomapCell2);
+void __stdcall AUTOMAP_AddCellByCoords(int16_t nCellNo, int16_t nPixelX, int16_t nPixelY, struct D2AutomapCellStrc * * ppTree, BOOL fSaved);
 HANDLE __stdcall AUTOMAP_GetMapFileHandle();
 void __fastcall AUTOMAP_CalcCellTreeSize(struct D2AutomapCellStrc * pAutomapCell, uint32_t * nSize);
 void __fastcall AUTOMAP_SerializeCellTree(struct D2AutomapCellStrc * pAutomapCell);

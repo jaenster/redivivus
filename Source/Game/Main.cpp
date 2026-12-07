@@ -1067,25 +1067,16 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
     static uint32_t gbEnableKeyhookDll = 0x0; D2_STATIC_GUARD(gbEnableKeyhookDll, "Game::Main::ApplicationMain::gbEnableKeyhookDll");
     static HMODULE ghKeyhookDll = (HMODULE)0x00000000; D2_STATIC_GUARD(ghKeyhookDll, "Game::Main::ApplicationMain::ghKeyhookDll");
 
-    // Frame slots -16..-4 are ONE object: &nFixedAspectRatio is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int32_t nFixedAspectRatio;
-      uint32_t dwTmp;
-      int bSoundInit;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 12, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
     BOOL bMpqLoaded;
     FARPROC pfnKeyhook;
-    bool bWindowCreated;
     if (pD2IniData->bCRASHAPP == 1) {
       Fog::Src::ErrorManager::CrashGame();
     }
 
     /* Here it assign global D2Application mode then param is used as variable to
                          determine renderer */ geModState = eD2ApplicationModeAndRenderer;
-    __frame0.bSoundInit = 0;
+    BOOL bSoundInit = 0;
+    BOOL bWindowCreated = 0;
     Fog::Source::SFile::SFILE_InitializeFileSystem((uint32_t)pD2IniData->bDIRECT, 0);
     Fog::Src::AsyncData::STRUCT_AllocAsyncData(1, 0);
     Fog::Return();
@@ -1156,8 +1147,8 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
 #error "Main.cpp: define one of D2_OS_WIN, D2_OS_MAC or D2_BACKEND_POSIX"
 #endif
 
-    int bExpansionMode = *(int*)pD2IniData->bD2ExpMpqExistsOrLanugageCode;
-    uint32_t bWindowed = (uint32_t)pD2IniData->bWINDOW;
+    BOOL bWindowed = pD2IniData->bWINDOW != 0;
+    int nResolution = *(int*)pD2IniData->bD2ExpMpqExistsOrLanugageCode ? 2 : 0;
     if (geModState != APPMODE_server) {
 #if D2_TARGET_CLIENT
       HWND hWnd;
@@ -1171,11 +1162,11 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
 #if !defined(_WIN32) && D2_MAC_CARBON
       MAC_ApplyDisplayModuleSettings();
 #endif
-      if (pD2IniData->bPERSPECTIVE && (int32_t)RENDERED_DirectDraw < (int32_t)eD2ApplicationModeAndRenderer) {
+      if (pD2IniData->bPERSPECTIVE && eD2ApplicationModeAndRenderer >= RENDERER_Glide) {
         D2gfx::D2GFX::D2GFX_SetPerspective(1);
       }
 
-      bMpqLoaded = D2Win::D2GFX::CreateWindowWithChecks(bWindowed, bExpansionMode ? 2 : 0);
+      bMpqLoaded = D2Win::D2GFX::CreateWindowWithChecks(bWindowed, nResolution);
       if (!bMpqLoaded) {
         D2gfx::D2GFX::D2GFX_Release();
 #if !defined(_WIN32) && D2_MAC_CARBON
@@ -1200,9 +1191,7 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
 #error "Main.cpp: define exactly one of D2_TARGET_CLIENT or D2_TARGET_SERVER"
 #endif
 
-      bWindowCreated = true;
-    } else {
-      bWindowCreated = false;
+      bWindowCreated = 1;
     }
 #if !defined(_WIN32) && D2_MAC_CARBON
     MAC_EnableMenus();
@@ -1222,10 +1211,10 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
 #error "Main.cpp: define exactly one of D2_TARGET_CLIENT or D2_TARGET_SERVER"
 #endif
 
-    __frame0.nFixedAspectRatio = 1;
-    Storm::Source::SReg::SRegLoadValue("Diablo II", "Fixed Aspect Ratio", 0, &__frame0.nFixedAspectRatio);
+    int32_t nFixedAspectRatio = 1;
+    Storm::Source::SReg::SRegLoadValue("Diablo II", "Fixed Aspect Ratio", 0, &nFixedAspectRatio);
 #if D2_TARGET_CLIENT
-    if (pD2IniData->bASPECT || __frame0.nFixedAspectRatio != 1) {
+    if (pD2IniData->bASPECT || nFixedAspectRatio != 1) {
       D2gfx::D2GFX::D2GFX_DisableFixAspect();
     }
 #elif D2_TARGET_SERVER
@@ -1238,7 +1227,7 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
 #if D2_TARGET_CLIENT
     if (!pD2IniData->bNOSOUND && geModState != APPMODE_server) {
       D2Sound::Sound::SOUND_Initialize(*(uint32_t*)pD2IniData->bD2ExpMpqExistsOrLanugageCode, (uint32_t)pD2IniData->bSOUNDBKG);
-      __frame0.bSoundInit = 1;
+      bSoundInit = 1;
     }
 #elif D2_TARGET_SERVER
 #else
@@ -1248,15 +1237,14 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
     while (geModState != APPMODE_mode0) {
       if (geModState == APPMODE_server) {
 #if D2_TARGET_CLIENT
-        if (__frame0.bSoundInit) {
+        if (bSoundInit) {
           D2Sound::Sound::SOUND_ShutdownDirectSound();
-          __frame0.bSoundInit = 0;
+          bSoundInit = 0;
         }
         if (bWindowCreated) {
           D2Win::D2GFX::D2GFX_ShutdownSpriteCacheAndWindow();
           D2gfx::D2GFX::D2GFX_Release();
-          __frame0.dwTmp = 0;
-          bWindowCreated = false;
+          bWindowCreated = 0;
         }
 #elif D2_TARGET_SERVER
 #else
@@ -1268,7 +1256,7 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
     }
 
 #if D2_TARGET_CLIENT
-    if (__frame0.bSoundInit) {
+    if (bSoundInit) {
       D2Sound::Sound::SOUND_ShutdownDirectSound();
     }
     if (bWindowCreated) {

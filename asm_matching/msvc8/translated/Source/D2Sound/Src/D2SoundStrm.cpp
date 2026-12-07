@@ -3,8 +3,8 @@
 // a unit of their own apart from D2SoundFast.cpp (002e7df1..), and the Windows asserts in
 // SOUND_GetAmbientSoundEntry and its inlined copies name D2Sound/Src/D2SoundStrm.cpp. Here the
 // rest of that unit is still shared with Windows in D2SoundFast.cpp; only this Mac-only
-// function lives at its own path. Windows has no such function (SOUND_PlayNextAmbientSound
-// inlines it), so the file compiles away there.
+// function lives at its own path. Windows expands it in SOUND_PlayNextAmbientSound and keeps an
+// uncalled out-of-line copy (005147d0), defined in D2SoundFast.cpp, so this file compiles away there.
 
 #if !defined(_WIN32) && D2_OS_MAC
 

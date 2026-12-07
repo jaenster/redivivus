@@ -19,7 +19,6 @@
 
 
 static uint32_t g_dwProductId = 0x1; D2_STATIC_GUARD(g_dwProductId, "g_dwProductId");
-static D2BnSha1ContextStrc g_SHA1Contexts[3] = {0}; D2_STATIC_GUARD(g_SHA1Contexts, "g_SHA1Contexts");
 
 namespace Bnclient { namespace _net_sid {
 
@@ -29,10 +28,18 @@ static uint32_t g_dwCdKeyOwnerSize; D2_STATIC_GUARD_BSS(g_dwCdKeyOwnerSize, "Bnc
 static char * KeyExpansion = 0; D2_STATIC_GUARD(KeyExpansion, "Bnclient::_net_sid::KeyExpansion");
 static char * KeyOwner = 0; D2_STATIC_GUARD(KeyOwner, "Bnclient::_net_sid::KeyOwner");
 
+// The eight bytes NET_SID_CLIENT_EncodeBuffer appends after the last block.
+struct D2BnEncodedTrailerStrc {
+    /* 0x00 */ uint32_t dwDigest;
+    /* 0x04 */ uint8_t nReserved;
+    /* 0x05 */ uint8_t nLastBlockSize;
+    /* 0x06 */ uint16_t wReserved;
+};
+
 // 1.14d mac: 0005b050
 void __fastcall NET_SID_CLIENT_EncodeCDKeyHash(char * pThis, int, int32_t nSeed) {
-    uint32_t aRandom[0x70 / sizeof(uint32_t)];
-    uint32_t aBlock[0x40 / sizeof(uint32_t)];
+    uint8_t aRandom[0x70];
+    uint8_t aBlock[0x40];
     uint8_t aDigest[20];
     if (!pThis) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e);
@@ -40,7 +47,7 @@ void __fastcall NET_SID_CLIENT_EncodeCDKeyHash(char * pThis, int, int32_t nSeed)
     }
 
     srand(0x4fa7);
-    uint8_t* pRandom = (uint8_t*)aRandom;
+    uint8_t* pRandom = aRandom;
     int nCount = sizeof(aRandom);
     while (nCount--) {
       *pRandom++ = (uint8_t)rand();
@@ -53,118 +60,93 @@ void __fastcall NET_SID_CLIENT_EncodeCDKeyHash(char * pThis, int, int32_t nSeed)
         nKeyIdx = 0;
       }
 
-      ((uint8_t*)aBlock)[i] = pThis[nKeyIdx];
+      aBlock[i] = pThis[nKeyIdx];
       ++nKeyIdx;
     }
 
     NET_SID_CLIENT_InitSHAContext(0);
-    NET_SID_CLIENT_SHA1Compress(0, aBlock, (uint32_t*)aDigest);
+    NET_SID_CLIENT_SHA1Compress(0, (uint32_t*)aBlock, (uint32_t*)aDigest);
     NET_SID_CLIENT_ClearSHAContexts();
     for (uint32_t i = 0; i < sizeof(aRandom); ++i) {
-      ((uint8_t*)aRandom)[i] ^= aDigest[i % sizeof(aDigest)];
+      aRandom[i] ^= aDigest[i % sizeof(aDigest)];
     }
 
     for (int i = 0; i < 3; ++i) {
-      NET_SID_CLIENT_SetupIDEAKey(i, nSeed, &aRandom[i * 4]);
+      NET_SID_CLIENT_SetupIDEAKey(i, nSeed, (uint32_t*)&aRandom[i * 16]);
       NET_SID_CLIENT_InitSHAContext(i);
-      NET_SID_CLIENT_SHA1Compress(i, &aRandom[0x30 / sizeof(uint32_t)], nullptr);
+      NET_SID_CLIENT_SHA1Compress(i, (uint32_t*)&aRandom[0x30], nullptr);
     }
 }
 
 // 1.14d mac: 0005adf2
 int32_t __fastcall NET_SID_CLIENT_DecodeCDKeyHash(int * pnData, uint32_t nDataSize, char * szCDKey) {
-    uint32_t nAlignedLen;
-    int nLoopIdx;
-    int nKeyByteIdx;
-    uint32_t* pSrcCopyPtr;
-    uint32_t* pEncBuf;
-    uint32_t* pInBufCopy;
-    uint32_t* pEncWorkPtr;
-    uint32_t* pDecBuf;
-    uint32_t* pWorkBuf;
-    uint32_t nBlockCounter;
-    uint8_t abEncBlock[64];
-    uint8_t abDecBlock[64];
-    uint32_t shaState[5];
-    uint8_t byDataByte;
-    int nRoundKeyIdx;
+    uint8_t abBlocks[2][64];
+    uint8_t abDigest[20];
     if (!pnData) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x91);
       exit(-1);
-    } else {
-      if (!szCDKey) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x92);
-        exit(-1);
-      }
+    }
+    if (!szCDKey) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x92);
+      exit(-1);
+    }
 
-      vc8_thiscall(NET_SID_CLIENT_EncodeCDKeyHash)(szCDKey, 0);
-      if (nDataSize <= 8) {
-        return 0;
-      }
-      if (nAlignedLen = nDataSize - 8 , (nAlignedLen & 0x3f) != 0) {
-        return 0;
-      }
+    vc8_thiscall(NET_SID_CLIENT_EncodeCDKeyHash)(szCDKey, 0);
+    if (nDataSize <= 8) {
+      return 0;
+    }
 
-      nBlockCounter = 0;
-      while (nAlignedLen) {
-        pSrcCopyPtr = (uint32_t*)pnData;
-        pEncWorkPtr = (uint32_t*)abEncBlock;
-        memcpy(pEncWorkPtr, pSrcCopyPtr, 0x40);
-        NET_SID_CLIENT_GetSHAState(0, shaState);
-        if (!(nBlockCounter & 7)) {
-          nLoopIdx = 0;
-          do {
-            NET_SID_CLIENT_IDEAEncryptDecrypt(0, (uint16_t*)(abEncBlock + nLoopIdx), (short int*)(abDecBlock + nLoopIdx));
-            nLoopIdx += 8;
-          } while (nLoopIdx < 0x40);
-        } else {
-          pEncBuf = (uint32_t*)abEncBlock;
-          pDecBuf = (uint32_t*)abDecBlock;
-          memcpy(pDecBuf, pEncBuf, 0x40);
+    nDataSize -= 8;
+    if (nDataSize & 0x3f) {
+      return 0;
+    }
+
+    uint32_t nRemaining = nDataSize;
+    uint32_t nBlock = 0;
+    while (nRemaining) {
+      memcpy(abBlocks[0], pnData, 0x40);
+      NET_SID_CLIENT_GetSHAState(0, (uint32_t*)abDigest);
+      if (!(nBlock & 7)) {
+        for (int i = 0; i < 0x40; i += 8) {
+          NET_SID_CLIENT_IDEAEncryptDecrypt(0, (uint16_t*)&abBlocks[0][i], (short*)&abBlocks[1][i]);
         }
-
-        nKeyByteIdx = 0x3e;
-        nLoopIdx = 0;
-        do {
-          abEncBlock[nLoopIdx] = abDecBlock[nLoopIdx] - *(char*)((char*)shaState + (nKeyByteIdx + 1) % 0x14);
-          abEncBlock[nLoopIdx + 1] = abDecBlock[nLoopIdx + 1] - *(char*)((char*)shaState + nKeyByteIdx % 0x14);
-          abEncBlock[nLoopIdx + 2] = abDecBlock[nLoopIdx + 2] - *(char*)((char*)shaState + (nKeyByteIdx - 1) % 0x14);
-          nRoundKeyIdx = nKeyByteIdx - 2;
-          nKeyByteIdx += -4;
-          abEncBlock[nLoopIdx + 3] = abDecBlock[nLoopIdx + 3] - *(char*)((char*)shaState + nRoundKeyIdx % 0x14);
-          nLoopIdx += 4;
-        } while (nKeyByteIdx > -2);
-
-        if (!(nBlockCounter & 0xf)) {
-          NET_SID_CLIENT_SHA1Compress(0, (uint32_t*)abEncBlock, nullptr);
-        }
-
-        nBlockCounter++;
-        nAlignedLen -= 0x40;
-        pSrcCopyPtr = (uint32_t*)(pnData + 0x10);
-        pInBufCopy = (uint32_t*)abEncBlock;
-        pWorkBuf = (uint32_t*)pnData;
-        for (nLoopIdx = 0x10; pnData = (int*)pSrcCopyPtr , nLoopIdx != 0; nLoopIdx--) {
-          *pWorkBuf = *pInBufCopy;
-          pInBufCopy++;
-          pWorkBuf++;
-        }
+      } else {
+        memcpy(abBlocks[1], abBlocks[0], 0x40);
       }
 
-      if ((uint8_t)(char)pnData[1] <= '\0') {
-        NET_SID_CLIENT_GetSHAState(0, shaState);
-        if (*pnData == shaState[0]) {
-          byDataByte = *(uint8_t*)((char*)pnData + 5);
-          NET_SID_CLIENT_ClearIDEAContexts();
-          NET_SID_CLIENT_ClearSHAContexts();
-          return nDataSize - 0x48 + (uint32_t)byDataByte;
-        }
+      for (int i = 0; i < 0x40; i++) {
+        abBlocks[0][i] = abBlocks[1][i] - abDigest[(0x3f - i) % 0x14];
       }
 
+      if (!(nBlock & 0xf)) {
+        NET_SID_CLIENT_SHA1Compress(0, (uint32_t*)abBlocks[0], nullptr);
+      }
+
+      nBlock++;
+      memcpy(pnData, abBlocks[0], 0x40);
+      nRemaining -= 0x40;
+      pnData += 0x10;
+    }
+
+    D2BnEncodedTrailerStrc* pTrailer = (D2BnEncodedTrailerStrc*)pnData;
+    if (pTrailer->nReserved > 0) {
       NET_SID_CLIENT_ClearIDEAContexts();
       NET_SID_CLIENT_ClearSHAContexts();
       return 0;
     }
+
+    NET_SID_CLIENT_GetSHAState(0, (uint32_t*)abDigest);
+    if (pTrailer->dwDigest != *(uint32_t*)abDigest) {
+      NET_SID_CLIENT_ClearIDEAContexts();
+      NET_SID_CLIENT_ClearSHAContexts();
+      return 0;
+    }
+
+    nDataSize += pTrailer->nLastBlockSize;
+    nDataSize -= 0x40;
+    NET_SID_CLIENT_ClearIDEAContexts();
+    NET_SID_CLIENT_ClearSHAContexts();
+    return nDataSize;
 }
 
 int32_t __fastcall NET_SID_CLIENT_CalculateAlignedBufferSize(uint32_t nDataSize) {
@@ -180,95 +162,67 @@ int32_t __fastcall NET_SID_CLIENT_CalculateAlignedBufferSize(uint32_t nDataSize)
 }
 
 void __fastcall NET_SID_CLIENT_EncodeBuffer(uint32_t * pdwData, uint32_t nDataSize, int32_t nBufferAlignment, char * szCDKey) {
-    int nKeyByteIdx;
-    uint32_t nChunkSize;
-    int nCopyCount;
-    uint32_t* pSrcBlock;
-    uint32_t* pDstPtr;
-    uint32_t* pDstBlock;
-    uint32_t* pNextSrcBlock;
-    uint32_t nBlockCounter;
-    uint32_t shaFinalState[5];
-    uint8_t abPlainBlock[64];
-    uint8_t abEncBlock[64];
-    uint8_t shaState[20];
-    int32_t nLine;
-    uint32_t* pdwNextBlock;
+    uint8_t abDigest[20];
+    uint8_t abBlocks[2][64];
+    uint8_t abFinalDigest[20];
     if (!pdwData) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x105);
       exit(-1);
-    } else if (!szCDKey) {
+    }
+    if (!szCDKey) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x106);
       exit(-1);
-    } else {
-      nLine = NET_SID_CLIENT_CalculateAlignedBufferSize(nDataSize);
-      if (nBufferAlignment != nLine) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x108);
-        exit(-1);
-      }
-
-      vc8_thiscall(NET_SID_CLIENT_EncodeCDKeyHash)(szCDKey, 1);
-      nChunkSize = 0;
-      nBlockCounter = 0;
-      while (nDataSize) {
-        nChunkSize = nDataSize;
-        if (nDataSize >= 0x40) {
-          nChunkSize = 0x40;
-        }
-
-        memcpy(abPlainBlock, pdwData, nChunkSize);
-        if (nChunkSize < 0x40) {
-          memset(abPlainBlock + nChunkSize, 0, 0x40 - nChunkSize);
-        }
-
-        NET_SID_CLIENT_GetSHAState(0, (uint32_t*)shaState);
-        if (!(nBlockCounter & 0xf)) {
-          NET_SID_CLIENT_SHA1Compress(0, (uint32_t*)abPlainBlock, nullptr);
-        }
-
-        nCopyCount = 0;
-        do {
-          abEncBlock[nCopyCount] = shaState[(0x3fU - nCopyCount) % 0x14] + abPlainBlock[nCopyCount];
-          abEncBlock[nCopyCount + 1] = shaState[(0x3eU - nCopyCount) % 0x14] + abPlainBlock[nCopyCount + 1];
-          abEncBlock[nCopyCount + 2] = shaState[(0x3dU - nCopyCount) % 0x14] + abPlainBlock[nCopyCount + 2];
-          nKeyByteIdx = nCopyCount + 4;
-          abEncBlock[nCopyCount + 3] = shaState[(0x3cU - nCopyCount) % 0x14] + abPlainBlock[nCopyCount + 3];
-          nCopyCount = nKeyByteIdx;
-        } while (nKeyByteIdx < 0x40);
-
-        if (!(nBlockCounter & 7)) {
-          nCopyCount = 0;
-          do {
-            NET_SID_CLIENT_IDEAEncryptDecrypt(0, (uint16_t*)(abEncBlock + nCopyCount), (short int*)(abPlainBlock + nCopyCount));
-            nCopyCount += 8;
-          } while (nCopyCount < 0x40);
-        } else {
-          pSrcBlock = (uint32_t*)abEncBlock;
-          pDstBlock = (uint32_t*)abPlainBlock;
-          memcpy(pDstBlock, pSrcBlock, 0x40);
-        }
-
-        pdwNextBlock = pdwData + 0x10;
-        nBlockCounter++;
-        nDataSize -= nChunkSize;
-        pDstPtr = (uint32_t*)abPlainBlock;
-        pNextSrcBlock = pdwData;
-        for (nCopyCount = 0x10; pdwData = pdwNextBlock , nCopyCount != 0; nCopyCount--) {
-          *pNextSrcBlock = *pDstPtr;
-          pDstPtr++;
-          pNextSrcBlock++;
-        }
-      }
-
-      NET_SID_CLIENT_GetSHAState(0, shaFinalState);
-      *pdwData = shaFinalState[0];
-      *(uint8_t*)(pdwData + 1) = 0;
-      *(char*)((char*)pdwData + 5) = (char)nChunkSize;
-      *(uint16_t*)((char*)pdwData + 6) = 0;
-      NET_SID_CLIENT_ClearIDEAContexts();
-      NET_SID_CLIENT_ClearSHAContexts();
-      return;
     }
+    if (nBufferAlignment != NET_SID_CLIENT_CalculateAlignedBufferSize(nDataSize)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x108);
+      exit(-1);
+    }
+
+    vc8_thiscall(NET_SID_CLIENT_EncodeCDKeyHash)(szCDKey, 1);
+    uint32_t nBlock = 0;
+    uint32_t nChunkSize = 0;
+    while (nDataSize) {
+      nChunkSize = nDataSize;
+      if (nChunkSize >= 0x40) {
+        nChunkSize = 0x40;
+      }
+
+      memcpy(abBlocks[0], pdwData, nChunkSize);
+      if (nChunkSize < 0x40) {
+        memset(abBlocks[0] + nChunkSize, 0, 0x40 - nChunkSize);
+      }
+
+      NET_SID_CLIENT_GetSHAState(0, (uint32_t*)abDigest);
+      if (!(nBlock & 0xf)) {
+        NET_SID_CLIENT_SHA1Compress(0, (uint32_t*)abBlocks[0], nullptr);
+      }
+
+      for (int i = 0; i < 0x40; i++) {
+        abBlocks[1][i] = abDigest[(0x3fU - i) % sizeof(abDigest)] + abBlocks[0][i];
+      }
+
+      if (!(nBlock & 7)) {
+        for (int i = 0; i < 0x40; i += 8) {
+          NET_SID_CLIENT_IDEAEncryptDecrypt(0, (uint16_t*)&abBlocks[1][i], (short*)&abBlocks[0][i]);
+        }
+      } else {
+        memcpy(abBlocks[0], abBlocks[1], 0x40);
+      }
+
+      memcpy(pdwData, abBlocks[0], 0x40);
+      nDataSize -= nChunkSize;
+      pdwData += 0x10;
+      nBlock++;
+    }
+
+    NET_SID_CLIENT_GetSHAState(0, (uint32_t*)abFinalDigest);
+    D2BnEncodedTrailerStrc* pTrailer = (D2BnEncodedTrailerStrc*)pdwData;
+    pTrailer->dwDigest = *(uint32_t*)abFinalDigest;
+    pTrailer->nReserved = 0;
+    pTrailer->nLastBlockSize = (uint8_t)nChunkSize;
+    pTrailer->wReserved = 0;
+    NET_SID_CLIENT_ClearIDEAContexts();
+    NET_SID_CLIENT_ClearSHAContexts();
 }
 
 // Length of the NUL-terminated string at szText including its terminator, scanning at most
@@ -521,284 +475,6 @@ char * __fastcall NET_SID_CLIENT_GetCdKeyByType(int32_t nProductType) {
     return pKey;
 }
 
-// SHA-0 block transform (plain XOR schedule, no rotate). Every state rotate is SHL|SAR on a signed word, so for negative words it differs from both SHA-0 and SHA-1.
-// Name per redivivus issue #36 (asm-verified hash variant, 00523ba0..00523be3).
-void __stdcall SHA0_Transform(uint32_t * pShaCtx) {
-    int W[80];
-    int i;
-    int a, b, c, d, e, t;
-    for (i = 0; i < 16; i++)
-        W[i] = pShaCtx[7 + i];
-    for (i = 16; i < (int)_countof(W); i++)
-        W[i] = W[i - 3] ^ W[i - 8] ^ W[i - 14] ^ W[i - 16];
-    a = pShaCtx[0];
-    b = pShaCtx[1];
-    c = pShaCtx[2];
-    d = pShaCtx[3];
-    e = pShaCtx[4];
-    for (i = 0; i < 20; i++) {
-        t = ((a << 5) | (a >> 27)) + ((b & c) | (~b & d)) + e + W[i] + 0x5A827999;
-        e = d;
-        d = c;
-        c = (b << 30) | (b >> 2);
-        b = a;
-        a = t;
-    }
-    for (i = 20; i < 40; i++) {
-        t = ((a << 5) | (a >> 27)) + (b ^ c ^ d) + e + W[i] + 0x6ED9EBA1;
-        e = d;
-        d = c;
-        c = (b << 30) | (b >> 2);
-        b = a;
-        a = t;
-    }
-    for (i = 40; i < 60; i++) {
-        t = ((a << 5) | (a >> 27)) + ((b & c) | (b & d) | (c & d)) + e + W[i] + 0x8F1BBCDC;
-        e = d;
-        d = c;
-        c = (b << 30) | (b >> 2);
-        b = a;
-        a = t;
-    }
-    for (i = 60; i < (int)_countof(W); i++) {
-        t = ((a << 5) | (a >> 27)) + (b ^ c ^ d) + e + W[i] + 0xCA62C1D6;
-        e = d;
-        d = c;
-        c = (b << 30) | (b >> 2);
-        b = a;
-        a = t;
-    }
-    pShaCtx[0] += a;
-    pShaCtx[1] += b;
-    pShaCtx[2] += c;
-    pShaCtx[3] += d;
-    pShaCtx[4] += e;
-}
-
-// 1.14d mac: 0005bdb9
-void __stdcall NET_SID_CLIENT_ClearSHAContexts() {
-    memset(g_SHA1Contexts, 0, sizeof(g_SHA1Contexts));
-}
-
-// 1.14d mac: 0005bde0
-void __fastcall NET_SID_CLIENT_GetSHAState(int32_t nCtxIndex, uint32_t * pdwStateOut) {
-    if (!pdwStateOut) {
-      return;
-    }
-
-    pdwStateOut[0] = g_SHA1Contexts[nCtxIndex].aState[0];
-    pdwStateOut[1] = g_SHA1Contexts[nCtxIndex].aState[1];
-    pdwStateOut[2] = g_SHA1Contexts[nCtxIndex].aState[2];
-    pdwStateOut[3] = g_SHA1Contexts[nCtxIndex].aState[3];
-    pdwStateOut[4] = g_SHA1Contexts[nCtxIndex].aState[4];
-}
-
-// 1.14d mac: 0005be0f
-void __fastcall NET_SID_CLIENT_SHA1Compress(int32_t nCtxIndex, uint32_t * pdwBlock, uint32_t * pdwOutHash) {
-    D2BnSha1ContextStrc* pCtx = &g_SHA1Contexts[nCtxIndex];
-    int nBitCount = pCtx->nBitCountLow + 0x200;
-    if (nBitCount < (int)pCtx->nBitCountLow) {
-      pCtx->nBitCountHigh++;
-    }
-
-    pCtx->nBitCountLow = nBitCount;
-    memcpy(pCtx->abyBlock, pdwBlock, sizeof(pCtx->abyBlock));
-    SHA0_Transform(pCtx->aState);
-    if (!pdwOutHash) {
-      return;
-    }
-
-    for (int i = 0; i < 5; i++) {
-      pdwOutHash[i] = g_SHA1Contexts[nCtxIndex].aState[i];
-    }
-}
-
-// 1.14d mac: 0005c217
-void __fastcall NET_SID_CLIENT_InitSHAContext(int32_t nCtxIndex) {
-    D2BnSha1ContextStrc* pCtx = &g_SHA1Contexts[nCtxIndex];
-    pCtx->aState[0] = 0x67452301;
-    pCtx->aState[1] = 0xefcdab89;
-    pCtx->aState[2] = 0x98badcfe;
-    pCtx->aState[3] = 0x10325476;
-    pCtx->aState[4] = 0xc3d2e1f0;
-    pCtx->nBitCountLow = 0;
-    pCtx->nBitCountHigh = 0;
-}
-
-// The out-of-line copy; unreferenced in 1.14d.
-D2_INLINE uint32_t __fastcall NET_SID_CLIENT_IDEAMul(uint32_t nA, uint32_t nB) {
-    if (nA) {
-      if (nB) {
-        const uint32_t nProduct = nA * nB;
-        nB = nProduct & 0xffff;
-        nA = nProduct >> 16;
-        return nB - nA + (nB < nA);
-      }
-
-      return 1 - nA;
-    }
-
-    return 1 - nB;
-}
-
-// 1.14d mac: 0005b525
-uint32_t __fastcall NET_SID_CLIENT_IDEAMultInverse(uint32_t x) {
-    uint32_t t0, t1, q, y;
-    if (x <= 1) {
-      return x;
-    }
-
-    t1 = 0x10001 / x;
-    y = 0x10001 % x;
-    if (y == 1) {
-      return (1 - t1) & 0xffff;
-    }
-
-    t0 = 1;
-    do {
-      q = x / y;
-      x = x % y;
-      t0 += q * t1;
-      if (x == 1) {
-        return t0;
-      }
-
-      q = y / x;
-      y = y % x;
-      t1 += q * t0;
-    } while (y != 1);
-
-    return (1 - t1) & 0xffff;
-}
-
-void __fastcall NET_SID_CLIENT_IDEAExpandKey(uint16_t * pUserKey, uint16_t * pExpandedSubkeys) {
-    *pExpandedSubkeys = *pUserKey;
-    pExpandedSubkeys[1] = pUserKey[1];
-    pExpandedSubkeys[2] = pUserKey[2];
-    pExpandedSubkeys[3] = pUserKey[3];
-    pExpandedSubkeys[4] = pUserKey[4];
-    pExpandedSubkeys[5] = pUserKey[5];
-    pExpandedSubkeys[6] = pUserKey[6];
-    pExpandedSubkeys[7] = pUserKey[7];
-    uint32_t i = 0;
-    int nRemaining = 0x2c;
-    do {
-      i++;
-      pExpandedSubkeys[i + 7] = pExpandedSubkeys[i + 1 & 7] >> 7 | pExpandedSubkeys[i & 7] << 9;
-      pExpandedSubkeys += i & 8;
-      i &= 7;
-    } while (--nRemaining);
-}
-
-// 1.14d mac: 0005b5ec
-void __fastcall NET_SID_CLIENT_IDEAInvertKey(uint16_t * pEncryptKey, uint16_t * pDecryptKey) {
-    uint32_t t1, t2, t3;
-    uint16_t aTemp[52];
-    uint16_t* p = aTemp + 52;
-    t1 = NET_SID_CLIENT_IDEAMultInverse(*pEncryptKey++);
-    t2 = -*pEncryptKey++;
-    t3 = -*pEncryptKey++;
-    *--p = NET_SID_CLIENT_IDEAMultInverse(*pEncryptKey++);
-    *--p = t3;
-    *--p = t2;
-    *--p = t1;
-    for (int i = 1; i < 8; i++) {
-      t1 = *pEncryptKey++;
-      *--p = *pEncryptKey++;
-      *--p = t1;
-      t1 = NET_SID_CLIENT_IDEAMultInverse(*pEncryptKey++);
-      t2 = -*pEncryptKey++;
-      t3 = -*pEncryptKey++;
-      *--p = NET_SID_CLIENT_IDEAMultInverse(*pEncryptKey++);
-      *--p = t2;
-      *--p = t3;
-      *--p = t1;
-    }
-
-    t1 = *pEncryptKey++;
-    *--p = *pEncryptKey++;
-    *--p = t1;
-    t1 = NET_SID_CLIENT_IDEAMultInverse(*pEncryptKey++);
-    t2 = -*pEncryptKey++;
-    t3 = -*pEncryptKey++;
-    *--p = NET_SID_CLIENT_IDEAMultInverse(*pEncryptKey++);
-    *--p = t3;
-    *--p = t2;
-    *--p = t1;
-    p = aTemp;
-    for (int i = 0; i < 52; i++) {
-      *pDecryptKey++ = *p;
-      *p++ = 0;
-    }
-}
-
-// 1.14d mac: 0005b707
-void __fastcall NET_SID_CLIENT_IDEACrypt(uint16_t * pPlaintext, short * pCiphertext, uint16_t * pSubkeys) {
-    uint32_t x1 = *pPlaintext++;
-    uint32_t x2 = *pPlaintext++;
-    uint32_t x3 = *pPlaintext++;
-    uint32_t x4 = *pPlaintext;
-    uint32_t t1;
-    uint32_t t2;
-    int nRounds = 8;
-    do {
-      x1 = NET_SID_CLIENT_IDEAMul(x1 & 0xffff, *pSubkeys++);
-      x2 += *pSubkeys++;
-      x3 += *pSubkeys++;
-      x4 = NET_SID_CLIENT_IDEAMul(x4 & 0xffff, *pSubkeys++);
-      t2 = x1 ^ x3;
-      t2 = NET_SID_CLIENT_IDEAMul(t2 & 0xffff, *pSubkeys++);
-      t1 = t2 + (x2 ^ x4);
-      t1 = NET_SID_CLIENT_IDEAMul(t1 & 0xffff, *pSubkeys++);
-      t2 = t1 + t2;
-      x1 ^= t1;
-      x4 ^= t2;
-      t2 ^= x2;
-      x2 = x3 ^ t1;
-      x3 = t2;
-    } while (--nRounds);
-
-    x1 = NET_SID_CLIENT_IDEAMul(x1 & 0xffff, *pSubkeys++);
-    *pCiphertext++ = x1;
-    *pCiphertext++ = x3 + *pSubkeys++;
-    *pCiphertext++ = x2 + *pSubkeys++;
-    x4 = NET_SID_CLIENT_IDEAMul(x4 & 0xffff, *pSubkeys);
-    *pCiphertext = x4;
-}
-
-// 1.14d mac: 0005b8ec
-void __stdcall NET_SID_CLIENT_ClearIDEAContexts() {
-    memset(g_IDEAKeySchedules, 0, sizeof(g_IDEAKeySchedules));
-}
-
 static void * keep_00523350 = (0 ? (NET_SID_CLIENT_CopyKeys(*(char * * *)0, *(char * * *)0), (void *)0) : (void *)0);
 static void * keep_00523420 = (0 ? (NET_SID_CLIENT_FreeKeyStrings(*(char * *)0, *(char * *)0), (void *)0) : (void *)0);
 }} // namespace Bnclient::_net_sid
-
-namespace Bnclient {
-
-// IDEA cipher encrypt/decrypt dispatch: selects the key schedule at index nKeyScheduleIdx from g_IDEAKeySchedules (stride 0x68) and calls NET_SID_CLIENT_IDEACrypt on pPlaintext→pCiphertext. Used for SID/BNCS session encryption.
-// 1.14d mac: 0005b913
-void __fastcall NET_SID_CLIENT_IDEAEncryptDecrypt(int32_t nKeyScheduleIdx, uint16_t * pPlaintext, short * pCiphertext) {
-    _net_sid::NET_SID_CLIENT_IDEACrypt(pPlaintext, pCiphertext, (uint16_t*)(g_IDEAKeySchedules + nKeyScheduleIdx * 0x68));
-}
-
-// Initializes an IDEA key schedule from a 128-bit key (4 dwords at pdwKeyMaterial) into slot nKeyScheduleIdx of g_IDEAKeySchedules. bEncryptMode!=0: expand key directly (encrypt schedule); ==0: expand then invert (decrypt schedule). Stack-cookie guarded.
-// 1.14d mac: 0005b945
-void __fastcall NET_SID_CLIENT_SetupIDEAKey(int32_t nKeyScheduleIdx, int32_t bEncryptMode, uint32_t * pdwKeyMaterial) {
-    uint16_t aKeyScheduleBuf[52];
-    uint16_t aUserKey[8];
-    *(uint32_t*)(char*)&aUserKey = *pdwKeyMaterial;
-    *(uint32_t*)((char*)&aUserKey + 4) = pdwKeyMaterial[1];
-    *(uint32_t*)((char*)&aUserKey + 8) = pdwKeyMaterial[2];
-    *(uint32_t*)((char*)&aUserKey + 12) = pdwKeyMaterial[3];
-    if (bEncryptMode) {
-      _net_sid::NET_SID_CLIENT_IDEAExpandKey(aUserKey, (uint16_t*)(g_IDEAKeySchedules + nKeyScheduleIdx * 0x68));
-      return;
-    }
-
-    _net_sid::NET_SID_CLIENT_IDEAExpandKey(aUserKey, aKeyScheduleBuf);
-    _net_sid::NET_SID_CLIENT_IDEAInvertKey(aKeyScheduleBuf, (uint16_t*)(g_IDEAKeySchedules + nKeyScheduleIdx * 0x68));
-}
-
-} // namespace Bnclient

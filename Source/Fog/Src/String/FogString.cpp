@@ -134,56 +134,44 @@ uint8_t * __fastcall SMemEscapeString(uint8_t * pbDst, uint8_t * pbSrc, uint32_t
     return pbDst;
 }
 
-char * __fastcall SMemFormat64BitWithSeparators(char * szText, uint32_t nWidth, uint32_t nValueLo, uint32_t nValueHi) {
-    LLDVRM_RESULT LVar1;
+char * __fastcall SMemFormat64BitWithSeparators(char * szText, uint32_t nWidth, int64_t nValue) {
     char szTempBuf[32];
-    uint32_t nWidthCopy;
-    char* pcSrc;
-    uint32_t nClampedWidth = nWidth;
     if (nWidth > 0x20) {
-      nClampedWidth = 0x20;
+      nWidth = 0x20;
     }
 
-    int nGroupCount = 0;
-    char* pcWrite = szTempBuf;
-    char* pcWrite2 = pcWrite;
-    while (nValueLo || nValueHi) {
-      nWidthCopy = nClampedWidth;
-      if (pcWrite2 >= szTempBuf + (nClampedWidth - 1)) {
-        memset(szText, 0x2a, nClampedWidth - 1);
-        szText[nWidthCopy - 1] = '\0';
+    int nDigits = 0;
+    char* pWrite = szTempBuf;
+    while (nValue) {
+      if (pWrite >= szTempBuf + nWidth - 1) {
+        memset(szText, '*', nWidth - 1);
+        szText[nWidth - 1] = '\0';
         return szText;
       }
 
-      LVar1 = _alldvrm(nValueLo, nValueHi, 10, 0);
-      nValueHi = (uint32_t)(LVar1.qwQuotient >> 32);
-      nValueLo = (uint32_t)LVar1.qwQuotient;
-      *pcWrite2 = (char)LVar1.qwRemainder + '0';
-      nGroupCount++;
-      pcWrite = pcWrite2 + 1;
-      if (nGroupCount == 3) {
-        if (!nValueLo && !nValueHi) {
+      *pWrite = (char)(nValue % 10) + '0';
+      nValue /= 10;
+      pWrite++;
+      if (++nDigits == 3) {
+        if (!nValue) {
           break;
         }
 
-        *pcWrite = ',';
-        pcWrite = pcWrite2 + 2;
-        nGroupCount = 0;
+        *pWrite = ',';
+        pWrite++;
+        nDigits = 0;
       }
-
-      pcWrite2 = pcWrite;
     }
 
-    pcWrite2 = szText;
-    while (pcWrite >= szTempBuf) {
-      pcSrc = pcWrite - 1;
-      pcWrite--;
-      *szText = *pcSrc;
-      szText++;
+    char* pOut = szText;
+    while (pWrite >= szTempBuf) {
+      pWrite--;
+      *pOut = *pWrite;
+      pOut++;
     }
 
-    *szText = '\0';
-    return pcWrite2;
+    *pOut = '\0';
+    return szText;
 }
 
 } // namespace Fog::Src::String::FogString

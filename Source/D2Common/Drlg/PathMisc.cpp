@@ -169,8 +169,8 @@ void __fastcall DRLGPATH_ApplyMissileOffset(D2DynamicPathStrc * pDynamicPath) {
     int nAngle = PATH::DynamicPath::GetDirection(pDynamicPath->pTargetUnit->pPath.pDynamicPath) * 8;
     nAngle = (nAngle - (pDynamicPath->nMissileOffset << 8)) & 0x1ff;
     const float fOffsetRadius = pDynamicPath->nMissileOffset;
-    pDynamicPath->nTargetX += (short int)(Fog::MATH_sinTable_f32_LookupOffset(nAngle) * fOffsetRadius);
-    pDynamicPath->nTargetY += (short int)(Fog::MATH_sinTable_f32_Lookup(nAngle) * fOffsetRadius);
+    pDynamicPath->tTargetCoord.nX += (short int)(Fog::MATH_sinTable_f32_LookupOffset(nAngle) * fOffsetRadius);
+    pDynamicPath->tTargetCoord.nY += (short int)(Fog::MATH_sinTable_f32_Lookup(nAngle) * fOffsetRadius);
 }
 
 // Writes the effective target position (pOutPos->nX, pOutPos->nY) for a missile by reading its owner unit's position via pGfxDataCopy (static or dynamic path). If the missile carries a non-zero offset radius in uSideData[4], applies a direction-based polar offset using the sinTable, allowing missiles to spiral or orbit around their target point.
@@ -600,111 +600,80 @@ int32_t __fastcall DRLGPATH_SmoothPathPoints(D2PathTypeArg * pPathTypeArg) {
 // Builds a coarse dynamic path from the unit's current position toward the target stored in pPathTypeArg, writing waypoints into pDynamicPath->PathPoints and returning the count. If a direction offset is already set, delegates to DRLGPATH_SmoothPathPoints. Otherwise: if the target is directly reachable (CheckTargetReachable) or within the IDA* distance threshold, emits a single waypoint; else walks step-by-step toward the target via DRLGPATH_GetPathDirectionTripletPacked + FindNonBlockedDirectionFromTriplet (using gPathDirectionOffsetsX/Y), recording a waypoint each time the chosen direction changes, bounded by nDistMax iterations and anti-backtracking.
 // 1.14d mac: 00181779
 int32_t __fastcall PATH_FindPathToward(D2PathTypeArg * pPathTypeArg) {
-    int32_t nSmoothResult;
-    int aDirTriplet[3];
-    uint32_t nChosenDir;
-    D2PathPointStrc* pWaypointOut;
-    uint32_t nPackedSrc;
-    uint16_t nStepPosX;
-    uint16_t nStepPosY;
-    D2DynamicPathStrc* pDynamicPath;
-    pDynamicPath = pPathTypeArg->pDynamicPath;
+    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
     pDynamicPath->nPathPointIndex = 0;
     pDynamicPath->dwPathPoints = 0;
-    D2PathTypeArg* pPathTypeArgLocal;
-    pPathTypeArgLocal = pPathTypeArg;
     if (pDynamicPath->nDirOffset) {
-      nSmoothResult = DRLGPATH_SmoothPathPoints(pPathTypeArg);
-      return nSmoothResult;
+      return DRLGPATH_SmoothPathPoints(pPathTypeArg);
     }
 
-    D2PathPointStrc ptDst;
-    ptDst = pPathTypeArg->tTargetCoord;
-    pDynamicPath->PathPoints[0] = ptDst;
-    BOOL bReachable;
-    bReachable = DRLGPATH_CheckTargetReachable(&ptDst, pDynamicPath);
-    D2PathPointStrc ptCur;
-    ptCur = ptDst;
-    if (bReachable) {
-      pDynamicPath->PathPoints[pDynamicPath->dwPathPoints] = ptDst;
+    D2PathPointStrc ptNext = pPathTypeArg->tTargetCoord;
+    pDynamicPath->PathPoints[0] = ptNext;
+    if (DRLGPATH_CheckTargetReachable(&ptNext, pDynamicPath)) {
+      pDynamicPath->PathPoints[pDynamicPath->dwPathPoints] = ptNext;
       pDynamicPath->dwPathPoints++;
       return pDynamicPath->dwPathPoints;
     }
 
-    nSmoothResult = DRLGPATH_GetWeightedDistancePacked((uint32_t)d2_bits_of(ptDst), (uint32_t)d2_bits_of(pPathTypeArg->tTargetCoord));
-    if (nSmoothResult <= (int)(uint32_t)pPathTypeArgLocal->nIdaStarVariable) {
-      pDynamicPath->PathPoints[pDynamicPath->dwPathPoints] = ptCur;
+    if (DRLGPATH_GetWeightedDistancePacked((uint32_t)d2_bits_of(ptNext), (uint32_t)d2_bits_of(pPathTypeArg->tTargetCoord)) <= (int)(uint32_t)pPathTypeArg->nIdaStarVariable) {
+      pDynamicPath->PathPoints[pDynamicPath->dwPathPoints] = ptNext;
       pDynamicPath->dwPathPoints++;
       return pDynamicPath->dwPathPoints;
     }
 
-    D2PathPointStrc ptSrc;
-    ptSrc = pPathTypeArgLocal->tStartCoord;
-    if (ptSrc.nX != ptCur.nX || ptSrc.nY != ptDst.nY) {
-      pDynamicPath->PathPoints[pDynamicPath->dwPathPoints] = ptCur;
-      pDynamicPath->dwPathPoints++;
-      ptSrc = ptCur;
+    D2PathPointStrc ptPoint = pPathTypeArg->tStartCoord;
+    D2PathPointStrc ptCur = pPathTypeArg->tStartCoord;
+    if (ptCur.nX != ptNext.nX || ptCur.nY != ptNext.nY) {
+      pDynamicPath->PathPoints[pDynamicPath->dwPathPoints++] = ptNext;
+      ptPoint = ptNext;
+      ptCur = ptNext;
     }
 
-    int nDistMax;
-    nDistMax = pPathTypeArgLocal->nDistMax;
-    int nWaypointCount;
-    nWaypointCount = pDynamicPath->dwPathPoints;
-    ptDst = pPathTypeArgLocal->tTargetCoord;
-    int bWaypointAdded;
-    bWaypointAdded = 0;
-    int nIterCount;
-    nIterCount = 0;
+    ptNext = pPathTypeArg->tTargetCoord;
+    uint32_t nPrevDir = 0xff;
+    int nPointCount = pDynamicPath->dwPathPoints;
+    const int nDistMax = pPathTypeArg->nDistMax;
+    BOOL bTurned = FALSE;
+    int nSteps = 0;
     if (nDistMax > 0) {
-      uint32_t nPrevDir;
-      pWaypointOut = pDynamicPath->PathPoints + nWaypointCount;
-      nPrevDir = 0xff;
-      while (true) {
-        ptCur = ptSrc;
-        nStepPosX = ptSrc.nX;
-        nStepPosY = ptSrc.nY;
-        if (ptSrc.nX == ptDst.nX && ptSrc.nY == ptDst.nY) {
+      D2PathPointStrc* pPointOut = &pDynamicPath->PathPoints[pDynamicPath->dwPathPoints];
+      do {
+        if (ptCur.nX == ptNext.nX && ptCur.nY == ptNext.nY) {
           break;
         }
 
-        bWaypointAdded = 0;
-        DRLGPATH_GetPathDirectionTripletPacked(aDirTriplet, (uint32_t)d2_bits_of(ptSrc), (uint32_t)d2_bits_of(ptDst));
-        bReachable = DRLGPATH_FindNonBlockedDirectionFromTriplet((uint32_t)d2_bits_of(ptCur), aDirTriplet, (int*)&nChosenDir, pPathTypeArgLocal);
-        if (!bReachable || (nChosenDir - 4 & 7) == nPrevDir) {
-          goto append_end_point;
+        bTurned = FALSE;
+        int aDirTriplet[3];
+        DRLGPATH_GetPathDirectionTripletPacked(aDirTriplet, (uint32_t)d2_bits_of(ptPoint), (uint32_t)d2_bits_of(ptNext));
+        uint32_t nDir;
+        if (!DRLGPATH_FindNonBlockedDirectionFromTriplet((uint32_t)d2_bits_of(ptPoint), aDirTriplet, (int*)&nDir, pPathTypeArg) || ((nDir - 4) & 7) == nPrevDir) {
+          break;
         }
 
-        ptSrc.nY += (short int)gPathDirectionOffsetsX[nChosenDir].y;
-        ptSrc.nX += (short int)gPathDirectionOffsetsX[nChosenDir].x;
-        if (nChosenDir != nPrevDir) {
-          if (nStepPosX != pPathTypeArgLocal->tStartCoord.nX || nStepPosY != pPathTypeArgLocal->tStartCoord.nY) {
-            nWaypointCount++;
-            *pWaypointOut = ptCur;
-            pWaypointOut++;
+        ptCur.nX += (short int)gPathDirectionOffsetsX[nDir].x;
+        ptCur.nY += (short int)gPathDirectionOffsetsX[nDir].y;
+        if (nDir != nPrevDir) {
+          if (ptPoint.nX != pPathTypeArg->tStartCoord.nX || ptPoint.nY != pPathTypeArg->tStartCoord.nY) {
+            *pPointOut = ptPoint;
+            ++nPointCount;
+            ++pPointOut;
           }
 
-          bWaypointAdded = 1;
+          bTurned = TRUE;
         }
 
-        nIterCount++;
-        nPrevDir = nChosenDir;
-        if (nIterCount >= nDistMax) {
-          break;
-        }
-      }
+        ptPoint = ptCur;
+        nPrevDir = nDir;
+        ++nSteps;
+      } while (nSteps < nDistMax);
 
-      ptCur = ptSrc;
-      if (!bWaypointAdded) {
-        append_end_point:
-        if (nIterCount) {
-          pDynamicPath->PathPoints[nWaypointCount] = ptCur;
-          nWaypointCount++;
-        }
+      if (!bTurned && nSteps) {
+        pDynamicPath->PathPoints[nPointCount++] = ptPoint;
       }
     }
 
-    pDynamicPath->dwPathPoints = nWaypointCount;
-    return nWaypointCount;
+    pDynamicPath->dwPathPoints = nPointCount;
+    return nPointCount;
 }
 
 // 1.14d mac: 00181ab3
@@ -859,71 +828,41 @@ int32_t __fastcall DRLGPATH_BuildCircularPathPoints(D2DynamicPathStrc * pStaticP
 
 // Builds a set of randomized path waypoints using a seed-based random direction offset. Computes direction triplets and applies random perturbations to create organic-looking movement paths.
 // 1.14d mac: 00182231
-void __fastcall DRLGPATH_BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc, D2SeedStrc * pDynamicPath) {
-    uint32_t nChosenDir;
-    D2PathPointStrc* pWaypointOut;
+void __fastcall DRLGPATH_BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc, D2SeedStrc * pSeed) {
+    int aDirOffsets[32] = {
+      -1, 0, 1,
+      -1, 0, 1,
+      -1, 0, 1,
+      -1, 0, 1,
+      -1, 0, 1,
+      -1, 0, 1,
+      -1, 0, 1,
+      -1, 0, 1,
+      -1, 0, 1,
+      -1, 0, 1,
+      -1, 1,
+    };
+
+    int nMaxPathPoints = pPathStrc->nDistMax >> 1;
+    int nPointIndex = 0;
+    D2PathPointStrc tPoint;
+    tPoint.nX = pPathStrc->Coords.tSubtile.nPosX;
+    tPoint.nY = pPathStrc->Coords.tSubtile.nPosY;
+
     int aDirTriplet[3];
-    int aDirDeltaTable[32];
-    int nDirOffsetTmp;
-    aDirDeltaTable[0] = -1;
-    aDirDeltaTable[3] = -1;
-    aDirDeltaTable[6] = -1;
-    aDirDeltaTable[9] = -1;
-    aDirDeltaTable[0xc] = -1;
-    aDirDeltaTable[0xf] = -1;
-    aDirDeltaTable[0x12] = -1;
-    aDirDeltaTable[0x15] = -1;
-    aDirDeltaTable[0x18] = -1;
-    aDirDeltaTable[0x1b] = -1;
-    aDirDeltaTable[0x1e] = -1;
-    uint32_t nStepsRemain = (uint32_t)(pPathStrc->nDistMax >> 1);
-    aDirDeltaTable[1] = 0;
-    aDirDeltaTable[4] = 0;
-    aDirDeltaTable[7] = 0;
-    aDirDeltaTable[10] = 0;
-    aDirDeltaTable[0xd] = 0;
-    aDirDeltaTable[0x10] = 0;
-    aDirDeltaTable[0x13] = 0;
-    aDirDeltaTable[0x16] = 0;
-    aDirDeltaTable[0x19] = 0;
-    aDirDeltaTable[0x1c] = 0;
-    uint32_t nTotalSteps = 0;
-    uint32_t nPackedDst = (uint32_t)((uint32_t)(uint16_t)pPathStrc->nTargetX | (uint32_t)(uint16_t)pPathStrc->nTargetY << 16);
-    uint32_t nPackedPos = (uint32_t)((uint32_t)pPathStrc->Coords.tSubtile.nPosY << 16 | (uint32_t)(uint16_t)pPathStrc->Coords.tSubtile.nPosX);
-    aDirDeltaTable[2] = 1;
-    aDirDeltaTable[5] = 1;
-    aDirDeltaTable[8] = 1;
-    aDirDeltaTable[0xb] = 1;
-    aDirDeltaTable[0xe] = 1;
-    aDirDeltaTable[0x11] = 1;
-    aDirDeltaTable[0x14] = 1;
-    aDirDeltaTable[0x17] = 1;
-    aDirDeltaTable[0x1a] = 1;
-    aDirDeltaTable[0x1d] = 1;
-    aDirDeltaTable[0x1f] = 1;
-    D2DynamicPathStrc* pPathStrcSave = pPathStrc;
-    DRLGPATH_GetPathDirectionTripletPacked(aDirTriplet, nPackedPos, nPackedDst);
-    if ((int)nStepsRemain > 0) {
-      D2SeedStrc DVar1;
-      pWaypointOut = pPathStrc->PathPoints;
-      nTotalSteps = nStepsRemain;
-      do {
-        DVar1 = D2_SEED_NEXT(*pDynamicPath);
-        nDirOffsetTmp = aDirDeltaTable[DVar1.nSeedLow & 0x1f];
-        *pDynamicPath = DVar1;
-        nChosenDir = nDirOffsetTmp + aDirTriplet[0] & 7;
-        pWaypointOut->nX = (short int)nPackedPos;
-        pWaypointOut->nY = (uint16_t)((uint32_t)nPackedPos >> 16);
-        nPackedPos = (uint32_t)((uint32_t)(uint16_t)((uint16_t)((uint32_t)nPackedPos >> 16) + (short int)gPathDirectionOffsetsX[nChosenDir].y * 2) << 16 | (uint32_t)(uint16_t)((short int)nPackedPos + (short int)gPathDirectionOffsetsX[nChosenDir].x * 2));
-        pWaypointOut++;
-        nStepsRemain--;
-        pPathStrc = pPathStrcSave;
-      } while (nStepsRemain);
+    DRLGPATH_GetPathDirectionTripletPacked(aDirTriplet, tPoint, pPathStrc->tTargetCoord);
+
+    for (; nPointIndex < nMaxPathPoints; nPointIndex++) {
+      uint32_t nDir = aDirOffsets[D2_SeedRoll(pSeed) & 31];
+      nDir = (aDirTriplet[0] + nDir) % 8;
+      pPathStrc->PathPoints[nPointIndex] = tPoint;
+      tPoint.nX += 2 * gPathDirectionOffsetsX[nDir].x;
+      tPoint.nY += 2 * gPathDirectionOffsetsX[nDir].y;
     }
 
-    pPathStrc->PathPoints[nTotalSteps].nX = (short int)nPackedPos;
-    pPathStrc->PathPoints[nTotalSteps].nY = (uint16_t)((uint32_t)nPackedPos >> 16);
-    pPathStrc->dwPathPoints = nTotalSteps + 1;
+    pPathStrc->PathPoints[nPointIndex] = tPoint;
+    nPointIndex++;
+    pPathStrc->dwPathPoints = nPointIndex;
 }
 
 // Scales a direction vector by a velocity factor (fixed-point). Computes a normalized velocity direction and validates the resulting magnitude does not exceed 0x200000.

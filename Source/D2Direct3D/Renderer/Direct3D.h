@@ -1260,7 +1260,7 @@ void __fastcall SetGamma(int nGamma);
 BOOL __fastcall GetBackBuffer(BYTE * pBuffer);
 int32_t __fastcall RENDERER_D3D_CreateSystemMemoryTexture(struct IDirectDrawSurface7 * * ppSurface, struct IDirect3DTexture2 * * ppTexture, int32_t nWidth, int32_t nHeight);
 void __stdcall RENDERER_D3D_ClearBackbuffer();
-void __fastcall RENDERER_D3D_CopySurfacePixels(struct IDirectDrawSurface7 * pSrcSurface, struct IDirectDrawSurface7 * pDestSurface, int nHeight);
+void __fastcall RENDERER_D3D_CopySurfacePixels(struct IDirectDrawSurface7 * pDestSurface, struct IDirectDrawSurface7 * pSrcSurface, int nHeight);
 void __fastcall RENDERER_DIRECT3D_ErrorLog(char * szText, DWORD dwHResult);
 HRESULT __stdcall RENDERER_D3D_EnumDisplayModeCallback(int * pDisplayModeDesc, struct D2D3DDeviceSlotStrc * pModeList);
 BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char * lpDriverName, void * lpContext);

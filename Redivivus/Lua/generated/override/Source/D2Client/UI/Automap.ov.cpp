@@ -99,7 +99,7 @@ D2LUA_OV_CHECK("D2Client.UI.Automap.Unreferenced_00457ac0", ::D2Client::UI::Auto
 D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_InsertCellIntoTree", ::D2Client::UI::Automap::d2lua_ov_2486, "npp");
 D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_AllocCell", ::D2Client::UI::Automap::d2lua_ov_2487, "p");
 D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_RevealTile", ::D2Client::UI::Automap::d2lua_ov_2488, "vppp");
-D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_AddCellByCoords", ::D2Client::UI::Automap::d2lua_ov_2489, "vnnnpp");
+D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_AddCellByCoords", ::D2Client::UI::Automap::d2lua_ov_2489, "vnnnpn");
 D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_AddCellForUnit", ::D2Client::UI::Automap::d2lua_ov_2490, "vnpw");
 D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_GetMapFileHandle", ::D2Client::UI::Automap::d2lua_ov_2491, "p");
 D2LUA_OV_CHECK("D2Client.UI.Automap.AUTOMAP_SaveLayerToFile", ::D2Client::UI::Automap::d2lua_ov_2492, "vp");
@@ -169,7 +169,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(2486, "D2Client.UI.Automap.AUTOMAP_InsertCellIntoTree", ::D2Client::UI::Automap::d2lua_ov_2486, 4, "npp", "D2AutomapCellStrc|D2AutomapCellStrc"),
     D2LUA_OV(2487, "D2Client.UI.Automap.AUTOMAP_AllocCell", ::D2Client::UI::Automap::d2lua_ov_2487, 4, "p", "D2AutomapCellStrc"),
     D2LUA_OV(2488, "D2Client.UI.Automap.AUTOMAP_RevealTile", ::D2Client::UI::Automap::d2lua_ov_2488, 4, "vppp", "D2DrlgTileDataStrc|D2RoomExStrc|D2AutomapCellStrc"),
-    D2LUA_OV(2489, "D2Client.UI.Automap.AUTOMAP_AddCellByCoords", ::D2Client::UI::Automap::d2lua_ov_2489, 4, "vnnnpp", "D2AutomapCellStrc|D2AutomapCellStrc"),
+    D2LUA_OV(2489, "D2Client.UI.Automap.AUTOMAP_AddCellByCoords", ::D2Client::UI::Automap::d2lua_ov_2489, 4, "vnnnpn", "D2AutomapCellStrc"),
     D2LUA_OV(2490, "D2Client.UI.Automap.AUTOMAP_AddCellForUnit", ::D2Client::UI::Automap::d2lua_ov_2490, 4, "vnpw", "D2AutomapCellStrc|D2UnitStrc"),
     D2LUA_OV(2491, "D2Client.UI.Automap.AUTOMAP_GetMapFileHandle", ::D2Client::UI::Automap::d2lua_ov_2491, 4, "p", "HANDLE"),
     D2LUA_OV(2492, "D2Client.UI.Automap.AUTOMAP_SaveLayerToFile", ::D2Client::UI::Automap::d2lua_ov_2492, 4, "vp", "D2AutomapFileEntryStrc"),

@@ -31,39 +31,26 @@ uint16_t * __fastcall INV_SkipColorCodeSuffix(uint16_t * wszText) {
 
 // 1.14d mac: 000ab4ba
 void __fastcall INV_SubstituteFormatToken(uint16_t * wszText, int32_t nTokenIndex, uint16_t * wszReplacement) {
-    int nCopied;
     uint16_t wszWorkBuffer[400];
-    for (nCopied = 0; nCopied < (int)_countof(wszWorkBuffer); nCopied++) {
-      wszWorkBuffer[nCopied] = L'\0';
+    for (int i = 0; i < (int)_countof(wszWorkBuffer); i++) {
+        wszWorkBuffer[i] = L'\0';
     }
-
-    int wTokenChar = nTokenIndex + 0x30;
-    uint16_t* pDest = wszText;
-    int32_t nTextLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
-    nCopied = 0;
-    if (!(nTextLen - 1 > 0)) {
-      return;
+    int nTokenChar = nTokenIndex + L'0';
+    int nTextLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
+    for (int i = 0; i < nTextLen - 1; i++) {
+        if (wszText[i] == L'%' && wszText[i + 1] == nTokenChar) {
+            D2Lang::Unicode::UNISYS::AppendToBuffer(wszWorkBuffer, wszReplacement);
+            uint16_t* pWorkEnd = &wszWorkBuffer[D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszWorkBuffer) - 1];
+            if (*pWorkEnd == L' ' && wszText[i + 2] == L' ') {
+                D2Lang::Unicode::UNISYS::AppendToBuffer(wszWorkBuffer, &wszText[i + 3]);
+            } else {
+                D2Lang::Unicode::UNISYS::AppendToBuffer(wszWorkBuffer, &wszText[i + 2]);
+            }
+            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, wszWorkBuffer);
+            return;
+        }
+        wszWorkBuffer[i] = wszText[i];
     }
-
-    intptr_t nWorkLen = (intptr_t)wszWorkBuffer - (intptr_t)wszText;
-    while (*wszText != L'%' || (uint32_t)(uint16_t)wszText[1] != wTokenChar) {
-      *(uint16_t*)(nWorkLen + (char*)wszText) = *wszText;
-      nCopied++;
-      wszText++;
-      if (nCopied >= nTextLen - 1) {
-        return;
-      }
-    }
-
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszWorkBuffer, wszReplacement);
-    nTextLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszWorkBuffer);
-    uint16_t* pClearCursor = pDest;
-    if (wszWorkBuffer[nTextLen - 1] != L' ' || (nWorkLen = nCopied + 3 , pDest[nCopied + 2] != L' ')) {
-      nWorkLen = nCopied + 2;
-    }
-
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszWorkBuffer, pDest + nWorkLen);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(pClearCursor, wszWorkBuffer);
 }
 
 }} // namespace D2Client::_SkillHelpers

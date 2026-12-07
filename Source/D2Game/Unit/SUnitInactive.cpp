@@ -921,162 +921,107 @@ void __fastcall SUNITINACTIVE_FreeUnusedItems(::SGAMEDATA * pGame, int32_t nAct)
 // @sourcefile .\UNIT\SUnitInactive.cpp
 // 1.14d mac: 00281821
 void __fastcall SUNITINACTIVE_RoomInit(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
-    bool bIsShrine;
-    uint8_t bObjectMode;
-    int32_t pRespawnFrame;
-    D2ShrinesTxt* pShrineTxtRec;
-    int32_t nDoubledTxtSize;
-    int nGrowStepsElapsed;
-    uint32_t dwDefaultSize;
-    uint32_t eActNo;
-    D2UnitStrc* pUnit;
-    int nRemainingGrowSteps;
-    SUNITINACTIVE_RoomInit_Slotm14 uSlot14;
-    D2ObjectsTxt* pObjTxtGrowable;
-    int32_t nGrowCursor;
-    uint8_t byMaxStage;
-    uint8_t byNewStage;
-    int32_t nLine;
-    uint32_t nErrorLine; // steer-ok: generated form, kept as emitted (body pinned for x64 typing)
-    short int wShrineTimerHi;
-    BOOL bIsGrowable;
     SUNITINACTIVE_RoomInitMonsters(pGame, pRoom);
-    D2InactiveUnitRecordStrc* pNextUnitRecord;
-    pNextUnitRecord = 0;
-    memset(&uSlot14, 0, sizeof(uSlot14));
-    SUNITINACTIVE_FindAndRemoveInactiveUnitsByRoom(&pNextUnitRecord, &uSlot14.pInactiveItemList, pRoom, pGame);
-    SUNITINACTIVE_RestoreInactiveItemList(pGame, pRoom, uSlot14.pInactiveItemList);
-    D2InactiveUnitRecordStrc* pCurUnitRecord;
-    pCurUnitRecord = pNextUnitRecord;
-    if (!pNextUnitRecord) {
-      return;
-    }
-
-    for (; pNextUnitRecord; Fog::Memory::FreeServerMemory(pGame->pMemoryPool, pCurUnitRecord, ".\\UNIT\\SUnitInactive.cpp", nLine, 0) , pCurUnitRecord = pNextUnitRecord) {
-      pNextUnitRecord = pCurUnitRecord->pNext;
-      uSlot14.eUnitType = pCurUnitRecord->eUnitType;
-      pUnit = 0;
-      if (pCurUnitRecord->eUnitFlagsEx & 0x100U) {
-        pUnit = SUnit::FindUnitFromTable(pGame, uSlot14.eUnitType, pCurUnitRecord->nUnitGUID);
-        if (pUnit) {
-          SUnit::UNITS_RelocateUnitToRoom(pGame, pUnit, pRoom, pCurUnitRecord->nPosX, pCurUnitRecord->nPosY);
-          pUnit->eUnitFlags |= UNITFLAG_INITSEEDSET;
-          switch (uSlot14.eUnitType) {
-            case UNIT_PLAYER:
-              {
-                if (pCurUnitRecord->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
-                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x156);
-                  exit(-1);
+    D2InactiveUnitRecordStrc* pNextRecord = nullptr;
+    D2InactiveItemRecordStrc* pItemRecords = nullptr;
+    SUNITINACTIVE_FindAndRemoveInactiveUnitsByRoom(&pNextRecord, &pItemRecords, pRoom, pGame);
+    SUNITINACTIVE_RestoreInactiveItemList(pGame, pRoom, pItemRecords);
+    while (pNextRecord) {
+        D2InactiveUnitRecordStrc* pRecord = pNextRecord;
+        pNextRecord = pRecord->pNext;
+        const int nAnimMode = pRecord->eAnimMode.ePlayerMode;
+        const int nUnitType = pRecord->eUnitType;
+        D2UnitStrc* pUnit = nullptr;
+        if (pRecord->eUnitFlagsEx & 0x100) {
+            pUnit = SUnit::FindUnitFromTable(pGame, nUnitType, pRecord->nUnitGUID);
+            if (pUnit) {
+                SUnit::UNITS_RelocateUnitToRoom(pGame, pUnit, pRoom, pRecord->nPosX, pRecord->nPosY);
+                pUnit->eUnitFlags |= UNITFLAG_INITSEEDSET;
+                switch (nUnitType) {
+                    case UNIT_PLAYER:
+                        if (pRecord->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
+                            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x156);
+                            exit(-1);
+                        }
+                        D2Common::Units::ChangeAnimMode(pUnit, eD2PlayerAnimMode_ns::Dead);
+                        break;
+                    case UNIT_OBJECT:
+                        pUnit->pUnitData.pUnitDataObject->nShrineId = pRecord->nShrineId;
+                        break;
                 }
-
-                D2Common::Units::ChangeAnimMode(pUnit, 0x11);
-                break;
-              }
-            case UNIT_OBJECT:
-              {
-                pUnit->pUnitData.pUnitDataObject->nShrineId = pCurUnitRecord->nShrineId;
-                nLine = 0x15c;
-                continue;
-              }
-          }
-        }
-
-        nLine = 0x15c;
-      } else {
-        if (uSlot14.eUnitType != UNIT_MONSTER) {
-          pUnit = SUnit::SpawnUnitByType(pGame, pRoom, uSlot14.eUnitType, pCurUnitRecord->nClassId, pCurUnitRecord->nPosX, pCurUnitRecord->nPosY, pCurUnitRecord->eAnimMode.ePlayerMode, pCurUnitRecord->eUnitFlags);
-        }
-
-        switch (uSlot14.eUnitType) {
-          case UNIT_OBJECT:
-            {
-              if (!pUnit) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x170);
-                exit(-1);
-              }
-
-              pObjTxtGrowable = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
-              bIsGrowable = D2Common::Units::IsShrine(pUnit);
-              if (!bIsGrowable || !pCurUnitRecord->nGameFrame) {
-                if (pObjTxtGrowable->SubClass & 0x20U) {
-                  nDoubledTxtSize = Objects::OBJECT_GetDoubledTxtSize(pObjTxtGrowable);
-                  byMaxStage = (uint8_t)nDoubledTxtSize;
-                  if (pCurUnitRecord->nShrineId < byMaxStage) {
-                    uSlot14.nGrowInterval = pObjTxtGrowable->Parm[0];
-                    if (!uSlot14.nGrowInterval) {
-                      nErrorLine = 0x18b;
-                      memset(&uSlot14, 0, sizeof(uSlot14));
-                      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18b);
-                      exit(-1);
-                    }
-                    if (pCurUnitRecord->nGameFrame < uSlot14.nGrowInterval + pGame->dwGameFrame) {
-                      nGrowStepsElapsed = (pGame->dwGameFrame - pCurUnitRecord->nGameFrame) / uSlot14.nGrowInterval;
-                      if (nGrowStepsElapsed >= 1) {
-                        nGrowStepsElapsed = 1;
-                      }
-
-                      byNewStage = pCurUnitRecord->nShrineId + (char)nGrowStepsElapsed;
-                      if (byNewStage > byMaxStage) {
-                        byNewStage = byMaxStage;
-                      }
-
-                      *(uint8_t*)(char*)&dwDefaultSize = Objects::OBJECT_GetDefaultSize();
-                      dwDefaultSize = (uint32_t)(uint8_t)dwDefaultSize;
-                      eActNo = dwDefaultSize - (int)(byNewStage / pObjTxtGrowable->Parm[2]);
-                      pUnit->eAnimMode.ePlayerMode = eActNo;
-                      bObjectMode = byNewStage;
-                      if (eActNo > 2) {
-                        pUnit->eAnimMode.ePlayerMode = Death;
-                        pUnit->pUnitData.pUnitDataObject->nShrineId = byMaxStage;
-                        goto free_spawned_record;
-                      }
-                    } else {
-                      bObjectMode = pCurUnitRecord->nShrineId;
-                    }
-
-                    pUnit->pUnitData.pUnitDataObject->nShrineId = bObjectMode;
-                    if (bObjectMode < byMaxStage) {
-                      nRemainingGrowSteps = (uint32_t)byMaxStage - (uint32_t)bObjectMode;
-                      if (nRemainingGrowSteps > 0) {
-                        nGrowCursor = uSlot14.nGrowInterval;
-                        do {
-                          GAME::Event::SetEvent(pGame, pUnit, 2, nGrowCursor + pGame->dwGameFrame, 0, 0);
-                          nGrowCursor = nGrowCursor + uSlot14.nGrowInterval;
-                          nRemainingGrowSteps--;
-                        } while (nRemainingGrowSteps);
-                      }
-                    }
-                  }
-                } else {
-                  pUnit->pUnitData.pUnitDataObject->nShrineId = pCurUnitRecord->nShrineId;
-                  pUnit->uSideData.pServerSide.bSparkChest = (uint8_t)pCurUnitRecord->nDropItemCode;
-                  if (pCurUnitRecord->nLevelId) {
-                    pUnit->dwDropItemCode = pCurUnitRecord->nLevelId;
-                  }
-                }
-              } else {
-                wShrineTimerHi = (short int)pCurUnitRecord->nUnitGUID;
-                pRespawnFrame = (uint32_t)((uint32_t)(uint16_t)wShrineTimerHi << 16 | (uint32_t)(uint16_t)(short int)pCurUnitRecord->nDropItemCode);
-                if (pRespawnFrame && wShrineTimerHi >= 0) {
-                  if (pRespawnFrame <= pGame->dwGameFrame) {
-                    pRespawnFrame = pGame->dwGameFrame + 1;
-                  }
-
-                  GAME::Event::SetEvent(pGame, pUnit, 5, pRespawnFrame, 0, 0);
-                }
-
-                pUnit->pUnitData.pUnitDataObject->nShrineId = pCurUnitRecord->nShrineId;
-                pShrineTxtRec = D2Common::DATATBLS::ObjectTbls::TXT_Shrines_GetLine((uint32_t)pCurUnitRecord->nShrineId);
-                D2Common::Units::SetShrineTxtRecordInObjectData(pUnit, pShrineTxtRec);
-              }
-
-              break;
             }
+            Fog::Memory::FreeServerMemory(pGame->pMemoryPool, pRecord, ".\\UNIT\\SUnitInactive.cpp", 0x15c, 0);
+        } else {
+            if (nUnitType != UNIT_MONSTER) {
+                pUnit = SUnit::SpawnUnitByType(pGame, pRoom, nUnitType, pRecord->nClassId, pRecord->nPosX, pRecord->nPosY, nAnimMode, pRecord->eUnitFlags);
+            }
+            switch (nUnitType) {
+                case UNIT_OBJECT: {
+                    if (!pUnit) {
+                        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x170);
+                        exit(-1);
+                    }
+                    D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
+                    if (D2Common::Units::IsShrine(pUnit) && pRecord->nGameFrame) {
+                        int nRespawnFrame = (uint16_t)pRecord->nDropItemCode | ((uint16_t)pRecord->nUnitGUID << 16);
+                        if (nRespawnFrame > 0) {
+                            if (nRespawnFrame <= (int)pGame->dwGameFrame) {
+                                nRespawnFrame = pGame->dwGameFrame + 1;
+                            }
+                            GAME::Event::SetEvent(pGame, pUnit, 5, nRespawnFrame, 0, 0);
+                        }
+                        pUnit->pUnitData.pUnitDataObject->nShrineId = pRecord->nShrineId;
+                        D2Common::Units::SetShrineTxtRecordInObjectData(pUnit, D2Common::DATATBLS::ObjectTbls::TXT_Shrines_GetLine(pRecord->nShrineId));
+                    } else if (pObjectsTxt->SubClass & 0x20) {
+                        const uint8_t nMaxStage = Objects::OBJECT_GetDoubledTxtSize(pObjectsTxt);
+                        if (pRecord->nShrineId < nMaxStage) {
+                            const int nGrowInterval = pObjectsTxt->Parm[0];
+                            if (!nGrowInterval) {
+                                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18b);
+                                exit(-1);
+                            }
+                            uint8_t nStage;
+                            if (pRecord->nGameFrame < (int)(pGame->dwGameFrame + nGrowInterval)) {
+                                int nSteps = (int)(pGame->dwGameFrame - pRecord->nGameFrame) / nGrowInterval;
+                                if (nSteps >= 1) {
+                                    nSteps = 1;
+                                }
+                                nStage = nSteps + pRecord->nShrineId;
+                                if (nStage > nMaxStage) {
+                                    nStage = nMaxStage;
+                                }
+                                pUnit->eAnimMode.eObjectMode = Objects::OBJECT_GetDefaultSize() - nStage / pObjectsTxt->Parm[2];
+                                if (pUnit->eAnimMode.eObjectMode > eD2ObjectAnimMode_ns::Opened) {
+                                    pUnit->eAnimMode.eObjectMode = eD2ObjectAnimMode_ns::Neutral;
+                                    pUnit->pUnitData.pUnitDataObject->nShrineId = nMaxStage;
+                                    break;
+                                }
+                            } else {
+                                nStage = pRecord->nShrineId;
+                            }
+                            pUnit->pUnitData.pUnitDataObject->nShrineId = nStage;
+                            if (nStage < nMaxStage && nMaxStage - nStage > 0) {
+                                int nEventDelay = nGrowInterval;
+                                int nRemaining = nMaxStage - nStage;
+                                do {
+                                    GAME::Event::SetEvent(pGame, pUnit, 2, nEventDelay + pGame->dwGameFrame, 0, 0);
+                                    nEventDelay += nGrowInterval;
+                                    --nRemaining;
+                                } while (nRemaining);
+                            }
+                        }
+                    } else {
+                        pUnit->pUnitData.pUnitDataObject->nShrineId = pRecord->nShrineId;
+                        pUnit->uSideData.pServerSide.bSparkChest = (uint8_t)pRecord->nDropItemCode;
+                        if (pRecord->nLevelId) {
+                            pUnit->dwDropItemCode = pRecord->nLevelId;
+                        }
+                    }
+                    break;
+                }
+            }
+            Fog::Memory::FreeServerMemory(pGame->pMemoryPool, pRecord, ".\\UNIT\\SUnitInactive.cpp", 0x1c3, 0);
         }
-
-        free_spawned_record:
-        nLine = 0x1c3;
-      }
     }
 }
 

@@ -2417,167 +2417,139 @@ void __fastcall TEXT_SetTextDisplayMode(int32_t nDisplayMode) {
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Text Display Beta", 0, nDisplayMode);
 }
 
-int __fastcall Unreferenced_0049d590(int nValue) {
+D2_INLINE int __fastcall Unreferenced_0049d590(int nValue) {
     return 0x70 - ((uint32_t)nValue >> 10);
 }
 
-static BOOL TEXT_DrawScrollingTextBox(D2TextBoxStrc * ppwszText) {
+static BOOL TEXT_DrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
     // Static local variables (originally global data)
     static uint32_t gnTextScrollBoxLineHeight; D2_STATIC_GUARD_BSS(gnTextScrollBoxLineHeight, "D2Client::UI::Text::TEXT_DrawScrollingTextBox::gnTextScrollBoxLineHeight");
 
-    D2TextLineStrc* pTmpLine;
-    int nYTop;
-    uint32_t nFontHeight;
-    RECT rcFrame;
-    TEXT_DrawScrollingTextBox_Slotm10 uSlot10;
-    int nBottomCropOffset;
-    int nSingleLineY;
-    int nTopCropHeight;
-    int nLastVisibleLine;
-    if (!ppwszText) {
+    if (!pTextBox) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70d);
       exit(-1);
     }
 
-    int32_t nPrevFont;
-    nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(8);
-    DWORD dwNow;
-    dwNow = timeGetTime();
-    if (!ppwszText->dwUnused1E) {
-      ppwszText->dwUnused1A = dwNow;
-      ppwszText->dwUnused1E = dwNow;
+    int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(8);
+    DWORD dwNow = timeGetTime();
+    if (!pTextBox->dwUnused1E) {
+      pTextBox->dwUnused1A = dwNow;
+      pTextBox->dwUnused1E = dwNow;
     } else {
-      nLastVisibleLine = 0x0;
-      if (ppwszText->dwUnused1A == dwNow) {
-        if (!ppwszText->dwUnused22) {
-          ppwszText->wUnused2A++;
+      uint32_t nExtra = 0;
+      uint32_t nElapsed = (dwNow - pTextBox->dwUnused1E) >> 2;
+      if (pTextBox->dwUnused1A == dwNow) {
+        if (!pTextBox->dwUnused22) {
+          pTextBox->wUnused2A++;
         } else {
-          ppwszText->dwUnused26 += ppwszText->dwUnused22;
-          nLastVisibleLine = (int)ppwszText->dwUnused26;
+          pTextBox->dwUnused26 += pTextBox->dwUnused22;
+          nExtra = pTextBox->dwUnused26;
         }
       } else {
-        ppwszText->dwUnused26 = 0;
-        if (!ppwszText->dwUnused22 && ppwszText->wUnused2A) {
-          ppwszText->dwUnused22 = (dwNow - ppwszText->dwUnused1A) / (uint32_t)ppwszText->wUnused2A;
+        pTextBox->dwUnused26 = 0;
+        if (!pTextBox->dwUnused22 && pTextBox->wUnused2A) {
+          pTextBox->dwUnused22 = (dwNow - pTextBox->dwUnused1A) / pTextBox->wUnused2A;
         }
 
-        ppwszText->dwUnused1A = dwNow;
+        pTextBox->dwUnused1A = dwNow;
       }
 
-      ppwszText->unk0x08 = (nLastVisibleLine + (dwNow - ppwszText->dwUnused1E >> 2)) * ppwszText->nScrollRateCopy;
+      pTextBox->unk0x08 = (nExtra + nElapsed) * pTextBox->nScrollRateCopy;
     }
+
     if (!gTextState.nTextScrollBoxHeight && (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible)) {
       Engine::Gfx::D2GFX_DrawSolidRectExBySize(gnTextBoxExclusionX, gnScrollingTextBoxTopY - 5, 0x145, 0x7a, 0, DRAW_TRANSPARENT);
+      RECT rcFrame;
       rcFrame.left = gnTextBoxExclusionX - 1;
       rcFrame.top = gnScrollingTextBoxTopY - 6;
-      rcFrame.bottom = gnScrollingTextBoxTopY + 0x75;
       rcFrame.right = gnTextBoxExclusionX + 0x146;
+      rcFrame.bottom = gnScrollingTextBoxTopY + 0x75;
       ui::DRAW_Direct_RectFrame(&rcFrame);
     }
 
-    D2TextLineStrc* pLine;
-    pLine = ppwszText->pLineList;
-    D2TextLineStrc* pLastVisibleLine;
-    pLastVisibleLine = 0;
-    uSlot10.nFirstVisibleYOffset = 0;
-    uint32_t nLastVisibleYOffset;
-    nLastVisibleYOffset = 0;
-    uint32_t nLineYOffset;
-    nLineYOffset = ppwszText->unk0x08;
-    D2TextLineStrc* pFirstVisibleLine;
-    pFirstVisibleLine = 0;
-    D2TextLineStrc* pFirstVisibleLine2;
-    pFirstVisibleLine2 = 0;
-    if (nLineYOffset && pLine) {
+    D2TextLineStrc* pLine = pTextBox->pLineList;
+    D2TextLineStrc* pLastLine = nullptr;
+    uint32_t nFirstPos = 0;
+    uint32_t nLastPos = 0;
+    uint32_t nPos = pTextBox->unk0x08;
+    D2TextLineStrc* pFirstLine = nullptr;
+    if (nPos && pLine) {
       do {
-        if (nLineYOffset < 0x17800) {
+        if (nPos < 0x17800) {
+          int nY = Unreferenced_0049d590(nPos);
           if (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible) {
-            D2Win::Src::D2WinFont::DRAW_text(pLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + (0x70 - (nLineYOffset >> 10)), 0, 0);
+            D2Win::Src::D2WinFont::DRAW_text(pLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY, 0, 0);
           }
 
-          pFirstVisibleLine = pFirstVisibleLine2;
-          nLastVisibleYOffset = nLineYOffset;
-          pLastVisibleLine = pLine;
-          if (!pFirstVisibleLine2) {
-            pFirstVisibleLine = pLine;
-            uSlot10.nFirstVisibleYOffset = nLineYOffset;
-            pFirstVisibleLine2 = pLine;
+          if (!pFirstLine) {
+            pFirstLine = pLine;
+            nFirstPos = nPos;
           }
+          nLastPos = nPos;
+          pLastLine = pLine;
         }
-        if (nLineYOffset < 0x4800) {
+
+        if (nPos < 0x4800) {
           break;
         }
 
         pLine = pLine->pNext;
-        nLineYOffset -= 0x4800;
+        nPos -= 0x4800;
       } while (pLine);
 
-      if (pFirstVisibleLine) {
-        pLine = ppwszText->pLineList;
-        if (ppwszText->pLineList != pFirstVisibleLine) {
-          do {
-            pTmpLine = pLine;
-            pLine = pTmpLine->pNext;
-          } while (pTmpLine->pNext != pFirstVisibleLine);
+      if (pFirstLine) {
+        D2TextLineStrc* pPrevLine = nullptr;
+        D2TextLineStrc* pNode = pTextBox->pLineList;
+        while (pNode != pFirstLine) {
+          pPrevLine = pNode;
+          pNode = pNode->pNext;
+        }
 
-          if (pTmpLine) {
-            nYTop = 0x5e - (uSlot10.nFirstVisibleYOffset >> 10);
-            nTopCropHeight = nYTop;
-            if (nYTop >= 0x12) {
-              nTopCropHeight = 0x12;
-            }
-            if (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible) {
-              D2Win::Src::D2WinFont::D2WINFONT_DrawVerticalCroppedText(pTmpLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nYTop, 3, 0, nTopCropHeight);
-            }
+        if (pPrevLine) {
+          int nY = Unreferenced_0049d590(nFirstPos) - 0x12;
+          int nHeight = nY < 0x12 ? nY : 0x12;
+          if (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible) {
+            D2Win::Src::D2WinFont::D2WINFONT_DrawVerticalCroppedText(pPrevLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY, 3, 0, nHeight);
           }
         }
       }
-      if (pLastVisibleLine) {
-        uSlot10.pBottomLine = pLastVisibleLine->pNext;
-        if (uSlot10.pBottomLine) {
-          nYTop = -(nLastVisibleYOffset + 0x400 >> 10);
-          nBottomCropOffset = nYTop + 0x12;
-          nFontHeight = D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight();
-          if (nBottomCropOffset < (int)nFontHeight && (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible)) {
-            D2Win::Src::D2WinFont::D2WINFONT_DrawVerticalCroppedText(uSlot10.pBottomLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + (nYTop + 0x83), 0, nBottomCropOffset, nFontHeight - nBottomCropOffset);
+
+      if (pLastLine) {
+        D2TextLineStrc* pNextLine = pLastLine->pNext;
+        if (pNextLine) {
+          int nY = Unreferenced_0049d590(nLastPos + 0x400);
+          int nCropStart = nY - 0x5e;
+          int nFontHeight = D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight();
+          if (nCropStart < nFontHeight && (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible)) {
+            D2Win::Src::D2WinFont::D2WINFONT_DrawVerticalCroppedText(pNextLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY + 0x13, 0, nCropStart, nFontHeight - nCropStart);
           }
         }
       }
-      if (pFirstVisibleLine2 || pLastVisibleLine) {
-        goto restore_font_check_scrolled;
+    }
+
+    if (!pFirstLine && !pLastLine) {
+      D2TextLineStrc* pTailLine = pTextBox->pLineList;
+      uint32_t nTailPos = pTextBox->unk0x08;
+      while (pTailLine->pNext) {
+        pTailLine = pTailLine->pNext;
+        nTailPos -= 0x4800;
       }
-    }
 
-    uint32_t pTmp;
-    pTmp = ppwszText->unk0x08;
-    pLine = ppwszText->pLineList;
-    for (pFirstVisibleLine = ppwszText->pLineList->pNext; pFirstVisibleLine; pFirstVisibleLine = pFirstVisibleLine->pNext) {
-      pTmp -= 0x4800;
-      pLine = pFirstVisibleLine;
-    }
-
-    if (pTmp < 0x1c000) {
-      nSingleLineY = 0x70 - (pTmp + 0x400 >> 10);
-      if (nSingleLineY < 0x12) {
-        nYTop = nSingleLineY;
-        if (!nSingleLineY) {
-          goto restore_font_check_scrolled;
+      if (nTailPos < 0x1c000) {
+        int nY = Unreferenced_0049d590(nTailPos + 0x400);
+        int nHeight = nY < 0x12 ? nY : 0x12;
+        if (nHeight && (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible)) {
+          D2Win::Src::D2WinFont::D2WINFONT_DrawVerticalCroppedText(pTailLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY, 3, 0, nHeight);
         }
-      } else {
-        nYTop = 0x12;
-      }
-      if (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible) {
-        D2Win::Src::D2WinFont::D2WINFONT_DrawVerticalCroppedText(pLine->wszLine, gnTextBoxExclusionX + 0x10, nSingleLineY + gnScrollingTextBoxTopY, 3, 0, nYTop);
       }
     }
 
-    restore_font_check_scrolled:
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
-    int nMaxLineIndex = ppwszText->nLineCount - 1;
+    int nMaxLineIndex = pTextBox->nLineCount - 1;
     if (nMaxLineIndex <= 0) {
       nMaxLineIndex = 1;
     }
-    if ((uint32_t)ppwszText->unk0x08 >> 10 > nMaxLineIndex * 0x12 + 0x70U) {
+    if ((uint32_t)pTextBox->unk0x08 >> 10 > nMaxLineIndex * 0x12 + 0x70U) {
       if (gnTextScrollBoxLineHeight == 1) {
         gnTextScrollBoxLineHeight = 0;
       }
@@ -7189,5 +7161,6 @@ void StaticInit_gnTextBoxExclusionX() {
 }
 
 static void * keep_0049d3b0 = (0 ? (TEXT_ResetScrollRate(*(D2TextBoxStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0049d590 = (0 ? (Unreferenced_0049d590(*(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::Text

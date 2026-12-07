@@ -264,23 +264,22 @@ D2_INLINE void __fastcall AI_SetCurrentAiCommand(D2UnitStrc * pUnit, int32_t nSt
     if (!pAiGeneral) {
       return;
     }
+    if (pAiCmd) {
+      pAiGeneral->pCmdCurrent = pAiCmd;
+      return;
+    }
+
+    pAiCmd = pAiGeneral->pCmdCurrent;
     if (!pAiCmd) {
-      int nStep;
-      pAiCmd = pAiGeneral->pCmdCurrent;
-      if (!pAiCmd) {
-        return;
-      }
-      if (nStepDelta < 0) {
-        nStep = -nStepDelta;
-        do {
-          nStep--;
-          pAiCmd = pAiCmd->pPrev;
-        } while (nStep);
-
-        pAiGeneral->pCmdCurrent = pAiCmd;
-        return;
-      }
-
+      return;
+    }
+    if (nStepDelta < 0) {
+      int nStep = -nStepDelta;
+      do {
+        nStep--;
+        pAiCmd = pAiCmd->pPrev;
+      } while (nStep);
+    } else {
       for (; nStepDelta; nStepDelta--) {
         pAiCmd = pAiCmd->pNext;
       }

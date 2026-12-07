@@ -814,41 +814,35 @@ void __stdcall RENDERER_D3D_ClearBackbuffer() {
     pTargetSurface->Unlock(nullptr);
 }
 
-void __fastcall RENDERER_D3D_CopySurfacePixels(IDirectDrawSurface7 * pSrcSurface, IDirectDrawSurface7 * pDestSurface, int nHeight) {
-    DDSURFACEDESC2 ddDestDescSize;
-    size_t nCopyWidth;
-    uint8_t* pSrcRowCopy;
-    uint8_t* pDestRowCopy;
-    ddDestDescSize.dwSize = sizeof(ddDestDescSize);
-    memset(&ddDestDescSize.dwFlags, 0, sizeof(ddDestDescSize) - sizeof(ddDestDescSize.dwSize));
-    DWORD nLockResult = pDestSurface->Lock(nullptr, &ddDestDescSize, 0x21, nullptr);
-    if (nLockResult) {
-      DIRECTD3D_LogError("Failed to lock source surface", nLockResult);
+void __fastcall RENDERER_D3D_CopySurfacePixels(IDirectDrawSurface7 * pDestSurface, IDirectDrawSurface7 * pSrcSurface, int nHeight) {
+    DDSURFACEDESC2 ddSrcDesc = { sizeof(ddSrcDesc) };
+    HRESULT hResult = pSrcSurface->Lock(nullptr, &ddSrcDesc, 0x21, nullptr);
+    if (hResult) {
+      DIRECTD3D_LogError("Failed to lock source surface", hResult);
     } else {
-      DDSURFACEDESC2 ddSrcDescSize;
-      ddSrcDescSize.dwSize = sizeof(ddSrcDescSize);
-      memset(&ddSrcDescSize.dwFlags, 0, sizeof(ddSrcDescSize) - sizeof(ddSrcDescSize.dwSize));
-      nLockResult = pSrcSurface->Lock(nullptr, &ddSrcDescSize, 0x21, nullptr);
-      if (nLockResult) {
-        DIRECTD3D_LogError("Failed to lock dest surface", nLockResult);
+      uint8_t* pSrcBits = (uint8_t*)ddSrcDesc.lpSurface;
+      DDSURFACEDESC2 ddDestDesc = { sizeof(ddDestDesc) };
+      hResult = pDestSurface->Lock(nullptr, &ddDestDesc, 0x21, nullptr);
+      if (hResult) {
+        DIRECTD3D_LogError("Failed to lock dest surface", hResult);
       } else {
-        nCopyWidth = ddDestDescSize.lPitch;
-        pSrcRowCopy = (uint8_t*)ddSrcDescSize.lpSurface;
-        pDestRowCopy = (uint8_t*)ddDestDescSize.lpSurface;
-        if ((uint32_t)ddDestDescSize.lPitch >= (uint32_t)ddSrcDescSize.lPitch) {
-          nCopyWidth = ddSrcDescSize.lPitch;
+        uint32_t nDestPitch = ddDestDesc.lPitch;
+        uint32_t nWidth = ddSrcDesc.lPitch;
+        uint8_t* pDestBits = (uint8_t*)ddDestDesc.lpSurface;
+        if (nWidth >= nDestPitch) {
+          nWidth = nDestPitch;
         }
 
-        for (; nHeight; nHeight--) {
-          memcpy(pSrcRowCopy, pDestRowCopy, nCopyWidth);
-          pSrcRowCopy += ddSrcDescSize.lPitch;
-          pDestRowCopy += ddDestDescSize.lPitch;
+        while (nHeight--) {
+          memcpy(pDestBits, pSrcBits, nWidth);
+          pDestBits += nDestPitch;
+          pSrcBits += ddSrcDesc.lPitch;
         }
       }
     }
 
-    pDestSurface->Unlock(nullptr);
     pSrcSurface->Unlock(nullptr);
+    pDestSurface->Unlock(nullptr);
 }
 
 void __fastcall RENDERER_DIRECT3D_ErrorLog(char * szText, DWORD dwHResult) {

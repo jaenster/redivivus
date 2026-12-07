@@ -268,105 +268,73 @@ void __stdcall DRAW_DrawRoomCollisionGrid(D2RoomStrc * pRoom) {
 }
 
 void __stdcall DRAW_DrawRoomWallTiles(D2RoomStrc * pRoom) {
-    int32_t* pY;
-    int32_t* pX;
-    uint32_t nTileFlags;
-    int nScreenYArg;
-    D2DrlgTileDataStrc* pTile;
-    int nTmp;
-    D2DrlgRoomCoordsStrc roomCoords;
-    RECT rect;
-    int anYCoords[4];
-    uint32_t nTileCount;
-    int nScreenY;
-    int nScreenX;
-    uint8_t byColor;
-    D2RoomCoordListStrc* pRoomCoordList;
-    D2DrlgTileDataStrc* pWallTiles = D2Common::DUNGEON::Dungeon::DRLGROOM_GetWallTilesFromRoom(pRoom, (int*)&nTileCount);
+    int nTileCount;
+    D2DrlgTileDataStrc* pWallTiles = D2Common::DUNGEON::Dungeon::DRLGROOM_GetWallTilesFromRoom(pRoom, &nTileCount);
     if (!pWallTiles && nTileCount) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d5);
       exit(-1);
     }
 
+    D2DrlgRoomCoordsStrc roomCoords;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &roomCoords);
-    uint32_t i = 0;
-    if (nTileCount > 0) {
-      pTile = pWallTiles;
-      do {
-        if (pTile->pRoomCoordList) {
-          nScreenX = (pTile->nPosX + roomCoords.sTileRect.left) * 5 + 3;
-          nScreenY = (pTile->nPosY + roomCoords.sTileRect.top) * 5 + 3;
-          D2Common::Drlg::Transform::CoordsMapToScreen(&nScreenX, &nScreenY);
-          if (pTile->nTileType != 0xf && (pTile->nFlags & 0x1c000U) == 0x4000) {
-            nTileFlags = D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetTileCount(pTile->pTileLibraryEntry);
-            if (nTileFlags & 4) {
-              rect.right = nScreenX + 0x20 - MouseXOffset;
-              rect.left = rect.right - 0x10;
-              rect.right += 0x10;
-              rect.top = nScreenY - MouseYOffset;
-              rect.bottom = rect.top + 0x10;
-              D2gfx::D2GFX::D2GFX_DrawRect(&rect, 'x');
-            } else {
-              if (pTile->nFlags & 0x800U) {
-                byColor = 'x';
-                nTmp = nScreenX + 0x10;
-                nScreenYArg = nScreenY + 8;
-              } else {
-                byColor = 0xff;
-                nTmp = nScreenX;
-                nScreenYArg = nScreenY;
-              }
-
-              DEBUG_DrawRoomBoundsRect(nTmp, nScreenYArg, byColor);
-            }
-
-            nScreenY -= MouseYOffset;
-            nScreenX += -7 - MouseXOffset;
-            D2gfx::D2GFX::D2GFX_DrawString(nScreenX, nScreenY, "%d", pTile->pRoomCoordList->nIndex);
-          }
-        }
-
-        i++;
-        pTile++;
-      } while (i < nTileCount);
-    }
-
-    D2RoomStrc* pCurrentRoom = UNIT::CUnit::GetCurrentRoom();
-    if (pRoom != pCurrentRoom) {
-      return;
-    }
-
-    for (pRoomCoordList = D2Common::DUNGEON::Dungeon::GetCoordList(pRoom); pRoomCoordList; pRoomCoordList = pRoomCoordList->pNext) {
-      rect.left = pRoomCoordList->pBox.nPosX;
-      rect.right = pRoomCoordList->pBox.nWidth;
-      anYCoords[0] = pRoomCoordList->pBox.nPosY;
-      anYCoords[1] = pRoomCoordList->pBox.nHeight;
-      nTmp = 0;
-      rect.top = rect.left;
-      rect.bottom = rect.right;
-      anYCoords[2] = anYCoords[0];
-      anYCoords[3] = anYCoords[1];
-      do {
-        pY = (int32_t*)((char*)anYCoords + nTmp);
-        pX = (int32_t*)((intptr_t)&rect.left + nTmp);
-        D2Common::Drlg::Transform::CoordsMiniMapToScreen(pX, pY);
-        *pX -= MouseXOffset;
-        *pY -= MouseYOffset;
-        nTmp += 4;
-      } while (nTmp < 0x10);
-
-      pCurrentRoom = UNIT::CUnit::GetCurrentRoom();
-      if (pRoom == pCurrentRoom) {
-        D2gfx::D2GFX::D2GFX_DrawLine(rect.left, anYCoords[0], rect.left, anYCoords[0] + 0x10, 0x78, 0xff);
-        D2gfx::D2GFX::D2GFX_DrawLine(rect.top, anYCoords[1], rect.top + 0x10, anYCoords[1], 0x78, 0xff);
-        D2gfx::D2GFX::D2GFX_DrawLine(rect.right, anYCoords[2], rect.right - 0x10, anYCoords[2], 0x78, 0xff);
-        D2gfx::D2GFX::D2GFX_DrawLine(rect.bottom, anYCoords[3], rect.bottom, anYCoords[3] - 0x10, 0x78, 0xff);
+    for (uint32_t i = 0; i < (uint32_t)nTileCount; ++i) {
+      D2DrlgTileDataStrc* pTile = &pWallTiles[i];
+      if (!pTile->pRoomCoordList) {
+        continue;
       }
 
-      D2gfx::D2GFX::D2GFX_DrawLine(rect.left, anYCoords[0], rect.top, anYCoords[1], 0x78, 0xff);
-      D2gfx::D2GFX::D2GFX_DrawLine(rect.left, anYCoords[0], rect.right, anYCoords[2], 0x78, 0xff);
-      D2gfx::D2GFX::D2GFX_DrawLine(rect.top, anYCoords[1], rect.bottom, anYCoords[3], 0x78, 0xff);
-      D2gfx::D2GFX::D2GFX_DrawLine(rect.right, anYCoords[2], rect.bottom, anYCoords[3], 0x78, 0xff);
+      int nScreenX = (pTile->nPosX + roomCoords.sTileRect.left) * 5 + 3;
+      int nScreenY = (pTile->nPosY + roomCoords.sTileRect.top) * 5 + 3;
+      D2Common::Drlg::Transform::CoordsMapToScreen(&nScreenX, &nScreenY);
+      if (pTile->nTileType == 0xf || (pTile->nFlags & 0x1c000) != 0x4000) {
+        continue;
+      }
+
+      if (D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetTileCount(pTile->pTileLibraryEntry) & 4) {
+        const int nDiamondX = nScreenX + 0x20;
+        RECT rect;
+        rect.left = nDiamondX - MouseXOffset - 0x10;
+        rect.right = nDiamondX - MouseXOffset + 0x10;
+        rect.top = nScreenY - MouseYOffset;
+        rect.bottom = nScreenY - MouseYOffset + 0x10;
+        D2gfx::D2GFX::D2GFX_DrawRect(&rect, 0x78);
+      } else if (pTile->nFlags & 0x800) {
+        DEBUG_DrawRoomBoundsRect(nScreenX + 0x10, nScreenY + 8, 0x78);
+      } else {
+        DEBUG_DrawRoomBoundsRect(nScreenX, nScreenY, 0xff);
+      }
+
+      nScreenX -= MouseXOffset + 7;
+      nScreenY -= MouseYOffset;
+      D2gfx::D2GFX::D2GFX_DrawString(nScreenX, nScreenY, "%d", pTile->pRoomCoordList->nIndex);
+    }
+
+    if (pRoom == UNIT::CUnit::GetCurrentRoom()) {
+      int anX[4];
+      int anY[4];
+      for (D2RoomCoordListStrc* pRoomCoordList = D2Common::DUNGEON::Dungeon::GetCoordList(pRoom); pRoomCoordList; pRoomCoordList = pRoomCoordList->pNext) {
+        anX[0] = anX[1] = pRoomCoordList->pBox.left;
+        anX[2] = anX[3] = pRoomCoordList->pBox.right;
+        anY[0] = anY[2] = pRoomCoordList->pBox.top;
+        anY[1] = anY[3] = pRoomCoordList->pBox.bottom;
+        for (int j = 0; j < 4; ++j) {
+          D2Common::Drlg::Transform::CoordsMiniMapToScreen(&anX[j], &anY[j]);
+          anX[j] -= MouseXOffset;
+          anY[j] -= MouseYOffset;
+        }
+
+        if (pRoom == UNIT::CUnit::GetCurrentRoom()) {
+          D2gfx::D2GFX::D2GFX_DrawLine(anX[0], anY[0], anX[0], anY[0] + 0x10, 0x78, 0xff);
+          D2gfx::D2GFX::D2GFX_DrawLine(anX[1], anY[1], anX[1] + 0x10, anY[1], 0x78, 0xff);
+          D2gfx::D2GFX::D2GFX_DrawLine(anX[2], anY[2], anX[2] - 0x10, anY[2], 0x78, 0xff);
+          D2gfx::D2GFX::D2GFX_DrawLine(anX[3], anY[3], anX[3], anY[3] - 0x10, 0x78, 0xff);
+        }
+
+        D2gfx::D2GFX::D2GFX_DrawLine(anX[0], anY[0], anX[1], anY[1], 0x78, 0xff);
+        D2gfx::D2GFX::D2GFX_DrawLine(anX[0], anY[0], anX[2], anY[2], 0x78, 0xff);
+        D2gfx::D2GFX::D2GFX_DrawLine(anX[1], anY[1], anX[3], anY[3], 0x78, 0xff);
+        D2gfx::D2GFX::D2GFX_DrawLine(anX[2], anY[2], anX[3], anY[3], 0x78, 0xff);
+      }
     }
 }
 

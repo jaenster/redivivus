@@ -573,15 +573,21 @@ struct D2ClientMonAnimModeEntryStrc {
     /* 0x08 */ int32_t nField8;
 };
 #endif // D2_DEFINED_D2ClientMonAnimModeEntryStrc
+#ifndef D2_DEFINED_D2SoundPositionStrc
+#define D2_DEFINED_D2SoundPositionStrc
+struct D2SoundPositionStrc {
+    /* 0x00 */ float fX;
+    /* 0x04 */ float fY;
+    /* 0x08 */ float fZ;
+};
+#endif // D2_DEFINED_D2SoundPositionStrc
 #ifndef D2_DEFINED_D2ClientSoundChannelStrc
 #define D2_DEFINED_D2ClientSoundChannelStrc
 struct D2ClientSoundChannelStrc {
     /* 0x00 */ struct D2SoundSmpStrc * pSoundSmp; // sample instance
     /* 0x04 */ int32_t nChannelType; // 0/1/2/6 speaker-config channel type
     /* 0x08 */ struct D2SoundChannelStrc * pActiveSound; // active sound request; +4 sound id, +0x2c/+0x30 state, +0x34 priority, +0x41 stream progress
-    /* 0x0C */ float dwLastPosX;
-    /* 0x10 */ float dwLastPosY;
-    /* 0x14 */ float dwLastPosZ;
+    /* 0x0C */ struct D2SoundPositionStrc sLastPosition; // position the mix was last computed for
     /* 0x18 */ int32_t nLastVolume;
     /* 0x1C */ float dwLastEaxObstruction;
 };
@@ -896,10 +902,7 @@ struct D2EscMenuItemStrc {
     /* 0x120 */ uint32_t nSubImageCount; // Number of sub-images (max 4)
     /* 0x124 */ uint32_t nImageIndex; // Current image index or state
     /* 0x128 */ int bSelected; // Boolean: is this item selected
-    /* 0x12C */ char szSubImage1Path[260]; // Path to first sub-image
-    /* 0x230 */ char szSubImage2Path[260]; // Path to second sub-image
-    /* 0x334 */ char szSubImage3Path[260]; // Path to third sub-image
-    /* 0x438 */ char szSubImage4Path[260]; // Path to fourth sub-image
+    /* 0x12C */ char szSubImagePath[4][260]; // Paths of the sub-images (nSubImageCount of them, max 4)
     /* 0x53C */ struct DC6 * pDC6Main; // Loaded main DC6 image
     /* 0x540 */ struct DC6 * pDC6SubImages[4]; // Array of loaded sub-image DC6 pointers
 };
@@ -1030,8 +1033,14 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxDataStrc {
     /* 0x0C */ int nClassId; // Unit class ID
     /* 0x10 */ int nMode; // Animation mode index
     /* 0x14 */ int nOverlayId; // Overlay texture ID (used for UNIT_WARP/overlays)
-    /* 0x18 */ uint32_t nUnitToken; // Four-character COF token for the unit, the first of the token group with nCompositToken / nArmorToken / nModeToken. GFXUTIL_GetUnitToken @004daa00 returns it in EAX as a dword (MOV EAX,[EAX+0x10] / [EAX+0x20]); it was typed void * and its one caller round-tripped the dword through a float conversion.
-    /* 0x1C */ uint32_t nCompositToken; // Composit token (from gTxtCompositTokens indexed by component type)
+    /* 0x18 */ union {
+        /* 0x18 */ uint32_t nUnitToken; // Four-character COF token for the unit, the first of the token group with nCompositToken / nArmorToken / nModeToken. GFXUTIL_GetUnitToken @004daa00 returns it in EAX as a dword (MOV EAX,[EAX+0x10] / [EAX+0x20]); it was typed void * and its one caller round-tripped the dword through a float conversion.
+        /* 0x18 */ char szUnitToken[4]; // the same token read byte by byte: SPRITECACHE_LoadDC6 @005fe610 builds the path from the bytes at +0x18..+0x1a (MOVZX byte loads)
+    };
+    /* 0x1C */ union {
+        /* 0x1C */ uint32_t nCompositToken; // Composit token (from gTxtCompositTokens indexed by component type)
+        /* 0x1C */ char szCompositToken[4]; // byte view: SPRITECACHE_LoadDC6 @005fe610 reads +0x1c..+0x1e as bytes
+    };
     /* 0x20 */ uint32_t nArmorToken; // Weapon/armor token string (4-char, e.g. lit, xxx)
     /* 0x24 */ uint32_t nModeToken; // Mode token (from gPlrModeTokens/gMonModeTokens/gObjModeTokens)
     /* 0x28 */ uint32_t nWeaponClass; // Weapon class / COF weapon configuration index
@@ -2379,7 +2388,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2MonStats2Txt {
     /* 0x0E8 */ uint8_t HD[2]; // flag bit: byte 0xe8 mask 0x1
     /* 0x0EA */ uint8_t field_0xea;
     /* 0x0EB */ uint8_t field_0xeb;
-    /* 0x0EC */ char TotalPieces;
+    /* 0x0EC */ uint8_t TotalPieces;
     /* 0x0ED */ uint8_t field_0xed;
     /* 0x0EE */ uint8_t field_0xee;
     /* 0x0EF */ uint8_t field_0xef;
@@ -2968,9 +2977,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SoundChannelStrc {
     /* 0x00 */ int * pListNode; // linked-list node ptr (dereferenced as *pChannel = channel data)
     /* 0x04 */ int nSoundId; // eD2Sounds id
     /* 0x08 */ int nChannelHandle; // sound system channel handle
-    /* 0x0C */ float fPosX; // 3D position X
-    /* 0x10 */ float fPosY; // 3D position Y
-    /* 0x14 */ float fPosZ; // 3D position Z
+    /* 0x0C */ struct D2SoundPositionStrc sPosition; // 3D position
     /* 0x18 */ float fPanResult; // calculated pan/hypotenuse
     /* 0x1C */ int nPriority; // channel priority (set by SOUND_SetChannelPriority)
     /* 0x20 */ float fUnitDistance; // unit distance (pChannel[8])
