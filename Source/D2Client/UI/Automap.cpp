@@ -797,13 +797,14 @@ static void __stdcall AUTOMAP_RevealTile(D2DrlgTileDataStrc * pTileData, D2RoomE
     exit(-1);
 }
 
-void __stdcall AUTOMAP_AddCellByCoords(int16_t nCellNo, int16_t nPixelX, int16_t nPixelY, D2AutomapCellStrc * * pAutomapCell1, D2AutomapCellStrc * pAutomapCell2) {
-    D2AutomapCellStrc* pAutomapCellLocal = AUTOMAP_AllocCell();
-    *(D2AutomapCellStrc**)pAutomapCellLocal = (D2AutomapCellStrc*)pAutomapCell2;
-    pAutomapCellLocal->nCellNo = nCellNo;
-    pAutomapCellLocal->xPixel = nPixelX;
-    pAutomapCellLocal->yPixel = nPixelY;
-    AUTOMAP_InsertCellIntoTree(pAutomapCellLocal, pAutomapCell1);
+// No caller in 1.14d: AUTOMAP_LoadLayerFromFile expands it for each cell list.
+D2_INLINE void __stdcall AUTOMAP_AddCellByCoords(int16_t nCellNo, int16_t nPixelX, int16_t nPixelY, D2AutomapCellStrc * * ppTree, BOOL fSaved) {
+    D2AutomapCellStrc* pCell = AUTOMAP_AllocCell();
+    pCell->fSaved = fSaved;
+    pCell->nCellNo = nCellNo;
+    pCell->xPixel = nPixelX;
+    pCell->yPixel = nPixelY;
+    AUTOMAP_InsertCellIntoTree(pCell, ppTree);
 }
 
 // 1.14d mac: 0009c234
@@ -1105,228 +1106,133 @@ static void __stdcall AUTOMAP_InvalidateLayerEntry(int32_t nEntryOffset, HANDLE 
 
 // @sourcefile .\UI\automap.cpp
 void __stdcall AUTOMAP_LoadLayerFromFile() {
-    // Frame -480..-80 is ONE object: a call writes 400 literal bytes starting at &nNextFilePos.
-    // Separate locals let the compiler reorder them, and the write would run off the frame.
-    struct __frame0_t {
-      uint32_t nNextFilePos;
-      uint8_t aLayerOffsets[396];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 400, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    // Frame slots -36..-12 are ONE object: &nNextPos is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame1_t {
-      int nNextPos;
-      int nCellIndex;
-      uint32_t nCellNo;
-      uint32_t nYPixel;
-      uint32_t nXPixel;
-      uint32_t nWordLimit;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame1_t) == 24, "frame group __frame1_t must reproduce the Ghidra frame layout");
-    __frame1_t __frame1;
-    D2AutomapCellStrc* pCell;
-    uint32_t nWordCount;
-    D2AutomapCellStrc** ppTreeRoot;
-    D2AutomapCellStrc** ppDVar1;
-    uint32_t nWordIndex;
-    int nCurrentEntryPos;
-    uint16_t wCellNo;
     if (!sgpAutomapLayerEx) {
       return;
     }
 
-    HANDLE hMapFile = AUTOMAP_GetMapFileHandle();
-    if (hMapFile == (HANDLE)-1) {
+    HANDLE hFile = AUTOMAP_GetMapFileHandle();
+    if (hFile == (HANDLE)-1) {
       return;
     }
 
-    __frame0.nNextFilePos = 0;
-    HANDLE hFileHandle = hMapFile;
-    memset(__frame0.aLayerOffsets, 0, 0x18c);
+    uint32_t anLayerOffsets[100] = {0};
     DWORD dwBytesRead = 0;
-    Fog::Source::SFile::thunk_ReadFile(hMapFile, &__frame0.nNextFilePos, 400, &dwBytesRead, (LPOVERLAPPED)0x0);
-    if (dwBytesRead == 400) {
-      void* pCellData;
-      __frame1.nNextPos = *(int*)(__frame0.aLayerOffsets + (sgpAutomapLayerEx->nLayer * 4 - 4));
-      __frame1.nCellIndex = 0;
-      nCurrentEntryPos = __frame1.nCellIndex;
-      while (true) {
-        __frame1.nCellIndex = nCurrentEntryPos;
-        if (!__frame1.nNextPos) {
+    Fog::Source::SFile::thunk_ReadFile(hFile, anLayerOffsets, sizeof(anLayerOffsets), &dwBytesRead, (LPOVERLAPPED)0x0);
+    if (dwBytesRead == sizeof(anLayerOffsets)) {
+      int32_t nEntryOffset = 0;
+      int32_t nNextOffset = anLayerOffsets[sgpAutomapLayerEx->nLayer];
+      uint16_t* pCellData;
+      uint32_t nWordCount;
+      uint32_t nWord;
+      while (nNextOffset) {
+        D2AutomapFileEntryStrc sFileEntry = {0};
+        Fog::Source::SFile::SFILE_Win32SetFilePointer(hFile, nNextOffset, (PLONG)0x0, 0);
+        Fog::Source::SFile::thunk_ReadFile(hFile, &nNextOffset, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::thunk_ReadFile(hFile, &sFileEntry.nLayer, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::thunk_ReadFile(hFile, &sFileEntry.nTileCount, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::thunk_ReadFile(hFile, &sFileEntry.nMapType, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::thunk_ReadFile(hFile, &sFileEntry.dwFloorDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::thunk_ReadFile(hFile, &sFileEntry.dwWallDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::thunk_ReadFile(hFile, &sFileEntry.dwObjectDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::thunk_ReadFile(hFile, &sFileEntry.dwExtraDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
+        if (sFileEntry.nLayer != sgpAutomapLayerEx->nLayer) {
+          AUTOMAP_InvalidateLayerEntry(nEntryOffset, hFile, anLayerOffsets);
           break;
         }
 
-        D2AutomapFileEntryStrc sFileEntry = {0};
-        Fog::Source::SFile::SFILE_Win32SetFilePointer(hMapFile, __frame1.nNextPos, (PLONG)0x0, 0);
-        Fog::Source::SFile::thunk_ReadFile(hMapFile, &__frame1.nNextPos, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::thunk_ReadFile(hMapFile, &sFileEntry, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::thunk_ReadFile(hMapFile, &sFileEntry.nTileCount, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::thunk_ReadFile(hMapFile, &sFileEntry.nMapType, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::thunk_ReadFile(hMapFile, &sFileEntry.dwFloorDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::thunk_ReadFile(hMapFile, &sFileEntry.dwWallDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::thunk_ReadFile(hMapFile, &sFileEntry.dwObjectDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::thunk_ReadFile(hMapFile, &sFileEntry.dwExtraDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        if (sFileEntry.nLayer != sgpAutomapLayerEx->nLayer) {
-          AUTOMAP_InvalidateLayerEntry(__frame1.nCellIndex, hMapFile, &__frame0.nNextFilePos);
-          Fog::Source::SFile::SFILE_Win32CloseHandle(hMapFile);
-          return;
-        }
         if (sFileEntry.dwFloorDataSize) {
-          pCellData = D2_ALLOC_AT(sFileEntry.dwFloorDataSize, ".\\UI\\automap.cpp", 0x575);
-          nWordCount = sFileEntry.dwFloorDataSize >> 1;
-          __frame1.nWordLimit = nWordCount;
-          Fog::Source::SFile::thunk_ReadFile(hFileHandle, pCellData, sFileEntry.dwFloorDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
+          pCellData = (uint16_t*)D2_ALLOC_AT(sFileEntry.dwFloorDataSize, ".\\UI\\automap.cpp", 0x575);
+          nWordCount = sFileEntry.dwFloorDataSize / 2;
+          Fog::Source::SFile::thunk_ReadFile(hFile, pCellData, sFileEntry.dwFloorDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
           if (dwBytesRead != sFileEntry.dwFloorDataSize) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (uint16_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x57a);
             exit(-1);
           }
 
-          nWordIndex = 0;
-          if (nWordCount > 0) {
-            do {
-              wCellNo = *(uint16_t*)((char*)pCellData + nWordIndex * 2);
-              if ((short int)wCellNo >= nAutoMapDC6FrameCount[0]) {
-                AUTOMAP_InvalidateLayerEntry(__frame1.nCellIndex, hFileHandle, &__frame0.nNextFilePos);
-                break;
-              }
+          for (nWord = 0; nWord < nWordCount; nWord += 3) {
+            if ((short)pCellData[nWord] >= nAutoMapDC6FrameCount[0]) {
+              AUTOMAP_InvalidateLayerEntry(nEntryOffset, hFile, anLayerOffsets);
+              break;
+            }
 
-              __frame1.nYPixel = (uint32_t)*(uint16_t*)((char*)pCellData + (nWordIndex * 2 + 4));
-              __frame1.nXPixel = (uint32_t)*(uint16_t*)((char*)pCellData + (nWordIndex * 2 + 2));
-              __frame1.nCellNo = (uint32_t)wCellNo;
-              ppTreeRoot = &sgpAutomapLayerEx->pFloors;
-              pCell = AUTOMAP_AllocCell();
-              pCell->nCellNo = (short int)__frame1.nCellNo;
-              pCell->xPixel = (short int)__frame1.nXPixel;
-              pCell->yPixel = (short int)__frame1.nYPixel;
-              *(uint32_t*)pCell = 1;
-              AUTOMAP_InsertCellIntoTree(pCell, ppTreeRoot);
-              nWordIndex += 3;
-            } while (nWordIndex < __frame1.nWordLimit);
+            AUTOMAP_AddCellByCoords(pCellData[nWord], pCellData[nWord + 1], pCellData[nWord + 2], &sgpAutomapLayerEx->pFloors, 1);
           }
 
           D2_FREE_AT(pCellData, ".\\UI\\automap.cpp", 0x586);
-          hMapFile = hFileHandle;
         }
+
         if (sFileEntry.dwWallDataSize) {
-          pCellData = D2_ALLOC_AT(sFileEntry.dwWallDataSize, ".\\UI\\automap.cpp", 0x58a);
-          nWordCount = sFileEntry.dwWallDataSize >> 1;
-          __frame1.nWordLimit = nWordCount;
-          Fog::Source::SFile::thunk_ReadFile(hFileHandle, pCellData, sFileEntry.dwWallDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
+          pCellData = (uint16_t*)D2_ALLOC_AT(sFileEntry.dwWallDataSize, ".\\UI\\automap.cpp", 0x58a);
+          nWordCount = sFileEntry.dwWallDataSize / 2;
+          Fog::Source::SFile::thunk_ReadFile(hFile, pCellData, sFileEntry.dwWallDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
           if (dwBytesRead != sFileEntry.dwWallDataSize) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (uint16_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x58f);
             exit(-1);
           }
 
-          nWordIndex = 0;
-          if (nWordCount > 0) {
-            do {
-              wCellNo = *(uint16_t*)((char*)pCellData + nWordIndex * 2);
-              if ((short int)wCellNo >= nAutoMapDC6FrameCount[0]) {
-                AUTOMAP_InvalidateLayerEntry(__frame1.nCellIndex, hFileHandle, &__frame0.nNextFilePos);
-                break;
-              }
+          for (nWord = 0; nWord < nWordCount; nWord += 3) {
+            if ((short)pCellData[nWord] >= nAutoMapDC6FrameCount[0]) {
+              AUTOMAP_InvalidateLayerEntry(nEntryOffset, hFile, anLayerOffsets);
+              break;
+            }
 
-              __frame1.nCellNo = (uint32_t)*(uint16_t*)((char*)pCellData + (nWordIndex * 2 + 4));
-              __frame1.nXPixel = (uint32_t)*(uint16_t*)((char*)pCellData + (nWordIndex * 2 + 2));
-              __frame1.nYPixel = (uint32_t)wCellNo;
-              ppDVar1 = &sgpAutomapLayerEx->pWalls;
-              pCell = AUTOMAP_AllocCell();
-              pCell->nCellNo = (short int)__frame1.nYPixel;
-              pCell->xPixel = (short int)__frame1.nXPixel;
-              pCell->yPixel = (short int)__frame1.nCellNo;
-              *(uint32_t*)pCell = 1;
-              AUTOMAP_InsertCellIntoTree(pCell, ppDVar1);
-              nWordIndex += 3;
-            } while (nWordIndex < __frame1.nWordLimit);
+            AUTOMAP_AddCellByCoords(pCellData[nWord], pCellData[nWord + 1], pCellData[nWord + 2], &sgpAutomapLayerEx->pWalls, 1);
           }
 
           D2_FREE_AT(pCellData, ".\\UI\\automap.cpp", 0x59b);
-          hMapFile = hFileHandle;
         }
+
         if (sFileEntry.dwObjectDataSize) {
           if (sFileEntry.nMapType == GAME::Game::D2GameGame0x546->nAutomap) {
-            pCellData = D2_ALLOC_AT(sFileEntry.dwObjectDataSize, ".\\UI\\automap.cpp", 0x5a2);
-            nWordCount = sFileEntry.dwObjectDataSize >> 1;
-            __frame1.nWordLimit = nWordCount;
-            Fog::Source::SFile::thunk_ReadFile(hFileHandle, pCellData, sFileEntry.dwObjectDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
+            pCellData = (uint16_t*)D2_ALLOC_AT(sFileEntry.dwObjectDataSize, ".\\UI\\automap.cpp", 0x5a2);
+            nWordCount = sFileEntry.dwObjectDataSize / 2;
+            Fog::Source::SFile::thunk_ReadFile(hFile, pCellData, sFileEntry.dwObjectDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
             if (dwBytesRead != sFileEntry.dwObjectDataSize) {
               Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (uint16_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a7);
               exit(-1);
             }
 
-            nWordIndex = 0;
-            if (nWordCount > 0) {
-              do {
-                wCellNo = *(uint16_t*)((char*)pCellData + nWordIndex * 2);
-                if ((short int)wCellNo >= nAutoMapDC6FrameCount[0]) {
-                  AUTOMAP_InvalidateLayerEntry(__frame1.nCellIndex, hFileHandle, &__frame0.nNextFilePos);
-                  break;
-                }
+            for (nWord = 0; nWord < nWordCount; nWord += 3) {
+              if ((short)pCellData[nWord] >= nAutoMapDC6FrameCount[0]) {
+                AUTOMAP_InvalidateLayerEntry(nEntryOffset, hFile, anLayerOffsets);
+                break;
+              }
 
-                __frame1.nCellNo = (uint32_t)*(uint16_t*)((char*)pCellData + (nWordIndex * 2 + 4));
-                __frame1.nXPixel = (uint32_t)*(uint16_t*)((char*)pCellData + (nWordIndex * 2 + 2));
-                __frame1.nYPixel = (uint32_t)wCellNo;
-                ppDVar1 = &sgpAutomapLayerEx->pObjects;
-                pCell = AUTOMAP_AllocCell();
-                pCell->nCellNo = (short int)__frame1.nYPixel;
-                pCell->xPixel = (short int)__frame1.nXPixel;
-                pCell->yPixel = (short int)__frame1.nCellNo;
-                *(uint32_t*)pCell = 1;
-                AUTOMAP_InsertCellIntoTree(pCell, ppDVar1);
-                nWordIndex += 3;
-              } while (nWordIndex < __frame1.nWordLimit);
+              AUTOMAP_AddCellByCoords(pCellData[nWord], pCellData[nWord + 1], pCellData[nWord + 2], &sgpAutomapLayerEx->pObjects, 1);
             }
 
             D2_FREE_AT(pCellData, ".\\UI\\automap.cpp", 0x5b3);
-            hMapFile = hFileHandle;
           } else {
-            Fog::Source::SFile::SFILE_Win32SetFilePointer(hMapFile, sFileEntry.dwObjectDataSize, (PLONG)0x0, 1);
+            Fog::Source::SFile::SFILE_Win32SetFilePointer(hFile, sFileEntry.dwObjectDataSize, (PLONG)0x0, 1);
           }
         }
 
-        nCurrentEntryPos = __frame1.nNextPos;
         if (sFileEntry.dwExtraDataSize) {
-          pCellData = D2_ALLOC_AT(sFileEntry.dwExtraDataSize, ".\\UI\\automap.cpp", 0x5bd);
-          nWordCount = sFileEntry.dwExtraDataSize >> 1;
-          __frame1.nWordLimit = nWordCount;
-          Fog::Source::SFile::thunk_ReadFile(hFileHandle, pCellData, sFileEntry.dwExtraDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
+          pCellData = (uint16_t*)D2_ALLOC_AT(sFileEntry.dwExtraDataSize, ".\\UI\\automap.cpp", 0x5bd);
+          nWordCount = sFileEntry.dwExtraDataSize / 2;
+          Fog::Source::SFile::thunk_ReadFile(hFile, pCellData, sFileEntry.dwExtraDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
           if (dwBytesRead != sFileEntry.dwExtraDataSize) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (uint16_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c2);
             exit(-1);
           }
 
-          nWordIndex = 0;
-          if (nWordCount > 0) {
-            do {
-              wCellNo = *(uint16_t*)((char*)pCellData + nWordIndex * 2);
-              if ((int)(short int)wCellNo >= nAutoMapDC6FrameCount[sFileEntry.nTileCount]) {
-                AUTOMAP_InvalidateLayerEntry(__frame1.nCellIndex, hFileHandle, &__frame0.nNextFilePos);
-                break;
-              }
+          for (nWord = 0; nWord < nWordCount; nWord += 3) {
+            if ((short)pCellData[nWord] >= nAutoMapDC6FrameCount[sFileEntry.nTileCount]) {
+              AUTOMAP_InvalidateLayerEntry(nEntryOffset, hFile, anLayerOffsets);
+              break;
+            }
 
-              __frame1.nCellNo = (uint32_t)*(uint16_t*)((char*)pCellData + (nWordIndex * 2 + 4));
-              __frame1.nXPixel = (uint32_t)*(uint16_t*)((char*)pCellData + (nWordIndex * 2 + 2));
-              __frame1.nYPixel = (uint32_t)wCellNo;
-              ppDVar1 = &sgpAutomapLayerEx->pExtras;
-              pCell = AUTOMAP_AllocCell();
-              pCell->nCellNo = (short int)__frame1.nYPixel;
-              pCell->xPixel = (short int)__frame1.nXPixel;
-              pCell->yPixel = (short int)__frame1.nCellNo;
-              *(uint32_t*)pCell = 1;
-              AUTOMAP_InsertCellIntoTree(pCell, ppDVar1);
-              nWordIndex += 3;
-            } while (nWordIndex < __frame1.nWordLimit);
+            AUTOMAP_AddCellByCoords(pCellData[nWord], pCellData[nWord + 1], pCellData[nWord + 2], &sgpAutomapLayerEx->pExtras, 1);
           }
 
           D2_FREE_AT(pCellData, ".\\UI\\automap.cpp", 0x5ce);
-          hMapFile = hFileHandle;
-          nCurrentEntryPos = __frame1.nNextPos;
         }
+
+        nEntryOffset = nNextOffset;
       }
     }
 
-    Fog::Source::SFile::SFILE_Win32CloseHandle(hMapFile);
+    Fog::Source::SFile::SFILE_Win32CloseHandle(hFile);
 }
 
 void __stdcall AUTOMAP_SwitchLayer(D2AutomapLayerStrc * pAutomapLayer) {
@@ -2854,6 +2760,7 @@ BOOL __stdcall AUTOMAP_GetParty_ForEscMenuItem() {
     return ::D2Client::UI::Automap::AUTOMAP_GetParty();
 }
 
+static void * keep_00457e40 = (0 ? (AUTOMAP_AddCellByCoords(*(int16_t *)0, *(int16_t *)0, *(int16_t *)0, *(D2AutomapCellStrc * * *)0, *(BOOL *)0), (void *)0) : (void *)0);
 static void * keep_00457450 = (0 ? (Unreferenced_00457450(*(int *)0), (void *)0) : (void *)0);
 static void * keep_00457810 = (0 ? (AUTOMAP_SubtractScroll(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
 
