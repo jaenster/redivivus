@@ -14967,7 +14967,7 @@ export interface NS_Fog_Src<T extends Tier> {
     readonly "NET_QServerClientPacket_FreeAllPackets": EngineFunction<(this: void, pQServerClient: P<T, "D2QServerClientConnectionStrc"> | undefined) => void>;
     readonly "NET_QServer_DecrementPerIpConnectionCount": EngineFunction<(this: void, pClientIp: P<T, "in_addr"> | undefined, pQServer: P<T, "D2QServerStrc"> | undefined) => number>;
     readonly "NET_QServer_Init": EngineFunction<(this: void, neD2GSConnectionType: number, nType: number, nPort: number, eD2GameType: number, pfnPacketClassifier: P<T, "fpD2QServerPacketClassifier"> | undefined, pfnOnClientAcceptedHook: P<T, "fpD2QServerSourceLineHook"> | undefined, pfnOnClientFreedHook: P<T, "fpD2QServerSourceLineHook"> | undefined, pfnSinglePlayerSendHook: P<T, "fpD2QServerSinglePlayerSendHook"> | undefined) => P<T, "D2QServerStrc"> | undefined>;
-    readonly "ProbePeerNameByToken": EngineFunction<(this: void, pQServer: P<T, "D2QServerStrc"> | undefined, nToken: number) => number>;
+    readonly "ProbePeerNameByToken": EngineFunction<(this: void, pQServer: P<T, "D2QServerStrc"> | undefined, pToken: P<T, "void"> | undefined) => number>;
     readonly "PruneIpRateList": EngineFunction<(this: void, pQServer: P<T, "D2QServerStrc"> | undefined) => number>;
     /** Cannot be overridden: a parameter or its result is a record passed by value. */
     readonly "QSDisconnectIP": RefusedFunction;

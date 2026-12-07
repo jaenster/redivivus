@@ -113,7 +113,7 @@ D2LUA_OV_CHECK("Fog.Src.GetClientPeerIpByToken", ::Fog::Src::d2lua_ov_13547, "np
 D2LUA_OV_CHECK("Fog.Src.GetClientPeerPortByToken", ::Fog::Src::d2lua_ov_13548, "npn");
 D2LUA_OV_CHECK("Fog.Src.GetClientIpStringByClientId", ::Fog::Src::d2lua_ov_13549, "vpnpn");
 D2LUA_OV_CHECK("Fog.Src.GetClientIpByToken", ::Fog::Src::d2lua_ov_13550, "npn");
-D2LUA_OV_CHECK("Fog.Src.ProbePeerNameByToken", ::Fog::Src::d2lua_ov_13551, "npn");
+D2LUA_OV_CHECK("Fog.Src.ProbePeerNameByToken", ::Fog::Src::d2lua_ov_13551, "npp");
 D2LUA_OV_CHECK("Fog.Src.GetClientSocketByToken", ::Fog::Src::d2lua_ov_13552, "npn");
 static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::Fog::Src::d2lua_ov_13553)::Kinds()), "Fog.Src.QSHackUnlistIP takes or returns a record by value");
 D2LUA_OV_CHECK("Fog.Src.QSHackListSize", ::Fog::Src::d2lua_ov_13554, "vppn");
@@ -192,7 +192,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13548, "Fog.Src.GetClientPeerPortByToken", ::Fog::Src::d2lua_ov_13548, 6, "npn", "D2QServerStrc"),
     D2LUA_OV(13549, "Fog.Src.GetClientIpStringByClientId", ::Fog::Src::d2lua_ov_13549, 6, "vpnpn", "D2QServerStrc|char"),
     D2LUA_OV(13550, "Fog.Src.GetClientIpByToken", ::Fog::Src::d2lua_ov_13550, 6, "npn", "D2QServerStrc"),
-    D2LUA_OV(13551, "Fog.Src.ProbePeerNameByToken", ::Fog::Src::d2lua_ov_13551, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV(13551, "Fog.Src.ProbePeerNameByToken", ::Fog::Src::d2lua_ov_13551, 6, "npp", "D2QServerStrc|void"),
     D2LUA_OV(13552, "Fog.Src.GetClientSocketByToken", ::Fog::Src::d2lua_ov_13552, 6, "npn", "D2QServerStrc"),
     D2LUA_OV_REFUSED(13553, "Fog.Src.QSHackUnlistIP", D2LuaOv::EntryOfBytes(&::Fog::Src::d2lua_ov_13553, sizeof(::Fog::Src::d2lua_ov_13553), std::is_member_function_pointer<decltype(::Fog::Src::d2lua_ov_13553)>::value), 6, "vpxpn", 2),
     D2LUA_OV(13554, "Fog.Src.QSHackListSize", ::Fog::Src::d2lua_ov_13554, 6, "vppn", "D2QServerStrc|char"),
