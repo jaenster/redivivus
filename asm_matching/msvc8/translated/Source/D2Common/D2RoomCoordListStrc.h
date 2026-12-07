@@ -19,7 +19,7 @@
 #ifndef D2_DEFINED_D2RoomCoordListStrc
 #define D2_DEFINED_D2RoomCoordListStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2RoomCoordListStrc {
-    /* 0x00 */ D2DrlgCoordStrc pBox;
+    /* 0x00 */ RECT pBox;
     /* 0x10 */ RECT pRect;
     /* 0x20 */ BOOL bNode;
     /* 0x24 */ BOOL nRoomActive;

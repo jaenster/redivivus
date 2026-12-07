@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1396 records, arm64: 1368 records; none on any other target.
+// i686: 1395 records, arm64: 1367 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -26379,14 +26379,6 @@ static const char kPart10[] =
     "eCollisionFlags *pMapStart;\n"
     "eCollisionFlags aMap[1];\n"
     "};\n"
-    "struct __attribute__((packed)) D2RoomCoordListStrc {\n"
-    "struct D2DrlgCoordStrc pBox;\n"
-    "RECT pRect;\n"
-    "BOOL bNode;\n"
-    "BOOL nRoomActive;\n"
-    "int nIndex;\n"
-    "struct D2RoomCoordListStrc *pNext;\n"
-    "};\n"
     "#pragma pack(push, 1)\n"
     "struct D2RoomStrc {\n"
     "struct D2RoomStrc **ppRoomList;\n"
@@ -27381,9 +27373,6 @@ static const char kPart10[] =
     "uint8_t field_0x17;\n"
     "struct D2Sha1ContextStrc sSha1;\n"
     "};\n"
-    ""
-    ;
-static const char kPart11[] =
     "struct __attribute__((packed)) D2StatDescRowStrc {\n"
     "int nX1;\n"
     "int nY;\n"
@@ -27391,6 +27380,9 @@ static const char kPart11[] =
     "uint16_t nStringId;\n"
     "int nTextWidth;\n"
     "};\n"
+    ""
+    ;
+static const char kPart11[] =
     "struct D2StatInfoStrc {\n"
     "struct D2StatStrc *pStatInfo;\n"
     "short wStatCount;\n"
@@ -29596,9 +29588,6 @@ static const char kPart11[] =
     "uint64_t qwQuotient;\n"
     "uint64_t qwRemainder;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct __attribute__((packed)) ListBoxImplementation {\n"
     "struct ListBoxImplementationVtable *pVtable;\n"
     "void *pfnCharFilter;\n"
@@ -29632,6 +29621,9 @@ static const char kPart12[] =
     "uint32_t nScrollRepeatCount;\n"
     "uint32_t nDrawCount;\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct ListBoxImplementationVtable {\n"
     "void *ScalarDeletingDestructor;\n"
     "void *Draw;\n"
@@ -30614,7 +30606,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1396;
+static const int kRecords = 1395;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -57005,14 +56997,6 @@ static const char kPart10[] =
     "eCollisionFlags *pMapStart;\n"
     "eCollisionFlags aMap[1];\n"
     "};\n"
-    "struct __attribute__((packed)) D2RoomCoordListStrc {\n"
-    "struct D2DrlgCoordStrc pBox;\n"
-    "RECT pRect;\n"
-    "BOOL bNode;\n"
-    "BOOL nRoomActive;\n"
-    "int nIndex;\n"
-    "struct D2RoomCoordListStrc *pNext;\n"
-    "};\n"
     "#pragma pack(push, 1)\n"
     "struct D2RoomStrc {\n"
     "struct D2RoomStrc **ppRoomList;\n"
@@ -58014,9 +57998,6 @@ static const char kPart10[] =
     "uint16_t nStringId;\n"
     "int nTextWidth;\n"
     "};\n"
-    ""
-    ;
-static const char kPart11[] =
     "struct D2StatInfoStrc {\n"
     "struct D2StatStrc *pStatInfo;\n"
     "short wStatCount;\n"
@@ -58030,6 +58011,9 @@ static const char kPart11[] =
     "struct D2StatKeyStrc sKey;\n"
     "int32_t nPackedStatId;\n"
     "};\n"
+    ""
+    ;
+static const char kPart11[] =
     "struct __attribute__((packed)) D2StatListStrc {\n"
     "struct D2PoolManagerStrc *pMemory;\n"
     "struct D2UnitStrc *pUnitAttached;\n"
@@ -60270,9 +60254,6 @@ static const char kPart11[] =
     "int nCollisionPattern;\n"
     "int nAuraEventIdx;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "union SKILLDESC_DrawSkillDmgProgressive_Slotmc {\n"
     "struct D2SkillDescTxt *pSkillDescTxt;\n"
     "int32_t nElemColorIdx;\n"
@@ -60282,6 +60263,9 @@ static const char kPart12[] =
     "int16_t *pnCltPrgFunc;\n"
     "int32_t nMissileX;\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct SMemBlockDetailsStrc {\n"
     "DWORD dwSize;\n"
     "void *pBlock;\n"
@@ -60911,7 +60895,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1368;
+static const int kRecords = 1367;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;
