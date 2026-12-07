@@ -1244,26 +1244,20 @@ static BOOL __stdcall SCMD_ShouldSendPetLifeUpdate(D2UnitStrc * pRecipient, D2Un
     if (pOwner != pRecipient) {
       return 0;
     }
-    if (!pPet) {
-      return 0;
-    }
-    if (pPet->eUnitType != UNIT_MONSTER) {
-      return 0;
-    }
-
-    D2UnitDataMonsterStrc* pDVar1 = pPet->pUnitData.pUnitDataMonster;
-    if (!pDVar1) {
-      return 0;
-    }
-    if (!&pDVar1->nOwnerGUID) {
-      return 0;
-    }
-    if (pDVar1->nNecroPetGUID == nLifePercent) {
+    D2UnitDataMonsterStrc* pMonsterData = GetTypeInline(pPet) == UNIT_MONSTER ? pPet->pUnitData.pUnitDataMonster : nullptr;
+    if (!pMonsterData) {
       return 0;
     }
 
-    BOOL BVar2 = SCMD_ShouldSendLifeUpdate((D2PartyDataStrc*)&pDVar1->nOwnerGUID, nLifePercent);
-    return BVar2;
+    D2PartyDataStrc* pLifeState = (D2PartyDataStrc*)&pMonsterData->nOwnerGUID;
+    if (!pLifeState) {
+      return 0;
+    }
+    if (pLifeState->nLifePercent == nLifePercent) {
+      return 0;
+    }
+
+    return SCMD_ShouldSendLifeUpdate(pLifeState, nLifePercent);
 }
 
 // Ensures a D2PartyDataStrc entry exists in pUnit2's player-data party list for the unit identified by pUnit, then checks whether the position/life snapshot has changed enough to warrant a network update. Both units must share the same party ID. Allocates a new node from the server memory pool if one is not found. Returns 1 if a state update should be broadcast (area changed, or life delta &gt;8 accumulated 6+ times), 0 otherwise.
