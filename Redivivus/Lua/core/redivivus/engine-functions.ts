@@ -1394,7 +1394,7 @@ export interface NS_D2Client_Engine_Gfx<T extends Tier> {
     readonly "D2GFX_DrawSolidRectExBySize": EngineFunction<(this: void, nStartX: number, nStartY: number, nSizeX: number, nSizeY: number, nColor: number, nDrawMode: number) => void>;
     readonly "DRAW_UNIT_States": EngineFunction<(this: void, pUnit: U<T> | undefined, nBlendMode: number, bSecondPass: number, nScreenX: number, nScreenY: number, bRaiseY: number) => void>;
     readonly "DRAW_UNIT_States_HaltTail": EngineFunction<(this: void, nLine: number) => void>;
-    readonly "DRAW_WORLD_Unit_1": EngineFunction<(this: void, pUnit: U<T> | undefined, nGamma: number, bIsSelected: number, nScreenY: number, pPalShift: number, bDrawStates: number) => number>;
+    readonly "DRAW_WORLD_Unit_1": EngineFunction<(this: void, pUnit: U<T> | undefined, nGamma: number, nX: number, nY: number, pPalShift: number, bDrawStates: number) => number>;
     readonly "DrawItemGfx": EngineFunction<(this: void, pUnit: U<T> | undefined, nX: number, nY: number) => number>;
     readonly "DrawUnitShadows": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "FreeGfxInfo": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
@@ -1414,7 +1414,7 @@ export interface NS_D2Client_Engine_Gfx<T extends Tier> {
     readonly "GFX_ClearPlayerGfxComponents": RefusedFunction;
     readonly "GFX_DrawOverlayOnUnit": EngineFunction<(this: void, pUnit: U<T> | undefined, nOverlayId: number, nScreenX: number, nScreenY: number) => void>;
     readonly "GFX_DrawUnitColoredShape": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
-    readonly "GFX_DrawUnitComponents": EngineFunction<(this: void, nWorldX: number, nLightColor: number, bTransparent: number, bDrawStates: number, nWorldY: number, pUnit: U<T> | undefined) => P<T, "D2GfxInfoUnkStrc"> | undefined>;
+    readonly "GFX_DrawUnitComponents": EngineFunction<(this: void, nWorldX: number, nLightColor: number, bTransparent: number, bDrawStates: number, nWorldY: number, pUnit: U<T> | undefined) => number>;
     readonly "GFX_DrawUnitSelectionShape": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "GFX_DrawUnitShadow": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "GFX_EnsureUnitCofLoaded": EngineFunction<(this: void, pUnit: U<T> | undefined, nWeaponClass: number, nAnimMode: number) => P<T, "D2GfxInfoUnkStrc"> | undefined>;
@@ -2825,7 +2825,7 @@ export interface NS_D2Client_UI<T extends Tier> {
     readonly "Constructor": EngineFunction<(this: void, pThis: P<T, "UIWidget"> | undefined) => P<T, "UIWidget"> | undefined>;
 }
 export interface NS_D2Client_UI_Automap<T extends Tier> {
-    readonly "AUTOMAP_AddCellByCoords": EngineFunction<(this: void, nCellNo: number, nPixelX: number, nPixelY: number, pAutomapCell1: P<T, "D2AutomapCellStrc"> | undefined, pAutomapCell2: P<T, "D2AutomapCellStrc"> | undefined) => void>;
+    readonly "AUTOMAP_AddCellByCoords": EngineFunction<(this: void, nCellNo: number, nPixelX: number, nPixelY: number, ppTree: P<T, "D2AutomapCellStrc"> | undefined, fSaved: number) => void>;
     readonly "AUTOMAP_AddCellForUnit": EngineFunction<(this: void, nCellNo: number, pAutomapCell: P<T, "D2AutomapCellStrc"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "AUTOMAP_AddLayer": EngineFunction<(this: void, nLayer: number) => P<T, "D2AutomapLayerStrc"> | undefined>;
     readonly "AUTOMAP_AllocCell": EngineFunction<(this: void) => P<T, "D2AutomapCellStrc"> | undefined>;
@@ -3962,7 +3962,7 @@ export interface NS_D2Client_UI_Text<T extends Tier> {
     readonly "TEXT_DrawQuestScrollAnimation": EngineFunction<(this: void, bDraw: number) => void>;
     readonly "TEXT_DrawQuestScrollUI": EngineFunction<(this: void) => void>;
     readonly "TEXT_DrawScrollBackground": EngineFunction<(this: void) => void>;
-    readonly "TEXT_DrawScrollingTextBox": EngineFunction<(this: void, ppwszText: P<T, "D2TextBoxStrc"> | undefined) => number>;
+    readonly "TEXT_DrawScrollingTextBox": EngineFunction<(this: void, pTextBox: P<T, "D2TextBoxStrc"> | undefined) => number>;
     readonly "TEXT_DrawTextBoxAtPosition": EngineFunction<(this: void, pTextBox: P<T, "D2TextBoxStrc"> | undefined, nScreenX: number, nScreenY: number) => void>;
     readonly "TEXT_DrawTextBoxWithBorderCheck": EngineFunction<(this: void, pTextBox: P<T, "D2TextBoxStrc"> | undefined, pnPosition: P<T, "int"> | undefined) => number>;
     readonly "TEXT_DrawUnitOverheadText": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, pUnit: U<T> | undefined, pHoverText: P<T, "D2HoverTextStrc"> | undefined, pScreenPos: P<T, "int"> | undefined) => void>;
