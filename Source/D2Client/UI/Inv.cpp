@@ -5760,57 +5760,35 @@ static void INV_DrawHirelingEquippedItems(D2UnitStrc * pMercUnit) {
 }
 
 // 1.14d mac: 000ba2b4
-D2UnitStrc * Unreferenced_0048b640() {
-    int32_t iVar2 = GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0);
-    if (iVar2 != -1) {
-      D2UnitStrc* pDVar1;
-      pDVar1 = UNIT::CUnit::UNITS_FindClientSideUnit(iVar2, UNIT_MONSTER);
-      if (pDVar1) {
-        return pDVar1;
-      }
+D2_INLINE D2UnitStrc * Unreferenced_0048b640() {
+    uint32_t nMercGuid = GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0);
+    if (nMercGuid == 0xffffffff) {
+      ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
+      return nullptr;
     }
 
-    ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
-    return nullptr;
+    D2UnitStrc* pMercUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nMercGuid, UNIT_MONSTER);
+    if (!pMercUnit) {
+      ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
+      return nullptr;
+    }
+
+    return pMercUnit;
 }
 
 // 1.14d mac: 000bb6a4
 void __stdcall INV_HandleMercInvLeftDown(D2UIMouseMsgStrc * pMsg) {
-    int nScreenBottom;
-    int nMouseX;
-    int nMouseY;
-    int nCurMouseX;
-    int nCurMouseY;
-    int nScreenHalfWidth;
-    int32_t nMercGuid = GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0);
-    if (nMercGuid == -1) {
-      ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
-      return;
-    }
-
-    D2UnitStrc* pUnit;
-    pUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nMercGuid, UNIT_MONSTER);
+    D2UnitStrc* pUnit = Unreferenced_0048b640();
     if (!pUnit) {
-      ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
       return;
     }
 
     pMsg->bHandled = 0;
-    nScreenBottom = ScreenSizeY - 0x31;
-    nScreenHalfWidth = ui::ScreenSizeX / 2;
-    nMouseX = Cursor::GetMouseX();
-    nMouseY = Cursor::GetMouseY();
-    if (!(nMouseX >= 0 && nMouseX <= nScreenHalfWidth && nMouseY >= 0 && nMouseY <= nScreenBottom)) {
+    if (!INV_IsMouseInRectLTRB(0, 0, ui::ScreenSizeX / 2, ScreenSizeY - 0x31)) {
       return;
     }
 
-    nMouseY = gnPanelOffsetY - 0x3f + ScreenSizeY;
-    nScreenBottom = gnPanelOffsetX + 0x130;
-    nScreenHalfWidth = gnPanelOffsetY - 0x5f + ScreenSizeY;
-    nMouseX = gnPanelOffsetX + 0x110;
-    nCurMouseX = Cursor::GetMouseX();
-    nCurMouseY = Cursor::GetMouseY();
-    if (nCurMouseX >= nMouseX && nCurMouseX <= nScreenBottom && nCurMouseY >= nScreenHalfWidth && nCurMouseY <= nMouseY) {
+    if (INV_IsMouseInRectLTRB(gnPanelOffsetX + 0x110, gnPanelOffsetY - 0x5f + ScreenSizeY, gnPanelOffsetX + 0x130, gnPanelOffsetY - 0x3f + ScreenSizeY)) {
       gnInvMercBodySlot2 = 1;
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
@@ -5822,21 +5800,13 @@ void __stdcall INV_HandleMercInvLeftDown(D2UIMouseMsgStrc * pMsg) {
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
-    return;
 }
 
 // Handles left-click events in mercenary inventory UI. Checks for close button click, then iterates through mercenary equipment slots to handle item equipping/unequipping. Validates item compatibility with mercenary, removes items client-side, sends 0x61 packet to server, and plays appropriate success/failure sounds.
 // 1.14d mac: 000bb7c9
 void __stdcall INV_HandleMercInvLeftClick(D2UIMouseMsgStrc * pMsg) {
-    int32_t nMercGuid = GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0);
-    if (nMercGuid == -1) {
-      ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
-      return;
-    }
-
-    D2UnitStrc* pMercUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nMercGuid, UNIT_MONSTER);
+    D2UnitStrc* pMercUnit = Unreferenced_0048b640();
     if (!pMercUnit) {
-      ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
       return;
     }
 
@@ -5896,25 +5866,13 @@ void __stdcall INV_HandleMercInvLeftClick(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000bbafe
 void __stdcall INV_HandleMercInvMouseMove(D2UIMouseMsgStrc * pMsg) {
-    int32_t nMercGuid = GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0);
-    if (nMercGuid == -1) {
-      ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
-      return;
-    }
-
-    D2UnitStrc* pUnit;
-    pUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nMercGuid, UNIT_MONSTER);
+    D2UnitStrc* pUnit = Unreferenced_0048b640();
     if (!pUnit) {
-      ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
       return;
     }
 
     pMsg->bHandled = 0;
-    int nScreenBottom = ScreenSizeY - 0x31;
-    int nScreenHalfWidth = ui::ScreenSizeX / 2;
-    int nMouseX = Cursor::GetMouseX();
-    int nMouseY = Cursor::GetMouseY();
-    if (nMouseX < 0 || nMouseX > nScreenHalfWidth || nMouseY < 0 || nMouseY > nScreenBottom) {
+    if (!INV_IsMouseInRectLTRB(0, 0, ui::ScreenSizeX / 2, ScreenSizeY - 0x31)) {
       return;
     }
 
@@ -9332,15 +9290,8 @@ void __stdcall DrawMercInventory() {
       return;
     }
 
-    uint32_t nMercGuid = GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0);
-    if (nMercGuid == 0xffffffff) {
-      ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
-      return;
-    }
-
-    D2UnitStrc* pMercUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nMercGuid, UNIT_MONSTER);
+    D2UnitStrc* pMercUnit = Unreferenced_0048b640();
     if (!pMercUnit) {
-      ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
       return;
     }
 
