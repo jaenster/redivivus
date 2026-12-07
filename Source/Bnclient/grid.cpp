@@ -38,8 +38,8 @@ struct D2BnEncodedTrailerStrc {
 
 // 1.14d mac: 0005b050
 void __thiscall NET_SID_CLIENT_EncodeCDKeyHash(char * pThis, int32_t nSeed) {
-    uint32_t aRandom[0x70 / sizeof(uint32_t)];
-    uint32_t aBlock[0x40 / sizeof(uint32_t)];
+    uint8_t aRandom[0x70];
+    uint8_t aBlock[0x40];
     uint8_t aDigest[20];
     if (!pThis) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e);
@@ -47,7 +47,7 @@ void __thiscall NET_SID_CLIENT_EncodeCDKeyHash(char * pThis, int32_t nSeed) {
     }
 
     srand(0x4fa7);
-    uint8_t* pRandom = (uint8_t*)aRandom;
+    uint8_t* pRandom = aRandom;
     int nCount = sizeof(aRandom);
     while (nCount--) {
       *pRandom++ = (uint8_t)rand();
@@ -60,21 +60,21 @@ void __thiscall NET_SID_CLIENT_EncodeCDKeyHash(char * pThis, int32_t nSeed) {
         nKeyIdx = 0;
       }
 
-      ((uint8_t*)aBlock)[i] = pThis[nKeyIdx];
+      aBlock[i] = pThis[nKeyIdx];
       ++nKeyIdx;
     }
 
     NET_SID_CLIENT_InitSHAContext(0);
-    NET_SID_CLIENT_SHA1Compress(0, aBlock, (uint32_t*)aDigest);
+    NET_SID_CLIENT_SHA1Compress(0, (uint32_t*)aBlock, (uint32_t*)aDigest);
     NET_SID_CLIENT_ClearSHAContexts();
     for (uint32_t i = 0; i < sizeof(aRandom); ++i) {
-      ((uint8_t*)aRandom)[i] ^= aDigest[i % sizeof(aDigest)];
+      aRandom[i] ^= aDigest[i % sizeof(aDigest)];
     }
 
     for (int i = 0; i < 3; ++i) {
-      NET_SID_CLIENT_SetupIDEAKey(i, nSeed, &aRandom[i * 4]);
+      NET_SID_CLIENT_SetupIDEAKey(i, nSeed, (uint32_t*)&aRandom[i * 16]);
       NET_SID_CLIENT_InitSHAContext(i);
-      NET_SID_CLIENT_SHA1Compress(i, &aRandom[0x30 / sizeof(uint32_t)], nullptr);
+      NET_SID_CLIENT_SHA1Compress(i, (uint32_t*)&aRandom[0x30], nullptr);
     }
 }
 

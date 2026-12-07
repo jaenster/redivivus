@@ -158,7 +158,7 @@ D2SpeechBankStrc gaNpcSpeechData_725498[12] = {
         /* .nPlayerClass = */ 0x7
     }
 }; D2_GLOBAL_GUARD(gaNpcSpeechData_725498, "gaNpcSpeechData_725498");
-static int D2NPCSpeechCount = 0x2e; D2_STATIC_GUARD(D2NPCSpeechCount, "D2NPCSpeechCount");
+int D2NPCSpeechCount = 0x2e; D2_GLOBAL_GUARD(D2NPCSpeechCount, "D2NPCSpeechCount");
 // also labelled: gaWaypointActEntryTable
 D2SpeechBankStrc gaNpcSpeechBank_725550[11] = {
     {
@@ -3943,27 +3943,6 @@ static int NPCMENU_CalculateDialogPosition(POINT * pPoint) {
       }
 
       return 1;
-    }
-
-    return 0;
-}
-
-BOOL __stdcall CheckSpeachVersusInteractedUnit() {
-    int nSpeechIdx = 0;
-    BOOL bFound = FALSE;
-    while (nSpeechIdx < D2NPCSpeechCount) {
-      if (bFound) {
-        break;
-      }
-      if (D2NPCSpeech[nSpeechIdx].nNpcID == gNpcMenuState.nCurrentInteractedNpcClassId) {
-        bFound = TRUE;
-      } else {
-        nSpeechIdx++;
-      }
-    }
-
-    if (bFound == TRUE) {
-      return nSpeechIdx;
     }
 
     return 0;

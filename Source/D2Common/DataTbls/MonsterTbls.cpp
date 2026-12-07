@@ -972,10 +972,12 @@ static int32_t __stdcall TC_ParseTreasureClassEntry(D2ParsedTreasureClassStrc * 
       ++szItem;
     }
 
-    for (char* pChar = szItem; *pChar; ++pChar) {
+    char* pChar = szItem;
+    while (*pChar) {
       if (*pChar == '\"') {
         *pChar = '\0';
       }
+      ++pChar;
     }
 
     char* pCursor = strchr(szItem, ',');
