@@ -716,14 +716,6 @@ static uint32_t TILECMP_CopyTileNodes(uint8_t * pDstBuf, D2TileLibraryEntryStrc 
 
 // @sourcefile .\SRC\Tilecmp.cpp
 void __thiscall TILECMP_DeserializeAndFixup(int32_t pThis, D2TileLibraryHeaderStrc * pTileSetData, void * * ppDstBuffer, size_t * pSizeOut) {
-    D2TileLibraryEntryStrc* pDVar1;
-    void* nErrAddress;
-    uint32_t nCalcSize;
-    int nSrcTileSetOffset;
-    void* pDstTileSetArray;
-    uint8_t* pWriteCursor;
-    int* pDstTileSetEntry;
-    int nSizeOut;
     if (!pTileSetData) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d9);
       exit(-1);
@@ -743,46 +735,44 @@ void __thiscall TILECMP_DeserializeAndFixup(int32_t pThis, D2TileLibraryHeaderSt
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
       exit(-1);
 #elif D2_ARCH_X86
-      nCalcSize = TILECMP_CalculateCacheSize(pTileSetData);
-      if (!nCalcSize) {
+      size_t nSize = TILECMP_CalculateCacheSize(pTileSetData);
+      if (!nSize) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e0);
         exit(-1);
-      } else {
-        nErrAddress = D2_ALLOC_AT(nCalcSize, ".\\SRC\\Tilecmp.cpp", 0x2e3);
-        if (!nErrAddress) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e4);
-          exit(-1);
-        }
-
-        memset(nErrAddress, 0, nCalcSize);
-        *ppDstBuffer = nErrAddress;
-        *pSizeOut = nCalcSize;
-        memcpy(nErrAddress, pTileSetData, 0x114);
-        nCalcSize = pTileSetData->nTiles * 0x60;
-        pDstTileSetArray = (void*)((char*)nErrAddress + 0x114);
-        memcpy(pDstTileSetArray, pTileSetData->pTiles, nCalcSize);
-        *(int*)((char*)nErrAddress + 0x110) = (int)((intptr_t)pDstTileSetArray - (intptr_t)nErrAddress);
-        pWriteCursor = (uint8_t*)((char*)pDstTileSetArray + nCalcSize);
-        nSizeOut = 0x0;
-        if (pTileSetData->nTiles > 0) {
-          pDstTileSetEntry = (int*)((char*)nErrAddress + 0x15c);
-          do {
-            pDVar1 = pTileSetData->pTiles;
-            pDstTileSetEntry[3] = 0;
-            nCalcSize = TILECMP_CopyTileNodes(pWriteCursor, (D2TileLibraryEntryStrc*)(-0x48 - (intptr_t)pDstTileSetArray + (intptr_t)pDstTileSetEntry + (char*)pDVar1));
-            nSrcTileSetOffset = (int)((intptr_t)pWriteCursor - (intptr_t)nErrAddress); // steer-ok: generated form, kept as emitted
-            pDstTileSetEntry[1] = nCalcSize;
-            pWriteCursor += nCalcSize;
-            *pDstTileSetEntry = nSrcTileSetOffset;
-            nSizeOut++;
-            pDstTileSetEntry += 0x18;
-          } while (nSizeOut < pTileSetData->nTiles);
-        }
-
-        pTileSetData->dwFlags |= 2;
-        ((D2TileLibraryHeaderStrc*)nErrAddress)->dwFlags |= 6;
-        return;
       }
+
+      uint8_t* pCursor = (uint8_t*)D2_ALLOC_AT(nSize, ".\\SRC\\Tilecmp.cpp", 0x2e3);
+      if (!pCursor) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e4);
+        exit(-1);
+      }
+
+      memset(pCursor, 0, nSize);
+      *ppDstBuffer = pCursor;
+      *pSizeOut = nSize;
+      // The header, then the tile records, then each tile's subtiles and pixel data, with every pointer
+      // stored as an offset from the start of the block.
+      uint8_t* pBase = pCursor;
+      nSize = sizeof(D2TileLibraryHeaderStrc);
+      memcpy(pCursor, pTileSetData, nSize);
+      D2TileLibraryHeaderStrc* pDstHeader = (D2TileLibraryHeaderStrc*)pCursor;
+      pCursor += nSize;
+      nSize = pTileSetData->nTiles * sizeof(D2TileLibraryEntryStrc);
+      memcpy(pCursor, pTileSetData->pTiles, nSize);
+      pDstHeader->pTiles = (D2TileLibraryEntryStrc*)(pCursor - pBase);
+      D2TileLibraryEntryStrc* pDstTiles = (D2TileLibraryEntryStrc*)pCursor;
+      pCursor += nSize;
+      for (int i = 0; i < pTileSetData->nTiles; i++) {
+        D2TileLibraryEntryStrc* pSrcTile = &pTileSetData->pTiles[i];
+        pDstTiles[i].pSubTiles = nullptr;
+        uint32_t nBlockSize = TILECMP_CopyTileNodes(pCursor, pSrcTile);
+        pDstTiles[i].dwBlockDataOffset = pCursor - pBase;
+        pDstTiles[i].nBlockDataSize = nBlockSize;
+        pCursor += nBlockSize;
+      }
+
+      pTileSetData->dwFlags |= 2;
+      pDstHeader->dwFlags |= 6;
 #endif
     }
 }
