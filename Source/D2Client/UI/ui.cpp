@@ -3411,10 +3411,13 @@ static void __stdcall UI_ShowMonsterNameBar(int32_t bStoreMode, D2UnitStrc * pUn
     }
 
     int32_t nHpBarValue = UI_GetMonsterHpBarValue(pUnit);
-    int nScreenX = nHealthBarScreenX;
-    int nScreenY = gnMercenaryHealthBarScreenY - 0x48;
-    uint16_t* pwszMonsterName = UNIT::CUnit::GetName(pUnit);
+    int nScreenX;
+    int nScreenY;
+    uint16_t* pwszMonsterName;
     if (bStoreMode) {
+      nScreenY = gnMercenaryHealthBarScreenY - 0x48;
+      nScreenX = nHealthBarScreenX;
+      pwszMonsterName = UNIT::CUnit::GetName(pUnit);
       UNICODE_007a2c80[0] = L'\0';
       if (pwszMonsterName) {
         D2Lang::Unicode::UNISYS::STRING_CopyWideString(UNICODE_007a2c80, pwszMonsterName);
@@ -3424,6 +3427,9 @@ static void __stdcall UI_ShowMonsterNameBar(int32_t bStoreMode, D2UnitStrc * pUn
         return;
       }
     } else {
+      nScreenY = gnMercenaryHealthBarScreenY - 0x48;
+      nScreenX = nHealthBarScreenX;
+      pwszMonsterName = UNIT::CUnit::GetName(pUnit);
       D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField(pwszMonsterName, nScreenX, nScreenY, 0, 1, nHpBarValue);
     }
 }
