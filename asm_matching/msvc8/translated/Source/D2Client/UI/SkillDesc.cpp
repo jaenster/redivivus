@@ -674,7 +674,6 @@ static BOOL __stdcall SKILLDESC_FormatSignedValue(int32_t nSignedValue, uint16_t
 
 // 1.14d mac: 000e1749
 static BOOL __stdcall SKILLDESC_FormatDecimalWithStrings(uint16_t nPrefixLabelId, uint16_t nSuffixLabelId, int32_t nDivisor, uint32_t nRawValue, uint16_t * wszText, int32_t bPrefixSign) {
-    uint16_t* pWszLabel;
     uint16_t wszNumBuf[32];
     int iFill = 0;
     while (iFill < 32) {
@@ -691,23 +690,19 @@ static BOOL __stdcall SKILLDESC_FormatDecimalWithStrings(uint16_t nPrefixLabelId
     int nIntPart = (int)nRawValue / 256;
     SKILLDESC_FormatIntOrDecimal(wszNumBuf, bPrefixSign, nIntPart, nFracPart);
     if (nPrefixLabelId != 0x1506) {
-      pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nPrefixLabelId);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pWszLabel);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(nPrefixLabelId));
     }
 
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszNumBuf);
     if (nSuffixLabelId != 0x1506) {
-      pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nSuffixLabelId);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pWszLabel);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(nSuffixLabelId));
     }
 
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pWszLabel);
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
     return 1;
 }
 
 static BOOL __stdcall SKILLDESC_FormatDecimalWithLabel(int32_t nDecimalPart, uint16_t nLabelId, int32_t nIntPart, int32_t bPrefixSign, uint16_t * wszText) {
-    uint16_t* pWszLabel;
     uint16_t wszNumBuf[32];
     int iFill = 0;
     while (iFill < 32) {
@@ -720,11 +715,9 @@ static BOOL __stdcall SKILLDESC_FormatDecimalWithLabel(int32_t nDecimalPart, uin
     }
 
     SKILLDESC_FormatIntOrDecimal(wszNumBuf, bPrefixSign, nIntPart, nDecimalPart);
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nLabelId);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pWszLabel);
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(nLabelId));
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszNumBuf);
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pWszLabel);
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
     return 1;
 }
 
