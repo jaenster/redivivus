@@ -4,120 +4,120 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3129 = &SetPartyColors; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3130 = &SetRedToBlack; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3131 = &UI_DrawPartyPanelBackground; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3132 = &UI_DrawPartyMemberSeparatorBar; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3133 = &UI_DrawPartyButtonFrame; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3134 = &FreeAllUiParty; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3135 = &UI_InitializePartyButtonStruct; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3136 = &SetupPartyButtons; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3137 = &AllocUiPartyFromRoster; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3138 = &Unreferenced_0049a2a0; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3139 = &UI_DrawPartyMemberName; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3140 = &UI_DrawPartyMemberClass; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3141 = &UI_DrawPartyButtonLabelText; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3142 = &UI_DrawPartyLeaveButton; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3143 = &UI_DrawPlayerNameInParty; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3144 = &ResetPartyUi; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3145 = &UI_DrawPartyButtons; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3146 = &UI_DrawPartyMemberLevelName; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3147 = &UI_DrawPartyAcceptButton; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3148 = &SetEachPlayerRosterGlobalPartyId; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3149 = &UI_CheckMouseInRectangle; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3150 = &UI_CalculateCenteredTextXPosition; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3151 = &ShowToolTipOnPartyButtons; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3152 = &DRAW_UI_PartyWindow_II; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3153 = &UI_DrawPartyButtonTextWithTooltip; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3154 = &ROSTER_DrawPlayerTooltip; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3155 = &UI_HandlePartyButtonTooltips; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3156 = &ClickParty_II; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3157 = &UI_HandlePartyButtonClick; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3158 = &UI_ShowPartyButtonPressed; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3159 = &INPUT_PartyScreenLeftClick; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3160 = &INPUT_PartyScreenMouseUp; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3161 = &LoadPartyDC6; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3162 = &FreePartyDC6; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3163 = &UI_DrawPartyMemberLevel; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3164 = &UI_DrawPartyMembers; }
-namespace D2Client::UI::Party { constexpr auto d2lua_ov_3165 = &DRAW_UI_PartyWindow; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3191 = &SetPartyColors; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3192 = &SetRedToBlack; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3193 = &UI_DrawPartyPanelBackground; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3194 = &UI_DrawPartyMemberSeparatorBar; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3195 = &UI_DrawPartyButtonFrame; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3196 = &FreeAllUiParty; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3197 = &UI_InitializePartyButtonStruct; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3198 = &SetupPartyButtons; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3199 = &AllocUiPartyFromRoster; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3200 = &Unreferenced_0049a2a0; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3201 = &UI_DrawPartyMemberName; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3202 = &UI_DrawPartyMemberClass; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3203 = &UI_DrawPartyButtonLabelText; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3204 = &UI_DrawPartyLeaveButton; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3205 = &UI_DrawPlayerNameInParty; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3206 = &ResetPartyUi; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3207 = &UI_DrawPartyButtons; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3208 = &UI_DrawPartyMemberLevelName; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3209 = &UI_DrawPartyAcceptButton; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3210 = &SetEachPlayerRosterGlobalPartyId; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3211 = &UI_CheckMouseInRectangle; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3212 = &UI_CalculateCenteredTextXPosition; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3213 = &ShowToolTipOnPartyButtons; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3214 = &DRAW_UI_PartyWindow_II; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3215 = &UI_DrawPartyButtonTextWithTooltip; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3216 = &ROSTER_DrawPlayerTooltip; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3217 = &UI_HandlePartyButtonTooltips; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3218 = &ClickParty_II; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3219 = &UI_HandlePartyButtonClick; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3220 = &UI_ShowPartyButtonPressed; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3221 = &INPUT_PartyScreenLeftClick; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3222 = &INPUT_PartyScreenMouseUp; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3223 = &LoadPartyDC6; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3224 = &FreePartyDC6; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3225 = &UI_DrawPartyMemberLevel; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3226 = &UI_DrawPartyMembers; }
+namespace D2Client::UI::Party { constexpr auto d2lua_ov_3227 = &DRAW_UI_PartyWindow; }
 
-D2LUA_OV_CHECK("D2Client.UI.Party.SetPartyColors", ::D2Client::UI::Party::d2lua_ov_3129, "v");
-D2LUA_OV_CHECK("D2Client.UI.Party.SetRedToBlack", ::D2Client::UI::Party::d2lua_ov_3130, "v");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyPanelBackground", ::D2Client::UI::Party::d2lua_ov_3131, "v");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyMemberSeparatorBar", ::D2Client::UI::Party::d2lua_ov_3132, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyButtonFrame", ::D2Client::UI::Party::d2lua_ov_3133, "vpnnn");
-D2LUA_OV_CHECK("D2Client.UI.Party.FreeAllUiParty", ::D2Client::UI::Party::d2lua_ov_3134, "v");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_InitializePartyButtonStruct", ::D2Client::UI::Party::d2lua_ov_3135, "vnnnnnnnp");
-D2LUA_OV_CHECK("D2Client.UI.Party.SetupPartyButtons", ::D2Client::UI::Party::d2lua_ov_3136, "vppn");
-D2LUA_OV_CHECK("D2Client.UI.Party.AllocUiPartyFromRoster", ::D2Client::UI::Party::d2lua_ov_3137, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.Party.Unreferenced_0049a2a0", ::D2Client::UI::Party::d2lua_ov_3138, "n");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyMemberName", ::D2Client::UI::Party::d2lua_ov_3139, "vpnnn");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyMemberClass", ::D2Client::UI::Party::d2lua_ov_3140, "vnnn");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyButtonLabelText", ::D2Client::UI::Party::d2lua_ov_3141, "vnnnn");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyLeaveButton", ::D2Client::UI::Party::d2lua_ov_3142, "v");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPlayerNameInParty", ::D2Client::UI::Party::d2lua_ov_3143, "v");
-D2LUA_OV_CHECK("D2Client.UI.Party.ResetPartyUi", ::D2Client::UI::Party::d2lua_ov_3144, "v");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyButtons", ::D2Client::UI::Party::d2lua_ov_3145, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyMemberLevelName", ::D2Client::UI::Party::d2lua_ov_3146, "vpnn");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyAcceptButton", ::D2Client::UI::Party::d2lua_ov_3147, "v");
-D2LUA_OV_CHECK("D2Client.UI.Party.SetEachPlayerRosterGlobalPartyId", ::D2Client::UI::Party::d2lua_ov_3148, "v");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_CheckMouseInRectangle", ::D2Client::UI::Party::d2lua_ov_3149, "nnnnn");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_CalculateCenteredTextXPosition", ::D2Client::UI::Party::d2lua_ov_3150, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Party.ShowToolTipOnPartyButtons", ::D2Client::UI::Party::d2lua_ov_3151, "vnnnn");
-D2LUA_OV_CHECK("D2Client.UI.Party.DRAW_UI_PartyWindow_II", ::D2Client::UI::Party::d2lua_ov_3152, "v");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyButtonTextWithTooltip", ::D2Client::UI::Party::d2lua_ov_3153, "vnnnnnnn");
-D2LUA_OV_CHECK("D2Client.UI.Party.ROSTER_DrawPlayerTooltip", ::D2Client::UI::Party::d2lua_ov_3154, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_HandlePartyButtonTooltips", ::D2Client::UI::Party::d2lua_ov_3155, "v");
-D2LUA_OV_CHECK("D2Client.UI.Party.ClickParty_II", ::D2Client::UI::Party::d2lua_ov_3156, "npn");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_HandlePartyButtonClick", ::D2Client::UI::Party::d2lua_ov_3157, "vppn");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_ShowPartyButtonPressed", ::D2Client::UI::Party::d2lua_ov_3158, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.Party.INPUT_PartyScreenLeftClick", ::D2Client::UI::Party::d2lua_ov_3159, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Party.INPUT_PartyScreenMouseUp", ::D2Client::UI::Party::d2lua_ov_3160, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Party.LoadPartyDC6", ::D2Client::UI::Party::d2lua_ov_3161, "v");
-D2LUA_OV_CHECK("D2Client.UI.Party.FreePartyDC6", ::D2Client::UI::Party::d2lua_ov_3162, "v");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyMemberLevel", ::D2Client::UI::Party::d2lua_ov_3163, "vnnn");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyMembers", ::D2Client::UI::Party::d2lua_ov_3164, "v");
-D2LUA_OV_CHECK("D2Client.UI.Party.DRAW_UI_PartyWindow", ::D2Client::UI::Party::d2lua_ov_3165, "v");
+D2LUA_OV_CHECK("D2Client.UI.Party.SetPartyColors", ::D2Client::UI::Party::d2lua_ov_3191, "v");
+D2LUA_OV_CHECK("D2Client.UI.Party.SetRedToBlack", ::D2Client::UI::Party::d2lua_ov_3192, "v");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyPanelBackground", ::D2Client::UI::Party::d2lua_ov_3193, "v");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyMemberSeparatorBar", ::D2Client::UI::Party::d2lua_ov_3194, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyButtonFrame", ::D2Client::UI::Party::d2lua_ov_3195, "vpnnn");
+D2LUA_OV_CHECK("D2Client.UI.Party.FreeAllUiParty", ::D2Client::UI::Party::d2lua_ov_3196, "v");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_InitializePartyButtonStruct", ::D2Client::UI::Party::d2lua_ov_3197, "vnnnnnnnp");
+D2LUA_OV_CHECK("D2Client.UI.Party.SetupPartyButtons", ::D2Client::UI::Party::d2lua_ov_3198, "vppn");
+D2LUA_OV_CHECK("D2Client.UI.Party.AllocUiPartyFromRoster", ::D2Client::UI::Party::d2lua_ov_3199, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Party.Unreferenced_0049a2a0", ::D2Client::UI::Party::d2lua_ov_3200, "n");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyMemberName", ::D2Client::UI::Party::d2lua_ov_3201, "vpnnn");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyMemberClass", ::D2Client::UI::Party::d2lua_ov_3202, "vnnn");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyButtonLabelText", ::D2Client::UI::Party::d2lua_ov_3203, "vnnnn");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyLeaveButton", ::D2Client::UI::Party::d2lua_ov_3204, "v");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPlayerNameInParty", ::D2Client::UI::Party::d2lua_ov_3205, "v");
+D2LUA_OV_CHECK("D2Client.UI.Party.ResetPartyUi", ::D2Client::UI::Party::d2lua_ov_3206, "v");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyButtons", ::D2Client::UI::Party::d2lua_ov_3207, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyMemberLevelName", ::D2Client::UI::Party::d2lua_ov_3208, "vpnn");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyAcceptButton", ::D2Client::UI::Party::d2lua_ov_3209, "v");
+D2LUA_OV_CHECK("D2Client.UI.Party.SetEachPlayerRosterGlobalPartyId", ::D2Client::UI::Party::d2lua_ov_3210, "v");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_CheckMouseInRectangle", ::D2Client::UI::Party::d2lua_ov_3211, "nnnnn");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_CalculateCenteredTextXPosition", ::D2Client::UI::Party::d2lua_ov_3212, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Party.ShowToolTipOnPartyButtons", ::D2Client::UI::Party::d2lua_ov_3213, "vnnnn");
+D2LUA_OV_CHECK("D2Client.UI.Party.DRAW_UI_PartyWindow_II", ::D2Client::UI::Party::d2lua_ov_3214, "v");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyButtonTextWithTooltip", ::D2Client::UI::Party::d2lua_ov_3215, "vnnnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.Party.ROSTER_DrawPlayerTooltip", ::D2Client::UI::Party::d2lua_ov_3216, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_HandlePartyButtonTooltips", ::D2Client::UI::Party::d2lua_ov_3217, "v");
+D2LUA_OV_CHECK("D2Client.UI.Party.ClickParty_II", ::D2Client::UI::Party::d2lua_ov_3218, "npn");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_HandlePartyButtonClick", ::D2Client::UI::Party::d2lua_ov_3219, "vppn");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_ShowPartyButtonPressed", ::D2Client::UI::Party::d2lua_ov_3220, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Party.INPUT_PartyScreenLeftClick", ::D2Client::UI::Party::d2lua_ov_3221, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Party.INPUT_PartyScreenMouseUp", ::D2Client::UI::Party::d2lua_ov_3222, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Party.LoadPartyDC6", ::D2Client::UI::Party::d2lua_ov_3223, "v");
+D2LUA_OV_CHECK("D2Client.UI.Party.FreePartyDC6", ::D2Client::UI::Party::d2lua_ov_3224, "v");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyMemberLevel", ::D2Client::UI::Party::d2lua_ov_3225, "vnnn");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyMembers", ::D2Client::UI::Party::d2lua_ov_3226, "v");
+D2LUA_OV_CHECK("D2Client.UI.Party.DRAW_UI_PartyWindow", ::D2Client::UI::Party::d2lua_ov_3227, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3129, "D2Client.UI.Party.SetPartyColors", ::D2Client::UI::Party::d2lua_ov_3129, 4, "v", ""),
-    D2LUA_OV(3130, "D2Client.UI.Party.SetRedToBlack", ::D2Client::UI::Party::d2lua_ov_3130, 4, "v", ""),
-    D2LUA_OV(3131, "D2Client.UI.Party.UI_DrawPartyPanelBackground", ::D2Client::UI::Party::d2lua_ov_3131, 4, "v", ""),
-    D2LUA_OV(3132, "D2Client.UI.Party.UI_DrawPartyMemberSeparatorBar", ::D2Client::UI::Party::d2lua_ov_3132, 4, "vn", ""),
-    D2LUA_OV(3133, "D2Client.UI.Party.UI_DrawPartyButtonFrame", ::D2Client::UI::Party::d2lua_ov_3133, 4, "vpnnn", "DC6"),
-    D2LUA_OV(3134, "D2Client.UI.Party.FreeAllUiParty", ::D2Client::UI::Party::d2lua_ov_3134, 4, "v", ""),
-    D2LUA_OV(3135, "D2Client.UI.Party.UI_InitializePartyButtonStruct", ::D2Client::UI::Party::d2lua_ov_3135, 4, "vnnnnnnnp", "uint32_t"),
-    D2LUA_OV(3136, "D2Client.UI.Party.SetupPartyButtons", ::D2Client::UI::Party::d2lua_ov_3136, 4, "vppn", "D2RosterStrc|D2UiPartyStrc"),
-    D2LUA_OV(3137, "D2Client.UI.Party.AllocUiPartyFromRoster", ::D2Client::UI::Party::d2lua_ov_3137, 4, "vpn", "D2RosterStrc"),
-    D2LUA_OV(3138, "D2Client.UI.Party.Unreferenced_0049a2a0", ::D2Client::UI::Party::d2lua_ov_3138, 4, "n", ""),
-    D2LUA_OV(3139, "D2Client.UI.Party.UI_DrawPartyMemberName", ::D2Client::UI::Party::d2lua_ov_3139, 4, "vpnnn", "char"),
-    D2LUA_OV(3140, "D2Client.UI.Party.UI_DrawPartyMemberClass", ::D2Client::UI::Party::d2lua_ov_3140, 4, "vnnn", ""),
-    D2LUA_OV(3141, "D2Client.UI.Party.UI_DrawPartyButtonLabelText", ::D2Client::UI::Party::d2lua_ov_3141, 4, "vnnnn", ""),
-    D2LUA_OV(3142, "D2Client.UI.Party.UI_DrawPartyLeaveButton", ::D2Client::UI::Party::d2lua_ov_3142, 4, "v", ""),
-    D2LUA_OV(3143, "D2Client.UI.Party.UI_DrawPlayerNameInParty", ::D2Client::UI::Party::d2lua_ov_3143, 4, "v", ""),
-    D2LUA_OV(3144, "D2Client.UI.Party.ResetPartyUi", ::D2Client::UI::Party::d2lua_ov_3144, 4, "v", ""),
-    D2LUA_OV(3145, "D2Client.UI.Party.UI_DrawPartyButtons", ::D2Client::UI::Party::d2lua_ov_3145, 4, "vp", "D2UiPartyStrc"),
-    D2LUA_OV(3146, "D2Client.UI.Party.UI_DrawPartyMemberLevelName", ::D2Client::UI::Party::d2lua_ov_3146, 4, "vpnn", "D2UiPartyStrc"),
-    D2LUA_OV(3147, "D2Client.UI.Party.UI_DrawPartyAcceptButton", ::D2Client::UI::Party::d2lua_ov_3147, 4, "v", ""),
-    D2LUA_OV(3148, "D2Client.UI.Party.SetEachPlayerRosterGlobalPartyId", ::D2Client::UI::Party::d2lua_ov_3148, 4, "v", ""),
-    D2LUA_OV(3149, "D2Client.UI.Party.UI_CheckMouseInRectangle", ::D2Client::UI::Party::d2lua_ov_3149, 4, "nnnnn", ""),
-    D2LUA_OV(3150, "D2Client.UI.Party.UI_CalculateCenteredTextXPosition", ::D2Client::UI::Party::d2lua_ov_3150, 4, "nnn", ""),
-    D2LUA_OV(3151, "D2Client.UI.Party.ShowToolTipOnPartyButtons", ::D2Client::UI::Party::d2lua_ov_3151, 4, "vnnnn", ""),
-    D2LUA_OV(3152, "D2Client.UI.Party.DRAW_UI_PartyWindow_II", ::D2Client::UI::Party::d2lua_ov_3152, 4, "v", ""),
-    D2LUA_OV(3153, "D2Client.UI.Party.UI_DrawPartyButtonTextWithTooltip", ::D2Client::UI::Party::d2lua_ov_3153, 4, "vnnnnnnn", ""),
-    D2LUA_OV(3154, "D2Client.UI.Party.ROSTER_DrawPlayerTooltip", ::D2Client::UI::Party::d2lua_ov_3154, 4, "vp", "D2RosterStrc"),
-    D2LUA_OV(3155, "D2Client.UI.Party.UI_HandlePartyButtonTooltips", ::D2Client::UI::Party::d2lua_ov_3155, 4, "v", ""),
-    D2LUA_OV(3156, "D2Client.UI.Party.ClickParty_II", ::D2Client::UI::Party::d2lua_ov_3156, 4, "npn", "D2RosterStrc"),
-    D2LUA_OV(3157, "D2Client.UI.Party.UI_HandlePartyButtonClick", ::D2Client::UI::Party::d2lua_ov_3157, 4, "vppn", "D2UiPartyStrc|D2RosterStrc"),
-    D2LUA_OV(3158, "D2Client.UI.Party.UI_ShowPartyButtonPressed", ::D2Client::UI::Party::d2lua_ov_3158, 4, "vpn", "D2UiPartyStrc"),
-    D2LUA_OV(3159, "D2Client.UI.Party.INPUT_PartyScreenLeftClick", ::D2Client::UI::Party::d2lua_ov_3159, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3160, "D2Client.UI.Party.INPUT_PartyScreenMouseUp", ::D2Client::UI::Party::d2lua_ov_3160, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3161, "D2Client.UI.Party.LoadPartyDC6", ::D2Client::UI::Party::d2lua_ov_3161, 4, "v", ""),
-    D2LUA_OV(3162, "D2Client.UI.Party.FreePartyDC6", ::D2Client::UI::Party::d2lua_ov_3162, 4, "v", ""),
-    D2LUA_OV(3163, "D2Client.UI.Party.UI_DrawPartyMemberLevel", ::D2Client::UI::Party::d2lua_ov_3163, 4, "vnnn", ""),
-    D2LUA_OV(3164, "D2Client.UI.Party.UI_DrawPartyMembers", ::D2Client::UI::Party::d2lua_ov_3164, 4, "v", ""),
-    D2LUA_OV(3165, "D2Client.UI.Party.DRAW_UI_PartyWindow", ::D2Client::UI::Party::d2lua_ov_3165, 4, "v", ""),
+    D2LUA_OV(3191, "D2Client.UI.Party.SetPartyColors", ::D2Client::UI::Party::d2lua_ov_3191, 4, "v", ""),
+    D2LUA_OV(3192, "D2Client.UI.Party.SetRedToBlack", ::D2Client::UI::Party::d2lua_ov_3192, 4, "v", ""),
+    D2LUA_OV(3193, "D2Client.UI.Party.UI_DrawPartyPanelBackground", ::D2Client::UI::Party::d2lua_ov_3193, 4, "v", ""),
+    D2LUA_OV(3194, "D2Client.UI.Party.UI_DrawPartyMemberSeparatorBar", ::D2Client::UI::Party::d2lua_ov_3194, 4, "vn", ""),
+    D2LUA_OV(3195, "D2Client.UI.Party.UI_DrawPartyButtonFrame", ::D2Client::UI::Party::d2lua_ov_3195, 4, "vpnnn", "DC6"),
+    D2LUA_OV(3196, "D2Client.UI.Party.FreeAllUiParty", ::D2Client::UI::Party::d2lua_ov_3196, 4, "v", ""),
+    D2LUA_OV(3197, "D2Client.UI.Party.UI_InitializePartyButtonStruct", ::D2Client::UI::Party::d2lua_ov_3197, 4, "vnnnnnnnp", "uint32_t"),
+    D2LUA_OV(3198, "D2Client.UI.Party.SetupPartyButtons", ::D2Client::UI::Party::d2lua_ov_3198, 4, "vppn", "D2RosterStrc|D2UiPartyStrc"),
+    D2LUA_OV(3199, "D2Client.UI.Party.AllocUiPartyFromRoster", ::D2Client::UI::Party::d2lua_ov_3199, 4, "vpn", "D2RosterStrc"),
+    D2LUA_OV(3200, "D2Client.UI.Party.Unreferenced_0049a2a0", ::D2Client::UI::Party::d2lua_ov_3200, 4, "n", ""),
+    D2LUA_OV(3201, "D2Client.UI.Party.UI_DrawPartyMemberName", ::D2Client::UI::Party::d2lua_ov_3201, 4, "vpnnn", "char"),
+    D2LUA_OV(3202, "D2Client.UI.Party.UI_DrawPartyMemberClass", ::D2Client::UI::Party::d2lua_ov_3202, 4, "vnnn", ""),
+    D2LUA_OV(3203, "D2Client.UI.Party.UI_DrawPartyButtonLabelText", ::D2Client::UI::Party::d2lua_ov_3203, 4, "vnnnn", ""),
+    D2LUA_OV(3204, "D2Client.UI.Party.UI_DrawPartyLeaveButton", ::D2Client::UI::Party::d2lua_ov_3204, 4, "v", ""),
+    D2LUA_OV(3205, "D2Client.UI.Party.UI_DrawPlayerNameInParty", ::D2Client::UI::Party::d2lua_ov_3205, 4, "v", ""),
+    D2LUA_OV(3206, "D2Client.UI.Party.ResetPartyUi", ::D2Client::UI::Party::d2lua_ov_3206, 4, "v", ""),
+    D2LUA_OV(3207, "D2Client.UI.Party.UI_DrawPartyButtons", ::D2Client::UI::Party::d2lua_ov_3207, 4, "vp", "D2UiPartyStrc"),
+    D2LUA_OV(3208, "D2Client.UI.Party.UI_DrawPartyMemberLevelName", ::D2Client::UI::Party::d2lua_ov_3208, 4, "vpnn", "D2UiPartyStrc"),
+    D2LUA_OV(3209, "D2Client.UI.Party.UI_DrawPartyAcceptButton", ::D2Client::UI::Party::d2lua_ov_3209, 4, "v", ""),
+    D2LUA_OV(3210, "D2Client.UI.Party.SetEachPlayerRosterGlobalPartyId", ::D2Client::UI::Party::d2lua_ov_3210, 4, "v", ""),
+    D2LUA_OV(3211, "D2Client.UI.Party.UI_CheckMouseInRectangle", ::D2Client::UI::Party::d2lua_ov_3211, 4, "nnnnn", ""),
+    D2LUA_OV(3212, "D2Client.UI.Party.UI_CalculateCenteredTextXPosition", ::D2Client::UI::Party::d2lua_ov_3212, 4, "nnn", ""),
+    D2LUA_OV(3213, "D2Client.UI.Party.ShowToolTipOnPartyButtons", ::D2Client::UI::Party::d2lua_ov_3213, 4, "vnnnn", ""),
+    D2LUA_OV(3214, "D2Client.UI.Party.DRAW_UI_PartyWindow_II", ::D2Client::UI::Party::d2lua_ov_3214, 4, "v", ""),
+    D2LUA_OV(3215, "D2Client.UI.Party.UI_DrawPartyButtonTextWithTooltip", ::D2Client::UI::Party::d2lua_ov_3215, 4, "vnnnnnnn", ""),
+    D2LUA_OV(3216, "D2Client.UI.Party.ROSTER_DrawPlayerTooltip", ::D2Client::UI::Party::d2lua_ov_3216, 4, "vp", "D2RosterStrc"),
+    D2LUA_OV(3217, "D2Client.UI.Party.UI_HandlePartyButtonTooltips", ::D2Client::UI::Party::d2lua_ov_3217, 4, "v", ""),
+    D2LUA_OV(3218, "D2Client.UI.Party.ClickParty_II", ::D2Client::UI::Party::d2lua_ov_3218, 4, "npn", "D2RosterStrc"),
+    D2LUA_OV(3219, "D2Client.UI.Party.UI_HandlePartyButtonClick", ::D2Client::UI::Party::d2lua_ov_3219, 4, "vppn", "D2UiPartyStrc|D2RosterStrc"),
+    D2LUA_OV(3220, "D2Client.UI.Party.UI_ShowPartyButtonPressed", ::D2Client::UI::Party::d2lua_ov_3220, 4, "vpn", "D2UiPartyStrc"),
+    D2LUA_OV(3221, "D2Client.UI.Party.INPUT_PartyScreenLeftClick", ::D2Client::UI::Party::d2lua_ov_3221, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3222, "D2Client.UI.Party.INPUT_PartyScreenMouseUp", ::D2Client::UI::Party::d2lua_ov_3222, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3223, "D2Client.UI.Party.LoadPartyDC6", ::D2Client::UI::Party::d2lua_ov_3223, 4, "v", ""),
+    D2LUA_OV(3224, "D2Client.UI.Party.FreePartyDC6", ::D2Client::UI::Party::d2lua_ov_3224, 4, "v", ""),
+    D2LUA_OV(3225, "D2Client.UI.Party.UI_DrawPartyMemberLevel", ::D2Client::UI::Party::d2lua_ov_3225, 4, "vnnn", ""),
+    D2LUA_OV(3226, "D2Client.UI.Party.UI_DrawPartyMembers", ::D2Client::UI::Party::d2lua_ov_3226, 4, "v", ""),
+    D2LUA_OV(3227, "D2Client.UI.Party.DRAW_UI_PartyWindow", ::D2Client::UI::Party::d2lua_ov_3227, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Party = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -607,7 +607,7 @@ uint32_t __stdcall PATH_RecalculatePath(D2UnitStrc * pUnit, int32_t bHasTargetUn
                 pDynamicPath->ePathType = 0xd;
               } else {
                 pDynamicPath->ePathType = 2;
-                memcpy(&pDynamicPath->tTargetCoord.nX, &pDynamicPath->nSavedTargetX, sizeof(D2PathPointStrc));
+                pDynamicPath->tTargetCoord = pDynamicPath->tSavedTargetCoord;
               }
 
               bPathCalcOk = DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
@@ -642,7 +642,7 @@ static uint32_t PATH_CheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
         D2PathPointStrc tCoord;
         tCoord.nX = pDynamicPath->Coords.tSubtile.nPosX;
         tCoord.nY = pDynamicPath->Coords.tSubtile.nPosY;
-        if (tCoord.nX != pDynamicPath->nSavedTargetX || tCoord.nY != pDynamicPath->nSavedTargetY) {
+        if (tCoord.nX != pDynamicPath->tSavedTargetCoord.nX || tCoord.nY != pDynamicPath->tSavedTargetCoord.nY) {
           return PATH_RecalculatePath(pUnit, 0);
         }
       }
@@ -661,8 +661,8 @@ static uint32_t PATH_CheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
     Drlg::Path::DRLGPATH_GetMissileTargetPosition(&tTarget, pDynamicPath);
     pTargetUnit = pDynamicPath->pTargetUnit;
     if (pTargetUnit && (int)pTargetUnit->eUnitType >= 0 && (int)pTargetUnit->eUnitType <= 1) {
-      int nDeltaX = (uint16_t)pDynamicPath->nPrevTargetX - tTarget.nX;
-      int nDeltaY = (uint16_t)pDynamicPath->nPrevTargetY - tTarget.nY;
+      int nDeltaX = pDynamicPath->tPrevTargetCoord.nX - tTarget.nX;
+      int nDeltaY = pDynamicPath->tPrevTargetCoord.nY - tTarget.nY;
       if (nDeltaX < 0) {
         nDeltaX = -nDeltaX;
       }
@@ -677,7 +677,7 @@ static uint32_t PATH_CheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
       }
     }
 
-    if (pDynamicPath->nPathPointIndex < pDynamicPath->dwPathPoints || pDynamicPath->nSavedTargetX == tCoord.nX && pDynamicPath->nSavedTargetY == tCoord.nY) {
+    if (pDynamicPath->nPathPointIndex < pDynamicPath->dwPathPoints || pDynamicPath->tSavedTargetCoord.nX == tCoord.nX && pDynamicPath->tSavedTargetCoord.nY == tCoord.nY) {
       return 1;
     }
 

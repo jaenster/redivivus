@@ -372,7 +372,7 @@ void RunFfiTests(const char* pszRoot) {
         };
         add("D2UnitStrc", "nUnitGUID");
         add("D2SkillStrc", "nPar1");
-        add("D2DynamicPathStrc", "nSavedTargetY");
+        add("D2DynamicPathStrc", "tSavedTargetCoord");
         add("D2RoomStrc", "nIdleTicks");
         add("D2StatListStrc", "nFlags");
         CheckLogged(sWant.c_str(), "  in a granted mod ffi.sizeof/ffi.offsetof of the declared records are the compiler's sizeof/offsetof");
@@ -382,7 +382,7 @@ void RunFfiTests(const char* pszRoot) {
         Mem tSkill = Make(aLayouts, "D2SkillStrc"), tPath = Make(aLayouts, "D2DynamicPathStrc"), tRoom = Make(aLayouts, "D2RoomStrc"),
             tList = Make(aLayouts, "D2StatListStrc");
         tSkill.Put("nMode", 3);
-        tPath.Put("nSavedTargetX", 321);
+        tPath.Put("tSavedTargetCoord", 321);
         tRoom.Put("nClientsMax", 5);
         tList.Put("nOwnerGUID", 0xABCDEF);
         ClearLog();
@@ -390,7 +390,7 @@ void RunFfiTests(const char* pszRoot) {
                                                                 (D2RoomStrc*)tRoom.Ptr(), (D2StatListStrc*)tList.Ptr());
         CheckLogged("[ovffi] ffi records ctype<struct D2SkillStrc *> 3 321 5 11259375",
                     "  record pointers arrive as cdata of their declared type; fields read at the compiler's offsets");
-        Check(n == 115 && tSkill.Get("nPar1") == 77 && tPath.Get("nSavedTargetY") == 1234 && tRoom.Get("nIdleTicks") == 9 &&
+        Check(n == 115 && tSkill.Get("nPar1") == 77 && tPath.Get("tSavedTargetCoord") == (1234u << 16 | 321u) && tRoom.Get("nIdleTicks") == 9 &&
                   tList.Get("nFlags") == 0x55 && tSkill.Get("nMode") == 3,
               "  fields written land at the compiler's offsets; next() takes the cdata back");
     }

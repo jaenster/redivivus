@@ -1929,22 +1929,6 @@ D2RunesTxt * __stdcall ITEMTBLS_GetRunewordTxtRecord(int32_t nRunewordId) {
     exit(-1);
 }
 
-void * __stdcall DATATBLS_GetMonItemPercentDataTables() {
-    return &MonsterTbls::gnMonItemPercentTxtRecordCount;
-}
-
-void * __stdcall DATATBLS_GetPlrTypeModeDataTables() {
-    return &nTxtPlrTypeModeSize;
-}
-
-void * __stdcall DATATBLS_GetMonModeDataTables() {
-    return &TokTbls::nTxtMonModeSize;
-}
-
-void * __stdcall DATATBLS_GetObjTypeModeDataTables() {
-    return &nTxtObjTypeModeSize;
-}
-
 } // namespace D2Common::DATATBLS::ItemTbls
 
 static_assert(sizeof(void*) != 4 || sizeof(D2ItemStatCostTxt) == 0x144, "D2ItemStatCostTxt is 0x144 bytes on x86");

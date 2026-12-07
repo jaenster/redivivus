@@ -848,6 +848,17 @@ template <class TSeed> static D2_SEED_ROLL_INLINE uint32_t D2_SeedRollLimited(TS
 #endif
 #endif
 
+// D2_FORCEINLINE for a function other modules call through its export: VC8 expands it at every site
+// in its own file and still emits the out-of-line copy the export needs. Elsewhere a plain function,
+// for the same reason as D2_INLINE.
+#ifndef D2_FORCEINLINE_EXPORTED
+#if defined(_MSC_VER) && _MSC_VER < 1800
+#define D2_FORCEINLINE_EXPORTED __forceinline
+#else
+#define D2_FORCEINLINE_EXPORTED
+#endif
+#endif
+
 // A shift count as x86 takes it: SHL/SHR/SAR by CL use its low five bits. The decompiler
 // prints such a shift as `x << (n & 0x1f)`; the source shifted by n, and VC8 compiles the
 // mask into code the original does not have (an AND, or a MOVZX of a byte count where the
