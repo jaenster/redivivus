@@ -135,7 +135,7 @@ edited for it. Instead `oracle build`:
    `translate (...)` line names the one used. A shipped tree cannot blank a
    function, so there a TU VC8 cannot compile fails rather than being
    quarantined; the translator quarantines as below.
-2. **Forces in** `vc8_compat.h` (nullptr, constexpr, static_assert and the like
+2. **Forces in** `vc8_compat.h` (nullptr, constexpr, an empty static_assert and the like
    as macros) ahead of `d2_platform.h`, and puts `shim_include/` first on the
    include path (`<cstdint>` for a compiler without one; a hook that runs
    right after the Windows headers; and the oracle's own
