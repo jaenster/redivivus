@@ -1239,8 +1239,7 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
 #if D2_TARGET_CLIENT
         if (bSoundInit) {
           D2Sound::Sound::SOUND_ShutdownDirectSound();
-          BOOL bSoundInit = 0;
-    BOOL bWindowCreated = 0;
+          bSoundInit = 0;
         }
         if (bWindowCreated) {
           D2Win::D2GFX::D2GFX_ShutdownSpriteCacheAndWindow();

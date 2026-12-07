@@ -4,28 +4,27 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3659 = &NPCMENU_EmptyDialogDrawHandler_Unref_00486e00; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3660 = &NPCMENU_GetMonsterSpecialType; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3661 = &GetInteractedUnit; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3662 = &SetInteractedUnitInfo; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3663 = &GetInteractedUnitClassId; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3664 = &NPCMENU_SelectRandomDialogOption; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3665 = &NPCMENU_RandomizeAllNpcDialogs; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3666 = &NPCMENU_SetUiState; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3667 = &NPCMENU_SetShopOwnerUnit; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3668 = &NPCMENU_SetShopOpened; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3669 = &NPCMENU_IsMessageUnhandled; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3670 = &NPCMENU_FindNextUnhandledMessage; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3671 = &NPCMENU_ScrollCompleteShowNextMessage; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3672 = &Unreferenced_004b1970; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3673 = &NPCMENU_AddHandledMessageId; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3674 = &NPCMENU_CheckQuestDependentCallbacks; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3675 = &inline_NPC_IsInteractableSideNpc; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3676 = &NPCMENU_ShowSelectedDialogOption; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3677 = &NPCMENU_ShowGossipDialog; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3678 = &NPCMENU_ShowIntroduceDialog; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3679 = &NPCMENU_CalculateDialogPosition; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3680 = &CheckSpeachVersusInteractedUnit; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3660 = &NPCMENU_EmptyDialogDrawHandler_Unref_00486e00; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3661 = &NPCMENU_GetMonsterSpecialType; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3662 = &GetInteractedUnit; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3663 = &SetInteractedUnitInfo; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3664 = &GetInteractedUnitClassId; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3665 = &NPCMENU_SelectRandomDialogOption; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3666 = &NPCMENU_RandomizeAllNpcDialogs; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3667 = &NPCMENU_SetUiState; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3668 = &NPCMENU_SetShopOwnerUnit; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3669 = &NPCMENU_SetShopOpened; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3670 = &NPCMENU_IsMessageUnhandled; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3671 = &NPCMENU_FindNextUnhandledMessage; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3672 = &NPCMENU_ScrollCompleteShowNextMessage; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3673 = &Unreferenced_004b1970; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3674 = &NPCMENU_AddHandledMessageId; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3675 = &NPCMENU_CheckQuestDependentCallbacks; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3676 = &inline_NPC_IsInteractableSideNpc; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3677 = &NPCMENU_ShowSelectedDialogOption; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3678 = &NPCMENU_ShowGossipDialog; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3679 = &NPCMENU_ShowIntroduceDialog; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3680 = &NPCMENU_CalculateDialogPosition; }
 namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3681 = &NPCMENU_EmptyDialogDrawHandler; }
 namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3682 = &NPCMENU_RequestMercResurrect; }
 namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3683 = &NPCMENU_HireMerc; }
@@ -135,28 +134,27 @@ namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3786 = &NPCMENU_Enable
 namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3787 = &UI_HandleNpcInteractionPacket; }
 namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3788 = &StaticInit_gNpcMenuConfirmDialogStrings; }
 
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler_Unref_00486e00", ::D2Client::UI::npcmenu::d2lua_ov_3659, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_GetMonsterSpecialType", ::D2Client::UI::npcmenu::d2lua_ov_3660, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.GetInteractedUnit", ::D2Client::UI::npcmenu::d2lua_ov_3661, "w");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.SetInteractedUnitInfo", ::D2Client::UI::npcmenu::d2lua_ov_3662, "vw");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.GetInteractedUnitClassId", ::D2Client::UI::npcmenu::d2lua_ov_3663, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SelectRandomDialogOption", ::D2Client::UI::npcmenu::d2lua_ov_3664, "vp");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RandomizeAllNpcDialogs", ::D2Client::UI::npcmenu::d2lua_ov_3665, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SetUiState", ::D2Client::UI::npcmenu::d2lua_ov_3666, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SetShopOwnerUnit", ::D2Client::UI::npcmenu::d2lua_ov_3667, "vw");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SetShopOpened", ::D2Client::UI::npcmenu::d2lua_ov_3668, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_IsMessageUnhandled", ::D2Client::UI::npcmenu::d2lua_ov_3669, "bn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_FindNextUnhandledMessage", ::D2Client::UI::npcmenu::d2lua_ov_3670, "nn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ScrollCompleteShowNextMessage", ::D2Client::UI::npcmenu::d2lua_ov_3671, "npnn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.Unreferenced_004b1970", ::D2Client::UI::npcmenu::d2lua_ov_3672, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_AddHandledMessageId", ::D2Client::UI::npcmenu::d2lua_ov_3673, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CheckQuestDependentCallbacks", ::D2Client::UI::npcmenu::d2lua_ov_3674, "npnpn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.inline_NPC_IsInteractableSideNpc", ::D2Client::UI::npcmenu::d2lua_ov_3675, "bn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowSelectedDialogOption", ::D2Client::UI::npcmenu::d2lua_ov_3676, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowGossipDialog", ::D2Client::UI::npcmenu::d2lua_ov_3677, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowIntroduceDialog", ::D2Client::UI::npcmenu::d2lua_ov_3678, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CalculateDialogPosition", ::D2Client::UI::npcmenu::d2lua_ov_3679, "np");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.CheckSpeachVersusInteractedUnit", ::D2Client::UI::npcmenu::d2lua_ov_3680, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler_Unref_00486e00", ::D2Client::UI::npcmenu::d2lua_ov_3660, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_GetMonsterSpecialType", ::D2Client::UI::npcmenu::d2lua_ov_3661, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.GetInteractedUnit", ::D2Client::UI::npcmenu::d2lua_ov_3662, "w");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.SetInteractedUnitInfo", ::D2Client::UI::npcmenu::d2lua_ov_3663, "vw");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.GetInteractedUnitClassId", ::D2Client::UI::npcmenu::d2lua_ov_3664, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SelectRandomDialogOption", ::D2Client::UI::npcmenu::d2lua_ov_3665, "vp");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RandomizeAllNpcDialogs", ::D2Client::UI::npcmenu::d2lua_ov_3666, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SetUiState", ::D2Client::UI::npcmenu::d2lua_ov_3667, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SetShopOwnerUnit", ::D2Client::UI::npcmenu::d2lua_ov_3668, "vw");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SetShopOpened", ::D2Client::UI::npcmenu::d2lua_ov_3669, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_IsMessageUnhandled", ::D2Client::UI::npcmenu::d2lua_ov_3670, "bn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_FindNextUnhandledMessage", ::D2Client::UI::npcmenu::d2lua_ov_3671, "nn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ScrollCompleteShowNextMessage", ::D2Client::UI::npcmenu::d2lua_ov_3672, "npnn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.Unreferenced_004b1970", ::D2Client::UI::npcmenu::d2lua_ov_3673, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_AddHandledMessageId", ::D2Client::UI::npcmenu::d2lua_ov_3674, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CheckQuestDependentCallbacks", ::D2Client::UI::npcmenu::d2lua_ov_3675, "npnpn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.inline_NPC_IsInteractableSideNpc", ::D2Client::UI::npcmenu::d2lua_ov_3676, "bn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowSelectedDialogOption", ::D2Client::UI::npcmenu::d2lua_ov_3677, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowGossipDialog", ::D2Client::UI::npcmenu::d2lua_ov_3678, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowIntroduceDialog", ::D2Client::UI::npcmenu::d2lua_ov_3679, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CalculateDialogPosition", ::D2Client::UI::npcmenu::d2lua_ov_3680, "np");
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler", ::D2Client::UI::npcmenu::d2lua_ov_3681, "n");
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RequestMercResurrect", ::D2Client::UI::npcmenu::d2lua_ov_3682, "n");
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HireMerc", ::D2Client::UI::npcmenu::d2lua_ov_3683, "v");
@@ -267,28 +265,27 @@ D2LUA_OV_CHECK("D2Client.UI.npcmenu.UI_HandleNpcInteractionPacket", ::D2Client::
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.StaticInit_gNpcMenuConfirmDialogStrings", ::D2Client::UI::npcmenu::d2lua_ov_3788, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3659, "D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler_Unref_00486e00", ::D2Client::UI::npcmenu::d2lua_ov_3659, 4, "n", ""),
-    D2LUA_OV(3660, "D2Client.UI.npcmenu.NPCMENU_GetMonsterSpecialType", ::D2Client::UI::npcmenu::d2lua_ov_3660, 4, "n", ""),
-    D2LUA_OV(3661, "D2Client.UI.npcmenu.GetInteractedUnit", ::D2Client::UI::npcmenu::d2lua_ov_3661, 4, "w", "D2UnitStrc"),
-    D2LUA_OV(3662, "D2Client.UI.npcmenu.SetInteractedUnitInfo", ::D2Client::UI::npcmenu::d2lua_ov_3662, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3663, "D2Client.UI.npcmenu.GetInteractedUnitClassId", ::D2Client::UI::npcmenu::d2lua_ov_3663, 4, "n", ""),
-    D2LUA_OV(3664, "D2Client.UI.npcmenu.NPCMENU_SelectRandomDialogOption", ::D2Client::UI::npcmenu::d2lua_ov_3664, 4, "vp", "D2NPCSpeechStrc"),
-    D2LUA_OV(3665, "D2Client.UI.npcmenu.NPCMENU_RandomizeAllNpcDialogs", ::D2Client::UI::npcmenu::d2lua_ov_3665, 4, "v", ""),
-    D2LUA_OV(3666, "D2Client.UI.npcmenu.NPCMENU_SetUiState", ::D2Client::UI::npcmenu::d2lua_ov_3666, 4, "vn", ""),
-    D2LUA_OV(3667, "D2Client.UI.npcmenu.NPCMENU_SetShopOwnerUnit", ::D2Client::UI::npcmenu::d2lua_ov_3667, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3668, "D2Client.UI.npcmenu.NPCMENU_SetShopOpened", ::D2Client::UI::npcmenu::d2lua_ov_3668, 4, "vn", ""),
-    D2LUA_OV(3669, "D2Client.UI.npcmenu.NPCMENU_IsMessageUnhandled", ::D2Client::UI::npcmenu::d2lua_ov_3669, 4, "bn", ""),
-    D2LUA_OV(3670, "D2Client.UI.npcmenu.NPCMENU_FindNextUnhandledMessage", ::D2Client::UI::npcmenu::d2lua_ov_3670, 4, "nn", ""),
-    D2LUA_OV(3671, "D2Client.UI.npcmenu.NPCMENU_ScrollCompleteShowNextMessage", ::D2Client::UI::npcmenu::d2lua_ov_3671, 4, "npnn", "void"),
-    D2LUA_OV(3672, "D2Client.UI.npcmenu.Unreferenced_004b1970", ::D2Client::UI::npcmenu::d2lua_ov_3672, 4, "v", ""),
-    D2LUA_OV(3673, "D2Client.UI.npcmenu.NPCMENU_AddHandledMessageId", ::D2Client::UI::npcmenu::d2lua_ov_3673, 4, "vn", ""),
-    D2LUA_OV(3674, "D2Client.UI.npcmenu.NPCMENU_CheckQuestDependentCallbacks", ::D2Client::UI::npcmenu::d2lua_ov_3674, 4, "npnpn", "D2NpcQuestCallbackEntry|D2BitBufferStrc"),
-    D2LUA_OV(3675, "D2Client.UI.npcmenu.inline_NPC_IsInteractableSideNpc", ::D2Client::UI::npcmenu::d2lua_ov_3675, 4, "bn", ""),
-    D2LUA_OV(3676, "D2Client.UI.npcmenu.NPCMENU_ShowSelectedDialogOption", ::D2Client::UI::npcmenu::d2lua_ov_3676, 4, "n", ""),
-    D2LUA_OV(3677, "D2Client.UI.npcmenu.NPCMENU_ShowGossipDialog", ::D2Client::UI::npcmenu::d2lua_ov_3677, 4, "n", ""),
-    D2LUA_OV(3678, "D2Client.UI.npcmenu.NPCMENU_ShowIntroduceDialog", ::D2Client::UI::npcmenu::d2lua_ov_3678, 4, "n", ""),
-    D2LUA_OV(3679, "D2Client.UI.npcmenu.NPCMENU_CalculateDialogPosition", ::D2Client::UI::npcmenu::d2lua_ov_3679, 4, "np", "POINT"),
-    D2LUA_OV(3680, "D2Client.UI.npcmenu.CheckSpeachVersusInteractedUnit", ::D2Client::UI::npcmenu::d2lua_ov_3680, 4, "n", ""),
+    D2LUA_OV(3660, "D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler_Unref_00486e00", ::D2Client::UI::npcmenu::d2lua_ov_3660, 4, "n", ""),
+    D2LUA_OV(3661, "D2Client.UI.npcmenu.NPCMENU_GetMonsterSpecialType", ::D2Client::UI::npcmenu::d2lua_ov_3661, 4, "n", ""),
+    D2LUA_OV(3662, "D2Client.UI.npcmenu.GetInteractedUnit", ::D2Client::UI::npcmenu::d2lua_ov_3662, 4, "w", "D2UnitStrc"),
+    D2LUA_OV(3663, "D2Client.UI.npcmenu.SetInteractedUnitInfo", ::D2Client::UI::npcmenu::d2lua_ov_3663, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3664, "D2Client.UI.npcmenu.GetInteractedUnitClassId", ::D2Client::UI::npcmenu::d2lua_ov_3664, 4, "n", ""),
+    D2LUA_OV(3665, "D2Client.UI.npcmenu.NPCMENU_SelectRandomDialogOption", ::D2Client::UI::npcmenu::d2lua_ov_3665, 4, "vp", "D2NPCSpeechStrc"),
+    D2LUA_OV(3666, "D2Client.UI.npcmenu.NPCMENU_RandomizeAllNpcDialogs", ::D2Client::UI::npcmenu::d2lua_ov_3666, 4, "v", ""),
+    D2LUA_OV(3667, "D2Client.UI.npcmenu.NPCMENU_SetUiState", ::D2Client::UI::npcmenu::d2lua_ov_3667, 4, "vn", ""),
+    D2LUA_OV(3668, "D2Client.UI.npcmenu.NPCMENU_SetShopOwnerUnit", ::D2Client::UI::npcmenu::d2lua_ov_3668, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3669, "D2Client.UI.npcmenu.NPCMENU_SetShopOpened", ::D2Client::UI::npcmenu::d2lua_ov_3669, 4, "vn", ""),
+    D2LUA_OV(3670, "D2Client.UI.npcmenu.NPCMENU_IsMessageUnhandled", ::D2Client::UI::npcmenu::d2lua_ov_3670, 4, "bn", ""),
+    D2LUA_OV(3671, "D2Client.UI.npcmenu.NPCMENU_FindNextUnhandledMessage", ::D2Client::UI::npcmenu::d2lua_ov_3671, 4, "nn", ""),
+    D2LUA_OV(3672, "D2Client.UI.npcmenu.NPCMENU_ScrollCompleteShowNextMessage", ::D2Client::UI::npcmenu::d2lua_ov_3672, 4, "npnn", "void"),
+    D2LUA_OV(3673, "D2Client.UI.npcmenu.Unreferenced_004b1970", ::D2Client::UI::npcmenu::d2lua_ov_3673, 4, "v", ""),
+    D2LUA_OV(3674, "D2Client.UI.npcmenu.NPCMENU_AddHandledMessageId", ::D2Client::UI::npcmenu::d2lua_ov_3674, 4, "vn", ""),
+    D2LUA_OV(3675, "D2Client.UI.npcmenu.NPCMENU_CheckQuestDependentCallbacks", ::D2Client::UI::npcmenu::d2lua_ov_3675, 4, "npnpn", "D2NpcQuestCallbackEntry|D2BitBufferStrc"),
+    D2LUA_OV(3676, "D2Client.UI.npcmenu.inline_NPC_IsInteractableSideNpc", ::D2Client::UI::npcmenu::d2lua_ov_3676, 4, "bn", ""),
+    D2LUA_OV(3677, "D2Client.UI.npcmenu.NPCMENU_ShowSelectedDialogOption", ::D2Client::UI::npcmenu::d2lua_ov_3677, 4, "n", ""),
+    D2LUA_OV(3678, "D2Client.UI.npcmenu.NPCMENU_ShowGossipDialog", ::D2Client::UI::npcmenu::d2lua_ov_3678, 4, "n", ""),
+    D2LUA_OV(3679, "D2Client.UI.npcmenu.NPCMENU_ShowIntroduceDialog", ::D2Client::UI::npcmenu::d2lua_ov_3679, 4, "n", ""),
+    D2LUA_OV(3680, "D2Client.UI.npcmenu.NPCMENU_CalculateDialogPosition", ::D2Client::UI::npcmenu::d2lua_ov_3680, 4, "np", "POINT"),
     D2LUA_OV(3681, "D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler", ::D2Client::UI::npcmenu::d2lua_ov_3681, 4, "n", ""),
     D2LUA_OV(3682, "D2Client.UI.npcmenu.NPCMENU_RequestMercResurrect", ::D2Client::UI::npcmenu::d2lua_ov_3682, 4, "n", ""),
     D2LUA_OV(3683, "D2Client.UI.npcmenu.NPCMENU_HireMerc", ::D2Client::UI::npcmenu::d2lua_ov_3683, 4, "v", ""),
