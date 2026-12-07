@@ -275,7 +275,7 @@ static void __stdcall SOUND_CalculateUnitDirection(D2UnitStrc * pUnit, int32_t n
     pDirection->fY = (float)(nY - ptPlayer.y) * 2.0f;
 }
 
-D2_INLINE float __thiscall SOUND_CalculateUnitDistance(int32_t pThis, D2UnitStrc * pUnit) {
+static D2_INLINE float __thiscall SOUND_CalculateUnitDistance(int32_t pThis, D2UnitStrc * pUnit) {
     D2SoundEnvironTxt* pSoundEnvTxt;
     bool bIndoors;
     D2SoundsTxt* pSoundsTxt = SoundHdr::TXT_sounds_GetLineBySoundId(pThis);

@@ -275,7 +275,7 @@ static void __stdcall SOUND_CalculateUnitDirection(D2UnitStrc * pUnit, int32_t n
     pDirection->fY = (float)(nY - ptPlayer.y) * 2.0f;
 }
 
-D2_INLINE float __fastcall SOUND_CalculateUnitDistance(int32_t pThis, int, D2UnitStrc * pUnit) {
+static D2_INLINE float __fastcall SOUND_CalculateUnitDistance(int32_t pThis, int, D2UnitStrc * pUnit) {
     D2SoundEnvironTxt* pSoundEnvTxt;
     bool bIndoors;
     D2SoundsTxt* pSoundsTxt = SoundHdr::TXT_sounds_GetLineBySoundId(pThis);
@@ -378,7 +378,7 @@ int __fastcall SOUND_PlaySound(eD2Sounds nSoundId, D2UnitStrc * pUnit, int32_t n
       if (pUnit) {
         SOUND_CalculateUnitDirection(pUnit, nSoundId, &sPosition);
         SOUND_Calculate3DPosition(pChannel, &sPosition);
-        pChannel->fUnitDistance = vc8_thiscall(SOUND_CalculateUnitDistance)(nSoundId, pUnit);
+        pChannel->fUnitDistance = SOUND_CalculateUnitDistance(nSoundId, 0, pUnit);
       } else {
         sPosition.fX = 0.0f;
         sPosition.fY = 0.0f;
@@ -832,7 +832,7 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
             fClosestDist = fDist;
           }
 
-          fOcclusionSum += vc8_thiscall(SOUND_CalculateUnitDistance)(pChannel->nSoundId, pUnit);
+          fOcclusionSum += SOUND_CalculateUnitDistance(pChannel->nSoundId, 0, pUnit);
           ++nUnitCount;
         }
 
