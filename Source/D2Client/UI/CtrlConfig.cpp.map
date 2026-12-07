@@ -1,0 +1,1315 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/D2Client/UI/CtrlConfig.cpp",
+  "functions": [
+    {
+      "name": "UI_InitializeStatDescriptionPointers",
+      "address": "004a43e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a43e0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_InitializeStatDescriptionPointers",
+        "CLIENT_CheckExpansion"
+      ],
+      "dh": "fcd9e25a"
+    },
+    {
+      "name": "UI_GetControlConfigRowCount",
+      "address": "004a44c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a44c0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_GetControlConfigRowCount"
+      ],
+      "usedTypes": [
+        "int64_t",
+        "uint32_t"
+      ],
+      "dh": "46a7d7f2"
+    },
+    {
+      "name": "UI_ScrollConfigListVertical",
+      "address": "004a4500",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a4500"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_ScrollConfigListVertical",
+        "UI_GetControlConfigRowCount"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "int64_t"
+      ],
+      "dh": "63de9e58",
+      "paramStorage": [
+        [
+          "nSteps",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "UI_ScrollConfigListHorizontal",
+      "address": "004a45c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a45c0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_ScrollConfigListHorizontal",
+        "UI_GetControlConfigRowCount"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "int64_t"
+      ],
+      "dh": "1dedd848",
+      "paramStorage": [
+        [
+          "nSteps",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "UI_GetControlConfigRowAtY",
+      "address": "004a4720",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a4720"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_GetControlConfigRowAtY"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "0370cad4",
+      "paramStorage": [
+        [
+          "nMouseY",
+          "EBX:4"
+        ]
+      ]
+    },
+    {
+      "name": "UI_IsMouseInRightColumn",
+      "address": "004a4780",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a4780"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_IsMouseInRightColumn"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "d18673ad",
+      "paramStorage": [
+        [
+          "nMouseX",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "UI_GetControlConfigTabIndex",
+      "address": "004a47c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a47c0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_GetControlConfigTabIndex"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "e5eb5856",
+      "paramStorage": [
+        [
+          "nMouseX",
+          "ESI:4"
+        ],
+        [
+          "nMouseY",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "UI_IsMouseInControlConfigArea",
+      "address": "004a47f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a47f0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_IsMouseInControlConfigArea"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "7ee66892",
+      "paramStorage": [
+        [
+          "nMouseX",
+          "EDI:4"
+        ],
+        [
+          "nMouseY",
+          "EBX:4"
+        ]
+      ]
+    },
+    {
+      "name": "UI_IsMouseOnUpArrow",
+      "address": "004a4860",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a4860"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_IsMouseOnUpArrow"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "6eddd1ee",
+      "paramStorage": [
+        [
+          "nMouseX",
+          "ESI:4"
+        ],
+        [
+          "nMouseY",
+          "EDI:4"
+        ]
+      ]
+    },
+    {
+      "name": "UI_IsMouseOnDownArrow",
+      "address": "004a48b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a48b0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_IsMouseOnDownArrow"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "4f7c9b2c",
+      "paramStorage": [
+        [
+          "nMouseX",
+          "ESI:4"
+        ],
+        [
+          "nMouseY",
+          "EDI:4"
+        ]
+      ]
+    },
+    {
+      "name": "UI_IsMouseOnScrollBar",
+      "address": "004a4900",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a4900"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_IsMouseOnScrollBar"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "c7437973",
+      "paramStorage": [
+        [
+          "nMouseX",
+          "ESI:4"
+        ],
+        [
+          "nMouseY",
+          "EDI:4"
+        ]
+      ]
+    },
+    {
+      "name": "UI_IsMouseOnScrollThumb",
+      "address": "004a4950",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a4950"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_IsMouseOnScrollThumb"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "220df8da",
+      "paramStorage": [
+        [
+          "nMouseX",
+          "ESI:4"
+        ],
+        [
+          "nMouseY",
+          "EDI:4"
+        ]
+      ]
+    },
+    {
+      "name": "UI_IsMouseBelowScrollThumb",
+      "address": "004a49a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a49a0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_IsMouseBelowScrollThumb"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "c5cfd768",
+      "paramStorage": [
+        [
+          "nMouseX",
+          "ESI:4"
+        ],
+        [
+          "nMouseY",
+          "EDI:4"
+        ]
+      ]
+    },
+    {
+      "name": "UI_IsMouseOverControlConfigTab",
+      "address": "004a4a00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a4a00"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_GetControlConfigTabIndex",
+        "UI_IsMouseOverControlConfigTab"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "a66ad10d",
+      "paramStorage": [
+        [
+          "nMouseX",
+          "ESI:4"
+        ],
+        [
+          "nMouseY",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "UI_IsControlConfigCellClickable",
+      "address": "004a4a10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a4a10"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_IsControlConfigCellClickable",
+        "UI_IsMouseInControlConfigArea",
+        "UI_GetControlConfigRowAtY"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "c04dacfb",
+      "paramStorage": [
+        [
+          "nMousePosX",
+          "ECX:4"
+        ],
+        [
+          "nMousePosY",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "UI_IsMouseOverActiveControlConfigButton",
+      "address": "004a4a80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a4a80"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_IsMouseOverActiveControlConfigButton",
+        "UI_GetControlConfigTabIndex"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "054f43e9",
+      "paramStorage": [
+        [
+          "nMouseX",
+          "ESI:4"
+        ],
+        [
+          "nMouseY",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "Unreferenced_004a4aa0",
+      "address": "004a4aa0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a4aa0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "Unreferenced_004a4aa0"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "afdd20c7",
+      "paramStorage": [
+        [
+          "nIgnoredRegion",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "UI_UpdateConfigControlsState",
+      "address": "004a4ad0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a4ad0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_UpdateConfigControlsState",
+        "UI_IsMouseInControlConfigArea",
+        "UI_IsMouseOnUpArrow",
+        "UI_IsMouseOnDownArrow",
+        "UI_IsMouseOnScrollBar",
+        "UI_IsMouseOnScrollThumb",
+        "UI_IsMouseBelowScrollThumb",
+        "UI_GetControlConfigTabIndex",
+        "UI_ScrollConfigListHorizontal",
+        "UI_GetControlConfigRowAtY",
+        "UI_IsMouseInRightColumn",
+        "GetTickCount",
+        "UI_GetControlConfigRowCount",
+        "UI_ScrollConfigListVertical"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "int64_t",
+        "uint32_t"
+      ],
+      "dh": "dfa7ec04",
+      "paramStorage": [
+        [
+          "nMouseXStack",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nMouseYStack",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "UI_GetConfigControlTextColor",
+      "address": "004a4fa0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a4fa0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_GetConfigControlTextColor",
+        "CMD_IsCommandBound"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "bb1e94be",
+      "paramStorage": [
+        [
+          "nRow",
+          "EAX:4"
+        ],
+        [
+          "nColumn",
+          "EDI:4"
+        ]
+      ]
+    },
+    {
+      "name": "UIAction_ResetKeyBindingsToDefaults",
+      "address": "004a5010",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5010"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UIAction_ResetKeyBindingsToDefaults",
+        "CMD_ResetKeyBindingsToDefaults"
+      ],
+      "dh": "7c2300e6"
+    },
+    {
+      "name": "CONTROLCONFIG_SaveAndCancel",
+      "address": "004a5020",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5020"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "CONTROLCONFIG_SaveAndCancel",
+        "CMD_SaveKeyBindings",
+        "SetUIFlag",
+        "ESCMENU_RestoreUIState"
+      ],
+      "dh": "8eab89d0"
+    },
+    {
+      "name": "CONTROLCONFIG_RevertAndClose",
+      "address": "004a5040",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5040"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "CONTROLCONFIG_RevertAndClose",
+        "CMD_RevertKeyBindings",
+        "SetUIFlag",
+        "ESCMENU_ShowMenu"
+      ],
+      "dh": "3b8a39f8"
+    },
+    {
+      "name": "CONTROLCONFIG_CalculateColumnBounds",
+      "address": "004a5060",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5060"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "CONTROLCONFIG_CalculateColumnBounds",
+        "SetAndReturnLastFont",
+        "GetLocaleString",
+        "DRAW_text0"
+      ],
+      "usedTypes": [
+        "WCHAR",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "f73204f6"
+    },
+    {
+      "name": "CONTROLCONFIG_Initialize",
+      "address": "004a5190",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5190"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "CONTROLCONFIG_Initialize",
+        "UI_InitializeStatDescriptionPointers",
+        "sprintf",
+        "IMAGE_LoadDC6Ex",
+        "CONTROLCONFIG_CalculateColumnBounds"
+      ],
+      "dh": "77264182"
+    },
+    {
+      "name": "CONTROLCONFIG_Cleanup",
+      "address": "004a51e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a51e0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "CONTROLCONFIG_Cleanup",
+        "DC6_FreeAndDelete"
+      ],
+      "dh": "0108e6db"
+    },
+    {
+      "name": "CONTROLCONFIG_OnToggleUI",
+      "address": "004a5200",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5200"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "CONTROLCONFIG_OnToggleUI",
+        "UI_InitializeStatDescriptionPointers",
+        "CMD_AcceptKeyBindings",
+        "CMD_ToggleKeyConfigMode",
+        "ClearInGameUIFlags",
+        "SELECT_UpdateUnitSelection",
+        "CONTROLCONFIG_CalculateColumnBounds",
+        "GAMEDATA_RegisterEventHandlers",
+        "ClearSelectedUnit"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "0726d6c5",
+      "paramStorage": [
+        [
+          "bClose",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRAW_ConfigControlsMenu",
+      "address": "004a5270",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5270"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "DRAW_ConfigControlsMenu",
+        "GetMouseX",
+        "GetMouseY",
+        "UI_InitializeStatDescriptionPointers",
+        "UI_UpdateConfigControlsState",
+        "SetAndReturnLastFont",
+        "D2GFX_DrawSolidRectExBySize",
+        "DRAW_Direct_RectFrame",
+        "GetLocaleString",
+        "DRAW_text",
+        "UI_GetConfigControlTextColor",
+        "CMD_GetKeyNameForCommand",
+        "memset",
+        "D2GFX_DrawImage",
+        "GetTickCount",
+        "DRAW_text0"
+      ],
+      "usedTypes": [
+        "D2GfxDataStrc",
+        "RECT",
+        "WCHAR",
+        "int32_t",
+        "uint16_t",
+        "uint32_t"
+      ],
+      "dh": "d3922165"
+    },
+    {
+      "name": "InitConfigUiFlags",
+      "address": "004a5980",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5980"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "InitConfigUiFlags",
+        "GAMEDATA_GetExitFlag3",
+        "UI_UpdateConfigControlsState",
+        "SMsgBreakHandlerChain"
+      ],
+      "usedTypes": [
+        "D2UIMouseMsgStrc"
+      ],
+      "dh": "29c4759b",
+      "paramStorage": [
+        [
+          "pMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "INPUT_SkillTreeScroll",
+      "address": "004a59d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a59d0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "INPUT_SkillTreeScroll",
+        "GAMEDATA_GetExitFlag3",
+        "UI_ScrollConfigListVertical",
+        "SOUND_PlaySound",
+        "SMsgBreakHandlerChain"
+      ],
+      "usedTypes": [
+        "D2UIMouseMsgStrc"
+      ],
+      "dh": "cbd440f9",
+      "paramStorage": [
+        [
+          "pMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "INPUT_SkillTreeNavigateUp",
+      "address": "004a5a40",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5a40"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "INPUT_SkillTreeNavigateUp",
+        "GAMEDATA_GetExitFlag3",
+        "UI_ScrollConfigListHorizontal",
+        "SOUND_PlaySound",
+        "SMsgBreakHandlerChain"
+      ],
+      "usedTypes": [
+        "D2ConfigControlDescStrc",
+        "D2UIMouseMsgStrc"
+      ],
+      "dh": "593dfb55",
+      "paramStorage": [
+        [
+          "pMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "INPUT_SkillTreeNavigateDown",
+      "address": "004a5ab0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5ab0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "INPUT_SkillTreeNavigateDown",
+        "GAMEDATA_GetExitFlag3",
+        "UI_ScrollConfigListHorizontal",
+        "SOUND_PlaySound",
+        "SMsgBreakHandlerChain"
+      ],
+      "usedTypes": [
+        "D2ConfigControlDescStrc",
+        "D2UIMouseMsgStrc"
+      ],
+      "dh": "b9dc68d6",
+      "paramStorage": [
+        [
+          "pMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "INPUT_ConfigToggleLeft",
+      "address": "004a5b30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5b30"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "INPUT_ConfigToggleLeft",
+        "GAMEDATA_GetExitFlag3",
+        "SOUND_PlaySound",
+        "SMsgBreakHandlerChain"
+      ],
+      "usedTypes": [
+        "D2UIMouseMsgStrc"
+      ],
+      "dh": "f49c9652",
+      "paramStorage": [
+        [
+          "pMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "INPUT_ConfigToggleRight",
+      "address": "004a5b90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5b90"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "INPUT_ConfigToggleRight",
+        "GAMEDATA_GetExitFlag3",
+        "SOUND_PlaySound",
+        "SMsgBreakHandlerChain"
+      ],
+      "usedTypes": [
+        "D2UIMouseMsgStrc"
+      ],
+      "dh": "d97dfc71",
+      "paramStorage": [
+        [
+          "pMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "INPUT_ConfigAcceptBinding",
+      "address": "004a5bf0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5bf0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "INPUT_ConfigAcceptBinding",
+        "GAMEDATA_GetExitFlag3",
+        "CMD_UnbindCommand",
+        "SOUND_PlaySound",
+        "SMsgBreakHandlerChain"
+      ],
+      "usedTypes": [
+        "D2UIMouseMsgStrc"
+      ],
+      "dh": "cd85f9d7",
+      "paramStorage": [
+        [
+          "pMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "INPUT_ConfigCancel",
+      "address": "004a5c70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5c70"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "INPUT_ConfigCancel",
+        "GAMEDATA_GetExitFlag3",
+        "CMD_RevertKeyBindings",
+        "SetUIFlag",
+        "ESCMENU_ShowMenu",
+        "SOUND_PlaySound",
+        "SMsgBreakHandlerChain"
+      ],
+      "usedTypes": [
+        "D2UIMouseMsgStrc"
+      ],
+      "dh": "808f6a14",
+      "paramStorage": [
+        [
+          "pMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "UI_ConfigKeyBindModeEnable",
+      "address": "004a5d00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5d00"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_ConfigKeyBindModeEnable",
+        "UI_UnregisterHandlersForPanel",
+        "GetHwnd",
+        "MESSAGE_RegisterEventHandlerBatch"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "43572a0b"
+    },
+    {
+      "name": "UI_ConfigKeyBindModeDisable",
+      "address": "004a5d70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5d70"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_ConfigKeyBindModeDisable",
+        "GetHwnd",
+        "MESSAGE_UnregisterEventHandlerBatch",
+        "DRAW_RegisterDrawHandlers"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "b3ef5686",
+      "paramStorage": [
+        [
+          "bRestoreDrawHandlers",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "UI_ConfigKeyBindModeCancelAndRevert",
+      "address": "004a5de0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5de0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_ConfigKeyBindModeCancelAndRevert",
+        "GetHwnd",
+        "MESSAGE_UnregisterEventHandlerBatch",
+        "CMD_RevertKeyBindings",
+        "CMD_ToggleKeyConfigMode",
+        "GAMEDATA_RegisterEventHandlers",
+        "ClearSelectedUnit"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "e4ff8385"
+    },
+    {
+      "name": "UI_ConfigHandleMouseClick",
+      "address": "004a5e60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5e60"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_ConfigHandleMouseClick",
+        "UI_IsControlConfigCellClickable",
+        "UI_ConfigKeyBindModeEnable",
+        "SOUND_PlaySound",
+        "UI_GetControlConfigTabIndex"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "97fd78e8",
+      "paramStorage": [
+        [
+          "nMouseX",
+          "EBX:4"
+        ],
+        [
+          "nMouseY",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "INPUT_ConfigMouseDown",
+      "address": "004a5f10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5f10"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "INPUT_ConfigMouseDown",
+        "GAMEDATA_GetExitFlag3",
+        "UI_ConfigHandleMouseClick",
+        "UI_UpdateConfigControlsState",
+        "SMsgBreakHandlerChain"
+      ],
+      "usedTypes": [
+        "D2UIMouseMsgStrc",
+        "uint32_t"
+      ],
+      "dh": "b12d97d0",
+      "paramStorage": [
+        [
+          "pMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "INPUT_ConfigConfirmEntry",
+      "address": "004a5f70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a5f70"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "INPUT_ConfigConfirmEntry",
+        "GAMEDATA_GetExitFlag3",
+        "UI_ConfigKeyBindModeEnable",
+        "SOUND_PlaySound",
+        "SMsgBreakHandlerChain"
+      ],
+      "usedTypes": [
+        "D2UIMouseMsgStrc"
+      ],
+      "dh": "fa40be4f",
+      "paramStorage": [
+        [
+          "pMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "INPUT_ConfigScreenOpen",
+      "address": "004a6000",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a6000"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "INPUT_ConfigScreenOpen",
+        "GAMEDATA_GetExitFlag3",
+        "GetHwnd",
+        "MESSAGE_UnregisterEventHandlerBatch",
+        "DRAW_RegisterDrawHandlers",
+        "UI_UpdateConfigControlsState",
+        "SMsgBreakHandlerChain"
+      ],
+      "usedTypes": [
+        "D2UIMouseMsgStrc",
+        "int32_t",
+        "uint16_t"
+      ],
+      "dh": "cc198b18",
+      "paramStorage": [
+        [
+          "pMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "INPUT_ConfigKeyBind",
+      "address": "004a60b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a60b0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "INPUT_ConfigKeyBind",
+        "GAMEDATA_GetExitFlag3",
+        "UI_ConfigKeyBindModeDisable",
+        "SOUND_PlaySound",
+        "CMD_SetKeyBinding",
+        "GetTickCount",
+        "SMsgBreakHandlerChain"
+      ],
+      "usedTypes": [
+        "D2UIMouseMsgStrc"
+      ],
+      "dh": "5fc2f7cb",
+      "paramStorage": [
+        [
+          "pMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "INPUT_ConfigKeyBindAlternate",
+      "address": "004a61a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a61a0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "INPUT_ConfigKeyBindAlternate",
+        "GAMEDATA_GetExitFlag3",
+        "CMD_SetKeyBinding",
+        "UI_ConfigKeyBindModeDisable",
+        "SOUND_PlaySound",
+        "GetTickCount",
+        "SMsgBreakHandlerChain"
+      ],
+      "usedTypes": [
+        "D2UIMouseMsgStrc"
+      ],
+      "dh": "923b60bb",
+      "paramStorage": [
+        [
+          "pMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "UI_ConfigSetKeyBinding",
+      "address": "004a6260",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a6260"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_ConfigSetKeyBinding",
+        "CMD_SetKeyBinding",
+        "GetHwnd",
+        "MESSAGE_UnregisterEventHandlerBatch",
+        "DRAW_RegisterDrawHandlers",
+        "GetTickCount"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "c87689bc",
+      "paramStorage": [
+        [
+          "nKeyCode",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "INPUT_ConfigMouseClick",
+      "address": "004a6310",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a6310"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "INPUT_ConfigMouseClick",
+        "GAMEDATA_GetExitFlag3",
+        "UI_ConfigSetKeyBinding",
+        "SMsgBreakHandlerChain"
+      ],
+      "usedTypes": [
+        "D2UIMouseMsgStrc"
+      ],
+      "dh": "4fd75f2e",
+      "paramStorage": [
+        [
+          "pMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "INPUT_ConfigMouseButtonHandler",
+      "address": "004a6350",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a6350"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "INPUT_ConfigMouseButtonHandler",
+        "GAMEDATA_GetExitFlag3",
+        "UI_ConfigSetKeyBinding",
+        "SMsgBreakHandlerChain"
+      ],
+      "usedTypes": [
+        "D2UIMouseMsgStrc",
+        "uint32_t"
+      ],
+      "dh": "4102de30",
+      "paramStorage": [
+        [
+          "pMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "INPUT_ConfigMouseWheelScroll",
+      "address": "004a63b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004a63b0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "INPUT_ConfigMouseWheelScroll",
+        "GAMEDATA_GetExitFlag3",
+        "CMD_SetKeyBinding",
+        "GetTickCount",
+        "UI_ConfigKeyBindModeDisable",
+        "SMsgBreakHandlerChain"
+      ],
+      "usedTypes": [
+        "D2UIMouseMsgStrc"
+      ],
+      "dh": "4291f33e",
+      "paramStorage": [
+        [
+          "pMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "StaticInit_gnUICtrlConfigScrollPosition",
+      "address": "006cace0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006cace0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "StaticInit_gnUICtrlConfigScrollPosition"
+      ],
+      "dh": "bf08645d"
+    }
+  ]
+}

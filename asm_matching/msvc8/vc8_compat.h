@@ -16,10 +16,11 @@
 // same internal linkage and constant-expression status.
 #define constexpr const
 
-// C++11 static_assert as a C++03 negative-array typedef. Same check, no code.
-#define VC8_CAT2(a, b) a##b
-#define VC8_CAT(a, b) VC8_CAT2(a, b)
-#define static_assert(c, m) typedef char VC8_CAT(vc8_static_assert_, __COUNTER__)[(c) ? 1 : -1]
+// C++11 static_assert expands to nothing. A declaration here (the old negative-array
+// typedef) is a symbol the original never had, and VC8 breaks register and operand-order
+// ties by symbol number modulo 64, so every such typedef moved the functions after it.
+// The i686 mingw build checks the same assertions with the same x86 layout.
+#define static_assert(c, m)
 
 #define thread_local __declspec(thread)
 

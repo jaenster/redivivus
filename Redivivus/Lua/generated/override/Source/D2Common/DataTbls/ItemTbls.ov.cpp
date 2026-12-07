@@ -67,10 +67,6 @@ namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_5067 = &ITEMTBL
 namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_5068 = &TXT_GetRuneTableSize; }
 namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_5069 = &ITEMTBLS_CopyRunewordRecord; }
 namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_5070 = &ITEMTBLS_GetRunewordTxtRecord; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_5071 = &DATATBLS_GetMonItemPercentDataTables; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_5072 = &DATATBLS_GetPlrTypeModeDataTables; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_5073 = &DATATBLS_GetMonModeDataTables; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_5074 = &DATATBLS_GetObjTypeModeDataTables; }
 
 D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.GetSetsLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5008, "pn");
 D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.GetSetItemsLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5009, "pn");
@@ -135,10 +131,6 @@ D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_FreeRunes", ::D2Common::DATA
 D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.TXT_GetRuneTableSize", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5068, "p");
 D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_CopyRunewordRecord", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5069, "vnp");
 D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.ITEMTBLS_GetRunewordTxtRecord", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5070, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_GetMonItemPercentDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5071, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_GetPlrTypeModeDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5072, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_GetMonModeDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5073, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_GetObjTypeModeDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5074, "p");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(5008, "D2Common.DATATBLS.ItemTbls.GetSetsLine", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5008, 6, "pn", "D2SetsTxt"),
@@ -204,10 +196,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(5068, "D2Common.DATATBLS.ItemTbls.TXT_GetRuneTableSize", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5068, 6, "p", "D2RunesTxtTableStrc"),
     D2LUA_OV(5069, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_CopyRunewordRecord", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5069, 6, "vnp", "char"),
     D2LUA_OV(5070, "D2Common.DATATBLS.ItemTbls.ITEMTBLS_GetRunewordTxtRecord", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5070, 6, "pn", "D2RunesTxt"),
-    D2LUA_OV(5071, "D2Common.DATATBLS.ItemTbls.DATATBLS_GetMonItemPercentDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5071, 6, "p", "void"),
-    D2LUA_OV(5072, "D2Common.DATATBLS.ItemTbls.DATATBLS_GetPlrTypeModeDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5072, 6, "p", "void"),
-    D2LUA_OV(5073, "D2Common.DATATBLS.ItemTbls.DATATBLS_GetMonModeDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5073, 6, "p", "void"),
-    D2LUA_OV(5074, "D2Common.DATATBLS.ItemTbls.DATATBLS_GetObjTypeModeDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5074, 6, "p", "void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_DataTbls_ItemTbls = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

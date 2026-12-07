@@ -291,6 +291,30 @@
       "dh": "951a35aa"
     },
     {
+      "name": "UI_ToggleHelpScreen",
+      "address": "004689d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004689d0"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_ToggleHelpScreen",
+        "GAMEDATA_GetExitFlag3",
+        "IsPlayerDead",
+        "SetUIFlag",
+        "SRegLoadValue",
+        "SRegSaveValue"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "dbb71b60"
+    },
+    {
       "name": "CMD_ToggleAutomap",
       "address": "00468a30",
       "lines": [
@@ -841,6 +865,29 @@
         "uint32_t"
       ],
       "dh": "3ebf5dab"
+    },
+    {
+      "name": "UI_ToggleBeltRows",
+      "address": "00468f00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00468f00"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_ToggleBeltRows",
+        "GetPlayerUnit_UI",
+        "INVENTORY_GetItemByGridOffset",
+        "ITEMS_IsA",
+        "SetUIFlag"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "uint32_t"
+      ],
+      "dh": "d59697a5"
     },
     {
       "name": "thunk_NET_D2GS_CLIENT_Send_SHORT_Walk",

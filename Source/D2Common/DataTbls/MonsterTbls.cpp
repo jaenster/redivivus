@@ -1242,6 +1242,20 @@ void __stdcall DATATBLS_UnloadMonItemPercentTxt() {
     DataTbls::UnloadBin(pMonItemPercentTxt);
 }
 
+} // namespace D2Common::DATATBLS::MonsterTbls
+
+// The exported getter keeps its ItemTbls name and namespace; its address lies between
+// DATATBLS_UnloadMonItemPercentTxt and DATATBLS_GetMonItemPercentTxtRecord.
+namespace D2Common::DATATBLS::ItemTbls {
+
+void * __stdcall DATATBLS_GetMonItemPercentDataTables() {
+    return &MonsterTbls::gnMonItemPercentTxtRecordCount;
+}
+
+} // namespace D2Common::DATATBLS::ItemTbls
+
+namespace D2Common::DATATBLS::MonsterTbls {
+
 D2MonItemPercentTxt * __stdcall DATATBLS_GetMonItemPercentTxtRecord(int32_t nRecordId) {
     if (!(nRecordId < (int)gnMonItemPercentTxtRecordCount && nRecordId != -1)) {
       return nullptr;

@@ -326,7 +326,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                 i ? "," : "", i, (int)pUnit->eAnimMode.field_1c,
                 (int)pPath->Coords.tSubtile.nPosX, (int)pPath->Coords.tSubtile.nPosY,
                 (int)pPath->tTargetCoord.nX, (int)pPath->tTargetCoord.nY,
-                (int)pPath->nSavedTargetX, (int)pPath->nSavedTargetY,
+                (int)pPath->tSavedTargetCoord.nX, (int)pPath->tSavedTargetCoord.nY,
                 (int)pPath->dwPathPoints, (int)pPath->nPathPointIndex, (int)pPath->nSavedPathPoints,
                 (int)pPath->ePathType, (int)pPath->dwPrevPathType,
                 (unsigned)pPath->nFlags, (unsigned)pPath->nCollisionFlag,
