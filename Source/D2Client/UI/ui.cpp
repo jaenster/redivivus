@@ -3589,93 +3589,60 @@ void __stdcall DRAW_UI_DeathMessage() {
     // Static local variables (originally global data)
     static BOOL gbDeathMessageActive; D2_STATIC_GUARD_BSS(gbDeathMessageActive, "D2Client::UI::ui::DRAW_UI_DeathMessage::gbDeathMessageActive");
 
-    uint8_t nGameDifficulty;
-    int nGoldLost;
-    uint16_t* pDwFill;
     uint16_t wszDeathMessage[256];
     char szImagePath[260];
     char szLangAbbrev[4];
-    D2UnitStrc* pUnit;
-    pUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
     if (!pUnit) {
       return;
     }
-
-    int nCenterY;
-    nCenterY = UNIT::CUnit::IsActive(pUnit);
-    if (!nCenterY) {
-      gbDeathMessageActive = 0;
-      return;
-    }
-
-    nCenterY = Inv::ScreenSizeY / 2;
-    D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation(szLangAbbrev, 0);
-    if (!gpDC6YouDiedHardcoreImage) {
-      sprintf(szImagePath, "%s\\UI\\%s\\youdiedhardcore", "DATA\\LOCAL", szLangAbbrev);
-      gpDC6YouDiedHardcoreImage = Core::Archive::IMAGE_LoadDC6Ex(szImagePath, 0);
+    if (UNIT::CUnit::IsActive(pUnit)) {
+      int nY = Inv::ScreenSizeY / 2 - 0x5e;
+      D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation(szLangAbbrev, 0);
+      if (!gpDC6YouDiedHardcoreImage) {
+        sprintf(szImagePath, "%s\\UI\\%s\\youdiedhardcore", "DATA\\LOCAL", szLangAbbrev);
+        gpDC6YouDiedHardcoreImage = Core::Archive::IMAGE_LoadDC6Ex(szImagePath, 0);
+      }
       if (gpDC6YouDiedHardcoreImage) {
-        D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(gpDC6YouDiedHardcoreImage, ScreenSizeX / 2, nCenterY - 0x5e, 1, DRAW_SOLID, PALETTE_RED);
+        D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(gpDC6YouDiedHardcoreImage, ScreenSizeX / 2, nY, 1, DRAW_SOLID, PALETTE_RED);
       }
-    } else {
-      D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(gpDC6YouDiedHardcoreImage, ScreenSizeX / 2, nCenterY - 0x5e, 1, DRAW_SOLID, PALETTE_RED);
-    }
 
-    int nDrawY;
-    nDrawY = nCenterY - 0x2e;
-    gbDeathMessageActive = 1;
-    if (!gpDC6DeathInstructionImage) {
-      sprintf(szImagePath, "%s\\UI\\%s\\youdiedinst", "DATA\\LOCAL", szLangAbbrev);
-      gpDC6DeathInstructionImage = Core::Archive::IMAGE_LoadDC6Ex(szImagePath, 0);
+      nY += 0x30;
+      gbDeathMessageActive = 1;
+      if (!gpDC6DeathInstructionImage) {
+        sprintf(szImagePath, "%s\\UI\\%s\\youdiedinst", "DATA\\LOCAL", szLangAbbrev);
+        gpDC6DeathInstructionImage = Core::Archive::IMAGE_LoadDC6Ex(szImagePath, 0);
+      }
       if (gpDC6DeathInstructionImage) {
-        D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(gpDC6DeathInstructionImage, ScreenSizeX / 2, nDrawY, 1, DRAW_SOLID, PALETTE_RED);
-      }
-    } else {
-      D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(gpDC6DeathInstructionImage, ScreenSizeX / 2, nDrawY, 1, DRAW_SOLID, PALETTE_RED);
-    }
-
-    for (nGoldLost = 0; nGoldLost < 0x100; nGoldLost++) {
-      wszDeathMessage[nGoldLost] = L'\0';
-    }
-
-    uint32_t nIngameUIFlags;
-    nIngameUIFlags = ClientModeInGame::CLIENTMODE_IsHardcoreCharacter();
-    if (nIngameUIFlags) {
-      pDwFill = D2Lang::StrTable::strtable::GetLocaleString(0x13e8);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszDeathMessage, pDwFill);
-    } else {
-      nGoldLost = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_goldlost, 0);
-      if (!nGoldLost) {
-        goto draw_exp_loss_line;
+        D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(gpDC6DeathInstructionImage, ScreenSizeX / 2, nY, 1, DRAW_SOLID, PALETTE_RED);
       }
 
-      nDrawY = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_goldlost, 0);
-      D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszDeathMessage, D2Lang::StrTable::strtable::GetLocaleString(0x13e6), nDrawY);
-    }
+      for (int i = 0; i < _countof(wszDeathMessage); i++) {
+        wszDeathMessage[i] = 0;
+      }
+      if (ClientModeInGame::CLIENTMODE_IsHardcoreCharacter()) {
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszDeathMessage, D2Lang::StrTable::strtable::GetLocaleString(0x13e8));
+        nY += 0x30;
+        D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
+        int nWidth = D2Win::Src::D2WinFont::DRAW_text0(wszDeathMessage);
+        D2Win::Src::D2WinFont::DRAW_text(wszDeathMessage, SpellSel::WindowSizeX / 2 - nWidth / 2, nY, 1, 1);
+      } else if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_goldlost, 0)) {
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszDeathMessage, D2Lang::StrTable::strtable::GetLocaleString(0x13e6), D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_goldlost, 0));
+        nY += 0x30;
+        D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
+        int nWidth = D2Win::Src::D2WinFont::DRAW_text0(wszDeathMessage);
+        D2Win::Src::D2WinFont::DRAW_text(wszDeathMessage, SpellSel::WindowSizeX / 2 - nWidth / 2, nY, 1, 1);
+      }
 
-    nDrawY = nCenterY + 2;
-    D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
-    int32_t nTextWidth;
-    nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszDeathMessage);
-    D2Win::Src::D2WinFont::DRAW_text(wszDeathMessage, SpellSel::WindowSizeX / 2 - nTextWidth / 2, nDrawY, 1, 1);
-    draw_exp_loss_line:
-    nGameDifficulty = GAME::Game::GetDificulity();
-    if (nGameDifficulty <= '\0') {
-      return;
+      if (GAME::Game::GetDificulity() > DIFFICULTY_NORMAL && !ClientModeInGame::CLIENTMODE_IsHardcoreCharacter()) {
+        D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
+        int nWidth = D2Win::Src::D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString(0x13e7));
+        nY += 0x30;
+        D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x13e7), SpellSel::WindowSizeX / 2 - nWidth / 2, nY, 1, 1);
+      }
+    } else {
+      gbDeathMessageActive = 0;
     }
-
-    nIngameUIFlags = ClientModeInGame::CLIENTMODE_IsHardcoreCharacter();
-    if (nIngameUIFlags) {
-      return;
-    }
-
-    D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
-    pDwFill = D2Lang::StrTable::strtable::GetLocaleString(0x13e7);
-    nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pDwFill);
-    BOOL bDrawMultiline = 1;
-    int32_t nTextColor = 1;
-    nDrawY += 0x30;
-    nCenterY = SpellSel::WindowSizeX / 2;
-    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x13e7), nCenterY - nTextWidth / 2, nDrawY, nTextColor, bDrawMultiline);
 }
 
 // 1.14d mac: 000f9f83
