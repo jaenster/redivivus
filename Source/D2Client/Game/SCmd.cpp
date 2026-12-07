@@ -3391,211 +3391,136 @@ void __fastcall NET_D2GS_CLIENT_Incoming0xAB(D2GSPacketSrv0xAB * pBytes) {
     Roster::SetRosterPlayerHpPercent(pBytes->dwUnitGUID, (uint8_t)((int)(pBytes->nHpPercent128 * 100) / 128));
 }
 
-// Client-side handler for server packet 0xAC (assign/create monster unit). Reads fixed header (unitGUID@+1, monstatId@+5, x@+7, y@+9, hp byte@+0xb) then a bit stream from +0xd: unit type, optional component/equipment bytes per MonStats2 layout, monster-type flags (Champion/Unique/SuperUnique/Minion/Ghostly), optional super-unique index and name, nameId and owner GUID. Calls UNIT_CreateMonster to instantiate the client unit, resets its anim frame cache, seeds maxhp/hitpoints and a packed x+y pierce-idx stat, stores owner info, then drains a (statId,value[,param]) list per ItemStatCost sendBits into a freshly attached stat list. Skips HP seeding for the local player's hireling. NOTE: pUnit is read after UNIT_CreateMonster but the call's return is not visibly assigned to it in this decompile (likely an out/return artifact).
+// Client-side handler for server packet 0xAC (assign/create monster unit). Reads fixed header (unitGUID@+1, monstatId@+5, x@+7, y@+9, hp byte@+0xb) then a bit stream from +0xd: unit type, optional component/equipment bytes per MonStats2 layout, monster-type flags (Champion/Unique/SuperUnique/Minion/Ghostly), optional super-unique index and name, nameId and owner GUID. Calls UNIT_CreateMonster to instantiate the client unit, resets its anim frame cache, seeds maxhp/hitpoints and a packed x+y pierce-idx stat, stores owner info, then drains a (statId,value[,param]) list per ItemStatCost sendBits into a freshly attached stat list. Skips HP seeding for the local player's hireling.
 // 1.14d mac: 0007a4d9
 void __fastcall NET_D2GS_CLIENT_Incoming0xAC(char * pPacketData) {
-    int i;
-    uint32_t nBitVal;
-    int32_t nSignedBits;
-    uint32_t nTmpBit;
-    uint32_t bIsGhostly;
-    char* pNameWrite;
-    uint16_t wMonsterFlagBits;
-    int nComponentIdx;
-    D2ItemStatCostTxt* pItemStatCost;
-    D2CreateMonsterUnitStrc sCreateMonster;
+    int nUnitGUID = *(int*)(pPacketData + 1);
+    uint16_t nX = *(uint16_t*)(pPacketData + 7);
+    uint16_t nY = *(uint16_t*)(pPacketData + 9);
+    int16_t nClassId = *(int16_t*)(pPacketData + 5);
     D2BitBufferStrc bitBuffer;
-    uint8_t aComponentBuf[16];
+    uint8_t aComponents[16];
     uint8_t aMonUModList[9];
-    uint32_t nPosX;
-    uint16_t wMonsterTypeBits;
-    uint8_t nSendBits;
-    D2MonStats2Txt* pMonStats2Txt;
-    int nPacketUnitGUID;
-    nPacketUnitGUID = *(int*)(pPacketData + 1);
-    uint16_t wPacketX;
-    wPacketX = *(uint16_t*)(pPacketData + 7);
-    uint16_t wPacketY;
-    wPacketY = *(uint16_t*)(pPacketData + 9);
-    short int nPacketMonstatId;
-    nPacketMonstatId = *(short int*)(pPacketData + 5);
     Fog::BitBuffer::InitBitBuffer(&bitBuffer, (uint8_t*)(pPacketData + 0xd), (uint8_t)pPacketData[0xc] - 0xd);
-    eD2UnitType eUnitTypeBits;
-    eUnitTypeBits = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 4);
-    uint8_t* pComponentData;
-    pComponentData = 0;
-    uint32_t nReadBits;
-    nReadBits = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1);
-    if (nReadBits) {
-      i = (int)nPacketMonstatId;
-      if (i < 0) {
-        return;
+    uint8_t nMode = (uint8_t)Fog::BitBuffer::ReadUnsigned(&bitBuffer, 4);
+    uint8_t* pComponents = nullptr;
+    if (Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1)) {
+      D2MonStats2Txt* pMonStats2Txt = nullptr;
+      int nMonStatsId = nClassId;
+      if (nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+        int nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId].MonStatsEx;
+        if (nMonStats2Id >= 0 && nMonStats2Id < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
+          pMonStats2Txt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStats2Id;
+        }
       }
-      if (i >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-        return;
-      }
-
-      i = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[i].MonStatsEx;
-      if (i < 0) {
-        return;
-      }
-      if (i >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
+      if (!pMonStats2Txt) {
         return;
       }
 
-      pMonStats2Txt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx;
-      if (!(pMonStats2Txt + i)) {
-        return;
+      pComponents = aComponents;
+      for (int i = 0; i < 16; i++) {
+        int nChoices = pMonStats2Txt->aComponents[i];
+        aComponents[i] = (uint8_t)Fog::BitBuffer::ReadUnsigned(&bitBuffer, nChoices < 3 ? 1 : Fog::Memory::BitLength(nChoices - 1));
       }
-
-      pComponentData = aComponentBuf;
-      nComponentIdx = 0;
-      do {
-        nBitVal = (uint32_t)pMonStats2Txt[i].aComponents[nComponentIdx];
-        nSignedBits = (int32_t)nBitVal < 3 ? 1 : Fog::Memory::BitLength(nBitVal - 1);
-
-        nReadBits = Fog::BitBuffer::ReadUnsigned(&bitBuffer, nSignedBits);
-        aComponentBuf[nComponentIdx] = (uint8_t)nReadBits;
-        nComponentIdx++;
-      } while (nComponentIdx < 0x10);
     }
 
-    nBitVal = 0;
-    uint8_t* pSuperUniqueName;
-    pSuperUniqueName = 0;
-    uint32_t nOwnerGUID;
-    nOwnerGUID = -1;
-    int16_t nSuperUniqueIndex;
-    nSuperUniqueIndex = 0;
-    int16_t nMonStats2Idx;
-    nMonStats2Idx = nSuperUniqueIndex;
-    nSuperUniqueIndex = 0;
-    nReadBits = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1);
-    if (nReadBits) {
-      uint16_t wSuperUniqueBit;
-      /* Champion  */ nReadBits = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1);
-      wMonsterTypeBits = nReadBits ? 4 : 0;
-      /* Unique */ nReadBits = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1);
-      /* SuperUnique  */ nTmpBit = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1);
-      wSuperUniqueBit = nTmpBit ? 2 : 0;
-      /* Minion  */ nTmpBit = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1);
-      /* Ghostly  */ bIsGhostly = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1);
-      wMonsterFlagBits = wMonsterTypeBits | (nReadBits ? 8 : 0) | wSuperUniqueBit | (nTmpBit ? 0x10 : 0) | (bIsGhostly ? 0x40 : 0);
-      nSuperUniqueIndex = nMonStats2Idx;
-      if (wSuperUniqueBit) {
-        /* SuperUniqueIndex  */ nSignedBits = Fog::BitBuffer::ReadSigned(&bitBuffer, 0x10);
-        nSuperUniqueIndex = (int16_t)nSignedBits;
+    uint8_t* pMonUModList = nullptr;
+    uint16_t nMonsterFlags = 0;
+    uint32_t nOwnerGUID = -1;
+    int nBossId = 0;
+    uint16_t nNameSeed = 0;
+    if (Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1)) {
+      nMonsterFlags = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1) ? MONTYPE_CHAMPION : 0;
+      nMonsterFlags |= Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1) ? MONTYPE_UNIQUE : 0;
+      nMonsterFlags |= Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1) ? MONTYPE_SUPERUNIQUE : 0;
+      nMonsterFlags |= Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1) ? MONTYPE_MINION : 0;
+      nMonsterFlags |= Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1) ? MONTYPE_GHOSTLY : 0;
+      if (nMonsterFlags & MONTYPE_SUPERUNIQUE) {
+        nBossId = (uint16_t)Fog::BitBuffer::ReadSigned(&bitBuffer, 16);
       }
 
       memset(aMonUModList, 0, sizeof(aMonUModList));
-      pSuperUniqueName = aMonUModList;
-      nReadBits = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 8);
-      if ((char)nReadBits != '\0') {
-        pNameWrite = (char*)aMonUModList;
-        do {
-          *pNameWrite = (uint8_t)nReadBits;
-          pNameWrite++;
-          nReadBits = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 8);
-        } while ((char)nReadBits != '\0');
+      pMonUModList = aMonUModList;
+      int nUMod = 0;
+      for (uint8_t nMod = (uint8_t)Fog::BitBuffer::ReadUnsigned(&bitBuffer, 8); nMod; nMod = (uint8_t)Fog::BitBuffer::ReadUnsigned(&bitBuffer, 8)) {
+        aMonUModList[nUMod++] = nMod;
       }
 
-      /* nameID  */ nReadBits = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 0x10);
-      nBitVal = (uint8_t)nReadBits;
-      nReadBits = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1);
-      if (nReadBits) {
-        /* OwnerGid  */ nOwnerGUID = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 0x20);
+      nNameSeed = (uint8_t)Fog::BitBuffer::ReadUnsigned(&bitBuffer, 16);
+      if (Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1)) {
+        nOwnerGUID = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 32);
       }
-    } else {
-      wMonsterTypeBits = 0;
-      wMonsterFlagBits = wMonsterTypeBits;
     }
 
-    sCreateMonster.eMonsterType = (int32_t)wMonsterFlagBits;
-    sCreateMonster.nMonstatId = (int32_t)nPacketMonstatId;
-    sCreateMonster.eUnitType = eUnitTypeBits & 0xff;
-    sCreateMonster.nX = (uint32_t)wPacketX;
-    sCreateMonster.nUnitGUID = nPacketUnitGUID;
-    sCreateMonster.nY = (uint32_t)wPacketY;
+    D2CreateMonsterUnitStrc sCreateMonster;
+    memset(&sCreateMonster, 0, sizeof(sCreateMonster));
+    sCreateMonster.nUnitGUID = nUnitGUID;
+    sCreateMonster.nMonstatId = nClassId;
+    sCreateMonster.nX = nX;
+    sCreateMonster.nY = nY;
+    sCreateMonster.eMonsterType = nMonsterFlags;
     sCreateMonster.nOwnerGUID = nOwnerGUID;
-    PalShift::PALSHIFT_LoadMonsterPalShift(sCreateMonster.nMonstatId);
-    D2UnitStrc* pUnit;
-    pUnit = UNIT::CUnit::UNIT_CreateMonster(&sCreateMonster, pComponentData, pSuperUniqueName, nBitVal, nSuperUniqueIndex, 0);
+    sCreateMonster.eUnitType = nMode;
+    PalShift::PALSHIFT_LoadMonsterPalShift(nClassId);
+    D2UnitStrc* pUnit = UNIT::CUnit::UNIT_CreateMonster(&sCreateMonster, pComponents, pMonUModList, nNameSeed, nBossId, 0);
     if (!pUnit) {
       return;
     }
 
     Engine::Gfx::ANIM_ResetMonsterFrameCache(pUnit);
-    nReadBits = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit);
-    if (nReadBits) {
-      nSignedBits = RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 1);
-      if (nPacketUnitGUID == nSignedBits) {
-        goto finish_unit_setup;
-      }
+    if (!D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit) || nUnitGUID != RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 1)) {
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxhp, 0x8000, 0);
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, (uint8_t)pPacketData[0xb] << 8, 0);
     }
 
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxhp, 0x8000, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, (uint32_t)(uint8_t)pPacketData[0xb] << 8, 0);
-    finish_unit_setup:
-    nReadBits = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit);
-    if (nReadBits && (char)eUnitTypeBits == '\x01') {
+    if (D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit) && nMode == 1) {
       pUnit->eUnitFlagsEx &= ~UNITFLAGEX_NODRAW;
     }
 
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_pierce_idx, (uint16_t)((uint32_t)wPacketY + (uint32_t)wPacketX), 0);
-    nReadBits = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1);
-    if (nReadBits) {
-      nReadBits = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 0x1f);
-      D2Common::Units::StoreOwnerInfo(pUnit, UNIT_PLAYER, nReadBits);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_pierce_idx, (uint16_t)(nX + nY), 0);
+    if (Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1)) {
+      D2Common::Units::StoreOwnerInfo(pUnit, UNIT_PLAYER, Fog::BitBuffer::ReadUnsigned(&bitBuffer, 31));
     }
 
-    nReadBits = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1);
-    if (!nReadBits) {
+    if (!Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1)) {
       return;
     }
 
-    D2StatListExStrc* pStatList = 0;
-    int32_t nStatValue = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 9);
-    while (true) {
-      if (nStatValue >= 0x1ff) {
-        break;
-      }
-      if (nStatValue < 0) {
-        break;
-      }
-      if (nStatValue >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-        break;
+    D2StatListExStrc* pStatList = nullptr;
+    for (int nStat = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 9); nStat < 0x1ff; nStat = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 9)) {
+      if (nStat < 0 || nStat >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+        return;
       }
 
-      pItemStatCost = D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + nStatValue;
-      if (!(pItemStatCost && pItemStatCost->sendBits > '\0')) {
-        break;
+      D2ItemStatCostTxt* pItemStatCost = D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + nStat;
+      if (!pItemStatCost || pItemStatCost->sendBits <= 0) {
+        return;
       }
 
-      nPosX = 0;
+      int nLayer = 0;
       if (pItemStatCost->sendParamBits > 0) {
-        nPosX = Fog::BitBuffer::ReadSigned(&bitBuffer, (uint32_t)pItemStatCost->sendParamBits);
-        nPosX &= 0xffff;
+        nLayer = (uint16_t)Fog::BitBuffer::ReadSigned(&bitBuffer, pItemStatCost->sendParamBits);
       }
 
-      nSendBits = pItemStatCost->sendBits;
-      if (nSendBits < 0x20 && pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[1]) {
-        nReadBits = Fog::BitBuffer::ReadSigned(&bitBuffer, (uint32_t)nSendBits);
+      int nValue;
+      if (pItemStatCost->sendBits < 32 && pItemStatCost->aItemStatFlags[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+        nValue = Fog::BitBuffer::ReadSigned(&bitBuffer, pItemStatCost->sendBits);
       } else {
-        nReadBits = Fog::BitBuffer::ReadUnsigned(&bitBuffer, (uint32_t)nSendBits);
+        nValue = Fog::BitBuffer::ReadUnsigned(&bitBuffer, pItemStatCost->sendBits);
       }
-      if (!pStatList && (pStatList = D2Common::Stats::StatsEx::GetStatList(pUnit, STATE_none, 0x40) , !pStatList)) {
-        nSignedBits = D2Common::Units::GetGUID(pUnit);
-        pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 0x40, 0, D2Common::Units::GetType(pUnit), nSignedBits);
-        D2Common::Stats::StatsEx::SetState(pStatList, STATE_none);
-        D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatList, 1);
-        if (pStatList) {
-          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, nStatValue, nReadBits, nPosX);
+
+      if (!pStatList) {
+        pStatList = D2Common::Stats::StatsEx::GetStatList(pUnit, STATE_none, 0x40);
+        if (!pStatList) {
+          pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 0x40, 0, D2Common::Units::GetType(pUnit), D2Common::Units::GetGUID(pUnit));
+          D2Common::Stats::StatsEx::SetState(pStatList, STATE_none);
+          D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatList, 1);
         }
-      } else {
-        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, nStatValue, nReadBits, nPosX);
       }
 
-      nStatValue = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 9);
+      if (pStatList) {
+        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, nStat, nValue, nLayer);
+      }
     }
 }
 
