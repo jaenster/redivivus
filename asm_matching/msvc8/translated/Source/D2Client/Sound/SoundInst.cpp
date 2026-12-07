@@ -249,7 +249,7 @@ D2SoundChannelStrc * __fastcall SOUND_CalculateDistance(int32_t pThis, int, D2So
     return nChannelData;
 }
 
-static void __stdcall SOUND_CalculateUnitDirection(D2UnitStrc * pUnit, int32_t nSoundId, float * pfDirection) {
+static void __stdcall SOUND_CalculateUnitDirection(D2UnitStrc * pUnit, int32_t nSoundId, D2SoundPositionStrc * pDirection) {
     POINT ptPlayer;
     POINT ptUnit;
     int nX;
@@ -270,9 +270,9 @@ static void __stdcall SOUND_CalculateUnitDirection(D2UnitStrc * pUnit, int32_t n
       nX = ptUnit.x;
     }
 
-    pfDirection[0] = (float)(nX - ptPlayer.x);
-    pfDirection[2] = 640.0f;
-    pfDirection[1] = (float)(nY - ptPlayer.y) * 2.0f;
+    pDirection->fX = (float)(nX - ptPlayer.x);
+    pDirection->fZ = 640.0f;
+    pDirection->fY = (float)(nY - ptPlayer.y) * 2.0f;
 }
 
 D2_INLINE float __fastcall SOUND_CalculateUnitDistance(int32_t pThis, int, D2UnitStrc * pUnit) {
@@ -310,11 +310,11 @@ D2_INLINE float __fastcall SOUND_CalculateUnitDistance(int32_t pThis, int, D2Uni
     return 0.0;
 }
 
-static void SOUND_Calculate3DPosition(D2SoundChannelStrc * pChannel, float * pfPosition) {
-    if (pChannel && pfPosition) {
-      memcpy(&pChannel->fPosX, pfPosition, offsetof(D2SoundChannelStrc, fPanResult) - offsetof(D2SoundChannelStrc, fPosX));
-      float fPanX = SOUND_CalculatePanning(pfPosition[0], -2000.0, 2000.0);
-      float fPanY = SOUND_CalculatePanning(pfPosition[1], -2000.0, 2000.0);
+static void SOUND_Calculate3DPosition(D2SoundChannelStrc * pChannel, D2SoundPositionStrc * pPosition) {
+    if (pChannel && pPosition) {
+      pChannel->sPosition = *pPosition;
+      float fPanX = SOUND_CalculatePanning(pPosition->fX, -2000.0, 2000.0);
+      float fPanY = SOUND_CalculatePanning(pPosition->fY, -2000.0, 2000.0);
       pChannel->fPanResult = _Utils::CalculateHypotenusePowered(fPanX, fPanY);
       return;
     }
@@ -332,11 +332,11 @@ void __fastcall SOUND_PlayEnvironmentSound(int32_t nSoundId, int32_t nPosX, int3
     for (D2SoundChannelNodeStrc* pNode = gpActiveSoundChannelsHead; pNode; pNode = pNode->pNext) {
       D2SoundChannelStrc* pChannel = pNode->pChannel;
       if (pChannel->nChannelHandle == nSoundId) {
-        float afPosition[3];
-        afPosition[0] = (float)nPosX;
-        afPosition[1] = (float)nPosY;
-        afPosition[2] = (float)nPosZ + 640.0;
-        SOUND_Calculate3DPosition(pChannel, afPosition);
+        D2SoundPositionStrc sPosition;
+        sPosition.fX = (float)nPosX;
+        sPosition.fY = (float)nPosY;
+        sPosition.fZ = (float)nPosZ + 640.0;
+        SOUND_Calculate3DPosition(pChannel, &sPosition);
         return;
       }
     }
@@ -374,16 +374,16 @@ int __fastcall SOUND_PlaySound(eD2Sounds nSoundId, D2UnitStrc * pUnit, int32_t n
       pChannel->nParam = nParam;
       pChannel->nPriority = 0xff;
       pChannel->nPriorityByte = pSoundsTxt->Priority;
-      float fPosVec[3];
+      D2SoundPositionStrc sPosition;
       if (pUnit) {
-        SOUND_CalculateUnitDirection(pUnit, nSoundId, fPosVec);
-        SOUND_Calculate3DPosition(pChannel, fPosVec);
+        SOUND_CalculateUnitDirection(pUnit, nSoundId, &sPosition);
+        SOUND_Calculate3DPosition(pChannel, &sPosition);
         pChannel->fUnitDistance = vc8_thiscall(SOUND_CalculateUnitDistance)(nSoundId, pUnit);
       } else {
-        fPosVec[0] = 0.0f;
-        fPosVec[1] = 0.0f;
-        fPosVec[2] = 320.0f;
-        SOUND_Calculate3DPosition(pChannel, fPosVec);
+        sPosition.fX = 0.0f;
+        sPosition.fY = 0.0f;
+        sPosition.fZ = 320.0f;
+        SOUND_Calculate3DPosition(pChannel, &sPosition);
       }
     }
 
@@ -631,7 +631,7 @@ uint32_t __fastcall SOUND_FindChannelForSound(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00097012
-void Unreferenced_004b9eb0() {
+D2_INLINE void Unreferenced_004b9eb0() {
     if (SoundHdr::SOUNDHDR_GetGlobal3() % 3 == 0) {
       const eD2Sounds nSoundId = _Utils::RollRandomNumber(0xb76, 0x1230);
       SOUND_PlaySound(nSoundId, nullptr, 0, 0, 0);
@@ -744,9 +744,8 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
     }
 
     D2SoundListNodeStrc* pFreeList = nullptr;
-    if (gbSoundChaosEnabled && SoundHdr::SOUNDHDR_GetGlobal3() % 3 == 0) {
-      const eD2Sounds nRandomSoundId = _Utils::RollRandomNumber(0xb76, 0x1230);
-      SOUND_PlaySound(nRandomSoundId, nullptr, 0, 0, 0);
+    if (gbSoundChaosEnabled) {
+      Unreferenced_004b9eb0();
     }
 
     D2SoundChannelNodeStrc* pNode;
@@ -806,16 +805,16 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
       }
 
       if (GAME::Game::ServerLoadingComplete && pSoundsTxt->Tracking && pChannel->pUnitList) {
-        float afDirection[3];
-        float afClosest[3];
-        afDirection[0] = 0.0f;
-        afDirection[1] = 0.0f;
-        afDirection[2] = 0.0f;
+        D2SoundPositionStrc sDirection;
+        D2SoundPositionStrc sClosest;
+        sDirection.fX = 0.0f;
+        sDirection.fY = 0.0f;
+        sDirection.fZ = 0.0f;
         D2UnitStrc* pClosestUnit = nullptr;
         int nUnitCount = 0;
-        afClosest[0] = 0.0f;
-        afClosest[1] = 0.0f;
-        afClosest[2] = 0.0f;
+        sClosest.fX = 0.0f;
+        sClosest.fY = 0.0f;
+        sClosest.fZ = 0.0f;
         float fClosestDist = -1.0f;
         float fOcclusionSum = 0.0f;
         for (D2SoundListNodeStrc* pUnitNode = pChannel->pUnitList; pUnitNode; pUnitNode = pUnitNode->pNext) {
@@ -825,12 +824,10 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
             exit(-1);
           }
 
-          SOUND_CalculateUnitDirection(pUnit, pChannel->nSoundId, afDirection);
-          const float fDist = _Utils::CalculateHypotenusePowered(afDirection[0], afDirection[1]);
+          SOUND_CalculateUnitDirection(pUnit, pChannel->nSoundId, &sDirection);
+          const float fDist = _Utils::CalculateHypotenusePowered(sDirection.fX, sDirection.fY);
           if (!pClosestUnit || fDist < fClosestDist) {
-            afClosest[0] = afDirection[0];
-            afClosest[1] = afDirection[1];
-            afClosest[2] = afDirection[2];
+            sClosest = sDirection;
             pClosestUnit = pUnit;
             fClosestDist = fDist;
           }
@@ -839,7 +836,7 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
           ++nUnitCount;
         }
 
-        SOUND_Calculate3DPosition(pChannel, afClosest);
+        SOUND_Calculate3DPosition(pChannel, &sClosest);
         const float fTarget = fOcclusionSum / nUnitCount;
         if (fTarget > pChannel->fUnitDistance) {
           pChannel->fUnitDistance = SOUND_MinFloat(pChannel->fUnitDistance + 0.05000000074505806, fTarget);
@@ -874,7 +871,7 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
             nListKey = pChannel->pUnitList->nItemKey;
           }
 
-          const BOOL bHasPosition = pChannel->fPosX != 0.0f || pChannel->fPosY != 0.0f || pChannel->fPosZ != 0.0f;
+          const BOOL bHasPosition = pChannel->sPosition.fX != 0.0f || pChannel->sPosition.fY != 0.0f || pChannel->sPosition.fZ != 0.0f;
           if (pSoundsTxt->Defer_Inst || pSoundsTxt->Stop_Inst) {
             pRival = SOUND_SetChannelProperties(pSoundsTxt->nGroupStartIndex, nListKey, pChannel);
           }
@@ -1048,6 +1045,7 @@ void __fastcall SOUND_StopUnitSoundByIndex(int32_t nChannelHandle, D2UnitStrc * 
 
 static void * keep_004b9470 = (0 ? (SOUND_FreeChannelUnitList(*(D2SoundChannelStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004b94a0 = (0 ? (SOUNDINST_StopChannel(*(D2SoundChannelStrc * *)0), (void *)0) : (void *)0);
+static void * keep_004b9eb0 = (0 ? (Unreferenced_004b9eb0(), (void *)0) : (void *)0);
 static void * keep_004b9bb0 = (0 ? (Unreferenced_004b9bb0(*(D2SoundChannelStrc * *)0), (void *)0) : (void *)0);
 
 }} // namespace D2Client::Sound

@@ -476,26 +476,6 @@ void __fastcall SOUND_Initialize(uint32_t dwLanguageCode, BOOL bSoundInBackgroun
 }
 #endif
 
-void __fastcall SOUND_InitMusicBuffer(BOOL bSoundInBackground) {
-    // Static local variables (originally global data)
-    static uint32_t gnMusicBufferSize; D2_STATIC_GUARD_BSS(gnMusicBufferSize, "D2Sound::Sound::SOUND_InitMusicBuffer::gnMusicBufferSize");
-
-    gnMusicBufferSize = bSoundInBackground;
-    IDirectSound* pArchive = SOUND_GetDirectSoundDevice();
-    Storm::Source::SFile::SFileDdaInitialize(pArchive);
-    Src::D2SoundFast::gpMusicStreamBuffer = Src::D2SoundSmp::CallSounds(1, gnMusicBufferSize);
-}
-
-// 1.14d mac: 002e9921
-void __stdcall SOUND_FreeMusicBuffer() {
-    if (Src::D2SoundFast::gpMusicStreamBuffer) {
-      Src::D2SoundSmp::SOUNDSMP_Destroy(Src::D2SoundFast::gpMusicStreamBuffer);
-      Src::D2SoundFast::gpMusicStreamBuffer = 0;
-    }
-
-    Storm::Source::SFile::SFileDdaDestroy();
-}
-
 void __stdcall SOUND_StopSoundThread() {
     if (!(ghSoundThread && ghSoundThreadStopEvent)) {
       return;

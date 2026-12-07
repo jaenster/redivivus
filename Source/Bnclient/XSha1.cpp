@@ -1,0 +1,132 @@
+// The CD-key hash's SHA-0 contexts: 00523ac0..005242b0 in 1.14d, after grid.cpp's last function
+// (SHA1Init and SHA0_Update, the run's uncalled copies, are still in D2Client/net_sid.cpp),
+// and on the Mac a unit apart from both grid.cpp and the IDEA cipher (XSHA1_*, 0005bdb9..), in the
+// other order. The callers in grid.cpp do not see these bodies: the original keeps the copied
+// block in DecodeCDKeyHash across GetSHAState, which VC8 forwards when the callee is in its TU.
+
+#include "Source/Bnclient/net_sid.h"
+#include "Source/Bnclient/BnDownload.h"
+#include "Source/Bnclient/BnMessQueue.h"
+#include "Source/Bnclient/BnSend.h"
+#include "Source/Bnclient/BnclientRoot.h"
+#include "Source/Bnclient/Bnet.h"
+#include "Source/Bnclient/Debug.h"
+#include "Source/Bnclient/SRP/SRP.h"
+#include "Source/D2Lang/D2Lang.h"
+#include "Source/Fog/Fog.h"
+#include "Source/globals/globals.h"
+#include "Source/Bnclient/Bnclient.globals.h"
+#include "Source/D2Headers/d2_platform.h"
+#include "Source/Bnclient/net_sid.data.h"
+
+#define DEFAULT_SECURITY_COOKIE 0xBB40E64E
+
+static D2BnSha1ContextStrc g_SHA1Contexts[3] = {}; D2_STATIC_GUARD(g_SHA1Contexts, "g_SHA1Contexts");
+
+namespace Bnclient::_net_sid {
+
+// SHA-0 block transform (plain XOR schedule, no rotate). Every state rotate is SHL|SAR on a signed word, so for negative words it differs from both SHA-0 and SHA-1.
+// Name per redivivus issue #36 (asm-verified hash variant, 00523ba0..00523be3).
+void __stdcall SHA0_Transform(uint32_t * pShaCtx) {
+    int W[80];
+    int i;
+    int a, b, c, d, e, t;
+    for (i = 0; i < 16; i++)
+        W[i] = pShaCtx[7 + i];
+    for (i = 16; i < (int)_countof(W); i++)
+        W[i] = W[i - 3] ^ W[i - 8] ^ W[i - 14] ^ W[i - 16];
+    a = pShaCtx[0];
+    b = pShaCtx[1];
+    c = pShaCtx[2];
+    d = pShaCtx[3];
+    e = pShaCtx[4];
+    for (i = 0; i < 20; i++) {
+        t = ((a << 5) | (a >> 27)) + ((b & c) | (~b & d)) + e + W[i] + 0x5A827999;
+        e = d;
+        d = c;
+        c = (b << 30) | (b >> 2);
+        b = a;
+        a = t;
+    }
+    for (i = 20; i < 40; i++) {
+        t = ((a << 5) | (a >> 27)) + (b ^ c ^ d) + e + W[i] + 0x6ED9EBA1;
+        e = d;
+        d = c;
+        c = (b << 30) | (b >> 2);
+        b = a;
+        a = t;
+    }
+    for (i = 40; i < 60; i++) {
+        t = ((a << 5) | (a >> 27)) + ((b & c) | (b & d) | (c & d)) + e + W[i] + 0x8F1BBCDC;
+        e = d;
+        d = c;
+        c = (b << 30) | (b >> 2);
+        b = a;
+        a = t;
+    }
+    for (i = 60; i < (int)_countof(W); i++) {
+        t = ((a << 5) | (a >> 27)) + (b ^ c ^ d) + e + W[i] + 0xCA62C1D6;
+        e = d;
+        d = c;
+        c = (b << 30) | (b >> 2);
+        b = a;
+        a = t;
+    }
+    pShaCtx[0] += a;
+    pShaCtx[1] += b;
+    pShaCtx[2] += c;
+    pShaCtx[3] += d;
+    pShaCtx[4] += e;
+}
+
+// 1.14d mac: 0005bdb9
+void __stdcall NET_SID_CLIENT_ClearSHAContexts() {
+    memset(g_SHA1Contexts, 0, sizeof(g_SHA1Contexts));
+}
+
+// 1.14d mac: 0005bde0
+void __fastcall NET_SID_CLIENT_GetSHAState(int32_t nCtxIndex, uint32_t * pdwStateOut) {
+    if (!pdwStateOut) {
+      return;
+    }
+
+    pdwStateOut[0] = g_SHA1Contexts[nCtxIndex].aState[0];
+    pdwStateOut[1] = g_SHA1Contexts[nCtxIndex].aState[1];
+    pdwStateOut[2] = g_SHA1Contexts[nCtxIndex].aState[2];
+    pdwStateOut[3] = g_SHA1Contexts[nCtxIndex].aState[3];
+    pdwStateOut[4] = g_SHA1Contexts[nCtxIndex].aState[4];
+}
+
+// 1.14d mac: 0005be0f
+void __fastcall NET_SID_CLIENT_SHA1Compress(int32_t nCtxIndex, uint32_t * pdwBlock, uint32_t * pdwOutHash) {
+    D2BnSha1ContextStrc* pCtx = &g_SHA1Contexts[nCtxIndex];
+    int nBitCount = pCtx->nBitCountLow + 0x200;
+    if (nBitCount < (int)pCtx->nBitCountLow) {
+      pCtx->nBitCountHigh++;
+    }
+
+    pCtx->nBitCountLow = nBitCount;
+    memcpy(pCtx->abyBlock, pdwBlock, sizeof(pCtx->abyBlock));
+    SHA0_Transform(pCtx->aState);
+    if (!pdwOutHash) {
+      return;
+    }
+
+    for (int i = 0; i < 5; i++) {
+      pdwOutHash[i] = g_SHA1Contexts[nCtxIndex].aState[i];
+    }
+}
+
+// 1.14d mac: 0005c217
+void __fastcall NET_SID_CLIENT_InitSHAContext(int32_t nCtxIndex) {
+    D2BnSha1ContextStrc* pCtx = &g_SHA1Contexts[nCtxIndex];
+    pCtx->aState[0] = 0x67452301;
+    pCtx->aState[1] = 0xefcdab89;
+    pCtx->aState[2] = 0x98badcfe;
+    pCtx->aState[3] = 0x10325476;
+    pCtx->aState[4] = 0xc3d2e1f0;
+    pCtx->nBitCountLow = 0;
+    pCtx->nBitCountHigh = 0;
+}
+
+} // namespace Bnclient::_net_sid

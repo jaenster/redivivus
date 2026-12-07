@@ -380,6 +380,7 @@ void __fastcall SOUND_UpdateChannelParams(D2ClientSoundChannelStrc * pSoundChann
     }
 
     D2SoundChannelStrc* pActiveSound = pSoundChannel->pActiveSound;
+    const D2SoundPositionStrc* pPosition = &pActiveSound->sPosition;
     D2SoundsTxt* pSoundsTxt = D2Client::Sound::SoundHdr::TXT_sounds_GetLineBySoundId(pActiveSound->nSoundId);
     float fFalloffMin = D2Client::Sound::SoundHdr::SOUNDHDR_GetFalloffMin(pActiveSound->nSoundId);
     float fFalloffMax = D2Client::Sound::SoundHdr::SOUNDHDR_GetFalloffMax(pActiveSound->nSoundId);
@@ -413,12 +414,12 @@ void __fastcall SOUND_UpdateChannelParams(D2ClientSoundChannelStrc * pSoundChann
       }
     }
 
-    if (nVolume == pSoundChannel->nLastVolume && pActiveSound->fUnitDistance == pSoundChannel->dwLastEaxObstruction && !memcmp(&pActiveSound->fPosX, &pSoundChannel->dwLastPosX, 3 * sizeof(float))) {
+    if (nVolume == pSoundChannel->nLastVolume && pActiveSound->fUnitDistance == pSoundChannel->dwLastEaxObstruction && !memcmp(pPosition, &pSoundChannel->sLastPosition, sizeof(D2SoundPositionStrc))) {
       return;
     }
 
     int nFinalVolume = nVolume;
-    float fDistance = _Utils::CalculateHypotenuse(pActiveSound->fPosX, pActiveSound->fPosY);
+    float fDistance = _Utils::CalculateHypotenuse(pPosition->fX, pPosition->fY);
     if (fDistance > fFalloffMin) {
       float fNumerator = fFalloffMax - fDistance;
       float fDenominator = fFalloffMax - fFalloffMin;
@@ -426,9 +427,9 @@ void __fastcall SOUND_UpdateChannelParams(D2ClientSoundChannelStrc * pSoundChann
     }
 
     nFinalVolume = pSoundsTxt->Volume * nFinalVolume / 0xff;
-    float fX = pActiveSound->fPosX * 0.003125;
-    float fY = pActiveSound->fPosY * 0.003125;
-    float fZ = pActiveSound->fPosZ * 0.003125;
+    float fX = pPosition->fX * 0.0031250000465661287;
+    float fY = pPosition->fY * 0.0031250000465661287;
+    float fZ = pPosition->fZ * 0.0031250000465661287;
     if (!pSoundChannel->nChannelType) {
       int nPanVolume;
       uint32_t nPan;
@@ -443,9 +444,7 @@ void __fastcall SOUND_UpdateChannelParams(D2ClientSoundChannelStrc * pSoundChann
 
     D2Sound::Src::D2SoundSmp::SOUNDSMP_SetEaxObstruction(pSoundChannel->pSoundSmp, pActiveSound->fUnitDistance);
     D2Sound::Src::D2SoundSmp::SOUNDSMP_SetVolume(pSoundChannel->pSoundSmp, nFinalVolume);
-    pSoundChannel->dwLastPosX = pActiveSound->fPosX;
-    pSoundChannel->dwLastPosY = pActiveSound->fPosY;
-    pSoundChannel->dwLastPosZ = pActiveSound->fPosZ;
+    pSoundChannel->sLastPosition = *pPosition;
     pSoundChannel->nLastVolume = nVolume;
     pSoundChannel->dwLastEaxObstruction = pActiveSound->fUnitDistance;
 }
@@ -565,7 +564,7 @@ D2ClientSoundChannelStrc * __fastcall SOUND_PlaySoundWithPanning(D2SoundChannelS
 
     pPlayingChannel->dwLastEaxObstruction = 0.0;
     pPlayingChannel->nLastVolume = -1;
-    memset(&pPlayingChannel->dwLastPosX, 0, offsetof(D2ClientSoundChannelStrc, nLastVolume) - offsetof(D2ClientSoundChannelStrc, dwLastPosX));
+    memset(&pPlayingChannel->sLastPosition, 0, sizeof(pPlayingChannel->sLastPosition));
     SOUND_UpdateChannelParams(pPlayingChannel);
     D2SoundChannelStrc* pSoundDescBackup = pSoundDesc;
     if (!pSoundTxt->Stream) {

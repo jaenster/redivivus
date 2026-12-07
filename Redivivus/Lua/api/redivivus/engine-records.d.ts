@@ -1578,17 +1578,6 @@ export interface D2ClientMonAnimModeEntryStrc {
     nField4: number;
     nField8: number;
 }
-/** struct D2ClientSoundChannelStrc (Source/D2Client/D2Client.h). */
-export interface D2ClientSoundChannelStrc {
-    pSoundSmp: Pointer<"D2SoundSmpStrc">;
-    nChannelType: number;
-    pActiveSound: Pointer<"D2SoundChannelStrc">;
-    dwLastPosX: number;
-    dwLastPosY: number;
-    dwLastPosZ: number;
-    nLastVolume: number;
-    dwLastEaxObstruction: number;
-}
 /** struct D2ClientSpriteLoadStatusStrc (Source/globals/globals.h). */
 export interface D2ClientSpriteLoadStatusStrc {
     aLoaded: CArray<number>;
@@ -25471,15 +25460,6 @@ export interface D2RoomCollisionGridStrc {
     pMapStart: Pointer<"eCollisionFlags">;
     aMap: CArray<number>;
 }
-/** struct D2RoomCoordListStrc (Source/D2Common/D2Common.h). */
-export interface D2RoomCoordListStrc {
-    pBox: D2DrlgCoordStrc;
-    pRect: CData;
-    bNode: number;
-    nRoomActive: number;
-    nIndex: number;
-    pNext: Pointer<"D2RoomCoordListStrc">;
-}
 /** struct D2RoomExStrc (Source/D2Common/D2Common.h). */
 export interface D2RoomExStrc {
     pOrth: Pointer<"D2DrlgOrthStrc">;
@@ -26367,32 +26347,6 @@ export interface D2SocketOffsetStrc {
 export interface D2SoundChannelNodeStrc {
     pChannel: Pointer<"D2SoundChannelStrc">;
     pNext: Pointer<"D2SoundChannelNodeStrc">;
-}
-/** struct D2SoundChannelStrc (Source/D2Client/D2Client.h). */
-export interface D2SoundChannelStrc {
-    pListNode: Pointer<"int">;
-    nSoundId: number;
-    nChannelHandle: number;
-    fPosX: number;
-    fPosY: number;
-    fPosZ: number;
-    fPanResult: number;
-    nPriority: number;
-    fUnitDistance: number;
-    nParam: number;
-    pUnitList: Pointer<"D2SoundListNodeStrc">;
-    pClientChannel: Pointer<"D2ClientSoundChannelStrc">;
-    nPlayMode: number;
-    nScheduledTime: number;
-    nVolume: number;
-    nPriorityByte: number;
-    bStopFlag: number;
-    undefined_0x41: CArray<number>;
-    bFadeActive: number;
-    nFadeInitialVolume: number;
-    nFadeDir: number;
-    nFadeStartTime: number;
-    nFadeEndTime: number;
 }
 /** struct D2SoundEaxEnvironStrc (Source/D2Client/D2Client.h). */
 export interface D2SoundEaxEnvironStrc {
@@ -29806,7 +29760,6 @@ export interface EngineRecords {
     D2ClientHotKeyStrc: D2ClientHotKeyStrc;
     D2ClientLightPulseStrc: D2ClientLightPulseStrc;
     D2ClientMonAnimModeEntryStrc: D2ClientMonAnimModeEntryStrc;
-    D2ClientSoundChannelStrc: D2ClientSoundChannelStrc;
     D2ClientSpriteLoadStatusStrc: D2ClientSpriteLoadStatusStrc;
     D2ClientTimerStrc: D2ClientTimerStrc;
     D2ClientVisibilityBufferStrc: D2ClientVisibilityBufferStrc;
@@ -30567,7 +30520,6 @@ export interface EngineRecords {
     D2RepairTypeEntryStrc: D2RepairTypeEntryStrc;
     D2ResistTableEntry: D2ResistTableEntry;
     D2RoomCollisionGridStrc: D2RoomCollisionGridStrc;
-    D2RoomCoordListStrc: D2RoomCoordListStrc;
     D2RoomExStrc: D2RoomExStrc;
     D2RoomStrc: D2RoomStrc;
     D2RosterLinkListStrc: D2RosterLinkListStrc;
@@ -30654,7 +30606,6 @@ export interface EngineRecords {
     D2SockaddrInStrc: D2SockaddrInStrc;
     D2SocketOffsetStrc: D2SocketOffsetStrc;
     D2SoundChannelNodeStrc: D2SoundChannelNodeStrc;
-    D2SoundChannelStrc: D2SoundChannelStrc;
     D2SoundEaxEnvironStrc: D2SoundEaxEnvironStrc;
     D2SoundEnvironTxt: D2SoundEnvironTxt;
     D2SoundListNodeStrc: D2SoundListNodeStrc;
