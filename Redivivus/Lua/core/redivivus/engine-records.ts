@@ -718,19 +718,6 @@ export interface D2AutoMapLvlTbls {
     nCellNo: CArray<number>;
     nSize: number;
 }
-/** struct D2AutomapCellStrc (Source/D2Client/D2AutomapCellStrc.h). */
-export interface D2AutomapCellStrc {
-    fSaved: boolean;
-    field_0x1: number;
-    field_0x2: number;
-    field_0x3: number;
-    nCellNo: number;
-    xPixel: number;
-    yPixel: number;
-    wWeight: number;
-    pLess: Pointer<"D2AutomapCellStrc">;
-    pMore: Pointer<"D2AutomapCellStrc">;
-}
 /** struct D2AutomapDrawCtxStrc (Source/D2Client/UI/Automap.h). */
 export interface D2AutomapDrawCtxStrc {
     pDC6: Pointer<"DC6">;
@@ -769,11 +756,6 @@ export interface D2AutomapLayerStrc {
 export interface D2AutomapRelatedTxt {
     nIndex: number;
     nCount: number;
-}
-/** struct D2AutomapStrc (Source/D2Client/D2Client.h). */
-export interface D2AutomapStrc {
-    pAutomapCellList: CArray<D2AutomapCellStrc>;
-    pNext: Pointer<"D2AutomapStrc">;
 }
 /** struct D2AutomapTxt (Source/D2Common/DataTbls/LvlTbls.h). */
 export interface D2AutomapTxt {
@@ -29678,12 +29660,10 @@ export interface EngineRecords {
     D2AttackSpeedStringStrc: D2AttackSpeedStringStrc;
     D2AuraEnchantedStrc: D2AuraEnchantedStrc;
     D2AutoMapLvlTbls: D2AutoMapLvlTbls;
-    D2AutomapCellStrc: D2AutomapCellStrc;
     D2AutomapDrawCtxStrc: D2AutomapDrawCtxStrc;
     D2AutomapFileEntryStrc: D2AutomapFileEntryStrc;
     D2AutomapLayerStrc: D2AutomapLayerStrc;
     D2AutomapRelatedTxt: D2AutomapRelatedTxt;
-    D2AutomapStrc: D2AutomapStrc;
     D2AutomapTxt: D2AutomapTxt;
     D2AutomapUnknown: D2AutomapUnknown;
     D2BNetChatEventStrc: D2BNetChatEventStrc;

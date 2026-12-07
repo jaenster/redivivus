@@ -1796,108 +1796,90 @@ int __stdcall SPRITECACHE_GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bChe
     // Static local variables (originally global data)
     static uint32_t gbSpriteCachePaletteReloadNeeded; D2_STATIC_GUARD_BSS(gbSpriteCachePaletteReloadNeeded, "D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite::gbSpriteCachePaletteReloadNeeded");
 
-    DC6Block* pDC6BlockResult;
-    uint32_t nPaletteShift;
-    uint32_t nShiftRatio;
-    BOOL BVar1;
-    char szCelName[260];
-    char szSpritePath[260];
-    D2CelCacheBlockStrc* pCachedCelEntry;
-    D2AsyncData_Line0x128* ppAsyncHandle;
     if (!pGfxData) {
       return 0;
     }
 
     pGfxData->pDC6Block = 0;
     if (pGfxData->pDC6) {
-      pDC6BlockResult = CelCmp::CELCMP_GetDC6BlockFromGfxData(pGfxData);
-      pGfxData->pDC6Block = pDC6BlockResult;
+      pGfxData->pDC6Block = CelCmp::CELCMP_GetDC6BlockFromGfxData(pGfxData);
       return 1;
     }
 
-    D2CelFileCacheEntryStrc* pCodecHeader;
-    pCodecHeader = SPRITECACHE_LoadDCC(pGfxData, szSpritePath, szCelName);
-    int nDirections;
-    nDirections = 0;
-    uint32_t nFrames;
-    nFrames = 0;
-    D2GfxHashEntryStrc* nHashEntry;
-    nHashEntry = GfxHash::GFXHASH_FindEntryByGfxData(&gaGfxHashTable, pGfxData, &nDirections, &nFrames, pCodecHeader);
-    uint32_t bLoadSuccess;
-    bLoadSuccess = 1;
-    uint32_t bAsyncDone;
-    bAsyncDone = 0;
-    if (1 < nFrames && (uint32_t)nDirections > 0) {
-      if (nHashEntry) {
-        ppAsyncHandle = nHashEntry->pCacheBlock->tDecode.pAsyncData;
-        if (!ppAsyncHandle) {
+    char szCelName[260];
+    char szSpritePath[260];
+    D2CelFileCacheEntryStrc* pCodecHeader = SPRITECACHE_LoadDCC(pGfxData, szSpritePath, szCelName);
+    int nDirections = 0;
+    uint32_t nFrames = 0;
+    D2GfxHashEntryStrc* pHashEntry = GfxHash::GFXHASH_FindEntryByGfxData(&gaGfxHashTable, pGfxData, &nDirections, &nFrames, pCodecHeader);
+    int nResult = 1;
+    BOOL bAsyncDone = FALSE;
+    if (nFrames > 1 && (uint32_t)nDirections > 0) {
+      if (pHashEntry) {
+        if (!pHashEntry->pCacheBlock->tDecode.pAsyncData) {
           return 0;
         }
 
-        bAsyncDone = Fog::Src::AsyncData::ASYNCDATA_IsComplete(ppAsyncHandle);
-        if (bAsyncDone) {
-          goto load_or_use_cached;
-        }
+        bAsyncDone = Fog::Src::AsyncData::ASYNCDATA_IsComplete(pHashEntry->pCacheBlock->tDecode.pAsyncData);
       }
-      if (!(pCodecHeader->byCacheFlags & 1)) {
-        nPaletteShift = CelCmp::CELCMP_GetPaletteShiftValue(pGfxData->nDirection * pCodecHeader->nDirections >> 6, pCodecHeader->nDirections, nFrames, pGfxData->dwFlags & 4);
-        if (pCodecHeader->nDirections > 1) {
-          nShiftRatio = (nPaletteShift << 6) / pCodecHeader->nDirections;
-        } else {
-          nShiftRatio = 1;
-        }
+      if (!pHashEntry || !bAsyncDone) {
+        if (!(pCodecHeader->byCacheFlags & 1)) {
+          uint32_t nDirection = CelCmp::CELCMP_GetPaletteShiftValue(pGfxData->nDirection * pCodecHeader->nDirections >> 6, pCodecHeader->nDirections, nFrames, pGfxData->dwFlags & 4);
+          if (pCodecHeader->nDirections > 1) {
+            nDirection = (nDirection << 6) / pCodecHeader->nDirections;
+          } else {
+            nDirection = 1;
+          }
 
-        pGfxData->nDirection = nShiftRatio;
-        nHashEntry = GfxHash::GFXHASH_FindEntryByGfxData(&gaGfxHashTable, pGfxData, &nDirections, &nFrames, pCodecHeader);
+          pGfxData->nDirection = nDirection;
+          pHashEntry = GfxHash::GFXHASH_FindEntryByGfxData(&gaGfxHashTable, pGfxData, &nDirections, &nFrames, pCodecHeader);
+        }
       }
     }
 
-    load_or_use_cached:
-    if (!nHashEntry) {
-      if (bCheckOnly || szSpritePath[0] == '\0' && (BVar1 = SPRITECACHE_LoadDC6(szCelName, pGfxData, szSpritePath) , !BVar1)) {
-        return 0;
-      }
-
-      bLoadSuccess = SPRITECACHE_LoadDCCAndCache(pCodecHeader, nDirections, nFrames, szSpritePath, pGfxData);
-      if (!bLoadSuccess) {
-        return bLoadSuccess;
-      }
-    } else {
-      pCachedCelEntry = nHashEntry->pCacheBlock;
-      if (!pCachedCelEntry || pCachedCelEntry->tDecode.nFlags & 1 || (ppAsyncHandle = pCachedCelEntry->tDecode.pAsyncData , !ppAsyncHandle)) {
+    if (pHashEntry) {
+      D2CelCacheBlockStrc* pCacheBlock = pHashEntry->pCacheBlock;
+      if (!pCacheBlock || pCacheBlock->tDecode.nFlags & 1 || !pCacheBlock->tDecode.pAsyncData) {
         return 0;
       }
       if (bCheckOnly) {
-        nPaletteShift = Fog::Src::AsyncData::ASYNCDATA_IsComplete(ppAsyncHandle);
-        return (uint32_t)(nPaletteShift != 0);
+        return Fog::Src::AsyncData::ASYNCDATA_IsComplete(pCacheBlock->tDecode.pAsyncData) != 0;
       }
 
-      SPRITECACHE_AllocateMemory(&D2GfxMemoryStrc_0089db60, nHashEntry->pSpriteCacheEntry);
-      if (!pCachedCelEntry->tDecode.bFramesBuilt) {
-        SPRITECACHE_LoadAndCacheDC6(pCodecHeader, pGfxData, pCachedCelEntry);
+      SPRITECACHE_AllocateMemory(&D2GfxMemoryStrc_0089db60, pHashEntry->pSpriteCacheEntry);
+      if (!pCacheBlock->tDecode.bFramesBuilt) {
+        SPRITECACHE_LoadAndCacheDC6(pCodecHeader, pGfxData, pCacheBlock);
       }
 
-      pDC6BlockResult = SPRITECACHE_GetFrameBlock(pCachedCelEntry, pGfxData);
-      pGfxData->pDC6Block = pDC6BlockResult;
-      if (!pDC6BlockResult) {
+      pGfxData->pDC6Block = SPRITECACHE_GetFrameBlock(pCacheBlock, pGfxData);
+      if (!pGfxData->pDC6Block) {
         if (!gbSpriteCachePaletteReloadNeeded) {
           gbSpriteCachePaletteReloadNeeded = 1;
         }
 
         return 0;
       }
-      if (bAsyncDone || nDirections || nFrames <= 1) {
-        return bLoadSuccess;
-      }
-      if (szSpritePath[0] == '\0') {
-        BVar1 = SPRITECACHE_LoadDC6(szCelName, pGfxData, szSpritePath);
-        if (!BVar1) {
+      if (!bAsyncDone && !nDirections && nFrames > 1) {
+        if (!szSpritePath[0] && !SPRITECACHE_LoadDC6(szCelName, pGfxData, szSpritePath)) {
           return 0;
         }
+
+        SPRITECACHE_LoadSpriteWithConversion(pCodecHeader, pGfxData, nDirections, nFrames, szCelName, bLoadAsCel, szSpritePath);
+      }
+    } else {
+      if (bCheckOnly) {
+        return 0;
+      }
+      if (!szSpritePath[0] && !SPRITECACHE_LoadDC6(szCelName, pGfxData, szSpritePath)) {
+        return 0;
+      }
+
+      nResult = SPRITECACHE_LoadDCCAndCache(pCodecHeader, nDirections, nFrames, szSpritePath, pGfxData);
+      if (nResult) {
+        SPRITECACHE_LoadSpriteWithConversion(pCodecHeader, pGfxData, nDirections, nFrames, szCelName, bLoadAsCel, szSpritePath);
       }
     }
-    SPRITECACHE_LoadSpriteWithConversion(pCodecHeader, pGfxData, nDirections, nFrames, szCelName, bLoadAsCel, szSpritePath);
-    return bLoadSuccess;
+    return nResult;
 }
 
 // Server sprite precache sync. GuardStack tail confirms BOOL return: GuardStack(1) on two early-out success paths, GuardStack(nLoadResult) on the cache-and-load path, GuardStack(0) on failure.

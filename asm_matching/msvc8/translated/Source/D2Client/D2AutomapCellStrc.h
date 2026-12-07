@@ -18,10 +18,7 @@
 #ifndef D2_DEFINED_D2AutomapCellStrc
 #define D2_DEFINED_D2AutomapCellStrc
 struct D2AutomapCellStrc {
-    /* 0x00 */ bool fSaved; // 1 = loaded from save file, 0 = revealed at runtime
-    /* 0x01 */ uint8_t field_0x1;
-    /* 0x02 */ uint8_t field_0x2;
-    /* 0x03 */ uint8_t field_0x3;
+    /* 0x00 */ BOOL fSaved; // 1 = loaded from save file, 0 = revealed at runtime; every store is a dword
     /* 0x04 */ short nCellNo;
     /* 0x06 */ short xPixel;
     /* 0x08 */ short yPixel;
