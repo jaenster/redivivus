@@ -239,6 +239,8 @@ set(D2_MODULE_D2Client_UNITS
     Source/D2Client/UI/Waypoint.cpp  # 0049c490, 1 run
     Source/D2Client/UI/QuestLog.cpp  # 004a18f0, 3 runs
     Source/D2Client/UI/SkillDesc.cpp  # 004a4260, 2 runs
+    Source/D2Client/UI/CtrlConfig.cpp  # 004a43e0, 1 run
+    Source/D2Client/UI/LevelUp.cpp  # 004a6460, 1 run
     Source/D2Client/UI/char.cpp  # 004a70c0, 1 run
     Source/D2Client/UI/SpellSel.cpp  # 004a8a30, 1 run
     Source/D2Client/Unit/MonUnique.cpp  # 004ac740, 4 runs

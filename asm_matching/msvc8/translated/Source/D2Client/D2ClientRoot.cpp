@@ -202,6 +202,33 @@ void __stdcall CMD_ToggleChatBox() {
     UI::ui::SetUIFlag(UI_CHATBOX, UI_TOGGLE, 0);
 }
 
+namespace UI { namespace ui {
+
+// 1.14d mac: 000a0921
+void __stdcall UI_ToggleHelpScreen() {
+    int32_t nHelpMenuValue;
+    BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
+    if (bExitFlag) {
+      return;
+    }
+
+    uint32_t bIsPlayerDead = UNIT::Player::IsPlayerDead();
+    if (bIsPlayerDead) {
+      return;
+    }
+
+    SetUIFlag(UI_HELPSCREEN, UI_TOGGLE, 0);
+    int nReadResult = Storm::Source::SReg::SRegLoadValue("Diablo II", "Help Menu", 1, &nHelpMenuValue);
+    if (!(!nReadResult || !nHelpMenuValue)) {
+      return;
+    }
+
+    nHelpMenuValue = 1;
+    Storm::Source::SReg::SRegSaveValue("Diablo II", "Help Menu", 1, 1);
+}
+
+}} // namespace UI::ui
+
 // 1.14d mac: 000a09b9
 void __stdcall CMD_ToggleAutomap() {
     UI::ui::SetUIFlag(UI_AUTOMAP, UI_TOGGLE, 0);
@@ -661,6 +688,30 @@ void __stdcall CMD_ActivateSkillSlot_F16() {
 
     UI::SpellSel::SPELLSEL_ActivateSkillSlot(0xf);
 }
+
+namespace UI { namespace ui {
+
+// 1.14d mac: 000a07c8
+void __stdcall UI_ToggleBeltRows() {
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    if (!pUnit) {
+      return;
+    }
+
+    pUnit = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pUnit->pInventory, 8);
+    if (!pUnit) {
+      return;
+    }
+
+    uint32_t bIsBelt = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Belt);
+    if (!bIsBelt) {
+      return;
+    }
+
+    SetUIFlag(UI_BELTROWS, UI_TOGGLE, 0);
+}
+
+}} // namespace UI::ui
 
 // 1.14d mac: 000a0b6c
 void __stdcall thunk_NET_D2GS_CLIENT_Send_SHORT_Walk() {
