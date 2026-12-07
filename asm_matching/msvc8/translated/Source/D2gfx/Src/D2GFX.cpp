@@ -1264,8 +1264,8 @@ void __stdcall D2GFX_DrawSolidRectAlpha(int32_t nXStart, int32_t nYStart, int32_
     RENDERER_CurrentRenderedFunctions->nfpDrawSolidRectAlpha(nXStart, nYStart, nXEnd, nYEnd, dwColor, (uint8_t)nAlpha);
 }
 
-void __stdcall D2GFX_DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, DWORD nColor, DWORD nAlpha) {
-    RENDERER_CurrentRenderedFunctions->nfpDrawLine(nXStart, nYStart, nXEnd, nYEnd, nColor, (uint8_t)nAlpha);
+void __stdcall D2GFX_DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE nColor, BYTE nAlpha) {
+    RENDERER_CurrentRenderedFunctions->nfpDrawLine(nXStart, nYStart, nXEnd, nYEnd, nColor, nAlpha);
 }
 
 // 1.14d mac: 002b513c
