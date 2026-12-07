@@ -320,40 +320,32 @@ BOOL __fastcall SetOption(int nOption, intptr_t nValue) {
     return 0;
 }
 
+// |nValue - nTarget|, the per-channel distance of the palette search.
+static inline int RENDERER_WINDOWED_AbsDelta(int nValue, int nTarget) {
+    int nDelta = nValue - nTarget;
+    return nDelta < 0 ? -nDelta : nDelta;
+}
+
 // Palette quantization via brute-force nearest-neighbor search. Iterates all 256 palette entries (prgbq_00989c40), calculates Manhattan distance (|R1-R2| + |G1-G2| + |B1-B2|) in RGB space, returns index of closest match. Classic indexed color dithering support for 8-bit framebuffer.
 uint8_t __fastcall RENDERER_WINDOWED_FindNearestPaletteIndex(int nRed, int nBlue, int nGreen) {
-    int nDist;
-    int nBlueDelta;
-    uint32_t uVar2 = 0;
-    int iVar1 = 10000;
-    uint32_t nPaletteIdx = 1;
+    uint8_t nBestIdx = 0;
+    int nBestDist = 10000;
+    int nPaletteIdx = 1;
     do {
-      int nRedDelta;
-      nRedDelta = (uint32_t)prgbq_00989c40[nPaletteIdx].rgbRed - nRed;
-      if (nRedDelta < 0) {
-        nRedDelta = -nRedDelta;
-      }
+      int nRedDelta = RENDERER_WINDOWED_AbsDelta(prgbq_00989c40[nPaletteIdx].rgbRed, nRed);
+      int nGreenDelta = RENDERER_WINDOWED_AbsDelta(prgbq_00989c40[nPaletteIdx].rgbGreen, nGreen);
+      int nBlueDelta = RENDERER_WINDOWED_AbsDelta(prgbq_00989c40[nPaletteIdx].rgbBlue, nBlue);
 
-      nDist = (uint32_t)prgbq_00989c40[nPaletteIdx].rgbGreen - nGreen;
-      if (nDist < 0) {
-        nDist = -nDist;
-      }
-
-      nBlueDelta = (uint32_t)prgbq_00989c40[nPaletteIdx].rgbBlue - nBlue;
-      if (nBlueDelta < 0) {
-        nBlueDelta = -nBlueDelta;
-      }
-
-      nRedDelta = nBlueDelta + nDist + nRedDelta;
-      if (nRedDelta < iVar1) {
-        uVar2 = nPaletteIdx & 0xff;
-        iVar1 = nRedDelta;
+      int nDist = nBlueDelta + nGreenDelta + nRedDelta;
+      if (nDist < nBestDist) {
+        nBestDist = nDist;
+        nBestIdx = nPaletteIdx;
       }
 
       nPaletteIdx++;
-    } while ((int)nPaletteIdx < 0x100);
+    } while (nPaletteIdx < 0x100);
 
-    return (uint8_t)uVar2;
+    return nBestIdx;
 }
 
 int * __fastcall GetRendererStatistics() {
