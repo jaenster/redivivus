@@ -106,6 +106,7 @@
 #include "Source/Fog/BitBuffer.h"
 #include "Source/Fog/D2PoolManagerStrc.h"
 #include "Source/Fog/Memory.h"
+#include "Source/Fog/Memory.inline.h"
 #include "Source/Fog/SMem.h"
 #include "Source/Fog/Source/SFile.h"
 #include "Source/Fog/Src/ErrorManager.h"
@@ -3396,7 +3397,6 @@ void __fastcall NET_D2GS_CLIENT_Incoming0xAC(char * pPacketData) {
     int i;
     uint32_t nBitVal;
     int32_t nSignedBits;
-    uint32_t nNameId;
     uint32_t nTmpBit;
     uint32_t bIsGhostly;
     char* pNameWrite;
@@ -3410,7 +3410,6 @@ void __fastcall NET_D2GS_CLIENT_Incoming0xAC(char * pPacketData) {
     uint32_t nPosX;
     uint16_t wMonsterTypeBits;
     uint8_t nSendBits;
-    int nBitWidth;
     D2MonStats2Txt* pMonStats2Txt;
     int nPacketUnitGUID;
     nPacketUnitGUID = *(int*)(pPacketData + 1);
@@ -3453,21 +3452,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0xAC(char * pPacketData) {
       nComponentIdx = 0;
       do {
         nBitVal = (uint32_t)pMonStats2Txt[i].aComponents[nComponentIdx];
-        if ((int32_t)nBitVal < 3) {
-          nSignedBits = 1;
-        } else {
-          nNameId = nBitVal - 1;
-          if (!nNameId) {
-            nSignedBits = 0;
-          } else {
-            nBitWidth = 0x1f;
-            if (nNameId) {
-              for (; !(nNameId >> nBitWidth); nBitWidth--) {}
-            }
-
-            nSignedBits = nBitWidth + 1;
-          }
-        }
+        nSignedBits = (int32_t)nBitVal < 3 ? 1 : Fog::Memory::BitLength(nBitVal - 1);
 
         nReadBits = Fog::BitBuffer::ReadUnsigned(&bitBuffer, nSignedBits);
         aComponentBuf[nComponentIdx] = (uint8_t)nReadBits;

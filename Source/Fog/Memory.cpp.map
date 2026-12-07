@@ -13,6 +13,7 @@
         }
       ],
       "namespace": "Fog::Memory",
+      "definedIn": "Fog/Memory.inline.h",
       "calledFunctions": [
         "BitLength"
       ]
