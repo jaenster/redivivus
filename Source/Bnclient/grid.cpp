@@ -164,7 +164,7 @@ int32_t __fastcall NET_SID_CLIENT_CalculateAlignedBufferSize(uint32_t nDataSize)
 void __fastcall NET_SID_CLIENT_EncodeBuffer(uint32_t * pdwData, uint32_t nDataSize, int32_t nBufferAlignment, char * szCDKey) {
     uint8_t abDigest[20];
     uint8_t abBlocks[2][64];
-    uint32_t adwFinalDigest[5];
+    uint8_t abFinalDigest[20];
     if (!pdwData) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x105);
       exit(-1);
@@ -215,9 +215,9 @@ void __fastcall NET_SID_CLIENT_EncodeBuffer(uint32_t * pdwData, uint32_t nDataSi
       nBlock++;
     }
 
-    NET_SID_CLIENT_GetSHAState(0, adwFinalDigest);
+    NET_SID_CLIENT_GetSHAState(0, (uint32_t*)abFinalDigest);
     D2BnEncodedTrailerStrc* pTrailer = (D2BnEncodedTrailerStrc*)pdwData;
-    pTrailer->dwDigest = adwFinalDigest[0];
+    pTrailer->dwDigest = *(uint32_t*)abFinalDigest;
     pTrailer->nReserved = 0;
     pTrailer->nLastBlockSize = (uint8_t)nChunkSize;
     pTrailer->wReserved = 0;

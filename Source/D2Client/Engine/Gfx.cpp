@@ -2891,7 +2891,7 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
     nDrawX = nScreenX - UI::Path::DRAW_GetWorldOffsetX() - 2;
     nDrawY = nScreenY - UI::Path::DRAW_GetWorldOffsetY();
     if (pUnit && pUnit->eUnitType == UNIT_OBJECT) {
-      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
+      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(D2Common::Units::GetClassIdInline(pUnit));
       nDrawX += pObjectsTxt->Xoffset;
       nDrawY += pObjectsTxt->Yoffset;
     }
