@@ -14,7 +14,6 @@
 #include "Source/D2Headers/d2_platform.h"
 
 namespace D2Sound { namespace Src { namespace D2SoundFast {
-extern int gnAmbientSoundEntryCount;
 // Ambient sound table for area-based background audio. Array of {char* szFilename, int bPlayed} entries. Count stored in gaAmbientSoundFlags. SOUND_PlayNextAmbientSound iterates through this table, alternates with gaAmbientSoundEntryTable based on gnAmbientSoundLanguageCode flag. Reset by SOUND_ResetAmbientSoundFlags.
 // One ambient track: the .wav path and whether it has played in the current cycle.
 struct D2AmbientSoundEntryStrc {

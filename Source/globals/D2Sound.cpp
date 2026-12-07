@@ -658,15 +658,6 @@ uint32_t LanguageCode = 0; D2_GLOBAL_GUARD(LanguageCode, "D2Sound::LanguageCode"
 
 } // namespace D2Sound
 
-namespace D2Sound::Src::D2SoundFast {
-
-// =============================================================================
-// Initialized scalars
-// =============================================================================
-
-D2SoundSmpStrc * gpMusicStreamBuffer = 0; D2_GLOBAL_GUARD(gpMusicStreamBuffer, "D2Sound::Src::D2SoundFast::gpMusicStreamBuffer");
-
-} // namespace D2Sound::Src::D2SoundFast
 
 namespace Bnclient::Bnet {
 

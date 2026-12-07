@@ -4,7 +4,9 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Sound::Src::D2SoundFast { constexpr auto d2lua_ov_12637 = &SOUND_GetAmbientSoundEntry; }
+namespace D2Sound::Src::D2SoundFast { constexpr auto d2lua_ov_12635 = &SOUND_GetAmbientSoundEntry; }
+namespace D2Sound::Sound { constexpr auto d2lua_ov_12636 = &SOUND_InitMusicBuffer; }
+namespace D2Sound::Sound { constexpr auto d2lua_ov_12637 = &SOUND_FreeMusicBuffer; }
 #if defined(_WIN32) || !D2_OS_MAC
 namespace D2Sound::Src::D2SoundFast { constexpr auto d2lua_ov_12638 = &SOUNDSTRM_PlayMusicFile; }
 #endif
@@ -42,7 +44,9 @@ namespace D2Sound::Src::D2SoundFast { constexpr auto d2lua_ov_12665 = &SOUND_IsS
 namespace D2Sound::Src::D2SoundFast { constexpr auto d2lua_ov_12666 = &SOUND_FreeSoundEffectBuffers; }
 namespace D2Sound::Src::D2SoundFast { constexpr auto d2lua_ov_12667 = &Unreferenced_00515110; }
 
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundFast.SOUND_GetAmbientSoundEntry", ::D2Sound::Src::D2SoundFast::d2lua_ov_12637, "pn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundFast.SOUND_GetAmbientSoundEntry", ::D2Sound::Src::D2SoundFast::d2lua_ov_12635, "pn");
+D2LUA_OV_CHECK("D2Sound.Sound.SOUND_InitMusicBuffer", ::D2Sound::Sound::d2lua_ov_12636, "vn");
+D2LUA_OV_CHECK("D2Sound.Sound.SOUND_FreeMusicBuffer", ::D2Sound::Sound::d2lua_ov_12637, "v");
 #if defined(_WIN32) || !D2_OS_MAC
 D2LUA_OV_CHECK("D2Sound.Src.D2SoundFast.SOUNDSTRM_PlayMusicFile", ::D2Sound::Src::D2SoundFast::d2lua_ov_12638, "npn");
 #endif
@@ -81,7 +85,9 @@ D2LUA_OV_CHECK("D2Sound.Src.D2SoundFast.SOUND_FreeSoundEffectBuffers", ::D2Sound
 D2LUA_OV_CHECK("D2Sound.Src.D2SoundFast.Unreferenced_00515110", ::D2Sound::Src::D2SoundFast::d2lua_ov_12667, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12637, "D2Sound.Src.D2SoundFast.SOUND_GetAmbientSoundEntry", ::D2Sound::Src::D2SoundFast::d2lua_ov_12637, 4, "pn", "D2AmbientSoundEntryStrc"),
+    D2LUA_OV(12635, "D2Sound.Src.D2SoundFast.SOUND_GetAmbientSoundEntry", ::D2Sound::Src::D2SoundFast::d2lua_ov_12635, 4, "pn", "D2AmbientSoundEntryStrc"),
+    D2LUA_OV(12636, "D2Sound.Sound.SOUND_InitMusicBuffer", ::D2Sound::Sound::d2lua_ov_12636, 4, "vn", ""),
+    D2LUA_OV(12637, "D2Sound.Sound.SOUND_FreeMusicBuffer", ::D2Sound::Sound::d2lua_ov_12637, 4, "v", ""),
 #if defined(_WIN32) || !D2_OS_MAC
     D2LUA_OV(12638, "D2Sound.Src.D2SoundFast.SOUNDSTRM_PlayMusicFile", ::D2Sound::Src::D2SoundFast::d2lua_ov_12638, 4, "npn", "char"),
 #endif
