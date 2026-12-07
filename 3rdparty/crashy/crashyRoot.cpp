@@ -466,7 +466,9 @@ Report::Report() {
     szFilePath[0] = '\0';
 }
 
-Report::~Report() {
+// Inline here, where it is defined: the scalar deleting destructor (00401090) expands it, while Fog
+// sees only crashy.h's declaration and calls the out-of-line copy (004010d0).
+inline Report::~Report() {
     if (!pFile) {
       return;
     }
