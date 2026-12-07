@@ -826,125 +826,86 @@ DWORD __stdcall D2SOUNDSMP_SoundUpdateThreadProc(void * lpThreadParam) {
     // Static local variables (originally global data)
     static uint32_t gbWindowIsMinimized; D2_STATIC_GUARD_BSS(gbWindowIsMinimized, "D2Sound::Src::D2SoundSmp::D2SOUNDSMP_SoundUpdateThreadProc::gbWindowIsMinimized");
 
-    // Frame slots -28..-4 are ONE object: &nWriteCursorBytes is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      DWORD nWriteCursorBytes;
-      uint32_t nStreamOffsetBytes;
-      uint32_t nStreamSizeBytes;
-      int nPrevMinimized;
-      D2SoundListNodeStrc* pCurrentNode;
-      uint32_t pPlayCursor;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 24, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint32_t nWritePos;
-    BOOL bMusicOn;
-    HRESULT HVar1;
-    uint32_t pListNode;
-    int nFadeStartTick;
-    int nCursorDelta;
-    uint32_t nBufMask;
-    D2SoundSmpStrc* pSoundSmp;
-    D2SoundListNodeStrc* ppSoundSmp;
-    DWORD dwWaitResult = WaitForSingleObject(ghSoundThreadStopEvent, 0x32);
-    do {
-      HWND hWnd;
-      if (dwWaitResult != 0x102) {
-        return 0;
-      }
-
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
-      __frame0.nPrevMinimized = gbWindowIsMinimized;
-      hWnd = D2gfx::D2GFX::GetHwnd();
-      #if D2_MAC_CARBON
+    DWORD dwPlayCursor;
+    while (WaitForSingleObject(ghSoundThreadStopEvent, 0x32) == WAIT_TIMEOUT) {
+      EnterCriticalSection(&gSoundSmpCs);
+      const uint32_t bWasMinimized = gbWindowIsMinimized;
+#if D2_MAC_CARBON
       // 1.14d mac: 00031564, the layer's IsIconic stub
+      D2gfx::D2GFX::GetHwnd();
       gbWindowIsMinimized = Wnd_ReturnZero();
 #else
-      /* HWND hWnd for IsIconic */ gbWindowIsMinimized = IsIconic(hWnd);
+      gbWindowIsMinimized = IsIconic(D2gfx::D2GFX::GetHwnd());
 #endif
-      bMusicOn = D2SoundFast::SOUND_GetMusicEnabled();
-      ppSoundSmp = gpSoundSampleList;
-      if (bMusicOn) {
-        bMusicOn = D2SoundFast::SOUND_IsAmbientStreaming();
-        ppSoundSmp = gpSoundSampleList;
-        if (!bMusicOn) {
-          D2SoundFast::SOUND_PlayNextAmbientSound();
-          ppSoundSmp = gpSoundSampleList;
-        }
+      if (D2SoundFast::SOUND_GetMusicEnabled() && !D2SoundFast::SOUND_IsAmbientStreaming()) {
+        D2SoundFast::SOUND_PlayNextAmbientSound();
       }
 
-      while (__frame0.pCurrentNode = ppSoundSmp) {
-        pSoundSmp = (D2SoundSmpStrc*)__frame0.pCurrentNode->nItemKey;
+      for (D2SoundListNodeStrc* pNode = gpSoundSampleList; pNode; pNode = pNode->pNext) {
+        D2SoundSmpStrc* pSoundSmp = (D2SoundSmpStrc*)pNode->nItemKey;
         SOUNDSMP_CheckBufferLost(pSoundSmp);
-        if (gbWindowIsMinimized != __frame0.nPrevMinimized) {
+        if (gbWindowIsMinimized != bWasMinimized) {
           SOUNDSMP_SetVolume(pSoundSmp, pSoundSmp->nVolume);
         }
         if (pSoundSmp->bFadeActive) {
-          dwWaitResult = GetTickCount();
-          nFadeStartTick = pSoundSmp->nFadeStartTick;
-          if ((int)dwWaitResult < nFadeStartTick || (int)dwWaitResult > pSoundSmp->nFadeEndTick) {
+          const int nTick = GetTickCount();
+          if (nTick >= pSoundSmp->nFadeStartTick && nTick <= pSoundSmp->nFadeEndTick) {
+            SOUNDSMP_SetVolume(pSoundSmp, (pSoundSmp->nFadeTargetVolume - pSoundSmp->nFadeStartVolume) * (nTick - pSoundSmp->nFadeStartTick) / (pSoundSmp->nFadeEndTick - pSoundSmp->nFadeStartTick) + pSoundSmp->nFadeStartVolume);
+          } else {
             SOUNDSMP_SetVolume(pSoundSmp, pSoundSmp->nFadeTargetVolume);
             if (!pSoundSmp->nFadeTargetVolume) {
               SOUNDSMP_Stop(pSoundSmp);
             }
 
             pSoundSmp->bFadeActive = 0;
-          } else {
-            SOUNDSMP_SetVolume(pSoundSmp, (int)((pSoundSmp->nFadeTargetVolume - pSoundSmp->nFadeStartVolume) * (dwWaitResult - nFadeStartTick)) / (pSoundSmp->nFadeEndTick - nFadeStartTick) + pSoundSmp->nFadeStartVolume);
           }
         }
         if (pSoundSmp->pStreamFile) {
-          bMusicOn = Storm::Source::SFile::SFileDdaGetPos(pSoundSmp->pStreamFile, &__frame0.nStreamOffsetBytes, &__frame0.nStreamSizeBytes);
-          if (!bMusicOn) {
+          uint32_t nStreamPos;
+          uint32_t nStreamEnd;
+          if (!Storm::Source::SFile::SFileDdaGetPos(pSoundSmp->pStreamFile, &nStreamPos, &nStreamEnd)) {
             SOUNDSMP_Stop(pSoundSmp);
           }
-        } else {
-          if (pSoundSmp->bIsPlaying) {
-            HVar1 = pSoundSmp->pDSBuffer->GetCurrentPosition((DWORD*)&__frame0.pPlayCursor, &__frame0.nWriteCursorBytes);
-            if (HVar1 >= 0) {
-              nBufMask = pSoundSmp->nBufSize - 1;
-              pListNode = pSoundSmp->field_08 & nBufMask;
-              nCursorDelta = pSoundSmp->field_08 - pListNode;
-              if (__frame0.pPlayCursor < pListNode) {
-                nCursorDelta += pSoundSmp->nBufSize;
-              }
+        } else if (pSoundSmp->bIsPlaying) {
+          DWORD dwWriteCursor;
+          if (pSoundSmp->pDSBuffer->GetCurrentPosition(&dwPlayCursor, &dwWriteCursor) >= 0) {
+            const uint32_t nBufMask = pSoundSmp->nBufSize - 1;
+            const uint32_t nOffset = pSoundSmp->field_08 & nBufMask;
+            uint32_t nPosition = pSoundSmp->field_08 - nOffset;
+            if (dwPlayCursor < nOffset) {
+              nPosition += pSoundSmp->nBufSize;
+            }
 
-              pListNode = nCursorDelta + __frame0.pPlayCursor;
-              pSoundSmp->field_08 = pListNode;
-              if (!pSoundSmp->bAtEnd) {
-                nWritePos = pSoundSmp->nWritePos;
-                if (nWritePos - pListNode < pSoundSmp->nHalfBufSize || pListNode > nWritePos) {
-                  nBufMask = nWritePos & nBufMask;
-                  SOUNDSMP_WriteToBuffer(pSoundSmp, nWritePos, nBufMask, pSoundSmp->nHalfBufSize);
-                  pSoundSmp->nLoopEnd = -1;
-                  pSoundSmp->bLoaded = (uint32_t)(nBufMask != 0);
-                }
-              } else if (!pSoundSmp->bLooping) {
-                nBufMask = pSoundSmp->nHalfBufSize;
-                if (__frame0.pPlayCursor < nBufMask && !pSoundSmp->bLoaded) {
-                  SOUNDSMP_ClearBuffer(pSoundSmp->pDSBuffer, nBufMask, nBufMask);
-                  pSoundSmp->bLoaded = 1;
-                }
-                if (__frame0.pPlayCursor >= pSoundSmp->nHalfBufSize && pSoundSmp->bLoaded == 1) {
-                  SOUNDSMP_ClearBuffer(pSoundSmp->pDSBuffer, 0, pSoundSmp->nHalfBufSize);
-                  pSoundSmp->bLoaded = 0;
-                }
-                if ((uint32_t)pSoundSmp->field_08 > pSoundSmp->nPcmSize) {
-                  pSoundSmp->pDSBuffer->Stop();
-                  pSoundSmp->bIsPlaying = 0;
-                }
+            pSoundSmp->field_08 = nPosition + dwPlayCursor;
+            if (!pSoundSmp->bAtEnd) {
+              if (pSoundSmp->nWritePos - pSoundSmp->field_08 < pSoundSmp->nHalfBufSize || pSoundSmp->field_08 > pSoundSmp->nWritePos) {
+                const uint32_t nFillOffset = pSoundSmp->nWritePos & nBufMask;
+                SOUNDSMP_WriteToBuffer(pSoundSmp, pSoundSmp->nWritePos, nFillOffset, pSoundSmp->nHalfBufSize);
+                pSoundSmp->nLoopEnd = -1;
+                pSoundSmp->bLoaded = nFillOffset != 0;
+              }
+            } else if (!pSoundSmp->bLooping) {
+              if (dwPlayCursor < pSoundSmp->nHalfBufSize && !pSoundSmp->bLoaded) {
+                SOUNDSMP_ClearBuffer(pSoundSmp->pDSBuffer, pSoundSmp->nHalfBufSize, pSoundSmp->nHalfBufSize);
+                pSoundSmp->bLoaded = 1;
+              }
+              if (dwPlayCursor >= pSoundSmp->nHalfBufSize && pSoundSmp->bLoaded == 1) {
+                SOUNDSMP_ClearBuffer(pSoundSmp->pDSBuffer, 0, pSoundSmp->nHalfBufSize);
+                pSoundSmp->bLoaded = 0;
+              }
+              if (pSoundSmp->field_08 > pSoundSmp->nPcmSize) {
+                pSoundSmp->pDSBuffer->Stop();
+                pSoundSmp->bIsPlaying = 0;
               }
             }
           }
         }
-
-        ppSoundSmp = __frame0.pCurrentNode->pNext;
       }
 
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSoundSmpCs);
-      /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ dwWaitResult = WaitForSingleObject(ghSoundThreadStopEvent, 0x32);
-    } while (true);
+      LeaveCriticalSection(&gSoundSmpCs);
+    }
+
+    return 0;
 }
 
 #if !defined(_WIN32) && D2_BACKEND_POSIX
