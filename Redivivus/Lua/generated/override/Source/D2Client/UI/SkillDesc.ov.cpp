@@ -238,7 +238,7 @@ D2LUA_OV_CHECK("D2Client.UI.SkillDesc.DRAW_UI_STAT_Damage", ::D2Client::UI::Skil
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_GetSkillBonusText", ::D2Client::UI::SkillDesc::d2lua_ov_3349, "nwn");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatValueWithSign", ::D2Client::UI::SkillDesc::d2lua_ov_3350, "nnnnp");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatValueWithPlusSign", ::D2Client::UI::SkillDesc::d2lua_ov_3351, "nnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLineB_SignedFormat", ::D2Client::UI::SkillDesc::d2lua_ov_3352, "nnnwpp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLineB_SignedFormat", ::D2Client::UI::SkillDesc::d2lua_ov_3352, "nnwnpp");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLineE_PerLevelBonus", ::D2Client::UI::SkillDesc::d2lua_ov_3353, "nwppnn");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine30_DamageMinMax", ::D2Client::UI::SkillDesc::d2lua_ov_3354, "nwpnpn");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_ProcessDescLine", ::D2Client::UI::SkillDesc::d2lua_ov_3355, "nwppnnnnn");
@@ -360,7 +360,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3349, "D2Client.UI.SkillDesc.SKILLDESC_GetSkillBonusText", ::D2Client::UI::SkillDesc::d2lua_ov_3349, 4, "nwn", "D2UnitStrc"),
     D2LUA_OV(3350, "D2Client.UI.SkillDesc.SKILLDESC_FormatValueWithSign", ::D2Client::UI::SkillDesc::d2lua_ov_3350, 4, "nnnnp", "uint16_t"),
     D2LUA_OV(3351, "D2Client.UI.SkillDesc.SKILLDESC_FormatValueWithPlusSign", ::D2Client::UI::SkillDesc::d2lua_ov_3351, 4, "nnnp", "uint16_t"),
-    D2LUA_OV(3352, "D2Client.UI.SkillDesc.SKILLDESC_DescLineB_SignedFormat", ::D2Client::UI::SkillDesc::d2lua_ov_3352, 4, "nnnwpp", "D2UnitStrc|uint16_t|D2SkillsTxt"),
+    D2LUA_OV(3352, "D2Client.UI.SkillDesc.SKILLDESC_DescLineB_SignedFormat", ::D2Client::UI::SkillDesc::d2lua_ov_3352, 4, "nnwnpp", "D2UnitStrc|uint16_t|D2SkillsTxt"),
     D2LUA_OV(3353, "D2Client.UI.SkillDesc.SKILLDESC_DescLineE_PerLevelBonus", ::D2Client::UI::SkillDesc::d2lua_ov_3353, 4, "nwppnn", "D2UnitStrc|uint16_t|D2SkillsTxt"),
     D2LUA_OV(3354, "D2Client.UI.SkillDesc.SKILLDESC_DescLine30_DamageMinMax", ::D2Client::UI::SkillDesc::d2lua_ov_3354, 4, "nwpnpn", "D2UnitStrc|uint16_t|D2SkillsTxt"),
     D2LUA_OV(3355, "D2Client.UI.SkillDesc.SKILLDESC_ProcessDescLine", ::D2Client::UI::SkillDesc::d2lua_ov_3355, 4, "nwppnnnnn", "D2UnitStrc|uint16_t|D2SkillsTxt"),
