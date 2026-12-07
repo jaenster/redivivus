@@ -3342,138 +3342,100 @@ static void UI_BuildUberBossImmunityString(D2UnitStrc * pUnit) {
 // @sourcefile .\UI\ui.cpp
 // 1.14d mac: 000f5a08
 void __fastcall UI_FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxLength) {
-    // Frame slots -560..-32 are ONE object: &wszItemName is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    #pragma pack(push, 1)
-    struct __frame0_t {
-      uint16_t wszItemName;
-      uint8_t wszItemNameTail[254];
-      uint16_t wszGoldName;
-      uint32_t wszGoldNameTail[63];
-      uint8_t __pad510[2];
-      char szGoldAmount[12];
-      uint16_t* pBaseName;
-    };
-    #pragma pack(pop)
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 528, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    int nQuality;
-    BOOL bHasFlag;
-    D2ItemsTxt* pItemTxt;
-    uint32_t bIsRune;
-    eD2ItemTypes eItemType;
-    uint16_t* pTmpStr;
-    int32_t nStrLen;
-    uint32_t* pDwFill;
-    uint16_t wszGoldAmount[10];
-    uint16_t* pOutput;
-    int nColorCode;
-    gnMercenaryHealthBarScreenY += -0x10;
+    gnMercenaryHealthBarScreenY -= 0x10;
     if (!pUnit) {
       return;
     }
 
-    pOutput = wszText;
-    __frame0.pBaseName = UNIT::CUnit::GetName(pUnit);
-    nColorCode = 0;
-    nQuality = D2Common::ITEMS::Items::GetItemQuality(pUnit);
-    switch (nQuality) {
+    uint16_t* wszBaseName = UNIT::CUnit::GetName(pUnit);
+    int nColor = 0;
+    switch (D2Common::ITEMS::Items::GetItemQuality(pUnit)) {
       case 6:
-        nColorCode = 9;
-      break;
+        nColor = 9;
+        break;
       case 8:
-        nColorCode = 8;
-      break;
+        nColor = 8;
+        break;
       case 9:
-        nColorCode = 10;
-      break;
+        nColor = 10;
+        break;
       case 4:
-        nColorCode = 3;
-      break;
+        nColor = 3;
+        break;
       case 5:
-        nColorCode = 2;
-      break;
+        nColor = 2;
+        break;
       case 7:
-        nColorCode = 4;
-      break;
+        nColor = 4;
+        break;
       default:
-        bHasFlag = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_SOCKETED, 0x5aa, ".\\UI\\ui.cpp");
-      if (bHasFlag || (bHasFlag = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_ETHEREAL, 0x5ae, ".\\UI\\ui.cpp") , bHasFlag != 0)) {
-        nColorCode = 5;
-      }
+        if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_SOCKETED, 0x5aa, ".\\UI\\ui.cpp")) {
+          nColor = 5;
+        } else if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_ETHEREAL, 0x5ae, ".\\UI\\ui.cpp")) {
+          nColor = 5;
+        }
+        break;
     }
 
-    pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId);
-    if (pItemTxt->bQuest != '\0' && pItemTxt->dwCode != 0x2067656c) {
-      nColorCode = 4;
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId);
+    if (pItemTxt->bQuest && pItemTxt->dwCode != 0x2067656c) {
+      nColor = 4;
     }
 
-    nQuality = pItemTxt->dwCode;
-    if (nQuality == 0x20686563 || nQuality == 0x20746562 || nQuality == 0x20736574 || nQuality == 0x20646566 || nQuality == 0x20616f74 || nQuality == 0x206e6864 || nQuality == 0x20796562 || nQuality == 0x2072626d || nQuality == 0x20316b70 || nQuality == 0x20326b70 || nQuality == 0x20336b70 || (bIsRune = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Rune) , bIsRune != 0)) {
-      nColorCode = 8;
+    uint32_t dwCode = pItemTxt->dwCode;
+    if (dwCode == 0x20686563 || dwCode == 0x20746562 || dwCode == 0x20736574 || dwCode == 0x20646566 || dwCode == 0x20616f74 || dwCode == 0x206e6864 || dwCode == 0x20796562 || dwCode == 0x2072626d || dwCode == 0x20316b70 || dwCode == 0x20326b70 || dwCode == 0x20336b70 || D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Rune)) {
+      nColor = 8;
     }
 
-    __frame0.wszGoldName = L'\0';
-    pDwFill = __frame0.wszGoldNameTail;
-    for (nQuality = 0x3f; nQuality; nQuality--) {
-      *pDwFill = 0;
-      pDwFill++;
-    }
-
-    *(uint16_t*)pDwFill = 0;
-    eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit);
-    if (eItemType == ITEMTYPE_Gold) {
-      nQuality = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wszGoldAmount[0] = L'\0';
-      wszGoldAmount[1] = 0;
-      wszGoldAmount[2] = 0;
-      wszGoldAmount[3] = 0;
-      wszGoldAmount[4] = 0;
-      wszGoldAmount[5] = 0;
-      wszGoldAmount[6] = 0;
-      wszGoldAmount[7] = 0;
-      wszGoldAmount[8] = 0;
-      wszGoldAmount[9] = 0;
-      wsprintfA(__frame0.szGoldAmount, "%i", nQuality);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszGoldAmount, __frame0.szGoldAmount, 9);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(&__frame0.wszGoldName, wszGoldAmount);
-      pTmpStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(&__frame0.wszGoldName, pTmpStr);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(&__frame0.wszGoldName, __frame0.pBaseName);
-      pTmpStr = pOutput;
-      if (!pOutput) {
-        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(&__frame0.wszGoldName, nHealthBarScreenX, gnMercenaryHealthBarScreenY, nColorCode, 1);
+    uint16_t wszName[0x80] = {0};
+    if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit) == ITEMTYPE_Gold) {
+      char szGold[12];
+      int nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
+      uint16_t wszGold[10];
+      wszGold[0] = 0;
+      wszGold[1] = 0;
+      wszGold[2] = 0;
+      wszGold[3] = 0;
+      wszGold[4] = 0;
+      wszGold[5] = 0;
+      wszGold[6] = 0;
+      wszGold[7] = 0;
+      wszGold[8] = 0;
+      wszGold[9] = 0;
+      wsprintfA(szGold, "%i", nGold);
+      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszGold, szGold, 9);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszName, wszGold);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszName, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszName, wszBaseName);
+      if (!wszText) {
+        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY, nColor, 1);
         return;
       }
 
-      AppendAsWideChar(&__frame0.wszGoldName, nColorCode);
-      nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(&__frame0.wszGoldName);
-      if (!(nStrLen < nMaxLength)) {
+      AppendAsWideChar(wszName, nColor);
+      if (!(D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszName) < nMaxLength)) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5e0);
         exit(-1);
       }
 
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(pTmpStr, &__frame0.wszGoldName);
-      return;
-    } else {
-      __frame0.wszItemName = L'\0';
-      Fog::File::CONTAINER_InitializeBuffer(__frame0.wszItemNameTail, 2, 0x7f, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      Inv::GetItemName(pUnit, &__frame0.wszItemName, 0x100);
-      pTmpStr = pOutput;
-      if (!pOutput) {
-        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(&__frame0.wszItemName, nHealthBarScreenX, gnMercenaryHealthBarScreenY, nColorCode, 1);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, wszName);
+    } else if (pUnit) {
+      uint16_t wszItemName[0x80];
+      wszItemName[0] = 0;
+      Fog::File::CONTAINER_InitializeBuffer(&wszItemName[1], sizeof(wszItemName[0]), _countof(wszItemName) - 1, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      Inv::GetItemName(pUnit, wszItemName, 0x100);
+      if (!wszText) {
+        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszItemName, nHealthBarScreenX, gnMercenaryHealthBarScreenY, nColor, 1);
         return;
       }
 
-      AppendAsWideChar(&__frame0.wszItemName, nColorCode);
-      nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(&__frame0.wszItemName);
-      if (!(nStrLen < nMaxLength)) {
+      AppendAsWideChar(wszItemName, nColor);
+      if (!(D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszItemName) < nMaxLength)) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5eb);
         exit(-1);
       }
 
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(pTmpStr, &__frame0.wszItemName);
-      return;
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, wszItemName);
     }
 }
 
