@@ -363,107 +363,75 @@ void __stdcall DRLGLOGIC_FillTileGridFlags(D2RoomExStrc * pRoomEx) {
 // DRLG level-generation pass that partitions a RoomEx's orientation grid into maximal rectangular regions of equal orientation flags. Inits a parallel coord-index grid, then scans cell-by-cell: for each unclaimed cell it grows a rectangle right then down over cells sharing the low 28 orientation bits, allocates a D2RoomCoordListStrc (index = orientation value, bNode set from flag 0x20000000), marks the covered cells claimed, translates the box into world coordinates, clamps the resulting rect to the room bounds (zeroing it if it falls outside), and prepends it to pCoordList->pCoord. Side effects only; no return.
 // @sourcefile .\DRLG\DrlgLogic.cpp
 void __stdcall DRLGLOGIC_BuildCoordRegions(D2RoomExStrc * pRoomEx, D2DrlgCoordListStrc * pCoordList) {
-    uint32_t nOrientFlags;
-    uint32_t nOrientFlagsLow;
-    int nRowY;
-    D2RoomCoordListStrc* _Dst;
-    int nColX;
-    int iScanX;
-    int nCellY;
-    int iCellX;
-    BOOL bRowBreak;
     D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
     DRLGLOGIC_InitCoordIndexGrid(pMemory, &pCoordList->sCoordIndexGrid, pRoomEx->sCoords.WorldSize.x + 1, pRoomEx->sCoords.WorldSize.y + 1);
-    int nGridHeight = pRoomEx->sCoords.WorldSize.y + 1;
-    int nGridWidth = pRoomEx->sCoords.WorldSize.x + 1;
-    for (nCellY = 0; nCellY < nGridHeight; nCellY++) {
-      for (iCellX = 0; iCellX < nGridWidth; iCellX++) {
-        nOrientFlags = DrlgGrid::GetGridFlags(&pCoordList->sOrientationGrid, iCellX, nCellY);
-        nOrientFlagsLow = nOrientFlags & 0xfffffff;
-        if (!DRLGLOGIC_GetCoordIndexCell(&pCoordList->sCoordIndexGrid, iCellX, nCellY)) {
-          _Dst = D2_NEW_POOL_AT(pMemory, D2RoomCoordListStrc, ".\\DRLG\\DrlgLogic.cpp", 0x201);
-          memset(_Dst, 0, sizeof(D2RoomCoordListStrc));
-          _Dst->nIndex = nOrientFlagsLow;
-          _Dst->bNode = (uint32_t)((nOrientFlags & 0x20000000) == 0x20000000);
-          _Dst->pNext = pCoordList->pCoord;
-          pCoordList->pCoord = _Dst;
-          _Dst->pBox.nPosX = iCellX;
-          _Dst->pBox.nPosY = nCellY;
-          nRowY = iCellX;
-          while (true) {
-            if (nRowY >= nGridWidth) {
+    const int nWidth = pRoomEx->sCoords.WorldSize.x + 1;
+    const int nHeight = pRoomEx->sCoords.WorldSize.y + 1;
+    for (int nY = 0; nY < nHeight; ++nY) {
+      for (int nX = 0; nX < nWidth; ++nX) {
+        const int nFlags = DrlgGrid::GetGridFlags(&pCoordList->sOrientationGrid, nX, nY);
+        const int nIndex = nFlags & 0xfffffff;
+        if (!DRLGLOGIC_GetCoordIndexCell(&pCoordList->sCoordIndexGrid, nX, nY)) {
+          D2RoomCoordListStrc* pCoord = D2_NEW_POOL_AT(pMemory, D2RoomCoordListStrc, ".\\DRLG\\DrlgLogic.cpp", 0x201);
+          memset(pCoord, 0, sizeof(D2RoomCoordListStrc));
+          pCoord->nIndex = nIndex;
+          pCoord->bNode = (nFlags & 0x20000000) == 0x20000000;
+          pCoord->pNext = pCoordList->pCoord;
+          pCoordList->pCoord = pCoord;
+          pCoord->pBox.nPosX = nX;
+          pCoord->pBox.nPosY = nY;
+          int nRight;
+          for (nRight = nX; nRight < nWidth; ++nRight) {
+            if (nIndex != (DrlgGrid::GetGridFlags(&pCoordList->sOrientationGrid, nRight, nY) & 0xfffffff)) {
               break;
             }
 
-            nOrientFlags = DrlgGrid::GetGridFlags(&pCoordList->sOrientationGrid, nRowY, nCellY);
-            if (nOrientFlagsLow != (nOrientFlags & 0xfffffff)) {
+            if (DRLGLOGIC_GetCoordIndexCell(&pCoordList->sCoordIndexGrid, nRight, nY)) {
               break;
             }
-
-            if (DRLGLOGIC_GetCoordIndexCell(&pCoordList->sCoordIndexGrid, nRowY, nCellY)) {
-              break;
-            }
-
-            nRowY++;
           }
+          pCoord->pBox.nWidth = nRight;
 
-          _Dst->pBox.nWidth = nRowY;
-          bRowBreak = false;
-          nRowY = nCellY;
-          do {
-            if (nRowY >= nGridHeight) {
-              break;
-            }
-
-            for (iScanX = iCellX; iScanX < _Dst->pBox.nWidth; iScanX++) {
-              nOrientFlags = DrlgGrid::GetGridFlags(&pCoordList->sOrientationGrid, iScanX, nRowY);
-              if (nOrientFlagsLow != (nOrientFlags & 0xfffffff) || DRLGLOGIC_GetCoordIndexCell(&pCoordList->sCoordIndexGrid, iScanX, nRowY) != nullptr) {
-                bRowBreak = true;
-                nRowY--;
+          BOOL bBreak = FALSE;
+          int nRow;
+          for (nRow = nY; !bBreak && nRow < nHeight; ++nRow) {
+            for (int nScanX = nX; nScanX < pCoord->pBox.nWidth; ++nScanX) {
+              if (nIndex != (DrlgGrid::GetGridFlags(&pCoordList->sOrientationGrid, nScanX, nRow) & 0xfffffff) || DRLGLOGIC_GetCoordIndexCell(&pCoordList->sCoordIndexGrid, nScanX, nRow)) {
+                bBreak = TRUE;
+                --nRow;
                 break;
               }
             }
+          }
+          pCoord->pBox.nHeight = nRow;
 
-            nRowY++;
-          } while (!bRowBreak);
-
-          _Dst->pBox.nHeight = nRowY;
-          nRowY = _Dst->pBox.nPosY;
-          while (nRowY < _Dst->pBox.nHeight) {
-            nColX = _Dst->pBox.nPosX;
-            while (nColX < _Dst->pBox.nWidth) {
-              DRLGLOGIC_SetCoordIndexCell(&pCoordList->sCoordIndexGrid, nColX, nRowY, _Dst);
-              nColX++;
+          for (nRow = pCoord->pBox.nPosY; nRow < pCoord->pBox.nHeight; ++nRow) {
+            for (int nCellX = pCoord->pBox.nPosX; nCellX < pCoord->pBox.nWidth; ++nCellX) {
+              DRLGLOGIC_SetCoordIndexCell(&pCoordList->sCoordIndexGrid, nCellX, nRow, pCoord);
             }
-
-            nRowY++;
           }
 
-          _Dst->pBox.nPosY += pRoomEx->sCoords.WorldPosition.y;
-          _Dst->pBox.nHeight += pRoomEx->sCoords.WorldPosition.y;
-          _Dst->pBox.nPosX += pRoomEx->sCoords.WorldPosition.x;
-          _Dst->pBox.nWidth += pRoomEx->sCoords.WorldPosition.x;
-          nRowY = _Dst->pBox.nPosY;
-          _Dst->pRect.left = _Dst->pBox.nPosX;
-          nColX = _Dst->pBox.nWidth;
-          _Dst->pRect.top = nRowY;
-          nRowY = _Dst->pBox.nHeight;
-          _Dst->pRect.right = nColX;
-          _Dst->pRect.bottom = nRowY;
-          nRowY = pRoomEx->sCoords.WorldPosition.x + pRoomEx->sCoords.WorldSize.x;
-          if (_Dst->pRect.right >= nRowY) {
-            _Dst->pRect.right = nRowY;
+          pCoord->pBox.nPosY += pRoomEx->sCoords.WorldPosition.y;
+          pCoord->pBox.nHeight += pRoomEx->sCoords.WorldPosition.y;
+          pCoord->pBox.nPosX += pRoomEx->sCoords.WorldPosition.x;
+          pCoord->pBox.nWidth += pRoomEx->sCoords.WorldPosition.x;
+          pCoord->pRect.left = pCoord->pBox.nPosX;
+          pCoord->pRect.top = pCoord->pBox.nPosY;
+          pCoord->pRect.right = pCoord->pBox.nWidth;
+          pCoord->pRect.bottom = pCoord->pBox.nHeight;
+          if (pCoord->pRect.right >= pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x) {
+            pCoord->pRect.right = pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x;
           }
 
-          nRowY = pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y;
-          if (_Dst->pRect.bottom >= nRowY) {
-            _Dst->pRect.bottom = nRowY;
+          if (pCoord->pRect.bottom >= pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y) {
+            pCoord->pRect.bottom = pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y;
           }
-          if (_Dst->pRect.left >= pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x || _Dst->pRect.top >= pRoomEx->sCoords.WorldPosition.y + pRoomEx->sCoords.WorldSize.y) {
-            _Dst->pRect.left = 0;
-            _Dst->pRect.top = 0;
-            _Dst->pRect.right = 0;
-            _Dst->pRect.bottom = 0;
+
+          if (pCoord->pRect.left >= pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x || pCoord->pRect.top >= pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y) {
+            pCoord->pRect.left = 0;
+            pCoord->pRect.top = 0;
+            pCoord->pRect.right = 0;
+            pCoord->pRect.bottom = 0;
           }
         }
       }

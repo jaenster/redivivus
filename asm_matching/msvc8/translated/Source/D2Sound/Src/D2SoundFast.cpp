@@ -121,6 +121,22 @@ static D2AmbientSoundEntryStrc * SOUND_GetAmbientSoundEntry(int32_t nIndex) {
 #endif
 }
 
+#if defined(_WIN32) || !D2_OS_MAC
+// The music stream's play step. The Mac keeps it out of line in D2SoundStrm.cpp (002e9952);
+// Windows expands it in SOUND_PlayNextAmbientSound, and 005147d0 is its uncalled out-of-line copy.
+inline BOOL __fastcall SOUNDSTRM_PlayMusicFile(char * szFile, int32_t bIsLooping) {
+    if (gpMusicStreamBuffer && D2SoundSmp::SOUNDSMP_GetEffectiveVolume() && !D2SoundSmp::SOUNDSMP_IsStreaming(gpMusicStreamBuffer) && szFile) {
+      D2SoundSmp::SOUNDSMP_Reset(gpMusicStreamBuffer);
+      D2SoundSmp::SOUNDSMP_SetVolume(gpMusicStreamBuffer, 0x6e);
+      if (D2SoundSmp::SOUNDSMP_OpenAndStreamFile(gpMusicStreamBuffer, szFile, 0, bIsLooping)) {
+        return 1;
+      }
+    }
+
+    return 0;
+}
+#endif
+
 // 1.14d mac: 002e9ac4
 BOOL __stdcall SOUND_IsAmbientStreaming() {
     if (gpMusicStreamBuffer) {
@@ -677,5 +693,9 @@ void __stdcall SOUND_FreeSoundEffectBuffers() {
 void Unreferenced_00515110() {
 
 }
+
+#if defined(_WIN32) || !D2_OS_MAC
+static void * keep_005147d0 = (0 ? (SOUNDSTRM_PlayMusicFile(*(char * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+#endif
 
 }}} // namespace D2Sound::Src::D2SoundFast

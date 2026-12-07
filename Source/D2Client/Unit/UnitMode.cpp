@@ -184,96 +184,76 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
 // @sourcefile .\UNIT\UnitMode.cpp
 // 1.14d mac: 00127c78
 void __fastcall INTERACT_AnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
-    int32_t nPosY;
-    uint32_t dwItemCode;
-    D2SkillStrc* pSkill;
-    DWORD dwTick;
-    uint32_t bInventoryOpen;
-    int aSkillCastMsg[7];
-    eD2UnitType eUnitTypeMasked;
-    char* szSrcFile;
-    D2UnitStrc* pPlayerUnit_lcl = Player::GetPlayerUnit_UI();
-    eD2UnitType eUnitType_00 = (eD2UnitType)eUnitType;
-    D2UnitStrc* pTargetUnit = CUnit::UNITS_FindClientSideUnit(nUnitGUID, eUnitType_00);
+    D2UnitStrc* pPlayerUnit = Player::GetPlayerUnit_UI();
+    D2UnitStrc* pTargetUnit = CUnit::UNITS_FindClientSideUnit(nUnitGUID, (eD2UnitType)eUnitType);
     if (!pTargetUnit) {
       return;
     }
 
-    switch (eUnitType_00) {
-      case UNIT_OBJECT:
-        {
-          D2Common::PATH::DynamicPath::SetTarget(pPlayerUnit_lcl->pPath.pDynamicPath, nullptr);
-          if (FlagBit_D2UnitStrc_eUnitFlags_2(pTargetUnit)) {
-            nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
-            D2Common::Units::UpdateDirectionAndSpeed(pPlayerUnit_lcl, D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit), nPosY);
-            nPosY = 0x20d;
-            szSrcFile = ".\\UNIT\\UnitMode.cpp";
-            memset(aSkillCastMsg, 0, sizeof(aSkillCastMsg));
-            aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::SKILLS_GetSkillByEnum(pPlayerUnit_lcl, SKILL_Kick), szSrcFile, nPosY);
-            if (pTargetUnit->nClassId == 0x194) {
-              if (pTargetUnit->eAnimMode.ePlayerMode == Death) {
-                pTargetUnit = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pPlayerUnit_lcl->pInventory);
-                if (!pTargetUnit || (dwItemCode = D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pTargetUnit) , dwItemCode != 0x20326671)) {
-                  UnitSnd::UNITSND_PlayPlayerSound(pPlayerUnit_lcl, 0x13);
-                  return;
-                }
+    switch (eUnitType) {
+      case UNIT_OBJECT: {
+        D2Common::PATH::DynamicPath::SetTarget(pPlayerUnit->pPath.pDynamicPath, nullptr);
+        if (FlagBit_D2UnitStrc_eUnitFlags_2(pTargetUnit)) {
+          D2Common::Units::UpdateDirectionAndSpeed(pPlayerUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit));
 
-                nPosY = 0x218;
-                szSrcFile = ".\\UNIT\\UnitMode.cpp";
-                pSkill = D2Common::Skills::GetSkillByIdAndOwner(pPlayerUnit_lcl, SKILL_Attack, -1);
-                aSkillCastMsg[0] = D2Common::Skills::GetSkillId(pSkill, szSrcFile, nPosY);
-              }
-            } else if (pTargetUnit->nClassId == 0x178) {
-              if (pTargetUnit->eAnimMode.ePlayerMode == Death) {
-                GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x13, 2, nUnitGUID);
+          int aSkillCastMsg[7];
+          memset(aSkillCastMsg, 0, sizeof(aSkillCastMsg));
+          aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::SKILLS_GetSkillByEnum(pPlayerUnit, SKILL_Kick), ".\\UNIT\\UnitMode.cpp", 525);
+          if (pTargetUnit->nClassId == 0x194) {
+            if (pTargetUnit->eAnimMode.ePlayerMode == Death) {
+              D2UnitStrc* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pPlayerUnit->pInventory);
+              if (!pWeapon || D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pWeapon) != 0x20326671) {
+                UnitSnd::UNITSND_PlayPlayerSound(pPlayerUnit, 0x13);
                 return;
               }
-              if (pTargetUnit->eAnimMode.ePlayerMode == Walk) {
-                pTargetUnit = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pPlayerUnit_lcl->pInventory);
-                if (!pTargetUnit || (dwItemCode = D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pTargetUnit) , dwItemCode != 0x20686668)) {
-                  UnitSnd::UNITSND_PlayPlayerSound(pPlayerUnit_lcl, 0x13);
-                  return;
-                }
 
-                nPosY = 0x22e;
-                szSrcFile = ".\\UNIT\\UnitMode.cpp";
-                pSkill = D2Common::Skills::GetSkillByIdAndOwner(pPlayerUnit_lcl, SKILL_Attack, -1);
-                aSkillCastMsg[0] = D2Common::Skills::GetSkillId(pSkill, szSrcFile, nPosY);
-              }
+              aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::GetSkillByIdAndOwner(pPlayerUnit, SKILL_Attack, -1), ".\\UNIT\\UnitMode.cpp", 536);
+            }
+          } else if (pTargetUnit->nClassId == 0x178) {
+            if (pTargetUnit->eAnimMode.ePlayerMode == Death) {
+              GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x13, eUnitType, nUnitGUID);
+              return;
             }
 
-            aSkillCastMsg[1] = -1;
-            aSkillCastMsg[2] = 2;
-            aSkillCastMsg[3] = nUnitGUID;
-            SKILLS::Skills::SKILLS_CltStartSkillCast(pPlayerUnit_lcl, aSkillCastMsg);
+            if (pTargetUnit->eAnimMode.ePlayerMode == Walk) {
+              D2UnitStrc* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pPlayerUnit->pInventory);
+              if (!pWeapon || D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pWeapon) != 0x20686668) {
+                UnitSnd::UNITSND_PlayPlayerSound(pPlayerUnit, 0x13);
+                return;
+              }
+
+              aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::GetSkillByIdAndOwner(pPlayerUnit, SKILL_Attack, -1), ".\\UNIT\\UnitMode.cpp", 558);
+            }
           }
 
-          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x13, eUnitType_00, nUnitGUID);
-          return;
+          aSkillCastMsg[1] = -1;
+          aSkillCastMsg[2] = 2;
+          aSkillCastMsg[3] = nUnitGUID;
+          SKILLS::Skills::SKILLS_CltStartSkillCast(pPlayerUnit, aSkillCastMsg);
         }
-      default:
         break;
-      case UNIT_MONSTER:
-        dwTick = GetTickCount();
-      if (dwTick - pTargetUnit->dwTickCount < 200) {
-        return;
       }
 
-      pTargetUnit->dwTickCount = dwTick;
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x13, eUnitType_00, nUnitGUID);
-      return;
+      case UNIT_MONSTER: {
+        const DWORD dwTick = GetTickCount();
+        if (dwTick - pTargetUnit->dwTickCount < 200) {
+          return;
+        }
+
+        pTargetUnit->dwTickCount = dwTick;
+        break;
+      }
+
       case UNIT_PLAYER:
-        nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
-      D2Common::Units::UpdateDirectionAndSpeed(pPlayerUnit_lcl, D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit), nPosY);
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x13, eUnitType_00, nUnitGUID);
-      return;
+        D2Common::Units::UpdateDirectionAndSpeed(pPlayerUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit));
+        break;
+
       case UNIT_ITEM:
-        bInventoryOpen = UI::ui::GetUIFlag(UI_INVENTORY);
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x16, 4, nUnitGUID, (uint8_t)bInventoryOpen);
-      return;
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x16, 4, nUnitGUID, (uint8_t)UI::ui::GetUIFlag(UI_INVENTORY));
+        return;
     }
 
-    GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x13, eUnitType_00, nUnitGUID);
+    GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x13, eUnitType, nUnitGUID);
 }
 
 // Registers: eModeAction in ECX; pUnit in EDX is passed by the caller but not read.

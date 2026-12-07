@@ -170,6 +170,7 @@ BOOL PostQueuedCompletionStatus(HANDLE CompletionPort, DWORD dwNumberOfBytesTran
                                 LPOVERLAPPED lpOverlapped);
 HANDLE GetCurrentThread(void);
 int GetThreadPriority(HANDLE hThread);
+#define THREAD_PRIORITY_ERROR_RETURN 0x7FFFFFFF  // MAXLONG: GetThreadPriority's failure value
 
 // ---- memory ----
 #define MEM_FREE 0x00010000

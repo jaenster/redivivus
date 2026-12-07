@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1397 records, arm64: 1369 records; none on any other target.
+// i686: 1396 records, arm64: 1368 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -27070,47 +27070,6 @@ static const char kPart10[] =
     "int32_t anStatIds[6];\n"
     "int32_t anStatValues[6];\n"
     "};\n"
-    "struct D2SkillDescTxt {\n"
-    "short skilldesc;\n"
-    "int8_t skillpage;\n"
-    "uint8_t skillrow;\n"
-    "uint8_t skillcolumn;\n"
-    "uint8_t ListRow;\n"
-    "uint8_t ListPool;\n"
-    "uint8_t iconcel;\n"
-    "uint16_t strName;\n"
-    "short strShort;\n"
-    "uint16_t strLong;\n"
-    "short strAlt;\n"
-    "short strMana;\n"
-    "uint16_t descdam;\n"
-    "uint16_t descatt;\n"
-    "uint8_t field_0x16;\n"
-    "uint8_t field_0x17;\n"
-    "uint32_t ddamCalc1;\n"
-    "uint32_t ddamCalc2;\n"
-    "uint8_t dmelem[3];\n"
-    "uint8_t field_0x23;\n"
-    "uint32_t dmmin[3];\n"
-    "uint32_t dmmax[3];\n"
-    "short descmissile[3];\n"
-    "uint8_t descline[6];\n"
-    "uint8_t dsc2line[4];\n"
-    "uint8_t dsc3line[7];\n"
-    "uint8_t field_0x53;\n"
-    "uint16_t desctexta[6];\n"
-    "short dsc2texta[4];\n"
-    "short dsc3texta[7];\n"
-    "uint16_t desctextb[6];\n"
-    "short dsc2textb[4];\n"
-    "short dsc3textb[7];\n"
-    "uint32_t desccalca[6];\n"
-    "uint32_t dsc2calca[4];\n"
-    "uint32_t dsc3calca[7];\n"
-    "uint32_t desccalcb[6];\n"
-    "uint32_t dsc2calcb[4];\n"
-    "uint32_t dsc3calcb[7];\n"
-    "};\n"
     "struct D2SkillHitCountArgStrc {\n"
     "int32_t eSkill;\n"
     "int32_t nSkillLvl;\n"
@@ -27382,9 +27341,6 @@ static const char kPart10[] =
     "uint8_t aOutputBuffer[20];\n"
     "uint32_t nBytesAvailable;\n"
     "};\n"
-    ""
-    ;
-static const char kPart11[] =
     "struct D2SrpCredentialsStrc {\n"
     "char szUsername[32];\n"
     "char szPassword[32];\n"
@@ -27425,6 +27381,9 @@ static const char kPart11[] =
     "uint8_t field_0x17;\n"
     "struct D2Sha1ContextStrc sSha1;\n"
     "};\n"
+    ""
+    ;
+static const char kPart11[] =
     "struct __attribute__((packed)) D2StatDescRowStrc {\n"
     "int nX1;\n"
     "int nY;\n"
@@ -29625,9 +29584,6 @@ static const char kPart11[] =
     "DWORD StackLimit;\n"
     "DWORD Reserved[5];\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "union LIGHTMAP_ApplyStaticLightWithShadow_Slotm24 {\n"
     "int nCoordYFar;\n"
     "uint32_t *pBufferRow;\n"
@@ -29640,6 +29596,9 @@ static const char kPart12[] =
     "uint64_t qwQuotient;\n"
     "uint64_t qwRemainder;\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct __attribute__((packed)) ListBoxImplementation {\n"
     "struct ListBoxImplementationVtable *pVtable;\n"
     "void *pfnCharFilter;\n"
@@ -30655,7 +30614,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1397;
+static const int kRecords = 1396;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -57737,47 +57696,6 @@ static const char kPart10[] =
     "int32_t anStatIds[6];\n"
     "int32_t anStatValues[6];\n"
     "};\n"
-    "struct D2SkillDescTxt {\n"
-    "short skilldesc;\n"
-    "int8_t skillpage;\n"
-    "uint8_t skillrow;\n"
-    "uint8_t skillcolumn;\n"
-    "uint8_t ListRow;\n"
-    "uint8_t ListPool;\n"
-    "uint8_t iconcel;\n"
-    "uint16_t strName;\n"
-    "short strShort;\n"
-    "uint16_t strLong;\n"
-    "short strAlt;\n"
-    "short strMana;\n"
-    "uint16_t descdam;\n"
-    "uint16_t descatt;\n"
-    "uint8_t field_0x16;\n"
-    "uint8_t field_0x17;\n"
-    "uint32_t ddamCalc1;\n"
-    "uint32_t ddamCalc2;\n"
-    "uint8_t dmelem[3];\n"
-    "uint8_t field_0x23;\n"
-    "uint32_t dmmin[3];\n"
-    "uint32_t dmmax[3];\n"
-    "short descmissile[3];\n"
-    "uint8_t descline[6];\n"
-    "uint8_t dsc2line[4];\n"
-    "uint8_t dsc3line[7];\n"
-    "uint8_t field_0x53;\n"
-    "uint16_t desctexta[6];\n"
-    "short dsc2texta[4];\n"
-    "short dsc3texta[7];\n"
-    "uint16_t desctextb[6];\n"
-    "short dsc2textb[4];\n"
-    "short dsc3textb[7];\n"
-    "uint32_t desccalca[6];\n"
-    "uint32_t dsc2calca[4];\n"
-    "uint32_t dsc3calca[7];\n"
-    "uint32_t desccalcb[6];\n"
-    "uint32_t dsc2calcb[4];\n"
-    "uint32_t dsc3calcb[7];\n"
-    "};\n"
     "struct D2SkillHitCountArgStrc {\n"
     "int32_t eSkill;\n"
     "int32_t nSkillLvl;\n"
@@ -58061,9 +57979,6 @@ static const char kPart10[] =
     "uint8_t aSalt[32];\n"
     "uint8_t aVerifier[32];\n"
     "};\n"
-    ""
-    ;
-static const char kPart11[] =
     "struct __attribute__((packed)) D2SrpSeedEntropyStrc {\n"
     "__time32_t tTime;\n"
     "uint32_t dwSeed;\n"
@@ -58099,6 +58014,9 @@ static const char kPart11[] =
     "uint16_t nStringId;\n"
     "int nTextWidth;\n"
     "};\n"
+    ""
+    ;
+static const char kPart11[] =
     "struct D2StatInfoStrc {\n"
     "struct D2StatStrc *pStatInfo;\n"
     "short wStatCount;\n"
@@ -60321,9 +60239,6 @@ static const char kPart11[] =
     "uint32_t dwExeChecksum;\n"
     "char szExeInfo[256];\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct SID_C2S_StartAdvex3 {\n"
     "uint32_t dwState;\n"
     "uint32_t dwTimeSinceStart;\n"
@@ -60355,6 +60270,9 @@ static const char kPart12[] =
     "int nCollisionPattern;\n"
     "int nAuraEventIdx;\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "union SKILLDESC_DrawSkillDmgProgressive_Slotmc {\n"
     "struct D2SkillDescTxt *pSkillDescTxt;\n"
     "int32_t nElemColorIdx;\n"
@@ -60993,7 +60911,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1369;
+static const int kRecords = 1368;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;

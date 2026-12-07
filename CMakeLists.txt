@@ -432,7 +432,10 @@ file(GLOB_RECURSE D2OPENGL_SOURCES CONFIGURE_DEPENDS LIST_DIRECTORIES false
     "${D2_ROOT}/Source/D2OpenGL/*.cpp"
     "${D2_ROOT}/Source/MacSpecific/Source/CD2Textures/*.cpp")
 list(SORT D2OPENGL_SOURCES)
-if(D2OPENGL_SOURCES)
+# The renderer is written for GCC/Clang (__attribute__ in its headers). A Visual Studio
+# generator builds every target in "Build Solution", EXCLUDE_FROM_ALL or not, so under MSVC
+# the target is defined only when REDIVIVUS_OPENGL asks for it.
+if(D2OPENGL_SOURCES AND (NOT MSVC OR REDIVIVUS_OPENGL))
     add_library(d2opengl_objs OBJECT EXCLUDE_FROM_ALL ${D2OPENGL_SOURCES})
     target_link_libraries(d2opengl_objs PRIVATE d2_flags)
     # REDIVIVUS_OPENGL links it into the game: D2GFX_Initialize's mode-5 row and
@@ -575,17 +578,24 @@ if(D2_ARCH_X64)
     # the same shared build whose DLLs will sit beside the exe (docs/building.md).
     set(REDIVIVUS_FFMPEG_INCLUDE "$ENV{REDIVIVUS_FFMPEG_INCLUDE}" CACHE PATH
         "include/ of an FFmpeg shared build (libavformat/avformat.h ...), 64-bit build only")
-    if(NOT EXISTS "${REDIVIVUS_FFMPEG_INCLUDE}/libavformat/avformat.h" AND REDIVIVUS_SERVER)
-        # d2host decodes no video; only the game executable, outside the default
-        # target of a server build directory, needs the shims.
-        message(STATUS "64-bit server build without FFmpeg headers: the game executable cannot link here")
-    elseif(NOT EXISTS "${REDIVIVUS_FFMPEG_INCLUDE}/libavformat/avformat.h")
-        message(FATAL_ERROR "64-bit build: set -DREDIVIVUS_FFMPEG_INCLUDE=<ffmpeg>/include "
-            "(the directory holding libavformat/avformat.h); see docs/building.md")
+    # FFmpeg is optional. With its headers the Bink and Smacker shims decode through
+    # FFmpeg's DLLs, found at run time (absent DLLs skip the videos too). Without the
+    # headers, stubs that find no video replace the shims and every cinematic is skipped.
+    if(EXISTS "${REDIVIVUS_FFMPEG_INCLUDE}/libavformat/avformat.h")
+        set(D2_HAVE_FFMPEG ON)
+    else()
+        set(D2_HAVE_FFMPEG OFF)
+        message(STATUS "64-bit build without FFmpeg headers (REDIVIVUS_FFMPEG_INCLUDE): "
+            "cinematics will be skipped")
     endif()
 endif()
-if(D2_ARCH_X64 AND EXISTS "${REDIVIVUS_FFMPEG_INCLUDE}/libavformat/avformat.h")
-    file(GLOB D2_X64_SOURCES CONFIGURE_DEPENDS LIST_DIRECTORIES false "${D2_SUPPORT}/x64/*.cpp")
+if(D2_ARCH_X64)
+    if(D2_HAVE_FFMPEG)
+        file(GLOB D2_X64_SOURCES CONFIGURE_DEPENDS LIST_DIRECTORIES false "${D2_SUPPORT}/x64/*.cpp")
+    else()
+        set(D2_X64_SOURCES "${D2_SUPPORT}/x64/d2_ijl.cpp" "${D2_SUPPORT}/x64/d2_crt_x64.cpp"
+            "${D2_SUPPORT}/x64/stub/d2_video_stub.cpp")
+    endif()
     add_library(d2_x64deps STATIC ${D2_X64_SOURCES})
     target_compile_features(d2_x64deps PRIVATE cxx_std_17)
     if(NOT MSVC)
@@ -594,20 +604,27 @@ if(D2_ARCH_X64 AND EXISTS "${REDIVIVUS_FFMPEG_INCLUDE}/libavformat/avformat.h")
         set_source_files_properties("${D2_SUPPORT}/x64/d2_ijl.cpp" PROPERTIES COMPILE_OPTIONS -Wno-unused-function)
     endif()
     target_include_directories(d2_x64deps PRIVATE "${D2_ROOT}" "${D2_ROOT}/Source/D2Headers"
-        "${D2_ROOT}/3rdparty/stb" SYSTEM "${REDIVIVUS_FFMPEG_INCLUDE}")
+        "${D2_ROOT}/3rdparty/stb")
+    if(D2_HAVE_FFMPEG)
+        target_include_directories(d2_x64deps SYSTEM PRIVATE "${REDIVIVUS_FFMPEG_INCLUDE}")
+    endif()
     target_link_libraries(d2_x64deps PUBLIC winmm)
     target_link_libraries(d2 PRIVATE d2_x64deps)
     # The decode/write path on its own, for a run without the game (docs/building.md).
-    add_executable(x64deps_test EXCLUDE_FROM_ALL "${D2_SUPPORT}/x64/test/x64deps_test.cpp")
-    target_compile_features(x64deps_test PRIVATE cxx_std_17)
-    target_include_directories(x64deps_test PRIVATE "${D2_ROOT}" "${D2_ROOT}/Source/D2Headers" "${D2_ROOT}/3rdparty/stb")
-    target_link_libraries(x64deps_test PRIVATE d2_x64deps)
+    if(D2_HAVE_FFMPEG)
+        add_executable(x64deps_test EXCLUDE_FROM_ALL "${D2_SUPPORT}/x64/test/x64deps_test.cpp")
+        target_compile_features(x64deps_test PRIVATE cxx_std_17)
+        target_include_directories(x64deps_test PRIVATE "${D2_ROOT}" "${D2_ROOT}/Source/D2Headers" "${D2_ROOT}/3rdparty/stb")
+        target_link_libraries(x64deps_test PRIVATE d2_x64deps)
+    endif()
     # A 64-bit glide3x.dll beside it, resolved by the decorated names Glide.cpp asks for.
     add_executable(glidetest WIN32 EXCLUDE_FROM_ALL "${D2_SUPPORT}/x64/test/glidetest.cpp")
     target_compile_features(glidetest PRIVATE cxx_std_17)
     target_link_libraries(glidetest PRIVATE user32 gdi32)
     if(NOT MSVC)
-        target_link_options(x64deps_test PRIVATE -static -static-libgcc -static-libstdc++)
+        if(D2_HAVE_FFMPEG)
+            target_link_options(x64deps_test PRIVATE -static -static-libgcc -static-libstdc++)
+        endif()
         target_link_options(glidetest PRIVATE -static -static-libgcc -static-libstdc++)
     endif()
 elseif(NOT D2_ARCH_X64 AND MSVC AND EXISTS "${D2_IMPLIB_DEFS}")

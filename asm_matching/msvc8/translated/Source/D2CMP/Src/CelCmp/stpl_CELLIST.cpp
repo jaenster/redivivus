@@ -322,6 +322,13 @@ template<> __declspec(noinline) inline void TSGrowableArray<CELLIST>::Destructor
     Storm::Source::SMem::SMemFree(this->m_data, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
 }
 
+// The TSGrowableArray constructor: an empty array.
+// 006031e0 is an out-of-line COMDAT copy with no callers.
+TSGrowableArray<TSExplicitList<::CELLIST, -572662307>> * __fastcall Unreferenced_006031e0(TSGrowableArray<TSExplicitList<::CELLIST, -572662307>> * pArray) {
+    memset(pArray, 0, sizeof(*pArray));
+    return pArray;
+}
+
 // D2_RoundUp, rounding up to a granularity, as its callers inlined it: the parameter changed and returned.
 static inline uint32_t D2_RoundUp(uint32_t n, uint32_t g) {
     if (n % g) {

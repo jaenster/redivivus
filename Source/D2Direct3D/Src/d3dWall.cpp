@@ -867,118 +867,82 @@ BOOL __fastcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, int nPos
 
 // Creates ground tile vertex buffer (6x6 grid = 36 vertices) and index buffer (60 indices for 5x5 tile strips) for perspective tile rendering. Calculates texture coordinates based on window dimensions (gnD3DTextureCacheBlockSize, gnD3DTextureCacheCount). Each vertex has position adjustment flags at corners (±1 in X/Y) for isometric diamond shape. Index buffer stored at gaD3DGroundTileIndexBuffer.
 void __stdcall RENDERER_D3D_InitGroundTileCache() {
-    // Frame slots -12..-4 are ONE object: &pLockedVB is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      D2D3DVertexStrc* pLockedVB;
-      float fTexVStep;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    short int* psIndexBuf;
-    uint16_t* puDestIndex;
-    int nDiagDiff;
-    int nAdjY;
-    int iRow;
-    short int aStripIndices[60];
-    D3DVERTEXBUFFERDESC sVBDesc;
-    D2FloatIntUnion fTexUStep;
-    float fBlockSizeInner;
-    float fTexV;
-    int nAdjX;
-    short int sRowBase;
-    float fBlockSize = (float)(int)gnD3DTextureCacheBlockSize;
-    sVBDesc.dwSize = 0x10;
+    float fUStep = (float)(160.0 / (int)gnD3DTextureCacheBlockSize);
+    fUStep = (float)(fUStep / 10.0);
+    float fVStep = (float)(80.0 / gnD3DTextureCacheCount);
+    fVStep = (float)(fVStep / 10.0);
+
+    D3DVERTEXBUFFERDESC sVBDesc = { sizeof(sVBDesc) };
     sVBDesc.dwCaps = 0x10800;
     sVBDesc.dwFVF = 0x1c4;
     sVBDesc.dwNumVertices = 0x24;
-    __frame0.fTexVStep = (float)d2_bits_to_float(d2_bits_of(80.0 / (float)gnD3DTextureCacheCount)) / 10.0;
     DWORD dwHResult = g_pDirect3D7->CreateVertexBuffer(&sVBDesc, &g_pD3DGroundTileVB, 4, nullptr);
     if (dwHResult) {
       RENDERER_DIRECT3D_ErrorLog("CreateVertexBuffer failed!", dwHResult);
       return;
     }
 
-    dwHResult = g_pD3DGroundTileVB->Lock(0x21, (void**)&__frame0.pLockedVB, nullptr);
+    D2D3DVertexStrc* pVertex;
+    dwHResult = g_pD3DGroundTileVB->Lock(0x21, (void**)&pVertex, nullptr);
     if (dwHResult) {
       DIRECTD3D_LogError("Vertex buffer lock failed!", dwHResult);
       return;
     }
 
-    int iCol;
-    iRow = 0;
-    do {
-      iCol = 0;
-      do {
-        nDiagDiff = 0;
-        fTexUStep.fValue = 0.0;
-        if (!iCol) {
-          fTexUStep.nValue = 1;
-          nDiagDiff = 1;
-        } else if (iCol == 5) {
-          nDiagDiff = -1;
-          fTexUStep.nValue = -1;
-        }
-        if (!iRow) {
-          nDiagDiff--;
-          fTexUStep.nValue++;
-        } else if (iRow == 5) {
-          nDiagDiff++;
-          fTexUStep.nValue--;
+    for (int nRow = 0; nRow < 6; nRow++) {
+      for (int nCol = 0; nCol < 6; nCol++) {
+        int nBiasU = 0;
+        int nBiasV = 0;
+        if (nCol == 0) {
+          nBiasU = 1;
+          nBiasV = 1;
+        } else if (nCol == 5) {
+          nBiasU = -1;
+          nBiasV = -1;
         }
 
-        nAdjY = iCol - iRow;
-        fBlockSizeInner = (float)(int)gnD3DTextureCacheBlockSize;
-        nAdjX = iCol + iRow;
-        iCol++;
-        fTexV = (float)nAdjX * __frame0.fTexVStep + (float)fTexUStep.nValue / (float)gnD3DTextureCacheCount;
-        __frame0.pLockedVB->fZ = 0.5f;
-        __frame0.pLockedVB->fRHW = 1.0f;
-        __frame0.pLockedVB->fU = (float)nAdjY * (160.0 / fBlockSize / 10.0) + (float)(nDiagDiff + 0x50) / fBlockSizeInner;
-        __frame0.pLockedVB->fV = fTexV;
-        __frame0.pLockedVB++;
-      } while (iCol < 6);
+        if (nRow == 0) {
+          nBiasU--;
+          nBiasV++;
+        } else if (nRow == 5) {
+          nBiasU++;
+          nBiasV--;
+        }
 
-      iRow++;
-    } while (iRow < 6);
+        float fU = (float)(nBiasU + 0x50) / (int)gnD3DTextureCacheBlockSize;
+        fU += (nCol - nRow) * fUStep;
+        float fV = (float)nBiasV / gnD3DTextureCacheCount;
+        fV += (nCol + nRow) * fVStep;
+        pVertex->fZ = 0.5f;
+        pVertex->fRHW = 1.0f;
+        pVertex->fU = fU;
+        pVertex->fV = fV;
+        pVertex++;
+      }
+    }
 
-    __frame0.fTexVStep = fTexV;
     dwHResult = g_pD3DGroundTileVB->Unlock();
     if (dwHResult) {
       DIRECTD3D_LogError("Vertex buffer unlock failed!", dwHResult);
       return;
     }
 
-    iRow = 0;
-    psIndexBuf = aStripIndices + 1;
-    do {
-      iCol = 0;
-      sRowBase = (short int)iRow * 6;
-      do {
-        psIndexBuf[-1] = sRowBase + (short int)iCol;
-        *psIndexBuf = sRowBase + 6 + (short int)iCol;
-        iCol++;
-        psIndexBuf += 2;
-      } while (iCol < 6);
-
-      iRow++;
-    } while (iRow < 5);
-
-    puDestIndex = gpD3DGroundTileVertexBuffer + 0xc;
-    psIndexBuf = aStripIndices;
-    for (iRow = 0; iRow < 5; iRow++) {
-      *(uint32_t*)(puDestIndex - 0xc) = *(uint32_t*)psIndexBuf;
-      *(uint32_t*)(puDestIndex - 10) = *(uint32_t*)(psIndexBuf + 2);
-      *(uint32_t*)(puDestIndex - 8) = *(uint32_t*)(psIndexBuf + 4);
-      *(uint32_t*)(puDestIndex - 6) = *(uint32_t*)(psIndexBuf + 6);
-      *(uint32_t*)(puDestIndex - 4) = *(uint32_t*)(psIndexBuf + 8);
-      *(uint32_t*)(puDestIndex - 2) = *(uint32_t*)(psIndexBuf + 10);
-      *puDestIndex = puDestIndex[-1];
-      puDestIndex += 0xd;
-      psIndexBuf += 0xc;
+    uint16_t aStripIndices[5][12];
+    for (int nRow = 0; nRow < 5; nRow++) {
+      for (int nCol = 0; nCol < 6; nCol++) {
+        aStripIndices[nRow][nCol * 2] = nRow * 6 + nCol;
+        aStripIndices[nRow][nCol * 2 + 1] = nRow * 6 + nCol + 6;
+      }
     }
 
-    return;
+    uint16_t* pStrip = gpD3DGroundTileVertexBuffer;
+    uint16_t* pSrcIndices = aStripIndices[0];
+    for (int nRow = 5; nRow; nRow--) {
+      memcpy(pStrip, pSrcIndices, sizeof(aStripIndices[0]));
+      pStrip[12] = pStrip[11];
+      pStrip += 13;
+      pSrcIndices += 12;
+    }
 }
 
 void __stdcall RENDERER_D3D_ReleaseGroundTileCache() {

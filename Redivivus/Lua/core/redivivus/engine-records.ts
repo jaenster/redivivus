@@ -26262,48 +26262,6 @@ export interface D2SkillCurseArgStrc {
     anStatIds: CArray<number>;
     anStatValues: CArray<number>;
 }
-/** struct D2SkillDescTxt (Source/D2Common/D2Common.h). */
-export interface D2SkillDescTxt {
-    skilldesc: number;
-    skillpage: number;
-    skillrow: number;
-    skillcolumn: number;
-    ListRow: number;
-    ListPool: number;
-    iconcel: number;
-    strName: number;
-    strShort: number;
-    strLong: number;
-    strAlt: number;
-    strMana: number;
-    descdam: number;
-    descatt: number;
-    field_0x16: number;
-    field_0x17: number;
-    ddamCalc1: number;
-    ddamCalc2: number;
-    dmelem: CArray<number>;
-    field_0x23: number;
-    dmmin: CArray<number>;
-    dmmax: CArray<number>;
-    descmissile: CArray<number>;
-    descline: CArray<number>;
-    dsc2line: CArray<number>;
-    dsc3line: CArray<number>;
-    field_0x53: number;
-    desctexta: CArray<number>;
-    dsc2texta: CArray<number>;
-    dsc3texta: CArray<number>;
-    desctextb: CArray<number>;
-    dsc2textb: CArray<number>;
-    dsc3textb: CArray<number>;
-    desccalca: CArray<number>;
-    dsc2calca: CArray<number>;
-    dsc3calca: CArray<number>;
-    desccalcb: CArray<number>;
-    dsc2calcb: CArray<number>;
-    dsc3calcb: CArray<number>;
-}
 /** struct D2SkillHitCountArgStrc (Source/D2Game/Skills/SkillPal.h). */
 export interface D2SkillHitCountArgStrc {
     eSkill: number;
@@ -30676,7 +30634,6 @@ export interface EngineRecords {
     D2SkillCallbackContextStrc: D2SkillCallbackContextStrc;
     D2SkillChargeDescStrc: D2SkillChargeDescStrc;
     D2SkillCurseArgStrc: D2SkillCurseArgStrc;
-    D2SkillDescTxt: D2SkillDescTxt;
     D2SkillHitCountArgStrc: D2SkillHitCountArgStrc;
     D2SkillListStrc: D2SkillListStrc;
     D2SkillNextTargetSearchStrc: D2SkillNextTargetSearchStrc;
