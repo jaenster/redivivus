@@ -1886,30 +1886,19 @@ void __stdcall SKILLTREE_FreeResources() {
 }
 
 void __stdcall SKILLTREE_DrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pSkillTxt, int32_t nDisplayLevel, int32_t nSkillIconState, GLOBALPALLETE nGlobalPaletteShift) {
-    int32_t nTooltipParam;
-    D2GfxDataStrc sGfxData;
-    uint16_t wszLevelBuf[10];
-    char szLevelBuf[12];
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!pSkillsTxt) {
-      return;
-    }
-
-    int nColumnX = (int)pSkillsTxt->skilldesc;
-    D2SkillDescTxt* pSkillDesc = nColumnX >= 0 && nColumnX < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nColumnX : nullptr;
+    D2SkillDescTxt* pSkillDesc = D2Common::Skills::GetSkillDescriptionInline(eSkill);
     if (!pSkillDesc) {
       return;
     }
 
     int32_t nRowY = SPELLSEL_GetSkillTreeRowOffset(pSkillDesc->skillrow);
-    nColumnX = SPELLSEL_GetSkillTreeColumnOffset(pSkillDesc->skillcolumn);
-
+    int32_t nColumnX = SPELLSEL_GetSkillTreeColumnOffset(pSkillDesc->skillcolumn);
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
-    DC6* pArchive = ARCHIVE_LoadSpellsClassSkillicon(nullptr);
-    uint32_t nFrameNum = (uint32_t)pSkillDesc->iconcel;
+    DC6* pIcons = ARCHIVE_LoadSpellsClassSkillicon(nullptr);
+    uint32_t nFrame = pSkillDesc->iconcel;
     if (nSkillIconState == 1) {
-      nFrameNum++;
+      nFrame++;
     }
     if (nMouseX > nColumnX && nMouseX < nColumnX + 0x30 && nMouseY > nRowY - 0x30 && nMouseY < nRowY) {
       nGlobalPaletteShift = PALETTE_BLUE;
@@ -1918,71 +1907,59 @@ void __stdcall SKILLTREE_DrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pSkillTxt
       nGlobalPaletteShift = PALETTE_RED;
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
-    int nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1), 0);
-    int32_t nSkillBonus = D2Common::Skills::GetSkillBonus(pUnit, eSkill);
-    if (!nSkillLevel && nSkillBonus && nSkillIconState != -1) {
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    int nBaseLevel = D2Common::Skills::GetSkillLevel(pPlayer, D2Common::Skills::GetSkillByIdAndOwner(pPlayer, eSkill, -1), 0);
+    int32_t nBonus = D2Common::Skills::GetSkillBonus(pPlayer, eSkill);
+    if (!nBaseLevel && nBonus && nSkillIconState != -1) {
       nGlobalPaletteShift = PALETTE_BLUE;
     }
 
+    D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
-    nSkillBonus = nRowY;
-    sGfxData.pDC6 = pArchive;
+    sGfxData.pDC6 = pIcons;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = nFrameNum;
+    sGfxData.nFrameNumber = nFrame;
     D2gfx::D2GFX::D2GFX_DrawShiftedImage(&sGfxData, nColumnX, nRowY, -1, DRAW_SOLID, nGlobalPaletteShift);
-    if (nMouseX > nColumnX && nMouseX < nColumnX + 0x30 && nMouseY > nSkillBonus - 0x30 && nMouseY < nSkillBonus) {
-      int32_t nTextColor;
+    if (nMouseX > nColumnX && nMouseX < nColumnX + 0x30 && nMouseY > nRowY - 0x30 && nMouseY < nRowY) {
       if (nSkillIconState != -1) {
-        nTextColor = 0;
-        nTooltipParam = nDisplayLevel;
-        nMouseX = nColumnX;
-        pUnit = UNIT::Player::GetPlayerUnit_UI();
-        SkillDesc::SKILLDESC_BuildSkillTooltip(pUnit, eSkill, nTooltipParam, nTextColor, nMouseX, nSkillBonus);
+        SkillDesc::SKILLDESC_BuildSkillTooltip(UNIT::Player::GetPlayerUnit_UI(), eSkill, nDisplayLevel, 0, nColumnX, nRowY);
       } else {
-        nTextColor = 0;
-        nTooltipParam = nDisplayLevel;
-        nMouseX = nColumnX;
-        pUnit = UNIT::Player::GetPlayerUnit_UI();
-        SkillDesc::SKILLDESC_BuildSkillTooltip_NoMaxLevelCheck(pUnit, eSkill, nTooltipParam, nTextColor, nMouseX, nSkillBonus);
+        SkillDesc::SKILLDESC_BuildSkillTooltip_NoMaxLevelCheck(UNIT::Player::GetPlayerUnit_UI(), eSkill, nDisplayLevel, 0, nColumnX, nRowY);
       }
     }
 
-    nSkillBonus = 0;
-    if (!(nSkillLevel || nDisplayLevel)) {
-      return;
-    }
-
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wszLevelBuf[0] = L'\0';
-    wszLevelBuf[1] = 0;
-    wszLevelBuf[2] = 0;
-    wszLevelBuf[3] = 0;
-    wszLevelBuf[4] = 0;
-    wszLevelBuf[5] = 0;
-    wszLevelBuf[6] = 0;
-    wszLevelBuf[7] = 0;
-    wszLevelBuf[8] = 0;
-    wszLevelBuf[9] = 0;
-    wsprintfA(szLevelBuf, "%d", nDisplayLevel);
-    D2Lang::UTF8_ConvertToWideChar(wszLevelBuf, szLevelBuf, 9);
-    if (nDisplayLevel > 9) {
-      D2Win::Src::D2WinFont::SetAndReturnLastFont(4);
-      nColumnX += -4;
-    } else {
-      D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-    }
-
-    pUnit = UNIT::Player::GetPlayerUnit_UI();
-    nTooltipParam = D2Common::Skills::GetSkillBonus(pUnit, eSkill);
-    if (nTooltipParam > 0) {
-      nSkillBonus = 3;
-    } else {
-      if (nTooltipParam < 0) {
-        nSkillBonus = 1;
+    if (nBaseLevel || nDisplayLevel) {
+      uint16_t wszLevel[10];
+      wszLevel[0] = L'\0';
+      wszLevel[1] = 0;
+      wszLevel[2] = 0;
+      wszLevel[3] = 0;
+      wszLevel[4] = 0;
+      wszLevel[5] = 0;
+      wszLevel[6] = 0;
+      wszLevel[7] = 0;
+      wszLevel[8] = 0;
+      wszLevel[9] = 0;
+      char szLevel[12];
+      wsprintfA(szLevel, "%d", nDisplayLevel);
+      D2Lang::UTF8_ConvertToWideChar(wszLevel, szLevel, 9);
+      if (nDisplayLevel > 9) {
+        D2Win::Src::D2WinFont::SetAndReturnLastFont(4);
+        nColumnX -= 4;
+      } else {
+        D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
       }
-    }
 
-    D2Win::Src::D2WinFont::DRAW_text(wszLevelBuf, nColumnX + 0x30, nRowY + 0xc, nSkillBonus, 0);
+      int32_t nColor = 0;
+      int32_t nLevelBonus = D2Common::Skills::GetSkillBonus(UNIT::Player::GetPlayerUnit_UI(), eSkill);
+      if (nLevelBonus > 0) {
+        nColor = 3;
+      } else if (nLevelBonus < 0) {
+        nColor = 1;
+      }
+
+      D2Win::Src::D2WinFont::DRAW_text(wszLevel, nColumnX + 0x30, nRowY + 0xc, nColor, 0);
+    }
 }
 
 // 1.14d mac: 000e9519
