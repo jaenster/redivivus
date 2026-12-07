@@ -5760,18 +5760,22 @@ static void INV_DrawHirelingEquippedItems(D2UnitStrc * pMercUnit) {
 }
 
 // 1.14d mac: 000ba2b4
-D2UnitStrc * Unreferenced_0048b640() {
-    int32_t iVar2 = GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0);
-    if (iVar2 != -1) {
-      D2UnitStrc* pDVar1;
-      pDVar1 = UNIT::CUnit::UNITS_FindClientSideUnit(iVar2, UNIT_MONSTER);
-      if (pDVar1) {
-        return pDVar1;
-      }
+// The mercenary, or none: then the mercenary inventory closes. Unreferenced in 1.14d: the
+// mercenary inventory handlers expand it (the Mac calls it).
+D2_INLINE D2UnitStrc * Unreferenced_0048b640() {
+    int32_t nMercGUID = GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0);
+    if (nMercGUID == -1) {
+      ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
+      return nullptr;
     }
 
-    ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
-    return nullptr;
+    D2UnitStrc* pMerc = UNIT::CUnit::UNITS_FindClientSideUnit(nMercGUID, UNIT_MONSTER);
+    if (!pMerc) {
+      ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
+      return nullptr;
+    }
+
+    return pMerc;
 }
 
 // 1.14d mac: 000bb6a4
@@ -5828,15 +5832,8 @@ void __stdcall INV_HandleMercInvLeftDown(D2UIMouseMsgStrc * pMsg) {
 // Handles left-click events in mercenary inventory UI. Checks for close button click, then iterates through mercenary equipment slots to handle item equipping/unequipping. Validates item compatibility with mercenary, removes items client-side, sends 0x61 packet to server, and plays appropriate success/failure sounds.
 // 1.14d mac: 000bb7c9
 void __stdcall INV_HandleMercInvLeftClick(D2UIMouseMsgStrc * pMsg) {
-    int32_t nMercGuid = GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0);
-    if (nMercGuid == -1) {
-      ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
-      return;
-    }
-
-    D2UnitStrc* pMercUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nMercGuid, UNIT_MONSTER);
+    D2UnitStrc* pMercUnit = Unreferenced_0048b640();
     if (!pMercUnit) {
-      ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
       return;
     }
 
@@ -9377,6 +9374,7 @@ void StaticInit_gpInvRecipeScrollImage() {
 static void * keep_00483c20 = (0 ? (IsInTransmogrifyBoxScreenRange(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00486640 = (0 ? (INV_FormatCharmDesc(*(uint16_t * *)0), (void *)0) : (void *)0);
 static void * keep_00487ba0 = (0 ? (INV_HandleShopAction(*(DWORD *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0, *(DWORD *)0, *(DWORD *)0, *(DWORD *)0, *(DWORD *)0), (void *)0) : (void *)0);
+static void * keep_0048b640 = (0 ? (Unreferenced_0048b640(), (void *)0) : (void *)0);
 static void * keep_00487da0 = (0 ? (INV_SetNpcButtonRepairAll(*(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00487de0 = (0 ? (INV_SetNpcButtonRepair(*(int32_t *)0), (void *)0) : (void *)0);
 
