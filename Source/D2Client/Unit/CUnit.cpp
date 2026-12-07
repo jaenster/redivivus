@@ -1384,10 +1384,8 @@ void __fastcall CLIENT_SyncPathFromServer(D2UnitStrc * pUnit) {
     pDstPath->dwPathPoints = pSrcPath->dwPathPoints;
     pDstPath->nSavedPathPoints = pSrcPath->nSavedPathPoints;
     pDstPath->tTargetCoord = pSrcPath->tTargetCoord;
-    pDstPath->nPrevTargetX = pSrcPath->nPrevTargetX;
-    pDstPath->nPrevTargetY = pSrcPath->nPrevTargetY;
-    pDstPath->nSavedTargetX = pSrcPath->nSavedTargetX;
-    pDstPath->nSavedTargetY = pSrcPath->nSavedTargetY;
+    pDstPath->tPrevTargetCoord = pSrcPath->tPrevTargetCoord;
+    pDstPath->tSavedTargetCoord = pSrcPath->tSavedTargetCoord;
     pDstPath->eTargetType = pSrcPath->eTargetType;
     pDstPath->nTargetGUID = pSrcPath->nTargetGUID;
     pDstPath->nMissileSubOffset = pSrcPath->nMissileSubOffset;

@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1388 records, arm64: 1360 records; none on any other target.
+// i686: 1388 records, arm64: 1359 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -35024,64 +35024,6 @@ static const char kPart2[] =
     "struct D2DynamicPathCoordsStrc tSubtile;\n"
     "POINT tFixed;\n"
     "};\n"
-    "#pragma pack(push, 1)\n"
-    "struct D2DynamicPathStrc {\n"
-    "union D2DynamicPathCoordsUnion Coords;\n"
-    "POINT ScreenPos;\n"
-    "struct D2PathPointStrc tTargetCoord;\n"
-    "short nPrevTargetX;\n"
-    "short nPrevTargetY;\n"
-    "uint16_t nSavedTargetX;\n"
-    "uint16_t nSavedTargetY;\n"
-    "struct D2RoomStrc *pRoom;\n"
-    "struct D2RoomStrc *pRoomNext;\n"
-    "int nPathPointIndex;\n"
-    "int dwPathPoints;\n"
-    "struct D2DynamicPathStrc *pServerPath;\n"
-    "struct D2UnitStrc *pOwner;\n"
-    "int nFlags;\n"
-    "int nSavedPathPoints;\n"
-    "int ePathType;\n"
-    "int dwPrevPathType;\n"
-    "int nUnitSize;\n"
-    "eD2CollisionShapeType nCollisionPattern;\n"
-    "int nCollisionFlag;\n"
-    "int nMoveTestCollisionMask;\n"
-    "short eCollisionFlag;\n"
-    "short _pad56;\n"
-    "struct D2UnitStrc *pTargetUnit;\n"
-    "int eTargetType;\n"
-    "int nTargetGUID;\n"
-    "uint8_t nDirection;\n"
-    "uint8_t nNewDirection;\n"
-    "uint8_t nDiffDirection;\n"
-    "uint8_t nMissileSubOffset;\n"
-    "uint8_t nMissileOffset;\n"
-    "uint8_t _pad69;\n"
-    "int nDirectionVectorX;\n"
-    "int nDirectionVectorY;\n"
-    "int nVelocityX;\n"
-    "int nVelocityY;\n"
-    "short _pad7A;\n"
-    "int dwVelocity;\n"
-    "int nCurrentVelocity;\n"
-    "int nMaxVelocity;\n"
-    "int nAcceleration;\n"
-    "int nAccelerationCounter;\n"
-    "uint8_t nDist;\n"
-    "uint8_t nDistMax;\n"
-    "uint8_t nIdaStarVariable;\n"
-    "uint8_t nStepNum;\n"
-    "uint8_t nDistance;\n"
-    "uint8_t _pad95;\n"
-    "uint8_t _pad96;\n"
-    "uint8_t _pad97;\n"
-    "int nDirOffset;\n"
-    "struct D2PathPointStrc PathPoints[78];\n"
-    "int nSaveCoordsSize;\n"
-    "struct D2PathPointStrc SaveCoords[10];\n"
-    "};\n"
-    "#pragma pack(pop)\n"
     "struct D2ElemDmgStatTripleStrc {\n"
     "int nMinDamageStat;\n"
     "int nMaxDamageStat;\n"
@@ -60383,7 +60325,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1360;
+static const int kRecords = 1359;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;
