@@ -4369,7 +4369,7 @@ export interface NS_D2Client_UI_ui<T extends Tier> {
     readonly "UI_GetNewSkillPointsCount": EngineFunction<(this: void) => number>;
     readonly "UI_GetNewSkillPointsForClass": EngineFunction<(this: void, nCharClass: number) => boolean>;
     readonly "UI_GetNewStatPointsCount": EngineFunction<(this: void) => number>;
-    readonly "UI_GetRosterPlayerInfoForDisplay": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, pnHpBarValue: P<T, "int"> | undefined, pbIsPartied: P<T, "int32_t"> | undefined, pPetEntry: U<T> | undefined) => number>;
+    readonly "UI_GetRosterPlayerInfoForDisplay": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, pnHpBarValue: P<T, "int"> | undefined, pPetEntry: U<T> | undefined, pbIsPartied: P<T, "int32_t"> | undefined) => number>;
     readonly "UI_GetStatDescriptionStringId": EngineFunction<(this: void, nUnit: U<T> | undefined) => number>;
     readonly "UI_GetStatValueForDisplay": EngineFunction<(this: void, nUnit: number) => number>;
     readonly "UI_GetUniqueMonsterName": EngineFunction<(this: void, pUnit: U<T> | undefined, nNameMode: number) => number>;
