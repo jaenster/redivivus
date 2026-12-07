@@ -3095,49 +3095,6 @@
       ]
     },
     {
-      "name": "UI_DrawTextCentered",
-      "address": "004a7080",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004a7080"
-        }
-      ],
-      "namespace": "D2Client::UI::ui",
-      "calledFunctions": [
-        "UI_DrawTextCentered",
-        "DRAW_text0",
-        "DRAW_text"
-      ],
-      "usedTypes": [
-        "WCHAR",
-        "int32_t"
-      ],
-      "dh": "946acc3e",
-      "paramStorage": [
-        [
-          "nPositionXStart",
-          "ECX:4"
-        ],
-        [
-          "nPositionY",
-          "EDX:4"
-        ],
-        [
-          "nPositionXEnd",
-          "Stack[0x4]:4"
-        ],
-        [
-          "wszMessage",
-          "Stack[0x8]:4"
-        ],
-        [
-          "dwColor",
-          "Stack[0xc]:4"
-        ]
-      ]
-    },
-    {
       "name": "CHAR_FreePanelAssets_NoOp_Unref_004b3330",
       "address": "004b3330",
       "lines": [

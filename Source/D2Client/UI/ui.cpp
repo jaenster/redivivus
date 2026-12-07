@@ -6477,17 +6477,6 @@ static void __stdcall UI_ReadLineFromShortArray(short * pnDest, int32_t nMaxChar
     }
 }
 
-// 1.14d mac: 0009c998
-void __fastcall UI_DrawTextCentered(int32_t nPositionXStart, int32_t nPositionY, int32_t nPositionXEnd, uint16_t * wszMessage, int32_t dwColor) {
-    int nRegionWidth = nPositionXEnd - nPositionXStart + 1;
-    int32_t nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszMessage);
-    if (nTextWidth < nRegionWidth) {
-      nPositionXStart += nRegionWidth - nTextWidth >> 1;
-    }
-
-    D2Win::Src::D2WinFont::DRAW_text(wszMessage, nPositionXStart, nPositionY, dwColor, 0);
-}
-
 void __stdcall CHAR_FreePanelAssets_NoOp_Unref_004b3330() {
 
 }

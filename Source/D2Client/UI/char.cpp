@@ -850,12 +850,14 @@ static void __stdcall DRAW_UI_StatWindow_II(int32_t bUpperEnabled, int32_t bLowe
 #define max(a, b) (((a) > (b)) ? (a) : (b))
 #endif
 
-// The centring of ui::UI_DrawTextCentered (0x004a7080), which the original inlines into the stat window.
-static inline void CHAR_DrawTextCentered(int32_t nPositionXStart, int32_t nPositionY, int32_t nPositionXEnd, uint16_t * wszMessage, int32_t dwColor) {
+// 1.14d mac: 0009c998
+// Inline: the stat window expands it at every site; the out-of-line copy (004a7080) is what
+// the other objects call, as the Mac's character panel does.
+D2_INLINE void __fastcall UI_DrawTextCentered(int32_t nPositionXStart, int32_t nPositionY, int32_t nPositionXEnd, uint16_t * wszMessage, int32_t dwColor) {
     int nRegionWidth = nPositionXEnd - nPositionXStart + 1;
     int32_t nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszMessage);
     if (nTextWidth < nRegionWidth) {
-      nPositionXStart += (nRegionWidth - nTextWidth) >> 1;
+      nPositionXStart += nRegionWidth - nTextWidth >> 1;
     }
 
     D2Win::Src::D2WinFont::DRAW_text(wszMessage, nPositionXStart, nPositionY, dwColor, 0);
@@ -1015,14 +1017,14 @@ void __stdcall DRAW_UI_StatWindow_I() {
       wszStatPoints[8] = L'\0';
       wszStatPoints[9] = L'\0';
       D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
-      CHAR_DrawTextCentered(Inv::gnPanelOffsetX + 0xb, Inv::gnPanelOffsetY - 0x7d + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x58, D2Lang::StrTable::strtable::GetLocaleString(0xfeb), 1);
-      CHAR_DrawTextCentered(Inv::gnPanelOffsetX + 0xb, Inv::gnPanelOffsetY - 0x75 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x58, D2Lang::StrTable::strtable::GetLocaleString(0xfec), 1);
+      UI_DrawTextCentered(Inv::gnPanelOffsetX + 0xb, Inv::gnPanelOffsetY - 0x7d + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x58, D2Lang::StrTable::strtable::GetLocaleString(0xfeb), 1);
+      UI_DrawTextCentered(Inv::gnPanelOffsetX + 0xb, Inv::gnPanelOffsetY - 0x75 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x58, D2Lang::StrTable::strtable::GetLocaleString(0xfec), 1);
 
       char szStatPoints[12];
       wsprintfA(szStatPoints, "%i", D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, UNITSTAT_statpts, 0));
       D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
       D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszStatPoints, szStatPoints, 9);
-      CHAR_DrawTextCentered(Inv::gnPanelOffsetX + 0x5c, Inv::gnPanelOffsetY - 0x78 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x7f, wszStatPoints, 0);
+      UI_DrawTextCentered(Inv::gnPanelOffsetX + 0x5c, Inv::gnPanelOffsetY - 0x78 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x7f, wszStatPoints, 0);
     }
 
     if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, UNITSTAT_statpts, 0)) {
@@ -1059,8 +1061,8 @@ void __stdcall DRAW_UI_StatWindow_I() {
           wszLine[nPos] = L'\0';
           if (nPos < nLength) {
             uint16_t* pwszSecond = pwChar + 1;
-            CHAR_DrawTextCentered(nLeft, nY - 4, nRight, wszLine, 0);
-            CHAR_DrawTextCentered(nLeft, nY + 4, nRight, pwszSecond, 0);
+            UI_DrawTextCentered(nLeft, nY - 4, nRight, wszLine, 0);
+            UI_DrawTextCentered(nLeft, nY + 4, nRight, pwszSecond, 0);
             bTwoLines = 1;
           }
           break;
@@ -1071,7 +1073,7 @@ void __stdcall DRAW_UI_StatWindow_I() {
       }
 
       if (!bTwoLines) {
-        CHAR_DrawTextCentered(nLeft, nY, nRight, wszLine, 0);
+        UI_DrawTextCentered(nLeft, nY, nRight, wszLine, 0);
       }
     }
 
@@ -1103,7 +1105,7 @@ void __stdcall DRAW_UI_StatWindow_I() {
         pCharStatsTxt = nullptr;
       }
 
-      CHAR_DrawTextCentered(Inv::gnPanelOffsetX + 0xc1, Inv::gnPanelOffsetY - 0x1c7 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x136, pCharStatsTxt->wszClass, 0);
+      UI_DrawTextCentered(Inv::gnPanelOffsetX + 0xc1, Inv::gnPanelOffsetY - 0x1c7 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x136, pCharStatsTxt->wszClass, 0);
       char* pszName = GAME::Roster::GetPlayerRosterName(pPlayer);
       uint32_t nNameChars = D2Lang::UTF8_GetStringLength(pszName, (int)strlen(pszName)) + 1;
       if (nNameChars > 11) {
@@ -1115,7 +1117,7 @@ void __stdcall DRAW_UI_StatWindow_I() {
       }
 
       D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszText, pszName, 0x80);
-      CHAR_DrawTextCentered(Inv::gnPanelOffsetX + 0xd, Inv::gnPanelOffsetY - 0x1c7 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0xa0, wszText, 0);
+      UI_DrawTextCentered(Inv::gnPanelOffsetX + 0xd, Inv::gnPanelOffsetY - 0x1c7 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0xa0, wszText, 0);
       D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     }
 
@@ -1282,13 +1284,13 @@ void __stdcall DRAW_UI_StatWindow_I() {
           }
 
           D2Lang::StrTable::strtable::STRTABLE_FormatNumber(wszText, nValue, 0x80);
-          CHAR_DrawTextCentered(gaStatPanelRows[nRow].nX1 + Inv::gnPanelOffsetX, gaStatPanelRows[nRow].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0, gaStatPanelRows[nRow].nX2 + Inv::gnPanelOffsetX, wszText, 0);
+          UI_DrawTextCentered(gaStatPanelRows[nRow].nX1 + Inv::gnPanelOffsetX, gaStatPanelRows[nRow].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0, gaStatPanelRows[nRow].nX2 + Inv::gnPanelOffsetX, wszText, 0);
           nColor = 0;
           continue;
         }
         case UNITSTAT_experience:
           D2Lang::StrTable::strtable::STRTABLE_FormatNumber(wszText, nValue, 0x80);
-          CHAR_DrawTextCentered(gaStatPanelRows[nRow].nX1 + Inv::gnPanelOffsetX, gaStatPanelRows[nRow].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0, gaStatPanelRows[nRow].nX2 + Inv::gnPanelOffsetX, wszText, 0);
+          UI_DrawTextCentered(gaStatPanelRows[nRow].nX1 + Inv::gnPanelOffsetX, gaStatPanelRows[nRow].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0, gaStatPanelRows[nRow].nX2 + Inv::gnPanelOffsetX, wszText, 0);
           nColor = 0;
           continue;
         default:
@@ -1324,7 +1326,7 @@ void __stdcall DRAW_UI_StatWindow_I() {
       }
 
       draw_value:
-      CHAR_DrawTextCentered(gaStatPanelRows[nRow].nX1 + Inv::gnPanelOffsetX, gaStatPanelRows[nRow].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0, gaStatPanelRows[nRow].nX2 + Inv::gnPanelOffsetX, wszText, nColor);
+      UI_DrawTextCentered(gaStatPanelRows[nRow].nX1 + Inv::gnPanelOffsetX, gaStatPanelRows[nRow].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0, gaStatPanelRows[nRow].nX2 + Inv::gnPanelOffsetX, wszText, nColor);
       nColor = 0;
       if (nPrevFont != 0xe) {
         D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);

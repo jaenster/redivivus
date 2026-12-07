@@ -18,7 +18,8 @@ namespace D2Client::UI::ui { constexpr auto d2lua_ov_3664 = &UI_SetGoldStashMode
 namespace D2Client::UI::ui { constexpr auto d2lua_ov_3665 = &UI_PrecomputeStatDescriptionWidths; }
 namespace D2Client::UI::ui { constexpr auto d2lua_ov_3666 = &CHAR_FreePanelAssets_NoOp; }
 namespace D2Client::UI::ui { constexpr auto d2lua_ov_3667 = &DRAW_UI_StatWindow_II; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3668 = &DRAW_UI_StatWindow_I; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3668 = &UI_DrawTextCentered; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3669 = &DRAW_UI_StatWindow_I; }
 
 D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetStatDescriptionStringId", ::D2Client::UI::ui::d2lua_ov_3654, "nw");
 D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_StatWindow_III", ::D2Client::UI::ui::d2lua_ov_3655, "vnnn");
@@ -34,7 +35,8 @@ D2LUA_OV_CHECK("D2Client.UI.ui.UI_SetGoldStashMode", ::D2Client::UI::ui::d2lua_o
 D2LUA_OV_CHECK("D2Client.UI.ui.UI_PrecomputeStatDescriptionWidths", ::D2Client::UI::ui::d2lua_ov_3665, "v");
 D2LUA_OV_CHECK("D2Client.UI.ui.CHAR_FreePanelAssets_NoOp", ::D2Client::UI::ui::d2lua_ov_3666, "v");
 D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_StatWindow_II", ::D2Client::UI::ui::d2lua_ov_3667, "vnnnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_StatWindow_I", ::D2Client::UI::ui::d2lua_ov_3668, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawTextCentered", ::D2Client::UI::ui::d2lua_ov_3668, "vnnnpn");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_StatWindow_I", ::D2Client::UI::ui::d2lua_ov_3669, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3654, "D2Client.UI.ui.UI_GetStatDescriptionStringId", ::D2Client::UI::ui::d2lua_ov_3654, 4, "nw", "D2UnitStrc"),
@@ -51,7 +53,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3665, "D2Client.UI.ui.UI_PrecomputeStatDescriptionWidths", ::D2Client::UI::ui::d2lua_ov_3665, 4, "v", ""),
     D2LUA_OV(3666, "D2Client.UI.ui.CHAR_FreePanelAssets_NoOp", ::D2Client::UI::ui::d2lua_ov_3666, 4, "v", ""),
     D2LUA_OV(3667, "D2Client.UI.ui.DRAW_UI_StatWindow_II", ::D2Client::UI::ui::d2lua_ov_3667, 4, "vnnnn", ""),
-    D2LUA_OV(3668, "D2Client.UI.ui.DRAW_UI_StatWindow_I", ::D2Client::UI::ui::d2lua_ov_3668, 4, "v", ""),
+    D2LUA_OV(3668, "D2Client.UI.ui.UI_DrawTextCentered", ::D2Client::UI::ui::d2lua_ov_3668, 4, "vnnnpn", "uint16_t"),
+    D2LUA_OV(3669, "D2Client.UI.ui.DRAW_UI_StatWindow_I", ::D2Client::UI::ui::d2lua_ov_3669, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_char = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
