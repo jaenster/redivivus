@@ -371,80 +371,48 @@ static void __stdcall NET_D2GS_CLIENT_Send(uint8_t * pBytes, int32_t nSize) {
     static char gaLastSentPacketBuffer[512] = {}; D2_STATIC_GUARD(gaLastSentPacketBuffer, "D2Client::GAME::Msg::NET_D2GS_CLIENT_Send::gaLastSentPacketBuffer");
     static unsigned int gdwLastPacketSendTick; D2_STATIC_GUARD_BSS(gdwLastPacketSendTick, "D2Client::GAME::Msg::NET_D2GS_CLIENT_Send::gdwLastPacketSendTick");
 
-    uint32_t nRemaining;
-    int nCmpResult;
-    uint8_t* pCurBytes;
-    char* pLastBuf;
-    int nByteDiff;
-    char aSendBuffer[512];
-    DWORD dwTickSnapshot;
     if (nSize >= 0x200) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x272);
       exit(-1);
     }
 
-    DWORD dwTick;
-    dwTick = GetTickCount();
+    const DWORD dwTick = GetTickCount();
     switch (*pBytes) {
       case 5:
-
       case 6:
-
       case 7:
-
       case 8:
-
       case 9:
-
       case 10:
-
       case 0xc:
-
       case 0xd:
-
       case 0xe:
-
       case 0xf:
-
       case 0x10:
-
       case 0x11:
-        {
-          if (dwTick - gdwLastPacketSendTick >= 0x32) {
-            goto record_and_send;
-          }
-          if (!::memcmp(gaLastSentPacketBuffer, pBytes, (uint32_t)nSize)) {
-            return;
-          }
-
-          goto record_and_send;
+        if (dwTick - gdwLastPacketSendTick < 50 && !::memcmp(gaLastSentPacketBuffer, pBytes, nSize)) {
+          return;
         }
-      default:
         break;
+
       case 0x3a:
-        goto record_and_send;
+        break;
+
+      default:
+        if (dwTick - gdwLastPacketSendTick < 200 && !::memcmp(gaLastSentPacketBuffer, pBytes, nSize)) {
+          return;
+        }
+        break;
     }
 
-    if (dwTick - gdwLastPacketSendTick < 200) {
-      if (!::memcmp(gaLastSentPacketBuffer, pBytes, (uint32_t)nSize)) {
-        return;
-      }
-
-      goto record_and_send;
-    }
-
-    record_and_send:
-    dwTickSnapshot = dwTick;
     memcpy(gaLastSentPacketBuffer, pBytes, nSize);
     gdwLastPacketSendTick = dwTick;
+    char aSendBuffer[512];
     memcpy(aSendBuffer, pBytes, nSize);
-    uint32_t bSendOk = D2Net::SRC::Client::NET_D2GS_CLIENT_SendPacketAfterChecks(nSize, 1, aSendBuffer);
-    if (!bSendOk) {
-      return;
+    if (D2Net::SRC::Client::NET_D2GS_CLIENT_SendPacketAfterChecks(nSize, 1, aSendBuffer)) {
+      gnD2GSBytesSentTotal += nSize;
+      gnD2GSPacketsSentTotal++;
     }
-
-    gnD2GSBytesSentTotal += nSize;
-    gnD2GSPacketsSentTotal++;
 }
 
 // Extern entry for hand-written callers: NET_D2GS_CLIENT_Send itself keeps its unit's linkage.

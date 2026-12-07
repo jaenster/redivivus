@@ -1407,7 +1407,7 @@ export interface NS_D2Client_Engine_Gfx<T extends Tier> {
     readonly "D2GFX_DrawSolidRectExBySize": EngineFunction<(this: void, nStartX: number, nStartY: number, nSizeX: number, nSizeY: number, nColor: number, nDrawMode: number) => void>;
     readonly "DRAW_UNIT_States": EngineFunction<(this: void, pUnit: U<T> | undefined, nBlendMode: number, bSecondPass: number, nScreenX: number, nScreenY: number, bRaiseY: number) => void>;
     readonly "DRAW_UNIT_States_HaltTail": EngineFunction<(this: void, nLine: number) => void>;
-    readonly "DRAW_WORLD_Unit_1": EngineFunction<(this: void, pUnit: U<T> | undefined, nGamma: number, bIsSelected: number, nScreenY: number, pPalShift: number, bDrawStates: number) => number>;
+    readonly "DRAW_WORLD_Unit_1": EngineFunction<(this: void, pUnit: U<T> | undefined, nGamma: number, nX: number, nY: number, pPalShift: number, bDrawStates: number) => number>;
     readonly "DrawItemGfx": EngineFunction<(this: void, pUnit: U<T> | undefined, nX: number, nY: number) => number>;
     readonly "DrawUnitShadows": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "FreeGfxInfo": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
@@ -1427,7 +1427,7 @@ export interface NS_D2Client_Engine_Gfx<T extends Tier> {
     readonly "GFX_ClearPlayerGfxComponents": RefusedFunction;
     readonly "GFX_DrawOverlayOnUnit": EngineFunction<(this: void, pUnit: U<T> | undefined, nOverlayId: number, nScreenX: number, nScreenY: number) => void>;
     readonly "GFX_DrawUnitColoredShape": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
-    readonly "GFX_DrawUnitComponents": EngineFunction<(this: void, nWorldX: number, nLightColor: number, bTransparent: number, bDrawStates: number, nWorldY: number, pUnit: U<T> | undefined) => P<T, "D2GfxInfoUnkStrc"> | undefined>;
+    readonly "GFX_DrawUnitComponents": EngineFunction<(this: void, nWorldX: number, nLightColor: number, bTransparent: number, bDrawStates: number, nWorldY: number, pUnit: U<T> | undefined) => number>;
     readonly "GFX_DrawUnitSelectionShape": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "GFX_DrawUnitShadow": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "GFX_EnsureUnitCofLoaded": EngineFunction<(this: void, pUnit: U<T> | undefined, nWeaponClass: number, nAnimMode: number) => P<T, "D2GfxInfoUnkStrc"> | undefined>;
