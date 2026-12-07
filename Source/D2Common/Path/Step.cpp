@@ -661,8 +661,8 @@ static uint32_t PATH_CheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
     Drlg::Path::DRLGPATH_GetMissileTargetPosition(&tTarget, pDynamicPath);
     pTargetUnit = pDynamicPath->pTargetUnit;
     if (pTargetUnit && (int)pTargetUnit->eUnitType >= 0 && (int)pTargetUnit->eUnitType <= 1) {
-      int nDeltaX = (uint16_t)pDynamicPath->tPrevTargetCoord.nX - tTarget.nX;
-      int nDeltaY = (uint16_t)pDynamicPath->tPrevTargetCoord.nY - tTarget.nY;
+      int nDeltaX = pDynamicPath->tPrevTargetCoord.nX - tTarget.nX;
+      int nDeltaY = pDynamicPath->tPrevTargetCoord.nY - tTarget.nY;
       if (nDeltaX < 0) {
         nDeltaX = -nDeltaX;
       }
