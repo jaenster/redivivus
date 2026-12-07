@@ -155,7 +155,7 @@ D2LUA_OV_CHECK("D2Client.UI.ui.UI_BuildUberBossImmunityString", ::D2Client::UI::
 D2LUA_OV_CHECK("D2Client.UI.ui.UI_FormatItemNameWithQuality", ::D2Client::UI::ui::d2lua_ov_3901, "vwpn");
 D2LUA_OV_CHECK("D2Client.UI.ui.UI_FormatPlayerNameAndStatus", ::D2Client::UI::ui::d2lua_ov_3902, "vwpnpp");
 D2LUA_OV_CHECK("D2Client.UI.ui.UI_ShowMonsterNameBar", ::D2Client::UI::ui::d2lua_ov_3903, "vnw");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetRosterPlayerInfoForDisplay", ::D2Client::UI::ui::d2lua_ov_3904, "npppw");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetRosterPlayerInfoForDisplay", ::D2Client::UI::ui::d2lua_ov_3904, "nppwp");
 D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawMercenaryHealthBar", ::D2Client::UI::ui::d2lua_ov_3905, "v");
 D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_Direct_RectFrame", ::D2Client::UI::ui::d2lua_ov_3906, "vp");
 D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawStoredTooltip", ::D2Client::UI::ui::d2lua_ov_3907, "v");
@@ -271,7 +271,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3901, "D2Client.UI.ui.UI_FormatItemNameWithQuality", ::D2Client::UI::ui::d2lua_ov_3901, 4, "vwpn", "D2UnitStrc|uint16_t"),
     D2LUA_OV(3902, "D2Client.UI.ui.UI_FormatPlayerNameAndStatus", ::D2Client::UI::ui::d2lua_ov_3902, 4, "vwpnpp", "D2UnitStrc|uint16_t|int|BOOL"),
     D2LUA_OV(3903, "D2Client.UI.ui.UI_ShowMonsterNameBar", ::D2Client::UI::ui::d2lua_ov_3903, 4, "vnw", "D2UnitStrc"),
-    D2LUA_OV(3904, "D2Client.UI.ui.UI_GetRosterPlayerInfoForDisplay", ::D2Client::UI::ui::d2lua_ov_3904, 4, "npppw", "uint16_t|int|int32_t|D2UnitStrc"),
+    D2LUA_OV(3904, "D2Client.UI.ui.UI_GetRosterPlayerInfoForDisplay", ::D2Client::UI::ui::d2lua_ov_3904, 4, "nppwp", "uint16_t|int|D2UnitStrc|int32_t"),
     D2LUA_OV(3905, "D2Client.UI.ui.UI_DrawMercenaryHealthBar", ::D2Client::UI::ui::d2lua_ov_3905, 4, "v", ""),
     D2LUA_OV(3906, "D2Client.UI.ui.DRAW_Direct_RectFrame", ::D2Client::UI::ui::d2lua_ov_3906, 4, "vp", "RECT"),
     D2LUA_OV(3907, "D2Client.UI.ui.UI_DrawStoredTooltip", ::D2Client::UI::ui::d2lua_ov_3907, 4, "v", ""),

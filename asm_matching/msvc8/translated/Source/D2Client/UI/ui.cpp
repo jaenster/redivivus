@@ -3428,7 +3428,7 @@ static void __stdcall UI_ShowMonsterNameBar(int32_t bStoreMode, D2UnitStrc * pUn
     }
 }
 
-static uint32_t __stdcall UI_GetRosterPlayerInfoForDisplay(uint16_t * wszText, int * pnHpBarValue, int32_t * pbIsPartied, D2UnitStrc * pPetEntry) {
+static uint32_t __stdcall UI_GetRosterPlayerInfoForDisplay(uint16_t * wszText, int * pnHpBarValue, D2UnitStrc * pPetEntry, int32_t * pbIsPartied) {
     int nRoster1GUID;
     DWORD nOwnerGUID = !pPetEntry ? -1 : pPetEntry->nUnitGUID;
     DWORD nRosterGUID = GAME::RosterPets::GetRosterOwnerGUID(nOwnerGUID);
@@ -4863,7 +4863,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
               uint16_t wszName[0x80];
               Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
               int nHpBarValue = 0;
-              if (UI_GetRosterPlayerInfoForDisplay(wszName, &nHpBarValue, &bIsPartied, pUnit)) {
+              if (UI_GetRosterPlayerInfoForDisplay(wszName, &nHpBarValue, pUnit, &bIsPartied)) {
                 if (bIsPartied == 3) {
                   return;
                 }
