@@ -4535,7 +4535,7 @@ export interface NS_D2Client_UNIT_CUnit<T extends Tier> {
     readonly "CLIENT_TeleportUnitToPosition": EngineFunction<(this: void, pUnit: U<T> | undefined, nX: number, nY: number, bWarpFade: number) => void>;
     readonly "CLIENT_TurnPlayerToFaceUnit": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "CLIENT_UpdateUnitGfxState": EngineFunction<(this: void) => void>;
-    readonly "CUNIT_CalculateSpriteBounds": EngineFunction<(this: void, nFrame: number, nAnimMode: number, pUnit: U<T> | undefined, pBoundsRect: P<T, "int"> | undefined) => number>;
+    readonly "CUNIT_CalculateSpriteBounds": EngineFunction<(this: void, pUnit: U<T> | undefined, nAnimMode: number, nFrame: number, pBoundsRect: P<T, "int"> | undefined) => number>;
     readonly "CUNIT_ClearDeadSetAttackable": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "CUNIT_GetClientSideHashTable": EngineFunction<(this: void, eUnitType: number) => P<T, "D2UnitStrc"> | undefined>;
     readonly "CUNIT_GetServerSideHashTable": EngineFunction<(this: void, eUnitType: number) => P<T, "D2UnitStrc"> | undefined>;

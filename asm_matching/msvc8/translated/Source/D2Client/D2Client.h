@@ -2388,7 +2388,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2MonStats2Txt {
     /* 0x0E8 */ uint8_t HD[2]; // flag bit: byte 0xe8 mask 0x1
     /* 0x0EA */ uint8_t field_0xea;
     /* 0x0EB */ uint8_t field_0xeb;
-    /* 0x0EC */ char TotalPieces;
+    /* 0x0EC */ uint8_t TotalPieces;
     /* 0x0ED */ uint8_t field_0xed;
     /* 0x0EE */ uint8_t field_0xee;
     /* 0x0EF */ uint8_t field_0xef;

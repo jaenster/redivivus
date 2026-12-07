@@ -112,7 +112,7 @@ D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SetPalShiftIndex", ::D2Client::UNIT::CUnit::
 D2LUA_OV_CHECK("D2Client.UNIT.CUnit.GetPalShiftIndex", ::D2Client::UNIT::CUnit::d2lua_ov_3997, "nw");
 D2LUA_OV_CHECK("D2Client.UNIT.CUnit.WARP_IsPointInClickArea", ::D2Client::UNIT::CUnit::d2lua_ov_3998, "nwnn");
 D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IsClickInSpriteBounds", ::D2Client::UNIT::CUnit::d2lua_ov_3999, "nnwpn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_CalculateSpriteBounds", ::D2Client::UNIT::CUnit::d2lua_ov_4000, "nnnwp");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_CalculateSpriteBounds", ::D2Client::UNIT::CUnit::d2lua_ov_4000, "nwnnp");
 D2LUA_OV_CHECK("D2Client.SKILL_SelectProc_IsCorpseConsumableBasic", ::D2Client::d2lua_ov_4001, "nww");
 D2LUA_OV_CHECK("D2Client.SKILL_SelectProc_IsConvertibleCorpse", ::D2Client::d2lua_ov_4002, "nww");
 D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SKILL_ExecuteSelectProc", ::D2Client::UNIT::CUnit::d2lua_ov_4003, "nwnw");
@@ -204,7 +204,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3997, "D2Client.UNIT.CUnit.GetPalShiftIndex", ::D2Client::UNIT::CUnit::d2lua_ov_3997, 4, "nw", "D2UnitStrc"),
     D2LUA_OV(3998, "D2Client.UNIT.CUnit.WARP_IsPointInClickArea", ::D2Client::UNIT::CUnit::d2lua_ov_3998, 4, "nwnn", "D2UnitStrc"),
     D2LUA_OV(3999, "D2Client.UNIT.CUnit.CUNIT_IsClickInSpriteBounds", ::D2Client::UNIT::CUnit::d2lua_ov_3999, 4, "nnwpn", "D2UnitStrc|D2ObjectsTxt"),
-    D2LUA_OV(4000, "D2Client.UNIT.CUnit.CUNIT_CalculateSpriteBounds", ::D2Client::UNIT::CUnit::d2lua_ov_4000, 4, "nnnwp", "D2UnitStrc|int"),
+    D2LUA_OV(4000, "D2Client.UNIT.CUnit.CUNIT_CalculateSpriteBounds", ::D2Client::UNIT::CUnit::d2lua_ov_4000, 4, "nwnnp", "D2UnitStrc|int"),
     D2LUA_OV(4001, "D2Client.SKILL_SelectProc_IsCorpseConsumableBasic", ::D2Client::d2lua_ov_4001, 4, "nww", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(4002, "D2Client.SKILL_SelectProc_IsConvertibleCorpse", ::D2Client::d2lua_ov_4002, 4, "nww", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(4003, "D2Client.UNIT.CUnit.SKILL_ExecuteSelectProc", ::D2Client::UNIT::CUnit::d2lua_ov_4003, 4, "nwnw", "D2UnitStrc|D2UnitStrc"),
