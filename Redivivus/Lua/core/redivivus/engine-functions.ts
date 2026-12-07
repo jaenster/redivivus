@@ -2825,7 +2825,7 @@ export interface NS_D2Client_UI<T extends Tier> {
     readonly "Constructor": EngineFunction<(this: void, pThis: P<T, "UIWidget"> | undefined) => P<T, "UIWidget"> | undefined>;
 }
 export interface NS_D2Client_UI_Automap<T extends Tier> {
-    readonly "AUTOMAP_AddCellByCoords": EngineFunction<(this: void, nCellNo: number, nPixelX: number, nPixelY: number, pAutomapCell1: P<T, "D2AutomapCellStrc"> | undefined, pAutomapCell2: P<T, "D2AutomapCellStrc"> | undefined) => void>;
+    readonly "AUTOMAP_AddCellByCoords": EngineFunction<(this: void, nCellNo: number, nPixelX: number, nPixelY: number, ppTree: P<T, "D2AutomapCellStrc"> | undefined, fSaved: number) => void>;
     readonly "AUTOMAP_AddCellForUnit": EngineFunction<(this: void, nCellNo: number, pAutomapCell: P<T, "D2AutomapCellStrc"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "AUTOMAP_AddLayer": EngineFunction<(this: void, nLayer: number) => P<T, "D2AutomapLayerStrc"> | undefined>;
     readonly "AUTOMAP_AllocCell": EngineFunction<(this: void) => P<T, "D2AutomapCellStrc"> | undefined>;
