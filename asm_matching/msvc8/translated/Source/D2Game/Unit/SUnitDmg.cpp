@@ -1899,264 +1899,224 @@ static inline void DAMAGE_SetElementalHitClass(D2DamageStrc * pDamage) {
 
 // Server-side post-hit reaction dispatcher: given the resolved D2DamageStrc result flags, drives the victim's response. Early-outs if the victim is in town (unless attacker is an inTown monster) or has STATE_uninterruptable (only setting death_delay if the hit was lethal). For players, maps result flags to dodge/avoid/evade/block/gethit/knockback: sets the corresponding state, plays the avoid/evade skill sound, and starts the matching player mode (PLRMODES_StartModeID/MoveToLocation), honoring faster-block-rate timing. For monsters, kills the victim on a lethal flag (SERVER_KillMonster), or dispatches Knockback/GetHit/Block/death-special transitions through the monster AI lifecycle (SetCurrentSkill + MONSTERAI_ExecuteLifecycleTransition) and flags HP-percent resync. __fastcall(pGame,pUnit attacker,pVictim,pDamage); no return value, all effects are side-effects on pVictim.
 void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUnit, D2UnitStrc * pVictim, D2DamageStrc * pDamage) {
-    bool bIsInTown;
-    uint32_t uMonFlag;
-    BOOL eImmovableState;
-    eD2UnitType eVictimType;
-    D2StatListExStrc* pStatList;
-    int32_t nLastBlockFrame;
-    uint32_t nLastHpPct;
-    uint32_t uHpPct128;
-    int nStatOrFrame;
-    eD2Skills eSkill;
-    uint32_t dwSkillFlags;
-    DWORD nAttackerGUID;
-    D2SkillStrc* pEvadeSkill;
-    D2SkillsTxt* pSkillsTxt;
-    int32_t nFasterBlockRate;
-    D2ModeChangeStrc sMonsterKill;
-    ::SGAMEDATA* pGameLocal;
-    uint16_t wDmgResultFlags;
-    D2UnitStrc* pAttacker = pUnit;
-    ::SGAMEDATA* pGame = pGameIn;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pVictim);
-    if (pRoom) {
-      D2MonStatsTxt* pMonStats;
-      pRoom = D2Common::Units::UNITS_GetRoom(pVictim);
-      eImmovableState = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-      if (eImmovableState) {
-        if (!pUnit) {
-          return;
-        }
-        if (pUnit->eUnitType != UNIT_MONSTER) {
-          return;
-        }
+    // pUnit is the attacker.
+    if (D2Common::Units::UNITS_GetRoom(pVictim) && D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pVictim))) {
+      // In town only a monster with the inTown flag gets a reaction out of the victim.
+      if (!pUnit || pUnit->eUnitType != UNIT_MONSTER) {
+        return;
+      }
 
-        pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit->nClassId);
-        if (!pMonStats) {
-          return;
-        }
-        if (!(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
-          return;
-        }
+      D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit->nClassId);
+      if (!pMonStats || !(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+        return;
       }
     }
+
     if (pDamage->wResultFlags & 1) {
       DAMAGE_SetElementalHitClass(pDamage);
-
       pVictim->dwLastHitClass = pDamage->dwHitClass;
     }
 
-    eImmovableState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pVictim, STATE_uninterruptable);
-    if (eImmovableState) {
+    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pVictim, STATE_uninterruptable)) {
       if (pDamage->wResultFlags & 2) {
         D2Common::DATATBLS::ItemStats::SetState(pVictim, STATE_death_delay, 1);
+      }
+      return;
+    }
+
+    eD2UnitType eVictimType = UNIT_COUNT;
+    if (pVictim) {
+      eVictimType = pVictim->eUnitType;
+    }
+
+    switch (eVictimType) {
+      case UNIT_PLAYER:
+      {
+        uint16_t wFlags = pDamage->wResultFlags;
+        if (wFlags & 0x80) {
+          D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pVictim, STATE_dodge);
+          if (!pStatList) {
+            return;
+          }
+
+          D2SkillStrc* pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pVictim, D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0));
+          if (!pSkill) {
+            return;
+          }
+
+          D2Common::Skills::SKILL_SetFlags(pSkill, D2Common::Skills::SKILL_GetFlags(pSkill) | 4);
+          PLAYER::PlayerModes::PLRMODES_StartModeID(pGameIn, pVictim, pSkill, 0xd, !pUnit ? UNIT_COUNT : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID, 0);
+          return;
+        }
+
+        if (wFlags & 0x100) {
+          D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pVictim, STATE_avoid);
+          if (!pStatList) {
+            return;
+          }
+
+          D2SkillStrc* pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pVictim, D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0));
+          if (!pSkill) {
+            return;
+          }
+
+          D2Common::Skills::SKILL_SetFlags(pSkill, D2Common::Skills::SKILL_GetFlags(pSkill) | 4);
+          PLAYER::PlayerModes::PLRMODES_StartModeID(pGameIn, pVictim, pSkill, 0xd, !pUnit ? UNIT_COUNT : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID, 0);
+          return;
+        }
+
+        if (wFlags & 0x200) {
+          D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pVictim, STATE_evade);
+          if (!pStatList) {
+            return;
+          }
+
+          eD2Skills eSkill = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
+          if (!D2Common::Skills::SKILLS_GetSkillByEnum(pVictim, eSkill)) {
+            return;
+          }
+
+          D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
+          if (!pSkillsTxt || pSkillsTxt->stsound <= 0) {
+            return;
+          }
+
+          SUnit::SetupUpdateEvent_AttachEventSound(pVictim, UNITEVENTCALLBACK_REMOVESTATE, pVictim);
+          return;
+        }
+
+        if (wFlags & 0x8010) {
+          if (wFlags & 0x4000) {
+            return;
+          }
+
+          // Blocking again has to wait out the faster-block-rate recovery since the last block.
+          int nLastBlockFrame = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_lastblockframe, 0);
+          int nFasterBlockRate = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_item_fasterblockrate, 0);
+          if (pGameIn->dwGameFrame - nLastBlockFrame <= nFasterBlockRate / 8 + 0xf) {
+            return;
+          }
+
+          PLAYER::PlayerModes::PLRMODES_MoveToLocation(pGameIn, pVictim, nullptr, 9, 0, 0, 0);
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pVictim, UNITSTAT_lastblockframe, pGameIn->dwGameFrame, 0);
+          return;
+        }
+
+        if (wFlags & 2) {
+          if (!pVictim || pVictim->eAnimMode.ePlayerMode == Death || pVictim->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
+            return;
+          }
+
+          PLAYER::PlayerModes::PLRMODES_StartModeID(pGameIn, pVictim, nullptr, 0, !pUnit ? UNIT_COUNT : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID, 0);
+          return;
+        }
+
+        if (wFlags & 8) {
+          PLAYER::PlayerModes::PLRMODES_StartModeID(pGameIn, pVictim, nullptr, 0x13, !pUnit ? UNIT_COUNT : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID, 0);
+          return;
+        }
+
+        if (wFlags & 4) {
+          if (D2Common::Stats::StatsEx::GetStatsByState(pVictim, STATE_stunned) || !DAMAGE_ShouldSkipHitRecovery(pVictim, pDamage, pDamage->dwHitClass)) {
+            PLAYER::PlayerModes::PLRMODES_MoveToLocation(pGameIn, pVictim, nullptr, 4, pDamage->dwDmgTotal, 0, 0);
+            return;
+          }
+        } else if (!(wFlags & 0x4000)) {
+          return;
+        }
+
+        D2Common::Unit::ROOM_LinkUnitToUpdateList(pVictim);
+        if (pVictim) {
+          pVictim->eUnitFlags |= UNITFLAG_UPGRLIFENHITCLASS;
+        }
         return;
       }
-    } else {
-      eVictimType = UNIT_COUNT;
-      if (pVictim) {
-        eVictimType = pVictim->eUnitType;
-      }
-      if (eVictimType != UNIT_PLAYER) {
-        if (eVictimType == UNIT_MONSTER && pVictim && pVictim->eAnimMode.ePlayerMode != Death && pVictim->eAnimMode.ePlayerMode != Kick) {
-          wDmgResultFlags = pDamage->wResultFlags;
-          if (wDmgResultFlags & 8) {
-            uMonFlag = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(pVictim->nClassId, 0xd);
-            if (!uMonFlag) {
-              pDamage->wResultFlags = wDmgResultFlags & 0xfff7 | 4;
+      case UNIT_MONSTER:
+      {
+        if (!pVictim || pVictim->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Death || pVictim->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead) {
+          return;
+        }
+
+        uint16_t wFlags = pDamage->wResultFlags;
+        if (wFlags & 8 && !D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(pVictim->nClassId, 0xd)) {
+          // A monster without a knockback mode (monstats2 mKB) takes a plain hit instead.
+          pDamage->wResultFlags = wFlags & 0xfff7 | 4;
+        }
+
+        Monsters::MONSTER_SetSandLeaperHitResultFlag(pGameIn, pUnit, pVictim, pDamage);
+        wFlags = pDamage->wResultFlags;
+        if (wFlags & 2) {
+          SERVER_KillMonster(pGameIn, pVictim, pUnit, 1);
+          return;
+        }
+
+        D2ModeChangeStrc sModeChange;
+        if (wFlags & 8) {
+          D2Game::Monster::MonsterMode::MONMODE_InitModeChange(pVictim, eD2MonsterAnimMode_ns::Knockback, &sModeChange);
+          sModeChange.pTargetUnit = pUnit;
+          D2Game::Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGameIn, &sModeChange, 1);
+          return;
+        }
+
+        if (wFlags & 0x10) {
+          // Only a monster with a block mode (monstats2 mBL), outside the three excluded classes, blocks.
+          BOOL bBlock = FALSE;
+          if (!(wFlags & 0x4000)) {
+            int nClassId = pVictim->nClassId;
+            if (nClassId != 0xf3 && nClassId != 0x14d && nClassId != 0x2c1 && D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nClassId, 6)) {
+              bBlock = TRUE;
             }
           }
-
-          pGameLocal = pGame;
-          Monsters::MONSTER_SetSandLeaperHitResultFlag(pGameLocal, pAttacker, pVictim, pDamage);
-          wDmgResultFlags = pDamage->wResultFlags;
-          if (wDmgResultFlags & 2) {
-            SERVER_KillMonster(pGameLocal, pVictim, pAttacker, 1);
-            return;
-          }
-          if (wDmgResultFlags & 8) {
-            D2Game::Monster::MonsterMode::MONMODE_InitModeChange(pVictim, Knockback, &sMonsterKill);
-            sMonsterKill.pTargetUnit = pAttacker;
-            D2Game::Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGameLocal, &sMonsterKill, 1);
-            return;
-          }
-          if (wDmgResultFlags & 0x10) {
-            if (!(wDmgResultFlags & 0x4000)) {
-              nStatOrFrame = pVictim->nClassId;
-              if (nStatOrFrame != 0xf3 && nStatOrFrame != 0x14d && nStatOrFrame != 0x2c1) {
-                uMonFlag = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nStatOrFrame, 6);
-                if (uMonFlag) {
-                  D2Game::Monster::MonsterMode::MONMODE_InitModeChange(pVictim, eD2MonsterAnimMode_ns::Block, &sMonsterKill);
-                  D2Game::Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGameLocal, &sMonsterKill, 1);
-                  return;
-                }
-              }
-            }
-
+          if (!bBlock) {
             D2Game::Monster::SetAiState(pVictim, 0x13);
             return;
           }
-          if (wDmgResultFlags & 4) {
-            pStatList = D2Common::Stats::StatsEx::GetStatsByState(pVictim, STATE_stunned);
-            if (pStatList || (nLastBlockFrame = DAMAGE_ShouldSkipHitRecovery(pVictim, pDamage, pDamage->dwHitClass) , !nLastBlockFrame)) {
-              D2Game::Monster::MonsterMode::MONMODE_InitModeChange(pVictim, eD2MonsterAnimMode_ns::GetHit, &sMonsterKill);
-              D2Game::Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGameLocal, &sMonsterKill, 1);
-              Monsters::MONSTER_DispatchUModDamaged(pGameLocal, pVictim);
-              return;
-            }
-          } else {
-            if (!(wDmgResultFlags & 0x4000)) {
-              if (!(wDmgResultFlags & 1)) {
-                return;
-              }
-              if (pDamage->dwDmgTotal <= 0) {
-                return;
-              }
 
-              nLastHpPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_last_sent_hp_pct, 0);
-              *(uint8_t*)(char*)&uHpPct128 = Monsters::MONSTER_GetHpPercent128(pVictim);
-              uHpPct128 = (uint32_t)(uint8_t)uHpPct128;
-              nStatOrFrame = (nLastHpPct & 0xff) - uHpPct128;
-              if (nStatOrFrame < 0) {
-                nStatOrFrame = -nStatOrFrame;
-              }
-              if (nStatOrFrame <= 4) {
-                return;
-              }
+          D2Game::Monster::MonsterMode::MONMODE_InitModeChange(pVictim, eD2MonsterAnimMode_ns::Block, &sModeChange);
+          D2Game::Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGameIn, &sModeChange, 1);
+          return;
+        }
 
-              D2Common::Unit::ROOM_LinkUnitToUpdateList(pVictim);
-              pVictim->eUnitFlags |= UNITFLAG_UPGRLIFENHITCLASS;
-              return;
-            }
+        if (wFlags & 4) {
+          if (D2Common::Stats::StatsEx::GetStatsByState(pVictim, STATE_stunned) || !DAMAGE_ShouldSkipHitRecovery(pVictim, pDamage, pDamage->dwHitClass)) {
+            D2Game::Monster::MonsterMode::MONMODE_InitModeChange(pVictim, eD2MonsterAnimMode_ns::GetHit, &sModeChange);
+            D2Game::Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGameIn, &sModeChange, 1);
+            Monsters::MONSTER_DispatchUModDamaged(pGameIn, pVictim);
+            return;
           }
 
           D2Common::Unit::ROOM_LinkUnitToUpdateList(pVictim);
           pVictim->eUnitFlags |= UNITFLAG_UPGRLIFENHITCLASS;
           D2Game::Monster::SetAiState(pVictim, 0x13);
-          Monsters::MONSTER_DispatchUModDamaged(pGameLocal, pVictim);
+          Monsters::MONSTER_DispatchUModDamaged(pGameIn, pVictim);
           return;
         }
-      } else {
-        wDmgResultFlags = pDamage->wResultFlags;
-        if (wDmgResultFlags & 0x80) {
-          pStatList = D2Common::Stats::StatsEx::GetStatsByState(pVictim, STATE_dodge);
-        } else {
-          if (!(wDmgResultFlags & 0x100)) {
-            if (wDmgResultFlags & 0x200) {
-              pStatList = D2Common::Stats::StatsEx::GetStatsByState(pVictim, STATE_evade);
-              if (!pStatList) {
-                return;
-              }
 
-              eSkill = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-              pEvadeSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pVictim, eSkill);
-              if (!pEvadeSkill) {
-                return;
-              }
-
-              pSkillsTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
-              if (!pSkillsTxt) {
-                return;
-              }
-              if (pSkillsTxt->stsound <= 0) {
-                return;
-              }
-
-              SUnit::SetupUpdateEvent_AttachEventSound(pVictim, UNITEVENTCALLBACK_REMOVESTATE, pVictim);
-              return;
-            }
-            if (wDmgResultFlags & 0x8010) {
-              if (wDmgResultFlags & 0x4000) {
-                return;
-              }
-
-              nStatOrFrame = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_lastblockframe, 0);
-              nFasterBlockRate = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_item_fasterblockrate, 0);
-              pGameLocal = pGame;
-              if (pGame->dwGameFrame - nStatOrFrame <= nFasterBlockRate / 8 + 0xf) {
-                return;
-              }
-
-              PLAYER::PlayerModes::PLRMODES_MoveToLocation(pGame, pVictim, nullptr, 9, 0, 0, 0);
-              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pVictim, UNITSTAT_lastblockframe, pGameLocal->dwGameFrame, 0);
-              return;
-            }
-            if (wDmgResultFlags & 2) {
-              if (!pVictim) {
-                return;
-              }
-              if (pVictim->eAnimMode.ePlayerMode == Death) {
-                return;
-              }
-              if (pVictim->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
-                return;
-              }
-              if (!pUnit) {
-                nAttackerGUID = -1;
-                eVictimType = UNIT_COUNT;
-              } else {
-                nAttackerGUID = pUnit->nUnitGUID;
-                eVictimType = pUnit->eUnitType;
-              }
-
-              PLAYER::PlayerModes::PLRMODES_StartModeID(pGame, pVictim, nullptr, 0, eVictimType, nAttackerGUID, 0);
-              return;
-            }
-            if (wDmgResultFlags & 8) {
-              if (!pUnit) {
-                nAttackerGUID = -1;
-                eVictimType = UNIT_COUNT;
-              } else {
-                nAttackerGUID = pUnit->nUnitGUID;
-                eVictimType = pUnit->eUnitType;
-              }
-
-              PLAYER::PlayerModes::PLRMODES_StartModeID(pGame, pVictim, nullptr, 0x13, eVictimType, nAttackerGUID, 0);
-              return;
-            }
-            if (wDmgResultFlags & 4) {
-              pStatList = D2Common::Stats::StatsEx::GetStatsByState(pVictim, STATE_stunned);
-              if (pStatList || (eImmovableState = DAMAGE_ShouldSkipHitRecovery(pVictim, pDamage, pDamage->dwHitClass) , !eImmovableState)) {
-                PLAYER::PlayerModes::PLRMODES_MoveToLocation(pGame, pVictim, nullptr, 4, pDamage->dwDmgTotal, 0, 0);
-                return;
-              }
-            } else {
-              if (!(wDmgResultFlags & 0x4000)) {
-                return;
-              }
-            }
-
-            D2Common::Unit::ROOM_LinkUnitToUpdateList(pVictim);
-            if (!pVictim) {
-              return;
-            }
-
-            pVictim->eUnitFlags |= UNITFLAG_UPGRLIFENHITCLASS;
-            return;
-          }
-
-          pStatList = D2Common::Stats::StatsEx::GetStatsByState(pVictim, STATE_avoid);
+        if (wFlags & 0x4000) {
+          D2Common::Unit::ROOM_LinkUnitToUpdateList(pVictim);
+          pVictim->eUnitFlags |= UNITFLAG_UPGRLIFENHITCLASS;
+          D2Game::Monster::SetAiState(pVictim, 0x13);
+          Monsters::MONSTER_DispatchUModDamaged(pGameIn, pVictim);
+          return;
         }
-        if (pStatList) {
-          eSkill = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-          pEvadeSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pVictim, eSkill);
-          if (pEvadeSkill) {
-            dwSkillFlags = D2Common::Skills::SKILL_GetFlags(pEvadeSkill);
-            dwSkillFlags |= 4;
-            D2Common::Skills::SKILL_SetFlags(pEvadeSkill, dwSkillFlags);
-            if (!pUnit) {
-              nAttackerGUID = -1;
-              eVictimType = UNIT_COUNT;
-            } else {
-              nAttackerGUID = pUnit->nUnitGUID;
-              eVictimType = pUnit->eUnitType;
-            }
 
-            PLAYER::PlayerModes::PLRMODES_StartModeID(pGame, pVictim, pEvadeSkill, 0xd, eVictimType, nAttackerGUID, 0);
-            return;
-          }
+        if (!(wFlags & 1) || pDamage->dwDmgTotal <= 0) {
+          return;
         }
+
+        // Only resend the life bar when it moved by more than four 128ths.
+        uint8_t nLastHpPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_last_sent_hp_pct, 0);
+        int nDelta = nLastHpPct - Monsters::MONSTER_GetHpPercent128(pVictim);
+        if (nDelta < 0) {
+          nDelta = -nDelta;
+        }
+        if (nDelta <= 4) {
+          return;
+        }
+
+        D2Common::Unit::ROOM_LinkUnitToUpdateList(pVictim);
+        pVictim->eUnitFlags |= UNITFLAG_UPGRLIFENHITCLASS;
+        return;
       }
     }
 }
