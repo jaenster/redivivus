@@ -2536,12 +2536,12 @@ export interface NS_D2Client_SRC_CelCmp<T extends Tier> {
 export interface NS_D2Client_Sound<T extends Tier> {
     readonly "SoundHdr": NS_D2Client_Sound_SoundHdr<T>;
     readonly "SOUNDINST_StopChannel": EngineFunction<(this: void, pSoundInst: P<T, "D2SoundChannelStrc"> | undefined) => void>;
-    readonly "SOUND_Calculate3DPosition": EngineFunction<(this: void, pChannel: P<T, "D2SoundChannelStrc"> | undefined, pfPosition: P<T, "float"> | undefined) => void>;
+    readonly "SOUND_Calculate3DPosition": EngineFunction<(this: void, pChannel: P<T, "D2SoundChannelStrc"> | undefined, pPosition: P<T, "D2SoundPositionStrc"> | undefined) => void>;
     readonly "SOUND_CalculateAngle1": EngineFunction<(this: void, fParam1: number, fParam2: number) => number>;
     readonly "SOUND_CalculateAngle2": EngineFunction<(this: void, fParam1: number, fParam2: number) => number>;
     readonly "SOUND_CalculateDistance": EngineFunction<(this: void, pThis: number, nExcludeChannel: P<T, "D2SoundChannelStrc"> | undefined) => P<T, "D2SoundChannelStrc"> | undefined>;
     readonly "SOUND_CalculatePanning": EngineFunction<(this: void, fParam1: number, fParam2: number, fParam3: number) => number>;
-    readonly "SOUND_CalculateUnitDirection": EngineFunction<(this: void, pUnit: U<T> | undefined, nSoundId: number, pfDirection: P<T, "float"> | undefined) => void>;
+    readonly "SOUND_CalculateUnitDirection": EngineFunction<(this: void, pUnit: U<T> | undefined, nSoundId: number, pDirection: P<T, "D2SoundPositionStrc"> | undefined) => void>;
     readonly "SOUND_CalculateUnitDistance": EngineFunction<(this: void, pThis: number, pUnit: U<T> | undefined) => number>;
     readonly "SOUND_CycleSoundMixerMode": EngineFunction<(this: void) => number>;
     readonly "SOUND_DebugPrintChannels": EngineFunction<(this: void) => void>;
