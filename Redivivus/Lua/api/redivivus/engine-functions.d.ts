@@ -2217,7 +2217,7 @@ export interface NS_D2Client_GAME_View<T extends Tier> {
 }
 export interface NS_D2Client_GAME_Wall2<T extends Tier> {
     readonly "DRAW_WORLD_IsUnitInLineOfSight": EngineFunction<(this: void, pOtherUnit: U<T> | undefined) => number>;
-    readonly "DRAW_WORLD_Unit": EngineFunction<(this: void, pUnit: U<T> | undefined, nGamma: number, nDrawLayer: number) => void>;
+    readonly "DRAW_WORLD_Unit": EngineFunction<(this: void, pUnit: U<T> | undefined, nGamma: number, bForce: number) => void>;
     readonly "FreeWall2": EngineFunction<(this: void, pGameView: P<T, "D2GameViewStrc"> | undefined) => void>;
     readonly "ResetWall2Data": EngineFunction<(this: void, pGameView: P<T, "D2GameViewStrc"> | undefined) => void>;
     readonly "Unreferenced_004dddd0": EngineFunction<(this: void, param_1: number) => number>;
