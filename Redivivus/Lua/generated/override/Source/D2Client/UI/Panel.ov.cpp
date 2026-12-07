@@ -4,12 +4,11 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3129 = &thunk_CMD_UseBeltSlot1; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3130 = &thunk_CMD_UseBeltSlot2; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3131 = &thunk_CMD_UseBeltSlot3; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3132 = &thunk_CMD_UseBeltSlot4; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3133 = &PANEL_GetMiniPanelClickedButtonFlag; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3134 = &INV_HasItemToDescribe; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3130 = &thunk_CMD_UseBeltSlot1; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3131 = &thunk_CMD_UseBeltSlot2; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3132 = &thunk_CMD_UseBeltSlot3; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3133 = &thunk_CMD_UseBeltSlot4; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3134 = &PANEL_GetMiniPanelClickedButtonFlag; }
 namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3135 = &LoadPanelImages; }
 namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3136 = &FreePanelImages; }
 namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3137 = &PANEL_DrawHostileIndicator; }
@@ -67,12 +66,11 @@ namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3188 = &PANEL_UpdatePane
 namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3189 = &INPUT_PanelRightClick; }
 namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3190 = &Unreferenced_00499de0; }
 
-D2LUA_OV_CHECK("D2Client.UI.Panel.thunk_CMD_UseBeltSlot1", ::D2Client::UI::Panel::d2lua_ov_3129, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.thunk_CMD_UseBeltSlot2", ::D2Client::UI::Panel::d2lua_ov_3130, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.thunk_CMD_UseBeltSlot3", ::D2Client::UI::Panel::d2lua_ov_3131, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.thunk_CMD_UseBeltSlot4", ::D2Client::UI::Panel::d2lua_ov_3132, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_GetMiniPanelClickedButtonFlag", ::D2Client::UI::Panel::d2lua_ov_3133, "n");
-D2LUA_OV_CHECK("D2Client.UI.Panel.INV_HasItemToDescribe", ::D2Client::UI::Panel::d2lua_ov_3134, "n");
+D2LUA_OV_CHECK("D2Client.UI.Panel.thunk_CMD_UseBeltSlot1", ::D2Client::UI::Panel::d2lua_ov_3130, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.thunk_CMD_UseBeltSlot2", ::D2Client::UI::Panel::d2lua_ov_3131, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.thunk_CMD_UseBeltSlot3", ::D2Client::UI::Panel::d2lua_ov_3132, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.thunk_CMD_UseBeltSlot4", ::D2Client::UI::Panel::d2lua_ov_3133, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_GetMiniPanelClickedButtonFlag", ::D2Client::UI::Panel::d2lua_ov_3134, "n");
 D2LUA_OV_CHECK("D2Client.UI.Panel.LoadPanelImages", ::D2Client::UI::Panel::d2lua_ov_3135, "v");
 D2LUA_OV_CHECK("D2Client.UI.Panel.FreePanelImages", ::D2Client::UI::Panel::d2lua_ov_3136, "v");
 D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawHostileIndicator", ::D2Client::UI::Panel::d2lua_ov_3137, "v");
@@ -131,12 +129,11 @@ D2LUA_OV_CHECK("D2Client.UI.Panel.INPUT_PanelRightClick", ::D2Client::UI::Panel:
 D2LUA_OV_CHECK("D2Client.UI.Panel.Unreferenced_00499de0", ::D2Client::UI::Panel::d2lua_ov_3190, "pn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3129, "D2Client.UI.Panel.thunk_CMD_UseBeltSlot1", ::D2Client::UI::Panel::d2lua_ov_3129, 4, "v", ""),
-    D2LUA_OV(3130, "D2Client.UI.Panel.thunk_CMD_UseBeltSlot2", ::D2Client::UI::Panel::d2lua_ov_3130, 4, "v", ""),
-    D2LUA_OV(3131, "D2Client.UI.Panel.thunk_CMD_UseBeltSlot3", ::D2Client::UI::Panel::d2lua_ov_3131, 4, "v", ""),
-    D2LUA_OV(3132, "D2Client.UI.Panel.thunk_CMD_UseBeltSlot4", ::D2Client::UI::Panel::d2lua_ov_3132, 4, "v", ""),
-    D2LUA_OV(3133, "D2Client.UI.Panel.PANEL_GetMiniPanelClickedButtonFlag", ::D2Client::UI::Panel::d2lua_ov_3133, 4, "n", ""),
-    D2LUA_OV(3134, "D2Client.UI.Panel.INV_HasItemToDescribe", ::D2Client::UI::Panel::d2lua_ov_3134, 4, "n", ""),
+    D2LUA_OV(3130, "D2Client.UI.Panel.thunk_CMD_UseBeltSlot1", ::D2Client::UI::Panel::d2lua_ov_3130, 4, "v", ""),
+    D2LUA_OV(3131, "D2Client.UI.Panel.thunk_CMD_UseBeltSlot2", ::D2Client::UI::Panel::d2lua_ov_3131, 4, "v", ""),
+    D2LUA_OV(3132, "D2Client.UI.Panel.thunk_CMD_UseBeltSlot3", ::D2Client::UI::Panel::d2lua_ov_3132, 4, "v", ""),
+    D2LUA_OV(3133, "D2Client.UI.Panel.thunk_CMD_UseBeltSlot4", ::D2Client::UI::Panel::d2lua_ov_3133, 4, "v", ""),
+    D2LUA_OV(3134, "D2Client.UI.Panel.PANEL_GetMiniPanelClickedButtonFlag", ::D2Client::UI::Panel::d2lua_ov_3134, 4, "n", ""),
     D2LUA_OV(3135, "D2Client.UI.Panel.LoadPanelImages", ::D2Client::UI::Panel::d2lua_ov_3135, 4, "v", ""),
     D2LUA_OV(3136, "D2Client.UI.Panel.FreePanelImages", ::D2Client::UI::Panel::d2lua_ov_3136, 4, "v", ""),
     D2LUA_OV(3137, "D2Client.UI.Panel.PANEL_DrawHostileIndicator", ::D2Client::UI::Panel::d2lua_ov_3137, 4, "v", ""),
