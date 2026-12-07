@@ -3630,7 +3630,7 @@ static uint32_t SKILLDESC_FormatValueWithPlusSign(int32_t nValue, uint16_t wStrI
 
 // Register params: nSkillLevel (EAX), nSkillId (ECX), pUnitStrc (EDX). Writes the signed synergy bonus line for cold/poison skills.
 // 1.14d mac: 000e0bcb
-static uint32_t __fastcall SKILLDESC_DescLineB_SignedFormat(int32_t nSkillLevel, int32_t nSkillId, D2UnitStrc * pUnitStrc, uint16_t * wszText, D2SkillsTxt * pSkillsTxt) {
+static uint32_t __fastcall SKILLDESC_DescLineB_SignedFormat(int32_t nSkillId, D2UnitStrc * pUnitStrc, int32_t nSkillLevel, uint16_t * wszText, D2SkillsTxt * pSkillsTxt) {
     int32_t nSynergy = D2Common::Skills::SKILLS_GetElementalLength(pUnitStrc, nSkillId, nSkillLevel, 0);
     if (nSynergy) {
       int32_t nStrIndex;
@@ -3664,7 +3664,7 @@ static int __stdcall SKILLDESC_DescLineE_PerLevelBonus(D2UnitStrc * pUnit, uint1
 // Returns TRUE on both paths (004ede44 LEA EAX,[EBX+1] with EBX=0; 004ede87 MOV EAX,1); its one caller SKILLDESC_ProcessDescLine discards it.
 static BOOL __stdcall SKILLDESC_DescLine30_DamageMinMax(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nSkillId, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel) {
     if (GAME::Game::CLIENT_CheckExpansion()) {
-      SKILLDESC_DescLineB_SignedFormat(nSkillLevel, nSkillId, pUnit, wszText, pSkillsTxt);
+      SKILLDESC_DescLineB_SignedFormat(nSkillId, pUnit, nSkillLevel, wszText, pSkillsTxt);
       SKILLDESC_DescLineA_AppendDamageType(pUnit, wszText, pSkillsTxt, nSkillId, nSkillLevel, 0);
       SKILLDESC_DescLine9_ElemDamage(pUnit, wszText, nSkillId, 0, nSkillLevel, 0);
       SKILLDESC_DescLine8_AppendToHit(nSkillId, pUnit, wszText, nSkillLevel);
@@ -3761,7 +3761,7 @@ BOOL __fastcall SKILLDESC_ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOut
         if ((uint16_t)nTextB != 0x1506) {
           D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
         }
-        SKILLDESC_DescLineB_SignedFormat(nSkillLevel, eSkill, pUnit, pwszOutput, pSkillsTxt);
+        SKILLDESC_DescLineB_SignedFormat(eSkill, pUnit, nSkillLevel, pwszOutput, pSkillsTxt);
         return 1;
       case 12:
         if ((uint16_t)nTextB != 0x1506) {

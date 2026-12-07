@@ -2520,80 +2520,55 @@ BOOL __fastcall MISSILE_SkillFuncCreateAtTarget(D2fpSkillFuncArg * pArg, D2UnitS
 // Client-side missile hit handler (index 025). On hit, iterates all units within an aura-radius around the missile's position and spawns a sub-missile (CltHitSubMissile1) at each valid target. Radius and count are computed from the owning skill's aurarangecalc/calc[0]; aurafilter defaults to 0xa783 if not set in SkillsTxt.
 // 1.14d mac: 0010f701
 int32_t __fastcall MISSILE_CltHitFn25_LightningFury(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    // Frame slots -52..-44 are ONE object: &sSkillFunc is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      D2UnitStrc* sSkillFunc;
-      D2UnitStrc* pSubMissile;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    D2UnitStrc* pOwner;
-    D2SkillsTxt* pSkillTxt;
-    uint32_t nAuraFilter;
-    eD2Skills eSubSkillNo;
-    int32_t nSubSkillLevel;
-    int nSubTargetLimit;
-    int nSubMissileTxtNo;
-    int32_t nPosX;
-    int32_t nPosY;
-    D2UnitStrc* pMissileUnit;
-    int32_t nSkillLevel;
-    eD2Skills eSkill;
-    if (!pUnit) {
+    int nClassId;
+    D2MissilesTxt* pMissileTxt = pUnit && (nClassId = pUnit->nClassId) >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr;
+    if (!(pMissileTxt && pMissileTxt->CltHitSubMissile1 >= 0)) {
       return 1;
     }
 
-    int nClassId = pUnit->nClassId;
-    D2MissilesTxt* pMissileTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr;
-    if (pMissileTxt && pMissileTxt->CltHitSubMissile1 >= 0) {
-      eD2Skills eSkillTmp;
-      pMissileUnit = pUnit;
-      eSkillTmp = D2Common::Units::Missile::GetSkillId(pUnit);
-      eSkill = eSkillTmp;
-      nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-      pSkillTxt = (int)eSkillTmp >= 0 && (int)eSkillTmp < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillTmp : nullptr;
-      if (!pSkillTxt) {
-        return 1;
-      }
-
-      pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
-      if (!pOwner) {
-        return 1;
-      }
-
-      nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      nClassId = pMissileTxt->cHitPar1;
-      if (nClassId <= 0) {
-        nClassId = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillTxt->aurarangecalc, eSkill, nSkillLevel);
-        if (nClassId < 1) {
-          nClassId = 1;
-        }
-      }
-
-      nSubTargetLimit = pMissileTxt->cHitPar2;
-      if (nSubTargetLimit <= 0) {
-        nSubTargetLimit = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillTxt->calc[0], eSkill, nSkillLevel);
-        if (nSubTargetLimit < 1) {
-          nSubTargetLimit = 1;
-        }
-      }
-
-      nAuraFilter = pSkillTxt->aurafilter;
-      if (!nAuraFilter) {
-        nAuraFilter = 0xa783;
-      }
-
-      __frame0.pSubMissile = pMissileUnit;
-      nSubSkillLevel = nSkillLevel;
-      eSubSkillNo = eSkill;
-      nSubMissileTxtNo = (int)pMissileTxt->CltHitSubMissile1;
-      __frame0.sSkillFunc = pOwner;
-      SKILLS::Skills::SKILL_ForEachUnitInRadius(pOwner, nPosX, nPosY, nClassId, nAuraFilter, MISSILE_SkillFuncCreateAtTarget, &__frame0.sSkillFunc, 1);
+    const eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
+    const int32_t nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    if (!pSkillTxt) {
       return 1;
     }
 
+    D2UnitStrc* pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
+    if (!pOwner) {
+      return 1;
+    }
+
+    const int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    const int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int nRange = pMissileTxt->cHitPar1;
+    if (nRange <= 0) {
+      nRange = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillTxt->aurarangecalc, eSkill, nSkillLevel);
+      if (nRange < 1) {
+        nRange = 1;
+      }
+    }
+
+    int nTargetLimit = pMissileTxt->cHitPar2;
+    if (nTargetLimit <= 0) {
+      nTargetLimit = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillTxt->calc[0], eSkill, nSkillLevel);
+      if (nTargetLimit < 1) {
+        nTargetLimit = 1;
+      }
+    }
+
+    uint32_t nAuraFilter = pSkillTxt->aurafilter;
+    if (!nAuraFilter) {
+      nAuraFilter = 0xa783;
+    }
+
+    D2fpSkillFuncSub sSub;
+    sSub.pOwner = pOwner;
+    sSub.pMissile = pUnit;
+    sSub.eSkillNo = eSkill;
+    sSub.nSkillLevel = nSkillLevel;
+    sSub.nTargetLimit = nTargetLimit;
+    sSub.nMissileTxtNo = (int)pMissileTxt->CltHitSubMissile1;
+    SKILLS::Skills::SKILL_ForEachUnitInRadius(pOwner, nPosX, nPosY, nRange, nAuraFilter, MISSILE_SkillFuncCreateAtTarget, &sSub, 1);
     return 1;
 }
 
