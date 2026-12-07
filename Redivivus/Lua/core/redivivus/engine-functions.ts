@@ -15969,7 +15969,7 @@ export interface NS_Storm_Source_SMem<T extends Tier> {
     readonly "SMemCoalesceFreeBlocks": EngineFunction<(this: void, pnFreeTotal: P<T, "int"> | undefined, pHeap: P<T, "D2FogHeapDescStrc"> | undefined, pBlock: P<T, "D2FogHeapBlockHdrStrc"> | undefined, pnUsedSize: P<T, "int"> | undefined) => void>;
     readonly "SMemCopy": EngineFunction<(this: void, _Dst: P<T, "void"> | undefined, _Src: P<T, "void"> | undefined, _Size: number) => void>;
     readonly "SMemDestroy": EngineFunction<(this: void) => number>;
-    readonly "SMemDumpState": EngineFunction<(this: void, pfnCallback: P<T, "pfnSMemDumpCallback"> | undefined, dwCallbackArg: number) => number>;
+    readonly "SMemDumpState": EngineFunction<(this: void, pfnCallback: P<T, "pfnSMemDumpCallback"> | undefined, pCallbackArg: P<T, "void"> | undefined) => number>;
     readonly "SMemExtractBucketIndex": EngineFunction<(this: void, nHeapId: number) => number>;
     readonly "SMemFill": EngineFunction<(this: void, pMemory: P<T, "void"> | undefined, nSize: number, bValue: number) => void>;
     readonly "SMemFindHeapByHash": EngineFunction<(this: void, pnOutBucket: P<T, "int"> | undefined, nFlags: number, nHash: number) => P<T, "D2FogHeapDescStrc"> | undefined>;

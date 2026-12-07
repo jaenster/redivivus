@@ -149,7 +149,7 @@ D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_SatisfyAllocRequest", ::Storm::Source::SM
 D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_SatisfyReAllocRequest", ::Storm::Source::SMem::d2lua_ov_14504, "pppppnn");
 #endif
 D2LUA_OV_CHECK("Storm.Source.SMem.SMemAlloc", ::Storm::Source::SMem::d2lua_ov_14505, "pnpnn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemDumpState", ::Storm::Source::SMem::d2lua_ov_14506, "npn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemDumpState", ::Storm::Source::SMem::d2lua_ov_14506, "npp");
 D2LUA_OV_CHECK("Storm.Source.SMem.SMemHeapAlloc", ::Storm::Source::SMem::d2lua_ov_14507, "pnnn");
 D2LUA_OV_CHECK("Storm.Source.SMem.SMemHeapReAlloc", ::Storm::Source::SMem::d2lua_ov_14508, "pnnpn");
 D2LUA_OV_CHECK("Storm.Source.SMem.SMemReAlloc", ::Storm::Source::SMem::d2lua_ov_14509, "ppnpnn");
@@ -225,7 +225,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14504, "Storm.Source.SMem.SMEM_SatisfyReAllocRequest", ::Storm::Source::SMem::d2lua_ov_14504, 6, "pppppnn", "uint32_t|int|D2FogHeapDescStrc|void|D2FogHeapBlockHdrStrc"),
 #endif
     D2LUA_OV(14505, "Storm.Source.SMem.SMemAlloc", ::Storm::Source::SMem::d2lua_ov_14505, 6, "pnpnn", "void|char"),
-    D2LUA_OV(14506, "Storm.Source.SMem.SMemDumpState", ::Storm::Source::SMem::d2lua_ov_14506, 6, "npn", "pfnSMemDumpCallback"),
+    D2LUA_OV(14506, "Storm.Source.SMem.SMemDumpState", ::Storm::Source::SMem::d2lua_ov_14506, 6, "npp", "pfnSMemDumpCallback|void"),
     D2LUA_OV(14507, "Storm.Source.SMem.SMemHeapAlloc", ::Storm::Source::SMem::d2lua_ov_14507, 6, "pnnn", "uint32_t"),
     D2LUA_OV(14508, "Storm.Source.SMem.SMemHeapReAlloc", ::Storm::Source::SMem::d2lua_ov_14508, 6, "pnnpn", "uint32_t|uint32_t"),
     D2LUA_OV(14509, "Storm.Source.SMem.SMemReAlloc", ::Storm::Source::SMem::d2lua_ov_14509, 6, "ppnpnn", "void|void|char"),

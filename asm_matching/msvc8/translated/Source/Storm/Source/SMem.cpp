@@ -19,7 +19,7 @@ static_assert(sizeof(void*) != 4 || offsetof(SMemHeapDetailsStrc, hHeap) == 4, "
 
 #ifndef RECON_FPTD_pfnSMemDumpCallback
 #define RECON_FPTD_pfnSMemDumpCallback
-typedef void (__stdcall *pfnSMemDumpCallback)(uint32_t dwUserArg, char * szLine);
+typedef void (__stdcall *pfnSMemDumpCallback)(void * pUserArg, char * szLine);
 #endif
 
 static D2FogHeapDescStrc * g_SMemHeapBuckets[256] = {0}; D2_STATIC_GUARD(g_SMemHeapBuckets, "g_SMemHeapBuckets");
@@ -1496,7 +1496,7 @@ void * __stdcall SMemAlloc(uint32_t nSize, char * szFile, uint32_t nLine, uint32
     return pMemory;
 }
 
-BOOL __stdcall SMemDumpState(pfnSMemDumpCallback pfnCallback, uint32_t dwCallbackArg) {
+BOOL __stdcall SMemDumpState(pfnSMemDumpCallback pfnCallback, void * pCallbackArg) {
     SMemHeapDetailsStrc heapStats;
     char szLineBuffer[256];
     if (!g_SMemInitialized) {
@@ -1515,7 +1515,7 @@ BOOL __stdcall SMemDumpState(pfnSMemDumpCallback pfnCallback, uint32_t dwCallbac
     int bHasNextHeap = SMemFindNextHeap(0, &nHeapId, &heapStats);
     while (bHasNextHeap) {
       /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szLineBuffer, "%s:%d  blocks=%u  %uk/%uk/%uk", heapStats.szFilename, heapStats.nLineNumber, heapStats.nAllocatedBlocks, heapStats.dwAllocatedBytes + 0x200 >> 10, heapStats.dwCommittedBytes + 0x200 >> 10, heapStats.dwReservedBytes + 0x200 >> 10);
-      (*pfnCallback)(dwCallbackArg, szLineBuffer);
+      (*pfnCallback)(pCallbackArg, szLineBuffer);
       bHasNextHeap = SMemFindNextHeap(nHeapId, &nHeapId, &heapStats);
     }
 

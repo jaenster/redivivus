@@ -31,7 +31,7 @@ typedef uint32_t D2SMemLink;
 struct SMemHeapDetailsStrc;
 #ifndef RECON_FPTD_pfnSMemDumpCallback
 #define RECON_FPTD_pfnSMemDumpCallback
-typedef void (__stdcall *pfnSMemDumpCallback)(uint32_t dwUserArg, char * szLine);
+typedef void (__stdcall *pfnSMemDumpCallback)(void * pUserArg, char * szLine);
 #endif
 
 struct D2FogHeapBlockHdrStrc;
@@ -185,7 +185,7 @@ HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t d
 int32_t __stdcall SMemHeapDestroy(HSHEAP nHeapId);
 BOOL __stdcall SMemHeapFree(HSHEAP nHeapId, uint32_t dwFlags, void * pObject);
 int32_t __stdcall SMemHeapSize(HSHEAP nHeapId, uint32_t dwFlags, void * pObject);
-BOOL __stdcall SMemDumpState(pfnSMemDumpCallback pfnCallback, uint32_t dwCallbackArg);
+BOOL __stdcall SMemDumpState(pfnSMemDumpCallback pfnCallback, void * pCallbackArg);
 // @blizzard SMemHeapAlloc (SMEM.CPP)
 uint32_t * __stdcall SMemHeapAlloc(HSHEAP nHeapId, uint32_t dwAllocFlags, uint32_t nAllocSize);
 // @blizzard SMemHeapReAlloc (Storm assert string)

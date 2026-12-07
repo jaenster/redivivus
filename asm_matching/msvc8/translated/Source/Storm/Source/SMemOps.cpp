@@ -19,7 +19,7 @@ static_assert(sizeof(void*) != 4 || offsetof(SMemHeapDetailsStrc, hHeap) == 4, "
 
 #ifndef RECON_FPTD_pfnSMemDumpCallback
 #define RECON_FPTD_pfnSMemDumpCallback
-typedef void (__stdcall *pfnSMemDumpCallback)(uint32_t dwUserArg, char * szLine);
+typedef void (__stdcall *pfnSMemDumpCallback)(void * pUserArg, char * szLine);
 #endif
 
 
