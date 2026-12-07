@@ -171,6 +171,51 @@
       "dh": "6817a2d5"
     },
     {
+      "name": "DATATBLS_GetPlrTypeModeDataTables",
+      "address": "0065b450",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0065b450"
+        }
+      ],
+      "namespace": "D2Common::DATATBLS::ItemTbls",
+      "calledFunctions": [
+        "DATATBLS_GetPlrTypeModeDataTables"
+      ],
+      "dh": "44571ac0"
+    },
+    {
+      "name": "DATATBLS_GetMonModeDataTables",
+      "address": "0065b460",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0065b460"
+        }
+      ],
+      "namespace": "D2Common::DATATBLS::ItemTbls",
+      "calledFunctions": [
+        "DATATBLS_GetMonModeDataTables"
+      ],
+      "dh": "00b4b24b"
+    },
+    {
+      "name": "DATATBLS_GetObjTypeModeDataTables",
+      "address": "0065b470",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0065b470"
+        }
+      ],
+      "namespace": "D2Common::DATATBLS::ItemTbls",
+      "calledFunctions": [
+        "DATATBLS_GetObjTypeModeDataTables"
+      ],
+      "dh": "e97ffd08"
+    },
+    {
       "name": "TxtGetPlrTypeModeLine",
       "address": "0065b480",
       "lines": [

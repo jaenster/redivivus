@@ -181,6 +181,28 @@ void __stdcall FreeTokenTables() {
     pTxtArmType = 0;
 }
 
+} // namespace D2Common::DATATBLS::TokTbls
+
+// The token tables' exported getters keep their ItemTbls name and namespace; their
+// addresses lie between FreeTokenTables and TxtGetPlrTypeModeLine.
+namespace D2Common::DATATBLS::ItemTbls {
+
+void * __stdcall DATATBLS_GetPlrTypeModeDataTables() {
+    return &nTxtPlrTypeModeSize;
+}
+
+void * __stdcall DATATBLS_GetMonModeDataTables() {
+    return &TokTbls::nTxtMonModeSize;
+}
+
+void * __stdcall DATATBLS_GetObjTypeModeDataTables() {
+    return &nTxtObjTypeModeSize;
+}
+
+} // namespace D2Common::DATATBLS::ItemTbls
+
+namespace D2Common::DATATBLS::TokTbls {
+
 // 1.14d mac: 0014b8db
 D2PlrTypeModeTxt * __stdcall TxtGetPlrTypeModeLine(uint32_t nMode, int32_t nModeIndex) {
     if (nMode >= nTxtPlrTypeModeSize) {
