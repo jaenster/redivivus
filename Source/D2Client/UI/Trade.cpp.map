@@ -4,6 +4,137 @@
   "file": "Source/D2Client/UI/Trade.cpp",
   "functions": [
     {
+      "name": "UI_ResetTradeGlobals",
+      "address": "004b8720",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004b8720"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_ResetTradeGlobals"
+      ],
+      "dh": "5ca8522a"
+    },
+    {
+      "name": "DRAW_UI_TradePrompt",
+      "address": "004b8730",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004b8730"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "DRAW_UI_TradePrompt",
+        "GetMouseX",
+        "GetMouseY",
+        "DRAW_IsDialogActive",
+        "GetLocaleString",
+        "TEXT_TooltipSetAttributes",
+        "GetPlayerUnit_UI",
+        "UNITS_GetRoom",
+        "IsPlayerDead",
+        "GetUIFlag",
+        "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT",
+        "SetUIFlag",
+        "INV_ClearItemDescPending",
+        "INV_ResetInventoryState",
+        "DRLGROOM_GetLevelIdFromRoom",
+        "IsTownLevelId",
+        "DIALOG_DrawBackground"
+      ],
+      "usedTypes": [
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "WCHAR",
+        "eD2LevelId",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "fc83e070"
+    },
+    {
+      "name": "UI_InitTradeState",
+      "address": "004b8920",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004b8920"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_InitTradeState"
+      ],
+      "dh": "0b1453e5"
+    },
+    {
+      "name": "UI_CloseTradeWindow",
+      "address": "004b8940",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004b8940"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "UI_CloseTradeWindow",
+        "FreeDialogStrc",
+        "GetUIFlag",
+        "SetUIFlag",
+        "INV_ClearItemDescPending",
+        "INV_ResetInventoryState",
+        "IsPlayerDead",
+        "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "a801cd93",
+      "paramStorage": [
+        [
+          "bToggleInventory",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "Unreferenced_004b8a00",
+      "address": "004b8a00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004b8a00"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "Unreferenced_004b8a00"
+      ],
+      "dh": "6d8b8ddd"
+    },
+    {
+      "name": "TRADE_GetTradeStatus",
+      "address": "004b8a10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004b8a10"
+        }
+      ],
+      "namespace": "D2Client::UI::ui",
+      "calledFunctions": [
+        "TRADE_GetTradeStatus"
+      ],
+      "dh": "b2988807"
+    },
+    {
       "name": "ConfirmExchange",
       "address": "004b8a30",
       "lines": [
