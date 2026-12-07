@@ -1078,37 +1078,30 @@ int32_t __fastcall PropertyFunc_MinMaxDamagePair(int32_t nType, D2UnitStrc * pUn
 // Applies three consecutive stat values (min, max, length/duration at eUnitStat+0, +1, +2) from a property entry to an item's stat list. Scales each value by stat type, gets or creates the stat list, and optionally negates existing values (remove mode when nParam2!=0). Increments UNITSTAT_poison_count when base stat is poisonmindam.
 // 1.14d mac: 0016ec21
 int32_t __fastcall ITEMMOD_ApplyTripleStat(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
-    int nBaseValue;
-    eD2UnitStat eMinStat = eStatCode;
-    int32_t nLenVal = pProperty->fmin;
-    int* pPropThirdValPtr = &pProperty->fmax;
-    int32_t nProperty = pProperty->fparam;
-    eD2UnitStat eMaxStat = eStatCode + UNITSTAT_energy;
-    eD2UnitStat eLenStat = eStatCode + UNITSTAT_dexterity;
-    eStatCode = *pPropThirdValPtr;
-    ITEMMOD_ScaleValueForStatType(eMinStat, &nLenVal);
-    ITEMMOD_ScaleValueForStatType(eMaxStat, (int*)&eStatCode);
-    ITEMMOD_ScaleValueForStatType(eLenStat, &nProperty);
+    const eD2UnitStat eMinStat = eStatCode;
+    const eD2UnitStat eMaxStat = eStatCode + 1;
+    const eD2UnitStat eLenStat = eStatCode + 2;
+    int32_t nMinValue = pProperty->fmin;
+    int32_t nMaxValue = pProperty->fmax;
+    int32_t nLenValue = pProperty->fparam;
+    ITEMMOD_ScaleValueForStatType(eMinStat, &nMinValue);
+    ITEMMOD_ScaleValueForStatType(eMaxStat, &nMaxValue);
+    ITEMMOD_ScaleValueForStatType(eLenStat, &nLenValue);
     D2StatListExStrc* pStatList = ITEMMOD_GetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
     if (!pStatList) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ad);
       exit(-1);
     }
 
-    int nMinVal;
-    nMinVal = nLenVal;
     if (bClearStat) {
-      nMinVal = Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eMinStat, 0);
-      nBaseValue = Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eMinStat + UNITSTAT_energy, 0);
-      eStatCode = -nBaseValue;
-      nBaseValue = Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eMinStat + UNITSTAT_dexterity, 0);
-      nProperty = (int32_t)-nBaseValue;
-      nMinVal = -nMinVal;
+      nMinValue = -Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eMinStat, 0);
+      nMaxValue = -Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eMaxStat, 0);
+      nLenValue = -Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eLenStat, 0);
     }
 
-    Stats::StatsEx::STATLIST_AddStatValue(pStatList, eMinStat, nMinVal, 0);
-    Stats::StatsEx::STATLIST_AddStatValue(pStatList, eMinStat + UNITSTAT_energy, eStatCode, 0);
-    Stats::StatsEx::STATLIST_AddStatValue(pStatList, eMinStat + UNITSTAT_dexterity, nProperty, 0);
+    Stats::StatsEx::STATLIST_AddStatValue(pStatList, eMinStat, nMinValue, 0);
+    Stats::StatsEx::STATLIST_AddStatValue(pStatList, eMaxStat, nMaxValue, 0);
+    Stats::StatsEx::STATLIST_AddStatValue(pStatList, eLenStat, nLenValue, 0);
     if (eMinStat == UNITSTAT_poisonmindam) {
       Stats::StatsEx::STATLIST_AddStatValue(pStatList, UNITSTAT_poison_count, 1, 0);
     }
