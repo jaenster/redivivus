@@ -76,7 +76,7 @@ D2LUA_OV_CHECK("D2Multi.ComCallback.CHATDLG_OpenChatCommandsDialogRestoreFocus2"
 D2LUA_OV_CHECK("D2Multi.ComCallback.PrintChannelText", ::D2Multi::ComCallback::d2lua_ov_12503, "npn");
 D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AppendChatWithUser", ::D2Multi::ComCallback::d2lua_ov_12504, "vppnn");
 D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_UpdateChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12505, "v");
-D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AddUserToChannelList", ::D2Multi::ComCallback::d2lua_ov_12506, "vpnpp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AddUserToChannelList", ::D2Multi::ComCallback::d2lua_ov_12506, "vpppn");
 D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ClearChannelListView", ::D2Multi::ComCallback::d2lua_ov_12507, "v");
 D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleChannelJoin", ::D2Multi::ComCallback::d2lua_ov_12508, "nnnpp");
 D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AppendServerMessage", ::D2Multi::ComCallback::d2lua_ov_12509, "nnp");
@@ -130,7 +130,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(12503, "D2Multi.ComCallback.PrintChannelText", ::D2Multi::ComCallback::d2lua_ov_12503, 4, "npn", "char"),
     D2LUA_OV(12504, "D2Multi.ComCallback.COMCALLBACK_AppendChatWithUser", ::D2Multi::ComCallback::d2lua_ov_12504, 4, "vppnn", "char|char"),
     D2LUA_OV(12505, "D2Multi.ComCallback.COMCALLBACK_UpdateChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12505, 4, "v", ""),
-    D2LUA_OV(12506, "D2Multi.ComCallback.COMCALLBACK_AddUserToChannelList", ::D2Multi::ComCallback::d2lua_ov_12506, 4, "vpnpp", "D2ChannelUserStrc|char|uint8_t"),
+    D2LUA_OV(12506, "D2Multi.ComCallback.COMCALLBACK_AddUserToChannelList", ::D2Multi::ComCallback::d2lua_ov_12506, 4, "vpppn", "D2ChannelUserStrc|char|uint8_t"),
     D2LUA_OV(12507, "D2Multi.ComCallback.COMCALLBACK_ClearChannelListView", ::D2Multi::ComCallback::d2lua_ov_12507, 4, "v", ""),
     D2LUA_OV(12508, "D2Multi.ComCallback.COMCALLBACK_HandleChannelJoin", ::D2Multi::ComCallback::d2lua_ov_12508, 4, "nnnpp", "char|uint8_t"),
     D2LUA_OV(12509, "D2Multi.ComCallback.COMCALLBACK_AppendServerMessage", ::D2Multi::ComCallback::d2lua_ov_12509, 4, "nnp", "char"),

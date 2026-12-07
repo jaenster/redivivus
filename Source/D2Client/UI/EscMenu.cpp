@@ -504,7 +504,8 @@ static D2EscMenuItemStrc gaEscMenuMainTable[3] = {
         /* .nSubImageCount = */ 0x0,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -766,7 +767,7 @@ static D2EscMenuItemStrc gaEscMenuMainTable[3] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -1028,7 +1029,7 @@ static D2EscMenuItemStrc gaEscMenuMainTable[3] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -1290,7 +1291,7 @@ static D2EscMenuItemStrc gaEscMenuMainTable[3] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -1551,6 +1552,7 @@ static D2EscMenuItemStrc gaEscMenuMainTable[3] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -1828,7 +1830,8 @@ static D2EscMenuItemStrc gaEscMenuMainTable[3] = {
         /* .nSubImageCount = */ 0x0,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -2090,7 +2093,7 @@ static D2EscMenuItemStrc gaEscMenuMainTable[3] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -2352,7 +2355,7 @@ static D2EscMenuItemStrc gaEscMenuMainTable[3] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -2614,7 +2617,7 @@ static D2EscMenuItemStrc gaEscMenuMainTable[3] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -2875,6 +2878,7 @@ static D2EscMenuItemStrc gaEscMenuMainTable[3] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -3152,7 +3156,8 @@ static D2EscMenuItemStrc gaEscMenuMainTable[3] = {
         /* .nSubImageCount = */ 0x0,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -3414,7 +3419,7 @@ static D2EscMenuItemStrc gaEscMenuMainTable[3] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -3676,7 +3681,7 @@ static D2EscMenuItemStrc gaEscMenuMainTable[3] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -3938,7 +3943,7 @@ static D2EscMenuItemStrc gaEscMenuMainTable[3] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -4199,6 +4204,7 @@ static D2EscMenuItemStrc gaEscMenuMainTable[3] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -4492,7 +4498,8 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
         /* .nSubImageCount = */ 0x0,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -4754,7 +4761,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -5016,7 +5023,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -5278,7 +5285,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -5539,6 +5546,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -5816,7 +5824,8 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
         /* .nSubImageCount = */ 0x0,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -6078,7 +6087,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -6340,7 +6349,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -6602,7 +6611,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -6863,6 +6872,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -7140,7 +7150,8 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
         /* .nSubImageCount = */ 0x0,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -7402,7 +7413,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -7664,7 +7675,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -7926,7 +7937,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -8187,6 +8198,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -8464,7 +8476,8 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
         /* .nSubImageCount = */ 0x0,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -8726,7 +8739,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -8988,7 +9001,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -9250,7 +9263,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -9511,6 +9524,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -9788,7 +9802,8 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
         /* .nSubImageCount = */ 0x0,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -10050,7 +10065,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -10312,7 +10327,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -10574,7 +10589,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -10835,6 +10850,7 @@ static D2EscMenuItemStrc gaEscMenuOptionsTable[5] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -11114,7 +11130,8 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
         /* .nSubImageCount = */ 0x0,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -11376,7 +11393,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -11638,7 +11655,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -11900,7 +11917,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -12161,6 +12178,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -12438,7 +12456,8 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
         /* .nSubImageCount = */ 0x15,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -12700,7 +12719,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -12962,7 +12981,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -13224,7 +13243,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -13485,6 +13504,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -13762,7 +13782,8 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
         /* .nSubImageCount = */ 0x15,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -14024,7 +14045,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -14286,7 +14307,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -14548,7 +14569,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -14809,6 +14830,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -15086,7 +15108,8 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
         /* .nSubImageCount = */ 0x2,
         /* .nImageIndex = */ 0x1,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             'S',
             'm',
             'a',
@@ -15348,7 +15371,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             'S',
             'm',
             'a',
@@ -15610,7 +15633,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -15872,7 +15895,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -16133,6 +16156,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -16410,7 +16434,8 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
         /* .nSubImageCount = */ 0x2,
         /* .nImageIndex = */ 0x1,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             'S',
             'm',
             'a',
@@ -16672,7 +16697,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             'S',
             'm',
             'a',
@@ -16934,7 +16959,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -17196,7 +17221,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -17457,6 +17482,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -17734,7 +17760,8 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
         /* .nSubImageCount = */ 0x15,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x1,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -17996,7 +18023,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -18258,7 +18285,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -18520,7 +18547,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -18781,6 +18808,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -19058,7 +19086,8 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
         /* .nSubImageCount = */ 0x3,
         /* .nImageIndex = */ 0x2,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             'A',
             'u',
             'd',
@@ -19320,7 +19349,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             'T',
             'e',
             'x',
@@ -19582,7 +19611,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             'A',
             'u',
             'd',
@@ -19844,7 +19873,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -20105,6 +20134,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -20382,7 +20412,8 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
         /* .nSubImageCount = */ 0x0,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -20644,7 +20675,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -20906,7 +20937,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -21168,7 +21199,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -21429,6 +21460,7 @@ static D2EscMenuItemStrc gaEscMenuSaveExitTable[8] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -21722,7 +21754,8 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
         /* .nSubImageCount = */ 0x0,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -21984,7 +22017,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -22246,7 +22279,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -22508,7 +22541,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -22769,6 +22802,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -23046,7 +23080,8 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
         /* .nSubImageCount = */ 0x3,
         /* .nImageIndex = */ 0x2,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             'L',
             'o',
             'w',
@@ -23308,7 +23343,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             'M',
             'e',
             'd',
@@ -23570,7 +23605,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             'H',
             'i',
             'g',
@@ -23832,7 +23867,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -24093,6 +24128,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -24370,7 +24406,8 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
         /* .nSubImageCount = */ 0x2,
         /* .nImageIndex = */ 0x1,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             'S',
             'm',
             'a',
@@ -24632,7 +24669,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             'S',
             'm',
             'a',
@@ -24894,7 +24931,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -25156,7 +25193,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -25417,6 +25454,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -25694,7 +25732,8 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
         /* .nSubImageCount = */ 0x2,
         /* .nImageIndex = */ 0x1,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             'S',
             'm',
             'a',
@@ -25956,7 +25995,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             'S',
             'm',
             'a',
@@ -26218,7 +26257,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -26480,7 +26519,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -26741,6 +26780,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -27018,7 +27058,8 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
         /* .nSubImageCount = */ 0x15,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x1,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -27280,7 +27321,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -27542,7 +27583,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -27804,7 +27845,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -28065,6 +28106,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -28342,7 +28384,8 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
         /* .nSubImageCount = */ 0x64,
         /* .nImageIndex = */ 0x32,
         /* .bSelected = */ 0x1,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -28604,7 +28647,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -28866,7 +28909,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -29128,7 +29171,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -29389,6 +29432,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -29666,7 +29710,8 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
         /* .nSubImageCount = */ 0x0,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -29928,7 +29973,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -30190,7 +30235,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -30452,7 +30497,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -30713,6 +30758,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -30992,7 +31038,8 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
         /* .nSubImageCount = */ 0x0,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -31254,7 +31301,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -31516,7 +31563,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -31778,7 +31825,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -32039,6 +32086,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -32316,7 +32364,8 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
         /* .nSubImageCount = */ 0x2,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '6',
             '4',
             '0',
@@ -32578,7 +32627,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '8',
             '0',
             '0',
@@ -32840,7 +32889,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -33102,7 +33151,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -33363,6 +33412,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -33640,7 +33690,8 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
         /* .nSubImageCount = */ 0x3,
         /* .nImageIndex = */ 0x2,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             'L',
             'o',
             'w',
@@ -33902,7 +33953,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             'M',
             'e',
             'd',
@@ -34164,7 +34215,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             'H',
             'i',
             'g',
@@ -34426,7 +34477,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -34687,6 +34738,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -34964,7 +35016,8 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
         /* .nSubImageCount = */ 0x2,
         /* .nImageIndex = */ 0x1,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             'S',
             'm',
             'a',
@@ -35226,7 +35279,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             'S',
             'm',
             'a',
@@ -35488,7 +35541,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -35750,7 +35803,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -36011,6 +36064,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -36288,7 +36342,8 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
         /* .nSubImageCount = */ 0x2,
         /* .nImageIndex = */ 0x1,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             'S',
             'm',
             'a',
@@ -36550,7 +36605,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             'S',
             'm',
             'a',
@@ -36812,7 +36867,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -37074,7 +37129,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -37335,6 +37390,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -37612,7 +37668,8 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
         /* .nSubImageCount = */ 0x15,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x1,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -37874,7 +37931,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -38136,7 +38193,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -38398,7 +38455,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -38659,6 +38716,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -38936,7 +38994,8 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
         /* .nSubImageCount = */ 0x64,
         /* .nImageIndex = */ 0x32,
         /* .bSelected = */ 0x1,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -39198,7 +39257,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -39460,7 +39519,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -39722,7 +39781,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -39983,6 +40042,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -40260,7 +40320,8 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
         /* .nSubImageCount = */ 0x0,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -40522,7 +40583,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -40784,7 +40845,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -41046,7 +41107,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -41307,6 +41368,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -41600,7 +41662,8 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
         /* .nSubImageCount = */ 0x0,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -41862,7 +41925,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -42124,7 +42187,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -42386,7 +42449,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -42647,6 +42710,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -42924,7 +42988,8 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
         /* .nSubImageCount = */ 0x4,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             'S',
             'm',
             'a',
@@ -43186,7 +43251,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             'C',
             'e',
             'n',
@@ -43448,7 +43513,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             'E',
             'v',
             'e',
@@ -43710,7 +43775,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             'A',
             'u',
             't',
@@ -43971,6 +44036,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -44248,7 +44314,8 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
         /* .nSubImageCount = */ 0x2,
         /* .nImageIndex = */ 0x1,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             'S',
             'm',
             'a',
@@ -44510,7 +44577,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             'S',
             'm',
             'a',
@@ -44772,7 +44839,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -45034,7 +45101,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -45295,6 +45362,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -45572,7 +45640,8 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
         /* .nSubImageCount = */ 0x2,
         /* .nImageIndex = */ 0x1,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             'S',
             'm',
             'a',
@@ -45834,7 +45903,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             'S',
             'm',
             'a',
@@ -46096,7 +46165,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -46358,7 +46427,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -46619,6 +46688,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -46896,7 +46966,8 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
         /* .nSubImageCount = */ 0x2,
         /* .nImageIndex = */ 0x1,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             'S',
             'm',
             'a',
@@ -47158,7 +47229,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             'S',
             'm',
             'a',
@@ -47420,7 +47491,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -47682,7 +47753,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -47943,6 +48014,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -48220,7 +48292,8 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
         /* .nSubImageCount = */ 0x0,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -48482,7 +48555,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -48744,7 +48817,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -49006,7 +49079,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -49267,6 +49340,7 @@ static D2EscMenuItemStrc gaEscMenuClassicSaveExitTable[6] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -49546,7 +49620,8 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
         /* .nSubImageCount = */ 0x0,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -49808,7 +49883,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -50070,7 +50145,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -50332,7 +50407,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -50593,6 +50668,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -50870,7 +50946,8 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
         /* .nSubImageCount = */ 0x2,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             'F',
             'u',
             'l',
@@ -51132,7 +51209,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             'M',
             'i',
             'n',
@@ -51394,7 +51471,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -51656,7 +51733,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -51917,6 +51994,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -52194,7 +52272,8 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
         /* .nSubImageCount = */ 0x4,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             'S',
             'm',
             'a',
@@ -52456,7 +52535,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             'C',
             'e',
             'n',
@@ -52718,7 +52797,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             'E',
             'v',
             'e',
@@ -52980,7 +53059,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             'A',
             'u',
             't',
@@ -53241,6 +53320,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -53518,7 +53598,8 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
         /* .nSubImageCount = */ 0x2,
         /* .nImageIndex = */ 0x1,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             'S',
             'm',
             'a',
@@ -53780,7 +53861,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             'S',
             'm',
             'a',
@@ -54042,7 +54123,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -54304,7 +54385,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -54565,6 +54646,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -54842,7 +54924,8 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
         /* .nSubImageCount = */ 0x2,
         /* .nImageIndex = */ 0x1,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             'S',
             'm',
             'a',
@@ -55104,7 +55187,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             'S',
             'm',
             'a',
@@ -55366,7 +55449,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -55628,7 +55711,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -55889,6 +55972,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -56166,7 +56250,8 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
         /* .nSubImageCount = */ 0x2,
         /* .nImageIndex = */ 0x1,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             'S',
             'm',
             'a',
@@ -56428,7 +56513,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             'S',
             'm',
             'a',
@@ -56690,7 +56775,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -56952,7 +57037,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -57213,6 +57298,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -57490,7 +57576,8 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
         /* .nSubImageCount = */ 0x0,
         /* .nImageIndex = */ 0x0,
         /* .bSelected = */ 0x0,
-        /* .szSubImage1Path = */ {
+        /* .szSubImagePath = */ {
+        /* [0] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -57752,7 +57839,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage2Path = */ {
+        /* [1] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -58014,7 +58101,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage3Path = */ {
+        /* [2] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -58276,7 +58363,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .szSubImage4Path = */ {
+        /* [3] = */ {
             '\x00',
             '\x00',
             '\x00',
@@ -58537,6 +58624,7 @@ static D2EscMenuItemStrc gaEscMenuExpansionSaveExitTable[7] = {
             '\x00',
             '\x00',
             '\x00'
+        },
         },
         /* .pDC6Main = */ nullptr,
         /* .pDC6SubImages = */ { nullptr, nullptr, nullptr, nullptr }
@@ -59198,15 +59286,13 @@ void __fastcall ESCMENU_LoadLocalizedImages(int * pMenuHeader, D2EscMenuItemStrc
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4fe);
             exit(-1);
           }
-          char* pSubImagePath = pMenuTable[nItemIndex].szSubImage1Path;
           for (uint32_t nSubImageIndex = 0; nSubImageIndex < pMenuTable[nItemIndex].nSubImageCount; nSubImageIndex++) {
-            if (!pSubImagePath[0]) {
+            if (!pMenuTable[nItemIndex].szSubImagePath[nSubImageIndex][0]) {
               Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x501);
               exit(-1);
             }
-            sprintf(szImagePath, "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, pSubImagePath);
+            sprintf(szImagePath, "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, pMenuTable[nItemIndex].szSubImagePath[nSubImageIndex]);
             pMenuTable[nItemIndex].pDC6SubImages[nSubImageIndex] = Core::Archive::IMAGE_LoadDC6Ex(szImagePath, 0);
-            pSubImagePath += sizeof(pMenuTable[nItemIndex].szSubImage1Path);
           }
         }
       }

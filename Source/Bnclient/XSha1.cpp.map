@@ -1,0 +1,135 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/Bnclient/XSha1.cpp",
+  "functions": [
+    {
+      "name": "SHA0_Transform",
+      "address": "00523af0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00523af0"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "SHA0_Transform"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "e6933403",
+      "paramStorage": [
+        [
+          "pShaCtx",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "NET_SID_CLIENT_ClearSHAContexts",
+      "address": "005241a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005241a0"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "NET_SID_CLIENT_ClearSHAContexts",
+        "memset"
+      ],
+      "dh": "63e60d1b"
+    },
+    {
+      "name": "NET_SID_CLIENT_GetSHAState",
+      "address": "005241c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005241c0"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "NET_SID_CLIENT_GetSHAState"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "40fd7e30",
+      "paramStorage": [
+        [
+          "nCtxIndex",
+          "ECX:4"
+        ],
+        [
+          "pdwStateOut",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "NET_SID_CLIENT_SHA1Compress",
+      "address": "00524200",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00524200"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "NET_SID_CLIENT_SHA1Compress",
+        "SHA0_Transform"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "8cfe4417",
+      "paramStorage": [
+        [
+          "nCtxIndex",
+          "ECX:4"
+        ],
+        [
+          "pdwBlock",
+          "EDX:4"
+        ],
+        [
+          "pdwOutHash",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "NET_SID_CLIENT_InitSHAContext",
+      "address": "00524280",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00524280"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "NET_SID_CLIENT_InitSHAContext"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint8_t"
+      ],
+      "dh": "9023ec38",
+      "paramStorage": [
+        [
+          "nCtxIndex",
+          "ECX:4"
+        ]
+      ]
+    }
+  ]
+}

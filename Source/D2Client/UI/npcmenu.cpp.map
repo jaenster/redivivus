@@ -486,24 +486,6 @@
       ]
     },
     {
-      "name": "CheckSpeachVersusInteractedUnit",
-      "address": "004b1d70",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004b1d70"
-        }
-      ],
-      "namespace": "D2Client::UI::npcmenu",
-      "calledFunctions": [
-        "CheckSpeachVersusInteractedUnit"
-      ],
-      "usedTypes": [
-        "D2NPCSpeechStrc"
-      ],
-      "dh": "b2bbe8ec"
-    },
-    {
       "name": "NPCMENU_EmptyDialogDrawHandler",
       "address": "004b1dc0",
       "lines": [
