@@ -29888,7 +29888,7 @@ static void R768() {
 }
 static d2_lua_ffi_dump::Add s_tR768(&R768);
 
-// D2NpcMenuStateStrc: Source/D2Client/UI/npcmenu.data.h:68
+// D2NpcMenuStateStrc: Source/D2Client/UI/npcmenu.data.h:69
 static void R769() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NpcMenuStateStrc T;
