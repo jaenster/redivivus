@@ -476,17 +476,4 @@ void __fastcall SOUND_Initialize(uint32_t dwLanguageCode, BOOL bSoundInBackgroun
 }
 #endif
 
-void __stdcall SOUND_StopSoundThread() {
-    if (!(ghSoundThread && ghSoundThreadStopEvent)) {
-      return;
-    }
-
-    /* HANDLE hEvent for SetEvent */ SetEvent(ghSoundThreadStopEvent);
-    /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ WaitForSingleObject(ghSoundThread, -1);
-    /* HANDLE hObject for CloseHandle */ CloseHandle(ghSoundThreadStopEvent);
-    /* HANDLE hObject for CloseHandle */ CloseHandle(ghSoundThread);
-    ghSoundThreadStopEvent = (HANDLE)0x0;
-    ghSoundThread = (HANDLE)0x0;
-}
-
 }} // namespace D2Sound::Sound
