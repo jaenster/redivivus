@@ -5612,7 +5612,7 @@ void __fastcall UI_UnregisterHandlersForPanel(eD2UIvars ePanel) {
 }
 
 // 1.14d mac: 000f4df0
-DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsSetType, DWORD bAdjustMouse) {
+D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsSetType, DWORD bAdjustMouse) {
     int iVar1;
     if (eUI >= 0x26) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13fb);
@@ -5845,104 +5845,19 @@ BOOL __fastcall UI_CloseActivePanels(int32_t bForceAutomap, int32_t bAdjustMouse
     0x1
 }; D2_STATIC_GUARD(gnUICloseActivePanelsFlag, "D2Client::UI::ui::UI_CloseActivePanels::gnUICloseActivePanelsFlag");
 
-    int nCursorX;
-    int nMouseY;
-    uint32_t eOverlayMode;
     BOOL bClosedAny;
     bClosedAny = 0;
-    eD2UIvars eUI;
-    eUI = UI_GAME;
-    do {
+    for (int eUI = UI_GAME; eUI < 0x26; ++eUI) {
       if ((&Draw::GFX_bShowUIFlag.Game)[eUI] == 1 && (gnUICloseActivePanelsFlag[eUI] == 1 || bForceAutomap && eUI == UI_AUTOMAP)) {
-        if (UI_RECIPESCROLL < eUI) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13fb);
-          exit(-1);
-        }
-
-        bClosedAny = Fog::D2CheckExpansionGame();
-        if (!((!bClosedAny || (bClosedAny = GAME::Game::CLIENT_CheckExpansion() , !bClosedAny)) && (eUI == UI_HIREICONS || eUI == UI_MERCINV || eUI == UI_RECIPESCROLL))) {
-          eOverlayMode = UI_HandleKeyInputAndDismiss(1, eUI);
-          if (eOverlayMode) {
-            UNIT::Player::GetPlayerUnit_UI();
-            (&Draw::GFX_bShowUIFlag.Game)[eUI] = 0;
-            UI_UnregisterHandlersForPanel(eUI);
-            nCursorX = Cursor::GetMouseX();
-            nMouseY = Cursor::GetMouseY();
-            if (!false) {
-              switch (eUI) {
-                case UI_NPCSHOP:
-
-                case UI_ANVIL:
-
-                case UI_STASH:
-
-                case UI_CUBE:
-
-                case UI_STEEGSTONE:
-
-                case UI_GUILDVAULT:
-
-                case UI_0x1D:
-
-                case UI_0x20:
-                  eOverlayMode = 0;
-                goto apply_overlay_mode;
-                case UI_CONFIG:
-                  UI_ConfigKeyBindModeCancelAndRevert();
-                break;
-                case UI_INVENTORY:
-                  Inv::INV_ResetHoverAndContextState();
-                case UI_SKILLTREE:
-                  if (!Draw::GFX_bShowUIFlag.CharStat && !Draw::GFX_bShowUIFlag.WaypointMenu && !Draw::GFX_bShowUIFlag.Quest && !Draw::GFX_bShowUIFlag.PartyPane && !Draw::GFX_bShowUIFlag.MercMenu && !Draw::GFX_bShowUIFlag.UnusedScroll && !Draw::GFX_bShowUIFlag.PartyMenu) {
-                    Path::TypeOfUiOverlayOverWorld(0);
-                    if (bAdjustMouse && nCursorX < ScreenSizeX / 2) {
-                      Cursor::SetMouseXY(ScreenSizeX / 4 + nCursorX, nMouseY);
-                    }
-                  } else {
-                    eOverlayMode = 2;
-                    apply_overlay_mode:
-                    Path::TypeOfUiOverlayOverWorld(eOverlayMode);
-                  }
-                break;
-                case UI_STATSCREEN:
-
-                case UI_QUESTSCREEN:
-
-                case UI_QUESTSCROLL:
-
-                case UI_WAYPOINT:
-
-                case UI_PARTYSCREEN:
-
-                case UI_MERCINV:
-
-                case UI_RECIPESCROLL:
-                  if (Draw::GFX_bShowUIFlag.Inventory || Draw::GFX_bShowUIFlag.Skill) {
-                    eOverlayMode = 1;
-                    goto apply_overlay_mode;
-                  }
-                Path::TypeOfUiOverlayOverWorld(0);
-                if (bAdjustMouse && nCursorX > ScreenSizeX / 2) {
-                  Cursor::SetMouseXY(nCursorX - ScreenSizeX / 4, nMouseY);
-                }
-
-                break;
-              }
-            }
-          }
-        }
-
+        SetUIFlag(eUI, UI_RESET, bAdjustMouse);
         bClosedAny = 1;
         if (eUI == UI_STASH || eUI == UI_INVENTORY) {
           Inv::INV_ResetHoverAndContextState();
         }
       }
+    }
 
-      eUI += UI_INVENTORY;
-      if ((int)eUI >= 0x26) {
-        return bClosedAny;
-      }
-    } while (true);
+    return bClosedAny;
 }
 
 void * __fastcall MoveArgumentToEAX_Unref_0045ba90(void * pParam) {
