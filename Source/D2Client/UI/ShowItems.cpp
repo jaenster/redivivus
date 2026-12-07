@@ -21,6 +21,7 @@
 #include "Source/D2Common/Items/Items.h"
 #include "Source/D2Common/Merc.h"
 #include "Source/D2Common/Units/Units.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/D2Game.h"
 #include "Source/D2Game/Game/Event.h"
 #include "Source/D2Game/Unit/SUnitMsg.h"
@@ -214,238 +215,185 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p)
 // @sourcefile .\UI\showitems.cpp
 // 1.14d mac: 000dceef
 void __stdcall DRAW_AltItems() {
-    uint16_t* wszText;
-    uint8_t nMaxSockets;
-    int32_t nWorldOffsetX;
-    uint32_t uBorderType;
-    int32_t nCoordTemp;
-    BOOL bSocketedFlag;
-    D2ItemsTxt* pItemTxt;
-    D2UnitStrc* pItem;
-    int nColorIdx;
-    int nItemSlotIdx;
-    int nPerspY;
-    D2RoomStrc** pRoomList;
+    BOOL bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    if (!pPlayer) {
+      return;
+    }
+
+    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pPlayer);
+    if (!pRoom) {
+      return;
+    }
+
+    D2UnitStrc* pSelected = GAME::Select::GetSelectedUnit();
+    int nMouseX = Cursor::GetMouseX();
+    int nMouseY = Cursor::GetMouseY();
+    D2RoomStrc** ppRoomList;
     uint32_t nRoomCount;
-    uint32_t nRoomIndex;
-    int32_t nPrecisionX;
-    int nItemNameWidth;
-    int nItemVisY;
-    int nMaxX;
-    int nItemNameHeight;
-    int nItemPosY;
-    int nItemPosX;
-    int nItemX;
-    D2UnitStrc* pCurrentItem;
-    bool bLabelSlotFound;
-    uint32_t bPerspectiveActive;
-    bPerspectiveActive = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
-    D2UnitStrc* pPlayerUnit_lcl;
-    pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-    int nDrawCount;
-    nDrawCount = 0;
-    if (!pPlayerUnit_lcl) {
-      return;
-    }
-
-    D2RoomStrc* pPlayerRoom;
-    pPlayerRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl);
-    if (!pPlayerRoom) {
-      return;
-    }
-
-    pPlayerUnit_lcl = GAME::Select::GetSelectedUnit();
-    int nMouseX;
-    nMouseX = Cursor::GetMouseX();
-    int nMouseY;
-    nMouseY = Cursor::GetMouseY();
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pPlayerRoom, &pRoomList, (int*)&nRoomCount);
-    uint8_t bColorKey;
-    bColorKey = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0x40, 0x80);
+    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppRoomList, (int*)&nRoomCount);
+    uint8_t nColorKey = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0x40, 0x80);
     gItemDrawFlags = 0;
-    int bFoundMatch;
-    bFoundMatch = 0;
-    for (nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
-      pItem = pRoomList[nRoomIndex]->pUnitList;
-      nItemSlotIdx = nDrawCount;
-      pCurrentItem = pItem;
-      if (pItem) {
-        for (; pItem; pItem = pItem->pRoomNext , nItemSlotIdx = nDrawCount) {
-          nDrawCount = nItemSlotIdx;
-          if (pItem && FlagBit_D2UnitStrc_eUnitFlagsEx_7(pItem) && pItem->eUnitType == UNIT_ITEM && nItemSlotIdx < 0x20) {
-            gaGroundItemLabels[nItemSlotIdx].pItem = pItem;
-            pCurrentItem = pItem;
-            if (bPerspectiveActive) {
-              nWorldOffsetX = D2Common::Units::GetPrecisionX(pItem);
-              nPrecisionX = D2Common::Units::GetPrecisionY(pItem);
-              uBorderType = D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(nWorldOffsetX, nPrecisionX);
-              nDrawCount = gItemDrawFlags;
-              if (!uBorderType) {
-                continue;
-              }
+    BOOL bFoundMatch = FALSE;
+    for (uint32_t nRoom = 0; nRoom < nRoomCount; nRoom++) {
+      for (D2UnitStrc* pUnit = ppRoomList[nRoom]->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+        if (!FlagBit_D2UnitStrc_eUnitFlagsEx_7(pUnit) || pUnit->eUnitType != UNIT_ITEM || gItemDrawFlags >= 0x20) {
+          continue;
+        }
 
-              D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(nWorldOffsetX, nPrecisionX, 0, &nItemPosX, &nPerspY);
-              uBorderType = Path::DRAW_GetTypeOfBorder();
-              nColorIdx = nPerspY;
-              switch (uBorderType) {
-                case 1:
-                  {
-                    nItemPosX -= ui::ScreenSizeX / 4;
-                    break;
-                  }
-                case 2:
-                  {
-                    nItemPosX += ui::ScreenSizeX / 4;
-                    nItemX = nItemPosX;
-                    goto layout_label;
-                  }
-              }
+        D2GroundItemLabelStrc* pLabel = &gaGroundItemLabels[gItemDrawFlags];
+        pLabel->pItem = pUnit;
+        int nX;
+        int nY;
+        int nBottom;
+        if (bPerspective) {
+          int nPrecisionX = D2Common::Units::GetPrecisionX(pUnit);
+          int nPrecisionY = D2Common::Units::GetPrecisionY(pUnit);
+          if (!D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(nPrecisionX, nPrecisionY)) {
+            continue;
+          }
 
-              nItemX = nItemPosX;
-            } else {
-              nWorldOffsetX = D2Common::Units::GetScreenX(pItem);
-              nCoordTemp = Path::DRAW_GetWorldOffsetX();
-              nItemX = nWorldOffsetX - nCoordTemp;
-              nWorldOffsetX = Path::DRAW_GetWorldOffsetY();
-              nCoordTemp = D2Common::Units::GetScreenY(pCurrentItem);
-              nColorIdx = nCoordTemp + (-0x10 - nWorldOffsetX);
-              pItem = pCurrentItem;
-            }
+          int nPerspX;
+          int nPerspY;
+          D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(nPrecisionX, nPrecisionY, 0, &nPerspX, &nPerspY);
+          switch (Path::DRAW_GetTypeOfBorder()) {
+            case 1:
+              nPerspX -= ui::ScreenSizeX / 4;
+              break;
 
-            layout_label:
-            nItemPosY = 0;
-            nItemVisY = nColorIdx;
-            nMaxX = ui::ScreenSizeX;
-            uBorderType = Path::DRAW_GetTypeOfBorder();
-            switch (uBorderType) {
-              case 1:
-                {
-                  nMaxX = ui::ScreenSizeX / 2 - 0x20;
-                  break;
-                }
-              case 2:
-                {
-                  nItemPosY = ui::ScreenSizeX / 2;
-                  break;
-                }
-            }
+            case 2:
+              nPerspX += ui::ScreenSizeX / 4;
+              break;
+          }
 
-            nDrawCount = gItemDrawFlags;
-            if (nItemX >= nItemPosY && nItemX <= nMaxX && nColorIdx >= -8 && nColorIdx <= Inv::ScreenSizeY - 0x10) {
-              wszText = gaGroundItemLabels[nItemSlotIdx].wszName;
-              *wszText = L'\0';
-              ui::UI_FormatItemNameWithQuality(pCurrentItem, wszText, 0x100);
-              D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(wszText, &nItemNameWidth, &nItemNameHeight);
-              nItemNameWidth += 8;
-              nItemX -= nItemNameWidth >> 1;
-              nItemNameHeight = nColorIdx - nItemNameHeight + 4;
-              nPrecisionX = nItemNameWidth + nItemX;
-              nDrawCount = 0;
-              bLabelSlotFound = true;
-              do {
-                nColorIdx = nMaxX;
-                bSocketedFlag = UI_DrawGroundItemTooltip(&nItemX, &nItemNameHeight, &nPrecisionX, &nItemVisY, nDrawCount, nMaxX, nItemPosY);
-                pItem = pCurrentItem;
-                if (bSocketedFlag) {
-                  goto commit_label;
-                }
+          nX = nPerspX;
+          nY = nPerspY;
+          nBottom = nY; // steer-ok: the original sets the label bottom in each branch; one copy after the join reorders the frame slots
+        } else {
+          nX = D2Common::Units::GetScreenX(pUnit) - Path::DRAW_GetWorldOffsetX();
+          nY = D2Common::Units::GetScreenY(pUnit) - 0x10 - Path::DRAW_GetWorldOffsetY();
+          nBottom = nY;
+        }
 
-                nDrawCount++;
-              } while (nDrawCount < 0xc);
+        int nMinX = 0;
+        int nMaxX = ui::ScreenSizeX;
+        switch (Path::DRAW_GetTypeOfBorder()) {
+          case 1:
+            nMaxX = ui::ScreenSizeX / 2 - 0x20;
+            break;
 
-              bLabelSlotFound = false;
-              commit_label:
-              nDrawCount = gItemDrawFlags;
-              if (nPrecisionX <= nColorIdx && nItemX >= nItemPosY && bLabelSlotFound) {
-                gaGroundItemLabels[nItemSlotIdx].nLeft = nItemX;
-                gaGroundItemLabels[nItemSlotIdx].nTop = nItemNameHeight;
-                gaGroundItemLabels[nItemSlotIdx].nRight = nPrecisionX;
-                gaGroundItemLabels[nItemSlotIdx].nBottom = nItemVisY;
-                if (!bFoundMatch) {
-                  if (nMouseX < nItemX || nMouseX > nPrecisionX || nMouseY < nItemNameHeight || nMouseY > nItemVisY + 4) {
-                    if (pCurrentItem != pPlayerUnit_lcl) {
-                      goto color_by_quality;
-                    }
+          case 2:
+            nMinX = ui::ScreenSizeX / 2;
+            break;
+        }
 
-                    gaGroundItemLabels[nItemSlotIdx].nColorKey = (uint32_t)bColorKey;
-                    gaGroundItemLabels[nItemSlotIdx].nDrawPosition = 5;
-                    gaGroundItemLabels[nItemSlotIdx].nTextColor = 0;
-                    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(nullptr, 0, 0, 0, 0);
-                    GAME::Select::ClearSelectedUnit();
-                    bFoundMatch = 1;
-                  } else {
-                    gaGroundItemLabels[nItemSlotIdx].nColorKey = (uint32_t)bColorKey;
-                    gaGroundItemLabels[nItemSlotIdx].nDrawPosition = 5;
-                    gaGroundItemLabels[nItemSlotIdx].nTextColor = 0;
-                    GAME::Select::SELECT_UpdateUnitSelection(pCurrentItem);
-                    bFoundMatch = 1;
-                  }
-                } else {
-                  color_by_quality:
-                  nColorIdx = 0;
-                  gaGroundItemLabels[nItemSlotIdx].nColorKey = 0;
-                  gaGroundItemLabels[nItemSlotIdx].nDrawPosition = 1;
-                  nDrawCount = D2Common::ITEMS::Items::GetItemQuality(pCurrentItem);
-                  switch (nDrawCount) {
-                    case 4:
-                      nColorIdx = 3;
-                    break;
-                    case 6:
-                      nColorIdx = 9;
-                    break;
-                    case 8:
-                      nColorIdx = 8;
-                    break;
-                    case 9:
-                      nColorIdx = 10;
-                    break;
-                    case 7:
-                      nColorIdx = 4;
-                    break;
-                    case 5:
-                      nColorIdx = 2;
-                    break;
-                    default:
-                      bSocketedFlag = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_SOCKETED, 0x106, ".\\UI\\showitems.cpp");
-                    if (bSocketedFlag && (nWorldOffsetX = D2Common::ITEMS::Items::ITEM_GetItemsTxt_bHasInv(pItem) , nWorldOffsetX != 0) && (nMaxSockets = D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pItem) , nMaxSockets > 0) || (bSocketedFlag = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_ETHEREAL, 0x10c, ".\\UI\\showitems.cpp") , bSocketedFlag != 0)) {
-                      nColorIdx = 5;
-                    }
-                  }
+        if (nX < nMinX || nX > nMaxX || nY < -8 || nY > Inv::ScreenSizeY - 0x10) {
+          continue;
+        }
 
-                  pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
-                  if (pItemTxt->bQuest != '\0' && pItemTxt->dwCode != 0x2067656c) {
-                    nColorIdx = 4;
-                  }
-
-                  gaGroundItemLabels[nItemSlotIdx].nTextColor = nColorIdx;
-                }
-
-                gItemDrawFlags++;
-                pItem = pCurrentItem;
-                nDrawCount = gItemDrawFlags;
-              }
+        uint16_t* wszName = pLabel->wszName;
+        *wszName = L'\0';
+        ui::UI_FormatItemNameWithQuality(pUnit, wszName, 0x100);
+        int nWidth;
+        int nTop;
+        D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(wszName, &nWidth, &nTop);
+        nWidth += 8;
+        nX -= nWidth >> 1;
+        nTop = nY - nTop + 4;
+        int nRight = nWidth + nX;
+        int nAttempt = 0;
+        BOOL bPlaced = TRUE;
+        BOOL bDone = FALSE;
+        while (!bDone) {
+          bDone = UI_DrawGroundItemTooltip(&nX, &nTop, &nRight, &nBottom, nAttempt, nMaxX, nMinX);
+          if (!bDone) {
+            nAttempt++;
+            if (nAttempt >= 0xc) {
+              bPlaced = FALSE;
+              bDone = TRUE;
             }
           }
         }
 
-        pCurrentItem = 0;
+        if (nRight > nMaxX || nX < nMinX || !bPlaced) {
+          continue;
+        }
+
+        pLabel->nLeft = nX;
+        pLabel->nTop = nTop;
+        pLabel->nRight = nRight;
+        pLabel->nBottom = nBottom;
+        if (!bFoundMatch && nMouseX >= nX && nMouseX <= nRight && nMouseY >= nTop && nMouseY <= nBottom + 4) {
+          pLabel->nColorKey = nColorKey;
+          pLabel->nDrawPosition = 5;
+          pLabel->nTextColor = 0;
+          GAME::Select::SELECT_UpdateUnitSelection(pUnit);
+          bFoundMatch = TRUE;
+        } else if (!bFoundMatch && pUnit == pSelected) {
+          pLabel->nColorKey = nColorKey;
+          pLabel->nDrawPosition = 5;
+          pLabel->nTextColor = 0;
+          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(nullptr, 0, 0, 0, 0);
+          GAME::Select::ClearSelectedUnit();
+          bFoundMatch = TRUE;
+        } else {
+          int nColor = 0;
+          pLabel->nColorKey = 0;
+          pLabel->nDrawPosition = 1;
+          switch (D2Common::ITEMS::Items::GetItemQuality(pUnit)) {
+            case 4:
+              nColor = 3;
+              break;
+
+            case 6:
+              nColor = 9;
+              break;
+
+            case 8:
+              nColor = 8;
+              break;
+
+            case 9:
+              nColor = 10;
+              break;
+
+            case 7:
+              nColor = 4;
+              break;
+
+            case 5:
+              nColor = 2;
+              break;
+
+            default:
+              if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_SOCKETED, 0x106, ".\\UI\\showitems.cpp") && D2Common::ITEMS::Items::ITEM_GetItemsTxt_bHasInv(pUnit) && D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pUnit) > 0
+                  || D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_ETHEREAL, 0x10c, ".\\UI\\showitems.cpp")) {
+                nColor = 5;
+              }
+              break;
+          }
+
+          D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(D2Common::Units::GetClassIdInline(pUnit));
+          if (pItemTxt->bQuest && pItemTxt->dwCode != 0x2067656c) {
+            nColor = 4;
+          }
+
+          pLabel->nTextColor = nColor;
+        }
+
+        gItemDrawFlags++;
       }
     }
 
-    nMouseX = 0;
-    if (nDrawCount > 0) {
-      do {
-        D2GroundItemLabelStrc* pLabel = &gaGroundItemLabels[nMouseX];
-        D2Win::Src::D2WinFont::D2WINFONT_DrawTextWithBackgroundRect(pLabel->wszName, pLabel->nLeft, pLabel->nBottom, pLabel->nColorKey, pLabel->nDrawPosition, pLabel->nTextColor);
-        nMouseX++;
-      } while (nMouseX < gItemDrawFlags);
-    }
-    if (bFoundMatch) {
-      return;
+    for (int i = 0; i < gItemDrawFlags; i++) {
+      D2GroundItemLabelStrc* pLabel = &gaGroundItemLabels[i];
+      D2Win::Src::D2WinFont::D2WINFONT_DrawTextWithBackgroundRect(pLabel->wszName, pLabel->nLeft, pLabel->nBottom, pLabel->nColorKey, pLabel->nDrawPosition, pLabel->nTextColor);
     }
 
-    GAME::Select::ClearSelectedUnit();
-    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(nullptr, 0, 0, 0, 0);
+    if (!bFoundMatch) {
+      GAME::Select::ClearSelectedUnit();
+      D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(nullptr, 0, 0, 0, 0);
+    }
 }
 
 D2GroundItemLabelStrc * __fastcall Unreferenced_004c0ce0(D2GroundItemLabelStrc * pLabel) {
