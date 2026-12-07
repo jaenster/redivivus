@@ -4,6 +4,22 @@
   "file": "Source/D2Sound/Src/D2SoundSmp.cpp",
   "functions": [
     {
+      "name": "SOUND_StopSoundThread",
+      "address": "00515120",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00515120"
+        }
+      ],
+      "namespace": "D2Sound::Sound",
+      "calledFunctions": [
+        "SOUND_StopSoundThread",
+        "SetEvent"
+      ],
+      "dh": "1ce9ac02"
+    },
+    {
       "name": "SOUNDSMP_WriteToBuffer",
       "address": "00515180",
       "lines": [

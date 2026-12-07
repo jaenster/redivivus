@@ -797,13 +797,14 @@ static void __stdcall AUTOMAP_RevealTile(D2DrlgTileDataStrc * pTileData, D2RoomE
     exit(-1);
 }
 
-void __stdcall AUTOMAP_AddCellByCoords(int16_t nCellNo, int16_t nPixelX, int16_t nPixelY, D2AutomapCellStrc * * pAutomapCell1, D2AutomapCellStrc * pAutomapCell2) {
-    D2AutomapCellStrc* pAutomapCellLocal = AUTOMAP_AllocCell();
-    *(D2AutomapCellStrc**)pAutomapCellLocal = (D2AutomapCellStrc*)pAutomapCell2;
-    pAutomapCellLocal->nCellNo = nCellNo;
-    pAutomapCellLocal->xPixel = nPixelX;
-    pAutomapCellLocal->yPixel = nPixelY;
-    AUTOMAP_InsertCellIntoTree(pAutomapCellLocal, pAutomapCell1);
+// No caller in 1.14d: AUTOMAP_LoadLayerFromFile expands it for each cell list.
+D2_INLINE void __stdcall AUTOMAP_AddCellByCoords(int16_t nCellNo, int16_t nPixelX, int16_t nPixelY, D2AutomapCellStrc * * ppTree, BOOL fSaved) {
+    D2AutomapCellStrc* pCell = AUTOMAP_AllocCell();
+    pCell->fSaved = fSaved;
+    pCell->nCellNo = nCellNo;
+    pCell->xPixel = nPixelX;
+    pCell->yPixel = nPixelY;
+    AUTOMAP_InsertCellIntoTree(pCell, ppTree);
 }
 
 // 1.14d mac: 0009c234
@@ -1105,228 +1106,133 @@ static void __stdcall AUTOMAP_InvalidateLayerEntry(int32_t nEntryOffset, HANDLE 
 
 // @sourcefile .\UI\automap.cpp
 void __stdcall AUTOMAP_LoadLayerFromFile() {
-    // Frame -480..-80 is ONE object: a call writes 400 literal bytes starting at &nNextFilePos.
-    // Separate locals let the compiler reorder them, and the write would run off the frame.
-    struct __frame0_t {
-      uint32_t nNextFilePos;
-      uint8_t aLayerOffsets[396];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 400, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    // Frame slots -36..-12 are ONE object: &nNextPos is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame1_t {
-      int nNextPos;
-      int nCellIndex;
-      uint32_t nCellNo;
-      uint32_t nYPixel;
-      uint32_t nXPixel;
-      uint32_t nWordLimit;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame1_t) == 24, "frame group __frame1_t must reproduce the Ghidra frame layout");
-    __frame1_t __frame1;
-    D2AutomapCellStrc* pCell;
-    uint32_t nWordCount;
-    D2AutomapCellStrc** ppTreeRoot;
-    D2AutomapCellStrc** ppDVar1;
-    uint32_t nWordIndex;
-    int nCurrentEntryPos;
-    uint16_t wCellNo;
     if (!sgpAutomapLayerEx) {
       return;
     }
 
-    HANDLE hMapFile = AUTOMAP_GetMapFileHandle();
-    if (hMapFile == (HANDLE)-1) {
+    HANDLE hFile = AUTOMAP_GetMapFileHandle();
+    if (hFile == (HANDLE)-1) {
       return;
     }
 
-    __frame0.nNextFilePos = 0;
-    HANDLE hFileHandle = hMapFile;
-    memset(__frame0.aLayerOffsets, 0, 0x18c);
+    uint32_t anLayerOffsets[100] = {0};
     DWORD dwBytesRead = 0;
-    Fog::Source::SFile::thunk_ReadFile(hMapFile, &__frame0.nNextFilePos, 400, &dwBytesRead, (LPOVERLAPPED)0x0);
-    if (dwBytesRead == 400) {
-      void* pCellData;
-      __frame1.nNextPos = *(int*)(__frame0.aLayerOffsets + (sgpAutomapLayerEx->nLayer * 4 - 4));
-      __frame1.nCellIndex = 0;
-      nCurrentEntryPos = __frame1.nCellIndex;
-      while (true) {
-        __frame1.nCellIndex = nCurrentEntryPos;
-        if (!__frame1.nNextPos) {
+    Fog::Source::SFile::thunk_ReadFile(hFile, anLayerOffsets, sizeof(anLayerOffsets), &dwBytesRead, (LPOVERLAPPED)0x0);
+    if (dwBytesRead == sizeof(anLayerOffsets)) {
+      int32_t nEntryOffset = 0;
+      int32_t nNextOffset = anLayerOffsets[sgpAutomapLayerEx->nLayer];
+      uint16_t* pCellData;
+      uint32_t nWordCount;
+      uint32_t nWord;
+      while (nNextOffset) {
+        D2AutomapFileEntryStrc sFileEntry = {0};
+        Fog::Source::SFile::SFILE_Win32SetFilePointer(hFile, nNextOffset, (PLONG)0x0, 0);
+        Fog::Source::SFile::thunk_ReadFile(hFile, &nNextOffset, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::thunk_ReadFile(hFile, &sFileEntry.nLayer, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::thunk_ReadFile(hFile, &sFileEntry.nTileCount, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::thunk_ReadFile(hFile, &sFileEntry.nMapType, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::thunk_ReadFile(hFile, &sFileEntry.dwFloorDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::thunk_ReadFile(hFile, &sFileEntry.dwWallDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::thunk_ReadFile(hFile, &sFileEntry.dwObjectDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::thunk_ReadFile(hFile, &sFileEntry.dwExtraDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
+        if (sFileEntry.nLayer != sgpAutomapLayerEx->nLayer) {
+          AUTOMAP_InvalidateLayerEntry(nEntryOffset, hFile, anLayerOffsets);
           break;
         }
 
-        D2AutomapFileEntryStrc sFileEntry = {0};
-        Fog::Source::SFile::SFILE_Win32SetFilePointer(hMapFile, __frame1.nNextPos, (PLONG)0x0, 0);
-        Fog::Source::SFile::thunk_ReadFile(hMapFile, &__frame1.nNextPos, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::thunk_ReadFile(hMapFile, &sFileEntry, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::thunk_ReadFile(hMapFile, &sFileEntry.nTileCount, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::thunk_ReadFile(hMapFile, &sFileEntry.nMapType, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::thunk_ReadFile(hMapFile, &sFileEntry.dwFloorDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::thunk_ReadFile(hMapFile, &sFileEntry.dwWallDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::thunk_ReadFile(hMapFile, &sFileEntry.dwObjectDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::thunk_ReadFile(hMapFile, &sFileEntry.dwExtraDataSize, 4, &dwBytesRead, (LPOVERLAPPED)0x0);
-        if (sFileEntry.nLayer != sgpAutomapLayerEx->nLayer) {
-          AUTOMAP_InvalidateLayerEntry(__frame1.nCellIndex, hMapFile, &__frame0.nNextFilePos);
-          Fog::Source::SFile::SFILE_Win32CloseHandle(hMapFile);
-          return;
-        }
         if (sFileEntry.dwFloorDataSize) {
-          pCellData = D2_ALLOC_AT(sFileEntry.dwFloorDataSize, ".\\UI\\automap.cpp", 0x575);
-          nWordCount = sFileEntry.dwFloorDataSize >> 1;
-          __frame1.nWordLimit = nWordCount;
-          Fog::Source::SFile::thunk_ReadFile(hFileHandle, pCellData, sFileEntry.dwFloorDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
+          pCellData = (uint16_t*)D2_ALLOC_AT(sFileEntry.dwFloorDataSize, ".\\UI\\automap.cpp", 0x575);
+          nWordCount = sFileEntry.dwFloorDataSize / 2;
+          Fog::Source::SFile::thunk_ReadFile(hFile, pCellData, sFileEntry.dwFloorDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
           if (dwBytesRead != sFileEntry.dwFloorDataSize) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (uint16_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x57a);
             exit(-1);
           }
 
-          nWordIndex = 0;
-          if (nWordCount > 0) {
-            do {
-              wCellNo = *(uint16_t*)((char*)pCellData + nWordIndex * 2);
-              if ((short int)wCellNo >= nAutoMapDC6FrameCount[0]) {
-                AUTOMAP_InvalidateLayerEntry(__frame1.nCellIndex, hFileHandle, &__frame0.nNextFilePos);
-                break;
-              }
+          for (nWord = 0; nWord < nWordCount; nWord += 3) {
+            if ((short)pCellData[nWord] >= nAutoMapDC6FrameCount[0]) {
+              AUTOMAP_InvalidateLayerEntry(nEntryOffset, hFile, anLayerOffsets);
+              break;
+            }
 
-              __frame1.nYPixel = (uint32_t)*(uint16_t*)((char*)pCellData + (nWordIndex * 2 + 4));
-              __frame1.nXPixel = (uint32_t)*(uint16_t*)((char*)pCellData + (nWordIndex * 2 + 2));
-              __frame1.nCellNo = (uint32_t)wCellNo;
-              ppTreeRoot = &sgpAutomapLayerEx->pFloors;
-              pCell = AUTOMAP_AllocCell();
-              pCell->nCellNo = (short int)__frame1.nCellNo;
-              pCell->xPixel = (short int)__frame1.nXPixel;
-              pCell->yPixel = (short int)__frame1.nYPixel;
-              *(uint32_t*)pCell = 1;
-              AUTOMAP_InsertCellIntoTree(pCell, ppTreeRoot);
-              nWordIndex += 3;
-            } while (nWordIndex < __frame1.nWordLimit);
+            AUTOMAP_AddCellByCoords(pCellData[nWord], pCellData[nWord + 1], pCellData[nWord + 2], &sgpAutomapLayerEx->pFloors, 1);
           }
 
           D2_FREE_AT(pCellData, ".\\UI\\automap.cpp", 0x586);
-          hMapFile = hFileHandle;
         }
+
         if (sFileEntry.dwWallDataSize) {
-          pCellData = D2_ALLOC_AT(sFileEntry.dwWallDataSize, ".\\UI\\automap.cpp", 0x58a);
-          nWordCount = sFileEntry.dwWallDataSize >> 1;
-          __frame1.nWordLimit = nWordCount;
-          Fog::Source::SFile::thunk_ReadFile(hFileHandle, pCellData, sFileEntry.dwWallDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
+          pCellData = (uint16_t*)D2_ALLOC_AT(sFileEntry.dwWallDataSize, ".\\UI\\automap.cpp", 0x58a);
+          nWordCount = sFileEntry.dwWallDataSize / 2;
+          Fog::Source::SFile::thunk_ReadFile(hFile, pCellData, sFileEntry.dwWallDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
           if (dwBytesRead != sFileEntry.dwWallDataSize) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (uint16_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x58f);
             exit(-1);
           }
 
-          nWordIndex = 0;
-          if (nWordCount > 0) {
-            do {
-              wCellNo = *(uint16_t*)((char*)pCellData + nWordIndex * 2);
-              if ((short int)wCellNo >= nAutoMapDC6FrameCount[0]) {
-                AUTOMAP_InvalidateLayerEntry(__frame1.nCellIndex, hFileHandle, &__frame0.nNextFilePos);
-                break;
-              }
+          for (nWord = 0; nWord < nWordCount; nWord += 3) {
+            if ((short)pCellData[nWord] >= nAutoMapDC6FrameCount[0]) {
+              AUTOMAP_InvalidateLayerEntry(nEntryOffset, hFile, anLayerOffsets);
+              break;
+            }
 
-              __frame1.nCellNo = (uint32_t)*(uint16_t*)((char*)pCellData + (nWordIndex * 2 + 4));
-              __frame1.nXPixel = (uint32_t)*(uint16_t*)((char*)pCellData + (nWordIndex * 2 + 2));
-              __frame1.nYPixel = (uint32_t)wCellNo;
-              ppDVar1 = &sgpAutomapLayerEx->pWalls;
-              pCell = AUTOMAP_AllocCell();
-              pCell->nCellNo = (short int)__frame1.nYPixel;
-              pCell->xPixel = (short int)__frame1.nXPixel;
-              pCell->yPixel = (short int)__frame1.nCellNo;
-              *(uint32_t*)pCell = 1;
-              AUTOMAP_InsertCellIntoTree(pCell, ppDVar1);
-              nWordIndex += 3;
-            } while (nWordIndex < __frame1.nWordLimit);
+            AUTOMAP_AddCellByCoords(pCellData[nWord], pCellData[nWord + 1], pCellData[nWord + 2], &sgpAutomapLayerEx->pWalls, 1);
           }
 
           D2_FREE_AT(pCellData, ".\\UI\\automap.cpp", 0x59b);
-          hMapFile = hFileHandle;
         }
+
         if (sFileEntry.dwObjectDataSize) {
           if (sFileEntry.nMapType == GAME::Game::D2GameGame0x546->nAutomap) {
-            pCellData = D2_ALLOC_AT(sFileEntry.dwObjectDataSize, ".\\UI\\automap.cpp", 0x5a2);
-            nWordCount = sFileEntry.dwObjectDataSize >> 1;
-            __frame1.nWordLimit = nWordCount;
-            Fog::Source::SFile::thunk_ReadFile(hFileHandle, pCellData, sFileEntry.dwObjectDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
+            pCellData = (uint16_t*)D2_ALLOC_AT(sFileEntry.dwObjectDataSize, ".\\UI\\automap.cpp", 0x5a2);
+            nWordCount = sFileEntry.dwObjectDataSize / 2;
+            Fog::Source::SFile::thunk_ReadFile(hFile, pCellData, sFileEntry.dwObjectDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
             if (dwBytesRead != sFileEntry.dwObjectDataSize) {
               Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (uint16_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a7);
               exit(-1);
             }
 
-            nWordIndex = 0;
-            if (nWordCount > 0) {
-              do {
-                wCellNo = *(uint16_t*)((char*)pCellData + nWordIndex * 2);
-                if ((short int)wCellNo >= nAutoMapDC6FrameCount[0]) {
-                  AUTOMAP_InvalidateLayerEntry(__frame1.nCellIndex, hFileHandle, &__frame0.nNextFilePos);
-                  break;
-                }
+            for (nWord = 0; nWord < nWordCount; nWord += 3) {
+              if ((short)pCellData[nWord] >= nAutoMapDC6FrameCount[0]) {
+                AUTOMAP_InvalidateLayerEntry(nEntryOffset, hFile, anLayerOffsets);
+                break;
+              }
 
-                __frame1.nCellNo = (uint32_t)*(uint16_t*)((char*)pCellData + (nWordIndex * 2 + 4));
-                __frame1.nXPixel = (uint32_t)*(uint16_t*)((char*)pCellData + (nWordIndex * 2 + 2));
-                __frame1.nYPixel = (uint32_t)wCellNo;
-                ppDVar1 = &sgpAutomapLayerEx->pObjects;
-                pCell = AUTOMAP_AllocCell();
-                pCell->nCellNo = (short int)__frame1.nYPixel;
-                pCell->xPixel = (short int)__frame1.nXPixel;
-                pCell->yPixel = (short int)__frame1.nCellNo;
-                *(uint32_t*)pCell = 1;
-                AUTOMAP_InsertCellIntoTree(pCell, ppDVar1);
-                nWordIndex += 3;
-              } while (nWordIndex < __frame1.nWordLimit);
+              AUTOMAP_AddCellByCoords(pCellData[nWord], pCellData[nWord + 1], pCellData[nWord + 2], &sgpAutomapLayerEx->pObjects, 1);
             }
 
             D2_FREE_AT(pCellData, ".\\UI\\automap.cpp", 0x5b3);
-            hMapFile = hFileHandle;
           } else {
-            Fog::Source::SFile::SFILE_Win32SetFilePointer(hMapFile, sFileEntry.dwObjectDataSize, (PLONG)0x0, 1);
+            Fog::Source::SFile::SFILE_Win32SetFilePointer(hFile, sFileEntry.dwObjectDataSize, (PLONG)0x0, 1);
           }
         }
 
-        nCurrentEntryPos = __frame1.nNextPos;
         if (sFileEntry.dwExtraDataSize) {
-          pCellData = D2_ALLOC_AT(sFileEntry.dwExtraDataSize, ".\\UI\\automap.cpp", 0x5bd);
-          nWordCount = sFileEntry.dwExtraDataSize >> 1;
-          __frame1.nWordLimit = nWordCount;
-          Fog::Source::SFile::thunk_ReadFile(hFileHandle, pCellData, sFileEntry.dwExtraDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
+          pCellData = (uint16_t*)D2_ALLOC_AT(sFileEntry.dwExtraDataSize, ".\\UI\\automap.cpp", 0x5bd);
+          nWordCount = sFileEntry.dwExtraDataSize / 2;
+          Fog::Source::SFile::thunk_ReadFile(hFile, pCellData, sFileEntry.dwExtraDataSize, &dwBytesRead, (LPOVERLAPPED)0x0);
           if (dwBytesRead != sFileEntry.dwExtraDataSize) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (uint16_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c2);
             exit(-1);
           }
 
-          nWordIndex = 0;
-          if (nWordCount > 0) {
-            do {
-              wCellNo = *(uint16_t*)((char*)pCellData + nWordIndex * 2);
-              if ((int)(short int)wCellNo >= nAutoMapDC6FrameCount[sFileEntry.nTileCount]) {
-                AUTOMAP_InvalidateLayerEntry(__frame1.nCellIndex, hFileHandle, &__frame0.nNextFilePos);
-                break;
-              }
+          for (nWord = 0; nWord < nWordCount; nWord += 3) {
+            if ((short)pCellData[nWord] >= nAutoMapDC6FrameCount[sFileEntry.nTileCount]) {
+              AUTOMAP_InvalidateLayerEntry(nEntryOffset, hFile, anLayerOffsets);
+              break;
+            }
 
-              __frame1.nCellNo = (uint32_t)*(uint16_t*)((char*)pCellData + (nWordIndex * 2 + 4));
-              __frame1.nXPixel = (uint32_t)*(uint16_t*)((char*)pCellData + (nWordIndex * 2 + 2));
-              __frame1.nYPixel = (uint32_t)wCellNo;
-              ppDVar1 = &sgpAutomapLayerEx->pExtras;
-              pCell = AUTOMAP_AllocCell();
-              pCell->nCellNo = (short int)__frame1.nYPixel;
-              pCell->xPixel = (short int)__frame1.nXPixel;
-              pCell->yPixel = (short int)__frame1.nCellNo;
-              *(uint32_t*)pCell = 1;
-              AUTOMAP_InsertCellIntoTree(pCell, ppDVar1);
-              nWordIndex += 3;
-            } while (nWordIndex < __frame1.nWordLimit);
+            AUTOMAP_AddCellByCoords(pCellData[nWord], pCellData[nWord + 1], pCellData[nWord + 2], &sgpAutomapLayerEx->pExtras, 1);
           }
 
           D2_FREE_AT(pCellData, ".\\UI\\automap.cpp", 0x5ce);
-          hMapFile = hFileHandle;
-          nCurrentEntryPos = __frame1.nNextPos;
         }
+
+        nEntryOffset = nNextOffset;
       }
     }
 
-    Fog::Source::SFile::SFILE_Win32CloseHandle(hMapFile);
+    Fog::Source::SFile::SFILE_Win32CloseHandle(hFile);
 }
 
 void __stdcall AUTOMAP_SwitchLayer(D2AutomapLayerStrc * pAutomapLayer) {
@@ -1737,161 +1643,115 @@ void __stdcall AUTOMAP_RevealTownCallback(eD2LevelId eLevel, uint32_t nCellNo, i
     AUTOMAP_AddLayer(nPrevLayer);
 }
 
+// The absolute value. Unreferenced in 1.14d: AUTOMAP_DrawCellTree expands it.
+static inline int Unreferenced_00457450(int nValue) {
+    return nValue < 0 ? -nValue : nValue;
+}
+
 // Recursively draws automap cell tree using AVL node traversal. Applies fade effects, draws tiles with alpha based on game state. Checks viewport clipping and player proximity for highlight.
 // 1.14d mac: 0009b92e
 void __fastcall AUTOMAP_DrawCellTree(D2AutomapCellStrc * pCell, D2AutomapDrawCtxStrc * apDC6Layers) {
-    uint32_t eBorderType;
-    int32_t eFade;
-    D2UnitStrc* pPlayer;
-    int nHalfWidth;
-    int nPosX;
-    int nScreenX;
-    int nBorderOffsetX;
-    int nScreenY;
-    int nHalfHeight;
-    int nScreenY2;
-    D2GfxDataStrc sGfxData;
-    D2GfxTileRectStrc sClipRect;
-    int32_t nDrawMode;
-    do {
-      if (!pCell) {
-        return;
-      }
+    if (!pCell) {
+      return;
+    }
 
-      nBorderOffsetX = 0;
-      eBorderType = Path::DRAW_GetTypeOfBorder();
-      switch (eBorderType) {
+    int nBorderOffsetX = 0;
+    switch (Path::DRAW_GetTypeOfBorder()) {
+      case 1:
+        nBorderOffsetX = -(ui::ScreenSizeX / 4);
+        break;
+      case 2:
+        nBorderOffsetX = ui::ScreenSizeX / 4;
+        break;
+    }
+
+    int nPosX = pCell->xPixel * 10 / nAutoMapZoomDivisor;
+    int nPosY = pCell->yPixel * 10 / nAutoMapZoomDivisor;
+    nPosX -= nAutoMapScrollX;
+    nPosY -= nAutoMapScrollY;
+    if (nPosY >= apDC6Layers->nClipTop) {
+      AUTOMAP_DrawCellTree(pCell->pLess, apDC6Layers);
+    }
+
+    if (nPosY >= apDC6Layers->nClipTop && nPosY <= apDC6Layers->nClipBottom && nPosX >= apDC6Layers->nClipLeft && nPosX <= apDC6Layers->nClipRight) {
+      int32_t nDrawMode = 5;
+      D2GfxDataStrc sGfxData;
+      memset(&sGfxData, 0, sizeof(sGfxData));
+      sGfxData.nFrameNumber = pCell->nCellNo;
+      sGfxData.pDC6 = apDC6Layers->pDC6;
+      sGfxData.nDirection = 0;
+      switch (AUTOMAP_GetFade()) {
         case 1:
-          {
-            nBorderOffsetX = -(ui::ScreenSizeX / 4);
-            break;
-          }
-        case 2:
-          {
-            nBorderOffsetX = ui::ScreenSizeX / 4;
-            break;
-          }
-      }
-
-      nPosX = pCell->xPixel * 10 / nAutoMapZoomDivisor - nAutoMapScrollX;
-      nScreenY = pCell->yPixel * 10 / nAutoMapZoomDivisor - nAutoMapScrollY;
-      if (nScreenY >= apDC6Layers->nClipTop) {
-        AUTOMAP_DrawCellTree(pCell->pLess, apDC6Layers);
-        if (nScreenY >= apDC6Layers->nClipTop) {
-          if (nScreenY > apDC6Layers->nClipBottom) {
-            return;
-          }
-          if (nPosX >= apDC6Layers->nClipLeft && nPosX <= apDC6Layers->nClipRight) {
-            nDrawMode = 5;
-            memset(&sGfxData, 0, sizeof(sGfxData));
-            sGfxData.nFrameNumber = (int)pCell->nCellNo;
-            sGfxData.pDC6 = apDC6Layers->pDC6;
-            sGfxData.nDirection = 0;
-            eFade = AUTOMAP_GetFade();
-            switch (eFade) {
-              case 1:
-                {
-                  if (apDC6Layers->pDC6 == pAutoMapDC6[0] && !MiniMapType) {
-                    nScreenX = apDC6Layers->nOffsetX + nPosX;
-                    nScreenY2 = apDC6Layers->nOffsetY + nScreenY;
-                    nHalfHeight = ui::WindowSizeY / 2;
-                    nHalfWidth = SpellSel::WindowSizeX / 2;
-                    if (nScreenX >= nHalfWidth - 0x8c + nBorderOffsetX && nScreenX <= nHalfWidth + 0x8c + nBorderOffsetX && nScreenY2 >= nHalfHeight - 0x96 && nScreenY2 <= nHalfHeight + 0x82) {
-                      nBorderOffsetX = nHalfWidth - nScreenX + nBorderOffsetX;
-                      if (nBorderOffsetX < 0) {
-                        nBorderOffsetX = -nBorderOffsetX;
-                      }
-
-                      nScreenY2 = nHalfHeight - 10 - nScreenY2;
-                      if (nScreenY2 < 0) {
-                        nScreenY2 = -nScreenY2;
-                      }
-                      if (nBorderOffsetX > nScreenY2) {
-                        nScreenY2 += nBorderOffsetX * 2;
-                      } else {
-                        nScreenY2 = nBorderOffsetX + nScreenY2 * 2;
-                      }
-
-                      nScreenY2 /= 2;
-                      if (nScreenY2 < 0x96) {
-                        eFade = AUTOMAP_GetFade();
-                        nDrawMode = eFade != 2 ? 2 : 1;
-                        if (nScreenY2 < 100) {
-                          nDrawMode = 1;
-                          if (nScreenY2 < 0x32) {
-                            nDrawMode = 0;
-                          }
-                        }
-                      }
-                    }
+          if (apDC6Layers->pDC6 == pAutoMapDC6[0] && !MiniMapType) {
+            int nScreenX = apDC6Layers->nOffsetX + nPosX;
+            int nScreenY = apDC6Layers->nOffsetY + nPosY;
+            int nHalfHeight = ui::WindowSizeY / 2;
+            int nCenterY = nHalfHeight - 10;
+            int nHalfWidth = SpellSel::WindowSizeX / 2;
+            if (nScreenX >= nHalfWidth + nBorderOffsetX - 0x8c && nScreenX <= nHalfWidth + nBorderOffsetX + 0x8c && nScreenY >= nHalfHeight - 0x96 && nScreenY <= nHalfHeight + 0x82) {
+              int nDistX = Unreferenced_00457450(nHalfWidth - nScreenX + nBorderOffsetX);
+              int nDistY = Unreferenced_00457450(nCenterY - nScreenY);
+              int nDist = (nDistX > nDistY ? nDistY + 2 * nDistX : nDistX + 2 * nDistY) / 2;
+              if (nDist < 0x96) {
+                nDrawMode = AUTOMAP_GetFade() == 2 ? 1 : 2;
+                if (nDist < 100) {
+                  nDrawMode = 1;
+                  if (nDist < 0x32) {
+                    nDrawMode = 0;
                   }
-
-                  break;
                 }
-              case 2:
-                {
-                  LAB_0045957e:
+              }
+            }
+          }
+          break;
+        case 2:
+          nDrawMode = 1;
+          break;
+        case 3:
+          switch (UNIT::Player::GetPlayerUnit_UI()->nAct) {
+            case ACT_I:
+            case ACT_III:
+              switch (MiniMapType) {
+                case 1:
                   nDrawMode = 1;
                   break;
-                }
-              case 3:
-                {
-                  pPlayer = UNIT::Player::GetPlayerUnit_UI();
-                  switch (pPlayer->nAct) {
-                    case ACT_I:
-                      case ACT_III:
-                        {
-                          switch (MiniMapType) {
-                            case 1:
-                              {
-                                goto LAB_0045957e;
-                              }
-                          }
-
-                          nDrawMode = 2;
-                          break;
-                        }
-                  }
-
+                default:
+                  nDrawMode = 2;
                   break;
-                }
-            }
-
-            switch (MiniMapType) {
-              case 1:
-                {
-                  if (AutoMapLeft) {
-                    sClipRect.nX0 = 0;
-                    eBorderType = Hireables::HIREABLE_IsNotInMercPurchaseMode();
-                    sClipRect.nY0 = eBorderType ? 0x4b : -0x15;
-                  } else {
-                    sClipRect.nX0 = ui::ScreenSizeX - 0x119;
-                    sClipRect.nY0 = 0x39;
-                  }
-
-                  sClipRect.nX1 = sClipRect.nX0 + 0x117;
-                  sClipRect.nY1 = sClipRect.nY0 + 0xe1;
-                  break;
-                }
-              default:
-                {
-                  sClipRect.nX1 = ui::ScreenSizeX - 1;
-                  sClipRect.nY1 = Inv::ScreenSizeY - 1;
-                  sClipRect.nX0 = 0;
-                  sClipRect.nY0 = 0;
-                }
-            }
-
-            /* Draws all non units (so walls and stuff) */ D2gfx::D2GFX::D2GFX_DrawSprite6(&sGfxData, nPosX, nScreenY, &sClipRect, nDrawMode);
+              }
+              break;
           }
-        }
-      }
-      if (nScreenY > apDC6Layers->nClipBottom) {
-        return;
+          break;
       }
 
-      pCell = pCell->pMore;
-    } while (true);
+      D2GfxTileRectStrc sClipRect;
+      switch (MiniMapType) {
+        case 1:
+          if (AutoMapLeft) {
+            sClipRect.nX0 = 0;
+            sClipRect.nY0 = (Hireables::HIREABLE_IsNotInMercPurchaseMode() ? 0x60 : 0) - 0x15;
+          } else {
+            sClipRect.nX0 = ui::ScreenSizeX - 0x119;
+            sClipRect.nY0 = 0x39;
+          }
+
+          sClipRect.nX1 = sClipRect.nX0 + 0x117;
+          sClipRect.nY1 = sClipRect.nY0 + 0xe1;
+          break;
+        default:
+          sClipRect.nX0 = 0;
+          sClipRect.nX1 = ui::ScreenSizeX - 1;
+          sClipRect.nY0 = 0;
+          sClipRect.nY1 = Inv::ScreenSizeY - 1;
+          break;
+      }
+
+      D2gfx::D2GFX::D2GFX_DrawSprite6(&sGfxData, nPosX, nPosY, &sClipRect, nDrawMode);
+    }
+
+    if (nPosY <= apDC6Layers->nClipBottom) {
+      AUTOMAP_DrawCellTree(pCell->pMore, apDC6Layers);
+    }
 }
 
 // AUTOMAP_DrawMap - Renders all automap cell sprites.
@@ -2663,7 +2523,7 @@ static void __stdcall AUTOMAP_DrawTextCentered(uint8_t byColor, char * szText, i
 }
 
 // 1.14d mac: 0009b88d
-static void __stdcall AUTOMAP_DrawXMarker(int32_t nX, DWORD nColor, int32_t nY) {
+static void __stdcall AUTOMAP_DrawXMarker(int32_t nX, uint8_t nColor, int32_t nY) {
     if (MiniMapType == 1) {
       nX--;
       nY += 5;
@@ -2683,173 +2543,95 @@ static void __stdcall AUTOMAP_DrawXMarker(int32_t nX, DWORD nColor, int32_t nY) 
 // Source: .\\UI\\automap.cpp
 // @sourcefile .\UI\automap.cpp
 static void AUTOMAP_DrawUnitMarker(D2UnitStrc * pUnit) {
-    uint16_t nMyPartyId;
-    uint16_t nUnitPartyId;
-    int nTemp;
-    BOOL eUnitState;
-    uint32_t bHasColor;
-    int32_t nTargetX;
-    int32_t nTargetY;
-    uint16_t* wPortalLabel;
-    D2UnitStrc* pNameUnit;
-    D2UnitStrc* pMyPlayer;
-    D2UnitDataPlayerStrc* pPlayerData;
-    eD2PlayerAnimMode dwTextColor;
-    int nClassId;
-    int xLocation;
-    int yLocation;
-    int nTransformClassId;
-    uint16_t* pUnitTypeOrName;
-    uD2UnitMode uUnitColor;
-    eD2UnitType nUnitTypeOrName;
-    int32_t nUnitTypeOrName2;
+    eD2UnitType eUnitType;
     if (!pUnit) {
-      nUnitTypeOrName = 0x6;
+      eUnitType = UNIT_COUNT;
     } else {
-      nUnitTypeOrName = (eD2UnitType)pUnit->eUnitType;
+      eUnitType = pUnit->eUnitType;
     }
 
-    uUnitColor.ePlayerMode &= -256;
-    if (!(nUnitTypeOrName || (nTemp = UNIT::CUnit::IsActive(pUnit) , !nTemp) || (eUnitState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody) , eUnitState != 0))) {
+    uint8_t nColor = 0;
+    if (eUnitType == UNIT_PLAYER && UNIT::CUnit::IsActive(pUnit) && !D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody)) {
       return;
     }
 
-    bHasColor = AUTOMAP_GetUnitColor(pUnit, (uint8_t*)&uUnitColor.ePlayerMode);
-    if (!bHasColor) {
+    if (!AUTOMAP_GetUnitColor(pUnit, &nColor)) {
       return;
     }
 
-    nTargetX = D2Common::Units::GetScreenX(pUnit);
-    nTargetY = D2Common::Units::GetScreenY(pUnit);
-    xLocation = nTargetX / nAutoMapZoomDivisor - nAutoMapScrollX + 8;
-    nTemp = nTargetY / nAutoMapZoomDivisor - nAutoMapScrollY;
-    yLocation = nTemp - 8;
-    if (!(xLocation >= gnAutomapClipLeft && xLocation <= gnAutomapClipRight && yLocation >= gnAutomapClipTop && yLocation <= gnAutomapClipBottom)) {
+    int nScreenX = D2Common::Units::GetScreenX(pUnit);
+    int nScreenY = D2Common::Units::GetScreenY(pUnit);
+    int nX = nScreenX / nAutoMapZoomDivisor - nAutoMapScrollX + 8;
+    int nY = nScreenY / nAutoMapZoomDivisor - nAutoMapScrollY - 8;
+    if (nX < gnAutomapClipLeft || nX > gnAutomapClipRight || nY < gnAutomapClipTop || nY > gnAutomapClipBottom) {
       return;
     }
 
-    switch (nUnitTypeOrName) {
-      case 0x0:
-        {
-          if (nAutoMapParty || *(uint8_t*)(char*)&uUnitColor.ePlayerMode != nAutoMapColorParty) {
-            AUTOMAP_DrawXMarker(xLocation, uUnitColor.ePlayerMode, yLocation);
-          }
-          if (!AutoMapPartyNames) {
-            return;
-          }
-          if (!nAutoMapParty) {
-            return;
-          }
+    switch (eUnitType) {
+      case UNIT_PLAYER:
+        if (nAutoMapParty || nColor != nAutoMapColorParty) {
+          AUTOMAP_DrawXMarker(nX, nColor, nY);
+        }
 
-          pNameUnit = UNIT::Player::GetPlayerUnit_UI();
-          if (pUnit == pNameUnit) {
-            return;
-          }
-
-          pNameUnit = pUnit;
-          if (*(uint8_t*)(char*)&uUnitColor.ePlayerMode == nAutoMapColorParty) {
-            if (!nAutoMapParty) {
-              return;
+        if (AutoMapPartyNames && nAutoMapParty && pUnit != UNIT::Player::GetPlayerUnit_UI()) {
+          if (nColor == nAutoMapColorParty) {
+            if (nAutoMapParty) {
+              AUTOMAP_DrawTextCentered(2, D2Common::Units::GetPlayerData(pUnit)->szCharName, nX, nY);
             }
-
-            AUTOMAP_DrawTextCentered(2, D2Common::Units::GetPlayerData(pUnit)->szCharName, xLocation, yLocation);
-            return;
+          } else {
+            AUTOMAP_DrawTextCentered(1, D2Common::Units::GetPlayerData(pUnit)->szCharName, nX, nY);
           }
+        }
+        break;
 
+      case UNIT_MONSTER: {
+        AUTOMAP_DrawXMarker(nX, nColor, nY);
+        if (!AutoMapPartyNames) {
           break;
         }
-      default:
-        {
-          return;
+
+        if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), interact)) {
+          int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
+          uint16_t* wszName = UNIT::CUnit::GetName(pUnit);
+          D2Win::Src::D2WinFont::DRAW_text(wszName, nX - D2Win::Src::D2WinFont::DRAW_text0(wszName) / 2, nY - 10, 4, 0);
+          D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
         }
-      case 0x2:
-        {
-          if (AutoMapPartyNames && pUnit && pUnit->nClassId == 0x10b) {
-            nUnitTypeOrName2 = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
-            wPortalLabel = D2Lang::StrTable::strtable::GetLocaleString(0xcf3);
-            dwTextColor = uUnitColor.ePlayerMode & 0xff;
-            eUnitState = 0;
-            nTemp += -0x12;
-            D2Win::Src::D2WinFont::DRAW_text(wPortalLabel, xLocation - D2Win::Src::D2WinFont::DRAW_text0(wPortalLabel) / 2, nTemp, dwTextColor, eUnitState);
-            D2Win::Src::D2WinFont::SetAndReturnLastFont(nUnitTypeOrName2);
-            return;
+
+        if (AutoMapPartyNames && nAutoMapParty) {
+          eD2UnitType eGfxType = D2Common::Units::GetTypeInline(pUnit);
+          int nGfxClass = D2Common::Units::GetClassIdInline(pUnit);
+          int nGfxMode = D2Common::Units::GetAnimModeInline(pUnit);
+          D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eGfxType, &nGfxClass, &nGfxMode, ".\\UI\\automap.cpp", 0xa15);
+          if (eGfxType || !D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25)) {
+            break;
           }
 
-          AUTOMAP_DrawXMarker(xLocation, uUnitColor.ePlayerMode, yLocation);
-          return;
+          D2UnitStrc* pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
+          if (!pOwner || pOwner->eUnitType != UNIT_PLAYER) {
+            break;
+          }
+
+          uint16_t nMyPartyId = UNIT::CUnit::GetPlayerUnitPartyId(UNIT::Player::GetPlayerUnit_UI());
+          if (nMyPartyId != 0xffff && nMyPartyId == (uint16_t)UNIT::CUnit::GetPlayerUnitPartyId(pUnit)) {
+            break;
+          }
+
+          AUTOMAP_DrawTextCentered(1, D2Common::Units::GetPlayerData(pOwner)->szCharName, nX, nY);
         }
-      case 0x1:
-        {
-          AUTOMAP_DrawXMarker(xLocation, uUnitColor.ePlayerMode, yLocation);
-          if (!AutoMapPartyNames) {
-            return;
-          }
-          if (!pUnit) {
-            nClassId = -1;
-          } else {
-            nClassId = pUnit->nClassId;
-          }
+        break;
+      }
 
-          eUnitState = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(nClassId, interact);
-          if (eUnitState) {
-            uUnitColor.ePlayerMode = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
-            pUnitTypeOrName = UNIT::CUnit::GetName(pUnit);
-            eUnitState = 0;
-            nTargetY = 4;
-            nTemp += -0x12;
-            D2Win::Src::D2WinFont::DRAW_text(pUnitTypeOrName, xLocation - D2Win::Src::D2WinFont::DRAW_text0(pUnitTypeOrName) / 2, nTemp, nTargetY, eUnitState);
-            D2Win::Src::D2WinFont::SetAndReturnLastFont(uUnitColor.ePlayerMode);
-          }
-          if (!AutoMapPartyNames) {
-            return;
-          }
-          if (!nAutoMapParty) {
-            return;
-          }
-
-          nUnitTypeOrName = 0x6;
-          if (pUnit) {
-            nUnitTypeOrName = (eD2UnitType)pUnit->eUnitType;
-            nTransformClassId = pUnit->nClassId;
-            uUnitColor = pUnit->eAnimMode;
-          } else {
-            nTransformClassId = -1;
-            uUnitColor.ePlayerMode = Death;
-          }
-
-          D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, (eD2UnitType*)&nUnitTypeOrName, &nTransformClassId, (int*)&uUnitColor.ePlayerMode, ".\\UI\\automap.cpp", 0xa15);
-          if (nUnitTypeOrName) {
-            return;
-          }
-
-          eUnitState = D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25);
-          if (!eUnitState) {
-            return;
-          }
-
-          pNameUnit = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
-          if (!pNameUnit) {
-            return;
-          }
-          if (pNameUnit->eUnitType != UNIT_PLAYER) {
-            return;
-          }
-
-          pMyPlayer = UNIT::Player::GetPlayerUnit_UI();
-          nMyPartyId = UNIT::CUnit::GetPlayerUnitPartyId(pMyPlayer);
-          if (nMyPartyId != 0xffff) {
-            nUnitPartyId = UNIT::CUnit::GetPlayerUnitPartyId(pUnit);
-            if (nMyPartyId == nUnitPartyId) {
-              return;
-            }
-          }
-
-          break;
+      case UNIT_OBJECT:
+        if (AutoMapPartyNames && pUnit && pUnit->nClassId == 0x10b) {
+          int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
+          uint16_t* wszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xcf3);
+          D2Win::Src::D2WinFont::DRAW_text(wszLabel, nX - D2Win::Src::D2WinFont::DRAW_text0(wszLabel) / 2, nY - 10, nColor, 0);
+          D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
+        } else {
+          AUTOMAP_DrawXMarker(nX, nColor, nY);
         }
+        break;
     }
-
-    pPlayerData = D2Common::Units::GetPlayerData(pNameUnit);
-    AUTOMAP_DrawTextCentered(1, pPlayerData->szCharName, xLocation, yLocation);
 }
 
 static void AUTOMAP_DrawPartyMember(D2RosterStrc * pRoster) {
@@ -2976,6 +2758,8 @@ BOOL __stdcall AUTOMAP_GetParty_ForEscMenuItem() {
     return ::D2Client::UI::Automap::AUTOMAP_GetParty();
 }
 
+static void * keep_00457e40 = (0 ? (AUTOMAP_AddCellByCoords(*(int16_t *)0, *(int16_t *)0, *(int16_t *)0, *(D2AutomapCellStrc * * *)0, *(BOOL *)0), (void *)0) : (void *)0);
+static void * keep_00457450 = (0 ? (Unreferenced_00457450(*(int *)0), (void *)0) : (void *)0);
 static void * keep_00457810 = (0 ? (AUTOMAP_SubtractScroll(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::Automap

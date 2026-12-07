@@ -5075,7 +5075,7 @@ BOOL __stdcall SFileDdaBegin(D2MPQFileStrc * hFile, uint32_t dwBufferBytes, uint
 
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileOpenArchive (SFILE.CPP)
-int __stdcall SFileOpenArchive(char * szArchiveName, int * pUserData, uint32_t nFlags, D2ArchiveStrc * * ppArchive) {
+int __stdcall SFileOpenArchive(char * szArchiveName, uint32_t nPriority, uint32_t nFlags, D2ArchiveStrc * * ppArchive) {
     BOOL bIsCdrom;
     HANDLE hFile;
     D2ArchiveStrc* pNewArchive;
@@ -5131,7 +5131,7 @@ int __stdcall SFileOpenArchive(char * szArchiveName, int * pUserData, uint32_t n
         SSTR::SStrCopy(pArchive->szArchivePath, szFullPath, 0x104);
         pArchive->hFile = hFile;
         pArchive->nArchiveType = bIsCdrom ? 3 : 0;
-        pArchive->pMpqFileRecord = (D2MPQFileStrc*)pUserData;
+        pArchive->pMpqFileRecord = (D2MPQFileStrc*)(uintptr_t)nPriority;
         pArchive->nRefCount = 1;
         if (bIsCdrom) {
           pArchive->nArchiveType = 3;
@@ -5161,7 +5161,7 @@ int __stdcall SFileOpenArchive(char * szArchiveName, int * pUserData, uint32_t n
 // @sourcefile .\SOURCE\SFILE.CPP
 // Opens an MPQ that is stored as a file inside another archive.
 // Name from the PowerPC 1.13c Storm traceback table (exported SFileOpenFileAsArchive @1001a4a0).
-int __stdcall SFileOpenFileAsArchive(D2ArchiveStrc * pParentArchive, char * szFileName, int * pUserData, uint32_t nFlags, D2ArchiveStrc * * ppArchive) {
+int __stdcall SFileOpenFileAsArchive(D2ArchiveStrc * pParentArchive, char * szFileName, uint32_t nPriority, uint32_t nFlags, D2ArchiveStrc * * ppArchive) {
     D2MPQFileStrc* hFile;
     if (!SFileOpenFileEx(pParentArchive, szFileName, SFILE_BuildDefaultOpenFlags(), (void**)&hFile)) {
       return 0;
@@ -5175,7 +5175,7 @@ int __stdcall SFileOpenFileAsArchive(D2ArchiveStrc * pParentArchive, char * szFi
       LeaveCriticalSection(&lpCriticalSection_00779068);
       char szDiskPath[MAX_PATH];
       SFILE_CheckFileExistsOnDisk(SFILE_BuildDefaultOpenFlags(), szFileName, szDiskPath);
-      return SFileOpenArchive(szFileName, pUserData, nFlags, ppArchive);
+      return SFileOpenArchive(szFileName, nPriority, nFlags, ppArchive);
     }
 
     if (!(pFile->pBlockEntry->dwFlags & 0x1ff00)) {
@@ -5191,7 +5191,7 @@ int __stdcall SFileOpenFileAsArchive(D2ArchiveStrc * pParentArchive, char * szFi
       pArchive->hFile = pFile->pArchive->hFile;
       pArchive->nArchiveType = pFile->pArchive->nArchiveType;
       pArchive->nFlags = (nFlags >> 2) & 1;
-      pArchive->pMpqFileRecord = (D2MPQFileStrc*)pUserData;
+      pArchive->pMpqFileRecord = (D2MPQFileStrc*)(uintptr_t)nPriority;
       pArchive->nPriority = 0;
       pArchive->nRefCount = 1;
       pArchive->bDontCloseHandle = hFile;

@@ -1264,8 +1264,8 @@ void __stdcall D2GFX_DrawSolidRectAlpha(int32_t nXStart, int32_t nYStart, int32_
     RENDERER_CurrentRenderedFunctions->nfpDrawSolidRectAlpha(nXStart, nYStart, nXEnd, nYEnd, dwColor, (uint8_t)nAlpha);
 }
 
-void __stdcall D2GFX_DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, DWORD nColor, DWORD nAlpha) {
-    RENDERER_CurrentRenderedFunctions->nfpDrawLine(nXStart, nYStart, nXEnd, nYEnd, nColor, (uint8_t)nAlpha);
+void __stdcall D2GFX_DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE nColor, BYTE nAlpha) {
+    RENDERER_CurrentRenderedFunctions->nfpDrawLine(nXStart, nYStart, nXEnd, nYEnd, nColor, nAlpha);
 }
 
 // 1.14d mac: 002b513c
@@ -2558,95 +2558,72 @@ void __fastcall D2GFXHELPER_DrawGroundTileWithPerspectiveLight(D2GroundSubTileSt
 
 // Renders a single ground tile at isometric coordinates with perspective lighting. Checks collision bounds and dispatches to perspective or flat-shaded path based on RenderMode and quality settings.
 BOOL __fastcall fpDrawGroundTile(D2TileLibraryEntryStrc * nTileBlockPtr, int32_t nScreenX, int32_t nScreenY, D2GfxLightExStrc * nLightTablePtr) {
-    uint8_t byLightVal_00;
-    uint8_t* pDst_00;
-    D2GroundSubTileStrc* pSubTile;
-    uint8_t byLightVal;
-    int nScreenX_00;
-    uint32_t nLightIndex;
-    uint32_t uVar5;
-    uint32_t uVar6;
-    int nLightDiff1;
-    int nLightDiff2;
-    int nLightTableIdx;
-    int nScreenY_00;
-    uint32_t nLightTableBase;
-    int32_t aLightCorners[4];
-    uint8_t* pDst;
-    int nSubTileY;
-    bool bFlatShaded;
-    uint8_t* puVar2 = pRenderSurfaceBuffer;
-    int iVar4 = gRenderBufferPitch * nScreenY;
-    BOOL BVar3 = 0;
-    int nSubTileCount = 0;
-    if (nTileBlockPtr->nSubTiles > 0) {
-      int iVar1;
-      nSubTileY = 0;
-      do {
-        pSubTile = &nTileBlockPtr->pSubTiles[nSubTileY];
-        pDst_00 = puVar2 + pSubTile->nOffsetY * gRenderBufferPitch + (int)pSubTile->nOffsetX + nScreenX + iVar4;
-        if (pSubTile->wFormat & 1) {
-          nScreenX_00 = pSubTile->nOffsetX + nScreenX;
-          nScreenY_00 = nScreenY + pSubTile->nOffsetY;
-          if (nScreenY_00 >= D2GFX::gnTileClipZMin && nScreenY_00 < D2GFX::gnTileClipBottom && nScreenX_00 >= D2GFX::gnTileClipXMin && nScreenX_00 < D2GFX::gnTileInnerXMax) {
-            byLightVal_00 = 0;
-            if (gbPerspectiveRenderEnabled) {
-              byLightVal = nLightTablePtr[pSubTile->nSubIdxLo + 9 + (uint32_t)pSubTile->nSubIdxHi * 8].sLight.nIntensity;
-              bFlatShaded = true;
-              byLightVal_00 = byLightVal;
-            } else {
-              iVar1 = (uint32_t)pSubTile->nSubIdxLo + (uint32_t)pSubTile->nSubIdxHi * 8;
-              uVar6 = (uint32_t)nLightTablePtr[iVar1 + 0x12].sLight.nIntensity;
-              uVar5 = (uint32_t)nLightTablePtr[iVar1 + 10].sLight.nIntensity;
-              nLightTableBase = (uint32_t)nLightTablePtr[iVar1 + 0x11].sLight.nIntensity;
-              byLightVal = nLightTablePtr[iVar1 + 9].sLight.nIntensity;
-              nLightIndex = (uint32_t)byLightVal;
-              nLightDiff1 = uVar5 - nLightIndex;
-              if (nLightDiff1 < 0) {
-                nLightDiff1 = -nLightDiff1;
-              }
+    uint8_t* pScreen = gRenderBufferPitch * nScreenY + pRenderSurfaceBuffer + nScreenX;
+    int i;
+    for (i = 0; i < nTileBlockPtr->nSubTiles; i++) {
+      D2GroundSubTileStrc* pSubTile = &nTileBlockPtr->pSubTiles[i];
+      uint8_t* pDst = pSubTile->nOffsetY * gRenderBufferPitch + pSubTile->nOffsetX + pScreen;
+      if (!(pSubTile->wFormat & 1)) {
+        continue;
+      }
 
-              nLightDiff2 = nLightTableBase - nLightIndex;
-              if (nLightDiff2 < 0) {
-                nLightDiff2 = -nLightDiff2;
-              }
+      const int nSubTileX = pSubTile->nOffsetX + nScreenX;
+      const int nSubTileY = nScreenY + pSubTile->nOffsetY;
+      if (nSubTileY < D2GFX::gnTileClipZMin || nSubTileY >= D2GFX::gnTileClipBottom || nSubTileX < D2GFX::gnTileClipXMin || nSubTileX >= D2GFX::gnTileInnerXMax) {
+        continue;
+      }
 
-              nLightTableIdx = uVar6 - uVar5;
-              if (nLightTableIdx < 0) {
-                nLightTableIdx = -nLightTableIdx;
-              }
-              if (D2GFXRenderedData.bLowQuality || nLightTableIdx + nLightDiff2 + nLightDiff1 < 10) {
-                bFlatShaded = true;
-                byLightVal_00 = byLightVal;
-              } else {
-                aLightCorners[0] = (int)(nLightTableBase + nLightTablePtr[iVar1 + 0x10].sLight.nIntensity + nLightIndex + (uint32_t)nLightTablePtr[iVar1 + 8].sLight.nIntensity) >> 2;
-                aLightCorners[2] = (int)(nLightTablePtr[iVar1 + 0x13].sLight.nIntensity + nLightTableBase + (uint32_t)nLightTablePtr[iVar1 + 0xb].sLight.nIntensity + uVar5) >> 2;
-                aLightCorners[1] = (int)((uint32_t)nLightTablePtr[iVar1 + 1].sLight.nIntensity + nLightTablePtr[iVar1 + 2].sLight.nIntensity + uVar5 + nLightIndex) >> 2;
-                aLightCorners[3] = (int)((uint32_t)nLightTablePtr[iVar1 + 0x19].sLight.nIntensity + nLightTablePtr[iVar1 + 0x1a].sLight.nIntensity + uVar6 + nLightTableBase) >> 2;
-                bFlatShaded = false;
-              }
-            }
-            if (nScreenY_00 < D2GFX::gnTileInnerClipZMin || nScreenY_00 >= D2GFX::gnTileClipZMax || nScreenX_00 < D2GFX::gnTileViewportXOffset || nScreenX_00 >= D2GFX::gnTileInnerClipXMax) {
-              if (bFlatShaded) {
-                D2GFXHELPER_DrawGroundTileWithLight(pSubTile, nScreenX_00, nScreenY_00, pDst_00, byLightVal_00);
-              } else {
-                D2GFXHELPER_DrawGroundTileWithPerspectiveLight(pSubTile, nScreenX_00, nScreenY_00, pDst_00, aLightCorners);
-              }
-            } else if (bFlatShaded) {
-              D2GFXHELPER_DrawGroundTileDispatch1(pSubTile, pDst_00, byLightVal_00);
-            } else {
-              D2GFXHELPER_DrawGroundTileDispatch2(pSubTile, pDst_00, aLightCorners);
-            }
-          }
+      int32_t aLightCorners[4];
+      BOOL bFlatShaded = FALSE;
+      uint8_t nLight = 0;
+      if (gbPerspectiveRenderEnabled) {
+        nLight = nLightTablePtr[(pSubTile->nSubIdxHi + 1) * 8 + pSubTile->nSubIdxLo + 1].sLight.nIntensity;
+        bFlatShaded = TRUE;
+      } else {
+        D2GfxLightExStrc* pCell = &nLightTablePtr[pSubTile->nSubIdxHi * 8 + pSubTile->nSubIdxLo];
+        const int nLight22 = pCell[18].sLight.nIntensity;
+        const int nLight21 = pCell[10].sLight.nIntensity;
+        const int nLight12 = pCell[17].sLight.nIntensity;
+        const int nLight11 = pCell[9].sLight.nIntensity;
+        int nDiff1 = nLight21 - nLight11;
+        if (nDiff1 < 0) {
+          nDiff1 = -nDiff1;
         }
 
-        nSubTileY++;
-        BVar3 = nSubTileCount + 1;
-        nSubTileCount = BVar3;
-      } while (BVar3 < nTileBlockPtr->nSubTiles);
+        int nDiff2 = nLight12 - nLight11;
+        if (nDiff2 < 0) {
+          nDiff2 = -nDiff2;
+        }
+
+        int nDiff3 = nLight22 - nLight21;
+        if (nDiff3 < 0) {
+          nDiff3 = -nDiff3;
+        }
+        if (D2GFXRenderedData.bLowQuality || nDiff3 + nDiff2 + nDiff1 < 10) {
+          nLight = nLight11;
+          bFlatShaded = TRUE;
+        } else {
+          aLightCorners[0] = (nLight12 + pCell[16].sLight.nIntensity + nLight11 + pCell[8].sLight.nIntensity) >> 2;
+          aLightCorners[1] = (pCell[1].sLight.nIntensity + pCell[2].sLight.nIntensity + nLight21 + nLight11) >> 2;
+          aLightCorners[2] = (pCell[19].sLight.nIntensity + nLight12 + pCell[11].sLight.nIntensity + nLight21) >> 2;
+          aLightCorners[3] = (pCell[25].sLight.nIntensity + pCell[26].sLight.nIntensity + nLight22 + nLight12) >> 2;
+        }
+      }
+
+      if (nSubTileY >= D2GFX::gnTileInnerClipZMin && nSubTileY < D2GFX::gnTileClipZMax && nSubTileX >= D2GFX::gnTileViewportXOffset && nSubTileX < D2GFX::gnTileInnerClipXMax) {
+        if (bFlatShaded) {
+          D2GFXHELPER_DrawGroundTileDispatch1(pSubTile, pDst, nLight);
+        } else {
+          D2GFXHELPER_DrawGroundTileDispatch2(pSubTile, pDst, aLightCorners);
+        }
+      } else if (bFlatShaded) {
+        D2GFXHELPER_DrawGroundTileWithLight(pSubTile, nSubTileX, nSubTileY, pDst, nLight);
+      } else {
+        D2GFXHELPER_DrawGroundTileWithPerspectiveLight(pSubTile, nSubTileX, nSubTileY, pDst, aLightCorners);
+      }
     }
 
-    return BVar3;
+    return i;
 }
 
 void __stdcall D2GFX_SetupRenderFunctions() {

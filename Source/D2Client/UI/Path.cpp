@@ -313,10 +313,10 @@ void __stdcall DRAW_DrawRoomWallTiles(D2RoomStrc * pRoom) {
       int anX[4];
       int anY[4];
       for (D2RoomCoordListStrc* pRoomCoordList = D2Common::DUNGEON::Dungeon::GetCoordList(pRoom); pRoomCoordList; pRoomCoordList = pRoomCoordList->pNext) {
-        anX[0] = anX[1] = pRoomCoordList->pBox.nPosX;
-        anX[2] = anX[3] = pRoomCoordList->pBox.nWidth;
-        anY[0] = anY[2] = pRoomCoordList->pBox.nPosY;
-        anY[1] = anY[3] = pRoomCoordList->pBox.nHeight;
+        anX[0] = anX[1] = pRoomCoordList->pBox.left;
+        anX[2] = anX[3] = pRoomCoordList->pBox.right;
+        anY[0] = anY[2] = pRoomCoordList->pBox.top;
+        anY[1] = anY[3] = pRoomCoordList->pBox.bottom;
         for (int j = 0; j < 4; ++j) {
           D2Common::Drlg::Transform::CoordsMiniMapToScreen(&anX[j], &anY[j]);
           anX[j] -= MouseXOffset;

@@ -787,11 +787,17 @@ int32_t __stdcall IITEM_GetItemsTxt_dwNormCode(D2UnitStrc * pUnit) {
     }
 }
 
-static int __stdcall ITEMS_AccumulateAffixLevelRequirement(int nMaxLvlReq, D2MagicAffixTxt * pAffixTxt, D2UnitStrc * pPlayer) {
+static inline int __stdcall ITEMS_AccumulateAffixLevelRequirement(int nMaxLvlReq, D2MagicAffixTxt * pAffixTxt, D2UnitStrc * pPlayer) {
     if (pAffixTxt) {
-      uint8_t byLevelReq = pAffixTxt->class_ == 0xff || !pPlayer || (uint32_t)pAffixTxt->class_ != pPlayer->nClassId ? pAffixTxt->levelreq : pAffixTxt->classlevelreq;
-      if (nMaxLvlReq <= (int)(uint32_t)byLevelReq) {
-        nMaxLvlReq = (uint32_t)byLevelReq;
+      int nLevelReq;
+      if (pAffixTxt->class_ != 0xff && pPlayer && pAffixTxt->class_ == pPlayer->nClassId) {
+        nLevelReq = pAffixTxt->classlevelreq;
+      } else {
+        nLevelReq = pAffixTxt->levelreq;
+      }
+
+      if (nMaxLvlReq <= nLevelReq) {
+        nMaxLvlReq = nLevelReq;
       }
     }
 
@@ -2825,272 +2831,132 @@ uint32_t __stdcall ITEM_ValidateAndGetClass(D2UnitStrc * pUnit) {
 // Computes the effective required character level to use an item (pUnit), optionally relative to a player (pUnit2) for class-specific affix requirements. Takes the max over: the item-quality contribution (magic prefix/suffix/automagic, set/unique/crafted lvlReq, rare affix level requirements using classlevelreq when the affix is class-restricted and matches the player class), the base Items.txt level requirement, the requirements of all socketed/contained items (recursive), the reqlevel of any +skill stats on the item (stat 0x6b) and +skilltab stats (stat 0x61, +6 unless the tab matches the player's class), plus the item_levelreq stat bonus. Returns the clamped (>=0) result. __fastcall, recursive over inventory contents.
 // 1.14d mac: 00170f69
 uint32_t __fastcall ITEM_CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    uint16_t wItemVersion;
-    eD2ItemQuality uAffix;
-    D2MagicAffixTxt* pAffixTxt;
-    uint32_t nMaxLvlReqTmp;
-    D2MagicAffixTxt* pPrefixTxt;
-    D2MagicAffixTxt* pSuffixTxt;
-    D2UniqueItemsTxt* pUniqueTxt;
-    D2SetItemsTxt* pSetItemTxt;
-    uint32_t nClassId;
-    D2UnitStrc* pUnit_01;
-    uint32_t nLvlReq;
-    int32_t nSkillOnItemCount;
-    D2SkillsTxt* pSkillTxt;
-    eD2UnitType eUnitType;
-    uint32_t uAffixIdx;
-    int nCandidateLvlReq;
-    int nIdx;
     D2StatStrc anSkillOnItemBuf[64];
-    int nAffixByteOffset;
-    uint8_t bLvlReq;
-    char cCharClass;
-    if (!pUnit || pUnit->eUnitType != UNIT_ITEM || !pUnit->pUnitData.pUnitDataItem) {
-      uAffix = QUALITY_NORMAL;
-    } else {
-      uAffix = pUnit->pUnitData.pUnitDataItem->eQuality;
-    }
-
     int nMaxLvlReq;
+    int nQuality = ITEMS_GetItemQuality(pUnit);
     nMaxLvlReq = 0;
-    switch (uAffix) {
-      case QUALITY_MAGIC:
-        wItemVersion = GetMagicPrefix(pUnit, 0);
-      pPrefixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine((uint32_t)wItemVersion);
-      wItemVersion = GetMagicSuffix(pUnit, 0);
-      pSuffixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine((uint32_t)wItemVersion);
-      wItemVersion = GetAutoMagic(pUnit);
-      pAffixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine((uint32_t)wItemVersion);
-      nIdx = ITEMS_AccumulateAffixLevelRequirement(0, pPrefixTxt, pUnit2);
-      nIdx = ITEMS_AccumulateAffixLevelRequirement(nIdx, pSuffixTxt, pUnit2);
-      nMaxLvlReqTmp = ITEMS_AccumulateAffixLevelRequirement(nIdx, pAffixTxt, pUnit2);
-      break;
-      case QUALITY_RARE:
-        nAffixByteOffset = 0x3e;
-      do {
-        if (!pUnit || pUnit->eUnitType != UNIT_ITEM || !pUnit->pUnitData.pUnitDataItem) {
-          uAffixIdx = 0;
-        } else {
-          uAffixIdx = (uint32_t)*(uint16_t*)((char*)pUnit->pUnitData.pUnitDataItem->wMagicPrefix + nAffixByteOffset - 0x3e);
-        }
-
-        pPrefixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(uAffixIdx);
-        if (!pUnit || pUnit->eUnitType != UNIT_ITEM || !pUnit->pUnitData.pUnitDataItem) {
-          uAffixIdx = 0;
-        } else {
-          uAffixIdx = (uint32_t)*(uint16_t*)((char*)pUnit->pUnitData.pUnitDataItem->wMagicPrefix + nAffixByteOffset - 0x38);
-        }
-
-        pSuffixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(uAffixIdx);
-        if (pPrefixTxt) {
-          if (pPrefixTxt->class_ == 0xff || !pUnit2 || (uint32_t)pPrefixTxt->class_ != pUnit2->nClassId) {
-            bLvlReq = pPrefixTxt->levelreq;
-          } else {
-            bLvlReq = pPrefixTxt->classlevelreq;
-          }
-          if ((uint32_t)nMaxLvlReq <= (uint32_t)bLvlReq) {
-            nMaxLvlReq = (uint32_t)bLvlReq;
-          }
-        }
-        if (pSuffixTxt) {
-          if (pSuffixTxt->class_ == 0xff || !pUnit2 || (uint32_t)pSuffixTxt->class_ != pUnit2->nClassId) {
-            bLvlReq = pSuffixTxt->levelreq;
-          } else {
-            bLvlReq = pSuffixTxt->classlevelreq;
-          }
-          if ((uint32_t)nMaxLvlReq <= (uint32_t)bLvlReq) {
-            nMaxLvlReq = (uint32_t)bLvlReq;
-          }
-        }
-
-        nAffixByteOffset += 2;
-      } while (nAffixByteOffset < 0x44);
-
-      if (!pUnit || pUnit->eUnitType != UNIT_ITEM || !pUnit->pUnitData.pUnitDataItem) {
-        uAffixIdx = 0;
-      } else {
-        uAffixIdx = (uint32_t)(uint16_t)pUnit->pUnitData.pUnitDataItem->wAutoMagic;
+    switch (nQuality) {
+      case QUALITY_MAGIC: {
+        D2MagicAffixTxt* pPrefixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(GetMagicPrefix(pUnit, 0));
+        D2MagicAffixTxt* pSuffixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(GetMagicSuffix(pUnit, 0));
+        D2MagicAffixTxt* pAutoMagicTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(GetAutoMagic(pUnit));
+        nMaxLvlReq = ITEMS_AccumulateAffixLevelRequirement(nMaxLvlReq, pPrefixTxt, pUnit2);
+        nMaxLvlReq = ITEMS_AccumulateAffixLevelRequirement(nMaxLvlReq, pSuffixTxt, pUnit2);
+        nMaxLvlReq = ITEMS_AccumulateAffixLevelRequirement(nMaxLvlReq, pAutoMagicTxt, pUnit2);
+        break;
       }
-
-      pPrefixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(uAffixIdx);
-      if (!pPrefixTxt) {
-        goto apply_common_requirements;
-      }
-      if (pPrefixTxt->class_ == 0xff || !pUnit2 || (uint32_t)pPrefixTxt->class_ != pUnit2->nClassId) {
-        bLvlReq = pPrefixTxt->levelreq;
-      } else {
-        bLvlReq = pPrefixTxt->classlevelreq;
-      }
-
-      nMaxLvlReqTmp = (uint32_t)bLvlReq;
-      if (nMaxLvlReqTmp < (uint32_t)nMaxLvlReq) {
-        goto apply_common_requirements;
-      }
-
-      break;
-      case QUALITY_CRAFTED:
-        nAffixByteOffset = 10;
-      nIdx = 0x3e;
-      do {
-        if (!pUnit || pUnit->eUnitType != UNIT_ITEM || !pUnit->pUnitData.pUnitDataItem) {
-          uAffixIdx = 0;
-        } else {
-          uAffixIdx = (uint32_t)*(uint16_t*)((char*)pUnit->pUnitData.pUnitDataItem->wMagicPrefix + (nIdx - 0x3e));
+      case QUALITY_RARE: {
+        for (int i = 0; i < 3; i++) {
+          D2MagicAffixTxt* pPrefixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(GetMagicPrefix(pUnit, i));
+          D2MagicAffixTxt* pSuffixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(GetMagicSuffix(pUnit, i));
+          nMaxLvlReq = ITEMS_AccumulateAffixLevelRequirement(nMaxLvlReq, pPrefixTxt, pUnit2);
+          nMaxLvlReq = ITEMS_AccumulateAffixLevelRequirement(nMaxLvlReq, pSuffixTxt, pUnit2);
         }
 
-        pPrefixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(uAffixIdx);
-        if (!pUnit || pUnit->eUnitType != UNIT_ITEM || !pUnit->pUnitData.pUnitDataItem) {
-          uAffixIdx = 0;
-        } else {
-          uAffixIdx = (uint32_t)*(uint16_t*)((char*)pUnit->pUnitData.pUnitDataItem->wMagicPrefix + (nIdx - 0x38));
-        }
-
-        pSuffixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(uAffixIdx);
-        if (pPrefixTxt) {
-          if (pPrefixTxt->class_ == 0xff || !pUnit2 || (uint32_t)pPrefixTxt->class_ != pUnit2->nClassId) {
-            bLvlReq = pPrefixTxt->levelreq;
-          } else {
-            bLvlReq = pPrefixTxt->classlevelreq;
+        D2MagicAffixTxt* pAutoMagicTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(GetAutoMagic(pUnit));
+        nMaxLvlReq = ITEMS_AccumulateAffixLevelRequirement(nMaxLvlReq, pAutoMagicTxt, pUnit2);
+        break;
+      }
+      case QUALITY_CRAFTED: {
+        int nCraftBonus = 10;
+        for (int i = 0; i < 3; i++) {
+          D2MagicAffixTxt* pPrefixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(GetMagicPrefix(pUnit, i));
+          D2MagicAffixTxt* pSuffixTxt = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(GetMagicSuffix(pUnit, i));
+          nMaxLvlReq = ITEMS_AccumulateAffixLevelRequirement(nMaxLvlReq, pPrefixTxt, pUnit2);
+          nMaxLvlReq = ITEMS_AccumulateAffixLevelRequirement(nMaxLvlReq, pSuffixTxt, pUnit2);
+          if (pPrefixTxt) {
+            nCraftBonus += 3;
           }
-          if ((uint32_t)nMaxLvlReq <= (uint32_t)bLvlReq) {
-            nMaxLvlReq = (uint32_t)bLvlReq;
+          if (pSuffixTxt) {
+            nCraftBonus += 3;
           }
         }
-        if (pSuffixTxt) {
-          if (pSuffixTxt->class_ == 0xff || !pUnit2 || (uint32_t)pSuffixTxt->class_ != pUnit2->nClassId) {
-            bLvlReq = pSuffixTxt->levelreq;
-          } else {
-            bLvlReq = pSuffixTxt->classlevelreq;
-          }
-          if ((uint32_t)nMaxLvlReq <= (uint32_t)bLvlReq) {
-            nMaxLvlReq = (uint32_t)bLvlReq;
-          }
-        }
-        if (pPrefixTxt) {
-          nAffixByteOffset += 3;
-        }
-        if (pSuffixTxt) {
-          nAffixByteOffset += 3;
-        }
 
-        nIdx += 2;
-      } while (nIdx < 0x44);
-
-      nMaxLvlReq += nAffixByteOffset;
-      nSkillOnItemCount = DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(0);
-      nMaxLvlReqTmp = nSkillOnItemCount - 1;
-      if (nMaxLvlReq <= (int)nMaxLvlReqTmp) {
-        goto apply_common_requirements;
+        nMaxLvlReq += nCraftBonus;
+        int nMaxLevel = DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(0) - 1;
+        if (nMaxLvlReq > nMaxLevel) {
+          nMaxLvlReq = nMaxLevel;
+        }
+        break;
       }
-
-      break;
-      default:
-        goto apply_common_requirements;
       case QUALITY_UNIQUE:
-        nIdx = ITEM_GetItemData_nFileIndex(pUnit);
-      if (nIdx < 0) {
-        goto apply_common_requirements;
-      }
-
-      nIdx = ITEM_GetItemData_nFileIndex(pUnit);
-      pUniqueTxt = DATATBLS::ItemTbls::INV_GetUniqueItemsTxtLine(nIdx);
-      if (!pUniqueTxt) {
-        goto apply_common_requirements;
-      }
-      if (!pUnit2) {
-        nMaxLvlReqTmp = (uint32_t)pUniqueTxt->lvlReq;
-      } else {
-        nClassId = Units::CheckFlagWithMask(pUnit2, 0x2000000);
-        if (!nClassId) {
-          wItemVersion = ITEM_GetItemData_wItemVersion(pUnit);
-          if (wItemVersion < 1) {
-            goto apply_common_requirements;
+        if (ITEM_GetItemData_nFileIndex(pUnit) >= 0) {
+          D2UniqueItemsTxt* pUniqueTxt = DATATBLS::ItemTbls::INV_GetUniqueItemsTxtLine(ITEM_GetItemData_nFileIndex(pUnit));
+          if (pUniqueTxt) {
+            if (!pUnit2 || Units::CheckFlagWithMask(pUnit2, 0x2000000) || ITEM_GetItemData_wItemVersion(pUnit) >= 1) {
+              int nLvlReq = pUniqueTxt->lvlReq;
+              if (nLvlReq >= 0) {
+                nMaxLvlReq = nLvlReq;
+              }
+            }
           }
         }
-
-        nMaxLvlReqTmp = (uint32_t)pUniqueTxt->lvlReq;
+        break;
+      case QUALITY_SET: {
+        D2SetItemsTxt* pSetItemTxt = DATATBLS::ItemTbls::GetSetItemsLine(ITEM_GetItemData_nFileIndex(pUnit));
+        if (pSetItemTxt) {
+          int nLvlReq = pSetItemTxt->lvlReq;
+          if (nLvlReq >= 0) {
+            nMaxLvlReq = nLvlReq;
+          }
+        }
+        break;
       }
-
-      use_lvlreq_if_valid:
-      if ((int)nMaxLvlReqTmp < 0) {
-        goto apply_common_requirements;
-      }
-      break;
-      case QUALITY_SET:
-        nIdx = ITEM_GetItemData_nFileIndex(pUnit);
-      pSetItemTxt = DATATBLS::ItemTbls::GetSetItemsLine(nIdx);
-      if (!pSetItemTxt) {
-        goto apply_common_requirements;
-      }
-
-      nMaxLvlReqTmp = (uint32_t)pSetItemTxt->lvlReq;
-      goto use_lvlreq_if_valid;
     }
 
-    nMaxLvlReq = nMaxLvlReqTmp;
-    apply_common_requirements:
-    if (!pUnit) {
-      nClassId = -1;
-    } else {
-      nClassId = pUnit->nClassId;
+    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(!pUnit ? -1 : pUnit->nClassId);
+    if (pItemsTxt && (int)pItemsTxt->bLevelReq > nMaxLvlReq) {
+      nMaxLvlReq = pItemsTxt->bLevelReq;
     }
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-    if (pItemsTxt && (int)(uint32_t)(uint8_t)pItemsTxt->bLevelReq > nMaxLvlReq) {
-      nMaxLvlReq = (uint32_t)(uint8_t)pItemsTxt->bLevelReq;
-    }
+
     if (pUnit->pInventory) {
-      D2UnitStrc* pUnit_00;
-      pUnit_00 = INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory);
-      while (true) {
-        if (!pUnit_00) {
+      for (D2UnitStrc* pItem = INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory); pItem; pItem = INVENTORY::Inventory::INVENTORY_GetNextItem(pItem)) {
+        D2UnitStrc* pSocketed = INVENTORY::Inventory::GetCarriedItem(pItem);
+        if (!pSocketed) {
           break;
         }
 
-        pUnit_01 = INVENTORY::Inventory::GetCarriedItem(pUnit_00);
-        if (!pUnit_01) {
-          break;
+        int nSocketedLvlReq = ITEM_CalcRequiredLevel(pSocketed, pUnit2);
+        if (nMaxLvlReq <= nSocketedLvlReq) {
+          nMaxLvlReq = nSocketedLvlReq;
         }
-
-        nLvlReq = ITEM_CalcRequiredLevel(pUnit_01, pUnit2);
-        if (nMaxLvlReq <= (int)nLvlReq) {
-          nMaxLvlReq = nLvlReq;
-        }
-
-        pUnit_00 = INVENTORY::Inventory::INVENTORY_GetNextItem(pUnit_00);
       }
     }
 
-    nSkillOnItemCount = Stats::StatsEx::STATLIST_GetItemStatBonusValues(pUnit, 0x6b, anSkillOnItemBuf, 0x40);
-    for (nIdx = 0; nIdx < nSkillOnItemCount; nIdx++) {
-      uAffixIdx = (uint32_t)(uint16_t)anSkillOnItemBuf[nIdx].uKey.sKey.wSubIndex;
-      D2SkillsTxt* pSkillsTxt = (int)uAffixIdx < sgptDataTable->nTxtSkillsCount ? sgptDataTable->pTxtSkills + uAffixIdx : nullptr;
+    int nCount = Stats::StatsEx::STATLIST_GetItemStatBonusValues(pUnit, 0x6b, anSkillOnItemBuf, 0x40);
+    for (int i = 0; i < nCount; i++) {
+      int nSkillId = anSkillOnItemBuf[i].uKey.sKey.wSubIndex;
+      D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < sgptDataTable->nTxtSkillsCount ? sgptDataTable->pTxtSkills + nSkillId : nullptr;
+      if (pSkillsTxt && pSkillsTxt->reqlevel > nMaxLvlReq) {
+        nMaxLvlReq = pSkillsTxt->reqlevel;
+      }
+    }
+
+    nCount = Stats::StatsEx::STATLIST_GetItemStatBonusValues(pUnit, 0x61, anSkillOnItemBuf, 0x40);
+    for (int i = 0; i < nCount; i++) {
+      int nSkillId = anSkillOnItemBuf[i].uKey.sKey.wSubIndex;
+      D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < sgptDataTable->nTxtSkillsCount ? sgptDataTable->pTxtSkills + nSkillId : nullptr;
       if (pSkillsTxt) {
-        nCandidateLvlReq = (int)pSkillsTxt->reqlevel;
-        if (nCandidateLvlReq > nMaxLvlReq) {
-          nMaxLvlReq = nCandidateLvlReq;
-        }
-      }
-    }
-
-    nSkillOnItemCount = Stats::StatsEx::STATLIST_GetItemStatBonusValues(pUnit, 0x61, anSkillOnItemBuf, 0x40);
-    for (nAffixByteOffset = 0; nAffixByteOffset < nSkillOnItemCount; nAffixByteOffset++) {
-      uAffixIdx = (uint32_t)(uint16_t)anSkillOnItemBuf[nAffixByteOffset].uKey.sKey.wSubIndex;
-      pSkillTxt = (int)uAffixIdx < sgptDataTable->nTxtSkillsCount ? sgptDataTable->pTxtSkills + uAffixIdx : nullptr;
-      if (pSkillTxt) {
-        if (!pUnit2 || (eUnitType = Units::GetType(pUnit2) , eUnitType != UNIT_PLAYER) || (cCharClass = pSkillTxt->charclass , cCharClass < '\0' || cCharClass >= 7 || (uAffixIdx = Units::GetClassId(pUnit2) , (uint8_t)uAffixIdx != (int)cCharClass))) {
-          nClassId = (int)pSkillTxt->reqlevel + 6;
+        int nSkillLvlReq;
+        char cCharClass;
+        if (pUnit2 && Units::GetType(pUnit2) == UNIT_PLAYER && (cCharClass = pSkillsTxt->charclass) >= 0) {
+          if (cCharClass < 7 && (uint8_t)Units::GetClassId(pUnit2) == cCharClass) {
+            nSkillLvlReq = pSkillsTxt->reqlevel;
+          } else {
+            nSkillLvlReq = pSkillsTxt->reqlevel + 6;
+          }
         } else {
-          nClassId = (uint32_t)pSkillTxt->reqlevel;
+          nSkillLvlReq = pSkillsTxt->reqlevel + 6;
         }
-        if ((int)nClassId > nMaxLvlReq) {
-          nMaxLvlReq = nClassId;
+
+        if (nSkillLvlReq > nMaxLvlReq) {
+          nMaxLvlReq = nSkillLvlReq;
         }
       }
     }
 
-    nIdx = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_levelreq, 0);
-    return nMaxLvlReq + nIdx <= 0 ? 0 : nMaxLvlReq + nIdx;
+    nMaxLvlReq += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_levelreq, 0);
+    return nMaxLvlReq > 0 ? nMaxLvlReq : 0;
 }
 
 // 1.14d mac: 00170d2f

@@ -2343,15 +2343,6 @@ static void LAUNCHER_GetDifficultyNameStringId(int32_t nDifficulty, uint16_t * w
 }
 
 void __stdcall UIMENU_CantTestItBeacuseItCrash() {
-    uint16_t wDifficultyStrId;
-    int nDifficultyDone;
-    uint32_t nCopyCount;
-    char* pszCopyCur;
-    uint16_t wszClassName[100];
-    D2UiLevelLineTextStrc sLevelLineText;
-    uint16_t wszLevelStr[10];
-    uint32_t nCopyBytes;
-    char cCur;
     gpLobbyForm0.pLobbyForm0 = 0;
     gpLobbyForm0.pLobbyForm1 = 0;
     gpLobbyForm0.pLobbyForm2 = 0;
@@ -2378,114 +2369,62 @@ void __stdcall UIMENU_CantTestItBeacuseItCrash() {
     gpLobbyForm0.pCtlLobbyLadderMode = (::D2WinSmack*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x10);
     D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyChannelButton->sControl, 0);
     FORMS_PredefinedFormStrc* pFormDef = OOGUtilities::gaPredefinedForms_b + 0x11;
-    D2ControlStrc** ppCtlSlot = gpCtlLobbyChat;
-    do {
-      D2ControlStrc* pCtl;
-      pCtl = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(pFormDef);
-      *ppCtlSlot = pCtl;
-      ppCtlSlot++;
+    for (int i = 0; i < 2; i++) {
+      gpCtlLobbyChat[i] = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(pFormDef);
       pFormDef++;
-    } while ((intptr_t)ppCtlSlot <= (intptr_t)&gpCtlLobbyChat[1]);
+    }
 
     gpCtlConfirmDialog = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x13);
-    for (nDifficultyDone = 0; nDifficultyDone < (int)_countof(wszClassName); nDifficultyDone++) {
-      wszClassName[nDifficultyDone] = L'\0';
+    uint16_t wszClassName[100];
+    for (int i = 0; i < 100; i++) {
+      wszClassName[i] = 0;
+    }
+    char szText[100];
+    szText[0] = '\0';
+    char* szTitle = D2Win::Src::D2WinSmack::D2COMP_GetTitleFromProgress(OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerClassID, OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus >> 8 & 0x1f, OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore, OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion);
+    if (szTitle) {
+      strcat(szText, szTitle);
     }
 
-    sLevelLineText.szNameAndTitle[0] = '\0';
-    eD2PlayerStatus ePlayerStatus = OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus;
-    char* pszTitlePrefix = D2Win::Src::D2WinSmack::D2COMP_GetTitleFromProgress((uint32_t)OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerClassID, ePlayerStatus >> 8 & 0x1f, ePlayerStatus & 4, ePlayerStatus & 0x20);
-    char* pszDst = pszTitlePrefix;
-    if (pszTitlePrefix) {
-      pszDst = pszDst + strlen(pszDst) + 1;
-      nCopyBytes = (uint32_t)((intptr_t)pszDst - (intptr_t)pszTitlePrefix);
-      pszDst = (char*)((char*)sLevelLineText.wszLevelLine + 199);
-      do {
-        pszCopyCur = pszDst + 1;
-        pszDst++;
-      } while (*pszCopyCur != '\0');
-
-      for (nCopyCount = nCopyBytes >> 2; nCopyCount; nCopyCount--) {
-        *(uint32_t*)pszDst = *(uint32_t*)pszTitlePrefix;
-        pszTitlePrefix += 4;
-        pszDst += 4;
-      }
-
-      for (nCopyCount = nCopyBytes & 3; nCopyCount; nCopyCount--) {
-        *pszDst = *pszTitlePrefix;
-        pszTitlePrefix++;
-        pszDst++;
-      }
+    strcat(szText, OOGUtilities::D2IniData_multiplayer->szNAME);
+    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpCtlConfirmDialog, szText, OOGUtilities::D2IniData_multiplayer->neD2PlayerStatus >> 2 & 1);
+    LAUNCHER_GetDifficultyNameStringId(OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerClassID, wszClassName);
+    uint16_t wszLevelLine[100];
+    for (int i = 0; i < 100; i++) {
+      wszLevelLine[i] = 0;
     }
-
-    pszDst = OOGUtilities::D2IniData_multiplayer->szNAME;
-    strcat(sLevelLineText.szNameAndTitle, pszDst);
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpCtlConfirmDialog, sLevelLineText.szNameAndTitle, (uint8_t)(char)OOGUtilities::D2IniData_multiplayer->neD2PlayerStatus >> 2 & 1);
-    LAUNCHER_GetDifficultyNameStringId((uint32_t)OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerClassID, wszClassName);
-    D2UiLevelLineTextStrc* pDVar1 = &sLevelLineText;
-    for (nDifficultyDone = 0x32; nDifficultyDone; nDifficultyDone--) {
-      pDVar1->wszLevelLine[0] = L'\0';
-      pDVar1->wszLevelLine[1] = L'\0';
-      pDVar1 = (D2UiLevelLineTextStrc*)(pDVar1->wszLevelLine + 2);
+    uint16_t wszLevel[10];
+    for (int i = 0; i < 10; i++) {
+      wszLevel[i] = 0;
     }
-
-    wszLevelStr[0] = L'\0';
-    wszLevelStr[1] = L'\0';
-    wszLevelStr[2] = L'\0';
-    wszLevelStr[3] = L'\0';
-    wszLevelStr[4] = L'\0';
-    wszLevelStr[5] = L'\0';
-    wszLevelStr[6] = L'\0';
-    wszLevelStr[7] = L'\0';
-    wszLevelStr[8] = L'\0';
-    wszLevelStr[9] = L'\0';
-    uint32_t nCharLevel = (uint32_t)OOGUtilities::D2IniData_multiplayer->padding_0x35F[0x62];
-    if (!OOGUtilities::D2IniData_multiplayer->padding_0x35F[0x62]) {
-      nCharLevel = 1;
-    }
-
-    sprintf(sLevelLineText.szNameAndTitle, " %d ", nCharLevel);
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszLevelStr, sLevelLineText.szNameAndTitle, 9);
-    uint16_t* pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xfd9);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(sLevelLineText.wszLevelLine, pwszLocaleStr);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(sLevelLineText.wszLevelLine, wszLevelStr);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(sLevelLineText.wszLevelLine, wszClassName);
-    D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, sLevelLineText.wszLevelLine, 0, false, 0);
+    uint8_t nLevel = OOGUtilities::D2IniData_multiplayer->padding_0x35F[0x62];
+    sprintf(szText, " %d ", nLevel ? nLevel : 1);
+    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszLevel, szText, 9);
+    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLevelLine, D2Lang::StrTable::strtable::GetLocaleString(0xfd9));
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszLevelLine, wszLevel);
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszLevelLine, wszClassName);
+    D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, wszLevelLine, 0, false, 0);
     /* Last Difficulty Setting Completed: */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0x2b74), 0, false, 0);
-    nDifficultyDone = (int)((OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus >> 8 & 0x1f) / (int)((OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & 0x20 | 0x80) >> 5));
-    int nVertAlign = 0;
-    bool bCentered = false;
-    int32_t dwTextColor = 0;
-    switch (nDifficultyDone) {
+    const eD2PlayerStatus eStatus = OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus;
+    switch ((eStatus >> 8 & 0x1f) / (eStatus & PLAYERSTATUS_Expansion ? 5 : 4)) {
       case 0:
-        {
-          /* None */ wDifficultyStrId = 0x2b75;
-          break;
-        }
+        /* None */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0x2b75), 0, false, 0);
+        break;
       case 1:
-        {
-          /* Normal */ wDifficultyStrId = 0x1424;
-          break;
-        }
+        /* Normal */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0x1424), 0, false, 0);
+        break;
       case 2:
-        {
-          /* Nightmare */ wDifficultyStrId = 0x1423;
-          break;
-        }
+        /* Nightmare */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0x1423), 0, false, 0);
+        break;
       default:
-        {
-          /* Hell */ wDifficultyStrId = 0x1422;
-        }
+        /* Hell */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0x1422), 0, false, 0);
+        break;
     }
 
-    pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(wDifficultyStrId);
-    D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, pwszLocaleStr, dwTextColor, bCentered, nVertAlign);
     BattleNetNews = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x17);
-    if (!BattleNetNews) {
-      return;
+    if (BattleNetNews) {
+      /* Battle.net News Updates */ D2Win::Src::D2WinTextBox::SetText(BattleNetNews, D2Lang::StrTable::strtable::GetLocaleString(0x2b73), 3, false, 0);
     }
-
-    /* Battle.net News Updates */ D2Win::Src::D2WinTextBox::SetText(BattleNetNews, D2Lang::StrTable::strtable::GetLocaleString(0x2b73), 3, false, 0);
 }
 
 // 1.14d mac: 002d0bf4
