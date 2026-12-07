@@ -374,146 +374,80 @@ static D2ClientSoundChannelStrc * __stdcall SOUND_FindAvailableChannel(D2SoundCh
 
 // Recomputes and re-applies a positional sound channel's mixing state (__fastcall, ECX=pSoundChannel). Reads the channel's sound descriptor (pSoundChannel[2]) and its sounds.txt line; halts via Fog::ErrorManager if descriptor is null. Computes effective volume by chaining music/master volume, per-channel left/right multipliers (skipping certain reserved sound-id ranges and Solo lines), and positional bias from the mixer. If the new volume and the descriptor's 3D position (offsets 0xC/0x10/0x14/0x20) match the channel's cached copy (pSoundChannel[3..7]) it returns 0 early (no change); otherwise distance-attenuates volume via falloff min/max, calls SOUNDSMP_CalculateVolumeAndPan/SetPan/Set3DPosition/SetEaxObstruction/SetVolume, caches the new pos+volume into the channel, and returns the descriptor pointer. Side-effects: drives the underlying audio mixer sample.
 void __fastcall SOUND_UpdateChannelParams(D2ClientSoundChannelStrc * pSoundChannel) {
-    int nMixerMode;
-    int32_t nTmpCalc;
-    uint32_t nBytesRemaining;
-    uint32_t* pByteA;
-    uint32_t* pByteB;
-    D2FloatIntUnion uFalloffMaxPan;
-    D2FloatIntUnion uFalloffMinVolume;
-    SOUND_UpdateChannelParams_Slotm14 uSlot14;
-    SOUND_UpdateChannelParams_Slotm0c uSlot0c;
-    D2SoundChannelStrc* pActiveSound;
-    pActiveSound = pSoundChannel->pActiveSound;
-    D2ClientSoundChannelStrc* pChannelEntry;
-    pChannelEntry = pSoundChannel;
-    D2SoundChannelStrc* nSoundDescSaved;
-    nSoundDescSaved = pActiveSound;
-    if (!pActiveSound) {
+    if (!pSoundChannel->pActiveSound) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e7);
       exit(-1);
     }
 
-    uSlot14.pLife0 = D2Client::Sound::SoundHdr::TXT_sounds_GetLineBySoundId(pActiveSound->nSoundId);
-    uFalloffMinVolume.fValue = D2Client::Sound::SoundHdr::SOUNDHDR_GetFalloffMin(pActiveSound->nSoundId);
-    uFalloffMaxPan.fValue = D2Client::Sound::SoundHdr::SOUNDHDR_GetFalloffMax(pActiveSound->nSoundId);
-    int nVolume;
-    nVolume = pActiveSound->nPriority;
-    if (uSlot14.pLife0->Music_Vol) {
-      nMixerMode = D2Sound::Src::D2SoundFast::SOUND_GetMusicVolume();
-      nVolume = nMixerMode * nVolume / 100;
+    D2SoundChannelStrc* pActiveSound = pSoundChannel->pActiveSound;
+    D2SoundsTxt* pSoundsTxt = D2Client::Sound::SoundHdr::TXT_sounds_GetLineBySoundId(pActiveSound->nSoundId);
+    float fFalloffMin = D2Client::Sound::SoundHdr::SOUNDHDR_GetFalloffMin(pActiveSound->nSoundId);
+    float fFalloffMax = D2Client::Sound::SoundHdr::SOUNDHDR_GetFalloffMax(pActiveSound->nSoundId);
+    int nVolume = pActiveSound->nPriority;
+    if (pSoundsTxt->Music_Vol) {
+      nVolume = D2Sound::Src::D2SoundFast::SOUND_GetMusicVolume() * nVolume / 100;
     }
 
-    nMixerMode = D2Sound::Src::D2SoundFast::SOUND_GetMasterVolume();
-    uSlot0c.nVolume = nMixerMode * nVolume / 100;
+    nVolume = D2Sound::Src::D2SoundFast::SOUND_GetMasterVolume() * nVolume / 100;
     if (D2Client::Sound::nSoundVolumeLeftChannel != 100) {
-      nVolume = pActiveSound->nSoundId;
-      if ((nVolume < 0x1231 || nVolume > 0x125a) && (nVolume < 0x34 || nVolume > 0x47) && (nVolume < 1 || nVolume > 0xf)) {
-        uSlot0c.nVolume = D2Client::Sound::nSoundVolumeLeftChannel * uSlot0c.nVolume / 100;
+      if (!(pActiveSound->nSoundId >= 0x1231 && pActiveSound->nSoundId <= 0x125a) && !(pActiveSound->nSoundId >= 0x34 && pActiveSound->nSoundId <= 0x47) && !(pActiveSound->nSoundId >= 1 && pActiveSound->nSoundId <= 0xf)) {
+        nVolume = D2Client::Sound::nSoundVolumeLeftChannel * nVolume / 100;
       }
     }
-    if (D2Client::Sound::nSoundVolumeRightChannel != 100 && !uSlot14.pLife0->Solo) {
-      uSlot0c.nVolume = D2Client::Sound::nSoundVolumeRightChannel * uSlot0c.nVolume / 100;
+
+    if (D2Client::Sound::nSoundVolumeRightChannel != 100 && !pSoundsTxt->Solo) {
+      nVolume = D2Client::Sound::nSoundVolumeRightChannel * nVolume / 100;
     }
 
-    int nCurVolume;
-    nCurVolume = uSlot0c.nVolume;
     if (pAudioMixerInterface) {
-      nTmpCalc = D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer();
-      if (nTmpCalc == 1 || nTmpCalc == 2) {
-        nVolume = D2Sound::Src::D2SoundFast::SOUND_GetPositionalBias();
-        if (nVolume != 0x32) {
-          nVolume = D2Sound::Src::D2SoundFast::SOUND_GetPositionalBias();
-          nVolume = (nVolume * 2 - 100) / 3;
-          if (pSoundChannel->pSoundSmp && nVolume > 0) {
-            nCurVolume = (0xff - nVolume * 0xff / 0x32) * nCurVolume / 0xff;
-            pActiveSound = nSoundDescSaved;
-            uSlot0c.nVolume = nCurVolume;
-          }
-          if (pSoundChannel->nChannelType & 2 && nVolume < 0) {
-            nCurVolume = (nVolume * 0xff / 0x32 + 0xff) * nCurVolume / 0xff;
-            uSlot0c.nVolume = nCurVolume;
-          }
+      int nMixer = D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer();
+      if ((nMixer == 1 || nMixer == 2) && D2Sound::Src::D2SoundFast::SOUND_GetPositionalBias() != 50) {
+        int nBias = (D2Sound::Src::D2SoundFast::SOUND_GetPositionalBias() * 2 - 100) / 3;
+        if (pSoundChannel->pSoundSmp && nBias > 0) {
+          nVolume = (0xff - nBias * 0xff / 50) * nVolume / 0xff;
+        }
+
+        if (pSoundChannel->nChannelType & 2 && nBias < 0) {
+          nVolume = (nBias * 0xff / 50 + 0xff) * nVolume / 0xff;
         }
       }
     }
-    if (!(nCurVolume != pSoundChannel->nLastVolume || pSoundChannel->dwLastEaxObstruction != pActiveSound->fUnitDistance)) {
-      nBytesRemaining = 0xc;
-      pByteA = (uint32_t*)&pSoundChannel->dwLastPosX;
-      pByteB = (uint32_t*)&pActiveSound->fPosX;
-      do {
-        if (*pByteB != *pByteA) {
-          goto compare_mismatched_bytes;
-        }
 
-        nBytesRemaining -= 4;
-        pByteA++;
-        pByteB++;
-      } while (nBytesRemaining >= 4);
-
-      if (!nBytesRemaining) {
-        position_unchanged:
-        nMixerMode = 0;
-      } else {
-        compare_mismatched_bytes:
-        nVolume = (uint32_t)(uint8_t)*pByteB - (uint32_t)(uint8_t)*pByteA;
-        pSoundChannel = pChannelEntry;
-        if (!nVolume) {
-          if (nBytesRemaining == 1) {
-            goto position_unchanged;
-          }
-
-          nVolume = (uint32_t)*(uint8_t*)((char*)pByteB + 1) - (uint32_t)*(uint8_t*)((char*)pByteA + 1);
-          if (!nVolume) {
-            if (nBytesRemaining == 2) {
-              goto position_unchanged;
-            }
-
-            nVolume = (uint32_t)*(uint8_t*)((char*)pByteB + 2) - (uint32_t)*(uint8_t*)((char*)pByteA + 2);
-            if (!nVolume && (nBytesRemaining == 3 || (nVolume = (uint32_t)*(uint8_t*)((char*)pByteB + 3) - (uint32_t)*(uint8_t*)((char*)pByteA + 3) , !nVolume))) {
-              goto position_unchanged;
-            }
-          }
-        }
-
-        nMixerMode = 1;
-        if (nVolume <= 0) {
-          nMixerMode = -1;
-        }
-      }
-      if (!nMixerMode) {
-        return;
-      }
+    if (nVolume == pSoundChannel->nLastVolume && pActiveSound->fUnitDistance == pSoundChannel->dwLastEaxObstruction && !memcmp(&pActiveSound->fPosX, &pSoundChannel->dwLastPosX, 3 * sizeof(float))) {
+      return;
     }
 
-    float fVar1 = _Utils::CalculateHypotenuse(nSoundDescSaved->fPosX, nSoundDescSaved->fPosY);
-    nVolume = nCurVolume;
-    if (uFalloffMinVolume.fValue < fVar1) {
-      fVar1 = uFalloffMaxPan.fValue - fVar1;
-      uFalloffMaxPan.fValue -= uFalloffMinVolume.fValue;
-      nVolume = (int)(fVar1 * (float)uSlot0c.nVolume / uFalloffMaxPan.fValue);
+    int nFinalVolume = nVolume;
+    float fDistance = _Utils::CalculateHypotenuse(pActiveSound->fPosX, pActiveSound->fPosY);
+    if (fDistance > fFalloffMin) {
+      float fNumerator = fFalloffMax - fDistance;
+      float fDenominator = fFalloffMax - fFalloffMin;
+      nFinalVolume = (int)(fNumerator * nVolume / fDenominator);
     }
 
-    nVolume = (int)((uint32_t)uSlot14.pLife0->Volume * nVolume) / 0xff;
-    uSlot0c.fPosX = nSoundDescSaved->fPosX * 0.003125;
-    pChannelEntry = (D2ClientSoundChannelStrc*)d2_bits_of(nSoundDescSaved->fPosY * 0.003125);
-    uSlot14.fPosZ = nSoundDescSaved->fPosZ * 0.003125;
+    nFinalVolume = pSoundsTxt->Volume * nFinalVolume / 0xff;
+    float fX = pActiveSound->fPosX * 0.003125;
+    float fY = pActiveSound->fPosY * 0.003125;
+    float fZ = pActiveSound->fPosZ * 0.003125;
     if (!pSoundChannel->nChannelType) {
-      D2Sound::Src::D2SoundSmp::SOUNDSMP_CalculateVolumeAndPan((uint32_t*)&uFalloffMinVolume.nValue, (uint32_t*)&uFalloffMaxPan.nValue, uSlot0c.fPosX, (float)d2_bits_to_float(pChannelEntry), uSlot14.fPosZ);
-      D2Sound::Src::D2SoundSmp::SOUNDSMP_SetPan(pSoundChannel->pSoundSmp, uFalloffMaxPan.nValue);
-      nVolume = uFalloffMinVolume.nValue * nVolume / 0xff;
-    }
-    if (pSoundChannel->nChannelType & 2) {
-      D2Sound::Src::D2SoundSmp::SOUNDSMP_Set3DPosition(pSoundChannel->pSoundSmp, uSlot0c.fPosX, (float)d2_bits_to_float(pChannelEntry), uSlot14.fPosZ);
+      int nPanVolume;
+      uint32_t nPan;
+      D2Sound::Src::D2SoundSmp::SOUNDSMP_CalculateVolumeAndPan((uint32_t*)&nPanVolume, &nPan, fX, fY, fZ);
+      D2Sound::Src::D2SoundSmp::SOUNDSMP_SetPan(pSoundChannel->pSoundSmp, nPan);
+      nFinalVolume = nPanVolume * nFinalVolume / 0xff;
     }
 
-    D2Sound::Src::D2SoundSmp::SOUNDSMP_SetEaxObstruction(pSoundChannel->pSoundSmp, nSoundDescSaved->fUnitDistance);
-    D2Sound::Src::D2SoundSmp::SOUNDSMP_SetVolume(pSoundChannel->pSoundSmp, nVolume);
-    pSoundChannel->dwLastPosX = nSoundDescSaved->fPosX;
-    pSoundChannel->dwLastPosY = nSoundDescSaved->fPosY;
-    pSoundChannel->dwLastPosZ = nSoundDescSaved->fPosZ;
-    pSoundChannel->nLastVolume = nCurVolume;
-    pSoundChannel->dwLastEaxObstruction = nSoundDescSaved->fUnitDistance;
+    if (pSoundChannel->nChannelType & 2) {
+      D2Sound::Src::D2SoundSmp::SOUNDSMP_Set3DPosition(pSoundChannel->pSoundSmp, fX, fY, fZ);
+    }
+
+    D2Sound::Src::D2SoundSmp::SOUNDSMP_SetEaxObstruction(pSoundChannel->pSoundSmp, pActiveSound->fUnitDistance);
+    D2Sound::Src::D2SoundSmp::SOUNDSMP_SetVolume(pSoundChannel->pSoundSmp, nFinalVolume);
+    pSoundChannel->dwLastPosX = pActiveSound->fPosX;
+    pSoundChannel->dwLastPosY = pActiveSound->fPosY;
+    pSoundChannel->dwLastPosZ = pActiveSound->fPosZ;
+    pSoundChannel->nLastVolume = nVolume;
+    pSoundChannel->dwLastEaxObstruction = pActiveSound->fUnitDistance;
 }
 
 static inline BOOL SOUND_SetSoundMixerInline(int32_t nMixer) {

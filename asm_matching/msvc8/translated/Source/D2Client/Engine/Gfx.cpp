@@ -2820,243 +2820,158 @@ BOOL __fastcall GFX_DrawUnitShadow(D2UnitStrc * pUnit) {
 // Draw shadow sprite layers for a unit. Skips hidden/dead units. Handles perspective view toggling for player unit. Returns 1 if shadow was drawn, 0 if skipped or off-screen.
 // @sourcefile .\ENGINE\Gfx.cpp
 int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
-    // The values VC8 kept in pZHalfOffset's one frame slot, one member each: a frame object reaches the slot.
-    union pZHalfOffset_u {
-      uint8_t* pZHalfOffset2;
-      int nZHalfOffset;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(pZHalfOffset_u) == 4, "pZHalfOffset_u must stay one 4-byte frame slot");
-    // The values VC8 kept in pCofLayerDataBase's one frame slot, one member each: a frame object reaches the slot.
-    union pCofLayerDataBase_u {
-      uint8_t* pCofLayerDataBase2;
-      uint32_t nCofLayerDataBase;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(pCofLayerDataBase_u) == 4, "pCofLayerDataBase_u must stay one 4-byte frame slot");
-    D2UnitStrc* pPlayerOrOwner;
-    eD2UnitType eUnitType;
-    int32_t nTmp;
-    int32_t nCoordTmp;
-    D2ObjectsTxt* pObjectsTxt;
-    int nPrecisionX;
-    D2InventoryStrc* pInventoryUsed;
-    D2GfxInfoUnkStrc* pDVar1;
-    uint8_t* pCofData;
-    uint8_t* pCofIdentity;
-    uint32_t nCallResult2;
-    uint32_t nLayerIdx;
-    D2GfxDataStrc sGfxData;
-    int32_t nTransformGfx;
-    int nFrameResult;
-    int nFrameCount;
-    int aFrameMetrics[3];
-    int nClassId;
-    eD2UnitType eUnitTypeGfx;
-    int nDrawY;
-    pCofLayerDataBase_u pCofLayerDataBase;
-    uint32_t nFrameMetricX;
-    uint8_t* pCofDataBase;
-    uint32_t nDirection;
-    int32_t nSeqMode;
-    pZHalfOffset_u pZHalfOffset;
-    int nDrawX;
-    int nScreenX;
-    int nScreenY;
-    if (pUnit && FlagBit_D2UnitStrc_eUnitFlags_5(pUnit)) {
+    if (D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_DRAWSHADOW) || D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_invis)) {
       return 0;
     }
 
-    BOOL eUnitState;
-    eUnitState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_invis);
-    if (eUnitState) {
-      return 0;
-    }
-
-    int nResult;
-    nResult = GfxUtil::GFXUTIL_IsValidUnitType(pUnit);
-    if (!nResult) {
+    if (!GfxUtil::GFXUTIL_IsValidUnitType(pUnit)) {
       GFX_DrawUnitShadow(pUnit);
       return 1;
     }
 
-    int bPerspToggled;
-    bPerspToggled = 0;
-    BOOL nPerspCapable;
-    nPerspCapable = D2gfx::D2GFX::D2GFX_GetPerspectiveCapable();
-    if (nPerspCapable) {
-      nCallResult2 = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
-      if (nCallResult2) {
-        pPlayerOrOwner = UNIT::Player::GetPlayerUnit_UI();
-        if (pUnit == pPlayerOrOwner) {
-          eUnitType = Source::ClientEngine::CLIENT_GetEffectiveUnitType(pUnit);
-          if (eUnitType == UNIT_PLAYER) {
-            D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(0);
-            bPerspToggled = 1;
-          }
-        }
-      }
+    int nWeaponClass;
+    D2UnitStrc* pOwner;
+    D2InventoryStrc* pInventory;
+    int32_t nWeaponClassId;
+    int nNumDirections;
+    int nFrameCount;
+    int nMaxY;
+    uint32_t nComponent;
+    int32_t nClassId;
+    eD2UnitType eUnitType;
+    int nDrawY;
+    uint8_t* pLayerOrder;
+    BOOL bPerspective;
+    int nFrame;
+    uint8_t* pCofData;
+    uint32_t nDirection;
+    int32_t nMode;
+    uint8_t* pCofHeader;
+    int nDrawX;
+    BOOL bPerspectiveCapable;
+    BOOL bPerspectiveToggled;
+    int nScreenX;
+    int nScreenY;
+
+    bPerspectiveToggled = FALSE;
+    bPerspectiveCapable = D2gfx::D2GFX::D2GFX_GetPerspectiveCapable();
+    if (bPerspectiveCapable && D2gfx::D2GFX::D2GFX_IsPerspectiveActive() && pUnit == UNIT::Player::GetPlayerUnit_UI() && Source::ClientEngine::CLIENT_GetEffectiveUnitType(pUnit) == UNIT_PLAYER) {
+      D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(FALSE);
+      bPerspectiveToggled = TRUE;
     }
 
-    pCofLayerDataBase.nCofLayerDataBase = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
-    if (pCofLayerDataBase.nCofLayerDataBase) {
-      nTmp = Particle::PARTICLE_GetPosZRaw(pUnit);
-      pZHalfOffset.nZHalfOffset = nTmp / 2;
-      nCoordTmp = D2Common::Units::GetPrecisionX(pUnit);
-      nPrecisionX = nCoordTmp - nTmp / 2;
-      nTmp = D2Common::Units::GetPrecisionY(pUnit);
-      nResult = nTmp - pZHalfOffset.nZHalfOffset;
-      nCallResult2 = D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(nPrecisionX, nResult);
-      if (!nCallResult2) {
-        if (!bPerspToggled) {
-          return 0;
+    bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    if (bPerspective) {
+      int nZHalf = Particle::PARTICLE_GetPosZRaw(pUnit) / 2;
+      int nPrecisionX = D2Common::Units::GetPrecisionX(pUnit) - nZHalf;
+      int nPrecisionY = D2Common::Units::GetPrecisionY(pUnit) - nZHalf;
+      if (!D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(nPrecisionX, nPrecisionY)) {
+        if (bPerspectiveToggled) {
+          D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(bPerspectiveCapable);
         }
-
-        D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(nPerspCapable);
         return 0;
       }
 
-      D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(nPrecisionX, nResult, 0, &nScreenX, &nScreenY);
-      nTmp = UI::Path::DRAW_GetWorldOffsetX();
-      nScreenX += nTmp;
-      nTmp = UI::Path::DRAW_GetWorldOffsetY();
-      nScreenY = nScreenY + 0x10 + nTmp;
+      D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(nPrecisionX, nPrecisionY, 0, &nScreenX, &nScreenY);
+      nScreenX += UI::Path::DRAW_GetWorldOffsetX();
+      nScreenY += UI::Path::DRAW_GetWorldOffsetY() + 16;
     } else {
-      nTmp = Particle::PARTICLE_GetScreenZ(pUnit);
-      nCoordTmp = D2Common::Units::GetScreenX(pUnit);
-      nScreenX = nCoordTmp + nTmp / 2;
-      nCoordTmp = D2Common::Units::GetScreenY(pUnit);
-      nScreenY = nCoordTmp + nTmp / 2;
-    }
-    if (bPerspToggled) {
-      nScreenY += -8;
+      int nZHalf = Particle::PARTICLE_GetScreenZ(pUnit) / 2;
+      nScreenX = D2Common::Units::GetScreenX(pUnit) + nZHalf;
+      nScreenY = D2Common::Units::GetScreenY(pUnit) + nZHalf;
     }
 
-    nTmp = Particle::PARTICLE_GetX(pUnit);
-    nScreenX += nTmp;
-    nTmp = Particle::PARTICLE_GetY(pUnit);
-    nScreenY += nTmp;
-    nTmp = UI::Path::DRAW_GetWorldOffsetX();
-    nCoordTmp = nScreenX - nTmp - 2;
-    nDrawX = nCoordTmp;
-    nTmp = UI::Path::DRAW_GetWorldOffsetY();
-    nResult = nScreenY - nTmp;
-    nDrawY = nResult;
+    if (bPerspectiveToggled) {
+      nScreenY -= 8;
+    }
+
+    nScreenX += Particle::PARTICLE_GetX(pUnit);
+    nScreenY += Particle::PARTICLE_GetY(pUnit);
+    nDrawX = nScreenX - UI::Path::DRAW_GetWorldOffsetX() - 2;
+    nDrawY = nScreenY - UI::Path::DRAW_GetWorldOffsetY();
     if (pUnit && pUnit->eUnitType == UNIT_OBJECT) {
-      pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
-      nCoordTmp += pObjectsTxt->Xoffset;
-      nDrawY = nResult + pObjectsTxt->Yoffset;
-      nDrawX = nCoordTmp;
+      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
+      nDrawX += pObjectsTxt->Xoffset;
+      nDrawY += pObjectsTxt->Yoffset;
     }
 
-    nResult = nDrawY;
-    if (pCofLayerDataBase.nCofLayerDataBase) {
-      nCallResult2 = UI::Path::DRAW_GetTypeOfBorder();
-      switch (nCallResult2) {
+    if (bPerspective) {
+      switch (UI::Path::DRAW_GetTypeOfBorder()) {
         case 1:
-          {
-            nPrecisionX = -(UI::ui::ScreenSizeX / 4);
-            break;
-          }
-        default:
-          {
-            goto draw_shadow;
-          }
+          nDrawX += -(UI::ui::ScreenSizeX / 4);
+          break;
         case 2:
-          {
-            nPrecisionX = UI::ui::ScreenSizeX / 4;
-            break;
-          }
-      }
-
-      nCoordTmp += nPrecisionX;
-      nDrawX = nCoordTmp;
-    }
-
-    draw_shadow:
-    eUnitState = GFX_IsUnitOnScreen(pUnit, nCoordTmp, nResult, 0, 1);
-    if (eUnitState) {
-      int32_t byLayerComponent;
-      eUnitTypeGfx = UNIT_COUNT;
-      if (pUnit) {
-        eUnitTypeGfx = pUnit->eUnitType;
-        nClassId = pUnit->nClassId;
-      } else {
-        nClassId = -1;
-      }
-
-      nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-      D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitTypeGfx, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x926);
-      D2Common::Units::GetShiftedFrameMetrics(pUnit, (int*)&nFrameMetricX, aFrameMetrics);
-      if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (eUnitState = D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) , !eUnitState) || (pPlayerOrOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit) , !pPlayerOrOwner)) {
-        pInventoryUsed = pUnit->pInventory;
-      } else {
-        pInventoryUsed = pPlayerOrOwner->pInventory;
-      }
-
-      nCallResult2 = D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventoryUsed, (uint32_t*)&nTransformGfx, nSeqMode, 0);
-      pDVar1 = GFX_FindGfxInfoByModeAndWeapon(pUnit, nCallResult2, -1);
-      if (!pDVar1) {
-        pDVar1 = GFX_EnsureUnitCofLoaded(pUnit, nCallResult2, -1);
-        if (!pDVar1) {
-          return 0;
-        }
-      }
-
-      pCofData = GFX_GetGfxInfoCofData(pUnit, nSeqMode);
-      if (!pCofData) {
-        return 0;
-      }
-
-      pCofDataBase = pCofData;
-      pCofIdentity = (uint8_t*)GfxUtil::GFXUTIL_Identity(pCofData);
-      pZHalfOffset.pZHalfOffset2 = pCofIdentity;
-      byLayerComponent = D2Common::Units::GetDirection(pUnit);
-      nDirection = (uint32_t)byLayerComponent;
-      GfxUtil::GFXUTIL_CalcDirectionAndFrame(pUnit, eUnitTypeGfx, nClassId, nSeqMode, &nDirection, (uint32_t*)(aFrameMetrics + 2), &nFrameCount, (uint32_t)pCofIdentity[2], 1);
-      pCofData = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, aFrameMetrics[2], nFrameMetricX);
-      pCofLayerDataBase.pCofLayerDataBase2 = pCofData;
-      if (!pCofData) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x94e);
-        exit(-1);
-      }
-
-      aFrameMetrics[1] = 0;
-      nTmp = GfxUtil::GFXUTIL_CalcMaxSpriteHeight(pUnit, pCofIdentity, pCofData, aFrameMetrics + 1, nDirection, nFrameMetricX);
-      if (nTmp > 0) {
-        nLayerIdx = 0;
-        if ((uint8_t)*pZHalfOffset.pZHalfOffset2 > 0) {
-          do {
-            byLayerComponent = pCofData[nLayerIdx];
-            if (byLayerComponent >= 0x10) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x960);
-              exit(-1);
-            }
-
-            nCallResult2 = GfxUtil::GFXUTIL_GetCofAnimSpeed(pCofDataBase, (uint32_t)byLayerComponent);
-            if (nCallResult2) {
-              memset(&sGfxData, 0, sizeof(sGfxData));
-              nTmp = GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, nDirection, nFrameMetricX, &nFrameResult, byLayerComponent, -1);
-              if (nTmp) {
-                D2gfx::D2GFX::D2GFX_DrawShadow(&sGfxData, nDrawX, nDrawY);
-              }
-            }
-
-            nLayerIdx++;
-            pCofData = pCofLayerDataBase.pCofLayerDataBase2;
-          } while (nLayerIdx < *pZHalfOffset.pZHalfOffset2);
-        }
-        if (bPerspToggled) {
-          D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(nPerspCapable);
-        }
-
-        return 1;
+          nDrawX += UI::ui::ScreenSizeX / 4;
+          break;
       }
     }
-    if (!bPerspToggled) {
+
+    if (!GFX_IsUnitOnScreen(pUnit, nDrawX, nDrawY, 0, 1)) {
+      if (bPerspectiveToggled) {
+        D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(bPerspectiveCapable);
+      }
       return 0;
     }
 
-    D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(nPerspCapable);
-    return 0;
+    eUnitType = D2Common::Units::GetTypeInline(pUnit);
+    nClassId = D2Common::Units::GetClassIdInline(pUnit);
+    nMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
+    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nMode, ".\\ENGINE\\Gfx.cpp", 0x926);
+    D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrame, &nFrameCount);
+    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
+      pInventory = pOwner->pInventory;
+    } else {
+      pInventory = pUnit->pInventory;
+    }
+
+    nWeaponClass = D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventory, (uint32_t*)&nWeaponClassId, nMode, 0);
+    if (!GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1) && !GFX_EnsureUnitCofLoaded(pUnit, nWeaponClass, -1)) {
+      return 0;
+    }
+
+    pCofData = GFX_GetGfxInfoCofData(pUnit, nMode);
+    if (!pCofData) {
+      return 0;
+    }
+
+    pCofHeader = (uint8_t*)GfxUtil::GFXUTIL_Identity(pCofData);
+    nDirection = D2Common::Units::GetDirection(pUnit);
+    GfxUtil::GFXUTIL_CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nMode, &nDirection, &nComponent, &nNumDirections, pCofHeader[2], 1);
+    pLayerOrder = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, nComponent, nFrame);
+    if (!pLayerOrder) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x94e);
+      exit(-1);
+    }
+
+    nMaxY = 0;
+    if (GfxUtil::GFXUTIL_CalcMaxSpriteHeight(pUnit, pCofHeader, pLayerOrder, &nMaxY, nDirection, nFrame) <= 0) {
+      if (bPerspectiveToggled) {
+        D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(bPerspectiveCapable);
+      }
+      return 0;
+    }
+
+    for (uint32_t nLayer = 0; nLayer < pCofHeader[0]; nLayer++) {
+      int nComponentType = pLayerOrder[nLayer];
+      if (nComponentType >= 0x10) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x960);
+        exit(-1);
+      }
+
+      if (GfxUtil::GFXUTIL_GetCofAnimSpeed(pCofData, nComponentType)) {
+        D2GfxDataStrc sGfxData;
+        int nItemClassId;
+        memset(&sGfxData, 0, sizeof(sGfxData));
+        if (GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, nDirection, nFrame, &nItemClassId, nComponentType, -1)) {
+          D2gfx::D2GFX::D2GFX_DrawShadow(&sGfxData, nDrawX, nDrawY);
+        }
+      }
+    }
+
+    if (bPerspectiveToggled) {
+      D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(bPerspectiveCapable);
+    }
+    return 1;
 }
 
 // @sourcefile .\ENGINE\Gfx.cpp
