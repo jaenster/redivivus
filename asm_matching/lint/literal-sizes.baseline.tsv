@@ -9,10 +9,11 @@
 1	Source/Bnclient/BNetGW.cpp
 16	Source/Bnclient/BnSend.cpp
 3	Source/Bnclient/Cache.cpp
+3	Source/Bnclient/Idea.cpp
 1	Source/Bnclient/SHA1.cpp
 2	Source/Bnclient/SRP/SHA.cpp
 4	Source/Bnclient/SRP/SRP.cpp
-9	Source/Bnclient/grid.cpp
+6	Source/Bnclient/grid.cpp
 1	Source/Bnclient/net_sid.cpp
 14	Source/D2CMP/Draw.cpp
 2	Source/D2CMP/Pallete.cpp
