@@ -511,7 +511,7 @@ static uint32_t __stdcall CUNIT_IsClickInSpriteBounds(int32_t nClickY, D2UnitStr
 
 // Computes the screen-space bounding rectangle [left, top, right, bottom] for a unit's sprite at the given animation frame and mode. Loads the DC6 cel via SPRITECACHE_GetOrLoadSprite, reads DC6 offset/width/height, maps to target-screen coords, enforces a minimum 32x32 extent, and applies particle-system offsets. Returns 1 on success, 0 if the anim mode is absent or the sprite cannot be loaded.
 // 1.14d mac: 000ff615
-static uint32_t __stdcall CUNIT_CalculateSpriteBounds(uint32_t nFrame, uint32_t nAnimMode, D2UnitStrc * pUnit, int * pBoundsRect) {
+static uint32_t __stdcall CUNIT_CalculateSpriteBounds(D2UnitStrc * pUnit, uint32_t nAnimMode, uint32_t nFrame, int * pBoundsRect) {
     if (Engine::GfxUtil::GFXUTIL_UnitHasAnimMode(pUnit, nAnimMode)) {
       D2GfxDataStrc sGfxData;
       memset(&sGfxData, 0, sizeof(sGfxData));
@@ -2566,230 +2566,158 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p)
 // @sourcefile .\UNIT\CUnit.cpp
 // 1.14d mac: 000fe9d5
 uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t nClickY, D2ObjectsTxt * pObjectsTxt) {
-    POINT pt;
-    BOOL bInRect;
-    D2MonStats2Txt* pMonStats2;
-    D2UnitStrc* pUnitTmp;
-    pUnitTmp = pUnit;
-    RECT rcBounds;
-    int anFrameMetrics[2];
-    uint32_t nFrameCount;
-    uint8_t byTotalPieces;
-    eD2PlayerAnimMode ePlayerAnimMode;
-    D2UnitStrc* pUnitSaved;
-    pUnitSaved = pUnit;
-    int32_t nClickXSaved;
-    nClickXSaved = nClickX;
-    int nResult;
-    nResult = Cursor::GetMouseX();
-    uint32_t uResult;
-    uint32_t nPieceIdx;
-    uResult = UI::Path::DRAW_GetTypeOfBorder();
-    D2UnitStrc* pPlayerUnitLocal;
-    pPlayerUnitLocal = pPlayerUnit;
-    switch (uResult) {
-      case 1:
-        {
-          if (nResult >= UI::ui::ScreenSizeX / 2) {
-            return 0;
-          }
-
-          break;
-        }
-      case 2:
-        {
-          if (nResult < UI::ui::ScreenSizeX / 2) {
-            return 0;
-          }
-
-          break;
-        }
+    int nMouseX = Cursor::GetMouseX();
+    switch (UI::Path::DRAW_GetTypeOfBorder()) {
       case 3:
-        {
+        return 0;
+      case 1:
+        if (nMouseX >= UI::ui::ScreenSizeX / 2) {
           return 0;
         }
+        break;
+      case 2:
+        if (nMouseX < UI::ui::ScreenSizeX / 2) {
+          return 0;
+        }
+        break;
     }
 
+    D2UnitStrc* pPlayer = pPlayerUnit;
     if (pUnit && FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
       return 0;
     }
 
-    uResult = CanInteractWith(pPlayerUnit, pUnit);
-    if (!uResult) {
-      uResult = SKILL_IsTargetOwnedPet(pPlayerUnitLocal, (int*)pUnit);
-      if (!uResult) {
-        uResult = SKILL_IsTargetAlliedUnit(pPlayerUnitLocal, (int*)pUnit);
-        if (!uResult) {
-          return 0;
-        }
-      }
+    if (!CanInteractWith(pPlayer, pUnit) && !SKILL_IsTargetOwnedPet(pPlayer, (int*)pUnit) && !SKILL_IsTargetAlliedUnit(pPlayer, (int*)pUnit)) {
+      return 0;
     }
 
-    int bSelectable;
-    bSelectable = 0;
-    uResult = SKILL_CheckActiveSkillSelectProc(pPlayerUnitLocal, pUnit);
-    if (uResult) {
+    int bSelectable = 0;
+    if (SKILL_CheckActiveSkillSelectProc(pPlayer, pUnit)) {
       if (!pUnit) {
         return 0;
       }
-      if (FlagBit_D2UnitStrc_eUnitFlags_1(pUnit)) {
+      if (FlagBit_D2UnitStrc_eUnitFlags_1(pUnit) || (pUnit->eUnitType == UNIT_MONSTER && IsActive(pUnit) && D2Common::Units::CheckFlags(pUnit, UNITFLAG_CANBEATTACKED))) {
         bSelectable = 1;
-      } else {
-        if (pUnit->eUnitType == UNIT_MONSTER) {
-          nResult = IsActive(pUnit);
-          if (nResult) {
-            uResult = D2Common::Units::CheckFlags(pUnitTmp, UNITFLAG_CANBEATTACKED);
-            if (uResult) {
-              bSelectable = 1;
-            }
-          }
-        }
       }
     } else {
       if (!pUnit) {
         return 0;
       }
-
-      uResult = pUnit->eUnitFlags >> 1 & 1;
-      if (uResult) {
+      if (FlagBit_D2UnitStrc_eUnitFlags_1(pUnit)) {
         bSelectable = 1;
       }
     }
-    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_7(pUnit)) {
-      return 0;
-    }
-    if (!bSelectable) {
+
+    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_7(pUnit) || !bSelectable) {
       return 0;
     }
     if (!pObjectsTxt) {
       return 1;
     }
 
-    int32_t nAnimOrSeqMode;
-    nAnimOrSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    int nClassId;
-    nClassId = pUnit->nClassId;
-    eD2UnitType eUnitType;
-    eUnitType = pUnit->eUnitType;
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimOrSeqMode, ".\\UNIT\\CUnit.cpp", 0x6ed);
-    pObjectsTxt = 0;
-    int32_t nScreenX;
-    nScreenX = D2Common::Units::GetScreenX(pUnit);
-    int32_t nOriginY;
-    nOriginY = D2Common::Units::GetScreenY(pUnit);
+    int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
+    int nClassId = pUnit->nClassId;
+    eD2UnitType eUnitType = pUnit->eUnitType;
+    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNIT\\CUnit.cpp", 0x6ed);
+    D2ObjectsTxt* pObjectTxt = nullptr;
+    int32_t nScreenX = D2Common::Units::GetScreenX(pUnit);
+    int32_t nScreenY = D2Common::Units::GetScreenY(pUnit);
     switch (eUnitType) {
-      case UNIT_PLAYER:
-        goto check_gfx_bounds;
-      case UNIT_MONSTER:
-        pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nClassId);
-      if (pMonStats2->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
-        rcBounds.left = pMonStats2->nHtLeft + nScreenX;
-        rcBounds.right = pMonStats2->nHtWidth + rcBounds.left;
-        rcBounds.top = pMonStats2->nHtTop + nOriginY;
-        rcBounds.bottom = pMonStats2->nHtHeight + rcBounds.top;
-        /* POINT pt for PtInRect */ pt.y = nClickY;
-        pt.x = nClickXSaved;
-        /* RECT * lprc for PtInRect */ bInRect = PtInRect(&rcBounds, pt);
-        return (uint32_t)(bInRect != 0);
-      }
-
-      check_gfx_bounds:
-      bInRect = Engine::Gfx::GFX_IsUnitInsideBounds(pUnit, nScreenX, nOriginY, nClickXSaved, nClickY);
-      if (!bInRect) {
-        return 0;
-      }
-
-      break;
-      case UNIT_OBJECT:
-        pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
-      bInRect = Engine::Gfx::GFX_IsUnitInsideBounds(pUnit, nScreenX, nOriginY, nClickXSaved, nClickY);
-      if (!bInRect && !pObjectsTxt->IsDoor && !pObjectsTxt->CollisionSubst) {
-        return 0;
-      }
-
-      break;
-      case UNIT_ITEM:
-        if (pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Run) {
+      case UNIT_MONSTER: {
+        D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nClassId);
+        if (pMonStats2->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
+          RECT rcBox;
+          int nTop = nScreenY + pMonStats2->nHtTop;
+          int nLeft = nScreenX + pMonStats2->nHtLeft;
+          rcBox.left = nLeft;
+          rcBox.top = nTop;
+          rcBox.right = nLeft + pMonStats2->nHtWidth;
+          rcBox.bottom = nTop + pMonStats2->nHtHeight;
+          POINT pt = {nClickX, nClickY};
+          return PtInRect(&rcBox, pt) != 0;
+        }
+        if (!Engine::Gfx::GFX_IsUnitInsideBounds(pUnit, nScreenX, nScreenY, nClickX, nClickY)) {
           return 0;
         }
-      bInRect = UI::ui::GetUIFlag(UI_HOLDALT);
-      if (bInRect) {
-        return 0;
+        break;
       }
-
-      break;
+      case UNIT_PLAYER:
+        if (!Engine::Gfx::GFX_IsUnitInsideBounds(pUnit, nScreenX, nScreenY, nClickX, nClickY)) {
+          return 0;
+        }
+        break;
+      case UNIT_OBJECT:
+        pObjectTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
+        if (!Engine::Gfx::GFX_IsUnitInsideBounds(pUnit, nScreenX, nScreenY, nClickX, nClickY) && !pObjectTxt->IsDoor && !pObjectTxt->CollisionSubst) {
+          return 0;
+        }
+        break;
+      case UNIT_ITEM:
+        if (pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Run || UI::ui::GetUIFlag(UI_HOLDALT)) {
+          return 0;
+        }
+        break;
       case UNIT_WARP:
-        uResult = WARP_IsPointInClickArea(pUnit, nClickXSaved, nClickY);
-      return uResult;
-      default:
-        pObjectsTxt = 0;
-      break;
+        return WARP_IsPointInClickArea(pUnit, nClickX, nClickY);
     }
 
-    bool bMultiPiece;
-    bMultiPiece = false;
-    if (eUnitType != UNIT_PLAYER) {
-      if (eUnitType != UNIT_MONSTER) {
-        if (eUnitType != UNIT_OBJECT) {
-          goto test_frame_bounds;
-        }
-        if (!pObjectsTxt) {
+    int bAllPieces = 0;
+    switch (eUnitType) {
+      case UNIT_OBJECT:
+        if (!pObjectTxt) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x741);
           exit(-1);
         }
-        if (pObjectsTxt->IsDoor) {
-          ePlayerAnimMode = pUnit->eAnimMode.ePlayerMode;
-          if (ePlayerAnimMode == Walk || ePlayerAnimMode == eD2PlayerAnimMode_ns::GetHit || ePlayerAnimMode == TownNeutral) {
-            uResult = CUNIT_IsClickInSpriteBounds(nClickY, pUnitSaved, pObjectsTxt, nClickXSaved);
-            return uResult;
+        if (pObjectTxt->IsDoor) {
+          if (pUnit->eAnimMode.ePlayerMode == Walk || pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::GetHit || pUnit->eAnimMode.ePlayerMode == TownNeutral) {
+            return CUNIT_IsClickInSpriteBounds(nClickY, pUnit, pObjectTxt, nClickX);
           }
-        } else {
-          if (pObjectsTxt->CollisionSubst) {
-            uResult = CUNIT_IsClickInSpriteBounds(nClickY, pUnitSaved, pObjectsTxt, nClickXSaved);
-            return uResult;
-          }
+        } else if (pObjectTxt->CollisionSubst) {
+          return CUNIT_IsClickInSpriteBounds(nClickY, pUnit, pObjectTxt, nClickX);
         }
-
-        byTotalPieces = pObjectsTxt->TotalPieces;
-      } else {
-        pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nClassId);
-        if (!pMonStats2) {
-          goto test_frame_bounds;
+        if (pObjectTxt->TotalPieces > 1) {
+          bAllPieces = 1;
         }
-
-        byTotalPieces = pMonStats2->TotalPieces;
+        break;
+      case UNIT_MONSTER: {
+        D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nClassId);
+        if (pMonStats2 && pMonStats2->TotalPieces > 1) {
+          bAllPieces = 1;
+        }
+        break;
       }
-      if (byTotalPieces < 2) {
-        goto test_frame_bounds;
-      }
+      case UNIT_PLAYER:
+        bAllPieces = 1;
+        break;
     }
 
-    bMultiPiece = true;
-    test_frame_bounds:
-    D2Common::Units::GetShiftedFrameMetrics(pUnit, (int*)&nFrameCount, anFrameMetrics);
+    int nFrame;
+    int nFrameCount;
+    RECT rcBounds;
+    D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrame, &nFrameCount);
     rcBounds.left = 0;
     rcBounds.top = 0;
     rcBounds.right = 0;
     rcBounds.bottom = 0;
-    if (!(pUnit->eUnitType != UNIT_PLAYER || pUnit->nClassId != 4 || pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Sequence)) {
+    if (pUnit->eUnitType == UNIT_PLAYER && pUnit->nClassId == 4 && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Sequence) {
       return 1;
     }
-    if (bMultiPiece) {
-      nPieceIdx = 0;
-      while ((uResult = CUNIT_CalculateSpriteBounds(nFrameCount, nPieceIdx, pUnit, (int*)&rcBounds.left) , !uResult || (uResult = Engine::GfxUtil::GFXUTIL_GetUnitCofDirectionOnScreen(pUnit, nPieceIdx) , !uResult)) || nClickXSaved < rcBounds.left || nClickXSaved > rcBounds.right || nClickY < rcBounds.bottom || nClickY > rcBounds.top) {
-        nPieceIdx++;
-        if (0xf < nPieceIdx) {
-          return 0;
+
+    if (bAllPieces) {
+      for (uint32_t nPiece = 0; nPiece < 16; nPiece++) {
+        if (CUNIT_CalculateSpriteBounds(pUnit, nPiece, nFrame, (int*)&rcBounds) && Engine::GfxUtil::GFXUTIL_GetUnitCofDirectionOnScreen(pUnit, nPiece) && nClickX >= rcBounds.left && nClickX <= rcBounds.right && nClickY >= rcBounds.bottom && nClickY <= rcBounds.top) {
+          return 1;
         }
       }
-    } else {
-      uResult = CUNIT_CalculateSpriteBounds(nFrameCount, 1, pUnit, (int*)&rcBounds.left);
-      if (!uResult || nClickXSaved < rcBounds.left || nClickXSaved > rcBounds.right || nClickY < rcBounds.bottom || nClickY > rcBounds.top) {
-        return 0;
-      }
+
+      return 0;
     }
 
-    return 1;
+    if (CUNIT_CalculateSpriteBounds(pUnit, 1, nFrame, (int*)&rcBounds) && nClickX >= rcBounds.left && nClickX <= rcBounds.right && nClickY >= rcBounds.bottom && nClickY <= rcBounds.top) {
+      return 1;
+    }
+
+    return 0;
 }
 
 // Removes all items from pUnit's inventory: for each item, strips its stats from the owner via ITEM_RemoveItemStatsFromOwner, then removes it from the server-side hash table. If bCheckInventory!=0, skips items that are genuinely still in the inventory. Halts on type mismatch or broken inventory linkage.
