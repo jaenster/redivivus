@@ -244,6 +244,7 @@ set(D2_MODULE_D2Client_UNITS
     Source/D2Client/Unit/MonUnique.cpp  # 004ac740, 4 runs
     Source/D2Client/Unit/Monster.cpp  # 004add90, 4 runs
     Source/D2Client/Unit/Object.cpp  # 004b1d50, 2 runs
+    Source/D2Client/UI/NpcSpeech.cpp  # 004b1d70, 1 run
     Source/D2Client/UI/npcmenu/Merc.cpp  # 004b3240, 5 runs
     Source/D2Client/UI/Dialog.cpp  # 004b70f0, 2 runs
     Source/D2Client/UI/Trade.cpp  # 004b8a30, 2 runs
