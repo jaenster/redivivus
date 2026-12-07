@@ -4,6 +4,11 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
+template <> struct D2LuaOv::Record<::PALETTEENTRY> {
+    static constexpr int kFields = 4;
+    template <class V> static void Each(::PALETTEENTRY& r, V&& v) { v("peRed", r.peRed); v("peGreen", r.peGreen); v("peBlue", r.peBlue); v("peFlags", r.peFlags); }
+};
+
 namespace D2CMP::SRC::SubTile { constexpr auto d2lua_ov_747 = static_cast<int (__fastcall *)(char, char *, char *, int32_t, BOOL *, uint32_t *)>(&SUBTILE_CountRunLength); }
 namespace D2CMP::SRC::SubTile { constexpr auto d2lua_ov_748 = &SUBTILE_CompressToRLE; }
 namespace D2CMP::SRC::SubTile { constexpr auto d2lua_ov_749 = &SUBTILE_AllocAndCompress; }
@@ -26,7 +31,7 @@ D2LUA_OV_CHECK("D2CMP.SRC.SubTile.Unreferenced_0060d7c0", ::D2CMP::SRC::SubTile:
 D2LUA_OV_CHECK("D2CMP.SRC.SubTile.SUBTILE_CheckIfIsometricEmpty", ::D2CMP::SRC::SubTile::d2lua_ov_753, "np");
 D2LUA_OV_CHECK("D2CMP.SRC.SubTile.SUBTILE_CompressIsometricShape", ::D2CMP::SRC::SubTile::d2lua_ov_754, "vpp");
 D2LUA_OV_CHECK("D2CMP.SRC.SubTile.SUBTILE_ExtractIsometricPixels", ::D2CMP::SRC::SubTile::d2lua_ov_755, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.SubTile.SUBTILE_CompressWithColorKey", ::D2CMP::SRC::SubTile::d2lua_ov_756, "vpppn");
+D2LUA_OV_CHECK("D2CMP.SRC.SubTile.SUBTILE_CompressWithColorKey", ::D2CMP::SRC::SubTile::d2lua_ov_756, "vpppc");
 D2LUA_OV_CHECK("D2CMP.SRC.SubTile.SUBTILE_RecompressExisting", ::D2CMP::SRC::SubTile::d2lua_ov_757, "vp");
 D2LUA_OV_CHECK("D2CMP.SRC.SubTile.CELCMP_CompressAllFramesWithColorKey", ::D2CMP::SRC::SubTile::d2lua_ov_758, "vppnp");
 
@@ -40,7 +45,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(753, "D2CMP.SRC.SubTile.SUBTILE_CheckIfIsometricEmpty", ::D2CMP::SRC::SubTile::d2lua_ov_753, 6, "np", "uint8_t"),
     D2LUA_OV(754, "D2CMP.SRC.SubTile.SUBTILE_CompressIsometricShape", ::D2CMP::SRC::SubTile::d2lua_ov_754, 6, "vpp", "D2GroundSubTileStrc|char"),
     D2LUA_OV(755, "D2CMP.SRC.SubTile.SUBTILE_ExtractIsometricPixels", ::D2CMP::SRC::SubTile::d2lua_ov_755, 6, "vpp", "D2GroundSubTileStrc|uint8_t"),
-    D2LUA_OV(756, "D2CMP.SRC.SubTile.SUBTILE_CompressWithColorKey", ::D2CMP::SRC::SubTile::d2lua_ov_756, 6, "vpppn", "pfnRGBToPaletteIndex|D2GroundSubTileStrc|D2GroundSubTileStrc"),
+    D2LUA_OV(756, "D2CMP.SRC.SubTile.SUBTILE_CompressWithColorKey", ::D2CMP::SRC::SubTile::d2lua_ov_756, 6, "vpppc", "pfnRGBToPaletteIndex|D2GroundSubTileStrc|D2GroundSubTileStrc"),
     D2LUA_OV(757, "D2CMP.SRC.SubTile.SUBTILE_RecompressExisting", ::D2CMP::SRC::SubTile::d2lua_ov_757, 6, "vp", "D2GroundSubTileStrc"),
     D2LUA_OV(758, "D2CMP.SRC.SubTile.CELCMP_CompressAllFramesWithColorKey", ::D2CMP::SRC::SubTile::d2lua_ov_758, 6, "vppnp", "D2TileLibraryEntryStrc|D2TileLibraryEntryStrc|uint8_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
