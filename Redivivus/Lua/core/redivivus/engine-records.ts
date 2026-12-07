@@ -1585,84 +1585,6 @@ export interface D2ClientSpriteLoadStatusStrc {
     aLoaded: CArray<number>;
     aAsyncPending: CArray<number>;
 }
-/** struct D2ClientStrc (Source/D2Client/D2Client.h). */
-export interface D2ClientStrc {
-    nClientNo: number;
-    ConnectionState: number;
-    nClass: number;
-    nPad09: number;
-    nCharacterStatus: number;
-    nCharTemplate: number;
-    szCharName: CArray<number>;
-    szAccName: CArray<number>;
-    nPad5D: CArray<number>;
-    dwPlayerData: number;
-    unk0x64: number;
-    pRealm: number;
-    nStartSkill: number;
-    unk0x70: number;
-    unk0x74: number;
-    dwMapSeed: number;
-    nSaveAppearanceBuffer: CArray<number>;
-    nPlayerType: number;
-    dwPlayerGUID: number;
-    pPlayer: Pointer<"D2UnitStrc">;
-    dwSave: number;
-    pSaveGame: Pointer<"D2SaveFileHeaderStrc">;
-    nSaveOpenSize: number;
-    nSaveCurrentSize: number;
-    nFileSize: number;
-    nSaveChecksum: number;
-    ftFileTime: CData;
-    nAttachedUnitType: number;
-    dwAttachedUnitGUID: number;
-    unk0x1A0: number;
-    unk0x1A4: number;
-    pGame: Pointer<"SGAMEDATA">;
-    nAct: number;
-    unk0x1AD: number;
-    nPad1AE: CArray<number>;
-    dwRoomTicker: number;
-    pRoom: Pointer<"D2RoomStrc">;
-    pDispatchList: Pointer<"D2PacketListStrc">;
-    pPacketList: Pointer<"D2PacketListStrc">;
-    pEmpty: Pointer<"D2PacketListStrc">;
-    dwPacketsInList: number;
-    nPacketBuffer: D2ClientVisibilityBufferStrc;
-    dwLastWarpFrame: CArray<number>;
-    fClientFlags: number;
-    dwTimeOut: number;
-    pHotKeys: CArray<D2ClientHotKeyStrc>;
-    bWeaponSwap: number;
-    bUnused: boolean;
-    wGuildFlags: number;
-    szGuildTag: CArray<number>;
-    szGuildName: CArray<number>;
-    nGuildInfo: CArray<number>;
-    nGuildInfoPad: number;
-    dwGolemGUID: number;
-    dwCreateTime: number;
-    pPlayerBasicsData: Pointer<"D2PlayerBasicsData">;
-    wCurrentLife: number;
-    wCurrentMana: number;
-    wCurrentStamina: number;
-    nLifePotionPercent: number;
-    nManaPotionPercent: number;
-    wXpos: number;
-    wYpos: number;
-    wTargetXOffset: number;
-    wTargetYOffset: number;
-    dwPlayerGold: number;
-    dwCurrentExp: number;
-    pNext: Pointer<"D2ClientStrc">;
-    pServerNext: Pointer<"D2ClientStrc">;
-    pNextInListByName: Pointer<"D2ClientStrc">;
-    tQServerExt: D2QServerClientStrcExt;
-    nExpLoss: number;
-    dwLangId: number;
-    unk0x510: number;
-    unk0x514: number;
-}
 /** struct D2ClientTimerStrc (Source/D2Client/D2Client.h). */
 export interface D2ClientTimerStrc {
     dwStartTick: number;
@@ -3379,64 +3301,6 @@ export interface D2DynamicPathCoordsStrc {
 export interface D2DynamicPathCoordsUnion {
     tSubtile: D2DynamicPathCoordsStrc;
     tFixed: CData;
-}
-/** struct D2DynamicPathStrc (Source/D2Common/D2Common.h). */
-export interface D2DynamicPathStrc {
-    Coords: D2DynamicPathCoordsUnion;
-    ScreenPos: CData;
-    nTargetX: number;
-    nTargetY: number;
-    nPrevTargetX: number;
-    nPrevTargetY: number;
-    nSavedTargetX: number;
-    nSavedTargetY: number;
-    pRoom: Pointer<"D2RoomStrc">;
-    pRoomNext: Pointer<"D2RoomStrc">;
-    nPathPointIndex: number;
-    dwPathPoints: number;
-    pServerPath: Pointer<"D2DynamicPathStrc">;
-    pOwner: Pointer<"D2UnitStrc">;
-    nFlags: number;
-    nSavedPathPoints: number;
-    ePathType: number;
-    dwPrevPathType: number;
-    nUnitSize: number;
-    nCollisionPattern: number;
-    nCollisionFlag: number;
-    nMoveTestCollisionMask: number;
-    eCollisionFlag: number;
-    _pad56: number;
-    pTargetUnit: Pointer<"D2UnitStrc">;
-    eTargetType: number;
-    nTargetGUID: number;
-    nDirection: number;
-    nNewDirection: number;
-    nDiffDirection: number;
-    nMissileSubOffset: number;
-    nMissileOffset: number;
-    _pad69: number;
-    nDirectionVectorX: number;
-    nDirectionVectorY: number;
-    nVelocityX: number;
-    nVelocityY: number;
-    _pad7A: number;
-    dwVelocity: number;
-    nCurrentVelocity: number;
-    nMaxVelocity: number;
-    nAcceleration: number;
-    nAccelerationCounter: number;
-    nDist: number;
-    nDistMax: number;
-    nIdaStarVariable: number;
-    nStepNum: number;
-    nDistance: number;
-    _pad95: number;
-    _pad96: number;
-    _pad97: number;
-    nDirOffset: number;
-    PathPoints: CArray<D2PathPointStrc>;
-    nSaveCoordsSize: number;
-    SaveCoords: CArray<D2PathPointStrc>;
 }
 /** struct D2ElemDmgStatTripleStrc (Source/D2Client/D2Client.h). */
 export interface D2ElemDmgStatTripleStrc {
@@ -9202,29 +9066,6 @@ export interface D2GfxCellNodeStrc {
     field_0x20: number;
     field_0x24: number;
     field_0x28: number;
-}
-/** struct D2GfxDataStrc (Source/D2Client/D2Client.h). */
-export interface D2GfxDataStrc {
-    nFrameNumber: number;
-    dwFlags: number;
-    nComponentType: number;
-    pad_0x6: CArray<number>;
-    eUnitType: number;
-    nClassId: number;
-    nMode: number;
-    nOverlayId: number;
-    nUnitToken: number;
-    nCompositToken: number;
-    nArmorToken: number;
-    nModeToken: number;
-    nWeaponClass: number;
-    szFilename: Pointer<"char">;
-    nFrameCount: number;
-    pDC6: Pointer<"DC6">;
-    bLoaded: number;
-    pDC6Block: Pointer<"DC6Block">;
-    nDirection: number;
-    dwRenderFlags: number;
 }
 /** struct D2GfxHashEntryStrc (Source/D2CMP/D2CMP.h). */
 export interface D2GfxHashEntryStrc {
@@ -26421,48 +26262,6 @@ export interface D2SkillCurseArgStrc {
     anStatIds: CArray<number>;
     anStatValues: CArray<number>;
 }
-/** struct D2SkillDescTxt (Source/D2Common/D2Common.h). */
-export interface D2SkillDescTxt {
-    skilldesc: number;
-    skillpage: number;
-    skillrow: number;
-    skillcolumn: number;
-    ListRow: number;
-    ListPool: number;
-    iconcel: number;
-    strName: number;
-    strShort: number;
-    strLong: number;
-    strAlt: number;
-    strMana: number;
-    descdam: number;
-    descatt: number;
-    field_0x16: number;
-    field_0x17: number;
-    ddamCalc1: number;
-    ddamCalc2: number;
-    dmelem: CArray<number>;
-    field_0x23: number;
-    dmmin: CArray<number>;
-    dmmax: CArray<number>;
-    descmissile: CArray<number>;
-    descline: CArray<number>;
-    dsc2line: CArray<number>;
-    dsc3line: CArray<number>;
-    field_0x53: number;
-    desctexta: CArray<number>;
-    dsc2texta: CArray<number>;
-    dsc3texta: CArray<number>;
-    desctextb: CArray<number>;
-    dsc2textb: CArray<number>;
-    dsc3textb: CArray<number>;
-    desccalca: CArray<number>;
-    dsc2calca: CArray<number>;
-    dsc3calca: CArray<number>;
-    desccalcb: CArray<number>;
-    dsc2calcb: CArray<number>;
-    dsc3calcb: CArray<number>;
-}
 /** struct D2SkillHitCountArgStrc (Source/D2Game/Skills/SkillPal.h). */
 export interface D2SkillHitCountArgStrc {
     eSkill: number;
@@ -30001,7 +29800,6 @@ export interface EngineRecords {
     D2ClientMonAnimModeEntryStrc: D2ClientMonAnimModeEntryStrc;
     D2ClientSoundChannelStrc: D2ClientSoundChannelStrc;
     D2ClientSpriteLoadStatusStrc: D2ClientSpriteLoadStatusStrc;
-    D2ClientStrc: D2ClientStrc;
     D2ClientTimerStrc: D2ClientTimerStrc;
     D2ClientVisibilityBufferStrc: D2ClientVisibilityBufferStrc;
     D2ClientVisibilityEntryStrc: D2ClientVisibilityEntryStrc;
@@ -30129,7 +29927,6 @@ export interface EngineRecords {
     D2DrlgWallLayerGridsStrc: D2DrlgWallLayerGridsStrc;
     D2DynamicPathCoordsStrc: D2DynamicPathCoordsStrc;
     D2DynamicPathCoordsUnion: D2DynamicPathCoordsUnion;
-    D2DynamicPathStrc: D2DynamicPathStrc;
     D2ElemDmgStatTripleStrc: D2ElemDmgStatTripleStrc;
     D2ElemTypesTxt: D2ElemTypesTxt;
     D2EndGameUiState: D2EndGameUiState;
@@ -30391,7 +30188,6 @@ export interface EngineRecords {
     D2GemsTxt: D2GemsTxt;
     D2GfxCellModeCacheStrc: D2GfxCellModeCacheStrc;
     D2GfxCellNodeStrc: D2GfxCellNodeStrc;
-    D2GfxDataStrc: D2GfxDataStrc;
     D2GfxHashEntryStrc: D2GfxHashEntryStrc;
     D2GfxHashTableStrc: D2GfxHashTableStrc;
     D2GfxHelperStrc: D2GfxHelperStrc;
@@ -30838,7 +30634,6 @@ export interface EngineRecords {
     D2SkillCallbackContextStrc: D2SkillCallbackContextStrc;
     D2SkillChargeDescStrc: D2SkillChargeDescStrc;
     D2SkillCurseArgStrc: D2SkillCurseArgStrc;
-    D2SkillDescTxt: D2SkillDescTxt;
     D2SkillHitCountArgStrc: D2SkillHitCountArgStrc;
     D2SkillListStrc: D2SkillListStrc;
     D2SkillNextTargetSearchStrc: D2SkillNextTargetSearchStrc;

@@ -408,51 +408,23 @@ void __thiscall SRP_ServerComputePublicB(D2Srp * * pThis, uint8_t * nContextBase
 }
 
 #if !D2_OS_MAC
-void __thiscall SRP_ClientVerifyAndComputeKey(D2Srp * * pThis, D2SrpServerSessionStrc * pContext, uint32_t * pServerProof) {
-    // The values VC8 kept in pClientProofBuf's one frame slot, one member each: a frame object reaches the slot.
-    union pClientProofBuf_u {
-      BigData* pClientProofBuf2;
-      int32_t nClientProofBuf;
-      uint32_t* pnClientProofCur;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(pClientProofBuf_u) == 4, "pClientProofBuf_u must stay one 4-byte frame slot");
-    // Frame slots -52..-8 are ONE object: &pServerPublicB is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      BigData* pServerPublicB;
-      BigData* pRandomKey;
-      pClientProofBuf_u pClientProofBuf;
-      uint8_t sessionKeyBytes[32];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 44, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
+BOOL __thiscall SRP_ClientVerifyAndComputeKey(D2Srp * * pThis, D2SrpServerSessionStrc * pContext, uint32_t * pServerProof) {
+    uint8_t abSessionKey[32];
     BigData* pSharedSecret = SHA::SHA1_BigIntFromUnsigned(0);
-    __frame0.pClientProofBuf.pClientProofBuf2 = pSharedSecret;
-    BigData* pSmallKey = SHA::SHA1_FromBigIntBytes(pContext->aVerifier_v, 0x20);
-    __frame0.pRandomKey = SHA::SHA1_FromBigIntBytes(pContext->aServerPrivateKey_b, 0x20);
-    __frame0.pServerPublicB = SHA::SHA1_FromBigIntBytes(pContext->aServerPublicKey_B, 0x20);
-    BigData* pClientProofOut = SHA::SHA1_FromBigIntBytes(pContext->aClientPublicKey_A, 0x20);
-    SRP_ServerComputeSharedSecret(*pThis, &pClientProofOut, (int*)&__frame0.pServerPublicB, &__frame0.pRandomKey, &pSmallKey, &__frame0.pClientProofBuf.pClientProofBuf2);
-    SHA::SHA1_BigIntFree(pClientProofOut);
-    SHA::SHA1_BigIntFree(__frame0.pServerPublicB);
-    SHA::SHA1_BigIntFree(__frame0.pRandomKey);
-    SHA::SHA1_BigIntFree(pSmallKey);
-    __frame0.pClientProofBuf.nClientProofBuf = (int32_t)SHA::SHA1_ToBigIntBytes(pSharedSecret, __frame0.sessionKeyBytes, 0x20);
+    BigData* pVerifier = SHA::SHA1_FromBigIntBytes(pContext->aVerifier_v, 0x20);
+    BigData* pPrivateKey = SHA::SHA1_FromBigIntBytes(pContext->aServerPrivateKey_b, 0x20);
+    BigData* pServerPublic = SHA::SHA1_FromBigIntBytes(pContext->aServerPublicKey_B, 0x20);
+    BigData* pClientPublic = SHA::SHA1_FromBigIntBytes(pContext->aClientPublicKey_A, 0x20);
+    SRP_ServerComputeSharedSecret(*pThis, &pClientPublic, (int*)&pServerPublic, &pPrivateKey, &pVerifier, &pSharedSecret);
+    SHA::SHA1_BigIntFree(pClientPublic);
+    SHA::SHA1_BigIntFree(pServerPublic);
+    SHA::SHA1_BigIntFree(pPrivateKey);
+    SHA::SHA1_BigIntFree(pVerifier);
+    uint32_t nSessionKeySize = SHA::SHA1_ToBigIntBytes(pSharedSecret, abSessionKey, sizeof(abSessionKey));
     SHA::SHA1_BigIntFree(pSharedSecret);
-    SHA::SHA1_HashWideString(pContext->aSessionKey_K, (char*)__frame0.sessionKeyBytes, __frame0.pClientProofBuf.nClientProofBuf);
-    __frame0.pClientProofBuf.pnClientProofCur = (uint32_t*)pContext->aClientProof_M1;
-    SRP_ComputeClientProof(*pThis, pContext->szUsername, pContext->aSalt_s, pContext->aClientPublicKey_A, pContext->aServerPublicKey_B, pContext->aSessionKey_K, (uint8_t*)__frame0.pClientProofBuf.pnClientProofCur);
-    uint32_t nRemaining = 0x14;
-    uint32_t* pnProofCur = __frame0.pClientProofBuf.pnClientProofCur;
-    do {
-      if (*pnProofCur != *pServerProof) {
-        break;
-      }
-
-      nRemaining -= 4;
-      pServerProof++;
-      pnProofCur++;
-    } while (nRemaining >= 4);
+    SHA::SHA1_HashWideString(pContext->aSessionKey_K, (char*)abSessionKey, nSessionKeySize);
+    SRP_ComputeClientProof(*pThis, pContext->szUsername, pContext->aSalt_s, pContext->aClientPublicKey_A, pContext->aServerPublicKey_B, pContext->aSessionKey_K, pContext->aClientProof_M1);
+    return memcmp(pContext->aClientProof_M1, pServerProof, sizeof(pContext->aClientProof_M1)) == 0;
 }
 #endif
 

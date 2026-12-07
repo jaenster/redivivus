@@ -62,7 +62,7 @@ D2LUA_OV_CHECK("Bnclient.SRP.SRP_ClientVerifyServerProof", ::Bnclient::SRP::d2lu
 D2LUA_OV_CHECK("Bnclient.SRP.SRP_ParseChallenge", ::Bnclient::SRP::d2lua_ov_344, "nppppp");
 D2LUA_OV_CHECK("Bnclient.SRP.SRP_ServerComputePublicB", ::Bnclient::SRP::d2lua_ov_345, "vpp");
 #if !D2_OS_MAC
-D2LUA_OV_CHECK("Bnclient.SRP.SRP_ClientVerifyAndComputeKey", ::Bnclient::SRP::d2lua_ov_346, "vppp");
+D2LUA_OV_CHECK("Bnclient.SRP.SRP_ClientVerifyAndComputeKey", ::Bnclient::SRP::d2lua_ov_346, "nppp");
 #endif
 D2LUA_OV_CHECK("Bnclient.SRP.SRP_ComputeFinalProof", ::Bnclient::SRP::d2lua_ov_347, "vpp");
 D2LUA_OV_CHECK("Bnclient.SRP.SRP_GlobalInit", ::Bnclient::SRP::d2lua_ov_348, "v");
@@ -95,7 +95,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(344, "Bnclient.SRP.SRP_ParseChallenge", ::Bnclient::SRP::d2lua_ov_344, 4, "nppppp", "uint32_t|char|uint32_t|uint32_t|uint32_t"),
     D2LUA_OV(345, "Bnclient.SRP.SRP_ServerComputePublicB", ::Bnclient::SRP::d2lua_ov_345, 4, "vpp", "D2Srp|uint8_t"),
 #if !D2_OS_MAC
-    D2LUA_OV(346, "Bnclient.SRP.SRP_ClientVerifyAndComputeKey", ::Bnclient::SRP::d2lua_ov_346, 4, "vppp", "D2Srp|D2SrpServerSessionStrc|uint32_t"),
+    D2LUA_OV(346, "Bnclient.SRP.SRP_ClientVerifyAndComputeKey", ::Bnclient::SRP::d2lua_ov_346, 4, "nppp", "D2Srp|D2SrpServerSessionStrc|uint32_t"),
 #endif
     D2LUA_OV(347, "Bnclient.SRP.SRP_ComputeFinalProof", ::Bnclient::SRP::d2lua_ov_347, 4, "vpp", "D2Srp|D2SrpServerSessionStrc"),
     D2LUA_OV(348, "Bnclient.SRP.SRP_GlobalInit", ::Bnclient::SRP::d2lua_ov_348, 4, "v", ""),

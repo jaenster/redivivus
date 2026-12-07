@@ -1408,6 +1408,15 @@ static void __fastcall ChatCommandProcessor(uint16_t * pwInputMessage, int, char
     ui::SetUIFlag(UI_CHATBOX, UI_RESET, 0);
 }
 
+// UNICODE_IsWhitespace as the Mac build has it out of line (002b7f94); the Windows build inlines it.
+static inline BOOL UNICODE_IsWhitespace(const uint16_t * pwChar) {
+    if (*pwChar < 0x100) {
+      return isspace(*pwChar);
+    }
+
+    return 0;
+}
+
 // 1.14d mac: 0009f13d
 void __stdcall INPUT_HandleChatCharInput(D2UIMouseMsgStrc * pMsg) {
     if (gnChatInputTextLength < 1) {
@@ -1427,7 +1436,7 @@ void __stdcall INPUT_HandleChatCharInput(D2UIMouseMsgStrc * pMsg) {
         break;
       case 0xd: {
         int nScanIdx = 0;
-        while ((uint16_t)gwszChatInputText[nScanIdx] < 0x100 && isspace((uint16_t)gwszChatInputText[nScanIdx])) {
+        while (UNICODE_IsWhitespace(&gwszChatInputText[nScanIdx])) {
           nScanIdx++;
         }
 

@@ -106,154 +106,86 @@ static inline uint32_t EXCEL_HashBucket(uint32_t nHashKey) {
     return ((nHashKey >> 8 ^ nHashKey) >> 0x10 ^ nHashKey >> 8 ^ nHashKey) & 0xff;
 }
 
+// Maps each column of the txt header to its field index in pBinFieldInput (0x7fff when no field
+// has that name), then appends the fields no column named. Returns the number of entries written.
 int __stdcall FOG_ParseBinField(short * pOutMapping, D2BinFieldExcelStrc * pBinFieldExcel, D2BinFieldInputStrc * pBinFieldInput) {
-    D2BinFieldInputStrc* pBoolFieldPrev;
-    uint32_t nHashKey;
-    int32_t nFieldByteOffset;
-    uint32_t nBoolRunLen;
-#if D2_ARCH_X86
-    int nOutputCount;
-#endif
-    D2BinFieldHashNodeStrc* pDVar2;
-#if D2_ARCH_X86
-    D2BinFieldInputStrc** pHashNodeSlot;
-#endif
-    D2BinFieldHashNodeStrc aFieldHashNodes[280];
     D2BinFieldHashNodeStrc* aHashBuckets[256];
-    D2BinFieldHashNodeStrc* pHashNode;
-    char cCurChar;
-    D2BinFieldInputStrc* pFieldCur;
-    eD2BinFieldInputType eFieldType;
-    eFieldType = pBinFieldInput->eType;
-    uint32_t nFieldCount;
-    nFieldCount = 0;
-    int nOutputIndex;
-    nOutputIndex = 0;
-    D2BinFieldInputStrc* pFieldIter;
-    pFieldIter = pBinFieldInput;
-    while (eFieldType != FIELDTYPE_END) {
-      if (eFieldType == FIELDTYPE_BOOL) {
-        nBoolRunLen = 1;
-        pBoolFieldPrev = pFieldIter;
-        if (1 < pFieldIter->nSize) {
-          do {
-            pFieldIter = pBoolFieldPrev + 1;
-            if (pBoolFieldPrev[1].eType != FIELDTYPE_BOOL) {
+    D2BinFieldHashNodeStrc aFieldHashNodes[280];
+    uint32_t nFieldCount = 0;
+    int nOutputIndex = 0;
+
+    D2BinFieldInputStrc* pFieldCheck = pBinFieldInput;
+    if (pFieldCheck->eType != FIELDTYPE_END) {
+      do {
+        if (pFieldCheck->eType == FIELDTYPE_BOOL) {
+          for (uint32_t nBoolIndex = 1; nBoolIndex < pFieldCheck->nSize; nBoolIndex++) {
+            pFieldCheck++;
+            if (pFieldCheck->eType != FIELDTYPE_BOOL) {
               ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xc4);
               exit(-1);
             }
-
-            nBoolRunLen++;
-            pFieldCur = pBoolFieldPrev + 1;
-            pBoolFieldPrev = pFieldIter;
-          } while (nBoolRunLen < pFieldCur->nSize);
+          }
         }
-      }
-
-      pBoolFieldPrev = pFieldIter + 1;
-      pFieldIter++;
-      eFieldType = pBoolFieldPrev->eType;
+        pFieldCheck++;
+      } while (pFieldCheck->eType != FIELDTYPE_END);
     }
 
     Storm::Source::SMem::SMemZero(aHashBuckets, sizeof(aHashBuckets));
-    if (pBinFieldInput->eType != FIELDTYPE_END) {
-      D2BinFieldHashNodeStrc* pDVar1;
-      pDVar2 = aFieldHashNodes;
-      pFieldIter = pBinFieldInput;
+
+    D2BinFieldInputStrc* pField = pBinFieldInput;
+    if (pField->eType != FIELDTYPE_END) {
+      D2BinFieldHashNodeStrc* pNextFreeNode = aFieldHashNodes;
       do {
-        if (nFieldCount >= 0x118) {
+        if (nFieldCount >= _countof(aFieldHashNodes)) {
           ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xcc);
           exit(-1);
         }
 
         nFieldCount++;
-        nHashKey = Storm::Source::SSTR::SStrHash(pFieldIter->szName, 0, 0);
-        pDVar2->nHash = nHashKey;
-        pDVar1 = aHashBuckets[EXCEL_HashBucket(nHashKey)];
-        pDVar2->pField = pFieldIter;
-        eFieldType = pFieldIter[1].eType;
-        pDVar2->pNext = pDVar1;
-        aHashBuckets[EXCEL_HashBucket(nHashKey)] = pDVar2;
-        pDVar2++;
-        pFieldIter++;
-      } while (eFieldType != FIELDTYPE_END);
+        D2BinFieldHashNodeStrc* pNode = pNextFreeNode++;
+        uint32_t nHash = Storm::Source::SSTR::SStrHash(pField->szName, 0, 0);
+        uint32_t nBucket = EXCEL_HashBucket(nHash);
+        pNode->nHash = nHash;
+        pNode->pField = pField;
+        pNode->pNext = aHashBuckets[nBucket];
+        aHashBuckets[nBucket] = pNode;
+        pField++;
+      } while (pField->eType != FIELDTYPE_END);
     }
 
-    int nErrorAddress;
-    nErrorAddress = 0;
-    char* pColNameIter;
-    pColNameIter = pBinFieldExcel->pD2Archive;
-    uint32_t nColumnIndex;
-    nColumnIndex = 0;
-    if ((uint32_t)pBinFieldExcel->nColumnCount > 0) {
-      do {
-        nHashKey = Storm::Source::SSTR::SStrHash(pColNameIter, 0, 0);
-        for (pHashNode = aHashBuckets[(((nHashKey >> 8 ^ nHashKey) >> 8 ^ nHashKey) >> 8 ^ nHashKey) & 0xff]; pHashNode; pHashNode = pHashNode->pNext) {
-          if (pHashNode->nHash == nHashKey) {
-            nFieldByteOffset = Storm::Source::SSTR::SStrCmpI(pColNameIter, pHashNode->pField->szName, 0x7fffffff);
-            if (!nFieldByteOffset) {
-              pHashNode->nHash = 0;
-              // The field's index in pBinFieldInput. 1.14d divides the byte offset by 0x14, the 32-bit
-              // sizeof(D2BinFieldInputStrc); on 64-bit the element difference is the index.
-#if D2_ARCH_X86
-              nErrorAddress = (intptr_t)pHashNode->pField - (intptr_t)pBinFieldInput;
-              pOutMapping[nOutputIndex] = (short int)(nErrorAddress / 0x14);
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-              pOutMapping[nOutputIndex] = (short int)(pHashNode->pField - pBinFieldInput);
-#else
-#error "Excel.cpp: no field index form for this architecture"
-#endif
-              goto next_column;
-            }
-          }
+    char* szColumnName = pBinFieldExcel->pD2Archive;
+    for (uint32_t nColumnIndex = 0; nColumnIndex < pBinFieldExcel->nColumnCount; nColumnIndex++) {
+      uint32_t nHash = Storm::Source::SSTR::SStrHash(szColumnName, 0, 0);
+      uint32_t nBucket = (((nHash >> 8 ^ nHash) >> 8 ^ nHash) >> 8 ^ nHash) & 0xff;
+      D2BinFieldHashNodeStrc* pNode = aHashBuckets[nBucket];
+      for (; pNode; pNode = pNode->pNext) {
+        if (pNode->nHash == nHash && !Storm::Source::SSTR::SStrCmpI(szColumnName, pNode->pField->szName, 0x7fffffff)) {
+          break;
         }
+      }
 
-        pOutMapping[nOutputIndex] = 0x7fff;
-        next_column:
-        nErrorAddress = nOutputIndex + 1;
-        cCurChar = *pColNameIter;
-        while (cCurChar != '\0') {
-          pColNameIter++;
-          cCurChar = *pColNameIter;
-        }
+      if (pNode) {
+        pNode->nHash = 0;
+        pOutMapping[nOutputIndex++] = (short)(pNode->pField - pBinFieldInput);
+      }
+      else {
+        pOutMapping[nOutputIndex++] = 0x7fff;
+      }
 
-        nColumnIndex++;
-        pColNameIter++;
-        nOutputIndex = nErrorAddress;
-      } while (nColumnIndex < (uint32_t)pBinFieldExcel->nColumnCount);
-    }
-    if (nFieldCount > 0) {
-#if D2_ARCH_X86
-      // 1.14d walks the nodes as a DWORD array: [-1] is nHash, stride 3 is sizeof(D2BinFieldHashNodeStrc).
-      pHashNodeSlot = &aFieldHashNodes[0].pField;
-      do {
-        if (pHashNodeSlot[-1]) {
-          nOutputCount = (intptr_t)*pHashNodeSlot - (intptr_t)pBinFieldInput;
-          pOutMapping[nErrorAddress] = (short int)(nOutputCount / 0x14);
-          nErrorAddress++;
-        }
-
-        pHashNodeSlot += 3;
-        nFieldCount--;
-      } while (nFieldCount);
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-      // On 64-bit the node has padding after nHash, so walk it as nodes.
-      D2BinFieldHashNodeStrc* pFieldNode = aFieldHashNodes;
-      do {
-        if (pFieldNode->nHash) {
-          pOutMapping[nErrorAddress] = (short int)(pFieldNode->pField - pBinFieldInput);
-          nErrorAddress++;
-        }
-
-        pFieldNode++;
-        nFieldCount--;
-      } while (nFieldCount);
-#else
-#error "Excel.cpp: no field node walk for this architecture"
-#endif
+      while (*szColumnName) {
+        szColumnName++;
+      }
+      szColumnName++;
     }
 
-    return nErrorAddress;
+    for (uint32_t nNodeIndex = 0; nNodeIndex < nFieldCount; nNodeIndex++) {
+      if (aFieldHashNodes[nNodeIndex].nHash) {
+        pOutMapping[nOutputIndex] = (short)(aFieldHashNodes[nNodeIndex].pField - pBinFieldInput);
+        nOutputIndex++;
+      }
+    }
+
+    return nOutputIndex;
 }
 
 // 1.14d mac: 002f26a6
@@ -347,60 +279,53 @@ BOOL __stdcall FOG_GetTxtLinkRecord(D2TxtLinkStrc * pTxtLink, int nRecordId, cha
 
 // 1.14d mac: 002f225c
 uint32_t __stdcall FOG_AddTxtLinkRecord(D2TxtLinkStrc * pTxtLink, uint32_t nItemCode) {
-    int nMidIndex;
-    int nLowIndex;
-    int nHighIndex;
-    uint32_t nNewRecordIndex;
-    uint32_t pMidItemCode;
     if (!pTxtLink) {
       ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x3d1);
       exit(-1);
     }
+
     if (pTxtLink->pTxtLinkNode) {
       ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x3d8);
       exit(-1);
     }
 
-    D2TxtLinkSub0x08Strc* pNewTxtLinkSub0x08;
     if (pTxtLink->nCapacity <= pTxtLink->nRecords) {
-      nLowIndex = pTxtLink->nCapacity + 0x40;
-      pNewTxtLinkSub0x08 = (D2TxtLinkSub0x08Strc*)D2_REALLOC_POOL_AT(nullptr, pTxtLink->pTxtLinkSub0x08, nLowIndex * sizeof(D2TxtLinkSub0x08Strc), ".\\Src\\Excel\\Excel.cpp", 0x3df);
+      int nNewCapacity = pTxtLink->nCapacity + 0x40;
+      D2TxtLinkSub0x08Strc* pNewTxtLinkSub0x08 = (D2TxtLinkSub0x08Strc*)D2_REALLOC_POOL_AT(nullptr, pTxtLink->pTxtLinkSub0x08, nNewCapacity * 8, ".\\Src\\Excel\\Excel.cpp", 0x3df);
       pTxtLink->pTxtLinkSub0x08 = pNewTxtLinkSub0x08;
-      memset(pNewTxtLinkSub0x08 + pTxtLink->nCapacity, 0, 0x40 * sizeof(D2TxtLinkSub0x08Strc));
-      pTxtLink->nCapacity = nLowIndex;
+      memset(pNewTxtLinkSub0x08 + pTxtLink->nCapacity, 0, 0x200);
+      pTxtLink->nCapacity = nNewCapacity;
     }
 
-    do {
-      nLowIndex = 0;
-      nHighIndex = pTxtLink->nRecords;
-      do {
-        while (true) {
-          if (nLowIndex >= nHighIndex) {
-            if (nLowIndex < pTxtLink->nRecords) {
-              memmove(pTxtLink->pTxtLinkSub0x08 + nLowIndex + 1, pTxtLink->pTxtLinkSub0x08 + nLowIndex, (pTxtLink->nRecords - nLowIndex) * sizeof(D2TxtLinkSub0x08Strc));
-            }
-
-            *(uint32_t*)pTxtLink->pTxtLinkSub0x08[nLowIndex].szItemCode = nItemCode;
-            pTxtLink->pTxtLinkSub0x08[nLowIndex].nRecords = pTxtLink->nRecords;
-            nNewRecordIndex = pTxtLink->pTxtLinkSub0x08[nLowIndex].nRecords;
-            pTxtLink->nRecords++;
-            return nNewRecordIndex;
+    while (true) {
+      int nLowIndex = 0;
+      int nHighIndex = pTxtLink->nRecords;
+      while (true) {
+        if (nLowIndex >= nHighIndex) {
+          if (nLowIndex < pTxtLink->nRecords) {
+            memmove(pTxtLink->pTxtLinkSub0x08 + nLowIndex + 1, pTxtLink->pTxtLinkSub0x08 + nLowIndex, (pTxtLink->nRecords - nLowIndex) * 8);
           }
 
-          nMidIndex = (nHighIndex - nLowIndex) / 2 + nLowIndex;
-          pMidItemCode = *(uint32_t*)pTxtLink->pTxtLinkSub0x08[nMidIndex].szItemCode;
-          if (nItemCode <= pMidItemCode) {
-            break;
-          }
-
-          nLowIndex = nMidIndex + 1;
+          *(uint32_t*)pTxtLink->pTxtLinkSub0x08[nLowIndex].szItemCode = nItemCode;
+          pTxtLink->pTxtLinkSub0x08[nLowIndex].nRecords = pTxtLink->nRecords;
+          uint32_t nNewRecordIndex = pTxtLink->pTxtLinkSub0x08[nLowIndex].nRecords;
+          pTxtLink->nRecords++;
+          return nNewRecordIndex;
         }
 
-        nHighIndex = nMidIndex;
-      } while (nItemCode < pMidItemCode);
+        int nMidIndex = (nHighIndex - nLowIndex) / 2 + nLowIndex;
+        uint32_t nMidItemCode = *(uint32_t*)pTxtLink->pTxtLinkSub0x08[nMidIndex].szItemCode;
+        if (nItemCode > nMidItemCode) {
+          nLowIndex = nMidIndex + 1;
+        } else if (nItemCode < nMidItemCode) {
+          nHighIndex = nMidIndex;
+        } else {
+          break;
+        }
+      }
 
       nItemCode++;
-    } while (true);
+    }
 }
 
 char * __fastcall FOG_GetRecordField(D2TxtLinkNodeStrc * pClientSideData, int nLinkIndex) {

@@ -386,7 +386,7 @@ int32_t __fastcall ITEM_CheckItemEquipRequirements(D2UnitStrc * pUnit, D2UnitStr
 }
 
 // @sourcefile .\UNIT\Item.cpp
-static void ITEM_SaveSkillSelections(int * pnSavedState, D2UnitStrc * pUnit) {
+static void ITEM_SaveSkillSelections(D2UnitStrc * pUnit, int * pnSavedState) {
     int32_t nSkillOwnerGUID;
     eD2Skills eSkillId;
     int nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
@@ -526,19 +526,10 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(D2UnitStrc * p) {
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 00106007
 static void ITEM_RecalcAllEquippedItems_EBX(D2UnitStrc * pUnit) {
-    uint8_t byItemComponent;
-    D2UnitStrc* pEquipItem;
-    D2UnitStrc* pCarriedItem;
-    uint32_t nGfxComponent;
-    D2UnitStrc* pStatOwner;
-    int32_t bMeetsRequirements;
-    BOOL bItemFlag;
-    int nItemQuality;
-    BOOL bIterRemaining;
-    int nSkillState[7];
-    BOOL bReequippedThisPass;
-    BOOL bNeedsGfxReload;
-    if (!(pUnit && (pUnit->eUnitType == UNIT_PLAYER || FlagBit_D2UnitStrc_eUnitFlags_9(pUnit)))) {
+    if (!pUnit) {
+      return;
+    }
+    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_PLAYER && !FlagBit_D2UnitStrc_eUnitFlags_9(pUnit)) {
       return;
     }
 
@@ -547,108 +538,82 @@ static void ITEM_RecalcAllEquippedItems_EBX(D2UnitStrc * pUnit) {
       return;
     }
 
-    BOOL bVar2 = FALSE;
-    ITEM_SaveSkillSelections(nSkillState, pUnit);
-    for (pEquipItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory); pEquipItem; pEquipItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pEquipItem)) {
-      pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pEquipItem);
-      if (pCarriedItem) {
-        bMeetsRequirements = D2Common::INVENTORY::Inventory::ITEM_GetItemData_eD2InventoryGridType(pEquipItem);
-        if (bMeetsRequirements == 1) {
-          nGfxComponent = D2Common::ITEMS::Items::ITEM_IsActiveCharm(pCarriedItem, pUnit);
-          if (nGfxComponent) {
-            pStatOwner = D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pCarriedItem, nullptr);
-            if (!pStatOwner) {
-              bMeetsRequirements = ITEM_CheckItemEquipRequirements(pUnit, pCarriedItem);
-              if (bMeetsRequirements) {
-                D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pCarriedItem, ITEMFLAG_DISABLED, 0);
-                ITEM_ApplySocketableAndEquipStats(pCarriedItem, pUnit, 0);
-              }
-            }
-          }
-        }
+    int nSkillState[7];
+    BOOL bChanged = FALSE;
+    ITEM_SaveSkillSelections(pUnit, nSkillState);
+    for (D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory); pNode; pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pNode)) {
+      D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
+      if (pItem && D2Common::INVENTORY::Inventory::ITEM_GetItemData_eD2InventoryGridType(pNode) == 1 && D2Common::ITEMS::Items::ITEM_IsActiveCharm(pItem, pUnit)
+        && !D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pItem, nullptr) && ITEM_CheckItemEquipRequirements(pUnit, pItem)) {
+        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_DISABLED, 0);
+        ITEM_ApplySocketableAndEquipStats(pItem, pUnit, 0);
       }
     }
 
-    int32_t pBodyLocItem = 0;
-    do {
-      pEquipItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, pBodyLocItem);
-      if (pEquipItem) {
-        bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pEquipItem, ITEMFLAG_BROKEN, 0x203, ".\\UNIT\\Item.cpp");
-        if (!bItemFlag || (pCarriedItem = D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pEquipItem, nullptr) , pCarriedItem != 0)) {
-          bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pEquipItem, ITEMFLAG_DISABLED, 0x208, ".\\UNIT\\Item.cpp");
-          if (!bItemFlag || (pCarriedItem = D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pEquipItem, nullptr) , pCarriedItem != 0)) {
-            bMeetsRequirements = ITEM_CheckItemEquipRequirements(pUnit, pEquipItem);
-            if (!bMeetsRequirements) {
-              D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pEquipItem, ITEMFLAG_DISABLED, 1);
-              byItemComponent = D2Common::Units::GetItemComponent(pUnit, pEquipItem);
-              ITEM_RemoveItemFromBodyAndRecalc(pUnit, pEquipItem, byItemComponent);
-              bVar2 = TRUE;
-            }
-          }
-        }
+    for (int i = 0; i < 0xb; i++) {
+      D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, i);
+      if (!pItem) {
+        continue;
+      }
+      if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x203, ".\\UNIT\\Item.cpp") && !D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pItem, nullptr)) {
+        continue;
+      }
+      if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_DISABLED, 0x208, ".\\UNIT\\Item.cpp") && !D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pItem, nullptr)) {
+        continue;
+      }
+      if (ITEM_CheckItemEquipRequirements(pUnit, pItem)) {
+        continue;
       }
 
-      pBodyLocItem++;
-    } while (pBodyLocItem < 0xb);
+      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_DISABLED, 1);
+      ITEM_RemoveItemFromBodyAndRecalc(pUnit, pItem, D2Common::Units::GetItemComponent(pUnit, pItem));
+      bChanged = TRUE;
+    }
 
-    int nBodyLocIter = 100;
+    int nTries = 100;
+    BOOL bMore;
     do {
-      bIterRemaining = FALSE;
-      pBodyLocItem = 0;
-      do {
-        pEquipItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, pBodyLocItem);
-        if (pEquipItem) {
-          bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pEquipItem, ITEMFLAG_BROKEN, 0x226, ".\\UNIT\\Item.cpp");
-          if (!bItemFlag) {
-            bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pEquipItem, ITEMFLAG_DISABLED, 0x22a, ".\\UNIT\\Item.cpp");
-            if (bItemFlag || (pCarriedItem = D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pEquipItem, nullptr) , !pCarriedItem)) {
-              bMeetsRequirements = ITEM_CheckItemEquipRequirements(pUnit, pEquipItem);
-              if (bMeetsRequirements) {
-                D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pEquipItem, ITEMFLAG_DISABLED, 0);
-                ITEM_ReequipItemOnBody(pUnit, pEquipItem->eAnimMode.ePlayerMode, D2Common::Units::GetItemComponent(pUnit, pEquipItem), pEquipItem);
-
-                bIterRemaining = TRUE;
-                bVar2 = TRUE;
-              }
-            }
-          }
+      bMore = FALSE;
+      for (int i = 0; i < 0xb; i++) {
+        D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, i);
+        if (!pItem) {
+          continue;
+        }
+        if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x226, ".\\UNIT\\Item.cpp")) {
+          continue;
+        }
+        if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_DISABLED, 0x22a, ".\\UNIT\\Item.cpp") && D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pItem, nullptr)) {
+          continue;
+        }
+        if (!ITEM_CheckItemEquipRequirements(pUnit, pItem)) {
+          continue;
         }
 
-        pBodyLocItem++;
-      } while (pBodyLocItem < 0xb);
-    } while (bIterRemaining && nBodyLocIter--);
-
-    nBodyLocIter = 0;
-    do {
-      pEquipItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, nBodyLocIter);
-      if (pEquipItem) {
-        nItemQuality = D2Common::ITEMS::Items::GetItemQuality(pEquipItem);
-        if (nItemQuality == 5) {
-          bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pEquipItem, ITEMFLAG_BROKEN, 0x247, ".\\UNIT\\Item.cpp");
-          if (!bItemFlag) {
-            bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pEquipItem, ITEMFLAG_DISABLED, 0x248, ".\\UNIT\\Item.cpp");
-            if (!bItemFlag) {
-              ITEM_RemoveItemStatsFromOwner(pEquipItem, pUnit, 1, 0);
-              ITEM_ApplySocketableAndEquipStats(pEquipItem, pUnit, 0);
-            }
-          }
-        }
+        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_DISABLED, 0);
+        ITEM_ReequipItemOnBody(pUnit, pItem->eAnimMode.ePlayerMode, D2Common::Units::GetItemComponent(pUnit, pItem), pItem);
+        bMore = TRUE;
+        bChanged = TRUE;
       }
+    } while (bMore && nTries--);
 
-      nBodyLocIter++;
-    } while (nBodyLocIter < 0xb);
+    for (int i = 0; i < 0xb; i++) {
+      D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, i);
+      if (pItem && D2Common::ITEMS::Items::GetItemQuality(pItem) == 5 && !D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x247, ".\\UNIT\\Item.cpp")
+        && !D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_DISABLED, 0x248, ".\\UNIT\\Item.cpp")) {
+        ITEM_RemoveItemStatsFromOwner(pItem, pUnit, 1, 0);
+        ITEM_ApplySocketableAndEquipStats(pItem, pUnit, 0);
+      }
+    }
 
     ITEM_RestoreSkillSelections(pUnit, nSkillState);
-    if (!bVar2) {
-      return;
+    if (bChanged) {
+      if (pUnit->eUnitType == UNIT_PLAYER) {
+        Units::IfPlayer(pUnit);
+        Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
+      } else {
+        Monster::MonsterMessage(7, pUnit, nullptr);
+      }
     }
-    if (pUnit->eUnitType == UNIT_PLAYER) {
-      Units::IfPlayer(pUnit);
-      Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
-      return;
-    }
-
-    Monster::MonsterMessage(7, pUnit, nullptr);
 }
 
 static void thunk_ITEM_RecalcAllEquippedItems_Unref_004c16c0(D2UnitStrc * pUnit) {

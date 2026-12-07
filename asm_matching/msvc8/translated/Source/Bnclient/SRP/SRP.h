@@ -129,7 +129,7 @@ BOOL __fastcall SRP_ClientKeyExchange(struct D2Srp * * pThis, int, struct D2SrpC
 BOOL __fastcall SRP_ClientVerifyServerProof(struct D2Srp * * pThis, int, struct D2SrpCredentialsStrc * pSrpContext, uint8_t * pServerProof);
 uint32_t __stdcall SRP_ParseChallenge(uint32_t * pContext, char * szText, uint32_t * pModulusN, uint32_t * pGenerator, uint32_t * pServerPublicBBytes);
 void __fastcall SRP_ServerComputePublicB(struct D2Srp * * pThis, int, uint8_t * nContextBase);
-void __fastcall SRP_ClientVerifyAndComputeKey(struct D2Srp * * pThis, int, struct D2SrpServerSessionStrc * pContext, uint32_t * pServerProof);
+BOOL __fastcall SRP_ClientVerifyAndComputeKey(struct D2Srp * * pThis, int, struct D2SrpServerSessionStrc * pContext, uint32_t * pServerProof);
 // Registers: ppSrp in ECX (__thiscall); *ppSrp is forwarded to SRP_ComputeServerProof.
 void __fastcall SRP_ComputeFinalProof(struct D2Srp * * ppSrp, int, struct D2SrpServerSessionStrc * pContext);
 void __stdcall SRP_GlobalInit();

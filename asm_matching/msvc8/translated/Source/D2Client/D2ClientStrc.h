@@ -134,7 +134,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ClientStrc {
     /* 0x3DC */ D2ClientHotKeyStrc pHotKeys[16];
     /* 0x45C */ BYTE bWeaponSwap; // Secondary weapon set active
     /* 0x45D */ bool bUnused;
-    /* 0x45E */ short wGuildFlags;
+    /* 0x45E */ uint16_t wGuildFlags;
     /* 0x460 */ char szGuildTag[4];
     /* 0x464 */ char szGuildName[28];
     /* 0x480 */ uint8_t nGuildInfo[3];

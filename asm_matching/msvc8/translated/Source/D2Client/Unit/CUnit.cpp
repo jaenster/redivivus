@@ -1402,9 +1402,9 @@ void __fastcall CLIENT_SyncPathFromServer(D2UnitStrc * pDynamicPath) {
     pCurPath->dwPathPoints = pLocalPath->dwPathPoints;
     pCurPath->nSavedPathPoints = pLocalPath->nSavedPathPoints;
     short int nTmpY;
-    nTmpY = pLocalPath->nTargetY;
-    pCurPath->nTargetX = pLocalPath->nTargetX;
-    pCurPath->nTargetY = nTmpY;
+    nTmpY = pLocalPath->tTargetCoord.nY;
+    pCurPath->tTargetCoord.nX = pLocalPath->tTargetCoord.nX;
+    pCurPath->tTargetCoord.nY = nTmpY;
     nTmpY = pLocalPath->nPrevTargetY;
     pCurPath->nPrevTargetX = pLocalPath->nPrevTargetX;
     pCurPath->nPrevTargetY = nTmpY;

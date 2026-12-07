@@ -654,47 +654,32 @@ void __thiscall DRLGPATH_GetDirectionTripletPacked(uint32_t * pnDirOut, uint32_t
 // and checks for overshoot (velocity > remaining distance). Returns 0 if overshooting
 // (meaning the path would skip past the target), 1 otherwise.
 // Handles 0x200 flag for 6-bit direction wrapping (isometric adjustment).
-uint32_t __fastcall DRLGPATH_UpdatePathVelocityAndDirection(uint32_t * pPathData) {
-    uint32_t nVelY;
-    int nDistX;
-    int nDistY;
-    uint32_t nDirection;
-    if ((short int)*pPathData == (short int)pPathData[1] && *(short int*)((char*)pPathData + 2) == *(short int*)((char*)pPathData + 6)) {
-      memset(pPathData + 2, 0, 5 * sizeof(pPathData[0]));
-    } else {
-      uint32_t nVelX;
-      PATH::Path::DRLGPATH_CalcPathDirection((POINT*)(pPathData + 2), &nDirection, *pPathData, pPathData[1]);
-      *(char*)(pPathData + 7) = (char)nDirection;
-      if (pPathData[8] & 0x200) {
-        *(uint8_t*)(pPathData + 7) = (char)nDirection - 0x20U & 0x3f;
-      }
-
-      nVelX = (int)(((POINT*)(pPathData + 2))->x * pPathData[6]) >> 8;
-      nVelY = (int)(pPathData[3] * pPathData[6]) >> 8;
-      pPathData[4] = nVelX;
-      pPathData[5] = nVelY;
-      if ((int)nVelX < 0) {
-        nVelX = -nVelX;
-      }
-
-      nDistX = (uint32_t)(uint16_t)*pPathData - (uint32_t)(uint16_t)pPathData[1];
-      if (nDistX < 0) {
-        nDistX = -nDistX;
-      }
-      if ((int)nVelY < 0) {
-        nVelY = -nVelY;
-      }
-
-      nDistY = (uint32_t)*(uint16_t*)((char*)pPathData + 2) - (uint32_t)*(uint16_t*)((char*)pPathData + 6);
-      if (nDistY < 0) {
-        nDistY = -nDistY;
-      }
-      if ((int)nVelX > nDistX * 0x10000 && (int)nVelY > nDistY * 0x10000) {
-        return 0;
-      }
+uint32_t __fastcall DRLGPATH_UpdatePathVelocityAndDirection(D2PathSegmentStrc * pPath) {
+    if (pPath->tStart.nX == pPath->tTarget.nX && pPath->tStart.nY == pPath->tTarget.nY) {
+      pPath->tDirection.x = 0;
+      pPath->tDirection.y = 0;
+      pPath->nVelocityX = 0;
+      pPath->nVelocityY = 0;
+      pPath->nSpeed = 0;
+      return 1;
     }
 
-    return 1;
+    uint32_t nDirection;
+    PATH::Path::DRLGPATH_CalcPathDirection(&pPath->tDirection, &nDirection, pPath->tStart, pPath->tTarget);
+    pPath->nDirection = (uint8_t)nDirection;
+    if (pPath->dwFlags & 0x200) {
+      pPath->nDirection = (pPath->nDirection - 0x20) & 0x3f;
+    }
+
+    pPath->nVelocityX = (pPath->tDirection.x * pPath->nSpeed) >> 8;
+    pPath->nVelocityY = (pPath->tDirection.y * pPath->nSpeed) >> 8;
+    const int nAbsVelX = pPath->nVelocityX < 0 ? -pPath->nVelocityX : pPath->nVelocityX;
+    const int nDistX = pPath->tStart.nX - pPath->tTarget.nX;
+    const int nRangeX = (nDistX < 0 ? -nDistX : nDistX) << 16;
+    const int nAbsVelY = pPath->nVelocityY < 0 ? -pPath->nVelocityY : pPath->nVelocityY;
+    const int nDistY = pPath->tStart.nY - pPath->tTarget.nY;
+    const int nAbsDistY = nDistY < 0 ? -nDistY : nDistY;
+    return nAbsVelX <= nRangeX || nAbsVelY <= nAbsDistY << 16;
 }
 
 // Normalizes a pair of fixed-point values to prevent overflow in subsequent math.

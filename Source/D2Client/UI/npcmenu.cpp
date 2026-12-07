@@ -30,6 +30,7 @@
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/D2Game.h"
 #include "Source/D2Lang/D2Lang.h"
 #include "Source/D2Lang/Unicode/UnicodeChar.h"
@@ -67,9 +68,9 @@ typedef void (*fpListBoxItemActivated)();
 typedef void (__fastcall *fnUnitIterCallback)(void * pUnit);
 #endif
 
-uint32_t gNPCMenuSelectionPtrTable = 0x9; D2_GLOBAL_GUARD(gNPCMenuSelectionPtrTable, "gNPCMenuSelectionPtrTable");
+static uint32_t gNPCMenuSelectionPtrTable = 0x9; D2_STATIC_GUARD(gNPCMenuSelectionPtrTable, "gNPCMenuSelectionPtrTable");
 namespace D2Client::UI::npcmenu {
-short nMercNameId = -0x1; D2_GLOBAL_GUARD(nMercNameId, "D2Client::UI::npcmenu::nMercNameId");
+uint16_t nMercNameId = 0xffff; D2_GLOBAL_GUARD(nMercNameId, "D2Client::UI::npcmenu::nMercNameId");
 } // namespace D2Client::UI::npcmenu
 D2SpeechBankStrc gaNpcSpeechData_725498[12] = {
     {
@@ -4350,73 +4351,56 @@ void __stdcall NPCMENU_ExecuteShopTransaction(int32_t bSkipConfirm, uint8_t byMo
     // Static local variables (originally global data)
     static int gbNpcMenuExecutingTransaction; D2_STATIC_GUARD_BSS(gbNpcMenuExecutingTransaction, "D2Client::UI::npcmenu::NPCMENU_ExecuteShopTransaction::gbNpcMenuExecutingTransaction");
 
-    DWORD dwTickCount;
-    uint32_t nItemClassId;
-    D2ItemsTxt* pItemTxt;
-    uint8_t byTransactionCmd;
-    uint32_t dwBuyFlags;
-    POINT sDialogPos;
-    int32_t nDialogStrIdx;
-    if (gbNpcMenuTransactionPending == '\0') {
+    if (!gbNpcMenuTransactionPending) {
       Inv::INV_ReturnToShopFromRepair();
       return;
     }
 
+    uint8_t byTransactionCmd;
     switch (gNpcMenuState.nTransactionType) {
       case 1:
-        {
-          byTransactionCmd = 0x32;
-          break;
-        }
+        byTransactionCmd = 0x32;
+        break;
       case 2:
-        {
-          byTransactionCmd = 0x33;
-          break;
-        }
+        byTransactionCmd = 0x33;
+        break;
       case 3:
-        {
-          byTransactionCmd = 0x35;
-          Sound::SOUND_PlaySound(SOUND_CURSOR_AMAZON_SELECT, nullptr, 0, 0, 0);
-          break;
-        }
+        byTransactionCmd = 0x35;
+        Sound::SOUND_PlaySound(SOUND_CURSOR_AMAZON_SELECT, nullptr, 0, 0, 0);
+        break;
       default:
-        {
-          gNpcMenuState.eNpcUiState = NPCUI_SHOP;
-          Inv::INV_ReturnToShopFromRepair();
-          return;
-        }
+        gNpcMenuState.eNpcUiState = NPCUI_SHOP;
+        Inv::INV_ReturnToShopFromRepair();
+        return;
     }
 
-    D2UnitStrc* pUnit = 0;
-    eCollisionFlags eItemAnimMode = COLLIDE_NONE;
+    uint32_t nItemMode = 0;
     gNpcMenuState.nActiveContainer = 0;
-    BOOL bIsGamble = Inv::INV_GetGambleFlag();
-    if (bIsGamble) {
-      dwTickCount = GetTickCount();
-      if (dwTickCount - gbNpcMenuExecutingTransaction < 2000) {
+    D2UnitStrc* pUnit = 0;
+    if (Inv::INV_GetGambleFlag()) {
+      if (GetTickCount() - gbNpcMenuExecutingTransaction < 2000) {
         Inv::INV_ReturnToShopFromRepair();
         return;
       }
-
       gbNpcMenuExecutingTransaction = GetTickCount();
     } else {
-      D2UnitStrc* pCursorItem_lcl;
       pUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gnNpcMenuTransactionItemGUID, UNIT_ITEM);
-      if (!pUnit) {
+      if (pUnit) {
+        nItemMode = pUnit->eAnimMode.eMissileCollision;
+        if (gNpcMenuState.nTransactionType == 2) {
+          D2InventoryStrc* pInventory = gpNpcShopOwnerUnit->pInventory;
+          gNpcMenuState.nPreviousGold = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory) == pUnit;
+        }
+      } else {
         gNpcMenuState.eNpcUiState = NPCUI_SHOP;
         Inv::INV_HandleGambleMessage();
         gbNpcMenuShopTransactionActive = GetTickCount();
-        gnNpcMenuShopTransactionCost++;
+        ++gnNpcMenuShopTransactionCost;
         gbNpcMenuTransactionPending = 0;
         return;
       }
-
-      eItemAnimMode = pUnit->eAnimMode.eMissileCollision;
-      if (gNpcMenuState.nTransactionType == 2) {
-        pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(gpNpcShopOwnerUnit->pInventory);
-        gNpcMenuState.nPreviousGold = (uint32_t)(pCursorItem_lcl == pUnit);
-      }
     }
+
     if (bSkipConfirm) {
       Inv::INV_TrySetRepairMode();
     } else {
@@ -4426,59 +4410,45 @@ void __stdcall NPCMENU_ExecuteShopTransaction(int32_t bSkipConfirm, uint8_t byMo
     gNpcMenuState.eNpcUiState = NPCUI_TRANSACTION_PENDING;
     gdwNpcMenuLastClickTimestamp = GetTickCount();
     if (byTransactionCmd == 0x32) {
-      dwBuyFlags = (uint32_t)eItemAnimMode << 0x10;
       if (gNpcMenuState.nShopMode) {
-        dwBuyFlags |= 2;
+        nItemMode = ((uint32_t)(uint16_t)nItemMode << 16) | 2;
+      } else {
+        nItemMode = (uint32_t)(uint16_t)nItemMode << 16;
       }
       if (byMode & 4) {
-        if (!pUnit) {
-          nItemClassId = -1;
-        } else {
-          nItemClassId = pUnit->nClassId;
-        }
-
-        pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-        if (pItemTxt && pItemTxt->bMultibuy != '\0') {
-          dwBuyFlags |= 0x80000000;
+        D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(D2Common::Units::GetClassIdInline(pUnit));
+        if (pItemTxt && pItemTxt->bMultibuy) {
+          nItemMode |= 0x80000000;
         }
       }
-
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x32, gNpcMenuState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, dwBuyFlags, gNpcMenuState.nTransactionCost);
+      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x32, gNpcMenuState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, nItemMode, gNpcMenuState.nTransactionCost);
       gNpcMenuState.nLastTransactionGold = UNIT::SOUND_GetIdFromUnit(pUnit);
-    } else {
-      nDialogStrIdx = gNpcMenuState.nTransactionCost;
-      if (byTransactionCmd == 0x35) {
-        bIsGamble = Inv::INV_GetGambleFlag();
-        if (bIsGamble) {
-          nDialogStrIdx = -0x80000000;
-        } else {
-          if (pUnit) {
-            nDialogStrIdx = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_durability, 0);
-            byTransactionCmd = 0x35;
-          } else {
-            byTransactionCmd = 0x35;
-            nDialogStrIdx = 0;
-          }
-        }
+    } else if (byTransactionCmd == 0x35) {
+      if (Inv::INV_GetGambleFlag()) {
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(byTransactionCmd, gNpcMenuState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, (uint16_t)nItemMode, 0x80000000);
+      } else if (pUnit) {
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x35, gNpcMenuState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, (uint16_t)nItemMode, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_durability, 0));
+      } else {
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x35, gNpcMenuState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, (uint16_t)nItemMode, 0);
       }
-
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(byTransactionCmd, gNpcMenuState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, (uint32_t)eItemAnimMode, nDialogStrIdx);
+    } else {
+      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(byTransactionCmd, gNpcMenuState.nCurrentInteractedNpcGUID, gnNpcMenuTransactionItemGUID, (uint16_t)nItemMode, gNpcMenuState.nTransactionCost);
     }
+
     if (gNpcMenuState.pTransactionWaitDialog) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11b6);
       exit(-1);
     }
 
+    POINT sDialogPos;
     sDialogPos.x = 0;
     sDialogPos.y = 0;
     NPCMENU_CalculateDialogPosition(&sDialogPos);
     gNpcMenuState.pTransactionWaitDialog = Dialog::AllocDialogStrc(sDialogPos.x, sDialogPos.y, NPCMENU_EmptyDialogDrawHandler, nullptr, 0, 0, 1, 0, 0, 0, 1);
-    dwTickCount = GetTickCount();
-    gNpcMenuState.nCurrentNpcClassId = dwTickCount + 60000;
+    gNpcMenuState.nCurrentNpcClassId = GetTickCount() + 60000;
     gNpcMenuState.nCurrentNpcGUID = 0;
     Dialog::DIALOG_SetHighlightStyle(gNpcMenuState.pTransactionWaitDialog, 0);
     Dialog::AddStringData(gNpcMenuState.pTransactionWaitDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd19), 0xf, 0, 0, 1, 0, 0);
-    return;
 }
 
 void __stdcall NPCMENU_CancelShopTransaction() {
@@ -4590,190 +4560,106 @@ void __fastcall NPCMENU_OnItemInShop(int32_t nUnitGUID) {
 
 // 1.14d mac: 000c8797
 BOOL __fastcall NPCMENU_CalculateItemTransactionCost(D2UnitStrc * pUnit, int32_t nTransactionMode, int * pTransactionCost, uint16_t * pszBuffer, int32_t nBufferMaxLen) {
-    uint8_t bVar1;
-    D2UnitStrc* pNpcUnit;
-    int iVar2;
-    BOOL bIsIdentified;
-    int32_t nCalcCost;
-    uint16_t* pszCostLabel;
-    uint16_t nStrTableId;
-    uint32_t nItemClassId;
-    uint16_t wszCostValue[20];
-    char szCostValue[20];
-    int bCanRepair;
-    D2BitBufferStrc* pQuestBitBuf;
     *pTransactionCost = 0;
     if (!pUnit) {
       return 0;
     }
-
-    eD2ItemTypes eItemType;
-    eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit);
-    if (eItemType == ITEMTYPE_Gold) {
+    if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit) == ITEMTYPE_Gold) {
       return 0;
     }
-    if (!nTransactionMode) {
-      nCalcCost = 0;
-      if (gNpcMenuState.nShopMode) {
-        nCalcCost = 2;
+
+    uint16_t nStrTableId = 0;
+    if (nTransactionMode) {
+      const uint32_t nItemClassId = pUnit->nClassId;
+      if (!gNpcMenuState.bInteractingWithNpc) {
+        return 0;
       }
-      if (!gNpcMenuState.bInteractingWithNpc || (pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) , !pNpcUnit)) {
-        iVar2 = -1;
-      } else {
-        iVar2 = pNpcUnit->nClassId;
+      if (!UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER)) {
+        return 0;
       }
 
-      pQuestBitBuf = gNpcMenuState.pBitBuffer;
-      bVar1 = GAME::Game::GetDificulity();
-      nItemClassId = (uint32_t)bVar1;
-      pNpcUnit = UNIT::Player::GetPlayerUnit_Net();
-      nCalcCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pNpcUnit, pUnit, nItemClassId, pQuestBitBuf, iVar2, nCalcCost);
-      *pTransactionCost = nCalcCost;
-      nStrTableId = 0xd01;
-      goto format_cost;
-    }
-
-    uint32_t nItemClassIdOrFlag;
-    nItemClassIdOrFlag = pUnit->nClassId;
-    if (!gNpcMenuState.bInteractingWithNpc) {
-      return 0;
-    }
-
-    pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
-    if (!pNpcUnit) {
-      return 0;
-    }
-
-    pNpcUnit = GetInteractedUnit();
-    if (!pNpcUnit) {
-      nItemClassId = -1;
-    } else {
-      nItemClassId = pNpcUnit->nClassId;
-    }
-
-    D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassIdOrFlag);
-    if (nItemClassId <= 0x195) {
-      if (nItemClassId != 0x195) {
-        switch (nItemClassId) {
-          case 0x93:
-
-          case 0x94:
-
-          case 0xb1:
-
-          case 199:
-
-          case 0xca:
-
-          case 0xf6:
-
-          case 0xfc:
-
-          case 0xfe:
-
-          case 0xff:
-            break;
-          default:
-            return 0;
-          case 0x9a:
-
-          case 0xb2:
-
-          case 0xfd:
-
-          case 0x101:
-            goto repair_or_sell_price;
-          case 0xf4:
-
-          case 0xf5:
-
-          case 0x109:
-            bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp");
-          if (bIsIdentified == 1) {
-            pszBuffer[0] = L'\0';
-            pszBuffer[1] = L'\0';
+      D2UnitStrc* pNpc = GetInteractedUnit();
+      const uint32_t nNpcClassId = !pNpc ? -1 : pNpc->nClassId;
+      D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+      switch (nNpcClassId) {
+        case 0xf4:
+        case 0xf5:
+        case 0x109:
+          if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp") == 1) {
+            memset(pszBuffer, 0, 2 * sizeof(*pszBuffer));
             return 1;
           }
-
-          bIsIdentified = D2Common::QuestRecord::GetQuestState(gNpcMenuState.pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_Completed);
-          *pTransactionCost = bIsIdentified ? 0 : 100;
+          *pTransactionCost = D2Common::QuestRecord::GetQuestState(gNpcMenuState.pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_Completed) ? 0 : 100;
           nStrTableId = 0xd04;
-          goto format_cost;
+          break;
+
+        case 0x9a:
+        case 0xb2:
+        case 0xfd:
+        case 0x101:
+        case 0x1ff:
+          if (Inv::INV_IsRepairMode()) {
+            if (!D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x147b, ".\\UI\\npcmenu.cpp")) {
+              D2Lang::Unicode::UNISYS::AppendToBuffer(pszBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xfb6));
+              ui::AppendAsWideChar(pszBuffer, 1);
+              return 1;
+            }
+            if (!NPCMENU_CanItemBeRepaired(pUnit)) {
+              return 0;
+            }
+            D2UnitStrc* pVendor = GetInteractedUnit();
+            *pTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(UNIT::Player::GetPlayerUnit_Net(), pUnit, GAME::Game::GetDificulity(), gNpcMenuState.pBitBuffer, !pVendor ? -1 : pVendor->nClassId, 3);
+            nStrTableId = 0xd02;
+            break;
+          }
+
+        case 0x93:
+        case 0x94:
+        case 0xb1:
+        case 0xc7:
+        case 0xca:
+        case 0xf6:
+        case 0xfc:
+        case 0xfe:
+        case 0xff:
+        case 0x195:
+        case 0x200:
+        case 0x201:
+        case 0x202: {
+          if (!D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemFlag_Monster(pUnit)) {
+            return 0;
+          }
+          D2UnitStrc* pVendor = GetInteractedUnit();
+          *pTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(UNIT::Player::GetPlayerUnit_Net(), pUnit, GAME::Game::GetDificulity(), gNpcMenuState.pBitBuffer, !pVendor ? -1 : pVendor->nClassId, 1);
+          nStrTableId = 0xd03;
+          break;
         }
-      }
-    } else if (nItemClassId != 0x1ff) {
-      if (nItemClassId <= 0x1ff) {
-        return 0;
-      }
-      if (nItemClassId > 0x202) {
-        return 0;
       }
     } else {
-      repair_or_sell_price:
-      nItemClassIdOrFlag = Inv::INV_IsRepairMode();
-      if (nItemClassIdOrFlag) {
-        bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x147b, ".\\UI\\npcmenu.cpp");
-        if (!bIsIdentified) {
-          pszCostLabel = D2Lang::StrTable::strtable::GetLocaleString(0xfb6);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(pszBuffer, pszCostLabel);
-          ui::AppendAsWideChar(pszBuffer, 1);
-          return 1;
-        }
-
-        bCanRepair = NPCMENU_CanItemBeRepaired(pUnit);
-        if (!bCanRepair) {
-          return 0;
-        }
-
-        pNpcUnit = GetInteractedUnit();
-        if (!pNpcUnit) {
-          iVar2 = -1;
-        } else {
-          iVar2 = pNpcUnit->nClassId;
-        }
-
-        nCalcCost = 3;
-        pQuestBitBuf = gNpcMenuState.pBitBuffer;
-        bVar1 = GAME::Game::GetDificulity();
-        nItemClassId = (uint32_t)bVar1;
-        pNpcUnit = UNIT::Player::GetPlayerUnit_Net();
-        nCalcCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pNpcUnit, pUnit, nItemClassId, pQuestBitBuf, iVar2, nCalcCost);
-        *pTransactionCost = nCalcCost;
-        nStrTableId = 0xd02;
-        goto format_cost;
+      int nCostMode = 0;
+      if (gNpcMenuState.nShopMode) {
+        nCostMode = 2;
       }
+      D2UnitStrc* pVendor = gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : nullptr;
+      const int nVendorId = !pVendor ? -1 : pVendor->nClassId;
+      *pTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(UNIT::Player::GetPlayerUnit_Net(), pUnit, GAME::Game::GetDificulity(), gNpcMenuState.pBitBuffer, nVendorId, nCostMode);
+      nStrTableId = 0xd01;
     }
 
-    bIsIdentified = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemFlag_Monster(pUnit);
-    if (!bIsIdentified) {
+    if (!nStrTableId) {
       return 0;
     }
 
-    pNpcUnit = GetInteractedUnit();
-    if (!pNpcUnit) {
-      iVar2 = -1;
-    } else {
-      iVar2 = pNpcUnit->nClassId;
-    }
-
-    nCalcCost = 1;
-    pQuestBitBuf = gNpcMenuState.pBitBuffer;
-    bVar1 = GAME::Game::GetDificulity();
-    nItemClassId = (uint32_t)bVar1;
-    pNpcUnit = UNIT::Player::GetPlayerUnit_Net();
-    nCalcCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pNpcUnit, pUnit, nItemClassId, pQuestBitBuf, iVar2, nCalcCost);
-    *pTransactionCost = nCalcCost;
-    nStrTableId = 0xd03;
-    format_cost:
-    pszCostLabel = D2Lang::StrTable::strtable::GetLocaleString(nStrTableId);
-    nCalcCost = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pszCostLabel);
-    if (nCalcCost + 10 > nBufferMaxLen) {
+    uint16_t* pszCostLabel = D2Lang::StrTable::strtable::GetLocaleString(nStrTableId);
+    if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pszCostLabel) + 10 > nBufferMaxLen) {
       return 0;
     }
 
     D2Lang::Unicode::UNISYS::STRING_CopyWideString(pszBuffer, pszCostLabel);
+    uint16_t wszCostValue[20];
     Fog::File::CONTAINER_InitializeBuffer(wszCostValue, 2, 0x14, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szCostValue, "%d", *pTransactionCost);
+    char szCostValue[20];
+    wsprintfA(szCostValue, "%d", *pTransactionCost);
     D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszCostValue, szCostValue, 0x13);
     D2Lang::Unicode::UNISYS::AppendToBuffer(pszBuffer, wszCostValue);
     return 1;
@@ -4943,7 +4829,7 @@ D2BitBufferStrc * __stdcall GetQuestInfo() {
 // Resets the NPC menu: nMercNameId = -1, NPCMENU_Cleanup, NPCMENU_Initialize, clears gbNpcMenuRandomDialogSeed and the two flag bytes (+0x11, bUpdated) of every D2NPCSpeech entry.
 // 1.14d mac: 000c8d1f
 void __stdcall ResetNPCSpeeches() {
-    nMercNameId = -1;
+    nMercNameId = 0xffff;
     NPCMENU_Cleanup();
     NPCMENU_Initialize();
     gNpcMenuState.bRandomDialogSeed = 0;
@@ -5081,215 +4967,126 @@ void __fastcall NPCMENU_ClearHireListAndStopNpcSound(int32_t nNpcGuid) {
 
 // 1.14d mac: 000c778e
 int __fastcall ShopAction(D2UnitStrc * pUnit, D2UnitStrc * pItem, DWORD dwSell, DWORD unk, DWORD dwItemCost, DWORD dwMode, DWORD _2, DWORD _3) {
-    uint8_t bVar1;
-    BOOL bGambleEnabled;
-    uint32_t bIsRepairMode;
-    int bCanRepair;
-    D2UnitStrc* pCursorItem_lcl;
-    bool bValidNpc;
-    uint32_t nDifficultyId;
-    int32_t nTransactionMode;
-    D2BitBufferStrc* pBitBuffer;
-    pfnItemTransactionCb pOutputBitBuffer;
-    if (!gNpcMenuState.bInteractingWithNpc) {
-      return 0;
-    }
-
-    D2UnitStrc* pNpc;
-    pNpc = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
+    D2UnitStrc* pNpc = gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : nullptr;
     if (!pNpc) {
       return 0;
     }
 
-    int nNpcId;
-    nNpcId = pNpc->nClassId;
+    const int nNpcId = pNpc->nClassId;
     if (_3) {
-      if (nNpcId <= 0xfd) {
-        if (nNpcId == 0xfd || nNpcId == 0x9a) {
-          goto repair_all;
-        }
-
-        bValidNpc = nNpcId == 0xb2;
-      } else {
-        if (nNpcId == 0x101) {
-          goto repair_all;
-        }
-
-        bValidNpc = nNpcId == 0x1ff;
-      }
-      if (!bValidNpc) {
-        return 0;
+      switch (nNpcId) {
+        case 0x9a:
+        case 0xb2:
+        case 0xfd:
+        case 0x101:
+        case 0x1ff:
+          break;
+        default:
+          return 0;
       }
 
-      repair_all:
-      bGambleEnabled = Inv::INV_GetGambleFlag();
-      if (!bGambleEnabled) {
+      if (!Inv::INV_GetGambleFlag()) {
         return 1;
       }
 
-      pOutputBitBuffer = 0;
-      pBitBuffer = gNpcMenuState.pBitBuffer;
-      gNpcMenuState.nTransactionCost = D2Common::ITEMS::Items::ITEMS_CalculateRepairAllCost(nullptr, pUnit, nNpcId, (uint32_t)GAME::Game::GetDificulity(), pBitBuffer, pOutputBitBuffer);
+      gNpcMenuState.nTransactionCost = D2Common::ITEMS::Items::ITEMS_CalculateRepairAllCost(nullptr, pUnit, nNpcId, GAME::Game::GetDificulity(), gNpcMenuState.pBitBuffer, 0);
       gNpcMenuState.nTransactionType = 3;
       gbNpcMenuTransactionPending = 1;
       gnNpcMenuTransactionItemGUID = 0;
       GAME::Select::SELECT_UpdateUnitSelection(nullptr);
       gNpcMenuState.nPendingUnk = unk;
       gNpcMenuState.nPendingItemCost = dwItemCost;
-      NPCMENU_ExecuteShopTransaction(1, (uint8_t)dwMode);
-      return 1;
-    }
-
-    eD2ItemTypes eItemType;
-    eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem);
-    if (eItemType == ITEMTYPE_Gold) {
-      return 0;
-    }
-    if (_2) {
-      DWORD dwTickCount;
-      dwTickCount = GetTickCount();
-      if (dwTickCount - gdwNpcMenuLastClickTimestamp < 500) {
+    } else {
+      if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem) == ITEMTYPE_Gold) {
         return 0;
       }
-    }
-
-    gNpcMenuState.nPendingUnk = unk;
-    gNpcMenuState.nPendingItemCost = dwItemCost;
-    if (dwSell != 1) {
-      pNpc = UNIT::Player::GetPlayerUnit_UI();
-      pNpc = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pNpc->pInventory);
-      if (pNpc) {
+      if (_2 && GetTickCount() - gdwNpcMenuLastClickTimestamp < 500) {
         return 0;
       }
 
-      gNpcMenuState.nTransactionType = 1;
-      nTransactionMode = 0;
-      if (gNpcMenuState.nShopMode) {
-        nTransactionMode = 2;
-      }
-
-      calc_transaction_cost:
-      pBitBuffer = gNpcMenuState.pBitBuffer;
-      bVar1 = GAME::Game::GetDificulity();
-      nDifficultyId = (uint32_t)bVar1;
-      pNpc = pItem;
-      pCursorItem_lcl = UNIT::Player::GetPlayerUnit_Net();
-      gNpcMenuState.nTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pCursorItem_lcl, pNpc, nDifficultyId, pBitBuffer, nNpcId, nTransactionMode);
-      goto stage_transaction;
-    }
-    if (nNpcId <= 0x195) {
-      if (nNpcId != 0x195) {
+      gNpcMenuState.nPendingUnk = unk;
+      gNpcMenuState.nPendingItemCost = dwItemCost;
+      if (dwSell == 1) {
         switch (nNpcId) {
-          case 0x93:
-
-          case 0x94:
-
-          case 0xb1:
-
-          case 199:
-
-          case 0xca:
-
-          case 0xfc:
-
-          case 0xfe:
-
-          case 0xff:
+          case 0x9a:
+          case 0xb2:
+          case 0xfd:
+          case 0x101:
+          case 0x1ff:
+            if (Inv::INV_IsRepairMode()) {
+              if (!NPCMENU_CanItemBeRepaired(pItem)) {
+                return 0;
+              }
+              gNpcMenuState.nTransactionType = 3;
+              gNpcMenuState.nTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(UNIT::Player::GetPlayerUnit_Net(), pItem, GAME::Game::GetDificulity(), gNpcMenuState.pBitBuffer, nNpcId, 3);
+              break;
+            }
+            gNpcMenuState.nTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(UNIT::Player::GetPlayerUnit_Net(), pItem, GAME::Game::GetDificulity(), gNpcMenuState.pBitBuffer, nNpcId, 1);
+            if (!D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemFlag_Monster(pItem)) {
+              return 0;
+            }
+            gNpcMenuState.nTransactionType = 2;
             break;
+
+          case 0x93:
+          case 0x94:
+          case 0xb1:
+          case 0xc7:
+          case 0xca:
+          case 0xfc:
+          case 0xfe:
+          case 0xff:
+          case 0x195:
+          case 0x200:
+          case 0x201:
+          case 0x202:
+            gNpcMenuState.nTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(UNIT::Player::GetPlayerUnit_Net(), pItem, GAME::Game::GetDificulity(), gNpcMenuState.pBitBuffer, nNpcId, 1);
+            if (!D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemFlag_Monster(pItem)) {
+              return 0;
+            }
+            gNpcMenuState.nTransactionType = 2;
+            break;
+
+          case 0xf4:
+          case 0xf5:
+          case 0xf6:
+          case 0x109:
+          case 0x208:
+            if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp") == 1) {
+              return 0;
+            }
+            gNpcMenuState.nTransactionType = 4;
+            break;
+
           default:
             return 0;
-          case 0x9a:
-
-          case 0xb2:
-
-          case 0xfd:
-
-          case 0x101:
-            goto case_0x1ff;
-          case 0xf4:
-
-          case 0xf5:
-
-          case 0xf6:
-
-          case 0x109:
-            goto case_0x208;
         }
+      } else {
+        D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+        if (D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory)) {
+          return 0;
+        }
+        gNpcMenuState.nTransactionType = 1;
+        int nTransactionMode = 0;
+        if (gNpcMenuState.nShopMode) {
+          nTransactionMode = 2;
+        }
+        gNpcMenuState.nTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(UNIT::Player::GetPlayerUnit_Net(), pItem, GAME::Game::GetDificulity(), gNpcMenuState.pBitBuffer, nNpcId, nTransactionMode);
       }
 
-      price_sale:
-      nTransactionMode = 1;
-      pBitBuffer = gNpcMenuState.pBitBuffer;
-      bVar1 = GAME::Game::GetDificulity();
-    } else {
-      switch (nNpcId) {
-        case 0x1ff:
-          case_0x1ff:
-          bIsRepairMode = Inv::INV_IsRepairMode();
-        if (bIsRepairMode) {
-          bCanRepair = NPCMENU_CanItemBeRepaired(pItem);
-          if (!bCanRepair) {
-            return 0;
-          }
-
-          gNpcMenuState.nTransactionType = 3;
-          nTransactionMode = 3;
-          goto calc_transaction_cost;
-        }
-
-        nTransactionMode = 1;
-        pBitBuffer = gNpcMenuState.pBitBuffer;
-        bVar1 = GAME::Game::GetDificulity();
-        break;
-        case 0x200:
-
-        case 0x201:
-
-        case 0x202:
-          goto price_sale;
-        default:
-          return 0;
-        case 0x208:
-          case_0x208:
-          bGambleEnabled = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp");
-        if (bGambleEnabled == 1) {
-          return 0;
-        }
-
-        gNpcMenuState.nTransactionType = 4;
-        goto stage_transaction;
+      gbNpcMenuTransactionPending = 1;
+      gnNpcMenuTransactionItemGUID = D2Common::Units::GetGUIDInline(pItem);
+      gbNpcMenuTransactionConfirmed = D2Common::Units::GetClassIdInline(pItem);
+      GAME::Select::SELECT_UpdateUnitSelection(nullptr);
+      if (!((gNpcMenuState.nTransactionType == 2 && _2) || (gNpcMenuState.nTransactionType == 1 && _2))) {
+        Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+        gNpcMenuState.eNpcUiState = NPCUI_CONFIRM_TRANSACTION;
+        NPCMENU_ShowTransactionConfirmDialog();
+        return 1;
       }
     }
 
-    nDifficultyId = (uint32_t)bVar1;
-    pNpc = pItem;
-    pCursorItem_lcl = UNIT::Player::GetPlayerUnit_Net();
-    gNpcMenuState.nTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pCursorItem_lcl, pNpc, nDifficultyId, pBitBuffer, nNpcId, nTransactionMode);
-    bGambleEnabled = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemFlag_Monster(pItem);
-    if (!bGambleEnabled) {
-      return 0;
-    }
-
-    gNpcMenuState.nTransactionType = 2;
-    stage_transaction:
-    gbNpcMenuTransactionPending = 1;
-    if (!pItem) {
-      gnNpcMenuTransactionItemGUID = -1;
-      gbNpcMenuTransactionConfirmed = -1;
-    } else {
-      gnNpcMenuTransactionItemGUID = pItem->nUnitGUID;
-      gbNpcMenuTransactionConfirmed = pItem->nClassId;
-    }
-
-    GAME::Select::SELECT_UpdateUnitSelection(nullptr);
-    if ((gNpcMenuState.nTransactionType == 2 || gNpcMenuState.nTransactionType == 1) && _2) {
-      NPCMENU_ExecuteShopTransaction(1, (uint8_t)dwMode);
-      return 1;
-    }
-
-    Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
-    gNpcMenuState.eNpcUiState = NPCUI_CONFIRM_TRANSACTION;
-    NPCMENU_ShowTransactionConfirmDialog();
+    NPCMENU_ExecuteShopTransaction(1, dwMode);
     return 1;
 }
 
@@ -6777,111 +6574,53 @@ int __stdcall NPCMENU_EnableKashyaHireOption() {
 // bAddTradeOption: 0 removes the trade option from the NPC's menu, nonzero inserts it (before the hire option).
 // 1.14d mac: 000c90fb
 static BOOL __stdcall NPCMENU_ConfigureMenuOption(BOOL bAddTradeOption, int32_t nNpcMenuOptionId) {
-    D2NpcMenuOptionFunc* pdwCallbackSlot;
-    int nOptionsCount;
-    D2NpcMenuOptionFunc* pnCallbackSlot;
-    int nOptionIdx;
-    D2NpcMenuOptionFunc* ppfnCallback;
-    uint16_t* pwStringIdSlot;
-    short int* pnOptionStringIdSlot;
-    BOOL bIsExpansion = Fog::D2CheckExpansionGame();
-    if (bIsExpansion) {
-      bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
-      if (bIsExpansion) {
-        if (bAddTradeOption) {
-          nOptionsCount = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount;
-          nOptionIdx = 0;
-          if (nOptionsCount > 0) {
-            ppfnCallback = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback;
-            do {
-              if (*ppfnCallback == NPCMENU_RequestMercResurrect) {
-                return 1;
-              }
+    if (!Fog::D2CheckExpansionGame() || !GAME::Game::CLIENT_CheckExpansion()) {
+      return 0;
+    }
 
-              nOptionIdx++;
-              ppfnCallback++;
-            } while (nOptionIdx < nOptionsCount);
-          }
-
-          nOptionIdx = 0;
-          if (nOptionsCount > 0) {
-            ppfnCallback = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback;
-            do {
-              if (*ppfnCallback == NPCMENU_BuildMercHireMenu) {
-                nOptionsCount--;
-                if (nOptionsCount >= nOptionIdx) {
-                  pwStringIdSlot = (uint16_t*)&NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[nOptionsCount + 1];
-                  pdwCallbackSlot = &NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[nOptionsCount + 1];
-                  nOptionsCount = nOptionsCount - nOptionIdx + 1;
-                  do {
-                    *pdwCallbackSlot = pdwCallbackSlot[-1];
-                    *pwStringIdSlot = pwStringIdSlot[-1];
-                    pdwCallbackSlot--;
-                    pwStringIdSlot--;
-                    nOptionsCount--;
-                  } while (nOptionsCount);
-                }
-
-                NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount++;
-                NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[nOptionIdx] = NPCMENU_RequestMercResurrect;
-                NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[nOptionIdx] = 0x1507;
-                return 1;
-              }
-
-              nOptionIdx++;
-              ppfnCallback++;
-            } while (nOptionIdx < nOptionsCount);
-          }
-
-          nOptionsCount--;
-          pwStringIdSlot = (uint16_t*)&NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[nOptionsCount + 1];
-          pdwCallbackSlot = &NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[nOptionsCount + 1];
-          for (nOptionIdx = 0; nOptionIdx < 1; nOptionIdx++) {
-            *pdwCallbackSlot = pdwCallbackSlot[-1];
-            *pwStringIdSlot = pwStringIdSlot[-1];
-            pdwCallbackSlot--;
-            pwStringIdSlot--;
-          }
-
-          NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount++;
-          NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[nOptionsCount] = NPCMENU_RequestMercResurrect;
-          NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[nOptionsCount] = 0x1507;
-        } else {
-          nOptionsCount = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount;
-          nOptionIdx = 0;
-          if (nOptionsCount > 0) {
-            ppfnCallback = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback;
-            do {
-              if (*ppfnCallback == NPCMENU_RequestMercResurrect) {
-                if (nOptionIdx < nOptionsCount - 1) {
-                  pnOptionStringIdSlot = &NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[nOptionIdx];
-                  pnCallbackSlot = &NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[nOptionIdx];
-                  do {
-                    *pnCallbackSlot = pnCallbackSlot[1];
-                    *pnOptionStringIdSlot = pnOptionStringIdSlot[1];
-                    nOptionIdx++;
-                    pnCallbackSlot++;
-                    pnOptionStringIdSlot++;
-                  } while (nOptionIdx < NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount - 1);
-                }
-
-                NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount--;
-                return 1;
-              }
-
-              nOptionIdx++;
-              ppfnCallback++;
-            } while (nOptionIdx < nOptionsCount);
-
-            return 1;
-          }
+    if (bAddTradeOption) {
+      for (int i = 0; i < NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount; i++) {
+        if (NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[i] == NPCMENU_RequestMercResurrect) {
+          return 1;
         }
+      }
 
+      for (int i = 0; i < NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount; i++) {
+        if (NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[i] == NPCMENU_BuildMercHireMenu) {
+          for (int j = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount - 1; j >= i; j--) {
+            NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[j + 1] = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[j];
+            NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[j + 1] = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[j];
+          }
+          NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount++;
+          NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[i] = NPCMENU_RequestMercResurrect;
+          NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[i] = 0x1507;
+          return 1;
+        }
+      }
+
+      int nPos = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount - 1;
+      for (int j = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount - 1; j >= nPos; j--) {
+        NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[j + 1] = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[j];
+        NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[j + 1] = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[j];
+      }
+      NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount++;
+      NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[nPos] = NPCMENU_RequestMercResurrect;
+      NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[nPos] = 0x1507;
+      return 1;
+    }
+
+    for (int i = 0; i < NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount; i++) {
+      if (NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[i] == NPCMENU_RequestMercResurrect) {
+        for (int j = i; j < NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount - 1; j++) {
+          NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[j] = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionCallback[j + 1];
+          NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[j] = NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionStringId[j + 1];
+        }
+        NPC::D2NpcMenuOptions[nNpcMenuOptionId].nOptionsCount--;
         return 1;
       }
     }
 
-    return 0;
+    return 1;
 }
 
 // Warriv (monstats 155) menu row 13: adds option string 3382 (WarrivMenu1b, "Go East") with callback 004b5140.
@@ -6997,14 +6736,7 @@ static void __stdcall NPCMENU_HandleMenuSelection(D2UnitStrc * pUnit, int32_t bR
     }
 }; D2_STATIC_GUARD(gaNpcMenuQuestCallbackTable, "D2Client::UI::npcmenu::NPCMENU_HandleMenuSelection::gaNpcMenuQuestCallbackTable");
 
-    uint32_t nClassId;
-    DWORD bMenuUiOpened;
-    int nSpeechLoopIdx;
-    eD2Sounds nSoundId;
-    int nNpcClassId;
     GAME::Game::UI_ResetInputState();
-    int nGreetingMode;
-    nGreetingMode = 0;
     if (!pUnit) {
       gNpcMenuState.eNpcUiState = NPCUI_NONE;
       Inv::INV_ResetHoverAndContextState();
@@ -7013,91 +6745,61 @@ static void __stdcall NPCMENU_HandleMenuSelection(D2UnitStrc * pUnit, int32_t bR
       return;
     }
 
-    uint16_t wStatLayer;
-    wStatLayer = 0;
-    eD2UnitStat eStat;
-    eStat = UNITSTAT_gold;
     gNpcMenuState.eNpcUiState = NPCUI_MENU;
     gNpcMenuState.nTransactionType = 0;
-    gNpcMenuState.nPlayerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), eStat, wStatLayer);
+    gNpcMenuState.nPlayerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
     ui::UI_CloseActivePanels(0, 0);
     if (!bReopenMenu) {
-      D2UnitStrc* pNpcUnit = !gNpcMenuState.bInteractingWithNpc ? 0 : UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
-      if (pUnit == pNpcUnit) {
+      if (pUnit == (gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : nullptr)) {
         return;
       }
-      if (gNpcMenuState.bInteractingWithNpc) {
-        pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
-        if (pNpcUnit) {
-          NPCMENU_CloseAndResetAll();
-          return;
-        }
+      if (gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : nullptr) {
+        NPCMENU_CloseAndResetAll();
+        return;
       }
     } else if (gNpcMenuState.bInteractingWithNpc) {
       UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
     }
 
-    int32_t nMenuEntryIdx;
-    nMenuEntryIdx = gNPCMenuSelectionPtrTable;
     gNpcMenuState.bInteractingWithNpc = 1;
     gNpcMenuState.nCurrentInteractedNpcGUID = pUnit->nUnitGUID;
     gNpcMenuState.nCurrentInteractedNpcClassId = pUnit->nClassId;
     pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-    nNpcClassId = pUnit->nClassId;
-    NPCMENU_CheckQuestDependentCallbacks(gaNpcMenuQuestCallbackTable, nNpcClassId, gNpcMenuState.pBitBuffer, nMenuEntryIdx);
+    int nNpcClassId = pUnit->nClassId;
+    NPCMENU_CheckQuestDependentCallbacks(gaNpcMenuQuestCallbackTable, nNpcClassId, gNpcMenuState.pBitBuffer, gNPCMenuSelectionPtrTable);
     if (gNpcMenuState.nNpcSoundIndex) {
       if (gNpcMenuState.nNpcClassId) {
         Sound::SOUND_StopById(gNpcMenuState.nNpcClassId);
         gNpcMenuState.nNpcClassId = 0;
       }
-
       gNpcMenuState.nNpcSoundIndex = 0;
     }
 
-    nClassId = pUnit->nClassId;
-    if (nClassId <= 0xfc) {
-      if (nClassId != 0xfc) {
-        if (nClassId != 0x96) {
-          if (nClassId != 0xc6) {
-            goto open_npc_menu;
-          }
-
-          nClassId = (uint32_t)(nMercNameId != -1);
-          nMenuEntryIdx = 8;
-        } else {
-          wStatLayer = 0;
-          eStat = UNITSTAT_level;
-          nSpeechLoopIdx = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), eStat, wStatLayer);
-          if (nSpeechLoopIdx >= 8) {
-            NPCMENU_EnableKashyaHireOption();
-          }
-
-          nMenuEntryIdx = 0xb;
-          nClassId = (uint32_t)(nMercNameId != -1);
+    switch ((uint32_t)pUnit->nClassId) {
+      case 0x96:
+        if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_level, 0) >= 8) {
+          NPCMENU_EnableKashyaHireOption();
         }
-      } else {
-        nMenuEntryIdx = 0x18;
-        nClassId = (uint32_t)(nMercNameId != -1);
-      }
-    } else if (nClassId != 0x16f) {
-      if (nClassId != 0x203) {
-        goto open_npc_menu;
-      }
-
-      nClassId = (uint32_t)(nMercNameId != -1);
-      nMenuEntryIdx = 0x2b;
-    } else {
-      nMenuEntryIdx = 0x15;
-      nClassId = (uint32_t)(nMercNameId != -1);
+        NPCMENU_ConfigureMenuOption(nMercNameId != 0xffff, 0xb);
+        break;
+      case 0xc6:
+        NPCMENU_ConfigureMenuOption(nMercNameId != 0xffff, 8);
+        break;
+      case 0xfc:
+        NPCMENU_ConfigureMenuOption(nMercNameId != 0xffff, 0x18);
+        break;
+      case 0x16f:
+        NPCMENU_ConfigureMenuOption(nMercNameId != 0xffff, 0x15);
+        break;
+      case 0x203:
+        NPCMENU_ConfigureMenuOption(nMercNameId != 0xffff, 0x2b);
+        break;
     }
 
-    NPCMENU_ConfigureMenuOption(nClassId, nMenuEntryIdx);
-    open_npc_menu:
-    bMenuUiOpened = ui::SetUIFlag(UI_NPCMENU, UI_SET, 0);
-    if (!bMenuUiOpened) {
+    if (!ui::SetUIFlag(UI_NPCMENU, UI_SET, 0)) {
       gNpcMenuState.eNpcUiState = NPCUI_NONE;
       pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x30, 1, pUnit->nUnitGUID);
+      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x30, 1, D2Common::Units::GetGUIDInline(pUnit));
       gNpcMenuState.bInteractingWithNpc = 0;
       NPCMENU_ClearHireListAndStopNpcSound(pUnit->nUnitGUID);
       return;
@@ -7108,27 +6810,22 @@ static void __stdcall NPCMENU_HandleMenuSelection(D2UnitStrc * pUnit, int32_t bR
       return;
     }
 
-    nSpeechLoopIdx = 0;
-    if (D2NPCSpeechCount > 0) {
-      do {
-        if (D2NPCSpeech[nSpeechLoopIdx].nNpcID == nNpcClassId) {
-          if (D2NPCSpeech[nSpeechLoopIdx].bUpdated == '\x01') {
-            D2NPCSpeech[nSpeechLoopIdx].bUpdated = '\0';
-            nGreetingMode = 2;
-          }
-          if (D2NPCSpeech[nSpeechLoopIdx].bGreeting != '\x01') {
-            return;
-          }
-
-          D2NPCSpeech[nSpeechLoopIdx].bGreeting = '\0';
-          break;
+    int nGreetingMode = 0;
+    for (int i = 0; i < D2NPCSpeechCount; i++) {
+      if (D2NPCSpeech[i].nNpcID == nNpcClassId) {
+        if (D2NPCSpeech[i].bUpdated == 1) {
+          D2NPCSpeech[i].bUpdated = 0;
+          nGreetingMode = 2;
         }
-
-        nSpeechLoopIdx++;
-      } while (nSpeechLoopIdx < D2NPCSpeechCount);
+        if (D2NPCSpeech[i].bGreeting != 1) {
+          return;
+        }
+        D2NPCSpeech[i].bGreeting = 0;
+        break;
+      }
     }
 
-    nSoundId = GAME::Sound::SOUND_SelectNpcGreetingSound(pUnit, nGreetingMode);
+    eD2Sounds nSoundId = GAME::Sound::SOUND_SelectNpcGreetingSound(pUnit, nGreetingMode);
     if (nSoundId == SOUND_NONE) {
       return;
     }

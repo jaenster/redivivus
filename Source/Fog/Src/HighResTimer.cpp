@@ -1,0 +1,77 @@
+// The high-res timer's start-up and read side: its own 1.14d object (004109d0..00410b04).
+// InitHighResTimer's assert reports line 60, after LogManager.cpp's last asserts at lines
+// 299..371, so a new file starts before it; and both functions call Atomic64Store and
+// Atomic64Load as opaque functions (the original keeps every argument store), which a caller
+// in LogManager.cpp, where those bodies are, does not. On the Mac the two functions and the
+// timer lock's DeleteCriticalSection are likewise one run (002f7257..002f731c), away from
+// LogManager at 002f02xx. The name is from the content; no __FILE__ names it.
+
+#include "Source/Fog/Src/LogManager.h"
+#include "Source/Fog/Src/ErrorManager.h"
+#include "Source/D2Headers/d2_platform.h"
+#include "Source/Fog/Src/LogManager.data.h"
+
+namespace Fog::Src::LogManager {
+
+#if D2_OS_MAC
+// 1.14d mac: 002f7257
+// The Mac build keeps no atomic 64-bit timestamp: the start time and tick are two plain stores.
+void InitHighResTimer() {
+    InitializeCriticalSection(&gHighResTimerCS);
+    __time32_t nStartSeconds = _time32(nullptr);
+    gHighResTimerInitTimestamp.dwTick = GetTickCount();
+    gHighResTimerInitTimestamp.nSeconds = nStartSeconds;
+}
+#else
+void InitHighResTimer() {
+    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gHighResTimerCS);
+    int64_t qwTestTarget = 0;
+    int64_t qwTestValue = (int64_t)0x29aull;
+    int64_t qwResult = (int64_t)0xffffffffffffffffull;
+    Atomic64Store(&qwTestTarget, &qwTestValue);
+    Atomic64Load(&qwResult, &qwTestTarget);
+    if (qwResult != 0x29a) {
+      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x3c);
+      exit(-1);
+    }
+
+    D2HighResTimestampStrc tInitTimestamp;
+    tInitTimestamp.nSeconds = _time32(nullptr);
+    tInitTimestamp.dwTick = GetTickCount();
+    Atomic64Store((int64_t*)&gHighResTimerInitTimestamp, (int64_t*)&tInitTimestamp);
+}
+#endif
+
+// Returns the current wall-clock second count in EAX: the base seconds plus the ticks elapsed since
+// the base, in seconds. Every 30 s it takes a fresh base.
+// 1.14d mac: 002f72b8
+uint32_t LOGMGR_GetHighResolutionTime() {
+    D2HighResTimestampStrc tBase;
+    DWORD dwNowTick = GetTickCount();
+#if D2_OS_MAC
+    tBase = gHighResTimerInitTimestamp;
+#else
+    Atomic64Load((int64_t*)&tBase, (int64_t*)&gHighResTimerInitTimestamp);
+#endif
+    if (dwNowTick - tBase.dwTick > 30000) {
+#if !D2_MAC_CARBON
+      int nPriority = GetThreadPriority(GetCurrentThread());
+      if (nPriority != THREAD_PRIORITY_ERROR_RETURN) {
+        SetThreadPriority(GetCurrentThread(), nPriority);
+      }
+#endif
+
+      D2HighResTimestampStrc tRefresh;
+      tRefresh.nSeconds = _time32(nullptr);
+      tRefresh.dwTick = GetTickCount();
+#if D2_OS_MAC
+      gHighResTimerInitTimestamp = tRefresh;
+#else
+      Atomic64Store((int64_t*)&gHighResTimerInitTimestamp, (int64_t*)&tRefresh);
+#endif
+    }
+
+    return (dwNowTick - tBase.dwTick) / 1000 + tBase.nSeconds;
+}
+
+} // namespace Fog::Src::LogManager

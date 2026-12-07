@@ -73,52 +73,38 @@ static inline void FilterNameString(char * szText1, char * szText2) {
 
 // Post-processes all MonStats entries after TXT load: for each monster resolves its base MonStats ID (fixing out-of-range back-references), then queries AnimData to compute and store the scaled walk-anim frame count (offset +0x26) and run-anim frame count (offset +0x28), clamped to 0x7FFF, accounting for Velocity/Run speed overrides from the base monster.
 void __stdcall MONSTERTBLS_AllocateTransformArrays(int32_t nMonStatsSize) {
-    int pAnimDataRecord;
-    uint32_t nScaledFrames;
-    uint32_t nBaseMonStatsId;
-    uint32_t nMonIdx = 0;
+    int nMonIdx = 0;
     if (nMonStatsSize <= 0) {
       return;
     }
 
     do {
-      D2AnimDataRecordStrc* pAnimData;
-      nBaseMonStatsId = (uint32_t)sgtDataTable.pTxtMonStats[nMonIdx].BaseId;
-      if ((int)nBaseMonStatsId < 0 || (int)nBaseMonStatsId >= nMonStatsSize) {
+      int nBaseMonStatsId = sgtDataTable.pTxtMonStats[nMonIdx].BaseId;
+      if (nBaseMonStatsId < 0 || nBaseMonStatsId >= nMonStatsSize) {
         sgtDataTable.pTxtMonStats[nMonIdx].BaseId = (short int)nMonIdx;
         nBaseMonStatsId = nMonIdx;
       }
 
-      pAnimData = AnimTbls::ANIMDATA_GetAnimDataForUnit(nullptr, nBaseMonStatsId, 2, 1, nullptr);
-      pAnimDataRecord = pAnimData->nAnimSpeed;
+      D2AnimDataRecordStrc* pAnimData = AnimTbls::ANIMDATA_GetAnimDataForUnit(nullptr, nBaseMonStatsId, 2, 1, nullptr);
+      uint32_t nSpeed = pAnimData->nAnimSpeed;
       if (nBaseMonStatsId != nMonIdx && sgtDataTable.pTxtMonStats[nBaseMonStatsId].Velocity > 0) {
-        pAnimDataRecord = (uint32_t)(sgtDataTable.pTxtMonStats[nMonIdx].Velocity * pAnimDataRecord) / (uint32_t)(int)sgtDataTable.pTxtMonStats[nBaseMonStatsId].Velocity;
+        nSpeed = sgtDataTable.pTxtMonStats[nMonIdx].Velocity * nSpeed / sgtDataTable.pTxtMonStats[nBaseMonStatsId].Velocity;
       }
+      nSpeed = nSpeed > 0 ? nSpeed : 0;
+      sgtDataTable.pTxtMonStats[nMonIdx].wWalkAnimSpeed = (short int)(nSpeed < 0x7fff ? nSpeed : 0x7fff);
 
-      nScaledFrames = pAnimDataRecord ? pAnimDataRecord : 0;
-      if (nScaledFrames >= 0x7fff) {
-        nScaledFrames = 0x7fff;
-      }
-
-      sgtDataTable.pTxtMonStats[nMonIdx].wWalkAnimSpeed = (short int)nScaledFrames;
-      if ((int)nMonIdx >= 0x19a) {
-        pAnimData = AnimTbls::ANIMDATA_GetAnimDataForUnit(nullptr, nBaseMonStatsId, 0xf, 1, nullptr);
-        nScaledFrames = pAnimData->nAnimSpeed;
+      if (nMonIdx >= 0x19a) {
+        nSpeed = AnimTbls::ANIMDATA_GetAnimDataForUnit(nullptr, nBaseMonStatsId, 0xf, 1, nullptr)->nAnimSpeed;
       } else {
-        nScaledFrames = (int)sgtDataTable.pTxtMonStats[nBaseMonStatsId].wWalkAnimSpeed / 2;
+        nSpeed = sgtDataTable.pTxtMonStats[nBaseMonStatsId].wWalkAnimSpeed / 2;
       }
       if (nBaseMonStatsId != nMonIdx && sgtDataTable.pTxtMonStats[nBaseMonStatsId].Run > 0) {
-        nScaledFrames = (int)sgtDataTable.pTxtMonStats[nMonIdx].Run * nScaledFrames / (uint32_t)(int)sgtDataTable.pTxtMonStats[nBaseMonStatsId].Run;
+        nSpeed = sgtDataTable.pTxtMonStats[nMonIdx].Run * nSpeed / sgtDataTable.pTxtMonStats[nBaseMonStatsId].Run;
       }
-
-      nScaledFrames = nScaledFrames ? nScaledFrames : 0;
-      if (nScaledFrames >= 0x7fff) {
-        nScaledFrames = 0x7fff;
-      }
-
-      sgtDataTable.pTxtMonStats[nMonIdx].wRunAnimSpeed = (short int)nScaledFrames;
+      nSpeed = nSpeed > 0 ? nSpeed : 0;
+      sgtDataTable.pTxtMonStats[nMonIdx].wRunAnimSpeed = (short int)(nSpeed < 0x7fff ? nSpeed : 0x7fff);
       nMonIdx++;
-    } while ((int)nMonIdx < nMonStatsSize);
+    } while (nMonIdx < nMonStatsSize);
 }
 
 void __stdcall MONSTERTBLS_FreeTransformArrays() {
@@ -970,226 +956,137 @@ static inline char * TC_SplitNextToken(char cSeparator, char * * ppCursor) {
 }
 
 // 1.14d mac: 0014ab27
-static int32_t TC_ExtractNextIntModifier(char cSeparator, char * * ppCursor) {
+static int32_t TC_ExtractNextIntModifier(char * * ppCursor, char cSeparator) {
     return atoi(TC_SplitNextToken(cSeparator, ppCursor));
 }
 
 // Parses one TreasureClasses.txt drop entry (item code + probability) into a parsed-TC node and appends it to pParsedTC. Strips quotes, splits the field on ',', and resolves the code: a <5-char item code becomes an item-class entry (tagging TC_Expansion by items.txt version); otherwise it tries the monster-TC, unique-items, then set-items link tables (tagging TC_Monster/TC_Unique/TC_Set and the link node id). Calls AddOneParsedTCEntry then AdjustRarities with the probability and expansion flag. After the base entry it parses optional trailing modifiers ("mul","cu","cs","cr","cm","ce","cg","ma","mg") via _atol / TC_ExtractNextIntModifier, storing them into the entry's nUniqueMod/nSetMod/nRareMod/nMagicMod/etc fields. Returns 1 on success, 0 if prob<1 or no code resolves. Custom convention: szItemCode in EAX, pParsedTC/nProb on stack.
 static int32_t __stdcall TC_ParseTreasureClassEntry(D2ParsedTreasureClassStrc * pParsedTC, int32_t nProb, char * szItemCode) {
-    int16_t nModValue;
     D2ParsedTreasureClassEntriesStrc* pTCEntry;
-    uint32_t bIsExpansionItem;
-    char* pEqualsPos;
-    D2ParsedTreasureClassStrc* szModValue;
-    int nStrCmpLen;
-    char* szModKey;
-    bool bModifierMatch;
-    int16_t wSetItemClassId[2];
-    int16_t wItemClassId[2];
-    int32_t nItemClassId;
-    long int nParsedInt;
-    char* pParsedTC2;
-    char* pProb;
     if (nProb <= 0) {
       return 0;
     }
-    if (*szItemCode == '\"') {
-      szItemCode++;
+
+    char* szItem = szItemCode;
+    if (*szItem == '\"') {
+      ++szItem;
     }
 
-    char cCurChar;
-    cCurChar = *szItemCode;
-    char* pStrEnd;
-    pStrEnd = szItemCode;
-    while (cCurChar != '\0') {
-      if (*pStrEnd == '\"') {
-        *pStrEnd = '\0';
+    for (char* pChar = szItem; *pChar; ++pChar) {
+      if (*pChar == '\"') {
+        *pChar = '\0';
       }
-
-      pStrEnd++;
-      cCurChar = *pStrEnd;
     }
 
-    char* pScanPtr;
-    pScanPtr = strchr(szItemCode, 0x2c);
-    if (pScanPtr) {
-      *pScanPtr = '\0';
-      pScanPtr++;
+    char* pCursor = strchr(szItem, ',');
+    if (pCursor) {
+      *pCursor = '\0';
+      ++pCursor;
     }
 
-    int nLen;
-    nLen = (int)strlen(szItemCode);
-    if ((uint32_t)nLen <= 4) {
-      D2ItemsTxt* pItemsTxt;
-      FilterNameString(szItemCode, (char*)&nItemClassId);
+    D2ItemsTxt* pItemsTxt = nullptr;
+    int nItemClassId;
+    if (strlen(szItem) <= 4) {
+      FilterNameString(szItem, (char*)&nItemClassId);
       pItemsTxt = ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(nItemClassId, &nItemClassId);
-      if (pItemsTxt) {
-        pTCEntry = AddOneParsedTCEntry(pParsedTC);
-        pTCEntry->nItemClassId = (int16_t)nItemClassId;
-        bModifierMatch = (uint16_t)pItemsTxt->wVersion < 100;
-        if (!bModifierMatch) {
-          pTCEntry->nFlags |= TC_Expansion;
-          bModifierMatch = (uint16_t)pItemsTxt->wVersion < 100;
-        }
-
-        bIsExpansionItem = 1 - bModifierMatch;
-        goto apply_prob_and_modifiers;
-      }
     }
 
-    int32_t nNodeId;
-    nNodeId = Fog::Src::Excel::GetLinkNodeIndex(sgtDataTable.pTxtMonsterTblsLink, szItemCode, 0);
-    if (nNodeId > 0) {
+    if (pItemsTxt) {
       pTCEntry = AddOneParsedTCEntry(pParsedTC);
-      pTCEntry->nFlags |= TC_Monster;
-      pTCEntry->nItemClassId = (int16_t)nNodeId;
-      if (!sgtDataTable.pParsedTreasureClass[nNodeId].nTotalWeightClassic) {
+      pTCEntry->nItemClassId = (int16_t)nItemClassId;
+      if ((uint16_t)pItemsTxt->wVersion >= 100) {
         pTCEntry->nFlags |= TC_Expansion;
       }
 
-      bIsExpansionItem = (uint32_t)!sgtDataTable.pParsedTreasureClass[nNodeId].nTotalWeightClassic;
+      AdjustRarities(pParsedTC, pTCEntry, nProb, (uint16_t)pItemsTxt->wVersion >= 100);
     } else {
-      if (!sgtDataTable.pTxtUniqueItemsLink || (nNodeId = Fog::Src::Excel::GetLinkNodeIndex(sgtDataTable.pTxtUniqueItemsLink, szItemCode, 0) , nNodeId <= 0)) {
-        if (!sgtDataTable.pTxtSetItemsLink) {
-          return 0;
+      int32_t nNodeId = Fog::Src::Excel::GetLinkNodeIndex(sgtDataTable.pTxtMonsterTblsLink, szItem, 0);
+      if (nNodeId > 0) {
+        pTCEntry = AddOneParsedTCEntry(pParsedTC);
+        pTCEntry->nFlags |= TC_Monster;
+        pTCEntry->nItemClassId = (int16_t)nNodeId;
+        if (!sgtDataTable.pParsedTreasureClass[nNodeId].nTotalWeightClassic) {
+          pTCEntry->nFlags |= TC_Expansion;
         }
 
-        nNodeId = Fog::Src::Excel::GetLinkNodeIndex(sgtDataTable.pTxtSetItemsLink, szItemCode, 0);
-        if (nNodeId < 0) {
-          return 0;
-        }
-
+        AdjustRarities(pParsedTC, pTCEntry, nProb, sgtDataTable.pParsedTreasureClass[nNodeId].nTotalWeightClassic == 0);
+      } else if (sgtDataTable.pTxtUniqueItemsLink && (nNodeId = Fog::Src::Excel::GetLinkNodeIndex(sgtDataTable.pTxtUniqueItemsLink, szItem, 0)) > 0) {
         pTCEntry = AddOneParsedTCEntry(pParsedTC);
-        ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(sgtDataTable.pTxtSetItems[nNodeId].dwItemCode, (int*)wSetItemClassId);
-        pTCEntry->nFlags |= TC_Set;
-        wItemClassId[0] = wSetItemClassId[0];
-      } else {
-        pTCEntry = AddOneParsedTCEntry(pParsedTC);
-        ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(sgtDataTable.pTxtUniqueItems[nNodeId].dwItemCode, (int*)wItemClassId);
+        int nUniqueClassId;
+        ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(sgtDataTable.pTxtUniqueItems[nNodeId].dwItemCode, &nUniqueClassId);
+        pTCEntry->nItemClassId = (int16_t)nUniqueClassId;
         pTCEntry->nFlags |= TC_Unique;
+        pTCEntry->nItemLinkNodeId = (int16_t)nNodeId;
+        AdjustRarities(pParsedTC, pTCEntry, nProb, 1);
+      } else if (sgtDataTable.pTxtSetItemsLink && (nNodeId = Fog::Src::Excel::GetLinkNodeIndex(sgtDataTable.pTxtSetItemsLink, szItem, 0)) >= 0) {
+        pTCEntry = AddOneParsedTCEntry(pParsedTC);
+        int nSetClassId;
+        ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(sgtDataTable.pTxtSetItems[nNodeId].dwItemCode, &nSetClassId);
+        pTCEntry->nItemClassId = (int16_t)nSetClassId;
+        pTCEntry->nFlags |= TC_Set;
+        pTCEntry->nItemLinkNodeId = (int16_t)nNodeId;
+        AdjustRarities(pParsedTC, pTCEntry, nProb, 1);
+      } else {
+        return 0;
       }
-
-      pTCEntry->nItemLinkNodeId = (int16_t)nNodeId;
-      bIsExpansionItem = 1;
-      pTCEntry->nItemClassId = wItemClassId[0];
     }
 
-    apply_prob_and_modifiers:
-    AdjustRarities(pParsedTC, pTCEntry, nProb, bIsExpansionItem);
-    do {
-      if (!pScanPtr) {
-        return 1;
+    while (pCursor) {
+      char* szKey = pCursor;
+      pCursor = strchr(pCursor, '=');
+      if (!pCursor) {
+        break;
       }
 
-      pProb = pScanPtr;
-      pEqualsPos = strchr(pScanPtr, 0x3d);
-      if (!pEqualsPos) {
-        return 1;
+      *pCursor = '\0';
+      ++pCursor;
+      if (!pCursor) {
+        break;
       }
 
-      *pEqualsPos = '\0';
-      szModValue = (D2ParsedTreasureClassStrc*)(pEqualsPos + 1);
-      if (!szModValue) {
-        return 1;
-      }
-
-      nStrCmpLen = 4;
-      bModifierMatch = true;
-      szModKey = "mul";
-      do {
-        if (!nStrCmpLen) {
-          break;
+      if (!strcmp(szKey, "mul")) {
+        char* szValue = pCursor;
+        pCursor = strchr(szValue, ',');
+        if (pCursor) {
+          *pCursor = '\0';
+          ++pCursor;
         }
 
-        nStrCmpLen--;
-        bModifierMatch = *pScanPtr == *szModKey;
-        pScanPtr++;
-        szModKey++;
-      } while (bModifierMatch);
-
-      pParsedTC2 = (char*)szModValue;
-      if (bModifierMatch) {
-        szModKey = strchr((char*)szModValue, 0x2c);
-        pScanPtr = 0;
-        if (szModKey) {
-          *szModKey = '\0';
-          pScanPtr = szModKey + 1;
+        pTCEntry->nItemLinkNodeId = (int16_t)atoi(szValue);
+      } else if (!strcmp(szKey, "cu")) {
+        char* szValue = pCursor;
+        pCursor = strchr(szValue, ',');
+        if (pCursor) {
+          *pCursor = '\0';
+          ++pCursor;
         }
 
-        nParsedInt = atoi((char*)szModValue);
-        nModValue = (int16_t)nParsedInt;
-        pTCEntry->nItemLinkNodeId = nModValue;
-        continue;
-      }
-
-      bModifierMatch = !strcmp(pProb, "cu");
-      if (bModifierMatch) {
-        szModKey = strchr((char*)szModValue, 0x2c);
-        pScanPtr = 0;
-        if (szModKey) {
-          *szModKey = '\0';
-          pScanPtr = szModKey + 1;
+        pTCEntry->nUniqueMod = (int16_t)atoi(szValue);
+      } else if (!strcmp(szKey, "cs")) {
+        char* szValue = pCursor;
+        pCursor = strchr(szValue, ',');
+        if (pCursor) {
+          *pCursor = '\0';
+          ++pCursor;
         }
 
-        nParsedInt = atoi((char*)szModValue);
-        pTCEntry->nUniqueMod = (int16_t)nParsedInt;
+        pTCEntry->nSetMod = (int16_t)atoi(szValue);
+      } else if (!strcmp(szKey, "cr")) {
+        pTCEntry->nRareMod = (int16_t)TC_ExtractNextIntModifier(&pCursor, ',');
+      } else if (!strcmp(szKey, "cm")) {
+        pTCEntry->nMagicMod = (int16_t)TC_ExtractNextIntModifier(&pCursor, ',');
+      } else if (!strcmp(szKey, "ce")) {
+        pTCEntry->nFromTC0x30Mod = (int16_t)TC_ExtractNextIntModifier(&pCursor, ',');
+      } else if (!strcmp(szKey, "cg")) {
+        pTCEntry->nFromTC0x32Mod = (int16_t)TC_ExtractNextIntModifier(&pCursor, ',');
+      } else if (!strcmp(szKey, "ma") || !strcmp(szKey, "mg")) {
+        pTCEntry->nItemLinkNodeId = (int16_t)TC_ExtractNextIntModifier(&pCursor, ',');
       } else {
-        bModifierMatch = !strcmp(pProb, "cs");
-        if (bModifierMatch) {
-          szModKey = strchr((char*)szModValue, 0x2c);
-          pScanPtr = 0;
-          if (szModKey) {
-            *szModKey = '\0';
-            pScanPtr = szModKey + 1;
-          }
-
-          nParsedInt = atoi((char*)szModValue);
-          pTCEntry->nSetMod = (int16_t)nParsedInt;
-        } else {
-          bModifierMatch = !strcmp(pProb, "cr");
-          if (bModifierMatch) {
-            nNodeId = TC_ExtractNextIntModifier(',', (char**)&pParsedTC2);
-            pTCEntry->nRareMod = (int16_t)nNodeId;
-            pScanPtr = pParsedTC2;
-          } else {
-            bModifierMatch = !strcmp(pProb, "cm");
-            if (bModifierMatch) {
-              nNodeId = TC_ExtractNextIntModifier(',', (char**)&pParsedTC2);
-              pTCEntry->nMagicMod = (int16_t)nNodeId;
-              pScanPtr = pParsedTC2;
-            } else {
-              bModifierMatch = !strcmp(pProb, "ce");
-              if (bModifierMatch) {
-                nNodeId = TC_ExtractNextIntModifier(',', (char**)&pParsedTC2);
-                pTCEntry->nFromTC0x30Mod = (int16_t)nNodeId;
-                pScanPtr = pParsedTC2;
-              } else {
-                bModifierMatch = !strcmp(pProb, "cg");
-                if (!bModifierMatch) {
-                  bModifierMatch = !strcmp(pProb, "ma");
-                  if (!bModifierMatch) {
-                    bModifierMatch = !strcmp(pProb, "mg");
-                    if (!bModifierMatch) {
-                      return 1;
-                    }
-                  }
-
-                  nNodeId = TC_ExtractNextIntModifier(',', (char**)&pParsedTC2);
-                  nModValue = (int16_t)nNodeId;
-                  pScanPtr = pParsedTC2;
-                  pTCEntry->nItemLinkNodeId = nModValue;
-                  continue;
-                }
-
-                nNodeId = TC_ExtractNextIntModifier(',', (char**)&pParsedTC2);
-                pTCEntry->nFromTC0x32Mod = (int16_t)nNodeId;
-                pScanPtr = pParsedTC2;
-              }
-            }
-          }
-        }
+        break;
       }
-    } while (true);
+    }
+
+    return 1;
 }
 
 // Loads and compiles TreasureClassEx.txt (drop tables). Builds the D2BinFieldInputStrc descriptor array (treasure class name, group, level, picks, unique/set/rare/magic chances, nodrop, and item1..item10 with prob1..prob10), compiles into D2TreasureClassExTxt records, then post-processes each line: allocates a parsed-TC record via TC_ExtendTreasureClassSize, fills group(+base offset)/level/prob(min 1)/nodrop/magic/rare/set/unique, and parses up to 10 item entries via TC_ParseTreasureClassEntry. Frees the raw bin afterward (UnloadBin). One-time table init; allocates from pMemory. Note: many fields accessed via raw pointer arithmetic over D2PoolManagerStrc casts (decompiler smell), not real pool fields.

@@ -734,72 +734,64 @@ void __fastcall BlazePath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // Server SrvDoFunc for Fire Wall (skill 024). Resolves the target position (cursor or locked target), checks the target room is not a town tile, then spawns three missiles: two perpendicular flanking segments offset left/right of the aim vector (srvmissilea), and a central anchor missile (srvmissileb). Returns FALSE if the target is in town or missile collision check fails.
 // 1.14d mac: 00270936
 BOOL __fastcall Skills_SrvDoFunc_024_FireWall(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    uint32_t nTargetY;
-    int32_t nUnitY;
-    D2SkillArgStrc sSkillArg;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
 
-    eMissilesId eSrvMissileId = (eMissilesId)pSkillTxt->srvmissile[1];
-    if ((int)eSrvMissileId < 0) {
-      return 0;
-    }
-    if (!((int)eSrvMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
+    const int32_t nMissileId = pSkillTxt->srvmissile[1];
+    if (nMissileId < 0 || nMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize || !SkillsServer::SKILLS_CheckMissileCollision(pGame, pUnit, (eMissilesId)nMissileId)) {
       return 0;
     }
 
-    uint32_t nTargetX = SkillsServer::SKILLS_CheckMissileCollision(pGame, pUnit, eSrvMissileId);
-    if (!nTargetX) {
-      return 0;
-    }
-
-    D2UnitStrc* pCursorTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    if (pCursorTarget) {
-      nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pCursorTarget);
-      nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pCursorTarget);
+    D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    int32_t nX;
+    int32_t nY;
+    if (pTarget) {
+      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
     } else {
-      nTargetX = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
-      nTargetY = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
+      nX = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
+      nY = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
     }
-    if (!(nTargetX && nTargetY)) {
+
+    if (!nX || !nY) {
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nTargetX, nTargetY);
-    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-    if (!bIsInTown) {
-      int32_t nUnitX;
-      memset(&sSkillArg, 0, sizeof(sSkillArg));
-      sSkillArg.nSkillLevel = nSkillLvl;
-      sSkillArg.nFlags = 0x21;
-      sSkillArg.pOwner = pUnit;
-      sSkillArg.nX = nTargetX;
-      sSkillArg.nY = nTargetY;
-      sSkillArg.eSkillNo = eSkill;
-      sSkillArg.nMissileTxtNo = eSrvMissileId;
-      nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      sSkillArg.nUnitX = nTargetX - (nUnitY - nTargetY);
-      sSkillArg.nUnitY = nUnitX - nTargetX + nTargetY;
-      MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
-      sSkillArg.nUnitY = nTargetY - (nUnitX - nTargetX);
-      sSkillArg.nUnitX = nUnitY - nTargetY + nTargetX;
-      MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
-      sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->srvmissile[2];
-      if ((int)sSkillArg.nMissileTxtNo >= 0 && (int)sSkillArg.nMissileTxtNo < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
-        sSkillArg.nUnitX = 0;
-        sSkillArg.nUnitY = 0;
-        sSkillArg.nFlags = 1;
-        MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
-      }
-
-      return 1;
+    D2RoomStrc* pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pUnitRoom, nX, nY);
+    if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+      return 0;
     }
 
-    return 0;
+    D2SkillArgStrc sSkillArg;
+    memset(&sSkillArg, 0, sizeof(sSkillArg));
+    sSkillArg.nFlags = 0x21;
+    sSkillArg.pOwner = pUnit;
+    sSkillArg.nX = nX;
+    sSkillArg.nY = nY;
+    sSkillArg.eSkillNo = eSkill;
+    sSkillArg.nSkillLevel = nSkillLvl;
+    sSkillArg.nMissileTxtNo = (eMissilesId)nMissileId;
+    const int32_t nDiffX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - nX;
+    const int32_t nDiffY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) - nY;
+    sSkillArg.nUnitX = nX - nDiffY;
+    sSkillArg.nUnitY = nY + nDiffX;
+    MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
+    sSkillArg.nUnitX = nX + nDiffY;
+    sSkillArg.nUnitY = nY - nDiffX;
+    MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
+    const int32_t nMissileIdB = pSkillTxt->srvmissile[2];
+    if (nMissileIdB >= 0 && nMissileIdB < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+      sSkillArg.nUnitX = 0;
+      sSkillArg.nUnitY = 0;
+      sSkillArg.nMissileTxtNo = (eMissilesId)nMissileIdB;
+      sSkillArg.nFlags = 1;
+      MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
+    }
+
+    return 1;
 }
 
 // Server do-func for the Sorceress Enchant skill (skill func 0x19/25). Validates the skill's aurastat/aurastate indices against the data tables. Picks the target: the unit's current target if it is a valid ally (SKILL_CanUnitTargetAlly), otherwise the caster itself. Applies the aura state (aurastate) with a duration from auralencalc via SetStateWithExpiryTime, then loops the skill's 6 aurastat/aurastatcalc pairs, computing each via D2GetSkillCalc and adding nonzero values to the new state's stat list (D2AddStatToStatsListEx). Finally toggles the state gfx on the target. Returns TRUE on success, FALSE if validation or state creation fails.

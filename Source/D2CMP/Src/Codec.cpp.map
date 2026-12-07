@@ -265,6 +265,27 @@
       ]
     },
     {
+      "name": "CODEC_GetRunBits",
+      "address": "0060b780",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060b780"
+        }
+      ],
+      "namespace": "D2CMP::SRC::Codec",
+      "calledFunctions": [
+        "CODEC_GetRunBits"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pValues",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
       "name": "CODEC_DecodeFramePixels",
       "address": "0060b7b0",
       "lines": [

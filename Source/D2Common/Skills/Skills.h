@@ -665,7 +665,7 @@ struct D2SkillDescTxt {
     /* 0x002 */ int8_t skillpage;
     /* 0x003 */ uint8_t skillrow;
     /* 0x004 */ uint8_t skillcolumn;
-    /* 0x005 */ uint8_t ListRow;
+    /* 0x005 */ int8_t ListRow;
     /* 0x006 */ uint8_t ListPool;
     /* 0x007 */ uint8_t iconcel;
     /* 0x008 */ uint16_t strName;

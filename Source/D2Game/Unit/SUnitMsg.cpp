@@ -119,6 +119,8 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
+#include "Source/D2Common/Items/Items.inline.h"
+#include "Source/D2Headers/D2MinMax.h"
 #include "Source/D2Game/Game/Server.data.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Objects/Objects.h"
@@ -401,297 +403,155 @@ static inline int SUNITMSG_GetStateFlagWordCount() {
 // Send all active buff/debuff states for unit to client. Iterates state flags, encodes state list via bit buffer with per-state stat lists using ItemStatCost config. Sends via 0xA8 opcode.
 // 1.14d mac: 0028440d
 void __fastcall PLAYER_SendStateListToClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
-    int nFlagDwordCount;
-    uint32_t nSetBitIdx;
-    int32_t nBitPos;
-    D2StatListExStrc* pStatListEx;
-    uint32_t nMaxVal;
-    int32_t nBitPosCheck;
-    uint32_t nClampedVal;
-    uint32_t* pFlagDword;
-    uint32_t nValue;
-    D2ItemStatCostTxt* pItemStatCost;
-    int nDwordIdxSaved;
-    D2StatStrc aStatBuf[16];
-    uint32_t aStateFlagDwords[8];
-    int32_t nStatCount;
-    int nStateFlagDwordCount;
-    uint32_t nStatSubIndex;
-    D2BitBufferStrc bitBuf;
-    uint32_t* pCurFlagDword;
-    int nStatBufIdx;
-    int nDwordIdx;
-    int nStatId;
-    int nStateBaseIdx;
-    D2GSPacketSrv0xAA sPacket;
-    uint32_t nFlagDwordVal;
-    eD2States eState;
-    uint8_t bySendBits;
-    uint32_t nStatValue;
-    D2ClientStrc* pClientSaved = pClient;
-    D2UnitStrc* pUnitSaved = pUnit;
-    if (pUnit && pClient) {
-      int* _Src;
-      _Src = D2Common::DATATBLS::ItemStats::thunk_UNIT_GetStateList_StateFlags(pUnit);
-      nFlagDwordCount = SUNITMSG_GetStateFlagWordCount();
-      nStateFlagDwordCount = nFlagDwordCount;
-      memcpy(aStateFlagDwords, _Src, nFlagDwordCount * sizeof(aStateFlagDwords[0]));
-      sPacket.nUnitGUID = pUnit->nUnitGUID;
-      sPacket.nUnitType = (uint8_t)pUnit->eUnitType;
-      sPacket.nPacketId = 0xaa;
-      Fog::BitBuffer::InitBitBuffer(&bitBuf, sPacket.aBitStream, 0xf4);
-      nDwordIdx = 0;
-      nStateBaseIdx = 0;
-      if (nFlagDwordCount > 0) {
-        pFlagDword = aStateFlagDwords;
-        pCurFlagDword = pFlagDword;
-        do {
-          nDwordIdxSaved = nDwordIdx;
-          pCurFlagDword = pFlagDword;
-          nSetBitIdx = Fog::SMem::FOG_GetLowestSetBitIndex(*pFlagDword);
-          while ((int)nSetBitIdx >= 0) {
-            aStateFlagDwords[((int)nSetBitIdx >> 5) + nDwordIdxSaved] &= Fog::BitBuffer::gadwInvBitMasks[nSetBitIdx & 0x1f];
-            eState = nSetBitIdx + nStateBaseIdx;
-            D2StatesTxt* pStatesTxt = (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
-            if (!pStatesTxt) {
-              nFlagDwordVal = *pFlagDword;
-            } else if (pStatesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
-              nFlagDwordVal = *pFlagDword;
-            } else {
-              nBitPos = Fog::BitBuffer::GetNextPositon(&bitBuf);
-              nFlagDwordCount = nStateFlagDwordCount;
-              if (nBitPos + 7 >= 0xdb) {
-                break;
-              }
-
-              Fog::BitBuffer::WriteValueToBitBuffer(&bitBuf, eState, 8);
-              pStatListEx = D2Common::Stats::StatsEx::GetStatsByState(pUnitSaved, eState);
-              if (!pStatListEx || (nBitPosCheck = D2Common::Stats::StatsEx::CopyStatsToBuffer(pStatListEx, aStatBuf, 0x10) , nStatCount = nBitPosCheck , nBitPosCheck <= 0)) {
-                Fog::BitBuffer::WriteValueToBitBuffer(&bitBuf, 0, 1);
-              } else {
-                Fog::BitBuffer::WriteValueToBitBuffer(&bitBuf, 1, 1);
-                nStatBufIdx = 0;
-                if (nBitPosCheck > 0) {
-                  do {
-                    nStatId = (int)aStatBuf[nStatBufIdx].uKey.sKey.wStatIndex;
-                    nStatValue = aStatBuf[nStatBufIdx].nStatValue;
-                    nStatSubIndex = (uint32_t)(uint16_t)aStatBuf[nStatBufIdx].uKey.sKey.wSubIndex;
-                    pItemStatCost = nStatId < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + nStatId : nullptr;
-                    if (pItemStatCost) {
-                      bySendBits = pItemStatCost->sendBits;
-                      if (bySendBits > 0) {
-                        nValue = nStatValue;
-                        if (bySendBits < 0x20) {
-                          if (pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[1]) {
-                            nMaxVal = -1 << bySendBits - 1;
-                            nClampedVal = nStatValue;
-                            if ((int)nStatValue <= (int)nMaxVal) {
-                              nClampedVal = nMaxVal;
-                            }
-
-                            nValue = (1 << bySendBits - 1) - 1;
-                            if ((int)nClampedVal < (int)nValue) {
-                              nValue = nStatValue;
-                              if ((int)nStatValue <= (int)nMaxVal) {
-                                nValue = nMaxVal;
-                              }
-                            }
-                          } else {
-                            nMaxVal = (1 << bySendBits) - 1;
-                            nValue = (int)nStatValue <= 0 ? 0 : nStatValue;
-                            if ((int)nValue >= (int)nMaxVal) {
-                              nValue = nMaxVal;
-                            }
-                          }
-                        }
-
-                        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuf, nStatId, 9);
-                        if (pItemStatCost->sendParamBits) {
-                          Fog::BitBuffer::WriteValueToBitBuffer(&bitBuf, nStatSubIndex & 0xffff, (uint32_t)pItemStatCost->sendParamBits);
-                        }
-
-                        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuf, nValue, (uint32_t)pItemStatCost->sendBits);
-                      }
-                    }
-
-                    nStatBufIdx++;
-                    nDwordIdxSaved = nDwordIdx;
-                  } while (nStatBufIdx < nStatCount);
-                }
-
-                Fog::BitBuffer::WriteValueToBitBuffer(&bitBuf, 0x1ff, 9);
-                pFlagDword = pCurFlagDword;
-              }
-
-              nFlagDwordVal = *pFlagDword;
-            }
-
-            nSetBitIdx = Fog::SMem::FOG_GetLowestSetBitIndex(nFlagDwordVal);
-            nFlagDwordCount = nStateFlagDwordCount;
-          }
-
-          nStateBaseIdx += 0x20;
-          pFlagDword++;
-          nDwordIdx = nDwordIdxSaved + 1;
-          pCurFlagDword = pFlagDword;
-          pClient = pClientSaved;
-        } while (nDwordIdxSaved + 1 < nFlagDwordCount);
-      }
-
-      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuf, 0xff, 8);
-      nBitPosCheck = Fog::BitBuffer::GetNextPositon(&bitBuf);
-      sPacket.nPacketSize = (uint8_t)(nBitPosCheck + 7U);
-      GAME::SCmd::NET_D2GS_SERVER_Send_0xAA_AddUnit_0xA8_SetState(pClient, &sPacket.nPacketId, nBitPosCheck + 7U);
+    D2BitBufferStrc sBitBuffer;
+    uint32_t aStateFlags[8];
+    D2StatStrc aStats[16];
+    if (!pUnit || !pClient) {
+      return;
     }
+
+    int* pStateFlags = D2Common::DATATBLS::ItemStats::thunk_UNIT_GetStateList_StateFlags(pUnit);
+    const int nFlagWordCount = SUNITMSG_GetStateFlagWordCount();
+    memcpy(aStateFlags, pStateFlags, nFlagWordCount * sizeof(aStateFlags[0]));
+    D2GSPacketSrv0xAA sPacket;
+    sPacket.nPacketId = 0xaa;
+    sPacket.nUnitType = D2Common::Units::GetTypeInline(pUnit);
+    sPacket.nUnitGUID = pUnit->nUnitGUID;
+    Fog::BitBuffer::InitBitBuffer(&sBitBuffer, sPacket.aBitStream, sizeof(sPacket.aBitStream));
+    int nStateBase = 0;
+    for (int i = 0; i < nFlagWordCount; i++, nStateBase += 32) {
+      int nBit = Fog::SMem::FOG_GetLowestSetBitIndex(aStateFlags[i]);
+      while (nBit >= 0) {
+        aStateFlags[i + (nBit >> 5)] &= Fog::BitBuffer::gadwInvBitMasks[nBit & 0x1f];
+        const eD2States eState = nBit + nStateBase;
+        D2StatesTxt* pStatesTxt = D2Common::DATATBLS::DataTbls::TXT_States_GetLineInline(eState);
+        if (!pStatesTxt) {
+          nBit = Fog::SMem::FOG_GetLowestSetBitIndex(aStateFlags[i]);
+          continue;
+        }
+        if (pStatesTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[0]) {
+          nBit = Fog::SMem::FOG_GetLowestSetBitIndex(aStateFlags[i]);
+          continue;
+        }
+        if (Fog::BitBuffer::GetNextPositon(&sBitBuffer) + 7 >= 219) {
+          break;
+        }
+        Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, eState, 8);
+        D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
+        if (pStatList) {
+          const int nStatCount = D2Common::Stats::StatsEx::CopyStatsToBuffer(pStatList, aStats, 16);
+          if (nStatCount > 0) {
+            Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, 1, 1);
+            for (int j = 0; j < nStatCount; j++) {
+              const int nStatId = aStats[j].uKey.sKey.wStatIndex;
+              const uint16_t nLayer = aStats[j].uKey.sKey.wSubIndex;
+              int nValue = aStats[j].nStatValue;
+              D2ItemStatCostTxt* pItemStatCost = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline(nStatId);
+              if (pItemStatCost && pItemStatCost->sendBits > 0) {
+                if (pItemStatCost->sendBits < 32) {
+                  if (pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[1]) {
+                    const int nMin = -1 << (pItemStatCost->sendBits - 1);
+                    nValue = D2_MIN(D2_MAX(nValue, nMin), (1 << (pItemStatCost->sendBits - 1)) - 1);
+                  } else {
+                    nValue = D2_MIN(D2_MAX(nValue, 0), (1 << pItemStatCost->sendBits) - 1);
+                  }
+                }
+                Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, nStatId, 9);
+                if (pItemStatCost->sendParamBits) {
+                  Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, nLayer, pItemStatCost->sendParamBits);
+                }
+                Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, nValue, pItemStatCost->sendBits);
+              }
+            }
+            Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, 0x1ff, 9);
+          } else {
+            Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, 0, 1);
+          }
+        } else {
+          Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, 0, 1);
+        }
+        nBit = Fog::SMem::FOG_GetLowestSetBitIndex(aStateFlags[i]);
+      }
+    }
+    Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, 0xff, 8);
+    const int nSize = Fog::BitBuffer::GetNextPositon(&sBitBuffer) + 7;
+    sPacket.nPacketSize = nSize;
+    GAME::SCmd::NET_D2GS_SERVER_Send_0xAA_AddUnit_0xA8_SetState(pClient, &sPacket.nPacketId, nSize);
 }
 
 // Send stat changes (buffs/debuffs) to client. Iterates state flags, checks which are new/ending, encodes changed stats into bit buffer with ItemStatCost config, sends via 0xA7/0xA8/0xA9 opcodes.
 void __fastcall PLAYER_SendStateDeltaToClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
-    uint32_t nSetBitIdx;
-    eD2States eCurState;
-    D2StatListExStrc* pStatListEx;
-    int32_t nCopiedStats;
-    uint32_t nMaxVal;
-    uint32_t nClampedVal;
-    int nFlagDwordCount;
-    D2ItemStatCostTxt* pItemStatCost;
-    uint32_t nValue;
-    D2StatStrc aStatBuf[16];
-    uint32_t aStateFlagDwords[8];
-    D2BitBufferStrc bitBuf;
-    uint32_t nUnitGUIDSaved;
-    int32_t nCopiedStatCount;
-    uint32_t nStatSubIndex;
-    int nStateFlagDwordCount;
-    int nStatBufIdx;
-    int nDwordIdx;
-    int nStateBaseIdx;
-    int nStatId;
-    eD2UnitType eUnitType;
-    uint32_t* pCurFlagDword;
-    D2GSPacketSrv0xA8 sPacket;
-    uint32_t nFlagDwordVal;
-    eD2States eState;
-    uint32_t nStatValue;
-    uint32_t nUnitGUID;
-    uint8_t bySendBits;
-    eD2States eStateId;
-    D2UnitStrc* pUnitSaved = pUnit;
-    D2ClientStrc* pClientSaved = pClient;
-    if (pUnit && pClient) {
-      int* _Src;
-      _Src = D2Common::DATATBLS::ItemStats::STATES_AssertGetGfxFlags(pUnit);
-      nFlagDwordCount = SUNITMSG_GetStateFlagWordCount();
-      nStateFlagDwordCount = nFlagDwordCount;
-      memcpy(aStateFlagDwords, _Src, nFlagDwordCount * sizeof(aStateFlagDwords[0]));
-      eUnitType = pUnit->eUnitType;
-      nUnitGUID = pUnit->nUnitGUID;
-      nDwordIdx = 0;
-      nStateBaseIdx = 0;
-      nUnitGUIDSaved = nUnitGUID;
-      if (nFlagDwordCount > 0) {
-        pCurFlagDword = aStateFlagDwords;
-        do {
-          nSetBitIdx = Fog::SMem::FOG_GetLowestSetBitIndex(*pCurFlagDword);
-          while ((int)nSetBitIdx >= 0) {
-            aStateFlagDwords[((int)nSetBitIdx >> 5) + nDwordIdx] &= Fog::BitBuffer::gadwInvBitMasks[nSetBitIdx & 0x1f];
-            eStateId = nSetBitIdx + nStateBaseIdx;
-            D2StatesTxt* pStatesTxt = (int)eStateId >= 0 && (int)eStateId < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eStateId : nullptr;
-            if (!pStatesTxt) {
-              nFlagDwordVal = *pCurFlagDword;
-            } else {
-              if (pStatesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
-                nFlagDwordVal = *pCurFlagDword;
-              } else {
-                eCurState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, eStateId);
-                if (eCurState != STATE_none) {
-                  pStatListEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eStateId);
-                  if (pStatListEx) {
-                    nCopiedStats = D2Common::Stats::StatsEx::CopyStatsToBuffer(pStatListEx, aStatBuf, 0x10);
-                    nCopiedStatCount = nCopiedStats;
-                    if (nCopiedStats > 0) {
-                      sPacket.nPacketId = 0xa8;
-                      sPacket.nUnitType = (uint8_t)eUnitType;
-                      sPacket.nStateId = (uint8_t)eStateId;
-                      sPacket.nUnitGUID = nUnitGUID;
-                      Fog::BitBuffer::InitBitBuffer(&bitBuf, sPacket.aBitStream, 0xf4);
-                      nStatBufIdx = 0;
-                      if (nCopiedStats > 0) {
-                        do {
-                          nStatId = (int)aStatBuf[nStatBufIdx].uKey.sKey.wStatIndex;
-                          nStatValue = aStatBuf[nStatBufIdx].nStatValue;
-                          nStatSubIndex = (uint32_t)(uint16_t)aStatBuf[nStatBufIdx].uKey.sKey.wSubIndex;
-                          pItemStatCost = nStatId < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + nStatId : nullptr;
-                          if (pItemStatCost) {
-                            bySendBits = pItemStatCost->sendBits;
-                            if (bySendBits > 0) {
-                              nValue = nStatValue;
-                              if (bySendBits < 0x20) {
-                                if (pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[1]) {
-                                  nMaxVal = -1 << bySendBits - 1;
-                                  nClampedVal = nStatValue;
-                                  if ((int)nStatValue <= (int)nMaxVal) {
-                                    nClampedVal = nMaxVal;
-                                  }
+    if (!pUnit || !pClient) {
+      return;
+    }
 
-                                  nValue = (1 << bySendBits - 1) - 1;
-                                  if ((int)nClampedVal < (int)nValue) {
-                                    nValue = nStatValue;
-                                    if ((int)nStatValue <= (int)nMaxVal) {
-                                      nValue = nMaxVal;
-                                    }
-                                  }
-                                } else {
-                                  nMaxVal = (1 << bySendBits) - 1;
-                                  nValue = (int)nStatValue <= 0 ? 0 : nStatValue;
-                                  if ((int)nValue >= (int)nMaxVal) {
-                                    nValue = nMaxVal;
-                                  }
-                                }
-                              }
-
-                              Fog::BitBuffer::WriteValueToBitBuffer(&bitBuf, nStatId, 9);
-                              if (pItemStatCost->sendParamBits) {
-                                Fog::BitBuffer::WriteValueToBitBuffer(&bitBuf, nStatSubIndex & 0xffff, (uint32_t)pItemStatCost->sendParamBits);
-                              }
-
-                              Fog::BitBuffer::WriteValueToBitBuffer(&bitBuf, nValue, (uint32_t)pItemStatCost->sendBits);
-                            }
-                          }
-
-                          nStatBufIdx++;
-                          nUnitGUID = nUnitGUIDSaved;
-                        } while (nStatBufIdx < nCopiedStatCount);
-                      }
-
-                      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuf, 0x1ff, 9);
-                      nCopiedStats = Fog::BitBuffer::GetNextPositon(&bitBuf);
-                      sPacket.nPacketSize = (uint8_t)(nCopiedStats + 8U);
-                      GAME::SCmd::NET_D2GS_SERVER_Send_0xAA_AddUnit_0xA8_SetState(pClientSaved, &sPacket.nPacketId, nCopiedStats + 8U);
-                      pUnit = pUnitSaved;
-                    } else {
-                      GAME::SCmd::NET_D2GS_SERVER_Send_0xA7_UNITSTATE_ON_EX(pClientSaved, (uint8_t)eUnitType, nUnitGUID, eStateId);
-                      pUnit = pUnitSaved;
-                    }
-                  } else {
-                    GAME::SCmd::NET_D2GS_SERVER_Send_0xA7_UNITSTATE_ON_EX(pClientSaved, (uint8_t)eUnitType, nUnitGUID, eStateId);
-                  }
-                } else {
-                  GAME::SCmd::NET_D2GS_SERVER_Send_0xA9_UNITSTATE_OFF_EX(pClientSaved, (uint8_t)eUnitType, nUnitGUID, eStateId);
-                }
-
-                nFlagDwordVal = *pCurFlagDword;
-              }
-            }
-
-            nSetBitIdx = Fog::SMem::FOG_GetLowestSetBitIndex(nFlagDwordVal);
-            nFlagDwordCount = nStateFlagDwordCount;
+    uint32_t aStateFlags[8];
+    int* pGfxFlags = D2Common::DATATBLS::ItemStats::STATES_AssertGetGfxFlags(pUnit);
+    const int nFlagWordCount = SUNITMSG_GetStateFlagWordCount();
+    memcpy(aStateFlags, pGfxFlags, nFlagWordCount * sizeof(aStateFlags[0]));
+    const eD2UnitType eUnitType = pUnit->eUnitType;
+    const uint32_t nUnitGUID = pUnit->nUnitGUID;
+    int nStateBase = 0;
+    for (int i = 0; i < nFlagWordCount; i++, nStateBase += 32) {
+      int nBit = Fog::SMem::FOG_GetLowestSetBitIndex(aStateFlags[i]);
+      while (nBit >= 0) {
+        aStateFlags[i + (nBit >> 5)] &= Fog::BitBuffer::gadwInvBitMasks[nBit & 0x1f];
+        const eD2States eState = nStateBase + nBit;
+        D2StatesTxt* pStatesTxt = D2Common::DATATBLS::DataTbls::TXT_States_GetLineInline(eState);
+        if (pStatesTxt) {
+          if (pStatesTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[0]) {
+            nBit = Fog::SMem::FOG_GetLowestSetBitIndex(aStateFlags[i]);
+            continue;
           }
-
-          pCurFlagDword++;
-          nStateBaseIdx += 0x20;
-          nDwordIdx++;
-        } while (nDwordIdx < nFlagDwordCount);
+          if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, eState)) {
+            D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
+            if (pStatList) {
+              D2StatStrc aStats[16];
+              const int nStatCount = D2Common::Stats::StatsEx::CopyStatsToBuffer(pStatList, aStats, 16);
+              if (nStatCount > 0) {
+                D2GSPacketSrv0xA8 sPacket;
+                D2BitBufferStrc sBitBuffer;
+                sPacket.nPacketId = 0xa8;
+                sPacket.nUnitType = (uint8_t)eUnitType;
+                sPacket.nUnitGUID = nUnitGUID;
+                sPacket.nStateId = (uint8_t)eState;
+                Fog::BitBuffer::InitBitBuffer(&sBitBuffer, sPacket.aBitStream, sizeof(sPacket.aBitStream));
+                for (int j = 0; j < nStatCount; j++) {
+                  const int nStatId = aStats[j].uKey.sKey.wStatIndex;
+                  const uint16_t nLayer = aStats[j].uKey.sKey.wSubIndex;
+                  int nValue = aStats[j].nStatValue;
+                  D2ItemStatCostTxt* pItemStatCost = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline(nStatId);
+                  if (pItemStatCost && pItemStatCost->sendBits > 0) {
+                    if (pItemStatCost->sendBits < 32) {
+                      if (pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[1]) {
+                        const int nMin = -1 << (pItemStatCost->sendBits - 1);
+                        nValue = D2_MIN(D2_MAX(nValue, nMin), (1 << (pItemStatCost->sendBits - 1)) - 1);
+                      } else {
+                        nValue = D2_MIN(D2_MAX(nValue, 0), (1 << pItemStatCost->sendBits) - 1);
+                      }
+                    }
+                    Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, nStatId, 9);
+                    if (pItemStatCost->sendParamBits) {
+                      Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, nLayer, pItemStatCost->sendParamBits);
+                    }
+                    Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, nValue, pItemStatCost->sendBits);
+                  }
+                }
+                Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, 0x1ff, 9);
+                const int nPacketSize = Fog::BitBuffer::GetNextPositon(&sBitBuffer) + 8;
+                sPacket.nPacketSize = (uint8_t)nPacketSize;
+                GAME::SCmd::NET_D2GS_SERVER_Send_0xAA_AddUnit_0xA8_SetState(pClient, &sPacket.nPacketId, nPacketSize);
+              } else {
+                GAME::SCmd::NET_D2GS_SERVER_Send_0xA7_UNITSTATE_ON_EX(pClient, (uint8_t)eUnitType, nUnitGUID, eState);
+              }
+            } else {
+              GAME::SCmd::NET_D2GS_SERVER_Send_0xA7_UNITSTATE_ON_EX(pClient, (uint8_t)eUnitType, nUnitGUID, eState);
+            }
+          } else {
+            GAME::SCmd::NET_D2GS_SERVER_Send_0xA9_UNITSTATE_OFF_EX(pClient, (uint8_t)eUnitType, nUnitGUID, eState);
+          }
+        }
+        nBit = Fog::SMem::FOG_GetLowestSetBitIndex(aStateFlags[i]);
       }
     }
 }

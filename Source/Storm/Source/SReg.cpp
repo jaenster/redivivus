@@ -40,64 +40,66 @@ BOOL __stdcall SRegGetBaseKey(uint8_t byFlags, char * szText, int32_t nBufSize) 
 // Worker for SRegDeleteValue: deletes one registry value.
 // Name from the PowerPC 1.13c Storm traceback table (static InternalDeleteEntry @10037640).
 BOOL __fastcall SREG_InternalDeleteEntry(DWORD byFlags, char * pszSubKey, LPCSTR szValueName) {
-    DWORD lResult;
-    DWORD lResult2;
+    LPCSTR szValue = szValueName;
+    BOOL bSuccess = FALSE;
+    char szKeyPath[MAX_PATH];
     HKEY hKey;
-    char szKeyPath[260];
-    LSTATUS lErr = 0;
-    BOOL bSuccess = 0;
     szKeyPath[0] = '\0';
     if (!(byFlags & 0x10)) {
-      SRegGetBaseKey((uint8_t)byFlags, szKeyPath, 0x104);
+      SRegGetBaseKey((uint8_t)byFlags, szKeyPath, sizeof(szKeyPath));
     }
 
-    SSTR::SStrPack(szKeyPath, pszSubKey, 0x104);
+    SSTR::SStrPack(szKeyPath, pszSubKey, sizeof(szKeyPath));
+    LSTATUS nUserError = 0;
     if ((byFlags & 5) != 4) {
-      /* PHKEY phkResult for RegOpenKeyExA */ /* REGSAM samDesired for RegOpenKeyExA */ /* DWORD ulOptions for RegOpenKeyExA */ /* LPCSTR lpSubKey for RegOpenKeyExA */ /* HKEY hKey for RegOpenKeyExA */ lResult = RegOpenKeyExA(HKEY_CURRENT_USER, szKeyPath, 0, 0x20019, &hKey);
-      if (!lResult) {
-        /* LPCSTR lpValueName for RegDeleteValueA */ /* HKEY hKey for RegDeleteValueA */ lResult = RegDeleteValueA(hKey, szValueName);
-        if (lResult) {
-          lErr = lResult;
+      LSTATUS nError = RegOpenKeyExA(HKEY_CURRENT_USER, szKeyPath, 0, 0x20019, &hKey);
+      if (!nError) {
+        nError = RegDeleteValueA(hKey, szValue);
+        if (nError) {
+          nUserError = nError;
         }
 
-        /* HKEY hKey for RegCloseKey */ lResult = RegCloseKey(hKey);
-        if (lResult) {
-          lErr = lResult;
-        }
-      } else {
-        lErr = lResult;
+        nError = RegCloseKey(hKey);
       }
-      if (!lErr) {
-        bSuccess = 1;
+
+      if (nError) {
+        nUserError = nError;
+      }
+
+      if (!nUserError) {
+        bSuccess = TRUE;
       }
     }
 
-    lResult = 0;
+    LSTATUS nMachineError = 0;
     if ((byFlags & 5) != 1) {
-      /* PHKEY phkResult for RegOpenKeyExA */ /* REGSAM samDesired for RegOpenKeyExA */ /* DWORD ulOptions for RegOpenKeyExA */ /* LPCSTR lpSubKey for RegOpenKeyExA */ /* HKEY hKey for RegOpenKeyExA */ lResult2 = RegOpenKeyExA(HKEY_LOCAL_MACHINE, szKeyPath, 0, 0x20019, &hKey);
-      if (!lResult2) {
-        /* LPCSTR lpValueName for RegDeleteValueA */ /* HKEY hKey for RegDeleteValueA */ lResult2 = RegDeleteValueA(hKey, szValueName);
-        if (lResult2) {
-          lResult = lResult2;
+      LSTATUS nError = RegOpenKeyExA(HKEY_LOCAL_MACHINE, szKeyPath, 0, 0x20019, &hKey);
+      if (!nError) {
+        nError = RegDeleteValueA(hKey, szValue);
+        if (nError) {
+          nMachineError = nError;
         }
 
-        /* HKEY hKey for RegCloseKey */ lResult2 = RegCloseKey(hKey);
-        if (lResult2) {
-          lResult = lResult2;
-        }
-      } else {
-        lResult = lResult2;
+        nError = RegCloseKey(hKey);
       }
-      if (!lResult) {
-        return 1;
+
+      if (nError) {
+        nMachineError = nError;
+      }
+
+      if (!nMachineError) {
+        return TRUE;
       }
     }
-    if (!bSuccess) {
-      if (lErr) {
-        lResult = lErr;
-      }
 
-      SetLastError(lResult);
+    if (bSuccess) {
+      return bSuccess;
+    }
+
+    if (nUserError) {
+      SetLastError(nUserError);
+    } else {
+      SetLastError(nMachineError);
     }
 
     return bSuccess;
