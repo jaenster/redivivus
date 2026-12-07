@@ -2523,7 +2523,7 @@ static void __stdcall AUTOMAP_DrawTextCentered(uint8_t byColor, char * szText, i
 }
 
 // 1.14d mac: 0009b88d
-static void __stdcall AUTOMAP_DrawXMarker(int32_t nX, DWORD nColor, int32_t nY) {
+static void __stdcall AUTOMAP_DrawXMarker(int32_t nX, uint8_t nColor, int32_t nY) {
     if (MiniMapType == 1) {
       nX--;
       nY += 5;
@@ -2590,36 +2590,34 @@ static void AUTOMAP_DrawUnitMarker(D2UnitStrc * pUnit) {
           break;
         }
 
-        if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(pUnit ? pUnit->nClassId : -1, interact)) {
+        if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), interact)) {
           int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
           uint16_t* wszName = UNIT::CUnit::GetName(pUnit);
           D2Win::Src::D2WinFont::DRAW_text(wszName, nX - D2Win::Src::D2WinFont::DRAW_text0(wszName) / 2, nY - 10, 4, 0);
           D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
         }
 
-        if (!AutoMapPartyNames || !nAutoMapParty) {
-          break;
-        }
+        if (AutoMapPartyNames && nAutoMapParty) {
+          eD2UnitType eGfxType = D2Common::Units::GetTypeInline(pUnit);
+          int nGfxClass = D2Common::Units::GetClassIdInline(pUnit);
+          int nGfxMode = D2Common::Units::GetAnimModeInline(pUnit);
+          D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eGfxType, &nGfxClass, &nGfxMode, ".\\UI\\automap.cpp", 0xa15);
+          if (eGfxType || !D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25)) {
+            break;
+          }
 
-        eD2UnitType eGfxType = pUnit ? pUnit->eUnitType : UNIT_COUNT;
-        int nGfxClass = pUnit ? pUnit->nClassId : -1;
-        int nGfxMode = pUnit ? pUnit->eAnimMode.ePlayerMode : 0;
-        D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eGfxType, &nGfxClass, &nGfxMode, ".\\UI\\automap.cpp", 0xa15);
-        if (eGfxType || !D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25)) {
-          break;
-        }
+          D2UnitStrc* pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
+          if (!pOwner || pOwner->eUnitType != UNIT_PLAYER) {
+            break;
+          }
 
-        D2UnitStrc* pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
-        if (!pOwner || pOwner->eUnitType != UNIT_PLAYER) {
-          break;
-        }
+          uint16_t nMyPartyId = UNIT::CUnit::GetPlayerUnitPartyId(UNIT::Player::GetPlayerUnit_UI());
+          if (nMyPartyId != 0xffff && nMyPartyId == (uint16_t)UNIT::CUnit::GetPlayerUnitPartyId(pUnit)) {
+            break;
+          }
 
-        uint16_t nMyPartyId = UNIT::CUnit::GetPlayerUnitPartyId(UNIT::Player::GetPlayerUnit_UI());
-        if (nMyPartyId != 0xffff && nMyPartyId == (uint16_t)UNIT::CUnit::GetPlayerUnitPartyId(pUnit)) {
-          break;
+          AUTOMAP_DrawTextCentered(1, D2Common::Units::GetPlayerData(pOwner)->szCharName, nX, nY);
         }
-
-        AUTOMAP_DrawTextCentered(1, D2Common::Units::GetPlayerData(pOwner)->szCharName, nX, nY);
         break;
       }
 
