@@ -3265,112 +3265,49 @@ static int SKILLDESC_DescLine2D_SkillPassive(int32_t nSkillLevel, int32_t nSkill
 }
 
 BOOL __stdcall SKILLDESC_DescLine22_SkillSynergies(D2UnitStrc * pUnit, uint16_t * wszText, eD2Skills eSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel) {
-    int32_t nCalcValue;
-    D2MonStatsInitStrc sMonStats;
-    int nMonStatIdx = (int)pSkillsTxt->summon;
-    D2MonStatsTxt* pMonStatsTxt = nMonStatIdx >= 0 && nMonStatIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatIdx : nullptr;
+    int nMonStatsId = pSkillsTxt->summon;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
 
+    D2MonStatsInitStrc sMonStats;
     memset(&sMonStats, 0, sizeof(sMonStats));
-    D2MonStatsInitStrc* pOutStats = &sMonStats;
-    uint32_t nStatCount = 8;
-    uint8_t bVar1 = GAME::Game::GetDificulity();
-    nMonStatIdx = (int)pMonStatsTxt->aLevel[bVar1];
-    bVar1 = GAME::Game::GetDificulity();
-    uint32_t nMinDamage = (uint32_t)bVar1;
-    uint32_t nCalcResult = GAME::Game::GAMEDATA_GetLadderOrGameType();
-    D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats((int)pSkillsTxt->summon, nCalcResult, nMinDamage, nMonStatIdx, nStatCount, pOutStats);
-    uint32_t nElemPctBonus = 0;
-    int32_t* pCalcIdIter = pSkillsTxt->aurastatcalc;
-    short int* pElemTypeIter = pSkillsTxt->aurastat;
-    int nMinDmgFinal = sMonStats.nA1MaxD;
-    int nLoopCount = 6;
-    nMinDamage = sMonStats.nA1MinD;
-    do {
-      if (*pElemTypeIter == 0x19) {
-        nCalcValue = D2Common::Skills::D2GetSkillCalc(pUnit, *pCalcIdIter, eSkill, nSkillLevel);
-        nElemPctBonus += nCalcValue;
+    D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats(pSkillsTxt->summon, GAME::Game::GAMEDATA_GetLadderOrGameType(), GAME::Game::GetDificulity(), pMonStatsTxt->aLevel[GAME::Game::GetDificulity()], 8, &sMonStats);
+    int nMinDamage = sMonStats.nA1MinD;
+    int nMaxDamage = sMonStats.nA1MaxD;
+    int nPercent = 0;
+    for (int i = 0; i < 6; i++) {
+      if (pSkillsTxt->aurastat[i] == 0x19) {
+        nPercent += D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurastatcalc[i], eSkill, nSkillLevel);
       }
-      if (*pElemTypeIter == 0x6f) {
-        nCalcValue = D2Common::Skills::D2GetSkillCalc(pUnit, *pCalcIdIter, eSkill, nSkillLevel);
-        nMinDamage += nCalcValue;
-        nMinDmgFinal += nCalcValue;
+      if (pSkillsTxt->aurastat[i] == 0x6f) {
+        int nDamage = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurastatcalc[i], eSkill, nSkillLevel);
+        nMinDamage += nDamage;
+        nMaxDamage += nDamage;
       }
-
-      pElemTypeIter++;
-      pCalcIdIter++;
-      nLoopCount--;
-    } while (nLoopCount);
-
-    pCalcIdIter = pSkillsTxt->passivecalc;
-    short* pSkillsTxt2 = pSkillsTxt->passivestat;
-    for (nLoopCount = 0; nLoopCount < 5; nLoopCount++) {
-      if (*(short int*)pSkillsTxt2 == 0x19) {
-        nCalcValue = D2Common::Skills::D2GetSkillCalc(pUnit, *pCalcIdIter, eSkill, nSkillLevel);
-        nElemPctBonus += nCalcValue;
-      }
-      if (*(short int*)pSkillsTxt2 == 0x6f) {
-        nCalcValue = D2Common::Skills::D2GetSkillCalc(pUnit, *pCalcIdIter, eSkill, nSkillLevel);
-        nMinDamage += nCalcValue;
-        nMinDmgFinal += nCalcValue;
-      }
-
-      pSkillsTxt2 = (short int*)pSkillsTxt2 + 1;
-      pCalcIdIter++;
     }
 
-    if (nElemPctBonus) {
-      int64_t uDivResult;
-      if ((int)nElemPctBonus <= -0x5a) {
-        nElemPctBonus = -90;
+    for (int i = 0; i < 5; i++) {
+      if (pSkillsTxt->passivestat[i] == 0x19) {
+        nPercent += D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->passivecalc[i], eSkill, nSkillLevel);
       }
-      if ((int)nMinDamage > 0x100000) {
-        if ((int)(nMinDamage & -16) < 0x640) {
-          uDivResult = (int64_t)(int)nElemPctBonus * (int64_t)(int)nMinDamage / 100;
-          nMonStatIdx = (int)uDivResult;
-        } else {
-          nMonStatIdx = (int)nMinDamage / 100 * nElemPctBonus;
-        }
-      } else {
-        if ((int)nElemPctBonus > 0x10000) {
-          if ((int)(nElemPctBonus & -16) < 0x640) {
-            uDivResult = (int64_t)(int)nElemPctBonus * (int64_t)(int)nMinDamage / 100;
-            nMonStatIdx = (int)uDivResult;
-          } else {
-            nMonStatIdx = (int)nElemPctBonus / 100 * nMinDamage;
-          }
-        } else {
-          nMonStatIdx = (int)(nElemPctBonus * nMinDamage) / 100;
-        }
+      if (pSkillsTxt->passivestat[i] == 0x6f) {
+        int nDamage = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->passivecalc[i], eSkill, nSkillLevel);
+        nMinDamage += nDamage;
+        nMaxDamage += nDamage;
       }
-
-      nMinDamage += nMonStatIdx;
-      if (nMinDmgFinal > 0x100000) {
-        if ((int)(nMinDmgFinal & 0xfffffff0U) < 0x640) {
-          uDivResult = (int64_t)(int)nElemPctBonus * (int64_t)nMinDmgFinal / 100;
-          nMonStatIdx = (int)uDivResult;
-        } else {
-          nMonStatIdx = nMinDmgFinal / 100 * nElemPctBonus;
-        }
-      } else {
-        if ((int)nElemPctBonus > 0x10000) {
-          if ((int)(nElemPctBonus & -16) < 0x640) {
-            uDivResult = (int64_t)(int)nElemPctBonus * (int64_t)nMinDmgFinal / 100;
-            nMonStatIdx = (int)uDivResult;
-          } else {
-            nMonStatIdx = (int)nElemPctBonus / 100 * nMinDmgFinal;
-          }
-        } else {
-          nMonStatIdx = (int)(nElemPctBonus * nMinDmgFinal) / 100;
-        }
-      }
-
-      nMinDmgFinal += nMonStatIdx;
     }
 
-    DamgeTypeToText(wszText, nMinDamage, nMinDmgFinal, 0, 0x10a0);
+    if (nPercent) {
+      if (nPercent <= -90) {
+        nPercent = -90;
+      }
+      nMinDamage += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nMinDamage, nPercent, 100);
+      nMaxDamage += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nMaxDamage, nPercent, 100);
+    }
+
+    DamgeTypeToText(wszText, nMinDamage, nMaxDamage, 0, 0x10a0);
     return 1;
 }
 
