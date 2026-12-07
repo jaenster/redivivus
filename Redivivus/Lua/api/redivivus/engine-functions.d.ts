@@ -3975,7 +3975,7 @@ export interface NS_D2Client_UI_Text<T extends Tier> {
     readonly "TEXT_DrawQuestScrollAnimation": EngineFunction<(this: void, bDraw: number) => void>;
     readonly "TEXT_DrawQuestScrollUI": EngineFunction<(this: void) => void>;
     readonly "TEXT_DrawScrollBackground": EngineFunction<(this: void) => void>;
-    readonly "TEXT_DrawScrollingTextBox": EngineFunction<(this: void, ppwszText: P<T, "D2TextBoxStrc"> | undefined) => number>;
+    readonly "TEXT_DrawScrollingTextBox": EngineFunction<(this: void, pTextBox: P<T, "D2TextBoxStrc"> | undefined) => number>;
     readonly "TEXT_DrawTextBoxAtPosition": EngineFunction<(this: void, pTextBox: P<T, "D2TextBoxStrc"> | undefined, nScreenX: number, nScreenY: number) => void>;
     readonly "TEXT_DrawTextBoxWithBorderCheck": EngineFunction<(this: void, pTextBox: P<T, "D2TextBoxStrc"> | undefined, pnPosition: P<T, "int"> | undefined) => number>;
     readonly "TEXT_DrawUnitOverheadText": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, pUnit: U<T> | undefined, pHoverText: P<T, "D2HoverTextStrc"> | undefined, pScreenPos: P<T, "int"> | undefined) => void>;
