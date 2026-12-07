@@ -676,8 +676,10 @@ static BOOL __stdcall SKILLDESC_FormatSignedValue(int32_t nSignedValue, uint16_t
 static BOOL __stdcall SKILLDESC_FormatDecimalWithStrings(uint16_t nPrefixLabelId, uint16_t nSuffixLabelId, int32_t nDivisor, uint32_t nRawValue, uint16_t * wszText, int32_t bPrefixSign) {
     uint16_t* pWszLabel;
     uint16_t wszNumBuf[32];
-    for (int iFill = 0; iFill < 32; iFill++) {
+    int iFill = 0;
+    while (iFill < 32) {
       wszNumBuf[iFill] = L'\0';
+      iFill++;
     }
 
     if (!nRawValue) {
@@ -707,8 +709,10 @@ static BOOL __stdcall SKILLDESC_FormatDecimalWithStrings(uint16_t nPrefixLabelId
 static BOOL __stdcall SKILLDESC_FormatDecimalWithLabel(int32_t nDecimalPart, uint16_t nLabelId, int32_t nIntPart, int32_t bPrefixSign, uint16_t * wszText) {
     uint16_t* pWszLabel;
     uint16_t wszNumBuf[32];
-    for (int iFill = 0; iFill < 32; iFill++) {
+    int iFill = 0;
+    while (iFill < 32) {
       wszNumBuf[iFill] = L'\0';
+      iFill++;
     }
 
     if (!nIntPart && nDecimalPart <= 0) {
@@ -3141,8 +3145,10 @@ static int __stdcall SKILLDESC_DescLine45_DecimalLabel(uint16_t wValuePrefixStri
       return 0;
     }
 
-    for (int iFill = 0; iFill < 32; iFill++) {
+    int iFill = 0;
+    while (iFill < 32) {
       wszValueText[iFill] = L'\0';
+      iFill++;
     }
 
     SKILLDESC_FormatIntValue(wszValueText, bPrefixSign, nCalcA);
@@ -3592,8 +3598,10 @@ static uint32_t __stdcall SKILLDESC_FormatValueWithSign(int32_t pThis, uint16_t 
     uint16_t* pLocalStr;
     uint16_t wStringId;
     uint16_t wszValueStr[32];
-    for (int iFill = 0; iFill < 32; iFill++) {
+    int iFill = 0;
+    while (iFill < 32) {
       wszValueStr[iFill] = L'\0';
+      iFill++;
     }
 
     int nWholePart;
