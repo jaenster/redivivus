@@ -4100,6 +4100,24 @@
       "dh": "5942b68a"
     },
     {
+      "name": "INV_HasItemToDescribe",
+      "address": "0048a690",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0048a690"
+        }
+      ],
+      "namespace": "D2Client::UI::Panel",
+      "calledFunctions": [
+        "INV_HasItemToDescribe"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "2736712b"
+    },
+    {
       "name": "INV_ResetShopState",
       "address": "0048a6a0",
       "lines": [

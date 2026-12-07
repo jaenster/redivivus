@@ -125,10 +125,6 @@ uint32_t __stdcall PANEL_GetMiniPanelClickedButtonFlag() {
     return (uint32_t)(gnMiniPanelClickedButton != 0);
 }
 
-uint32_t __stdcall INV_HasItemToDescribe() {
-    return (uint32_t)(Inv::pItemToDescribe != 0);
-}
-
 // 1.14d mac: 000ce9a1
 void __stdcall LoadPanelImages() {
     char* ppszPath;

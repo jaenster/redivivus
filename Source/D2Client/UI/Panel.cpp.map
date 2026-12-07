@@ -58,24 +58,6 @@
       "dh": "f7f2e277"
     },
     {
-      "name": "INV_HasItemToDescribe",
-      "address": "0048a690",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0048a690"
-        }
-      ],
-      "namespace": "D2Client::UI::Panel",
-      "calledFunctions": [
-        "INV_HasItemToDescribe"
-      ],
-      "usedTypes": [
-        "uint32_t"
-      ],
-      "dh": "2736712b"
-    },
-    {
       "name": "LoadPanelImages",
       "address": "004967f0",
       "lines": [
