@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1396 records, arm64: 1368 records; none on any other target.
+// i686: 1393 records, arm64: 1365 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -2958,16 +2958,6 @@ static const char kPart1[] =
     "int32_t nField0;\n"
     "int32_t nField4;\n"
     "int32_t nField8;\n"
-    "};\n"
-    "struct D2ClientSoundChannelStrc {\n"
-    "struct D2SoundSmpStrc *pSoundSmp;\n"
-    "int32_t nChannelType;\n"
-    "struct D2SoundChannelStrc *pActiveSound;\n"
-    "float dwLastPosX;\n"
-    "float dwLastPosY;\n"
-    "float dwLastPosZ;\n"
-    "int32_t nLastVolume;\n"
-    "float dwLastEaxObstruction;\n"
     "};\n"
     "struct D2ClientSpriteLoadStatusStrc {\n"
     "int32_t aLoaded[20];\n"
@@ -26379,14 +26369,6 @@ static const char kPart10[] =
     "eCollisionFlags *pMapStart;\n"
     "eCollisionFlags aMap[1];\n"
     "};\n"
-    "struct __attribute__((packed)) D2RoomCoordListStrc {\n"
-    "struct D2DrlgCoordStrc pBox;\n"
-    "RECT pRect;\n"
-    "BOOL bNode;\n"
-    "BOOL nRoomActive;\n"
-    "int nIndex;\n"
-    "struct D2RoomCoordListStrc *pNext;\n"
-    "};\n"
     "#pragma pack(push, 1)\n"
     "struct D2RoomStrc {\n"
     "struct D2RoomStrc **ppRoomList;\n"
@@ -27149,31 +27131,6 @@ static const char kPart10[] =
     "struct D2SoundChannelStrc *pChannel;\n"
     "struct D2SoundChannelNodeStrc *pNext;\n"
     "};\n"
-    "struct __attribute__((packed)) D2SoundChannelStrc {\n"
-    "int *pListNode;\n"
-    "int nSoundId;\n"
-    "int nChannelHandle;\n"
-    "float fPosX;\n"
-    "float fPosY;\n"
-    "float fPosZ;\n"
-    "float fPanResult;\n"
-    "int nPriority;\n"
-    "float fUnitDistance;\n"
-    "int nParam;\n"
-    "struct D2SoundListNodeStrc *pUnitList;\n"
-    "struct D2ClientSoundChannelStrc *pClientChannel;\n"
-    "int nPlayMode;\n"
-    "uint32_t nScheduledTime;\n"
-    "int nVolume;\n"
-    "uint8_t nPriorityByte;\n"
-    "int bStopFlag;\n"
-    "uint8_t undefined_0x41[4];\n"
-    "int bFadeActive;\n"
-    "int nFadeInitialVolume;\n"
-    "int nFadeDir;\n"
-    "int nFadeStartTime;\n"
-    "uint32_t nFadeEndTime;\n"
-    "};\n"
     "struct D2SoundEaxEnvironStrc {\n"
     "int32_t nEnvironment;\n"
     "float fEnvSize;\n"
@@ -27381,9 +27338,6 @@ static const char kPart10[] =
     "uint8_t field_0x17;\n"
     "struct D2Sha1ContextStrc sSha1;\n"
     "};\n"
-    ""
-    ;
-static const char kPart11[] =
     "struct __attribute__((packed)) D2StatDescRowStrc {\n"
     "int nX1;\n"
     "int nY;\n"
@@ -27404,6 +27358,9 @@ static const char kPart11[] =
     "struct D2StatKeyStrc sKey;\n"
     "int32_t nPackedStatId;\n"
     "};\n"
+    ""
+    ;
+static const char kPart11[] =
     "struct __attribute__((packed)) D2StatListStrc {\n"
     "struct D2PoolManagerStrc *pMemory;\n"
     "struct D2UnitStrc *pUnitAttached;\n"
@@ -29596,9 +29553,6 @@ static const char kPart11[] =
     "uint64_t qwQuotient;\n"
     "uint64_t qwRemainder;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct __attribute__((packed)) ListBoxImplementation {\n"
     "struct ListBoxImplementationVtable *pVtable;\n"
     "void *pfnCharFilter;\n"
@@ -29632,6 +29586,9 @@ static const char kPart12[] =
     "uint32_t nScrollRepeatCount;\n"
     "uint32_t nDrawCount;\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct ListBoxImplementationVtable {\n"
     "void *ScalarDeletingDestructor;\n"
     "void *Draw;\n"
@@ -30614,7 +30571,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1396;
+static const int kRecords = 1393;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -33538,16 +33495,6 @@ static const char kPart1[] =
     "int32_t nField4;\n"
     "int32_t nField8;\n"
     "};\n"
-    "struct D2ClientSoundChannelStrc {\n"
-    "struct D2SoundSmpStrc *pSoundSmp;\n"
-    "int32_t nChannelType;\n"
-    "struct D2SoundChannelStrc *pActiveSound;\n"
-    "float dwLastPosX;\n"
-    "float dwLastPosY;\n"
-    "float dwLastPosZ;\n"
-    "int32_t nLastVolume;\n"
-    "float dwLastEaxObstruction;\n"
-    "};\n"
     "struct D2ClientSpriteLoadStatusStrc {\n"
     "int32_t aLoaded[20];\n"
     "int32_t aAsyncPending[20];\n"
@@ -34151,9 +34098,6 @@ static const char kPart1[] =
     "struct D2ParsedDifficultyTreasureClassStrc {\n"
     "struct D2ParsedActTreasureClassStrc Difficulty[3];\n"
     "};\n"
-    ""
-    ;
-static const char kPart2[] =
     "struct __attribute__((packed)) D2DataTableTxtStrc {\n"
     "struct D2PlayerClassTxt *pTxtPlayerClass;\n"
     "struct D2TxtLinkStrc *pTxtPlayerClassLink;\n"
@@ -34338,6 +34282,9 @@ static const char kPart2[] =
     "int nRoomDataFreeGenerationA;\n"
     "int nRoomDataGenerationA;\n"
     "};\n"
+    ""
+    ;
+static const char kPart2[] =
     "struct __attribute__((packed)) D2DccFileHeaderStrc {\n"
     "char nSignature;\n"
     "uint8_t nVersion;\n"
@@ -57005,14 +56952,6 @@ static const char kPart10[] =
     "eCollisionFlags *pMapStart;\n"
     "eCollisionFlags aMap[1];\n"
     "};\n"
-    "struct __attribute__((packed)) D2RoomCoordListStrc {\n"
-    "struct D2DrlgCoordStrc pBox;\n"
-    "RECT pRect;\n"
-    "BOOL bNode;\n"
-    "BOOL nRoomActive;\n"
-    "int nIndex;\n"
-    "struct D2RoomCoordListStrc *pNext;\n"
-    "};\n"
     "#pragma pack(push, 1)\n"
     "struct D2RoomStrc {\n"
     "struct D2RoomStrc **ppRoomList;\n"
@@ -57775,31 +57714,6 @@ static const char kPart10[] =
     "struct D2SoundChannelStrc *pChannel;\n"
     "struct D2SoundChannelNodeStrc *pNext;\n"
     "};\n"
-    "struct __attribute__((packed)) D2SoundChannelStrc {\n"
-    "int *pListNode;\n"
-    "int nSoundId;\n"
-    "int nChannelHandle;\n"
-    "float fPosX;\n"
-    "float fPosY;\n"
-    "float fPosZ;\n"
-    "float fPanResult;\n"
-    "int nPriority;\n"
-    "float fUnitDistance;\n"
-    "int nParam;\n"
-    "struct D2SoundListNodeStrc *pUnitList;\n"
-    "struct D2ClientSoundChannelStrc *pClientChannel;\n"
-    "int nPlayMode;\n"
-    "uint32_t nScheduledTime;\n"
-    "int nVolume;\n"
-    "uint8_t nPriorityByte;\n"
-    "int bStopFlag;\n"
-    "uint8_t undefined_0x41[4];\n"
-    "int bFadeActive;\n"
-    "int nFadeInitialVolume;\n"
-    "int nFadeDir;\n"
-    "int nFadeStartTime;\n"
-    "uint32_t nFadeEndTime;\n"
-    "};\n"
     "struct D2SoundEaxEnvironStrc {\n"
     "int32_t nEnvironment;\n"
     "float fEnvSize;\n"
@@ -58014,9 +57928,6 @@ static const char kPart10[] =
     "uint16_t nStringId;\n"
     "int nTextWidth;\n"
     "};\n"
-    ""
-    ;
-static const char kPart11[] =
     "struct D2StatInfoStrc {\n"
     "struct D2StatStrc *pStatInfo;\n"
     "short wStatCount;\n"
@@ -58046,6 +57957,9 @@ static const char kPart11[] =
     "struct D2StatListExStrc *pParent;\n"
     "void *fpExpire;\n"
     "};\n"
+    ""
+    ;
+static const char kPart11[] =
     "struct __attribute__((packed)) D2StatListExStrc {\n"
     "struct D2StatListStrc sStatList;\n"
     "struct D2StatListExStrc *pActiveHead;\n"
@@ -60270,9 +60184,6 @@ static const char kPart11[] =
     "int nCollisionPattern;\n"
     "int nAuraEventIdx;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "union SKILLDESC_DrawSkillDmgProgressive_Slotmc {\n"
     "struct D2SkillDescTxt *pSkillDescTxt;\n"
     "int32_t nElemColorIdx;\n"
@@ -60303,6 +60214,9 @@ static const char kPart12[] =
     "uint32_t nAllocatedBlocks;\n"
     "uint32_t dwAllocatedBytes;\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct SMemHeapStatsStrc {\n"
     "int field_0x0;\n"
     "int field_0x4;\n"
@@ -60911,7 +60825,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1368;
+static const int kRecords = 1365;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;

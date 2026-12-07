@@ -201,7 +201,7 @@ int32_t __fastcall BNDOWNLOAD_PerformCheckRevision(uint32_t * pdwVersionOut, uin
     const DWORD dwStartTick = GetTickCount();
     do {
       if (lpFileName_00881c58[0] != '\0') {
-        if (!Storm::Source::SFile::SFileOpenArchive(lpFileName_00881c58, nullptr, 0, &pArchive)) {
+        if (!Storm::Source::SFile::SFileOpenArchive(lpFileName_00881c58, 0, 0, &pArchive)) {
           return 0;
         }
 
@@ -427,7 +427,7 @@ int __fastcall BNDOWNLOAD_ProcessPrepatchList(int * pResultOut) {
     char* szPatch = szPatches;
     while (*szPatch) {
       D2ArchiveStrc* pArchive;
-      if (!Storm::Source::SFile::SFileOpenArchive(szPatch, nullptr, 0, &pArchive)) {
+      if (!Storm::Source::SFile::SFileOpenArchive(szPatch, 0, 0, &pArchive)) {
         DeleteFileA(szPatch);
         *pResultOut = -1;
         return 0;
@@ -580,7 +580,7 @@ int __fastcall BNDOWNLOAD_ApplyPrepatch(BOOL * pbPatcherLaunched) {
       memset(aszExecutables, 0, sizeof(aszExecutables));
       char* szArchiveName = cPatches;
       do {
-        if (!Storm::Source::SFile::SFileOpenArchive(szArchiveName, nullptr, 0, &pArchive)) {
+        if (!Storm::Source::SFile::SFileOpenArchive(szArchiveName, 0, 0, &pArchive)) {
           DeleteFileA(szArchiveName);
           nResult = -1;
           goto done;
@@ -1071,7 +1071,7 @@ void __fastcall NET_BNFTP_CLIENT_ProcessFile(int32_t nOpcode, uint32_t nDownload
         HMODULE hModule = nullptr;
         char szDllPath[260] = "";
         Debug::DEBUG_Trace("Processing ExtraWork file");
-        if (!Storm::Source::SFile::SFileOpenArchive(szDestPath, nullptr, 0, &pArchive)) {
+        if (!Storm::Source::SFile::SFileOpenArchive(szDestPath, 0, 0, &pArchive)) {
           break;
         }
 

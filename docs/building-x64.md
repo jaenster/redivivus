@@ -68,6 +68,15 @@ library's major version; a build against other headers wants the matching number
 `BinkOpen`/`SmackOpen` return NULL and the game skips the video, exactly as it does for
 a missing file; one line in the debug output says which DLL was missing.
 
+### FFmpeg is optional
+
+Neither FFmpeg's headers nor its DLLs are required. If `REDIVIVUS_FFMPEG_INCLUDE` is unset (or
+does not hold `libavformat/avformat.h`), configure prints a status line and builds
+`Redivivus/x64/stub/d2_video_stub.cpp` in place of the Bink and Smacker shims: every
+`BinkOpen`/`SmackOpen` returns NULL and the game skips all cinematics. If the build has the
+headers but the DLLs are missing at run time, the same skip happens. `x64deps_test` is only
+available in a build with the headers.
+
 ### Testing the shims without the game
 
 `x64deps_test.exe` (target `x64deps_test`, not built by default) drives the three shims

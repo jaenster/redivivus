@@ -32,7 +32,10 @@ extern GUID gIID_IKsPropertySet;
 extern uint8_t gEAXPropertyGuid_Reserved2[16];
 extern IKsPropertySet * gpDirectSoundEAXInterface;
 } // namespace D2Sound::Sound
+#if !defined(_WIN32) && D2_OS_MAC
+// File-static in D2SoundFast.cpp except on the Mac, whose play step is still in D2SoundStrm.cpp.
 namespace D2Sound::Src::D2SoundFast {
 extern D2SoundSmpStrc * gpMusicStreamBuffer;
 } // namespace D2Sound::Src::D2SoundFast
+#endif
 #endif // D2_MODULE_D2Sound

@@ -2549,12 +2549,12 @@ export interface NS_D2Client_SRC_CelCmp<T extends Tier> {
 export interface NS_D2Client_Sound<T extends Tier> {
     readonly "SoundHdr": NS_D2Client_Sound_SoundHdr<T>;
     readonly "SOUNDINST_StopChannel": EngineFunction<(this: void, pSoundInst: P<T, "D2SoundChannelStrc"> | undefined) => void>;
-    readonly "SOUND_Calculate3DPosition": EngineFunction<(this: void, pChannel: P<T, "D2SoundChannelStrc"> | undefined, pfPosition: P<T, "float"> | undefined) => void>;
+    readonly "SOUND_Calculate3DPosition": EngineFunction<(this: void, pChannel: P<T, "D2SoundChannelStrc"> | undefined, pPosition: P<T, "D2SoundPositionStrc"> | undefined) => void>;
     readonly "SOUND_CalculateAngle1": EngineFunction<(this: void, fParam1: number, fParam2: number) => number>;
     readonly "SOUND_CalculateAngle2": EngineFunction<(this: void, fParam1: number, fParam2: number) => number>;
     readonly "SOUND_CalculateDistance": EngineFunction<(this: void, pThis: number, nExcludeChannel: P<T, "D2SoundChannelStrc"> | undefined) => P<T, "D2SoundChannelStrc"> | undefined>;
     readonly "SOUND_CalculatePanning": EngineFunction<(this: void, fParam1: number, fParam2: number, fParam3: number) => number>;
-    readonly "SOUND_CalculateUnitDirection": EngineFunction<(this: void, pUnit: U<T> | undefined, nSoundId: number, pfDirection: P<T, "float"> | undefined) => void>;
+    readonly "SOUND_CalculateUnitDirection": EngineFunction<(this: void, pUnit: U<T> | undefined, nSoundId: number, pDirection: P<T, "D2SoundPositionStrc"> | undefined) => void>;
     readonly "SOUND_CalculateUnitDistance": EngineFunction<(this: void, pThis: number, pUnit: U<T> | undefined) => number>;
     readonly "SOUND_CycleSoundMixerMode": EngineFunction<(this: void) => number>;
     readonly "SOUND_DebugPrintChannels": EngineFunction<(this: void) => void>;
@@ -3268,7 +3268,7 @@ export interface NS_D2Client_UI_Inv<T extends Tier> {
     readonly "DRAW_UI_Inventory": EngineFunction<(this: void) => void>;
     readonly "DRAW_UI_InventoryContent": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "DRAW_UI_Inventory_DrawShop": EngineFunction<(this: void) => void>;
-    readonly "DrawItemSolidBackground": EngineFunction<(this: void, pCoords: P<T, "D2GridScreenCoordinates"> | undefined, nCellX: number, nColorIndex: number, nItemWidth: number, nItemHeight: number, nCellY: number) => void>;
+    readonly "DrawItemSolidBackground": EngineFunction<(this: void, pCoords: P<T, "D2GridScreenCoordinates"> | undefined, nCellX: number, nCellY: number, nItemWidth: number, nItemHeight: number, nColorIndex: number) => void>;
     readonly "DrawMercInventory": EngineFunction<(this: void) => void>;
     readonly "EQUIP_ItemDefault": EngineFunction<(this: void, pUnit: U<T> | undefined, pInventory: P<T, "D2InventoryStrc"> | undefined, bodyLocation: number) => number>;
     readonly "EQUIP_ItemLeft": EngineFunction<(this: void, pUnit: U<T> | undefined, pInventory: P<T, "D2InventoryStrc"> | undefined, nBodySlot: number) => number>;
@@ -3774,7 +3774,7 @@ export interface NS_D2Client_UI_SkillDesc<T extends Tier> {
     readonly "SKILLDESC_DescLine8_AppendToHit": EngineFunction<(this: void, eSkill: number, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined, nSkillLevel: number) => number>;
     readonly "SKILLDESC_DescLine9_ElemDamage": EngineFunction<(this: void, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined, eSkill: number, nFlatBonus: number, nSkillLevel: number, nPercentBonus: number) => number>;
     readonly "SKILLDESC_DescLineA_AppendDamageType": EngineFunction<(this: void, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined, pSkillsTxt: P<T, "D2SkillsTxt"> | undefined, nSkillId: number, nSkillLevel: number, wDmgTypeLocaleId: number) => number>;
-    readonly "SKILLDESC_DescLineB_SignedFormat": EngineFunction<(this: void, nSkillLevel: number, nSkillId: number, pUnitStrc: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined, pSkillsTxt: P<T, "D2SkillsTxt"> | undefined) => number>;
+    readonly "SKILLDESC_DescLineB_SignedFormat": EngineFunction<(this: void, nSkillId: number, pUnitStrc: U<T> | undefined, nSkillLevel: number, wszText: P<T, "uint16_t"> | undefined, pSkillsTxt: P<T, "D2SkillsTxt"> | undefined) => number>;
     readonly "SKILLDESC_DescLineD_AppendDuration": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nLifePercent: number, nLifeBonus: number, nMonStatsId: number) => void>;
     readonly "SKILLDESC_DescLineE_PerLevelBonus": EngineFunction<(this: void, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined, pSkillsTxt: P<T, "D2SkillsTxt"> | undefined, nSkillId: number, nSkillLevel: number) => number>;
     readonly "SKILLDESC_DrawDamageNumbers": EngineFunction<(this: void, nMinDamage: number, nMaxDamage: number, nColor: number, nXStart: number, nYOffset: number, nXEnd: number) => void>;
@@ -9040,7 +9040,7 @@ export interface NS_D2Game_ITEMS_ItemMode<T extends Tier> {
     readonly "ITEMMODE_RemoveItemFromBelt": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pBeltItem: U<T> | undefined) => void>;
     readonly "ITEMMODE_RemoveItemIfOnCursor": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined, pItem: U<T> | undefined) => number>;
     readonly "ITEMMODE_RemoveItemStates": EngineFunction<(this: void, pOwner: U<T> | undefined, pItem: U<T> | undefined) => void>;
-    readonly "ITEMMODE_RemoveItemsFromCube": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
+    readonly "ITEMMODE_RemoveItemsFromCube": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pCube: U<T> | undefined, pPlayer: U<T> | undefined) => void>;
     readonly "ITEMMODE_RemoveItemsFromCube_HaltTail": EngineFunction<(this: void, nLine: number) => void>;
     readonly "ITEMMODE_ReplenishItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pItem: U<T> | undefined) => void>;
     readonly "ITEMMODE_ReplenishItemStat": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pItem: U<T> | undefined, eRateStat: number, eValueStat: number, nMaxValue: number) => number>;
@@ -13057,8 +13057,8 @@ export interface NS_D2Hell<T extends Tier> {
     readonly "FAULT_TerminateCurrentProcess": EngineFunction<(this: void) => void>;
     readonly "FOG_FindCharInString": EngineFunction<(this: void, szText: P<T, "char"> | undefined, cSearchChar: number) => P<T, "char"> | undefined>;
     readonly "FOG_ParseFieldValue": EngineFunction<(this: void, szText: P<T, "char"> | undefined, ppszCursor: P<T, "char"> | undefined, pnOut: P<T, "int"> | undefined) => number>;
-    readonly "FindMPQOnCd": EngineFunction<(this: void, pszMpqName: P<T, "char"> | undefined, pnPriority: P<T, "int"> | undefined, ppArchive: P<T, "D2ArchiveStrc"> | undefined, szText: P<T, "LPSTR"> | undefined) => number>;
-    readonly "FindMpqFromDiskOrCd": EngineFunction<(this: void, pszMpqName: P<T, "char"> | undefined, pnPriority: P<T, "int"> | undefined, pArchive: P<T, "D2ArchiveStrc"> | undefined, szText: P<T, "LPSTR"> | undefined) => P<T, "D2ArchiveStrc"> | undefined>;
+    readonly "FindMPQOnCd": EngineFunction<(this: void, pszMpqName: P<T, "char"> | undefined, nPriority: number, ppArchive: P<T, "D2ArchiveStrc"> | undefined, szText: P<T, "LPSTR"> | undefined) => number>;
+    readonly "FindMpqFromDiskOrCd": EngineFunction<(this: void, pszMpqName: P<T, "char"> | undefined, nPriority: number, pArchive: P<T, "D2ArchiveStrc"> | undefined, szText: P<T, "LPSTR"> | undefined) => P<T, "D2ArchiveStrc"> | undefined>;
     readonly "LINKEDLIST_AllocAndInsertNode": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined, nInsertMode: number, nExtraSize: number, dwFlags: number) => P<T, "void"> | undefined>;
     readonly "LINKEDLIST_DetachNode": EngineFunction<(this: void, pFile: P<T, "FILE"> | undefined, bFree: number) => P<T, "FILE"> | undefined>;
     readonly "LINKEDLIST_FindNode": EngineFunction<(this: void, pList: P<T, "int"> | undefined, pNode: P<T, "void"> | undefined) => number>;
@@ -15920,9 +15920,9 @@ export interface NS_Storm_Source_SFile<T extends Tier> {
     readonly "SFileLoadFile": EngineFunction<(this: void, pArchive: P<T, "char"> | undefined, ppOutBuffer: P<T, "void"> | undefined, pdwOutSize: P<T, "DWORD"> | undefined, nSize: number, nReadCtx: P<T, "LPOVERLAPPED"> | undefined) => number>;
     readonly "SFileLoadFileEx": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, pFileHandle: P<T, "char"> | undefined, ppOutBuffer: P<T, "void"> | undefined, pdwOutSize: P<T, "DWORD"> | undefined, nExtraPadBytes: number, nSearchScope: number, nReadCtx: P<T, "LPOVERLAPPED"> | undefined) => number>;
     readonly "SFileLoadFileEx2": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, pFileHandle: P<T, "char"> | undefined, ppOutBuffer: P<T, "void"> | undefined, pdwOutSize: P<T, "DWORD"> | undefined, nExtraPadBytes: number, nSearchScope: number, nReadCtx: P<T, "LPOVERLAPPED"> | undefined, nReadFlags: number) => number>;
-    readonly "SFileOpenArchive": EngineFunction<(this: void, szArchiveName: P<T, "char"> | undefined, pUserData: P<T, "int"> | undefined, nFlags: number, ppArchive: P<T, "D2ArchiveStrc"> | undefined) => number>;
+    readonly "SFileOpenArchive": EngineFunction<(this: void, szArchiveName: P<T, "char"> | undefined, nPriority: number, nFlags: number, ppArchive: P<T, "D2ArchiveStrc"> | undefined) => number>;
     readonly "SFileOpenFile": EngineFunction<(this: void, szFilename: P<T, "char"> | undefined, ppFile: P<T, "D2MPQFileStrc"> | undefined) => number>;
-    readonly "SFileOpenFileAsArchive": EngineFunction<(this: void, pParentArchive: P<T, "D2ArchiveStrc"> | undefined, szFileName: P<T, "char"> | undefined, pUserData: P<T, "int"> | undefined, nFlags: number, ppArchive: P<T, "D2ArchiveStrc"> | undefined) => number>;
+    readonly "SFileOpenFileAsArchive": EngineFunction<(this: void, pParentArchive: P<T, "D2ArchiveStrc"> | undefined, szFileName: P<T, "char"> | undefined, nPriority: number, nFlags: number, ppArchive: P<T, "D2ArchiveStrc"> | undefined) => number>;
     readonly "SFileOpenFileEx": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, szFileName: P<T, "char"> | undefined, dwFlags: number, phFile: P<T, "void"> | undefined) => number>;
     readonly "SFileReadFile": EngineFunction<(this: void, pMPQFile: P<T, "D2MPQFileStrc"> | undefined, pOutputBuffer: P<T, "void"> | undefined, nBytesToRead: number, pnSize: P<T, "uint32_t"> | undefined, pAsyncReadCtx: P<T, "LPOVERLAPPED"> | undefined) => number>;
     readonly "SFileReadFileEx": EngineFunction<(this: void, pMPQFile: P<T, "D2MPQFileStrc"> | undefined, pOutputBuffer: P<T, "void"> | undefined, nBytesToRead: number, pnSize: P<T, "uint32_t"> | undefined, pAsyncReadCtx: P<T, "LPOVERLAPPED"> | undefined, pCompletion: P<T, "D2StormAsyncCompletionStrc"> | undefined) => void>;

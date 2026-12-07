@@ -92,10 +92,10 @@ D2LUA_OV_CHECK("D2Hell.D2FILE_ReadFile_HaltTail", ::D2Hell::d2lua_ov_11737, "vn"
 D2LUA_OV_CHECK("D2Hell.D2FILE_OpenAndReadFile", ::D2Hell::d2lua_ov_11738, "npppn");
 D2LUA_OV_CHECK("D2Hell.D2FILE_AllocAndLoadD2File", ::D2Hell::d2lua_ov_11739, "pppppn");
 #if defined(_WIN32) || !D2_MAC_CARBON
-D2LUA_OV_CHECK("D2Hell.FindMPQOnCd", ::D2Hell::d2lua_ov_11740, "npppp");
+D2LUA_OV_CHECK("D2Hell.FindMPQOnCd", ::D2Hell::d2lua_ov_11740, "npnpp");
 #endif
 #if defined(_WIN32) || !D2_MAC_CARBON
-D2LUA_OV_CHECK("D2Hell.FindMpqFromDiskOrCd", ::D2Hell::d2lua_ov_11741, "ppppp");
+D2LUA_OV_CHECK("D2Hell.FindMpqFromDiskOrCd", ::D2Hell::d2lua_ov_11741, "ppnpp");
 #endif
 D2LUA_OV_CHECK("D2Hell.ARCHIVE_FreeMpqFile", ::D2Hell::d2lua_ov_11742, "vp");
 D2LUA_OV_CHECK("D2Hell.RegisterExitFunction", ::D2Hell::d2lua_ov_11743, "pp");
@@ -166,10 +166,10 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(11738, "D2Hell.D2FILE_OpenAndReadFile", ::D2Hell::d2lua_ov_11738, 6, "npppn", "D2PoolManagerStrc|char|void"),
     D2LUA_OV(11739, "D2Hell.D2FILE_AllocAndLoadD2File", ::D2Hell::d2lua_ov_11739, 6, "pppppn", "void|D2PoolManagerStrc|char|uint32_t|char"),
 #if defined(_WIN32) || !D2_MAC_CARBON
-    D2LUA_OV(11740, "D2Hell.FindMPQOnCd", ::D2Hell::d2lua_ov_11740, 6, "npppp", "char|int|D2ArchiveStrc|LPSTR"),
+    D2LUA_OV(11740, "D2Hell.FindMPQOnCd", ::D2Hell::d2lua_ov_11740, 6, "npnpp", "char|D2ArchiveStrc|LPSTR"),
 #endif
 #if defined(_WIN32) || !D2_MAC_CARBON
-    D2LUA_OV(11741, "D2Hell.FindMpqFromDiskOrCd", ::D2Hell::d2lua_ov_11741, 6, "ppppp", "D2ArchiveStrc|char|int|D2ArchiveStrc|LPSTR"),
+    D2LUA_OV(11741, "D2Hell.FindMpqFromDiskOrCd", ::D2Hell::d2lua_ov_11741, 6, "ppnpp", "D2ArchiveStrc|char|D2ArchiveStrc|LPSTR"),
 #endif
     D2LUA_OV(11742, "D2Hell.ARCHIVE_FreeMpqFile", ::D2Hell::d2lua_ov_11742, 6, "vp", "D2FogArchiveStrc"),
     D2LUA_OV(11743, "D2Hell.RegisterExitFunction", ::D2Hell::d2lua_ov_11743, 6, "pp", "pfnFaultError|pfnFaultError"),
