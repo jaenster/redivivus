@@ -215,7 +215,7 @@ D2LUA_OV_CHECK("D2Game.GAME.SCmd.NET_D2GS_SERVER_Send_0x79_TRADEGOLD", ::D2Game:
 D2LUA_OV_CHECK("D2Game.GAME.SCmd.SCMD_ShouldSendLifeUpdate", ::D2Game::GAME::SCmd::d2lua_ov_7691, "npn");
 D2LUA_OV_CHECK("D2Game.GAME.SCmd.SCMD_ShouldSendPetLifeUpdate", ::D2Game::GAME::SCmd::d2lua_ov_7692, "nwwn");
 D2LUA_OV_CHECK("D2Game.GAME.SCmd.SCMD_ShouldSendPartyLifeUpdate", ::D2Game::GAME::SCmd::d2lua_ov_7693, "nwnnw");
-D2LUA_OV_CHECK("D2Game.GAME.SCmd.SCMD_DispatchUnitPartyData", ::D2Game::GAME::SCmd::d2lua_ov_7694, "nwnnw");
+D2LUA_OV_CHECK("D2Game.GAME.SCmd.SCMD_DispatchUnitPartyData", ::D2Game::GAME::SCmd::d2lua_ov_7694, "nwwnn");
 D2LUA_OV_CHECK("D2Game.GAME.SCmd.NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo", ::D2Game::GAME::SCmd::d2lua_ov_7695, "vpw");
 D2LUA_OV_CHECK("D2Game.GAME.SCmd.NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX", ::D2Game::GAME::SCmd::d2lua_ov_7696, "vpwwnnn");
 D2LUA_OV_CHECK("D2Game.GAME.SCmd.Send0x9DRemoveItemFromContainer", ::D2Game::GAME::SCmd::d2lua_ov_7697, "vpwwn");
@@ -369,7 +369,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(7691, "D2Game.GAME.SCmd.SCMD_ShouldSendLifeUpdate", ::D2Game::GAME::SCmd::d2lua_ov_7691, 2, "npn", "D2PartyDataStrc"),
     D2LUA_OV(7692, "D2Game.GAME.SCmd.SCMD_ShouldSendPetLifeUpdate", ::D2Game::GAME::SCmd::d2lua_ov_7692, 2, "nwwn", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(7693, "D2Game.GAME.SCmd.SCMD_ShouldSendPartyLifeUpdate", ::D2Game::GAME::SCmd::d2lua_ov_7693, 2, "nwnnw", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7694, "D2Game.GAME.SCmd.SCMD_DispatchUnitPartyData", ::D2Game::GAME::SCmd::d2lua_ov_7694, 2, "nwnnw", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7694, "D2Game.GAME.SCmd.SCMD_DispatchUnitPartyData", ::D2Game::GAME::SCmd::d2lua_ov_7694, 2, "nwwnn", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(7695, "D2Game.GAME.SCmd.NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo", ::D2Game::GAME::SCmd::d2lua_ov_7695, 2, "vpw", "D2ClientStrc|D2UnitStrc"),
     D2LUA_OV(7696, "D2Game.GAME.SCmd.NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX", ::D2Game::GAME::SCmd::d2lua_ov_7696, 2, "vpwwnnn", "D2ClientStrc|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(7697, "D2Game.GAME.SCmd.Send0x9DRemoveItemFromContainer", ::D2Game::GAME::SCmd::d2lua_ov_7697, 2, "vpwwn", "D2ClientStrc|D2UnitStrc|D2UnitStrc"),

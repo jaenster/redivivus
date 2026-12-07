@@ -8618,7 +8618,7 @@ export interface NS_D2Game_GAME_SCmd<T extends Tier> {
     readonly "NET_D2GS_SERVER_Send_0xAC_AddMonster": EngineFunction<(this: void, pClient: P<T, "D2ClientStrc"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "NET_D2GS_SERVER_Send_0xAE_WARDENDATA": EngineFunction<(this: void, pClient: P<T, "D2ClientStrc"> | undefined, pData: P<T, "void"> | undefined, nDataSize: number) => number>;
     readonly "NET_D2GS_SERVER_Send_CMD_BYTE_INT": EngineFunction<(this: void, pClient: P<T, "D2ClientStrc"> | undefined, nPacketId: number, nArg1: number, nArg2: number) => void>;
-    readonly "SCMD_DispatchUnitPartyData": EngineFunction<(this: void, pUnit: U<T> | undefined, nUnitLife: number, eLevel: number, pUnit2: U<T> | undefined) => number>;
+    readonly "SCMD_DispatchUnitPartyData": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, nUnitLife: number, eLevel: number) => number>;
     readonly "SCMD_QueuePacketForClient": EngineFunction<(this: void, pClient: P<T, "D2ClientStrc"> | undefined, pBytes: P<T, "uint8_t"> | undefined, nSize: number) => void>;
     readonly "SCMD_QueueThreeBytePacket": EngineFunction<(this: void, pClient: P<T, "D2ClientStrc"> | undefined, pPacket: P<T, "uint8_t"> | undefined) => void>;
     readonly "SCMD_ShouldSendLifeUpdate": EngineFunction<(this: void, pLifeState: P<T, "D2PartyDataStrc"> | undefined, nLifePercent: number) => number>;

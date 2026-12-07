@@ -1309,7 +1309,7 @@ static BOOL __stdcall SCMD_ShouldSendPartyLifeUpdate(D2UnitStrc * pTarget, int32
     return SCMD_ShouldSendLifeUpdate(pPartyData, nLifePercent);
 }
 
-static BOOL __stdcall SCMD_DispatchUnitPartyData(D2UnitStrc * pUnit, int32_t nUnitLife, eD2LevelId eLevel, D2UnitStrc * pUnit2) {
+static BOOL __stdcall SCMD_DispatchUnitPartyData(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nUnitLife, eD2LevelId eLevel) {
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x712);
       exit(-1);
@@ -1353,7 +1353,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo(D2
     }
 
     tPacket7F.nAreaID = (short int)D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit));
-    if (SCMD_DispatchUnitPartyData(Clients::CLIENTS_GetControlUnit(pClient, 0), nLifePercentage, (uint16_t)tPacket7F.nAreaID, pUnit)) {
+    if (SCMD_DispatchUnitPartyData(Clients::CLIENTS_GetControlUnit(pClient, 0), pUnit, nLifePercentage, (uint16_t)tPacket7F.nAreaID)) {
       SCMD_QueuePacketForClient(pClient, (uint8_t*)&tPacket7F, sizeof(tPacket7F));
     }
     if (!tPacket7F.nUnitType) {
