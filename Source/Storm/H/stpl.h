@@ -361,6 +361,19 @@ inline TSExplicitList<T, OFFSET>* TSExplicitList<T, OFFSET>::CopyConstructor(TSE
     return this;
 }
 
+// Unlinks every node, head first, until the list is empty.
+template<class T, int OFFSET>
+inline void TSExplicitList<T, OFFSET>::UnlinkAll() {
+    while (true) {
+      intptr_t nNode = this->m_terminator.m_next > 0 ? this->m_terminator.m_next : 0;
+      if (!nNode) {
+        break;
+      }
+
+      ((TSLink<T>*)(this->m_linkoffset + nNode))->Unlink();
+    }
+}
+
 // Changes the link offset; when it differs, unlinks every node first and resets the terminator.
 template<class T, int OFFSET>
 inline void TSExplicitList<T, OFFSET>::ChangeLinkOffset(int32_t nLinkOffset) {
@@ -416,6 +429,26 @@ inline TSGrowableArray<T>* TSGrowableArray<T>::Constructor() {
     this->m_data = 0;
     this->m_chunk = 0;
     return this;
+}
+
+// The growth step for nCount elements: below a block's worth (256 bytes of elements, at least 8)
+// the largest power of two not above nCount, else the block size, which it also keeps as the step.
+template<class T>
+inline uint32_t TSGrowableArray<T>::CalcChunkSize(uint32_t nCount) {
+    if (nCount < (256 / sizeof(T) > 8 ? 256 / sizeof(T) : 8)) {
+      while (nCount & nCount - 1) {
+        nCount &= nCount - 1;
+      }
+
+      if (nCount < 1) {
+        return 1;
+      }
+    } else {
+      this->m_chunk = 256 / sizeof(T) > 8 ? 256 / sizeof(T) : 8;
+      nCount = this->m_chunk;
+    }
+
+    return nCount;
 }
 
 // The elements SetCount and ReallocData build in place (`new (pElement) T`,
@@ -479,7 +512,6 @@ template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::Ne
 template<> void TSExplicitList<MappingEntryNode, -572662307>::LinkNode(::MappingEntryNode * pNode, uint32_t nLinkType, ::MappingEntryNode * pExisting);
 template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::RawNext(::MappingEntryNode * pNode);
 template<> void TSExplicitList<MappingEntryNode, -572662307>::UnlinkNode(::MappingEntryNode * pNode);
-template<> void TSExplicitList<MappingEntryNode, -572662307>::UnlinkAll();
 // @sourcefile .\Chat\Ignorelist.cpp
 template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::DeleteNode(::MappingEntryNode * pNode);
 template<> TSExplicitList<::MappingEntryNode, -572662307>* TSExplicitList<MappingEntryNode, -572662307>::ScalarDeletingDestructor(uint32_t dwFlags);
@@ -523,7 +555,6 @@ template<> void TSExplicitList<StringEntryNode, -572662307>::LinkNode(::StringEn
 template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::RawNext(::StringEntryNode * pNode);
 template<> void TSExplicitList<StringEntryNode, -572662307>::UnlinkNode(::StringEntryNode * pNode);
 template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::Next(::StringEntryNode * pNode);
-template<> __attribute__((noinline)) inline void TSExplicitList<StringEntryNode, -572662307>::UnlinkAll();
 template<> TSExplicitList<::StringEntryNode, -572662307>* TSExplicitList<StringEntryNode, -572662307>::ScalarDeletingDestructor(uint32_t dwFlags);
 template<> void TSExplicitList<StringEntryNode, -572662307>::Unreferenced_0060f020();
 template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::DeleteNode(::StringEntryNode * pNode);
@@ -646,7 +677,6 @@ template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor
 // operator[]: address of element nIndex (stride 0xc).
 // Byte-identical to TSGrowableArray<TSExplicitList<CELLIST,..>>::OperatorIndex 00601cc0.
 template<> TSExplicitList<::MappingEntryNode, -572662307>* TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::OperatorIndex(uint32_t nIndex);
-template<> uint32_t TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::CalcChunkSize(uint32_t nCount);
 template<> uint32_t __stdcall TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::RoundToMultiple(uint32_t nValue, uint32_t nMultiple);
 template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::ReallocData(uint32_t nAlloc);
 template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Destructor();
@@ -680,7 +710,6 @@ template<> void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Destruct
 // operator[]: address of element nIndex (stride 0xc).
 // Byte-identical to TSGrowableArray<TSExplicitList<CELLIST,..>>::OperatorIndex 00601cc0.
 template<> TSExplicitList<::StringEntryNode, -572662307>* TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::OperatorIndex(uint32_t nIndex);
-template<> uint32_t TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::CalcChunkSize(uint32_t nCount);
 template<> uint32_t __stdcall TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::RoundToMultiple(uint32_t nValue, uint32_t nMultiple);
 template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::ReallocData(uint32_t nAlloc);
 template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Destructor();

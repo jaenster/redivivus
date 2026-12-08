@@ -8,22 +8,7 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
-template<> uint32_t TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::CalcChunkSize(uint32_t nCount) {
-    if (nCount < 0x15) {
-      while (nCount & nCount - 1) {
-        nCount &= nCount - 1;
-      }
-
-      if (nCount < 1) {
-        return 1;
-      }
-    } else {
-      this->m_chunk = 0x15;
-      nCount = 0x15;
-    }
-
-    return nCount;
-}
+template uint32_t TSGrowableArray<TSExplicitList<::MappingEntryNode, -572662307>>::CalcChunkSize(uint32_t nCount);
 
 template<> uint32_t __stdcall TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::RoundToMultiple(uint32_t nValue, uint32_t nMultiple) {
     if (nValue % nMultiple) {
@@ -182,23 +167,6 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Nex
 }
 
 // 1.14d mac: 001995f6 TSExplicitList<MappingEntryNode, -572662307>::UnlinkAll
-template<> void TSExplicitList<MappingEntryNode, -572662307>::UnlinkAll() {
-    while (true) {
-      intptr_t nNode = this->m_terminator.m_next > 0 ? this->m_terminator.m_next : 0;
-      if (!nNode) {
-        break;
-      }
-
-      TSLink<::MappingEntryNode>* pLink = (TSLink<::MappingEntryNode>*)(this->m_linkoffset + nNode);
-      TSLink<::MappingEntryNode>* pPrevLink = pLink->m_prevlink;
-      if (pPrevLink) {
-        TSLink<::MappingEntryNode>** ppNextBack = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pLink, -1);
-        *ppNextBack = pPrevLink;
-        pLink->m_prevlink->m_next = pLink->m_next;
-        pLink->m_prevlink = 0;
-        pLink->m_next = 0;
-      }
-    }
-}
+template void TSExplicitList<::MappingEntryNode, -572662307>::UnlinkAll();
 
 template TSExplicitList<::MappingEntryNode, -572662307>* TSExplicitList<MappingEntryNode, -572662307>::CopyConstructor(TSExplicitList<::MappingEntryNode, -572662307>* pSource);
