@@ -4,144 +4,144 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10338 = &Q33_NotifyQuestState; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10339 = &Q33_UpdateQuestStep; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10340 = &Q33_Callback02_NpcDeactivate; }
-namespace D2Game { constexpr auto d2lua_ov_10341 = &Q33_SetCompleteForPartyMember; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10342 = &Q33_SendQuestStatePacket; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10343 = &Q33_OnFrozenAnyaKilled; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10344 = &Q33_SequenceFilter; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10345 = &Q33_SpawnAnyaAndPortal; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10346 = &A5Q3_KillMonsterInstantly; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10347 = &Q33_CleanupQuestMonsters; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10348 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *)>(&Q33_KillAnyaMonsterTimer); }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10349 = &Q33_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10350 = &Q33_PropagateCompleteToParty; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10351 = &Q33_SetCannotComplete; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10352 = &Q33_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10353 = &Q33_Callback10_PlayerLeavesGame; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10354 = &Q33_Callback03_ChangedLevel; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10355 = &Q33_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10356 = &AddBonusResistances; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10357 = &CalculateBonusResistances; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10358 = &Q33_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10359 = &Q33_Callback14_PlayerJoinedGame; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10360 = &Q33_CheckPlayerHasScrollOfResistance; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10361 = &Q33_CheckPartyHasScrollOfResistance; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10362 = &Q33_StatusFilter; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10363 = &Q33_InitData; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10364 = &SpawnFrozenAnya; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10365 = &Objects_InitFn67_DrehyaStartOutsideTown; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10366 = &Objects_InitFn68_NihlathakStartInTown; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10367 = &Objects_InitFn69_NihlathakStartOutsideTown; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10368 = &Q33_AnyaTimerCallback; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10369 = &Q33_GetAnyaCoordinates; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10370 = &Q33_SpawnPortalNearAnya; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10371 = &Q33_GetAnyaOrPortalCoords; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10372 = &Q33_StoreAnyaPosition; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10373 = &Q33_StartAnyaRescuePhase; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10374 = &Q33_SetAnyaCanRun; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10375 = &Q33_IsAnyaInTown; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10376 = &Q33_IsFrozenAnyaAlive; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10377 = &Q33_OnNpcNotifyPlayers; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10378 = &Objects_InitFn74_FrozenAnya; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10379 = &Q33_TransformFrozenAnya; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10380 = &OBJOP_A5Q3_RescueAnyaFromPortal; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10381 = &Q33_OnPresetObjectLoad1; }
-namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10382 = &Q33_OnPresetObjectLoad2; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10339 = &Q33_NotifyQuestState; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10340 = &Q33_UpdateQuestStep; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10341 = &Q33_Callback02_NpcDeactivate; }
+namespace D2Game { constexpr auto d2lua_ov_10342 = &Q33_SetCompleteForPartyMember; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10343 = &Q33_SendQuestStatePacket; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10344 = &Q33_OnFrozenAnyaKilled; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10345 = &Q33_SequenceFilter; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10346 = &Q33_SpawnAnyaAndPortal; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10347 = &A5Q3_KillMonsterInstantly; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10348 = &Q33_CleanupQuestMonsters; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10349 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *)>(&Q33_KillAnyaMonsterTimer); }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10350 = &Q33_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10351 = &Q33_PropagateCompleteToParty; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10352 = &Q33_SetCannotComplete; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10353 = &Q33_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10354 = &Q33_Callback10_PlayerLeavesGame; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10355 = &Q33_Callback03_ChangedLevel; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10356 = &Q33_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10357 = &AddBonusResistances; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10358 = &CalculateBonusResistances; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10359 = &Q33_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10360 = &Q33_Callback14_PlayerJoinedGame; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10361 = &Q33_CheckPlayerHasScrollOfResistance; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10362 = &Q33_CheckPartyHasScrollOfResistance; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10363 = &Q33_StatusFilter; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10364 = &Q33_InitData; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10365 = &SpawnFrozenAnya; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10366 = &Objects_InitFn67_DrehyaStartOutsideTown; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10367 = &Objects_InitFn68_NihlathakStartInTown; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10368 = &Objects_InitFn69_NihlathakStartOutsideTown; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10369 = &Q33_AnyaTimerCallback; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10370 = &Q33_GetAnyaCoordinates; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10371 = &Q33_SpawnPortalNearAnya; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10372 = &Q33_GetAnyaOrPortalCoords; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10373 = &Q33_StoreAnyaPosition; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10374 = &Q33_StartAnyaRescuePhase; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10375 = &Q33_SetAnyaCanRun; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10376 = &Q33_IsAnyaInTown; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10377 = &Q33_IsFrozenAnyaAlive; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10378 = &Q33_OnNpcNotifyPlayers; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10379 = &Objects_InitFn74_FrozenAnya; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10380 = &Q33_TransformFrozenAnya; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10381 = &OBJOP_A5Q3_RescueAnyaFromPortal; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10382 = &Q33_OnPresetObjectLoad1; }
+namespace D2Game::Quests::QUESTS::A5Q3 { constexpr auto d2lua_ov_10383 = &Q33_OnPresetObjectLoad2; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10338, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10339, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10340, "vpp");
-D2LUA_OV_CHECK("D2Game.Q33_SetCompleteForPartyMember", ::D2Game::d2lua_ov_10341, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_SendQuestStatePacket", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10342, "vw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_OnFrozenAnyaKilled", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10343, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10344, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_SpawnAnyaAndPortal", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10345, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.A5Q3_KillMonsterInstantly", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10346, "vwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_CleanupQuestMonsters", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10347, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_KillAnyaMonsterTimer", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10348, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10349, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10350, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10351, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10352, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10353, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10354, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10355, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.AddBonusResistances", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10356, "vpwn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.CalculateBonusResistances", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10357, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10358, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10359, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_CheckPlayerHasScrollOfResistance", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10360, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_CheckPartyHasScrollOfResistance", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10361, "npw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_StatusFilter", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10362, "bpwppp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_InitData", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10363, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.SpawnFrozenAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10364, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Objects_InitFn67_DrehyaStartOutsideTown", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10365, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Objects_InitFn68_NihlathakStartInTown", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10366, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Objects_InitFn69_NihlathakStartOutsideTown", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10367, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_AnyaTimerCallback", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10368, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_GetAnyaCoordinates", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10369, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_SpawnPortalNearAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10370, "npw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_GetAnyaOrPortalCoords", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10371, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_StoreAnyaPosition", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10372, "npw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_StartAnyaRescuePhase", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10373, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_SetAnyaCanRun", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10374, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_IsAnyaInTown", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10375, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_IsFrozenAnyaAlive", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10376, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_OnNpcNotifyPlayers", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10377, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Objects_InitFn74_FrozenAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10378, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_TransformFrozenAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10379, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.OBJOP_A5Q3_RescueAnyaFromPortal", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10380, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_OnPresetObjectLoad1", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10381, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_OnPresetObjectLoad2", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10382, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10339, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10340, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10341, "vpp");
+D2LUA_OV_CHECK("D2Game.Q33_SetCompleteForPartyMember", ::D2Game::d2lua_ov_10342, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_SendQuestStatePacket", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10343, "vw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_OnFrozenAnyaKilled", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10344, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10345, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_SpawnAnyaAndPortal", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10346, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.A5Q3_KillMonsterInstantly", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10347, "vwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_CleanupQuestMonsters", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10348, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_KillAnyaMonsterTimer", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10349, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10350, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10351, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10352, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10353, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10354, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10355, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10356, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.AddBonusResistances", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10357, "vpwn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.CalculateBonusResistances", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10358, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10359, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10360, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_CheckPlayerHasScrollOfResistance", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10361, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_CheckPartyHasScrollOfResistance", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10362, "npw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_StatusFilter", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10363, "bpwppp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_InitData", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10364, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.SpawnFrozenAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10365, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Objects_InitFn67_DrehyaStartOutsideTown", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10366, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Objects_InitFn68_NihlathakStartInTown", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10367, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Objects_InitFn69_NihlathakStartOutsideTown", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10368, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_AnyaTimerCallback", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10369, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_GetAnyaCoordinates", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10370, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_SpawnPortalNearAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10371, "npw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_GetAnyaOrPortalCoords", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10372, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_StoreAnyaPosition", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10373, "npw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_StartAnyaRescuePhase", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10374, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_SetAnyaCanRun", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10375, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_IsAnyaInTown", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10376, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_IsFrozenAnyaAlive", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10377, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_OnNpcNotifyPlayers", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10378, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Objects_InitFn74_FrozenAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10379, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_TransformFrozenAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10380, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.OBJOP_A5Q3_RescueAnyaFromPortal", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10381, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_OnPresetObjectLoad1", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10382, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q3.Q33_OnPresetObjectLoad2", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10383, "vpwp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10338, "D2Game.Quests.QUESTS.A5Q3.Q33_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10338, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10339, "D2Game.Quests.QUESTS.A5Q3.Q33_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10339, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10340, "D2Game.Quests.QUESTS.A5Q3.Q33_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10340, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10341, "D2Game.Q33_SetCompleteForPartyMember", ::D2Game::d2lua_ov_10341, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10342, "D2Game.Quests.QUESTS.A5Q3.Q33_SendQuestStatePacket", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10342, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(10343, "D2Game.Quests.QUESTS.A5Q3.Q33_OnFrozenAnyaKilled", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10343, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10344, "D2Game.Quests.QUESTS.A5Q3.Q33_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10344, 2, "bp", "D2QuestDataStrc"),
-    D2LUA_OV(10345, "D2Game.Quests.QUESTS.A5Q3.Q33_SpawnAnyaAndPortal", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10345, 2, "vpp", "D2QuestDataStrc|D2QuestDataA5Q3Strc"),
-    D2LUA_OV(10346, "D2Game.Quests.QUESTS.A5Q3.A5Q3_KillMonsterInstantly", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10346, 2, "vwp", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(10347, "D2Game.Quests.QUESTS.A5Q3.Q33_CleanupQuestMonsters", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10347, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(10348, "D2Game.Quests.QUESTS.A5Q3.Q33_KillAnyaMonsterTimer", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10348, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10349, "D2Game.Quests.QUESTS.A5Q3.Q33_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10349, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10350, "D2Game.Quests.QUESTS.A5Q3.Q33_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10350, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10351, "D2Game.Quests.QUESTS.A5Q3.Q33_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10351, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10352, "D2Game.Quests.QUESTS.A5Q3.Q33_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10352, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10353, "D2Game.Quests.QUESTS.A5Q3.Q33_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10353, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10354, "D2Game.Quests.QUESTS.A5Q3.Q33_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10354, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10355, "D2Game.Quests.QUESTS.A5Q3.Q33_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10355, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(10356, "D2Game.Quests.QUESTS.A5Q3.AddBonusResistances", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10356, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10357, "D2Game.Quests.QUESTS.A5Q3.CalculateBonusResistances", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10357, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10358, "D2Game.Quests.QUESTS.A5Q3.Q33_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10358, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10359, "D2Game.Quests.QUESTS.A5Q3.Q33_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10359, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10360, "D2Game.Quests.QUESTS.A5Q3.Q33_CheckPlayerHasScrollOfResistance", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10360, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10361, "D2Game.Quests.QUESTS.A5Q3.Q33_CheckPartyHasScrollOfResistance", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10361, 2, "npw", "D2QuestDataStrc|D2UnitStrc"),
-    D2LUA_OV(10362, "D2Game.Quests.QUESTS.A5Q3.Q33_StatusFilter", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10362, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
-    D2LUA_OV(10363, "D2Game.Quests.QUESTS.A5Q3.Q33_InitData", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10363, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(10364, "D2Game.Quests.QUESTS.A5Q3.SpawnFrozenAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10364, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10365, "D2Game.Quests.QUESTS.A5Q3.Objects_InitFn67_DrehyaStartOutsideTown", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10365, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10366, "D2Game.Quests.QUESTS.A5Q3.Objects_InitFn68_NihlathakStartInTown", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10366, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10367, "D2Game.Quests.QUESTS.A5Q3.Objects_InitFn69_NihlathakStartOutsideTown", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10367, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10368, "D2Game.Quests.QUESTS.A5Q3.Q33_AnyaTimerCallback", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10368, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
-    D2LUA_OV(10369, "D2Game.Quests.QUESTS.A5Q3.Q33_GetAnyaCoordinates", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10369, 2, "npp", "SGAMEDATA|int32_t"),
-    D2LUA_OV(10370, "D2Game.Quests.QUESTS.A5Q3.Q33_SpawnPortalNearAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10370, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10371, "D2Game.Quests.QUESTS.A5Q3.Q33_GetAnyaOrPortalCoords", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10371, 2, "npwp", "SGAMEDATA|D2UnitStrc|POINT"),
-    D2LUA_OV(10372, "D2Game.Quests.QUESTS.A5Q3.Q33_StoreAnyaPosition", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10372, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10373, "D2Game.Quests.QUESTS.A5Q3.Q33_StartAnyaRescuePhase", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10373, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10374, "D2Game.Quests.QUESTS.A5Q3.Q33_SetAnyaCanRun", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10374, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(10375, "D2Game.Quests.QUESTS.A5Q3.Q33_IsAnyaInTown", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10375, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(10376, "D2Game.Quests.QUESTS.A5Q3.Q33_IsFrozenAnyaAlive", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10376, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(10377, "D2Game.Quests.QUESTS.A5Q3.Q33_OnNpcNotifyPlayers", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10377, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(10378, "D2Game.Quests.QUESTS.A5Q3.Objects_InitFn74_FrozenAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10378, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10379, "D2Game.Quests.QUESTS.A5Q3.Q33_TransformFrozenAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10379, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
-    D2LUA_OV(10380, "D2Game.Quests.QUESTS.A5Q3.OBJOP_A5Q3_RescueAnyaFromPortal", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10380, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(10381, "D2Game.Quests.QUESTS.A5Q3.Q33_OnPresetObjectLoad1", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10381, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2MapAIStrc"),
-    D2LUA_OV(10382, "D2Game.Quests.QUESTS.A5Q3.Q33_OnPresetObjectLoad2", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10382, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2MapAIStrc"),
+    D2LUA_OV(10339, "D2Game.Quests.QUESTS.A5Q3.Q33_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10339, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10340, "D2Game.Quests.QUESTS.A5Q3.Q33_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10340, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10341, "D2Game.Quests.QUESTS.A5Q3.Q33_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10341, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10342, "D2Game.Q33_SetCompleteForPartyMember", ::D2Game::d2lua_ov_10342, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10343, "D2Game.Quests.QUESTS.A5Q3.Q33_SendQuestStatePacket", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10343, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(10344, "D2Game.Quests.QUESTS.A5Q3.Q33_OnFrozenAnyaKilled", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10344, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10345, "D2Game.Quests.QUESTS.A5Q3.Q33_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10345, 2, "bp", "D2QuestDataStrc"),
+    D2LUA_OV(10346, "D2Game.Quests.QUESTS.A5Q3.Q33_SpawnAnyaAndPortal", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10346, 2, "vpp", "D2QuestDataStrc|D2QuestDataA5Q3Strc"),
+    D2LUA_OV(10347, "D2Game.Quests.QUESTS.A5Q3.A5Q3_KillMonsterInstantly", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10347, 2, "vwp", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(10348, "D2Game.Quests.QUESTS.A5Q3.Q33_CleanupQuestMonsters", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10348, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(10349, "D2Game.Quests.QUESTS.A5Q3.Q33_KillAnyaMonsterTimer", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10349, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10350, "D2Game.Quests.QUESTS.A5Q3.Q33_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10350, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10351, "D2Game.Quests.QUESTS.A5Q3.Q33_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10351, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10352, "D2Game.Quests.QUESTS.A5Q3.Q33_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10352, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10353, "D2Game.Quests.QUESTS.A5Q3.Q33_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10353, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10354, "D2Game.Quests.QUESTS.A5Q3.Q33_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10354, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10355, "D2Game.Quests.QUESTS.A5Q3.Q33_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10355, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10356, "D2Game.Quests.QUESTS.A5Q3.Q33_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10356, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(10357, "D2Game.Quests.QUESTS.A5Q3.AddBonusResistances", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10357, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10358, "D2Game.Quests.QUESTS.A5Q3.CalculateBonusResistances", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10358, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10359, "D2Game.Quests.QUESTS.A5Q3.Q33_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10359, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10360, "D2Game.Quests.QUESTS.A5Q3.Q33_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10360, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10361, "D2Game.Quests.QUESTS.A5Q3.Q33_CheckPlayerHasScrollOfResistance", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10361, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10362, "D2Game.Quests.QUESTS.A5Q3.Q33_CheckPartyHasScrollOfResistance", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10362, 2, "npw", "D2QuestDataStrc|D2UnitStrc"),
+    D2LUA_OV(10363, "D2Game.Quests.QUESTS.A5Q3.Q33_StatusFilter", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10363, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
+    D2LUA_OV(10364, "D2Game.Quests.QUESTS.A5Q3.Q33_InitData", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10364, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(10365, "D2Game.Quests.QUESTS.A5Q3.SpawnFrozenAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10365, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10366, "D2Game.Quests.QUESTS.A5Q3.Objects_InitFn67_DrehyaStartOutsideTown", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10366, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10367, "D2Game.Quests.QUESTS.A5Q3.Objects_InitFn68_NihlathakStartInTown", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10367, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10368, "D2Game.Quests.QUESTS.A5Q3.Objects_InitFn69_NihlathakStartOutsideTown", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10368, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10369, "D2Game.Quests.QUESTS.A5Q3.Q33_AnyaTimerCallback", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10369, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
+    D2LUA_OV(10370, "D2Game.Quests.QUESTS.A5Q3.Q33_GetAnyaCoordinates", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10370, 2, "npp", "SGAMEDATA|int32_t"),
+    D2LUA_OV(10371, "D2Game.Quests.QUESTS.A5Q3.Q33_SpawnPortalNearAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10371, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10372, "D2Game.Quests.QUESTS.A5Q3.Q33_GetAnyaOrPortalCoords", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10372, 2, "npwp", "SGAMEDATA|D2UnitStrc|POINT"),
+    D2LUA_OV(10373, "D2Game.Quests.QUESTS.A5Q3.Q33_StoreAnyaPosition", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10373, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10374, "D2Game.Quests.QUESTS.A5Q3.Q33_StartAnyaRescuePhase", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10374, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10375, "D2Game.Quests.QUESTS.A5Q3.Q33_SetAnyaCanRun", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10375, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(10376, "D2Game.Quests.QUESTS.A5Q3.Q33_IsAnyaInTown", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10376, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(10377, "D2Game.Quests.QUESTS.A5Q3.Q33_IsFrozenAnyaAlive", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10377, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(10378, "D2Game.Quests.QUESTS.A5Q3.Q33_OnNpcNotifyPlayers", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10378, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(10379, "D2Game.Quests.QUESTS.A5Q3.Objects_InitFn74_FrozenAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10379, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10380, "D2Game.Quests.QUESTS.A5Q3.Q33_TransformFrozenAnya", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10380, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
+    D2LUA_OV(10381, "D2Game.Quests.QUESTS.A5Q3.OBJOP_A5Q3_RescueAnyaFromPortal", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10381, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(10382, "D2Game.Quests.QUESTS.A5Q3.Q33_OnPresetObjectLoad1", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10382, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2MapAIStrc"),
+    D2LUA_OV(10383, "D2Game.Quests.QUESTS.A5Q3.Q33_OnPresetObjectLoad2", ::D2Game::Quests::QUESTS::A5Q3::d2lua_ov_10383, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2MapAIStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A5Q3 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

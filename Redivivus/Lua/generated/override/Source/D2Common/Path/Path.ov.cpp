@@ -4,315 +4,315 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6430 = &PATH_CheckPathPointsInRoom; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6431 = &PATH_GetTargetCoordinates; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6432 = &PATH_ExtendPathEndpoint; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6433 = &PATH_FindAlternateAroundObstacle; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6434 = &PATH_GetScreenVelocity; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6435 = &PATH_CanMonsterPathInArea; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6436 = &STRUCT_FreePath; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6437 = &PATH_GetMoveTestCollisionMaskFromMonStats; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6438 = &PATH_GetDynamicPathField; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6439 = &GetInteractSize; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6440 = &PATH_SetDirection; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6441 = &PATH_InterpolateDirection; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6442 = &SetVelocities; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6443 = &GetVelocity; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6444 = &SetMaxVelocity; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6445 = &GetMaxVelocity; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6446 = &SetAcceleration; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6447 = &GetAcceleration; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6448 = &ZeroPathPointsSize; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6449 = &SetUnsetFlags0x20; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6450 = &PATH_GetFlags0x20; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6451 = &GetPathPointsSize; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6452 = &SetPathPointsSize; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6453 = &PATH_GetPathPointIndex; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6454 = &GetPathPoint; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6455 = static_cast<uint8_t (__stdcall *)(D2DynamicPathStrc *)>(&GetDirection); }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6456 = &UpdateDirection; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6457 = &PATH_SetNewDirection; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6458 = &SetDirectionAndNewDirection; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6459 = &GetXPos; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6460 = &GetYPos; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6461 = static_cast<int32_t (__stdcall *)(D2DynamicPathStrc *)>(&GetPrecisionX); }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6462 = static_cast<int32_t (__stdcall *)(D2DynamicPathStrc *)>(&GetPrecisionY); }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6463 = &SetPrecisionX; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6464 = &SetPrecisionY; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6465 = static_cast<LONG (__stdcall *)(D2DynamicPathStrc *)>(&GetScreenX); }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6466 = static_cast<int32_t (__stdcall *)(D2DynamicPathStrc *)>(&GetScreenY); }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6467 = static_cast<void (__fastcall *)(D2DynamicPathStrc *, LONG)>(&SetScreenX); }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6468 = static_cast<void (__fastcall *)(D2DynamicPathStrc *, LONG)>(&SetScreenY); }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6469 = &GetXSP1; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6470 = &GetYSP1; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6471 = &GetXSP3; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6472 = &GetYSP3; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6473 = &GetLastPathPointX; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6474 = &GetLastPathPointY; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6475 = &GetRoom; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6476 = static_cast<void (__stdcall *)(D2DynamicPathStrc *, D2RoomStrc *)>(&SetRoom); }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6477 = &GetNextRoom; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6478 = &ResetNextRoom; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6479 = &SetSP1; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6480 = &SetSP1Shifted; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6481 = &Get0x02Flag; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6482 = &SetUnset0x02Flag; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6483 = &SetUnset0x04Flag; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6484 = &Get0x04Flag; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6485 = &SetTarget; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6486 = &GetTargetTypeAndGUID; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6487 = &GetTargetUnit; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6488 = static_cast<int32_t (__stdcall *)(D2DynamicPathStrc *)>(&GetCollisionType); }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6489 = &PATH_ChangeCollisionType; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6490 = &PATH_GetMoveTestCollisionMask; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6491 = &PATH_SetMoveTestCollisionMask; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6492 = &PATH_SetPathType; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6493 = &PATH_RestoreVelocityAndPathType; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6494 = &GetPathType; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6495 = &SetDistance; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6496 = static_cast<uint8_t (__stdcall *)(D2DynamicPathStrc *)>(&GetDistance); }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6497 = &OverwriteDistanceAndMaxDistance; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6498 = &GetMaxDistance; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6499 = &CheckAndGetCollisionFlag; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6500 = &GetCollisionFlag; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6501 = &SetIdaStarVariable; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6502 = &GetInitCoords; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6503 = &GetLastInitCoordX; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6504 = &GetLastInitCoordY; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6505 = &SetUnsetFlags0x40; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6506 = &ResetSP2; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6507 = &SetStepNum; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6508 = &GetStepNum; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6509 = &PATH_SetMissileOffsets; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6510 = &SetDistanceWithChecks; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6511 = &GetDistanceCastedToInt; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6512 = &AddToDistance; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6513 = &PATH_GetUnitCollisionPattern; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6514 = &PATH_SetUnitCollisionPattern; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6515 = &PATH_SetOrClearFlag0x2000; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6516 = &PATH_PeriodicPathRecalc; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6517 = &GetDistanceSquaredXY; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6518 = &PATH_HasRemainingDistance; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6519 = &PATH_BuildDirectPathToTarget; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6520 = &PATH_AddUnitCollision; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6521 = &PATH_RemoveUnitCollision; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6522 = &PATH_CalculateMissilePath; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6523 = &PATH_ResolveTargetPosition; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6524 = &PATH_CalculatePath; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6525 = &PATH_UpdateCollisionWidth; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6526 = &AllocDynamicPath; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6527 = &PATH_SetDirectionToTarget; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6528 = &PATH_RemoveCollision; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6529 = &PATH_SetCorpseCollision; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6530 = &PATH_RestoreMonsterCollision; }
-namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6531 = &thunk_PATH_AddUnitCollision; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6431 = &PATH_CheckPathPointsInRoom; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6432 = &PATH_GetTargetCoordinates; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6433 = &PATH_ExtendPathEndpoint; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6434 = &PATH_FindAlternateAroundObstacle; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6435 = &PATH_GetScreenVelocity; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6436 = &PATH_CanMonsterPathInArea; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6437 = &STRUCT_FreePath; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6438 = &PATH_GetMoveTestCollisionMaskFromMonStats; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6439 = &PATH_GetDynamicPathField; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6440 = &GetInteractSize; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6441 = &PATH_SetDirection; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6442 = &PATH_InterpolateDirection; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6443 = &SetVelocities; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6444 = &GetVelocity; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6445 = &SetMaxVelocity; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6446 = &GetMaxVelocity; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6447 = &SetAcceleration; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6448 = &GetAcceleration; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6449 = &ZeroPathPointsSize; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6450 = &SetUnsetFlags0x20; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6451 = &PATH_GetFlags0x20; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6452 = &GetPathPointsSize; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6453 = &SetPathPointsSize; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6454 = &PATH_GetPathPointIndex; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6455 = &GetPathPoint; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6456 = static_cast<uint8_t (__stdcall *)(D2DynamicPathStrc *)>(&GetDirection); }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6457 = &UpdateDirection; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6458 = &PATH_SetNewDirection; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6459 = &SetDirectionAndNewDirection; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6460 = &GetXPos; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6461 = &GetYPos; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6462 = static_cast<int32_t (__stdcall *)(D2DynamicPathStrc *)>(&GetPrecisionX); }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6463 = static_cast<int32_t (__stdcall *)(D2DynamicPathStrc *)>(&GetPrecisionY); }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6464 = &SetPrecisionX; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6465 = &SetPrecisionY; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6466 = static_cast<LONG (__stdcall *)(D2DynamicPathStrc *)>(&GetScreenX); }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6467 = static_cast<int32_t (__stdcall *)(D2DynamicPathStrc *)>(&GetScreenY); }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6468 = static_cast<void (__fastcall *)(D2DynamicPathStrc *, LONG)>(&SetScreenX); }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6469 = static_cast<void (__fastcall *)(D2DynamicPathStrc *, LONG)>(&SetScreenY); }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6470 = &GetXSP1; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6471 = &GetYSP1; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6472 = &GetXSP3; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6473 = &GetYSP3; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6474 = &GetLastPathPointX; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6475 = &GetLastPathPointY; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6476 = &GetRoom; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6477 = static_cast<void (__stdcall *)(D2DynamicPathStrc *, D2RoomStrc *)>(&SetRoom); }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6478 = &GetNextRoom; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6479 = &ResetNextRoom; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6480 = &SetSP1; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6481 = &SetSP1Shifted; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6482 = &Get0x02Flag; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6483 = &SetUnset0x02Flag; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6484 = &SetUnset0x04Flag; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6485 = &Get0x04Flag; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6486 = &SetTarget; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6487 = &GetTargetTypeAndGUID; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6488 = &GetTargetUnit; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6489 = static_cast<int32_t (__stdcall *)(D2DynamicPathStrc *)>(&GetCollisionType); }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6490 = &PATH_ChangeCollisionType; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6491 = &PATH_GetMoveTestCollisionMask; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6492 = &PATH_SetMoveTestCollisionMask; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6493 = &PATH_SetPathType; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6494 = &PATH_RestoreVelocityAndPathType; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6495 = &GetPathType; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6496 = &SetDistance; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6497 = static_cast<uint8_t (__stdcall *)(D2DynamicPathStrc *)>(&GetDistance); }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6498 = &OverwriteDistanceAndMaxDistance; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6499 = &GetMaxDistance; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6500 = &CheckAndGetCollisionFlag; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6501 = &GetCollisionFlag; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6502 = &SetIdaStarVariable; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6503 = &GetInitCoords; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6504 = &GetLastInitCoordX; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6505 = &GetLastInitCoordY; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6506 = &SetUnsetFlags0x40; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6507 = &ResetSP2; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6508 = &SetStepNum; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6509 = &GetStepNum; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6510 = &PATH_SetMissileOffsets; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6511 = &SetDistanceWithChecks; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6512 = &GetDistanceCastedToInt; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6513 = &AddToDistance; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6514 = &PATH_GetUnitCollisionPattern; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6515 = &PATH_SetUnitCollisionPattern; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6516 = &PATH_SetOrClearFlag0x2000; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6517 = &PATH_PeriodicPathRecalc; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6518 = &GetDistanceSquaredXY; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6519 = &PATH_HasRemainingDistance; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6520 = &PATH_BuildDirectPathToTarget; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6521 = &PATH_AddUnitCollision; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6522 = &PATH_RemoveUnitCollision; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6523 = &PATH_CalculateMissilePath; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6524 = &PATH_ResolveTargetPosition; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6525 = &PATH_CalculatePath; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6526 = &PATH_UpdateCollisionWidth; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6527 = &AllocDynamicPath; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6528 = &PATH_SetDirectionToTarget; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6529 = &PATH_RemoveCollision; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6530 = &PATH_SetCorpseCollision; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6531 = &PATH_RestoreMonsterCollision; }
+namespace D2Common::PATH::DynamicPath { constexpr auto d2lua_ov_6532 = &thunk_PATH_AddUnitCollision; }
 
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_CheckPathPointsInRoom", ::D2Common::PATH::Path::d2lua_ov_6430, "vp");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_GetTargetCoordinates", ::D2Common::PATH::Path::d2lua_ov_6431, "vnppn");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_ExtendPathEndpoint", ::D2Common::PATH::Path::d2lua_ov_6432, "vp");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_FindAlternateAroundObstacle", ::D2Common::PATH::DynamicPath::d2lua_ov_6433, "np");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_GetScreenVelocity", ::D2Common::PATH::Path::d2lua_ov_6434, "vwpp");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_CanMonsterPathInArea", ::D2Common::PATH::DynamicPath::d2lua_ov_6435, "nwp");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.STRUCT_FreePath", ::D2Common::PATH::DynamicPath::d2lua_ov_6436, "vpp");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_GetMoveTestCollisionMaskFromMonStats", ::D2Common::PATH::DynamicPath::d2lua_ov_6437, "nw");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_GetDynamicPathField", ::D2Common::PATH::DynamicPath::d2lua_ov_6438, "nn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetInteractSize", ::D2Common::PATH::DynamicPath::d2lua_ov_6439, "nwn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_SetDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6440, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_InterpolateDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6441, "vp");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetVelocities", ::D2Common::PATH::DynamicPath::d2lua_ov_6442, "vpnpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetVelocity", ::D2Common::PATH::DynamicPath::d2lua_ov_6443, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetMaxVelocity", ::D2Common::PATH::DynamicPath::d2lua_ov_6444, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetMaxVelocity", ::D2Common::PATH::DynamicPath::d2lua_ov_6445, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetAcceleration", ::D2Common::PATH::DynamicPath::d2lua_ov_6446, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetAcceleration", ::D2Common::PATH::DynamicPath::d2lua_ov_6447, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.ZeroPathPointsSize", ::D2Common::PATH::DynamicPath::d2lua_ov_6448, "vp");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetUnsetFlags0x20", ::D2Common::PATH::DynamicPath::d2lua_ov_6449, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_GetFlags0x20", ::D2Common::PATH::DynamicPath::d2lua_ov_6450, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetPathPointsSize", ::D2Common::PATH::DynamicPath::d2lua_ov_6451, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetPathPointsSize", ::D2Common::PATH::DynamicPath::d2lua_ov_6452, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_GetPathPointIndex", ::D2Common::PATH::DynamicPath::d2lua_ov_6453, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetPathPoint", ::D2Common::PATH::DynamicPath::d2lua_ov_6454, "npp");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6455, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.UpdateDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6456, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_SetNewDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6457, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetDirectionAndNewDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6458, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetXPos", ::D2Common::PATH::DynamicPath::d2lua_ov_6459, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetYPos", ::D2Common::PATH::DynamicPath::d2lua_ov_6460, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetPrecisionX", ::D2Common::PATH::DynamicPath::d2lua_ov_6461, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetPrecisionY", ::D2Common::PATH::DynamicPath::d2lua_ov_6462, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetPrecisionX", ::D2Common::PATH::DynamicPath::d2lua_ov_6463, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetPrecisionY", ::D2Common::PATH::DynamicPath::d2lua_ov_6464, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetScreenX", ::D2Common::PATH::DynamicPath::d2lua_ov_6465, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetScreenY", ::D2Common::PATH::DynamicPath::d2lua_ov_6466, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetScreenX", ::D2Common::PATH::DynamicPath::d2lua_ov_6467, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetScreenY", ::D2Common::PATH::DynamicPath::d2lua_ov_6468, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetXSP1", ::D2Common::PATH::DynamicPath::d2lua_ov_6469, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetYSP1", ::D2Common::PATH::DynamicPath::d2lua_ov_6470, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetXSP3", ::D2Common::PATH::DynamicPath::d2lua_ov_6471, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetYSP3", ::D2Common::PATH::DynamicPath::d2lua_ov_6472, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetLastPathPointX", ::D2Common::PATH::DynamicPath::d2lua_ov_6473, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetLastPathPointY", ::D2Common::PATH::DynamicPath::d2lua_ov_6474, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetRoom", ::D2Common::PATH::DynamicPath::d2lua_ov_6475, "pp");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetRoom", ::D2Common::PATH::DynamicPath::d2lua_ov_6476, "vpp");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetNextRoom", ::D2Common::PATH::DynamicPath::d2lua_ov_6477, "pp");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.ResetNextRoom", ::D2Common::PATH::DynamicPath::d2lua_ov_6478, "vp");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetSP1", ::D2Common::PATH::DynamicPath::d2lua_ov_6479, "vpnn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetSP1Shifted", ::D2Common::PATH::DynamicPath::d2lua_ov_6480, "vpnn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.Get0x02Flag", ::D2Common::PATH::DynamicPath::d2lua_ov_6481, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetUnset0x02Flag", ::D2Common::PATH::DynamicPath::d2lua_ov_6482, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetUnset0x04Flag", ::D2Common::PATH::DynamicPath::d2lua_ov_6483, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.Get0x04Flag", ::D2Common::PATH::DynamicPath::d2lua_ov_6484, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetTarget", ::D2Common::PATH::DynamicPath::d2lua_ov_6485, "vpw");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetTargetTypeAndGUID", ::D2Common::PATH::DynamicPath::d2lua_ov_6486, "vppp");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetTargetUnit", ::D2Common::PATH::DynamicPath::d2lua_ov_6487, "wp");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetCollisionType", ::D2Common::PATH::DynamicPath::d2lua_ov_6488, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_ChangeCollisionType", ::D2Common::PATH::DynamicPath::d2lua_ov_6489, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_GetMoveTestCollisionMask", ::D2Common::PATH::DynamicPath::d2lua_ov_6490, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_SetMoveTestCollisionMask", ::D2Common::PATH::DynamicPath::d2lua_ov_6491, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_SetPathType", ::D2Common::PATH::DynamicPath::d2lua_ov_6492, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_RestoreVelocityAndPathType", ::D2Common::PATH::DynamicPath::d2lua_ov_6493, "vp");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetPathType", ::D2Common::PATH::DynamicPath::d2lua_ov_6494, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6495, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6496, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.OverwriteDistanceAndMaxDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6497, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetMaxDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6498, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.CheckAndGetCollisionFlag", ::D2Common::PATH::DynamicPath::d2lua_ov_6499, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetCollisionFlag", ::D2Common::PATH::DynamicPath::d2lua_ov_6500, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetIdaStarVariable", ::D2Common::PATH::DynamicPath::d2lua_ov_6501, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetInitCoords", ::D2Common::PATH::DynamicPath::d2lua_ov_6502, "npp");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetLastInitCoordX", ::D2Common::PATH::DynamicPath::d2lua_ov_6503, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetLastInitCoordY", ::D2Common::PATH::DynamicPath::d2lua_ov_6504, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetUnsetFlags0x40", ::D2Common::PATH::DynamicPath::d2lua_ov_6505, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.ResetSP2", ::D2Common::PATH::DynamicPath::d2lua_ov_6506, "vp");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetStepNum", ::D2Common::PATH::DynamicPath::d2lua_ov_6507, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetStepNum", ::D2Common::PATH::DynamicPath::d2lua_ov_6508, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_SetMissileOffsets", ::D2Common::PATH::DynamicPath::d2lua_ov_6509, "vpnn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetDistanceWithChecks", ::D2Common::PATH::DynamicPath::d2lua_ov_6510, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetDistanceCastedToInt", ::D2Common::PATH::DynamicPath::d2lua_ov_6511, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.AddToDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6512, "vpn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_GetUnitCollisionPattern", ::D2Common::PATH::DynamicPath::d2lua_ov_6513, "nw");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_SetUnitCollisionPattern", ::D2Common::PATH::DynamicPath::d2lua_ov_6514, "vwn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_SetOrClearFlag0x2000", ::D2Common::PATH::DynamicPath::d2lua_ov_6515, "vwn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_PeriodicPathRecalc", ::D2Common::PATH::DynamicPath::d2lua_ov_6516, "vw");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetDistanceSquaredXY", ::D2Common::PATH::DynamicPath::d2lua_ov_6517, "nnnnn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_HasRemainingDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6518, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_BuildDirectPathToTarget", ::D2Common::PATH::DynamicPath::d2lua_ov_6519, "np");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_AddUnitCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6520, "vw");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_RemoveUnitCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6521, "nwn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_CalculateMissilePath", ::D2Common::PATH::DynamicPath::d2lua_ov_6522, "npw");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_ResolveTargetPosition", ::D2Common::PATH::DynamicPath::d2lua_ov_6523, "npn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_CalculatePath", ::D2Common::PATH::DynamicPath::d2lua_ov_6524, "npwn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_UpdateCollisionWidth", ::D2Common::PATH::DynamicPath::d2lua_ov_6525, "vw");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.AllocDynamicPath", ::D2Common::PATH::DynamicPath::d2lua_ov_6526, "vppnnwn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_SetDirectionToTarget", ::D2Common::PATH::DynamicPath::d2lua_ov_6527, "vpnnn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_RemoveCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6528, "vw");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_SetCorpseCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6529, "vwn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_RestoreMonsterCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6530, "vwn");
-D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.thunk_PATH_AddUnitCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6531, "vw");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_CheckPathPointsInRoom", ::D2Common::PATH::Path::d2lua_ov_6431, "vp");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_GetTargetCoordinates", ::D2Common::PATH::Path::d2lua_ov_6432, "vnppn");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_ExtendPathEndpoint", ::D2Common::PATH::Path::d2lua_ov_6433, "vp");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_FindAlternateAroundObstacle", ::D2Common::PATH::DynamicPath::d2lua_ov_6434, "np");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_GetScreenVelocity", ::D2Common::PATH::Path::d2lua_ov_6435, "vwpp");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_CanMonsterPathInArea", ::D2Common::PATH::DynamicPath::d2lua_ov_6436, "nwp");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.STRUCT_FreePath", ::D2Common::PATH::DynamicPath::d2lua_ov_6437, "vpp");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_GetMoveTestCollisionMaskFromMonStats", ::D2Common::PATH::DynamicPath::d2lua_ov_6438, "nw");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_GetDynamicPathField", ::D2Common::PATH::DynamicPath::d2lua_ov_6439, "nn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetInteractSize", ::D2Common::PATH::DynamicPath::d2lua_ov_6440, "nwn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_SetDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6441, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_InterpolateDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6442, "vp");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetVelocities", ::D2Common::PATH::DynamicPath::d2lua_ov_6443, "vpnpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetVelocity", ::D2Common::PATH::DynamicPath::d2lua_ov_6444, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetMaxVelocity", ::D2Common::PATH::DynamicPath::d2lua_ov_6445, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetMaxVelocity", ::D2Common::PATH::DynamicPath::d2lua_ov_6446, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetAcceleration", ::D2Common::PATH::DynamicPath::d2lua_ov_6447, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetAcceleration", ::D2Common::PATH::DynamicPath::d2lua_ov_6448, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.ZeroPathPointsSize", ::D2Common::PATH::DynamicPath::d2lua_ov_6449, "vp");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetUnsetFlags0x20", ::D2Common::PATH::DynamicPath::d2lua_ov_6450, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_GetFlags0x20", ::D2Common::PATH::DynamicPath::d2lua_ov_6451, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetPathPointsSize", ::D2Common::PATH::DynamicPath::d2lua_ov_6452, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetPathPointsSize", ::D2Common::PATH::DynamicPath::d2lua_ov_6453, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_GetPathPointIndex", ::D2Common::PATH::DynamicPath::d2lua_ov_6454, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetPathPoint", ::D2Common::PATH::DynamicPath::d2lua_ov_6455, "npp");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6456, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.UpdateDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6457, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_SetNewDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6458, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetDirectionAndNewDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6459, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetXPos", ::D2Common::PATH::DynamicPath::d2lua_ov_6460, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetYPos", ::D2Common::PATH::DynamicPath::d2lua_ov_6461, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetPrecisionX", ::D2Common::PATH::DynamicPath::d2lua_ov_6462, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetPrecisionY", ::D2Common::PATH::DynamicPath::d2lua_ov_6463, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetPrecisionX", ::D2Common::PATH::DynamicPath::d2lua_ov_6464, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetPrecisionY", ::D2Common::PATH::DynamicPath::d2lua_ov_6465, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetScreenX", ::D2Common::PATH::DynamicPath::d2lua_ov_6466, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetScreenY", ::D2Common::PATH::DynamicPath::d2lua_ov_6467, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetScreenX", ::D2Common::PATH::DynamicPath::d2lua_ov_6468, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetScreenY", ::D2Common::PATH::DynamicPath::d2lua_ov_6469, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetXSP1", ::D2Common::PATH::DynamicPath::d2lua_ov_6470, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetYSP1", ::D2Common::PATH::DynamicPath::d2lua_ov_6471, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetXSP3", ::D2Common::PATH::DynamicPath::d2lua_ov_6472, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetYSP3", ::D2Common::PATH::DynamicPath::d2lua_ov_6473, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetLastPathPointX", ::D2Common::PATH::DynamicPath::d2lua_ov_6474, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetLastPathPointY", ::D2Common::PATH::DynamicPath::d2lua_ov_6475, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetRoom", ::D2Common::PATH::DynamicPath::d2lua_ov_6476, "pp");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetRoom", ::D2Common::PATH::DynamicPath::d2lua_ov_6477, "vpp");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetNextRoom", ::D2Common::PATH::DynamicPath::d2lua_ov_6478, "pp");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.ResetNextRoom", ::D2Common::PATH::DynamicPath::d2lua_ov_6479, "vp");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetSP1", ::D2Common::PATH::DynamicPath::d2lua_ov_6480, "vpnn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetSP1Shifted", ::D2Common::PATH::DynamicPath::d2lua_ov_6481, "vpnn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.Get0x02Flag", ::D2Common::PATH::DynamicPath::d2lua_ov_6482, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetUnset0x02Flag", ::D2Common::PATH::DynamicPath::d2lua_ov_6483, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetUnset0x04Flag", ::D2Common::PATH::DynamicPath::d2lua_ov_6484, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.Get0x04Flag", ::D2Common::PATH::DynamicPath::d2lua_ov_6485, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetTarget", ::D2Common::PATH::DynamicPath::d2lua_ov_6486, "vpw");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetTargetTypeAndGUID", ::D2Common::PATH::DynamicPath::d2lua_ov_6487, "vppp");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetTargetUnit", ::D2Common::PATH::DynamicPath::d2lua_ov_6488, "wp");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetCollisionType", ::D2Common::PATH::DynamicPath::d2lua_ov_6489, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_ChangeCollisionType", ::D2Common::PATH::DynamicPath::d2lua_ov_6490, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_GetMoveTestCollisionMask", ::D2Common::PATH::DynamicPath::d2lua_ov_6491, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_SetMoveTestCollisionMask", ::D2Common::PATH::DynamicPath::d2lua_ov_6492, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_SetPathType", ::D2Common::PATH::DynamicPath::d2lua_ov_6493, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_RestoreVelocityAndPathType", ::D2Common::PATH::DynamicPath::d2lua_ov_6494, "vp");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetPathType", ::D2Common::PATH::DynamicPath::d2lua_ov_6495, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6496, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6497, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.OverwriteDistanceAndMaxDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6498, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetMaxDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6499, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.CheckAndGetCollisionFlag", ::D2Common::PATH::DynamicPath::d2lua_ov_6500, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetCollisionFlag", ::D2Common::PATH::DynamicPath::d2lua_ov_6501, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetIdaStarVariable", ::D2Common::PATH::DynamicPath::d2lua_ov_6502, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetInitCoords", ::D2Common::PATH::DynamicPath::d2lua_ov_6503, "npp");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetLastInitCoordX", ::D2Common::PATH::DynamicPath::d2lua_ov_6504, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetLastInitCoordY", ::D2Common::PATH::DynamicPath::d2lua_ov_6505, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetUnsetFlags0x40", ::D2Common::PATH::DynamicPath::d2lua_ov_6506, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.ResetSP2", ::D2Common::PATH::DynamicPath::d2lua_ov_6507, "vp");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetStepNum", ::D2Common::PATH::DynamicPath::d2lua_ov_6508, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetStepNum", ::D2Common::PATH::DynamicPath::d2lua_ov_6509, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_SetMissileOffsets", ::D2Common::PATH::DynamicPath::d2lua_ov_6510, "vpnn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.SetDistanceWithChecks", ::D2Common::PATH::DynamicPath::d2lua_ov_6511, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetDistanceCastedToInt", ::D2Common::PATH::DynamicPath::d2lua_ov_6512, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.AddToDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6513, "vpn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_GetUnitCollisionPattern", ::D2Common::PATH::DynamicPath::d2lua_ov_6514, "nw");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_SetUnitCollisionPattern", ::D2Common::PATH::DynamicPath::d2lua_ov_6515, "vwn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_SetOrClearFlag0x2000", ::D2Common::PATH::DynamicPath::d2lua_ov_6516, "vwn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_PeriodicPathRecalc", ::D2Common::PATH::DynamicPath::d2lua_ov_6517, "vw");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.GetDistanceSquaredXY", ::D2Common::PATH::DynamicPath::d2lua_ov_6518, "nnnnn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_HasRemainingDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6519, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_BuildDirectPathToTarget", ::D2Common::PATH::DynamicPath::d2lua_ov_6520, "np");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_AddUnitCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6521, "vw");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_RemoveUnitCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6522, "nwn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_CalculateMissilePath", ::D2Common::PATH::DynamicPath::d2lua_ov_6523, "npw");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_ResolveTargetPosition", ::D2Common::PATH::DynamicPath::d2lua_ov_6524, "npn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_CalculatePath", ::D2Common::PATH::DynamicPath::d2lua_ov_6525, "npwn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_UpdateCollisionWidth", ::D2Common::PATH::DynamicPath::d2lua_ov_6526, "vw");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.AllocDynamicPath", ::D2Common::PATH::DynamicPath::d2lua_ov_6527, "vppnnwn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_SetDirectionToTarget", ::D2Common::PATH::DynamicPath::d2lua_ov_6528, "vpnnn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_RemoveCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6529, "vw");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_SetCorpseCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6530, "vwn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.PATH_RestoreMonsterCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6531, "vwn");
+D2LUA_OV_CHECK("D2Common.PATH.DynamicPath.thunk_PATH_AddUnitCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6532, "vw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6430, "D2Common.PATH.Path.PATH_CheckPathPointsInRoom", ::D2Common::PATH::Path::d2lua_ov_6430, 6, "vp", "D2DynamicPathStrc"),
-    D2LUA_OV(6431, "D2Common.PATH.Path.PATH_GetTargetCoordinates", ::D2Common::PATH::Path::d2lua_ov_6431, 6, "vnppn", "int32_t|int32_t"),
-    D2LUA_OV(6432, "D2Common.PATH.Path.PATH_ExtendPathEndpoint", ::D2Common::PATH::Path::d2lua_ov_6432, 6, "vp", "D2PathTypeArg"),
-    D2LUA_OV(6433, "D2Common.PATH.DynamicPath.PATH_FindAlternateAroundObstacle", ::D2Common::PATH::DynamicPath::d2lua_ov_6433, 6, "np", "D2PathTypeArg"),
-    D2LUA_OV(6434, "D2Common.PATH.Path.PATH_GetScreenVelocity", ::D2Common::PATH::Path::d2lua_ov_6434, 6, "vwpp", "D2UnitStrc|int|int"),
-    D2LUA_OV(6435, "D2Common.PATH.DynamicPath.PATH_CanMonsterPathInArea", ::D2Common::PATH::DynamicPath::d2lua_ov_6435, 6, "nwp", "D2UnitStrc|uint16_t"),
-    D2LUA_OV(6436, "D2Common.PATH.DynamicPath.STRUCT_FreePath", ::D2Common::PATH::DynamicPath::d2lua_ov_6436, 6, "vpp", "D2PoolManagerStrc|void"),
-    D2LUA_OV(6437, "D2Common.PATH.DynamicPath.PATH_GetMoveTestCollisionMaskFromMonStats", ::D2Common::PATH::DynamicPath::d2lua_ov_6437, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6438, "D2Common.PATH.DynamicPath.PATH_GetDynamicPathField", ::D2Common::PATH::DynamicPath::d2lua_ov_6438, 6, "nn", ""),
-    D2LUA_OV(6439, "D2Common.PATH.DynamicPath.GetInteractSize", ::D2Common::PATH::DynamicPath::d2lua_ov_6439, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6440, "D2Common.PATH.DynamicPath.PATH_SetDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6440, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6441, "D2Common.PATH.DynamicPath.PATH_InterpolateDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6441, 6, "vp", "D2DynamicPathStrc"),
-    D2LUA_OV(6442, "D2Common.PATH.DynamicPath.SetVelocities", ::D2Common::PATH::DynamicPath::d2lua_ov_6442, 6, "vpnpn", "D2DynamicPathStrc|char"),
-    D2LUA_OV(6443, "D2Common.PATH.DynamicPath.GetVelocity", ::D2Common::PATH::DynamicPath::d2lua_ov_6443, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6444, "D2Common.PATH.DynamicPath.SetMaxVelocity", ::D2Common::PATH::DynamicPath::d2lua_ov_6444, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6445, "D2Common.PATH.DynamicPath.GetMaxVelocity", ::D2Common::PATH::DynamicPath::d2lua_ov_6445, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6446, "D2Common.PATH.DynamicPath.SetAcceleration", ::D2Common::PATH::DynamicPath::d2lua_ov_6446, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6447, "D2Common.PATH.DynamicPath.GetAcceleration", ::D2Common::PATH::DynamicPath::d2lua_ov_6447, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6448, "D2Common.PATH.DynamicPath.ZeroPathPointsSize", ::D2Common::PATH::DynamicPath::d2lua_ov_6448, 6, "vp", "D2DynamicPathStrc"),
-    D2LUA_OV(6449, "D2Common.PATH.DynamicPath.SetUnsetFlags0x20", ::D2Common::PATH::DynamicPath::d2lua_ov_6449, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6450, "D2Common.PATH.DynamicPath.PATH_GetFlags0x20", ::D2Common::PATH::DynamicPath::d2lua_ov_6450, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6451, "D2Common.PATH.DynamicPath.GetPathPointsSize", ::D2Common::PATH::DynamicPath::d2lua_ov_6451, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6452, "D2Common.PATH.DynamicPath.SetPathPointsSize", ::D2Common::PATH::DynamicPath::d2lua_ov_6452, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6453, "D2Common.PATH.DynamicPath.PATH_GetPathPointIndex", ::D2Common::PATH::DynamicPath::d2lua_ov_6453, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6454, "D2Common.PATH.DynamicPath.GetPathPoint", ::D2Common::PATH::DynamicPath::d2lua_ov_6454, 6, "npp", "D2DynamicPathStrc|D2PathPointStrc"),
-    D2LUA_OV(6455, "D2Common.PATH.DynamicPath.GetDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6455, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6456, "D2Common.PATH.DynamicPath.UpdateDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6456, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6457, "D2Common.PATH.DynamicPath.PATH_SetNewDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6457, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6458, "D2Common.PATH.DynamicPath.SetDirectionAndNewDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6458, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6459, "D2Common.PATH.DynamicPath.GetXPos", ::D2Common::PATH::DynamicPath::d2lua_ov_6459, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6460, "D2Common.PATH.DynamicPath.GetYPos", ::D2Common::PATH::DynamicPath::d2lua_ov_6460, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6461, "D2Common.PATH.DynamicPath.GetPrecisionX", ::D2Common::PATH::DynamicPath::d2lua_ov_6461, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6462, "D2Common.PATH.DynamicPath.GetPrecisionY", ::D2Common::PATH::DynamicPath::d2lua_ov_6462, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6463, "D2Common.PATH.DynamicPath.SetPrecisionX", ::D2Common::PATH::DynamicPath::d2lua_ov_6463, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6464, "D2Common.PATH.DynamicPath.SetPrecisionY", ::D2Common::PATH::DynamicPath::d2lua_ov_6464, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6465, "D2Common.PATH.DynamicPath.GetScreenX", ::D2Common::PATH::DynamicPath::d2lua_ov_6465, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6466, "D2Common.PATH.DynamicPath.GetScreenY", ::D2Common::PATH::DynamicPath::d2lua_ov_6466, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6467, "D2Common.PATH.DynamicPath.SetScreenX", ::D2Common::PATH::DynamicPath::d2lua_ov_6467, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6468, "D2Common.PATH.DynamicPath.SetScreenY", ::D2Common::PATH::DynamicPath::d2lua_ov_6468, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6469, "D2Common.PATH.DynamicPath.GetXSP1", ::D2Common::PATH::DynamicPath::d2lua_ov_6469, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6470, "D2Common.PATH.DynamicPath.GetYSP1", ::D2Common::PATH::DynamicPath::d2lua_ov_6470, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6471, "D2Common.PATH.DynamicPath.GetXSP3", ::D2Common::PATH::DynamicPath::d2lua_ov_6471, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6472, "D2Common.PATH.DynamicPath.GetYSP3", ::D2Common::PATH::DynamicPath::d2lua_ov_6472, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6473, "D2Common.PATH.DynamicPath.GetLastPathPointX", ::D2Common::PATH::DynamicPath::d2lua_ov_6473, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6474, "D2Common.PATH.DynamicPath.GetLastPathPointY", ::D2Common::PATH::DynamicPath::d2lua_ov_6474, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6475, "D2Common.PATH.DynamicPath.GetRoom", ::D2Common::PATH::DynamicPath::d2lua_ov_6475, 6, "pp", "D2RoomStrc|D2DynamicPathStrc"),
-    D2LUA_OV(6476, "D2Common.PATH.DynamicPath.SetRoom", ::D2Common::PATH::DynamicPath::d2lua_ov_6476, 6, "vpp", "D2DynamicPathStrc|D2RoomStrc"),
-    D2LUA_OV(6477, "D2Common.PATH.DynamicPath.GetNextRoom", ::D2Common::PATH::DynamicPath::d2lua_ov_6477, 6, "pp", "D2RoomStrc|D2DynamicPathStrc"),
-    D2LUA_OV(6478, "D2Common.PATH.DynamicPath.ResetNextRoom", ::D2Common::PATH::DynamicPath::d2lua_ov_6478, 6, "vp", "D2DynamicPathStrc"),
-    D2LUA_OV(6479, "D2Common.PATH.DynamicPath.SetSP1", ::D2Common::PATH::DynamicPath::d2lua_ov_6479, 6, "vpnn", "D2DynamicPathStrc"),
-    D2LUA_OV(6480, "D2Common.PATH.DynamicPath.SetSP1Shifted", ::D2Common::PATH::DynamicPath::d2lua_ov_6480, 6, "vpnn", "D2DynamicPathStrc"),
-    D2LUA_OV(6481, "D2Common.PATH.DynamicPath.Get0x02Flag", ::D2Common::PATH::DynamicPath::d2lua_ov_6481, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6482, "D2Common.PATH.DynamicPath.SetUnset0x02Flag", ::D2Common::PATH::DynamicPath::d2lua_ov_6482, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6483, "D2Common.PATH.DynamicPath.SetUnset0x04Flag", ::D2Common::PATH::DynamicPath::d2lua_ov_6483, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6484, "D2Common.PATH.DynamicPath.Get0x04Flag", ::D2Common::PATH::DynamicPath::d2lua_ov_6484, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6485, "D2Common.PATH.DynamicPath.SetTarget", ::D2Common::PATH::DynamicPath::d2lua_ov_6485, 6, "vpw", "D2DynamicPathStrc|D2UnitStrc"),
-    D2LUA_OV(6486, "D2Common.PATH.DynamicPath.GetTargetTypeAndGUID", ::D2Common::PATH::DynamicPath::d2lua_ov_6486, 6, "vppp", "D2DynamicPathStrc|eD2UnitType|int"),
-    D2LUA_OV(6487, "D2Common.PATH.DynamicPath.GetTargetUnit", ::D2Common::PATH::DynamicPath::d2lua_ov_6487, 6, "wp", "D2UnitStrc|D2DynamicPathStrc"),
-    D2LUA_OV(6488, "D2Common.PATH.DynamicPath.GetCollisionType", ::D2Common::PATH::DynamicPath::d2lua_ov_6488, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6489, "D2Common.PATH.DynamicPath.PATH_ChangeCollisionType", ::D2Common::PATH::DynamicPath::d2lua_ov_6489, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6490, "D2Common.PATH.DynamicPath.PATH_GetMoveTestCollisionMask", ::D2Common::PATH::DynamicPath::d2lua_ov_6490, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6491, "D2Common.PATH.DynamicPath.PATH_SetMoveTestCollisionMask", ::D2Common::PATH::DynamicPath::d2lua_ov_6491, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6492, "D2Common.PATH.DynamicPath.PATH_SetPathType", ::D2Common::PATH::DynamicPath::d2lua_ov_6492, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6493, "D2Common.PATH.DynamicPath.PATH_RestoreVelocityAndPathType", ::D2Common::PATH::DynamicPath::d2lua_ov_6493, 6, "vp", "D2DynamicPathStrc"),
-    D2LUA_OV(6494, "D2Common.PATH.DynamicPath.GetPathType", ::D2Common::PATH::DynamicPath::d2lua_ov_6494, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6495, "D2Common.PATH.DynamicPath.SetDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6495, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6496, "D2Common.PATH.DynamicPath.GetDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6496, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6497, "D2Common.PATH.DynamicPath.OverwriteDistanceAndMaxDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6497, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6498, "D2Common.PATH.DynamicPath.GetMaxDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6498, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6499, "D2Common.PATH.DynamicPath.CheckAndGetCollisionFlag", ::D2Common::PATH::DynamicPath::d2lua_ov_6499, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6500, "D2Common.PATH.DynamicPath.GetCollisionFlag", ::D2Common::PATH::DynamicPath::d2lua_ov_6500, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6501, "D2Common.PATH.DynamicPath.SetIdaStarVariable", ::D2Common::PATH::DynamicPath::d2lua_ov_6501, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6502, "D2Common.PATH.DynamicPath.GetInitCoords", ::D2Common::PATH::DynamicPath::d2lua_ov_6502, 6, "npp", "D2DynamicPathStrc|D2PathPointStrc"),
-    D2LUA_OV(6503, "D2Common.PATH.DynamicPath.GetLastInitCoordX", ::D2Common::PATH::DynamicPath::d2lua_ov_6503, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6504, "D2Common.PATH.DynamicPath.GetLastInitCoordY", ::D2Common::PATH::DynamicPath::d2lua_ov_6504, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6505, "D2Common.PATH.DynamicPath.SetUnsetFlags0x40", ::D2Common::PATH::DynamicPath::d2lua_ov_6505, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6506, "D2Common.PATH.DynamicPath.ResetSP2", ::D2Common::PATH::DynamicPath::d2lua_ov_6506, 6, "vp", "D2DynamicPathStrc"),
-    D2LUA_OV(6507, "D2Common.PATH.DynamicPath.SetStepNum", ::D2Common::PATH::DynamicPath::d2lua_ov_6507, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6508, "D2Common.PATH.DynamicPath.GetStepNum", ::D2Common::PATH::DynamicPath::d2lua_ov_6508, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6509, "D2Common.PATH.DynamicPath.PATH_SetMissileOffsets", ::D2Common::PATH::DynamicPath::d2lua_ov_6509, 6, "vpnn", "D2DynamicPathStrc"),
-    D2LUA_OV(6510, "D2Common.PATH.DynamicPath.SetDistanceWithChecks", ::D2Common::PATH::DynamicPath::d2lua_ov_6510, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6511, "D2Common.PATH.DynamicPath.GetDistanceCastedToInt", ::D2Common::PATH::DynamicPath::d2lua_ov_6511, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6512, "D2Common.PATH.DynamicPath.AddToDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6512, 6, "vpn", "D2DynamicPathStrc"),
-    D2LUA_OV(6513, "D2Common.PATH.DynamicPath.PATH_GetUnitCollisionPattern", ::D2Common::PATH::DynamicPath::d2lua_ov_6513, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6514, "D2Common.PATH.DynamicPath.PATH_SetUnitCollisionPattern", ::D2Common::PATH::DynamicPath::d2lua_ov_6514, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6515, "D2Common.PATH.DynamicPath.PATH_SetOrClearFlag0x2000", ::D2Common::PATH::DynamicPath::d2lua_ov_6515, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6516, "D2Common.PATH.DynamicPath.PATH_PeriodicPathRecalc", ::D2Common::PATH::DynamicPath::d2lua_ov_6516, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6517, "D2Common.PATH.DynamicPath.GetDistanceSquaredXY", ::D2Common::PATH::DynamicPath::d2lua_ov_6517, 6, "nnnnn", ""),
-    D2LUA_OV(6518, "D2Common.PATH.DynamicPath.PATH_HasRemainingDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6518, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6519, "D2Common.PATH.DynamicPath.PATH_BuildDirectPathToTarget", ::D2Common::PATH::DynamicPath::d2lua_ov_6519, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6520, "D2Common.PATH.DynamicPath.PATH_AddUnitCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6520, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6521, "D2Common.PATH.DynamicPath.PATH_RemoveUnitCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6521, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6522, "D2Common.PATH.DynamicPath.PATH_CalculateMissilePath", ::D2Common::PATH::DynamicPath::d2lua_ov_6522, 6, "npw", "D2DynamicPathStrc|D2UnitStrc"),
-    D2LUA_OV(6523, "D2Common.PATH.DynamicPath.PATH_ResolveTargetPosition", ::D2Common::PATH::DynamicPath::d2lua_ov_6523, 6, "npn", "D2PathTypeArg"),
-    D2LUA_OV(6524, "D2Common.PATH.DynamicPath.PATH_CalculatePath", ::D2Common::PATH::DynamicPath::d2lua_ov_6524, 6, "npwn", "D2DynamicPathStrc|D2UnitStrc"),
-    D2LUA_OV(6525, "D2Common.PATH.DynamicPath.PATH_UpdateCollisionWidth", ::D2Common::PATH::DynamicPath::d2lua_ov_6525, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6526, "D2Common.PATH.DynamicPath.AllocDynamicPath", ::D2Common::PATH::DynamicPath::d2lua_ov_6526, 6, "vppnnwn", "D2PoolManagerStrc|D2RoomStrc|D2UnitStrc"),
-    D2LUA_OV(6527, "D2Common.PATH.DynamicPath.PATH_SetDirectionToTarget", ::D2Common::PATH::DynamicPath::d2lua_ov_6527, 6, "vpnnn", "D2DynamicPathStrc"),
-    D2LUA_OV(6528, "D2Common.PATH.DynamicPath.PATH_RemoveCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6528, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6529, "D2Common.PATH.DynamicPath.PATH_SetCorpseCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6529, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6530, "D2Common.PATH.DynamicPath.PATH_RestoreMonsterCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6530, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6531, "D2Common.PATH.DynamicPath.thunk_PATH_AddUnitCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6531, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6431, "D2Common.PATH.Path.PATH_CheckPathPointsInRoom", ::D2Common::PATH::Path::d2lua_ov_6431, 6, "vp", "D2DynamicPathStrc"),
+    D2LUA_OV(6432, "D2Common.PATH.Path.PATH_GetTargetCoordinates", ::D2Common::PATH::Path::d2lua_ov_6432, 6, "vnppn", "int32_t|int32_t"),
+    D2LUA_OV(6433, "D2Common.PATH.Path.PATH_ExtendPathEndpoint", ::D2Common::PATH::Path::d2lua_ov_6433, 6, "vp", "D2PathTypeArg"),
+    D2LUA_OV(6434, "D2Common.PATH.DynamicPath.PATH_FindAlternateAroundObstacle", ::D2Common::PATH::DynamicPath::d2lua_ov_6434, 6, "np", "D2PathTypeArg"),
+    D2LUA_OV(6435, "D2Common.PATH.Path.PATH_GetScreenVelocity", ::D2Common::PATH::Path::d2lua_ov_6435, 6, "vwpp", "D2UnitStrc|int|int"),
+    D2LUA_OV(6436, "D2Common.PATH.DynamicPath.PATH_CanMonsterPathInArea", ::D2Common::PATH::DynamicPath::d2lua_ov_6436, 6, "nwp", "D2UnitStrc|uint16_t"),
+    D2LUA_OV(6437, "D2Common.PATH.DynamicPath.STRUCT_FreePath", ::D2Common::PATH::DynamicPath::d2lua_ov_6437, 6, "vpp", "D2PoolManagerStrc|void"),
+    D2LUA_OV(6438, "D2Common.PATH.DynamicPath.PATH_GetMoveTestCollisionMaskFromMonStats", ::D2Common::PATH::DynamicPath::d2lua_ov_6438, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6439, "D2Common.PATH.DynamicPath.PATH_GetDynamicPathField", ::D2Common::PATH::DynamicPath::d2lua_ov_6439, 6, "nn", ""),
+    D2LUA_OV(6440, "D2Common.PATH.DynamicPath.GetInteractSize", ::D2Common::PATH::DynamicPath::d2lua_ov_6440, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6441, "D2Common.PATH.DynamicPath.PATH_SetDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6441, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6442, "D2Common.PATH.DynamicPath.PATH_InterpolateDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6442, 6, "vp", "D2DynamicPathStrc"),
+    D2LUA_OV(6443, "D2Common.PATH.DynamicPath.SetVelocities", ::D2Common::PATH::DynamicPath::d2lua_ov_6443, 6, "vpnpn", "D2DynamicPathStrc|char"),
+    D2LUA_OV(6444, "D2Common.PATH.DynamicPath.GetVelocity", ::D2Common::PATH::DynamicPath::d2lua_ov_6444, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6445, "D2Common.PATH.DynamicPath.SetMaxVelocity", ::D2Common::PATH::DynamicPath::d2lua_ov_6445, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6446, "D2Common.PATH.DynamicPath.GetMaxVelocity", ::D2Common::PATH::DynamicPath::d2lua_ov_6446, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6447, "D2Common.PATH.DynamicPath.SetAcceleration", ::D2Common::PATH::DynamicPath::d2lua_ov_6447, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6448, "D2Common.PATH.DynamicPath.GetAcceleration", ::D2Common::PATH::DynamicPath::d2lua_ov_6448, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6449, "D2Common.PATH.DynamicPath.ZeroPathPointsSize", ::D2Common::PATH::DynamicPath::d2lua_ov_6449, 6, "vp", "D2DynamicPathStrc"),
+    D2LUA_OV(6450, "D2Common.PATH.DynamicPath.SetUnsetFlags0x20", ::D2Common::PATH::DynamicPath::d2lua_ov_6450, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6451, "D2Common.PATH.DynamicPath.PATH_GetFlags0x20", ::D2Common::PATH::DynamicPath::d2lua_ov_6451, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6452, "D2Common.PATH.DynamicPath.GetPathPointsSize", ::D2Common::PATH::DynamicPath::d2lua_ov_6452, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6453, "D2Common.PATH.DynamicPath.SetPathPointsSize", ::D2Common::PATH::DynamicPath::d2lua_ov_6453, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6454, "D2Common.PATH.DynamicPath.PATH_GetPathPointIndex", ::D2Common::PATH::DynamicPath::d2lua_ov_6454, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6455, "D2Common.PATH.DynamicPath.GetPathPoint", ::D2Common::PATH::DynamicPath::d2lua_ov_6455, 6, "npp", "D2DynamicPathStrc|D2PathPointStrc"),
+    D2LUA_OV(6456, "D2Common.PATH.DynamicPath.GetDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6456, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6457, "D2Common.PATH.DynamicPath.UpdateDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6457, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6458, "D2Common.PATH.DynamicPath.PATH_SetNewDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6458, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6459, "D2Common.PATH.DynamicPath.SetDirectionAndNewDirection", ::D2Common::PATH::DynamicPath::d2lua_ov_6459, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6460, "D2Common.PATH.DynamicPath.GetXPos", ::D2Common::PATH::DynamicPath::d2lua_ov_6460, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6461, "D2Common.PATH.DynamicPath.GetYPos", ::D2Common::PATH::DynamicPath::d2lua_ov_6461, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6462, "D2Common.PATH.DynamicPath.GetPrecisionX", ::D2Common::PATH::DynamicPath::d2lua_ov_6462, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6463, "D2Common.PATH.DynamicPath.GetPrecisionY", ::D2Common::PATH::DynamicPath::d2lua_ov_6463, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6464, "D2Common.PATH.DynamicPath.SetPrecisionX", ::D2Common::PATH::DynamicPath::d2lua_ov_6464, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6465, "D2Common.PATH.DynamicPath.SetPrecisionY", ::D2Common::PATH::DynamicPath::d2lua_ov_6465, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6466, "D2Common.PATH.DynamicPath.GetScreenX", ::D2Common::PATH::DynamicPath::d2lua_ov_6466, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6467, "D2Common.PATH.DynamicPath.GetScreenY", ::D2Common::PATH::DynamicPath::d2lua_ov_6467, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6468, "D2Common.PATH.DynamicPath.SetScreenX", ::D2Common::PATH::DynamicPath::d2lua_ov_6468, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6469, "D2Common.PATH.DynamicPath.SetScreenY", ::D2Common::PATH::DynamicPath::d2lua_ov_6469, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6470, "D2Common.PATH.DynamicPath.GetXSP1", ::D2Common::PATH::DynamicPath::d2lua_ov_6470, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6471, "D2Common.PATH.DynamicPath.GetYSP1", ::D2Common::PATH::DynamicPath::d2lua_ov_6471, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6472, "D2Common.PATH.DynamicPath.GetXSP3", ::D2Common::PATH::DynamicPath::d2lua_ov_6472, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6473, "D2Common.PATH.DynamicPath.GetYSP3", ::D2Common::PATH::DynamicPath::d2lua_ov_6473, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6474, "D2Common.PATH.DynamicPath.GetLastPathPointX", ::D2Common::PATH::DynamicPath::d2lua_ov_6474, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6475, "D2Common.PATH.DynamicPath.GetLastPathPointY", ::D2Common::PATH::DynamicPath::d2lua_ov_6475, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6476, "D2Common.PATH.DynamicPath.GetRoom", ::D2Common::PATH::DynamicPath::d2lua_ov_6476, 6, "pp", "D2RoomStrc|D2DynamicPathStrc"),
+    D2LUA_OV(6477, "D2Common.PATH.DynamicPath.SetRoom", ::D2Common::PATH::DynamicPath::d2lua_ov_6477, 6, "vpp", "D2DynamicPathStrc|D2RoomStrc"),
+    D2LUA_OV(6478, "D2Common.PATH.DynamicPath.GetNextRoom", ::D2Common::PATH::DynamicPath::d2lua_ov_6478, 6, "pp", "D2RoomStrc|D2DynamicPathStrc"),
+    D2LUA_OV(6479, "D2Common.PATH.DynamicPath.ResetNextRoom", ::D2Common::PATH::DynamicPath::d2lua_ov_6479, 6, "vp", "D2DynamicPathStrc"),
+    D2LUA_OV(6480, "D2Common.PATH.DynamicPath.SetSP1", ::D2Common::PATH::DynamicPath::d2lua_ov_6480, 6, "vpnn", "D2DynamicPathStrc"),
+    D2LUA_OV(6481, "D2Common.PATH.DynamicPath.SetSP1Shifted", ::D2Common::PATH::DynamicPath::d2lua_ov_6481, 6, "vpnn", "D2DynamicPathStrc"),
+    D2LUA_OV(6482, "D2Common.PATH.DynamicPath.Get0x02Flag", ::D2Common::PATH::DynamicPath::d2lua_ov_6482, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6483, "D2Common.PATH.DynamicPath.SetUnset0x02Flag", ::D2Common::PATH::DynamicPath::d2lua_ov_6483, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6484, "D2Common.PATH.DynamicPath.SetUnset0x04Flag", ::D2Common::PATH::DynamicPath::d2lua_ov_6484, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6485, "D2Common.PATH.DynamicPath.Get0x04Flag", ::D2Common::PATH::DynamicPath::d2lua_ov_6485, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6486, "D2Common.PATH.DynamicPath.SetTarget", ::D2Common::PATH::DynamicPath::d2lua_ov_6486, 6, "vpw", "D2DynamicPathStrc|D2UnitStrc"),
+    D2LUA_OV(6487, "D2Common.PATH.DynamicPath.GetTargetTypeAndGUID", ::D2Common::PATH::DynamicPath::d2lua_ov_6487, 6, "vppp", "D2DynamicPathStrc|eD2UnitType|int"),
+    D2LUA_OV(6488, "D2Common.PATH.DynamicPath.GetTargetUnit", ::D2Common::PATH::DynamicPath::d2lua_ov_6488, 6, "wp", "D2UnitStrc|D2DynamicPathStrc"),
+    D2LUA_OV(6489, "D2Common.PATH.DynamicPath.GetCollisionType", ::D2Common::PATH::DynamicPath::d2lua_ov_6489, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6490, "D2Common.PATH.DynamicPath.PATH_ChangeCollisionType", ::D2Common::PATH::DynamicPath::d2lua_ov_6490, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6491, "D2Common.PATH.DynamicPath.PATH_GetMoveTestCollisionMask", ::D2Common::PATH::DynamicPath::d2lua_ov_6491, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6492, "D2Common.PATH.DynamicPath.PATH_SetMoveTestCollisionMask", ::D2Common::PATH::DynamicPath::d2lua_ov_6492, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6493, "D2Common.PATH.DynamicPath.PATH_SetPathType", ::D2Common::PATH::DynamicPath::d2lua_ov_6493, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6494, "D2Common.PATH.DynamicPath.PATH_RestoreVelocityAndPathType", ::D2Common::PATH::DynamicPath::d2lua_ov_6494, 6, "vp", "D2DynamicPathStrc"),
+    D2LUA_OV(6495, "D2Common.PATH.DynamicPath.GetPathType", ::D2Common::PATH::DynamicPath::d2lua_ov_6495, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6496, "D2Common.PATH.DynamicPath.SetDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6496, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6497, "D2Common.PATH.DynamicPath.GetDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6497, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6498, "D2Common.PATH.DynamicPath.OverwriteDistanceAndMaxDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6498, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6499, "D2Common.PATH.DynamicPath.GetMaxDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6499, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6500, "D2Common.PATH.DynamicPath.CheckAndGetCollisionFlag", ::D2Common::PATH::DynamicPath::d2lua_ov_6500, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6501, "D2Common.PATH.DynamicPath.GetCollisionFlag", ::D2Common::PATH::DynamicPath::d2lua_ov_6501, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6502, "D2Common.PATH.DynamicPath.SetIdaStarVariable", ::D2Common::PATH::DynamicPath::d2lua_ov_6502, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6503, "D2Common.PATH.DynamicPath.GetInitCoords", ::D2Common::PATH::DynamicPath::d2lua_ov_6503, 6, "npp", "D2DynamicPathStrc|D2PathPointStrc"),
+    D2LUA_OV(6504, "D2Common.PATH.DynamicPath.GetLastInitCoordX", ::D2Common::PATH::DynamicPath::d2lua_ov_6504, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6505, "D2Common.PATH.DynamicPath.GetLastInitCoordY", ::D2Common::PATH::DynamicPath::d2lua_ov_6505, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6506, "D2Common.PATH.DynamicPath.SetUnsetFlags0x40", ::D2Common::PATH::DynamicPath::d2lua_ov_6506, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6507, "D2Common.PATH.DynamicPath.ResetSP2", ::D2Common::PATH::DynamicPath::d2lua_ov_6507, 6, "vp", "D2DynamicPathStrc"),
+    D2LUA_OV(6508, "D2Common.PATH.DynamicPath.SetStepNum", ::D2Common::PATH::DynamicPath::d2lua_ov_6508, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6509, "D2Common.PATH.DynamicPath.GetStepNum", ::D2Common::PATH::DynamicPath::d2lua_ov_6509, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6510, "D2Common.PATH.DynamicPath.PATH_SetMissileOffsets", ::D2Common::PATH::DynamicPath::d2lua_ov_6510, 6, "vpnn", "D2DynamicPathStrc"),
+    D2LUA_OV(6511, "D2Common.PATH.DynamicPath.SetDistanceWithChecks", ::D2Common::PATH::DynamicPath::d2lua_ov_6511, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6512, "D2Common.PATH.DynamicPath.GetDistanceCastedToInt", ::D2Common::PATH::DynamicPath::d2lua_ov_6512, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6513, "D2Common.PATH.DynamicPath.AddToDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6513, 6, "vpn", "D2DynamicPathStrc"),
+    D2LUA_OV(6514, "D2Common.PATH.DynamicPath.PATH_GetUnitCollisionPattern", ::D2Common::PATH::DynamicPath::d2lua_ov_6514, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6515, "D2Common.PATH.DynamicPath.PATH_SetUnitCollisionPattern", ::D2Common::PATH::DynamicPath::d2lua_ov_6515, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6516, "D2Common.PATH.DynamicPath.PATH_SetOrClearFlag0x2000", ::D2Common::PATH::DynamicPath::d2lua_ov_6516, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6517, "D2Common.PATH.DynamicPath.PATH_PeriodicPathRecalc", ::D2Common::PATH::DynamicPath::d2lua_ov_6517, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6518, "D2Common.PATH.DynamicPath.GetDistanceSquaredXY", ::D2Common::PATH::DynamicPath::d2lua_ov_6518, 6, "nnnnn", ""),
+    D2LUA_OV(6519, "D2Common.PATH.DynamicPath.PATH_HasRemainingDistance", ::D2Common::PATH::DynamicPath::d2lua_ov_6519, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6520, "D2Common.PATH.DynamicPath.PATH_BuildDirectPathToTarget", ::D2Common::PATH::DynamicPath::d2lua_ov_6520, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6521, "D2Common.PATH.DynamicPath.PATH_AddUnitCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6521, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6522, "D2Common.PATH.DynamicPath.PATH_RemoveUnitCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6522, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6523, "D2Common.PATH.DynamicPath.PATH_CalculateMissilePath", ::D2Common::PATH::DynamicPath::d2lua_ov_6523, 6, "npw", "D2DynamicPathStrc|D2UnitStrc"),
+    D2LUA_OV(6524, "D2Common.PATH.DynamicPath.PATH_ResolveTargetPosition", ::D2Common::PATH::DynamicPath::d2lua_ov_6524, 6, "npn", "D2PathTypeArg"),
+    D2LUA_OV(6525, "D2Common.PATH.DynamicPath.PATH_CalculatePath", ::D2Common::PATH::DynamicPath::d2lua_ov_6525, 6, "npwn", "D2DynamicPathStrc|D2UnitStrc"),
+    D2LUA_OV(6526, "D2Common.PATH.DynamicPath.PATH_UpdateCollisionWidth", ::D2Common::PATH::DynamicPath::d2lua_ov_6526, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6527, "D2Common.PATH.DynamicPath.AllocDynamicPath", ::D2Common::PATH::DynamicPath::d2lua_ov_6527, 6, "vppnnwn", "D2PoolManagerStrc|D2RoomStrc|D2UnitStrc"),
+    D2LUA_OV(6528, "D2Common.PATH.DynamicPath.PATH_SetDirectionToTarget", ::D2Common::PATH::DynamicPath::d2lua_ov_6528, 6, "vpnnn", "D2DynamicPathStrc"),
+    D2LUA_OV(6529, "D2Common.PATH.DynamicPath.PATH_RemoveCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6529, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6530, "D2Common.PATH.DynamicPath.PATH_SetCorpseCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6530, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6531, "D2Common.PATH.DynamicPath.PATH_RestoreMonsterCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6531, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6532, "D2Common.PATH.DynamicPath.thunk_PATH_AddUnitCollision", ::D2Common::PATH::DynamicPath::d2lua_ov_6532, 6, "vw", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Path_Path = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
