@@ -116,17 +116,20 @@ BigData * * __fastcall SSIG_InitRSAPair(BigData * * pRSAPair) {
 }
 
 void __fastcall SSIG_FreeRSAPair(BigData * * pRSAPair) {
-    struct EhState0 {
-      BigData** pRSAPair;
-      __forceinline EhState0(BigData** pRSAPair_) {
-        this->pRSAPair = pRSAPair_;
-      }
-      __forceinline ~EhState0() {
-        SBig::SBigDel(*pRSAPair);
+    // The body is the inlined destructor of the modulus/exponent key pair (cf. RsaKey in Crypt.cpp); its unwind funclet still frees the exponent if freeing the modulus throws.
+    struct BigNum {
+      BigData* pBig;
+      __forceinline ~BigNum() {
+        SBig::SBigDel(pBig);
       }
     };
-    EhState0 eh0{pRSAPair};
-    SBig::SBigDel(pRSAPair[1]);
+    struct RsaPair {
+      BigNum tModulus;
+      BigNum tExponent;
+      __forceinline ~RsaPair() {
+      }
+    };
+    ((RsaPair*)pRSAPair)->~RsaPair();
 }
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.

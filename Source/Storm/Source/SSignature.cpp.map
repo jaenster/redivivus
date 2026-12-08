@@ -539,6 +539,28 @@
           "Stack[0x10]:4"
         ]
       ]
+    },
+    {
+      "name": "_ehhandler$??1RsaPair@?2??SSIG_FreeRSAPair@SSignature@Source@Storm@@YIXPAPAUBigData@@@Z@QAE@XZ",
+      "address": "006c9f28",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9f28"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??1RsaPair@?2??SSIG_FreeRSAPair@SSignature@Source@Storm@@YIXPAPAUBigData@@@Z@QAE@XZ$0",
+      "address": "006c9f20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9f20"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }
