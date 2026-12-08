@@ -12307,6 +12307,7 @@ export interface NS_D2Game_UNIT<T extends Tier> {
 export interface NS_D2Game_UNIT_Monster<T extends Tier> {
     readonly "GetAiGeneral": EngineFunction<(this: void, pUnit: U<T> | undefined) => P<T, "D2AiGeneralStrc"> | undefined>;
     readonly "SetComponent": EngineFunction<(this: void, pUnit: U<T> | undefined, nComponent: number, nValue: number) => void>;
+    readonly "Unreferenced_00541880": EngineFunction<(this: void, pObject: P<T, "uint8_t"> | undefined, dwValue: number) => void>;
 }
 export interface NS_D2Game_UNIT_Party<T extends Tier> {
     readonly "AllocPartyControl": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
