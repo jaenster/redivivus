@@ -4,276 +4,276 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5127 = &TXT_MonStats_GetLine; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5128 = &FilterNameString; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5129 = &TXT_MonStats_GetMonStats2; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5130 = &TXT_MonStats_GetFlagsByBitOffset; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5131 = &TXT_MonStats_GetBaseId; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5132 = &MONSTERTBLS_AllocateTransformArrays; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5133 = &TXT_MonStats_MonStats2_GetFlagsByBitOffset; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5134 = &ValidateClassId; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5135 = &MONSTERTBLS_FreeTransformArrays; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5136 = &GetSomeMonsterStatFlag; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5137 = &MONSTERTBLS_GetUpgradeDataByMonStatsId; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5138 = &CheckMonStatId; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5139 = &MONSTERTBLS_ParseMonStatsField; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5140 = &TXT_AllocTxt_monstats; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5141 = &MONSTER_CalculateLevelScaledStats; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5142 = &Unreferenced_00653d30; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5143 = &MONSTER_SetVelocityByIndex; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5144 = &DATATBLS_CompileUniqueTitleTxt; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5145 = &TXT_UnloadUniqueMonsterNameTables; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5146 = &Unreferenced_00653e50; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5147 = &MONSTER_GetRandomUniquePrefix_Unref_00653e90; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5148 = &MONSTER_GetRandomUniquePrefix; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5149 = &MONSTER_GetRandomUniqueSuffix; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5150 = &MONSTER_GetRandomUniqueAppelation; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5151 = &TC_ExtendTreasureClassSize; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5152 = &ResizeParsedTCEntries; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5153 = &AddOneParsedTCEntry; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5154 = &AdjustRarities; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5155 = &TC_GenerateAutoItemTypeTreasureClasses; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5156 = &Unreferenced_006543c0; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5157 = &TC_ExtractNextIntModifier; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5158 = &TC_ParseTreasureClassEntry; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5159 = &TXT_AllocTxt_TreasureClassEx; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5160 = &FreeParsedTC; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5161 = &TC_LookupTreasureClassByName; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5162 = &TC_GetParsedTreasureClassByLevel; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5163 = &DATATBLS_GetChestTreasureClass; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5164 = &MONSTERTBLS_Unused_HaltLine1710; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5165 = &DATATBLS_LoadMonItemPercentTxt; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5166 = &DATATBLS_UnloadMonItemPercentTxt; }
-namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_5167 = &DATATBLS_GetMonItemPercentDataTables; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5168 = &DATATBLS_GetMonItemPercentTxtRecord; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5169 = &TXT_AllocTxt_monumod; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5170 = &Unreferenced_006552a0; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5171 = &TXT_AllocTxt_superuniques; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5172 = &Unreferenced_006556a0; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5173 = &TXT_SuperUniques_GetLine; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5174 = &MONSTERTBLS_GetSuperUniquesTxtCount; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5175 = &TXT_AllocTxt_hireling; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5176 = &MONSTERTBLS_FreeHirelingTxt; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5177 = &GetHirelingText; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5178 = &GetHirelingEntryByNameId; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5179 = &GetHirelingEntryByClassId; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5180 = &GetHirelingEntry; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5181 = &GetHirelingDataTable; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5182 = &TXT_AllocTxt_npc; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5183 = &DATATBLS_UnloadNpcTxt; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5184 = &TXT_npc_GetLine; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5185 = &TXT_AllocTxt_monsounds; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5186 = &DATATBLS_UnloadMonSoundsTxt; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5187 = &TxtGetMonSoundsLine; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5188 = &MONSTERTBLS_GetMonSoundsTxtRecord; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5189 = &MONSTERTBLS_ParseMonStats2ComponentVariants; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5190 = &TXT_AllocTxt_monstats2; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5191 = &Unreferenced_00658440; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5192 = &MONSTERTBLS_CheckNestedMonsterTypes; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5193 = &TXT_AllocTxt_montype; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5194 = &DATATBLS_UnloadMonTypeTxt; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5195 = &TXT_AllocTxt_monprop; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5196 = &Unreferenced_006594d0; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5197 = &TXT_AllocTxt_monlvl; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5198 = &Unreferenced_00659970; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5199 = &DATATBLS_LinkerMonsterPreset; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5200 = &TXT_AllocTxt_monpreset; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5201 = &MONSTERTBLS_FreeMonPresetTxt; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5202 = &MONSTERTBLS_GetMonPresetRecord; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5203 = &MONSTERTBLS_MapSuperUniqueId; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5204 = &TXT_AllocTxt_sounds; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5205 = &TXT_FreeTxt_sounds; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5206 = &TXT_AllocTxt_monseq; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5207 = &DATATBLS_UnloadMonSeqTxt; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5208 = &GetMonsterSequenceTableByIndex; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5209 = &TXT_AllocTxt_MonEquip; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5210 = &Unreferenced_0065a170; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5211 = &MONSTERTBLS_UnloadMonsterTxts; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5212 = &TXT_AllocParsedTreasureClassDiffActChestABC; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5213 = &TXT_AllocItemDropData; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5214 = &TXT_AllocItemDropData_Thunk; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5215 = &TXT_AllocMonsterTables; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5128 = &TXT_MonStats_GetLine; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5129 = &FilterNameString; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5130 = &TXT_MonStats_GetMonStats2; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5131 = &TXT_MonStats_GetFlagsByBitOffset; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5132 = &TXT_MonStats_GetBaseId; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5133 = &MONSTERTBLS_AllocateTransformArrays; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5134 = &TXT_MonStats_MonStats2_GetFlagsByBitOffset; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5135 = &ValidateClassId; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5136 = &MONSTERTBLS_FreeTransformArrays; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5137 = &GetSomeMonsterStatFlag; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5138 = &MONSTERTBLS_GetUpgradeDataByMonStatsId; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5139 = &CheckMonStatId; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5140 = &MONSTERTBLS_ParseMonStatsField; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5141 = &TXT_AllocTxt_monstats; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5142 = &MONSTER_CalculateLevelScaledStats; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5143 = &Unreferenced_00653d30; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5144 = &MONSTER_SetVelocityByIndex; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5145 = &DATATBLS_CompileUniqueTitleTxt; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5146 = &TXT_UnloadUniqueMonsterNameTables; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5147 = &Unreferenced_00653e50; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5148 = &MONSTER_GetRandomUniquePrefix_Unref_00653e90; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5149 = &MONSTER_GetRandomUniquePrefix; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5150 = &MONSTER_GetRandomUniqueSuffix; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5151 = &MONSTER_GetRandomUniqueAppelation; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5152 = &TC_ExtendTreasureClassSize; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5153 = &ResizeParsedTCEntries; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5154 = &AddOneParsedTCEntry; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5155 = &AdjustRarities; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5156 = &TC_GenerateAutoItemTypeTreasureClasses; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5157 = &Unreferenced_006543c0; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5158 = &TC_ExtractNextIntModifier; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5159 = &TC_ParseTreasureClassEntry; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5160 = &TXT_AllocTxt_TreasureClassEx; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5161 = &FreeParsedTC; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5162 = &TC_LookupTreasureClassByName; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5163 = &TC_GetParsedTreasureClassByLevel; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5164 = &DATATBLS_GetChestTreasureClass; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5165 = &MONSTERTBLS_Unused_HaltLine1710; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5166 = &DATATBLS_LoadMonItemPercentTxt; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5167 = &DATATBLS_UnloadMonItemPercentTxt; }
+namespace D2Common::DATATBLS::ItemTbls { constexpr auto d2lua_ov_5168 = &DATATBLS_GetMonItemPercentDataTables; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5169 = &DATATBLS_GetMonItemPercentTxtRecord; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5170 = &TXT_AllocTxt_monumod; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5171 = &Unreferenced_006552a0; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5172 = &TXT_AllocTxt_superuniques; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5173 = &Unreferenced_006556a0; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5174 = &TXT_SuperUniques_GetLine; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5175 = &MONSTERTBLS_GetSuperUniquesTxtCount; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5176 = &TXT_AllocTxt_hireling; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5177 = &MONSTERTBLS_FreeHirelingTxt; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5178 = &GetHirelingText; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5179 = &GetHirelingEntryByNameId; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5180 = &GetHirelingEntryByClassId; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5181 = &GetHirelingEntry; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5182 = &GetHirelingDataTable; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5183 = &TXT_AllocTxt_npc; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5184 = &DATATBLS_UnloadNpcTxt; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5185 = &TXT_npc_GetLine; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5186 = &TXT_AllocTxt_monsounds; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5187 = &DATATBLS_UnloadMonSoundsTxt; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5188 = &TxtGetMonSoundsLine; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5189 = &MONSTERTBLS_GetMonSoundsTxtRecord; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5190 = &MONSTERTBLS_ParseMonStats2ComponentVariants; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5191 = &TXT_AllocTxt_monstats2; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5192 = &Unreferenced_00658440; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5193 = &MONSTERTBLS_CheckNestedMonsterTypes; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5194 = &TXT_AllocTxt_montype; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5195 = &DATATBLS_UnloadMonTypeTxt; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5196 = &TXT_AllocTxt_monprop; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5197 = &Unreferenced_006594d0; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5198 = &TXT_AllocTxt_monlvl; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5199 = &Unreferenced_00659970; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5200 = &DATATBLS_LinkerMonsterPreset; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5201 = &TXT_AllocTxt_monpreset; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5202 = &MONSTERTBLS_FreeMonPresetTxt; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5203 = &MONSTERTBLS_GetMonPresetRecord; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5204 = &MONSTERTBLS_MapSuperUniqueId; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5205 = &TXT_AllocTxt_sounds; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5206 = &TXT_FreeTxt_sounds; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5207 = &TXT_AllocTxt_monseq; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5208 = &DATATBLS_UnloadMonSeqTxt; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5209 = &GetMonsterSequenceTableByIndex; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5210 = &TXT_AllocTxt_MonEquip; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5211 = &Unreferenced_0065a170; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5212 = &MONSTERTBLS_UnloadMonsterTxts; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5213 = &TXT_AllocParsedTreasureClassDiffActChestABC; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5214 = &TXT_AllocItemDropData; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5215 = &TXT_AllocItemDropData_Thunk; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_5216 = &TXT_AllocMonsterTables; }
 
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_MonStats_GetLine", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5127, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.FilterNameString", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5128, "vpp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_MonStats_GetMonStats2", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5129, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_MonStats_GetFlagsByBitOffset", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5130, "nnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_MonStats_GetBaseId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5131, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_AllocateTransformArrays", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5132, "vn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_MonStats_MonStats2_GetFlagsByBitOffset", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5133, "nnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.ValidateClassId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5134, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_FreeTransformArrays", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5135, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.GetSomeMonsterStatFlag", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5136, "nnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetUpgradeDataByMonStatsId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5137, "nnpp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.CheckMonStatId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5138, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_ParseMonStatsField", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5139, "vppnnnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monstats", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5140, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTER_CalculateLevelScaledStats", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5141, "nnnnnnp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.Unreferenced_00653d30", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5142, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTER_SetVelocityByIndex", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5143, "vnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_CompileUniqueTitleTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5144, "vppn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_UnloadUniqueMonsterNameTables", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5145, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.Unreferenced_00653e50", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5146, "pwn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTER_GetRandomUniquePrefix_Unref_00653e90", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5147, "pw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTER_GetRandomUniquePrefix", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5148, "pw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTER_GetRandomUniqueSuffix", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5149, "pw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTER_GetRandomUniqueAppelation", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5150, "pw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TC_ExtendTreasureClassSize", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5151, "pp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.ResizeParsedTCEntries", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5152, "vpn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.AddOneParsedTCEntry", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5153, "pp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.AdjustRarities", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5154, "vppnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TC_GenerateAutoItemTypeTreasureClasses", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5155, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.Unreferenced_006543c0", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5156, "pp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TC_ExtractNextIntModifier", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5157, "npn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TC_ParseTreasureClassEntry", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5158, "npnp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_TreasureClassEx", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5159, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.FreeParsedTC", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5160, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TC_LookupTreasureClassByName", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5161, "pp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TC_GetParsedTreasureClassByLevel", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5162, "pnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_GetChestTreasureClass", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5163, "pnnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_Unused_HaltLine1710", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5164, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_LoadMonItemPercentTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5165, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadMonItemPercentTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5166, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_GetMonItemPercentDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5167, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_GetMonItemPercentTxtRecord", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5168, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monumod", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5169, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.Unreferenced_006552a0", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5170, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_superuniques", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5171, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.Unreferenced_006556a0", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5172, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_SuperUniques_GetLine", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5173, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetSuperUniquesTxtCount", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5174, "n");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_hireling", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5175, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_FreeHirelingTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5176, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.GetHirelingText", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5177, "pnnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.GetHirelingEntryByNameId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5178, "pnnp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.GetHirelingEntryByClassId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5179, "pnnp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.GetHirelingEntry", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5180, "pnnnp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.GetHirelingDataTable", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5181, "pnnnp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_npc", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5182, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadNpcTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5183, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_npc_GetLine", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5184, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monsounds", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5185, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadMonSoundsTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5186, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TxtGetMonSoundsLine", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5187, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetMonSoundsTxtRecord", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5188, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_ParseMonStats2ComponentVariants", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5189, "vppnnnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monstats2", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5190, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.Unreferenced_00658440", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5191, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_CheckNestedMonsterTypes", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5192, "nnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_montype", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5193, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadMonTypeTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5194, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monprop", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5195, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.Unreferenced_006594d0", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5196, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monlvl", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5197, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.Unreferenced_00659970", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5198, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_LinkerMonsterPreset", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5199, "vppnnnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monpreset", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5200, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_FreeMonPresetTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5201, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetMonPresetRecord", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5202, "pnp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_MapSuperUniqueId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5203, "nnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_sounds", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5204, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_FreeTxt_sounds", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5205, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monseq", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5206, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadMonSeqTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5207, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.GetMonsterSequenceTableByIndex", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5208, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_MonEquip", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5209, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.Unreferenced_0065a170", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5210, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_UnloadMonsterTxts", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5211, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocParsedTreasureClassDiffActChestABC", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5212, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocItemDropData", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5213, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocItemDropData_Thunk", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5214, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocMonsterTables", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5215, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_MonStats_GetLine", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5128, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.FilterNameString", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5129, "vpp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_MonStats_GetMonStats2", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5130, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_MonStats_GetFlagsByBitOffset", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5131, "nnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_MonStats_GetBaseId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5132, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_AllocateTransformArrays", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5133, "vn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_MonStats_MonStats2_GetFlagsByBitOffset", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5134, "nnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.ValidateClassId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5135, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_FreeTransformArrays", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5136, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.GetSomeMonsterStatFlag", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5137, "nnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetUpgradeDataByMonStatsId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5138, "nnpp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.CheckMonStatId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5139, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_ParseMonStatsField", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5140, "vppnnnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monstats", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5141, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTER_CalculateLevelScaledStats", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5142, "nnnnnnp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.Unreferenced_00653d30", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5143, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTER_SetVelocityByIndex", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5144, "vnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_CompileUniqueTitleTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5145, "vppn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_UnloadUniqueMonsterNameTables", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5146, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.Unreferenced_00653e50", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5147, "pwn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTER_GetRandomUniquePrefix_Unref_00653e90", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5148, "pw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTER_GetRandomUniquePrefix", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5149, "pw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTER_GetRandomUniqueSuffix", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5150, "pw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTER_GetRandomUniqueAppelation", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5151, "pw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TC_ExtendTreasureClassSize", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5152, "pp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.ResizeParsedTCEntries", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5153, "vpn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.AddOneParsedTCEntry", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5154, "pp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.AdjustRarities", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5155, "vppnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TC_GenerateAutoItemTypeTreasureClasses", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5156, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.Unreferenced_006543c0", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5157, "pp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TC_ExtractNextIntModifier", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5158, "npn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TC_ParseTreasureClassEntry", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5159, "npnp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_TreasureClassEx", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5160, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.FreeParsedTC", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5161, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TC_LookupTreasureClassByName", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5162, "pp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TC_GetParsedTreasureClassByLevel", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5163, "pnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_GetChestTreasureClass", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5164, "pnnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_Unused_HaltLine1710", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5165, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_LoadMonItemPercentTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5166, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadMonItemPercentTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5167, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemTbls.DATATBLS_GetMonItemPercentDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5168, "p");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_GetMonItemPercentTxtRecord", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5169, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monumod", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5170, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.Unreferenced_006552a0", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5171, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_superuniques", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5172, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.Unreferenced_006556a0", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5173, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_SuperUniques_GetLine", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5174, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetSuperUniquesTxtCount", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5175, "n");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_hireling", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5176, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_FreeHirelingTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5177, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.GetHirelingText", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5178, "pnnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.GetHirelingEntryByNameId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5179, "pnnp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.GetHirelingEntryByClassId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5180, "pnnp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.GetHirelingEntry", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5181, "pnnnp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.GetHirelingDataTable", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5182, "pnnnp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_npc", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5183, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadNpcTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5184, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_npc_GetLine", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5185, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monsounds", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5186, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadMonSoundsTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5187, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TxtGetMonSoundsLine", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5188, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetMonSoundsTxtRecord", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5189, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_ParseMonStats2ComponentVariants", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5190, "vppnnnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monstats2", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5191, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.Unreferenced_00658440", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5192, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_CheckNestedMonsterTypes", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5193, "nnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_montype", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5194, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadMonTypeTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5195, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monprop", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5196, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.Unreferenced_006594d0", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5197, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monlvl", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5198, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.Unreferenced_00659970", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5199, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_LinkerMonsterPreset", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5200, "vppnnnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monpreset", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5201, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_FreeMonPresetTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5202, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetMonPresetRecord", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5203, "pnp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_MapSuperUniqueId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5204, "nnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_sounds", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5205, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_FreeTxt_sounds", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5206, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monseq", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5207, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadMonSeqTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5208, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.GetMonsterSequenceTableByIndex", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5209, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_MonEquip", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5210, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.Unreferenced_0065a170", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5211, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_UnloadMonsterTxts", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5212, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocParsedTreasureClassDiffActChestABC", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5213, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocItemDropData", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5214, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocItemDropData_Thunk", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5215, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocMonsterTables", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5216, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5127, "D2Common.DATATBLS.MonsterTbls.TXT_MonStats_GetLine", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5127, 6, "pn", "D2MonStatsTxt"),
-    D2LUA_OV(5128, "D2Common.DATATBLS.MonsterTbls.FilterNameString", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5128, 6, "vpp", "char|char"),
-    D2LUA_OV(5129, "D2Common.DATATBLS.MonsterTbls.TXT_MonStats_GetMonStats2", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5129, 6, "pn", "D2MonStats2Txt"),
-    D2LUA_OV(5130, "D2Common.DATATBLS.MonsterTbls.TXT_MonStats_GetFlagsByBitOffset", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5130, 6, "nnn", ""),
-    D2LUA_OV(5131, "D2Common.DATATBLS.MonsterTbls.TXT_MonStats_GetBaseId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5131, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(5132, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_AllocateTransformArrays", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5132, 6, "vn", ""),
-    D2LUA_OV(5133, "D2Common.DATATBLS.MonsterTbls.TXT_MonStats_MonStats2_GetFlagsByBitOffset", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5133, 6, "nnn", ""),
-    D2LUA_OV(5134, "D2Common.DATATBLS.MonsterTbls.ValidateClassId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5134, 6, "nn", ""),
-    D2LUA_OV(5135, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_FreeTransformArrays", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5135, 6, "v", ""),
-    D2LUA_OV(5136, "D2Common.DATATBLS.MonsterTbls.GetSomeMonsterStatFlag", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5136, 6, "nnn", ""),
-    D2LUA_OV(5137, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetUpgradeDataByMonStatsId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5137, 6, "nnpp", "uint32_t|int32_t"),
-    D2LUA_OV(5138, "D2Common.DATATBLS.MonsterTbls.CheckMonStatId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5138, 6, "nn", ""),
-    D2LUA_OV(5139, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_ParseMonStatsField", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5139, 6, "vppnnnn", "char|char"),
-    D2LUA_OV(5140, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monstats", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5140, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5141, "D2Common.DATATBLS.MonsterTbls.MONSTER_CalculateLevelScaledStats", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5141, 6, "nnnnnnp", "D2MonStatsInitStrc"),
-    D2LUA_OV(5142, "D2Common.DATATBLS.MonsterTbls.Unreferenced_00653d30", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5142, 6, "v", ""),
-    D2LUA_OV(5143, "D2Common.DATATBLS.MonsterTbls.MONSTER_SetVelocityByIndex", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5143, 6, "vnn", ""),
-    D2LUA_OV(5144, "D2Common.DATATBLS.MonsterTbls.DATATBLS_CompileUniqueTitleTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5144, 6, "vppn", "D2PoolManagerStrc|char"),
-    D2LUA_OV(5145, "D2Common.DATATBLS.MonsterTbls.TXT_UnloadUniqueMonsterNameTables", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5145, 6, "v", ""),
-    D2LUA_OV(5146, "D2Common.DATATBLS.MonsterTbls.Unreferenced_00653e50", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5146, 6, "pwn", "uint16_t|D2UnitStrc"),
-    D2LUA_OV(5147, "D2Common.DATATBLS.MonsterTbls.MONSTER_GetRandomUniquePrefix_Unref_00653e90", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5147, 6, "pw", "uint16_t|D2UnitStrc"),
-    D2LUA_OV(5148, "D2Common.DATATBLS.MonsterTbls.MONSTER_GetRandomUniquePrefix", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5148, 6, "pw", "uint16_t|D2UnitStrc"),
-    D2LUA_OV(5149, "D2Common.DATATBLS.MonsterTbls.MONSTER_GetRandomUniqueSuffix", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5149, 6, "pw", "uint16_t|D2UnitStrc"),
-    D2LUA_OV(5150, "D2Common.DATATBLS.MonsterTbls.MONSTER_GetRandomUniqueAppelation", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5150, 6, "pw", "uint16_t|D2UnitStrc"),
-    D2LUA_OV(5151, "D2Common.DATATBLS.MonsterTbls.TC_ExtendTreasureClassSize", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5151, 6, "pp", "D2ParsedTreasureClassStrc|char"),
-    D2LUA_OV(5152, "D2Common.DATATBLS.MonsterTbls.ResizeParsedTCEntries", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5152, 6, "vpn", "D2ParsedTreasureClassStrc"),
-    D2LUA_OV(5153, "D2Common.DATATBLS.MonsterTbls.AddOneParsedTCEntry", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5153, 6, "pp", "D2ParsedTreasureClassEntriesStrc|D2ParsedTreasureClassStrc"),
-    D2LUA_OV(5154, "D2Common.DATATBLS.MonsterTbls.AdjustRarities", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5154, 6, "vppnn", "D2ParsedTreasureClassStrc|D2ParsedTreasureClassEntriesStrc"),
-    D2LUA_OV(5155, "D2Common.DATATBLS.MonsterTbls.TC_GenerateAutoItemTypeTreasureClasses", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5155, 6, "v", ""),
-    D2LUA_OV(5156, "D2Common.DATATBLS.MonsterTbls.Unreferenced_006543c0", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5156, 6, "pp", "char|char"),
-    D2LUA_OV(5157, "D2Common.DATATBLS.MonsterTbls.TC_ExtractNextIntModifier", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5157, 6, "npn", "char"),
-    D2LUA_OV(5158, "D2Common.DATATBLS.MonsterTbls.TC_ParseTreasureClassEntry", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5158, 6, "npnp", "D2ParsedTreasureClassStrc|char"),
-    D2LUA_OV(5159, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_TreasureClassEx", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5159, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5160, "D2Common.DATATBLS.MonsterTbls.FreeParsedTC", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5160, 6, "v", ""),
-    D2LUA_OV(5161, "D2Common.DATATBLS.MonsterTbls.TC_LookupTreasureClassByName", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5161, 6, "pp", "D2ParsedTreasureClassStrc|char"),
-    D2LUA_OV(5162, "D2Common.DATATBLS.MonsterTbls.TC_GetParsedTreasureClassByLevel", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5162, 6, "pnn", "D2ParsedTreasureClassStrc"),
-    D2LUA_OV(5163, "D2Common.DATATBLS.MonsterTbls.DATATBLS_GetChestTreasureClass", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5163, 6, "pnnn", "D2ParsedTreasureClassStrc"),
-    D2LUA_OV(5164, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_Unused_HaltLine1710", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5164, 6, "v", ""),
-    D2LUA_OV(5165, "D2Common.DATATBLS.MonsterTbls.DATATBLS_LoadMonItemPercentTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5165, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5166, "D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadMonItemPercentTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5166, 6, "v", ""),
-    D2LUA_OV(5167, "D2Common.DATATBLS.ItemTbls.DATATBLS_GetMonItemPercentDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5167, 6, "p", "void"),
-    D2LUA_OV(5168, "D2Common.DATATBLS.MonsterTbls.DATATBLS_GetMonItemPercentTxtRecord", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5168, 6, "pn", "D2MonItemPercentTxt"),
-    D2LUA_OV(5169, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monumod", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5169, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5170, "D2Common.DATATBLS.MonsterTbls.Unreferenced_006552a0", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5170, 6, "v", ""),
-    D2LUA_OV(5171, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_superuniques", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5171, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5172, "D2Common.DATATBLS.MonsterTbls.Unreferenced_006556a0", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5172, 6, "v", ""),
-    D2LUA_OV(5173, "D2Common.DATATBLS.MonsterTbls.TXT_SuperUniques_GetLine", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5173, 6, "pn", "D2SuperUniquesTxt"),
-    D2LUA_OV(5174, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetSuperUniquesTxtCount", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5174, 6, "n", ""),
-    D2LUA_OV(5175, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_hireling", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5175, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5176, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_FreeHirelingTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5176, 6, "v", ""),
-    D2LUA_OV(5177, "D2Common.DATATBLS.MonsterTbls.GetHirelingText", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5177, 6, "pnnn", "D2HirelingTxt"),
-    D2LUA_OV(5178, "D2Common.DATATBLS.MonsterTbls.GetHirelingEntryByNameId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5178, 6, "pnnp", "D2HirelingTxt|D2HirelingTxt"),
-    D2LUA_OV(5179, "D2Common.DATATBLS.MonsterTbls.GetHirelingEntryByClassId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5179, 6, "pnnp", "D2HirelingTxt|D2HirelingTxt"),
-    D2LUA_OV(5180, "D2Common.DATATBLS.MonsterTbls.GetHirelingEntry", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5180, 6, "pnnnp", "D2HirelingTxt|D2HirelingTxt"),
-    D2LUA_OV(5181, "D2Common.DATATBLS.MonsterTbls.GetHirelingDataTable", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5181, 6, "pnnnp", "D2HirelingTxt|D2HirelingTxt"),
-    D2LUA_OV(5182, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_npc", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5182, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5183, "D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadNpcTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5183, 6, "v", ""),
-    D2LUA_OV(5184, "D2Common.DATATBLS.MonsterTbls.TXT_npc_GetLine", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5184, 6, "pn", "D2NpcTxt"),
-    D2LUA_OV(5185, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monsounds", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5185, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5186, "D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadMonSoundsTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5186, 6, "v", ""),
-    D2LUA_OV(5187, "D2Common.DATATBLS.MonsterTbls.TxtGetMonSoundsLine", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5187, 6, "pn", "D2MonSoundsTxt"),
-    D2LUA_OV(5188, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetMonSoundsTxtRecord", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5188, 6, "pn", "D2MonSoundsTxt"),
-    D2LUA_OV(5189, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_ParseMonStats2ComponentVariants", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5189, 6, "vppnnnn", "char|char"),
-    D2LUA_OV(5190, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monstats2", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5190, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5191, "D2Common.DATATBLS.MonsterTbls.Unreferenced_00658440", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5191, 6, "v", ""),
-    D2LUA_OV(5192, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_CheckNestedMonsterTypes", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5192, 6, "nnn", ""),
-    D2LUA_OV(5193, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_montype", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5193, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5194, "D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadMonTypeTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5194, 6, "v", ""),
-    D2LUA_OV(5195, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monprop", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5195, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5196, "D2Common.DATATBLS.MonsterTbls.Unreferenced_006594d0", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5196, 6, "v", ""),
-    D2LUA_OV(5197, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monlvl", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5197, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5198, "D2Common.DATATBLS.MonsterTbls.Unreferenced_00659970", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5198, 6, "v", ""),
-    D2LUA_OV(5199, "D2Common.DATATBLS.MonsterTbls.DATATBLS_LinkerMonsterPreset", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5199, 6, "vppnnnn", "char|char"),
-    D2LUA_OV(5200, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monpreset", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5200, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5201, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_FreeMonPresetTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5201, 6, "v", ""),
-    D2LUA_OV(5202, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetMonPresetRecord", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5202, 6, "pnp", "D2MonPresetTxt|int"),
-    D2LUA_OV(5203, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_MapSuperUniqueId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5203, 6, "nnn", ""),
-    D2LUA_OV(5204, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_sounds", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5204, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5205, "D2Common.DATATBLS.MonsterTbls.TXT_FreeTxt_sounds", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5205, 6, "v", ""),
-    D2LUA_OV(5206, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monseq", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5206, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5207, "D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadMonSeqTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5207, 6, "v", ""),
-    D2LUA_OV(5208, "D2Common.DATATBLS.MonsterTbls.GetMonsterSequenceTableByIndex", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5208, 6, "pn", "D2MonSeqMonsterTbls"),
-    D2LUA_OV(5209, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_MonEquip", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5209, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5210, "D2Common.DATATBLS.MonsterTbls.Unreferenced_0065a170", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5210, 6, "v", ""),
-    D2LUA_OV(5211, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_UnloadMonsterTxts", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5211, 6, "v", ""),
-    D2LUA_OV(5212, "D2Common.DATATBLS.MonsterTbls.TXT_AllocParsedTreasureClassDiffActChestABC", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5212, 6, "v", ""),
-    D2LUA_OV(5213, "D2Common.DATATBLS.MonsterTbls.TXT_AllocItemDropData", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5213, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5214, "D2Common.DATATBLS.MonsterTbls.TXT_AllocItemDropData_Thunk", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5214, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5215, "D2Common.DATATBLS.MonsterTbls.TXT_AllocMonsterTables", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5215, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5128, "D2Common.DATATBLS.MonsterTbls.TXT_MonStats_GetLine", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5128, 6, "pn", "D2MonStatsTxt"),
+    D2LUA_OV(5129, "D2Common.DATATBLS.MonsterTbls.FilterNameString", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5129, 6, "vpp", "char|char"),
+    D2LUA_OV(5130, "D2Common.DATATBLS.MonsterTbls.TXT_MonStats_GetMonStats2", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5130, 6, "pn", "D2MonStats2Txt"),
+    D2LUA_OV(5131, "D2Common.DATATBLS.MonsterTbls.TXT_MonStats_GetFlagsByBitOffset", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5131, 6, "nnn", ""),
+    D2LUA_OV(5132, "D2Common.DATATBLS.MonsterTbls.TXT_MonStats_GetBaseId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5132, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(5133, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_AllocateTransformArrays", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5133, 6, "vn", ""),
+    D2LUA_OV(5134, "D2Common.DATATBLS.MonsterTbls.TXT_MonStats_MonStats2_GetFlagsByBitOffset", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5134, 6, "nnn", ""),
+    D2LUA_OV(5135, "D2Common.DATATBLS.MonsterTbls.ValidateClassId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5135, 6, "nn", ""),
+    D2LUA_OV(5136, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_FreeTransformArrays", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5136, 6, "v", ""),
+    D2LUA_OV(5137, "D2Common.DATATBLS.MonsterTbls.GetSomeMonsterStatFlag", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5137, 6, "nnn", ""),
+    D2LUA_OV(5138, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetUpgradeDataByMonStatsId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5138, 6, "nnpp", "uint32_t|int32_t"),
+    D2LUA_OV(5139, "D2Common.DATATBLS.MonsterTbls.CheckMonStatId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5139, 6, "nn", ""),
+    D2LUA_OV(5140, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_ParseMonStatsField", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5140, 6, "vppnnnn", "char|char"),
+    D2LUA_OV(5141, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monstats", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5141, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5142, "D2Common.DATATBLS.MonsterTbls.MONSTER_CalculateLevelScaledStats", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5142, 6, "nnnnnnp", "D2MonStatsInitStrc"),
+    D2LUA_OV(5143, "D2Common.DATATBLS.MonsterTbls.Unreferenced_00653d30", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5143, 6, "v", ""),
+    D2LUA_OV(5144, "D2Common.DATATBLS.MonsterTbls.MONSTER_SetVelocityByIndex", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5144, 6, "vnn", ""),
+    D2LUA_OV(5145, "D2Common.DATATBLS.MonsterTbls.DATATBLS_CompileUniqueTitleTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5145, 6, "vppn", "D2PoolManagerStrc|char"),
+    D2LUA_OV(5146, "D2Common.DATATBLS.MonsterTbls.TXT_UnloadUniqueMonsterNameTables", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5146, 6, "v", ""),
+    D2LUA_OV(5147, "D2Common.DATATBLS.MonsterTbls.Unreferenced_00653e50", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5147, 6, "pwn", "uint16_t|D2UnitStrc"),
+    D2LUA_OV(5148, "D2Common.DATATBLS.MonsterTbls.MONSTER_GetRandomUniquePrefix_Unref_00653e90", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5148, 6, "pw", "uint16_t|D2UnitStrc"),
+    D2LUA_OV(5149, "D2Common.DATATBLS.MonsterTbls.MONSTER_GetRandomUniquePrefix", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5149, 6, "pw", "uint16_t|D2UnitStrc"),
+    D2LUA_OV(5150, "D2Common.DATATBLS.MonsterTbls.MONSTER_GetRandomUniqueSuffix", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5150, 6, "pw", "uint16_t|D2UnitStrc"),
+    D2LUA_OV(5151, "D2Common.DATATBLS.MonsterTbls.MONSTER_GetRandomUniqueAppelation", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5151, 6, "pw", "uint16_t|D2UnitStrc"),
+    D2LUA_OV(5152, "D2Common.DATATBLS.MonsterTbls.TC_ExtendTreasureClassSize", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5152, 6, "pp", "D2ParsedTreasureClassStrc|char"),
+    D2LUA_OV(5153, "D2Common.DATATBLS.MonsterTbls.ResizeParsedTCEntries", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5153, 6, "vpn", "D2ParsedTreasureClassStrc"),
+    D2LUA_OV(5154, "D2Common.DATATBLS.MonsterTbls.AddOneParsedTCEntry", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5154, 6, "pp", "D2ParsedTreasureClassEntriesStrc|D2ParsedTreasureClassStrc"),
+    D2LUA_OV(5155, "D2Common.DATATBLS.MonsterTbls.AdjustRarities", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5155, 6, "vppnn", "D2ParsedTreasureClassStrc|D2ParsedTreasureClassEntriesStrc"),
+    D2LUA_OV(5156, "D2Common.DATATBLS.MonsterTbls.TC_GenerateAutoItemTypeTreasureClasses", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5156, 6, "v", ""),
+    D2LUA_OV(5157, "D2Common.DATATBLS.MonsterTbls.Unreferenced_006543c0", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5157, 6, "pp", "char|char"),
+    D2LUA_OV(5158, "D2Common.DATATBLS.MonsterTbls.TC_ExtractNextIntModifier", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5158, 6, "npn", "char"),
+    D2LUA_OV(5159, "D2Common.DATATBLS.MonsterTbls.TC_ParseTreasureClassEntry", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5159, 6, "npnp", "D2ParsedTreasureClassStrc|char"),
+    D2LUA_OV(5160, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_TreasureClassEx", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5160, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5161, "D2Common.DATATBLS.MonsterTbls.FreeParsedTC", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5161, 6, "v", ""),
+    D2LUA_OV(5162, "D2Common.DATATBLS.MonsterTbls.TC_LookupTreasureClassByName", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5162, 6, "pp", "D2ParsedTreasureClassStrc|char"),
+    D2LUA_OV(5163, "D2Common.DATATBLS.MonsterTbls.TC_GetParsedTreasureClassByLevel", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5163, 6, "pnn", "D2ParsedTreasureClassStrc"),
+    D2LUA_OV(5164, "D2Common.DATATBLS.MonsterTbls.DATATBLS_GetChestTreasureClass", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5164, 6, "pnnn", "D2ParsedTreasureClassStrc"),
+    D2LUA_OV(5165, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_Unused_HaltLine1710", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5165, 6, "v", ""),
+    D2LUA_OV(5166, "D2Common.DATATBLS.MonsterTbls.DATATBLS_LoadMonItemPercentTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5166, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5167, "D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadMonItemPercentTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5167, 6, "v", ""),
+    D2LUA_OV(5168, "D2Common.DATATBLS.ItemTbls.DATATBLS_GetMonItemPercentDataTables", ::D2Common::DATATBLS::ItemTbls::d2lua_ov_5168, 6, "p", "void"),
+    D2LUA_OV(5169, "D2Common.DATATBLS.MonsterTbls.DATATBLS_GetMonItemPercentTxtRecord", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5169, 6, "pn", "D2MonItemPercentTxt"),
+    D2LUA_OV(5170, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monumod", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5170, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5171, "D2Common.DATATBLS.MonsterTbls.Unreferenced_006552a0", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5171, 6, "v", ""),
+    D2LUA_OV(5172, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_superuniques", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5172, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5173, "D2Common.DATATBLS.MonsterTbls.Unreferenced_006556a0", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5173, 6, "v", ""),
+    D2LUA_OV(5174, "D2Common.DATATBLS.MonsterTbls.TXT_SuperUniques_GetLine", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5174, 6, "pn", "D2SuperUniquesTxt"),
+    D2LUA_OV(5175, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetSuperUniquesTxtCount", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5175, 6, "n", ""),
+    D2LUA_OV(5176, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_hireling", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5176, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5177, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_FreeHirelingTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5177, 6, "v", ""),
+    D2LUA_OV(5178, "D2Common.DATATBLS.MonsterTbls.GetHirelingText", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5178, 6, "pnnn", "D2HirelingTxt"),
+    D2LUA_OV(5179, "D2Common.DATATBLS.MonsterTbls.GetHirelingEntryByNameId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5179, 6, "pnnp", "D2HirelingTxt|D2HirelingTxt"),
+    D2LUA_OV(5180, "D2Common.DATATBLS.MonsterTbls.GetHirelingEntryByClassId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5180, 6, "pnnp", "D2HirelingTxt|D2HirelingTxt"),
+    D2LUA_OV(5181, "D2Common.DATATBLS.MonsterTbls.GetHirelingEntry", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5181, 6, "pnnnp", "D2HirelingTxt|D2HirelingTxt"),
+    D2LUA_OV(5182, "D2Common.DATATBLS.MonsterTbls.GetHirelingDataTable", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5182, 6, "pnnnp", "D2HirelingTxt|D2HirelingTxt"),
+    D2LUA_OV(5183, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_npc", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5183, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5184, "D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadNpcTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5184, 6, "v", ""),
+    D2LUA_OV(5185, "D2Common.DATATBLS.MonsterTbls.TXT_npc_GetLine", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5185, 6, "pn", "D2NpcTxt"),
+    D2LUA_OV(5186, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monsounds", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5186, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5187, "D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadMonSoundsTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5187, 6, "v", ""),
+    D2LUA_OV(5188, "D2Common.DATATBLS.MonsterTbls.TxtGetMonSoundsLine", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5188, 6, "pn", "D2MonSoundsTxt"),
+    D2LUA_OV(5189, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetMonSoundsTxtRecord", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5189, 6, "pn", "D2MonSoundsTxt"),
+    D2LUA_OV(5190, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_ParseMonStats2ComponentVariants", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5190, 6, "vppnnnn", "char|char"),
+    D2LUA_OV(5191, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monstats2", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5191, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5192, "D2Common.DATATBLS.MonsterTbls.Unreferenced_00658440", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5192, 6, "v", ""),
+    D2LUA_OV(5193, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_CheckNestedMonsterTypes", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5193, 6, "nnn", ""),
+    D2LUA_OV(5194, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_montype", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5194, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5195, "D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadMonTypeTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5195, 6, "v", ""),
+    D2LUA_OV(5196, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monprop", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5196, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5197, "D2Common.DATATBLS.MonsterTbls.Unreferenced_006594d0", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5197, 6, "v", ""),
+    D2LUA_OV(5198, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monlvl", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5198, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5199, "D2Common.DATATBLS.MonsterTbls.Unreferenced_00659970", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5199, 6, "v", ""),
+    D2LUA_OV(5200, "D2Common.DATATBLS.MonsterTbls.DATATBLS_LinkerMonsterPreset", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5200, 6, "vppnnnn", "char|char"),
+    D2LUA_OV(5201, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monpreset", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5201, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5202, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_FreeMonPresetTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5202, 6, "v", ""),
+    D2LUA_OV(5203, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetMonPresetRecord", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5203, 6, "pnp", "D2MonPresetTxt|int"),
+    D2LUA_OV(5204, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_MapSuperUniqueId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5204, 6, "nnn", ""),
+    D2LUA_OV(5205, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_sounds", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5205, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5206, "D2Common.DATATBLS.MonsterTbls.TXT_FreeTxt_sounds", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5206, 6, "v", ""),
+    D2LUA_OV(5207, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monseq", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5207, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5208, "D2Common.DATATBLS.MonsterTbls.DATATBLS_UnloadMonSeqTxt", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5208, 6, "v", ""),
+    D2LUA_OV(5209, "D2Common.DATATBLS.MonsterTbls.GetMonsterSequenceTableByIndex", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5209, 6, "pn", "D2MonSeqMonsterTbls"),
+    D2LUA_OV(5210, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_MonEquip", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5210, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5211, "D2Common.DATATBLS.MonsterTbls.Unreferenced_0065a170", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5211, 6, "v", ""),
+    D2LUA_OV(5212, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_UnloadMonsterTxts", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5212, 6, "v", ""),
+    D2LUA_OV(5213, "D2Common.DATATBLS.MonsterTbls.TXT_AllocParsedTreasureClassDiffActChestABC", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5213, 6, "v", ""),
+    D2LUA_OV(5214, "D2Common.DATATBLS.MonsterTbls.TXT_AllocItemDropData", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5214, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5215, "D2Common.DATATBLS.MonsterTbls.TXT_AllocItemDropData_Thunk", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5215, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5216, "D2Common.DATATBLS.MonsterTbls.TXT_AllocMonsterTables", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5216, 6, "vp", "D2PoolManagerStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_DataTbls_MonsterTbls = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

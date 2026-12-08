@@ -746,7 +746,14 @@ TSGrowableArray<TSExplicitList<::MappingEntryNode, -572662307>>* __fastcall Cons
     return pThis;
 }
 
-;
+// stpl-orphan: an out-of-line copy of MappingEntryNode's constructor (its TSHashObject links and key zeroed) that nothing calls
+::MappingEntryNode* __fastcall Constructor_Unref_006105f0(::MappingEntryNode* pThis) {
+    pThis->m_linktoslot.m_prevlink = 0;
+    pThis->m_linktoslot.m_next = 0;
+    pThis->m_linktofull.m_prevlink = 0;
+    pThis->m_linktofull.m_next = 0;
+    pThis->m_key.szString = 0;
+    return pThis;
 }
 
 template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Destructor() {

@@ -5218,6 +5218,7 @@ export interface NS_D2Common<T extends Tier> {
     readonly "Constructor_Unref_0060fe50": EngineFunction<(this: void, pThis: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
     readonly "Constructor_Unref_0060fe70": EngineFunction<(this: void, pThis: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
     readonly "Constructor_Unref_006100a0": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined) => P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined>;
+    readonly "Constructor_Unref_006105f0": EngineFunction<(this: void, pThis: P<T, "MappingEntryNode"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
     readonly "Constructor_Unreferenced": EngineFunction<(this: void, pThis: P<T, "HASHKEY_STRI"> | undefined, szKey: P<T, "char"> | undefined) => P<T, "HASHKEY_STRI"> | undefined>;
     readonly "CopyConstructor_Unref_0060f050": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pSource: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined) => void>;
     readonly "CopyConstructor_Unref_0060f4e0": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pSource: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => void>;
