@@ -2523,14 +2523,10 @@ void __stdcall INVENTORY_UpdatePrimaryWeapon(D2InventoryStrc * pInventory, D2Uni
 // 1.14d mac: 001695eb
 void __stdcall INVENTORY_SwapPrimaryWeaponOnRemoval(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
     D2UnitStrc* pOtherArmWeapon;
-    if (!(pInventory && (pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_ITEM)) {
+    if (!pInventory || !pUnit || pUnit->eUnitType != UNIT_ITEM || !ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Weapon)) {
       return;
     }
 
-    uint32_t bIsWeapon = ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Weapon);
-    if (!bIsWeapon) {
-      return;
-    }
     if (pInventory->nSignatureMagic == 0x1020304 && pUnit->eUnitType == UNIT_ITEM && pInventory->dwPrimaryWeaponGUID == GetGUIDInline(pUnit)) {
       pInventory->dwPrimaryWeaponGUID = -1;
     }
