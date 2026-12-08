@@ -8763,6 +8763,7 @@ export interface NS_D2Game_GAME_Server<T extends Tier> {
     readonly "SrvProcessAllGames": EngineFunction<(this: void, bLimitFrameSkip: number) => number>;
     readonly "StaticInit_Frames_TimeBetweenFrames": EngineFunction<(this: void) => void>;
     readonly "Unlock": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "Unreferenced_0044bde0": EngineFunction<(this: void, pObject: P<T, "uint32_t"> | undefined) => P<T, "void"> | undefined>;
     readonly "Unreferenced_0052bdd0": EngineFunction<(this: void, nUnused: number) => boolean>;
     readonly "Unreferenced_0052bde0": EngineFunction<(this: void, pCriticalSection: P<T, "LPCRITICAL_SECTION"> | undefined, nUnused: number) => void>;
     readonly "Unreferenced_0052bdf0": EngineFunction<(this: void, pCriticalSection: P<T, "LPCRITICAL_SECTION"> | undefined, nUnused: number) => void>;
