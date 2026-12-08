@@ -1373,6 +1373,7 @@ export interface NS_D2Client_Engine<T extends Tier> {
     readonly "Unreferenced_004607d0": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "Unreferenced_004607f0": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "Unreferenced_00460810": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
+    readonly "Unreferenced_00480400": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "fpGameLoopFunction": EngineFunction<(this: void, dwUnused: number) => number>;
     readonly "fpRequiredUserAction": EngineFunction<(this: void) => number>;
 }
