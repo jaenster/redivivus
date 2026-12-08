@@ -867,7 +867,7 @@ static D2DrlgPathNodeStrc * DRLGPATH_PopBestNodeFromOpenList(D2DrlgPathSearchCtx
 }
 
 // Propagates improved path costs through the A* node graph. When a shorter path is found to a node, updates its g-cost and recursively updates all 8 directional neighbors that could benefit from the shorter path.
-static void DRLGPATH_PropagateNodeCosts(D2DrlgPathNodeStrc * pStartNode, D2DrlgPathSearchCtxStrc * pSearchCtx) {
+static void DRLGPATH_PropagateNodeCosts(D2DrlgPathSearchCtxStrc * pSearchCtx, D2DrlgPathNodeStrc * pStartNode) {
     pSearchCtx->apPropagateQueue[pSearchCtx->nPropagateCount] = pStartNode;
     pSearchCtx->nPropagateCount++;
     while (pSearchCtx->nPropagateCount) {
@@ -970,7 +970,7 @@ static BOOL __stdcall DRLGPATH_TryExpandNeighborNode(D2DrlgPathSearchCtxStrc * n
         pNode->nFCost = pNode->nHCost + nEdgeCost;
         pNode->pParent = pParentNode;
         pNode->nGCost = nEdgeCost;
-        DRLGPATH_PropagateNodeCosts(pNode, nOpenList);
+        DRLGPATH_PropagateNodeCosts(nOpenList, pNode);
       }
 
       return TRUE;

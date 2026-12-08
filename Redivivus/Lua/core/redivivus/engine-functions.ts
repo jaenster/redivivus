@@ -6425,7 +6425,7 @@ export interface NS_D2Common_Drlg_Path<T extends Tier> {
     readonly "DRLGPATH_IsPositionInBounds": EngineFunction<(this: void, pThis: P<T, "D2DrlgAStarContextStrc"> | undefined, nPackedPos: number) => number>;
     readonly "DRLGPATH_NormalizeFixedPointPair": EngineFunction<(this: void, pnStepX: P<T, "int"> | undefined, pnStepY: P<T, "int"> | undefined) => void>;
     readonly "DRLGPATH_PopBestNodeFromOpenList": EngineFunction<(this: void, pCtx: P<T, "D2DrlgPathSearchCtxStrc"> | undefined) => P<T, "D2DrlgPathNodeStrc"> | undefined>;
-    readonly "DRLGPATH_PropagateNodeCosts": EngineFunction<(this: void, pStartNode: P<T, "D2DrlgPathNodeStrc"> | undefined, pSearchCtx: P<T, "D2DrlgPathSearchCtxStrc"> | undefined) => void>;
+    readonly "DRLGPATH_PropagateNodeCosts": EngineFunction<(this: void, pSearchCtx: P<T, "D2DrlgPathSearchCtxStrc"> | undefined, pStartNode: P<T, "D2DrlgPathNodeStrc"> | undefined) => void>;
     readonly "DRLGPATH_RaycastBresenhamLine": EngineFunction<(this: void, tStartCoord: { nX: number; nY: number }, pTargetPos: P<T, "D2PathPointStrc"> | undefined, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => number>;
     readonly "DRLGPATH_RaycastCollisionLine": EngineFunction<(this: void, pPathArg: P<T, "D2DynamicPathStrc"> | undefined, pVelocity: P<T, "POINT"> | undefined, tStartCoord: { nX: number; nY: number }, pDestination: P<T, "D2PathPointStrc"> | undefined) => number>;
     readonly "DRLGPATH_ScaleVelocityVector": EngineFunction<(this: void, nVelocityScale: number, pPoint: P<T, "POINT"> | undefined, nPackedSrc: number, nPackedDst: number) => void>;

@@ -6470,7 +6470,7 @@ export interface NS_D2Common_Drlg_Path<T extends Tier> {
     readonly "DRLGPATH_IsPositionInBounds": EngineFunction<(this: void, pThis: P<T, "D2DrlgAStarContextStrc"> | undefined, nPackedPos: number) => number>;
     readonly "DRLGPATH_NormalizeFixedPointPair": EngineFunction<(this: void, pnStepX: P<T, "int"> | undefined, pnStepY: P<T, "int"> | undefined) => void>;
     readonly "DRLGPATH_PopBestNodeFromOpenList": EngineFunction<(this: void, pCtx: P<T, "D2DrlgPathSearchCtxStrc"> | undefined) => P<T, "D2DrlgPathNodeStrc"> | undefined>;
-    readonly "DRLGPATH_PropagateNodeCosts": EngineFunction<(this: void, pStartNode: P<T, "D2DrlgPathNodeStrc"> | undefined, pSearchCtx: P<T, "D2DrlgPathSearchCtxStrc"> | undefined) => void>;
+    readonly "DRLGPATH_PropagateNodeCosts": EngineFunction<(this: void, pSearchCtx: P<T, "D2DrlgPathSearchCtxStrc"> | undefined, pStartNode: P<T, "D2DrlgPathNodeStrc"> | undefined) => void>;
     readonly "DRLGPATH_RaycastBresenhamLine": EngineFunction<(this: void, tStartCoord: {
         nX: number;
         nY: number;
