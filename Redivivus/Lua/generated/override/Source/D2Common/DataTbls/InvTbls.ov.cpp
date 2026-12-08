@@ -4,27 +4,27 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_4954 = &TXT_AllocTxt_inventory; }
-namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_4955 = &FreeInventoryTable; }
-namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_4956 = &TXT_Inventory_GetLine; }
-namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_4957 = &GetInvDimensions; }
-namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_4958 = &GetGridDimensions; }
-namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_4959 = &GetBodyDimensions; }
+namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_4955 = &TXT_AllocTxt_inventory; }
+namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_4956 = &FreeInventoryTable; }
+namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_4957 = &TXT_Inventory_GetLine; }
+namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_4958 = &GetInvDimensions; }
+namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_4959 = &GetGridDimensions; }
+namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_4960 = &GetBodyDimensions; }
 
-D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TXT_AllocTxt_inventory", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4954, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.FreeInventoryTable", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4955, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TXT_Inventory_GetLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4956, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.GetInvDimensions", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4957, "vnnp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.GetGridDimensions", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4958, "vnnp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.GetBodyDimensions", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4959, "vnnpn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TXT_AllocTxt_inventory", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4955, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.FreeInventoryTable", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4956, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TXT_Inventory_GetLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4957, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.GetInvDimensions", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4958, "vnnp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.GetGridDimensions", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4959, "vnnp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.GetBodyDimensions", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4960, "vnnpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4954, "D2Common.DATATBLS.TokTbls.TXT_AllocTxt_inventory", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4954, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(4955, "D2Common.DATATBLS.TokTbls.FreeInventoryTable", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4955, 6, "v", ""),
-    D2LUA_OV(4956, "D2Common.DATATBLS.TokTbls.TXT_Inventory_GetLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4956, 6, "pn", "D2InventoryTxt"),
-    D2LUA_OV(4957, "D2Common.DATATBLS.TokTbls.GetInvDimensions", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4957, 6, "vnnp", "D2InventoryScreenCoordinates"),
-    D2LUA_OV(4958, "D2Common.DATATBLS.TokTbls.GetGridDimensions", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4958, 6, "vnnp", "D2GridScreenCoordinates"),
-    D2LUA_OV(4959, "D2Common.DATATBLS.TokTbls.GetBodyDimensions", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4959, 6, "vnnpn", "D2InventoryEntryStrc"),
+    D2LUA_OV(4955, "D2Common.DATATBLS.TokTbls.TXT_AllocTxt_inventory", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4955, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4956, "D2Common.DATATBLS.TokTbls.FreeInventoryTable", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4956, 6, "v", ""),
+    D2LUA_OV(4957, "D2Common.DATATBLS.TokTbls.TXT_Inventory_GetLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4957, 6, "pn", "D2InventoryTxt"),
+    D2LUA_OV(4958, "D2Common.DATATBLS.TokTbls.GetInvDimensions", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4958, 6, "vnnp", "D2InventoryScreenCoordinates"),
+    D2LUA_OV(4959, "D2Common.DATATBLS.TokTbls.GetGridDimensions", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4959, 6, "vnnp", "D2GridScreenCoordinates"),
+    D2LUA_OV(4960, "D2Common.DATATBLS.TokTbls.GetBodyDimensions", ::D2Common::DATATBLS::TokTbls::d2lua_ov_4960, 6, "vnnpn", "D2InventoryEntryStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_DataTbls_InvTbls = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

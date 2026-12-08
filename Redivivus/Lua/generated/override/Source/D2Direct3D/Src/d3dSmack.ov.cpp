@@ -4,42 +4,42 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7317 = &RENDERER_D3D_InitSmackerVertexBuffer; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7318 = &RENDERER_D3D_CreateSmackerSurfaces; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7319 = &RENDERER_D3D_ReleaseSmackerBuffer; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7320 = &RENDERER_D3D_ReleaseSmackerSurfaces; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7321 = &CloseSmacker; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7322 = &RENDERER_D3D_ResetSmackerSurfaces; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7323 = &RENDERER_D3D_BlitSmackerFrame; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7324 = &RENDERER_D3D_CopySmackerRowWithAlpha; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7325 = &RENDERER_D3D_PresentSmackerFrame; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7326 = static_cast<void (__fastcall *)(char *, D2SmackerContextStrc *, int)>(&DecodeSmacker); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7327 = &PlayerSmacker; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7318 = &RENDERER_D3D_InitSmackerVertexBuffer; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7319 = &RENDERER_D3D_CreateSmackerSurfaces; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7320 = &RENDERER_D3D_ReleaseSmackerBuffer; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7321 = &RENDERER_D3D_ReleaseSmackerSurfaces; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7322 = &CloseSmacker; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7323 = &RENDERER_D3D_ResetSmackerSurfaces; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7324 = &RENDERER_D3D_BlitSmackerFrame; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7325 = &RENDERER_D3D_CopySmackerRowWithAlpha; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7326 = &RENDERER_D3D_PresentSmackerFrame; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7327 = static_cast<void (__fastcall *)(char *, D2SmackerContextStrc *, int)>(&DecodeSmacker); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7328 = &PlayerSmacker; }
 
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitSmackerVertexBuffer", ::D2Direct3D::Renderer::d2lua_ov_7317, "v");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_CreateSmackerSurfaces", ::D2Direct3D::Renderer::d2lua_ov_7318, "nn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ReleaseSmackerBuffer", ::D2Direct3D::Renderer::d2lua_ov_7319, "v");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ReleaseSmackerSurfaces", ::D2Direct3D::Renderer::d2lua_ov_7320, "v");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.CloseSmacker", ::D2Direct3D::Renderer::d2lua_ov_7321, "vp");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ResetSmackerSurfaces", ::D2Direct3D::Renderer::d2lua_ov_7322, "v");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_BlitSmackerFrame", ::D2Direct3D::Renderer::d2lua_ov_7323, "vpnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_CopySmackerRowWithAlpha", ::D2Direct3D::Renderer::d2lua_ov_7324, "vppn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_PresentSmackerFrame", ::D2Direct3D::Renderer::d2lua_ov_7325, "v");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DecodeSmacker", ::D2Direct3D::Renderer::d2lua_ov_7326, "vppn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.PlayerSmacker", ::D2Direct3D::Renderer::d2lua_ov_7327, "vp");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitSmackerVertexBuffer", ::D2Direct3D::Renderer::d2lua_ov_7318, "v");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_CreateSmackerSurfaces", ::D2Direct3D::Renderer::d2lua_ov_7319, "nn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ReleaseSmackerBuffer", ::D2Direct3D::Renderer::d2lua_ov_7320, "v");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ReleaseSmackerSurfaces", ::D2Direct3D::Renderer::d2lua_ov_7321, "v");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.CloseSmacker", ::D2Direct3D::Renderer::d2lua_ov_7322, "vp");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ResetSmackerSurfaces", ::D2Direct3D::Renderer::d2lua_ov_7323, "v");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_BlitSmackerFrame", ::D2Direct3D::Renderer::d2lua_ov_7324, "vpnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_CopySmackerRowWithAlpha", ::D2Direct3D::Renderer::d2lua_ov_7325, "vppn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_PresentSmackerFrame", ::D2Direct3D::Renderer::d2lua_ov_7326, "v");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DecodeSmacker", ::D2Direct3D::Renderer::d2lua_ov_7327, "vppn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.PlayerSmacker", ::D2Direct3D::Renderer::d2lua_ov_7328, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7317, "D2Direct3D.Renderer.RENDERER_D3D_InitSmackerVertexBuffer", ::D2Direct3D::Renderer::d2lua_ov_7317, 4, "v", ""),
-    D2LUA_OV(7318, "D2Direct3D.Renderer.RENDERER_D3D_CreateSmackerSurfaces", ::D2Direct3D::Renderer::d2lua_ov_7318, 4, "nn", ""),
-    D2LUA_OV(7319, "D2Direct3D.Renderer.RENDERER_D3D_ReleaseSmackerBuffer", ::D2Direct3D::Renderer::d2lua_ov_7319, 4, "v", ""),
-    D2LUA_OV(7320, "D2Direct3D.Renderer.RENDERER_D3D_ReleaseSmackerSurfaces", ::D2Direct3D::Renderer::d2lua_ov_7320, 4, "v", ""),
-    D2LUA_OV(7321, "D2Direct3D.Renderer.CloseSmacker", ::D2Direct3D::Renderer::d2lua_ov_7321, 4, "vp", "D2SmackerContextStrc"),
-    D2LUA_OV(7322, "D2Direct3D.Renderer.RENDERER_D3D_ResetSmackerSurfaces", ::D2Direct3D::Renderer::d2lua_ov_7322, 4, "v", ""),
-    D2LUA_OV(7323, "D2Direct3D.Renderer.RENDERER_D3D_BlitSmackerFrame", ::D2Direct3D::Renderer::d2lua_ov_7323, 4, "vpnn", "D2SmackerContextStrc"),
-    D2LUA_OV(7324, "D2Direct3D.Renderer.RENDERER_D3D_CopySmackerRowWithAlpha", ::D2Direct3D::Renderer::d2lua_ov_7324, 4, "vppn", "uint16_t|uint8_t"),
-    D2LUA_OV(7325, "D2Direct3D.Renderer.RENDERER_D3D_PresentSmackerFrame", ::D2Direct3D::Renderer::d2lua_ov_7325, 4, "v", ""),
-    D2LUA_OV(7326, "D2Direct3D.Renderer.DecodeSmacker", ::D2Direct3D::Renderer::d2lua_ov_7326, 4, "vppn", "char|D2SmackerContextStrc"),
-    D2LUA_OV(7327, "D2Direct3D.Renderer.PlayerSmacker", ::D2Direct3D::Renderer::d2lua_ov_7327, 4, "vp", "D2SmackerContextStrc"),
+    D2LUA_OV(7318, "D2Direct3D.Renderer.RENDERER_D3D_InitSmackerVertexBuffer", ::D2Direct3D::Renderer::d2lua_ov_7318, 4, "v", ""),
+    D2LUA_OV(7319, "D2Direct3D.Renderer.RENDERER_D3D_CreateSmackerSurfaces", ::D2Direct3D::Renderer::d2lua_ov_7319, 4, "nn", ""),
+    D2LUA_OV(7320, "D2Direct3D.Renderer.RENDERER_D3D_ReleaseSmackerBuffer", ::D2Direct3D::Renderer::d2lua_ov_7320, 4, "v", ""),
+    D2LUA_OV(7321, "D2Direct3D.Renderer.RENDERER_D3D_ReleaseSmackerSurfaces", ::D2Direct3D::Renderer::d2lua_ov_7321, 4, "v", ""),
+    D2LUA_OV(7322, "D2Direct3D.Renderer.CloseSmacker", ::D2Direct3D::Renderer::d2lua_ov_7322, 4, "vp", "D2SmackerContextStrc"),
+    D2LUA_OV(7323, "D2Direct3D.Renderer.RENDERER_D3D_ResetSmackerSurfaces", ::D2Direct3D::Renderer::d2lua_ov_7323, 4, "v", ""),
+    D2LUA_OV(7324, "D2Direct3D.Renderer.RENDERER_D3D_BlitSmackerFrame", ::D2Direct3D::Renderer::d2lua_ov_7324, 4, "vpnn", "D2SmackerContextStrc"),
+    D2LUA_OV(7325, "D2Direct3D.Renderer.RENDERER_D3D_CopySmackerRowWithAlpha", ::D2Direct3D::Renderer::d2lua_ov_7325, 4, "vppn", "uint16_t|uint8_t"),
+    D2LUA_OV(7326, "D2Direct3D.Renderer.RENDERER_D3D_PresentSmackerFrame", ::D2Direct3D::Renderer::d2lua_ov_7326, 4, "v", ""),
+    D2LUA_OV(7327, "D2Direct3D.Renderer.DecodeSmacker", ::D2Direct3D::Renderer::d2lua_ov_7327, 4, "vppn", "char|D2SmackerContextStrc"),
+    D2LUA_OV(7328, "D2Direct3D.Renderer.PlayerSmacker", ::D2Direct3D::Renderer::d2lua_ov_7328, 4, "vp", "D2SmackerContextStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Direct3D_Src_d3dSmack = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

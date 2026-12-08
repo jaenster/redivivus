@@ -5214,6 +5214,7 @@ export interface NS_D2Common<T extends Tier> {
     readonly "Assign_Unreferenced": EngineFunction<(this: void, pThis: P<T, "HASHKEY_STRI"> | undefined, pSource: P<T, "HASHKEY_STRI"> | undefined) => P<T, "HASHKEY_STRI"> | undefined>;
     readonly "Constructor_Unref_0060ee40": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined>;
     readonly "Constructor_Unreferenced": EngineFunction<(this: void, pThis: P<T, "HASHKEY_STRI"> | undefined, szKey: P<T, "char"> | undefined) => P<T, "HASHKEY_STRI"> | undefined>;
+    readonly "CopyConstructor_Unref_0060f050": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pSource: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined) => void>;
     readonly "CopyConstructor_Unreferenced_0060e9e0": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pSource: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined) => P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined>;
     readonly "CopyConstructor_Unreferenced_0060f070": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pSource: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined>;
     readonly "DRLGPRESET_GetObjectIdFromActTable": EngineFunction<(this: void, nActNo: number, nIndex: number) => number>;

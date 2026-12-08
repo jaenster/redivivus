@@ -665,6 +665,22 @@ TSExplicitList<::MappingEntryNode, -572662307>* __fastcall Constructor_Unref_006
     return pThis;
 }
 
+// stpl-orphan: an out-of-line placement copy-construction of a TSExplicitList<StringEntryNode, -572662307>
+// that nothing calls; a null target is skipped
+void __fastcall CopyConstructor_Unref_0060f050(TSExplicitList<::StringEntryNode, -572662307>* pThis, TSExplicitList<::StringEntryNode, -572662307>* pSource) {
+    if (!pThis) {
+      return;
+    }
+
+    TSLink<::StringEntryNode>* pTerminator = &pThis->m_terminator;
+    pThis->m_terminator.m_prevlink = 0;
+    pTerminator->m_next = 0;
+    int nLinkOffset = pSource->m_linkoffset;
+    pTerminator->m_prevlink = pTerminator;
+    pThis->m_linkoffset = nLinkOffset;
+    pThis->m_terminator.m_next = ~(uintptr_t)pTerminator;
+}
+
 ;
 }
 

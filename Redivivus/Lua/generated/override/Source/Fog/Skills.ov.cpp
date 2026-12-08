@@ -4,36 +4,36 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Skills { constexpr auto d2lua_ov_13286 = &SKILLS_PushValue; }
-namespace Fog::Skills { constexpr auto d2lua_ov_13287 = &SKILLS_PopValue; }
-namespace Fog::Skills { constexpr auto d2lua_ov_13288 = &FOG_EvaluateCalcExpression; }
-namespace Fog::Skills { constexpr auto d2lua_ov_13289 = &SKILLS_ParseSkillDescription; }
-namespace Fog::Skills { constexpr auto d2lua_ov_13290 = &SKILLS_GetOpcodePrecedence; }
-namespace Fog::Skills { constexpr auto d2lua_ov_13291 = &SKILLS_EmitFormulaBytecode; }
-namespace Fog::Skills { constexpr auto d2lua_ov_13292 = &SKILLS_WriteValueToBuffer; }
-namespace Fog::Skills { constexpr auto d2lua_ov_13293 = &SKILLS_WriteValueToBuffer2; }
-namespace Fog::Skills { constexpr auto d2lua_ov_13294 = &SKILLS_ParseCalcExpression; }
+namespace Fog::Skills { constexpr auto d2lua_ov_13287 = &SKILLS_PushValue; }
+namespace Fog::Skills { constexpr auto d2lua_ov_13288 = &SKILLS_PopValue; }
+namespace Fog::Skills { constexpr auto d2lua_ov_13289 = &FOG_EvaluateCalcExpression; }
+namespace Fog::Skills { constexpr auto d2lua_ov_13290 = &SKILLS_ParseSkillDescription; }
+namespace Fog::Skills { constexpr auto d2lua_ov_13291 = &SKILLS_GetOpcodePrecedence; }
+namespace Fog::Skills { constexpr auto d2lua_ov_13292 = &SKILLS_EmitFormulaBytecode; }
+namespace Fog::Skills { constexpr auto d2lua_ov_13293 = &SKILLS_WriteValueToBuffer; }
+namespace Fog::Skills { constexpr auto d2lua_ov_13294 = &SKILLS_WriteValueToBuffer2; }
+namespace Fog::Skills { constexpr auto d2lua_ov_13295 = &SKILLS_ParseCalcExpression; }
 
-D2LUA_OV_CHECK("Fog.Skills.SKILLS_PushValue", ::Fog::Skills::d2lua_ov_13286, "vpn");
-D2LUA_OV_CHECK("Fog.Skills.SKILLS_PopValue", ::Fog::Skills::d2lua_ov_13287, "np");
-D2LUA_OV_CHECK("Fog.Skills.FOG_EvaluateCalcExpression", ::Fog::Skills::d2lua_ov_13288, "npnppnp");
-D2LUA_OV_CHECK("Fog.Skills.SKILLS_ParseSkillDescription", ::Fog::Skills::d2lua_ov_13289, "ppppppp");
-D2LUA_OV_CHECK("Fog.Skills.SKILLS_GetOpcodePrecedence", ::Fog::Skills::d2lua_ov_13290, "nnpn");
-D2LUA_OV_CHECK("Fog.Skills.SKILLS_EmitFormulaBytecode", ::Fog::Skills::d2lua_ov_13291, "ppppnnpn");
-D2LUA_OV_CHECK("Fog.Skills.SKILLS_WriteValueToBuffer", ::Fog::Skills::d2lua_ov_13292, "pppnpn");
-D2LUA_OV_CHECK("Fog.Skills.SKILLS_WriteValueToBuffer2", ::Fog::Skills::d2lua_ov_13293, "pppnpn");
-D2LUA_OV_CHECK("Fog.Skills.SKILLS_ParseCalcExpression", ::Fog::Skills::d2lua_ov_13294, "nppnppp");
+D2LUA_OV_CHECK("Fog.Skills.SKILLS_PushValue", ::Fog::Skills::d2lua_ov_13287, "vpn");
+D2LUA_OV_CHECK("Fog.Skills.SKILLS_PopValue", ::Fog::Skills::d2lua_ov_13288, "np");
+D2LUA_OV_CHECK("Fog.Skills.FOG_EvaluateCalcExpression", ::Fog::Skills::d2lua_ov_13289, "npnppnp");
+D2LUA_OV_CHECK("Fog.Skills.SKILLS_ParseSkillDescription", ::Fog::Skills::d2lua_ov_13290, "ppppppp");
+D2LUA_OV_CHECK("Fog.Skills.SKILLS_GetOpcodePrecedence", ::Fog::Skills::d2lua_ov_13291, "nnpn");
+D2LUA_OV_CHECK("Fog.Skills.SKILLS_EmitFormulaBytecode", ::Fog::Skills::d2lua_ov_13292, "ppppnnpn");
+D2LUA_OV_CHECK("Fog.Skills.SKILLS_WriteValueToBuffer", ::Fog::Skills::d2lua_ov_13293, "pppnpn");
+D2LUA_OV_CHECK("Fog.Skills.SKILLS_WriteValueToBuffer2", ::Fog::Skills::d2lua_ov_13294, "pppnpn");
+D2LUA_OV_CHECK("Fog.Skills.SKILLS_ParseCalcExpression", ::Fog::Skills::d2lua_ov_13295, "nppnppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13286, "Fog.Skills.SKILLS_PushValue", ::Fog::Skills::d2lua_ov_13286, 6, "vpn", "D2CalcValueStackStrc"),
-    D2LUA_OV(13287, "Fog.Skills.SKILLS_PopValue", ::Fog::Skills::d2lua_ov_13287, 6, "np", "D2CalcValueStackStrc"),
-    D2LUA_OV(13288, "Fog.Skills.FOG_EvaluateCalcExpression", ::Fog::Skills::d2lua_ov_13288, 6, "npnppnp", "uint32_t|fnSkillCalcMethod|D2ItemsEventMethodStrc|void"),
-    D2LUA_OV(13289, "Fog.Skills.SKILLS_ParseSkillDescription", ::Fog::Skills::d2lua_ov_13289, 6, "ppppppp", "char|D2SkillCalcOperandStackStrc|char|uint8_t|int|CalcGetKeyWordToNumber_t|CalcGetLinkerIndex_t"),
-    D2LUA_OV(13290, "Fog.Skills.SKILLS_GetOpcodePrecedence", ::Fog::Skills::d2lua_ov_13290, 6, "nnpn", "CalcGetFunctionParameterCount_t"),
-    D2LUA_OV(13291, "Fog.Skills.SKILLS_EmitFormulaBytecode", ::Fog::Skills::d2lua_ov_13291, 6, "ppppnnpn", "uint8_t|uint8_t|D2SkillCalcOperandStackStrc|uint8_t|CalcGetFunctionParameterCount_t"),
-    D2LUA_OV(13292, "Fog.Skills.SKILLS_WriteValueToBuffer", ::Fog::Skills::d2lua_ov_13292, 6, "pppnpn", "uint8_t|uint8_t|uint8_t|D2SkillCalcOperandStackStrc"),
-    D2LUA_OV(13293, "Fog.Skills.SKILLS_WriteValueToBuffer2", ::Fog::Skills::d2lua_ov_13293, 6, "pppnpn", "uint8_t|uint8_t|uint8_t|D2SkillCalcOperandStackStrc"),
-    D2LUA_OV(13294, "Fog.Skills.SKILLS_ParseCalcExpression", ::Fog::Skills::d2lua_ov_13294, 6, "nppnppp", "char|uint8_t|CalcGetKeyWordToNumber_t|CalcGetFunctionParameterCount_t|CalcGetLinkerIndex_t"),
+    D2LUA_OV(13287, "Fog.Skills.SKILLS_PushValue", ::Fog::Skills::d2lua_ov_13287, 6, "vpn", "D2CalcValueStackStrc"),
+    D2LUA_OV(13288, "Fog.Skills.SKILLS_PopValue", ::Fog::Skills::d2lua_ov_13288, 6, "np", "D2CalcValueStackStrc"),
+    D2LUA_OV(13289, "Fog.Skills.FOG_EvaluateCalcExpression", ::Fog::Skills::d2lua_ov_13289, 6, "npnppnp", "uint32_t|fnSkillCalcMethod|D2ItemsEventMethodStrc|void"),
+    D2LUA_OV(13290, "Fog.Skills.SKILLS_ParseSkillDescription", ::Fog::Skills::d2lua_ov_13290, 6, "ppppppp", "char|D2SkillCalcOperandStackStrc|char|uint8_t|int|CalcGetKeyWordToNumber_t|CalcGetLinkerIndex_t"),
+    D2LUA_OV(13291, "Fog.Skills.SKILLS_GetOpcodePrecedence", ::Fog::Skills::d2lua_ov_13291, 6, "nnpn", "CalcGetFunctionParameterCount_t"),
+    D2LUA_OV(13292, "Fog.Skills.SKILLS_EmitFormulaBytecode", ::Fog::Skills::d2lua_ov_13292, 6, "ppppnnpn", "uint8_t|uint8_t|D2SkillCalcOperandStackStrc|uint8_t|CalcGetFunctionParameterCount_t"),
+    D2LUA_OV(13293, "Fog.Skills.SKILLS_WriteValueToBuffer", ::Fog::Skills::d2lua_ov_13293, 6, "pppnpn", "uint8_t|uint8_t|uint8_t|D2SkillCalcOperandStackStrc"),
+    D2LUA_OV(13294, "Fog.Skills.SKILLS_WriteValueToBuffer2", ::Fog::Skills::d2lua_ov_13294, 6, "pppnpn", "uint8_t|uint8_t|uint8_t|D2SkillCalcOperandStackStrc"),
+    D2LUA_OV(13295, "Fog.Skills.SKILLS_ParseCalcExpression", ::Fog::Skills::d2lua_ov_13295, 6, "nppnppp", "char|uint8_t|CalcGetKeyWordToNumber_t|CalcGetFunctionParameterCount_t|CalcGetLinkerIndex_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Skills = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
