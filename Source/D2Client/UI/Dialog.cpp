@@ -141,7 +141,7 @@ D2DialogStrc * __stdcall DIALOG_GetActualDialog() {
 }
 
 // 1.14d mac: 000a41f4
-static void UI_ScrollNpcMenuList(int32_t nScrollDelta, D2DialogStrc * pDialog) {
+static void UI_ScrollNpcMenuList(D2DialogStrc * pDialog, int32_t nScrollDelta) {
     if (pDialog->nClickableCount <= 1) {
       return;
     }
@@ -456,9 +456,9 @@ void __stdcall INPUT_DialogMouseWheel(D2UIMouseMsgStrc * pMsg) {
         }
 
         if (nScrollTicks > 0) {
-          UI_ScrollNpcMenuList(-1, pDialog);
+          UI_ScrollNpcMenuList(pDialog, -1);
         } else {
-          UI_ScrollNpcMenuList(1, pDialog);
+          UI_ScrollNpcMenuList(pDialog, 1);
         }
       }
     }
@@ -514,7 +514,7 @@ void __stdcall INPUT_DialogNavigateUp(D2UIMouseMsgStrc * pMsg) {
     while (true) {
       ::UIWidget* self;
       if (!pDialogSub) {
-        UI_ScrollNpcMenuList(-1, pDialog);
+        UI_ScrollNpcMenuList(pDialog, -1);
         return;
       }
 
@@ -546,7 +546,7 @@ void __stdcall INPUT_DialogNavigateDown(D2UIMouseMsgStrc * pMsg) {
     while (true) {
       ::UIWidget* self;
       if (!pDialogSub) {
-        UI_ScrollNpcMenuList(1, pDialog);
+        UI_ScrollNpcMenuList(pDialog, 1);
         return;
       }
 
@@ -578,7 +578,7 @@ void __stdcall INPUT_DialogPageUp(D2UIMouseMsgStrc * pMsg) {
     while (true) {
       ::UIWidget* self;
       if (!pDialogSub) {
-        UI_ScrollNpcMenuList(-1, pDialog);
+        UI_ScrollNpcMenuList(pDialog, -1);
         return;
       }
 
@@ -610,7 +610,7 @@ void __stdcall INPUT_DialogPageDown(D2UIMouseMsgStrc * pMsg) {
     while (true) {
       ::UIWidget* self;
       if (!pDialogSub) {
-        UI_ScrollNpcMenuList(1, pDialog);
+        UI_ScrollNpcMenuList(pDialog, 1);
         return;
       }
 
