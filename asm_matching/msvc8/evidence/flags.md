@@ -415,7 +415,7 @@ Measured with the row on `Source/Fog/`: all 24 Fog TUs rebuilt and checked, thos
 `~TSList` (0040fd90) MATCH, no function of the module loses its MATCH. The other modules keep `/EHsc`
 until a class there is modelled and measured the same way.
 
-## /GL (LTCG) per module - DONE, no module adopted
+## /GL (LTCG) per module - DONE, crashy adopted (below)
 
 The flags table is keyed by original module (flags.tsv): a module's settings apply to every TU
 of it, since before 1.14 each module was its own project. A module with `/GL` compiles to IL
@@ -446,7 +446,8 @@ Fog (24 TUs)         13636   net -245, in both Fog bands
   MISC_InitD2IniAndIgnorelist 004059a0 becomes `ret 4`). The original keeps the declared
   `__fastcall` (`cmp ecx, 1` on entry). So Main.obj was not `/GL`.
 * **crashy**: one for, one against. ILT_strrchr keeps its frame and tail-jumps in the original;
-  LTCG passes its arguments in registers. Net zero: not proven, the row stays without `/GL`.
+  LTCG passes its arguments in registers. Net zero at the time; superseded by "/GL for crashy"
+  below, which explains ILT_strrchr and adopts the flag.
 * **Fog**: 24 TUs in two bands, more than the 12 objects the Rich header allows, and it loses
   245: rejected.
 
@@ -454,8 +455,80 @@ A per-TU subset (Fog/File, Fog/Engine/Application, Fog/Debug, linked together) g
 of the 14 Fog/Debug and Application functions with the register traits and loses 8 more in
 Fog/Debug's own band: their registers are better explained by the functions having shared one
 object with their callers (file-static helpers, a TU-placement question) than by `/GL`. The 12
-LTCG objects remain unlocated; none of the game modules is one.
+LTCG objects remain unlocated apart from crashy (below); none of the game modules is one.
 
 The reference's /GL list (45 functions, 16 of them not MATCH: the 14 above and
 D2Common's 00633f40, 0064d0d0) is no exclusion for the oracle: the other 29
 (Collision, D2CMP) already MATCH without `/GL`, and the headline never left any of them out.
+
+## /GL for crashy - DONE, adopted for crashy
+
+crashy (one object, 3rdparty/crashy/crashyRoot.cpp, 00401000..00405250) was built `/GL`. The
+evidence is in its dbghelp wrappers, which each hold an empty `CDbgHelpLock` (enter the critical
+section in the constructor, leave it in the destructor):
+
+* the original gives the lock **no stack slot**: the cookie of LoadModuleSymbols, WalkStackFrame
+  and the others sits 4 bytes higher than plain VC8 puts it, so every `_ehhandler$` reads it at
+  another EBP offset (the ten "displacement" rows);
+* the lock's unwind funclet is a **bare `jmp`** to the destructor (006ca570: `jmp 00401a60`), with
+  no `lea ecx,[ebp-X]`.
+
+VC8 `/O2` without LTCG always materialises the empty object and passes `this`, in every form
+probed. Only `/GL` + `/LTCG` drops both. It is module-wide evidence: all ten wrappers show it.
+
+Measured whole-tree, `oracle check /`, against 14370 of 14887 (tree 8c36d12):
+
+```
+step                                              headline   crashy TU incl. EH rows
+/GL on the crashy row                             14372      +26 -6
+ltcg.zig keeps addresses that data holds           14373      +26 -5   DebugThread back
+inline COMDATs taken from an ordinary object       14374      +26 -4   00401a30 back
+LoadModuleSymbols returns DWORD64                  14375      +27 -3   00402460, 006ca615
+```
+
+Gained (headline): 00401000 CRT_LocalTime_Thunk, 00401df0 GetModuleInfoForAddress, 00402280
+SetSymbolSearchPath, 00402460 LoadModuleSymbols, 00402530 UnloadModuleSymbols, 004025f0
+WalkStackFrame, 00402ae0 CleanupDebugSymbols, 004041f0 STRING_FormatVarArgs; and the
+funclet/handler pairs of all ten wrappers. No other module's figures move (ltcg.zig runs only
+for `/GL` modules). What each step corrects:
+
+* **DebugThread (00401a70) was a measurement artifact.** Its `__except` filter and handler
+  (00401adf, 00401ae3) are reached only through the SEH scope table, a data reference into the
+  middle of the function. The cut threw that reference away, so the decoder took the filter bytes
+  for dead padding (OUR-3 with 0 byte diffs). ltcg.zig now writes every address inside a cut
+  function that the image's data holds as a reference against that function plus its offset
+  (an `.xdata` section), as the compiler's own object holds its scope table, and the decoder starts
+  there as it does for the original.
+* **00401a30 is `<string.h>`'s inline overload `strrchr(char *, int)`, not a crashy function.**
+  Probed (scratch `gl2/`): when a `/GL` object and an ordinary object both define an inline
+  function's COMDAT, link.exe keeps the ordinary object's copy - declared convention, ordinary code
+  - and places it among the LTCG code. The original's 00401a30 is that copy byte for byte
+  (`push ebp; mov ebp,esp; pop ebp; jmp strrchr`); LTCG's own would take EAX/ECX. ltcg.zig now
+  adds, for each inline COMDAT a `/GL` unit defines that an ordinary object of the build defines
+  too, the first such object to the `/LTCG` link (a donor), so the cut holds the copy link.exe
+  keeps. crashyRoot's `ILT_strrchr` wrapper is gone; the source map names 00401a30 `strrchr`.
+  (Ghidra still calls it ILT_strrchr.)
+* **LoadModuleSymbols (00402460) returns SymLoadModule64's DWORD64.** The original keeps EDX in
+  EDI across LeaveCriticalSection and zeroes EDX on the failure path. With the lock slot gone the
+  missing `push edi` showed in the handler's cookie offset (006ca615); without `/GL` the slot had
+  hidden it.
+
+Still lost, explained, not modelled:
+
+```
+00402b60 ZeroStruct36Bytes        mov eax,ecx; zero 0x24 bytes     ECX in, LTCG gives EAX
+00402bc0 SKILLSTXT_ZeroOutFields  mov eax,ecx; zero a 0x228 entry  ECX in, LTCG gives EAX
+00402c30 Unreferenced_00402c30    copy an entry into the table     ECX/EDX in, LTCG gives EAX/EDX
+```
+
+Nothing in Game.exe calls or points at them, and LTCG gives every uncalled function a register
+convention of its own (probed: a free `__fastcall` function, a non-inline constructor and a member
+function with an argument all move `this` or the first argument to EAX). Their neighbours 00402b50, 00402b80 and 00402ba0 do take
+EAX, so they are LTCG code, and the three sit between them function by function: not a separate
+object. So the three are COMDATs link.exe took from an ordinary object, as 00401a30 is: the shapes
+are a `thiscall` constructor returning `this` (0x24 bytes = D2CrashFrameStrc, 0x228 =
+D2FogDebugModuleEntryStrc) and an inline `__fastcall` table append (crashy's module enumeration
+expands the same append). Which ordinary object defined them is not in the binary: no code outside
+crashy holds an expanded copy of either constructor or the append. Modelling them needs those
+structs' constructors and the append as header inlines and the non-`/GL` translation unit that used
+them; writing such a use without evidence would be steering, so they stay lost. Net +5.

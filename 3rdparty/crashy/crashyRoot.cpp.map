@@ -568,7 +568,7 @@
       ]
     },
     {
-      "name": "ILT_strrchr",
+      "name": "strrchr",
       "address": "00401a30",
       "lines": [
         {
@@ -576,9 +576,8 @@
           "address": "00401a30"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "",
       "calledFunctions": [
-        "ILT_strrchr",
         "strrchr"
       ],
       "usedTypes": [
@@ -2923,7 +2922,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?LoadModuleSymbols@Debug@Fog@@YGHPAXPAD1III@Z",
+      "name": "_ehhandler$?LoadModuleSymbols@Debug@Fog@@YG_KPAXPAD1III@Z",
       "address": "006ca615",
       "lines": [
         {

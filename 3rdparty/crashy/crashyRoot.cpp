@@ -870,10 +870,10 @@ bool __fastcall ErrorReportingLaunch(char * szText, D2BlizzardErrorArgument * pA
     return false;
 }
 
-char * ILT_strrchr(char * _Str, int32_t _Ch) {
-    char* pResult = strrchr(_Str, _Ch);
-    return pResult;
-}
+// 00401a30 is not a crashy function: it is <string.h>'s inline C++ overload
+// strrchr(char *, int), the COMDAT every object that calls strrchr on a char * emits.
+// crashy is built /GL, and link.exe takes the copy of an ordinary object over the code
+// generator's, so the image holds the plain overload with its frame and tail jump.
 
 LPCRITICAL_SECTION __stdcall SYSTEM_EnterCriticalSection(LPCRITICAL_SECTION lpCriticalSection) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0098a6f0);
@@ -1295,7 +1295,7 @@ int __thiscall FindSymbolFile(void * pfnFindCallback, char * szSearchPath, char 
 #endif
 
 #if defined(_WIN32)
-int __stdcall LoadModuleSymbols(HANDLE hFile, char * szImageName, char * szModuleName, uint32_t dwBaseOfDll, uint32_t dwSizeOfDll, uint32_t dwBaseHigh) {
+uint64_t __stdcall LoadModuleSymbols(HANDLE hFile, char * szImageName, char * szModuleName, uint32_t dwBaseOfDll, uint32_t dwSizeOfDll, uint32_t dwBaseHigh) {
     bool bVar1;
     CDbgHelpLock tLock;
     if (!hDbgHelpDll) {
@@ -1311,13 +1311,12 @@ int __stdcall LoadModuleSymbols(HANDLE hFile, char * szImageName, char * szModul
       }
     }
     if (pSymLoadModule64) {
-      uint64_t uVar2;
+      // SymLoadModule64's DWORD64 base address, passed on whole in EDX:EAX.
 #if D2_ARCH_X86
-      *(uint32_t*)(char*)&uVar2 = (*pSymLoadModule64)(ghCurrentProcessHandle, hFile, szImageName, szModuleName, dwBaseOfDll, dwSizeOfDll, dwBaseHigh);
+      return (*pSymLoadModule64)(ghCurrentProcessHandle, hFile, szImageName, szModuleName, dwBaseOfDll, dwSizeOfDll, dwBaseHigh);
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
-      uVar2 = (*pSymLoadModule64)(ghCurrentProcessHandle, hFile, szImageName, szModuleName, FOG_DBGHELP_ADDR64(dwBaseOfDll, dwSizeOfDll), dwBaseHigh);
+      return (*pSymLoadModule64)(ghCurrentProcessHandle, hFile, szImageName, szModuleName, FOG_DBGHELP_ADDR64(dwBaseOfDll, dwSizeOfDll), dwBaseHigh);
 #endif
-      return (int)(uint64_t)uVar2;
     }
     return 0;
 }

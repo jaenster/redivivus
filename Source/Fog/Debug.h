@@ -448,7 +448,7 @@ void __stdcall Unreferenced_00401dd0();
 bool __stdcall EnumerateLoadedModules(void * pfnModuleCallback, void * pUserContext);
 BOOL __fastcall SetSymbolSearchPath(char * szSearchPath);
 int __thiscall FindSymbolFile(void * pfnFindCallback, char * szSearchPath, char * szFileName, void * nId, uint32_t dwTimestamp, uint32_t nThree, uint32_t dwFlags, char * szFoundFile, void * pUserContext);
-int __stdcall LoadModuleSymbols(HANDLE hFile, char * szImageName, char * szModuleName, uint32_t dwBaseOfDll, uint32_t dwSizeOfDll, uint32_t dwBaseHigh);
+uint64_t __stdcall LoadModuleSymbols(HANDLE hFile, char * szImageName, char * szModuleName, uint32_t dwBaseOfDll, uint32_t dwSizeOfDll, uint32_t dwBaseHigh);
 uint32_t __stdcall UnloadModuleSymbols(uint32_t dwBaseOfDll, uint32_t dwBaseHigh);
 bool __stdcall WalkStackFrame(HANDLE hThread, void * pStackFrame, void * pContextRecord);
 // Write crash dump via background thread - wrapper for MiniDumpWriteDump on Windows
