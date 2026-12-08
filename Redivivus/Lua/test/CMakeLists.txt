@@ -85,3 +85,7 @@ endif()
 if(D2_LUA_API_CHECK)
     add_dependencies(d2_lua_host_test ${D2_LUA_API_CHECK})
 endif()
+# Under CTest beside the engine tests (cmake/tests.cmake): under wine when built for Windows elsewhere.
+include("${D2_ROOT}/cmake/tests.cmake")
+# It reads the mods from the repository root, its working directory.
+d2_add_test(d2_lua_host_test d2_lua_host_test WORKING_DIRECTORY "${D2_ROOT}")
