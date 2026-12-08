@@ -5674,8 +5674,8 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004e83e0	004e84eb	D2Client::UI::SkillDesc::DistanceToYardsText	Source/D2Client/UI/SkillDesc	sourcemap	92	92	0	1.000	MATCH		267	0
 004e84f0	004e85b7	D2Client::UI::SkillDesc::SKILLDESC_FormatSkillCalcValue	Source/D2Client/UI/SkillDesc	sourcemap	63	63	0	1.000	MATCH		199	0
 004e85c0	004e86e2	D2Client::UI::SkillDesc::SKILLDESC_DescLine1_SkillParams	Source/D2Client/UI/SkillDesc	sourcemap	113	114	0	0.643	OUR+1		176	45
-004e86f0	004e8993	D2Client::UI::SkillDesc::SKILLDESC_CalcWeaponDamageRange	Source/D2Client/UI/SkillDesc	sourcemap	262	257	0	0.724	OUR-5		515	40
-004e89a0	004e8d88	D2Client::UI::SkillDesc::SKILLDESC_CalcElemDamageRange	Source/D2Client/UI/SkillDesc	sourcemap	369	369	4	0.995	INSN_MATCH	4 refs unverified	997	0
+004e86f0	004e8993	D2Client::UI::SkillDesc::SKILLDESC_CalcWeaponDamageRange	Source/D2Client/UI/SkillDesc	sourcemap	262	261	0	0.876	OUR-1		619	45
+004e89a0	004e8d88	D2Client::UI::SkillDesc::SKILLDESC_CalcElemDamageRange	Source/D2Client/UI/SkillDesc	sourcemap	369	369	0	0.997	MATCH	4 refs unverified	1000	0
 004e8d90	004e8eb8	D2Client::UI::SkillDesc::AdjustDamageByType	Source/D2Client/UI/SkillDesc	sourcemap	103	103	0	1.000	MATCH		258	0
 004e8ec0	004e8fdf	D2Client::UI::SkillDesc::SKILLDESC_CalcAttackRateBonus	Source/D2Client/UI/SkillDesc	sourcemap	107	107	0	1.000	MATCH	1 refs unverified	287	0
 004e8fe0	004e9000	D2Client::UI::SkillDesc::SKILLDESC_CalcAttackRateForWeapon	Source/D2Client/UI/SkillDesc	sourcemap	16	16	0	1.000	MATCH		32	0
@@ -12834,7 +12834,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0063d0f0	0063d18d	D2Common::INVENTORY::Inventory::INVENTORY_CountEquippedSetItems	Source/D2Common/Inventory/Inventory	sourcemap	67	67	0	1.000	MATCH	1 refs unverified	157	0
 0063d190	0063d1c8	D2Common::INVENTORY::Inventory::INVENTORY_SetOrClearCursorItem	Source/D2Common/Inventory/Inventory	sourcemap	21	21	0	1.000	MATCH		56	0
 0063d1d0	0063d2a6	D2Common::INVENTORY::Inventory::INVENTORY_UpdatePrimaryWeapon	Source/D2Common/Inventory/Inventory	sourcemap	80	80	0	1.000	MATCH		214	0
-0063d2b0	0063d33a	D2Common::INVENTORY::Inventory::INVENTORY_SwapPrimaryWeaponOnRemoval	Source/D2Common/Inventory/Inventory	sourcemap	55	63	0	0.678	OUR+8		124	14
+0063d2b0	0063d33a	D2Common::INVENTORY::Inventory::INVENTORY_SwapPrimaryWeaponOnRemoval	Source/D2Common/Inventory/Inventory	sourcemap	55	54	0	0.716	OUR-1		129	7
 0063d340	0063d42c	D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness	Source/D2Common/Inventory/Inventory	sourcemap	100	100	0	1.000	MATCH	2 refs unverified	236	0
 0063d430	0063d44c	D2Common::INVENTORY::Inventory::INVENTORY_SetOwnerGUID	Source/D2Common/Inventory/Inventory	sourcemap	11	11	0	1.000	MATCH		28	0
 0063d450	0063d470	D2Common::INVENTORY::Inventory::INVENTORY_GetOwnerGUID	Source/D2Common/Inventory/Inventory	sourcemap	13	13	0	1.000	MATCH		32	0
