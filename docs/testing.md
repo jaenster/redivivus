@@ -8,7 +8,7 @@ environment at configure time. Without the MPQs those tests say they skipped.
 
 |Test|Target|Builds|What it checks|
 |-|-|-|-|
-|`redivivus_engine_test`|`redivivus_engine_test`|every server build (`REDIVIVUS_SERVER=ON`)|doctest cases on the engine's own tables: item rolling, below|
+|`redivivus_engine_test`|`redivivus_engine_test`|every server build (`REDIVIVUS_SERVER=ON`)|doctest cases on the engine's own tables: item rolling and map generation, below|
 |`redivivus_drlg_test`|`redivivus_drlg_test`|every server build|map generation next to the retail engine ([server-api.md](server-api.md))|
 |`d2_lua_host_test`|`Redivivus/Lua/test`|its own project|the Lua host ([Redivivus/Lua/README.md](../Redivivus/Lua/README.md))|
 
@@ -169,6 +169,95 @@ sweep catches them again if they come back.
   stack as `depth * 0x14`, the entry's size on 32-bit. On 64-bit the entry is 0x18 bytes, so a
   nested class read its parent's quality ratios and drop flags from the wrong entry. It is
   `sizeof` now, with a `static_assert` that the 32-bit size stays 0x14.
+- **Two pointers read as a rectangle.** The road search of the Act I wilderness
+  (`DRLGOUTROOM_PathSearchStep`) checks each step against the bounds of the level's 8-tile grid,
+  which it reads as a `D2DrlgCoordsStrc` at offset 0x54 of the wilderness data: on 32-bit the
+  two grid pointers there (always null) are the origin, then the width and height. With 8-byte
+  pointers the width and height read as zero, every step failed, the Act I wilderness levels got
+  no roads, and everything rolled after them moved. Found by the map test below; the 64-bit
+  builds now spell the rectangle out, the 32-bit code is unchanged.
+
+### Map generation
+
+`drlg_golden_test.cpp` generates every level of all five acts, as the retail engine did for its
+dump ([drlg.md](drlg.md), "The oracle"): per seed the game's map seed is set, then per act the act
+is freed, made again (`AllocAct`, as `InitDrlgAct` makes it) and every level of the act is
+generated in level order (`GetLevelAndAlloc`, then `InitLevel` when it has no rooms yet). Each
+level is written as the dump's own JSON line, byte for byte: the level's type, seed, room count
+and rectangle; per room its rectangle, seed, flags, other flags, DT1 mask, the DS1 selection (the
+LvlPrest row and picked file, or the maze or outdoor sub-type, sub-theme and picked sub-theme), the
+near rooms `DefineRoomsNear` finds (as indices into the level's room list) and the count of
+orthogonal links; for a wilderness level the vertex chain of each road. Tile coordinates
+throughout, as the dump has them. Two things the dump did through a hook are done by hand: its
+`oflags` predate `DRLG_ApplyRoomExStateFlags`, so the bit that sets is taken back out, and the
+near list is `DefineRoomsNear`'s, which is file-static in the tree, so the test follows it with
+the same distance test and bubble pass.
+
+The golden data is the engine's `cross100_roads.jsonl` (101 seeds, 13,737 level lines, 131 MB).
+It is not in the repository: `Redivivus/Server/test/engine/drlg.golden` (279 KB) keeps, per seed
+and level, the FNV-1a 64 hash of the engine's line, written by `drlg_golden.py` from the dump. A
+hash that differs names the seed and level; to name the room and field, run against the dump
+itself. The seed 305419896 block of the dump holds level 109 twice (the second from the live
+spawn act, room flag 0x40000 set); the first one counts.
+
+|Variable|Meaning|
+|-|-|
+|`RD_DRLG_GOLDEN`|`drlg.golden` (ctest sets it)|
+|`RD_DRLG_JSONL`|compare with an engine dump instead: every seed in it, a difference named down to the room (or road vertex) and field, both values. The long run is the decompressed `cross1000_roads.jsonl` (1001 seeds, 1.3 GB)|
+|`RD_DRLG_SEEDS=<n>`|only the first n seeds|
+|`RD_DRLG_OUT`|also write this run's lines, in the dump's format|
+
+```sh
+gunzip -k cross1000_roads.jsonl.gz      # d2-drlg/src/golden, beside cross100_roads.jsonl
+RD_TEST_DATA_DIR=<MPQ dir> RD_DRLG_JSONL=<dir>/cross1000_roads.jsonl \
+  build-mac/redivivus_engine_test -tc='drlg*'
+```
+
+|Build|cross100 (ctest)|cross1000|
+|-|-|-|
+|arm64 macOS|13,736 of 13,736 levels, 6 s|136,136 of 136,136, 78 s|
+|i686 mingw under wine|13,736 of 13,736, 20 s|136,136 of 136,136, 3 min|
+|x86-64 mingw under wine|13,736 of 13,736|not run|
+
+Before the rectangle fix above, arm64 matched 390 of 408 levels on the first three seeds: the six
+Act I wilderness levels (2 to 7) of each differed.
+
+What the map case runs, measured as for the items (an instrumented i686 build, `-tc='drlg*'`,
+game setup included), and the static closure of `AllocAct`, `GetLevelAndAlloc`, `InitLevel` and
+`FreeAct`:
+
+|Closure|Functions|MATCH|Bytes MATCH|
+|-|-|-|-|
+|run by the map case|516|487 (94.4%)|92,306 of 105,931 (87.1%)|
+|static, calls and address operands|812|754 (92.9%)|138,806 of 166,800 (83.2%)|
+|static, with data tables|10109|9744 (96.4%)|1,780,534 of 2,016,250 (88.3%)|
+
+The run also entered 1124 functions with no row in `audit.tsv`. The functions it ran that are
+not MATCH:
+
+|Address|Function|Status|Bytes|
+|-|-|-|-|
+|`00642da0`|D2Common::Drlg::DRLG_AllocDrlgActMisc|OUR+3|460|
+|`006772c0`|D2Common::Drlg::OutPlace::DRLGLEVEL_ParseLevelData|OUR+8|762|
+|`00677880`|D2Common::Drlg::OutPlace::DRLGLEVEL_FixDrlgLevelForSpiderForest|OUR-18|4232|
+|`00670eb0`|D2Common::Drlg::Maze::DRLGMAZE_AddSpecialPreset|INSN_COUNT_MATCH|164|
+|`0067d830`|D2Common::Drlg::DRLGPLACE_OrientedFixedOffset|INSN_MATCH|163|
+|`00680200`|D2Common::Drlg::OutWild::DRLGOUTROOM_FillBorderCornersAndPresets|INSN_COUNT_MATCH|451|
+|`00681000`|D2Common::Drlg::DRLGOUTROOM_ComputeExitTargetPositions|OUR-1|576|
+|`00681630`|D2Common::Drlg::DRLGOUTROOM_PathSearchStep|OUR+1|406|
+|`0061bb80`|D2Common::Environment::DRLGENV_UpdateLightIntensity|OUR+1|344|
+|`00536070`|D2Game::UNIT::sunitproxy::SUNITPROXY_AllocNpcControl|OUR+1|1176|
+|`005475e0`|D2Game::Monster::MonsterRegion::MONREGION_PopulateMonsterTypes|OUR+8|991|
+|`004107d0`|Fog::Src::LogManager::Atomic64Load|OUR+5|20|
+|`00413800`|Storm::Source::SSTR::SStrPack|OUR-4|502|
+|`0041aad0`|Storm::Source::SFile::SFileReadFileEx2|OUR-8|1165|
+|`006b0330` `006b0430` `006b05e0` `006b0660` `006b06f0` `006b0830`|Storm::_3rdparty::PKWARE::explode: Expand, DecodeLit, DecodeDist, WasteBits, GenDecodeTabs, lmemcpy|OUR+26, OUR-35, OUR-1, OUR+3, OUR+7, OUR+2|250, 426, 126, 144, 58, 55|
+|`00451000`|TSHashTableReuse<>::InternalNew|OUR-2|170|
+|`0052e650` `006030e0` `0060f1d0` `0060f590`|TSHashTable<>::Ptr (four instances)|OUR-9, OUR-9, OUR-3, OUR-3|85, 85, 119, 119|
+|`00530600` `006045b0` `00610840` `00610ca0`|TSHashTable<>::MonitorFullness (four instances)|OUR-5|144 each|
+
+The first eight lay out the maps; the rest make the game or read the MPQs. None of them is
+MATCH, so the golden dump, not the byte match, is what holds them to 1.14d.
 
 ### libd2
 
@@ -183,3 +272,11 @@ unique/set/superior/low-quality row, sockets, ethereal and quantity.
 The tree is the reference and libd2 the secondary, so the case reports its differences and does
 not fail the run. A difference is libd2's when every tree function it runs through is MATCH.
 Otherwise it stays undecided and names the tree function that is not MATCH.
+
+The same `LIBD2_DIR` (packages/item, packages/drlg, or the libd2 checkout) also finds libd2's map
+generator (`packages/drlg`, `zig-out/lib/libd2drlg`), and the POSIX builds then compile the
+`libd2:` map case: for each seed of `drlg.golden` it generates the five acts through
+`d2drlg_gen_act` and compares what its C API gives with the tree: each level's type, origin and
+size, and per room the rectangle, the two type fields and the picked file (or picked sub-theme).
+The map case above holds the tree to the engine's dump on those seeds, so a difference here is
+libd2's. It reports and does not fail the run. On arm64: 13,736 of 13,736 levels the same.

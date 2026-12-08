@@ -208,10 +208,28 @@ if(D2_SERVER_LIB_SETUP)
         else()
             message(STATUS "Engine test: no d2item library under ${REDIVIVUS_LIBD2_DIR}; the libd2 case is left out")
         endif()
+        # libd2's map generator (packages/drlg, zig build) for the "libd2:" map case: beside
+        # packages/item, or under LIBD2_DIR when that is the libd2 checkout itself.
+        set(_libd2_drlg_dirs "${REDIVIVUS_LIBD2_DIR}" "${REDIVIVUS_LIBD2_DIR}/../drlg"
+            "${REDIVIVUS_LIBD2_DIR}/packages/drlg")
+        list(TRANSFORM _libd2_drlg_dirs APPEND "/zig-out/lib" OUTPUT_VARIABLE _libd2_drlg_libs)
+        list(TRANSFORM _libd2_drlg_dirs APPEND "/zig-out/include" OUTPUT_VARIABLE _libd2_drlg_includes)
+        find_library(REDIVIVUS_LIBD2_DRLG NAMES d2drlg PATHS ${_libd2_drlg_libs} NO_DEFAULT_PATH)
+        find_path(REDIVIVUS_LIBD2_DRLG_INCLUDE d2drlg.h PATHS ${_libd2_drlg_includes} NO_DEFAULT_PATH)
+        if(REDIVIVUS_LIBD2_DRLG AND REDIVIVUS_LIBD2_DRLG_INCLUDE AND NOT REDIVIVUS_LIBD2_DRLG MATCHES "\\.a$")
+            target_compile_definitions(redivivus_engine_test PRIVATE REDIVIVUS_LIBD2_DRLG=1
+                "REDIVIVUS_LIBD2_DRLG_LIBRARY=\"${REDIVIVUS_LIBD2_DRLG}\"")
+            target_include_directories(redivivus_engine_test PRIVATE "${REDIVIVUS_LIBD2_DRLG_INCLUDE}")
+            target_link_libraries(redivivus_engine_test PRIVATE ${CMAKE_DL_LIBS})
+            message(STATUS "Engine test: comparing map generation with libd2 (${REDIVIVUS_LIBD2_DRLG})")
+        else()
+            message(STATUS "Engine test: no d2drlg library beside ${REDIVIVUS_LIBD2_DIR}; the libd2 map case is left out")
+        endif()
     endif()
     include("${CMAKE_SOURCE_DIR}/cmake/tests.cmake")
     d2_add_test(redivivus_engine_test redivivus_engine_test
-        ENV "RD_ITEMROLL_GOLDEN=${D2_SERVER_LIB_DIR}/test/engine/itemroll.golden")
+        ENV "RD_ITEMROLL_GOLDEN=${D2_SERVER_LIB_DIR}/test/engine/itemroll.golden"
+            "RD_DRLG_GOLDEN=${D2_SERVER_LIB_DIR}/test/engine/drlg.golden")
     d2_add_test(redivivus_drlg_test redivivus_drlg_test)
 endif()
 if(WIN32)
