@@ -3884,7 +3884,7 @@ export interface NS_D2Client_UI_SpellSel<T extends Tier> {
     readonly "SPELLSEL_IsMouseInRect": EngineFunction<(this: void, nRectX: number, nRectY: number, nWidth: number, nHeight: number) => number>;
     readonly "SPELLSEL_IsSkillSlotValid": EngineFunction<(this: void, nSlot: number) => number>;
     readonly "SPELLSEL_IsWaitingForSkill": EngineFunction<(this: void) => number>;
-    readonly "SPELLSEL_RegisterSkillSlot": EngineFunction<(this: void, nSlotIndex: number, bLeftHand: number, nGridY: number, pSkill: P<T, "D2SkillStrc"> | undefined, nSlotX: number) => number>;
+    readonly "SPELLSEL_RegisterSkillSlot": EngineFunction<(this: void, nSlotX: number, bLeftHand: number, nGridY: number, pSkill: P<T, "D2SkillStrc"> | undefined, nSlotIndex: number) => number>;
     readonly "SPELLSEL_RenderAllSkillGrids": EngineFunction<(this: void) => void>;
     readonly "SPELLSEL_SetMouseHandFlag": EngineFunction<(this: void, bLeftHand: number) => void>;
     readonly "SPELLSEL_SetSkillSlot": EngineFunction<(this: void, nSlotIndex: number, nSkillId: number, nRightHandBinding: number, nOwnerGUID: number) => void>;
