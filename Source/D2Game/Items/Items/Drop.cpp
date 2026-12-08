@@ -39,6 +39,7 @@
 static_assert(sizeof(void*) != 4 || sizeof(D2UniqueItemsTxt) == 0x14c, "uniqueitems.txt rows are 0x14c bytes");
 
 static_assert(sizeof(void*) != 4 || sizeof(D2ItemGenContextStrc) == 0x84, "the item drop paths copy a 0x84-byte D2ItemGenContextStrc");
+static_assert(sizeof(void*) != 4 || sizeof(D2TCStackEntryStrc) == 0x14, "the treasure class stack is indexed in 0x14-byte entries");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -3055,7 +3056,7 @@ void __fastcall SERVER_ITEM_RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUn
     nTCStackDepth = 1;
     do {
       nTCStackDepth--;
-      nStackOffset = nTCStackDepth * 0x14;
+      nStackOffset = nTCStackDepth * (int)sizeof(D2TCStackEntryStrc);
       pNestedTC = pTCStack[nTCStackDepth].pTC;
       ppCurrentTCSlot = pTCStack + nTCStackDepth;
       if (pNestedTC) {
@@ -3220,7 +3221,7 @@ void __fastcall SERVER_ITEM_RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUn
                     exit(-1);
                   }
 
-                  nStackOffset = nTCStackDepth * 0x14;
+                  nStackOffset = nTCStackDepth * (int)sizeof(D2TCStackEntryStrc);
                   ppCurrentTCSlot = pTCStack + nTCStackDepth;
                   ppCurrentTCSlot->pTC = pNestedTC;
                   nDropCount = pNestedTC->nProb;
