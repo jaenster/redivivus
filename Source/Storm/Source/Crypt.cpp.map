@@ -591,6 +591,39 @@
           "Stack[0x8]:4"
         ]
       ]
+    },
+    {
+      "name": "_unwindfunclet$?CryptRSA_Process@SSignature@Source@Storm@@YIXPAPAUBigData@@HPAEI@Z$0",
+      "address": "006c9fe0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9fe0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$?CryptRSA_Process@SSignature@Source@Storm@@YIXPAPAUBigData@@HPAEI@Z$1",
+      "address": "006c9fe8",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9fe8"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?CryptRSA_Process@SSignature@Source@Storm@@YIXPAPAUBigData@@HPAEI@Z",
+      "address": "006c9ff0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9ff0"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }
