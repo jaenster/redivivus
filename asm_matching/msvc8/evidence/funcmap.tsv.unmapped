@@ -1247,8 +1247,6 @@ Source/Game/Main	Game::Main::INI_ToLowerInline	13 insns
 Source/Game/Main	Game::Main::CloseDiablo	3 insns
 Source/Game/Main	WinMain	4 insns
 Source/Storm/3rdparty/zlib/inflate	inflate_code::inflate_code	2 insns
-Source/Storm/Source/Crypt	Storm::Source::SSignature::SBigScoped::SBigScoped	7 insns
-Source/Storm/Source/Crypt	Storm::Source::SSignature::SBigScoped::~SBigScoped	4 insns
 Source/Storm/Source/Crypt	Storm::Source::SSignature::SBigScoped::FromBinary	11 insns
 Source/Storm/Source/Crypt	Storm::Source::SSignature::SBigScoped::PowMod	20 insns
 Source/Storm/Source/Crypt	Storm::Source::SSignature::SBigScoped::ToBinaryZeroPadded	26 insns
@@ -1307,8 +1305,9 @@ Source/Storm/Source/SFile	REQUEST::`scalar deleting dtor`	16 insns
 Source/Storm/Source/SFile	Storm::Source::SFile::SFILE_NewEventRecInline	32 insns
 Source/Storm/Source/SSTR	N::$_Pow_int::operator?	26 insns
 Source/Storm/Source/SSTR	pow	27 insns
-Source/Storm/Source/SSignature	Storm::Source::SSignature::?1??SSIG_FreeRSAPair::EhState0::EhState0	7 insns
-Source/Storm/Source/SSignature	Storm::Source::SSignature::?1??SSIG_FreeRSAPair::EhState0::~EhState0	5 insns
+Source/Storm/Source/SSignature	Storm::Source::SSignature::SBigScoped::SBigScoped	7 insns
+Source/Storm/Source/SSignature	Storm::Source::SSignature::SBigScoped::~SBigScoped	4 insns
+Source/Storm/Source/SSignature	Storm::Source::SSignature::RsaKey::`scalar deleting dtor`	14 insns
 Source/Storm/Source/SSystem	strpbrk	4 insns
 Source/Storm/Source/stpl_CMDDEF	D2_StormNextLink	12 insns
 Source/Storm/Source/stpl_CMDDEF	TSLink<>::Unlink	20 insns

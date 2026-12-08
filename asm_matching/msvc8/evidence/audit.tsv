@@ -472,11 +472,11 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00412ba0	00412e37	Storm::Source::SMem::SMEM_AllocateHeapBlock	Source/Storm/Source/SMem	sourcemap	239	239	0	1.000	MATCH	6 refs unverified	663	0
 00412e40	00412f2c	Storm::Source::SMem::SMEM_SatisfyAllocRequest	Source/Storm/Source/SMem	sourcemap	77	77	0	1.000	MATCH	3 refs unverified	236	0
 00412f30	0041301a	Storm::Source::SMem::SMEM_SatisfyReAllocRequest	Source/Storm/Source/SMem	sourcemap	103	103	0	1.000	MATCH	1 refs unverified	234	0
-00413020	004130f2	Storm::Source::SMem::SMemAlloc	Source/Storm/Source/SMem	sourcemap	69	69	0	1.000	MATCH	6 refs unverified	210	0
+00413020	004130f2	SMemAlloc	Source/Storm/Source/SMem	sourcemap	69	69	0	1.000	MATCH	6 refs unverified	210	0
 00413100	00413247	Storm::Source::SMem::SMemDumpState	Source/Storm/Source/SMem	sourcemap	101	101	0	1.000	MATCH	3 refs unverified	327	0
 00413250	0041330c	Storm::Source::SMem::SMemHeapAlloc	Source/Storm/Source/SMem	sourcemap	61	61	0	1.000	MATCH	6 refs unverified	188	0
 00413310	004133c4	Storm::Source::SMem::SMemHeapReAlloc	Source/Storm/Source/SMem	sourcemap	72	72	0	1.000	MATCH	2 refs unverified	180	0
-004133d0	00413484	Storm::Source::SMem::SMemReAlloc	Source/Storm/Source/SMem	sourcemap	68	68	0	1.000	MATCH	3 refs unverified	180	0
+004133d0	00413484	SMemReAlloc	Source/Storm/Source/SMem	sourcemap	68	68	0	1.000	MATCH	3 refs unverified	180	0
 00413490	004134c8	Storm::Source::SSTR::SStrChr	Source/Storm/Source/SSTR	sourcemap	25	25	0	1.000	MATCH		56	0
 004134d0	0041350e	Storm::Source::SSTR::SStrChrR	Source/Storm/Source/SSTR	sourcemap	29	29	0	1.000	MATCH		62	0
 00413510	0041354d	Storm::Source::SSTR::SSTR_FindChar	Source/Storm/Source/SSTR	sourcemap	26	26	0	1.000	MATCH		61	0
@@ -830,8 +830,8 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0041d3b0	0041d40f	Storm::Source::SSignature::SSignatureVerifyStream_Begin	Source/Storm/Source/SSignature	sourcemap	37	37	0	1.000	MATCH		95	0
 0041d410	0041d414	Storm::Source::SSignature::SSignatureVerifyStream_GetSignatureLength	Source/Storm/Source/SSignature	sourcemap	2	2	0	1.000	MATCH		4	0
 0041d420	0041d4c8	Storm::Source::SSignature::SSignatureVerifyStream_ProvideData	Source/Storm/Source/SSignature	sourcemap	76	76	0	1.000	MATCH		168	0
-0041d4d0	0041d521	Storm::Source::SSignature::SSIG_InitRSAPair	Source/Storm/Source/SSignature	sourcemap	29	21	0	0.480	OUR-8		27	4
-0041d530	0041d588	Storm::Source::SSignature::SSIG_FreeRSAPair	Source/Storm/Source/SSignature	sourcemap	30	30	0	1.000	MATCH	1 refs unverified	88	0
+0041d4d0	0041d521	Storm::Source::SSignature::RsaKey::RsaKey	Source/Storm/Source/SSignature	sourcemap	29	29	0	1.000	MATCH	1 refs unverified	81	0
+0041d530	0041d588	Storm::Source::SSignature::RsaKey::~RsaKey	Source/Storm/Source/SSignature	sourcemap	30	30	0	1.000	MATCH	1 refs unverified	88	0
 0041d590	0041d6cc	Storm::Source::SSignature::SSignatureGenerate	Source/Storm/Source/SSignature	sourcemap	117	117	0	1.000	MATCH	1 refs unverified	316	0
 0041d6d0	0041d7c7	Storm::Source::SSignature::SSignatureVerifyStream_Finish	Source/Storm/Source/SSignature	sourcemap	91	91	0	1.000	MATCH	1 refs unverified	247	0
 0041d7d0	0041d809	Storm::Source::SSignature::SSignatureVerify	Source/Storm/Source/SSignature	sourcemap	25	25	0	1.000	MATCH		57	0
@@ -3900,7 +3900,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00490780	00490b9c	D2Client::UI::Inv::EQUIP_ItemRight	Source/D2Client/UI/Inv	sourcemap	342	342	0	1.000	MATCH	10 refs unverified	1020	0
 00490ba0	00490fbc	D2Client::UI::Inv::EQUIP_ItemLeft	Source/D2Client/UI/Inv	sourcemap	342	342	0	1.000	MATCH	9 refs unverified	1019	0
 00490fc0	0049129c	D2Client::UI::Inv::EQUIP_ItemDefault	Source/D2Client/UI/Inv	sourcemap	246	246	0	1.000	MATCH	6 refs unverified	705	0
-004912a0	004917bf	D2Client::UI::Inv::ClickItemHandler	Source/D2Client/UI/Inv	sourcemap	402	403	0	0.860	OUR+1		1274	37
+004912a0	004917bf	D2Client::UI::Inv::ClickItemHandler	Source/D2Client/UI/Inv	sourcemap	402	402	0	1.000	MATCH	47 refs unverified	1311	0
 004917c0	00491934	D2Client::UI::Inv::INPUT_InventoryRightClick	Source/D2Client/UI/Inv	sourcemap	126	126	0	1.000	MATCH	11 refs unverified	372	0
 00491940	00491ac3	D2Client::UI::Inv::SelectDefaultTabForNPC	Source/D2Client/UI/Inv	sourcemap	72	72	0	1.000	MATCH	13 refs unverified	261	0
 00491ad0	00491d11	D2Client::UI::Inv::INV_HandleRightClick	Source/D2Client/UI/Inv	sourcemap	171	167	0	0.793	OUR-4		465	88
@@ -11804,9 +11804,9 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0060e270	0060e27b	Unreferenced_0060e270	Source/D2Common/Chat/stpl_StringEntryNode	name	5	5	0	1.000	MATCH		11	0
 0060e280	0060e284	Unreferenced_0060e280	Source/D2Common/Chat/stpl_StringEntryNode	name	2	2	0	1.000	MATCH		4	0
 0060e290	0060e29e	D2Common::Drlg::DrlgGrid::ResetGrid_Unref_0060e290	Source/D2Common/Drlg/DrlgGrid	sourcemap	3	3	0	1.000	MATCH		14	0
-0060e2a0	0060e2d9	UStringEntryNode::TSGrowableArray<>::CalcChunkSize	Source/D2Common/Drlg/stpl_StringEntryNode	sourcemap	21	21	0	1.000	MATCH		57	0
+0060e2a0	0060e2d9	UStringEntryNode::TSGrowableArray<>::CalcChunkSize	Source/D2Common/Chat/Ignorelist	sourcemap	21	21	0	1.000	MATCH		57	0
 0060e2e0	0060e2ff	UStringEntryNode::TSGrowableArray<>::RoundToMultiple	Source/D2Common/Drlg/stpl_StringEntryNode	sourcemap	16	16	0	1.000	MATCH		31	0
-0060e300	0060e339	UMappingEntryNode::TSGrowableArray<>::CalcChunkSize	Source/D2Common/Drlg/stpl_MappingEntryNode	sourcemap	21	21	0	1.000	MATCH		57	0
+0060e300	0060e339	UMappingEntryNode::TSGrowableArray<>::CalcChunkSize	Source/D2Common/Chat/Ignorelist	sourcemap	21	21	0	1.000	MATCH		57	0
 0060e340	0060e35f	UMappingEntryNode::TSGrowableArray<>::RoundToMultiple	Source/D2Common/Drlg/stpl_MappingEntryNode	sourcemap	16	16	0	1.000	MATCH		31	0
 0060e360	0060e364	Unreferenced_0060e360	Source/D2Common/Drlg/stpl_MappingEntryNode	name	2	2	0	1.000	MATCH		4	0
 0060e370	0060e388	TSExplicitList<>::Assign	Source/D2Common/Drlg/stpl_StringEntryNode	sourcemap	11	11	0	1.000	MATCH		24	0
@@ -11834,7 +11834,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0060e7a0	0060e7bf	TSHashTable<>::Delete	Source/D2Common/Drlg/stpl_StringEntryNode	sourcemap	17	17	0	1.000	MATCH		31	0
 0060e7c0	0060e7f7	TSExplicitList<>::Next	Source/D2Common/Drlg/stpl_MappingEntryNode	sourcemap	24	24	0	1.000	MATCH		55	0
 0060e800	0060e820	Unreferenced_0060e800	Source/D2Common/Drlg/stpl_MappingEntryNode	name	9	9	0	1.000	MATCH		32	0
-0060e820	0060e862	TSExplicitList<>::UnlinkAll	Source/D2Common/Drlg/stpl_StringEntryNode	sourcemap	28	28	0	1.000	MATCH		66	0
+0060e820	0060e862	TSExplicitList<>::UnlinkAll	Source/D2Common/Chat/Ignorelist	sourcemap	28	28	0	1.000	MATCH		66	0
 0060e870	0060e890	Unreferenced_0060e870	Source/D2Common/Drlg/stpl_StringEntryNode	name	9	9	0	1.000	MATCH		32	0
 0060e890	0060e93b	TSExplicitList<>::LinkNode	Source/D2Common/Drlg/stpl_MappingEntryNode	sourcemap	78	78	0	1.000	MATCH		171	0
 0060e940	0060e95c	TSExplicitList<>::RawNext	Source/D2Common/Drlg/stpl_MappingEntryNode	sourcemap	13	13	0	1.000	MATCH		28	0
@@ -11848,7 +11848,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0060ec00	0060ec38	TSHashTable<>::Next	Source/D2Common/Drlg/stpl_MappingEntryNode	sourcemap	24	24	0	1.000	MATCH		56	0
 0060ec40	0060ec7c	Destructor_Unreferenced	Source/D2Common/Drlg/stpl_StringEntryNode	sourcemap	23	23	0	1.000	MATCH		60	0
 0060ec80	0060eca5	TSExplicitList<>::ChangeLinkOffset	Source/D2Common/Chat/Ignorelist	sourcemap	18	18	0	1.000	MATCH		37	0
-0060ecb0	0060ecf2	TSExplicitList<>::UnlinkAll	Source/D2Common/Drlg/stpl_MappingEntryNode	sourcemap	28	28	0	1.000	MATCH		66	0
+0060ecb0	0060ecf2	TSExplicitList<>::UnlinkAll	Source/D2Common/Chat/Ignorelist	sourcemap	28	28	0	1.000	MATCH		66	0
 0060ed00	0060ed27	TSExplicitList<>::CopyConstructor	Source/D2Common/Chat/Ignorelist	sourcemap	14	14	0	1.000	MATCH		39	0
 0060ed30	0060ed51	D2Common::Chat::Ignorelist::MappingEntryNode::Destructor	Source/D2Common/Chat/Ignorelist/MappingEntryNode	sourcemap	13	13	0	1.000	MATCH		33	0
 0060ed60	0060ed68	TSHashTable<>::Clear	Source/D2Common/Chat/Ignorelist	sourcemap	3	3	0	1.000	MATCH		8	0
@@ -11936,7 +11936,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00610f90	0061104a	D2Common::Chat::Ignorelist::IgnoreList::AddByAccountName	Source/D2Common/Chat/Ignorelist	sourcemap	68	68	0	1.000	MATCH	1 refs unverified	186	0
 00611050	00611168	D2Common::Chat::Ignorelist::IgnoreList::LoadFromFile	Source/D2Common/Chat/Ignorelist	sourcemap	87	87	0	1.000	MATCH	1 refs unverified	280	0
 00611170	006111f8	TSHashTable<>::New	Source/D2Common/Chat/Ignorelist	exact	52	52	0	1.000	MATCH	1 refs unverified	136	0
-00611200	00611320	IgnoreListImpl::IgnoreListImpl	Source/D2Common/Chat/Ignorelist	sourcemap	75	78	0	0.928	OUR+3		271	7
+00611200	00611320	IgnoreListImpl::IgnoreListImpl	Source/D2Common/Chat/Ignorelist	sourcemap	75	75	20	0.987	INSN_COUNT_MATCH	2 refs differ; 1 refs unverified	282	0
 00611320	006114d3	D2Common::Chat::Ignorelist::AddAccountMapping	Source/D2Common/Chat/Ignorelist	sourcemap	135	135	0	1.000	MATCH	1 refs unverified	435	0
 006114e0	0061155a	D2Common::Chat::Ignorelist::MISC_InitIgnorelist	Source/D2Common/Chat/Ignorelist	sourcemap	39	39	0	1.000	MATCH	3 refs unverified	122	0
 00611560	006115e2	D2Common::Chat::Ignorelist::MISC_GetIgnorelist	Source/D2Common/Chat/Ignorelist	sourcemap	42	42	0	1.000	MATCH	4 refs unverified	130	0
@@ -15450,9 +15450,10 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006c9e98	006c9eb3	_ehhandler$??1AUDIOSTREAM@@QAE@XZ	Source/Storm/Source/SFile	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
 006c9ec0	006c9ec8	_unwindfunclet$??1REQUEST@@QAE@XZ$0	Source/Storm/Source/SFile	sourcemap	2	2	0	1.000	MATCH		8	0
 006c9ec8	006c9ee3	_ehhandler$??1REQUEST@@QAE@XZ	Source/Storm/Source/SFile	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
-006c9ef8	006c9f13	Storm::Source::SSignature::__GSHandlerCheck_EH_6c9ef8	Source/Storm/Source/SSignature	sourcemap	7	2	0	0.000	OUR-5		0	4
-006c9f20	006c9f28	_unwindfunclet$?SSIG_FreeRSAPair@SSignature@Source@Storm@@YIXPAPAUBigData@@@Z$0	Source/Storm/Source/SSignature	bracket	2	2	1	0.500	INSN_COUNT_MATCH	1 refs unverified	5	0
-006c9f28	006c9f43	_ehhandler$?SSIG_FreeRSAPair@SSignature@Source@Storm@@YIXPAPAUBigData@@@Z	Source/Storm/Source/SSignature	exact	7	7	0	1.000	MATCH	2 refs unverified	27	0
+006c9ef0	006c9ef8	_unwindfunclet$??0RsaKey@SSignature@Source@Storm@@QAE@XZ$0	Source/Storm/Source/SSignature	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	8	0
+006c9ef8	006c9f13	_ehhandler$??0RsaKey@SSignature@Source@Storm@@QAE@XZ	Source/Storm/Source/SSignature	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
+006c9f20	006c9f28	_unwindfunclet$??1RsaKey@SSignature@Source@Storm@@QAE@XZ$0	Source/Storm/Source/SSignature	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	8	0
+006c9f28	006c9f43	_ehhandler$??1RsaKey@SSignature@Source@Storm@@QAE@XZ	Source/Storm/Source/SSignature	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
 006c9f50	006c9f58	_unwindfunclet$??1BigData@@QAE@XZ$0	Source/Storm/Source/SBig	sourcemap	2	2	0	1.000	MATCH		8	0
 006c9f58	006c9f73	_ehhandler$??1BigData@@QAE@XZ	Source/Storm/Source/SBig	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
 006c9f80	006c9f88	_unwindfunclet$??0BigData@@QAE@XZ$0	Source/Storm/Source/SBig	sourcemap	2	2	0	1.000	MATCH		8	0

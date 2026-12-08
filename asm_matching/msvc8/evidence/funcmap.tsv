@@ -472,11 +472,11 @@ start	end	name	tu	symbol	method	detail
 00412ba0	00412e37	Storm::Source::SMem::SMEM_AllocateHeapBlock	Source/Storm/Source/SMem	?SMEM_AllocateHeapBlock@SMem@Source@Storm@@YGPAIPAUD2FogHeapDescStrc@@IE@Z	sourcemap	sourcemap SMem.cpp.map
 00412e40	00412f2c	Storm::Source::SMem::SMEM_SatisfyAllocRequest	Source/Storm/Source/SMem	?SMEM_SatisfyAllocRequest@SMem@Source@Storm@@YGPAIPAUD2FogHeapDescStrc@@IIPAH@Z	sourcemap	sourcemap SMem.cpp.map
 00412f30	0041301a	Storm::Source::SMem::SMEM_SatisfyReAllocRequest	Source/Storm/Source/SMem	?SMEM_SatisfyReAllocRequest@SMem@Source@Storm@@YGPAIPAHPAUD2FogHeapDescStrc@@PAXPAUD2FogHeapBlockHdrStrc@@EI@Z	sourcemap	sourcemap SMem.cpp.map
-00413020	004130f2	Storm::Source::SMem::SMemAlloc	Source/Storm/Source/SMem	?SMemAlloc@SMem@Source@Storm@@YGPAXIPADII@Z	sourcemap	sourcemap SMem.cpp.map
+00413020	004130f2	SMemAlloc	Source/Storm/Source/SMem	_SMemAlloc@16	sourcemap	sourcemap SMem.cpp.map
 00413100	00413247	Storm::Source::SMem::SMemDumpState	Source/Storm/Source/SMem	?SMemDumpState@SMem@Source@Storm@@YGHP6GXPAXPAD@Z0@Z	sourcemap	sourcemap SMem.cpp.map
 00413250	0041330c	Storm::Source::SMem::SMemHeapAlloc	Source/Storm/Source/SMem	?SMemHeapAlloc@SMem@Source@Storm@@YGPAIIII@Z	sourcemap	sourcemap SMem.cpp.map
 00413310	004133c4	Storm::Source::SMem::SMemHeapReAlloc	Source/Storm/Source/SMem	?SMemHeapReAlloc@SMem@Source@Storm@@YGPAIIIPAII@Z	sourcemap	sourcemap SMem.cpp.map
-004133d0	00413484	Storm::Source::SMem::SMemReAlloc	Source/Storm/Source/SMem	?SMemReAlloc@SMem@Source@Storm@@YGPAXPAXIPADHI@Z	sourcemap	sourcemap SMem.cpp.map
+004133d0	00413484	SMemReAlloc	Source/Storm/Source/SMem	_SMemReAlloc@20	sourcemap	sourcemap SMem.cpp.map
 00413490	004134c8	Storm::Source::SSTR::SStrChr	Source/Storm/Source/SSTR	?SStrChr@SSTR@Source@Storm@@YGPADPADD@Z	sourcemap	sourcemap SSTR.cpp.map
 004134d0	0041350e	Storm::Source::SSTR::SStrChrR	Source/Storm/Source/SSTR	?SStrChrR@SSTR@Source@Storm@@YGPADPADD@Z	sourcemap	sourcemap SSTR.cpp.map
 00413510	0041354d	Storm::Source::SSTR::SSTR_FindChar	Source/Storm/Source/SSTR	?SSTR_FindChar@SSTR@Source@Storm@@YGPADPADDH@Z	sourcemap	sourcemap SSTR.cpp.map
@@ -830,8 +830,8 @@ start	end	name	tu	symbol	method	detail
 0041d3b0	0041d40f	Storm::Source::SSignature::SSignatureVerifyStream_Begin	Source/Storm/Source/SSignature	?SSignatureVerifyStream_Begin@SSignature@Source@Storm@@YIXPAPAUD2SsigContextStrc@@II@Z	sourcemap	sourcemap SSignature.cpp.map
 0041d410	0041d414	Storm::Source::SSignature::SSignatureVerifyStream_GetSignatureLength	Source/Storm/Source/SSignature	?SSignatureVerifyStream_GetSignatureLength@SSignature@Source@Storm@@YIIPAUD2SsigContextStrc@@@Z	sourcemap	sourcemap SSignature.cpp.map
 0041d420	0041d4c8	Storm::Source::SSignature::SSignatureVerifyStream_ProvideData	Source/Storm/Source/SSignature	?SSignatureVerifyStream_ProvideData@SSignature@Source@Storm@@YIXPAUD2SsigContextStrc@@PAEI@Z	sourcemap	sourcemap SSignature.cpp.map
-0041d4d0	0041d521	Storm::Source::SSignature::SSIG_InitRSAPair	Source/Storm/Source/SSignature	?SSIG_InitRSAPair@SSignature@Source@Storm@@YIPAPAUBigData@@PAPAU4@@Z	sourcemap	sourcemap SSignature.cpp.map
-0041d530	0041d588	Storm::Source::SSignature::SSIG_FreeRSAPair	Source/Storm/Source/SSignature	?SSIG_FreeRSAPair@SSignature@Source@Storm@@YIXPAPAUBigData@@@Z	sourcemap	sourcemap SSignature.cpp.map
+0041d4d0	0041d521	Storm::Source::SSignature::RsaKey::RsaKey	Source/Storm/Source/SSignature	??0RsaKey@SSignature@Source@Storm@@QAE@XZ	sourcemap	sourcemap SSignature.cpp.map
+0041d530	0041d588	Storm::Source::SSignature::RsaKey::~RsaKey	Source/Storm/Source/SSignature	??1RsaKey@SSignature@Source@Storm@@QAE@XZ	sourcemap	sourcemap SSignature.cpp.map
 0041d590	0041d6cc	Storm::Source::SSignature::SSignatureGenerate	Source/Storm/Source/SSignature	?SSignatureGenerate@SSignature@Source@Storm@@YIHPAEPAIPAXH2I2I@Z	sourcemap	sourcemap SSignature.cpp.map
 0041d6d0	0041d7c7	Storm::Source::SSignature::SSignatureVerifyStream_Finish	Source/Storm/Source/SSignature	?SSignatureVerifyStream_Finish@SSignature@Source@Storm@@YIHPAUD2SsigContextStrc@@PAX1@Z	sourcemap	sourcemap SSignature.cpp.map
 0041d7d0	0041d809	Storm::Source::SSignature::SSignatureVerify	Source/Storm/Source/SSignature	?SSignatureVerify@SSignature@Source@Storm@@YIHPAEIPAXI1I@Z	sourcemap	sourcemap SSignature.cpp.map
@@ -11804,9 +11804,9 @@ start	end	name	tu	symbol	method	detail
 0060e270	0060e27b	Unreferenced_0060e270	Source/D2Common/Chat/stpl_StringEntryNode	?Unreferenced_0060e270@@YIHPAV?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@@Z	name	name Unreferenced_0060e270
 0060e280	0060e284	Unreferenced_0060e280	Source/D2Common/Chat/stpl_StringEntryNode	?Unreferenced_0060e280@@YIPAEPAEH@Z	name	name Unreferenced_0060e280
 0060e290	0060e29e	D2Common::Drlg::DrlgGrid::ResetGrid_Unref_0060e290	Source/D2Common/Drlg/DrlgGrid	?ResetGrid_Unref_0060e290@DrlgGrid@Drlg@D2Common@@YIXPAUD2DrlgGridStrc@@@Z	sourcemap	sourcemap DrlgGrid.cpp.map
-0060e2a0	0060e2d9	UStringEntryNode::TSGrowableArray<>::CalcChunkSize	Source/D2Common/Drlg/stpl_StringEntryNode	?CalcChunkSize@?$TSGrowableArray@V?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@@@QAEII@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (bare name)
+0060e2a0	0060e2d9	UStringEntryNode::TSGrowableArray<>::CalcChunkSize	Source/D2Common/Chat/Ignorelist	?CalcChunkSize@?$TSGrowableArray@V?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@@@QAEII@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (the copy the link keeps, Source/D2Common/Chat/Ignorelist)
 0060e2e0	0060e2ff	UStringEntryNode::TSGrowableArray<>::RoundToMultiple	Source/D2Common/Drlg/stpl_StringEntryNode	?RoundToMultiple@?$TSGrowableArray@V?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@@@SGIII@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (bare name)
-0060e300	0060e339	UMappingEntryNode::TSGrowableArray<>::CalcChunkSize	Source/D2Common/Drlg/stpl_MappingEntryNode	?CalcChunkSize@?$TSGrowableArray@V?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@@@QAEII@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (bare name)
+0060e300	0060e339	UMappingEntryNode::TSGrowableArray<>::CalcChunkSize	Source/D2Common/Chat/Ignorelist	?CalcChunkSize@?$TSGrowableArray@V?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@@@QAEII@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (the copy the link keeps, Source/D2Common/Chat/Ignorelist)
 0060e340	0060e35f	UMappingEntryNode::TSGrowableArray<>::RoundToMultiple	Source/D2Common/Drlg/stpl_MappingEntryNode	?RoundToMultiple@?$TSGrowableArray@V?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@@@SGIII@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (bare name)
 0060e360	0060e364	Unreferenced_0060e360	Source/D2Common/Drlg/stpl_MappingEntryNode	?Unreferenced_0060e360@@YIPAEPAEH@Z	name	name Unreferenced_0060e360
 0060e370	0060e388	TSExplicitList<>::Assign	Source/D2Common/Drlg/stpl_StringEntryNode	?Assign@?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@QAEXPAV1@@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (bare name)
@@ -11834,7 +11834,7 @@ start	end	name	tu	symbol	method	detail
 0060e7a0	0060e7bf	TSHashTable<>::Delete	Source/D2Common/Drlg/stpl_StringEntryNode	?Delete@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEXPAUStringEntryNode@@@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (bare name)
 0060e7c0	0060e7f7	TSExplicitList<>::Next	Source/D2Common/Drlg/stpl_MappingEntryNode	?Next@?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@QAEPAUMappingEntryNode@@PAU2@@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (the copy the link keeps, Source/D2Common/Drlg/stpl_MappingEntryNode)
 0060e800	0060e820	Unreferenced_0060e800	Source/D2Common/Drlg/stpl_MappingEntryNode	?Unreferenced_0060e800@@YIPAUStormLinkedListStrc@@PAU1@@Z	name	name Unreferenced_0060e800
-0060e820	0060e862	TSExplicitList<>::UnlinkAll	Source/D2Common/Drlg/stpl_StringEntryNode	?UnlinkAll@?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@QAEXXZ	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (bare name)
+0060e820	0060e862	TSExplicitList<>::UnlinkAll	Source/D2Common/Chat/Ignorelist	?UnlinkAll@?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@QAEXXZ	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (the copy the link keeps, Source/D2Common/Chat/Ignorelist)
 0060e870	0060e890	Unreferenced_0060e870	Source/D2Common/Drlg/stpl_StringEntryNode	?Unreferenced_0060e870@@YIPAUStormLinkedListStrc@@PAU1@@Z	name	name Unreferenced_0060e870
 0060e890	0060e93b	TSExplicitList<>::LinkNode	Source/D2Common/Drlg/stpl_MappingEntryNode	?LinkNode@?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@QAEXPAUMappingEntryNode@@I0@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (bare name)
 0060e940	0060e95c	TSExplicitList<>::RawNext	Source/D2Common/Drlg/stpl_MappingEntryNode	?RawNext@?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@QAEPAUMappingEntryNode@@PAU2@@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (bare name)
@@ -11848,7 +11848,7 @@ start	end	name	tu	symbol	method	detail
 0060ec00	0060ec38	TSHashTable<>::Next	Source/D2Common/Drlg/stpl_MappingEntryNode	?Next@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@PAU2@@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (the copy the link keeps, Source/D2Common/Drlg/stpl_MappingEntryNode)
 0060ec40	0060ec7c	Destructor_Unreferenced	Source/D2Common/Drlg/stpl_StringEntryNode	?Destructor_Unreferenced@@YIXPAV?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@H@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map
 0060ec80	0060eca5	TSExplicitList<>::ChangeLinkOffset	Source/D2Common/Chat/Ignorelist	?ChangeLinkOffset@?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@QAEXH@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (the copy the link keeps, Source/D2Common/Chat/Ignorelist)
-0060ecb0	0060ecf2	TSExplicitList<>::UnlinkAll	Source/D2Common/Drlg/stpl_MappingEntryNode	?UnlinkAll@?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@QAEXXZ	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (bare name)
+0060ecb0	0060ecf2	TSExplicitList<>::UnlinkAll	Source/D2Common/Chat/Ignorelist	?UnlinkAll@?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@QAEXXZ	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (the copy the link keeps, Source/D2Common/Chat/Ignorelist)
 0060ed00	0060ed27	TSExplicitList<>::CopyConstructor	Source/D2Common/Chat/Ignorelist	?CopyConstructor@?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@QAEPAV1@PAV1@@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (the copy the link keeps, Source/D2Common/Chat/Ignorelist)
 0060ed30	0060ed51	D2Common::Chat::Ignorelist::MappingEntryNode::Destructor	Source/D2Common/Chat/Ignorelist/MappingEntryNode	?Destructor@MappingEntryNode@Ignorelist@Chat@D2Common@@YIXPAU1@H@Z	sourcemap	sourcemap MappingEntryNode.cpp.map
 0060ed60	0060ed68	TSHashTable<>::Clear	Source/D2Common/Chat/Ignorelist	?Clear@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEXXZ	sourcemap	sourcemap Ignorelist.cpp.map (the copy the link keeps, Source/D2Common/Chat/Ignorelist)
@@ -14818,9 +14818,10 @@ start	end	name	tu	symbol	method	detail
 006c9e98	006c9eb3	_ehhandler$??1AUDIOSTREAM@@QAE@XZ	Source/Storm/Source/SFile	__ehhandler$??1AUDIOSTREAM@@QAE@XZ	sourcemap	sourcemap SFile.cpp.map
 006c9ec0	006c9ec8	_unwindfunclet$??1REQUEST@@QAE@XZ$0	Source/Storm/Source/SFile	__unwindfunclet$??1REQUEST@@QAE@XZ$0	sourcemap	sourcemap SFile.cpp.map
 006c9ec8	006c9ee3	_ehhandler$??1REQUEST@@QAE@XZ	Source/Storm/Source/SFile	__ehhandler$??1REQUEST@@QAE@XZ	sourcemap	sourcemap SFile.cpp.map
-006c9ef8	006c9f13	Storm::Source::SSignature::__GSHandlerCheck_EH_6c9ef8	Source/Storm/Source/SSignature	?__GSHandlerCheck_EH_6c9ef8@SSignature@Source@Storm@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap SSignature.cpp.map
-006c9f20	006c9f28	_unwindfunclet$?SSIG_FreeRSAPair@SSignature@Source@Storm@@YIXPAPAUBigData@@@Z$0	Source/Storm/Source/SSignature	__unwindfunclet$?SSIG_FreeRSAPair@SSignature@Source@Storm@@YIXPAPAUBigData@@@Z$0	bracket	between 006c9ef8 and 006c9f28
-006c9f28	006c9f43	_ehhandler$?SSIG_FreeRSAPair@SSignature@Source@Storm@@YIXPAPAUBigData@@@Z	Source/Storm/Source/SSignature	__ehhandler$?SSIG_FreeRSAPair@SSignature@Source@Storm@@YIXPAPAUBigData@@@Z	exact	identical code, 7 insns
+006c9ef0	006c9ef8	_unwindfunclet$??0RsaKey@SSignature@Source@Storm@@QAE@XZ$0	Source/Storm/Source/SSignature	__unwindfunclet$??0RsaKey@SSignature@Source@Storm@@QAE@XZ$0	sourcemap	sourcemap SSignature.cpp.map
+006c9ef8	006c9f13	_ehhandler$??0RsaKey@SSignature@Source@Storm@@QAE@XZ	Source/Storm/Source/SSignature	__ehhandler$??0RsaKey@SSignature@Source@Storm@@QAE@XZ	sourcemap	sourcemap SSignature.cpp.map
+006c9f20	006c9f28	_unwindfunclet$??1RsaKey@SSignature@Source@Storm@@QAE@XZ$0	Source/Storm/Source/SSignature	__unwindfunclet$??1RsaKey@SSignature@Source@Storm@@QAE@XZ$0	sourcemap	sourcemap SSignature.cpp.map
+006c9f28	006c9f43	_ehhandler$??1RsaKey@SSignature@Source@Storm@@QAE@XZ	Source/Storm/Source/SSignature	__ehhandler$??1RsaKey@SSignature@Source@Storm@@QAE@XZ	sourcemap	sourcemap SSignature.cpp.map
 006c9f50	006c9f58	_unwindfunclet$??1BigData@@QAE@XZ$0	Source/Storm/Source/SBig	__unwindfunclet$??1BigData@@QAE@XZ$0	sourcemap	sourcemap SBig.cpp.map
 006c9f58	006c9f73	_ehhandler$??1BigData@@QAE@XZ	Source/Storm/Source/SBig	__ehhandler$??1BigData@@QAE@XZ	sourcemap	sourcemap SBig.cpp.map
 006c9f80	006c9f88	_unwindfunclet$??0BigData@@QAE@XZ$0	Source/Storm/Source/SBig	__unwindfunclet$??0BigData@@QAE@XZ$0	sourcemap	sourcemap SBig.cpp.map
