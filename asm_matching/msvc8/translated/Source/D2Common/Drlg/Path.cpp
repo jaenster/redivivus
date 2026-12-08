@@ -1009,7 +1009,7 @@ static BOOL __stdcall DRLGPATH_TryExpandNeighborNode(D2DrlgPathSearchCtxStrc * n
 }
 
 // Already documented: "Expands all 8 directional neighbors of a node in the A* grid search. For each neighbor (diagonal and cardinal), checks collision and calls TryExpandNeighborNode. Called by PathTypeFunc_01."
-static BOOL __stdcall DRLGPATH_ExpandAllNeighbors(D2DrlgPathNodeStrc * pCurNode, D2DrlgPathSearchCtxStrc * pOpenList, D2PathPointStrc tTarget, D2PathTypeArg * pPathTypeArg) {
+static BOOL __stdcall DRLGPATH_ExpandAllNeighbors(D2PathTypeArg * pPathTypeArg, D2DrlgPathSearchCtxStrc * pOpenList, D2PathPointStrc tTarget, D2DrlgPathNodeStrc * pCurNode) {
     D2RoomStrc* pRoom = pPathTypeArg->pRoom;
     const int32_t nCollisionPattern = pPathTypeArg->nCollisionPattern;
     const int32_t nCollisionMask = pPathTypeArg->nCollisionMask;
@@ -1183,7 +1183,7 @@ int32_t __fastcall PATH_FindPathAStarLocalPool(D2PathTypeArg * pPathTypeArg) {
         pClosestNode = pCurNode;
       }
 
-      if (!pCurNode->nHCost || !DRLGPATH_ExpandAllNeighbors(pCurNode, &tSearchCtx, tTargetCoord, pPathTypeArg)) {
+      if (!pCurNode->nHCost || !DRLGPATH_ExpandAllNeighbors(pPathTypeArg, &tSearchCtx, tTargetCoord, pCurNode)) {
         break;
       }
     }

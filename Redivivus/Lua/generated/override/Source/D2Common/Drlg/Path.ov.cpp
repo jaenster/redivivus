@@ -89,7 +89,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(5688, "D2Common.Drlg.Path.DRLGPATH_PropagateNodeCosts", ::D2Common::Drlg::Path::d2lua_ov_5688, 6, "vpp", "D2DrlgPathNodeStrc|D2DrlgPathSearchCtxStrc"),
     D2LUA_OV(5689, "D2Common.Drlg.Path.DRLGPATH_AllocPathNode", ::D2Common::Drlg::Path::d2lua_ov_5689, 6, "pp", "D2DrlgPathNodeStrc|D2DrlgPathSearchCtxStrc"),
     D2LUA_OV(5690, "D2Common.Drlg.Path.DRLGPATH_TryExpandNeighborNode", ::D2Common::Drlg::Path::d2lua_ov_5690, 6, "npccp", "D2DrlgPathSearchCtxStrc|D2DrlgPathNodeStrc"),
-    D2LUA_OV(5691, "D2Common.Drlg.Path.DRLGPATH_ExpandAllNeighbors", ::D2Common::Drlg::Path::d2lua_ov_5691, 6, "nppcp", "D2DrlgPathNodeStrc|D2DrlgPathSearchCtxStrc|D2PathTypeArg"),
+    D2LUA_OV(5691, "D2Common.Drlg.Path.DRLGPATH_ExpandAllNeighbors", ::D2Common::Drlg::Path::d2lua_ov_5691, 6, "nppcp", "D2PathTypeArg|D2DrlgPathSearchCtxStrc|D2DrlgPathNodeStrc"),
     D2LUA_OV(5692, "D2Common.Drlg.Path.DRLGPATH_ExtractPathFromResult2", ::D2Common::Drlg::Path::d2lua_ov_5692, 6, "npp", "D2PathTypeArg|D2DrlgPathNodeStrc"),
     D2LUA_OV(5693, "D2Common.Drlg.Path.DRLGPATH_CheckSurroundingCollisions", ::D2Common::Drlg::Path::d2lua_ov_5693, 6, "np", "D2PathTypeArg"),
     D2LUA_OV(5694, "D2Common.Drlg.Path.PATH_FindPathAStarLocalPool", ::D2Common::Drlg::Path::d2lua_ov_5694, 6, "np", "D2PathTypeArg"),
