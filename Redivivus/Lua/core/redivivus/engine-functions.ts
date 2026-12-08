@@ -5273,10 +5273,21 @@ export interface NS_D2Common_Chat_Ignorelist<T extends Tier> {
     readonly "Unreferenced_00601b70": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => number>;
 }
 export interface NS_D2Common_Chat_Ignorelist_IgnoreList<T extends Tier> {
+    readonly "AddAccountMapping": EngineFunction<(this: void, self: P<T, "IgnoreList">, szRaw: P<T, "char"> | undefined, nRawLen: number) => number>;
+    readonly "AddByAccountName": EngineFunction<(this: void, self: P<T, "IgnoreList">, szAccountName: P<T, "char"> | undefined) => number>;
+    readonly "AddByPattern": EngineFunction<(this: void, self: P<T, "IgnoreList">, szPattern: P<T, "char"> | undefined) => number>;
     readonly "AppendLineToFile": EngineFunction<(this: void, pThis: P<T, "IgnoreList"> | undefined, szLine: P<T, "char"> | undefined) => number>;
+    readonly "CheckAccountNameIgnored": EngineFunction<(this: void, self: P<T, "IgnoreList">, szAccountName: P<T, "char"> | undefined) => number>;
     readonly "CheckCharNameIgnored": EngineFunction<(this: void, pThis: P<T, "IgnoreList"> | undefined, szCharName: P<T, "char"> | undefined) => number>;
+    readonly "CheckIgnored": EngineFunction<(this: void, self: P<T, "IgnoreList">, szPlayerName: P<T, "char"> | undefined) => number>;
+    readonly "ClearAccountMappings": EngineFunction<(this: void, self: P<T, "IgnoreList">) => void>;
     readonly "CloseAppendFile": EngineFunction<(this: void, pThis: P<T, "IgnoreList"> | undefined) => void>;
+    readonly "GetMappedValue": EngineFunction<(this: void, self: P<T, "IgnoreList">, szKey: P<T, "char"> | undefined, szOut: P<T, "char"> | undefined, nOutSize: number) => number>;
+    readonly "GetPersistentSetting": EngineFunction<(this: void, self: P<T, "IgnoreList">) => number>;
     readonly "LoadFromFile": EngineFunction<(this: void, pThis: P<T, "IgnoreList"> | undefined) => void>;
+    readonly "RemoveByAccountName": EngineFunction<(this: void, self: P<T, "IgnoreList">, szAccountName: P<T, "char"> | undefined) => number>;
+    readonly "RemoveByPattern": EngineFunction<(this: void, self: P<T, "IgnoreList">, szPattern: P<T, "char"> | undefined) => number>;
+    readonly "SavePersistentSetting": EngineFunction<(this: void, self: P<T, "IgnoreList">, nPersistent: number) => void>;
     readonly "SaveToFile": EngineFunction<(this: void, pThis: P<T, "IgnoreList"> | undefined) => number>;
 }
 export interface NS_D2Common_Chat_Ignorelist_MappingEntryNode<T extends Tier> {
@@ -6968,21 +6979,10 @@ export interface NS_D2Common_ITEMS_Items<T extends Tier> {
     readonly "TXT_Items_IsNotQuestOrHammerType": EngineFunction<(this: void, nItemClassId: number) => number>;
 }
 export interface NS_D2Common_IgnoreList<T extends Tier> {
-    readonly "AddAccountMapping": EngineFunction<(this: void, szRaw: P<T, "char"> | undefined, nRawLen: number) => number>;
-    readonly "AddByAccountName": EngineFunction<(this: void, szAccountName: P<T, "char"> | undefined) => number>;
-    readonly "AddByPattern": EngineFunction<(this: void, szPattern: P<T, "char"> | undefined) => number>;
-    readonly "CheckAccountNameIgnored": EngineFunction<(this: void, szAccountName: P<T, "char"> | undefined) => number>;
-    readonly "CheckIgnored": EngineFunction<(this: void, szPlayerName: P<T, "char"> | undefined) => number>;
-    readonly "ClearAccountMappings": EngineFunction<(this: void) => void>;
     /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
     readonly "Constructor": RefusedFunction;
     /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
     readonly "Destructor": RefusedFunction;
-    readonly "GetMappedValue": EngineFunction<(this: void, szKey: P<T, "char"> | undefined, szOut: P<T, "char"> | undefined, nOutSize: number) => number>;
-    readonly "GetPersistentSetting": EngineFunction<(this: void) => number>;
-    readonly "RemoveByAccountName": EngineFunction<(this: void, szAccountName: P<T, "char"> | undefined) => number>;
-    readonly "RemoveByPattern": EngineFunction<(this: void, szPattern: P<T, "char"> | undefined) => number>;
-    readonly "SavePersistentSetting": EngineFunction<(this: void, nPersistent: number) => void>;
 }
 export interface NS_D2Common_Logging<T extends Tier> {
     readonly "ProfCore": NS_D2Common_Logging_ProfCore<T>;

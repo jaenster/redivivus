@@ -4,17 +4,22 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-constexpr auto d2lua_ov_4751 = &IgnoreList::GetPersistentSetting;
-constexpr auto d2lua_ov_4752 = &IgnoreList::SavePersistentSetting;
+constexpr auto d2lua_ov_4751 = static_cast<int32_t (IgnoreList::*)()>(&IgnoreList::GetPersistentSetting);
+constexpr auto d2lua_ov_4752 = static_cast<void (IgnoreList::*)(int32_t)>(&IgnoreList::SavePersistentSetting);
 namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_4753 = &AppendLineToFile; }
+struct D2LuaOvProbe_D2Common_Chat_Ignorelist_IgnoreList_4751 : D2LuaOv::ClassOf<decltype(::d2lua_ov_4751)> {
+    virtual void D2LuaOvKey();
+};
+void D2LuaOvProbe_D2Common_Chat_Ignorelist_IgnoreList_4751::D2LuaOvKey() {}
+extern const void* const d2lua_ovvt_4751[] __asm__(D2LUA_OV_SYMBOL("_ZTV53D2LuaOvProbe_D2Common_Chat_Ignorelist_IgnoreList_4751"));
 
-D2LUA_OV_CHECK("D2Common.IgnoreList.GetPersistentSetting", ::d2lua_ov_4751, "n");
-D2LUA_OV_CHECK("D2Common.IgnoreList.SavePersistentSetting", ::d2lua_ov_4752, "vn");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.GetPersistentSetting", ::d2lua_ov_4751, "np");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.SavePersistentSetting", ::d2lua_ov_4752, "vpn");
 D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.AppendLineToFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4753, "npp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4751, "D2Common.IgnoreList.GetPersistentSetting", ::d2lua_ov_4751, 6, "n", ""),
-    D2LUA_OV(4752, "D2Common.IgnoreList.SavePersistentSetting", ::d2lua_ov_4752, 6, "vn", ""),
+    D2LUA_OV_V(4751, "D2Common.Chat.Ignorelist.IgnoreList.GetPersistentSetting", ::d2lua_ov_4751, d2lua_ovvt_4751, 6, "np", "IgnoreList"),
+    D2LUA_OV_V(4752, "D2Common.Chat.Ignorelist.IgnoreList.SavePersistentSetting", ::d2lua_ov_4752, d2lua_ovvt_4751, 6, "vpn", "IgnoreList"),
     D2LUA_OV(4753, "D2Common.Chat.Ignorelist.IgnoreList.AppendLineToFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_4753, 6, "npp", "IgnoreList|char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
