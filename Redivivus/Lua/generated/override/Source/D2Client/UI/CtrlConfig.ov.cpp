@@ -4,156 +4,156 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2642 = &UI_InitializeStatDescriptionPointers; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2643 = &UI_GetControlConfigRowCount; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2644 = &UI_ScrollConfigListVertical; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2645 = &UI_ScrollConfigListHorizontal; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2646 = &UI_GetControlConfigRowAtY; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2647 = &UI_IsMouseInRightColumn; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2648 = &UI_GetControlConfigTabIndex; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2649 = &UI_IsMouseInControlConfigArea; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2650 = &UI_IsMouseOnUpArrow; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2651 = &UI_IsMouseOnDownArrow; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2652 = &UI_IsMouseOnScrollBar; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2653 = &UI_IsMouseOnScrollThumb; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2654 = &UI_IsMouseBelowScrollThumb; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2655 = &UI_IsMouseOverControlConfigTab; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2656 = &UI_IsControlConfigCellClickable; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2657 = &UI_IsMouseOverActiveControlConfigButton; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2658 = &Unreferenced_004a4aa0; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2659 = &UI_UpdateConfigControlsState; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2660 = &UI_GetConfigControlTextColor; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2661 = &UIAction_ResetKeyBindingsToDefaults; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2662 = &CONTROLCONFIG_SaveAndCancel; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2663 = &CONTROLCONFIG_RevertAndClose; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2664 = &CONTROLCONFIG_CalculateColumnBounds; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2665 = &CONTROLCONFIG_Initialize; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2666 = &CONTROLCONFIG_Cleanup; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2667 = &CONTROLCONFIG_OnToggleUI; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2668 = &DRAW_ConfigControlsMenu; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2669 = &InitConfigUiFlags; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2670 = &INPUT_SkillTreeScroll; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2671 = &INPUT_SkillTreeNavigateUp; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2672 = &INPUT_SkillTreeNavigateDown; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2673 = &INPUT_ConfigToggleLeft; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2674 = &INPUT_ConfigToggleRight; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2675 = &INPUT_ConfigAcceptBinding; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2676 = &INPUT_ConfigCancel; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2677 = &UI_ConfigKeyBindModeEnable; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2678 = &UI_ConfigKeyBindModeDisable; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2679 = &UI_ConfigKeyBindModeCancelAndRevert; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2680 = &UI_ConfigHandleMouseClick; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2681 = &INPUT_ConfigMouseDown; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2682 = &INPUT_ConfigConfirmEntry; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2683 = &INPUT_ConfigScreenOpen; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2684 = &INPUT_ConfigKeyBind; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2685 = &INPUT_ConfigKeyBindAlternate; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2686 = &UI_ConfigSetKeyBinding; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2687 = &INPUT_ConfigMouseClick; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2688 = &INPUT_ConfigMouseButtonHandler; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2689 = &INPUT_ConfigMouseWheelScroll; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2690 = &StaticInit_gnUICtrlConfigScrollPosition; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2629 = &UI_InitializeStatDescriptionPointers; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2630 = &UI_GetControlConfigRowCount; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2631 = &UI_ScrollConfigListVertical; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2632 = &UI_ScrollConfigListHorizontal; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2633 = &UI_GetControlConfigRowAtY; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2634 = &UI_IsMouseInRightColumn; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2635 = &UI_GetControlConfigTabIndex; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2636 = &UI_IsMouseInControlConfigArea; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2637 = &UI_IsMouseOnUpArrow; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2638 = &UI_IsMouseOnDownArrow; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2639 = &UI_IsMouseOnScrollBar; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2640 = &UI_IsMouseOnScrollThumb; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2641 = &UI_IsMouseBelowScrollThumb; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2642 = &UI_IsMouseOverControlConfigTab; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2643 = &UI_IsControlConfigCellClickable; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2644 = &UI_IsMouseOverActiveControlConfigButton; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2645 = &Unreferenced_004a4aa0; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2646 = &UI_UpdateConfigControlsState; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2647 = &UI_GetConfigControlTextColor; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2648 = &UIAction_ResetKeyBindingsToDefaults; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2649 = &CONTROLCONFIG_SaveAndCancel; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2650 = &CONTROLCONFIG_RevertAndClose; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2651 = &CONTROLCONFIG_CalculateColumnBounds; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2652 = &CONTROLCONFIG_Initialize; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2653 = &CONTROLCONFIG_Cleanup; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2654 = &CONTROLCONFIG_OnToggleUI; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2655 = &DRAW_ConfigControlsMenu; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2656 = &InitConfigUiFlags; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2657 = &INPUT_SkillTreeScroll; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2658 = &INPUT_SkillTreeNavigateUp; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2659 = &INPUT_SkillTreeNavigateDown; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2660 = &INPUT_ConfigToggleLeft; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2661 = &INPUT_ConfigToggleRight; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2662 = &INPUT_ConfigAcceptBinding; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2663 = &INPUT_ConfigCancel; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2664 = &UI_ConfigKeyBindModeEnable; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2665 = &UI_ConfigKeyBindModeDisable; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2666 = &UI_ConfigKeyBindModeCancelAndRevert; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2667 = &UI_ConfigHandleMouseClick; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2668 = &INPUT_ConfigMouseDown; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2669 = &INPUT_ConfigConfirmEntry; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2670 = &INPUT_ConfigScreenOpen; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2671 = &INPUT_ConfigKeyBind; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2672 = &INPUT_ConfigKeyBindAlternate; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2673 = &UI_ConfigSetKeyBinding; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2674 = &INPUT_ConfigMouseClick; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2675 = &INPUT_ConfigMouseButtonHandler; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2676 = &INPUT_ConfigMouseWheelScroll; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2677 = &StaticInit_gnUICtrlConfigScrollPosition; }
 
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_InitializeStatDescriptionPointers", ::D2Client::UI::ui::d2lua_ov_2642, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetControlConfigRowCount", ::D2Client::UI::ui::d2lua_ov_2643, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ScrollConfigListVertical", ::D2Client::UI::ui::d2lua_ov_2644, "vn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ScrollConfigListHorizontal", ::D2Client::UI::ui::d2lua_ov_2645, "vn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetControlConfigRowAtY", ::D2Client::UI::ui::d2lua_ov_2646, "nn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseInRightColumn", ::D2Client::UI::ui::d2lua_ov_2647, "nn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetControlConfigTabIndex", ::D2Client::UI::ui::d2lua_ov_2648, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseInControlConfigArea", ::D2Client::UI::ui::d2lua_ov_2649, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnUpArrow", ::D2Client::UI::ui::d2lua_ov_2650, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnDownArrow", ::D2Client::UI::ui::d2lua_ov_2651, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnScrollBar", ::D2Client::UI::ui::d2lua_ov_2652, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnScrollThumb", ::D2Client::UI::ui::d2lua_ov_2653, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseBelowScrollThumb", ::D2Client::UI::ui::d2lua_ov_2654, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOverControlConfigTab", ::D2Client::UI::ui::d2lua_ov_2655, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsControlConfigCellClickable", ::D2Client::UI::ui::d2lua_ov_2656, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOverActiveControlConfigButton", ::D2Client::UI::ui::d2lua_ov_2657, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.Unreferenced_004a4aa0", ::D2Client::UI::ui::d2lua_ov_2658, "nn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_UpdateConfigControlsState", ::D2Client::UI::ui::d2lua_ov_2659, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetConfigControlTextColor", ::D2Client::UI::ui::d2lua_ov_2660, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UIAction_ResetKeyBindingsToDefaults", ::D2Client::UI::ui::d2lua_ov_2661, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_SaveAndCancel", ::D2Client::UI::ui::d2lua_ov_2662, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_RevertAndClose", ::D2Client::UI::ui::d2lua_ov_2663, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_CalculateColumnBounds", ::D2Client::UI::ui::d2lua_ov_2664, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_Initialize", ::D2Client::UI::ui::d2lua_ov_2665, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_Cleanup", ::D2Client::UI::ui::d2lua_ov_2666, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_OnToggleUI", ::D2Client::UI::ui::d2lua_ov_2667, "vn");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_ConfigControlsMenu", ::D2Client::UI::ui::d2lua_ov_2668, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.InitConfigUiFlags", ::D2Client::UI::ui::d2lua_ov_2669, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeScroll", ::D2Client::UI::ui::d2lua_ov_2670, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeNavigateUp", ::D2Client::UI::ui::d2lua_ov_2671, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeNavigateDown", ::D2Client::UI::ui::d2lua_ov_2672, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigToggleLeft", ::D2Client::UI::ui::d2lua_ov_2673, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigToggleRight", ::D2Client::UI::ui::d2lua_ov_2674, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigAcceptBinding", ::D2Client::UI::ui::d2lua_ov_2675, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigCancel", ::D2Client::UI::ui::d2lua_ov_2676, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigKeyBindModeEnable", ::D2Client::UI::ui::d2lua_ov_2677, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigKeyBindModeDisable", ::D2Client::UI::ui::d2lua_ov_2678, "vn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigKeyBindModeCancelAndRevert", ::D2Client::UI::ui::d2lua_ov_2679, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigHandleMouseClick", ::D2Client::UI::ui::d2lua_ov_2680, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigMouseDown", ::D2Client::UI::ui::d2lua_ov_2681, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigConfirmEntry", ::D2Client::UI::ui::d2lua_ov_2682, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigScreenOpen", ::D2Client::UI::ui::d2lua_ov_2683, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigKeyBind", ::D2Client::UI::ui::d2lua_ov_2684, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigKeyBindAlternate", ::D2Client::UI::ui::d2lua_ov_2685, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigSetKeyBinding", ::D2Client::UI::ui::d2lua_ov_2686, "vn");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigMouseClick", ::D2Client::UI::ui::d2lua_ov_2687, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigMouseButtonHandler", ::D2Client::UI::ui::d2lua_ov_2688, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigMouseWheelScroll", ::D2Client::UI::ui::d2lua_ov_2689, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.StaticInit_gnUICtrlConfigScrollPosition", ::D2Client::UI::ui::d2lua_ov_2690, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_InitializeStatDescriptionPointers", ::D2Client::UI::ui::d2lua_ov_2629, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetControlConfigRowCount", ::D2Client::UI::ui::d2lua_ov_2630, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ScrollConfigListVertical", ::D2Client::UI::ui::d2lua_ov_2631, "vn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ScrollConfigListHorizontal", ::D2Client::UI::ui::d2lua_ov_2632, "vn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetControlConfigRowAtY", ::D2Client::UI::ui::d2lua_ov_2633, "nn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseInRightColumn", ::D2Client::UI::ui::d2lua_ov_2634, "nn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetControlConfigTabIndex", ::D2Client::UI::ui::d2lua_ov_2635, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseInControlConfigArea", ::D2Client::UI::ui::d2lua_ov_2636, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnUpArrow", ::D2Client::UI::ui::d2lua_ov_2637, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnDownArrow", ::D2Client::UI::ui::d2lua_ov_2638, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnScrollBar", ::D2Client::UI::ui::d2lua_ov_2639, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnScrollThumb", ::D2Client::UI::ui::d2lua_ov_2640, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseBelowScrollThumb", ::D2Client::UI::ui::d2lua_ov_2641, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOverControlConfigTab", ::D2Client::UI::ui::d2lua_ov_2642, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsControlConfigCellClickable", ::D2Client::UI::ui::d2lua_ov_2643, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOverActiveControlConfigButton", ::D2Client::UI::ui::d2lua_ov_2644, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.Unreferenced_004a4aa0", ::D2Client::UI::ui::d2lua_ov_2645, "nn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_UpdateConfigControlsState", ::D2Client::UI::ui::d2lua_ov_2646, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetConfigControlTextColor", ::D2Client::UI::ui::d2lua_ov_2647, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UIAction_ResetKeyBindingsToDefaults", ::D2Client::UI::ui::d2lua_ov_2648, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_SaveAndCancel", ::D2Client::UI::ui::d2lua_ov_2649, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_RevertAndClose", ::D2Client::UI::ui::d2lua_ov_2650, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_CalculateColumnBounds", ::D2Client::UI::ui::d2lua_ov_2651, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_Initialize", ::D2Client::UI::ui::d2lua_ov_2652, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_Cleanup", ::D2Client::UI::ui::d2lua_ov_2653, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.CONTROLCONFIG_OnToggleUI", ::D2Client::UI::ui::d2lua_ov_2654, "vn");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_ConfigControlsMenu", ::D2Client::UI::ui::d2lua_ov_2655, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.InitConfigUiFlags", ::D2Client::UI::ui::d2lua_ov_2656, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeScroll", ::D2Client::UI::ui::d2lua_ov_2657, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeNavigateUp", ::D2Client::UI::ui::d2lua_ov_2658, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeNavigateDown", ::D2Client::UI::ui::d2lua_ov_2659, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigToggleLeft", ::D2Client::UI::ui::d2lua_ov_2660, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigToggleRight", ::D2Client::UI::ui::d2lua_ov_2661, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigAcceptBinding", ::D2Client::UI::ui::d2lua_ov_2662, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigCancel", ::D2Client::UI::ui::d2lua_ov_2663, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigKeyBindModeEnable", ::D2Client::UI::ui::d2lua_ov_2664, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigKeyBindModeDisable", ::D2Client::UI::ui::d2lua_ov_2665, "vn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigKeyBindModeCancelAndRevert", ::D2Client::UI::ui::d2lua_ov_2666, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigHandleMouseClick", ::D2Client::UI::ui::d2lua_ov_2667, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigMouseDown", ::D2Client::UI::ui::d2lua_ov_2668, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigConfirmEntry", ::D2Client::UI::ui::d2lua_ov_2669, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigScreenOpen", ::D2Client::UI::ui::d2lua_ov_2670, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigKeyBind", ::D2Client::UI::ui::d2lua_ov_2671, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigKeyBindAlternate", ::D2Client::UI::ui::d2lua_ov_2672, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ConfigSetKeyBinding", ::D2Client::UI::ui::d2lua_ov_2673, "vn");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigMouseClick", ::D2Client::UI::ui::d2lua_ov_2674, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigMouseButtonHandler", ::D2Client::UI::ui::d2lua_ov_2675, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_ConfigMouseWheelScroll", ::D2Client::UI::ui::d2lua_ov_2676, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.StaticInit_gnUICtrlConfigScrollPosition", ::D2Client::UI::ui::d2lua_ov_2677, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2642, "D2Client.UI.ui.UI_InitializeStatDescriptionPointers", ::D2Client::UI::ui::d2lua_ov_2642, 4, "v", ""),
-    D2LUA_OV(2643, "D2Client.UI.ui.UI_GetControlConfigRowCount", ::D2Client::UI::ui::d2lua_ov_2643, 4, "n", ""),
-    D2LUA_OV(2644, "D2Client.UI.ui.UI_ScrollConfigListVertical", ::D2Client::UI::ui::d2lua_ov_2644, 4, "vn", ""),
-    D2LUA_OV(2645, "D2Client.UI.ui.UI_ScrollConfigListHorizontal", ::D2Client::UI::ui::d2lua_ov_2645, 4, "vn", ""),
-    D2LUA_OV(2646, "D2Client.UI.ui.UI_GetControlConfigRowAtY", ::D2Client::UI::ui::d2lua_ov_2646, 4, "nn", ""),
-    D2LUA_OV(2647, "D2Client.UI.ui.UI_IsMouseInRightColumn", ::D2Client::UI::ui::d2lua_ov_2647, 4, "nn", ""),
-    D2LUA_OV(2648, "D2Client.UI.ui.UI_GetControlConfigTabIndex", ::D2Client::UI::ui::d2lua_ov_2648, 4, "nnn", ""),
-    D2LUA_OV(2649, "D2Client.UI.ui.UI_IsMouseInControlConfigArea", ::D2Client::UI::ui::d2lua_ov_2649, 4, "nnn", ""),
-    D2LUA_OV(2650, "D2Client.UI.ui.UI_IsMouseOnUpArrow", ::D2Client::UI::ui::d2lua_ov_2650, 4, "nnn", ""),
-    D2LUA_OV(2651, "D2Client.UI.ui.UI_IsMouseOnDownArrow", ::D2Client::UI::ui::d2lua_ov_2651, 4, "nnn", ""),
-    D2LUA_OV(2652, "D2Client.UI.ui.UI_IsMouseOnScrollBar", ::D2Client::UI::ui::d2lua_ov_2652, 4, "nnn", ""),
-    D2LUA_OV(2653, "D2Client.UI.ui.UI_IsMouseOnScrollThumb", ::D2Client::UI::ui::d2lua_ov_2653, 4, "nnn", ""),
-    D2LUA_OV(2654, "D2Client.UI.ui.UI_IsMouseBelowScrollThumb", ::D2Client::UI::ui::d2lua_ov_2654, 4, "nnn", ""),
-    D2LUA_OV(2655, "D2Client.UI.ui.UI_IsMouseOverControlConfigTab", ::D2Client::UI::ui::d2lua_ov_2655, 4, "nnn", ""),
-    D2LUA_OV(2656, "D2Client.UI.ui.UI_IsControlConfigCellClickable", ::D2Client::UI::ui::d2lua_ov_2656, 4, "nnn", ""),
-    D2LUA_OV(2657, "D2Client.UI.ui.UI_IsMouseOverActiveControlConfigButton", ::D2Client::UI::ui::d2lua_ov_2657, 4, "nnn", ""),
-    D2LUA_OV(2658, "D2Client.UI.ui.Unreferenced_004a4aa0", ::D2Client::UI::ui::d2lua_ov_2658, 4, "nn", ""),
-    D2LUA_OV(2659, "D2Client.UI.ui.UI_UpdateConfigControlsState", ::D2Client::UI::ui::d2lua_ov_2659, 4, "vnn", ""),
-    D2LUA_OV(2660, "D2Client.UI.ui.UI_GetConfigControlTextColor", ::D2Client::UI::ui::d2lua_ov_2660, 4, "nnn", ""),
-    D2LUA_OV(2661, "D2Client.UI.ui.UIAction_ResetKeyBindingsToDefaults", ::D2Client::UI::ui::d2lua_ov_2661, 4, "v", ""),
-    D2LUA_OV(2662, "D2Client.UI.ui.CONTROLCONFIG_SaveAndCancel", ::D2Client::UI::ui::d2lua_ov_2662, 4, "v", ""),
-    D2LUA_OV(2663, "D2Client.UI.ui.CONTROLCONFIG_RevertAndClose", ::D2Client::UI::ui::d2lua_ov_2663, 4, "v", ""),
-    D2LUA_OV(2664, "D2Client.UI.ui.CONTROLCONFIG_CalculateColumnBounds", ::D2Client::UI::ui::d2lua_ov_2664, 4, "v", ""),
-    D2LUA_OV(2665, "D2Client.UI.ui.CONTROLCONFIG_Initialize", ::D2Client::UI::ui::d2lua_ov_2665, 4, "v", ""),
-    D2LUA_OV(2666, "D2Client.UI.ui.CONTROLCONFIG_Cleanup", ::D2Client::UI::ui::d2lua_ov_2666, 4, "v", ""),
-    D2LUA_OV(2667, "D2Client.UI.ui.CONTROLCONFIG_OnToggleUI", ::D2Client::UI::ui::d2lua_ov_2667, 4, "vn", ""),
-    D2LUA_OV(2668, "D2Client.UI.ui.DRAW_ConfigControlsMenu", ::D2Client::UI::ui::d2lua_ov_2668, 4, "v", ""),
-    D2LUA_OV(2669, "D2Client.UI.ui.InitConfigUiFlags", ::D2Client::UI::ui::d2lua_ov_2669, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2670, "D2Client.UI.ui.INPUT_SkillTreeScroll", ::D2Client::UI::ui::d2lua_ov_2670, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2671, "D2Client.UI.ui.INPUT_SkillTreeNavigateUp", ::D2Client::UI::ui::d2lua_ov_2671, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2672, "D2Client.UI.ui.INPUT_SkillTreeNavigateDown", ::D2Client::UI::ui::d2lua_ov_2672, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2673, "D2Client.UI.ui.INPUT_ConfigToggleLeft", ::D2Client::UI::ui::d2lua_ov_2673, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2674, "D2Client.UI.ui.INPUT_ConfigToggleRight", ::D2Client::UI::ui::d2lua_ov_2674, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2675, "D2Client.UI.ui.INPUT_ConfigAcceptBinding", ::D2Client::UI::ui::d2lua_ov_2675, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2676, "D2Client.UI.ui.INPUT_ConfigCancel", ::D2Client::UI::ui::d2lua_ov_2676, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2677, "D2Client.UI.ui.UI_ConfigKeyBindModeEnable", ::D2Client::UI::ui::d2lua_ov_2677, 4, "v", ""),
-    D2LUA_OV(2678, "D2Client.UI.ui.UI_ConfigKeyBindModeDisable", ::D2Client::UI::ui::d2lua_ov_2678, 4, "vn", ""),
-    D2LUA_OV(2679, "D2Client.UI.ui.UI_ConfigKeyBindModeCancelAndRevert", ::D2Client::UI::ui::d2lua_ov_2679, 4, "v", ""),
-    D2LUA_OV(2680, "D2Client.UI.ui.UI_ConfigHandleMouseClick", ::D2Client::UI::ui::d2lua_ov_2680, 4, "vnn", ""),
-    D2LUA_OV(2681, "D2Client.UI.ui.INPUT_ConfigMouseDown", ::D2Client::UI::ui::d2lua_ov_2681, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2682, "D2Client.UI.ui.INPUT_ConfigConfirmEntry", ::D2Client::UI::ui::d2lua_ov_2682, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2683, "D2Client.UI.ui.INPUT_ConfigScreenOpen", ::D2Client::UI::ui::d2lua_ov_2683, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2684, "D2Client.UI.ui.INPUT_ConfigKeyBind", ::D2Client::UI::ui::d2lua_ov_2684, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2685, "D2Client.UI.ui.INPUT_ConfigKeyBindAlternate", ::D2Client::UI::ui::d2lua_ov_2685, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2686, "D2Client.UI.ui.UI_ConfigSetKeyBinding", ::D2Client::UI::ui::d2lua_ov_2686, 4, "vn", ""),
-    D2LUA_OV(2687, "D2Client.UI.ui.INPUT_ConfigMouseClick", ::D2Client::UI::ui::d2lua_ov_2687, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2688, "D2Client.UI.ui.INPUT_ConfigMouseButtonHandler", ::D2Client::UI::ui::d2lua_ov_2688, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2689, "D2Client.UI.ui.INPUT_ConfigMouseWheelScroll", ::D2Client::UI::ui::d2lua_ov_2689, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2690, "D2Client.UI.ui.StaticInit_gnUICtrlConfigScrollPosition", ::D2Client::UI::ui::d2lua_ov_2690, 4, "v", ""),
+    D2LUA_OV(2629, "D2Client.UI.ui.UI_InitializeStatDescriptionPointers", ::D2Client::UI::ui::d2lua_ov_2629, 4, "v", ""),
+    D2LUA_OV(2630, "D2Client.UI.ui.UI_GetControlConfigRowCount", ::D2Client::UI::ui::d2lua_ov_2630, 4, "n", ""),
+    D2LUA_OV(2631, "D2Client.UI.ui.UI_ScrollConfigListVertical", ::D2Client::UI::ui::d2lua_ov_2631, 4, "vn", ""),
+    D2LUA_OV(2632, "D2Client.UI.ui.UI_ScrollConfigListHorizontal", ::D2Client::UI::ui::d2lua_ov_2632, 4, "vn", ""),
+    D2LUA_OV(2633, "D2Client.UI.ui.UI_GetControlConfigRowAtY", ::D2Client::UI::ui::d2lua_ov_2633, 4, "nn", ""),
+    D2LUA_OV(2634, "D2Client.UI.ui.UI_IsMouseInRightColumn", ::D2Client::UI::ui::d2lua_ov_2634, 4, "nn", ""),
+    D2LUA_OV(2635, "D2Client.UI.ui.UI_GetControlConfigTabIndex", ::D2Client::UI::ui::d2lua_ov_2635, 4, "nnn", ""),
+    D2LUA_OV(2636, "D2Client.UI.ui.UI_IsMouseInControlConfigArea", ::D2Client::UI::ui::d2lua_ov_2636, 4, "nnn", ""),
+    D2LUA_OV(2637, "D2Client.UI.ui.UI_IsMouseOnUpArrow", ::D2Client::UI::ui::d2lua_ov_2637, 4, "nnn", ""),
+    D2LUA_OV(2638, "D2Client.UI.ui.UI_IsMouseOnDownArrow", ::D2Client::UI::ui::d2lua_ov_2638, 4, "nnn", ""),
+    D2LUA_OV(2639, "D2Client.UI.ui.UI_IsMouseOnScrollBar", ::D2Client::UI::ui::d2lua_ov_2639, 4, "nnn", ""),
+    D2LUA_OV(2640, "D2Client.UI.ui.UI_IsMouseOnScrollThumb", ::D2Client::UI::ui::d2lua_ov_2640, 4, "nnn", ""),
+    D2LUA_OV(2641, "D2Client.UI.ui.UI_IsMouseBelowScrollThumb", ::D2Client::UI::ui::d2lua_ov_2641, 4, "nnn", ""),
+    D2LUA_OV(2642, "D2Client.UI.ui.UI_IsMouseOverControlConfigTab", ::D2Client::UI::ui::d2lua_ov_2642, 4, "nnn", ""),
+    D2LUA_OV(2643, "D2Client.UI.ui.UI_IsControlConfigCellClickable", ::D2Client::UI::ui::d2lua_ov_2643, 4, "nnn", ""),
+    D2LUA_OV(2644, "D2Client.UI.ui.UI_IsMouseOverActiveControlConfigButton", ::D2Client::UI::ui::d2lua_ov_2644, 4, "nnn", ""),
+    D2LUA_OV(2645, "D2Client.UI.ui.Unreferenced_004a4aa0", ::D2Client::UI::ui::d2lua_ov_2645, 4, "nn", ""),
+    D2LUA_OV(2646, "D2Client.UI.ui.UI_UpdateConfigControlsState", ::D2Client::UI::ui::d2lua_ov_2646, 4, "vnn", ""),
+    D2LUA_OV(2647, "D2Client.UI.ui.UI_GetConfigControlTextColor", ::D2Client::UI::ui::d2lua_ov_2647, 4, "nnn", ""),
+    D2LUA_OV(2648, "D2Client.UI.ui.UIAction_ResetKeyBindingsToDefaults", ::D2Client::UI::ui::d2lua_ov_2648, 4, "v", ""),
+    D2LUA_OV(2649, "D2Client.UI.ui.CONTROLCONFIG_SaveAndCancel", ::D2Client::UI::ui::d2lua_ov_2649, 4, "v", ""),
+    D2LUA_OV(2650, "D2Client.UI.ui.CONTROLCONFIG_RevertAndClose", ::D2Client::UI::ui::d2lua_ov_2650, 4, "v", ""),
+    D2LUA_OV(2651, "D2Client.UI.ui.CONTROLCONFIG_CalculateColumnBounds", ::D2Client::UI::ui::d2lua_ov_2651, 4, "v", ""),
+    D2LUA_OV(2652, "D2Client.UI.ui.CONTROLCONFIG_Initialize", ::D2Client::UI::ui::d2lua_ov_2652, 4, "v", ""),
+    D2LUA_OV(2653, "D2Client.UI.ui.CONTROLCONFIG_Cleanup", ::D2Client::UI::ui::d2lua_ov_2653, 4, "v", ""),
+    D2LUA_OV(2654, "D2Client.UI.ui.CONTROLCONFIG_OnToggleUI", ::D2Client::UI::ui::d2lua_ov_2654, 4, "vn", ""),
+    D2LUA_OV(2655, "D2Client.UI.ui.DRAW_ConfigControlsMenu", ::D2Client::UI::ui::d2lua_ov_2655, 4, "v", ""),
+    D2LUA_OV(2656, "D2Client.UI.ui.InitConfigUiFlags", ::D2Client::UI::ui::d2lua_ov_2656, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2657, "D2Client.UI.ui.INPUT_SkillTreeScroll", ::D2Client::UI::ui::d2lua_ov_2657, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2658, "D2Client.UI.ui.INPUT_SkillTreeNavigateUp", ::D2Client::UI::ui::d2lua_ov_2658, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2659, "D2Client.UI.ui.INPUT_SkillTreeNavigateDown", ::D2Client::UI::ui::d2lua_ov_2659, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2660, "D2Client.UI.ui.INPUT_ConfigToggleLeft", ::D2Client::UI::ui::d2lua_ov_2660, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2661, "D2Client.UI.ui.INPUT_ConfigToggleRight", ::D2Client::UI::ui::d2lua_ov_2661, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2662, "D2Client.UI.ui.INPUT_ConfigAcceptBinding", ::D2Client::UI::ui::d2lua_ov_2662, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2663, "D2Client.UI.ui.INPUT_ConfigCancel", ::D2Client::UI::ui::d2lua_ov_2663, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2664, "D2Client.UI.ui.UI_ConfigKeyBindModeEnable", ::D2Client::UI::ui::d2lua_ov_2664, 4, "v", ""),
+    D2LUA_OV(2665, "D2Client.UI.ui.UI_ConfigKeyBindModeDisable", ::D2Client::UI::ui::d2lua_ov_2665, 4, "vn", ""),
+    D2LUA_OV(2666, "D2Client.UI.ui.UI_ConfigKeyBindModeCancelAndRevert", ::D2Client::UI::ui::d2lua_ov_2666, 4, "v", ""),
+    D2LUA_OV(2667, "D2Client.UI.ui.UI_ConfigHandleMouseClick", ::D2Client::UI::ui::d2lua_ov_2667, 4, "vnn", ""),
+    D2LUA_OV(2668, "D2Client.UI.ui.INPUT_ConfigMouseDown", ::D2Client::UI::ui::d2lua_ov_2668, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2669, "D2Client.UI.ui.INPUT_ConfigConfirmEntry", ::D2Client::UI::ui::d2lua_ov_2669, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2670, "D2Client.UI.ui.INPUT_ConfigScreenOpen", ::D2Client::UI::ui::d2lua_ov_2670, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2671, "D2Client.UI.ui.INPUT_ConfigKeyBind", ::D2Client::UI::ui::d2lua_ov_2671, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2672, "D2Client.UI.ui.INPUT_ConfigKeyBindAlternate", ::D2Client::UI::ui::d2lua_ov_2672, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2673, "D2Client.UI.ui.UI_ConfigSetKeyBinding", ::D2Client::UI::ui::d2lua_ov_2673, 4, "vn", ""),
+    D2LUA_OV(2674, "D2Client.UI.ui.INPUT_ConfigMouseClick", ::D2Client::UI::ui::d2lua_ov_2674, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2675, "D2Client.UI.ui.INPUT_ConfigMouseButtonHandler", ::D2Client::UI::ui::d2lua_ov_2675, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2676, "D2Client.UI.ui.INPUT_ConfigMouseWheelScroll", ::D2Client::UI::ui::d2lua_ov_2676, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2677, "D2Client.UI.ui.StaticInit_gnUICtrlConfigScrollPosition", ::D2Client::UI::ui::d2lua_ov_2677, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_CtrlConfig = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

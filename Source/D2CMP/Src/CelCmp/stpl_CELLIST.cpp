@@ -17,21 +17,7 @@ static_assert(sizeof(void*) != 4 || sizeof(TSHashObjectChunk<::CELLIST, HASHKEY_
 typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext);
 #endif
 
-template<> void TSExplicitList<CELLIST, -572662307>::Destructor() {
-    TSLink<::CELLIST>** pBackLink;
-    this->UnlinkAll();
-    TSLink<::CELLIST>* pTVar1 = &this->m_terminator;
-    TSLink<::CELLIST>* nNext = pTVar1->m_prevlink;
-    if (!nNext) {
-      return;
-    }
-
-    pBackLink = (TSLink<::CELLIST>**)D2_StormNextLink(pTVar1, -1);
-    *pBackLink = nNext;
-    pTVar1->m_prevlink->m_next = pTVar1->m_next;
-    pTVar1->m_prevlink = 0;
-    pTVar1->m_next = 0;
-}
+template void TSExplicitList<CELLIST, -572662307>::Destructor();
 
 // stpl-orphan: a COMDAT copy in TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16> that no member owns
 void __thiscall Destructor_Unreferenced(TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* pThis) {
@@ -172,86 +158,29 @@ void __thiscall Destructor_Unreferenced(::CELLIST * pThis) {
 }
 
 template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::ReallocData(uint32_t nAlloc) {
-    TSExplicitList<::CELLIST, -572662307>* pBucketSlot;
-    TSExplicitList<::CELLIST, -572662307>* puVar1; // a slot list sits one pointer-sized word (its int link offset, padded) before its terminator
-    TSLink<::CELLIST>** pBackLink2;
-    TSLink<::CELLIST>* pTVar2;
-    TSLink<::CELLIST>* nNext;
-    TSLink<::CELLIST>* pNewTerminator;
-    intptr_t uLinkOffset; // steer-ok: generated form, kept as emitted
-    int uNewSize;
-    uint32_t nSavedNewCount = nAlloc;
-    TSExplicitList<::CELLIST, -572662307>* pBlock = this->m_data;
-    if (nAlloc < this->m_count) {
-      TSLink<::CELLIST>** pBackLink;
-      pBucketSlot = pBlock + nAlloc;
-      do {
-        pTVar2 = &pBucketSlot->m_terminator;
-        ((TSExplicitList<::CELLIST, -572662307>*)((intptr_t*)pTVar2 - 1))->UnlinkAll();
-        nNext = pTVar2->m_prevlink;
-        if (nNext) {
-          uLinkOffset = pTVar2->m_next;
-          pBackLink = (TSLink<::CELLIST>**)D2_StormNextLink(pTVar2, -1);
-          *pBackLink = nNext;
-          pTVar2->m_prevlink->m_next = pTVar2->m_next;
-          pTVar2->m_prevlink = 0;
-          pTVar2->m_next = 0;
+    TSExplicitList<::CELLIST, -572662307>* pOldData = this->m_data;
+    for (uint32_t i = nAlloc; i < this->m_count; i++) {
+      pOldData[i].Destructor();
+    }
+
+    this->m_alloc = nAlloc;
+    this->m_data = (TSExplicitList<::CELLIST, -572662307>*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pOldData, nAlloc * sizeof(TSExplicitList<::CELLIST, -572662307>), D2CMP::s___AV__TSExplicitList_UCELLIST____00741f44, -2, 0x10);
+    if (!this->m_data) {
+      this->m_data = (TSExplicitList<::CELLIST, -572662307>*)Storm::Source::SMem::SMemAlloc(nAlloc * sizeof(TSExplicitList<::CELLIST, -572662307>), D2CMP::s___AV__TSExplicitList_UCELLIST____00741f44, -2, 0);
+      if (pOldData) {
+        uint32_t nCount = nAlloc >= this->m_count ? this->m_count : nAlloc;
+        for (uint32_t i = 0; i < nCount; i++) {
+          TSExplicitList<::CELLIST, -572662307>* pNew = &this->m_data[i];
+          if (pNew) {
+            pNew->CopyConstructor(&pOldData[i]);
+          }
+
+          pOldData[i].Destructor();
         }
 
-        nAlloc++;
-        pBucketSlot = (TSExplicitList<::CELLIST, -572662307>*)(pTVar2 + 1);
-      } while (nAlloc < this->m_count);
+        Storm::Source::SMem::SMemFree(pOldData, D2CMP::s___AV__TSExplicitList_UCELLIST____00741f44, -2, 0);
+      }
     }
-
-    this->m_alloc = nSavedNewCount;
-    pBucketSlot = (TSExplicitList<::CELLIST, -572662307>*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pBlock, nSavedNewCount * sizeof(TSExplicitList<::CELLIST, -572662307>), D2CMP::s___AV__TSExplicitList_UCELLIST____00741f44, -2, 0x10);
-    this->m_data = pBucketSlot;
-    if (pBucketSlot) {
-      return;
-    }
-
-    pBucketSlot = (TSExplicitList<::CELLIST, -572662307>*)Storm::Source::SMem::SMemAlloc(nSavedNewCount * sizeof(TSExplicitList<::CELLIST, -572662307>), D2CMP::s___AV__TSExplicitList_UCELLIST____00741f44, -2, 0);
-    this->m_data = pBucketSlot;
-    if (!pBlock) {
-      return;
-    }
-
-    nAlloc = this->m_count;
-    if (nSavedNewCount < this->m_count) {
-      nAlloc = nSavedNewCount;
-    }
-    if (nAlloc > 0) {
-      pBucketSlot = pBlock;
-      do {
-        nNext = &pBucketSlot->m_terminator;
-        puVar1 = (TSExplicitList<::CELLIST, -572662307>*)(-(intptr_t)sizeof(intptr_t) - (intptr_t)pBlock + (intptr_t)nNext + (intptr_t)this->m_data);
-        if (puVar1) {
-          pNewTerminator = &puVar1->m_terminator;
-          pNewTerminator->m_prevlink = 0;
-          puVar1->m_terminator.m_next = 0;
-          uNewSize = ((TSExplicitList<::CELLIST, -572662307>*)((intptr_t*)nNext - 1))->m_linkoffset;
-          pNewTerminator->m_prevlink = pNewTerminator;
-          puVar1->m_linkoffset = uNewSize;
-          puVar1->m_terminator.m_next = ~(intptr_t)pNewTerminator;
-        }
-
-        ((TSExplicitList<::CELLIST, -572662307>*)((intptr_t*)nNext - 1))->UnlinkAll();
-        pTVar2 = nNext->m_prevlink;
-        if (pTVar2) {
-          uLinkOffset = nNext->m_next;
-          pBackLink2 = (TSLink<::CELLIST>**)D2_StormNextLink(nNext, -1);
-          *pBackLink2 = pTVar2;
-          nNext->m_prevlink->m_next = nNext->m_next;
-          nNext->m_prevlink = 0;
-          nNext->m_next = 0;
-        }
-
-        pBucketSlot = (TSExplicitList<::CELLIST, -572662307>*)(nNext + 1);
-        nAlloc--;
-      } while (nAlloc);
-    }
-
-    Storm::Source::SMem::SMemFree(pBlock, D2CMP::s___AV__TSExplicitList_UCELLIST____00741f44, -2, 0);
 }
 
 template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor() {

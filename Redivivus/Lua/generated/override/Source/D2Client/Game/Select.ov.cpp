@@ -4,78 +4,78 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1872 = &SELECT_GetConstant13_X; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1873 = &SELECT_GetConstant13_Y; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1874 = &SetSelectedUnit_I; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1875 = &ClearSelectedUnit; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1876 = &SetCanBeSelectedToFalse; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1877 = &SELECT_IsWarpDoubleClicked; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1878 = &SELECT_ScreenToWorldCoords; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1879 = &SELECT_HandleMouseInput; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1880 = &SELECT_IsDoorBlockingUnit; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1881 = &SELECT_IsUnitBehindDoor; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1882 = &SELECT_GetDistanceSquared; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1883 = &SELECT_HasSelectedUnit; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1884 = &SELECT_SetPetSeedTimestamp; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1885 = &SELECT_SetExclusionRect; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1886 = &SKILL_FindTargetInRange; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1887 = &UnitIsOfTypeMonster; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1888 = &SELECT_FindTargetInFacingDirection; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1889 = &SELECT_GetTargetCoords; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1890 = static_cast<D2UnitStrc * (__fastcall *)(D2SkillStrc *, D2UnitStrc *, int32_t *, int32_t *, uint8_t, int32_t)>(&SKILL_ValidateTarget); }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1891 = &SELECT_InitConstants; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1892 = &GetSelectedUnit; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1893 = &SELECT_UpdateUnitSelection; }
-namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1894 = &SELECT_UpdateSelectedUnit; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1864 = &SELECT_GetConstant13_X; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1865 = &SELECT_GetConstant13_Y; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1866 = &SetSelectedUnit_I; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1867 = &ClearSelectedUnit; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1868 = &SetCanBeSelectedToFalse; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1869 = &SELECT_IsWarpDoubleClicked; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1870 = &SELECT_ScreenToWorldCoords; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1871 = &SELECT_HandleMouseInput; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1872 = &SELECT_IsDoorBlockingUnit; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1873 = &SELECT_IsUnitBehindDoor; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1874 = &SELECT_GetDistanceSquared; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1875 = &SELECT_HasSelectedUnit; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1876 = &SELECT_SetPetSeedTimestamp; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1877 = &SELECT_SetExclusionRect; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1878 = &SKILL_FindTargetInRange; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1879 = &UnitIsOfTypeMonster; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1880 = &SELECT_FindTargetInFacingDirection; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1881 = &SELECT_GetTargetCoords; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1882 = static_cast<D2UnitStrc * (__fastcall *)(D2SkillStrc *, D2UnitStrc *, int32_t *, int32_t *, uint8_t, int32_t)>(&SKILL_ValidateTarget); }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1883 = &SELECT_InitConstants; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1884 = &GetSelectedUnit; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1885 = &SELECT_UpdateUnitSelection; }
+namespace D2Client::GAME::Select { constexpr auto d2lua_ov_1886 = &SELECT_UpdateSelectedUnit; }
 
-D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_GetConstant13_X", ::D2Client::GAME::Select::d2lua_ov_1872, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_GetConstant13_Y", ::D2Client::GAME::Select::d2lua_ov_1873, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SetSelectedUnit_I", ::D2Client::GAME::Select::d2lua_ov_1874, "vw");
-D2LUA_OV_CHECK("D2Client.GAME.Select.ClearSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_1875, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SetCanBeSelectedToFalse", ::D2Client::GAME::Select::d2lua_ov_1876, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_IsWarpDoubleClicked", ::D2Client::GAME::Select::d2lua_ov_1877, "nnwnnnpw");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_ScreenToWorldCoords", ::D2Client::GAME::Select::d2lua_ov_1878, "vpp");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_HandleMouseInput", ::D2Client::GAME::Select::d2lua_ov_1879, "npp");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_IsDoorBlockingUnit", ::D2Client::GAME::Select::d2lua_ov_1880, "nww");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_IsUnitBehindDoor", ::D2Client::GAME::Select::d2lua_ov_1881, "nww");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_GetDistanceSquared", ::D2Client::GAME::Select::d2lua_ov_1882, "nww");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_HasSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_1883, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_SetPetSeedTimestamp", ::D2Client::GAME::Select::d2lua_ov_1884, "vwwn");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_SetExclusionRect", ::D2Client::GAME::Select::d2lua_ov_1885, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SKILL_FindTargetInRange", ::D2Client::GAME::Select::d2lua_ov_1886, "wpwppp");
-D2LUA_OV_CHECK("D2Client.GAME.Select.UnitIsOfTypeMonster", ::D2Client::GAME::Select::d2lua_ov_1887, "nwp");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_FindTargetInFacingDirection", ::D2Client::GAME::Select::d2lua_ov_1888, "wwp");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_GetTargetCoords", ::D2Client::GAME::Select::d2lua_ov_1889, "wpwp");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SKILL_ValidateTarget", ::D2Client::GAME::Select::d2lua_ov_1890, "wpwppnn");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_InitConstants", ::D2Client::GAME::Select::d2lua_ov_1891, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Select.GetSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_1892, "w");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_UpdateUnitSelection", ::D2Client::GAME::Select::d2lua_ov_1893, "vw");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_UpdateSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_1894, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_GetConstant13_X", ::D2Client::GAME::Select::d2lua_ov_1864, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_GetConstant13_Y", ::D2Client::GAME::Select::d2lua_ov_1865, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SetSelectedUnit_I", ::D2Client::GAME::Select::d2lua_ov_1866, "vw");
+D2LUA_OV_CHECK("D2Client.GAME.Select.ClearSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_1867, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SetCanBeSelectedToFalse", ::D2Client::GAME::Select::d2lua_ov_1868, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_IsWarpDoubleClicked", ::D2Client::GAME::Select::d2lua_ov_1869, "nnwnnnpw");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_ScreenToWorldCoords", ::D2Client::GAME::Select::d2lua_ov_1870, "vpp");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_HandleMouseInput", ::D2Client::GAME::Select::d2lua_ov_1871, "npp");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_IsDoorBlockingUnit", ::D2Client::GAME::Select::d2lua_ov_1872, "nww");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_IsUnitBehindDoor", ::D2Client::GAME::Select::d2lua_ov_1873, "nww");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_GetDistanceSquared", ::D2Client::GAME::Select::d2lua_ov_1874, "nww");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_HasSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_1875, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_SetPetSeedTimestamp", ::D2Client::GAME::Select::d2lua_ov_1876, "vwwn");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_SetExclusionRect", ::D2Client::GAME::Select::d2lua_ov_1877, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SKILL_FindTargetInRange", ::D2Client::GAME::Select::d2lua_ov_1878, "wpwppp");
+D2LUA_OV_CHECK("D2Client.GAME.Select.UnitIsOfTypeMonster", ::D2Client::GAME::Select::d2lua_ov_1879, "nwp");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_FindTargetInFacingDirection", ::D2Client::GAME::Select::d2lua_ov_1880, "wwp");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_GetTargetCoords", ::D2Client::GAME::Select::d2lua_ov_1881, "wpwp");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SKILL_ValidateTarget", ::D2Client::GAME::Select::d2lua_ov_1882, "wpwppnn");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_InitConstants", ::D2Client::GAME::Select::d2lua_ov_1883, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Select.GetSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_1884, "w");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_UpdateUnitSelection", ::D2Client::GAME::Select::d2lua_ov_1885, "vw");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_UpdateSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_1886, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1872, "D2Client.GAME.Select.SELECT_GetConstant13_X", ::D2Client::GAME::Select::d2lua_ov_1872, 4, "n", ""),
-    D2LUA_OV(1873, "D2Client.GAME.Select.SELECT_GetConstant13_Y", ::D2Client::GAME::Select::d2lua_ov_1873, 4, "n", ""),
-    D2LUA_OV(1874, "D2Client.GAME.Select.SetSelectedUnit_I", ::D2Client::GAME::Select::d2lua_ov_1874, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(1875, "D2Client.GAME.Select.ClearSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_1875, 4, "v", ""),
-    D2LUA_OV(1876, "D2Client.GAME.Select.SetCanBeSelectedToFalse", ::D2Client::GAME::Select::d2lua_ov_1876, 4, "v", ""),
-    D2LUA_OV(1877, "D2Client.GAME.Select.SELECT_IsWarpDoubleClicked", ::D2Client::GAME::Select::d2lua_ov_1877, 4, "nnwnnnpw", "D2UnitStrc|int|D2UnitStrc"),
-    D2LUA_OV(1878, "D2Client.GAME.Select.SELECT_ScreenToWorldCoords", ::D2Client::GAME::Select::d2lua_ov_1878, 4, "vpp", "int|int"),
-    D2LUA_OV(1879, "D2Client.GAME.Select.SELECT_HandleMouseInput", ::D2Client::GAME::Select::d2lua_ov_1879, 4, "npp", "int|int"),
-    D2LUA_OV(1880, "D2Client.GAME.Select.SELECT_IsDoorBlockingUnit", ::D2Client::GAME::Select::d2lua_ov_1880, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(1881, "D2Client.GAME.Select.SELECT_IsUnitBehindDoor", ::D2Client::GAME::Select::d2lua_ov_1881, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(1882, "D2Client.GAME.Select.SELECT_GetDistanceSquared", ::D2Client::GAME::Select::d2lua_ov_1882, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(1883, "D2Client.GAME.Select.SELECT_HasSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_1883, 4, "n", ""),
-    D2LUA_OV(1884, "D2Client.GAME.Select.SELECT_SetPetSeedTimestamp", ::D2Client::GAME::Select::d2lua_ov_1884, 4, "vwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(1885, "D2Client.GAME.Select.SELECT_SetExclusionRect", ::D2Client::GAME::Select::d2lua_ov_1885, 4, "vp", "RECT"),
-    D2LUA_OV(1886, "D2Client.GAME.Select.SKILL_FindTargetInRange", ::D2Client::GAME::Select::d2lua_ov_1886, 4, "wpwppp", "D2UnitStrc|D2SkillStrc|D2UnitStrc|int|int|D2SkillsTxt"),
-    D2LUA_OV(1887, "D2Client.GAME.Select.UnitIsOfTypeMonster", ::D2Client::GAME::Select::d2lua_ov_1887, 4, "nwp", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(1888, "D2Client.GAME.Select.SELECT_FindTargetInFacingDirection", ::D2Client::GAME::Select::d2lua_ov_1888, 4, "wwp", "D2UnitStrc|D2UnitStrc|D2SkillsTxt"),
-    D2LUA_OV(1889, "D2Client.GAME.Select.SELECT_GetTargetCoords", ::D2Client::GAME::Select::d2lua_ov_1889, 4, "wpwp", "D2UnitStrc|int|D2UnitStrc|int"),
-    D2LUA_OV(1890, "D2Client.GAME.Select.SKILL_ValidateTarget", ::D2Client::GAME::Select::d2lua_ov_1890, 4, "wpwppnn", "D2UnitStrc|D2SkillStrc|D2UnitStrc|int32_t|int32_t"),
-    D2LUA_OV(1891, "D2Client.GAME.Select.SELECT_InitConstants", ::D2Client::GAME::Select::d2lua_ov_1891, 4, "v", ""),
-    D2LUA_OV(1892, "D2Client.GAME.Select.GetSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_1892, 4, "w", "D2UnitStrc"),
-    D2LUA_OV(1893, "D2Client.GAME.Select.SELECT_UpdateUnitSelection", ::D2Client::GAME::Select::d2lua_ov_1893, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(1894, "D2Client.GAME.Select.SELECT_UpdateSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_1894, 4, "v", ""),
+    D2LUA_OV(1864, "D2Client.GAME.Select.SELECT_GetConstant13_X", ::D2Client::GAME::Select::d2lua_ov_1864, 4, "n", ""),
+    D2LUA_OV(1865, "D2Client.GAME.Select.SELECT_GetConstant13_Y", ::D2Client::GAME::Select::d2lua_ov_1865, 4, "n", ""),
+    D2LUA_OV(1866, "D2Client.GAME.Select.SetSelectedUnit_I", ::D2Client::GAME::Select::d2lua_ov_1866, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(1867, "D2Client.GAME.Select.ClearSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_1867, 4, "v", ""),
+    D2LUA_OV(1868, "D2Client.GAME.Select.SetCanBeSelectedToFalse", ::D2Client::GAME::Select::d2lua_ov_1868, 4, "v", ""),
+    D2LUA_OV(1869, "D2Client.GAME.Select.SELECT_IsWarpDoubleClicked", ::D2Client::GAME::Select::d2lua_ov_1869, 4, "nnwnnnpw", "D2UnitStrc|int|D2UnitStrc"),
+    D2LUA_OV(1870, "D2Client.GAME.Select.SELECT_ScreenToWorldCoords", ::D2Client::GAME::Select::d2lua_ov_1870, 4, "vpp", "int|int"),
+    D2LUA_OV(1871, "D2Client.GAME.Select.SELECT_HandleMouseInput", ::D2Client::GAME::Select::d2lua_ov_1871, 4, "npp", "int|int"),
+    D2LUA_OV(1872, "D2Client.GAME.Select.SELECT_IsDoorBlockingUnit", ::D2Client::GAME::Select::d2lua_ov_1872, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(1873, "D2Client.GAME.Select.SELECT_IsUnitBehindDoor", ::D2Client::GAME::Select::d2lua_ov_1873, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(1874, "D2Client.GAME.Select.SELECT_GetDistanceSquared", ::D2Client::GAME::Select::d2lua_ov_1874, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(1875, "D2Client.GAME.Select.SELECT_HasSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_1875, 4, "n", ""),
+    D2LUA_OV(1876, "D2Client.GAME.Select.SELECT_SetPetSeedTimestamp", ::D2Client::GAME::Select::d2lua_ov_1876, 4, "vwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(1877, "D2Client.GAME.Select.SELECT_SetExclusionRect", ::D2Client::GAME::Select::d2lua_ov_1877, 4, "vp", "RECT"),
+    D2LUA_OV(1878, "D2Client.GAME.Select.SKILL_FindTargetInRange", ::D2Client::GAME::Select::d2lua_ov_1878, 4, "wpwppp", "D2UnitStrc|D2SkillStrc|D2UnitStrc|int|int|D2SkillsTxt"),
+    D2LUA_OV(1879, "D2Client.GAME.Select.UnitIsOfTypeMonster", ::D2Client::GAME::Select::d2lua_ov_1879, 4, "nwp", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(1880, "D2Client.GAME.Select.SELECT_FindTargetInFacingDirection", ::D2Client::GAME::Select::d2lua_ov_1880, 4, "wwp", "D2UnitStrc|D2UnitStrc|D2SkillsTxt"),
+    D2LUA_OV(1881, "D2Client.GAME.Select.SELECT_GetTargetCoords", ::D2Client::GAME::Select::d2lua_ov_1881, 4, "wpwp", "D2UnitStrc|int|D2UnitStrc|int"),
+    D2LUA_OV(1882, "D2Client.GAME.Select.SKILL_ValidateTarget", ::D2Client::GAME::Select::d2lua_ov_1882, 4, "wpwppnn", "D2UnitStrc|D2SkillStrc|D2UnitStrc|int32_t|int32_t"),
+    D2LUA_OV(1883, "D2Client.GAME.Select.SELECT_InitConstants", ::D2Client::GAME::Select::d2lua_ov_1883, 4, "v", ""),
+    D2LUA_OV(1884, "D2Client.GAME.Select.GetSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_1884, 4, "w", "D2UnitStrc"),
+    D2LUA_OV(1885, "D2Client.GAME.Select.SELECT_UpdateUnitSelection", ::D2Client::GAME::Select::d2lua_ov_1885, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(1886, "D2Client.GAME.Select.SELECT_UpdateSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_1886, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Game_Select = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

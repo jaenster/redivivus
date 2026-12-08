@@ -4,18 +4,18 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::GAME::CCmd { constexpr auto d2lua_ov_7467 = &IsTokenFirstGame; }
-namespace D2Game::GAME::CCmd { constexpr auto d2lua_ov_7468 = &NET_D2GS_SERVER_ProcessClientMessage_GameSetup; }
-namespace D2Game::GAME::CCmd { constexpr auto d2lua_ov_7469 = &NET_D2GS_SERVER_ProcessClientMessage_InGame; }
+namespace D2Game::GAME::CCmd { constexpr auto d2lua_ov_7445 = &IsTokenFirstGame; }
+namespace D2Game::GAME::CCmd { constexpr auto d2lua_ov_7446 = &NET_D2GS_SERVER_ProcessClientMessage_GameSetup; }
+namespace D2Game::GAME::CCmd { constexpr auto d2lua_ov_7447 = &NET_D2GS_SERVER_ProcessClientMessage_InGame; }
 
-D2LUA_OV_CHECK("D2Game.GAME.CCmd.IsTokenFirstGame", ::D2Game::GAME::CCmd::d2lua_ov_7467, "nnnp");
-D2LUA_OV_CHECK("D2Game.GAME.CCmd.NET_D2GS_SERVER_ProcessClientMessage_GameSetup", ::D2Game::GAME::CCmd::d2lua_ov_7468, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.CCmd.NET_D2GS_SERVER_ProcessClientMessage_InGame", ::D2Game::GAME::CCmd::d2lua_ov_7469, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.CCmd.IsTokenFirstGame", ::D2Game::GAME::CCmd::d2lua_ov_7445, "nnnp");
+D2LUA_OV_CHECK("D2Game.GAME.CCmd.NET_D2GS_SERVER_ProcessClientMessage_GameSetup", ::D2Game::GAME::CCmd::d2lua_ov_7446, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.CCmd.NET_D2GS_SERVER_ProcessClientMessage_InGame", ::D2Game::GAME::CCmd::d2lua_ov_7447, "vpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7467, "D2Game.GAME.CCmd.IsTokenFirstGame", ::D2Game::GAME::CCmd::d2lua_ov_7467, 2, "nnnp", "char"),
-    D2LUA_OV(7468, "D2Game.GAME.CCmd.NET_D2GS_SERVER_ProcessClientMessage_GameSetup", ::D2Game::GAME::CCmd::d2lua_ov_7468, 2, "vpn", "D2GSClientMsgEnvelopeStrc"),
-    D2LUA_OV(7469, "D2Game.GAME.CCmd.NET_D2GS_SERVER_ProcessClientMessage_InGame", ::D2Game::GAME::CCmd::d2lua_ov_7469, 2, "vpn", "char"),
+    D2LUA_OV(7445, "D2Game.GAME.CCmd.IsTokenFirstGame", ::D2Game::GAME::CCmd::d2lua_ov_7445, 2, "nnnp", "char"),
+    D2LUA_OV(7446, "D2Game.GAME.CCmd.NET_D2GS_SERVER_ProcessClientMessage_GameSetup", ::D2Game::GAME::CCmd::d2lua_ov_7446, 2, "vpn", "D2GSClientMsgEnvelopeStrc"),
+    D2LUA_OV(7447, "D2Game.GAME.CCmd.NET_D2GS_SERVER_ProcessClientMessage_InGame", ::D2Game::GAME::CCmd::d2lua_ov_7447, 2, "vpn", "char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Game_CCmd = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

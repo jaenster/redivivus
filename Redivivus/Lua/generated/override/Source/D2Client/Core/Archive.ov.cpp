@@ -4,18 +4,18 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::Core::Archive { constexpr auto d2lua_ov_877 = &IMAGE_LoadDC6Ex; }
-namespace D2Client::Core::Archive { constexpr auto d2lua_ov_878 = &IMAGE_LoadWeatherDC6ToPointer; }
-namespace D2Client::Core::Archive { constexpr auto d2lua_ov_879 = &DC6_FreeAndDelete; }
+namespace D2Client::Core::Archive { constexpr auto d2lua_ov_870 = &IMAGE_LoadDC6Ex; }
+namespace D2Client::Core::Archive { constexpr auto d2lua_ov_871 = &IMAGE_LoadWeatherDC6ToPointer; }
+namespace D2Client::Core::Archive { constexpr auto d2lua_ov_872 = &DC6_FreeAndDelete; }
 
-D2LUA_OV_CHECK("D2Client.Core.Archive.IMAGE_LoadDC6Ex", ::D2Client::Core::Archive::d2lua_ov_877, "ppn");
-D2LUA_OV_CHECK("D2Client.Core.Archive.IMAGE_LoadWeatherDC6ToPointer", ::D2Client::Core::Archive::d2lua_ov_878, "pppn");
-D2LUA_OV_CHECK("D2Client.Core.Archive.DC6_FreeAndDelete", ::D2Client::Core::Archive::d2lua_ov_879, "vp");
+D2LUA_OV_CHECK("D2Client.Core.Archive.IMAGE_LoadDC6Ex", ::D2Client::Core::Archive::d2lua_ov_870, "ppn");
+D2LUA_OV_CHECK("D2Client.Core.Archive.IMAGE_LoadWeatherDC6ToPointer", ::D2Client::Core::Archive::d2lua_ov_871, "pppn");
+D2LUA_OV_CHECK("D2Client.Core.Archive.DC6_FreeAndDelete", ::D2Client::Core::Archive::d2lua_ov_872, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(877, "D2Client.Core.Archive.IMAGE_LoadDC6Ex", ::D2Client::Core::Archive::d2lua_ov_877, 4, "ppn", "DC6|char"),
-    D2LUA_OV(878, "D2Client.Core.Archive.IMAGE_LoadWeatherDC6ToPointer", ::D2Client::Core::Archive::d2lua_ov_878, 4, "pppn", "DC6|char|uint32_t"),
-    D2LUA_OV(879, "D2Client.Core.Archive.DC6_FreeAndDelete", ::D2Client::Core::Archive::d2lua_ov_879, 4, "vp", "DC6"),
+    D2LUA_OV(870, "D2Client.Core.Archive.IMAGE_LoadDC6Ex", ::D2Client::Core::Archive::d2lua_ov_870, 4, "ppn", "DC6|char"),
+    D2LUA_OV(871, "D2Client.Core.Archive.IMAGE_LoadWeatherDC6ToPointer", ::D2Client::Core::Archive::d2lua_ov_871, 4, "pppn", "DC6|char|uint32_t"),
+    D2LUA_OV(872, "D2Client.Core.Archive.DC6_FreeAndDelete", ::D2Client::Core::Archive::d2lua_ov_872, 4, "vp", "DC6"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Core_Archive = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

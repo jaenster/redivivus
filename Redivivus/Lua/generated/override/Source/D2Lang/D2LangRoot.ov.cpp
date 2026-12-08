@@ -9,39 +9,39 @@ template <> struct D2LuaOv::Record<::UnicodeChar> {
     template <class V> static void Each(::UnicodeChar& r, V&& v) { v("wChar", r.wChar); }
 };
 
-namespace D2Lang { constexpr auto d2lua_ov_11783 = &UI_FormatNumberWithCommas; }
-namespace D2Lang { constexpr auto d2lua_ov_11784 = static_cast<int32_t (__stdcall *)(uint16_t *, uint8_t *, int32_t)>(&UTF8_DecodeNextChar); }
-namespace D2Lang { constexpr auto d2lua_ov_11785 = &EncodeUTF8CodePoint; }
-namespace D2Lang { constexpr auto d2lua_ov_11786 = &UTF8_GetNextCharWidth; }
-namespace D2Lang { constexpr auto d2lua_ov_11787 = &UTF8_GetStringLength; }
-namespace D2Lang { constexpr auto d2lua_ov_11788 = &UTF8_EncodeCodePoint; }
-namespace D2Lang { constexpr auto d2lua_ov_11789 = &UTF8_ConvertToWideChar; }
-namespace D2Lang { constexpr auto d2lua_ov_11790 = &WideCharToUTF8; }
-namespace D2Lang { constexpr auto d2lua_ov_11791 = &UTF8_GetEncodedLength; }
-namespace D2Lang { constexpr auto d2lua_ov_11792 = &UI_CompareCharsUsingLookupTable; }
+namespace D2Lang { constexpr auto d2lua_ov_11761 = &UI_FormatNumberWithCommas; }
+namespace D2Lang { constexpr auto d2lua_ov_11762 = static_cast<int32_t (__stdcall *)(uint16_t *, uint8_t *, int32_t)>(&UTF8_DecodeNextChar); }
+namespace D2Lang { constexpr auto d2lua_ov_11763 = &EncodeUTF8CodePoint; }
+namespace D2Lang { constexpr auto d2lua_ov_11764 = &UTF8_GetNextCharWidth; }
+namespace D2Lang { constexpr auto d2lua_ov_11765 = &UTF8_GetStringLength; }
+namespace D2Lang { constexpr auto d2lua_ov_11766 = &UTF8_EncodeCodePoint; }
+namespace D2Lang { constexpr auto d2lua_ov_11767 = &UTF8_ConvertToWideChar; }
+namespace D2Lang { constexpr auto d2lua_ov_11768 = &WideCharToUTF8; }
+namespace D2Lang { constexpr auto d2lua_ov_11769 = &UTF8_GetEncodedLength; }
+namespace D2Lang { constexpr auto d2lua_ov_11770 = &UI_CompareCharsUsingLookupTable; }
 
-D2LUA_OV_CHECK("D2Lang.UI_FormatNumberWithCommas", ::D2Lang::d2lua_ov_11783, "vpnn");
-D2LUA_OV_CHECK("D2Lang.UTF8_DecodeNextChar", ::D2Lang::d2lua_ov_11784, "nppn");
-D2LUA_OV_CHECK("D2Lang.EncodeUTF8CodePoint", ::D2Lang::d2lua_ov_11785, "npc");
-D2LUA_OV_CHECK("D2Lang.UTF8_GetNextCharWidth", ::D2Lang::d2lua_ov_11786, "npn");
-D2LUA_OV_CHECK("D2Lang.UTF8_GetStringLength", ::D2Lang::d2lua_ov_11787, "npn");
-D2LUA_OV_CHECK("D2Lang.UTF8_EncodeCodePoint", ::D2Lang::d2lua_ov_11788, "vp");
-D2LUA_OV_CHECK("D2Lang.UTF8_ConvertToWideChar", ::D2Lang::d2lua_ov_11789, "pppn");
-D2LUA_OV_CHECK("D2Lang.WideCharToUTF8", ::D2Lang::d2lua_ov_11790, "pppn");
-D2LUA_OV_CHECK("D2Lang.UTF8_GetEncodedLength", ::D2Lang::d2lua_ov_11791, "npn");
-D2LUA_OV_CHECK("D2Lang.UI_CompareCharsUsingLookupTable", ::D2Lang::d2lua_ov_11792, "nnn");
+D2LUA_OV_CHECK("D2Lang.UI_FormatNumberWithCommas", ::D2Lang::d2lua_ov_11761, "vpnn");
+D2LUA_OV_CHECK("D2Lang.UTF8_DecodeNextChar", ::D2Lang::d2lua_ov_11762, "nppn");
+D2LUA_OV_CHECK("D2Lang.EncodeUTF8CodePoint", ::D2Lang::d2lua_ov_11763, "npc");
+D2LUA_OV_CHECK("D2Lang.UTF8_GetNextCharWidth", ::D2Lang::d2lua_ov_11764, "npn");
+D2LUA_OV_CHECK("D2Lang.UTF8_GetStringLength", ::D2Lang::d2lua_ov_11765, "npn");
+D2LUA_OV_CHECK("D2Lang.UTF8_EncodeCodePoint", ::D2Lang::d2lua_ov_11766, "vp");
+D2LUA_OV_CHECK("D2Lang.UTF8_ConvertToWideChar", ::D2Lang::d2lua_ov_11767, "pppn");
+D2LUA_OV_CHECK("D2Lang.WideCharToUTF8", ::D2Lang::d2lua_ov_11768, "pppn");
+D2LUA_OV_CHECK("D2Lang.UTF8_GetEncodedLength", ::D2Lang::d2lua_ov_11769, "npn");
+D2LUA_OV_CHECK("D2Lang.UI_CompareCharsUsingLookupTable", ::D2Lang::d2lua_ov_11770, "nnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11783, "D2Lang.UI_FormatNumberWithCommas", ::D2Lang::d2lua_ov_11783, 6, "vpnn", "uint16_t"),
-    D2LUA_OV(11784, "D2Lang.UTF8_DecodeNextChar", ::D2Lang::d2lua_ov_11784, 6, "nppn", "uint16_t|uint8_t"),
-    D2LUA_OV(11785, "D2Lang.EncodeUTF8CodePoint", ::D2Lang::d2lua_ov_11785, 6, "npc", "uint8_t"),
-    D2LUA_OV(11786, "D2Lang.UTF8_GetNextCharWidth", ::D2Lang::d2lua_ov_11786, 6, "npn", "uint8_t"),
-    D2LUA_OV(11787, "D2Lang.UTF8_GetStringLength", ::D2Lang::d2lua_ov_11787, 6, "npn", "char"),
-    D2LUA_OV(11788, "D2Lang.UTF8_EncodeCodePoint", ::D2Lang::d2lua_ov_11788, 6, "vp", "uint16_t"),
-    D2LUA_OV(11789, "D2Lang.UTF8_ConvertToWideChar", ::D2Lang::d2lua_ov_11789, 6, "pppn", "uint16_t|uint16_t|char"),
-    D2LUA_OV(11790, "D2Lang.WideCharToUTF8", ::D2Lang::d2lua_ov_11790, 6, "pppn", "char|char|UnicodeChar"),
-    D2LUA_OV(11791, "D2Lang.UTF8_GetEncodedLength", ::D2Lang::d2lua_ov_11791, 6, "npn", "UnicodeChar"),
-    D2LUA_OV(11792, "D2Lang.UI_CompareCharsUsingLookupTable", ::D2Lang::d2lua_ov_11792, 6, "nnn", ""),
+    D2LUA_OV(11761, "D2Lang.UI_FormatNumberWithCommas", ::D2Lang::d2lua_ov_11761, 6, "vpnn", "uint16_t"),
+    D2LUA_OV(11762, "D2Lang.UTF8_DecodeNextChar", ::D2Lang::d2lua_ov_11762, 6, "nppn", "uint16_t|uint8_t"),
+    D2LUA_OV(11763, "D2Lang.EncodeUTF8CodePoint", ::D2Lang::d2lua_ov_11763, 6, "npc", "uint8_t"),
+    D2LUA_OV(11764, "D2Lang.UTF8_GetNextCharWidth", ::D2Lang::d2lua_ov_11764, 6, "npn", "uint8_t"),
+    D2LUA_OV(11765, "D2Lang.UTF8_GetStringLength", ::D2Lang::d2lua_ov_11765, 6, "npn", "char"),
+    D2LUA_OV(11766, "D2Lang.UTF8_EncodeCodePoint", ::D2Lang::d2lua_ov_11766, 6, "vp", "uint16_t"),
+    D2LUA_OV(11767, "D2Lang.UTF8_ConvertToWideChar", ::D2Lang::d2lua_ov_11767, 6, "pppn", "uint16_t|uint16_t|char"),
+    D2LUA_OV(11768, "D2Lang.WideCharToUTF8", ::D2Lang::d2lua_ov_11768, 6, "pppn", "char|char|UnicodeChar"),
+    D2LUA_OV(11769, "D2Lang.UTF8_GetEncodedLength", ::D2Lang::d2lua_ov_11769, 6, "npn", "UnicodeChar"),
+    D2LUA_OV(11770, "D2Lang.UI_CompareCharsUsingLookupTable", ::D2Lang::d2lua_ov_11770, 6, "nnn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Lang_D2LangRoot = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

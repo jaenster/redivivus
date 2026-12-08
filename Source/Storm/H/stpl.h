@@ -71,10 +71,10 @@ public:
     /* 0x00 */ TSLink<T>* m_prevlink; // previous node's link, or the list head's own terminator link
     /* 0x04 */ intptr_t m_next; // address of the next element (not its link), or ~address of the list terminator at the end
 
+    void Constructor();
     TSLink<T>* NextLink(intptr_t nLinkOffset);
     static void __fastcall LINKEDLIST_UnlinkSelf_Unref_0044ddd0(StormLinkStrc* pNode);
     static void __fastcall LINKEDLIST_UnlinkSelf_Unref_00601c70(StormLinkStrc* pNode);
-    void Unreferenced_0060e1b0();
 };
 
 template<class T, class TGetLink>
@@ -145,6 +145,7 @@ public:
     /* 0x08 */ T* m_data; // element buffer
     /* 0x0C */ uint32_t m_chunk; // growth granularity; 0 = CalcChunkSize picks one
 
+    TSGrowableArray<T>* Constructor();
     T* OperatorIndex(uint32_t nIndex);
     static int Unreferenced_0044de40();
     uint32_t CalcChunkSize(uint32_t nCount);
@@ -304,6 +305,74 @@ public:
     int32_t IsForWriting(int32_t nLockedHandle);
 };
 
+
+// The members Storm defines in the header, so every instantiation expands them inline. An
+// stpl_<T> unit that holds one of their out-of-line copies instantiates it explicitly.
+
+// An unlinked link.
+template<class T>
+inline void TSLink<T>::Constructor() {
+    this->m_prevlink = 0;
+    this->m_next = 0;
+}
+
+// Sets the link offset and resets the terminator to empty: it links to itself and its next
+// is the complement of its address.
+template<class T, int OFFSET>
+inline void TSExplicitList<T, OFFSET>::SetLinkOffset(int32_t nLinkOffset) {
+    this->m_linkoffset = nLinkOffset;
+    this->m_terminator.m_prevlink = &this->m_terminator;
+    this->m_terminator.m_next = ~(uintptr_t)&this->m_terminator;
+}
+
+// An empty list that links its nodes at OFFSET.
+template<class T, int OFFSET>
+inline TSExplicitList<T, OFFSET>* TSExplicitList<T, OFFSET>::Constructor() {
+    this->m_terminator.Constructor();
+    this->SetLinkOffset(OFFSET);
+    return this;
+}
+
+// Copy constructor: takes pSource's link offset and starts empty; returns this.
+template<class T, int OFFSET>
+inline TSExplicitList<T, OFFSET>* TSExplicitList<T, OFFSET>::CopyConstructor(TSExplicitList<T, OFFSET>* pSource) {
+    this->m_terminator.Constructor();
+    this->SetLinkOffset(pSource->m_linkoffset);
+    return this;
+}
+
+// Changes the link offset; when it differs, unlinks every node first and resets the terminator.
+template<class T, int OFFSET>
+inline void TSExplicitList<T, OFFSET>::ChangeLinkOffset(int32_t nLinkOffset) {
+    if (nLinkOffset != this->m_linkoffset) {
+      this->UnlinkAll();
+      this->SetLinkOffset(nLinkOffset);
+    }
+}
+
+// Destructor: unlinks every node, then the terminator unlinks itself (TSLink's destructor).
+template<class T, int OFFSET>
+inline void TSExplicitList<T, OFFSET>::Destructor() {
+    this->UnlinkAll();
+    TSLink<T>* pTerminator = &this->m_terminator;
+    if (pTerminator->m_prevlink) {
+      *(TSLink<T>**)D2_StormNextLink(pTerminator, -1) = pTerminator->m_prevlink;
+      pTerminator->m_prevlink->m_next = pTerminator->m_next;
+      pTerminator->m_prevlink = 0;
+      pTerminator->m_next = 0;
+    }
+}
+
+// An empty array.
+template<class T>
+inline TSGrowableArray<T>* TSGrowableArray<T>::Constructor() {
+    this->m_alloc = 0;
+    this->m_count = 0;
+    this->m_data = 0;
+    this->m_chunk = 0;
+    return this;
+}
+
 // Members, one explicit specialization per address
 
 // TSExplicitList<CELLIST, -572662307>
@@ -314,17 +383,13 @@ template<> TSLink<::CELLIST>* TSExplicitList<CELLIST, -572662307>::Link(::CELLIS
 template<> void __fastcall TSExplicitList<CELLIST, -572662307>::LINKEDLIST_UnlinkSelf_Unref_00602140(StormLinkStrc * pNode);
 template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::RawNext(::CELLIST * pNode);
 template<> void TSExplicitList<CELLIST, -572662307>::UnlinkNode(::CELLIST * pNode);
-template<> void TSExplicitList<CELLIST, -572662307>::SetLinkOffset(int32_t nLinkOffset);
 template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::Next(::CELLIST * pNode);
-template<> TSExplicitList<::CELLIST, -572662307>* TSExplicitList<CELLIST, -572662307>::CopyConstructor(TSExplicitList<::CELLIST, -572662307>* pSource);
 template<> void TSExplicitList<CELLIST, -572662307>::LinkNode(::CELLIST * pNode, uint32_t nLinkType, ::CELLIST * pExisting);
 template<> __attribute__((noinline)) inline void TSExplicitList<CELLIST, -572662307>::UnlinkAll();
-template<> void TSExplicitList<CELLIST, -572662307>::ChangeLinkOffset(int32_t nLinkOffset);
 template<> StormLinkedListStrc * __fastcall TSExplicitList<CELLIST, -572662307>::Unreferenced_00602730(StormLinkedListStrc * pList);
 template<> uint32_t * __fastcall TSExplicitList<CELLIST, -572662307>::Unreferenced_00602750(uint32_t * pData);
 template<> void __fastcall TSExplicitList<CELLIST, -572662307>::LINKEDLIST_UnlinkSelf_Unref_00602760(StormLinkStrc * pNode);
 template<> void TSExplicitList<CELLIST, -572662307>::Unreferenced_00602950();
-template<> void TSExplicitList<CELLIST, -572662307>::Destructor();
 template<> TSExplicitList<::CELLIST, -572662307>* TSExplicitList<CELLIST, -572662307>::ScalarDeletingDestructor(uint32_t dwFlags);
 template<> __attribute__((noinline)) inline void TSExplicitList<CELLIST, -572662307>::Clear();
 template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::DeleteNode(::CELLIST * pNode);
@@ -332,18 +397,14 @@ template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::NewNode(uint32_t nLo
 
 // TSExplicitList<MappingEntryNode, -572662307>
 template<> void TSExplicitList<MappingEntryNode, -572662307>::Assign(TSExplicitList<::MappingEntryNode, -572662307>* pSource);
-template<> void TSExplicitList<MappingEntryNode, -572662307>::SetLinkOffset(int32_t nLinkOffset);
 template<> TSLink<::MappingEntryNode>* TSExplicitList<MappingEntryNode, -572662307>::Link(::MappingEntryNode * pNode);
 template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::Next(::MappingEntryNode * pNode);
 template<> void TSExplicitList<MappingEntryNode, -572662307>::LinkNode(::MappingEntryNode * pNode, uint32_t nLinkType, ::MappingEntryNode * pExisting);
 template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::RawNext(::MappingEntryNode * pNode);
 template<> void TSExplicitList<MappingEntryNode, -572662307>::UnlinkNode(::MappingEntryNode * pNode);
 template<> void TSExplicitList<MappingEntryNode, -572662307>::UnlinkAll();
-template<> TSExplicitList<::MappingEntryNode, -572662307>* TSExplicitList<MappingEntryNode, -572662307>::CopyConstructor(TSExplicitList<::MappingEntryNode, -572662307>* pSource);
-template<> void TSExplicitList<MappingEntryNode, -572662307>::ChangeLinkOffset(int32_t nLinkOffset);
 // @sourcefile .\Chat\Ignorelist.cpp
 template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::DeleteNode(::MappingEntryNode * pNode);
-template<> void TSExplicitList<MappingEntryNode, -572662307>::Destructor();
 template<> TSExplicitList<::MappingEntryNode, -572662307>* TSExplicitList<MappingEntryNode, -572662307>::ScalarDeletingDestructor(uint32_t dwFlags);
 template<> void TSExplicitList<MappingEntryNode, -572662307>::Unreferenced_0060f360();
 template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags);
@@ -361,22 +422,10 @@ template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unrefere
 // Unlinks pNode from this list and clears its link.
 // Byte-identical to TSExplicitList<CELLIST,..>::UnlinkNode 006022a0; T not proven (no xrefs), filed with the SGAMEDATA block.
 template<> void TSExplicitList<SGAMEDATA, -572662307>::UnlinkNode(::SGAMEDATA * pNode);
-// Sets the link offset and resets the terminator to empty.
-// Byte-identical to TSExplicitList<CELLIST,..>::SetLinkOffset 006022f0; T not proven (no xrefs), filed with the SGAMEDATA block.
-template<> void TSExplicitList<SGAMEDATA, -572662307>::SetLinkOffset(int32_t nLinkOffset);
-// Copy constructor: takes pSource's link offset and starts with an empty terminator; returns this.
-// Byte-identical to TSExplicitList<CELLIST,..>::CopyConstructor 006023b0; T not proven (no xrefs), filed with the SGAMEDATA block.
-template<> TSExplicitList<::SGAMEDATA, -572662307>* TSExplicitList<SGAMEDATA, -572662307>::CopyConstructor(TSExplicitList<::SGAMEDATA, -572662307>* pSource);
 template<> __attribute__((noinline)) inline void TSExplicitList<SGAMEDATA, -572662307>::UnlinkAll();
-// Changes the link offset; when it differs, unlinks every node first and resets the terminator.
-// Same code as TSExplicitList<CELLIST,..>::ChangeLinkOffset 006026e0; T from its call to UnlinkAll 0044f8e0.
-template<> void TSExplicitList<SGAMEDATA, -572662307>::ChangeLinkOffset(int32_t nLinkOffset);
 template<> StormLinkedListStrc * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044f9d0(StormLinkedListStrc * pList);
 template<> void TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044f9f0();
 template<> void TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044fb50();
-// Destructor: unlinks every node, then unlinks the terminator.
-// Same code as TSExplicitList<CELLIST,..>::Destructor 00602aa0; T from its call to UnlinkAll 0044f8e0; reached from Unwind_006ca010.
-template<> void TSExplicitList<SGAMEDATA, -572662307>::Destructor();
 template<> __attribute__((noinline)) inline void TSExplicitList<SGAMEDATA, -572662307>::Clear();
 // Scalar deleting destructor: destructs, then SMemFree when dwFlags & 1; returns this.
 // Same code as TSExplicitList<CELLIST,..>::ScalarDeletingDestructor 00602b70; T from its call to UnlinkAll 0044f8e0.
@@ -393,15 +442,11 @@ template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::DeleteNode(::SGA
 // TSExplicitList<StringEntryNode, -572662307>
 template<> void TSExplicitList<StringEntryNode, -572662307>::Assign(TSExplicitList<::StringEntryNode, -572662307>* pSource);
 template<> TSLink<::StringEntryNode>* TSExplicitList<StringEntryNode, -572662307>::Link(::StringEntryNode * pNode);
-template<> void TSExplicitList<StringEntryNode, -572662307>::SetLinkOffset(int32_t nLinkOffset);
 template<> void TSExplicitList<StringEntryNode, -572662307>::LinkNode(::StringEntryNode * pNode, uint32_t nLinkType, ::StringEntryNode * pExisting);
 template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::RawNext(::StringEntryNode * pNode);
 template<> void TSExplicitList<StringEntryNode, -572662307>::UnlinkNode(::StringEntryNode * pNode);
 template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::Next(::StringEntryNode * pNode);
 template<> __attribute__((noinline)) inline void TSExplicitList<StringEntryNode, -572662307>::UnlinkAll();
-template<> TSExplicitList<::StringEntryNode, -572662307>* TSExplicitList<StringEntryNode, -572662307>::CopyConstructor(TSExplicitList<::StringEntryNode, -572662307>* pSource);
-template<> void TSExplicitList<StringEntryNode, -572662307>::ChangeLinkOffset(int32_t nLinkOffset);
-template<> void TSExplicitList<StringEntryNode, -572662307>::Destructor();
 template<> TSExplicitList<::StringEntryNode, -572662307>* TSExplicitList<StringEntryNode, -572662307>::ScalarDeletingDestructor(uint32_t dwFlags);
 template<> void TSExplicitList<StringEntryNode, -572662307>::Unreferenced_0060f020();
 template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::DeleteNode(::StringEntryNode * pNode);
@@ -412,16 +457,12 @@ template<> TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* TSHashObjectChunk<CELLIST
 
 // TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>
 template<> __attribute__((noinline)) inline void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::UnlinkAll();
-template<> void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Destructor();
-template<> TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Constructor();
 // Walk the chunk list and free all CelList object chunks
 template<> __attribute__((noinline)) inline void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Clear();
 // Copies pSource's link offset and resets this list's terminator to empty.
 // Byte-identical to TSExplicitList<StringEntryNode,..>::Assign 0060e370.
 template<> void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Assign(TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* pSource);
 template<> void* __fastcall TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Unreferenced_00603f70(void* param_1, int param_2, int param_3);
-// Init pool node: copy nHeadEntry from src, zero both list links
-template<> TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::CopyConstructor(TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* pSource);
 template<> void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::LinkNode(TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pNode, uint32_t nLinkType, TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pExisting);
 template<> TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags);
 
@@ -430,10 +471,6 @@ template<> TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* TSHashObjectChunk<SGAME
 
 // TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>
 template<> __attribute__((noinline)) inline void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::UnlinkAll();
-// Destructor: unlinks every chunk, then unlinks the terminator.
-// Same code as TSExplicitList<TSHashObjectChunk<CELLIST,..>,16>::Destructor 006028d0; T from its call to UnlinkAll 0044f930.
-template<> void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::Destructor();
-template<> TSExplicitList<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>, 16>* TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::Constructor();
 template<> __attribute__((noinline)) inline void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::Clear();
 template<> void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::LinkNode(TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* pNode, uint32_t nLinkType, TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* pExisting);
 template<> TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags);
@@ -748,7 +785,6 @@ template<> void __fastcall TSLink<SGAMEDATA>::LINKEDLIST_UnlinkSelf_Unref_0044dd
 
 // TSLink<StringEntryNode>
 template<> TSLink<::StringEntryNode>* TSLink<StringEntryNode>::NextLink(intptr_t nLinkOffset);
-template<> void TSLink<StringEntryNode>::Unreferenced_0060e1b0();
 
 // TSList<ARCHIVEREC, TSGetLink<ARCHIVEREC>>
 template<> __attribute__((noinline)) inline void TSList<ARCHIVEREC, TSGetLink<ARCHIVEREC>>::UnlinkAll();

@@ -4,15 +4,15 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::_net_sid { constexpr auto d2lua_ov_4666 = &NET_SID_CLIENT_SHA1Init; }
-namespace D2Client::_net_sid { constexpr auto d2lua_ov_4667 = &SHA0_Update; }
+namespace D2Client::_net_sid { constexpr auto d2lua_ov_4653 = &NET_SID_CLIENT_SHA1Init; }
+namespace D2Client::_net_sid { constexpr auto d2lua_ov_4654 = &SHA0_Update; }
 
-D2LUA_OV_CHECK("D2Client._net_sid.NET_SID_CLIENT_SHA1Init", ::D2Client::_net_sid::d2lua_ov_4666, "vp");
-D2LUA_OV_CHECK("D2Client._net_sid.SHA0_Update", ::D2Client::_net_sid::d2lua_ov_4667, "vpnp");
+D2LUA_OV_CHECK("D2Client._net_sid.NET_SID_CLIENT_SHA1Init", ::D2Client::_net_sid::d2lua_ov_4653, "vp");
+D2LUA_OV_CHECK("D2Client._net_sid.SHA0_Update", ::D2Client::_net_sid::d2lua_ov_4654, "vpnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4666, "D2Client._net_sid.NET_SID_CLIENT_SHA1Init", ::D2Client::_net_sid::d2lua_ov_4666, 4, "vp", "uint32_t"),
-    D2LUA_OV(4667, "D2Client._net_sid.SHA0_Update", ::D2Client::_net_sid::d2lua_ov_4667, 4, "vpnp", "uint32_t|uint32_t"),
+    D2LUA_OV(4653, "D2Client._net_sid.NET_SID_CLIENT_SHA1Init", ::D2Client::_net_sid::d2lua_ov_4653, 4, "vp", "uint32_t"),
+    D2LUA_OV(4654, "D2Client._net_sid.SHA0_Update", ::D2Client::_net_sid::d2lua_ov_4654, 4, "vpnp", "uint32_t|uint32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_net_sid = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

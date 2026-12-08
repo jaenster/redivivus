@@ -55,7 +55,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0060e1b0",
+      "name": "Constructor",
       "address": "0060e1b0",
       "lines": [
         {
@@ -65,7 +65,7 @@
       ],
       "namespace": "TSLink<StringEntryNode>",
       "calledFunctions": [
-        "Unreferenced_0060e1b0"
+        "Constructor"
       ],
       "usedTypes": [
         "TSLink<StringEntryNode>"

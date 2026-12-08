@@ -17,21 +17,7 @@ typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExcep
 
 // Destructor: unlinks every node, then unlinks the terminator.
 // Same code as TSExplicitList<CELLIST,..>::Destructor 00602aa0; T from its call to UnlinkAll 0044f8e0; reached from Unwind_006ca010.
-template<> void TSExplicitList<SGAMEDATA, -572662307>::Destructor() {
-    TSLink<::SGAMEDATA>** pPrevLink;
-    this->UnlinkAll();
-    TSLink<::SGAMEDATA>* pTVar1 = &this->m_terminator;
-    TSLink<::SGAMEDATA>* pNext = pTVar1->m_prevlink;
-    if (!pNext) {
-      return;
-    }
-
-    pPrevLink = (TSLink<::SGAMEDATA>**)D2_StormNextLink(pTVar1, -1);
-    *pPrevLink = pNext;
-    pTVar1->m_prevlink->m_next = pTVar1->m_next;
-    pTVar1->m_prevlink = 0;
-    pTVar1->m_next = 0;
-}
+template void TSExplicitList<SGAMEDATA, -572662307>::Destructor();
 
 // Unreferenced copy of the destructor: unlinks every chunk, then the terminator.
 // Same code as TSExplicitList<TSHashObjectChunk<CELLIST,..>,16>::Destructor 006028d0; T from its call to UnlinkAll 0044f930.
