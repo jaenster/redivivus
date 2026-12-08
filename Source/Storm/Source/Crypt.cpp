@@ -322,47 +322,6 @@ void __thiscall CryptRSA_Prepare(BigData * * ppKey, void * pModulusBytes, uint32
     SBig::SBigFromBinary(ppKey[1], pExponentBytes, nExponentLen);
 }
 
-// A big number for the length of a scope (Mac SSignature.cpp's SBigScoped): SBigNew on construction,
-// SBigDel on destruction. Its members are inline; SSIG_InitBigNum, SSIG_FreeBigNum,
-// SSIGNATURE_RsaLoadComponent, SSIGNATURE_RsaPowMod and SSIGNATURE_RsaExportZeroPadded are the
-// original's out-of-line copies of them, and CryptRSA_Process's unwind funclets jump to the destructor's.
-struct SBigScoped {
-    BigData* pBig;
-
-    SBigScoped() {
-      SBig::SBigNew(&pBig);
-    }
-
-    ~SBigScoped() {
-      SBig::SBigDel(pBig);
-    }
-
-    void FromBinary(void * pBytes, uint32_t nByteCount) {
-      SBig::SBigFromBinary(pBig, pBytes, nByteCount);
-    }
-
-    SBigScoped& PowMod(SBigScoped& tBase, SBigScoped& tExponent, SBigScoped& tModulus) {
-      SBig::SBigPowMod(pBig, tBase.pBig, tExponent.pBig, tModulus.pBig);
-      return *this;
-    }
-
-    uint8_t* ToBinaryZeroPadded(uint8_t * pOutBuf, uint32_t nBufLen) {
-      uint32_t nWritten;
-      SBig::SBigToBinaryBuffer(pBig, pOutBuf, nBufLen, &nWritten);
-      if (nWritten < nBufLen) {
-        SMem::SMemZero(pOutBuf + nWritten, nBufLen - nWritten);
-      }
-
-      return pOutBuf;
-    }
-};
-
-// The RSA key's two numbers, side by side (Mac RsaKey): ppKey[0] the modulus, ppKey[1] the exponent.
-struct RsaKey {
-    SBigScoped tModulus;
-    SBigScoped tExponent;
-};
-
 // Crypt::RSA::Process: one RSA operation in place on nDataLen bytes at pData. Loads the bytes into a BigData, computes SBigPowMod(out, in, ppKey[1] exponent, ppKey[0] modulus), writes the result back with SBigToBinaryBuffer and zero-fills any shorter tail; used for both signing (SSignatureGenerate) and verifying (SSignatureVerifyStream_Finish).
 // Provenance: 1.14d asm 004260a0; PPC Storm 1.10b symbol Process__Q25Crypt3RSAFPUcUl with the same callee set.
 // 1.14d mac: 000098dc

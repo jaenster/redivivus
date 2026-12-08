@@ -16151,10 +16151,8 @@ export interface NS_Storm_Source_SSignature<T extends Tier> {
     readonly "SSIGNATURE_RsaPowMod": EngineFunction<(this: void, ppResult: P<T, "BigData"> | undefined, ppBase: P<T, "BigData"> | undefined, ppExponent: P<T, "BigData"> | undefined, ppModulus: P<T, "BigData"> | undefined) => P<T, "BigData"> | undefined>;
     readonly "SSIG_FreeBigNum": EngineFunction<(this: void, pBigNum: P<T, "void"> | undefined) => void>;
     readonly "SSIG_FreeBigNum_Unref_00518b80": EngineFunction<(this: void, pBigNum: P<T, "uint32_t"> | undefined) => void>;
-    readonly "SSIG_FreeRSAPair": EngineFunction<(this: void, pRSAPair: P<T, "BigData"> | undefined) => void>;
     readonly "SSIG_HashData": EngineFunction<(this: void, nDataLen: number, pData: P<T, "uint8_t"> | undefined, pDigestOut: P<T, "uint8_t"> | undefined) => void>;
     readonly "SSIG_InitBigNum": EngineFunction<(this: void, pBigNum: P<T, "BigData"> | undefined) => P<T, "BigData"> | undefined>;
-    readonly "SSIG_InitRSAPair": EngineFunction<(this: void, pRSAPair: P<T, "BigData"> | undefined) => P<T, "BigData"> | undefined>;
     readonly "SSIG_StoreBigEndian64": EngineFunction<(this: void, pbOut: P<T, "uint8_t"> | undefined, qwValue: number) => void>;
     readonly "SSignatureGenerate": EngineFunction<(this: void, pData: P<T, "uint8_t"> | undefined, pnDataLen: P<T, "uint32_t"> | undefined, pModulusBytes: P<T, "void"> | undefined, nKeySize: number, pPrivateExponent: P<T, "void"> | undefined, nPrivateExponentLen: number, pPublicExponent: P<T, "void"> | undefined, nPublicExponentLen: number) => number>;
     readonly "SSignatureVerify": EngineFunction<(this: void, pData: P<T, "uint8_t"> | undefined, nDataLen: number, pModulusBytes: P<T, "void"> | undefined, nModulusLen: number, pExponentBytes: P<T, "void"> | undefined, nExponentLen: number) => number>;
@@ -16169,7 +16167,6 @@ export interface NS_Storm_Source_SSignature<T extends Tier> {
     readonly "Signature_HasMagic": EngineFunction<(this: void, nTotalSize: number, nOffset: number, pBuffer: P<T, "uint8_t"> | undefined, pnFoundOffset: P<T, "int"> | undefined) => number>;
     readonly "Unreferenced_00425830": EngineFunction<(this: void, pValue: P<T, "uint32_t"> | undefined, pBytes: P<T, "uint8_t"> | undefined) => void>;
     readonly "Unreferenced_00425ee0": EngineFunction<(this: void, nValue: number, pBytes: P<T, "uint8_t"> | undefined) => void>;
-    readonly "__GSHandlerCheck_EH_6c9ef8": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
 }
 export interface NS_Storm_Source_SSystem<T extends Tier> {
     readonly "ILT_strpbrk": EngineFunction<(this: void, _Str: P<T, "char"> | undefined, _Control: P<T, "char"> | undefined) => P<T, "char"> | undefined>;

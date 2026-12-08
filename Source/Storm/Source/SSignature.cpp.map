@@ -229,7 +229,7 @@
       ]
     },
     {
-      "name": "SSIG_InitRSAPair",
+      "name": "RsaKey",
       "address": "0041d4d0",
       "lines": [
         {
@@ -237,25 +237,18 @@
           "address": "0041d4d0"
         }
       ],
-      "namespace": "Storm::Source::SSignature",
+      "namespace": "Storm::Source::SSignature::RsaKey",
       "calledFunctions": [
-        "SSIG_InitRSAPair",
         "SBigNew"
       ],
       "usedTypes": [
         "BigData *",
         "pfnEHHandlerRoutine"
       ],
-      "dh": "d1258074",
-      "paramStorage": [
-        [
-          "pRSAPair",
-          "ECX:4"
-        ]
-      ]
+      "dh": "d1258074"
     },
     {
-      "name": "SSIG_FreeRSAPair",
+      "name": "~RsaKey",
       "address": "0041d530",
       "lines": [
         {
@@ -263,22 +256,15 @@
           "address": "0041d530"
         }
       ],
-      "namespace": "Storm::Source::SSignature",
+      "namespace": "Storm::Source::SSignature::RsaKey",
       "calledFunctions": [
-        "SSIG_FreeRSAPair",
         "SBigDel"
       ],
       "usedTypes": [
         "BigData *",
         "pfnEHHandlerRoutine"
       ],
-      "dh": "033e55b9",
-      "paramStorage": [
-        [
-          "pRSAPair",
-          "ECX:4"
-        ]
-      ]
+      "dh": "033e55b9"
     },
     {
       "name": "SSignatureGenerate",
@@ -296,11 +282,11 @@
         "Signature_HasMagic",
         "SMemFill",
         "SMemCopy",
-        "SSIG_InitRSAPair",
+        "RsaKey",
         "CryptRSA_Prepare",
         "CryptRSA_Process",
         "SMemCmp",
-        "SSIG_FreeRSAPair",
+        "~RsaKey",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -356,8 +342,8 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "SSIG_InitRSAPair",
-        "SSIG_FreeRSAPair",
+        "RsaKey",
+        "~RsaKey",
         "SSignatureVerifyStream_Finish",
         "SMemFill",
         "Sha1_Finalize",
@@ -501,7 +487,18 @@
       ]
     },
     {
-      "name": "__GSHandlerCheck_EH_6c9ef8",
+      "name": "_unwindfunclet$??0RsaKey@SSignature@Source@Storm@@QAE@XZ$0",
+      "address": "006c9ef0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9ef0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??0RsaKey@SSignature@Source@Storm@@QAE@XZ",
       "address": "006c9ef8",
       "lines": [
         {
@@ -509,36 +506,29 @@
           "address": "006c9ef8"
         }
       ],
-      "namespace": "Storm::Source::SSignature",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6c9ef8",
-        "__security_check_cookie"
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??1RsaKey@SSignature@Source@Storm@@QAE@XZ$0",
+      "address": "006c9f20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9f20"
+        }
       ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??1RsaKey@SSignature@Source@Storm@@QAE@XZ",
+      "address": "006c9f28",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9f28"
+        }
       ],
-      "dh": "5354c791",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
+      "namespace": ""
     }
   ]
 }
