@@ -2845,6 +2845,50 @@
           "Stack[0x10]:4"
         ]
       ]
+    },
+    {
+      "name": "_unwindfunclet$??1IgnoreListImpl@@QAE@XZ$0",
+      "address": "006ca390",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca390"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??1IgnoreListImpl@@QAE@XZ$1",
+      "address": "006ca398",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca398"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??1IgnoreListImpl@@QAE@XZ$2",
+      "address": "006ca3a3",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca3a3"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??1IgnoreListImpl@@QAE@XZ$3",
+      "address": "006ca3ae",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca3ae"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }
