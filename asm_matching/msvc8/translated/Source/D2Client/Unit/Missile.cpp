@@ -271,7 +271,7 @@ static D2MissileSrvDoFuncData MISSILECLTCOLLIDEFUNCS[9] = {
 
 namespace D2Client { namespace UNIT { namespace Missile {
 
-static inline BOOL __stdcall MISSILE_CheckLineOfSight(int32_t nDeltaX, D2RoomStrc * pRoom, int32_t nMaxDistSq, int32_t nSourceX, int32_t nSourceY, int32_t nDeltaY) {
+static inline BOOL __stdcall MISSILE_CheckLineOfSight(D2RoomStrc * pRoom, int32_t nMaxDistSq, int32_t nSourceX, int32_t nSourceY, int32_t nDeltaX, int32_t nDeltaY) {
     if (!pRoom) {
       return 0;
     }
@@ -1340,7 +1340,7 @@ void __fastcall MISSILE_SpawnAreaOfEffect(D2UnitStrc * pUnit, int32_t * pMissile
     const int nRadiusSq = nRadius * nRadius;
     for (i = -nRadius; i <= nRadius; ++i) {
       for (j = -nRadius; j <= nRadius; ++j) {
-        if (!MISSILE_CheckLineOfSight(i, D2Common::Units::UNITS_GetRoom(pUnit), nRadiusSq, nX + i, nY + j, j)) {
+        if (!MISSILE_CheckLineOfSight(D2Common::Units::UNITS_GetRoom(pUnit), nRadiusSq, nX + i, nY + j, i, j)) {
           continue;
         }
 
@@ -8006,7 +8006,7 @@ void __fastcall MISSILE_CltDoFn60_Hurricane(D2UnitStrc * pUnit) {
     MISSILE_CltDoFn01_BasicMissile(pUnit);
 }
 
-static void * keep_004cc800 = (0 ? (MISSILE_CheckLineOfSight(*(int32_t *)0, *(D2RoomStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004cc800 = (0 ? (MISSILE_CheckLineOfSight(*(D2RoomStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004cd290 = (0 ? (MISSILE_UpdateHfSpiritSpeed(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UNIT::Missile

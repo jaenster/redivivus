@@ -4589,7 +4589,7 @@ export interface NS_D2Client_UNIT_Missile<T extends Tier> {
     readonly "MISSILE_CalculatePierceCount": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
     readonly "MISSILE_CanHitTarget": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit1: U<T> | undefined, pMissileTxt: P<T, "D2MissilesTxt"> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "MISSILE_CheckAndDecrementPierce": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
-    readonly "MISSILE_CheckLineOfSight": EngineFunction<(this: void, nDeltaX: number, pRoom: P<T, "D2RoomStrc"> | undefined, nMaxDistSq: number, nSourceX: number, nSourceY: number, nDeltaY: number) => number>;
+    readonly "MISSILE_CheckLineOfSight": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, nMaxDistSq: number, nSourceX: number, nSourceY: number, nDeltaX: number, nDeltaY: number) => number>;
     readonly "MISSILE_ClientFrameUpdate": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "MISSILE_ClientHitExplode": EngineFunction<(this: void, pUnit: U<T> | undefined, pTarget: U<T> | undefined, bForceExplode: number) => U<T> | undefined>;
     readonly "MISSILE_CltDoFn01_BasicMissile": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;

@@ -178,7 +178,7 @@ namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4291 = &MISSILE_CltD
 namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4292 = &MISSILE_CltDoFn55_AncientDeathCenter; }
 namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4293 = &MISSILE_CltDoFn60_Hurricane; }
 
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CheckLineOfSight", ::D2Client::UNIT::Missile::d2lua_ov_4121, "nnpnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CheckLineOfSight", ::D2Client::UNIT::Missile::d2lua_ov_4121, "npnnnnn");
 D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_InitializeVisual", ::D2Client::UNIT::Missile::d2lua_ov_4122, "vwn");
 D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_GetSpeedByRemainingFrames", ::D2Client::UNIT::Missile::d2lua_ov_4123, "nw");
 D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_GetPoisonNovaRadius", ::D2Client::UNIT::Missile::d2lua_ov_4124, "npn");
@@ -353,7 +353,7 @@ D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn55_AncientDeathCenter", ::D
 D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn60_Hurricane", ::D2Client::UNIT::Missile::d2lua_ov_4293, "vw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4121, "D2Client.UNIT.Missile.MISSILE_CheckLineOfSight", ::D2Client::UNIT::Missile::d2lua_ov_4121, 4, "nnpnnnn", "D2RoomStrc"),
+    D2LUA_OV(4121, "D2Client.UNIT.Missile.MISSILE_CheckLineOfSight", ::D2Client::UNIT::Missile::d2lua_ov_4121, 4, "npnnnnn", "D2RoomStrc"),
     D2LUA_OV(4122, "D2Client.UNIT.Missile.MISSILE_InitializeVisual", ::D2Client::UNIT::Missile::d2lua_ov_4122, 4, "vwn", "D2UnitStrc"),
     D2LUA_OV(4123, "D2Client.UNIT.Missile.MISSILE_GetSpeedByRemainingFrames", ::D2Client::UNIT::Missile::d2lua_ov_4123, 4, "nw", "D2UnitStrc"),
     D2LUA_OV(4124, "D2Client.UNIT.Missile.MISSILE_GetPoisonNovaRadius", ::D2Client::UNIT::Missile::d2lua_ov_4124, 4, "npn", "D2MissilesTxt"),
