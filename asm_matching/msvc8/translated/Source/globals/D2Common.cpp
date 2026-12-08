@@ -255,51 +255,7 @@ namespace D2CMP { namespace SRC { namespace CelCmp {
 
 }}} // namespace D2CMP::SRC::CelCmp
 
-namespace D2Common { namespace Chat { namespace Ignorelist { namespace ChatIgnoreList {
 
-// =============================================================================
-// Initialized data (arrays, structs, tables)
-// =============================================================================
-
-void * vftable[12] = {
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&D2Common::Chat::Ignorelist::ChatIgnoreList::ScalarDeletingDestructor
-}; D2_GLOBAL_GUARD(vftable, "D2Common::Chat::Ignorelist::ChatIgnoreList::vftable");
-
-}}}} // namespace D2Common::Chat::Ignorelist::ChatIgnoreList
-
-namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
-
-// =============================================================================
-// Initialized data (arrays, structs, tables)
-// =============================================================================
-
-void * vftable[12] = {
-    (void*)&D2Common::Chat::Ignorelist::IgnoreList::AddByPattern,
-    (void*)&D2Common::Chat::Ignorelist::IgnoreList::RemoveByPattern,
-    (void*)&D2Common::Chat::Ignorelist::IgnoreList::CheckIgnored,
-    (void*)&D2Common::Chat::Ignorelist::IgnoreList::AddByAccountName,
-    (void*)&D2Common::Chat::Ignorelist::IgnoreList::RemoveByAccountName,
-    (void*)&D2Common::Chat::Ignorelist::IgnoreList::CheckAccountNameIgnored,
-    (void*)&D2Common::Chat::Ignorelist::AddAccountMapping,
-    (void*)&D2Common::Chat::Ignorelist::IgnoreList::GetMappedValue,
-    (void*)&D2Common::Chat::Ignorelist::IgnoreList::GetPersistentSetting,
-    (void*)&D2Common::Chat::Ignorelist::IgnoreList::SavePersistentSetting,
-    (void*)&D2Common::Chat::Ignorelist::IgnoreList::ClearAccountMappings,
-    (void*)&D2Common::Chat::Ignorelist::IgnoreList::ScalarDeletingDestructor
-}; D2_GLOBAL_GUARD(vftable, "D2Common::Chat::Ignorelist::IgnoreList::vftable");
-
-}}}} // namespace D2Common::Chat::Ignorelist::IgnoreList
 
 namespace D2Common { namespace Drlg { namespace OutSiege {
 
