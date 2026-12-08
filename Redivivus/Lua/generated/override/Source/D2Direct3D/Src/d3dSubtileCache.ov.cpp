@@ -4,45 +4,45 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7319 = &D3DSUBTILE_Initialize; }
-namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7320 = &D3DSUBTILE_SetPalette; }
-namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7321 = &D3DSUBTILE_InsertNodeAtTail; }
-namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7322 = &D3DSUBTILE_AppendNodeToFreeTail; }
-namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7323 = &D3DSUBTILE_PopFreeHeadInline; }
-namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7324 = &D3DSUBTILE_RemoveNodeByIndex; }
-namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7325 = &D3DSUBTILE_AllocateNodeFromFreeList; }
-namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7326 = &D3DSUBTILE_PromoteNodeToMRU; }
-namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7327 = &D3DSUBTILE_InvalidateByIndex; }
-namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7328 = &D3DSUBTILE_PopUsedHead; }
-namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7329 = &D3DSUBTILE_Free; }
-namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7330 = &D3DSUBTILE_EnsureAvailableNode; }
+namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7323 = &D3DSUBTILE_Initialize; }
+namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7324 = &D3DSUBTILE_SetPalette; }
+namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7325 = &D3DSUBTILE_InsertNodeAtTail; }
+namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7326 = &D3DSUBTILE_AppendNodeToFreeTail; }
+namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7327 = &D3DSUBTILE_PopFreeHeadInline; }
+namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7328 = &D3DSUBTILE_RemoveNodeByIndex; }
+namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7329 = &D3DSUBTILE_AllocateNodeFromFreeList; }
+namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7330 = &D3DSUBTILE_PromoteNodeToMRU; }
+namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7331 = &D3DSUBTILE_InvalidateByIndex; }
+namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7332 = &D3DSUBTILE_PopUsedHead; }
+namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7333 = &D3DSUBTILE_Free; }
+namespace D2Direct3D::d3dSubtileCache { constexpr auto d2lua_ov_7334 = &D3DSUBTILE_EnsureAvailableNode; }
 
-D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_Initialize", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7319, "npnnn");
-D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_SetPalette", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7320, "vpp");
-D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_InsertNodeAtTail", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7321, "vpp");
-D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_AppendNodeToFreeTail", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7322, "vpp");
-D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_PopFreeHeadInline", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7323, "pp");
-D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_RemoveNodeByIndex", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7324, "ppn");
-D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_AllocateNodeFromFreeList", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7325, "np");
-D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_PromoteNodeToMRU", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7326, "vpn");
-D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_InvalidateByIndex", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7327, "vpn");
-D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_PopUsedHead", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7328, "pp");
-D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_Free", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7329, "vpn");
-D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_EnsureAvailableNode", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7330, "np");
+D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_Initialize", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7323, "npnnn");
+D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_SetPalette", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7324, "vpp");
+D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_InsertNodeAtTail", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7325, "vpp");
+D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_AppendNodeToFreeTail", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7326, "vpp");
+D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_PopFreeHeadInline", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7327, "pp");
+D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_RemoveNodeByIndex", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7328, "ppn");
+D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_AllocateNodeFromFreeList", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7329, "np");
+D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_PromoteNodeToMRU", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7330, "vpn");
+D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_InvalidateByIndex", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7331, "vpn");
+D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_PopUsedHead", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7332, "pp");
+D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_Free", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7333, "vpn");
+D2LUA_OV_CHECK("D2Direct3D.d3dSubtileCache.D3DSUBTILE_EnsureAvailableNode", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7334, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7319, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_Initialize", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7319, 4, "npnnn", "D3DSubtileCacheStrc"),
-    D2LUA_OV(7320, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_SetPalette", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7320, 4, "vpp", "D3DSubtileCacheStrc|void"),
-    D2LUA_OV(7321, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_InsertNodeAtTail", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7321, 4, "vpp", "D3DSubtileCacheNodeStrc|D3DSubtileCacheStrc"),
-    D2LUA_OV(7322, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_AppendNodeToFreeTail", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7322, 4, "vpp", "D3DSubtileCacheStrc|D3DSubtileCacheNodeStrc"),
-    D2LUA_OV(7323, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_PopFreeHeadInline", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7323, 4, "pp", "D3DSubtileCacheNodeStrc|D3DSubtileCacheStrc"),
-    D2LUA_OV(7324, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_RemoveNodeByIndex", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7324, 4, "ppn", "D3DSubtileCacheNodeStrc|D3DSubtileCacheStrc"),
-    D2LUA_OV(7325, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_AllocateNodeFromFreeList", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7325, 4, "np", "D3DSubtileCacheStrc"),
-    D2LUA_OV(7326, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_PromoteNodeToMRU", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7326, 4, "vpn", "D3DSubtileCacheStrc"),
-    D2LUA_OV(7327, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_InvalidateByIndex", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7327, 4, "vpn", "D3DSubtileCacheStrc"),
-    D2LUA_OV(7328, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_PopUsedHead", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7328, 4, "pp", "D3DSubtileCacheNodeStrc|D3DSubtileCacheStrc"),
-    D2LUA_OV(7329, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_Free", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7329, 4, "vpn", "D3DSubtileCacheStrc"),
-    D2LUA_OV(7330, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_EnsureAvailableNode", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7330, 4, "np", "D3DSubtileCacheStrc"),
+    D2LUA_OV(7323, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_Initialize", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7323, 4, "npnnn", "D3DSubtileCacheStrc"),
+    D2LUA_OV(7324, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_SetPalette", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7324, 4, "vpp", "D3DSubtileCacheStrc|void"),
+    D2LUA_OV(7325, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_InsertNodeAtTail", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7325, 4, "vpp", "D3DSubtileCacheNodeStrc|D3DSubtileCacheStrc"),
+    D2LUA_OV(7326, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_AppendNodeToFreeTail", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7326, 4, "vpp", "D3DSubtileCacheStrc|D3DSubtileCacheNodeStrc"),
+    D2LUA_OV(7327, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_PopFreeHeadInline", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7327, 4, "pp", "D3DSubtileCacheNodeStrc|D3DSubtileCacheStrc"),
+    D2LUA_OV(7328, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_RemoveNodeByIndex", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7328, 4, "ppn", "D3DSubtileCacheNodeStrc|D3DSubtileCacheStrc"),
+    D2LUA_OV(7329, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_AllocateNodeFromFreeList", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7329, 4, "np", "D3DSubtileCacheStrc"),
+    D2LUA_OV(7330, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_PromoteNodeToMRU", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7330, 4, "vpn", "D3DSubtileCacheStrc"),
+    D2LUA_OV(7331, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_InvalidateByIndex", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7331, 4, "vpn", "D3DSubtileCacheStrc"),
+    D2LUA_OV(7332, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_PopUsedHead", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7332, 4, "pp", "D3DSubtileCacheNodeStrc|D3DSubtileCacheStrc"),
+    D2LUA_OV(7333, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_Free", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7333, 4, "vpn", "D3DSubtileCacheStrc"),
+    D2LUA_OV(7334, "D2Direct3D.d3dSubtileCache.D3DSUBTILE_EnsureAvailableNode", ::D2Direct3D::d3dSubtileCache::d2lua_ov_7334, 4, "np", "D3DSubtileCacheStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Direct3D_Src_d3dSubtileCache = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

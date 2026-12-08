@@ -4,93 +4,93 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1538 = &NET_SendPacket0x3f_0x1a; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1539 = &RENDERING_GetEngineMode; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1540 = &NET_D2GS_CLIENT_Send_0x67; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1541 = &NET_D2GS_CLIENT_Send_0x6B; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1542 = &NET_D2GS_CLIENT_Send_0x6D_PING; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1543 = &NET_D2GS_CLIENT_Send_0x69; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1544 = &NET_D2GS_CLIENT_Send_0x68; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1545 = &NET_D2GS_CLIENT_Send_0x6A; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1546 = &MSG_ReadSaveFileToBuffer; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1547 = &LOADING_SetProgressRatio; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1548 = &LOADING_GetProgressRatio; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1549 = &LOADING_AnimateProgressBar; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1550 = &NET_D2GS_CLIENT_Send_0x6C; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1551 = &NET_D2GS_CLIENT_Send; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1552 = &NET_D2GS_CLIENT_Send_CMD; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1553 = &NET_D2GS_CLIENT_Send_SHORT; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1554 = &NET_D2GS_CLIENT_Send_SHORT_SHORT; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1555 = &NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1556 = &NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT_SHORT; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1557 = &NET_D2GS_CLIENT_Send_INT; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1558 = &NET_D2GS_CLIENT_Send_INT_INT; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1559 = &NET_D2GS_CLIENT_Send_INT_INT_INT; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1560 = &NET_D2GS_CLIENT_Send_INT_INT_INT_INT; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1561 = &NET_D2GS_CLIENT_Send_0x5D; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1562 = &NET_D2GS_CLIENT_Send_0x5E; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1563 = &NET_D2GS_CLIENT_Send_Chat; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1564 = &NET_D2GS_CLIENT_Send_0x66; }
-namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1565 = &NET_D2GS_CLIENT_Send_0x66_HaltTail; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1541 = &NET_SendPacket0x3f_0x1a; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1542 = &RENDERING_GetEngineMode; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1543 = &NET_D2GS_CLIENT_Send_0x67; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1544 = &NET_D2GS_CLIENT_Send_0x6B; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1545 = &NET_D2GS_CLIENT_Send_0x6D_PING; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1546 = &NET_D2GS_CLIENT_Send_0x69; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1547 = &NET_D2GS_CLIENT_Send_0x68; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1548 = &NET_D2GS_CLIENT_Send_0x6A; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1549 = &MSG_ReadSaveFileToBuffer; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1550 = &LOADING_SetProgressRatio; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1551 = &LOADING_GetProgressRatio; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1552 = &LOADING_AnimateProgressBar; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1553 = &NET_D2GS_CLIENT_Send_0x6C; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1554 = &NET_D2GS_CLIENT_Send; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1555 = &NET_D2GS_CLIENT_Send_CMD; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1556 = &NET_D2GS_CLIENT_Send_SHORT; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1557 = &NET_D2GS_CLIENT_Send_SHORT_SHORT; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1558 = &NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1559 = &NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT_SHORT; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1560 = &NET_D2GS_CLIENT_Send_INT; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1561 = &NET_D2GS_CLIENT_Send_INT_INT; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1562 = &NET_D2GS_CLIENT_Send_INT_INT_INT; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1563 = &NET_D2GS_CLIENT_Send_INT_INT_INT_INT; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1564 = &NET_D2GS_CLIENT_Send_0x5D; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1565 = &NET_D2GS_CLIENT_Send_0x5E; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1566 = &NET_D2GS_CLIENT_Send_Chat; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1567 = &NET_D2GS_CLIENT_Send_0x66; }
+namespace D2Client::GAME::Msg { constexpr auto d2lua_ov_1568 = &NET_D2GS_CLIENT_Send_0x66_HaltTail; }
 
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_SendPacket0x3f_0x1a", ::D2Client::GAME::Msg::d2lua_ov_1538, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.RENDERING_GetEngineMode", ::D2Client::GAME::Msg::d2lua_ov_1539, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x67", ::D2Client::GAME::Msg::d2lua_ov_1540, "vpn");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x6B", ::D2Client::GAME::Msg::d2lua_ov_1541, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x6D_PING", ::D2Client::GAME::Msg::d2lua_ov_1542, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x69", ::D2Client::GAME::Msg::d2lua_ov_1543, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x68", ::D2Client::GAME::Msg::d2lua_ov_1544, "vnn");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x6A", ::D2Client::GAME::Msg::d2lua_ov_1545, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.MSG_ReadSaveFileToBuffer", ::D2Client::GAME::Msg::d2lua_ov_1546, "pp");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.LOADING_SetProgressRatio", ::D2Client::GAME::Msg::d2lua_ov_1547, "vnn");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.LOADING_GetProgressRatio", ::D2Client::GAME::Msg::d2lua_ov_1548, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.LOADING_AnimateProgressBar", ::D2Client::GAME::Msg::d2lua_ov_1549, "vnn");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x6C", ::D2Client::GAME::Msg::d2lua_ov_1550, "vn");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send", ::D2Client::GAME::Msg::d2lua_ov_1551, "vpn");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_CMD", ::D2Client::GAME::Msg::d2lua_ov_1552, "vn");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_SHORT", ::D2Client::GAME::Msg::d2lua_ov_1553, "vnn");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_SHORT_SHORT", ::D2Client::GAME::Msg::d2lua_ov_1554, "vnnn");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT", ::D2Client::GAME::Msg::d2lua_ov_1555, "vnnnn");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT_SHORT", ::D2Client::GAME::Msg::d2lua_ov_1556, "vnnnnn");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_INT", ::D2Client::GAME::Msg::d2lua_ov_1557, "vnn");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_INT_INT", ::D2Client::GAME::Msg::d2lua_ov_1558, "vnnn");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_INT_INT_INT", ::D2Client::GAME::Msg::d2lua_ov_1559, "vnnnn");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_INT_INT_INT_INT", ::D2Client::GAME::Msg::d2lua_ov_1560, "vnnnnn");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x5D", ::D2Client::GAME::Msg::d2lua_ov_1561, "vnnn");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x5E", ::D2Client::GAME::Msg::d2lua_ov_1562, "vnn");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_Chat", ::D2Client::GAME::Msg::d2lua_ov_1563, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x66", ::D2Client::GAME::Msg::d2lua_ov_1564, "vpn");
-D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x66_HaltTail", ::D2Client::GAME::Msg::d2lua_ov_1565, "vn");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_SendPacket0x3f_0x1a", ::D2Client::GAME::Msg::d2lua_ov_1541, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.RENDERING_GetEngineMode", ::D2Client::GAME::Msg::d2lua_ov_1542, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x67", ::D2Client::GAME::Msg::d2lua_ov_1543, "vpn");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x6B", ::D2Client::GAME::Msg::d2lua_ov_1544, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x6D_PING", ::D2Client::GAME::Msg::d2lua_ov_1545, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x69", ::D2Client::GAME::Msg::d2lua_ov_1546, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x68", ::D2Client::GAME::Msg::d2lua_ov_1547, "vnn");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x6A", ::D2Client::GAME::Msg::d2lua_ov_1548, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.MSG_ReadSaveFileToBuffer", ::D2Client::GAME::Msg::d2lua_ov_1549, "pp");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.LOADING_SetProgressRatio", ::D2Client::GAME::Msg::d2lua_ov_1550, "vnn");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.LOADING_GetProgressRatio", ::D2Client::GAME::Msg::d2lua_ov_1551, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.LOADING_AnimateProgressBar", ::D2Client::GAME::Msg::d2lua_ov_1552, "vnn");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x6C", ::D2Client::GAME::Msg::d2lua_ov_1553, "vn");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send", ::D2Client::GAME::Msg::d2lua_ov_1554, "vpn");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_CMD", ::D2Client::GAME::Msg::d2lua_ov_1555, "vn");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_SHORT", ::D2Client::GAME::Msg::d2lua_ov_1556, "vnn");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_SHORT_SHORT", ::D2Client::GAME::Msg::d2lua_ov_1557, "vnnn");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT", ::D2Client::GAME::Msg::d2lua_ov_1558, "vnnnn");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT_SHORT", ::D2Client::GAME::Msg::d2lua_ov_1559, "vnnnnn");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_INT", ::D2Client::GAME::Msg::d2lua_ov_1560, "vnn");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_INT_INT", ::D2Client::GAME::Msg::d2lua_ov_1561, "vnnn");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_INT_INT_INT", ::D2Client::GAME::Msg::d2lua_ov_1562, "vnnnn");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_INT_INT_INT_INT", ::D2Client::GAME::Msg::d2lua_ov_1563, "vnnnnn");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x5D", ::D2Client::GAME::Msg::d2lua_ov_1564, "vnnn");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x5E", ::D2Client::GAME::Msg::d2lua_ov_1565, "vnn");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_Chat", ::D2Client::GAME::Msg::d2lua_ov_1566, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x66", ::D2Client::GAME::Msg::d2lua_ov_1567, "vpn");
+D2LUA_OV_CHECK("D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x66_HaltTail", ::D2Client::GAME::Msg::d2lua_ov_1568, "vn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1538, "D2Client.GAME.Msg.NET_SendPacket0x3f_0x1a", ::D2Client::GAME::Msg::d2lua_ov_1538, 4, "v", ""),
-    D2LUA_OV(1539, "D2Client.GAME.Msg.RENDERING_GetEngineMode", ::D2Client::GAME::Msg::d2lua_ov_1539, 4, "n", ""),
-    D2LUA_OV(1540, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x67", ::D2Client::GAME::Msg::d2lua_ov_1540, 4, "vpn", "char"),
-    D2LUA_OV(1541, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x6B", ::D2Client::GAME::Msg::d2lua_ov_1541, 4, "v", ""),
-    D2LUA_OV(1542, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x6D_PING", ::D2Client::GAME::Msg::d2lua_ov_1542, 4, "v", ""),
-    D2LUA_OV(1543, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x69", ::D2Client::GAME::Msg::d2lua_ov_1543, 4, "v", ""),
-    D2LUA_OV(1544, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x68", ::D2Client::GAME::Msg::d2lua_ov_1544, 4, "vnn", ""),
-    D2LUA_OV(1545, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x6A", ::D2Client::GAME::Msg::d2lua_ov_1545, 4, "v", ""),
-    D2LUA_OV(1546, "D2Client.GAME.Msg.MSG_ReadSaveFileToBuffer", ::D2Client::GAME::Msg::d2lua_ov_1546, 4, "pp", "uint8_t|uint32_t"),
-    D2LUA_OV(1547, "D2Client.GAME.Msg.LOADING_SetProgressRatio", ::D2Client::GAME::Msg::d2lua_ov_1547, 4, "vnn", ""),
-    D2LUA_OV(1548, "D2Client.GAME.Msg.LOADING_GetProgressRatio", ::D2Client::GAME::Msg::d2lua_ov_1548, 4, "n", ""),
-    D2LUA_OV(1549, "D2Client.GAME.Msg.LOADING_AnimateProgressBar", ::D2Client::GAME::Msg::d2lua_ov_1549, 4, "vnn", ""),
-    D2LUA_OV(1550, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x6C", ::D2Client::GAME::Msg::d2lua_ov_1550, 4, "vn", ""),
-    D2LUA_OV(1551, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send", ::D2Client::GAME::Msg::d2lua_ov_1551, 4, "vpn", "uint8_t"),
-    D2LUA_OV(1552, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_CMD", ::D2Client::GAME::Msg::d2lua_ov_1552, 4, "vn", ""),
-    D2LUA_OV(1553, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_SHORT", ::D2Client::GAME::Msg::d2lua_ov_1553, 4, "vnn", ""),
-    D2LUA_OV(1554, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_SHORT_SHORT", ::D2Client::GAME::Msg::d2lua_ov_1554, 4, "vnnn", ""),
-    D2LUA_OV(1555, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT", ::D2Client::GAME::Msg::d2lua_ov_1555, 4, "vnnnn", ""),
-    D2LUA_OV(1556, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT_SHORT", ::D2Client::GAME::Msg::d2lua_ov_1556, 4, "vnnnnn", ""),
-    D2LUA_OV(1557, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_INT", ::D2Client::GAME::Msg::d2lua_ov_1557, 4, "vnn", ""),
-    D2LUA_OV(1558, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_INT_INT", ::D2Client::GAME::Msg::d2lua_ov_1558, 4, "vnnn", ""),
-    D2LUA_OV(1559, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_INT_INT_INT", ::D2Client::GAME::Msg::d2lua_ov_1559, 4, "vnnnn", ""),
-    D2LUA_OV(1560, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_INT_INT_INT_INT", ::D2Client::GAME::Msg::d2lua_ov_1560, 4, "vnnnnn", ""),
-    D2LUA_OV(1561, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x5D", ::D2Client::GAME::Msg::d2lua_ov_1561, 4, "vnnn", ""),
-    D2LUA_OV(1562, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x5E", ::D2Client::GAME::Msg::d2lua_ov_1562, 4, "vnn", ""),
-    D2LUA_OV(1563, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_Chat", ::D2Client::GAME::Msg::d2lua_ov_1563, 4, "vp", "D2ChatPacketBuildStrc"),
-    D2LUA_OV(1564, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x66", ::D2Client::GAME::Msg::d2lua_ov_1564, 4, "vpn", "void"),
-    D2LUA_OV(1565, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x66_HaltTail", ::D2Client::GAME::Msg::d2lua_ov_1565, 4, "vn", ""),
+    D2LUA_OV(1541, "D2Client.GAME.Msg.NET_SendPacket0x3f_0x1a", ::D2Client::GAME::Msg::d2lua_ov_1541, 4, "v", ""),
+    D2LUA_OV(1542, "D2Client.GAME.Msg.RENDERING_GetEngineMode", ::D2Client::GAME::Msg::d2lua_ov_1542, 4, "n", ""),
+    D2LUA_OV(1543, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x67", ::D2Client::GAME::Msg::d2lua_ov_1543, 4, "vpn", "char"),
+    D2LUA_OV(1544, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x6B", ::D2Client::GAME::Msg::d2lua_ov_1544, 4, "v", ""),
+    D2LUA_OV(1545, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x6D_PING", ::D2Client::GAME::Msg::d2lua_ov_1545, 4, "v", ""),
+    D2LUA_OV(1546, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x69", ::D2Client::GAME::Msg::d2lua_ov_1546, 4, "v", ""),
+    D2LUA_OV(1547, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x68", ::D2Client::GAME::Msg::d2lua_ov_1547, 4, "vnn", ""),
+    D2LUA_OV(1548, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x6A", ::D2Client::GAME::Msg::d2lua_ov_1548, 4, "v", ""),
+    D2LUA_OV(1549, "D2Client.GAME.Msg.MSG_ReadSaveFileToBuffer", ::D2Client::GAME::Msg::d2lua_ov_1549, 4, "pp", "uint8_t|uint32_t"),
+    D2LUA_OV(1550, "D2Client.GAME.Msg.LOADING_SetProgressRatio", ::D2Client::GAME::Msg::d2lua_ov_1550, 4, "vnn", ""),
+    D2LUA_OV(1551, "D2Client.GAME.Msg.LOADING_GetProgressRatio", ::D2Client::GAME::Msg::d2lua_ov_1551, 4, "n", ""),
+    D2LUA_OV(1552, "D2Client.GAME.Msg.LOADING_AnimateProgressBar", ::D2Client::GAME::Msg::d2lua_ov_1552, 4, "vnn", ""),
+    D2LUA_OV(1553, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x6C", ::D2Client::GAME::Msg::d2lua_ov_1553, 4, "vn", ""),
+    D2LUA_OV(1554, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send", ::D2Client::GAME::Msg::d2lua_ov_1554, 4, "vpn", "uint8_t"),
+    D2LUA_OV(1555, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_CMD", ::D2Client::GAME::Msg::d2lua_ov_1555, 4, "vn", ""),
+    D2LUA_OV(1556, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_SHORT", ::D2Client::GAME::Msg::d2lua_ov_1556, 4, "vnn", ""),
+    D2LUA_OV(1557, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_SHORT_SHORT", ::D2Client::GAME::Msg::d2lua_ov_1557, 4, "vnnn", ""),
+    D2LUA_OV(1558, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT", ::D2Client::GAME::Msg::d2lua_ov_1558, 4, "vnnnn", ""),
+    D2LUA_OV(1559, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT_SHORT", ::D2Client::GAME::Msg::d2lua_ov_1559, 4, "vnnnnn", ""),
+    D2LUA_OV(1560, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_INT", ::D2Client::GAME::Msg::d2lua_ov_1560, 4, "vnn", ""),
+    D2LUA_OV(1561, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_INT_INT", ::D2Client::GAME::Msg::d2lua_ov_1561, 4, "vnnn", ""),
+    D2LUA_OV(1562, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_INT_INT_INT", ::D2Client::GAME::Msg::d2lua_ov_1562, 4, "vnnnn", ""),
+    D2LUA_OV(1563, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_INT_INT_INT_INT", ::D2Client::GAME::Msg::d2lua_ov_1563, 4, "vnnnnn", ""),
+    D2LUA_OV(1564, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x5D", ::D2Client::GAME::Msg::d2lua_ov_1564, 4, "vnnn", ""),
+    D2LUA_OV(1565, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x5E", ::D2Client::GAME::Msg::d2lua_ov_1565, 4, "vnn", ""),
+    D2LUA_OV(1566, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_Chat", ::D2Client::GAME::Msg::d2lua_ov_1566, 4, "vp", "D2ChatPacketBuildStrc"),
+    D2LUA_OV(1567, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x66", ::D2Client::GAME::Msg::d2lua_ov_1567, 4, "vpn", "void"),
+    D2LUA_OV(1568, "D2Client.GAME.Msg.NET_D2GS_CLIENT_Send_0x66_HaltTail", ::D2Client::GAME::Msg::d2lua_ov_1568, 4, "vn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Game_Msg = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

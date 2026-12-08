@@ -4,54 +4,54 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2223 = &Skills_CltStFunc_SpawnCltMissileC; }
-namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2224 = &Skills_CltDoFunc_Nec_CurseCenter_StreamMissile; }
-namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2225 = &SKILLSNEC_CltSetBoneWallGfx; }
-namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2226 = &Skills_CltStFunc_SpawnCltMissileCTowardTarget; }
-namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2227 = &Skills_CltStFunc_CheckCorpseSetPositionParams; }
-namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2228 = &Skills_CltDoFunc_Nec_TargetedMissileAtParam; }
-namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2229 = &Skills_CltStFunc_CheckSelectableCorpseSetParams; }
-namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2230 = &SKILLSNEC_CltCreateTeethMissiles; }
-namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2231 = &Skills_CltDoFunc_Nec_CorpseExplosion; }
-namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2232 = &SKILLSNEC_CltCreateBoneSpearMissile; }
-namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2233 = &Skills_CltDoFunc_Nec_PoisonExplosion; }
-namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2234 = &Skills_CltStFunc_CheckCasterRoomNotInTownNec; }
-namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2235 = &Skills_CltStFunc_CheckTargetIsUnclaimedGroundItem; }
-namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2236 = &Unreferenced_004f3fb0; }
-namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2237 = &Skills_CltStFunc_SelectReviveMissileByMonsterSize; }
+namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2226 = &Skills_CltStFunc_SpawnCltMissileC; }
+namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2227 = &Skills_CltDoFunc_Nec_CurseCenter_StreamMissile; }
+namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2228 = &SKILLSNEC_CltSetBoneWallGfx; }
+namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2229 = &Skills_CltStFunc_SpawnCltMissileCTowardTarget; }
+namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2230 = &Skills_CltStFunc_CheckCorpseSetPositionParams; }
+namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2231 = &Skills_CltDoFunc_Nec_TargetedMissileAtParam; }
+namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2232 = &Skills_CltStFunc_CheckSelectableCorpseSetParams; }
+namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2233 = &SKILLSNEC_CltCreateTeethMissiles; }
+namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2234 = &Skills_CltDoFunc_Nec_CorpseExplosion; }
+namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2235 = &SKILLSNEC_CltCreateBoneSpearMissile; }
+namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2236 = &Skills_CltDoFunc_Nec_PoisonExplosion; }
+namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2237 = &Skills_CltStFunc_CheckCasterRoomNotInTownNec; }
+namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2238 = &Skills_CltStFunc_CheckTargetIsUnclaimedGroundItem; }
+namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2239 = &Unreferenced_004f3fb0; }
+namespace D2Client::SKILLS::SkillsNec { constexpr auto d2lua_ov_2240 = &Skills_CltStFunc_SelectReviveMissileByMonsterSize; }
 
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltStFunc_SpawnCltMissileC", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2223, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltDoFunc_Nec_CurseCenter_StreamMissile", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2224, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.SKILLSNEC_CltSetBoneWallGfx", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2225, "nnnnw");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltStFunc_SpawnCltMissileCTowardTarget", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2226, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltStFunc_CheckCorpseSetPositionParams", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2227, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltDoFunc_Nec_TargetedMissileAtParam", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2228, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltStFunc_CheckSelectableCorpseSetParams", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2229, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.SKILLSNEC_CltCreateTeethMissiles", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2230, "nwnnnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltDoFunc_Nec_CorpseExplosion", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2231, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.SKILLSNEC_CltCreateBoneSpearMissile", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2232, "nwnnnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltDoFunc_Nec_PoisonExplosion", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2233, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltStFunc_CheckCasterRoomNotInTownNec", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2234, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltStFunc_CheckTargetIsUnclaimedGroundItem", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2235, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Unreferenced_004f3fb0", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2236, "ww");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltStFunc_SelectReviveMissileByMonsterSize", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2237, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltStFunc_SpawnCltMissileC", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2226, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltDoFunc_Nec_CurseCenter_StreamMissile", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2227, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.SKILLSNEC_CltSetBoneWallGfx", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2228, "nnnnw");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltStFunc_SpawnCltMissileCTowardTarget", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2229, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltStFunc_CheckCorpseSetPositionParams", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2230, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltDoFunc_Nec_TargetedMissileAtParam", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2231, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltStFunc_CheckSelectableCorpseSetParams", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2232, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.SKILLSNEC_CltCreateTeethMissiles", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2233, "nwnnnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltDoFunc_Nec_CorpseExplosion", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2234, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.SKILLSNEC_CltCreateBoneSpearMissile", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2235, "nwnnnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltDoFunc_Nec_PoisonExplosion", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2236, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltStFunc_CheckCasterRoomNotInTownNec", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2237, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltStFunc_CheckTargetIsUnclaimedGroundItem", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2238, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Unreferenced_004f3fb0", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2239, "ww");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsNec.Skills_CltStFunc_SelectReviveMissileByMonsterSize", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2240, "nwnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2223, "D2Client.SKILLS.SkillsNec.Skills_CltStFunc_SpawnCltMissileC", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2223, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2224, "D2Client.SKILLS.SkillsNec.Skills_CltDoFunc_Nec_CurseCenter_StreamMissile", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2224, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2225, "D2Client.SKILLS.SkillsNec.SKILLSNEC_CltSetBoneWallGfx", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2225, 4, "nnnnw", "D2UnitStrc"),
-    D2LUA_OV(2226, "D2Client.SKILLS.SkillsNec.Skills_CltStFunc_SpawnCltMissileCTowardTarget", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2226, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2227, "D2Client.SKILLS.SkillsNec.Skills_CltStFunc_CheckCorpseSetPositionParams", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2227, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2228, "D2Client.SKILLS.SkillsNec.Skills_CltDoFunc_Nec_TargetedMissileAtParam", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2228, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2229, "D2Client.SKILLS.SkillsNec.Skills_CltStFunc_CheckSelectableCorpseSetParams", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2229, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2230, "D2Client.SKILLS.SkillsNec.SKILLSNEC_CltCreateTeethMissiles", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2230, 4, "nwnnnnn", "D2UnitStrc"),
-    D2LUA_OV(2231, "D2Client.SKILLS.SkillsNec.Skills_CltDoFunc_Nec_CorpseExplosion", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2231, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2232, "D2Client.SKILLS.SkillsNec.SKILLSNEC_CltCreateBoneSpearMissile", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2232, 4, "nwnnnnn", "D2UnitStrc"),
-    D2LUA_OV(2233, "D2Client.SKILLS.SkillsNec.Skills_CltDoFunc_Nec_PoisonExplosion", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2233, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2234, "D2Client.SKILLS.SkillsNec.Skills_CltStFunc_CheckCasterRoomNotInTownNec", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2234, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2235, "D2Client.SKILLS.SkillsNec.Skills_CltStFunc_CheckTargetIsUnclaimedGroundItem", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2235, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2236, "D2Client.SKILLS.SkillsNec.Unreferenced_004f3fb0", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2236, 4, "ww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2237, "D2Client.SKILLS.SkillsNec.Skills_CltStFunc_SelectReviveMissileByMonsterSize", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2237, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2226, "D2Client.SKILLS.SkillsNec.Skills_CltStFunc_SpawnCltMissileC", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2226, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2227, "D2Client.SKILLS.SkillsNec.Skills_CltDoFunc_Nec_CurseCenter_StreamMissile", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2227, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2228, "D2Client.SKILLS.SkillsNec.SKILLSNEC_CltSetBoneWallGfx", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2228, 4, "nnnnw", "D2UnitStrc"),
+    D2LUA_OV(2229, "D2Client.SKILLS.SkillsNec.Skills_CltStFunc_SpawnCltMissileCTowardTarget", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2229, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2230, "D2Client.SKILLS.SkillsNec.Skills_CltStFunc_CheckCorpseSetPositionParams", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2230, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2231, "D2Client.SKILLS.SkillsNec.Skills_CltDoFunc_Nec_TargetedMissileAtParam", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2231, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2232, "D2Client.SKILLS.SkillsNec.Skills_CltStFunc_CheckSelectableCorpseSetParams", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2232, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2233, "D2Client.SKILLS.SkillsNec.SKILLSNEC_CltCreateTeethMissiles", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2233, 4, "nwnnnnn", "D2UnitStrc"),
+    D2LUA_OV(2234, "D2Client.SKILLS.SkillsNec.Skills_CltDoFunc_Nec_CorpseExplosion", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2234, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2235, "D2Client.SKILLS.SkillsNec.SKILLSNEC_CltCreateBoneSpearMissile", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2235, 4, "nwnnnnn", "D2UnitStrc"),
+    D2LUA_OV(2236, "D2Client.SKILLS.SkillsNec.Skills_CltDoFunc_Nec_PoisonExplosion", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2236, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2237, "D2Client.SKILLS.SkillsNec.Skills_CltStFunc_CheckCasterRoomNotInTownNec", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2237, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2238, "D2Client.SKILLS.SkillsNec.Skills_CltStFunc_CheckTargetIsUnclaimedGroundItem", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2238, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2239, "D2Client.SKILLS.SkillsNec.Unreferenced_004f3fb0", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2239, 4, "ww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2240, "D2Client.SKILLS.SkillsNec.Skills_CltStFunc_SelectReviveMissileByMonsterSize", ::D2Client::SKILLS::SkillsNec::d2lua_ov_2240, 4, "nwnn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Skills_SkillsNec = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

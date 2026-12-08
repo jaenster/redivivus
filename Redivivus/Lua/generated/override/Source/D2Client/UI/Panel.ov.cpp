@@ -4,192 +4,192 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3113 = &thunk_CMD_UseBeltSlot1; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3114 = &thunk_CMD_UseBeltSlot2; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3115 = &thunk_CMD_UseBeltSlot3; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3116 = &thunk_CMD_UseBeltSlot4; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3117 = &PANEL_GetMiniPanelClickedButtonFlag; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3118 = &LoadPanelImages; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3119 = &FreePanelImages; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3120 = &PANEL_DrawHostileIndicator; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3121 = static_cast<void (__fastcall *)(D2UnitStrc *, D2SkillStrc *, int32_t, int32_t, int32_t)>(&SPELLSEL_DrawSkillIcon); }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3122 = &PANEL_DrawSkillIcons; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3123 = &PANEL_GetSmoothedStatValue; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3124 = &PANEL_DrawHealthOrb; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3125 = &PANEL_DrawManaOrb; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3126 = &PANEL_InitStaminaColorLow; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3127 = &PANEL_InitStaminaColorNormal; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3128 = &PANEL_InitStaminaColorBlue; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3129 = &PANEL_InitBeltColors; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3130 = &PANEL_ShowRunButtonTooltip; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3131 = &PANEL_IsMouseInRunButton; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3132 = &PANEL_DrawRunButton; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3133 = &PANEL_DrawStaminaBar; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3134 = &PANEL_IsMouseInMenuButton; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3135 = &PANEL_DrawMenuButton; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3136 = &PANEL_HighlightBeltSlot; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3137 = &CLIENT_HandleBeltSlotClick; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3138 = &PANEL_GetBeltSlotHoverFlag; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3139 = &PANEL_CheckBeltUseBlocked; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3140 = &PANEL_DrawExperienceBar; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3141 = &PANEL_DrawBeltSlots; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3142 = &Draw_EquipmentNeedToRepairBody_1; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3143 = &DRAW_EquipmentNeedArrows; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3144 = &Draw_EquipmentNeedToRepairBody; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3145 = &PANEL_DrawPanelLayout; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3146 = &Unreferenced_00498310; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3147 = &PANEL_DrawLife; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3148 = &PANEL_DrawCharacterInfo; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3149 = &DRAW_UI_BorderLeft; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3150 = &DRAW_UI_BorderRight; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3151 = &PANEL_GetBeltBoxAtPoint; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3152 = &ClickBelt; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3153 = &CLIENT_HandleBeltMouseDown; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3154 = &PANEL_CheckEquipmentClickable; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3155 = &ClickBeltRight; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3156 = &CMD_UseBeltSlot1; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3157 = &CMD_UseBeltSlot2; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3158 = &CMD_UseBeltSlot3; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3159 = &CMD_UseBeltSlot4; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3160 = &PANEL_SetBeltSlotHasItem; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3161 = &PANEL_ClearBeltSlotHover; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3162 = &PANEL_SetBeltPanelState; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3163 = &PANEL_CalculateBeltSlotIndex; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3164 = &PANEL_SetBottomPanelGlobals1; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3165 = &PANEL_SetBottomPanelGlobals2; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3166 = &PANEL_DrawGoldAmount; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3167 = &PANEL_DrawBottomPanel; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3168 = &DRAW_UI_BordersAndOrbsAndFillers; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3169 = &INPUT_PanelLeftClickDown; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3170 = &INPUT_PanelLeftClickUp; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3171 = &PANEL_UpdatePanelFromMode; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3172 = &INPUT_PanelRightClick; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3173 = &Unreferenced_00499de0; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3116 = &thunk_CMD_UseBeltSlot1; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3117 = &thunk_CMD_UseBeltSlot2; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3118 = &thunk_CMD_UseBeltSlot3; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3119 = &thunk_CMD_UseBeltSlot4; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3120 = &PANEL_GetMiniPanelClickedButtonFlag; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3121 = &LoadPanelImages; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3122 = &FreePanelImages; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3123 = &PANEL_DrawHostileIndicator; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3124 = static_cast<void (__fastcall *)(D2UnitStrc *, D2SkillStrc *, int32_t, int32_t, int32_t)>(&SPELLSEL_DrawSkillIcon); }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3125 = &PANEL_DrawSkillIcons; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3126 = &PANEL_GetSmoothedStatValue; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3127 = &PANEL_DrawHealthOrb; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3128 = &PANEL_DrawManaOrb; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3129 = &PANEL_InitStaminaColorLow; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3130 = &PANEL_InitStaminaColorNormal; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3131 = &PANEL_InitStaminaColorBlue; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3132 = &PANEL_InitBeltColors; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3133 = &PANEL_ShowRunButtonTooltip; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3134 = &PANEL_IsMouseInRunButton; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3135 = &PANEL_DrawRunButton; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3136 = &PANEL_DrawStaminaBar; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3137 = &PANEL_IsMouseInMenuButton; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3138 = &PANEL_DrawMenuButton; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3139 = &PANEL_HighlightBeltSlot; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3140 = &CLIENT_HandleBeltSlotClick; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3141 = &PANEL_GetBeltSlotHoverFlag; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3142 = &PANEL_CheckBeltUseBlocked; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3143 = &PANEL_DrawExperienceBar; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3144 = &PANEL_DrawBeltSlots; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3145 = &Draw_EquipmentNeedToRepairBody_1; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3146 = &DRAW_EquipmentNeedArrows; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3147 = &Draw_EquipmentNeedToRepairBody; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3148 = &PANEL_DrawPanelLayout; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3149 = &Unreferenced_00498310; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3150 = &PANEL_DrawLife; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3151 = &PANEL_DrawCharacterInfo; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3152 = &DRAW_UI_BorderLeft; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3153 = &DRAW_UI_BorderRight; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3154 = &PANEL_GetBeltBoxAtPoint; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3155 = &ClickBelt; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3156 = &CLIENT_HandleBeltMouseDown; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3157 = &PANEL_CheckEquipmentClickable; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3158 = &ClickBeltRight; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3159 = &CMD_UseBeltSlot1; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3160 = &CMD_UseBeltSlot2; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3161 = &CMD_UseBeltSlot3; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3162 = &CMD_UseBeltSlot4; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3163 = &PANEL_SetBeltSlotHasItem; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3164 = &PANEL_ClearBeltSlotHover; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3165 = &PANEL_SetBeltPanelState; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3166 = &PANEL_CalculateBeltSlotIndex; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3167 = &PANEL_SetBottomPanelGlobals1; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3168 = &PANEL_SetBottomPanelGlobals2; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3169 = &PANEL_DrawGoldAmount; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3170 = &PANEL_DrawBottomPanel; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3171 = &DRAW_UI_BordersAndOrbsAndFillers; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3172 = &INPUT_PanelLeftClickDown; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3173 = &INPUT_PanelLeftClickUp; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3174 = &PANEL_UpdatePanelFromMode; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3175 = &INPUT_PanelRightClick; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_3176 = &Unreferenced_00499de0; }
 
-D2LUA_OV_CHECK("D2Client.UI.Panel.thunk_CMD_UseBeltSlot1", ::D2Client::UI::Panel::d2lua_ov_3113, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.thunk_CMD_UseBeltSlot2", ::D2Client::UI::Panel::d2lua_ov_3114, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.thunk_CMD_UseBeltSlot3", ::D2Client::UI::Panel::d2lua_ov_3115, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.thunk_CMD_UseBeltSlot4", ::D2Client::UI::Panel::d2lua_ov_3116, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_GetMiniPanelClickedButtonFlag", ::D2Client::UI::Panel::d2lua_ov_3117, "n");
-D2LUA_OV_CHECK("D2Client.UI.Panel.LoadPanelImages", ::D2Client::UI::Panel::d2lua_ov_3118, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.FreePanelImages", ::D2Client::UI::Panel::d2lua_ov_3119, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawHostileIndicator", ::D2Client::UI::Panel::d2lua_ov_3120, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.SPELLSEL_DrawSkillIcon", ::D2Client::UI::Panel::d2lua_ov_3121, "vwpnnn");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawSkillIcons", ::D2Client::UI::Panel::d2lua_ov_3122, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_GetSmoothedStatValue", ::D2Client::UI::Panel::d2lua_ov_3123, "nn");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawHealthOrb", ::D2Client::UI::Panel::d2lua_ov_3124, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawManaOrb", ::D2Client::UI::Panel::d2lua_ov_3125, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_InitStaminaColorLow", ::D2Client::UI::Panel::d2lua_ov_3126, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_InitStaminaColorNormal", ::D2Client::UI::Panel::d2lua_ov_3127, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_InitStaminaColorBlue", ::D2Client::UI::Panel::d2lua_ov_3128, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_InitBeltColors", ::D2Client::UI::Panel::d2lua_ov_3129, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_ShowRunButtonTooltip", ::D2Client::UI::Panel::d2lua_ov_3130, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_IsMouseInRunButton", ::D2Client::UI::Panel::d2lua_ov_3131, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawRunButton", ::D2Client::UI::Panel::d2lua_ov_3132, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawStaminaBar", ::D2Client::UI::Panel::d2lua_ov_3133, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_IsMouseInMenuButton", ::D2Client::UI::Panel::d2lua_ov_3134, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawMenuButton", ::D2Client::UI::Panel::d2lua_ov_3135, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_HighlightBeltSlot", ::D2Client::UI::Panel::d2lua_ov_3136, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.Panel.CLIENT_HandleBeltSlotClick", ::D2Client::UI::Panel::d2lua_ov_3137, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_GetBeltSlotHoverFlag", ::D2Client::UI::Panel::d2lua_ov_3138, "n");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_CheckBeltUseBlocked", ::D2Client::UI::Panel::d2lua_ov_3139, "n");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawExperienceBar", ::D2Client::UI::Panel::d2lua_ov_3140, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawBeltSlots", ::D2Client::UI::Panel::d2lua_ov_3141, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Panel.Draw_EquipmentNeedToRepairBody_1", ::D2Client::UI::Panel::d2lua_ov_3142, "vnnnn");
-D2LUA_OV_CHECK("D2Client.UI.Panel.DRAW_EquipmentNeedArrows", ::D2Client::UI::Panel::d2lua_ov_3143, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.Draw_EquipmentNeedToRepairBody", ::D2Client::UI::Panel::d2lua_ov_3144, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawPanelLayout", ::D2Client::UI::Panel::d2lua_ov_3145, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.Unreferenced_00498310", ::D2Client::UI::Panel::d2lua_ov_3146, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawLife", ::D2Client::UI::Panel::d2lua_ov_3147, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawCharacterInfo", ::D2Client::UI::Panel::d2lua_ov_3148, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Panel.DRAW_UI_BorderLeft", ::D2Client::UI::Panel::d2lua_ov_3149, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.DRAW_UI_BorderRight", ::D2Client::UI::Panel::d2lua_ov_3150, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_GetBeltBoxAtPoint", ::D2Client::UI::Panel::d2lua_ov_3151, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Panel.ClickBelt", ::D2Client::UI::Panel::d2lua_ov_3152, "vpnn");
-D2LUA_OV_CHECK("D2Client.UI.Panel.CLIENT_HandleBeltMouseDown", ::D2Client::UI::Panel::d2lua_ov_3153, "vpnn");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_CheckEquipmentClickable", ::D2Client::UI::Panel::d2lua_ov_3154, "npww");
-D2LUA_OV_CHECK("D2Client.UI.Panel.ClickBeltRight", ::D2Client::UI::Panel::d2lua_ov_3155, "vnwpn");
-D2LUA_OV_CHECK("D2Client.UI.Panel.CMD_UseBeltSlot1", ::D2Client::UI::Panel::d2lua_ov_3156, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.CMD_UseBeltSlot2", ::D2Client::UI::Panel::d2lua_ov_3157, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.CMD_UseBeltSlot3", ::D2Client::UI::Panel::d2lua_ov_3158, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.CMD_UseBeltSlot4", ::D2Client::UI::Panel::d2lua_ov_3159, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_SetBeltSlotHasItem", ::D2Client::UI::Panel::d2lua_ov_3160, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_ClearBeltSlotHover", ::D2Client::UI::Panel::d2lua_ov_3161, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_SetBeltPanelState", ::D2Client::UI::Panel::d2lua_ov_3162, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_CalculateBeltSlotIndex", ::D2Client::UI::Panel::d2lua_ov_3163, "np");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_SetBottomPanelGlobals1", ::D2Client::UI::Panel::d2lua_ov_3164, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_SetBottomPanelGlobals2", ::D2Client::UI::Panel::d2lua_ov_3165, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawGoldAmount", ::D2Client::UI::Panel::d2lua_ov_3166, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawBottomPanel", ::D2Client::UI::Panel::d2lua_ov_3167, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.DRAW_UI_BordersAndOrbsAndFillers", ::D2Client::UI::Panel::d2lua_ov_3168, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.INPUT_PanelLeftClickDown", ::D2Client::UI::Panel::d2lua_ov_3169, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Panel.INPUT_PanelLeftClickUp", ::D2Client::UI::Panel::d2lua_ov_3170, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_UpdatePanelFromMode", ::D2Client::UI::Panel::d2lua_ov_3171, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Panel.INPUT_PanelRightClick", ::D2Client::UI::Panel::d2lua_ov_3172, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Panel.Unreferenced_00499de0", ::D2Client::UI::Panel::d2lua_ov_3173, "pn");
+D2LUA_OV_CHECK("D2Client.UI.Panel.thunk_CMD_UseBeltSlot1", ::D2Client::UI::Panel::d2lua_ov_3116, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.thunk_CMD_UseBeltSlot2", ::D2Client::UI::Panel::d2lua_ov_3117, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.thunk_CMD_UseBeltSlot3", ::D2Client::UI::Panel::d2lua_ov_3118, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.thunk_CMD_UseBeltSlot4", ::D2Client::UI::Panel::d2lua_ov_3119, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_GetMiniPanelClickedButtonFlag", ::D2Client::UI::Panel::d2lua_ov_3120, "n");
+D2LUA_OV_CHECK("D2Client.UI.Panel.LoadPanelImages", ::D2Client::UI::Panel::d2lua_ov_3121, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.FreePanelImages", ::D2Client::UI::Panel::d2lua_ov_3122, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawHostileIndicator", ::D2Client::UI::Panel::d2lua_ov_3123, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.SPELLSEL_DrawSkillIcon", ::D2Client::UI::Panel::d2lua_ov_3124, "vwpnnn");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawSkillIcons", ::D2Client::UI::Panel::d2lua_ov_3125, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_GetSmoothedStatValue", ::D2Client::UI::Panel::d2lua_ov_3126, "nn");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawHealthOrb", ::D2Client::UI::Panel::d2lua_ov_3127, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawManaOrb", ::D2Client::UI::Panel::d2lua_ov_3128, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_InitStaminaColorLow", ::D2Client::UI::Panel::d2lua_ov_3129, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_InitStaminaColorNormal", ::D2Client::UI::Panel::d2lua_ov_3130, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_InitStaminaColorBlue", ::D2Client::UI::Panel::d2lua_ov_3131, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_InitBeltColors", ::D2Client::UI::Panel::d2lua_ov_3132, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_ShowRunButtonTooltip", ::D2Client::UI::Panel::d2lua_ov_3133, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_IsMouseInRunButton", ::D2Client::UI::Panel::d2lua_ov_3134, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawRunButton", ::D2Client::UI::Panel::d2lua_ov_3135, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawStaminaBar", ::D2Client::UI::Panel::d2lua_ov_3136, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_IsMouseInMenuButton", ::D2Client::UI::Panel::d2lua_ov_3137, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawMenuButton", ::D2Client::UI::Panel::d2lua_ov_3138, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_HighlightBeltSlot", ::D2Client::UI::Panel::d2lua_ov_3139, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.Panel.CLIENT_HandleBeltSlotClick", ::D2Client::UI::Panel::d2lua_ov_3140, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_GetBeltSlotHoverFlag", ::D2Client::UI::Panel::d2lua_ov_3141, "n");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_CheckBeltUseBlocked", ::D2Client::UI::Panel::d2lua_ov_3142, "n");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawExperienceBar", ::D2Client::UI::Panel::d2lua_ov_3143, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawBeltSlots", ::D2Client::UI::Panel::d2lua_ov_3144, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Panel.Draw_EquipmentNeedToRepairBody_1", ::D2Client::UI::Panel::d2lua_ov_3145, "vnnnn");
+D2LUA_OV_CHECK("D2Client.UI.Panel.DRAW_EquipmentNeedArrows", ::D2Client::UI::Panel::d2lua_ov_3146, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.Draw_EquipmentNeedToRepairBody", ::D2Client::UI::Panel::d2lua_ov_3147, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawPanelLayout", ::D2Client::UI::Panel::d2lua_ov_3148, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.Unreferenced_00498310", ::D2Client::UI::Panel::d2lua_ov_3149, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawLife", ::D2Client::UI::Panel::d2lua_ov_3150, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawCharacterInfo", ::D2Client::UI::Panel::d2lua_ov_3151, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Panel.DRAW_UI_BorderLeft", ::D2Client::UI::Panel::d2lua_ov_3152, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.DRAW_UI_BorderRight", ::D2Client::UI::Panel::d2lua_ov_3153, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_GetBeltBoxAtPoint", ::D2Client::UI::Panel::d2lua_ov_3154, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Panel.ClickBelt", ::D2Client::UI::Panel::d2lua_ov_3155, "vpnn");
+D2LUA_OV_CHECK("D2Client.UI.Panel.CLIENT_HandleBeltMouseDown", ::D2Client::UI::Panel::d2lua_ov_3156, "vpnn");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_CheckEquipmentClickable", ::D2Client::UI::Panel::d2lua_ov_3157, "npww");
+D2LUA_OV_CHECK("D2Client.UI.Panel.ClickBeltRight", ::D2Client::UI::Panel::d2lua_ov_3158, "vnwpn");
+D2LUA_OV_CHECK("D2Client.UI.Panel.CMD_UseBeltSlot1", ::D2Client::UI::Panel::d2lua_ov_3159, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.CMD_UseBeltSlot2", ::D2Client::UI::Panel::d2lua_ov_3160, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.CMD_UseBeltSlot3", ::D2Client::UI::Panel::d2lua_ov_3161, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.CMD_UseBeltSlot4", ::D2Client::UI::Panel::d2lua_ov_3162, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_SetBeltSlotHasItem", ::D2Client::UI::Panel::d2lua_ov_3163, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_ClearBeltSlotHover", ::D2Client::UI::Panel::d2lua_ov_3164, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_SetBeltPanelState", ::D2Client::UI::Panel::d2lua_ov_3165, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_CalculateBeltSlotIndex", ::D2Client::UI::Panel::d2lua_ov_3166, "np");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_SetBottomPanelGlobals1", ::D2Client::UI::Panel::d2lua_ov_3167, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_SetBottomPanelGlobals2", ::D2Client::UI::Panel::d2lua_ov_3168, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawGoldAmount", ::D2Client::UI::Panel::d2lua_ov_3169, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_DrawBottomPanel", ::D2Client::UI::Panel::d2lua_ov_3170, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.DRAW_UI_BordersAndOrbsAndFillers", ::D2Client::UI::Panel::d2lua_ov_3171, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.INPUT_PanelLeftClickDown", ::D2Client::UI::Panel::d2lua_ov_3172, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Panel.INPUT_PanelLeftClickUp", ::D2Client::UI::Panel::d2lua_ov_3173, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Panel.PANEL_UpdatePanelFromMode", ::D2Client::UI::Panel::d2lua_ov_3174, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Panel.INPUT_PanelRightClick", ::D2Client::UI::Panel::d2lua_ov_3175, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Panel.Unreferenced_00499de0", ::D2Client::UI::Panel::d2lua_ov_3176, "pn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3113, "D2Client.UI.Panel.thunk_CMD_UseBeltSlot1", ::D2Client::UI::Panel::d2lua_ov_3113, 4, "v", ""),
-    D2LUA_OV(3114, "D2Client.UI.Panel.thunk_CMD_UseBeltSlot2", ::D2Client::UI::Panel::d2lua_ov_3114, 4, "v", ""),
-    D2LUA_OV(3115, "D2Client.UI.Panel.thunk_CMD_UseBeltSlot3", ::D2Client::UI::Panel::d2lua_ov_3115, 4, "v", ""),
-    D2LUA_OV(3116, "D2Client.UI.Panel.thunk_CMD_UseBeltSlot4", ::D2Client::UI::Panel::d2lua_ov_3116, 4, "v", ""),
-    D2LUA_OV(3117, "D2Client.UI.Panel.PANEL_GetMiniPanelClickedButtonFlag", ::D2Client::UI::Panel::d2lua_ov_3117, 4, "n", ""),
-    D2LUA_OV(3118, "D2Client.UI.Panel.LoadPanelImages", ::D2Client::UI::Panel::d2lua_ov_3118, 4, "v", ""),
-    D2LUA_OV(3119, "D2Client.UI.Panel.FreePanelImages", ::D2Client::UI::Panel::d2lua_ov_3119, 4, "v", ""),
-    D2LUA_OV(3120, "D2Client.UI.Panel.PANEL_DrawHostileIndicator", ::D2Client::UI::Panel::d2lua_ov_3120, 4, "v", ""),
-    D2LUA_OV(3121, "D2Client.UI.Panel.SPELLSEL_DrawSkillIcon", ::D2Client::UI::Panel::d2lua_ov_3121, 4, "vwpnnn", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(3122, "D2Client.UI.Panel.PANEL_DrawSkillIcons", ::D2Client::UI::Panel::d2lua_ov_3122, 4, "v", ""),
-    D2LUA_OV(3123, "D2Client.UI.Panel.PANEL_GetSmoothedStatValue", ::D2Client::UI::Panel::d2lua_ov_3123, 4, "nn", ""),
-    D2LUA_OV(3124, "D2Client.UI.Panel.PANEL_DrawHealthOrb", ::D2Client::UI::Panel::d2lua_ov_3124, 4, "v", ""),
-    D2LUA_OV(3125, "D2Client.UI.Panel.PANEL_DrawManaOrb", ::D2Client::UI::Panel::d2lua_ov_3125, 4, "v", ""),
-    D2LUA_OV(3126, "D2Client.UI.Panel.PANEL_InitStaminaColorLow", ::D2Client::UI::Panel::d2lua_ov_3126, 4, "v", ""),
-    D2LUA_OV(3127, "D2Client.UI.Panel.PANEL_InitStaminaColorNormal", ::D2Client::UI::Panel::d2lua_ov_3127, 4, "v", ""),
-    D2LUA_OV(3128, "D2Client.UI.Panel.PANEL_InitStaminaColorBlue", ::D2Client::UI::Panel::d2lua_ov_3128, 4, "v", ""),
-    D2LUA_OV(3129, "D2Client.UI.Panel.PANEL_InitBeltColors", ::D2Client::UI::Panel::d2lua_ov_3129, 4, "v", ""),
-    D2LUA_OV(3130, "D2Client.UI.Panel.PANEL_ShowRunButtonTooltip", ::D2Client::UI::Panel::d2lua_ov_3130, 4, "v", ""),
-    D2LUA_OV(3131, "D2Client.UI.Panel.PANEL_IsMouseInRunButton", ::D2Client::UI::Panel::d2lua_ov_3131, 4, "nnn", ""),
-    D2LUA_OV(3132, "D2Client.UI.Panel.PANEL_DrawRunButton", ::D2Client::UI::Panel::d2lua_ov_3132, 4, "v", ""),
-    D2LUA_OV(3133, "D2Client.UI.Panel.PANEL_DrawStaminaBar", ::D2Client::UI::Panel::d2lua_ov_3133, 4, "v", ""),
-    D2LUA_OV(3134, "D2Client.UI.Panel.PANEL_IsMouseInMenuButton", ::D2Client::UI::Panel::d2lua_ov_3134, 4, "nnn", ""),
-    D2LUA_OV(3135, "D2Client.UI.Panel.PANEL_DrawMenuButton", ::D2Client::UI::Panel::d2lua_ov_3135, 4, "v", ""),
-    D2LUA_OV(3136, "D2Client.UI.Panel.PANEL_HighlightBeltSlot", ::D2Client::UI::Panel::d2lua_ov_3136, 4, "vnn", ""),
-    D2LUA_OV(3137, "D2Client.UI.Panel.CLIENT_HandleBeltSlotClick", ::D2Client::UI::Panel::d2lua_ov_3137, 4, "vp", "D2InventoryStrc"),
-    D2LUA_OV(3138, "D2Client.UI.Panel.PANEL_GetBeltSlotHoverFlag", ::D2Client::UI::Panel::d2lua_ov_3138, 4, "n", ""),
-    D2LUA_OV(3139, "D2Client.UI.Panel.PANEL_CheckBeltUseBlocked", ::D2Client::UI::Panel::d2lua_ov_3139, 4, "n", ""),
-    D2LUA_OV(3140, "D2Client.UI.Panel.PANEL_DrawExperienceBar", ::D2Client::UI::Panel::d2lua_ov_3140, 4, "v", ""),
-    D2LUA_OV(3141, "D2Client.UI.Panel.PANEL_DrawBeltSlots", ::D2Client::UI::Panel::d2lua_ov_3141, 4, "vn", ""),
-    D2LUA_OV(3142, "D2Client.UI.Panel.Draw_EquipmentNeedToRepairBody_1", ::D2Client::UI::Panel::d2lua_ov_3142, 4, "vnnnn", ""),
-    D2LUA_OV(3143, "D2Client.UI.Panel.DRAW_EquipmentNeedArrows", ::D2Client::UI::Panel::d2lua_ov_3143, 4, "v", ""),
-    D2LUA_OV(3144, "D2Client.UI.Panel.Draw_EquipmentNeedToRepairBody", ::D2Client::UI::Panel::d2lua_ov_3144, 4, "v", ""),
-    D2LUA_OV(3145, "D2Client.UI.Panel.PANEL_DrawPanelLayout", ::D2Client::UI::Panel::d2lua_ov_3145, 4, "v", ""),
-    D2LUA_OV(3146, "D2Client.UI.Panel.Unreferenced_00498310", ::D2Client::UI::Panel::d2lua_ov_3146, 4, "v", ""),
-    D2LUA_OV(3147, "D2Client.UI.Panel.PANEL_DrawLife", ::D2Client::UI::Panel::d2lua_ov_3147, 4, "v", ""),
-    D2LUA_OV(3148, "D2Client.UI.Panel.PANEL_DrawCharacterInfo", ::D2Client::UI::Panel::d2lua_ov_3148, 4, "vn", ""),
-    D2LUA_OV(3149, "D2Client.UI.Panel.DRAW_UI_BorderLeft", ::D2Client::UI::Panel::d2lua_ov_3149, 4, "v", ""),
-    D2LUA_OV(3150, "D2Client.UI.Panel.DRAW_UI_BorderRight", ::D2Client::UI::Panel::d2lua_ov_3150, 4, "v", ""),
-    D2LUA_OV(3151, "D2Client.UI.Panel.PANEL_GetBeltBoxAtPoint", ::D2Client::UI::Panel::d2lua_ov_3151, 4, "nnn", ""),
-    D2LUA_OV(3152, "D2Client.UI.Panel.ClickBelt", ::D2Client::UI::Panel::d2lua_ov_3152, 4, "vpnn", "D2InventoryStrc"),
-    D2LUA_OV(3153, "D2Client.UI.Panel.CLIENT_HandleBeltMouseDown", ::D2Client::UI::Panel::d2lua_ov_3153, 4, "vpnn", "D2InventoryStrc"),
-    D2LUA_OV(3154, "D2Client.UI.Panel.PANEL_CheckEquipmentClickable", ::D2Client::UI::Panel::d2lua_ov_3154, 4, "npww", "D2ItemsTxt|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3155, "D2Client.UI.Panel.ClickBeltRight", ::D2Client::UI::Panel::d2lua_ov_3155, 4, "vnwpn", "D2UnitStrc|D2InventoryStrc"),
-    D2LUA_OV(3156, "D2Client.UI.Panel.CMD_UseBeltSlot1", ::D2Client::UI::Panel::d2lua_ov_3156, 4, "v", ""),
-    D2LUA_OV(3157, "D2Client.UI.Panel.CMD_UseBeltSlot2", ::D2Client::UI::Panel::d2lua_ov_3157, 4, "v", ""),
-    D2LUA_OV(3158, "D2Client.UI.Panel.CMD_UseBeltSlot3", ::D2Client::UI::Panel::d2lua_ov_3158, 4, "v", ""),
-    D2LUA_OV(3159, "D2Client.UI.Panel.CMD_UseBeltSlot4", ::D2Client::UI::Panel::d2lua_ov_3159, 4, "v", ""),
-    D2LUA_OV(3160, "D2Client.UI.Panel.PANEL_SetBeltSlotHasItem", ::D2Client::UI::Panel::d2lua_ov_3160, 4, "vnn", ""),
-    D2LUA_OV(3161, "D2Client.UI.Panel.PANEL_ClearBeltSlotHover", ::D2Client::UI::Panel::d2lua_ov_3161, 4, "v", ""),
-    D2LUA_OV(3162, "D2Client.UI.Panel.PANEL_SetBeltPanelState", ::D2Client::UI::Panel::d2lua_ov_3162, 4, "vn", ""),
-    D2LUA_OV(3163, "D2Client.UI.Panel.PANEL_CalculateBeltSlotIndex", ::D2Client::UI::Panel::d2lua_ov_3163, 4, "np", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3164, "D2Client.UI.Panel.PANEL_SetBottomPanelGlobals1", ::D2Client::UI::Panel::d2lua_ov_3164, 4, "v", ""),
-    D2LUA_OV(3165, "D2Client.UI.Panel.PANEL_SetBottomPanelGlobals2", ::D2Client::UI::Panel::d2lua_ov_3165, 4, "v", ""),
-    D2LUA_OV(3166, "D2Client.UI.Panel.PANEL_DrawGoldAmount", ::D2Client::UI::Panel::d2lua_ov_3166, 4, "v", ""),
-    D2LUA_OV(3167, "D2Client.UI.Panel.PANEL_DrawBottomPanel", ::D2Client::UI::Panel::d2lua_ov_3167, 4, "v", ""),
-    D2LUA_OV(3168, "D2Client.UI.Panel.DRAW_UI_BordersAndOrbsAndFillers", ::D2Client::UI::Panel::d2lua_ov_3168, 4, "v", ""),
-    D2LUA_OV(3169, "D2Client.UI.Panel.INPUT_PanelLeftClickDown", ::D2Client::UI::Panel::d2lua_ov_3169, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3170, "D2Client.UI.Panel.INPUT_PanelLeftClickUp", ::D2Client::UI::Panel::d2lua_ov_3170, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3171, "D2Client.UI.Panel.PANEL_UpdatePanelFromMode", ::D2Client::UI::Panel::d2lua_ov_3171, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3172, "D2Client.UI.Panel.INPUT_PanelRightClick", ::D2Client::UI::Panel::d2lua_ov_3172, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3173, "D2Client.UI.Panel.Unreferenced_00499de0", ::D2Client::UI::Panel::d2lua_ov_3173, 4, "pn", "D2UiPartyStrc"),
+    D2LUA_OV(3116, "D2Client.UI.Panel.thunk_CMD_UseBeltSlot1", ::D2Client::UI::Panel::d2lua_ov_3116, 4, "v", ""),
+    D2LUA_OV(3117, "D2Client.UI.Panel.thunk_CMD_UseBeltSlot2", ::D2Client::UI::Panel::d2lua_ov_3117, 4, "v", ""),
+    D2LUA_OV(3118, "D2Client.UI.Panel.thunk_CMD_UseBeltSlot3", ::D2Client::UI::Panel::d2lua_ov_3118, 4, "v", ""),
+    D2LUA_OV(3119, "D2Client.UI.Panel.thunk_CMD_UseBeltSlot4", ::D2Client::UI::Panel::d2lua_ov_3119, 4, "v", ""),
+    D2LUA_OV(3120, "D2Client.UI.Panel.PANEL_GetMiniPanelClickedButtonFlag", ::D2Client::UI::Panel::d2lua_ov_3120, 4, "n", ""),
+    D2LUA_OV(3121, "D2Client.UI.Panel.LoadPanelImages", ::D2Client::UI::Panel::d2lua_ov_3121, 4, "v", ""),
+    D2LUA_OV(3122, "D2Client.UI.Panel.FreePanelImages", ::D2Client::UI::Panel::d2lua_ov_3122, 4, "v", ""),
+    D2LUA_OV(3123, "D2Client.UI.Panel.PANEL_DrawHostileIndicator", ::D2Client::UI::Panel::d2lua_ov_3123, 4, "v", ""),
+    D2LUA_OV(3124, "D2Client.UI.Panel.SPELLSEL_DrawSkillIcon", ::D2Client::UI::Panel::d2lua_ov_3124, 4, "vwpnnn", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(3125, "D2Client.UI.Panel.PANEL_DrawSkillIcons", ::D2Client::UI::Panel::d2lua_ov_3125, 4, "v", ""),
+    D2LUA_OV(3126, "D2Client.UI.Panel.PANEL_GetSmoothedStatValue", ::D2Client::UI::Panel::d2lua_ov_3126, 4, "nn", ""),
+    D2LUA_OV(3127, "D2Client.UI.Panel.PANEL_DrawHealthOrb", ::D2Client::UI::Panel::d2lua_ov_3127, 4, "v", ""),
+    D2LUA_OV(3128, "D2Client.UI.Panel.PANEL_DrawManaOrb", ::D2Client::UI::Panel::d2lua_ov_3128, 4, "v", ""),
+    D2LUA_OV(3129, "D2Client.UI.Panel.PANEL_InitStaminaColorLow", ::D2Client::UI::Panel::d2lua_ov_3129, 4, "v", ""),
+    D2LUA_OV(3130, "D2Client.UI.Panel.PANEL_InitStaminaColorNormal", ::D2Client::UI::Panel::d2lua_ov_3130, 4, "v", ""),
+    D2LUA_OV(3131, "D2Client.UI.Panel.PANEL_InitStaminaColorBlue", ::D2Client::UI::Panel::d2lua_ov_3131, 4, "v", ""),
+    D2LUA_OV(3132, "D2Client.UI.Panel.PANEL_InitBeltColors", ::D2Client::UI::Panel::d2lua_ov_3132, 4, "v", ""),
+    D2LUA_OV(3133, "D2Client.UI.Panel.PANEL_ShowRunButtonTooltip", ::D2Client::UI::Panel::d2lua_ov_3133, 4, "v", ""),
+    D2LUA_OV(3134, "D2Client.UI.Panel.PANEL_IsMouseInRunButton", ::D2Client::UI::Panel::d2lua_ov_3134, 4, "nnn", ""),
+    D2LUA_OV(3135, "D2Client.UI.Panel.PANEL_DrawRunButton", ::D2Client::UI::Panel::d2lua_ov_3135, 4, "v", ""),
+    D2LUA_OV(3136, "D2Client.UI.Panel.PANEL_DrawStaminaBar", ::D2Client::UI::Panel::d2lua_ov_3136, 4, "v", ""),
+    D2LUA_OV(3137, "D2Client.UI.Panel.PANEL_IsMouseInMenuButton", ::D2Client::UI::Panel::d2lua_ov_3137, 4, "nnn", ""),
+    D2LUA_OV(3138, "D2Client.UI.Panel.PANEL_DrawMenuButton", ::D2Client::UI::Panel::d2lua_ov_3138, 4, "v", ""),
+    D2LUA_OV(3139, "D2Client.UI.Panel.PANEL_HighlightBeltSlot", ::D2Client::UI::Panel::d2lua_ov_3139, 4, "vnn", ""),
+    D2LUA_OV(3140, "D2Client.UI.Panel.CLIENT_HandleBeltSlotClick", ::D2Client::UI::Panel::d2lua_ov_3140, 4, "vp", "D2InventoryStrc"),
+    D2LUA_OV(3141, "D2Client.UI.Panel.PANEL_GetBeltSlotHoverFlag", ::D2Client::UI::Panel::d2lua_ov_3141, 4, "n", ""),
+    D2LUA_OV(3142, "D2Client.UI.Panel.PANEL_CheckBeltUseBlocked", ::D2Client::UI::Panel::d2lua_ov_3142, 4, "n", ""),
+    D2LUA_OV(3143, "D2Client.UI.Panel.PANEL_DrawExperienceBar", ::D2Client::UI::Panel::d2lua_ov_3143, 4, "v", ""),
+    D2LUA_OV(3144, "D2Client.UI.Panel.PANEL_DrawBeltSlots", ::D2Client::UI::Panel::d2lua_ov_3144, 4, "vn", ""),
+    D2LUA_OV(3145, "D2Client.UI.Panel.Draw_EquipmentNeedToRepairBody_1", ::D2Client::UI::Panel::d2lua_ov_3145, 4, "vnnnn", ""),
+    D2LUA_OV(3146, "D2Client.UI.Panel.DRAW_EquipmentNeedArrows", ::D2Client::UI::Panel::d2lua_ov_3146, 4, "v", ""),
+    D2LUA_OV(3147, "D2Client.UI.Panel.Draw_EquipmentNeedToRepairBody", ::D2Client::UI::Panel::d2lua_ov_3147, 4, "v", ""),
+    D2LUA_OV(3148, "D2Client.UI.Panel.PANEL_DrawPanelLayout", ::D2Client::UI::Panel::d2lua_ov_3148, 4, "v", ""),
+    D2LUA_OV(3149, "D2Client.UI.Panel.Unreferenced_00498310", ::D2Client::UI::Panel::d2lua_ov_3149, 4, "v", ""),
+    D2LUA_OV(3150, "D2Client.UI.Panel.PANEL_DrawLife", ::D2Client::UI::Panel::d2lua_ov_3150, 4, "v", ""),
+    D2LUA_OV(3151, "D2Client.UI.Panel.PANEL_DrawCharacterInfo", ::D2Client::UI::Panel::d2lua_ov_3151, 4, "vn", ""),
+    D2LUA_OV(3152, "D2Client.UI.Panel.DRAW_UI_BorderLeft", ::D2Client::UI::Panel::d2lua_ov_3152, 4, "v", ""),
+    D2LUA_OV(3153, "D2Client.UI.Panel.DRAW_UI_BorderRight", ::D2Client::UI::Panel::d2lua_ov_3153, 4, "v", ""),
+    D2LUA_OV(3154, "D2Client.UI.Panel.PANEL_GetBeltBoxAtPoint", ::D2Client::UI::Panel::d2lua_ov_3154, 4, "nnn", ""),
+    D2LUA_OV(3155, "D2Client.UI.Panel.ClickBelt", ::D2Client::UI::Panel::d2lua_ov_3155, 4, "vpnn", "D2InventoryStrc"),
+    D2LUA_OV(3156, "D2Client.UI.Panel.CLIENT_HandleBeltMouseDown", ::D2Client::UI::Panel::d2lua_ov_3156, 4, "vpnn", "D2InventoryStrc"),
+    D2LUA_OV(3157, "D2Client.UI.Panel.PANEL_CheckEquipmentClickable", ::D2Client::UI::Panel::d2lua_ov_3157, 4, "npww", "D2ItemsTxt|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3158, "D2Client.UI.Panel.ClickBeltRight", ::D2Client::UI::Panel::d2lua_ov_3158, 4, "vnwpn", "D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(3159, "D2Client.UI.Panel.CMD_UseBeltSlot1", ::D2Client::UI::Panel::d2lua_ov_3159, 4, "v", ""),
+    D2LUA_OV(3160, "D2Client.UI.Panel.CMD_UseBeltSlot2", ::D2Client::UI::Panel::d2lua_ov_3160, 4, "v", ""),
+    D2LUA_OV(3161, "D2Client.UI.Panel.CMD_UseBeltSlot3", ::D2Client::UI::Panel::d2lua_ov_3161, 4, "v", ""),
+    D2LUA_OV(3162, "D2Client.UI.Panel.CMD_UseBeltSlot4", ::D2Client::UI::Panel::d2lua_ov_3162, 4, "v", ""),
+    D2LUA_OV(3163, "D2Client.UI.Panel.PANEL_SetBeltSlotHasItem", ::D2Client::UI::Panel::d2lua_ov_3163, 4, "vnn", ""),
+    D2LUA_OV(3164, "D2Client.UI.Panel.PANEL_ClearBeltSlotHover", ::D2Client::UI::Panel::d2lua_ov_3164, 4, "v", ""),
+    D2LUA_OV(3165, "D2Client.UI.Panel.PANEL_SetBeltPanelState", ::D2Client::UI::Panel::d2lua_ov_3165, 4, "vn", ""),
+    D2LUA_OV(3166, "D2Client.UI.Panel.PANEL_CalculateBeltSlotIndex", ::D2Client::UI::Panel::d2lua_ov_3166, 4, "np", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3167, "D2Client.UI.Panel.PANEL_SetBottomPanelGlobals1", ::D2Client::UI::Panel::d2lua_ov_3167, 4, "v", ""),
+    D2LUA_OV(3168, "D2Client.UI.Panel.PANEL_SetBottomPanelGlobals2", ::D2Client::UI::Panel::d2lua_ov_3168, 4, "v", ""),
+    D2LUA_OV(3169, "D2Client.UI.Panel.PANEL_DrawGoldAmount", ::D2Client::UI::Panel::d2lua_ov_3169, 4, "v", ""),
+    D2LUA_OV(3170, "D2Client.UI.Panel.PANEL_DrawBottomPanel", ::D2Client::UI::Panel::d2lua_ov_3170, 4, "v", ""),
+    D2LUA_OV(3171, "D2Client.UI.Panel.DRAW_UI_BordersAndOrbsAndFillers", ::D2Client::UI::Panel::d2lua_ov_3171, 4, "v", ""),
+    D2LUA_OV(3172, "D2Client.UI.Panel.INPUT_PanelLeftClickDown", ::D2Client::UI::Panel::d2lua_ov_3172, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3173, "D2Client.UI.Panel.INPUT_PanelLeftClickUp", ::D2Client::UI::Panel::d2lua_ov_3173, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3174, "D2Client.UI.Panel.PANEL_UpdatePanelFromMode", ::D2Client::UI::Panel::d2lua_ov_3174, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3175, "D2Client.UI.Panel.INPUT_PanelRightClick", ::D2Client::UI::Panel::d2lua_ov_3175, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3176, "D2Client.UI.Panel.Unreferenced_00499de0", ::D2Client::UI::Panel::d2lua_ov_3176, 4, "pn", "D2UiPartyStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Panel = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
