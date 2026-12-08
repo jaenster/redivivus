@@ -13,6 +13,40 @@ static_assert(sizeof(void*) != 4 || offsetof(::CELLIST, m_linktoslot) == 4, "CEL
 static_assert(sizeof(void*) != 4 || offsetof(::CELLIST, m_linktofull) == 0xc, "CELLIST: the full-list link sits at 0xc in 1.14d");
 static_assert(sizeof(void*) != 4 || offsetof(CELLISTCHUNK, m_link) == 0x10, "TSHashObjectChunk<CELLIST>: the chunk link sits at 0x10 in 1.14d");
 
+// Storm's TSExplicitList constructor as the game expands it inline: the terminator link is
+// zeroed (TSLink's constructor), then made the empty list's self link.
+template<class T, int OFFSET>
+static inline void STPL_ConstructExplicitList(TSExplicitList<T, OFFSET>* pList) {
+    TSLink<T>* pTerminator = &pList->m_terminator;
+    pTerminator->m_prevlink = 0;
+    pTerminator->m_next = 0;
+    pTerminator->m_prevlink = pTerminator;
+    pList->m_linkoffset = OFFSET;
+    pList->m_terminator.m_next = ~(uintptr_t)pTerminator;
+}
+
+// TSGrowableArray's constructor as the game expands it inline: an empty array.
+template<class T>
+static inline void STPL_ConstructGrowableArray(TSGrowableArray<T>* pArray) {
+    pArray->m_alloc = 0;
+    pArray->m_count = 0;
+    pArray->m_data = 0;
+    pArray->m_chunk = 0;
+}
+
+// TSExplicitList::ChangeLinkOffset as the game expands it inline: a list that links its
+// nodes at another offset is emptied and re-terminated.
+template<class T, int OFFSET>
+static inline void STPL_ChangeLinkOffset(TSExplicitList<T, OFFSET>* pList, int32_t nLinkOffset) {
+    if (pList->m_linkoffset != nLinkOffset) {
+      pList->UnlinkAll();
+      TSLink<T>* pTerminator = &pList->m_terminator;
+      pTerminator->m_prevlink = pTerminator;
+      pList->m_linkoffset = nLinkOffset;
+      pList->m_terminator.m_next = ~(uintptr_t)pTerminator;
+    }
+}
+
 
 template<> void TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::SyncEnterLock(int32_t * pLockedHandle, int32_t bForWriting) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&this->tSync.m_critsect);
@@ -629,40 +663,15 @@ template<> __attribute__((noinline)) inline void TSExplicitList<TSHashObjectChun
 
 template<> __attribute__((noinline)) inline TSHashTable<::CELLIST, HASHKEY_NONE>* TSHashTable<CELLIST, HASHKEY_NONE>::Constructor() {
     this->pVtable = (TSHashTable<::CELLIST, HASHKEY_NONE>::Vtable*)(void*)TSHashTable<::CELLIST, HASHKEY_NONE>::vftable;
-    TSExplicitList<::CELLIST, -572662307>* pBucketSlot = &this->tFullList;
-    this->tFullList.m_terminator.m_next = 0;
-    TSLink<::CELLIST>* pvSentinel = &this->tFullList.m_terminator;
-    pvSentinel->m_prevlink = pvSentinel;
-    pBucketSlot->m_linkoffset = -0x22222223;
-    this->tFullList.m_terminator.m_next = ~(uintptr_t)pvSentinel;
-    this->tSlotListArray.m_alloc = 0;
-    this->tSlotListArray.m_count = 0;
-    this->tSlotListArray.m_data = 0;
-    this->tSlotListArray.m_chunk = 0;
+    STPL_ConstructExplicitList(&this->tFullList);
+    STPL_ConstructGrowableArray(&this->tSlotListArray);
     this->nFullnessIndicator = 0;
-    if (pBucketSlot->m_linkoffset != offsetof(::CELLIST, m_linktofull)) {
-      pBucketSlot->UnlinkAll();
-      pvSentinel = &this->tFullList.m_terminator;
-      pvSentinel->m_prevlink = pvSentinel;
-      pBucketSlot->m_linkoffset = offsetof(::CELLIST, m_linktofull);
-      this->tFullList.m_terminator.m_next = ~(uintptr_t)pvSentinel;
-    }
-
+    STPL_ChangeLinkOffset(&this->tFullList, offsetof(::CELLIST, m_linktofull));
     this->nSlotMask = 3;
     this->tSlotListArray.SetCount(4);
-    uint32_t nBucketIdx = 0;
-    do {
-      pBucketSlot = &this->tSlotListArray.m_data[nBucketIdx];
-      if (pBucketSlot->m_linkoffset != offsetof(::CELLIST, m_linktoslot)) {
-        pBucketSlot->UnlinkAll();
-        pvSentinel = &pBucketSlot->m_terminator;
-        pvSentinel->m_prevlink = pvSentinel;
-        pBucketSlot->m_linkoffset = offsetof(::CELLIST, m_linktoslot);
-        pBucketSlot->m_terminator.m_next = ~(uintptr_t)pvSentinel;
-      }
-
-      nBucketIdx++;
-    } while (nBucketIdx <= this->nSlotMask);
+    for (uint32_t nBucketIdx = 0; nBucketIdx <= this->nSlotMask; nBucketIdx++) {
+      STPL_ChangeLinkOffset(&this->tSlotListArray.m_data[nBucketIdx], offsetof(::CELLIST, m_linktoslot));
+    }
 
     return this;
 }
