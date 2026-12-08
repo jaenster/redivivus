@@ -2889,6 +2889,50 @@
         }
       ],
       "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??0IgnoreListImpl@@QAE@XZ$0",
+      "address": "006ca440",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca440"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??0IgnoreListImpl@@QAE@XZ$1",
+      "address": "006ca44b",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca44b"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??0IgnoreListImpl@@QAE@XZ$2",
+      "address": "006ca459",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca459"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??0IgnoreListImpl@@QAE@XZ$3",
+      "address": "006ca467",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca467"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }
