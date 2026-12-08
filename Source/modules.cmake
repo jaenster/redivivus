@@ -791,7 +791,6 @@ set(D2_MODULE_D2Common_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Common_UNITS
     Source/D2Common/stpl_HASHKEY_STRI.cpp  # 0060dc70, 2 runs
     Source/D2Common/Seed.cpp  # 0060dcf0, 3 runs
-    Source/D2Common/Chat/Ignorelist/ChatIgnoreList.cpp  # 0060dd50, 2 runs
     Source/D2Common/Chat/Ignorelist/stpl_HASHKEY_STRI.cpp  # 0060dd90, 1 run
     Source/D2Common/Chat/Ignorelist.cpp  # 0060ddb0, 11 runs
     Source/D2Common/Chat/Ignorelist/IgnoreList.cpp  # 0060dde0, 11 runs

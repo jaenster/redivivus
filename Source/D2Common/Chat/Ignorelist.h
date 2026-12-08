@@ -15,15 +15,13 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct IgnoreList;
+class IgnoreList;
 struct StormLinkStrc;
 
 namespace D2Common::Chat::Ignorelist {
 
 // Function declarations
 void __stdcall IGNORELIST_Shutdown();
-// @sourcefile .\Chat\Ignorelist.cpp
-BOOL __thiscall AddAccountMapping(::IgnoreList * pThis, char * szRaw, int32_t nRawLen);
 // @sourcefile .\Chat\Ignorelist.cpp
 void __stdcall MISC_InitIgnorelist();
 // Lazy accessor - returns ppIgnoreListVTable, and only when that global is null

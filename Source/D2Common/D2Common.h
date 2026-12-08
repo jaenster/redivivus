@@ -15,8 +15,7 @@
 #include "Source/Fog/Fog.h"
 
 // Forward declarations
-struct ChatIgnoreList;
-struct ChatIgnoreListVtable;
+class ChatIgnoreList;
 struct D2AiGeneralStrc;
 struct D2AllStatesDataTbl;
 struct D2AnimDataBucketStrc;
@@ -232,7 +231,7 @@ struct D2UnitQuestDataListStrc;
 struct D2UnitStrc;
 struct D2WaypointStrc;
 struct D2fpSkillFuncSub;
-struct IgnoreList;
+class IgnoreList;
 struct MappingEntryNode;
 struct SGAMEDATA;
 struct StringEntryNode;
@@ -293,27 +292,35 @@ typedef void (__fastcall *pfnStatChangedCb)(struct D2UnitStrc * pUnit, int nStat
 // Data types
 #ifndef D2_DEFINED_ChatIgnoreList
 #define D2_DEFINED_ChatIgnoreList
-struct ChatIgnoreList {
-    /* 0x00 */ struct ChatIgnoreListVtable * _vfptr;
+// ChatIgnoreList: the chat ignore-list interface (RTTI .?AVChatIgnoreList@@, vftable 006e6248:
+// eleven _purecall slots, then its scalar deleting destructor 0060dd60). IgnoreList implements it.
+// Its implicit constructor (0060ddd0) and its destructor (0060dd50) are Ignorelist.cpp's; the
+// destructor is also what the IgnoreList constructor's and destructor's unwind funclets call.
+class ChatIgnoreList {
+public:
+    virtual int32_t AddByPattern(char * szPattern) = 0;
+    virtual int32_t RemoveByPattern(char * szPattern) = 0;
+    virtual int32_t CheckIgnored(char * szPlayerName) = 0;
+    virtual int32_t AddByAccountName(char * szAccountName) = 0;
+    virtual int32_t RemoveByAccountName(char * szAccountName) = 0;
+    virtual int32_t CheckAccountNameIgnored(char * szAccountName) = 0;
+    virtual BOOL AddAccountMapping(char * szRaw, int32_t nRawLen) = 0;
+    virtual int32_t GetMappedValue(char * szKey, char * szOut, int32_t nOutSize) = 0;
+    virtual int32_t GetPersistentSetting() = 0;
+    virtual void SavePersistentSetting(int32_t nPersistent) = 0;
+    virtual void ClearAccountMappings() = 0;
+    virtual ~ChatIgnoreList();
+
+    // STORM.H's inline operator delete (SMemFree with the "delete" tag), which the scalar deleting
+    // destructors (0060dd60, 00610d30) expand. A list is built with placement new on a Storm block
+    // (`::new (SMemAlloc(...))`), whose unwind funclet frees through the global placement delete.
+    static void operator delete(void * pMem) {
+      if (pMem) {
+        Storm::Source::SMem::SMemFree(pMem, "delete", -1, 0);
+      }
+    }
 };
 #endif // D2_DEFINED_ChatIgnoreList
-#ifndef D2_DEFINED_ChatIgnoreListVtable
-#define D2_DEFINED_ChatIgnoreListVtable
-struct ChatIgnoreListVtable {
-    /* 0x00 */ int32_t (__thiscall *AddByPattern)(::ChatIgnoreList *, char *);
-    /* 0x04 */ int32_t (__thiscall *RemoveByPattern)(::ChatIgnoreList *, char *);
-    /* 0x08 */ int32_t (__thiscall *CheckIgnored)(::ChatIgnoreList *, char *);
-    /* 0x0C */ int32_t (__thiscall *AddByAccountName)(::ChatIgnoreList *, char *);
-    /* 0x10 */ int32_t (__thiscall *RemoveByAccountName)(::ChatIgnoreList *, char *);
-    /* 0x14 */ int32_t (__thiscall *CheckAccountNameIgnored)(::ChatIgnoreList *, char *);
-    /* 0x18 */ void (__thiscall *AddAccountMapping)(::ChatIgnoreList *, char *, int32_t);
-    /* 0x1C */ int32_t (__thiscall *GetMappedValue)(::ChatIgnoreList *, char *, char *, int32_t);
-    /* 0x20 */ int32_t (__thiscall *GetPersistentSetting)(::ChatIgnoreList *);
-    /* 0x24 */ void (__thiscall *SavePersistentSetting)(::ChatIgnoreList *, int32_t);
-    /* 0x28 */ void (__thiscall *ClearAccountMappings)(::ChatIgnoreList *);
-    /* 0x2C */ ::ChatIgnoreList * (__thiscall *ScalarDeletingDestructor)(::ChatIgnoreList *, uint32_t);
-};
-#endif // D2_DEFINED_ChatIgnoreListVtable
 #ifndef D2_DEFINED_D2Act5SpecialPresetStrc
 #define D2_DEFINED_D2Act5SpecialPresetStrc
 struct D2Act5SpecialPresetStrc {
@@ -8087,23 +8094,6 @@ struct D2WaypointStrc {
     /* 0x02 */ uint16_t aWaypointBits[7];
 };
 #endif // D2_DEFINED_D2WaypointStrc
-#ifndef D2_DEFINED_IgnoreListVtable
-#define D2_DEFINED_IgnoreListVtable
-struct IgnoreListVtable {
-    /* 0x00 */ int32_t (__thiscall *AddByPattern)(::IgnoreList *, char *);
-    /* 0x04 */ int32_t (__thiscall *RemoveByPattern)(::IgnoreList *, char *);
-    /* 0x08 */ int32_t (__thiscall *CheckIgnored)(::IgnoreList *, char *);
-    /* 0x0C */ int32_t (__thiscall *AddByAccountName)(::IgnoreList *, char *);
-    /* 0x10 */ int32_t (__thiscall *RemoveByAccountName)(::IgnoreList *, char *);
-    /* 0x14 */ int32_t (__thiscall *CheckAccountNameIgnored)(::IgnoreList *, char *);
-    /* 0x18 */ void (__thiscall *AddAccountMapping)(::IgnoreList *, char *, int32_t);
-    /* 0x1C */ int32_t (__thiscall *GetMappedValue)(::IgnoreList *, char *, char *, int32_t);
-    /* 0x20 */ int32_t (__thiscall *GetPersistentSetting)(::IgnoreList *);
-    /* 0x24 */ void (__thiscall *SavePersistentSetting)(::IgnoreList *, int32_t);
-    /* 0x28 */ void (__thiscall *ClearAccountMappings)(::IgnoreList *);
-    /* 0x2C */ ::IgnoreList * (__thiscall *ScalarDeletingDestructor)(::IgnoreList *, uint32_t);
-};
-#endif // D2_DEFINED_IgnoreListVtable
 
 // Functions
 namespace D2Common {
@@ -8124,8 +8114,6 @@ void __stdcall SetLanguageCode(struct D2HoverTextStrc * pHover, uint8_t nLanguag
 namespace D2Common::Chat::Ignorelist {
 void __stdcall IGNORELIST_Shutdown();
 // @sourcefile .\Chat\Ignorelist.cpp
-BOOL __thiscall AddAccountMapping(::IgnoreList * pThis, char * szRaw, int32_t nRawLen);
-// @sourcefile .\Chat\Ignorelist.cpp
 void __stdcall MISC_InitIgnorelist();
 // Lazy accessor - returns ppIgnoreListVTable, and only when that global is null
 // does it SMemAlloc 0x188 bytes (.\Chat\Ignorelist.cpp line 0x48) and run IGNORELIST_Ctor.
@@ -8137,26 +8125,6 @@ void __stdcall MISC_InitIgnorelist();
 // Null stub for ignore list initialization - called during client mode init
 void __stdcall IGNORELIST_Initialize();
 } // namespace D2Common::Chat::Ignorelist
-namespace D2Common::Chat::Ignorelist::ChatIgnoreList {
-::ChatIgnoreList * __thiscall ScalarDeletingDestructor(::ChatIgnoreList * pThis, uint32_t nFlags);
-} // namespace D2Common::Chat::Ignorelist::ChatIgnoreList
-namespace D2Common::Chat::Ignorelist::IgnoreList {
-int32_t __thiscall GetPersistentSetting(::IgnoreList * pThis);
-void __thiscall SavePersistentSetting(::IgnoreList * pThis, int32_t nPersistent);
-void __thiscall ClearAccountMappings(::IgnoreList * pThis);
-int32_t __thiscall GetMappedValue(::IgnoreList * pThis, char * szKey, char * szOut, int32_t nOutSize);
-int32_t __thiscall RemoveByPattern(::IgnoreList * pThis, char * szPattern);
-int32_t __thiscall RemoveByAccountName(::IgnoreList * pThis, char * szAccountName);
-// Returns whether the account name is on the ignore list. It tail-calls Fog::Debug::GuardStack, which returns its argument, so the result is already in EAX; typed void the reconstruction dropped every return value and callers tested an unassigned local.
-int32_t __thiscall CheckAccountNameIgnored(::IgnoreList * pThis, char * szAccountName);
-// Returns whether the player name is on the ignore list. Tail-calls Fog::Debug::GuardStack, which returns its argument, so the result is already in EAX; typed void the reconstruction dropped it.
-int32_t __thiscall CheckIgnored(::IgnoreList * pThis, char * szPlayerName);
-::IgnoreList * __thiscall ScalarDeletingDestructor(::IgnoreList * pThis, uint32_t nFlags);
-// Adds a name pattern to the ignore list and returns the result. Tail-calls Fog::Debug::GuardStack, which returns its argument, so the value is already in EAX; typed void the reconstruction dropped it.
-int32_t __thiscall AddByPattern(::IgnoreList * pThis, char * szPattern);
-// Adds an account name to the ignore list and returns the result. Tail-calls Fog::Debug::GuardStack, which returns its argument, so the value is already in EAX; typed void the reconstruction dropped it.
-int32_t __thiscall AddByAccountName(::IgnoreList * pThis, char * szAccountName);
-} // namespace D2Common::Chat::Ignorelist::IgnoreList
 namespace D2Common::Chat::Ignorelist::MappingEntryNode {
 // @sourcefile .\Chat\Ignorelist.cpp
 ::MappingEntryNode * __thiscall ScalarDeletingDestructor(::MappingEntryNode * pThis, uint32_t dwFlags);

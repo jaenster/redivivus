@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct ChatIgnoreList;
+class ChatIgnoreList;
 #ifndef RECON_FPTD_ChatIgnoreList_AddAccountMapping
 #define RECON_FPTD_ChatIgnoreList_AddAccountMapping
 typedef void (__thiscall *ChatIgnoreList_AddAccountMapping)(::ChatIgnoreList * pThis, char * szRaw, int32_t nRawLen);
@@ -65,42 +65,37 @@ typedef void (__thiscall *ChatIgnoreList_SavePersistentSetting)(::ChatIgnoreList
 typedef ::ChatIgnoreList * (__thiscall *ChatIgnoreList_ScalarDeletingDestructor)(::ChatIgnoreList * pThis, uint32_t nFlags);
 #endif
 
-struct ChatIgnoreListVtable;
+#include "Source/Storm/Source/SMem.h"
 
 // Data types
 #ifndef D2_DEFINED_ChatIgnoreList
 #define D2_DEFINED_ChatIgnoreList
-struct ChatIgnoreList {
-    /* 0x00 */ struct ChatIgnoreListVtable * _vfptr;
-};
+// ChatIgnoreList: the chat ignore-list interface (RTTI .?AVChatIgnoreList@@, vftable 006e6248:
+// eleven _purecall slots, then its scalar deleting destructor 0060dd60). IgnoreList implements it.
+// Its implicit constructor (0060ddd0) and its destructor (0060dd50) are Ignorelist.cpp's; the
+// destructor is also what the IgnoreList constructor's and destructor's unwind funclets call.
+class ChatIgnoreList {
+public:
+    virtual int32_t AddByPattern(char * szPattern) = 0;
+    virtual int32_t RemoveByPattern(char * szPattern) = 0;
+    virtual int32_t CheckIgnored(char * szPlayerName) = 0;
+    virtual int32_t AddByAccountName(char * szAccountName) = 0;
+    virtual int32_t RemoveByAccountName(char * szAccountName) = 0;
+    virtual int32_t CheckAccountNameIgnored(char * szAccountName) = 0;
+    virtual BOOL AddAccountMapping(char * szRaw, int32_t nRawLen) = 0;
+    virtual int32_t GetMappedValue(char * szKey, char * szOut, int32_t nOutSize) = 0;
+    virtual int32_t GetPersistentSetting() = 0;
+    virtual void SavePersistentSetting(int32_t nPersistent) = 0;
+    virtual void ClearAccountMappings() = 0;
+    virtual ~ChatIgnoreList();
 
+    // STORM.H's inline operator delete (SMemFree with the "delete" tag), which the scalar deleting
+    // destructors (0060dd60, 00610d30) expand. A list is built with placement new on a Storm block
+    // (`::new (SMemAlloc(...))`), whose unwind funclet frees through the global placement delete.
+    static void operator delete(void * pMem) {
+      if (pMem) {
+        Storm::Source::SMem::SMemFree(pMem, "delete", -1, 0);
+      }
+    }
+};
 #endif // D2_DEFINED_ChatIgnoreList
-#ifndef D2_DEFINED_ChatIgnoreListVtable
-#define D2_DEFINED_ChatIgnoreListVtable
-struct ChatIgnoreListVtable {
-    /* 0x00 */ int32_t (__thiscall *AddByPattern)(::ChatIgnoreList *, char *);
-    /* 0x04 */ int32_t (__thiscall *RemoveByPattern)(::ChatIgnoreList *, char *);
-    /* 0x08 */ int32_t (__thiscall *CheckIgnored)(::ChatIgnoreList *, char *);
-    /* 0x0C */ int32_t (__thiscall *AddByAccountName)(::ChatIgnoreList *, char *);
-    /* 0x10 */ int32_t (__thiscall *RemoveByAccountName)(::ChatIgnoreList *, char *);
-    /* 0x14 */ int32_t (__thiscall *CheckAccountNameIgnored)(::ChatIgnoreList *, char *);
-    /* 0x18 */ void (__thiscall *AddAccountMapping)(::ChatIgnoreList *, char *, int32_t);
-    /* 0x1C */ int32_t (__thiscall *GetMappedValue)(::ChatIgnoreList *, char *, char *, int32_t);
-    /* 0x20 */ int32_t (__thiscall *GetPersistentSetting)(::ChatIgnoreList *);
-    /* 0x24 */ void (__thiscall *SavePersistentSetting)(::ChatIgnoreList *, int32_t);
-    /* 0x28 */ void (__thiscall *ClearAccountMappings)(::ChatIgnoreList *);
-    /* 0x2C */ ::ChatIgnoreList * (__thiscall *ScalarDeletingDestructor)(::ChatIgnoreList *, uint32_t);
-};
-
-#endif // D2_DEFINED_ChatIgnoreListVtable
-namespace D2Common::Chat::Ignorelist::ChatIgnoreList {
-
-// Function declarations
-::ChatIgnoreList * __thiscall ScalarDeletingDestructor(::ChatIgnoreList * pThis, uint32_t nFlags);
-// Module-private: no other module references these
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-void __thiscall Destructor(::ChatIgnoreList * pThis);
-::ChatIgnoreList * __thiscall Constructor(::ChatIgnoreList * pThis);
-#endif // D2_MODULE_D2Common
-
-} // namespace D2Common::Chat::Ignorelist::ChatIgnoreList
