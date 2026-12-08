@@ -1321,7 +1321,7 @@ static void R24() {
 }
 static d2_lua_ffi_dump::Add s_tR24(&R24);
 
-// CAtlException: Source/D2Headers/d2_platform.h:1137
+// CAtlException: Source/D2Headers/d2_platform.h:1147
 static void R25() {
     using namespace d2_lua_ffi_dump;
     using namespace ::ATL;

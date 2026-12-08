@@ -1114,6 +1114,16 @@ static_assert(sizeof(void*) != 4 || sizeof(EH4_EXCEPTION_REGISTRATION) == 16, "E
 #define D2_SEH_END }
 #endif
 
+// A debug trace compiled out of the release build: its arguments are parsed but never
+// evaluated, so no code is left (MSVC's __noop). Locals that exist only for a trace (a name
+// buffer) still count as declared: under /GS a char buffer keeps every other local out of the
+// dead parameter homes even after the optimiser removes the buffer itself.
+#if defined(_MSC_VER)
+#define D2_TRACE __noop
+#else
+#define D2_TRACE(...) ((void)0)
+#endif
+
 // =============================================================================
 // Excluded-namespace callees (Ghidra `compiler` / `CRT` / `_Wrappers`)
 // =============================================================================

@@ -2774,6 +2774,10 @@ eD2ServerIncomingStatus __fastcall SCMD_0x19_PickUpToCursor(::SGAMEDATA * pGame,
     return SERVERSTATUS_OK;
 }
 
+static inline BOOL IsBodyLocValidInline(int nBodyLoc) {
+    return nBodyLoc >= BODYLOC_HEAD && nBodyLoc <= BODYLOC_GLOVES;
+}
+
 // C->S 0x1A Equip Item (9 bytes)
 // [op:1][itemGUID:u32][bodyLoc:u8][pad:3]
 // Cursor item to body location (1-10). Handles weapon swap, sockets.
@@ -2789,7 +2793,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x1A_EquipItem(::SGAMEDATA * pGame, D2Un
     if (eCursorStatus != SERVERSTATUS_OK) {
       return eCursorStatus;
     }
-    if (PLRMSG_CheckBodyLoc(nBodyLoc) != SERVERSTATUS_OK) {
+    if (!IsBodyLocValidInline(nBodyLoc)) {
       return SERVERSTATUS_BAD_DATA;
     }
 
@@ -2798,7 +2802,10 @@ eD2ServerIncomingStatus __fastcall SCMD_0x1A_EquipItem(::SGAMEDATA * pGame, D2Un
       return SERVERSTATUS_OK;
     }
 
-    UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
+    D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
+    char szName[32];
+    szName[0] = '\0';
+    D2_TRACE("sinsertitembody cheat detected for item %s (%p)\n", szName, pItem);
     return SERVERSTATUS_BAD_PARAMS;
 }
 
@@ -2806,10 +2813,6 @@ eD2ServerIncomingStatus __fastcall SCMD_0x1A_EquipItem(::SGAMEDATA * pGame, D2Un
 // [op:1][itemGUID:u32][bodyLoc:u8][pad:3]
 // Body location to cursor. Weapon swap logic, socket handling, sound events.
 // 1.14d mac: 002014e7
-static inline BOOL IsBodyLocValidInline(int nBodyLoc) {
-    return nBodyLoc >= BODYLOC_HEAD && nBodyLoc <= BODYLOC_GLOVES;
-}
-
 eD2ServerIncomingStatus __fastcall SCMD_0x1B_EquipToSwapSlot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2GSPacketClt0x1B_UnequipItem * pPacket, uint32_t nSize) {
     if (nSize != 9) {
       return SERVERSTATUS_BAD_PARAMS;
@@ -3001,7 +3004,12 @@ eD2ServerIncomingStatus __fastcall SCMD_0x1F_SwapCursorAndGridItem(::SGAMEDATA *
       int nExchangeResult;
       nExchangeResult = ITEMS::ItemMode::ITEMMODE_ExchangeInventoryItem(pGame, pUnit, dwCursorItemGUID, nItemGid, dwTargetUnitGUID, nArg, &nUseResult);
       if (!nExchangeResult && nUseResult) {
-        UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwCursorGUIDSaved);
+        D2UnitStrc* pCursorItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwCursorGUIDSaved);
+        char szName[32];
+        char szCursorItemName[32];
+        szName[0] = '\0';
+        szCursorItemName[0] = '\0';
+        D2_TRACE("sSwapItemGrid Cheat detected of item in hand of %s (%p) and item inv %s (%p)\n", szCursorItemName, pCursorItem, szName, pItem);
         return SERVERSTATUS_BAD_PARAMS;
       }
     }
@@ -3037,7 +3045,10 @@ eD2ServerIncomingStatus __fastcall SCMD_0x20_UseItemAtLocation(::SGAMEDATA * pGa
       return SERVERSTATUS_OK;
     }
 
-    UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
+    D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
+    char szName[32];
+    szName[0] = '\0';
+    D2_TRACE("sUseItemGridXY Cheat detected for item %s (%p)\n", szName, pItem);
     return SERVERSTATUS_BAD_PARAMS;
 }
 
