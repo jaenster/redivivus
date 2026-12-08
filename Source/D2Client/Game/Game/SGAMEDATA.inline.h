@@ -785,26 +785,10 @@ template<> inline TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>* __thiscall TSH
 template<> inline TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>* TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::Constructor() {
     this->TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Constructor();
     this->pVtable = (TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Vtable*)(void*)TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>::vftable;
-    TSExplicitList<::SGAMEDATA, -572662307>* pReuseList = &this->tReuseList;
-    this->tReuseList.m_terminator.m_next = 0;
-    TSLink<::SGAMEDATA>* pListHead = &this->tReuseList.m_terminator;
-    pListHead->m_prevlink = pListHead;
-    this->tReuseList.m_terminator.m_next = ~(uintptr_t)pListHead;
-    pReuseList->m_linkoffset = -0x22222223;
-    this->tChunkList.m_terminator.m_next = 0;
-    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pTVar1 = &this->tChunkList.m_terminator;
-    pTVar1->m_prevlink = pTVar1;
-    this->tChunkList.m_linkoffset = offsetof(SGAMEDATAChunk, m_link);
-    this->tChunkList.m_terminator.m_next = ~(uintptr_t)pTVar1;
+    STPL_ConstructExplicitList(&this->tReuseList);
+    STPL_ConstructExplicitList(&this->tChunkList);
     this->nChunkSize = 0x10;
-    if (pReuseList->m_linkoffset != offsetof(::SGAMEDATA, m_linktoslot)) {
-      pReuseList->UnlinkAll();
-      pListHead = &this->tReuseList.m_terminator;
-      pListHead->m_prevlink = pListHead;
-      pReuseList->m_linkoffset = offsetof(::SGAMEDATA, m_linktoslot);
-      this->tReuseList.m_terminator.m_next = ~(uintptr_t)pListHead;
-    }
-
+    STPL_ChangeLinkOffset(&this->tReuseList, offsetof(::SGAMEDATA, m_linktoslot));
     return this;
 }
 
