@@ -1260,8 +1260,8 @@ void __fastcall WALL2_BuildSceneDrawList(D2GameViewStrc * pGameView, uint32_t nT
     }
 
     sContext.pRoom = UNIT::CUnit::GetCurrentRoom();
-    UNIT_CenterXCoordsDiv5 = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer) / 5;
-    UNIT_CenterYCoordsDiv5 = D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayer) / 5;
+    UNIT_CenterXCoordsDiv5 = (uint32_t)D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer) / 5;
+    UNIT_CenterYCoordsDiv5 = (uint32_t)D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayer) / 5;
     gnPlayerTileGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UNITS_GetRoom(pPlayer), D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer), D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayer));
     D2Common::DUNGEON::Dungeon::CallRoomCallback(sContext.pRoom, (ROOMCALLBACKFN)WALL2_CollectRoomTilesAndUnits, &sContext);
 }
