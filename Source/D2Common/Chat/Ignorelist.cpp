@@ -1680,40 +1680,15 @@ IgnoreListImpl::~IgnoreListImpl() {
 
 template<> TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* TSHashTable<MappingEntryNode, HASHKEY_STRI>::Constructor() {
     this->pVtable = (TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>::Vtable*)(void*)TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>::vftable;
-    TSExplicitList<::MappingEntryNode, -572662307>* pBucketNode = &this->tFullList;
-    this->tFullList.m_terminator.m_next = 0;
-    TSLink<::MappingEntryNode>* pTVar1 = &this->tFullList.m_terminator;
-    pTVar1->m_prevlink = pTVar1;
-    pBucketNode->m_linkoffset = -0x22222223;
-    this->tFullList.m_terminator.m_next = ~(uintptr_t)pTVar1;
-    this->tSlotListArray.m_alloc = 0;
-    this->tSlotListArray.m_count = 0;
-    this->tSlotListArray.m_data = 0;
-    this->tSlotListArray.m_chunk = 0;
+    STPL_ConstructExplicitList(&this->tFullList);
+    STPL_ConstructGrowableArray(&this->tSlotListArray);
     this->nFullnessIndicator = 0;
-    if (pBucketNode->m_linkoffset != (int)offsetof(::MappingEntryNode, m_linktofull)) {
-      pBucketNode->UnlinkAll();
-      pTVar1 = &this->tFullList.m_terminator;
-      pTVar1->m_prevlink = pTVar1;
-      pBucketNode->m_linkoffset = offsetof(::MappingEntryNode, m_linktofull);
-      this->tFullList.m_terminator.m_next = ~(uintptr_t)pTVar1;
-    }
-
+    STPL_ChangeLinkOffset(&this->tFullList, offsetof(::MappingEntryNode, m_linktofull));
     this->nSlotMask = 3;
     this->tSlotListArray.SetCount(4);
-    uint32_t nBucketIter = 0;
-    do {
-      pBucketNode = &this->tSlotListArray.m_data[nBucketIter];
-      if (pBucketNode->m_linkoffset != (int)offsetof(::MappingEntryNode, m_linktoslot)) {
-        pBucketNode->UnlinkAll();
-        pTVar1 = &pBucketNode->m_terminator;
-        pTVar1->m_prevlink = pTVar1;
-        pBucketNode->m_linkoffset = offsetof(::MappingEntryNode, m_linktoslot);
-        pBucketNode->m_terminator.m_next = ~(uintptr_t)pTVar1;
-      }
-
-      nBucketIter++;
-    } while (nBucketIter <= this->nSlotMask);
+    for (uint32_t nBucketIdx = 0; nBucketIdx <= this->nSlotMask; nBucketIdx++) {
+      STPL_ChangeLinkOffset(&this->tSlotListArray.m_data[nBucketIdx], offsetof(::MappingEntryNode, m_linktoslot));
+    }
 
     return this;
 }
