@@ -21,6 +21,40 @@ static_assert(sizeof(void*) != 4 || sizeof(StringEntryNode) == 0x18, "StringEntr
 typedef TSExplicitList<::StringEntryNode, -572662307> StringEntrySlotList;
 typedef TSExplicitList<::MappingEntryNode, -572662307> MappingEntrySlotList;
 
+// Storm's TSExplicitList constructor as the game expands it inline: the terminator link is
+// zeroed (TSLink's constructor), then made the empty list's self link.
+template<class T, int OFFSET>
+static inline void STPL_ConstructExplicitList(TSExplicitList<T, OFFSET>* pList) {
+    TSLink<T>* pTerminator = &pList->m_terminator;
+    pTerminator->m_prevlink = 0;
+    pTerminator->m_next = 0;
+    pTerminator->m_prevlink = pTerminator;
+    pList->m_linkoffset = OFFSET;
+    pList->m_terminator.m_next = ~(uintptr_t)pTerminator;
+}
+
+// TSGrowableArray's constructor as the game expands it inline: an empty array.
+template<class T>
+static inline void STPL_ConstructGrowableArray(TSGrowableArray<T>* pArray) {
+    pArray->m_alloc = 0;
+    pArray->m_count = 0;
+    pArray->m_data = 0;
+    pArray->m_chunk = 0;
+}
+
+// TSExplicitList::ChangeLinkOffset as the game expands it inline: a list that links its
+// nodes at another offset is emptied and re-terminated.
+template<class T, int OFFSET>
+static inline void STPL_ChangeLinkOffset(TSExplicitList<T, OFFSET>* pList, int32_t nLinkOffset) {
+    if (pList->m_linkoffset != nLinkOffset) {
+      pList->UnlinkAll();
+      TSLink<T>* pTerminator = &pList->m_terminator;
+      pTerminator->m_prevlink = pTerminator;
+      pList->m_linkoffset = nLinkOffset;
+      pList->m_terminator.m_next = ~(uintptr_t)pTerminator;
+    }
+}
+
 
 #ifndef RECON_FPTD_pfnEHHandlerRoutine
 #define RECON_FPTD_pfnEHHandlerRoutine
@@ -1278,40 +1312,15 @@ int32_t __fastcall CheckIgnored(::IgnoreList * pThis, int, char * szPlayerName) 
 
 template<> TSHashTable<::StringEntryNode, ::HASHKEY_STRI>* TSHashTable<StringEntryNode, HASHKEY_STRI>::Constructor() {
     this->pVtable = (TSHashTable<::StringEntryNode, ::HASHKEY_STRI>::Vtable*)(void*)TSHashTable<::StringEntryNode, ::HASHKEY_STRI>::vftable;
-    TSExplicitList<::StringEntryNode, -572662307>* pBucketEntry = &this->tFullList;
-    this->tFullList.m_terminator.m_next = 0;
-    TSLink<::StringEntryNode>* pTVar1 = &this->tFullList.m_terminator;
-    pTVar1->m_prevlink = pTVar1;
-    pBucketEntry->m_linkoffset = -0x22222223;
-    this->tFullList.m_terminator.m_next = ~(uintptr_t)pTVar1;
-    this->tSlotListArray.m_alloc = 0;
-    this->tSlotListArray.m_count = 0;
-    this->tSlotListArray.m_data = 0;
-    this->tSlotListArray.m_chunk = 0;
+    STPL_ConstructExplicitList(&this->tFullList);
+    STPL_ConstructGrowableArray(&this->tSlotListArray);
     this->nFullnessIndicator = 0;
-    if (pBucketEntry->m_linkoffset != (int)offsetof(::StringEntryNode, m_linktofull)) {
-      pBucketEntry->UnlinkAll();
-      pTVar1 = &this->tFullList.m_terminator;
-      pTVar1->m_prevlink = pTVar1;
-      pBucketEntry->m_linkoffset = offsetof(::StringEntryNode, m_linktofull);
-      this->tFullList.m_terminator.m_next = ~(uintptr_t)pTVar1;
-    }
-
+    STPL_ChangeLinkOffset(&this->tFullList, offsetof(::StringEntryNode, m_linktofull));
     this->nSlotMask = 3;
     this->tSlotListArray.SetCount(4);
-    uint32_t nBucketIter = 0;
-    do {
-      pBucketEntry = &this->tSlotListArray.m_data[nBucketIter];
-      if (pBucketEntry->m_linkoffset != (int)offsetof(::StringEntryNode, m_linktoslot)) {
-        pBucketEntry->UnlinkAll();
-        pTVar1 = &pBucketEntry->m_terminator;
-        pTVar1->m_prevlink = pTVar1;
-        pBucketEntry->m_linkoffset = offsetof(::StringEntryNode, m_linktoslot);
-        pBucketEntry->m_terminator.m_next = ~(uintptr_t)pTVar1;
-      }
-
-      nBucketIter++;
-    } while (nBucketIter <= this->nSlotMask);
+    for (uint32_t nBucketIdx = 0; nBucketIdx <= this->nSlotMask; nBucketIdx++) {
+      STPL_ChangeLinkOffset(&this->tSlotListArray.m_data[nBucketIdx], offsetof(::StringEntryNode, m_linktoslot));
+    }
 
     return this;
 }
