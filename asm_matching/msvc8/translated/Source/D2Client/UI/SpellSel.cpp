@@ -572,7 +572,7 @@ void __fastcall SPELLSEL_DrawSkillIcon(short * pSkillId, int32_t nSlotIndex, int
     }
 }
 
-static int32_t __stdcall SPELLSEL_RegisterSkillSlot(int32_t nSlotIndex, int32_t bLeftHand, int32_t nGridY, D2SkillStrc * pSkill, int32_t nSlotX) {
+static int32_t __stdcall SPELLSEL_RegisterSkillSlot(int32_t nSlotX, int32_t bLeftHand, int32_t nGridY, D2SkillStrc * pSkill, int32_t nSlotIndex) {
     gSpellSelGridRegion.aSkillGrid[gSpellSelGridRegion.sGridIndex[0]] = nSlotX;
     gSpellSelGridRegion.aSkillGridRow2[gSpellSelGridRegion.sGridIndex[0]] = nSlotIndex;
     eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UI\\spellsel.cpp", 0x23d);
@@ -1030,7 +1030,7 @@ void __fastcall SPELLSEL_DrawSkillGrid(D2UnitStrc * pUnit, int32_t nGridStartX, 
           if (!bChargedOnly) {
             SpellSel::SPELLSEL_DrawSkillIcon(&pSkillsTxt->skill, nOwnerGUID, nChargesLeft, nPalette, nCurX, nCurY, bWeaponSwap);
           }
-          nCurX = SPELLSEL_RegisterSkillSlot(nCurY, bWeaponSwap, nPalette, pCurSkill, nCurX);
+          nCurX = SPELLSEL_RegisterSkillSlot(nCurX, bWeaponSwap, nPalette, pCurSkill, nCurY);
         } else {
           if (!nChargeQty) {
             SPELLSEL_DrawSkillTooltip(&pSkillsTxt->skill, nPalette, D2Common::Skills::GetSkillLevel(pUnit, pCurSkill, 1), nChargesLeft, nCurX, nCurY);

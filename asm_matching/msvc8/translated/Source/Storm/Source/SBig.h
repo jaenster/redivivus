@@ -466,7 +466,6 @@ struct BigBuffer * __fastcall TSBaseArray_UcAlt_Constructor_Unref_00601e00(struc
 struct BigBuffer * __fastcall TSBaseArray_UcAlt_Constructor_Unref_00603f40(struct BigBuffer * pBitSet);
 struct BigBuffer * __fastcall TSBaseArray_UcAlt_Constructor_Unref_0060e200(struct BigBuffer * pBitSet);
 struct BigBuffer * __fastcall TSBaseArray_UcAlt_Constructor_Unref_0060e220(struct BigBuffer * pBitSet);
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9ff0(struct EHExceptionRecord * pExceptionRecord, struct EHRegistrationNode * pRegistrationNode, struct _CONTEXT * pContext, void * pDispatcherContext);
 #endif // D2_MODULE_Storm
 // 41 internal functions (defined in .cpp)
 

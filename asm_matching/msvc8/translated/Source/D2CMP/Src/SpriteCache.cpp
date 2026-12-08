@@ -645,7 +645,7 @@ static DC6Block * __stdcall SPRITECACHE_FindFrameBlock(D2GfxDataStrc * pGfxData,
 
 // Waits for the cache block's async load, copies nFramesPerDir into pGfxData->nFrameCount and returns
 // SPRITECACHE_FindFrameBlock over the loaded buffer. No hash is involved.
-static DC6Block * SPRITECACHE_GetFrameBlock(D2CelCacheBlockStrc * pCacheBlock, D2GfxDataStrc * pGfxData) {
+static DC6Block * SPRITECACHE_GetFrameBlock(D2GfxDataStrc * pGfxData, D2CelCacheBlockStrc * pCacheBlock) {
     if (!pCacheBlock || !pCacheBlock->tDecode.pAsyncData) {
       return nullptr;
     }
@@ -1686,7 +1686,7 @@ static uint32_t __stdcall SPRITECACHE_LoadDCCAndCache(D2CelFileCacheEntryStrc * 
       SPRITECACHE_LoadAndCacheDC6(pCelEntry, pGfxData, pCacheBlock);
     }
 
-    DC6Block* hFrameResult = SPRITECACHE_GetFrameBlock(pCacheBlock, pGfxData);
+    DC6Block* hFrameResult = SPRITECACHE_GetFrameBlock(pGfxData, pCacheBlock);
     pGfxData->pDC6Block = hFrameResult;
     return (uint32_t)(hFrameResult != 0);
 }
@@ -1851,7 +1851,7 @@ int __stdcall SPRITECACHE_GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bChe
         SPRITECACHE_LoadAndCacheDC6(pCodecHeader, pGfxData, pCacheBlock);
       }
 
-      pGfxData->pDC6Block = SPRITECACHE_GetFrameBlock(pCacheBlock, pGfxData);
+      pGfxData->pDC6Block = SPRITECACHE_GetFrameBlock(pGfxData, pCacheBlock);
       if (!pGfxData->pDC6Block) {
         if (!gbSpriteCachePaletteReloadNeeded) {
           gbSpriteCachePaletteReloadNeeded = 1;

@@ -335,7 +335,7 @@ static inline int CODEC_GetRunBits(uint8_t * pValues) {
     return nBits;
 }
 
-static void __stdcall CODEC_DecodeFramePixels(uint8_t * * ppPixelValues, D2CodecBitStateStrc * pEqualCellStream, D2CodecBitStateStrc * nBitStream2, D2CodecPixelBufferEntryStrc * pPrevIterState, D2CodecPixelBufferEntryStrc * pCurIterState) {
+static void __stdcall CODEC_DecodeFramePixels(D2CodecPixelBufferEntryStrc * pCurIterState, D2CodecBitStateStrc * pEqualCellStream, D2CodecBitStateStrc * nBitStream2, D2CodecPixelBufferEntryStrc * pPrevIterState, uint8_t * * ppPixelValues) {
     if (pEqualCellStream && pPrevIterState->pPrevPixels && CODEC_ReadBits(pEqualCellStream, 1)) {
       if (pCurIterState->nWidth == pPrevIterState->nWidth && pCurIterState->nHeight == pPrevIterState->nHeight) {
         if (pCurIterState->nDstPixelAddress != pPrevIterState->nDstPixelAddress) {
@@ -1202,7 +1202,7 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
               pPrevIterState = gaCodecFrameDecodeBuffer + aFrameIterState.nBlockIndex;
               sPixelOverlay.sPixelEntry.nWidth = aFrameIterState.nBlockWidth;
               sPixelOverlay.sPixelEntry.nHeight = aFrameIterState.nBlockHeight;
-              CODEC_DecodeFramePixels(&local_318.pLocal_318, (D2CodecBitStateStrc*)__frame0.pComponentTableEnd, &sBitState, pPrevIterState, &sPixelOverlay.sPixelEntry);
+              CODEC_DecodeFramePixels(&sPixelOverlay.sPixelEntry, (D2CodecBitStateStrc*)__frame0.pComponentTableEnd, &sBitState, pPrevIterState, &local_318.pLocal_318);
               pPrevIterState->pPrevPixels = sPixelOverlay.sPixelEntry.pPrevPixels;
               gaCodecFrameDecodeBuffer[uVar3].nDstPixelAddress = sPixelOverlay.sPixelEntry.nDstPixelAddress;
               gaCodecFrameDecodeBuffer[uVar3].nPitch = sPixelOverlay.sPixelEntry.nPitch;
