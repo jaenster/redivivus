@@ -60,6 +60,17 @@
           "ECX:4"
         ]
       ]
+    },
+    {
+      "name": "Unreferenced_00541880",
+      "address": "00541880",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00541880"
+        }
+      ],
+      "namespace": "D2Game::UNIT::Monster"
     }
   ]
 }
