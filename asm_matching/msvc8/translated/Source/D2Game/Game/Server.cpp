@@ -3349,6 +3349,10 @@ void * __fastcall QSERVER_GetTaskQueuePointer_Unref_00601dd0(uint8_t * pObject) 
     return *(void**)(pObject + 4);
 }
 
+void * __fastcall Unreferenced_0060e0b0(uint8_t * pObject) {
+    return *(void**)(pObject + 0x14);
+}
+
 BOOL __fastcall QSERVER_HasActiveTaskQueue_Unref_0060e0c0(uint8_t * pObject) {
     return (uint32_t)(*(int*)(pObject + 4) != 0);
 }

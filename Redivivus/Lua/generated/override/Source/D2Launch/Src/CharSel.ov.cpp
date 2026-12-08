@@ -9,204 +9,204 @@ template <> struct D2LuaOv::Record<::FILETIME> {
     template <class V> static void Each(::FILETIME& r, V&& v) { v("dwLowDateTime", r.dwLowDateTime); v("dwHighDateTime", r.dwHighDateTime); }
 };
 
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11898 = &MAINMENU_GetRealmNameIfValid; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11899 = &CHARSEL_FindRealmByName; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11900 = &Unreferenced_00437a60; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11901 = &CHARSEL_GetCachedRealmData; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11902 = &CHARSEL_CacheRealmData; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11903 = &CHARSEL_FreeCachedRealmData; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11904 = &UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11905 = &CHARSEL_ResetRealmLineColors; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11906 = &CHARSEL_SelectRealmInDropdown; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11907 = &GetPreferedRealm; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11908 = &CHARSEL_IsBetaRealm; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11909 = &Unreferenced_00437f30; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11910 = &CHARSEL_GetClassNameString; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11911 = &CHARSEL_ClassHasAlternateDeath; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11912 = &CHARSEL_DestroySelectedChar; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11913 = &CHARSEL_GetDaysUntilExpiry; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11914 = &DRAW_LocalCharsInSelectionScreen; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11915 = &DRAW_LocalCharsInSelectionScreen0; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11916 = &SAVEFILE_ParseSaveData; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11917 = &CHARSEL_DestroyAllCharEntries; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11918 = &Unreferenced_00438f40; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11919 = &CHARSEL_EnumerateLocalSaves; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11920 = &CHARSEL_UpdateSelectionExpansion; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11921 = &CHARSEL_UpdateSelectedCharDisplay; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11922 = &UIMENU_SelectDifficultySinglePlayerOrTcpip; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11923 = &SelectCharHandler; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11924 = &UIMENU_CALLBACK_SetDificultySingleplayerTcpIp; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11925 = &UIMENU_Callback_NormalButtonSingleplayerTcpIp; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11926 = &UIMENU_Callback_NightmareButtonSingleplayerTcpIp; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11927 = &UIMENU_Callback_HellButtonSingleplayerTcpIp; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11928 = &MAINMENU_OnPressShowExpansionCreditsPage; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11929 = &MAINMENU_OnPressDestroyFormListIfExpansion; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11930 = &UIMENU_AreYouSureWouWantToDeleteThisCharacter; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11931 = &CHARSEL_OnPressDestroyFormList; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11932 = &CHARSEL_OnPressConfirmDeleteCharacter; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11933 = &CHARSEL_OnPressScrollCharListUp; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11934 = &CHARSEL_OnPressScrollCharListDown; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11935 = &MAINMENU_CharSelScrollbarCallback; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11936 = &CHARSEL_ScrollCharList; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11937 = &CHARSEL_HandleKeyNavExpansion; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11938 = &CHARSEL_HandleKeyNavClassic; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11939 = &CHARSEL_SetStatusMessage; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11940 = &CHARSEL_ShowWaitTimeout; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11941 = &CHARSEL_InitRealmSelection; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11942 = &CHARSEL_CreateCharEntry; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11943 = &CHARSEL_AddCreateNewEntry; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11944 = &CHARSEL_AddRetrievingEntry; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11945 = &CHARSEL_ClearCharDetailUI; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11946 = &CHARSEL_ResetCharListUI; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11947 = &Unreferenced_0043a7e0; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11948 = &UIMENU_ChangeHavingMultipleRealmsAsia123; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11949 = &ChangeClosedRealmChoice; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11950 = &CHARSEL_OpenRealmChangeDialog; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11951 = &CHARSEL_HandleCharListClick; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11952 = &CHARSEL_ParseRealmCharList; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11953 = &CHARSEL_OnPressPumpRealmCharListLoad; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11954 = &CHARSEL_RequestRealmCharList; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11955 = &CHARSEL_LoadCharList; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11956 = &CHARSEL_InitCharSelScreen; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11957 = &UIMENU_CharacterSelectAllGameTypes; }
-namespace D2Launch::CharSel { constexpr auto d2lua_ov_11958 = &StaticInit_pBetaRealmNames; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11959 = &CHARSEL_OnPressLoadCharListForPreferredRealm; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11960 = &CHARSEL_HandleRealmChange; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11961 = &HandleUpdateToExpansion; }
-namespace D2Launch::Launcher { constexpr auto d2lua_ov_11962 = &LAUNCHER_StartGameWithSelectedCharacter; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11899 = &MAINMENU_GetRealmNameIfValid; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11900 = &CHARSEL_FindRealmByName; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11901 = &Unreferenced_00437a60; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11902 = &CHARSEL_GetCachedRealmData; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11903 = &CHARSEL_CacheRealmData; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11904 = &CHARSEL_FreeCachedRealmData; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11905 = &UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11906 = &CHARSEL_ResetRealmLineColors; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11907 = &CHARSEL_SelectRealmInDropdown; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11908 = &GetPreferedRealm; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11909 = &CHARSEL_IsBetaRealm; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11910 = &Unreferenced_00437f30; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11911 = &CHARSEL_GetClassNameString; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11912 = &CHARSEL_ClassHasAlternateDeath; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11913 = &CHARSEL_DestroySelectedChar; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11914 = &CHARSEL_GetDaysUntilExpiry; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11915 = &DRAW_LocalCharsInSelectionScreen; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11916 = &DRAW_LocalCharsInSelectionScreen0; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11917 = &SAVEFILE_ParseSaveData; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11918 = &CHARSEL_DestroyAllCharEntries; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11919 = &Unreferenced_00438f40; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11920 = &CHARSEL_EnumerateLocalSaves; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11921 = &CHARSEL_UpdateSelectionExpansion; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11922 = &CHARSEL_UpdateSelectedCharDisplay; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11923 = &UIMENU_SelectDifficultySinglePlayerOrTcpip; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11924 = &SelectCharHandler; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11925 = &UIMENU_CALLBACK_SetDificultySingleplayerTcpIp; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11926 = &UIMENU_Callback_NormalButtonSingleplayerTcpIp; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11927 = &UIMENU_Callback_NightmareButtonSingleplayerTcpIp; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11928 = &UIMENU_Callback_HellButtonSingleplayerTcpIp; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11929 = &MAINMENU_OnPressShowExpansionCreditsPage; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11930 = &MAINMENU_OnPressDestroyFormListIfExpansion; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11931 = &UIMENU_AreYouSureWouWantToDeleteThisCharacter; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11932 = &CHARSEL_OnPressDestroyFormList; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11933 = &CHARSEL_OnPressConfirmDeleteCharacter; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11934 = &CHARSEL_OnPressScrollCharListUp; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11935 = &CHARSEL_OnPressScrollCharListDown; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11936 = &MAINMENU_CharSelScrollbarCallback; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11937 = &CHARSEL_ScrollCharList; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11938 = &CHARSEL_HandleKeyNavExpansion; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11939 = &CHARSEL_HandleKeyNavClassic; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11940 = &CHARSEL_SetStatusMessage; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11941 = &CHARSEL_ShowWaitTimeout; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11942 = &CHARSEL_InitRealmSelection; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11943 = &CHARSEL_CreateCharEntry; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11944 = &CHARSEL_AddCreateNewEntry; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11945 = &CHARSEL_AddRetrievingEntry; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11946 = &CHARSEL_ClearCharDetailUI; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11947 = &CHARSEL_ResetCharListUI; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11948 = &Unreferenced_0043a7e0; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11949 = &UIMENU_ChangeHavingMultipleRealmsAsia123; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11950 = &ChangeClosedRealmChoice; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11951 = &CHARSEL_OpenRealmChangeDialog; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11952 = &CHARSEL_HandleCharListClick; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11953 = &CHARSEL_ParseRealmCharList; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11954 = &CHARSEL_OnPressPumpRealmCharListLoad; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11955 = &CHARSEL_RequestRealmCharList; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11956 = &CHARSEL_LoadCharList; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11957 = &CHARSEL_InitCharSelScreen; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11958 = &UIMENU_CharacterSelectAllGameTypes; }
+namespace D2Launch::CharSel { constexpr auto d2lua_ov_11959 = &StaticInit_pBetaRealmNames; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11960 = &CHARSEL_OnPressLoadCharListForPreferredRealm; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11961 = &CHARSEL_HandleRealmChange; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11962 = &HandleUpdateToExpansion; }
+namespace D2Launch::Launcher { constexpr auto d2lua_ov_11963 = &LAUNCHER_StartGameWithSelectedCharacter; }
 
-D2LUA_OV_CHECK("D2Launch.CharSel.MAINMENU_GetRealmNameIfValid", ::D2Launch::CharSel::d2lua_ov_11898, "pn");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_FindRealmByName", ::D2Launch::CharSel::d2lua_ov_11899, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.Unreferenced_00437a60", ::D2Launch::CharSel::d2lua_ov_11900, "v");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_GetCachedRealmData", ::D2Launch::CharSel::d2lua_ov_11901, "pp");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_CacheRealmData", ::D2Launch::CharSel::d2lua_ov_11902, "vppn");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_FreeCachedRealmData", ::D2Launch::CharSel::d2lua_ov_11903, "v");
-D2LUA_OV_CHECK("D2Launch.CharSel.UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide", ::D2Launch::CharSel::d2lua_ov_11904, "v");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_ResetRealmLineColors", ::D2Launch::CharSel::d2lua_ov_11905, "v");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_SelectRealmInDropdown", ::D2Launch::CharSel::d2lua_ov_11906, "vp");
-D2LUA_OV_CHECK("D2Launch.CharSel.GetPreferedRealm", ::D2Launch::CharSel::d2lua_ov_11907, "p");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_IsBetaRealm", ::D2Launch::CharSel::d2lua_ov_11908, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.Unreferenced_00437f30", ::D2Launch::CharSel::d2lua_ov_11909, "vp");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_GetClassNameString", ::D2Launch::CharSel::d2lua_ov_11910, "vnp");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_ClassHasAlternateDeath", ::D2Launch::CharSel::d2lua_ov_11911, "nn");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_DestroySelectedChar", ::D2Launch::CharSel::d2lua_ov_11912, "v");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_GetDaysUntilExpiry", ::D2Launch::CharSel::d2lua_ov_11913, "nn");
-D2LUA_OV_CHECK("D2Launch.CharSel.DRAW_LocalCharsInSelectionScreen", ::D2Launch::CharSel::d2lua_ov_11914, "v");
-D2LUA_OV_CHECK("D2Launch.CharSel.DRAW_LocalCharsInSelectionScreen0", ::D2Launch::CharSel::d2lua_ov_11915, "v");
-D2LUA_OV_CHECK("D2Launch.CharSel.SAVEFILE_ParseSaveData", ::D2Launch::CharSel::d2lua_ov_11916, "npppnc");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_DestroyAllCharEntries", ::D2Launch::CharSel::d2lua_ov_11917, "v");
-D2LUA_OV_CHECK("D2Launch.CharSel.Unreferenced_00438f40", ::D2Launch::CharSel::d2lua_ov_11918, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_EnumerateLocalSaves", ::D2Launch::CharSel::d2lua_ov_11919, "n");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_UpdateSelectionExpansion", ::D2Launch::CharSel::d2lua_ov_11920, "n");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_UpdateSelectedCharDisplay", ::D2Launch::CharSel::d2lua_ov_11921, "n");
-D2LUA_OV_CHECK("D2Launch.CharSel.UIMENU_SelectDifficultySinglePlayerOrTcpip", ::D2Launch::CharSel::d2lua_ov_11922, "vnn");
-D2LUA_OV_CHECK("D2Launch.CharSel.SelectCharHandler", ::D2Launch::CharSel::d2lua_ov_11923, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.UIMENU_CALLBACK_SetDificultySingleplayerTcpIp", ::D2Launch::CharSel::d2lua_ov_11924, "vpn");
-D2LUA_OV_CHECK("D2Launch.CharSel.UIMENU_Callback_NormalButtonSingleplayerTcpIp", ::D2Launch::CharSel::d2lua_ov_11925, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.UIMENU_Callback_NightmareButtonSingleplayerTcpIp", ::D2Launch::CharSel::d2lua_ov_11926, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.UIMENU_Callback_HellButtonSingleplayerTcpIp", ::D2Launch::CharSel::d2lua_ov_11927, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.MAINMENU_OnPressShowExpansionCreditsPage", ::D2Launch::CharSel::d2lua_ov_11928, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.MAINMENU_OnPressDestroyFormListIfExpansion", ::D2Launch::CharSel::d2lua_ov_11929, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.UIMENU_AreYouSureWouWantToDeleteThisCharacter", ::D2Launch::CharSel::d2lua_ov_11930, "v");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_OnPressDestroyFormList", ::D2Launch::CharSel::d2lua_ov_11931, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_OnPressConfirmDeleteCharacter", ::D2Launch::CharSel::d2lua_ov_11932, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_OnPressScrollCharListUp", ::D2Launch::CharSel::d2lua_ov_11933, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_OnPressScrollCharListDown", ::D2Launch::CharSel::d2lua_ov_11934, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.MAINMENU_CharSelScrollbarCallback", ::D2Launch::CharSel::d2lua_ov_11935, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_ScrollCharList", ::D2Launch::CharSel::d2lua_ov_11936, "vn");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_HandleKeyNavExpansion", ::D2Launch::CharSel::d2lua_ov_11937, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_HandleKeyNavClassic", ::D2Launch::CharSel::d2lua_ov_11938, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_SetStatusMessage", ::D2Launch::CharSel::d2lua_ov_11939, "vn");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_ShowWaitTimeout", ::D2Launch::CharSel::d2lua_ov_11940, "v");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_InitRealmSelection", ::D2Launch::CharSel::d2lua_ov_11941, "n");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_CreateCharEntry", ::D2Launch::CharSel::d2lua_ov_11942, "nppnn");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_AddCreateNewEntry", ::D2Launch::CharSel::d2lua_ov_11943, "v");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_AddRetrievingEntry", ::D2Launch::CharSel::d2lua_ov_11944, "v");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_ClearCharDetailUI", ::D2Launch::CharSel::d2lua_ov_11945, "v");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_ResetCharListUI", ::D2Launch::CharSel::d2lua_ov_11946, "v");
-D2LUA_OV_CHECK("D2Launch.CharSel.Unreferenced_0043a7e0", ::D2Launch::CharSel::d2lua_ov_11947, "v");
-D2LUA_OV_CHECK("D2Launch.CharSel.UIMENU_ChangeHavingMultipleRealmsAsia123", ::D2Launch::CharSel::d2lua_ov_11948, "v");
-D2LUA_OV_CHECK("D2Launch.CharSel.ChangeClosedRealmChoice", ::D2Launch::CharSel::d2lua_ov_11949, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_OpenRealmChangeDialog", ::D2Launch::CharSel::d2lua_ov_11950, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_HandleCharListClick", ::D2Launch::CharSel::d2lua_ov_11951, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_ParseRealmCharList", ::D2Launch::CharSel::d2lua_ov_11952, "vppn");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_OnPressPumpRealmCharListLoad", ::D2Launch::CharSel::d2lua_ov_11953, "np");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_RequestRealmCharList", ::D2Launch::CharSel::d2lua_ov_11954, "vp");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_LoadCharList", ::D2Launch::CharSel::d2lua_ov_11955, "vp");
-D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_InitCharSelScreen", ::D2Launch::CharSel::d2lua_ov_11956, "v");
-D2LUA_OV_CHECK("D2Launch.CharSel.UIMENU_CharacterSelectAllGameTypes", ::D2Launch::CharSel::d2lua_ov_11957, "v");
-D2LUA_OV_CHECK("D2Launch.CharSel.StaticInit_pBetaRealmNames", ::D2Launch::CharSel::d2lua_ov_11958, "v");
-D2LUA_OV_CHECK("D2Launch.Launcher.CHARSEL_OnPressLoadCharListForPreferredRealm", ::D2Launch::Launcher::d2lua_ov_11959, "np");
-D2LUA_OV_CHECK("D2Launch.Launcher.CHARSEL_HandleRealmChange", ::D2Launch::Launcher::d2lua_ov_11960, "np");
-D2LUA_OV_CHECK("D2Launch.Launcher.HandleUpdateToExpansion", ::D2Launch::Launcher::d2lua_ov_11961, "np");
-D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_StartGameWithSelectedCharacter", ::D2Launch::Launcher::d2lua_ov_11962, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.MAINMENU_GetRealmNameIfValid", ::D2Launch::CharSel::d2lua_ov_11899, "pn");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_FindRealmByName", ::D2Launch::CharSel::d2lua_ov_11900, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.Unreferenced_00437a60", ::D2Launch::CharSel::d2lua_ov_11901, "v");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_GetCachedRealmData", ::D2Launch::CharSel::d2lua_ov_11902, "pp");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_CacheRealmData", ::D2Launch::CharSel::d2lua_ov_11903, "vppn");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_FreeCachedRealmData", ::D2Launch::CharSel::d2lua_ov_11904, "v");
+D2LUA_OV_CHECK("D2Launch.CharSel.UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide", ::D2Launch::CharSel::d2lua_ov_11905, "v");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_ResetRealmLineColors", ::D2Launch::CharSel::d2lua_ov_11906, "v");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_SelectRealmInDropdown", ::D2Launch::CharSel::d2lua_ov_11907, "vp");
+D2LUA_OV_CHECK("D2Launch.CharSel.GetPreferedRealm", ::D2Launch::CharSel::d2lua_ov_11908, "p");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_IsBetaRealm", ::D2Launch::CharSel::d2lua_ov_11909, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.Unreferenced_00437f30", ::D2Launch::CharSel::d2lua_ov_11910, "vp");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_GetClassNameString", ::D2Launch::CharSel::d2lua_ov_11911, "vnp");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_ClassHasAlternateDeath", ::D2Launch::CharSel::d2lua_ov_11912, "nn");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_DestroySelectedChar", ::D2Launch::CharSel::d2lua_ov_11913, "v");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_GetDaysUntilExpiry", ::D2Launch::CharSel::d2lua_ov_11914, "nn");
+D2LUA_OV_CHECK("D2Launch.CharSel.DRAW_LocalCharsInSelectionScreen", ::D2Launch::CharSel::d2lua_ov_11915, "v");
+D2LUA_OV_CHECK("D2Launch.CharSel.DRAW_LocalCharsInSelectionScreen0", ::D2Launch::CharSel::d2lua_ov_11916, "v");
+D2LUA_OV_CHECK("D2Launch.CharSel.SAVEFILE_ParseSaveData", ::D2Launch::CharSel::d2lua_ov_11917, "npppnc");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_DestroyAllCharEntries", ::D2Launch::CharSel::d2lua_ov_11918, "v");
+D2LUA_OV_CHECK("D2Launch.CharSel.Unreferenced_00438f40", ::D2Launch::CharSel::d2lua_ov_11919, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_EnumerateLocalSaves", ::D2Launch::CharSel::d2lua_ov_11920, "n");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_UpdateSelectionExpansion", ::D2Launch::CharSel::d2lua_ov_11921, "n");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_UpdateSelectedCharDisplay", ::D2Launch::CharSel::d2lua_ov_11922, "n");
+D2LUA_OV_CHECK("D2Launch.CharSel.UIMENU_SelectDifficultySinglePlayerOrTcpip", ::D2Launch::CharSel::d2lua_ov_11923, "vnn");
+D2LUA_OV_CHECK("D2Launch.CharSel.SelectCharHandler", ::D2Launch::CharSel::d2lua_ov_11924, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.UIMENU_CALLBACK_SetDificultySingleplayerTcpIp", ::D2Launch::CharSel::d2lua_ov_11925, "vpn");
+D2LUA_OV_CHECK("D2Launch.CharSel.UIMENU_Callback_NormalButtonSingleplayerTcpIp", ::D2Launch::CharSel::d2lua_ov_11926, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.UIMENU_Callback_NightmareButtonSingleplayerTcpIp", ::D2Launch::CharSel::d2lua_ov_11927, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.UIMENU_Callback_HellButtonSingleplayerTcpIp", ::D2Launch::CharSel::d2lua_ov_11928, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.MAINMENU_OnPressShowExpansionCreditsPage", ::D2Launch::CharSel::d2lua_ov_11929, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.MAINMENU_OnPressDestroyFormListIfExpansion", ::D2Launch::CharSel::d2lua_ov_11930, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.UIMENU_AreYouSureWouWantToDeleteThisCharacter", ::D2Launch::CharSel::d2lua_ov_11931, "v");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_OnPressDestroyFormList", ::D2Launch::CharSel::d2lua_ov_11932, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_OnPressConfirmDeleteCharacter", ::D2Launch::CharSel::d2lua_ov_11933, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_OnPressScrollCharListUp", ::D2Launch::CharSel::d2lua_ov_11934, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_OnPressScrollCharListDown", ::D2Launch::CharSel::d2lua_ov_11935, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.MAINMENU_CharSelScrollbarCallback", ::D2Launch::CharSel::d2lua_ov_11936, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_ScrollCharList", ::D2Launch::CharSel::d2lua_ov_11937, "vn");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_HandleKeyNavExpansion", ::D2Launch::CharSel::d2lua_ov_11938, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_HandleKeyNavClassic", ::D2Launch::CharSel::d2lua_ov_11939, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_SetStatusMessage", ::D2Launch::CharSel::d2lua_ov_11940, "vn");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_ShowWaitTimeout", ::D2Launch::CharSel::d2lua_ov_11941, "v");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_InitRealmSelection", ::D2Launch::CharSel::d2lua_ov_11942, "n");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_CreateCharEntry", ::D2Launch::CharSel::d2lua_ov_11943, "nppnn");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_AddCreateNewEntry", ::D2Launch::CharSel::d2lua_ov_11944, "v");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_AddRetrievingEntry", ::D2Launch::CharSel::d2lua_ov_11945, "v");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_ClearCharDetailUI", ::D2Launch::CharSel::d2lua_ov_11946, "v");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_ResetCharListUI", ::D2Launch::CharSel::d2lua_ov_11947, "v");
+D2LUA_OV_CHECK("D2Launch.CharSel.Unreferenced_0043a7e0", ::D2Launch::CharSel::d2lua_ov_11948, "v");
+D2LUA_OV_CHECK("D2Launch.CharSel.UIMENU_ChangeHavingMultipleRealmsAsia123", ::D2Launch::CharSel::d2lua_ov_11949, "v");
+D2LUA_OV_CHECK("D2Launch.CharSel.ChangeClosedRealmChoice", ::D2Launch::CharSel::d2lua_ov_11950, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_OpenRealmChangeDialog", ::D2Launch::CharSel::d2lua_ov_11951, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_HandleCharListClick", ::D2Launch::CharSel::d2lua_ov_11952, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_ParseRealmCharList", ::D2Launch::CharSel::d2lua_ov_11953, "vppn");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_OnPressPumpRealmCharListLoad", ::D2Launch::CharSel::d2lua_ov_11954, "np");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_RequestRealmCharList", ::D2Launch::CharSel::d2lua_ov_11955, "vp");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_LoadCharList", ::D2Launch::CharSel::d2lua_ov_11956, "vp");
+D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_InitCharSelScreen", ::D2Launch::CharSel::d2lua_ov_11957, "v");
+D2LUA_OV_CHECK("D2Launch.CharSel.UIMENU_CharacterSelectAllGameTypes", ::D2Launch::CharSel::d2lua_ov_11958, "v");
+D2LUA_OV_CHECK("D2Launch.CharSel.StaticInit_pBetaRealmNames", ::D2Launch::CharSel::d2lua_ov_11959, "v");
+D2LUA_OV_CHECK("D2Launch.Launcher.CHARSEL_OnPressLoadCharListForPreferredRealm", ::D2Launch::Launcher::d2lua_ov_11960, "np");
+D2LUA_OV_CHECK("D2Launch.Launcher.CHARSEL_HandleRealmChange", ::D2Launch::Launcher::d2lua_ov_11961, "np");
+D2LUA_OV_CHECK("D2Launch.Launcher.HandleUpdateToExpansion", ::D2Launch::Launcher::d2lua_ov_11962, "np");
+D2LUA_OV_CHECK("D2Launch.Launcher.LAUNCHER_StartGameWithSelectedCharacter", ::D2Launch::Launcher::d2lua_ov_11963, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11898, "D2Launch.CharSel.MAINMENU_GetRealmNameIfValid", ::D2Launch::CharSel::d2lua_ov_11898, 4, "pn", "char"),
-    D2LUA_OV(11899, "D2Launch.CharSel.CHARSEL_FindRealmByName", ::D2Launch::CharSel::d2lua_ov_11899, 4, "np", "char"),
-    D2LUA_OV(11900, "D2Launch.CharSel.Unreferenced_00437a60", ::D2Launch::CharSel::d2lua_ov_11900, 4, "v", ""),
-    D2LUA_OV(11901, "D2Launch.CharSel.CHARSEL_GetCachedRealmData", ::D2Launch::CharSel::d2lua_ov_11901, 4, "pp", "void|char"),
-    D2LUA_OV(11902, "D2Launch.CharSel.CHARSEL_CacheRealmData", ::D2Launch::CharSel::d2lua_ov_11902, 4, "vppn", "char|void"),
-    D2LUA_OV(11903, "D2Launch.CharSel.CHARSEL_FreeCachedRealmData", ::D2Launch::CharSel::d2lua_ov_11903, 4, "v", ""),
-    D2LUA_OV(11904, "D2Launch.CharSel.UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide", ::D2Launch::CharSel::d2lua_ov_11904, 4, "v", ""),
-    D2LUA_OV(11905, "D2Launch.CharSel.CHARSEL_ResetRealmLineColors", ::D2Launch::CharSel::d2lua_ov_11905, 4, "v", ""),
-    D2LUA_OV(11906, "D2Launch.CharSel.CHARSEL_SelectRealmInDropdown", ::D2Launch::CharSel::d2lua_ov_11906, 4, "vp", "char"),
-    D2LUA_OV(11907, "D2Launch.CharSel.GetPreferedRealm", ::D2Launch::CharSel::d2lua_ov_11907, 4, "p", "char"),
-    D2LUA_OV(11908, "D2Launch.CharSel.CHARSEL_IsBetaRealm", ::D2Launch::CharSel::d2lua_ov_11908, 4, "np", "uint16_t"),
-    D2LUA_OV(11909, "D2Launch.CharSel.Unreferenced_00437f30", ::D2Launch::CharSel::d2lua_ov_11909, 4, "vp", "char"),
-    D2LUA_OV(11910, "D2Launch.CharSel.CHARSEL_GetClassNameString", ::D2Launch::CharSel::d2lua_ov_11910, 4, "vnp", "uint16_t"),
-    D2LUA_OV(11911, "D2Launch.CharSel.CHARSEL_ClassHasAlternateDeath", ::D2Launch::CharSel::d2lua_ov_11911, 4, "nn", ""),
-    D2LUA_OV(11912, "D2Launch.CharSel.CHARSEL_DestroySelectedChar", ::D2Launch::CharSel::d2lua_ov_11912, 4, "v", ""),
-    D2LUA_OV(11913, "D2Launch.CharSel.CHARSEL_GetDaysUntilExpiry", ::D2Launch::CharSel::d2lua_ov_11913, 4, "nn", ""),
-    D2LUA_OV(11914, "D2Launch.CharSel.DRAW_LocalCharsInSelectionScreen", ::D2Launch::CharSel::d2lua_ov_11914, 4, "v", ""),
-    D2LUA_OV(11915, "D2Launch.CharSel.DRAW_LocalCharsInSelectionScreen0", ::D2Launch::CharSel::d2lua_ov_11915, 4, "v", ""),
-    D2LUA_OV(11916, "D2Launch.CharSel.SAVEFILE_ParseSaveData", ::D2Launch::CharSel::d2lua_ov_11916, 4, "npppnc", "char|char|char"),
-    D2LUA_OV(11917, "D2Launch.CharSel.CHARSEL_DestroyAllCharEntries", ::D2Launch::CharSel::d2lua_ov_11917, 4, "v", ""),
-    D2LUA_OV(11918, "D2Launch.CharSel.Unreferenced_00438f40", ::D2Launch::CharSel::d2lua_ov_11918, 4, "np", "char"),
-    D2LUA_OV(11919, "D2Launch.CharSel.CHARSEL_EnumerateLocalSaves", ::D2Launch::CharSel::d2lua_ov_11919, 4, "n", ""),
-    D2LUA_OV(11920, "D2Launch.CharSel.CHARSEL_UpdateSelectionExpansion", ::D2Launch::CharSel::d2lua_ov_11920, 4, "n", ""),
-    D2LUA_OV(11921, "D2Launch.CharSel.CHARSEL_UpdateSelectedCharDisplay", ::D2Launch::CharSel::d2lua_ov_11921, 4, "n", ""),
-    D2LUA_OV(11922, "D2Launch.CharSel.UIMENU_SelectDifficultySinglePlayerOrTcpip", ::D2Launch::CharSel::d2lua_ov_11922, 4, "vnn", ""),
-    D2LUA_OV(11923, "D2Launch.CharSel.SelectCharHandler", ::D2Launch::CharSel::d2lua_ov_11923, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11924, "D2Launch.CharSel.UIMENU_CALLBACK_SetDificultySingleplayerTcpIp", ::D2Launch::CharSel::d2lua_ov_11924, 4, "vpn", "D2ControlMsg"),
-    D2LUA_OV(11925, "D2Launch.CharSel.UIMENU_Callback_NormalButtonSingleplayerTcpIp", ::D2Launch::CharSel::d2lua_ov_11925, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11926, "D2Launch.CharSel.UIMENU_Callback_NightmareButtonSingleplayerTcpIp", ::D2Launch::CharSel::d2lua_ov_11926, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11927, "D2Launch.CharSel.UIMENU_Callback_HellButtonSingleplayerTcpIp", ::D2Launch::CharSel::d2lua_ov_11927, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11928, "D2Launch.CharSel.MAINMENU_OnPressShowExpansionCreditsPage", ::D2Launch::CharSel::d2lua_ov_11928, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11929, "D2Launch.CharSel.MAINMENU_OnPressDestroyFormListIfExpansion", ::D2Launch::CharSel::d2lua_ov_11929, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11930, "D2Launch.CharSel.UIMENU_AreYouSureWouWantToDeleteThisCharacter", ::D2Launch::CharSel::d2lua_ov_11930, 4, "v", ""),
-    D2LUA_OV(11931, "D2Launch.CharSel.CHARSEL_OnPressDestroyFormList", ::D2Launch::CharSel::d2lua_ov_11931, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11932, "D2Launch.CharSel.CHARSEL_OnPressConfirmDeleteCharacter", ::D2Launch::CharSel::d2lua_ov_11932, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11933, "D2Launch.CharSel.CHARSEL_OnPressScrollCharListUp", ::D2Launch::CharSel::d2lua_ov_11933, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11934, "D2Launch.CharSel.CHARSEL_OnPressScrollCharListDown", ::D2Launch::CharSel::d2lua_ov_11934, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11935, "D2Launch.CharSel.MAINMENU_CharSelScrollbarCallback", ::D2Launch::CharSel::d2lua_ov_11935, 4, "np", "D2ControlStrc"),
-    D2LUA_OV(11936, "D2Launch.CharSel.CHARSEL_ScrollCharList", ::D2Launch::CharSel::d2lua_ov_11936, 4, "vn", ""),
-    D2LUA_OV(11937, "D2Launch.CharSel.CHARSEL_HandleKeyNavExpansion", ::D2Launch::CharSel::d2lua_ov_11937, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11938, "D2Launch.CharSel.CHARSEL_HandleKeyNavClassic", ::D2Launch::CharSel::d2lua_ov_11938, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11939, "D2Launch.CharSel.CHARSEL_SetStatusMessage", ::D2Launch::CharSel::d2lua_ov_11939, 4, "vn", ""),
-    D2LUA_OV(11940, "D2Launch.CharSel.CHARSEL_ShowWaitTimeout", ::D2Launch::CharSel::d2lua_ov_11940, 4, "v", ""),
-    D2LUA_OV(11941, "D2Launch.CharSel.CHARSEL_InitRealmSelection", ::D2Launch::CharSel::d2lua_ov_11941, 4, "n", ""),
-    D2LUA_OV(11942, "D2Launch.CharSel.CHARSEL_CreateCharEntry", ::D2Launch::CharSel::d2lua_ov_11942, 4, "nppnn", "uint16_t|uint16_t"),
-    D2LUA_OV(11943, "D2Launch.CharSel.CHARSEL_AddCreateNewEntry", ::D2Launch::CharSel::d2lua_ov_11943, 4, "v", ""),
-    D2LUA_OV(11944, "D2Launch.CharSel.CHARSEL_AddRetrievingEntry", ::D2Launch::CharSel::d2lua_ov_11944, 4, "v", ""),
-    D2LUA_OV(11945, "D2Launch.CharSel.CHARSEL_ClearCharDetailUI", ::D2Launch::CharSel::d2lua_ov_11945, 4, "v", ""),
-    D2LUA_OV(11946, "D2Launch.CharSel.CHARSEL_ResetCharListUI", ::D2Launch::CharSel::d2lua_ov_11946, 4, "v", ""),
-    D2LUA_OV(11947, "D2Launch.CharSel.Unreferenced_0043a7e0", ::D2Launch::CharSel::d2lua_ov_11947, 4, "v", ""),
-    D2LUA_OV(11948, "D2Launch.CharSel.UIMENU_ChangeHavingMultipleRealmsAsia123", ::D2Launch::CharSel::d2lua_ov_11948, 4, "v", ""),
-    D2LUA_OV(11949, "D2Launch.CharSel.ChangeClosedRealmChoice", ::D2Launch::CharSel::d2lua_ov_11949, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11950, "D2Launch.CharSel.CHARSEL_OpenRealmChangeDialog", ::D2Launch::CharSel::d2lua_ov_11950, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11951, "D2Launch.CharSel.CHARSEL_HandleCharListClick", ::D2Launch::CharSel::d2lua_ov_11951, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11952, "D2Launch.CharSel.CHARSEL_ParseRealmCharList", ::D2Launch::CharSel::d2lua_ov_11952, 4, "vppn", "char|char"),
-    D2LUA_OV(11953, "D2Launch.CharSel.CHARSEL_OnPressPumpRealmCharListLoad", ::D2Launch::CharSel::d2lua_ov_11953, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11954, "D2Launch.CharSel.CHARSEL_RequestRealmCharList", ::D2Launch::CharSel::d2lua_ov_11954, 4, "vp", "char"),
-    D2LUA_OV(11955, "D2Launch.CharSel.CHARSEL_LoadCharList", ::D2Launch::CharSel::d2lua_ov_11955, 4, "vp", "char"),
-    D2LUA_OV(11956, "D2Launch.CharSel.CHARSEL_InitCharSelScreen", ::D2Launch::CharSel::d2lua_ov_11956, 4, "v", ""),
-    D2LUA_OV(11957, "D2Launch.CharSel.UIMENU_CharacterSelectAllGameTypes", ::D2Launch::CharSel::d2lua_ov_11957, 4, "v", ""),
-    D2LUA_OV(11958, "D2Launch.CharSel.StaticInit_pBetaRealmNames", ::D2Launch::CharSel::d2lua_ov_11958, 4, "v", ""),
-    D2LUA_OV(11959, "D2Launch.Launcher.CHARSEL_OnPressLoadCharListForPreferredRealm", ::D2Launch::Launcher::d2lua_ov_11959, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11960, "D2Launch.Launcher.CHARSEL_HandleRealmChange", ::D2Launch::Launcher::d2lua_ov_11960, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11961, "D2Launch.Launcher.HandleUpdateToExpansion", ::D2Launch::Launcher::d2lua_ov_11961, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11962, "D2Launch.Launcher.LAUNCHER_StartGameWithSelectedCharacter", ::D2Launch::Launcher::d2lua_ov_11962, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11899, "D2Launch.CharSel.MAINMENU_GetRealmNameIfValid", ::D2Launch::CharSel::d2lua_ov_11899, 4, "pn", "char"),
+    D2LUA_OV(11900, "D2Launch.CharSel.CHARSEL_FindRealmByName", ::D2Launch::CharSel::d2lua_ov_11900, 4, "np", "char"),
+    D2LUA_OV(11901, "D2Launch.CharSel.Unreferenced_00437a60", ::D2Launch::CharSel::d2lua_ov_11901, 4, "v", ""),
+    D2LUA_OV(11902, "D2Launch.CharSel.CHARSEL_GetCachedRealmData", ::D2Launch::CharSel::d2lua_ov_11902, 4, "pp", "void|char"),
+    D2LUA_OV(11903, "D2Launch.CharSel.CHARSEL_CacheRealmData", ::D2Launch::CharSel::d2lua_ov_11903, 4, "vppn", "char|void"),
+    D2LUA_OV(11904, "D2Launch.CharSel.CHARSEL_FreeCachedRealmData", ::D2Launch::CharSel::d2lua_ov_11904, 4, "v", ""),
+    D2LUA_OV(11905, "D2Launch.CharSel.UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide", ::D2Launch::CharSel::d2lua_ov_11905, 4, "v", ""),
+    D2LUA_OV(11906, "D2Launch.CharSel.CHARSEL_ResetRealmLineColors", ::D2Launch::CharSel::d2lua_ov_11906, 4, "v", ""),
+    D2LUA_OV(11907, "D2Launch.CharSel.CHARSEL_SelectRealmInDropdown", ::D2Launch::CharSel::d2lua_ov_11907, 4, "vp", "char"),
+    D2LUA_OV(11908, "D2Launch.CharSel.GetPreferedRealm", ::D2Launch::CharSel::d2lua_ov_11908, 4, "p", "char"),
+    D2LUA_OV(11909, "D2Launch.CharSel.CHARSEL_IsBetaRealm", ::D2Launch::CharSel::d2lua_ov_11909, 4, "np", "uint16_t"),
+    D2LUA_OV(11910, "D2Launch.CharSel.Unreferenced_00437f30", ::D2Launch::CharSel::d2lua_ov_11910, 4, "vp", "char"),
+    D2LUA_OV(11911, "D2Launch.CharSel.CHARSEL_GetClassNameString", ::D2Launch::CharSel::d2lua_ov_11911, 4, "vnp", "uint16_t"),
+    D2LUA_OV(11912, "D2Launch.CharSel.CHARSEL_ClassHasAlternateDeath", ::D2Launch::CharSel::d2lua_ov_11912, 4, "nn", ""),
+    D2LUA_OV(11913, "D2Launch.CharSel.CHARSEL_DestroySelectedChar", ::D2Launch::CharSel::d2lua_ov_11913, 4, "v", ""),
+    D2LUA_OV(11914, "D2Launch.CharSel.CHARSEL_GetDaysUntilExpiry", ::D2Launch::CharSel::d2lua_ov_11914, 4, "nn", ""),
+    D2LUA_OV(11915, "D2Launch.CharSel.DRAW_LocalCharsInSelectionScreen", ::D2Launch::CharSel::d2lua_ov_11915, 4, "v", ""),
+    D2LUA_OV(11916, "D2Launch.CharSel.DRAW_LocalCharsInSelectionScreen0", ::D2Launch::CharSel::d2lua_ov_11916, 4, "v", ""),
+    D2LUA_OV(11917, "D2Launch.CharSel.SAVEFILE_ParseSaveData", ::D2Launch::CharSel::d2lua_ov_11917, 4, "npppnc", "char|char|char"),
+    D2LUA_OV(11918, "D2Launch.CharSel.CHARSEL_DestroyAllCharEntries", ::D2Launch::CharSel::d2lua_ov_11918, 4, "v", ""),
+    D2LUA_OV(11919, "D2Launch.CharSel.Unreferenced_00438f40", ::D2Launch::CharSel::d2lua_ov_11919, 4, "np", "char"),
+    D2LUA_OV(11920, "D2Launch.CharSel.CHARSEL_EnumerateLocalSaves", ::D2Launch::CharSel::d2lua_ov_11920, 4, "n", ""),
+    D2LUA_OV(11921, "D2Launch.CharSel.CHARSEL_UpdateSelectionExpansion", ::D2Launch::CharSel::d2lua_ov_11921, 4, "n", ""),
+    D2LUA_OV(11922, "D2Launch.CharSel.CHARSEL_UpdateSelectedCharDisplay", ::D2Launch::CharSel::d2lua_ov_11922, 4, "n", ""),
+    D2LUA_OV(11923, "D2Launch.CharSel.UIMENU_SelectDifficultySinglePlayerOrTcpip", ::D2Launch::CharSel::d2lua_ov_11923, 4, "vnn", ""),
+    D2LUA_OV(11924, "D2Launch.CharSel.SelectCharHandler", ::D2Launch::CharSel::d2lua_ov_11924, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11925, "D2Launch.CharSel.UIMENU_CALLBACK_SetDificultySingleplayerTcpIp", ::D2Launch::CharSel::d2lua_ov_11925, 4, "vpn", "D2ControlMsg"),
+    D2LUA_OV(11926, "D2Launch.CharSel.UIMENU_Callback_NormalButtonSingleplayerTcpIp", ::D2Launch::CharSel::d2lua_ov_11926, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11927, "D2Launch.CharSel.UIMENU_Callback_NightmareButtonSingleplayerTcpIp", ::D2Launch::CharSel::d2lua_ov_11927, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11928, "D2Launch.CharSel.UIMENU_Callback_HellButtonSingleplayerTcpIp", ::D2Launch::CharSel::d2lua_ov_11928, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11929, "D2Launch.CharSel.MAINMENU_OnPressShowExpansionCreditsPage", ::D2Launch::CharSel::d2lua_ov_11929, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11930, "D2Launch.CharSel.MAINMENU_OnPressDestroyFormListIfExpansion", ::D2Launch::CharSel::d2lua_ov_11930, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11931, "D2Launch.CharSel.UIMENU_AreYouSureWouWantToDeleteThisCharacter", ::D2Launch::CharSel::d2lua_ov_11931, 4, "v", ""),
+    D2LUA_OV(11932, "D2Launch.CharSel.CHARSEL_OnPressDestroyFormList", ::D2Launch::CharSel::d2lua_ov_11932, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11933, "D2Launch.CharSel.CHARSEL_OnPressConfirmDeleteCharacter", ::D2Launch::CharSel::d2lua_ov_11933, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11934, "D2Launch.CharSel.CHARSEL_OnPressScrollCharListUp", ::D2Launch::CharSel::d2lua_ov_11934, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11935, "D2Launch.CharSel.CHARSEL_OnPressScrollCharListDown", ::D2Launch::CharSel::d2lua_ov_11935, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11936, "D2Launch.CharSel.MAINMENU_CharSelScrollbarCallback", ::D2Launch::CharSel::d2lua_ov_11936, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(11937, "D2Launch.CharSel.CHARSEL_ScrollCharList", ::D2Launch::CharSel::d2lua_ov_11937, 4, "vn", ""),
+    D2LUA_OV(11938, "D2Launch.CharSel.CHARSEL_HandleKeyNavExpansion", ::D2Launch::CharSel::d2lua_ov_11938, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11939, "D2Launch.CharSel.CHARSEL_HandleKeyNavClassic", ::D2Launch::CharSel::d2lua_ov_11939, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11940, "D2Launch.CharSel.CHARSEL_SetStatusMessage", ::D2Launch::CharSel::d2lua_ov_11940, 4, "vn", ""),
+    D2LUA_OV(11941, "D2Launch.CharSel.CHARSEL_ShowWaitTimeout", ::D2Launch::CharSel::d2lua_ov_11941, 4, "v", ""),
+    D2LUA_OV(11942, "D2Launch.CharSel.CHARSEL_InitRealmSelection", ::D2Launch::CharSel::d2lua_ov_11942, 4, "n", ""),
+    D2LUA_OV(11943, "D2Launch.CharSel.CHARSEL_CreateCharEntry", ::D2Launch::CharSel::d2lua_ov_11943, 4, "nppnn", "uint16_t|uint16_t"),
+    D2LUA_OV(11944, "D2Launch.CharSel.CHARSEL_AddCreateNewEntry", ::D2Launch::CharSel::d2lua_ov_11944, 4, "v", ""),
+    D2LUA_OV(11945, "D2Launch.CharSel.CHARSEL_AddRetrievingEntry", ::D2Launch::CharSel::d2lua_ov_11945, 4, "v", ""),
+    D2LUA_OV(11946, "D2Launch.CharSel.CHARSEL_ClearCharDetailUI", ::D2Launch::CharSel::d2lua_ov_11946, 4, "v", ""),
+    D2LUA_OV(11947, "D2Launch.CharSel.CHARSEL_ResetCharListUI", ::D2Launch::CharSel::d2lua_ov_11947, 4, "v", ""),
+    D2LUA_OV(11948, "D2Launch.CharSel.Unreferenced_0043a7e0", ::D2Launch::CharSel::d2lua_ov_11948, 4, "v", ""),
+    D2LUA_OV(11949, "D2Launch.CharSel.UIMENU_ChangeHavingMultipleRealmsAsia123", ::D2Launch::CharSel::d2lua_ov_11949, 4, "v", ""),
+    D2LUA_OV(11950, "D2Launch.CharSel.ChangeClosedRealmChoice", ::D2Launch::CharSel::d2lua_ov_11950, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11951, "D2Launch.CharSel.CHARSEL_OpenRealmChangeDialog", ::D2Launch::CharSel::d2lua_ov_11951, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11952, "D2Launch.CharSel.CHARSEL_HandleCharListClick", ::D2Launch::CharSel::d2lua_ov_11952, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11953, "D2Launch.CharSel.CHARSEL_ParseRealmCharList", ::D2Launch::CharSel::d2lua_ov_11953, 4, "vppn", "char|char"),
+    D2LUA_OV(11954, "D2Launch.CharSel.CHARSEL_OnPressPumpRealmCharListLoad", ::D2Launch::CharSel::d2lua_ov_11954, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11955, "D2Launch.CharSel.CHARSEL_RequestRealmCharList", ::D2Launch::CharSel::d2lua_ov_11955, 4, "vp", "char"),
+    D2LUA_OV(11956, "D2Launch.CharSel.CHARSEL_LoadCharList", ::D2Launch::CharSel::d2lua_ov_11956, 4, "vp", "char"),
+    D2LUA_OV(11957, "D2Launch.CharSel.CHARSEL_InitCharSelScreen", ::D2Launch::CharSel::d2lua_ov_11957, 4, "v", ""),
+    D2LUA_OV(11958, "D2Launch.CharSel.UIMENU_CharacterSelectAllGameTypes", ::D2Launch::CharSel::d2lua_ov_11958, 4, "v", ""),
+    D2LUA_OV(11959, "D2Launch.CharSel.StaticInit_pBetaRealmNames", ::D2Launch::CharSel::d2lua_ov_11959, 4, "v", ""),
+    D2LUA_OV(11960, "D2Launch.Launcher.CHARSEL_OnPressLoadCharListForPreferredRealm", ::D2Launch::Launcher::d2lua_ov_11960, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11961, "D2Launch.Launcher.CHARSEL_HandleRealmChange", ::D2Launch::Launcher::d2lua_ov_11961, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11962, "D2Launch.Launcher.HandleUpdateToExpansion", ::D2Launch::Launcher::d2lua_ov_11962, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11963, "D2Launch.Launcher.LAUNCHER_StartGameWithSelectedCharacter", ::D2Launch::Launcher::d2lua_ov_11963, 4, "np", "D2ControlMsg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Launch_Src_CharSel = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

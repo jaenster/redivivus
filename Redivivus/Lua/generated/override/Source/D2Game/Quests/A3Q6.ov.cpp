@@ -4,81 +4,81 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10179 = &Q23_IsBlackenedTempleNotDone; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10180 = &Q23_CheckDuranceOfHateLevel2; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10181 = &Q23_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10182 = &Q23_PlayerUpdateGuardianSteps; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10183 = &Q23_SetGuardianQuestComplete; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10184 = &Q23_PlayerCheckDuranceLevel3Complete; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10185 = &Q23_PlayerNotifyCompleted; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10186 = &Q23_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10187 = &Q23_Callback02_NpcDeactivate; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10188 = &Q23_Callback03_ChangedLevel; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10189 = &Q23_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10190 = &Q23_Callback10_PlayerLeavesGame; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10191 = &Q23_QuestUpdate; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10192 = &Q23_PartyMember_SetCompleted; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10193 = &Q23_PropagateCompletionToParty; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10194 = &Q23_PartyMember_SetCannotComplete; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10195 = &Q23_PartyMember_PlayCompleteSound; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10196 = &Q23_Callback08_MonsterKilled; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10197 = &Q23_TimerCallback_MephistoApproach; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10198 = &Objects_InitFn45_MephistoBridge; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10199 = &Objects_InitFn44_HellGatePortal; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10200 = &Q23_SequenceFilter; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10201 = &Q23_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10202 = &Q23_InitData; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10180 = &Q23_IsBlackenedTempleNotDone; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10181 = &Q23_CheckDuranceOfHateLevel2; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10182 = &Q23_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10183 = &Q23_PlayerUpdateGuardianSteps; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10184 = &Q23_SetGuardianQuestComplete; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10185 = &Q23_PlayerCheckDuranceLevel3Complete; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10186 = &Q23_PlayerNotifyCompleted; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10187 = &Q23_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10188 = &Q23_Callback02_NpcDeactivate; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10189 = &Q23_Callback03_ChangedLevel; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10190 = &Q23_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10191 = &Q23_Callback10_PlayerLeavesGame; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10192 = &Q23_QuestUpdate; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10193 = &Q23_PartyMember_SetCompleted; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10194 = &Q23_PropagateCompletionToParty; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10195 = &Q23_PartyMember_SetCannotComplete; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10196 = &Q23_PartyMember_PlayCompleteSound; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10197 = &Q23_Callback08_MonsterKilled; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10198 = &Q23_TimerCallback_MephistoApproach; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10199 = &Objects_InitFn45_MephistoBridge; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10200 = &Objects_InitFn44_HellGatePortal; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10201 = &Q23_SequenceFilter; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10202 = &Q23_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A3Q6 { constexpr auto d2lua_ov_10203 = &Q23_InitData; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_IsBlackenedTempleNotDone", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10179, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_CheckDuranceOfHateLevel2", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10180, "npw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10181, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_PlayerUpdateGuardianSteps", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10182, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_SetGuardianQuestComplete", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10183, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_PlayerCheckDuranceLevel3Complete", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10184, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10185, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10186, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10187, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10188, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10189, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10190, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_QuestUpdate", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10191, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_PartyMember_SetCompleted", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10192, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_PropagateCompletionToParty", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10193, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_PartyMember_SetCannotComplete", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10194, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_PartyMember_PlayCompleteSound", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10195, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10196, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_TimerCallback_MephistoApproach", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10197, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Objects_InitFn45_MephistoBridge", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10198, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Objects_InitFn44_HellGatePortal", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10199, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10200, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10201, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_InitData", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10202, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_IsBlackenedTempleNotDone", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10180, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_CheckDuranceOfHateLevel2", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10181, "npw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10182, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_PlayerUpdateGuardianSteps", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10183, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_SetGuardianQuestComplete", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10184, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_PlayerCheckDuranceLevel3Complete", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10185, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10186, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10187, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10188, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10189, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10190, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10191, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_QuestUpdate", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10192, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_PartyMember_SetCompleted", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10193, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_PropagateCompletionToParty", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10194, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_PartyMember_SetCannotComplete", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10195, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_PartyMember_PlayCompleteSound", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10196, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10197, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_TimerCallback_MephistoApproach", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10198, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Objects_InitFn45_MephistoBridge", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10199, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Objects_InitFn44_HellGatePortal", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10200, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10201, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10202, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q6.Q23_InitData", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10203, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10179, "D2Game.Quests.QUESTS.A3Q6.Q23_IsBlackenedTempleNotDone", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10179, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(10180, "D2Game.Quests.QUESTS.A3Q6.Q23_CheckDuranceOfHateLevel2", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10180, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10181, "D2Game.Quests.QUESTS.A3Q6.Q23_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10181, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(10182, "D2Game.Quests.QUESTS.A3Q6.Q23_PlayerUpdateGuardianSteps", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10182, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10183, "D2Game.Quests.QUESTS.A3Q6.Q23_SetGuardianQuestComplete", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10183, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2BitBufferStrc"),
-    D2LUA_OV(10184, "D2Game.Quests.QUESTS.A3Q6.Q23_PlayerCheckDuranceLevel3Complete", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10184, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10185, "D2Game.Quests.QUESTS.A3Q6.Q23_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10185, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10186, "D2Game.Quests.QUESTS.A3Q6.Q23_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10186, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10187, "D2Game.Quests.QUESTS.A3Q6.Q23_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10187, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10188, "D2Game.Quests.QUESTS.A3Q6.Q23_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10188, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10189, "D2Game.Quests.QUESTS.A3Q6.Q23_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10189, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10190, "D2Game.Quests.QUESTS.A3Q6.Q23_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10190, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10191, "D2Game.Quests.QUESTS.A3Q6.Q23_QuestUpdate", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10191, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
-    D2LUA_OV(10192, "D2Game.Quests.QUESTS.A3Q6.Q23_PartyMember_SetCompleted", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10192, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10193, "D2Game.Quests.QUESTS.A3Q6.Q23_PropagateCompletionToParty", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10193, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10194, "D2Game.Quests.QUESTS.A3Q6.Q23_PartyMember_SetCannotComplete", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10194, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10195, "D2Game.Quests.QUESTS.A3Q6.Q23_PartyMember_PlayCompleteSound", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10195, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10196, "D2Game.Quests.QUESTS.A3Q6.Q23_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10196, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10197, "D2Game.Quests.QUESTS.A3Q6.Q23_TimerCallback_MephistoApproach", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10197, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
-    D2LUA_OV(10198, "D2Game.Quests.QUESTS.A3Q6.Objects_InitFn45_MephistoBridge", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10198, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10199, "D2Game.Quests.QUESTS.A3Q6.Objects_InitFn44_HellGatePortal", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10199, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10200, "D2Game.Quests.QUESTS.A3Q6.Q23_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10200, 2, "bp", "D2QuestDataStrc"),
-    D2LUA_OV(10201, "D2Game.Quests.QUESTS.A3Q6.Q23_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10201, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10202, "D2Game.Quests.QUESTS.A3Q6.Q23_InitData", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10202, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(10180, "D2Game.Quests.QUESTS.A3Q6.Q23_IsBlackenedTempleNotDone", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10180, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(10181, "D2Game.Quests.QUESTS.A3Q6.Q23_CheckDuranceOfHateLevel2", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10181, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10182, "D2Game.Quests.QUESTS.A3Q6.Q23_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10182, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(10183, "D2Game.Quests.QUESTS.A3Q6.Q23_PlayerUpdateGuardianSteps", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10183, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10184, "D2Game.Quests.QUESTS.A3Q6.Q23_SetGuardianQuestComplete", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10184, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2BitBufferStrc"),
+    D2LUA_OV(10185, "D2Game.Quests.QUESTS.A3Q6.Q23_PlayerCheckDuranceLevel3Complete", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10185, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10186, "D2Game.Quests.QUESTS.A3Q6.Q23_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10186, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10187, "D2Game.Quests.QUESTS.A3Q6.Q23_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10187, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10188, "D2Game.Quests.QUESTS.A3Q6.Q23_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10188, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10189, "D2Game.Quests.QUESTS.A3Q6.Q23_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10189, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10190, "D2Game.Quests.QUESTS.A3Q6.Q23_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10190, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10191, "D2Game.Quests.QUESTS.A3Q6.Q23_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10191, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10192, "D2Game.Quests.QUESTS.A3Q6.Q23_QuestUpdate", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10192, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
+    D2LUA_OV(10193, "D2Game.Quests.QUESTS.A3Q6.Q23_PartyMember_SetCompleted", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10193, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10194, "D2Game.Quests.QUESTS.A3Q6.Q23_PropagateCompletionToParty", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10194, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10195, "D2Game.Quests.QUESTS.A3Q6.Q23_PartyMember_SetCannotComplete", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10195, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10196, "D2Game.Quests.QUESTS.A3Q6.Q23_PartyMember_PlayCompleteSound", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10196, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10197, "D2Game.Quests.QUESTS.A3Q6.Q23_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10197, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10198, "D2Game.Quests.QUESTS.A3Q6.Q23_TimerCallback_MephistoApproach", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10198, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
+    D2LUA_OV(10199, "D2Game.Quests.QUESTS.A3Q6.Objects_InitFn45_MephistoBridge", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10199, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10200, "D2Game.Quests.QUESTS.A3Q6.Objects_InitFn44_HellGatePortal", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10200, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10201, "D2Game.Quests.QUESTS.A3Q6.Q23_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10201, 2, "bp", "D2QuestDataStrc"),
+    D2LUA_OV(10202, "D2Game.Quests.QUESTS.A3Q6.Q23_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10202, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10203, "D2Game.Quests.QUESTS.A3Q6.Q23_InitData", ::D2Game::Quests::QUESTS::A3Q6::d2lua_ov_10203, 2, "vp", "D2QuestDataStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A3Q6 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
