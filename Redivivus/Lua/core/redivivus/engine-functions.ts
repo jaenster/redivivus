@@ -12624,6 +12624,7 @@ export interface NS_D2Game_UNIT_SUnitInactive<T extends Tier> {
     readonly "SUNITINACTIVE_SaveMonsterStateToInactive": EngineFunction<(this: void, pInactiveMonsterRecord: P<T, "D2InactiveMonsterRecordStrc"> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "SUNITINACTIVE_SaveOrFreeUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "SUNITINACTIVE_SerializeAndDeactivateItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pInactiveList: P<T, "D2InactiveUnitListStrc"> | undefined, pOutInactiveRecord: P<T, "D2InactiveItemRecordStrc"> | undefined) => void>;
+    readonly "SUNITINACTIVE_ShouldRestoreItem_Unref_00541970": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pItemRecord: P<T, "D2InactiveItemRecordStrc"> | undefined) => number>;
     readonly "UNITS_ProcessDeadOrInactiveMonster": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
 }
 export interface NS_D2Game_UNIT_SUnitMsg<T extends Tier> {

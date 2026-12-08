@@ -4,150 +4,150 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12198 = &SFILE_GetSearchLocale; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12199 = &NET_MCP_CLIENT_IncomingReturn_Unref_0043f840; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12200 = &NET_MCP_CLIENT_IncomingReturn_Unref_004473f0; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12201 = &NET_MCP_CLIENT_IncomingReturn_Unref_004476f0; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12202 = &GetMCPThread; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12203 = &FreeMCP; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12204 = &HasPeerName; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12205 = &NET_MCP_CLIENT_ReadAndParsePacket; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12206 = &GetD2GSConnectIp; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12207 = &GetD2GSRequestId; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12208 = &GetD2GSGameToken; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12209 = &SetD2GSJoinResult; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12210 = &GetD2GSJoinResult; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12211 = &MCPSTATE_GetConnectionEstablished; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12212 = &MCPSTATE_SetConnectionEstablished; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12213 = &MCPSTATE_GetCharLogonSuccess; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12214 = &MCPSTATE_SetCharLogonSuccess; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12215 = &MCPSTATE_GetJoinGameSuccess; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12216 = &MCPSTATE_SetJoinGameSuccess; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12217 = &MCPSTATE_GetCreateGameSuccess; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12218 = &MCPSTATE_SetCreateGameSuccess; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12219 = &MCPSTATE_SetListGameSuccess; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12220 = &MCPSTATE_GetListGameSuccess; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12221 = &MCPSTATE_GetCharDeleteSuccess; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12222 = &MCPSTATE_SetCharDeleteSuccess; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12223 = &MCPCONNECT_GetGameNameAndPassword; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12224 = &MCPCONNECT_SetGameNameAndPassword; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12225 = &MCPCONNECT_GetCharSelectBuffer; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12226 = &MCPCONNECT_ClearCharSelectBuffer; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12227 = &MCPSTATE_GetCharUpgradeSuccess; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12228 = &MCPSTATE_SetCharUpgradeSuccess; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12229 = &MCPSTATE_GetCharCreateSuccess; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12230 = &MCPSTATE_SetCharCreateSuccess; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12231 = &MCPCONNECT_GetD2GSConnectReady; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12232 = &MCPSTATE_SetD2GSConnectReady; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12233 = &MCPCONNECT_GetD2GSGameHash; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12234 = &MCPCONNECT_SendCharCreate; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12235 = &thunk_NET_MCP_CLIENT_Send_0x07_CharLogon; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12236 = &MCPSTATE_GetJoinTimestamp; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12237 = &MCPSTATE_SetJoinTimestamp; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12238 = &getIsMPCJoinSuccesfull; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12239 = &SetIsMPCJoinSuccesfull; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12240 = &MCPCONNECT_GetCharListPacket; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12241 = &CopyCharListToGlobal; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12242 = &McpConnectionLoop; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12243 = &ThreadHandler; }
-namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12244 = &MCPCONNECT_CreateThread; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12199 = &SFILE_GetSearchLocale; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12200 = &NET_MCP_CLIENT_IncomingReturn_Unref_0043f840; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12201 = &NET_MCP_CLIENT_IncomingReturn_Unref_004473f0; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12202 = &NET_MCP_CLIENT_IncomingReturn_Unref_004476f0; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12203 = &GetMCPThread; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12204 = &FreeMCP; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12205 = &HasPeerName; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12206 = &NET_MCP_CLIENT_ReadAndParsePacket; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12207 = &GetD2GSConnectIp; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12208 = &GetD2GSRequestId; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12209 = &GetD2GSGameToken; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12210 = &SetD2GSJoinResult; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12211 = &GetD2GSJoinResult; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12212 = &MCPSTATE_GetConnectionEstablished; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12213 = &MCPSTATE_SetConnectionEstablished; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12214 = &MCPSTATE_GetCharLogonSuccess; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12215 = &MCPSTATE_SetCharLogonSuccess; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12216 = &MCPSTATE_GetJoinGameSuccess; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12217 = &MCPSTATE_SetJoinGameSuccess; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12218 = &MCPSTATE_GetCreateGameSuccess; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12219 = &MCPSTATE_SetCreateGameSuccess; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12220 = &MCPSTATE_SetListGameSuccess; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12221 = &MCPSTATE_GetListGameSuccess; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12222 = &MCPSTATE_GetCharDeleteSuccess; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12223 = &MCPSTATE_SetCharDeleteSuccess; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12224 = &MCPCONNECT_GetGameNameAndPassword; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12225 = &MCPCONNECT_SetGameNameAndPassword; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12226 = &MCPCONNECT_GetCharSelectBuffer; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12227 = &MCPCONNECT_ClearCharSelectBuffer; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12228 = &MCPSTATE_GetCharUpgradeSuccess; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12229 = &MCPSTATE_SetCharUpgradeSuccess; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12230 = &MCPSTATE_GetCharCreateSuccess; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12231 = &MCPSTATE_SetCharCreateSuccess; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12232 = &MCPCONNECT_GetD2GSConnectReady; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12233 = &MCPSTATE_SetD2GSConnectReady; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12234 = &MCPCONNECT_GetD2GSGameHash; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12235 = &MCPCONNECT_SendCharCreate; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12236 = &thunk_NET_MCP_CLIENT_Send_0x07_CharLogon; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12237 = &MCPSTATE_GetJoinTimestamp; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12238 = &MCPSTATE_SetJoinTimestamp; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12239 = &getIsMPCJoinSuccesfull; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12240 = &SetIsMPCJoinSuccesfull; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12241 = &MCPCONNECT_GetCharListPacket; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12242 = &CopyCharListToGlobal; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12243 = &McpConnectionLoop; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12244 = &ThreadHandler; }
+namespace D2MCPClient::McpConnect { constexpr auto d2lua_ov_12245 = &MCPCONNECT_CreateThread; }
 
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.SFILE_GetSearchLocale", ::D2MCPClient::McpConnect::d2lua_ov_12198, "n");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.NET_MCP_CLIENT_IncomingReturn_Unref_0043f840", ::D2MCPClient::McpConnect::d2lua_ov_12199, "npn");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.NET_MCP_CLIENT_IncomingReturn_Unref_004473f0", ::D2MCPClient::McpConnect::d2lua_ov_12200, "npn");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.NET_MCP_CLIENT_IncomingReturn_Unref_004476f0", ::D2MCPClient::McpConnect::d2lua_ov_12201, "npn");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.GetMCPThread", ::D2MCPClient::McpConnect::d2lua_ov_12202, "p");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.FreeMCP", ::D2MCPClient::McpConnect::d2lua_ov_12203, "v");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.HasPeerName", ::D2MCPClient::McpConnect::d2lua_ov_12204, "n");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.NET_MCP_CLIENT_ReadAndParsePacket", ::D2MCPClient::McpConnect::d2lua_ov_12205, "n");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.GetD2GSConnectIp", ::D2MCPClient::McpConnect::d2lua_ov_12206, "p");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.GetD2GSRequestId", ::D2MCPClient::McpConnect::d2lua_ov_12207, "n");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.GetD2GSGameToken", ::D2MCPClient::McpConnect::d2lua_ov_12208, "n");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.SetD2GSJoinResult", ::D2MCPClient::McpConnect::d2lua_ov_12209, "vn");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.GetD2GSJoinResult", ::D2MCPClient::McpConnect::d2lua_ov_12210, "n");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_GetConnectionEstablished", ::D2MCPClient::McpConnect::d2lua_ov_12211, "n");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetConnectionEstablished", ::D2MCPClient::McpConnect::d2lua_ov_12212, "vn");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_GetCharLogonSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12213, "n");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetCharLogonSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12214, "vn");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_GetJoinGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12215, "n");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetJoinGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12216, "vn");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_GetCreateGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12217, "n");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetCreateGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12218, "vn");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetListGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12219, "vn");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_GetListGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12220, "n");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_GetCharDeleteSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12221, "n");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetCharDeleteSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12222, "vn");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPCONNECT_GetGameNameAndPassword", ::D2MCPClient::McpConnect::d2lua_ov_12223, "npp");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPCONNECT_SetGameNameAndPassword", ::D2MCPClient::McpConnect::d2lua_ov_12224, "vnpp");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPCONNECT_GetCharSelectBuffer", ::D2MCPClient::McpConnect::d2lua_ov_12225, "p");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPCONNECT_ClearCharSelectBuffer", ::D2MCPClient::McpConnect::d2lua_ov_12226, "v");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_GetCharUpgradeSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12227, "n");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetCharUpgradeSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12228, "vn");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_GetCharCreateSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12229, "n");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetCharCreateSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12230, "vn");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPCONNECT_GetD2GSConnectReady", ::D2MCPClient::McpConnect::d2lua_ov_12231, "n");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetD2GSConnectReady", ::D2MCPClient::McpConnect::d2lua_ov_12232, "vn");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPCONNECT_GetD2GSGameHash", ::D2MCPClient::McpConnect::d2lua_ov_12233, "n");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPCONNECT_SendCharCreate", ::D2MCPClient::McpConnect::d2lua_ov_12234, "vpnn");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.thunk_NET_MCP_CLIENT_Send_0x07_CharLogon", ::D2MCPClient::McpConnect::d2lua_ov_12235, "vp");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_GetJoinTimestamp", ::D2MCPClient::McpConnect::d2lua_ov_12236, "n");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetJoinTimestamp", ::D2MCPClient::McpConnect::d2lua_ov_12237, "vn");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.getIsMPCJoinSuccesfull", ::D2MCPClient::McpConnect::d2lua_ov_12238, "n");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.SetIsMPCJoinSuccesfull", ::D2MCPClient::McpConnect::d2lua_ov_12239, "vn");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPCONNECT_GetCharListPacket", ::D2MCPClient::McpConnect::d2lua_ov_12240, "p");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.CopyCharListToGlobal", ::D2MCPClient::McpConnect::d2lua_ov_12241, "vpn");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.McpConnectionLoop", ::D2MCPClient::McpConnect::d2lua_ov_12242, "vp");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.ThreadHandler", ::D2MCPClient::McpConnect::d2lua_ov_12243, "n");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPCONNECT_CreateThread", ::D2MCPClient::McpConnect::d2lua_ov_12244, "vp");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.SFILE_GetSearchLocale", ::D2MCPClient::McpConnect::d2lua_ov_12199, "n");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.NET_MCP_CLIENT_IncomingReturn_Unref_0043f840", ::D2MCPClient::McpConnect::d2lua_ov_12200, "npn");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.NET_MCP_CLIENT_IncomingReturn_Unref_004473f0", ::D2MCPClient::McpConnect::d2lua_ov_12201, "npn");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.NET_MCP_CLIENT_IncomingReturn_Unref_004476f0", ::D2MCPClient::McpConnect::d2lua_ov_12202, "npn");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.GetMCPThread", ::D2MCPClient::McpConnect::d2lua_ov_12203, "p");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.FreeMCP", ::D2MCPClient::McpConnect::d2lua_ov_12204, "v");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.HasPeerName", ::D2MCPClient::McpConnect::d2lua_ov_12205, "n");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.NET_MCP_CLIENT_ReadAndParsePacket", ::D2MCPClient::McpConnect::d2lua_ov_12206, "n");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.GetD2GSConnectIp", ::D2MCPClient::McpConnect::d2lua_ov_12207, "p");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.GetD2GSRequestId", ::D2MCPClient::McpConnect::d2lua_ov_12208, "n");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.GetD2GSGameToken", ::D2MCPClient::McpConnect::d2lua_ov_12209, "n");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.SetD2GSJoinResult", ::D2MCPClient::McpConnect::d2lua_ov_12210, "vn");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.GetD2GSJoinResult", ::D2MCPClient::McpConnect::d2lua_ov_12211, "n");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_GetConnectionEstablished", ::D2MCPClient::McpConnect::d2lua_ov_12212, "n");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetConnectionEstablished", ::D2MCPClient::McpConnect::d2lua_ov_12213, "vn");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_GetCharLogonSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12214, "n");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetCharLogonSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12215, "vn");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_GetJoinGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12216, "n");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetJoinGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12217, "vn");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_GetCreateGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12218, "n");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetCreateGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12219, "vn");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetListGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12220, "vn");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_GetListGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12221, "n");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_GetCharDeleteSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12222, "n");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetCharDeleteSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12223, "vn");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPCONNECT_GetGameNameAndPassword", ::D2MCPClient::McpConnect::d2lua_ov_12224, "npp");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPCONNECT_SetGameNameAndPassword", ::D2MCPClient::McpConnect::d2lua_ov_12225, "vnpp");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPCONNECT_GetCharSelectBuffer", ::D2MCPClient::McpConnect::d2lua_ov_12226, "p");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPCONNECT_ClearCharSelectBuffer", ::D2MCPClient::McpConnect::d2lua_ov_12227, "v");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_GetCharUpgradeSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12228, "n");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetCharUpgradeSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12229, "vn");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_GetCharCreateSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12230, "n");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetCharCreateSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12231, "vn");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPCONNECT_GetD2GSConnectReady", ::D2MCPClient::McpConnect::d2lua_ov_12232, "n");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetD2GSConnectReady", ::D2MCPClient::McpConnect::d2lua_ov_12233, "vn");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPCONNECT_GetD2GSGameHash", ::D2MCPClient::McpConnect::d2lua_ov_12234, "n");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPCONNECT_SendCharCreate", ::D2MCPClient::McpConnect::d2lua_ov_12235, "vpnn");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.thunk_NET_MCP_CLIENT_Send_0x07_CharLogon", ::D2MCPClient::McpConnect::d2lua_ov_12236, "vp");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_GetJoinTimestamp", ::D2MCPClient::McpConnect::d2lua_ov_12237, "n");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPSTATE_SetJoinTimestamp", ::D2MCPClient::McpConnect::d2lua_ov_12238, "vn");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.getIsMPCJoinSuccesfull", ::D2MCPClient::McpConnect::d2lua_ov_12239, "n");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.SetIsMPCJoinSuccesfull", ::D2MCPClient::McpConnect::d2lua_ov_12240, "vn");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPCONNECT_GetCharListPacket", ::D2MCPClient::McpConnect::d2lua_ov_12241, "p");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.CopyCharListToGlobal", ::D2MCPClient::McpConnect::d2lua_ov_12242, "vpn");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.McpConnectionLoop", ::D2MCPClient::McpConnect::d2lua_ov_12243, "vp");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.ThreadHandler", ::D2MCPClient::McpConnect::d2lua_ov_12244, "n");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.MCPCONNECT_CreateThread", ::D2MCPClient::McpConnect::d2lua_ov_12245, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12198, "D2MCPClient.McpConnect.SFILE_GetSearchLocale", ::D2MCPClient::McpConnect::d2lua_ov_12198, 4, "n", ""),
-    D2LUA_OV(12199, "D2MCPClient.McpConnect.NET_MCP_CLIENT_IncomingReturn_Unref_0043f840", ::D2MCPClient::McpConnect::d2lua_ov_12199, 4, "npn", "char"),
-    D2LUA_OV(12200, "D2MCPClient.McpConnect.NET_MCP_CLIENT_IncomingReturn_Unref_004473f0", ::D2MCPClient::McpConnect::d2lua_ov_12200, 4, "npn", "char"),
-    D2LUA_OV(12201, "D2MCPClient.McpConnect.NET_MCP_CLIENT_IncomingReturn_Unref_004476f0", ::D2MCPClient::McpConnect::d2lua_ov_12201, 4, "npn", "char"),
-    D2LUA_OV(12202, "D2MCPClient.McpConnect.GetMCPThread", ::D2MCPClient::McpConnect::d2lua_ov_12202, 4, "p", "HANDLE"),
-    D2LUA_OV(12203, "D2MCPClient.McpConnect.FreeMCP", ::D2MCPClient::McpConnect::d2lua_ov_12203, 4, "v", ""),
-    D2LUA_OV(12204, "D2MCPClient.McpConnect.HasPeerName", ::D2MCPClient::McpConnect::d2lua_ov_12204, 4, "n", ""),
-    D2LUA_OV(12205, "D2MCPClient.McpConnect.NET_MCP_CLIENT_ReadAndParsePacket", ::D2MCPClient::McpConnect::d2lua_ov_12205, 4, "n", ""),
-    D2LUA_OV(12206, "D2MCPClient.McpConnect.GetD2GSConnectIp", ::D2MCPClient::McpConnect::d2lua_ov_12206, 4, "p", "char"),
-    D2LUA_OV(12207, "D2MCPClient.McpConnect.GetD2GSRequestId", ::D2MCPClient::McpConnect::d2lua_ov_12207, 4, "n", ""),
-    D2LUA_OV(12208, "D2MCPClient.McpConnect.GetD2GSGameToken", ::D2MCPClient::McpConnect::d2lua_ov_12208, 4, "n", ""),
-    D2LUA_OV(12209, "D2MCPClient.McpConnect.SetD2GSJoinResult", ::D2MCPClient::McpConnect::d2lua_ov_12209, 4, "vn", ""),
-    D2LUA_OV(12210, "D2MCPClient.McpConnect.GetD2GSJoinResult", ::D2MCPClient::McpConnect::d2lua_ov_12210, 4, "n", ""),
-    D2LUA_OV(12211, "D2MCPClient.McpConnect.MCPSTATE_GetConnectionEstablished", ::D2MCPClient::McpConnect::d2lua_ov_12211, 4, "n", ""),
-    D2LUA_OV(12212, "D2MCPClient.McpConnect.MCPSTATE_SetConnectionEstablished", ::D2MCPClient::McpConnect::d2lua_ov_12212, 4, "vn", ""),
-    D2LUA_OV(12213, "D2MCPClient.McpConnect.MCPSTATE_GetCharLogonSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12213, 4, "n", ""),
-    D2LUA_OV(12214, "D2MCPClient.McpConnect.MCPSTATE_SetCharLogonSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12214, 4, "vn", ""),
-    D2LUA_OV(12215, "D2MCPClient.McpConnect.MCPSTATE_GetJoinGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12215, 4, "n", ""),
-    D2LUA_OV(12216, "D2MCPClient.McpConnect.MCPSTATE_SetJoinGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12216, 4, "vn", ""),
-    D2LUA_OV(12217, "D2MCPClient.McpConnect.MCPSTATE_GetCreateGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12217, 4, "n", ""),
-    D2LUA_OV(12218, "D2MCPClient.McpConnect.MCPSTATE_SetCreateGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12218, 4, "vn", ""),
-    D2LUA_OV(12219, "D2MCPClient.McpConnect.MCPSTATE_SetListGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12219, 4, "vn", ""),
-    D2LUA_OV(12220, "D2MCPClient.McpConnect.MCPSTATE_GetListGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12220, 4, "n", ""),
-    D2LUA_OV(12221, "D2MCPClient.McpConnect.MCPSTATE_GetCharDeleteSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12221, 4, "n", ""),
-    D2LUA_OV(12222, "D2MCPClient.McpConnect.MCPSTATE_SetCharDeleteSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12222, 4, "vn", ""),
-    D2LUA_OV(12223, "D2MCPClient.McpConnect.MCPCONNECT_GetGameNameAndPassword", ::D2MCPClient::McpConnect::d2lua_ov_12223, 4, "npp", "char|char"),
-    D2LUA_OV(12224, "D2MCPClient.McpConnect.MCPCONNECT_SetGameNameAndPassword", ::D2MCPClient::McpConnect::d2lua_ov_12224, 4, "vnpp", "char|char"),
-    D2LUA_OV(12225, "D2MCPClient.McpConnect.MCPCONNECT_GetCharSelectBuffer", ::D2MCPClient::McpConnect::d2lua_ov_12225, 4, "p", "D2McpGameInfoStrc"),
-    D2LUA_OV(12226, "D2MCPClient.McpConnect.MCPCONNECT_ClearCharSelectBuffer", ::D2MCPClient::McpConnect::d2lua_ov_12226, 4, "v", ""),
-    D2LUA_OV(12227, "D2MCPClient.McpConnect.MCPSTATE_GetCharUpgradeSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12227, 4, "n", ""),
-    D2LUA_OV(12228, "D2MCPClient.McpConnect.MCPSTATE_SetCharUpgradeSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12228, 4, "vn", ""),
-    D2LUA_OV(12229, "D2MCPClient.McpConnect.MCPSTATE_GetCharCreateSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12229, 4, "n", ""),
-    D2LUA_OV(12230, "D2MCPClient.McpConnect.MCPSTATE_SetCharCreateSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12230, 4, "vn", ""),
-    D2LUA_OV(12231, "D2MCPClient.McpConnect.MCPCONNECT_GetD2GSConnectReady", ::D2MCPClient::McpConnect::d2lua_ov_12231, 4, "n", ""),
-    D2LUA_OV(12232, "D2MCPClient.McpConnect.MCPSTATE_SetD2GSConnectReady", ::D2MCPClient::McpConnect::d2lua_ov_12232, 4, "vn", ""),
-    D2LUA_OV(12233, "D2MCPClient.McpConnect.MCPCONNECT_GetD2GSGameHash", ::D2MCPClient::McpConnect::d2lua_ov_12233, 4, "n", ""),
-    D2LUA_OV(12234, "D2MCPClient.McpConnect.MCPCONNECT_SendCharCreate", ::D2MCPClient::McpConnect::d2lua_ov_12234, 4, "vpnn", "char"),
-    D2LUA_OV(12235, "D2MCPClient.McpConnect.thunk_NET_MCP_CLIENT_Send_0x07_CharLogon", ::D2MCPClient::McpConnect::d2lua_ov_12235, 4, "vp", "char"),
-    D2LUA_OV(12236, "D2MCPClient.McpConnect.MCPSTATE_GetJoinTimestamp", ::D2MCPClient::McpConnect::d2lua_ov_12236, 4, "n", ""),
-    D2LUA_OV(12237, "D2MCPClient.McpConnect.MCPSTATE_SetJoinTimestamp", ::D2MCPClient::McpConnect::d2lua_ov_12237, 4, "vn", ""),
-    D2LUA_OV(12238, "D2MCPClient.McpConnect.getIsMPCJoinSuccesfull", ::D2MCPClient::McpConnect::d2lua_ov_12238, 4, "n", ""),
-    D2LUA_OV(12239, "D2MCPClient.McpConnect.SetIsMPCJoinSuccesfull", ::D2MCPClient::McpConnect::d2lua_ov_12239, 4, "vn", ""),
-    D2LUA_OV(12240, "D2MCPClient.McpConnect.MCPCONNECT_GetCharListPacket", ::D2MCPClient::McpConnect::d2lua_ov_12240, 4, "p", "void"),
-    D2LUA_OV(12241, "D2MCPClient.McpConnect.CopyCharListToGlobal", ::D2MCPClient::McpConnect::d2lua_ov_12241, 4, "vpn", "char"),
-    D2LUA_OV(12242, "D2MCPClient.McpConnect.McpConnectionLoop", ::D2MCPClient::McpConnect::d2lua_ov_12242, 4, "vp", "int"),
-    D2LUA_OV(12243, "D2MCPClient.McpConnect.ThreadHandler", ::D2MCPClient::McpConnect::d2lua_ov_12243, 4, "n", ""),
-    D2LUA_OV(12244, "D2MCPClient.McpConnect.MCPCONNECT_CreateThread", ::D2MCPClient::McpConnect::d2lua_ov_12244, 4, "vp", "uint32_t"),
+    D2LUA_OV(12199, "D2MCPClient.McpConnect.SFILE_GetSearchLocale", ::D2MCPClient::McpConnect::d2lua_ov_12199, 4, "n", ""),
+    D2LUA_OV(12200, "D2MCPClient.McpConnect.NET_MCP_CLIENT_IncomingReturn_Unref_0043f840", ::D2MCPClient::McpConnect::d2lua_ov_12200, 4, "npn", "char"),
+    D2LUA_OV(12201, "D2MCPClient.McpConnect.NET_MCP_CLIENT_IncomingReturn_Unref_004473f0", ::D2MCPClient::McpConnect::d2lua_ov_12201, 4, "npn", "char"),
+    D2LUA_OV(12202, "D2MCPClient.McpConnect.NET_MCP_CLIENT_IncomingReturn_Unref_004476f0", ::D2MCPClient::McpConnect::d2lua_ov_12202, 4, "npn", "char"),
+    D2LUA_OV(12203, "D2MCPClient.McpConnect.GetMCPThread", ::D2MCPClient::McpConnect::d2lua_ov_12203, 4, "p", "HANDLE"),
+    D2LUA_OV(12204, "D2MCPClient.McpConnect.FreeMCP", ::D2MCPClient::McpConnect::d2lua_ov_12204, 4, "v", ""),
+    D2LUA_OV(12205, "D2MCPClient.McpConnect.HasPeerName", ::D2MCPClient::McpConnect::d2lua_ov_12205, 4, "n", ""),
+    D2LUA_OV(12206, "D2MCPClient.McpConnect.NET_MCP_CLIENT_ReadAndParsePacket", ::D2MCPClient::McpConnect::d2lua_ov_12206, 4, "n", ""),
+    D2LUA_OV(12207, "D2MCPClient.McpConnect.GetD2GSConnectIp", ::D2MCPClient::McpConnect::d2lua_ov_12207, 4, "p", "char"),
+    D2LUA_OV(12208, "D2MCPClient.McpConnect.GetD2GSRequestId", ::D2MCPClient::McpConnect::d2lua_ov_12208, 4, "n", ""),
+    D2LUA_OV(12209, "D2MCPClient.McpConnect.GetD2GSGameToken", ::D2MCPClient::McpConnect::d2lua_ov_12209, 4, "n", ""),
+    D2LUA_OV(12210, "D2MCPClient.McpConnect.SetD2GSJoinResult", ::D2MCPClient::McpConnect::d2lua_ov_12210, 4, "vn", ""),
+    D2LUA_OV(12211, "D2MCPClient.McpConnect.GetD2GSJoinResult", ::D2MCPClient::McpConnect::d2lua_ov_12211, 4, "n", ""),
+    D2LUA_OV(12212, "D2MCPClient.McpConnect.MCPSTATE_GetConnectionEstablished", ::D2MCPClient::McpConnect::d2lua_ov_12212, 4, "n", ""),
+    D2LUA_OV(12213, "D2MCPClient.McpConnect.MCPSTATE_SetConnectionEstablished", ::D2MCPClient::McpConnect::d2lua_ov_12213, 4, "vn", ""),
+    D2LUA_OV(12214, "D2MCPClient.McpConnect.MCPSTATE_GetCharLogonSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12214, 4, "n", ""),
+    D2LUA_OV(12215, "D2MCPClient.McpConnect.MCPSTATE_SetCharLogonSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12215, 4, "vn", ""),
+    D2LUA_OV(12216, "D2MCPClient.McpConnect.MCPSTATE_GetJoinGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12216, 4, "n", ""),
+    D2LUA_OV(12217, "D2MCPClient.McpConnect.MCPSTATE_SetJoinGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12217, 4, "vn", ""),
+    D2LUA_OV(12218, "D2MCPClient.McpConnect.MCPSTATE_GetCreateGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12218, 4, "n", ""),
+    D2LUA_OV(12219, "D2MCPClient.McpConnect.MCPSTATE_SetCreateGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12219, 4, "vn", ""),
+    D2LUA_OV(12220, "D2MCPClient.McpConnect.MCPSTATE_SetListGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12220, 4, "vn", ""),
+    D2LUA_OV(12221, "D2MCPClient.McpConnect.MCPSTATE_GetListGameSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12221, 4, "n", ""),
+    D2LUA_OV(12222, "D2MCPClient.McpConnect.MCPSTATE_GetCharDeleteSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12222, 4, "n", ""),
+    D2LUA_OV(12223, "D2MCPClient.McpConnect.MCPSTATE_SetCharDeleteSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12223, 4, "vn", ""),
+    D2LUA_OV(12224, "D2MCPClient.McpConnect.MCPCONNECT_GetGameNameAndPassword", ::D2MCPClient::McpConnect::d2lua_ov_12224, 4, "npp", "char|char"),
+    D2LUA_OV(12225, "D2MCPClient.McpConnect.MCPCONNECT_SetGameNameAndPassword", ::D2MCPClient::McpConnect::d2lua_ov_12225, 4, "vnpp", "char|char"),
+    D2LUA_OV(12226, "D2MCPClient.McpConnect.MCPCONNECT_GetCharSelectBuffer", ::D2MCPClient::McpConnect::d2lua_ov_12226, 4, "p", "D2McpGameInfoStrc"),
+    D2LUA_OV(12227, "D2MCPClient.McpConnect.MCPCONNECT_ClearCharSelectBuffer", ::D2MCPClient::McpConnect::d2lua_ov_12227, 4, "v", ""),
+    D2LUA_OV(12228, "D2MCPClient.McpConnect.MCPSTATE_GetCharUpgradeSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12228, 4, "n", ""),
+    D2LUA_OV(12229, "D2MCPClient.McpConnect.MCPSTATE_SetCharUpgradeSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12229, 4, "vn", ""),
+    D2LUA_OV(12230, "D2MCPClient.McpConnect.MCPSTATE_GetCharCreateSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12230, 4, "n", ""),
+    D2LUA_OV(12231, "D2MCPClient.McpConnect.MCPSTATE_SetCharCreateSuccess", ::D2MCPClient::McpConnect::d2lua_ov_12231, 4, "vn", ""),
+    D2LUA_OV(12232, "D2MCPClient.McpConnect.MCPCONNECT_GetD2GSConnectReady", ::D2MCPClient::McpConnect::d2lua_ov_12232, 4, "n", ""),
+    D2LUA_OV(12233, "D2MCPClient.McpConnect.MCPSTATE_SetD2GSConnectReady", ::D2MCPClient::McpConnect::d2lua_ov_12233, 4, "vn", ""),
+    D2LUA_OV(12234, "D2MCPClient.McpConnect.MCPCONNECT_GetD2GSGameHash", ::D2MCPClient::McpConnect::d2lua_ov_12234, 4, "n", ""),
+    D2LUA_OV(12235, "D2MCPClient.McpConnect.MCPCONNECT_SendCharCreate", ::D2MCPClient::McpConnect::d2lua_ov_12235, 4, "vpnn", "char"),
+    D2LUA_OV(12236, "D2MCPClient.McpConnect.thunk_NET_MCP_CLIENT_Send_0x07_CharLogon", ::D2MCPClient::McpConnect::d2lua_ov_12236, 4, "vp", "char"),
+    D2LUA_OV(12237, "D2MCPClient.McpConnect.MCPSTATE_GetJoinTimestamp", ::D2MCPClient::McpConnect::d2lua_ov_12237, 4, "n", ""),
+    D2LUA_OV(12238, "D2MCPClient.McpConnect.MCPSTATE_SetJoinTimestamp", ::D2MCPClient::McpConnect::d2lua_ov_12238, 4, "vn", ""),
+    D2LUA_OV(12239, "D2MCPClient.McpConnect.getIsMPCJoinSuccesfull", ::D2MCPClient::McpConnect::d2lua_ov_12239, 4, "n", ""),
+    D2LUA_OV(12240, "D2MCPClient.McpConnect.SetIsMPCJoinSuccesfull", ::D2MCPClient::McpConnect::d2lua_ov_12240, 4, "vn", ""),
+    D2LUA_OV(12241, "D2MCPClient.McpConnect.MCPCONNECT_GetCharListPacket", ::D2MCPClient::McpConnect::d2lua_ov_12241, 4, "p", "void"),
+    D2LUA_OV(12242, "D2MCPClient.McpConnect.CopyCharListToGlobal", ::D2MCPClient::McpConnect::d2lua_ov_12242, 4, "vpn", "char"),
+    D2LUA_OV(12243, "D2MCPClient.McpConnect.McpConnectionLoop", ::D2MCPClient::McpConnect::d2lua_ov_12243, 4, "vp", "int"),
+    D2LUA_OV(12244, "D2MCPClient.McpConnect.ThreadHandler", ::D2MCPClient::McpConnect::d2lua_ov_12244, 4, "n", ""),
+    D2LUA_OV(12245, "D2MCPClient.McpConnect.MCPCONNECT_CreateThread", ::D2MCPClient::McpConnect::d2lua_ov_12245, 4, "vp", "uint32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2MCPClient_Src_McpConnect = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
