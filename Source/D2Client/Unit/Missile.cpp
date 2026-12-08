@@ -7689,10 +7689,11 @@ void __fastcall MISSILE_CltDoFn62_NehlithakControl(D2UnitStrc * pUnit) {
 // 1.14d mac: 00113efb
 void __fastcall MISSILE_CltDoFn63_NehlithakOrbit(D2UnitStrc * pUnit) {
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
+    int32_t nDeltaY = 0;
     int32_t nCurX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     int32_t nDeltaX = nCurX - D2Common::Units::Missile::GetTargetX(pUnit);
-    int32_t nDeltaY = nPosY - D2Common::Units::Missile::GetTargetY(pUnit);
+    nDeltaY = nPosY - D2Common::Units::Missile::GetTargetY(pUnit);
     D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nCurX + nDeltaY, nPosY - nDeltaX);
     D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
     MISSILE_CltDoFn01_BasicMissile(pUnit);
