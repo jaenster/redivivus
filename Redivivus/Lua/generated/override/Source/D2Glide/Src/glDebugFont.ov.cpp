@@ -4,18 +4,18 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11649 = &RENDERER_GLIDE_InitDebugFont; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11650 = &RENDERER_GLIDE_GenerateDebugFont; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11651 = &RENDERER_GLIDE_FreeDebugFont; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11650 = &RENDERER_GLIDE_InitDebugFont; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11651 = &RENDERER_GLIDE_GenerateDebugFont; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11652 = &RENDERER_GLIDE_FreeDebugFont; }
 
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_InitDebugFont", ::D2Glide::Renderer::Glide::d2lua_ov_11649, "nnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_GenerateDebugFont", ::D2Glide::Renderer::Glide::d2lua_ov_11650, "v");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_FreeDebugFont", ::D2Glide::Renderer::Glide::d2lua_ov_11651, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_InitDebugFont", ::D2Glide::Renderer::Glide::d2lua_ov_11650, "nnn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_GenerateDebugFont", ::D2Glide::Renderer::Glide::d2lua_ov_11651, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_FreeDebugFont", ::D2Glide::Renderer::Glide::d2lua_ov_11652, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11649, "D2Glide.Renderer.Glide.RENDERER_GLIDE_InitDebugFont", ::D2Glide::Renderer::Glide::d2lua_ov_11649, 4, "nnn", ""),
-    D2LUA_OV(11650, "D2Glide.Renderer.Glide.RENDERER_GLIDE_GenerateDebugFont", ::D2Glide::Renderer::Glide::d2lua_ov_11650, 4, "v", ""),
-    D2LUA_OV(11651, "D2Glide.Renderer.Glide.RENDERER_GLIDE_FreeDebugFont", ::D2Glide::Renderer::Glide::d2lua_ov_11651, 4, "v", ""),
+    D2LUA_OV(11650, "D2Glide.Renderer.Glide.RENDERER_GLIDE_InitDebugFont", ::D2Glide::Renderer::Glide::d2lua_ov_11650, 4, "nnn", ""),
+    D2LUA_OV(11651, "D2Glide.Renderer.Glide.RENDERER_GLIDE_GenerateDebugFont", ::D2Glide::Renderer::Glide::d2lua_ov_11651, 4, "v", ""),
+    D2LUA_OV(11652, "D2Glide.Renderer.Glide.RENDERER_GLIDE_FreeDebugFont", ::D2Glide::Renderer::Glide::d2lua_ov_11652, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Glide_Src_glDebugFont = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,42 +4,42 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12978 = &D2WINPALETTE_LoadPalettes; }
-namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12979 = &D2WINPAL_GetActPalettePointer; }
-namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12980 = &DRAW_SetOrReloadPalleteMain; }
-namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12981 = &D2WINPALETTE_SetPaletteIndex; }
-namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12982 = &D2GFX_GetColorFromCurrentPallete; }
-namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12983 = &Unreferenced_004fb1b0; }
-namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12984 = &D2WINPAL_CopyPalette; }
-namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12985 = &D2WINPAL_LoadPaletteFiles; }
-namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12986 = &D2WINPAL_LoadActPalette; }
-namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12987 = &LoadPalette; }
-namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12988 = &D2WINTEXTBOX_SetCompactLineSpacing; }
+namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12979 = &D2WINPALETTE_LoadPalettes; }
+namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12980 = &D2WINPAL_GetActPalettePointer; }
+namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12981 = &DRAW_SetOrReloadPalleteMain; }
+namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12982 = &D2WINPALETTE_SetPaletteIndex; }
+namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12983 = &D2GFX_GetColorFromCurrentPallete; }
+namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12984 = &Unreferenced_004fb1b0; }
+namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12985 = &D2WINPAL_CopyPalette; }
+namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12986 = &D2WINPAL_LoadPaletteFiles; }
+namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12987 = &D2WINPAL_LoadActPalette; }
+namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12988 = &LoadPalette; }
+namespace D2Win::Src::D2WinPalette { constexpr auto d2lua_ov_12989 = &D2WINTEXTBOX_SetCompactLineSpacing; }
 
-D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.D2WINPALETTE_LoadPalettes", ::D2Win::Src::D2WinPalette::d2lua_ov_12978, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.D2WINPAL_GetActPalettePointer", ::D2Win::Src::D2WinPalette::d2lua_ov_12979, "pn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.DRAW_SetOrReloadPalleteMain", ::D2Win::Src::D2WinPalette::d2lua_ov_12980, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.D2WINPALETTE_SetPaletteIndex", ::D2Win::Src::D2WinPalette::d2lua_ov_12981, "vn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.D2GFX_GetColorFromCurrentPallete", ::D2Win::Src::D2WinPalette::d2lua_ov_12982, "nnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.Unreferenced_004fb1b0", ::D2Win::Src::D2WinPalette::d2lua_ov_12983, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.D2WINPAL_CopyPalette", ::D2Win::Src::D2WinPalette::d2lua_ov_12984, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.D2WINPAL_LoadPaletteFiles", ::D2Win::Src::D2WinPalette::d2lua_ov_12985, "npp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.D2WINPAL_LoadActPalette", ::D2Win::Src::D2WinPalette::d2lua_ov_12986, "nn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.LoadPalette", ::D2Win::Src::D2WinPalette::d2lua_ov_12987, "npp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.D2WINTEXTBOX_SetCompactLineSpacing", ::D2Win::Src::D2WinPalette::d2lua_ov_12988, "vn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.D2WINPALETTE_LoadPalettes", ::D2Win::Src::D2WinPalette::d2lua_ov_12979, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.D2WINPAL_GetActPalettePointer", ::D2Win::Src::D2WinPalette::d2lua_ov_12980, "pn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.DRAW_SetOrReloadPalleteMain", ::D2Win::Src::D2WinPalette::d2lua_ov_12981, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.D2WINPALETTE_SetPaletteIndex", ::D2Win::Src::D2WinPalette::d2lua_ov_12982, "vn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.D2GFX_GetColorFromCurrentPallete", ::D2Win::Src::D2WinPalette::d2lua_ov_12983, "nnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.Unreferenced_004fb1b0", ::D2Win::Src::D2WinPalette::d2lua_ov_12984, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.D2WINPAL_CopyPalette", ::D2Win::Src::D2WinPalette::d2lua_ov_12985, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.D2WINPAL_LoadPaletteFiles", ::D2Win::Src::D2WinPalette::d2lua_ov_12986, "npp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.D2WINPAL_LoadActPalette", ::D2Win::Src::D2WinPalette::d2lua_ov_12987, "nn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.LoadPalette", ::D2Win::Src::D2WinPalette::d2lua_ov_12988, "npp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinPalette.D2WINTEXTBOX_SetCompactLineSpacing", ::D2Win::Src::D2WinPalette::d2lua_ov_12989, "vn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12978, "D2Win.Src.D2WinPalette.D2WINPALETTE_LoadPalettes", ::D2Win::Src::D2WinPalette::d2lua_ov_12978, 4, "v", ""),
-    D2LUA_OV(12979, "D2Win.Src.D2WinPalette.D2WINPAL_GetActPalettePointer", ::D2Win::Src::D2WinPalette::d2lua_ov_12979, 4, "pn", "uint8_t"),
-    D2LUA_OV(12980, "D2Win.Src.D2WinPalette.DRAW_SetOrReloadPalleteMain", ::D2Win::Src::D2WinPalette::d2lua_ov_12980, 4, "v", ""),
-    D2LUA_OV(12981, "D2Win.Src.D2WinPalette.D2WINPALETTE_SetPaletteIndex", ::D2Win::Src::D2WinPalette::d2lua_ov_12981, 4, "vn", ""),
-    D2LUA_OV(12982, "D2Win.Src.D2WinPalette.D2GFX_GetColorFromCurrentPallete", ::D2Win::Src::D2WinPalette::d2lua_ov_12982, 4, "nnnn", ""),
-    D2LUA_OV(12983, "D2Win.Src.D2WinPalette.Unreferenced_004fb1b0", ::D2Win::Src::D2WinPalette::d2lua_ov_12983, 4, "v", ""),
-    D2LUA_OV(12984, "D2Win.Src.D2WinPalette.D2WINPAL_CopyPalette", ::D2Win::Src::D2WinPalette::d2lua_ov_12984, 4, "vp", "void"),
-    D2LUA_OV(12985, "D2Win.Src.D2WinPalette.D2WINPAL_LoadPaletteFiles", ::D2Win::Src::D2WinPalette::d2lua_ov_12985, 4, "npp", "char|char"),
-    D2LUA_OV(12986, "D2Win.Src.D2WinPalette.D2WINPAL_LoadActPalette", ::D2Win::Src::D2WinPalette::d2lua_ov_12986, 4, "nn", ""),
-    D2LUA_OV(12987, "D2Win.Src.D2WinPalette.LoadPalette", ::D2Win::Src::D2WinPalette::d2lua_ov_12987, 4, "npp", "char|char"),
-    D2LUA_OV(12988, "D2Win.Src.D2WinPalette.D2WINTEXTBOX_SetCompactLineSpacing", ::D2Win::Src::D2WinPalette::d2lua_ov_12988, 4, "vn", ""),
+    D2LUA_OV(12979, "D2Win.Src.D2WinPalette.D2WINPALETTE_LoadPalettes", ::D2Win::Src::D2WinPalette::d2lua_ov_12979, 4, "v", ""),
+    D2LUA_OV(12980, "D2Win.Src.D2WinPalette.D2WINPAL_GetActPalettePointer", ::D2Win::Src::D2WinPalette::d2lua_ov_12980, 4, "pn", "uint8_t"),
+    D2LUA_OV(12981, "D2Win.Src.D2WinPalette.DRAW_SetOrReloadPalleteMain", ::D2Win::Src::D2WinPalette::d2lua_ov_12981, 4, "v", ""),
+    D2LUA_OV(12982, "D2Win.Src.D2WinPalette.D2WINPALETTE_SetPaletteIndex", ::D2Win::Src::D2WinPalette::d2lua_ov_12982, 4, "vn", ""),
+    D2LUA_OV(12983, "D2Win.Src.D2WinPalette.D2GFX_GetColorFromCurrentPallete", ::D2Win::Src::D2WinPalette::d2lua_ov_12983, 4, "nnnn", ""),
+    D2LUA_OV(12984, "D2Win.Src.D2WinPalette.Unreferenced_004fb1b0", ::D2Win::Src::D2WinPalette::d2lua_ov_12984, 4, "v", ""),
+    D2LUA_OV(12985, "D2Win.Src.D2WinPalette.D2WINPAL_CopyPalette", ::D2Win::Src::D2WinPalette::d2lua_ov_12985, 4, "vp", "void"),
+    D2LUA_OV(12986, "D2Win.Src.D2WinPalette.D2WINPAL_LoadPaletteFiles", ::D2Win::Src::D2WinPalette::d2lua_ov_12986, 4, "npp", "char|char"),
+    D2LUA_OV(12987, "D2Win.Src.D2WinPalette.D2WINPAL_LoadActPalette", ::D2Win::Src::D2WinPalette::d2lua_ov_12987, 4, "nn", ""),
+    D2LUA_OV(12988, "D2Win.Src.D2WinPalette.LoadPalette", ::D2Win::Src::D2WinPalette::d2lua_ov_12988, 4, "npp", "char|char"),
+    D2LUA_OV(12989, "D2Win.Src.D2WinPalette.D2WINTEXTBOX_SetCompactLineSpacing", ::D2Win::Src::D2WinPalette::d2lua_ov_12989, 4, "vn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Win_Src_D2WinPalette = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

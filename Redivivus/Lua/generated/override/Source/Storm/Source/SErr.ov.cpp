@@ -4,125 +4,125 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14180 = &SErrSetBlizzardErrorFunction; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14181 = &SERR_AddStormFacility; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14182 = &SERR_AddStormMessages; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14183 = &SERR_GetString; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14184 = &SERR_InternalEnterCriticalSection; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14185 = &SERR_InternalLeaveCriticalSection; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14186 = &SERR_UndecorateObjectName; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14187 = &SErrPrepareAppFatal; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14188 = &SErrRegisterMessageSource; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14189 = &SErrSetLastError; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14190 = &SSYSTEM_ListOffsetToPointer; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14191 = &Unreferenced_0041c410; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14192 = &SErrGetErrorStr; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14193 = &SSYSTEM_ListGetPointer; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14194 = &SSYSTEM_ListUnlinkAndInsert; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14195 = &SSYSTEM_ListGetNext; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14196 = &LINKEDLIST_UnlinkSelf_Unref_0041c650; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14197 = &SSYSTEM_ListUnlink; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14198 = &Unreferenced_0041c6e0; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14199 = &SSYSTEM_ListGetData; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14200 = &TSLink_Construct_0041c720; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14201 = &LINKEDLIST_UnlinkSelf_Unref_0041c730; }
-constexpr auto d2lua_ov_14202 = static_cast<void (TSList<HANDLER, TSGetLink<HANDLER>>::*)()>(&TSList<HANDLER, TSGetLink<HANDLER>>::UnlinkAll);
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14203 = &TSList_HANDLER_Destructor; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14204 = &Unreferenced_0041c7f0; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14205 = &LINKEDLIST_UnlinkSelf_Unref_0041c800; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14206 = &SSYSTEM_ListAllocNode; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14207 = &SSYSTEM_ListFreeNode; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14208 = &SErrRegisterHandler; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14209 = &TSList_HANDLER_Clear; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14210 = &SSYSTEM_ListRemoveAndFree; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14211 = &SErrDestroy; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14212 = &SErrDisplayError; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14214 = &SErrReportNamedResourceLeak; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14215 = &SErrUnregisterHandler; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14217 = &SErrReportResourceLeak; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14218 = &StaticInit_gStormErrorCallbackList; }
-namespace Storm::Source::SErr { constexpr auto d2lua_ov_14219 = &StaticFini_gStormErrorCallbackList; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14181 = &SErrSetBlizzardErrorFunction; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14182 = &SERR_AddStormFacility; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14183 = &SERR_AddStormMessages; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14184 = &SERR_GetString; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14185 = &SERR_InternalEnterCriticalSection; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14186 = &SERR_InternalLeaveCriticalSection; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14187 = &SERR_UndecorateObjectName; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14188 = &SErrPrepareAppFatal; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14189 = &SErrRegisterMessageSource; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14190 = &SErrSetLastError; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14191 = &SSYSTEM_ListOffsetToPointer; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14192 = &Unreferenced_0041c410; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14193 = &SErrGetErrorStr; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14194 = &SSYSTEM_ListGetPointer; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14195 = &SSYSTEM_ListUnlinkAndInsert; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14196 = &SSYSTEM_ListGetNext; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14197 = &LINKEDLIST_UnlinkSelf_Unref_0041c650; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14198 = &SSYSTEM_ListUnlink; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14199 = &Unreferenced_0041c6e0; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14200 = &SSYSTEM_ListGetData; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14201 = &TSLink_Construct_0041c720; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14202 = &LINKEDLIST_UnlinkSelf_Unref_0041c730; }
+constexpr auto d2lua_ov_14203 = static_cast<void (TSList<HANDLER, TSGetLink<HANDLER>>::*)()>(&TSList<HANDLER, TSGetLink<HANDLER>>::UnlinkAll);
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14204 = &TSList_HANDLER_Destructor; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14205 = &Unreferenced_0041c7f0; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14206 = &LINKEDLIST_UnlinkSelf_Unref_0041c800; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14207 = &SSYSTEM_ListAllocNode; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14208 = &SSYSTEM_ListFreeNode; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14209 = &SErrRegisterHandler; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14210 = &TSList_HANDLER_Clear; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14211 = &SSYSTEM_ListRemoveAndFree; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14212 = &SErrDestroy; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14213 = &SErrDisplayError; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14215 = &SErrReportNamedResourceLeak; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14216 = &SErrUnregisterHandler; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14218 = &SErrReportResourceLeak; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14219 = &StaticInit_gStormErrorCallbackList; }
+namespace Storm::Source::SErr { constexpr auto d2lua_ov_14220 = &StaticFini_gStormErrorCallbackList; }
 
-D2LUA_OV_CHECK("Storm.Source.SErr.SErrSetBlizzardErrorFunction", ::Storm::Source::SErr::d2lua_ov_14180, "vp");
-D2LUA_OV_CHECK("Storm.Source.SErr.SERR_AddStormFacility", ::Storm::Source::SErr::d2lua_ov_14181, "vn");
-D2LUA_OV_CHECK("Storm.Source.SErr.SERR_AddStormMessages", ::Storm::Source::SErr::d2lua_ov_14182, "v");
-D2LUA_OV_CHECK("Storm.Source.SErr.SERR_GetString", ::Storm::Source::SErr::d2lua_ov_14183, "pn");
-D2LUA_OV_CHECK("Storm.Source.SErr.SERR_InternalEnterCriticalSection", ::Storm::Source::SErr::d2lua_ov_14184, "v");
-D2LUA_OV_CHECK("Storm.Source.SErr.SERR_InternalLeaveCriticalSection", ::Storm::Source::SErr::d2lua_ov_14185, "v");
-D2LUA_OV_CHECK("Storm.Source.SErr.SERR_UndecorateObjectName", ::Storm::Source::SErr::d2lua_ov_14186, "nppn");
-D2LUA_OV_CHECK("Storm.Source.SErr.SErrPrepareAppFatal", ::Storm::Source::SErr::d2lua_ov_14187, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SErr.SErrRegisterMessageSource", ::Storm::Source::SErr::d2lua_ov_14188, "nnpn");
-D2LUA_OV_CHECK("Storm.Source.SErr.SErrSetLastError", ::Storm::Source::SErr::d2lua_ov_14189, "vn");
-D2LUA_OV_CHECK("Storm.Source.SErr.SSYSTEM_ListOffsetToPointer", ::Storm::Source::SErr::d2lua_ov_14190, "npn");
-D2LUA_OV_CHECK("Storm.Source.SErr.Unreferenced_0041c410", ::Storm::Source::SErr::d2lua_ov_14191, "vp");
-D2LUA_OV_CHECK("Storm.Source.SErr.SErrGetErrorStr", ::Storm::Source::SErr::d2lua_ov_14192, "nnpn");
-D2LUA_OV_CHECK("Storm.Source.SErr.SSYSTEM_ListGetPointer", ::Storm::Source::SErr::d2lua_ov_14193, "nnn");
-D2LUA_OV_CHECK("Storm.Source.SErr.SSYSTEM_ListUnlinkAndInsert", ::Storm::Source::SErr::d2lua_ov_14194, "vppnp");
-D2LUA_OV_CHECK("Storm.Source.SErr.SSYSTEM_ListGetNext", ::Storm::Source::SErr::d2lua_ov_14195, "npp");
-D2LUA_OV_CHECK("Storm.Source.SErr.LINKEDLIST_UnlinkSelf_Unref_0041c650", ::Storm::Source::SErr::d2lua_ov_14196, "vp");
-D2LUA_OV_CHECK("Storm.Source.SErr.SSYSTEM_ListUnlink", ::Storm::Source::SErr::d2lua_ov_14197, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SErr.Unreferenced_0041c6e0", ::Storm::Source::SErr::d2lua_ov_14198, "pp");
-D2LUA_OV_CHECK("Storm.Source.SErr.SSYSTEM_ListGetData", ::Storm::Source::SErr::d2lua_ov_14199, "npp");
-D2LUA_OV_CHECK("Storm.Source.SErr.TSLink_Construct_0041c720", ::Storm::Source::SErr::d2lua_ov_14200, "pp");
-D2LUA_OV_CHECK("Storm.Source.SErr.LINKEDLIST_UnlinkSelf_Unref_0041c730", ::Storm::Source::SErr::d2lua_ov_14201, "vp");
-D2LUA_OV_CHECK("Storm.TSList_HANDLER_TSGetLink_HANDLER.UnlinkAll", ::d2lua_ov_14202, "vp");
-D2LUA_OV_CHECK("Storm.Source.SErr.TSList_HANDLER_Destructor", ::Storm::Source::SErr::d2lua_ov_14203, "vp");
-D2LUA_OV_CHECK("Storm.Source.SErr.Unreferenced_0041c7f0", ::Storm::Source::SErr::d2lua_ov_14204, "pp");
-D2LUA_OV_CHECK("Storm.Source.SErr.LINKEDLIST_UnlinkSelf_Unref_0041c800", ::Storm::Source::SErr::d2lua_ov_14205, "vp");
-D2LUA_OV_CHECK("Storm.Source.SErr.SSYSTEM_ListAllocNode", ::Storm::Source::SErr::d2lua_ov_14206, "ppnnn");
-D2LUA_OV_CHECK("Storm.Source.SErr.SSYSTEM_ListFreeNode", ::Storm::Source::SErr::d2lua_ov_14207, "ppn");
-D2LUA_OV_CHECK("Storm.Source.SErr.SErrRegisterHandler", ::Storm::Source::SErr::d2lua_ov_14208, "vp");
-D2LUA_OV_CHECK("Storm.Source.SErr.TSList_HANDLER_Clear", ::Storm::Source::SErr::d2lua_ov_14209, "vp");
-D2LUA_OV_CHECK("Storm.Source.SErr.SSYSTEM_ListRemoveAndFree", ::Storm::Source::SErr::d2lua_ov_14210, "ppp");
-D2LUA_OV_CHECK("Storm.Source.SErr.SErrDestroy", ::Storm::Source::SErr::d2lua_ov_14211, "n");
-D2LUA_OV_CHECK("Storm.Source.SErr.SErrDisplayError", ::Storm::Source::SErr::d2lua_ov_14212, "nnpnpnn");
-D2LUA_OV_CHECK("Storm.Source.SErr.SErrReportNamedResourceLeak", ::Storm::Source::SErr::d2lua_ov_14214, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SErr.SErrUnregisterHandler", ::Storm::Source::SErr::d2lua_ov_14215, "vp");
-D2LUA_OV_CHECK("Storm.Source.SErr.SErrReportResourceLeak", ::Storm::Source::SErr::d2lua_ov_14217, "vp");
-D2LUA_OV_CHECK("Storm.Source.SErr.StaticInit_gStormErrorCallbackList", ::Storm::Source::SErr::d2lua_ov_14218, "v");
-D2LUA_OV_CHECK("Storm.Source.SErr.StaticFini_gStormErrorCallbackList", ::Storm::Source::SErr::d2lua_ov_14219, "v");
+D2LUA_OV_CHECK("Storm.Source.SErr.SErrSetBlizzardErrorFunction", ::Storm::Source::SErr::d2lua_ov_14181, "vp");
+D2LUA_OV_CHECK("Storm.Source.SErr.SERR_AddStormFacility", ::Storm::Source::SErr::d2lua_ov_14182, "vn");
+D2LUA_OV_CHECK("Storm.Source.SErr.SERR_AddStormMessages", ::Storm::Source::SErr::d2lua_ov_14183, "v");
+D2LUA_OV_CHECK("Storm.Source.SErr.SERR_GetString", ::Storm::Source::SErr::d2lua_ov_14184, "pn");
+D2LUA_OV_CHECK("Storm.Source.SErr.SERR_InternalEnterCriticalSection", ::Storm::Source::SErr::d2lua_ov_14185, "v");
+D2LUA_OV_CHECK("Storm.Source.SErr.SERR_InternalLeaveCriticalSection", ::Storm::Source::SErr::d2lua_ov_14186, "v");
+D2LUA_OV_CHECK("Storm.Source.SErr.SERR_UndecorateObjectName", ::Storm::Source::SErr::d2lua_ov_14187, "nppn");
+D2LUA_OV_CHECK("Storm.Source.SErr.SErrPrepareAppFatal", ::Storm::Source::SErr::d2lua_ov_14188, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SErr.SErrRegisterMessageSource", ::Storm::Source::SErr::d2lua_ov_14189, "nnpn");
+D2LUA_OV_CHECK("Storm.Source.SErr.SErrSetLastError", ::Storm::Source::SErr::d2lua_ov_14190, "vn");
+D2LUA_OV_CHECK("Storm.Source.SErr.SSYSTEM_ListOffsetToPointer", ::Storm::Source::SErr::d2lua_ov_14191, "npn");
+D2LUA_OV_CHECK("Storm.Source.SErr.Unreferenced_0041c410", ::Storm::Source::SErr::d2lua_ov_14192, "vp");
+D2LUA_OV_CHECK("Storm.Source.SErr.SErrGetErrorStr", ::Storm::Source::SErr::d2lua_ov_14193, "nnpn");
+D2LUA_OV_CHECK("Storm.Source.SErr.SSYSTEM_ListGetPointer", ::Storm::Source::SErr::d2lua_ov_14194, "nnn");
+D2LUA_OV_CHECK("Storm.Source.SErr.SSYSTEM_ListUnlinkAndInsert", ::Storm::Source::SErr::d2lua_ov_14195, "vppnp");
+D2LUA_OV_CHECK("Storm.Source.SErr.SSYSTEM_ListGetNext", ::Storm::Source::SErr::d2lua_ov_14196, "npp");
+D2LUA_OV_CHECK("Storm.Source.SErr.LINKEDLIST_UnlinkSelf_Unref_0041c650", ::Storm::Source::SErr::d2lua_ov_14197, "vp");
+D2LUA_OV_CHECK("Storm.Source.SErr.SSYSTEM_ListUnlink", ::Storm::Source::SErr::d2lua_ov_14198, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SErr.Unreferenced_0041c6e0", ::Storm::Source::SErr::d2lua_ov_14199, "pp");
+D2LUA_OV_CHECK("Storm.Source.SErr.SSYSTEM_ListGetData", ::Storm::Source::SErr::d2lua_ov_14200, "npp");
+D2LUA_OV_CHECK("Storm.Source.SErr.TSLink_Construct_0041c720", ::Storm::Source::SErr::d2lua_ov_14201, "pp");
+D2LUA_OV_CHECK("Storm.Source.SErr.LINKEDLIST_UnlinkSelf_Unref_0041c730", ::Storm::Source::SErr::d2lua_ov_14202, "vp");
+D2LUA_OV_CHECK("Storm.TSList_HANDLER_TSGetLink_HANDLER.UnlinkAll", ::d2lua_ov_14203, "vp");
+D2LUA_OV_CHECK("Storm.Source.SErr.TSList_HANDLER_Destructor", ::Storm::Source::SErr::d2lua_ov_14204, "vp");
+D2LUA_OV_CHECK("Storm.Source.SErr.Unreferenced_0041c7f0", ::Storm::Source::SErr::d2lua_ov_14205, "pp");
+D2LUA_OV_CHECK("Storm.Source.SErr.LINKEDLIST_UnlinkSelf_Unref_0041c800", ::Storm::Source::SErr::d2lua_ov_14206, "vp");
+D2LUA_OV_CHECK("Storm.Source.SErr.SSYSTEM_ListAllocNode", ::Storm::Source::SErr::d2lua_ov_14207, "ppnnn");
+D2LUA_OV_CHECK("Storm.Source.SErr.SSYSTEM_ListFreeNode", ::Storm::Source::SErr::d2lua_ov_14208, "ppn");
+D2LUA_OV_CHECK("Storm.Source.SErr.SErrRegisterHandler", ::Storm::Source::SErr::d2lua_ov_14209, "vp");
+D2LUA_OV_CHECK("Storm.Source.SErr.TSList_HANDLER_Clear", ::Storm::Source::SErr::d2lua_ov_14210, "vp");
+D2LUA_OV_CHECK("Storm.Source.SErr.SSYSTEM_ListRemoveAndFree", ::Storm::Source::SErr::d2lua_ov_14211, "ppp");
+D2LUA_OV_CHECK("Storm.Source.SErr.SErrDestroy", ::Storm::Source::SErr::d2lua_ov_14212, "n");
+D2LUA_OV_CHECK("Storm.Source.SErr.SErrDisplayError", ::Storm::Source::SErr::d2lua_ov_14213, "nnpnpnn");
+D2LUA_OV_CHECK("Storm.Source.SErr.SErrReportNamedResourceLeak", ::Storm::Source::SErr::d2lua_ov_14215, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SErr.SErrUnregisterHandler", ::Storm::Source::SErr::d2lua_ov_14216, "vp");
+D2LUA_OV_CHECK("Storm.Source.SErr.SErrReportResourceLeak", ::Storm::Source::SErr::d2lua_ov_14218, "vp");
+D2LUA_OV_CHECK("Storm.Source.SErr.StaticInit_gStormErrorCallbackList", ::Storm::Source::SErr::d2lua_ov_14219, "v");
+D2LUA_OV_CHECK("Storm.Source.SErr.StaticFini_gStormErrorCallbackList", ::Storm::Source::SErr::d2lua_ov_14220, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(14180, "Storm.Source.SErr.SErrSetBlizzardErrorFunction", ::Storm::Source::SErr::d2lua_ov_14180, 6, "vp", "pfnBlizzardError"),
-    D2LUA_OV(14181, "Storm.Source.SErr.SERR_AddStormFacility", ::Storm::Source::SErr::d2lua_ov_14181, 6, "vn", ""),
-    D2LUA_OV(14182, "Storm.Source.SErr.SERR_AddStormMessages", ::Storm::Source::SErr::d2lua_ov_14182, 6, "v", ""),
-    D2LUA_OV(14183, "Storm.Source.SErr.SERR_GetString", ::Storm::Source::SErr::d2lua_ov_14183, 6, "pn", "LPSTR"),
-    D2LUA_OV(14184, "Storm.Source.SErr.SERR_InternalEnterCriticalSection", ::Storm::Source::SErr::d2lua_ov_14184, 6, "v", ""),
-    D2LUA_OV(14185, "Storm.Source.SErr.SERR_InternalLeaveCriticalSection", ::Storm::Source::SErr::d2lua_ov_14185, 6, "v", ""),
-    D2LUA_OV(14186, "Storm.Source.SErr.SERR_UndecorateObjectName", ::Storm::Source::SErr::d2lua_ov_14186, 6, "nppn", "LPSTR|LPSTR"),
-    D2LUA_OV(14187, "Storm.Source.SErr.SErrPrepareAppFatal", ::Storm::Source::SErr::d2lua_ov_14187, 6, "vpn", "char"),
-    D2LUA_OV(14188, "Storm.Source.SErr.SErrRegisterMessageSource", ::Storm::Source::SErr::d2lua_ov_14188, 6, "nnpn", "HMODULE"),
-    D2LUA_OV(14189, "Storm.Source.SErr.SErrSetLastError", ::Storm::Source::SErr::d2lua_ov_14189, 6, "vn", ""),
-    D2LUA_OV(14190, "Storm.Source.SErr.SSYSTEM_ListOffsetToPointer", ::Storm::Source::SErr::d2lua_ov_14190, 6, "npn", "StormLinkStrc"),
-    D2LUA_OV(14191, "Storm.Source.SErr.Unreferenced_0041c410", ::Storm::Source::SErr::d2lua_ov_14191, 6, "vp", "StormLinkedListStrc"),
-    D2LUA_OV(14192, "Storm.Source.SErr.SErrGetErrorStr", ::Storm::Source::SErr::d2lua_ov_14192, 6, "nnpn", "LPSTR"),
-    D2LUA_OV(14193, "Storm.Source.SErr.SSYSTEM_ListGetPointer", ::Storm::Source::SErr::d2lua_ov_14193, 6, "nnn", ""),
-    D2LUA_OV(14194, "Storm.Source.SErr.SSYSTEM_ListUnlinkAndInsert", ::Storm::Source::SErr::d2lua_ov_14194, 6, "vppnp", "int|int|int"),
-    D2LUA_OV(14195, "Storm.Source.SErr.SSYSTEM_ListGetNext", ::Storm::Source::SErr::d2lua_ov_14195, 6, "npp", "StormLinkedListStrc|StormLinkStrc"),
-    D2LUA_OV(14196, "Storm.Source.SErr.LINKEDLIST_UnlinkSelf_Unref_0041c650", ::Storm::Source::SErr::d2lua_ov_14196, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14197, "Storm.Source.SErr.SSYSTEM_ListUnlink", ::Storm::Source::SErr::d2lua_ov_14197, 6, "vpp", "StormLinkedListStrc|StormLinkStrc"),
-    D2LUA_OV(14198, "Storm.Source.SErr.Unreferenced_0041c6e0", ::Storm::Source::SErr::d2lua_ov_14198, 6, "pp", "StormLinkedListStrc|StormLinkedListStrc"),
-    D2LUA_OV(14199, "Storm.Source.SErr.SSYSTEM_ListGetData", ::Storm::Source::SErr::d2lua_ov_14199, 6, "npp", "StormLinkedListStrc|StormLinkStrc"),
-    D2LUA_OV(14200, "Storm.Source.SErr.TSLink_Construct_0041c720", ::Storm::Source::SErr::d2lua_ov_14200, 6, "pp", "StormLinkStrc|StormLinkStrc"),
-    D2LUA_OV(14201, "Storm.Source.SErr.LINKEDLIST_UnlinkSelf_Unref_0041c730", ::Storm::Source::SErr::d2lua_ov_14201, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14202, "Storm.TSList_HANDLER_TSGetLink_HANDLER.UnlinkAll", ::d2lua_ov_14202, 6, "vp", "TSList_HANDLER_TSGetLink_HANDLER"),
-    D2LUA_OV(14203, "Storm.Source.SErr.TSList_HANDLER_Destructor", ::Storm::Source::SErr::d2lua_ov_14203, 6, "vp", "StormLinkedListStrc"),
-    D2LUA_OV(14204, "Storm.Source.SErr.Unreferenced_0041c7f0", ::Storm::Source::SErr::d2lua_ov_14204, 6, "pp", "StormLinkStrc|StormLinkStrc"),
-    D2LUA_OV(14205, "Storm.Source.SErr.LINKEDLIST_UnlinkSelf_Unref_0041c800", ::Storm::Source::SErr::d2lua_ov_14205, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(14206, "Storm.Source.SErr.SSYSTEM_ListAllocNode", ::Storm::Source::SErr::d2lua_ov_14206, 6, "ppnnn", "int|int"),
-    D2LUA_OV(14207, "Storm.Source.SErr.SSYSTEM_ListFreeNode", ::Storm::Source::SErr::d2lua_ov_14207, 6, "ppn", "int|StormLinkStrc"),
-    D2LUA_OV(14208, "Storm.Source.SErr.SErrRegisterHandler", ::Storm::Source::SErr::d2lua_ov_14208, 6, "vp", "pfnSErrDisplayCallback"),
-    D2LUA_OV(14209, "Storm.Source.SErr.TSList_HANDLER_Clear", ::Storm::Source::SErr::d2lua_ov_14209, 6, "vp", "StormLinkedListStrc"),
-    D2LUA_OV(14210, "Storm.Source.SErr.SSYSTEM_ListRemoveAndFree", ::Storm::Source::SErr::d2lua_ov_14210, 6, "ppp", "HANDLER|StormLinkedListStrc|StormLinkStrc"),
-    D2LUA_OV(14211, "Storm.Source.SErr.SErrDestroy", ::Storm::Source::SErr::d2lua_ov_14211, 6, "n", ""),
-    D2LUA_OV(14212, "Storm.Source.SErr.SErrDisplayError", ::Storm::Source::SErr::d2lua_ov_14212, 6, "nnpnpnn", "char|char"),
-    D2LUA_OV_REFUSED(14213, "Storm.Source.SErr.SErrDisplayErrorFmt", nullptr, 6, "vnpnnnp", 1),
-    D2LUA_OV(14214, "Storm.Source.SErr.SErrReportNamedResourceLeak", ::Storm::Source::SErr::d2lua_ov_14214, 6, "vpp", "char|char"),
-    D2LUA_OV(14215, "Storm.Source.SErr.SErrUnregisterHandler", ::Storm::Source::SErr::d2lua_ov_14215, 6, "vp", "pfnSErrDisplayCallback"),
-    D2LUA_OV_REFUSED(14216, "Storm.Source.SErr.SErrDisplayAppFatal", nullptr, 6, "vp", 1),
-    D2LUA_OV(14217, "Storm.Source.SErr.SErrReportResourceLeak", ::Storm::Source::SErr::d2lua_ov_14217, 6, "vp", "char"),
-    D2LUA_OV(14218, "Storm.Source.SErr.StaticInit_gStormErrorCallbackList", ::Storm::Source::SErr::d2lua_ov_14218, 6, "v", ""),
-    D2LUA_OV(14219, "Storm.Source.SErr.StaticFini_gStormErrorCallbackList", ::Storm::Source::SErr::d2lua_ov_14219, 6, "v", ""),
+    D2LUA_OV(14181, "Storm.Source.SErr.SErrSetBlizzardErrorFunction", ::Storm::Source::SErr::d2lua_ov_14181, 6, "vp", "pfnBlizzardError"),
+    D2LUA_OV(14182, "Storm.Source.SErr.SERR_AddStormFacility", ::Storm::Source::SErr::d2lua_ov_14182, 6, "vn", ""),
+    D2LUA_OV(14183, "Storm.Source.SErr.SERR_AddStormMessages", ::Storm::Source::SErr::d2lua_ov_14183, 6, "v", ""),
+    D2LUA_OV(14184, "Storm.Source.SErr.SERR_GetString", ::Storm::Source::SErr::d2lua_ov_14184, 6, "pn", "LPSTR"),
+    D2LUA_OV(14185, "Storm.Source.SErr.SERR_InternalEnterCriticalSection", ::Storm::Source::SErr::d2lua_ov_14185, 6, "v", ""),
+    D2LUA_OV(14186, "Storm.Source.SErr.SERR_InternalLeaveCriticalSection", ::Storm::Source::SErr::d2lua_ov_14186, 6, "v", ""),
+    D2LUA_OV(14187, "Storm.Source.SErr.SERR_UndecorateObjectName", ::Storm::Source::SErr::d2lua_ov_14187, 6, "nppn", "LPSTR|LPSTR"),
+    D2LUA_OV(14188, "Storm.Source.SErr.SErrPrepareAppFatal", ::Storm::Source::SErr::d2lua_ov_14188, 6, "vpn", "char"),
+    D2LUA_OV(14189, "Storm.Source.SErr.SErrRegisterMessageSource", ::Storm::Source::SErr::d2lua_ov_14189, 6, "nnpn", "HMODULE"),
+    D2LUA_OV(14190, "Storm.Source.SErr.SErrSetLastError", ::Storm::Source::SErr::d2lua_ov_14190, 6, "vn", ""),
+    D2LUA_OV(14191, "Storm.Source.SErr.SSYSTEM_ListOffsetToPointer", ::Storm::Source::SErr::d2lua_ov_14191, 6, "npn", "StormLinkStrc"),
+    D2LUA_OV(14192, "Storm.Source.SErr.Unreferenced_0041c410", ::Storm::Source::SErr::d2lua_ov_14192, 6, "vp", "StormLinkedListStrc"),
+    D2LUA_OV(14193, "Storm.Source.SErr.SErrGetErrorStr", ::Storm::Source::SErr::d2lua_ov_14193, 6, "nnpn", "LPSTR"),
+    D2LUA_OV(14194, "Storm.Source.SErr.SSYSTEM_ListGetPointer", ::Storm::Source::SErr::d2lua_ov_14194, 6, "nnn", ""),
+    D2LUA_OV(14195, "Storm.Source.SErr.SSYSTEM_ListUnlinkAndInsert", ::Storm::Source::SErr::d2lua_ov_14195, 6, "vppnp", "int|int|int"),
+    D2LUA_OV(14196, "Storm.Source.SErr.SSYSTEM_ListGetNext", ::Storm::Source::SErr::d2lua_ov_14196, 6, "npp", "StormLinkedListStrc|StormLinkStrc"),
+    D2LUA_OV(14197, "Storm.Source.SErr.LINKEDLIST_UnlinkSelf_Unref_0041c650", ::Storm::Source::SErr::d2lua_ov_14197, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14198, "Storm.Source.SErr.SSYSTEM_ListUnlink", ::Storm::Source::SErr::d2lua_ov_14198, 6, "vpp", "StormLinkedListStrc|StormLinkStrc"),
+    D2LUA_OV(14199, "Storm.Source.SErr.Unreferenced_0041c6e0", ::Storm::Source::SErr::d2lua_ov_14199, 6, "pp", "StormLinkedListStrc|StormLinkedListStrc"),
+    D2LUA_OV(14200, "Storm.Source.SErr.SSYSTEM_ListGetData", ::Storm::Source::SErr::d2lua_ov_14200, 6, "npp", "StormLinkedListStrc|StormLinkStrc"),
+    D2LUA_OV(14201, "Storm.Source.SErr.TSLink_Construct_0041c720", ::Storm::Source::SErr::d2lua_ov_14201, 6, "pp", "StormLinkStrc|StormLinkStrc"),
+    D2LUA_OV(14202, "Storm.Source.SErr.LINKEDLIST_UnlinkSelf_Unref_0041c730", ::Storm::Source::SErr::d2lua_ov_14202, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14203, "Storm.TSList_HANDLER_TSGetLink_HANDLER.UnlinkAll", ::d2lua_ov_14203, 6, "vp", "TSList_HANDLER_TSGetLink_HANDLER"),
+    D2LUA_OV(14204, "Storm.Source.SErr.TSList_HANDLER_Destructor", ::Storm::Source::SErr::d2lua_ov_14204, 6, "vp", "StormLinkedListStrc"),
+    D2LUA_OV(14205, "Storm.Source.SErr.Unreferenced_0041c7f0", ::Storm::Source::SErr::d2lua_ov_14205, 6, "pp", "StormLinkStrc|StormLinkStrc"),
+    D2LUA_OV(14206, "Storm.Source.SErr.LINKEDLIST_UnlinkSelf_Unref_0041c800", ::Storm::Source::SErr::d2lua_ov_14206, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(14207, "Storm.Source.SErr.SSYSTEM_ListAllocNode", ::Storm::Source::SErr::d2lua_ov_14207, 6, "ppnnn", "int|int"),
+    D2LUA_OV(14208, "Storm.Source.SErr.SSYSTEM_ListFreeNode", ::Storm::Source::SErr::d2lua_ov_14208, 6, "ppn", "int|StormLinkStrc"),
+    D2LUA_OV(14209, "Storm.Source.SErr.SErrRegisterHandler", ::Storm::Source::SErr::d2lua_ov_14209, 6, "vp", "pfnSErrDisplayCallback"),
+    D2LUA_OV(14210, "Storm.Source.SErr.TSList_HANDLER_Clear", ::Storm::Source::SErr::d2lua_ov_14210, 6, "vp", "StormLinkedListStrc"),
+    D2LUA_OV(14211, "Storm.Source.SErr.SSYSTEM_ListRemoveAndFree", ::Storm::Source::SErr::d2lua_ov_14211, 6, "ppp", "HANDLER|StormLinkedListStrc|StormLinkStrc"),
+    D2LUA_OV(14212, "Storm.Source.SErr.SErrDestroy", ::Storm::Source::SErr::d2lua_ov_14212, 6, "n", ""),
+    D2LUA_OV(14213, "Storm.Source.SErr.SErrDisplayError", ::Storm::Source::SErr::d2lua_ov_14213, 6, "nnpnpnn", "char|char"),
+    D2LUA_OV_REFUSED(14214, "Storm.Source.SErr.SErrDisplayErrorFmt", nullptr, 6, "vnpnnnp", 1),
+    D2LUA_OV(14215, "Storm.Source.SErr.SErrReportNamedResourceLeak", ::Storm::Source::SErr::d2lua_ov_14215, 6, "vpp", "char|char"),
+    D2LUA_OV(14216, "Storm.Source.SErr.SErrUnregisterHandler", ::Storm::Source::SErr::d2lua_ov_14216, 6, "vp", "pfnSErrDisplayCallback"),
+    D2LUA_OV_REFUSED(14217, "Storm.Source.SErr.SErrDisplayAppFatal", nullptr, 6, "vp", 1),
+    D2LUA_OV(14218, "Storm.Source.SErr.SErrReportResourceLeak", ::Storm::Source::SErr::d2lua_ov_14218, 6, "vp", "char"),
+    D2LUA_OV(14219, "Storm.Source.SErr.StaticInit_gStormErrorCallbackList", ::Storm::Source::SErr::d2lua_ov_14219, 6, "v", ""),
+    D2LUA_OV(14220, "Storm.Source.SErr.StaticFini_gStormErrorCallbackList", ::Storm::Source::SErr::d2lua_ov_14220, 6, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_Source_SErr = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

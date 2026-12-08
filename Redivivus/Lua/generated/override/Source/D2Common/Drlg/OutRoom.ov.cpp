@@ -4,21 +4,21 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5615 = &DRLGROOMEX_AllocAndInitRoomGrids; }
-namespace D2Common::Drlg::OutRoom { constexpr auto d2lua_ov_5616 = &DRLGOUTROOM_FreeDrlgOutdoorRoomData; }
-namespace D2Common::Drlg::OutRoom { constexpr auto d2lua_ov_5617 = &DRLGOUTROOM_FreeOutRoomEx; }
-namespace D2Common::Drlg::OutRoom { constexpr auto d2lua_ov_5618 = &DRLGOUTROOM_AllocOutdoorRoomData; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5616 = &DRLGROOMEX_AllocAndInitRoomGrids; }
+namespace D2Common::Drlg::OutRoom { constexpr auto d2lua_ov_5617 = &DRLGOUTROOM_FreeDrlgOutdoorRoomData; }
+namespace D2Common::Drlg::OutRoom { constexpr auto d2lua_ov_5618 = &DRLGOUTROOM_FreeOutRoomEx; }
+namespace D2Common::Drlg::OutRoom { constexpr auto d2lua_ov_5619 = &DRLGOUTROOM_AllocOutdoorRoomData; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGROOMEX_AllocAndInitRoomGrids", ::D2Common::Drlg::d2lua_ov_5615, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutRoom.DRLGOUTROOM_FreeDrlgOutdoorRoomData", ::D2Common::Drlg::OutRoom::d2lua_ov_5616, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutRoom.DRLGOUTROOM_FreeOutRoomEx", ::D2Common::Drlg::OutRoom::d2lua_ov_5617, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutRoom.DRLGOUTROOM_AllocOutdoorRoomData", ::D2Common::Drlg::OutRoom::d2lua_ov_5618, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGROOMEX_AllocAndInitRoomGrids", ::D2Common::Drlg::d2lua_ov_5616, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutRoom.DRLGOUTROOM_FreeDrlgOutdoorRoomData", ::D2Common::Drlg::OutRoom::d2lua_ov_5617, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutRoom.DRLGOUTROOM_FreeOutRoomEx", ::D2Common::Drlg::OutRoom::d2lua_ov_5618, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutRoom.DRLGOUTROOM_AllocOutdoorRoomData", ::D2Common::Drlg::OutRoom::d2lua_ov_5619, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5615, "D2Common.Drlg.DRLGROOMEX_AllocAndInitRoomGrids", ::D2Common::Drlg::d2lua_ov_5615, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5616, "D2Common.Drlg.OutRoom.DRLGOUTROOM_FreeDrlgOutdoorRoomData", ::D2Common::Drlg::OutRoom::d2lua_ov_5616, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5617, "D2Common.Drlg.OutRoom.DRLGOUTROOM_FreeOutRoomEx", ::D2Common::Drlg::OutRoom::d2lua_ov_5617, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5618, "D2Common.Drlg.OutRoom.DRLGOUTROOM_AllocOutdoorRoomData", ::D2Common::Drlg::OutRoom::d2lua_ov_5618, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5616, "D2Common.Drlg.DRLGROOMEX_AllocAndInitRoomGrids", ::D2Common::Drlg::d2lua_ov_5616, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5617, "D2Common.Drlg.OutRoom.DRLGOUTROOM_FreeDrlgOutdoorRoomData", ::D2Common::Drlg::OutRoom::d2lua_ov_5617, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5618, "D2Common.Drlg.OutRoom.DRLGOUTROOM_FreeOutRoomEx", ::D2Common::Drlg::OutRoom::d2lua_ov_5618, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5619, "D2Common.Drlg.OutRoom.DRLGOUTROOM_AllocOutdoorRoomData", ::D2Common::Drlg::OutRoom::d2lua_ov_5619, 6, "vp", "D2RoomExStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_OutRoom = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -737,6 +737,15 @@ TSGrowableArray<TSExplicitList<::StringEntryNode, -572662307>>* __fastcall Const
     return pThis;
 }
 
+// stpl-orphan: an out-of-line copy of TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>'s constructor that nothing calls
+TSGrowableArray<TSExplicitList<::MappingEntryNode, -572662307>>* __fastcall Constructor_Unref_006100a0(TSGrowableArray<TSExplicitList<::MappingEntryNode, -572662307>>* pThis) {
+    pThis->m_alloc = 0;
+    pThis->m_count = 0;
+    pThis->m_data = 0;
+    pThis->m_chunk = 0;
+    return pThis;
+}
+
 ;
 }
 
