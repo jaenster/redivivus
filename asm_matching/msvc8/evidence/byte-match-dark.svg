@@ -2,18 +2,18 @@
 <title>Bytes of the original game code by kind of match</title>
 <rect width="800" height="280" rx="6" fill="#0d1117"/>
 <text x="24" y="30" font-size="15" font-weight="600" fill="#f0f6fc">Original game code, C runtime, prebuilt PKWARE library and compiler EH stubs left out: 2,612,819 bytes</text>
-<rect x="24.00" y="52" width="671.96" height="30" fill="#4493f8"/>
-<text x="359.98" y="71" font-size="12" text-anchor="middle" fill="#ffffff">89.4%</text>
-<rect x="695.96" y="52" width="57.20" height="30" fill="#2f6eb5"/>
-<text x="724.56" y="71" font-size="12" text-anchor="middle" fill="#ffffff">7.6%</text>
-<rect x="753.16" y="52" width="10.91" height="30" fill="#bb8009"/>
-<rect x="764.07" y="52" width="10.26" height="30" fill="#5a6370"/>
-<rect x="774.33" y="52" width="1.45" height="30" fill="#3d444d"/>
-<rect x="775.78" y="52" width="0.22" height="30" fill="#8b949e"/>
+<rect x="24.00" y="52" width="671.97" height="30" fill="#4493f8"/>
+<text x="359.99" y="71" font-size="12" text-anchor="middle" fill="#ffffff">89.4%</text>
+<rect x="695.97" y="52" width="57.20" height="30" fill="#2f6eb5"/>
+<text x="724.57" y="71" font-size="12" text-anchor="middle" fill="#ffffff">7.6%</text>
+<rect x="753.18" y="52" width="10.91" height="30" fill="#bb8009"/>
+<rect x="764.08" y="52" width="10.26" height="30" fill="#5a6370"/>
+<rect x="774.34" y="52" width="1.45" height="30" fill="#3d444d"/>
+<rect x="775.80" y="52" width="0.20" height="30" fill="#8b949e"/>
 <rect x="24" y="52" width="752" height="30" fill="none" stroke="#3d444d"/>
 <rect x="24" y="101" width="14" height="14" rx="2" fill="#4493f8" stroke="#3d444d"/>
 <text x="46" y="112" font-size="13" fill="#f0f6fc">Whole function identical</text>
-<text x="334" y="112" font-size="13" text-anchor="end" fill="#f0f6fc">2,334,726</text>
+<text x="334" y="112" font-size="13" text-anchor="end" fill="#f0f6fc">2,334,769</text>
 <text x="398" y="112" font-size="13" text-anchor="end" fill="#f0f6fc">89.36%</text>
 <text x="416" y="112" font-size="12" fill="#9198a1">functions that compile to the original bytes (MATCH)</text>
 <rect x="24" y="127" width="14" height="14" rx="2" fill="#2f6eb5" stroke="#3d444d"/>
@@ -38,7 +38,7 @@
 <text x="416" y="216" font-size="12" fill="#9198a1">switch tables and padding in functions that still differ</text>
 <rect x="24" y="231" width="14" height="14" rx="2" fill="#8b949e" stroke="#3d444d"/>
 <text x="46" y="242" font-size="13" fill="#f0f6fc">Not compared</text>
-<text x="334" y="242" font-size="13" text-anchor="end" fill="#f0f6fc">754</text>
+<text x="334" y="242" font-size="13" text-anchor="end" fill="#f0f6fc">711</text>
 <text x="398" y="242" font-size="13" text-anchor="end" fill="#f0f6fc">0.03%</text>
 <text x="416" y="242" font-size="12" fill="#9198a1">original functions with no counterpart compared</text>
 </svg>

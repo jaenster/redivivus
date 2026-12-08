@@ -7640,7 +7640,8 @@ start	end	name	tu	symbol	method	detail
 0053a6f0	0053a767	D2Game::GAME::Clients::UnusedUpdateFunctionForUnits	Source/D2Game/Game/Clients	?UnusedUpdateFunctionForUnits@Clients@GAME@D2Game@@YIXPAUD2RoomStrc@@PAUD2ClientStrc@@@Z	sourcemap	sourcemap Clients.cpp.map
 0053a770	0053a819	D2Game::GAME::Level::GAME_SendRemoveObjectsForAdjacentRooms	Source/D2Game/Game/Level	?GAME_SendRemoveObjectsForAdjacentRooms@Level@GAME@D2Game@@YIXPAUD2RoomStrc@@PAUD2ClientStrc@@@Z	sourcemap	sourcemap Level.cpp.map
 0053a820	0053a874	D2Game::GAME::Clients::FreePendingDrlgDeletes	Source/D2Game/Game/Clients	?FreePendingDrlgDeletes@Clients@GAME@D2Game@@YIXPAUSGAMEDATA@@@Z	sourcemap	sourcemap Clients.cpp.map
-0053a8b0	0053a8db	D2Game::GAME::Level::LEVEL_RemoveRoomMonsterTimers	Source/D2Game/Game/Level	?LEVEL_RemoveRoomMonsterTimers@Level@GAME@D2Game@@YAXPAUSGAMEDATA@@PAUD2RoomStrc@@@Z	exact	identical code between 0053a770 and 0053a8e0
+0053a880	0053a8ab	D2Game::GAME::Level::LEVEL_RescheduleRoomMonsterThink	Source/D2Game/Game/Level	?LEVEL_RescheduleRoomMonsterThink@Level@GAME@D2Game@@YAXPAUSGAMEDATA@@PAUD2RoomStrc@@@Z	sourcemap	sourcemap Level.cpp.map
+0053a8b0	0053a8db	D2Game::GAME::Level::LEVEL_RemoveRoomMonsterTimers	Source/D2Game/Game/Level	?LEVEL_RemoveRoomMonsterTimers@Level@GAME@D2Game@@YAXPAUSGAMEDATA@@PAUD2RoomStrc@@@Z	exact	identical code, 17 insns
 0053a8e0	0053a9a2	D2Game::GAME::Level::CLIENT_RevealRoomAndSendUnits	Source/D2Game/Game/Level	?CLIENT_RevealRoomAndSendUnits@Level@GAME@D2Game@@YIXPAUSGAMEDATA@@PAUD2RoomStrc@@PAUD2ClientStrc@@@Z	sourcemap	sourcemap Level.cpp.map
 0053a9b0	0053aa63	D2Game::GAME::Level::RoomClearForClientAndHideMap	Source/D2Game/Game/Level	?RoomClearForClientAndHideMap@Level@GAME@D2Game@@YIXPAUSGAMEDATA@@PAUD2RoomStrc@@PAUD2ClientStrc@@@Z	sourcemap	sourcemap Level.cpp.map
 0053aa70	0053aa93	D2Game::GAME::Clients::CLIENTS_ClearTargetIfMatch	Source/D2Game/Game/Clients	?CLIENTS_ClearTargetIfMatch@Clients@GAME@D2Game@@YAXPAUSGAMEDATA@@PAUD2UnitStrc@@1@Z	sourcemap	sourcemap Clients.cpp.map
@@ -12554,8 +12555,8 @@ start	end	name	tu	symbol	method	detail
 006296b0	006296e9	D2Common::ITEMS::Items::TXT_Items_GetMinStack	Source/D2Common/Items/Items	?TXT_Items_GetMinStack@Items@ITEMS@D2Common@@YGHI@Z	sourcemap	sourcemap Items.cpp.map
 006296f0	00629732	D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwMinStack	Source/D2Common/Items/Items	?ITEM_GetItemsTxt_dwMinStack@Items@ITEMS@D2Common@@YGHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Items.cpp.map
 00629740	00629796	D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x08	Source/D2Common/Items/Items	?TXT_Items_GetBitFieldAnd0x08@Items@ITEMS@D2Common@@YGIPAUD2UnitStrc@@@Z	sourcemap	sourcemap Items.cpp.map
-006297a0	006297f3	D2Common::ITEMS::Items::ITEM_GetItemsTxt_bDurWarning	Source/D2Common/Items/Items	?ITEM_GetItemsTxt_bDurWarning@Items@ITEMS@D2Common@@YG_NPAUD2UnitStrc@@@Z	sourcemap	sourcemap Items.cpp.map
-00629800	00629853	D2Common::ITEMS::Items::ITEM_GetItemsTxt_bQntWarning	Source/D2Common/Items/Items	?ITEM_GetItemsTxt_bQntWarning@Items@ITEMS@D2Common@@YG_NPAUD2UnitStrc@@@Z	sourcemap	sourcemap Items.cpp.map
+006297a0	006297f3	D2Common::ITEMS::Items::ITEM_GetItemsTxt_bDurWarning	Source/D2Common/Items/Items	?ITEM_GetItemsTxt_bDurWarning@Items@ITEMS@D2Common@@YGEPAUD2UnitStrc@@@Z	sourcemap	sourcemap Items.cpp.map
+00629800	00629853	D2Common::ITEMS::Items::ITEM_GetItemsTxt_bQntWarning	Source/D2Common/Items/Items	?ITEM_GetItemsTxt_bQntWarning@Items@ITEMS@D2Common@@YGEPAUD2UnitStrc@@@Z	sourcemap	sourcemap Items.cpp.map
 00629860	00629891	D2Common::ITEMS::Items::ITEM_GetItemsTxt_wStrBonus	Source/D2Common/Items/Items	?ITEM_GetItemsTxt_wStrBonus@Items@ITEMS@D2Common@@YGFPAUD2UnitStrc@@@Z	sourcemap	sourcemap Items.cpp.map
 006298a0	006298d1	D2Common::ITEMS::Items::ITEM_GetItemsTxt_wDexBonus	Source/D2Common/Items/Items	?ITEM_GetItemsTxt_wDexBonus@Items@ITEMS@D2Common@@YGFPAUD2UnitStrc@@@Z	sourcemap	sourcemap Items.cpp.map
 006298e0	006298ff	D2Common::ITEMS::Items::TXT_Items_GetHavInv	Source/D2Common/Items/Items	?TXT_Items_GetHavInv@Items@ITEMS@D2Common@@YGHI@Z	sourcemap	sourcemap Items.cpp.map

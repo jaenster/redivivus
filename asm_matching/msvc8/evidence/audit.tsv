@@ -7640,6 +7640,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0053a6f0	0053a767	D2Game::GAME::Clients::UnusedUpdateFunctionForUnits	Source/D2Game/Game/Clients	sourcemap	50	50	0	0.980	MATCH	1 refs unverified	119	0
 0053a770	0053a819	D2Game::GAME::Level::GAME_SendRemoveObjectsForAdjacentRooms	Source/D2Game/Game/Level	sourcemap	69	69	0	0.986	MATCH	1 refs unverified	169	0
 0053a820	0053a874	D2Game::GAME::Clients::FreePendingDrlgDeletes	Source/D2Game/Game/Clients	sourcemap	34	34	0	1.000	MATCH		84	0
+0053a880	0053a8ab	D2Game::GAME::Level::LEVEL_RescheduleRoomMonsterThink	Source/D2Game/Game/Level	sourcemap	17	17	0	1.000	MATCH		43	0
 0053a8b0	0053a8db	D2Game::GAME::Level::LEVEL_RemoveRoomMonsterTimers	Source/D2Game/Game/Level	exact	17	17	0	1.000	MATCH		43	0
 0053a8e0	0053a9a2	D2Game::GAME::Level::CLIENT_RevealRoomAndSendUnits	Source/D2Game/Game/Level	sourcemap	74	74	0	0.986	MATCH	1 refs unverified	194	0
 0053a9b0	0053aa63	D2Game::GAME::Level::RoomClearForClientAndHideMap	Source/D2Game/Game/Level	sourcemap	67	67	0	0.985	MATCH	1 refs unverified	176	0
