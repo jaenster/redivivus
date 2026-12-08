@@ -4,69 +4,69 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9149 = &AllocObjectControl; }
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9150 = &FreeObjectControl; }
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9151 = &GetObjectLevelRng; }
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9152 = &GetObjectControlSeed; }
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9153 = &GetShrinesRng; }
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9154 = &IncrementObjectTypeCount; }
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9155 = &Send_0x26_Chat; }
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9156 = &SendDebugMessageToEveryone; }
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9157 = &Debug; }
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9158 = &AllocObjectControlSub0x1110; }
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9159 = &Objects_InitFn17_Waypoint; }
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9160 = &OBJECTRGN_CheckPoints2Capacity; }
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9161 = &OBJECTRGN_CheckDensityThreshold; }
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9162 = &OBJECTRGN_CheckPointsCapacity; }
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9163 = &OBJECT_IncrementLevelSpawnCount; }
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9164 = &OBJECTRGN_IsPositionClearOfPoints2; }
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9165 = &AddPointsToLevelRngPoints2; }
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9166 = &OBJECTRGN_IsPositionClearOfPoints1; }
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9167 = &AddPointsToLevelRngPoints1; }
-namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9168 = &OBJECTRGN_GetTrapMonsterClassId; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9150 = &AllocObjectControl; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9151 = &FreeObjectControl; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9152 = &GetObjectLevelRng; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9153 = &GetObjectControlSeed; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9154 = &GetShrinesRng; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9155 = &IncrementObjectTypeCount; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9156 = &Send_0x26_Chat; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9157 = &SendDebugMessageToEveryone; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9158 = &Debug; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9159 = &AllocObjectControlSub0x1110; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9160 = &Objects_InitFn17_Waypoint; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9161 = &OBJECTRGN_CheckPoints2Capacity; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9162 = &OBJECTRGN_CheckDensityThreshold; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9163 = &OBJECTRGN_CheckPointsCapacity; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9164 = &OBJECT_IncrementLevelSpawnCount; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9165 = &OBJECTRGN_IsPositionClearOfPoints2; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9166 = &AddPointsToLevelRngPoints2; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9167 = &OBJECTRGN_IsPositionClearOfPoints1; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9168 = &AddPointsToLevelRngPoints1; }
+namespace D2Game::Objects::ObjectsRgn { constexpr auto d2lua_ov_9169 = &OBJECTRGN_GetTrapMonsterClassId; }
 
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.AllocObjectControl", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9149, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.FreeObjectControl", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9150, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.GetObjectLevelRng", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9151, "ppn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.GetObjectControlSeed", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9152, "ppp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.GetShrinesRng", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9153, "pp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.IncrementObjectTypeCount", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9154, "vpn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.Send_0x26_Chat", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9155, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.SendDebugMessageToEveryone", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9156, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.Debug", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9157, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.AllocObjectControlSub0x1110", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9158, "vpwp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.Objects_InitFn17_Waypoint", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9159, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.OBJECTRGN_CheckPoints2Capacity", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9160, "bpn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.OBJECTRGN_CheckDensityThreshold", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9161, "npn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.OBJECTRGN_CheckPointsCapacity", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9162, "bpn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.OBJECT_IncrementLevelSpawnCount", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9163, "vpn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.OBJECTRGN_IsPositionClearOfPoints2", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9164, "bpnnn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.AddPointsToLevelRngPoints2", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9165, "vpnnn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.OBJECTRGN_IsPositionClearOfPoints1", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9166, "bpnnn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.AddPointsToLevelRngPoints1", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9167, "vpnnn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.OBJECTRGN_GetTrapMonsterClassId", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9168, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.AllocObjectControl", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9150, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.FreeObjectControl", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9151, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.GetObjectLevelRng", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9152, "ppn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.GetObjectControlSeed", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9153, "ppp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.GetShrinesRng", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9154, "pp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.IncrementObjectTypeCount", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9155, "vpn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.Send_0x26_Chat", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9156, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.SendDebugMessageToEveryone", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9157, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.Debug", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9158, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.AllocObjectControlSub0x1110", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9159, "vpwp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.Objects_InitFn17_Waypoint", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9160, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.OBJECTRGN_CheckPoints2Capacity", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9161, "bpn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.OBJECTRGN_CheckDensityThreshold", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9162, "npn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.OBJECTRGN_CheckPointsCapacity", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9163, "bpn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.OBJECT_IncrementLevelSpawnCount", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9164, "vpn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.OBJECTRGN_IsPositionClearOfPoints2", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9165, "bpnnn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.AddPointsToLevelRngPoints2", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9166, "vpnnn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.OBJECTRGN_IsPositionClearOfPoints1", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9167, "bpnnn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.AddPointsToLevelRngPoints1", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9168, "vpnnn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsRgn.OBJECTRGN_GetTrapMonsterClassId", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9169, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(9149, "D2Game.Objects.ObjectsRgn.AllocObjectControl", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9149, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(9150, "D2Game.Objects.ObjectsRgn.FreeObjectControl", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9150, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(9151, "D2Game.Objects.ObjectsRgn.GetObjectLevelRng", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9151, 2, "ppn", "D2ObjectRngStrc|SGAMEDATA"),
-    D2LUA_OV(9152, "D2Game.Objects.ObjectsRgn.GetObjectControlSeed", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9152, 2, "ppp", "D2SeedStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(9153, "D2Game.Objects.ObjectsRgn.GetShrinesRng", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9153, 2, "pp", "D2ObjectRngShrines|SGAMEDATA"),
-    D2LUA_OV(9154, "D2Game.Objects.ObjectsRgn.IncrementObjectTypeCount", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9154, 2, "vpn", "SGAMEDATA"),
-    D2LUA_OV(9155, "D2Game.Objects.ObjectsRgn.Send_0x26_Chat", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9155, 2, "vpp", "D2ClientStrc|char"),
-    D2LUA_OV(9156, "D2Game.Objects.ObjectsRgn.SendDebugMessageToEveryone", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9156, 2, "vpp", "SGAMEDATA|char"),
-    D2LUA_OV(9157, "D2Game.Objects.ObjectsRgn.Debug", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9157, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(9158, "D2Game.Objects.ObjectsRgn.AllocObjectControlSub0x1110", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9158, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(9159, "D2Game.Objects.ObjectsRgn.Objects_InitFn17_Waypoint", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9159, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(9160, "D2Game.Objects.ObjectsRgn.OBJECTRGN_CheckPoints2Capacity", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9160, 2, "bpn", "SGAMEDATA"),
-    D2LUA_OV(9161, "D2Game.Objects.ObjectsRgn.OBJECTRGN_CheckDensityThreshold", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9161, 2, "npn", "SGAMEDATA"),
-    D2LUA_OV(9162, "D2Game.Objects.ObjectsRgn.OBJECTRGN_CheckPointsCapacity", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9162, 2, "bpn", "SGAMEDATA"),
-    D2LUA_OV(9163, "D2Game.Objects.ObjectsRgn.OBJECT_IncrementLevelSpawnCount", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9163, 2, "vpn", "SGAMEDATA"),
-    D2LUA_OV(9164, "D2Game.Objects.ObjectsRgn.OBJECTRGN_IsPositionClearOfPoints2", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9164, 2, "bpnnn", "SGAMEDATA"),
-    D2LUA_OV(9165, "D2Game.Objects.ObjectsRgn.AddPointsToLevelRngPoints2", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9165, 2, "vpnnn", "SGAMEDATA"),
-    D2LUA_OV(9166, "D2Game.Objects.ObjectsRgn.OBJECTRGN_IsPositionClearOfPoints1", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9166, 2, "bpnnn", "SGAMEDATA"),
-    D2LUA_OV(9167, "D2Game.Objects.ObjectsRgn.AddPointsToLevelRngPoints1", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9167, 2, "vpnnn", "SGAMEDATA"),
-    D2LUA_OV(9168, "D2Game.Objects.ObjectsRgn.OBJECTRGN_GetTrapMonsterClassId", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9168, 2, "np", "D2ObjectModeArg"),
+    D2LUA_OV(9150, "D2Game.Objects.ObjectsRgn.AllocObjectControl", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9150, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(9151, "D2Game.Objects.ObjectsRgn.FreeObjectControl", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9151, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(9152, "D2Game.Objects.ObjectsRgn.GetObjectLevelRng", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9152, 2, "ppn", "D2ObjectRngStrc|SGAMEDATA"),
+    D2LUA_OV(9153, "D2Game.Objects.ObjectsRgn.GetObjectControlSeed", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9153, 2, "ppp", "D2SeedStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(9154, "D2Game.Objects.ObjectsRgn.GetShrinesRng", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9154, 2, "pp", "D2ObjectRngShrines|SGAMEDATA"),
+    D2LUA_OV(9155, "D2Game.Objects.ObjectsRgn.IncrementObjectTypeCount", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9155, 2, "vpn", "SGAMEDATA"),
+    D2LUA_OV(9156, "D2Game.Objects.ObjectsRgn.Send_0x26_Chat", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9156, 2, "vpp", "D2ClientStrc|char"),
+    D2LUA_OV(9157, "D2Game.Objects.ObjectsRgn.SendDebugMessageToEveryone", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9157, 2, "vpp", "SGAMEDATA|char"),
+    D2LUA_OV(9158, "D2Game.Objects.ObjectsRgn.Debug", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9158, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(9159, "D2Game.Objects.ObjectsRgn.AllocObjectControlSub0x1110", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9159, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(9160, "D2Game.Objects.ObjectsRgn.Objects_InitFn17_Waypoint", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9160, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(9161, "D2Game.Objects.ObjectsRgn.OBJECTRGN_CheckPoints2Capacity", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9161, 2, "bpn", "SGAMEDATA"),
+    D2LUA_OV(9162, "D2Game.Objects.ObjectsRgn.OBJECTRGN_CheckDensityThreshold", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9162, 2, "npn", "SGAMEDATA"),
+    D2LUA_OV(9163, "D2Game.Objects.ObjectsRgn.OBJECTRGN_CheckPointsCapacity", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9163, 2, "bpn", "SGAMEDATA"),
+    D2LUA_OV(9164, "D2Game.Objects.ObjectsRgn.OBJECT_IncrementLevelSpawnCount", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9164, 2, "vpn", "SGAMEDATA"),
+    D2LUA_OV(9165, "D2Game.Objects.ObjectsRgn.OBJECTRGN_IsPositionClearOfPoints2", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9165, 2, "bpnnn", "SGAMEDATA"),
+    D2LUA_OV(9166, "D2Game.Objects.ObjectsRgn.AddPointsToLevelRngPoints2", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9166, 2, "vpnnn", "SGAMEDATA"),
+    D2LUA_OV(9167, "D2Game.Objects.ObjectsRgn.OBJECTRGN_IsPositionClearOfPoints1", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9167, 2, "bpnnn", "SGAMEDATA"),
+    D2LUA_OV(9168, "D2Game.Objects.ObjectsRgn.AddPointsToLevelRngPoints1", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9168, 2, "vpnnn", "SGAMEDATA"),
+    D2LUA_OV(9169, "D2Game.Objects.ObjectsRgn.OBJECTRGN_GetTrapMonsterClassId", ::D2Game::Objects::ObjectsRgn::d2lua_ov_9169, 2, "np", "D2ObjectModeArg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Objects_ObjectsRgn = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,45 +4,45 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9211 = &PLAYERINTRO_GetNPCBitIndex; }
-namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9212 = &PLAYER_SetSpokenWithNPC; }
-namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9213 = &PLAYER_CheckIfSpokenWithNPC; }
-namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9214 = &INTRONPC_SetSpokenWithNPC_Intro2; }
-namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9215 = &INTRONPC_CheckIfSpokenWithNPC_Intro2; }
-namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9216 = &PLAYER_UnsetSpokenWithNPC_Intro2; }
-namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9217 = &PLAYERINTRO_CopyIntroToBuffer; }
-namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9218 = &PLAYERINTRO_CopyIntro2ToBuffer; }
-namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9219 = &PLAYERINTRO_CopyIntroData8Bytes; }
-namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9220 = &PLAYERINTRO_CopyIntroDataIndirect; }
-namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9221 = &STRUCT_AllocPlayerInteractedNPC; }
-namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9222 = &PLAYERDATA_FreeInteractedNPCs; }
+namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9212 = &PLAYERINTRO_GetNPCBitIndex; }
+namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9213 = &PLAYER_SetSpokenWithNPC; }
+namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9214 = &PLAYER_CheckIfSpokenWithNPC; }
+namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9215 = &INTRONPC_SetSpokenWithNPC_Intro2; }
+namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9216 = &INTRONPC_CheckIfSpokenWithNPC_Intro2; }
+namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9217 = &PLAYER_UnsetSpokenWithNPC_Intro2; }
+namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9218 = &PLAYERINTRO_CopyIntroToBuffer; }
+namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9219 = &PLAYERINTRO_CopyIntro2ToBuffer; }
+namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9220 = &PLAYERINTRO_CopyIntroData8Bytes; }
+namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9221 = &PLAYERINTRO_CopyIntroDataIndirect; }
+namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9222 = &STRUCT_AllocPlayerInteractedNPC; }
+namespace D2Game::PLAYER::PlayerIntro { constexpr auto d2lua_ov_9223 = &PLAYERDATA_FreeInteractedNPCs; }
 
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.PLAYERINTRO_GetNPCBitIndex", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9211, "nn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.PLAYER_SetSpokenWithNPC", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9212, "vwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.PLAYER_CheckIfSpokenWithNPC", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9213, "nwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.INTRONPC_SetSpokenWithNPC_Intro2", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9214, "vpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.INTRONPC_CheckIfSpokenWithNPC_Intro2", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9215, "npn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.PLAYER_UnsetSpokenWithNPC_Intro2", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9216, "vpwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.PLAYERINTRO_CopyIntroToBuffer", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9217, "vpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.PLAYERINTRO_CopyIntro2ToBuffer", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9218, "vpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.PLAYERINTRO_CopyIntroData8Bytes", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9219, "vpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.PLAYERINTRO_CopyIntroDataIndirect", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9220, "vpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.STRUCT_AllocPlayerInteractedNPC", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9221, "pp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.PLAYERDATA_FreeInteractedNPCs", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9222, "vpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.PLAYERINTRO_GetNPCBitIndex", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9212, "nn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.PLAYER_SetSpokenWithNPC", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9213, "vwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.PLAYER_CheckIfSpokenWithNPC", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9214, "nwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.INTRONPC_SetSpokenWithNPC_Intro2", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9215, "vpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.INTRONPC_CheckIfSpokenWithNPC_Intro2", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9216, "npn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.PLAYER_UnsetSpokenWithNPC_Intro2", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9217, "vpwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.PLAYERINTRO_CopyIntroToBuffer", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9218, "vpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.PLAYERINTRO_CopyIntro2ToBuffer", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9219, "vpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.PLAYERINTRO_CopyIntroData8Bytes", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9220, "vpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.PLAYERINTRO_CopyIntroDataIndirect", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9221, "vpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.STRUCT_AllocPlayerInteractedNPC", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9222, "pp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerIntro.PLAYERDATA_FreeInteractedNPCs", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9223, "vpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(9211, "D2Game.PLAYER.PlayerIntro.PLAYERINTRO_GetNPCBitIndex", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9211, 2, "nn", ""),
-    D2LUA_OV(9212, "D2Game.PLAYER.PlayerIntro.PLAYER_SetSpokenWithNPC", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9212, 2, "vwpn", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(9213, "D2Game.PLAYER.PlayerIntro.PLAYER_CheckIfSpokenWithNPC", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9213, 2, "nwpn", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(9214, "D2Game.PLAYER.PlayerIntro.INTRONPC_SetSpokenWithNPC_Intro2", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9214, 2, "vpn", "D2UnitDataPlayerInteractedNPCStrc"),
-    D2LUA_OV(9215, "D2Game.PLAYER.PlayerIntro.INTRONPC_CheckIfSpokenWithNPC_Intro2", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9215, 2, "npn", "D2UnitDataPlayerInteractedNPCStrc"),
-    D2LUA_OV(9216, "D2Game.PLAYER.PlayerIntro.PLAYER_UnsetSpokenWithNPC_Intro2", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9216, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9217, "D2Game.PLAYER.PlayerIntro.PLAYERINTRO_CopyIntroToBuffer", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9217, 2, "vpp", "D2UnitDataPlayerInteractedNPCStrc|char"),
-    D2LUA_OV(9218, "D2Game.PLAYER.PlayerIntro.PLAYERINTRO_CopyIntro2ToBuffer", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9218, 2, "vpp", "D2UnitDataPlayerInteractedNPCStrc|uint8_t"),
-    D2LUA_OV(9219, "D2Game.PLAYER.PlayerIntro.PLAYERINTRO_CopyIntroData8Bytes", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9219, 2, "vpp", "D2UnitDataPlayerInteractedNPCStrc|uint32_t"),
-    D2LUA_OV(9220, "D2Game.PLAYER.PlayerIntro.PLAYERINTRO_CopyIntroDataIndirect", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9220, 2, "vpp", "D2UnitDataPlayerInteractedNPCStrc|uint32_t"),
-    D2LUA_OV(9221, "D2Game.PLAYER.PlayerIntro.STRUCT_AllocPlayerInteractedNPC", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9221, 2, "pp", "D2UnitDataPlayerInteractedNPCStrc|SGAMEDATA"),
-    D2LUA_OV(9222, "D2Game.PLAYER.PlayerIntro.PLAYERDATA_FreeInteractedNPCs", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9222, 2, "vpp", "SGAMEDATA|D2UnitDataPlayerInteractedNPCStrc"),
+    D2LUA_OV(9212, "D2Game.PLAYER.PlayerIntro.PLAYERINTRO_GetNPCBitIndex", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9212, 2, "nn", ""),
+    D2LUA_OV(9213, "D2Game.PLAYER.PlayerIntro.PLAYER_SetSpokenWithNPC", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9213, 2, "vwpn", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(9214, "D2Game.PLAYER.PlayerIntro.PLAYER_CheckIfSpokenWithNPC", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9214, 2, "nwpn", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(9215, "D2Game.PLAYER.PlayerIntro.INTRONPC_SetSpokenWithNPC_Intro2", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9215, 2, "vpn", "D2UnitDataPlayerInteractedNPCStrc"),
+    D2LUA_OV(9216, "D2Game.PLAYER.PlayerIntro.INTRONPC_CheckIfSpokenWithNPC_Intro2", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9216, 2, "npn", "D2UnitDataPlayerInteractedNPCStrc"),
+    D2LUA_OV(9217, "D2Game.PLAYER.PlayerIntro.PLAYER_UnsetSpokenWithNPC_Intro2", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9217, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9218, "D2Game.PLAYER.PlayerIntro.PLAYERINTRO_CopyIntroToBuffer", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9218, 2, "vpp", "D2UnitDataPlayerInteractedNPCStrc|char"),
+    D2LUA_OV(9219, "D2Game.PLAYER.PlayerIntro.PLAYERINTRO_CopyIntro2ToBuffer", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9219, 2, "vpp", "D2UnitDataPlayerInteractedNPCStrc|uint8_t"),
+    D2LUA_OV(9220, "D2Game.PLAYER.PlayerIntro.PLAYERINTRO_CopyIntroData8Bytes", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9220, 2, "vpp", "D2UnitDataPlayerInteractedNPCStrc|uint32_t"),
+    D2LUA_OV(9221, "D2Game.PLAYER.PlayerIntro.PLAYERINTRO_CopyIntroDataIndirect", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9221, 2, "vpp", "D2UnitDataPlayerInteractedNPCStrc|uint32_t"),
+    D2LUA_OV(9222, "D2Game.PLAYER.PlayerIntro.STRUCT_AllocPlayerInteractedNPC", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9222, 2, "pp", "D2UnitDataPlayerInteractedNPCStrc|SGAMEDATA"),
+    D2LUA_OV(9223, "D2Game.PLAYER.PlayerIntro.PLAYERDATA_FreeInteractedNPCs", ::D2Game::PLAYER::PlayerIntro::d2lua_ov_9223, 2, "vpp", "SGAMEDATA|D2UnitDataPlayerInteractedNPCStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Player_PlayerIntro = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

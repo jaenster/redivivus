@@ -8961,6 +8961,7 @@ export interface NS_D2Game_ITEMS_ItemMode<T extends Tier> {
 export interface NS_D2Game_ITEMS_Items<T extends Tier> {
     readonly "Drop": NS_D2Game_ITEMS_Items_Drop<T>;
     readonly "MISSILES_RemoveAll": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "Unreferenced_0059f820": EngineFunction<(this: void, pObject: P<T, "D2Unref0059f820Strc"> | undefined) => void>;
 }
 export interface NS_D2Game_ITEMS_Items_Drop<T extends Tier> {
     readonly "AlreadyHoldingItem": EngineFunction<(this: void, punit: U<T> | undefined, pItem: U<T> | undefined, pInventory: P<T, "D2InventoryStrc"> | undefined) => number>;
