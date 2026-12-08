@@ -62,7 +62,6 @@ void __fastcall CRT_LocalTime_Thunk(uint8_t * pLocalTime, uint32_t * pTime);
 // six loose dwords with invented names. No callers, so the rename is local.
 int __stdcall SYSTEM_GetCurrentProcessThreadCount();
 bool __stdcall InternalCheckCorp();
-char * ILT_strrchr(char * _Str, int32_t _Ch);
 LPCRITICAL_SECTION __stdcall SYSTEM_EnterCriticalSection(LPCRITICAL_SECTION lpCriticalSection);
 void __stdcall LeaveCriticalSection_System();
 void __stdcall SetCurrentThreadId();
