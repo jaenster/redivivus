@@ -1512,47 +1512,7 @@
       ]
     },
     {
-      "name": "__GSHandlerCheck_EH_6ca286",
-      "address": "006ca286",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006ca286"
-        }
-      ],
-      "namespace": "D2CMP::SRC::CelCmp",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6ca286",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "506d22cc",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
-    },
-    {
-      "name": "StaticInit_gCelCmpCacheHandler",
+      "name": "`dynamic initializer for 'gCelCmpCacheHandler'`",
       "address": "006cafc0",
       "lines": [
         {
@@ -1560,16 +1520,10 @@
           "address": "006cafc0"
         }
       ],
-      "namespace": "D2CMP::SRC::CelCmp",
-      "calledFunctions": [
-        "StaticInit_gCelCmpCacheHandler",
-        "Constructor",
-        "atexit"
-      ],
-      "dh": "f4d779bf"
+      "namespace": "D2CMP::SRC::CelCmp"
     },
     {
-      "name": "StaticFini_gCelCmpCacheHandler",
+      "name": "`dynamic atexit destructor for 'gCelCmpCacheHandler'`",
       "address": "006cb4c0",
       "lines": [
         {
@@ -1577,12 +1531,7 @@
           "address": "006cb4c0"
         }
       ],
-      "namespace": "D2CMP::SRC::CelCmp",
-      "calledFunctions": [
-        "StaticFini_gCelCmpCacheHandler",
-        "Destructor"
-      ],
-      "dh": "8407f9a8"
+      "namespace": "D2CMP::SRC::CelCmp"
     }
   ]
 }

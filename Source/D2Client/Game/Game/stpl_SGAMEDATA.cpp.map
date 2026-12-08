@@ -408,7 +408,7 @@
       ]
     },
     {
-      "name": "Destructor",
+      "name": "~TSHashTable<>",
       "address": "00450210",
       "lines": [
         {
@@ -803,7 +803,7 @@
       "dh": "7afee936"
     },
     {
-      "name": "Constructor",
+      "name": "TSHashTable<>",
       "address": "004506b0",
       "lines": [
         {
@@ -826,7 +826,7 @@
       "dh": "78bc022f"
     },
     {
-      "name": "Destructor",
+      "name": "~TSHashTableReuse<>",
       "address": "00450760",
       "lines": [
         {
@@ -957,6 +957,39 @@
         "TSHashTable<SGAMEDATA, HASHKEY_NONE>"
       ],
       "dh": "0b154dd7"
+    },
+    {
+      "name": "_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0",
+      "address": "006ca010",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca010"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$1",
+      "address": "006ca01b",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca01b"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ",
+      "address": "006ca026",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca026"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }

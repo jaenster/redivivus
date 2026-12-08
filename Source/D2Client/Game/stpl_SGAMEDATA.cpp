@@ -459,45 +459,18 @@ template<> TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* TSExplicitList<TSHashOb
 
 // JMP thunk
 template<> void TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::Unreferenced_00451160() {
-    this->Destructor();
+    this->~TSHashTableReuse();
 }
 
-template<> TSExportTableSimple<::SGAMEDATA, HSGAMEDATA__*, 0>* TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::Constructor() {
-    this->TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>::Constructor();
-    this->nSequence = ~(uint32_t)(uintptr_t)this & 0xfffffff;
-    this->pVtable = (TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Vtable*)(void*)TSExportTableSimple<::SGAMEDATA, HSGAMEDATA__*, 0>::vftable;
-    this->bWrapped = 0;
-    return this;
-}
+template TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::TSExportTableSimple();
 
 // @blizzard TSExportTableSimple<SGAMEDATA,HSGAMEDATA__*,0> scalar deleting destructor (STORM.H)
-// 1.14d mac: 00072b0c TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::ScalarDeletingDestructor
-template<> TSExportTableSimple<::SGAMEDATA, HSGAMEDATA__*, 0>* __thiscall TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::ScalarDeletingDestructor(TSExportTableSimple<::SGAMEDATA, HSGAMEDATA__*, 0>* pThis, uint32_t dwFlags) {
-    pThis->Destructor();
-    if (dwFlags & 1 && pThis) {
-      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
-    }
+template TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::~TSExportTableSync();
 
-    return pThis;
-}
-
-template<> void TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::Destructor() {
-    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&this->tSync.m_critsect);
-    this->TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>::Destructor();
-}
-
-template<> TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::Constructor() {
-    this->TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>::Constructor();
-    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ this->nSequence = ~(uint32_t)(uintptr_t)this & 0xfffffff;
-    this->bWrapped = 0;
-    this->pVtable = (TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Vtable*)(void*)TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::vftable;
-    InitializeCriticalSection(&this->tSync.m_critsect);
-    return this;
-}
+template TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::TSExportTableSync();
 
 // Static data members
 
-template<> void * TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::vftable[4] = { (void*)&TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::InternalDelete, (void*)&TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::InternalNew, (void*)&TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::ScalarDeletingDestructor, (void*)&TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::Destroy };
 
 
 #if !defined(_WIN32) && D2_OS_MAC

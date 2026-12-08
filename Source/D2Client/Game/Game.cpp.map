@@ -4256,45 +4256,6 @@
           "ECX:4"
         ]
       ]
-    },
-    {
-      "name": "__GSHandlerCheck_EH_6ca026",
-      "address": "006ca026",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006ca026"
-        }
-      ],
-      "namespace": "D2Client::GAME::Game",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6ca026"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "643fcb5d",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
     }
   ]
 }

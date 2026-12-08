@@ -333,7 +333,7 @@
       "dh": "c32ad462"
     },
     {
-      "name": "QSERVER_InitGlobalGameState",
+      "name": "`dynamic initializer for 'gQServerGameState'`",
       "address": "006ca9c0",
       "lines": [
         {
@@ -341,16 +341,10 @@
           "address": "006ca9c0"
         }
       ],
-      "namespace": "D2Client::ClientModeInGame",
-      "calledFunctions": [
-        "QSERVER_InitGlobalGameState",
-        "Constructor",
-        "atexit"
-      ],
-      "dh": "7103fd0f"
+      "namespace": ""
     },
     {
-      "name": "QSERVER_DestroyGlobalGameState",
+      "name": "`dynamic atexit destructor for 'gQServerGameState'`",
       "address": "006cb3e0",
       "lines": [
         {
@@ -358,12 +352,7 @@
           "address": "006cb3e0"
         }
       ],
-      "namespace": "D2Client::ClientModeInGame",
-      "calledFunctions": [
-        "QSERVER_DestroyGlobalGameState",
-        "Destructor"
-      ],
-      "dh": "fa5130aa"
+      "namespace": ""
     }
   ]
 }

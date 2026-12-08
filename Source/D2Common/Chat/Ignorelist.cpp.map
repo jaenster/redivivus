@@ -1379,7 +1379,7 @@
       ]
     },
     {
-      "name": "Destructor",
+      "name": "~TSHashTable<>",
       "address": "0060fd90",
       "lines": [
         {
@@ -1754,7 +1754,7 @@
       ]
     },
     {
-      "name": "Constructor",
+      "name": "TSHashTable<>",
       "address": "006104a0",
       "lines": [
         {
@@ -1776,7 +1776,7 @@
       "dh": "d02bb489"
     },
     {
-      "name": "Destructor",
+      "name": "~TSHashTable<>",
       "address": "00610550",
       "lines": [
         {
@@ -2123,7 +2123,7 @@
       ]
     },
     {
-      "name": "Constructor",
+      "name": "TSHashTable<>",
       "address": "00610b30",
       "lines": [
         {
@@ -3099,6 +3099,72 @@
         }
       ],
       "namespace": "TSHashObject<MappingEntryNode, HASHKEY_STRI>"
+    },
+    {
+      "name": "_unwindfunclet$??1?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAE@XZ$0",
+      "address": "006ca310",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca310"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??1?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAE@XZ$1",
+      "address": "006ca31b",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca31b"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??1?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAE@XZ",
+      "address": "006ca326",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca326"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??1?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAE@XZ$0",
+      "address": "006ca350",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca350"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??1?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAE@XZ$1",
+      "address": "006ca35b",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca35b"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??1?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAE@XZ",
+      "address": "006ca366",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca366"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }

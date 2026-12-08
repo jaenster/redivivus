@@ -1038,7 +1038,7 @@
       ]
     },
     {
-      "name": "Constructor",
+      "name": "TSHashTableReuse<>",
       "address": "00451100",
       "lines": [
         {
@@ -1072,7 +1072,7 @@
       ]
     },
     {
-      "name": "Constructor",
+      "name": "TSExportTableSimple<>",
       "address": "00451170",
       "lines": [
         {
@@ -1121,7 +1121,7 @@
       ]
     },
     {
-      "name": "Destructor",
+      "name": "~TSExportTableSync<>",
       "address": "004511d0",
       "lines": [
         {
@@ -1139,7 +1139,7 @@
       "dh": "3b5c68d2"
     },
     {
-      "name": "Constructor",
+      "name": "TSExportTableSync<>",
       "address": "004511f0",
       "lines": [
         {

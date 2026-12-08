@@ -33,30 +33,11 @@ namespace {
 using GameTable = TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>;
 
 // ---------------------------------------------------------------------------
-// The game table. Game.exe keeps it in a D2Client file-static, built by the C++ static
-// initialiser at 006ca9c0 (QSERVER_InitGlobalGameState); the server owns its own and
-// builds it the same way.
+// The game table. Game.exe keeps it in a D2Client file-static that the compiler's dynamic
+// initializer (006ca9c0) builds and its atexit destructor tears down; the server owns its own,
+// a real object built and destroyed the same way.
 // ---------------------------------------------------------------------------
 GameTable gServerGameTable;
-bool gbServerGameTableBuilt = false;
-
-void BuildGameTable() {
-    gServerGameTable.TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>::Constructor();
-    gServerGameTable.nSequence = ~(uint32_t)(uintptr_t)&gServerGameTable & 0xfffffff;
-    gServerGameTable.bWrapped = 0;
-    gServerGameTable.pVtable = (TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Vtable *)(void *)GameTable::vftable;
-    InitializeCriticalSection(&gServerGameTable.tSync.m_critsect);
-    gbServerGameTableBuilt = true;
-}
-
-void DestroyGameTable() {
-    if (!gbServerGameTableBuilt) {
-        return;
-    }
-    DeleteCriticalSection(&gServerGameTable.tSync.m_critsect);
-    gServerGameTable.TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>::Destructor();
-    gbServerGameTableBuilt = false;
-}
 
 // The APPMODE_server row's run function. Like the client's, it loads the data first and
 // returns the next app mode: APPMODE_mode0, which ends ApplicationMain's loop.
@@ -77,7 +58,6 @@ int32_t __fastcall RunServerHost(D2IniConfigStrc * pIni) {
         D2Net::Game::Server::NET_SetPlayersCount(tListener.nConnectionsPerIp);
     }
     D2Net::Game::Server::NET_HACK_SetUseQServerHack(0);
-    BuildGameTable();
     static int sInitState = 1;      // any non-null value; the engine only tests it
     D2Game::GAME::Server::QSERVER_SetGlobalInstance(&gServerGameTable, &sInitState);
     D2Game::GAME::Server::QSERVER_InitializeServerState();
@@ -147,8 +127,8 @@ fnAppModeRun * (__fastcall ServerHost_Init)(HMODULE) {
     return &gpfnServerHostRun;
 }
 
+// The game table outlives the server loop; its destructor runs at exit.
 void __stdcall ServerHost_Shutdown() {
-    DestroyGameTable();
 }
 
 }  // namespace Redivivus::Server

@@ -63,6 +63,8 @@ static uint32_t gbQServerRunning = 0; D2_STATIC_GUARD(gbQServerRunning, "gbQServ
 static unsigned int gdwLastPacketActivityTick = {}; D2_STATIC_GUARD(gdwLastPacketActivityTick, "gdwLastPacketActivityTick");
 static uint32_t gnClientModeInitValue = 0; D2_STATIC_GUARD(gnClientModeInitValue, "gnClientModeInitValue");
 static unsigned int gdwQServerStartTime = {}; D2_STATIC_GUARD(gdwQServerStartTime, "gdwQServerStartTime");
+// The game table: a real object, built by the compiler's dynamic initializer (006ca9c0) and
+// destroyed by its atexit destructor (006cb3e0).
 static TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0> gQServerGameState; D2_STATIC_GUARD(gQServerGameState, "gQServerGameState");
 
 namespace D2Client::ClientModeInGame {
@@ -290,20 +292,6 @@ void StaticInit_gpszDiabloIICaptionCopy() {
 static LPCSTR gpszDiabloIICaptionCopy; D2_STATIC_GUARD_BSS(gpszDiabloIICaptionCopy, "D2Client::ClientModeInGame::StaticInit_gpszDiabloIICaptionCopy::gpszDiabloIICaptionCopy");
 
     gpszDiabloIICaptionCopy = gpszDiabloIICaption;
-}
-
-void __stdcall QSERVER_InitGlobalGameState() {
-    gQServerGameState.TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>::Constructor();
-    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ gQServerGameState.nSequence = ~(uint32_t)(uintptr_t)&gQServerGameState & 0xfffffff;
-    gQServerGameState.bWrapped = 0;
-    gQServerGameState.pVtable = (TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Vtable*)(void*)TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::vftable;
-    InitializeCriticalSection(&gQServerGameState.tSync.m_critsect);
-    atexit(QSERVER_DestroyGlobalGameState);
-}
-
-void QSERVER_DestroyGlobalGameState() {
-    DeleteCriticalSection(&gQServerGameState.tSync.m_critsect);
-    gQServerGameState.TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>::Destructor();
 }
 
 } // namespace D2Client::ClientModeInGame
