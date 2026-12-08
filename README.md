@@ -31,6 +31,7 @@ Battle.net is outside its scope.
 
 You need your own Diablo II: Lord of Destruction 1.14 installation; this repository holds no game data.
 Build steps per platform, and with the original compilers: [docs/building.md](docs/building.md).
+The test programs and how to run them: [docs/testing.md](docs/testing.md).
 Copy `d2.exe` next to `Game.exe` in your Diablo II folder and run `d2.exe -w`.
 
 It can still crash, rarely. A crash writes a report with a stack trace next to the executable

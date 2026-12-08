@@ -113,7 +113,8 @@ back. Without data it checks the API contract and says what it skipped.
 `redivivus_drlg_test` (Linux and macOS server builds) checks map generation on the engine's own
 tables, in the server library's process: for a few seeds it compares where the Barracks lands
 next to the Outer Cloister with the retail engine, and that rooms on both sides of the gate
-list each other as near rooms. Without the MPQs it says it skipped.
+list each other as near rooms. Without the MPQs it says it skipped. It and the engine tests run under CTest:
+[testing.md](testing.md).
 
 With data and a character it also runs three scenarios on POSIX, each a server process of its
 own (the test renames the character for every client, two characters per account):

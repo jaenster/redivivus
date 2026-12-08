@@ -159,10 +159,59 @@ if(D2_SERVER_LIB_SETUP)
     if(APPLE)
         target_link_options(redivivus_drlg_test PRIVATE "LINKER:-no_fixup_chains")
     endif()
+
+    # ---- the engine tests: doctest cases on the engine's own tables (test/engine) ----
+    file(GLOB _engine_test_sources CONFIGURE_DEPENDS LIST_DIRECTORIES false "${D2_SERVER_LIB_DIR}/test/engine/*.cpp")
+    add_executable(redivivus_engine_test EXCLUDE_FROM_ALL ${_engine_test_sources})
+    cmake_language(CALL ${D2_SERVER_LIB_SETUP} redivivus_engine_test)
+    target_include_directories(redivivus_engine_test PRIVATE "${CMAKE_SOURCE_DIR}" "${D2_SERVER_LIB_DIR}/include")
+    set_source_files_properties("${D2_SERVER_LIB_DIR}/test/engine/engine_test_main.cpp" PROPERTIES
+        COMPILE_DEFINITIONS DOCTEST_CONFIG_IMPLEMENT)
+    if(NOT WIN32)
+        # The C++ library and doctest ahead of the Win32 surface (test/engine/engine_test_prelude.h):
+        # the setup's forced d2_platform.h moves behind the prelude.
+        get_target_property(_engine_test_opts redivivus_engine_test COMPILE_OPTIONS)
+        list(FILTER _engine_test_opts EXCLUDE REGEX "d2_platform\\.h")
+        list(APPEND _engine_test_opts
+            "SHELL:-include ${D2_SERVER_LIB_DIR}/test/engine/engine_test_prelude.h"
+            "SHELL:-include ${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h")
+        set_property(TARGET redivivus_engine_test PROPERTY COMPILE_OPTIONS "${_engine_test_opts}")
+    endif()
+    target_link_libraries(redivivus_engine_test PRIVATE redivivus_server_a)
+    if(APPLE)
+        target_link_options(redivivus_engine_test PRIVATE "LINKER:-no_fixup_chains")
+    elseif(NOT WIN32)
+        target_link_libraries(redivivus_engine_test PRIVATE Threads::Threads)
+    endif()
     if(WIN32)
         target_link_options(redivivus_drlg_test PRIVATE -static -static-libgcc -static-libstdc++)
+        target_link_options(redivivus_engine_test PRIVATE -static -static-libgcc -static-libstdc++)
+    endif()
+    # Optional: libd2's item port, compared with this tree by the "libd2:" case. LIBD2_DIR is a
+    # built libd2 packages/item for this host (zig build: zig-out/include/d2item.h and
+    # zig-out/lib/libd2item.dylib or .so). The test loads the library at run time (the server
+    # library's link, -no_fixup_chains on macOS, cannot take a Zig dylib); without it the case is
+    # not compiled.
+    set(REDIVIVUS_LIBD2_DIR "$ENV{LIBD2_DIR}" CACHE PATH
+        "A built libd2 packages/item for the engine test's libd2 comparison (empty: left out)")
+    if(REDIVIVUS_LIBD2_DIR AND NOT WIN32)
+        find_library(REDIVIVUS_LIBD2_ITEM NAMES d2item
+            PATHS "${REDIVIVUS_LIBD2_DIR}/zig-out/lib" "${REDIVIVUS_LIBD2_DIR}/lib" NO_DEFAULT_PATH)
+        find_path(REDIVIVUS_LIBD2_INCLUDE d2item.h
+            PATHS "${REDIVIVUS_LIBD2_DIR}/zig-out/include" "${REDIVIVUS_LIBD2_DIR}/include" NO_DEFAULT_PATH)
+        if(REDIVIVUS_LIBD2_ITEM AND REDIVIVUS_LIBD2_INCLUDE)
+            target_compile_definitions(redivivus_engine_test PRIVATE REDIVIVUS_LIBD2_ITEM=1
+                "REDIVIVUS_LIBD2_ITEM_LIBRARY=\"${REDIVIVUS_LIBD2_ITEM}\"")
+            target_include_directories(redivivus_engine_test PRIVATE "${REDIVIVUS_LIBD2_INCLUDE}")
+            target_link_libraries(redivivus_engine_test PRIVATE ${CMAKE_DL_LIBS})
+            message(STATUS "Engine test: comparing with libd2 (${REDIVIVUS_LIBD2_ITEM})")
+        else()
+            message(STATUS "Engine test: no d2item library under ${REDIVIVUS_LIBD2_DIR}; the libd2 case is left out")
+        endif()
     endif()
     include("${CMAKE_SOURCE_DIR}/cmake/tests.cmake")
+    d2_add_test(redivivus_engine_test redivivus_engine_test
+        ENV "RD_ITEMROLL_GOLDEN=${D2_SERVER_LIB_DIR}/test/engine/itemroll.golden")
     d2_add_test(redivivus_drlg_test redivivus_drlg_test)
 endif()
 if(WIN32)
