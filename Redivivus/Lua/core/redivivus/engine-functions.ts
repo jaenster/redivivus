@@ -8469,6 +8469,8 @@ export interface NS_D2Game_GAME_Level<T extends Tier> {
     readonly "InitDrlgAct": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nActNo: number) => void>;
     readonly "InitLevel": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eLevel: number, nMasks: number) => void>;
     readonly "LEVEL_CountRoomsInAct": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nAct: number) => number>;
+    /** Cannot be overridden: it is inlined (always_inline) at its call sites, so an override would miss them. */
+    readonly "LEVEL_RescheduleRoomMonsterThink": RefusedFunction;
     readonly "ProcessUnitUpdateFlags": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "RoomClearForClientAndHideMap": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, pClient: P<T, "D2ClientStrc"> | undefined) => void>;
     readonly "SendAdjacentRoomUpdates": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, pClient: P<T, "D2ClientStrc"> | undefined) => void>;
