@@ -1357,9 +1357,8 @@ void __fastcall MONSTER_SpawnBloodParticles(D2UnitStrc * pUnit, int nDefaultCoun
 
     D2MonStats2Txt* pMonStats2 = nullptr;
     if (pUnit) {
-      int nClassId = pUnit->nClassId;
-      if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-        int nMonStatsEx = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
+      if (pUnit->nClassId >= 0 && pUnit->nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+        int nMonStatsEx = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[pUnit->nClassId].MonStatsEx;
         pMonStats2 = nMonStatsEx >= 0 && nMonStatsEx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsEx : nullptr;
       }
     }
