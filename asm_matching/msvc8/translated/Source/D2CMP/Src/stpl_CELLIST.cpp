@@ -804,26 +804,10 @@ template<> void TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDestroy() {
 template<> TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Constructor() {
     this->TSHashTable<::CELLIST, HASHKEY_NONE>::Constructor();
     this->pVtable = (TSHashTable<::CELLIST, HASHKEY_NONE>::Vtable*)(void*)TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>::vftable;
-    TSExplicitList<::CELLIST, -572662307>* this_00 = &this->tReuseList;
-    this->tReuseList.m_terminator.m_next = 0;
-    TSLink<::CELLIST>* pTVar1 = &this->tReuseList.m_terminator;
-    pTVar1->m_prevlink = pTVar1;
-    this->tReuseList.m_terminator.m_next = ~(uintptr_t)pTVar1;
-    this_00->m_linkoffset = -0x22222223;
-    this->tChunkList.m_terminator.m_next = 0;
-    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pTVar2 = &this->tChunkList.m_terminator;
-    pTVar2->m_prevlink = pTVar2;
-    this->tChunkList.m_linkoffset = offsetof(CELLISTCHUNK, m_link);
-    this->tChunkList.m_terminator.m_next = ~(uintptr_t)pTVar2;
+    STPL_ConstructExplicitList(&this->tReuseList);
+    STPL_ConstructExplicitList(&this->tChunkList);
     this->nChunkSize = 0x10;
-    if (this_00->m_linkoffset != offsetof(::CELLIST, m_linktoslot)) {
-      this_00->UnlinkAll();
-      pTVar1 = &this->tReuseList.m_terminator;
-      pTVar1->m_prevlink = pTVar1;
-      this_00->m_linkoffset = offsetof(::CELLIST, m_linktoslot);
-      this->tReuseList.m_terminator.m_next = ~(uintptr_t)pTVar1;
-    }
-
+    STPL_ChangeLinkOffset(&this->tReuseList, offsetof(::CELLIST, m_linktoslot));
     return this;
 }
 
