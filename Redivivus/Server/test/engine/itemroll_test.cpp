@@ -274,14 +274,42 @@ bool IsRecipeBase(const char * szCode) {
     return false;
 }
 
-void RunTemplateCases(std::vector<std::string> & lines) {
+// One case of the matrix: the engine call it makes, the seeds it rolls from, and the key its
+// lines carry. BuildCases makes the list from the tables; itemroll.cases holds the same list as
+// text, which is what an outside run of the original engine reads (d2gs, D2GS_ITEM_DUMP), so the
+// two run the same items.
+struct ItemCase {
+    enum Kind { kTemplate, kInstance, kTreasureClass, kLiteral };
+    Kind eKind = kLiteral;
+    std::string sKey;
+    int32_t nClassId = 0;
+    int nQuality = 0;
+    int nLevel = 0;
+    uint32_t nInitSeed = 0;
+    uint32_t nModSeed = 0;
+    uint32_t nGameSeed = 0;
+    uint8_t nDifficulty = 0;
+    uint32_t nCtxFlags = 0;      // ctx: D2ItemGenContextStrc::nFlags
+    uint32_t nCtxItemFlags = 0;  // ctx: D2ItemGenContextStrc::neD2ItemFlag
+    uint16_t nTC = 0;
+    int nMagicFind = 0;
+    uint32_t nVictimSeed = 0;
+};
+
+int32_t ClassIdOf(const char * szCode) {
+    uint32_t nTag = 0x20202020;
+    memcpy(&nTag, szCode, strlen(szCode));
+    return D2Common::DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(nTag);
+}
+
+void BuildTemplateCases(std::vector<ItemCase> & cases) {
     uint32_t nCase = 0;
     for (const char * szCode : kCodes) {
-        uint32_t nTag = 0x20202020;
-        memcpy(&nTag, szCode, strlen(szCode));
-        const int32_t nClassId = D2Common::DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(nTag);
+        const int32_t nClassId = ClassIdOf(szCode);
         if (nClassId < 0) {
-            lines.push_back(std::string("tpl ") + szCode + " unknown");
+            ItemCase c;
+            c.sKey = std::string("tpl ") + szCode + " unknown";
+            cases.push_back(c);
             continue;
         }
         for (int nQuality = QUALITY_LOW; nQuality <= QUALITY_CRAFTED; nQuality++) {
@@ -293,16 +321,18 @@ void RunTemplateCases(std::vector<std::string> & lines) {
                     continue;
                 }
                 for (uint32_t nSeed : kSeeds) {
-                    const uint32_t nInit = MixSeed(nSeed, ++nCase);
-                    const uint32_t nMod = MixSeed(nInit, 0x51ed270b);
-                    ResetGameRolls(nInit ^ nMod, 0);
+                    ItemCase c;
+                    c.eKind = ItemCase::kTemplate;
+                    c.nClassId = nClassId;
+                    c.nQuality = nQuality;
+                    c.nLevel = nLevel;
+                    c.nInitSeed = MixSeed(nSeed, ++nCase);
+                    c.nModSeed = MixSeed(c.nInitSeed, 0x51ed270b);
+                    c.nGameSeed = c.nInitSeed ^ c.nModSeed;
                     char szKey[96];
                     snprintf(szKey, sizeof(szKey), "tpl %s q%d l%d s%08x", szCode, nQuality, nLevel, (unsigned)nSeed);
-                    Trace(szKey);
-                    D2UnitStrc * pItem = Drop::ITEM_CreateFromTemplate(nullptr, nClassId, gEngine.pGame, 0,
-                        (eD2ItemQuality)nQuality, FALSE, FALSE, nLevel, 1, (int32_t)nInit, (int32_t)nMod);
-                    lines.push_back(ItemLine(szKey, pItem));
-                    FreeItem(pItem);
+                    c.sKey = szKey;
+                    cases.push_back(c);
                 }
             }
         }
@@ -311,40 +341,27 @@ void RunTemplateCases(std::vector<std::string> & lines) {
 
 // The drop context the treasure class path fills (ITEMGEN_CreateItemFromClassIdAndQuality),
 // with the flags it can carry: forced ethereal, sockets asked for, per difficulty.
-void RunInstanceCases(std::vector<std::string> & lines) {
+void BuildInstanceCases(std::vector<ItemCase> & cases) {
     const char * const kGear[] = { "lsd", "7cr", "lbw", "aar", "uar", "uap", "pa1", "ci0", "6lw", "9gw" };
     uint32_t nCase = 0;
     for (const char * szCode : kGear) {
-        uint32_t nTag = 0x20202020;
-        memcpy(&nTag, szCode, strlen(szCode));
-        const int32_t nClassId = D2Common::DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(nTag);
+        const int32_t nClassId = ClassIdOf(szCode);
         for (uint8_t nDifficulty = 0; nDifficulty < 3; nDifficulty++) {
             for (int nVariant = 0; nVariant < 4; nVariant++) {
                 for (int nQuality : { (int)QUALITY_NORMAL, (int)QUALITY_SUPERIOR, (int)QUALITY_MAGIC, (int)QUALITY_RARE }) {
-                    ResetGameRolls(MixSeed(0x1ce, ++nCase), nDifficulty);
-                    D2ItemGenContextStrc tCtx;
-                    memset(&tCtx, 0, sizeof(tCtx));
-                    tCtx.pGame = gEngine.pGame;
-                    tCtx.wItemFormat = gEngine.pGame->wItemFormat;
-                    tCtx.nItemClassid = nClassId;
-                    tCtx.dwMode = 3;
-                    tCtx.nPosX = gEngine.nX;
-                    tCtx.nPosY = gEngine.nY;
-                    tCtx.pDrlgRoom = gEngine.pRoom;
-                    tCtx.usually_one = 1;
-                    tCtx.eQuality = (eD2ItemQuality)nQuality;
-                    tCtx.nItemLevel = 30 + 20 * nDifficulty + nVariant;
-                    if (nVariant & 1) {
-                        tCtx.nFlags = (eD2ItemFlag)4;  // the treasure class's forced ethereal
-                    }
-                    if (nVariant & 2) {
-                        tCtx.neD2ItemFlag = ITEMFLAG_SOCKETED;
-                    }
-                    D2UnitStrc * pItem = Drop::ITEM_CreateItemInstance(gEngine.pGame, &tCtx, 0);
+                    ItemCase c;
+                    c.eKind = ItemCase::kInstance;
+                    c.nGameSeed = MixSeed(0x1ce, ++nCase);
+                    c.nDifficulty = nDifficulty;
+                    c.nClassId = nClassId;
+                    c.nQuality = nQuality;
+                    c.nLevel = 30 + 20 * nDifficulty + nVariant;
+                    c.nCtxFlags = (nVariant & 1) ? 4 : 0;  // the treasure class's forced ethereal
+                    c.nCtxItemFlags = (nVariant & 2) ? (uint32_t)ITEMFLAG_SOCKETED : 0;
                     char szKey[96];
                     snprintf(szKey, sizeof(szKey), "ctx %s d%d v%d q%d", szCode, nDifficulty, nVariant, nQuality);
-                    lines.push_back(ItemLine(szKey, pItem));
-                    FreeItem(pItem);
+                    c.sKey = szKey;
+                    cases.push_back(c);
                 }
             }
         }
@@ -353,7 +370,7 @@ void RunInstanceCases(std::vector<std::string> & lines) {
 
 // Treasure classes through the server's drop path, from a monster of a given level, with the
 // killer's magic find, per difficulty.
-void RunTreasureClassCases(std::vector<std::string> & lines) {
+void BuildTreasureClassCases(std::vector<ItemCase> & cases) {
     const int kMagicFind[] = { 0, 300, 1000 };
     uint32_t nCase = 0;
     for (uint16_t nTC = 1; nTC < 1100; nTC += 13) {
@@ -362,34 +379,186 @@ void RunTreasureClassCases(std::vector<std::string> & lines) {
         }
         for (int nMagicFind : kMagicFind) {
             for (uint8_t nDifficulty = 0; nDifficulty < 3; nDifficulty += 2) {
-                ResetGameRolls(MixSeed(0x7c, ++nCase), nDifficulty);
-                const int nLevel = 5 + (int)(nCase * 37 % 90);
-                D2Game::GAME::Server::SetStat(gEngine.pVictim, UNITSTAT_level, nLevel);
-                D2Game::GAME::Server::SetStat(gEngine.pAttacker, UNITSTAT_item_magicbonus, nMagicFind);
-                D2Common::Seed::InitSeed_Param_666(&gEngine.pVictim->sSeed, (int32_t)MixSeed(nTC, nCase));
-                D2UnitStrc * aDrops[16] = {};
-                int nDrops = 0;
-                Drop::SERVER_ITEM_RollItemAndGetTreasureClass(gEngine.pGame, gEngine.pVictim, gEngine.pAttacker, nTC,
-                    QUALITY_INVALID, nLevel, FALSE, aDrops, &nDrops, 16);
+                ItemCase c;
+                c.eKind = ItemCase::kTreasureClass;
+                c.nGameSeed = MixSeed(0x7c, ++nCase);
+                c.nDifficulty = nDifficulty;
+                c.nLevel = 5 + (int)(nCase * 37 % 90);
+                c.nTC = nTC;
+                c.nMagicFind = nMagicFind;
+                c.nVictimSeed = MixSeed(nTC, nCase);
                 char szKey[96];
-                snprintf(szKey, sizeof(szKey), "tc %u mf%d d%d l%d", (unsigned)nTC, nMagicFind, nDifficulty, nLevel);
-                lines.push_back(std::string(szKey) + " drops=" + std::to_string(nDrops));
-                for (int i = 0; i < nDrops && i < 16; i++) {
-                    char szItem[112];
-                    snprintf(szItem, sizeof(szItem), "%s #%d", szKey, i);
-                    lines.push_back(ItemLine(szItem, aDrops[i]));
-                    FreeItem(aDrops[i]);
-                }
+                snprintf(szKey, sizeof(szKey), "tc %u mf%d d%d l%d", (unsigned)nTC, nMagicFind, nDifficulty, c.nLevel);
+                c.sKey = szKey;
+                cases.push_back(c);
             }
         }
     }
 }
 
-std::vector<std::string> RunAllCases() {
+std::vector<ItemCase> BuildCases() {
+    std::vector<ItemCase> cases;
+    BuildTemplateCases(cases);
+    BuildInstanceCases(cases);
+    BuildTreasureClassCases(cases);
+    return cases;
+}
+
+// ---------------------------------------------------------------------------------------
+// itemroll.cases: the matrix as text. The first line is the fixture (ItemGame): the act seed,
+// the victim's and the attacker's monstats rows and the game seed they spawn from. Then one
+// case per line, "<op> <numbers>|<key>":
+//   tpl <class> <quality> <ilvl> <init seed> <mod seed> <game seed>
+//   ctx <class> <difficulty> <quality> <ilvl> <ctx nFlags> <ctx neD2ItemFlag> <game seed>
+//   tc <tc> <magic find> <difficulty> <monster level> <game seed> <victim seed>
+//   lit                                      (the key is the line, nothing rolls)
+// Seeds and flags in hex, the rest in decimal.
+// ---------------------------------------------------------------------------------------
+
+constexpr uint32_t kFixtureSpawnSeed = 1;
+
+std::string CaseLine(const ItemCase & c) {
+    char sz[160];
+    switch (c.eKind) {
+        case ItemCase::kTemplate:
+            snprintf(sz, sizeof(sz), "tpl %d %d %d %08x %08x %08x", (int)c.nClassId, c.nQuality, c.nLevel,
+                (unsigned)c.nInitSeed, (unsigned)c.nModSeed, (unsigned)c.nGameSeed);
+            break;
+        case ItemCase::kInstance:
+            snprintf(sz, sizeof(sz), "ctx %d %d %d %d %08x %08x %08x", (int)c.nClassId, (int)c.nDifficulty, c.nQuality,
+                c.nLevel, (unsigned)c.nCtxFlags, (unsigned)c.nCtxItemFlags, (unsigned)c.nGameSeed);
+            break;
+        case ItemCase::kTreasureClass:
+            snprintf(sz, sizeof(sz), "tc %u %d %d %d %08x %08x", (unsigned)c.nTC, c.nMagicFind, (int)c.nDifficulty,
+                c.nLevel, (unsigned)c.nGameSeed, (unsigned)c.nVictimSeed);
+            break;
+        default:
+            snprintf(sz, sizeof(sz), "lit");
+            break;
+    }
+    return std::string(sz) + "|" + c.sKey;
+}
+
+std::string FixtureLine() {
+    char sz[96];
+    snprintf(sz, sizeof(sz), "game %08x %d %d %08x", (unsigned)kActSeed, kVictimClass, kAttackerClass,
+        (unsigned)kFixtureSpawnSeed);
+    return sz;
+}
+
+std::vector<std::string> CaseFileLines(const std::vector<ItemCase> & cases) {
+    std::vector<std::string> v;
+    v.push_back(FixtureLine());
+    for (const ItemCase & c : cases) {
+        v.push_back(CaseLine(c));
+    }
+    return v;
+}
+
+// The cases from itemroll.cases, or false when a line does not parse or the fixture is not
+// this file's.
+bool ParseCases(const std::vector<std::string> & lines, std::vector<ItemCase> & cases) {
+    if (lines.empty() || lines[0] != FixtureLine()) {
+        return false;
+    }
+    for (size_t i = 1; i < lines.size(); i++) {
+        const std::string & s = lines[i];
+        const size_t nBar = s.find('|');
+        if (nBar == std::string::npos) {
+            return false;
+        }
+        const std::string sOp = s.substr(0, nBar);
+        ItemCase c;
+        c.sKey = s.substr(nBar + 1);
+        int nClass = 0, nQuality = 0, nLevel = 0, nDiff = 0, nTC = 0, nMf = 0;
+        unsigned a = 0, b = 0, d = 0;
+        if (sscanf(sOp.c_str(), "tpl %d %d %d %x %x %x", &nClass, &nQuality, &nLevel, &a, &b, &d) == 6) {
+            c.eKind = ItemCase::kTemplate;
+            c.nInitSeed = a;
+            c.nModSeed = b;
+            c.nGameSeed = d;
+        } else if (sscanf(sOp.c_str(), "ctx %d %d %d %d %x %x %x", &nClass, &nDiff, &nQuality, &nLevel, &a, &b, &d) == 7) {
+            c.eKind = ItemCase::kInstance;
+            c.nCtxFlags = a;
+            c.nCtxItemFlags = b;
+            c.nGameSeed = d;
+        } else if (sscanf(sOp.c_str(), "tc %d %d %d %d %x %x", &nTC, &nMf, &nDiff, &nLevel, &a, &b) == 6) {
+            c.eKind = ItemCase::kTreasureClass;
+            c.nGameSeed = a;
+            c.nVictimSeed = b;
+        } else if (sOp != "lit") {
+            return false;
+        }
+        c.nClassId = nClass;
+        c.nQuality = nQuality;
+        c.nLevel = nLevel;
+        c.nDifficulty = (uint8_t)nDiff;
+        c.nTC = (uint16_t)nTC;
+        c.nMagicFind = nMf;
+        cases.push_back(c);
+    }
+    return true;
+}
+
+void RunCase(const ItemCase & c, std::vector<std::string> & lines) {
+    Trace(c.sKey.c_str());
+    switch (c.eKind) {
+        case ItemCase::kTemplate: {
+            ResetGameRolls(c.nGameSeed, 0);
+            D2UnitStrc * pItem = Drop::ITEM_CreateFromTemplate(nullptr, c.nClassId, gEngine.pGame, 0,
+                (eD2ItemQuality)c.nQuality, FALSE, FALSE, c.nLevel, 1, (int32_t)c.nInitSeed, (int32_t)c.nModSeed);
+            lines.push_back(ItemLine(c.sKey, pItem));
+            FreeItem(pItem);
+            break;
+        }
+        case ItemCase::kInstance: {
+            ResetGameRolls(c.nGameSeed, c.nDifficulty);
+            D2ItemGenContextStrc tCtx;
+            memset(&tCtx, 0, sizeof(tCtx));
+            tCtx.pGame = gEngine.pGame;
+            tCtx.wItemFormat = gEngine.pGame->wItemFormat;
+            tCtx.nItemClassid = c.nClassId;
+            tCtx.dwMode = 3;
+            tCtx.nPosX = gEngine.nX;
+            tCtx.nPosY = gEngine.nY;
+            tCtx.pDrlgRoom = gEngine.pRoom;
+            tCtx.usually_one = 1;
+            tCtx.eQuality = (eD2ItemQuality)c.nQuality;
+            tCtx.nItemLevel = c.nLevel;
+            tCtx.nFlags = (eD2ItemFlag)c.nCtxFlags;
+            tCtx.neD2ItemFlag = (eD2ItemFlag)c.nCtxItemFlags;
+            D2UnitStrc * pItem = Drop::ITEM_CreateItemInstance(gEngine.pGame, &tCtx, 0);
+            lines.push_back(ItemLine(c.sKey, pItem));
+            FreeItem(pItem);
+            break;
+        }
+        case ItemCase::kTreasureClass: {
+            ResetGameRolls(c.nGameSeed, c.nDifficulty);
+            D2Game::GAME::Server::SetStat(gEngine.pVictim, UNITSTAT_level, c.nLevel);
+            D2Game::GAME::Server::SetStat(gEngine.pAttacker, UNITSTAT_item_magicbonus, c.nMagicFind);
+            D2Common::Seed::InitSeed_Param_666(&gEngine.pVictim->sSeed, (int32_t)c.nVictimSeed);
+            D2UnitStrc * aDrops[16] = {};
+            int nDrops = 0;
+            Drop::SERVER_ITEM_RollItemAndGetTreasureClass(gEngine.pGame, gEngine.pVictim, gEngine.pAttacker, c.nTC,
+                QUALITY_INVALID, c.nLevel, FALSE, aDrops, &nDrops, 16);
+            lines.push_back(c.sKey + " drops=" + std::to_string(nDrops));
+            for (int i = 0; i < nDrops && i < 16; i++) {
+                lines.push_back(ItemLine(c.sKey + " #" + std::to_string(i), aDrops[i]));
+                FreeItem(aDrops[i]);
+            }
+            break;
+        }
+        default:
+            lines.push_back(c.sKey);
+            break;
+    }
+}
+
+std::vector<std::string> RunAllCases(const std::vector<ItemCase> & cases) {
     std::vector<std::string> lines;
-    RunTemplateCases(lines);
-    RunInstanceCases(lines);
-    RunTreasureClassCases(lines);
+    for (const ItemCase & c : cases) {
+        RunCase(c, lines);
+    }
     return lines;
 }
 
@@ -530,10 +699,56 @@ TEST_CASE("item: the save bitstream reads back to the same item") {
     }
 }
 
+// itemroll.cases is the matrix this file builds: the list the sweep runs and the one an outside run
+// of the original engine reads (d2gs's D2GS_ITEM_DUMP), so the golden file and that run cannot
+// drift apart. RD_ITEMROLL_CASES_OUT=<file> writes it.
+TEST_CASE("cases: itemroll.cases is the case matrix this file builds") {
+    ITEM_TEST_REQUIRE_GAME();
+    const std::vector<std::string> built = CaseFileLines(BuildCases());
+    const char * szOut = getenv("RD_ITEMROLL_CASES_OUT");
+    if (szOut && *szOut) {
+        FILE * f = fopen(HostPath(szOut).c_str(), "wb");
+        REQUIRE(f != nullptr);
+        for (const std::string & s : built) {
+            fprintf(f, "%s\n", s.c_str());
+        }
+        fclose(f);
+        MESSAGE("wrote " << built.size() << " lines to " << std::string(szOut));
+    }
+    const char * szCases = getenv("RD_ITEMROLL_CASES");
+    if (!szCases || !*szCases) {
+        MESSAGE("no RD_ITEMROLL_CASES: " << built.size() << " lines built, nothing compared");
+        return;
+    }
+    const std::vector<std::string> file = ReadLines(HostPath(szCases));
+    REQUIRE_MESSAGE(!file.empty(), "cannot read the case file " << std::string(szCases));
+    size_t i = 0;
+    while (i < built.size() && i < file.size() && built[i] == file[i]) {
+        i++;
+    }
+    if (i < built.size() || i < file.size()) {
+        FAIL_CHECK("itemroll.cases differs from the matrix at line " << i + 1 << "\n  file:  "
+            << (i < file.size() ? file[i] : std::string("(missing)")) << "\n  built: "
+            << (i < built.size() ? built[i] : std::string("(missing)")));
+    }
+    std::vector<ItemCase> parsed;
+    CHECK(ParseCases(file, parsed));
+    CHECK(CaseFileLines(parsed) == file);
+}
+
 // The broad sweep, against the golden file the i686 build wrote.
 TEST_CASE("sweep: every item rolls as the i686 build rolls it") {
     ITEM_TEST_REQUIRE_GAME();
-    const std::vector<std::string> actual = RunAllCases();
+    // The cases from itemroll.cases when ctest names it (the file the original engine's run reads
+    // too), else the ones this file builds; the "cases:" case holds the two to each other.
+    std::vector<ItemCase> cases;
+    const char * szCases = getenv("RD_ITEMROLL_CASES");
+    if (szCases && *szCases) {
+        REQUIRE_MESSAGE(ParseCases(ReadLines(HostPath(szCases)), cases), "cannot read the case file " << std::string(szCases));
+    } else {
+        cases = BuildCases();
+    }
+    const std::vector<std::string> actual = RunAllCases(cases);
     const char * szOut = getenv("RD_ITEMROLL_OUT");
     if (szOut && *szOut) {
         FILE * f = fopen(HostPath(szOut).c_str(), "wb");

@@ -229,6 +229,7 @@ if(D2_SERVER_LIB_SETUP)
     include("${CMAKE_SOURCE_DIR}/cmake/tests.cmake")
     d2_add_test(redivivus_engine_test redivivus_engine_test
         ENV "RD_ITEMROLL_GOLDEN=${D2_SERVER_LIB_DIR}/test/engine/itemroll.golden"
+            "RD_ITEMROLL_CASES=${D2_SERVER_LIB_DIR}/test/engine/itemroll.cases"
             "RD_DRLG_GOLDEN=${D2_SERVER_LIB_DIR}/test/engine/drlg.golden")
     d2_add_test(redivivus_drlg_test redivivus_drlg_test)
 endif()

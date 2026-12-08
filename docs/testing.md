@@ -64,6 +64,16 @@ every template item reads back from its own bitstream bit for bit.
 |`RD_ITEMROLL_GOLDEN`|the golden file the sweep compares with (ctest sets it)|
 |`RD_ITEMROLL_OUT`|write this run's lines there too|
 |`RD_ITEMROLL_TRACE=1`|print each case's key before it rolls: a halt then names its case|
+|`RD_ITEMROLL_CASES`|the case file the sweep runs and the `cases:` case checks (ctest sets it)|
+|`RD_ITEMROLL_CASES_OUT`|write the case matrix this build makes there|
+
+The matrix is also a file, `Redivivus/Server/test/engine/itemroll.cases`: the fixture on its first
+line, then per case the engine call, its numbers (class, quality, item level, seeds, difficulty,
+the drop context's flags, treasure class, magic find, monster level) and the key its lines carry.
+The sweep runs it, the `cases:` case fails when it is not what `itemroll_test.cpp` builds, and a run
+of the original 1.14d `Game.exe` reads the same file (d2gs, `D2GS_ITEM_DUMP`), so the two cannot
+drift apart. After a change to the matrix, write it again with
+`RD_ITEMROLL_CASES_OUT=Redivivus/Server/test/engine/itemroll.cases ... -tc='cases*'`.
 
 The golden file comes from an i686 build only, and only when a change means to alter what an
 item rolls:
