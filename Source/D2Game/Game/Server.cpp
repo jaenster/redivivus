@@ -123,6 +123,12 @@ void * __fastcall QSERVER_GetTaskQueuePointer_Unref_0044bdd0(uint8_t * pObject) 
     return *(void**)(pObject + 4);
 }
 
+void * __fastcall Unreferenced_0044bde0(uint32_t * pObject) {
+    pObject[0] = 0;
+    pObject[1] = 0;
+    return pObject;
+}
+
 void __stdcall ServerInit_nullsub_Unref_0052b8f0() {
 
 }
