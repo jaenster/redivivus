@@ -10,6 +10,11 @@
 //!   declared convention; one only the module calls may get a register convention. Every
 //!   symbol the other objects of the build reference is referenced from `referrer.obj`, so
 //!   the code generator sees the same outside callers the 1.14d link had;
+//! * an inline function (a COMDAT any object may supply) that an ordinary object of the build
+//!   also defines is taken from that object, as link.exe takes a native COMDAT over the code
+//!   generator's: it keeps its declared convention and its ordinary code. The first such object
+//!   of the build joins the link (a donor), and the cut writes its copy into the unit that
+//!   defines the function too;
 //! * imports bind to the Platform SDK's import libraries, as the game's link bound them;
 //! * whatever else is still undefined (the runtime, data of other modules) binds to a stub
 //!   symbol of its own (`stubs.obj`), found by a first link that lists them.
@@ -17,8 +22,10 @@
 //! The image is then read back with its map: each function the map gives a TU becomes a
 //! COMDAT section, its absolute fixups (base relocations) and rel32 calls and jumps out of it
 //! become DIR32 and REL32 relocations against the symbol at the target, string literals are
-//! sections of their own (so a reference compares by the string's bytes), and the object is
-//! stamped Utc1400_LTCG_CPP, as the original's /GL objects are. Unchanged inputs skip all of
+//! sections of their own (so a reference compares by the string's bytes), an address inside a
+//! function that only data holds (an SEH scope table's __except filter and handler) is kept as
+//! a reference against that function plus its offset, as the compiler's own object holds it,
+//! and the object is stamped Utc1400_LTCG_CPP, as the original's /GL objects are. Unchanged inputs skip all of
 //! it (`key` beside the link).
 const std = @import("std");
 const builtin = @import("builtin");
@@ -31,7 +38,7 @@ const objcache = @import("objcache.zig");
 
 const gpa = util.gpa;
 
-const VERSION = "ltcg-1";
+const VERSION = "ltcg-2";
 /// Utc1400_LTCG_CPP, build 50727: the stamp the 1.14d Rich header counts 12 objects of.
 const LTCG_COMP_ID: u32 = (0x0072 << 16) | 50727;
 /// The import libraries the game's link takes its imports from (Platform SDK).
@@ -65,7 +72,8 @@ pub fn materialize(module: []const u8, units: []const Unit, others: []const []co
     if (units.len == 0) return;
     const t0 = proc.now();
     util.makeDirs(work);
-    const names = try referencedFromOutside(others);
+    const outside = try referencedFromOutside(others);
+    const names = outside.names;
     var key_parts: std.ArrayList([]const u8) = .empty;
     try key_parts.append(gpa, VERSION);
     try key_parts.append(gpa, module);
@@ -74,9 +82,11 @@ pub fn materialize(module: []const u8, units: []const Unit, others: []const []co
         try key_parts.append(gpa, try objcache.shaFile(u.il));
     }
     for (names) |n| try key_parts.append(gpa, n);
+    for (outside.inline_names) |n| try key_parts.append(gpa, n);
     const key = try objcache.shaBytes(key_parts.items);
     const key_path = try util.join(work, "key");
-    var current = if (try util.readFileOpt(key_path)) |k| std.mem.eql(u8, util.strip(k), key) else false;
+    // The key, then each donor with its hash: a donor's code is part of the result.
+    var current = if (try util.readFileOpt(key_path)) |k| try keyCurrent(k, key) else false;
     for (units) |u| current = current and util.exists(u.out);
     if (current) {
         say("ltcg {s}: {d} units unchanged\n", .{ module, units.len });
@@ -97,8 +107,24 @@ pub fn materialize(module: []const u8, units: []const Unit, others: []const []co
 
     const dll = try util.join(work, "ltcg.dll");
     const map = try util.join(work, "ltcg.map");
-    // First link: what is still undefined.
-    const first = try link(linker, work, "pass1", inputs.items, try util.join(work, "pass1.dll"), null, true);
+    // First link: what the units define, and what is still undefined.
+    const map1 = try util.join(work, "pass1.map");
+    if (util.exists(map1)) proc.remove(map1);
+    var first = try link(linker, work, "pass1", inputs.items, try util.join(work, "pass1.dll"), map1, true);
+    var donors: std.ArrayList([]const u8) = .empty;
+    if (try util.readFileOpt(map1)) |m| {
+        var chosen: std.StringArrayHashMapUnmanaged(void) = .empty;
+        for (try parseMap(m, units.len)) |ms| {
+            if (ms.unit == null or !ms.func) continue;
+            const donor = outside.inline_defs.get(ms.name) orelse continue;
+            try chosen.put(gpa, donor, {});
+        }
+        try donors.appendSlice(gpa, chosen.keys());
+    }
+    if (donors.items.len > 0) {
+        try inputs.appendSlice(gpa, donors.items);
+        first = try link(linker, work, "pass1b", inputs.items, try util.join(work, "pass1.dll"), null, true);
+    }
     const undefined_names = try unresolved(first);
     const stubs = try util.join(work, "stubs.obj");
     try util.writeFile(stubs, try stubObject(undefined_names));
@@ -113,21 +139,39 @@ pub fn materialize(module: []const u8, units: []const Unit, others: []const []co
     try util.writeFile(try util.join(work, "link.log"), second);
 
     const n = try convert(units, dll, map);
-    try util.writeFile(key_path, key);
-    say("ltcg {s}: {d} units, {d} functions, {d} stubs ({d:.1}s)\n", .{ module, units.len, n, undefined_names.len, proc.now() - t0 });
+    var key_text: std.ArrayList(u8) = .empty;
+    try key_text.appendSlice(gpa, key);
+    try key_text.append(gpa, '\n');
+    for (donors.items) |dn| try key_text.print(gpa, "{s}\t{s}\n", .{ dn, try objcache.shaFile(dn) });
+    try util.writeFile(key_path, key_text.items);
+    say("ltcg {s}: {d} units, {d} functions, {d} donors, {d} stubs ({d:.1}s)\n", .{ module, units.len, n, donors.items.len, undefined_names.len, proc.now() - t0 });
 }
 
-/// Every symbol an ordinary object of the build leaves undefined, and the runtime's entries.
-fn referencedFromOutside(others: []const []const u8) ![]const []const u8 {
-    var set: std.StringArrayHashMapUnmanaged(void) = .empty;
-    for (CRT_ENTRIES) |e| try set.put(gpa, e, {});
-    for (others) |path| {
-        const data = (try util.readFileOpt(path)) orelse continue;
-        const o = coff.Object.parse(data, path) catch continue;
-        for (o.symbols) |sp| if (sp) |s| {
-            if (s.section == 0 and s.storage == coff.C_EXTERNAL and s.value == 0) try set.put(gpa, s.name, {});
-        };
+/// The stored key matches `key` and every donor it lists is unchanged.
+fn keyCurrent(stored: []const u8, key: []const u8) !bool {
+    var it = std.mem.splitScalar(u8, stored, '\n');
+    if (!std.mem.eql(u8, util.strip(it.next() orelse return false), key)) return false;
+    while (it.next()) |raw| {
+        const line = util.strip(raw);
+        if (line.len == 0) continue;
+        const tab = std.mem.indexOfScalar(u8, line, '\t') orelse return false;
+        if (!util.exists(line[0..tab])) return false;
+        if (!std.mem.eql(u8, line[tab + 1 ..], try objcache.shaFile(line[0..tab]))) return false;
     }
+    return true;
+}
+
+const Outside = struct {
+    /// Every symbol an ordinary object of the build leaves undefined, and the runtime's entries.
+    names: []const []const u8,
+    /// Each inline function (a code COMDAT any object may supply, IMAGE_COMDAT_SELECT_ANY)
+    /// the ordinary objects define, and the first object that defines it.
+    inline_defs: std.StringHashMapUnmanaged([]const u8),
+    /// Their names, sorted.
+    inline_names: []const []const u8,
+};
+
+fn sortedKeys(set: *const std.StringArrayHashMapUnmanaged(void)) ![]const []const u8 {
     const keys = try gpa.dupe([]const u8, set.keys());
     std.mem.sort([]const u8, keys, {}, struct {
         fn lt(_: void, a: []const u8, b: []const u8) bool {
@@ -135,6 +179,28 @@ fn referencedFromOutside(others: []const []const u8) ![]const []const u8 {
         }
     }.lt);
     return keys;
+}
+
+fn referencedFromOutside(others: []const []const u8) !Outside {
+    var set: std.StringArrayHashMapUnmanaged(void) = .empty;
+    var inl: std.StringArrayHashMapUnmanaged(void) = .empty;
+    var defs: std.StringHashMapUnmanaged([]const u8) = .empty;
+    for (CRT_ENTRIES) |e| try set.put(gpa, e, {});
+    for (others) |path| {
+        const data = (try util.readFileOpt(path)) orelse continue;
+        const o = coff.Object.parse(data, path) catch continue;
+        for (o.symbols) |sp| if (sp) |s| {
+            if (s.section == 0 and s.storage == coff.C_EXTERNAL and s.value == 0) try set.put(gpa, s.name, {});
+            if (s.section > 0 and s.storage == coff.C_EXTERNAL and s.isFunction()) {
+                const sec = &o.sections[@intCast(s.section)];
+                if (!sec.isCode() or sec.comdat == null or sec.comdat.? != 2) continue;
+                try inl.put(gpa, s.name, {});
+                const g = try defs.getOrPut(gpa, s.name);
+                if (!g.found_existing) g.value_ptr.* = path;
+            }
+        };
+    }
+    return .{ .names = try sortedKeys(&set), .inline_defs = defs, .inline_names = try sortedKeys(&inl) };
 }
 
 fn link(linker: Linker, work: []const u8, tag: []const u8, inputs: []const []const u8, out: []const u8, map: ?[]const u8, force: bool) ![]const u8 {
@@ -276,6 +342,7 @@ const Writer = struct {
 
 const SCN_TEXT: u32 = 0x60501020; // code, COMDAT, align 16, execute, read
 const SCN_RDATA: u32 = 0x40301040; // initialised data, COMDAT, align 4, read
+const SCN_XDATA: u32 = 0x40300040; // initialised data, align 4, read
 
 /// One .data section holding a DIR32 to each name: the outside world's references.
 fn referrerObject(names: []const []const u8) ![]u8 {
@@ -417,6 +484,21 @@ fn convert(units: []const Unit, dll_path: []const u8, map_path: []const u8) !usi
         try code.append(gpa, .{ .s = s, .unit = u });
     }
 
+    // Addresses inside the code that data holds (SEH scope tables, other tables), by target.
+    var data_refs: std.ArrayList(u32) = .empty;
+    {
+        var seen: std.AutoHashMapUnmanaged(u32, void) = .empty;
+        var it = img.relocs.keyIterator();
+        while (it.next()) |a| {
+            if (isCodeVa(&img, a.*)) continue;
+            const tgt = img.u32At(a.*) orelse continue;
+            if (tgt < text_va or tgt >= text_end) continue;
+            if ((try seen.getOrPut(gpa, tgt)).found_existing) continue;
+            try data_refs.append(gpa, tgt);
+        }
+        std.mem.sort(u32, data_refs.items, {}, std.sort.asc(u32));
+    }
+
     var d = try dec.Decoder.init(null);
     const ctx = Ctx{ .img = &img };
     var written: usize = 0;
@@ -503,6 +585,23 @@ fn convert(units: []const Unit, dll_path: []const u8, map_path: []const u8) !usi
             w.secs.items[si].relocs = rels;
             f.f.deinit(gpa);
             written += 1;
+        }
+        // What data points at inside a function (not at its start): a scope table's filter and
+        // handler. The compiler's object holds them as references against the function plus an
+        // offset; the decoder starts at each, as it does for the original's.
+        var inner: std.ArrayList(Rel) = .empty;
+        var inner_off: std.ArrayList(u32) = .empty;
+        for (fns.items) |f| {
+            for (data_refs.items) |tgt| {
+                if (tgt <= f.va or tgt >= f.end) continue;
+                try inner.append(gpa, .{ .off = @intCast(4 * inner.items.len), .sym = f.sym, .type = coff.DIR32 });
+                try inner_off.append(gpa, tgt - f.va);
+            }
+        }
+        if (inner.items.len > 0) {
+            const xdata = try gpa.alloc(u8, 4 * inner.items.len);
+            for (inner_off.items, 0..) |o, i| std.mem.writeInt(u32, xdata[4 * i ..][0..4], o, .little);
+            try w.secs.append(gpa, .{ .name = ".xdata", .data = xdata, .relocs = inner, .chars = SCN_XDATA });
         }
         _ = try w.sym(.{ .name = "@comp.id", .value = LTCG_COMP_ID, .section = -1, .type = 0, .storage = coff.C_STATIC });
         util.makeDirs(util.dirname(u.out));
