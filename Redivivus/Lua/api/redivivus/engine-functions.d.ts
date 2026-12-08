@@ -746,7 +746,7 @@ export interface NS_D2CMP_SRC_SpriteCache<T extends Tier> {
     readonly "SPRITECACHE_FreeEntry": EngineFunction<(this: void, pTile: P<T, "D2TileLibraryEntryStrc"> | undefined) => void>;
     readonly "SPRITECACHE_FreeMemory": EngineFunction<(this: void, pGfxMemory: P<T, "D2GfxMemoryStrc"> | undefined, pCacheEntry: P<T, "D2SpriteCacheEntryStrc"> | undefined, nFreedSize: number, bEvictPriority: number) => void>;
     readonly "SPRITECACHE_GetCacheSize": EngineFunction<(this: void) => number>;
-    readonly "SPRITECACHE_GetFrameBlock": EngineFunction<(this: void, pCacheBlock: P<T, "D2CelCacheBlockStrc"> | undefined, pGfxData: P<T, "D2GfxDataStrc"> | undefined) => P<T, "DC6Block"> | undefined>;
+    readonly "SPRITECACHE_GetFrameBlock": EngineFunction<(this: void, pGfxData: P<T, "D2GfxDataStrc"> | undefined, pCacheBlock: P<T, "D2CelCacheBlockStrc"> | undefined) => P<T, "DC6Block"> | undefined>;
     readonly "SPRITECACHE_GetMemUsage": EngineFunction<(this: void) => number>;
     readonly "SPRITECACHE_GetOrLoadSprite": EngineFunction<(this: void, pGfxData: P<T, "D2GfxDataStrc"> | undefined, bCheckOnly: number, bLoadAsCel: number) => number>;
     readonly "SPRITECACHE_GetStats": EngineFunction<(this: void, pnSize: P<T, "size_t"> | undefined, phHandle: P<T, "int"> | undefined, pnHitCount: P<T, "ULONG_PTR"> | undefined, pnUsedPercent: P<T, "uint32_t"> | undefined) => void>;

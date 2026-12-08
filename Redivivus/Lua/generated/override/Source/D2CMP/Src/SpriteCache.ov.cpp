@@ -129,7 +129,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(710, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadDC6", ::D2CMP::SRC::SpriteCache::d2lua_ov_710, 6, "nppp", "char|D2GfxDataStrc|LPSTR"),
     D2LUA_OV(711, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadDCC", ::D2CMP::SRC::SpriteCache::d2lua_ov_711, 6, "pppp", "D2CelFileCacheEntryStrc|D2GfxDataStrc|char|char"),
     D2LUA_OV(712, "D2CMP.SRC.SpriteCache.SPRITECACHE_FindFrameBlock", ::D2CMP::SRC::SpriteCache::d2lua_ov_712, 6, "pppp", "DC6Block|D2GfxDataStrc|uint8_t|D2CelDecodeStateStrc"),
-    D2LUA_OV(713, "D2CMP.SRC.SpriteCache.SPRITECACHE_GetFrameBlock", ::D2CMP::SRC::SpriteCache::d2lua_ov_713, 6, "ppp", "DC6Block|D2CelCacheBlockStrc|D2GfxDataStrc"),
+    D2LUA_OV(713, "D2CMP.SRC.SpriteCache.SPRITECACHE_GetFrameBlock", ::D2CMP::SRC::SpriteCache::d2lua_ov_713, 6, "ppp", "DC6Block|D2GfxDataStrc|D2CelCacheBlockStrc"),
     D2LUA_OV(714, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadAndCacheDC6", ::D2CMP::SRC::SpriteCache::d2lua_ov_714, 6, "vppp", "D2CelFileCacheEntryStrc|D2GfxDataStrc|D2CelCacheBlockStrc"),
     D2LUA_OV(715, "D2CMP.SRC.SpriteCache.GFXHASH_InitIgnoreList_Thunk", ::D2CMP::SRC::SpriteCache::d2lua_ov_715, 6, "v", ""),
     D2LUA_OV(716, "D2CMP.SRC.SpriteCache.SPRITECACHE_GetMemUsage", ::D2CMP::SRC::SpriteCache::d2lua_ov_716, 6, "n", ""),
