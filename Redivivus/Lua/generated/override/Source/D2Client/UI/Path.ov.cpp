@@ -4,60 +4,60 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::Path { constexpr auto d2lua_ov_3231 = &LOADER_GetScreenResolutionTableIndex; }
-namespace D2Client::UI::Path { constexpr auto d2lua_ov_3232 = &LOADER_GetScreenResolutionMode; }
-namespace D2Client::UI::Path { constexpr auto d2lua_ov_3233 = &DRAW_GetTypeOfBorder; }
-namespace D2Client::UI::Path { constexpr auto d2lua_ov_3234 = &TypeOfUiOverlayOverWorld; }
-namespace D2Client::UI::Path { constexpr auto d2lua_ov_3235 = &GetMouseXOffset; }
-namespace D2Client::UI::Path { constexpr auto d2lua_ov_3236 = &GetMouseYOffset; }
-namespace D2Client::UI::Path { constexpr auto d2lua_ov_3237 = &DRAW_GetWorldOffsetX; }
-namespace D2Client::UI::Path { constexpr auto d2lua_ov_3238 = &DRAW_GetWorldOffsetY; }
-namespace D2Client::UI::Path { constexpr auto d2lua_ov_3239 = &ConvertCoordToPerspectiveView; }
-namespace D2Client::UI::Path { constexpr auto d2lua_ov_3240 = &DRAW_DrawRoomUnits; }
-namespace D2Client::UI::Path { constexpr auto d2lua_ov_3241 = &DEBUG_DrawRoomBoundsRect; }
-namespace D2Client::UI::Path { constexpr auto d2lua_ov_3242 = &DEBUG_DrawUnitShadowBounds; }
-namespace D2Client::UI::Path { constexpr auto d2lua_ov_3243 = &DEBUG_DrawWarpUnitBounds; }
-namespace D2Client::UI::Path { constexpr auto d2lua_ov_3244 = &DRAW_UpdateMouseWorldOffsets; }
-namespace D2Client::UI::Path { constexpr auto d2lua_ov_3245 = &DRAW_DrawRoomCollisionGrid; }
-namespace D2Client::UI::Path { constexpr auto d2lua_ov_3246 = &DRAW_DrawRoomWallTiles; }
-namespace D2Client::UI::Path { constexpr auto d2lua_ov_3247 = &DEBUG_DrawLogicalRoomOverlay; }
+namespace D2Client::UI::Path { constexpr auto d2lua_ov_3232 = &LOADER_GetScreenResolutionTableIndex; }
+namespace D2Client::UI::Path { constexpr auto d2lua_ov_3233 = &LOADER_GetScreenResolutionMode; }
+namespace D2Client::UI::Path { constexpr auto d2lua_ov_3234 = &DRAW_GetTypeOfBorder; }
+namespace D2Client::UI::Path { constexpr auto d2lua_ov_3235 = &TypeOfUiOverlayOverWorld; }
+namespace D2Client::UI::Path { constexpr auto d2lua_ov_3236 = &GetMouseXOffset; }
+namespace D2Client::UI::Path { constexpr auto d2lua_ov_3237 = &GetMouseYOffset; }
+namespace D2Client::UI::Path { constexpr auto d2lua_ov_3238 = &DRAW_GetWorldOffsetX; }
+namespace D2Client::UI::Path { constexpr auto d2lua_ov_3239 = &DRAW_GetWorldOffsetY; }
+namespace D2Client::UI::Path { constexpr auto d2lua_ov_3240 = &ConvertCoordToPerspectiveView; }
+namespace D2Client::UI::Path { constexpr auto d2lua_ov_3241 = &DRAW_DrawRoomUnits; }
+namespace D2Client::UI::Path { constexpr auto d2lua_ov_3242 = &DEBUG_DrawRoomBoundsRect; }
+namespace D2Client::UI::Path { constexpr auto d2lua_ov_3243 = &DEBUG_DrawUnitShadowBounds; }
+namespace D2Client::UI::Path { constexpr auto d2lua_ov_3244 = &DEBUG_DrawWarpUnitBounds; }
+namespace D2Client::UI::Path { constexpr auto d2lua_ov_3245 = &DRAW_UpdateMouseWorldOffsets; }
+namespace D2Client::UI::Path { constexpr auto d2lua_ov_3246 = &DRAW_DrawRoomCollisionGrid; }
+namespace D2Client::UI::Path { constexpr auto d2lua_ov_3247 = &DRAW_DrawRoomWallTiles; }
+namespace D2Client::UI::Path { constexpr auto d2lua_ov_3248 = &DEBUG_DrawLogicalRoomOverlay; }
 
-D2LUA_OV_CHECK("D2Client.UI.Path.LOADER_GetScreenResolutionTableIndex", ::D2Client::UI::Path::d2lua_ov_3231, "n");
-D2LUA_OV_CHECK("D2Client.UI.Path.LOADER_GetScreenResolutionMode", ::D2Client::UI::Path::d2lua_ov_3232, "n");
-D2LUA_OV_CHECK("D2Client.UI.Path.DRAW_GetTypeOfBorder", ::D2Client::UI::Path::d2lua_ov_3233, "n");
-D2LUA_OV_CHECK("D2Client.UI.Path.TypeOfUiOverlayOverWorld", ::D2Client::UI::Path::d2lua_ov_3234, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Path.GetMouseXOffset", ::D2Client::UI::Path::d2lua_ov_3235, "n");
-D2LUA_OV_CHECK("D2Client.UI.Path.GetMouseYOffset", ::D2Client::UI::Path::d2lua_ov_3236, "n");
-D2LUA_OV_CHECK("D2Client.UI.Path.DRAW_GetWorldOffsetX", ::D2Client::UI::Path::d2lua_ov_3237, "n");
-D2LUA_OV_CHECK("D2Client.UI.Path.DRAW_GetWorldOffsetY", ::D2Client::UI::Path::d2lua_ov_3238, "n");
-D2LUA_OV_CHECK("D2Client.UI.Path.ConvertCoordToPerspectiveView", ::D2Client::UI::Path::d2lua_ov_3239, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.Path.DRAW_DrawRoomUnits", ::D2Client::UI::Path::d2lua_ov_3240, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Path.DEBUG_DrawRoomBoundsRect", ::D2Client::UI::Path::d2lua_ov_3241, "vnnn");
-D2LUA_OV_CHECK("D2Client.UI.Path.DEBUG_DrawUnitShadowBounds", ::D2Client::UI::Path::d2lua_ov_3242, "vw");
-D2LUA_OV_CHECK("D2Client.UI.Path.DEBUG_DrawWarpUnitBounds", ::D2Client::UI::Path::d2lua_ov_3243, "v");
-D2LUA_OV_CHECK("D2Client.UI.Path.DRAW_UpdateMouseWorldOffsets", ::D2Client::UI::Path::d2lua_ov_3244, "v");
-D2LUA_OV_CHECK("D2Client.UI.Path.DRAW_DrawRoomCollisionGrid", ::D2Client::UI::Path::d2lua_ov_3245, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Path.DRAW_DrawRoomWallTiles", ::D2Client::UI::Path::d2lua_ov_3246, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Path.DEBUG_DrawLogicalRoomOverlay", ::D2Client::UI::Path::d2lua_ov_3247, "v");
+D2LUA_OV_CHECK("D2Client.UI.Path.LOADER_GetScreenResolutionTableIndex", ::D2Client::UI::Path::d2lua_ov_3232, "n");
+D2LUA_OV_CHECK("D2Client.UI.Path.LOADER_GetScreenResolutionMode", ::D2Client::UI::Path::d2lua_ov_3233, "n");
+D2LUA_OV_CHECK("D2Client.UI.Path.DRAW_GetTypeOfBorder", ::D2Client::UI::Path::d2lua_ov_3234, "n");
+D2LUA_OV_CHECK("D2Client.UI.Path.TypeOfUiOverlayOverWorld", ::D2Client::UI::Path::d2lua_ov_3235, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Path.GetMouseXOffset", ::D2Client::UI::Path::d2lua_ov_3236, "n");
+D2LUA_OV_CHECK("D2Client.UI.Path.GetMouseYOffset", ::D2Client::UI::Path::d2lua_ov_3237, "n");
+D2LUA_OV_CHECK("D2Client.UI.Path.DRAW_GetWorldOffsetX", ::D2Client::UI::Path::d2lua_ov_3238, "n");
+D2LUA_OV_CHECK("D2Client.UI.Path.DRAW_GetWorldOffsetY", ::D2Client::UI::Path::d2lua_ov_3239, "n");
+D2LUA_OV_CHECK("D2Client.UI.Path.ConvertCoordToPerspectiveView", ::D2Client::UI::Path::d2lua_ov_3240, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.Path.DRAW_DrawRoomUnits", ::D2Client::UI::Path::d2lua_ov_3241, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Path.DEBUG_DrawRoomBoundsRect", ::D2Client::UI::Path::d2lua_ov_3242, "vnnn");
+D2LUA_OV_CHECK("D2Client.UI.Path.DEBUG_DrawUnitShadowBounds", ::D2Client::UI::Path::d2lua_ov_3243, "vw");
+D2LUA_OV_CHECK("D2Client.UI.Path.DEBUG_DrawWarpUnitBounds", ::D2Client::UI::Path::d2lua_ov_3244, "v");
+D2LUA_OV_CHECK("D2Client.UI.Path.DRAW_UpdateMouseWorldOffsets", ::D2Client::UI::Path::d2lua_ov_3245, "v");
+D2LUA_OV_CHECK("D2Client.UI.Path.DRAW_DrawRoomCollisionGrid", ::D2Client::UI::Path::d2lua_ov_3246, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Path.DRAW_DrawRoomWallTiles", ::D2Client::UI::Path::d2lua_ov_3247, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Path.DEBUG_DrawLogicalRoomOverlay", ::D2Client::UI::Path::d2lua_ov_3248, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3231, "D2Client.UI.Path.LOADER_GetScreenResolutionTableIndex", ::D2Client::UI::Path::d2lua_ov_3231, 4, "n", ""),
-    D2LUA_OV(3232, "D2Client.UI.Path.LOADER_GetScreenResolutionMode", ::D2Client::UI::Path::d2lua_ov_3232, 4, "n", ""),
-    D2LUA_OV(3233, "D2Client.UI.Path.DRAW_GetTypeOfBorder", ::D2Client::UI::Path::d2lua_ov_3233, 4, "n", ""),
-    D2LUA_OV(3234, "D2Client.UI.Path.TypeOfUiOverlayOverWorld", ::D2Client::UI::Path::d2lua_ov_3234, 4, "vn", ""),
-    D2LUA_OV(3235, "D2Client.UI.Path.GetMouseXOffset", ::D2Client::UI::Path::d2lua_ov_3235, 4, "n", ""),
-    D2LUA_OV(3236, "D2Client.UI.Path.GetMouseYOffset", ::D2Client::UI::Path::d2lua_ov_3236, 4, "n", ""),
-    D2LUA_OV(3237, "D2Client.UI.Path.DRAW_GetWorldOffsetX", ::D2Client::UI::Path::d2lua_ov_3237, 4, "n", ""),
-    D2LUA_OV(3238, "D2Client.UI.Path.DRAW_GetWorldOffsetY", ::D2Client::UI::Path::d2lua_ov_3238, 4, "n", ""),
-    D2LUA_OV(3239, "D2Client.UI.Path.ConvertCoordToPerspectiveView", ::D2Client::UI::Path::d2lua_ov_3239, 4, "vpp", "int|int"),
-    D2LUA_OV(3240, "D2Client.UI.Path.DRAW_DrawRoomUnits", ::D2Client::UI::Path::d2lua_ov_3240, 4, "vp", "D2RoomStrc"),
-    D2LUA_OV(3241, "D2Client.UI.Path.DEBUG_DrawRoomBoundsRect", ::D2Client::UI::Path::d2lua_ov_3241, 4, "vnnn", ""),
-    D2LUA_OV(3242, "D2Client.UI.Path.DEBUG_DrawUnitShadowBounds", ::D2Client::UI::Path::d2lua_ov_3242, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3243, "D2Client.UI.Path.DEBUG_DrawWarpUnitBounds", ::D2Client::UI::Path::d2lua_ov_3243, 4, "v", ""),
-    D2LUA_OV(3244, "D2Client.UI.Path.DRAW_UpdateMouseWorldOffsets", ::D2Client::UI::Path::d2lua_ov_3244, 4, "v", ""),
-    D2LUA_OV(3245, "D2Client.UI.Path.DRAW_DrawRoomCollisionGrid", ::D2Client::UI::Path::d2lua_ov_3245, 4, "vp", "D2RoomStrc"),
-    D2LUA_OV(3246, "D2Client.UI.Path.DRAW_DrawRoomWallTiles", ::D2Client::UI::Path::d2lua_ov_3246, 4, "vp", "D2RoomStrc"),
-    D2LUA_OV(3247, "D2Client.UI.Path.DEBUG_DrawLogicalRoomOverlay", ::D2Client::UI::Path::d2lua_ov_3247, 4, "v", ""),
+    D2LUA_OV(3232, "D2Client.UI.Path.LOADER_GetScreenResolutionTableIndex", ::D2Client::UI::Path::d2lua_ov_3232, 4, "n", ""),
+    D2LUA_OV(3233, "D2Client.UI.Path.LOADER_GetScreenResolutionMode", ::D2Client::UI::Path::d2lua_ov_3233, 4, "n", ""),
+    D2LUA_OV(3234, "D2Client.UI.Path.DRAW_GetTypeOfBorder", ::D2Client::UI::Path::d2lua_ov_3234, 4, "n", ""),
+    D2LUA_OV(3235, "D2Client.UI.Path.TypeOfUiOverlayOverWorld", ::D2Client::UI::Path::d2lua_ov_3235, 4, "vn", ""),
+    D2LUA_OV(3236, "D2Client.UI.Path.GetMouseXOffset", ::D2Client::UI::Path::d2lua_ov_3236, 4, "n", ""),
+    D2LUA_OV(3237, "D2Client.UI.Path.GetMouseYOffset", ::D2Client::UI::Path::d2lua_ov_3237, 4, "n", ""),
+    D2LUA_OV(3238, "D2Client.UI.Path.DRAW_GetWorldOffsetX", ::D2Client::UI::Path::d2lua_ov_3238, 4, "n", ""),
+    D2LUA_OV(3239, "D2Client.UI.Path.DRAW_GetWorldOffsetY", ::D2Client::UI::Path::d2lua_ov_3239, 4, "n", ""),
+    D2LUA_OV(3240, "D2Client.UI.Path.ConvertCoordToPerspectiveView", ::D2Client::UI::Path::d2lua_ov_3240, 4, "vpp", "int|int"),
+    D2LUA_OV(3241, "D2Client.UI.Path.DRAW_DrawRoomUnits", ::D2Client::UI::Path::d2lua_ov_3241, 4, "vp", "D2RoomStrc"),
+    D2LUA_OV(3242, "D2Client.UI.Path.DEBUG_DrawRoomBoundsRect", ::D2Client::UI::Path::d2lua_ov_3242, 4, "vnnn", ""),
+    D2LUA_OV(3243, "D2Client.UI.Path.DEBUG_DrawUnitShadowBounds", ::D2Client::UI::Path::d2lua_ov_3243, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3244, "D2Client.UI.Path.DEBUG_DrawWarpUnitBounds", ::D2Client::UI::Path::d2lua_ov_3244, 4, "v", ""),
+    D2LUA_OV(3245, "D2Client.UI.Path.DRAW_UpdateMouseWorldOffsets", ::D2Client::UI::Path::d2lua_ov_3245, 4, "v", ""),
+    D2LUA_OV(3246, "D2Client.UI.Path.DRAW_DrawRoomCollisionGrid", ::D2Client::UI::Path::d2lua_ov_3246, 4, "vp", "D2RoomStrc"),
+    D2LUA_OV(3247, "D2Client.UI.Path.DRAW_DrawRoomWallTiles", ::D2Client::UI::Path::d2lua_ov_3247, 4, "vp", "D2RoomStrc"),
+    D2LUA_OV(3248, "D2Client.UI.Path.DEBUG_DrawLogicalRoomOverlay", ::D2Client::UI::Path::d2lua_ov_3248, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Path = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

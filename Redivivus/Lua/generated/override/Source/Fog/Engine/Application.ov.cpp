@@ -4,20 +4,20 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13247 = &Unreferenced_004067c0; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13248 = &Unreferenced_004067c0; }
 #if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_13248 = &PATH_GetKnownFolderPath; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_13249 = &PATH_GetKnownFolderPath; }
 #endif
 
-D2LUA_OV_CHECK("Fog.Engine.Application.Unreferenced_004067c0", ::Fog::Engine::Application::d2lua_ov_13247, "n");
+D2LUA_OV_CHECK("Fog.Engine.Application.Unreferenced_004067c0", ::Fog::Engine::Application::d2lua_ov_13248, "n");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.PATH_GetKnownFolderPath", ::Fog::Engine::Application::d2lua_ov_13248, "bpn");
+D2LUA_OV_CHECK("Fog.Engine.Application.PATH_GetKnownFolderPath", ::Fog::Engine::Application::d2lua_ov_13249, "bpn");
 #endif
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13247, "Fog.Engine.Application.Unreferenced_004067c0", ::Fog::Engine::Application::d2lua_ov_13247, 6, "n", ""),
+    D2LUA_OV(13248, "Fog.Engine.Application.Unreferenced_004067c0", ::Fog::Engine::Application::d2lua_ov_13248, 6, "n", ""),
 #if defined(_WIN32)
-    D2LUA_OV(13248, "Fog.Engine.Application.PATH_GetKnownFolderPath", ::Fog::Engine::Application::d2lua_ov_13248, 6, "bpn", "LPSTR"),
+    D2LUA_OV(13249, "Fog.Engine.Application.PATH_GetKnownFolderPath", ::Fog::Engine::Application::d2lua_ov_13249, 6, "bpn", "LPSTR"),
 #endif
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };

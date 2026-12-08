@@ -4,369 +4,369 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3305 = &SKILLDESC_InitMissileBuffers; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3306 = &SKILLDESC_GetStatNameString; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3307 = &GetSkillNameDescription; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3308 = &GetSkillShortDescription; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3309 = &GetSkillLongDescription; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3310 = &GetAltSkillDescription; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3311 = &SKILLDESC_ApplyAiCurseDivisor; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3312 = &ApplyPassiveFireMasteryDamage; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3313 = &ApplyPassiveLightningMasteryDamage; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3314 = &GetDamageTypeLocale; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3315 = &SKILLDESC_ElemTypeToColorIndex; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3316 = &SKILLDESC_GetAuraBonusDamage; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3317 = &SKILLDESC_AccumulateAuraBonusDmg; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3318 = &SKILLDESC_CalcSkillElemDamage; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3319 = &SKILLDESC_FormatIntValue; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3320 = &SKILLDESC_FormatDecimalValue; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3321 = &SKILLDESC_FormatDamageRange; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3322 = &SKILLDESC_FormatDamageRangeWithCalc; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3323 = &SKILLDESC_FormatDecimalRange; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3324 = &SKILLDESC_FormatRangeWithStrings; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3325 = &SKILLDESC_FormatRangeDivided; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3326 = &SKILLDESC_AppendStringLine; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3327 = &SKILLDESC_FormatStringWithCalc; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3328 = &SKILLDESC_FormatSignedValue; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3329 = &SKILLDESC_FormatDecimalWithStrings; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3330 = &SKILLDESC_FormatDecimalWithLabel; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3331 = &SKILLDESC_FormatValuePercentage; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3332 = &SKILLDESC_FormatValueTwoStrings; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3333 = &SKILLDESC_FormatTwoValuesSigned; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3334 = &SKILLDESC_FormatSignedRangeOrValue; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3335 = &SKILLDESC_FormatMinMaxRange; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3336 = &SKILLDESC_FormatMinMaxRangeLabelsFirst; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3337 = &SKILLDESC_FormatDamageMinMax; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3338 = &SKILLDESC_FormatThreeValues; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3339 = &SKILLDESC_FormatDecimalSigned; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3340 = &SKILLDESC_AppendLongDescription; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3341 = &DistanceToYardsText; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3342 = &SKILLDESC_FormatSkillCalcValue; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3343 = &SKILLDESC_DescLine1_SkillParams; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3344 = &SKILLDESC_CalcWeaponDamageRange; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3345 = &SKILLDESC_CalcElemDamageRange; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3346 = &AdjustDamageByType; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3347 = &SKILLDESC_CalcAttackRateBonus; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3348 = &SKILLDESC_CalcAttackRateForWeapon; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3349 = &SKILLDESC_CalcEquippedAttackRate; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3350 = &SKILLDESC_CalcCompareAttackRate; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3351 = &SKILLDESC_CalcAttackRateWithState; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3352 = &SKILLDESC_GetPrimaryWeapon; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3353 = &SKILLDESC_GetSecondaryWeapon; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3354 = &SKILLDESC_CalcDualWieldDamage; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3355 = &SKILLDESC_CalcDualWieldDmg; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3356 = &SKILLDESC_CalcDualWieldWithAR; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3357 = &SKILLDESC_CalcDualWieldWithARState; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3358 = &SKILLDESC_CalcDualWieldSimple; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3359 = &SKILLDESC_DrawDamageWithRange; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3360 = &SKILLDESC_DrawElemDamageWithRange; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3361 = &SKILLDESC_DrawDamageNumbers; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3362 = &SKILLDESC_DrawTwoLineText; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3363 = &SKILLDESC_DrawSingleNumber; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3364 = &SKILLDESC_DrawSkillDmgPhysical; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3365 = &SKILLDESC_DrawSkillDmgElemental; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3366 = &SKILLDESC_DrawSkillDmgWithElem; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3367 = &SKILLDESC_DrawSkillDmgType1; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3368 = &SKILLDESC_DrawSkillDmgType2; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3369 = &SKILLDESC_DrawSkillDmgType3; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3370 = &SKILLDESC_DrawSkillDmgBasic; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3371 = &SKILLDESC_CalcAuraDamageRange; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3372 = &SKILLDESC_DrawSkillDmgAura; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3373 = &SKILLDESC_DrawSkillDmgAuraElem; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3374 = &SKILLDESC_DrawSkillDmgDualWield; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3375 = &SKILLDESC_DrawSkillDmgComplex; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3376 = &SKILLDESC_DrawSkillDmgElem2H; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3377 = &SKILLDESC_DrawSkillDmgElem2HAlt; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3378 = &SKILLDESC_DrawSkillDmgRanged; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3379 = &SKILLDESC_DrawSkillDmgSimple; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3380 = &SKILLDESC_DrawSkillDmgPoisonRange; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3381 = &SKILLDESC_DrawSkillDmgBow; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3382 = &SKILLDESC_DrawSkillDmgThrow; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3383 = &SKILLDESC_DrawSkillDmgKick; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3384 = &SKILLDESC_DrawSkillDmgFist; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3385 = &SKILLDESC_DrawSkillDmgTrap; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3386 = &SKILLDESC_DrawSkillDmgConversion; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3387 = &SKILLDESC_DrawSkillDmgSummon; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3388 = &SKILLDESC_DrawSkillDmgProgressive; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3389 = &SKILLDESC_DrawSkillDmgProgElem; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3390 = &SKILLDESC_DescLineD_AppendDuration; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3391 = &DamgeTypeToText; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3392 = &SKILLDESC_DescLineA_AppendDamageType; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3393 = &SKILLDESC_DescLine32_MissileDamage; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3394 = &SKILLDESC_DescLine9_ElemDamage; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3395 = &SKILLDESC_DescLine8_AppendToHit; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3396 = &SKILLDESC_FormatMissileDamage; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3397 = &SKILLDESC_DescLine16_MissileDamage; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3398 = &SKILLDESC_DescLine1B_AppendDamage; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3399 = &SKILLDESC_DescLine1A_SkillDamage; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3400 = &SKILLDESC_DescLine3F_SignedPctRange; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3401 = &SKILLDESC_DescLine2A_DecimalRange; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3402 = &SKILLDESC_DescLine40_DecimalLabel; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3403 = &SKILLDESC_DescLine41_AppendStrings; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3404 = &SKILLDESC_DescLine45_DecimalLabel; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3405 = &SKILLDESC_DescLine42_CalcByIndex; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3406 = &SKILLDESC_DescLine27_SkillElemCalc; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3407 = &SKILLDESC_DescLine29_FormatMonster; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3408 = &SKILLDESC_DescLine2D_SkillPassive; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3409 = &SKILLDESC_DescLine22_SkillSynergies; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3410 = &SKILLDESC_DescLine35_BonusList; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3411 = &SKILLDESC_HasAnyClassSkill; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3412 = &SKILLDESC_IsSkillGrantedOnly; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3413 = &SKILLDESC_DrawSkillInfo; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3414 = &DRAW_UI_STAT_Damage; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3415 = &SKILLDESC_GetSkillBonusText; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3416 = &SKILLDESC_FormatValueWithSign; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3417 = &SKILLDESC_FormatValueWithPlusSign; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3418 = &SKILLDESC_DescLineB_SignedFormat; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3419 = &SKILLDESC_DescLineE_PerLevelBonus; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3420 = &SKILLDESC_DescLine30_DamageMinMax; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3421 = &SKILLDESC_ProcessDescLine; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3422 = &SKILLDESC_BuildSkillTooltip; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3423 = &SKILLDESC_BuildSkillTooltip_NoMaxLevelCheck; }
-namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3424 = &SKILLDESC_BuildSkillShortTooltip; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3306 = &SKILLDESC_InitMissileBuffers; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3307 = &SKILLDESC_GetStatNameString; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3308 = &GetSkillNameDescription; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3309 = &GetSkillShortDescription; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3310 = &GetSkillLongDescription; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3311 = &GetAltSkillDescription; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3312 = &SKILLDESC_ApplyAiCurseDivisor; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3313 = &ApplyPassiveFireMasteryDamage; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3314 = &ApplyPassiveLightningMasteryDamage; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3315 = &GetDamageTypeLocale; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3316 = &SKILLDESC_ElemTypeToColorIndex; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3317 = &SKILLDESC_GetAuraBonusDamage; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3318 = &SKILLDESC_AccumulateAuraBonusDmg; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3319 = &SKILLDESC_CalcSkillElemDamage; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3320 = &SKILLDESC_FormatIntValue; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3321 = &SKILLDESC_FormatDecimalValue; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3322 = &SKILLDESC_FormatDamageRange; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3323 = &SKILLDESC_FormatDamageRangeWithCalc; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3324 = &SKILLDESC_FormatDecimalRange; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3325 = &SKILLDESC_FormatRangeWithStrings; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3326 = &SKILLDESC_FormatRangeDivided; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3327 = &SKILLDESC_AppendStringLine; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3328 = &SKILLDESC_FormatStringWithCalc; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3329 = &SKILLDESC_FormatSignedValue; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3330 = &SKILLDESC_FormatDecimalWithStrings; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3331 = &SKILLDESC_FormatDecimalWithLabel; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3332 = &SKILLDESC_FormatValuePercentage; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3333 = &SKILLDESC_FormatValueTwoStrings; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3334 = &SKILLDESC_FormatTwoValuesSigned; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3335 = &SKILLDESC_FormatSignedRangeOrValue; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3336 = &SKILLDESC_FormatMinMaxRange; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3337 = &SKILLDESC_FormatMinMaxRangeLabelsFirst; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3338 = &SKILLDESC_FormatDamageMinMax; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3339 = &SKILLDESC_FormatThreeValues; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3340 = &SKILLDESC_FormatDecimalSigned; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3341 = &SKILLDESC_AppendLongDescription; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3342 = &DistanceToYardsText; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3343 = &SKILLDESC_FormatSkillCalcValue; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3344 = &SKILLDESC_DescLine1_SkillParams; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3345 = &SKILLDESC_CalcWeaponDamageRange; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3346 = &SKILLDESC_CalcElemDamageRange; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3347 = &AdjustDamageByType; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3348 = &SKILLDESC_CalcAttackRateBonus; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3349 = &SKILLDESC_CalcAttackRateForWeapon; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3350 = &SKILLDESC_CalcEquippedAttackRate; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3351 = &SKILLDESC_CalcCompareAttackRate; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3352 = &SKILLDESC_CalcAttackRateWithState; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3353 = &SKILLDESC_GetPrimaryWeapon; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3354 = &SKILLDESC_GetSecondaryWeapon; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3355 = &SKILLDESC_CalcDualWieldDamage; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3356 = &SKILLDESC_CalcDualWieldDmg; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3357 = &SKILLDESC_CalcDualWieldWithAR; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3358 = &SKILLDESC_CalcDualWieldWithARState; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3359 = &SKILLDESC_CalcDualWieldSimple; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3360 = &SKILLDESC_DrawDamageWithRange; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3361 = &SKILLDESC_DrawElemDamageWithRange; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3362 = &SKILLDESC_DrawDamageNumbers; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3363 = &SKILLDESC_DrawTwoLineText; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3364 = &SKILLDESC_DrawSingleNumber; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3365 = &SKILLDESC_DrawSkillDmgPhysical; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3366 = &SKILLDESC_DrawSkillDmgElemental; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3367 = &SKILLDESC_DrawSkillDmgWithElem; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3368 = &SKILLDESC_DrawSkillDmgType1; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3369 = &SKILLDESC_DrawSkillDmgType2; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3370 = &SKILLDESC_DrawSkillDmgType3; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3371 = &SKILLDESC_DrawSkillDmgBasic; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3372 = &SKILLDESC_CalcAuraDamageRange; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3373 = &SKILLDESC_DrawSkillDmgAura; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3374 = &SKILLDESC_DrawSkillDmgAuraElem; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3375 = &SKILLDESC_DrawSkillDmgDualWield; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3376 = &SKILLDESC_DrawSkillDmgComplex; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3377 = &SKILLDESC_DrawSkillDmgElem2H; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3378 = &SKILLDESC_DrawSkillDmgElem2HAlt; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3379 = &SKILLDESC_DrawSkillDmgRanged; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3380 = &SKILLDESC_DrawSkillDmgSimple; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3381 = &SKILLDESC_DrawSkillDmgPoisonRange; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3382 = &SKILLDESC_DrawSkillDmgBow; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3383 = &SKILLDESC_DrawSkillDmgThrow; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3384 = &SKILLDESC_DrawSkillDmgKick; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3385 = &SKILLDESC_DrawSkillDmgFist; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3386 = &SKILLDESC_DrawSkillDmgTrap; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3387 = &SKILLDESC_DrawSkillDmgConversion; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3388 = &SKILLDESC_DrawSkillDmgSummon; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3389 = &SKILLDESC_DrawSkillDmgProgressive; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3390 = &SKILLDESC_DrawSkillDmgProgElem; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3391 = &SKILLDESC_DescLineD_AppendDuration; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3392 = &DamgeTypeToText; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3393 = &SKILLDESC_DescLineA_AppendDamageType; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3394 = &SKILLDESC_DescLine32_MissileDamage; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3395 = &SKILLDESC_DescLine9_ElemDamage; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3396 = &SKILLDESC_DescLine8_AppendToHit; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3397 = &SKILLDESC_FormatMissileDamage; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3398 = &SKILLDESC_DescLine16_MissileDamage; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3399 = &SKILLDESC_DescLine1B_AppendDamage; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3400 = &SKILLDESC_DescLine1A_SkillDamage; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3401 = &SKILLDESC_DescLine3F_SignedPctRange; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3402 = &SKILLDESC_DescLine2A_DecimalRange; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3403 = &SKILLDESC_DescLine40_DecimalLabel; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3404 = &SKILLDESC_DescLine41_AppendStrings; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3405 = &SKILLDESC_DescLine45_DecimalLabel; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3406 = &SKILLDESC_DescLine42_CalcByIndex; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3407 = &SKILLDESC_DescLine27_SkillElemCalc; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3408 = &SKILLDESC_DescLine29_FormatMonster; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3409 = &SKILLDESC_DescLine2D_SkillPassive; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3410 = &SKILLDESC_DescLine22_SkillSynergies; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3411 = &SKILLDESC_DescLine35_BonusList; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3412 = &SKILLDESC_HasAnyClassSkill; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3413 = &SKILLDESC_IsSkillGrantedOnly; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3414 = &SKILLDESC_DrawSkillInfo; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3415 = &DRAW_UI_STAT_Damage; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3416 = &SKILLDESC_GetSkillBonusText; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3417 = &SKILLDESC_FormatValueWithSign; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3418 = &SKILLDESC_FormatValueWithPlusSign; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3419 = &SKILLDESC_DescLineB_SignedFormat; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3420 = &SKILLDESC_DescLineE_PerLevelBonus; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3421 = &SKILLDESC_DescLine30_DamageMinMax; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3422 = &SKILLDESC_ProcessDescLine; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3423 = &SKILLDESC_BuildSkillTooltip; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3424 = &SKILLDESC_BuildSkillTooltip_NoMaxLevelCheck; }
+namespace D2Client::UI::SkillDesc { constexpr auto d2lua_ov_3425 = &SKILLDESC_BuildSkillShortTooltip; }
 
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_InitMissileBuffers", ::D2Client::UI::SkillDesc::d2lua_ov_3305, "pp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_GetStatNameString", ::D2Client::UI::SkillDesc::d2lua_ov_3306, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.GetSkillNameDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3307, "nn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.GetSkillShortDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3308, "nn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.GetSkillLongDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3309, "nn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.GetAltSkillDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3310, "nn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_ApplyAiCurseDivisor", ::D2Client::UI::SkillDesc::d2lua_ov_3311, "nn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.ApplyPassiveFireMasteryDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3312, "vppp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.ApplyPassiveLightningMasteryDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3313, "vppp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.GetDamageTypeLocale", ::D2Client::UI::SkillDesc::d2lua_ov_3314, "nn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_ElemTypeToColorIndex", ::D2Client::UI::SkillDesc::d2lua_ov_3315, "nn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_GetAuraBonusDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3316, "n");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_AccumulateAuraBonusDmg", ::D2Client::UI::SkillDesc::d2lua_ov_3317, "nwppp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcSkillElemDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3318, "vwppppn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatIntValue", ::D2Client::UI::SkillDesc::d2lua_ov_3319, "npnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalValue", ::D2Client::UI::SkillDesc::d2lua_ov_3320, "npnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_3321, "vnpnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatDamageRangeWithCalc", ::D2Client::UI::SkillDesc::d2lua_ov_3322, "nnnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalRange", ::D2Client::UI::SkillDesc::d2lua_ov_3323, "vpnnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatRangeWithStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3324, "nnpnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatRangeDivided", ::D2Client::UI::SkillDesc::d2lua_ov_3325, "npnnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_AppendStringLine", ::D2Client::UI::SkillDesc::d2lua_ov_3326, "nnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatStringWithCalc", ::D2Client::UI::SkillDesc::d2lua_ov_3327, "nnnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatSignedValue", ::D2Client::UI::SkillDesc::d2lua_ov_3328, "npnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalWithStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3329, "nnnnnpn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalWithLabel", ::D2Client::UI::SkillDesc::d2lua_ov_3330, "npnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatValuePercentage", ::D2Client::UI::SkillDesc::d2lua_ov_3331, "nnnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatValueTwoStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3332, "nnnnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatTwoValuesSigned", ::D2Client::UI::SkillDesc::d2lua_ov_3333, "nnnnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatSignedRangeOrValue", ::D2Client::UI::SkillDesc::d2lua_ov_3334, "nnnnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatMinMaxRange", ::D2Client::UI::SkillDesc::d2lua_ov_3335, "nnnpnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatMinMaxRangeLabelsFirst", ::D2Client::UI::SkillDesc::d2lua_ov_3336, "nnnpnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatDamageMinMax", ::D2Client::UI::SkillDesc::d2lua_ov_3337, "nnnpnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatThreeValues", ::D2Client::UI::SkillDesc::d2lua_ov_3338, "nnnnnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalSigned", ::D2Client::UI::SkillDesc::d2lua_ov_3339, "nnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_AppendLongDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3340, "nnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.DistanceToYardsText", ::D2Client::UI::SkillDesc::d2lua_ov_3341, "nnpn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatSkillCalcValue", ::D2Client::UI::SkillDesc::d2lua_ov_3342, "nnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine1_SkillParams", ::D2Client::UI::SkillDesc::d2lua_ov_3343, "nppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcWeaponDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_3344, "nwpppnpnwnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcElemDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_3345, "nwpppp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.AdjustDamageByType", ::D2Client::UI::SkillDesc::d2lua_ov_3346, "vwppn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcAttackRateBonus", ::D2Client::UI::SkillDesc::d2lua_ov_3347, "nppnpww");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcAttackRateForWeapon", ::D2Client::UI::SkillDesc::d2lua_ov_3348, "vwpppnnpnw");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcEquippedAttackRate", ::D2Client::UI::SkillDesc::d2lua_ov_3349, "vwppnpppp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcCompareAttackRate", ::D2Client::UI::SkillDesc::d2lua_ov_3350, "vwppnpppp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcAttackRateWithState", ::D2Client::UI::SkillDesc::d2lua_ov_3351, "nppnpww");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_GetPrimaryWeapon", ::D2Client::UI::SkillDesc::d2lua_ov_3352, "ww");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_GetSecondaryWeapon", ::D2Client::UI::SkillDesc::d2lua_ov_3353, "ww");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3354, "nwppppppppnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldDmg", ::D2Client::UI::SkillDesc::d2lua_ov_3355, "vppwpppn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldWithAR", ::D2Client::UI::SkillDesc::d2lua_ov_3356, "vwppnpppp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldWithARState", ::D2Client::UI::SkillDesc::d2lua_ov_3357, "vwppnpppp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldSimple", ::D2Client::UI::SkillDesc::d2lua_ov_3358, "vwppnpppp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawDamageWithRange", ::D2Client::UI::SkillDesc::d2lua_ov_3359, "vwpppnnpnw");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawElemDamageWithRange", ::D2Client::UI::SkillDesc::d2lua_ov_3360, "vwppppwn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawDamageNumbers", ::D2Client::UI::SkillDesc::d2lua_ov_3361, "vnnnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawTwoLineText", ::D2Client::UI::SkillDesc::d2lua_ov_3362, "vppnnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSingleNumber", ::D2Client::UI::SkillDesc::d2lua_ov_3363, "vnnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgPhysical", ::D2Client::UI::SkillDesc::d2lua_ov_3364, "vwppnpnnnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgElemental", ::D2Client::UI::SkillDesc::d2lua_ov_3365, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgWithElem", ::D2Client::UI::SkillDesc::d2lua_ov_3366, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgType1", ::D2Client::UI::SkillDesc::d2lua_ov_3367, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgType2", ::D2Client::UI::SkillDesc::d2lua_ov_3368, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgType3", ::D2Client::UI::SkillDesc::d2lua_ov_3369, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgBasic", ::D2Client::UI::SkillDesc::d2lua_ov_3370, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcAuraDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_3371, "vwpppnnpnw");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgAura", ::D2Client::UI::SkillDesc::d2lua_ov_3372, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgAuraElem", ::D2Client::UI::SkillDesc::d2lua_ov_3373, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgDualWield", ::D2Client::UI::SkillDesc::d2lua_ov_3374, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgComplex", ::D2Client::UI::SkillDesc::d2lua_ov_3375, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgElem2H", ::D2Client::UI::SkillDesc::d2lua_ov_3376, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgElem2HAlt", ::D2Client::UI::SkillDesc::d2lua_ov_3377, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgRanged", ::D2Client::UI::SkillDesc::d2lua_ov_3378, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgSimple", ::D2Client::UI::SkillDesc::d2lua_ov_3379, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgPoisonRange", ::D2Client::UI::SkillDesc::d2lua_ov_3380, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgBow", ::D2Client::UI::SkillDesc::d2lua_ov_3381, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgThrow", ::D2Client::UI::SkillDesc::d2lua_ov_3382, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgKick", ::D2Client::UI::SkillDesc::d2lua_ov_3383, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgFist", ::D2Client::UI::SkillDesc::d2lua_ov_3384, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgTrap", ::D2Client::UI::SkillDesc::d2lua_ov_3385, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgConversion", ::D2Client::UI::SkillDesc::d2lua_ov_3386, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgSummon", ::D2Client::UI::SkillDesc::d2lua_ov_3387, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgProgressive", ::D2Client::UI::SkillDesc::d2lua_ov_3388, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgProgElem", ::D2Client::UI::SkillDesc::d2lua_ov_3389, "vwppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLineD_AppendDuration", ::D2Client::UI::SkillDesc::d2lua_ov_3390, "vpnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.DamgeTypeToText", ::D2Client::UI::SkillDesc::d2lua_ov_3391, "npnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLineA_AppendDamageType", ::D2Client::UI::SkillDesc::d2lua_ov_3392, "nwppnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine32_MissileDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3393, "nwnnpn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine9_ElemDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3394, "nwpnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine8_AppendToHit", ::D2Client::UI::SkillDesc::d2lua_ov_3395, "nnwpn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatMissileDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3396, "nnnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine16_MissileDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3397, "vwpnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine1B_AppendDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3398, "vwnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine1A_SkillDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3399, "vppwnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine3F_SignedPctRange", ::D2Client::UI::SkillDesc::d2lua_ov_3400, "nnnnnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine2A_DecimalRange", ::D2Client::UI::SkillDesc::d2lua_ov_3401, "nnnnnnpn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine40_DecimalLabel", ::D2Client::UI::SkillDesc::d2lua_ov_3402, "nnnnnpn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine41_AppendStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3403, "nnpn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine45_DecimalLabel", ::D2Client::UI::SkillDesc::d2lua_ov_3404, "nnnnnpn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine42_CalcByIndex", ::D2Client::UI::SkillDesc::d2lua_ov_3405, "nnnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine27_SkillElemCalc", ::D2Client::UI::SkillDesc::d2lua_ov_3406, "nwpnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine29_FormatMonster", ::D2Client::UI::SkillDesc::d2lua_ov_3407, "nppnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine2D_SkillPassive", ::D2Client::UI::SkillDesc::d2lua_ov_3408, "nnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine22_SkillSynergies", ::D2Client::UI::SkillDesc::d2lua_ov_3409, "nwpnpn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine35_BonusList", ::D2Client::UI::SkillDesc::d2lua_ov_3410, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_HasAnyClassSkill", ::D2Client::UI::SkillDesc::d2lua_ov_3411, "nw");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_IsSkillGrantedOnly", ::D2Client::UI::SkillDesc::d2lua_ov_3412, "nwn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillInfo", ::D2Client::UI::SkillDesc::d2lua_ov_3413, "vwpn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.DRAW_UI_STAT_Damage", ::D2Client::UI::SkillDesc::d2lua_ov_3414, "vw");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_GetSkillBonusText", ::D2Client::UI::SkillDesc::d2lua_ov_3415, "nwn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatValueWithSign", ::D2Client::UI::SkillDesc::d2lua_ov_3416, "npnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatValueWithPlusSign", ::D2Client::UI::SkillDesc::d2lua_ov_3417, "nnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLineB_SignedFormat", ::D2Client::UI::SkillDesc::d2lua_ov_3418, "nnwnpp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLineE_PerLevelBonus", ::D2Client::UI::SkillDesc::d2lua_ov_3419, "nwppnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine30_DamageMinMax", ::D2Client::UI::SkillDesc::d2lua_ov_3420, "nwpnpn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_ProcessDescLine", ::D2Client::UI::SkillDesc::d2lua_ov_3421, "nwppnnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_BuildSkillTooltip", ::D2Client::UI::SkillDesc::d2lua_ov_3422, "vwnnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_BuildSkillTooltip_NoMaxLevelCheck", ::D2Client::UI::SkillDesc::d2lua_ov_3423, "vwnnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_BuildSkillShortTooltip", ::D2Client::UI::SkillDesc::d2lua_ov_3424, "vwnnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_InitMissileBuffers", ::D2Client::UI::SkillDesc::d2lua_ov_3306, "pp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_GetStatNameString", ::D2Client::UI::SkillDesc::d2lua_ov_3307, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.GetSkillNameDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3308, "nn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.GetSkillShortDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3309, "nn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.GetSkillLongDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3310, "nn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.GetAltSkillDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3311, "nn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_ApplyAiCurseDivisor", ::D2Client::UI::SkillDesc::d2lua_ov_3312, "nn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.ApplyPassiveFireMasteryDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3313, "vppp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.ApplyPassiveLightningMasteryDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3314, "vppp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.GetDamageTypeLocale", ::D2Client::UI::SkillDesc::d2lua_ov_3315, "nn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_ElemTypeToColorIndex", ::D2Client::UI::SkillDesc::d2lua_ov_3316, "nn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_GetAuraBonusDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3317, "n");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_AccumulateAuraBonusDmg", ::D2Client::UI::SkillDesc::d2lua_ov_3318, "nwppp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcSkillElemDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3319, "vwppppn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatIntValue", ::D2Client::UI::SkillDesc::d2lua_ov_3320, "npnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalValue", ::D2Client::UI::SkillDesc::d2lua_ov_3321, "npnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_3322, "vnpnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatDamageRangeWithCalc", ::D2Client::UI::SkillDesc::d2lua_ov_3323, "nnnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalRange", ::D2Client::UI::SkillDesc::d2lua_ov_3324, "vpnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatRangeWithStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3325, "nnpnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatRangeDivided", ::D2Client::UI::SkillDesc::d2lua_ov_3326, "npnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_AppendStringLine", ::D2Client::UI::SkillDesc::d2lua_ov_3327, "nnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatStringWithCalc", ::D2Client::UI::SkillDesc::d2lua_ov_3328, "nnnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatSignedValue", ::D2Client::UI::SkillDesc::d2lua_ov_3329, "npnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalWithStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3330, "nnnnnpn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalWithLabel", ::D2Client::UI::SkillDesc::d2lua_ov_3331, "npnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatValuePercentage", ::D2Client::UI::SkillDesc::d2lua_ov_3332, "nnnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatValueTwoStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3333, "nnnnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatTwoValuesSigned", ::D2Client::UI::SkillDesc::d2lua_ov_3334, "nnnnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatSignedRangeOrValue", ::D2Client::UI::SkillDesc::d2lua_ov_3335, "nnnnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatMinMaxRange", ::D2Client::UI::SkillDesc::d2lua_ov_3336, "nnnpnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatMinMaxRangeLabelsFirst", ::D2Client::UI::SkillDesc::d2lua_ov_3337, "nnnpnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatDamageMinMax", ::D2Client::UI::SkillDesc::d2lua_ov_3338, "nnnpnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatThreeValues", ::D2Client::UI::SkillDesc::d2lua_ov_3339, "nnnnnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalSigned", ::D2Client::UI::SkillDesc::d2lua_ov_3340, "nnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_AppendLongDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3341, "nnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.DistanceToYardsText", ::D2Client::UI::SkillDesc::d2lua_ov_3342, "nnpn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatSkillCalcValue", ::D2Client::UI::SkillDesc::d2lua_ov_3343, "nnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine1_SkillParams", ::D2Client::UI::SkillDesc::d2lua_ov_3344, "nppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcWeaponDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_3345, "nwpppnpnwnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcElemDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_3346, "nwpppp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.AdjustDamageByType", ::D2Client::UI::SkillDesc::d2lua_ov_3347, "vwppn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcAttackRateBonus", ::D2Client::UI::SkillDesc::d2lua_ov_3348, "nppnpww");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcAttackRateForWeapon", ::D2Client::UI::SkillDesc::d2lua_ov_3349, "vwpppnnpnw");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcEquippedAttackRate", ::D2Client::UI::SkillDesc::d2lua_ov_3350, "vwppnpppp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcCompareAttackRate", ::D2Client::UI::SkillDesc::d2lua_ov_3351, "vwppnpppp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcAttackRateWithState", ::D2Client::UI::SkillDesc::d2lua_ov_3352, "nppnpww");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_GetPrimaryWeapon", ::D2Client::UI::SkillDesc::d2lua_ov_3353, "ww");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_GetSecondaryWeapon", ::D2Client::UI::SkillDesc::d2lua_ov_3354, "ww");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3355, "nwppppppppnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldDmg", ::D2Client::UI::SkillDesc::d2lua_ov_3356, "vppwpppn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldWithAR", ::D2Client::UI::SkillDesc::d2lua_ov_3357, "vwppnpppp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldWithARState", ::D2Client::UI::SkillDesc::d2lua_ov_3358, "vwppnpppp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldSimple", ::D2Client::UI::SkillDesc::d2lua_ov_3359, "vwppnpppp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawDamageWithRange", ::D2Client::UI::SkillDesc::d2lua_ov_3360, "vwpppnnpnw");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawElemDamageWithRange", ::D2Client::UI::SkillDesc::d2lua_ov_3361, "vwppppwn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawDamageNumbers", ::D2Client::UI::SkillDesc::d2lua_ov_3362, "vnnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawTwoLineText", ::D2Client::UI::SkillDesc::d2lua_ov_3363, "vppnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSingleNumber", ::D2Client::UI::SkillDesc::d2lua_ov_3364, "vnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgPhysical", ::D2Client::UI::SkillDesc::d2lua_ov_3365, "vwppnpnnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgElemental", ::D2Client::UI::SkillDesc::d2lua_ov_3366, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgWithElem", ::D2Client::UI::SkillDesc::d2lua_ov_3367, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgType1", ::D2Client::UI::SkillDesc::d2lua_ov_3368, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgType2", ::D2Client::UI::SkillDesc::d2lua_ov_3369, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgType3", ::D2Client::UI::SkillDesc::d2lua_ov_3370, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgBasic", ::D2Client::UI::SkillDesc::d2lua_ov_3371, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcAuraDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_3372, "vwpppnnpnw");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgAura", ::D2Client::UI::SkillDesc::d2lua_ov_3373, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgAuraElem", ::D2Client::UI::SkillDesc::d2lua_ov_3374, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgDualWield", ::D2Client::UI::SkillDesc::d2lua_ov_3375, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgComplex", ::D2Client::UI::SkillDesc::d2lua_ov_3376, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgElem2H", ::D2Client::UI::SkillDesc::d2lua_ov_3377, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgElem2HAlt", ::D2Client::UI::SkillDesc::d2lua_ov_3378, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgRanged", ::D2Client::UI::SkillDesc::d2lua_ov_3379, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgSimple", ::D2Client::UI::SkillDesc::d2lua_ov_3380, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgPoisonRange", ::D2Client::UI::SkillDesc::d2lua_ov_3381, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgBow", ::D2Client::UI::SkillDesc::d2lua_ov_3382, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgThrow", ::D2Client::UI::SkillDesc::d2lua_ov_3383, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgKick", ::D2Client::UI::SkillDesc::d2lua_ov_3384, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgFist", ::D2Client::UI::SkillDesc::d2lua_ov_3385, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgTrap", ::D2Client::UI::SkillDesc::d2lua_ov_3386, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgConversion", ::D2Client::UI::SkillDesc::d2lua_ov_3387, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgSummon", ::D2Client::UI::SkillDesc::d2lua_ov_3388, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgProgressive", ::D2Client::UI::SkillDesc::d2lua_ov_3389, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgProgElem", ::D2Client::UI::SkillDesc::d2lua_ov_3390, "vwppnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLineD_AppendDuration", ::D2Client::UI::SkillDesc::d2lua_ov_3391, "vpnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.DamgeTypeToText", ::D2Client::UI::SkillDesc::d2lua_ov_3392, "npnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLineA_AppendDamageType", ::D2Client::UI::SkillDesc::d2lua_ov_3393, "nwppnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine32_MissileDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3394, "nwnnpn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine9_ElemDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3395, "nwpnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine8_AppendToHit", ::D2Client::UI::SkillDesc::d2lua_ov_3396, "nnwpn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatMissileDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3397, "nnnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine16_MissileDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3398, "vwpnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine1B_AppendDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3399, "vwnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine1A_SkillDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3400, "vppwnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine3F_SignedPctRange", ::D2Client::UI::SkillDesc::d2lua_ov_3401, "nnnnnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine2A_DecimalRange", ::D2Client::UI::SkillDesc::d2lua_ov_3402, "nnnnnnpn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine40_DecimalLabel", ::D2Client::UI::SkillDesc::d2lua_ov_3403, "nnnnnpn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine41_AppendStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3404, "nnpn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine45_DecimalLabel", ::D2Client::UI::SkillDesc::d2lua_ov_3405, "nnnnnpn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine42_CalcByIndex", ::D2Client::UI::SkillDesc::d2lua_ov_3406, "nnnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine27_SkillElemCalc", ::D2Client::UI::SkillDesc::d2lua_ov_3407, "nwpnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine29_FormatMonster", ::D2Client::UI::SkillDesc::d2lua_ov_3408, "nppnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine2D_SkillPassive", ::D2Client::UI::SkillDesc::d2lua_ov_3409, "nnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine22_SkillSynergies", ::D2Client::UI::SkillDesc::d2lua_ov_3410, "nwpnpn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine35_BonusList", ::D2Client::UI::SkillDesc::d2lua_ov_3411, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_HasAnyClassSkill", ::D2Client::UI::SkillDesc::d2lua_ov_3412, "nw");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_IsSkillGrantedOnly", ::D2Client::UI::SkillDesc::d2lua_ov_3413, "nwn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillInfo", ::D2Client::UI::SkillDesc::d2lua_ov_3414, "vwpn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.DRAW_UI_STAT_Damage", ::D2Client::UI::SkillDesc::d2lua_ov_3415, "vw");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_GetSkillBonusText", ::D2Client::UI::SkillDesc::d2lua_ov_3416, "nwn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatValueWithSign", ::D2Client::UI::SkillDesc::d2lua_ov_3417, "npnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatValueWithPlusSign", ::D2Client::UI::SkillDesc::d2lua_ov_3418, "nnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLineB_SignedFormat", ::D2Client::UI::SkillDesc::d2lua_ov_3419, "nnwnpp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLineE_PerLevelBonus", ::D2Client::UI::SkillDesc::d2lua_ov_3420, "nwppnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine30_DamageMinMax", ::D2Client::UI::SkillDesc::d2lua_ov_3421, "nwpnpn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_ProcessDescLine", ::D2Client::UI::SkillDesc::d2lua_ov_3422, "nwppnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_BuildSkillTooltip", ::D2Client::UI::SkillDesc::d2lua_ov_3423, "vwnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_BuildSkillTooltip_NoMaxLevelCheck", ::D2Client::UI::SkillDesc::d2lua_ov_3424, "vwnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_BuildSkillShortTooltip", ::D2Client::UI::SkillDesc::d2lua_ov_3425, "vwnnnnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3305, "D2Client.UI.SkillDesc.SKILLDESC_InitMissileBuffers", ::D2Client::UI::SkillDesc::d2lua_ov_3305, 4, "pp", "D2QuestLogStrc|D2QuestLogStrc"),
-    D2LUA_OV(3306, "D2Client.UI.SkillDesc.SKILLDESC_GetStatNameString", ::D2Client::UI::SkillDesc::d2lua_ov_3306, 4, "nnn", ""),
-    D2LUA_OV(3307, "D2Client.UI.SkillDesc.GetSkillNameDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3307, 4, "nn", ""),
-    D2LUA_OV(3308, "D2Client.UI.SkillDesc.GetSkillShortDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3308, 4, "nn", ""),
-    D2LUA_OV(3309, "D2Client.UI.SkillDesc.GetSkillLongDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3309, 4, "nn", ""),
-    D2LUA_OV(3310, "D2Client.UI.SkillDesc.GetAltSkillDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3310, 4, "nn", ""),
-    D2LUA_OV(3311, "D2Client.UI.SkillDesc.SKILLDESC_ApplyAiCurseDivisor", ::D2Client::UI::SkillDesc::d2lua_ov_3311, 4, "nn", ""),
-    D2LUA_OV(3312, "D2Client.UI.SkillDesc.ApplyPassiveFireMasteryDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3312, 4, "vppp", "D2SkillsTxt|int32_t|int32_t"),
-    D2LUA_OV(3313, "D2Client.UI.SkillDesc.ApplyPassiveLightningMasteryDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3313, 4, "vppp", "D2SkillsTxt|int32_t|int32_t"),
-    D2LUA_OV(3314, "D2Client.UI.SkillDesc.GetDamageTypeLocale", ::D2Client::UI::SkillDesc::d2lua_ov_3314, 4, "nn", ""),
-    D2LUA_OV(3315, "D2Client.UI.SkillDesc.SKILLDESC_ElemTypeToColorIndex", ::D2Client::UI::SkillDesc::d2lua_ov_3315, 4, "nn", ""),
-    D2LUA_OV(3316, "D2Client.UI.SkillDesc.SKILLDESC_GetAuraBonusDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3316, 4, "n", ""),
-    D2LUA_OV(3317, "D2Client.UI.SkillDesc.SKILLDESC_AccumulateAuraBonusDmg", ::D2Client::UI::SkillDesc::d2lua_ov_3317, 4, "nwppp", "D2UnitStrc|int|int|uint32_t"),
-    D2LUA_OV(3318, "D2Client.UI.SkillDesc.SKILLDESC_CalcSkillElemDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3318, 4, "vwppppn", "D2UnitStrc|int|int|int32_t|D2SkillsTxt"),
-    D2LUA_OV(3319, "D2Client.UI.SkillDesc.SKILLDESC_FormatIntValue", ::D2Client::UI::SkillDesc::d2lua_ov_3319, 4, "npnn", "uint16_t"),
-    D2LUA_OV(3320, "D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalValue", ::D2Client::UI::SkillDesc::d2lua_ov_3320, 4, "npnnn", "uint16_t"),
-    D2LUA_OV(3321, "D2Client.UI.SkillDesc.SKILLDESC_FormatDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_3321, 4, "vnpnnn", "uint16_t"),
-    D2LUA_OV(3322, "D2Client.UI.SkillDesc.SKILLDESC_FormatDamageRangeWithCalc", ::D2Client::UI::SkillDesc::d2lua_ov_3322, 4, "nnnnp", "uint16_t"),
-    D2LUA_OV(3323, "D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalRange", ::D2Client::UI::SkillDesc::d2lua_ov_3323, 4, "vpnnnnn", "uint16_t"),
-    D2LUA_OV(3324, "D2Client.UI.SkillDesc.SKILLDESC_FormatRangeWithStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3324, 4, "nnpnn", "uint16_t"),
-    D2LUA_OV(3325, "D2Client.UI.SkillDesc.SKILLDESC_FormatRangeDivided", ::D2Client::UI::SkillDesc::d2lua_ov_3325, 4, "npnnnnn", "uint16_t"),
-    D2LUA_OV(3326, "D2Client.UI.SkillDesc.SKILLDESC_AppendStringLine", ::D2Client::UI::SkillDesc::d2lua_ov_3326, 4, "nnp", "uint16_t"),
-    D2LUA_OV(3327, "D2Client.UI.SkillDesc.SKILLDESC_FormatStringWithCalc", ::D2Client::UI::SkillDesc::d2lua_ov_3327, 4, "nnnnp", "uint16_t"),
-    D2LUA_OV(3328, "D2Client.UI.SkillDesc.SKILLDESC_FormatSignedValue", ::D2Client::UI::SkillDesc::d2lua_ov_3328, 4, "npnnn", "uint16_t"),
-    D2LUA_OV(3329, "D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalWithStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3329, 4, "nnnnnpn", "uint16_t"),
-    D2LUA_OV(3330, "D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalWithLabel", ::D2Client::UI::SkillDesc::d2lua_ov_3330, 4, "npnnnn", "uint16_t"),
-    D2LUA_OV(3331, "D2Client.UI.SkillDesc.SKILLDESC_FormatValuePercentage", ::D2Client::UI::SkillDesc::d2lua_ov_3331, 4, "nnnnp", "uint16_t"),
-    D2LUA_OV(3332, "D2Client.UI.SkillDesc.SKILLDESC_FormatValueTwoStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3332, 4, "nnnnnp", "uint16_t"),
-    D2LUA_OV(3333, "D2Client.UI.SkillDesc.SKILLDESC_FormatTwoValuesSigned", ::D2Client::UI::SkillDesc::d2lua_ov_3333, 4, "nnnnnp", "uint16_t"),
-    D2LUA_OV(3334, "D2Client.UI.SkillDesc.SKILLDESC_FormatSignedRangeOrValue", ::D2Client::UI::SkillDesc::d2lua_ov_3334, 4, "nnnnnp", "uint16_t"),
-    D2LUA_OV(3335, "D2Client.UI.SkillDesc.SKILLDESC_FormatMinMaxRange", ::D2Client::UI::SkillDesc::d2lua_ov_3335, 4, "nnnpnnn", "uint16_t"),
-    D2LUA_OV(3336, "D2Client.UI.SkillDesc.SKILLDESC_FormatMinMaxRangeLabelsFirst", ::D2Client::UI::SkillDesc::d2lua_ov_3336, 4, "nnnpnnn", "uint16_t"),
-    D2LUA_OV(3337, "D2Client.UI.SkillDesc.SKILLDESC_FormatDamageMinMax", ::D2Client::UI::SkillDesc::d2lua_ov_3337, 4, "nnnpnnn", "uint16_t"),
-    D2LUA_OV(3338, "D2Client.UI.SkillDesc.SKILLDESC_FormatThreeValues", ::D2Client::UI::SkillDesc::d2lua_ov_3338, 4, "nnnnnnp", "uint16_t"),
-    D2LUA_OV(3339, "D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalSigned", ::D2Client::UI::SkillDesc::d2lua_ov_3339, 4, "nnnp", "uint16_t"),
-    D2LUA_OV(3340, "D2Client.UI.SkillDesc.SKILLDESC_AppendLongDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3340, 4, "nnp", "uint16_t"),
-    D2LUA_OV(3341, "D2Client.UI.SkillDesc.DistanceToYardsText", ::D2Client::UI::SkillDesc::d2lua_ov_3341, 4, "nnpn", "uint16_t"),
-    D2LUA_OV(3342, "D2Client.UI.SkillDesc.SKILLDESC_FormatSkillCalcValue", ::D2Client::UI::SkillDesc::d2lua_ov_3342, 4, "nnp", "uint16_t"),
-    D2LUA_OV(3343, "D2Client.UI.SkillDesc.SKILLDESC_DescLine1_SkillParams", ::D2Client::UI::SkillDesc::d2lua_ov_3343, 4, "nppnnnn", "D2SkillsTxt|uint16_t"),
-    D2LUA_OV(3344, "D2Client.UI.SkillDesc.SKILLDESC_CalcWeaponDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_3344, 4, "nwpppnpnwnn", "D2UnitStrc|int|int|int32_t|D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(3345, "D2Client.UI.SkillDesc.SKILLDESC_CalcElemDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_3345, 4, "nwpppp", "D2UnitStrc|int|int|uint32_t|D2SkillStrc"),
-    D2LUA_OV(3346, "D2Client.UI.SkillDesc.AdjustDamageByType", ::D2Client::UI::SkillDesc::d2lua_ov_3346, 4, "vwppn", "D2UnitStrc|int|int"),
-    D2LUA_OV(3347, "D2Client.UI.SkillDesc.SKILLDESC_CalcAttackRateBonus", ::D2Client::UI::SkillDesc::d2lua_ov_3347, 4, "nppnpww", "int|int32_t|D2SkillStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3348, "D2Client.UI.SkillDesc.SKILLDESC_CalcAttackRateForWeapon", ::D2Client::UI::SkillDesc::d2lua_ov_3348, 4, "vwpppnnpnw", "D2UnitStrc|int|uint32_t|int32_t|D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(3349, "D2Client.UI.SkillDesc.SKILLDESC_CalcEquippedAttackRate", ::D2Client::UI::SkillDesc::d2lua_ov_3349, 4, "vwppnpppp", "D2UnitStrc|D2SkillStrc|D2SkillsTxt|int32_t|int32_t|int32_t|int32_t"),
-    D2LUA_OV(3350, "D2Client.UI.SkillDesc.SKILLDESC_CalcCompareAttackRate", ::D2Client::UI::SkillDesc::d2lua_ov_3350, 4, "vwppnpppp", "D2UnitStrc|D2SkillStrc|D2SkillsTxt|int32_t|int32_t|int32_t|int32_t"),
-    D2LUA_OV(3351, "D2Client.UI.SkillDesc.SKILLDESC_CalcAttackRateWithState", ::D2Client::UI::SkillDesc::d2lua_ov_3351, 4, "nppnpww", "int|int32_t|D2SkillStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3352, "D2Client.UI.SkillDesc.SKILLDESC_GetPrimaryWeapon", ::D2Client::UI::SkillDesc::d2lua_ov_3352, 4, "ww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3353, "D2Client.UI.SkillDesc.SKILLDESC_GetSecondaryWeapon", ::D2Client::UI::SkillDesc::d2lua_ov_3353, 4, "ww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3354, "D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3354, 4, "nwppppppppnn", "D2UnitStrc|int32_t|int32_t|int32_t|int32_t|int32_t|int32_t|D2SkillStrc|pfnSkillDescWeaponDmgCalc"),
-    D2LUA_OV(3355, "D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldDmg", ::D2Client::UI::SkillDesc::d2lua_ov_3355, 4, "vppwpppn", "D2SkillStrc|int32_t|D2UnitStrc|int32_t|int32_t|int32_t"),
-    D2LUA_OV(3356, "D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldWithAR", ::D2Client::UI::SkillDesc::d2lua_ov_3356, 4, "vwppnpppp", "D2UnitStrc|D2SkillStrc|D2SkillsTxt|int32_t|int32_t|int32_t|int32_t"),
-    D2LUA_OV(3357, "D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldWithARState", ::D2Client::UI::SkillDesc::d2lua_ov_3357, 4, "vwppnpppp", "D2UnitStrc|D2SkillStrc|D2SkillsTxt|int32_t|int32_t|int32_t|int32_t"),
-    D2LUA_OV(3358, "D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldSimple", ::D2Client::UI::SkillDesc::d2lua_ov_3358, 4, "vwppnpppp", "D2UnitStrc|D2SkillStrc|D2SkillsTxt|int32_t|int32_t|int32_t|int32_t"),
-    D2LUA_OV(3359, "D2Client.UI.SkillDesc.SKILLDESC_DrawDamageWithRange", ::D2Client::UI::SkillDesc::d2lua_ov_3359, 4, "vwpppnnpnw", "D2UnitStrc|int|int|int32_t|D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(3360, "D2Client.UI.SkillDesc.SKILLDESC_DrawElemDamageWithRange", ::D2Client::UI::SkillDesc::d2lua_ov_3360, 4, "vwppppwn", "D2UnitStrc|int|int|int32_t|D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(3361, "D2Client.UI.SkillDesc.SKILLDESC_DrawDamageNumbers", ::D2Client::UI::SkillDesc::d2lua_ov_3361, 4, "vnnnnnn", ""),
-    D2LUA_OV(3362, "D2Client.UI.SkillDesc.SKILLDESC_DrawTwoLineText", ::D2Client::UI::SkillDesc::d2lua_ov_3362, 4, "vppnnnnn", "uint16_t|uint16_t"),
-    D2LUA_OV(3363, "D2Client.UI.SkillDesc.SKILLDESC_DrawSingleNumber", ::D2Client::UI::SkillDesc::d2lua_ov_3363, 4, "vnnnnn", ""),
-    D2LUA_OV(3364, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgPhysical", ::D2Client::UI::SkillDesc::d2lua_ov_3364, 4, "vwppnpnnnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt|pfnSkillDescWeaponDmgCalc"),
-    D2LUA_OV(3365, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgElemental", ::D2Client::UI::SkillDesc::d2lua_ov_3365, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3366, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgWithElem", ::D2Client::UI::SkillDesc::d2lua_ov_3366, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3367, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgType1", ::D2Client::UI::SkillDesc::d2lua_ov_3367, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3368, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgType2", ::D2Client::UI::SkillDesc::d2lua_ov_3368, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3369, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgType3", ::D2Client::UI::SkillDesc::d2lua_ov_3369, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3370, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgBasic", ::D2Client::UI::SkillDesc::d2lua_ov_3370, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3371, "D2Client.UI.SkillDesc.SKILLDESC_CalcAuraDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_3371, 4, "vwpppnnpnw", "D2UnitStrc|int|int|int32_t|D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(3372, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgAura", ::D2Client::UI::SkillDesc::d2lua_ov_3372, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3373, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgAuraElem", ::D2Client::UI::SkillDesc::d2lua_ov_3373, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3374, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgDualWield", ::D2Client::UI::SkillDesc::d2lua_ov_3374, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3375, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgComplex", ::D2Client::UI::SkillDesc::d2lua_ov_3375, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3376, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgElem2H", ::D2Client::UI::SkillDesc::d2lua_ov_3376, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3377, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgElem2HAlt", ::D2Client::UI::SkillDesc::d2lua_ov_3377, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3378, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgRanged", ::D2Client::UI::SkillDesc::d2lua_ov_3378, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3379, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgSimple", ::D2Client::UI::SkillDesc::d2lua_ov_3379, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3380, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgPoisonRange", ::D2Client::UI::SkillDesc::d2lua_ov_3380, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3381, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgBow", ::D2Client::UI::SkillDesc::d2lua_ov_3381, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3382, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgThrow", ::D2Client::UI::SkillDesc::d2lua_ov_3382, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3383, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgKick", ::D2Client::UI::SkillDesc::d2lua_ov_3383, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3384, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgFist", ::D2Client::UI::SkillDesc::d2lua_ov_3384, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3385, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgTrap", ::D2Client::UI::SkillDesc::d2lua_ov_3385, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3386, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgConversion", ::D2Client::UI::SkillDesc::d2lua_ov_3386, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3387, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgSummon", ::D2Client::UI::SkillDesc::d2lua_ov_3387, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3388, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgProgressive", ::D2Client::UI::SkillDesc::d2lua_ov_3388, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3389, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgProgElem", ::D2Client::UI::SkillDesc::d2lua_ov_3389, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
-    D2LUA_OV(3390, "D2Client.UI.SkillDesc.SKILLDESC_DescLineD_AppendDuration", ::D2Client::UI::SkillDesc::d2lua_ov_3390, 4, "vpnnn", "uint16_t"),
-    D2LUA_OV(3391, "D2Client.UI.SkillDesc.DamgeTypeToText", ::D2Client::UI::SkillDesc::d2lua_ov_3391, 4, "npnnnn", "uint16_t"),
-    D2LUA_OV(3392, "D2Client.UI.SkillDesc.SKILLDESC_DescLineA_AppendDamageType", ::D2Client::UI::SkillDesc::d2lua_ov_3392, 4, "nwppnnn", "D2UnitStrc|uint16_t|D2SkillsTxt"),
-    D2LUA_OV(3393, "D2Client.UI.SkillDesc.SKILLDESC_DescLine32_MissileDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3393, 4, "nwnnpn", "D2UnitStrc|uint16_t"),
-    D2LUA_OV(3394, "D2Client.UI.SkillDesc.SKILLDESC_DescLine9_ElemDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3394, 4, "nwpnnnn", "D2UnitStrc|uint16_t"),
-    D2LUA_OV(3395, "D2Client.UI.SkillDesc.SKILLDESC_DescLine8_AppendToHit", ::D2Client::UI::SkillDesc::d2lua_ov_3395, 4, "nnwpn", "D2UnitStrc|uint16_t"),
-    D2LUA_OV(3396, "D2Client.UI.SkillDesc.SKILLDESC_FormatMissileDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3396, 4, "nnnnp", "uint16_t"),
-    D2LUA_OV(3397, "D2Client.UI.SkillDesc.SKILLDESC_DescLine16_MissileDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3397, 4, "vwpnnp", "D2UnitStrc|D2SkillsTxt|uint16_t"),
-    D2LUA_OV(3398, "D2Client.UI.SkillDesc.SKILLDESC_DescLine1B_AppendDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3398, 4, "vwnnp", "D2UnitStrc|uint16_t"),
-    D2LUA_OV(3399, "D2Client.UI.SkillDesc.SKILLDESC_DescLine1A_SkillDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3399, 4, "vppwnn", "uint16_t|D2SkillsTxt|D2UnitStrc"),
-    D2LUA_OV(3400, "D2Client.UI.SkillDesc.SKILLDESC_DescLine3F_SignedPctRange", ::D2Client::UI::SkillDesc::d2lua_ov_3400, 4, "nnnnnnp", "uint16_t"),
-    D2LUA_OV(3401, "D2Client.UI.SkillDesc.SKILLDESC_DescLine2A_DecimalRange", ::D2Client::UI::SkillDesc::d2lua_ov_3401, 4, "nnnnnnpn", "uint16_t"),
-    D2LUA_OV(3402, "D2Client.UI.SkillDesc.SKILLDESC_DescLine40_DecimalLabel", ::D2Client::UI::SkillDesc::d2lua_ov_3402, 4, "nnnnnpn", "uint16_t"),
-    D2LUA_OV(3403, "D2Client.UI.SkillDesc.SKILLDESC_DescLine41_AppendStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3403, 4, "nnpn", "uint16_t"),
-    D2LUA_OV(3404, "D2Client.UI.SkillDesc.SKILLDESC_DescLine45_DecimalLabel", ::D2Client::UI::SkillDesc::d2lua_ov_3404, 4, "nnnnnpn", "uint16_t"),
-    D2LUA_OV(3405, "D2Client.UI.SkillDesc.SKILLDESC_DescLine42_CalcByIndex", ::D2Client::UI::SkillDesc::d2lua_ov_3405, 4, "nnnnp", "uint16_t"),
-    D2LUA_OV(3406, "D2Client.UI.SkillDesc.SKILLDESC_DescLine27_SkillElemCalc", ::D2Client::UI::SkillDesc::d2lua_ov_3406, 4, "nwpnnp", "D2UnitStrc|uint16_t|D2SkillsTxt"),
-    D2LUA_OV(3407, "D2Client.UI.SkillDesc.SKILLDESC_DescLine29_FormatMonster", ::D2Client::UI::SkillDesc::d2lua_ov_3407, 4, "nppnn", "uint16_t|D2SkillsTxt"),
-    D2LUA_OV(3408, "D2Client.UI.SkillDesc.SKILLDESC_DescLine2D_SkillPassive", ::D2Client::UI::SkillDesc::d2lua_ov_3408, 4, "nnnp", "uint16_t"),
-    D2LUA_OV(3409, "D2Client.UI.SkillDesc.SKILLDESC_DescLine22_SkillSynergies", ::D2Client::UI::SkillDesc::d2lua_ov_3409, 4, "nwpnpn", "D2UnitStrc|uint16_t|D2SkillsTxt"),
-    D2LUA_OV(3410, "D2Client.UI.SkillDesc.SKILLDESC_DescLine35_BonusList", ::D2Client::UI::SkillDesc::d2lua_ov_3410, 4, "vnn", ""),
-    D2LUA_OV(3411, "D2Client.UI.SkillDesc.SKILLDESC_HasAnyClassSkill", ::D2Client::UI::SkillDesc::d2lua_ov_3411, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3412, "D2Client.UI.SkillDesc.SKILLDESC_IsSkillGrantedOnly", ::D2Client::UI::SkillDesc::d2lua_ov_3412, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(3413, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillInfo", ::D2Client::UI::SkillDesc::d2lua_ov_3413, 4, "vwpn", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(3414, "D2Client.UI.SkillDesc.DRAW_UI_STAT_Damage", ::D2Client::UI::SkillDesc::d2lua_ov_3414, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3415, "D2Client.UI.SkillDesc.SKILLDESC_GetSkillBonusText", ::D2Client::UI::SkillDesc::d2lua_ov_3415, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(3416, "D2Client.UI.SkillDesc.SKILLDESC_FormatValueWithSign", ::D2Client::UI::SkillDesc::d2lua_ov_3416, 4, "npnnn", "uint16_t"),
-    D2LUA_OV(3417, "D2Client.UI.SkillDesc.SKILLDESC_FormatValueWithPlusSign", ::D2Client::UI::SkillDesc::d2lua_ov_3417, 4, "nnnp", "uint16_t"),
-    D2LUA_OV(3418, "D2Client.UI.SkillDesc.SKILLDESC_DescLineB_SignedFormat", ::D2Client::UI::SkillDesc::d2lua_ov_3418, 4, "nnwnpp", "D2UnitStrc|uint16_t|D2SkillsTxt"),
-    D2LUA_OV(3419, "D2Client.UI.SkillDesc.SKILLDESC_DescLineE_PerLevelBonus", ::D2Client::UI::SkillDesc::d2lua_ov_3419, 4, "nwppnn", "D2UnitStrc|uint16_t|D2SkillsTxt"),
-    D2LUA_OV(3420, "D2Client.UI.SkillDesc.SKILLDESC_DescLine30_DamageMinMax", ::D2Client::UI::SkillDesc::d2lua_ov_3420, 4, "nwpnpn", "D2UnitStrc|uint16_t|D2SkillsTxt"),
-    D2LUA_OV(3421, "D2Client.UI.SkillDesc.SKILLDESC_ProcessDescLine", ::D2Client::UI::SkillDesc::d2lua_ov_3421, 4, "nwppnnnnn", "D2UnitStrc|uint16_t|D2SkillsTxt"),
-    D2LUA_OV(3422, "D2Client.UI.SkillDesc.SKILLDESC_BuildSkillTooltip", ::D2Client::UI::SkillDesc::d2lua_ov_3422, 4, "vwnnnnn", "D2UnitStrc"),
-    D2LUA_OV(3423, "D2Client.UI.SkillDesc.SKILLDESC_BuildSkillTooltip_NoMaxLevelCheck", ::D2Client::UI::SkillDesc::d2lua_ov_3423, 4, "vwnnnnn", "D2UnitStrc"),
-    D2LUA_OV(3424, "D2Client.UI.SkillDesc.SKILLDESC_BuildSkillShortTooltip", ::D2Client::UI::SkillDesc::d2lua_ov_3424, 4, "vwnnnnnn", "D2UnitStrc"),
+    D2LUA_OV(3306, "D2Client.UI.SkillDesc.SKILLDESC_InitMissileBuffers", ::D2Client::UI::SkillDesc::d2lua_ov_3306, 4, "pp", "D2QuestLogStrc|D2QuestLogStrc"),
+    D2LUA_OV(3307, "D2Client.UI.SkillDesc.SKILLDESC_GetStatNameString", ::D2Client::UI::SkillDesc::d2lua_ov_3307, 4, "nnn", ""),
+    D2LUA_OV(3308, "D2Client.UI.SkillDesc.GetSkillNameDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3308, 4, "nn", ""),
+    D2LUA_OV(3309, "D2Client.UI.SkillDesc.GetSkillShortDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3309, 4, "nn", ""),
+    D2LUA_OV(3310, "D2Client.UI.SkillDesc.GetSkillLongDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3310, 4, "nn", ""),
+    D2LUA_OV(3311, "D2Client.UI.SkillDesc.GetAltSkillDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3311, 4, "nn", ""),
+    D2LUA_OV(3312, "D2Client.UI.SkillDesc.SKILLDESC_ApplyAiCurseDivisor", ::D2Client::UI::SkillDesc::d2lua_ov_3312, 4, "nn", ""),
+    D2LUA_OV(3313, "D2Client.UI.SkillDesc.ApplyPassiveFireMasteryDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3313, 4, "vppp", "D2SkillsTxt|int32_t|int32_t"),
+    D2LUA_OV(3314, "D2Client.UI.SkillDesc.ApplyPassiveLightningMasteryDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3314, 4, "vppp", "D2SkillsTxt|int32_t|int32_t"),
+    D2LUA_OV(3315, "D2Client.UI.SkillDesc.GetDamageTypeLocale", ::D2Client::UI::SkillDesc::d2lua_ov_3315, 4, "nn", ""),
+    D2LUA_OV(3316, "D2Client.UI.SkillDesc.SKILLDESC_ElemTypeToColorIndex", ::D2Client::UI::SkillDesc::d2lua_ov_3316, 4, "nn", ""),
+    D2LUA_OV(3317, "D2Client.UI.SkillDesc.SKILLDESC_GetAuraBonusDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3317, 4, "n", ""),
+    D2LUA_OV(3318, "D2Client.UI.SkillDesc.SKILLDESC_AccumulateAuraBonusDmg", ::D2Client::UI::SkillDesc::d2lua_ov_3318, 4, "nwppp", "D2UnitStrc|int|int|uint32_t"),
+    D2LUA_OV(3319, "D2Client.UI.SkillDesc.SKILLDESC_CalcSkillElemDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3319, 4, "vwppppn", "D2UnitStrc|int|int|int32_t|D2SkillsTxt"),
+    D2LUA_OV(3320, "D2Client.UI.SkillDesc.SKILLDESC_FormatIntValue", ::D2Client::UI::SkillDesc::d2lua_ov_3320, 4, "npnn", "uint16_t"),
+    D2LUA_OV(3321, "D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalValue", ::D2Client::UI::SkillDesc::d2lua_ov_3321, 4, "npnnn", "uint16_t"),
+    D2LUA_OV(3322, "D2Client.UI.SkillDesc.SKILLDESC_FormatDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_3322, 4, "vnpnnn", "uint16_t"),
+    D2LUA_OV(3323, "D2Client.UI.SkillDesc.SKILLDESC_FormatDamageRangeWithCalc", ::D2Client::UI::SkillDesc::d2lua_ov_3323, 4, "nnnnp", "uint16_t"),
+    D2LUA_OV(3324, "D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalRange", ::D2Client::UI::SkillDesc::d2lua_ov_3324, 4, "vpnnnnn", "uint16_t"),
+    D2LUA_OV(3325, "D2Client.UI.SkillDesc.SKILLDESC_FormatRangeWithStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3325, 4, "nnpnn", "uint16_t"),
+    D2LUA_OV(3326, "D2Client.UI.SkillDesc.SKILLDESC_FormatRangeDivided", ::D2Client::UI::SkillDesc::d2lua_ov_3326, 4, "npnnnnn", "uint16_t"),
+    D2LUA_OV(3327, "D2Client.UI.SkillDesc.SKILLDESC_AppendStringLine", ::D2Client::UI::SkillDesc::d2lua_ov_3327, 4, "nnp", "uint16_t"),
+    D2LUA_OV(3328, "D2Client.UI.SkillDesc.SKILLDESC_FormatStringWithCalc", ::D2Client::UI::SkillDesc::d2lua_ov_3328, 4, "nnnnp", "uint16_t"),
+    D2LUA_OV(3329, "D2Client.UI.SkillDesc.SKILLDESC_FormatSignedValue", ::D2Client::UI::SkillDesc::d2lua_ov_3329, 4, "npnnn", "uint16_t"),
+    D2LUA_OV(3330, "D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalWithStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3330, 4, "nnnnnpn", "uint16_t"),
+    D2LUA_OV(3331, "D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalWithLabel", ::D2Client::UI::SkillDesc::d2lua_ov_3331, 4, "npnnnn", "uint16_t"),
+    D2LUA_OV(3332, "D2Client.UI.SkillDesc.SKILLDESC_FormatValuePercentage", ::D2Client::UI::SkillDesc::d2lua_ov_3332, 4, "nnnnp", "uint16_t"),
+    D2LUA_OV(3333, "D2Client.UI.SkillDesc.SKILLDESC_FormatValueTwoStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3333, 4, "nnnnnp", "uint16_t"),
+    D2LUA_OV(3334, "D2Client.UI.SkillDesc.SKILLDESC_FormatTwoValuesSigned", ::D2Client::UI::SkillDesc::d2lua_ov_3334, 4, "nnnnnp", "uint16_t"),
+    D2LUA_OV(3335, "D2Client.UI.SkillDesc.SKILLDESC_FormatSignedRangeOrValue", ::D2Client::UI::SkillDesc::d2lua_ov_3335, 4, "nnnnnp", "uint16_t"),
+    D2LUA_OV(3336, "D2Client.UI.SkillDesc.SKILLDESC_FormatMinMaxRange", ::D2Client::UI::SkillDesc::d2lua_ov_3336, 4, "nnnpnnn", "uint16_t"),
+    D2LUA_OV(3337, "D2Client.UI.SkillDesc.SKILLDESC_FormatMinMaxRangeLabelsFirst", ::D2Client::UI::SkillDesc::d2lua_ov_3337, 4, "nnnpnnn", "uint16_t"),
+    D2LUA_OV(3338, "D2Client.UI.SkillDesc.SKILLDESC_FormatDamageMinMax", ::D2Client::UI::SkillDesc::d2lua_ov_3338, 4, "nnnpnnn", "uint16_t"),
+    D2LUA_OV(3339, "D2Client.UI.SkillDesc.SKILLDESC_FormatThreeValues", ::D2Client::UI::SkillDesc::d2lua_ov_3339, 4, "nnnnnnp", "uint16_t"),
+    D2LUA_OV(3340, "D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalSigned", ::D2Client::UI::SkillDesc::d2lua_ov_3340, 4, "nnnp", "uint16_t"),
+    D2LUA_OV(3341, "D2Client.UI.SkillDesc.SKILLDESC_AppendLongDescription", ::D2Client::UI::SkillDesc::d2lua_ov_3341, 4, "nnp", "uint16_t"),
+    D2LUA_OV(3342, "D2Client.UI.SkillDesc.DistanceToYardsText", ::D2Client::UI::SkillDesc::d2lua_ov_3342, 4, "nnpn", "uint16_t"),
+    D2LUA_OV(3343, "D2Client.UI.SkillDesc.SKILLDESC_FormatSkillCalcValue", ::D2Client::UI::SkillDesc::d2lua_ov_3343, 4, "nnp", "uint16_t"),
+    D2LUA_OV(3344, "D2Client.UI.SkillDesc.SKILLDESC_DescLine1_SkillParams", ::D2Client::UI::SkillDesc::d2lua_ov_3344, 4, "nppnnnn", "D2SkillsTxt|uint16_t"),
+    D2LUA_OV(3345, "D2Client.UI.SkillDesc.SKILLDESC_CalcWeaponDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_3345, 4, "nwpppnpnwnn", "D2UnitStrc|int|int|int32_t|D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(3346, "D2Client.UI.SkillDesc.SKILLDESC_CalcElemDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_3346, 4, "nwpppp", "D2UnitStrc|int|int|uint32_t|D2SkillStrc"),
+    D2LUA_OV(3347, "D2Client.UI.SkillDesc.AdjustDamageByType", ::D2Client::UI::SkillDesc::d2lua_ov_3347, 4, "vwppn", "D2UnitStrc|int|int"),
+    D2LUA_OV(3348, "D2Client.UI.SkillDesc.SKILLDESC_CalcAttackRateBonus", ::D2Client::UI::SkillDesc::d2lua_ov_3348, 4, "nppnpww", "int|int32_t|D2SkillStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3349, "D2Client.UI.SkillDesc.SKILLDESC_CalcAttackRateForWeapon", ::D2Client::UI::SkillDesc::d2lua_ov_3349, 4, "vwpppnnpnw", "D2UnitStrc|int|uint32_t|int32_t|D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(3350, "D2Client.UI.SkillDesc.SKILLDESC_CalcEquippedAttackRate", ::D2Client::UI::SkillDesc::d2lua_ov_3350, 4, "vwppnpppp", "D2UnitStrc|D2SkillStrc|D2SkillsTxt|int32_t|int32_t|int32_t|int32_t"),
+    D2LUA_OV(3351, "D2Client.UI.SkillDesc.SKILLDESC_CalcCompareAttackRate", ::D2Client::UI::SkillDesc::d2lua_ov_3351, 4, "vwppnpppp", "D2UnitStrc|D2SkillStrc|D2SkillsTxt|int32_t|int32_t|int32_t|int32_t"),
+    D2LUA_OV(3352, "D2Client.UI.SkillDesc.SKILLDESC_CalcAttackRateWithState", ::D2Client::UI::SkillDesc::d2lua_ov_3352, 4, "nppnpww", "int|int32_t|D2SkillStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3353, "D2Client.UI.SkillDesc.SKILLDESC_GetPrimaryWeapon", ::D2Client::UI::SkillDesc::d2lua_ov_3353, 4, "ww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3354, "D2Client.UI.SkillDesc.SKILLDESC_GetSecondaryWeapon", ::D2Client::UI::SkillDesc::d2lua_ov_3354, 4, "ww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3355, "D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3355, 4, "nwppppppppnn", "D2UnitStrc|int32_t|int32_t|int32_t|int32_t|int32_t|int32_t|D2SkillStrc|pfnSkillDescWeaponDmgCalc"),
+    D2LUA_OV(3356, "D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldDmg", ::D2Client::UI::SkillDesc::d2lua_ov_3356, 4, "vppwpppn", "D2SkillStrc|int32_t|D2UnitStrc|int32_t|int32_t|int32_t"),
+    D2LUA_OV(3357, "D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldWithAR", ::D2Client::UI::SkillDesc::d2lua_ov_3357, 4, "vwppnpppp", "D2UnitStrc|D2SkillStrc|D2SkillsTxt|int32_t|int32_t|int32_t|int32_t"),
+    D2LUA_OV(3358, "D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldWithARState", ::D2Client::UI::SkillDesc::d2lua_ov_3358, 4, "vwppnpppp", "D2UnitStrc|D2SkillStrc|D2SkillsTxt|int32_t|int32_t|int32_t|int32_t"),
+    D2LUA_OV(3359, "D2Client.UI.SkillDesc.SKILLDESC_CalcDualWieldSimple", ::D2Client::UI::SkillDesc::d2lua_ov_3359, 4, "vwppnpppp", "D2UnitStrc|D2SkillStrc|D2SkillsTxt|int32_t|int32_t|int32_t|int32_t"),
+    D2LUA_OV(3360, "D2Client.UI.SkillDesc.SKILLDESC_DrawDamageWithRange", ::D2Client::UI::SkillDesc::d2lua_ov_3360, 4, "vwpppnnpnw", "D2UnitStrc|int|int|int32_t|D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(3361, "D2Client.UI.SkillDesc.SKILLDESC_DrawElemDamageWithRange", ::D2Client::UI::SkillDesc::d2lua_ov_3361, 4, "vwppppwn", "D2UnitStrc|int|int|int32_t|D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(3362, "D2Client.UI.SkillDesc.SKILLDESC_DrawDamageNumbers", ::D2Client::UI::SkillDesc::d2lua_ov_3362, 4, "vnnnnnn", ""),
+    D2LUA_OV(3363, "D2Client.UI.SkillDesc.SKILLDESC_DrawTwoLineText", ::D2Client::UI::SkillDesc::d2lua_ov_3363, 4, "vppnnnnn", "uint16_t|uint16_t"),
+    D2LUA_OV(3364, "D2Client.UI.SkillDesc.SKILLDESC_DrawSingleNumber", ::D2Client::UI::SkillDesc::d2lua_ov_3364, 4, "vnnnnn", ""),
+    D2LUA_OV(3365, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgPhysical", ::D2Client::UI::SkillDesc::d2lua_ov_3365, 4, "vwppnpnnnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt|pfnSkillDescWeaponDmgCalc"),
+    D2LUA_OV(3366, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgElemental", ::D2Client::UI::SkillDesc::d2lua_ov_3366, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3367, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgWithElem", ::D2Client::UI::SkillDesc::d2lua_ov_3367, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3368, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgType1", ::D2Client::UI::SkillDesc::d2lua_ov_3368, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3369, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgType2", ::D2Client::UI::SkillDesc::d2lua_ov_3369, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3370, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgType3", ::D2Client::UI::SkillDesc::d2lua_ov_3370, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3371, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgBasic", ::D2Client::UI::SkillDesc::d2lua_ov_3371, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3372, "D2Client.UI.SkillDesc.SKILLDESC_CalcAuraDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_3372, 4, "vwpppnnpnw", "D2UnitStrc|int|int|int32_t|D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(3373, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgAura", ::D2Client::UI::SkillDesc::d2lua_ov_3373, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3374, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgAuraElem", ::D2Client::UI::SkillDesc::d2lua_ov_3374, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3375, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgDualWield", ::D2Client::UI::SkillDesc::d2lua_ov_3375, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3376, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgComplex", ::D2Client::UI::SkillDesc::d2lua_ov_3376, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3377, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgElem2H", ::D2Client::UI::SkillDesc::d2lua_ov_3377, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3378, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgElem2HAlt", ::D2Client::UI::SkillDesc::d2lua_ov_3378, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3379, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgRanged", ::D2Client::UI::SkillDesc::d2lua_ov_3379, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3380, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgSimple", ::D2Client::UI::SkillDesc::d2lua_ov_3380, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3381, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgPoisonRange", ::D2Client::UI::SkillDesc::d2lua_ov_3381, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3382, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgBow", ::D2Client::UI::SkillDesc::d2lua_ov_3382, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3383, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgThrow", ::D2Client::UI::SkillDesc::d2lua_ov_3383, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3384, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgKick", ::D2Client::UI::SkillDesc::d2lua_ov_3384, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3385, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgFist", ::D2Client::UI::SkillDesc::d2lua_ov_3385, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3386, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgTrap", ::D2Client::UI::SkillDesc::d2lua_ov_3386, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3387, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgConversion", ::D2Client::UI::SkillDesc::d2lua_ov_3387, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3388, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgSummon", ::D2Client::UI::SkillDesc::d2lua_ov_3388, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3389, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgProgressive", ::D2Client::UI::SkillDesc::d2lua_ov_3389, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3390, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgProgElem", ::D2Client::UI::SkillDesc::d2lua_ov_3390, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
+    D2LUA_OV(3391, "D2Client.UI.SkillDesc.SKILLDESC_DescLineD_AppendDuration", ::D2Client::UI::SkillDesc::d2lua_ov_3391, 4, "vpnnn", "uint16_t"),
+    D2LUA_OV(3392, "D2Client.UI.SkillDesc.DamgeTypeToText", ::D2Client::UI::SkillDesc::d2lua_ov_3392, 4, "npnnnn", "uint16_t"),
+    D2LUA_OV(3393, "D2Client.UI.SkillDesc.SKILLDESC_DescLineA_AppendDamageType", ::D2Client::UI::SkillDesc::d2lua_ov_3393, 4, "nwppnnn", "D2UnitStrc|uint16_t|D2SkillsTxt"),
+    D2LUA_OV(3394, "D2Client.UI.SkillDesc.SKILLDESC_DescLine32_MissileDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3394, 4, "nwnnpn", "D2UnitStrc|uint16_t"),
+    D2LUA_OV(3395, "D2Client.UI.SkillDesc.SKILLDESC_DescLine9_ElemDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3395, 4, "nwpnnnn", "D2UnitStrc|uint16_t"),
+    D2LUA_OV(3396, "D2Client.UI.SkillDesc.SKILLDESC_DescLine8_AppendToHit", ::D2Client::UI::SkillDesc::d2lua_ov_3396, 4, "nnwpn", "D2UnitStrc|uint16_t"),
+    D2LUA_OV(3397, "D2Client.UI.SkillDesc.SKILLDESC_FormatMissileDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3397, 4, "nnnnp", "uint16_t"),
+    D2LUA_OV(3398, "D2Client.UI.SkillDesc.SKILLDESC_DescLine16_MissileDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3398, 4, "vwpnnp", "D2UnitStrc|D2SkillsTxt|uint16_t"),
+    D2LUA_OV(3399, "D2Client.UI.SkillDesc.SKILLDESC_DescLine1B_AppendDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3399, 4, "vwnnp", "D2UnitStrc|uint16_t"),
+    D2LUA_OV(3400, "D2Client.UI.SkillDesc.SKILLDESC_DescLine1A_SkillDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3400, 4, "vppwnn", "uint16_t|D2SkillsTxt|D2UnitStrc"),
+    D2LUA_OV(3401, "D2Client.UI.SkillDesc.SKILLDESC_DescLine3F_SignedPctRange", ::D2Client::UI::SkillDesc::d2lua_ov_3401, 4, "nnnnnnp", "uint16_t"),
+    D2LUA_OV(3402, "D2Client.UI.SkillDesc.SKILLDESC_DescLine2A_DecimalRange", ::D2Client::UI::SkillDesc::d2lua_ov_3402, 4, "nnnnnnpn", "uint16_t"),
+    D2LUA_OV(3403, "D2Client.UI.SkillDesc.SKILLDESC_DescLine40_DecimalLabel", ::D2Client::UI::SkillDesc::d2lua_ov_3403, 4, "nnnnnpn", "uint16_t"),
+    D2LUA_OV(3404, "D2Client.UI.SkillDesc.SKILLDESC_DescLine41_AppendStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3404, 4, "nnpn", "uint16_t"),
+    D2LUA_OV(3405, "D2Client.UI.SkillDesc.SKILLDESC_DescLine45_DecimalLabel", ::D2Client::UI::SkillDesc::d2lua_ov_3405, 4, "nnnnnpn", "uint16_t"),
+    D2LUA_OV(3406, "D2Client.UI.SkillDesc.SKILLDESC_DescLine42_CalcByIndex", ::D2Client::UI::SkillDesc::d2lua_ov_3406, 4, "nnnnp", "uint16_t"),
+    D2LUA_OV(3407, "D2Client.UI.SkillDesc.SKILLDESC_DescLine27_SkillElemCalc", ::D2Client::UI::SkillDesc::d2lua_ov_3407, 4, "nwpnnp", "D2UnitStrc|uint16_t|D2SkillsTxt"),
+    D2LUA_OV(3408, "D2Client.UI.SkillDesc.SKILLDESC_DescLine29_FormatMonster", ::D2Client::UI::SkillDesc::d2lua_ov_3408, 4, "nppnn", "uint16_t|D2SkillsTxt"),
+    D2LUA_OV(3409, "D2Client.UI.SkillDesc.SKILLDESC_DescLine2D_SkillPassive", ::D2Client::UI::SkillDesc::d2lua_ov_3409, 4, "nnnp", "uint16_t"),
+    D2LUA_OV(3410, "D2Client.UI.SkillDesc.SKILLDESC_DescLine22_SkillSynergies", ::D2Client::UI::SkillDesc::d2lua_ov_3410, 4, "nwpnpn", "D2UnitStrc|uint16_t|D2SkillsTxt"),
+    D2LUA_OV(3411, "D2Client.UI.SkillDesc.SKILLDESC_DescLine35_BonusList", ::D2Client::UI::SkillDesc::d2lua_ov_3411, 4, "vnn", ""),
+    D2LUA_OV(3412, "D2Client.UI.SkillDesc.SKILLDESC_HasAnyClassSkill", ::D2Client::UI::SkillDesc::d2lua_ov_3412, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(3413, "D2Client.UI.SkillDesc.SKILLDESC_IsSkillGrantedOnly", ::D2Client::UI::SkillDesc::d2lua_ov_3413, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(3414, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillInfo", ::D2Client::UI::SkillDesc::d2lua_ov_3414, 4, "vwpn", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(3415, "D2Client.UI.SkillDesc.DRAW_UI_STAT_Damage", ::D2Client::UI::SkillDesc::d2lua_ov_3415, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3416, "D2Client.UI.SkillDesc.SKILLDESC_GetSkillBonusText", ::D2Client::UI::SkillDesc::d2lua_ov_3416, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(3417, "D2Client.UI.SkillDesc.SKILLDESC_FormatValueWithSign", ::D2Client::UI::SkillDesc::d2lua_ov_3417, 4, "npnnn", "uint16_t"),
+    D2LUA_OV(3418, "D2Client.UI.SkillDesc.SKILLDESC_FormatValueWithPlusSign", ::D2Client::UI::SkillDesc::d2lua_ov_3418, 4, "nnnp", "uint16_t"),
+    D2LUA_OV(3419, "D2Client.UI.SkillDesc.SKILLDESC_DescLineB_SignedFormat", ::D2Client::UI::SkillDesc::d2lua_ov_3419, 4, "nnwnpp", "D2UnitStrc|uint16_t|D2SkillsTxt"),
+    D2LUA_OV(3420, "D2Client.UI.SkillDesc.SKILLDESC_DescLineE_PerLevelBonus", ::D2Client::UI::SkillDesc::d2lua_ov_3420, 4, "nwppnn", "D2UnitStrc|uint16_t|D2SkillsTxt"),
+    D2LUA_OV(3421, "D2Client.UI.SkillDesc.SKILLDESC_DescLine30_DamageMinMax", ::D2Client::UI::SkillDesc::d2lua_ov_3421, 4, "nwpnpn", "D2UnitStrc|uint16_t|D2SkillsTxt"),
+    D2LUA_OV(3422, "D2Client.UI.SkillDesc.SKILLDESC_ProcessDescLine", ::D2Client::UI::SkillDesc::d2lua_ov_3422, 4, "nwppnnnnn", "D2UnitStrc|uint16_t|D2SkillsTxt"),
+    D2LUA_OV(3423, "D2Client.UI.SkillDesc.SKILLDESC_BuildSkillTooltip", ::D2Client::UI::SkillDesc::d2lua_ov_3423, 4, "vwnnnnn", "D2UnitStrc"),
+    D2LUA_OV(3424, "D2Client.UI.SkillDesc.SKILLDESC_BuildSkillTooltip_NoMaxLevelCheck", ::D2Client::UI::SkillDesc::d2lua_ov_3424, 4, "vwnnnnn", "D2UnitStrc"),
+    D2LUA_OV(3425, "D2Client.UI.SkillDesc.SKILLDESC_BuildSkillShortTooltip", ::D2Client::UI::SkillDesc::d2lua_ov_3425, 4, "vwnnnnnn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_SkillDesc = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

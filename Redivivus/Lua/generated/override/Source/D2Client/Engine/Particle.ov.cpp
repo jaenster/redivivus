@@ -30,6 +30,7 @@ namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1288 = &PARTICLE_
 namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1289 = &PARTICLE_SetStoppedWithFade; }
 namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1290 = &PARTICLE_IsStoppedOrFading; }
 namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1291 = &PARTICLE_SetReverseDirection; }
+namespace D2Client::Engine::Particle { constexpr auto d2lua_ov_1292 = &Unreferenced_004da700; }
 
 D2LUA_OV_CHECK("D2Client.Engine.Particle.AllocParticle", ::D2Client::Engine::Particle::d2lua_ov_1266, "vw");
 D2LUA_OV_CHECK("D2Client.Engine.Particle.FreeParticle", ::D2Client::Engine::Particle::d2lua_ov_1267, "vw");
@@ -57,6 +58,7 @@ D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_IsStopped", ::D2Client::Engine
 D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_SetStoppedWithFade", ::D2Client::Engine::Particle::d2lua_ov_1289, "vw");
 D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_IsStoppedOrFading", ::D2Client::Engine::Particle::d2lua_ov_1290, "nw");
 D2LUA_OV_CHECK("D2Client.Engine.Particle.PARTICLE_SetReverseDirection", ::D2Client::Engine::Particle::d2lua_ov_1291, "vwn");
+D2LUA_OV_CHECK("D2Client.Engine.Particle.Unreferenced_004da700", ::D2Client::Engine::Particle::d2lua_ov_1292, "nw");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(1266, "D2Client.Engine.Particle.AllocParticle", ::D2Client::Engine::Particle::d2lua_ov_1266, 4, "vw", "D2UnitStrc"),
@@ -85,6 +87,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(1289, "D2Client.Engine.Particle.PARTICLE_SetStoppedWithFade", ::D2Client::Engine::Particle::d2lua_ov_1289, 4, "vw", "D2UnitStrc"),
     D2LUA_OV(1290, "D2Client.Engine.Particle.PARTICLE_IsStoppedOrFading", ::D2Client::Engine::Particle::d2lua_ov_1290, 4, "nw", "D2UnitStrc"),
     D2LUA_OV(1291, "D2Client.Engine.Particle.PARTICLE_SetReverseDirection", ::D2Client::Engine::Particle::d2lua_ov_1291, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(1292, "D2Client.Engine.Particle.Unreferenced_004da700", ::D2Client::Engine::Particle::d2lua_ov_1292, 4, "nw", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Engine_Particle = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

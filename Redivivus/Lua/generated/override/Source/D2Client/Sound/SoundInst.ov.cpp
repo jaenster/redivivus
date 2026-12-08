@@ -4,119 +4,119 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::Sound { constexpr auto d2lua_ov_2353 = &SOUND_GetChannelArray; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2354 = &Unreferenced_004b9440; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2355 = &SOUND_FreeChannelUnitList; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2356 = &SOUNDINST_StopChannel; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2357 = &SOUND_ReleaseChannel; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2358 = &Unreferenced_004b9560; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2359 = &SOUND_GetSoundId; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2360 = &SOUND_GetSoundByIndex; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2361 = &SOUND_StopSound; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2362 = &SOUND_IsChannelPlaying; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2363 = &SOUND_SetChannelProperties; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2364 = &SOUND_FindActiveStreamChannel; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2365 = &SOUND_CalculateDistance; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2366 = &SOUND_CalculateUnitDirection; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2367 = &SOUND_CalculateUnitDistance; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2368 = &SOUND_Calculate3DPosition; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2369 = &SOUND_PlayEnvironmentSound; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2370 = &SOUND_PlaySound; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2371 = &SOUND_SetMasterVolume; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2372 = &SOUND_SetChannelPriority; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2373 = &SOUND_PlayItemSound; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2374 = &SOUND_GetSoundChannel; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2375 = &SOUND_IsMusicPlaying; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2376 = &SOUND_GetAmbientMusicState; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2377 = &SOUND_GetSoundIdByChannelHandle; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2378 = &Unreferenced_004b9cd0; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2379 = &SOUND_PauseAll; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2380 = &SOUND_ResumeAll; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2381 = &SOUND_GetCurrentMusic; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2382 = &SOUND_IsChannelAvailable; }
-namespace D2Client::Units { constexpr auto d2lua_ov_2383 = &IsUnitDistanceLowerThan700; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2384 = &SOUND_FindChannelForSound; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2385 = &Unreferenced_004b9eb0; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2386 = &SOUND_StopChannelGracefully; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2387 = &SOUND_UpdateAllChannels; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2388 = &SOUND_StopUnitSound; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2389 = &SOUND_StopUnitSoundByIndex; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2354 = &SOUND_GetChannelArray; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2355 = &Unreferenced_004b9440; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2356 = &SOUND_FreeChannelUnitList; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2357 = &SOUNDINST_StopChannel; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2358 = &SOUND_ReleaseChannel; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2359 = &Unreferenced_004b9560; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2360 = &SOUND_GetSoundId; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2361 = &SOUND_GetSoundByIndex; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2362 = &SOUND_StopSound; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2363 = &SOUND_IsChannelPlaying; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2364 = &SOUND_SetChannelProperties; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2365 = &SOUND_FindActiveStreamChannel; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2366 = &SOUND_CalculateDistance; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2367 = &SOUND_CalculateUnitDirection; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2368 = &SOUND_CalculateUnitDistance; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2369 = &SOUND_Calculate3DPosition; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2370 = &SOUND_PlayEnvironmentSound; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2371 = &SOUND_PlaySound; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2372 = &SOUND_SetMasterVolume; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2373 = &SOUND_SetChannelPriority; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2374 = &SOUND_PlayItemSound; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2375 = &SOUND_GetSoundChannel; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2376 = &SOUND_IsMusicPlaying; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2377 = &SOUND_GetAmbientMusicState; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2378 = &SOUND_GetSoundIdByChannelHandle; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2379 = &Unreferenced_004b9cd0; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2380 = &SOUND_PauseAll; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2381 = &SOUND_ResumeAll; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2382 = &SOUND_GetCurrentMusic; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2383 = &SOUND_IsChannelAvailable; }
+namespace D2Client::Units { constexpr auto d2lua_ov_2384 = &IsUnitDistanceLowerThan700; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2385 = &SOUND_FindChannelForSound; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2386 = &Unreferenced_004b9eb0; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2387 = &SOUND_StopChannelGracefully; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2388 = &SOUND_UpdateAllChannels; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2389 = &SOUND_StopUnitSound; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2390 = &SOUND_StopUnitSoundByIndex; }
 
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_GetChannelArray", ::D2Client::Sound::d2lua_ov_2353, "p");
-D2LUA_OV_CHECK("D2Client.Sound.Unreferenced_004b9440", ::D2Client::Sound::d2lua_ov_2354, "pn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUNDINST_StopChannel", ::D2Client::Sound::d2lua_ov_2356, "vp");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_ReleaseChannel", ::D2Client::Sound::d2lua_ov_2357, "vp");
-D2LUA_OV_CHECK("D2Client.Sound.Unreferenced_004b9560", ::D2Client::Sound::d2lua_ov_2358, "nn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_GetSoundId", ::D2Client::Sound::d2lua_ov_2359, "nn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_GetSoundByIndex", ::D2Client::Sound::d2lua_ov_2360, "nn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_StopSound", ::D2Client::Sound::d2lua_ov_2361, "nn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_IsChannelPlaying", ::D2Client::Sound::d2lua_ov_2362, "nn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_SetChannelProperties", ::D2Client::Sound::d2lua_ov_2363, "pnnp");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_FindActiveStreamChannel", ::D2Client::Sound::d2lua_ov_2364, "ppn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_CalculateDistance", ::D2Client::Sound::d2lua_ov_2365, "pnp");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_CalculateUnitDirection", ::D2Client::Sound::d2lua_ov_2366, "vwnp");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_CalculateUnitDistance", ::D2Client::Sound::d2lua_ov_2367, "nnw");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_Calculate3DPosition", ::D2Client::Sound::d2lua_ov_2368, "vpp");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_PlayEnvironmentSound", ::D2Client::Sound::d2lua_ov_2369, "vnnnn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_PlaySound", ::D2Client::Sound::d2lua_ov_2370, "nnwnnn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_SetMasterVolume", ::D2Client::Sound::d2lua_ov_2371, "nn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_SetChannelPriority", ::D2Client::Sound::d2lua_ov_2372, "vnn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_PlayItemSound", ::D2Client::Sound::d2lua_ov_2373, "vpnnn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_GetSoundChannel", ::D2Client::Sound::d2lua_ov_2374, "nn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_IsMusicPlaying", ::D2Client::Sound::d2lua_ov_2375, "n");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_GetAmbientMusicState", ::D2Client::Sound::d2lua_ov_2376, "n");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_GetSoundIdByChannelHandle", ::D2Client::Sound::d2lua_ov_2377, "nn");
-D2LUA_OV_CHECK("D2Client.Sound.Unreferenced_004b9cd0", ::D2Client::Sound::d2lua_ov_2378, "vnn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_PauseAll", ::D2Client::Sound::d2lua_ov_2379, "v");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_ResumeAll", ::D2Client::Sound::d2lua_ov_2380, "v");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_GetCurrentMusic", ::D2Client::Sound::d2lua_ov_2381, "nn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_IsChannelAvailable", ::D2Client::Sound::d2lua_ov_2382, "nppnn");
-D2LUA_OV_CHECK("D2Client.Units.IsUnitDistanceLowerThan700", ::D2Client::Units::d2lua_ov_2383, "nw");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_FindChannelForSound", ::D2Client::Sound::d2lua_ov_2384, "nw");
-D2LUA_OV_CHECK("D2Client.Sound.Unreferenced_004b9eb0", ::D2Client::Sound::d2lua_ov_2385, "v");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_StopChannelGracefully", ::D2Client::Sound::d2lua_ov_2386, "vnnnn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_UpdateAllChannels", ::D2Client::Sound::d2lua_ov_2387, "vn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_StopUnitSound", ::D2Client::Sound::d2lua_ov_2388, "vp");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_StopUnitSoundByIndex", ::D2Client::Sound::d2lua_ov_2389, "vnwn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_GetChannelArray", ::D2Client::Sound::d2lua_ov_2354, "p");
+D2LUA_OV_CHECK("D2Client.Sound.Unreferenced_004b9440", ::D2Client::Sound::d2lua_ov_2355, "pn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUNDINST_StopChannel", ::D2Client::Sound::d2lua_ov_2357, "vp");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_ReleaseChannel", ::D2Client::Sound::d2lua_ov_2358, "vp");
+D2LUA_OV_CHECK("D2Client.Sound.Unreferenced_004b9560", ::D2Client::Sound::d2lua_ov_2359, "nn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_GetSoundId", ::D2Client::Sound::d2lua_ov_2360, "nn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_GetSoundByIndex", ::D2Client::Sound::d2lua_ov_2361, "nn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_StopSound", ::D2Client::Sound::d2lua_ov_2362, "nn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_IsChannelPlaying", ::D2Client::Sound::d2lua_ov_2363, "nn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_SetChannelProperties", ::D2Client::Sound::d2lua_ov_2364, "pnnp");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_FindActiveStreamChannel", ::D2Client::Sound::d2lua_ov_2365, "ppn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_CalculateDistance", ::D2Client::Sound::d2lua_ov_2366, "pnp");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_CalculateUnitDirection", ::D2Client::Sound::d2lua_ov_2367, "vwnp");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_CalculateUnitDistance", ::D2Client::Sound::d2lua_ov_2368, "nnw");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_Calculate3DPosition", ::D2Client::Sound::d2lua_ov_2369, "vpp");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_PlayEnvironmentSound", ::D2Client::Sound::d2lua_ov_2370, "vnnnn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_PlaySound", ::D2Client::Sound::d2lua_ov_2371, "nnwnnn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_SetMasterVolume", ::D2Client::Sound::d2lua_ov_2372, "nn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_SetChannelPriority", ::D2Client::Sound::d2lua_ov_2373, "vnn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_PlayItemSound", ::D2Client::Sound::d2lua_ov_2374, "vpnnn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_GetSoundChannel", ::D2Client::Sound::d2lua_ov_2375, "nn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_IsMusicPlaying", ::D2Client::Sound::d2lua_ov_2376, "n");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_GetAmbientMusicState", ::D2Client::Sound::d2lua_ov_2377, "n");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_GetSoundIdByChannelHandle", ::D2Client::Sound::d2lua_ov_2378, "nn");
+D2LUA_OV_CHECK("D2Client.Sound.Unreferenced_004b9cd0", ::D2Client::Sound::d2lua_ov_2379, "vnn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_PauseAll", ::D2Client::Sound::d2lua_ov_2380, "v");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_ResumeAll", ::D2Client::Sound::d2lua_ov_2381, "v");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_GetCurrentMusic", ::D2Client::Sound::d2lua_ov_2382, "nn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_IsChannelAvailable", ::D2Client::Sound::d2lua_ov_2383, "nppnn");
+D2LUA_OV_CHECK("D2Client.Units.IsUnitDistanceLowerThan700", ::D2Client::Units::d2lua_ov_2384, "nw");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_FindChannelForSound", ::D2Client::Sound::d2lua_ov_2385, "nw");
+D2LUA_OV_CHECK("D2Client.Sound.Unreferenced_004b9eb0", ::D2Client::Sound::d2lua_ov_2386, "v");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_StopChannelGracefully", ::D2Client::Sound::d2lua_ov_2387, "vnnnn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_UpdateAllChannels", ::D2Client::Sound::d2lua_ov_2388, "vn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_StopUnitSound", ::D2Client::Sound::d2lua_ov_2389, "vp");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_StopUnitSoundByIndex", ::D2Client::Sound::d2lua_ov_2390, "vnwn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2353, "D2Client.Sound.SOUND_GetChannelArray", ::D2Client::Sound::d2lua_ov_2353, 4, "p", "D2SoundChannelStrc"),
-    D2LUA_OV(2354, "D2Client.Sound.Unreferenced_004b9440", ::D2Client::Sound::d2lua_ov_2354, 4, "pn", "D2SoundChannelStrc"),
-    D2LUA_OV_REFUSED(2355, "D2Client.Sound.SOUND_FreeChannelUnitList", D2LuaOv::EntryOfBytes(&::D2Client::Sound::d2lua_ov_2355, sizeof(::D2Client::Sound::d2lua_ov_2355), std::is_member_function_pointer<decltype(::D2Client::Sound::d2lua_ov_2355)>::value), 4, "vp", 3),
-    D2LUA_OV(2356, "D2Client.Sound.SOUNDINST_StopChannel", ::D2Client::Sound::d2lua_ov_2356, 4, "vp", "D2SoundChannelStrc"),
-    D2LUA_OV(2357, "D2Client.Sound.SOUND_ReleaseChannel", ::D2Client::Sound::d2lua_ov_2357, 4, "vp", "D2SoundChannelStrc"),
-    D2LUA_OV(2358, "D2Client.Sound.Unreferenced_004b9560", ::D2Client::Sound::d2lua_ov_2358, 4, "nn", ""),
-    D2LUA_OV(2359, "D2Client.Sound.SOUND_GetSoundId", ::D2Client::Sound::d2lua_ov_2359, 4, "nn", ""),
-    D2LUA_OV(2360, "D2Client.Sound.SOUND_GetSoundByIndex", ::D2Client::Sound::d2lua_ov_2360, 4, "nn", ""),
-    D2LUA_OV(2361, "D2Client.Sound.SOUND_StopSound", ::D2Client::Sound::d2lua_ov_2361, 4, "nn", ""),
-    D2LUA_OV(2362, "D2Client.Sound.SOUND_IsChannelPlaying", ::D2Client::Sound::d2lua_ov_2362, 4, "nn", ""),
-    D2LUA_OV(2363, "D2Client.Sound.SOUND_SetChannelProperties", ::D2Client::Sound::d2lua_ov_2363, 4, "pnnp", "D2SoundChannelStrc|D2SoundChannelStrc"),
-    D2LUA_OV(2364, "D2Client.Sound.SOUND_FindActiveStreamChannel", ::D2Client::Sound::d2lua_ov_2364, 4, "ppn", "D2SoundChannelStrc|D2SoundChannelStrc"),
-    D2LUA_OV(2365, "D2Client.Sound.SOUND_CalculateDistance", ::D2Client::Sound::d2lua_ov_2365, 4, "pnp", "D2SoundChannelStrc|D2SoundChannelStrc"),
-    D2LUA_OV(2366, "D2Client.Sound.SOUND_CalculateUnitDirection", ::D2Client::Sound::d2lua_ov_2366, 4, "vwnp", "D2UnitStrc|D2SoundPositionStrc"),
-    D2LUA_OV(2367, "D2Client.Sound.SOUND_CalculateUnitDistance", ::D2Client::Sound::d2lua_ov_2367, 4, "nnw", "D2UnitStrc"),
-    D2LUA_OV(2368, "D2Client.Sound.SOUND_Calculate3DPosition", ::D2Client::Sound::d2lua_ov_2368, 4, "vpp", "D2SoundChannelStrc|D2SoundPositionStrc"),
-    D2LUA_OV(2369, "D2Client.Sound.SOUND_PlayEnvironmentSound", ::D2Client::Sound::d2lua_ov_2369, 4, "vnnnn", ""),
-    D2LUA_OV(2370, "D2Client.Sound.SOUND_PlaySound", ::D2Client::Sound::d2lua_ov_2370, 4, "nnwnnn", "D2UnitStrc"),
-    D2LUA_OV(2371, "D2Client.Sound.SOUND_SetMasterVolume", ::D2Client::Sound::d2lua_ov_2371, 4, "nn", ""),
-    D2LUA_OV(2372, "D2Client.Sound.SOUND_SetChannelPriority", ::D2Client::Sound::d2lua_ov_2372, 4, "vnn", ""),
-    D2LUA_OV(2373, "D2Client.Sound.SOUND_PlayItemSound", ::D2Client::Sound::d2lua_ov_2373, 4, "vpnnn", "D2SoundChannelStrc"),
-    D2LUA_OV(2374, "D2Client.Sound.SOUND_GetSoundChannel", ::D2Client::Sound::d2lua_ov_2374, 4, "nn", ""),
-    D2LUA_OV(2375, "D2Client.Sound.SOUND_IsMusicPlaying", ::D2Client::Sound::d2lua_ov_2375, 4, "n", ""),
-    D2LUA_OV(2376, "D2Client.Sound.SOUND_GetAmbientMusicState", ::D2Client::Sound::d2lua_ov_2376, 4, "n", ""),
-    D2LUA_OV(2377, "D2Client.Sound.SOUND_GetSoundIdByChannelHandle", ::D2Client::Sound::d2lua_ov_2377, 4, "nn", ""),
-    D2LUA_OV(2378, "D2Client.Sound.Unreferenced_004b9cd0", ::D2Client::Sound::d2lua_ov_2378, 4, "vnn", ""),
-    D2LUA_OV(2379, "D2Client.Sound.SOUND_PauseAll", ::D2Client::Sound::d2lua_ov_2379, 4, "v", ""),
-    D2LUA_OV(2380, "D2Client.Sound.SOUND_ResumeAll", ::D2Client::Sound::d2lua_ov_2380, 4, "v", ""),
-    D2LUA_OV(2381, "D2Client.Sound.SOUND_GetCurrentMusic", ::D2Client::Sound::d2lua_ov_2381, 4, "nn", ""),
-    D2LUA_OV(2382, "D2Client.Sound.SOUND_IsChannelAvailable", ::D2Client::Sound::d2lua_ov_2382, 4, "nppnn", "D2SoundChannelStrc|D2SoundChannelStrc"),
-    D2LUA_OV(2383, "D2Client.Units.IsUnitDistanceLowerThan700", ::D2Client::Units::d2lua_ov_2383, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(2384, "D2Client.Sound.SOUND_FindChannelForSound", ::D2Client::Sound::d2lua_ov_2384, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(2385, "D2Client.Sound.Unreferenced_004b9eb0", ::D2Client::Sound::d2lua_ov_2385, 4, "v", ""),
-    D2LUA_OV(2386, "D2Client.Sound.SOUND_StopChannelGracefully", ::D2Client::Sound::d2lua_ov_2386, 4, "vnnnn", ""),
-    D2LUA_OV(2387, "D2Client.Sound.SOUND_UpdateAllChannels", ::D2Client::Sound::d2lua_ov_2387, 4, "vn", ""),
-    D2LUA_OV(2388, "D2Client.Sound.SOUND_StopUnitSound", ::D2Client::Sound::d2lua_ov_2388, 4, "vp", "D2SoundChannelStrc"),
-    D2LUA_OV(2389, "D2Client.Sound.SOUND_StopUnitSoundByIndex", ::D2Client::Sound::d2lua_ov_2389, 4, "vnwn", "D2UnitStrc"),
+    D2LUA_OV(2354, "D2Client.Sound.SOUND_GetChannelArray", ::D2Client::Sound::d2lua_ov_2354, 4, "p", "D2SoundChannelStrc"),
+    D2LUA_OV(2355, "D2Client.Sound.Unreferenced_004b9440", ::D2Client::Sound::d2lua_ov_2355, 4, "pn", "D2SoundChannelStrc"),
+    D2LUA_OV_REFUSED(2356, "D2Client.Sound.SOUND_FreeChannelUnitList", D2LuaOv::EntryOfBytes(&::D2Client::Sound::d2lua_ov_2356, sizeof(::D2Client::Sound::d2lua_ov_2356), std::is_member_function_pointer<decltype(::D2Client::Sound::d2lua_ov_2356)>::value), 4, "vp", 3),
+    D2LUA_OV(2357, "D2Client.Sound.SOUNDINST_StopChannel", ::D2Client::Sound::d2lua_ov_2357, 4, "vp", "D2SoundChannelStrc"),
+    D2LUA_OV(2358, "D2Client.Sound.SOUND_ReleaseChannel", ::D2Client::Sound::d2lua_ov_2358, 4, "vp", "D2SoundChannelStrc"),
+    D2LUA_OV(2359, "D2Client.Sound.Unreferenced_004b9560", ::D2Client::Sound::d2lua_ov_2359, 4, "nn", ""),
+    D2LUA_OV(2360, "D2Client.Sound.SOUND_GetSoundId", ::D2Client::Sound::d2lua_ov_2360, 4, "nn", ""),
+    D2LUA_OV(2361, "D2Client.Sound.SOUND_GetSoundByIndex", ::D2Client::Sound::d2lua_ov_2361, 4, "nn", ""),
+    D2LUA_OV(2362, "D2Client.Sound.SOUND_StopSound", ::D2Client::Sound::d2lua_ov_2362, 4, "nn", ""),
+    D2LUA_OV(2363, "D2Client.Sound.SOUND_IsChannelPlaying", ::D2Client::Sound::d2lua_ov_2363, 4, "nn", ""),
+    D2LUA_OV(2364, "D2Client.Sound.SOUND_SetChannelProperties", ::D2Client::Sound::d2lua_ov_2364, 4, "pnnp", "D2SoundChannelStrc|D2SoundChannelStrc"),
+    D2LUA_OV(2365, "D2Client.Sound.SOUND_FindActiveStreamChannel", ::D2Client::Sound::d2lua_ov_2365, 4, "ppn", "D2SoundChannelStrc|D2SoundChannelStrc"),
+    D2LUA_OV(2366, "D2Client.Sound.SOUND_CalculateDistance", ::D2Client::Sound::d2lua_ov_2366, 4, "pnp", "D2SoundChannelStrc|D2SoundChannelStrc"),
+    D2LUA_OV(2367, "D2Client.Sound.SOUND_CalculateUnitDirection", ::D2Client::Sound::d2lua_ov_2367, 4, "vwnp", "D2UnitStrc|D2SoundPositionStrc"),
+    D2LUA_OV(2368, "D2Client.Sound.SOUND_CalculateUnitDistance", ::D2Client::Sound::d2lua_ov_2368, 4, "nnw", "D2UnitStrc"),
+    D2LUA_OV(2369, "D2Client.Sound.SOUND_Calculate3DPosition", ::D2Client::Sound::d2lua_ov_2369, 4, "vpp", "D2SoundChannelStrc|D2SoundPositionStrc"),
+    D2LUA_OV(2370, "D2Client.Sound.SOUND_PlayEnvironmentSound", ::D2Client::Sound::d2lua_ov_2370, 4, "vnnnn", ""),
+    D2LUA_OV(2371, "D2Client.Sound.SOUND_PlaySound", ::D2Client::Sound::d2lua_ov_2371, 4, "nnwnnn", "D2UnitStrc"),
+    D2LUA_OV(2372, "D2Client.Sound.SOUND_SetMasterVolume", ::D2Client::Sound::d2lua_ov_2372, 4, "nn", ""),
+    D2LUA_OV(2373, "D2Client.Sound.SOUND_SetChannelPriority", ::D2Client::Sound::d2lua_ov_2373, 4, "vnn", ""),
+    D2LUA_OV(2374, "D2Client.Sound.SOUND_PlayItemSound", ::D2Client::Sound::d2lua_ov_2374, 4, "vpnnn", "D2SoundChannelStrc"),
+    D2LUA_OV(2375, "D2Client.Sound.SOUND_GetSoundChannel", ::D2Client::Sound::d2lua_ov_2375, 4, "nn", ""),
+    D2LUA_OV(2376, "D2Client.Sound.SOUND_IsMusicPlaying", ::D2Client::Sound::d2lua_ov_2376, 4, "n", ""),
+    D2LUA_OV(2377, "D2Client.Sound.SOUND_GetAmbientMusicState", ::D2Client::Sound::d2lua_ov_2377, 4, "n", ""),
+    D2LUA_OV(2378, "D2Client.Sound.SOUND_GetSoundIdByChannelHandle", ::D2Client::Sound::d2lua_ov_2378, 4, "nn", ""),
+    D2LUA_OV(2379, "D2Client.Sound.Unreferenced_004b9cd0", ::D2Client::Sound::d2lua_ov_2379, 4, "vnn", ""),
+    D2LUA_OV(2380, "D2Client.Sound.SOUND_PauseAll", ::D2Client::Sound::d2lua_ov_2380, 4, "v", ""),
+    D2LUA_OV(2381, "D2Client.Sound.SOUND_ResumeAll", ::D2Client::Sound::d2lua_ov_2381, 4, "v", ""),
+    D2LUA_OV(2382, "D2Client.Sound.SOUND_GetCurrentMusic", ::D2Client::Sound::d2lua_ov_2382, 4, "nn", ""),
+    D2LUA_OV(2383, "D2Client.Sound.SOUND_IsChannelAvailable", ::D2Client::Sound::d2lua_ov_2383, 4, "nppnn", "D2SoundChannelStrc|D2SoundChannelStrc"),
+    D2LUA_OV(2384, "D2Client.Units.IsUnitDistanceLowerThan700", ::D2Client::Units::d2lua_ov_2384, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(2385, "D2Client.Sound.SOUND_FindChannelForSound", ::D2Client::Sound::d2lua_ov_2385, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(2386, "D2Client.Sound.Unreferenced_004b9eb0", ::D2Client::Sound::d2lua_ov_2386, 4, "v", ""),
+    D2LUA_OV(2387, "D2Client.Sound.SOUND_StopChannelGracefully", ::D2Client::Sound::d2lua_ov_2387, 4, "vnnnn", ""),
+    D2LUA_OV(2388, "D2Client.Sound.SOUND_UpdateAllChannels", ::D2Client::Sound::d2lua_ov_2388, 4, "vn", ""),
+    D2LUA_OV(2389, "D2Client.Sound.SOUND_StopUnitSound", ::D2Client::Sound::d2lua_ov_2389, 4, "vp", "D2SoundChannelStrc"),
+    D2LUA_OV(2390, "D2Client.Sound.SOUND_StopUnitSoundByIndex", ::D2Client::Sound::d2lua_ov_2390, 4, "vnwn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Sound_SoundInst = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

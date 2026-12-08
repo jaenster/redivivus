@@ -4,183 +4,183 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3425 = &SPELLSEL_Initialize; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3426 = &SPELLSEL_Cleanup; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3427 = &ARCHIVE_LoadSpellsClassSkillicon; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3428 = &SPELLSEL_SetMouseHandFlag; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3429 = &SPELLSEL_IsMouseInRect; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3430 = &SPELLSEL_GetSkillPalette; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3431 = &SPELLSEL_DrawSkillTooltip; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3432 = &SPELLSEL_DrawKeyBindingText; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3433 = &SPELLSEL_DrawKeyBindingsForLeftHand; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3434 = &SPELLSEL_DrawSkillLevel; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3435 = &SPELLSEL_DrawKeyBindingsForRightHand; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3436 = &SPELLSEL_DrawSkillIconWithQuantity; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3437 = static_cast<void (__fastcall *)(short *, int32_t, int32_t, GLOBALPALLETE, int32_t, int32_t, int32_t)>(&SPELLSEL_DrawSkillIcon); }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3438 = &SPELLSEL_RegisterSkillSlot; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3439 = &SPELLSEL_FindChargedSkill1; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3440 = &SPELLSEL_FindChargedSkill2; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3441 = &SPELLSEL_FindChargedSkill3; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3442 = &SPELLSEL_FindChargedSkill4; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3443 = &INPUT_SpellSelectClick; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3444 = &SPELLSEL_ClearSkillBinding; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3445 = &SPELLSEL_ClearChargedSkillBindings; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3446 = &SPELLSEL_HandleSkillSelection; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3447 = &SPELLSEL_IsSkillSlotValid; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3448 = &SPELLSEL_ActivateSkillSlot; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3449 = &SPELLSEL_SetSkillSlot; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3450 = &SPELLSEL_AssignSkillToSlot; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3451 = &SPELLSEL_AutoBindNonChargedSkills; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3452 = &SPELLSEL_DrawSkillRequirementTooltip; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3453 = &SPELLSEL_DrawSkillGrid; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3454 = &Unreferenced_004aa680; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3455 = &Unreferenced_004aa6b0; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3456 = &Unreferenced_004aa6e0; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3457 = &Unreferenced_004aa710; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3458 = &SPELLSEL_CycleRightHandSkills; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3459 = &SPELLSEL_RenderAllSkillGrids; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3460 = &SPELLSEL_ClearWaitingForSkillFlag_Unref_004aa8e0; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3461 = &SPELLSEL_ClearWaitingForSkillFlag; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3462 = &SPELLSEL_IsWaitingForSkill; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3463 = &ARCHIVE_LoadSpellsClassSkilltree; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3464 = &SPELLSEL_FreeSkilltreeGraphic; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3465 = &SPELLSEL_GetSkillTreeRowOffset; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3466 = &SPELLSEL_GetSkillTreeColumnOffset; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3467 = &SPELLSEL_DrawTabHeader; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3468 = &SPELLSEL_DrawSkilltreeBackground; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3469 = &DRAW_UI_SkillsWindow_II; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3470 = &thunk_D2GFX_GetColorFromPalette_C; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3471 = &SPELLSEL_DrawTabHighlight; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3472 = &SKILLTREE_DrawBackground; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3473 = &SKILLTREE_IsMouseOnSkillNode; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3474 = &SKILLTREE_RenderSkillTree; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3475 = &Unreferenced_004ab7b0; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3476 = &INPUT_SkillTreeLeftClick; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3477 = &ClickOnScreenSkillWindow; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3478 = &SKILLTREE_FreeResources; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3479 = &SKILLTREE_DrawSkillNode; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3480 = &DRAW_UI_SkillSkillsWithAvailableSkills; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3481 = &SKILLTREE_DrawAllSkillNodes; }
-namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3482 = &DRAW_UI_SkillWindow; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3426 = &SPELLSEL_Initialize; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3427 = &SPELLSEL_Cleanup; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3428 = &ARCHIVE_LoadSpellsClassSkillicon; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3429 = &SPELLSEL_SetMouseHandFlag; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3430 = &SPELLSEL_IsMouseInRect; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3431 = &SPELLSEL_GetSkillPalette; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3432 = &SPELLSEL_DrawSkillTooltip; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3433 = &SPELLSEL_DrawKeyBindingText; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3434 = &SPELLSEL_DrawKeyBindingsForLeftHand; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3435 = &SPELLSEL_DrawSkillLevel; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3436 = &SPELLSEL_DrawKeyBindingsForRightHand; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3437 = &SPELLSEL_DrawSkillIconWithQuantity; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3438 = static_cast<void (__fastcall *)(short *, int32_t, int32_t, GLOBALPALLETE, int32_t, int32_t, int32_t)>(&SPELLSEL_DrawSkillIcon); }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3439 = &SPELLSEL_RegisterSkillSlot; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3440 = &SPELLSEL_FindChargedSkill1; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3441 = &SPELLSEL_FindChargedSkill2; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3442 = &SPELLSEL_FindChargedSkill3; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3443 = &SPELLSEL_FindChargedSkill4; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3444 = &INPUT_SpellSelectClick; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3445 = &SPELLSEL_ClearSkillBinding; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3446 = &SPELLSEL_ClearChargedSkillBindings; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3447 = &SPELLSEL_HandleSkillSelection; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3448 = &SPELLSEL_IsSkillSlotValid; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3449 = &SPELLSEL_ActivateSkillSlot; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3450 = &SPELLSEL_SetSkillSlot; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3451 = &SPELLSEL_AssignSkillToSlot; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3452 = &SPELLSEL_AutoBindNonChargedSkills; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3453 = &SPELLSEL_DrawSkillRequirementTooltip; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3454 = &SPELLSEL_DrawSkillGrid; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3455 = &Unreferenced_004aa680; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3456 = &Unreferenced_004aa6b0; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3457 = &Unreferenced_004aa6e0; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3458 = &Unreferenced_004aa710; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3459 = &SPELLSEL_CycleRightHandSkills; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3460 = &SPELLSEL_RenderAllSkillGrids; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3461 = &SPELLSEL_ClearWaitingForSkillFlag_Unref_004aa8e0; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3462 = &SPELLSEL_ClearWaitingForSkillFlag; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3463 = &SPELLSEL_IsWaitingForSkill; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3464 = &ARCHIVE_LoadSpellsClassSkilltree; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3465 = &SPELLSEL_FreeSkilltreeGraphic; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3466 = &SPELLSEL_GetSkillTreeRowOffset; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3467 = &SPELLSEL_GetSkillTreeColumnOffset; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3468 = &SPELLSEL_DrawTabHeader; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3469 = &SPELLSEL_DrawSkilltreeBackground; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3470 = &DRAW_UI_SkillsWindow_II; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3471 = &thunk_D2GFX_GetColorFromPalette_C; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3472 = &SPELLSEL_DrawTabHighlight; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3473 = &SKILLTREE_DrawBackground; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3474 = &SKILLTREE_IsMouseOnSkillNode; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3475 = &SKILLTREE_RenderSkillTree; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3476 = &Unreferenced_004ab7b0; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3477 = &INPUT_SkillTreeLeftClick; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3478 = &ClickOnScreenSkillWindow; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3479 = &SKILLTREE_FreeResources; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3480 = &SKILLTREE_DrawSkillNode; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3481 = &DRAW_UI_SkillSkillsWithAvailableSkills; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3482 = &SKILLTREE_DrawAllSkillNodes; }
+namespace D2Client::UI::SpellSel { constexpr auto d2lua_ov_3483 = &DRAW_UI_SkillWindow; }
 
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_Initialize", ::D2Client::UI::SpellSel::d2lua_ov_3425, "v");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_Cleanup", ::D2Client::UI::SpellSel::d2lua_ov_3426, "v");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.ARCHIVE_LoadSpellsClassSkillicon", ::D2Client::UI::SpellSel::d2lua_ov_3427, "pp");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_SetMouseHandFlag", ::D2Client::UI::SpellSel::d2lua_ov_3428, "vn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_IsMouseInRect", ::D2Client::UI::SpellSel::d2lua_ov_3429, "nnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_GetSkillPalette", ::D2Client::UI::SpellSel::d2lua_ov_3430, "nwp");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawSkillTooltip", ::D2Client::UI::SpellSel::d2lua_ov_3431, "vpnnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawKeyBindingText", ::D2Client::UI::SpellSel::d2lua_ov_3432, "vnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawKeyBindingsForLeftHand", ::D2Client::UI::SpellSel::d2lua_ov_3433, "vnpnn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawSkillLevel", ::D2Client::UI::SpellSel::d2lua_ov_3434, "vnnn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawKeyBindingsForRightHand", ::D2Client::UI::SpellSel::d2lua_ov_3435, "vnpnn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawSkillIconWithQuantity", ::D2Client::UI::SpellSel::d2lua_ov_3436, "vppnnnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawSkillIcon", ::D2Client::UI::SpellSel::d2lua_ov_3437, "vpnnnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_RegisterSkillSlot", ::D2Client::UI::SpellSel::d2lua_ov_3438, "nnnnpn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_FindChargedSkill1", ::D2Client::UI::SpellSel::d2lua_ov_3439, "nwn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_FindChargedSkill2", ::D2Client::UI::SpellSel::d2lua_ov_3440, "nwn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_FindChargedSkill3", ::D2Client::UI::SpellSel::d2lua_ov_3441, "nwn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_FindChargedSkill4", ::D2Client::UI::SpellSel::d2lua_ov_3442, "nwn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.INPUT_SpellSelectClick", ::D2Client::UI::SpellSel::d2lua_ov_3443, "vp");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_ClearSkillBinding", ::D2Client::UI::SpellSel::d2lua_ov_3444, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_ClearChargedSkillBindings", ::D2Client::UI::SpellSel::d2lua_ov_3445, "v");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_HandleSkillSelection", ::D2Client::UI::SpellSel::d2lua_ov_3446, "vn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_IsSkillSlotValid", ::D2Client::UI::SpellSel::d2lua_ov_3447, "nn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_ActivateSkillSlot", ::D2Client::UI::SpellSel::d2lua_ov_3448, "vn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_SetSkillSlot", ::D2Client::UI::SpellSel::d2lua_ov_3449, "vnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_AssignSkillToSlot", ::D2Client::UI::SpellSel::d2lua_ov_3450, "vnnn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_AutoBindNonChargedSkills", ::D2Client::UI::SpellSel::d2lua_ov_3451, "v");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawSkillRequirementTooltip", ::D2Client::UI::SpellSel::d2lua_ov_3452, "vpnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawSkillGrid", ::D2Client::UI::SpellSel::d2lua_ov_3453, "vwnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.Unreferenced_004aa680", ::D2Client::UI::SpellSel::d2lua_ov_3454, "v");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.Unreferenced_004aa6b0", ::D2Client::UI::SpellSel::d2lua_ov_3455, "vn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.Unreferenced_004aa6e0", ::D2Client::UI::SpellSel::d2lua_ov_3456, "v");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.Unreferenced_004aa710", ::D2Client::UI::SpellSel::d2lua_ov_3457, "v");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_CycleRightHandSkills", ::D2Client::UI::SpellSel::d2lua_ov_3458, "vn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_RenderAllSkillGrids", ::D2Client::UI::SpellSel::d2lua_ov_3459, "v");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_ClearWaitingForSkillFlag_Unref_004aa8e0", ::D2Client::UI::SpellSel::d2lua_ov_3460, "v");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_ClearWaitingForSkillFlag", ::D2Client::UI::SpellSel::d2lua_ov_3461, "v");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_IsWaitingForSkill", ::D2Client::UI::SpellSel::d2lua_ov_3462, "n");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.ARCHIVE_LoadSpellsClassSkilltree", ::D2Client::UI::SpellSel::d2lua_ov_3463, "v");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_FreeSkilltreeGraphic", ::D2Client::UI::SpellSel::d2lua_ov_3464, "v");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_GetSkillTreeRowOffset", ::D2Client::UI::SpellSel::d2lua_ov_3465, "nn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_GetSkillTreeColumnOffset", ::D2Client::UI::SpellSel::d2lua_ov_3466, "nn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawTabHeader", ::D2Client::UI::SpellSel::d2lua_ov_3467, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawSkilltreeBackground", ::D2Client::UI::SpellSel::d2lua_ov_3468, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.DRAW_UI_SkillsWindow_II", ::D2Client::UI::SpellSel::d2lua_ov_3469, "v");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.thunk_D2GFX_GetColorFromPalette_C", ::D2Client::UI::SpellSel::d2lua_ov_3470, "v");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawTabHighlight", ::D2Client::UI::SpellSel::d2lua_ov_3471, "vn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SKILLTREE_DrawBackground", ::D2Client::UI::SpellSel::d2lua_ov_3472, "v");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SKILLTREE_IsMouseOnSkillNode", ::D2Client::UI::SpellSel::d2lua_ov_3473, "nnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SKILLTREE_RenderSkillTree", ::D2Client::UI::SpellSel::d2lua_ov_3474, "v");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.Unreferenced_004ab7b0", ::D2Client::UI::SpellSel::d2lua_ov_3475, "n");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.INPUT_SkillTreeLeftClick", ::D2Client::UI::SpellSel::d2lua_ov_3476, "vp");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.ClickOnScreenSkillWindow", ::D2Client::UI::SpellSel::d2lua_ov_3477, "vp");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SKILLTREE_FreeResources", ::D2Client::UI::SpellSel::d2lua_ov_3478, "v");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SKILLTREE_DrawSkillNode", ::D2Client::UI::SpellSel::d2lua_ov_3479, "vnpnnn");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.DRAW_UI_SkillSkillsWithAvailableSkills", ::D2Client::UI::SpellSel::d2lua_ov_3480, "v");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.SKILLTREE_DrawAllSkillNodes", ::D2Client::UI::SpellSel::d2lua_ov_3481, "v");
-D2LUA_OV_CHECK("D2Client.UI.SpellSel.DRAW_UI_SkillWindow", ::D2Client::UI::SpellSel::d2lua_ov_3482, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_Initialize", ::D2Client::UI::SpellSel::d2lua_ov_3426, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_Cleanup", ::D2Client::UI::SpellSel::d2lua_ov_3427, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.ARCHIVE_LoadSpellsClassSkillicon", ::D2Client::UI::SpellSel::d2lua_ov_3428, "pp");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_SetMouseHandFlag", ::D2Client::UI::SpellSel::d2lua_ov_3429, "vn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_IsMouseInRect", ::D2Client::UI::SpellSel::d2lua_ov_3430, "nnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_GetSkillPalette", ::D2Client::UI::SpellSel::d2lua_ov_3431, "nwp");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawSkillTooltip", ::D2Client::UI::SpellSel::d2lua_ov_3432, "vpnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawKeyBindingText", ::D2Client::UI::SpellSel::d2lua_ov_3433, "vnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawKeyBindingsForLeftHand", ::D2Client::UI::SpellSel::d2lua_ov_3434, "vnpnn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawSkillLevel", ::D2Client::UI::SpellSel::d2lua_ov_3435, "vnnn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawKeyBindingsForRightHand", ::D2Client::UI::SpellSel::d2lua_ov_3436, "vnpnn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawSkillIconWithQuantity", ::D2Client::UI::SpellSel::d2lua_ov_3437, "vppnnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawSkillIcon", ::D2Client::UI::SpellSel::d2lua_ov_3438, "vpnnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_RegisterSkillSlot", ::D2Client::UI::SpellSel::d2lua_ov_3439, "nnnnpn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_FindChargedSkill1", ::D2Client::UI::SpellSel::d2lua_ov_3440, "nwn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_FindChargedSkill2", ::D2Client::UI::SpellSel::d2lua_ov_3441, "nwn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_FindChargedSkill3", ::D2Client::UI::SpellSel::d2lua_ov_3442, "nwn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_FindChargedSkill4", ::D2Client::UI::SpellSel::d2lua_ov_3443, "nwn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.INPUT_SpellSelectClick", ::D2Client::UI::SpellSel::d2lua_ov_3444, "vp");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_ClearSkillBinding", ::D2Client::UI::SpellSel::d2lua_ov_3445, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_ClearChargedSkillBindings", ::D2Client::UI::SpellSel::d2lua_ov_3446, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_HandleSkillSelection", ::D2Client::UI::SpellSel::d2lua_ov_3447, "vn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_IsSkillSlotValid", ::D2Client::UI::SpellSel::d2lua_ov_3448, "nn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_ActivateSkillSlot", ::D2Client::UI::SpellSel::d2lua_ov_3449, "vn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_SetSkillSlot", ::D2Client::UI::SpellSel::d2lua_ov_3450, "vnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_AssignSkillToSlot", ::D2Client::UI::SpellSel::d2lua_ov_3451, "vnnn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_AutoBindNonChargedSkills", ::D2Client::UI::SpellSel::d2lua_ov_3452, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawSkillRequirementTooltip", ::D2Client::UI::SpellSel::d2lua_ov_3453, "vpnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawSkillGrid", ::D2Client::UI::SpellSel::d2lua_ov_3454, "vwnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.Unreferenced_004aa680", ::D2Client::UI::SpellSel::d2lua_ov_3455, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.Unreferenced_004aa6b0", ::D2Client::UI::SpellSel::d2lua_ov_3456, "vn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.Unreferenced_004aa6e0", ::D2Client::UI::SpellSel::d2lua_ov_3457, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.Unreferenced_004aa710", ::D2Client::UI::SpellSel::d2lua_ov_3458, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_CycleRightHandSkills", ::D2Client::UI::SpellSel::d2lua_ov_3459, "vn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_RenderAllSkillGrids", ::D2Client::UI::SpellSel::d2lua_ov_3460, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_ClearWaitingForSkillFlag_Unref_004aa8e0", ::D2Client::UI::SpellSel::d2lua_ov_3461, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_ClearWaitingForSkillFlag", ::D2Client::UI::SpellSel::d2lua_ov_3462, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_IsWaitingForSkill", ::D2Client::UI::SpellSel::d2lua_ov_3463, "n");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.ARCHIVE_LoadSpellsClassSkilltree", ::D2Client::UI::SpellSel::d2lua_ov_3464, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_FreeSkilltreeGraphic", ::D2Client::UI::SpellSel::d2lua_ov_3465, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_GetSkillTreeRowOffset", ::D2Client::UI::SpellSel::d2lua_ov_3466, "nn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_GetSkillTreeColumnOffset", ::D2Client::UI::SpellSel::d2lua_ov_3467, "nn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawTabHeader", ::D2Client::UI::SpellSel::d2lua_ov_3468, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawSkilltreeBackground", ::D2Client::UI::SpellSel::d2lua_ov_3469, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.DRAW_UI_SkillsWindow_II", ::D2Client::UI::SpellSel::d2lua_ov_3470, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.thunk_D2GFX_GetColorFromPalette_C", ::D2Client::UI::SpellSel::d2lua_ov_3471, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SPELLSEL_DrawTabHighlight", ::D2Client::UI::SpellSel::d2lua_ov_3472, "vn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SKILLTREE_DrawBackground", ::D2Client::UI::SpellSel::d2lua_ov_3473, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SKILLTREE_IsMouseOnSkillNode", ::D2Client::UI::SpellSel::d2lua_ov_3474, "nnnnn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SKILLTREE_RenderSkillTree", ::D2Client::UI::SpellSel::d2lua_ov_3475, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.Unreferenced_004ab7b0", ::D2Client::UI::SpellSel::d2lua_ov_3476, "n");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.INPUT_SkillTreeLeftClick", ::D2Client::UI::SpellSel::d2lua_ov_3477, "vp");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.ClickOnScreenSkillWindow", ::D2Client::UI::SpellSel::d2lua_ov_3478, "vp");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SKILLTREE_FreeResources", ::D2Client::UI::SpellSel::d2lua_ov_3479, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SKILLTREE_DrawSkillNode", ::D2Client::UI::SpellSel::d2lua_ov_3480, "vnpnnn");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.DRAW_UI_SkillSkillsWithAvailableSkills", ::D2Client::UI::SpellSel::d2lua_ov_3481, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.SKILLTREE_DrawAllSkillNodes", ::D2Client::UI::SpellSel::d2lua_ov_3482, "v");
+D2LUA_OV_CHECK("D2Client.UI.SpellSel.DRAW_UI_SkillWindow", ::D2Client::UI::SpellSel::d2lua_ov_3483, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3425, "D2Client.UI.SpellSel.SPELLSEL_Initialize", ::D2Client::UI::SpellSel::d2lua_ov_3425, 4, "v", ""),
-    D2LUA_OV(3426, "D2Client.UI.SpellSel.SPELLSEL_Cleanup", ::D2Client::UI::SpellSel::d2lua_ov_3426, 4, "v", ""),
-    D2LUA_OV(3427, "D2Client.UI.SpellSel.ARCHIVE_LoadSpellsClassSkillicon", ::D2Client::UI::SpellSel::d2lua_ov_3427, 4, "pp", "DC6|short"),
-    D2LUA_OV(3428, "D2Client.UI.SpellSel.SPELLSEL_SetMouseHandFlag", ::D2Client::UI::SpellSel::d2lua_ov_3428, 4, "vn", ""),
-    D2LUA_OV(3429, "D2Client.UI.SpellSel.SPELLSEL_IsMouseInRect", ::D2Client::UI::SpellSel::d2lua_ov_3429, 4, "nnnnn", ""),
-    D2LUA_OV(3430, "D2Client.UI.SpellSel.SPELLSEL_GetSkillPalette", ::D2Client::UI::SpellSel::d2lua_ov_3430, 4, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(3431, "D2Client.UI.SpellSel.SPELLSEL_DrawSkillTooltip", ::D2Client::UI::SpellSel::d2lua_ov_3431, 4, "vpnnnnn", "short"),
-    D2LUA_OV(3432, "D2Client.UI.SpellSel.SPELLSEL_DrawKeyBindingText", ::D2Client::UI::SpellSel::d2lua_ov_3432, 4, "vnnnn", ""),
-    D2LUA_OV(3433, "D2Client.UI.SpellSel.SPELLSEL_DrawKeyBindingsForLeftHand", ::D2Client::UI::SpellSel::d2lua_ov_3433, 4, "vnpnn", "short"),
-    D2LUA_OV(3434, "D2Client.UI.SpellSel.SPELLSEL_DrawSkillLevel", ::D2Client::UI::SpellSel::d2lua_ov_3434, 4, "vnnn", ""),
-    D2LUA_OV(3435, "D2Client.UI.SpellSel.SPELLSEL_DrawKeyBindingsForRightHand", ::D2Client::UI::SpellSel::d2lua_ov_3435, 4, "vnpnn", "short"),
-    D2LUA_OV(3436, "D2Client.UI.SpellSel.SPELLSEL_DrawSkillIconWithQuantity", ::D2Client::UI::SpellSel::d2lua_ov_3436, 4, "vppnnnnnn", "DC6|short"),
-    D2LUA_OV(3437, "D2Client.UI.SpellSel.SPELLSEL_DrawSkillIcon", ::D2Client::UI::SpellSel::d2lua_ov_3437, 4, "vpnnnnnn", "short"),
-    D2LUA_OV(3438, "D2Client.UI.SpellSel.SPELLSEL_RegisterSkillSlot", ::D2Client::UI::SpellSel::d2lua_ov_3438, 4, "nnnnpn", "D2SkillStrc"),
-    D2LUA_OV(3439, "D2Client.UI.SpellSel.SPELLSEL_FindChargedSkill1", ::D2Client::UI::SpellSel::d2lua_ov_3439, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(3440, "D2Client.UI.SpellSel.SPELLSEL_FindChargedSkill2", ::D2Client::UI::SpellSel::d2lua_ov_3440, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(3441, "D2Client.UI.SpellSel.SPELLSEL_FindChargedSkill3", ::D2Client::UI::SpellSel::d2lua_ov_3441, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(3442, "D2Client.UI.SpellSel.SPELLSEL_FindChargedSkill4", ::D2Client::UI::SpellSel::d2lua_ov_3442, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(3443, "D2Client.UI.SpellSel.INPUT_SpellSelectClick", ::D2Client::UI::SpellSel::d2lua_ov_3443, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3444, "D2Client.UI.SpellSel.SPELLSEL_ClearSkillBinding", ::D2Client::UI::SpellSel::d2lua_ov_3444, 4, "vpn", "short"),
-    D2LUA_OV(3445, "D2Client.UI.SpellSel.SPELLSEL_ClearChargedSkillBindings", ::D2Client::UI::SpellSel::d2lua_ov_3445, 4, "v", ""),
-    D2LUA_OV(3446, "D2Client.UI.SpellSel.SPELLSEL_HandleSkillSelection", ::D2Client::UI::SpellSel::d2lua_ov_3446, 4, "vn", ""),
-    D2LUA_OV(3447, "D2Client.UI.SpellSel.SPELLSEL_IsSkillSlotValid", ::D2Client::UI::SpellSel::d2lua_ov_3447, 4, "nn", ""),
-    D2LUA_OV(3448, "D2Client.UI.SpellSel.SPELLSEL_ActivateSkillSlot", ::D2Client::UI::SpellSel::d2lua_ov_3448, 4, "vn", ""),
-    D2LUA_OV(3449, "D2Client.UI.SpellSel.SPELLSEL_SetSkillSlot", ::D2Client::UI::SpellSel::d2lua_ov_3449, 4, "vnnnn", ""),
-    D2LUA_OV(3450, "D2Client.UI.SpellSel.SPELLSEL_AssignSkillToSlot", ::D2Client::UI::SpellSel::d2lua_ov_3450, 4, "vnnn", ""),
-    D2LUA_OV(3451, "D2Client.UI.SpellSel.SPELLSEL_AutoBindNonChargedSkills", ::D2Client::UI::SpellSel::d2lua_ov_3451, 4, "v", ""),
-    D2LUA_OV(3452, "D2Client.UI.SpellSel.SPELLSEL_DrawSkillRequirementTooltip", ::D2Client::UI::SpellSel::d2lua_ov_3452, 4, "vpnnnn", "short"),
-    D2LUA_OV(3453, "D2Client.UI.SpellSel.SPELLSEL_DrawSkillGrid", ::D2Client::UI::SpellSel::d2lua_ov_3453, 4, "vwnnnn", "D2UnitStrc"),
-    D2LUA_OV(3454, "D2Client.UI.SpellSel.Unreferenced_004aa680", ::D2Client::UI::SpellSel::d2lua_ov_3454, 4, "v", ""),
-    D2LUA_OV(3455, "D2Client.UI.SpellSel.Unreferenced_004aa6b0", ::D2Client::UI::SpellSel::d2lua_ov_3455, 4, "vn", ""),
-    D2LUA_OV(3456, "D2Client.UI.SpellSel.Unreferenced_004aa6e0", ::D2Client::UI::SpellSel::d2lua_ov_3456, 4, "v", ""),
-    D2LUA_OV(3457, "D2Client.UI.SpellSel.Unreferenced_004aa710", ::D2Client::UI::SpellSel::d2lua_ov_3457, 4, "v", ""),
-    D2LUA_OV(3458, "D2Client.UI.SpellSel.SPELLSEL_CycleRightHandSkills", ::D2Client::UI::SpellSel::d2lua_ov_3458, 4, "vn", ""),
-    D2LUA_OV(3459, "D2Client.UI.SpellSel.SPELLSEL_RenderAllSkillGrids", ::D2Client::UI::SpellSel::d2lua_ov_3459, 4, "v", ""),
-    D2LUA_OV(3460, "D2Client.UI.SpellSel.SPELLSEL_ClearWaitingForSkillFlag_Unref_004aa8e0", ::D2Client::UI::SpellSel::d2lua_ov_3460, 4, "v", ""),
-    D2LUA_OV(3461, "D2Client.UI.SpellSel.SPELLSEL_ClearWaitingForSkillFlag", ::D2Client::UI::SpellSel::d2lua_ov_3461, 4, "v", ""),
-    D2LUA_OV(3462, "D2Client.UI.SpellSel.SPELLSEL_IsWaitingForSkill", ::D2Client::UI::SpellSel::d2lua_ov_3462, 4, "n", ""),
-    D2LUA_OV(3463, "D2Client.UI.SpellSel.ARCHIVE_LoadSpellsClassSkilltree", ::D2Client::UI::SpellSel::d2lua_ov_3463, 4, "v", ""),
-    D2LUA_OV(3464, "D2Client.UI.SpellSel.SPELLSEL_FreeSkilltreeGraphic", ::D2Client::UI::SpellSel::d2lua_ov_3464, 4, "v", ""),
-    D2LUA_OV(3465, "D2Client.UI.SpellSel.SPELLSEL_GetSkillTreeRowOffset", ::D2Client::UI::SpellSel::d2lua_ov_3465, 4, "nn", ""),
-    D2LUA_OV(3466, "D2Client.UI.SpellSel.SPELLSEL_GetSkillTreeColumnOffset", ::D2Client::UI::SpellSel::d2lua_ov_3466, 4, "nn", ""),
-    D2LUA_OV(3467, "D2Client.UI.SpellSel.SPELLSEL_DrawTabHeader", ::D2Client::UI::SpellSel::d2lua_ov_3467, 4, "vpn", "uint16_t"),
-    D2LUA_OV(3468, "D2Client.UI.SpellSel.SPELLSEL_DrawSkilltreeBackground", ::D2Client::UI::SpellSel::d2lua_ov_3468, 4, "vpn", "DC6"),
-    D2LUA_OV(3469, "D2Client.UI.SpellSel.DRAW_UI_SkillsWindow_II", ::D2Client::UI::SpellSel::d2lua_ov_3469, 4, "v", ""),
-    D2LUA_OV(3470, "D2Client.UI.SpellSel.thunk_D2GFX_GetColorFromPalette_C", ::D2Client::UI::SpellSel::d2lua_ov_3470, 4, "v", ""),
-    D2LUA_OV(3471, "D2Client.UI.SpellSel.SPELLSEL_DrawTabHighlight", ::D2Client::UI::SpellSel::d2lua_ov_3471, 4, "vn", ""),
-    D2LUA_OV(3472, "D2Client.UI.SpellSel.SKILLTREE_DrawBackground", ::D2Client::UI::SpellSel::d2lua_ov_3472, 4, "v", ""),
-    D2LUA_OV(3473, "D2Client.UI.SpellSel.SKILLTREE_IsMouseOnSkillNode", ::D2Client::UI::SpellSel::d2lua_ov_3473, 4, "nnnnn", ""),
-    D2LUA_OV(3474, "D2Client.UI.SpellSel.SKILLTREE_RenderSkillTree", ::D2Client::UI::SpellSel::d2lua_ov_3474, 4, "v", ""),
-    D2LUA_OV(3475, "D2Client.UI.SpellSel.Unreferenced_004ab7b0", ::D2Client::UI::SpellSel::d2lua_ov_3475, 4, "n", ""),
-    D2LUA_OV(3476, "D2Client.UI.SpellSel.INPUT_SkillTreeLeftClick", ::D2Client::UI::SpellSel::d2lua_ov_3476, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3477, "D2Client.UI.SpellSel.ClickOnScreenSkillWindow", ::D2Client::UI::SpellSel::d2lua_ov_3477, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3478, "D2Client.UI.SpellSel.SKILLTREE_FreeResources", ::D2Client::UI::SpellSel::d2lua_ov_3478, 4, "v", ""),
-    D2LUA_OV(3479, "D2Client.UI.SpellSel.SKILLTREE_DrawSkillNode", ::D2Client::UI::SpellSel::d2lua_ov_3479, 4, "vnpnnn", "D2SkillsTxt"),
-    D2LUA_OV(3480, "D2Client.UI.SpellSel.DRAW_UI_SkillSkillsWithAvailableSkills", ::D2Client::UI::SpellSel::d2lua_ov_3480, 4, "v", ""),
-    D2LUA_OV(3481, "D2Client.UI.SpellSel.SKILLTREE_DrawAllSkillNodes", ::D2Client::UI::SpellSel::d2lua_ov_3481, 4, "v", ""),
-    D2LUA_OV(3482, "D2Client.UI.SpellSel.DRAW_UI_SkillWindow", ::D2Client::UI::SpellSel::d2lua_ov_3482, 4, "v", ""),
+    D2LUA_OV(3426, "D2Client.UI.SpellSel.SPELLSEL_Initialize", ::D2Client::UI::SpellSel::d2lua_ov_3426, 4, "v", ""),
+    D2LUA_OV(3427, "D2Client.UI.SpellSel.SPELLSEL_Cleanup", ::D2Client::UI::SpellSel::d2lua_ov_3427, 4, "v", ""),
+    D2LUA_OV(3428, "D2Client.UI.SpellSel.ARCHIVE_LoadSpellsClassSkillicon", ::D2Client::UI::SpellSel::d2lua_ov_3428, 4, "pp", "DC6|short"),
+    D2LUA_OV(3429, "D2Client.UI.SpellSel.SPELLSEL_SetMouseHandFlag", ::D2Client::UI::SpellSel::d2lua_ov_3429, 4, "vn", ""),
+    D2LUA_OV(3430, "D2Client.UI.SpellSel.SPELLSEL_IsMouseInRect", ::D2Client::UI::SpellSel::d2lua_ov_3430, 4, "nnnnn", ""),
+    D2LUA_OV(3431, "D2Client.UI.SpellSel.SPELLSEL_GetSkillPalette", ::D2Client::UI::SpellSel::d2lua_ov_3431, 4, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(3432, "D2Client.UI.SpellSel.SPELLSEL_DrawSkillTooltip", ::D2Client::UI::SpellSel::d2lua_ov_3432, 4, "vpnnnnn", "short"),
+    D2LUA_OV(3433, "D2Client.UI.SpellSel.SPELLSEL_DrawKeyBindingText", ::D2Client::UI::SpellSel::d2lua_ov_3433, 4, "vnnnn", ""),
+    D2LUA_OV(3434, "D2Client.UI.SpellSel.SPELLSEL_DrawKeyBindingsForLeftHand", ::D2Client::UI::SpellSel::d2lua_ov_3434, 4, "vnpnn", "short"),
+    D2LUA_OV(3435, "D2Client.UI.SpellSel.SPELLSEL_DrawSkillLevel", ::D2Client::UI::SpellSel::d2lua_ov_3435, 4, "vnnn", ""),
+    D2LUA_OV(3436, "D2Client.UI.SpellSel.SPELLSEL_DrawKeyBindingsForRightHand", ::D2Client::UI::SpellSel::d2lua_ov_3436, 4, "vnpnn", "short"),
+    D2LUA_OV(3437, "D2Client.UI.SpellSel.SPELLSEL_DrawSkillIconWithQuantity", ::D2Client::UI::SpellSel::d2lua_ov_3437, 4, "vppnnnnnn", "DC6|short"),
+    D2LUA_OV(3438, "D2Client.UI.SpellSel.SPELLSEL_DrawSkillIcon", ::D2Client::UI::SpellSel::d2lua_ov_3438, 4, "vpnnnnnn", "short"),
+    D2LUA_OV(3439, "D2Client.UI.SpellSel.SPELLSEL_RegisterSkillSlot", ::D2Client::UI::SpellSel::d2lua_ov_3439, 4, "nnnnpn", "D2SkillStrc"),
+    D2LUA_OV(3440, "D2Client.UI.SpellSel.SPELLSEL_FindChargedSkill1", ::D2Client::UI::SpellSel::d2lua_ov_3440, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(3441, "D2Client.UI.SpellSel.SPELLSEL_FindChargedSkill2", ::D2Client::UI::SpellSel::d2lua_ov_3441, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(3442, "D2Client.UI.SpellSel.SPELLSEL_FindChargedSkill3", ::D2Client::UI::SpellSel::d2lua_ov_3442, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(3443, "D2Client.UI.SpellSel.SPELLSEL_FindChargedSkill4", ::D2Client::UI::SpellSel::d2lua_ov_3443, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(3444, "D2Client.UI.SpellSel.INPUT_SpellSelectClick", ::D2Client::UI::SpellSel::d2lua_ov_3444, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3445, "D2Client.UI.SpellSel.SPELLSEL_ClearSkillBinding", ::D2Client::UI::SpellSel::d2lua_ov_3445, 4, "vpn", "short"),
+    D2LUA_OV(3446, "D2Client.UI.SpellSel.SPELLSEL_ClearChargedSkillBindings", ::D2Client::UI::SpellSel::d2lua_ov_3446, 4, "v", ""),
+    D2LUA_OV(3447, "D2Client.UI.SpellSel.SPELLSEL_HandleSkillSelection", ::D2Client::UI::SpellSel::d2lua_ov_3447, 4, "vn", ""),
+    D2LUA_OV(3448, "D2Client.UI.SpellSel.SPELLSEL_IsSkillSlotValid", ::D2Client::UI::SpellSel::d2lua_ov_3448, 4, "nn", ""),
+    D2LUA_OV(3449, "D2Client.UI.SpellSel.SPELLSEL_ActivateSkillSlot", ::D2Client::UI::SpellSel::d2lua_ov_3449, 4, "vn", ""),
+    D2LUA_OV(3450, "D2Client.UI.SpellSel.SPELLSEL_SetSkillSlot", ::D2Client::UI::SpellSel::d2lua_ov_3450, 4, "vnnnn", ""),
+    D2LUA_OV(3451, "D2Client.UI.SpellSel.SPELLSEL_AssignSkillToSlot", ::D2Client::UI::SpellSel::d2lua_ov_3451, 4, "vnnn", ""),
+    D2LUA_OV(3452, "D2Client.UI.SpellSel.SPELLSEL_AutoBindNonChargedSkills", ::D2Client::UI::SpellSel::d2lua_ov_3452, 4, "v", ""),
+    D2LUA_OV(3453, "D2Client.UI.SpellSel.SPELLSEL_DrawSkillRequirementTooltip", ::D2Client::UI::SpellSel::d2lua_ov_3453, 4, "vpnnnn", "short"),
+    D2LUA_OV(3454, "D2Client.UI.SpellSel.SPELLSEL_DrawSkillGrid", ::D2Client::UI::SpellSel::d2lua_ov_3454, 4, "vwnnnn", "D2UnitStrc"),
+    D2LUA_OV(3455, "D2Client.UI.SpellSel.Unreferenced_004aa680", ::D2Client::UI::SpellSel::d2lua_ov_3455, 4, "v", ""),
+    D2LUA_OV(3456, "D2Client.UI.SpellSel.Unreferenced_004aa6b0", ::D2Client::UI::SpellSel::d2lua_ov_3456, 4, "vn", ""),
+    D2LUA_OV(3457, "D2Client.UI.SpellSel.Unreferenced_004aa6e0", ::D2Client::UI::SpellSel::d2lua_ov_3457, 4, "v", ""),
+    D2LUA_OV(3458, "D2Client.UI.SpellSel.Unreferenced_004aa710", ::D2Client::UI::SpellSel::d2lua_ov_3458, 4, "v", ""),
+    D2LUA_OV(3459, "D2Client.UI.SpellSel.SPELLSEL_CycleRightHandSkills", ::D2Client::UI::SpellSel::d2lua_ov_3459, 4, "vn", ""),
+    D2LUA_OV(3460, "D2Client.UI.SpellSel.SPELLSEL_RenderAllSkillGrids", ::D2Client::UI::SpellSel::d2lua_ov_3460, 4, "v", ""),
+    D2LUA_OV(3461, "D2Client.UI.SpellSel.SPELLSEL_ClearWaitingForSkillFlag_Unref_004aa8e0", ::D2Client::UI::SpellSel::d2lua_ov_3461, 4, "v", ""),
+    D2LUA_OV(3462, "D2Client.UI.SpellSel.SPELLSEL_ClearWaitingForSkillFlag", ::D2Client::UI::SpellSel::d2lua_ov_3462, 4, "v", ""),
+    D2LUA_OV(3463, "D2Client.UI.SpellSel.SPELLSEL_IsWaitingForSkill", ::D2Client::UI::SpellSel::d2lua_ov_3463, 4, "n", ""),
+    D2LUA_OV(3464, "D2Client.UI.SpellSel.ARCHIVE_LoadSpellsClassSkilltree", ::D2Client::UI::SpellSel::d2lua_ov_3464, 4, "v", ""),
+    D2LUA_OV(3465, "D2Client.UI.SpellSel.SPELLSEL_FreeSkilltreeGraphic", ::D2Client::UI::SpellSel::d2lua_ov_3465, 4, "v", ""),
+    D2LUA_OV(3466, "D2Client.UI.SpellSel.SPELLSEL_GetSkillTreeRowOffset", ::D2Client::UI::SpellSel::d2lua_ov_3466, 4, "nn", ""),
+    D2LUA_OV(3467, "D2Client.UI.SpellSel.SPELLSEL_GetSkillTreeColumnOffset", ::D2Client::UI::SpellSel::d2lua_ov_3467, 4, "nn", ""),
+    D2LUA_OV(3468, "D2Client.UI.SpellSel.SPELLSEL_DrawTabHeader", ::D2Client::UI::SpellSel::d2lua_ov_3468, 4, "vpn", "uint16_t"),
+    D2LUA_OV(3469, "D2Client.UI.SpellSel.SPELLSEL_DrawSkilltreeBackground", ::D2Client::UI::SpellSel::d2lua_ov_3469, 4, "vpn", "DC6"),
+    D2LUA_OV(3470, "D2Client.UI.SpellSel.DRAW_UI_SkillsWindow_II", ::D2Client::UI::SpellSel::d2lua_ov_3470, 4, "v", ""),
+    D2LUA_OV(3471, "D2Client.UI.SpellSel.thunk_D2GFX_GetColorFromPalette_C", ::D2Client::UI::SpellSel::d2lua_ov_3471, 4, "v", ""),
+    D2LUA_OV(3472, "D2Client.UI.SpellSel.SPELLSEL_DrawTabHighlight", ::D2Client::UI::SpellSel::d2lua_ov_3472, 4, "vn", ""),
+    D2LUA_OV(3473, "D2Client.UI.SpellSel.SKILLTREE_DrawBackground", ::D2Client::UI::SpellSel::d2lua_ov_3473, 4, "v", ""),
+    D2LUA_OV(3474, "D2Client.UI.SpellSel.SKILLTREE_IsMouseOnSkillNode", ::D2Client::UI::SpellSel::d2lua_ov_3474, 4, "nnnnn", ""),
+    D2LUA_OV(3475, "D2Client.UI.SpellSel.SKILLTREE_RenderSkillTree", ::D2Client::UI::SpellSel::d2lua_ov_3475, 4, "v", ""),
+    D2LUA_OV(3476, "D2Client.UI.SpellSel.Unreferenced_004ab7b0", ::D2Client::UI::SpellSel::d2lua_ov_3476, 4, "n", ""),
+    D2LUA_OV(3477, "D2Client.UI.SpellSel.INPUT_SkillTreeLeftClick", ::D2Client::UI::SpellSel::d2lua_ov_3477, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3478, "D2Client.UI.SpellSel.ClickOnScreenSkillWindow", ::D2Client::UI::SpellSel::d2lua_ov_3478, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3479, "D2Client.UI.SpellSel.SKILLTREE_FreeResources", ::D2Client::UI::SpellSel::d2lua_ov_3479, 4, "v", ""),
+    D2LUA_OV(3480, "D2Client.UI.SpellSel.SKILLTREE_DrawSkillNode", ::D2Client::UI::SpellSel::d2lua_ov_3480, 4, "vnpnnn", "D2SkillsTxt"),
+    D2LUA_OV(3481, "D2Client.UI.SpellSel.DRAW_UI_SkillSkillsWithAvailableSkills", ::D2Client::UI::SpellSel::d2lua_ov_3481, 4, "v", ""),
+    D2LUA_OV(3482, "D2Client.UI.SpellSel.SKILLTREE_DrawAllSkillNodes", ::D2Client::UI::SpellSel::d2lua_ov_3482, 4, "v", ""),
+    D2LUA_OV(3483, "D2Client.UI.SpellSel.DRAW_UI_SkillWindow", ::D2Client::UI::SpellSel::d2lua_ov_3483, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_SpellSel = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

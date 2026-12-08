@@ -4,51 +4,51 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::_Message { constexpr auto d2lua_ov_2027 = &MESSAGE_OnQuitMessage; }
-namespace D2Client::_Message { constexpr auto d2lua_ov_2028 = &MESSAGE_OnActivate; }
-namespace D2Client::_Message { constexpr auto d2lua_ov_2029 = &WndProcD; }
-namespace D2Client::_Message { constexpr auto d2lua_ov_2030 = &MESSAGE_OnClose; }
-namespace D2Client::_Message { constexpr auto d2lua_ov_2031 = &WndProcB; }
-namespace D2Client::_Message { constexpr auto d2lua_ov_2032 = &MessageGameLoop; }
-namespace D2Client::_Message { constexpr auto d2lua_ov_2033 = &MESSAGE_RegisterEventHandler; }
-namespace D2Client::_Message { constexpr auto d2lua_ov_2034 = &MESSAGE_UnregisterEventHandler; }
-namespace D2Client::_Message { constexpr auto d2lua_ov_2035 = &MESSAGE_RegisterEventHandlerBatch; }
-namespace D2Client::_Message { constexpr auto d2lua_ov_2036 = &MESSAGE_UnregisterEventHandlerBatch; }
-namespace D2Client::_Message { constexpr auto d2lua_ov_2037 = &MESSAGE_RegisterWindowMessageHandlers; }
-namespace D2Client::_Message { constexpr auto d2lua_ov_2038 = &MESSAGE_UnregisterWindowMessageHandlers; }
-namespace D2Client::_Message { constexpr auto d2lua_ov_2039 = &MESSAGE_SnapshotEventHandlers; }
-namespace D2Client::_Message { constexpr auto d2lua_ov_2040 = &MESSAGE_UndoLastEventRegistrations; }
+namespace D2Client::_Message { constexpr auto d2lua_ov_2028 = &MESSAGE_OnQuitMessage; }
+namespace D2Client::_Message { constexpr auto d2lua_ov_2029 = &MESSAGE_OnActivate; }
+namespace D2Client::_Message { constexpr auto d2lua_ov_2030 = &WndProcD; }
+namespace D2Client::_Message { constexpr auto d2lua_ov_2031 = &MESSAGE_OnClose; }
+namespace D2Client::_Message { constexpr auto d2lua_ov_2032 = &WndProcB; }
+namespace D2Client::_Message { constexpr auto d2lua_ov_2033 = &MessageGameLoop; }
+namespace D2Client::_Message { constexpr auto d2lua_ov_2034 = &MESSAGE_RegisterEventHandler; }
+namespace D2Client::_Message { constexpr auto d2lua_ov_2035 = &MESSAGE_UnregisterEventHandler; }
+namespace D2Client::_Message { constexpr auto d2lua_ov_2036 = &MESSAGE_RegisterEventHandlerBatch; }
+namespace D2Client::_Message { constexpr auto d2lua_ov_2037 = &MESSAGE_UnregisterEventHandlerBatch; }
+namespace D2Client::_Message { constexpr auto d2lua_ov_2038 = &MESSAGE_RegisterWindowMessageHandlers; }
+namespace D2Client::_Message { constexpr auto d2lua_ov_2039 = &MESSAGE_UnregisterWindowMessageHandlers; }
+namespace D2Client::_Message { constexpr auto d2lua_ov_2040 = &MESSAGE_SnapshotEventHandlers; }
+namespace D2Client::_Message { constexpr auto d2lua_ov_2041 = &MESSAGE_UndoLastEventRegistrations; }
 
-D2LUA_OV_CHECK("D2Client._Message.MESSAGE_OnQuitMessage", ::D2Client::_Message::d2lua_ov_2027, "vp");
-D2LUA_OV_CHECK("D2Client._Message.MESSAGE_OnActivate", ::D2Client::_Message::d2lua_ov_2028, "vp");
-D2LUA_OV_CHECK("D2Client._Message.WndProcD", ::D2Client::_Message::d2lua_ov_2029, "vp");
-D2LUA_OV_CHECK("D2Client._Message.MESSAGE_OnClose", ::D2Client::_Message::d2lua_ov_2030, "vp");
-D2LUA_OV_CHECK("D2Client._Message.WndProcB", ::D2Client::_Message::d2lua_ov_2031, "npnnn");
-D2LUA_OV_CHECK("D2Client._Message.MessageGameLoop", ::D2Client::_Message::d2lua_ov_2032, "np");
-D2LUA_OV_CHECK("D2Client._Message.MESSAGE_RegisterEventHandler", ::D2Client::_Message::d2lua_ov_2033, "vpnnp");
-D2LUA_OV_CHECK("D2Client._Message.MESSAGE_UnregisterEventHandler", ::D2Client::_Message::d2lua_ov_2034, "vpnnp");
-D2LUA_OV_CHECK("D2Client._Message.MESSAGE_RegisterEventHandlerBatch", ::D2Client::_Message::d2lua_ov_2035, "vppn");
-D2LUA_OV_CHECK("D2Client._Message.MESSAGE_UnregisterEventHandlerBatch", ::D2Client::_Message::d2lua_ov_2036, "vppn");
-D2LUA_OV_CHECK("D2Client._Message.MESSAGE_RegisterWindowMessageHandlers", ::D2Client::_Message::d2lua_ov_2037, "np");
-D2LUA_OV_CHECK("D2Client._Message.MESSAGE_UnregisterWindowMessageHandlers", ::D2Client::_Message::d2lua_ov_2038, "vp");
-D2LUA_OV_CHECK("D2Client._Message.MESSAGE_SnapshotEventHandlers", ::D2Client::_Message::d2lua_ov_2039, "v");
-D2LUA_OV_CHECK("D2Client._Message.MESSAGE_UndoLastEventRegistrations", ::D2Client::_Message::d2lua_ov_2040, "v");
+D2LUA_OV_CHECK("D2Client._Message.MESSAGE_OnQuitMessage", ::D2Client::_Message::d2lua_ov_2028, "vp");
+D2LUA_OV_CHECK("D2Client._Message.MESSAGE_OnActivate", ::D2Client::_Message::d2lua_ov_2029, "vp");
+D2LUA_OV_CHECK("D2Client._Message.WndProcD", ::D2Client::_Message::d2lua_ov_2030, "vp");
+D2LUA_OV_CHECK("D2Client._Message.MESSAGE_OnClose", ::D2Client::_Message::d2lua_ov_2031, "vp");
+D2LUA_OV_CHECK("D2Client._Message.WndProcB", ::D2Client::_Message::d2lua_ov_2032, "npnnn");
+D2LUA_OV_CHECK("D2Client._Message.MessageGameLoop", ::D2Client::_Message::d2lua_ov_2033, "np");
+D2LUA_OV_CHECK("D2Client._Message.MESSAGE_RegisterEventHandler", ::D2Client::_Message::d2lua_ov_2034, "vpnnp");
+D2LUA_OV_CHECK("D2Client._Message.MESSAGE_UnregisterEventHandler", ::D2Client::_Message::d2lua_ov_2035, "vpnnp");
+D2LUA_OV_CHECK("D2Client._Message.MESSAGE_RegisterEventHandlerBatch", ::D2Client::_Message::d2lua_ov_2036, "vppn");
+D2LUA_OV_CHECK("D2Client._Message.MESSAGE_UnregisterEventHandlerBatch", ::D2Client::_Message::d2lua_ov_2037, "vppn");
+D2LUA_OV_CHECK("D2Client._Message.MESSAGE_RegisterWindowMessageHandlers", ::D2Client::_Message::d2lua_ov_2038, "np");
+D2LUA_OV_CHECK("D2Client._Message.MESSAGE_UnregisterWindowMessageHandlers", ::D2Client::_Message::d2lua_ov_2039, "vp");
+D2LUA_OV_CHECK("D2Client._Message.MESSAGE_SnapshotEventHandlers", ::D2Client::_Message::d2lua_ov_2040, "v");
+D2LUA_OV_CHECK("D2Client._Message.MESSAGE_UndoLastEventRegistrations", ::D2Client::_Message::d2lua_ov_2041, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2027, "D2Client._Message.MESSAGE_OnQuitMessage", ::D2Client::_Message::d2lua_ov_2027, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2028, "D2Client._Message.MESSAGE_OnActivate", ::D2Client::_Message::d2lua_ov_2028, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2029, "D2Client._Message.WndProcD", ::D2Client::_Message::d2lua_ov_2029, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2030, "D2Client._Message.MESSAGE_OnClose", ::D2Client::_Message::d2lua_ov_2030, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2031, "D2Client._Message.WndProcB", ::D2Client::_Message::d2lua_ov_2031, 4, "npnnn", "HWND"),
-    D2LUA_OV(2032, "D2Client._Message.MessageGameLoop", ::D2Client::_Message::d2lua_ov_2032, 4, "np", "fpGameLoopFunction"),
-    D2LUA_OV(2033, "D2Client._Message.MESSAGE_RegisterEventHandler", ::D2Client::_Message::d2lua_ov_2033, 4, "vpnnp", "HWND|pfnSEvtHandler"),
-    D2LUA_OV(2034, "D2Client._Message.MESSAGE_UnregisterEventHandler", ::D2Client::_Message::d2lua_ov_2034, 4, "vpnnp", "HWND|pfnSEvtHandler"),
-    D2LUA_OV(2035, "D2Client._Message.MESSAGE_RegisterEventHandlerBatch", ::D2Client::_Message::d2lua_ov_2035, 4, "vppn", "HWND|D2UIFlagInitStrc"),
-    D2LUA_OV(2036, "D2Client._Message.MESSAGE_UnregisterEventHandlerBatch", ::D2Client::_Message::d2lua_ov_2036, 4, "vppn", "HWND|D2UIFlagInitStrc"),
-    D2LUA_OV(2037, "D2Client._Message.MESSAGE_RegisterWindowMessageHandlers", ::D2Client::_Message::d2lua_ov_2037, 4, "np", "HWND"),
-    D2LUA_OV(2038, "D2Client._Message.MESSAGE_UnregisterWindowMessageHandlers", ::D2Client::_Message::d2lua_ov_2038, 4, "vp", "HWND"),
-    D2LUA_OV(2039, "D2Client._Message.MESSAGE_SnapshotEventHandlers", ::D2Client::_Message::d2lua_ov_2039, 4, "v", ""),
-    D2LUA_OV(2040, "D2Client._Message.MESSAGE_UndoLastEventRegistrations", ::D2Client::_Message::d2lua_ov_2040, 4, "v", ""),
+    D2LUA_OV(2028, "D2Client._Message.MESSAGE_OnQuitMessage", ::D2Client::_Message::d2lua_ov_2028, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2029, "D2Client._Message.MESSAGE_OnActivate", ::D2Client::_Message::d2lua_ov_2029, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2030, "D2Client._Message.WndProcD", ::D2Client::_Message::d2lua_ov_2030, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2031, "D2Client._Message.MESSAGE_OnClose", ::D2Client::_Message::d2lua_ov_2031, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2032, "D2Client._Message.WndProcB", ::D2Client::_Message::d2lua_ov_2032, 4, "npnnn", "HWND"),
+    D2LUA_OV(2033, "D2Client._Message.MessageGameLoop", ::D2Client::_Message::d2lua_ov_2033, 4, "np", "fpGameLoopFunction"),
+    D2LUA_OV(2034, "D2Client._Message.MESSAGE_RegisterEventHandler", ::D2Client::_Message::d2lua_ov_2034, 4, "vpnnp", "HWND|pfnSEvtHandler"),
+    D2LUA_OV(2035, "D2Client._Message.MESSAGE_UnregisterEventHandler", ::D2Client::_Message::d2lua_ov_2035, 4, "vpnnp", "HWND|pfnSEvtHandler"),
+    D2LUA_OV(2036, "D2Client._Message.MESSAGE_RegisterEventHandlerBatch", ::D2Client::_Message::d2lua_ov_2036, 4, "vppn", "HWND|D2UIFlagInitStrc"),
+    D2LUA_OV(2037, "D2Client._Message.MESSAGE_UnregisterEventHandlerBatch", ::D2Client::_Message::d2lua_ov_2037, 4, "vppn", "HWND|D2UIFlagInitStrc"),
+    D2LUA_OV(2038, "D2Client._Message.MESSAGE_RegisterWindowMessageHandlers", ::D2Client::_Message::d2lua_ov_2038, 4, "np", "HWND"),
+    D2LUA_OV(2039, "D2Client._Message.MESSAGE_UnregisterWindowMessageHandlers", ::D2Client::_Message::d2lua_ov_2039, 4, "vp", "HWND"),
+    D2LUA_OV(2040, "D2Client._Message.MESSAGE_SnapshotEventHandlers", ::D2Client::_Message::d2lua_ov_2040, 4, "v", ""),
+    D2LUA_OV(2041, "D2Client._Message.MESSAGE_UndoLastEventRegistrations", ::D2Client::_Message::d2lua_ov_2041, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Message = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,213 +4,213 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5295 = &PLAYER_SetSkillHitFlagAndStoreTarget; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5296 = &DRLGACTMISC_LoadTileProjects; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5297 = &DRLGLEVEL_FreeLevelSubStructs; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5298 = &DRLGACT_FreeDrlgActMisc; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5299 = static_cast<eD2LevelId (__fastcall *)(D2DrlgStrc *)>(&GetHoradricStaffTombLevelId); }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5300 = &GetDirectionFromCoordinates; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5301 = static_cast<void (__fastcall *)(D2DrlgStrc *, D2RoomExStrc *)>(&RollSeed); }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5302 = &DRLGWARP_GetWarpCoordinatesFromRoomEx; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5303 = &DRLG_ApplyRoomExStateFlags; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5304 = &DRLGWARP_InitLevelWarpCoordinates; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5305 = static_cast<void (__stdcall *)(D2DrlgLevelStrc *)>(&InitLevel); }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5306 = &GetMinAndMaxCoordinatesFromLevel; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5307 = &DRLGLEVEL_AdjustRoomCoordinates; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5308 = &GetRoomOfCoord; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5309 = &LEVEL_CheckIfLevelIsTown; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5310 = &DRLG_ReturnZero; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5311 = &TXT_LevelDefs_GetLevelType; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5312 = &Unreferenced_00642770; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5313 = &GetRoomByCoordsByLevel; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5314 = &GetActNoFromLevelNumber; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5315 = &TXT_LevelDefs_GetSaveMonsters; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5316 = &TXT_LevelDefs_GetLOSDraw; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5317 = &DRLGACT_AllocWarpsInfo; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5318 = &DRLGACT_SetWarpConnection; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5319 = &TXT_LvlTypes_GetActFromLvlTypeId; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5320 = &DRLGACTMISC_CheckFlag0x1; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5321 = &InitCache; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5322 = &DRLGACTMISC_AllocDrlgLevel; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5323 = &GetLevelAndAlloc; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5324 = &ACTMISC_CountLevelRooms; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5325 = &GetRoomOfCoords; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5326 = &DRLGLEVEL_SetLevelSizeAndAlignVsDependentLevel; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5327 = &DRLG_AllocDrlgActMisc; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5328 = &AddActiveCountToDrlgLevel; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5329 = &ChangeActiveRoomBetweenLevels; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5330 = &DRLG_FreeAdjacentLevelRoomData; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5331 = &DRLG_FreeInactiveLevelData; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5332 = &DRLG_ReturnZero_Unref_00643600; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5333 = &DRLGTILESUB_FreeDrlgFile; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5334 = &DRLGROOMEX_RollLevelSubstitutionMask; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5335 = &SubTypeWpShrine; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5336 = &DRLGGRID_OrFlagOnCellList; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5337 = &DRLGROOMEX_InitializeOutdoorRoom; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5338 = &DRLGOUTROOM_HasOutdoorBorderFlag; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5339 = &DRLGOUTROOM_SetupRoomCoordsFromTable; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5340 = &DRLGPLACE_OrientedFixedOffset; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5341 = &DRLGPLACE_OrientedAbsolutePos; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5342 = &DRLGPLACE_OrientedTableLookup; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5343 = &DRLGOUTROOM_FindWarpExitInColumn; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5344 = &DRLGOUTROOM_FindLeftExitPosition; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5345 = &DRLGOUTROOM_FindRightExitPosition; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5346 = &DRLGOUTROOM_SlideGridNeighborBuffer; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5347 = &DRLGOUTROOM_InitGridNeighborBuffer; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5348 = &DRLGGRID_SetOutRoomEdgeFlags; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5349 = &DRLGOUTROOM_ComputeWallOrientations; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5350 = &DRLGOUTROOM_InitAct1RoomGridCells; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5351 = &DRLGOUTROOM_SnapVertexToGrid; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5352 = &DRLGOUTROOM_BuildExitPointArray; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5353 = &DRLGOUTROOM_ComputeExitTargetPositions; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5354 = &DRLGOUTROOM_BuildVertexPathsWithJitter; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5355 = &DRLGOUTROOM_LinkOutdoorRoomExits; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5356 = &DRLGOUTROOM_EstimatePathDistance; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5357 = &DRLGOUTROOM_GetDirectionChangeCost; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5358 = &DRLGOUTROOM_GetDirectionDeltaLookup; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5359 = &DRLGOUTROOM_AdvancePathDirection; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5360 = &DRLGOUTROOM_ValidatePathStep; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5361 = &DRLGOUTROOM_PathSearchStep; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5362 = &DRLGOUTROOM_FindPathBetweenExits; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5296 = &PLAYER_SetSkillHitFlagAndStoreTarget; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5297 = &DRLGACTMISC_LoadTileProjects; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5298 = &DRLGLEVEL_FreeLevelSubStructs; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5299 = &DRLGACT_FreeDrlgActMisc; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5300 = static_cast<eD2LevelId (__fastcall *)(D2DrlgStrc *)>(&GetHoradricStaffTombLevelId); }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5301 = &GetDirectionFromCoordinates; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5302 = static_cast<void (__fastcall *)(D2DrlgStrc *, D2RoomExStrc *)>(&RollSeed); }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5303 = &DRLGWARP_GetWarpCoordinatesFromRoomEx; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5304 = &DRLG_ApplyRoomExStateFlags; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5305 = &DRLGWARP_InitLevelWarpCoordinates; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5306 = static_cast<void (__stdcall *)(D2DrlgLevelStrc *)>(&InitLevel); }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5307 = &GetMinAndMaxCoordinatesFromLevel; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5308 = &DRLGLEVEL_AdjustRoomCoordinates; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5309 = &GetRoomOfCoord; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5310 = &LEVEL_CheckIfLevelIsTown; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5311 = &DRLG_ReturnZero; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5312 = &TXT_LevelDefs_GetLevelType; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5313 = &Unreferenced_00642770; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5314 = &GetRoomByCoordsByLevel; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5315 = &GetActNoFromLevelNumber; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5316 = &TXT_LevelDefs_GetSaveMonsters; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5317 = &TXT_LevelDefs_GetLOSDraw; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5318 = &DRLGACT_AllocWarpsInfo; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5319 = &DRLGACT_SetWarpConnection; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5320 = &TXT_LvlTypes_GetActFromLvlTypeId; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5321 = &DRLGACTMISC_CheckFlag0x1; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5322 = &InitCache; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5323 = &DRLGACTMISC_AllocDrlgLevel; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5324 = &GetLevelAndAlloc; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5325 = &ACTMISC_CountLevelRooms; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5326 = &GetRoomOfCoords; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5327 = &DRLGLEVEL_SetLevelSizeAndAlignVsDependentLevel; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5328 = &DRLG_AllocDrlgActMisc; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5329 = &AddActiveCountToDrlgLevel; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5330 = &ChangeActiveRoomBetweenLevels; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5331 = &DRLG_FreeAdjacentLevelRoomData; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5332 = &DRLG_FreeInactiveLevelData; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5333 = &DRLG_ReturnZero_Unref_00643600; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5334 = &DRLGTILESUB_FreeDrlgFile; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5335 = &DRLGROOMEX_RollLevelSubstitutionMask; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5336 = &SubTypeWpShrine; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5337 = &DRLGGRID_OrFlagOnCellList; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5338 = &DRLGROOMEX_InitializeOutdoorRoom; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5339 = &DRLGOUTROOM_HasOutdoorBorderFlag; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5340 = &DRLGOUTROOM_SetupRoomCoordsFromTable; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5341 = &DRLGPLACE_OrientedFixedOffset; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5342 = &DRLGPLACE_OrientedAbsolutePos; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5343 = &DRLGPLACE_OrientedTableLookup; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5344 = &DRLGOUTROOM_FindWarpExitInColumn; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5345 = &DRLGOUTROOM_FindLeftExitPosition; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5346 = &DRLGOUTROOM_FindRightExitPosition; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5347 = &DRLGOUTROOM_SlideGridNeighborBuffer; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5348 = &DRLGOUTROOM_InitGridNeighborBuffer; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5349 = &DRLGGRID_SetOutRoomEdgeFlags; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5350 = &DRLGOUTROOM_ComputeWallOrientations; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5351 = &DRLGOUTROOM_InitAct1RoomGridCells; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5352 = &DRLGOUTROOM_SnapVertexToGrid; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5353 = &DRLGOUTROOM_BuildExitPointArray; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5354 = &DRLGOUTROOM_ComputeExitTargetPositions; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5355 = &DRLGOUTROOM_BuildVertexPathsWithJitter; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5356 = &DRLGOUTROOM_LinkOutdoorRoomExits; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5357 = &DRLGOUTROOM_EstimatePathDistance; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5358 = &DRLGOUTROOM_GetDirectionChangeCost; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5359 = &DRLGOUTROOM_GetDirectionDeltaLookup; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5360 = &DRLGOUTROOM_AdvancePathDirection; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5361 = &DRLGOUTROOM_ValidatePathStep; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5362 = &DRLGOUTROOM_PathSearchStep; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5363 = &DRLGOUTROOM_FindPathBetweenExits; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.PLAYER_SetSkillHitFlagAndStoreTarget", ::D2Common::Drlg::d2lua_ov_5295, "vwnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGACTMISC_LoadTileProjects", ::D2Common::Drlg::d2lua_ov_5296, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGLEVEL_FreeLevelSubStructs", ::D2Common::Drlg::d2lua_ov_5297, "vpnp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGACT_FreeDrlgActMisc", ::D2Common::Drlg::d2lua_ov_5298, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.GetHoradricStaffTombLevelId", ::D2Common::Drlg::d2lua_ov_5299, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.GetDirectionFromCoordinates", ::D2Common::Drlg::d2lua_ov_5300, "npp");
-D2LUA_OV_CHECK("D2Common.Drlg.RollSeed", ::D2Common::Drlg::d2lua_ov_5301, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGWARP_GetWarpCoordinatesFromRoomEx", ::D2Common::Drlg::d2lua_ov_5302, "pp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLG_ApplyRoomExStateFlags", ::D2Common::Drlg::d2lua_ov_5303, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGWARP_InitLevelWarpCoordinates", ::D2Common::Drlg::d2lua_ov_5304, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.InitLevel", ::D2Common::Drlg::d2lua_ov_5305, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.GetMinAndMaxCoordinatesFromLevel", ::D2Common::Drlg::d2lua_ov_5306, "vppppp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGLEVEL_AdjustRoomCoordinates", ::D2Common::Drlg::d2lua_ov_5307, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.GetRoomOfCoord", ::D2Common::Drlg::d2lua_ov_5308, "ppnn");
-D2LUA_OV_CHECK("D2Common.Drlg.LEVEL_CheckIfLevelIsTown", ::D2Common::Drlg::d2lua_ov_5309, "nn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLG_ReturnZero", ::D2Common::Drlg::d2lua_ov_5310, "nn");
-D2LUA_OV_CHECK("D2Common.Drlg.TXT_LevelDefs_GetLevelType", ::D2Common::Drlg::d2lua_ov_5311, "nn");
-D2LUA_OV_CHECK("D2Common.Drlg.Unreferenced_00642770", ::D2Common::Drlg::d2lua_ov_5312, "nn");
-D2LUA_OV_CHECK("D2Common.Drlg.GetRoomByCoordsByLevel", ::D2Common::Drlg::d2lua_ov_5313, "npnn");
-D2LUA_OV_CHECK("D2Common.Drlg.GetActNoFromLevelNumber", ::D2Common::Drlg::d2lua_ov_5314, "nn");
-D2LUA_OV_CHECK("D2Common.Drlg.TXT_LevelDefs_GetSaveMonsters", ::D2Common::Drlg::d2lua_ov_5315, "nn");
-D2LUA_OV_CHECK("D2Common.Drlg.TXT_LevelDefs_GetLOSDraw", ::D2Common::Drlg::d2lua_ov_5316, "nn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGACT_AllocWarpsInfo", ::D2Common::Drlg::d2lua_ov_5317, "ppn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGACT_SetWarpConnection", ::D2Common::Drlg::d2lua_ov_5318, "ppnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.TXT_LvlTypes_GetActFromLvlTypeId", ::D2Common::Drlg::d2lua_ov_5319, "nn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGACTMISC_CheckFlag0x1", ::D2Common::Drlg::d2lua_ov_5320, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.InitCache", ::D2Common::Drlg::d2lua_ov_5321, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGACTMISC_AllocDrlgLevel", ::D2Common::Drlg::d2lua_ov_5322, "ppn");
-D2LUA_OV_CHECK("D2Common.Drlg.GetLevelAndAlloc", ::D2Common::Drlg::d2lua_ov_5323, "ppn");
-D2LUA_OV_CHECK("D2Common.Drlg.ACTMISC_CountLevelRooms", ::D2Common::Drlg::d2lua_ov_5324, "npn");
-D2LUA_OV_CHECK("D2Common.Drlg.GetRoomOfCoords", ::D2Common::Drlg::d2lua_ov_5325, "pnnppp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGLEVEL_SetLevelSizeAndAlignVsDependentLevel", ::D2Common::Drlg::d2lua_ov_5326, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLG_AllocDrlgActMisc", ::D2Common::Drlg::d2lua_ov_5327, "ppnpnnnpnpp");
-D2LUA_OV_CHECK("D2Common.Drlg.AddActiveCountToDrlgLevel", ::D2Common::Drlg::d2lua_ov_5328, "vpn");
-D2LUA_OV_CHECK("D2Common.Drlg.ChangeActiveRoomBetweenLevels", ::D2Common::Drlg::d2lua_ov_5329, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLG_FreeAdjacentLevelRoomData", ::D2Common::Drlg::d2lua_ov_5330, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLG_FreeInactiveLevelData", ::D2Common::Drlg::d2lua_ov_5331, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLG_ReturnZero_Unref_00643600", ::D2Common::Drlg::d2lua_ov_5332, "n");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGTILESUB_FreeDrlgFile", ::D2Common::Drlg::d2lua_ov_5333, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGROOMEX_RollLevelSubstitutionMask", ::D2Common::Drlg::d2lua_ov_5334, "npnn");
-D2LUA_OV_CHECK("D2Common.Drlg.SubTypeWpShrine", ::D2Common::Drlg::d2lua_ov_5335, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGGRID_OrFlagOnCellList", ::D2Common::Drlg::d2lua_ov_5336, "vppn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGROOMEX_InitializeOutdoorRoom", ::D2Common::Drlg::d2lua_ov_5337, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_HasOutdoorBorderFlag", ::D2Common::Drlg::d2lua_ov_5338, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_SetupRoomCoordsFromTable", ::D2Common::Drlg::d2lua_ov_5339, "npnpn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_OrientedFixedOffset", ::D2Common::Drlg::d2lua_ov_5340, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_OrientedAbsolutePos", ::D2Common::Drlg::d2lua_ov_5341, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_OrientedTableLookup", ::D2Common::Drlg::d2lua_ov_5342, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_FindWarpExitInColumn", ::D2Common::Drlg::d2lua_ov_5343, "vpnpp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_FindLeftExitPosition", ::D2Common::Drlg::d2lua_ov_5344, "vppp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_FindRightExitPosition", ::D2Common::Drlg::d2lua_ov_5345, "vppp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_SlideGridNeighborBuffer", ::D2Common::Drlg::d2lua_ov_5346, "vpnnp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_InitGridNeighborBuffer", ::D2Common::Drlg::d2lua_ov_5347, "vnnpp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGGRID_SetOutRoomEdgeFlags", ::D2Common::Drlg::d2lua_ov_5348, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_ComputeWallOrientations", ::D2Common::Drlg::d2lua_ov_5349, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_InitAct1RoomGridCells", ::D2Common::Drlg::d2lua_ov_5350, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_SnapVertexToGrid", ::D2Common::Drlg::d2lua_ov_5351, "nppp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_BuildExitPointArray", ::D2Common::Drlg::d2lua_ov_5352, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_ComputeExitTargetPositions", ::D2Common::Drlg::d2lua_ov_5353, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_BuildVertexPathsWithJitter", ::D2Common::Drlg::d2lua_ov_5354, "vpn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_LinkOutdoorRoomExits", ::D2Common::Drlg::d2lua_ov_5355, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_EstimatePathDistance", ::D2Common::Drlg::d2lua_ov_5356, "nnnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_GetDirectionChangeCost", ::D2Common::Drlg::d2lua_ov_5357, "npnn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_GetDirectionDeltaLookup", ::D2Common::Drlg::d2lua_ov_5358, "pnn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_AdvancePathDirection", ::D2Common::Drlg::d2lua_ov_5359, "ppp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_ValidatePathStep", ::D2Common::Drlg::d2lua_ov_5360, "npnnpp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_PathSearchStep", ::D2Common::Drlg::d2lua_ov_5361, "ppnpp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_FindPathBetweenExits", ::D2Common::Drlg::d2lua_ov_5362, "npn");
+D2LUA_OV_CHECK("D2Common.Drlg.PLAYER_SetSkillHitFlagAndStoreTarget", ::D2Common::Drlg::d2lua_ov_5296, "vwnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGACTMISC_LoadTileProjects", ::D2Common::Drlg::d2lua_ov_5297, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGLEVEL_FreeLevelSubStructs", ::D2Common::Drlg::d2lua_ov_5298, "vpnp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGACT_FreeDrlgActMisc", ::D2Common::Drlg::d2lua_ov_5299, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.GetHoradricStaffTombLevelId", ::D2Common::Drlg::d2lua_ov_5300, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.GetDirectionFromCoordinates", ::D2Common::Drlg::d2lua_ov_5301, "npp");
+D2LUA_OV_CHECK("D2Common.Drlg.RollSeed", ::D2Common::Drlg::d2lua_ov_5302, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGWARP_GetWarpCoordinatesFromRoomEx", ::D2Common::Drlg::d2lua_ov_5303, "pp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLG_ApplyRoomExStateFlags", ::D2Common::Drlg::d2lua_ov_5304, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGWARP_InitLevelWarpCoordinates", ::D2Common::Drlg::d2lua_ov_5305, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.InitLevel", ::D2Common::Drlg::d2lua_ov_5306, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.GetMinAndMaxCoordinatesFromLevel", ::D2Common::Drlg::d2lua_ov_5307, "vppppp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGLEVEL_AdjustRoomCoordinates", ::D2Common::Drlg::d2lua_ov_5308, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.GetRoomOfCoord", ::D2Common::Drlg::d2lua_ov_5309, "ppnn");
+D2LUA_OV_CHECK("D2Common.Drlg.LEVEL_CheckIfLevelIsTown", ::D2Common::Drlg::d2lua_ov_5310, "nn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLG_ReturnZero", ::D2Common::Drlg::d2lua_ov_5311, "nn");
+D2LUA_OV_CHECK("D2Common.Drlg.TXT_LevelDefs_GetLevelType", ::D2Common::Drlg::d2lua_ov_5312, "nn");
+D2LUA_OV_CHECK("D2Common.Drlg.Unreferenced_00642770", ::D2Common::Drlg::d2lua_ov_5313, "nn");
+D2LUA_OV_CHECK("D2Common.Drlg.GetRoomByCoordsByLevel", ::D2Common::Drlg::d2lua_ov_5314, "npnn");
+D2LUA_OV_CHECK("D2Common.Drlg.GetActNoFromLevelNumber", ::D2Common::Drlg::d2lua_ov_5315, "nn");
+D2LUA_OV_CHECK("D2Common.Drlg.TXT_LevelDefs_GetSaveMonsters", ::D2Common::Drlg::d2lua_ov_5316, "nn");
+D2LUA_OV_CHECK("D2Common.Drlg.TXT_LevelDefs_GetLOSDraw", ::D2Common::Drlg::d2lua_ov_5317, "nn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGACT_AllocWarpsInfo", ::D2Common::Drlg::d2lua_ov_5318, "ppn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGACT_SetWarpConnection", ::D2Common::Drlg::d2lua_ov_5319, "ppnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.TXT_LvlTypes_GetActFromLvlTypeId", ::D2Common::Drlg::d2lua_ov_5320, "nn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGACTMISC_CheckFlag0x1", ::D2Common::Drlg::d2lua_ov_5321, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.InitCache", ::D2Common::Drlg::d2lua_ov_5322, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGACTMISC_AllocDrlgLevel", ::D2Common::Drlg::d2lua_ov_5323, "ppn");
+D2LUA_OV_CHECK("D2Common.Drlg.GetLevelAndAlloc", ::D2Common::Drlg::d2lua_ov_5324, "ppn");
+D2LUA_OV_CHECK("D2Common.Drlg.ACTMISC_CountLevelRooms", ::D2Common::Drlg::d2lua_ov_5325, "npn");
+D2LUA_OV_CHECK("D2Common.Drlg.GetRoomOfCoords", ::D2Common::Drlg::d2lua_ov_5326, "pnnppp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGLEVEL_SetLevelSizeAndAlignVsDependentLevel", ::D2Common::Drlg::d2lua_ov_5327, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLG_AllocDrlgActMisc", ::D2Common::Drlg::d2lua_ov_5328, "ppnpnnnpnpp");
+D2LUA_OV_CHECK("D2Common.Drlg.AddActiveCountToDrlgLevel", ::D2Common::Drlg::d2lua_ov_5329, "vpn");
+D2LUA_OV_CHECK("D2Common.Drlg.ChangeActiveRoomBetweenLevels", ::D2Common::Drlg::d2lua_ov_5330, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLG_FreeAdjacentLevelRoomData", ::D2Common::Drlg::d2lua_ov_5331, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLG_FreeInactiveLevelData", ::D2Common::Drlg::d2lua_ov_5332, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLG_ReturnZero_Unref_00643600", ::D2Common::Drlg::d2lua_ov_5333, "n");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGTILESUB_FreeDrlgFile", ::D2Common::Drlg::d2lua_ov_5334, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGROOMEX_RollLevelSubstitutionMask", ::D2Common::Drlg::d2lua_ov_5335, "npnn");
+D2LUA_OV_CHECK("D2Common.Drlg.SubTypeWpShrine", ::D2Common::Drlg::d2lua_ov_5336, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGGRID_OrFlagOnCellList", ::D2Common::Drlg::d2lua_ov_5337, "vppn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGROOMEX_InitializeOutdoorRoom", ::D2Common::Drlg::d2lua_ov_5338, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_HasOutdoorBorderFlag", ::D2Common::Drlg::d2lua_ov_5339, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_SetupRoomCoordsFromTable", ::D2Common::Drlg::d2lua_ov_5340, "npnpn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_OrientedFixedOffset", ::D2Common::Drlg::d2lua_ov_5341, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_OrientedAbsolutePos", ::D2Common::Drlg::d2lua_ov_5342, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_OrientedTableLookup", ::D2Common::Drlg::d2lua_ov_5343, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_FindWarpExitInColumn", ::D2Common::Drlg::d2lua_ov_5344, "vpnpp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_FindLeftExitPosition", ::D2Common::Drlg::d2lua_ov_5345, "vppp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_FindRightExitPosition", ::D2Common::Drlg::d2lua_ov_5346, "vppp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_SlideGridNeighborBuffer", ::D2Common::Drlg::d2lua_ov_5347, "vpnnp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_InitGridNeighborBuffer", ::D2Common::Drlg::d2lua_ov_5348, "vnnpp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGGRID_SetOutRoomEdgeFlags", ::D2Common::Drlg::d2lua_ov_5349, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_ComputeWallOrientations", ::D2Common::Drlg::d2lua_ov_5350, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_InitAct1RoomGridCells", ::D2Common::Drlg::d2lua_ov_5351, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_SnapVertexToGrid", ::D2Common::Drlg::d2lua_ov_5352, "nppp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_BuildExitPointArray", ::D2Common::Drlg::d2lua_ov_5353, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_ComputeExitTargetPositions", ::D2Common::Drlg::d2lua_ov_5354, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_BuildVertexPathsWithJitter", ::D2Common::Drlg::d2lua_ov_5355, "vpn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_LinkOutdoorRoomExits", ::D2Common::Drlg::d2lua_ov_5356, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_EstimatePathDistance", ::D2Common::Drlg::d2lua_ov_5357, "nnnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_GetDirectionChangeCost", ::D2Common::Drlg::d2lua_ov_5358, "npnn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_GetDirectionDeltaLookup", ::D2Common::Drlg::d2lua_ov_5359, "pnn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_AdvancePathDirection", ::D2Common::Drlg::d2lua_ov_5360, "ppp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_ValidatePathStep", ::D2Common::Drlg::d2lua_ov_5361, "npnnpp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_PathSearchStep", ::D2Common::Drlg::d2lua_ov_5362, "ppnpp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_FindPathBetweenExits", ::D2Common::Drlg::d2lua_ov_5363, "npn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5295, "D2Common.Drlg.PLAYER_SetSkillHitFlagAndStoreTarget", ::D2Common::Drlg::d2lua_ov_5295, 6, "vwnnn", "D2UnitStrc"),
-    D2LUA_OV(5296, "D2Common.Drlg.DRLGACTMISC_LoadTileProjects", ::D2Common::Drlg::d2lua_ov_5296, 6, "vp", "D2DrlgStrc"),
-    D2LUA_OV(5297, "D2Common.Drlg.DRLGLEVEL_FreeLevelSubStructs", ::D2Common::Drlg::d2lua_ov_5297, 6, "vpnp", "D2PoolManagerStrc|D2DrlgLevelStrc"),
-    D2LUA_OV(5298, "D2Common.Drlg.DRLGACT_FreeDrlgActMisc", ::D2Common::Drlg::d2lua_ov_5298, 6, "vp", "D2DrlgStrc"),
-    D2LUA_OV(5299, "D2Common.Drlg.GetHoradricStaffTombLevelId", ::D2Common::Drlg::d2lua_ov_5299, 6, "np", "D2DrlgStrc"),
-    D2LUA_OV(5300, "D2Common.Drlg.GetDirectionFromCoordinates", ::D2Common::Drlg::d2lua_ov_5300, 6, "npp", "D2DrlgCoordsStrc|D2DrlgCoordsStrc"),
-    D2LUA_OV(5301, "D2Common.Drlg.RollSeed", ::D2Common::Drlg::d2lua_ov_5301, 6, "vpp", "D2DrlgStrc|D2RoomExStrc"),
-    D2LUA_OV(5302, "D2Common.Drlg.DRLGWARP_GetWarpCoordinatesFromRoomEx", ::D2Common::Drlg::d2lua_ov_5302, 6, "pp", "D2DrlgLevelWarpCoordinatesStrc|D2RoomExStrc"),
-    D2LUA_OV(5303, "D2Common.Drlg.DRLG_ApplyRoomExStateFlags", ::D2Common::Drlg::d2lua_ov_5303, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5304, "D2Common.Drlg.DRLGWARP_InitLevelWarpCoordinates", ::D2Common::Drlg::d2lua_ov_5304, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5305, "D2Common.Drlg.InitLevel", ::D2Common::Drlg::d2lua_ov_5305, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5306, "D2Common.Drlg.GetMinAndMaxCoordinatesFromLevel", ::D2Common::Drlg::d2lua_ov_5306, 6, "vppppp", "D2DrlgLevelStrc|int|int|int|int"),
-    D2LUA_OV(5307, "D2Common.Drlg.DRLGLEVEL_AdjustRoomCoordinates", ::D2Common::Drlg::d2lua_ov_5307, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5308, "D2Common.Drlg.GetRoomOfCoord", ::D2Common::Drlg::d2lua_ov_5308, 6, "ppnn", "D2RoomExStrc|D2DrlgLevelStrc"),
-    D2LUA_OV(5309, "D2Common.Drlg.LEVEL_CheckIfLevelIsTown", ::D2Common::Drlg::d2lua_ov_5309, 6, "nn", ""),
-    D2LUA_OV(5310, "D2Common.Drlg.DRLG_ReturnZero", ::D2Common::Drlg::d2lua_ov_5310, 6, "nn", ""),
-    D2LUA_OV(5311, "D2Common.Drlg.TXT_LevelDefs_GetLevelType", ::D2Common::Drlg::d2lua_ov_5311, 6, "nn", ""),
-    D2LUA_OV(5312, "D2Common.Drlg.Unreferenced_00642770", ::D2Common::Drlg::d2lua_ov_5312, 6, "nn", ""),
-    D2LUA_OV(5313, "D2Common.Drlg.GetRoomByCoordsByLevel", ::D2Common::Drlg::d2lua_ov_5313, 6, "npnn", "D2DrlgStrc"),
-    D2LUA_OV(5314, "D2Common.Drlg.GetActNoFromLevelNumber", ::D2Common::Drlg::d2lua_ov_5314, 6, "nn", ""),
-    D2LUA_OV(5315, "D2Common.Drlg.TXT_LevelDefs_GetSaveMonsters", ::D2Common::Drlg::d2lua_ov_5315, 6, "nn", ""),
-    D2LUA_OV(5316, "D2Common.Drlg.TXT_LevelDefs_GetLOSDraw", ::D2Common::Drlg::d2lua_ov_5316, 6, "nn", ""),
-    D2LUA_OV(5317, "D2Common.Drlg.DRLGACT_AllocWarpsInfo", ::D2Common::Drlg::d2lua_ov_5317, 6, "ppn", "D2DrlgActWarpsInfoStrc|D2DrlgStrc"),
-    D2LUA_OV(5318, "D2Common.Drlg.DRLGACT_SetWarpConnection", ::D2Common::Drlg::d2lua_ov_5318, 6, "ppnnn", "D2DrlgActWarpsInfoStrc|D2DrlgActWarpsInfoStrc"),
-    D2LUA_OV(5319, "D2Common.Drlg.TXT_LvlTypes_GetActFromLvlTypeId", ::D2Common::Drlg::d2lua_ov_5319, 6, "nn", ""),
-    D2LUA_OV(5320, "D2Common.Drlg.DRLGACTMISC_CheckFlag0x1", ::D2Common::Drlg::d2lua_ov_5320, 6, "np", "D2DrlgStrc"),
-    D2LUA_OV(5321, "D2Common.Drlg.InitCache", ::D2Common::Drlg::d2lua_ov_5321, 6, "vpp", "D2DrlgStrc|D2DrlgTileDataStrc"),
-    D2LUA_OV(5322, "D2Common.Drlg.DRLGACTMISC_AllocDrlgLevel", ::D2Common::Drlg::d2lua_ov_5322, 6, "ppn", "D2DrlgLevelStrc|D2DrlgStrc"),
-    D2LUA_OV(5323, "D2Common.Drlg.GetLevelAndAlloc", ::D2Common::Drlg::d2lua_ov_5323, 6, "ppn", "D2DrlgLevelStrc|D2DrlgStrc"),
-    D2LUA_OV(5324, "D2Common.Drlg.ACTMISC_CountLevelRooms", ::D2Common::Drlg::d2lua_ov_5324, 6, "npn", "D2DrlgStrc"),
-    D2LUA_OV(5325, "D2Common.Drlg.GetRoomOfCoords", ::D2Common::Drlg::d2lua_ov_5325, 6, "pnnppp", "D2RoomExStrc|D2DrlgStrc|D2RoomExStrc|D2DrlgLevelStrc"),
-    D2LUA_OV(5326, "D2Common.Drlg.DRLGLEVEL_SetLevelSizeAndAlignVsDependentLevel", ::D2Common::Drlg::d2lua_ov_5326, 6, "vpp", "D2DrlgStrc|D2DrlgLevelStrc"),
-    D2LUA_OV(5327, "D2Common.Drlg.DRLG_AllocDrlgActMisc", ::D2Common::Drlg::d2lua_ov_5327, 6, "ppnpnnnpnpp", "D2DrlgStrc|D2DrlgActStrc|D2PoolManagerStrc|SGAMEDATA|fAutoMap|fTownAutoMap"),
-    D2LUA_OV(5328, "D2Common.Drlg.AddActiveCountToDrlgLevel", ::D2Common::Drlg::d2lua_ov_5328, 6, "vpn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5329, "D2Common.Drlg.ChangeActiveRoomBetweenLevels", ::D2Common::Drlg::d2lua_ov_5329, 6, "vpp", "D2RoomExStrc|D2RoomExStrc"),
-    D2LUA_OV(5330, "D2Common.Drlg.DRLG_FreeAdjacentLevelRoomData", ::D2Common::Drlg::d2lua_ov_5330, 6, "np", "D2DrlgLevelStrc"),
-    D2LUA_OV(5331, "D2Common.Drlg.DRLG_FreeInactiveLevelData", ::D2Common::Drlg::d2lua_ov_5331, 6, "vp", "D2DrlgStrc"),
-    D2LUA_OV(5332, "D2Common.Drlg.DRLG_ReturnZero_Unref_00643600", ::D2Common::Drlg::d2lua_ov_5332, 6, "n", ""),
-    D2LUA_OV(5333, "D2Common.Drlg.DRLGTILESUB_FreeDrlgFile", ::D2Common::Drlg::d2lua_ov_5333, 6, "vp", "D2LvlSubTxt"),
-    D2LUA_OV(5334, "D2Common.Drlg.DRLGROOMEX_RollLevelSubstitutionMask", ::D2Common::Drlg::d2lua_ov_5334, 6, "npnn", "D2RoomExStrc"),
-    D2LUA_OV(5335, "D2Common.Drlg.SubTypeWpShrine", ::D2Common::Drlg::d2lua_ov_5335, 6, "vp", "D2DrlgWallLayerGridsStrc"),
-    D2LUA_OV(5336, "D2Common.Drlg.DRLGGRID_OrFlagOnCellList", ::D2Common::Drlg::d2lua_ov_5336, 6, "vppn", "D2DrlgGridStrc|D2DrlgVertexStrc"),
-    D2LUA_OV(5337, "D2Common.Drlg.DRLGROOMEX_InitializeOutdoorRoom", ::D2Common::Drlg::d2lua_ov_5337, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5338, "D2Common.Drlg.DRLGOUTROOM_HasOutdoorBorderFlag", ::D2Common::Drlg::d2lua_ov_5338, 6, "np", "D2RoomExStrc"),
-    D2LUA_OV(5339, "D2Common.Drlg.DRLGOUTROOM_SetupRoomCoordsFromTable", ::D2Common::Drlg::d2lua_ov_5339, 6, "npnpn", "D2DrlgCoordsStrc|D2DrlgCoordsStrc"),
-    D2LUA_OV(5340, "D2Common.Drlg.DRLGPLACE_OrientedFixedOffset", ::D2Common::Drlg::d2lua_ov_5340, 6, "np", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(5341, "D2Common.Drlg.DRLGPLACE_OrientedAbsolutePos", ::D2Common::Drlg::d2lua_ov_5341, 6, "np", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(5342, "D2Common.Drlg.DRLGPLACE_OrientedTableLookup", ::D2Common::Drlg::d2lua_ov_5342, 6, "np", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(5343, "D2Common.Drlg.DRLGOUTROOM_FindWarpExitInColumn", ::D2Common::Drlg::d2lua_ov_5343, 6, "vpnpp", "D2DrlgLevelStrc|int|int"),
-    D2LUA_OV(5344, "D2Common.Drlg.DRLGOUTROOM_FindLeftExitPosition", ::D2Common::Drlg::d2lua_ov_5344, 6, "vppp", "D2DrlgLevelStrc|int|int"),
-    D2LUA_OV(5345, "D2Common.Drlg.DRLGOUTROOM_FindRightExitPosition", ::D2Common::Drlg::d2lua_ov_5345, 6, "vppp", "D2DrlgLevelStrc|int|int"),
-    D2LUA_OV(5346, "D2Common.Drlg.DRLGOUTROOM_SlideGridNeighborBuffer", ::D2Common::Drlg::d2lua_ov_5346, 6, "vpnnp", "D2DrlgGridStrc|int"),
-    D2LUA_OV(5347, "D2Common.Drlg.DRLGOUTROOM_InitGridNeighborBuffer", ::D2Common::Drlg::d2lua_ov_5347, 6, "vnnpp", "D2DrlgGridStrc|eD2GridCellFlags"),
-    D2LUA_OV(5348, "D2Common.Drlg.DRLGGRID_SetOutRoomEdgeFlags", ::D2Common::Drlg::d2lua_ov_5348, 6, "vpp", "D2DrlgLevelStrc|D2RoomExStrc"),
-    D2LUA_OV(5349, "D2Common.Drlg.DRLGOUTROOM_ComputeWallOrientations", ::D2Common::Drlg::d2lua_ov_5349, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5350, "D2Common.Drlg.DRLGOUTROOM_InitAct1RoomGridCells", ::D2Common::Drlg::d2lua_ov_5350, 6, "vpp", "D2DrlgLevelStrc|D2RoomExStrc"),
-    D2LUA_OV(5351, "D2Common.Drlg.DRLGOUTROOM_SnapVertexToGrid", ::D2Common::Drlg::d2lua_ov_5351, 6, "nppp", "D2DrlgLevelStrc|int|int"),
-    D2LUA_OV(5352, "D2Common.Drlg.DRLGOUTROOM_BuildExitPointArray", ::D2Common::Drlg::d2lua_ov_5352, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5353, "D2Common.Drlg.DRLGOUTROOM_ComputeExitTargetPositions", ::D2Common::Drlg::d2lua_ov_5353, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5354, "D2Common.Drlg.DRLGOUTROOM_BuildVertexPathsWithJitter", ::D2Common::Drlg::d2lua_ov_5354, 6, "vpn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5355, "D2Common.Drlg.DRLGOUTROOM_LinkOutdoorRoomExits", ::D2Common::Drlg::d2lua_ov_5355, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5356, "D2Common.Drlg.DRLGOUTROOM_EstimatePathDistance", ::D2Common::Drlg::d2lua_ov_5356, 6, "nnnnn", ""),
-    D2LUA_OV(5357, "D2Common.Drlg.DRLGOUTROOM_GetDirectionChangeCost", ::D2Common::Drlg::d2lua_ov_5357, 6, "npnn", "D2DrlgOutRoomPathNodeStrc"),
-    D2LUA_OV(5358, "D2Common.Drlg.DRLGOUTROOM_GetDirectionDeltaLookup", ::D2Common::Drlg::d2lua_ov_5358, 6, "pnn", "uint8_t"),
-    D2LUA_OV(5359, "D2Common.Drlg.DRLGOUTROOM_AdvancePathDirection", ::D2Common::Drlg::d2lua_ov_5359, 6, "ppp", "D2DrlgOutRoomPathNodeStrc|D2DrlgOutRoomPathPoolStrc|D2DrlgOutRoomPathNodeStrc"),
-    D2LUA_OV(5360, "D2Common.Drlg.DRLGOUTROOM_ValidatePathStep", ::D2Common::Drlg::d2lua_ov_5360, 6, "npnnpp", "int|D2DrlgLevelStrc|D2DrlgOutRoomPathNodeStrc"),
-    D2LUA_OV(5361, "D2Common.Drlg.DRLGOUTROOM_PathSearchStep", ::D2Common::Drlg::d2lua_ov_5361, 6, "ppnpp", "D2DrlgOutRoomPathNodeStrc|D2DrlgOutRoomPathPoolStrc|D2DrlgLevelStrc|int"),
-    D2LUA_OV(5362, "D2Common.Drlg.DRLGOUTROOM_FindPathBetweenExits", ::D2Common::Drlg::d2lua_ov_5362, 6, "npn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5296, "D2Common.Drlg.PLAYER_SetSkillHitFlagAndStoreTarget", ::D2Common::Drlg::d2lua_ov_5296, 6, "vwnnn", "D2UnitStrc"),
+    D2LUA_OV(5297, "D2Common.Drlg.DRLGACTMISC_LoadTileProjects", ::D2Common::Drlg::d2lua_ov_5297, 6, "vp", "D2DrlgStrc"),
+    D2LUA_OV(5298, "D2Common.Drlg.DRLGLEVEL_FreeLevelSubStructs", ::D2Common::Drlg::d2lua_ov_5298, 6, "vpnp", "D2PoolManagerStrc|D2DrlgLevelStrc"),
+    D2LUA_OV(5299, "D2Common.Drlg.DRLGACT_FreeDrlgActMisc", ::D2Common::Drlg::d2lua_ov_5299, 6, "vp", "D2DrlgStrc"),
+    D2LUA_OV(5300, "D2Common.Drlg.GetHoradricStaffTombLevelId", ::D2Common::Drlg::d2lua_ov_5300, 6, "np", "D2DrlgStrc"),
+    D2LUA_OV(5301, "D2Common.Drlg.GetDirectionFromCoordinates", ::D2Common::Drlg::d2lua_ov_5301, 6, "npp", "D2DrlgCoordsStrc|D2DrlgCoordsStrc"),
+    D2LUA_OV(5302, "D2Common.Drlg.RollSeed", ::D2Common::Drlg::d2lua_ov_5302, 6, "vpp", "D2DrlgStrc|D2RoomExStrc"),
+    D2LUA_OV(5303, "D2Common.Drlg.DRLGWARP_GetWarpCoordinatesFromRoomEx", ::D2Common::Drlg::d2lua_ov_5303, 6, "pp", "D2DrlgLevelWarpCoordinatesStrc|D2RoomExStrc"),
+    D2LUA_OV(5304, "D2Common.Drlg.DRLG_ApplyRoomExStateFlags", ::D2Common::Drlg::d2lua_ov_5304, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5305, "D2Common.Drlg.DRLGWARP_InitLevelWarpCoordinates", ::D2Common::Drlg::d2lua_ov_5305, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5306, "D2Common.Drlg.InitLevel", ::D2Common::Drlg::d2lua_ov_5306, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5307, "D2Common.Drlg.GetMinAndMaxCoordinatesFromLevel", ::D2Common::Drlg::d2lua_ov_5307, 6, "vppppp", "D2DrlgLevelStrc|int|int|int|int"),
+    D2LUA_OV(5308, "D2Common.Drlg.DRLGLEVEL_AdjustRoomCoordinates", ::D2Common::Drlg::d2lua_ov_5308, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5309, "D2Common.Drlg.GetRoomOfCoord", ::D2Common::Drlg::d2lua_ov_5309, 6, "ppnn", "D2RoomExStrc|D2DrlgLevelStrc"),
+    D2LUA_OV(5310, "D2Common.Drlg.LEVEL_CheckIfLevelIsTown", ::D2Common::Drlg::d2lua_ov_5310, 6, "nn", ""),
+    D2LUA_OV(5311, "D2Common.Drlg.DRLG_ReturnZero", ::D2Common::Drlg::d2lua_ov_5311, 6, "nn", ""),
+    D2LUA_OV(5312, "D2Common.Drlg.TXT_LevelDefs_GetLevelType", ::D2Common::Drlg::d2lua_ov_5312, 6, "nn", ""),
+    D2LUA_OV(5313, "D2Common.Drlg.Unreferenced_00642770", ::D2Common::Drlg::d2lua_ov_5313, 6, "nn", ""),
+    D2LUA_OV(5314, "D2Common.Drlg.GetRoomByCoordsByLevel", ::D2Common::Drlg::d2lua_ov_5314, 6, "npnn", "D2DrlgStrc"),
+    D2LUA_OV(5315, "D2Common.Drlg.GetActNoFromLevelNumber", ::D2Common::Drlg::d2lua_ov_5315, 6, "nn", ""),
+    D2LUA_OV(5316, "D2Common.Drlg.TXT_LevelDefs_GetSaveMonsters", ::D2Common::Drlg::d2lua_ov_5316, 6, "nn", ""),
+    D2LUA_OV(5317, "D2Common.Drlg.TXT_LevelDefs_GetLOSDraw", ::D2Common::Drlg::d2lua_ov_5317, 6, "nn", ""),
+    D2LUA_OV(5318, "D2Common.Drlg.DRLGACT_AllocWarpsInfo", ::D2Common::Drlg::d2lua_ov_5318, 6, "ppn", "D2DrlgActWarpsInfoStrc|D2DrlgStrc"),
+    D2LUA_OV(5319, "D2Common.Drlg.DRLGACT_SetWarpConnection", ::D2Common::Drlg::d2lua_ov_5319, 6, "ppnnn", "D2DrlgActWarpsInfoStrc|D2DrlgActWarpsInfoStrc"),
+    D2LUA_OV(5320, "D2Common.Drlg.TXT_LvlTypes_GetActFromLvlTypeId", ::D2Common::Drlg::d2lua_ov_5320, 6, "nn", ""),
+    D2LUA_OV(5321, "D2Common.Drlg.DRLGACTMISC_CheckFlag0x1", ::D2Common::Drlg::d2lua_ov_5321, 6, "np", "D2DrlgStrc"),
+    D2LUA_OV(5322, "D2Common.Drlg.InitCache", ::D2Common::Drlg::d2lua_ov_5322, 6, "vpp", "D2DrlgStrc|D2DrlgTileDataStrc"),
+    D2LUA_OV(5323, "D2Common.Drlg.DRLGACTMISC_AllocDrlgLevel", ::D2Common::Drlg::d2lua_ov_5323, 6, "ppn", "D2DrlgLevelStrc|D2DrlgStrc"),
+    D2LUA_OV(5324, "D2Common.Drlg.GetLevelAndAlloc", ::D2Common::Drlg::d2lua_ov_5324, 6, "ppn", "D2DrlgLevelStrc|D2DrlgStrc"),
+    D2LUA_OV(5325, "D2Common.Drlg.ACTMISC_CountLevelRooms", ::D2Common::Drlg::d2lua_ov_5325, 6, "npn", "D2DrlgStrc"),
+    D2LUA_OV(5326, "D2Common.Drlg.GetRoomOfCoords", ::D2Common::Drlg::d2lua_ov_5326, 6, "pnnppp", "D2RoomExStrc|D2DrlgStrc|D2RoomExStrc|D2DrlgLevelStrc"),
+    D2LUA_OV(5327, "D2Common.Drlg.DRLGLEVEL_SetLevelSizeAndAlignVsDependentLevel", ::D2Common::Drlg::d2lua_ov_5327, 6, "vpp", "D2DrlgStrc|D2DrlgLevelStrc"),
+    D2LUA_OV(5328, "D2Common.Drlg.DRLG_AllocDrlgActMisc", ::D2Common::Drlg::d2lua_ov_5328, 6, "ppnpnnnpnpp", "D2DrlgStrc|D2DrlgActStrc|D2PoolManagerStrc|SGAMEDATA|fAutoMap|fTownAutoMap"),
+    D2LUA_OV(5329, "D2Common.Drlg.AddActiveCountToDrlgLevel", ::D2Common::Drlg::d2lua_ov_5329, 6, "vpn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5330, "D2Common.Drlg.ChangeActiveRoomBetweenLevels", ::D2Common::Drlg::d2lua_ov_5330, 6, "vpp", "D2RoomExStrc|D2RoomExStrc"),
+    D2LUA_OV(5331, "D2Common.Drlg.DRLG_FreeAdjacentLevelRoomData", ::D2Common::Drlg::d2lua_ov_5331, 6, "np", "D2DrlgLevelStrc"),
+    D2LUA_OV(5332, "D2Common.Drlg.DRLG_FreeInactiveLevelData", ::D2Common::Drlg::d2lua_ov_5332, 6, "vp", "D2DrlgStrc"),
+    D2LUA_OV(5333, "D2Common.Drlg.DRLG_ReturnZero_Unref_00643600", ::D2Common::Drlg::d2lua_ov_5333, 6, "n", ""),
+    D2LUA_OV(5334, "D2Common.Drlg.DRLGTILESUB_FreeDrlgFile", ::D2Common::Drlg::d2lua_ov_5334, 6, "vp", "D2LvlSubTxt"),
+    D2LUA_OV(5335, "D2Common.Drlg.DRLGROOMEX_RollLevelSubstitutionMask", ::D2Common::Drlg::d2lua_ov_5335, 6, "npnn", "D2RoomExStrc"),
+    D2LUA_OV(5336, "D2Common.Drlg.SubTypeWpShrine", ::D2Common::Drlg::d2lua_ov_5336, 6, "vp", "D2DrlgWallLayerGridsStrc"),
+    D2LUA_OV(5337, "D2Common.Drlg.DRLGGRID_OrFlagOnCellList", ::D2Common::Drlg::d2lua_ov_5337, 6, "vppn", "D2DrlgGridStrc|D2DrlgVertexStrc"),
+    D2LUA_OV(5338, "D2Common.Drlg.DRLGROOMEX_InitializeOutdoorRoom", ::D2Common::Drlg::d2lua_ov_5338, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5339, "D2Common.Drlg.DRLGOUTROOM_HasOutdoorBorderFlag", ::D2Common::Drlg::d2lua_ov_5339, 6, "np", "D2RoomExStrc"),
+    D2LUA_OV(5340, "D2Common.Drlg.DRLGOUTROOM_SetupRoomCoordsFromTable", ::D2Common::Drlg::d2lua_ov_5340, 6, "npnpn", "D2DrlgCoordsStrc|D2DrlgCoordsStrc"),
+    D2LUA_OV(5341, "D2Common.Drlg.DRLGPLACE_OrientedFixedOffset", ::D2Common::Drlg::d2lua_ov_5341, 6, "np", "D2DrlgLevelPlacementStrc"),
+    D2LUA_OV(5342, "D2Common.Drlg.DRLGPLACE_OrientedAbsolutePos", ::D2Common::Drlg::d2lua_ov_5342, 6, "np", "D2DrlgLevelPlacementStrc"),
+    D2LUA_OV(5343, "D2Common.Drlg.DRLGPLACE_OrientedTableLookup", ::D2Common::Drlg::d2lua_ov_5343, 6, "np", "D2DrlgLevelPlacementStrc"),
+    D2LUA_OV(5344, "D2Common.Drlg.DRLGOUTROOM_FindWarpExitInColumn", ::D2Common::Drlg::d2lua_ov_5344, 6, "vpnpp", "D2DrlgLevelStrc|int|int"),
+    D2LUA_OV(5345, "D2Common.Drlg.DRLGOUTROOM_FindLeftExitPosition", ::D2Common::Drlg::d2lua_ov_5345, 6, "vppp", "D2DrlgLevelStrc|int|int"),
+    D2LUA_OV(5346, "D2Common.Drlg.DRLGOUTROOM_FindRightExitPosition", ::D2Common::Drlg::d2lua_ov_5346, 6, "vppp", "D2DrlgLevelStrc|int|int"),
+    D2LUA_OV(5347, "D2Common.Drlg.DRLGOUTROOM_SlideGridNeighborBuffer", ::D2Common::Drlg::d2lua_ov_5347, 6, "vpnnp", "D2DrlgGridStrc|int"),
+    D2LUA_OV(5348, "D2Common.Drlg.DRLGOUTROOM_InitGridNeighborBuffer", ::D2Common::Drlg::d2lua_ov_5348, 6, "vnnpp", "D2DrlgGridStrc|eD2GridCellFlags"),
+    D2LUA_OV(5349, "D2Common.Drlg.DRLGGRID_SetOutRoomEdgeFlags", ::D2Common::Drlg::d2lua_ov_5349, 6, "vpp", "D2DrlgLevelStrc|D2RoomExStrc"),
+    D2LUA_OV(5350, "D2Common.Drlg.DRLGOUTROOM_ComputeWallOrientations", ::D2Common::Drlg::d2lua_ov_5350, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5351, "D2Common.Drlg.DRLGOUTROOM_InitAct1RoomGridCells", ::D2Common::Drlg::d2lua_ov_5351, 6, "vpp", "D2DrlgLevelStrc|D2RoomExStrc"),
+    D2LUA_OV(5352, "D2Common.Drlg.DRLGOUTROOM_SnapVertexToGrid", ::D2Common::Drlg::d2lua_ov_5352, 6, "nppp", "D2DrlgLevelStrc|int|int"),
+    D2LUA_OV(5353, "D2Common.Drlg.DRLGOUTROOM_BuildExitPointArray", ::D2Common::Drlg::d2lua_ov_5353, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5354, "D2Common.Drlg.DRLGOUTROOM_ComputeExitTargetPositions", ::D2Common::Drlg::d2lua_ov_5354, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5355, "D2Common.Drlg.DRLGOUTROOM_BuildVertexPathsWithJitter", ::D2Common::Drlg::d2lua_ov_5355, 6, "vpn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5356, "D2Common.Drlg.DRLGOUTROOM_LinkOutdoorRoomExits", ::D2Common::Drlg::d2lua_ov_5356, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5357, "D2Common.Drlg.DRLGOUTROOM_EstimatePathDistance", ::D2Common::Drlg::d2lua_ov_5357, 6, "nnnnn", ""),
+    D2LUA_OV(5358, "D2Common.Drlg.DRLGOUTROOM_GetDirectionChangeCost", ::D2Common::Drlg::d2lua_ov_5358, 6, "npnn", "D2DrlgOutRoomPathNodeStrc"),
+    D2LUA_OV(5359, "D2Common.Drlg.DRLGOUTROOM_GetDirectionDeltaLookup", ::D2Common::Drlg::d2lua_ov_5359, 6, "pnn", "uint8_t"),
+    D2LUA_OV(5360, "D2Common.Drlg.DRLGOUTROOM_AdvancePathDirection", ::D2Common::Drlg::d2lua_ov_5360, 6, "ppp", "D2DrlgOutRoomPathNodeStrc|D2DrlgOutRoomPathPoolStrc|D2DrlgOutRoomPathNodeStrc"),
+    D2LUA_OV(5361, "D2Common.Drlg.DRLGOUTROOM_ValidatePathStep", ::D2Common::Drlg::d2lua_ov_5361, 6, "npnnpp", "int|D2DrlgLevelStrc|D2DrlgOutRoomPathNodeStrc"),
+    D2LUA_OV(5362, "D2Common.Drlg.DRLGOUTROOM_PathSearchStep", ::D2Common::Drlg::d2lua_ov_5362, 6, "ppnpp", "D2DrlgOutRoomPathNodeStrc|D2DrlgOutRoomPathPoolStrc|D2DrlgLevelStrc|int"),
+    D2LUA_OV(5363, "D2Common.Drlg.DRLGOUTROOM_FindPathBetweenExits", ::D2Common::Drlg::d2lua_ov_5363, 6, "npn", "D2DrlgLevelStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_Drlg = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

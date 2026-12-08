@@ -4,156 +4,156 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4513 = &STATES_IsUnitTransformable; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4514 = &PLRSKILLS_CheckSkillWhipAndLeap; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4515 = &PLRSKILLS_DrawChargeTrailIfPrimary; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4516 = &PLRSKILLS_DrawSkillTrail_Secondary; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4517 = &PLRSKILLS_DrawChargeTrailIfSecondary; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4518 = &STATES_RemoveOverlayById; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4519 = &PLRSKILLS_StateSetFn01_ProgressiveCharge; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4520 = &PLRSKILLS_StateRemFn01_ProgressiveCharge; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4521 = &PLRSKILLS_StateSetFn02_CloakOfShadows; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4522 = &PLRSKILLS_StateSetFn03_Blaze; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4523 = &PLRSKILLS_StateSetFn04_SourceUnit; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4524 = &PLRSKILLS_StateRemFn02_SourceUnit; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4525 = &PLRSKILLS_StateSetFn05_ChangeClass; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4526 = &STATES_CalcDamageSeverityTier; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4527 = &PLRSKILLS_StateRemFn03_BoneArmor; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4528 = &PLRSKILLS_StateSetFn06_BoneArmor; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4529 = &PLRSKILLS_CalcDamageSeverityTier_Unreferenced; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4530 = &PLRSKILLS_StateRemFn05_CycloneArmor; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4531 = &PLRSKILLS_StateSetFn08_CycloneArmor; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4532 = &PLRSKILLS_StateSetFn07_Hurricane; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4533 = &PLRSKILLS_StateRemFn04_Hurricane; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4534 = &PLRSKILLS_StateSetFn09_ShrineSkill; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4535 = &PLRSKILLS_StateRemFn06_ShrineSkill; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4536 = &PLRSKILLS_StateSetFn10_Redeemed; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4537 = &PLRSKILLS_StateRemFn07_Uninterruptable; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4538 = &PLRSKILLS_StateSetFn11_VineBeast; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4539 = &PLRSKILLS_StateSetFn12_Invis; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4540 = &PLRSKILLS_StateRemFn08_Invis; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4541 = &PLRSKILLS_StateSetFn13_Attached; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4542 = &PLRSKILLS_StateRemFn09_Attached; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4543 = &PLRSKILLS_StateRemFn10_Pregnant; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4544 = &PLRSKILLS_StateSetFn14_Shapeshift; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4545 = &PLRSKILLS_StateSetFn15_Revive; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4546 = &PLRSKILLS_StateSetFn16_StackOverlay; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4547 = &PLRSKILLS_StateRemFn11_StackOverlay; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4548 = &PLRSKILLS_StateSetFn17_RestInPeace; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4549 = &PLRSKILLS_StateSetFn18_CorpseExp; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4550 = &PLRSKILLS_StateSetFn19RemFn12_SkillDelay; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4551 = &STATES_UpdateColorShiftAndLight; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4552 = &STATES_AddStateOverlays; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4553 = &STATES_ResetUnitGfxAndMode; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4554 = &STATES_SetStateOnUnit; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4555 = &PLRSKILLS_RemoveStateFromUnit; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4556 = &NET_D2GS_CLIENT_HandleAddSTatUnit; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4557 = &STATES_DispatchSetFunc; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4558 = &STATES_DispatchRemFunc; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4559 = &PLRSKILLS_CanUseSkillCheck; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4560 = &PLRSKILLS_GetParticleFromUnit_Thunk; }
-namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4561 = &PLRSKILLS_DrawUnitShadow_Thunk; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4514 = &STATES_IsUnitTransformable; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4515 = &PLRSKILLS_CheckSkillWhipAndLeap; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4516 = &PLRSKILLS_DrawChargeTrailIfPrimary; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4517 = &PLRSKILLS_DrawSkillTrail_Secondary; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4518 = &PLRSKILLS_DrawChargeTrailIfSecondary; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4519 = &STATES_RemoveOverlayById; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4520 = &PLRSKILLS_StateSetFn01_ProgressiveCharge; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4521 = &PLRSKILLS_StateRemFn01_ProgressiveCharge; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4522 = &PLRSKILLS_StateSetFn02_CloakOfShadows; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4523 = &PLRSKILLS_StateSetFn03_Blaze; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4524 = &PLRSKILLS_StateSetFn04_SourceUnit; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4525 = &PLRSKILLS_StateRemFn02_SourceUnit; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4526 = &PLRSKILLS_StateSetFn05_ChangeClass; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4527 = &STATES_CalcDamageSeverityTier; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4528 = &PLRSKILLS_StateRemFn03_BoneArmor; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4529 = &PLRSKILLS_StateSetFn06_BoneArmor; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4530 = &PLRSKILLS_CalcDamageSeverityTier_Unreferenced; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4531 = &PLRSKILLS_StateRemFn05_CycloneArmor; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4532 = &PLRSKILLS_StateSetFn08_CycloneArmor; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4533 = &PLRSKILLS_StateSetFn07_Hurricane; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4534 = &PLRSKILLS_StateRemFn04_Hurricane; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4535 = &PLRSKILLS_StateSetFn09_ShrineSkill; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4536 = &PLRSKILLS_StateRemFn06_ShrineSkill; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4537 = &PLRSKILLS_StateSetFn10_Redeemed; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4538 = &PLRSKILLS_StateRemFn07_Uninterruptable; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4539 = &PLRSKILLS_StateSetFn11_VineBeast; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4540 = &PLRSKILLS_StateSetFn12_Invis; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4541 = &PLRSKILLS_StateRemFn08_Invis; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4542 = &PLRSKILLS_StateSetFn13_Attached; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4543 = &PLRSKILLS_StateRemFn09_Attached; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4544 = &PLRSKILLS_StateRemFn10_Pregnant; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4545 = &PLRSKILLS_StateSetFn14_Shapeshift; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4546 = &PLRSKILLS_StateSetFn15_Revive; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4547 = &PLRSKILLS_StateSetFn16_StackOverlay; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4548 = &PLRSKILLS_StateRemFn11_StackOverlay; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4549 = &PLRSKILLS_StateSetFn17_RestInPeace; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4550 = &PLRSKILLS_StateSetFn18_CorpseExp; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4551 = &PLRSKILLS_StateSetFn19RemFn12_SkillDelay; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4552 = &STATES_UpdateColorShiftAndLight; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4553 = &STATES_AddStateOverlays; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4554 = &STATES_ResetUnitGfxAndMode; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4555 = &STATES_SetStateOnUnit; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4556 = &PLRSKILLS_RemoveStateFromUnit; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4557 = &NET_D2GS_CLIENT_HandleAddSTatUnit; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4558 = &STATES_DispatchSetFunc; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4559 = &STATES_DispatchRemFunc; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4560 = &PLRSKILLS_CanUseSkillCheck; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4561 = &PLRSKILLS_GetParticleFromUnit_Thunk; }
+namespace D2Client::UNIT::PlrSkills { constexpr auto d2lua_ov_4562 = &PLRSKILLS_DrawUnitShadow_Thunk; }
 
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.STATES_IsUnitTransformable", ::D2Client::UNIT::PlrSkills::d2lua_ov_4513, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_CheckSkillWhipAndLeap", ::D2Client::UNIT::PlrSkills::d2lua_ov_4514, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_DrawChargeTrailIfPrimary", ::D2Client::UNIT::PlrSkills::d2lua_ov_4515, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_DrawSkillTrail_Secondary", ::D2Client::UNIT::PlrSkills::d2lua_ov_4516, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_DrawChargeTrailIfSecondary", ::D2Client::UNIT::PlrSkills::d2lua_ov_4517, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.STATES_RemoveOverlayById", ::D2Client::UNIT::PlrSkills::d2lua_ov_4518, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn01_ProgressiveCharge", ::D2Client::UNIT::PlrSkills::d2lua_ov_4519, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn01_ProgressiveCharge", ::D2Client::UNIT::PlrSkills::d2lua_ov_4520, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn02_CloakOfShadows", ::D2Client::UNIT::PlrSkills::d2lua_ov_4521, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn03_Blaze", ::D2Client::UNIT::PlrSkills::d2lua_ov_4522, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn04_SourceUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4523, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn02_SourceUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4524, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn05_ChangeClass", ::D2Client::UNIT::PlrSkills::d2lua_ov_4525, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.STATES_CalcDamageSeverityTier", ::D2Client::UNIT::PlrSkills::d2lua_ov_4526, "nnn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn03_BoneArmor", ::D2Client::UNIT::PlrSkills::d2lua_ov_4527, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn06_BoneArmor", ::D2Client::UNIT::PlrSkills::d2lua_ov_4528, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_CalcDamageSeverityTier_Unreferenced", ::D2Client::UNIT::PlrSkills::d2lua_ov_4529, "nnn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn05_CycloneArmor", ::D2Client::UNIT::PlrSkills::d2lua_ov_4530, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn08_CycloneArmor", ::D2Client::UNIT::PlrSkills::d2lua_ov_4531, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn07_Hurricane", ::D2Client::UNIT::PlrSkills::d2lua_ov_4532, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn04_Hurricane", ::D2Client::UNIT::PlrSkills::d2lua_ov_4533, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn09_ShrineSkill", ::D2Client::UNIT::PlrSkills::d2lua_ov_4534, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn06_ShrineSkill", ::D2Client::UNIT::PlrSkills::d2lua_ov_4535, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn10_Redeemed", ::D2Client::UNIT::PlrSkills::d2lua_ov_4536, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn07_Uninterruptable", ::D2Client::UNIT::PlrSkills::d2lua_ov_4537, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn11_VineBeast", ::D2Client::UNIT::PlrSkills::d2lua_ov_4538, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn12_Invis", ::D2Client::UNIT::PlrSkills::d2lua_ov_4539, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn08_Invis", ::D2Client::UNIT::PlrSkills::d2lua_ov_4540, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn13_Attached", ::D2Client::UNIT::PlrSkills::d2lua_ov_4541, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn09_Attached", ::D2Client::UNIT::PlrSkills::d2lua_ov_4542, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn10_Pregnant", ::D2Client::UNIT::PlrSkills::d2lua_ov_4543, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn14_Shapeshift", ::D2Client::UNIT::PlrSkills::d2lua_ov_4544, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn15_Revive", ::D2Client::UNIT::PlrSkills::d2lua_ov_4545, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn16_StackOverlay", ::D2Client::UNIT::PlrSkills::d2lua_ov_4546, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn11_StackOverlay", ::D2Client::UNIT::PlrSkills::d2lua_ov_4547, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn17_RestInPeace", ::D2Client::UNIT::PlrSkills::d2lua_ov_4548, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn18_CorpseExp", ::D2Client::UNIT::PlrSkills::d2lua_ov_4549, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn19RemFn12_SkillDelay", ::D2Client::UNIT::PlrSkills::d2lua_ov_4550, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.STATES_UpdateColorShiftAndLight", ::D2Client::UNIT::PlrSkills::d2lua_ov_4551, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.STATES_AddStateOverlays", ::D2Client::UNIT::PlrSkills::d2lua_ov_4552, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.STATES_ResetUnitGfxAndMode", ::D2Client::UNIT::PlrSkills::d2lua_ov_4553, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.STATES_SetStateOnUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4554, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_RemoveStateFromUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4555, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.NET_D2GS_CLIENT_HandleAddSTatUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4556, "pwpnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.STATES_DispatchSetFunc", ::D2Client::UNIT::PlrSkills::d2lua_ov_4557, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.STATES_DispatchRemFunc", ::D2Client::UNIT::PlrSkills::d2lua_ov_4558, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_CanUseSkillCheck", ::D2Client::UNIT::PlrSkills::d2lua_ov_4559, "nwp");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_GetParticleFromUnit_Thunk", ::D2Client::UNIT::PlrSkills::d2lua_ov_4560, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_DrawUnitShadow_Thunk", ::D2Client::UNIT::PlrSkills::d2lua_ov_4561, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.STATES_IsUnitTransformable", ::D2Client::UNIT::PlrSkills::d2lua_ov_4514, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_CheckSkillWhipAndLeap", ::D2Client::UNIT::PlrSkills::d2lua_ov_4515, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_DrawChargeTrailIfPrimary", ::D2Client::UNIT::PlrSkills::d2lua_ov_4516, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_DrawSkillTrail_Secondary", ::D2Client::UNIT::PlrSkills::d2lua_ov_4517, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_DrawChargeTrailIfSecondary", ::D2Client::UNIT::PlrSkills::d2lua_ov_4518, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.STATES_RemoveOverlayById", ::D2Client::UNIT::PlrSkills::d2lua_ov_4519, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn01_ProgressiveCharge", ::D2Client::UNIT::PlrSkills::d2lua_ov_4520, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn01_ProgressiveCharge", ::D2Client::UNIT::PlrSkills::d2lua_ov_4521, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn02_CloakOfShadows", ::D2Client::UNIT::PlrSkills::d2lua_ov_4522, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn03_Blaze", ::D2Client::UNIT::PlrSkills::d2lua_ov_4523, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn04_SourceUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4524, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn02_SourceUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4525, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn05_ChangeClass", ::D2Client::UNIT::PlrSkills::d2lua_ov_4526, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.STATES_CalcDamageSeverityTier", ::D2Client::UNIT::PlrSkills::d2lua_ov_4527, "nnn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn03_BoneArmor", ::D2Client::UNIT::PlrSkills::d2lua_ov_4528, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn06_BoneArmor", ::D2Client::UNIT::PlrSkills::d2lua_ov_4529, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_CalcDamageSeverityTier_Unreferenced", ::D2Client::UNIT::PlrSkills::d2lua_ov_4530, "nnn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn05_CycloneArmor", ::D2Client::UNIT::PlrSkills::d2lua_ov_4531, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn08_CycloneArmor", ::D2Client::UNIT::PlrSkills::d2lua_ov_4532, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn07_Hurricane", ::D2Client::UNIT::PlrSkills::d2lua_ov_4533, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn04_Hurricane", ::D2Client::UNIT::PlrSkills::d2lua_ov_4534, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn09_ShrineSkill", ::D2Client::UNIT::PlrSkills::d2lua_ov_4535, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn06_ShrineSkill", ::D2Client::UNIT::PlrSkills::d2lua_ov_4536, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn10_Redeemed", ::D2Client::UNIT::PlrSkills::d2lua_ov_4537, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn07_Uninterruptable", ::D2Client::UNIT::PlrSkills::d2lua_ov_4538, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn11_VineBeast", ::D2Client::UNIT::PlrSkills::d2lua_ov_4539, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn12_Invis", ::D2Client::UNIT::PlrSkills::d2lua_ov_4540, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn08_Invis", ::D2Client::UNIT::PlrSkills::d2lua_ov_4541, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn13_Attached", ::D2Client::UNIT::PlrSkills::d2lua_ov_4542, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn09_Attached", ::D2Client::UNIT::PlrSkills::d2lua_ov_4543, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn10_Pregnant", ::D2Client::UNIT::PlrSkills::d2lua_ov_4544, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn14_Shapeshift", ::D2Client::UNIT::PlrSkills::d2lua_ov_4545, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn15_Revive", ::D2Client::UNIT::PlrSkills::d2lua_ov_4546, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn16_StackOverlay", ::D2Client::UNIT::PlrSkills::d2lua_ov_4547, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn11_StackOverlay", ::D2Client::UNIT::PlrSkills::d2lua_ov_4548, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn17_RestInPeace", ::D2Client::UNIT::PlrSkills::d2lua_ov_4549, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn18_CorpseExp", ::D2Client::UNIT::PlrSkills::d2lua_ov_4550, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn19RemFn12_SkillDelay", ::D2Client::UNIT::PlrSkills::d2lua_ov_4551, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.STATES_UpdateColorShiftAndLight", ::D2Client::UNIT::PlrSkills::d2lua_ov_4552, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.STATES_AddStateOverlays", ::D2Client::UNIT::PlrSkills::d2lua_ov_4553, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.STATES_ResetUnitGfxAndMode", ::D2Client::UNIT::PlrSkills::d2lua_ov_4554, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.STATES_SetStateOnUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4555, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_RemoveStateFromUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4556, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.NET_D2GS_CLIENT_HandleAddSTatUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4557, "pwpnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.STATES_DispatchSetFunc", ::D2Client::UNIT::PlrSkills::d2lua_ov_4558, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.STATES_DispatchRemFunc", ::D2Client::UNIT::PlrSkills::d2lua_ov_4559, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_CanUseSkillCheck", ::D2Client::UNIT::PlrSkills::d2lua_ov_4560, "nwp");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_GetParticleFromUnit_Thunk", ::D2Client::UNIT::PlrSkills::d2lua_ov_4561, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.PlrSkills.PLRSKILLS_DrawUnitShadow_Thunk", ::D2Client::UNIT::PlrSkills::d2lua_ov_4562, "vw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4513, "D2Client.UNIT.PlrSkills.STATES_IsUnitTransformable", ::D2Client::UNIT::PlrSkills::d2lua_ov_4513, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4514, "D2Client.UNIT.PlrSkills.PLRSKILLS_CheckSkillWhipAndLeap", ::D2Client::UNIT::PlrSkills::d2lua_ov_4514, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4515, "D2Client.UNIT.PlrSkills.PLRSKILLS_DrawChargeTrailIfPrimary", ::D2Client::UNIT::PlrSkills::d2lua_ov_4515, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4516, "D2Client.UNIT.PlrSkills.PLRSKILLS_DrawSkillTrail_Secondary", ::D2Client::UNIT::PlrSkills::d2lua_ov_4516, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4517, "D2Client.UNIT.PlrSkills.PLRSKILLS_DrawChargeTrailIfSecondary", ::D2Client::UNIT::PlrSkills::d2lua_ov_4517, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4518, "D2Client.UNIT.PlrSkills.STATES_RemoveOverlayById", ::D2Client::UNIT::PlrSkills::d2lua_ov_4518, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4519, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn01_ProgressiveCharge", ::D2Client::UNIT::PlrSkills::d2lua_ov_4519, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4520, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn01_ProgressiveCharge", ::D2Client::UNIT::PlrSkills::d2lua_ov_4520, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4521, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn02_CloakOfShadows", ::D2Client::UNIT::PlrSkills::d2lua_ov_4521, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4522, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn03_Blaze", ::D2Client::UNIT::PlrSkills::d2lua_ov_4522, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4523, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn04_SourceUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4523, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4524, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn02_SourceUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4524, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4525, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn05_ChangeClass", ::D2Client::UNIT::PlrSkills::d2lua_ov_4525, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4526, "D2Client.UNIT.PlrSkills.STATES_CalcDamageSeverityTier", ::D2Client::UNIT::PlrSkills::d2lua_ov_4526, 4, "nnn", ""),
-    D2LUA_OV(4527, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn03_BoneArmor", ::D2Client::UNIT::PlrSkills::d2lua_ov_4527, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4528, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn06_BoneArmor", ::D2Client::UNIT::PlrSkills::d2lua_ov_4528, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4529, "D2Client.UNIT.PlrSkills.PLRSKILLS_CalcDamageSeverityTier_Unreferenced", ::D2Client::UNIT::PlrSkills::d2lua_ov_4529, 4, "nnn", ""),
-    D2LUA_OV(4530, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn05_CycloneArmor", ::D2Client::UNIT::PlrSkills::d2lua_ov_4530, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4531, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn08_CycloneArmor", ::D2Client::UNIT::PlrSkills::d2lua_ov_4531, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4532, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn07_Hurricane", ::D2Client::UNIT::PlrSkills::d2lua_ov_4532, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4533, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn04_Hurricane", ::D2Client::UNIT::PlrSkills::d2lua_ov_4533, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4534, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn09_ShrineSkill", ::D2Client::UNIT::PlrSkills::d2lua_ov_4534, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4535, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn06_ShrineSkill", ::D2Client::UNIT::PlrSkills::d2lua_ov_4535, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4536, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn10_Redeemed", ::D2Client::UNIT::PlrSkills::d2lua_ov_4536, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4537, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn07_Uninterruptable", ::D2Client::UNIT::PlrSkills::d2lua_ov_4537, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4538, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn11_VineBeast", ::D2Client::UNIT::PlrSkills::d2lua_ov_4538, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4539, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn12_Invis", ::D2Client::UNIT::PlrSkills::d2lua_ov_4539, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4540, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn08_Invis", ::D2Client::UNIT::PlrSkills::d2lua_ov_4540, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4541, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn13_Attached", ::D2Client::UNIT::PlrSkills::d2lua_ov_4541, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4542, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn09_Attached", ::D2Client::UNIT::PlrSkills::d2lua_ov_4542, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4543, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn10_Pregnant", ::D2Client::UNIT::PlrSkills::d2lua_ov_4543, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4544, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn14_Shapeshift", ::D2Client::UNIT::PlrSkills::d2lua_ov_4544, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4545, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn15_Revive", ::D2Client::UNIT::PlrSkills::d2lua_ov_4545, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4546, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn16_StackOverlay", ::D2Client::UNIT::PlrSkills::d2lua_ov_4546, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4547, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn11_StackOverlay", ::D2Client::UNIT::PlrSkills::d2lua_ov_4547, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4548, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn17_RestInPeace", ::D2Client::UNIT::PlrSkills::d2lua_ov_4548, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4549, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn18_CorpseExp", ::D2Client::UNIT::PlrSkills::d2lua_ov_4549, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4550, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn19RemFn12_SkillDelay", ::D2Client::UNIT::PlrSkills::d2lua_ov_4550, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4551, "D2Client.UNIT.PlrSkills.STATES_UpdateColorShiftAndLight", ::D2Client::UNIT::PlrSkills::d2lua_ov_4551, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4552, "D2Client.UNIT.PlrSkills.STATES_AddStateOverlays", ::D2Client::UNIT::PlrSkills::d2lua_ov_4552, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4553, "D2Client.UNIT.PlrSkills.STATES_ResetUnitGfxAndMode", ::D2Client::UNIT::PlrSkills::d2lua_ov_4553, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4554, "D2Client.UNIT.PlrSkills.STATES_SetStateOnUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4554, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4555, "D2Client.UNIT.PlrSkills.PLRSKILLS_RemoveStateFromUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4555, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4556, "D2Client.UNIT.PlrSkills.NET_D2GS_CLIENT_HandleAddSTatUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4556, 4, "pwpnnnn", "D2StatListExStrc|D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(4557, "D2Client.UNIT.PlrSkills.STATES_DispatchSetFunc", ::D2Client::UNIT::PlrSkills::d2lua_ov_4557, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4558, "D2Client.UNIT.PlrSkills.STATES_DispatchRemFunc", ::D2Client::UNIT::PlrSkills::d2lua_ov_4558, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4559, "D2Client.UNIT.PlrSkills.PLRSKILLS_CanUseSkillCheck", ::D2Client::UNIT::PlrSkills::d2lua_ov_4559, 4, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(4560, "D2Client.UNIT.PlrSkills.PLRSKILLS_GetParticleFromUnit_Thunk", ::D2Client::UNIT::PlrSkills::d2lua_ov_4560, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4561, "D2Client.UNIT.PlrSkills.PLRSKILLS_DrawUnitShadow_Thunk", ::D2Client::UNIT::PlrSkills::d2lua_ov_4561, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4514, "D2Client.UNIT.PlrSkills.STATES_IsUnitTransformable", ::D2Client::UNIT::PlrSkills::d2lua_ov_4514, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4515, "D2Client.UNIT.PlrSkills.PLRSKILLS_CheckSkillWhipAndLeap", ::D2Client::UNIT::PlrSkills::d2lua_ov_4515, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4516, "D2Client.UNIT.PlrSkills.PLRSKILLS_DrawChargeTrailIfPrimary", ::D2Client::UNIT::PlrSkills::d2lua_ov_4516, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4517, "D2Client.UNIT.PlrSkills.PLRSKILLS_DrawSkillTrail_Secondary", ::D2Client::UNIT::PlrSkills::d2lua_ov_4517, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4518, "D2Client.UNIT.PlrSkills.PLRSKILLS_DrawChargeTrailIfSecondary", ::D2Client::UNIT::PlrSkills::d2lua_ov_4518, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4519, "D2Client.UNIT.PlrSkills.STATES_RemoveOverlayById", ::D2Client::UNIT::PlrSkills::d2lua_ov_4519, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4520, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn01_ProgressiveCharge", ::D2Client::UNIT::PlrSkills::d2lua_ov_4520, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4521, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn01_ProgressiveCharge", ::D2Client::UNIT::PlrSkills::d2lua_ov_4521, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4522, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn02_CloakOfShadows", ::D2Client::UNIT::PlrSkills::d2lua_ov_4522, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4523, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn03_Blaze", ::D2Client::UNIT::PlrSkills::d2lua_ov_4523, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4524, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn04_SourceUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4524, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4525, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn02_SourceUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4525, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4526, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn05_ChangeClass", ::D2Client::UNIT::PlrSkills::d2lua_ov_4526, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4527, "D2Client.UNIT.PlrSkills.STATES_CalcDamageSeverityTier", ::D2Client::UNIT::PlrSkills::d2lua_ov_4527, 4, "nnn", ""),
+    D2LUA_OV(4528, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn03_BoneArmor", ::D2Client::UNIT::PlrSkills::d2lua_ov_4528, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4529, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn06_BoneArmor", ::D2Client::UNIT::PlrSkills::d2lua_ov_4529, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4530, "D2Client.UNIT.PlrSkills.PLRSKILLS_CalcDamageSeverityTier_Unreferenced", ::D2Client::UNIT::PlrSkills::d2lua_ov_4530, 4, "nnn", ""),
+    D2LUA_OV(4531, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn05_CycloneArmor", ::D2Client::UNIT::PlrSkills::d2lua_ov_4531, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4532, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn08_CycloneArmor", ::D2Client::UNIT::PlrSkills::d2lua_ov_4532, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4533, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn07_Hurricane", ::D2Client::UNIT::PlrSkills::d2lua_ov_4533, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4534, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn04_Hurricane", ::D2Client::UNIT::PlrSkills::d2lua_ov_4534, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4535, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn09_ShrineSkill", ::D2Client::UNIT::PlrSkills::d2lua_ov_4535, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4536, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn06_ShrineSkill", ::D2Client::UNIT::PlrSkills::d2lua_ov_4536, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4537, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn10_Redeemed", ::D2Client::UNIT::PlrSkills::d2lua_ov_4537, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4538, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn07_Uninterruptable", ::D2Client::UNIT::PlrSkills::d2lua_ov_4538, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4539, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn11_VineBeast", ::D2Client::UNIT::PlrSkills::d2lua_ov_4539, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4540, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn12_Invis", ::D2Client::UNIT::PlrSkills::d2lua_ov_4540, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4541, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn08_Invis", ::D2Client::UNIT::PlrSkills::d2lua_ov_4541, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4542, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn13_Attached", ::D2Client::UNIT::PlrSkills::d2lua_ov_4542, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4543, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn09_Attached", ::D2Client::UNIT::PlrSkills::d2lua_ov_4543, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4544, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn10_Pregnant", ::D2Client::UNIT::PlrSkills::d2lua_ov_4544, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4545, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn14_Shapeshift", ::D2Client::UNIT::PlrSkills::d2lua_ov_4545, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4546, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn15_Revive", ::D2Client::UNIT::PlrSkills::d2lua_ov_4546, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4547, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn16_StackOverlay", ::D2Client::UNIT::PlrSkills::d2lua_ov_4547, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4548, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateRemFn11_StackOverlay", ::D2Client::UNIT::PlrSkills::d2lua_ov_4548, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4549, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn17_RestInPeace", ::D2Client::UNIT::PlrSkills::d2lua_ov_4549, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4550, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn18_CorpseExp", ::D2Client::UNIT::PlrSkills::d2lua_ov_4550, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4551, "D2Client.UNIT.PlrSkills.PLRSKILLS_StateSetFn19RemFn12_SkillDelay", ::D2Client::UNIT::PlrSkills::d2lua_ov_4551, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4552, "D2Client.UNIT.PlrSkills.STATES_UpdateColorShiftAndLight", ::D2Client::UNIT::PlrSkills::d2lua_ov_4552, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4553, "D2Client.UNIT.PlrSkills.STATES_AddStateOverlays", ::D2Client::UNIT::PlrSkills::d2lua_ov_4553, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4554, "D2Client.UNIT.PlrSkills.STATES_ResetUnitGfxAndMode", ::D2Client::UNIT::PlrSkills::d2lua_ov_4554, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4555, "D2Client.UNIT.PlrSkills.STATES_SetStateOnUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4555, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4556, "D2Client.UNIT.PlrSkills.PLRSKILLS_RemoveStateFromUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4556, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4557, "D2Client.UNIT.PlrSkills.NET_D2GS_CLIENT_HandleAddSTatUnit", ::D2Client::UNIT::PlrSkills::d2lua_ov_4557, 4, "pwpnnnn", "D2StatListExStrc|D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(4558, "D2Client.UNIT.PlrSkills.STATES_DispatchSetFunc", ::D2Client::UNIT::PlrSkills::d2lua_ov_4558, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4559, "D2Client.UNIT.PlrSkills.STATES_DispatchRemFunc", ::D2Client::UNIT::PlrSkills::d2lua_ov_4559, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4560, "D2Client.UNIT.PlrSkills.PLRSKILLS_CanUseSkillCheck", ::D2Client::UNIT::PlrSkills::d2lua_ov_4560, 4, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(4561, "D2Client.UNIT.PlrSkills.PLRSKILLS_GetParticleFromUnit_Thunk", ::D2Client::UNIT::PlrSkills::d2lua_ov_4561, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4562, "D2Client.UNIT.PlrSkills.PLRSKILLS_DrawUnitShadow_Thunk", ::D2Client::UNIT::PlrSkills::d2lua_ov_4562, 4, "vw", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Unit_PlrSkills = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

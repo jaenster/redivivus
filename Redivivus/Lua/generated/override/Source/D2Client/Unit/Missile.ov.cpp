@@ -4,528 +4,528 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4154 = &MISSILE_CheckLineOfSight; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4155 = &MISSILE_InitializeVisual; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4156 = &MISSILE_GetSpeedByRemainingFrames; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4157 = &MISSILE_GetPoisonNovaRadius; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4158 = &MISSILE_CltHitFn10_ProgOverlay; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4159 = &MISSILE_SetupHoming; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4160 = &MISSILE_RetargetClosest; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4161 = &MISSILE_CltHitFn13_Homing; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4162 = &MISSILE_CltHitFn34_MephistoDoNotDraw; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4163 = &MISSILE_SetPathFromTotalFrames_ForCatapultChargedBall; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4164 = &MISSILE_CltHitFn46_CatapultChargedBall; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4165 = &MISSILE_CltHitFn51_LightTrailJavelin; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4166 = &MISSILE_CltHitFn61_WorldStoneShake; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4167 = &LIGHTMAP_SetQualityLevel; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4168 = &LIGHTMAP_GetQualityLevel; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4169 = &MISSILE_CanHitTarget; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4170 = &Missiles_SrvDoFuncData_02; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4171 = &Missiles_SrvDoFuncData_01; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4172 = &Missiles_SrvDoFuncData_03; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4173 = &Missiles_SrvDoFuncData_07; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4174 = &MISSILE_InitMissileUnit; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4175 = &MISSILE_FreeClientMissile; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4176 = &MISSILE_UpdateLightFlicker; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4177 = &MISSILE_CltHitFn40_HealingBolt; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4178 = &MISSILE_UpdateHfSpiritSpeed; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4179 = &MISSILE_GetSpeedTier; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4180 = &MISSILE_CheckAndDecrementPierce; }
-namespace D2Client { constexpr auto d2lua_ov_4181 = &MISSILES_StatExpireCallback_ClearState; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4182 = &MISSILE_RemoveClientSide; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4183 = &MISSILE_CalculatePierceCount; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4184 = static_cast<D2UnitStrc * (__fastcall *)(D2SkillArgStrc *)>(&MakeMissile); }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4185 = &CastAttack; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4186 = &MakeMissileAtXY; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4187 = &MISSILE_CreateFromUnitWithOffset; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4188 = &MISSILE_CreateAtOwnerCoords; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4189 = &MISSILE_SpawnAreaOfEffect; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4190 = &MISSILE_CreateTrailMissile; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4191 = &MISSILE_SpawnRandomScatter; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4192 = &MISSILE_CreatePeriodicTrail; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4193 = &MISSILE_SetupFallingZPos; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4194 = &MISSILE_SetupDescentAnim; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4195 = &MISSILE_CreateRandomOffset; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4196 = &MISSILE_CreateMultiShatter; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4197 = &MISSILE_CreateSubWithSound; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4198 = &MISSILE_CreateRandomSubInRadius; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4199 = &MISSILE_CreatePeriodicAreaSub; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4200 = &MISSILE_CreateDirectionalSub; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4201 = &MISSILE_SpawnMissilesInArea; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4202 = &MISSILE_CreatePatternAtUnitPos; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4203 = &MISSILE_CreateRadialBurst; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4204 = &MISSILE_CltHitFn64_Unused; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4205 = &MISSILE_CltHitFn01_FireExplosion; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4206 = &MISSILE_CltHitFn02_GasCloud; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4207 = &MISSILE_CltHitFn03_PotionExplode; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4208 = &MISSILE_CltHitFn09_HolyBolt; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4209 = &MISSILE_CltHitFn12_ImmolationArrow; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4210 = &MISSILE_CltHitFn14_IceShatter; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4211 = &MISSILE_CltHitFn16_ChainLightning; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4212 = &MISSILE_CltHitFn18_MeteorCenter; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4213 = &MISSILE_CltHitFn19_RandomSubMissile; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4214 = &MISSILE_CltHitFn24_BoneSpear; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4215 = &MISSILE_SkillFuncCreateAtTarget; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4216 = &MISSILE_CltHitFn25_LightningFury; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4217 = &MISSILE_SkillFuncCreateAtTargetB; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4218 = &MISSILE_CltHitFn26_FistOfHeavensDelay; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4219 = &MISSILE_Create8DirectionalClient; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4220 = &MISSILE_CltHitFn28_PantherPotGreen; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4221 = &MISSILE_CltHitFn29_GrimWard; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4222 = &MISSILE_CltHitFn30_FrozenOrb; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4223 = &MISSILE_CltHitFn04_Unused; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4224 = &MISSILE_CltHitFn32_FireHead; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4225 = &MISSILE_CltHitFn33_MephistoFlyingRocks; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4226 = &MISSILE_CltHitFn36_HellMeteorDown; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4227 = &MISSILE_CltHitFn44_InAirLanding; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4228 = &MISSILE_CltHitFn47_CatapultSpikeBall; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4229 = &MISSILE_CreateFlyingRockDebris; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4230 = &MISSILE_CltHitFn50_CatapultMeteorBall; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4231 = &MISSILE_CltHitFn52_MoltenBoulder; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4232 = &MISSILE_CltHitFn53_MoltenBoulderEmerge; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4233 = &MISSILE_CltHitFn54_VinesTrail; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4234 = &MISSILE_CltHitFn55_FallingRock; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4235 = &MISSILE_CltHitFn56_RecyclerVine; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4236 = &MISSILE_CltHitFn57_BaalSpawnMonsters; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4237 = &MISSILE_CltHitFn60_Nihlithak; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4238 = &MISSILE_CreateRandomOffsetHit; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4239 = &MISSILE_CltHitFn31_IceBreak; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4240 = &MISSILE_CreateFootprint; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4241 = &MISSILE_CreateTowardObject; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4242 = &MISSILE_CltHitFn42_HfFragment1; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4243 = &MISSILE_CltHitFn43_HfFragment2; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4244 = &MISSILE_CreateCircularRing; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4245 = &MISSILE_CltHitFn37_RadamentHandOfGod; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4246 = &MISSILE_CltHitFn38_TaintedSunFlash; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4247 = &MISSILE_CltHitFn39_QueenDeathGlob; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4248 = &MISSILE_CltHitFn41_DurielDeathRock; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4249 = &MISSILE_CreateAtMonsterFacing; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4250 = &MISSILE_CreateRandomCardinal; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4251 = &MISSILE_CreateBaalLightningBolt; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4252 = &MISSILE_CreateDebrisWithCollision; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4253 = &MISSILE_CltDoFn66_WorldStoneShake; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4254 = &MISSILE_CltHitFn48_CatapultColdBall; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4255 = &MISSILE_CreateSteamVent; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4256 = &MISSILE_CltHitFn62_BaalTauntLightning; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4257 = &MISSILE_CltHitFn63_BaalTauntPoison; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4258 = &MISSILE_ClientFrameUpdate; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4259 = &MISSILE_ClientHitExplode; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4260 = &MISSILE_CltDoFn43_FollowOwner; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4261 = &MISSILE_CltDoFn01_BasicMissile; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4262 = &MISSILE_CltDoFn02_GroundSplat; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4263 = &MISSILE_CltDoFn03_TrailOnStep; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4264 = &MISSILE_CltDoFn04_PoisonCloud; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4265 = &MISSILE_CltDoFn05_FireWall; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4266 = &MISSILE_CltDoFn06_FireWallMaker; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4267 = &MISSILE_CltDoFn07_Homing; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4268 = &MISSILE_CltDoFn08_LightningTrail; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4269 = &MISSILE_CltDoFn09_MeteorCenter; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4270 = &MISSILE_CltDoFn10_MonBlizzCenter; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4271 = &MISSILE_CltDoFn11_DieAtAnimEnd; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4272 = &MISSILE_CltDoFn12_ScreenShake; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4273 = &MISSILE_CltDoFn67_Unused; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4274 = &MISSILE_CltDoFn13_Blizzard; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4275 = &MISSILE_CltDoFn14_Unused; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4276 = &MISSILE_CltDoFn15_FingerMageSpider; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4277 = &MISSILE_CltDoFn16_DiabWallMaker; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4278 = &MISSILE_CltDoFn17_CurseCenter; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4279 = &MISSILE_CltDoFn18_BoneSpear; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4280 = &MISSILE_CltDoFn19_FrozenOrb; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4281 = &MISSILE_CltDoFn20_FrozenOrbNova; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4282 = &MISSILE_CltDoFn21_BrDeathControl; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4283 = &MISSILE_CltDoFn22_BrDeathLightningBolt; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4284 = &MISSILE_CltDoFn23_DenOfEvilLight; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4285 = &MISSILE_CltDoFn24_CairnStones; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4286 = &MISSILE_CltDoFn25_Mist; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4287 = &MISSILE_CltDoFn26_MephistoDeathControl; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4288 = &MISSILE_CltDoFn27_BossFireWallMaker; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4289 = &MISSILE_CltDoFn28_MephistoDoNotDraw; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4290 = &MISSILE_CltDoFn29_AndyControl; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4291 = &MISSILE_CltDoFn30_TowerChestSpawner; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4292 = &MISSILE_CltDoFn44_Distraction; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4293 = &MISSILE_CltDoFn45_DistractionFog; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4294 = &MISSILE_CltDoFn46_LightningTrailingJavelin; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4295 = &MISSILE_CltDoFn68_SucFireball; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4296 = &MISSILE_CltDoFn47_MoltenBoulder; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4297 = &MISSILE_CltDoFn48_EruptionCenter; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4298 = &MISSILE_CltDoFn49_Vines; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4299 = &MISSILE_CltDoFn50_Volcano; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4300 = &MISSILE_CltDoFn51_RecyclerDelay; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4301 = &MISSILE_CltDoFn52_WakeMaker; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4302 = &MISSILE_CltDoFn53_TigerFury; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4303 = &MISSILE_CltDoFn56_BaalTauntControl; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4304 = &MISSILE_CltDoFn57_BladeShield; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4305 = &MISSILE_CltDoFn58_RoyalStrikeChaosIce; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4306 = &MISSILE_CltDoFn37_DiabloAppears; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4307 = &MISSILE_CltDoFn41_HfSpirit; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4308 = &MISSILE_CltDoFn40_HfFragment3; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4309 = &MISSILE_CltDoFn39_HfFragment; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4310 = &MISSILE_CltDoFn38_HfControl; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4311 = &MISSILE_CltDoFn42_IzualControl; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4312 = &MISSILE_CltDoFn31_HoradricStaff; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4313 = &MISSILE_CltDoFn32_RadamentDeath; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4314 = &MISSILE_CltDoFn33_TaintedSunControl; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4315 = &MISSILE_CltDoFn34_TaintedSunBall; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4316 = &MISSILE_CltDoFn35_QueenDeathCenter; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4317 = &MISSILE_CltDoFn36_DurielDeathControl; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4318 = &MISSILE_CltDoFn61_OverseerControl; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4319 = &MISSILE_CltDoFn62_NehlithakControl; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4320 = &MISSILE_CltDoFn63_NehlithakOrbit; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4321 = &MISSILE_CltDoFn64_BaalFxControl; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4322 = &MISSILE_CltDoFn65_BaalFxSpirit; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4323 = &MISSILE_CltDoFn59_WorldStoneChip; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4324 = &MISSILE_CltDoFn54_AnyaCenter; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4325 = &MISSILE_CltDoFn55_AncientDeathCenter; }
-namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4326 = &MISSILE_CltDoFn60_Hurricane; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4155 = &MISSILE_CheckLineOfSight; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4156 = &MISSILE_InitializeVisual; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4157 = &MISSILE_GetSpeedByRemainingFrames; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4158 = &MISSILE_GetPoisonNovaRadius; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4159 = &MISSILE_CltHitFn10_ProgOverlay; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4160 = &MISSILE_SetupHoming; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4161 = &MISSILE_RetargetClosest; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4162 = &MISSILE_CltHitFn13_Homing; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4163 = &MISSILE_CltHitFn34_MephistoDoNotDraw; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4164 = &MISSILE_SetPathFromTotalFrames_ForCatapultChargedBall; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4165 = &MISSILE_CltHitFn46_CatapultChargedBall; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4166 = &MISSILE_CltHitFn51_LightTrailJavelin; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4167 = &MISSILE_CltHitFn61_WorldStoneShake; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4168 = &LIGHTMAP_SetQualityLevel; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4169 = &LIGHTMAP_GetQualityLevel; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4170 = &MISSILE_CanHitTarget; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4171 = &Missiles_SrvDoFuncData_02; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4172 = &Missiles_SrvDoFuncData_01; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4173 = &Missiles_SrvDoFuncData_03; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4174 = &Missiles_SrvDoFuncData_07; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4175 = &MISSILE_InitMissileUnit; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4176 = &MISSILE_FreeClientMissile; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4177 = &MISSILE_UpdateLightFlicker; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4178 = &MISSILE_CltHitFn40_HealingBolt; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4179 = &MISSILE_UpdateHfSpiritSpeed; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4180 = &MISSILE_GetSpeedTier; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4181 = &MISSILE_CheckAndDecrementPierce; }
+namespace D2Client { constexpr auto d2lua_ov_4182 = &MISSILES_StatExpireCallback_ClearState; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4183 = &MISSILE_RemoveClientSide; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4184 = &MISSILE_CalculatePierceCount; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4185 = static_cast<D2UnitStrc * (__fastcall *)(D2SkillArgStrc *)>(&MakeMissile); }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4186 = &CastAttack; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4187 = &MakeMissileAtXY; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4188 = &MISSILE_CreateFromUnitWithOffset; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4189 = &MISSILE_CreateAtOwnerCoords; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4190 = &MISSILE_SpawnAreaOfEffect; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4191 = &MISSILE_CreateTrailMissile; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4192 = &MISSILE_SpawnRandomScatter; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4193 = &MISSILE_CreatePeriodicTrail; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4194 = &MISSILE_SetupFallingZPos; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4195 = &MISSILE_SetupDescentAnim; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4196 = &MISSILE_CreateRandomOffset; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4197 = &MISSILE_CreateMultiShatter; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4198 = &MISSILE_CreateSubWithSound; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4199 = &MISSILE_CreateRandomSubInRadius; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4200 = &MISSILE_CreatePeriodicAreaSub; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4201 = &MISSILE_CreateDirectionalSub; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4202 = &MISSILE_SpawnMissilesInArea; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4203 = &MISSILE_CreatePatternAtUnitPos; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4204 = &MISSILE_CreateRadialBurst; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4205 = &MISSILE_CltHitFn64_Unused; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4206 = &MISSILE_CltHitFn01_FireExplosion; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4207 = &MISSILE_CltHitFn02_GasCloud; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4208 = &MISSILE_CltHitFn03_PotionExplode; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4209 = &MISSILE_CltHitFn09_HolyBolt; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4210 = &MISSILE_CltHitFn12_ImmolationArrow; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4211 = &MISSILE_CltHitFn14_IceShatter; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4212 = &MISSILE_CltHitFn16_ChainLightning; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4213 = &MISSILE_CltHitFn18_MeteorCenter; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4214 = &MISSILE_CltHitFn19_RandomSubMissile; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4215 = &MISSILE_CltHitFn24_BoneSpear; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4216 = &MISSILE_SkillFuncCreateAtTarget; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4217 = &MISSILE_CltHitFn25_LightningFury; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4218 = &MISSILE_SkillFuncCreateAtTargetB; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4219 = &MISSILE_CltHitFn26_FistOfHeavensDelay; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4220 = &MISSILE_Create8DirectionalClient; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4221 = &MISSILE_CltHitFn28_PantherPotGreen; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4222 = &MISSILE_CltHitFn29_GrimWard; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4223 = &MISSILE_CltHitFn30_FrozenOrb; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4224 = &MISSILE_CltHitFn04_Unused; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4225 = &MISSILE_CltHitFn32_FireHead; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4226 = &MISSILE_CltHitFn33_MephistoFlyingRocks; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4227 = &MISSILE_CltHitFn36_HellMeteorDown; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4228 = &MISSILE_CltHitFn44_InAirLanding; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4229 = &MISSILE_CltHitFn47_CatapultSpikeBall; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4230 = &MISSILE_CreateFlyingRockDebris; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4231 = &MISSILE_CltHitFn50_CatapultMeteorBall; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4232 = &MISSILE_CltHitFn52_MoltenBoulder; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4233 = &MISSILE_CltHitFn53_MoltenBoulderEmerge; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4234 = &MISSILE_CltHitFn54_VinesTrail; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4235 = &MISSILE_CltHitFn55_FallingRock; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4236 = &MISSILE_CltHitFn56_RecyclerVine; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4237 = &MISSILE_CltHitFn57_BaalSpawnMonsters; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4238 = &MISSILE_CltHitFn60_Nihlithak; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4239 = &MISSILE_CreateRandomOffsetHit; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4240 = &MISSILE_CltHitFn31_IceBreak; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4241 = &MISSILE_CreateFootprint; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4242 = &MISSILE_CreateTowardObject; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4243 = &MISSILE_CltHitFn42_HfFragment1; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4244 = &MISSILE_CltHitFn43_HfFragment2; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4245 = &MISSILE_CreateCircularRing; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4246 = &MISSILE_CltHitFn37_RadamentHandOfGod; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4247 = &MISSILE_CltHitFn38_TaintedSunFlash; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4248 = &MISSILE_CltHitFn39_QueenDeathGlob; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4249 = &MISSILE_CltHitFn41_DurielDeathRock; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4250 = &MISSILE_CreateAtMonsterFacing; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4251 = &MISSILE_CreateRandomCardinal; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4252 = &MISSILE_CreateBaalLightningBolt; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4253 = &MISSILE_CreateDebrisWithCollision; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4254 = &MISSILE_CltDoFn66_WorldStoneShake; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4255 = &MISSILE_CltHitFn48_CatapultColdBall; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4256 = &MISSILE_CreateSteamVent; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4257 = &MISSILE_CltHitFn62_BaalTauntLightning; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4258 = &MISSILE_CltHitFn63_BaalTauntPoison; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4259 = &MISSILE_ClientFrameUpdate; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4260 = &MISSILE_ClientHitExplode; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4261 = &MISSILE_CltDoFn43_FollowOwner; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4262 = &MISSILE_CltDoFn01_BasicMissile; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4263 = &MISSILE_CltDoFn02_GroundSplat; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4264 = &MISSILE_CltDoFn03_TrailOnStep; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4265 = &MISSILE_CltDoFn04_PoisonCloud; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4266 = &MISSILE_CltDoFn05_FireWall; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4267 = &MISSILE_CltDoFn06_FireWallMaker; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4268 = &MISSILE_CltDoFn07_Homing; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4269 = &MISSILE_CltDoFn08_LightningTrail; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4270 = &MISSILE_CltDoFn09_MeteorCenter; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4271 = &MISSILE_CltDoFn10_MonBlizzCenter; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4272 = &MISSILE_CltDoFn11_DieAtAnimEnd; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4273 = &MISSILE_CltDoFn12_ScreenShake; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4274 = &MISSILE_CltDoFn67_Unused; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4275 = &MISSILE_CltDoFn13_Blizzard; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4276 = &MISSILE_CltDoFn14_Unused; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4277 = &MISSILE_CltDoFn15_FingerMageSpider; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4278 = &MISSILE_CltDoFn16_DiabWallMaker; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4279 = &MISSILE_CltDoFn17_CurseCenter; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4280 = &MISSILE_CltDoFn18_BoneSpear; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4281 = &MISSILE_CltDoFn19_FrozenOrb; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4282 = &MISSILE_CltDoFn20_FrozenOrbNova; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4283 = &MISSILE_CltDoFn21_BrDeathControl; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4284 = &MISSILE_CltDoFn22_BrDeathLightningBolt; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4285 = &MISSILE_CltDoFn23_DenOfEvilLight; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4286 = &MISSILE_CltDoFn24_CairnStones; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4287 = &MISSILE_CltDoFn25_Mist; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4288 = &MISSILE_CltDoFn26_MephistoDeathControl; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4289 = &MISSILE_CltDoFn27_BossFireWallMaker; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4290 = &MISSILE_CltDoFn28_MephistoDoNotDraw; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4291 = &MISSILE_CltDoFn29_AndyControl; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4292 = &MISSILE_CltDoFn30_TowerChestSpawner; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4293 = &MISSILE_CltDoFn44_Distraction; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4294 = &MISSILE_CltDoFn45_DistractionFog; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4295 = &MISSILE_CltDoFn46_LightningTrailingJavelin; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4296 = &MISSILE_CltDoFn68_SucFireball; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4297 = &MISSILE_CltDoFn47_MoltenBoulder; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4298 = &MISSILE_CltDoFn48_EruptionCenter; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4299 = &MISSILE_CltDoFn49_Vines; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4300 = &MISSILE_CltDoFn50_Volcano; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4301 = &MISSILE_CltDoFn51_RecyclerDelay; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4302 = &MISSILE_CltDoFn52_WakeMaker; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4303 = &MISSILE_CltDoFn53_TigerFury; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4304 = &MISSILE_CltDoFn56_BaalTauntControl; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4305 = &MISSILE_CltDoFn57_BladeShield; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4306 = &MISSILE_CltDoFn58_RoyalStrikeChaosIce; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4307 = &MISSILE_CltDoFn37_DiabloAppears; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4308 = &MISSILE_CltDoFn41_HfSpirit; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4309 = &MISSILE_CltDoFn40_HfFragment3; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4310 = &MISSILE_CltDoFn39_HfFragment; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4311 = &MISSILE_CltDoFn38_HfControl; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4312 = &MISSILE_CltDoFn42_IzualControl; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4313 = &MISSILE_CltDoFn31_HoradricStaff; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4314 = &MISSILE_CltDoFn32_RadamentDeath; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4315 = &MISSILE_CltDoFn33_TaintedSunControl; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4316 = &MISSILE_CltDoFn34_TaintedSunBall; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4317 = &MISSILE_CltDoFn35_QueenDeathCenter; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4318 = &MISSILE_CltDoFn36_DurielDeathControl; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4319 = &MISSILE_CltDoFn61_OverseerControl; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4320 = &MISSILE_CltDoFn62_NehlithakControl; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4321 = &MISSILE_CltDoFn63_NehlithakOrbit; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4322 = &MISSILE_CltDoFn64_BaalFxControl; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4323 = &MISSILE_CltDoFn65_BaalFxSpirit; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4324 = &MISSILE_CltDoFn59_WorldStoneChip; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4325 = &MISSILE_CltDoFn54_AnyaCenter; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4326 = &MISSILE_CltDoFn55_AncientDeathCenter; }
+namespace D2Client::UNIT::Missile { constexpr auto d2lua_ov_4327 = &MISSILE_CltDoFn60_Hurricane; }
 
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CheckLineOfSight", ::D2Client::UNIT::Missile::d2lua_ov_4154, "nnpnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_InitializeVisual", ::D2Client::UNIT::Missile::d2lua_ov_4155, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_GetSpeedByRemainingFrames", ::D2Client::UNIT::Missile::d2lua_ov_4156, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_GetPoisonNovaRadius", ::D2Client::UNIT::Missile::d2lua_ov_4157, "npn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn10_ProgOverlay", ::D2Client::UNIT::Missile::d2lua_ov_4158, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_SetupHoming", ::D2Client::UNIT::Missile::d2lua_ov_4159, "vww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_RetargetClosest", ::D2Client::UNIT::Missile::d2lua_ov_4160, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn13_Homing", ::D2Client::UNIT::Missile::d2lua_ov_4161, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn34_MephistoDoNotDraw", ::D2Client::UNIT::Missile::d2lua_ov_4162, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_SetPathFromTotalFrames_ForCatapultChargedBall", ::D2Client::UNIT::Missile::d2lua_ov_4163, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn46_CatapultChargedBall", ::D2Client::UNIT::Missile::d2lua_ov_4164, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn51_LightTrailJavelin", ::D2Client::UNIT::Missile::d2lua_ov_4165, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn61_WorldStoneShake", ::D2Client::UNIT::Missile::d2lua_ov_4166, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.LIGHTMAP_SetQualityLevel", ::D2Client::UNIT::Missile::d2lua_ov_4167, "vn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.LIGHTMAP_GetQualityLevel", ::D2Client::UNIT::Missile::d2lua_ov_4168, "n");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CanHitTarget", ::D2Client::UNIT::Missile::d2lua_ov_4169, "nwwpw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.Missiles_SrvDoFuncData_02", ::D2Client::UNIT::Missile::d2lua_ov_4170, "nwp");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.Missiles_SrvDoFuncData_01", ::D2Client::UNIT::Missile::d2lua_ov_4171, "nwp");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.Missiles_SrvDoFuncData_03", ::D2Client::UNIT::Missile::d2lua_ov_4172, "nwp");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.Missiles_SrvDoFuncData_07", ::D2Client::UNIT::Missile::d2lua_ov_4173, "nwp");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_InitMissileUnit", ::D2Client::UNIT::Missile::d2lua_ov_4174, "vwpnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_FreeClientMissile", ::D2Client::UNIT::Missile::d2lua_ov_4175, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_UpdateLightFlicker", ::D2Client::UNIT::Missile::d2lua_ov_4176, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn40_HealingBolt", ::D2Client::UNIT::Missile::d2lua_ov_4177, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_UpdateHfSpiritSpeed", ::D2Client::UNIT::Missile::d2lua_ov_4178, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_GetSpeedTier", ::D2Client::UNIT::Missile::d2lua_ov_4179, "nn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CheckAndDecrementPierce", ::D2Client::UNIT::Missile::d2lua_ov_4180, "nw");
-D2LUA_OV_CHECK("D2Client.MISSILES_StatExpireCallback_ClearState", ::D2Client::d2lua_ov_4181, "vwnp");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_RemoveClientSide", ::D2Client::UNIT::Missile::d2lua_ov_4182, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CalculatePierceCount", ::D2Client::UNIT::Missile::d2lua_ov_4183, "vww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MakeMissile", ::D2Client::UNIT::Missile::d2lua_ov_4184, "wp");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.CastAttack", ::D2Client::UNIT::Missile::d2lua_ov_4185, "wwnnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MakeMissileAtXY", ::D2Client::UNIT::Missile::d2lua_ov_4186, "wwnnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateFromUnitWithOffset", ::D2Client::UNIT::Missile::d2lua_ov_4187, "wwnnnnnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateAtOwnerCoords", ::D2Client::UNIT::Missile::d2lua_ov_4188, "wwnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_SpawnAreaOfEffect", ::D2Client::UNIT::Missile::d2lua_ov_4189, "vwpnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateTrailMissile", ::D2Client::UNIT::Missile::d2lua_ov_4190, "vwnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_SpawnRandomScatter", ::D2Client::UNIT::Missile::d2lua_ov_4191, "vwnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreatePeriodicTrail", ::D2Client::UNIT::Missile::d2lua_ov_4192, "wwnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_SetupFallingZPos", ::D2Client::UNIT::Missile::d2lua_ov_4193, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_SetupDescentAnim", ::D2Client::UNIT::Missile::d2lua_ov_4194, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateRandomOffset", ::D2Client::UNIT::Missile::d2lua_ov_4195, "wwnnw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateMultiShatter", ::D2Client::UNIT::Missile::d2lua_ov_4196, "vwwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateSubWithSound", ::D2Client::UNIT::Missile::d2lua_ov_4197, "vwwnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateRandomSubInRadius", ::D2Client::UNIT::Missile::d2lua_ov_4198, "vwwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreatePeriodicAreaSub", ::D2Client::UNIT::Missile::d2lua_ov_4199, "vwwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateDirectionalSub", ::D2Client::UNIT::Missile::d2lua_ov_4200, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_SpawnMissilesInArea", ::D2Client::UNIT::Missile::d2lua_ov_4201, "vwnnnnnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreatePatternAtUnitPos", ::D2Client::UNIT::Missile::d2lua_ov_4202, "vwnnnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateRadialBurst", ::D2Client::UNIT::Missile::d2lua_ov_4203, "vwnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn64_Unused", ::D2Client::UNIT::Missile::d2lua_ov_4204, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn01_FireExplosion", ::D2Client::UNIT::Missile::d2lua_ov_4205, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn02_GasCloud", ::D2Client::UNIT::Missile::d2lua_ov_4206, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn03_PotionExplode", ::D2Client::UNIT::Missile::d2lua_ov_4207, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn09_HolyBolt", ::D2Client::UNIT::Missile::d2lua_ov_4208, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn12_ImmolationArrow", ::D2Client::UNIT::Missile::d2lua_ov_4209, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn14_IceShatter", ::D2Client::UNIT::Missile::d2lua_ov_4210, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn16_ChainLightning", ::D2Client::UNIT::Missile::d2lua_ov_4211, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn18_MeteorCenter", ::D2Client::UNIT::Missile::d2lua_ov_4212, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn19_RandomSubMissile", ::D2Client::UNIT::Missile::d2lua_ov_4213, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn24_BoneSpear", ::D2Client::UNIT::Missile::d2lua_ov_4214, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_SkillFuncCreateAtTarget", ::D2Client::UNIT::Missile::d2lua_ov_4215, "npw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn25_LightningFury", ::D2Client::UNIT::Missile::d2lua_ov_4216, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_SkillFuncCreateAtTargetB", ::D2Client::UNIT::Missile::d2lua_ov_4217, "npw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn26_FistOfHeavensDelay", ::D2Client::UNIT::Missile::d2lua_ov_4218, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_Create8DirectionalClient", ::D2Client::UNIT::Missile::d2lua_ov_4219, "nwwnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn28_PantherPotGreen", ::D2Client::UNIT::Missile::d2lua_ov_4220, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn29_GrimWard", ::D2Client::UNIT::Missile::d2lua_ov_4221, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn30_FrozenOrb", ::D2Client::UNIT::Missile::d2lua_ov_4222, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn04_Unused", ::D2Client::UNIT::Missile::d2lua_ov_4223, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn32_FireHead", ::D2Client::UNIT::Missile::d2lua_ov_4224, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn33_MephistoFlyingRocks", ::D2Client::UNIT::Missile::d2lua_ov_4225, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn36_HellMeteorDown", ::D2Client::UNIT::Missile::d2lua_ov_4226, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn44_InAirLanding", ::D2Client::UNIT::Missile::d2lua_ov_4227, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn47_CatapultSpikeBall", ::D2Client::UNIT::Missile::d2lua_ov_4228, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateFlyingRockDebris", ::D2Client::UNIT::Missile::d2lua_ov_4229, "vwnnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn50_CatapultMeteorBall", ::D2Client::UNIT::Missile::d2lua_ov_4230, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn52_MoltenBoulder", ::D2Client::UNIT::Missile::d2lua_ov_4231, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn53_MoltenBoulderEmerge", ::D2Client::UNIT::Missile::d2lua_ov_4232, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn54_VinesTrail", ::D2Client::UNIT::Missile::d2lua_ov_4233, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn55_FallingRock", ::D2Client::UNIT::Missile::d2lua_ov_4234, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn56_RecyclerVine", ::D2Client::UNIT::Missile::d2lua_ov_4235, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn57_BaalSpawnMonsters", ::D2Client::UNIT::Missile::d2lua_ov_4236, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn60_Nihlithak", ::D2Client::UNIT::Missile::d2lua_ov_4237, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateRandomOffsetHit", ::D2Client::UNIT::Missile::d2lua_ov_4238, "vnnw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn31_IceBreak", ::D2Client::UNIT::Missile::d2lua_ov_4239, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateFootprint", ::D2Client::UNIT::Missile::d2lua_ov_4240, "wwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateTowardObject", ::D2Client::UNIT::Missile::d2lua_ov_4241, "vnww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn42_HfFragment1", ::D2Client::UNIT::Missile::d2lua_ov_4242, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn43_HfFragment2", ::D2Client::UNIT::Missile::d2lua_ov_4243, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateCircularRing", ::D2Client::UNIT::Missile::d2lua_ov_4244, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn37_RadamentHandOfGod", ::D2Client::UNIT::Missile::d2lua_ov_4245, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn38_TaintedSunFlash", ::D2Client::UNIT::Missile::d2lua_ov_4246, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn39_QueenDeathGlob", ::D2Client::UNIT::Missile::d2lua_ov_4247, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn41_DurielDeathRock", ::D2Client::UNIT::Missile::d2lua_ov_4248, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateAtMonsterFacing", ::D2Client::UNIT::Missile::d2lua_ov_4249, "vwnw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateRandomCardinal", ::D2Client::UNIT::Missile::d2lua_ov_4250, "vww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateBaalLightningBolt", ::D2Client::UNIT::Missile::d2lua_ov_4251, "vww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateDebrisWithCollision", ::D2Client::UNIT::Missile::d2lua_ov_4252, "vnwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn66_WorldStoneShake", ::D2Client::UNIT::Missile::d2lua_ov_4253, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn48_CatapultColdBall", ::D2Client::UNIT::Missile::d2lua_ov_4254, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateSteamVent", ::D2Client::UNIT::Missile::d2lua_ov_4255, "vwnnw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn62_BaalTauntLightning", ::D2Client::UNIT::Missile::d2lua_ov_4256, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn63_BaalTauntPoison", ::D2Client::UNIT::Missile::d2lua_ov_4257, "nww");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_ClientFrameUpdate", ::D2Client::UNIT::Missile::d2lua_ov_4258, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_ClientHitExplode", ::D2Client::UNIT::Missile::d2lua_ov_4259, "wwwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn43_FollowOwner", ::D2Client::UNIT::Missile::d2lua_ov_4260, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn01_BasicMissile", ::D2Client::UNIT::Missile::d2lua_ov_4261, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn02_GroundSplat", ::D2Client::UNIT::Missile::d2lua_ov_4262, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn03_TrailOnStep", ::D2Client::UNIT::Missile::d2lua_ov_4263, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn04_PoisonCloud", ::D2Client::UNIT::Missile::d2lua_ov_4264, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn05_FireWall", ::D2Client::UNIT::Missile::d2lua_ov_4265, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn06_FireWallMaker", ::D2Client::UNIT::Missile::d2lua_ov_4266, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn07_Homing", ::D2Client::UNIT::Missile::d2lua_ov_4267, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn08_LightningTrail", ::D2Client::UNIT::Missile::d2lua_ov_4268, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn09_MeteorCenter", ::D2Client::UNIT::Missile::d2lua_ov_4269, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn10_MonBlizzCenter", ::D2Client::UNIT::Missile::d2lua_ov_4270, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn11_DieAtAnimEnd", ::D2Client::UNIT::Missile::d2lua_ov_4271, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn12_ScreenShake", ::D2Client::UNIT::Missile::d2lua_ov_4272, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn67_Unused", ::D2Client::UNIT::Missile::d2lua_ov_4273, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn13_Blizzard", ::D2Client::UNIT::Missile::d2lua_ov_4274, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn14_Unused", ::D2Client::UNIT::Missile::d2lua_ov_4275, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn15_FingerMageSpider", ::D2Client::UNIT::Missile::d2lua_ov_4276, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn16_DiabWallMaker", ::D2Client::UNIT::Missile::d2lua_ov_4277, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn17_CurseCenter", ::D2Client::UNIT::Missile::d2lua_ov_4278, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn18_BoneSpear", ::D2Client::UNIT::Missile::d2lua_ov_4279, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn19_FrozenOrb", ::D2Client::UNIT::Missile::d2lua_ov_4280, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn20_FrozenOrbNova", ::D2Client::UNIT::Missile::d2lua_ov_4281, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn21_BrDeathControl", ::D2Client::UNIT::Missile::d2lua_ov_4282, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn22_BrDeathLightningBolt", ::D2Client::UNIT::Missile::d2lua_ov_4283, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn23_DenOfEvilLight", ::D2Client::UNIT::Missile::d2lua_ov_4284, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn24_CairnStones", ::D2Client::UNIT::Missile::d2lua_ov_4285, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn25_Mist", ::D2Client::UNIT::Missile::d2lua_ov_4286, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn26_MephistoDeathControl", ::D2Client::UNIT::Missile::d2lua_ov_4287, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn27_BossFireWallMaker", ::D2Client::UNIT::Missile::d2lua_ov_4288, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn28_MephistoDoNotDraw", ::D2Client::UNIT::Missile::d2lua_ov_4289, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn29_AndyControl", ::D2Client::UNIT::Missile::d2lua_ov_4290, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn30_TowerChestSpawner", ::D2Client::UNIT::Missile::d2lua_ov_4291, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn44_Distraction", ::D2Client::UNIT::Missile::d2lua_ov_4292, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn45_DistractionFog", ::D2Client::UNIT::Missile::d2lua_ov_4293, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn46_LightningTrailingJavelin", ::D2Client::UNIT::Missile::d2lua_ov_4294, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn68_SucFireball", ::D2Client::UNIT::Missile::d2lua_ov_4295, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn47_MoltenBoulder", ::D2Client::UNIT::Missile::d2lua_ov_4296, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn48_EruptionCenter", ::D2Client::UNIT::Missile::d2lua_ov_4297, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn49_Vines", ::D2Client::UNIT::Missile::d2lua_ov_4298, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn50_Volcano", ::D2Client::UNIT::Missile::d2lua_ov_4299, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn51_RecyclerDelay", ::D2Client::UNIT::Missile::d2lua_ov_4300, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn52_WakeMaker", ::D2Client::UNIT::Missile::d2lua_ov_4301, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn53_TigerFury", ::D2Client::UNIT::Missile::d2lua_ov_4302, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn56_BaalTauntControl", ::D2Client::UNIT::Missile::d2lua_ov_4303, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn57_BladeShield", ::D2Client::UNIT::Missile::d2lua_ov_4304, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn58_RoyalStrikeChaosIce", ::D2Client::UNIT::Missile::d2lua_ov_4305, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn37_DiabloAppears", ::D2Client::UNIT::Missile::d2lua_ov_4306, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn41_HfSpirit", ::D2Client::UNIT::Missile::d2lua_ov_4307, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn40_HfFragment3", ::D2Client::UNIT::Missile::d2lua_ov_4308, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn39_HfFragment", ::D2Client::UNIT::Missile::d2lua_ov_4309, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn38_HfControl", ::D2Client::UNIT::Missile::d2lua_ov_4310, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn42_IzualControl", ::D2Client::UNIT::Missile::d2lua_ov_4311, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn31_HoradricStaff", ::D2Client::UNIT::Missile::d2lua_ov_4312, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn32_RadamentDeath", ::D2Client::UNIT::Missile::d2lua_ov_4313, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn33_TaintedSunControl", ::D2Client::UNIT::Missile::d2lua_ov_4314, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn34_TaintedSunBall", ::D2Client::UNIT::Missile::d2lua_ov_4315, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn35_QueenDeathCenter", ::D2Client::UNIT::Missile::d2lua_ov_4316, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn36_DurielDeathControl", ::D2Client::UNIT::Missile::d2lua_ov_4317, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn61_OverseerControl", ::D2Client::UNIT::Missile::d2lua_ov_4318, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn62_NehlithakControl", ::D2Client::UNIT::Missile::d2lua_ov_4319, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn63_NehlithakOrbit", ::D2Client::UNIT::Missile::d2lua_ov_4320, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn64_BaalFxControl", ::D2Client::UNIT::Missile::d2lua_ov_4321, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn65_BaalFxSpirit", ::D2Client::UNIT::Missile::d2lua_ov_4322, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn59_WorldStoneChip", ::D2Client::UNIT::Missile::d2lua_ov_4323, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn54_AnyaCenter", ::D2Client::UNIT::Missile::d2lua_ov_4324, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn55_AncientDeathCenter", ::D2Client::UNIT::Missile::d2lua_ov_4325, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn60_Hurricane", ::D2Client::UNIT::Missile::d2lua_ov_4326, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CheckLineOfSight", ::D2Client::UNIT::Missile::d2lua_ov_4155, "nnpnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_InitializeVisual", ::D2Client::UNIT::Missile::d2lua_ov_4156, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_GetSpeedByRemainingFrames", ::D2Client::UNIT::Missile::d2lua_ov_4157, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_GetPoisonNovaRadius", ::D2Client::UNIT::Missile::d2lua_ov_4158, "npn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn10_ProgOverlay", ::D2Client::UNIT::Missile::d2lua_ov_4159, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_SetupHoming", ::D2Client::UNIT::Missile::d2lua_ov_4160, "vww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_RetargetClosest", ::D2Client::UNIT::Missile::d2lua_ov_4161, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn13_Homing", ::D2Client::UNIT::Missile::d2lua_ov_4162, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn34_MephistoDoNotDraw", ::D2Client::UNIT::Missile::d2lua_ov_4163, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_SetPathFromTotalFrames_ForCatapultChargedBall", ::D2Client::UNIT::Missile::d2lua_ov_4164, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn46_CatapultChargedBall", ::D2Client::UNIT::Missile::d2lua_ov_4165, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn51_LightTrailJavelin", ::D2Client::UNIT::Missile::d2lua_ov_4166, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn61_WorldStoneShake", ::D2Client::UNIT::Missile::d2lua_ov_4167, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.LIGHTMAP_SetQualityLevel", ::D2Client::UNIT::Missile::d2lua_ov_4168, "vn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.LIGHTMAP_GetQualityLevel", ::D2Client::UNIT::Missile::d2lua_ov_4169, "n");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CanHitTarget", ::D2Client::UNIT::Missile::d2lua_ov_4170, "nwwpw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.Missiles_SrvDoFuncData_02", ::D2Client::UNIT::Missile::d2lua_ov_4171, "nwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.Missiles_SrvDoFuncData_01", ::D2Client::UNIT::Missile::d2lua_ov_4172, "nwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.Missiles_SrvDoFuncData_03", ::D2Client::UNIT::Missile::d2lua_ov_4173, "nwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.Missiles_SrvDoFuncData_07", ::D2Client::UNIT::Missile::d2lua_ov_4174, "nwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_InitMissileUnit", ::D2Client::UNIT::Missile::d2lua_ov_4175, "vwpnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_FreeClientMissile", ::D2Client::UNIT::Missile::d2lua_ov_4176, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_UpdateLightFlicker", ::D2Client::UNIT::Missile::d2lua_ov_4177, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn40_HealingBolt", ::D2Client::UNIT::Missile::d2lua_ov_4178, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_UpdateHfSpiritSpeed", ::D2Client::UNIT::Missile::d2lua_ov_4179, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_GetSpeedTier", ::D2Client::UNIT::Missile::d2lua_ov_4180, "nn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CheckAndDecrementPierce", ::D2Client::UNIT::Missile::d2lua_ov_4181, "nw");
+D2LUA_OV_CHECK("D2Client.MISSILES_StatExpireCallback_ClearState", ::D2Client::d2lua_ov_4182, "vwnp");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_RemoveClientSide", ::D2Client::UNIT::Missile::d2lua_ov_4183, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CalculatePierceCount", ::D2Client::UNIT::Missile::d2lua_ov_4184, "vww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MakeMissile", ::D2Client::UNIT::Missile::d2lua_ov_4185, "wp");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.CastAttack", ::D2Client::UNIT::Missile::d2lua_ov_4186, "wwnnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MakeMissileAtXY", ::D2Client::UNIT::Missile::d2lua_ov_4187, "wwnnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateFromUnitWithOffset", ::D2Client::UNIT::Missile::d2lua_ov_4188, "wwnnnnnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateAtOwnerCoords", ::D2Client::UNIT::Missile::d2lua_ov_4189, "wwnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_SpawnAreaOfEffect", ::D2Client::UNIT::Missile::d2lua_ov_4190, "vwpnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateTrailMissile", ::D2Client::UNIT::Missile::d2lua_ov_4191, "vwnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_SpawnRandomScatter", ::D2Client::UNIT::Missile::d2lua_ov_4192, "vwnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreatePeriodicTrail", ::D2Client::UNIT::Missile::d2lua_ov_4193, "wwnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_SetupFallingZPos", ::D2Client::UNIT::Missile::d2lua_ov_4194, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_SetupDescentAnim", ::D2Client::UNIT::Missile::d2lua_ov_4195, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateRandomOffset", ::D2Client::UNIT::Missile::d2lua_ov_4196, "wwnnw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateMultiShatter", ::D2Client::UNIT::Missile::d2lua_ov_4197, "vwwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateSubWithSound", ::D2Client::UNIT::Missile::d2lua_ov_4198, "vwwnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateRandomSubInRadius", ::D2Client::UNIT::Missile::d2lua_ov_4199, "vwwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreatePeriodicAreaSub", ::D2Client::UNIT::Missile::d2lua_ov_4200, "vwwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateDirectionalSub", ::D2Client::UNIT::Missile::d2lua_ov_4201, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_SpawnMissilesInArea", ::D2Client::UNIT::Missile::d2lua_ov_4202, "vwnnnnnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreatePatternAtUnitPos", ::D2Client::UNIT::Missile::d2lua_ov_4203, "vwnnnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateRadialBurst", ::D2Client::UNIT::Missile::d2lua_ov_4204, "vwnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn64_Unused", ::D2Client::UNIT::Missile::d2lua_ov_4205, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn01_FireExplosion", ::D2Client::UNIT::Missile::d2lua_ov_4206, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn02_GasCloud", ::D2Client::UNIT::Missile::d2lua_ov_4207, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn03_PotionExplode", ::D2Client::UNIT::Missile::d2lua_ov_4208, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn09_HolyBolt", ::D2Client::UNIT::Missile::d2lua_ov_4209, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn12_ImmolationArrow", ::D2Client::UNIT::Missile::d2lua_ov_4210, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn14_IceShatter", ::D2Client::UNIT::Missile::d2lua_ov_4211, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn16_ChainLightning", ::D2Client::UNIT::Missile::d2lua_ov_4212, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn18_MeteorCenter", ::D2Client::UNIT::Missile::d2lua_ov_4213, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn19_RandomSubMissile", ::D2Client::UNIT::Missile::d2lua_ov_4214, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn24_BoneSpear", ::D2Client::UNIT::Missile::d2lua_ov_4215, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_SkillFuncCreateAtTarget", ::D2Client::UNIT::Missile::d2lua_ov_4216, "npw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn25_LightningFury", ::D2Client::UNIT::Missile::d2lua_ov_4217, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_SkillFuncCreateAtTargetB", ::D2Client::UNIT::Missile::d2lua_ov_4218, "npw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn26_FistOfHeavensDelay", ::D2Client::UNIT::Missile::d2lua_ov_4219, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_Create8DirectionalClient", ::D2Client::UNIT::Missile::d2lua_ov_4220, "nwwnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn28_PantherPotGreen", ::D2Client::UNIT::Missile::d2lua_ov_4221, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn29_GrimWard", ::D2Client::UNIT::Missile::d2lua_ov_4222, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn30_FrozenOrb", ::D2Client::UNIT::Missile::d2lua_ov_4223, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn04_Unused", ::D2Client::UNIT::Missile::d2lua_ov_4224, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn32_FireHead", ::D2Client::UNIT::Missile::d2lua_ov_4225, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn33_MephistoFlyingRocks", ::D2Client::UNIT::Missile::d2lua_ov_4226, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn36_HellMeteorDown", ::D2Client::UNIT::Missile::d2lua_ov_4227, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn44_InAirLanding", ::D2Client::UNIT::Missile::d2lua_ov_4228, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn47_CatapultSpikeBall", ::D2Client::UNIT::Missile::d2lua_ov_4229, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateFlyingRockDebris", ::D2Client::UNIT::Missile::d2lua_ov_4230, "vwnnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn50_CatapultMeteorBall", ::D2Client::UNIT::Missile::d2lua_ov_4231, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn52_MoltenBoulder", ::D2Client::UNIT::Missile::d2lua_ov_4232, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn53_MoltenBoulderEmerge", ::D2Client::UNIT::Missile::d2lua_ov_4233, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn54_VinesTrail", ::D2Client::UNIT::Missile::d2lua_ov_4234, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn55_FallingRock", ::D2Client::UNIT::Missile::d2lua_ov_4235, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn56_RecyclerVine", ::D2Client::UNIT::Missile::d2lua_ov_4236, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn57_BaalSpawnMonsters", ::D2Client::UNIT::Missile::d2lua_ov_4237, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn60_Nihlithak", ::D2Client::UNIT::Missile::d2lua_ov_4238, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateRandomOffsetHit", ::D2Client::UNIT::Missile::d2lua_ov_4239, "vnnw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn31_IceBreak", ::D2Client::UNIT::Missile::d2lua_ov_4240, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateFootprint", ::D2Client::UNIT::Missile::d2lua_ov_4241, "wwn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateTowardObject", ::D2Client::UNIT::Missile::d2lua_ov_4242, "vnww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn42_HfFragment1", ::D2Client::UNIT::Missile::d2lua_ov_4243, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn43_HfFragment2", ::D2Client::UNIT::Missile::d2lua_ov_4244, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateCircularRing", ::D2Client::UNIT::Missile::d2lua_ov_4245, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn37_RadamentHandOfGod", ::D2Client::UNIT::Missile::d2lua_ov_4246, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn38_TaintedSunFlash", ::D2Client::UNIT::Missile::d2lua_ov_4247, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn39_QueenDeathGlob", ::D2Client::UNIT::Missile::d2lua_ov_4248, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn41_DurielDeathRock", ::D2Client::UNIT::Missile::d2lua_ov_4249, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateAtMonsterFacing", ::D2Client::UNIT::Missile::d2lua_ov_4250, "vwnw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateRandomCardinal", ::D2Client::UNIT::Missile::d2lua_ov_4251, "vww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateBaalLightningBolt", ::D2Client::UNIT::Missile::d2lua_ov_4252, "vww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateDebrisWithCollision", ::D2Client::UNIT::Missile::d2lua_ov_4253, "vnwn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn66_WorldStoneShake", ::D2Client::UNIT::Missile::d2lua_ov_4254, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn48_CatapultColdBall", ::D2Client::UNIT::Missile::d2lua_ov_4255, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CreateSteamVent", ::D2Client::UNIT::Missile::d2lua_ov_4256, "vwnnw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn62_BaalTauntLightning", ::D2Client::UNIT::Missile::d2lua_ov_4257, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltHitFn63_BaalTauntPoison", ::D2Client::UNIT::Missile::d2lua_ov_4258, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_ClientFrameUpdate", ::D2Client::UNIT::Missile::d2lua_ov_4259, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_ClientHitExplode", ::D2Client::UNIT::Missile::d2lua_ov_4260, "wwwn");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn43_FollowOwner", ::D2Client::UNIT::Missile::d2lua_ov_4261, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn01_BasicMissile", ::D2Client::UNIT::Missile::d2lua_ov_4262, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn02_GroundSplat", ::D2Client::UNIT::Missile::d2lua_ov_4263, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn03_TrailOnStep", ::D2Client::UNIT::Missile::d2lua_ov_4264, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn04_PoisonCloud", ::D2Client::UNIT::Missile::d2lua_ov_4265, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn05_FireWall", ::D2Client::UNIT::Missile::d2lua_ov_4266, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn06_FireWallMaker", ::D2Client::UNIT::Missile::d2lua_ov_4267, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn07_Homing", ::D2Client::UNIT::Missile::d2lua_ov_4268, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn08_LightningTrail", ::D2Client::UNIT::Missile::d2lua_ov_4269, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn09_MeteorCenter", ::D2Client::UNIT::Missile::d2lua_ov_4270, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn10_MonBlizzCenter", ::D2Client::UNIT::Missile::d2lua_ov_4271, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn11_DieAtAnimEnd", ::D2Client::UNIT::Missile::d2lua_ov_4272, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn12_ScreenShake", ::D2Client::UNIT::Missile::d2lua_ov_4273, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn67_Unused", ::D2Client::UNIT::Missile::d2lua_ov_4274, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn13_Blizzard", ::D2Client::UNIT::Missile::d2lua_ov_4275, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn14_Unused", ::D2Client::UNIT::Missile::d2lua_ov_4276, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn15_FingerMageSpider", ::D2Client::UNIT::Missile::d2lua_ov_4277, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn16_DiabWallMaker", ::D2Client::UNIT::Missile::d2lua_ov_4278, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn17_CurseCenter", ::D2Client::UNIT::Missile::d2lua_ov_4279, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn18_BoneSpear", ::D2Client::UNIT::Missile::d2lua_ov_4280, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn19_FrozenOrb", ::D2Client::UNIT::Missile::d2lua_ov_4281, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn20_FrozenOrbNova", ::D2Client::UNIT::Missile::d2lua_ov_4282, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn21_BrDeathControl", ::D2Client::UNIT::Missile::d2lua_ov_4283, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn22_BrDeathLightningBolt", ::D2Client::UNIT::Missile::d2lua_ov_4284, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn23_DenOfEvilLight", ::D2Client::UNIT::Missile::d2lua_ov_4285, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn24_CairnStones", ::D2Client::UNIT::Missile::d2lua_ov_4286, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn25_Mist", ::D2Client::UNIT::Missile::d2lua_ov_4287, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn26_MephistoDeathControl", ::D2Client::UNIT::Missile::d2lua_ov_4288, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn27_BossFireWallMaker", ::D2Client::UNIT::Missile::d2lua_ov_4289, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn28_MephistoDoNotDraw", ::D2Client::UNIT::Missile::d2lua_ov_4290, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn29_AndyControl", ::D2Client::UNIT::Missile::d2lua_ov_4291, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn30_TowerChestSpawner", ::D2Client::UNIT::Missile::d2lua_ov_4292, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn44_Distraction", ::D2Client::UNIT::Missile::d2lua_ov_4293, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn45_DistractionFog", ::D2Client::UNIT::Missile::d2lua_ov_4294, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn46_LightningTrailingJavelin", ::D2Client::UNIT::Missile::d2lua_ov_4295, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn68_SucFireball", ::D2Client::UNIT::Missile::d2lua_ov_4296, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn47_MoltenBoulder", ::D2Client::UNIT::Missile::d2lua_ov_4297, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn48_EruptionCenter", ::D2Client::UNIT::Missile::d2lua_ov_4298, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn49_Vines", ::D2Client::UNIT::Missile::d2lua_ov_4299, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn50_Volcano", ::D2Client::UNIT::Missile::d2lua_ov_4300, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn51_RecyclerDelay", ::D2Client::UNIT::Missile::d2lua_ov_4301, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn52_WakeMaker", ::D2Client::UNIT::Missile::d2lua_ov_4302, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn53_TigerFury", ::D2Client::UNIT::Missile::d2lua_ov_4303, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn56_BaalTauntControl", ::D2Client::UNIT::Missile::d2lua_ov_4304, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn57_BladeShield", ::D2Client::UNIT::Missile::d2lua_ov_4305, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn58_RoyalStrikeChaosIce", ::D2Client::UNIT::Missile::d2lua_ov_4306, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn37_DiabloAppears", ::D2Client::UNIT::Missile::d2lua_ov_4307, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn41_HfSpirit", ::D2Client::UNIT::Missile::d2lua_ov_4308, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn40_HfFragment3", ::D2Client::UNIT::Missile::d2lua_ov_4309, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn39_HfFragment", ::D2Client::UNIT::Missile::d2lua_ov_4310, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn38_HfControl", ::D2Client::UNIT::Missile::d2lua_ov_4311, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn42_IzualControl", ::D2Client::UNIT::Missile::d2lua_ov_4312, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn31_HoradricStaff", ::D2Client::UNIT::Missile::d2lua_ov_4313, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn32_RadamentDeath", ::D2Client::UNIT::Missile::d2lua_ov_4314, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn33_TaintedSunControl", ::D2Client::UNIT::Missile::d2lua_ov_4315, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn34_TaintedSunBall", ::D2Client::UNIT::Missile::d2lua_ov_4316, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn35_QueenDeathCenter", ::D2Client::UNIT::Missile::d2lua_ov_4317, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn36_DurielDeathControl", ::D2Client::UNIT::Missile::d2lua_ov_4318, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn61_OverseerControl", ::D2Client::UNIT::Missile::d2lua_ov_4319, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn62_NehlithakControl", ::D2Client::UNIT::Missile::d2lua_ov_4320, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn63_NehlithakOrbit", ::D2Client::UNIT::Missile::d2lua_ov_4321, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn64_BaalFxControl", ::D2Client::UNIT::Missile::d2lua_ov_4322, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn65_BaalFxSpirit", ::D2Client::UNIT::Missile::d2lua_ov_4323, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn59_WorldStoneChip", ::D2Client::UNIT::Missile::d2lua_ov_4324, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn54_AnyaCenter", ::D2Client::UNIT::Missile::d2lua_ov_4325, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn55_AncientDeathCenter", ::D2Client::UNIT::Missile::d2lua_ov_4326, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.Missile.MISSILE_CltDoFn60_Hurricane", ::D2Client::UNIT::Missile::d2lua_ov_4327, "vw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4154, "D2Client.UNIT.Missile.MISSILE_CheckLineOfSight", ::D2Client::UNIT::Missile::d2lua_ov_4154, 4, "nnpnnnn", "D2RoomStrc"),
-    D2LUA_OV(4155, "D2Client.UNIT.Missile.MISSILE_InitializeVisual", ::D2Client::UNIT::Missile::d2lua_ov_4155, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4156, "D2Client.UNIT.Missile.MISSILE_GetSpeedByRemainingFrames", ::D2Client::UNIT::Missile::d2lua_ov_4156, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4157, "D2Client.UNIT.Missile.MISSILE_GetPoisonNovaRadius", ::D2Client::UNIT::Missile::d2lua_ov_4157, 4, "npn", "D2MissilesTxt"),
-    D2LUA_OV(4158, "D2Client.UNIT.Missile.MISSILE_CltHitFn10_ProgOverlay", ::D2Client::UNIT::Missile::d2lua_ov_4158, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4159, "D2Client.UNIT.Missile.MISSILE_SetupHoming", ::D2Client::UNIT::Missile::d2lua_ov_4159, 4, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4160, "D2Client.UNIT.Missile.MISSILE_RetargetClosest", ::D2Client::UNIT::Missile::d2lua_ov_4160, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4161, "D2Client.UNIT.Missile.MISSILE_CltHitFn13_Homing", ::D2Client::UNIT::Missile::d2lua_ov_4161, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4162, "D2Client.UNIT.Missile.MISSILE_CltHitFn34_MephistoDoNotDraw", ::D2Client::UNIT::Missile::d2lua_ov_4162, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4163, "D2Client.UNIT.Missile.MISSILE_SetPathFromTotalFrames_ForCatapultChargedBall", ::D2Client::UNIT::Missile::d2lua_ov_4163, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4164, "D2Client.UNIT.Missile.MISSILE_CltHitFn46_CatapultChargedBall", ::D2Client::UNIT::Missile::d2lua_ov_4164, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4165, "D2Client.UNIT.Missile.MISSILE_CltHitFn51_LightTrailJavelin", ::D2Client::UNIT::Missile::d2lua_ov_4165, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4166, "D2Client.UNIT.Missile.MISSILE_CltHitFn61_WorldStoneShake", ::D2Client::UNIT::Missile::d2lua_ov_4166, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4167, "D2Client.UNIT.Missile.LIGHTMAP_SetQualityLevel", ::D2Client::UNIT::Missile::d2lua_ov_4167, 4, "vn", ""),
-    D2LUA_OV(4168, "D2Client.UNIT.Missile.LIGHTMAP_GetQualityLevel", ::D2Client::UNIT::Missile::d2lua_ov_4168, 4, "n", ""),
-    D2LUA_OV(4169, "D2Client.UNIT.Missile.MISSILE_CanHitTarget", ::D2Client::UNIT::Missile::d2lua_ov_4169, 4, "nwwpw", "D2UnitStrc|D2UnitStrc|D2MissilesTxt|D2UnitStrc"),
-    D2LUA_OV(4170, "D2Client.UNIT.Missile.Missiles_SrvDoFuncData_02", ::D2Client::UNIT::Missile::d2lua_ov_4170, 4, "nwp", "D2UnitStrc|D2MissileCltCollideCtxStrc"),
-    D2LUA_OV(4171, "D2Client.UNIT.Missile.Missiles_SrvDoFuncData_01", ::D2Client::UNIT::Missile::d2lua_ov_4171, 4, "nwp", "D2UnitStrc|D2MissileCltCollideCtxStrc"),
-    D2LUA_OV(4172, "D2Client.UNIT.Missile.Missiles_SrvDoFuncData_03", ::D2Client::UNIT::Missile::d2lua_ov_4172, 4, "nwp", "D2UnitStrc|D2MissileCltCollideCtxStrc"),
-    D2LUA_OV(4173, "D2Client.UNIT.Missile.Missiles_SrvDoFuncData_07", ::D2Client::UNIT::Missile::d2lua_ov_4173, 4, "nwp", "D2UnitStrc|D2MissileCltCollideCtxStrc"),
-    D2LUA_OV(4174, "D2Client.UNIT.Missile.MISSILE_InitMissileUnit", ::D2Client::UNIT::Missile::d2lua_ov_4174, 4, "vwpnnn", "D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(4175, "D2Client.UNIT.Missile.MISSILE_FreeClientMissile", ::D2Client::UNIT::Missile::d2lua_ov_4175, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4176, "D2Client.UNIT.Missile.MISSILE_UpdateLightFlicker", ::D2Client::UNIT::Missile::d2lua_ov_4176, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4177, "D2Client.UNIT.Missile.MISSILE_CltHitFn40_HealingBolt", ::D2Client::UNIT::Missile::d2lua_ov_4177, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4178, "D2Client.UNIT.Missile.MISSILE_UpdateHfSpiritSpeed", ::D2Client::UNIT::Missile::d2lua_ov_4178, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4179, "D2Client.UNIT.Missile.MISSILE_GetSpeedTier", ::D2Client::UNIT::Missile::d2lua_ov_4179, 4, "nn", ""),
-    D2LUA_OV(4180, "D2Client.UNIT.Missile.MISSILE_CheckAndDecrementPierce", ::D2Client::UNIT::Missile::d2lua_ov_4180, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4181, "D2Client.MISSILES_StatExpireCallback_ClearState", ::D2Client::d2lua_ov_4181, 4, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(4182, "D2Client.UNIT.Missile.MISSILE_RemoveClientSide", ::D2Client::UNIT::Missile::d2lua_ov_4182, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4183, "D2Client.UNIT.Missile.MISSILE_CalculatePierceCount", ::D2Client::UNIT::Missile::d2lua_ov_4183, 4, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4184, "D2Client.UNIT.Missile.MakeMissile", ::D2Client::UNIT::Missile::d2lua_ov_4184, 4, "wp", "D2UnitStrc|D2SkillArgStrc"),
-    D2LUA_OV(4185, "D2Client.UNIT.Missile.CastAttack", ::D2Client::UNIT::Missile::d2lua_ov_4185, 4, "wwnnnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4186, "D2Client.UNIT.Missile.MakeMissileAtXY", ::D2Client::UNIT::Missile::d2lua_ov_4186, 4, "wwnnnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4187, "D2Client.UNIT.Missile.MISSILE_CreateFromUnitWithOffset", ::D2Client::UNIT::Missile::d2lua_ov_4187, 4, "wwnnnnnnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4188, "D2Client.UNIT.Missile.MISSILE_CreateAtOwnerCoords", ::D2Client::UNIT::Missile::d2lua_ov_4188, 4, "wwnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4189, "D2Client.UNIT.Missile.MISSILE_SpawnAreaOfEffect", ::D2Client::UNIT::Missile::d2lua_ov_4189, 4, "vwpnnnn", "D2UnitStrc|int32_t"),
-    D2LUA_OV(4190, "D2Client.UNIT.Missile.MISSILE_CreateTrailMissile", ::D2Client::UNIT::Missile::d2lua_ov_4190, 4, "vwnnn", "D2UnitStrc"),
-    D2LUA_OV(4191, "D2Client.UNIT.Missile.MISSILE_SpawnRandomScatter", ::D2Client::UNIT::Missile::d2lua_ov_4191, 4, "vwnnnn", "D2UnitStrc"),
-    D2LUA_OV(4192, "D2Client.UNIT.Missile.MISSILE_CreatePeriodicTrail", ::D2Client::UNIT::Missile::d2lua_ov_4192, 4, "wwnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4193, "D2Client.UNIT.Missile.MISSILE_SetupFallingZPos", ::D2Client::UNIT::Missile::d2lua_ov_4193, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4194, "D2Client.UNIT.Missile.MISSILE_SetupDescentAnim", ::D2Client::UNIT::Missile::d2lua_ov_4194, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4195, "D2Client.UNIT.Missile.MISSILE_CreateRandomOffset", ::D2Client::UNIT::Missile::d2lua_ov_4195, 4, "wwnnw", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4196, "D2Client.UNIT.Missile.MISSILE_CreateMultiShatter", ::D2Client::UNIT::Missile::d2lua_ov_4196, 4, "vwwnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4197, "D2Client.UNIT.Missile.MISSILE_CreateSubWithSound", ::D2Client::UNIT::Missile::d2lua_ov_4197, 4, "vwwnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4198, "D2Client.UNIT.Missile.MISSILE_CreateRandomSubInRadius", ::D2Client::UNIT::Missile::d2lua_ov_4198, 4, "vwwnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4199, "D2Client.UNIT.Missile.MISSILE_CreatePeriodicAreaSub", ::D2Client::UNIT::Missile::d2lua_ov_4199, 4, "vwwnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4200, "D2Client.UNIT.Missile.MISSILE_CreateDirectionalSub", ::D2Client::UNIT::Missile::d2lua_ov_4200, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4201, "D2Client.UNIT.Missile.MISSILE_SpawnMissilesInArea", ::D2Client::UNIT::Missile::d2lua_ov_4201, 4, "vwnnnnnnnn", "D2UnitStrc"),
-    D2LUA_OV(4202, "D2Client.UNIT.Missile.MISSILE_CreatePatternAtUnitPos", ::D2Client::UNIT::Missile::d2lua_ov_4202, 4, "vwnnnnnn", "D2UnitStrc"),
-    D2LUA_OV(4203, "D2Client.UNIT.Missile.MISSILE_CreateRadialBurst", ::D2Client::UNIT::Missile::d2lua_ov_4203, 4, "vwnnnn", "D2UnitStrc"),
-    D2LUA_OV(4204, "D2Client.UNIT.Missile.MISSILE_CltHitFn64_Unused", ::D2Client::UNIT::Missile::d2lua_ov_4204, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4205, "D2Client.UNIT.Missile.MISSILE_CltHitFn01_FireExplosion", ::D2Client::UNIT::Missile::d2lua_ov_4205, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4206, "D2Client.UNIT.Missile.MISSILE_CltHitFn02_GasCloud", ::D2Client::UNIT::Missile::d2lua_ov_4206, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4207, "D2Client.UNIT.Missile.MISSILE_CltHitFn03_PotionExplode", ::D2Client::UNIT::Missile::d2lua_ov_4207, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4208, "D2Client.UNIT.Missile.MISSILE_CltHitFn09_HolyBolt", ::D2Client::UNIT::Missile::d2lua_ov_4208, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4209, "D2Client.UNIT.Missile.MISSILE_CltHitFn12_ImmolationArrow", ::D2Client::UNIT::Missile::d2lua_ov_4209, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4210, "D2Client.UNIT.Missile.MISSILE_CltHitFn14_IceShatter", ::D2Client::UNIT::Missile::d2lua_ov_4210, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4211, "D2Client.UNIT.Missile.MISSILE_CltHitFn16_ChainLightning", ::D2Client::UNIT::Missile::d2lua_ov_4211, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4212, "D2Client.UNIT.Missile.MISSILE_CltHitFn18_MeteorCenter", ::D2Client::UNIT::Missile::d2lua_ov_4212, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4213, "D2Client.UNIT.Missile.MISSILE_CltHitFn19_RandomSubMissile", ::D2Client::UNIT::Missile::d2lua_ov_4213, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4214, "D2Client.UNIT.Missile.MISSILE_CltHitFn24_BoneSpear", ::D2Client::UNIT::Missile::d2lua_ov_4214, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4215, "D2Client.UNIT.Missile.MISSILE_SkillFuncCreateAtTarget", ::D2Client::UNIT::Missile::d2lua_ov_4215, 4, "npw", "D2fpSkillFuncArg|D2UnitStrc"),
-    D2LUA_OV(4216, "D2Client.UNIT.Missile.MISSILE_CltHitFn25_LightningFury", ::D2Client::UNIT::Missile::d2lua_ov_4216, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4217, "D2Client.UNIT.Missile.MISSILE_SkillFuncCreateAtTargetB", ::D2Client::UNIT::Missile::d2lua_ov_4217, 4, "npw", "D2fpSkillFuncArg|D2UnitStrc"),
-    D2LUA_OV(4218, "D2Client.UNIT.Missile.MISSILE_CltHitFn26_FistOfHeavensDelay", ::D2Client::UNIT::Missile::d2lua_ov_4218, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4219, "D2Client.UNIT.Missile.MISSILE_Create8DirectionalClient", ::D2Client::UNIT::Missile::d2lua_ov_4219, 4, "nwwnnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4220, "D2Client.UNIT.Missile.MISSILE_CltHitFn28_PantherPotGreen", ::D2Client::UNIT::Missile::d2lua_ov_4220, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4221, "D2Client.UNIT.Missile.MISSILE_CltHitFn29_GrimWard", ::D2Client::UNIT::Missile::d2lua_ov_4221, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4222, "D2Client.UNIT.Missile.MISSILE_CltHitFn30_FrozenOrb", ::D2Client::UNIT::Missile::d2lua_ov_4222, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4223, "D2Client.UNIT.Missile.MISSILE_CltHitFn04_Unused", ::D2Client::UNIT::Missile::d2lua_ov_4223, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4224, "D2Client.UNIT.Missile.MISSILE_CltHitFn32_FireHead", ::D2Client::UNIT::Missile::d2lua_ov_4224, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4225, "D2Client.UNIT.Missile.MISSILE_CltHitFn33_MephistoFlyingRocks", ::D2Client::UNIT::Missile::d2lua_ov_4225, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4226, "D2Client.UNIT.Missile.MISSILE_CltHitFn36_HellMeteorDown", ::D2Client::UNIT::Missile::d2lua_ov_4226, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4227, "D2Client.UNIT.Missile.MISSILE_CltHitFn44_InAirLanding", ::D2Client::UNIT::Missile::d2lua_ov_4227, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4228, "D2Client.UNIT.Missile.MISSILE_CltHitFn47_CatapultSpikeBall", ::D2Client::UNIT::Missile::d2lua_ov_4228, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4229, "D2Client.UNIT.Missile.MISSILE_CreateFlyingRockDebris", ::D2Client::UNIT::Missile::d2lua_ov_4229, 4, "vwnnnn", "D2UnitStrc"),
-    D2LUA_OV(4230, "D2Client.UNIT.Missile.MISSILE_CltHitFn50_CatapultMeteorBall", ::D2Client::UNIT::Missile::d2lua_ov_4230, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4231, "D2Client.UNIT.Missile.MISSILE_CltHitFn52_MoltenBoulder", ::D2Client::UNIT::Missile::d2lua_ov_4231, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4232, "D2Client.UNIT.Missile.MISSILE_CltHitFn53_MoltenBoulderEmerge", ::D2Client::UNIT::Missile::d2lua_ov_4232, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4233, "D2Client.UNIT.Missile.MISSILE_CltHitFn54_VinesTrail", ::D2Client::UNIT::Missile::d2lua_ov_4233, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4234, "D2Client.UNIT.Missile.MISSILE_CltHitFn55_FallingRock", ::D2Client::UNIT::Missile::d2lua_ov_4234, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4235, "D2Client.UNIT.Missile.MISSILE_CltHitFn56_RecyclerVine", ::D2Client::UNIT::Missile::d2lua_ov_4235, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4236, "D2Client.UNIT.Missile.MISSILE_CltHitFn57_BaalSpawnMonsters", ::D2Client::UNIT::Missile::d2lua_ov_4236, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4237, "D2Client.UNIT.Missile.MISSILE_CltHitFn60_Nihlithak", ::D2Client::UNIT::Missile::d2lua_ov_4237, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4238, "D2Client.UNIT.Missile.MISSILE_CreateRandomOffsetHit", ::D2Client::UNIT::Missile::d2lua_ov_4238, 4, "vnnw", "D2UnitStrc"),
-    D2LUA_OV(4239, "D2Client.UNIT.Missile.MISSILE_CltHitFn31_IceBreak", ::D2Client::UNIT::Missile::d2lua_ov_4239, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4240, "D2Client.UNIT.Missile.MISSILE_CreateFootprint", ::D2Client::UNIT::Missile::d2lua_ov_4240, 4, "wwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4241, "D2Client.UNIT.Missile.MISSILE_CreateTowardObject", ::D2Client::UNIT::Missile::d2lua_ov_4241, 4, "vnww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4242, "D2Client.UNIT.Missile.MISSILE_CltHitFn42_HfFragment1", ::D2Client::UNIT::Missile::d2lua_ov_4242, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4243, "D2Client.UNIT.Missile.MISSILE_CltHitFn43_HfFragment2", ::D2Client::UNIT::Missile::d2lua_ov_4243, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4244, "D2Client.UNIT.Missile.MISSILE_CreateCircularRing", ::D2Client::UNIT::Missile::d2lua_ov_4244, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4245, "D2Client.UNIT.Missile.MISSILE_CltHitFn37_RadamentHandOfGod", ::D2Client::UNIT::Missile::d2lua_ov_4245, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4246, "D2Client.UNIT.Missile.MISSILE_CltHitFn38_TaintedSunFlash", ::D2Client::UNIT::Missile::d2lua_ov_4246, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4247, "D2Client.UNIT.Missile.MISSILE_CltHitFn39_QueenDeathGlob", ::D2Client::UNIT::Missile::d2lua_ov_4247, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4248, "D2Client.UNIT.Missile.MISSILE_CltHitFn41_DurielDeathRock", ::D2Client::UNIT::Missile::d2lua_ov_4248, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4249, "D2Client.UNIT.Missile.MISSILE_CreateAtMonsterFacing", ::D2Client::UNIT::Missile::d2lua_ov_4249, 4, "vwnw", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4250, "D2Client.UNIT.Missile.MISSILE_CreateRandomCardinal", ::D2Client::UNIT::Missile::d2lua_ov_4250, 4, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4251, "D2Client.UNIT.Missile.MISSILE_CreateBaalLightningBolt", ::D2Client::UNIT::Missile::d2lua_ov_4251, 4, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4252, "D2Client.UNIT.Missile.MISSILE_CreateDebrisWithCollision", ::D2Client::UNIT::Missile::d2lua_ov_4252, 4, "vnwn", "D2UnitStrc"),
-    D2LUA_OV(4253, "D2Client.UNIT.Missile.MISSILE_CltDoFn66_WorldStoneShake", ::D2Client::UNIT::Missile::d2lua_ov_4253, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4254, "D2Client.UNIT.Missile.MISSILE_CltHitFn48_CatapultColdBall", ::D2Client::UNIT::Missile::d2lua_ov_4254, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4255, "D2Client.UNIT.Missile.MISSILE_CreateSteamVent", ::D2Client::UNIT::Missile::d2lua_ov_4255, 4, "vwnnw", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4256, "D2Client.UNIT.Missile.MISSILE_CltHitFn62_BaalTauntLightning", ::D2Client::UNIT::Missile::d2lua_ov_4256, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4257, "D2Client.UNIT.Missile.MISSILE_CltHitFn63_BaalTauntPoison", ::D2Client::UNIT::Missile::d2lua_ov_4257, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4258, "D2Client.UNIT.Missile.MISSILE_ClientFrameUpdate", ::D2Client::UNIT::Missile::d2lua_ov_4258, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4259, "D2Client.UNIT.Missile.MISSILE_ClientHitExplode", ::D2Client::UNIT::Missile::d2lua_ov_4259, 4, "wwwn", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4260, "D2Client.UNIT.Missile.MISSILE_CltDoFn43_FollowOwner", ::D2Client::UNIT::Missile::d2lua_ov_4260, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4261, "D2Client.UNIT.Missile.MISSILE_CltDoFn01_BasicMissile", ::D2Client::UNIT::Missile::d2lua_ov_4261, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4262, "D2Client.UNIT.Missile.MISSILE_CltDoFn02_GroundSplat", ::D2Client::UNIT::Missile::d2lua_ov_4262, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4263, "D2Client.UNIT.Missile.MISSILE_CltDoFn03_TrailOnStep", ::D2Client::UNIT::Missile::d2lua_ov_4263, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4264, "D2Client.UNIT.Missile.MISSILE_CltDoFn04_PoisonCloud", ::D2Client::UNIT::Missile::d2lua_ov_4264, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4265, "D2Client.UNIT.Missile.MISSILE_CltDoFn05_FireWall", ::D2Client::UNIT::Missile::d2lua_ov_4265, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4266, "D2Client.UNIT.Missile.MISSILE_CltDoFn06_FireWallMaker", ::D2Client::UNIT::Missile::d2lua_ov_4266, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4267, "D2Client.UNIT.Missile.MISSILE_CltDoFn07_Homing", ::D2Client::UNIT::Missile::d2lua_ov_4267, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4268, "D2Client.UNIT.Missile.MISSILE_CltDoFn08_LightningTrail", ::D2Client::UNIT::Missile::d2lua_ov_4268, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4269, "D2Client.UNIT.Missile.MISSILE_CltDoFn09_MeteorCenter", ::D2Client::UNIT::Missile::d2lua_ov_4269, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4270, "D2Client.UNIT.Missile.MISSILE_CltDoFn10_MonBlizzCenter", ::D2Client::UNIT::Missile::d2lua_ov_4270, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4271, "D2Client.UNIT.Missile.MISSILE_CltDoFn11_DieAtAnimEnd", ::D2Client::UNIT::Missile::d2lua_ov_4271, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4272, "D2Client.UNIT.Missile.MISSILE_CltDoFn12_ScreenShake", ::D2Client::UNIT::Missile::d2lua_ov_4272, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4273, "D2Client.UNIT.Missile.MISSILE_CltDoFn67_Unused", ::D2Client::UNIT::Missile::d2lua_ov_4273, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4274, "D2Client.UNIT.Missile.MISSILE_CltDoFn13_Blizzard", ::D2Client::UNIT::Missile::d2lua_ov_4274, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4275, "D2Client.UNIT.Missile.MISSILE_CltDoFn14_Unused", ::D2Client::UNIT::Missile::d2lua_ov_4275, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4276, "D2Client.UNIT.Missile.MISSILE_CltDoFn15_FingerMageSpider", ::D2Client::UNIT::Missile::d2lua_ov_4276, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4277, "D2Client.UNIT.Missile.MISSILE_CltDoFn16_DiabWallMaker", ::D2Client::UNIT::Missile::d2lua_ov_4277, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4278, "D2Client.UNIT.Missile.MISSILE_CltDoFn17_CurseCenter", ::D2Client::UNIT::Missile::d2lua_ov_4278, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4279, "D2Client.UNIT.Missile.MISSILE_CltDoFn18_BoneSpear", ::D2Client::UNIT::Missile::d2lua_ov_4279, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4280, "D2Client.UNIT.Missile.MISSILE_CltDoFn19_FrozenOrb", ::D2Client::UNIT::Missile::d2lua_ov_4280, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4281, "D2Client.UNIT.Missile.MISSILE_CltDoFn20_FrozenOrbNova", ::D2Client::UNIT::Missile::d2lua_ov_4281, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4282, "D2Client.UNIT.Missile.MISSILE_CltDoFn21_BrDeathControl", ::D2Client::UNIT::Missile::d2lua_ov_4282, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4283, "D2Client.UNIT.Missile.MISSILE_CltDoFn22_BrDeathLightningBolt", ::D2Client::UNIT::Missile::d2lua_ov_4283, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4284, "D2Client.UNIT.Missile.MISSILE_CltDoFn23_DenOfEvilLight", ::D2Client::UNIT::Missile::d2lua_ov_4284, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4285, "D2Client.UNIT.Missile.MISSILE_CltDoFn24_CairnStones", ::D2Client::UNIT::Missile::d2lua_ov_4285, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4286, "D2Client.UNIT.Missile.MISSILE_CltDoFn25_Mist", ::D2Client::UNIT::Missile::d2lua_ov_4286, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4287, "D2Client.UNIT.Missile.MISSILE_CltDoFn26_MephistoDeathControl", ::D2Client::UNIT::Missile::d2lua_ov_4287, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4288, "D2Client.UNIT.Missile.MISSILE_CltDoFn27_BossFireWallMaker", ::D2Client::UNIT::Missile::d2lua_ov_4288, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4289, "D2Client.UNIT.Missile.MISSILE_CltDoFn28_MephistoDoNotDraw", ::D2Client::UNIT::Missile::d2lua_ov_4289, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4290, "D2Client.UNIT.Missile.MISSILE_CltDoFn29_AndyControl", ::D2Client::UNIT::Missile::d2lua_ov_4290, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4291, "D2Client.UNIT.Missile.MISSILE_CltDoFn30_TowerChestSpawner", ::D2Client::UNIT::Missile::d2lua_ov_4291, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4292, "D2Client.UNIT.Missile.MISSILE_CltDoFn44_Distraction", ::D2Client::UNIT::Missile::d2lua_ov_4292, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4293, "D2Client.UNIT.Missile.MISSILE_CltDoFn45_DistractionFog", ::D2Client::UNIT::Missile::d2lua_ov_4293, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4294, "D2Client.UNIT.Missile.MISSILE_CltDoFn46_LightningTrailingJavelin", ::D2Client::UNIT::Missile::d2lua_ov_4294, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4295, "D2Client.UNIT.Missile.MISSILE_CltDoFn68_SucFireball", ::D2Client::UNIT::Missile::d2lua_ov_4295, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4296, "D2Client.UNIT.Missile.MISSILE_CltDoFn47_MoltenBoulder", ::D2Client::UNIT::Missile::d2lua_ov_4296, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4297, "D2Client.UNIT.Missile.MISSILE_CltDoFn48_EruptionCenter", ::D2Client::UNIT::Missile::d2lua_ov_4297, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4298, "D2Client.UNIT.Missile.MISSILE_CltDoFn49_Vines", ::D2Client::UNIT::Missile::d2lua_ov_4298, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4299, "D2Client.UNIT.Missile.MISSILE_CltDoFn50_Volcano", ::D2Client::UNIT::Missile::d2lua_ov_4299, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4300, "D2Client.UNIT.Missile.MISSILE_CltDoFn51_RecyclerDelay", ::D2Client::UNIT::Missile::d2lua_ov_4300, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4301, "D2Client.UNIT.Missile.MISSILE_CltDoFn52_WakeMaker", ::D2Client::UNIT::Missile::d2lua_ov_4301, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4302, "D2Client.UNIT.Missile.MISSILE_CltDoFn53_TigerFury", ::D2Client::UNIT::Missile::d2lua_ov_4302, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4303, "D2Client.UNIT.Missile.MISSILE_CltDoFn56_BaalTauntControl", ::D2Client::UNIT::Missile::d2lua_ov_4303, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4304, "D2Client.UNIT.Missile.MISSILE_CltDoFn57_BladeShield", ::D2Client::UNIT::Missile::d2lua_ov_4304, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4305, "D2Client.UNIT.Missile.MISSILE_CltDoFn58_RoyalStrikeChaosIce", ::D2Client::UNIT::Missile::d2lua_ov_4305, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4306, "D2Client.UNIT.Missile.MISSILE_CltDoFn37_DiabloAppears", ::D2Client::UNIT::Missile::d2lua_ov_4306, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4307, "D2Client.UNIT.Missile.MISSILE_CltDoFn41_HfSpirit", ::D2Client::UNIT::Missile::d2lua_ov_4307, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4308, "D2Client.UNIT.Missile.MISSILE_CltDoFn40_HfFragment3", ::D2Client::UNIT::Missile::d2lua_ov_4308, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4309, "D2Client.UNIT.Missile.MISSILE_CltDoFn39_HfFragment", ::D2Client::UNIT::Missile::d2lua_ov_4309, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4310, "D2Client.UNIT.Missile.MISSILE_CltDoFn38_HfControl", ::D2Client::UNIT::Missile::d2lua_ov_4310, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4311, "D2Client.UNIT.Missile.MISSILE_CltDoFn42_IzualControl", ::D2Client::UNIT::Missile::d2lua_ov_4311, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4312, "D2Client.UNIT.Missile.MISSILE_CltDoFn31_HoradricStaff", ::D2Client::UNIT::Missile::d2lua_ov_4312, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4313, "D2Client.UNIT.Missile.MISSILE_CltDoFn32_RadamentDeath", ::D2Client::UNIT::Missile::d2lua_ov_4313, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4314, "D2Client.UNIT.Missile.MISSILE_CltDoFn33_TaintedSunControl", ::D2Client::UNIT::Missile::d2lua_ov_4314, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4315, "D2Client.UNIT.Missile.MISSILE_CltDoFn34_TaintedSunBall", ::D2Client::UNIT::Missile::d2lua_ov_4315, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4316, "D2Client.UNIT.Missile.MISSILE_CltDoFn35_QueenDeathCenter", ::D2Client::UNIT::Missile::d2lua_ov_4316, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4317, "D2Client.UNIT.Missile.MISSILE_CltDoFn36_DurielDeathControl", ::D2Client::UNIT::Missile::d2lua_ov_4317, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4318, "D2Client.UNIT.Missile.MISSILE_CltDoFn61_OverseerControl", ::D2Client::UNIT::Missile::d2lua_ov_4318, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4319, "D2Client.UNIT.Missile.MISSILE_CltDoFn62_NehlithakControl", ::D2Client::UNIT::Missile::d2lua_ov_4319, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4320, "D2Client.UNIT.Missile.MISSILE_CltDoFn63_NehlithakOrbit", ::D2Client::UNIT::Missile::d2lua_ov_4320, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4321, "D2Client.UNIT.Missile.MISSILE_CltDoFn64_BaalFxControl", ::D2Client::UNIT::Missile::d2lua_ov_4321, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4322, "D2Client.UNIT.Missile.MISSILE_CltDoFn65_BaalFxSpirit", ::D2Client::UNIT::Missile::d2lua_ov_4322, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4323, "D2Client.UNIT.Missile.MISSILE_CltDoFn59_WorldStoneChip", ::D2Client::UNIT::Missile::d2lua_ov_4323, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4324, "D2Client.UNIT.Missile.MISSILE_CltDoFn54_AnyaCenter", ::D2Client::UNIT::Missile::d2lua_ov_4324, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4325, "D2Client.UNIT.Missile.MISSILE_CltDoFn55_AncientDeathCenter", ::D2Client::UNIT::Missile::d2lua_ov_4325, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4326, "D2Client.UNIT.Missile.MISSILE_CltDoFn60_Hurricane", ::D2Client::UNIT::Missile::d2lua_ov_4326, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4155, "D2Client.UNIT.Missile.MISSILE_CheckLineOfSight", ::D2Client::UNIT::Missile::d2lua_ov_4155, 4, "nnpnnnn", "D2RoomStrc"),
+    D2LUA_OV(4156, "D2Client.UNIT.Missile.MISSILE_InitializeVisual", ::D2Client::UNIT::Missile::d2lua_ov_4156, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4157, "D2Client.UNIT.Missile.MISSILE_GetSpeedByRemainingFrames", ::D2Client::UNIT::Missile::d2lua_ov_4157, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4158, "D2Client.UNIT.Missile.MISSILE_GetPoisonNovaRadius", ::D2Client::UNIT::Missile::d2lua_ov_4158, 4, "npn", "D2MissilesTxt"),
+    D2LUA_OV(4159, "D2Client.UNIT.Missile.MISSILE_CltHitFn10_ProgOverlay", ::D2Client::UNIT::Missile::d2lua_ov_4159, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4160, "D2Client.UNIT.Missile.MISSILE_SetupHoming", ::D2Client::UNIT::Missile::d2lua_ov_4160, 4, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4161, "D2Client.UNIT.Missile.MISSILE_RetargetClosest", ::D2Client::UNIT::Missile::d2lua_ov_4161, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4162, "D2Client.UNIT.Missile.MISSILE_CltHitFn13_Homing", ::D2Client::UNIT::Missile::d2lua_ov_4162, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4163, "D2Client.UNIT.Missile.MISSILE_CltHitFn34_MephistoDoNotDraw", ::D2Client::UNIT::Missile::d2lua_ov_4163, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4164, "D2Client.UNIT.Missile.MISSILE_SetPathFromTotalFrames_ForCatapultChargedBall", ::D2Client::UNIT::Missile::d2lua_ov_4164, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4165, "D2Client.UNIT.Missile.MISSILE_CltHitFn46_CatapultChargedBall", ::D2Client::UNIT::Missile::d2lua_ov_4165, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4166, "D2Client.UNIT.Missile.MISSILE_CltHitFn51_LightTrailJavelin", ::D2Client::UNIT::Missile::d2lua_ov_4166, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4167, "D2Client.UNIT.Missile.MISSILE_CltHitFn61_WorldStoneShake", ::D2Client::UNIT::Missile::d2lua_ov_4167, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4168, "D2Client.UNIT.Missile.LIGHTMAP_SetQualityLevel", ::D2Client::UNIT::Missile::d2lua_ov_4168, 4, "vn", ""),
+    D2LUA_OV(4169, "D2Client.UNIT.Missile.LIGHTMAP_GetQualityLevel", ::D2Client::UNIT::Missile::d2lua_ov_4169, 4, "n", ""),
+    D2LUA_OV(4170, "D2Client.UNIT.Missile.MISSILE_CanHitTarget", ::D2Client::UNIT::Missile::d2lua_ov_4170, 4, "nwwpw", "D2UnitStrc|D2UnitStrc|D2MissilesTxt|D2UnitStrc"),
+    D2LUA_OV(4171, "D2Client.UNIT.Missile.Missiles_SrvDoFuncData_02", ::D2Client::UNIT::Missile::d2lua_ov_4171, 4, "nwp", "D2UnitStrc|D2MissileCltCollideCtxStrc"),
+    D2LUA_OV(4172, "D2Client.UNIT.Missile.Missiles_SrvDoFuncData_01", ::D2Client::UNIT::Missile::d2lua_ov_4172, 4, "nwp", "D2UnitStrc|D2MissileCltCollideCtxStrc"),
+    D2LUA_OV(4173, "D2Client.UNIT.Missile.Missiles_SrvDoFuncData_03", ::D2Client::UNIT::Missile::d2lua_ov_4173, 4, "nwp", "D2UnitStrc|D2MissileCltCollideCtxStrc"),
+    D2LUA_OV(4174, "D2Client.UNIT.Missile.Missiles_SrvDoFuncData_07", ::D2Client::UNIT::Missile::d2lua_ov_4174, 4, "nwp", "D2UnitStrc|D2MissileCltCollideCtxStrc"),
+    D2LUA_OV(4175, "D2Client.UNIT.Missile.MISSILE_InitMissileUnit", ::D2Client::UNIT::Missile::d2lua_ov_4175, 4, "vwpnnn", "D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(4176, "D2Client.UNIT.Missile.MISSILE_FreeClientMissile", ::D2Client::UNIT::Missile::d2lua_ov_4176, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4177, "D2Client.UNIT.Missile.MISSILE_UpdateLightFlicker", ::D2Client::UNIT::Missile::d2lua_ov_4177, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4178, "D2Client.UNIT.Missile.MISSILE_CltHitFn40_HealingBolt", ::D2Client::UNIT::Missile::d2lua_ov_4178, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4179, "D2Client.UNIT.Missile.MISSILE_UpdateHfSpiritSpeed", ::D2Client::UNIT::Missile::d2lua_ov_4179, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4180, "D2Client.UNIT.Missile.MISSILE_GetSpeedTier", ::D2Client::UNIT::Missile::d2lua_ov_4180, 4, "nn", ""),
+    D2LUA_OV(4181, "D2Client.UNIT.Missile.MISSILE_CheckAndDecrementPierce", ::D2Client::UNIT::Missile::d2lua_ov_4181, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4182, "D2Client.MISSILES_StatExpireCallback_ClearState", ::D2Client::d2lua_ov_4182, 4, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(4183, "D2Client.UNIT.Missile.MISSILE_RemoveClientSide", ::D2Client::UNIT::Missile::d2lua_ov_4183, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4184, "D2Client.UNIT.Missile.MISSILE_CalculatePierceCount", ::D2Client::UNIT::Missile::d2lua_ov_4184, 4, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4185, "D2Client.UNIT.Missile.MakeMissile", ::D2Client::UNIT::Missile::d2lua_ov_4185, 4, "wp", "D2UnitStrc|D2SkillArgStrc"),
+    D2LUA_OV(4186, "D2Client.UNIT.Missile.CastAttack", ::D2Client::UNIT::Missile::d2lua_ov_4186, 4, "wwnnnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4187, "D2Client.UNIT.Missile.MakeMissileAtXY", ::D2Client::UNIT::Missile::d2lua_ov_4187, 4, "wwnnnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4188, "D2Client.UNIT.Missile.MISSILE_CreateFromUnitWithOffset", ::D2Client::UNIT::Missile::d2lua_ov_4188, 4, "wwnnnnnnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4189, "D2Client.UNIT.Missile.MISSILE_CreateAtOwnerCoords", ::D2Client::UNIT::Missile::d2lua_ov_4189, 4, "wwnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4190, "D2Client.UNIT.Missile.MISSILE_SpawnAreaOfEffect", ::D2Client::UNIT::Missile::d2lua_ov_4190, 4, "vwpnnnn", "D2UnitStrc|int32_t"),
+    D2LUA_OV(4191, "D2Client.UNIT.Missile.MISSILE_CreateTrailMissile", ::D2Client::UNIT::Missile::d2lua_ov_4191, 4, "vwnnn", "D2UnitStrc"),
+    D2LUA_OV(4192, "D2Client.UNIT.Missile.MISSILE_SpawnRandomScatter", ::D2Client::UNIT::Missile::d2lua_ov_4192, 4, "vwnnnn", "D2UnitStrc"),
+    D2LUA_OV(4193, "D2Client.UNIT.Missile.MISSILE_CreatePeriodicTrail", ::D2Client::UNIT::Missile::d2lua_ov_4193, 4, "wwnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4194, "D2Client.UNIT.Missile.MISSILE_SetupFallingZPos", ::D2Client::UNIT::Missile::d2lua_ov_4194, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4195, "D2Client.UNIT.Missile.MISSILE_SetupDescentAnim", ::D2Client::UNIT::Missile::d2lua_ov_4195, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4196, "D2Client.UNIT.Missile.MISSILE_CreateRandomOffset", ::D2Client::UNIT::Missile::d2lua_ov_4196, 4, "wwnnw", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4197, "D2Client.UNIT.Missile.MISSILE_CreateMultiShatter", ::D2Client::UNIT::Missile::d2lua_ov_4197, 4, "vwwnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4198, "D2Client.UNIT.Missile.MISSILE_CreateSubWithSound", ::D2Client::UNIT::Missile::d2lua_ov_4198, 4, "vwwnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4199, "D2Client.UNIT.Missile.MISSILE_CreateRandomSubInRadius", ::D2Client::UNIT::Missile::d2lua_ov_4199, 4, "vwwnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4200, "D2Client.UNIT.Missile.MISSILE_CreatePeriodicAreaSub", ::D2Client::UNIT::Missile::d2lua_ov_4200, 4, "vwwnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4201, "D2Client.UNIT.Missile.MISSILE_CreateDirectionalSub", ::D2Client::UNIT::Missile::d2lua_ov_4201, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4202, "D2Client.UNIT.Missile.MISSILE_SpawnMissilesInArea", ::D2Client::UNIT::Missile::d2lua_ov_4202, 4, "vwnnnnnnnn", "D2UnitStrc"),
+    D2LUA_OV(4203, "D2Client.UNIT.Missile.MISSILE_CreatePatternAtUnitPos", ::D2Client::UNIT::Missile::d2lua_ov_4203, 4, "vwnnnnnn", "D2UnitStrc"),
+    D2LUA_OV(4204, "D2Client.UNIT.Missile.MISSILE_CreateRadialBurst", ::D2Client::UNIT::Missile::d2lua_ov_4204, 4, "vwnnnn", "D2UnitStrc"),
+    D2LUA_OV(4205, "D2Client.UNIT.Missile.MISSILE_CltHitFn64_Unused", ::D2Client::UNIT::Missile::d2lua_ov_4205, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4206, "D2Client.UNIT.Missile.MISSILE_CltHitFn01_FireExplosion", ::D2Client::UNIT::Missile::d2lua_ov_4206, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4207, "D2Client.UNIT.Missile.MISSILE_CltHitFn02_GasCloud", ::D2Client::UNIT::Missile::d2lua_ov_4207, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4208, "D2Client.UNIT.Missile.MISSILE_CltHitFn03_PotionExplode", ::D2Client::UNIT::Missile::d2lua_ov_4208, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4209, "D2Client.UNIT.Missile.MISSILE_CltHitFn09_HolyBolt", ::D2Client::UNIT::Missile::d2lua_ov_4209, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4210, "D2Client.UNIT.Missile.MISSILE_CltHitFn12_ImmolationArrow", ::D2Client::UNIT::Missile::d2lua_ov_4210, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4211, "D2Client.UNIT.Missile.MISSILE_CltHitFn14_IceShatter", ::D2Client::UNIT::Missile::d2lua_ov_4211, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4212, "D2Client.UNIT.Missile.MISSILE_CltHitFn16_ChainLightning", ::D2Client::UNIT::Missile::d2lua_ov_4212, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4213, "D2Client.UNIT.Missile.MISSILE_CltHitFn18_MeteorCenter", ::D2Client::UNIT::Missile::d2lua_ov_4213, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4214, "D2Client.UNIT.Missile.MISSILE_CltHitFn19_RandomSubMissile", ::D2Client::UNIT::Missile::d2lua_ov_4214, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4215, "D2Client.UNIT.Missile.MISSILE_CltHitFn24_BoneSpear", ::D2Client::UNIT::Missile::d2lua_ov_4215, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4216, "D2Client.UNIT.Missile.MISSILE_SkillFuncCreateAtTarget", ::D2Client::UNIT::Missile::d2lua_ov_4216, 4, "npw", "D2fpSkillFuncArg|D2UnitStrc"),
+    D2LUA_OV(4217, "D2Client.UNIT.Missile.MISSILE_CltHitFn25_LightningFury", ::D2Client::UNIT::Missile::d2lua_ov_4217, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4218, "D2Client.UNIT.Missile.MISSILE_SkillFuncCreateAtTargetB", ::D2Client::UNIT::Missile::d2lua_ov_4218, 4, "npw", "D2fpSkillFuncArg|D2UnitStrc"),
+    D2LUA_OV(4219, "D2Client.UNIT.Missile.MISSILE_CltHitFn26_FistOfHeavensDelay", ::D2Client::UNIT::Missile::d2lua_ov_4219, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4220, "D2Client.UNIT.Missile.MISSILE_Create8DirectionalClient", ::D2Client::UNIT::Missile::d2lua_ov_4220, 4, "nwwnnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4221, "D2Client.UNIT.Missile.MISSILE_CltHitFn28_PantherPotGreen", ::D2Client::UNIT::Missile::d2lua_ov_4221, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4222, "D2Client.UNIT.Missile.MISSILE_CltHitFn29_GrimWard", ::D2Client::UNIT::Missile::d2lua_ov_4222, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4223, "D2Client.UNIT.Missile.MISSILE_CltHitFn30_FrozenOrb", ::D2Client::UNIT::Missile::d2lua_ov_4223, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4224, "D2Client.UNIT.Missile.MISSILE_CltHitFn04_Unused", ::D2Client::UNIT::Missile::d2lua_ov_4224, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4225, "D2Client.UNIT.Missile.MISSILE_CltHitFn32_FireHead", ::D2Client::UNIT::Missile::d2lua_ov_4225, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4226, "D2Client.UNIT.Missile.MISSILE_CltHitFn33_MephistoFlyingRocks", ::D2Client::UNIT::Missile::d2lua_ov_4226, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4227, "D2Client.UNIT.Missile.MISSILE_CltHitFn36_HellMeteorDown", ::D2Client::UNIT::Missile::d2lua_ov_4227, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4228, "D2Client.UNIT.Missile.MISSILE_CltHitFn44_InAirLanding", ::D2Client::UNIT::Missile::d2lua_ov_4228, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4229, "D2Client.UNIT.Missile.MISSILE_CltHitFn47_CatapultSpikeBall", ::D2Client::UNIT::Missile::d2lua_ov_4229, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4230, "D2Client.UNIT.Missile.MISSILE_CreateFlyingRockDebris", ::D2Client::UNIT::Missile::d2lua_ov_4230, 4, "vwnnnn", "D2UnitStrc"),
+    D2LUA_OV(4231, "D2Client.UNIT.Missile.MISSILE_CltHitFn50_CatapultMeteorBall", ::D2Client::UNIT::Missile::d2lua_ov_4231, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4232, "D2Client.UNIT.Missile.MISSILE_CltHitFn52_MoltenBoulder", ::D2Client::UNIT::Missile::d2lua_ov_4232, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4233, "D2Client.UNIT.Missile.MISSILE_CltHitFn53_MoltenBoulderEmerge", ::D2Client::UNIT::Missile::d2lua_ov_4233, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4234, "D2Client.UNIT.Missile.MISSILE_CltHitFn54_VinesTrail", ::D2Client::UNIT::Missile::d2lua_ov_4234, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4235, "D2Client.UNIT.Missile.MISSILE_CltHitFn55_FallingRock", ::D2Client::UNIT::Missile::d2lua_ov_4235, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4236, "D2Client.UNIT.Missile.MISSILE_CltHitFn56_RecyclerVine", ::D2Client::UNIT::Missile::d2lua_ov_4236, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4237, "D2Client.UNIT.Missile.MISSILE_CltHitFn57_BaalSpawnMonsters", ::D2Client::UNIT::Missile::d2lua_ov_4237, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4238, "D2Client.UNIT.Missile.MISSILE_CltHitFn60_Nihlithak", ::D2Client::UNIT::Missile::d2lua_ov_4238, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4239, "D2Client.UNIT.Missile.MISSILE_CreateRandomOffsetHit", ::D2Client::UNIT::Missile::d2lua_ov_4239, 4, "vnnw", "D2UnitStrc"),
+    D2LUA_OV(4240, "D2Client.UNIT.Missile.MISSILE_CltHitFn31_IceBreak", ::D2Client::UNIT::Missile::d2lua_ov_4240, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4241, "D2Client.UNIT.Missile.MISSILE_CreateFootprint", ::D2Client::UNIT::Missile::d2lua_ov_4241, 4, "wwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4242, "D2Client.UNIT.Missile.MISSILE_CreateTowardObject", ::D2Client::UNIT::Missile::d2lua_ov_4242, 4, "vnww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4243, "D2Client.UNIT.Missile.MISSILE_CltHitFn42_HfFragment1", ::D2Client::UNIT::Missile::d2lua_ov_4243, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4244, "D2Client.UNIT.Missile.MISSILE_CltHitFn43_HfFragment2", ::D2Client::UNIT::Missile::d2lua_ov_4244, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4245, "D2Client.UNIT.Missile.MISSILE_CreateCircularRing", ::D2Client::UNIT::Missile::d2lua_ov_4245, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4246, "D2Client.UNIT.Missile.MISSILE_CltHitFn37_RadamentHandOfGod", ::D2Client::UNIT::Missile::d2lua_ov_4246, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4247, "D2Client.UNIT.Missile.MISSILE_CltHitFn38_TaintedSunFlash", ::D2Client::UNIT::Missile::d2lua_ov_4247, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4248, "D2Client.UNIT.Missile.MISSILE_CltHitFn39_QueenDeathGlob", ::D2Client::UNIT::Missile::d2lua_ov_4248, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4249, "D2Client.UNIT.Missile.MISSILE_CltHitFn41_DurielDeathRock", ::D2Client::UNIT::Missile::d2lua_ov_4249, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4250, "D2Client.UNIT.Missile.MISSILE_CreateAtMonsterFacing", ::D2Client::UNIT::Missile::d2lua_ov_4250, 4, "vwnw", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4251, "D2Client.UNIT.Missile.MISSILE_CreateRandomCardinal", ::D2Client::UNIT::Missile::d2lua_ov_4251, 4, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4252, "D2Client.UNIT.Missile.MISSILE_CreateBaalLightningBolt", ::D2Client::UNIT::Missile::d2lua_ov_4252, 4, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4253, "D2Client.UNIT.Missile.MISSILE_CreateDebrisWithCollision", ::D2Client::UNIT::Missile::d2lua_ov_4253, 4, "vnwn", "D2UnitStrc"),
+    D2LUA_OV(4254, "D2Client.UNIT.Missile.MISSILE_CltDoFn66_WorldStoneShake", ::D2Client::UNIT::Missile::d2lua_ov_4254, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4255, "D2Client.UNIT.Missile.MISSILE_CltHitFn48_CatapultColdBall", ::D2Client::UNIT::Missile::d2lua_ov_4255, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4256, "D2Client.UNIT.Missile.MISSILE_CreateSteamVent", ::D2Client::UNIT::Missile::d2lua_ov_4256, 4, "vwnnw", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4257, "D2Client.UNIT.Missile.MISSILE_CltHitFn62_BaalTauntLightning", ::D2Client::UNIT::Missile::d2lua_ov_4257, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4258, "D2Client.UNIT.Missile.MISSILE_CltHitFn63_BaalTauntPoison", ::D2Client::UNIT::Missile::d2lua_ov_4258, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4259, "D2Client.UNIT.Missile.MISSILE_ClientFrameUpdate", ::D2Client::UNIT::Missile::d2lua_ov_4259, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4260, "D2Client.UNIT.Missile.MISSILE_ClientHitExplode", ::D2Client::UNIT::Missile::d2lua_ov_4260, 4, "wwwn", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4261, "D2Client.UNIT.Missile.MISSILE_CltDoFn43_FollowOwner", ::D2Client::UNIT::Missile::d2lua_ov_4261, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4262, "D2Client.UNIT.Missile.MISSILE_CltDoFn01_BasicMissile", ::D2Client::UNIT::Missile::d2lua_ov_4262, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4263, "D2Client.UNIT.Missile.MISSILE_CltDoFn02_GroundSplat", ::D2Client::UNIT::Missile::d2lua_ov_4263, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4264, "D2Client.UNIT.Missile.MISSILE_CltDoFn03_TrailOnStep", ::D2Client::UNIT::Missile::d2lua_ov_4264, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4265, "D2Client.UNIT.Missile.MISSILE_CltDoFn04_PoisonCloud", ::D2Client::UNIT::Missile::d2lua_ov_4265, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4266, "D2Client.UNIT.Missile.MISSILE_CltDoFn05_FireWall", ::D2Client::UNIT::Missile::d2lua_ov_4266, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4267, "D2Client.UNIT.Missile.MISSILE_CltDoFn06_FireWallMaker", ::D2Client::UNIT::Missile::d2lua_ov_4267, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4268, "D2Client.UNIT.Missile.MISSILE_CltDoFn07_Homing", ::D2Client::UNIT::Missile::d2lua_ov_4268, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4269, "D2Client.UNIT.Missile.MISSILE_CltDoFn08_LightningTrail", ::D2Client::UNIT::Missile::d2lua_ov_4269, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4270, "D2Client.UNIT.Missile.MISSILE_CltDoFn09_MeteorCenter", ::D2Client::UNIT::Missile::d2lua_ov_4270, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4271, "D2Client.UNIT.Missile.MISSILE_CltDoFn10_MonBlizzCenter", ::D2Client::UNIT::Missile::d2lua_ov_4271, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4272, "D2Client.UNIT.Missile.MISSILE_CltDoFn11_DieAtAnimEnd", ::D2Client::UNIT::Missile::d2lua_ov_4272, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4273, "D2Client.UNIT.Missile.MISSILE_CltDoFn12_ScreenShake", ::D2Client::UNIT::Missile::d2lua_ov_4273, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4274, "D2Client.UNIT.Missile.MISSILE_CltDoFn67_Unused", ::D2Client::UNIT::Missile::d2lua_ov_4274, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4275, "D2Client.UNIT.Missile.MISSILE_CltDoFn13_Blizzard", ::D2Client::UNIT::Missile::d2lua_ov_4275, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4276, "D2Client.UNIT.Missile.MISSILE_CltDoFn14_Unused", ::D2Client::UNIT::Missile::d2lua_ov_4276, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4277, "D2Client.UNIT.Missile.MISSILE_CltDoFn15_FingerMageSpider", ::D2Client::UNIT::Missile::d2lua_ov_4277, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4278, "D2Client.UNIT.Missile.MISSILE_CltDoFn16_DiabWallMaker", ::D2Client::UNIT::Missile::d2lua_ov_4278, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4279, "D2Client.UNIT.Missile.MISSILE_CltDoFn17_CurseCenter", ::D2Client::UNIT::Missile::d2lua_ov_4279, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4280, "D2Client.UNIT.Missile.MISSILE_CltDoFn18_BoneSpear", ::D2Client::UNIT::Missile::d2lua_ov_4280, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4281, "D2Client.UNIT.Missile.MISSILE_CltDoFn19_FrozenOrb", ::D2Client::UNIT::Missile::d2lua_ov_4281, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4282, "D2Client.UNIT.Missile.MISSILE_CltDoFn20_FrozenOrbNova", ::D2Client::UNIT::Missile::d2lua_ov_4282, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4283, "D2Client.UNIT.Missile.MISSILE_CltDoFn21_BrDeathControl", ::D2Client::UNIT::Missile::d2lua_ov_4283, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4284, "D2Client.UNIT.Missile.MISSILE_CltDoFn22_BrDeathLightningBolt", ::D2Client::UNIT::Missile::d2lua_ov_4284, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4285, "D2Client.UNIT.Missile.MISSILE_CltDoFn23_DenOfEvilLight", ::D2Client::UNIT::Missile::d2lua_ov_4285, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4286, "D2Client.UNIT.Missile.MISSILE_CltDoFn24_CairnStones", ::D2Client::UNIT::Missile::d2lua_ov_4286, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4287, "D2Client.UNIT.Missile.MISSILE_CltDoFn25_Mist", ::D2Client::UNIT::Missile::d2lua_ov_4287, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4288, "D2Client.UNIT.Missile.MISSILE_CltDoFn26_MephistoDeathControl", ::D2Client::UNIT::Missile::d2lua_ov_4288, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4289, "D2Client.UNIT.Missile.MISSILE_CltDoFn27_BossFireWallMaker", ::D2Client::UNIT::Missile::d2lua_ov_4289, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4290, "D2Client.UNIT.Missile.MISSILE_CltDoFn28_MephistoDoNotDraw", ::D2Client::UNIT::Missile::d2lua_ov_4290, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4291, "D2Client.UNIT.Missile.MISSILE_CltDoFn29_AndyControl", ::D2Client::UNIT::Missile::d2lua_ov_4291, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4292, "D2Client.UNIT.Missile.MISSILE_CltDoFn30_TowerChestSpawner", ::D2Client::UNIT::Missile::d2lua_ov_4292, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4293, "D2Client.UNIT.Missile.MISSILE_CltDoFn44_Distraction", ::D2Client::UNIT::Missile::d2lua_ov_4293, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4294, "D2Client.UNIT.Missile.MISSILE_CltDoFn45_DistractionFog", ::D2Client::UNIT::Missile::d2lua_ov_4294, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4295, "D2Client.UNIT.Missile.MISSILE_CltDoFn46_LightningTrailingJavelin", ::D2Client::UNIT::Missile::d2lua_ov_4295, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4296, "D2Client.UNIT.Missile.MISSILE_CltDoFn68_SucFireball", ::D2Client::UNIT::Missile::d2lua_ov_4296, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4297, "D2Client.UNIT.Missile.MISSILE_CltDoFn47_MoltenBoulder", ::D2Client::UNIT::Missile::d2lua_ov_4297, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4298, "D2Client.UNIT.Missile.MISSILE_CltDoFn48_EruptionCenter", ::D2Client::UNIT::Missile::d2lua_ov_4298, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4299, "D2Client.UNIT.Missile.MISSILE_CltDoFn49_Vines", ::D2Client::UNIT::Missile::d2lua_ov_4299, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4300, "D2Client.UNIT.Missile.MISSILE_CltDoFn50_Volcano", ::D2Client::UNIT::Missile::d2lua_ov_4300, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4301, "D2Client.UNIT.Missile.MISSILE_CltDoFn51_RecyclerDelay", ::D2Client::UNIT::Missile::d2lua_ov_4301, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4302, "D2Client.UNIT.Missile.MISSILE_CltDoFn52_WakeMaker", ::D2Client::UNIT::Missile::d2lua_ov_4302, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4303, "D2Client.UNIT.Missile.MISSILE_CltDoFn53_TigerFury", ::D2Client::UNIT::Missile::d2lua_ov_4303, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4304, "D2Client.UNIT.Missile.MISSILE_CltDoFn56_BaalTauntControl", ::D2Client::UNIT::Missile::d2lua_ov_4304, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4305, "D2Client.UNIT.Missile.MISSILE_CltDoFn57_BladeShield", ::D2Client::UNIT::Missile::d2lua_ov_4305, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4306, "D2Client.UNIT.Missile.MISSILE_CltDoFn58_RoyalStrikeChaosIce", ::D2Client::UNIT::Missile::d2lua_ov_4306, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4307, "D2Client.UNIT.Missile.MISSILE_CltDoFn37_DiabloAppears", ::D2Client::UNIT::Missile::d2lua_ov_4307, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4308, "D2Client.UNIT.Missile.MISSILE_CltDoFn41_HfSpirit", ::D2Client::UNIT::Missile::d2lua_ov_4308, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4309, "D2Client.UNIT.Missile.MISSILE_CltDoFn40_HfFragment3", ::D2Client::UNIT::Missile::d2lua_ov_4309, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4310, "D2Client.UNIT.Missile.MISSILE_CltDoFn39_HfFragment", ::D2Client::UNIT::Missile::d2lua_ov_4310, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4311, "D2Client.UNIT.Missile.MISSILE_CltDoFn38_HfControl", ::D2Client::UNIT::Missile::d2lua_ov_4311, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4312, "D2Client.UNIT.Missile.MISSILE_CltDoFn42_IzualControl", ::D2Client::UNIT::Missile::d2lua_ov_4312, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4313, "D2Client.UNIT.Missile.MISSILE_CltDoFn31_HoradricStaff", ::D2Client::UNIT::Missile::d2lua_ov_4313, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4314, "D2Client.UNIT.Missile.MISSILE_CltDoFn32_RadamentDeath", ::D2Client::UNIT::Missile::d2lua_ov_4314, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4315, "D2Client.UNIT.Missile.MISSILE_CltDoFn33_TaintedSunControl", ::D2Client::UNIT::Missile::d2lua_ov_4315, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4316, "D2Client.UNIT.Missile.MISSILE_CltDoFn34_TaintedSunBall", ::D2Client::UNIT::Missile::d2lua_ov_4316, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4317, "D2Client.UNIT.Missile.MISSILE_CltDoFn35_QueenDeathCenter", ::D2Client::UNIT::Missile::d2lua_ov_4317, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4318, "D2Client.UNIT.Missile.MISSILE_CltDoFn36_DurielDeathControl", ::D2Client::UNIT::Missile::d2lua_ov_4318, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4319, "D2Client.UNIT.Missile.MISSILE_CltDoFn61_OverseerControl", ::D2Client::UNIT::Missile::d2lua_ov_4319, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4320, "D2Client.UNIT.Missile.MISSILE_CltDoFn62_NehlithakControl", ::D2Client::UNIT::Missile::d2lua_ov_4320, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4321, "D2Client.UNIT.Missile.MISSILE_CltDoFn63_NehlithakOrbit", ::D2Client::UNIT::Missile::d2lua_ov_4321, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4322, "D2Client.UNIT.Missile.MISSILE_CltDoFn64_BaalFxControl", ::D2Client::UNIT::Missile::d2lua_ov_4322, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4323, "D2Client.UNIT.Missile.MISSILE_CltDoFn65_BaalFxSpirit", ::D2Client::UNIT::Missile::d2lua_ov_4323, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4324, "D2Client.UNIT.Missile.MISSILE_CltDoFn59_WorldStoneChip", ::D2Client::UNIT::Missile::d2lua_ov_4324, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4325, "D2Client.UNIT.Missile.MISSILE_CltDoFn54_AnyaCenter", ::D2Client::UNIT::Missile::d2lua_ov_4325, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4326, "D2Client.UNIT.Missile.MISSILE_CltDoFn55_AncientDeathCenter", ::D2Client::UNIT::Missile::d2lua_ov_4326, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4327, "D2Client.UNIT.Missile.MISSILE_CltDoFn60_Hurricane", ::D2Client::UNIT::Missile::d2lua_ov_4327, 4, "vw", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Unit_Missile = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

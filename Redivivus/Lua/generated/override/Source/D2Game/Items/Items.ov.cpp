@@ -4,15 +4,15 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::ITEMS::Items { constexpr auto d2lua_ov_8161 = &Unreferenced_0059f820; }
-namespace D2Game::ITEMS::Items { constexpr auto d2lua_ov_8162 = &MISSILES_RemoveAll; }
+namespace D2Game::ITEMS::Items { constexpr auto d2lua_ov_8162 = &Unreferenced_0059f820; }
+namespace D2Game::ITEMS::Items { constexpr auto d2lua_ov_8163 = &MISSILES_RemoveAll; }
 
-D2LUA_OV_CHECK("D2Game.ITEMS.Items.Unreferenced_0059f820", ::D2Game::ITEMS::Items::d2lua_ov_8161, "vp");
-D2LUA_OV_CHECK("D2Game.ITEMS.Items.MISSILES_RemoveAll", ::D2Game::ITEMS::Items::d2lua_ov_8162, "vp");
+D2LUA_OV_CHECK("D2Game.ITEMS.Items.Unreferenced_0059f820", ::D2Game::ITEMS::Items::d2lua_ov_8162, "vp");
+D2LUA_OV_CHECK("D2Game.ITEMS.Items.MISSILES_RemoveAll", ::D2Game::ITEMS::Items::d2lua_ov_8163, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8161, "D2Game.ITEMS.Items.Unreferenced_0059f820", ::D2Game::ITEMS::Items::d2lua_ov_8161, 2, "vp", "D2Unref0059f820Strc"),
-    D2LUA_OV(8162, "D2Game.ITEMS.Items.MISSILES_RemoveAll", ::D2Game::ITEMS::Items::d2lua_ov_8162, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(8162, "D2Game.ITEMS.Items.Unreferenced_0059f820", ::D2Game::ITEMS::Items::d2lua_ov_8162, 2, "vp", "D2Unref0059f820Strc"),
+    D2LUA_OV(8163, "D2Game.ITEMS.Items.MISSILES_RemoveAll", ::D2Game::ITEMS::Items::d2lua_ov_8163, 2, "vp", "SGAMEDATA"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Items_Items = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
