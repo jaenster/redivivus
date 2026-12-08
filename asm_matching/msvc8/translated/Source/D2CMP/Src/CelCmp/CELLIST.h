@@ -26,18 +26,48 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct CELLIST : public TSHashObject<CEL
     /* 0x24 */ uint32_t nFrameCount;
     /* 0x28 */ uint32_t nDirections;
     /* 0x2C */ TSList<TCELENTRY, TSGetLink<TCELENTRY>> m_frames;
+
+    ::CELLIST * Constructor();
+    ::CELLIST * CopyConstructor(::CELLIST * pSource);
+    void Destructor();
 }; __pragma(pack(pop)) D2_PACKED_END
+
+// CELLIST's implicit default constructor: the hash-object links start unlinked and the frame
+// list starts empty.
+inline ::CELLIST * CELLIST::Constructor() {
+    this->m_linktoslot.Constructor();
+    this->m_linktofull.Constructor();
+    this->m_frames.Constructor();
+    return this;
+}
+
+// CELLIST's implicit copy constructor: the hash-object links start unlinked, the fields are
+// copied, and the frame list starts empty with pSource's link offset. Out-of-line copy 006040b0.
+inline ::CELLIST * CELLIST::CopyConstructor(::CELLIST * pSource) {
+    this->m_linktoslot.Constructor();
+    this->m_linktofull.Constructor();
+    this->dwFlags = pSource->dwFlags;
+    this->nFormat = pSource->nFormat;
+    this->pRawData = pSource->pRawData;
+    this->nFrameCount = pSource->nFrameCount;
+    this->nDirections = pSource->nDirections;
+    this->m_frames.CopyConstructor(&pSource->m_frames);
+    return this;
+}
+
+// CELLIST's implicit destructor: the frame list, then the hash object. Out-of-line copy 00602b20.
+inline void CELLIST::Destructor() {
+    this->m_frames.Destructor();
+    this->TSHashObject<::CELLIST, HASHKEY_NONE>::Destructor();
+}
 
 namespace D2CMP { namespace SRC { namespace CelCmp { namespace CELLIST {
 
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
-void __fastcall Destructor(::CELLIST * pThis, int);
 void __fastcall Unreferenced_00602bd0(struct StormLinkedListStrc * pList, int32_t * pnLinkOffset);
 ::CELLIST * __fastcall ScalarDeletingDestructor(::CELLIST * pThis, int, uint32_t dwFlags);
-// Copy pool metadata from src pool and init free-list sentinel links on this node
-::CELLIST * __fastcall CopyConstructor(::CELLIST * pThis, int, ::CELLIST * pSource);
 #endif // D2_MODULE_D2CMP
 
 }}}} // namespace D2CMP::SRC::CelCmp::CELLIST

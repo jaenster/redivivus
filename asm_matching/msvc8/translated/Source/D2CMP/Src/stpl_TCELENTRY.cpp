@@ -115,32 +115,9 @@ template<> __declspec(noinline) inline void TSList<TCELENTRY, TSGetLink<TCELENTR
     }
 }
 
-template<> void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Destructor() {
-    TSLink<::TCELENTRY>** pBackLink;
-    this->UnlinkAll();
-    TSLink<::TCELENTRY>* pTVar1 = &this->m_terminator;
-    TSLink<::TCELENTRY>* nNext = pTVar1->m_prevlink;
-    if (!nNext) {
-      return;
-    }
+template void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Destructor();
 
-    pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(pTVar1, -1);
-    *pBackLink = nNext;
-    pTVar1->m_prevlink->m_next = pTVar1->m_next;
-    pTVar1->m_prevlink = 0;
-    pTVar1->m_next = 0;
-}
-
-template<> TSList<::TCELENTRY, TSGetLink<TCELENTRY>>* TSList<TCELENTRY, TSGetLink<TCELENTRY>>::CopyConstructor(TSList<::TCELENTRY, TSGetLink<TCELENTRY>>* pSource) {
-    TSLink<::TCELENTRY>* pTVar1 = &this->m_terminator;
-    pTVar1->m_prevlink = 0;
-    pTVar1->m_next = 0;
-    int uPrevHead = pSource->m_linkoffset;
-    pTVar1->m_prevlink = pTVar1;
-    this->m_linkoffset = uPrevHead;
-    this->m_terminator.m_next = ~(uintptr_t)pTVar1;
-    return this;
-}
+template TSList<::TCELENTRY, TSGetLink<TCELENTRY>>* TSList<TCELENTRY, TSGetLink<TCELENTRY>>::CopyConstructor(TSList<::TCELENTRY, TSGetLink<TCELENTRY>>* pSource);
 
 template<> ::TCELENTRY * TSList<TCELENTRY, TSGetLink<TCELENTRY>>::NewNode(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags) {
     ::TCELENTRY* pNewEntryNew = (::TCELENTRY*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::TCELENTRY), D2CMP::SRC::CelCmp::s___AUTCELENTRY___00741f14, -2, dwFlags | 8);
