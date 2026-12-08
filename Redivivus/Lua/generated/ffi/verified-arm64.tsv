@@ -7,6 +7,7 @@ S	ADDRESS_MODE	u	4	4	-	0
 S	BOOL	i	4	4	-	0
 S	BYTE	u	1	1	-	0
 S	BigBuffer	r	24	8	-	0
+S	BigData	r	436	1	-	0
 S	BigStack	r	388	1	-	0
 S	CHAR	i	1	1	-	0
 S	CMDPARAMSVALUE	r	8	8	-	0
@@ -353,8 +354,6 @@ C	ChatCommandProcessor_Slotm580_At208	0	struct
 C	ChatCommandProcessor_Slotm990	0	union
 C	ChatCommandProcessor_Slotm990_At208	0	struct
 C	ChatCommandProcessor_Slotm990_At30c	0	struct
-C	ChatIgnoreList	0	struct
-C	ChatIgnoreListVtable	0	struct
 C	CreateItemIronGolemItem_Slotm10	0	union
 C	D2Act5SpecialPresetStrc	0	struct
 C	D2AdjacentUnitCheckArgStrc	0	struct
@@ -397,7 +396,6 @@ C	D2AsyncData_Line0x128	0	struct
 C	D2AttackSpeedStringStrc	0	struct
 C	D2AuraEnchantedStrc	0	struct
 C	D2AutoMapLvlTbls	0	struct
-C	D2AutomapCellStrc	0	struct
 C	D2AutomapDrawCtxStrc	0	struct
 C	D2AutomapFileEntryStrc	0	struct
 C	D2AutomapLayerStrc	0	struct
@@ -1331,6 +1329,7 @@ C	D2SoundChannelStrc	0	struct
 C	D2SoundEaxEnvironStrc	0	struct
 C	D2SoundEnvironTxt	0	struct
 C	D2SoundListNodeStrc	0	struct
+C	D2SoundPositionStrc	0	struct
 C	D2SoundSmpStrc	0	struct
 C	D2SoundStringKeyStrc	0	struct
 C	D2SoundWavCacheEntryStrc	0	struct
@@ -1547,7 +1546,6 @@ C	IMAGE_SECTION_HEADER	0	struct
 C	INPUT_InventoryLeftClick_Slotm8	0	union
 C	INV_DrawHirelingStats_Slotm10	0	union
 C	ITEM_BuildSetItemTooltip_Slotm8	0	union
-C	IgnoreListVtable	0	struct
 C	Item	0	struct
 C	JPEG_CORE_PROPERTIES	0	struct
 C	KDHELP	1	struct
@@ -1578,6 +1576,8 @@ C	PcxPaletteTrailer	0	struct
 C	Q23_Callback08_MonsterKilled_Slotm8	0	union
 C	QServer	0	struct
 C	ReAlloc_Slotm10	0	union
+C	RsaKey	0	struct
+C	SBigScoped	0	struct
 C	SCMD	0	struct
 C	SCompCodecEntryStrc	0	struct
 C	SCompEncodeCodecEntryStrc	0	struct
@@ -1729,8 +1729,6 @@ V	ChatCommandProcessor_Slotm580_At208	cb0e3ec2e17e3b9b	ok
 V	ChatCommandProcessor_Slotm990	20b9535b75cf4831	ok
 V	ChatCommandProcessor_Slotm990_At208	c0c85dfa2ad812fc	ok
 V	ChatCommandProcessor_Slotm990_At30c	7d82134c08ed39e7	ok
-V	ChatIgnoreList	996f5bfabb5c59c6	ok
-V	ChatIgnoreListVtable	9be347a7dc182498	ok
 V	CreateItemIronGolemItem_Slotm10	fb9e3ef0425e6b90	ok
 V	D2Act5SpecialPresetStrc	180fe1b83c70082a	ok
 V	D2AdjacentUnitCheckArgStrc	47084bfd4d7d2c6b	ok
@@ -1773,12 +1771,11 @@ V	D2AsyncData_Line0x128	54abc1ef0260a964	ok
 V	D2AttackSpeedStringStrc	a54015393772a058	ok
 V	D2AuraEnchantedStrc	b2f9b70574917f97	ok
 V	D2AutoMapLvlTbls	550d82bf2f5eeb20	ok
-V	D2AutomapCellStrc	5ea437bc8ebc6570	ok
 V	D2AutomapDrawCtxStrc	95a18cf34aa74509	ok
 V	D2AutomapFileEntryStrc	848dc0e19c951e54	ok
 V	D2AutomapLayerStrc	a615d6455d463d57	ok
 V	D2AutomapRelatedTxt	317e6e0aa3b7a7ab	ok
-V	D2AutomapStrc	c56099d1b9bb4845	ok
+V	D2AutomapStrc	e8aaebda8b6aab23	ok
 V	D2AutomapTxt	c44549e7653056a0	ok
 V	D2AutomapUnknown	7aff83a1dbaa52a6	ok
 V	D2BNetChatEventStrc	a3f9e00717ba1134	ok
@@ -1848,7 +1845,7 @@ V	D2ClientGameDataStrc	05ed071fc65be772	ok
 V	D2ClientHotKeyStrc	041418ae10e8d4aa	ok
 V	D2ClientLightPulseStrc	aefd10c9398cfe66	ok
 V	D2ClientMonAnimModeEntryStrc	98209c4fa3eb8d58	ok
-V	D2ClientSoundChannelStrc	15f326124c715f2c	ok
+V	D2ClientSoundChannelStrc	59a2f3c6630c5e3a	ok
 V	D2ClientSpriteLoadStatusStrc	729312b5c0ac79a9	ok
 V	D2ClientStrc	1281d22197bb4987	ok
 V	D2ClientTimerStrc	d99c62c341105bf4	ok
@@ -1978,12 +1975,12 @@ V	D2DrlgVertexStrc	f28647d19ec2b5a2	ok
 V	D2DrlgWallLayerGridsStrc	40f9bc9187e95b41	ok
 V	D2DynamicPathCoordsStrc	f5c9622492bc8ec9	ok
 V	D2DynamicPathCoordsUnion	05171527a8d1a3fb	ok
-V	D2DynamicPathStrc	fdb29d48de633548	ok
+V	D2DynamicPathStrc	faf88578fa7a3efc	ok
 V	D2ElemDmgStatTripleStrc	f3627f0adbd97c61	ok
 V	D2ElemTypesTxt	023afe73f1c4279c	ok
 V	D2EndGameUiState	e500736068482ced	ok
 V	D2EscMenuHeaderStrc	f6ec5e54e36a06cd	ok
-V	D2EscMenuItemStrc	b065507121d5c994	ok
+V	D2EscMenuItemStrc	64386b3b0694e421	ok
 V	D2EscMenuUIFlagStrc	eb20280937846247	ok
 V	D2EventControlStrc	39b93dc42717098d	ok
 V	D2EventEntryStrc	05eff0150568c173	ok
@@ -2240,7 +2237,7 @@ V	D2GemsTableStrc	3c190c311308e9a8	ok
 V	D2GemsTxt	8aa0bab06f48a310	ok
 V	D2GfxCellModeCacheStrc	e134f6395a54d2a2	ok
 V	D2GfxCellNodeStrc	92b648aa4a8b75fc	ok
-V	D2GfxDataStrc	9dff058e31943bbe	ok
+V	D2GfxDataStrc	50c6f9b5d7b89add	ok
 V	D2GfxHashEntryStrc	9d5199b0b612cbf8	ok
 V	D2GfxHashTableStrc	164e3552bdd8c934	ok
 V	D2GfxHelperStrc	54750db68aff695f	ok
@@ -2296,7 +2293,7 @@ V	D2InventoryToBeUpdatedStrc	9c2ca7e73bf05409	ok
 V	D2InventoryTxt	ac4cdfc3104a2ddd	ok
 V	D2ItemCalcContextStrc	8f882d0236f255e7	ok
 V	D2ItemClassCandidateStrc	4477f574f4695fef	ok
-V	D2ItemDupeCacheEntryStrc	f55ab3d6ae769383	ok
+V	D2ItemDupeCacheEntryStrc	1d0978689d9e3c78	ok
 V	D2ItemGenContextStrc	4707f2e5a9e61107	ok
 V	D2ItemInventoryNodeStrc	a62de62a759c014f	ok
 V	D2ItemRatioTxt	848063428f9d4bfc	ok
@@ -2397,7 +2394,7 @@ V	D2MonSeqMonsterTbls	cfd14a4bfea9371b	ok
 V	D2MonSeqTxt	59ed75e4633cf057	ok
 V	D2MonSoundsTxt	bd071141bbe6ccd7	ok
 V	D2MonStatAnimEntryStrc	7a000dcad8978c30	ok
-V	D2MonStats2Txt	366015a8dc882427	ok
+V	D2MonStats2Txt	78ed2592fe1e2de6	ok
 V	D2MonStatsExTxtSlot	9257c6c2ca07bfd5	ok
 V	D2MonStatsInitStrc	b414e5cfb16718c9	ok
 V	D2MonStatsTxt	7d49abe1c4a75e8b	ok
@@ -2466,7 +2463,7 @@ V	D2ObjectRngArray	430073596854ad59	ok
 V	D2ObjectRngShrines	8e82d19a5d709a97	ok
 V	D2ObjectRngStrc	f2f6624926675716	ok
 V	D2ObjectSpawnOffsetGroupStrc	30c6c38a1db19279	ok
-V	D2ObjectsTxt	a4dac343789e8781	ok
+V	D2ObjectsTxt	c20619038dc3a664	ok
 V	D2OldSaveHeaderStrc	e738820bc641c32c	ok
 V	D2OnePacketClientStrc	29f0db74d400b6ef	ok
 V	D2OogErrorDataStrc	46b532357d43b6c7	ok
@@ -2614,7 +2611,7 @@ V	D2RendererFunctionsStrc	0b58c1655befeea2	ok
 V	D2RepairTypeEntryStrc	bde1b2b221ada115	ok
 V	D2ResistTableEntry	be5af87f9b96d8eb	ok
 V	D2RoomCollisionGridStrc	21f234af71af0b42	ok
-V	D2RoomCoordListStrc	9364d6bb730edec6	ok
+V	D2RoomCoordListStrc	a20163c31b072af2	ok
 V	D2RoomExStrc	658d4eea80bfa917	ok
 V	D2RoomStrc	d3060098da6933f3	ok
 V	D2RosterLinkListStrc	db9a05945272192e	ok
@@ -2689,7 +2686,7 @@ V	D2SkillCalcTxt	4188f101792377d4	ok
 V	D2SkillCallbackContextStrc	0099ed687ae6883d	ok
 V	D2SkillChargeDescStrc	7bfe3c30cbcb2607	ok
 V	D2SkillCurseArgStrc	68019477e51bc3b2	ok
-V	D2SkillDescTxt	46c216042ecdc91a	ok
+V	D2SkillDescTxt	00b056380e760e59	ok
 V	D2SkillHitCountArgStrc	a899532e38546b21	ok
 V	D2SkillListStrc	2586242c3d8e754d	ok
 V	D2SkillNextTargetSearchStrc	5ad97c7226204ab0	ok
@@ -2703,10 +2700,11 @@ V	D2SmackerGlideBufferStrc	89c8a9eea03028a9	ok
 V	D2SockaddrInStrc	6268b006a20a9d88	ok
 V	D2SocketOffsetStrc	a6a0d2bf556ecd67	ok
 V	D2SoundChannelNodeStrc	99d96895ec0dd051	ok
-V	D2SoundChannelStrc	1d23db7a860e168d	ok
+V	D2SoundChannelStrc	c0a4135185654aa9	ok
 V	D2SoundEaxEnvironStrc	2d200481c6789b44	ok
 V	D2SoundEnvironTxt	470aea3dcf3d3307	ok
 V	D2SoundListNodeStrc	993fd4016f6b513f	ok
+V	D2SoundPositionStrc	f9d0d1e3e384cf9e	ok
 V	D2SoundSmpStrc	768ed2587da715b1	ok
 V	D2SoundStringKeyStrc	291edabab28df1b9	ok
 V	D2SoundWavCacheEntryStrc	9050c1f5999814d9	ok
@@ -2923,7 +2921,6 @@ V	IMAGE_SECTION_HEADER	538bf45781f39fda	ok
 V	INPUT_InventoryLeftClick_Slotm8	8da37c1a4b3c5bb4	ok
 V	INV_DrawHirelingStats_Slotm10	77e6a3fd137d58ee	ok
 V	ITEM_BuildSetItemTooltip_Slotm8	7bb58ab2a9eab4f3	ok
-V	IgnoreListVtable	ecb8e62beef7c072	ok
 V	Item	ae996dbb4fe8de71	ok
 V	JPEG_CORE_PROPERTIES	2cc97b832a543364	ok
 V	KDHELP	8b99995f526671c3	ok
@@ -2954,6 +2951,8 @@ V	PcxPaletteTrailer	91396faaea690ebe	ok
 V	Q23_Callback08_MonsterKilled_Slotm8	15995958079101c6	ok
 V	QServer	701bf86513849d34	ok
 V	ReAlloc_Slotm10	31dd061863add448	ok
+V	RsaKey	92da77ed05e63320	ok
+V	SBigScoped	518a3bef0a4675f7	ok
 V	SCMD	d11ac06889f4eeee	ok
 V	SCompCodecEntryStrc	0564ba6f24867e2a	ok
 V	SCompEncodeCodecEntryStrc	235ee63f35f653a0	ok

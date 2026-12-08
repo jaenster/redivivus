@@ -738,6 +738,11 @@ export interface D2AutomapRelatedTxt {
     nIndex: number;
     nCount: number;
 }
+/** struct D2AutomapStrc (Source/D2Client/D2Client.h). */
+export interface D2AutomapStrc {
+    pAutomapCellList: CArray<CData>;
+    pNext: Pointer<"D2AutomapStrc">;
+}
 /** struct D2AutomapTxt (Source/D2Common/DataTbls/LvlTbls.h). */
 export interface D2AutomapTxt {
     LevelName: CArray<number>;
@@ -1532,10 +1537,97 @@ export interface D2ClientMonAnimModeEntryStrc {
     nField4: number;
     nField8: number;
 }
+/** struct D2ClientSoundChannelStrc (Source/D2Client/D2Client.h). */
+export interface D2ClientSoundChannelStrc {
+    pSoundSmp: Pointer<"D2SoundSmpStrc">;
+    nChannelType: number;
+    pActiveSound: Pointer<"D2SoundChannelStrc">;
+    sLastPosition: D2SoundPositionStrc;
+    nLastVolume: number;
+    dwLastEaxObstruction: number;
+}
 /** struct D2ClientSpriteLoadStatusStrc (Source/globals/globals.h). */
 export interface D2ClientSpriteLoadStatusStrc {
     aLoaded: CArray<number>;
     aAsyncPending: CArray<number>;
+}
+/** struct D2ClientStrc (Source/D2Client/D2Client.h). */
+export interface D2ClientStrc {
+    nClientNo: number;
+    ConnectionState: number;
+    nClass: number;
+    nPad09: number;
+    nCharacterStatus: number;
+    nCharTemplate: number;
+    szCharName: CArray<number>;
+    szAccName: CArray<number>;
+    nPad5D: CArray<number>;
+    dwPlayerData: number;
+    unk0x64: number;
+    pRealm: number;
+    nStartSkill: number;
+    unk0x70: number;
+    unk0x74: number;
+    dwMapSeed: number;
+    nSaveAppearanceBuffer: CArray<number>;
+    nPlayerType: number;
+    dwPlayerGUID: number;
+    pPlayer: Pointer<"D2UnitStrc">;
+    dwSave: number;
+    pSaveGame: Pointer<"D2SaveFileHeaderStrc">;
+    nSaveOpenSize: number;
+    nSaveCurrentSize: number;
+    nFileSize: number;
+    nSaveChecksum: number;
+    ftFileTime: CData;
+    nAttachedUnitType: number;
+    dwAttachedUnitGUID: number;
+    unk0x1A0: number;
+    unk0x1A4: number;
+    pGame: Pointer<"SGAMEDATA">;
+    nAct: number;
+    unk0x1AD: number;
+    nPad1AE: CArray<number>;
+    dwRoomTicker: number;
+    pRoom: Pointer<"D2RoomStrc">;
+    pDispatchList: Pointer<"D2PacketListStrc">;
+    pPacketList: Pointer<"D2PacketListStrc">;
+    pEmpty: Pointer<"D2PacketListStrc">;
+    dwPacketsInList: number;
+    nPacketBuffer: D2ClientVisibilityBufferStrc;
+    dwLastWarpFrame: CArray<number>;
+    fClientFlags: number;
+    dwTimeOut: number;
+    pHotKeys: CArray<D2ClientHotKeyStrc>;
+    bWeaponSwap: number;
+    bUnused: boolean;
+    wGuildFlags: number;
+    szGuildTag: CArray<number>;
+    szGuildName: CArray<number>;
+    nGuildInfo: CArray<number>;
+    nGuildInfoPad: number;
+    dwGolemGUID: number;
+    dwCreateTime: number;
+    pPlayerBasicsData: Pointer<"D2PlayerBasicsData">;
+    wCurrentLife: number;
+    wCurrentMana: number;
+    wCurrentStamina: number;
+    nLifePotionPercent: number;
+    nManaPotionPercent: number;
+    wXpos: number;
+    wYpos: number;
+    wTargetXOffset: number;
+    wTargetYOffset: number;
+    dwPlayerGold: number;
+    dwCurrentExp: number;
+    pNext: Pointer<"D2ClientStrc">;
+    pServerNext: Pointer<"D2ClientStrc">;
+    pNextInListByName: Pointer<"D2ClientStrc">;
+    tQServerExt: D2QServerClientStrcExt;
+    nExpLoss: number;
+    dwLangId: number;
+    unk0x510: number;
+    unk0x514: number;
 }
 /** struct D2ClientTimerStrc (Source/D2Client/D2Client.h). */
 export interface D2ClientTimerStrc {
@@ -3254,6 +3346,61 @@ export interface D2DynamicPathCoordsUnion {
     tSubtile: D2DynamicPathCoordsStrc;
     tFixed: CData;
 }
+/** struct D2DynamicPathStrc (Source/D2Common/D2Common.h). */
+export interface D2DynamicPathStrc {
+    Coords: D2DynamicPathCoordsUnion;
+    ScreenPos: CData;
+    tTargetCoord: D2PathPointStrc;
+    tPrevTargetCoord: D2PathPointStrc;
+    tSavedTargetCoord: D2PathPointStrc;
+    pRoom: Pointer<"D2RoomStrc">;
+    pRoomNext: Pointer<"D2RoomStrc">;
+    nPathPointIndex: number;
+    dwPathPoints: number;
+    pServerPath: Pointer<"D2DynamicPathStrc">;
+    pOwner: Pointer<"D2UnitStrc">;
+    nFlags: number;
+    nSavedPathPoints: number;
+    ePathType: number;
+    dwPrevPathType: number;
+    nUnitSize: number;
+    nCollisionPattern: number;
+    nCollisionFlag: number;
+    nMoveTestCollisionMask: number;
+    eCollisionFlag: number;
+    _pad56: number;
+    pTargetUnit: Pointer<"D2UnitStrc">;
+    eTargetType: number;
+    nTargetGUID: number;
+    nDirection: number;
+    nNewDirection: number;
+    nDiffDirection: number;
+    nMissileSubOffset: number;
+    nMissileOffset: number;
+    _pad69: number;
+    nDirectionVectorX: number;
+    nDirectionVectorY: number;
+    nVelocityX: number;
+    nVelocityY: number;
+    _pad7A: number;
+    dwVelocity: number;
+    nCurrentVelocity: number;
+    nMaxVelocity: number;
+    nAcceleration: number;
+    nAccelerationCounter: number;
+    nDist: number;
+    nDistMax: number;
+    nIdaStarVariable: number;
+    nStepNum: number;
+    nDistance: number;
+    _pad95: number;
+    _pad96: number;
+    _pad97: number;
+    nDirOffset: number;
+    PathPoints: CArray<D2PathPointStrc>;
+    nSaveCoordsSize: number;
+    SaveCoords: CArray<D2PathPointStrc>;
+}
 /** struct D2ElemDmgStatTripleStrc (Source/D2Client/D2Client.h). */
 export interface D2ElemDmgStatTripleStrc {
     nMinDamageStat: number;
@@ -3277,6 +3424,23 @@ export interface D2EscMenuHeaderStrc {
     nRowHeight: number;
     nStarOffset: number;
     nBarYOffset: number;
+}
+/** struct D2EscMenuItemStrc (Source/D2Client/D2Client.h). */
+export interface D2EscMenuItemStrc {
+    nMenuItemType: number;
+    nExpansionOnly: number;
+    nYPosition: number;
+    szLocalizedImagePath: CArray<number>;
+    fpVisibilityCheck: Pointer<"void">;
+    fpClickCallback: Pointer<"void">;
+    fpInitCallback: Pointer<"void">;
+    fpDrawCallback: Pointer<"void">;
+    nSubImageCount: number;
+    nImageIndex: number;
+    bSelected: number;
+    szSubImagePath: CArray<CArray<number>>;
+    pDC6Main: Pointer<"DC6">;
+    pDC6SubImages: CArray<Pointer<"DC6">>;
 }
 /** struct D2EscMenuUIFlagStrc (Source/D2Client/D2Client.h). */
 export interface D2EscMenuUIFlagStrc {
@@ -8998,6 +9162,31 @@ export interface D2GfxCellNodeStrc {
     field_0x20: number;
     field_0x24: number;
     field_0x28: number;
+}
+/** struct D2GfxDataStrc (Source/D2Client/D2Client.h). */
+export interface D2GfxDataStrc {
+    nFrameNumber: number;
+    dwFlags: number;
+    nComponentType: number;
+    pad_0x6: CArray<number>;
+    eUnitType: number;
+    nClassId: number;
+    nMode: number;
+    nOverlayId: number;
+    nUnitToken: number;
+    szUnitToken: CArray<number>;
+    nCompositToken: number;
+    szCompositToken: CArray<number>;
+    nArmorToken: number;
+    nModeToken: number;
+    nWeaponClass: number;
+    szFilename: Pointer<"char">;
+    nFrameCount: number;
+    pDC6: Pointer<"DC6">;
+    bLoaded: number;
+    pDC6Block: Pointer<"DC6Block">;
+    nDirection: number;
+    dwRenderFlags: number;
 }
 /** struct D2GfxHashEntryStrc (Source/D2CMP/D2CMP.h). */
 export interface D2GfxHashEntryStrc {
@@ -16785,6 +16974,14 @@ export interface D2ItemClassCandidateStrc {
     nItemsTxtIdx: number;
     pItemsTxt: Pointer<"D2ItemsTxt">;
 }
+/** struct D2ItemDupeCacheEntryStrc (Source/D2Game/Player/PlayerSave.h). */
+export interface D2ItemDupeCacheEntryStrc {
+    dwCode: number;
+    dwFileIndex: number;
+    nItemLevel: number;
+    nInitSeed: number;
+    nModSeed: number;
+}
 /** struct D2ItemGenContextStrc (Source/D2Game/D2Game.h). */
 export interface D2ItemGenContextStrc {
     pUnit: Pointer<"D2UnitStrc">;
@@ -22217,6 +22414,92 @@ export interface D2MonStatAnimEntryStrc {
     dwFlags: number;
     dwValidFlags: number;
 }
+/** struct D2MonStats2Txt (Source/D2Client/D2Client.h). */
+export interface D2MonStats2Txt {
+    Id: number;
+    field_0x2: number;
+    field_0x3: number;
+    noGfxHitTest: number;
+    noMap: number;
+    noOvly: number;
+    isSel: number;
+    alSel: number;
+    noSel: number;
+    shiftSel: number;
+    corpseSel: number;
+    revive: number;
+    isAtt: number;
+    isSmall: number;
+    large: number;
+    soft: number;
+    critter: number;
+    shadow: number;
+    noUniqueShift: number;
+    compositeDeath: number;
+    inert: number;
+    objCol: number;
+    deadCol: number;
+    unflatDead: number;
+    aFlagBytes: CArray<number>;
+    field_0x7: number;
+    SizeX: number;
+    SizeY: number;
+    spawnCol: number;
+    Height: number;
+    overlayHeight: number;
+    pixHeight: number;
+    MeleeRng: number;
+    field_0xf: number;
+    BaseW: number;
+    HitClass: number;
+    aComponents: CArray<number>;
+    byTotalFrames: number;
+    aCompCodes: CArray<number>;
+    field_0xe6: number;
+    field_0xe7: number;
+    HD: CArray<number>;
+    field_0xea: number;
+    field_0xeb: number;
+    TotalPieces: number;
+    field_0xed: number;
+    field_0xee: number;
+    field_0xef: number;
+    mDT: CArray<number>;
+    field_0xf2: number;
+    field_0xf3: number;
+    byDirDT: CArray<number>;
+    A1mv: CArray<number>;
+    field_0x106: number;
+    field_0x107: number;
+    byInfernoLen: number;
+    byInfernoAnim: number;
+    byInfernoRollback: number;
+    byResurrectMode: number;
+    wResurrectSkill: number;
+    nHtTop: number;
+    nHtLeft: number;
+    nHtWidth: number;
+    nHtHeight: number;
+    field_0x116: number;
+    field_0x117: number;
+    nAutomapCel: number;
+    byLocalBlood: number;
+    byBleed: number;
+    byLight: number;
+    byLgtR: number;
+    byLgtG: number;
+    byLgtB: number;
+    byUtrans: CArray<number>;
+    field_0x125: number;
+    field_0x126: number;
+    field_0x127: number;
+    nHeart: number;
+    nBodyPart: number;
+    byRestore: number;
+    field_0x131: number;
+    field_0x132: number;
+    field_0x133: number;
+}
 /** union D2MonStatsExTxtSlot (Source/D2Game/Monster/Monster.h). */
 export interface D2MonStatsExTxtSlot {
     pMonPropTxt: Pointer<"D2MonPropTxt">;
@@ -23004,6 +23287,103 @@ export interface D2ObjectSpawnOffsetGroupStrc {
     pOffsets: Pointer<"int">;
     nCount: number;
 }
+/** struct D2ObjectsTxt (Source/D2Common/DataTbls/ObjectTbls.h). */
+export interface D2ObjectsTxt {
+    Name: CArray<number>;
+    NameWideString: CArray<number>;
+    Token: CArray<number>;
+    field_0xc2: number;
+    SpawnMax: number;
+    Selectable: CArray<boolean>;
+    TrapProb: number;
+    field_0xcd: number;
+    field_0xce: number;
+    field_0xcf: number;
+    SizeX: number;
+    SizeY: number;
+    FrameCnt: CArray<number>;
+    FrameDelta: CArray<number>;
+    CycleAnim: CArray<boolean>;
+    Lit: CArray<number>;
+    BlocksLight: CArray<boolean>;
+    HasCollision: CArray<boolean>;
+    IsAttackable: boolean;
+    Start: CArray<number>;
+    OrderFlag: CArray<number>;
+    EnvEffect: boolean;
+    IsDoor: boolean;
+    BlocksVis: boolean;
+    Orientation: number;
+    PreOperate: boolean;
+    Trans: number;
+    Mode: CArray<boolean>;
+    field_0x147: number;
+    Xoffset: number;
+    Yoffset: number;
+    Draw: boolean;
+    HD: boolean;
+    TR: boolean;
+    LG: boolean;
+    RA: boolean;
+    LA: boolean;
+    RH: boolean;
+    LH: boolean;
+    SH: boolean;
+    S1: boolean;
+    S2: boolean;
+    S3: boolean;
+    S4: boolean;
+    S5: boolean;
+    S6: boolean;
+    S7: boolean;
+    S8: boolean;
+    TotalPieces: number;
+    XSpace: number;
+    YSpace: number;
+    Red: number;
+    Green: number;
+    Blue: number;
+    SubClass: number;
+    NameOffset: number;
+    field_0x16c: number;
+    MonsterOK: boolean;
+    OperateRange: number;
+    ShrineFunction: number;
+    Act: number;
+    Lockable: boolean;
+    Gore: boolean;
+    Restore: boolean;
+    RestoreVirgins: boolean;
+    Sync: boolean;
+    field_0x176: number;
+    field_0x177: number;
+    Parm: CArray<number>;
+    nTgtFX: number;
+    nTgtFY: number;
+    nTgtBX: number;
+    nTgtBY: number;
+    Damage: number;
+    CollisionSubst: boolean;
+    field_0x19e: number;
+    field_0x19f: number;
+    Left: number;
+    Top: number;
+    Width: number;
+    Height: number;
+    Beta: number;
+    InitFn: number;
+    PopulateFn: number;
+    OperateFn: number;
+    ClientFn: number;
+    Overlay: boolean;
+    BlockMissile: number;
+    DrawUnder: boolean;
+    OpenWarp: boolean;
+    field_0x1b9: number;
+    field_0x1ba: number;
+    field_0x1bb: number;
+    AutoMap: number;
+}
 /** struct D2OldSaveHeaderStrc (Source/D2Game/Player/PlayerSave.h). */
 export interface D2OldSaveHeaderStrc {
     dwMagic: number;
@@ -23328,6 +23708,18 @@ export interface D2PathPosStrc {
     nDirection: number;
     nXpos: number;
     nYpos: number;
+}
+/** struct D2PathSegmentStrc (Source/D2Common/Drlg/Path.h). */
+export interface D2PathSegmentStrc {
+    tStart: D2PathPointStrc;
+    tTarget: D2PathPointStrc;
+    tDirection: CData;
+    nVelocityX: number;
+    nVelocityY: number;
+    nSpeed: number;
+    nDirection: number;
+    _pad1D: CArray<number>;
+    dwFlags: number;
 }
 /** union D2PathUnion (Source/D2Common/D2Common.h). */
 export interface D2PathUnion {
@@ -25203,6 +25595,15 @@ export interface D2RoomCollisionGridStrc {
     pMapStart: Pointer<"eCollisionFlags">;
     aMap: CArray<number>;
 }
+/** struct D2RoomCoordListStrc (Source/D2Common/D2Common.h). */
+export interface D2RoomCoordListStrc {
+    pBox: CData;
+    pRect: CData;
+    bNode: number;
+    nRoomActive: number;
+    nIndex: number;
+    pNext: Pointer<"D2RoomCoordListStrc">;
+}
 /** struct D2RoomExStrc (Source/D2Common/D2Common.h). */
 export interface D2RoomExStrc {
     pOrth: Pointer<"D2DrlgOrthStrc">;
@@ -25994,6 +26395,48 @@ export interface D2SkillCurseArgStrc {
     anStatIds: CArray<number>;
     anStatValues: CArray<number>;
 }
+/** struct D2SkillDescTxt (Source/D2Common/D2Common.h). */
+export interface D2SkillDescTxt {
+    skilldesc: number;
+    skillpage: number;
+    skillrow: number;
+    skillcolumn: number;
+    ListRow: number;
+    ListPool: number;
+    iconcel: number;
+    strName: number;
+    strShort: number;
+    strLong: number;
+    strAlt: number;
+    strMana: number;
+    descdam: number;
+    descatt: number;
+    field_0x16: number;
+    field_0x17: number;
+    ddamCalc1: number;
+    ddamCalc2: number;
+    dmelem: CArray<number>;
+    field_0x23: number;
+    dmmin: CArray<number>;
+    dmmax: CArray<number>;
+    descmissile: CArray<number>;
+    descline: CArray<number>;
+    dsc2line: CArray<number>;
+    dsc3line: CArray<number>;
+    field_0x53: number;
+    desctexta: CArray<number>;
+    dsc2texta: CArray<number>;
+    dsc3texta: CArray<number>;
+    desctextb: CArray<number>;
+    dsc2textb: CArray<number>;
+    dsc3textb: CArray<number>;
+    desccalca: CArray<number>;
+    dsc2calca: CArray<number>;
+    dsc3calca: CArray<number>;
+    desccalcb: CArray<number>;
+    dsc2calcb: CArray<number>;
+    dsc3calcb: CArray<number>;
+}
 /** struct D2SkillHitCountArgStrc (Source/D2Game/Skills/SkillPal.h). */
 export interface D2SkillHitCountArgStrc {
     eSkill: number;
@@ -26091,6 +26534,30 @@ export interface D2SoundChannelNodeStrc {
     pChannel: Pointer<"D2SoundChannelStrc">;
     pNext: Pointer<"D2SoundChannelNodeStrc">;
 }
+/** struct D2SoundChannelStrc (Source/D2Client/D2Client.h). */
+export interface D2SoundChannelStrc {
+    pListNode: Pointer<"int">;
+    nSoundId: number;
+    nChannelHandle: number;
+    sPosition: D2SoundPositionStrc;
+    fPanResult: number;
+    nPriority: number;
+    fUnitDistance: number;
+    nParam: number;
+    pUnitList: Pointer<"D2SoundListNodeStrc">;
+    pClientChannel: Pointer<"D2ClientSoundChannelStrc">;
+    nPlayMode: number;
+    nScheduledTime: number;
+    nVolume: number;
+    nPriorityByte: number;
+    bStopFlag: number;
+    undefined_0x41: CArray<number>;
+    bFadeActive: number;
+    nFadeInitialVolume: number;
+    nFadeDir: number;
+    nFadeStartTime: number;
+    nFadeEndTime: number;
+}
 /** struct D2SoundEaxEnvironStrc (Source/D2Client/D2Client.h). */
 export interface D2SoundEaxEnvironStrc {
     nEnvironment: number;
@@ -26136,6 +26603,12 @@ export interface D2SoundEnvironTxt {
 export interface D2SoundListNodeStrc {
     nItemKey: number | CInt64;
     pNext: Pointer<"D2SoundListNodeStrc">;
+}
+/** struct D2SoundPositionStrc (Source/D2Client/D2Client.h). */
+export interface D2SoundPositionStrc {
+    fX: number;
+    fY: number;
+    fZ: number;
 }
 /** struct D2SoundSmpStrc (Source/D2Client/D2Client.h). */
 export interface D2SoundSmpStrc {
@@ -27917,6 +28390,13 @@ export interface D2WinTrustData {
     dwProvFlags: number;
     dwUIContext: number;
 }
+/** struct D2WinTrustFileInfo (Source/D2Hell/D2HellRoot.h). */
+export interface D2WinTrustFileInfo {
+    cbStruct: number;
+    pcwszFilePath: Pointer<"void">;
+    hFile: Pointer<"void">;
+    pgKnownSubject: Pointer<"GUID">;
+}
 /** struct D2WinWndHandlerStrc (Source/D2Win/D2Win.h). */
 export interface D2WinWndHandlerStrc {
     nType: number;
@@ -28540,6 +29020,15 @@ export interface QServer {
 export interface ReAlloc_Slotm10 {
     pFoundBlock: Pointer<"D2PoolBlockStrc">;
     nOldBlockSize: number;
+}
+/** struct RsaKey (Source/Storm/Source/SSignature.inline.h). */
+export interface RsaKey {
+    tModulus: SBigScoped;
+    tExponent: SBigScoped;
+}
+/** struct SBigScoped (Source/Storm/Source/SSignature.inline.h). */
+export interface SBigScoped {
+    pBig: Pointer<"BigData">;
 }
 /** struct SCMD (Source/Storm/SCMD.h). */
 export interface SCMD {
@@ -29417,6 +29906,7 @@ export interface EngineRecords {
     D2AutomapFileEntryStrc: D2AutomapFileEntryStrc;
     D2AutomapLayerStrc: D2AutomapLayerStrc;
     D2AutomapRelatedTxt: D2AutomapRelatedTxt;
+    D2AutomapStrc: D2AutomapStrc;
     D2AutomapTxt: D2AutomapTxt;
     D2AutomapUnknown: D2AutomapUnknown;
     D2BNetChatEventStrc: D2BNetChatEventStrc;
@@ -29485,7 +29975,9 @@ export interface EngineRecords {
     D2ClientHotKeyStrc: D2ClientHotKeyStrc;
     D2ClientLightPulseStrc: D2ClientLightPulseStrc;
     D2ClientMonAnimModeEntryStrc: D2ClientMonAnimModeEntryStrc;
+    D2ClientSoundChannelStrc: D2ClientSoundChannelStrc;
     D2ClientSpriteLoadStatusStrc: D2ClientSpriteLoadStatusStrc;
+    D2ClientStrc: D2ClientStrc;
     D2ClientTimerStrc: D2ClientTimerStrc;
     D2ClientVisibilityBufferStrc: D2ClientVisibilityBufferStrc;
     D2ClientVisibilityEntryStrc: D2ClientVisibilityEntryStrc;
@@ -29613,10 +30105,12 @@ export interface EngineRecords {
     D2DrlgWallLayerGridsStrc: D2DrlgWallLayerGridsStrc;
     D2DynamicPathCoordsStrc: D2DynamicPathCoordsStrc;
     D2DynamicPathCoordsUnion: D2DynamicPathCoordsUnion;
+    D2DynamicPathStrc: D2DynamicPathStrc;
     D2ElemDmgStatTripleStrc: D2ElemDmgStatTripleStrc;
     D2ElemTypesTxt: D2ElemTypesTxt;
     D2EndGameUiState: D2EndGameUiState;
     D2EscMenuHeaderStrc: D2EscMenuHeaderStrc;
+    D2EscMenuItemStrc: D2EscMenuItemStrc;
     D2EscMenuUIFlagStrc: D2EscMenuUIFlagStrc;
     D2EventControlStrc: D2EventControlStrc;
     D2EventEntryStrc: D2EventEntryStrc;
@@ -29873,6 +30367,7 @@ export interface EngineRecords {
     D2GemsTxt: D2GemsTxt;
     D2GfxCellModeCacheStrc: D2GfxCellModeCacheStrc;
     D2GfxCellNodeStrc: D2GfxCellNodeStrc;
+    D2GfxDataStrc: D2GfxDataStrc;
     D2GfxHashEntryStrc: D2GfxHashEntryStrc;
     D2GfxHashTableStrc: D2GfxHashTableStrc;
     D2GfxHelperStrc: D2GfxHelperStrc;
@@ -29927,6 +30422,7 @@ export interface EngineRecords {
     D2InventoryTxt: D2InventoryTxt;
     D2ItemCalcContextStrc: D2ItemCalcContextStrc;
     D2ItemClassCandidateStrc: D2ItemClassCandidateStrc;
+    D2ItemDupeCacheEntryStrc: D2ItemDupeCacheEntryStrc;
     D2ItemGenContextStrc: D2ItemGenContextStrc;
     D2ItemInventoryNodeStrc: D2ItemInventoryNodeStrc;
     D2ItemRatioTxt: D2ItemRatioTxt;
@@ -30027,6 +30523,7 @@ export interface EngineRecords {
     D2MonSeqTxt: D2MonSeqTxt;
     D2MonSoundsTxt: D2MonSoundsTxt;
     D2MonStatAnimEntryStrc: D2MonStatAnimEntryStrc;
+    D2MonStats2Txt: D2MonStats2Txt;
     D2MonStatsExTxtSlot: D2MonStatsExTxtSlot;
     D2MonStatsInitStrc: D2MonStatsInitStrc;
     D2MonStatsTxt: D2MonStatsTxt;
@@ -30095,6 +30592,7 @@ export interface EngineRecords {
     D2ObjectRngShrines: D2ObjectRngShrines;
     D2ObjectRngStrc: D2ObjectRngStrc;
     D2ObjectSpawnOffsetGroupStrc: D2ObjectSpawnOffsetGroupStrc;
+    D2ObjectsTxt: D2ObjectsTxt;
     D2OldSaveHeaderStrc: D2OldSaveHeaderStrc;
     D2OnePacketClientStrc: D2OnePacketClientStrc;
     D2OogErrorDataStrc: D2OogErrorDataStrc;
@@ -30121,6 +30619,7 @@ export interface EngineRecords {
     D2PathExtractFrameStrc: D2PathExtractFrameStrc;
     D2PathPointStrc: D2PathPointStrc;
     D2PathPosStrc: D2PathPosStrc;
+    D2PathSegmentStrc: D2PathSegmentStrc;
     D2PathUnion: D2PathUnion;
     D2PcxHeaderStrc: D2PcxHeaderStrc;
     D2PcxRgbStrc: D2PcxRgbStrc;
@@ -30241,6 +30740,7 @@ export interface EngineRecords {
     D2RepairTypeEntryStrc: D2RepairTypeEntryStrc;
     D2ResistTableEntry: D2ResistTableEntry;
     D2RoomCollisionGridStrc: D2RoomCollisionGridStrc;
+    D2RoomCoordListStrc: D2RoomCoordListStrc;
     D2RoomExStrc: D2RoomExStrc;
     D2RoomStrc: D2RoomStrc;
     D2RosterLinkListStrc: D2RosterLinkListStrc;
@@ -30315,6 +30815,7 @@ export interface EngineRecords {
     D2SkillCallbackContextStrc: D2SkillCallbackContextStrc;
     D2SkillChargeDescStrc: D2SkillChargeDescStrc;
     D2SkillCurseArgStrc: D2SkillCurseArgStrc;
+    D2SkillDescTxt: D2SkillDescTxt;
     D2SkillHitCountArgStrc: D2SkillHitCountArgStrc;
     D2SkillListStrc: D2SkillListStrc;
     D2SkillNextTargetSearchStrc: D2SkillNextTargetSearchStrc;
@@ -30327,9 +30828,11 @@ export interface EngineRecords {
     D2SockaddrInStrc: D2SockaddrInStrc;
     D2SocketOffsetStrc: D2SocketOffsetStrc;
     D2SoundChannelNodeStrc: D2SoundChannelNodeStrc;
+    D2SoundChannelStrc: D2SoundChannelStrc;
     D2SoundEaxEnvironStrc: D2SoundEaxEnvironStrc;
     D2SoundEnvironTxt: D2SoundEnvironTxt;
     D2SoundListNodeStrc: D2SoundListNodeStrc;
+    D2SoundPositionStrc: D2SoundPositionStrc;
     D2SoundSmpStrc: D2SoundSmpStrc;
     D2SoundStringKeyStrc: D2SoundStringKeyStrc;
     D2SoundWavCacheEntryStrc: D2SoundWavCacheEntryStrc;
@@ -30494,6 +30997,7 @@ export interface EngineRecords {
     D2WinTextBoxListStateStrc: D2WinTextBoxListStateStrc;
     D2WinTimer: D2WinTimer;
     D2WinTrustData: D2WinTrustData;
+    D2WinTrustFileInfo: D2WinTrustFileInfo;
     D2WinWndHandlerStrc: D2WinWndHandlerStrc;
     D2WispFindScratchUnion: D2WispFindScratchUnion;
     D2XSHA1ContextStrc: D2XSHA1ContextStrc;
@@ -30566,6 +31070,8 @@ export interface EngineRecords {
     Q23_Callback08_MonsterKilled_Slotm8: Q23_Callback08_MonsterKilled_Slotm8;
     QServer: QServer;
     ReAlloc_Slotm10: ReAlloc_Slotm10;
+    RsaKey: RsaKey;
+    SBigScoped: SBigScoped;
     SCMD: SCMD;
     SCompCodecEntryStrc: SCompCodecEntryStrc;
     SCompEncodeCodecEntryStrc: SCompEncodeCodecEntryStrc;
