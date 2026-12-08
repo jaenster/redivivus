@@ -631,42 +631,51 @@ template<> inline void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>
     }
 }
 
+// Storm's TSExplicitList constructor as the game expands it inline: the terminator link is
+// zeroed (TSLink's constructor), then made the empty list's self link.
+template<class T, int OFFSET>
+static inline void STPL_ConstructExplicitList(TSExplicitList<T, OFFSET>* pList) {
+    TSLink<T>* pTerminator = &pList->m_terminator;
+    pTerminator->m_prevlink = 0;
+    pTerminator->m_next = 0;
+    pTerminator->m_prevlink = pTerminator;
+    pList->m_linkoffset = OFFSET;
+    pList->m_terminator.m_next = ~(uintptr_t)pTerminator;
+}
+
+// TSGrowableArray's constructor as the game expands it inline: an empty array.
+template<class T>
+static inline void STPL_ConstructGrowableArray(TSGrowableArray<T>* pArray) {
+    pArray->m_alloc = 0;
+    pArray->m_count = 0;
+    pArray->m_data = 0;
+    pArray->m_chunk = 0;
+}
+
+// TSExplicitList::ChangeLinkOffset as the game expands it inline: a list that links its
+// nodes at another offset is emptied and re-terminated.
+template<class T, int OFFSET>
+static inline void STPL_ChangeLinkOffset(TSExplicitList<T, OFFSET>* pList, int32_t nLinkOffset) {
+    if (pList->m_linkoffset != nLinkOffset) {
+      pList->UnlinkAll();
+      TSLink<T>* pTerminator = &pList->m_terminator;
+      pTerminator->m_prevlink = pTerminator;
+      pList->m_linkoffset = nLinkOffset;
+      pList->m_terminator.m_next = ~(uintptr_t)pTerminator;
+    }
+}
+
 template<> inline TSHashTable<::SGAMEDATA, HASHKEY_NONE>* TSHashTable<SGAMEDATA, HASHKEY_NONE>::Constructor() {
     this->pVtable = (TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Vtable*)(void*)TSHashTable<::SGAMEDATA, HASHKEY_NONE>::vftable;
-    TSExplicitList<::SGAMEDATA, -572662307>* pBucket = &this->tFullList;
-    this->tFullList.m_terminator.m_next = 0;
-    TSLink<::SGAMEDATA>* pListHead = &this->tFullList.m_terminator;
-    pListHead->m_prevlink = pListHead;
-    pBucket->m_linkoffset = -0x22222223;
-    this->tFullList.m_terminator.m_next = ~(uintptr_t)pListHead;
-    this->tSlotListArray.m_alloc = 0;
-    this->tSlotListArray.m_count = 0;
-    this->tSlotListArray.m_data = 0;
-    this->tSlotListArray.m_chunk = 0;
+    STPL_ConstructExplicitList(&this->tFullList);
+    STPL_ConstructGrowableArray(&this->tSlotListArray);
     this->nFullnessIndicator = 0;
-    if (pBucket->m_linkoffset != offsetof(::SGAMEDATA, m_linktofull)) {
-      pBucket->UnlinkAll();
-      pListHead = &this->tFullList.m_terminator;
-      pListHead->m_prevlink = pListHead;
-      pBucket->m_linkoffset = offsetof(::SGAMEDATA, m_linktofull);
-      this->tFullList.m_terminator.m_next = ~(uintptr_t)pListHead;
-    }
-
+    STPL_ChangeLinkOffset(&this->tFullList, offsetof(::SGAMEDATA, m_linktofull));
     this->nSlotMask = 3;
     this->tSlotListArray.SetCount(4);
-    uint32_t nBucketIdx = 0;
-    do {
-      pBucket = &this->tSlotListArray.m_data[nBucketIdx];
-      if (pBucket->m_linkoffset != offsetof(::SGAMEDATA, m_linktoslot)) {
-        pBucket->UnlinkAll();
-        pListHead = &pBucket->m_terminator;
-        pListHead->m_prevlink = pListHead;
-        pBucket->m_linkoffset = offsetof(::SGAMEDATA, m_linktoslot);
-        pBucket->m_terminator.m_next = ~(uintptr_t)pListHead;
-      }
-
-      nBucketIdx++;
-    } while (nBucketIdx <= this->nSlotMask);
+    for (uint32_t nBucketIdx = 0; nBucketIdx <= this->nSlotMask; nBucketIdx++) {
+      STPL_ChangeLinkOffset(&this->tSlotListArray.m_data[nBucketIdx], offsetof(::SGAMEDATA, m_linktoslot));
+    }
 
     return this;
 }
