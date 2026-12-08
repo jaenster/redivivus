@@ -1088,12 +1088,10 @@ static BOOL __stdcall SKILLDESC_CalcWeaponDamageRange(D2UnitStrc * pUnit, int * 
     if (!pInventory) {
       return 0;
     }
-    if (!pUnit2 && (pUnit2 = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory) , !pUnit2)) {
-      nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
-      nMinDmg++;
-      nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
-      nMaxDmg += 2;
-    } else {
+    if (!pUnit2) {
+      pUnit2 = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
+    }
+    if (pUnit2) {
       D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit2->nClassId);
       if (bUseWeaponStatList) {
         nMinDmg = D2Common::Stats::StatsEx::STATLIST_GetStatForDamageCalc(pUnit, pUnit2, UNITSTAT_mindamage);
@@ -1108,6 +1106,11 @@ static BOOL __stdcall SKILLDESC_CalcWeaponDamageRange(D2UnitStrc * pUnit, int * 
           nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
         }
       }
+    } else {
+      nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
+      nMinDmg++;
+      nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
+      nMaxDmg += 2;
     }
     if (!nSrcDamage) {
       nSrcDamage = (uint32_t)pSkillsTxt->SrcDam;
@@ -1129,20 +1132,19 @@ static BOOL __stdcall SKILLDESC_CalcWeaponDamageRange(D2UnitStrc * pUnit, int * 
       *pnMaxDamage += nMaxDmg;
     }
 
-    nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
-    int32_t nItemBonusMin = D2Common::Skills::SKILLS_GetItemBonusDamage(pUnit, pUnit2, pSkill, 1);
-    nDamagePctBonus = nDamagePctBonus + nMinDmg + nItemBonusMin;
+    nDamagePctBonus += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
+    nDamagePctBonus += D2Common::Skills::SKILLS_GetItemBonusDamage(pUnit, pUnit2, pSkill, 1);
     nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_mindamage_percent, 0);
     nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
     if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
-      nItemBonusMin = SKILLDESC_GetAuraBonusDamage();
-      if (nItemBonusMin) {
-        nDamagePctBonus += nItemBonusMin;
+      int32_t nAuraBonus = SKILLDESC_GetAuraBonusDamage();
+      if (nAuraBonus) {
+        nDamagePctBonus += nAuraBonus;
         *pnColor = 3;
       }
     }
 
-    nItemBonusMin = 0;
+    int32_t nItemBonusMin = 0;
     if (pUnit2) {
       int sAttrBonus;
       sAttrBonus = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wStrBonus(pUnit2);
