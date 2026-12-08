@@ -131,12 +131,13 @@ static void __stdcall SKILLSCLT_CreateMultiMissileDirected(D2SkillsTxt * pSkills
     static int gnSkillBaseTableIndex[8] = { 0x0, 0x5, 0x7, 0x5, 0x0, -0x5, -0x7, -0x5 }; D2_STATIC_GUARD(gnSkillBaseTableIndex, "D2Client::SKILLS::SKILLSCLT_CreateMultiMissileDirected::gnSkillBaseTableIndex");
 
     uint32_t nIndex = D2_SeedRoll(&pUnit->sSeed) & 7;
-    int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    D2CoordStrc sUnitCoord;
+    sUnitCoord.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    sUnitCoord.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     int32_t nOffsetX = gnSkillBaseTableOffset[nIndex];
     int32_t nOffsetY = gnSkillBaseTableIndex[nIndex];
-    int32_t nSpawnX = nUnitX + nOffsetX;
-    int32_t nSpawnY = nUnitY + nOffsetY;
+    int32_t nSpawnX = sUnitCoord.nX + nOffsetX;
+    int32_t nSpawnY = sUnitCoord.nY + nOffsetY;
     int32_t nMissile = pSkillsTxt->cltmissile[1];
     if (nMissile < 0) {
       return;
