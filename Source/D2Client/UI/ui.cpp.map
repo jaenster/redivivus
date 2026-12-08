@@ -3236,6 +3236,50 @@
         }
       ],
       "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$?UI_ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z$0",
+      "address": "006ca030",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca030"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$?UI_ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z$1",
+      "address": "006ca03b",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca03b"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$?UI_ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z$2",
+      "address": "006ca046",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca046"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$?UI_ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z$3",
+      "address": "006ca051",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca051"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }
