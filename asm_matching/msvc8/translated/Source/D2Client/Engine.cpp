@@ -600,6 +600,14 @@ int __fastcall Unreferenced_004607d0(D2UnitStrc * pUnit) {
     return 0;
 }
 
+int __fastcall Unreferenced_00480400(D2UnitStrc * pUnit) {
+    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+      return pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract;
+    }
+
+    return 0;
+}
+
 int __fastcall Unreferenced_004607f0(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       return pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType;

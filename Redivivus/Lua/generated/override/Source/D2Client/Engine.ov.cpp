@@ -40,12 +40,13 @@ namespace D2Client::Engine { constexpr auto d2lua_ov_1102 = &ENGINE_RunDrawModeG
 namespace D2Client::Engine { constexpr auto d2lua_ov_1103 = &CLIENT_SetUnitFlag; }
 namespace D2Client::Engine { constexpr auto d2lua_ov_1104 = &Unreferenced_00460760; }
 namespace D2Client::Engine { constexpr auto d2lua_ov_1105 = &Unreferenced_004607d0; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_1106 = &Unreferenced_004607f0; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_1107 = &Unreferenced_00460810; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_1108 = &CLIENT_PreloadMonsterCofsInAdjacentRooms; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_1109 = &CLIENT_UpdateUnitLightRadius; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_1110 = &CLIENT_SetUnitLightColor; }
-namespace D2Client::Engine { constexpr auto d2lua_ov_1111 = &CURSOR_SetInitialized; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_1106 = &Unreferenced_00480400; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_1107 = &Unreferenced_004607f0; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_1108 = &Unreferenced_00460810; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_1109 = &CLIENT_PreloadMonsterCofsInAdjacentRooms; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_1110 = &CLIENT_UpdateUnitLightRadius; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_1111 = &CLIENT_SetUnitLightColor; }
+namespace D2Client::Engine { constexpr auto d2lua_ov_1112 = &CURSOR_SetInitialized; }
 
 D2LUA_OV_CHECK("D2Client.Engine.LOADER_SetScreenResolutionTableIndex", ::D2Client::Engine::d2lua_ov_1072, "vn");
 D2LUA_OV_CHECK("D2Client.Engine.LOADER_SetScreenResolutionMode", ::D2Client::Engine::d2lua_ov_1073, "vn");
@@ -83,12 +84,13 @@ D2LUA_OV_CHECK("D2Client.Engine.ENGINE_RunDrawModeGameLoopAlt", ::D2Client::Engi
 D2LUA_OV_CHECK("D2Client.Engine.CLIENT_SetUnitFlag", ::D2Client::Engine::d2lua_ov_1103, "vwnn");
 D2LUA_OV_CHECK("D2Client.Engine.Unreferenced_00460760", ::D2Client::Engine::d2lua_ov_1104, "vwn");
 D2LUA_OV_CHECK("D2Client.Engine.Unreferenced_004607d0", ::D2Client::Engine::d2lua_ov_1105, "nw");
-D2LUA_OV_CHECK("D2Client.Engine.Unreferenced_004607f0", ::D2Client::Engine::d2lua_ov_1106, "nw");
-D2LUA_OV_CHECK("D2Client.Engine.Unreferenced_00460810", ::D2Client::Engine::d2lua_ov_1107, "nw");
-D2LUA_OV_CHECK("D2Client.Engine.CLIENT_PreloadMonsterCofsInAdjacentRooms", ::D2Client::Engine::d2lua_ov_1108, "v");
-D2LUA_OV_CHECK("D2Client.Engine.CLIENT_UpdateUnitLightRadius", ::D2Client::Engine::d2lua_ov_1109, "vwn");
-D2LUA_OV_CHECK("D2Client.Engine.CLIENT_SetUnitLightColor", ::D2Client::Engine::d2lua_ov_1110, "vwn");
-D2LUA_OV_CHECK("D2Client.Engine.CURSOR_SetInitialized", ::D2Client::Engine::d2lua_ov_1111, "vn");
+D2LUA_OV_CHECK("D2Client.Engine.Unreferenced_00480400", ::D2Client::Engine::d2lua_ov_1106, "nw");
+D2LUA_OV_CHECK("D2Client.Engine.Unreferenced_004607f0", ::D2Client::Engine::d2lua_ov_1107, "nw");
+D2LUA_OV_CHECK("D2Client.Engine.Unreferenced_00460810", ::D2Client::Engine::d2lua_ov_1108, "nw");
+D2LUA_OV_CHECK("D2Client.Engine.CLIENT_PreloadMonsterCofsInAdjacentRooms", ::D2Client::Engine::d2lua_ov_1109, "v");
+D2LUA_OV_CHECK("D2Client.Engine.CLIENT_UpdateUnitLightRadius", ::D2Client::Engine::d2lua_ov_1110, "vwn");
+D2LUA_OV_CHECK("D2Client.Engine.CLIENT_SetUnitLightColor", ::D2Client::Engine::d2lua_ov_1111, "vwn");
+D2LUA_OV_CHECK("D2Client.Engine.CURSOR_SetInitialized", ::D2Client::Engine::d2lua_ov_1112, "vn");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(1072, "D2Client.Engine.LOADER_SetScreenResolutionTableIndex", ::D2Client::Engine::d2lua_ov_1072, 4, "vn", ""),
@@ -127,12 +129,13 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(1103, "D2Client.Engine.CLIENT_SetUnitFlag", ::D2Client::Engine::d2lua_ov_1103, 4, "vwnn", "D2UnitStrc"),
     D2LUA_OV(1104, "D2Client.Engine.Unreferenced_00460760", ::D2Client::Engine::d2lua_ov_1104, 4, "vwn", "D2UnitStrc"),
     D2LUA_OV(1105, "D2Client.Engine.Unreferenced_004607d0", ::D2Client::Engine::d2lua_ov_1105, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1106, "D2Client.Engine.Unreferenced_004607f0", ::D2Client::Engine::d2lua_ov_1106, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1107, "D2Client.Engine.Unreferenced_00460810", ::D2Client::Engine::d2lua_ov_1107, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1108, "D2Client.Engine.CLIENT_PreloadMonsterCofsInAdjacentRooms", ::D2Client::Engine::d2lua_ov_1108, 4, "v", ""),
-    D2LUA_OV(1109, "D2Client.Engine.CLIENT_UpdateUnitLightRadius", ::D2Client::Engine::d2lua_ov_1109, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(1110, "D2Client.Engine.CLIENT_SetUnitLightColor", ::D2Client::Engine::d2lua_ov_1110, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(1111, "D2Client.Engine.CURSOR_SetInitialized", ::D2Client::Engine::d2lua_ov_1111, 4, "vn", ""),
+    D2LUA_OV(1106, "D2Client.Engine.Unreferenced_00480400", ::D2Client::Engine::d2lua_ov_1106, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1107, "D2Client.Engine.Unreferenced_004607f0", ::D2Client::Engine::d2lua_ov_1107, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1108, "D2Client.Engine.Unreferenced_00460810", ::D2Client::Engine::d2lua_ov_1108, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1109, "D2Client.Engine.CLIENT_PreloadMonsterCofsInAdjacentRooms", ::D2Client::Engine::d2lua_ov_1109, 4, "v", ""),
+    D2LUA_OV(1110, "D2Client.Engine.CLIENT_UpdateUnitLightRadius", ::D2Client::Engine::d2lua_ov_1110, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(1111, "D2Client.Engine.CLIENT_SetUnitLightColor", ::D2Client::Engine::d2lua_ov_1111, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(1112, "D2Client.Engine.CURSOR_SetInitialized", ::D2Client::Engine::d2lua_ov_1112, 4, "vn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Engine = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

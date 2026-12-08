@@ -4,42 +4,42 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11731 = &GLTEXCACHE_Initialize; }
-namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11732 = &GLTEXCACHE_AppendNodeToTail; }
-namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11733 = &GLTEXCACHE_AppendNodeToFreeTail; }
-namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11734 = &GLTEXCACHE_PopActiveHead; }
-namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11735 = &GLTEXCACHE_PopFreeHead; }
-namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11736 = &GLTEXCACHE_RemoveNodeByIndex; }
-namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11737 = &GLTEXCACHE_AllocateNode; }
-namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11738 = &GLTEXCACHE_PromoteNodeToMRU; }
-namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11739 = &GLTEXCACHE_EvictLRU; }
-namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11740 = &GLTEXCACHE_Destroy; }
-namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11741 = &GLTEXCACHE_EnsureCapacity; }
+namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11732 = &GLTEXCACHE_Initialize; }
+namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11733 = &GLTEXCACHE_AppendNodeToTail; }
+namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11734 = &GLTEXCACHE_AppendNodeToFreeTail; }
+namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11735 = &GLTEXCACHE_PopActiveHead; }
+namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11736 = &GLTEXCACHE_PopFreeHead; }
+namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11737 = &GLTEXCACHE_RemoveNodeByIndex; }
+namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11738 = &GLTEXCACHE_AllocateNode; }
+namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11739 = &GLTEXCACHE_PromoteNodeToMRU; }
+namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11740 = &GLTEXCACHE_EvictLRU; }
+namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11741 = &GLTEXCACHE_Destroy; }
+namespace D2Glide::glTextureCache { constexpr auto d2lua_ov_11742 = &GLTEXCACHE_EnsureCapacity; }
 
-D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_Initialize", ::D2Glide::glTextureCache::d2lua_ov_11731, "npnnn");
-D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_AppendNodeToTail", ::D2Glide::glTextureCache::d2lua_ov_11732, "vpp");
-D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_AppendNodeToFreeTail", ::D2Glide::glTextureCache::d2lua_ov_11733, "vpp");
-D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_PopActiveHead", ::D2Glide::glTextureCache::d2lua_ov_11734, "pp");
-D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_PopFreeHead", ::D2Glide::glTextureCache::d2lua_ov_11735, "pp");
-D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_RemoveNodeByIndex", ::D2Glide::glTextureCache::d2lua_ov_11736, "ppn");
-D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_AllocateNode", ::D2Glide::glTextureCache::d2lua_ov_11737, "np");
-D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_PromoteNodeToMRU", ::D2Glide::glTextureCache::d2lua_ov_11738, "vpn");
-D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_EvictLRU", ::D2Glide::glTextureCache::d2lua_ov_11739, "vp");
-D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_Destroy", ::D2Glide::glTextureCache::d2lua_ov_11740, "vpp");
-D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_EnsureCapacity", ::D2Glide::glTextureCache::d2lua_ov_11741, "np");
+D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_Initialize", ::D2Glide::glTextureCache::d2lua_ov_11732, "npnnn");
+D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_AppendNodeToTail", ::D2Glide::glTextureCache::d2lua_ov_11733, "vpp");
+D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_AppendNodeToFreeTail", ::D2Glide::glTextureCache::d2lua_ov_11734, "vpp");
+D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_PopActiveHead", ::D2Glide::glTextureCache::d2lua_ov_11735, "pp");
+D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_PopFreeHead", ::D2Glide::glTextureCache::d2lua_ov_11736, "pp");
+D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_RemoveNodeByIndex", ::D2Glide::glTextureCache::d2lua_ov_11737, "ppn");
+D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_AllocateNode", ::D2Glide::glTextureCache::d2lua_ov_11738, "np");
+D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_PromoteNodeToMRU", ::D2Glide::glTextureCache::d2lua_ov_11739, "vpn");
+D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_EvictLRU", ::D2Glide::glTextureCache::d2lua_ov_11740, "vp");
+D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_Destroy", ::D2Glide::glTextureCache::d2lua_ov_11741, "vpp");
+D2LUA_OV_CHECK("D2Glide.glTextureCache.GLTEXCACHE_EnsureCapacity", ::D2Glide::glTextureCache::d2lua_ov_11742, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11731, "D2Glide.glTextureCache.GLTEXCACHE_Initialize", ::D2Glide::glTextureCache::d2lua_ov_11731, 4, "npnnn", "GlTextureCacheStrc"),
-    D2LUA_OV(11732, "D2Glide.glTextureCache.GLTEXCACHE_AppendNodeToTail", ::D2Glide::glTextureCache::d2lua_ov_11732, 4, "vpp", "GlTextureCacheStrc|GlTextureCacheNodeStrc"),
-    D2LUA_OV(11733, "D2Glide.glTextureCache.GLTEXCACHE_AppendNodeToFreeTail", ::D2Glide::glTextureCache::d2lua_ov_11733, 4, "vpp", "GlTextureCacheStrc|GlTextureCacheNodeStrc"),
-    D2LUA_OV(11734, "D2Glide.glTextureCache.GLTEXCACHE_PopActiveHead", ::D2Glide::glTextureCache::d2lua_ov_11734, 4, "pp", "GlTextureCacheNodeStrc|GlTextureCacheStrc"),
-    D2LUA_OV(11735, "D2Glide.glTextureCache.GLTEXCACHE_PopFreeHead", ::D2Glide::glTextureCache::d2lua_ov_11735, 4, "pp", "GlTextureCacheNodeStrc|GlTextureCacheStrc"),
-    D2LUA_OV(11736, "D2Glide.glTextureCache.GLTEXCACHE_RemoveNodeByIndex", ::D2Glide::glTextureCache::d2lua_ov_11736, 4, "ppn", "GlTextureCacheNodeStrc|GlTextureCacheStrc"),
-    D2LUA_OV(11737, "D2Glide.glTextureCache.GLTEXCACHE_AllocateNode", ::D2Glide::glTextureCache::d2lua_ov_11737, 4, "np", "GlTextureCacheStrc"),
-    D2LUA_OV(11738, "D2Glide.glTextureCache.GLTEXCACHE_PromoteNodeToMRU", ::D2Glide::glTextureCache::d2lua_ov_11738, 4, "vpn", "GlTextureCacheStrc"),
-    D2LUA_OV(11739, "D2Glide.glTextureCache.GLTEXCACHE_EvictLRU", ::D2Glide::glTextureCache::d2lua_ov_11739, 4, "vp", "GlTextureCacheStrc"),
-    D2LUA_OV(11740, "D2Glide.glTextureCache.GLTEXCACHE_Destroy", ::D2Glide::glTextureCache::d2lua_ov_11740, 4, "vpp", "GlTextureCacheStrc|GlTextureCacheStrc"),
-    D2LUA_OV(11741, "D2Glide.glTextureCache.GLTEXCACHE_EnsureCapacity", ::D2Glide::glTextureCache::d2lua_ov_11741, 4, "np", "GlTextureCacheStrc"),
+    D2LUA_OV(11732, "D2Glide.glTextureCache.GLTEXCACHE_Initialize", ::D2Glide::glTextureCache::d2lua_ov_11732, 4, "npnnn", "GlTextureCacheStrc"),
+    D2LUA_OV(11733, "D2Glide.glTextureCache.GLTEXCACHE_AppendNodeToTail", ::D2Glide::glTextureCache::d2lua_ov_11733, 4, "vpp", "GlTextureCacheStrc|GlTextureCacheNodeStrc"),
+    D2LUA_OV(11734, "D2Glide.glTextureCache.GLTEXCACHE_AppendNodeToFreeTail", ::D2Glide::glTextureCache::d2lua_ov_11734, 4, "vpp", "GlTextureCacheStrc|GlTextureCacheNodeStrc"),
+    D2LUA_OV(11735, "D2Glide.glTextureCache.GLTEXCACHE_PopActiveHead", ::D2Glide::glTextureCache::d2lua_ov_11735, 4, "pp", "GlTextureCacheNodeStrc|GlTextureCacheStrc"),
+    D2LUA_OV(11736, "D2Glide.glTextureCache.GLTEXCACHE_PopFreeHead", ::D2Glide::glTextureCache::d2lua_ov_11736, 4, "pp", "GlTextureCacheNodeStrc|GlTextureCacheStrc"),
+    D2LUA_OV(11737, "D2Glide.glTextureCache.GLTEXCACHE_RemoveNodeByIndex", ::D2Glide::glTextureCache::d2lua_ov_11737, 4, "ppn", "GlTextureCacheNodeStrc|GlTextureCacheStrc"),
+    D2LUA_OV(11738, "D2Glide.glTextureCache.GLTEXCACHE_AllocateNode", ::D2Glide::glTextureCache::d2lua_ov_11738, 4, "np", "GlTextureCacheStrc"),
+    D2LUA_OV(11739, "D2Glide.glTextureCache.GLTEXCACHE_PromoteNodeToMRU", ::D2Glide::glTextureCache::d2lua_ov_11739, 4, "vpn", "GlTextureCacheStrc"),
+    D2LUA_OV(11740, "D2Glide.glTextureCache.GLTEXCACHE_EvictLRU", ::D2Glide::glTextureCache::d2lua_ov_11740, 4, "vp", "GlTextureCacheStrc"),
+    D2LUA_OV(11741, "D2Glide.glTextureCache.GLTEXCACHE_Destroy", ::D2Glide::glTextureCache::d2lua_ov_11741, 4, "vpp", "GlTextureCacheStrc|GlTextureCacheStrc"),
+    D2LUA_OV(11742, "D2Glide.glTextureCache.GLTEXCACHE_EnsureCapacity", ::D2Glide::glTextureCache::d2lua_ov_11742, 4, "np", "GlTextureCacheStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Glide_Src_glTextureCache = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

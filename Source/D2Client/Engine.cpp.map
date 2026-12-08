@@ -1070,6 +1070,17 @@
           "ECX:4"
         ]
       ]
+    },
+    {
+      "name": "Unreferenced_00480400",
+      "address": "00480400",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00480400"
+        }
+      ],
+      "namespace": "D2Client::Engine"
     }
   ]
 }

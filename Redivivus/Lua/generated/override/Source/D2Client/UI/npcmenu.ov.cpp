@@ -4,396 +4,396 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3730 = &NPCMENU_EmptyDialogDrawHandler_Unref_00486e00; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3731 = &NPCMENU_GetMonsterSpecialType; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3732 = &GetInteractedUnit; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3733 = &SetInteractedUnitInfo; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3734 = &GetInteractedUnitClassId; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3735 = &NPCMENU_SelectRandomDialogOption; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3736 = &NPCMENU_RandomizeAllNpcDialogs; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3737 = &NPCMENU_SetUiState; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3738 = &NPCMENU_SetShopOwnerUnit; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3739 = &NPCMENU_SetShopOpened; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3740 = &NPCMENU_IsMessageUnhandled; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3741 = &NPCMENU_FindNextUnhandledMessage; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3742 = &NPCMENU_ScrollCompleteShowNextMessage; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3743 = &Unreferenced_004b1970; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3744 = &NPCMENU_AddHandledMessageId; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3745 = &NPCMENU_CheckQuestDependentCallbacks; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3746 = &inline_NPC_IsInteractableSideNpc; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3747 = &NPCMENU_ShowSelectedDialogOption; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3748 = &NPCMENU_ShowGossipDialog; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3749 = &NPCMENU_ShowIntroduceDialog; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3750 = &NPCMENU_CalculateDialogPosition; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3751 = &NPCMENU_EmptyDialogDrawHandler; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3752 = &NPCMENU_RequestMercResurrect; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3753 = &NPCMENU_HireMerc; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3754 = &NPCMENU_IsItemIdentified; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3755 = &NPCMENU_CanItemBeRepaired; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3756 = &NPCMENU_EmptyDialogDrawHandler_Unref_004b2010; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3757 = &NPCMENU_CainIdentifyOptionCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3758 = &NPCMENU_CloseAllDialogs; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3759 = &NPCMENU_RemoveRowOptionSlot2; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3760 = &NPCMENU_RemoveRowOptionSlot3; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3761 = &NPCMENU_RemoveRowOptionSlot4; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3762 = &NPCMENU_EnableCainIdentifyOption; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3763 = &NPCMENU_InitializeMenuOptions; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3764 = &SubmitItem; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3765 = &NPCMENU_ValidateNpcForShop; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3766 = &NPCMENU_Initialize; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3767 = &NPCMENU_Cleanup; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3768 = &NPCMENU_SetTransactionMode; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3769 = &NPCMENU_ReadGameQuestRecord; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3770 = &thunk_SetInventoryNeedsRefresh; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3771 = &NPCMENU_ExecuteShopTransaction; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3772 = &NPCMENU_CancelShopTransaction; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3773 = &NPCMENU_HandleTransactionComplete; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3774 = &NPCMENU_OnCursorItemRemoved; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3775 = &NPCMENU_OnItemRemovedFromContainer; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3776 = &NPCMENU_OnItemUnequip; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3777 = &NPCMENU_OnItemPutInContainer; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3778 = &NPCMENU_OnItemPutInBelt; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3779 = &NPCMENU_OnItemInShop; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3780 = &NPCMENU_CalculateItemTransactionCost; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3781 = &NPCMENU_IsShopActive; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3782 = &NPCMENU_FindMenuIndexByNpcId; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3783 = &NPCMENU_ConfirmTransactionCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3784 = &NPCMENU_ConfirmTransactionReturn; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3785 = &NPCMENU_ShowTransactionConfirmDialog; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3786 = &GetInteractedUnitGuid; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3787 = &GetQuestInfo; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3788 = &ResetNPCSpeeches; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3789 = &NPCMENU_IsNpcMenuStateActive; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3790 = &NPCMENU_IsAnyNpcDialogOpen; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3791 = &NPCMENU_GetCurrentShopMode; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3792 = &NPCMENU_MarkNpcSpeechesUpdated; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3793 = &Unreferenced_004b3560; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3794 = &NPCMENU_ItemServiceOptionCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3795 = &NPCMENU_EnableCharsiImbueOption; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3796 = &NPCMENU_EnableLarzukSocketOption; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3797 = &NPCMENU_EnableAnyaPersonalizeOption; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3798 = &NPCMENU_ClearHireListAndStopNpcSound; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3799 = &ShopAction; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3800 = &NPCMENU_OnItemEquip; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3801 = &NPCMENU_CloseNpcInteraction; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3802 = &NPCMENU_CloseScrollAndInteraction; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3803 = &NPCMENU_OpenNpcShop; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3804 = &NPCMENU_CloseAndResetAll; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3805 = &NPCMENU_HandlePlayerInteractionEnd; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3806 = &NPCMENU_CloseShopUI; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3807 = &CloseNPCInteract; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3808 = &NPCMENU_CloseCubeUI; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3809 = &NPCMENU_CloseStashUI; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3810 = &NPCMENU_CloseGossipDialog; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3811 = &NPCMENU_CloseConfirmDialogAndInteraction; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3812 = &NPCMENU_SendCainIdentifyItems; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3813 = &NPCMENU_ShowCurrentGossipCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3814 = &NPCMENU_CainIdentifyCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3815 = &NPCMENU_ConfirmDialogOkCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3816 = &NPCMENU_TradeOptionCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3817 = &DRAW_UI_NPC_INTERACTION; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3818 = &NPCMENU_GambleDrawCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3819 = &NPCMENU_GambleMouseCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3820 = &NPCMENU_RepairDrawCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3821 = &NPCMENU_RepairMouseCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3822 = &NPCMENU_TradeDrawCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3823 = &NPCMENU_OpenInteractionDialog; }
-namespace D2Client { constexpr auto d2lua_ov_3824 = &NPCMENU_GetCurrentMenuId; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3825 = &NPCMENU_ShowMainMenuDialog; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3826 = &NPCMENU_OpenInteraction; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3827 = &NPCMENU_WarrivGoEastOptionCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3828 = &NPCMENU_MeshifSailEastOptionCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3829 = &NPCMENU_TyraelTravelToHarrogathOptionCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3830 = &NPCMENU_MeshifSailWestOptionCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3831 = &NPCMENU_WarrivGoWestOptionCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3832 = &NPCMENU_HandleQuestItemPacket; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3833 = &NPCMENU_HandleTradeAccepted; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3834 = &NPCMENU_HandleTradeRejected; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3835 = &NPCMENU_MercDrawCallback1; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3836 = &NPCMENU_ConfirmDialogCancelCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3837 = &NPCMENU_ShowTalkDialog; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3838 = &NPCMENU_ShowNpcActionConfirmDialog; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3839 = &NPCMENU_ReopenTalkDialog; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3840 = &NPCMENU_ShowAkaraRespecConfirm_Unused; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3841 = &NPCMENU_MercListDrawCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3842 = &NPCMENU_BuildMercHireMenu; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3843 = &NPCMENU_HandleTradePacket; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3844 = &NPCMENU_EnableKashyaHireOption; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3845 = &NPCMENU_ConfigureMenuOption; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3846 = &NPCMENU_EnableWarrivGoEastOption; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3847 = &NPCMENU_EnableMeshifSailEastOption; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3848 = &NPCMENU_EnableQualKehkHireOption; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3849 = &NPCMENU_EnableTyraelTravelToHarrogathOption; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3850 = &NPCMENU_HandleMenuSelection; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3851 = &SetPlayersMercInfo; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3852 = &NPCMENU_RefreshMenuDialog; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3853 = &NPCMENU_OnScrollComplete; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3854 = &NPCMENU_TalkOptionCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3855 = &NPCMENU_AkaraRespecOptionCallback; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3856 = &NPCMENU_EnableAkaraRespecOption; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3857 = &UI_HandleNpcInteractionPacket; }
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3858 = &StaticInit_gNpcMenuConfirmDialogStrings; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3731 = &NPCMENU_EmptyDialogDrawHandler_Unref_00486e00; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3732 = &NPCMENU_GetMonsterSpecialType; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3733 = &GetInteractedUnit; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3734 = &SetInteractedUnitInfo; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3735 = &GetInteractedUnitClassId; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3736 = &NPCMENU_SelectRandomDialogOption; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3737 = &NPCMENU_RandomizeAllNpcDialogs; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3738 = &NPCMENU_SetUiState; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3739 = &NPCMENU_SetShopOwnerUnit; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3740 = &NPCMENU_SetShopOpened; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3741 = &NPCMENU_IsMessageUnhandled; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3742 = &NPCMENU_FindNextUnhandledMessage; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3743 = &NPCMENU_ScrollCompleteShowNextMessage; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3744 = &Unreferenced_004b1970; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3745 = &NPCMENU_AddHandledMessageId; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3746 = &NPCMENU_CheckQuestDependentCallbacks; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3747 = &inline_NPC_IsInteractableSideNpc; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3748 = &NPCMENU_ShowSelectedDialogOption; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3749 = &NPCMENU_ShowGossipDialog; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3750 = &NPCMENU_ShowIntroduceDialog; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3751 = &NPCMENU_CalculateDialogPosition; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3752 = &NPCMENU_EmptyDialogDrawHandler; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3753 = &NPCMENU_RequestMercResurrect; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3754 = &NPCMENU_HireMerc; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3755 = &NPCMENU_IsItemIdentified; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3756 = &NPCMENU_CanItemBeRepaired; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3757 = &NPCMENU_EmptyDialogDrawHandler_Unref_004b2010; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3758 = &NPCMENU_CainIdentifyOptionCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3759 = &NPCMENU_CloseAllDialogs; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3760 = &NPCMENU_RemoveRowOptionSlot2; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3761 = &NPCMENU_RemoveRowOptionSlot3; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3762 = &NPCMENU_RemoveRowOptionSlot4; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3763 = &NPCMENU_EnableCainIdentifyOption; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3764 = &NPCMENU_InitializeMenuOptions; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3765 = &SubmitItem; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3766 = &NPCMENU_ValidateNpcForShop; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3767 = &NPCMENU_Initialize; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3768 = &NPCMENU_Cleanup; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3769 = &NPCMENU_SetTransactionMode; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3770 = &NPCMENU_ReadGameQuestRecord; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3771 = &thunk_SetInventoryNeedsRefresh; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3772 = &NPCMENU_ExecuteShopTransaction; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3773 = &NPCMENU_CancelShopTransaction; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3774 = &NPCMENU_HandleTransactionComplete; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3775 = &NPCMENU_OnCursorItemRemoved; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3776 = &NPCMENU_OnItemRemovedFromContainer; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3777 = &NPCMENU_OnItemUnequip; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3778 = &NPCMENU_OnItemPutInContainer; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3779 = &NPCMENU_OnItemPutInBelt; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3780 = &NPCMENU_OnItemInShop; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3781 = &NPCMENU_CalculateItemTransactionCost; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3782 = &NPCMENU_IsShopActive; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3783 = &NPCMENU_FindMenuIndexByNpcId; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3784 = &NPCMENU_ConfirmTransactionCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3785 = &NPCMENU_ConfirmTransactionReturn; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3786 = &NPCMENU_ShowTransactionConfirmDialog; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3787 = &GetInteractedUnitGuid; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3788 = &GetQuestInfo; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3789 = &ResetNPCSpeeches; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3790 = &NPCMENU_IsNpcMenuStateActive; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3791 = &NPCMENU_IsAnyNpcDialogOpen; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3792 = &NPCMENU_GetCurrentShopMode; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3793 = &NPCMENU_MarkNpcSpeechesUpdated; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3794 = &Unreferenced_004b3560; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3795 = &NPCMENU_ItemServiceOptionCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3796 = &NPCMENU_EnableCharsiImbueOption; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3797 = &NPCMENU_EnableLarzukSocketOption; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3798 = &NPCMENU_EnableAnyaPersonalizeOption; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3799 = &NPCMENU_ClearHireListAndStopNpcSound; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3800 = &ShopAction; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3801 = &NPCMENU_OnItemEquip; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3802 = &NPCMENU_CloseNpcInteraction; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3803 = &NPCMENU_CloseScrollAndInteraction; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3804 = &NPCMENU_OpenNpcShop; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3805 = &NPCMENU_CloseAndResetAll; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3806 = &NPCMENU_HandlePlayerInteractionEnd; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3807 = &NPCMENU_CloseShopUI; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3808 = &CloseNPCInteract; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3809 = &NPCMENU_CloseCubeUI; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3810 = &NPCMENU_CloseStashUI; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3811 = &NPCMENU_CloseGossipDialog; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3812 = &NPCMENU_CloseConfirmDialogAndInteraction; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3813 = &NPCMENU_SendCainIdentifyItems; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3814 = &NPCMENU_ShowCurrentGossipCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3815 = &NPCMENU_CainIdentifyCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3816 = &NPCMENU_ConfirmDialogOkCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3817 = &NPCMENU_TradeOptionCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3818 = &DRAW_UI_NPC_INTERACTION; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3819 = &NPCMENU_GambleDrawCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3820 = &NPCMENU_GambleMouseCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3821 = &NPCMENU_RepairDrawCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3822 = &NPCMENU_RepairMouseCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3823 = &NPCMENU_TradeDrawCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3824 = &NPCMENU_OpenInteractionDialog; }
+namespace D2Client { constexpr auto d2lua_ov_3825 = &NPCMENU_GetCurrentMenuId; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3826 = &NPCMENU_ShowMainMenuDialog; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3827 = &NPCMENU_OpenInteraction; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3828 = &NPCMENU_WarrivGoEastOptionCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3829 = &NPCMENU_MeshifSailEastOptionCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3830 = &NPCMENU_TyraelTravelToHarrogathOptionCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3831 = &NPCMENU_MeshifSailWestOptionCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3832 = &NPCMENU_WarrivGoWestOptionCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3833 = &NPCMENU_HandleQuestItemPacket; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3834 = &NPCMENU_HandleTradeAccepted; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3835 = &NPCMENU_HandleTradeRejected; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3836 = &NPCMENU_MercDrawCallback1; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3837 = &NPCMENU_ConfirmDialogCancelCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3838 = &NPCMENU_ShowTalkDialog; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3839 = &NPCMENU_ShowNpcActionConfirmDialog; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3840 = &NPCMENU_ReopenTalkDialog; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3841 = &NPCMENU_ShowAkaraRespecConfirm_Unused; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3842 = &NPCMENU_MercListDrawCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3843 = &NPCMENU_BuildMercHireMenu; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3844 = &NPCMENU_HandleTradePacket; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3845 = &NPCMENU_EnableKashyaHireOption; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3846 = &NPCMENU_ConfigureMenuOption; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3847 = &NPCMENU_EnableWarrivGoEastOption; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3848 = &NPCMENU_EnableMeshifSailEastOption; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3849 = &NPCMENU_EnableQualKehkHireOption; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3850 = &NPCMENU_EnableTyraelTravelToHarrogathOption; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3851 = &NPCMENU_HandleMenuSelection; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3852 = &SetPlayersMercInfo; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3853 = &NPCMENU_RefreshMenuDialog; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3854 = &NPCMENU_OnScrollComplete; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3855 = &NPCMENU_TalkOptionCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3856 = &NPCMENU_AkaraRespecOptionCallback; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3857 = &NPCMENU_EnableAkaraRespecOption; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3858 = &UI_HandleNpcInteractionPacket; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3859 = &StaticInit_gNpcMenuConfirmDialogStrings; }
 
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler_Unref_00486e00", ::D2Client::UI::npcmenu::d2lua_ov_3730, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_GetMonsterSpecialType", ::D2Client::UI::npcmenu::d2lua_ov_3731, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.GetInteractedUnit", ::D2Client::UI::npcmenu::d2lua_ov_3732, "w");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.SetInteractedUnitInfo", ::D2Client::UI::npcmenu::d2lua_ov_3733, "vw");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.GetInteractedUnitClassId", ::D2Client::UI::npcmenu::d2lua_ov_3734, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SelectRandomDialogOption", ::D2Client::UI::npcmenu::d2lua_ov_3735, "vp");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RandomizeAllNpcDialogs", ::D2Client::UI::npcmenu::d2lua_ov_3736, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SetUiState", ::D2Client::UI::npcmenu::d2lua_ov_3737, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SetShopOwnerUnit", ::D2Client::UI::npcmenu::d2lua_ov_3738, "vw");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SetShopOpened", ::D2Client::UI::npcmenu::d2lua_ov_3739, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_IsMessageUnhandled", ::D2Client::UI::npcmenu::d2lua_ov_3740, "bn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_FindNextUnhandledMessage", ::D2Client::UI::npcmenu::d2lua_ov_3741, "nn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ScrollCompleteShowNextMessage", ::D2Client::UI::npcmenu::d2lua_ov_3742, "npnn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.Unreferenced_004b1970", ::D2Client::UI::npcmenu::d2lua_ov_3743, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_AddHandledMessageId", ::D2Client::UI::npcmenu::d2lua_ov_3744, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CheckQuestDependentCallbacks", ::D2Client::UI::npcmenu::d2lua_ov_3745, "npnpn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.inline_NPC_IsInteractableSideNpc", ::D2Client::UI::npcmenu::d2lua_ov_3746, "bn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowSelectedDialogOption", ::D2Client::UI::npcmenu::d2lua_ov_3747, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowGossipDialog", ::D2Client::UI::npcmenu::d2lua_ov_3748, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowIntroduceDialog", ::D2Client::UI::npcmenu::d2lua_ov_3749, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CalculateDialogPosition", ::D2Client::UI::npcmenu::d2lua_ov_3750, "np");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler", ::D2Client::UI::npcmenu::d2lua_ov_3751, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RequestMercResurrect", ::D2Client::UI::npcmenu::d2lua_ov_3752, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HireMerc", ::D2Client::UI::npcmenu::d2lua_ov_3753, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_IsItemIdentified", ::D2Client::UI::npcmenu::d2lua_ov_3754, "nw");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CanItemBeRepaired", ::D2Client::UI::npcmenu::d2lua_ov_3755, "nw");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler_Unref_004b2010", ::D2Client::UI::npcmenu::d2lua_ov_3756, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CainIdentifyOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3757, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CloseAllDialogs", ::D2Client::UI::npcmenu::d2lua_ov_3758, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RemoveRowOptionSlot2", ::D2Client::UI::npcmenu::d2lua_ov_3759, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RemoveRowOptionSlot3", ::D2Client::UI::npcmenu::d2lua_ov_3760, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RemoveRowOptionSlot4", ::D2Client::UI::npcmenu::d2lua_ov_3761, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableCainIdentifyOption", ::D2Client::UI::npcmenu::d2lua_ov_3762, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_InitializeMenuOptions", ::D2Client::UI::npcmenu::d2lua_ov_3763, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.SubmitItem", ::D2Client::UI::npcmenu::d2lua_ov_3764, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ValidateNpcForShop", ::D2Client::UI::npcmenu::d2lua_ov_3765, "vw");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_Initialize", ::D2Client::UI::npcmenu::d2lua_ov_3766, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_Cleanup", ::D2Client::UI::npcmenu::d2lua_ov_3767, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SetTransactionMode", ::D2Client::UI::npcmenu::d2lua_ov_3768, "vp");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ReadGameQuestRecord", ::D2Client::UI::npcmenu::d2lua_ov_3769, "vp");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.thunk_SetInventoryNeedsRefresh", ::D2Client::UI::npcmenu::d2lua_ov_3770, "vw");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ExecuteShopTransaction", ::D2Client::UI::npcmenu::d2lua_ov_3771, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CancelShopTransaction", ::D2Client::UI::npcmenu::d2lua_ov_3772, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HandleTransactionComplete", ::D2Client::UI::npcmenu::d2lua_ov_3773, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OnCursorItemRemoved", ::D2Client::UI::npcmenu::d2lua_ov_3774, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OnItemRemovedFromContainer", ::D2Client::UI::npcmenu::d2lua_ov_3775, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OnItemUnequip", ::D2Client::UI::npcmenu::d2lua_ov_3776, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OnItemPutInContainer", ::D2Client::UI::npcmenu::d2lua_ov_3777, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OnItemPutInBelt", ::D2Client::UI::npcmenu::d2lua_ov_3778, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OnItemInShop", ::D2Client::UI::npcmenu::d2lua_ov_3779, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CalculateItemTransactionCost", ::D2Client::UI::npcmenu::d2lua_ov_3780, "nwnppn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_IsShopActive", ::D2Client::UI::npcmenu::d2lua_ov_3781, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_FindMenuIndexByNpcId", ::D2Client::UI::npcmenu::d2lua_ov_3782, "nw");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ConfirmTransactionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3783, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ConfirmTransactionReturn", ::D2Client::UI::npcmenu::d2lua_ov_3784, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowTransactionConfirmDialog", ::D2Client::UI::npcmenu::d2lua_ov_3785, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.GetInteractedUnitGuid", ::D2Client::UI::npcmenu::d2lua_ov_3786, "np");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.GetQuestInfo", ::D2Client::UI::npcmenu::d2lua_ov_3787, "p");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.ResetNPCSpeeches", ::D2Client::UI::npcmenu::d2lua_ov_3788, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_IsNpcMenuStateActive", ::D2Client::UI::npcmenu::d2lua_ov_3789, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_IsAnyNpcDialogOpen", ::D2Client::UI::npcmenu::d2lua_ov_3790, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_GetCurrentShopMode", ::D2Client::UI::npcmenu::d2lua_ov_3791, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_MarkNpcSpeechesUpdated", ::D2Client::UI::npcmenu::d2lua_ov_3792, "vp");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.Unreferenced_004b3560", ::D2Client::UI::npcmenu::d2lua_ov_3793, "pp");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ItemServiceOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3794, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableCharsiImbueOption", ::D2Client::UI::npcmenu::d2lua_ov_3795, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableLarzukSocketOption", ::D2Client::UI::npcmenu::d2lua_ov_3796, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableAnyaPersonalizeOption", ::D2Client::UI::npcmenu::d2lua_ov_3797, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ClearHireListAndStopNpcSound", ::D2Client::UI::npcmenu::d2lua_ov_3798, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.ShopAction", ::D2Client::UI::npcmenu::d2lua_ov_3799, "nwwnnnnnn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OnItemEquip", ::D2Client::UI::npcmenu::d2lua_ov_3800, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CloseNpcInteraction", ::D2Client::UI::npcmenu::d2lua_ov_3801, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CloseScrollAndInteraction", ::D2Client::UI::npcmenu::d2lua_ov_3802, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OpenNpcShop", ::D2Client::UI::npcmenu::d2lua_ov_3803, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CloseAndResetAll", ::D2Client::UI::npcmenu::d2lua_ov_3804, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HandlePlayerInteractionEnd", ::D2Client::UI::npcmenu::d2lua_ov_3805, "vw");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CloseShopUI", ::D2Client::UI::npcmenu::d2lua_ov_3806, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.CloseNPCInteract", ::D2Client::UI::npcmenu::d2lua_ov_3807, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CloseCubeUI", ::D2Client::UI::npcmenu::d2lua_ov_3808, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CloseStashUI", ::D2Client::UI::npcmenu::d2lua_ov_3809, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CloseGossipDialog", ::D2Client::UI::npcmenu::d2lua_ov_3810, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CloseConfirmDialogAndInteraction", ::D2Client::UI::npcmenu::d2lua_ov_3811, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SendCainIdentifyItems", ::D2Client::UI::npcmenu::d2lua_ov_3812, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowCurrentGossipCallback", ::D2Client::UI::npcmenu::d2lua_ov_3813, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CainIdentifyCallback", ::D2Client::UI::npcmenu::d2lua_ov_3814, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ConfirmDialogOkCallback", ::D2Client::UI::npcmenu::d2lua_ov_3815, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_TradeOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3816, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.DRAW_UI_NPC_INTERACTION", ::D2Client::UI::npcmenu::d2lua_ov_3817, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_GambleDrawCallback", ::D2Client::UI::npcmenu::d2lua_ov_3818, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_GambleMouseCallback", ::D2Client::UI::npcmenu::d2lua_ov_3819, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RepairDrawCallback", ::D2Client::UI::npcmenu::d2lua_ov_3820, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RepairMouseCallback", ::D2Client::UI::npcmenu::d2lua_ov_3821, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_TradeDrawCallback", ::D2Client::UI::npcmenu::d2lua_ov_3822, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OpenInteractionDialog", ::D2Client::UI::npcmenu::d2lua_ov_3823, "v");
-D2LUA_OV_CHECK("D2Client.NPCMENU_GetCurrentMenuId", ::D2Client::d2lua_ov_3824, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowMainMenuDialog", ::D2Client::UI::npcmenu::d2lua_ov_3825, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OpenInteraction", ::D2Client::UI::npcmenu::d2lua_ov_3826, "vw");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_WarrivGoEastOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3827, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_MeshifSailEastOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3828, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_TyraelTravelToHarrogathOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3829, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_MeshifSailWestOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3830, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_WarrivGoWestOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3831, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HandleQuestItemPacket", ::D2Client::UI::npcmenu::d2lua_ov_3832, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HandleTradeAccepted", ::D2Client::UI::npcmenu::d2lua_ov_3833, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HandleTradeRejected", ::D2Client::UI::npcmenu::d2lua_ov_3834, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_MercDrawCallback1", ::D2Client::UI::npcmenu::d2lua_ov_3835, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ConfirmDialogCancelCallback", ::D2Client::UI::npcmenu::d2lua_ov_3836, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowTalkDialog", ::D2Client::UI::npcmenu::d2lua_ov_3837, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowNpcActionConfirmDialog", ::D2Client::UI::npcmenu::d2lua_ov_3838, "vn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ReopenTalkDialog", ::D2Client::UI::npcmenu::d2lua_ov_3839, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowAkaraRespecConfirm_Unused", ::D2Client::UI::npcmenu::d2lua_ov_3840, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_MercListDrawCallback", ::D2Client::UI::npcmenu::d2lua_ov_3841, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_BuildMercHireMenu", ::D2Client::UI::npcmenu::d2lua_ov_3842, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HandleTradePacket", ::D2Client::UI::npcmenu::d2lua_ov_3843, "vp");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableKashyaHireOption", ::D2Client::UI::npcmenu::d2lua_ov_3844, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ConfigureMenuOption", ::D2Client::UI::npcmenu::d2lua_ov_3845, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableWarrivGoEastOption", ::D2Client::UI::npcmenu::d2lua_ov_3846, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableMeshifSailEastOption", ::D2Client::UI::npcmenu::d2lua_ov_3847, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableQualKehkHireOption", ::D2Client::UI::npcmenu::d2lua_ov_3848, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableTyraelTravelToHarrogathOption", ::D2Client::UI::npcmenu::d2lua_ov_3849, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HandleMenuSelection", ::D2Client::UI::npcmenu::d2lua_ov_3850, "vwn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.SetPlayersMercInfo", ::D2Client::UI::npcmenu::d2lua_ov_3851, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RefreshMenuDialog", ::D2Client::UI::npcmenu::d2lua_ov_3852, "v");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OnScrollComplete", ::D2Client::UI::npcmenu::d2lua_ov_3853, "npnn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_TalkOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3854, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_AkaraRespecOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3855, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableAkaraRespecOption", ::D2Client::UI::npcmenu::d2lua_ov_3856, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.UI_HandleNpcInteractionPacket", ::D2Client::UI::npcmenu::d2lua_ov_3857, "vnnpn");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.StaticInit_gNpcMenuConfirmDialogStrings", ::D2Client::UI::npcmenu::d2lua_ov_3858, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler_Unref_00486e00", ::D2Client::UI::npcmenu::d2lua_ov_3731, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_GetMonsterSpecialType", ::D2Client::UI::npcmenu::d2lua_ov_3732, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.GetInteractedUnit", ::D2Client::UI::npcmenu::d2lua_ov_3733, "w");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.SetInteractedUnitInfo", ::D2Client::UI::npcmenu::d2lua_ov_3734, "vw");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.GetInteractedUnitClassId", ::D2Client::UI::npcmenu::d2lua_ov_3735, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SelectRandomDialogOption", ::D2Client::UI::npcmenu::d2lua_ov_3736, "vp");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RandomizeAllNpcDialogs", ::D2Client::UI::npcmenu::d2lua_ov_3737, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SetUiState", ::D2Client::UI::npcmenu::d2lua_ov_3738, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SetShopOwnerUnit", ::D2Client::UI::npcmenu::d2lua_ov_3739, "vw");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SetShopOpened", ::D2Client::UI::npcmenu::d2lua_ov_3740, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_IsMessageUnhandled", ::D2Client::UI::npcmenu::d2lua_ov_3741, "bn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_FindNextUnhandledMessage", ::D2Client::UI::npcmenu::d2lua_ov_3742, "nn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ScrollCompleteShowNextMessage", ::D2Client::UI::npcmenu::d2lua_ov_3743, "npnn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.Unreferenced_004b1970", ::D2Client::UI::npcmenu::d2lua_ov_3744, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_AddHandledMessageId", ::D2Client::UI::npcmenu::d2lua_ov_3745, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CheckQuestDependentCallbacks", ::D2Client::UI::npcmenu::d2lua_ov_3746, "npnpn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.inline_NPC_IsInteractableSideNpc", ::D2Client::UI::npcmenu::d2lua_ov_3747, "bn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowSelectedDialogOption", ::D2Client::UI::npcmenu::d2lua_ov_3748, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowGossipDialog", ::D2Client::UI::npcmenu::d2lua_ov_3749, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowIntroduceDialog", ::D2Client::UI::npcmenu::d2lua_ov_3750, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CalculateDialogPosition", ::D2Client::UI::npcmenu::d2lua_ov_3751, "np");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler", ::D2Client::UI::npcmenu::d2lua_ov_3752, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RequestMercResurrect", ::D2Client::UI::npcmenu::d2lua_ov_3753, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HireMerc", ::D2Client::UI::npcmenu::d2lua_ov_3754, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_IsItemIdentified", ::D2Client::UI::npcmenu::d2lua_ov_3755, "nw");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CanItemBeRepaired", ::D2Client::UI::npcmenu::d2lua_ov_3756, "nw");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler_Unref_004b2010", ::D2Client::UI::npcmenu::d2lua_ov_3757, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CainIdentifyOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3758, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CloseAllDialogs", ::D2Client::UI::npcmenu::d2lua_ov_3759, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RemoveRowOptionSlot2", ::D2Client::UI::npcmenu::d2lua_ov_3760, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RemoveRowOptionSlot3", ::D2Client::UI::npcmenu::d2lua_ov_3761, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RemoveRowOptionSlot4", ::D2Client::UI::npcmenu::d2lua_ov_3762, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableCainIdentifyOption", ::D2Client::UI::npcmenu::d2lua_ov_3763, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_InitializeMenuOptions", ::D2Client::UI::npcmenu::d2lua_ov_3764, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.SubmitItem", ::D2Client::UI::npcmenu::d2lua_ov_3765, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ValidateNpcForShop", ::D2Client::UI::npcmenu::d2lua_ov_3766, "vw");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_Initialize", ::D2Client::UI::npcmenu::d2lua_ov_3767, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_Cleanup", ::D2Client::UI::npcmenu::d2lua_ov_3768, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SetTransactionMode", ::D2Client::UI::npcmenu::d2lua_ov_3769, "vp");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ReadGameQuestRecord", ::D2Client::UI::npcmenu::d2lua_ov_3770, "vp");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.thunk_SetInventoryNeedsRefresh", ::D2Client::UI::npcmenu::d2lua_ov_3771, "vw");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ExecuteShopTransaction", ::D2Client::UI::npcmenu::d2lua_ov_3772, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CancelShopTransaction", ::D2Client::UI::npcmenu::d2lua_ov_3773, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HandleTransactionComplete", ::D2Client::UI::npcmenu::d2lua_ov_3774, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OnCursorItemRemoved", ::D2Client::UI::npcmenu::d2lua_ov_3775, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OnItemRemovedFromContainer", ::D2Client::UI::npcmenu::d2lua_ov_3776, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OnItemUnequip", ::D2Client::UI::npcmenu::d2lua_ov_3777, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OnItemPutInContainer", ::D2Client::UI::npcmenu::d2lua_ov_3778, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OnItemPutInBelt", ::D2Client::UI::npcmenu::d2lua_ov_3779, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OnItemInShop", ::D2Client::UI::npcmenu::d2lua_ov_3780, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CalculateItemTransactionCost", ::D2Client::UI::npcmenu::d2lua_ov_3781, "nwnppn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_IsShopActive", ::D2Client::UI::npcmenu::d2lua_ov_3782, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_FindMenuIndexByNpcId", ::D2Client::UI::npcmenu::d2lua_ov_3783, "nw");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ConfirmTransactionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3784, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ConfirmTransactionReturn", ::D2Client::UI::npcmenu::d2lua_ov_3785, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowTransactionConfirmDialog", ::D2Client::UI::npcmenu::d2lua_ov_3786, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.GetInteractedUnitGuid", ::D2Client::UI::npcmenu::d2lua_ov_3787, "np");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.GetQuestInfo", ::D2Client::UI::npcmenu::d2lua_ov_3788, "p");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.ResetNPCSpeeches", ::D2Client::UI::npcmenu::d2lua_ov_3789, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_IsNpcMenuStateActive", ::D2Client::UI::npcmenu::d2lua_ov_3790, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_IsAnyNpcDialogOpen", ::D2Client::UI::npcmenu::d2lua_ov_3791, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_GetCurrentShopMode", ::D2Client::UI::npcmenu::d2lua_ov_3792, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_MarkNpcSpeechesUpdated", ::D2Client::UI::npcmenu::d2lua_ov_3793, "vp");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.Unreferenced_004b3560", ::D2Client::UI::npcmenu::d2lua_ov_3794, "pp");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ItemServiceOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3795, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableCharsiImbueOption", ::D2Client::UI::npcmenu::d2lua_ov_3796, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableLarzukSocketOption", ::D2Client::UI::npcmenu::d2lua_ov_3797, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableAnyaPersonalizeOption", ::D2Client::UI::npcmenu::d2lua_ov_3798, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ClearHireListAndStopNpcSound", ::D2Client::UI::npcmenu::d2lua_ov_3799, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.ShopAction", ::D2Client::UI::npcmenu::d2lua_ov_3800, "nwwnnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OnItemEquip", ::D2Client::UI::npcmenu::d2lua_ov_3801, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CloseNpcInteraction", ::D2Client::UI::npcmenu::d2lua_ov_3802, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CloseScrollAndInteraction", ::D2Client::UI::npcmenu::d2lua_ov_3803, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OpenNpcShop", ::D2Client::UI::npcmenu::d2lua_ov_3804, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CloseAndResetAll", ::D2Client::UI::npcmenu::d2lua_ov_3805, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HandlePlayerInteractionEnd", ::D2Client::UI::npcmenu::d2lua_ov_3806, "vw");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CloseShopUI", ::D2Client::UI::npcmenu::d2lua_ov_3807, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.CloseNPCInteract", ::D2Client::UI::npcmenu::d2lua_ov_3808, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CloseCubeUI", ::D2Client::UI::npcmenu::d2lua_ov_3809, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CloseStashUI", ::D2Client::UI::npcmenu::d2lua_ov_3810, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CloseGossipDialog", ::D2Client::UI::npcmenu::d2lua_ov_3811, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CloseConfirmDialogAndInteraction", ::D2Client::UI::npcmenu::d2lua_ov_3812, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_SendCainIdentifyItems", ::D2Client::UI::npcmenu::d2lua_ov_3813, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowCurrentGossipCallback", ::D2Client::UI::npcmenu::d2lua_ov_3814, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_CainIdentifyCallback", ::D2Client::UI::npcmenu::d2lua_ov_3815, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ConfirmDialogOkCallback", ::D2Client::UI::npcmenu::d2lua_ov_3816, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_TradeOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3817, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.DRAW_UI_NPC_INTERACTION", ::D2Client::UI::npcmenu::d2lua_ov_3818, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_GambleDrawCallback", ::D2Client::UI::npcmenu::d2lua_ov_3819, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_GambleMouseCallback", ::D2Client::UI::npcmenu::d2lua_ov_3820, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RepairDrawCallback", ::D2Client::UI::npcmenu::d2lua_ov_3821, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RepairMouseCallback", ::D2Client::UI::npcmenu::d2lua_ov_3822, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_TradeDrawCallback", ::D2Client::UI::npcmenu::d2lua_ov_3823, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OpenInteractionDialog", ::D2Client::UI::npcmenu::d2lua_ov_3824, "v");
+D2LUA_OV_CHECK("D2Client.NPCMENU_GetCurrentMenuId", ::D2Client::d2lua_ov_3825, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowMainMenuDialog", ::D2Client::UI::npcmenu::d2lua_ov_3826, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OpenInteraction", ::D2Client::UI::npcmenu::d2lua_ov_3827, "vw");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_WarrivGoEastOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3828, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_MeshifSailEastOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3829, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_TyraelTravelToHarrogathOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3830, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_MeshifSailWestOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3831, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_WarrivGoWestOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3832, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HandleQuestItemPacket", ::D2Client::UI::npcmenu::d2lua_ov_3833, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HandleTradeAccepted", ::D2Client::UI::npcmenu::d2lua_ov_3834, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HandleTradeRejected", ::D2Client::UI::npcmenu::d2lua_ov_3835, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_MercDrawCallback1", ::D2Client::UI::npcmenu::d2lua_ov_3836, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ConfirmDialogCancelCallback", ::D2Client::UI::npcmenu::d2lua_ov_3837, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowTalkDialog", ::D2Client::UI::npcmenu::d2lua_ov_3838, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowNpcActionConfirmDialog", ::D2Client::UI::npcmenu::d2lua_ov_3839, "vn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ReopenTalkDialog", ::D2Client::UI::npcmenu::d2lua_ov_3840, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ShowAkaraRespecConfirm_Unused", ::D2Client::UI::npcmenu::d2lua_ov_3841, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_MercListDrawCallback", ::D2Client::UI::npcmenu::d2lua_ov_3842, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_BuildMercHireMenu", ::D2Client::UI::npcmenu::d2lua_ov_3843, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HandleTradePacket", ::D2Client::UI::npcmenu::d2lua_ov_3844, "vp");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableKashyaHireOption", ::D2Client::UI::npcmenu::d2lua_ov_3845, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_ConfigureMenuOption", ::D2Client::UI::npcmenu::d2lua_ov_3846, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableWarrivGoEastOption", ::D2Client::UI::npcmenu::d2lua_ov_3847, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableMeshifSailEastOption", ::D2Client::UI::npcmenu::d2lua_ov_3848, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableQualKehkHireOption", ::D2Client::UI::npcmenu::d2lua_ov_3849, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableTyraelTravelToHarrogathOption", ::D2Client::UI::npcmenu::d2lua_ov_3850, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HandleMenuSelection", ::D2Client::UI::npcmenu::d2lua_ov_3851, "vwn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.SetPlayersMercInfo", ::D2Client::UI::npcmenu::d2lua_ov_3852, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RefreshMenuDialog", ::D2Client::UI::npcmenu::d2lua_ov_3853, "v");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OnScrollComplete", ::D2Client::UI::npcmenu::d2lua_ov_3854, "npnn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_TalkOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3855, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_AkaraRespecOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3856, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableAkaraRespecOption", ::D2Client::UI::npcmenu::d2lua_ov_3857, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.UI_HandleNpcInteractionPacket", ::D2Client::UI::npcmenu::d2lua_ov_3858, "vnnpn");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.StaticInit_gNpcMenuConfirmDialogStrings", ::D2Client::UI::npcmenu::d2lua_ov_3859, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3730, "D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler_Unref_00486e00", ::D2Client::UI::npcmenu::d2lua_ov_3730, 4, "n", ""),
-    D2LUA_OV(3731, "D2Client.UI.npcmenu.NPCMENU_GetMonsterSpecialType", ::D2Client::UI::npcmenu::d2lua_ov_3731, 4, "n", ""),
-    D2LUA_OV(3732, "D2Client.UI.npcmenu.GetInteractedUnit", ::D2Client::UI::npcmenu::d2lua_ov_3732, 4, "w", "D2UnitStrc"),
-    D2LUA_OV(3733, "D2Client.UI.npcmenu.SetInteractedUnitInfo", ::D2Client::UI::npcmenu::d2lua_ov_3733, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3734, "D2Client.UI.npcmenu.GetInteractedUnitClassId", ::D2Client::UI::npcmenu::d2lua_ov_3734, 4, "n", ""),
-    D2LUA_OV(3735, "D2Client.UI.npcmenu.NPCMENU_SelectRandomDialogOption", ::D2Client::UI::npcmenu::d2lua_ov_3735, 4, "vp", "D2NPCSpeechStrc"),
-    D2LUA_OV(3736, "D2Client.UI.npcmenu.NPCMENU_RandomizeAllNpcDialogs", ::D2Client::UI::npcmenu::d2lua_ov_3736, 4, "v", ""),
-    D2LUA_OV(3737, "D2Client.UI.npcmenu.NPCMENU_SetUiState", ::D2Client::UI::npcmenu::d2lua_ov_3737, 4, "vn", ""),
-    D2LUA_OV(3738, "D2Client.UI.npcmenu.NPCMENU_SetShopOwnerUnit", ::D2Client::UI::npcmenu::d2lua_ov_3738, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3739, "D2Client.UI.npcmenu.NPCMENU_SetShopOpened", ::D2Client::UI::npcmenu::d2lua_ov_3739, 4, "vn", ""),
-    D2LUA_OV(3740, "D2Client.UI.npcmenu.NPCMENU_IsMessageUnhandled", ::D2Client::UI::npcmenu::d2lua_ov_3740, 4, "bn", ""),
-    D2LUA_OV(3741, "D2Client.UI.npcmenu.NPCMENU_FindNextUnhandledMessage", ::D2Client::UI::npcmenu::d2lua_ov_3741, 4, "nn", ""),
-    D2LUA_OV(3742, "D2Client.UI.npcmenu.NPCMENU_ScrollCompleteShowNextMessage", ::D2Client::UI::npcmenu::d2lua_ov_3742, 4, "npnn", "void"),
-    D2LUA_OV(3743, "D2Client.UI.npcmenu.Unreferenced_004b1970", ::D2Client::UI::npcmenu::d2lua_ov_3743, 4, "v", ""),
-    D2LUA_OV(3744, "D2Client.UI.npcmenu.NPCMENU_AddHandledMessageId", ::D2Client::UI::npcmenu::d2lua_ov_3744, 4, "vn", ""),
-    D2LUA_OV(3745, "D2Client.UI.npcmenu.NPCMENU_CheckQuestDependentCallbacks", ::D2Client::UI::npcmenu::d2lua_ov_3745, 4, "npnpn", "D2NpcQuestCallbackEntry|D2BitBufferStrc"),
-    D2LUA_OV(3746, "D2Client.UI.npcmenu.inline_NPC_IsInteractableSideNpc", ::D2Client::UI::npcmenu::d2lua_ov_3746, 4, "bn", ""),
-    D2LUA_OV(3747, "D2Client.UI.npcmenu.NPCMENU_ShowSelectedDialogOption", ::D2Client::UI::npcmenu::d2lua_ov_3747, 4, "n", ""),
-    D2LUA_OV(3748, "D2Client.UI.npcmenu.NPCMENU_ShowGossipDialog", ::D2Client::UI::npcmenu::d2lua_ov_3748, 4, "n", ""),
-    D2LUA_OV(3749, "D2Client.UI.npcmenu.NPCMENU_ShowIntroduceDialog", ::D2Client::UI::npcmenu::d2lua_ov_3749, 4, "n", ""),
-    D2LUA_OV(3750, "D2Client.UI.npcmenu.NPCMENU_CalculateDialogPosition", ::D2Client::UI::npcmenu::d2lua_ov_3750, 4, "np", "POINT"),
-    D2LUA_OV(3751, "D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler", ::D2Client::UI::npcmenu::d2lua_ov_3751, 4, "n", ""),
-    D2LUA_OV(3752, "D2Client.UI.npcmenu.NPCMENU_RequestMercResurrect", ::D2Client::UI::npcmenu::d2lua_ov_3752, 4, "n", ""),
-    D2LUA_OV(3753, "D2Client.UI.npcmenu.NPCMENU_HireMerc", ::D2Client::UI::npcmenu::d2lua_ov_3753, 4, "v", ""),
-    D2LUA_OV(3754, "D2Client.UI.npcmenu.NPCMENU_IsItemIdentified", ::D2Client::UI::npcmenu::d2lua_ov_3754, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3755, "D2Client.UI.npcmenu.NPCMENU_CanItemBeRepaired", ::D2Client::UI::npcmenu::d2lua_ov_3755, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3756, "D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler_Unref_004b2010", ::D2Client::UI::npcmenu::d2lua_ov_3756, 4, "n", ""),
-    D2LUA_OV(3757, "D2Client.UI.npcmenu.NPCMENU_CainIdentifyOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3757, 4, "n", ""),
-    D2LUA_OV(3758, "D2Client.UI.npcmenu.NPCMENU_CloseAllDialogs", ::D2Client::UI::npcmenu::d2lua_ov_3758, 4, "v", ""),
-    D2LUA_OV(3759, "D2Client.UI.npcmenu.NPCMENU_RemoveRowOptionSlot2", ::D2Client::UI::npcmenu::d2lua_ov_3759, 4, "vn", ""),
-    D2LUA_OV(3760, "D2Client.UI.npcmenu.NPCMENU_RemoveRowOptionSlot3", ::D2Client::UI::npcmenu::d2lua_ov_3760, 4, "vn", ""),
-    D2LUA_OV(3761, "D2Client.UI.npcmenu.NPCMENU_RemoveRowOptionSlot4", ::D2Client::UI::npcmenu::d2lua_ov_3761, 4, "vn", ""),
-    D2LUA_OV(3762, "D2Client.UI.npcmenu.NPCMENU_EnableCainIdentifyOption", ::D2Client::UI::npcmenu::d2lua_ov_3762, 4, "vn", ""),
-    D2LUA_OV(3763, "D2Client.UI.npcmenu.NPCMENU_InitializeMenuOptions", ::D2Client::UI::npcmenu::d2lua_ov_3763, 4, "v", ""),
-    D2LUA_OV(3764, "D2Client.UI.npcmenu.SubmitItem", ::D2Client::UI::npcmenu::d2lua_ov_3764, 4, "vn", ""),
-    D2LUA_OV(3765, "D2Client.UI.npcmenu.NPCMENU_ValidateNpcForShop", ::D2Client::UI::npcmenu::d2lua_ov_3765, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3766, "D2Client.UI.npcmenu.NPCMENU_Initialize", ::D2Client::UI::npcmenu::d2lua_ov_3766, 4, "v", ""),
-    D2LUA_OV(3767, "D2Client.UI.npcmenu.NPCMENU_Cleanup", ::D2Client::UI::npcmenu::d2lua_ov_3767, 4, "v", ""),
-    D2LUA_OV(3768, "D2Client.UI.npcmenu.NPCMENU_SetTransactionMode", ::D2Client::UI::npcmenu::d2lua_ov_3768, 4, "vp", "D2GSPacketSrv0x50"),
-    D2LUA_OV(3769, "D2Client.UI.npcmenu.NPCMENU_ReadGameQuestRecord", ::D2Client::UI::npcmenu::d2lua_ov_3769, 4, "vp", "uint8_t"),
-    D2LUA_OV(3770, "D2Client.UI.npcmenu.thunk_SetInventoryNeedsRefresh", ::D2Client::UI::npcmenu::d2lua_ov_3770, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3771, "D2Client.UI.npcmenu.NPCMENU_ExecuteShopTransaction", ::D2Client::UI::npcmenu::d2lua_ov_3771, 4, "vnn", ""),
-    D2LUA_OV(3772, "D2Client.UI.npcmenu.NPCMENU_CancelShopTransaction", ::D2Client::UI::npcmenu::d2lua_ov_3772, 4, "v", ""),
-    D2LUA_OV(3773, "D2Client.UI.npcmenu.NPCMENU_HandleTransactionComplete", ::D2Client::UI::npcmenu::d2lua_ov_3773, 4, "v", ""),
-    D2LUA_OV(3774, "D2Client.UI.npcmenu.NPCMENU_OnCursorItemRemoved", ::D2Client::UI::npcmenu::d2lua_ov_3774, 4, "vn", ""),
-    D2LUA_OV(3775, "D2Client.UI.npcmenu.NPCMENU_OnItemRemovedFromContainer", ::D2Client::UI::npcmenu::d2lua_ov_3775, 4, "vn", ""),
-    D2LUA_OV(3776, "D2Client.UI.npcmenu.NPCMENU_OnItemUnequip", ::D2Client::UI::npcmenu::d2lua_ov_3776, 4, "vn", ""),
-    D2LUA_OV(3777, "D2Client.UI.npcmenu.NPCMENU_OnItemPutInContainer", ::D2Client::UI::npcmenu::d2lua_ov_3777, 4, "vn", ""),
-    D2LUA_OV(3778, "D2Client.UI.npcmenu.NPCMENU_OnItemPutInBelt", ::D2Client::UI::npcmenu::d2lua_ov_3778, 4, "vn", ""),
-    D2LUA_OV(3779, "D2Client.UI.npcmenu.NPCMENU_OnItemInShop", ::D2Client::UI::npcmenu::d2lua_ov_3779, 4, "vn", ""),
-    D2LUA_OV(3780, "D2Client.UI.npcmenu.NPCMENU_CalculateItemTransactionCost", ::D2Client::UI::npcmenu::d2lua_ov_3780, 4, "nwnppn", "D2UnitStrc|int|uint16_t"),
-    D2LUA_OV(3781, "D2Client.UI.npcmenu.NPCMENU_IsShopActive", ::D2Client::UI::npcmenu::d2lua_ov_3781, 4, "n", ""),
-    D2LUA_OV(3782, "D2Client.UI.npcmenu.NPCMENU_FindMenuIndexByNpcId", ::D2Client::UI::npcmenu::d2lua_ov_3782, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(3783, "D2Client.UI.npcmenu.NPCMENU_ConfirmTransactionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3783, 4, "n", ""),
-    D2LUA_OV(3784, "D2Client.UI.npcmenu.NPCMENU_ConfirmTransactionReturn", ::D2Client::UI::npcmenu::d2lua_ov_3784, 4, "n", ""),
-    D2LUA_OV(3785, "D2Client.UI.npcmenu.NPCMENU_ShowTransactionConfirmDialog", ::D2Client::UI::npcmenu::d2lua_ov_3785, 4, "v", ""),
-    D2LUA_OV(3786, "D2Client.UI.npcmenu.GetInteractedUnitGuid", ::D2Client::UI::npcmenu::d2lua_ov_3786, 4, "np", "int"),
-    D2LUA_OV(3787, "D2Client.UI.npcmenu.GetQuestInfo", ::D2Client::UI::npcmenu::d2lua_ov_3787, 4, "p", "D2BitBufferStrc"),
-    D2LUA_OV(3788, "D2Client.UI.npcmenu.ResetNPCSpeeches", ::D2Client::UI::npcmenu::d2lua_ov_3788, 4, "v", ""),
-    D2LUA_OV(3789, "D2Client.UI.npcmenu.NPCMENU_IsNpcMenuStateActive", ::D2Client::UI::npcmenu::d2lua_ov_3789, 4, "n", ""),
-    D2LUA_OV(3790, "D2Client.UI.npcmenu.NPCMENU_IsAnyNpcDialogOpen", ::D2Client::UI::npcmenu::d2lua_ov_3790, 4, "n", ""),
-    D2LUA_OV(3791, "D2Client.UI.npcmenu.NPCMENU_GetCurrentShopMode", ::D2Client::UI::npcmenu::d2lua_ov_3791, 4, "n", ""),
-    D2LUA_OV(3792, "D2Client.UI.npcmenu.NPCMENU_MarkNpcSpeechesUpdated", ::D2Client::UI::npcmenu::d2lua_ov_3792, 4, "vp", "D2GSPacketSrv0x91"),
-    D2LUA_OV(3793, "D2Client.UI.npcmenu.Unreferenced_004b3560", ::D2Client::UI::npcmenu::d2lua_ov_3793, 4, "pp", "uint8_t|uint8_t"),
-    D2LUA_OV(3794, "D2Client.UI.npcmenu.NPCMENU_ItemServiceOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3794, 4, "n", ""),
-    D2LUA_OV(3795, "D2Client.UI.npcmenu.NPCMENU_EnableCharsiImbueOption", ::D2Client::UI::npcmenu::d2lua_ov_3795, 4, "n", ""),
-    D2LUA_OV(3796, "D2Client.UI.npcmenu.NPCMENU_EnableLarzukSocketOption", ::D2Client::UI::npcmenu::d2lua_ov_3796, 4, "n", ""),
-    D2LUA_OV(3797, "D2Client.UI.npcmenu.NPCMENU_EnableAnyaPersonalizeOption", ::D2Client::UI::npcmenu::d2lua_ov_3797, 4, "n", ""),
-    D2LUA_OV(3798, "D2Client.UI.npcmenu.NPCMENU_ClearHireListAndStopNpcSound", ::D2Client::UI::npcmenu::d2lua_ov_3798, 4, "vn", ""),
-    D2LUA_OV(3799, "D2Client.UI.npcmenu.ShopAction", ::D2Client::UI::npcmenu::d2lua_ov_3799, 4, "nwwnnnnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(3800, "D2Client.UI.npcmenu.NPCMENU_OnItemEquip", ::D2Client::UI::npcmenu::d2lua_ov_3800, 4, "vn", ""),
-    D2LUA_OV(3801, "D2Client.UI.npcmenu.NPCMENU_CloseNpcInteraction", ::D2Client::UI::npcmenu::d2lua_ov_3801, 4, "vn", ""),
-    D2LUA_OV(3802, "D2Client.UI.npcmenu.NPCMENU_CloseScrollAndInteraction", ::D2Client::UI::npcmenu::d2lua_ov_3802, 4, "vn", ""),
-    D2LUA_OV(3803, "D2Client.UI.npcmenu.NPCMENU_OpenNpcShop", ::D2Client::UI::npcmenu::d2lua_ov_3803, 4, "n", ""),
-    D2LUA_OV(3804, "D2Client.UI.npcmenu.NPCMENU_CloseAndResetAll", ::D2Client::UI::npcmenu::d2lua_ov_3804, 4, "v", ""),
-    D2LUA_OV(3805, "D2Client.UI.npcmenu.NPCMENU_HandlePlayerInteractionEnd", ::D2Client::UI::npcmenu::d2lua_ov_3805, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3806, "D2Client.UI.npcmenu.NPCMENU_CloseShopUI", ::D2Client::UI::npcmenu::d2lua_ov_3806, 4, "v", ""),
-    D2LUA_OV(3807, "D2Client.UI.npcmenu.CloseNPCInteract", ::D2Client::UI::npcmenu::d2lua_ov_3807, 4, "v", ""),
-    D2LUA_OV(3808, "D2Client.UI.npcmenu.NPCMENU_CloseCubeUI", ::D2Client::UI::npcmenu::d2lua_ov_3808, 4, "v", ""),
-    D2LUA_OV(3809, "D2Client.UI.npcmenu.NPCMENU_CloseStashUI", ::D2Client::UI::npcmenu::d2lua_ov_3809, 4, "v", ""),
-    D2LUA_OV(3810, "D2Client.UI.npcmenu.NPCMENU_CloseGossipDialog", ::D2Client::UI::npcmenu::d2lua_ov_3810, 4, "n", ""),
-    D2LUA_OV(3811, "D2Client.UI.npcmenu.NPCMENU_CloseConfirmDialogAndInteraction", ::D2Client::UI::npcmenu::d2lua_ov_3811, 4, "n", ""),
-    D2LUA_OV(3812, "D2Client.UI.npcmenu.NPCMENU_SendCainIdentifyItems", ::D2Client::UI::npcmenu::d2lua_ov_3812, 4, "vnn", ""),
-    D2LUA_OV(3813, "D2Client.UI.npcmenu.NPCMENU_ShowCurrentGossipCallback", ::D2Client::UI::npcmenu::d2lua_ov_3813, 4, "n", ""),
-    D2LUA_OV(3814, "D2Client.UI.npcmenu.NPCMENU_CainIdentifyCallback", ::D2Client::UI::npcmenu::d2lua_ov_3814, 4, "n", ""),
-    D2LUA_OV(3815, "D2Client.UI.npcmenu.NPCMENU_ConfirmDialogOkCallback", ::D2Client::UI::npcmenu::d2lua_ov_3815, 4, "n", ""),
-    D2LUA_OV(3816, "D2Client.UI.npcmenu.NPCMENU_TradeOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3816, 4, "n", ""),
-    D2LUA_OV(3817, "D2Client.UI.npcmenu.DRAW_UI_NPC_INTERACTION", ::D2Client::UI::npcmenu::d2lua_ov_3817, 4, "v", ""),
-    D2LUA_OV(3818, "D2Client.UI.npcmenu.NPCMENU_GambleDrawCallback", ::D2Client::UI::npcmenu::d2lua_ov_3818, 4, "n", ""),
-    D2LUA_OV(3819, "D2Client.UI.npcmenu.NPCMENU_GambleMouseCallback", ::D2Client::UI::npcmenu::d2lua_ov_3819, 4, "n", ""),
-    D2LUA_OV(3820, "D2Client.UI.npcmenu.NPCMENU_RepairDrawCallback", ::D2Client::UI::npcmenu::d2lua_ov_3820, 4, "n", ""),
-    D2LUA_OV(3821, "D2Client.UI.npcmenu.NPCMENU_RepairMouseCallback", ::D2Client::UI::npcmenu::d2lua_ov_3821, 4, "n", ""),
-    D2LUA_OV(3822, "D2Client.UI.npcmenu.NPCMENU_TradeDrawCallback", ::D2Client::UI::npcmenu::d2lua_ov_3822, 4, "n", ""),
-    D2LUA_OV(3823, "D2Client.UI.npcmenu.NPCMENU_OpenInteractionDialog", ::D2Client::UI::npcmenu::d2lua_ov_3823, 4, "v", ""),
-    D2LUA_OV(3824, "D2Client.NPCMENU_GetCurrentMenuId", ::D2Client::d2lua_ov_3824, 4, "n", ""),
-    D2LUA_OV(3825, "D2Client.UI.npcmenu.NPCMENU_ShowMainMenuDialog", ::D2Client::UI::npcmenu::d2lua_ov_3825, 4, "v", ""),
-    D2LUA_OV(3826, "D2Client.UI.npcmenu.NPCMENU_OpenInteraction", ::D2Client::UI::npcmenu::d2lua_ov_3826, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3827, "D2Client.UI.npcmenu.NPCMENU_WarrivGoEastOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3827, 4, "n", ""),
-    D2LUA_OV(3828, "D2Client.UI.npcmenu.NPCMENU_MeshifSailEastOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3828, 4, "n", ""),
-    D2LUA_OV(3829, "D2Client.UI.npcmenu.NPCMENU_TyraelTravelToHarrogathOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3829, 4, "n", ""),
-    D2LUA_OV(3830, "D2Client.UI.npcmenu.NPCMENU_MeshifSailWestOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3830, 4, "n", ""),
-    D2LUA_OV(3831, "D2Client.UI.npcmenu.NPCMENU_WarrivGoWestOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3831, 4, "n", ""),
-    D2LUA_OV(3832, "D2Client.UI.npcmenu.NPCMENU_HandleQuestItemPacket", ::D2Client::UI::npcmenu::d2lua_ov_3832, 4, "vnn", ""),
-    D2LUA_OV(3833, "D2Client.UI.npcmenu.NPCMENU_HandleTradeAccepted", ::D2Client::UI::npcmenu::d2lua_ov_3833, 4, "v", ""),
-    D2LUA_OV(3834, "D2Client.UI.npcmenu.NPCMENU_HandleTradeRejected", ::D2Client::UI::npcmenu::d2lua_ov_3834, 4, "v", ""),
-    D2LUA_OV(3835, "D2Client.UI.npcmenu.NPCMENU_MercDrawCallback1", ::D2Client::UI::npcmenu::d2lua_ov_3835, 4, "n", ""),
-    D2LUA_OV(3836, "D2Client.UI.npcmenu.NPCMENU_ConfirmDialogCancelCallback", ::D2Client::UI::npcmenu::d2lua_ov_3836, 4, "n", ""),
-    D2LUA_OV(3837, "D2Client.UI.npcmenu.NPCMENU_ShowTalkDialog", ::D2Client::UI::npcmenu::d2lua_ov_3837, 4, "vnn", ""),
-    D2LUA_OV(3838, "D2Client.UI.npcmenu.NPCMENU_ShowNpcActionConfirmDialog", ::D2Client::UI::npcmenu::d2lua_ov_3838, 4, "vn", ""),
-    D2LUA_OV(3839, "D2Client.UI.npcmenu.NPCMENU_ReopenTalkDialog", ::D2Client::UI::npcmenu::d2lua_ov_3839, 4, "n", ""),
-    D2LUA_OV(3840, "D2Client.UI.npcmenu.NPCMENU_ShowAkaraRespecConfirm_Unused", ::D2Client::UI::npcmenu::d2lua_ov_3840, 4, "n", ""),
-    D2LUA_OV(3841, "D2Client.UI.npcmenu.NPCMENU_MercListDrawCallback", ::D2Client::UI::npcmenu::d2lua_ov_3841, 4, "n", ""),
-    D2LUA_OV(3842, "D2Client.UI.npcmenu.NPCMENU_BuildMercHireMenu", ::D2Client::UI::npcmenu::d2lua_ov_3842, 4, "n", ""),
-    D2LUA_OV(3843, "D2Client.UI.npcmenu.NPCMENU_HandleTradePacket", ::D2Client::UI::npcmenu::d2lua_ov_3843, 4, "vp", "D2GSPacketSrv0x2A"),
-    D2LUA_OV(3844, "D2Client.UI.npcmenu.NPCMENU_EnableKashyaHireOption", ::D2Client::UI::npcmenu::d2lua_ov_3844, 4, "n", ""),
-    D2LUA_OV(3845, "D2Client.UI.npcmenu.NPCMENU_ConfigureMenuOption", ::D2Client::UI::npcmenu::d2lua_ov_3845, 4, "nnn", ""),
-    D2LUA_OV(3846, "D2Client.UI.npcmenu.NPCMENU_EnableWarrivGoEastOption", ::D2Client::UI::npcmenu::d2lua_ov_3846, 4, "n", ""),
-    D2LUA_OV(3847, "D2Client.UI.npcmenu.NPCMENU_EnableMeshifSailEastOption", ::D2Client::UI::npcmenu::d2lua_ov_3847, 4, "n", ""),
-    D2LUA_OV(3848, "D2Client.UI.npcmenu.NPCMENU_EnableQualKehkHireOption", ::D2Client::UI::npcmenu::d2lua_ov_3848, 4, "n", ""),
-    D2LUA_OV(3849, "D2Client.UI.npcmenu.NPCMENU_EnableTyraelTravelToHarrogathOption", ::D2Client::UI::npcmenu::d2lua_ov_3849, 4, "n", ""),
-    D2LUA_OV(3850, "D2Client.UI.npcmenu.NPCMENU_HandleMenuSelection", ::D2Client::UI::npcmenu::d2lua_ov_3850, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(3851, "D2Client.UI.npcmenu.SetPlayersMercInfo", ::D2Client::UI::npcmenu::d2lua_ov_3851, 4, "vnn", ""),
-    D2LUA_OV(3852, "D2Client.UI.npcmenu.NPCMENU_RefreshMenuDialog", ::D2Client::UI::npcmenu::d2lua_ov_3852, 4, "v", ""),
-    D2LUA_OV(3853, "D2Client.UI.npcmenu.NPCMENU_OnScrollComplete", ::D2Client::UI::npcmenu::d2lua_ov_3853, 4, "npnn", "void"),
-    D2LUA_OV(3854, "D2Client.UI.npcmenu.NPCMENU_TalkOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3854, 4, "n", ""),
-    D2LUA_OV(3855, "D2Client.UI.npcmenu.NPCMENU_AkaraRespecOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3855, 4, "n", ""),
-    D2LUA_OV(3856, "D2Client.UI.npcmenu.NPCMENU_EnableAkaraRespecOption", ::D2Client::UI::npcmenu::d2lua_ov_3856, 4, "n", ""),
-    D2LUA_OV(3857, "D2Client.UI.npcmenu.UI_HandleNpcInteractionPacket", ::D2Client::UI::npcmenu::d2lua_ov_3857, 4, "vnnpn", "char"),
-    D2LUA_OV(3858, "D2Client.UI.npcmenu.StaticInit_gNpcMenuConfirmDialogStrings", ::D2Client::UI::npcmenu::d2lua_ov_3858, 4, "v", ""),
+    D2LUA_OV(3731, "D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler_Unref_00486e00", ::D2Client::UI::npcmenu::d2lua_ov_3731, 4, "n", ""),
+    D2LUA_OV(3732, "D2Client.UI.npcmenu.NPCMENU_GetMonsterSpecialType", ::D2Client::UI::npcmenu::d2lua_ov_3732, 4, "n", ""),
+    D2LUA_OV(3733, "D2Client.UI.npcmenu.GetInteractedUnit", ::D2Client::UI::npcmenu::d2lua_ov_3733, 4, "w", "D2UnitStrc"),
+    D2LUA_OV(3734, "D2Client.UI.npcmenu.SetInteractedUnitInfo", ::D2Client::UI::npcmenu::d2lua_ov_3734, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3735, "D2Client.UI.npcmenu.GetInteractedUnitClassId", ::D2Client::UI::npcmenu::d2lua_ov_3735, 4, "n", ""),
+    D2LUA_OV(3736, "D2Client.UI.npcmenu.NPCMENU_SelectRandomDialogOption", ::D2Client::UI::npcmenu::d2lua_ov_3736, 4, "vp", "D2NPCSpeechStrc"),
+    D2LUA_OV(3737, "D2Client.UI.npcmenu.NPCMENU_RandomizeAllNpcDialogs", ::D2Client::UI::npcmenu::d2lua_ov_3737, 4, "v", ""),
+    D2LUA_OV(3738, "D2Client.UI.npcmenu.NPCMENU_SetUiState", ::D2Client::UI::npcmenu::d2lua_ov_3738, 4, "vn", ""),
+    D2LUA_OV(3739, "D2Client.UI.npcmenu.NPCMENU_SetShopOwnerUnit", ::D2Client::UI::npcmenu::d2lua_ov_3739, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3740, "D2Client.UI.npcmenu.NPCMENU_SetShopOpened", ::D2Client::UI::npcmenu::d2lua_ov_3740, 4, "vn", ""),
+    D2LUA_OV(3741, "D2Client.UI.npcmenu.NPCMENU_IsMessageUnhandled", ::D2Client::UI::npcmenu::d2lua_ov_3741, 4, "bn", ""),
+    D2LUA_OV(3742, "D2Client.UI.npcmenu.NPCMENU_FindNextUnhandledMessage", ::D2Client::UI::npcmenu::d2lua_ov_3742, 4, "nn", ""),
+    D2LUA_OV(3743, "D2Client.UI.npcmenu.NPCMENU_ScrollCompleteShowNextMessage", ::D2Client::UI::npcmenu::d2lua_ov_3743, 4, "npnn", "void"),
+    D2LUA_OV(3744, "D2Client.UI.npcmenu.Unreferenced_004b1970", ::D2Client::UI::npcmenu::d2lua_ov_3744, 4, "v", ""),
+    D2LUA_OV(3745, "D2Client.UI.npcmenu.NPCMENU_AddHandledMessageId", ::D2Client::UI::npcmenu::d2lua_ov_3745, 4, "vn", ""),
+    D2LUA_OV(3746, "D2Client.UI.npcmenu.NPCMENU_CheckQuestDependentCallbacks", ::D2Client::UI::npcmenu::d2lua_ov_3746, 4, "npnpn", "D2NpcQuestCallbackEntry|D2BitBufferStrc"),
+    D2LUA_OV(3747, "D2Client.UI.npcmenu.inline_NPC_IsInteractableSideNpc", ::D2Client::UI::npcmenu::d2lua_ov_3747, 4, "bn", ""),
+    D2LUA_OV(3748, "D2Client.UI.npcmenu.NPCMENU_ShowSelectedDialogOption", ::D2Client::UI::npcmenu::d2lua_ov_3748, 4, "n", ""),
+    D2LUA_OV(3749, "D2Client.UI.npcmenu.NPCMENU_ShowGossipDialog", ::D2Client::UI::npcmenu::d2lua_ov_3749, 4, "n", ""),
+    D2LUA_OV(3750, "D2Client.UI.npcmenu.NPCMENU_ShowIntroduceDialog", ::D2Client::UI::npcmenu::d2lua_ov_3750, 4, "n", ""),
+    D2LUA_OV(3751, "D2Client.UI.npcmenu.NPCMENU_CalculateDialogPosition", ::D2Client::UI::npcmenu::d2lua_ov_3751, 4, "np", "POINT"),
+    D2LUA_OV(3752, "D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler", ::D2Client::UI::npcmenu::d2lua_ov_3752, 4, "n", ""),
+    D2LUA_OV(3753, "D2Client.UI.npcmenu.NPCMENU_RequestMercResurrect", ::D2Client::UI::npcmenu::d2lua_ov_3753, 4, "n", ""),
+    D2LUA_OV(3754, "D2Client.UI.npcmenu.NPCMENU_HireMerc", ::D2Client::UI::npcmenu::d2lua_ov_3754, 4, "v", ""),
+    D2LUA_OV(3755, "D2Client.UI.npcmenu.NPCMENU_IsItemIdentified", ::D2Client::UI::npcmenu::d2lua_ov_3755, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(3756, "D2Client.UI.npcmenu.NPCMENU_CanItemBeRepaired", ::D2Client::UI::npcmenu::d2lua_ov_3756, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(3757, "D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler_Unref_004b2010", ::D2Client::UI::npcmenu::d2lua_ov_3757, 4, "n", ""),
+    D2LUA_OV(3758, "D2Client.UI.npcmenu.NPCMENU_CainIdentifyOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3758, 4, "n", ""),
+    D2LUA_OV(3759, "D2Client.UI.npcmenu.NPCMENU_CloseAllDialogs", ::D2Client::UI::npcmenu::d2lua_ov_3759, 4, "v", ""),
+    D2LUA_OV(3760, "D2Client.UI.npcmenu.NPCMENU_RemoveRowOptionSlot2", ::D2Client::UI::npcmenu::d2lua_ov_3760, 4, "vn", ""),
+    D2LUA_OV(3761, "D2Client.UI.npcmenu.NPCMENU_RemoveRowOptionSlot3", ::D2Client::UI::npcmenu::d2lua_ov_3761, 4, "vn", ""),
+    D2LUA_OV(3762, "D2Client.UI.npcmenu.NPCMENU_RemoveRowOptionSlot4", ::D2Client::UI::npcmenu::d2lua_ov_3762, 4, "vn", ""),
+    D2LUA_OV(3763, "D2Client.UI.npcmenu.NPCMENU_EnableCainIdentifyOption", ::D2Client::UI::npcmenu::d2lua_ov_3763, 4, "vn", ""),
+    D2LUA_OV(3764, "D2Client.UI.npcmenu.NPCMENU_InitializeMenuOptions", ::D2Client::UI::npcmenu::d2lua_ov_3764, 4, "v", ""),
+    D2LUA_OV(3765, "D2Client.UI.npcmenu.SubmitItem", ::D2Client::UI::npcmenu::d2lua_ov_3765, 4, "vn", ""),
+    D2LUA_OV(3766, "D2Client.UI.npcmenu.NPCMENU_ValidateNpcForShop", ::D2Client::UI::npcmenu::d2lua_ov_3766, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3767, "D2Client.UI.npcmenu.NPCMENU_Initialize", ::D2Client::UI::npcmenu::d2lua_ov_3767, 4, "v", ""),
+    D2LUA_OV(3768, "D2Client.UI.npcmenu.NPCMENU_Cleanup", ::D2Client::UI::npcmenu::d2lua_ov_3768, 4, "v", ""),
+    D2LUA_OV(3769, "D2Client.UI.npcmenu.NPCMENU_SetTransactionMode", ::D2Client::UI::npcmenu::d2lua_ov_3769, 4, "vp", "D2GSPacketSrv0x50"),
+    D2LUA_OV(3770, "D2Client.UI.npcmenu.NPCMENU_ReadGameQuestRecord", ::D2Client::UI::npcmenu::d2lua_ov_3770, 4, "vp", "uint8_t"),
+    D2LUA_OV(3771, "D2Client.UI.npcmenu.thunk_SetInventoryNeedsRefresh", ::D2Client::UI::npcmenu::d2lua_ov_3771, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3772, "D2Client.UI.npcmenu.NPCMENU_ExecuteShopTransaction", ::D2Client::UI::npcmenu::d2lua_ov_3772, 4, "vnn", ""),
+    D2LUA_OV(3773, "D2Client.UI.npcmenu.NPCMENU_CancelShopTransaction", ::D2Client::UI::npcmenu::d2lua_ov_3773, 4, "v", ""),
+    D2LUA_OV(3774, "D2Client.UI.npcmenu.NPCMENU_HandleTransactionComplete", ::D2Client::UI::npcmenu::d2lua_ov_3774, 4, "v", ""),
+    D2LUA_OV(3775, "D2Client.UI.npcmenu.NPCMENU_OnCursorItemRemoved", ::D2Client::UI::npcmenu::d2lua_ov_3775, 4, "vn", ""),
+    D2LUA_OV(3776, "D2Client.UI.npcmenu.NPCMENU_OnItemRemovedFromContainer", ::D2Client::UI::npcmenu::d2lua_ov_3776, 4, "vn", ""),
+    D2LUA_OV(3777, "D2Client.UI.npcmenu.NPCMENU_OnItemUnequip", ::D2Client::UI::npcmenu::d2lua_ov_3777, 4, "vn", ""),
+    D2LUA_OV(3778, "D2Client.UI.npcmenu.NPCMENU_OnItemPutInContainer", ::D2Client::UI::npcmenu::d2lua_ov_3778, 4, "vn", ""),
+    D2LUA_OV(3779, "D2Client.UI.npcmenu.NPCMENU_OnItemPutInBelt", ::D2Client::UI::npcmenu::d2lua_ov_3779, 4, "vn", ""),
+    D2LUA_OV(3780, "D2Client.UI.npcmenu.NPCMENU_OnItemInShop", ::D2Client::UI::npcmenu::d2lua_ov_3780, 4, "vn", ""),
+    D2LUA_OV(3781, "D2Client.UI.npcmenu.NPCMENU_CalculateItemTransactionCost", ::D2Client::UI::npcmenu::d2lua_ov_3781, 4, "nwnppn", "D2UnitStrc|int|uint16_t"),
+    D2LUA_OV(3782, "D2Client.UI.npcmenu.NPCMENU_IsShopActive", ::D2Client::UI::npcmenu::d2lua_ov_3782, 4, "n", ""),
+    D2LUA_OV(3783, "D2Client.UI.npcmenu.NPCMENU_FindMenuIndexByNpcId", ::D2Client::UI::npcmenu::d2lua_ov_3783, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(3784, "D2Client.UI.npcmenu.NPCMENU_ConfirmTransactionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3784, 4, "n", ""),
+    D2LUA_OV(3785, "D2Client.UI.npcmenu.NPCMENU_ConfirmTransactionReturn", ::D2Client::UI::npcmenu::d2lua_ov_3785, 4, "n", ""),
+    D2LUA_OV(3786, "D2Client.UI.npcmenu.NPCMENU_ShowTransactionConfirmDialog", ::D2Client::UI::npcmenu::d2lua_ov_3786, 4, "v", ""),
+    D2LUA_OV(3787, "D2Client.UI.npcmenu.GetInteractedUnitGuid", ::D2Client::UI::npcmenu::d2lua_ov_3787, 4, "np", "int"),
+    D2LUA_OV(3788, "D2Client.UI.npcmenu.GetQuestInfo", ::D2Client::UI::npcmenu::d2lua_ov_3788, 4, "p", "D2BitBufferStrc"),
+    D2LUA_OV(3789, "D2Client.UI.npcmenu.ResetNPCSpeeches", ::D2Client::UI::npcmenu::d2lua_ov_3789, 4, "v", ""),
+    D2LUA_OV(3790, "D2Client.UI.npcmenu.NPCMENU_IsNpcMenuStateActive", ::D2Client::UI::npcmenu::d2lua_ov_3790, 4, "n", ""),
+    D2LUA_OV(3791, "D2Client.UI.npcmenu.NPCMENU_IsAnyNpcDialogOpen", ::D2Client::UI::npcmenu::d2lua_ov_3791, 4, "n", ""),
+    D2LUA_OV(3792, "D2Client.UI.npcmenu.NPCMENU_GetCurrentShopMode", ::D2Client::UI::npcmenu::d2lua_ov_3792, 4, "n", ""),
+    D2LUA_OV(3793, "D2Client.UI.npcmenu.NPCMENU_MarkNpcSpeechesUpdated", ::D2Client::UI::npcmenu::d2lua_ov_3793, 4, "vp", "D2GSPacketSrv0x91"),
+    D2LUA_OV(3794, "D2Client.UI.npcmenu.Unreferenced_004b3560", ::D2Client::UI::npcmenu::d2lua_ov_3794, 4, "pp", "uint8_t|uint8_t"),
+    D2LUA_OV(3795, "D2Client.UI.npcmenu.NPCMENU_ItemServiceOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3795, 4, "n", ""),
+    D2LUA_OV(3796, "D2Client.UI.npcmenu.NPCMENU_EnableCharsiImbueOption", ::D2Client::UI::npcmenu::d2lua_ov_3796, 4, "n", ""),
+    D2LUA_OV(3797, "D2Client.UI.npcmenu.NPCMENU_EnableLarzukSocketOption", ::D2Client::UI::npcmenu::d2lua_ov_3797, 4, "n", ""),
+    D2LUA_OV(3798, "D2Client.UI.npcmenu.NPCMENU_EnableAnyaPersonalizeOption", ::D2Client::UI::npcmenu::d2lua_ov_3798, 4, "n", ""),
+    D2LUA_OV(3799, "D2Client.UI.npcmenu.NPCMENU_ClearHireListAndStopNpcSound", ::D2Client::UI::npcmenu::d2lua_ov_3799, 4, "vn", ""),
+    D2LUA_OV(3800, "D2Client.UI.npcmenu.ShopAction", ::D2Client::UI::npcmenu::d2lua_ov_3800, 4, "nwwnnnnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(3801, "D2Client.UI.npcmenu.NPCMENU_OnItemEquip", ::D2Client::UI::npcmenu::d2lua_ov_3801, 4, "vn", ""),
+    D2LUA_OV(3802, "D2Client.UI.npcmenu.NPCMENU_CloseNpcInteraction", ::D2Client::UI::npcmenu::d2lua_ov_3802, 4, "vn", ""),
+    D2LUA_OV(3803, "D2Client.UI.npcmenu.NPCMENU_CloseScrollAndInteraction", ::D2Client::UI::npcmenu::d2lua_ov_3803, 4, "vn", ""),
+    D2LUA_OV(3804, "D2Client.UI.npcmenu.NPCMENU_OpenNpcShop", ::D2Client::UI::npcmenu::d2lua_ov_3804, 4, "n", ""),
+    D2LUA_OV(3805, "D2Client.UI.npcmenu.NPCMENU_CloseAndResetAll", ::D2Client::UI::npcmenu::d2lua_ov_3805, 4, "v", ""),
+    D2LUA_OV(3806, "D2Client.UI.npcmenu.NPCMENU_HandlePlayerInteractionEnd", ::D2Client::UI::npcmenu::d2lua_ov_3806, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3807, "D2Client.UI.npcmenu.NPCMENU_CloseShopUI", ::D2Client::UI::npcmenu::d2lua_ov_3807, 4, "v", ""),
+    D2LUA_OV(3808, "D2Client.UI.npcmenu.CloseNPCInteract", ::D2Client::UI::npcmenu::d2lua_ov_3808, 4, "v", ""),
+    D2LUA_OV(3809, "D2Client.UI.npcmenu.NPCMENU_CloseCubeUI", ::D2Client::UI::npcmenu::d2lua_ov_3809, 4, "v", ""),
+    D2LUA_OV(3810, "D2Client.UI.npcmenu.NPCMENU_CloseStashUI", ::D2Client::UI::npcmenu::d2lua_ov_3810, 4, "v", ""),
+    D2LUA_OV(3811, "D2Client.UI.npcmenu.NPCMENU_CloseGossipDialog", ::D2Client::UI::npcmenu::d2lua_ov_3811, 4, "n", ""),
+    D2LUA_OV(3812, "D2Client.UI.npcmenu.NPCMENU_CloseConfirmDialogAndInteraction", ::D2Client::UI::npcmenu::d2lua_ov_3812, 4, "n", ""),
+    D2LUA_OV(3813, "D2Client.UI.npcmenu.NPCMENU_SendCainIdentifyItems", ::D2Client::UI::npcmenu::d2lua_ov_3813, 4, "vnn", ""),
+    D2LUA_OV(3814, "D2Client.UI.npcmenu.NPCMENU_ShowCurrentGossipCallback", ::D2Client::UI::npcmenu::d2lua_ov_3814, 4, "n", ""),
+    D2LUA_OV(3815, "D2Client.UI.npcmenu.NPCMENU_CainIdentifyCallback", ::D2Client::UI::npcmenu::d2lua_ov_3815, 4, "n", ""),
+    D2LUA_OV(3816, "D2Client.UI.npcmenu.NPCMENU_ConfirmDialogOkCallback", ::D2Client::UI::npcmenu::d2lua_ov_3816, 4, "n", ""),
+    D2LUA_OV(3817, "D2Client.UI.npcmenu.NPCMENU_TradeOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3817, 4, "n", ""),
+    D2LUA_OV(3818, "D2Client.UI.npcmenu.DRAW_UI_NPC_INTERACTION", ::D2Client::UI::npcmenu::d2lua_ov_3818, 4, "v", ""),
+    D2LUA_OV(3819, "D2Client.UI.npcmenu.NPCMENU_GambleDrawCallback", ::D2Client::UI::npcmenu::d2lua_ov_3819, 4, "n", ""),
+    D2LUA_OV(3820, "D2Client.UI.npcmenu.NPCMENU_GambleMouseCallback", ::D2Client::UI::npcmenu::d2lua_ov_3820, 4, "n", ""),
+    D2LUA_OV(3821, "D2Client.UI.npcmenu.NPCMENU_RepairDrawCallback", ::D2Client::UI::npcmenu::d2lua_ov_3821, 4, "n", ""),
+    D2LUA_OV(3822, "D2Client.UI.npcmenu.NPCMENU_RepairMouseCallback", ::D2Client::UI::npcmenu::d2lua_ov_3822, 4, "n", ""),
+    D2LUA_OV(3823, "D2Client.UI.npcmenu.NPCMENU_TradeDrawCallback", ::D2Client::UI::npcmenu::d2lua_ov_3823, 4, "n", ""),
+    D2LUA_OV(3824, "D2Client.UI.npcmenu.NPCMENU_OpenInteractionDialog", ::D2Client::UI::npcmenu::d2lua_ov_3824, 4, "v", ""),
+    D2LUA_OV(3825, "D2Client.NPCMENU_GetCurrentMenuId", ::D2Client::d2lua_ov_3825, 4, "n", ""),
+    D2LUA_OV(3826, "D2Client.UI.npcmenu.NPCMENU_ShowMainMenuDialog", ::D2Client::UI::npcmenu::d2lua_ov_3826, 4, "v", ""),
+    D2LUA_OV(3827, "D2Client.UI.npcmenu.NPCMENU_OpenInteraction", ::D2Client::UI::npcmenu::d2lua_ov_3827, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3828, "D2Client.UI.npcmenu.NPCMENU_WarrivGoEastOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3828, 4, "n", ""),
+    D2LUA_OV(3829, "D2Client.UI.npcmenu.NPCMENU_MeshifSailEastOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3829, 4, "n", ""),
+    D2LUA_OV(3830, "D2Client.UI.npcmenu.NPCMENU_TyraelTravelToHarrogathOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3830, 4, "n", ""),
+    D2LUA_OV(3831, "D2Client.UI.npcmenu.NPCMENU_MeshifSailWestOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3831, 4, "n", ""),
+    D2LUA_OV(3832, "D2Client.UI.npcmenu.NPCMENU_WarrivGoWestOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3832, 4, "n", ""),
+    D2LUA_OV(3833, "D2Client.UI.npcmenu.NPCMENU_HandleQuestItemPacket", ::D2Client::UI::npcmenu::d2lua_ov_3833, 4, "vnn", ""),
+    D2LUA_OV(3834, "D2Client.UI.npcmenu.NPCMENU_HandleTradeAccepted", ::D2Client::UI::npcmenu::d2lua_ov_3834, 4, "v", ""),
+    D2LUA_OV(3835, "D2Client.UI.npcmenu.NPCMENU_HandleTradeRejected", ::D2Client::UI::npcmenu::d2lua_ov_3835, 4, "v", ""),
+    D2LUA_OV(3836, "D2Client.UI.npcmenu.NPCMENU_MercDrawCallback1", ::D2Client::UI::npcmenu::d2lua_ov_3836, 4, "n", ""),
+    D2LUA_OV(3837, "D2Client.UI.npcmenu.NPCMENU_ConfirmDialogCancelCallback", ::D2Client::UI::npcmenu::d2lua_ov_3837, 4, "n", ""),
+    D2LUA_OV(3838, "D2Client.UI.npcmenu.NPCMENU_ShowTalkDialog", ::D2Client::UI::npcmenu::d2lua_ov_3838, 4, "vnn", ""),
+    D2LUA_OV(3839, "D2Client.UI.npcmenu.NPCMENU_ShowNpcActionConfirmDialog", ::D2Client::UI::npcmenu::d2lua_ov_3839, 4, "vn", ""),
+    D2LUA_OV(3840, "D2Client.UI.npcmenu.NPCMENU_ReopenTalkDialog", ::D2Client::UI::npcmenu::d2lua_ov_3840, 4, "n", ""),
+    D2LUA_OV(3841, "D2Client.UI.npcmenu.NPCMENU_ShowAkaraRespecConfirm_Unused", ::D2Client::UI::npcmenu::d2lua_ov_3841, 4, "n", ""),
+    D2LUA_OV(3842, "D2Client.UI.npcmenu.NPCMENU_MercListDrawCallback", ::D2Client::UI::npcmenu::d2lua_ov_3842, 4, "n", ""),
+    D2LUA_OV(3843, "D2Client.UI.npcmenu.NPCMENU_BuildMercHireMenu", ::D2Client::UI::npcmenu::d2lua_ov_3843, 4, "n", ""),
+    D2LUA_OV(3844, "D2Client.UI.npcmenu.NPCMENU_HandleTradePacket", ::D2Client::UI::npcmenu::d2lua_ov_3844, 4, "vp", "D2GSPacketSrv0x2A"),
+    D2LUA_OV(3845, "D2Client.UI.npcmenu.NPCMENU_EnableKashyaHireOption", ::D2Client::UI::npcmenu::d2lua_ov_3845, 4, "n", ""),
+    D2LUA_OV(3846, "D2Client.UI.npcmenu.NPCMENU_ConfigureMenuOption", ::D2Client::UI::npcmenu::d2lua_ov_3846, 4, "nnn", ""),
+    D2LUA_OV(3847, "D2Client.UI.npcmenu.NPCMENU_EnableWarrivGoEastOption", ::D2Client::UI::npcmenu::d2lua_ov_3847, 4, "n", ""),
+    D2LUA_OV(3848, "D2Client.UI.npcmenu.NPCMENU_EnableMeshifSailEastOption", ::D2Client::UI::npcmenu::d2lua_ov_3848, 4, "n", ""),
+    D2LUA_OV(3849, "D2Client.UI.npcmenu.NPCMENU_EnableQualKehkHireOption", ::D2Client::UI::npcmenu::d2lua_ov_3849, 4, "n", ""),
+    D2LUA_OV(3850, "D2Client.UI.npcmenu.NPCMENU_EnableTyraelTravelToHarrogathOption", ::D2Client::UI::npcmenu::d2lua_ov_3850, 4, "n", ""),
+    D2LUA_OV(3851, "D2Client.UI.npcmenu.NPCMENU_HandleMenuSelection", ::D2Client::UI::npcmenu::d2lua_ov_3851, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(3852, "D2Client.UI.npcmenu.SetPlayersMercInfo", ::D2Client::UI::npcmenu::d2lua_ov_3852, 4, "vnn", ""),
+    D2LUA_OV(3853, "D2Client.UI.npcmenu.NPCMENU_RefreshMenuDialog", ::D2Client::UI::npcmenu::d2lua_ov_3853, 4, "v", ""),
+    D2LUA_OV(3854, "D2Client.UI.npcmenu.NPCMENU_OnScrollComplete", ::D2Client::UI::npcmenu::d2lua_ov_3854, 4, "npnn", "void"),
+    D2LUA_OV(3855, "D2Client.UI.npcmenu.NPCMENU_TalkOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3855, 4, "n", ""),
+    D2LUA_OV(3856, "D2Client.UI.npcmenu.NPCMENU_AkaraRespecOptionCallback", ::D2Client::UI::npcmenu::d2lua_ov_3856, 4, "n", ""),
+    D2LUA_OV(3857, "D2Client.UI.npcmenu.NPCMENU_EnableAkaraRespecOption", ::D2Client::UI::npcmenu::d2lua_ov_3857, 4, "n", ""),
+    D2LUA_OV(3858, "D2Client.UI.npcmenu.UI_HandleNpcInteractionPacket", ::D2Client::UI::npcmenu::d2lua_ov_3858, 4, "vnnpn", "char"),
+    D2LUA_OV(3859, "D2Client.UI.npcmenu.StaticInit_gNpcMenuConfirmDialogStrings", ::D2Client::UI::npcmenu::d2lua_ov_3859, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_npcmenu = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

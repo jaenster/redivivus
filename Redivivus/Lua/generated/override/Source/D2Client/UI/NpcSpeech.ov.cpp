@@ -4,12 +4,12 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3130 = &CheckSpeachVersusInteractedUnit; }
+namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_3131 = &CheckSpeachVersusInteractedUnit; }
 
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.CheckSpeachVersusInteractedUnit", ::D2Client::UI::npcmenu::d2lua_ov_3130, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.CheckSpeachVersusInteractedUnit", ::D2Client::UI::npcmenu::d2lua_ov_3131, "n");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3130, "D2Client.UI.npcmenu.CheckSpeachVersusInteractedUnit", ::D2Client::UI::npcmenu::d2lua_ov_3130, 4, "n", ""),
+    D2LUA_OV(3131, "D2Client.UI.npcmenu.CheckSpeachVersusInteractedUnit", ::D2Client::UI::npcmenu::d2lua_ov_3131, 4, "n", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_NpcSpeech = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

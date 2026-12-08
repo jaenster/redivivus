@@ -4,51 +4,51 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog { constexpr auto d2lua_ov_13246 = &D2CheckExpansionGame; }
-namespace Fog { constexpr auto d2lua_ov_13247 = &Return_Unref_00409c70; }
-namespace Fog { constexpr auto d2lua_ov_13248 = &Return_Unref_0040a030; }
-namespace Fog { constexpr auto d2lua_ov_13249 = &FOG_GetAsyncFileCount_ReturnZero_Unref_0040a070; }
-namespace Fog { constexpr auto d2lua_ov_13250 = &FOG_GetAsyncFileCount_ReturnZero; }
-namespace Fog { constexpr auto d2lua_ov_13251 = &Return_Unref_0040ada0; }
-namespace Fog { constexpr auto d2lua_ov_13252 = &Return_Unref_0040b110; }
-namespace Fog { constexpr auto d2lua_ov_13253 = &Return_Unref_0040b120; }
-namespace Fog { constexpr auto d2lua_ov_13254 = static_cast<void (__stdcall *)()>(&Return); }
-namespace Fog { constexpr auto d2lua_ov_13255 = &MATH_sinTable_f32_LookupOffset; }
-namespace Fog { constexpr auto d2lua_ov_13256 = &MATH_sinTable_f32_Lookup; }
-namespace Fog { constexpr auto d2lua_ov_13257 = &THREADING_DeleteCriticalSection_Thunk; }
-namespace Fog { constexpr auto d2lua_ov_13258 = &THREADING_EnterCriticalSection_Thunk; }
-namespace Fog { constexpr auto d2lua_ov_13259 = &THREADING_LeaveCriticalSection_Thunk; }
+namespace Fog { constexpr auto d2lua_ov_13247 = &D2CheckExpansionGame; }
+namespace Fog { constexpr auto d2lua_ov_13248 = &Return_Unref_00409c70; }
+namespace Fog { constexpr auto d2lua_ov_13249 = &Return_Unref_0040a030; }
+namespace Fog { constexpr auto d2lua_ov_13250 = &FOG_GetAsyncFileCount_ReturnZero_Unref_0040a070; }
+namespace Fog { constexpr auto d2lua_ov_13251 = &FOG_GetAsyncFileCount_ReturnZero; }
+namespace Fog { constexpr auto d2lua_ov_13252 = &Return_Unref_0040ada0; }
+namespace Fog { constexpr auto d2lua_ov_13253 = &Return_Unref_0040b110; }
+namespace Fog { constexpr auto d2lua_ov_13254 = &Return_Unref_0040b120; }
+namespace Fog { constexpr auto d2lua_ov_13255 = static_cast<void (__stdcall *)()>(&Return); }
+namespace Fog { constexpr auto d2lua_ov_13256 = &MATH_sinTable_f32_LookupOffset; }
+namespace Fog { constexpr auto d2lua_ov_13257 = &MATH_sinTable_f32_Lookup; }
+namespace Fog { constexpr auto d2lua_ov_13258 = &THREADING_DeleteCriticalSection_Thunk; }
+namespace Fog { constexpr auto d2lua_ov_13259 = &THREADING_EnterCriticalSection_Thunk; }
+namespace Fog { constexpr auto d2lua_ov_13260 = &THREADING_LeaveCriticalSection_Thunk; }
 
-D2LUA_OV_CHECK("Fog.D2CheckExpansionGame", ::Fog::d2lua_ov_13246, "n");
-D2LUA_OV_CHECK("Fog.Return_Unref_00409c70", ::Fog::d2lua_ov_13247, "v");
-D2LUA_OV_CHECK("Fog.Return_Unref_0040a030", ::Fog::d2lua_ov_13248, "v");
-D2LUA_OV_CHECK("Fog.FOG_GetAsyncFileCount_ReturnZero_Unref_0040a070", ::Fog::d2lua_ov_13249, "n");
-D2LUA_OV_CHECK("Fog.FOG_GetAsyncFileCount_ReturnZero", ::Fog::d2lua_ov_13250, "n");
-D2LUA_OV_CHECK("Fog.Return_Unref_0040ada0", ::Fog::d2lua_ov_13251, "v");
-D2LUA_OV_CHECK("Fog.Return_Unref_0040b110", ::Fog::d2lua_ov_13252, "v");
-D2LUA_OV_CHECK("Fog.Return_Unref_0040b120", ::Fog::d2lua_ov_13253, "v");
-D2LUA_OV_CHECK("Fog.Return", ::Fog::d2lua_ov_13254, "v");
-D2LUA_OV_CHECK("Fog.MATH_sinTable_f32_LookupOffset", ::Fog::d2lua_ov_13255, "nn");
-D2LUA_OV_CHECK("Fog.MATH_sinTable_f32_Lookup", ::Fog::d2lua_ov_13256, "nn");
-D2LUA_OV_CHECK("Fog.THREADING_DeleteCriticalSection_Thunk", ::Fog::d2lua_ov_13257, "vp");
-D2LUA_OV_CHECK("Fog.THREADING_EnterCriticalSection_Thunk", ::Fog::d2lua_ov_13258, "vp");
-D2LUA_OV_CHECK("Fog.THREADING_LeaveCriticalSection_Thunk", ::Fog::d2lua_ov_13259, "vp");
+D2LUA_OV_CHECK("Fog.D2CheckExpansionGame", ::Fog::d2lua_ov_13247, "n");
+D2LUA_OV_CHECK("Fog.Return_Unref_00409c70", ::Fog::d2lua_ov_13248, "v");
+D2LUA_OV_CHECK("Fog.Return_Unref_0040a030", ::Fog::d2lua_ov_13249, "v");
+D2LUA_OV_CHECK("Fog.FOG_GetAsyncFileCount_ReturnZero_Unref_0040a070", ::Fog::d2lua_ov_13250, "n");
+D2LUA_OV_CHECK("Fog.FOG_GetAsyncFileCount_ReturnZero", ::Fog::d2lua_ov_13251, "n");
+D2LUA_OV_CHECK("Fog.Return_Unref_0040ada0", ::Fog::d2lua_ov_13252, "v");
+D2LUA_OV_CHECK("Fog.Return_Unref_0040b110", ::Fog::d2lua_ov_13253, "v");
+D2LUA_OV_CHECK("Fog.Return_Unref_0040b120", ::Fog::d2lua_ov_13254, "v");
+D2LUA_OV_CHECK("Fog.Return", ::Fog::d2lua_ov_13255, "v");
+D2LUA_OV_CHECK("Fog.MATH_sinTable_f32_LookupOffset", ::Fog::d2lua_ov_13256, "nn");
+D2LUA_OV_CHECK("Fog.MATH_sinTable_f32_Lookup", ::Fog::d2lua_ov_13257, "nn");
+D2LUA_OV_CHECK("Fog.THREADING_DeleteCriticalSection_Thunk", ::Fog::d2lua_ov_13258, "vp");
+D2LUA_OV_CHECK("Fog.THREADING_EnterCriticalSection_Thunk", ::Fog::d2lua_ov_13259, "vp");
+D2LUA_OV_CHECK("Fog.THREADING_LeaveCriticalSection_Thunk", ::Fog::d2lua_ov_13260, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13246, "Fog.D2CheckExpansionGame", ::Fog::d2lua_ov_13246, 6, "n", ""),
-    D2LUA_OV(13247, "Fog.Return_Unref_00409c70", ::Fog::d2lua_ov_13247, 6, "v", ""),
-    D2LUA_OV(13248, "Fog.Return_Unref_0040a030", ::Fog::d2lua_ov_13248, 6, "v", ""),
-    D2LUA_OV(13249, "Fog.FOG_GetAsyncFileCount_ReturnZero_Unref_0040a070", ::Fog::d2lua_ov_13249, 6, "n", ""),
-    D2LUA_OV(13250, "Fog.FOG_GetAsyncFileCount_ReturnZero", ::Fog::d2lua_ov_13250, 6, "n", ""),
-    D2LUA_OV(13251, "Fog.Return_Unref_0040ada0", ::Fog::d2lua_ov_13251, 6, "v", ""),
-    D2LUA_OV(13252, "Fog.Return_Unref_0040b110", ::Fog::d2lua_ov_13252, 6, "v", ""),
-    D2LUA_OV(13253, "Fog.Return_Unref_0040b120", ::Fog::d2lua_ov_13253, 6, "v", ""),
-    D2LUA_OV(13254, "Fog.Return", ::Fog::d2lua_ov_13254, 6, "v", ""),
-    D2LUA_OV(13255, "Fog.MATH_sinTable_f32_LookupOffset", ::Fog::d2lua_ov_13255, 6, "nn", ""),
-    D2LUA_OV(13256, "Fog.MATH_sinTable_f32_Lookup", ::Fog::d2lua_ov_13256, 6, "nn", ""),
-    D2LUA_OV(13257, "Fog.THREADING_DeleteCriticalSection_Thunk", ::Fog::d2lua_ov_13257, 6, "vp", "void"),
-    D2LUA_OV(13258, "Fog.THREADING_EnterCriticalSection_Thunk", ::Fog::d2lua_ov_13258, 6, "vp", "void"),
-    D2LUA_OV(13259, "Fog.THREADING_LeaveCriticalSection_Thunk", ::Fog::d2lua_ov_13259, 6, "vp", "void"),
+    D2LUA_OV(13247, "Fog.D2CheckExpansionGame", ::Fog::d2lua_ov_13247, 6, "n", ""),
+    D2LUA_OV(13248, "Fog.Return_Unref_00409c70", ::Fog::d2lua_ov_13248, 6, "v", ""),
+    D2LUA_OV(13249, "Fog.Return_Unref_0040a030", ::Fog::d2lua_ov_13249, 6, "v", ""),
+    D2LUA_OV(13250, "Fog.FOG_GetAsyncFileCount_ReturnZero_Unref_0040a070", ::Fog::d2lua_ov_13250, 6, "n", ""),
+    D2LUA_OV(13251, "Fog.FOG_GetAsyncFileCount_ReturnZero", ::Fog::d2lua_ov_13251, 6, "n", ""),
+    D2LUA_OV(13252, "Fog.Return_Unref_0040ada0", ::Fog::d2lua_ov_13252, 6, "v", ""),
+    D2LUA_OV(13253, "Fog.Return_Unref_0040b110", ::Fog::d2lua_ov_13253, 6, "v", ""),
+    D2LUA_OV(13254, "Fog.Return_Unref_0040b120", ::Fog::d2lua_ov_13254, 6, "v", ""),
+    D2LUA_OV(13255, "Fog.Return", ::Fog::d2lua_ov_13255, 6, "v", ""),
+    D2LUA_OV(13256, "Fog.MATH_sinTable_f32_LookupOffset", ::Fog::d2lua_ov_13256, 6, "nn", ""),
+    D2LUA_OV(13257, "Fog.MATH_sinTable_f32_Lookup", ::Fog::d2lua_ov_13257, 6, "nn", ""),
+    D2LUA_OV(13258, "Fog.THREADING_DeleteCriticalSection_Thunk", ::Fog::d2lua_ov_13258, 6, "vp", "void"),
+    D2LUA_OV(13259, "Fog.THREADING_EnterCriticalSection_Thunk", ::Fog::d2lua_ov_13259, 6, "vp", "void"),
+    D2LUA_OV(13260, "Fog.THREADING_LeaveCriticalSection_Thunk", ::Fog::d2lua_ov_13260, 6, "vp", "void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_FogRoot = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,36 +4,36 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1290 = &dFloorDraw; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1291 = &dInitWallDraw; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1292 = &DRAW_GetIntensityTableForMode; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1293 = &WALL2_DrawUnderFloorTiles; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1294 = &WALL2_DrawWallTilesWithAlpha; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1295 = &dWallPass; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1296 = &DRAW_WORLD_UnderFloor; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1297 = &DRAW_DrawShadowNode; }
-namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1298 = &dShadowPass; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1291 = &dFloorDraw; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1292 = &dInitWallDraw; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1293 = &DRAW_GetIntensityTableForMode; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1294 = &WALL2_DrawUnderFloorTiles; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1295 = &WALL2_DrawWallTilesWithAlpha; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1296 = &dWallPass; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1297 = &DRAW_WORLD_UnderFloor; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1298 = &DRAW_DrawShadowNode; }
+namespace D2Client::GAME::Draw { constexpr auto d2lua_ov_1299 = &dShadowPass; }
 
-D2LUA_OV_CHECK("D2Client.GAME.Draw.dFloorDraw", ::D2Client::GAME::Draw::d2lua_ov_1290, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.dInitWallDraw", ::D2Client::GAME::Draw::d2lua_ov_1291, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_GetIntensityTableForMode", ::D2Client::GAME::Draw::d2lua_ov_1292, "ppnp");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.WALL2_DrawUnderFloorTiles", ::D2Client::GAME::Draw::d2lua_ov_1293, "vpp");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.WALL2_DrawWallTilesWithAlpha", ::D2Client::GAME::Draw::d2lua_ov_1294, "vpnp");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.dWallPass", ::D2Client::GAME::Draw::d2lua_ov_1295, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_WORLD_UnderFloor", ::D2Client::GAME::Draw::d2lua_ov_1296, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_DrawShadowNode", ::D2Client::GAME::Draw::d2lua_ov_1297, "vppn");
-D2LUA_OV_CHECK("D2Client.GAME.Draw.dShadowPass", ::D2Client::GAME::Draw::d2lua_ov_1298, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.dFloorDraw", ::D2Client::GAME::Draw::d2lua_ov_1291, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.dInitWallDraw", ::D2Client::GAME::Draw::d2lua_ov_1292, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_GetIntensityTableForMode", ::D2Client::GAME::Draw::d2lua_ov_1293, "ppnp");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.WALL2_DrawUnderFloorTiles", ::D2Client::GAME::Draw::d2lua_ov_1294, "vpp");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.WALL2_DrawWallTilesWithAlpha", ::D2Client::GAME::Draw::d2lua_ov_1295, "vpnp");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.dWallPass", ::D2Client::GAME::Draw::d2lua_ov_1296, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_WORLD_UnderFloor", ::D2Client::GAME::Draw::d2lua_ov_1297, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.DRAW_DrawShadowNode", ::D2Client::GAME::Draw::d2lua_ov_1298, "vppn");
+D2LUA_OV_CHECK("D2Client.GAME.Draw.dShadowPass", ::D2Client::GAME::Draw::d2lua_ov_1299, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1290, "D2Client.GAME.Draw.dFloorDraw", ::D2Client::GAME::Draw::d2lua_ov_1290, 4, "vp", "D2GameViewStrc"),
-    D2LUA_OV(1291, "D2Client.GAME.Draw.dInitWallDraw", ::D2Client::GAME::Draw::d2lua_ov_1291, 4, "v", ""),
-    D2LUA_OV(1292, "D2Client.GAME.Draw.DRAW_GetIntensityTableForMode", ::D2Client::GAME::Draw::d2lua_ov_1292, 4, "ppnp", "int32_t|int|int"),
-    D2LUA_OV(1293, "D2Client.GAME.Draw.WALL2_DrawUnderFloorTiles", ::D2Client::GAME::Draw::d2lua_ov_1293, 4, "vpp", "D2GameViewStrc|D2Wall2CellStrc"),
-    D2LUA_OV(1294, "D2Client.GAME.Draw.WALL2_DrawWallTilesWithAlpha", ::D2Client::GAME::Draw::d2lua_ov_1294, 4, "vpnp", "D2Wall2CellStrc|D2GameViewStrc"),
-    D2LUA_OV(1295, "D2Client.GAME.Draw.dWallPass", ::D2Client::GAME::Draw::d2lua_ov_1295, 4, "vp", "D2GameViewStrc"),
-    D2LUA_OV(1296, "D2Client.GAME.Draw.DRAW_WORLD_UnderFloor", ::D2Client::GAME::Draw::d2lua_ov_1296, 4, "vp", "D2GameViewStrc"),
-    D2LUA_OV(1297, "D2Client.GAME.Draw.DRAW_DrawShadowNode", ::D2Client::GAME::Draw::d2lua_ov_1297, 4, "vppn", "D2GameViewStrc|D2Wall2DrawEntryStrc"),
-    D2LUA_OV(1298, "D2Client.GAME.Draw.dShadowPass", ::D2Client::GAME::Draw::d2lua_ov_1298, 4, "vp", "D2GameViewStrc"),
+    D2LUA_OV(1291, "D2Client.GAME.Draw.dFloorDraw", ::D2Client::GAME::Draw::d2lua_ov_1291, 4, "vp", "D2GameViewStrc"),
+    D2LUA_OV(1292, "D2Client.GAME.Draw.dInitWallDraw", ::D2Client::GAME::Draw::d2lua_ov_1292, 4, "v", ""),
+    D2LUA_OV(1293, "D2Client.GAME.Draw.DRAW_GetIntensityTableForMode", ::D2Client::GAME::Draw::d2lua_ov_1293, 4, "ppnp", "int32_t|int|int"),
+    D2LUA_OV(1294, "D2Client.GAME.Draw.WALL2_DrawUnderFloorTiles", ::D2Client::GAME::Draw::d2lua_ov_1294, 4, "vpp", "D2GameViewStrc|D2Wall2CellStrc"),
+    D2LUA_OV(1295, "D2Client.GAME.Draw.WALL2_DrawWallTilesWithAlpha", ::D2Client::GAME::Draw::d2lua_ov_1295, 4, "vpnp", "D2Wall2CellStrc|D2GameViewStrc"),
+    D2LUA_OV(1296, "D2Client.GAME.Draw.dWallPass", ::D2Client::GAME::Draw::d2lua_ov_1296, 4, "vp", "D2GameViewStrc"),
+    D2LUA_OV(1297, "D2Client.GAME.Draw.DRAW_WORLD_UnderFloor", ::D2Client::GAME::Draw::d2lua_ov_1297, 4, "vp", "D2GameViewStrc"),
+    D2LUA_OV(1298, "D2Client.GAME.Draw.DRAW_DrawShadowNode", ::D2Client::GAME::Draw::d2lua_ov_1298, 4, "vppn", "D2GameViewStrc|D2Wall2DrawEntryStrc"),
+    D2LUA_OV(1299, "D2Client.GAME.Draw.dShadowPass", ::D2Client::GAME::Draw::d2lua_ov_1299, 4, "vp", "D2GameViewStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Game_Draw = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

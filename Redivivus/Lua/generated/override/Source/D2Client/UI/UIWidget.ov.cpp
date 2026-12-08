@@ -4,13 +4,13 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI { constexpr auto d2lua_ov_3618 = static_cast<::UIWidget * (__thiscall *)(::UIWidget *)>(&Constructor); }
+namespace D2Client::UI { constexpr auto d2lua_ov_3619 = static_cast<::UIWidget * (__thiscall *)(::UIWidget *)>(&Constructor); }
 
-D2LUA_OV_CHECK("D2Client.UI.Constructor", ::D2Client::UI::d2lua_ov_3618, "pp");
+D2LUA_OV_CHECK("D2Client.UI.Constructor", ::D2Client::UI::d2lua_ov_3619, "pp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3618, "D2Client.UI.Constructor", ::D2Client::UI::d2lua_ov_3618, 4, "pp", "UIWidget|UIWidget"),
-    D2LUA_OV_REFUSED(14689, "D2Client.UIWidgetBase.Destructor", nullptr, 4, "vp", 9),
+    D2LUA_OV(3619, "D2Client.UI.Constructor", ::D2Client::UI::d2lua_ov_3619, 4, "pp", "UIWidget|UIWidget"),
+    D2LUA_OV_REFUSED(14690, "D2Client.UIWidgetBase.Destructor", nullptr, 4, "vp", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_UIWidget = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
