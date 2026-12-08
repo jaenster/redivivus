@@ -336,87 +336,58 @@ template<> inline void TSExplicitList<SGAMEDATA, -572662307>::Clear() {
     }
 }
 
+// TSExplicitList's copy constructor as the game expands it inline: the terminator link is
+// zeroed (TSLink's constructor), the list takes the source's link offset, and the terminator
+// becomes the empty list's self link (InitializeTerminator).
+template<class T, int OFFSET>
+static inline void STPL_CopyConstructExplicitList(TSExplicitList<T, OFFSET>* pList, TSExplicitList<T, OFFSET>* pSource) {
+    TSLink<T>* pTerminator = &pList->m_terminator;
+    pTerminator->m_prevlink = 0;
+    pTerminator->m_next = 0;
+    pList->m_linkoffset = pSource->m_linkoffset;
+    pList->m_terminator.m_prevlink = &pList->m_terminator;
+    pList->m_terminator.m_next = ~(uintptr_t)&pList->m_terminator;
+}
+
+// TSExplicitList's destructor as the game expands it inline: the list is emptied, then its
+// terminator link unlinks itself (TSLink's destructor).
+template<class T, int OFFSET>
+static inline void STPL_DestructExplicitList(TSExplicitList<T, OFFSET>* pList) {
+    pList->UnlinkAll();
+    TSLink<T>* pTerminator = &pList->m_terminator;
+    TSLink<T>* pPrev = pTerminator->m_prevlink;
+    if (pPrev) {
+      *(TSLink<T>**)D2_StormNextLink(pTerminator, -1) = pPrev;
+      pTerminator->m_prevlink->m_next = pTerminator->m_next;
+      pTerminator->m_prevlink = 0;
+      pTerminator->m_next = 0;
+    }
+}
+
 template<> inline void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::ReallocData(uint32_t nAlloc) {
-    TSExplicitList<::SGAMEDATA, -572662307>* pNewBuf;
-    TSExplicitList<::SGAMEDATA, -572662307>* puVar1; // a slot list sits one pointer-sized word (its int link offset, padded) before its terminator
-    TSLink<::SGAMEDATA>** pPrevLink2;
-    TSLink<::SGAMEDATA>* pTVar2;
-    intptr_t encPrev; // steer-ok: generated form, kept as emitted
-    int nNewCapSaved;
-    TSLink<::SGAMEDATA>* pNewTerminator;
-    TSLink<::SGAMEDATA>* pNext;
-    uint32_t nAllocCapacity = nAlloc;
-    TSExplicitList<::SGAMEDATA, -572662307>* pBlock = this->m_data;
-    if (nAlloc < this->m_count) {
-      TSLink<::SGAMEDATA>** pPrevLink;
-      pNewBuf = pBlock + nAlloc;
-      do {
-        pTVar2 = &pNewBuf->m_terminator;
-        ((TSExplicitList<::SGAMEDATA, -572662307>*)((intptr_t*)pTVar2 - 1))->UnlinkAll();
-        pNext = pTVar2->m_prevlink;
-        if (pNext) {
-          encPrev = pTVar2->m_next;
-          pPrevLink = (TSLink<::SGAMEDATA>**)D2_StormNextLink(pTVar2, -1);
-          *pPrevLink = pNext;
-          pTVar2->m_prevlink->m_next = pTVar2->m_next;
-          pTVar2->m_prevlink = 0;
-          pTVar2->m_next = 0;
+    TSExplicitList<::SGAMEDATA, -572662307>* pOldData = this->m_data;
+    for (uint32_t i = nAlloc; i < this->m_count; i++) {
+      STPL_DestructExplicitList(&pOldData[i]);
+    }
+
+    this->m_alloc = nAlloc;
+    this->m_data = (TSExplicitList<::SGAMEDATA, -572662307>*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pOldData, nAlloc * sizeof(TSExplicitList<::SGAMEDATA, -572662307>), D2Client::s___AV__TSExplicitList_USGAMEDATA__0070f584, -2, 0x10);
+    if (!this->m_data) {
+      this->m_data = (TSExplicitList<::SGAMEDATA, -572662307>*)Storm::Source::SMem::SMemAlloc(nAlloc * sizeof(TSExplicitList<::SGAMEDATA, -572662307>), D2Client::s___AV__TSExplicitList_USGAMEDATA__0070f584, -2, 0);
+      if (pOldData) {
+        uint32_t nSmallest = nAlloc >= this->m_count ? this->m_count : nAlloc;
+        for (uint32_t i = 0; i < nSmallest; i++) {
+          TSExplicitList<::SGAMEDATA, -572662307>* pNew = &this->m_data[i];
+          if (pNew) {
+            STPL_CopyConstructExplicitList(pNew, &pOldData[i]);
+          }
+
+          STPL_DestructExplicitList(&pOldData[i]);
         }
 
-        nAlloc++;
-        pNewBuf = (TSExplicitList<::SGAMEDATA, -572662307>*)(pTVar2 + 1);
-      } while (nAlloc < this->m_count);
+        Storm::Source::SMem::SMemFree(pOldData, D2Client::s___AV__TSExplicitList_USGAMEDATA__0070f584, -2, 0);
+      }
     }
-
-    this->m_alloc = nAllocCapacity;
-    pNewBuf = (TSExplicitList<::SGAMEDATA, -572662307>*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pBlock, nAllocCapacity * sizeof(TSExplicitList<::SGAMEDATA, -572662307>), D2Client::s___AV__TSExplicitList_USGAMEDATA__0070f584, -2, 0x10);
-    this->m_data = pNewBuf;
-    if (pNewBuf) {
-      return;
-    }
-
-    pNewBuf = (TSExplicitList<::SGAMEDATA, -572662307>*)Storm::Source::SMem::SMemAlloc(nAllocCapacity * sizeof(TSExplicitList<::SGAMEDATA, -572662307>), D2Client::s___AV__TSExplicitList_USGAMEDATA__0070f584, -2, 0);
-    this->m_data = pNewBuf;
-    if (!pBlock) {
-      return;
-    }
-
-    nAlloc = this->m_count;
-    if (nAllocCapacity < this->m_count) {
-      nAlloc = nAllocCapacity;
-    }
-    if (nAlloc > 0) {
-      pNewBuf = pBlock;
-      do {
-        pNext = &pNewBuf->m_terminator;
-        puVar1 = (TSExplicitList<::SGAMEDATA, -572662307>*)(-(intptr_t)sizeof(intptr_t) - (intptr_t)pBlock + (intptr_t)pNext + (intptr_t)this->m_data);
-        if (puVar1) {
-          pNewTerminator = &puVar1->m_terminator;
-          pNewTerminator->m_prevlink = 0;
-          puVar1->m_terminator.m_next = 0;
-          nNewCapSaved = ((TSExplicitList<::SGAMEDATA, -572662307>*)((intptr_t*)pNext - 1))->m_linkoffset;
-          pNewTerminator->m_prevlink = pNewTerminator;
-          puVar1->m_linkoffset = nNewCapSaved;
-          puVar1->m_terminator.m_next = ~(intptr_t)pNewTerminator;
-        }
-
-        ((TSExplicitList<::SGAMEDATA, -572662307>*)((intptr_t*)pNext - 1))->UnlinkAll();
-        pTVar2 = pNext->m_prevlink;
-        if (pTVar2) {
-          encPrev = pNext->m_next;
-          pPrevLink2 = (TSLink<::SGAMEDATA>**)D2_StormNextLink(pNext, -1);
-          *pPrevLink2 = pTVar2;
-          pNext->m_prevlink->m_next = pNext->m_next;
-          pNext->m_prevlink = 0;
-          pNext->m_next = 0;
-        }
-
-        pNewBuf = (TSExplicitList<::SGAMEDATA, -572662307>*)(pNext + 1);
-        nAlloc--;
-      } while (nAlloc);
-    }
-
-    Storm::Source::SMem::SMemFree(pBlock, D2Client::s___AV__TSExplicitList_USGAMEDATA__0070f584, -2, 0);
 }
 
 template<> inline void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Destructor() {
