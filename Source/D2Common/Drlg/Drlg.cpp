@@ -2010,7 +2010,20 @@ static BOOL __stdcall DRLGOUTROOM_ValidatePathStep(int * pTargetCoords, int nX, 
     }
 
     D2DrlgLevelDataWildernessLevel* pOutdoors = pLevelCtx->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    if (!DrlgRoom::AreXYInsideCoordinates((D2DrlgCoordsStrc*)&pOutdoors->pGridCoordsCellFlags, nX, nY) || (DrlgGrid::GetGridFlags(&pOutdoors->sGridOutdoor, nX, nY) & 0x200)) {
+    // The four dwords at +0x54 read as the bounds of the 8-tile grid: the two grid pointers,
+    // always null, are its origin (0, 0), then its width and height. With 8-byte pointers they
+    // no longer line up with a D2DrlgCoordsStrc, so the 64-bit builds spell the rectangle out.
+#if (defined(_WIN64) || defined(__LP64__))
+    D2DrlgCoordsStrc sGridBounds;
+    sGridBounds.WorldPosition.x = (int)(intptr_t)pOutdoors->pGridCoordsCellFlags;
+    sGridBounds.WorldPosition.y = (int)(intptr_t)pOutdoors->pGridCoordsRowOffsets;
+    sGridBounds.WorldSize.x = pOutdoors->nGridCoordsWidth;
+    sGridBounds.WorldSize.y = pOutdoors->nGridCoordsHeight;
+    D2DrlgCoordsStrc* pGridBounds = &sGridBounds;
+#else
+    D2DrlgCoordsStrc* pGridBounds = (D2DrlgCoordsStrc*)&pOutdoors->pGridCoordsCellFlags;
+#endif
+    if (!DrlgRoom::AreXYInsideCoordinates(pGridBounds, nX, nY) || (DrlgGrid::GetGridFlags(&pOutdoors->sGridOutdoor, nX, nY) & 0x200)) {
       return 0;
     }
 
