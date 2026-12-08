@@ -4,114 +4,114 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10741 = &SKILLBAR_SrvStFn32_StrikeWithAuraState; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10742 = &SKILLBAR_SrvStFn33_TargetRevivableCorpse; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10743 = &SKILLAMZ_CreateLightningFuryBolts; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10744 = &Skills_SrvDoFunc_069_FindPotion; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10745 = &SKILLBAR_ApplyWarCryBuff; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10746 = &Skills_SrvDoFunc_068_WarCry; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10747 = &Skills_SrvDoFunc_070_DoubleSwing; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10748 = &SKILLBAR_Callback_FindTargetForTaunt; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10749 = &Skills_SrvDoFunc_071_Taunt; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10750 = &SKILLBAR_SrvStFn34_FindItem; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10751 = &Skills_SrvDoFunc_072_FindItem; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10752 = &Skills_SrvDoFunc_074_DoubleThrow; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10753 = &Skills_SrvDoFunc_075_GrimWard; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10754 = &SKILLBAR_SkillMeleeAttack; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10755 = &SKILLBAR_ApplyFrenzyStack; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10756 = &Skills_SrvDoFunc_009_FrenzyMeleeHit; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10757 = &SKILLBAR_StateCallback_Whirlwind; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10758 = &SKILLBAR_SrvStFn38_Whirlwind; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10759 = &SKILLAMZ_GetPlagueJavelinCloudCount; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10760 = &SKILLAMZ_CreatePlagueJavelinClouds; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10761 = &SKILL_DeactivateAndRestoreCollision; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10762 = &Skills_SrvDoFunc_076_Whirlwind; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10763 = &SKILLBAR_SrvStFn39_Berserk; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10764 = &SKILLBAR_FindValidLeapTarget; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10765 = &SKILLBAR_InitChargeTarget; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10766 = &SKILLBAR_CanTargetPosition; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10767 = &SKILLBAR_SrvStFn40_Leap; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10768 = &SKILL_InitTransportPath; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10769 = &SKILLBAR_CalculateChargePath; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10770 = &SKILLBAR_UpdateLeap; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10771 = &Skills_SrvDoFunc_077_Leap; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10772 = &SKILLBAR_AcquireNextTarget; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10773 = &SKILLBAR_SrvStFn41_LeapAttack; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10774 = &SKILLBAR_WhirlwindHitCycle; }
-namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10775 = &Skills_SrvDoFunc_078_LeapAttack; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10742 = &SKILLBAR_SrvStFn32_StrikeWithAuraState; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10743 = &SKILLBAR_SrvStFn33_TargetRevivableCorpse; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10744 = &SKILLAMZ_CreateLightningFuryBolts; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10745 = &Skills_SrvDoFunc_069_FindPotion; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10746 = &SKILLBAR_ApplyWarCryBuff; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10747 = &Skills_SrvDoFunc_068_WarCry; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10748 = &Skills_SrvDoFunc_070_DoubleSwing; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10749 = &SKILLBAR_Callback_FindTargetForTaunt; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10750 = &Skills_SrvDoFunc_071_Taunt; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10751 = &SKILLBAR_SrvStFn34_FindItem; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10752 = &Skills_SrvDoFunc_072_FindItem; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10753 = &Skills_SrvDoFunc_074_DoubleThrow; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10754 = &Skills_SrvDoFunc_075_GrimWard; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10755 = &SKILLBAR_SkillMeleeAttack; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10756 = &SKILLBAR_ApplyFrenzyStack; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10757 = &Skills_SrvDoFunc_009_FrenzyMeleeHit; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10758 = &SKILLBAR_StateCallback_Whirlwind; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10759 = &SKILLBAR_SrvStFn38_Whirlwind; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10760 = &SKILLAMZ_GetPlagueJavelinCloudCount; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10761 = &SKILLAMZ_CreatePlagueJavelinClouds; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10762 = &SKILL_DeactivateAndRestoreCollision; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10763 = &Skills_SrvDoFunc_076_Whirlwind; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10764 = &SKILLBAR_SrvStFn39_Berserk; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10765 = &SKILLBAR_FindValidLeapTarget; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10766 = &SKILLBAR_InitChargeTarget; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10767 = &SKILLBAR_CanTargetPosition; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10768 = &SKILLBAR_SrvStFn40_Leap; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10769 = &SKILL_InitTransportPath; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10770 = &SKILLBAR_CalculateChargePath; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10771 = &SKILLBAR_UpdateLeap; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10772 = &Skills_SrvDoFunc_077_Leap; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10773 = &SKILLBAR_AcquireNextTarget; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10774 = &SKILLBAR_SrvStFn41_LeapAttack; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10775 = &SKILLBAR_WhirlwindHitCycle; }
+namespace D2Game::SKILLS::SkillBar { constexpr auto d2lua_ov_10776 = &Skills_SrvDoFunc_078_LeapAttack; }
 
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn32_StrikeWithAuraState", ::D2Game::SKILLS::SkillBar::d2lua_ov_10741, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn33_TargetRevivableCorpse", ::D2Game::SKILLS::SkillBar::d2lua_ov_10742, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLAMZ_CreateLightningFuryBolts", ::D2Game::SKILLS::SkillBar::d2lua_ov_10743, "npnw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_069_FindPotion", ::D2Game::SKILLS::SkillBar::d2lua_ov_10744, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_ApplyWarCryBuff", ::D2Game::SKILLS::SkillBar::d2lua_ov_10745, "npwwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_068_WarCry", ::D2Game::SKILLS::SkillBar::d2lua_ov_10746, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_070_DoubleSwing", ::D2Game::SKILLS::SkillBar::d2lua_ov_10747, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_Callback_FindTargetForTaunt", ::D2Game::SKILLS::SkillBar::d2lua_ov_10748, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_071_Taunt", ::D2Game::SKILLS::SkillBar::d2lua_ov_10749, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn34_FindItem", ::D2Game::SKILLS::SkillBar::d2lua_ov_10750, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_072_FindItem", ::D2Game::SKILLS::SkillBar::d2lua_ov_10751, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_074_DoubleThrow", ::D2Game::SKILLS::SkillBar::d2lua_ov_10752, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_075_GrimWard", ::D2Game::SKILLS::SkillBar::d2lua_ov_10753, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_SkillMeleeAttack", ::D2Game::SKILLS::SkillBar::d2lua_ov_10754, "npwwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_ApplyFrenzyStack", ::D2Game::SKILLS::SkillBar::d2lua_ov_10755, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_009_FrenzyMeleeHit", ::D2Game::SKILLS::SkillBar::d2lua_ov_10756, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_StateCallback_Whirlwind", ::D2Game::SKILLS::SkillBar::d2lua_ov_10757, "vwnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn38_Whirlwind", ::D2Game::SKILLS::SkillBar::d2lua_ov_10758, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLAMZ_GetPlagueJavelinCloudCount", ::D2Game::SKILLS::SkillBar::d2lua_ov_10759, "nw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLAMZ_CreatePlagueJavelinClouds", ::D2Game::SKILLS::SkillBar::d2lua_ov_10760, "nppw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILL_DeactivateAndRestoreCollision", ::D2Game::SKILLS::SkillBar::d2lua_ov_10761, "npwpnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_076_Whirlwind", ::D2Game::SKILLS::SkillBar::d2lua_ov_10762, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn39_Berserk", ::D2Game::SKILLS::SkillBar::d2lua_ov_10763, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_FindValidLeapTarget", ::D2Game::SKILLS::SkillBar::d2lua_ov_10764, "nwnppn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_InitChargeTarget", ::D2Game::SKILLS::SkillBar::d2lua_ov_10765, "npwpw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_CanTargetPosition", ::D2Game::SKILLS::SkillBar::d2lua_ov_10766, "nwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn40_Leap", ::D2Game::SKILLS::SkillBar::d2lua_ov_10767, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILL_InitTransportPath", ::D2Game::SKILLS::SkillBar::d2lua_ov_10768, "npwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_CalculateChargePath", ::D2Game::SKILLS::SkillBar::d2lua_ov_10769, "npnnwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_UpdateLeap", ::D2Game::SKILLS::SkillBar::d2lua_ov_10770, "nppw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_077_Leap", ::D2Game::SKILLS::SkillBar::d2lua_ov_10771, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_AcquireNextTarget", ::D2Game::SKILLS::SkillBar::d2lua_ov_10772, "wpwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn41_LeapAttack", ::D2Game::SKILLS::SkillBar::d2lua_ov_10773, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_WhirlwindHitCycle", ::D2Game::SKILLS::SkillBar::d2lua_ov_10774, "npnnw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_078_LeapAttack", ::D2Game::SKILLS::SkillBar::d2lua_ov_10775, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn32_StrikeWithAuraState", ::D2Game::SKILLS::SkillBar::d2lua_ov_10742, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn33_TargetRevivableCorpse", ::D2Game::SKILLS::SkillBar::d2lua_ov_10743, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLAMZ_CreateLightningFuryBolts", ::D2Game::SKILLS::SkillBar::d2lua_ov_10744, "npnw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_069_FindPotion", ::D2Game::SKILLS::SkillBar::d2lua_ov_10745, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_ApplyWarCryBuff", ::D2Game::SKILLS::SkillBar::d2lua_ov_10746, "npwwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_068_WarCry", ::D2Game::SKILLS::SkillBar::d2lua_ov_10747, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_070_DoubleSwing", ::D2Game::SKILLS::SkillBar::d2lua_ov_10748, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_Callback_FindTargetForTaunt", ::D2Game::SKILLS::SkillBar::d2lua_ov_10749, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_071_Taunt", ::D2Game::SKILLS::SkillBar::d2lua_ov_10750, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn34_FindItem", ::D2Game::SKILLS::SkillBar::d2lua_ov_10751, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_072_FindItem", ::D2Game::SKILLS::SkillBar::d2lua_ov_10752, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_074_DoubleThrow", ::D2Game::SKILLS::SkillBar::d2lua_ov_10753, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_075_GrimWard", ::D2Game::SKILLS::SkillBar::d2lua_ov_10754, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_SkillMeleeAttack", ::D2Game::SKILLS::SkillBar::d2lua_ov_10755, "npwwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_ApplyFrenzyStack", ::D2Game::SKILLS::SkillBar::d2lua_ov_10756, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_009_FrenzyMeleeHit", ::D2Game::SKILLS::SkillBar::d2lua_ov_10757, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_StateCallback_Whirlwind", ::D2Game::SKILLS::SkillBar::d2lua_ov_10758, "vwnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn38_Whirlwind", ::D2Game::SKILLS::SkillBar::d2lua_ov_10759, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLAMZ_GetPlagueJavelinCloudCount", ::D2Game::SKILLS::SkillBar::d2lua_ov_10760, "nw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLAMZ_CreatePlagueJavelinClouds", ::D2Game::SKILLS::SkillBar::d2lua_ov_10761, "nppw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILL_DeactivateAndRestoreCollision", ::D2Game::SKILLS::SkillBar::d2lua_ov_10762, "npwpnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_076_Whirlwind", ::D2Game::SKILLS::SkillBar::d2lua_ov_10763, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn39_Berserk", ::D2Game::SKILLS::SkillBar::d2lua_ov_10764, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_FindValidLeapTarget", ::D2Game::SKILLS::SkillBar::d2lua_ov_10765, "nwnppn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_InitChargeTarget", ::D2Game::SKILLS::SkillBar::d2lua_ov_10766, "npwpw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_CanTargetPosition", ::D2Game::SKILLS::SkillBar::d2lua_ov_10767, "nwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn40_Leap", ::D2Game::SKILLS::SkillBar::d2lua_ov_10768, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILL_InitTransportPath", ::D2Game::SKILLS::SkillBar::d2lua_ov_10769, "npwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_CalculateChargePath", ::D2Game::SKILLS::SkillBar::d2lua_ov_10770, "npnnwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_UpdateLeap", ::D2Game::SKILLS::SkillBar::d2lua_ov_10771, "nppw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_077_Leap", ::D2Game::SKILLS::SkillBar::d2lua_ov_10772, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_AcquireNextTarget", ::D2Game::SKILLS::SkillBar::d2lua_ov_10773, "wpwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn41_LeapAttack", ::D2Game::SKILLS::SkillBar::d2lua_ov_10774, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_WhirlwindHitCycle", ::D2Game::SKILLS::SkillBar::d2lua_ov_10775, "npnnw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_078_LeapAttack", ::D2Game::SKILLS::SkillBar::d2lua_ov_10776, "npwnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10741, "D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn32_StrikeWithAuraState", ::D2Game::SKILLS::SkillBar::d2lua_ov_10741, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10742, "D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn33_TargetRevivableCorpse", ::D2Game::SKILLS::SkillBar::d2lua_ov_10742, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10743, "D2Game.SKILLS.SkillBar.SKILLAMZ_CreateLightningFuryBolts", ::D2Game::SKILLS::SkillBar::d2lua_ov_10743, 2, "npnw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10744, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_069_FindPotion", ::D2Game::SKILLS::SkillBar::d2lua_ov_10744, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10745, "D2Game.SKILLS.SkillBar.SKILLBAR_ApplyWarCryBuff", ::D2Game::SKILLS::SkillBar::d2lua_ov_10745, 2, "npwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10746, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_068_WarCry", ::D2Game::SKILLS::SkillBar::d2lua_ov_10746, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10747, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_070_DoubleSwing", ::D2Game::SKILLS::SkillBar::d2lua_ov_10747, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10748, "D2Game.SKILLS.SkillBar.SKILLBAR_Callback_FindTargetForTaunt", ::D2Game::SKILLS::SkillBar::d2lua_ov_10748, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10749, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_071_Taunt", ::D2Game::SKILLS::SkillBar::d2lua_ov_10749, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10750, "D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn34_FindItem", ::D2Game::SKILLS::SkillBar::d2lua_ov_10750, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10751, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_072_FindItem", ::D2Game::SKILLS::SkillBar::d2lua_ov_10751, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10752, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_074_DoubleThrow", ::D2Game::SKILLS::SkillBar::d2lua_ov_10752, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10753, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_075_GrimWard", ::D2Game::SKILLS::SkillBar::d2lua_ov_10753, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10754, "D2Game.SKILLS.SkillBar.SKILLBAR_SkillMeleeAttack", ::D2Game::SKILLS::SkillBar::d2lua_ov_10754, 2, "npwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10755, "D2Game.SKILLS.SkillBar.SKILLBAR_ApplyFrenzyStack", ::D2Game::SKILLS::SkillBar::d2lua_ov_10755, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10756, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_009_FrenzyMeleeHit", ::D2Game::SKILLS::SkillBar::d2lua_ov_10756, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10757, "D2Game.SKILLS.SkillBar.SKILLBAR_StateCallback_Whirlwind", ::D2Game::SKILLS::SkillBar::d2lua_ov_10757, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(10758, "D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn38_Whirlwind", ::D2Game::SKILLS::SkillBar::d2lua_ov_10758, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10759, "D2Game.SKILLS.SkillBar.SKILLAMZ_GetPlagueJavelinCloudCount", ::D2Game::SKILLS::SkillBar::d2lua_ov_10759, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(10760, "D2Game.SKILLS.SkillBar.SKILLAMZ_CreatePlagueJavelinClouds", ::D2Game::SKILLS::SkillBar::d2lua_ov_10760, 2, "nppw", "SGAMEDATA|D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(10761, "D2Game.SKILLS.SkillBar.SKILL_DeactivateAndRestoreCollision", ::D2Game::SKILLS::SkillBar::d2lua_ov_10761, 2, "npwpnnn", "SGAMEDATA|D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(10762, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_076_Whirlwind", ::D2Game::SKILLS::SkillBar::d2lua_ov_10762, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10763, "D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn39_Berserk", ::D2Game::SKILLS::SkillBar::d2lua_ov_10763, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10764, "D2Game.SKILLS.SkillBar.SKILLBAR_FindValidLeapTarget", ::D2Game::SKILLS::SkillBar::d2lua_ov_10764, 2, "nwnppn", "D2UnitStrc|int|int"),
-    D2LUA_OV(10765, "D2Game.SKILLS.SkillBar.SKILLBAR_InitChargeTarget", ::D2Game::SKILLS::SkillBar::d2lua_ov_10765, 2, "npwpw", "SGAMEDATA|D2UnitStrc|D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(10766, "D2Game.SKILLS.SkillBar.SKILLBAR_CanTargetPosition", ::D2Game::SKILLS::SkillBar::d2lua_ov_10766, 2, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(10767, "D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn40_Leap", ::D2Game::SKILLS::SkillBar::d2lua_ov_10767, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10768, "D2Game.SKILLS.SkillBar.SKILL_InitTransportPath", ::D2Game::SKILLS::SkillBar::d2lua_ov_10768, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(10769, "D2Game.SKILLS.SkillBar.SKILLBAR_CalculateChargePath", ::D2Game::SKILLS::SkillBar::d2lua_ov_10769, 2, "npnnwp", "SGAMEDATA|D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(10770, "D2Game.SKILLS.SkillBar.SKILLBAR_UpdateLeap", ::D2Game::SKILLS::SkillBar::d2lua_ov_10770, 2, "nppw", "SGAMEDATA|D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(10771, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_077_Leap", ::D2Game::SKILLS::SkillBar::d2lua_ov_10771, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10772, "D2Game.SKILLS.SkillBar.SKILLBAR_AcquireNextTarget", ::D2Game::SKILLS::SkillBar::d2lua_ov_10772, 2, "wpwp", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(10773, "D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn41_LeapAttack", ::D2Game::SKILLS::SkillBar::d2lua_ov_10773, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10774, "D2Game.SKILLS.SkillBar.SKILLBAR_WhirlwindHitCycle", ::D2Game::SKILLS::SkillBar::d2lua_ov_10774, 2, "npnnw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10775, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_078_LeapAttack", ::D2Game::SKILLS::SkillBar::d2lua_ov_10775, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10742, "D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn32_StrikeWithAuraState", ::D2Game::SKILLS::SkillBar::d2lua_ov_10742, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10743, "D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn33_TargetRevivableCorpse", ::D2Game::SKILLS::SkillBar::d2lua_ov_10743, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10744, "D2Game.SKILLS.SkillBar.SKILLAMZ_CreateLightningFuryBolts", ::D2Game::SKILLS::SkillBar::d2lua_ov_10744, 2, "npnw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10745, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_069_FindPotion", ::D2Game::SKILLS::SkillBar::d2lua_ov_10745, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10746, "D2Game.SKILLS.SkillBar.SKILLBAR_ApplyWarCryBuff", ::D2Game::SKILLS::SkillBar::d2lua_ov_10746, 2, "npwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10747, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_068_WarCry", ::D2Game::SKILLS::SkillBar::d2lua_ov_10747, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10748, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_070_DoubleSwing", ::D2Game::SKILLS::SkillBar::d2lua_ov_10748, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10749, "D2Game.SKILLS.SkillBar.SKILLBAR_Callback_FindTargetForTaunt", ::D2Game::SKILLS::SkillBar::d2lua_ov_10749, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10750, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_071_Taunt", ::D2Game::SKILLS::SkillBar::d2lua_ov_10750, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10751, "D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn34_FindItem", ::D2Game::SKILLS::SkillBar::d2lua_ov_10751, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10752, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_072_FindItem", ::D2Game::SKILLS::SkillBar::d2lua_ov_10752, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10753, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_074_DoubleThrow", ::D2Game::SKILLS::SkillBar::d2lua_ov_10753, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10754, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_075_GrimWard", ::D2Game::SKILLS::SkillBar::d2lua_ov_10754, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10755, "D2Game.SKILLS.SkillBar.SKILLBAR_SkillMeleeAttack", ::D2Game::SKILLS::SkillBar::d2lua_ov_10755, 2, "npwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10756, "D2Game.SKILLS.SkillBar.SKILLBAR_ApplyFrenzyStack", ::D2Game::SKILLS::SkillBar::d2lua_ov_10756, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10757, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_009_FrenzyMeleeHit", ::D2Game::SKILLS::SkillBar::d2lua_ov_10757, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10758, "D2Game.SKILLS.SkillBar.SKILLBAR_StateCallback_Whirlwind", ::D2Game::SKILLS::SkillBar::d2lua_ov_10758, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(10759, "D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn38_Whirlwind", ::D2Game::SKILLS::SkillBar::d2lua_ov_10759, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10760, "D2Game.SKILLS.SkillBar.SKILLAMZ_GetPlagueJavelinCloudCount", ::D2Game::SKILLS::SkillBar::d2lua_ov_10760, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(10761, "D2Game.SKILLS.SkillBar.SKILLAMZ_CreatePlagueJavelinClouds", ::D2Game::SKILLS::SkillBar::d2lua_ov_10761, 2, "nppw", "SGAMEDATA|D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(10762, "D2Game.SKILLS.SkillBar.SKILL_DeactivateAndRestoreCollision", ::D2Game::SKILLS::SkillBar::d2lua_ov_10762, 2, "npwpnnn", "SGAMEDATA|D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(10763, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_076_Whirlwind", ::D2Game::SKILLS::SkillBar::d2lua_ov_10763, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10764, "D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn39_Berserk", ::D2Game::SKILLS::SkillBar::d2lua_ov_10764, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10765, "D2Game.SKILLS.SkillBar.SKILLBAR_FindValidLeapTarget", ::D2Game::SKILLS::SkillBar::d2lua_ov_10765, 2, "nwnppn", "D2UnitStrc|int|int"),
+    D2LUA_OV(10766, "D2Game.SKILLS.SkillBar.SKILLBAR_InitChargeTarget", ::D2Game::SKILLS::SkillBar::d2lua_ov_10766, 2, "npwpw", "SGAMEDATA|D2UnitStrc|D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(10767, "D2Game.SKILLS.SkillBar.SKILLBAR_CanTargetPosition", ::D2Game::SKILLS::SkillBar::d2lua_ov_10767, 2, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(10768, "D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn40_Leap", ::D2Game::SKILLS::SkillBar::d2lua_ov_10768, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10769, "D2Game.SKILLS.SkillBar.SKILL_InitTransportPath", ::D2Game::SKILLS::SkillBar::d2lua_ov_10769, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(10770, "D2Game.SKILLS.SkillBar.SKILLBAR_CalculateChargePath", ::D2Game::SKILLS::SkillBar::d2lua_ov_10770, 2, "npnnwp", "SGAMEDATA|D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(10771, "D2Game.SKILLS.SkillBar.SKILLBAR_UpdateLeap", ::D2Game::SKILLS::SkillBar::d2lua_ov_10771, 2, "nppw", "SGAMEDATA|D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(10772, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_077_Leap", ::D2Game::SKILLS::SkillBar::d2lua_ov_10772, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10773, "D2Game.SKILLS.SkillBar.SKILLBAR_AcquireNextTarget", ::D2Game::SKILLS::SkillBar::d2lua_ov_10773, 2, "wpwp", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(10774, "D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn41_LeapAttack", ::D2Game::SKILLS::SkillBar::d2lua_ov_10774, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10775, "D2Game.SKILLS.SkillBar.SKILLBAR_WhirlwindHitCycle", ::D2Game::SKILLS::SkillBar::d2lua_ov_10775, 2, "npnnw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10776, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_078_LeapAttack", ::D2Game::SKILLS::SkillBar::d2lua_ov_10776, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Skills_SkillBar = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

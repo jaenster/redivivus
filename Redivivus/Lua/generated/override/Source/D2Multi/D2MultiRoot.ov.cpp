@@ -4,18 +4,18 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Multi { constexpr auto d2lua_ov_12283 = &CHATDLG_DestroyFormsAndJoinGame; }
-namespace D2Multi { constexpr auto d2lua_ov_12284 = &CHATDLG_DestroyFormsAndOpenCreateGameDialog; }
-namespace D2Multi { constexpr auto d2lua_ov_12285 = &CHATDLG_OpenChatCommandsDialogRestoreFocus; }
+namespace D2Multi { constexpr auto d2lua_ov_12284 = &CHATDLG_DestroyFormsAndJoinGame; }
+namespace D2Multi { constexpr auto d2lua_ov_12285 = &CHATDLG_DestroyFormsAndOpenCreateGameDialog; }
+namespace D2Multi { constexpr auto d2lua_ov_12286 = &CHATDLG_OpenChatCommandsDialogRestoreFocus; }
 
-D2LUA_OV_CHECK("D2Multi.CHATDLG_DestroyFormsAndJoinGame", ::D2Multi::d2lua_ov_12283, "np");
-D2LUA_OV_CHECK("D2Multi.CHATDLG_DestroyFormsAndOpenCreateGameDialog", ::D2Multi::d2lua_ov_12284, "np");
-D2LUA_OV_CHECK("D2Multi.CHATDLG_OpenChatCommandsDialogRestoreFocus", ::D2Multi::d2lua_ov_12285, "np");
+D2LUA_OV_CHECK("D2Multi.CHATDLG_DestroyFormsAndJoinGame", ::D2Multi::d2lua_ov_12284, "np");
+D2LUA_OV_CHECK("D2Multi.CHATDLG_DestroyFormsAndOpenCreateGameDialog", ::D2Multi::d2lua_ov_12285, "np");
+D2LUA_OV_CHECK("D2Multi.CHATDLG_OpenChatCommandsDialogRestoreFocus", ::D2Multi::d2lua_ov_12286, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12283, "D2Multi.CHATDLG_DestroyFormsAndJoinGame", ::D2Multi::d2lua_ov_12283, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12284, "D2Multi.CHATDLG_DestroyFormsAndOpenCreateGameDialog", ::D2Multi::d2lua_ov_12284, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12285, "D2Multi.CHATDLG_OpenChatCommandsDialogRestoreFocus", ::D2Multi::d2lua_ov_12285, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12284, "D2Multi.CHATDLG_DestroyFormsAndJoinGame", ::D2Multi::d2lua_ov_12284, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12285, "D2Multi.CHATDLG_DestroyFormsAndOpenCreateGameDialog", ::D2Multi::d2lua_ov_12285, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12286, "D2Multi.CHATDLG_OpenChatCommandsDialogRestoreFocus", ::D2Multi::d2lua_ov_12286, 4, "np", "D2ControlMsg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Multi_D2MultiRoot = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

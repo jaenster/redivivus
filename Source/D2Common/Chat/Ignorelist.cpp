@@ -708,6 +708,15 @@ void __fastcall CopyConstructor_Unref_0060f4e0(TSExplicitList<::MappingEntryNode
     pThis->m_terminator.m_next = ~(uintptr_t)pTerminator;
 }
 
+// stpl-orphan: an out-of-line copy of TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>'s constructor that nothing calls
+TSGrowableArray<TSExplicitList<::StringEntryNode, -572662307>>* __fastcall Constructor_Unref_0060f940(TSGrowableArray<TSExplicitList<::StringEntryNode, -572662307>>* pThis) {
+    pThis->m_alloc = 0;
+    pThis->m_count = 0;
+    pThis->m_data = 0;
+    pThis->m_chunk = 0;
+    return pThis;
+}
+
 ;
 }
 

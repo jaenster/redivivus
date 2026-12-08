@@ -4,54 +4,54 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12894 = &D2WINTEXTBOX_SetTextW; }
-namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12895 = &D2WINIMAGE_SetCellFileAndHitAreas; }
-namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12896 = &D2WINIMAGE_SetPosition; }
-namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12897 = &FORMS_DestroyD2WinImage; }
-namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12898 = &FORMS_DestroyD2WinImageEx; }
-namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12899 = &D2WINIMAGE_SetFrame; }
-namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12900 = &D2WINIMAGE_SetDrawModeSolid; }
-namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12901 = &D2WINIMAGE_GetFrameCount; }
-namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12902 = static_cast<BOOL (__fastcall *)(::D2WinImage *)>(&Draw); }
-namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12903 = &D2WinImage_Draw; }
-namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12904 = static_cast<BOOL (__fastcall *)(D2WinImageEx *)>(&Draw); }
-namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12905 = &D2WINIMAGE_IsPointInHitArea; }
-namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12906 = &Push; }
-namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12907 = &D2WinImage; }
-namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12908 = &D2WINIMAGE_CreateImageEx; }
+namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12895 = &D2WINTEXTBOX_SetTextW; }
+namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12896 = &D2WINIMAGE_SetCellFileAndHitAreas; }
+namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12897 = &D2WINIMAGE_SetPosition; }
+namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12898 = &FORMS_DestroyD2WinImage; }
+namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12899 = &FORMS_DestroyD2WinImageEx; }
+namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12900 = &D2WINIMAGE_SetFrame; }
+namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12901 = &D2WINIMAGE_SetDrawModeSolid; }
+namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12902 = &D2WINIMAGE_GetFrameCount; }
+namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12903 = static_cast<BOOL (__fastcall *)(::D2WinImage *)>(&Draw); }
+namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12904 = &D2WinImage_Draw; }
+namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12905 = static_cast<BOOL (__fastcall *)(D2WinImageEx *)>(&Draw); }
+namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12906 = &D2WINIMAGE_IsPointInHitArea; }
+namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12907 = &Push; }
+namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12908 = &D2WinImage; }
+namespace D2Win::Src::D2WinImage { constexpr auto d2lua_ov_12909 = &D2WINIMAGE_CreateImageEx; }
 
-D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WINTEXTBOX_SetTextW", ::D2Win::Src::D2WinImage::d2lua_ov_12894, "vpp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WINIMAGE_SetCellFileAndHitAreas", ::D2Win::Src::D2WinImage::d2lua_ov_12895, "nppp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WINIMAGE_SetPosition", ::D2Win::Src::D2WinImage::d2lua_ov_12896, "npnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinImage.FORMS_DestroyD2WinImage", ::D2Win::Src::D2WinImage::d2lua_ov_12897, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinImage.FORMS_DestroyD2WinImageEx", ::D2Win::Src::D2WinImage::d2lua_ov_12898, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WINIMAGE_SetFrame", ::D2Win::Src::D2WinImage::d2lua_ov_12899, "npn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WINIMAGE_SetDrawModeSolid", ::D2Win::Src::D2WinImage::d2lua_ov_12900, "npn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WINIMAGE_GetFrameCount", ::D2Win::Src::D2WinImage::d2lua_ov_12901, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinImage.Draw_004fd1f0", ::D2Win::Src::D2WinImage::d2lua_ov_12902, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WinImage_Draw", ::D2Win::Src::D2WinImage::d2lua_ov_12903, "vppp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinImage.Draw_004fd470", ::D2Win::Src::D2WinImage::d2lua_ov_12904, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WINIMAGE_IsPointInHitArea", ::D2Win::Src::D2WinImage::d2lua_ov_12905, "npnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinImage.Push", ::D2Win::Src::D2WinImage::d2lua_ov_12906, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WinImage", ::D2Win::Src::D2WinImage::d2lua_ov_12907, "pnnnnpppp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WINIMAGE_CreateImageEx", ::D2Win::Src::D2WinImage::d2lua_ov_12908, "pnnnnpnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WINTEXTBOX_SetTextW", ::D2Win::Src::D2WinImage::d2lua_ov_12895, "vpp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WINIMAGE_SetCellFileAndHitAreas", ::D2Win::Src::D2WinImage::d2lua_ov_12896, "nppp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WINIMAGE_SetPosition", ::D2Win::Src::D2WinImage::d2lua_ov_12897, "npnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinImage.FORMS_DestroyD2WinImage", ::D2Win::Src::D2WinImage::d2lua_ov_12898, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinImage.FORMS_DestroyD2WinImageEx", ::D2Win::Src::D2WinImage::d2lua_ov_12899, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WINIMAGE_SetFrame", ::D2Win::Src::D2WinImage::d2lua_ov_12900, "npn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WINIMAGE_SetDrawModeSolid", ::D2Win::Src::D2WinImage::d2lua_ov_12901, "npn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WINIMAGE_GetFrameCount", ::D2Win::Src::D2WinImage::d2lua_ov_12902, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinImage.Draw_004fd1f0", ::D2Win::Src::D2WinImage::d2lua_ov_12903, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WinImage_Draw", ::D2Win::Src::D2WinImage::d2lua_ov_12904, "vppp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinImage.Draw_004fd470", ::D2Win::Src::D2WinImage::d2lua_ov_12905, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WINIMAGE_IsPointInHitArea", ::D2Win::Src::D2WinImage::d2lua_ov_12906, "npnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinImage.Push", ::D2Win::Src::D2WinImage::d2lua_ov_12907, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WinImage", ::D2Win::Src::D2WinImage::d2lua_ov_12908, "pnnnnpppp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinImage.D2WINIMAGE_CreateImageEx", ::D2Win::Src::D2WinImage::d2lua_ov_12909, "pnnnnpnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12894, "D2Win.Src.D2WinImage.D2WINTEXTBOX_SetTextW", ::D2Win::Src::D2WinImage::d2lua_ov_12894, 4, "vpp", "D2WinTextBox|uint16_t"),
-    D2LUA_OV(12895, "D2Win.Src.D2WinImage.D2WINIMAGE_SetCellFileAndHitAreas", ::D2Win::Src::D2WinImage::d2lua_ov_12895, 4, "nppp", "D2WinImage|DC6|D2WinImageHitArea"),
-    D2LUA_OV(12896, "D2Win.Src.D2WinImage.D2WINIMAGE_SetPosition", ::D2Win::Src::D2WinImage::d2lua_ov_12896, 4, "npnn", "D2WinImage"),
-    D2LUA_OV(12897, "D2Win.Src.D2WinImage.FORMS_DestroyD2WinImage", ::D2Win::Src::D2WinImage::d2lua_ov_12897, 4, "np", "D2WinImage"),
-    D2LUA_OV(12898, "D2Win.Src.D2WinImage.FORMS_DestroyD2WinImageEx", ::D2Win::Src::D2WinImage::d2lua_ov_12898, 4, "np", "D2WinImageEx"),
-    D2LUA_OV(12899, "D2Win.Src.D2WinImage.D2WINIMAGE_SetFrame", ::D2Win::Src::D2WinImage::d2lua_ov_12899, 4, "npn", "D2WinImage"),
-    D2LUA_OV(12900, "D2Win.Src.D2WinImage.D2WINIMAGE_SetDrawModeSolid", ::D2Win::Src::D2WinImage::d2lua_ov_12900, 4, "npn", "D2WinImage"),
-    D2LUA_OV(12901, "D2Win.Src.D2WinImage.D2WINIMAGE_GetFrameCount", ::D2Win::Src::D2WinImage::d2lua_ov_12901, 4, "np", "D2WinImage"),
-    D2LUA_OV(12902, "D2Win.Src.D2WinImage.Draw_004fd1f0", ::D2Win::Src::D2WinImage::d2lua_ov_12902, 4, "np", "D2WinImage"),
-    D2LUA_OV(12903, "D2Win.Src.D2WinImage.D2WinImage_Draw", ::D2Win::Src::D2WinImage::d2lua_ov_12903, 4, "vppp", "D2GfxTileRectStrc|D2GfxTileRectStrc|D2GfxDataStrc"),
-    D2LUA_OV(12904, "D2Win.Src.D2WinImage.Draw_004fd470", ::D2Win::Src::D2WinImage::d2lua_ov_12904, 4, "np", "D2WinImageEx"),
-    D2LUA_OV(12905, "D2Win.Src.D2WinImage.D2WINIMAGE_IsPointInHitArea", ::D2Win::Src::D2WinImage::d2lua_ov_12905, 4, "npnn", "D2WinImageHitArea"),
-    D2LUA_OV(12906, "D2Win.Src.D2WinImage.Push", ::D2Win::Src::D2WinImage::d2lua_ov_12906, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12907, "D2Win.Src.D2WinImage.D2WinImage", ::D2Win::Src::D2WinImage::d2lua_ov_12907, 4, "pnnnnpppp", "D2WinImage|DC6|OnPress|D2WinImageHitArea|Key"),
-    D2LUA_OV(12908, "D2Win.Src.D2WinImage.D2WINIMAGE_CreateImageEx", ::D2Win::Src::D2WinImage::d2lua_ov_12908, 4, "pnnnnpnn", "D2WinImageEx|DC6"),
+    D2LUA_OV(12895, "D2Win.Src.D2WinImage.D2WINTEXTBOX_SetTextW", ::D2Win::Src::D2WinImage::d2lua_ov_12895, 4, "vpp", "D2WinTextBox|uint16_t"),
+    D2LUA_OV(12896, "D2Win.Src.D2WinImage.D2WINIMAGE_SetCellFileAndHitAreas", ::D2Win::Src::D2WinImage::d2lua_ov_12896, 4, "nppp", "D2WinImage|DC6|D2WinImageHitArea"),
+    D2LUA_OV(12897, "D2Win.Src.D2WinImage.D2WINIMAGE_SetPosition", ::D2Win::Src::D2WinImage::d2lua_ov_12897, 4, "npnn", "D2WinImage"),
+    D2LUA_OV(12898, "D2Win.Src.D2WinImage.FORMS_DestroyD2WinImage", ::D2Win::Src::D2WinImage::d2lua_ov_12898, 4, "np", "D2WinImage"),
+    D2LUA_OV(12899, "D2Win.Src.D2WinImage.FORMS_DestroyD2WinImageEx", ::D2Win::Src::D2WinImage::d2lua_ov_12899, 4, "np", "D2WinImageEx"),
+    D2LUA_OV(12900, "D2Win.Src.D2WinImage.D2WINIMAGE_SetFrame", ::D2Win::Src::D2WinImage::d2lua_ov_12900, 4, "npn", "D2WinImage"),
+    D2LUA_OV(12901, "D2Win.Src.D2WinImage.D2WINIMAGE_SetDrawModeSolid", ::D2Win::Src::D2WinImage::d2lua_ov_12901, 4, "npn", "D2WinImage"),
+    D2LUA_OV(12902, "D2Win.Src.D2WinImage.D2WINIMAGE_GetFrameCount", ::D2Win::Src::D2WinImage::d2lua_ov_12902, 4, "np", "D2WinImage"),
+    D2LUA_OV(12903, "D2Win.Src.D2WinImage.Draw_004fd1f0", ::D2Win::Src::D2WinImage::d2lua_ov_12903, 4, "np", "D2WinImage"),
+    D2LUA_OV(12904, "D2Win.Src.D2WinImage.D2WinImage_Draw", ::D2Win::Src::D2WinImage::d2lua_ov_12904, 4, "vppp", "D2GfxTileRectStrc|D2GfxTileRectStrc|D2GfxDataStrc"),
+    D2LUA_OV(12905, "D2Win.Src.D2WinImage.Draw_004fd470", ::D2Win::Src::D2WinImage::d2lua_ov_12905, 4, "np", "D2WinImageEx"),
+    D2LUA_OV(12906, "D2Win.Src.D2WinImage.D2WINIMAGE_IsPointInHitArea", ::D2Win::Src::D2WinImage::d2lua_ov_12906, 4, "npnn", "D2WinImageHitArea"),
+    D2LUA_OV(12907, "D2Win.Src.D2WinImage.Push", ::D2Win::Src::D2WinImage::d2lua_ov_12907, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12908, "D2Win.Src.D2WinImage.D2WinImage", ::D2Win::Src::D2WinImage::d2lua_ov_12908, 4, "pnnnnpppp", "D2WinImage|DC6|OnPress|D2WinImageHitArea|Key"),
+    D2LUA_OV(12909, "D2Win.Src.D2WinImage.D2WINIMAGE_CreateImageEx", ::D2Win::Src::D2WinImage::d2lua_ov_12909, 4, "pnnnnpnn", "D2WinImageEx|DC6"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Win_Src_D2WinImage = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
