@@ -1364,10 +1364,11 @@ static BOOL __stdcall PLAYER_CalculateMovementTarget(D2UnitStrc * pPlayerUnit, D
     // Static local variables (originally global data)
     static uint32_t gnLastMovementTargetEntryIndex; D2_STATIC_GUARD_BSS(gnLastMovementTargetEntryIndex, "D2Client::UNIT::Player::PLAYER_CalculateMovementTarget::gnLastMovementTargetEntryIndex");
 
-    const int nSrcX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayerUnit);
-    const int nSrcY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayerUnit);
-    int nDeltaX = pMouseCtx->nX - nSrcX;
-    int nDeltaY = pMouseCtx->nY - nSrcY;
+    D2CoordStrc sSrcCoord;
+    sSrcCoord.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayerUnit);
+    sSrcCoord.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayerUnit);
+    int nDeltaX = pMouseCtx->nX - sSrcCoord.nX;
+    int nDeltaY = pMouseCtx->nY - sSrcCoord.nY;
     if ((nDeltaX < 0 ? -nDeltaX : nDeltaX) >= 0x100 || (nDeltaY < 0 ? -nDeltaY : nDeltaY) >= 0x100) {
       return 0;
     }
@@ -1405,8 +1406,8 @@ static BOOL __stdcall PLAYER_CalculateMovementTarget(D2UnitStrc * pPlayerUnit, D
       nDeltaY = (int)(nDeltaY * fScale);
     }
 
-    pMouseCtx->nX = nSrcX + nDeltaX;
-    pMouseCtx->nY = nSrcY + nDeltaY;
+    pMouseCtx->nX = sSrcCoord.nX + nDeltaX;
+    pMouseCtx->nY = sSrcCoord.nY + nDeltaY;
     const uint32_t nEntryIndex = GAME::Game::GetEntryIndex();
     if (pPlayerUnit->eUnitType == UNIT_PLAYER && (pMouseCtx->flags & 8)) {
       switch (pPlayerUnit->eAnimMode.ePlayerMode) {
