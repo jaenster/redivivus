@@ -164,33 +164,35 @@ int * __fastcall SOUNDSMP_ParseWavHeader(int * pWavData, uint32_t * pDataSize, W
 
 // 1.14d mac: 002e9ee5
 void __fastcall SOUNDSMP_CalculateVolumeAndPan(uint32_t * pnVolume, uint32_t * pnPan, float fDeltaX, float fDeltaY, float fDeltaZ) {
-    int nLongResult;
-    long double fVolumeDivisor = sqrt((double)(fDeltaZ * fDeltaZ + fDeltaY * fDeltaY + fDeltaX * fDeltaX));
-    float fAttenuationDb = (float)fVolumeDivisor;
-    if (100.0 < fAttenuationDb) {
-      fAttenuationDb = 100.0;
+    float fDistance = sqrt(fDeltaX * fDeltaX + fDeltaY * fDeltaY + fDeltaZ * fDeltaZ);
+    if (fDistance > 100.0) {
+      fDistance = 100.0f;
     }
-    if (!(2.0 <= fAttenuationDb)) {
-      fAttenuationDb = 0.0;
+
+    if (fDistance < 2.0f) {
+      fDistance = 0.0f;
     } else {
-      fVolumeDivisor = log((double)(fAttenuationDb * 0.5));
-      fAttenuationDb = (float)fVolumeDivisor / 0.6931472 * 6.0;
+      fDistance = log(fDistance * 0.5f) / 0.6931472;
+      fDistance = fDistance * 6.0;
     }
 
-    fVolumeDivisor = pow((double)10.0, (double)(fAttenuationDb / 20.0));
-    uint32_t nPanClamped = (int)(255.0 / (float)fVolumeDivisor) <= 0 ? 0 : (int)(255.0 / (float)fVolumeDivisor);
-    if ((int)nPanClamped >= 0xff) {
-      nPanClamped = 0xff;
+    fDistance = fDistance / 20.0;
+    float fDivisor = pow(10.0f, fDistance);
+    int nVolume = (int)(255.0 / fDivisor);
+    nVolume = nVolume <= 0 ? 0 : nVolume;
+    if (nVolume >= 0xff) {
+      nVolume = 0xff;
     }
 
-    uint32_t nStereoPan = (uint32_t)(fDeltaX * 127.0 / 1.25 + 128.0);
-    *pnVolume = nPanClamped;
-    nStereoPan = (int)nStereoPan <= 0 ? 0 : nStereoPan;
-    if ((int)nStereoPan >= 0xff) {
-      nStereoPan = 0xff;
+    float fPan = fDeltaX * 127.0 / 1.25 + 128.0;
+    int nPan = (int)fPan;
+    *pnVolume = nVolume;
+    nPan = nPan <= 0 ? 0 : nPan;
+    if (nPan >= 0xff) {
+      nPan = 0xff;
     }
 
-    *pnPan = nStereoPan;
+    *pnPan = nPan;
 }
 
 } // namespace D2Sound::Src::D2SoundSmp
