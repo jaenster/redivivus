@@ -78,14 +78,12 @@ uint32_t __fastcall SSignatureVerifyStream_GetSignatureLength(struct D2SsigConte
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SSIG_UpdateHash. Storm export (PPC vector 100cdfd4 -> 100a3af0). Basis: callee set {Sha1::Append, BlockMoveData} == 1.14d {Sha1_Append, SSYSTEM_Memmove, STORM_Memcpy}; PPC reads r3,r4,r5 = 3 args == 3 params here.
 void __fastcall SSignatureVerifyStream_ProvideData(struct D2SsigContextStrc * pContext, uint8_t * pData, uint32_t nDataLen);
-struct BigData * * __fastcall SSIG_InitRSAPair(struct BigData * * pRSAPair);
-void __fastcall SSIG_FreeRSAPair(struct BigData * * pRSAPair);
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
-// Was SSIG_SignData. Storm export (PPC vector 100cdff4 -> 100a3570). Basis: PPC reads r3..r10 = 8 args == 8 params here (no other SSignature function takes 8). Callee set: PPC {Sha1::Initialize, Sha1::Append, Sha1::Finalize, BlockMoveData, SBigNew, Crypt::RSA::Prepare, Crypt::RSA::Process, SBigDel} == 1.14d {SSIG_HashData (= Init/Append/Finalize factored out), STORM_Memcpy, SSIG_InitRSAPair, CryptRSA_Prepare, CryptRSA_Process, SSIG_FreeRSAPair}. Both search for the "SIGN" magic 0x5349474e in the buffer first.
+// Was SSIG_SignData. Storm export (PPC vector 100cdff4 -> 100a3570). Basis: PPC reads r3..r10 = 8 args == 8 params here (no other SSignature function takes 8). Callee set: PPC {Sha1::Initialize, Sha1::Append, Sha1::Finalize, BlockMoveData, SBigNew, Crypt::RSA::Prepare, Crypt::RSA::Process, SBigDel} == 1.14d {SSIG_HashData (= Init/Append/Finalize factored out), STORM_Memcpy, RsaKey::RsaKey, CryptRSA_Prepare, CryptRSA_Process, RsaKey::~RsaKey}. Both search for the "SIGN" magic 0x5349474e in the buffer first.
 int __fastcall SSignatureGenerate(uint8_t * pData, uint32_t * pnDataLen, void * pModulusBytes, int32_t nKeySize, void * pPrivateExponent, uint32_t nPrivateExponentLen, void * pPublicExponent, uint32_t nPublicExponentLen);
 // @sourcefile .\SOURCE\SSignature.cpp
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
-// Was SSIG_VerifySignature. Storm export (PPC vector 100cdfdc -> 100a3960). Basis: exact callee-set fingerprint. PPC {Sha1::Finalize, BlockMoveData, SBigNew, Crypt::RSA::Prepare, Crypt::RSA::Process, SBigDel, SMemFree} == 1.14d {Sha1_Finalize, STORM_Memcpy, SSIG_InitRSAPair(SBigNew), CryptRSA_Prepare, CryptRSA_Process, SSIG_FreeRSAPair(SBigDel), SMemFree}. PPC reads r3,r4,r5 = 3 args == 3 params here. Both builds also test the little-endian "SIGN" magic 0x5349474e before verifying. It is the only SSignature function that frees the context, which is what makes it Finish rather than the one-shot Verify.
+// Was SSIG_VerifySignature. Storm export (PPC vector 100cdfdc -> 100a3960). Basis: exact callee-set fingerprint. PPC {Sha1::Finalize, BlockMoveData, SBigNew, Crypt::RSA::Prepare, Crypt::RSA::Process, SBigDel, SMemFree} == 1.14d {Sha1_Finalize, STORM_Memcpy, RsaKey::RsaKey (SBigNew), CryptRSA_Prepare, CryptRSA_Process, RsaKey::~RsaKey (SBigDel), SMemFree}. PPC reads r3,r4,r5 = 3 args == 3 params here. Both builds also test the little-endian "SIGN" magic 0x5349474e before verifying. It is the only SSignature function that frees the context, which is what makes it Finish rather than the one-shot Verify.
 int __fastcall SSignatureVerifyStream_Finish(struct D2SsigContextStrc * pContext, void * pModulusBytes, void * pExponentBytes);
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SSIG_SignDataBlock. Storm export (PPC vector 100cdfe4 -> 100a3890). It is a VERIFY, not a sign. Basis: PPC body = inline Begin (operator new + SMemAlloc + Sha1::Initialize) then bl SSignatureVerifyStream_ProvideData then bl SSignatureVerifyStream_Finish; this function = SSignatureVerifyStream_Begin -> ...ProvideData -> ...Finish, the same three steps with MSVC keeping Begin out of line. PPC reads r3..r8 = 6 args == 6 params here.
@@ -129,7 +127,6 @@ void __fastcall CryptRSA_Prepare(struct BigData * * ppKey, int, void * pModulusB
 // Provenance: 1.14d asm 004260a0; PPC Storm 1.10b symbol Process__Q25Crypt3RSAFPUcUl with the same callee set.
 void __fastcall CryptRSA_Process(struct BigData * * ppKey, int, uint8_t * pData, uint32_t nDataLen);
 void __fastcall SSIG_FreeBigNum_Unref_00518b80(uint32_t * pBigNum);
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9ef8(struct EHExceptionRecord * pExceptionRecord, struct EHRegistrationNode * pRegistrationNode, struct _CONTEXT * pContext, void * pDispatcherContext);
 #endif // D2_MODULE_Storm
 // 2 internal functions (defined in .cpp)
 

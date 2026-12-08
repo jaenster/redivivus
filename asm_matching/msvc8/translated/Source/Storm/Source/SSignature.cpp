@@ -17,6 +17,20 @@
 #include "Source/Storm/StormRoot.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Storm/Source/SSignature.inline.h"
+
+// Storm's own placement new (STORM.H), with no matching placement delete: a constructor run
+// through it leaves the caller no EH state, which is what SSignatureGenerate and
+// SSignatureVerifyStream_Finish show around RsaKey. <new> would add the delete and the state.
+#if defined(_MSC_VER)
+#ifndef __PLACEMENT_NEW_INLINE
+#define __PLACEMENT_NEW_INLINE
+inline void * __cdecl operator new(size_t, void * ptr) {
+    return ptr;
+}
+#endif
+#else
+#include <new>
+#endif
 static_assert(sizeof(void*) != 4 || sizeof(D2SsigContextStrc) == 0x78, "SMemAlloc(sizeof(D2SsigContextStrc)): the 32-bit layout must be the 0x78 bytes 1.14d allocates");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -103,34 +117,8 @@ void __fastcall SSignatureVerifyStream_ProvideData(D2SsigContextStrc * pContext,
     pContext->nBytesBuffered += nDataLen;
 }
 
-BigData * * __fastcall SSIG_InitRSAPair(BigData * * pRSAPair) {
-    int dwSEHTryLevel = -1;
-    pfnEHHandlerRoutine pfnSEHHandler = __GSHandlerCheck_EH_6c9ef8;
-    void* pPrevExceptionList = ExceptionList;
-    ExceptionList = &pPrevExceptionList;
-    SBig::SBigNew(pRSAPair);
-    dwSEHTryLevel = 0;
-    SBig::SBigNew(pRSAPair + 1);
-    ExceptionList = pPrevExceptionList;
-    return pRSAPair;
-}
-
-void __fastcall SSIG_FreeRSAPair(BigData * * pRSAPair) {
-    struct EhState0 {
-      BigData** pRSAPair;
-      __forceinline EhState0(BigData** pRSAPair_) {
-        this->pRSAPair = pRSAPair_;
-      }
-      __forceinline ~EhState0() {
-        SBig::SBigDel(*pRSAPair);
-      }
-    };
-    EhState0 eh0(pRSAPair);
-    SBig::SBigDel(pRSAPair[1]);
-}
-
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
-// Was SSIG_SignData. Storm export (PPC vector 100cdff4 -> 100a3570). Basis: PPC reads r3..r10 = 8 args == 8 params here (no other SSignature function takes 8). Callee set: PPC {Sha1::Initialize, Sha1::Append, Sha1::Finalize, BlockMoveData, SBigNew, Crypt::RSA::Prepare, Crypt::RSA::Process, SBigDel} == 1.14d {SSIG_HashData (= Init/Append/Finalize factored out), STORM_Memcpy, SSIG_InitRSAPair, CryptRSA_Prepare, CryptRSA_Process, SSIG_FreeRSAPair}. Both search for the "SIGN" magic 0x5349474e in the buffer first.
+// Was SSIG_SignData. Storm export (PPC vector 100cdff4 -> 100a3570). Basis: PPC reads r3..r10 = 8 args == 8 params here (no other SSignature function takes 8). Callee set: PPC {Sha1::Initialize, Sha1::Append, Sha1::Finalize, BlockMoveData, SBigNew, Crypt::RSA::Prepare, Crypt::RSA::Process, SBigDel} == 1.14d {SSIG_HashData (= Init/Append/Finalize factored out), STORM_Memcpy, RsaKey::RsaKey, CryptRSA_Prepare, CryptRSA_Process, RsaKey::~RsaKey}. Both search for the "SIGN" magic 0x5349474e in the buffer first.
 // [override: replace]
 int __fastcall SSignatureGenerate(uint8_t * pData, uint32_t * pnDataLen, void * pModulusBytes, int32_t nKeySize, void * pPrivateExponent, uint32_t nPrivateExponentLen, void * pPublicExponent, uint32_t nPublicExponentLen) {
     // Hand-supplied body. Ghidra address 0041d590.
@@ -157,8 +145,10 @@ int __fastcall SSignatureGenerate(uint8_t * pData, uint32_t * pnDataLen, void * 
     // written below. No caller of this exported function exists in Game.exe.
     //
     // The /GS cookie (0041d596, 0041d6bc) is compiler-emitted and omitted.
-    BigData*  rsaPair1[2];   // SSIG_InitRSAPair's two SBigNew handles: rsaPair1[0], rsaPair1[1]
-    BigData*  rsaPair2[2];   // SSIG_InitRSAPair's two SBigNew handles: rsaPair2[0], rsaPair2[1]
+    // Each key is built in place by RsaKey's out-of-line constructor and freed by an explicit
+    // call to its out-of-line destructor: the original keeps no EH state for them.
+    BigData*  rsaPair1[2];   // RsaKey storage [EBP-0x18]
+    BigData*  rsaPair2[2];   // RsaKey storage [EBP-0x20]
     int       nMarkerOffset;
 
     uint8_t*  pDataBytes = (uint8_t*)pData;                      // 0041d5a6  MOV [EBP-0xc],ECX
@@ -177,33 +167,33 @@ int __fastcall SSignatureGenerate(uint8_t * pData, uint32_t * pnDataLen, void * 
 
     uint8_t* pSig1 = (uint8_t*)__builtin_alloca(nKeySize);       // 0041d5e6-0041d5ed
     SMem::SMemCopy(pSig1, pHash, nKeySize);               // 0041d5ef-0041d5f2
-    SSIG_InitRSAPair(rsaPair1);                                  // 0041d5f7 / 0041d5fa
+    new (rsaPair1) RsaKey;                                       // 0041d5f7 / 0041d5fa
     vc8_thiscall(CryptRSA_Prepare)(rsaPair1, pModulusBytes, nKeySize, pPrivateExponent, nPrivateExponentLen); // 0041d5ff-0041d60f
     vc8_thiscall(CryptRSA_Process)(rsaPair1, pSig1, nKeySize);                 // 0041d614-0041d619
 
     uint8_t* pSig2 = (uint8_t*)__builtin_alloca(nKeySize);       // 0041d61e-0041d625
     SMem::SMemCopy(pSig2, pSig1, nKeySize);               // 0041d627-0041d62d
-    SSIG_InitRSAPair(rsaPair2);                                  // 0041d632 / 0041d635
+    new (rsaPair2) RsaKey;                                       // 0041d632 / 0041d635
     vc8_thiscall(CryptRSA_Prepare)(rsaPair2, pModulusBytes, nKeySize, pPublicExponent, nPublicExponentLen); // 0041d63a-0041d64a
     vc8_thiscall(CryptRSA_Process)(rsaPair2, pSig2, nKeySize);                 // 0041d64f-0041d657
 
     if (SMem::SMemCmp(pSig2, pHash, nKeySize)) {                // 0041d65c-0041d669
-      SSIG_FreeRSAPair(rsaPair2);                                // 0041d66b / 0041d66e
-      SSIG_FreeRSAPair(rsaPair1);                                // 0041d673 / 0041d676
+      ((RsaKey*)rsaPair2)->~RsaKey();                            // 0041d66b / 0041d66e
+      ((RsaKey*)rsaPair1)->~RsaKey();                            // 0041d673 / 0041d676
       return 0;                                                  // 0041d67b  XOR EAX,EAX
     }
 
     *(uint32_t*)(pDataBytes + nMarkerOffset) = 0x5349474e;       // 0041d686  'SIGN'
     SMem::SMemCopy(pDataBytes + nMarkerOffset + 4, pSig1, nKeySize); // 0041d685-0041d693
     *pnDataLen = (uint32_t)(nMarkerOffset + nKeySize + 4);       // 0041d69b / 0041d69f
-    SSIG_FreeRSAPair(rsaPair2);                                  // 0041d6a1 / 0041d6a4
-    SSIG_FreeRSAPair(rsaPair1);                                  // 0041d6a9 / 0041d6ac
+    ((RsaKey*)rsaPair2)->~RsaKey();                              // 0041d6a1 / 0041d6a4
+    ((RsaKey*)rsaPair1)->~RsaKey();                              // 0041d6a9 / 0041d6ac
     return 1;                                                    // 0041d6b1  MOV EAX,0x1
 }
 
 // @sourcefile .\SOURCE\SSignature.cpp
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
-// Was SSIG_VerifySignature. Storm export (PPC vector 100cdfdc -> 100a3960). Basis: exact callee-set fingerprint. PPC {Sha1::Finalize, BlockMoveData, SBigNew, Crypt::RSA::Prepare, Crypt::RSA::Process, SBigDel, SMemFree} == 1.14d {Sha1_Finalize, STORM_Memcpy, SSIG_InitRSAPair(SBigNew), CryptRSA_Prepare, CryptRSA_Process, SSIG_FreeRSAPair(SBigDel), SMemFree}. PPC reads r3,r4,r5 = 3 args == 3 params here. Both builds also test the little-endian "SIGN" magic 0x5349474e before verifying. It is the only SSignature function that frees the context, which is what makes it Finish rather than the one-shot Verify.
+// Was SSIG_VerifySignature. Storm export (PPC vector 100cdfdc -> 100a3960). Basis: exact callee-set fingerprint. PPC {Sha1::Finalize, BlockMoveData, SBigNew, Crypt::RSA::Prepare, Crypt::RSA::Process, SBigDel, SMemFree} == 1.14d {Sha1_Finalize, STORM_Memcpy, RsaKey::RsaKey (SBigNew), CryptRSA_Prepare, CryptRSA_Process, RsaKey::~RsaKey (SBigDel), SMemFree}. PPC reads r3,r4,r5 = 3 args == 3 params here. Both builds also test the little-endian "SIGN" magic 0x5349474e before verifying. It is the only SSignature function that frees the context, which is what makes it Finish rather than the one-shot Verify.
 // [override: replace]
 int __fastcall SSignatureVerifyStream_Finish(D2SsigContextStrc * pContext, void * pModulusBytes, void * pExponentBytes) {
     // Hand-supplied body. Ghidra address 0041d6d0.
@@ -235,7 +225,7 @@ int __fastcall SSignatureVerifyStream_Finish(D2SsigContextStrc * pContext, void 
     //
     // The /GS cookie (0041d6d6, 0041d6bc) and the __security_check_cookie tail call
     // are compiler-emitted prologue/epilogue, not source, and are omitted.
-    BigData*  rsaPair[2];   // SSIG_InitRSAPair's two SBigNew handles: rsaPair[0], rsaPair[1]
+    BigData*  rsaPair[2];   // RsaKey storage [EBP-0x10], built and freed as in SSignatureGenerate
     uint32_t  bVerified   = 0;                                  // 0041d6e8  XOR EDI,EDI
     void*     pModulusSaved = pModulusBytes;                    // 0041d6ed  MOV [EBP-0x8],EDX
 
@@ -253,13 +243,13 @@ int __fastcall SSignatureVerifyStream_Finish(D2SsigContextStrc * pContext, void 
 
       SMem::SMemCopy(pSig, pContext->pDataBuffer + 4,
                             pContext->nModulusLen);                 // 0041d733-0041d740
-      SSIG_InitRSAPair(rsaPair);                                 // 0041d745 / 0041d748
+      new (rsaPair) RsaKey;                                      // 0041d745 / 0041d748
       vc8_thiscall(CryptRSA_Prepare)(rsaPair, pModulusSaved, pContext->nModulusLen,
                        pExponentBytes, pContext->nExponentLen);         // 0041d74d-0041d75f
       vc8_thiscall(CryptRSA_Process)(rsaPair, pSig, pContext->nModulusLen);       // 0041d764-0041d76b
       bVerified = (SMem::SMemCmp(pSig, pHash,
                        pContext->nModulusLen) == 0);             // 0041d770-0041d783
-      SSIG_FreeRSAPair(rsaPair);                         // 0041d780 / 0041d786
+      ((RsaKey*)rsaPair)->~RsaKey();                             // 0041d780 / 0041d786
     }
 
     SMem::SMemFree(pContext->pDataBuffer, ".\\SOURCE\\SSignature.cpp", 0xd0, 0); // 0041d78b-0041d79b
@@ -579,10 +569,6 @@ void __fastcall SSIG_FreeBigNum_Unref_00518b80(uint32_t * pBigNum) {
     SLog::SLogClose(*pBigNum);
 }
 
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9ef8(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
 
 
 }}} // namespace Storm::Source::SSignature

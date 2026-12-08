@@ -17,5 +17,48 @@
 
 namespace Storm { namespace Source { namespace SSignature {
 
+// A big number for the length of a scope (Mac SSignature.cpp's SBigScoped): SBigNew on construction,
+// SBigDel on destruction. Its members are inline; SSIG_InitBigNum, SSIG_FreeBigNum,
+// SSIGNATURE_RsaLoadComponent, SSIGNATURE_RsaPowMod and SSIGNATURE_RsaExportZeroPadded are the
+// original's out-of-line copies of them, and CryptRSA_Process's unwind funclets jump to the destructor's.
+struct SBigScoped {
+    BigData* pBig;
+
+    SBigScoped() {
+      SBig::SBigNew(&pBig);
+    }
+
+    ~SBigScoped() {
+      SBig::SBigDel(pBig);
+    }
+
+    void FromBinary(void * pBytes, uint32_t nByteCount) {
+      SBig::SBigFromBinary(pBig, pBytes, nByteCount);
+    }
+
+    SBigScoped& PowMod(SBigScoped& tBase, SBigScoped& tExponent, SBigScoped& tModulus) {
+      SBig::SBigPowMod(pBig, tBase.pBig, tExponent.pBig, tModulus.pBig);
+      return *this;
+    }
+
+    uint8_t* ToBinaryZeroPadded(uint8_t * pOutBuf, uint32_t nBufLen) {
+      uint32_t nWritten;
+      SBig::SBigToBinaryBuffer(pBig, pOutBuf, nBufLen, &nWritten);
+      if (nWritten < nBufLen) {
+        SMem::SMemZero(pOutBuf + nWritten, nBufLen - nWritten);
+      }
+
+      return pOutBuf;
+    }
+};
+
+// The RSA key's two numbers, side by side (Mac RsaKey): ppKey[0] the modulus, ppKey[1] the exponent.
+// Its constructor and destructor are the implicit ones; VC8 keeps both out of line (0041d4d0,
+// 0041d530), each with an EH frame that frees the modulus if the exponent's member throws.
+struct RsaKey {
+    SBigScoped tModulus;
+    SBigScoped tExponent;
+};
+
 
 }}} // namespace Storm::Source::SSignature
