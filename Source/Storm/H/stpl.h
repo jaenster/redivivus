@@ -73,6 +73,7 @@ public:
     /* 0x04 */ intptr_t m_next; // address of the next element (not its link), or ~address of the list terminator at the end
 
     void Constructor();
+    void Unlink();
     TSLink<T>* NextLink(intptr_t nLinkOffset);
     static void __fastcall LINKEDLIST_UnlinkSelf_Unref_0044ddd0(StormLinkStrc* pNode);
     static void __fastcall LINKEDLIST_UnlinkSelf_Unref_00601c70(StormLinkStrc* pNode);
@@ -322,6 +323,19 @@ inline void TSLink<T>::Constructor() {
     this->m_next = 0;
 }
 
+// Takes a linked link out of its list: the next link's back pointer skips it, the previous
+// link's next takes its next, and it is left unlinked.
+template<class T>
+inline void TSLink<T>::Unlink() {
+    TSLink<T>* pPrev = this->m_prevlink;
+    if (pPrev) {
+      *(TSLink<T>**)D2_StormNextLink(this, -1) = pPrev;
+      this->m_prevlink->m_next = this->m_next;
+      this->m_prevlink = 0;
+      this->m_next = 0;
+    }
+}
+
 // Sets the link offset and resets the terminator to empty: it links to itself and its next
 // is the complement of its address.
 template<class T, int OFFSET>
@@ -360,13 +374,7 @@ inline void TSExplicitList<T, OFFSET>::ChangeLinkOffset(int32_t nLinkOffset) {
 template<class T, int OFFSET>
 inline void TSExplicitList<T, OFFSET>::Destructor() {
     this->UnlinkAll();
-    TSLink<T>* pTerminator = &this->m_terminator;
-    if (pTerminator->m_prevlink) {
-      *(TSLink<T>**)D2_StormNextLink(pTerminator, -1) = pTerminator->m_prevlink;
-      pTerminator->m_prevlink->m_next = pTerminator->m_next;
-      pTerminator->m_prevlink = 0;
-      pTerminator->m_next = 0;
-    }
+    this->m_terminator.Unlink();
 }
 
 // Sets the link offset and resets the terminator to empty.
@@ -397,13 +405,7 @@ inline TSList<T, TGetLink>* TSList<T, TGetLink>::CopyConstructor(TSList<T, TGetL
 template<class T, class TGetLink>
 inline void TSList<T, TGetLink>::Destructor() {
     this->UnlinkAll();
-    TSLink<T>* pTerminator = &this->m_terminator;
-    if (pTerminator->m_prevlink) {
-      *(TSLink<T>**)D2_StormNextLink(pTerminator, -1) = pTerminator->m_prevlink;
-      pTerminator->m_prevlink->m_next = pTerminator->m_next;
-      pTerminator->m_prevlink = 0;
-      pTerminator->m_next = 0;
-    }
+    this->m_terminator.Unlink();
 }
 
 // An empty array.

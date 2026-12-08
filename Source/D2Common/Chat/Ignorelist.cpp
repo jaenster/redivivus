@@ -220,13 +220,7 @@ template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::De
 template<> TSExplicitList<::StringEntryNode, -572662307>* TSExplicitList<StringEntryNode, -572662307>::ScalarDeletingDestructor(uint32_t dwFlags) {
     this->UnlinkAll();
     TSLink<::StringEntryNode>* pLink = &this->m_terminator;
-    TSLink<::StringEntryNode>* pPrev = pLink->m_prevlink;
-    if (pPrev) {
-      *(TSLink<::StringEntryNode>**)D2_StormNextLink(pLink, -1) = pPrev;
-      pLink->m_prevlink->m_next = pLink->m_next;
-      pLink->m_prevlink = 0;
-      pLink->m_next = 0;
-    }
+    pLink->Unlink();
 
     if (dwFlags & 1 && this) {
       Storm::Source::SMem::SMemFree(this, "delete", -1, 0);
@@ -348,13 +342,7 @@ void __thiscall Destructor_UnreferencedCopy(TSExplicitList<::StringEntryNode, -5
 template<> TSExplicitList<::MappingEntryNode, -572662307>* TSExplicitList<MappingEntryNode, -572662307>::ScalarDeletingDestructor(uint32_t dwFlags) {
     this->UnlinkAll();
     TSLink<::MappingEntryNode>* pLink = &this->m_terminator;
-    TSLink<::MappingEntryNode>* pPrev = pLink->m_prevlink;
-    if (pPrev) {
-      *(TSLink<::MappingEntryNode>**)D2_StormNextLink(pLink, -1) = pPrev;
-      pLink->m_prevlink->m_next = pLink->m_next;
-      pLink->m_prevlink = 0;
-      pLink->m_next = 0;
-    }
+    pLink->Unlink();
 
     if (dwFlags & 1 && this) {
       Storm::Source::SMem::SMemFree(this, "delete", -1, 0);
@@ -825,13 +813,7 @@ template<> ::StringEntryNode * __thiscall TSHashTable<StringEntryNode, HASHKEY_S
     }
 
     TSLink<::StringEntryNode>* pLink = pNewEntry ? (TSLink<::StringEntryNode>*)((intptr_t)pNewEntry + pList->m_linkoffset) : &pList->m_terminator;
-    TSLink<::StringEntryNode>* pPrev = pLink->m_prevlink;
-    if (pPrev) {
-      *(TSLink<::StringEntryNode>**)D2_StormNextLink(pLink, -1) = pPrev;
-      pLink->m_prevlink->m_next = pLink->m_next;
-      pLink->m_prevlink = 0;
-      pLink->m_next = 0;
-    }
+    pLink->Unlink();
 
     TSLink<::StringEntryNode>* pTerminator = &pList->m_terminator;
     pLink->m_prevlink = pTerminator;
