@@ -1809,7 +1809,7 @@
       "dh": "da8b8945"
     },
     {
-      "name": "SehHandler_6c9e6a",
+      "name": "_ehhandler$??__EgLogMessageQueueHead@@YAXXZ",
       "address": "006c9e6a",
       "lines": [
         {
@@ -1817,35 +1817,7 @@
           "address": "006c9e6a"
         }
       ],
-      "namespace": "Fog::Src::LogManager",
-      "calledFunctions": [
-        "SehHandler_6c9e6a",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT"
-      ],
-      "dh": "4e8d2ee4",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
+      "namespace": ""
     },
     {
       "name": "StaticInit_gLogMessageQueueCS",
@@ -1880,7 +1852,7 @@
       "dh": "2bb52838"
     },
     {
-      "name": "LOGMGR_InitMessageQueue",
+      "name": "`dynamic initializer for 'gLogMessageQueueHead'`",
       "address": "006ca740",
       "lines": [
         {
@@ -1888,15 +1860,7 @@
           "address": "006ca740"
         }
       ],
-      "namespace": "Fog::Src::LogManager",
-      "calledFunctions": [
-        "LOGMGR_InitMessageQueue",
-        "atexit"
-      ],
-      "usedTypes": [
-        "pfnEHHandlerRoutine"
-      ],
-      "dh": "54f5c634"
+      "namespace": ""
     },
     {
       "name": "StaticFini_gLogMessageQueueCS",
@@ -1929,7 +1893,7 @@
       "dh": "a821afb9"
     },
     {
-      "name": "StaticFini_gLogMessageQueueHead",
+      "name": "`dynamic atexit destructor for 'gLogMessageQueueHead'`",
       "address": "006cb090",
       "lines": [
         {
@@ -1937,12 +1901,7 @@
           "address": "006cb090"
         }
       ],
-      "namespace": "Fog::Src::LogManager",
-      "calledFunctions": [
-        "StaticFini_gLogMessageQueueHead",
-        "TeardownListFull"
-      ],
-      "dh": "6554d974"
+      "namespace": ""
     },
     {
       "name": "_ehhandler$??1LogMessage@LogManager@Src@Fog@@QAE@XZ",
@@ -2105,6 +2064,39 @@
         {
           "line": 1,
           "address": "006c9d90"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??__EgLogMessageQueueHead@@YAXXZ$0",
+      "address": "006c9e60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9e60"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??0?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ$0",
+      "address": "006c9ca0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9ca0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??1?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ$0",
+      "address": "006c9d30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9d30"
         }
       ],
       "namespace": ""

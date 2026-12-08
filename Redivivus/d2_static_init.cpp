@@ -75,8 +75,8 @@ extern "C" __attribute__((constructor(200))) void D2RunCppStaticInitializers() {
     Fog::Src::LogManager::StaticInit_gLogMessageQueueCS();
     D2Trace("staticinit[01] 006ca720");
     Fog::Src::LogManager::StaticInit_gLogFileCS();
-    D2Trace("staticinit[02] 006ca740");
-    Fog::Src::LogManager::LOGMGR_InitMessageQueue();
+    // [02] 006ca740 is the compiler's dynamic initializer of the LogList gLogMessageQueueHead
+    // (Fog/Src/LogManager.cpp): the object's own constructor, run with that TU's initializers.
     D2Trace("staticinit[03] 006ca7b0");
     Storm::Source::SFile::StaticInit_gMpqArchiveList();
     D2Trace("staticinit[04] 006ca7d0");

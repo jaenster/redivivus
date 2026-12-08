@@ -352,7 +352,99 @@ static DWORD gLogWriterThreadId = 0; D2_STATIC_GUARD(gLogWriterThreadId, "gLogWr
 static CRITICAL_SECTION gLogMessageQueueCS = {}; D2_STATIC_GUARD(gLogMessageQueueCS, "gLogMessageQueueCS");
 // also labelled: FileHandlesCriticalSection_Maybe
 static _RTL_CRITICAL_SECTION gLogFileCS = {}; D2_STATIC_GUARD(gLogFileCS, "gLogFileCS");
-static StormLinkedListStrc gLogMessageQueueHead = {}; D2_STATIC_GUARD(gLogMessageQueueHead, "gLogMessageQueueHead");
+
+namespace Fog::Src::LogManager {
+
+// 1.14d mac: 002f1068
+// The log message queue is Storm's TSList<LogManager::Message> as Fog instantiated it: LogLink,
+// LogNode and LogList are TSLink, TSLinkedNode and TSList with their real constructors and
+// destructors. Each destroys its members after its body, so VC8 gives these functions the C++ EH
+// frames the original has. The element is D2LogRecordStrc, whose link is its first member.
+struct LogLink {
+    LogLink* m_prevlink; // the previous element's link, or the list's own terminator link
+    intptr_t m_next; // the next element, or ~&terminator at the end
+
+    LogLink() {
+      m_prevlink = 0;
+      m_next = 0;
+    }
+
+    ~LogLink() {
+      Unlink();
+    }
+
+    // The element after this link, or null at the list's end.
+    void* Next() {
+      return m_next > 0 ? (void*)m_next : 0;
+    }
+
+    void Unlink() {
+      LogLink* pPrev = m_prevlink;
+      if (pPrev) {
+        *(LogLink**)D2_StormNextLink(this, -1) = pPrev;
+        m_prevlink->m_next = m_next;
+        m_prevlink = 0;
+        m_next = 0;
+      }
+    }
+};
+
+// TSLinkedNode<Message>: the base every queued message derives from; it unlinks itself and then its link does.
+template<class T>
+struct LogNode {
+    LogLink m_link;
+
+    LogNode() {
+    }
+
+    ~LogNode();
+
+    // Storm's operator delete, expanded where a node is deleted: SMemFree with the "delete" tag.
+    static void operator delete(void* pMem) {
+      if (pMem) {
+        Storm::Source::SMem::SMemFree(pMem, "delete", -1, 0);
+      }
+    }
+};
+
+// LogManager::Message: a queued record. The fields are D2LogRecordStrc's after its link.
+struct LogMessage : LogNode<LogMessage> {
+    uint32_t nSize;
+    int32_t nType;
+    BOOL bTimestamp;
+    SYSTEMTIME tTime;
+
+    ~LogMessage() {
+    }
+};
+
+// TSList<Message>: the queue head. A template as in Storm: its members are compiled where the
+// TU instantiates them, after the code that calls them.
+template<class T>
+struct LogList {
+    int32_t m_linkoffset;
+    LogLink m_terminator;
+
+    LogList() {
+      m_linkoffset = 0;
+      m_terminator.m_prevlink = &m_terminator;
+      m_terminator.m_next = ~(intptr_t)&m_terminator;
+    }
+
+    ~LogList();
+    void UnlinkAll();
+    void Clear();
+    T* NewNode(int32_t nLocation, int32_t nExtraBytes, uint32_t dwFlags);
+};
+
+template<class T>
+LogNode<T>::~LogNode() {
+    m_link.Unlink();
+}
+
+} // namespace Fog::Src::LogManager
+
+static Fog::Src::LogManager::LogList<Fog::Src::LogManager::LogMessage> gLogMessageQueueHead; D2_STATIC_GUARD(gLogMessageQueueHead, "gLogMessageQueueHead");
 // Atomic64Store and Atomic64Load treat the stamp as one 64-bit word. LOCK CMPXCHG8B takes
 // any address; a 64-bit atomic elsewhere (arm64) faults with SIGBUS unless the word is
 // 8-aligned, and with external linkage in position-independent code the compiler no
@@ -1099,7 +1191,7 @@ void __stdcall ExitOrCrashCleanup() {
     uint32_t uElapsed = dwTickCountB - dwTickCountA;
     while (uElapsed < 1000) {
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gLogMessageQueueCS);
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ nQueueCount = gLogMessageQueueHead.head.pNext <= 0 ? 0 : gLogMessageQueueHead.head.pNext;
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ nQueueCount = gLogMessageQueueHead.m_terminator.m_next <= 0 ? 0 : gLogMessageQueueHead.m_terminator.m_next;
       LeaveCriticalSection(&gLogMessageQueueCS);
       if (!nQueueCount) {
         break;
@@ -1163,95 +1255,6 @@ void __stdcall DeleteOldLogFiles() {
         /* HANDLE hFindFile for FindClose */ FindClose(hFindFile);
       }
     }
-}
-
-// 1.14d mac: 002f1068
-// The log message queue is Storm's TSList<LogManager::Message> as Fog instantiated it: LogLink,
-// LogNode and LogList are TSLink, TSLinkedNode and TSList with their real constructors and
-// destructors. Each destroys its members after its body, so VC8 gives these functions the C++ EH
-// frames the original has. The element is D2LogRecordStrc, whose link is its first member.
-struct LogLink {
-    LogLink* m_prevlink; // the previous element's link, or the list's own terminator link
-    intptr_t m_next; // the next element, or ~&terminator at the end
-
-    LogLink() {
-      m_prevlink = 0;
-      m_next = 0;
-    }
-
-    ~LogLink() {
-      Unlink();
-    }
-
-    // The element after this link, or null at the list's end.
-    void* Next() {
-      return m_next > 0 ? (void*)m_next : 0;
-    }
-
-    void Unlink() {
-      LogLink* pPrev = m_prevlink;
-      if (pPrev) {
-        *(LogLink**)D2_StormNextLink(this, -1) = pPrev;
-        m_prevlink->m_next = m_next;
-        m_prevlink = 0;
-        m_next = 0;
-      }
-    }
-};
-
-// TSLinkedNode<Message>: the base every queued message derives from; it unlinks itself and then its link does.
-template<class T>
-struct LogNode {
-    LogLink m_link;
-
-    LogNode() {
-    }
-
-    ~LogNode();
-
-    // Storm's operator delete, expanded where a node is deleted: SMemFree with the "delete" tag.
-    static void operator delete(void* pMem) {
-      if (pMem) {
-        Storm::Source::SMem::SMemFree(pMem, "delete", -1, 0);
-      }
-    }
-};
-
-// LogManager::Message: a queued record. The fields are D2LogRecordStrc's after its link.
-struct LogMessage : LogNode<LogMessage> {
-    uint32_t nSize;
-    int32_t nType;
-    BOOL bTimestamp;
-    SYSTEMTIME tTime;
-
-    ~LogMessage() {
-    }
-};
-
-// TSList<Message>: the queue head. A template as in Storm: its members are compiled where the
-// TU instantiates them, after the code that calls them.
-template<class T>
-struct LogList {
-    int32_t m_linkoffset;
-    LogLink m_terminator;
-
-    LogList();
-    ~LogList();
-    void UnlinkAll();
-    void Clear();
-    T* NewNode(int32_t nLocation, int32_t nExtraBytes, uint32_t dwFlags);
-};
-
-template<class T>
-LogNode<T>::~LogNode() {
-    m_link.Unlink();
-}
-
-template<class T>
-LogList<T>::LogList() {
-    m_linkoffset = 0;
-    m_terminator.m_prevlink = &m_terminator;
-    m_terminator.m_next = ~(intptr_t)&m_terminator;
 }
 
 // 1.14d mac: 002f0ff4
@@ -1362,7 +1365,7 @@ void __stdcall StopLogWriterThread() {
     WaitForSingleObject(gLogWriterThreadHandle, 30000);
     /* HANDLE hObject for CloseHandle */ CloseHandle(gLogWriterThreadHandle);
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gLogMessageQueueCS);
-    ((LogList<LogMessage>*)&gLogMessageQueueHead)->Clear();
+    gLogMessageQueueHead.Clear();
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ gLogMessageQueueCount = 0;
     gLogMessageQueueTotalBytes = 0;
     gLogWriterThreadHandle = (HANDLE)0x0;
@@ -1393,7 +1396,7 @@ void EnqueueLogMessage(char * szText1, char * szText2, void * pData, uint32_t nD
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gLogMessageQueueCS);
-    D2LogRecordStrc* pNode = (D2LogRecordStrc*)((LogList<LogMessage>*)&gLogMessageQueueHead)->NewNode(0, nPayloadSize, 0);
+    D2LogRecordStrc* pNode = (D2LogRecordStrc*)gLogMessageQueueHead.NewNode(0, nPayloadSize, 0);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gLogMessageQueueCS);
     /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ pNode->nSize = nPayloadSize + (int32_t)sizeof(D2LogRecordStrc);
     pNode->nType = 2;
@@ -1423,12 +1426,12 @@ void EnqueueLogMessage(char * szText1, char * szText2, void * pData, uint32_t nD
       pNode->tLink.pNext = 0;
     }
 
-    StormLinkStrc* pTail = gLogMessageQueueHead.head.pPrevLink;
+    StormLinkStrc* pTail = (StormLinkStrc*)gLogMessageQueueHead.m_terminator.m_prevlink;
     pNode->tLink.pPrevLink = pTail;
     pNode->tLink.pNext = pTail->pNext;
     pTail->pNext = (intptr_t)pNode;
     gLogMessageQueueCount++;
-    gLogMessageQueueHead.head.pPrevLink = &pNode->tLink;
+    gLogMessageQueueHead.m_terminator.m_prevlink = (LogLink*)&pNode->tLink;
     gLogMessageQueueTotalBytes += pNode->nSize;
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gLogMessageQueueCS);
 }
@@ -1441,7 +1444,7 @@ DWORD __stdcall LOGMANAGER_LogWriterThreadProc(void * lpThreadParam) {
     do {
       LogMessage* pNode;
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gLogMessageQueueCS);
-      pNode = (LogMessage*)((LogList<LogMessage>*)&gLogMessageQueueHead)->m_terminator.Next();
+      pNode = (LogMessage*)gLogMessageQueueHead.m_terminator.Next();
       if (pNode) {
         LogLink* pLink = &pNode->m_link; // steer-ok: the original unlinks through its own link pointer (ebx), apart from pNode (esi); the Mac calls STORMLIST_UnlinkNode(pLink)
         pLink->Unlink();
@@ -1516,7 +1519,7 @@ void __fastcall EnqueueFormattedLogMessage(char * szText, int32_t nPriority, int
     nPayloadSize += Storm::Source::SSTR::SStrLen(szFormatted) + 1;
 
     EnterCriticalSection(&gLogMessageQueueCS);
-    LogMessage* pMessage = ((LogList<LogMessage>*)&gLogMessageQueueHead)->NewNode(0, nPayloadSize, 0);
+    LogMessage* pMessage = gLogMessageQueueHead.NewNode(0, nPayloadSize, 0);
     LeaveCriticalSection(&gLogMessageQueueCS);
 
     pMessage->nSize = nPayloadSize + sizeof(D2LogRecordStrc);
@@ -1532,11 +1535,11 @@ void __fastcall EnqueueFormattedLogMessage(char * szText, int32_t nPriority, int
     EnterCriticalSection(&gLogMessageQueueCS);
     LogLink* pLink = &pMessage->m_link;
     pLink->Unlink();
-    LogLink* pTail = ((LogList<LogMessage>*)&gLogMessageQueueHead)->m_terminator.m_prevlink;
+    LogLink* pTail = gLogMessageQueueHead.m_terminator.m_prevlink;
     pLink->m_prevlink = pTail;
     pLink->m_next = pTail->m_next;
     pTail->m_next = (intptr_t)pMessage;
-    ((LogList<LogMessage>*)&gLogMessageQueueHead)->m_terminator.m_prevlink = pLink;
+    gLogMessageQueueHead.m_terminator.m_prevlink = pLink;
     gLogMessageQueueCount++;
     gLogMessageQueueTotalBytes += pMessage->nSize;
     LeaveCriticalSection(&gLogMessageQueueCS);
@@ -1764,11 +1767,6 @@ void __stdcall LOGMANAGER_UnwindDestructor_NoOp_Unref_00416760() {
 
 }
 
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-int SehHandler_6c9e6a(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
 void StaticInit_gLogMessageQueueCS() {
     InitializeCriticalSection(&gLogMessageQueueCS);
     atexit(StaticFini_gLogMessageQueueCS);
@@ -1782,29 +1780,12 @@ void StaticInit_gLogFileCS() {
 template struct LogNode<LogMessage>;
 template struct LogList<LogMessage>;
 
-void __stdcall LOGMGR_InitMessageQueue() {
-    pfnEHHandlerRoutine pfnSEHHandler = (pfnEHHandlerRoutine)SehHandler_6c9e6a;
-    void* pPrevExceptionList = ExceptionList;
-    ExceptionList = &pPrevExceptionList;
-    gLogMessageQueueHead.nLinkOffset = 0;
-    gLogMessageQueueHead.head.pPrevLink = &gLogMessageQueueHead.head;
-    gLogMessageQueueHead.head.pNext = ~(uintptr_t)&gLogMessageQueueHead.head;
-    uint32_t dwSEHTryLevel = -1;
-    atexit(StaticFini_gLogMessageQueueHead);
-    ExceptionList = pPrevExceptionList;
-}
-
 void StaticFini_gLogMessageQueueCS() {
     DeleteCriticalSection(&gLogMessageQueueCS);
 }
 
 void StaticFini_gLogFileCS() {
     DeleteCriticalSection(&gLogFileCS);
-}
-
-// Runs at exit: removes every element still on the log message queue gLogMessageQueueHead, then unlinks the list head itself.
-void StaticFini_gLogMessageQueueHead() {
-    ((LogList<LogMessage>*)&gLogMessageQueueHead)->~LogList();
 }
 
 static void * keep_00410790 = (0 ? (LOGMGR_GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
