@@ -5230,6 +5230,7 @@ export interface NS_D2Common<T extends Tier> {
     readonly "Units": NS_D2Common_Units<T>;
     readonly "Waypoints": NS_D2Common_Waypoints<T>;
     readonly "Assign_Unreferenced": EngineFunction<(this: void, pThis: P<T, "HASHKEY_STRI"> | undefined, pSource: P<T, "HASHKEY_STRI"> | undefined) => P<T, "HASHKEY_STRI"> | undefined>;
+    readonly "Constructor_Unref_0060ee40": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined>;
     readonly "Constructor_Unreferenced": EngineFunction<(this: void, pThis: P<T, "HASHKEY_STRI"> | undefined, szKey: P<T, "char"> | undefined) => P<T, "HASHKEY_STRI"> | undefined>;
     readonly "CopyConstructor_Unreferenced_0060e9e0": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pSource: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined) => P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined>;
     readonly "CopyConstructor_Unreferenced_0060f070": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pSource: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined>;

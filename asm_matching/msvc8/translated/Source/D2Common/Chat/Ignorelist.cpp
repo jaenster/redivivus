@@ -654,6 +654,17 @@ void __fastcall thunk_Destructor_Unref_0060ee30(TSHashObject<::StringEntryNode, 
     pThis->Destructor();
 }
 
+// stpl-orphan: an out-of-line copy of TSExplicitList<MappingEntryNode, -572662307>'s constructor that nothing calls
+TSExplicitList<::MappingEntryNode, -572662307>* __fastcall Constructor_Unref_0060ee40(TSExplicitList<::MappingEntryNode, -572662307>* pThis) {
+    TSLink<::MappingEntryNode>* pTerminator = &pThis->m_terminator;
+    pThis->m_terminator.m_prevlink = 0;
+    pTerminator->m_next = 0;
+    pTerminator->m_prevlink = pTerminator;
+    pThis->m_linkoffset = -0x22222223;
+    pThis->m_terminator.m_next = ~(uintptr_t)pTerminator;
+    return pThis;
+}
+
 ;
 }
 

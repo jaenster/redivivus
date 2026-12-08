@@ -4,159 +4,159 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4959 = static_cast<void (__stdcall *)(D2UnitStrc *, eD2States, int32_t)>(&SetState); }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4960 = &TXT_ItemStatCost_GetLine; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4961 = &UNIT_GetUnitState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4962 = &D2StatesTogglegfx; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4963 = &GetStateGfxFlag; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4964 = &STATES_GetFlagWordCount; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4965 = &STATES_ClearGfxFlags; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4966 = &STATES_HasAnyGfxFlag; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4967 = &STATES_AssertGetGfxFlags; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4968 = &STATES_FilterStatesByContext; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4969 = &thunk_UNIT_GetStateList_StateFlags; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4970 = &STATES_HasMatchingStateFlag; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4971 = &STATES_MoveToGfxFlags; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4972 = &ITEMSTATS_CheckStateFlagArray1; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4973 = &STATES_HasAuraFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4974 = &ITEMSTATS_CheckStateFlagArray4; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4975 = &STATES_HasPgsvFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4976 = &STATES_MovePgsvToGfx; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4977 = &ITEMSTATS_CheckStateFlagArray2; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4978 = &STATES_HasHideFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4979 = &STATES_HasActiveFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4980 = &STATES_HasRemHitFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4981 = &STATES_HasDamBlueFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4982 = &STATES_HasDamRedFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4983 = &STATES_HasAttBlueFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4984 = &STATES_HasAttRedFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4985 = &UNITS_IsShapeshifted; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4986 = &ITEMSTATS_CheckStateFlagArray11; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4987 = &ITEMSTATS_CheckStateFlagArray12; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4988 = &STATES_DoesStateStayOnDeath; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4989 = &STATES_HasRestrictFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4990 = &STATES_HasBlueFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4991 = &STATES_HasArmBlueFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4992 = &STATES_HasRfBlueFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4993 = &STATES_HasRcBlueFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4994 = &STATES_HasRlBlueFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4995 = &STATES_HasRpBlueFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4996 = &STATES_HasArmRedFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4997 = &STATES_HasRfRedFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4998 = &STATES_HasRcRedFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4999 = &STATES_HasRlRedFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_5000 = &STATES_HasRpRedFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_5001 = &STATES_HasExpFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_5002 = &ITEMSTATS_CheckStateFlagArray30; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_5003 = &STATES_HasShatterFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_5004 = &ITEMSTATS_CheckStateFlagArray31; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_5005 = &STATES_HasLifeFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_5006 = &STATES_HasUdeadFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_5007 = &STATES_HasGreenFlagState; }
-namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_5008 = &ITEMSTATS_CheckUnitHasStateFlagIndex; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4960 = static_cast<void (__stdcall *)(D2UnitStrc *, eD2States, int32_t)>(&SetState); }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4961 = &TXT_ItemStatCost_GetLine; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4962 = &UNIT_GetUnitState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4963 = &D2StatesTogglegfx; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4964 = &GetStateGfxFlag; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4965 = &STATES_GetFlagWordCount; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4966 = &STATES_ClearGfxFlags; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4967 = &STATES_HasAnyGfxFlag; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4968 = &STATES_AssertGetGfxFlags; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4969 = &STATES_FilterStatesByContext; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4970 = &thunk_UNIT_GetStateList_StateFlags; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4971 = &STATES_HasMatchingStateFlag; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4972 = &STATES_MoveToGfxFlags; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4973 = &ITEMSTATS_CheckStateFlagArray1; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4974 = &STATES_HasAuraFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4975 = &ITEMSTATS_CheckStateFlagArray4; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4976 = &STATES_HasPgsvFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4977 = &STATES_MovePgsvToGfx; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4978 = &ITEMSTATS_CheckStateFlagArray2; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4979 = &STATES_HasHideFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4980 = &STATES_HasActiveFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4981 = &STATES_HasRemHitFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4982 = &STATES_HasDamBlueFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4983 = &STATES_HasDamRedFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4984 = &STATES_HasAttBlueFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4985 = &STATES_HasAttRedFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4986 = &UNITS_IsShapeshifted; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4987 = &ITEMSTATS_CheckStateFlagArray11; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4988 = &ITEMSTATS_CheckStateFlagArray12; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4989 = &STATES_DoesStateStayOnDeath; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4990 = &STATES_HasRestrictFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4991 = &STATES_HasBlueFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4992 = &STATES_HasArmBlueFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4993 = &STATES_HasRfBlueFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4994 = &STATES_HasRcBlueFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4995 = &STATES_HasRlBlueFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4996 = &STATES_HasRpBlueFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4997 = &STATES_HasArmRedFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4998 = &STATES_HasRfRedFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_4999 = &STATES_HasRcRedFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_5000 = &STATES_HasRlRedFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_5001 = &STATES_HasRpRedFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_5002 = &STATES_HasExpFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_5003 = &ITEMSTATS_CheckStateFlagArray30; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_5004 = &STATES_HasShatterFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_5005 = &ITEMSTATS_CheckStateFlagArray31; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_5006 = &STATES_HasLifeFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_5007 = &STATES_HasUdeadFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_5008 = &STATES_HasGreenFlagState; }
+namespace D2Common::DATATBLS::ItemStats { constexpr auto d2lua_ov_5009 = &ITEMSTATS_CheckUnitHasStateFlagIndex; }
 
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.SetState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4959, "vwnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.TXT_ItemStatCost_GetLine", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4960, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.UNIT_GetUnitState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4961, "nwn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.D2StatesTogglegfx", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4962, "vwnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.GetStateGfxFlag", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4963, "nwn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_GetFlagWordCount", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4964, "n");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_ClearGfxFlags", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4965, "vw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasAnyGfxFlag", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4966, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_AssertGetGfxFlags", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4967, "pw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_FilterStatesByContext", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4968, "vwn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.thunk_UNIT_GetStateList_StateFlags", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4969, "pw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasMatchingStateFlag", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4970, "nwp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_MoveToGfxFlags", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4971, "vwp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray1", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4972, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasAuraFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4973, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray4", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4974, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasPgsvFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4975, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_MovePgsvToGfx", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4976, "vw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray2", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4977, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasHideFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4978, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasActiveFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4979, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRemHitFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4980, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasDamBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4981, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasDamRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4982, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasAttBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4983, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasAttRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4984, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.UNITS_IsShapeshifted", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4985, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray11", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4986, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray12", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4987, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_DoesStateStayOnDeath", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4988, "nwn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRestrictFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4989, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4990, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasArmBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4991, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRfBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4992, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRcBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4993, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRlBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4994, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRpBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4995, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasArmRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4996, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRfRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4997, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRcRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4998, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRlRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4999, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRpRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5000, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasExpFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5001, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray30", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5002, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasShatterFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5003, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray31", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5004, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasLifeFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5005, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasUdeadFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5006, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasGreenFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5007, "nw");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckUnitHasStateFlagIndex", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5008, "nwn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.SetState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4960, "vwnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.TXT_ItemStatCost_GetLine", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4961, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.UNIT_GetUnitState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4962, "nwn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.D2StatesTogglegfx", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4963, "vwnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.GetStateGfxFlag", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4964, "nwn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_GetFlagWordCount", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4965, "n");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_ClearGfxFlags", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4966, "vw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasAnyGfxFlag", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4967, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_AssertGetGfxFlags", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4968, "pw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_FilterStatesByContext", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4969, "vwn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.thunk_UNIT_GetStateList_StateFlags", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4970, "pw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasMatchingStateFlag", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4971, "nwp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_MoveToGfxFlags", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4972, "vwp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray1", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4973, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasAuraFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4974, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray4", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4975, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasPgsvFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4976, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_MovePgsvToGfx", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4977, "vw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray2", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4978, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasHideFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4979, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasActiveFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4980, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRemHitFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4981, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasDamBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4982, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasDamRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4983, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasAttBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4984, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasAttRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4985, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.UNITS_IsShapeshifted", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4986, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray11", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4987, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray12", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4988, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_DoesStateStayOnDeath", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4989, "nwn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRestrictFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4990, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4991, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasArmBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4992, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRfBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4993, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRcBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4994, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRlBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4995, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRpBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4996, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasArmRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4997, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRfRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4998, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRcRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4999, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRlRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5000, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasRpRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5001, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasExpFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5002, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray30", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5003, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasShatterFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5004, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray31", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5005, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasLifeFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5006, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasUdeadFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5007, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.STATES_HasGreenFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5008, "nw");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckUnitHasStateFlagIndex", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5009, "nwn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4959, "D2Common.DATATBLS.ItemStats.SetState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4959, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4960, "D2Common.DATATBLS.ItemStats.TXT_ItemStatCost_GetLine", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4960, 6, "pn", "D2ItemStatCostTxt"),
-    D2LUA_OV(4961, "D2Common.DATATBLS.ItemStats.UNIT_GetUnitState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4961, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(4962, "D2Common.DATATBLS.ItemStats.D2StatesTogglegfx", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4962, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4963, "D2Common.DATATBLS.ItemStats.GetStateGfxFlag", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4963, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(4964, "D2Common.DATATBLS.ItemStats.STATES_GetFlagWordCount", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4964, 6, "n", ""),
-    D2LUA_OV(4965, "D2Common.DATATBLS.ItemStats.STATES_ClearGfxFlags", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4965, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(4966, "D2Common.DATATBLS.ItemStats.STATES_HasAnyGfxFlag", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4966, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4967, "D2Common.DATATBLS.ItemStats.STATES_AssertGetGfxFlags", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4967, 6, "pw", "int|D2UnitStrc"),
-    D2LUA_OV(4968, "D2Common.DATATBLS.ItemStats.STATES_FilterStatesByContext", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4968, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4969, "D2Common.DATATBLS.ItemStats.thunk_UNIT_GetStateList_StateFlags", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4969, 6, "pw", "int|D2UnitStrc"),
-    D2LUA_OV(4970, "D2Common.DATATBLS.ItemStats.STATES_HasMatchingStateFlag", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4970, 6, "nwp", "D2UnitStrc|D2StatesDataTbls"),
-    D2LUA_OV(4971, "D2Common.DATATBLS.ItemStats.STATES_MoveToGfxFlags", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4971, 6, "vwp", "D2UnitStrc|uint32_t"),
-    D2LUA_OV(4972, "D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray1", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4972, 6, "nn", ""),
-    D2LUA_OV(4973, "D2Common.DATATBLS.ItemStats.STATES_HasAuraFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4973, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4974, "D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray4", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4974, 6, "nn", ""),
-    D2LUA_OV(4975, "D2Common.DATATBLS.ItemStats.STATES_HasPgsvFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4975, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4976, "D2Common.DATATBLS.ItemStats.STATES_MovePgsvToGfx", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4976, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(4977, "D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray2", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4977, 6, "nn", ""),
-    D2LUA_OV(4978, "D2Common.DATATBLS.ItemStats.STATES_HasHideFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4978, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4979, "D2Common.DATATBLS.ItemStats.STATES_HasActiveFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4979, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4980, "D2Common.DATATBLS.ItemStats.STATES_HasRemHitFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4980, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4981, "D2Common.DATATBLS.ItemStats.STATES_HasDamBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4981, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4982, "D2Common.DATATBLS.ItemStats.STATES_HasDamRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4982, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4983, "D2Common.DATATBLS.ItemStats.STATES_HasAttBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4983, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4984, "D2Common.DATATBLS.ItemStats.STATES_HasAttRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4984, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4985, "D2Common.DATATBLS.ItemStats.UNITS_IsShapeshifted", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4985, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4986, "D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray11", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4986, 6, "nn", ""),
-    D2LUA_OV(4987, "D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray12", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4987, 6, "nn", ""),
-    D2LUA_OV(4988, "D2Common.DATATBLS.ItemStats.STATES_DoesStateStayOnDeath", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4988, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(4989, "D2Common.DATATBLS.ItemStats.STATES_HasRestrictFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4989, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4990, "D2Common.DATATBLS.ItemStats.STATES_HasBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4990, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4991, "D2Common.DATATBLS.ItemStats.STATES_HasArmBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4991, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4992, "D2Common.DATATBLS.ItemStats.STATES_HasRfBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4992, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4993, "D2Common.DATATBLS.ItemStats.STATES_HasRcBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4993, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4994, "D2Common.DATATBLS.ItemStats.STATES_HasRlBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4994, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4995, "D2Common.DATATBLS.ItemStats.STATES_HasRpBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4995, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4996, "D2Common.DATATBLS.ItemStats.STATES_HasArmRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4996, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4997, "D2Common.DATATBLS.ItemStats.STATES_HasRfRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4997, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4998, "D2Common.DATATBLS.ItemStats.STATES_HasRcRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4998, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4999, "D2Common.DATATBLS.ItemStats.STATES_HasRlRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4999, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(5000, "D2Common.DATATBLS.ItemStats.STATES_HasRpRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5000, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(5001, "D2Common.DATATBLS.ItemStats.STATES_HasExpFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5001, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(5002, "D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray30", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5002, 6, "nn", ""),
-    D2LUA_OV(5003, "D2Common.DATATBLS.ItemStats.STATES_HasShatterFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5003, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(5004, "D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray31", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5004, 6, "nn", ""),
-    D2LUA_OV(5005, "D2Common.DATATBLS.ItemStats.STATES_HasLifeFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5005, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(5006, "D2Common.DATATBLS.ItemStats.STATES_HasUdeadFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5006, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(5007, "D2Common.DATATBLS.ItemStats.STATES_HasGreenFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5007, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(5008, "D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckUnitHasStateFlagIndex", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5008, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(4960, "D2Common.DATATBLS.ItemStats.SetState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4960, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4961, "D2Common.DATATBLS.ItemStats.TXT_ItemStatCost_GetLine", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4961, 6, "pn", "D2ItemStatCostTxt"),
+    D2LUA_OV(4962, "D2Common.DATATBLS.ItemStats.UNIT_GetUnitState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4962, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(4963, "D2Common.DATATBLS.ItemStats.D2StatesTogglegfx", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4963, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4964, "D2Common.DATATBLS.ItemStats.GetStateGfxFlag", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4964, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(4965, "D2Common.DATATBLS.ItemStats.STATES_GetFlagWordCount", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4965, 6, "n", ""),
+    D2LUA_OV(4966, "D2Common.DATATBLS.ItemStats.STATES_ClearGfxFlags", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4966, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(4967, "D2Common.DATATBLS.ItemStats.STATES_HasAnyGfxFlag", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4967, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4968, "D2Common.DATATBLS.ItemStats.STATES_AssertGetGfxFlags", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4968, 6, "pw", "int|D2UnitStrc"),
+    D2LUA_OV(4969, "D2Common.DATATBLS.ItemStats.STATES_FilterStatesByContext", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4969, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4970, "D2Common.DATATBLS.ItemStats.thunk_UNIT_GetStateList_StateFlags", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4970, 6, "pw", "int|D2UnitStrc"),
+    D2LUA_OV(4971, "D2Common.DATATBLS.ItemStats.STATES_HasMatchingStateFlag", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4971, 6, "nwp", "D2UnitStrc|D2StatesDataTbls"),
+    D2LUA_OV(4972, "D2Common.DATATBLS.ItemStats.STATES_MoveToGfxFlags", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4972, 6, "vwp", "D2UnitStrc|uint32_t"),
+    D2LUA_OV(4973, "D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray1", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4973, 6, "nn", ""),
+    D2LUA_OV(4974, "D2Common.DATATBLS.ItemStats.STATES_HasAuraFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4974, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4975, "D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray4", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4975, 6, "nn", ""),
+    D2LUA_OV(4976, "D2Common.DATATBLS.ItemStats.STATES_HasPgsvFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4976, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4977, "D2Common.DATATBLS.ItemStats.STATES_MovePgsvToGfx", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4977, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(4978, "D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray2", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4978, 6, "nn", ""),
+    D2LUA_OV(4979, "D2Common.DATATBLS.ItemStats.STATES_HasHideFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4979, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4980, "D2Common.DATATBLS.ItemStats.STATES_HasActiveFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4980, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4981, "D2Common.DATATBLS.ItemStats.STATES_HasRemHitFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4981, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4982, "D2Common.DATATBLS.ItemStats.STATES_HasDamBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4982, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4983, "D2Common.DATATBLS.ItemStats.STATES_HasDamRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4983, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4984, "D2Common.DATATBLS.ItemStats.STATES_HasAttBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4984, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4985, "D2Common.DATATBLS.ItemStats.STATES_HasAttRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4985, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4986, "D2Common.DATATBLS.ItemStats.UNITS_IsShapeshifted", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4986, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4987, "D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray11", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4987, 6, "nn", ""),
+    D2LUA_OV(4988, "D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray12", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4988, 6, "nn", ""),
+    D2LUA_OV(4989, "D2Common.DATATBLS.ItemStats.STATES_DoesStateStayOnDeath", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4989, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(4990, "D2Common.DATATBLS.ItemStats.STATES_HasRestrictFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4990, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4991, "D2Common.DATATBLS.ItemStats.STATES_HasBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4991, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4992, "D2Common.DATATBLS.ItemStats.STATES_HasArmBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4992, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4993, "D2Common.DATATBLS.ItemStats.STATES_HasRfBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4993, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4994, "D2Common.DATATBLS.ItemStats.STATES_HasRcBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4994, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4995, "D2Common.DATATBLS.ItemStats.STATES_HasRlBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4995, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4996, "D2Common.DATATBLS.ItemStats.STATES_HasRpBlueFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4996, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4997, "D2Common.DATATBLS.ItemStats.STATES_HasArmRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4997, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4998, "D2Common.DATATBLS.ItemStats.STATES_HasRfRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4998, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4999, "D2Common.DATATBLS.ItemStats.STATES_HasRcRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_4999, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(5000, "D2Common.DATATBLS.ItemStats.STATES_HasRlRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5000, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(5001, "D2Common.DATATBLS.ItemStats.STATES_HasRpRedFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5001, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(5002, "D2Common.DATATBLS.ItemStats.STATES_HasExpFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5002, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(5003, "D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray30", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5003, 6, "nn", ""),
+    D2LUA_OV(5004, "D2Common.DATATBLS.ItemStats.STATES_HasShatterFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5004, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(5005, "D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckStateFlagArray31", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5005, 6, "nn", ""),
+    D2LUA_OV(5006, "D2Common.DATATBLS.ItemStats.STATES_HasLifeFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5006, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(5007, "D2Common.DATATBLS.ItemStats.STATES_HasUdeadFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5007, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(5008, "D2Common.DATATBLS.ItemStats.STATES_HasGreenFlagState", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5008, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(5009, "D2Common.DATATBLS.ItemStats.ITEMSTATS_CheckUnitHasStateFlagIndex", ::D2Common::DATATBLS::ItemStats::d2lua_ov_5009, 6, "nwn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_DataTbls_ItemStats = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
