@@ -15073,7 +15073,6 @@ export interface NS_Fog_Src_LogManager<T extends Tier> {
     readonly "LOGMGR_DeleteHighResTimerLock": EngineFunction<(this: void) => void>;
     readonly "LOGMGR_GetHighResolutionTime": EngineFunction<(this: void) => number>;
     readonly "LOGMGR_GetTime32": EngineFunction<(this: void, pTime: P<T, "__time32_t"> | undefined) => number>;
-    readonly "LOGMGR_InitMessageQueue": EngineFunction<(this: void) => void>;
     readonly "LogCpuInfo": EngineFunction<(this: void) => void>;
     /** Cannot be overridden: it takes a variable argument list (...), which a thunk cannot pass on. */
     readonly "LogSimple": RefusedFunction;
@@ -15087,11 +15086,9 @@ export interface NS_Fog_Src_LogManager<T extends Tier> {
     readonly "ReadLogFileRange": EngineFunction<(this: void, szFileName: P<T, "uint8_t"> | undefined, nStartOffset: number, nEndOffset: number) => P<T, "char"> | undefined>;
     readonly "RemoveListNode": EngineFunction<(this: void, pListHead: P<T, "StormLinkedListStrc"> | undefined, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
     readonly "ReturnParam2_Stub": EngineFunction<(this: void, dwParam1: number, dwParam2: number) => number>;
-    readonly "SehHandler_6c9e6a": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
     readonly "StartLogWriterThread": EngineFunction<(this: void) => void>;
     readonly "StaticFini_gLogFileCS": EngineFunction<(this: void) => void>;
     readonly "StaticFini_gLogMessageQueueCS": EngineFunction<(this: void) => void>;
-    readonly "StaticFini_gLogMessageQueueHead": EngineFunction<(this: void) => void>;
     readonly "StaticInit_gLogFileCS": EngineFunction<(this: void) => void>;
     readonly "StaticInit_gLogMessageQueueCS": EngineFunction<(this: void) => void>;
     readonly "StopLogWriterThread": EngineFunction<(this: void) => void>;
