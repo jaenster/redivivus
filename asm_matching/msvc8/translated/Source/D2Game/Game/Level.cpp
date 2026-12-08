@@ -261,6 +261,26 @@ static inline void LEVEL_RemoveRoomMonsterTimers(::SGAMEDATA * pGame, D2RoomStrc
     }
 }
 
+// Reschedules the AI think of every monster in a room. 0053a880 is the out-of-line copy, with
+// no callers; CLIENT_RevealRoomAndSendUnits expands it.
+static D2_FORCEINLINE void LEVEL_RescheduleRoomMonsterThink(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
+    for (D2UnitStrc* pRoomUnit = pRoom->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
+      eD2UnitType eUnitType;
+      if (!pRoomUnit) {
+        eUnitType = UNIT_COUNT;
+      } else {
+        eUnitType = pRoomUnit->eUnitType;
+      }
+      switch (eUnitType) {
+        case UNIT_MONSTER:
+          {
+            Monster::MONSTERAI_RescheduleThink(pGame, pRoomUnit);
+            break;
+          }
+      }
+    }
+}
+
 // Reveals a room to a client and sends init-unit packets for all units in it. Sends SCMD 0x07 (MapReveal) with the room's level ID and tile coordinates, adds the client to the room's client count, and if this is the first or second client in the room triggers MONSTERAI_TriggerMageThink for all monsters. Then iterates the room's unit list and calls SERVER_SendInitUnitPacket for every unit except the client's own player. Halts fatally if pRoom is null.
 // 1.14d mac: 001afa95
 void __fastcall CLIENT_RevealRoomAndSendUnits(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2ClientStrc * pClient) {
@@ -274,25 +294,11 @@ void __fastcall CLIENT_RevealRoomAndSendUnits(::SGAMEDATA * pGame, D2RoomStrc * 
     }
 
     {
-      eD2UnitType eUnitType;
       D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
       SCmd::NET_D2GS_SERVER_Send_0x07_MapReveal(pClient, D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom), (uint16_t)sRoomCoords.sTileRect.left, (uint16_t)sRoomCoords.sTileRect.top);
       D2Common::DUNGEON::Dungeon::DRLGROOM_AddClientToRoom(pRoom, pClient);
       if ((uint32_t)pRoom->nClientsCount <= 1) {
-        for (pRoomUnit = pRoom->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
-          if (!pRoomUnit) {
-            eUnitType = UNIT_COUNT;
-          } else {
-            eUnitType = pRoomUnit->eUnitType;
-          }
-          switch (eUnitType) {
-            case UNIT_MONSTER:
-              {
-                Monster::MONSTERAI_RescheduleThink(pGameSave, pRoomUnit);
-                break;
-              }
-          }
-        }
+        LEVEL_RescheduleRoomMonsterThink(pGameSave, pRoom);
       }
 
       pRoomUnit = pRoom->pUnitList;
@@ -575,6 +581,7 @@ int __fastcall LEVEL_CountRoomsInAct(::SGAMEDATA * pGame, uint8_t nAct) {
     return iVar1;
 }
 
+static void * keep_0053a880 = (0 ? (LEVEL_RescheduleRoomMonsterThink(*(::SGAMEDATA * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0053a8b0 = (0 ? (LEVEL_RemoveRoomMonsterTimers(*(::SGAMEDATA * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::GAME::Level

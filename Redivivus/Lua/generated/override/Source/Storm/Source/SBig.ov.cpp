@@ -4,488 +4,488 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13840 = &SBIG_Accumulator_AddWithCarry; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13841 = &SBIG_Accumulator_MulAndAdd; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13842 = &SBIG_Accumulator_ComputeOffset; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13843 = &BigBuffer_DecodeDataBytes; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13844 = &TSBaseArray_Ui_Subscript; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13845 = &TSBaseArray_Ui_Top; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13846 = &TSBaseArray_Uc_Subscript; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13847 = &SBIG_BigBuffer_GetDataPtr; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13848 = &TSBaseArray_Uc_Constructor; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13849 = &TSBaseArray_UcAlt_Constructor; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13850 = &Unreferenced_00421050; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13851 = &Unreferenced_00421090; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13852 = &SBIG_ExtractLowPartSigned; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13853 = &TSGrowableArray_Ui_RoundToChunk; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13854 = &SBIG_DynArray_Resize; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13855 = &SBIG_BigBuffer_GetDataPtr_Unref_00421150; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13856 = &TSGrowableArray_Uc_CalcChunkSize; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13857 = &TSGrowableArray_Uc_RoundToChunk; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13858 = &TSFixedArray_Uc_ReallocData; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13859 = &TSGrowableArray_UcAlt_CalcChunkSize; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13860 = &TSGrowableArray_UcAlt_RoundToChunk; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13861 = &Unreferenced_004212a0; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13862 = &Unreferenced_004212c0; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13863 = &SBIG_BigBuffer_GetWord; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13864 = &BigBuffer_Compare; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13865 = &SBIG_BigBuffer_FindHighestBit; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13866 = &SBIG_BigBuffer_IsLowestBitClear; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13867 = &SBIG_BigBuffer_FindLowestBit; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13868 = &SBIG_BigBuffer_GetFirstWord; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13869 = &SBIG_CompareBigBuffers_ForSha1; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13870 = &SBIG_BigBuffer_IsLowestBitClearWrapper; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13871 = &SBIG_ArrayDwordReadAtCursor; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13872 = &TSFixedArray_Ui_Destructor_Unref_00421570; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13873 = &TSFixedArray_Ui_Destructor_Unref_00421590; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13874 = &SBIG_BigBuffer_GetDataPtr_Unref_004215b0; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13875 = &TSBaseArray_Ui_Copy; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13876 = &TSGrowableArray_Uc_Reserve; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13877 = &SBIG_ArrayByteSetCapacity; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13878 = &SBIG_ArrayByteAltSetCapacity; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13879 = &TSFixedArray_Ui_ReallocData; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13880 = &TSFixedArray_UcAlt_ReallocData; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13881 = &TSFixedArray_Ui_Destructor_Unref_004217f0; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13882 = &Unreferenced_00421830; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13883 = &Unreferenced_00421840; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13884 = &Unreferenced_00421860; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13885 = &TSFixedArray_Ui_Assign; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13886 = &Unreferenced_004218a0; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13887 = &SBIG_ArrayByteAppendData; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13888 = &TSGrowableArray_Uc_New; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13889 = &TSGrowableArray_Uc_SetCount; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13890 = &SBIG_ArrayByteAppendByte; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13891 = &TSBaseArray_Uc_Copy; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13892 = &TSBaseArray_UcAlt_Copy; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13893 = &TSGrowableArray_Ui_Reserve; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13894 = &TSGrowableArray_UcAlt_Reserve; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13895 = &TSGrowableArray_Ui_Assign; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13896 = &BigBuffer_EncodeDataBytes; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13897 = &BigBuffer_ToBinaryAppend; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13898 = &SBIG_EnsureCapacity; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13899 = &TSGrowableArray_Ui_SetCount; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13900 = &SBIG_AppendBytes; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13901 = &SBIG_GrowToIndex; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13902 = &SBIG_GetPtrAtOffset; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13903 = &SBIG_TrimToOffset; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13904 = &SBIG_GrowToIndexNoZero; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13905 = &SBIG_SetOffset; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13906 = &SBIG_TrimLeadingZeros; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13907 = &SBIG_CopyAssign; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13908 = &BigBuffer_Add_Ui; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13909 = &BigBuffer_Add; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13910 = &BigBuffer_And; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13911 = &BigBuffer_Compare_Ui; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13912 = &BigBuffer_Div_Ux; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13913 = &BigBuffer_IsOdd; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13914 = &BigBuffer_IsOne; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13915 = &BigBuffer_IsZero; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13916 = &BigBuffer_Mul_Ux; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13917 = &BigBuffer_Not; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13918 = &BigBuffer_Or; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13919 = &BigBuffer_Set2Exp; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13920 = &BigBuffer_SetOne; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13921 = &BigBuffer_SetZero; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13922 = &BigBuffer_Shl; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13923 = &BigBuffer_Shr; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13924 = &BigBuffer_Sub_Ui; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13925 = &BigBuffer_Sub; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13926 = &BigBuffer_Xor; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13927 = &BigBuffer_FromBinary; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13928 = &BigBuffer_FromStr; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13929 = &BigBuffer_FromStream; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13930 = &BigBuffer_FromUnsigned; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13931 = &BigBuffer_ToBinary; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13932 = &BigBuffer_ToStr; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13933 = &BigBuffer_ToStream; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13934 = &SBigAdd; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13935 = &SBigAnd; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13936 = &SBigCopy; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13937 = &SBigDec; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13938 = &SBIG_Destructor; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13939 = &SBigFromBinary; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13940 = &SBigFromStr; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13941 = &SBigFromStream; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13942 = &SBigFromUnsigned; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13943 = &SBigInc; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13944 = &SBigIsOdd; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13945 = &SBigIsOne; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13946 = &SBigIsZero; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13947 = &SBigNew; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13948 = &SBigNot; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13949 = &SBigOr; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13950 = &SBigSet2Exp; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13951 = &SBigSetOne; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13952 = &SBigSetZero; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13953 = &SBigShl; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13954 = &SBigShr; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13955 = &SBigSub; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13956 = &SBigToBinaryArray; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13957 = &SBigToBinaryBuffer; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13958 = &SBigToBinaryPtr; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13959 = &SBigToStrArray; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13960 = &SBigToStrBuffer; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13961 = &SBigToStrPtr; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13962 = &SBigToStreamArray; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13963 = &SBigToStreamBuffer; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13964 = &SBigToStreamPtr; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13965 = &SBigXor; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13966 = &SBIG_CopyBigNumToTemp; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13967 = &BigBuffer_Div; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13968 = &BigBuffer_Gcd; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13969 = &BigBuffer_Mul; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13970 = &BigBuffer_MulMod; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13971 = &BigBuffer_Pow; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13972 = &BigBuffer_Rand; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13973 = &BigBuffer_Square; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13974 = &SBigDel; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13975 = &SBigDiv; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13976 = &SBigGcd; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13977 = &SBigMod; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13978 = &SBigMul; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13979 = &SBigMulMod; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13980 = &SBigPow; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13981 = &SBigRand; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13982 = &SBigSquare; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13983 = &BigBuffer_InvMod; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13984 = &BigBuffer_PowMod; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13985 = &SBigInvMod; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13986 = &SBigPowMod; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13987 = &BigBuffer_IsPrime; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13988 = &SBigIsPrime; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13989 = &BigBuffer_FindPrime; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13990 = &SBigFindPrime; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13991 = &TSBaseArray_UcAlt_Constructor_Unref_0044df10; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13992 = &TSBaseArray_UcAlt_Constructor_Unref_00450870; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13993 = &TSBaseArray_UcAlt_Constructor_Unref_0047f930; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13994 = &TSBaseArray_UcAlt_Constructor_Unref_0051d2c0; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13995 = &TSBaseArray_UcAlt_Constructor_Unref_00601e00; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13996 = &TSBaseArray_UcAlt_Constructor_Unref_00603f40; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13997 = &TSBaseArray_UcAlt_Constructor_Unref_0060e200; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13998 = &TSBaseArray_UcAlt_Constructor_Unref_0060e220; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13841 = &SBIG_Accumulator_AddWithCarry; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13842 = &SBIG_Accumulator_MulAndAdd; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13843 = &SBIG_Accumulator_ComputeOffset; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13844 = &BigBuffer_DecodeDataBytes; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13845 = &TSBaseArray_Ui_Subscript; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13846 = &TSBaseArray_Ui_Top; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13847 = &TSBaseArray_Uc_Subscript; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13848 = &SBIG_BigBuffer_GetDataPtr; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13849 = &TSBaseArray_Uc_Constructor; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13850 = &TSBaseArray_UcAlt_Constructor; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13851 = &Unreferenced_00421050; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13852 = &Unreferenced_00421090; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13853 = &SBIG_ExtractLowPartSigned; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13854 = &TSGrowableArray_Ui_RoundToChunk; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13855 = &SBIG_DynArray_Resize; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13856 = &SBIG_BigBuffer_GetDataPtr_Unref_00421150; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13857 = &TSGrowableArray_Uc_CalcChunkSize; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13858 = &TSGrowableArray_Uc_RoundToChunk; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13859 = &TSFixedArray_Uc_ReallocData; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13860 = &TSGrowableArray_UcAlt_CalcChunkSize; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13861 = &TSGrowableArray_UcAlt_RoundToChunk; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13862 = &Unreferenced_004212a0; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13863 = &Unreferenced_004212c0; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13864 = &SBIG_BigBuffer_GetWord; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13865 = &BigBuffer_Compare; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13866 = &SBIG_BigBuffer_FindHighestBit; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13867 = &SBIG_BigBuffer_IsLowestBitClear; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13868 = &SBIG_BigBuffer_FindLowestBit; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13869 = &SBIG_BigBuffer_GetFirstWord; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13870 = &SBIG_CompareBigBuffers_ForSha1; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13871 = &SBIG_BigBuffer_IsLowestBitClearWrapper; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13872 = &SBIG_ArrayDwordReadAtCursor; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13873 = &TSFixedArray_Ui_Destructor_Unref_00421570; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13874 = &TSFixedArray_Ui_Destructor_Unref_00421590; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13875 = &SBIG_BigBuffer_GetDataPtr_Unref_004215b0; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13876 = &TSBaseArray_Ui_Copy; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13877 = &TSGrowableArray_Uc_Reserve; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13878 = &SBIG_ArrayByteSetCapacity; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13879 = &SBIG_ArrayByteAltSetCapacity; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13880 = &TSFixedArray_Ui_ReallocData; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13881 = &TSFixedArray_UcAlt_ReallocData; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13882 = &TSFixedArray_Ui_Destructor_Unref_004217f0; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13883 = &Unreferenced_00421830; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13884 = &Unreferenced_00421840; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13885 = &Unreferenced_00421860; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13886 = &TSFixedArray_Ui_Assign; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13887 = &Unreferenced_004218a0; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13888 = &SBIG_ArrayByteAppendData; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13889 = &TSGrowableArray_Uc_New; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13890 = &TSGrowableArray_Uc_SetCount; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13891 = &SBIG_ArrayByteAppendByte; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13892 = &TSBaseArray_Uc_Copy; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13893 = &TSBaseArray_UcAlt_Copy; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13894 = &TSGrowableArray_Ui_Reserve; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13895 = &TSGrowableArray_UcAlt_Reserve; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13896 = &TSGrowableArray_Ui_Assign; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13897 = &BigBuffer_EncodeDataBytes; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13898 = &BigBuffer_ToBinaryAppend; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13899 = &SBIG_EnsureCapacity; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13900 = &TSGrowableArray_Ui_SetCount; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13901 = &SBIG_AppendBytes; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13902 = &SBIG_GrowToIndex; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13903 = &SBIG_GetPtrAtOffset; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13904 = &SBIG_TrimToOffset; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13905 = &SBIG_GrowToIndexNoZero; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13906 = &SBIG_SetOffset; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13907 = &SBIG_TrimLeadingZeros; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13908 = &SBIG_CopyAssign; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13909 = &BigBuffer_Add_Ui; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13910 = &BigBuffer_Add; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13911 = &BigBuffer_And; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13912 = &BigBuffer_Compare_Ui; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13913 = &BigBuffer_Div_Ux; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13914 = &BigBuffer_IsOdd; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13915 = &BigBuffer_IsOne; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13916 = &BigBuffer_IsZero; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13917 = &BigBuffer_Mul_Ux; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13918 = &BigBuffer_Not; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13919 = &BigBuffer_Or; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13920 = &BigBuffer_Set2Exp; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13921 = &BigBuffer_SetOne; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13922 = &BigBuffer_SetZero; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13923 = &BigBuffer_Shl; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13924 = &BigBuffer_Shr; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13925 = &BigBuffer_Sub_Ui; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13926 = &BigBuffer_Sub; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13927 = &BigBuffer_Xor; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13928 = &BigBuffer_FromBinary; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13929 = &BigBuffer_FromStr; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13930 = &BigBuffer_FromStream; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13931 = &BigBuffer_FromUnsigned; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13932 = &BigBuffer_ToBinary; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13933 = &BigBuffer_ToStr; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13934 = &BigBuffer_ToStream; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13935 = &SBigAdd; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13936 = &SBigAnd; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13937 = &SBigCopy; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13938 = &SBigDec; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13939 = &SBIG_Destructor; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13940 = &SBigFromBinary; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13941 = &SBigFromStr; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13942 = &SBigFromStream; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13943 = &SBigFromUnsigned; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13944 = &SBigInc; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13945 = &SBigIsOdd; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13946 = &SBigIsOne; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13947 = &SBigIsZero; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13948 = &SBigNew; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13949 = &SBigNot; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13950 = &SBigOr; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13951 = &SBigSet2Exp; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13952 = &SBigSetOne; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13953 = &SBigSetZero; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13954 = &SBigShl; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13955 = &SBigShr; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13956 = &SBigSub; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13957 = &SBigToBinaryArray; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13958 = &SBigToBinaryBuffer; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13959 = &SBigToBinaryPtr; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13960 = &SBigToStrArray; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13961 = &SBigToStrBuffer; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13962 = &SBigToStrPtr; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13963 = &SBigToStreamArray; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13964 = &SBigToStreamBuffer; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13965 = &SBigToStreamPtr; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13966 = &SBigXor; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13967 = &SBIG_CopyBigNumToTemp; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13968 = &BigBuffer_Div; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13969 = &BigBuffer_Gcd; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13970 = &BigBuffer_Mul; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13971 = &BigBuffer_MulMod; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13972 = &BigBuffer_Pow; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13973 = &BigBuffer_Rand; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13974 = &BigBuffer_Square; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13975 = &SBigDel; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13976 = &SBigDiv; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13977 = &SBigGcd; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13978 = &SBigMod; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13979 = &SBigMul; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13980 = &SBigMulMod; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13981 = &SBigPow; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13982 = &SBigRand; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13983 = &SBigSquare; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13984 = &BigBuffer_InvMod; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13985 = &BigBuffer_PowMod; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13986 = &SBigInvMod; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13987 = &SBigPowMod; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13988 = &BigBuffer_IsPrime; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13989 = &SBigIsPrime; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13990 = &BigBuffer_FindPrime; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13991 = &SBigFindPrime; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13992 = &TSBaseArray_UcAlt_Constructor_Unref_0044df10; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13993 = &TSBaseArray_UcAlt_Constructor_Unref_00450870; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13994 = &TSBaseArray_UcAlt_Constructor_Unref_0047f930; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13995 = &TSBaseArray_UcAlt_Constructor_Unref_0051d2c0; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13996 = &TSBaseArray_UcAlt_Constructor_Unref_00601e00; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13997 = &TSBaseArray_UcAlt_Constructor_Unref_00603f40; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13998 = &TSBaseArray_UcAlt_Constructor_Unref_0060e200; }
+namespace Storm::Source::SBig { constexpr auto d2lua_ov_13999 = &TSBaseArray_UcAlt_Constructor_Unref_0060e220; }
 
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_Accumulator_AddWithCarry", ::Storm::Source::SBig::d2lua_ov_13840, "nnp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_Accumulator_MulAndAdd", ::Storm::Source::SBig::d2lua_ov_13841, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_Accumulator_ComputeOffset", ::Storm::Source::SBig::d2lua_ov_13842, "nnn");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_DecodeDataBytes", ::Storm::Source::SBig::d2lua_ov_13843, "vnppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_Ui_Subscript", ::Storm::Source::SBig::d2lua_ov_13844, "ppn");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_Ui_Top", ::Storm::Source::SBig::d2lua_ov_13845, "pp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_Uc_Subscript", ::Storm::Source::SBig::d2lua_ov_13846, "ppn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_GetDataPtr", ::Storm::Source::SBig::d2lua_ov_13847, "pp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_Uc_Constructor", ::Storm::Source::SBig::d2lua_ov_13848, "pp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor", ::Storm::Source::SBig::d2lua_ov_13849, "pp");
-D2LUA_OV_CHECK("Storm.Source.SBig.Unreferenced_00421050", ::Storm::Source::SBig::d2lua_ov_13850, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.Unreferenced_00421090", ::Storm::Source::SBig::d2lua_ov_13851, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_ExtractLowPartSigned", ::Storm::Source::SBig::d2lua_ov_13852, "np");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_Ui_RoundToChunk", ::Storm::Source::SBig::d2lua_ov_13853, "nnn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_DynArray_Resize", ::Storm::Source::SBig::d2lua_ov_13854, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_GetDataPtr_Unref_00421150", ::Storm::Source::SBig::d2lua_ov_13855, "pp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_Uc_CalcChunkSize", ::Storm::Source::SBig::d2lua_ov_13856, "npn");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_Uc_RoundToChunk", ::Storm::Source::SBig::d2lua_ov_13857, "nnn");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSFixedArray_Uc_ReallocData", ::Storm::Source::SBig::d2lua_ov_13858, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_UcAlt_CalcChunkSize", ::Storm::Source::SBig::d2lua_ov_13859, "npn");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_UcAlt_RoundToChunk", ::Storm::Source::SBig::d2lua_ov_13860, "nnn");
-D2LUA_OV_CHECK("Storm.Source.SBig.Unreferenced_004212a0", ::Storm::Source::SBig::d2lua_ov_13861, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.Unreferenced_004212c0", ::Storm::Source::SBig::d2lua_ov_13862, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_GetWord", ::Storm::Source::SBig::d2lua_ov_13863, "npn");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Compare", ::Storm::Source::SBig::d2lua_ov_13864, "npp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_FindHighestBit", ::Storm::Source::SBig::d2lua_ov_13865, "np");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_IsLowestBitClear", ::Storm::Source::SBig::d2lua_ov_13866, "np");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_FindLowestBit", ::Storm::Source::SBig::d2lua_ov_13867, "np");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_GetFirstWord", ::Storm::Source::SBig::d2lua_ov_13868, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_CompareBigBuffers_ForSha1", ::Storm::Source::SBig::d2lua_ov_13869, "npp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_IsLowestBitClearWrapper", ::Storm::Source::SBig::d2lua_ov_13870, "nnp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_ArrayDwordReadAtCursor", ::Storm::Source::SBig::d2lua_ov_13871, "vnpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSFixedArray_Ui_Destructor_Unref_00421570", ::Storm::Source::SBig::d2lua_ov_13872, "vp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSFixedArray_Ui_Destructor_Unref_00421590", ::Storm::Source::SBig::d2lua_ov_13873, "vp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_GetDataPtr_Unref_004215b0", ::Storm::Source::SBig::d2lua_ov_13874, "pp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_Ui_Copy", ::Storm::Source::SBig::d2lua_ov_13875, "vpnp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_Uc_Reserve", ::Storm::Source::SBig::d2lua_ov_13876, "vpnn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_ArrayByteSetCapacity", ::Storm::Source::SBig::d2lua_ov_13877, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_ArrayByteAltSetCapacity", ::Storm::Source::SBig::d2lua_ov_13878, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSFixedArray_Ui_ReallocData", ::Storm::Source::SBig::d2lua_ov_13879, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSFixedArray_UcAlt_ReallocData", ::Storm::Source::SBig::d2lua_ov_13880, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSFixedArray_Ui_Destructor_Unref_004217f0", ::Storm::Source::SBig::d2lua_ov_13881, "vp");
-D2LUA_OV_CHECK("Storm.Source.SBig.Unreferenced_00421830", ::Storm::Source::SBig::d2lua_ov_13882, "vp");
-D2LUA_OV_CHECK("Storm.Source.SBig.Unreferenced_00421840", ::Storm::Source::SBig::d2lua_ov_13883, "vp");
-D2LUA_OV_CHECK("Storm.Source.SBig.Unreferenced_00421860", ::Storm::Source::SBig::d2lua_ov_13884, "pp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSFixedArray_Ui_Assign", ::Storm::Source::SBig::d2lua_ov_13885, "ppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.Unreferenced_004218a0", ::Storm::Source::SBig::d2lua_ov_13886, "pp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_ArrayByteAppendData", ::Storm::Source::SBig::d2lua_ov_13887, "npnp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_Uc_New", ::Storm::Source::SBig::d2lua_ov_13888, "pp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_Uc_SetCount", ::Storm::Source::SBig::d2lua_ov_13889, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_ArrayByteAppendByte", ::Storm::Source::SBig::d2lua_ov_13890, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_Uc_Copy", ::Storm::Source::SBig::d2lua_ov_13891, "vpnp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Copy", ::Storm::Source::SBig::d2lua_ov_13892, "vpnp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_Ui_Reserve", ::Storm::Source::SBig::d2lua_ov_13893, "vpnn");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_UcAlt_Reserve", ::Storm::Source::SBig::d2lua_ov_13894, "vpnn");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_Ui_Assign", ::Storm::Source::SBig::d2lua_ov_13895, "ppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_EncodeDataBytes", ::Storm::Source::SBig::d2lua_ov_13896, "vnp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_ToBinaryAppend", ::Storm::Source::SBig::d2lua_ov_13897, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_EnsureCapacity", ::Storm::Source::SBig::d2lua_ov_13898, "vpnn");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_Ui_SetCount", ::Storm::Source::SBig::d2lua_ov_13899, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_AppendBytes", ::Storm::Source::SBig::d2lua_ov_13900, "npnp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_GrowToIndex", ::Storm::Source::SBig::d2lua_ov_13901, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_GetPtrAtOffset", ::Storm::Source::SBig::d2lua_ov_13902, "ppn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_TrimToOffset", ::Storm::Source::SBig::d2lua_ov_13903, "vp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_GrowToIndexNoZero", ::Storm::Source::SBig::d2lua_ov_13904, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_SetOffset", ::Storm::Source::SBig::d2lua_ov_13905, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_TrimLeadingZeros", ::Storm::Source::SBig::d2lua_ov_13906, "vp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_CopyAssign", ::Storm::Source::SBig::d2lua_ov_13907, "ppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Add_Ui", ::Storm::Source::SBig::d2lua_ov_13908, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Add", ::Storm::Source::SBig::d2lua_ov_13909, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_And", ::Storm::Source::SBig::d2lua_ov_13910, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Compare_Ui", ::Storm::Source::SBig::d2lua_ov_13911, "nnp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Div_Ux", ::Storm::Source::SBig::d2lua_ov_13912, "vppnp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_IsOdd", ::Storm::Source::SBig::d2lua_ov_13913, "np");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_IsOne", ::Storm::Source::SBig::d2lua_ov_13914, "np");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_IsZero", ::Storm::Source::SBig::d2lua_ov_13915, "np");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Mul_Ux", ::Storm::Source::SBig::d2lua_ov_13916, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Not", ::Storm::Source::SBig::d2lua_ov_13917, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Or", ::Storm::Source::SBig::d2lua_ov_13918, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Set2Exp", ::Storm::Source::SBig::d2lua_ov_13919, "vnp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_SetOne", ::Storm::Source::SBig::d2lua_ov_13920, "vp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_SetZero", ::Storm::Source::SBig::d2lua_ov_13921, "vp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Shl", ::Storm::Source::SBig::d2lua_ov_13922, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Shr", ::Storm::Source::SBig::d2lua_ov_13923, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Sub_Ui", ::Storm::Source::SBig::d2lua_ov_13924, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Sub", ::Storm::Source::SBig::d2lua_ov_13925, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Xor", ::Storm::Source::SBig::d2lua_ov_13926, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_FromBinary", ::Storm::Source::SBig::d2lua_ov_13927, "vpnp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_FromStr", ::Storm::Source::SBig::d2lua_ov_13928, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_FromStream", ::Storm::Source::SBig::d2lua_ov_13929, "vppnp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_FromUnsigned", ::Storm::Source::SBig::d2lua_ov_13930, "vnp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_ToBinary", ::Storm::Source::SBig::d2lua_ov_13931, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_ToStr", ::Storm::Source::SBig::d2lua_ov_13932, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_ToStream", ::Storm::Source::SBig::d2lua_ov_13933, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigAdd", ::Storm::Source::SBig::d2lua_ov_13934, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigAnd", ::Storm::Source::SBig::d2lua_ov_13935, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigCopy", ::Storm::Source::SBig::d2lua_ov_13936, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigDec", ::Storm::Source::SBig::d2lua_ov_13937, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_Destructor", ::Storm::Source::SBig::d2lua_ov_13938, "ppn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigFromBinary", ::Storm::Source::SBig::d2lua_ov_13939, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigFromStr", ::Storm::Source::SBig::d2lua_ov_13940, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigFromStream", ::Storm::Source::SBig::d2lua_ov_13941, "vppnp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigFromUnsigned", ::Storm::Source::SBig::d2lua_ov_13942, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigInc", ::Storm::Source::SBig::d2lua_ov_13943, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigIsOdd", ::Storm::Source::SBig::d2lua_ov_13944, "np");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigIsOne", ::Storm::Source::SBig::d2lua_ov_13945, "np");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigIsZero", ::Storm::Source::SBig::d2lua_ov_13946, "np");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigNew", ::Storm::Source::SBig::d2lua_ov_13947, "vp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigNot", ::Storm::Source::SBig::d2lua_ov_13948, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigOr", ::Storm::Source::SBig::d2lua_ov_13949, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigSet2Exp", ::Storm::Source::SBig::d2lua_ov_13950, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigSetOne", ::Storm::Source::SBig::d2lua_ov_13951, "vp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigSetZero", ::Storm::Source::SBig::d2lua_ov_13952, "vp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigShl", ::Storm::Source::SBig::d2lua_ov_13953, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigShr", ::Storm::Source::SBig::d2lua_ov_13954, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigSub", ::Storm::Source::SBig::d2lua_ov_13955, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigToBinaryArray", ::Storm::Source::SBig::d2lua_ov_13956, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigToBinaryBuffer", ::Storm::Source::SBig::d2lua_ov_13957, "vppnp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigToBinaryPtr", ::Storm::Source::SBig::d2lua_ov_13958, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigToStrArray", ::Storm::Source::SBig::d2lua_ov_13959, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigToStrBuffer", ::Storm::Source::SBig::d2lua_ov_13960, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigToStrPtr", ::Storm::Source::SBig::d2lua_ov_13961, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigToStreamArray", ::Storm::Source::SBig::d2lua_ov_13962, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigToStreamBuffer", ::Storm::Source::SBig::d2lua_ov_13963, "vppnp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigToStreamPtr", ::Storm::Source::SBig::d2lua_ov_13964, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigXor", ::Storm::Source::SBig::d2lua_ov_13965, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_CopyBigNumToTemp", ::Storm::Source::SBig::d2lua_ov_13966, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Div", ::Storm::Source::SBig::d2lua_ov_13967, "vppppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Gcd", ::Storm::Source::SBig::d2lua_ov_13968, "vpppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Mul", ::Storm::Source::SBig::d2lua_ov_13969, "vpppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_MulMod", ::Storm::Source::SBig::d2lua_ov_13970, "vppppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Pow", ::Storm::Source::SBig::d2lua_ov_13971, "vppnp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Rand", ::Storm::Source::SBig::d2lua_ov_13972, "vpppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Square", ::Storm::Source::SBig::d2lua_ov_13973, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigDel", ::Storm::Source::SBig::d2lua_ov_13974, "vp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigDiv", ::Storm::Source::SBig::d2lua_ov_13975, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigGcd", ::Storm::Source::SBig::d2lua_ov_13976, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigMod", ::Storm::Source::SBig::d2lua_ov_13977, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigMul", ::Storm::Source::SBig::d2lua_ov_13978, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigMulMod", ::Storm::Source::SBig::d2lua_ov_13979, "vpppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigPow", ::Storm::Source::SBig::d2lua_ov_13980, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigRand", ::Storm::Source::SBig::d2lua_ov_13981, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigSquare", ::Storm::Source::SBig::d2lua_ov_13982, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_InvMod", ::Storm::Source::SBig::d2lua_ov_13983, "vpppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_PowMod", ::Storm::Source::SBig::d2lua_ov_13984, "vppppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigInvMod", ::Storm::Source::SBig::d2lua_ov_13985, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigPowMod", ::Storm::Source::SBig::d2lua_ov_13986, "vpppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_IsPrime", ::Storm::Source::SBig::d2lua_ov_13987, "npp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigIsPrime", ::Storm::Source::SBig::d2lua_ov_13988, "np");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_FindPrime", ::Storm::Source::SBig::d2lua_ov_13989, "vnpppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBigFindPrime", ::Storm::Source::SBig::d2lua_ov_13990, "vpnpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0044df10", ::Storm::Source::SBig::d2lua_ov_13991, "pp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_00450870", ::Storm::Source::SBig::d2lua_ov_13992, "pp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0047f930", ::Storm::Source::SBig::d2lua_ov_13993, "pp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0051d2c0", ::Storm::Source::SBig::d2lua_ov_13994, "pp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_00601e00", ::Storm::Source::SBig::d2lua_ov_13995, "pp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_00603f40", ::Storm::Source::SBig::d2lua_ov_13996, "pp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0060e200", ::Storm::Source::SBig::d2lua_ov_13997, "pp");
-D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0060e220", ::Storm::Source::SBig::d2lua_ov_13998, "pp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_Accumulator_AddWithCarry", ::Storm::Source::SBig::d2lua_ov_13841, "nnp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_Accumulator_MulAndAdd", ::Storm::Source::SBig::d2lua_ov_13842, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_Accumulator_ComputeOffset", ::Storm::Source::SBig::d2lua_ov_13843, "nnn");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_DecodeDataBytes", ::Storm::Source::SBig::d2lua_ov_13844, "vnppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_Ui_Subscript", ::Storm::Source::SBig::d2lua_ov_13845, "ppn");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_Ui_Top", ::Storm::Source::SBig::d2lua_ov_13846, "pp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_Uc_Subscript", ::Storm::Source::SBig::d2lua_ov_13847, "ppn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_GetDataPtr", ::Storm::Source::SBig::d2lua_ov_13848, "pp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_Uc_Constructor", ::Storm::Source::SBig::d2lua_ov_13849, "pp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor", ::Storm::Source::SBig::d2lua_ov_13850, "pp");
+D2LUA_OV_CHECK("Storm.Source.SBig.Unreferenced_00421050", ::Storm::Source::SBig::d2lua_ov_13851, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.Unreferenced_00421090", ::Storm::Source::SBig::d2lua_ov_13852, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_ExtractLowPartSigned", ::Storm::Source::SBig::d2lua_ov_13853, "np");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_Ui_RoundToChunk", ::Storm::Source::SBig::d2lua_ov_13854, "nnn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_DynArray_Resize", ::Storm::Source::SBig::d2lua_ov_13855, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_GetDataPtr_Unref_00421150", ::Storm::Source::SBig::d2lua_ov_13856, "pp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_Uc_CalcChunkSize", ::Storm::Source::SBig::d2lua_ov_13857, "npn");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_Uc_RoundToChunk", ::Storm::Source::SBig::d2lua_ov_13858, "nnn");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSFixedArray_Uc_ReallocData", ::Storm::Source::SBig::d2lua_ov_13859, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_UcAlt_CalcChunkSize", ::Storm::Source::SBig::d2lua_ov_13860, "npn");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_UcAlt_RoundToChunk", ::Storm::Source::SBig::d2lua_ov_13861, "nnn");
+D2LUA_OV_CHECK("Storm.Source.SBig.Unreferenced_004212a0", ::Storm::Source::SBig::d2lua_ov_13862, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.Unreferenced_004212c0", ::Storm::Source::SBig::d2lua_ov_13863, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_GetWord", ::Storm::Source::SBig::d2lua_ov_13864, "npn");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Compare", ::Storm::Source::SBig::d2lua_ov_13865, "npp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_FindHighestBit", ::Storm::Source::SBig::d2lua_ov_13866, "np");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_IsLowestBitClear", ::Storm::Source::SBig::d2lua_ov_13867, "np");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_FindLowestBit", ::Storm::Source::SBig::d2lua_ov_13868, "np");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_GetFirstWord", ::Storm::Source::SBig::d2lua_ov_13869, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_CompareBigBuffers_ForSha1", ::Storm::Source::SBig::d2lua_ov_13870, "npp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_IsLowestBitClearWrapper", ::Storm::Source::SBig::d2lua_ov_13871, "nnp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_ArrayDwordReadAtCursor", ::Storm::Source::SBig::d2lua_ov_13872, "vnpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSFixedArray_Ui_Destructor_Unref_00421570", ::Storm::Source::SBig::d2lua_ov_13873, "vp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSFixedArray_Ui_Destructor_Unref_00421590", ::Storm::Source::SBig::d2lua_ov_13874, "vp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_GetDataPtr_Unref_004215b0", ::Storm::Source::SBig::d2lua_ov_13875, "pp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_Ui_Copy", ::Storm::Source::SBig::d2lua_ov_13876, "vpnp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_Uc_Reserve", ::Storm::Source::SBig::d2lua_ov_13877, "vpnn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_ArrayByteSetCapacity", ::Storm::Source::SBig::d2lua_ov_13878, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_ArrayByteAltSetCapacity", ::Storm::Source::SBig::d2lua_ov_13879, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSFixedArray_Ui_ReallocData", ::Storm::Source::SBig::d2lua_ov_13880, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSFixedArray_UcAlt_ReallocData", ::Storm::Source::SBig::d2lua_ov_13881, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSFixedArray_Ui_Destructor_Unref_004217f0", ::Storm::Source::SBig::d2lua_ov_13882, "vp");
+D2LUA_OV_CHECK("Storm.Source.SBig.Unreferenced_00421830", ::Storm::Source::SBig::d2lua_ov_13883, "vp");
+D2LUA_OV_CHECK("Storm.Source.SBig.Unreferenced_00421840", ::Storm::Source::SBig::d2lua_ov_13884, "vp");
+D2LUA_OV_CHECK("Storm.Source.SBig.Unreferenced_00421860", ::Storm::Source::SBig::d2lua_ov_13885, "pp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSFixedArray_Ui_Assign", ::Storm::Source::SBig::d2lua_ov_13886, "ppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.Unreferenced_004218a0", ::Storm::Source::SBig::d2lua_ov_13887, "pp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_ArrayByteAppendData", ::Storm::Source::SBig::d2lua_ov_13888, "npnp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_Uc_New", ::Storm::Source::SBig::d2lua_ov_13889, "pp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_Uc_SetCount", ::Storm::Source::SBig::d2lua_ov_13890, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_ArrayByteAppendByte", ::Storm::Source::SBig::d2lua_ov_13891, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_Uc_Copy", ::Storm::Source::SBig::d2lua_ov_13892, "vpnp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Copy", ::Storm::Source::SBig::d2lua_ov_13893, "vpnp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_Ui_Reserve", ::Storm::Source::SBig::d2lua_ov_13894, "vpnn");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_UcAlt_Reserve", ::Storm::Source::SBig::d2lua_ov_13895, "vpnn");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_Ui_Assign", ::Storm::Source::SBig::d2lua_ov_13896, "ppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_EncodeDataBytes", ::Storm::Source::SBig::d2lua_ov_13897, "vnp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_ToBinaryAppend", ::Storm::Source::SBig::d2lua_ov_13898, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_EnsureCapacity", ::Storm::Source::SBig::d2lua_ov_13899, "vpnn");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_Ui_SetCount", ::Storm::Source::SBig::d2lua_ov_13900, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_AppendBytes", ::Storm::Source::SBig::d2lua_ov_13901, "npnp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_GrowToIndex", ::Storm::Source::SBig::d2lua_ov_13902, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_GetPtrAtOffset", ::Storm::Source::SBig::d2lua_ov_13903, "ppn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_TrimToOffset", ::Storm::Source::SBig::d2lua_ov_13904, "vp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_GrowToIndexNoZero", ::Storm::Source::SBig::d2lua_ov_13905, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_SetOffset", ::Storm::Source::SBig::d2lua_ov_13906, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_TrimLeadingZeros", ::Storm::Source::SBig::d2lua_ov_13907, "vp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_CopyAssign", ::Storm::Source::SBig::d2lua_ov_13908, "ppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Add_Ui", ::Storm::Source::SBig::d2lua_ov_13909, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Add", ::Storm::Source::SBig::d2lua_ov_13910, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_And", ::Storm::Source::SBig::d2lua_ov_13911, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Compare_Ui", ::Storm::Source::SBig::d2lua_ov_13912, "nnp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Div_Ux", ::Storm::Source::SBig::d2lua_ov_13913, "vppnp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_IsOdd", ::Storm::Source::SBig::d2lua_ov_13914, "np");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_IsOne", ::Storm::Source::SBig::d2lua_ov_13915, "np");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_IsZero", ::Storm::Source::SBig::d2lua_ov_13916, "np");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Mul_Ux", ::Storm::Source::SBig::d2lua_ov_13917, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Not", ::Storm::Source::SBig::d2lua_ov_13918, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Or", ::Storm::Source::SBig::d2lua_ov_13919, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Set2Exp", ::Storm::Source::SBig::d2lua_ov_13920, "vnp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_SetOne", ::Storm::Source::SBig::d2lua_ov_13921, "vp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_SetZero", ::Storm::Source::SBig::d2lua_ov_13922, "vp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Shl", ::Storm::Source::SBig::d2lua_ov_13923, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Shr", ::Storm::Source::SBig::d2lua_ov_13924, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Sub_Ui", ::Storm::Source::SBig::d2lua_ov_13925, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Sub", ::Storm::Source::SBig::d2lua_ov_13926, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Xor", ::Storm::Source::SBig::d2lua_ov_13927, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_FromBinary", ::Storm::Source::SBig::d2lua_ov_13928, "vpnp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_FromStr", ::Storm::Source::SBig::d2lua_ov_13929, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_FromStream", ::Storm::Source::SBig::d2lua_ov_13930, "vppnp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_FromUnsigned", ::Storm::Source::SBig::d2lua_ov_13931, "vnp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_ToBinary", ::Storm::Source::SBig::d2lua_ov_13932, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_ToStr", ::Storm::Source::SBig::d2lua_ov_13933, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_ToStream", ::Storm::Source::SBig::d2lua_ov_13934, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigAdd", ::Storm::Source::SBig::d2lua_ov_13935, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigAnd", ::Storm::Source::SBig::d2lua_ov_13936, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigCopy", ::Storm::Source::SBig::d2lua_ov_13937, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigDec", ::Storm::Source::SBig::d2lua_ov_13938, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_Destructor", ::Storm::Source::SBig::d2lua_ov_13939, "ppn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigFromBinary", ::Storm::Source::SBig::d2lua_ov_13940, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigFromStr", ::Storm::Source::SBig::d2lua_ov_13941, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigFromStream", ::Storm::Source::SBig::d2lua_ov_13942, "vppnp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigFromUnsigned", ::Storm::Source::SBig::d2lua_ov_13943, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigInc", ::Storm::Source::SBig::d2lua_ov_13944, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigIsOdd", ::Storm::Source::SBig::d2lua_ov_13945, "np");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigIsOne", ::Storm::Source::SBig::d2lua_ov_13946, "np");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigIsZero", ::Storm::Source::SBig::d2lua_ov_13947, "np");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigNew", ::Storm::Source::SBig::d2lua_ov_13948, "vp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigNot", ::Storm::Source::SBig::d2lua_ov_13949, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigOr", ::Storm::Source::SBig::d2lua_ov_13950, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigSet2Exp", ::Storm::Source::SBig::d2lua_ov_13951, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigSetOne", ::Storm::Source::SBig::d2lua_ov_13952, "vp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigSetZero", ::Storm::Source::SBig::d2lua_ov_13953, "vp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigShl", ::Storm::Source::SBig::d2lua_ov_13954, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigShr", ::Storm::Source::SBig::d2lua_ov_13955, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigSub", ::Storm::Source::SBig::d2lua_ov_13956, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigToBinaryArray", ::Storm::Source::SBig::d2lua_ov_13957, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigToBinaryBuffer", ::Storm::Source::SBig::d2lua_ov_13958, "vppnp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigToBinaryPtr", ::Storm::Source::SBig::d2lua_ov_13959, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigToStrArray", ::Storm::Source::SBig::d2lua_ov_13960, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigToStrBuffer", ::Storm::Source::SBig::d2lua_ov_13961, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigToStrPtr", ::Storm::Source::SBig::d2lua_ov_13962, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigToStreamArray", ::Storm::Source::SBig::d2lua_ov_13963, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigToStreamBuffer", ::Storm::Source::SBig::d2lua_ov_13964, "vppnp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigToStreamPtr", ::Storm::Source::SBig::d2lua_ov_13965, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigXor", ::Storm::Source::SBig::d2lua_ov_13966, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_CopyBigNumToTemp", ::Storm::Source::SBig::d2lua_ov_13967, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Div", ::Storm::Source::SBig::d2lua_ov_13968, "vppppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Gcd", ::Storm::Source::SBig::d2lua_ov_13969, "vpppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Mul", ::Storm::Source::SBig::d2lua_ov_13970, "vpppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_MulMod", ::Storm::Source::SBig::d2lua_ov_13971, "vppppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Pow", ::Storm::Source::SBig::d2lua_ov_13972, "vppnp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Rand", ::Storm::Source::SBig::d2lua_ov_13973, "vpppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Square", ::Storm::Source::SBig::d2lua_ov_13974, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigDel", ::Storm::Source::SBig::d2lua_ov_13975, "vp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigDiv", ::Storm::Source::SBig::d2lua_ov_13976, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigGcd", ::Storm::Source::SBig::d2lua_ov_13977, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigMod", ::Storm::Source::SBig::d2lua_ov_13978, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigMul", ::Storm::Source::SBig::d2lua_ov_13979, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigMulMod", ::Storm::Source::SBig::d2lua_ov_13980, "vpppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigPow", ::Storm::Source::SBig::d2lua_ov_13981, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigRand", ::Storm::Source::SBig::d2lua_ov_13982, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigSquare", ::Storm::Source::SBig::d2lua_ov_13983, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_InvMod", ::Storm::Source::SBig::d2lua_ov_13984, "vpppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_PowMod", ::Storm::Source::SBig::d2lua_ov_13985, "vppppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigInvMod", ::Storm::Source::SBig::d2lua_ov_13986, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigPowMod", ::Storm::Source::SBig::d2lua_ov_13987, "vpppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_IsPrime", ::Storm::Source::SBig::d2lua_ov_13988, "npp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigIsPrime", ::Storm::Source::SBig::d2lua_ov_13989, "np");
+D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_FindPrime", ::Storm::Source::SBig::d2lua_ov_13990, "vnpppp");
+D2LUA_OV_CHECK("Storm.Source.SBig.SBigFindPrime", ::Storm::Source::SBig::d2lua_ov_13991, "vpnpp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0044df10", ::Storm::Source::SBig::d2lua_ov_13992, "pp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_00450870", ::Storm::Source::SBig::d2lua_ov_13993, "pp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0047f930", ::Storm::Source::SBig::d2lua_ov_13994, "pp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0051d2c0", ::Storm::Source::SBig::d2lua_ov_13995, "pp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_00601e00", ::Storm::Source::SBig::d2lua_ov_13996, "pp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_00603f40", ::Storm::Source::SBig::d2lua_ov_13997, "pp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0060e200", ::Storm::Source::SBig::d2lua_ov_13998, "pp");
+D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0060e220", ::Storm::Source::SBig::d2lua_ov_13999, "pp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13840, "Storm.Source.SBig.SBIG_Accumulator_AddWithCarry", ::Storm::Source::SBig::d2lua_ov_13840, 6, "nnp", "uint64_t"),
-    D2LUA_OV(13841, "Storm.Source.SBig.SBIG_Accumulator_MulAndAdd", ::Storm::Source::SBig::d2lua_ov_13841, 6, "vpn", "uint32_t"),
-    D2LUA_OV(13842, "Storm.Source.SBig.SBIG_Accumulator_ComputeOffset", ::Storm::Source::SBig::d2lua_ov_13842, 6, "nnn", ""),
-    D2LUA_OV(13843, "Storm.Source.SBig.BigBuffer_DecodeDataBytes", ::Storm::Source::SBig::d2lua_ov_13843, 6, "vnppp", "uint32_t|uint32_t|uint8_t"),
-    D2LUA_OV(13844, "Storm.Source.SBig.TSBaseArray_Ui_Subscript", ::Storm::Source::SBig::d2lua_ov_13844, 6, "ppn", "uint32_t|TSGrowableArray_Ui"),
-    D2LUA_OV(13845, "Storm.Source.SBig.TSBaseArray_Ui_Top", ::Storm::Source::SBig::d2lua_ov_13845, 6, "pp", "uint32_t|BigBuffer"),
-    D2LUA_OV(13846, "Storm.Source.SBig.TSBaseArray_Uc_Subscript", ::Storm::Source::SBig::d2lua_ov_13846, 6, "ppn", "uint8_t|TSGrowableArray_Uc"),
-    D2LUA_OV(13847, "Storm.Source.SBig.SBIG_BigBuffer_GetDataPtr", ::Storm::Source::SBig::d2lua_ov_13847, 6, "pp", "uint32_t|BigBuffer"),
-    D2LUA_OV(13848, "Storm.Source.SBig.TSBaseArray_Uc_Constructor", ::Storm::Source::SBig::d2lua_ov_13848, 6, "pp", "BigBuffer|BigBuffer"),
-    D2LUA_OV(13849, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor", ::Storm::Source::SBig::d2lua_ov_13849, 6, "pp", "BigBuffer|BigBuffer"),
-    D2LUA_OV(13850, "Storm.Source.SBig.Unreferenced_00421050", ::Storm::Source::SBig::d2lua_ov_13850, 6, "vpp", "uint8_t|uint8_t"),
-    D2LUA_OV(13851, "Storm.Source.SBig.Unreferenced_00421090", ::Storm::Source::SBig::d2lua_ov_13851, 6, "vpp", "uint8_t|uint8_t"),
-    D2LUA_OV(13852, "Storm.Source.SBig.SBIG_ExtractLowPartSigned", ::Storm::Source::SBig::d2lua_ov_13852, 6, "np", "uint64_t"),
-    D2LUA_OV(13853, "Storm.Source.SBig.TSGrowableArray_Ui_RoundToChunk", ::Storm::Source::SBig::d2lua_ov_13853, 6, "nnn", ""),
-    D2LUA_OV(13854, "Storm.Source.SBig.SBIG_DynArray_Resize", ::Storm::Source::SBig::d2lua_ov_13854, 6, "vpn", "TSGrowableArray_Ui"),
-    D2LUA_OV(13855, "Storm.Source.SBig.SBIG_BigBuffer_GetDataPtr_Unref_00421150", ::Storm::Source::SBig::d2lua_ov_13855, 6, "pp", "uint32_t|BigBuffer"),
-    D2LUA_OV(13856, "Storm.Source.SBig.TSGrowableArray_Uc_CalcChunkSize", ::Storm::Source::SBig::d2lua_ov_13856, 6, "npn", "BigBuffer"),
-    D2LUA_OV(13857, "Storm.Source.SBig.TSGrowableArray_Uc_RoundToChunk", ::Storm::Source::SBig::d2lua_ov_13857, 6, "nnn", ""),
-    D2LUA_OV(13858, "Storm.Source.SBig.TSFixedArray_Uc_ReallocData", ::Storm::Source::SBig::d2lua_ov_13858, 6, "vpn", "TSGrowableArray_Uc"),
-    D2LUA_OV(13859, "Storm.Source.SBig.TSGrowableArray_UcAlt_CalcChunkSize", ::Storm::Source::SBig::d2lua_ov_13859, 6, "npn", "BigBuffer"),
-    D2LUA_OV(13860, "Storm.Source.SBig.TSGrowableArray_UcAlt_RoundToChunk", ::Storm::Source::SBig::d2lua_ov_13860, 6, "nnn", ""),
-    D2LUA_OV(13861, "Storm.Source.SBig.Unreferenced_004212a0", ::Storm::Source::SBig::d2lua_ov_13861, 6, "vpp", "uint32_t|uint32_t"),
-    D2LUA_OV(13862, "Storm.Source.SBig.Unreferenced_004212c0", ::Storm::Source::SBig::d2lua_ov_13862, 6, "vpp", "uint8_t|uint8_t"),
-    D2LUA_OV(13863, "Storm.Source.SBig.SBIG_BigBuffer_GetWord", ::Storm::Source::SBig::d2lua_ov_13863, 6, "npn", "BigBuffer"),
-    D2LUA_OV(13864, "Storm.Source.SBig.BigBuffer_Compare", ::Storm::Source::SBig::d2lua_ov_13864, 6, "npp", "BigBuffer|BigBuffer"),
-    D2LUA_OV(13865, "Storm.Source.SBig.SBIG_BigBuffer_FindHighestBit", ::Storm::Source::SBig::d2lua_ov_13865, 6, "np", "BigBuffer"),
-    D2LUA_OV(13866, "Storm.Source.SBig.SBIG_BigBuffer_IsLowestBitClear", ::Storm::Source::SBig::d2lua_ov_13866, 6, "np", "BigBuffer"),
-    D2LUA_OV(13867, "Storm.Source.SBig.SBIG_BigBuffer_FindLowestBit", ::Storm::Source::SBig::d2lua_ov_13867, 6, "np", "BigBuffer"),
-    D2LUA_OV(13868, "Storm.Source.SBig.SBIG_BigBuffer_GetFirstWord", ::Storm::Source::SBig::d2lua_ov_13868, 6, "vpp", "uint32_t|BigBuffer"),
-    D2LUA_OV(13869, "Storm.Source.SBig.SBIG_CompareBigBuffers_ForSha1", ::Storm::Source::SBig::d2lua_ov_13869, 6, "npp", "BigData|BigData"),
-    D2LUA_OV(13870, "Storm.Source.SBig.SBIG_BigBuffer_IsLowestBitClearWrapper", ::Storm::Source::SBig::d2lua_ov_13870, 6, "nnp", "BigBuffer"),
-    D2LUA_OV(13871, "Storm.Source.SBig.SBIG_ArrayDwordReadAtCursor", ::Storm::Source::SBig::d2lua_ov_13871, 6, "vnpp", "BigBuffer|uint32_t"),
-    D2LUA_OV(13872, "Storm.Source.SBig.TSFixedArray_Ui_Destructor_Unref_00421570", ::Storm::Source::SBig::d2lua_ov_13872, 6, "vp", "TSGrowableArray_Ui"),
-    D2LUA_OV(13873, "Storm.Source.SBig.TSFixedArray_Ui_Destructor_Unref_00421590", ::Storm::Source::SBig::d2lua_ov_13873, 6, "vp", "TSGrowableArray_Ui"),
-    D2LUA_OV(13874, "Storm.Source.SBig.SBIG_BigBuffer_GetDataPtr_Unref_004215b0", ::Storm::Source::SBig::d2lua_ov_13874, 6, "pp", "uint32_t|BigBuffer"),
-    D2LUA_OV(13875, "Storm.Source.SBig.TSBaseArray_Ui_Copy", ::Storm::Source::SBig::d2lua_ov_13875, 6, "vpnp", "TSGrowableArray_Ui|uint32_t"),
-    D2LUA_OV(13876, "Storm.Source.SBig.TSGrowableArray_Uc_Reserve", ::Storm::Source::SBig::d2lua_ov_13876, 6, "vpnn", "TSGrowableArray_Uc"),
-    D2LUA_OV(13877, "Storm.Source.SBig.SBIG_ArrayByteSetCapacity", ::Storm::Source::SBig::d2lua_ov_13877, 6, "vpn", "TSGrowableArray_Uc"),
-    D2LUA_OV(13878, "Storm.Source.SBig.SBIG_ArrayByteAltSetCapacity", ::Storm::Source::SBig::d2lua_ov_13878, 6, "vpn", "TSGrowableArray_Uc"),
-    D2LUA_OV(13879, "Storm.Source.SBig.TSFixedArray_Ui_ReallocData", ::Storm::Source::SBig::d2lua_ov_13879, 6, "vpn", "BigBuffer"),
-    D2LUA_OV(13880, "Storm.Source.SBig.TSFixedArray_UcAlt_ReallocData", ::Storm::Source::SBig::d2lua_ov_13880, 6, "vpn", "TSGrowableArray_Uc"),
-    D2LUA_OV(13881, "Storm.Source.SBig.TSFixedArray_Ui_Destructor_Unref_004217f0", ::Storm::Source::SBig::d2lua_ov_13881, 6, "vp", "TSGrowableArray_Ui"),
-    D2LUA_OV(13882, "Storm.Source.SBig.Unreferenced_00421830", ::Storm::Source::SBig::d2lua_ov_13882, 6, "vp", "void"),
-    D2LUA_OV(13883, "Storm.Source.SBig.Unreferenced_00421840", ::Storm::Source::SBig::d2lua_ov_13883, 6, "vp", "TSGrowableArray_Ui"),
-    D2LUA_OV(13884, "Storm.Source.SBig.Unreferenced_00421860", ::Storm::Source::SBig::d2lua_ov_13884, 6, "pp", "uint32_t|uint32_t"),
-    D2LUA_OV(13885, "Storm.Source.SBig.TSFixedArray_Ui_Assign", ::Storm::Source::SBig::d2lua_ov_13885, 6, "ppp", "void|uint32_t|void"),
-    D2LUA_OV(13886, "Storm.Source.SBig.Unreferenced_004218a0", ::Storm::Source::SBig::d2lua_ov_13886, 6, "pp", "TSGrowableArray_Ui|TSGrowableArray_Ui"),
-    D2LUA_OV(13887, "Storm.Source.SBig.SBIG_ArrayByteAppendData", ::Storm::Source::SBig::d2lua_ov_13887, 6, "npnp", "TSGrowableArray_Uc|uint8_t"),
-    D2LUA_OV(13888, "Storm.Source.SBig.TSGrowableArray_Uc_New", ::Storm::Source::SBig::d2lua_ov_13888, 6, "pp", "uint8_t|TSGrowableArray_Uc"),
-    D2LUA_OV(13889, "Storm.Source.SBig.TSGrowableArray_Uc_SetCount", ::Storm::Source::SBig::d2lua_ov_13889, 6, "vpn", "TSGrowableArray_Uc"),
-    D2LUA_OV(13890, "Storm.Source.SBig.SBIG_ArrayByteAppendByte", ::Storm::Source::SBig::d2lua_ov_13890, 6, "vpp", "uint32_t|uint8_t"),
-    D2LUA_OV(13891, "Storm.Source.SBig.TSBaseArray_Uc_Copy", ::Storm::Source::SBig::d2lua_ov_13891, 6, "vpnp", "TSGrowableArray_Uc|uint8_t"),
-    D2LUA_OV(13892, "Storm.Source.SBig.TSBaseArray_UcAlt_Copy", ::Storm::Source::SBig::d2lua_ov_13892, 6, "vpnp", "TSGrowableArray_Uc|uint8_t"),
-    D2LUA_OV(13893, "Storm.Source.SBig.TSGrowableArray_Ui_Reserve", ::Storm::Source::SBig::d2lua_ov_13893, 6, "vpnn", "uint32_t"),
-    D2LUA_OV(13894, "Storm.Source.SBig.TSGrowableArray_UcAlt_Reserve", ::Storm::Source::SBig::d2lua_ov_13894, 6, "vpnn", "TSGrowableArray_Uc"),
-    D2LUA_OV(13895, "Storm.Source.SBig.TSGrowableArray_Ui_Assign", ::Storm::Source::SBig::d2lua_ov_13895, 6, "ppp", "void|uint32_t|TSGrowableArray_Ui"),
-    D2LUA_OV(13896, "Storm.Source.SBig.BigBuffer_EncodeDataBytes", ::Storm::Source::SBig::d2lua_ov_13896, 6, "vnp", "TSGrowableArray_Uc"),
-    D2LUA_OV(13897, "Storm.Source.SBig.BigBuffer_ToBinaryAppend", ::Storm::Source::SBig::d2lua_ov_13897, 6, "vpp", "TSGrowableArray_Uc|BigBuffer"),
-    D2LUA_OV(13898, "Storm.Source.SBig.SBIG_EnsureCapacity", ::Storm::Source::SBig::d2lua_ov_13898, 6, "vpnn", "BigBuffer"),
-    D2LUA_OV(13899, "Storm.Source.SBig.TSGrowableArray_Ui_SetCount", ::Storm::Source::SBig::d2lua_ov_13899, 6, "vpn", "BigBuffer"),
-    D2LUA_OV(13900, "Storm.Source.SBig.SBIG_AppendBytes", ::Storm::Source::SBig::d2lua_ov_13900, 6, "npnp", "TSGrowableArray_Uc|uint8_t"),
-    D2LUA_OV(13901, "Storm.Source.SBig.SBIG_GrowToIndex", ::Storm::Source::SBig::d2lua_ov_13901, 6, "vpn", "BigBuffer"),
-    D2LUA_OV(13902, "Storm.Source.SBig.SBIG_GetPtrAtOffset", ::Storm::Source::SBig::d2lua_ov_13902, 6, "ppn", "uint32_t|BigBuffer"),
-    D2LUA_OV(13903, "Storm.Source.SBig.SBIG_TrimToOffset", ::Storm::Source::SBig::d2lua_ov_13903, 6, "vp", "BigBuffer"),
-    D2LUA_OV(13904, "Storm.Source.SBig.SBIG_GrowToIndexNoZero", ::Storm::Source::SBig::d2lua_ov_13904, 6, "vpn", "BigBuffer"),
-    D2LUA_OV(13905, "Storm.Source.SBig.SBIG_SetOffset", ::Storm::Source::SBig::d2lua_ov_13905, 6, "vpn", "BigBuffer"),
-    D2LUA_OV(13906, "Storm.Source.SBig.SBIG_TrimLeadingZeros", ::Storm::Source::SBig::d2lua_ov_13906, 6, "vp", "BigBuffer"),
-    D2LUA_OV(13907, "Storm.Source.SBig.SBIG_CopyAssign", ::Storm::Source::SBig::d2lua_ov_13907, 6, "ppp", "void|uint32_t|BigBuffer"),
-    D2LUA_OV(13908, "Storm.Source.SBig.BigBuffer_Add_Ui", ::Storm::Source::SBig::d2lua_ov_13908, 6, "vppn", "BigBuffer|BigBuffer"),
-    D2LUA_OV(13909, "Storm.Source.SBig.BigBuffer_Add", ::Storm::Source::SBig::d2lua_ov_13909, 6, "vppp", "BigBuffer|BigBuffer|BigBuffer"),
-    D2LUA_OV(13910, "Storm.Source.SBig.BigBuffer_And", ::Storm::Source::SBig::d2lua_ov_13910, 6, "vppp", "BigBuffer|BigBuffer|BigBuffer"),
-    D2LUA_OV(13911, "Storm.Source.SBig.BigBuffer_Compare_Ui", ::Storm::Source::SBig::d2lua_ov_13911, 6, "nnp", "BigBuffer"),
-    D2LUA_OV(13912, "Storm.Source.SBig.BigBuffer_Div_Ux", ::Storm::Source::SBig::d2lua_ov_13912, 6, "vppnp", "uint32_t|BigBuffer|BigBuffer"),
-    D2LUA_OV(13913, "Storm.Source.SBig.BigBuffer_IsOdd", ::Storm::Source::SBig::d2lua_ov_13913, 6, "np", "BigBuffer"),
-    D2LUA_OV(13914, "Storm.Source.SBig.BigBuffer_IsOne", ::Storm::Source::SBig::d2lua_ov_13914, 6, "np", "BigBuffer"),
-    D2LUA_OV(13915, "Storm.Source.SBig.BigBuffer_IsZero", ::Storm::Source::SBig::d2lua_ov_13915, 6, "np", "BigBuffer"),
-    D2LUA_OV(13916, "Storm.Source.SBig.BigBuffer_Mul_Ux", ::Storm::Source::SBig::d2lua_ov_13916, 6, "vppn", "BigBuffer|BigBuffer"),
-    D2LUA_OV(13917, "Storm.Source.SBig.BigBuffer_Not", ::Storm::Source::SBig::d2lua_ov_13917, 6, "vpp", "BigBuffer|BigBuffer"),
-    D2LUA_OV(13918, "Storm.Source.SBig.BigBuffer_Or", ::Storm::Source::SBig::d2lua_ov_13918, 6, "vppp", "BigBuffer|BigBuffer|BigBuffer"),
-    D2LUA_OV(13919, "Storm.Source.SBig.BigBuffer_Set2Exp", ::Storm::Source::SBig::d2lua_ov_13919, 6, "vnp", "BigBuffer"),
-    D2LUA_OV(13920, "Storm.Source.SBig.BigBuffer_SetOne", ::Storm::Source::SBig::d2lua_ov_13920, 6, "vp", "BigBuffer"),
-    D2LUA_OV(13921, "Storm.Source.SBig.BigBuffer_SetZero", ::Storm::Source::SBig::d2lua_ov_13921, 6, "vp", "BigBuffer"),
-    D2LUA_OV(13922, "Storm.Source.SBig.BigBuffer_Shl", ::Storm::Source::SBig::d2lua_ov_13922, 6, "vppn", "BigBuffer|BigBuffer"),
-    D2LUA_OV(13923, "Storm.Source.SBig.BigBuffer_Shr", ::Storm::Source::SBig::d2lua_ov_13923, 6, "vppn", "BigBuffer|BigBuffer"),
-    D2LUA_OV(13924, "Storm.Source.SBig.BigBuffer_Sub_Ui", ::Storm::Source::SBig::d2lua_ov_13924, 6, "vppn", "BigBuffer|BigBuffer"),
-    D2LUA_OV(13925, "Storm.Source.SBig.BigBuffer_Sub", ::Storm::Source::SBig::d2lua_ov_13925, 6, "vppp", "BigBuffer|BigBuffer|BigBuffer"),
-    D2LUA_OV(13926, "Storm.Source.SBig.BigBuffer_Xor", ::Storm::Source::SBig::d2lua_ov_13926, 6, "vppp", "BigBuffer|BigBuffer|BigBuffer"),
-    D2LUA_OV(13927, "Storm.Source.SBig.BigBuffer_FromBinary", ::Storm::Source::SBig::d2lua_ov_13927, 6, "vpnp", "void|BigBuffer"),
-    D2LUA_OV(13928, "Storm.Source.SBig.BigBuffer_FromStr", ::Storm::Source::SBig::d2lua_ov_13928, 6, "vpp", "BigBuffer|char"),
-    D2LUA_OV(13929, "Storm.Source.SBig.BigBuffer_FromStream", ::Storm::Source::SBig::d2lua_ov_13929, 6, "vppnp", "BigBuffer|int|uint8_t"),
-    D2LUA_OV(13930, "Storm.Source.SBig.BigBuffer_FromUnsigned", ::Storm::Source::SBig::d2lua_ov_13930, 6, "vnp", "BigBuffer"),
-    D2LUA_OV(13931, "Storm.Source.SBig.BigBuffer_ToBinary", ::Storm::Source::SBig::d2lua_ov_13931, 6, "vpp", "BigBuffer|TSGrowableArray_Uc"),
-    D2LUA_OV(13932, "Storm.Source.SBig.BigBuffer_ToStr", ::Storm::Source::SBig::d2lua_ov_13932, 6, "vppp", "BigStack|BigBuffer|TSGrowableArray_Uc"),
-    D2LUA_OV(13933, "Storm.Source.SBig.BigBuffer_ToStream", ::Storm::Source::SBig::d2lua_ov_13933, 6, "vpp", "TSGrowableArray_Uc|BigBuffer"),
-    D2LUA_OV(13934, "Storm.Source.SBig.SBigAdd", ::Storm::Source::SBig::d2lua_ov_13934, 6, "vppp", "BigData|BigData|BigData"),
-    D2LUA_OV(13935, "Storm.Source.SBig.SBigAnd", ::Storm::Source::SBig::d2lua_ov_13935, 6, "vppp", "BigData|BigData|BigData"),
-    D2LUA_OV(13936, "Storm.Source.SBig.SBigCopy", ::Storm::Source::SBig::d2lua_ov_13936, 6, "vpp", "BigData|BigData"),
-    D2LUA_OV(13937, "Storm.Source.SBig.SBigDec", ::Storm::Source::SBig::d2lua_ov_13937, 6, "vpp", "BigData|BigData"),
-    D2LUA_OV(13938, "Storm.Source.SBig.SBIG_Destructor", ::Storm::Source::SBig::d2lua_ov_13938, 6, "ppn", "void|BigData"),
-    D2LUA_OV(13939, "Storm.Source.SBig.SBigFromBinary", ::Storm::Source::SBig::d2lua_ov_13939, 6, "vppn", "BigData|void"),
-    D2LUA_OV(13940, "Storm.Source.SBig.SBigFromStr", ::Storm::Source::SBig::d2lua_ov_13940, 6, "vpp", "BigData|char"),
-    D2LUA_OV(13941, "Storm.Source.SBig.SBigFromStream", ::Storm::Source::SBig::d2lua_ov_13941, 6, "vppnp", "BigData|uint8_t|int"),
-    D2LUA_OV(13942, "Storm.Source.SBig.SBigFromUnsigned", ::Storm::Source::SBig::d2lua_ov_13942, 6, "vpn", "BigData"),
-    D2LUA_OV(13943, "Storm.Source.SBig.SBigInc", ::Storm::Source::SBig::d2lua_ov_13943, 6, "vpp", "BigData|BigData"),
-    D2LUA_OV(13944, "Storm.Source.SBig.SBigIsOdd", ::Storm::Source::SBig::d2lua_ov_13944, 6, "np", "BigData"),
-    D2LUA_OV(13945, "Storm.Source.SBig.SBigIsOne", ::Storm::Source::SBig::d2lua_ov_13945, 6, "np", "BigData"),
-    D2LUA_OV(13946, "Storm.Source.SBig.SBigIsZero", ::Storm::Source::SBig::d2lua_ov_13946, 6, "np", "BigData"),
-    D2LUA_OV(13947, "Storm.Source.SBig.SBigNew", ::Storm::Source::SBig::d2lua_ov_13947, 6, "vp", "BigData"),
-    D2LUA_OV(13948, "Storm.Source.SBig.SBigNot", ::Storm::Source::SBig::d2lua_ov_13948, 6, "vpp", "BigData|BigData"),
-    D2LUA_OV(13949, "Storm.Source.SBig.SBigOr", ::Storm::Source::SBig::d2lua_ov_13949, 6, "vppp", "BigData|BigData|BigData"),
-    D2LUA_OV(13950, "Storm.Source.SBig.SBigSet2Exp", ::Storm::Source::SBig::d2lua_ov_13950, 6, "vpn", "BigData"),
-    D2LUA_OV(13951, "Storm.Source.SBig.SBigSetOne", ::Storm::Source::SBig::d2lua_ov_13951, 6, "vp", "BigData"),
-    D2LUA_OV(13952, "Storm.Source.SBig.SBigSetZero", ::Storm::Source::SBig::d2lua_ov_13952, 6, "vp", "BigData"),
-    D2LUA_OV(13953, "Storm.Source.SBig.SBigShl", ::Storm::Source::SBig::d2lua_ov_13953, 6, "vppn", "BigData|BigData"),
-    D2LUA_OV(13954, "Storm.Source.SBig.SBigShr", ::Storm::Source::SBig::d2lua_ov_13954, 6, "vppn", "BigData|BigData"),
-    D2LUA_OV(13955, "Storm.Source.SBig.SBigSub", ::Storm::Source::SBig::d2lua_ov_13955, 6, "vppp", "BigData|BigData|BigData"),
-    D2LUA_OV(13956, "Storm.Source.SBig.SBigToBinaryArray", ::Storm::Source::SBig::d2lua_ov_13956, 6, "vppn", "BigData|void"),
-    D2LUA_OV(13957, "Storm.Source.SBig.SBigToBinaryBuffer", ::Storm::Source::SBig::d2lua_ov_13957, 6, "vppnp", "BigData|void|uint32_t"),
-    D2LUA_OV(13958, "Storm.Source.SBig.SBigToBinaryPtr", ::Storm::Source::SBig::d2lua_ov_13958, 6, "vppp", "BigData|uint8_t|uint32_t"),
-    D2LUA_OV(13959, "Storm.Source.SBig.SBigToStrArray", ::Storm::Source::SBig::d2lua_ov_13959, 6, "vppn", "BigData|void"),
-    D2LUA_OV(13960, "Storm.Source.SBig.SBigToStrBuffer", ::Storm::Source::SBig::d2lua_ov_13960, 6, "vppn", "BigData|char"),
-    D2LUA_OV(13961, "Storm.Source.SBig.SBigToStrPtr", ::Storm::Source::SBig::d2lua_ov_13961, 6, "vpp", "BigData|uint8_t"),
-    D2LUA_OV(13962, "Storm.Source.SBig.SBigToStreamArray", ::Storm::Source::SBig::d2lua_ov_13962, 6, "vppn", "BigData|void"),
-    D2LUA_OV(13963, "Storm.Source.SBig.SBigToStreamBuffer", ::Storm::Source::SBig::d2lua_ov_13963, 6, "vppnp", "BigData|void|size_t"),
-    D2LUA_OV(13964, "Storm.Source.SBig.SBigToStreamPtr", ::Storm::Source::SBig::d2lua_ov_13964, 6, "vppp", "BigData|uint8_t|uint32_t"),
-    D2LUA_OV(13965, "Storm.Source.SBig.SBigXor", ::Storm::Source::SBig::d2lua_ov_13965, 6, "vppp", "BigData|BigData|BigData"),
-    D2LUA_OV(13966, "Storm.Source.SBig.SBIG_CopyBigNumToTemp", ::Storm::Source::SBig::d2lua_ov_13966, 6, "vppp", "BigStack|BigBuffer|BigBuffer"),
-    D2LUA_OV(13967, "Storm.Source.SBig.BigBuffer_Div", ::Storm::Source::SBig::d2lua_ov_13967, 6, "vppppp", "BigBuffer|BigBuffer|BigBuffer|BigStack|BigBuffer"),
-    D2LUA_OV(13968, "Storm.Source.SBig.BigBuffer_Gcd", ::Storm::Source::SBig::d2lua_ov_13968, 6, "vpppp", "BigBuffer|BigStack|BigBuffer|BigBuffer"),
-    D2LUA_OV(13969, "Storm.Source.SBig.BigBuffer_Mul", ::Storm::Source::SBig::d2lua_ov_13969, 6, "vpppp", "BigBuffer|BigBuffer|BigBuffer|BigStack"),
-    D2LUA_OV(13970, "Storm.Source.SBig.BigBuffer_MulMod", ::Storm::Source::SBig::d2lua_ov_13970, 6, "vppppp", "BigBuffer|BigBuffer|BigBuffer|BigBuffer|BigStack"),
-    D2LUA_OV(13971, "Storm.Source.SBig.BigBuffer_Pow", ::Storm::Source::SBig::d2lua_ov_13971, 6, "vppnp", "BigBuffer|BigBuffer|BigStack"),
-    D2LUA_OV(13972, "Storm.Source.SBig.BigBuffer_Rand", ::Storm::Source::SBig::d2lua_ov_13972, 6, "vpppp", "BigBuffer|BigBuffer|BigBuffer|BigStack"),
-    D2LUA_OV(13973, "Storm.Source.SBig.BigBuffer_Square", ::Storm::Source::SBig::d2lua_ov_13973, 6, "vppp", "BigBuffer|BigBuffer|BigStack"),
-    D2LUA_OV(13974, "Storm.Source.SBig.SBigDel", ::Storm::Source::SBig::d2lua_ov_13974, 6, "vp", "BigData"),
-    D2LUA_OV(13975, "Storm.Source.SBig.SBigDiv", ::Storm::Source::SBig::d2lua_ov_13975, 6, "vppp", "BigData|BigData|BigData"),
-    D2LUA_OV(13976, "Storm.Source.SBig.SBigGcd", ::Storm::Source::SBig::d2lua_ov_13976, 6, "vppp", "BigData|BigData|BigData"),
-    D2LUA_OV(13977, "Storm.Source.SBig.SBigMod", ::Storm::Source::SBig::d2lua_ov_13977, 6, "vppp", "BigData|BigData|BigData"),
-    D2LUA_OV(13978, "Storm.Source.SBig.SBigMul", ::Storm::Source::SBig::d2lua_ov_13978, 6, "vppp", "BigData|BigData|BigData"),
-    D2LUA_OV(13979, "Storm.Source.SBig.SBigMulMod", ::Storm::Source::SBig::d2lua_ov_13979, 6, "vpppp", "BigData|BigData|BigData|BigData"),
-    D2LUA_OV(13980, "Storm.Source.SBig.SBigPow", ::Storm::Source::SBig::d2lua_ov_13980, 6, "vppn", "BigData|BigData"),
-    D2LUA_OV(13981, "Storm.Source.SBig.SBigRand", ::Storm::Source::SBig::d2lua_ov_13981, 6, "vppp", "BigData|BigData|BigData"),
-    D2LUA_OV(13982, "Storm.Source.SBig.SBigSquare", ::Storm::Source::SBig::d2lua_ov_13982, 6, "vpp", "BigData|BigData"),
-    D2LUA_OV(13983, "Storm.Source.SBig.BigBuffer_InvMod", ::Storm::Source::SBig::d2lua_ov_13983, 6, "vpppp", "BigBuffer|BigBuffer|BigStack|BigBuffer"),
-    D2LUA_OV(13984, "Storm.Source.SBig.BigBuffer_PowMod", ::Storm::Source::SBig::d2lua_ov_13984, 6, "vppppp", "BigBuffer|BigBuffer|BigBuffer|BigBuffer|BigStack"),
-    D2LUA_OV(13985, "Storm.Source.SBig.SBigInvMod", ::Storm::Source::SBig::d2lua_ov_13985, 6, "vppp", "BigData|BigData|BigData"),
-    D2LUA_OV(13986, "Storm.Source.SBig.SBigPowMod", ::Storm::Source::SBig::d2lua_ov_13986, 6, "vpppp", "BigData|BigData|BigData|BigData"),
-    D2LUA_OV(13987, "Storm.Source.SBig.BigBuffer_IsPrime", ::Storm::Source::SBig::d2lua_ov_13987, 6, "npp", "BigBuffer|BigStack"),
-    D2LUA_OV(13988, "Storm.Source.SBig.SBigIsPrime", ::Storm::Source::SBig::d2lua_ov_13988, 6, "np", "BigData"),
-    D2LUA_OV(13989, "Storm.Source.SBig.BigBuffer_FindPrime", ::Storm::Source::SBig::d2lua_ov_13989, 6, "vnpppp", "BigBuffer|BigBuffer|BigStack|BigBuffer"),
-    D2LUA_OV(13990, "Storm.Source.SBig.SBigFindPrime", ::Storm::Source::SBig::d2lua_ov_13990, 6, "vpnpp", "BigData|BigData|BigData"),
-    D2LUA_OV(13991, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0044df10", ::Storm::Source::SBig::d2lua_ov_13991, 6, "pp", "BigBuffer|BigBuffer"),
-    D2LUA_OV(13992, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_00450870", ::Storm::Source::SBig::d2lua_ov_13992, 6, "pp", "BigBuffer|BigBuffer"),
-    D2LUA_OV(13993, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0047f930", ::Storm::Source::SBig::d2lua_ov_13993, 6, "pp", "BigBuffer|BigBuffer"),
-    D2LUA_OV(13994, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0051d2c0", ::Storm::Source::SBig::d2lua_ov_13994, 6, "pp", "BigBuffer|BigBuffer"),
-    D2LUA_OV(13995, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_00601e00", ::Storm::Source::SBig::d2lua_ov_13995, 6, "pp", "BigBuffer|BigBuffer"),
-    D2LUA_OV(13996, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_00603f40", ::Storm::Source::SBig::d2lua_ov_13996, 6, "pp", "BigBuffer|BigBuffer"),
-    D2LUA_OV(13997, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0060e200", ::Storm::Source::SBig::d2lua_ov_13997, 6, "pp", "BigBuffer|BigBuffer"),
-    D2LUA_OV(13998, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0060e220", ::Storm::Source::SBig::d2lua_ov_13998, 6, "pp", "BigBuffer|BigBuffer"),
-    D2LUA_OV_REFUSED(14697, "Storm.BigBuffer.Constructor", nullptr, 6, "vp", 9),
-    D2LUA_OV_REFUSED(14698, "Storm.BigBuffer.Destructor", nullptr, 6, "vp", 9),
+    D2LUA_OV(13841, "Storm.Source.SBig.SBIG_Accumulator_AddWithCarry", ::Storm::Source::SBig::d2lua_ov_13841, 6, "nnp", "uint64_t"),
+    D2LUA_OV(13842, "Storm.Source.SBig.SBIG_Accumulator_MulAndAdd", ::Storm::Source::SBig::d2lua_ov_13842, 6, "vpn", "uint32_t"),
+    D2LUA_OV(13843, "Storm.Source.SBig.SBIG_Accumulator_ComputeOffset", ::Storm::Source::SBig::d2lua_ov_13843, 6, "nnn", ""),
+    D2LUA_OV(13844, "Storm.Source.SBig.BigBuffer_DecodeDataBytes", ::Storm::Source::SBig::d2lua_ov_13844, 6, "vnppp", "uint32_t|uint32_t|uint8_t"),
+    D2LUA_OV(13845, "Storm.Source.SBig.TSBaseArray_Ui_Subscript", ::Storm::Source::SBig::d2lua_ov_13845, 6, "ppn", "uint32_t|TSGrowableArray_Ui"),
+    D2LUA_OV(13846, "Storm.Source.SBig.TSBaseArray_Ui_Top", ::Storm::Source::SBig::d2lua_ov_13846, 6, "pp", "uint32_t|BigBuffer"),
+    D2LUA_OV(13847, "Storm.Source.SBig.TSBaseArray_Uc_Subscript", ::Storm::Source::SBig::d2lua_ov_13847, 6, "ppn", "uint8_t|TSGrowableArray_Uc"),
+    D2LUA_OV(13848, "Storm.Source.SBig.SBIG_BigBuffer_GetDataPtr", ::Storm::Source::SBig::d2lua_ov_13848, 6, "pp", "uint32_t|BigBuffer"),
+    D2LUA_OV(13849, "Storm.Source.SBig.TSBaseArray_Uc_Constructor", ::Storm::Source::SBig::d2lua_ov_13849, 6, "pp", "BigBuffer|BigBuffer"),
+    D2LUA_OV(13850, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor", ::Storm::Source::SBig::d2lua_ov_13850, 6, "pp", "BigBuffer|BigBuffer"),
+    D2LUA_OV(13851, "Storm.Source.SBig.Unreferenced_00421050", ::Storm::Source::SBig::d2lua_ov_13851, 6, "vpp", "uint8_t|uint8_t"),
+    D2LUA_OV(13852, "Storm.Source.SBig.Unreferenced_00421090", ::Storm::Source::SBig::d2lua_ov_13852, 6, "vpp", "uint8_t|uint8_t"),
+    D2LUA_OV(13853, "Storm.Source.SBig.SBIG_ExtractLowPartSigned", ::Storm::Source::SBig::d2lua_ov_13853, 6, "np", "uint64_t"),
+    D2LUA_OV(13854, "Storm.Source.SBig.TSGrowableArray_Ui_RoundToChunk", ::Storm::Source::SBig::d2lua_ov_13854, 6, "nnn", ""),
+    D2LUA_OV(13855, "Storm.Source.SBig.SBIG_DynArray_Resize", ::Storm::Source::SBig::d2lua_ov_13855, 6, "vpn", "TSGrowableArray_Ui"),
+    D2LUA_OV(13856, "Storm.Source.SBig.SBIG_BigBuffer_GetDataPtr_Unref_00421150", ::Storm::Source::SBig::d2lua_ov_13856, 6, "pp", "uint32_t|BigBuffer"),
+    D2LUA_OV(13857, "Storm.Source.SBig.TSGrowableArray_Uc_CalcChunkSize", ::Storm::Source::SBig::d2lua_ov_13857, 6, "npn", "BigBuffer"),
+    D2LUA_OV(13858, "Storm.Source.SBig.TSGrowableArray_Uc_RoundToChunk", ::Storm::Source::SBig::d2lua_ov_13858, 6, "nnn", ""),
+    D2LUA_OV(13859, "Storm.Source.SBig.TSFixedArray_Uc_ReallocData", ::Storm::Source::SBig::d2lua_ov_13859, 6, "vpn", "TSGrowableArray_Uc"),
+    D2LUA_OV(13860, "Storm.Source.SBig.TSGrowableArray_UcAlt_CalcChunkSize", ::Storm::Source::SBig::d2lua_ov_13860, 6, "npn", "BigBuffer"),
+    D2LUA_OV(13861, "Storm.Source.SBig.TSGrowableArray_UcAlt_RoundToChunk", ::Storm::Source::SBig::d2lua_ov_13861, 6, "nnn", ""),
+    D2LUA_OV(13862, "Storm.Source.SBig.Unreferenced_004212a0", ::Storm::Source::SBig::d2lua_ov_13862, 6, "vpp", "uint32_t|uint32_t"),
+    D2LUA_OV(13863, "Storm.Source.SBig.Unreferenced_004212c0", ::Storm::Source::SBig::d2lua_ov_13863, 6, "vpp", "uint8_t|uint8_t"),
+    D2LUA_OV(13864, "Storm.Source.SBig.SBIG_BigBuffer_GetWord", ::Storm::Source::SBig::d2lua_ov_13864, 6, "npn", "BigBuffer"),
+    D2LUA_OV(13865, "Storm.Source.SBig.BigBuffer_Compare", ::Storm::Source::SBig::d2lua_ov_13865, 6, "npp", "BigBuffer|BigBuffer"),
+    D2LUA_OV(13866, "Storm.Source.SBig.SBIG_BigBuffer_FindHighestBit", ::Storm::Source::SBig::d2lua_ov_13866, 6, "np", "BigBuffer"),
+    D2LUA_OV(13867, "Storm.Source.SBig.SBIG_BigBuffer_IsLowestBitClear", ::Storm::Source::SBig::d2lua_ov_13867, 6, "np", "BigBuffer"),
+    D2LUA_OV(13868, "Storm.Source.SBig.SBIG_BigBuffer_FindLowestBit", ::Storm::Source::SBig::d2lua_ov_13868, 6, "np", "BigBuffer"),
+    D2LUA_OV(13869, "Storm.Source.SBig.SBIG_BigBuffer_GetFirstWord", ::Storm::Source::SBig::d2lua_ov_13869, 6, "vpp", "uint32_t|BigBuffer"),
+    D2LUA_OV(13870, "Storm.Source.SBig.SBIG_CompareBigBuffers_ForSha1", ::Storm::Source::SBig::d2lua_ov_13870, 6, "npp", "BigData|BigData"),
+    D2LUA_OV(13871, "Storm.Source.SBig.SBIG_BigBuffer_IsLowestBitClearWrapper", ::Storm::Source::SBig::d2lua_ov_13871, 6, "nnp", "BigBuffer"),
+    D2LUA_OV(13872, "Storm.Source.SBig.SBIG_ArrayDwordReadAtCursor", ::Storm::Source::SBig::d2lua_ov_13872, 6, "vnpp", "BigBuffer|uint32_t"),
+    D2LUA_OV(13873, "Storm.Source.SBig.TSFixedArray_Ui_Destructor_Unref_00421570", ::Storm::Source::SBig::d2lua_ov_13873, 6, "vp", "TSGrowableArray_Ui"),
+    D2LUA_OV(13874, "Storm.Source.SBig.TSFixedArray_Ui_Destructor_Unref_00421590", ::Storm::Source::SBig::d2lua_ov_13874, 6, "vp", "TSGrowableArray_Ui"),
+    D2LUA_OV(13875, "Storm.Source.SBig.SBIG_BigBuffer_GetDataPtr_Unref_004215b0", ::Storm::Source::SBig::d2lua_ov_13875, 6, "pp", "uint32_t|BigBuffer"),
+    D2LUA_OV(13876, "Storm.Source.SBig.TSBaseArray_Ui_Copy", ::Storm::Source::SBig::d2lua_ov_13876, 6, "vpnp", "TSGrowableArray_Ui|uint32_t"),
+    D2LUA_OV(13877, "Storm.Source.SBig.TSGrowableArray_Uc_Reserve", ::Storm::Source::SBig::d2lua_ov_13877, 6, "vpnn", "TSGrowableArray_Uc"),
+    D2LUA_OV(13878, "Storm.Source.SBig.SBIG_ArrayByteSetCapacity", ::Storm::Source::SBig::d2lua_ov_13878, 6, "vpn", "TSGrowableArray_Uc"),
+    D2LUA_OV(13879, "Storm.Source.SBig.SBIG_ArrayByteAltSetCapacity", ::Storm::Source::SBig::d2lua_ov_13879, 6, "vpn", "TSGrowableArray_Uc"),
+    D2LUA_OV(13880, "Storm.Source.SBig.TSFixedArray_Ui_ReallocData", ::Storm::Source::SBig::d2lua_ov_13880, 6, "vpn", "BigBuffer"),
+    D2LUA_OV(13881, "Storm.Source.SBig.TSFixedArray_UcAlt_ReallocData", ::Storm::Source::SBig::d2lua_ov_13881, 6, "vpn", "TSGrowableArray_Uc"),
+    D2LUA_OV(13882, "Storm.Source.SBig.TSFixedArray_Ui_Destructor_Unref_004217f0", ::Storm::Source::SBig::d2lua_ov_13882, 6, "vp", "TSGrowableArray_Ui"),
+    D2LUA_OV(13883, "Storm.Source.SBig.Unreferenced_00421830", ::Storm::Source::SBig::d2lua_ov_13883, 6, "vp", "void"),
+    D2LUA_OV(13884, "Storm.Source.SBig.Unreferenced_00421840", ::Storm::Source::SBig::d2lua_ov_13884, 6, "vp", "TSGrowableArray_Ui"),
+    D2LUA_OV(13885, "Storm.Source.SBig.Unreferenced_00421860", ::Storm::Source::SBig::d2lua_ov_13885, 6, "pp", "uint32_t|uint32_t"),
+    D2LUA_OV(13886, "Storm.Source.SBig.TSFixedArray_Ui_Assign", ::Storm::Source::SBig::d2lua_ov_13886, 6, "ppp", "void|uint32_t|void"),
+    D2LUA_OV(13887, "Storm.Source.SBig.Unreferenced_004218a0", ::Storm::Source::SBig::d2lua_ov_13887, 6, "pp", "TSGrowableArray_Ui|TSGrowableArray_Ui"),
+    D2LUA_OV(13888, "Storm.Source.SBig.SBIG_ArrayByteAppendData", ::Storm::Source::SBig::d2lua_ov_13888, 6, "npnp", "TSGrowableArray_Uc|uint8_t"),
+    D2LUA_OV(13889, "Storm.Source.SBig.TSGrowableArray_Uc_New", ::Storm::Source::SBig::d2lua_ov_13889, 6, "pp", "uint8_t|TSGrowableArray_Uc"),
+    D2LUA_OV(13890, "Storm.Source.SBig.TSGrowableArray_Uc_SetCount", ::Storm::Source::SBig::d2lua_ov_13890, 6, "vpn", "TSGrowableArray_Uc"),
+    D2LUA_OV(13891, "Storm.Source.SBig.SBIG_ArrayByteAppendByte", ::Storm::Source::SBig::d2lua_ov_13891, 6, "vpp", "uint32_t|uint8_t"),
+    D2LUA_OV(13892, "Storm.Source.SBig.TSBaseArray_Uc_Copy", ::Storm::Source::SBig::d2lua_ov_13892, 6, "vpnp", "TSGrowableArray_Uc|uint8_t"),
+    D2LUA_OV(13893, "Storm.Source.SBig.TSBaseArray_UcAlt_Copy", ::Storm::Source::SBig::d2lua_ov_13893, 6, "vpnp", "TSGrowableArray_Uc|uint8_t"),
+    D2LUA_OV(13894, "Storm.Source.SBig.TSGrowableArray_Ui_Reserve", ::Storm::Source::SBig::d2lua_ov_13894, 6, "vpnn", "uint32_t"),
+    D2LUA_OV(13895, "Storm.Source.SBig.TSGrowableArray_UcAlt_Reserve", ::Storm::Source::SBig::d2lua_ov_13895, 6, "vpnn", "TSGrowableArray_Uc"),
+    D2LUA_OV(13896, "Storm.Source.SBig.TSGrowableArray_Ui_Assign", ::Storm::Source::SBig::d2lua_ov_13896, 6, "ppp", "void|uint32_t|TSGrowableArray_Ui"),
+    D2LUA_OV(13897, "Storm.Source.SBig.BigBuffer_EncodeDataBytes", ::Storm::Source::SBig::d2lua_ov_13897, 6, "vnp", "TSGrowableArray_Uc"),
+    D2LUA_OV(13898, "Storm.Source.SBig.BigBuffer_ToBinaryAppend", ::Storm::Source::SBig::d2lua_ov_13898, 6, "vpp", "TSGrowableArray_Uc|BigBuffer"),
+    D2LUA_OV(13899, "Storm.Source.SBig.SBIG_EnsureCapacity", ::Storm::Source::SBig::d2lua_ov_13899, 6, "vpnn", "BigBuffer"),
+    D2LUA_OV(13900, "Storm.Source.SBig.TSGrowableArray_Ui_SetCount", ::Storm::Source::SBig::d2lua_ov_13900, 6, "vpn", "BigBuffer"),
+    D2LUA_OV(13901, "Storm.Source.SBig.SBIG_AppendBytes", ::Storm::Source::SBig::d2lua_ov_13901, 6, "npnp", "TSGrowableArray_Uc|uint8_t"),
+    D2LUA_OV(13902, "Storm.Source.SBig.SBIG_GrowToIndex", ::Storm::Source::SBig::d2lua_ov_13902, 6, "vpn", "BigBuffer"),
+    D2LUA_OV(13903, "Storm.Source.SBig.SBIG_GetPtrAtOffset", ::Storm::Source::SBig::d2lua_ov_13903, 6, "ppn", "uint32_t|BigBuffer"),
+    D2LUA_OV(13904, "Storm.Source.SBig.SBIG_TrimToOffset", ::Storm::Source::SBig::d2lua_ov_13904, 6, "vp", "BigBuffer"),
+    D2LUA_OV(13905, "Storm.Source.SBig.SBIG_GrowToIndexNoZero", ::Storm::Source::SBig::d2lua_ov_13905, 6, "vpn", "BigBuffer"),
+    D2LUA_OV(13906, "Storm.Source.SBig.SBIG_SetOffset", ::Storm::Source::SBig::d2lua_ov_13906, 6, "vpn", "BigBuffer"),
+    D2LUA_OV(13907, "Storm.Source.SBig.SBIG_TrimLeadingZeros", ::Storm::Source::SBig::d2lua_ov_13907, 6, "vp", "BigBuffer"),
+    D2LUA_OV(13908, "Storm.Source.SBig.SBIG_CopyAssign", ::Storm::Source::SBig::d2lua_ov_13908, 6, "ppp", "void|uint32_t|BigBuffer"),
+    D2LUA_OV(13909, "Storm.Source.SBig.BigBuffer_Add_Ui", ::Storm::Source::SBig::d2lua_ov_13909, 6, "vppn", "BigBuffer|BigBuffer"),
+    D2LUA_OV(13910, "Storm.Source.SBig.BigBuffer_Add", ::Storm::Source::SBig::d2lua_ov_13910, 6, "vppp", "BigBuffer|BigBuffer|BigBuffer"),
+    D2LUA_OV(13911, "Storm.Source.SBig.BigBuffer_And", ::Storm::Source::SBig::d2lua_ov_13911, 6, "vppp", "BigBuffer|BigBuffer|BigBuffer"),
+    D2LUA_OV(13912, "Storm.Source.SBig.BigBuffer_Compare_Ui", ::Storm::Source::SBig::d2lua_ov_13912, 6, "nnp", "BigBuffer"),
+    D2LUA_OV(13913, "Storm.Source.SBig.BigBuffer_Div_Ux", ::Storm::Source::SBig::d2lua_ov_13913, 6, "vppnp", "uint32_t|BigBuffer|BigBuffer"),
+    D2LUA_OV(13914, "Storm.Source.SBig.BigBuffer_IsOdd", ::Storm::Source::SBig::d2lua_ov_13914, 6, "np", "BigBuffer"),
+    D2LUA_OV(13915, "Storm.Source.SBig.BigBuffer_IsOne", ::Storm::Source::SBig::d2lua_ov_13915, 6, "np", "BigBuffer"),
+    D2LUA_OV(13916, "Storm.Source.SBig.BigBuffer_IsZero", ::Storm::Source::SBig::d2lua_ov_13916, 6, "np", "BigBuffer"),
+    D2LUA_OV(13917, "Storm.Source.SBig.BigBuffer_Mul_Ux", ::Storm::Source::SBig::d2lua_ov_13917, 6, "vppn", "BigBuffer|BigBuffer"),
+    D2LUA_OV(13918, "Storm.Source.SBig.BigBuffer_Not", ::Storm::Source::SBig::d2lua_ov_13918, 6, "vpp", "BigBuffer|BigBuffer"),
+    D2LUA_OV(13919, "Storm.Source.SBig.BigBuffer_Or", ::Storm::Source::SBig::d2lua_ov_13919, 6, "vppp", "BigBuffer|BigBuffer|BigBuffer"),
+    D2LUA_OV(13920, "Storm.Source.SBig.BigBuffer_Set2Exp", ::Storm::Source::SBig::d2lua_ov_13920, 6, "vnp", "BigBuffer"),
+    D2LUA_OV(13921, "Storm.Source.SBig.BigBuffer_SetOne", ::Storm::Source::SBig::d2lua_ov_13921, 6, "vp", "BigBuffer"),
+    D2LUA_OV(13922, "Storm.Source.SBig.BigBuffer_SetZero", ::Storm::Source::SBig::d2lua_ov_13922, 6, "vp", "BigBuffer"),
+    D2LUA_OV(13923, "Storm.Source.SBig.BigBuffer_Shl", ::Storm::Source::SBig::d2lua_ov_13923, 6, "vppn", "BigBuffer|BigBuffer"),
+    D2LUA_OV(13924, "Storm.Source.SBig.BigBuffer_Shr", ::Storm::Source::SBig::d2lua_ov_13924, 6, "vppn", "BigBuffer|BigBuffer"),
+    D2LUA_OV(13925, "Storm.Source.SBig.BigBuffer_Sub_Ui", ::Storm::Source::SBig::d2lua_ov_13925, 6, "vppn", "BigBuffer|BigBuffer"),
+    D2LUA_OV(13926, "Storm.Source.SBig.BigBuffer_Sub", ::Storm::Source::SBig::d2lua_ov_13926, 6, "vppp", "BigBuffer|BigBuffer|BigBuffer"),
+    D2LUA_OV(13927, "Storm.Source.SBig.BigBuffer_Xor", ::Storm::Source::SBig::d2lua_ov_13927, 6, "vppp", "BigBuffer|BigBuffer|BigBuffer"),
+    D2LUA_OV(13928, "Storm.Source.SBig.BigBuffer_FromBinary", ::Storm::Source::SBig::d2lua_ov_13928, 6, "vpnp", "void|BigBuffer"),
+    D2LUA_OV(13929, "Storm.Source.SBig.BigBuffer_FromStr", ::Storm::Source::SBig::d2lua_ov_13929, 6, "vpp", "BigBuffer|char"),
+    D2LUA_OV(13930, "Storm.Source.SBig.BigBuffer_FromStream", ::Storm::Source::SBig::d2lua_ov_13930, 6, "vppnp", "BigBuffer|int|uint8_t"),
+    D2LUA_OV(13931, "Storm.Source.SBig.BigBuffer_FromUnsigned", ::Storm::Source::SBig::d2lua_ov_13931, 6, "vnp", "BigBuffer"),
+    D2LUA_OV(13932, "Storm.Source.SBig.BigBuffer_ToBinary", ::Storm::Source::SBig::d2lua_ov_13932, 6, "vpp", "BigBuffer|TSGrowableArray_Uc"),
+    D2LUA_OV(13933, "Storm.Source.SBig.BigBuffer_ToStr", ::Storm::Source::SBig::d2lua_ov_13933, 6, "vppp", "BigStack|BigBuffer|TSGrowableArray_Uc"),
+    D2LUA_OV(13934, "Storm.Source.SBig.BigBuffer_ToStream", ::Storm::Source::SBig::d2lua_ov_13934, 6, "vpp", "TSGrowableArray_Uc|BigBuffer"),
+    D2LUA_OV(13935, "Storm.Source.SBig.SBigAdd", ::Storm::Source::SBig::d2lua_ov_13935, 6, "vppp", "BigData|BigData|BigData"),
+    D2LUA_OV(13936, "Storm.Source.SBig.SBigAnd", ::Storm::Source::SBig::d2lua_ov_13936, 6, "vppp", "BigData|BigData|BigData"),
+    D2LUA_OV(13937, "Storm.Source.SBig.SBigCopy", ::Storm::Source::SBig::d2lua_ov_13937, 6, "vpp", "BigData|BigData"),
+    D2LUA_OV(13938, "Storm.Source.SBig.SBigDec", ::Storm::Source::SBig::d2lua_ov_13938, 6, "vpp", "BigData|BigData"),
+    D2LUA_OV(13939, "Storm.Source.SBig.SBIG_Destructor", ::Storm::Source::SBig::d2lua_ov_13939, 6, "ppn", "void|BigData"),
+    D2LUA_OV(13940, "Storm.Source.SBig.SBigFromBinary", ::Storm::Source::SBig::d2lua_ov_13940, 6, "vppn", "BigData|void"),
+    D2LUA_OV(13941, "Storm.Source.SBig.SBigFromStr", ::Storm::Source::SBig::d2lua_ov_13941, 6, "vpp", "BigData|char"),
+    D2LUA_OV(13942, "Storm.Source.SBig.SBigFromStream", ::Storm::Source::SBig::d2lua_ov_13942, 6, "vppnp", "BigData|uint8_t|int"),
+    D2LUA_OV(13943, "Storm.Source.SBig.SBigFromUnsigned", ::Storm::Source::SBig::d2lua_ov_13943, 6, "vpn", "BigData"),
+    D2LUA_OV(13944, "Storm.Source.SBig.SBigInc", ::Storm::Source::SBig::d2lua_ov_13944, 6, "vpp", "BigData|BigData"),
+    D2LUA_OV(13945, "Storm.Source.SBig.SBigIsOdd", ::Storm::Source::SBig::d2lua_ov_13945, 6, "np", "BigData"),
+    D2LUA_OV(13946, "Storm.Source.SBig.SBigIsOne", ::Storm::Source::SBig::d2lua_ov_13946, 6, "np", "BigData"),
+    D2LUA_OV(13947, "Storm.Source.SBig.SBigIsZero", ::Storm::Source::SBig::d2lua_ov_13947, 6, "np", "BigData"),
+    D2LUA_OV(13948, "Storm.Source.SBig.SBigNew", ::Storm::Source::SBig::d2lua_ov_13948, 6, "vp", "BigData"),
+    D2LUA_OV(13949, "Storm.Source.SBig.SBigNot", ::Storm::Source::SBig::d2lua_ov_13949, 6, "vpp", "BigData|BigData"),
+    D2LUA_OV(13950, "Storm.Source.SBig.SBigOr", ::Storm::Source::SBig::d2lua_ov_13950, 6, "vppp", "BigData|BigData|BigData"),
+    D2LUA_OV(13951, "Storm.Source.SBig.SBigSet2Exp", ::Storm::Source::SBig::d2lua_ov_13951, 6, "vpn", "BigData"),
+    D2LUA_OV(13952, "Storm.Source.SBig.SBigSetOne", ::Storm::Source::SBig::d2lua_ov_13952, 6, "vp", "BigData"),
+    D2LUA_OV(13953, "Storm.Source.SBig.SBigSetZero", ::Storm::Source::SBig::d2lua_ov_13953, 6, "vp", "BigData"),
+    D2LUA_OV(13954, "Storm.Source.SBig.SBigShl", ::Storm::Source::SBig::d2lua_ov_13954, 6, "vppn", "BigData|BigData"),
+    D2LUA_OV(13955, "Storm.Source.SBig.SBigShr", ::Storm::Source::SBig::d2lua_ov_13955, 6, "vppn", "BigData|BigData"),
+    D2LUA_OV(13956, "Storm.Source.SBig.SBigSub", ::Storm::Source::SBig::d2lua_ov_13956, 6, "vppp", "BigData|BigData|BigData"),
+    D2LUA_OV(13957, "Storm.Source.SBig.SBigToBinaryArray", ::Storm::Source::SBig::d2lua_ov_13957, 6, "vppn", "BigData|void"),
+    D2LUA_OV(13958, "Storm.Source.SBig.SBigToBinaryBuffer", ::Storm::Source::SBig::d2lua_ov_13958, 6, "vppnp", "BigData|void|uint32_t"),
+    D2LUA_OV(13959, "Storm.Source.SBig.SBigToBinaryPtr", ::Storm::Source::SBig::d2lua_ov_13959, 6, "vppp", "BigData|uint8_t|uint32_t"),
+    D2LUA_OV(13960, "Storm.Source.SBig.SBigToStrArray", ::Storm::Source::SBig::d2lua_ov_13960, 6, "vppn", "BigData|void"),
+    D2LUA_OV(13961, "Storm.Source.SBig.SBigToStrBuffer", ::Storm::Source::SBig::d2lua_ov_13961, 6, "vppn", "BigData|char"),
+    D2LUA_OV(13962, "Storm.Source.SBig.SBigToStrPtr", ::Storm::Source::SBig::d2lua_ov_13962, 6, "vpp", "BigData|uint8_t"),
+    D2LUA_OV(13963, "Storm.Source.SBig.SBigToStreamArray", ::Storm::Source::SBig::d2lua_ov_13963, 6, "vppn", "BigData|void"),
+    D2LUA_OV(13964, "Storm.Source.SBig.SBigToStreamBuffer", ::Storm::Source::SBig::d2lua_ov_13964, 6, "vppnp", "BigData|void|size_t"),
+    D2LUA_OV(13965, "Storm.Source.SBig.SBigToStreamPtr", ::Storm::Source::SBig::d2lua_ov_13965, 6, "vppp", "BigData|uint8_t|uint32_t"),
+    D2LUA_OV(13966, "Storm.Source.SBig.SBigXor", ::Storm::Source::SBig::d2lua_ov_13966, 6, "vppp", "BigData|BigData|BigData"),
+    D2LUA_OV(13967, "Storm.Source.SBig.SBIG_CopyBigNumToTemp", ::Storm::Source::SBig::d2lua_ov_13967, 6, "vppp", "BigStack|BigBuffer|BigBuffer"),
+    D2LUA_OV(13968, "Storm.Source.SBig.BigBuffer_Div", ::Storm::Source::SBig::d2lua_ov_13968, 6, "vppppp", "BigBuffer|BigBuffer|BigBuffer|BigStack|BigBuffer"),
+    D2LUA_OV(13969, "Storm.Source.SBig.BigBuffer_Gcd", ::Storm::Source::SBig::d2lua_ov_13969, 6, "vpppp", "BigBuffer|BigStack|BigBuffer|BigBuffer"),
+    D2LUA_OV(13970, "Storm.Source.SBig.BigBuffer_Mul", ::Storm::Source::SBig::d2lua_ov_13970, 6, "vpppp", "BigBuffer|BigBuffer|BigBuffer|BigStack"),
+    D2LUA_OV(13971, "Storm.Source.SBig.BigBuffer_MulMod", ::Storm::Source::SBig::d2lua_ov_13971, 6, "vppppp", "BigBuffer|BigBuffer|BigBuffer|BigBuffer|BigStack"),
+    D2LUA_OV(13972, "Storm.Source.SBig.BigBuffer_Pow", ::Storm::Source::SBig::d2lua_ov_13972, 6, "vppnp", "BigBuffer|BigBuffer|BigStack"),
+    D2LUA_OV(13973, "Storm.Source.SBig.BigBuffer_Rand", ::Storm::Source::SBig::d2lua_ov_13973, 6, "vpppp", "BigBuffer|BigBuffer|BigBuffer|BigStack"),
+    D2LUA_OV(13974, "Storm.Source.SBig.BigBuffer_Square", ::Storm::Source::SBig::d2lua_ov_13974, 6, "vppp", "BigBuffer|BigBuffer|BigStack"),
+    D2LUA_OV(13975, "Storm.Source.SBig.SBigDel", ::Storm::Source::SBig::d2lua_ov_13975, 6, "vp", "BigData"),
+    D2LUA_OV(13976, "Storm.Source.SBig.SBigDiv", ::Storm::Source::SBig::d2lua_ov_13976, 6, "vppp", "BigData|BigData|BigData"),
+    D2LUA_OV(13977, "Storm.Source.SBig.SBigGcd", ::Storm::Source::SBig::d2lua_ov_13977, 6, "vppp", "BigData|BigData|BigData"),
+    D2LUA_OV(13978, "Storm.Source.SBig.SBigMod", ::Storm::Source::SBig::d2lua_ov_13978, 6, "vppp", "BigData|BigData|BigData"),
+    D2LUA_OV(13979, "Storm.Source.SBig.SBigMul", ::Storm::Source::SBig::d2lua_ov_13979, 6, "vppp", "BigData|BigData|BigData"),
+    D2LUA_OV(13980, "Storm.Source.SBig.SBigMulMod", ::Storm::Source::SBig::d2lua_ov_13980, 6, "vpppp", "BigData|BigData|BigData|BigData"),
+    D2LUA_OV(13981, "Storm.Source.SBig.SBigPow", ::Storm::Source::SBig::d2lua_ov_13981, 6, "vppn", "BigData|BigData"),
+    D2LUA_OV(13982, "Storm.Source.SBig.SBigRand", ::Storm::Source::SBig::d2lua_ov_13982, 6, "vppp", "BigData|BigData|BigData"),
+    D2LUA_OV(13983, "Storm.Source.SBig.SBigSquare", ::Storm::Source::SBig::d2lua_ov_13983, 6, "vpp", "BigData|BigData"),
+    D2LUA_OV(13984, "Storm.Source.SBig.BigBuffer_InvMod", ::Storm::Source::SBig::d2lua_ov_13984, 6, "vpppp", "BigBuffer|BigBuffer|BigStack|BigBuffer"),
+    D2LUA_OV(13985, "Storm.Source.SBig.BigBuffer_PowMod", ::Storm::Source::SBig::d2lua_ov_13985, 6, "vppppp", "BigBuffer|BigBuffer|BigBuffer|BigBuffer|BigStack"),
+    D2LUA_OV(13986, "Storm.Source.SBig.SBigInvMod", ::Storm::Source::SBig::d2lua_ov_13986, 6, "vppp", "BigData|BigData|BigData"),
+    D2LUA_OV(13987, "Storm.Source.SBig.SBigPowMod", ::Storm::Source::SBig::d2lua_ov_13987, 6, "vpppp", "BigData|BigData|BigData|BigData"),
+    D2LUA_OV(13988, "Storm.Source.SBig.BigBuffer_IsPrime", ::Storm::Source::SBig::d2lua_ov_13988, 6, "npp", "BigBuffer|BigStack"),
+    D2LUA_OV(13989, "Storm.Source.SBig.SBigIsPrime", ::Storm::Source::SBig::d2lua_ov_13989, 6, "np", "BigData"),
+    D2LUA_OV(13990, "Storm.Source.SBig.BigBuffer_FindPrime", ::Storm::Source::SBig::d2lua_ov_13990, 6, "vnpppp", "BigBuffer|BigBuffer|BigStack|BigBuffer"),
+    D2LUA_OV(13991, "Storm.Source.SBig.SBigFindPrime", ::Storm::Source::SBig::d2lua_ov_13991, 6, "vpnpp", "BigData|BigData|BigData"),
+    D2LUA_OV(13992, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0044df10", ::Storm::Source::SBig::d2lua_ov_13992, 6, "pp", "BigBuffer|BigBuffer"),
+    D2LUA_OV(13993, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_00450870", ::Storm::Source::SBig::d2lua_ov_13993, 6, "pp", "BigBuffer|BigBuffer"),
+    D2LUA_OV(13994, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0047f930", ::Storm::Source::SBig::d2lua_ov_13994, 6, "pp", "BigBuffer|BigBuffer"),
+    D2LUA_OV(13995, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0051d2c0", ::Storm::Source::SBig::d2lua_ov_13995, 6, "pp", "BigBuffer|BigBuffer"),
+    D2LUA_OV(13996, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_00601e00", ::Storm::Source::SBig::d2lua_ov_13996, 6, "pp", "BigBuffer|BigBuffer"),
+    D2LUA_OV(13997, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_00603f40", ::Storm::Source::SBig::d2lua_ov_13997, 6, "pp", "BigBuffer|BigBuffer"),
+    D2LUA_OV(13998, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0060e200", ::Storm::Source::SBig::d2lua_ov_13998, 6, "pp", "BigBuffer|BigBuffer"),
+    D2LUA_OV(13999, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0060e220", ::Storm::Source::SBig::d2lua_ov_13999, 6, "pp", "BigBuffer|BigBuffer"),
+    D2LUA_OV_REFUSED(14698, "Storm.BigBuffer.Constructor", nullptr, 6, "vp", 9),
+    D2LUA_OV_REFUSED(14699, "Storm.BigBuffer.Destructor", nullptr, 6, "vp", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_Source_SBig = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
