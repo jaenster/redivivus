@@ -4,63 +4,63 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3585 = &UI_ResetTradeGlobals; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3586 = &DRAW_UI_TradePrompt; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3587 = &UI_InitTradeState; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3588 = &UI_CloseTradeWindow; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3589 = &Unreferenced_004b8a00; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3590 = &TRADE_GetTradeStatus; }
-namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3591 = &ConfirmExchange; }
-namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3592 = &TRADE_GetPlayerGoldAmount; }
-namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3593 = &DrawAgreeToTrade; }
-namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3594 = &TRADE_GetPartnerGoldAmount; }
-namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3595 = &TRADE_HandleTradeCancel; }
-namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3596 = &TRADE_CloseTrade; }
-namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3597 = &NET_D2GS_CLIENT_Incoming0x77_TRADEREQUEST; }
-namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3598 = &TRADE_HandleTradeGoldUpdate; }
-namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3599 = &TRADE_GetTradeWindowPtr; }
-namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3600 = &AcceptTrade; }
-namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3601 = &CancelTrade; }
-namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3602 = &StaticInit_gwszTradePartnerName; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3568 = &UI_ResetTradeGlobals; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3569 = &DRAW_UI_TradePrompt; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3570 = &UI_InitTradeState; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3571 = &UI_CloseTradeWindow; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3572 = &Unreferenced_004b8a00; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3573 = &TRADE_GetTradeStatus; }
+namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3574 = &ConfirmExchange; }
+namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3575 = &TRADE_GetPlayerGoldAmount; }
+namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3576 = &DrawAgreeToTrade; }
+namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3577 = &TRADE_GetPartnerGoldAmount; }
+namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3578 = &TRADE_HandleTradeCancel; }
+namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3579 = &TRADE_CloseTrade; }
+namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3580 = &NET_D2GS_CLIENT_Incoming0x77_TRADEREQUEST; }
+namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3581 = &TRADE_HandleTradeGoldUpdate; }
+namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3582 = &TRADE_GetTradeWindowPtr; }
+namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3583 = &AcceptTrade; }
+namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3584 = &CancelTrade; }
+namespace D2Client::UI::Trade { constexpr auto d2lua_ov_3585 = &StaticInit_gwszTradePartnerName; }
 
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ResetTradeGlobals", ::D2Client::UI::ui::d2lua_ov_3585, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_TradePrompt", ::D2Client::UI::ui::d2lua_ov_3586, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_InitTradeState", ::D2Client::UI::ui::d2lua_ov_3587, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_CloseTradeWindow", ::D2Client::UI::ui::d2lua_ov_3588, "vn");
-D2LUA_OV_CHECK("D2Client.UI.ui.Unreferenced_004b8a00", ::D2Client::UI::ui::d2lua_ov_3589, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.TRADE_GetTradeStatus", ::D2Client::UI::ui::d2lua_ov_3590, "n");
-D2LUA_OV_CHECK("D2Client.UI.Trade.ConfirmExchange", ::D2Client::UI::Trade::d2lua_ov_3591, "n");
-D2LUA_OV_CHECK("D2Client.UI.Trade.TRADE_GetPlayerGoldAmount", ::D2Client::UI::Trade::d2lua_ov_3592, "n");
-D2LUA_OV_CHECK("D2Client.UI.Trade.DrawAgreeToTrade", ::D2Client::UI::Trade::d2lua_ov_3593, "n");
-D2LUA_OV_CHECK("D2Client.UI.Trade.TRADE_GetPartnerGoldAmount", ::D2Client::UI::Trade::d2lua_ov_3594, "n");
-D2LUA_OV_CHECK("D2Client.UI.Trade.TRADE_HandleTradeCancel", ::D2Client::UI::Trade::d2lua_ov_3595, "v");
-D2LUA_OV_CHECK("D2Client.UI.Trade.TRADE_CloseTrade", ::D2Client::UI::Trade::d2lua_ov_3596, "v");
-D2LUA_OV_CHECK("D2Client.UI.Trade.NET_D2GS_CLIENT_Incoming0x77_TRADEREQUEST", ::D2Client::UI::Trade::d2lua_ov_3597, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Trade.TRADE_HandleTradeGoldUpdate", ::D2Client::UI::Trade::d2lua_ov_3598, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Trade.TRADE_GetTradeWindowPtr", ::D2Client::UI::Trade::d2lua_ov_3599, "p");
-D2LUA_OV_CHECK("D2Client.UI.Trade.AcceptTrade", ::D2Client::UI::Trade::d2lua_ov_3600, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Trade.CancelTrade", ::D2Client::UI::Trade::d2lua_ov_3601, "v");
-D2LUA_OV_CHECK("D2Client.UI.Trade.StaticInit_gwszTradePartnerName", ::D2Client::UI::Trade::d2lua_ov_3602, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ResetTradeGlobals", ::D2Client::UI::ui::d2lua_ov_3568, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_TradePrompt", ::D2Client::UI::ui::d2lua_ov_3569, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_InitTradeState", ::D2Client::UI::ui::d2lua_ov_3570, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_CloseTradeWindow", ::D2Client::UI::ui::d2lua_ov_3571, "vn");
+D2LUA_OV_CHECK("D2Client.UI.ui.Unreferenced_004b8a00", ::D2Client::UI::ui::d2lua_ov_3572, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.TRADE_GetTradeStatus", ::D2Client::UI::ui::d2lua_ov_3573, "n");
+D2LUA_OV_CHECK("D2Client.UI.Trade.ConfirmExchange", ::D2Client::UI::Trade::d2lua_ov_3574, "n");
+D2LUA_OV_CHECK("D2Client.UI.Trade.TRADE_GetPlayerGoldAmount", ::D2Client::UI::Trade::d2lua_ov_3575, "n");
+D2LUA_OV_CHECK("D2Client.UI.Trade.DrawAgreeToTrade", ::D2Client::UI::Trade::d2lua_ov_3576, "n");
+D2LUA_OV_CHECK("D2Client.UI.Trade.TRADE_GetPartnerGoldAmount", ::D2Client::UI::Trade::d2lua_ov_3577, "n");
+D2LUA_OV_CHECK("D2Client.UI.Trade.TRADE_HandleTradeCancel", ::D2Client::UI::Trade::d2lua_ov_3578, "v");
+D2LUA_OV_CHECK("D2Client.UI.Trade.TRADE_CloseTrade", ::D2Client::UI::Trade::d2lua_ov_3579, "v");
+D2LUA_OV_CHECK("D2Client.UI.Trade.NET_D2GS_CLIENT_Incoming0x77_TRADEREQUEST", ::D2Client::UI::Trade::d2lua_ov_3580, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Trade.TRADE_HandleTradeGoldUpdate", ::D2Client::UI::Trade::d2lua_ov_3581, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Trade.TRADE_GetTradeWindowPtr", ::D2Client::UI::Trade::d2lua_ov_3582, "p");
+D2LUA_OV_CHECK("D2Client.UI.Trade.AcceptTrade", ::D2Client::UI::Trade::d2lua_ov_3583, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Trade.CancelTrade", ::D2Client::UI::Trade::d2lua_ov_3584, "v");
+D2LUA_OV_CHECK("D2Client.UI.Trade.StaticInit_gwszTradePartnerName", ::D2Client::UI::Trade::d2lua_ov_3585, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3585, "D2Client.UI.ui.UI_ResetTradeGlobals", ::D2Client::UI::ui::d2lua_ov_3585, 4, "v", ""),
-    D2LUA_OV(3586, "D2Client.UI.ui.DRAW_UI_TradePrompt", ::D2Client::UI::ui::d2lua_ov_3586, 4, "v", ""),
-    D2LUA_OV(3587, "D2Client.UI.ui.UI_InitTradeState", ::D2Client::UI::ui::d2lua_ov_3587, 4, "v", ""),
-    D2LUA_OV(3588, "D2Client.UI.ui.UI_CloseTradeWindow", ::D2Client::UI::ui::d2lua_ov_3588, 4, "vn", ""),
-    D2LUA_OV(3589, "D2Client.UI.ui.Unreferenced_004b8a00", ::D2Client::UI::ui::d2lua_ov_3589, 4, "n", ""),
-    D2LUA_OV(3590, "D2Client.UI.ui.TRADE_GetTradeStatus", ::D2Client::UI::ui::d2lua_ov_3590, 4, "n", ""),
-    D2LUA_OV(3591, "D2Client.UI.Trade.ConfirmExchange", ::D2Client::UI::Trade::d2lua_ov_3591, 4, "n", ""),
-    D2LUA_OV(3592, "D2Client.UI.Trade.TRADE_GetPlayerGoldAmount", ::D2Client::UI::Trade::d2lua_ov_3592, 4, "n", ""),
-    D2LUA_OV(3593, "D2Client.UI.Trade.DrawAgreeToTrade", ::D2Client::UI::Trade::d2lua_ov_3593, 4, "n", ""),
-    D2LUA_OV(3594, "D2Client.UI.Trade.TRADE_GetPartnerGoldAmount", ::D2Client::UI::Trade::d2lua_ov_3594, 4, "n", ""),
-    D2LUA_OV(3595, "D2Client.UI.Trade.TRADE_HandleTradeCancel", ::D2Client::UI::Trade::d2lua_ov_3595, 4, "v", ""),
-    D2LUA_OV(3596, "D2Client.UI.Trade.TRADE_CloseTrade", ::D2Client::UI::Trade::d2lua_ov_3596, 4, "v", ""),
-    D2LUA_OV(3597, "D2Client.UI.Trade.NET_D2GS_CLIENT_Incoming0x77_TRADEREQUEST", ::D2Client::UI::Trade::d2lua_ov_3597, 4, "vp", "uint8_t"),
-    D2LUA_OV(3598, "D2Client.UI.Trade.TRADE_HandleTradeGoldUpdate", ::D2Client::UI::Trade::d2lua_ov_3598, 4, "vp", "uint8_t"),
-    D2LUA_OV(3599, "D2Client.UI.Trade.TRADE_GetTradeWindowPtr", ::D2Client::UI::Trade::d2lua_ov_3599, 4, "p", "uint16_t"),
-    D2LUA_OV(3600, "D2Client.UI.Trade.AcceptTrade", ::D2Client::UI::Trade::d2lua_ov_3600, 4, "vn", ""),
-    D2LUA_OV(3601, "D2Client.UI.Trade.CancelTrade", ::D2Client::UI::Trade::d2lua_ov_3601, 4, "v", ""),
-    D2LUA_OV(3602, "D2Client.UI.Trade.StaticInit_gwszTradePartnerName", ::D2Client::UI::Trade::d2lua_ov_3602, 4, "v", ""),
+    D2LUA_OV(3568, "D2Client.UI.ui.UI_ResetTradeGlobals", ::D2Client::UI::ui::d2lua_ov_3568, 4, "v", ""),
+    D2LUA_OV(3569, "D2Client.UI.ui.DRAW_UI_TradePrompt", ::D2Client::UI::ui::d2lua_ov_3569, 4, "v", ""),
+    D2LUA_OV(3570, "D2Client.UI.ui.UI_InitTradeState", ::D2Client::UI::ui::d2lua_ov_3570, 4, "v", ""),
+    D2LUA_OV(3571, "D2Client.UI.ui.UI_CloseTradeWindow", ::D2Client::UI::ui::d2lua_ov_3571, 4, "vn", ""),
+    D2LUA_OV(3572, "D2Client.UI.ui.Unreferenced_004b8a00", ::D2Client::UI::ui::d2lua_ov_3572, 4, "n", ""),
+    D2LUA_OV(3573, "D2Client.UI.ui.TRADE_GetTradeStatus", ::D2Client::UI::ui::d2lua_ov_3573, 4, "n", ""),
+    D2LUA_OV(3574, "D2Client.UI.Trade.ConfirmExchange", ::D2Client::UI::Trade::d2lua_ov_3574, 4, "n", ""),
+    D2LUA_OV(3575, "D2Client.UI.Trade.TRADE_GetPlayerGoldAmount", ::D2Client::UI::Trade::d2lua_ov_3575, 4, "n", ""),
+    D2LUA_OV(3576, "D2Client.UI.Trade.DrawAgreeToTrade", ::D2Client::UI::Trade::d2lua_ov_3576, 4, "n", ""),
+    D2LUA_OV(3577, "D2Client.UI.Trade.TRADE_GetPartnerGoldAmount", ::D2Client::UI::Trade::d2lua_ov_3577, 4, "n", ""),
+    D2LUA_OV(3578, "D2Client.UI.Trade.TRADE_HandleTradeCancel", ::D2Client::UI::Trade::d2lua_ov_3578, 4, "v", ""),
+    D2LUA_OV(3579, "D2Client.UI.Trade.TRADE_CloseTrade", ::D2Client::UI::Trade::d2lua_ov_3579, 4, "v", ""),
+    D2LUA_OV(3580, "D2Client.UI.Trade.NET_D2GS_CLIENT_Incoming0x77_TRADEREQUEST", ::D2Client::UI::Trade::d2lua_ov_3580, 4, "vp", "uint8_t"),
+    D2LUA_OV(3581, "D2Client.UI.Trade.TRADE_HandleTradeGoldUpdate", ::D2Client::UI::Trade::d2lua_ov_3581, 4, "vp", "uint8_t"),
+    D2LUA_OV(3582, "D2Client.UI.Trade.TRADE_GetTradeWindowPtr", ::D2Client::UI::Trade::d2lua_ov_3582, 4, "p", "uint16_t"),
+    D2LUA_OV(3583, "D2Client.UI.Trade.AcceptTrade", ::D2Client::UI::Trade::d2lua_ov_3583, 4, "vn", ""),
+    D2LUA_OV(3584, "D2Client.UI.Trade.CancelTrade", ::D2Client::UI::Trade::d2lua_ov_3584, 4, "v", ""),
+    D2LUA_OV(3585, "D2Client.UI.Trade.StaticInit_gwszTradePartnerName", ::D2Client::UI::Trade::d2lua_ov_3585, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Trade = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,45 +4,45 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11628 = &GLFLOOR_Initialize; }
-namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11629 = &GLFLOOR_AppendNodeToTail; }
-namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11630 = &GLFLOOR_AppendNodeToFreeTail; }
-namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11631 = &GLFLOOR_PopActiveHead; }
-namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11632 = &GLFLOOR_PopFreeHead; }
-namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11633 = &GLFLOOR_RemoveNodeByIndex; }
-namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11634 = &GLFLOOR_AllocateNode; }
-namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11635 = &GLFLOOR_PromoteNodeToMRU; }
-namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11636 = &GLFLOOR_EvictLRU; }
-namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11637 = &GLFLOOR_InvalidateByIndex; }
-namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11638 = &GLFLOOR_Destroy; }
-namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11639 = &GLFLOOR_EnsureCapacity; }
+namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11605 = &GLFLOOR_Initialize; }
+namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11606 = &GLFLOOR_AppendNodeToTail; }
+namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11607 = &GLFLOOR_AppendNodeToFreeTail; }
+namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11608 = &GLFLOOR_PopActiveHead; }
+namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11609 = &GLFLOOR_PopFreeHead; }
+namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11610 = &GLFLOOR_RemoveNodeByIndex; }
+namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11611 = &GLFLOOR_AllocateNode; }
+namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11612 = &GLFLOOR_PromoteNodeToMRU; }
+namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11613 = &GLFLOOR_EvictLRU; }
+namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11614 = &GLFLOOR_InvalidateByIndex; }
+namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11615 = &GLFLOOR_Destroy; }
+namespace D2Glide::glFloorCache { constexpr auto d2lua_ov_11616 = &GLFLOOR_EnsureCapacity; }
 
-D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_Initialize", ::D2Glide::glFloorCache::d2lua_ov_11628, "npnnn");
-D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_AppendNodeToTail", ::D2Glide::glFloorCache::d2lua_ov_11629, "vpp");
-D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_AppendNodeToFreeTail", ::D2Glide::glFloorCache::d2lua_ov_11630, "vpp");
-D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_PopActiveHead", ::D2Glide::glFloorCache::d2lua_ov_11631, "pp");
-D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_PopFreeHead", ::D2Glide::glFloorCache::d2lua_ov_11632, "pp");
-D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_RemoveNodeByIndex", ::D2Glide::glFloorCache::d2lua_ov_11633, "ppn");
-D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_AllocateNode", ::D2Glide::glFloorCache::d2lua_ov_11634, "np");
-D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_PromoteNodeToMRU", ::D2Glide::glFloorCache::d2lua_ov_11635, "vpn");
-D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_EvictLRU", ::D2Glide::glFloorCache::d2lua_ov_11636, "vp");
-D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_InvalidateByIndex", ::D2Glide::glFloorCache::d2lua_ov_11637, "vpn");
-D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_Destroy", ::D2Glide::glFloorCache::d2lua_ov_11638, "vpp");
-D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_EnsureCapacity", ::D2Glide::glFloorCache::d2lua_ov_11639, "np");
+D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_Initialize", ::D2Glide::glFloorCache::d2lua_ov_11605, "npnnn");
+D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_AppendNodeToTail", ::D2Glide::glFloorCache::d2lua_ov_11606, "vpp");
+D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_AppendNodeToFreeTail", ::D2Glide::glFloorCache::d2lua_ov_11607, "vpp");
+D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_PopActiveHead", ::D2Glide::glFloorCache::d2lua_ov_11608, "pp");
+D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_PopFreeHead", ::D2Glide::glFloorCache::d2lua_ov_11609, "pp");
+D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_RemoveNodeByIndex", ::D2Glide::glFloorCache::d2lua_ov_11610, "ppn");
+D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_AllocateNode", ::D2Glide::glFloorCache::d2lua_ov_11611, "np");
+D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_PromoteNodeToMRU", ::D2Glide::glFloorCache::d2lua_ov_11612, "vpn");
+D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_EvictLRU", ::D2Glide::glFloorCache::d2lua_ov_11613, "vp");
+D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_InvalidateByIndex", ::D2Glide::glFloorCache::d2lua_ov_11614, "vpn");
+D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_Destroy", ::D2Glide::glFloorCache::d2lua_ov_11615, "vpp");
+D2LUA_OV_CHECK("D2Glide.glFloorCache.GLFLOOR_EnsureCapacity", ::D2Glide::glFloorCache::d2lua_ov_11616, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11628, "D2Glide.glFloorCache.GLFLOOR_Initialize", ::D2Glide::glFloorCache::d2lua_ov_11628, 4, "npnnn", "GlFloorCacheStrc"),
-    D2LUA_OV(11629, "D2Glide.glFloorCache.GLFLOOR_AppendNodeToTail", ::D2Glide::glFloorCache::d2lua_ov_11629, 4, "vpp", "GlFloorCacheStrc|GlFloorCacheNodeStrc"),
-    D2LUA_OV(11630, "D2Glide.glFloorCache.GLFLOOR_AppendNodeToFreeTail", ::D2Glide::glFloorCache::d2lua_ov_11630, 4, "vpp", "GlFloorCacheStrc|GlFloorCacheNodeStrc"),
-    D2LUA_OV(11631, "D2Glide.glFloorCache.GLFLOOR_PopActiveHead", ::D2Glide::glFloorCache::d2lua_ov_11631, 4, "pp", "GlFloorCacheNodeStrc|GlFloorCacheStrc"),
-    D2LUA_OV(11632, "D2Glide.glFloorCache.GLFLOOR_PopFreeHead", ::D2Glide::glFloorCache::d2lua_ov_11632, 4, "pp", "GlFloorCacheNodeStrc|GlFloorCacheStrc"),
-    D2LUA_OV(11633, "D2Glide.glFloorCache.GLFLOOR_RemoveNodeByIndex", ::D2Glide::glFloorCache::d2lua_ov_11633, 4, "ppn", "GlFloorCacheNodeStrc|GlFloorCacheStrc"),
-    D2LUA_OV(11634, "D2Glide.glFloorCache.GLFLOOR_AllocateNode", ::D2Glide::glFloorCache::d2lua_ov_11634, 4, "np", "GlFloorCacheStrc"),
-    D2LUA_OV(11635, "D2Glide.glFloorCache.GLFLOOR_PromoteNodeToMRU", ::D2Glide::glFloorCache::d2lua_ov_11635, 4, "vpn", "GlFloorCacheStrc"),
-    D2LUA_OV(11636, "D2Glide.glFloorCache.GLFLOOR_EvictLRU", ::D2Glide::glFloorCache::d2lua_ov_11636, 4, "vp", "GlFloorCacheStrc"),
-    D2LUA_OV(11637, "D2Glide.glFloorCache.GLFLOOR_InvalidateByIndex", ::D2Glide::glFloorCache::d2lua_ov_11637, 4, "vpn", "GlFloorCacheStrc"),
-    D2LUA_OV(11638, "D2Glide.glFloorCache.GLFLOOR_Destroy", ::D2Glide::glFloorCache::d2lua_ov_11638, 4, "vpp", "GlFloorCacheStrc|GlFloorCacheStrc"),
-    D2LUA_OV(11639, "D2Glide.glFloorCache.GLFLOOR_EnsureCapacity", ::D2Glide::glFloorCache::d2lua_ov_11639, 4, "np", "GlFloorCacheStrc"),
+    D2LUA_OV(11605, "D2Glide.glFloorCache.GLFLOOR_Initialize", ::D2Glide::glFloorCache::d2lua_ov_11605, 4, "npnnn", "GlFloorCacheStrc"),
+    D2LUA_OV(11606, "D2Glide.glFloorCache.GLFLOOR_AppendNodeToTail", ::D2Glide::glFloorCache::d2lua_ov_11606, 4, "vpp", "GlFloorCacheStrc|GlFloorCacheNodeStrc"),
+    D2LUA_OV(11607, "D2Glide.glFloorCache.GLFLOOR_AppendNodeToFreeTail", ::D2Glide::glFloorCache::d2lua_ov_11607, 4, "vpp", "GlFloorCacheStrc|GlFloorCacheNodeStrc"),
+    D2LUA_OV(11608, "D2Glide.glFloorCache.GLFLOOR_PopActiveHead", ::D2Glide::glFloorCache::d2lua_ov_11608, 4, "pp", "GlFloorCacheNodeStrc|GlFloorCacheStrc"),
+    D2LUA_OV(11609, "D2Glide.glFloorCache.GLFLOOR_PopFreeHead", ::D2Glide::glFloorCache::d2lua_ov_11609, 4, "pp", "GlFloorCacheNodeStrc|GlFloorCacheStrc"),
+    D2LUA_OV(11610, "D2Glide.glFloorCache.GLFLOOR_RemoveNodeByIndex", ::D2Glide::glFloorCache::d2lua_ov_11610, 4, "ppn", "GlFloorCacheNodeStrc|GlFloorCacheStrc"),
+    D2LUA_OV(11611, "D2Glide.glFloorCache.GLFLOOR_AllocateNode", ::D2Glide::glFloorCache::d2lua_ov_11611, 4, "np", "GlFloorCacheStrc"),
+    D2LUA_OV(11612, "D2Glide.glFloorCache.GLFLOOR_PromoteNodeToMRU", ::D2Glide::glFloorCache::d2lua_ov_11612, 4, "vpn", "GlFloorCacheStrc"),
+    D2LUA_OV(11613, "D2Glide.glFloorCache.GLFLOOR_EvictLRU", ::D2Glide::glFloorCache::d2lua_ov_11613, 4, "vp", "GlFloorCacheStrc"),
+    D2LUA_OV(11614, "D2Glide.glFloorCache.GLFLOOR_InvalidateByIndex", ::D2Glide::glFloorCache::d2lua_ov_11614, 4, "vpn", "GlFloorCacheStrc"),
+    D2LUA_OV(11615, "D2Glide.glFloorCache.GLFLOOR_Destroy", ::D2Glide::glFloorCache::d2lua_ov_11615, 4, "vpp", "GlFloorCacheStrc|GlFloorCacheStrc"),
+    D2LUA_OV(11616, "D2Glide.glFloorCache.GLFLOOR_EnsureCapacity", ::D2Glide::glFloorCache::d2lua_ov_11616, 4, "np", "GlFloorCacheStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Glide_Src_glFloorCache = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

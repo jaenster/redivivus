@@ -4,36 +4,36 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::QuestRecord { constexpr auto d2lua_ov_6539 = &GetQuestState; }
-namespace D2Common::QuestRecord { constexpr auto d2lua_ov_6540 = &SetQuestState; }
-namespace D2Common::QuestRecord { constexpr auto d2lua_ov_6541 = &UnsetQuestState; }
-namespace D2Common::QuestRecord { constexpr auto d2lua_ov_6542 = &UnsetQuestStepStates; }
-namespace D2Common::QuestRecord { constexpr auto d2lua_ov_6543 = &CreateBitBuffer; }
-namespace D2Common::QuestRecord { constexpr auto d2lua_ov_6544 = &FreeQuestRecordPool; }
-namespace D2Common::QuestRecord { constexpr auto d2lua_ov_6545 = &ReadQuestRecordFromBuffer; }
-namespace D2Common::QuestRecord { constexpr auto d2lua_ov_6546 = &CopyQuestBitBuffer; }
-namespace D2Common::QuestRecord { constexpr auto d2lua_ov_6547 = &Unreferenced_0065c5a0; }
+namespace D2Common::QuestRecord { constexpr auto d2lua_ov_6516 = &GetQuestState; }
+namespace D2Common::QuestRecord { constexpr auto d2lua_ov_6517 = &SetQuestState; }
+namespace D2Common::QuestRecord { constexpr auto d2lua_ov_6518 = &UnsetQuestState; }
+namespace D2Common::QuestRecord { constexpr auto d2lua_ov_6519 = &UnsetQuestStepStates; }
+namespace D2Common::QuestRecord { constexpr auto d2lua_ov_6520 = &CreateBitBuffer; }
+namespace D2Common::QuestRecord { constexpr auto d2lua_ov_6521 = &FreeQuestRecordPool; }
+namespace D2Common::QuestRecord { constexpr auto d2lua_ov_6522 = &ReadQuestRecordFromBuffer; }
+namespace D2Common::QuestRecord { constexpr auto d2lua_ov_6523 = &CopyQuestBitBuffer; }
+namespace D2Common::QuestRecord { constexpr auto d2lua_ov_6524 = &Unreferenced_0065c5a0; }
 
-D2LUA_OV_CHECK("D2Common.QuestRecord.GetQuestState", ::D2Common::QuestRecord::d2lua_ov_6539, "npnn");
-D2LUA_OV_CHECK("D2Common.QuestRecord.SetQuestState", ::D2Common::QuestRecord::d2lua_ov_6540, "vpnn");
-D2LUA_OV_CHECK("D2Common.QuestRecord.UnsetQuestState", ::D2Common::QuestRecord::d2lua_ov_6541, "vpnn");
-D2LUA_OV_CHECK("D2Common.QuestRecord.UnsetQuestStepStates", ::D2Common::QuestRecord::d2lua_ov_6542, "vpn");
-D2LUA_OV_CHECK("D2Common.QuestRecord.CreateBitBuffer", ::D2Common::QuestRecord::d2lua_ov_6543, "pp");
-D2LUA_OV_CHECK("D2Common.QuestRecord.FreeQuestRecordPool", ::D2Common::QuestRecord::d2lua_ov_6544, "vpp");
-D2LUA_OV_CHECK("D2Common.QuestRecord.ReadQuestRecordFromBuffer", ::D2Common::QuestRecord::d2lua_ov_6545, "vppnn");
-D2LUA_OV_CHECK("D2Common.QuestRecord.CopyQuestBitBuffer", ::D2Common::QuestRecord::d2lua_ov_6546, "vppnn");
-D2LUA_OV_CHECK("D2Common.QuestRecord.Unreferenced_0065c5a0", ::D2Common::QuestRecord::d2lua_ov_6547, "pn");
+D2LUA_OV_CHECK("D2Common.QuestRecord.GetQuestState", ::D2Common::QuestRecord::d2lua_ov_6516, "npnn");
+D2LUA_OV_CHECK("D2Common.QuestRecord.SetQuestState", ::D2Common::QuestRecord::d2lua_ov_6517, "vpnn");
+D2LUA_OV_CHECK("D2Common.QuestRecord.UnsetQuestState", ::D2Common::QuestRecord::d2lua_ov_6518, "vpnn");
+D2LUA_OV_CHECK("D2Common.QuestRecord.UnsetQuestStepStates", ::D2Common::QuestRecord::d2lua_ov_6519, "vpn");
+D2LUA_OV_CHECK("D2Common.QuestRecord.CreateBitBuffer", ::D2Common::QuestRecord::d2lua_ov_6520, "pp");
+D2LUA_OV_CHECK("D2Common.QuestRecord.FreeQuestRecordPool", ::D2Common::QuestRecord::d2lua_ov_6521, "vpp");
+D2LUA_OV_CHECK("D2Common.QuestRecord.ReadQuestRecordFromBuffer", ::D2Common::QuestRecord::d2lua_ov_6522, "vppnn");
+D2LUA_OV_CHECK("D2Common.QuestRecord.CopyQuestBitBuffer", ::D2Common::QuestRecord::d2lua_ov_6523, "vppnn");
+D2LUA_OV_CHECK("D2Common.QuestRecord.Unreferenced_0065c5a0", ::D2Common::QuestRecord::d2lua_ov_6524, "pn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6539, "D2Common.QuestRecord.GetQuestState", ::D2Common::QuestRecord::d2lua_ov_6539, 6, "npnn", "D2BitBufferStrc"),
-    D2LUA_OV(6540, "D2Common.QuestRecord.SetQuestState", ::D2Common::QuestRecord::d2lua_ov_6540, 6, "vpnn", "D2BitBufferStrc"),
-    D2LUA_OV(6541, "D2Common.QuestRecord.UnsetQuestState", ::D2Common::QuestRecord::d2lua_ov_6541, 6, "vpnn", "D2BitBufferStrc"),
-    D2LUA_OV(6542, "D2Common.QuestRecord.UnsetQuestStepStates", ::D2Common::QuestRecord::d2lua_ov_6542, 6, "vpn", "D2BitBufferStrc"),
-    D2LUA_OV(6543, "D2Common.QuestRecord.CreateBitBuffer", ::D2Common::QuestRecord::d2lua_ov_6543, 6, "pp", "D2BitBufferStrc|D2PoolManagerStrc"),
-    D2LUA_OV(6544, "D2Common.QuestRecord.FreeQuestRecordPool", ::D2Common::QuestRecord::d2lua_ov_6544, 6, "vpp", "D2PoolManagerStrc|D2BitBufferStrc"),
-    D2LUA_OV(6545, "D2Common.QuestRecord.ReadQuestRecordFromBuffer", ::D2Common::QuestRecord::d2lua_ov_6545, 6, "vppnn", "D2BitBufferStrc|char"),
-    D2LUA_OV(6546, "D2Common.QuestRecord.CopyQuestBitBuffer", ::D2Common::QuestRecord::d2lua_ov_6546, 6, "vppnn", "D2BitBufferStrc|uint8_t"),
-    D2LUA_OV(6547, "D2Common.QuestRecord.Unreferenced_0065c5a0", ::D2Common::QuestRecord::d2lua_ov_6547, 6, "pn", "D2PropertiesTxt"),
+    D2LUA_OV(6516, "D2Common.QuestRecord.GetQuestState", ::D2Common::QuestRecord::d2lua_ov_6516, 6, "npnn", "D2BitBufferStrc"),
+    D2LUA_OV(6517, "D2Common.QuestRecord.SetQuestState", ::D2Common::QuestRecord::d2lua_ov_6517, 6, "vpnn", "D2BitBufferStrc"),
+    D2LUA_OV(6518, "D2Common.QuestRecord.UnsetQuestState", ::D2Common::QuestRecord::d2lua_ov_6518, 6, "vpnn", "D2BitBufferStrc"),
+    D2LUA_OV(6519, "D2Common.QuestRecord.UnsetQuestStepStates", ::D2Common::QuestRecord::d2lua_ov_6519, 6, "vpn", "D2BitBufferStrc"),
+    D2LUA_OV(6520, "D2Common.QuestRecord.CreateBitBuffer", ::D2Common::QuestRecord::d2lua_ov_6520, 6, "pp", "D2BitBufferStrc|D2PoolManagerStrc"),
+    D2LUA_OV(6521, "D2Common.QuestRecord.FreeQuestRecordPool", ::D2Common::QuestRecord::d2lua_ov_6521, 6, "vpp", "D2PoolManagerStrc|D2BitBufferStrc"),
+    D2LUA_OV(6522, "D2Common.QuestRecord.ReadQuestRecordFromBuffer", ::D2Common::QuestRecord::d2lua_ov_6522, 6, "vppnn", "D2BitBufferStrc|char"),
+    D2LUA_OV(6523, "D2Common.QuestRecord.CopyQuestBitBuffer", ::D2Common::QuestRecord::d2lua_ov_6523, 6, "vppnn", "D2BitBufferStrc|uint8_t"),
+    D2LUA_OV(6524, "D2Common.QuestRecord.Unreferenced_0065c5a0", ::D2Common::QuestRecord::d2lua_ov_6524, 6, "pn", "D2PropertiesTxt"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_QuestRecord_QuestRecord = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

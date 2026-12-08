@@ -4,234 +4,234 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11244 = &UNITS_SetNextUnit; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11245 = &GetNextUnit; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11246 = &SUNIT_FillWarpData; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11247 = static_cast<void (__fastcall *)(D2UnitStrc *, D2SeedStrc *)>(&SetSeed); }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11248 = &SetItemSeeds; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11249 = &UNITS_IncrementUnitGUIDCounter; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11250 = &Unreferenced_00552f20; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11251 = &UNITS_GetHashTableSlot; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11252 = &FindUnitFromTable; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11253 = static_cast<D2UnitStrc * (__fastcall *)(::SGAMEDATA *, D2UnitStrc *)>(&GetOwnerUnit); }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11254 = &GetKillerUnit; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11255 = &UNITS_InsertUnitIntoHashTable; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11256 = &UNITS_RemoveUnitFromHashTable; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11257 = &IsRoomOccupied; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11258 = &SetClient; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11259 = &SUNIT_GetClient; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11260 = &UNITS_SendUnitUpdateToClient; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11261 = &UNITS_ClearUpdateData; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11262 = &SetupUpdateEvent_AttachEventSound; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11263 = &InitAnimFrame; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11264 = &GetTarget; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11265 = &GetTargetEx; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11266 = &FreeCombatAndChangeAnimMode; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11267 = &LinkPortalCoords; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11268 = &UNITS_SetStaticPathRoomCoords; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11269 = &UNITS_FindPortalOwnerUnit; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11270 = &IteratePlayerOrMonsterUnits; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11271 = &IterateAllUnits; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11272 = &SetTimerListIfUnitExists; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11273 = &GetTimerList; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11274 = &UNITS_ClearAnimTimerEvents; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11275 = &UNITS_SetupAnimTimerEvents; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11276 = &UNITS_SetupAnimTimerEventsFromPercent; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11277 = &UNITS_SetupAnimTimerEventsWithDelay; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11278 = &UNITS_SetupAnimTimerEventsFromFrame; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11279 = &UNITS_ClearAnimAndTriggerEndAnim; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11280 = &GetTypeAndMode; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11281 = &GetGamePointer; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11282 = &SetNecroPet; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11283 = &GetNecroPet; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11284 = &SetSparklyChestFlag; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11285 = &GetSparklyChestFlag; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11286 = &GetInteractInfo; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11287 = &SetInteractInfo; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11288 = &ClearInteractInfo; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11289 = &CheckForModeZeroDeath; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11290 = &UNITS_CheckIfCanAttackTarget; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11291 = &UNITS_CheckSkillTargetAlignment; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11292 = &UNITS_OnAlignmentChanged; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11293 = &SetAlignment; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11294 = &SetUninterruptableState; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11295 = &PLAYER_CancelMapReveal; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11296 = &UNITS_GetTargetRoom; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11297 = &GetPartyId; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11298 = &SetDamageHitClass; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11299 = &UNITS_UpdateRoomClientVisibility; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11300 = &UNITS_PlaceUnitInRoom; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11301 = &UNITS_RelocateUnitToRoom; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11302 = &UNITS_ProcessUnitMovement; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11303 = &GetInteractedNpc; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11304 = &UNITS_CanUseSkillOnTarget; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11305 = &SKILL_CanUnitTargetAlly; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11306 = &SUNIT_RelocateUnit; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11307 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, D2UnitStrc *)>(&TakeStairs); }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11308 = &CreateUnit; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11309 = &ClearInteractOnFreePlayer; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11310 = &UNITS_UnlinkUnitFromRoom; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11311 = &FreeServerUnit; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11312 = &FreeWarpUnits; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11313 = &SpawnUnitByType; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11314 = &SUNIT_SpawnPresetUnit; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11315 = &SUNIT_SpawnPresetUnitsForRoom; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11316 = &UNITS_FreeInventoryItems; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11317 = &Clear_Unref_005de320; }
-namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11318 = &StaticInit_gnSeedCounter; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11221 = &UNITS_SetNextUnit; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11222 = &GetNextUnit; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11223 = &SUNIT_FillWarpData; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11224 = static_cast<void (__fastcall *)(D2UnitStrc *, D2SeedStrc *)>(&SetSeed); }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11225 = &SetItemSeeds; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11226 = &UNITS_IncrementUnitGUIDCounter; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11227 = &Unreferenced_00552f20; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11228 = &UNITS_GetHashTableSlot; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11229 = &FindUnitFromTable; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11230 = static_cast<D2UnitStrc * (__fastcall *)(::SGAMEDATA *, D2UnitStrc *)>(&GetOwnerUnit); }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11231 = &GetKillerUnit; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11232 = &UNITS_InsertUnitIntoHashTable; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11233 = &UNITS_RemoveUnitFromHashTable; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11234 = &IsRoomOccupied; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11235 = &SetClient; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11236 = &SUNIT_GetClient; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11237 = &UNITS_SendUnitUpdateToClient; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11238 = &UNITS_ClearUpdateData; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11239 = &SetupUpdateEvent_AttachEventSound; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11240 = &InitAnimFrame; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11241 = &GetTarget; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11242 = &GetTargetEx; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11243 = &FreeCombatAndChangeAnimMode; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11244 = &LinkPortalCoords; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11245 = &UNITS_SetStaticPathRoomCoords; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11246 = &UNITS_FindPortalOwnerUnit; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11247 = &IteratePlayerOrMonsterUnits; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11248 = &IterateAllUnits; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11249 = &SetTimerListIfUnitExists; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11250 = &GetTimerList; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11251 = &UNITS_ClearAnimTimerEvents; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11252 = &UNITS_SetupAnimTimerEvents; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11253 = &UNITS_SetupAnimTimerEventsFromPercent; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11254 = &UNITS_SetupAnimTimerEventsWithDelay; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11255 = &UNITS_SetupAnimTimerEventsFromFrame; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11256 = &UNITS_ClearAnimAndTriggerEndAnim; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11257 = &GetTypeAndMode; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11258 = &GetGamePointer; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11259 = &SetNecroPet; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11260 = &GetNecroPet; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11261 = &SetSparklyChestFlag; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11262 = &GetSparklyChestFlag; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11263 = &GetInteractInfo; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11264 = &SetInteractInfo; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11265 = &ClearInteractInfo; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11266 = &CheckForModeZeroDeath; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11267 = &UNITS_CheckIfCanAttackTarget; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11268 = &UNITS_CheckSkillTargetAlignment; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11269 = &UNITS_OnAlignmentChanged; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11270 = &SetAlignment; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11271 = &SetUninterruptableState; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11272 = &PLAYER_CancelMapReveal; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11273 = &UNITS_GetTargetRoom; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11274 = &GetPartyId; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11275 = &SetDamageHitClass; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11276 = &UNITS_UpdateRoomClientVisibility; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11277 = &UNITS_PlaceUnitInRoom; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11278 = &UNITS_RelocateUnitToRoom; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11279 = &UNITS_ProcessUnitMovement; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11280 = &GetInteractedNpc; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11281 = &UNITS_CanUseSkillOnTarget; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11282 = &SKILL_CanUnitTargetAlly; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11283 = &SUNIT_RelocateUnit; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11284 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, D2UnitStrc *)>(&TakeStairs); }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11285 = &CreateUnit; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11286 = &ClearInteractOnFreePlayer; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11287 = &UNITS_UnlinkUnitFromRoom; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11288 = &FreeServerUnit; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11289 = &FreeWarpUnits; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11290 = &SpawnUnitByType; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11291 = &SUNIT_SpawnPresetUnit; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11292 = &SUNIT_SpawnPresetUnitsForRoom; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11293 = &UNITS_FreeInventoryItems; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11294 = &Clear_Unref_005de320; }
+namespace D2Game::UNIT::SUnit { constexpr auto d2lua_ov_11295 = &StaticInit_gnSeedCounter; }
 
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_SetNextUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11244, "vww");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetNextUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11245, "ww");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SUNIT_FillWarpData", ::D2Game::UNIT::SUnit::d2lua_ov_11246, "vwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetSeed", ::D2Game::UNIT::SUnit::d2lua_ov_11247, "vwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetItemSeeds", ::D2Game::UNIT::SUnit::d2lua_ov_11248, "vwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_IncrementUnitGUIDCounter", ::D2Game::UNIT::SUnit::d2lua_ov_11249, "npn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.Unreferenced_00552f20", ::D2Game::UNIT::SUnit::d2lua_ov_11250, "nn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_GetHashTableSlot", ::D2Game::UNIT::SUnit::d2lua_ov_11251, "pnpn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.FindUnitFromTable", ::D2Game::UNIT::SUnit::d2lua_ov_11252, "wpnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetOwnerUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11253, "wpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetKillerUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11254, "wpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_InsertUnitIntoHashTable", ::D2Game::UNIT::SUnit::d2lua_ov_11255, "vwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_RemoveUnitFromHashTable", ::D2Game::UNIT::SUnit::d2lua_ov_11256, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.IsRoomOccupied", ::D2Game::UNIT::SUnit::d2lua_ov_11257, "nw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetClient", ::D2Game::UNIT::SUnit::d2lua_ov_11258, "vwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SUNIT_GetClient", ::D2Game::UNIT::SUnit::d2lua_ov_11259, "pwpn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_SendUnitUpdateToClient", ::D2Game::UNIT::SUnit::d2lua_ov_11260, "vwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_ClearUpdateData", ::D2Game::UNIT::SUnit::d2lua_ov_11261, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetupUpdateEvent_AttachEventSound", ::D2Game::UNIT::SUnit::d2lua_ov_11262, "vwnw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.InitAnimFrame", ::D2Game::UNIT::SUnit::d2lua_ov_11263, "vw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetTarget", ::D2Game::UNIT::SUnit::d2lua_ov_11264, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetTargetEx", ::D2Game::UNIT::SUnit::d2lua_ov_11265, "wpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.FreeCombatAndChangeAnimMode", ::D2Game::UNIT::SUnit::d2lua_ov_11266, "vpwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.LinkPortalCoords", ::D2Game::UNIT::SUnit::d2lua_ov_11267, "vww");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_SetStaticPathRoomCoords", ::D2Game::UNIT::SUnit::d2lua_ov_11268, "vwpnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_FindPortalOwnerUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11269, "wpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.IteratePlayerOrMonsterUnits", ::D2Game::UNIT::SUnit::d2lua_ov_11270, "wpnpp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.IterateAllUnits", ::D2Game::UNIT::SUnit::d2lua_ov_11271, "vppp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetTimerListIfUnitExists", ::D2Game::UNIT::SUnit::d2lua_ov_11272, "vwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetTimerList", ::D2Game::UNIT::SUnit::d2lua_ov_11273, "pw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_ClearAnimTimerEvents", ::D2Game::UNIT::SUnit::d2lua_ov_11274, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_SetupAnimTimerEvents", ::D2Game::UNIT::SUnit::d2lua_ov_11275, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_SetupAnimTimerEventsFromPercent", ::D2Game::UNIT::SUnit::d2lua_ov_11276, "vpwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_SetupAnimTimerEventsWithDelay", ::D2Game::UNIT::SUnit::d2lua_ov_11277, "vpwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_SetupAnimTimerEventsFromFrame", ::D2Game::UNIT::SUnit::d2lua_ov_11278, "vpwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_ClearAnimAndTriggerEndAnim", ::D2Game::UNIT::SUnit::d2lua_ov_11279, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetTypeAndMode", ::D2Game::UNIT::SUnit::d2lua_ov_11280, "vwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetGamePointer", ::D2Game::UNIT::SUnit::d2lua_ov_11281, "pw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetNecroPet", ::D2Game::UNIT::SUnit::d2lua_ov_11282, "vwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetNecroPet", ::D2Game::UNIT::SUnit::d2lua_ov_11283, "nw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetSparklyChestFlag", ::D2Game::UNIT::SUnit::d2lua_ov_11284, "vwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetSparklyChestFlag", ::D2Game::UNIT::SUnit::d2lua_ov_11285, "nw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetInteractInfo", ::D2Game::UNIT::SUnit::d2lua_ov_11286, "nwpp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetInteractInfo", ::D2Game::UNIT::SUnit::d2lua_ov_11287, "vwnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.ClearInteractInfo", ::D2Game::UNIT::SUnit::d2lua_ov_11288, "vw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.CheckForModeZeroDeath", ::D2Game::UNIT::SUnit::d2lua_ov_11289, "nw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_CheckIfCanAttackTarget", ::D2Game::UNIT::SUnit::d2lua_ov_11290, "npww");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_CheckSkillTargetAlignment", ::D2Game::UNIT::SUnit::d2lua_ov_11291, "npwwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_OnAlignmentChanged", ::D2Game::UNIT::SUnit::d2lua_ov_11292, "vnnwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetAlignment", ::D2Game::UNIT::SUnit::d2lua_ov_11293, "vwnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetUninterruptableState", ::D2Game::UNIT::SUnit::d2lua_ov_11294, "vwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.PLAYER_CancelMapReveal", ::D2Game::UNIT::SUnit::d2lua_ov_11295, "npwnnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_GetTargetRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11296, "ppw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetPartyId", ::D2Game::UNIT::SUnit::d2lua_ov_11297, "nw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetDamageHitClass", ::D2Game::UNIT::SUnit::d2lua_ov_11298, "npn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_UpdateRoomClientVisibility", ::D2Game::UNIT::SUnit::d2lua_ov_11299, "vpwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_PlaceUnitInRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11300, "vwnnppn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_RelocateUnitToRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11301, "vpwpnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_ProcessUnitMovement", ::D2Game::UNIT::SUnit::d2lua_ov_11302, "npw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetInteractedNpc", ::D2Game::UNIT::SUnit::d2lua_ov_11303, "wpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_CanUseSkillOnTarget", ::D2Game::UNIT::SUnit::d2lua_ov_11304, "npwwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SKILL_CanUnitTargetAlly", ::D2Game::UNIT::SUnit::d2lua_ov_11305, "npww");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SUNIT_RelocateUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11306, "npwpnnnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.TakeStairs", ::D2Game::UNIT::SUnit::d2lua_ov_11307, "vpww");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.CreateUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11308, "wnnnnppnnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.ClearInteractOnFreePlayer", ::D2Game::UNIT::SUnit::d2lua_ov_11309, "vwp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_UnlinkUnitFromRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11310, "vwpn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.FreeServerUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11311, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.FreeWarpUnits", ::D2Game::UNIT::SUnit::d2lua_ov_11312, "vp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SpawnUnitByType", ::D2Game::UNIT::SUnit::d2lua_ov_11313, "wppnnnnnn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SUNIT_SpawnPresetUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11314, "vppp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SUNIT_SpawnPresetUnitsForRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11315, "vpp");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_FreeInventoryItems", ::D2Game::UNIT::SUnit::d2lua_ov_11316, "vpw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.Clear_Unref_005de320", ::D2Game::UNIT::SUnit::d2lua_ov_11317, "vwn");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnit.StaticInit_gnSeedCounter", ::D2Game::UNIT::SUnit::d2lua_ov_11318, "v");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_SetNextUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11221, "vww");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetNextUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11222, "ww");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SUNIT_FillWarpData", ::D2Game::UNIT::SUnit::d2lua_ov_11223, "vwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetSeed", ::D2Game::UNIT::SUnit::d2lua_ov_11224, "vwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetItemSeeds", ::D2Game::UNIT::SUnit::d2lua_ov_11225, "vwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_IncrementUnitGUIDCounter", ::D2Game::UNIT::SUnit::d2lua_ov_11226, "npn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.Unreferenced_00552f20", ::D2Game::UNIT::SUnit::d2lua_ov_11227, "nn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_GetHashTableSlot", ::D2Game::UNIT::SUnit::d2lua_ov_11228, "pnpn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.FindUnitFromTable", ::D2Game::UNIT::SUnit::d2lua_ov_11229, "wpnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetOwnerUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11230, "wpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetKillerUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11231, "wpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_InsertUnitIntoHashTable", ::D2Game::UNIT::SUnit::d2lua_ov_11232, "vwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_RemoveUnitFromHashTable", ::D2Game::UNIT::SUnit::d2lua_ov_11233, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.IsRoomOccupied", ::D2Game::UNIT::SUnit::d2lua_ov_11234, "nw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetClient", ::D2Game::UNIT::SUnit::d2lua_ov_11235, "vwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SUNIT_GetClient", ::D2Game::UNIT::SUnit::d2lua_ov_11236, "pwpn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_SendUnitUpdateToClient", ::D2Game::UNIT::SUnit::d2lua_ov_11237, "vwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_ClearUpdateData", ::D2Game::UNIT::SUnit::d2lua_ov_11238, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetupUpdateEvent_AttachEventSound", ::D2Game::UNIT::SUnit::d2lua_ov_11239, "vwnw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.InitAnimFrame", ::D2Game::UNIT::SUnit::d2lua_ov_11240, "vw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetTarget", ::D2Game::UNIT::SUnit::d2lua_ov_11241, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetTargetEx", ::D2Game::UNIT::SUnit::d2lua_ov_11242, "wpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.FreeCombatAndChangeAnimMode", ::D2Game::UNIT::SUnit::d2lua_ov_11243, "vpwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.LinkPortalCoords", ::D2Game::UNIT::SUnit::d2lua_ov_11244, "vww");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_SetStaticPathRoomCoords", ::D2Game::UNIT::SUnit::d2lua_ov_11245, "vwpnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_FindPortalOwnerUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11246, "wpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.IteratePlayerOrMonsterUnits", ::D2Game::UNIT::SUnit::d2lua_ov_11247, "wpnpp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.IterateAllUnits", ::D2Game::UNIT::SUnit::d2lua_ov_11248, "vppp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetTimerListIfUnitExists", ::D2Game::UNIT::SUnit::d2lua_ov_11249, "vwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetTimerList", ::D2Game::UNIT::SUnit::d2lua_ov_11250, "pw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_ClearAnimTimerEvents", ::D2Game::UNIT::SUnit::d2lua_ov_11251, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_SetupAnimTimerEvents", ::D2Game::UNIT::SUnit::d2lua_ov_11252, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_SetupAnimTimerEventsFromPercent", ::D2Game::UNIT::SUnit::d2lua_ov_11253, "vpwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_SetupAnimTimerEventsWithDelay", ::D2Game::UNIT::SUnit::d2lua_ov_11254, "vpwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_SetupAnimTimerEventsFromFrame", ::D2Game::UNIT::SUnit::d2lua_ov_11255, "vpwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_ClearAnimAndTriggerEndAnim", ::D2Game::UNIT::SUnit::d2lua_ov_11256, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetTypeAndMode", ::D2Game::UNIT::SUnit::d2lua_ov_11257, "vwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetGamePointer", ::D2Game::UNIT::SUnit::d2lua_ov_11258, "pw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetNecroPet", ::D2Game::UNIT::SUnit::d2lua_ov_11259, "vwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetNecroPet", ::D2Game::UNIT::SUnit::d2lua_ov_11260, "nw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetSparklyChestFlag", ::D2Game::UNIT::SUnit::d2lua_ov_11261, "vwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetSparklyChestFlag", ::D2Game::UNIT::SUnit::d2lua_ov_11262, "nw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetInteractInfo", ::D2Game::UNIT::SUnit::d2lua_ov_11263, "nwpp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetInteractInfo", ::D2Game::UNIT::SUnit::d2lua_ov_11264, "vwnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.ClearInteractInfo", ::D2Game::UNIT::SUnit::d2lua_ov_11265, "vw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.CheckForModeZeroDeath", ::D2Game::UNIT::SUnit::d2lua_ov_11266, "nw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_CheckIfCanAttackTarget", ::D2Game::UNIT::SUnit::d2lua_ov_11267, "npww");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_CheckSkillTargetAlignment", ::D2Game::UNIT::SUnit::d2lua_ov_11268, "npwwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_OnAlignmentChanged", ::D2Game::UNIT::SUnit::d2lua_ov_11269, "vnnwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetAlignment", ::D2Game::UNIT::SUnit::d2lua_ov_11270, "vwnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetUninterruptableState", ::D2Game::UNIT::SUnit::d2lua_ov_11271, "vwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.PLAYER_CancelMapReveal", ::D2Game::UNIT::SUnit::d2lua_ov_11272, "npwnnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_GetTargetRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11273, "ppw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetPartyId", ::D2Game::UNIT::SUnit::d2lua_ov_11274, "nw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SetDamageHitClass", ::D2Game::UNIT::SUnit::d2lua_ov_11275, "npn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_UpdateRoomClientVisibility", ::D2Game::UNIT::SUnit::d2lua_ov_11276, "vpwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_PlaceUnitInRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11277, "vwnnppn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_RelocateUnitToRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11278, "vpwpnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_ProcessUnitMovement", ::D2Game::UNIT::SUnit::d2lua_ov_11279, "npw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.GetInteractedNpc", ::D2Game::UNIT::SUnit::d2lua_ov_11280, "wpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_CanUseSkillOnTarget", ::D2Game::UNIT::SUnit::d2lua_ov_11281, "npwwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SKILL_CanUnitTargetAlly", ::D2Game::UNIT::SUnit::d2lua_ov_11282, "npww");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SUNIT_RelocateUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11283, "npwpnnnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.TakeStairs", ::D2Game::UNIT::SUnit::d2lua_ov_11284, "vpww");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.CreateUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11285, "wnnnnppnnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.ClearInteractOnFreePlayer", ::D2Game::UNIT::SUnit::d2lua_ov_11286, "vwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_UnlinkUnitFromRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11287, "vwpn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.FreeServerUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11288, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.FreeWarpUnits", ::D2Game::UNIT::SUnit::d2lua_ov_11289, "vp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SpawnUnitByType", ::D2Game::UNIT::SUnit::d2lua_ov_11290, "wppnnnnnn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SUNIT_SpawnPresetUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11291, "vppp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.SUNIT_SpawnPresetUnitsForRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11292, "vpp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.UNITS_FreeInventoryItems", ::D2Game::UNIT::SUnit::d2lua_ov_11293, "vpw");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.Clear_Unref_005de320", ::D2Game::UNIT::SUnit::d2lua_ov_11294, "vwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnit.StaticInit_gnSeedCounter", ::D2Game::UNIT::SUnit::d2lua_ov_11295, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11244, "D2Game.UNIT.SUnit.UNITS_SetNextUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11244, 2, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11245, "D2Game.UNIT.SUnit.GetNextUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11245, 2, "ww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11246, "D2Game.UNIT.SUnit.SUNIT_FillWarpData", ::D2Game::UNIT::SUnit::d2lua_ov_11246, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(11247, "D2Game.UNIT.SUnit.SetSeed", ::D2Game::UNIT::SUnit::d2lua_ov_11247, 2, "vwp", "D2UnitStrc|D2SeedStrc"),
-    D2LUA_OV(11248, "D2Game.UNIT.SUnit.SetItemSeeds", ::D2Game::UNIT::SUnit::d2lua_ov_11248, 2, "vwp", "D2UnitStrc|D2SeedStrc"),
-    D2LUA_OV(11249, "D2Game.UNIT.SUnit.UNITS_IncrementUnitGUIDCounter", ::D2Game::UNIT::SUnit::d2lua_ov_11249, 2, "npn", "SGAMEDATA"),
-    D2LUA_OV(11250, "D2Game.UNIT.SUnit.Unreferenced_00552f20", ::D2Game::UNIT::SUnit::d2lua_ov_11250, 2, "nn", ""),
-    D2LUA_OV(11251, "D2Game.UNIT.SUnit.UNITS_GetHashTableSlot", ::D2Game::UNIT::SUnit::d2lua_ov_11251, 2, "pnpn", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(11252, "D2Game.UNIT.SUnit.FindUnitFromTable", ::D2Game::UNIT::SUnit::d2lua_ov_11252, 2, "wpnn", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(11253, "D2Game.UNIT.SUnit.GetOwnerUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11253, 2, "wpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11254, "D2Game.UNIT.SUnit.GetKillerUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11254, 2, "wpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11255, "D2Game.UNIT.SUnit.UNITS_InsertUnitIntoHashTable", ::D2Game::UNIT::SUnit::d2lua_ov_11255, 2, "vwp", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(11256, "D2Game.UNIT.SUnit.UNITS_RemoveUnitFromHashTable", ::D2Game::UNIT::SUnit::d2lua_ov_11256, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11257, "D2Game.UNIT.SUnit.IsRoomOccupied", ::D2Game::UNIT::SUnit::d2lua_ov_11257, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(11258, "D2Game.UNIT.SUnit.SetClient", ::D2Game::UNIT::SUnit::d2lua_ov_11258, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(11259, "D2Game.UNIT.SUnit.SUNIT_GetClient", ::D2Game::UNIT::SUnit::d2lua_ov_11259, 2, "pwpn", "D2ClientStrc|D2UnitStrc|char"),
-    D2LUA_OV(11260, "D2Game.UNIT.SUnit.UNITS_SendUnitUpdateToClient", ::D2Game::UNIT::SUnit::d2lua_ov_11260, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(11261, "D2Game.UNIT.SUnit.UNITS_ClearUpdateData", ::D2Game::UNIT::SUnit::d2lua_ov_11261, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11262, "D2Game.UNIT.SUnit.SetupUpdateEvent_AttachEventSound", ::D2Game::UNIT::SUnit::d2lua_ov_11262, 2, "vwnw", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11263, "D2Game.UNIT.SUnit.InitAnimFrame", ::D2Game::UNIT::SUnit::d2lua_ov_11263, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(11264, "D2Game.UNIT.SUnit.GetTarget", ::D2Game::UNIT::SUnit::d2lua_ov_11264, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11265, "D2Game.UNIT.SUnit.GetTargetEx", ::D2Game::UNIT::SUnit::d2lua_ov_11265, 2, "wpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11266, "D2Game.UNIT.SUnit.FreeCombatAndChangeAnimMode", ::D2Game::UNIT::SUnit::d2lua_ov_11266, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11267, "D2Game.UNIT.SUnit.LinkPortalCoords", ::D2Game::UNIT::SUnit::d2lua_ov_11267, 2, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11268, "D2Game.UNIT.SUnit.UNITS_SetStaticPathRoomCoords", ::D2Game::UNIT::SUnit::d2lua_ov_11268, 2, "vwpnn", "D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(11269, "D2Game.UNIT.SUnit.UNITS_FindPortalOwnerUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11269, 2, "wpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11270, "D2Game.UNIT.SUnit.IteratePlayerOrMonsterUnits", ::D2Game::UNIT::SUnit::d2lua_ov_11270, 2, "wpnpp", "D2UnitStrc|SGAMEDATA|void|fpExecuteOnUnitFunction"),
-    D2LUA_OV(11271, "D2Game.UNIT.SUnit.IterateAllUnits", ::D2Game::UNIT::SUnit::d2lua_ov_11271, 2, "vppp", "SGAMEDATA|fpSUnitIterateCallback|void"),
-    D2LUA_OV(11272, "D2Game.UNIT.SUnit.SetTimerListIfUnitExists", ::D2Game::UNIT::SUnit::d2lua_ov_11272, 2, "vwp", "D2UnitStrc|D2TimerStrc"),
-    D2LUA_OV(11273, "D2Game.UNIT.SUnit.GetTimerList", ::D2Game::UNIT::SUnit::d2lua_ov_11273, 2, "pw", "D2TimerStrc|D2UnitStrc"),
-    D2LUA_OV(11274, "D2Game.UNIT.SUnit.UNITS_ClearAnimTimerEvents", ::D2Game::UNIT::SUnit::d2lua_ov_11274, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11275, "D2Game.UNIT.SUnit.UNITS_SetupAnimTimerEvents", ::D2Game::UNIT::SUnit::d2lua_ov_11275, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11276, "D2Game.UNIT.SUnit.UNITS_SetupAnimTimerEventsFromPercent", ::D2Game::UNIT::SUnit::d2lua_ov_11276, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11277, "D2Game.UNIT.SUnit.UNITS_SetupAnimTimerEventsWithDelay", ::D2Game::UNIT::SUnit::d2lua_ov_11277, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11278, "D2Game.UNIT.SUnit.UNITS_SetupAnimTimerEventsFromFrame", ::D2Game::UNIT::SUnit::d2lua_ov_11278, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11279, "D2Game.UNIT.SUnit.UNITS_ClearAnimAndTriggerEndAnim", ::D2Game::UNIT::SUnit::d2lua_ov_11279, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11280, "D2Game.UNIT.SUnit.GetTypeAndMode", ::D2Game::UNIT::SUnit::d2lua_ov_11280, 2, "vwp", "D2UnitStrc|D2QServerUnitRecordStrc"),
-    D2LUA_OV(11281, "D2Game.UNIT.SUnit.GetGamePointer", ::D2Game::UNIT::SUnit::d2lua_ov_11281, 2, "pw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11282, "D2Game.UNIT.SUnit.SetNecroPet", ::D2Game::UNIT::SUnit::d2lua_ov_11282, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(11283, "D2Game.UNIT.SUnit.GetNecroPet", ::D2Game::UNIT::SUnit::d2lua_ov_11283, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(11284, "D2Game.UNIT.SUnit.SetSparklyChestFlag", ::D2Game::UNIT::SUnit::d2lua_ov_11284, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(11285, "D2Game.UNIT.SUnit.GetSparklyChestFlag", ::D2Game::UNIT::SUnit::d2lua_ov_11285, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(11286, "D2Game.UNIT.SUnit.GetInteractInfo", ::D2Game::UNIT::SUnit::d2lua_ov_11286, 2, "nwpp", "D2UnitStrc|eD2UnitType|uint32_t"),
-    D2LUA_OV(11287, "D2Game.UNIT.SUnit.SetInteractInfo", ::D2Game::UNIT::SUnit::d2lua_ov_11287, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(11288, "D2Game.UNIT.SUnit.ClearInteractInfo", ::D2Game::UNIT::SUnit::d2lua_ov_11288, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(11289, "D2Game.UNIT.SUnit.CheckForModeZeroDeath", ::D2Game::UNIT::SUnit::d2lua_ov_11289, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(11290, "D2Game.UNIT.SUnit.UNITS_CheckIfCanAttackTarget", ::D2Game::UNIT::SUnit::d2lua_ov_11290, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11291, "D2Game.UNIT.SUnit.UNITS_CheckSkillTargetAlignment", ::D2Game::UNIT::SUnit::d2lua_ov_11291, 2, "npwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11292, "D2Game.UNIT.SUnit.UNITS_OnAlignmentChanged", ::D2Game::UNIT::SUnit::d2lua_ov_11292, 2, "vnnwn", "D2UnitStrc"),
-    D2LUA_OV(11293, "D2Game.UNIT.SUnit.SetAlignment", ::D2Game::UNIT::SUnit::d2lua_ov_11293, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(11294, "D2Game.UNIT.SUnit.SetUninterruptableState", ::D2Game::UNIT::SUnit::d2lua_ov_11294, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(11295, "D2Game.UNIT.SUnit.PLAYER_CancelMapReveal", ::D2Game::UNIT::SUnit::d2lua_ov_11295, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11296, "D2Game.UNIT.SUnit.UNITS_GetTargetRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11296, 2, "ppw", "D2RoomStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11297, "D2Game.UNIT.SUnit.GetPartyId", ::D2Game::UNIT::SUnit::d2lua_ov_11297, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(11298, "D2Game.UNIT.SUnit.SetDamageHitClass", ::D2Game::UNIT::SUnit::d2lua_ov_11298, 2, "npn", "D2DamageStrc"),
-    D2LUA_OV(11299, "D2Game.UNIT.SUnit.UNITS_UpdateRoomClientVisibility", ::D2Game::UNIT::SUnit::d2lua_ov_11299, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(11300, "D2Game.UNIT.SUnit.UNITS_PlaceUnitInRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11300, 2, "vwnnppn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(11301, "D2Game.UNIT.SUnit.UNITS_RelocateUnitToRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11301, 2, "vpwpnn", "SGAMEDATA|D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(11302, "D2Game.UNIT.SUnit.UNITS_ProcessUnitMovement", ::D2Game::UNIT::SUnit::d2lua_ov_11302, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11303, "D2Game.UNIT.SUnit.GetInteractedNpc", ::D2Game::UNIT::SUnit::d2lua_ov_11303, 2, "wpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11304, "D2Game.UNIT.SUnit.UNITS_CanUseSkillOnTarget", ::D2Game::UNIT::SUnit::d2lua_ov_11304, 2, "npwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11305, "D2Game.UNIT.SUnit.SKILL_CanUnitTargetAlly", ::D2Game::UNIT::SUnit::d2lua_ov_11305, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11306, "D2Game.UNIT.SUnit.SUNIT_RelocateUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11306, 2, "npwpnnnn", "SGAMEDATA|D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(11307, "D2Game.UNIT.SUnit.TakeStairs", ::D2Game::UNIT::SUnit::d2lua_ov_11307, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11308, "D2Game.UNIT.SUnit.CreateUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11308, 2, "wnnnnppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(11309, "D2Game.UNIT.SUnit.ClearInteractOnFreePlayer", ::D2Game::UNIT::SUnit::d2lua_ov_11309, 2, "vwp", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(11310, "D2Game.UNIT.SUnit.UNITS_UnlinkUnitFromRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11310, 2, "vwpn", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(11311, "D2Game.UNIT.SUnit.FreeServerUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11311, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11312, "D2Game.UNIT.SUnit.FreeWarpUnits", ::D2Game::UNIT::SUnit::d2lua_ov_11312, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(11313, "D2Game.UNIT.SUnit.SpawnUnitByType", ::D2Game::UNIT::SUnit::d2lua_ov_11313, 2, "wppnnnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(11314, "D2Game.UNIT.SUnit.SUNIT_SpawnPresetUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11314, 2, "vppp", "SGAMEDATA|D2RoomStrc|D2PresetUnitStrc"),
-    D2LUA_OV(11315, "D2Game.UNIT.SUnit.SUNIT_SpawnPresetUnitsForRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11315, 2, "vpp", "SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(11316, "D2Game.UNIT.SUnit.UNITS_FreeInventoryItems", ::D2Game::UNIT::SUnit::d2lua_ov_11316, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11317, "D2Game.UNIT.SUnit.Clear_Unref_005de320", ::D2Game::UNIT::SUnit::d2lua_ov_11317, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(11318, "D2Game.UNIT.SUnit.StaticInit_gnSeedCounter", ::D2Game::UNIT::SUnit::d2lua_ov_11318, 2, "v", ""),
+    D2LUA_OV(11221, "D2Game.UNIT.SUnit.UNITS_SetNextUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11221, 2, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11222, "D2Game.UNIT.SUnit.GetNextUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11222, 2, "ww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11223, "D2Game.UNIT.SUnit.SUNIT_FillWarpData", ::D2Game::UNIT::SUnit::d2lua_ov_11223, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(11224, "D2Game.UNIT.SUnit.SetSeed", ::D2Game::UNIT::SUnit::d2lua_ov_11224, 2, "vwp", "D2UnitStrc|D2SeedStrc"),
+    D2LUA_OV(11225, "D2Game.UNIT.SUnit.SetItemSeeds", ::D2Game::UNIT::SUnit::d2lua_ov_11225, 2, "vwp", "D2UnitStrc|D2SeedStrc"),
+    D2LUA_OV(11226, "D2Game.UNIT.SUnit.UNITS_IncrementUnitGUIDCounter", ::D2Game::UNIT::SUnit::d2lua_ov_11226, 2, "npn", "SGAMEDATA"),
+    D2LUA_OV(11227, "D2Game.UNIT.SUnit.Unreferenced_00552f20", ::D2Game::UNIT::SUnit::d2lua_ov_11227, 2, "nn", ""),
+    D2LUA_OV(11228, "D2Game.UNIT.SUnit.UNITS_GetHashTableSlot", ::D2Game::UNIT::SUnit::d2lua_ov_11228, 2, "pnpn", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(11229, "D2Game.UNIT.SUnit.FindUnitFromTable", ::D2Game::UNIT::SUnit::d2lua_ov_11229, 2, "wpnn", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(11230, "D2Game.UNIT.SUnit.GetOwnerUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11230, 2, "wpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11231, "D2Game.UNIT.SUnit.GetKillerUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11231, 2, "wpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11232, "D2Game.UNIT.SUnit.UNITS_InsertUnitIntoHashTable", ::D2Game::UNIT::SUnit::d2lua_ov_11232, 2, "vwp", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(11233, "D2Game.UNIT.SUnit.UNITS_RemoveUnitFromHashTable", ::D2Game::UNIT::SUnit::d2lua_ov_11233, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11234, "D2Game.UNIT.SUnit.IsRoomOccupied", ::D2Game::UNIT::SUnit::d2lua_ov_11234, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(11235, "D2Game.UNIT.SUnit.SetClient", ::D2Game::UNIT::SUnit::d2lua_ov_11235, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(11236, "D2Game.UNIT.SUnit.SUNIT_GetClient", ::D2Game::UNIT::SUnit::d2lua_ov_11236, 2, "pwpn", "D2ClientStrc|D2UnitStrc|char"),
+    D2LUA_OV(11237, "D2Game.UNIT.SUnit.UNITS_SendUnitUpdateToClient", ::D2Game::UNIT::SUnit::d2lua_ov_11237, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(11238, "D2Game.UNIT.SUnit.UNITS_ClearUpdateData", ::D2Game::UNIT::SUnit::d2lua_ov_11238, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11239, "D2Game.UNIT.SUnit.SetupUpdateEvent_AttachEventSound", ::D2Game::UNIT::SUnit::d2lua_ov_11239, 2, "vwnw", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11240, "D2Game.UNIT.SUnit.InitAnimFrame", ::D2Game::UNIT::SUnit::d2lua_ov_11240, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(11241, "D2Game.UNIT.SUnit.GetTarget", ::D2Game::UNIT::SUnit::d2lua_ov_11241, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11242, "D2Game.UNIT.SUnit.GetTargetEx", ::D2Game::UNIT::SUnit::d2lua_ov_11242, 2, "wpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11243, "D2Game.UNIT.SUnit.FreeCombatAndChangeAnimMode", ::D2Game::UNIT::SUnit::d2lua_ov_11243, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11244, "D2Game.UNIT.SUnit.LinkPortalCoords", ::D2Game::UNIT::SUnit::d2lua_ov_11244, 2, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11245, "D2Game.UNIT.SUnit.UNITS_SetStaticPathRoomCoords", ::D2Game::UNIT::SUnit::d2lua_ov_11245, 2, "vwpnn", "D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(11246, "D2Game.UNIT.SUnit.UNITS_FindPortalOwnerUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11246, 2, "wpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11247, "D2Game.UNIT.SUnit.IteratePlayerOrMonsterUnits", ::D2Game::UNIT::SUnit::d2lua_ov_11247, 2, "wpnpp", "D2UnitStrc|SGAMEDATA|void|fpExecuteOnUnitFunction"),
+    D2LUA_OV(11248, "D2Game.UNIT.SUnit.IterateAllUnits", ::D2Game::UNIT::SUnit::d2lua_ov_11248, 2, "vppp", "SGAMEDATA|fpSUnitIterateCallback|void"),
+    D2LUA_OV(11249, "D2Game.UNIT.SUnit.SetTimerListIfUnitExists", ::D2Game::UNIT::SUnit::d2lua_ov_11249, 2, "vwp", "D2UnitStrc|D2TimerStrc"),
+    D2LUA_OV(11250, "D2Game.UNIT.SUnit.GetTimerList", ::D2Game::UNIT::SUnit::d2lua_ov_11250, 2, "pw", "D2TimerStrc|D2UnitStrc"),
+    D2LUA_OV(11251, "D2Game.UNIT.SUnit.UNITS_ClearAnimTimerEvents", ::D2Game::UNIT::SUnit::d2lua_ov_11251, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11252, "D2Game.UNIT.SUnit.UNITS_SetupAnimTimerEvents", ::D2Game::UNIT::SUnit::d2lua_ov_11252, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11253, "D2Game.UNIT.SUnit.UNITS_SetupAnimTimerEventsFromPercent", ::D2Game::UNIT::SUnit::d2lua_ov_11253, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11254, "D2Game.UNIT.SUnit.UNITS_SetupAnimTimerEventsWithDelay", ::D2Game::UNIT::SUnit::d2lua_ov_11254, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11255, "D2Game.UNIT.SUnit.UNITS_SetupAnimTimerEventsFromFrame", ::D2Game::UNIT::SUnit::d2lua_ov_11255, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11256, "D2Game.UNIT.SUnit.UNITS_ClearAnimAndTriggerEndAnim", ::D2Game::UNIT::SUnit::d2lua_ov_11256, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11257, "D2Game.UNIT.SUnit.GetTypeAndMode", ::D2Game::UNIT::SUnit::d2lua_ov_11257, 2, "vwp", "D2UnitStrc|D2QServerUnitRecordStrc"),
+    D2LUA_OV(11258, "D2Game.UNIT.SUnit.GetGamePointer", ::D2Game::UNIT::SUnit::d2lua_ov_11258, 2, "pw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11259, "D2Game.UNIT.SUnit.SetNecroPet", ::D2Game::UNIT::SUnit::d2lua_ov_11259, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(11260, "D2Game.UNIT.SUnit.GetNecroPet", ::D2Game::UNIT::SUnit::d2lua_ov_11260, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(11261, "D2Game.UNIT.SUnit.SetSparklyChestFlag", ::D2Game::UNIT::SUnit::d2lua_ov_11261, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(11262, "D2Game.UNIT.SUnit.GetSparklyChestFlag", ::D2Game::UNIT::SUnit::d2lua_ov_11262, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(11263, "D2Game.UNIT.SUnit.GetInteractInfo", ::D2Game::UNIT::SUnit::d2lua_ov_11263, 2, "nwpp", "D2UnitStrc|eD2UnitType|uint32_t"),
+    D2LUA_OV(11264, "D2Game.UNIT.SUnit.SetInteractInfo", ::D2Game::UNIT::SUnit::d2lua_ov_11264, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(11265, "D2Game.UNIT.SUnit.ClearInteractInfo", ::D2Game::UNIT::SUnit::d2lua_ov_11265, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(11266, "D2Game.UNIT.SUnit.CheckForModeZeroDeath", ::D2Game::UNIT::SUnit::d2lua_ov_11266, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(11267, "D2Game.UNIT.SUnit.UNITS_CheckIfCanAttackTarget", ::D2Game::UNIT::SUnit::d2lua_ov_11267, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11268, "D2Game.UNIT.SUnit.UNITS_CheckSkillTargetAlignment", ::D2Game::UNIT::SUnit::d2lua_ov_11268, 2, "npwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11269, "D2Game.UNIT.SUnit.UNITS_OnAlignmentChanged", ::D2Game::UNIT::SUnit::d2lua_ov_11269, 2, "vnnwn", "D2UnitStrc"),
+    D2LUA_OV(11270, "D2Game.UNIT.SUnit.SetAlignment", ::D2Game::UNIT::SUnit::d2lua_ov_11270, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(11271, "D2Game.UNIT.SUnit.SetUninterruptableState", ::D2Game::UNIT::SUnit::d2lua_ov_11271, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(11272, "D2Game.UNIT.SUnit.PLAYER_CancelMapReveal", ::D2Game::UNIT::SUnit::d2lua_ov_11272, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11273, "D2Game.UNIT.SUnit.UNITS_GetTargetRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11273, 2, "ppw", "D2RoomStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11274, "D2Game.UNIT.SUnit.GetPartyId", ::D2Game::UNIT::SUnit::d2lua_ov_11274, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(11275, "D2Game.UNIT.SUnit.SetDamageHitClass", ::D2Game::UNIT::SUnit::d2lua_ov_11275, 2, "npn", "D2DamageStrc"),
+    D2LUA_OV(11276, "D2Game.UNIT.SUnit.UNITS_UpdateRoomClientVisibility", ::D2Game::UNIT::SUnit::d2lua_ov_11276, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(11277, "D2Game.UNIT.SUnit.UNITS_PlaceUnitInRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11277, 2, "vwnnppn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(11278, "D2Game.UNIT.SUnit.UNITS_RelocateUnitToRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11278, 2, "vpwpnn", "SGAMEDATA|D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(11279, "D2Game.UNIT.SUnit.UNITS_ProcessUnitMovement", ::D2Game::UNIT::SUnit::d2lua_ov_11279, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11280, "D2Game.UNIT.SUnit.GetInteractedNpc", ::D2Game::UNIT::SUnit::d2lua_ov_11280, 2, "wpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11281, "D2Game.UNIT.SUnit.UNITS_CanUseSkillOnTarget", ::D2Game::UNIT::SUnit::d2lua_ov_11281, 2, "npwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11282, "D2Game.UNIT.SUnit.SKILL_CanUnitTargetAlly", ::D2Game::UNIT::SUnit::d2lua_ov_11282, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11283, "D2Game.UNIT.SUnit.SUNIT_RelocateUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11283, 2, "npwpnnnn", "SGAMEDATA|D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(11284, "D2Game.UNIT.SUnit.TakeStairs", ::D2Game::UNIT::SUnit::d2lua_ov_11284, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11285, "D2Game.UNIT.SUnit.CreateUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11285, 2, "wnnnnppnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(11286, "D2Game.UNIT.SUnit.ClearInteractOnFreePlayer", ::D2Game::UNIT::SUnit::d2lua_ov_11286, 2, "vwp", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(11287, "D2Game.UNIT.SUnit.UNITS_UnlinkUnitFromRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11287, 2, "vwpn", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(11288, "D2Game.UNIT.SUnit.FreeServerUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11288, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11289, "D2Game.UNIT.SUnit.FreeWarpUnits", ::D2Game::UNIT::SUnit::d2lua_ov_11289, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(11290, "D2Game.UNIT.SUnit.SpawnUnitByType", ::D2Game::UNIT::SUnit::d2lua_ov_11290, 2, "wppnnnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(11291, "D2Game.UNIT.SUnit.SUNIT_SpawnPresetUnit", ::D2Game::UNIT::SUnit::d2lua_ov_11291, 2, "vppp", "SGAMEDATA|D2RoomStrc|D2PresetUnitStrc"),
+    D2LUA_OV(11292, "D2Game.UNIT.SUnit.SUNIT_SpawnPresetUnitsForRoom", ::D2Game::UNIT::SUnit::d2lua_ov_11292, 2, "vpp", "SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(11293, "D2Game.UNIT.SUnit.UNITS_FreeInventoryItems", ::D2Game::UNIT::SUnit::d2lua_ov_11293, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11294, "D2Game.UNIT.SUnit.Clear_Unref_005de320", ::D2Game::UNIT::SUnit::d2lua_ov_11294, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(11295, "D2Game.UNIT.SUnit.StaticInit_gnSeedCounter", ::D2Game::UNIT::SUnit::d2lua_ov_11295, 2, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Unit_SUnit = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

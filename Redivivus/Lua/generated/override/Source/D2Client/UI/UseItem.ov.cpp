@@ -4,63 +4,63 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3604 = &ITEM_ToggleHandState; }
-namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3605 = &TEXT_HandleMouseMove; }
-namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3606 = &TEXT_HandleItemUse; }
-namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3607 = &INPUT_UseItemClick; }
-namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3608 = &INPUT_UseItemPassthrough; }
-namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3609 = &TEXT_DrawCashDisplay; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3610 = &CHAR_FreePanelAssets_NoOp_Unref_004c0080; }
-namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3611 = &UI_CloseHoradricCubeWindow; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3612 = &UI_FreeHoradricCubeAssets; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3613 = &PACKET_SendUnitInteraction0x44; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3614 = &DRAW_UI_CASH; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3615 = &NPCSHOP_IsRepairTabActive; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3616 = &UI_ShowHoradricCubeTransmuteDialog; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3617 = &thunk_NPCSHOP_IsRepairTabActive; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3618 = &NPCSHOP_GetActiveTabIndex; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3619 = &INPUT_GambleRepairClick; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3620 = &UI_HandleHoradricCubePacket; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3621 = &UI_OpenHoradricCubeWithNpcInteraction; }
+namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3587 = &ITEM_ToggleHandState; }
+namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3588 = &TEXT_HandleMouseMove; }
+namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3589 = &TEXT_HandleItemUse; }
+namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3590 = &INPUT_UseItemClick; }
+namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3591 = &INPUT_UseItemPassthrough; }
+namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3592 = &TEXT_DrawCashDisplay; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3593 = &CHAR_FreePanelAssets_NoOp_Unref_004c0080; }
+namespace D2Client::UI::UseItem { constexpr auto d2lua_ov_3594 = &UI_CloseHoradricCubeWindow; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3595 = &UI_FreeHoradricCubeAssets; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3596 = &PACKET_SendUnitInteraction0x44; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3597 = &DRAW_UI_CASH; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3598 = &NPCSHOP_IsRepairTabActive; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3599 = &UI_ShowHoradricCubeTransmuteDialog; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3600 = &thunk_NPCSHOP_IsRepairTabActive; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3601 = &NPCSHOP_GetActiveTabIndex; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3602 = &INPUT_GambleRepairClick; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3603 = &UI_HandleHoradricCubePacket; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3604 = &UI_OpenHoradricCubeWithNpcInteraction; }
 
-D2LUA_OV_CHECK("D2Client.UI.UseItem.ITEM_ToggleHandState", ::D2Client::UI::UseItem::d2lua_ov_3604, "vw");
-D2LUA_OV_CHECK("D2Client.UI.UseItem.TEXT_HandleMouseMove", ::D2Client::UI::UseItem::d2lua_ov_3605, "n");
-D2LUA_OV_CHECK("D2Client.UI.UseItem.TEXT_HandleItemUse", ::D2Client::UI::UseItem::d2lua_ov_3606, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.UseItem.INPUT_UseItemClick", ::D2Client::UI::UseItem::d2lua_ov_3607, "vp");
-D2LUA_OV_CHECK("D2Client.UI.UseItem.INPUT_UseItemPassthrough", ::D2Client::UI::UseItem::d2lua_ov_3608, "vp");
-D2LUA_OV_CHECK("D2Client.UI.UseItem.TEXT_DrawCashDisplay", ::D2Client::UI::UseItem::d2lua_ov_3609, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.CHAR_FreePanelAssets_NoOp_Unref_004c0080", ::D2Client::UI::ui::d2lua_ov_3610, "v");
-D2LUA_OV_CHECK("D2Client.UI.UseItem.UI_CloseHoradricCubeWindow", ::D2Client::UI::UseItem::d2lua_ov_3611, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_FreeHoradricCubeAssets", ::D2Client::UI::ui::d2lua_ov_3612, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.PACKET_SendUnitInteraction0x44", ::D2Client::UI::ui::d2lua_ov_3613, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_CASH", ::D2Client::UI::ui::d2lua_ov_3614, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.NPCSHOP_IsRepairTabActive", ::D2Client::UI::ui::d2lua_ov_3615, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ShowHoradricCubeTransmuteDialog", ::D2Client::UI::ui::d2lua_ov_3616, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.thunk_NPCSHOP_IsRepairTabActive", ::D2Client::UI::ui::d2lua_ov_3617, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.NPCSHOP_GetActiveTabIndex", ::D2Client::UI::ui::d2lua_ov_3618, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_GambleRepairClick", ::D2Client::UI::ui::d2lua_ov_3619, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_HandleHoradricCubePacket", ::D2Client::UI::ui::d2lua_ov_3620, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_OpenHoradricCubeWithNpcInteraction", ::D2Client::UI::ui::d2lua_ov_3621, "vn");
+D2LUA_OV_CHECK("D2Client.UI.UseItem.ITEM_ToggleHandState", ::D2Client::UI::UseItem::d2lua_ov_3587, "vw");
+D2LUA_OV_CHECK("D2Client.UI.UseItem.TEXT_HandleMouseMove", ::D2Client::UI::UseItem::d2lua_ov_3588, "n");
+D2LUA_OV_CHECK("D2Client.UI.UseItem.TEXT_HandleItemUse", ::D2Client::UI::UseItem::d2lua_ov_3589, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.UseItem.INPUT_UseItemClick", ::D2Client::UI::UseItem::d2lua_ov_3590, "vp");
+D2LUA_OV_CHECK("D2Client.UI.UseItem.INPUT_UseItemPassthrough", ::D2Client::UI::UseItem::d2lua_ov_3591, "vp");
+D2LUA_OV_CHECK("D2Client.UI.UseItem.TEXT_DrawCashDisplay", ::D2Client::UI::UseItem::d2lua_ov_3592, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.CHAR_FreePanelAssets_NoOp_Unref_004c0080", ::D2Client::UI::ui::d2lua_ov_3593, "v");
+D2LUA_OV_CHECK("D2Client.UI.UseItem.UI_CloseHoradricCubeWindow", ::D2Client::UI::UseItem::d2lua_ov_3594, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_FreeHoradricCubeAssets", ::D2Client::UI::ui::d2lua_ov_3595, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.PACKET_SendUnitInteraction0x44", ::D2Client::UI::ui::d2lua_ov_3596, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_CASH", ::D2Client::UI::ui::d2lua_ov_3597, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.NPCSHOP_IsRepairTabActive", ::D2Client::UI::ui::d2lua_ov_3598, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ShowHoradricCubeTransmuteDialog", ::D2Client::UI::ui::d2lua_ov_3599, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.thunk_NPCSHOP_IsRepairTabActive", ::D2Client::UI::ui::d2lua_ov_3600, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.NPCSHOP_GetActiveTabIndex", ::D2Client::UI::ui::d2lua_ov_3601, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_GambleRepairClick", ::D2Client::UI::ui::d2lua_ov_3602, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_HandleHoradricCubePacket", ::D2Client::UI::ui::d2lua_ov_3603, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_OpenHoradricCubeWithNpcInteraction", ::D2Client::UI::ui::d2lua_ov_3604, "vn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3604, "D2Client.UI.UseItem.ITEM_ToggleHandState", ::D2Client::UI::UseItem::d2lua_ov_3604, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3605, "D2Client.UI.UseItem.TEXT_HandleMouseMove", ::D2Client::UI::UseItem::d2lua_ov_3605, 4, "n", ""),
-    D2LUA_OV(3606, "D2Client.UI.UseItem.TEXT_HandleItemUse", ::D2Client::UI::UseItem::d2lua_ov_3606, 4, "vnn", ""),
-    D2LUA_OV(3607, "D2Client.UI.UseItem.INPUT_UseItemClick", ::D2Client::UI::UseItem::d2lua_ov_3607, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3608, "D2Client.UI.UseItem.INPUT_UseItemPassthrough", ::D2Client::UI::UseItem::d2lua_ov_3608, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3609, "D2Client.UI.UseItem.TEXT_DrawCashDisplay", ::D2Client::UI::UseItem::d2lua_ov_3609, 4, "v", ""),
-    D2LUA_OV(3610, "D2Client.UI.ui.CHAR_FreePanelAssets_NoOp_Unref_004c0080", ::D2Client::UI::ui::d2lua_ov_3610, 4, "v", ""),
-    D2LUA_OV(3611, "D2Client.UI.UseItem.UI_CloseHoradricCubeWindow", ::D2Client::UI::UseItem::d2lua_ov_3611, 4, "v", ""),
-    D2LUA_OV(3612, "D2Client.UI.ui.UI_FreeHoradricCubeAssets", ::D2Client::UI::ui::d2lua_ov_3612, 4, "v", ""),
-    D2LUA_OV(3613, "D2Client.UI.ui.PACKET_SendUnitInteraction0x44", ::D2Client::UI::ui::d2lua_ov_3613, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3614, "D2Client.UI.ui.DRAW_UI_CASH", ::D2Client::UI::ui::d2lua_ov_3614, 4, "v", ""),
-    D2LUA_OV(3615, "D2Client.UI.ui.NPCSHOP_IsRepairTabActive", ::D2Client::UI::ui::d2lua_ov_3615, 4, "n", ""),
-    D2LUA_OV(3616, "D2Client.UI.ui.UI_ShowHoradricCubeTransmuteDialog", ::D2Client::UI::ui::d2lua_ov_3616, 4, "v", ""),
-    D2LUA_OV(3617, "D2Client.UI.ui.thunk_NPCSHOP_IsRepairTabActive", ::D2Client::UI::ui::d2lua_ov_3617, 4, "n", ""),
-    D2LUA_OV(3618, "D2Client.UI.ui.NPCSHOP_GetActiveTabIndex", ::D2Client::UI::ui::d2lua_ov_3618, 4, "nnn", ""),
-    D2LUA_OV(3619, "D2Client.UI.ui.INPUT_GambleRepairClick", ::D2Client::UI::ui::d2lua_ov_3619, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3620, "D2Client.UI.ui.UI_HandleHoradricCubePacket", ::D2Client::UI::ui::d2lua_ov_3620, 4, "vp", "uint8_t"),
-    D2LUA_OV(3621, "D2Client.UI.ui.UI_OpenHoradricCubeWithNpcInteraction", ::D2Client::UI::ui::d2lua_ov_3621, 4, "vn", ""),
+    D2LUA_OV(3587, "D2Client.UI.UseItem.ITEM_ToggleHandState", ::D2Client::UI::UseItem::d2lua_ov_3587, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3588, "D2Client.UI.UseItem.TEXT_HandleMouseMove", ::D2Client::UI::UseItem::d2lua_ov_3588, 4, "n", ""),
+    D2LUA_OV(3589, "D2Client.UI.UseItem.TEXT_HandleItemUse", ::D2Client::UI::UseItem::d2lua_ov_3589, 4, "vnn", ""),
+    D2LUA_OV(3590, "D2Client.UI.UseItem.INPUT_UseItemClick", ::D2Client::UI::UseItem::d2lua_ov_3590, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3591, "D2Client.UI.UseItem.INPUT_UseItemPassthrough", ::D2Client::UI::UseItem::d2lua_ov_3591, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3592, "D2Client.UI.UseItem.TEXT_DrawCashDisplay", ::D2Client::UI::UseItem::d2lua_ov_3592, 4, "v", ""),
+    D2LUA_OV(3593, "D2Client.UI.ui.CHAR_FreePanelAssets_NoOp_Unref_004c0080", ::D2Client::UI::ui::d2lua_ov_3593, 4, "v", ""),
+    D2LUA_OV(3594, "D2Client.UI.UseItem.UI_CloseHoradricCubeWindow", ::D2Client::UI::UseItem::d2lua_ov_3594, 4, "v", ""),
+    D2LUA_OV(3595, "D2Client.UI.ui.UI_FreeHoradricCubeAssets", ::D2Client::UI::ui::d2lua_ov_3595, 4, "v", ""),
+    D2LUA_OV(3596, "D2Client.UI.ui.PACKET_SendUnitInteraction0x44", ::D2Client::UI::ui::d2lua_ov_3596, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3597, "D2Client.UI.ui.DRAW_UI_CASH", ::D2Client::UI::ui::d2lua_ov_3597, 4, "v", ""),
+    D2LUA_OV(3598, "D2Client.UI.ui.NPCSHOP_IsRepairTabActive", ::D2Client::UI::ui::d2lua_ov_3598, 4, "n", ""),
+    D2LUA_OV(3599, "D2Client.UI.ui.UI_ShowHoradricCubeTransmuteDialog", ::D2Client::UI::ui::d2lua_ov_3599, 4, "v", ""),
+    D2LUA_OV(3600, "D2Client.UI.ui.thunk_NPCSHOP_IsRepairTabActive", ::D2Client::UI::ui::d2lua_ov_3600, 4, "n", ""),
+    D2LUA_OV(3601, "D2Client.UI.ui.NPCSHOP_GetActiveTabIndex", ::D2Client::UI::ui::d2lua_ov_3601, 4, "nnn", ""),
+    D2LUA_OV(3602, "D2Client.UI.ui.INPUT_GambleRepairClick", ::D2Client::UI::ui::d2lua_ov_3602, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3603, "D2Client.UI.ui.UI_HandleHoradricCubePacket", ::D2Client::UI::ui::d2lua_ov_3603, 4, "vp", "uint8_t"),
+    D2LUA_OV(3604, "D2Client.UI.ui.UI_OpenHoradricCubeWithNpcInteraction", ::D2Client::UI::ui::d2lua_ov_3604, 4, "vn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_UseItem = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

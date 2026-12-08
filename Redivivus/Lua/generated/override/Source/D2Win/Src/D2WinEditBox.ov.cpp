@@ -4,108 +4,108 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12797 = &D2WINEDITBOX_GetTextLength; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12798 = &FORMS_DestroyD2WinEditBox; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12799 = &D2WINEDITBOX_SetFilterCallback; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12800 = &D2WINEDITBOX_SetChangeCallback; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12774 = &D2WINEDITBOX_GetTextLength; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12775 = &FORMS_DestroyD2WinEditBox; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12776 = &D2WINEDITBOX_SetFilterCallback; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12777 = &D2WINEDITBOX_SetChangeCallback; }
 #if !defined(_WIN32) && D2_MAC_CARBON
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12801 = &D2WINEDITBOX_GetClipboardText; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12778 = &D2WINEDITBOX_GetClipboardText; }
 #endif
 #if !defined(_WIN32) && D2_MAC_CARBON
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12802 = &D2WINEDITBOX_SetClipboardText; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12779 = &D2WINEDITBOX_SetClipboardText; }
 #endif
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12803 = &D2WINEDITBOX_HasSelection; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12804 = &D2WINEDITBOX_ClearSelection; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12805 = &D2WINEDITBOX_SelectAll; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12806 = &D2WINEDITBOX_SetMaxLength; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12807 = &FORMS_TextInput_GetValue; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12808 = &D2WINEDITBOX_LinkTabOrder; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12809 = &D2WINEDITBOX_GetTextHeight; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12810 = &D2WINEDITBOX_GetCaretPosition; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12811 = &Mouse; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12812 = &D2WINEDITBOX_PlaceCaretAtPoint; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12813 = &Push; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12814 = static_cast<int (__stdcall *)(::D2WinEditBox *, int, char *)>(&D2WINEDITBOX_FilterDigitChar); }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12815 = static_cast<int (__stdcall *)(::D2WinEditBox *, int, char *)>(&D2WINEDITBOX_FilterLetterChar); }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12816 = &D2WINEDITBOX_UpdateCursorPosition; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12817 = &D2WINEDITBOX_HandleDelete; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12818 = &D2WINEDITBOX_HandleKeyPress; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12819 = &D2WINEDITBOX_HandleKeyDown; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12820 = &D2WINEDITBOX_SetTextWide; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12821 = static_cast<BOOL (__fastcall *)(::D2WinEditBox *)>(&Draw); }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12822 = &PushFlag0x8; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12823 = &D2WINEDITBOX_SetTextFromAnsi; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12824 = &DrawFlag0x8; }
-namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12825 = &D2WinEditBox; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12780 = &D2WINEDITBOX_HasSelection; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12781 = &D2WINEDITBOX_ClearSelection; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12782 = &D2WINEDITBOX_SelectAll; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12783 = &D2WINEDITBOX_SetMaxLength; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12784 = &FORMS_TextInput_GetValue; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12785 = &D2WINEDITBOX_LinkTabOrder; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12786 = &D2WINEDITBOX_GetTextHeight; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12787 = &D2WINEDITBOX_GetCaretPosition; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12788 = &Mouse; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12789 = &D2WINEDITBOX_PlaceCaretAtPoint; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12790 = &Push; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12791 = static_cast<int (__stdcall *)(::D2WinEditBox *, int, char *)>(&D2WINEDITBOX_FilterDigitChar); }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12792 = static_cast<int (__stdcall *)(::D2WinEditBox *, int, char *)>(&D2WINEDITBOX_FilterLetterChar); }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12793 = &D2WINEDITBOX_UpdateCursorPosition; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12794 = &D2WINEDITBOX_HandleDelete; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12795 = &D2WINEDITBOX_HandleKeyPress; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12796 = &D2WINEDITBOX_HandleKeyDown; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12797 = &D2WINEDITBOX_SetTextWide; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12798 = static_cast<BOOL (__fastcall *)(::D2WinEditBox *)>(&Draw); }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12799 = &PushFlag0x8; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12800 = &D2WINEDITBOX_SetTextFromAnsi; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12801 = &DrawFlag0x8; }
+namespace D2Win::Src::D2WinEditBox { constexpr auto d2lua_ov_12802 = &D2WinEditBox; }
 
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_GetTextLength", ::D2Win::Src::D2WinEditBox::d2lua_ov_12797, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.FORMS_DestroyD2WinEditBox", ::D2Win::Src::D2WinEditBox::d2lua_ov_12798, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetFilterCallback", ::D2Win::Src::D2WinEditBox::d2lua_ov_12799, "vpp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetChangeCallback", ::D2Win::Src::D2WinEditBox::d2lua_ov_12800, "vpp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_GetTextLength", ::D2Win::Src::D2WinEditBox::d2lua_ov_12774, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.FORMS_DestroyD2WinEditBox", ::D2Win::Src::D2WinEditBox::d2lua_ov_12775, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetFilterCallback", ::D2Win::Src::D2WinEditBox::d2lua_ov_12776, "vpp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetChangeCallback", ::D2Win::Src::D2WinEditBox::d2lua_ov_12777, "vpp");
 #if !defined(_WIN32) && D2_MAC_CARBON
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_GetClipboardText", ::D2Win::Src::D2WinEditBox::d2lua_ov_12801, "p");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_GetClipboardText", ::D2Win::Src::D2WinEditBox::d2lua_ov_12778, "p");
 #endif
 #if !defined(_WIN32) && D2_MAC_CARBON
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetClipboardText", ::D2Win::Src::D2WinEditBox::d2lua_ov_12802, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetClipboardText", ::D2Win::Src::D2WinEditBox::d2lua_ov_12779, "np");
 #endif
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_HasSelection", ::D2Win::Src::D2WinEditBox::d2lua_ov_12803, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_ClearSelection", ::D2Win::Src::D2WinEditBox::d2lua_ov_12804, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_SelectAll", ::D2Win::Src::D2WinEditBox::d2lua_ov_12805, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetMaxLength", ::D2Win::Src::D2WinEditBox::d2lua_ov_12806, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.FORMS_TextInput_GetValue", ::D2Win::Src::D2WinEditBox::d2lua_ov_12807, "pp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_LinkTabOrder", ::D2Win::Src::D2WinEditBox::d2lua_ov_12808, "vpp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_GetTextHeight", ::D2Win::Src::D2WinEditBox::d2lua_ov_12809, "npp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_GetCaretPosition", ::D2Win::Src::D2WinEditBox::d2lua_ov_12810, "vppp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.Mouse", ::D2Win::Src::D2WinEditBox::d2lua_ov_12811, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_PlaceCaretAtPoint", ::D2Win::Src::D2WinEditBox::d2lua_ov_12812, "npnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.Push", ::D2Win::Src::D2WinEditBox::d2lua_ov_12813, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_FilterDigitChar", ::D2Win::Src::D2WinEditBox::d2lua_ov_12814, "npnp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_FilterLetterChar", ::D2Win::Src::D2WinEditBox::d2lua_ov_12815, "npnp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_UpdateCursorPosition", ::D2Win::Src::D2WinEditBox::d2lua_ov_12816, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_HandleDelete", ::D2Win::Src::D2WinEditBox::d2lua_ov_12817, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_HandleKeyPress", ::D2Win::Src::D2WinEditBox::d2lua_ov_12818, "npn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_HandleKeyDown", ::D2Win::Src::D2WinEditBox::d2lua_ov_12819, "npn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetTextWide", ::D2Win::Src::D2WinEditBox::d2lua_ov_12820, "npp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.Draw", ::D2Win::Src::D2WinEditBox::d2lua_ov_12821, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.PushFlag0x8", ::D2Win::Src::D2WinEditBox::d2lua_ov_12822, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetTextFromAnsi", ::D2Win::Src::D2WinEditBox::d2lua_ov_12823, "vpp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.DrawFlag0x8", ::D2Win::Src::D2WinEditBox::d2lua_ov_12824, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WinEditBox", ::D2Win::Src::D2WinEditBox::d2lua_ov_12825, "pnnnnnnpppnp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_HasSelection", ::D2Win::Src::D2WinEditBox::d2lua_ov_12780, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_ClearSelection", ::D2Win::Src::D2WinEditBox::d2lua_ov_12781, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_SelectAll", ::D2Win::Src::D2WinEditBox::d2lua_ov_12782, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetMaxLength", ::D2Win::Src::D2WinEditBox::d2lua_ov_12783, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.FORMS_TextInput_GetValue", ::D2Win::Src::D2WinEditBox::d2lua_ov_12784, "pp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_LinkTabOrder", ::D2Win::Src::D2WinEditBox::d2lua_ov_12785, "vpp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_GetTextHeight", ::D2Win::Src::D2WinEditBox::d2lua_ov_12786, "npp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_GetCaretPosition", ::D2Win::Src::D2WinEditBox::d2lua_ov_12787, "vppp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.Mouse", ::D2Win::Src::D2WinEditBox::d2lua_ov_12788, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_PlaceCaretAtPoint", ::D2Win::Src::D2WinEditBox::d2lua_ov_12789, "npnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.Push", ::D2Win::Src::D2WinEditBox::d2lua_ov_12790, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_FilterDigitChar", ::D2Win::Src::D2WinEditBox::d2lua_ov_12791, "npnp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_FilterLetterChar", ::D2Win::Src::D2WinEditBox::d2lua_ov_12792, "npnp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_UpdateCursorPosition", ::D2Win::Src::D2WinEditBox::d2lua_ov_12793, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_HandleDelete", ::D2Win::Src::D2WinEditBox::d2lua_ov_12794, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_HandleKeyPress", ::D2Win::Src::D2WinEditBox::d2lua_ov_12795, "npn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_HandleKeyDown", ::D2Win::Src::D2WinEditBox::d2lua_ov_12796, "npn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetTextWide", ::D2Win::Src::D2WinEditBox::d2lua_ov_12797, "npp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.Draw", ::D2Win::Src::D2WinEditBox::d2lua_ov_12798, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.PushFlag0x8", ::D2Win::Src::D2WinEditBox::d2lua_ov_12799, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetTextFromAnsi", ::D2Win::Src::D2WinEditBox::d2lua_ov_12800, "vpp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.DrawFlag0x8", ::D2Win::Src::D2WinEditBox::d2lua_ov_12801, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinEditBox.D2WinEditBox", ::D2Win::Src::D2WinEditBox::d2lua_ov_12802, "pnnnnnnpppnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12797, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_GetTextLength", ::D2Win::Src::D2WinEditBox::d2lua_ov_12797, 4, "np", "uint16_t"),
-    D2LUA_OV(12798, "D2Win.Src.D2WinEditBox.FORMS_DestroyD2WinEditBox", ::D2Win::Src::D2WinEditBox::d2lua_ov_12798, 4, "np", "D2WinEditBox"),
-    D2LUA_OV(12799, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetFilterCallback", ::D2Win::Src::D2WinEditBox::d2lua_ov_12799, 4, "vpp", "D2WinEditBox|fpD2WinEditBoxFilter"),
-    D2LUA_OV(12800, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetChangeCallback", ::D2Win::Src::D2WinEditBox::d2lua_ov_12800, 4, "vpp", "D2WinEditBox|fpD2WinEditBoxChange"),
+    D2LUA_OV(12774, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_GetTextLength", ::D2Win::Src::D2WinEditBox::d2lua_ov_12774, 4, "np", "uint16_t"),
+    D2LUA_OV(12775, "D2Win.Src.D2WinEditBox.FORMS_DestroyD2WinEditBox", ::D2Win::Src::D2WinEditBox::d2lua_ov_12775, 4, "np", "D2WinEditBox"),
+    D2LUA_OV(12776, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetFilterCallback", ::D2Win::Src::D2WinEditBox::d2lua_ov_12776, 4, "vpp", "D2WinEditBox|fpD2WinEditBoxFilter"),
+    D2LUA_OV(12777, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetChangeCallback", ::D2Win::Src::D2WinEditBox::d2lua_ov_12777, 4, "vpp", "D2WinEditBox|fpD2WinEditBoxChange"),
 #if !defined(_WIN32) && D2_MAC_CARBON
-    D2LUA_OV(12801, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_GetClipboardText", ::D2Win::Src::D2WinEditBox::d2lua_ov_12801, 4, "p", "char"),
+    D2LUA_OV(12778, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_GetClipboardText", ::D2Win::Src::D2WinEditBox::d2lua_ov_12778, 4, "p", "char"),
 #endif
 #if !defined(_WIN32) && D2_MAC_CARBON
-    D2LUA_OV(12802, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetClipboardText", ::D2Win::Src::D2WinEditBox::d2lua_ov_12802, 4, "np", "char"),
+    D2LUA_OV(12779, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetClipboardText", ::D2Win::Src::D2WinEditBox::d2lua_ov_12779, 4, "np", "char"),
 #endif
-    D2LUA_OV(12803, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_HasSelection", ::D2Win::Src::D2WinEditBox::d2lua_ov_12803, 4, "np", "D2WinEditBox"),
-    D2LUA_OV(12804, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_ClearSelection", ::D2Win::Src::D2WinEditBox::d2lua_ov_12804, 4, "vp", "D2WinEditBox"),
-    D2LUA_OV(12805, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_SelectAll", ::D2Win::Src::D2WinEditBox::d2lua_ov_12805, 4, "vp", "D2WinEditBox"),
-    D2LUA_OV(12806, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetMaxLength", ::D2Win::Src::D2WinEditBox::d2lua_ov_12806, 4, "vpn", "D2WinEditBox"),
-    D2LUA_OV(12807, "D2Win.Src.D2WinEditBox.FORMS_TextInput_GetValue", ::D2Win::Src::D2WinEditBox::d2lua_ov_12807, 4, "pp", "uint16_t|D2ControlStrc"),
-    D2LUA_OV(12808, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_LinkTabOrder", ::D2Win::Src::D2WinEditBox::d2lua_ov_12808, 4, "vpp", "D2WinEditBox|D2WinEditBox"),
-    D2LUA_OV(12809, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_GetTextHeight", ::D2Win::Src::D2WinEditBox::d2lua_ov_12809, 4, "npp", "D2WinEditBox|short"),
-    D2LUA_OV(12810, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_GetCaretPosition", ::D2Win::Src::D2WinEditBox::d2lua_ov_12810, 4, "vppp", "D2WinEditBox|int|int"),
-    D2LUA_OV(12811, "D2Win.Src.D2WinEditBox.Mouse", ::D2Win::Src::D2WinEditBox::d2lua_ov_12811, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12812, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_PlaceCaretAtPoint", ::D2Win::Src::D2WinEditBox::d2lua_ov_12812, 4, "npnn", "D2ControlMsg"),
-    D2LUA_OV(12813, "D2Win.Src.D2WinEditBox.Push", ::D2Win::Src::D2WinEditBox::d2lua_ov_12813, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12814, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_FilterDigitChar", ::D2Win::Src::D2WinEditBox::d2lua_ov_12814, 4, "npnp", "D2WinEditBox|char"),
-    D2LUA_OV(12815, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_FilterLetterChar", ::D2Win::Src::D2WinEditBox::d2lua_ov_12815, 4, "npnp", "D2WinEditBox|char"),
-    D2LUA_OV(12816, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_UpdateCursorPosition", ::D2Win::Src::D2WinEditBox::d2lua_ov_12816, 4, "vp", "D2WinEditBox"),
-    D2LUA_OV(12817, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_HandleDelete", ::D2Win::Src::D2WinEditBox::d2lua_ov_12817, 4, "vp", "D2WinEditBox"),
-    D2LUA_OV(12818, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_HandleKeyPress", ::D2Win::Src::D2WinEditBox::d2lua_ov_12818, 4, "npn", "D2WinEditBox"),
-    D2LUA_OV(12819, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_HandleKeyDown", ::D2Win::Src::D2WinEditBox::d2lua_ov_12819, 4, "npn", "D2WinEditBox"),
-    D2LUA_OV(12820, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetTextWide", ::D2Win::Src::D2WinEditBox::d2lua_ov_12820, 4, "npp", "D2WinEditBox|uint16_t"),
-    D2LUA_OV(12821, "D2Win.Src.D2WinEditBox.Draw", ::D2Win::Src::D2WinEditBox::d2lua_ov_12821, 4, "np", "D2WinEditBox"),
-    D2LUA_OV(12822, "D2Win.Src.D2WinEditBox.PushFlag0x8", ::D2Win::Src::D2WinEditBox::d2lua_ov_12822, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12823, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetTextFromAnsi", ::D2Win::Src::D2WinEditBox::d2lua_ov_12823, 4, "vpp", "D2WinEditBox|char"),
-    D2LUA_OV(12824, "D2Win.Src.D2WinEditBox.DrawFlag0x8", ::D2Win::Src::D2WinEditBox::d2lua_ov_12824, 4, "np", "D2WinEditBox"),
-    D2LUA_OV(12825, "D2Win.Src.D2WinEditBox.D2WinEditBox", ::D2Win::Src::D2WinEditBox::d2lua_ov_12825, 4, "pnnnnnnpppnp", "D2WinEditBox|DC6|fpD2WinEditBoxSubmit|OnPress|uint32_t"),
+    D2LUA_OV(12780, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_HasSelection", ::D2Win::Src::D2WinEditBox::d2lua_ov_12780, 4, "np", "D2WinEditBox"),
+    D2LUA_OV(12781, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_ClearSelection", ::D2Win::Src::D2WinEditBox::d2lua_ov_12781, 4, "vp", "D2WinEditBox"),
+    D2LUA_OV(12782, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_SelectAll", ::D2Win::Src::D2WinEditBox::d2lua_ov_12782, 4, "vp", "D2WinEditBox"),
+    D2LUA_OV(12783, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetMaxLength", ::D2Win::Src::D2WinEditBox::d2lua_ov_12783, 4, "vpn", "D2WinEditBox"),
+    D2LUA_OV(12784, "D2Win.Src.D2WinEditBox.FORMS_TextInput_GetValue", ::D2Win::Src::D2WinEditBox::d2lua_ov_12784, 4, "pp", "uint16_t|D2ControlStrc"),
+    D2LUA_OV(12785, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_LinkTabOrder", ::D2Win::Src::D2WinEditBox::d2lua_ov_12785, 4, "vpp", "D2WinEditBox|D2WinEditBox"),
+    D2LUA_OV(12786, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_GetTextHeight", ::D2Win::Src::D2WinEditBox::d2lua_ov_12786, 4, "npp", "D2WinEditBox|short"),
+    D2LUA_OV(12787, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_GetCaretPosition", ::D2Win::Src::D2WinEditBox::d2lua_ov_12787, 4, "vppp", "D2WinEditBox|int|int"),
+    D2LUA_OV(12788, "D2Win.Src.D2WinEditBox.Mouse", ::D2Win::Src::D2WinEditBox::d2lua_ov_12788, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12789, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_PlaceCaretAtPoint", ::D2Win::Src::D2WinEditBox::d2lua_ov_12789, 4, "npnn", "D2ControlMsg"),
+    D2LUA_OV(12790, "D2Win.Src.D2WinEditBox.Push", ::D2Win::Src::D2WinEditBox::d2lua_ov_12790, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12791, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_FilterDigitChar", ::D2Win::Src::D2WinEditBox::d2lua_ov_12791, 4, "npnp", "D2WinEditBox|char"),
+    D2LUA_OV(12792, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_FilterLetterChar", ::D2Win::Src::D2WinEditBox::d2lua_ov_12792, 4, "npnp", "D2WinEditBox|char"),
+    D2LUA_OV(12793, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_UpdateCursorPosition", ::D2Win::Src::D2WinEditBox::d2lua_ov_12793, 4, "vp", "D2WinEditBox"),
+    D2LUA_OV(12794, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_HandleDelete", ::D2Win::Src::D2WinEditBox::d2lua_ov_12794, 4, "vp", "D2WinEditBox"),
+    D2LUA_OV(12795, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_HandleKeyPress", ::D2Win::Src::D2WinEditBox::d2lua_ov_12795, 4, "npn", "D2WinEditBox"),
+    D2LUA_OV(12796, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_HandleKeyDown", ::D2Win::Src::D2WinEditBox::d2lua_ov_12796, 4, "npn", "D2WinEditBox"),
+    D2LUA_OV(12797, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetTextWide", ::D2Win::Src::D2WinEditBox::d2lua_ov_12797, 4, "npp", "D2WinEditBox|uint16_t"),
+    D2LUA_OV(12798, "D2Win.Src.D2WinEditBox.Draw", ::D2Win::Src::D2WinEditBox::d2lua_ov_12798, 4, "np", "D2WinEditBox"),
+    D2LUA_OV(12799, "D2Win.Src.D2WinEditBox.PushFlag0x8", ::D2Win::Src::D2WinEditBox::d2lua_ov_12799, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12800, "D2Win.Src.D2WinEditBox.D2WINEDITBOX_SetTextFromAnsi", ::D2Win::Src::D2WinEditBox::d2lua_ov_12800, 4, "vpp", "D2WinEditBox|char"),
+    D2LUA_OV(12801, "D2Win.Src.D2WinEditBox.DrawFlag0x8", ::D2Win::Src::D2WinEditBox::d2lua_ov_12801, 4, "np", "D2WinEditBox"),
+    D2LUA_OV(12802, "D2Win.Src.D2WinEditBox.D2WinEditBox", ::D2Win::Src::D2WinEditBox::d2lua_ov_12802, 4, "pnnnnnnpppnp", "D2WinEditBox|DC6|fpD2WinEditBoxSubmit|OnPress|uint32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Win_Src_D2WinEditBox = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,90 +4,90 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9765 = &Q05_RemovePlayerFromTrackingList; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9766 = &QUEST_IsPlayerGUIDInTrackingList; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9767 = &Q05_NotifyQuestStateToPlayer; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9768 = &Q05_SyncQuestStepToPlayer; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9769 = &Q05_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9770 = &Q05_Callback10_PlayerLeavesGame; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9771 = &Q05_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9772 = &Unreferenced_00594db0; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9773 = &Q05_SetRewardForPlayersInTower; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9774 = &OBJOP_A1Q5_ReadTowerTome; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9775 = &Q05_MarkCompleteForPlayersInTower; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9776 = &Q05_OnTowerComplete; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9777 = &Q05_Callback03_ChangedLevel; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9778 = &Q05_CheckAndUpdateOnAreaEntry; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9779 = &Q05_SequenceFilter; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9780 = &Q05_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9781 = &Q05_SetCannotCompleteInGame; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9782 = &Q05_SetPartyMemberRewardStates; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9783 = &Q05_PropagateRewardToParty; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9784 = &Q05_SetCompletionForTrackedPlayers; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9785 = &Q05_TimerNotifyCompletion; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9786 = &Q05_SpawnCountessDeathEffect; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9787 = &Q05_TriggerCountessDeathEffect; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9788 = &Q05_Callback08_MonsterKilled; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9789 = &Q05_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9790 = &Q05_InitData; }
-namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9791 = &Objects_InitFn04_TowerTome; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9742 = &Q05_RemovePlayerFromTrackingList; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9743 = &QUEST_IsPlayerGUIDInTrackingList; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9744 = &Q05_NotifyQuestStateToPlayer; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9745 = &Q05_SyncQuestStepToPlayer; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9746 = &Q05_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9747 = &Q05_Callback10_PlayerLeavesGame; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9748 = &Q05_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9749 = &Unreferenced_00594db0; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9750 = &Q05_SetRewardForPlayersInTower; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9751 = &OBJOP_A1Q5_ReadTowerTome; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9752 = &Q05_MarkCompleteForPlayersInTower; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9753 = &Q05_OnTowerComplete; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9754 = &Q05_Callback03_ChangedLevel; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9755 = &Q05_CheckAndUpdateOnAreaEntry; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9756 = &Q05_SequenceFilter; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9757 = &Q05_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9758 = &Q05_SetCannotCompleteInGame; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9759 = &Q05_SetPartyMemberRewardStates; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9760 = &Q05_PropagateRewardToParty; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9761 = &Q05_SetCompletionForTrackedPlayers; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9762 = &Q05_TimerNotifyCompletion; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9763 = &Q05_SpawnCountessDeathEffect; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9764 = &Q05_TriggerCountessDeathEffect; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9765 = &Q05_Callback08_MonsterKilled; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9766 = &Q05_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9767 = &Q05_InitData; }
+namespace D2Game::Quests::QUESTS::A1Q5 { constexpr auto d2lua_ov_9768 = &Objects_InitFn04_TowerTome; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_RemovePlayerFromTrackingList", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9765, "nnpn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.QUEST_IsPlayerGUIDInTrackingList", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9766, "npnn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_NotifyQuestStateToPlayer", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9767, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_SyncQuestStepToPlayer", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9768, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9769, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9770, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9771, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Unreferenced_00594db0", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9772, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_SetRewardForPlayersInTower", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9773, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.OBJOP_A1Q5_ReadTowerTome", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9774, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_MarkCompleteForPlayersInTower", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9775, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_OnTowerComplete", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9776, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9777, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_CheckAndUpdateOnAreaEntry", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9778, "vpwn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_SequenceFilter", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9779, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_ActiveFilter", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9780, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_SetCannotCompleteInGame", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9781, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_SetPartyMemberRewardStates", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9782, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_PropagateRewardToParty", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9783, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_SetCompletionForTrackedPlayers", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9784, "vppnn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_TimerNotifyCompletion", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9785, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_SpawnCountessDeathEffect", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9786, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_TriggerCountessDeathEffect", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9787, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9788, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9789, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_InitData", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9790, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Objects_InitFn04_TowerTome", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9791, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_RemovePlayerFromTrackingList", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9742, "nnpn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.QUEST_IsPlayerGUIDInTrackingList", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9743, "npnn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_NotifyQuestStateToPlayer", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9744, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_SyncQuestStepToPlayer", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9745, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9746, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9747, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9748, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Unreferenced_00594db0", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9749, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_SetRewardForPlayersInTower", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9750, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.OBJOP_A1Q5_ReadTowerTome", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9751, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_MarkCompleteForPlayersInTower", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9752, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_OnTowerComplete", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9753, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9754, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_CheckAndUpdateOnAreaEntry", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9755, "vpwn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_SequenceFilter", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9756, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_ActiveFilter", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9757, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_SetCannotCompleteInGame", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9758, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_SetPartyMemberRewardStates", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9759, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_PropagateRewardToParty", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9760, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_SetCompletionForTrackedPlayers", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9761, "vppnn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_TimerNotifyCompletion", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9762, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_SpawnCountessDeathEffect", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9763, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_TriggerCountessDeathEffect", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9764, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9765, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9766, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Q05_InitData", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9767, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q5.Objects_InitFn04_TowerTome", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9768, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(9765, "D2Game.Quests.QUESTS.A1Q5.Q05_RemovePlayerFromTrackingList", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9765, 2, "nnpn", "D2QuestDataA1Q5Strc"),
-    D2LUA_OV(9766, "D2Game.Quests.QUESTS.A1Q5.QUEST_IsPlayerGUIDInTrackingList", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9766, 2, "npnn", "D2QuestDataA1Q5Strc"),
-    D2LUA_OV(9767, "D2Game.Quests.QUESTS.A1Q5.Q05_NotifyQuestStateToPlayer", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9767, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9768, "D2Game.Quests.QUESTS.A1Q5.Q05_SyncQuestStepToPlayer", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9768, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9769, "D2Game.Quests.QUESTS.A1Q5.Q05_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9769, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9770, "D2Game.Quests.QUESTS.A1Q5.Q05_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9770, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9771, "D2Game.Quests.QUESTS.A1Q5.Q05_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9771, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9772, "D2Game.Quests.QUESTS.A1Q5.Unreferenced_00594db0", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9772, 2, "vpp", "void|void"),
-    D2LUA_OV(9773, "D2Game.Quests.QUESTS.A1Q5.Q05_SetRewardForPlayersInTower", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9773, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9774, "D2Game.Quests.QUESTS.A1Q5.OBJOP_A1Q5_ReadTowerTome", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9774, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9775, "D2Game.Quests.QUESTS.A1Q5.Q05_MarkCompleteForPlayersInTower", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9775, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9776, "D2Game.Quests.QUESTS.A1Q5.Q05_OnTowerComplete", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9776, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(9777, "D2Game.Quests.QUESTS.A1Q5.Q05_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9777, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9778, "D2Game.Quests.QUESTS.A1Q5.Q05_CheckAndUpdateOnAreaEntry", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9778, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9779, "D2Game.Quests.QUESTS.A1Q5.Q05_SequenceFilter", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9779, 2, "bp", "D2QuestDataStrc"),
-    D2LUA_OV(9780, "D2Game.Quests.QUESTS.A1Q5.Q05_ActiveFilter", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9780, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(9781, "D2Game.Quests.QUESTS.A1Q5.Q05_SetCannotCompleteInGame", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9781, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9782, "D2Game.Quests.QUESTS.A1Q5.Q05_SetPartyMemberRewardStates", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9782, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9783, "D2Game.Quests.QUESTS.A1Q5.Q05_PropagateRewardToParty", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9783, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9784, "D2Game.Quests.QUESTS.A1Q5.Q05_SetCompletionForTrackedPlayers", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9784, 2, "vppnn", "SGAMEDATA|D2QuestGUIDStrc"),
-    D2LUA_OV(9785, "D2Game.Quests.QUESTS.A1Q5.Q05_TimerNotifyCompletion", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9785, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
-    D2LUA_OV(9786, "D2Game.Quests.QUESTS.A1Q5.Q05_SpawnCountessDeathEffect", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9786, 2, "vpp", "D2QuestDataStrc|D2QuestDataA1Q5Strc"),
-    D2LUA_OV(9787, "D2Game.Quests.QUESTS.A1Q5.Q05_TriggerCountessDeathEffect", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9787, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
-    D2LUA_OV(9788, "D2Game.Quests.QUESTS.A1Q5.Q05_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9788, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9789, "D2Game.Quests.QUESTS.A1Q5.Q05_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9789, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9790, "D2Game.Quests.QUESTS.A1Q5.Q05_InitData", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9790, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(9791, "D2Game.Quests.QUESTS.A1Q5.Objects_InitFn04_TowerTome", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9791, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(9742, "D2Game.Quests.QUESTS.A1Q5.Q05_RemovePlayerFromTrackingList", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9742, 2, "nnpn", "D2QuestDataA1Q5Strc"),
+    D2LUA_OV(9743, "D2Game.Quests.QUESTS.A1Q5.QUEST_IsPlayerGUIDInTrackingList", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9743, 2, "npnn", "D2QuestDataA1Q5Strc"),
+    D2LUA_OV(9744, "D2Game.Quests.QUESTS.A1Q5.Q05_NotifyQuestStateToPlayer", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9744, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9745, "D2Game.Quests.QUESTS.A1Q5.Q05_SyncQuestStepToPlayer", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9745, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9746, "D2Game.Quests.QUESTS.A1Q5.Q05_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9746, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9747, "D2Game.Quests.QUESTS.A1Q5.Q05_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9747, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9748, "D2Game.Quests.QUESTS.A1Q5.Q05_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9748, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9749, "D2Game.Quests.QUESTS.A1Q5.Unreferenced_00594db0", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9749, 2, "vpp", "void|void"),
+    D2LUA_OV(9750, "D2Game.Quests.QUESTS.A1Q5.Q05_SetRewardForPlayersInTower", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9750, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9751, "D2Game.Quests.QUESTS.A1Q5.OBJOP_A1Q5_ReadTowerTome", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9751, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9752, "D2Game.Quests.QUESTS.A1Q5.Q05_MarkCompleteForPlayersInTower", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9752, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9753, "D2Game.Quests.QUESTS.A1Q5.Q05_OnTowerComplete", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9753, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(9754, "D2Game.Quests.QUESTS.A1Q5.Q05_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9754, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9755, "D2Game.Quests.QUESTS.A1Q5.Q05_CheckAndUpdateOnAreaEntry", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9755, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9756, "D2Game.Quests.QUESTS.A1Q5.Q05_SequenceFilter", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9756, 2, "bp", "D2QuestDataStrc"),
+    D2LUA_OV(9757, "D2Game.Quests.QUESTS.A1Q5.Q05_ActiveFilter", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9757, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(9758, "D2Game.Quests.QUESTS.A1Q5.Q05_SetCannotCompleteInGame", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9758, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9759, "D2Game.Quests.QUESTS.A1Q5.Q05_SetPartyMemberRewardStates", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9759, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9760, "D2Game.Quests.QUESTS.A1Q5.Q05_PropagateRewardToParty", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9760, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9761, "D2Game.Quests.QUESTS.A1Q5.Q05_SetCompletionForTrackedPlayers", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9761, 2, "vppnn", "SGAMEDATA|D2QuestGUIDStrc"),
+    D2LUA_OV(9762, "D2Game.Quests.QUESTS.A1Q5.Q05_TimerNotifyCompletion", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9762, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
+    D2LUA_OV(9763, "D2Game.Quests.QUESTS.A1Q5.Q05_SpawnCountessDeathEffect", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9763, 2, "vpp", "D2QuestDataStrc|D2QuestDataA1Q5Strc"),
+    D2LUA_OV(9764, "D2Game.Quests.QUESTS.A1Q5.Q05_TriggerCountessDeathEffect", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9764, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
+    D2LUA_OV(9765, "D2Game.Quests.QUESTS.A1Q5.Q05_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9765, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9766, "D2Game.Quests.QUESTS.A1Q5.Q05_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9766, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9767, "D2Game.Quests.QUESTS.A1Q5.Q05_InitData", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9767, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(9768, "D2Game.Quests.QUESTS.A1Q5.Objects_InitFn04_TowerTome", ::D2Game::Quests::QUESTS::A1Q5::d2lua_ov_9768, 2, "vp", "D2ObjectInitFnArg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A1Q5 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

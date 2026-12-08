@@ -4,18 +4,18 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::DataTbls::MonsterTbls { constexpr auto d2lua_ov_1015 = &Unreferenced_00451fb0; }
-namespace D2Client::DataTbls::MonsterTbls { constexpr auto d2lua_ov_1016 = &Unreferenced_00452020; }
-namespace D2Client::DataTbls::MonsterTbls { constexpr auto d2lua_ov_1017 = &Unreferenced_00452030; }
+namespace D2Client::DataTbls::MonsterTbls { constexpr auto d2lua_ov_1003 = &Unreferenced_00451fb0; }
+namespace D2Client::DataTbls::MonsterTbls { constexpr auto d2lua_ov_1004 = &Unreferenced_00452020; }
+namespace D2Client::DataTbls::MonsterTbls { constexpr auto d2lua_ov_1005 = &Unreferenced_00452030; }
 
-D2LUA_OV_CHECK("D2Client.DataTbls.MonsterTbls.Unreferenced_00451fb0", ::D2Client::DataTbls::MonsterTbls::d2lua_ov_1015, "pn");
-D2LUA_OV_CHECK("D2Client.DataTbls.MonsterTbls.Unreferenced_00452020", ::D2Client::DataTbls::MonsterTbls::d2lua_ov_1016, "n");
-D2LUA_OV_CHECK("D2Client.DataTbls.MonsterTbls.Unreferenced_00452030", ::D2Client::DataTbls::MonsterTbls::d2lua_ov_1017, "n");
+D2LUA_OV_CHECK("D2Client.DataTbls.MonsterTbls.Unreferenced_00451fb0", ::D2Client::DataTbls::MonsterTbls::d2lua_ov_1003, "pn");
+D2LUA_OV_CHECK("D2Client.DataTbls.MonsterTbls.Unreferenced_00452020", ::D2Client::DataTbls::MonsterTbls::d2lua_ov_1004, "n");
+D2LUA_OV_CHECK("D2Client.DataTbls.MonsterTbls.Unreferenced_00452030", ::D2Client::DataTbls::MonsterTbls::d2lua_ov_1005, "n");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1015, "D2Client.DataTbls.MonsterTbls.Unreferenced_00451fb0", ::D2Client::DataTbls::MonsterTbls::d2lua_ov_1015, 4, "pn", "D2MonStats2Txt"),
-    D2LUA_OV(1016, "D2Client.DataTbls.MonsterTbls.Unreferenced_00452020", ::D2Client::DataTbls::MonsterTbls::d2lua_ov_1016, 4, "n", ""),
-    D2LUA_OV(1017, "D2Client.DataTbls.MonsterTbls.Unreferenced_00452030", ::D2Client::DataTbls::MonsterTbls::d2lua_ov_1017, 4, "n", ""),
+    D2LUA_OV(1003, "D2Client.DataTbls.MonsterTbls.Unreferenced_00451fb0", ::D2Client::DataTbls::MonsterTbls::d2lua_ov_1003, 4, "pn", "D2MonStats2Txt"),
+    D2LUA_OV(1004, "D2Client.DataTbls.MonsterTbls.Unreferenced_00452020", ::D2Client::DataTbls::MonsterTbls::d2lua_ov_1004, 4, "n", ""),
+    D2LUA_OV(1005, "D2Client.DataTbls.MonsterTbls.Unreferenced_00452030", ::D2Client::DataTbls::MonsterTbls::d2lua_ov_1005, 4, "n", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_DataTbls_MonsterTbls = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

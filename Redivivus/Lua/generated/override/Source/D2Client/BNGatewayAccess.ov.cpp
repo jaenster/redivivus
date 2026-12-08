@@ -4,15 +4,15 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::BNGatewayAccess { constexpr auto d2lua_ov_847 = &NumGateways; }
-namespace D2Client::BNGatewayAccess { constexpr auto d2lua_ov_848 = &CurGateway; }
+namespace D2Client::BNGatewayAccess { constexpr auto d2lua_ov_837 = &NumGateways; }
+namespace D2Client::BNGatewayAccess { constexpr auto d2lua_ov_838 = &CurGateway; }
 
-D2LUA_OV_CHECK("D2Client.BNGatewayAccess.NumGateways", ::D2Client::BNGatewayAccess::d2lua_ov_847, "np");
-D2LUA_OV_CHECK("D2Client.BNGatewayAccess.CurGateway", ::D2Client::BNGatewayAccess::d2lua_ov_848, "np");
+D2LUA_OV_CHECK("D2Client.BNGatewayAccess.NumGateways", ::D2Client::BNGatewayAccess::d2lua_ov_837, "np");
+D2LUA_OV_CHECK("D2Client.BNGatewayAccess.CurGateway", ::D2Client::BNGatewayAccess::d2lua_ov_838, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(847, "D2Client.BNGatewayAccess.NumGateways", ::D2Client::BNGatewayAccess::d2lua_ov_847, 4, "np", "D2BNetGatewayAccessStr"),
-    D2LUA_OV(848, "D2Client.BNGatewayAccess.CurGateway", ::D2Client::BNGatewayAccess::d2lua_ov_848, 4, "np", "D2BNetGatewayAccessStr"),
+    D2LUA_OV(837, "D2Client.BNGatewayAccess.NumGateways", ::D2Client::BNGatewayAccess::d2lua_ov_837, 4, "np", "D2BNetGatewayAccessStr"),
+    D2LUA_OV(838, "D2Client.BNGatewayAccess.CurGateway", ::D2Client::BNGatewayAccess::d2lua_ov_838, 4, "np", "D2BNetGatewayAccessStr"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_BNGatewayAccess = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

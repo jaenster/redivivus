@@ -4,45 +4,45 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7241 = &RENDERER_D3D_InitializeDevice; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7242 = &Unreferenced_006b5520; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7243 = &Release; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7244 = static_cast<BOOL (__fastcall *)(HWND, int)>(&CreateWindow); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7245 = static_cast<void (__fastcall *)(HWND, int, int)>(&EndCutScene); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7246 = static_cast<void (__fastcall *)(char *, int, void *)>(&PlayCutScene); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7247 = &BeginScene; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7248 = &EndScene1; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7249 = &ResizeWindow; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7250 = &RENDERER_D3D_CreateSurfaceWithTexture; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7251 = &thunk_Release; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7252 = &InitPerspective; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7218 = &RENDERER_D3D_InitializeDevice; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7219 = &Unreferenced_006b5520; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7220 = &Release; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7221 = static_cast<BOOL (__fastcall *)(HWND, int)>(&CreateWindow); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7222 = static_cast<void (__fastcall *)(HWND, int, int)>(&EndCutScene); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7223 = static_cast<void (__fastcall *)(char *, int, void *)>(&PlayCutScene); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7224 = &BeginScene; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7225 = &EndScene1; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7226 = &ResizeWindow; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7227 = &RENDERER_D3D_CreateSurfaceWithTexture; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7228 = &thunk_Release; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7229 = &InitPerspective; }
 
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitializeDevice", ::D2Direct3D::Renderer::d2lua_ov_7241, "nnp");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.Unreferenced_006b5520", ::D2Direct3D::Renderer::d2lua_ov_7242, "n");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.Release", ::D2Direct3D::Renderer::d2lua_ov_7243, "n");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.CreateWindow", ::D2Direct3D::Renderer::d2lua_ov_7244, "npn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.EndCutScene", ::D2Direct3D::Renderer::d2lua_ov_7245, "vpnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.PlayCutScene", ::D2Direct3D::Renderer::d2lua_ov_7246, "vpnp");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.BeginScene", ::D2Direct3D::Renderer::d2lua_ov_7247, "nnnnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.EndScene1", ::D2Direct3D::Renderer::d2lua_ov_7248, "n");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.ResizeWindow", ::D2Direct3D::Renderer::d2lua_ov_7249, "npn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_CreateSurfaceWithTexture", ::D2Direct3D::Renderer::d2lua_ov_7250, "nppnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.thunk_Release", ::D2Direct3D::Renderer::d2lua_ov_7251, "n");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.InitPerspective", ::D2Direct3D::Renderer::d2lua_ov_7252, "npp");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitializeDevice", ::D2Direct3D::Renderer::d2lua_ov_7218, "nnp");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.Unreferenced_006b5520", ::D2Direct3D::Renderer::d2lua_ov_7219, "n");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.Release", ::D2Direct3D::Renderer::d2lua_ov_7220, "n");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.CreateWindow", ::D2Direct3D::Renderer::d2lua_ov_7221, "npn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.EndCutScene", ::D2Direct3D::Renderer::d2lua_ov_7222, "vpnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.PlayCutScene", ::D2Direct3D::Renderer::d2lua_ov_7223, "vpnp");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.BeginScene", ::D2Direct3D::Renderer::d2lua_ov_7224, "nnnnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.EndScene1", ::D2Direct3D::Renderer::d2lua_ov_7225, "n");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.ResizeWindow", ::D2Direct3D::Renderer::d2lua_ov_7226, "npn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_CreateSurfaceWithTexture", ::D2Direct3D::Renderer::d2lua_ov_7227, "nppnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.thunk_Release", ::D2Direct3D::Renderer::d2lua_ov_7228, "n");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.InitPerspective", ::D2Direct3D::Renderer::d2lua_ov_7229, "npp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7241, "D2Direct3D.Renderer.RENDERER_D3D_InitializeDevice", ::D2Direct3D::Renderer::d2lua_ov_7241, 4, "nnp", "HWND"),
-    D2LUA_OV(7242, "D2Direct3D.Renderer.Unreferenced_006b5520", ::D2Direct3D::Renderer::d2lua_ov_7242, 4, "n", ""),
-    D2LUA_OV(7243, "D2Direct3D.Renderer.Release", ::D2Direct3D::Renderer::d2lua_ov_7243, 4, "n", ""),
-    D2LUA_OV(7244, "D2Direct3D.Renderer.CreateWindow", ::D2Direct3D::Renderer::d2lua_ov_7244, 4, "npn", "HWND"),
-    D2LUA_OV(7245, "D2Direct3D.Renderer.EndCutScene", ::D2Direct3D::Renderer::d2lua_ov_7245, 4, "vpnn", "HWND"),
-    D2LUA_OV(7246, "D2Direct3D.Renderer.PlayCutScene", ::D2Direct3D::Renderer::d2lua_ov_7246, 4, "vpnp", "char|void"),
-    D2LUA_OV(7247, "D2Direct3D.Renderer.BeginScene", ::D2Direct3D::Renderer::d2lua_ov_7247, 4, "nnnnn", ""),
-    D2LUA_OV(7248, "D2Direct3D.Renderer.EndScene1", ::D2Direct3D::Renderer::d2lua_ov_7248, 4, "n", ""),
-    D2LUA_OV(7249, "D2Direct3D.Renderer.ResizeWindow", ::D2Direct3D::Renderer::d2lua_ov_7249, 4, "npn", "HWND"),
-    D2LUA_OV(7250, "D2Direct3D.Renderer.RENDERER_D3D_CreateSurfaceWithTexture", ::D2Direct3D::Renderer::d2lua_ov_7250, 4, "nppnn", "IDirectDrawSurface7|void"),
-    D2LUA_OV(7251, "D2Direct3D.Renderer.thunk_Release", ::D2Direct3D::Renderer::d2lua_ov_7251, 4, "n", ""),
-    D2LUA_OV(7252, "D2Direct3D.Renderer.InitPerspective", ::D2Direct3D::Renderer::d2lua_ov_7252, 4, "npp", "D2GfxSettingsStrc|D2GfxHelperStrc"),
+    D2LUA_OV(7218, "D2Direct3D.Renderer.RENDERER_D3D_InitializeDevice", ::D2Direct3D::Renderer::d2lua_ov_7218, 4, "nnp", "HWND"),
+    D2LUA_OV(7219, "D2Direct3D.Renderer.Unreferenced_006b5520", ::D2Direct3D::Renderer::d2lua_ov_7219, 4, "n", ""),
+    D2LUA_OV(7220, "D2Direct3D.Renderer.Release", ::D2Direct3D::Renderer::d2lua_ov_7220, 4, "n", ""),
+    D2LUA_OV(7221, "D2Direct3D.Renderer.CreateWindow", ::D2Direct3D::Renderer::d2lua_ov_7221, 4, "npn", "HWND"),
+    D2LUA_OV(7222, "D2Direct3D.Renderer.EndCutScene", ::D2Direct3D::Renderer::d2lua_ov_7222, 4, "vpnn", "HWND"),
+    D2LUA_OV(7223, "D2Direct3D.Renderer.PlayCutScene", ::D2Direct3D::Renderer::d2lua_ov_7223, 4, "vpnp", "char|void"),
+    D2LUA_OV(7224, "D2Direct3D.Renderer.BeginScene", ::D2Direct3D::Renderer::d2lua_ov_7224, 4, "nnnnn", ""),
+    D2LUA_OV(7225, "D2Direct3D.Renderer.EndScene1", ::D2Direct3D::Renderer::d2lua_ov_7225, 4, "n", ""),
+    D2LUA_OV(7226, "D2Direct3D.Renderer.ResizeWindow", ::D2Direct3D::Renderer::d2lua_ov_7226, 4, "npn", "HWND"),
+    D2LUA_OV(7227, "D2Direct3D.Renderer.RENDERER_D3D_CreateSurfaceWithTexture", ::D2Direct3D::Renderer::d2lua_ov_7227, 4, "nppnn", "IDirectDrawSurface7|void"),
+    D2LUA_OV(7228, "D2Direct3D.Renderer.thunk_Release", ::D2Direct3D::Renderer::d2lua_ov_7228, 4, "n", ""),
+    D2LUA_OV(7229, "D2Direct3D.Renderer.InitPerspective", ::D2Direct3D::Renderer::d2lua_ov_7229, 4, "npp", "D2GfxSettingsStrc|D2GfxHelperStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Direct3D_Src_d3dCore = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

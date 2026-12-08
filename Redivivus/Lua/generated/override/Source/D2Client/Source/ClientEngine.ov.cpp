@@ -4,242 +4,242 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2374 = &CLIENT_QuestEvent_CairnStonesPortal; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2375 = &DenOfEvilSpecific; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2376 = &CLIENT_QuestEvent_DenOfEvilLightReset; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2377 = &ClientLight_ApplyDenOfEvilLighting; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2378 = &CLIENT_QuestEvent_PlaceHoradricStaff; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2379 = &CLIENT_QuestEvent_RestoreTaintedSun; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2380 = &CLIENT_QuestEvent_DiabloSpawnInChaosSanctuary; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2381 = &CLIENT_QuestEvent_HoradricForge; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2382 = &CLIENT_QuestEvent_StartGameEndCountdown; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2383 = &CLIENT_SpawnOverseerControlMissile; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2384 = &CLIENT_QuestEvent_FreeAnyaFromIce; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2385 = &CLIENT_QuestEvent_NihlathakTransformation; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2386 = &CLIENT_QuestEvent_WorldstoneShake; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2387 = &CLIENT_SpawnAncientDeathMissile; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2388 = &HandleIncoming0x89; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2389 = &CLIENT_BossDeath_BloodRaven; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2390 = &CLIENT_SpawnTowerMistEffect; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2391 = &CLIENT_SpawnOrbMistEffect; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2392 = &CLIENT_BossDeath_Mephisto; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2393 = &CLIENT_BossDeath_Andariel; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2394 = &CLIENT_BossDeath_Radament; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2395 = &CLIENT_BossDeath_SandMaggotQueen; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2396 = &CLIENT_BossDeath_Duriel; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2397 = &CLIENT_BossDeath_Izual; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2398 = &CLIENT_StoreUnitGuidForQuestTracking; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2399 = &CLIENT_BossDeath_Baal; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2400 = &CLIENT_GetDiabloSpawnLightIntensity; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2401 = &CLIENT_GetDenOfEvilLightIntensity; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2402 = &ROOM_GetLevelLightColor; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2403 = &DenOfEvilLight; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2404 = &ClientLight_UpdateLightTimers; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2405 = &CLIENT_CheckWorldstoneShake; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2406 = &CLIENT_InitializeQuestStateGlobals; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2407 = &CLIENT_SetQuestGameEndTimer; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2408 = &CLIENT_SpawnWorldstoneShakeParticle; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2409 = &DRAW_Overlay_SecondsLeftToGame; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2410 = &thunk_DRAW_Overlay_SecondsLeftToGame; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2411 = &ROOM_FindSpawnPositionForMonster; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2412 = &CLIENT_SpawnMonstersAroundUnit; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2413 = &DRLGROOM_SpawnRandomMonsters; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2414 = &CLIENT_ForEachUnitInAdjacentRooms; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2415 = &CLIENT_FindClosestDeadUnitCallback; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2416 = &CLIENT_FindNearbyCorpseCallback; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2417 = &CLIENT_RegisterActiveUnitInSlot; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2418 = &CLIENT_UnregisterActiveUnitFromSlot; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2419 = &CLIENT_FindClosestTrackedUnit; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2420 = &CLIENT_SendMonsterMoveToUnitMessage; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2421 = &MONSTER_TryMoveTowardTarget; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2422 = &CLIENT_SendMonsterMoveToRandomNearbyPosMessage; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2423 = &CLIENT_SendMonsterMoveToTargetMessage; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2424 = &CLIENT_SendMonsterAttackMessage; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2425 = &CLIENT_SendMonsterWanderMessage; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2426 = &CLIENT_SetMonsterAiTimer; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2427 = &CLIENT_CheckIfUnitPositionsMatch; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2428 = &MONSTER_FindAndChaseNearestEnemy; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2429 = &CLIENT_MonsterAi_IdleWanderBehavior; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2430 = &CLIENT_MonsterIdleApproach; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2431 = &CLIENT_MonsterThinkBehavior; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2432 = &CLIENT_MonsterAi_CorpseSeekerBehavior; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2433 = &CLIENT_MonsterAi_BasicChaseBehavior; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2434 = &CLIENT_MonsterSeekCorpse; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2435 = &CLIENT_SpawnWorldstoneChipDebris; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2436 = &MONSTER_ProcessPathCallback; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2437 = &CLIENT_ClearActiveUnitSlotArray; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2438 = &CLIENT_DispatchMonsterAiBehavior; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2439 = &Unreferenced_0046d9c0; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2440 = &CLIENT_GetEffectiveUnitType; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2441 = &CLIENT_GetEffectiveAnimMode; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2442 = &CLIENT_GetEffectiveClassId; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2443 = &RENDERING_TogglePerspective_Thunk; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2444 = &RENDERING_ToggleBlendedShadows_Thunk; }
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2445 = &RENDERING_ToggleLowQuality_Thunk; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2357 = &CLIENT_QuestEvent_CairnStonesPortal; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2358 = &DenOfEvilSpecific; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2359 = &CLIENT_QuestEvent_DenOfEvilLightReset; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2360 = &ClientLight_ApplyDenOfEvilLighting; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2361 = &CLIENT_QuestEvent_PlaceHoradricStaff; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2362 = &CLIENT_QuestEvent_RestoreTaintedSun; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2363 = &CLIENT_QuestEvent_DiabloSpawnInChaosSanctuary; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2364 = &CLIENT_QuestEvent_HoradricForge; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2365 = &CLIENT_QuestEvent_StartGameEndCountdown; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2366 = &CLIENT_SpawnOverseerControlMissile; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2367 = &CLIENT_QuestEvent_FreeAnyaFromIce; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2368 = &CLIENT_QuestEvent_NihlathakTransformation; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2369 = &CLIENT_QuestEvent_WorldstoneShake; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2370 = &CLIENT_SpawnAncientDeathMissile; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2371 = &HandleIncoming0x89; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2372 = &CLIENT_BossDeath_BloodRaven; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2373 = &CLIENT_SpawnTowerMistEffect; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2374 = &CLIENT_SpawnOrbMistEffect; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2375 = &CLIENT_BossDeath_Mephisto; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2376 = &CLIENT_BossDeath_Andariel; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2377 = &CLIENT_BossDeath_Radament; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2378 = &CLIENT_BossDeath_SandMaggotQueen; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2379 = &CLIENT_BossDeath_Duriel; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2380 = &CLIENT_BossDeath_Izual; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2381 = &CLIENT_StoreUnitGuidForQuestTracking; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2382 = &CLIENT_BossDeath_Baal; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2383 = &CLIENT_GetDiabloSpawnLightIntensity; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2384 = &CLIENT_GetDenOfEvilLightIntensity; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2385 = &ROOM_GetLevelLightColor; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2386 = &DenOfEvilLight; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2387 = &ClientLight_UpdateLightTimers; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2388 = &CLIENT_CheckWorldstoneShake; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2389 = &CLIENT_InitializeQuestStateGlobals; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2390 = &CLIENT_SetQuestGameEndTimer; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2391 = &CLIENT_SpawnWorldstoneShakeParticle; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2392 = &DRAW_Overlay_SecondsLeftToGame; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2393 = &thunk_DRAW_Overlay_SecondsLeftToGame; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2394 = &ROOM_FindSpawnPositionForMonster; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2395 = &CLIENT_SpawnMonstersAroundUnit; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2396 = &DRLGROOM_SpawnRandomMonsters; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2397 = &CLIENT_ForEachUnitInAdjacentRooms; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2398 = &CLIENT_FindClosestDeadUnitCallback; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2399 = &CLIENT_FindNearbyCorpseCallback; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2400 = &CLIENT_RegisterActiveUnitInSlot; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2401 = &CLIENT_UnregisterActiveUnitFromSlot; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2402 = &CLIENT_FindClosestTrackedUnit; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2403 = &CLIENT_SendMonsterMoveToUnitMessage; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2404 = &MONSTER_TryMoveTowardTarget; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2405 = &CLIENT_SendMonsterMoveToRandomNearbyPosMessage; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2406 = &CLIENT_SendMonsterMoveToTargetMessage; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2407 = &CLIENT_SendMonsterAttackMessage; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2408 = &CLIENT_SendMonsterWanderMessage; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2409 = &CLIENT_SetMonsterAiTimer; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2410 = &CLIENT_CheckIfUnitPositionsMatch; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2411 = &MONSTER_FindAndChaseNearestEnemy; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2412 = &CLIENT_MonsterAi_IdleWanderBehavior; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2413 = &CLIENT_MonsterIdleApproach; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2414 = &CLIENT_MonsterThinkBehavior; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2415 = &CLIENT_MonsterAi_CorpseSeekerBehavior; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2416 = &CLIENT_MonsterAi_BasicChaseBehavior; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2417 = &CLIENT_MonsterSeekCorpse; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2418 = &CLIENT_SpawnWorldstoneChipDebris; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2419 = &MONSTER_ProcessPathCallback; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2420 = &CLIENT_ClearActiveUnitSlotArray; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2421 = &CLIENT_DispatchMonsterAiBehavior; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2422 = &Unreferenced_0046d9c0; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2423 = &CLIENT_GetEffectiveUnitType; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2424 = &CLIENT_GetEffectiveAnimMode; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2425 = &CLIENT_GetEffectiveClassId; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2426 = &RENDERING_TogglePerspective_Thunk; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2427 = &RENDERING_ToggleBlendedShadows_Thunk; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2428 = &RENDERING_ToggleLowQuality_Thunk; }
 #if defined(_WIN32)
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2446 = &WARDEN_FreeModuleLibraries_Thunk_Unref_0047f940; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2429 = &WARDEN_FreeModuleLibraries_Thunk_Unref_0047f940; }
 #endif
 #if defined(_WIN32)
-namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2447 = &WARDEN_FreeModuleLibraries_Thunk_Unref_0047fbe0; }
+namespace D2Client::Source::ClientEngine { constexpr auto d2lua_ov_2430 = &WARDEN_FreeModuleLibraries_Thunk_Unref_0047fbe0; }
 #endif
 
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_CairnStonesPortal", ::D2Client::Source::ClientEngine::d2lua_ov_2374, "v");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.DenOfEvilSpecific", ::D2Client::Source::ClientEngine::d2lua_ov_2375, "vp");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_DenOfEvilLightReset", ::D2Client::Source::ClientEngine::d2lua_ov_2376, "v");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.ClientLight_ApplyDenOfEvilLighting", ::D2Client::Source::ClientEngine::d2lua_ov_2377, "v");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_PlaceHoradricStaff", ::D2Client::Source::ClientEngine::d2lua_ov_2378, "v");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_RestoreTaintedSun", ::D2Client::Source::ClientEngine::d2lua_ov_2379, "v");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_DiabloSpawnInChaosSanctuary", ::D2Client::Source::ClientEngine::d2lua_ov_2380, "v");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_HoradricForge", ::D2Client::Source::ClientEngine::d2lua_ov_2381, "v");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_StartGameEndCountdown", ::D2Client::Source::ClientEngine::d2lua_ov_2382, "v");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SpawnOverseerControlMissile", ::D2Client::Source::ClientEngine::d2lua_ov_2383, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_FreeAnyaFromIce", ::D2Client::Source::ClientEngine::d2lua_ov_2384, "v");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_NihlathakTransformation", ::D2Client::Source::ClientEngine::d2lua_ov_2385, "v");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_WorldstoneShake", ::D2Client::Source::ClientEngine::d2lua_ov_2386, "v");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SpawnAncientDeathMissile", ::D2Client::Source::ClientEngine::d2lua_ov_2387, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.HandleIncoming0x89", ::D2Client::Source::ClientEngine::d2lua_ov_2388, "vn");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_BossDeath_BloodRaven", ::D2Client::Source::ClientEngine::d2lua_ov_2389, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SpawnTowerMistEffect", ::D2Client::Source::ClientEngine::d2lua_ov_2390, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SpawnOrbMistEffect", ::D2Client::Source::ClientEngine::d2lua_ov_2391, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_BossDeath_Mephisto", ::D2Client::Source::ClientEngine::d2lua_ov_2392, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_BossDeath_Andariel", ::D2Client::Source::ClientEngine::d2lua_ov_2393, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_BossDeath_Radament", ::D2Client::Source::ClientEngine::d2lua_ov_2394, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_BossDeath_SandMaggotQueen", ::D2Client::Source::ClientEngine::d2lua_ov_2395, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_BossDeath_Duriel", ::D2Client::Source::ClientEngine::d2lua_ov_2396, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_BossDeath_Izual", ::D2Client::Source::ClientEngine::d2lua_ov_2397, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_StoreUnitGuidForQuestTracking", ::D2Client::Source::ClientEngine::d2lua_ov_2398, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_BossDeath_Baal", ::D2Client::Source::ClientEngine::d2lua_ov_2399, "v");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_GetDiabloSpawnLightIntensity", ::D2Client::Source::ClientEngine::d2lua_ov_2400, "nppp");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_GetDenOfEvilLightIntensity", ::D2Client::Source::ClientEngine::d2lua_ov_2401, "nppp");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.ROOM_GetLevelLightColor", ::D2Client::Source::ClientEngine::d2lua_ov_2402, "npppp");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.DenOfEvilLight", ::D2Client::Source::ClientEngine::d2lua_ov_2403, "vp");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.ClientLight_UpdateLightTimers", ::D2Client::Source::ClientEngine::d2lua_ov_2404, "v");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_CheckWorldstoneShake", ::D2Client::Source::ClientEngine::d2lua_ov_2405, "vp");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_InitializeQuestStateGlobals", ::D2Client::Source::ClientEngine::d2lua_ov_2406, "v");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SetQuestGameEndTimer", ::D2Client::Source::ClientEngine::d2lua_ov_2407, "vn");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SpawnWorldstoneShakeParticle", ::D2Client::Source::ClientEngine::d2lua_ov_2408, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.DRAW_Overlay_SecondsLeftToGame", ::D2Client::Source::ClientEngine::d2lua_ov_2409, "v");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.thunk_DRAW_Overlay_SecondsLeftToGame", ::D2Client::Source::ClientEngine::d2lua_ov_2410, "v");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.ROOM_FindSpawnPositionForMonster", ::D2Client::Source::ClientEngine::d2lua_ov_2411, "vpnp");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SpawnMonstersAroundUnit", ::D2Client::Source::ClientEngine::d2lua_ov_2412, "vwnn");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.DRLGROOM_SpawnRandomMonsters", ::D2Client::Source::ClientEngine::d2lua_ov_2413, "vp");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_ForEachUnitInAdjacentRooms", ::D2Client::Source::ClientEngine::d2lua_ov_2414, "nwppp");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_FindClosestDeadUnitCallback", ::D2Client::Source::ClientEngine::d2lua_ov_2415, "nwwpp");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_FindNearbyCorpseCallback", ::D2Client::Source::ClientEngine::d2lua_ov_2416, "nwwpp");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_RegisterActiveUnitInSlot", ::D2Client::Source::ClientEngine::d2lua_ov_2417, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_UnregisterActiveUnitFromSlot", ::D2Client::Source::ClientEngine::d2lua_ov_2418, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_FindClosestTrackedUnit", ::D2Client::Source::ClientEngine::d2lua_ov_2419, "wwp");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SendMonsterMoveToUnitMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2420, "vnnww");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.MONSTER_TryMoveTowardTarget", ::D2Client::Source::ClientEngine::d2lua_ov_2421, "nwnnnw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SendMonsterMoveToRandomNearbyPosMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2422, "vnnnw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SendMonsterMoveToTargetMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2423, "vnnnnw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SendMonsterAttackMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2424, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SendMonsterWanderMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2425, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SetMonsterAiTimer", ::D2Client::Source::ClientEngine::d2lua_ov_2426, "vwn");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_CheckIfUnitPositionsMatch", ::D2Client::Source::ClientEngine::d2lua_ov_2427, "nww");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.MONSTER_FindAndChaseNearestEnemy", ::D2Client::Source::ClientEngine::d2lua_ov_2428, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_MonsterAi_IdleWanderBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2429, "vwnw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_MonsterIdleApproach", ::D2Client::Source::ClientEngine::d2lua_ov_2430, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_MonsterThinkBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2431, "vww");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_MonsterAi_CorpseSeekerBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2432, "vnww");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_MonsterAi_BasicChaseBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2433, "vnww");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_MonsterSeekCorpse", ::D2Client::Source::ClientEngine::d2lua_ov_2434, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SpawnWorldstoneChipDebris", ::D2Client::Source::ClientEngine::d2lua_ov_2435, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.MONSTER_ProcessPathCallback", ::D2Client::Source::ClientEngine::d2lua_ov_2436, "vww");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_ClearActiveUnitSlotArray", ::D2Client::Source::ClientEngine::d2lua_ov_2437, "v");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_DispatchMonsterAiBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2438, "vw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.Unreferenced_0046d9c0", ::D2Client::Source::ClientEngine::d2lua_ov_2439, "pn");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_GetEffectiveUnitType", ::D2Client::Source::ClientEngine::d2lua_ov_2440, "nw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_GetEffectiveAnimMode", ::D2Client::Source::ClientEngine::d2lua_ov_2441, "nw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_GetEffectiveClassId", ::D2Client::Source::ClientEngine::d2lua_ov_2442, "nw");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.RENDERING_TogglePerspective_Thunk", ::D2Client::Source::ClientEngine::d2lua_ov_2443, "v");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.RENDERING_ToggleBlendedShadows_Thunk", ::D2Client::Source::ClientEngine::d2lua_ov_2444, "v");
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.RENDERING_ToggleLowQuality_Thunk", ::D2Client::Source::ClientEngine::d2lua_ov_2445, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_CairnStonesPortal", ::D2Client::Source::ClientEngine::d2lua_ov_2357, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.DenOfEvilSpecific", ::D2Client::Source::ClientEngine::d2lua_ov_2358, "vp");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_DenOfEvilLightReset", ::D2Client::Source::ClientEngine::d2lua_ov_2359, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.ClientLight_ApplyDenOfEvilLighting", ::D2Client::Source::ClientEngine::d2lua_ov_2360, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_PlaceHoradricStaff", ::D2Client::Source::ClientEngine::d2lua_ov_2361, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_RestoreTaintedSun", ::D2Client::Source::ClientEngine::d2lua_ov_2362, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_DiabloSpawnInChaosSanctuary", ::D2Client::Source::ClientEngine::d2lua_ov_2363, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_HoradricForge", ::D2Client::Source::ClientEngine::d2lua_ov_2364, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_StartGameEndCountdown", ::D2Client::Source::ClientEngine::d2lua_ov_2365, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SpawnOverseerControlMissile", ::D2Client::Source::ClientEngine::d2lua_ov_2366, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_FreeAnyaFromIce", ::D2Client::Source::ClientEngine::d2lua_ov_2367, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_NihlathakTransformation", ::D2Client::Source::ClientEngine::d2lua_ov_2368, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_QuestEvent_WorldstoneShake", ::D2Client::Source::ClientEngine::d2lua_ov_2369, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SpawnAncientDeathMissile", ::D2Client::Source::ClientEngine::d2lua_ov_2370, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.HandleIncoming0x89", ::D2Client::Source::ClientEngine::d2lua_ov_2371, "vn");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_BossDeath_BloodRaven", ::D2Client::Source::ClientEngine::d2lua_ov_2372, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SpawnTowerMistEffect", ::D2Client::Source::ClientEngine::d2lua_ov_2373, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SpawnOrbMistEffect", ::D2Client::Source::ClientEngine::d2lua_ov_2374, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_BossDeath_Mephisto", ::D2Client::Source::ClientEngine::d2lua_ov_2375, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_BossDeath_Andariel", ::D2Client::Source::ClientEngine::d2lua_ov_2376, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_BossDeath_Radament", ::D2Client::Source::ClientEngine::d2lua_ov_2377, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_BossDeath_SandMaggotQueen", ::D2Client::Source::ClientEngine::d2lua_ov_2378, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_BossDeath_Duriel", ::D2Client::Source::ClientEngine::d2lua_ov_2379, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_BossDeath_Izual", ::D2Client::Source::ClientEngine::d2lua_ov_2380, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_StoreUnitGuidForQuestTracking", ::D2Client::Source::ClientEngine::d2lua_ov_2381, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_BossDeath_Baal", ::D2Client::Source::ClientEngine::d2lua_ov_2382, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_GetDiabloSpawnLightIntensity", ::D2Client::Source::ClientEngine::d2lua_ov_2383, "nppp");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_GetDenOfEvilLightIntensity", ::D2Client::Source::ClientEngine::d2lua_ov_2384, "nppp");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.ROOM_GetLevelLightColor", ::D2Client::Source::ClientEngine::d2lua_ov_2385, "npppp");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.DenOfEvilLight", ::D2Client::Source::ClientEngine::d2lua_ov_2386, "vp");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.ClientLight_UpdateLightTimers", ::D2Client::Source::ClientEngine::d2lua_ov_2387, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_CheckWorldstoneShake", ::D2Client::Source::ClientEngine::d2lua_ov_2388, "vp");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_InitializeQuestStateGlobals", ::D2Client::Source::ClientEngine::d2lua_ov_2389, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SetQuestGameEndTimer", ::D2Client::Source::ClientEngine::d2lua_ov_2390, "vn");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SpawnWorldstoneShakeParticle", ::D2Client::Source::ClientEngine::d2lua_ov_2391, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.DRAW_Overlay_SecondsLeftToGame", ::D2Client::Source::ClientEngine::d2lua_ov_2392, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.thunk_DRAW_Overlay_SecondsLeftToGame", ::D2Client::Source::ClientEngine::d2lua_ov_2393, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.ROOM_FindSpawnPositionForMonster", ::D2Client::Source::ClientEngine::d2lua_ov_2394, "vpnp");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SpawnMonstersAroundUnit", ::D2Client::Source::ClientEngine::d2lua_ov_2395, "vwnn");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.DRLGROOM_SpawnRandomMonsters", ::D2Client::Source::ClientEngine::d2lua_ov_2396, "vp");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_ForEachUnitInAdjacentRooms", ::D2Client::Source::ClientEngine::d2lua_ov_2397, "nwppp");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_FindClosestDeadUnitCallback", ::D2Client::Source::ClientEngine::d2lua_ov_2398, "nwwpp");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_FindNearbyCorpseCallback", ::D2Client::Source::ClientEngine::d2lua_ov_2399, "nwwpp");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_RegisterActiveUnitInSlot", ::D2Client::Source::ClientEngine::d2lua_ov_2400, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_UnregisterActiveUnitFromSlot", ::D2Client::Source::ClientEngine::d2lua_ov_2401, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_FindClosestTrackedUnit", ::D2Client::Source::ClientEngine::d2lua_ov_2402, "wwp");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SendMonsterMoveToUnitMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2403, "vnnww");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.MONSTER_TryMoveTowardTarget", ::D2Client::Source::ClientEngine::d2lua_ov_2404, "nwnnnw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SendMonsterMoveToRandomNearbyPosMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2405, "vnnnw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SendMonsterMoveToTargetMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2406, "vnnnnw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SendMonsterAttackMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2407, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SendMonsterWanderMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2408, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SetMonsterAiTimer", ::D2Client::Source::ClientEngine::d2lua_ov_2409, "vwn");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_CheckIfUnitPositionsMatch", ::D2Client::Source::ClientEngine::d2lua_ov_2410, "nww");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.MONSTER_FindAndChaseNearestEnemy", ::D2Client::Source::ClientEngine::d2lua_ov_2411, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_MonsterAi_IdleWanderBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2412, "vwnw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_MonsterIdleApproach", ::D2Client::Source::ClientEngine::d2lua_ov_2413, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_MonsterThinkBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2414, "vww");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_MonsterAi_CorpseSeekerBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2415, "vnww");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_MonsterAi_BasicChaseBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2416, "vnww");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_MonsterSeekCorpse", ::D2Client::Source::ClientEngine::d2lua_ov_2417, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_SpawnWorldstoneChipDebris", ::D2Client::Source::ClientEngine::d2lua_ov_2418, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.MONSTER_ProcessPathCallback", ::D2Client::Source::ClientEngine::d2lua_ov_2419, "vww");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_ClearActiveUnitSlotArray", ::D2Client::Source::ClientEngine::d2lua_ov_2420, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_DispatchMonsterAiBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2421, "vw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.Unreferenced_0046d9c0", ::D2Client::Source::ClientEngine::d2lua_ov_2422, "pn");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_GetEffectiveUnitType", ::D2Client::Source::ClientEngine::d2lua_ov_2423, "nw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_GetEffectiveAnimMode", ::D2Client::Source::ClientEngine::d2lua_ov_2424, "nw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.CLIENT_GetEffectiveClassId", ::D2Client::Source::ClientEngine::d2lua_ov_2425, "nw");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.RENDERING_TogglePerspective_Thunk", ::D2Client::Source::ClientEngine::d2lua_ov_2426, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.RENDERING_ToggleBlendedShadows_Thunk", ::D2Client::Source::ClientEngine::d2lua_ov_2427, "v");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.RENDERING_ToggleLowQuality_Thunk", ::D2Client::Source::ClientEngine::d2lua_ov_2428, "v");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.WARDEN_FreeModuleLibraries_Thunk_Unref_0047f940", ::D2Client::Source::ClientEngine::d2lua_ov_2446, "vp");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.WARDEN_FreeModuleLibraries_Thunk_Unref_0047f940", ::D2Client::Source::ClientEngine::d2lua_ov_2429, "vp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("D2Client.Source.ClientEngine.WARDEN_FreeModuleLibraries_Thunk_Unref_0047fbe0", ::D2Client::Source::ClientEngine::d2lua_ov_2447, "vp");
+D2LUA_OV_CHECK("D2Client.Source.ClientEngine.WARDEN_FreeModuleLibraries_Thunk_Unref_0047fbe0", ::D2Client::Source::ClientEngine::d2lua_ov_2430, "vp");
 #endif
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2374, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_CairnStonesPortal", ::D2Client::Source::ClientEngine::d2lua_ov_2374, 4, "v", ""),
-    D2LUA_OV(2375, "D2Client.Source.ClientEngine.DenOfEvilSpecific", ::D2Client::Source::ClientEngine::d2lua_ov_2375, 4, "vp", "D2RoomStrc"),
-    D2LUA_OV(2376, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_DenOfEvilLightReset", ::D2Client::Source::ClientEngine::d2lua_ov_2376, 4, "v", ""),
-    D2LUA_OV(2377, "D2Client.Source.ClientEngine.ClientLight_ApplyDenOfEvilLighting", ::D2Client::Source::ClientEngine::d2lua_ov_2377, 4, "v", ""),
-    D2LUA_OV(2378, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_PlaceHoradricStaff", ::D2Client::Source::ClientEngine::d2lua_ov_2378, 4, "v", ""),
-    D2LUA_OV(2379, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_RestoreTaintedSun", ::D2Client::Source::ClientEngine::d2lua_ov_2379, 4, "v", ""),
-    D2LUA_OV(2380, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_DiabloSpawnInChaosSanctuary", ::D2Client::Source::ClientEngine::d2lua_ov_2380, 4, "v", ""),
-    D2LUA_OV(2381, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_HoradricForge", ::D2Client::Source::ClientEngine::d2lua_ov_2381, 4, "v", ""),
-    D2LUA_OV(2382, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_StartGameEndCountdown", ::D2Client::Source::ClientEngine::d2lua_ov_2382, 4, "v", ""),
-    D2LUA_OV(2383, "D2Client.Source.ClientEngine.CLIENT_SpawnOverseerControlMissile", ::D2Client::Source::ClientEngine::d2lua_ov_2383, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2384, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_FreeAnyaFromIce", ::D2Client::Source::ClientEngine::d2lua_ov_2384, 4, "v", ""),
-    D2LUA_OV(2385, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_NihlathakTransformation", ::D2Client::Source::ClientEngine::d2lua_ov_2385, 4, "v", ""),
-    D2LUA_OV(2386, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_WorldstoneShake", ::D2Client::Source::ClientEngine::d2lua_ov_2386, 4, "v", ""),
-    D2LUA_OV(2387, "D2Client.Source.ClientEngine.CLIENT_SpawnAncientDeathMissile", ::D2Client::Source::ClientEngine::d2lua_ov_2387, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2388, "D2Client.Source.ClientEngine.HandleIncoming0x89", ::D2Client::Source::ClientEngine::d2lua_ov_2388, 4, "vn", ""),
-    D2LUA_OV(2389, "D2Client.Source.ClientEngine.CLIENT_BossDeath_BloodRaven", ::D2Client::Source::ClientEngine::d2lua_ov_2389, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2390, "D2Client.Source.ClientEngine.CLIENT_SpawnTowerMistEffect", ::D2Client::Source::ClientEngine::d2lua_ov_2390, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2391, "D2Client.Source.ClientEngine.CLIENT_SpawnOrbMistEffect", ::D2Client::Source::ClientEngine::d2lua_ov_2391, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2392, "D2Client.Source.ClientEngine.CLIENT_BossDeath_Mephisto", ::D2Client::Source::ClientEngine::d2lua_ov_2392, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2393, "D2Client.Source.ClientEngine.CLIENT_BossDeath_Andariel", ::D2Client::Source::ClientEngine::d2lua_ov_2393, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2394, "D2Client.Source.ClientEngine.CLIENT_BossDeath_Radament", ::D2Client::Source::ClientEngine::d2lua_ov_2394, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2395, "D2Client.Source.ClientEngine.CLIENT_BossDeath_SandMaggotQueen", ::D2Client::Source::ClientEngine::d2lua_ov_2395, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2396, "D2Client.Source.ClientEngine.CLIENT_BossDeath_Duriel", ::D2Client::Source::ClientEngine::d2lua_ov_2396, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2397, "D2Client.Source.ClientEngine.CLIENT_BossDeath_Izual", ::D2Client::Source::ClientEngine::d2lua_ov_2397, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2398, "D2Client.Source.ClientEngine.CLIENT_StoreUnitGuidForQuestTracking", ::D2Client::Source::ClientEngine::d2lua_ov_2398, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2399, "D2Client.Source.ClientEngine.CLIENT_BossDeath_Baal", ::D2Client::Source::ClientEngine::d2lua_ov_2399, 4, "v", ""),
-    D2LUA_OV(2400, "D2Client.Source.ClientEngine.CLIENT_GetDiabloSpawnLightIntensity", ::D2Client::Source::ClientEngine::d2lua_ov_2400, 4, "nppp", "char|char|char"),
-    D2LUA_OV(2401, "D2Client.Source.ClientEngine.CLIENT_GetDenOfEvilLightIntensity", ::D2Client::Source::ClientEngine::d2lua_ov_2401, 4, "nppp", "uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(2402, "D2Client.Source.ClientEngine.ROOM_GetLevelLightColor", ::D2Client::Source::ClientEngine::d2lua_ov_2402, 4, "npppp", "D2RoomStrc|char|char|char"),
-    D2LUA_OV(2403, "D2Client.Source.ClientEngine.DenOfEvilLight", ::D2Client::Source::ClientEngine::d2lua_ov_2403, 4, "vp", "D2RoomStrc"),
-    D2LUA_OV(2404, "D2Client.Source.ClientEngine.ClientLight_UpdateLightTimers", ::D2Client::Source::ClientEngine::d2lua_ov_2404, 4, "v", ""),
-    D2LUA_OV(2405, "D2Client.Source.ClientEngine.CLIENT_CheckWorldstoneShake", ::D2Client::Source::ClientEngine::d2lua_ov_2405, 4, "vp", "D2RoomStrc"),
-    D2LUA_OV(2406, "D2Client.Source.ClientEngine.CLIENT_InitializeQuestStateGlobals", ::D2Client::Source::ClientEngine::d2lua_ov_2406, 4, "v", ""),
-    D2LUA_OV(2407, "D2Client.Source.ClientEngine.CLIENT_SetQuestGameEndTimer", ::D2Client::Source::ClientEngine::d2lua_ov_2407, 4, "vn", ""),
-    D2LUA_OV(2408, "D2Client.Source.ClientEngine.CLIENT_SpawnWorldstoneShakeParticle", ::D2Client::Source::ClientEngine::d2lua_ov_2408, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2409, "D2Client.Source.ClientEngine.DRAW_Overlay_SecondsLeftToGame", ::D2Client::Source::ClientEngine::d2lua_ov_2409, 4, "v", ""),
-    D2LUA_OV(2410, "D2Client.Source.ClientEngine.thunk_DRAW_Overlay_SecondsLeftToGame", ::D2Client::Source::ClientEngine::d2lua_ov_2410, 4, "v", ""),
-    D2LUA_OV(2411, "D2Client.Source.ClientEngine.ROOM_FindSpawnPositionForMonster", ::D2Client::Source::ClientEngine::d2lua_ov_2411, 4, "vpnp", "D2RoomStrc|D2SeedStrc"),
-    D2LUA_OV(2412, "D2Client.Source.ClientEngine.CLIENT_SpawnMonstersAroundUnit", ::D2Client::Source::ClientEngine::d2lua_ov_2412, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(2413, "D2Client.Source.ClientEngine.DRLGROOM_SpawnRandomMonsters", ::D2Client::Source::ClientEngine::d2lua_ov_2413, 4, "vp", "D2RoomStrc"),
-    D2LUA_OV(2414, "D2Client.Source.ClientEngine.CLIENT_ForEachUnitInAdjacentRooms", ::D2Client::Source::ClientEngine::d2lua_ov_2414, 4, "nwppp", "D2UnitStrc|D2UnitStrc|int32_t|fnRoomUnitScanCallback"),
-    D2LUA_OV(2415, "D2Client.Source.ClientEngine.CLIENT_FindClosestDeadUnitCallback", ::D2Client::Source::ClientEngine::d2lua_ov_2415, 4, "nwwpp", "D2UnitStrc|D2UnitStrc|D2UnitStrc|int"),
-    D2LUA_OV(2416, "D2Client.Source.ClientEngine.CLIENT_FindNearbyCorpseCallback", ::D2Client::Source::ClientEngine::d2lua_ov_2416, 4, "nwwpp", "D2UnitStrc|D2UnitStrc|D2UnitStrc|int"),
-    D2LUA_OV(2417, "D2Client.Source.ClientEngine.CLIENT_RegisterActiveUnitInSlot", ::D2Client::Source::ClientEngine::d2lua_ov_2417, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2418, "D2Client.Source.ClientEngine.CLIENT_UnregisterActiveUnitFromSlot", ::D2Client::Source::ClientEngine::d2lua_ov_2418, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2419, "D2Client.Source.ClientEngine.CLIENT_FindClosestTrackedUnit", ::D2Client::Source::ClientEngine::d2lua_ov_2419, 4, "wwp", "D2UnitStrc|D2UnitStrc|int"),
-    D2LUA_OV(2420, "D2Client.Source.ClientEngine.CLIENT_SendMonsterMoveToUnitMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2420, 4, "vnnww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2421, "D2Client.Source.ClientEngine.MONSTER_TryMoveTowardTarget", ::D2Client::Source::ClientEngine::d2lua_ov_2421, 4, "nwnnnw", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2422, "D2Client.Source.ClientEngine.CLIENT_SendMonsterMoveToRandomNearbyPosMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2422, 4, "vnnnw", "D2UnitStrc"),
-    D2LUA_OV(2423, "D2Client.Source.ClientEngine.CLIENT_SendMonsterMoveToTargetMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2423, 4, "vnnnnw", "D2UnitStrc"),
-    D2LUA_OV(2424, "D2Client.Source.ClientEngine.CLIENT_SendMonsterAttackMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2424, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2425, "D2Client.Source.ClientEngine.CLIENT_SendMonsterWanderMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2425, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2426, "D2Client.Source.ClientEngine.CLIENT_SetMonsterAiTimer", ::D2Client::Source::ClientEngine::d2lua_ov_2426, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(2427, "D2Client.Source.ClientEngine.CLIENT_CheckIfUnitPositionsMatch", ::D2Client::Source::ClientEngine::d2lua_ov_2427, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2428, "D2Client.Source.ClientEngine.MONSTER_FindAndChaseNearestEnemy", ::D2Client::Source::ClientEngine::d2lua_ov_2428, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2429, "D2Client.Source.ClientEngine.CLIENT_MonsterAi_IdleWanderBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2429, 4, "vwnw", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2430, "D2Client.Source.ClientEngine.CLIENT_MonsterIdleApproach", ::D2Client::Source::ClientEngine::d2lua_ov_2430, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2431, "D2Client.Source.ClientEngine.CLIENT_MonsterThinkBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2431, 4, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2432, "D2Client.Source.ClientEngine.CLIENT_MonsterAi_CorpseSeekerBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2432, 4, "vnww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2433, "D2Client.Source.ClientEngine.CLIENT_MonsterAi_BasicChaseBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2433, 4, "vnww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2434, "D2Client.Source.ClientEngine.CLIENT_MonsterSeekCorpse", ::D2Client::Source::ClientEngine::d2lua_ov_2434, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2435, "D2Client.Source.ClientEngine.CLIENT_SpawnWorldstoneChipDebris", ::D2Client::Source::ClientEngine::d2lua_ov_2435, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2436, "D2Client.Source.ClientEngine.MONSTER_ProcessPathCallback", ::D2Client::Source::ClientEngine::d2lua_ov_2436, 4, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2437, "D2Client.Source.ClientEngine.CLIENT_ClearActiveUnitSlotArray", ::D2Client::Source::ClientEngine::d2lua_ov_2437, 4, "v", ""),
-    D2LUA_OV(2438, "D2Client.Source.ClientEngine.CLIENT_DispatchMonsterAiBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2438, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2439, "D2Client.Source.ClientEngine.Unreferenced_0046d9c0", ::D2Client::Source::ClientEngine::d2lua_ov_2439, 4, "pn", "D2OverlayTxt"),
-    D2LUA_OV(2440, "D2Client.Source.ClientEngine.CLIENT_GetEffectiveUnitType", ::D2Client::Source::ClientEngine::d2lua_ov_2440, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(2441, "D2Client.Source.ClientEngine.CLIENT_GetEffectiveAnimMode", ::D2Client::Source::ClientEngine::d2lua_ov_2441, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(2442, "D2Client.Source.ClientEngine.CLIENT_GetEffectiveClassId", ::D2Client::Source::ClientEngine::d2lua_ov_2442, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(2443, "D2Client.Source.ClientEngine.RENDERING_TogglePerspective_Thunk", ::D2Client::Source::ClientEngine::d2lua_ov_2443, 4, "v", ""),
-    D2LUA_OV(2444, "D2Client.Source.ClientEngine.RENDERING_ToggleBlendedShadows_Thunk", ::D2Client::Source::ClientEngine::d2lua_ov_2444, 4, "v", ""),
-    D2LUA_OV(2445, "D2Client.Source.ClientEngine.RENDERING_ToggleLowQuality_Thunk", ::D2Client::Source::ClientEngine::d2lua_ov_2445, 4, "v", ""),
+    D2LUA_OV(2357, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_CairnStonesPortal", ::D2Client::Source::ClientEngine::d2lua_ov_2357, 4, "v", ""),
+    D2LUA_OV(2358, "D2Client.Source.ClientEngine.DenOfEvilSpecific", ::D2Client::Source::ClientEngine::d2lua_ov_2358, 4, "vp", "D2RoomStrc"),
+    D2LUA_OV(2359, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_DenOfEvilLightReset", ::D2Client::Source::ClientEngine::d2lua_ov_2359, 4, "v", ""),
+    D2LUA_OV(2360, "D2Client.Source.ClientEngine.ClientLight_ApplyDenOfEvilLighting", ::D2Client::Source::ClientEngine::d2lua_ov_2360, 4, "v", ""),
+    D2LUA_OV(2361, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_PlaceHoradricStaff", ::D2Client::Source::ClientEngine::d2lua_ov_2361, 4, "v", ""),
+    D2LUA_OV(2362, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_RestoreTaintedSun", ::D2Client::Source::ClientEngine::d2lua_ov_2362, 4, "v", ""),
+    D2LUA_OV(2363, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_DiabloSpawnInChaosSanctuary", ::D2Client::Source::ClientEngine::d2lua_ov_2363, 4, "v", ""),
+    D2LUA_OV(2364, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_HoradricForge", ::D2Client::Source::ClientEngine::d2lua_ov_2364, 4, "v", ""),
+    D2LUA_OV(2365, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_StartGameEndCountdown", ::D2Client::Source::ClientEngine::d2lua_ov_2365, 4, "v", ""),
+    D2LUA_OV(2366, "D2Client.Source.ClientEngine.CLIENT_SpawnOverseerControlMissile", ::D2Client::Source::ClientEngine::d2lua_ov_2366, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2367, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_FreeAnyaFromIce", ::D2Client::Source::ClientEngine::d2lua_ov_2367, 4, "v", ""),
+    D2LUA_OV(2368, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_NihlathakTransformation", ::D2Client::Source::ClientEngine::d2lua_ov_2368, 4, "v", ""),
+    D2LUA_OV(2369, "D2Client.Source.ClientEngine.CLIENT_QuestEvent_WorldstoneShake", ::D2Client::Source::ClientEngine::d2lua_ov_2369, 4, "v", ""),
+    D2LUA_OV(2370, "D2Client.Source.ClientEngine.CLIENT_SpawnAncientDeathMissile", ::D2Client::Source::ClientEngine::d2lua_ov_2370, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2371, "D2Client.Source.ClientEngine.HandleIncoming0x89", ::D2Client::Source::ClientEngine::d2lua_ov_2371, 4, "vn", ""),
+    D2LUA_OV(2372, "D2Client.Source.ClientEngine.CLIENT_BossDeath_BloodRaven", ::D2Client::Source::ClientEngine::d2lua_ov_2372, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2373, "D2Client.Source.ClientEngine.CLIENT_SpawnTowerMistEffect", ::D2Client::Source::ClientEngine::d2lua_ov_2373, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2374, "D2Client.Source.ClientEngine.CLIENT_SpawnOrbMistEffect", ::D2Client::Source::ClientEngine::d2lua_ov_2374, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2375, "D2Client.Source.ClientEngine.CLIENT_BossDeath_Mephisto", ::D2Client::Source::ClientEngine::d2lua_ov_2375, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2376, "D2Client.Source.ClientEngine.CLIENT_BossDeath_Andariel", ::D2Client::Source::ClientEngine::d2lua_ov_2376, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2377, "D2Client.Source.ClientEngine.CLIENT_BossDeath_Radament", ::D2Client::Source::ClientEngine::d2lua_ov_2377, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2378, "D2Client.Source.ClientEngine.CLIENT_BossDeath_SandMaggotQueen", ::D2Client::Source::ClientEngine::d2lua_ov_2378, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2379, "D2Client.Source.ClientEngine.CLIENT_BossDeath_Duriel", ::D2Client::Source::ClientEngine::d2lua_ov_2379, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2380, "D2Client.Source.ClientEngine.CLIENT_BossDeath_Izual", ::D2Client::Source::ClientEngine::d2lua_ov_2380, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2381, "D2Client.Source.ClientEngine.CLIENT_StoreUnitGuidForQuestTracking", ::D2Client::Source::ClientEngine::d2lua_ov_2381, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2382, "D2Client.Source.ClientEngine.CLIENT_BossDeath_Baal", ::D2Client::Source::ClientEngine::d2lua_ov_2382, 4, "v", ""),
+    D2LUA_OV(2383, "D2Client.Source.ClientEngine.CLIENT_GetDiabloSpawnLightIntensity", ::D2Client::Source::ClientEngine::d2lua_ov_2383, 4, "nppp", "char|char|char"),
+    D2LUA_OV(2384, "D2Client.Source.ClientEngine.CLIENT_GetDenOfEvilLightIntensity", ::D2Client::Source::ClientEngine::d2lua_ov_2384, 4, "nppp", "uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(2385, "D2Client.Source.ClientEngine.ROOM_GetLevelLightColor", ::D2Client::Source::ClientEngine::d2lua_ov_2385, 4, "npppp", "D2RoomStrc|char|char|char"),
+    D2LUA_OV(2386, "D2Client.Source.ClientEngine.DenOfEvilLight", ::D2Client::Source::ClientEngine::d2lua_ov_2386, 4, "vp", "D2RoomStrc"),
+    D2LUA_OV(2387, "D2Client.Source.ClientEngine.ClientLight_UpdateLightTimers", ::D2Client::Source::ClientEngine::d2lua_ov_2387, 4, "v", ""),
+    D2LUA_OV(2388, "D2Client.Source.ClientEngine.CLIENT_CheckWorldstoneShake", ::D2Client::Source::ClientEngine::d2lua_ov_2388, 4, "vp", "D2RoomStrc"),
+    D2LUA_OV(2389, "D2Client.Source.ClientEngine.CLIENT_InitializeQuestStateGlobals", ::D2Client::Source::ClientEngine::d2lua_ov_2389, 4, "v", ""),
+    D2LUA_OV(2390, "D2Client.Source.ClientEngine.CLIENT_SetQuestGameEndTimer", ::D2Client::Source::ClientEngine::d2lua_ov_2390, 4, "vn", ""),
+    D2LUA_OV(2391, "D2Client.Source.ClientEngine.CLIENT_SpawnWorldstoneShakeParticle", ::D2Client::Source::ClientEngine::d2lua_ov_2391, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2392, "D2Client.Source.ClientEngine.DRAW_Overlay_SecondsLeftToGame", ::D2Client::Source::ClientEngine::d2lua_ov_2392, 4, "v", ""),
+    D2LUA_OV(2393, "D2Client.Source.ClientEngine.thunk_DRAW_Overlay_SecondsLeftToGame", ::D2Client::Source::ClientEngine::d2lua_ov_2393, 4, "v", ""),
+    D2LUA_OV(2394, "D2Client.Source.ClientEngine.ROOM_FindSpawnPositionForMonster", ::D2Client::Source::ClientEngine::d2lua_ov_2394, 4, "vpnp", "D2RoomStrc|D2SeedStrc"),
+    D2LUA_OV(2395, "D2Client.Source.ClientEngine.CLIENT_SpawnMonstersAroundUnit", ::D2Client::Source::ClientEngine::d2lua_ov_2395, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(2396, "D2Client.Source.ClientEngine.DRLGROOM_SpawnRandomMonsters", ::D2Client::Source::ClientEngine::d2lua_ov_2396, 4, "vp", "D2RoomStrc"),
+    D2LUA_OV(2397, "D2Client.Source.ClientEngine.CLIENT_ForEachUnitInAdjacentRooms", ::D2Client::Source::ClientEngine::d2lua_ov_2397, 4, "nwppp", "D2UnitStrc|D2UnitStrc|int32_t|fnRoomUnitScanCallback"),
+    D2LUA_OV(2398, "D2Client.Source.ClientEngine.CLIENT_FindClosestDeadUnitCallback", ::D2Client::Source::ClientEngine::d2lua_ov_2398, 4, "nwwpp", "D2UnitStrc|D2UnitStrc|D2UnitStrc|int"),
+    D2LUA_OV(2399, "D2Client.Source.ClientEngine.CLIENT_FindNearbyCorpseCallback", ::D2Client::Source::ClientEngine::d2lua_ov_2399, 4, "nwwpp", "D2UnitStrc|D2UnitStrc|D2UnitStrc|int"),
+    D2LUA_OV(2400, "D2Client.Source.ClientEngine.CLIENT_RegisterActiveUnitInSlot", ::D2Client::Source::ClientEngine::d2lua_ov_2400, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2401, "D2Client.Source.ClientEngine.CLIENT_UnregisterActiveUnitFromSlot", ::D2Client::Source::ClientEngine::d2lua_ov_2401, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2402, "D2Client.Source.ClientEngine.CLIENT_FindClosestTrackedUnit", ::D2Client::Source::ClientEngine::d2lua_ov_2402, 4, "wwp", "D2UnitStrc|D2UnitStrc|int"),
+    D2LUA_OV(2403, "D2Client.Source.ClientEngine.CLIENT_SendMonsterMoveToUnitMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2403, 4, "vnnww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2404, "D2Client.Source.ClientEngine.MONSTER_TryMoveTowardTarget", ::D2Client::Source::ClientEngine::d2lua_ov_2404, 4, "nwnnnw", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2405, "D2Client.Source.ClientEngine.CLIENT_SendMonsterMoveToRandomNearbyPosMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2405, 4, "vnnnw", "D2UnitStrc"),
+    D2LUA_OV(2406, "D2Client.Source.ClientEngine.CLIENT_SendMonsterMoveToTargetMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2406, 4, "vnnnnw", "D2UnitStrc"),
+    D2LUA_OV(2407, "D2Client.Source.ClientEngine.CLIENT_SendMonsterAttackMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2407, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2408, "D2Client.Source.ClientEngine.CLIENT_SendMonsterWanderMessage", ::D2Client::Source::ClientEngine::d2lua_ov_2408, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2409, "D2Client.Source.ClientEngine.CLIENT_SetMonsterAiTimer", ::D2Client::Source::ClientEngine::d2lua_ov_2409, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(2410, "D2Client.Source.ClientEngine.CLIENT_CheckIfUnitPositionsMatch", ::D2Client::Source::ClientEngine::d2lua_ov_2410, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2411, "D2Client.Source.ClientEngine.MONSTER_FindAndChaseNearestEnemy", ::D2Client::Source::ClientEngine::d2lua_ov_2411, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2412, "D2Client.Source.ClientEngine.CLIENT_MonsterAi_IdleWanderBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2412, 4, "vwnw", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2413, "D2Client.Source.ClientEngine.CLIENT_MonsterIdleApproach", ::D2Client::Source::ClientEngine::d2lua_ov_2413, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2414, "D2Client.Source.ClientEngine.CLIENT_MonsterThinkBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2414, 4, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2415, "D2Client.Source.ClientEngine.CLIENT_MonsterAi_CorpseSeekerBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2415, 4, "vnww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2416, "D2Client.Source.ClientEngine.CLIENT_MonsterAi_BasicChaseBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2416, 4, "vnww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2417, "D2Client.Source.ClientEngine.CLIENT_MonsterSeekCorpse", ::D2Client::Source::ClientEngine::d2lua_ov_2417, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2418, "D2Client.Source.ClientEngine.CLIENT_SpawnWorldstoneChipDebris", ::D2Client::Source::ClientEngine::d2lua_ov_2418, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2419, "D2Client.Source.ClientEngine.MONSTER_ProcessPathCallback", ::D2Client::Source::ClientEngine::d2lua_ov_2419, 4, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2420, "D2Client.Source.ClientEngine.CLIENT_ClearActiveUnitSlotArray", ::D2Client::Source::ClientEngine::d2lua_ov_2420, 4, "v", ""),
+    D2LUA_OV(2421, "D2Client.Source.ClientEngine.CLIENT_DispatchMonsterAiBehavior", ::D2Client::Source::ClientEngine::d2lua_ov_2421, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2422, "D2Client.Source.ClientEngine.Unreferenced_0046d9c0", ::D2Client::Source::ClientEngine::d2lua_ov_2422, 4, "pn", "D2OverlayTxt"),
+    D2LUA_OV(2423, "D2Client.Source.ClientEngine.CLIENT_GetEffectiveUnitType", ::D2Client::Source::ClientEngine::d2lua_ov_2423, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(2424, "D2Client.Source.ClientEngine.CLIENT_GetEffectiveAnimMode", ::D2Client::Source::ClientEngine::d2lua_ov_2424, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(2425, "D2Client.Source.ClientEngine.CLIENT_GetEffectiveClassId", ::D2Client::Source::ClientEngine::d2lua_ov_2425, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(2426, "D2Client.Source.ClientEngine.RENDERING_TogglePerspective_Thunk", ::D2Client::Source::ClientEngine::d2lua_ov_2426, 4, "v", ""),
+    D2LUA_OV(2427, "D2Client.Source.ClientEngine.RENDERING_ToggleBlendedShadows_Thunk", ::D2Client::Source::ClientEngine::d2lua_ov_2427, 4, "v", ""),
+    D2LUA_OV(2428, "D2Client.Source.ClientEngine.RENDERING_ToggleLowQuality_Thunk", ::D2Client::Source::ClientEngine::d2lua_ov_2428, 4, "v", ""),
 #if defined(_WIN32)
-    D2LUA_OV(2446, "D2Client.Source.ClientEngine.WARDEN_FreeModuleLibraries_Thunk_Unref_0047f940", ::D2Client::Source::ClientEngine::d2lua_ov_2446, 4, "vp", "D2WardenModuleStrc"),
+    D2LUA_OV(2429, "D2Client.Source.ClientEngine.WARDEN_FreeModuleLibraries_Thunk_Unref_0047f940", ::D2Client::Source::ClientEngine::d2lua_ov_2429, 4, "vp", "D2WardenModuleStrc"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(2447, "D2Client.Source.ClientEngine.WARDEN_FreeModuleLibraries_Thunk_Unref_0047fbe0", ::D2Client::Source::ClientEngine::d2lua_ov_2447, 4, "vp", "D2WardenModuleStrc"),
+    D2LUA_OV(2430, "D2Client.Source.ClientEngine.WARDEN_FreeModuleLibraries_Thunk_Unref_0047fbe0", ::D2Client::Source::ClientEngine::d2lua_ov_2430, 4, "vp", "D2WardenModuleStrc"),
 #endif
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };

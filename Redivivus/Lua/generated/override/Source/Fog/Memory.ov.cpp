@@ -4,126 +4,126 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Memory { constexpr auto d2lua_ov_13220 = &BitLength; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13222 = &ComputeSizeClassIndex; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13223 = &GetPoolBlockSize; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13224 = &FindFirstFreeBit; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13225 = &FindFreeSlotInBitmap; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13197 = &BitLength; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13199 = &ComputeSizeClassIndex; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13200 = &GetPoolBlockSize; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13201 = &FindFirstFreeBit; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13202 = &FindFreeSlotInBitmap; }
 #if defined(_WIN32)
-namespace Fog::Memory { constexpr auto d2lua_ov_13226 = &InsertBlockIntoSortedArray; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13203 = &InsertBlockIntoSortedArray; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Memory { constexpr auto d2lua_ov_13227 = &RemoveBlockFromSortedArray; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13204 = &RemoveBlockFromSortedArray; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Memory { constexpr auto d2lua_ov_13228 = &AllocatePoolBlock; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13205 = &AllocatePoolBlock; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Memory { constexpr auto d2lua_ov_13229 = &FindOrCreateBlockWithFreeSlots; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13206 = &FindOrCreateBlockWithFreeSlots; }
 #endif
-namespace Fog::Memory { constexpr auto d2lua_ov_13230 = &POOL_AllocOverflowBlock; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13231 = &FreeTrackedAllocation; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13232 = &ReallocTrackedAllocation; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13233 = &GetPoolManagerOrGlobal; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13234 = &FindBlockContainingAddress; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13235 = &PromoteBlockToFreeListHead; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13236 = static_cast<void (__fastcall *)(D2PoolManagerStrc *, void * *, char *, int32_t)>(&Free); }
-namespace Fog::Memory { constexpr auto d2lua_ov_13237 = &InitializeMemoryManagers; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13238 = &FreeMemoryPool; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13239 = &InitializePoolSystem; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13240 = &SetPoolIdForMemoryManager; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13241 = &getDwMemory; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13242 = static_cast<void * (__fastcall *)(D2PoolManagerStrc *, size_t, char *, int32_t)>(&Alloc); }
-namespace Fog::Memory { constexpr auto d2lua_ov_13243 = &ReAlloc; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13244 = &FOG_SetServerMemHeap; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13245 = &AllocClientMemory; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13246 = &FreeClientMemory; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13247 = &ReAllocClientMemory; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13248 = &AllocServerMemory; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13249 = &FreeServerMemory; }
-namespace Fog::Memory { constexpr auto d2lua_ov_13250 = &ReAllocServerMemory; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13207 = &POOL_AllocOverflowBlock; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13208 = &FreeTrackedAllocation; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13209 = &ReallocTrackedAllocation; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13210 = &GetPoolManagerOrGlobal; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13211 = &FindBlockContainingAddress; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13212 = &PromoteBlockToFreeListHead; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13213 = static_cast<void (__fastcall *)(D2PoolManagerStrc *, void * *, char *, int32_t)>(&Free); }
+namespace Fog::Memory { constexpr auto d2lua_ov_13214 = &InitializeMemoryManagers; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13215 = &FreeMemoryPool; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13216 = &InitializePoolSystem; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13217 = &SetPoolIdForMemoryManager; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13218 = &getDwMemory; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13219 = static_cast<void * (__fastcall *)(D2PoolManagerStrc *, size_t, char *, int32_t)>(&Alloc); }
+namespace Fog::Memory { constexpr auto d2lua_ov_13220 = &ReAlloc; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13221 = &FOG_SetServerMemHeap; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13222 = &AllocClientMemory; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13223 = &FreeClientMemory; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13224 = &ReAllocClientMemory; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13225 = &AllocServerMemory; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13226 = &FreeServerMemory; }
+namespace Fog::Memory { constexpr auto d2lua_ov_13227 = &ReAllocServerMemory; }
 
-D2LUA_OV_CHECK("Fog.Memory.BitLength", ::Fog::Memory::d2lua_ov_13220, "nn");
-D2LUA_OV_CHECK("Fog.Memory.ComputeSizeClassIndex", ::Fog::Memory::d2lua_ov_13222, "nn");
-D2LUA_OV_CHECK("Fog.Memory.GetPoolBlockSize", ::Fog::Memory::d2lua_ov_13223, "nn");
-D2LUA_OV_CHECK("Fog.Memory.FindFirstFreeBit", ::Fog::Memory::d2lua_ov_13224, "nn");
-D2LUA_OV_CHECK("Fog.Memory.FindFreeSlotInBitmap", ::Fog::Memory::d2lua_ov_13225, "npn");
+D2LUA_OV_CHECK("Fog.Memory.BitLength", ::Fog::Memory::d2lua_ov_13197, "nn");
+D2LUA_OV_CHECK("Fog.Memory.ComputeSizeClassIndex", ::Fog::Memory::d2lua_ov_13199, "nn");
+D2LUA_OV_CHECK("Fog.Memory.GetPoolBlockSize", ::Fog::Memory::d2lua_ov_13200, "nn");
+D2LUA_OV_CHECK("Fog.Memory.FindFirstFreeBit", ::Fog::Memory::d2lua_ov_13201, "nn");
+D2LUA_OV_CHECK("Fog.Memory.FindFreeSlotInBitmap", ::Fog::Memory::d2lua_ov_13202, "npn");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Memory.InsertBlockIntoSortedArray", ::Fog::Memory::d2lua_ov_13226, "vpp");
+D2LUA_OV_CHECK("Fog.Memory.InsertBlockIntoSortedArray", ::Fog::Memory::d2lua_ov_13203, "vpp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Memory.RemoveBlockFromSortedArray", ::Fog::Memory::d2lua_ov_13227, "vpp");
+D2LUA_OV_CHECK("Fog.Memory.RemoveBlockFromSortedArray", ::Fog::Memory::d2lua_ov_13204, "vpp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Memory.AllocatePoolBlock", ::Fog::Memory::d2lua_ov_13228, "ppp");
+D2LUA_OV_CHECK("Fog.Memory.AllocatePoolBlock", ::Fog::Memory::d2lua_ov_13205, "ppp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Memory.FindOrCreateBlockWithFreeSlots", ::Fog::Memory::d2lua_ov_13229, "nppp");
+D2LUA_OV_CHECK("Fog.Memory.FindOrCreateBlockWithFreeSlots", ::Fog::Memory::d2lua_ov_13206, "nppp");
 #endif
-D2LUA_OV_CHECK("Fog.Memory.POOL_AllocOverflowBlock", ::Fog::Memory::d2lua_ov_13230, "ppnpn");
-D2LUA_OV_CHECK("Fog.Memory.FreeTrackedAllocation", ::Fog::Memory::d2lua_ov_13231, "vpppn");
-D2LUA_OV_CHECK("Fog.Memory.ReallocTrackedAllocation", ::Fog::Memory::d2lua_ov_13232, "pppnpn");
-D2LUA_OV_CHECK("Fog.Memory.GetPoolManagerOrGlobal", ::Fog::Memory::d2lua_ov_13233, "pp");
-D2LUA_OV_CHECK("Fog.Memory.FindBlockContainingAddress", ::Fog::Memory::d2lua_ov_13234, "ppp");
-D2LUA_OV_CHECK("Fog.Memory.PromoteBlockToFreeListHead", ::Fog::Memory::d2lua_ov_13235, "vpp");
-D2LUA_OV_CHECK("Fog.Memory.Free", ::Fog::Memory::d2lua_ov_13236, "vpppn");
-D2LUA_OV_CHECK("Fog.Memory.InitializeMemoryManagers", ::Fog::Memory::d2lua_ov_13237, "vp");
-D2LUA_OV_CHECK("Fog.Memory.FreeMemoryPool", ::Fog::Memory::d2lua_ov_13238, "vp");
-D2LUA_OV_CHECK("Fog.Memory.InitializePoolSystem", ::Fog::Memory::d2lua_ov_13239, "nppnn");
-D2LUA_OV_CHECK("Fog.Memory.SetPoolIdForMemoryManager", ::Fog::Memory::d2lua_ov_13240, "vpn");
-D2LUA_OV_CHECK("Fog.Memory.getDwMemory", ::Fog::Memory::d2lua_ov_13241, "np");
-D2LUA_OV_CHECK("Fog.Memory.Alloc", ::Fog::Memory::d2lua_ov_13242, "ppnpn");
-D2LUA_OV_CHECK("Fog.Memory.ReAlloc", ::Fog::Memory::d2lua_ov_13243, "pppnpn");
-D2LUA_OV_CHECK("Fog.Memory.FOG_SetServerMemHeap", ::Fog::Memory::d2lua_ov_13244, "vp");
-D2LUA_OV_CHECK("Fog.Memory.AllocClientMemory", ::Fog::Memory::d2lua_ov_13245, "pnpnn");
-D2LUA_OV_CHECK("Fog.Memory.FreeClientMemory", ::Fog::Memory::d2lua_ov_13246, "nppnn");
-D2LUA_OV_CHECK("Fog.Memory.ReAllocClientMemory", ::Fog::Memory::d2lua_ov_13247, "ppnpnn");
-D2LUA_OV_CHECK("Fog.Memory.AllocServerMemory", ::Fog::Memory::d2lua_ov_13248, "ppnpnn");
-D2LUA_OV_CHECK("Fog.Memory.FreeServerMemory", ::Fog::Memory::d2lua_ov_13249, "npppnn");
-D2LUA_OV_CHECK("Fog.Memory.ReAllocServerMemory", ::Fog::Memory::d2lua_ov_13250, "pppnpnn");
+D2LUA_OV_CHECK("Fog.Memory.POOL_AllocOverflowBlock", ::Fog::Memory::d2lua_ov_13207, "ppnpn");
+D2LUA_OV_CHECK("Fog.Memory.FreeTrackedAllocation", ::Fog::Memory::d2lua_ov_13208, "vpppn");
+D2LUA_OV_CHECK("Fog.Memory.ReallocTrackedAllocation", ::Fog::Memory::d2lua_ov_13209, "pppnpn");
+D2LUA_OV_CHECK("Fog.Memory.GetPoolManagerOrGlobal", ::Fog::Memory::d2lua_ov_13210, "pp");
+D2LUA_OV_CHECK("Fog.Memory.FindBlockContainingAddress", ::Fog::Memory::d2lua_ov_13211, "ppp");
+D2LUA_OV_CHECK("Fog.Memory.PromoteBlockToFreeListHead", ::Fog::Memory::d2lua_ov_13212, "vpp");
+D2LUA_OV_CHECK("Fog.Memory.Free", ::Fog::Memory::d2lua_ov_13213, "vpppn");
+D2LUA_OV_CHECK("Fog.Memory.InitializeMemoryManagers", ::Fog::Memory::d2lua_ov_13214, "vp");
+D2LUA_OV_CHECK("Fog.Memory.FreeMemoryPool", ::Fog::Memory::d2lua_ov_13215, "vp");
+D2LUA_OV_CHECK("Fog.Memory.InitializePoolSystem", ::Fog::Memory::d2lua_ov_13216, "nppnn");
+D2LUA_OV_CHECK("Fog.Memory.SetPoolIdForMemoryManager", ::Fog::Memory::d2lua_ov_13217, "vpn");
+D2LUA_OV_CHECK("Fog.Memory.getDwMemory", ::Fog::Memory::d2lua_ov_13218, "np");
+D2LUA_OV_CHECK("Fog.Memory.Alloc", ::Fog::Memory::d2lua_ov_13219, "ppnpn");
+D2LUA_OV_CHECK("Fog.Memory.ReAlloc", ::Fog::Memory::d2lua_ov_13220, "pppnpn");
+D2LUA_OV_CHECK("Fog.Memory.FOG_SetServerMemHeap", ::Fog::Memory::d2lua_ov_13221, "vp");
+D2LUA_OV_CHECK("Fog.Memory.AllocClientMemory", ::Fog::Memory::d2lua_ov_13222, "pnpnn");
+D2LUA_OV_CHECK("Fog.Memory.FreeClientMemory", ::Fog::Memory::d2lua_ov_13223, "nppnn");
+D2LUA_OV_CHECK("Fog.Memory.ReAllocClientMemory", ::Fog::Memory::d2lua_ov_13224, "ppnpnn");
+D2LUA_OV_CHECK("Fog.Memory.AllocServerMemory", ::Fog::Memory::d2lua_ov_13225, "ppnpnn");
+D2LUA_OV_CHECK("Fog.Memory.FreeServerMemory", ::Fog::Memory::d2lua_ov_13226, "npppnn");
+D2LUA_OV_CHECK("Fog.Memory.ReAllocServerMemory", ::Fog::Memory::d2lua_ov_13227, "pppnpnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13220, "Fog.Memory.BitLength", ::Fog::Memory::d2lua_ov_13220, 6, "nn", ""),
+    D2LUA_OV(13197, "Fog.Memory.BitLength", ::Fog::Memory::d2lua_ov_13197, 6, "nn", ""),
 #if defined(_WIN32)
-    D2LUA_OV_REFUSED(13221, "Fog.Memory.OutOfMemoryHandler", nullptr, 6, "vp", 1),
+    D2LUA_OV_REFUSED(13198, "Fog.Memory.OutOfMemoryHandler", nullptr, 6, "vp", 1),
 #endif
-    D2LUA_OV(13222, "Fog.Memory.ComputeSizeClassIndex", ::Fog::Memory::d2lua_ov_13222, 6, "nn", ""),
-    D2LUA_OV(13223, "Fog.Memory.GetPoolBlockSize", ::Fog::Memory::d2lua_ov_13223, 6, "nn", ""),
-    D2LUA_OV(13224, "Fog.Memory.FindFirstFreeBit", ::Fog::Memory::d2lua_ov_13224, 6, "nn", ""),
-    D2LUA_OV(13225, "Fog.Memory.FindFreeSlotInBitmap", ::Fog::Memory::d2lua_ov_13225, 6, "npn", "uint32_t"),
+    D2LUA_OV(13199, "Fog.Memory.ComputeSizeClassIndex", ::Fog::Memory::d2lua_ov_13199, 6, "nn", ""),
+    D2LUA_OV(13200, "Fog.Memory.GetPoolBlockSize", ::Fog::Memory::d2lua_ov_13200, 6, "nn", ""),
+    D2LUA_OV(13201, "Fog.Memory.FindFirstFreeBit", ::Fog::Memory::d2lua_ov_13201, 6, "nn", ""),
+    D2LUA_OV(13202, "Fog.Memory.FindFreeSlotInBitmap", ::Fog::Memory::d2lua_ov_13202, 6, "npn", "uint32_t"),
 #if defined(_WIN32)
-    D2LUA_OV(13226, "Fog.Memory.InsertBlockIntoSortedArray", ::Fog::Memory::d2lua_ov_13226, 6, "vpp", "D2PoolBlockStrc|D2PoolManagerStrc"),
-#endif
-#if defined(_WIN32)
-    D2LUA_OV(13227, "Fog.Memory.RemoveBlockFromSortedArray", ::Fog::Memory::d2lua_ov_13227, 6, "vpp", "D2PoolBlockStrc|D2PoolManagerStrc"),
+    D2LUA_OV(13203, "Fog.Memory.InsertBlockIntoSortedArray", ::Fog::Memory::d2lua_ov_13203, 6, "vpp", "D2PoolBlockStrc|D2PoolManagerStrc"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13228, "Fog.Memory.AllocatePoolBlock", ::Fog::Memory::d2lua_ov_13228, 6, "ppp", "LPVOID|D2PoolStrc|D2PoolManagerStrc"),
+    D2LUA_OV(13204, "Fog.Memory.RemoveBlockFromSortedArray", ::Fog::Memory::d2lua_ov_13204, 6, "vpp", "D2PoolBlockStrc|D2PoolManagerStrc"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13229, "Fog.Memory.FindOrCreateBlockWithFreeSlots", ::Fog::Memory::d2lua_ov_13229, 6, "nppp", "D2PoolBlockStrc|D2PoolManagerStrc|D2PoolStrc"),
+    D2LUA_OV(13205, "Fog.Memory.AllocatePoolBlock", ::Fog::Memory::d2lua_ov_13205, 6, "ppp", "LPVOID|D2PoolStrc|D2PoolManagerStrc"),
 #endif
-    D2LUA_OV(13230, "Fog.Memory.POOL_AllocOverflowBlock", ::Fog::Memory::d2lua_ov_13230, 6, "ppnpn", "void|D2PoolManagerStrc|char"),
-    D2LUA_OV(13231, "Fog.Memory.FreeTrackedAllocation", ::Fog::Memory::d2lua_ov_13231, 6, "vpppn", "D2PoolManagerStrc|void|char"),
-    D2LUA_OV(13232, "Fog.Memory.ReallocTrackedAllocation", ::Fog::Memory::d2lua_ov_13232, 6, "pppnpn", "void|D2PoolManagerStrc|void|char"),
-    D2LUA_OV(13233, "Fog.Memory.GetPoolManagerOrGlobal", ::Fog::Memory::d2lua_ov_13233, 6, "pp", "D2PoolManagerStrc|D2PoolManagerStrc"),
-    D2LUA_OV(13234, "Fog.Memory.FindBlockContainingAddress", ::Fog::Memory::d2lua_ov_13234, 6, "ppp", "D2PoolBlockStrc|void|D2PoolManagerStrc"),
-    D2LUA_OV(13235, "Fog.Memory.PromoteBlockToFreeListHead", ::Fog::Memory::d2lua_ov_13235, 6, "vpp", "D2PoolStrc|D2PoolBlockStrc"),
-    D2LUA_OV(13236, "Fog.Memory.Free", ::Fog::Memory::d2lua_ov_13236, 6, "vpppn", "D2PoolManagerStrc|void|char"),
-    D2LUA_OV(13237, "Fog.Memory.InitializeMemoryManagers", ::Fog::Memory::d2lua_ov_13237, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(13238, "Fog.Memory.FreeMemoryPool", ::Fog::Memory::d2lua_ov_13238, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(13239, "Fog.Memory.InitializePoolSystem", ::Fog::Memory::d2lua_ov_13239, 6, "nppnn", "D2PoolManagerStrc|char"),
-    D2LUA_OV(13240, "Fog.Memory.SetPoolIdForMemoryManager", ::Fog::Memory::d2lua_ov_13240, 6, "vpn", "D2PoolManagerStrc"),
-    D2LUA_OV(13241, "Fog.Memory.getDwMemory", ::Fog::Memory::d2lua_ov_13241, 6, "np", "D2PoolManagerStrc"),
-    D2LUA_OV(13242, "Fog.Memory.Alloc", ::Fog::Memory::d2lua_ov_13242, 6, "ppnpn", "void|D2PoolManagerStrc|char"),
-    D2LUA_OV(13243, "Fog.Memory.ReAlloc", ::Fog::Memory::d2lua_ov_13243, 6, "pppnpn", "void|D2PoolManagerStrc|void|char"),
-    D2LUA_OV(13244, "Fog.Memory.FOG_SetServerMemHeap", ::Fog::Memory::d2lua_ov_13244, 6, "vp", "pfnBlizzardError"),
-    D2LUA_OV(13245, "Fog.Memory.AllocClientMemory", ::Fog::Memory::d2lua_ov_13245, 6, "pnpnn", "void|char"),
-    D2LUA_OV(13246, "Fog.Memory.FreeClientMemory", ::Fog::Memory::d2lua_ov_13246, 6, "nppnn", "void|char"),
-    D2LUA_OV(13247, "Fog.Memory.ReAllocClientMemory", ::Fog::Memory::d2lua_ov_13247, 6, "ppnpnn", "void|void|char"),
-    D2LUA_OV(13248, "Fog.Memory.AllocServerMemory", ::Fog::Memory::d2lua_ov_13248, 6, "ppnpnn", "void|D2PoolManagerStrc|char"),
-    D2LUA_OV(13249, "Fog.Memory.FreeServerMemory", ::Fog::Memory::d2lua_ov_13249, 6, "npppnn", "D2PoolManagerStrc|void|char"),
-    D2LUA_OV(13250, "Fog.Memory.ReAllocServerMemory", ::Fog::Memory::d2lua_ov_13250, 6, "pppnpnn", "void|D2PoolManagerStrc|void|char"),
+#if defined(_WIN32)
+    D2LUA_OV(13206, "Fog.Memory.FindOrCreateBlockWithFreeSlots", ::Fog::Memory::d2lua_ov_13206, 6, "nppp", "D2PoolBlockStrc|D2PoolManagerStrc|D2PoolStrc"),
+#endif
+    D2LUA_OV(13207, "Fog.Memory.POOL_AllocOverflowBlock", ::Fog::Memory::d2lua_ov_13207, 6, "ppnpn", "void|D2PoolManagerStrc|char"),
+    D2LUA_OV(13208, "Fog.Memory.FreeTrackedAllocation", ::Fog::Memory::d2lua_ov_13208, 6, "vpppn", "D2PoolManagerStrc|void|char"),
+    D2LUA_OV(13209, "Fog.Memory.ReallocTrackedAllocation", ::Fog::Memory::d2lua_ov_13209, 6, "pppnpn", "void|D2PoolManagerStrc|void|char"),
+    D2LUA_OV(13210, "Fog.Memory.GetPoolManagerOrGlobal", ::Fog::Memory::d2lua_ov_13210, 6, "pp", "D2PoolManagerStrc|D2PoolManagerStrc"),
+    D2LUA_OV(13211, "Fog.Memory.FindBlockContainingAddress", ::Fog::Memory::d2lua_ov_13211, 6, "ppp", "D2PoolBlockStrc|void|D2PoolManagerStrc"),
+    D2LUA_OV(13212, "Fog.Memory.PromoteBlockToFreeListHead", ::Fog::Memory::d2lua_ov_13212, 6, "vpp", "D2PoolStrc|D2PoolBlockStrc"),
+    D2LUA_OV(13213, "Fog.Memory.Free", ::Fog::Memory::d2lua_ov_13213, 6, "vpppn", "D2PoolManagerStrc|void|char"),
+    D2LUA_OV(13214, "Fog.Memory.InitializeMemoryManagers", ::Fog::Memory::d2lua_ov_13214, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(13215, "Fog.Memory.FreeMemoryPool", ::Fog::Memory::d2lua_ov_13215, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(13216, "Fog.Memory.InitializePoolSystem", ::Fog::Memory::d2lua_ov_13216, 6, "nppnn", "D2PoolManagerStrc|char"),
+    D2LUA_OV(13217, "Fog.Memory.SetPoolIdForMemoryManager", ::Fog::Memory::d2lua_ov_13217, 6, "vpn", "D2PoolManagerStrc"),
+    D2LUA_OV(13218, "Fog.Memory.getDwMemory", ::Fog::Memory::d2lua_ov_13218, 6, "np", "D2PoolManagerStrc"),
+    D2LUA_OV(13219, "Fog.Memory.Alloc", ::Fog::Memory::d2lua_ov_13219, 6, "ppnpn", "void|D2PoolManagerStrc|char"),
+    D2LUA_OV(13220, "Fog.Memory.ReAlloc", ::Fog::Memory::d2lua_ov_13220, 6, "pppnpn", "void|D2PoolManagerStrc|void|char"),
+    D2LUA_OV(13221, "Fog.Memory.FOG_SetServerMemHeap", ::Fog::Memory::d2lua_ov_13221, 6, "vp", "pfnBlizzardError"),
+    D2LUA_OV(13222, "Fog.Memory.AllocClientMemory", ::Fog::Memory::d2lua_ov_13222, 6, "pnpnn", "void|char"),
+    D2LUA_OV(13223, "Fog.Memory.FreeClientMemory", ::Fog::Memory::d2lua_ov_13223, 6, "nppnn", "void|char"),
+    D2LUA_OV(13224, "Fog.Memory.ReAllocClientMemory", ::Fog::Memory::d2lua_ov_13224, 6, "ppnpnn", "void|void|char"),
+    D2LUA_OV(13225, "Fog.Memory.AllocServerMemory", ::Fog::Memory::d2lua_ov_13225, 6, "ppnpnn", "void|D2PoolManagerStrc|char"),
+    D2LUA_OV(13226, "Fog.Memory.FreeServerMemory", ::Fog::Memory::d2lua_ov_13226, 6, "npppnn", "D2PoolManagerStrc|void|char"),
+    D2LUA_OV(13227, "Fog.Memory.ReAllocServerMemory", ::Fog::Memory::d2lua_ov_13227, 6, "pppnpnn", "void|D2PoolManagerStrc|void|char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Memory = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

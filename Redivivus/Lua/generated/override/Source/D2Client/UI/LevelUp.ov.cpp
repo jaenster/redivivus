@@ -4,60 +4,60 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3028 = &UI_LoadLevelUpPanelImages; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3029 = &UI_FreeLevelUpPanelImages; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3030 = &UI_UpdateNewStatSkillIcons; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3031 = &UI_IsMouseOnStatButton; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3032 = &UI_GetNewStatPointsCount; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3033 = &UI_IsMouseOnSkillButton; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3034 = &UI_GetNewSkillPointsCount; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3035 = &INPUT_StatScreenButtonDown; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3036 = &INPUT_SkillTreeButtonDown; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3037 = &INPUT_StatScreenButtonUp; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3038 = &INPUT_SkillTreeButtonUp; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3039 = &UI_CanAllocateStatPoint; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3040 = &UI_DrawLevelUpButtonLeft; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3041 = &DRAW_UI_NewStatPoints_II; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3042 = &UI_GetNewSkillPointsForClass; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3043 = &UI_DrawLevelUpButtonRight; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_3044 = &Draw_UI_NewStatPoints; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3011 = &UI_LoadLevelUpPanelImages; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3012 = &UI_FreeLevelUpPanelImages; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3013 = &UI_UpdateNewStatSkillIcons; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3014 = &UI_IsMouseOnStatButton; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3015 = &UI_GetNewStatPointsCount; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3016 = &UI_IsMouseOnSkillButton; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3017 = &UI_GetNewSkillPointsCount; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3018 = &INPUT_StatScreenButtonDown; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3019 = &INPUT_SkillTreeButtonDown; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3020 = &INPUT_StatScreenButtonUp; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3021 = &INPUT_SkillTreeButtonUp; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3022 = &UI_CanAllocateStatPoint; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3023 = &UI_DrawLevelUpButtonLeft; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3024 = &DRAW_UI_NewStatPoints_II; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3025 = &UI_GetNewSkillPointsForClass; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3026 = &UI_DrawLevelUpButtonRight; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_3027 = &Draw_UI_NewStatPoints; }
 
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_LoadLevelUpPanelImages", ::D2Client::UI::ui::d2lua_ov_3028, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_FreeLevelUpPanelImages", ::D2Client::UI::ui::d2lua_ov_3029, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_UpdateNewStatSkillIcons", ::D2Client::UI::ui::d2lua_ov_3030, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnStatButton", ::D2Client::UI::ui::d2lua_ov_3031, "nnnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetNewStatPointsCount", ::D2Client::UI::ui::d2lua_ov_3032, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnSkillButton", ::D2Client::UI::ui::d2lua_ov_3033, "nnnn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetNewSkillPointsCount", ::D2Client::UI::ui::d2lua_ov_3034, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_StatScreenButtonDown", ::D2Client::UI::ui::d2lua_ov_3035, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeButtonDown", ::D2Client::UI::ui::d2lua_ov_3036, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_StatScreenButtonUp", ::D2Client::UI::ui::d2lua_ov_3037, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeButtonUp", ::D2Client::UI::ui::d2lua_ov_3038, "vp");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_CanAllocateStatPoint", ::D2Client::UI::ui::d2lua_ov_3039, "bn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawLevelUpButtonLeft", ::D2Client::UI::ui::d2lua_ov_3040, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_NewStatPoints_II", ::D2Client::UI::ui::d2lua_ov_3041, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetNewSkillPointsForClass", ::D2Client::UI::ui::d2lua_ov_3042, "bn");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawLevelUpButtonRight", ::D2Client::UI::ui::d2lua_ov_3043, "v");
-D2LUA_OV_CHECK("D2Client.UI.ui.Draw_UI_NewStatPoints", ::D2Client::UI::ui::d2lua_ov_3044, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_LoadLevelUpPanelImages", ::D2Client::UI::ui::d2lua_ov_3011, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_FreeLevelUpPanelImages", ::D2Client::UI::ui::d2lua_ov_3012, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_UpdateNewStatSkillIcons", ::D2Client::UI::ui::d2lua_ov_3013, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnStatButton", ::D2Client::UI::ui::d2lua_ov_3014, "nnnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetNewStatPointsCount", ::D2Client::UI::ui::d2lua_ov_3015, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_IsMouseOnSkillButton", ::D2Client::UI::ui::d2lua_ov_3016, "nnnn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetNewSkillPointsCount", ::D2Client::UI::ui::d2lua_ov_3017, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_StatScreenButtonDown", ::D2Client::UI::ui::d2lua_ov_3018, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeButtonDown", ::D2Client::UI::ui::d2lua_ov_3019, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_StatScreenButtonUp", ::D2Client::UI::ui::d2lua_ov_3020, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.INPUT_SkillTreeButtonUp", ::D2Client::UI::ui::d2lua_ov_3021, "vp");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_CanAllocateStatPoint", ::D2Client::UI::ui::d2lua_ov_3022, "bn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawLevelUpButtonLeft", ::D2Client::UI::ui::d2lua_ov_3023, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_UI_NewStatPoints_II", ::D2Client::UI::ui::d2lua_ov_3024, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetNewSkillPointsForClass", ::D2Client::UI::ui::d2lua_ov_3025, "bn");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawLevelUpButtonRight", ::D2Client::UI::ui::d2lua_ov_3026, "v");
+D2LUA_OV_CHECK("D2Client.UI.ui.Draw_UI_NewStatPoints", ::D2Client::UI::ui::d2lua_ov_3027, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3028, "D2Client.UI.ui.UI_LoadLevelUpPanelImages", ::D2Client::UI::ui::d2lua_ov_3028, 4, "v", ""),
-    D2LUA_OV(3029, "D2Client.UI.ui.UI_FreeLevelUpPanelImages", ::D2Client::UI::ui::d2lua_ov_3029, 4, "v", ""),
-    D2LUA_OV(3030, "D2Client.UI.ui.UI_UpdateNewStatSkillIcons", ::D2Client::UI::ui::d2lua_ov_3030, 4, "v", ""),
-    D2LUA_OV(3031, "D2Client.UI.ui.UI_IsMouseOnStatButton", ::D2Client::UI::ui::d2lua_ov_3031, 4, "nnnn", ""),
-    D2LUA_OV(3032, "D2Client.UI.ui.UI_GetNewStatPointsCount", ::D2Client::UI::ui::d2lua_ov_3032, 4, "n", ""),
-    D2LUA_OV(3033, "D2Client.UI.ui.UI_IsMouseOnSkillButton", ::D2Client::UI::ui::d2lua_ov_3033, 4, "nnnn", ""),
-    D2LUA_OV(3034, "D2Client.UI.ui.UI_GetNewSkillPointsCount", ::D2Client::UI::ui::d2lua_ov_3034, 4, "n", ""),
-    D2LUA_OV(3035, "D2Client.UI.ui.INPUT_StatScreenButtonDown", ::D2Client::UI::ui::d2lua_ov_3035, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3036, "D2Client.UI.ui.INPUT_SkillTreeButtonDown", ::D2Client::UI::ui::d2lua_ov_3036, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3037, "D2Client.UI.ui.INPUT_StatScreenButtonUp", ::D2Client::UI::ui::d2lua_ov_3037, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3038, "D2Client.UI.ui.INPUT_SkillTreeButtonUp", ::D2Client::UI::ui::d2lua_ov_3038, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3039, "D2Client.UI.ui.UI_CanAllocateStatPoint", ::D2Client::UI::ui::d2lua_ov_3039, 4, "bn", ""),
-    D2LUA_OV(3040, "D2Client.UI.ui.UI_DrawLevelUpButtonLeft", ::D2Client::UI::ui::d2lua_ov_3040, 4, "v", ""),
-    D2LUA_OV(3041, "D2Client.UI.ui.DRAW_UI_NewStatPoints_II", ::D2Client::UI::ui::d2lua_ov_3041, 4, "v", ""),
-    D2LUA_OV(3042, "D2Client.UI.ui.UI_GetNewSkillPointsForClass", ::D2Client::UI::ui::d2lua_ov_3042, 4, "bn", ""),
-    D2LUA_OV(3043, "D2Client.UI.ui.UI_DrawLevelUpButtonRight", ::D2Client::UI::ui::d2lua_ov_3043, 4, "v", ""),
-    D2LUA_OV(3044, "D2Client.UI.ui.Draw_UI_NewStatPoints", ::D2Client::UI::ui::d2lua_ov_3044, 4, "v", ""),
+    D2LUA_OV(3011, "D2Client.UI.ui.UI_LoadLevelUpPanelImages", ::D2Client::UI::ui::d2lua_ov_3011, 4, "v", ""),
+    D2LUA_OV(3012, "D2Client.UI.ui.UI_FreeLevelUpPanelImages", ::D2Client::UI::ui::d2lua_ov_3012, 4, "v", ""),
+    D2LUA_OV(3013, "D2Client.UI.ui.UI_UpdateNewStatSkillIcons", ::D2Client::UI::ui::d2lua_ov_3013, 4, "v", ""),
+    D2LUA_OV(3014, "D2Client.UI.ui.UI_IsMouseOnStatButton", ::D2Client::UI::ui::d2lua_ov_3014, 4, "nnnn", ""),
+    D2LUA_OV(3015, "D2Client.UI.ui.UI_GetNewStatPointsCount", ::D2Client::UI::ui::d2lua_ov_3015, 4, "n", ""),
+    D2LUA_OV(3016, "D2Client.UI.ui.UI_IsMouseOnSkillButton", ::D2Client::UI::ui::d2lua_ov_3016, 4, "nnnn", ""),
+    D2LUA_OV(3017, "D2Client.UI.ui.UI_GetNewSkillPointsCount", ::D2Client::UI::ui::d2lua_ov_3017, 4, "n", ""),
+    D2LUA_OV(3018, "D2Client.UI.ui.INPUT_StatScreenButtonDown", ::D2Client::UI::ui::d2lua_ov_3018, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3019, "D2Client.UI.ui.INPUT_SkillTreeButtonDown", ::D2Client::UI::ui::d2lua_ov_3019, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3020, "D2Client.UI.ui.INPUT_StatScreenButtonUp", ::D2Client::UI::ui::d2lua_ov_3020, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3021, "D2Client.UI.ui.INPUT_SkillTreeButtonUp", ::D2Client::UI::ui::d2lua_ov_3021, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3022, "D2Client.UI.ui.UI_CanAllocateStatPoint", ::D2Client::UI::ui::d2lua_ov_3022, 4, "bn", ""),
+    D2LUA_OV(3023, "D2Client.UI.ui.UI_DrawLevelUpButtonLeft", ::D2Client::UI::ui::d2lua_ov_3023, 4, "v", ""),
+    D2LUA_OV(3024, "D2Client.UI.ui.DRAW_UI_NewStatPoints_II", ::D2Client::UI::ui::d2lua_ov_3024, 4, "v", ""),
+    D2LUA_OV(3025, "D2Client.UI.ui.UI_GetNewSkillPointsForClass", ::D2Client::UI::ui::d2lua_ov_3025, 4, "bn", ""),
+    D2LUA_OV(3026, "D2Client.UI.ui.UI_DrawLevelUpButtonRight", ::D2Client::UI::ui::d2lua_ov_3026, 4, "v", ""),
+    D2LUA_OV(3027, "D2Client.UI.ui.Draw_UI_NewStatPoints", ::D2Client::UI::ui::d2lua_ov_3027, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_LevelUp = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

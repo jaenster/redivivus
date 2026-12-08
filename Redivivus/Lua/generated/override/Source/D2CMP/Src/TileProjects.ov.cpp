@@ -4,27 +4,27 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2CMP::SRC::TileProjects { constexpr auto d2lua_ov_756 = static_cast<void (__stdcall *)()>(&Free); }
-namespace D2CMP::SRC::TileProjects { constexpr auto d2lua_ov_757 = &TILEPROJECT_FindByFilename; }
-namespace D2CMP::SRC::TileProjects { constexpr auto d2lua_ov_758 = &TILEPROJECT_GetProjectId; }
-namespace D2CMP::SRC::TileProjects { constexpr auto d2lua_ov_759 = static_cast<D2TileLibraryHeaderStrc * (__stdcall *)(D2TileLibraryHashStrc * *, char *)>(&Alloc); }
-namespace D2CMP::Pallete { constexpr auto d2lua_ov_760 = &TILEPROJECT_ForEachTileEntry; }
-namespace D2CMP::Pallete { constexpr auto d2lua_ov_761 = &TILEPROJECT_FindLibraryOfTile; }
+namespace D2CMP::SRC::TileProjects { constexpr auto d2lua_ov_744 = static_cast<void (__stdcall *)()>(&Free); }
+namespace D2CMP::SRC::TileProjects { constexpr auto d2lua_ov_745 = &TILEPROJECT_FindByFilename; }
+namespace D2CMP::SRC::TileProjects { constexpr auto d2lua_ov_746 = &TILEPROJECT_GetProjectId; }
+namespace D2CMP::SRC::TileProjects { constexpr auto d2lua_ov_747 = static_cast<D2TileLibraryHeaderStrc * (__stdcall *)(D2TileLibraryHashStrc * *, char *)>(&Alloc); }
+namespace D2CMP::Pallete { constexpr auto d2lua_ov_748 = &TILEPROJECT_ForEachTileEntry; }
+namespace D2CMP::Pallete { constexpr auto d2lua_ov_749 = &TILEPROJECT_FindLibraryOfTile; }
 
-D2LUA_OV_CHECK("D2CMP.SRC.TileProjects.Free", ::D2CMP::SRC::TileProjects::d2lua_ov_756, "v");
-D2LUA_OV_CHECK("D2CMP.SRC.TileProjects.TILEPROJECT_FindByFilename", ::D2CMP::SRC::TileProjects::d2lua_ov_757, "pp");
-D2LUA_OV_CHECK("D2CMP.SRC.TileProjects.TILEPROJECT_GetProjectId", ::D2CMP::SRC::TileProjects::d2lua_ov_758, "pp");
-D2LUA_OV_CHECK("D2CMP.SRC.TileProjects.Alloc", ::D2CMP::SRC::TileProjects::d2lua_ov_759, "ppp");
-D2LUA_OV_CHECK("D2CMP.Pallete.TILEPROJECT_ForEachTileEntry", ::D2CMP::Pallete::d2lua_ov_760, "npp");
-D2LUA_OV_CHECK("D2CMP.Pallete.TILEPROJECT_FindLibraryOfTile", ::D2CMP::Pallete::d2lua_ov_761, "pp");
+D2LUA_OV_CHECK("D2CMP.SRC.TileProjects.Free", ::D2CMP::SRC::TileProjects::d2lua_ov_744, "v");
+D2LUA_OV_CHECK("D2CMP.SRC.TileProjects.TILEPROJECT_FindByFilename", ::D2CMP::SRC::TileProjects::d2lua_ov_745, "pp");
+D2LUA_OV_CHECK("D2CMP.SRC.TileProjects.TILEPROJECT_GetProjectId", ::D2CMP::SRC::TileProjects::d2lua_ov_746, "pp");
+D2LUA_OV_CHECK("D2CMP.SRC.TileProjects.Alloc", ::D2CMP::SRC::TileProjects::d2lua_ov_747, "ppp");
+D2LUA_OV_CHECK("D2CMP.Pallete.TILEPROJECT_ForEachTileEntry", ::D2CMP::Pallete::d2lua_ov_748, "npp");
+D2LUA_OV_CHECK("D2CMP.Pallete.TILEPROJECT_FindLibraryOfTile", ::D2CMP::Pallete::d2lua_ov_749, "pp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(756, "D2CMP.SRC.TileProjects.Free", ::D2CMP::SRC::TileProjects::d2lua_ov_756, 6, "v", ""),
-    D2LUA_OV(757, "D2CMP.SRC.TileProjects.TILEPROJECT_FindByFilename", ::D2CMP::SRC::TileProjects::d2lua_ov_757, 6, "pp", "D2TileProjectStrc|char"),
-    D2LUA_OV(758, "D2CMP.SRC.TileProjects.TILEPROJECT_GetProjectId", ::D2CMP::SRC::TileProjects::d2lua_ov_758, 6, "pp", "D2TileLibraryHashStrc|char"),
-    D2LUA_OV(759, "D2CMP.SRC.TileProjects.Alloc", ::D2CMP::SRC::TileProjects::d2lua_ov_759, 6, "ppp", "D2TileLibraryHeaderStrc|D2TileLibraryHashStrc|char"),
-    D2LUA_OV(760, "D2CMP.Pallete.TILEPROJECT_ForEachTileEntry", ::D2CMP::Pallete::d2lua_ov_760, 6, "npp", "pfnTileEntryEnum|void"),
-    D2LUA_OV(761, "D2CMP.Pallete.TILEPROJECT_FindLibraryOfTile", ::D2CMP::Pallete::d2lua_ov_761, 6, "pp", "D2TileLibraryHeaderStrc|D2TileLibraryEntryStrc"),
+    D2LUA_OV(744, "D2CMP.SRC.TileProjects.Free", ::D2CMP::SRC::TileProjects::d2lua_ov_744, 6, "v", ""),
+    D2LUA_OV(745, "D2CMP.SRC.TileProjects.TILEPROJECT_FindByFilename", ::D2CMP::SRC::TileProjects::d2lua_ov_745, 6, "pp", "D2TileProjectStrc|char"),
+    D2LUA_OV(746, "D2CMP.SRC.TileProjects.TILEPROJECT_GetProjectId", ::D2CMP::SRC::TileProjects::d2lua_ov_746, 6, "pp", "D2TileLibraryHashStrc|char"),
+    D2LUA_OV(747, "D2CMP.SRC.TileProjects.Alloc", ::D2CMP::SRC::TileProjects::d2lua_ov_747, 6, "ppp", "D2TileLibraryHeaderStrc|D2TileLibraryHashStrc|char"),
+    D2LUA_OV(748, "D2CMP.Pallete.TILEPROJECT_ForEachTileEntry", ::D2CMP::Pallete::d2lua_ov_748, 6, "npp", "pfnTileEntryEnum|void"),
+    D2LUA_OV(749, "D2CMP.Pallete.TILEPROJECT_FindLibraryOfTile", ::D2CMP::Pallete::d2lua_ov_749, 6, "pp", "D2TileLibraryHeaderStrc|D2TileLibraryEntryStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_TileProjects = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

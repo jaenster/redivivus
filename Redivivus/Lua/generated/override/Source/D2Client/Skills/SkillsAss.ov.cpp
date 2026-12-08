@@ -4,51 +4,51 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2116 = &Skills_CltStFunc_CheckTargetLivingAndOutOfTown; }
-namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2117 = &Skills_CltDoFunc_Ass_Melee_TargetValidate; }
-namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2118 = &Skills_CltStFunc_SetParam1FromCalc; }
-namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2119 = &Skills_CltDoFunc_Ass_Blade_DecrementCharge; }
-namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2120 = &SKILLSASS_GetCltMissileByAuraLevel; }
-namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2121 = &SKILLSASS_GetPrgCalcByAuraLevel; }
-namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2122 = &Skills_CltDoFunc_Ass_AuraLevel_SpawnMissileRandom; }
-namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2123 = &Skills_CltStFunc_CheckAuraStateInactive; }
-namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2124 = &SKILLSASS_CltSetChargeUpState; }
-namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2125 = &Skills_CltStFunc_SetChargeUpState; }
-namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2126 = &Skills_CltDoFunc_Ass_AuraLevel_SpawnMissileCharge; }
-namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2127 = &Skills_CltStFunc_AllocStatListByParam3; }
-namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2128 = &Skills_CltDoFunc_Ass_AuraLevel_CastAttackTarget; }
-namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2129 = &Skills_CltDoFunc_Ass_AuraLevel_StreamMissile; }
+namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2099 = &Skills_CltStFunc_CheckTargetLivingAndOutOfTown; }
+namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2100 = &Skills_CltDoFunc_Ass_Melee_TargetValidate; }
+namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2101 = &Skills_CltStFunc_SetParam1FromCalc; }
+namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2102 = &Skills_CltDoFunc_Ass_Blade_DecrementCharge; }
+namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2103 = &SKILLSASS_GetCltMissileByAuraLevel; }
+namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2104 = &SKILLSASS_GetPrgCalcByAuraLevel; }
+namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2105 = &Skills_CltDoFunc_Ass_AuraLevel_SpawnMissileRandom; }
+namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2106 = &Skills_CltStFunc_CheckAuraStateInactive; }
+namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2107 = &SKILLSASS_CltSetChargeUpState; }
+namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2108 = &Skills_CltStFunc_SetChargeUpState; }
+namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2109 = &Skills_CltDoFunc_Ass_AuraLevel_SpawnMissileCharge; }
+namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2110 = &Skills_CltStFunc_AllocStatListByParam3; }
+namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2111 = &Skills_CltDoFunc_Ass_AuraLevel_CastAttackTarget; }
+namespace D2Client::SKILLS::SkillsAss { constexpr auto d2lua_ov_2112 = &Skills_CltDoFunc_Ass_AuraLevel_StreamMissile; }
 
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltStFunc_CheckTargetLivingAndOutOfTown", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2116, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_Melee_TargetValidate", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2117, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltStFunc_SetParam1FromCalc", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2118, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_Blade_DecrementCharge", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2119, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.SKILLSASS_GetCltMissileByAuraLevel", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2120, "nwn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.SKILLSASS_GetPrgCalcByAuraLevel", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2121, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_AuraLevel_SpawnMissileRandom", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2122, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltStFunc_CheckAuraStateInactive", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2123, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.SKILLSASS_CltSetChargeUpState", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2124, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltStFunc_SetChargeUpState", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2125, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_AuraLevel_SpawnMissileCharge", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2126, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltStFunc_AllocStatListByParam3", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2127, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_AuraLevel_CastAttackTarget", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2128, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_AuraLevel_StreamMissile", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2129, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltStFunc_CheckTargetLivingAndOutOfTown", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2099, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_Melee_TargetValidate", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2100, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltStFunc_SetParam1FromCalc", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2101, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_Blade_DecrementCharge", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2102, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.SKILLSASS_GetCltMissileByAuraLevel", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2103, "nwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.SKILLSASS_GetPrgCalcByAuraLevel", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2104, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_AuraLevel_SpawnMissileRandom", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2105, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltStFunc_CheckAuraStateInactive", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2106, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.SKILLSASS_CltSetChargeUpState", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2107, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltStFunc_SetChargeUpState", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2108, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_AuraLevel_SpawnMissileCharge", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2109, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltStFunc_AllocStatListByParam3", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2110, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_AuraLevel_CastAttackTarget", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2111, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_AuraLevel_StreamMissile", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2112, "nwnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2116, "D2Client.SKILLS.SkillsAss.Skills_CltStFunc_CheckTargetLivingAndOutOfTown", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2116, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2117, "D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_Melee_TargetValidate", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2117, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2118, "D2Client.SKILLS.SkillsAss.Skills_CltStFunc_SetParam1FromCalc", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2118, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2119, "D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_Blade_DecrementCharge", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2119, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2120, "D2Client.SKILLS.SkillsAss.SKILLSASS_GetCltMissileByAuraLevel", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2120, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(2121, "D2Client.SKILLS.SkillsAss.SKILLSASS_GetPrgCalcByAuraLevel", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2121, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2122, "D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_AuraLevel_SpawnMissileRandom", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2122, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2123, "D2Client.SKILLS.SkillsAss.Skills_CltStFunc_CheckAuraStateInactive", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2123, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2124, "D2Client.SKILLS.SkillsAss.SKILLSASS_CltSetChargeUpState", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2124, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2125, "D2Client.SKILLS.SkillsAss.Skills_CltStFunc_SetChargeUpState", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2125, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2126, "D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_AuraLevel_SpawnMissileCharge", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2126, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2127, "D2Client.SKILLS.SkillsAss.Skills_CltStFunc_AllocStatListByParam3", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2127, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2128, "D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_AuraLevel_CastAttackTarget", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2128, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2129, "D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_AuraLevel_StreamMissile", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2129, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2099, "D2Client.SKILLS.SkillsAss.Skills_CltStFunc_CheckTargetLivingAndOutOfTown", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2099, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2100, "D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_Melee_TargetValidate", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2100, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2101, "D2Client.SKILLS.SkillsAss.Skills_CltStFunc_SetParam1FromCalc", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2101, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2102, "D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_Blade_DecrementCharge", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2102, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2103, "D2Client.SKILLS.SkillsAss.SKILLSASS_GetCltMissileByAuraLevel", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2103, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(2104, "D2Client.SKILLS.SkillsAss.SKILLSASS_GetPrgCalcByAuraLevel", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2104, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2105, "D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_AuraLevel_SpawnMissileRandom", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2105, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2106, "D2Client.SKILLS.SkillsAss.Skills_CltStFunc_CheckAuraStateInactive", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2106, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2107, "D2Client.SKILLS.SkillsAss.SKILLSASS_CltSetChargeUpState", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2107, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2108, "D2Client.SKILLS.SkillsAss.Skills_CltStFunc_SetChargeUpState", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2108, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2109, "D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_AuraLevel_SpawnMissileCharge", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2109, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2110, "D2Client.SKILLS.SkillsAss.Skills_CltStFunc_AllocStatListByParam3", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2110, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2111, "D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_AuraLevel_CastAttackTarget", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2111, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2112, "D2Client.SKILLS.SkillsAss.Skills_CltDoFunc_Ass_AuraLevel_StreamMissile", ::D2Client::SKILLS::SkillsAss::d2lua_ov_2112, 4, "nwnn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Skills_SkillsAss = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

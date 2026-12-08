@@ -4,24 +4,24 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-constexpr auto d2lua_ov_7113 = &Constructor_Unreferenced;
-constexpr auto d2lua_ov_7114 = static_cast<void (HASHKEY_STRI::*)()>(&HASHKEY_STRI::Destructor_Unref_0060dc90);
-constexpr auto d2lua_ov_7115 = &Assign_Unreferenced;
-constexpr auto d2lua_ov_7116 = static_cast<::HASHKEY_STRI * (HASHKEY_STRI::*)(char *)>(&HASHKEY_STRI::Constructor);
-constexpr auto d2lua_ov_7117 = static_cast<int32_t (HASHKEY_STRI::*)(::HASHKEY_STRI *)>(&HASHKEY_STRI::Equals);
+constexpr auto d2lua_ov_7090 = &Constructor_Unreferenced;
+constexpr auto d2lua_ov_7091 = static_cast<void (HASHKEY_STRI::*)()>(&HASHKEY_STRI::Destructor_Unref_0060dc90);
+constexpr auto d2lua_ov_7092 = &Assign_Unreferenced;
+constexpr auto d2lua_ov_7093 = static_cast<::HASHKEY_STRI * (HASHKEY_STRI::*)(char *)>(&HASHKEY_STRI::Constructor);
+constexpr auto d2lua_ov_7094 = static_cast<int32_t (HASHKEY_STRI::*)(::HASHKEY_STRI *)>(&HASHKEY_STRI::Equals);
 
-D2LUA_OV_CHECK("D2Common.Constructor_Unreferenced", ::d2lua_ov_7113, "ppp");
-D2LUA_OV_CHECK("D2Common.HASHKEY_STRI.Destructor_Unref_0060dc90", ::d2lua_ov_7114, "vp");
-D2LUA_OV_CHECK("D2Common.Assign_Unreferenced", ::d2lua_ov_7115, "ppp");
-D2LUA_OV_CHECK("D2Common.HASHKEY_STRI.Constructor", ::d2lua_ov_7116, "ppp");
-D2LUA_OV_CHECK("D2Common.HASHKEY_STRI.Equals", ::d2lua_ov_7117, "npp");
+D2LUA_OV_CHECK("D2Common.Constructor_Unreferenced", ::d2lua_ov_7090, "ppp");
+D2LUA_OV_CHECK("D2Common.HASHKEY_STRI.Destructor_Unref_0060dc90", ::d2lua_ov_7091, "vp");
+D2LUA_OV_CHECK("D2Common.Assign_Unreferenced", ::d2lua_ov_7092, "ppp");
+D2LUA_OV_CHECK("D2Common.HASHKEY_STRI.Constructor", ::d2lua_ov_7093, "ppp");
+D2LUA_OV_CHECK("D2Common.HASHKEY_STRI.Equals", ::d2lua_ov_7094, "npp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7113, "D2Common.Constructor_Unreferenced", ::d2lua_ov_7113, 6, "ppp", "HASHKEY_STRI|HASHKEY_STRI|char"),
-    D2LUA_OV(7114, "D2Common.HASHKEY_STRI.Destructor_Unref_0060dc90", ::d2lua_ov_7114, 6, "vp", "HASHKEY_STRI"),
-    D2LUA_OV(7115, "D2Common.Assign_Unreferenced", ::d2lua_ov_7115, 6, "ppp", "HASHKEY_STRI|HASHKEY_STRI|HASHKEY_STRI"),
-    D2LUA_OV(7116, "D2Common.HASHKEY_STRI.Constructor", ::d2lua_ov_7116, 6, "ppp", "HASHKEY_STRI|HASHKEY_STRI|char"),
-    D2LUA_OV(7117, "D2Common.HASHKEY_STRI.Equals", ::d2lua_ov_7117, 6, "npp", "HASHKEY_STRI|HASHKEY_STRI"),
+    D2LUA_OV(7090, "D2Common.Constructor_Unreferenced", ::d2lua_ov_7090, 6, "ppp", "HASHKEY_STRI|HASHKEY_STRI|char"),
+    D2LUA_OV(7091, "D2Common.HASHKEY_STRI.Destructor_Unref_0060dc90", ::d2lua_ov_7091, 6, "vp", "HASHKEY_STRI"),
+    D2LUA_OV(7092, "D2Common.Assign_Unreferenced", ::d2lua_ov_7092, 6, "ppp", "HASHKEY_STRI|HASHKEY_STRI|HASHKEY_STRI"),
+    D2LUA_OV(7093, "D2Common.HASHKEY_STRI.Constructor", ::d2lua_ov_7093, 6, "ppp", "HASHKEY_STRI|HASHKEY_STRI|char"),
+    D2LUA_OV(7094, "D2Common.HASHKEY_STRI.Equals", ::d2lua_ov_7094, 6, "npp", "HASHKEY_STRI|HASHKEY_STRI"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_stpl_HASHKEY_STRI = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

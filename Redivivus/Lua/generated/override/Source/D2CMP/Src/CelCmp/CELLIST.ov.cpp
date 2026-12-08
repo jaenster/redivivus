@@ -4,15 +4,15 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2CMP::SRC::CelCmp::CELLIST { constexpr auto d2lua_ov_565 = &Unreferenced_00602bd0; }
-namespace D2CMP::SRC::CelCmp::CELLIST { constexpr auto d2lua_ov_566 = static_cast<::CELLIST * (__thiscall *)(::CELLIST *, uint32_t)>(&ScalarDeletingDestructor); }
+namespace D2CMP::SRC::CelCmp::CELLIST { constexpr auto d2lua_ov_562 = &Unreferenced_00602bd0; }
+namespace D2CMP::SRC::CelCmp::CELLIST { constexpr auto d2lua_ov_563 = static_cast<::CELLIST * (__thiscall *)(::CELLIST *, uint32_t)>(&ScalarDeletingDestructor); }
 
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELLIST.Unreferenced_00602bd0", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_565, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELLIST.ScalarDeletingDestructor", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_566, "ppn");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELLIST.Unreferenced_00602bd0", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_562, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELLIST.ScalarDeletingDestructor", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_563, "ppn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(565, "D2CMP.SRC.CelCmp.CELLIST.Unreferenced_00602bd0", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_565, 6, "vpp", "StormLinkedListStrc|int32_t"),
-    D2LUA_OV(566, "D2CMP.SRC.CelCmp.CELLIST.ScalarDeletingDestructor", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_566, 6, "ppn", "CELLIST|CELLIST"),
+    D2LUA_OV(562, "D2CMP.SRC.CelCmp.CELLIST.Unreferenced_00602bd0", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_562, 6, "vpp", "StormLinkedListStrc|int32_t"),
+    D2LUA_OV(563, "D2CMP.SRC.CelCmp.CELLIST.ScalarDeletingDestructor", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_563, 6, "ppn", "CELLIST|CELLIST"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_CelCmp_CELLIST = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
