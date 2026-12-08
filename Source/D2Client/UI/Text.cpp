@@ -6257,8 +6257,8 @@ D2TextLineStrc * __stdcall TEXT_ParseMultilineString(uint16_t * pwszInput, int *
     wCur = *pwszInput;
     D2TextLineStrc* pPrevNode;
     pPrevNode = 0;
-    bool bIsFirstLine;
-    bIsFirstLine = true;
+    BOOL bIsFirstLine;
+    bIsFirstLine = TRUE;
     do {
       char szUtf8Buf[100];
       if (wCur == L'\0') {
@@ -6314,32 +6314,23 @@ D2TextLineStrc * __stdcall TEXT_ParseMultilineString(uint16_t * pwszInput, int *
       } while (iLineLen < 100);
 
       pNewNode = D2_NEW_AT(D2TextLineStrc, ".\\UI\\text.cpp", 0x5b8);
-      if (bIsFirstLine) {
+      if (bIsFirstLine == TRUE) {
         nLineWStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLineBuf);
         nLine2Len = 0;
-        iLineLen = 0;
-        bIsFirstLine = true;
-        if (nLineWStrLen <= 0) {
+        BOOL bIsScrollRate = TRUE;
+        for (iLineLen = 0; iLineLen < nLineWStrLen; iLineLen++) {
+          if ((uint16_t)wszLineBuf[iLineLen] >= 0x80) {
+            bIsScrollRate = FALSE;
+          }
+        }
+
+        if (bIsScrollRate) {
           D2Lang::WideCharToUTF8(szUtf8Buf, (const UnicodeChar*)wszLineBuf, 100);
           nScrollRate = atoi(szUtf8Buf);
           *pnScrollRate = (uint16_t)nScrollRate;
         } else {
-          do {
-            if ((uint16_t)wszLineBuf[iLineLen] >= 0x80) {
-              bIsFirstLine = false;
-            }
-
-            iLineLen++;
-          } while (iLineLen < nLineWStrLen);
-
-          if (bIsFirstLine) {
-            D2Lang::WideCharToUTF8(szUtf8Buf, (const UnicodeChar*)wszLineBuf, 100);
-            nScrollRate = atoi(szUtf8Buf);
-            *pnScrollRate = (uint16_t)nScrollRate;
-          } else {
-            /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szUtf8Buf + 0x14, "line 0 of string does not contain scroll rate");
-            *pnScrollRate = 8;
-          }
+          /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szUtf8Buf + 0x14, "line 0 of string does not contain scroll rate");
+          *pnScrollRate = 8;
         }
 
         memset(wszLineBuf, 0, 200);
@@ -6390,7 +6381,7 @@ D2TextLineStrc * __stdcall TEXT_ParseMultilineString(uint16_t * pwszInput, int *
         } while (nLine2Len < 100);
       }
 
-      bIsFirstLine = false;
+      bIsFirstLine = FALSE;
       nLineWStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLineBuf);
       nPixelWidth = D2Win::Src::D2WinFont::DRAW_text0(wszLineBuf);
       if (nPixelWidth >= 0x134) {
