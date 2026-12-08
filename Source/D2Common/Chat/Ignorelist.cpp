@@ -55,6 +55,34 @@ static inline void STPL_ChangeLinkOffset(TSExplicitList<T, OFFSET>* pList, int32
     }
 }
 
+// TSExplicitList's copy constructor as the game expands it inline: the terminator link is
+// zeroed (TSLink's constructor), the list takes the source's link offset, and the terminator
+// becomes the empty list's self link (InitializeTerminator).
+template<class T, int OFFSET>
+static inline void STPL_CopyConstructExplicitList(TSExplicitList<T, OFFSET>* pList, TSExplicitList<T, OFFSET>* pSource) {
+    TSLink<T>* pTerminator = &pList->m_terminator;
+    pTerminator->m_prevlink = 0;
+    pTerminator->m_next = 0;
+    pList->m_linkoffset = pSource->m_linkoffset;
+    pList->m_terminator.m_prevlink = &pList->m_terminator;
+    pList->m_terminator.m_next = ~(uintptr_t)&pList->m_terminator;
+}
+
+// TSExplicitList's destructor as the game expands it inline: the list is emptied, then its
+// terminator link unlinks itself (TSLink's destructor).
+template<class T, int OFFSET>
+static inline void STPL_DestructExplicitList(TSExplicitList<T, OFFSET>* pList) {
+    pList->UnlinkAll();
+    TSLink<T>* pTerminator = &pList->m_terminator;
+    TSLink<T>* pPrev = pTerminator->m_prevlink;
+    if (pPrev) {
+      *(TSLink<T>**)D2_StormNextLink(pTerminator, -1) = pPrev;
+      pTerminator->m_prevlink->m_next = pTerminator->m_next;
+      pTerminator->m_prevlink = 0;
+      pTerminator->m_next = 0;
+    }
+}
+
 
 #ifndef RECON_FPTD_pfnEHHandlerRoutine
 #define RECON_FPTD_pfnEHHandlerRoutine
@@ -443,86 +471,29 @@ template<> void TSExplicitList<MappingEntryNode, -572662307>::Unreferenced_0060f
 }
 
 template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::ReallocData(uint32_t nAlloc) {
-    TSExplicitList<::StringEntryNode, -572662307>* pBucket;
-    TSExplicitList<::StringEntryNode, -572662307>* pNewList;
-    TSLink<::StringEntryNode>** pPrevLink2;
-    TSLink<::StringEntryNode>* pTVar2;
-    TSLink<::StringEntryNode>* pNewTerminator;
-    TSLink<::StringEntryNode>* uHead;
-    intptr_t uLink;
-    uint32_t uNewCount;
-    uint32_t nCapacityOrig = nAlloc;
-    TSExplicitList<::StringEntryNode, -572662307>* pBlock = this->m_data;
-    if (nAlloc < this->m_count) {
-      TSLink<::StringEntryNode>** pPrevLink;
-      pBucket = pBlock + nAlloc;
-      do {
-        pTVar2 = &pBucket->m_terminator;
-        ((TSExplicitList<::StringEntryNode, -572662307>*)((char*)pTVar2 - offsetof(StringEntrySlotList, m_terminator)))->UnlinkAll();
-        uHead = pTVar2->m_prevlink;
-        if (uHead) {
-          uLink = pTVar2->m_next;
-          pPrevLink = (TSLink<::StringEntryNode>**)D2_StormNextLink(pTVar2, -1);
-          *pPrevLink = uHead;
-          pTVar2->m_prevlink->m_next = pTVar2->m_next;
-          pTVar2->m_prevlink = 0;
-          pTVar2->m_next = 0;
+    TSExplicitList<::StringEntryNode, -572662307>* pOldData = this->m_data;
+    for (uint32_t i = nAlloc; i < this->m_count; i++) {
+      STPL_DestructExplicitList(&pOldData[i]);
+    }
+
+    this->m_alloc = nAlloc;
+    this->m_data = (TSExplicitList<::StringEntryNode, -572662307>*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pOldData, nAlloc * sizeof(TSExplicitList<::StringEntryNode, -572662307>), D2Common::s___AV__TSExplicitList_UStringEntr_0074366c, -2, 0x10);
+    if (!this->m_data) {
+      this->m_data = (TSExplicitList<::StringEntryNode, -572662307>*)Storm::Source::SMem::SMemAlloc(nAlloc * sizeof(TSExplicitList<::StringEntryNode, -572662307>), D2Common::s___AV__TSExplicitList_UStringEntr_0074366c, -2, 0);
+      if (pOldData) {
+        uint32_t nSmallest = nAlloc >= this->m_count ? this->m_count : nAlloc;
+        for (uint32_t i = 0; i < nSmallest; i++) {
+          TSExplicitList<::StringEntryNode, -572662307>* pNew = &this->m_data[i];
+          if (pNew) {
+            STPL_CopyConstructExplicitList(pNew, &pOldData[i]);
+          }
+
+          STPL_DestructExplicitList(&pOldData[i]);
         }
 
-        nAlloc++;
-        pBucket = (TSExplicitList<::StringEntryNode, -572662307>*)(pTVar2 + 1);
-      } while (nAlloc < this->m_count);
+        Storm::Source::SMem::SMemFree(pOldData, D2Common::s___AV__TSExplicitList_UStringEntr_0074366c, -2, 0);
+      }
     }
-
-    this->m_alloc = nCapacityOrig;
-    pBucket = (TSExplicitList<::StringEntryNode, -572662307>*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pBlock, nCapacityOrig * sizeof(TSExplicitList<::StringEntryNode, -572662307>), D2Common::s___AV__TSExplicitList_UStringEntr_0074366c, -2, 0x10);
-    this->m_data = pBucket;
-    if (pBucket) {
-      return;
-    }
-
-    pBucket = (TSExplicitList<::StringEntryNode, -572662307>*)Storm::Source::SMem::SMemAlloc(nCapacityOrig * sizeof(TSExplicitList<::StringEntryNode, -572662307>), D2Common::s___AV__TSExplicitList_UStringEntr_0074366c, -2, 0);
-    this->m_data = pBucket;
-    if (!pBlock) {
-      return;
-    }
-
-    nAlloc = this->m_count;
-    if (nCapacityOrig < this->m_count) {
-      nAlloc = nCapacityOrig;
-    }
-    if (nAlloc > 0) {
-      pBucket = pBlock;
-      do {
-        uHead = &pBucket->m_terminator;
-        pNewList = (TSExplicitList<::StringEntryNode, -572662307>*)((char*)this->m_data + ((char*)pBucket - (char*)pBlock));
-        if (pNewList) {
-          pNewTerminator = &pNewList->m_terminator;
-          pNewTerminator->m_prevlink = 0;
-          pNewTerminator->m_next = 0;
-          uNewCount = *(uint32_t*)((char*)uHead - offsetof(StringEntrySlotList, m_terminator));
-          pNewTerminator->m_prevlink = pNewTerminator;
-          pNewList->m_linkoffset = uNewCount;
-          pNewTerminator->m_next = ~(intptr_t)pNewTerminator;
-        }
-
-        ((TSExplicitList<::StringEntryNode, -572662307>*)((char*)uHead - offsetof(StringEntrySlotList, m_terminator)))->UnlinkAll();
-        pTVar2 = uHead->m_prevlink;
-        if (pTVar2) {
-          uLink = uHead->m_next;
-          pPrevLink2 = (TSLink<::StringEntryNode>**)D2_StormNextLink(uHead, -1);
-          *pPrevLink2 = pTVar2;
-          uHead->m_prevlink->m_next = uHead->m_next;
-          uHead->m_prevlink = 0;
-          uHead->m_next = 0;
-        }
-
-        pBucket = (TSExplicitList<::StringEntryNode, -572662307>*)(uHead + 1);
-        nAlloc--;
-      } while (nAlloc);
-    }
-
-    Storm::Source::SMem::SMemFree(pBlock, D2Common::s___AV__TSExplicitList_UStringEntr_0074366c, -2, 0);
 }
 
 
