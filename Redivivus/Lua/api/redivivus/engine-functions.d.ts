@@ -3470,6 +3470,7 @@ export interface NS_D2Client_UI_ListBox_ListBoxWrapper<T extends Tier> {
     readonly "OnRightArrow": EngineFunction<(this: void, pThis: P<T, "ListBoxWrapper"> | undefined, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => number>;
     readonly "OnUpArrow": EngineFunction<(this: void, pThis: P<T, "ListBoxWrapper"> | undefined, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => number>;
     readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "ListBoxWrapper"> | undefined, nFlags: number) => P<T, "ListBoxWrapper"> | undefined>;
+    readonly "Unreferenced_004bee30": EngineFunction<(this: void, pObject: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
 }
 export interface NS_D2Client_UI_MiniPanel<T extends Tier> {
     readonly "DRAW_UI_MiniPanel": EngineFunction<(this: void) => void>;

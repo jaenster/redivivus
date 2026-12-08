@@ -4,21 +4,21 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common { constexpr auto d2lua_ov_6043 = &ITEM_CountSetPieces; }
-namespace D2Common { constexpr auto d2lua_ov_6044 = &ITEM_UpdateSetItemStates; }
-namespace D2Common { constexpr auto d2lua_ov_6045 = &ITEM_ManageSetBonusStatList; }
-namespace D2Common { constexpr auto d2lua_ov_6046 = &ITEM_ProcessSetItemEquip; }
+namespace D2Common { constexpr auto d2lua_ov_6044 = &ITEM_CountSetPieces; }
+namespace D2Common { constexpr auto d2lua_ov_6045 = &ITEM_UpdateSetItemStates; }
+namespace D2Common { constexpr auto d2lua_ov_6046 = &ITEM_ManageSetBonusStatList; }
+namespace D2Common { constexpr auto d2lua_ov_6047 = &ITEM_ProcessSetItemEquip; }
 
-D2LUA_OV_CHECK("D2Common.ITEM_CountSetPieces", ::D2Common::d2lua_ov_6043, "nn");
-D2LUA_OV_CHECK("D2Common.ITEM_UpdateSetItemStates", ::D2Common::d2lua_ov_6044, "nwn");
-D2LUA_OV_CHECK("D2Common.ITEM_ManageSetBonusStatList", ::D2Common::d2lua_ov_6045, "nwwn");
-D2LUA_OV_CHECK("D2Common.ITEM_ProcessSetItemEquip", ::D2Common::d2lua_ov_6046, "nwwnn");
+D2LUA_OV_CHECK("D2Common.ITEM_CountSetPieces", ::D2Common::d2lua_ov_6044, "nn");
+D2LUA_OV_CHECK("D2Common.ITEM_UpdateSetItemStates", ::D2Common::d2lua_ov_6045, "nwn");
+D2LUA_OV_CHECK("D2Common.ITEM_ManageSetBonusStatList", ::D2Common::d2lua_ov_6046, "nwwn");
+D2LUA_OV_CHECK("D2Common.ITEM_ProcessSetItemEquip", ::D2Common::d2lua_ov_6047, "nwwnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6043, "D2Common.ITEM_CountSetPieces", ::D2Common::d2lua_ov_6043, 6, "nn", ""),
-    D2LUA_OV(6044, "D2Common.ITEM_UpdateSetItemStates", ::D2Common::d2lua_ov_6044, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6045, "D2Common.ITEM_ManageSetBonusStatList", ::D2Common::d2lua_ov_6045, 6, "nwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6046, "D2Common.ITEM_ProcessSetItemEquip", ::D2Common::d2lua_ov_6046, 6, "nwwnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6044, "D2Common.ITEM_CountSetPieces", ::D2Common::d2lua_ov_6044, 6, "nn", ""),
+    D2LUA_OV(6045, "D2Common.ITEM_UpdateSetItemStates", ::D2Common::d2lua_ov_6045, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6046, "D2Common.ITEM_ManageSetBonusStatList", ::D2Common::d2lua_ov_6046, 6, "nwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6047, "D2Common.ITEM_ProcessSetItemEquip", ::D2Common::d2lua_ov_6047, 6, "nwwnn", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Item = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

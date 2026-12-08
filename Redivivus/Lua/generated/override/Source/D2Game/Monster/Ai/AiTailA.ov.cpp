@@ -4,18 +4,18 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8462 = &MONSTERAI_CanSpawnMonsterAt; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8463 = &AI_Monster_ValidateSkillAtPosition; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8464 = &MONSTERAI_GetResurrectMode; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8463 = &MONSTERAI_CanSpawnMonsterAt; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8464 = &AI_Monster_ValidateSkillAtPosition; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8465 = &MONSTERAI_GetResurrectMode; }
 
-D2LUA_OV_CHECK("D2Game.Monster.AI.MONSTERAI_CanSpawnMonsterAt", ::D2Game::Monster::AI::d2lua_ov_8462, "nnpnnn");
-D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Monster_ValidateSkillAtPosition", ::D2Game::Monster::AI::d2lua_ov_8463, "npwnwnn");
-D2LUA_OV_CHECK("D2Game.Monster.AI.MONSTERAI_GetResurrectMode", ::D2Game::Monster::AI::d2lua_ov_8464, "nwn");
+D2LUA_OV_CHECK("D2Game.Monster.AI.MONSTERAI_CanSpawnMonsterAt", ::D2Game::Monster::AI::d2lua_ov_8463, "nnpnnn");
+D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Monster_ValidateSkillAtPosition", ::D2Game::Monster::AI::d2lua_ov_8464, "npwnwnn");
+D2LUA_OV_CHECK("D2Game.Monster.AI.MONSTERAI_GetResurrectMode", ::D2Game::Monster::AI::d2lua_ov_8465, "nwn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8462, "D2Game.Monster.AI.MONSTERAI_CanSpawnMonsterAt", ::D2Game::Monster::AI::d2lua_ov_8462, 2, "nnpnnn", "D2RoomStrc"),
-    D2LUA_OV(8463, "D2Game.Monster.AI.AI_Monster_ValidateSkillAtPosition", ::D2Game::Monster::AI::d2lua_ov_8463, 2, "npwnwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8464, "D2Game.Monster.AI.MONSTERAI_GetResurrectMode", ::D2Game::Monster::AI::d2lua_ov_8464, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(8463, "D2Game.Monster.AI.MONSTERAI_CanSpawnMonsterAt", ::D2Game::Monster::AI::d2lua_ov_8463, 2, "nnpnnn", "D2RoomStrc"),
+    D2LUA_OV(8464, "D2Game.Monster.AI.AI_Monster_ValidateSkillAtPosition", ::D2Game::Monster::AI::d2lua_ov_8464, 2, "npwnwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8465, "D2Game.Monster.AI.MONSTERAI_GetResurrectMode", ::D2Game::Monster::AI::d2lua_ov_8465, 2, "nwn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Monster_Ai_AiTailA = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

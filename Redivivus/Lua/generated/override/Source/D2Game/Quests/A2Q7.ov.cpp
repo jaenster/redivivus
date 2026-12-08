@@ -4,57 +4,57 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9968 = &Q14_IsSevenTombsNotStarted; }
-namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9969 = &Q14_IsSevenTombsAtState1; }
-namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9970 = &Q14_IsSevenTombsProgressed; }
-namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9971 = &Q14_GetPortalCreatedFlag; }
-namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9972 = &Q14_CheckUnitDistanceToTyrael; }
-namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9973 = &Q14_IsNpcStationary; }
-namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9974 = &Q14_IsSevenTombsLessThanState4; }
-namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9975 = &Q14_GetTyraelSpawnCoords; }
-namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9976 = &Q14_SetTyraelState; }
-namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9977 = &Q15_Callback02_NpcDeactivate; }
-namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9978 = &Q15_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9979 = &Q15_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9980 = &Q15_Callback08_MonsterKilled; }
-namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9981 = &Q15_StatusFilter; }
-namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9982 = &Q15_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9983 = &Q15_InitData; }
+namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9969 = &Q14_IsSevenTombsNotStarted; }
+namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9970 = &Q14_IsSevenTombsAtState1; }
+namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9971 = &Q14_IsSevenTombsProgressed; }
+namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9972 = &Q14_GetPortalCreatedFlag; }
+namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9973 = &Q14_CheckUnitDistanceToTyrael; }
+namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9974 = &Q14_IsNpcStationary; }
+namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9975 = &Q14_IsSevenTombsLessThanState4; }
+namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9976 = &Q14_GetTyraelSpawnCoords; }
+namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9977 = &Q14_SetTyraelState; }
+namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9978 = &Q15_Callback02_NpcDeactivate; }
+namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9979 = &Q15_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9980 = &Q15_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9981 = &Q15_Callback08_MonsterKilled; }
+namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9982 = &Q15_StatusFilter; }
+namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9983 = &Q15_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A2Q7 { constexpr auto d2lua_ov_9984 = &Q15_InitData; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q14_IsSevenTombsNotStarted", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9968, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q14_IsSevenTombsAtState1", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9969, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q14_IsSevenTombsProgressed", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9970, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q14_GetPortalCreatedFlag", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9971, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q14_CheckUnitDistanceToTyrael", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9972, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q14_IsNpcStationary", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9973, "npw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q14_IsSevenTombsLessThanState4", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9974, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q14_GetTyraelSpawnCoords", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9975, "nppp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q14_SetTyraelState", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9976, "vpn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q15_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9977, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q15_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9978, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q15_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9979, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q15_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9980, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q15_StatusFilter", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9981, "bpwppp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q15_ActiveFilter", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9982, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q15_InitData", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9983, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q14_IsSevenTombsNotStarted", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9969, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q14_IsSevenTombsAtState1", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9970, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q14_IsSevenTombsProgressed", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9971, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q14_GetPortalCreatedFlag", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9972, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q14_CheckUnitDistanceToTyrael", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9973, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q14_IsNpcStationary", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9974, "npw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q14_IsSevenTombsLessThanState4", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9975, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q14_GetTyraelSpawnCoords", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9976, "nppp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q14_SetTyraelState", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9977, "vpn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q15_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9978, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q15_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9979, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q15_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9980, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q15_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9981, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q15_StatusFilter", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9982, "bpwppp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q15_ActiveFilter", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9983, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q7.Q15_InitData", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9984, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(9968, "D2Game.Quests.QUESTS.A2Q7.Q14_IsSevenTombsNotStarted", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9968, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(9969, "D2Game.Quests.QUESTS.A2Q7.Q14_IsSevenTombsAtState1", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9969, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(9970, "D2Game.Quests.QUESTS.A2Q7.Q14_IsSevenTombsProgressed", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9970, 2, "bp", "SGAMEDATA"),
-    D2LUA_OV(9971, "D2Game.Quests.QUESTS.A2Q7.Q14_GetPortalCreatedFlag", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9971, 2, "np", "D2QuestArgStrc"),
-    D2LUA_OV(9972, "D2Game.Quests.QUESTS.A2Q7.Q14_CheckUnitDistanceToTyrael", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9972, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2QuestDataA2Q6Strc"),
-    D2LUA_OV(9973, "D2Game.Quests.QUESTS.A2Q7.Q14_IsNpcStationary", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9973, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9974, "D2Game.Quests.QUESTS.A2Q7.Q14_IsSevenTombsLessThanState4", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9974, 2, "bp", "SGAMEDATA"),
-    D2LUA_OV(9975, "D2Game.Quests.QUESTS.A2Q7.Q14_GetTyraelSpawnCoords", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9975, 2, "nppp", "SGAMEDATA|POINT|D2RoomStrc"),
-    D2LUA_OV(9976, "D2Game.Quests.QUESTS.A2Q7.Q14_SetTyraelState", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9976, 2, "vpn", "D2QuestDataStrc"),
-    D2LUA_OV(9977, "D2Game.Quests.QUESTS.A2Q7.Q15_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9977, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9978, "D2Game.Quests.QUESTS.A2Q7.Q15_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9978, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9979, "D2Game.Quests.QUESTS.A2Q7.Q15_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9979, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9980, "D2Game.Quests.QUESTS.A2Q7.Q15_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9980, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9981, "D2Game.Quests.QUESTS.A2Q7.Q15_StatusFilter", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9981, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
-    D2LUA_OV(9982, "D2Game.Quests.QUESTS.A2Q7.Q15_ActiveFilter", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9982, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(9983, "D2Game.Quests.QUESTS.A2Q7.Q15_InitData", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9983, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(9969, "D2Game.Quests.QUESTS.A2Q7.Q14_IsSevenTombsNotStarted", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9969, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(9970, "D2Game.Quests.QUESTS.A2Q7.Q14_IsSevenTombsAtState1", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9970, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(9971, "D2Game.Quests.QUESTS.A2Q7.Q14_IsSevenTombsProgressed", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9971, 2, "bp", "SGAMEDATA"),
+    D2LUA_OV(9972, "D2Game.Quests.QUESTS.A2Q7.Q14_GetPortalCreatedFlag", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9972, 2, "np", "D2QuestArgStrc"),
+    D2LUA_OV(9973, "D2Game.Quests.QUESTS.A2Q7.Q14_CheckUnitDistanceToTyrael", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9973, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2QuestDataA2Q6Strc"),
+    D2LUA_OV(9974, "D2Game.Quests.QUESTS.A2Q7.Q14_IsNpcStationary", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9974, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9975, "D2Game.Quests.QUESTS.A2Q7.Q14_IsSevenTombsLessThanState4", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9975, 2, "bp", "SGAMEDATA"),
+    D2LUA_OV(9976, "D2Game.Quests.QUESTS.A2Q7.Q14_GetTyraelSpawnCoords", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9976, 2, "nppp", "SGAMEDATA|POINT|D2RoomStrc"),
+    D2LUA_OV(9977, "D2Game.Quests.QUESTS.A2Q7.Q14_SetTyraelState", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9977, 2, "vpn", "D2QuestDataStrc"),
+    D2LUA_OV(9978, "D2Game.Quests.QUESTS.A2Q7.Q15_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9978, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9979, "D2Game.Quests.QUESTS.A2Q7.Q15_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9979, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9980, "D2Game.Quests.QUESTS.A2Q7.Q15_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9980, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9981, "D2Game.Quests.QUESTS.A2Q7.Q15_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9981, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9982, "D2Game.Quests.QUESTS.A2Q7.Q15_StatusFilter", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9982, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
+    D2LUA_OV(9983, "D2Game.Quests.QUESTS.A2Q7.Q15_ActiveFilter", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9983, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(9984, "D2Game.Quests.QUESTS.A2Q7.Q15_InitData", ::D2Game::Quests::QUESTS::A2Q7::d2lua_ov_9984, 2, "vp", "D2QuestDataStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A2Q7 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

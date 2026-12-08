@@ -135,6 +135,31 @@ int __fastcall OnMouseWheel(::ListBoxWrapper * pThis, int, D2UIMouseMsgStrc * pM
     return nResult;
 }
 
+// Zeroes six consecutive 0x200-dword blocks. One loop over all 0xc00 dwords would compile
+// to a single rep stosd; the original has one per block.
+uint32_t * __fastcall Unreferenced_004bee30(uint32_t * pObject) {
+    for (int i = 0; i < 0x200; i++) {
+        pObject[i] = 0;
+    }
+    for (int i = 0; i < 0x200; i++) {
+        pObject[0x200 + i] = 0;
+    }
+    for (int i = 0; i < 0x200; i++) {
+        pObject[0x400 + i] = 0;
+    }
+    for (int i = 0; i < 0x200; i++) {
+        pObject[0x600 + i] = 0;
+    }
+    for (int i = 0; i < 0x200; i++) {
+        pObject[0x800 + i] = 0;
+    }
+    for (int i = 0; i < 0x200; i++) {
+        pObject[0xa00 + i] = 0;
+    }
+
+    return pObject;
+}
+
 }}}} // namespace D2Client::UI::ListBox::ListBoxWrapper
 
 static_assert(sizeof(void*) != 4 || sizeof(ListBoxWrapperClass) == sizeof(::ListBoxWrapper), "ListBoxWrapperClass is ::ListBoxWrapper");

@@ -4,360 +4,360 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5926 = &NullSub_Unref_00611610; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5927 = &NullSub_Unref_00611640; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5928 = &INVENTORY_GetItemInventoryNode; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5929 = &INVENTORY_UnlinkItemFromList; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5930 = &INVENTORY_IsGridRectEmpty; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5931 = &INVENTORY_FillGridRect; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5932 = &INVENTORY_RemoveItemFromGrid; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5933 = &Unreferenced_0063aad0; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5934 = &INVENTORY_RemoveItemFromInventory; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5935 = &STRUCT_CreatePlayerInventory; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5936 = &STRUCT_FreeInventory; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5937 = &INVENTORY_CheckDoItemBelongToInventory; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5938 = &INVENTORY_RemoveItem; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5939 = &ReinitializeInventoryGrid; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5940 = &INVENTORY_AppendItemToList; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5941 = &INVENTORY_InsertItemInPageList; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5942 = &INVENTORY_PlaceItemInGrid; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5943 = &PutItemInInventory; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5944 = &INVENTORY_GetFirstItem; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5945 = &INVENTORY_GetLastItem; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5946 = &INVENTORY_CheckItemFitsInGrid; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5947 = &INVENTORY_CalcGridPlacementScore; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5948 = &INVENTORY_FindBestPlacementWithScore; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5949 = &INVENTORY_FindFirstEmptySlot; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5950 = &INVENTORY_FindPlacementSlot; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5951 = &INVENTORY_FindBestGridPosition; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5952 = &INVENTORY_FindBestGridPositionNonPlayer; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5953 = &INVENTORY_FindGridPositionByOwner; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5954 = &INVENTORY_FindGridPositionByOwner2; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5955 = &INVENTORY_FindGridPositionByOwner3; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5956 = &INVENTORY_FindItemGridPosition; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5957 = &INVENTORY_AutoPlaceItemInGrid; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5958 = &INVENTORY_CheckGridCollisions; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5959 = &INVENTORY_CheckGridOccupancy; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5960 = &Unreferenced_0063bcb0; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5961 = &INVENTORY_PlaceItemAtCoords; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5962 = &UnusedDebug; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5963 = static_cast<void (__stdcall *)(D2InventoryStrc *)>(&NullSub); }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5964 = &GetUnitAndXAndY; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5965 = &INVENTORY_GetItemAtBodyLoc; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5966 = &INVENTORY_GetItemByGridOffset; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5967 = &NullSub_2Arg; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5968 = &INVENTORY_HasEquippedWeaponClass; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5969 = &GetEquipedWeapon; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5970 = &GetPrimaryWeapon; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5971 = &INVENTORY_FindWornItemByType; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5972 = &INVENTORY_IsItemLocationValid; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5973 = &INVENTORY_GetItemXPosition; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5974 = &INVENTORY_SetCursorItem; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5975 = &INVENTORY_GetHandItem; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5976 = &INVENTORY_FindBackpackItemForStack; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5977 = &INVENTORY_FindEquippedItemForStack; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5978 = &INVENTORY_FindMatchingScrollBook; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5979 = &INVENTORY_PlaceItemInBeltSlot; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5980 = &INVENTORY_CanPlaceItemInBelt; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5981 = &INVENTORY_OnBeltChanged_NoOp; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5982 = &INVENTORY_CanAutoBeltItem; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5983 = &INVENTORY_FindBeltSlotForPotion; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5984 = &INVENTORY_PlacePotionInBelt; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5985 = &INVENTORY_GetItemInBeltSlot; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5986 = &INVENTORY_CheckBeltSlotAndGetItem; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5987 = &INVENTORY_GetEquippedShield; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5988 = &INVENTORY_GetEquippedWeaponInfo; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5989 = &INVENTORY_CheckHasArmorEquipped; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5990 = &INVENTORY_CanMoveEquippedToPage; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5991 = &INVENTORY_RemoveAllItems; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5992 = &GetUpdates; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5993 = &FreeUpdatesFromInventory; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5994 = &SERVER_IsInToBeUpdatedList; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5995 = &UpsertToUpdateList; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5996 = &GetNextUpdate; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5997 = &GetUpdatesUUid; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5998 = &ITEM_ItemsInItem; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5999 = &INVENTORY_FindItemByType; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6000 = &INVENTORY_GetEquippedItemByType; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6001 = &INVENTORY_FindItemByCodeInMain; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6002 = &INVENTORY_FindItemByCodeInStash; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6003 = &INVENTORY_CountEquippedSetItems; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6004 = &INVENTORY_SetOrClearCursorItem; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6005 = &INVENTORY_UpdatePrimaryWeapon; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6006 = &INVENTORY_SwapPrimaryWeaponOnRemoval; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6007 = &INVENTORY_GetWeaponHandedness; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6008 = &INVENTORY_SetOwnerGUID; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6009 = &INVENTORY_GetOwnerGUID; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6010 = &INVENTORY_AddCorpse; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6011 = &INVENTORY_RemoveCorpse; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6012 = &INVENTORY_GetCorpse; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6013 = &INVENTORY_FreeNotifications; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6014 = &INVENTORY_GetCorpseCount; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6015 = &INVENTORY_GetNextCorpse; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6016 = &ROOMCORPSE_GetGUID; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6017 = &CORPSE_GetMercClassId; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6018 = &CORPSE_GetData; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6019 = &ITEM_GetBodyComponents; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6020 = &INVENTORY_InitializeItemTypeTable; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6021 = &INVENTORY_GetAlternateGfxIndex; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6022 = &INVENTORY_UpdateCompositeWeaponGfx; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6023 = &INVENTORY_SetEquippedItemAppearance; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6024 = &INVENTORY_CalculateSwapActionCode; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6025 = &INVENTORY_CanDualWieldItems; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6026 = &INVENTORY_GetEquipSwapAction; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6027 = &INVENTORY_GetEquipActionForBodySlot; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6028 = &INVENTORY_GetNextItem; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6029 = &GetCarriedItem; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6030 = &ITEM_GetGUID; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6031 = &ITEM_GetItemData_eD2InventoryGridType; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6032 = &INVENTORY_IsItemOwnedBy; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6033 = &FreeRecursiveInventorysWithChilds; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6034 = static_cast<BOOL (*)(D2InventoryStrc *, D2UnitStrc *)>(&CopyInventory); }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6035 = &INVENTORY_ReserveGridCells; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6036 = &INVENTORY_CanTradeItemsFit; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6037 = &INVENTORY_CanItemsBeTraded; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6038 = &GetCurrentItemOnBodyLocation; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6039 = &SaveCharAppearance; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6040 = &NullSub_Unref_00643610; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6041 = &NullSub_Unref_006460c0; }
-namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6042 = &NullSub_Unref_006460e0; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5927 = &NullSub_Unref_00611610; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5928 = &NullSub_Unref_00611640; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5929 = &INVENTORY_GetItemInventoryNode; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5930 = &INVENTORY_UnlinkItemFromList; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5931 = &INVENTORY_IsGridRectEmpty; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5932 = &INVENTORY_FillGridRect; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5933 = &INVENTORY_RemoveItemFromGrid; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5934 = &Unreferenced_0063aad0; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5935 = &INVENTORY_RemoveItemFromInventory; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5936 = &STRUCT_CreatePlayerInventory; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5937 = &STRUCT_FreeInventory; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5938 = &INVENTORY_CheckDoItemBelongToInventory; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5939 = &INVENTORY_RemoveItem; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5940 = &ReinitializeInventoryGrid; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5941 = &INVENTORY_AppendItemToList; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5942 = &INVENTORY_InsertItemInPageList; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5943 = &INVENTORY_PlaceItemInGrid; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5944 = &PutItemInInventory; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5945 = &INVENTORY_GetFirstItem; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5946 = &INVENTORY_GetLastItem; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5947 = &INVENTORY_CheckItemFitsInGrid; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5948 = &INVENTORY_CalcGridPlacementScore; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5949 = &INVENTORY_FindBestPlacementWithScore; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5950 = &INVENTORY_FindFirstEmptySlot; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5951 = &INVENTORY_FindPlacementSlot; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5952 = &INVENTORY_FindBestGridPosition; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5953 = &INVENTORY_FindBestGridPositionNonPlayer; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5954 = &INVENTORY_FindGridPositionByOwner; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5955 = &INVENTORY_FindGridPositionByOwner2; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5956 = &INVENTORY_FindGridPositionByOwner3; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5957 = &INVENTORY_FindItemGridPosition; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5958 = &INVENTORY_AutoPlaceItemInGrid; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5959 = &INVENTORY_CheckGridCollisions; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5960 = &INVENTORY_CheckGridOccupancy; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5961 = &Unreferenced_0063bcb0; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5962 = &INVENTORY_PlaceItemAtCoords; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5963 = &UnusedDebug; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5964 = static_cast<void (__stdcall *)(D2InventoryStrc *)>(&NullSub); }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5965 = &GetUnitAndXAndY; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5966 = &INVENTORY_GetItemAtBodyLoc; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5967 = &INVENTORY_GetItemByGridOffset; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5968 = &NullSub_2Arg; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5969 = &INVENTORY_HasEquippedWeaponClass; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5970 = &GetEquipedWeapon; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5971 = &GetPrimaryWeapon; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5972 = &INVENTORY_FindWornItemByType; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5973 = &INVENTORY_IsItemLocationValid; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5974 = &INVENTORY_GetItemXPosition; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5975 = &INVENTORY_SetCursorItem; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5976 = &INVENTORY_GetHandItem; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5977 = &INVENTORY_FindBackpackItemForStack; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5978 = &INVENTORY_FindEquippedItemForStack; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5979 = &INVENTORY_FindMatchingScrollBook; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5980 = &INVENTORY_PlaceItemInBeltSlot; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5981 = &INVENTORY_CanPlaceItemInBelt; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5982 = &INVENTORY_OnBeltChanged_NoOp; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5983 = &INVENTORY_CanAutoBeltItem; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5984 = &INVENTORY_FindBeltSlotForPotion; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5985 = &INVENTORY_PlacePotionInBelt; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5986 = &INVENTORY_GetItemInBeltSlot; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5987 = &INVENTORY_CheckBeltSlotAndGetItem; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5988 = &INVENTORY_GetEquippedShield; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5989 = &INVENTORY_GetEquippedWeaponInfo; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5990 = &INVENTORY_CheckHasArmorEquipped; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5991 = &INVENTORY_CanMoveEquippedToPage; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5992 = &INVENTORY_RemoveAllItems; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5993 = &GetUpdates; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5994 = &FreeUpdatesFromInventory; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5995 = &SERVER_IsInToBeUpdatedList; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5996 = &UpsertToUpdateList; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5997 = &GetNextUpdate; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5998 = &GetUpdatesUUid; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_5999 = &ITEM_ItemsInItem; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6000 = &INVENTORY_FindItemByType; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6001 = &INVENTORY_GetEquippedItemByType; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6002 = &INVENTORY_FindItemByCodeInMain; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6003 = &INVENTORY_FindItemByCodeInStash; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6004 = &INVENTORY_CountEquippedSetItems; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6005 = &INVENTORY_SetOrClearCursorItem; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6006 = &INVENTORY_UpdatePrimaryWeapon; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6007 = &INVENTORY_SwapPrimaryWeaponOnRemoval; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6008 = &INVENTORY_GetWeaponHandedness; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6009 = &INVENTORY_SetOwnerGUID; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6010 = &INVENTORY_GetOwnerGUID; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6011 = &INVENTORY_AddCorpse; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6012 = &INVENTORY_RemoveCorpse; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6013 = &INVENTORY_GetCorpse; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6014 = &INVENTORY_FreeNotifications; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6015 = &INVENTORY_GetCorpseCount; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6016 = &INVENTORY_GetNextCorpse; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6017 = &ROOMCORPSE_GetGUID; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6018 = &CORPSE_GetMercClassId; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6019 = &CORPSE_GetData; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6020 = &ITEM_GetBodyComponents; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6021 = &INVENTORY_InitializeItemTypeTable; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6022 = &INVENTORY_GetAlternateGfxIndex; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6023 = &INVENTORY_UpdateCompositeWeaponGfx; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6024 = &INVENTORY_SetEquippedItemAppearance; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6025 = &INVENTORY_CalculateSwapActionCode; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6026 = &INVENTORY_CanDualWieldItems; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6027 = &INVENTORY_GetEquipSwapAction; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6028 = &INVENTORY_GetEquipActionForBodySlot; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6029 = &INVENTORY_GetNextItem; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6030 = &GetCarriedItem; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6031 = &ITEM_GetGUID; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6032 = &ITEM_GetItemData_eD2InventoryGridType; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6033 = &INVENTORY_IsItemOwnedBy; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6034 = &FreeRecursiveInventorysWithChilds; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6035 = static_cast<BOOL (*)(D2InventoryStrc *, D2UnitStrc *)>(&CopyInventory); }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6036 = &INVENTORY_ReserveGridCells; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6037 = &INVENTORY_CanTradeItemsFit; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6038 = &INVENTORY_CanItemsBeTraded; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6039 = &GetCurrentItemOnBodyLocation; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6040 = &SaveCharAppearance; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6041 = &NullSub_Unref_00643610; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6042 = &NullSub_Unref_006460c0; }
+namespace D2Common::INVENTORY::Inventory { constexpr auto d2lua_ov_6043 = &NullSub_Unref_006460e0; }
 
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.NullSub_Unref_00611610", ::D2Common::INVENTORY::Inventory::d2lua_ov_5926, "vp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.NullSub_Unref_00611640", ::D2Common::INVENTORY::Inventory::d2lua_ov_5927, "vp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetItemInventoryNode", ::D2Common::INVENTORY::Inventory::d2lua_ov_5928, "pw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_UnlinkItemFromList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5929, "vpw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_IsGridRectEmpty", ::D2Common::INVENTORY::Inventory::d2lua_ov_5930, "npnnnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FillGridRect", ::D2Common::INVENTORY::Inventory::d2lua_ov_5931, "vpnnnnw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_RemoveItemFromGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5932, "vwpn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.Unreferenced_0063aad0", ::D2Common::INVENTORY::Inventory::d2lua_ov_5933, "nw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_RemoveItemFromInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5934, "nw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.STRUCT_CreatePlayerInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5935, "ppw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.STRUCT_FreeInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5936, "vp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CheckDoItemBelongToInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5937, "npw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_RemoveItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5938, "wpw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.ReinitializeInventoryGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5939, "pnpp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_AppendItemToList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5940, "vpw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_InsertItemInPageList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5941, "vpwp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_PlaceItemInGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5942, "npwnnnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.PutItemInInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5943, "npwn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetFirstItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5944, "wp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetLastItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5945, "wp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CheckItemFitsInGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5946, "npnnnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CalcGridPlacementScore", ::D2Common::INVENTORY::Inventory::d2lua_ov_5947, "npnnnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindBestPlacementWithScore", ::D2Common::INVENTORY::Inventory::d2lua_ov_5948, "npppnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindFirstEmptySlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_5949, "npppnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindPlacementSlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_5950, "nppppnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindBestGridPosition", ::D2Common::INVENTORY::Inventory::d2lua_ov_5951, "npppnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindBestGridPositionNonPlayer", ::D2Common::INVENTORY::Inventory::d2lua_ov_5952, "npppnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindGridPositionByOwner", ::D2Common::INVENTORY::Inventory::d2lua_ov_5953, "nppppnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindGridPositionByOwner2", ::D2Common::INVENTORY::Inventory::d2lua_ov_5954, "nppppnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindGridPositionByOwner3", ::D2Common::INVENTORY::Inventory::d2lua_ov_5955, "nppppnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindItemGridPosition", ::D2Common::INVENTORY::Inventory::d2lua_ov_5956, "npwnppn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_AutoPlaceItemInGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5957, "npwnnnpn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CheckGridCollisions", ::D2Common::INVENTORY::Inventory::d2lua_ov_5958, "npwnnnppn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CheckGridOccupancy", ::D2Common::INVENTORY::Inventory::d2lua_ov_5959, "npwnnnpnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.Unreferenced_0063bcb0", ::D2Common::INVENTORY::Inventory::d2lua_ov_5960, "nnnnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_PlaceItemAtCoords", ::D2Common::INVENTORY::Inventory::d2lua_ov_5961, "npwnnnnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.UnusedDebug", ::D2Common::INVENTORY::Inventory::d2lua_ov_5962, "vpnpnnnnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.NullSub", ::D2Common::INVENTORY::Inventory::d2lua_ov_5963, "vp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.GetUnitAndXAndY", ::D2Common::INVENTORY::Inventory::d2lua_ov_5964, "wpnnppnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetItemAtBodyLoc", ::D2Common::INVENTORY::Inventory::d2lua_ov_5965, "npwn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetItemByGridOffset", ::D2Common::INVENTORY::Inventory::d2lua_ov_5966, "wpn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.NullSub_2Arg", ::D2Common::INVENTORY::Inventory::d2lua_ov_5967, "vpn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_HasEquippedWeaponClass", ::D2Common::INVENTORY::Inventory::d2lua_ov_5968, "npn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.GetEquipedWeapon", ::D2Common::INVENTORY::Inventory::d2lua_ov_5969, "wp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.GetPrimaryWeapon", ::D2Common::INVENTORY::Inventory::d2lua_ov_5970, "wp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindWornItemByType", ::D2Common::INVENTORY::Inventory::d2lua_ov_5971, "wpn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_IsItemLocationValid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5972, "npw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetItemXPosition", ::D2Common::INVENTORY::Inventory::d2lua_ov_5973, "npw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_SetCursorItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5974, "vpw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetHandItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5975, "wp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindBackpackItemForStack", ::D2Common::INVENTORY::Inventory::d2lua_ov_5976, "wpww");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindEquippedItemForStack", ::D2Common::INVENTORY::Inventory::d2lua_ov_5977, "wpww");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindMatchingScrollBook", ::D2Common::INVENTORY::Inventory::d2lua_ov_5978, "wpww");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_PlaceItemInBeltSlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_5979, "nppn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CanPlaceItemInBelt", ::D2Common::INVENTORY::Inventory::d2lua_ov_5980, "npwn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_OnBeltChanged_NoOp", ::D2Common::INVENTORY::Inventory::d2lua_ov_5981, "vpn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CanAutoBeltItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5982, "npw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindBeltSlotForPotion", ::D2Common::INVENTORY::Inventory::d2lua_ov_5983, "npwp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_PlacePotionInBelt", ::D2Common::INVENTORY::Inventory::d2lua_ov_5984, "npw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetItemInBeltSlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_5985, "wpn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CheckBeltSlotAndGetItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5986, "npwnp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetEquippedShield", ::D2Common::INVENTORY::Inventory::d2lua_ov_5987, "npp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetEquippedWeaponInfo", ::D2Common::INVENTORY::Inventory::d2lua_ov_5988, "npppp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CheckHasArmorEquipped", ::D2Common::INVENTORY::Inventory::d2lua_ov_5989, "np");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CanMoveEquippedToPage", ::D2Common::INVENTORY::Inventory::d2lua_ov_5990, "npwnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_RemoveAllItems", ::D2Common::INVENTORY::Inventory::d2lua_ov_5991, "vp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.GetUpdates", ::D2Common::INVENTORY::Inventory::d2lua_ov_5992, "pp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.FreeUpdatesFromInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5993, "vp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.SERVER_IsInToBeUpdatedList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5994, "npn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.UpsertToUpdateList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5995, "vpw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.GetNextUpdate", ::D2Common::INVENTORY::Inventory::d2lua_ov_5996, "pp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.GetUpdatesUUid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5997, "np");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.ITEM_ItemsInItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5998, "np");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindItemByType", ::D2Common::INVENTORY::Inventory::d2lua_ov_5999, "wpnw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetEquippedItemByType", ::D2Common::INVENTORY::Inventory::d2lua_ov_6000, "wpnw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindItemByCodeInMain", ::D2Common::INVENTORY::Inventory::d2lua_ov_6001, "wpnw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindItemByCodeInStash", ::D2Common::INVENTORY::Inventory::d2lua_ov_6002, "wpnw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CountEquippedSetItems", ::D2Common::INVENTORY::Inventory::d2lua_ov_6003, "npn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_SetOrClearCursorItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_6004, "vpwn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_UpdatePrimaryWeapon", ::D2Common::INVENTORY::Inventory::d2lua_ov_6005, "vpw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_SwapPrimaryWeaponOnRemoval", ::D2Common::INVENTORY::Inventory::d2lua_ov_6006, "vpw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetWeaponHandedness", ::D2Common::INVENTORY::Inventory::d2lua_ov_6007, "nwp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_SetOwnerGUID", ::D2Common::INVENTORY::Inventory::d2lua_ov_6008, "vpn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetOwnerGUID", ::D2Common::INVENTORY::Inventory::d2lua_ov_6009, "np");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_AddCorpse", ::D2Common::INVENTORY::Inventory::d2lua_ov_6010, "vpnnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_RemoveCorpse", ::D2Common::INVENTORY::Inventory::d2lua_ov_6011, "npnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetCorpse", ::D2Common::INVENTORY::Inventory::d2lua_ov_6012, "pp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FreeNotifications", ::D2Common::INVENTORY::Inventory::d2lua_ov_6013, "vp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetCorpseCount", ::D2Common::INVENTORY::Inventory::d2lua_ov_6014, "np");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetNextCorpse", ::D2Common::INVENTORY::Inventory::d2lua_ov_6015, "pp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.ROOMCORPSE_GetGUID", ::D2Common::INVENTORY::Inventory::d2lua_ov_6016, "np");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.CORPSE_GetMercClassId", ::D2Common::INVENTORY::Inventory::d2lua_ov_6017, "np");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.CORPSE_GetData", ::D2Common::INVENTORY::Inventory::d2lua_ov_6018, "np");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.ITEM_GetBodyComponents", ::D2Common::INVENTORY::Inventory::d2lua_ov_6019, "vwp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_InitializeItemTypeTable", ::D2Common::INVENTORY::Inventory::d2lua_ov_6020, "v");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetAlternateGfxIndex", ::D2Common::INVENTORY::Inventory::d2lua_ov_6021, "nnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_UpdateCompositeWeaponGfx", ::D2Common::INVENTORY::Inventory::d2lua_ov_6022, "vppww");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_SetEquippedItemAppearance", ::D2Common::INVENTORY::Inventory::d2lua_ov_6023, "vwppw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CalculateSwapActionCode", ::D2Common::INVENTORY::Inventory::d2lua_ov_6024, "nnn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CanDualWieldItems", ::D2Common::INVENTORY::Inventory::d2lua_ov_6025, "nwww");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetEquipSwapAction", ::D2Common::INVENTORY::Inventory::d2lua_ov_6026, "nwnwww");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetEquipActionForBodySlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_6027, "nwnwn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetNextItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_6028, "ww");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.GetCarriedItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_6029, "ww");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.ITEM_GetGUID", ::D2Common::INVENTORY::Inventory::d2lua_ov_6030, "nw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.ITEM_GetItemData_eD2InventoryGridType", ::D2Common::INVENTORY::Inventory::d2lua_ov_6031, "nw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_IsItemOwnedBy", ::D2Common::INVENTORY::Inventory::d2lua_ov_6032, "wpw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.FreeRecursiveInventorysWithChilds", ::D2Common::INVENTORY::Inventory::d2lua_ov_6033, "np");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.CopyInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_6034, "npw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_ReserveGridCells", ::D2Common::INVENTORY::Inventory::d2lua_ov_6035, "npww");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CanTradeItemsFit", ::D2Common::INVENTORY::Inventory::d2lua_ov_6036, "nwpw");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CanItemsBeTraded", ::D2Common::INVENTORY::Inventory::d2lua_ov_6037, "npwwp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.GetCurrentItemOnBodyLocation", ::D2Common::INVENTORY::Inventory::d2lua_ov_6038, "vwppn");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.SaveCharAppearance", ::D2Common::INVENTORY::Inventory::d2lua_ov_6039, "vwpp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.NullSub_Unref_00643610", ::D2Common::INVENTORY::Inventory::d2lua_ov_6040, "vp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.NullSub_Unref_006460c0", ::D2Common::INVENTORY::Inventory::d2lua_ov_6041, "vp");
-D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.NullSub_Unref_006460e0", ::D2Common::INVENTORY::Inventory::d2lua_ov_6042, "vp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.NullSub_Unref_00611610", ::D2Common::INVENTORY::Inventory::d2lua_ov_5927, "vp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.NullSub_Unref_00611640", ::D2Common::INVENTORY::Inventory::d2lua_ov_5928, "vp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetItemInventoryNode", ::D2Common::INVENTORY::Inventory::d2lua_ov_5929, "pw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_UnlinkItemFromList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5930, "vpw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_IsGridRectEmpty", ::D2Common::INVENTORY::Inventory::d2lua_ov_5931, "npnnnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FillGridRect", ::D2Common::INVENTORY::Inventory::d2lua_ov_5932, "vpnnnnw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_RemoveItemFromGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5933, "vwpn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.Unreferenced_0063aad0", ::D2Common::INVENTORY::Inventory::d2lua_ov_5934, "nw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_RemoveItemFromInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5935, "nw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.STRUCT_CreatePlayerInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5936, "ppw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.STRUCT_FreeInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5937, "vp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CheckDoItemBelongToInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5938, "npw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_RemoveItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5939, "wpw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.ReinitializeInventoryGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5940, "pnpp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_AppendItemToList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5941, "vpw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_InsertItemInPageList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5942, "vpwp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_PlaceItemInGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5943, "npwnnnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.PutItemInInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5944, "npwn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetFirstItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5945, "wp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetLastItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5946, "wp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CheckItemFitsInGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5947, "npnnnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CalcGridPlacementScore", ::D2Common::INVENTORY::Inventory::d2lua_ov_5948, "npnnnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindBestPlacementWithScore", ::D2Common::INVENTORY::Inventory::d2lua_ov_5949, "npppnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindFirstEmptySlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_5950, "npppnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindPlacementSlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_5951, "nppppnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindBestGridPosition", ::D2Common::INVENTORY::Inventory::d2lua_ov_5952, "npppnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindBestGridPositionNonPlayer", ::D2Common::INVENTORY::Inventory::d2lua_ov_5953, "npppnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindGridPositionByOwner", ::D2Common::INVENTORY::Inventory::d2lua_ov_5954, "nppppnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindGridPositionByOwner2", ::D2Common::INVENTORY::Inventory::d2lua_ov_5955, "nppppnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindGridPositionByOwner3", ::D2Common::INVENTORY::Inventory::d2lua_ov_5956, "nppppnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindItemGridPosition", ::D2Common::INVENTORY::Inventory::d2lua_ov_5957, "npwnppn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_AutoPlaceItemInGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5958, "npwnnnpn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CheckGridCollisions", ::D2Common::INVENTORY::Inventory::d2lua_ov_5959, "npwnnnppn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CheckGridOccupancy", ::D2Common::INVENTORY::Inventory::d2lua_ov_5960, "npwnnnpnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.Unreferenced_0063bcb0", ::D2Common::INVENTORY::Inventory::d2lua_ov_5961, "nnnnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_PlaceItemAtCoords", ::D2Common::INVENTORY::Inventory::d2lua_ov_5962, "npwnnnnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.UnusedDebug", ::D2Common::INVENTORY::Inventory::d2lua_ov_5963, "vpnpnnnnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.NullSub", ::D2Common::INVENTORY::Inventory::d2lua_ov_5964, "vp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.GetUnitAndXAndY", ::D2Common::INVENTORY::Inventory::d2lua_ov_5965, "wpnnppnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetItemAtBodyLoc", ::D2Common::INVENTORY::Inventory::d2lua_ov_5966, "npwn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetItemByGridOffset", ::D2Common::INVENTORY::Inventory::d2lua_ov_5967, "wpn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.NullSub_2Arg", ::D2Common::INVENTORY::Inventory::d2lua_ov_5968, "vpn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_HasEquippedWeaponClass", ::D2Common::INVENTORY::Inventory::d2lua_ov_5969, "npn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.GetEquipedWeapon", ::D2Common::INVENTORY::Inventory::d2lua_ov_5970, "wp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.GetPrimaryWeapon", ::D2Common::INVENTORY::Inventory::d2lua_ov_5971, "wp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindWornItemByType", ::D2Common::INVENTORY::Inventory::d2lua_ov_5972, "wpn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_IsItemLocationValid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5973, "npw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetItemXPosition", ::D2Common::INVENTORY::Inventory::d2lua_ov_5974, "npw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_SetCursorItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5975, "vpw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetHandItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5976, "wp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindBackpackItemForStack", ::D2Common::INVENTORY::Inventory::d2lua_ov_5977, "wpww");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindEquippedItemForStack", ::D2Common::INVENTORY::Inventory::d2lua_ov_5978, "wpww");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindMatchingScrollBook", ::D2Common::INVENTORY::Inventory::d2lua_ov_5979, "wpww");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_PlaceItemInBeltSlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_5980, "nppn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CanPlaceItemInBelt", ::D2Common::INVENTORY::Inventory::d2lua_ov_5981, "npwn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_OnBeltChanged_NoOp", ::D2Common::INVENTORY::Inventory::d2lua_ov_5982, "vpn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CanAutoBeltItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5983, "npw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindBeltSlotForPotion", ::D2Common::INVENTORY::Inventory::d2lua_ov_5984, "npwp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_PlacePotionInBelt", ::D2Common::INVENTORY::Inventory::d2lua_ov_5985, "npw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetItemInBeltSlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_5986, "wpn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CheckBeltSlotAndGetItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5987, "npwnp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetEquippedShield", ::D2Common::INVENTORY::Inventory::d2lua_ov_5988, "npp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetEquippedWeaponInfo", ::D2Common::INVENTORY::Inventory::d2lua_ov_5989, "npppp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CheckHasArmorEquipped", ::D2Common::INVENTORY::Inventory::d2lua_ov_5990, "np");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CanMoveEquippedToPage", ::D2Common::INVENTORY::Inventory::d2lua_ov_5991, "npwnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_RemoveAllItems", ::D2Common::INVENTORY::Inventory::d2lua_ov_5992, "vp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.GetUpdates", ::D2Common::INVENTORY::Inventory::d2lua_ov_5993, "pp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.FreeUpdatesFromInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5994, "vp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.SERVER_IsInToBeUpdatedList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5995, "npn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.UpsertToUpdateList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5996, "vpw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.GetNextUpdate", ::D2Common::INVENTORY::Inventory::d2lua_ov_5997, "pp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.GetUpdatesUUid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5998, "np");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.ITEM_ItemsInItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5999, "np");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindItemByType", ::D2Common::INVENTORY::Inventory::d2lua_ov_6000, "wpnw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetEquippedItemByType", ::D2Common::INVENTORY::Inventory::d2lua_ov_6001, "wpnw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindItemByCodeInMain", ::D2Common::INVENTORY::Inventory::d2lua_ov_6002, "wpnw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FindItemByCodeInStash", ::D2Common::INVENTORY::Inventory::d2lua_ov_6003, "wpnw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CountEquippedSetItems", ::D2Common::INVENTORY::Inventory::d2lua_ov_6004, "npn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_SetOrClearCursorItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_6005, "vpwn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_UpdatePrimaryWeapon", ::D2Common::INVENTORY::Inventory::d2lua_ov_6006, "vpw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_SwapPrimaryWeaponOnRemoval", ::D2Common::INVENTORY::Inventory::d2lua_ov_6007, "vpw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetWeaponHandedness", ::D2Common::INVENTORY::Inventory::d2lua_ov_6008, "nwp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_SetOwnerGUID", ::D2Common::INVENTORY::Inventory::d2lua_ov_6009, "vpn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetOwnerGUID", ::D2Common::INVENTORY::Inventory::d2lua_ov_6010, "np");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_AddCorpse", ::D2Common::INVENTORY::Inventory::d2lua_ov_6011, "vpnnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_RemoveCorpse", ::D2Common::INVENTORY::Inventory::d2lua_ov_6012, "npnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetCorpse", ::D2Common::INVENTORY::Inventory::d2lua_ov_6013, "pp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_FreeNotifications", ::D2Common::INVENTORY::Inventory::d2lua_ov_6014, "vp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetCorpseCount", ::D2Common::INVENTORY::Inventory::d2lua_ov_6015, "np");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetNextCorpse", ::D2Common::INVENTORY::Inventory::d2lua_ov_6016, "pp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.ROOMCORPSE_GetGUID", ::D2Common::INVENTORY::Inventory::d2lua_ov_6017, "np");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.CORPSE_GetMercClassId", ::D2Common::INVENTORY::Inventory::d2lua_ov_6018, "np");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.CORPSE_GetData", ::D2Common::INVENTORY::Inventory::d2lua_ov_6019, "np");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.ITEM_GetBodyComponents", ::D2Common::INVENTORY::Inventory::d2lua_ov_6020, "vwp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_InitializeItemTypeTable", ::D2Common::INVENTORY::Inventory::d2lua_ov_6021, "v");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetAlternateGfxIndex", ::D2Common::INVENTORY::Inventory::d2lua_ov_6022, "nnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_UpdateCompositeWeaponGfx", ::D2Common::INVENTORY::Inventory::d2lua_ov_6023, "vppww");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_SetEquippedItemAppearance", ::D2Common::INVENTORY::Inventory::d2lua_ov_6024, "vwppw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CalculateSwapActionCode", ::D2Common::INVENTORY::Inventory::d2lua_ov_6025, "nnn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CanDualWieldItems", ::D2Common::INVENTORY::Inventory::d2lua_ov_6026, "nwww");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetEquipSwapAction", ::D2Common::INVENTORY::Inventory::d2lua_ov_6027, "nwnwww");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetEquipActionForBodySlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_6028, "nwnwn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_GetNextItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_6029, "ww");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.GetCarriedItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_6030, "ww");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.ITEM_GetGUID", ::D2Common::INVENTORY::Inventory::d2lua_ov_6031, "nw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.ITEM_GetItemData_eD2InventoryGridType", ::D2Common::INVENTORY::Inventory::d2lua_ov_6032, "nw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_IsItemOwnedBy", ::D2Common::INVENTORY::Inventory::d2lua_ov_6033, "wpw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.FreeRecursiveInventorysWithChilds", ::D2Common::INVENTORY::Inventory::d2lua_ov_6034, "np");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.CopyInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_6035, "npw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_ReserveGridCells", ::D2Common::INVENTORY::Inventory::d2lua_ov_6036, "npww");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CanTradeItemsFit", ::D2Common::INVENTORY::Inventory::d2lua_ov_6037, "nwpw");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.INVENTORY_CanItemsBeTraded", ::D2Common::INVENTORY::Inventory::d2lua_ov_6038, "npwwp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.GetCurrentItemOnBodyLocation", ::D2Common::INVENTORY::Inventory::d2lua_ov_6039, "vwppn");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.SaveCharAppearance", ::D2Common::INVENTORY::Inventory::d2lua_ov_6040, "vwpp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.NullSub_Unref_00643610", ::D2Common::INVENTORY::Inventory::d2lua_ov_6041, "vp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.NullSub_Unref_006460c0", ::D2Common::INVENTORY::Inventory::d2lua_ov_6042, "vp");
+D2LUA_OV_CHECK("D2Common.INVENTORY.Inventory.NullSub_Unref_006460e0", ::D2Common::INVENTORY::Inventory::d2lua_ov_6043, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5926, "D2Common.INVENTORY.Inventory.NullSub_Unref_00611610", ::D2Common::INVENTORY::Inventory::d2lua_ov_5926, 6, "vp", "D2InventoryStrc"),
-    D2LUA_OV(5927, "D2Common.INVENTORY.Inventory.NullSub_Unref_00611640", ::D2Common::INVENTORY::Inventory::d2lua_ov_5927, 6, "vp", "D2InventoryStrc"),
-    D2LUA_OV(5928, "D2Common.INVENTORY.Inventory.INVENTORY_GetItemInventoryNode", ::D2Common::INVENTORY::Inventory::d2lua_ov_5928, 6, "pw", "D2ItemInventoryNodeStrc|D2UnitStrc"),
-    D2LUA_OV(5929, "D2Common.INVENTORY.Inventory.INVENTORY_UnlinkItemFromList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5929, 6, "vpw", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(5930, "D2Common.INVENTORY.Inventory.INVENTORY_IsGridRectEmpty", ::D2Common::INVENTORY::Inventory::d2lua_ov_5930, 6, "npnnnn", "D2InventoryGridInfoStrc"),
-    D2LUA_OV(5931, "D2Common.INVENTORY.Inventory.INVENTORY_FillGridRect", ::D2Common::INVENTORY::Inventory::d2lua_ov_5931, 6, "vpnnnnw", "D2InventoryGridInfoStrc|D2UnitStrc"),
-    D2LUA_OV(5932, "D2Common.INVENTORY.Inventory.INVENTORY_RemoveItemFromGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5932, 6, "vwpn", "D2UnitStrc|D2InventoryGridInfoStrc"),
-    D2LUA_OV(5933, "D2Common.INVENTORY.Inventory.Unreferenced_0063aad0", ::D2Common::INVENTORY::Inventory::d2lua_ov_5933, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(5934, "D2Common.INVENTORY.Inventory.INVENTORY_RemoveItemFromInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5934, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(5935, "D2Common.INVENTORY.Inventory.STRUCT_CreatePlayerInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5935, 6, "ppw", "D2InventoryStrc|D2PoolManagerStrc|D2UnitStrc"),
-    D2LUA_OV(5936, "D2Common.INVENTORY.Inventory.STRUCT_FreeInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5936, 6, "vp", "D2InventoryStrc"),
-    D2LUA_OV(5937, "D2Common.INVENTORY.Inventory.INVENTORY_CheckDoItemBelongToInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5937, 6, "npw", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(5938, "D2Common.INVENTORY.Inventory.INVENTORY_RemoveItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5938, 6, "wpw", "D2UnitStrc|D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(5939, "D2Common.INVENTORY.Inventory.ReinitializeInventoryGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5939, 6, "pnpp", "D2InventoryGridInfoStrc|D2InventorySizesStrc|D2InventoryStrc"),
-    D2LUA_OV(5940, "D2Common.INVENTORY.Inventory.INVENTORY_AppendItemToList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5940, 6, "vpw", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(5941, "D2Common.INVENTORY.Inventory.INVENTORY_InsertItemInPageList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5941, 6, "vpwp", "D2InventoryStrc|D2UnitStrc|D2InventoryGridInfoStrc"),
-    D2LUA_OV(5942, "D2Common.INVENTORY.Inventory.INVENTORY_PlaceItemInGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5942, 6, "npwnnnn", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(5943, "D2Common.INVENTORY.Inventory.PutItemInInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5943, 6, "npwn", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(5944, "D2Common.INVENTORY.Inventory.INVENTORY_GetFirstItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5944, 6, "wp", "D2UnitStrc|D2InventoryStrc"),
-    D2LUA_OV(5945, "D2Common.INVENTORY.Inventory.INVENTORY_GetLastItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5945, 6, "wp", "D2UnitStrc|D2InventoryStrc"),
-    D2LUA_OV(5946, "D2Common.INVENTORY.Inventory.INVENTORY_CheckItemFitsInGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5946, 6, "npnnnn", "D2InventoryGridInfoStrc"),
-    D2LUA_OV(5947, "D2Common.INVENTORY.Inventory.INVENTORY_CalcGridPlacementScore", ::D2Common::INVENTORY::Inventory::d2lua_ov_5947, 6, "npnnnn", "D2InventoryGridInfoStrc"),
-    D2LUA_OV(5948, "D2Common.INVENTORY.Inventory.INVENTORY_FindBestPlacementWithScore", ::D2Common::INVENTORY::Inventory::d2lua_ov_5948, 6, "npppnn", "D2InventoryGridInfoStrc|int|int"),
-    D2LUA_OV(5949, "D2Common.INVENTORY.Inventory.INVENTORY_FindFirstEmptySlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_5949, 6, "npppnn", "D2InventoryGridInfoStrc|int|int"),
-    D2LUA_OV(5950, "D2Common.INVENTORY.Inventory.INVENTORY_FindPlacementSlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_5950, 6, "nppppnn", "D2InventoryStrc|D2InventoryGridInfoStrc|int|int"),
-    D2LUA_OV(5951, "D2Common.INVENTORY.Inventory.INVENTORY_FindBestGridPosition", ::D2Common::INVENTORY::Inventory::d2lua_ov_5951, 6, "npppnn", "D2InventoryGridInfoStrc|int|int"),
-    D2LUA_OV(5952, "D2Common.INVENTORY.Inventory.INVENTORY_FindBestGridPositionNonPlayer", ::D2Common::INVENTORY::Inventory::d2lua_ov_5952, 6, "npppnn", "D2InventoryGridInfoStrc|int|int"),
-    D2LUA_OV(5953, "D2Common.INVENTORY.Inventory.INVENTORY_FindGridPositionByOwner", ::D2Common::INVENTORY::Inventory::d2lua_ov_5953, 6, "nppppnn", "D2InventoryStrc|D2InventoryGridInfoStrc|int|int"),
-    D2LUA_OV(5954, "D2Common.INVENTORY.Inventory.INVENTORY_FindGridPositionByOwner2", ::D2Common::INVENTORY::Inventory::d2lua_ov_5954, 6, "nppppnn", "D2InventoryStrc|D2InventoryGridInfoStrc|int|int"),
-    D2LUA_OV(5955, "D2Common.INVENTORY.Inventory.INVENTORY_FindGridPositionByOwner3", ::D2Common::INVENTORY::Inventory::d2lua_ov_5955, 6, "nppppnn", "D2InventoryStrc|D2InventoryGridInfoStrc|int|int"),
-    D2LUA_OV(5956, "D2Common.INVENTORY.Inventory.INVENTORY_FindItemGridPosition", ::D2Common::INVENTORY::Inventory::d2lua_ov_5956, 6, "npwnppn", "D2InventoryStrc|D2UnitStrc|int|int"),
-    D2LUA_OV(5957, "D2Common.INVENTORY.Inventory.INVENTORY_AutoPlaceItemInGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5957, 6, "npwnnnpn", "D2InventoryStrc|D2UnitStrc|char"),
-    D2LUA_OV(5958, "D2Common.INVENTORY.Inventory.INVENTORY_CheckGridCollisions", ::D2Common::INVENTORY::Inventory::d2lua_ov_5958, 6, "npwnnnppn", "D2InventoryStrc|D2UnitStrc|D2UnitStrc|int"),
-    D2LUA_OV(5959, "D2Common.INVENTORY.Inventory.INVENTORY_CheckGridOccupancy", ::D2Common::INVENTORY::Inventory::d2lua_ov_5959, 6, "npwnnnpnn", "D2InventoryStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(5960, "D2Common.INVENTORY.Inventory.Unreferenced_0063bcb0", ::D2Common::INVENTORY::Inventory::d2lua_ov_5960, 6, "nnnnn", ""),
-    D2LUA_OV(5961, "D2Common.INVENTORY.Inventory.INVENTORY_PlaceItemAtCoords", ::D2Common::INVENTORY::Inventory::d2lua_ov_5961, 6, "npwnnnnn", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(5962, "D2Common.INVENTORY.Inventory.UnusedDebug", ::D2Common::INVENTORY::Inventory::d2lua_ov_5962, 6, "vpnpnnnnn", "char|D2InventoryStrc"),
-    D2LUA_OV(5963, "D2Common.INVENTORY.Inventory.NullSub", ::D2Common::INVENTORY::Inventory::d2lua_ov_5963, 6, "vp", "D2InventoryStrc"),
-    D2LUA_OV(5964, "D2Common.INVENTORY.Inventory.GetUnitAndXAndY", ::D2Common::INVENTORY::Inventory::d2lua_ov_5964, 6, "wpnnppnn", "D2UnitStrc|D2InventoryStrc|int|int"),
-    D2LUA_OV(5965, "D2Common.INVENTORY.Inventory.INVENTORY_GetItemAtBodyLoc", ::D2Common::INVENTORY::Inventory::d2lua_ov_5965, 6, "npwn", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(5966, "D2Common.INVENTORY.Inventory.INVENTORY_GetItemByGridOffset", ::D2Common::INVENTORY::Inventory::d2lua_ov_5966, 6, "wpn", "D2UnitStrc|D2InventoryStrc"),
-    D2LUA_OV(5967, "D2Common.INVENTORY.Inventory.NullSub_2Arg", ::D2Common::INVENTORY::Inventory::d2lua_ov_5967, 6, "vpn", "D2InventoryStrc"),
-    D2LUA_OV(5968, "D2Common.INVENTORY.Inventory.INVENTORY_HasEquippedWeaponClass", ::D2Common::INVENTORY::Inventory::d2lua_ov_5968, 6, "npn", "D2InventoryStrc"),
-    D2LUA_OV(5969, "D2Common.INVENTORY.Inventory.GetEquipedWeapon", ::D2Common::INVENTORY::Inventory::d2lua_ov_5969, 6, "wp", "D2UnitStrc|D2InventoryStrc"),
-    D2LUA_OV(5970, "D2Common.INVENTORY.Inventory.GetPrimaryWeapon", ::D2Common::INVENTORY::Inventory::d2lua_ov_5970, 6, "wp", "D2UnitStrc|D2InventoryStrc"),
-    D2LUA_OV(5971, "D2Common.INVENTORY.Inventory.INVENTORY_FindWornItemByType", ::D2Common::INVENTORY::Inventory::d2lua_ov_5971, 6, "wpn", "D2UnitStrc|D2InventoryStrc"),
-    D2LUA_OV(5972, "D2Common.INVENTORY.Inventory.INVENTORY_IsItemLocationValid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5972, 6, "npw", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(5973, "D2Common.INVENTORY.Inventory.INVENTORY_GetItemXPosition", ::D2Common::INVENTORY::Inventory::d2lua_ov_5973, 6, "npw", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(5974, "D2Common.INVENTORY.Inventory.INVENTORY_SetCursorItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5974, 6, "vpw", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(5975, "D2Common.INVENTORY.Inventory.INVENTORY_GetHandItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5975, 6, "wp", "D2UnitStrc|D2InventoryStrc"),
-    D2LUA_OV(5976, "D2Common.INVENTORY.Inventory.INVENTORY_FindBackpackItemForStack", ::D2Common::INVENTORY::Inventory::d2lua_ov_5976, 6, "wpww", "D2UnitStrc|D2InventoryStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(5977, "D2Common.INVENTORY.Inventory.INVENTORY_FindEquippedItemForStack", ::D2Common::INVENTORY::Inventory::d2lua_ov_5977, 6, "wpww", "D2UnitStrc|D2InventoryStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(5978, "D2Common.INVENTORY.Inventory.INVENTORY_FindMatchingScrollBook", ::D2Common::INVENTORY::Inventory::d2lua_ov_5978, 6, "wpww", "D2UnitStrc|D2InventoryStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(5979, "D2Common.INVENTORY.Inventory.INVENTORY_PlaceItemInBeltSlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_5979, 6, "nppn", "int|D2InventoryStrc"),
-    D2LUA_OV(5980, "D2Common.INVENTORY.Inventory.INVENTORY_CanPlaceItemInBelt", ::D2Common::INVENTORY::Inventory::d2lua_ov_5980, 6, "npwn", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(5981, "D2Common.INVENTORY.Inventory.INVENTORY_OnBeltChanged_NoOp", ::D2Common::INVENTORY::Inventory::d2lua_ov_5981, 6, "vpn", "D2InventoryStrc"),
-    D2LUA_OV(5982, "D2Common.INVENTORY.Inventory.INVENTORY_CanAutoBeltItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5982, 6, "npw", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(5983, "D2Common.INVENTORY.Inventory.INVENTORY_FindBeltSlotForPotion", ::D2Common::INVENTORY::Inventory::d2lua_ov_5983, 6, "npwp", "D2InventoryStrc|D2UnitStrc|int"),
-    D2LUA_OV(5984, "D2Common.INVENTORY.Inventory.INVENTORY_PlacePotionInBelt", ::D2Common::INVENTORY::Inventory::d2lua_ov_5984, 6, "npw", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(5985, "D2Common.INVENTORY.Inventory.INVENTORY_GetItemInBeltSlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_5985, 6, "wpn", "D2UnitStrc|D2InventoryStrc"),
-    D2LUA_OV(5986, "D2Common.INVENTORY.Inventory.INVENTORY_CheckBeltSlotAndGetItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5986, 6, "npwnp", "D2InventoryStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(5987, "D2Common.INVENTORY.Inventory.INVENTORY_GetEquippedShield", ::D2Common::INVENTORY::Inventory::d2lua_ov_5987, 6, "npp", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(5988, "D2Common.INVENTORY.Inventory.INVENTORY_GetEquippedWeaponInfo", ::D2Common::INVENTORY::Inventory::d2lua_ov_5988, 6, "npppp", "D2InventoryStrc|D2UnitStrc|int32_t|BOOL"),
-    D2LUA_OV(5989, "D2Common.INVENTORY.Inventory.INVENTORY_CheckHasArmorEquipped", ::D2Common::INVENTORY::Inventory::d2lua_ov_5989, 6, "np", "D2InventoryStrc"),
-    D2LUA_OV(5990, "D2Common.INVENTORY.Inventory.INVENTORY_CanMoveEquippedToPage", ::D2Common::INVENTORY::Inventory::d2lua_ov_5990, 6, "npwnn", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(5991, "D2Common.INVENTORY.Inventory.INVENTORY_RemoveAllItems", ::D2Common::INVENTORY::Inventory::d2lua_ov_5991, 6, "vp", "D2InventoryStrc"),
-    D2LUA_OV(5992, "D2Common.INVENTORY.Inventory.GetUpdates", ::D2Common::INVENTORY::Inventory::d2lua_ov_5992, 6, "pp", "D2InventoryToBeUpdatedStrc|D2InventoryStrc"),
-    D2LUA_OV(5993, "D2Common.INVENTORY.Inventory.FreeUpdatesFromInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5993, 6, "vp", "D2InventoryStrc"),
-    D2LUA_OV(5994, "D2Common.INVENTORY.Inventory.SERVER_IsInToBeUpdatedList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5994, 6, "npn", "D2InventoryStrc"),
-    D2LUA_OV(5995, "D2Common.INVENTORY.Inventory.UpsertToUpdateList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5995, 6, "vpw", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(5996, "D2Common.INVENTORY.Inventory.GetNextUpdate", ::D2Common::INVENTORY::Inventory::d2lua_ov_5996, 6, "pp", "D2InventoryToBeUpdatedStrc|D2InventoryToBeUpdatedStrc"),
-    D2LUA_OV(5997, "D2Common.INVENTORY.Inventory.GetUpdatesUUid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5997, 6, "np", "D2InventoryToBeUpdatedStrc"),
-    D2LUA_OV(5998, "D2Common.INVENTORY.Inventory.ITEM_ItemsInItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5998, 6, "np", "D2InventoryStrc"),
-    D2LUA_OV(5999, "D2Common.INVENTORY.Inventory.INVENTORY_FindItemByType", ::D2Common::INVENTORY::Inventory::d2lua_ov_5999, 6, "wpnw", "D2UnitStrc|D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(6000, "D2Common.INVENTORY.Inventory.INVENTORY_GetEquippedItemByType", ::D2Common::INVENTORY::Inventory::d2lua_ov_6000, 6, "wpnw", "D2UnitStrc|D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(6001, "D2Common.INVENTORY.Inventory.INVENTORY_FindItemByCodeInMain", ::D2Common::INVENTORY::Inventory::d2lua_ov_6001, 6, "wpnw", "D2UnitStrc|D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(6002, "D2Common.INVENTORY.Inventory.INVENTORY_FindItemByCodeInStash", ::D2Common::INVENTORY::Inventory::d2lua_ov_6002, 6, "wpnw", "D2UnitStrc|D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(6003, "D2Common.INVENTORY.Inventory.INVENTORY_CountEquippedSetItems", ::D2Common::INVENTORY::Inventory::d2lua_ov_6003, 6, "npn", "D2InventoryStrc"),
-    D2LUA_OV(6004, "D2Common.INVENTORY.Inventory.INVENTORY_SetOrClearCursorItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_6004, 6, "vpwn", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(6005, "D2Common.INVENTORY.Inventory.INVENTORY_UpdatePrimaryWeapon", ::D2Common::INVENTORY::Inventory::d2lua_ov_6005, 6, "vpw", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(6006, "D2Common.INVENTORY.Inventory.INVENTORY_SwapPrimaryWeaponOnRemoval", ::D2Common::INVENTORY::Inventory::d2lua_ov_6006, 6, "vpw", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(6007, "D2Common.INVENTORY.Inventory.INVENTORY_GetWeaponHandedness", ::D2Common::INVENTORY::Inventory::d2lua_ov_6007, 6, "nwp", "D2UnitStrc|D2InventoryStrc"),
-    D2LUA_OV(6008, "D2Common.INVENTORY.Inventory.INVENTORY_SetOwnerGUID", ::D2Common::INVENTORY::Inventory::d2lua_ov_6008, 6, "vpn", "D2InventoryStrc"),
-    D2LUA_OV(6009, "D2Common.INVENTORY.Inventory.INVENTORY_GetOwnerGUID", ::D2Common::INVENTORY::Inventory::d2lua_ov_6009, 6, "np", "D2InventoryStrc"),
-    D2LUA_OV(6010, "D2Common.INVENTORY.Inventory.INVENTORY_AddCorpse", ::D2Common::INVENTORY::Inventory::d2lua_ov_6010, 6, "vpnnn", "D2InventoryStrc"),
-    D2LUA_OV(6011, "D2Common.INVENTORY.Inventory.INVENTORY_RemoveCorpse", ::D2Common::INVENTORY::Inventory::d2lua_ov_6011, 6, "npnn", "D2InventoryStrc"),
-    D2LUA_OV(6012, "D2Common.INVENTORY.Inventory.INVENTORY_GetCorpse", ::D2Common::INVENTORY::Inventory::d2lua_ov_6012, 6, "pp", "D2CorpseStrc|D2InventoryStrc"),
-    D2LUA_OV(6013, "D2Common.INVENTORY.Inventory.INVENTORY_FreeNotifications", ::D2Common::INVENTORY::Inventory::d2lua_ov_6013, 6, "vp", "D2InventoryStrc"),
-    D2LUA_OV(6014, "D2Common.INVENTORY.Inventory.INVENTORY_GetCorpseCount", ::D2Common::INVENTORY::Inventory::d2lua_ov_6014, 6, "np", "D2InventoryStrc"),
-    D2LUA_OV(6015, "D2Common.INVENTORY.Inventory.INVENTORY_GetNextCorpse", ::D2Common::INVENTORY::Inventory::d2lua_ov_6015, 6, "pp", "D2CorpseStrc|D2CorpseStrc"),
-    D2LUA_OV(6016, "D2Common.INVENTORY.Inventory.ROOMCORPSE_GetGUID", ::D2Common::INVENTORY::Inventory::d2lua_ov_6016, 6, "np", "D2CorpseStrc"),
-    D2LUA_OV(6017, "D2Common.INVENTORY.Inventory.CORPSE_GetMercClassId", ::D2Common::INVENTORY::Inventory::d2lua_ov_6017, 6, "np", "D2CorpseStrc"),
-    D2LUA_OV(6018, "D2Common.INVENTORY.Inventory.CORPSE_GetData", ::D2Common::INVENTORY::Inventory::d2lua_ov_6018, 6, "np", "D2CorpseStrc"),
-    D2LUA_OV(6019, "D2Common.INVENTORY.Inventory.ITEM_GetBodyComponents", ::D2Common::INVENTORY::Inventory::d2lua_ov_6019, 6, "vwp", "D2UnitStrc|D2ItemComponentsStrc"),
-    D2LUA_OV(6020, "D2Common.INVENTORY.Inventory.INVENTORY_InitializeItemTypeTable", ::D2Common::INVENTORY::Inventory::d2lua_ov_6020, 6, "v", ""),
-    D2LUA_OV(6021, "D2Common.INVENTORY.Inventory.INVENTORY_GetAlternateGfxIndex", ::D2Common::INVENTORY::Inventory::d2lua_ov_6021, 6, "nnn", ""),
-    D2LUA_OV(6022, "D2Common.INVENTORY.Inventory.INVENTORY_UpdateCompositeWeaponGfx", ::D2Common::INVENTORY::Inventory::d2lua_ov_6022, 6, "vppww", "char|char|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6023, "D2Common.INVENTORY.Inventory.INVENTORY_SetEquippedItemAppearance", ::D2Common::INVENTORY::Inventory::d2lua_ov_6023, 6, "vwppw", "D2UnitStrc|char|char|D2UnitStrc"),
-    D2LUA_OV(6024, "D2Common.INVENTORY.Inventory.INVENTORY_CalculateSwapActionCode", ::D2Common::INVENTORY::Inventory::d2lua_ov_6024, 6, "nnn", ""),
-    D2LUA_OV(6025, "D2Common.INVENTORY.Inventory.INVENTORY_CanDualWieldItems", ::D2Common::INVENTORY::Inventory::d2lua_ov_6025, 6, "nwww", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6026, "D2Common.INVENTORY.Inventory.INVENTORY_GetEquipSwapAction", ::D2Common::INVENTORY::Inventory::d2lua_ov_6026, 6, "nwnwww", "D2UnitStrc|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6027, "D2Common.INVENTORY.Inventory.INVENTORY_GetEquipActionForBodySlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_6027, 6, "nwnwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6028, "D2Common.INVENTORY.Inventory.INVENTORY_GetNextItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_6028, 6, "ww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6029, "D2Common.INVENTORY.Inventory.GetCarriedItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_6029, 6, "ww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6030, "D2Common.INVENTORY.Inventory.ITEM_GetGUID", ::D2Common::INVENTORY::Inventory::d2lua_ov_6030, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6031, "D2Common.INVENTORY.Inventory.ITEM_GetItemData_eD2InventoryGridType", ::D2Common::INVENTORY::Inventory::d2lua_ov_6031, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6032, "D2Common.INVENTORY.Inventory.INVENTORY_IsItemOwnedBy", ::D2Common::INVENTORY::Inventory::d2lua_ov_6032, 6, "wpw", "D2UnitStrc|D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(6033, "D2Common.INVENTORY.Inventory.FreeRecursiveInventorysWithChilds", ::D2Common::INVENTORY::Inventory::d2lua_ov_6033, 6, "np", "D2InventoryStrc"),
-    D2LUA_OV(6034, "D2Common.INVENTORY.Inventory.CopyInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_6034, 6, "npw", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(6035, "D2Common.INVENTORY.Inventory.INVENTORY_ReserveGridCells", ::D2Common::INVENTORY::Inventory::d2lua_ov_6035, 6, "npww", "D2InventoryStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6036, "D2Common.INVENTORY.Inventory.INVENTORY_CanTradeItemsFit", ::D2Common::INVENTORY::Inventory::d2lua_ov_6036, 6, "nwpw", "D2UnitStrc|D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(6037, "D2Common.INVENTORY.Inventory.INVENTORY_CanItemsBeTraded", ::D2Common::INVENTORY::Inventory::d2lua_ov_6037, 6, "npwwp", "D2PoolManagerStrc|D2UnitStrc|D2UnitStrc|BOOL"),
-    D2LUA_OV(6038, "D2Common.INVENTORY.Inventory.GetCurrentItemOnBodyLocation", ::D2Common::INVENTORY::Inventory::d2lua_ov_6038, 6, "vwppn", "D2UnitStrc|D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(6039, "D2Common.INVENTORY.Inventory.SaveCharAppearance", ::D2Common::INVENTORY::Inventory::d2lua_ov_6039, 6, "vwpp", "D2UnitStrc|char|char"),
-    D2LUA_OV(6040, "D2Common.INVENTORY.Inventory.NullSub_Unref_00643610", ::D2Common::INVENTORY::Inventory::d2lua_ov_6040, 6, "vp", "D2InventoryStrc"),
-    D2LUA_OV(6041, "D2Common.INVENTORY.Inventory.NullSub_Unref_006460c0", ::D2Common::INVENTORY::Inventory::d2lua_ov_6041, 6, "vp", "D2InventoryStrc"),
-    D2LUA_OV(6042, "D2Common.INVENTORY.Inventory.NullSub_Unref_006460e0", ::D2Common::INVENTORY::Inventory::d2lua_ov_6042, 6, "vp", "D2InventoryStrc"),
+    D2LUA_OV(5927, "D2Common.INVENTORY.Inventory.NullSub_Unref_00611610", ::D2Common::INVENTORY::Inventory::d2lua_ov_5927, 6, "vp", "D2InventoryStrc"),
+    D2LUA_OV(5928, "D2Common.INVENTORY.Inventory.NullSub_Unref_00611640", ::D2Common::INVENTORY::Inventory::d2lua_ov_5928, 6, "vp", "D2InventoryStrc"),
+    D2LUA_OV(5929, "D2Common.INVENTORY.Inventory.INVENTORY_GetItemInventoryNode", ::D2Common::INVENTORY::Inventory::d2lua_ov_5929, 6, "pw", "D2ItemInventoryNodeStrc|D2UnitStrc"),
+    D2LUA_OV(5930, "D2Common.INVENTORY.Inventory.INVENTORY_UnlinkItemFromList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5930, 6, "vpw", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(5931, "D2Common.INVENTORY.Inventory.INVENTORY_IsGridRectEmpty", ::D2Common::INVENTORY::Inventory::d2lua_ov_5931, 6, "npnnnn", "D2InventoryGridInfoStrc"),
+    D2LUA_OV(5932, "D2Common.INVENTORY.Inventory.INVENTORY_FillGridRect", ::D2Common::INVENTORY::Inventory::d2lua_ov_5932, 6, "vpnnnnw", "D2InventoryGridInfoStrc|D2UnitStrc"),
+    D2LUA_OV(5933, "D2Common.INVENTORY.Inventory.INVENTORY_RemoveItemFromGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5933, 6, "vwpn", "D2UnitStrc|D2InventoryGridInfoStrc"),
+    D2LUA_OV(5934, "D2Common.INVENTORY.Inventory.Unreferenced_0063aad0", ::D2Common::INVENTORY::Inventory::d2lua_ov_5934, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(5935, "D2Common.INVENTORY.Inventory.INVENTORY_RemoveItemFromInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5935, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(5936, "D2Common.INVENTORY.Inventory.STRUCT_CreatePlayerInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5936, 6, "ppw", "D2InventoryStrc|D2PoolManagerStrc|D2UnitStrc"),
+    D2LUA_OV(5937, "D2Common.INVENTORY.Inventory.STRUCT_FreeInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5937, 6, "vp", "D2InventoryStrc"),
+    D2LUA_OV(5938, "D2Common.INVENTORY.Inventory.INVENTORY_CheckDoItemBelongToInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5938, 6, "npw", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(5939, "D2Common.INVENTORY.Inventory.INVENTORY_RemoveItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5939, 6, "wpw", "D2UnitStrc|D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(5940, "D2Common.INVENTORY.Inventory.ReinitializeInventoryGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5940, 6, "pnpp", "D2InventoryGridInfoStrc|D2InventorySizesStrc|D2InventoryStrc"),
+    D2LUA_OV(5941, "D2Common.INVENTORY.Inventory.INVENTORY_AppendItemToList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5941, 6, "vpw", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(5942, "D2Common.INVENTORY.Inventory.INVENTORY_InsertItemInPageList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5942, 6, "vpwp", "D2InventoryStrc|D2UnitStrc|D2InventoryGridInfoStrc"),
+    D2LUA_OV(5943, "D2Common.INVENTORY.Inventory.INVENTORY_PlaceItemInGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5943, 6, "npwnnnn", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(5944, "D2Common.INVENTORY.Inventory.PutItemInInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5944, 6, "npwn", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(5945, "D2Common.INVENTORY.Inventory.INVENTORY_GetFirstItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5945, 6, "wp", "D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(5946, "D2Common.INVENTORY.Inventory.INVENTORY_GetLastItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5946, 6, "wp", "D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(5947, "D2Common.INVENTORY.Inventory.INVENTORY_CheckItemFitsInGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5947, 6, "npnnnn", "D2InventoryGridInfoStrc"),
+    D2LUA_OV(5948, "D2Common.INVENTORY.Inventory.INVENTORY_CalcGridPlacementScore", ::D2Common::INVENTORY::Inventory::d2lua_ov_5948, 6, "npnnnn", "D2InventoryGridInfoStrc"),
+    D2LUA_OV(5949, "D2Common.INVENTORY.Inventory.INVENTORY_FindBestPlacementWithScore", ::D2Common::INVENTORY::Inventory::d2lua_ov_5949, 6, "npppnn", "D2InventoryGridInfoStrc|int|int"),
+    D2LUA_OV(5950, "D2Common.INVENTORY.Inventory.INVENTORY_FindFirstEmptySlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_5950, 6, "npppnn", "D2InventoryGridInfoStrc|int|int"),
+    D2LUA_OV(5951, "D2Common.INVENTORY.Inventory.INVENTORY_FindPlacementSlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_5951, 6, "nppppnn", "D2InventoryStrc|D2InventoryGridInfoStrc|int|int"),
+    D2LUA_OV(5952, "D2Common.INVENTORY.Inventory.INVENTORY_FindBestGridPosition", ::D2Common::INVENTORY::Inventory::d2lua_ov_5952, 6, "npppnn", "D2InventoryGridInfoStrc|int|int"),
+    D2LUA_OV(5953, "D2Common.INVENTORY.Inventory.INVENTORY_FindBestGridPositionNonPlayer", ::D2Common::INVENTORY::Inventory::d2lua_ov_5953, 6, "npppnn", "D2InventoryGridInfoStrc|int|int"),
+    D2LUA_OV(5954, "D2Common.INVENTORY.Inventory.INVENTORY_FindGridPositionByOwner", ::D2Common::INVENTORY::Inventory::d2lua_ov_5954, 6, "nppppnn", "D2InventoryStrc|D2InventoryGridInfoStrc|int|int"),
+    D2LUA_OV(5955, "D2Common.INVENTORY.Inventory.INVENTORY_FindGridPositionByOwner2", ::D2Common::INVENTORY::Inventory::d2lua_ov_5955, 6, "nppppnn", "D2InventoryStrc|D2InventoryGridInfoStrc|int|int"),
+    D2LUA_OV(5956, "D2Common.INVENTORY.Inventory.INVENTORY_FindGridPositionByOwner3", ::D2Common::INVENTORY::Inventory::d2lua_ov_5956, 6, "nppppnn", "D2InventoryStrc|D2InventoryGridInfoStrc|int|int"),
+    D2LUA_OV(5957, "D2Common.INVENTORY.Inventory.INVENTORY_FindItemGridPosition", ::D2Common::INVENTORY::Inventory::d2lua_ov_5957, 6, "npwnppn", "D2InventoryStrc|D2UnitStrc|int|int"),
+    D2LUA_OV(5958, "D2Common.INVENTORY.Inventory.INVENTORY_AutoPlaceItemInGrid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5958, 6, "npwnnnpn", "D2InventoryStrc|D2UnitStrc|char"),
+    D2LUA_OV(5959, "D2Common.INVENTORY.Inventory.INVENTORY_CheckGridCollisions", ::D2Common::INVENTORY::Inventory::d2lua_ov_5959, 6, "npwnnnppn", "D2InventoryStrc|D2UnitStrc|D2UnitStrc|int"),
+    D2LUA_OV(5960, "D2Common.INVENTORY.Inventory.INVENTORY_CheckGridOccupancy", ::D2Common::INVENTORY::Inventory::d2lua_ov_5960, 6, "npwnnnpnn", "D2InventoryStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(5961, "D2Common.INVENTORY.Inventory.Unreferenced_0063bcb0", ::D2Common::INVENTORY::Inventory::d2lua_ov_5961, 6, "nnnnn", ""),
+    D2LUA_OV(5962, "D2Common.INVENTORY.Inventory.INVENTORY_PlaceItemAtCoords", ::D2Common::INVENTORY::Inventory::d2lua_ov_5962, 6, "npwnnnnn", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(5963, "D2Common.INVENTORY.Inventory.UnusedDebug", ::D2Common::INVENTORY::Inventory::d2lua_ov_5963, 6, "vpnpnnnnn", "char|D2InventoryStrc"),
+    D2LUA_OV(5964, "D2Common.INVENTORY.Inventory.NullSub", ::D2Common::INVENTORY::Inventory::d2lua_ov_5964, 6, "vp", "D2InventoryStrc"),
+    D2LUA_OV(5965, "D2Common.INVENTORY.Inventory.GetUnitAndXAndY", ::D2Common::INVENTORY::Inventory::d2lua_ov_5965, 6, "wpnnppnn", "D2UnitStrc|D2InventoryStrc|int|int"),
+    D2LUA_OV(5966, "D2Common.INVENTORY.Inventory.INVENTORY_GetItemAtBodyLoc", ::D2Common::INVENTORY::Inventory::d2lua_ov_5966, 6, "npwn", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(5967, "D2Common.INVENTORY.Inventory.INVENTORY_GetItemByGridOffset", ::D2Common::INVENTORY::Inventory::d2lua_ov_5967, 6, "wpn", "D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(5968, "D2Common.INVENTORY.Inventory.NullSub_2Arg", ::D2Common::INVENTORY::Inventory::d2lua_ov_5968, 6, "vpn", "D2InventoryStrc"),
+    D2LUA_OV(5969, "D2Common.INVENTORY.Inventory.INVENTORY_HasEquippedWeaponClass", ::D2Common::INVENTORY::Inventory::d2lua_ov_5969, 6, "npn", "D2InventoryStrc"),
+    D2LUA_OV(5970, "D2Common.INVENTORY.Inventory.GetEquipedWeapon", ::D2Common::INVENTORY::Inventory::d2lua_ov_5970, 6, "wp", "D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(5971, "D2Common.INVENTORY.Inventory.GetPrimaryWeapon", ::D2Common::INVENTORY::Inventory::d2lua_ov_5971, 6, "wp", "D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(5972, "D2Common.INVENTORY.Inventory.INVENTORY_FindWornItemByType", ::D2Common::INVENTORY::Inventory::d2lua_ov_5972, 6, "wpn", "D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(5973, "D2Common.INVENTORY.Inventory.INVENTORY_IsItemLocationValid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5973, 6, "npw", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(5974, "D2Common.INVENTORY.Inventory.INVENTORY_GetItemXPosition", ::D2Common::INVENTORY::Inventory::d2lua_ov_5974, 6, "npw", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(5975, "D2Common.INVENTORY.Inventory.INVENTORY_SetCursorItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5975, 6, "vpw", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(5976, "D2Common.INVENTORY.Inventory.INVENTORY_GetHandItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5976, 6, "wp", "D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(5977, "D2Common.INVENTORY.Inventory.INVENTORY_FindBackpackItemForStack", ::D2Common::INVENTORY::Inventory::d2lua_ov_5977, 6, "wpww", "D2UnitStrc|D2InventoryStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(5978, "D2Common.INVENTORY.Inventory.INVENTORY_FindEquippedItemForStack", ::D2Common::INVENTORY::Inventory::d2lua_ov_5978, 6, "wpww", "D2UnitStrc|D2InventoryStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(5979, "D2Common.INVENTORY.Inventory.INVENTORY_FindMatchingScrollBook", ::D2Common::INVENTORY::Inventory::d2lua_ov_5979, 6, "wpww", "D2UnitStrc|D2InventoryStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(5980, "D2Common.INVENTORY.Inventory.INVENTORY_PlaceItemInBeltSlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_5980, 6, "nppn", "int|D2InventoryStrc"),
+    D2LUA_OV(5981, "D2Common.INVENTORY.Inventory.INVENTORY_CanPlaceItemInBelt", ::D2Common::INVENTORY::Inventory::d2lua_ov_5981, 6, "npwn", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(5982, "D2Common.INVENTORY.Inventory.INVENTORY_OnBeltChanged_NoOp", ::D2Common::INVENTORY::Inventory::d2lua_ov_5982, 6, "vpn", "D2InventoryStrc"),
+    D2LUA_OV(5983, "D2Common.INVENTORY.Inventory.INVENTORY_CanAutoBeltItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5983, 6, "npw", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(5984, "D2Common.INVENTORY.Inventory.INVENTORY_FindBeltSlotForPotion", ::D2Common::INVENTORY::Inventory::d2lua_ov_5984, 6, "npwp", "D2InventoryStrc|D2UnitStrc|int"),
+    D2LUA_OV(5985, "D2Common.INVENTORY.Inventory.INVENTORY_PlacePotionInBelt", ::D2Common::INVENTORY::Inventory::d2lua_ov_5985, 6, "npw", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(5986, "D2Common.INVENTORY.Inventory.INVENTORY_GetItemInBeltSlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_5986, 6, "wpn", "D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(5987, "D2Common.INVENTORY.Inventory.INVENTORY_CheckBeltSlotAndGetItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5987, 6, "npwnp", "D2InventoryStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(5988, "D2Common.INVENTORY.Inventory.INVENTORY_GetEquippedShield", ::D2Common::INVENTORY::Inventory::d2lua_ov_5988, 6, "npp", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(5989, "D2Common.INVENTORY.Inventory.INVENTORY_GetEquippedWeaponInfo", ::D2Common::INVENTORY::Inventory::d2lua_ov_5989, 6, "npppp", "D2InventoryStrc|D2UnitStrc|int32_t|BOOL"),
+    D2LUA_OV(5990, "D2Common.INVENTORY.Inventory.INVENTORY_CheckHasArmorEquipped", ::D2Common::INVENTORY::Inventory::d2lua_ov_5990, 6, "np", "D2InventoryStrc"),
+    D2LUA_OV(5991, "D2Common.INVENTORY.Inventory.INVENTORY_CanMoveEquippedToPage", ::D2Common::INVENTORY::Inventory::d2lua_ov_5991, 6, "npwnn", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(5992, "D2Common.INVENTORY.Inventory.INVENTORY_RemoveAllItems", ::D2Common::INVENTORY::Inventory::d2lua_ov_5992, 6, "vp", "D2InventoryStrc"),
+    D2LUA_OV(5993, "D2Common.INVENTORY.Inventory.GetUpdates", ::D2Common::INVENTORY::Inventory::d2lua_ov_5993, 6, "pp", "D2InventoryToBeUpdatedStrc|D2InventoryStrc"),
+    D2LUA_OV(5994, "D2Common.INVENTORY.Inventory.FreeUpdatesFromInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_5994, 6, "vp", "D2InventoryStrc"),
+    D2LUA_OV(5995, "D2Common.INVENTORY.Inventory.SERVER_IsInToBeUpdatedList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5995, 6, "npn", "D2InventoryStrc"),
+    D2LUA_OV(5996, "D2Common.INVENTORY.Inventory.UpsertToUpdateList", ::D2Common::INVENTORY::Inventory::d2lua_ov_5996, 6, "vpw", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(5997, "D2Common.INVENTORY.Inventory.GetNextUpdate", ::D2Common::INVENTORY::Inventory::d2lua_ov_5997, 6, "pp", "D2InventoryToBeUpdatedStrc|D2InventoryToBeUpdatedStrc"),
+    D2LUA_OV(5998, "D2Common.INVENTORY.Inventory.GetUpdatesUUid", ::D2Common::INVENTORY::Inventory::d2lua_ov_5998, 6, "np", "D2InventoryToBeUpdatedStrc"),
+    D2LUA_OV(5999, "D2Common.INVENTORY.Inventory.ITEM_ItemsInItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_5999, 6, "np", "D2InventoryStrc"),
+    D2LUA_OV(6000, "D2Common.INVENTORY.Inventory.INVENTORY_FindItemByType", ::D2Common::INVENTORY::Inventory::d2lua_ov_6000, 6, "wpnw", "D2UnitStrc|D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(6001, "D2Common.INVENTORY.Inventory.INVENTORY_GetEquippedItemByType", ::D2Common::INVENTORY::Inventory::d2lua_ov_6001, 6, "wpnw", "D2UnitStrc|D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(6002, "D2Common.INVENTORY.Inventory.INVENTORY_FindItemByCodeInMain", ::D2Common::INVENTORY::Inventory::d2lua_ov_6002, 6, "wpnw", "D2UnitStrc|D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(6003, "D2Common.INVENTORY.Inventory.INVENTORY_FindItemByCodeInStash", ::D2Common::INVENTORY::Inventory::d2lua_ov_6003, 6, "wpnw", "D2UnitStrc|D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(6004, "D2Common.INVENTORY.Inventory.INVENTORY_CountEquippedSetItems", ::D2Common::INVENTORY::Inventory::d2lua_ov_6004, 6, "npn", "D2InventoryStrc"),
+    D2LUA_OV(6005, "D2Common.INVENTORY.Inventory.INVENTORY_SetOrClearCursorItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_6005, 6, "vpwn", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(6006, "D2Common.INVENTORY.Inventory.INVENTORY_UpdatePrimaryWeapon", ::D2Common::INVENTORY::Inventory::d2lua_ov_6006, 6, "vpw", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(6007, "D2Common.INVENTORY.Inventory.INVENTORY_SwapPrimaryWeaponOnRemoval", ::D2Common::INVENTORY::Inventory::d2lua_ov_6007, 6, "vpw", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(6008, "D2Common.INVENTORY.Inventory.INVENTORY_GetWeaponHandedness", ::D2Common::INVENTORY::Inventory::d2lua_ov_6008, 6, "nwp", "D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(6009, "D2Common.INVENTORY.Inventory.INVENTORY_SetOwnerGUID", ::D2Common::INVENTORY::Inventory::d2lua_ov_6009, 6, "vpn", "D2InventoryStrc"),
+    D2LUA_OV(6010, "D2Common.INVENTORY.Inventory.INVENTORY_GetOwnerGUID", ::D2Common::INVENTORY::Inventory::d2lua_ov_6010, 6, "np", "D2InventoryStrc"),
+    D2LUA_OV(6011, "D2Common.INVENTORY.Inventory.INVENTORY_AddCorpse", ::D2Common::INVENTORY::Inventory::d2lua_ov_6011, 6, "vpnnn", "D2InventoryStrc"),
+    D2LUA_OV(6012, "D2Common.INVENTORY.Inventory.INVENTORY_RemoveCorpse", ::D2Common::INVENTORY::Inventory::d2lua_ov_6012, 6, "npnn", "D2InventoryStrc"),
+    D2LUA_OV(6013, "D2Common.INVENTORY.Inventory.INVENTORY_GetCorpse", ::D2Common::INVENTORY::Inventory::d2lua_ov_6013, 6, "pp", "D2CorpseStrc|D2InventoryStrc"),
+    D2LUA_OV(6014, "D2Common.INVENTORY.Inventory.INVENTORY_FreeNotifications", ::D2Common::INVENTORY::Inventory::d2lua_ov_6014, 6, "vp", "D2InventoryStrc"),
+    D2LUA_OV(6015, "D2Common.INVENTORY.Inventory.INVENTORY_GetCorpseCount", ::D2Common::INVENTORY::Inventory::d2lua_ov_6015, 6, "np", "D2InventoryStrc"),
+    D2LUA_OV(6016, "D2Common.INVENTORY.Inventory.INVENTORY_GetNextCorpse", ::D2Common::INVENTORY::Inventory::d2lua_ov_6016, 6, "pp", "D2CorpseStrc|D2CorpseStrc"),
+    D2LUA_OV(6017, "D2Common.INVENTORY.Inventory.ROOMCORPSE_GetGUID", ::D2Common::INVENTORY::Inventory::d2lua_ov_6017, 6, "np", "D2CorpseStrc"),
+    D2LUA_OV(6018, "D2Common.INVENTORY.Inventory.CORPSE_GetMercClassId", ::D2Common::INVENTORY::Inventory::d2lua_ov_6018, 6, "np", "D2CorpseStrc"),
+    D2LUA_OV(6019, "D2Common.INVENTORY.Inventory.CORPSE_GetData", ::D2Common::INVENTORY::Inventory::d2lua_ov_6019, 6, "np", "D2CorpseStrc"),
+    D2LUA_OV(6020, "D2Common.INVENTORY.Inventory.ITEM_GetBodyComponents", ::D2Common::INVENTORY::Inventory::d2lua_ov_6020, 6, "vwp", "D2UnitStrc|D2ItemComponentsStrc"),
+    D2LUA_OV(6021, "D2Common.INVENTORY.Inventory.INVENTORY_InitializeItemTypeTable", ::D2Common::INVENTORY::Inventory::d2lua_ov_6021, 6, "v", ""),
+    D2LUA_OV(6022, "D2Common.INVENTORY.Inventory.INVENTORY_GetAlternateGfxIndex", ::D2Common::INVENTORY::Inventory::d2lua_ov_6022, 6, "nnn", ""),
+    D2LUA_OV(6023, "D2Common.INVENTORY.Inventory.INVENTORY_UpdateCompositeWeaponGfx", ::D2Common::INVENTORY::Inventory::d2lua_ov_6023, 6, "vppww", "char|char|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6024, "D2Common.INVENTORY.Inventory.INVENTORY_SetEquippedItemAppearance", ::D2Common::INVENTORY::Inventory::d2lua_ov_6024, 6, "vwppw", "D2UnitStrc|char|char|D2UnitStrc"),
+    D2LUA_OV(6025, "D2Common.INVENTORY.Inventory.INVENTORY_CalculateSwapActionCode", ::D2Common::INVENTORY::Inventory::d2lua_ov_6025, 6, "nnn", ""),
+    D2LUA_OV(6026, "D2Common.INVENTORY.Inventory.INVENTORY_CanDualWieldItems", ::D2Common::INVENTORY::Inventory::d2lua_ov_6026, 6, "nwww", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6027, "D2Common.INVENTORY.Inventory.INVENTORY_GetEquipSwapAction", ::D2Common::INVENTORY::Inventory::d2lua_ov_6027, 6, "nwnwww", "D2UnitStrc|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6028, "D2Common.INVENTORY.Inventory.INVENTORY_GetEquipActionForBodySlot", ::D2Common::INVENTORY::Inventory::d2lua_ov_6028, 6, "nwnwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6029, "D2Common.INVENTORY.Inventory.INVENTORY_GetNextItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_6029, 6, "ww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6030, "D2Common.INVENTORY.Inventory.GetCarriedItem", ::D2Common::INVENTORY::Inventory::d2lua_ov_6030, 6, "ww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6031, "D2Common.INVENTORY.Inventory.ITEM_GetGUID", ::D2Common::INVENTORY::Inventory::d2lua_ov_6031, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6032, "D2Common.INVENTORY.Inventory.ITEM_GetItemData_eD2InventoryGridType", ::D2Common::INVENTORY::Inventory::d2lua_ov_6032, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6033, "D2Common.INVENTORY.Inventory.INVENTORY_IsItemOwnedBy", ::D2Common::INVENTORY::Inventory::d2lua_ov_6033, 6, "wpw", "D2UnitStrc|D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(6034, "D2Common.INVENTORY.Inventory.FreeRecursiveInventorysWithChilds", ::D2Common::INVENTORY::Inventory::d2lua_ov_6034, 6, "np", "D2InventoryStrc"),
+    D2LUA_OV(6035, "D2Common.INVENTORY.Inventory.CopyInventory", ::D2Common::INVENTORY::Inventory::d2lua_ov_6035, 6, "npw", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(6036, "D2Common.INVENTORY.Inventory.INVENTORY_ReserveGridCells", ::D2Common::INVENTORY::Inventory::d2lua_ov_6036, 6, "npww", "D2InventoryStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6037, "D2Common.INVENTORY.Inventory.INVENTORY_CanTradeItemsFit", ::D2Common::INVENTORY::Inventory::d2lua_ov_6037, 6, "nwpw", "D2UnitStrc|D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(6038, "D2Common.INVENTORY.Inventory.INVENTORY_CanItemsBeTraded", ::D2Common::INVENTORY::Inventory::d2lua_ov_6038, 6, "npwwp", "D2PoolManagerStrc|D2UnitStrc|D2UnitStrc|BOOL"),
+    D2LUA_OV(6039, "D2Common.INVENTORY.Inventory.GetCurrentItemOnBodyLocation", ::D2Common::INVENTORY::Inventory::d2lua_ov_6039, 6, "vwppn", "D2UnitStrc|D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(6040, "D2Common.INVENTORY.Inventory.SaveCharAppearance", ::D2Common::INVENTORY::Inventory::d2lua_ov_6040, 6, "vwpp", "D2UnitStrc|char|char"),
+    D2LUA_OV(6041, "D2Common.INVENTORY.Inventory.NullSub_Unref_00643610", ::D2Common::INVENTORY::Inventory::d2lua_ov_6041, 6, "vp", "D2InventoryStrc"),
+    D2LUA_OV(6042, "D2Common.INVENTORY.Inventory.NullSub_Unref_006460c0", ::D2Common::INVENTORY::Inventory::d2lua_ov_6042, 6, "vp", "D2InventoryStrc"),
+    D2LUA_OV(6043, "D2Common.INVENTORY.Inventory.NullSub_Unref_006460e0", ::D2Common::INVENTORY::Inventory::d2lua_ov_6043, 6, "vp", "D2InventoryStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Inventory_Inventory = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
