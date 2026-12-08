@@ -1097,6 +1097,7 @@ export interface NS_D2Client<T extends Tier> {
     readonly "Unreferenced_0047aa00": EngineFunction<(this: void) => number>;
     readonly "Unreferenced_0047aa40": EngineFunction<(this: void, pChar: P<T, "uint16_t"> | undefined) => number>;
     readonly "Unreferenced_004b92d0": EngineFunction<(this: void, param_1: number) => number>;
+    readonly "Unreferenced_004c0d00": EngineFunction<(this: void) => void>;
     readonly "WARDEN_DecryptBuffer": EngineFunction<(this: void, ppModule: P<T, "D2WardenModuleStrc"> | undefined, nOrdinal: number) => P<T, "pfnWardenCreateInterface"> | undefined>;
     readonly "WARDEN_DecryptModule": EngineFunction<(this: void, pModule: P<T, "D2WardenModuleStrc"> | undefined, pHeader: P<T, "uint32_t"> | undefined, nOutputSize: number) => number>;
     readonly "WARDEN_RC4Init": EngineFunction<(this: void, pRc4State: P<T, "D2RC4StateStrc"> | undefined, pKey: P<T, "uint8_t"> | undefined, nKeyLength: number) => void>;

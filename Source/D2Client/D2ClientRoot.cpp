@@ -108,6 +108,15 @@ void TriggerEndGameCongratsExit() {
     D2CLIENT_ExitVar3 = 1;
 }
 
+// Sends the leave-game packet and raises the three exit flags: the four calls the trade
+// throttle and packet 0x17 paths below, and npcmenu, write out in place.
+void Unreferenced_004c0d00() {
+    GAME::Msg::NET_D2GS_CLIENT_Send_0x69();
+    ClientModeInGame::D2CLIENT_SetExitVar1(0);
+    GAME::Game::D2CLIENT_SetExitVar2(1);
+    GAME::Game::D2CLIENT_SetExitVar3ToTrue();
+}
+
 // SelectProc=1 handler: target must be a selectable corpse (type 2). Thunk that pushes pTargetUnit and calls SKILLS_IsSelectableCorpse2. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe88e
 int __fastcall SKILL_SelectProc_IsSelectableCorpse2(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
