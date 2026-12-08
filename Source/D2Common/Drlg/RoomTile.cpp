@@ -649,22 +649,24 @@ static D2DrlgTileDataStrc * __stdcall DRLGROOMTILE_AddTileData(D2PoolManagerStrc
       }
     }
 
-    uint32_t nIsFloorLink;
-    nIsFloorLink = (uint32_t)!nTileType;
-    for (pTileLink = pRoomEx->pRoomTiles->pMapLinks; pTileLink; pTileLink = pTileLink->pNext) {
+    uint32_t nIsFloorLink = !nTileType;
+    pTileLink = pRoomEx->pRoomTiles->pMapLinks;
+    while (pTileLink) {
       if (*(int*)pTileLink) {
         if (nIsFloorLink) {
-          goto create_tile_in_link;
+          break;
         }
-      } else {
-        if (!nIsFloorLink) {
-          goto create_tile_in_link;
-        }
+      } else if (!nIsFloorLink) {
+        break;
       }
+
+      pTileLink = pTileLink->pNext;
     }
 
-    pTileLink = DRLGROOMTILE_AllocTileLink(pPoolManager, pRoomEx, nIsFloorLink);
-    create_tile_in_link:
+    if (!pTileLink) {
+      pTileLink = DRLGROOMTILE_AllocTileLink(pPoolManager, pRoomEx, nIsFloorLink);
+    }
+
     nTileLibEntry = DRLG_FindHTile(pRoomEx, nTileType, nGridInfo);
     if (!nTileType) {
       pTileData = DRLGROOMTILE_CreateFloorTileData(pRoomEx, &pTileLink->pTileData, nX, nY, nGridInfo, nTileLibEntry);
