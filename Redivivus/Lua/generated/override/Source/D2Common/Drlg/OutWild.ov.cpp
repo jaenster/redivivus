@@ -4,45 +4,45 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5636 = &DRLGOUTROOM_IsGridColumnEmpty; }
-namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5637 = &DRLGOUTROOM_GetPresetVariantFromGridCell; }
-namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5638 = &DRLGOUTROOM_PlaceRiverCrossingPreset; }
-namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5639 = &DRLGOUTROOM_SpawnVerticalBorderPresets; }
-namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5640 = &DRLGOUTROOM_MarkBorderJunctions; }
-namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5641 = &DRLGOUTROOM_SpawnCornerFillPreset; }
-namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5642 = &Unreferenced_006801f0; }
-namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5643 = &DRLGOUTROOM_FillBorderCornersAndPresets; }
-namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5644 = &SpawnTownTransitionsAndCaves; }
-namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5645 = &DRLGOUTROOM_SpawnRandomOutdoorDecorations; }
-namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5646 = &DRLGOUTROOM_SpawnAct1LevelPresets; }
-namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5647 = &InitAct1OutdoorLevel; }
+namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5637 = &DRLGOUTROOM_IsGridColumnEmpty; }
+namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5638 = &DRLGOUTROOM_GetPresetVariantFromGridCell; }
+namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5639 = &DRLGOUTROOM_PlaceRiverCrossingPreset; }
+namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5640 = &DRLGOUTROOM_SpawnVerticalBorderPresets; }
+namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5641 = &DRLGOUTROOM_MarkBorderJunctions; }
+namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5642 = &DRLGOUTROOM_SpawnCornerFillPreset; }
+namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5643 = &Unreferenced_006801f0; }
+namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5644 = &DRLGOUTROOM_FillBorderCornersAndPresets; }
+namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5645 = &SpawnTownTransitionsAndCaves; }
+namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5646 = &DRLGOUTROOM_SpawnRandomOutdoorDecorations; }
+namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5647 = &DRLGOUTROOM_SpawnAct1LevelPresets; }
+namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_5648 = &InitAct1OutdoorLevel; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_IsGridColumnEmpty", ::D2Common::Drlg::OutWild::d2lua_ov_5636, "npn");
-D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_GetPresetVariantFromGridCell", ::D2Common::Drlg::OutWild::d2lua_ov_5637, "nnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_PlaceRiverCrossingPreset", ::D2Common::Drlg::OutWild::d2lua_ov_5638, "vpn");
-D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_SpawnVerticalBorderPresets", ::D2Common::Drlg::OutWild::d2lua_ov_5639, "vpn");
-D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_MarkBorderJunctions", ::D2Common::Drlg::OutWild::d2lua_ov_5640, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_SpawnCornerFillPreset", ::D2Common::Drlg::OutWild::d2lua_ov_5641, "npnn");
-D2LUA_OV_CHECK("D2Common.Drlg.OutWild.Unreferenced_006801f0", ::D2Common::Drlg::OutWild::d2lua_ov_5642, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_FillBorderCornersAndPresets", ::D2Common::Drlg::OutWild::d2lua_ov_5643, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutWild.SpawnTownTransitionsAndCaves", ::D2Common::Drlg::OutWild::d2lua_ov_5644, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_SpawnRandomOutdoorDecorations", ::D2Common::Drlg::OutWild::d2lua_ov_5645, "vnpn");
-D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_SpawnAct1LevelPresets", ::D2Common::Drlg::OutWild::d2lua_ov_5646, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.OutWild.InitAct1OutdoorLevel", ::D2Common::Drlg::OutWild::d2lua_ov_5647, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_IsGridColumnEmpty", ::D2Common::Drlg::OutWild::d2lua_ov_5637, "npn");
+D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_GetPresetVariantFromGridCell", ::D2Common::Drlg::OutWild::d2lua_ov_5638, "nnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_PlaceRiverCrossingPreset", ::D2Common::Drlg::OutWild::d2lua_ov_5639, "vpn");
+D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_SpawnVerticalBorderPresets", ::D2Common::Drlg::OutWild::d2lua_ov_5640, "vpn");
+D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_MarkBorderJunctions", ::D2Common::Drlg::OutWild::d2lua_ov_5641, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_SpawnCornerFillPreset", ::D2Common::Drlg::OutWild::d2lua_ov_5642, "npnn");
+D2LUA_OV_CHECK("D2Common.Drlg.OutWild.Unreferenced_006801f0", ::D2Common::Drlg::OutWild::d2lua_ov_5643, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_FillBorderCornersAndPresets", ::D2Common::Drlg::OutWild::d2lua_ov_5644, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutWild.SpawnTownTransitionsAndCaves", ::D2Common::Drlg::OutWild::d2lua_ov_5645, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_SpawnRandomOutdoorDecorations", ::D2Common::Drlg::OutWild::d2lua_ov_5646, "vnpn");
+D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_SpawnAct1LevelPresets", ::D2Common::Drlg::OutWild::d2lua_ov_5647, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.OutWild.InitAct1OutdoorLevel", ::D2Common::Drlg::OutWild::d2lua_ov_5648, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5636, "D2Common.Drlg.OutWild.DRLGOUTROOM_IsGridColumnEmpty", ::D2Common::Drlg::OutWild::d2lua_ov_5636, 6, "npn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5637, "D2Common.Drlg.OutWild.DRLGOUTROOM_GetPresetVariantFromGridCell", ::D2Common::Drlg::OutWild::d2lua_ov_5637, 6, "nnnn", ""),
-    D2LUA_OV(5638, "D2Common.Drlg.OutWild.DRLGOUTROOM_PlaceRiverCrossingPreset", ::D2Common::Drlg::OutWild::d2lua_ov_5638, 6, "vpn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5639, "D2Common.Drlg.OutWild.DRLGOUTROOM_SpawnVerticalBorderPresets", ::D2Common::Drlg::OutWild::d2lua_ov_5639, 6, "vpn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5640, "D2Common.Drlg.OutWild.DRLGOUTROOM_MarkBorderJunctions", ::D2Common::Drlg::OutWild::d2lua_ov_5640, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5641, "D2Common.Drlg.OutWild.DRLGOUTROOM_SpawnCornerFillPreset", ::D2Common::Drlg::OutWild::d2lua_ov_5641, 6, "npnn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5642, "D2Common.Drlg.OutWild.Unreferenced_006801f0", ::D2Common::Drlg::OutWild::d2lua_ov_5642, 6, "np", "D2DrlgLevelStrc"),
-    D2LUA_OV(5643, "D2Common.Drlg.OutWild.DRLGOUTROOM_FillBorderCornersAndPresets", ::D2Common::Drlg::OutWild::d2lua_ov_5643, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5644, "D2Common.Drlg.OutWild.SpawnTownTransitionsAndCaves", ::D2Common::Drlg::OutWild::d2lua_ov_5644, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5645, "D2Common.Drlg.OutWild.DRLGOUTROOM_SpawnRandomOutdoorDecorations", ::D2Common::Drlg::OutWild::d2lua_ov_5645, 6, "vnpn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5646, "D2Common.Drlg.OutWild.DRLGOUTROOM_SpawnAct1LevelPresets", ::D2Common::Drlg::OutWild::d2lua_ov_5646, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5647, "D2Common.Drlg.OutWild.InitAct1OutdoorLevel", ::D2Common::Drlg::OutWild::d2lua_ov_5647, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5637, "D2Common.Drlg.OutWild.DRLGOUTROOM_IsGridColumnEmpty", ::D2Common::Drlg::OutWild::d2lua_ov_5637, 6, "npn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5638, "D2Common.Drlg.OutWild.DRLGOUTROOM_GetPresetVariantFromGridCell", ::D2Common::Drlg::OutWild::d2lua_ov_5638, 6, "nnnn", ""),
+    D2LUA_OV(5639, "D2Common.Drlg.OutWild.DRLGOUTROOM_PlaceRiverCrossingPreset", ::D2Common::Drlg::OutWild::d2lua_ov_5639, 6, "vpn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5640, "D2Common.Drlg.OutWild.DRLGOUTROOM_SpawnVerticalBorderPresets", ::D2Common::Drlg::OutWild::d2lua_ov_5640, 6, "vpn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5641, "D2Common.Drlg.OutWild.DRLGOUTROOM_MarkBorderJunctions", ::D2Common::Drlg::OutWild::d2lua_ov_5641, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5642, "D2Common.Drlg.OutWild.DRLGOUTROOM_SpawnCornerFillPreset", ::D2Common::Drlg::OutWild::d2lua_ov_5642, 6, "npnn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5643, "D2Common.Drlg.OutWild.Unreferenced_006801f0", ::D2Common::Drlg::OutWild::d2lua_ov_5643, 6, "np", "D2DrlgLevelStrc"),
+    D2LUA_OV(5644, "D2Common.Drlg.OutWild.DRLGOUTROOM_FillBorderCornersAndPresets", ::D2Common::Drlg::OutWild::d2lua_ov_5644, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5645, "D2Common.Drlg.OutWild.SpawnTownTransitionsAndCaves", ::D2Common::Drlg::OutWild::d2lua_ov_5645, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5646, "D2Common.Drlg.OutWild.DRLGOUTROOM_SpawnRandomOutdoorDecorations", ::D2Common::Drlg::OutWild::d2lua_ov_5646, 6, "vnpn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5647, "D2Common.Drlg.OutWild.DRLGOUTROOM_SpawnAct1LevelPresets", ::D2Common::Drlg::OutWild::d2lua_ov_5647, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5648, "D2Common.Drlg.OutWild.InitAct1OutdoorLevel", ::D2Common::Drlg::OutWild::d2lua_ov_5648, 6, "vp", "D2DrlgLevelStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_OutWild = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

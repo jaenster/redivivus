@@ -4,90 +4,90 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10111 = &Q20_PlayerUpdateBladeState; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10112 = &Q20_PlayerNotifyCompleted; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10113 = &Q20_Callback02_NpcDeactivate; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10114 = &Q20_StatusFilter; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10115 = &Q20_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10116 = &Q20_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10117 = &Q20_Callback03_ChangedLevel; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10118 = &Q20_PlayerCheckBladeQuestCannotComplete; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10119 = &Q20_PlayerCheckInAct3SetStep06; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10120 = &Q20_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10121 = &Q20_Callback04_ItemPickedUp; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10122 = &Q20_SequenceFilter; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10123 = &Q20_Callback14_PlayerJoinedGame; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10124 = &Q20_Callback09_PlayerDroppedWithQuestItem; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10125 = &Q20_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10126 = &Q20_InitData; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10127 = &Q20_SpawnUniqueSerpent; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10128 = &Q20_GetBladeHasBeenGiven; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10129 = &Q20_Callback08_MonsterKilled; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10130 = &Q20_QuestUpdate; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10131 = &Objects_InitFn25_Gidbinn; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10132 = &OBJOP_A3Q3_ActivateGidbinn; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10133 = &Q20_GetSerpentKillerGUID; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10134 = &Unreferenced_005b9c80; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10135 = &Q20_GetSerpentLocation; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10136 = &Q20_ActivateSerpentObject; }
-namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10137 = &Objects_InitFn39_GidbinnAltar; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10112 = &Q20_PlayerUpdateBladeState; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10113 = &Q20_PlayerNotifyCompleted; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10114 = &Q20_Callback02_NpcDeactivate; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10115 = &Q20_StatusFilter; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10116 = &Q20_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10117 = &Q20_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10118 = &Q20_Callback03_ChangedLevel; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10119 = &Q20_PlayerCheckBladeQuestCannotComplete; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10120 = &Q20_PlayerCheckInAct3SetStep06; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10121 = &Q20_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10122 = &Q20_Callback04_ItemPickedUp; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10123 = &Q20_SequenceFilter; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10124 = &Q20_Callback14_PlayerJoinedGame; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10125 = &Q20_Callback09_PlayerDroppedWithQuestItem; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10126 = &Q20_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10127 = &Q20_InitData; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10128 = &Q20_SpawnUniqueSerpent; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10129 = &Q20_GetBladeHasBeenGiven; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10130 = &Q20_Callback08_MonsterKilled; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10131 = &Q20_QuestUpdate; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10132 = &Objects_InitFn25_Gidbinn; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10133 = &OBJOP_A3Q3_ActivateGidbinn; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10134 = &Q20_GetSerpentKillerGUID; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10135 = &Unreferenced_005b9c80; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10136 = &Q20_GetSerpentLocation; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10137 = &Q20_ActivateSerpentObject; }
+namespace D2Game::Quests::QUESTS::A3Q3 { constexpr auto d2lua_ov_10138 = &Objects_InitFn39_GidbinnAltar; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_PlayerUpdateBladeState", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10111, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10112, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10113, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_StatusFilter", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10114, "bpwppp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10115, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10116, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10117, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_PlayerCheckBladeQuestCannotComplete", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10118, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_PlayerCheckInAct3SetStep06", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10119, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10120, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10121, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10122, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10123, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10124, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10125, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_InitData", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10126, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_SpawnUniqueSerpent", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10127, "vppp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_GetBladeHasBeenGiven", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10128, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10129, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_QuestUpdate", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10130, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Objects_InitFn25_Gidbinn", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10131, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.OBJOP_A3Q3_ActivateGidbinn", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10132, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_GetSerpentKillerGUID", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10133, "bpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Unreferenced_005b9c80", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10134, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_GetSerpentLocation", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10135, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_ActivateSerpentObject", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10136, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Objects_InitFn39_GidbinnAltar", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10137, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_PlayerUpdateBladeState", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10112, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10113, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10114, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_StatusFilter", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10115, "bpwppp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10116, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10117, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10118, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_PlayerCheckBladeQuestCannotComplete", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10119, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_PlayerCheckInAct3SetStep06", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10120, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10121, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10122, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10123, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10124, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10125, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10126, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_InitData", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10127, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_SpawnUniqueSerpent", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10128, "vppp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_GetBladeHasBeenGiven", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10129, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10130, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_QuestUpdate", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10131, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Objects_InitFn25_Gidbinn", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10132, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.OBJOP_A3Q3_ActivateGidbinn", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10133, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_GetSerpentKillerGUID", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10134, "bpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Unreferenced_005b9c80", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10135, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_GetSerpentLocation", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10136, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Q20_ActivateSerpentObject", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10137, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q3.Objects_InitFn39_GidbinnAltar", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10138, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10111, "D2Game.Quests.QUESTS.A3Q3.Q20_PlayerUpdateBladeState", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10111, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10112, "D2Game.Quests.QUESTS.A3Q3.Q20_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10112, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10113, "D2Game.Quests.QUESTS.A3Q3.Q20_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10113, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10114, "D2Game.Quests.QUESTS.A3Q3.Q20_StatusFilter", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10114, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
-    D2LUA_OV(10115, "D2Game.Quests.QUESTS.A3Q3.Q20_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10115, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(10116, "D2Game.Quests.QUESTS.A3Q3.Q20_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10116, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10117, "D2Game.Quests.QUESTS.A3Q3.Q20_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10117, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10118, "D2Game.Quests.QUESTS.A3Q3.Q20_PlayerCheckBladeQuestCannotComplete", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10118, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10119, "D2Game.Quests.QUESTS.A3Q3.Q20_PlayerCheckInAct3SetStep06", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10119, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10120, "D2Game.Quests.QUESTS.A3Q3.Q20_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10120, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10121, "D2Game.Quests.QUESTS.A3Q3.Q20_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10121, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10122, "D2Game.Quests.QUESTS.A3Q3.Q20_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10122, 2, "bp", "D2QuestDataStrc"),
-    D2LUA_OV(10123, "D2Game.Quests.QUESTS.A3Q3.Q20_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10123, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10124, "D2Game.Quests.QUESTS.A3Q3.Q20_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10124, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10125, "D2Game.Quests.QUESTS.A3Q3.Q20_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10125, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10126, "D2Game.Quests.QUESTS.A3Q3.Q20_InitData", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10126, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(10127, "D2Game.Quests.QUESTS.A3Q3.Q20_SpawnUniqueSerpent", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10127, 2, "vppp", "SGAMEDATA|D2RoomStrc|D2QuestDataA3Q3Strc"),
-    D2LUA_OV(10128, "D2Game.Quests.QUESTS.A3Q3.Q20_GetBladeHasBeenGiven", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10128, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(10129, "D2Game.Quests.QUESTS.A3Q3.Q20_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10129, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10130, "D2Game.Quests.QUESTS.A3Q3.Q20_QuestUpdate", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10130, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
-    D2LUA_OV(10131, "D2Game.Quests.QUESTS.A3Q3.Objects_InitFn25_Gidbinn", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10131, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10132, "D2Game.Quests.QUESTS.A3Q3.OBJOP_A3Q3_ActivateGidbinn", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10132, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(10133, "D2Game.Quests.QUESTS.A3Q3.Q20_GetSerpentKillerGUID", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10133, 2, "bpp", "SGAMEDATA|int"),
-    D2LUA_OV(10134, "D2Game.Quests.QUESTS.A3Q3.Unreferenced_005b9c80", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10134, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
-    D2LUA_OV(10135, "D2Game.Quests.QUESTS.A3Q3.Q20_GetSerpentLocation", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10135, 2, "npp", "SGAMEDATA|uint32_t"),
-    D2LUA_OV(10136, "D2Game.Quests.QUESTS.A3Q3.Q20_ActivateSerpentObject", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10136, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(10137, "D2Game.Quests.QUESTS.A3Q3.Objects_InitFn39_GidbinnAltar", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10137, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10112, "D2Game.Quests.QUESTS.A3Q3.Q20_PlayerUpdateBladeState", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10112, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10113, "D2Game.Quests.QUESTS.A3Q3.Q20_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10113, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10114, "D2Game.Quests.QUESTS.A3Q3.Q20_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10114, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10115, "D2Game.Quests.QUESTS.A3Q3.Q20_StatusFilter", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10115, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
+    D2LUA_OV(10116, "D2Game.Quests.QUESTS.A3Q3.Q20_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10116, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(10117, "D2Game.Quests.QUESTS.A3Q3.Q20_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10117, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10118, "D2Game.Quests.QUESTS.A3Q3.Q20_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10118, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10119, "D2Game.Quests.QUESTS.A3Q3.Q20_PlayerCheckBladeQuestCannotComplete", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10119, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10120, "D2Game.Quests.QUESTS.A3Q3.Q20_PlayerCheckInAct3SetStep06", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10120, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10121, "D2Game.Quests.QUESTS.A3Q3.Q20_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10121, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10122, "D2Game.Quests.QUESTS.A3Q3.Q20_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10122, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10123, "D2Game.Quests.QUESTS.A3Q3.Q20_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10123, 2, "bp", "D2QuestDataStrc"),
+    D2LUA_OV(10124, "D2Game.Quests.QUESTS.A3Q3.Q20_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10124, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10125, "D2Game.Quests.QUESTS.A3Q3.Q20_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10125, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10126, "D2Game.Quests.QUESTS.A3Q3.Q20_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10126, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10127, "D2Game.Quests.QUESTS.A3Q3.Q20_InitData", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10127, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(10128, "D2Game.Quests.QUESTS.A3Q3.Q20_SpawnUniqueSerpent", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10128, 2, "vppp", "SGAMEDATA|D2RoomStrc|D2QuestDataA3Q3Strc"),
+    D2LUA_OV(10129, "D2Game.Quests.QUESTS.A3Q3.Q20_GetBladeHasBeenGiven", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10129, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(10130, "D2Game.Quests.QUESTS.A3Q3.Q20_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10130, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10131, "D2Game.Quests.QUESTS.A3Q3.Q20_QuestUpdate", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10131, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
+    D2LUA_OV(10132, "D2Game.Quests.QUESTS.A3Q3.Objects_InitFn25_Gidbinn", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10132, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10133, "D2Game.Quests.QUESTS.A3Q3.OBJOP_A3Q3_ActivateGidbinn", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10133, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(10134, "D2Game.Quests.QUESTS.A3Q3.Q20_GetSerpentKillerGUID", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10134, 2, "bpp", "SGAMEDATA|int"),
+    D2LUA_OV(10135, "D2Game.Quests.QUESTS.A3Q3.Unreferenced_005b9c80", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10135, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
+    D2LUA_OV(10136, "D2Game.Quests.QUESTS.A3Q3.Q20_GetSerpentLocation", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10136, 2, "npp", "SGAMEDATA|uint32_t"),
+    D2LUA_OV(10137, "D2Game.Quests.QUESTS.A3Q3.Q20_ActivateSerpentObject", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10137, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(10138, "D2Game.Quests.QUESTS.A3Q3.Objects_InitFn39_GidbinnAltar", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_10138, 2, "vp", "D2ObjectInitFnArg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A3Q3 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

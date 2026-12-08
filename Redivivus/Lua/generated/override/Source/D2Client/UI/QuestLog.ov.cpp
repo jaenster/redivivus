@@ -4,162 +4,162 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3245 = &QUESTLOG_ResetQuestSelections_Unref_004a18f0; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3246 = &QUESTLOG_FindQuestIndexById; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3247 = &QUESTLOG_FindQuestIndexByQuestId; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3248 = &QUESTLOG_PopulateQuestEntry; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3249 = &QUESTLOG_SetActiveAct; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3250 = &QUESTLOG_SetActiveActFromPlayerRoom; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3251 = &QUESTLOG_ResetState; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3252 = &LoadQuestimages; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3253 = &FreeQuestImages; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3254 = &QUESTLOG_FreeQuestImages_Thunk; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3255 = &QUESTLOG_HitTestCloseButton; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3256 = &QUESTLOG_HitTestQuestIcon; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3257 = &QUESTLOG_HitTestOpenButton; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3258 = &CloseQuestLogWeird; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3259 = &QUESTLOG_HitTestActTab; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3260 = &QUESTLOG_AcknowledgeNewQuests; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3261 = &QUESTLOG_ScrollCompleteCallback_ClearButton; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3262 = &QUESTLOG_ShowQuestDescription; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3263 = &QUESTLOG_OnCloseClick; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3264 = &QUESTLOG_HandleSpecialPacket; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3265 = &QUESTLOG_CloseAndFreeImages; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3266 = &QUESTLOG_GetDrawPosition; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3267 = &QUESTLOG_IsPointInQuestLog; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3268 = &QUESTLOG_OnQuestLogMouseDown; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3269 = &QUESTLOG_DrawQuestLogButton; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3270 = &QUESTLOG_SelectQuestByIndex; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3271 = &QUESTLOG_ClearMissileFlagCb_Missile146; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3272 = &QUESTLOG_ClearMissileFlagCb_Missile527; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3273 = &QUESTLOG_HandleQuestStatePacket; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3274 = &QUESTLOG_ResetNpcDialogState; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3275 = &QUESTLOG_ResetQuestFilterArrays; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3276 = &QUESTLOG_ResetQuestSelections; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3277 = &QUESTLOG_GetQuestIdByIcon; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3278 = &QUESTLOG_PlayLevelUpCinematic; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3279 = &QUESTLOG_PlayActBossCinematic; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3280 = &QUESTLOG_SetZooSpawnFlag; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3281 = &QUESTLOG_GetZooSpawnFlag; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3282 = &QUESTLOG_FindZooDummyMonster; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3283 = &QUESTLOG_SpawnZooDummyMonsters; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3284 = &Unreferenced_004a3200; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3285 = &QUESTLOG_LoadQuestIconsForAct; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3286 = &GameOverWtf; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3287 = &DRAW_UI_Quest; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3288 = &QUESTLOG_OnMouseDown; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3289 = &QUESTLOG_ToggleQuestScreen; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3290 = &NET_D2GS_CLIENT_Incoming0x52_QUESTSTATUS; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3291 = &QUESTLOG_OnButtonMouseUp; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3292 = &QUESTLOG_IsQuestAvailableForInteraction; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3293 = &QUESTLOG_OnMouseUp; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3294 = &StaticInit_gaQuestLogPanelRects; }
-namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3295 = &StaticInit_gQuestLog; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3246 = &QUESTLOG_ResetQuestSelections_Unref_004a18f0; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3247 = &QUESTLOG_FindQuestIndexById; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3248 = &QUESTLOG_FindQuestIndexByQuestId; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3249 = &QUESTLOG_PopulateQuestEntry; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3250 = &QUESTLOG_SetActiveAct; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3251 = &QUESTLOG_SetActiveActFromPlayerRoom; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3252 = &QUESTLOG_ResetState; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3253 = &LoadQuestimages; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3254 = &FreeQuestImages; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3255 = &QUESTLOG_FreeQuestImages_Thunk; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3256 = &QUESTLOG_HitTestCloseButton; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3257 = &QUESTLOG_HitTestQuestIcon; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3258 = &QUESTLOG_HitTestOpenButton; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3259 = &CloseQuestLogWeird; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3260 = &QUESTLOG_HitTestActTab; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3261 = &QUESTLOG_AcknowledgeNewQuests; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3262 = &QUESTLOG_ScrollCompleteCallback_ClearButton; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3263 = &QUESTLOG_ShowQuestDescription; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3264 = &QUESTLOG_OnCloseClick; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3265 = &QUESTLOG_HandleSpecialPacket; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3266 = &QUESTLOG_CloseAndFreeImages; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3267 = &QUESTLOG_GetDrawPosition; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3268 = &QUESTLOG_IsPointInQuestLog; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3269 = &QUESTLOG_OnQuestLogMouseDown; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3270 = &QUESTLOG_DrawQuestLogButton; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3271 = &QUESTLOG_SelectQuestByIndex; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3272 = &QUESTLOG_ClearMissileFlagCb_Missile146; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3273 = &QUESTLOG_ClearMissileFlagCb_Missile527; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3274 = &QUESTLOG_HandleQuestStatePacket; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3275 = &QUESTLOG_ResetNpcDialogState; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3276 = &QUESTLOG_ResetQuestFilterArrays; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3277 = &QUESTLOG_ResetQuestSelections; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3278 = &QUESTLOG_GetQuestIdByIcon; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3279 = &QUESTLOG_PlayLevelUpCinematic; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3280 = &QUESTLOG_PlayActBossCinematic; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3281 = &QUESTLOG_SetZooSpawnFlag; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3282 = &QUESTLOG_GetZooSpawnFlag; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3283 = &QUESTLOG_FindZooDummyMonster; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3284 = &QUESTLOG_SpawnZooDummyMonsters; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3285 = &Unreferenced_004a3200; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3286 = &QUESTLOG_LoadQuestIconsForAct; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3287 = &GameOverWtf; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3288 = &DRAW_UI_Quest; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3289 = &QUESTLOG_OnMouseDown; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3290 = &QUESTLOG_ToggleQuestScreen; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3291 = &NET_D2GS_CLIENT_Incoming0x52_QUESTSTATUS; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3292 = &QUESTLOG_OnButtonMouseUp; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3293 = &QUESTLOG_IsQuestAvailableForInteraction; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3294 = &QUESTLOG_OnMouseUp; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3295 = &StaticInit_gaQuestLogPanelRects; }
+namespace D2Client::UI::QuestLog { constexpr auto d2lua_ov_3296 = &StaticInit_gQuestLog; }
 
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ResetQuestSelections_Unref_004a18f0", ::D2Client::UI::QuestLog::d2lua_ov_3245, "v");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_FindQuestIndexById", ::D2Client::UI::QuestLog::d2lua_ov_3246, "nn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_FindQuestIndexByQuestId", ::D2Client::UI::QuestLog::d2lua_ov_3247, "nn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_PopulateQuestEntry", ::D2Client::UI::QuestLog::d2lua_ov_3248, "vp");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_SetActiveAct", ::D2Client::UI::QuestLog::d2lua_ov_3249, "vn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_SetActiveActFromPlayerRoom", ::D2Client::UI::QuestLog::d2lua_ov_3250, "v");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ResetState", ::D2Client::UI::QuestLog::d2lua_ov_3251, "v");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.LoadQuestimages", ::D2Client::UI::QuestLog::d2lua_ov_3252, "v");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.FreeQuestImages", ::D2Client::UI::QuestLog::d2lua_ov_3253, "v");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_FreeQuestImages_Thunk", ::D2Client::UI::QuestLog::d2lua_ov_3254, "v");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_HitTestCloseButton", ::D2Client::UI::QuestLog::d2lua_ov_3255, "bnn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_HitTestQuestIcon", ::D2Client::UI::QuestLog::d2lua_ov_3256, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_HitTestOpenButton", ::D2Client::UI::QuestLog::d2lua_ov_3257, "bnn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.CloseQuestLogWeird", ::D2Client::UI::QuestLog::d2lua_ov_3258, "nn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_HitTestActTab", ::D2Client::UI::QuestLog::d2lua_ov_3259, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_AcknowledgeNewQuests", ::D2Client::UI::QuestLog::d2lua_ov_3260, "vn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ScrollCompleteCallback_ClearButton", ::D2Client::UI::QuestLog::d2lua_ov_3261, "npnn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ShowQuestDescription", ::D2Client::UI::QuestLog::d2lua_ov_3262, "vn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_OnCloseClick", ::D2Client::UI::QuestLog::d2lua_ov_3263, "vp");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_HandleSpecialPacket", ::D2Client::UI::QuestLog::d2lua_ov_3264, "vp");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_CloseAndFreeImages", ::D2Client::UI::QuestLog::d2lua_ov_3265, "v");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_GetDrawPosition", ::D2Client::UI::QuestLog::d2lua_ov_3266, "nn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_IsPointInQuestLog", ::D2Client::UI::QuestLog::d2lua_ov_3267, "bnn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_OnQuestLogMouseDown", ::D2Client::UI::QuestLog::d2lua_ov_3268, "vp");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_DrawQuestLogButton", ::D2Client::UI::QuestLog::d2lua_ov_3269, "v");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_SelectQuestByIndex", ::D2Client::UI::QuestLog::d2lua_ov_3270, "vn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ClearMissileFlagCb_Missile146", ::D2Client::UI::QuestLog::d2lua_ov_3271, "vw");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ClearMissileFlagCb_Missile527", ::D2Client::UI::QuestLog::d2lua_ov_3272, "vw");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_HandleQuestStatePacket", ::D2Client::UI::QuestLog::d2lua_ov_3273, "vnp");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ResetNpcDialogState", ::D2Client::UI::QuestLog::d2lua_ov_3274, "v");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ResetQuestFilterArrays", ::D2Client::UI::QuestLog::d2lua_ov_3275, "v");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ResetQuestSelections", ::D2Client::UI::QuestLog::d2lua_ov_3276, "v");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_GetQuestIdByIcon", ::D2Client::UI::QuestLog::d2lua_ov_3277, "nn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_PlayLevelUpCinematic", ::D2Client::UI::QuestLog::d2lua_ov_3278, "v");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_PlayActBossCinematic", ::D2Client::UI::QuestLog::d2lua_ov_3279, "v");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_SetZooSpawnFlag", ::D2Client::UI::QuestLog::d2lua_ov_3280, "vn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_GetZooSpawnFlag", ::D2Client::UI::QuestLog::d2lua_ov_3281, "n");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_FindZooDummyMonster", ::D2Client::UI::QuestLog::d2lua_ov_3282, "b");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_SpawnZooDummyMonsters", ::D2Client::UI::QuestLog::d2lua_ov_3283, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.Unreferenced_004a3200", ::D2Client::UI::QuestLog::d2lua_ov_3284, "pp");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_LoadQuestIconsForAct", ::D2Client::UI::QuestLog::d2lua_ov_3285, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.GameOverWtf", ::D2Client::UI::QuestLog::d2lua_ov_3286, "v");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.DRAW_UI_Quest", ::D2Client::UI::QuestLog::d2lua_ov_3287, "v");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_OnMouseDown", ::D2Client::UI::QuestLog::d2lua_ov_3288, "vp");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ToggleQuestScreen", ::D2Client::UI::QuestLog::d2lua_ov_3289, "vn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.NET_D2GS_CLIENT_Incoming0x52_QUESTSTATUS", ::D2Client::UI::QuestLog::d2lua_ov_3290, "vp");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_OnButtonMouseUp", ::D2Client::UI::QuestLog::d2lua_ov_3291, "vp");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_IsQuestAvailableForInteraction", ::D2Client::UI::QuestLog::d2lua_ov_3292, "nn");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_OnMouseUp", ::D2Client::UI::QuestLog::d2lua_ov_3293, "vp");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.StaticInit_gaQuestLogPanelRects", ::D2Client::UI::QuestLog::d2lua_ov_3294, "v");
-D2LUA_OV_CHECK("D2Client.UI.QuestLog.StaticInit_gQuestLog", ::D2Client::UI::QuestLog::d2lua_ov_3295, "v");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ResetQuestSelections_Unref_004a18f0", ::D2Client::UI::QuestLog::d2lua_ov_3246, "v");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_FindQuestIndexById", ::D2Client::UI::QuestLog::d2lua_ov_3247, "nn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_FindQuestIndexByQuestId", ::D2Client::UI::QuestLog::d2lua_ov_3248, "nn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_PopulateQuestEntry", ::D2Client::UI::QuestLog::d2lua_ov_3249, "vp");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_SetActiveAct", ::D2Client::UI::QuestLog::d2lua_ov_3250, "vn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_SetActiveActFromPlayerRoom", ::D2Client::UI::QuestLog::d2lua_ov_3251, "v");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ResetState", ::D2Client::UI::QuestLog::d2lua_ov_3252, "v");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.LoadQuestimages", ::D2Client::UI::QuestLog::d2lua_ov_3253, "v");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.FreeQuestImages", ::D2Client::UI::QuestLog::d2lua_ov_3254, "v");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_FreeQuestImages_Thunk", ::D2Client::UI::QuestLog::d2lua_ov_3255, "v");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_HitTestCloseButton", ::D2Client::UI::QuestLog::d2lua_ov_3256, "bnn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_HitTestQuestIcon", ::D2Client::UI::QuestLog::d2lua_ov_3257, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_HitTestOpenButton", ::D2Client::UI::QuestLog::d2lua_ov_3258, "bnn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.CloseQuestLogWeird", ::D2Client::UI::QuestLog::d2lua_ov_3259, "nn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_HitTestActTab", ::D2Client::UI::QuestLog::d2lua_ov_3260, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_AcknowledgeNewQuests", ::D2Client::UI::QuestLog::d2lua_ov_3261, "vn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ScrollCompleteCallback_ClearButton", ::D2Client::UI::QuestLog::d2lua_ov_3262, "npnn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ShowQuestDescription", ::D2Client::UI::QuestLog::d2lua_ov_3263, "vn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_OnCloseClick", ::D2Client::UI::QuestLog::d2lua_ov_3264, "vp");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_HandleSpecialPacket", ::D2Client::UI::QuestLog::d2lua_ov_3265, "vp");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_CloseAndFreeImages", ::D2Client::UI::QuestLog::d2lua_ov_3266, "v");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_GetDrawPosition", ::D2Client::UI::QuestLog::d2lua_ov_3267, "nn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_IsPointInQuestLog", ::D2Client::UI::QuestLog::d2lua_ov_3268, "bnn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_OnQuestLogMouseDown", ::D2Client::UI::QuestLog::d2lua_ov_3269, "vp");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_DrawQuestLogButton", ::D2Client::UI::QuestLog::d2lua_ov_3270, "v");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_SelectQuestByIndex", ::D2Client::UI::QuestLog::d2lua_ov_3271, "vn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ClearMissileFlagCb_Missile146", ::D2Client::UI::QuestLog::d2lua_ov_3272, "vw");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ClearMissileFlagCb_Missile527", ::D2Client::UI::QuestLog::d2lua_ov_3273, "vw");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_HandleQuestStatePacket", ::D2Client::UI::QuestLog::d2lua_ov_3274, "vnp");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ResetNpcDialogState", ::D2Client::UI::QuestLog::d2lua_ov_3275, "v");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ResetQuestFilterArrays", ::D2Client::UI::QuestLog::d2lua_ov_3276, "v");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ResetQuestSelections", ::D2Client::UI::QuestLog::d2lua_ov_3277, "v");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_GetQuestIdByIcon", ::D2Client::UI::QuestLog::d2lua_ov_3278, "nn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_PlayLevelUpCinematic", ::D2Client::UI::QuestLog::d2lua_ov_3279, "v");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_PlayActBossCinematic", ::D2Client::UI::QuestLog::d2lua_ov_3280, "v");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_SetZooSpawnFlag", ::D2Client::UI::QuestLog::d2lua_ov_3281, "vn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_GetZooSpawnFlag", ::D2Client::UI::QuestLog::d2lua_ov_3282, "n");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_FindZooDummyMonster", ::D2Client::UI::QuestLog::d2lua_ov_3283, "b");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_SpawnZooDummyMonsters", ::D2Client::UI::QuestLog::d2lua_ov_3284, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.Unreferenced_004a3200", ::D2Client::UI::QuestLog::d2lua_ov_3285, "pp");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_LoadQuestIconsForAct", ::D2Client::UI::QuestLog::d2lua_ov_3286, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.GameOverWtf", ::D2Client::UI::QuestLog::d2lua_ov_3287, "v");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.DRAW_UI_Quest", ::D2Client::UI::QuestLog::d2lua_ov_3288, "v");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_OnMouseDown", ::D2Client::UI::QuestLog::d2lua_ov_3289, "vp");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_ToggleQuestScreen", ::D2Client::UI::QuestLog::d2lua_ov_3290, "vn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.NET_D2GS_CLIENT_Incoming0x52_QUESTSTATUS", ::D2Client::UI::QuestLog::d2lua_ov_3291, "vp");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_OnButtonMouseUp", ::D2Client::UI::QuestLog::d2lua_ov_3292, "vp");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_IsQuestAvailableForInteraction", ::D2Client::UI::QuestLog::d2lua_ov_3293, "nn");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.QUESTLOG_OnMouseUp", ::D2Client::UI::QuestLog::d2lua_ov_3294, "vp");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.StaticInit_gaQuestLogPanelRects", ::D2Client::UI::QuestLog::d2lua_ov_3295, "v");
+D2LUA_OV_CHECK("D2Client.UI.QuestLog.StaticInit_gQuestLog", ::D2Client::UI::QuestLog::d2lua_ov_3296, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3245, "D2Client.UI.QuestLog.QUESTLOG_ResetQuestSelections_Unref_004a18f0", ::D2Client::UI::QuestLog::d2lua_ov_3245, 4, "v", ""),
-    D2LUA_OV(3246, "D2Client.UI.QuestLog.QUESTLOG_FindQuestIndexById", ::D2Client::UI::QuestLog::d2lua_ov_3246, 4, "nn", ""),
-    D2LUA_OV(3247, "D2Client.UI.QuestLog.QUESTLOG_FindQuestIndexByQuestId", ::D2Client::UI::QuestLog::d2lua_ov_3247, 4, "nn", ""),
-    D2LUA_OV(3248, "D2Client.UI.QuestLog.QUESTLOG_PopulateQuestEntry", ::D2Client::UI::QuestLog::d2lua_ov_3248, 4, "vp", "D2QuestLogEntryStrc"),
-    D2LUA_OV(3249, "D2Client.UI.QuestLog.QUESTLOG_SetActiveAct", ::D2Client::UI::QuestLog::d2lua_ov_3249, 4, "vn", ""),
-    D2LUA_OV(3250, "D2Client.UI.QuestLog.QUESTLOG_SetActiveActFromPlayerRoom", ::D2Client::UI::QuestLog::d2lua_ov_3250, 4, "v", ""),
-    D2LUA_OV(3251, "D2Client.UI.QuestLog.QUESTLOG_ResetState", ::D2Client::UI::QuestLog::d2lua_ov_3251, 4, "v", ""),
-    D2LUA_OV(3252, "D2Client.UI.QuestLog.LoadQuestimages", ::D2Client::UI::QuestLog::d2lua_ov_3252, 4, "v", ""),
-    D2LUA_OV(3253, "D2Client.UI.QuestLog.FreeQuestImages", ::D2Client::UI::QuestLog::d2lua_ov_3253, 4, "v", ""),
-    D2LUA_OV(3254, "D2Client.UI.QuestLog.QUESTLOG_FreeQuestImages_Thunk", ::D2Client::UI::QuestLog::d2lua_ov_3254, 4, "v", ""),
-    D2LUA_OV(3255, "D2Client.UI.QuestLog.QUESTLOG_HitTestCloseButton", ::D2Client::UI::QuestLog::d2lua_ov_3255, 4, "bnn", ""),
-    D2LUA_OV(3256, "D2Client.UI.QuestLog.QUESTLOG_HitTestQuestIcon", ::D2Client::UI::QuestLog::d2lua_ov_3256, 4, "nnn", ""),
-    D2LUA_OV(3257, "D2Client.UI.QuestLog.QUESTLOG_HitTestOpenButton", ::D2Client::UI::QuestLog::d2lua_ov_3257, 4, "bnn", ""),
-    D2LUA_OV(3258, "D2Client.UI.QuestLog.CloseQuestLogWeird", ::D2Client::UI::QuestLog::d2lua_ov_3258, 4, "nn", ""),
-    D2LUA_OV(3259, "D2Client.UI.QuestLog.QUESTLOG_HitTestActTab", ::D2Client::UI::QuestLog::d2lua_ov_3259, 4, "nnn", ""),
-    D2LUA_OV(3260, "D2Client.UI.QuestLog.QUESTLOG_AcknowledgeNewQuests", ::D2Client::UI::QuestLog::d2lua_ov_3260, 4, "vn", ""),
-    D2LUA_OV(3261, "D2Client.UI.QuestLog.QUESTLOG_ScrollCompleteCallback_ClearButton", ::D2Client::UI::QuestLog::d2lua_ov_3261, 4, "npnn", "void"),
-    D2LUA_OV(3262, "D2Client.UI.QuestLog.QUESTLOG_ShowQuestDescription", ::D2Client::UI::QuestLog::d2lua_ov_3262, 4, "vn", ""),
-    D2LUA_OV(3263, "D2Client.UI.QuestLog.QUESTLOG_OnCloseClick", ::D2Client::UI::QuestLog::d2lua_ov_3263, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3264, "D2Client.UI.QuestLog.QUESTLOG_HandleSpecialPacket", ::D2Client::UI::QuestLog::d2lua_ov_3264, 4, "vp", "D2GSPacketSrv0x50"),
-    D2LUA_OV(3265, "D2Client.UI.QuestLog.QUESTLOG_CloseAndFreeImages", ::D2Client::UI::QuestLog::d2lua_ov_3265, 4, "v", ""),
-    D2LUA_OV(3266, "D2Client.UI.QuestLog.QUESTLOG_GetDrawPosition", ::D2Client::UI::QuestLog::d2lua_ov_3266, 4, "nn", ""),
-    D2LUA_OV(3267, "D2Client.UI.QuestLog.QUESTLOG_IsPointInQuestLog", ::D2Client::UI::QuestLog::d2lua_ov_3267, 4, "bnn", ""),
-    D2LUA_OV(3268, "D2Client.UI.QuestLog.QUESTLOG_OnQuestLogMouseDown", ::D2Client::UI::QuestLog::d2lua_ov_3268, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3269, "D2Client.UI.QuestLog.QUESTLOG_DrawQuestLogButton", ::D2Client::UI::QuestLog::d2lua_ov_3269, 4, "v", ""),
-    D2LUA_OV(3270, "D2Client.UI.QuestLog.QUESTLOG_SelectQuestByIndex", ::D2Client::UI::QuestLog::d2lua_ov_3270, 4, "vn", ""),
-    D2LUA_OV(3271, "D2Client.UI.QuestLog.QUESTLOG_ClearMissileFlagCb_Missile146", ::D2Client::UI::QuestLog::d2lua_ov_3271, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3272, "D2Client.UI.QuestLog.QUESTLOG_ClearMissileFlagCb_Missile527", ::D2Client::UI::QuestLog::d2lua_ov_3272, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3273, "D2Client.UI.QuestLog.QUESTLOG_HandleQuestStatePacket", ::D2Client::UI::QuestLog::d2lua_ov_3273, 4, "vnp", "D2GSPacketSrv0x5D"),
-    D2LUA_OV(3274, "D2Client.UI.QuestLog.QUESTLOG_ResetNpcDialogState", ::D2Client::UI::QuestLog::d2lua_ov_3274, 4, "v", ""),
-    D2LUA_OV(3275, "D2Client.UI.QuestLog.QUESTLOG_ResetQuestFilterArrays", ::D2Client::UI::QuestLog::d2lua_ov_3275, 4, "v", ""),
-    D2LUA_OV(3276, "D2Client.UI.QuestLog.QUESTLOG_ResetQuestSelections", ::D2Client::UI::QuestLog::d2lua_ov_3276, 4, "v", ""),
-    D2LUA_OV(3277, "D2Client.UI.QuestLog.QUESTLOG_GetQuestIdByIcon", ::D2Client::UI::QuestLog::d2lua_ov_3277, 4, "nn", ""),
-    D2LUA_OV(3278, "D2Client.UI.QuestLog.QUESTLOG_PlayLevelUpCinematic", ::D2Client::UI::QuestLog::d2lua_ov_3278, 4, "v", ""),
-    D2LUA_OV(3279, "D2Client.UI.QuestLog.QUESTLOG_PlayActBossCinematic", ::D2Client::UI::QuestLog::d2lua_ov_3279, 4, "v", ""),
-    D2LUA_OV(3280, "D2Client.UI.QuestLog.QUESTLOG_SetZooSpawnFlag", ::D2Client::UI::QuestLog::d2lua_ov_3280, 4, "vn", ""),
-    D2LUA_OV(3281, "D2Client.UI.QuestLog.QUESTLOG_GetZooSpawnFlag", ::D2Client::UI::QuestLog::d2lua_ov_3281, 4, "n", ""),
-    D2LUA_OV(3282, "D2Client.UI.QuestLog.QUESTLOG_FindZooDummyMonster", ::D2Client::UI::QuestLog::d2lua_ov_3282, 4, "b", ""),
-    D2LUA_OV(3283, "D2Client.UI.QuestLog.QUESTLOG_SpawnZooDummyMonsters", ::D2Client::UI::QuestLog::d2lua_ov_3283, 4, "vnn", ""),
-    D2LUA_OV(3284, "D2Client.UI.QuestLog.Unreferenced_004a3200", ::D2Client::UI::QuestLog::d2lua_ov_3284, 4, "pp", "uint8_t|uint8_t"),
-    D2LUA_OV(3285, "D2Client.UI.QuestLog.QUESTLOG_LoadQuestIconsForAct", ::D2Client::UI::QuestLog::d2lua_ov_3285, 4, "vnn", ""),
-    D2LUA_OV(3286, "D2Client.UI.QuestLog.GameOverWtf", ::D2Client::UI::QuestLog::d2lua_ov_3286, 4, "v", ""),
-    D2LUA_OV(3287, "D2Client.UI.QuestLog.DRAW_UI_Quest", ::D2Client::UI::QuestLog::d2lua_ov_3287, 4, "v", ""),
-    D2LUA_OV(3288, "D2Client.UI.QuestLog.QUESTLOG_OnMouseDown", ::D2Client::UI::QuestLog::d2lua_ov_3288, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3289, "D2Client.UI.QuestLog.QUESTLOG_ToggleQuestScreen", ::D2Client::UI::QuestLog::d2lua_ov_3289, 4, "vn", ""),
-    D2LUA_OV(3290, "D2Client.UI.QuestLog.NET_D2GS_CLIENT_Incoming0x52_QUESTSTATUS", ::D2Client::UI::QuestLog::d2lua_ov_3290, 4, "vp", "char"),
-    D2LUA_OV(3291, "D2Client.UI.QuestLog.QUESTLOG_OnButtonMouseUp", ::D2Client::UI::QuestLog::d2lua_ov_3291, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3292, "D2Client.UI.QuestLog.QUESTLOG_IsQuestAvailableForInteraction", ::D2Client::UI::QuestLog::d2lua_ov_3292, 4, "nn", ""),
-    D2LUA_OV(3293, "D2Client.UI.QuestLog.QUESTLOG_OnMouseUp", ::D2Client::UI::QuestLog::d2lua_ov_3293, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3294, "D2Client.UI.QuestLog.StaticInit_gaQuestLogPanelRects", ::D2Client::UI::QuestLog::d2lua_ov_3294, 4, "v", ""),
-    D2LUA_OV(3295, "D2Client.UI.QuestLog.StaticInit_gQuestLog", ::D2Client::UI::QuestLog::d2lua_ov_3295, 4, "v", ""),
+    D2LUA_OV(3246, "D2Client.UI.QuestLog.QUESTLOG_ResetQuestSelections_Unref_004a18f0", ::D2Client::UI::QuestLog::d2lua_ov_3246, 4, "v", ""),
+    D2LUA_OV(3247, "D2Client.UI.QuestLog.QUESTLOG_FindQuestIndexById", ::D2Client::UI::QuestLog::d2lua_ov_3247, 4, "nn", ""),
+    D2LUA_OV(3248, "D2Client.UI.QuestLog.QUESTLOG_FindQuestIndexByQuestId", ::D2Client::UI::QuestLog::d2lua_ov_3248, 4, "nn", ""),
+    D2LUA_OV(3249, "D2Client.UI.QuestLog.QUESTLOG_PopulateQuestEntry", ::D2Client::UI::QuestLog::d2lua_ov_3249, 4, "vp", "D2QuestLogEntryStrc"),
+    D2LUA_OV(3250, "D2Client.UI.QuestLog.QUESTLOG_SetActiveAct", ::D2Client::UI::QuestLog::d2lua_ov_3250, 4, "vn", ""),
+    D2LUA_OV(3251, "D2Client.UI.QuestLog.QUESTLOG_SetActiveActFromPlayerRoom", ::D2Client::UI::QuestLog::d2lua_ov_3251, 4, "v", ""),
+    D2LUA_OV(3252, "D2Client.UI.QuestLog.QUESTLOG_ResetState", ::D2Client::UI::QuestLog::d2lua_ov_3252, 4, "v", ""),
+    D2LUA_OV(3253, "D2Client.UI.QuestLog.LoadQuestimages", ::D2Client::UI::QuestLog::d2lua_ov_3253, 4, "v", ""),
+    D2LUA_OV(3254, "D2Client.UI.QuestLog.FreeQuestImages", ::D2Client::UI::QuestLog::d2lua_ov_3254, 4, "v", ""),
+    D2LUA_OV(3255, "D2Client.UI.QuestLog.QUESTLOG_FreeQuestImages_Thunk", ::D2Client::UI::QuestLog::d2lua_ov_3255, 4, "v", ""),
+    D2LUA_OV(3256, "D2Client.UI.QuestLog.QUESTLOG_HitTestCloseButton", ::D2Client::UI::QuestLog::d2lua_ov_3256, 4, "bnn", ""),
+    D2LUA_OV(3257, "D2Client.UI.QuestLog.QUESTLOG_HitTestQuestIcon", ::D2Client::UI::QuestLog::d2lua_ov_3257, 4, "nnn", ""),
+    D2LUA_OV(3258, "D2Client.UI.QuestLog.QUESTLOG_HitTestOpenButton", ::D2Client::UI::QuestLog::d2lua_ov_3258, 4, "bnn", ""),
+    D2LUA_OV(3259, "D2Client.UI.QuestLog.CloseQuestLogWeird", ::D2Client::UI::QuestLog::d2lua_ov_3259, 4, "nn", ""),
+    D2LUA_OV(3260, "D2Client.UI.QuestLog.QUESTLOG_HitTestActTab", ::D2Client::UI::QuestLog::d2lua_ov_3260, 4, "nnn", ""),
+    D2LUA_OV(3261, "D2Client.UI.QuestLog.QUESTLOG_AcknowledgeNewQuests", ::D2Client::UI::QuestLog::d2lua_ov_3261, 4, "vn", ""),
+    D2LUA_OV(3262, "D2Client.UI.QuestLog.QUESTLOG_ScrollCompleteCallback_ClearButton", ::D2Client::UI::QuestLog::d2lua_ov_3262, 4, "npnn", "void"),
+    D2LUA_OV(3263, "D2Client.UI.QuestLog.QUESTLOG_ShowQuestDescription", ::D2Client::UI::QuestLog::d2lua_ov_3263, 4, "vn", ""),
+    D2LUA_OV(3264, "D2Client.UI.QuestLog.QUESTLOG_OnCloseClick", ::D2Client::UI::QuestLog::d2lua_ov_3264, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3265, "D2Client.UI.QuestLog.QUESTLOG_HandleSpecialPacket", ::D2Client::UI::QuestLog::d2lua_ov_3265, 4, "vp", "D2GSPacketSrv0x50"),
+    D2LUA_OV(3266, "D2Client.UI.QuestLog.QUESTLOG_CloseAndFreeImages", ::D2Client::UI::QuestLog::d2lua_ov_3266, 4, "v", ""),
+    D2LUA_OV(3267, "D2Client.UI.QuestLog.QUESTLOG_GetDrawPosition", ::D2Client::UI::QuestLog::d2lua_ov_3267, 4, "nn", ""),
+    D2LUA_OV(3268, "D2Client.UI.QuestLog.QUESTLOG_IsPointInQuestLog", ::D2Client::UI::QuestLog::d2lua_ov_3268, 4, "bnn", ""),
+    D2LUA_OV(3269, "D2Client.UI.QuestLog.QUESTLOG_OnQuestLogMouseDown", ::D2Client::UI::QuestLog::d2lua_ov_3269, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3270, "D2Client.UI.QuestLog.QUESTLOG_DrawQuestLogButton", ::D2Client::UI::QuestLog::d2lua_ov_3270, 4, "v", ""),
+    D2LUA_OV(3271, "D2Client.UI.QuestLog.QUESTLOG_SelectQuestByIndex", ::D2Client::UI::QuestLog::d2lua_ov_3271, 4, "vn", ""),
+    D2LUA_OV(3272, "D2Client.UI.QuestLog.QUESTLOG_ClearMissileFlagCb_Missile146", ::D2Client::UI::QuestLog::d2lua_ov_3272, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3273, "D2Client.UI.QuestLog.QUESTLOG_ClearMissileFlagCb_Missile527", ::D2Client::UI::QuestLog::d2lua_ov_3273, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(3274, "D2Client.UI.QuestLog.QUESTLOG_HandleQuestStatePacket", ::D2Client::UI::QuestLog::d2lua_ov_3274, 4, "vnp", "D2GSPacketSrv0x5D"),
+    D2LUA_OV(3275, "D2Client.UI.QuestLog.QUESTLOG_ResetNpcDialogState", ::D2Client::UI::QuestLog::d2lua_ov_3275, 4, "v", ""),
+    D2LUA_OV(3276, "D2Client.UI.QuestLog.QUESTLOG_ResetQuestFilterArrays", ::D2Client::UI::QuestLog::d2lua_ov_3276, 4, "v", ""),
+    D2LUA_OV(3277, "D2Client.UI.QuestLog.QUESTLOG_ResetQuestSelections", ::D2Client::UI::QuestLog::d2lua_ov_3277, 4, "v", ""),
+    D2LUA_OV(3278, "D2Client.UI.QuestLog.QUESTLOG_GetQuestIdByIcon", ::D2Client::UI::QuestLog::d2lua_ov_3278, 4, "nn", ""),
+    D2LUA_OV(3279, "D2Client.UI.QuestLog.QUESTLOG_PlayLevelUpCinematic", ::D2Client::UI::QuestLog::d2lua_ov_3279, 4, "v", ""),
+    D2LUA_OV(3280, "D2Client.UI.QuestLog.QUESTLOG_PlayActBossCinematic", ::D2Client::UI::QuestLog::d2lua_ov_3280, 4, "v", ""),
+    D2LUA_OV(3281, "D2Client.UI.QuestLog.QUESTLOG_SetZooSpawnFlag", ::D2Client::UI::QuestLog::d2lua_ov_3281, 4, "vn", ""),
+    D2LUA_OV(3282, "D2Client.UI.QuestLog.QUESTLOG_GetZooSpawnFlag", ::D2Client::UI::QuestLog::d2lua_ov_3282, 4, "n", ""),
+    D2LUA_OV(3283, "D2Client.UI.QuestLog.QUESTLOG_FindZooDummyMonster", ::D2Client::UI::QuestLog::d2lua_ov_3283, 4, "b", ""),
+    D2LUA_OV(3284, "D2Client.UI.QuestLog.QUESTLOG_SpawnZooDummyMonsters", ::D2Client::UI::QuestLog::d2lua_ov_3284, 4, "vnn", ""),
+    D2LUA_OV(3285, "D2Client.UI.QuestLog.Unreferenced_004a3200", ::D2Client::UI::QuestLog::d2lua_ov_3285, 4, "pp", "uint8_t|uint8_t"),
+    D2LUA_OV(3286, "D2Client.UI.QuestLog.QUESTLOG_LoadQuestIconsForAct", ::D2Client::UI::QuestLog::d2lua_ov_3286, 4, "vnn", ""),
+    D2LUA_OV(3287, "D2Client.UI.QuestLog.GameOverWtf", ::D2Client::UI::QuestLog::d2lua_ov_3287, 4, "v", ""),
+    D2LUA_OV(3288, "D2Client.UI.QuestLog.DRAW_UI_Quest", ::D2Client::UI::QuestLog::d2lua_ov_3288, 4, "v", ""),
+    D2LUA_OV(3289, "D2Client.UI.QuestLog.QUESTLOG_OnMouseDown", ::D2Client::UI::QuestLog::d2lua_ov_3289, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3290, "D2Client.UI.QuestLog.QUESTLOG_ToggleQuestScreen", ::D2Client::UI::QuestLog::d2lua_ov_3290, 4, "vn", ""),
+    D2LUA_OV(3291, "D2Client.UI.QuestLog.NET_D2GS_CLIENT_Incoming0x52_QUESTSTATUS", ::D2Client::UI::QuestLog::d2lua_ov_3291, 4, "vp", "char"),
+    D2LUA_OV(3292, "D2Client.UI.QuestLog.QUESTLOG_OnButtonMouseUp", ::D2Client::UI::QuestLog::d2lua_ov_3292, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3293, "D2Client.UI.QuestLog.QUESTLOG_IsQuestAvailableForInteraction", ::D2Client::UI::QuestLog::d2lua_ov_3293, 4, "nn", ""),
+    D2LUA_OV(3294, "D2Client.UI.QuestLog.QUESTLOG_OnMouseUp", ::D2Client::UI::QuestLog::d2lua_ov_3294, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3295, "D2Client.UI.QuestLog.StaticInit_gaQuestLogPanelRects", ::D2Client::UI::QuestLog::d2lua_ov_3295, 4, "v", ""),
+    D2LUA_OV(3296, "D2Client.UI.QuestLog.StaticInit_gQuestLog", ::D2Client::UI::QuestLog::d2lua_ov_3296, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_QuestLog = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,18 +4,18 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::UNIT::Monster { constexpr auto d2lua_ov_11188 = &SetComponent; }
-namespace D2Game::UNIT::Monster { constexpr auto d2lua_ov_11189 = &GetAiGeneral; }
-namespace D2Game::UNIT::Monster { constexpr auto d2lua_ov_11190 = &Unreferenced_00541880; }
+namespace D2Game::UNIT::Monster { constexpr auto d2lua_ov_11189 = &SetComponent; }
+namespace D2Game::UNIT::Monster { constexpr auto d2lua_ov_11190 = &GetAiGeneral; }
+namespace D2Game::UNIT::Monster { constexpr auto d2lua_ov_11191 = &Unreferenced_00541880; }
 
-D2LUA_OV_CHECK("D2Game.UNIT.Monster.SetComponent", ::D2Game::UNIT::Monster::d2lua_ov_11188, "vwnn");
-D2LUA_OV_CHECK("D2Game.UNIT.Monster.GetAiGeneral", ::D2Game::UNIT::Monster::d2lua_ov_11189, "pw");
-D2LUA_OV_CHECK("D2Game.UNIT.Monster.Unreferenced_00541880", ::D2Game::UNIT::Monster::d2lua_ov_11190, "vpn");
+D2LUA_OV_CHECK("D2Game.UNIT.Monster.SetComponent", ::D2Game::UNIT::Monster::d2lua_ov_11189, "vwnn");
+D2LUA_OV_CHECK("D2Game.UNIT.Monster.GetAiGeneral", ::D2Game::UNIT::Monster::d2lua_ov_11190, "pw");
+D2LUA_OV_CHECK("D2Game.UNIT.Monster.Unreferenced_00541880", ::D2Game::UNIT::Monster::d2lua_ov_11191, "vpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11188, "D2Game.UNIT.Monster.SetComponent", ::D2Game::UNIT::Monster::d2lua_ov_11188, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(11189, "D2Game.UNIT.Monster.GetAiGeneral", ::D2Game::UNIT::Monster::d2lua_ov_11189, 2, "pw", "D2AiGeneralStrc|D2UnitStrc"),
-    D2LUA_OV(11190, "D2Game.UNIT.Monster.Unreferenced_00541880", ::D2Game::UNIT::Monster::d2lua_ov_11190, 2, "vpn", "uint8_t"),
+    D2LUA_OV(11189, "D2Game.UNIT.Monster.SetComponent", ::D2Game::UNIT::Monster::d2lua_ov_11189, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(11190, "D2Game.UNIT.Monster.GetAiGeneral", ::D2Game::UNIT::Monster::d2lua_ov_11190, 2, "pw", "D2AiGeneralStrc|D2UnitStrc"),
+    D2LUA_OV(11191, "D2Game.UNIT.Monster.Unreferenced_00541880", ::D2Game::UNIT::Monster::d2lua_ov_11191, 2, "vpn", "uint8_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Unit_Monster = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
