@@ -463,6 +463,28 @@
         }
       ],
       "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??0ButtonWrapperClass@@QAE@HHHP6AHXZ@Z$0",
+      "address": "006ca0f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca0f0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??0ButtonWrapperClass@@QAE@HHHP6AHXZ@Z$1",
+      "address": "006ca0f8",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca0f8"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }
