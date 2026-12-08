@@ -9698,17 +9698,16 @@ __attribute__((noinline)) inline uint32_t __fastcall UNIT_GetModuloFromSeed(D2Se
 #ifndef D2_DEFINED_INLINE_0045c3e0
 #define D2_DEFINED_INLINE_0045c3e0
 __attribute__((noinline)) inline uint32_t __fastcall RANDOM_RandomNumberSelector(D2SeedStrc * pSeed, uint32_t nModulo) {
-    uint32_t DVar1;
-    if ((int)nModulo <= 0) {
-      return 0;
+    uint32_t nResult;
+    int nMax = (int)nModulo;
+    if (nMax <= 0) {
+      nResult = 0;
+    } else if ((nMax - 1) & nMax) {
+      nResult = D2_SeedRoll(pSeed) % (uint32_t)nMax;
+    } else {
+      nResult = D2_SeedRoll(pSeed) & (uint32_t)(nMax - 1);
     }
-    if (nModulo & nModulo - 1) {
-      DVar1 = D2_SeedRoll(pSeed);
-      return (uint32_t)(DVar1 % nModulo);
-    }
-
-    DVar1 = D2_SeedRoll(pSeed);
-    return nModulo - 1 & DVar1;
+    return nResult;
 }
 #endif // D2_DEFINED_INLINE_0045c3e0
 } // namespace D2Common::Seed
