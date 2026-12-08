@@ -4,123 +4,123 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9568 = &PLRSAVE_GetTime32; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9569 = &Unreferenced_00568d70; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9570 = &FindEndOfString; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9571 = &PLAYERSAVE2_LoadOldSavegame_ReturnZero; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9572 = &GetItemIndexInList; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9573 = &SaveMercData; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9574 = &SaveHeader; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9575 = &SaveQuests; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9576 = &SaveWaypoints; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9577 = &SaveNPC; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9578 = &SaveStats; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9579 = &SaveSkills; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9580 = &SaveItems; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9581 = &SaveCorpseItems; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9582 = &SaveMercItems; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9583 = &SaveGolemItems; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9584 = &MakeSaveFile; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9585 = &CalculateGetFlags; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9586 = static_cast<void (__fastcall *)(D2SaveHotKeyStrc *, uint32_t *, uint32_t *, uint32_t *)>(&SetHotkey); }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9587 = &PLAYERSAVE_LinkPlayerToUnit; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9588 = &PLAYERSAVE_CreateNewCharacter; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9589 = &PLAYERSAVE_ParseHeaderAndCreateUnit; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9590 = &PLRSAVE_ReadQuestsFromBuffer; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9591 = &ReadWaypoints; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9592 = &LoadPlayerIntro; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9593 = &ReadStatsLong; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9594 = &ReadStats; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9595 = &PLRSAVE_SetSkillIfNonZero; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9596 = &LoadHardSkills; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9597 = &PLRSAVE_LoadItemsFromBuffer; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9598 = &PLRSAVE_LoadCorpseFromBuffer; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9599 = &LoadMerc; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9600 = &LoadMerc2; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9601 = &CreateItemIronGolemItem; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9602 = &LoadGolem; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9603 = &HOTKEY_GetAssignedItemGUID; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9604 = &SetStatsAndHotkeys; }
-namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9605 = &PLAYERSAVE_LoadModernFormat; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9569 = &PLRSAVE_GetTime32; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9570 = &Unreferenced_00568d70; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9571 = &FindEndOfString; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9572 = &PLAYERSAVE2_LoadOldSavegame_ReturnZero; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9573 = &GetItemIndexInList; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9574 = &SaveMercData; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9575 = &SaveHeader; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9576 = &SaveQuests; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9577 = &SaveWaypoints; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9578 = &SaveNPC; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9579 = &SaveStats; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9580 = &SaveSkills; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9581 = &SaveItems; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9582 = &SaveCorpseItems; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9583 = &SaveMercItems; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9584 = &SaveGolemItems; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9585 = &MakeSaveFile; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9586 = &CalculateGetFlags; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9587 = static_cast<void (__fastcall *)(D2SaveHotKeyStrc *, uint32_t *, uint32_t *, uint32_t *)>(&SetHotkey); }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9588 = &PLAYERSAVE_LinkPlayerToUnit; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9589 = &PLAYERSAVE_CreateNewCharacter; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9590 = &PLAYERSAVE_ParseHeaderAndCreateUnit; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9591 = &PLRSAVE_ReadQuestsFromBuffer; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9592 = &ReadWaypoints; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9593 = &LoadPlayerIntro; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9594 = &ReadStatsLong; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9595 = &ReadStats; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9596 = &PLRSAVE_SetSkillIfNonZero; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9597 = &LoadHardSkills; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9598 = &PLRSAVE_LoadItemsFromBuffer; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9599 = &PLRSAVE_LoadCorpseFromBuffer; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9600 = &LoadMerc; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9601 = &LoadMerc2; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9602 = &CreateItemIronGolemItem; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9603 = &LoadGolem; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9604 = &HOTKEY_GetAssignedItemGUID; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9605 = &SetStatsAndHotkeys; }
+namespace D2Game::PLAYER::PlayerSave2 { constexpr auto d2lua_ov_9606 = &PLAYERSAVE_LoadModernFormat; }
 
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLRSAVE_GetTime32", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9568, "np");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.Unreferenced_00568d70", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9569, "n");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.FindEndOfString", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9570, "npn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLAYERSAVE2_LoadOldSavegame_ReturnZero", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9571, "npw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.GetItemIndexInList", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9572, "npwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveMercData", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9573, "vpwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveHeader", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9574, "npwpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveQuests", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9575, "npwpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveWaypoints", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9576, "npwpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveNPC", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9577, "npwpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveStats", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9578, "npwpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveSkills", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9579, "npwpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveItems", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9580, "npwppnnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveCorpseItems", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9581, "npwppnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveMercItems", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9582, "npwppnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveGolemItems", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9583, "npwppnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.MakeSaveFile", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9584, "npwppnnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.CalculateGetFlags", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9585, "npnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SetHotkey", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9586, "vpppp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLAYERSAVE_LinkPlayerToUnit", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9587, "vpwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLAYERSAVE_CreateNewCharacter", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9588, "nppp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLAYERSAVE_ParseHeaderAndCreateUnit", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9589, "nppppp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLRSAVE_ReadQuestsFromBuffer", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9590, "npwppn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.ReadWaypoints", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9591, "npwppn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.LoadPlayerIntro", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9592, "npwppn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.ReadStatsLong", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9593, "npwppn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.ReadStats", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9594, "npwppnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLRSAVE_SetSkillIfNonZero", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9595, "vnwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.LoadHardSkills", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9596, "npwppnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLRSAVE_LoadItemsFromBuffer", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9597, "npwppnnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLRSAVE_LoadCorpseFromBuffer", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9598, "npwppnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.LoadMerc", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9599, "wpwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.LoadMerc2", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9600, "npwwppnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.CreateItemIronGolemItem", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9601, "npwpppn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.LoadGolem", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9602, "npwppn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.HOTKEY_GetAssignedItemGUID", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9603, "npwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SetStatsAndHotkeys", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9604, "vpwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLAYERSAVE_LoadModernFormat", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9605, "npppnppnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLRSAVE_GetTime32", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9569, "np");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.Unreferenced_00568d70", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9570, "n");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.FindEndOfString", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9571, "npn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLAYERSAVE2_LoadOldSavegame_ReturnZero", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9572, "npw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.GetItemIndexInList", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9573, "npwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveMercData", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9574, "vpwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveHeader", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9575, "npwpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveQuests", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9576, "npwpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveWaypoints", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9577, "npwpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveNPC", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9578, "npwpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveStats", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9579, "npwpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveSkills", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9580, "npwpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveItems", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9581, "npwppnnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveCorpseItems", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9582, "npwppnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveMercItems", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9583, "npwppnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SaveGolemItems", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9584, "npwppnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.MakeSaveFile", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9585, "npwppnnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.CalculateGetFlags", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9586, "npnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SetHotkey", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9587, "vpppp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLAYERSAVE_LinkPlayerToUnit", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9588, "vpwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLAYERSAVE_CreateNewCharacter", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9589, "nppp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLAYERSAVE_ParseHeaderAndCreateUnit", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9590, "nppppp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLRSAVE_ReadQuestsFromBuffer", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9591, "npwppn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.ReadWaypoints", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9592, "npwppn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.LoadPlayerIntro", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9593, "npwppn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.ReadStatsLong", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9594, "npwppn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.ReadStats", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9595, "npwppnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLRSAVE_SetSkillIfNonZero", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9596, "vnwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.LoadHardSkills", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9597, "npwppnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLRSAVE_LoadItemsFromBuffer", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9598, "npwppnnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLRSAVE_LoadCorpseFromBuffer", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9599, "npwppnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.LoadMerc", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9600, "wpwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.LoadMerc2", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9601, "npwwppnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.CreateItemIronGolemItem", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9602, "npwpppn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.LoadGolem", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9603, "npwppn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.HOTKEY_GetAssignedItemGUID", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9604, "npwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.SetStatsAndHotkeys", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9605, "vpwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerSave2.PLAYERSAVE_LoadModernFormat", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9606, "npppnppnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(9568, "D2Game.PLAYER.PlayerSave2.PLRSAVE_GetTime32", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9568, 2, "np", "__time32_t"),
-    D2LUA_OV(9569, "D2Game.PLAYER.PlayerSave2.Unreferenced_00568d70", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9569, 2, "n", ""),
-    D2LUA_OV(9570, "D2Game.PLAYER.PlayerSave2.FindEndOfString", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9570, 2, "npn", "char"),
-    D2LUA_OV(9571, "D2Game.PLAYER.PlayerSave2.PLAYERSAVE2_LoadOldSavegame_ReturnZero", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9571, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9572, "D2Game.PLAYER.PlayerSave2.GetItemIndexInList", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9572, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9573, "D2Game.PLAYER.PlayerSave2.SaveMercData", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9573, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2SaveFileHeaderStrc"),
-    D2LUA_OV(9574, "D2Game.PLAYER.PlayerSave2.SaveHeader", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9574, 2, "npwpp", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t"),
-    D2LUA_OV(9575, "D2Game.PLAYER.PlayerSave2.SaveQuests", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9575, 2, "npwpp", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t"),
-    D2LUA_OV(9576, "D2Game.PLAYER.PlayerSave2.SaveWaypoints", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9576, 2, "npwpp", "SGAMEDATA|D2UnitStrc|uint8_t|uint32_t"),
-    D2LUA_OV(9577, "D2Game.PLAYER.PlayerSave2.SaveNPC", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9577, 2, "npwpp", "SGAMEDATA|D2UnitStrc|uint8_t|uint32_t"),
-    D2LUA_OV(9578, "D2Game.PLAYER.PlayerSave2.SaveStats", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9578, 2, "npwpp", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t"),
-    D2LUA_OV(9579, "D2Game.PLAYER.PlayerSave2.SaveSkills", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9579, 2, "npwpp", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t"),
-    D2LUA_OV(9580, "D2Game.PLAYER.PlayerSave2.SaveItems", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9580, 2, "npwppnnn", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t"),
-    D2LUA_OV(9581, "D2Game.PLAYER.PlayerSave2.SaveCorpseItems", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9581, 2, "npwppnn", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t"),
-    D2LUA_OV(9582, "D2Game.PLAYER.PlayerSave2.SaveMercItems", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9582, 2, "npwppnn", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t"),
-    D2LUA_OV(9583, "D2Game.PLAYER.PlayerSave2.SaveGolemItems", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9583, 2, "npwppnn", "SGAMEDATA|D2UnitStrc|char|uint8_t"),
-    D2LUA_OV(9584, "D2Game.PLAYER.PlayerSave2.MakeSaveFile", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9584, 2, "npwppnnn", "SGAMEDATA|D2UnitStrc|uint8_t|int"),
-    D2LUA_OV(9585, "D2Game.PLAYER.PlayerSave2.CalculateGetFlags", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9585, 2, "npnp", "SGAMEDATA|D2ClientStrc"),
-    D2LUA_OV(9586, "D2Game.PLAYER.PlayerSave2.SetHotkey", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9586, 2, "vpppp", "D2SaveHotKeyStrc|uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(9587, "D2Game.PLAYER.PlayerSave2.PLAYERSAVE_LinkPlayerToUnit", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9587, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(9588, "D2Game.PLAYER.PlayerSave2.PLAYERSAVE_CreateNewCharacter", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9588, 2, "nppp", "D2ClientStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9589, "D2Game.PLAYER.PlayerSave2.PLAYERSAVE_ParseHeaderAndCreateUnit", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9589, 2, "nppppp", "SGAMEDATA|D2ClientStrc|D2SaveFileHeaderStrc|D2SaveFileHeaderStrc|D2UnitStrc"),
-    D2LUA_OV(9590, "D2Game.PLAYER.PlayerSave2.PLRSAVE_ReadQuestsFromBuffer", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9590, 2, "npwppn", "SGAMEDATA|D2UnitStrc|int|int"),
-    D2LUA_OV(9591, "D2Game.PLAYER.PlayerSave2.ReadWaypoints", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9591, 2, "npwppn", "SGAMEDATA|D2UnitStrc|short|short"),
-    D2LUA_OV(9592, "D2Game.PLAYER.PlayerSave2.LoadPlayerIntro", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9592, 2, "npwppn", "SGAMEDATA|D2UnitStrc|short|short"),
-    D2LUA_OV(9593, "D2Game.PLAYER.PlayerSave2.ReadStatsLong", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9593, 2, "npwppn", "SGAMEDATA|D2UnitStrc|short|short"),
-    D2LUA_OV(9594, "D2Game.PLAYER.PlayerSave2.ReadStats", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9594, 2, "npwppnn", "SGAMEDATA|D2UnitStrc|short|short"),
-    D2LUA_OV(9595, "D2Game.PLAYER.PlayerSave2.PLRSAVE_SetSkillIfNonZero", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9595, 2, "vnwnn", "D2UnitStrc"),
-    D2LUA_OV(9596, "D2Game.PLAYER.PlayerSave2.LoadHardSkills", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9596, 2, "npwppnn", "SGAMEDATA|D2UnitStrc|short|short"),
-    D2LUA_OV(9597, "D2Game.PLAYER.PlayerSave2.PLRSAVE_LoadItemsFromBuffer", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9597, 2, "npwppnnp", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t|int"),
-    D2LUA_OV(9598, "D2Game.PLAYER.PlayerSave2.PLRSAVE_LoadCorpseFromBuffer", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9598, 2, "npwppnp", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t|int"),
-    D2LUA_OV(9599, "D2Game.PLAYER.PlayerSave2.LoadMerc", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9599, 2, "wpwpn", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2MercSaveDataStrc"),
-    D2LUA_OV(9600, "D2Game.PLAYER.PlayerSave2.LoadMerc2", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9600, 2, "npwwppnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|uint8_t|uint8_t|int"),
-    D2LUA_OV(9601, "D2Game.PLAYER.PlayerSave2.CreateItemIronGolemItem", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9601, 2, "npwpppn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|uint8_t|uint8_t"),
-    D2LUA_OV(9602, "D2Game.PLAYER.PlayerSave2.LoadGolem", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9602, 2, "npwppn", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t"),
-    D2LUA_OV(9603, "D2Game.PLAYER.PlayerSave2.HOTKEY_GetAssignedItemGUID", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9603, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9604, "D2Game.PLAYER.PlayerSave2.SetStatsAndHotkeys", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9604, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9605, "D2Game.PLAYER.PlayerSave2.PLAYERSAVE_LoadModernFormat", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9605, 2, "npppnppnn", "SGAMEDATA|D2ClientStrc|D2SaveFileHeaderStrc|D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(9569, "D2Game.PLAYER.PlayerSave2.PLRSAVE_GetTime32", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9569, 2, "np", "__time32_t"),
+    D2LUA_OV(9570, "D2Game.PLAYER.PlayerSave2.Unreferenced_00568d70", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9570, 2, "n", ""),
+    D2LUA_OV(9571, "D2Game.PLAYER.PlayerSave2.FindEndOfString", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9571, 2, "npn", "char"),
+    D2LUA_OV(9572, "D2Game.PLAYER.PlayerSave2.PLAYERSAVE2_LoadOldSavegame_ReturnZero", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9572, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9573, "D2Game.PLAYER.PlayerSave2.GetItemIndexInList", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9573, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9574, "D2Game.PLAYER.PlayerSave2.SaveMercData", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9574, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2SaveFileHeaderStrc"),
+    D2LUA_OV(9575, "D2Game.PLAYER.PlayerSave2.SaveHeader", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9575, 2, "npwpp", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t"),
+    D2LUA_OV(9576, "D2Game.PLAYER.PlayerSave2.SaveQuests", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9576, 2, "npwpp", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t"),
+    D2LUA_OV(9577, "D2Game.PLAYER.PlayerSave2.SaveWaypoints", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9577, 2, "npwpp", "SGAMEDATA|D2UnitStrc|uint8_t|uint32_t"),
+    D2LUA_OV(9578, "D2Game.PLAYER.PlayerSave2.SaveNPC", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9578, 2, "npwpp", "SGAMEDATA|D2UnitStrc|uint8_t|uint32_t"),
+    D2LUA_OV(9579, "D2Game.PLAYER.PlayerSave2.SaveStats", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9579, 2, "npwpp", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t"),
+    D2LUA_OV(9580, "D2Game.PLAYER.PlayerSave2.SaveSkills", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9580, 2, "npwpp", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t"),
+    D2LUA_OV(9581, "D2Game.PLAYER.PlayerSave2.SaveItems", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9581, 2, "npwppnnn", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t"),
+    D2LUA_OV(9582, "D2Game.PLAYER.PlayerSave2.SaveCorpseItems", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9582, 2, "npwppnn", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t"),
+    D2LUA_OV(9583, "D2Game.PLAYER.PlayerSave2.SaveMercItems", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9583, 2, "npwppnn", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t"),
+    D2LUA_OV(9584, "D2Game.PLAYER.PlayerSave2.SaveGolemItems", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9584, 2, "npwppnn", "SGAMEDATA|D2UnitStrc|char|uint8_t"),
+    D2LUA_OV(9585, "D2Game.PLAYER.PlayerSave2.MakeSaveFile", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9585, 2, "npwppnnn", "SGAMEDATA|D2UnitStrc|uint8_t|int"),
+    D2LUA_OV(9586, "D2Game.PLAYER.PlayerSave2.CalculateGetFlags", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9586, 2, "npnp", "SGAMEDATA|D2ClientStrc"),
+    D2LUA_OV(9587, "D2Game.PLAYER.PlayerSave2.SetHotkey", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9587, 2, "vpppp", "D2SaveHotKeyStrc|uint32_t|uint32_t|uint32_t"),
+    D2LUA_OV(9588, "D2Game.PLAYER.PlayerSave2.PLAYERSAVE_LinkPlayerToUnit", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9588, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(9589, "D2Game.PLAYER.PlayerSave2.PLAYERSAVE_CreateNewCharacter", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9589, 2, "nppp", "D2ClientStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9590, "D2Game.PLAYER.PlayerSave2.PLAYERSAVE_ParseHeaderAndCreateUnit", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9590, 2, "nppppp", "SGAMEDATA|D2ClientStrc|D2SaveFileHeaderStrc|D2SaveFileHeaderStrc|D2UnitStrc"),
+    D2LUA_OV(9591, "D2Game.PLAYER.PlayerSave2.PLRSAVE_ReadQuestsFromBuffer", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9591, 2, "npwppn", "SGAMEDATA|D2UnitStrc|int|int"),
+    D2LUA_OV(9592, "D2Game.PLAYER.PlayerSave2.ReadWaypoints", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9592, 2, "npwppn", "SGAMEDATA|D2UnitStrc|short|short"),
+    D2LUA_OV(9593, "D2Game.PLAYER.PlayerSave2.LoadPlayerIntro", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9593, 2, "npwppn", "SGAMEDATA|D2UnitStrc|short|short"),
+    D2LUA_OV(9594, "D2Game.PLAYER.PlayerSave2.ReadStatsLong", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9594, 2, "npwppn", "SGAMEDATA|D2UnitStrc|short|short"),
+    D2LUA_OV(9595, "D2Game.PLAYER.PlayerSave2.ReadStats", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9595, 2, "npwppnn", "SGAMEDATA|D2UnitStrc|short|short"),
+    D2LUA_OV(9596, "D2Game.PLAYER.PlayerSave2.PLRSAVE_SetSkillIfNonZero", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9596, 2, "vnwnn", "D2UnitStrc"),
+    D2LUA_OV(9597, "D2Game.PLAYER.PlayerSave2.LoadHardSkills", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9597, 2, "npwppnn", "SGAMEDATA|D2UnitStrc|short|short"),
+    D2LUA_OV(9598, "D2Game.PLAYER.PlayerSave2.PLRSAVE_LoadItemsFromBuffer", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9598, 2, "npwppnnp", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t|int"),
+    D2LUA_OV(9599, "D2Game.PLAYER.PlayerSave2.PLRSAVE_LoadCorpseFromBuffer", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9599, 2, "npwppnp", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t|int"),
+    D2LUA_OV(9600, "D2Game.PLAYER.PlayerSave2.LoadMerc", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9600, 2, "wpwpn", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2MercSaveDataStrc"),
+    D2LUA_OV(9601, "D2Game.PLAYER.PlayerSave2.LoadMerc2", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9601, 2, "npwwppnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|uint8_t|uint8_t|int"),
+    D2LUA_OV(9602, "D2Game.PLAYER.PlayerSave2.CreateItemIronGolemItem", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9602, 2, "npwpppn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|uint8_t|uint8_t"),
+    D2LUA_OV(9603, "D2Game.PLAYER.PlayerSave2.LoadGolem", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9603, 2, "npwppn", "SGAMEDATA|D2UnitStrc|uint8_t|uint8_t"),
+    D2LUA_OV(9604, "D2Game.PLAYER.PlayerSave2.HOTKEY_GetAssignedItemGUID", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9604, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9605, "D2Game.PLAYER.PlayerSave2.SetStatsAndHotkeys", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9605, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9606, "D2Game.PLAYER.PlayerSave2.PLAYERSAVE_LoadModernFormat", ::D2Game::PLAYER::PlayerSave2::d2lua_ov_9606, 2, "npppnppnn", "SGAMEDATA|D2ClientStrc|D2SaveFileHeaderStrc|D2UnitStrc|D2RoomStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Player_PlayerSave2 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

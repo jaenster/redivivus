@@ -4,93 +4,93 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11005 = &SKILLPAL_SrvStFn29_Sacrifice; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11006 = &Skills_SrvDoFunc_064_Sacrifice; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11007 = &Skills_SrvDoFunc_150_Smite; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11008 = &SKILLPAL_OnAuraExpire; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11009 = &SKILLPAL_ReducePoisonAndCurseDuration; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11010 = &SKILLPAL_ApplyAuraStateToTarget; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11011 = &Skills_SrvDoFunc_065_Prayer; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11012 = &SKILLPAL_IsUnitOutsideTown; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11013 = &SKILLPAL_AuraCallback_OffensiveAura; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11014 = &Skills_SrvDoFunc_066_Conviction; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11015 = &SKILPAL_SrvStFn31_Charge; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11016 = &SKILLPAL_FindChargeTarget; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11017 = &SKILLPAL_GetAttackFrameIndex; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11018 = &Skills_SrvDoFunc_067_Charge; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11019 = &SKILLPAL_RollRandomDamage; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11020 = &SKILPAL_SrvStFn35_Vengeance; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11021 = &Skills_SrvDoFunc_073_BlessedHammer; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11022 = &SKILPAL_SrvStFn36_HolyShield; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11023 = &SKILLPAL_OnConversionExpire; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11024 = &SKILLPAL_CanConvertTarget; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11025 = &Skills_SrvDoFunc_079_Conversion; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11026 = &Skills_SrvDoFunc_080_FistOfTheHeavens; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11027 = &SKILLPAL_OnFreezeExpire; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11028 = &SKILL_HitTargetApplyDamageAndShatter; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11029 = &Skills_SrvDoFunc_081_HolyFreeze; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11030 = &SKILLPAL_ApplyRedemptionEffect; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11031 = &SKILLPAL_AuraCallback_Redemption; }
-namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11032 = &Skills_SrvDoFunc_082_Redemption; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11006 = &SKILLPAL_SrvStFn29_Sacrifice; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11007 = &Skills_SrvDoFunc_064_Sacrifice; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11008 = &Skills_SrvDoFunc_150_Smite; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11009 = &SKILLPAL_OnAuraExpire; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11010 = &SKILLPAL_ReducePoisonAndCurseDuration; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11011 = &SKILLPAL_ApplyAuraStateToTarget; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11012 = &Skills_SrvDoFunc_065_Prayer; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11013 = &SKILLPAL_IsUnitOutsideTown; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11014 = &SKILLPAL_AuraCallback_OffensiveAura; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11015 = &Skills_SrvDoFunc_066_Conviction; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11016 = &SKILPAL_SrvStFn31_Charge; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11017 = &SKILLPAL_FindChargeTarget; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11018 = &SKILLPAL_GetAttackFrameIndex; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11019 = &Skills_SrvDoFunc_067_Charge; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11020 = &SKILLPAL_RollRandomDamage; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11021 = &SKILPAL_SrvStFn35_Vengeance; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11022 = &Skills_SrvDoFunc_073_BlessedHammer; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11023 = &SKILPAL_SrvStFn36_HolyShield; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11024 = &SKILLPAL_OnConversionExpire; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11025 = &SKILLPAL_CanConvertTarget; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11026 = &Skills_SrvDoFunc_079_Conversion; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11027 = &Skills_SrvDoFunc_080_FistOfTheHeavens; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11028 = &SKILLPAL_OnFreezeExpire; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11029 = &SKILL_HitTargetApplyDamageAndShatter; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11030 = &Skills_SrvDoFunc_081_HolyFreeze; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11031 = &SKILLPAL_ApplyRedemptionEffect; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11032 = &SKILLPAL_AuraCallback_Redemption; }
+namespace D2Game::SKILLS::SkillPal { constexpr auto d2lua_ov_11033 = &Skills_SrvDoFunc_082_Redemption; }
 
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_SrvStFn29_Sacrifice", ::D2Game::SKILLS::SkillPal::d2lua_ov_11005, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_064_Sacrifice", ::D2Game::SKILLS::SkillPal::d2lua_ov_11006, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_150_Smite", ::D2Game::SKILLS::SkillPal::d2lua_ov_11007, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_OnAuraExpire", ::D2Game::SKILLS::SkillPal::d2lua_ov_11008, "vwnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_ReducePoisonAndCurseDuration", ::D2Game::SKILLS::SkillPal::d2lua_ov_11009, "npwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_ApplyAuraStateToTarget", ::D2Game::SKILLS::SkillPal::d2lua_ov_11010, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_065_Prayer", ::D2Game::SKILLS::SkillPal::d2lua_ov_11011, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_IsUnitOutsideTown", ::D2Game::SKILLS::SkillPal::d2lua_ov_11012, "nw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_AuraCallback_OffensiveAura", ::D2Game::SKILLS::SkillPal::d2lua_ov_11013, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_066_Conviction", ::D2Game::SKILLS::SkillPal::d2lua_ov_11014, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILPAL_SrvStFn31_Charge", ::D2Game::SKILLS::SkillPal::d2lua_ov_11015, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_FindChargeTarget", ::D2Game::SKILLS::SkillPal::d2lua_ov_11016, "wpwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_GetAttackFrameIndex", ::D2Game::SKILLS::SkillPal::d2lua_ov_11017, "nw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_067_Charge", ::D2Game::SKILLS::SkillPal::d2lua_ov_11018, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_RollRandomDamage", ::D2Game::SKILLS::SkillPal::d2lua_ov_11019, "nw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILPAL_SrvStFn35_Vengeance", ::D2Game::SKILLS::SkillPal::d2lua_ov_11020, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_073_BlessedHammer", ::D2Game::SKILLS::SkillPal::d2lua_ov_11021, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILPAL_SrvStFn36_HolyShield", ::D2Game::SKILLS::SkillPal::d2lua_ov_11022, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_OnConversionExpire", ::D2Game::SKILLS::SkillPal::d2lua_ov_11023, "vwnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_CanConvertTarget", ::D2Game::SKILLS::SkillPal::d2lua_ov_11024, "nwnnnw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_079_Conversion", ::D2Game::SKILLS::SkillPal::d2lua_ov_11025, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_080_FistOfTheHeavens", ::D2Game::SKILLS::SkillPal::d2lua_ov_11026, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_OnFreezeExpire", ::D2Game::SKILLS::SkillPal::d2lua_ov_11027, "vwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILL_HitTargetApplyDamageAndShatter", ::D2Game::SKILLS::SkillPal::d2lua_ov_11028, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_081_HolyFreeze", ::D2Game::SKILLS::SkillPal::d2lua_ov_11029, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_ApplyRedemptionEffect", ::D2Game::SKILLS::SkillPal::d2lua_ov_11030, "npwwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_AuraCallback_Redemption", ::D2Game::SKILLS::SkillPal::d2lua_ov_11031, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_082_Redemption", ::D2Game::SKILLS::SkillPal::d2lua_ov_11032, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_SrvStFn29_Sacrifice", ::D2Game::SKILLS::SkillPal::d2lua_ov_11006, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_064_Sacrifice", ::D2Game::SKILLS::SkillPal::d2lua_ov_11007, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_150_Smite", ::D2Game::SKILLS::SkillPal::d2lua_ov_11008, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_OnAuraExpire", ::D2Game::SKILLS::SkillPal::d2lua_ov_11009, "vwnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_ReducePoisonAndCurseDuration", ::D2Game::SKILLS::SkillPal::d2lua_ov_11010, "npwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_ApplyAuraStateToTarget", ::D2Game::SKILLS::SkillPal::d2lua_ov_11011, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_065_Prayer", ::D2Game::SKILLS::SkillPal::d2lua_ov_11012, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_IsUnitOutsideTown", ::D2Game::SKILLS::SkillPal::d2lua_ov_11013, "nw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_AuraCallback_OffensiveAura", ::D2Game::SKILLS::SkillPal::d2lua_ov_11014, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_066_Conviction", ::D2Game::SKILLS::SkillPal::d2lua_ov_11015, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILPAL_SrvStFn31_Charge", ::D2Game::SKILLS::SkillPal::d2lua_ov_11016, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_FindChargeTarget", ::D2Game::SKILLS::SkillPal::d2lua_ov_11017, "wpwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_GetAttackFrameIndex", ::D2Game::SKILLS::SkillPal::d2lua_ov_11018, "nw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_067_Charge", ::D2Game::SKILLS::SkillPal::d2lua_ov_11019, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_RollRandomDamage", ::D2Game::SKILLS::SkillPal::d2lua_ov_11020, "nw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILPAL_SrvStFn35_Vengeance", ::D2Game::SKILLS::SkillPal::d2lua_ov_11021, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_073_BlessedHammer", ::D2Game::SKILLS::SkillPal::d2lua_ov_11022, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILPAL_SrvStFn36_HolyShield", ::D2Game::SKILLS::SkillPal::d2lua_ov_11023, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_OnConversionExpire", ::D2Game::SKILLS::SkillPal::d2lua_ov_11024, "vwnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_CanConvertTarget", ::D2Game::SKILLS::SkillPal::d2lua_ov_11025, "nwnnnw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_079_Conversion", ::D2Game::SKILLS::SkillPal::d2lua_ov_11026, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_080_FistOfTheHeavens", ::D2Game::SKILLS::SkillPal::d2lua_ov_11027, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_OnFreezeExpire", ::D2Game::SKILLS::SkillPal::d2lua_ov_11028, "vwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILL_HitTargetApplyDamageAndShatter", ::D2Game::SKILLS::SkillPal::d2lua_ov_11029, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_081_HolyFreeze", ::D2Game::SKILLS::SkillPal::d2lua_ov_11030, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_ApplyRedemptionEffect", ::D2Game::SKILLS::SkillPal::d2lua_ov_11031, "npwwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.SKILLPAL_AuraCallback_Redemption", ::D2Game::SKILLS::SkillPal::d2lua_ov_11032, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_082_Redemption", ::D2Game::SKILLS::SkillPal::d2lua_ov_11033, "npwnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11005, "D2Game.SKILLS.SkillPal.SKILLPAL_SrvStFn29_Sacrifice", ::D2Game::SKILLS::SkillPal::d2lua_ov_11005, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11006, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_064_Sacrifice", ::D2Game::SKILLS::SkillPal::d2lua_ov_11006, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11007, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_150_Smite", ::D2Game::SKILLS::SkillPal::d2lua_ov_11007, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11008, "D2Game.SKILLS.SkillPal.SKILLPAL_OnAuraExpire", ::D2Game::SKILLS::SkillPal::d2lua_ov_11008, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(11009, "D2Game.SKILLS.SkillPal.SKILLPAL_ReducePoisonAndCurseDuration", ::D2Game::SKILLS::SkillPal::d2lua_ov_11009, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11010, "D2Game.SKILLS.SkillPal.SKILLPAL_ApplyAuraStateToTarget", ::D2Game::SKILLS::SkillPal::d2lua_ov_11010, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
-    D2LUA_OV(11011, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_065_Prayer", ::D2Game::SKILLS::SkillPal::d2lua_ov_11011, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11012, "D2Game.SKILLS.SkillPal.SKILLPAL_IsUnitOutsideTown", ::D2Game::SKILLS::SkillPal::d2lua_ov_11012, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(11013, "D2Game.SKILLS.SkillPal.SKILLPAL_AuraCallback_OffensiveAura", ::D2Game::SKILLS::SkillPal::d2lua_ov_11013, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
-    D2LUA_OV(11014, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_066_Conviction", ::D2Game::SKILLS::SkillPal::d2lua_ov_11014, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11015, "D2Game.SKILLS.SkillPal.SKILPAL_SrvStFn31_Charge", ::D2Game::SKILLS::SkillPal::d2lua_ov_11015, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11016, "D2Game.SKILLS.SkillPal.SKILLPAL_FindChargeTarget", ::D2Game::SKILLS::SkillPal::d2lua_ov_11016, 2, "wpwn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11017, "D2Game.SKILLS.SkillPal.SKILLPAL_GetAttackFrameIndex", ::D2Game::SKILLS::SkillPal::d2lua_ov_11017, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(11018, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_067_Charge", ::D2Game::SKILLS::SkillPal::d2lua_ov_11018, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11019, "D2Game.SKILLS.SkillPal.SKILLPAL_RollRandomDamage", ::D2Game::SKILLS::SkillPal::d2lua_ov_11019, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(11020, "D2Game.SKILLS.SkillPal.SKILPAL_SrvStFn35_Vengeance", ::D2Game::SKILLS::SkillPal::d2lua_ov_11020, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11021, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_073_BlessedHammer", ::D2Game::SKILLS::SkillPal::d2lua_ov_11021, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11022, "D2Game.SKILLS.SkillPal.SKILPAL_SrvStFn36_HolyShield", ::D2Game::SKILLS::SkillPal::d2lua_ov_11022, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11023, "D2Game.SKILLS.SkillPal.SKILLPAL_OnConversionExpire", ::D2Game::SKILLS::SkillPal::d2lua_ov_11023, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(11024, "D2Game.SKILLS.SkillPal.SKILLPAL_CanConvertTarget", ::D2Game::SKILLS::SkillPal::d2lua_ov_11024, 2, "nwnnnw", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11025, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_079_Conversion", ::D2Game::SKILLS::SkillPal::d2lua_ov_11025, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11026, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_080_FistOfTheHeavens", ::D2Game::SKILLS::SkillPal::d2lua_ov_11026, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11027, "D2Game.SKILLS.SkillPal.SKILLPAL_OnFreezeExpire", ::D2Game::SKILLS::SkillPal::d2lua_ov_11027, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(11028, "D2Game.SKILLS.SkillPal.SKILL_HitTargetApplyDamageAndShatter", ::D2Game::SKILLS::SkillPal::d2lua_ov_11028, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
-    D2LUA_OV(11029, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_081_HolyFreeze", ::D2Game::SKILLS::SkillPal::d2lua_ov_11029, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(11030, "D2Game.SKILLS.SkillPal.SKILLPAL_ApplyRedemptionEffect", ::D2Game::SKILLS::SkillPal::d2lua_ov_11030, 2, "npwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11031, "D2Game.SKILLS.SkillPal.SKILLPAL_AuraCallback_Redemption", ::D2Game::SKILLS::SkillPal::d2lua_ov_11031, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
-    D2LUA_OV(11032, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_082_Redemption", ::D2Game::SKILLS::SkillPal::d2lua_ov_11032, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11006, "D2Game.SKILLS.SkillPal.SKILLPAL_SrvStFn29_Sacrifice", ::D2Game::SKILLS::SkillPal::d2lua_ov_11006, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11007, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_064_Sacrifice", ::D2Game::SKILLS::SkillPal::d2lua_ov_11007, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11008, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_150_Smite", ::D2Game::SKILLS::SkillPal::d2lua_ov_11008, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11009, "D2Game.SKILLS.SkillPal.SKILLPAL_OnAuraExpire", ::D2Game::SKILLS::SkillPal::d2lua_ov_11009, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(11010, "D2Game.SKILLS.SkillPal.SKILLPAL_ReducePoisonAndCurseDuration", ::D2Game::SKILLS::SkillPal::d2lua_ov_11010, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11011, "D2Game.SKILLS.SkillPal.SKILLPAL_ApplyAuraStateToTarget", ::D2Game::SKILLS::SkillPal::d2lua_ov_11011, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
+    D2LUA_OV(11012, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_065_Prayer", ::D2Game::SKILLS::SkillPal::d2lua_ov_11012, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11013, "D2Game.SKILLS.SkillPal.SKILLPAL_IsUnitOutsideTown", ::D2Game::SKILLS::SkillPal::d2lua_ov_11013, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(11014, "D2Game.SKILLS.SkillPal.SKILLPAL_AuraCallback_OffensiveAura", ::D2Game::SKILLS::SkillPal::d2lua_ov_11014, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
+    D2LUA_OV(11015, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_066_Conviction", ::D2Game::SKILLS::SkillPal::d2lua_ov_11015, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11016, "D2Game.SKILLS.SkillPal.SKILPAL_SrvStFn31_Charge", ::D2Game::SKILLS::SkillPal::d2lua_ov_11016, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11017, "D2Game.SKILLS.SkillPal.SKILLPAL_FindChargeTarget", ::D2Game::SKILLS::SkillPal::d2lua_ov_11017, 2, "wpwn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11018, "D2Game.SKILLS.SkillPal.SKILLPAL_GetAttackFrameIndex", ::D2Game::SKILLS::SkillPal::d2lua_ov_11018, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(11019, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_067_Charge", ::D2Game::SKILLS::SkillPal::d2lua_ov_11019, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11020, "D2Game.SKILLS.SkillPal.SKILLPAL_RollRandomDamage", ::D2Game::SKILLS::SkillPal::d2lua_ov_11020, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(11021, "D2Game.SKILLS.SkillPal.SKILPAL_SrvStFn35_Vengeance", ::D2Game::SKILLS::SkillPal::d2lua_ov_11021, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11022, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_073_BlessedHammer", ::D2Game::SKILLS::SkillPal::d2lua_ov_11022, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11023, "D2Game.SKILLS.SkillPal.SKILPAL_SrvStFn36_HolyShield", ::D2Game::SKILLS::SkillPal::d2lua_ov_11023, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11024, "D2Game.SKILLS.SkillPal.SKILLPAL_OnConversionExpire", ::D2Game::SKILLS::SkillPal::d2lua_ov_11024, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(11025, "D2Game.SKILLS.SkillPal.SKILLPAL_CanConvertTarget", ::D2Game::SKILLS::SkillPal::d2lua_ov_11025, 2, "nwnnnw", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11026, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_079_Conversion", ::D2Game::SKILLS::SkillPal::d2lua_ov_11026, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11027, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_080_FistOfTheHeavens", ::D2Game::SKILLS::SkillPal::d2lua_ov_11027, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11028, "D2Game.SKILLS.SkillPal.SKILLPAL_OnFreezeExpire", ::D2Game::SKILLS::SkillPal::d2lua_ov_11028, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(11029, "D2Game.SKILLS.SkillPal.SKILL_HitTargetApplyDamageAndShatter", ::D2Game::SKILLS::SkillPal::d2lua_ov_11029, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
+    D2LUA_OV(11030, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_081_HolyFreeze", ::D2Game::SKILLS::SkillPal::d2lua_ov_11030, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11031, "D2Game.SKILLS.SkillPal.SKILLPAL_ApplyRedemptionEffect", ::D2Game::SKILLS::SkillPal::d2lua_ov_11031, 2, "npwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(11032, "D2Game.SKILLS.SkillPal.SKILLPAL_AuraCallback_Redemption", ::D2Game::SKILLS::SkillPal::d2lua_ov_11032, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
+    D2LUA_OV(11033, "D2Game.SKILLS.SkillPal.Skills_SrvDoFunc_082_Redemption", ::D2Game::SKILLS::SkillPal::d2lua_ov_11033, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Skills_SkillPal = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

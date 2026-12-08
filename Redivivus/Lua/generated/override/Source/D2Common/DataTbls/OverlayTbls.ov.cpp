@@ -4,51 +4,51 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5224 = &TXT_AllocTxt_overlay; }
-namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5225 = &OVERLAYTBLS_FreeOverlayTables; }
-namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5226 = &OVERLAYTBLS_GetFrames; }
-namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5227 = &OVERLAYTBLS_GetPreDraw; }
-namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5228 = &OVERLAYTBLS_GetXOffset; }
-namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5229 = &OVERLAYTBLS_GetYOffset; }
-namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5230 = &OVERLAYTBLS_GetTrans; }
-namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5231 = &OVERLAYTBLS_GetLightRadiusAndRGB; }
-namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5232 = &OVERLAYTBLS_Get1ofN; }
-namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5233 = &OVERLAYTBLS_GetDir; }
-namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5234 = &GetComponentsData; }
-namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5235 = &Unreferenced_00664800; }
-namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5236 = &MONSTER_GetComponentOverlay; }
-namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5237 = &OVERLAYTBLS_GetMonsterComponentOverlay; }
+namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5225 = &TXT_AllocTxt_overlay; }
+namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5226 = &OVERLAYTBLS_FreeOverlayTables; }
+namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5227 = &OVERLAYTBLS_GetFrames; }
+namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5228 = &OVERLAYTBLS_GetPreDraw; }
+namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5229 = &OVERLAYTBLS_GetXOffset; }
+namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5230 = &OVERLAYTBLS_GetYOffset; }
+namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5231 = &OVERLAYTBLS_GetTrans; }
+namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5232 = &OVERLAYTBLS_GetLightRadiusAndRGB; }
+namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5233 = &OVERLAYTBLS_Get1ofN; }
+namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5234 = &OVERLAYTBLS_GetDir; }
+namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5235 = &GetComponentsData; }
+namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5236 = &Unreferenced_00664800; }
+namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5237 = &MONSTER_GetComponentOverlay; }
+namespace D2Common::DATATBLS::OverlayTbls { constexpr auto d2lua_ov_5238 = &OVERLAYTBLS_GetMonsterComponentOverlay; }
 
-D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.TXT_AllocTxt_overlay", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5224, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_FreeOverlayTables", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5225, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetFrames", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5226, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetPreDraw", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5227, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetXOffset", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5228, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetYOffset", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5229, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetTrans", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5230, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetLightRadiusAndRGB", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5231, "nnppppp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_Get1ofN", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5232, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetDir", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5233, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.GetComponentsData", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5234, "nwn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.Unreferenced_00664800", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5235, "nnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.MONSTER_GetComponentOverlay", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5236, "nwnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetMonsterComponentOverlay", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5237, "nnnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.TXT_AllocTxt_overlay", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5225, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_FreeOverlayTables", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5226, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetFrames", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5227, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetPreDraw", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5228, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetXOffset", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5229, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetYOffset", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5230, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetTrans", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5231, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetLightRadiusAndRGB", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5232, "nnppppp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_Get1ofN", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5233, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetDir", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5234, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.GetComponentsData", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5235, "nwn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.Unreferenced_00664800", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5236, "nnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.MONSTER_GetComponentOverlay", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5237, "nwnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetMonsterComponentOverlay", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5238, "nnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5224, "D2Common.DATATBLS.OverlayTbls.TXT_AllocTxt_overlay", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5224, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5225, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_FreeOverlayTables", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5225, 6, "v", ""),
-    D2LUA_OV(5226, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetFrames", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5226, 6, "nn", ""),
-    D2LUA_OV(5227, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetPreDraw", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5227, 6, "nn", ""),
-    D2LUA_OV(5228, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetXOffset", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5228, 6, "nn", ""),
-    D2LUA_OV(5229, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetYOffset", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5229, 6, "nn", ""),
-    D2LUA_OV(5230, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetTrans", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5230, 6, "nn", ""),
-    D2LUA_OV(5231, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetLightRadiusAndRGB", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5231, 6, "nnppppp", "int|int|char|char|char"),
-    D2LUA_OV(5232, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_Get1ofN", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5232, 6, "nn", ""),
-    D2LUA_OV(5233, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetDir", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5233, 6, "nn", ""),
-    D2LUA_OV(5234, "D2Common.DATATBLS.OverlayTbls.GetComponentsData", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5234, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(5235, "D2Common.DATATBLS.OverlayTbls.Unreferenced_00664800", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5235, 6, "nnn", ""),
-    D2LUA_OV(5236, "D2Common.DATATBLS.OverlayTbls.MONSTER_GetComponentOverlay", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5236, 6, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(5237, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetMonsterComponentOverlay", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5237, 6, "nnnn", ""),
+    D2LUA_OV(5225, "D2Common.DATATBLS.OverlayTbls.TXT_AllocTxt_overlay", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5225, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5226, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_FreeOverlayTables", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5226, 6, "v", ""),
+    D2LUA_OV(5227, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetFrames", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5227, 6, "nn", ""),
+    D2LUA_OV(5228, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetPreDraw", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5228, 6, "nn", ""),
+    D2LUA_OV(5229, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetXOffset", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5229, 6, "nn", ""),
+    D2LUA_OV(5230, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetYOffset", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5230, 6, "nn", ""),
+    D2LUA_OV(5231, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetTrans", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5231, 6, "nn", ""),
+    D2LUA_OV(5232, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetLightRadiusAndRGB", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5232, 6, "nnppppp", "int|int|char|char|char"),
+    D2LUA_OV(5233, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_Get1ofN", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5233, 6, "nn", ""),
+    D2LUA_OV(5234, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetDir", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5234, 6, "nn", ""),
+    D2LUA_OV(5235, "D2Common.DATATBLS.OverlayTbls.GetComponentsData", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5235, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(5236, "D2Common.DATATBLS.OverlayTbls.Unreferenced_00664800", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5236, 6, "nnn", ""),
+    D2LUA_OV(5237, "D2Common.DATATBLS.OverlayTbls.MONSTER_GetComponentOverlay", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5237, 6, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(5238, "D2Common.DATATBLS.OverlayTbls.OVERLAYTBLS_GetMonsterComponentOverlay", ::D2Common::DATATBLS::OverlayTbls::d2lua_ov_5238, 6, "nnnn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_DataTbls_OverlayTbls = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
