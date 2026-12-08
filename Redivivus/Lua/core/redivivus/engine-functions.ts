@@ -15489,7 +15489,6 @@ export interface NS_Storm_Source_SBig<T extends Tier> {
     readonly "Unreferenced_00421840": EngineFunction<(this: void, pArray: P<T, "TSGrowableArray_Ui"> | undefined) => void>;
     readonly "Unreferenced_00421860": EngineFunction<(this: void, pData: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
     readonly "Unreferenced_004218a0": EngineFunction<(this: void, pArray: P<T, "TSGrowableArray_Ui"> | undefined) => P<T, "TSGrowableArray_Ui"> | undefined>;
-    readonly "__GSHandlerCheck_EH_6c9ff0": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
 }
 export interface NS_Storm_Source_SComp<T extends Tier> {
     readonly "BITBUFFER_GetRemainingBits": EngineFunction<(this: void, pBitStream: P<T, "int"> | undefined) => number>;

@@ -163,7 +163,6 @@ namespace Storm::Source::SBig { constexpr auto d2lua_ov_13976 = &TSBaseArray_UcA
 namespace Storm::Source::SBig { constexpr auto d2lua_ov_13977 = &TSBaseArray_UcAlt_Constructor_Unref_00603f40; }
 namespace Storm::Source::SBig { constexpr auto d2lua_ov_13978 = &TSBaseArray_UcAlt_Constructor_Unref_0060e200; }
 namespace Storm::Source::SBig { constexpr auto d2lua_ov_13979 = &TSBaseArray_UcAlt_Constructor_Unref_0060e220; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_13980 = &__GSHandlerCheck_EH_6c9ff0; }
 
 D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_Accumulator_AddWithCarry", ::Storm::Source::SBig::d2lua_ov_13821, "nnp");
 D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_Accumulator_MulAndAdd", ::Storm::Source::SBig::d2lua_ov_13822, "vpn");
@@ -324,7 +323,6 @@ D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_00601e00",
 D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_00603f40", ::Storm::Source::SBig::d2lua_ov_13977, "pp");
 D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0060e200", ::Storm::Source::SBig::d2lua_ov_13978, "pp");
 D2LUA_OV_CHECK("Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0060e220", ::Storm::Source::SBig::d2lua_ov_13979, "pp");
-D2LUA_OV_CHECK("Storm.Source.SBig.__GSHandlerCheck_EH_6c9ff0", ::Storm::Source::SBig::d2lua_ov_13980, "npppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13821, "Storm.Source.SBig.SBIG_Accumulator_AddWithCarry", ::Storm::Source::SBig::d2lua_ov_13821, 6, "nnp", "uint64_t"),
@@ -486,9 +484,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13977, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_00603f40", ::Storm::Source::SBig::d2lua_ov_13977, 6, "pp", "BigBuffer|BigBuffer"),
     D2LUA_OV(13978, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0060e200", ::Storm::Source::SBig::d2lua_ov_13978, 6, "pp", "BigBuffer|BigBuffer"),
     D2LUA_OV(13979, "Storm.Source.SBig.TSBaseArray_UcAlt_Constructor_Unref_0060e220", ::Storm::Source::SBig::d2lua_ov_13979, 6, "pp", "BigBuffer|BigBuffer"),
-    D2LUA_OV(13980, "Storm.Source.SBig.__GSHandlerCheck_EH_6c9ff0", ::Storm::Source::SBig::d2lua_ov_13980, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV_REFUSED(14679, "Storm.BigBuffer.Constructor", nullptr, 6, "vp", 9),
-    D2LUA_OV_REFUSED(14680, "Storm.BigBuffer.Destructor", nullptr, 6, "vp", 9),
+    D2LUA_OV_REFUSED(14678, "Storm.BigBuffer.Constructor", nullptr, 6, "vp", 9),
+    D2LUA_OV_REFUSED(14679, "Storm.BigBuffer.Destructor", nullptr, 6, "vp", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_Source_SBig = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

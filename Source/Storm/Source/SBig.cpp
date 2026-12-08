@@ -3727,11 +3727,6 @@ BigBuffer * __fastcall TSBaseArray_UcAlt_Constructor_Unref_0060e220(BigBuffer * 
     return pBitSet;
 }
 
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9ff0(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
 static void * keep_00420f00 = (0 ? (SBIG_ExtractLowPartSigned(*(uint64_t * *)0), (void *)0) : (void *)0);
 static void * keep_00420f30 = (0 ? (SBIG_Accumulator_MulAndAdd(*(uint32_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_00420f60 = (0 ? (SBIG_Accumulator_ComputeOffset(*(uint32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
