@@ -4,183 +4,183 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Collision { constexpr auto d2lua_ov_4778 = &TileLibrary_AddCollision; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4779 = &TileLibrary_RemoveCollision; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4780 = &TileLibrary_SetCollision; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4781 = &AddCollisionFlagToCoords; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4782 = &TileLibrary_SetupCollision; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4783 = &TileLibrary_UpdateCollision; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4784 = &AllocRoomCollisionGrid; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4785 = &FreeRoomCollisionGrid; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4786 = &COLLISN_CheckCellMask_RegArgs; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4787 = &RemoveCollision_Vector1; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4788 = &AddCollision_Vector1; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4789 = &CheckCollision_BlockPlayerMissile; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4790 = &AddCollision; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4791 = &RemoveCollision; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4792 = &CollisionGrid_CheckCollision_BoundingBox; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4793 = &CollisionGrid_RemoveCollision_BoundingBox; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4794 = &CollisionGrid_AddCollision_BoundingBox; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4795 = &BoundnigBox_AdaptBoundingBoxToGrid; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4796 = &CheckCollision_BoundingBox; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4797 = &CheckCollision_BlockPlayer_BoundingBox; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4798 = &RemoveCollision_BoundingBox; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4799 = &AddCollision_BoundingBox; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4800 = &BoundingBox; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4801 = &CheckCollision_Cross; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4802 = &COLLISN_CheckCellMaskOrBlocked; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4803 = &CheckCollision_BoundingBox1; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4804 = &CheckCollision_BlockPlayer_Cross; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4805 = &CheckCollision_BlockPlayer_BoundingBox1; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4806 = &CheckCollision_Vector; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4807 = &CheckCollision_BlockAll_Type; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4808 = &CheckCollision_BlockPlayer_Type; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4809 = &CheckCollision_BlockAll_Width; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4810 = &RemoveCollision_Cross; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4811 = &COLLISN_ClearCellMask; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4812 = &RemoveCollision_BoundingBox1; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4813 = static_cast<void (__stdcall *)(D2RoomStrc *, int32_t, int32_t, uint32_t, uint32_t, int32_t)>(&RemoveCollision_Vector); }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4814 = &AddCollision_Cross; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4815 = &COLLISN_SetCellMask; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4816 = &AddCollision_BoundingBox1; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4817 = &AddCollision_Vector; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4818 = &GetFreeCoordinates; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4819 = static_cast<BOOL (__stdcall *)(D2RoomStrc *, POINT *, POINT *, int32_t)>(&TestCollision); }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4820 = &GetFreeCoordinates_WithMaxDistance; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4821 = &GetFreeCoordinates_WithNeighboorRooms; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4822 = &GetFreeCoordinates_WithIncrementValue; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4823 = &GetFreeCoordinates_WithFieldCoords; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4824 = &COLLISION_FindFreeCoordSpiral; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4825 = &AddCollision_Width; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4826 = &AddCollision_Type; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4827 = &RemoveCollision_Width; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4828 = &RemoveCollision_Type; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4829 = &RemoveGetCollision_Width; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4830 = &RemoveGetCollision_Type; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4831 = &UpdateGetCollision_Unused; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4832 = &UpdateGetCollision_Width; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4833 = &UpdateCollision_Width; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4834 = &UpdateGetCollision_Type; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4835 = &UpdateCollision_Type; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4774 = &TileLibrary_AddCollision; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4775 = &TileLibrary_RemoveCollision; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4776 = &TileLibrary_SetCollision; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4777 = &AddCollisionFlagToCoords; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4778 = &TileLibrary_SetupCollision; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4779 = &TileLibrary_UpdateCollision; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4780 = &AllocRoomCollisionGrid; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4781 = &FreeRoomCollisionGrid; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4782 = &COLLISN_CheckCellMask_RegArgs; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4783 = &RemoveCollision_Vector1; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4784 = &AddCollision_Vector1; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4785 = &CheckCollision_BlockPlayerMissile; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4786 = &AddCollision; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4787 = &RemoveCollision; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4788 = &CollisionGrid_CheckCollision_BoundingBox; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4789 = &CollisionGrid_RemoveCollision_BoundingBox; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4790 = &CollisionGrid_AddCollision_BoundingBox; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4791 = &BoundnigBox_AdaptBoundingBoxToGrid; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4792 = &CheckCollision_BoundingBox; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4793 = &CheckCollision_BlockPlayer_BoundingBox; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4794 = &RemoveCollision_BoundingBox; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4795 = &AddCollision_BoundingBox; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4796 = &BoundingBox; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4797 = &CheckCollision_Cross; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4798 = &COLLISN_CheckCellMaskOrBlocked; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4799 = &CheckCollision_BoundingBox1; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4800 = &CheckCollision_BlockPlayer_Cross; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4801 = &CheckCollision_BlockPlayer_BoundingBox1; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4802 = &CheckCollision_Vector; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4803 = &CheckCollision_BlockAll_Type; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4804 = &CheckCollision_BlockPlayer_Type; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4805 = &CheckCollision_BlockAll_Width; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4806 = &RemoveCollision_Cross; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4807 = &COLLISN_ClearCellMask; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4808 = &RemoveCollision_BoundingBox1; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4809 = static_cast<void (__stdcall *)(D2RoomStrc *, int32_t, int32_t, uint32_t, uint32_t, int32_t)>(&RemoveCollision_Vector); }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4810 = &AddCollision_Cross; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4811 = &COLLISN_SetCellMask; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4812 = &AddCollision_BoundingBox1; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4813 = &AddCollision_Vector; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4814 = &GetFreeCoordinates; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4815 = static_cast<BOOL (__stdcall *)(D2RoomStrc *, POINT *, POINT *, int32_t)>(&TestCollision); }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4816 = &GetFreeCoordinates_WithMaxDistance; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4817 = &GetFreeCoordinates_WithNeighboorRooms; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4818 = &GetFreeCoordinates_WithIncrementValue; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4819 = &GetFreeCoordinates_WithFieldCoords; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4820 = &COLLISION_FindFreeCoordSpiral; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4821 = &AddCollision_Width; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4822 = &AddCollision_Type; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4823 = &RemoveCollision_Width; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4824 = &RemoveCollision_Type; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4825 = &RemoveGetCollision_Width; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4826 = &RemoveGetCollision_Type; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4827 = &UpdateGetCollision_Unused; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4828 = &UpdateGetCollision_Width; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4829 = &UpdateCollision_Width; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4830 = &UpdateGetCollision_Type; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4831 = &UpdateCollision_Type; }
 
-D2LUA_OV_CHECK("D2Common.Collision.TileLibrary_AddCollision", ::D2Common::Collision::d2lua_ov_4778, "vnnpp");
-D2LUA_OV_CHECK("D2Common.Collision.TileLibrary_RemoveCollision", ::D2Common::Collision::d2lua_ov_4779, "vnnpp");
-D2LUA_OV_CHECK("D2Common.Collision.TileLibrary_SetCollision", ::D2Common::Collision::d2lua_ov_4780, "vpnnp");
-D2LUA_OV_CHECK("D2Common.Collision.AddCollisionFlagToCoords", ::D2Common::Collision::d2lua_ov_4781, "vnnpn");
-D2LUA_OV_CHECK("D2Common.Collision.TileLibrary_SetupCollision", ::D2Common::Collision::d2lua_ov_4782, "vpnppn");
-D2LUA_OV_CHECK("D2Common.Collision.TileLibrary_UpdateCollision", ::D2Common::Collision::d2lua_ov_4783, "vppp");
-D2LUA_OV_CHECK("D2Common.Collision.AllocRoomCollisionGrid", ::D2Common::Collision::d2lua_ov_4784, "vpp");
-D2LUA_OV_CHECK("D2Common.Collision.FreeRoomCollisionGrid", ::D2Common::Collision::d2lua_ov_4785, "vpp");
-D2LUA_OV_CHECK("D2Common.Collision.COLLISN_CheckCellMask_RegArgs", ::D2Common::Collision::d2lua_ov_4786, "npnnn");
-D2LUA_OV_CHECK("D2Common.Collision.RemoveCollision_Vector1", ::D2Common::Collision::d2lua_ov_4787, "vpnnn");
-D2LUA_OV_CHECK("D2Common.Collision.AddCollision_Vector1", ::D2Common::Collision::d2lua_ov_4788, "vpnnn");
-D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_BlockPlayerMissile", ::D2Common::Collision::d2lua_ov_4789, "npnnn");
-D2LUA_OV_CHECK("D2Common.Collision.AddCollision", ::D2Common::Collision::d2lua_ov_4790, "vpnnn");
-D2LUA_OV_CHECK("D2Common.Collision.RemoveCollision", ::D2Common::Collision::d2lua_ov_4791, "vpnnn");
-D2LUA_OV_CHECK("D2Common.Collision.CollisionGrid_CheckCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4792, "nppn");
-D2LUA_OV_CHECK("D2Common.Collision.CollisionGrid_RemoveCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4793, "vppn");
-D2LUA_OV_CHECK("D2Common.Collision.CollisionGrid_AddCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4794, "vppn");
-D2LUA_OV_CHECK("D2Common.Collision.BoundnigBox_AdaptBoundingBoxToGrid", ::D2Common::Collision::d2lua_ov_4795, "nppp");
-D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4796, "nppn");
-D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_BlockPlayer_BoundingBox", ::D2Common::Collision::d2lua_ov_4797, "nppn");
-D2LUA_OV_CHECK("D2Common.Collision.RemoveCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4798, "vppn");
-D2LUA_OV_CHECK("D2Common.Collision.AddCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4799, "vppn");
-D2LUA_OV_CHECK("D2Common.Collision.BoundingBox", ::D2Common::Collision::d2lua_ov_4800, "ppnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_Cross", ::D2Common::Collision::d2lua_ov_4801, "npnnn");
-D2LUA_OV_CHECK("D2Common.Collision.COLLISN_CheckCellMaskOrBlocked", ::D2Common::Collision::d2lua_ov_4802, "npnnn");
-D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_BoundingBox1", ::D2Common::Collision::d2lua_ov_4803, "npnnn");
-D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_BlockPlayer_Cross", ::D2Common::Collision::d2lua_ov_4804, "npnnn");
-D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_BlockPlayer_BoundingBox1", ::D2Common::Collision::d2lua_ov_4805, "npnnn");
-D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_Vector", ::D2Common::Collision::d2lua_ov_4806, "npnnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_BlockAll_Type", ::D2Common::Collision::d2lua_ov_4807, "npnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_BlockPlayer_Type", ::D2Common::Collision::d2lua_ov_4808, "npnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_BlockAll_Width", ::D2Common::Collision::d2lua_ov_4809, "npnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.RemoveCollision_Cross", ::D2Common::Collision::d2lua_ov_4810, "vpnnn");
-D2LUA_OV_CHECK("D2Common.Collision.COLLISN_ClearCellMask", ::D2Common::Collision::d2lua_ov_4811, "vpnnn");
-D2LUA_OV_CHECK("D2Common.Collision.RemoveCollision_BoundingBox1", ::D2Common::Collision::d2lua_ov_4812, "vpnnn");
-D2LUA_OV_CHECK("D2Common.Collision.RemoveCollision_Vector", ::D2Common::Collision::d2lua_ov_4813, "vpnnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.AddCollision_Cross", ::D2Common::Collision::d2lua_ov_4814, "vpnnn");
-D2LUA_OV_CHECK("D2Common.Collision.COLLISN_SetCellMask", ::D2Common::Collision::d2lua_ov_4815, "vpnnn");
-D2LUA_OV_CHECK("D2Common.Collision.AddCollision_BoundingBox1", ::D2Common::Collision::d2lua_ov_4816, "vpnnn");
-D2LUA_OV_CHECK("D2Common.Collision.AddCollision_Vector", ::D2Common::Collision::d2lua_ov_4817, "vpnnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.GetFreeCoordinates", ::D2Common::Collision::d2lua_ov_4818, "ppppnnnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.TestCollision", ::D2Common::Collision::d2lua_ov_4819, "npppn");
-D2LUA_OV_CHECK("D2Common.Collision.GetFreeCoordinates_WithMaxDistance", ::D2Common::Collision::d2lua_ov_4820, "pppnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.GetFreeCoordinates_WithNeighboorRooms", ::D2Common::Collision::d2lua_ov_4821, "pppnnn");
-D2LUA_OV_CHECK("D2Common.Collision.GetFreeCoordinates_WithIncrementValue", ::D2Common::Collision::d2lua_ov_4822, "pppnnn");
-D2LUA_OV_CHECK("D2Common.Collision.GetFreeCoordinates_WithFieldCoords", ::D2Common::Collision::d2lua_ov_4823, "ppppnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.COLLISION_FindFreeCoordSpiral", ::D2Common::Collision::d2lua_ov_4824, "vppnnp");
-D2LUA_OV_CHECK("D2Common.Collision.AddCollision_Width", ::D2Common::Collision::d2lua_ov_4825, "vpnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.AddCollision_Type", ::D2Common::Collision::d2lua_ov_4826, "vpnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.RemoveCollision_Width", ::D2Common::Collision::d2lua_ov_4827, "vpnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.RemoveCollision_Type", ::D2Common::Collision::d2lua_ov_4828, "vpnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.RemoveGetCollision_Width", ::D2Common::Collision::d2lua_ov_4829, "npnnnnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.RemoveGetCollision_Type", ::D2Common::Collision::d2lua_ov_4830, "npnnnnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.UpdateGetCollision_Unused", ::D2Common::Collision::d2lua_ov_4831, "npnnnnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.UpdateGetCollision_Width", ::D2Common::Collision::d2lua_ov_4832, "npnnpnnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.UpdateCollision_Width", ::D2Common::Collision::d2lua_ov_4833, "npnnpnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.UpdateGetCollision_Type", ::D2Common::Collision::d2lua_ov_4834, "npnnpnnnnn");
-D2LUA_OV_CHECK("D2Common.Collision.UpdateCollision_Type", ::D2Common::Collision::d2lua_ov_4835, "vpnnpnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.TileLibrary_AddCollision", ::D2Common::Collision::d2lua_ov_4774, "vnnpp");
+D2LUA_OV_CHECK("D2Common.Collision.TileLibrary_RemoveCollision", ::D2Common::Collision::d2lua_ov_4775, "vnnpp");
+D2LUA_OV_CHECK("D2Common.Collision.TileLibrary_SetCollision", ::D2Common::Collision::d2lua_ov_4776, "vpnnp");
+D2LUA_OV_CHECK("D2Common.Collision.AddCollisionFlagToCoords", ::D2Common::Collision::d2lua_ov_4777, "vnnpn");
+D2LUA_OV_CHECK("D2Common.Collision.TileLibrary_SetupCollision", ::D2Common::Collision::d2lua_ov_4778, "vpnppn");
+D2LUA_OV_CHECK("D2Common.Collision.TileLibrary_UpdateCollision", ::D2Common::Collision::d2lua_ov_4779, "vppp");
+D2LUA_OV_CHECK("D2Common.Collision.AllocRoomCollisionGrid", ::D2Common::Collision::d2lua_ov_4780, "vpp");
+D2LUA_OV_CHECK("D2Common.Collision.FreeRoomCollisionGrid", ::D2Common::Collision::d2lua_ov_4781, "vpp");
+D2LUA_OV_CHECK("D2Common.Collision.COLLISN_CheckCellMask_RegArgs", ::D2Common::Collision::d2lua_ov_4782, "npnnn");
+D2LUA_OV_CHECK("D2Common.Collision.RemoveCollision_Vector1", ::D2Common::Collision::d2lua_ov_4783, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Collision.AddCollision_Vector1", ::D2Common::Collision::d2lua_ov_4784, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_BlockPlayerMissile", ::D2Common::Collision::d2lua_ov_4785, "npnnn");
+D2LUA_OV_CHECK("D2Common.Collision.AddCollision", ::D2Common::Collision::d2lua_ov_4786, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Collision.RemoveCollision", ::D2Common::Collision::d2lua_ov_4787, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Collision.CollisionGrid_CheckCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4788, "nppn");
+D2LUA_OV_CHECK("D2Common.Collision.CollisionGrid_RemoveCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4789, "vppn");
+D2LUA_OV_CHECK("D2Common.Collision.CollisionGrid_AddCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4790, "vppn");
+D2LUA_OV_CHECK("D2Common.Collision.BoundnigBox_AdaptBoundingBoxToGrid", ::D2Common::Collision::d2lua_ov_4791, "nppp");
+D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4792, "nppn");
+D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_BlockPlayer_BoundingBox", ::D2Common::Collision::d2lua_ov_4793, "nppn");
+D2LUA_OV_CHECK("D2Common.Collision.RemoveCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4794, "vppn");
+D2LUA_OV_CHECK("D2Common.Collision.AddCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4795, "vppn");
+D2LUA_OV_CHECK("D2Common.Collision.BoundingBox", ::D2Common::Collision::d2lua_ov_4796, "ppnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_Cross", ::D2Common::Collision::d2lua_ov_4797, "npnnn");
+D2LUA_OV_CHECK("D2Common.Collision.COLLISN_CheckCellMaskOrBlocked", ::D2Common::Collision::d2lua_ov_4798, "npnnn");
+D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_BoundingBox1", ::D2Common::Collision::d2lua_ov_4799, "npnnn");
+D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_BlockPlayer_Cross", ::D2Common::Collision::d2lua_ov_4800, "npnnn");
+D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_BlockPlayer_BoundingBox1", ::D2Common::Collision::d2lua_ov_4801, "npnnn");
+D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_Vector", ::D2Common::Collision::d2lua_ov_4802, "npnnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_BlockAll_Type", ::D2Common::Collision::d2lua_ov_4803, "npnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_BlockPlayer_Type", ::D2Common::Collision::d2lua_ov_4804, "npnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.CheckCollision_BlockAll_Width", ::D2Common::Collision::d2lua_ov_4805, "npnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.RemoveCollision_Cross", ::D2Common::Collision::d2lua_ov_4806, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Collision.COLLISN_ClearCellMask", ::D2Common::Collision::d2lua_ov_4807, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Collision.RemoveCollision_BoundingBox1", ::D2Common::Collision::d2lua_ov_4808, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Collision.RemoveCollision_Vector", ::D2Common::Collision::d2lua_ov_4809, "vpnnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.AddCollision_Cross", ::D2Common::Collision::d2lua_ov_4810, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Collision.COLLISN_SetCellMask", ::D2Common::Collision::d2lua_ov_4811, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Collision.AddCollision_BoundingBox1", ::D2Common::Collision::d2lua_ov_4812, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Collision.AddCollision_Vector", ::D2Common::Collision::d2lua_ov_4813, "vpnnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.GetFreeCoordinates", ::D2Common::Collision::d2lua_ov_4814, "ppppnnnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.TestCollision", ::D2Common::Collision::d2lua_ov_4815, "npppn");
+D2LUA_OV_CHECK("D2Common.Collision.GetFreeCoordinates_WithMaxDistance", ::D2Common::Collision::d2lua_ov_4816, "pppnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.GetFreeCoordinates_WithNeighboorRooms", ::D2Common::Collision::d2lua_ov_4817, "pppnnn");
+D2LUA_OV_CHECK("D2Common.Collision.GetFreeCoordinates_WithIncrementValue", ::D2Common::Collision::d2lua_ov_4818, "pppnnn");
+D2LUA_OV_CHECK("D2Common.Collision.GetFreeCoordinates_WithFieldCoords", ::D2Common::Collision::d2lua_ov_4819, "ppppnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.COLLISION_FindFreeCoordSpiral", ::D2Common::Collision::d2lua_ov_4820, "vppnnp");
+D2LUA_OV_CHECK("D2Common.Collision.AddCollision_Width", ::D2Common::Collision::d2lua_ov_4821, "vpnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.AddCollision_Type", ::D2Common::Collision::d2lua_ov_4822, "vpnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.RemoveCollision_Width", ::D2Common::Collision::d2lua_ov_4823, "vpnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.RemoveCollision_Type", ::D2Common::Collision::d2lua_ov_4824, "vpnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.RemoveGetCollision_Width", ::D2Common::Collision::d2lua_ov_4825, "npnnnnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.RemoveGetCollision_Type", ::D2Common::Collision::d2lua_ov_4826, "npnnnnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.UpdateGetCollision_Unused", ::D2Common::Collision::d2lua_ov_4827, "npnnnnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.UpdateGetCollision_Width", ::D2Common::Collision::d2lua_ov_4828, "npnnpnnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.UpdateCollision_Width", ::D2Common::Collision::d2lua_ov_4829, "npnnpnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.UpdateGetCollision_Type", ::D2Common::Collision::d2lua_ov_4830, "npnnpnnnnn");
+D2LUA_OV_CHECK("D2Common.Collision.UpdateCollision_Type", ::D2Common::Collision::d2lua_ov_4831, "vpnnpnnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4778, "D2Common.Collision.TileLibrary_AddCollision", ::D2Common::Collision::d2lua_ov_4778, 6, "vnnpp", "D2TileLibraryEntryStrc|D2RoomCollisionGridStrc"),
-    D2LUA_OV(4779, "D2Common.Collision.TileLibrary_RemoveCollision", ::D2Common::Collision::d2lua_ov_4779, 6, "vnnpp", "D2TileLibraryEntryStrc|D2RoomCollisionGridStrc"),
-    D2LUA_OV(4780, "D2Common.Collision.TileLibrary_SetCollision", ::D2Common::Collision::d2lua_ov_4780, 6, "vpnnp", "D2TileLibraryEntryStrc|D2RoomCollisionGridStrc"),
-    D2LUA_OV(4781, "D2Common.Collision.AddCollisionFlagToCoords", ::D2Common::Collision::d2lua_ov_4781, 6, "vnnpn", "D2RoomCollisionGridStrc"),
-    D2LUA_OV(4782, "D2Common.Collision.TileLibrary_SetupCollision", ::D2Common::Collision::d2lua_ov_4782, 6, "vpnppn", "D2DrlgTileDataStrc|D2RoomCollisionGridStrc|D2RoomCollisionGridStrc"),
-    D2LUA_OV(4783, "D2Common.Collision.TileLibrary_UpdateCollision", ::D2Common::Collision::d2lua_ov_4783, 6, "vppp", "D2RoomStrc|D2DrlgTileDataStrc|D2TileLibraryEntryStrc"),
-    D2LUA_OV(4784, "D2Common.Collision.AllocRoomCollisionGrid", ::D2Common::Collision::d2lua_ov_4784, 6, "vpp", "D2PoolManagerStrc|D2RoomStrc"),
-    D2LUA_OV(4785, "D2Common.Collision.FreeRoomCollisionGrid", ::D2Common::Collision::d2lua_ov_4785, 6, "vpp", "D2PoolManagerStrc|D2RoomStrc"),
-    D2LUA_OV(4786, "D2Common.Collision.COLLISN_CheckCellMask_RegArgs", ::D2Common::Collision::d2lua_ov_4786, 6, "npnnn", "D2RoomStrc"),
-    D2LUA_OV(4787, "D2Common.Collision.RemoveCollision_Vector1", ::D2Common::Collision::d2lua_ov_4787, 6, "vpnnn", "D2RoomStrc"),
-    D2LUA_OV(4788, "D2Common.Collision.AddCollision_Vector1", ::D2Common::Collision::d2lua_ov_4788, 6, "vpnnn", "D2RoomStrc"),
-    D2LUA_OV(4789, "D2Common.Collision.CheckCollision_BlockPlayerMissile", ::D2Common::Collision::d2lua_ov_4789, 6, "npnnn", "D2RoomStrc"),
-    D2LUA_OV(4790, "D2Common.Collision.AddCollision", ::D2Common::Collision::d2lua_ov_4790, 6, "vpnnn", "D2RoomStrc"),
-    D2LUA_OV(4791, "D2Common.Collision.RemoveCollision", ::D2Common::Collision::d2lua_ov_4791, 6, "vpnnn", "D2RoomStrc"),
-    D2LUA_OV(4792, "D2Common.Collision.CollisionGrid_CheckCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4792, 6, "nppn", "D2RoomCollisionGridStrc|D2BoundingBoxStrc"),
-    D2LUA_OV(4793, "D2Common.Collision.CollisionGrid_RemoveCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4793, 6, "vppn", "D2RoomCollisionGridStrc|D2BoundingBoxStrc"),
-    D2LUA_OV(4794, "D2Common.Collision.CollisionGrid_AddCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4794, 6, "vppn", "D2RoomCollisionGridStrc|D2BoundingBoxStrc"),
-    D2LUA_OV(4795, "D2Common.Collision.BoundnigBox_AdaptBoundingBoxToGrid", ::D2Common::Collision::d2lua_ov_4795, 6, "nppp", "D2RoomStrc|D2BoundingBoxStrc|D2BoundingBoxStrc"),
-    D2LUA_OV(4796, "D2Common.Collision.CheckCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4796, 6, "nppn", "D2RoomStrc|D2BoundingBoxStrc"),
-    D2LUA_OV(4797, "D2Common.Collision.CheckCollision_BlockPlayer_BoundingBox", ::D2Common::Collision::d2lua_ov_4797, 6, "nppn", "D2RoomStrc|D2BoundingBoxStrc"),
-    D2LUA_OV(4798, "D2Common.Collision.RemoveCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4798, 6, "vppn", "D2RoomStrc|D2BoundingBoxStrc"),
-    D2LUA_OV(4799, "D2Common.Collision.AddCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4799, 6, "vppn", "D2RoomStrc|D2BoundingBoxStrc"),
-    D2LUA_OV(4800, "D2Common.Collision.BoundingBox", ::D2Common::Collision::d2lua_ov_4800, 6, "ppnnnn", "D2BoundingBoxStrc|D2BoundingBoxStrc"),
-    D2LUA_OV(4801, "D2Common.Collision.CheckCollision_Cross", ::D2Common::Collision::d2lua_ov_4801, 6, "npnnn", "D2RoomStrc"),
-    D2LUA_OV(4802, "D2Common.Collision.COLLISN_CheckCellMaskOrBlocked", ::D2Common::Collision::d2lua_ov_4802, 6, "npnnn", "D2RoomStrc"),
-    D2LUA_OV(4803, "D2Common.Collision.CheckCollision_BoundingBox1", ::D2Common::Collision::d2lua_ov_4803, 6, "npnnn", "D2RoomStrc"),
-    D2LUA_OV(4804, "D2Common.Collision.CheckCollision_BlockPlayer_Cross", ::D2Common::Collision::d2lua_ov_4804, 6, "npnnn", "D2RoomStrc"),
-    D2LUA_OV(4805, "D2Common.Collision.CheckCollision_BlockPlayer_BoundingBox1", ::D2Common::Collision::d2lua_ov_4805, 6, "npnnn", "D2RoomStrc"),
-    D2LUA_OV(4806, "D2Common.Collision.CheckCollision_Vector", ::D2Common::Collision::d2lua_ov_4806, 6, "npnnnnn", "D2RoomStrc"),
-    D2LUA_OV(4807, "D2Common.Collision.CheckCollision_BlockAll_Type", ::D2Common::Collision::d2lua_ov_4807, 6, "npnnnn", "D2RoomStrc"),
-    D2LUA_OV(4808, "D2Common.Collision.CheckCollision_BlockPlayer_Type", ::D2Common::Collision::d2lua_ov_4808, 6, "npnnnn", "D2RoomStrc"),
-    D2LUA_OV(4809, "D2Common.Collision.CheckCollision_BlockAll_Width", ::D2Common::Collision::d2lua_ov_4809, 6, "npnnnn", "D2RoomStrc"),
-    D2LUA_OV(4810, "D2Common.Collision.RemoveCollision_Cross", ::D2Common::Collision::d2lua_ov_4810, 6, "vpnnn", "D2RoomStrc"),
-    D2LUA_OV(4811, "D2Common.Collision.COLLISN_ClearCellMask", ::D2Common::Collision::d2lua_ov_4811, 6, "vpnnn", "D2RoomStrc"),
-    D2LUA_OV(4812, "D2Common.Collision.RemoveCollision_BoundingBox1", ::D2Common::Collision::d2lua_ov_4812, 6, "vpnnn", "D2RoomStrc"),
-    D2LUA_OV(4813, "D2Common.Collision.RemoveCollision_Vector", ::D2Common::Collision::d2lua_ov_4813, 6, "vpnnnnn", "D2RoomStrc"),
-    D2LUA_OV(4814, "D2Common.Collision.AddCollision_Cross", ::D2Common::Collision::d2lua_ov_4814, 6, "vpnnn", "D2RoomStrc"),
-    D2LUA_OV(4815, "D2Common.Collision.COLLISN_SetCellMask", ::D2Common::Collision::d2lua_ov_4815, 6, "vpnnn", "D2RoomStrc"),
-    D2LUA_OV(4816, "D2Common.Collision.AddCollision_BoundingBox1", ::D2Common::Collision::d2lua_ov_4816, 6, "vpnnn", "D2RoomStrc"),
-    D2LUA_OV(4817, "D2Common.Collision.AddCollision_Vector", ::D2Common::Collision::d2lua_ov_4817, 6, "vpnnnnn", "D2RoomStrc"),
-    D2LUA_OV(4818, "D2Common.Collision.GetFreeCoordinates", ::D2Common::Collision::d2lua_ov_4818, 6, "ppppnnnnnn", "D2RoomStrc|D2RoomStrc|POINT|POINT"),
-    D2LUA_OV(4819, "D2Common.Collision.TestCollision", ::D2Common::Collision::d2lua_ov_4819, 6, "npppn", "D2RoomStrc|POINT|POINT"),
-    D2LUA_OV(4820, "D2Common.Collision.GetFreeCoordinates_WithMaxDistance", ::D2Common::Collision::d2lua_ov_4820, 6, "pppnnnn", "D2RoomStrc|D2RoomStrc|POINT"),
-    D2LUA_OV(4821, "D2Common.Collision.GetFreeCoordinates_WithNeighboorRooms", ::D2Common::Collision::d2lua_ov_4821, 6, "pppnnn", "D2RoomStrc|D2RoomStrc|POINT"),
-    D2LUA_OV(4822, "D2Common.Collision.GetFreeCoordinates_WithIncrementValue", ::D2Common::Collision::d2lua_ov_4822, 6, "pppnnn", "D2RoomStrc|D2RoomStrc|POINT"),
-    D2LUA_OV(4823, "D2Common.Collision.GetFreeCoordinates_WithFieldCoords", ::D2Common::Collision::d2lua_ov_4823, 6, "ppppnnnn", "D2RoomStrc|D2RoomStrc|POINT|POINT"),
-    D2LUA_OV(4824, "D2Common.Collision.COLLISION_FindFreeCoordSpiral", ::D2Common::Collision::d2lua_ov_4824, 6, "vppnnp", "D2RoomStrc|POINT|D2RoomStrc"),
-    D2LUA_OV(4825, "D2Common.Collision.AddCollision_Width", ::D2Common::Collision::d2lua_ov_4825, 6, "vpnnnn", "D2RoomStrc"),
-    D2LUA_OV(4826, "D2Common.Collision.AddCollision_Type", ::D2Common::Collision::d2lua_ov_4826, 6, "vpnnnn", "D2RoomStrc"),
-    D2LUA_OV(4827, "D2Common.Collision.RemoveCollision_Width", ::D2Common::Collision::d2lua_ov_4827, 6, "vpnnnn", "D2RoomStrc"),
-    D2LUA_OV(4828, "D2Common.Collision.RemoveCollision_Type", ::D2Common::Collision::d2lua_ov_4828, 6, "vpnnnn", "D2RoomStrc"),
-    D2LUA_OV(4829, "D2Common.Collision.RemoveGetCollision_Width", ::D2Common::Collision::d2lua_ov_4829, 6, "npnnnnnnn", "D2RoomStrc"),
-    D2LUA_OV(4830, "D2Common.Collision.RemoveGetCollision_Type", ::D2Common::Collision::d2lua_ov_4830, 6, "npnnnnnnn", "D2RoomStrc"),
-    D2LUA_OV(4831, "D2Common.Collision.UpdateGetCollision_Unused", ::D2Common::Collision::d2lua_ov_4831, 6, "npnnnnnnn", "D2RoomStrc"),
-    D2LUA_OV(4832, "D2Common.Collision.UpdateGetCollision_Width", ::D2Common::Collision::d2lua_ov_4832, 6, "npnnpnnnnn", "D2RoomStrc|D2RoomStrc"),
-    D2LUA_OV(4833, "D2Common.Collision.UpdateCollision_Width", ::D2Common::Collision::d2lua_ov_4833, 6, "npnnpnnnn", "D2RoomStrc|D2RoomStrc"),
-    D2LUA_OV(4834, "D2Common.Collision.UpdateGetCollision_Type", ::D2Common::Collision::d2lua_ov_4834, 6, "npnnpnnnnn", "D2RoomStrc|D2RoomStrc"),
-    D2LUA_OV(4835, "D2Common.Collision.UpdateCollision_Type", ::D2Common::Collision::d2lua_ov_4835, 6, "vpnnpnnnn", "D2RoomStrc|D2RoomStrc"),
+    D2LUA_OV(4774, "D2Common.Collision.TileLibrary_AddCollision", ::D2Common::Collision::d2lua_ov_4774, 6, "vnnpp", "D2TileLibraryEntryStrc|D2RoomCollisionGridStrc"),
+    D2LUA_OV(4775, "D2Common.Collision.TileLibrary_RemoveCollision", ::D2Common::Collision::d2lua_ov_4775, 6, "vnnpp", "D2TileLibraryEntryStrc|D2RoomCollisionGridStrc"),
+    D2LUA_OV(4776, "D2Common.Collision.TileLibrary_SetCollision", ::D2Common::Collision::d2lua_ov_4776, 6, "vpnnp", "D2TileLibraryEntryStrc|D2RoomCollisionGridStrc"),
+    D2LUA_OV(4777, "D2Common.Collision.AddCollisionFlagToCoords", ::D2Common::Collision::d2lua_ov_4777, 6, "vnnpn", "D2RoomCollisionGridStrc"),
+    D2LUA_OV(4778, "D2Common.Collision.TileLibrary_SetupCollision", ::D2Common::Collision::d2lua_ov_4778, 6, "vpnppn", "D2DrlgTileDataStrc|D2RoomCollisionGridStrc|D2RoomCollisionGridStrc"),
+    D2LUA_OV(4779, "D2Common.Collision.TileLibrary_UpdateCollision", ::D2Common::Collision::d2lua_ov_4779, 6, "vppp", "D2RoomStrc|D2DrlgTileDataStrc|D2TileLibraryEntryStrc"),
+    D2LUA_OV(4780, "D2Common.Collision.AllocRoomCollisionGrid", ::D2Common::Collision::d2lua_ov_4780, 6, "vpp", "D2PoolManagerStrc|D2RoomStrc"),
+    D2LUA_OV(4781, "D2Common.Collision.FreeRoomCollisionGrid", ::D2Common::Collision::d2lua_ov_4781, 6, "vpp", "D2PoolManagerStrc|D2RoomStrc"),
+    D2LUA_OV(4782, "D2Common.Collision.COLLISN_CheckCellMask_RegArgs", ::D2Common::Collision::d2lua_ov_4782, 6, "npnnn", "D2RoomStrc"),
+    D2LUA_OV(4783, "D2Common.Collision.RemoveCollision_Vector1", ::D2Common::Collision::d2lua_ov_4783, 6, "vpnnn", "D2RoomStrc"),
+    D2LUA_OV(4784, "D2Common.Collision.AddCollision_Vector1", ::D2Common::Collision::d2lua_ov_4784, 6, "vpnnn", "D2RoomStrc"),
+    D2LUA_OV(4785, "D2Common.Collision.CheckCollision_BlockPlayerMissile", ::D2Common::Collision::d2lua_ov_4785, 6, "npnnn", "D2RoomStrc"),
+    D2LUA_OV(4786, "D2Common.Collision.AddCollision", ::D2Common::Collision::d2lua_ov_4786, 6, "vpnnn", "D2RoomStrc"),
+    D2LUA_OV(4787, "D2Common.Collision.RemoveCollision", ::D2Common::Collision::d2lua_ov_4787, 6, "vpnnn", "D2RoomStrc"),
+    D2LUA_OV(4788, "D2Common.Collision.CollisionGrid_CheckCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4788, 6, "nppn", "D2RoomCollisionGridStrc|D2BoundingBoxStrc"),
+    D2LUA_OV(4789, "D2Common.Collision.CollisionGrid_RemoveCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4789, 6, "vppn", "D2RoomCollisionGridStrc|D2BoundingBoxStrc"),
+    D2LUA_OV(4790, "D2Common.Collision.CollisionGrid_AddCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4790, 6, "vppn", "D2RoomCollisionGridStrc|D2BoundingBoxStrc"),
+    D2LUA_OV(4791, "D2Common.Collision.BoundnigBox_AdaptBoundingBoxToGrid", ::D2Common::Collision::d2lua_ov_4791, 6, "nppp", "D2RoomStrc|D2BoundingBoxStrc|D2BoundingBoxStrc"),
+    D2LUA_OV(4792, "D2Common.Collision.CheckCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4792, 6, "nppn", "D2RoomStrc|D2BoundingBoxStrc"),
+    D2LUA_OV(4793, "D2Common.Collision.CheckCollision_BlockPlayer_BoundingBox", ::D2Common::Collision::d2lua_ov_4793, 6, "nppn", "D2RoomStrc|D2BoundingBoxStrc"),
+    D2LUA_OV(4794, "D2Common.Collision.RemoveCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4794, 6, "vppn", "D2RoomStrc|D2BoundingBoxStrc"),
+    D2LUA_OV(4795, "D2Common.Collision.AddCollision_BoundingBox", ::D2Common::Collision::d2lua_ov_4795, 6, "vppn", "D2RoomStrc|D2BoundingBoxStrc"),
+    D2LUA_OV(4796, "D2Common.Collision.BoundingBox", ::D2Common::Collision::d2lua_ov_4796, 6, "ppnnnn", "D2BoundingBoxStrc|D2BoundingBoxStrc"),
+    D2LUA_OV(4797, "D2Common.Collision.CheckCollision_Cross", ::D2Common::Collision::d2lua_ov_4797, 6, "npnnn", "D2RoomStrc"),
+    D2LUA_OV(4798, "D2Common.Collision.COLLISN_CheckCellMaskOrBlocked", ::D2Common::Collision::d2lua_ov_4798, 6, "npnnn", "D2RoomStrc"),
+    D2LUA_OV(4799, "D2Common.Collision.CheckCollision_BoundingBox1", ::D2Common::Collision::d2lua_ov_4799, 6, "npnnn", "D2RoomStrc"),
+    D2LUA_OV(4800, "D2Common.Collision.CheckCollision_BlockPlayer_Cross", ::D2Common::Collision::d2lua_ov_4800, 6, "npnnn", "D2RoomStrc"),
+    D2LUA_OV(4801, "D2Common.Collision.CheckCollision_BlockPlayer_BoundingBox1", ::D2Common::Collision::d2lua_ov_4801, 6, "npnnn", "D2RoomStrc"),
+    D2LUA_OV(4802, "D2Common.Collision.CheckCollision_Vector", ::D2Common::Collision::d2lua_ov_4802, 6, "npnnnnn", "D2RoomStrc"),
+    D2LUA_OV(4803, "D2Common.Collision.CheckCollision_BlockAll_Type", ::D2Common::Collision::d2lua_ov_4803, 6, "npnnnn", "D2RoomStrc"),
+    D2LUA_OV(4804, "D2Common.Collision.CheckCollision_BlockPlayer_Type", ::D2Common::Collision::d2lua_ov_4804, 6, "npnnnn", "D2RoomStrc"),
+    D2LUA_OV(4805, "D2Common.Collision.CheckCollision_BlockAll_Width", ::D2Common::Collision::d2lua_ov_4805, 6, "npnnnn", "D2RoomStrc"),
+    D2LUA_OV(4806, "D2Common.Collision.RemoveCollision_Cross", ::D2Common::Collision::d2lua_ov_4806, 6, "vpnnn", "D2RoomStrc"),
+    D2LUA_OV(4807, "D2Common.Collision.COLLISN_ClearCellMask", ::D2Common::Collision::d2lua_ov_4807, 6, "vpnnn", "D2RoomStrc"),
+    D2LUA_OV(4808, "D2Common.Collision.RemoveCollision_BoundingBox1", ::D2Common::Collision::d2lua_ov_4808, 6, "vpnnn", "D2RoomStrc"),
+    D2LUA_OV(4809, "D2Common.Collision.RemoveCollision_Vector", ::D2Common::Collision::d2lua_ov_4809, 6, "vpnnnnn", "D2RoomStrc"),
+    D2LUA_OV(4810, "D2Common.Collision.AddCollision_Cross", ::D2Common::Collision::d2lua_ov_4810, 6, "vpnnn", "D2RoomStrc"),
+    D2LUA_OV(4811, "D2Common.Collision.COLLISN_SetCellMask", ::D2Common::Collision::d2lua_ov_4811, 6, "vpnnn", "D2RoomStrc"),
+    D2LUA_OV(4812, "D2Common.Collision.AddCollision_BoundingBox1", ::D2Common::Collision::d2lua_ov_4812, 6, "vpnnn", "D2RoomStrc"),
+    D2LUA_OV(4813, "D2Common.Collision.AddCollision_Vector", ::D2Common::Collision::d2lua_ov_4813, 6, "vpnnnnn", "D2RoomStrc"),
+    D2LUA_OV(4814, "D2Common.Collision.GetFreeCoordinates", ::D2Common::Collision::d2lua_ov_4814, 6, "ppppnnnnnn", "D2RoomStrc|D2RoomStrc|POINT|POINT"),
+    D2LUA_OV(4815, "D2Common.Collision.TestCollision", ::D2Common::Collision::d2lua_ov_4815, 6, "npppn", "D2RoomStrc|POINT|POINT"),
+    D2LUA_OV(4816, "D2Common.Collision.GetFreeCoordinates_WithMaxDistance", ::D2Common::Collision::d2lua_ov_4816, 6, "pppnnnn", "D2RoomStrc|D2RoomStrc|POINT"),
+    D2LUA_OV(4817, "D2Common.Collision.GetFreeCoordinates_WithNeighboorRooms", ::D2Common::Collision::d2lua_ov_4817, 6, "pppnnn", "D2RoomStrc|D2RoomStrc|POINT"),
+    D2LUA_OV(4818, "D2Common.Collision.GetFreeCoordinates_WithIncrementValue", ::D2Common::Collision::d2lua_ov_4818, 6, "pppnnn", "D2RoomStrc|D2RoomStrc|POINT"),
+    D2LUA_OV(4819, "D2Common.Collision.GetFreeCoordinates_WithFieldCoords", ::D2Common::Collision::d2lua_ov_4819, 6, "ppppnnnn", "D2RoomStrc|D2RoomStrc|POINT|POINT"),
+    D2LUA_OV(4820, "D2Common.Collision.COLLISION_FindFreeCoordSpiral", ::D2Common::Collision::d2lua_ov_4820, 6, "vppnnp", "D2RoomStrc|POINT|D2RoomStrc"),
+    D2LUA_OV(4821, "D2Common.Collision.AddCollision_Width", ::D2Common::Collision::d2lua_ov_4821, 6, "vpnnnn", "D2RoomStrc"),
+    D2LUA_OV(4822, "D2Common.Collision.AddCollision_Type", ::D2Common::Collision::d2lua_ov_4822, 6, "vpnnnn", "D2RoomStrc"),
+    D2LUA_OV(4823, "D2Common.Collision.RemoveCollision_Width", ::D2Common::Collision::d2lua_ov_4823, 6, "vpnnnn", "D2RoomStrc"),
+    D2LUA_OV(4824, "D2Common.Collision.RemoveCollision_Type", ::D2Common::Collision::d2lua_ov_4824, 6, "vpnnnn", "D2RoomStrc"),
+    D2LUA_OV(4825, "D2Common.Collision.RemoveGetCollision_Width", ::D2Common::Collision::d2lua_ov_4825, 6, "npnnnnnnn", "D2RoomStrc"),
+    D2LUA_OV(4826, "D2Common.Collision.RemoveGetCollision_Type", ::D2Common::Collision::d2lua_ov_4826, 6, "npnnnnnnn", "D2RoomStrc"),
+    D2LUA_OV(4827, "D2Common.Collision.UpdateGetCollision_Unused", ::D2Common::Collision::d2lua_ov_4827, 6, "npnnnnnnn", "D2RoomStrc"),
+    D2LUA_OV(4828, "D2Common.Collision.UpdateGetCollision_Width", ::D2Common::Collision::d2lua_ov_4828, 6, "npnnpnnnnn", "D2RoomStrc|D2RoomStrc"),
+    D2LUA_OV(4829, "D2Common.Collision.UpdateCollision_Width", ::D2Common::Collision::d2lua_ov_4829, 6, "npnnpnnnn", "D2RoomStrc|D2RoomStrc"),
+    D2LUA_OV(4830, "D2Common.Collision.UpdateGetCollision_Type", ::D2Common::Collision::d2lua_ov_4830, 6, "npnnpnnnnn", "D2RoomStrc|D2RoomStrc"),
+    D2LUA_OV(4831, "D2Common.Collision.UpdateCollision_Type", ::D2Common::Collision::d2lua_ov_4831, 6, "vpnnpnnnn", "D2RoomStrc|D2RoomStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Collisn_Collisn = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

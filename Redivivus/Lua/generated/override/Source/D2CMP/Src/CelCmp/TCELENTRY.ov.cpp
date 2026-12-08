@@ -4,12 +4,12 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2CMP::SRC::CelCmp::TCELENTRY { constexpr auto d2lua_ov_569 = static_cast<::TCELENTRY * (__thiscall *)(::TCELENTRY *, uint32_t)>(&ScalarDeletingDestructor); }
+namespace D2CMP::SRC::CelCmp::TCELENTRY { constexpr auto d2lua_ov_567 = static_cast<::TCELENTRY * (__thiscall *)(::TCELENTRY *, uint32_t)>(&ScalarDeletingDestructor); }
 
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.TCELENTRY.ScalarDeletingDestructor", ::D2CMP::SRC::CelCmp::TCELENTRY::d2lua_ov_569, "ppn");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.TCELENTRY.ScalarDeletingDestructor", ::D2CMP::SRC::CelCmp::TCELENTRY::d2lua_ov_567, "ppn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(569, "D2CMP.SRC.CelCmp.TCELENTRY.ScalarDeletingDestructor", ::D2CMP::SRC::CelCmp::TCELENTRY::d2lua_ov_569, 6, "ppn", "TCELENTRY|TCELENTRY"),
+    D2LUA_OV(567, "D2CMP.SRC.CelCmp.TCELENTRY.ScalarDeletingDestructor", ::D2CMP::SRC::CelCmp::TCELENTRY::d2lua_ov_567, 6, "ppn", "TCELENTRY|TCELENTRY"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_CelCmp_TCELENTRY = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

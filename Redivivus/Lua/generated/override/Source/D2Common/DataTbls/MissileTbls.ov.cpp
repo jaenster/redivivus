@@ -4,36 +4,36 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::DATATBLS::MissileTbls { constexpr auto d2lua_ov_5092 = &GetMissleById; }
-namespace D2Common::DATATBLS::MissileTbls { constexpr auto d2lua_ov_5093 = &MISSILETBLS_PadCodeTo4Chars; }
-namespace D2Common::DATATBLS::MissileTbls { constexpr auto d2lua_ov_5094 = &MapMissilesTxtKeywordToNumber; }
-namespace D2Common::DATATBLS::MissileTbls { constexpr auto d2lua_ov_5095 = &MISSILETBLS_ValidateCalcCode; }
-namespace D2Common::DATATBLS::MissileTbls { constexpr auto d2lua_ov_5096 = &MissileCalcLinker; }
-namespace D2Common::DATATBLS::MissileTbls { constexpr auto d2lua_ov_5097 = &MISSILETBLS_ValidateAndClampField; }
-namespace D2Common::DATATBLS::MissileTbls { constexpr auto d2lua_ov_5098 = &TXT_AllocTxt_missiles; }
-namespace D2Common::DATATBLS::MissileTbls { constexpr auto d2lua_ov_5099 = &MISSILETBLS_FreeTxt; }
-namespace D2Common::DATATBLS::MissileTbls { constexpr auto d2lua_ov_5100 = &MISSILETBLS_CalculateVelocity; }
+namespace D2Common::DATATBLS::MissileTbls { constexpr auto d2lua_ov_5088 = &GetMissleById; }
+namespace D2Common::DATATBLS::MissileTbls { constexpr auto d2lua_ov_5089 = &MISSILETBLS_PadCodeTo4Chars; }
+namespace D2Common::DATATBLS::MissileTbls { constexpr auto d2lua_ov_5090 = &MapMissilesTxtKeywordToNumber; }
+namespace D2Common::DATATBLS::MissileTbls { constexpr auto d2lua_ov_5091 = &MISSILETBLS_ValidateCalcCode; }
+namespace D2Common::DATATBLS::MissileTbls { constexpr auto d2lua_ov_5092 = &MissileCalcLinker; }
+namespace D2Common::DATATBLS::MissileTbls { constexpr auto d2lua_ov_5093 = &MISSILETBLS_ValidateAndClampField; }
+namespace D2Common::DATATBLS::MissileTbls { constexpr auto d2lua_ov_5094 = &TXT_AllocTxt_missiles; }
+namespace D2Common::DATATBLS::MissileTbls { constexpr auto d2lua_ov_5095 = &MISSILETBLS_FreeTxt; }
+namespace D2Common::DATATBLS::MissileTbls { constexpr auto d2lua_ov_5096 = &MISSILETBLS_CalculateVelocity; }
 
-D2LUA_OV_CHECK("D2Common.DATATBLS.MissileTbls.GetMissleById", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5092, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MissileTbls.MISSILETBLS_PadCodeTo4Chars", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5093, "vpp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MissileTbls.MapMissilesTxtKeywordToNumber", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5094, "np");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MissileTbls.MISSILETBLS_ValidateCalcCode", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5095, "nppnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MissileTbls.MissileCalcLinker", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5096, "vppnnnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MissileTbls.MISSILETBLS_ValidateAndClampField", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5097, "nnnnnpn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MissileTbls.TXT_AllocTxt_missiles", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5098, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MissileTbls.MISSILETBLS_FreeTxt", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5099, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MissileTbls.MISSILETBLS_CalculateVelocity", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5100, "nnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MissileTbls.GetMissleById", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5088, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MissileTbls.MISSILETBLS_PadCodeTo4Chars", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5089, "vpp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MissileTbls.MapMissilesTxtKeywordToNumber", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5090, "np");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MissileTbls.MISSILETBLS_ValidateCalcCode", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5091, "nppnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MissileTbls.MissileCalcLinker", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5092, "vppnnnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MissileTbls.MISSILETBLS_ValidateAndClampField", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5093, "nnnnnpn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MissileTbls.TXT_AllocTxt_missiles", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5094, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MissileTbls.MISSILETBLS_FreeTxt", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5095, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MissileTbls.MISSILETBLS_CalculateVelocity", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5096, "nnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5092, "D2Common.DATATBLS.MissileTbls.GetMissleById", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5092, 6, "pn", "D2MissilesTxt"),
-    D2LUA_OV(5093, "D2Common.DATATBLS.MissileTbls.MISSILETBLS_PadCodeTo4Chars", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5093, 6, "vpp", "char|char"),
-    D2LUA_OV(5094, "D2Common.DATATBLS.MissileTbls.MapMissilesTxtKeywordToNumber", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5094, 6, "np", "char"),
-    D2LUA_OV(5095, "D2Common.DATATBLS.MissileTbls.MISSILETBLS_ValidateCalcCode", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5095, 6, "nppnn", "char|int"),
-    D2LUA_OV(5096, "D2Common.DATATBLS.MissileTbls.MissileCalcLinker", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5096, 6, "vppnnnn", "char|void"),
-    D2LUA_OV(5097, "D2Common.DATATBLS.MissileTbls.MISSILETBLS_ValidateAndClampField", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5097, 6, "nnnnnpn", "D2BinFieldInputStrc"),
-    D2LUA_OV(5098, "D2Common.DATATBLS.MissileTbls.TXT_AllocTxt_missiles", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5098, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5099, "D2Common.DATATBLS.MissileTbls.MISSILETBLS_FreeTxt", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5099, 6, "v", ""),
-    D2LUA_OV(5100, "D2Common.DATATBLS.MissileTbls.MISSILETBLS_CalculateVelocity", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5100, 6, "nnn", ""),
+    D2LUA_OV(5088, "D2Common.DATATBLS.MissileTbls.GetMissleById", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5088, 6, "pn", "D2MissilesTxt"),
+    D2LUA_OV(5089, "D2Common.DATATBLS.MissileTbls.MISSILETBLS_PadCodeTo4Chars", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5089, 6, "vpp", "char|char"),
+    D2LUA_OV(5090, "D2Common.DATATBLS.MissileTbls.MapMissilesTxtKeywordToNumber", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5090, 6, "np", "char"),
+    D2LUA_OV(5091, "D2Common.DATATBLS.MissileTbls.MISSILETBLS_ValidateCalcCode", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5091, 6, "nppnn", "char|int"),
+    D2LUA_OV(5092, "D2Common.DATATBLS.MissileTbls.MissileCalcLinker", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5092, 6, "vppnnnn", "char|void"),
+    D2LUA_OV(5093, "D2Common.DATATBLS.MissileTbls.MISSILETBLS_ValidateAndClampField", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5093, 6, "nnnnnpn", "D2BinFieldInputStrc"),
+    D2LUA_OV(5094, "D2Common.DATATBLS.MissileTbls.TXT_AllocTxt_missiles", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5094, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5095, "D2Common.DATATBLS.MissileTbls.MISSILETBLS_FreeTxt", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5095, 6, "v", ""),
+    D2LUA_OV(5096, "D2Common.DATATBLS.MissileTbls.MISSILETBLS_CalculateVelocity", ::D2Common::DATATBLS::MissileTbls::d2lua_ov_5096, 6, "nnn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_DataTbls_MissileTbls = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

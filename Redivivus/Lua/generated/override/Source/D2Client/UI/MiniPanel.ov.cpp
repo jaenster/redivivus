@@ -4,69 +4,69 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3096 = static_cast<void (__stdcall *)()>(&SetGlobalAlwaysRun); }
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3097 = &UpdateGlobalAlwaysRun; }
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3098 = &MINIPANEL_DrawBackground; }
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3099 = &MINIPANEL_DrawButton; }
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3100 = &MINIPANEL_CalculateButtonPositions; }
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3101 = &MINIPANEL_DrawAllButtons; }
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3102 = &IsLeftScreenOpen; }
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3103 = &IsRightScreenOpen; }
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3104 = &Unreferenced_0047ec20; }
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3105 = &MINIPANEL_HandleButtonClick; }
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3106 = &INPUT_MiniPanelMouseUp; }
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3107 = &INPUT_MiniPanelMouseDown; }
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3108 = &MINIPANEL_Init; }
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3109 = &MINIPANEL_Shutdown; }
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3110 = &MINIPANEL_IsMouseInArea; }
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3111 = &SetupMiniPanel; }
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3112 = &WAYPOINT_IsMouseInMiniPanel; }
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3113 = &MINIPANEL_ShowTooltip; }
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3114 = &MINIPANEL_HandleMouseHover; }
-namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3115 = &DRAW_UI_MiniPanel; }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3092 = static_cast<void (__stdcall *)()>(&SetGlobalAlwaysRun); }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3093 = &UpdateGlobalAlwaysRun; }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3094 = &MINIPANEL_DrawBackground; }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3095 = &MINIPANEL_DrawButton; }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3096 = &MINIPANEL_CalculateButtonPositions; }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3097 = &MINIPANEL_DrawAllButtons; }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3098 = &IsLeftScreenOpen; }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3099 = &IsRightScreenOpen; }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3100 = &Unreferenced_0047ec20; }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3101 = &MINIPANEL_HandleButtonClick; }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3102 = &INPUT_MiniPanelMouseUp; }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3103 = &INPUT_MiniPanelMouseDown; }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3104 = &MINIPANEL_Init; }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3105 = &MINIPANEL_Shutdown; }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3106 = &MINIPANEL_IsMouseInArea; }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3107 = &SetupMiniPanel; }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3108 = &WAYPOINT_IsMouseInMiniPanel; }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3109 = &MINIPANEL_ShowTooltip; }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3110 = &MINIPANEL_HandleMouseHover; }
+namespace D2Client::UI::MiniPanel { constexpr auto d2lua_ov_3111 = &DRAW_UI_MiniPanel; }
 
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.SetGlobalAlwaysRun", ::D2Client::UI::MiniPanel::d2lua_ov_3096, "v");
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.UpdateGlobalAlwaysRun", ::D2Client::UI::MiniPanel::d2lua_ov_3097, "v");
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_DrawBackground", ::D2Client::UI::MiniPanel::d2lua_ov_3098, "vn");
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_DrawButton", ::D2Client::UI::MiniPanel::d2lua_ov_3099, "vnnn");
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_CalculateButtonPositions", ::D2Client::UI::MiniPanel::d2lua_ov_3100, "vn");
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_DrawAllButtons", ::D2Client::UI::MiniPanel::d2lua_ov_3101, "vn");
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.IsLeftScreenOpen", ::D2Client::UI::MiniPanel::d2lua_ov_3102, "n");
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.IsRightScreenOpen", ::D2Client::UI::MiniPanel::d2lua_ov_3103, "n");
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.Unreferenced_0047ec20", ::D2Client::UI::MiniPanel::d2lua_ov_3104, "nn");
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_HandleButtonClick", ::D2Client::UI::MiniPanel::d2lua_ov_3105, "vn");
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.INPUT_MiniPanelMouseUp", ::D2Client::UI::MiniPanel::d2lua_ov_3106, "vp");
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.INPUT_MiniPanelMouseDown", ::D2Client::UI::MiniPanel::d2lua_ov_3107, "vp");
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_Init", ::D2Client::UI::MiniPanel::d2lua_ov_3108, "v");
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_Shutdown", ::D2Client::UI::MiniPanel::d2lua_ov_3109, "v");
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_IsMouseInArea", ::D2Client::UI::MiniPanel::d2lua_ov_3110, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.SetupMiniPanel", ::D2Client::UI::MiniPanel::d2lua_ov_3111, "v");
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.WAYPOINT_IsMouseInMiniPanel", ::D2Client::UI::MiniPanel::d2lua_ov_3112, "n");
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_ShowTooltip", ::D2Client::UI::MiniPanel::d2lua_ov_3113, "vnnn");
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_HandleMouseHover", ::D2Client::UI::MiniPanel::d2lua_ov_3114, "vn");
-D2LUA_OV_CHECK("D2Client.UI.MiniPanel.DRAW_UI_MiniPanel", ::D2Client::UI::MiniPanel::d2lua_ov_3115, "v");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.SetGlobalAlwaysRun", ::D2Client::UI::MiniPanel::d2lua_ov_3092, "v");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.UpdateGlobalAlwaysRun", ::D2Client::UI::MiniPanel::d2lua_ov_3093, "v");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_DrawBackground", ::D2Client::UI::MiniPanel::d2lua_ov_3094, "vn");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_DrawButton", ::D2Client::UI::MiniPanel::d2lua_ov_3095, "vnnn");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_CalculateButtonPositions", ::D2Client::UI::MiniPanel::d2lua_ov_3096, "vn");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_DrawAllButtons", ::D2Client::UI::MiniPanel::d2lua_ov_3097, "vn");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.IsLeftScreenOpen", ::D2Client::UI::MiniPanel::d2lua_ov_3098, "n");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.IsRightScreenOpen", ::D2Client::UI::MiniPanel::d2lua_ov_3099, "n");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.Unreferenced_0047ec20", ::D2Client::UI::MiniPanel::d2lua_ov_3100, "nn");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_HandleButtonClick", ::D2Client::UI::MiniPanel::d2lua_ov_3101, "vn");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.INPUT_MiniPanelMouseUp", ::D2Client::UI::MiniPanel::d2lua_ov_3102, "vp");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.INPUT_MiniPanelMouseDown", ::D2Client::UI::MiniPanel::d2lua_ov_3103, "vp");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_Init", ::D2Client::UI::MiniPanel::d2lua_ov_3104, "v");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_Shutdown", ::D2Client::UI::MiniPanel::d2lua_ov_3105, "v");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_IsMouseInArea", ::D2Client::UI::MiniPanel::d2lua_ov_3106, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.SetupMiniPanel", ::D2Client::UI::MiniPanel::d2lua_ov_3107, "v");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.WAYPOINT_IsMouseInMiniPanel", ::D2Client::UI::MiniPanel::d2lua_ov_3108, "n");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_ShowTooltip", ::D2Client::UI::MiniPanel::d2lua_ov_3109, "vnnn");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.MINIPANEL_HandleMouseHover", ::D2Client::UI::MiniPanel::d2lua_ov_3110, "vn");
+D2LUA_OV_CHECK("D2Client.UI.MiniPanel.DRAW_UI_MiniPanel", ::D2Client::UI::MiniPanel::d2lua_ov_3111, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3096, "D2Client.UI.MiniPanel.SetGlobalAlwaysRun", ::D2Client::UI::MiniPanel::d2lua_ov_3096, 4, "v", ""),
-    D2LUA_OV(3097, "D2Client.UI.MiniPanel.UpdateGlobalAlwaysRun", ::D2Client::UI::MiniPanel::d2lua_ov_3097, 4, "v", ""),
-    D2LUA_OV(3098, "D2Client.UI.MiniPanel.MINIPANEL_DrawBackground", ::D2Client::UI::MiniPanel::d2lua_ov_3098, 4, "vn", ""),
-    D2LUA_OV(3099, "D2Client.UI.MiniPanel.MINIPANEL_DrawButton", ::D2Client::UI::MiniPanel::d2lua_ov_3099, 4, "vnnn", ""),
-    D2LUA_OV(3100, "D2Client.UI.MiniPanel.MINIPANEL_CalculateButtonPositions", ::D2Client::UI::MiniPanel::d2lua_ov_3100, 4, "vn", ""),
-    D2LUA_OV(3101, "D2Client.UI.MiniPanel.MINIPANEL_DrawAllButtons", ::D2Client::UI::MiniPanel::d2lua_ov_3101, 4, "vn", ""),
-    D2LUA_OV(3102, "D2Client.UI.MiniPanel.IsLeftScreenOpen", ::D2Client::UI::MiniPanel::d2lua_ov_3102, 4, "n", ""),
-    D2LUA_OV(3103, "D2Client.UI.MiniPanel.IsRightScreenOpen", ::D2Client::UI::MiniPanel::d2lua_ov_3103, 4, "n", ""),
-    D2LUA_OV(3104, "D2Client.UI.MiniPanel.Unreferenced_0047ec20", ::D2Client::UI::MiniPanel::d2lua_ov_3104, 4, "nn", ""),
-    D2LUA_OV(3105, "D2Client.UI.MiniPanel.MINIPANEL_HandleButtonClick", ::D2Client::UI::MiniPanel::d2lua_ov_3105, 4, "vn", ""),
-    D2LUA_OV(3106, "D2Client.UI.MiniPanel.INPUT_MiniPanelMouseUp", ::D2Client::UI::MiniPanel::d2lua_ov_3106, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3107, "D2Client.UI.MiniPanel.INPUT_MiniPanelMouseDown", ::D2Client::UI::MiniPanel::d2lua_ov_3107, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3108, "D2Client.UI.MiniPanel.MINIPANEL_Init", ::D2Client::UI::MiniPanel::d2lua_ov_3108, 4, "v", ""),
-    D2LUA_OV(3109, "D2Client.UI.MiniPanel.MINIPANEL_Shutdown", ::D2Client::UI::MiniPanel::d2lua_ov_3109, 4, "v", ""),
-    D2LUA_OV(3110, "D2Client.UI.MiniPanel.MINIPANEL_IsMouseInArea", ::D2Client::UI::MiniPanel::d2lua_ov_3110, 4, "nnn", ""),
-    D2LUA_OV(3111, "D2Client.UI.MiniPanel.SetupMiniPanel", ::D2Client::UI::MiniPanel::d2lua_ov_3111, 4, "v", ""),
-    D2LUA_OV(3112, "D2Client.UI.MiniPanel.WAYPOINT_IsMouseInMiniPanel", ::D2Client::UI::MiniPanel::d2lua_ov_3112, 4, "n", ""),
-    D2LUA_OV(3113, "D2Client.UI.MiniPanel.MINIPANEL_ShowTooltip", ::D2Client::UI::MiniPanel::d2lua_ov_3113, 4, "vnnn", ""),
-    D2LUA_OV(3114, "D2Client.UI.MiniPanel.MINIPANEL_HandleMouseHover", ::D2Client::UI::MiniPanel::d2lua_ov_3114, 4, "vn", ""),
-    D2LUA_OV(3115, "D2Client.UI.MiniPanel.DRAW_UI_MiniPanel", ::D2Client::UI::MiniPanel::d2lua_ov_3115, 4, "v", ""),
+    D2LUA_OV(3092, "D2Client.UI.MiniPanel.SetGlobalAlwaysRun", ::D2Client::UI::MiniPanel::d2lua_ov_3092, 4, "v", ""),
+    D2LUA_OV(3093, "D2Client.UI.MiniPanel.UpdateGlobalAlwaysRun", ::D2Client::UI::MiniPanel::d2lua_ov_3093, 4, "v", ""),
+    D2LUA_OV(3094, "D2Client.UI.MiniPanel.MINIPANEL_DrawBackground", ::D2Client::UI::MiniPanel::d2lua_ov_3094, 4, "vn", ""),
+    D2LUA_OV(3095, "D2Client.UI.MiniPanel.MINIPANEL_DrawButton", ::D2Client::UI::MiniPanel::d2lua_ov_3095, 4, "vnnn", ""),
+    D2LUA_OV(3096, "D2Client.UI.MiniPanel.MINIPANEL_CalculateButtonPositions", ::D2Client::UI::MiniPanel::d2lua_ov_3096, 4, "vn", ""),
+    D2LUA_OV(3097, "D2Client.UI.MiniPanel.MINIPANEL_DrawAllButtons", ::D2Client::UI::MiniPanel::d2lua_ov_3097, 4, "vn", ""),
+    D2LUA_OV(3098, "D2Client.UI.MiniPanel.IsLeftScreenOpen", ::D2Client::UI::MiniPanel::d2lua_ov_3098, 4, "n", ""),
+    D2LUA_OV(3099, "D2Client.UI.MiniPanel.IsRightScreenOpen", ::D2Client::UI::MiniPanel::d2lua_ov_3099, 4, "n", ""),
+    D2LUA_OV(3100, "D2Client.UI.MiniPanel.Unreferenced_0047ec20", ::D2Client::UI::MiniPanel::d2lua_ov_3100, 4, "nn", ""),
+    D2LUA_OV(3101, "D2Client.UI.MiniPanel.MINIPANEL_HandleButtonClick", ::D2Client::UI::MiniPanel::d2lua_ov_3101, 4, "vn", ""),
+    D2LUA_OV(3102, "D2Client.UI.MiniPanel.INPUT_MiniPanelMouseUp", ::D2Client::UI::MiniPanel::d2lua_ov_3102, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3103, "D2Client.UI.MiniPanel.INPUT_MiniPanelMouseDown", ::D2Client::UI::MiniPanel::d2lua_ov_3103, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3104, "D2Client.UI.MiniPanel.MINIPANEL_Init", ::D2Client::UI::MiniPanel::d2lua_ov_3104, 4, "v", ""),
+    D2LUA_OV(3105, "D2Client.UI.MiniPanel.MINIPANEL_Shutdown", ::D2Client::UI::MiniPanel::d2lua_ov_3105, 4, "v", ""),
+    D2LUA_OV(3106, "D2Client.UI.MiniPanel.MINIPANEL_IsMouseInArea", ::D2Client::UI::MiniPanel::d2lua_ov_3106, 4, "nnn", ""),
+    D2LUA_OV(3107, "D2Client.UI.MiniPanel.SetupMiniPanel", ::D2Client::UI::MiniPanel::d2lua_ov_3107, 4, "v", ""),
+    D2LUA_OV(3108, "D2Client.UI.MiniPanel.WAYPOINT_IsMouseInMiniPanel", ::D2Client::UI::MiniPanel::d2lua_ov_3108, 4, "n", ""),
+    D2LUA_OV(3109, "D2Client.UI.MiniPanel.MINIPANEL_ShowTooltip", ::D2Client::UI::MiniPanel::d2lua_ov_3109, 4, "vnnn", ""),
+    D2LUA_OV(3110, "D2Client.UI.MiniPanel.MINIPANEL_HandleMouseHover", ::D2Client::UI::MiniPanel::d2lua_ov_3110, 4, "vn", ""),
+    D2LUA_OV(3111, "D2Client.UI.MiniPanel.DRAW_UI_MiniPanel", ::D2Client::UI::MiniPanel::d2lua_ov_3111, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_MiniPanel = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

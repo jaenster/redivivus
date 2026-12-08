@@ -4,12 +4,12 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-constexpr auto d2lua_ov_4762 = static_cast<::HASHKEY_STRI * (HASHKEY_STRI::*)(::HASHKEY_STRI *)>(&HASHKEY_STRI::Assign);
+constexpr auto d2lua_ov_4758 = static_cast<::HASHKEY_STRI * (HASHKEY_STRI::*)(::HASHKEY_STRI *)>(&HASHKEY_STRI::Assign);
 
-D2LUA_OV_CHECK("D2Common.HASHKEY_STRI.Assign", ::d2lua_ov_4762, "ppp");
+D2LUA_OV_CHECK("D2Common.HASHKEY_STRI.Assign", ::d2lua_ov_4758, "ppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4762, "D2Common.HASHKEY_STRI.Assign", ::d2lua_ov_4762, 6, "ppp", "HASHKEY_STRI|HASHKEY_STRI|HASHKEY_STRI"),
+    D2LUA_OV(4758, "D2Common.HASHKEY_STRI.Assign", ::d2lua_ov_4758, 6, "ppp", "HASHKEY_STRI|HASHKEY_STRI|HASHKEY_STRI"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Chat_stpl_HASHKEY_STRI = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

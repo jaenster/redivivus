@@ -4,198 +4,198 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2720 = &UI_SLIDER_GetValueFromPosition; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2721 = &UI_SLIDER_GetPositionFromValue; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2722 = &UI_SLIDER_ApplyMasterVolumeFromSlider; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2723 = &UI_SLIDER_ApplyMasterVolume; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2724 = &UI_SLIDER_ApplyMusicVolumeFromSlider; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2725 = &UI_SLIDER_ApplyMusicVolume; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2726 = &ESCMENU_Init3DSoundItem; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2727 = &UI_SLIDER_ApplyPositionalBiasFromSlider; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2728 = &UI_SLIDER_ApplyPositionalBias; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2729 = &ESCMENU_InitEaxSoundItem; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2730 = &UI_SLIDER_ApplyNpcSpeech; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2731 = &UI_SLIDER_LoadAndApplyNpcSpeech; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2732 = &UI_SLIDER_ApplyLightQuality; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2733 = &UI_SLIDER_InitLightQuality; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2734 = &UI_SLIDER_ApplyBlendedShadows; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2735 = &UI_SLIDER_InitBlendedShadows; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2736 = &UI_SLIDER_ApplyResolution; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2737 = &UI_SLIDER_LoadAndApplyResolution; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2738 = &UI_SLIDER_ApplyPerspective; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2739 = &UI_SLIDER_LoadAndApplyPerspective; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2740 = &StoreGamma; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2741 = &UI_SLIDER_InitGamma; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2742 = &UI_SLIDER_ApplyContrast; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2743 = &UI_SLIDER_InitContrast; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2744 = &UI_SLIDER_ApplyAutomapMode; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2745 = &UI_SLIDER_InitAutomapMode; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2746 = &UI_SLIDER_ApplyAutomapFade; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2747 = &UI_SLIDER_InitAutomapFade; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2748 = &UI_SLIDER_ApplyAutomapCenters; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2749 = &ESCMENU_InitAutomapCenterItem; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2750 = &UI_SLIDER_ApplyAutomapParty; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2751 = &ESCMENU_InitAutomapPartyItem; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2752 = &UI_SLIDER_InitAutomapParty; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2753 = &ESCMENU_GetItemIndexFromMouseY; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2754 = &Unreferenced_0047d5b0; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2755 = &ESCMENU_ClickMenuItem; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2756 = &ESCMENU_HandleSliderDrag; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2757 = &INPUT_EscMenuMouseDown; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2758 = &INPUT_EscMenuMouseUp; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2759 = &INPUT_EscMenuNavigateNext; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2760 = &INPUT_EscMenuNavigatePrev; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2761 = &INPUT_EscMenuOptionDecrease; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2762 = &INPUT_EscMenuOptionIncrease; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2763 = &INPUT_EscMenuExecuteSelection; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2764 = &ESCMENU_LoadLocalizedImages; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2765 = &ESCMENU_LoadLocalizedImages_HaltTail; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2766 = &ESCMENU_Initialize; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2767 = &ESCMENU_FreeLoadedImages; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2768 = &ESCMENU_FreeLoadedImages_HaltTail; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2769 = &ESCMENU_Shutdown; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2770 = &ESCMENU_ShowMenu; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2771 = &ESCMENU_RestoreUIState; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2772 = &ESCMENU_DrawProgressBar; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2773 = &DRAW_EscMenu; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2774 = &ESCMENU_SwitchToMainMenu; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2775 = &ESCMENU_CloseWindowAndRestoreUI; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2776 = &ESCMENU_BackToGame; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2777 = &ESCMENU_SwitchToSaveExitMenu; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2778 = &ESCMENU_SwitchToDeleteCharMenu; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2779 = &ESCMENU_SwitchToExpansionSaveExitMenu; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2780 = &ESCMENU_ShowControlConfig; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2781 = &ESCMENU_SwitchToMainMenu_alt; }
-namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2782 = &ESCMENU_SwitchToOptionsMenu; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2716 = &UI_SLIDER_GetValueFromPosition; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2717 = &UI_SLIDER_GetPositionFromValue; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2718 = &UI_SLIDER_ApplyMasterVolumeFromSlider; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2719 = &UI_SLIDER_ApplyMasterVolume; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2720 = &UI_SLIDER_ApplyMusicVolumeFromSlider; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2721 = &UI_SLIDER_ApplyMusicVolume; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2722 = &ESCMENU_Init3DSoundItem; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2723 = &UI_SLIDER_ApplyPositionalBiasFromSlider; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2724 = &UI_SLIDER_ApplyPositionalBias; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2725 = &ESCMENU_InitEaxSoundItem; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2726 = &UI_SLIDER_ApplyNpcSpeech; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2727 = &UI_SLIDER_LoadAndApplyNpcSpeech; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2728 = &UI_SLIDER_ApplyLightQuality; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2729 = &UI_SLIDER_InitLightQuality; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2730 = &UI_SLIDER_ApplyBlendedShadows; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2731 = &UI_SLIDER_InitBlendedShadows; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2732 = &UI_SLIDER_ApplyResolution; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2733 = &UI_SLIDER_LoadAndApplyResolution; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2734 = &UI_SLIDER_ApplyPerspective; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2735 = &UI_SLIDER_LoadAndApplyPerspective; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2736 = &StoreGamma; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2737 = &UI_SLIDER_InitGamma; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2738 = &UI_SLIDER_ApplyContrast; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2739 = &UI_SLIDER_InitContrast; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2740 = &UI_SLIDER_ApplyAutomapMode; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2741 = &UI_SLIDER_InitAutomapMode; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2742 = &UI_SLIDER_ApplyAutomapFade; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2743 = &UI_SLIDER_InitAutomapFade; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2744 = &UI_SLIDER_ApplyAutomapCenters; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2745 = &ESCMENU_InitAutomapCenterItem; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2746 = &UI_SLIDER_ApplyAutomapParty; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2747 = &ESCMENU_InitAutomapPartyItem; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2748 = &UI_SLIDER_InitAutomapParty; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2749 = &ESCMENU_GetItemIndexFromMouseY; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2750 = &Unreferenced_0047d5b0; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2751 = &ESCMENU_ClickMenuItem; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2752 = &ESCMENU_HandleSliderDrag; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2753 = &INPUT_EscMenuMouseDown; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2754 = &INPUT_EscMenuMouseUp; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2755 = &INPUT_EscMenuNavigateNext; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2756 = &INPUT_EscMenuNavigatePrev; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2757 = &INPUT_EscMenuOptionDecrease; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2758 = &INPUT_EscMenuOptionIncrease; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2759 = &INPUT_EscMenuExecuteSelection; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2760 = &ESCMENU_LoadLocalizedImages; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2761 = &ESCMENU_LoadLocalizedImages_HaltTail; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2762 = &ESCMENU_Initialize; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2763 = &ESCMENU_FreeLoadedImages; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2764 = &ESCMENU_FreeLoadedImages_HaltTail; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2765 = &ESCMENU_Shutdown; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2766 = &ESCMENU_ShowMenu; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2767 = &ESCMENU_RestoreUIState; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2768 = &ESCMENU_DrawProgressBar; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2769 = &DRAW_EscMenu; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2770 = &ESCMENU_SwitchToMainMenu; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2771 = &ESCMENU_CloseWindowAndRestoreUI; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2772 = &ESCMENU_BackToGame; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2773 = &ESCMENU_SwitchToSaveExitMenu; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2774 = &ESCMENU_SwitchToDeleteCharMenu; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2775 = &ESCMENU_SwitchToExpansionSaveExitMenu; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2776 = &ESCMENU_ShowControlConfig; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2777 = &ESCMENU_SwitchToMainMenu_alt; }
+namespace D2Client::UI::EscMenu { constexpr auto d2lua_ov_2778 = &ESCMENU_SwitchToOptionsMenu; }
 
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_GetValueFromPosition", ::D2Client::UI::EscMenu::d2lua_ov_2720, "nnnpn");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_GetPositionFromValue", ::D2Client::UI::EscMenu::d2lua_ov_2721, "npnn");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyMasterVolumeFromSlider", ::D2Client::UI::EscMenu::d2lua_ov_2722, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyMasterVolume", ::D2Client::UI::EscMenu::d2lua_ov_2723, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyMusicVolumeFromSlider", ::D2Client::UI::EscMenu::d2lua_ov_2724, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyMusicVolume", ::D2Client::UI::EscMenu::d2lua_ov_2725, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_Init3DSoundItem", ::D2Client::UI::EscMenu::d2lua_ov_2726, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyPositionalBiasFromSlider", ::D2Client::UI::EscMenu::d2lua_ov_2727, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyPositionalBias", ::D2Client::UI::EscMenu::d2lua_ov_2728, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_InitEaxSoundItem", ::D2Client::UI::EscMenu::d2lua_ov_2729, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyNpcSpeech", ::D2Client::UI::EscMenu::d2lua_ov_2730, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_LoadAndApplyNpcSpeech", ::D2Client::UI::EscMenu::d2lua_ov_2731, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyLightQuality", ::D2Client::UI::EscMenu::d2lua_ov_2732, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_InitLightQuality", ::D2Client::UI::EscMenu::d2lua_ov_2733, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyBlendedShadows", ::D2Client::UI::EscMenu::d2lua_ov_2734, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_InitBlendedShadows", ::D2Client::UI::EscMenu::d2lua_ov_2735, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyResolution", ::D2Client::UI::EscMenu::d2lua_ov_2736, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_LoadAndApplyResolution", ::D2Client::UI::EscMenu::d2lua_ov_2737, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyPerspective", ::D2Client::UI::EscMenu::d2lua_ov_2738, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_LoadAndApplyPerspective", ::D2Client::UI::EscMenu::d2lua_ov_2739, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.StoreGamma", ::D2Client::UI::EscMenu::d2lua_ov_2740, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_InitGamma", ::D2Client::UI::EscMenu::d2lua_ov_2741, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyContrast", ::D2Client::UI::EscMenu::d2lua_ov_2742, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_InitContrast", ::D2Client::UI::EscMenu::d2lua_ov_2743, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyAutomapMode", ::D2Client::UI::EscMenu::d2lua_ov_2744, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_InitAutomapMode", ::D2Client::UI::EscMenu::d2lua_ov_2745, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyAutomapFade", ::D2Client::UI::EscMenu::d2lua_ov_2746, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_InitAutomapFade", ::D2Client::UI::EscMenu::d2lua_ov_2747, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyAutomapCenters", ::D2Client::UI::EscMenu::d2lua_ov_2748, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_InitAutomapCenterItem", ::D2Client::UI::EscMenu::d2lua_ov_2749, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyAutomapParty", ::D2Client::UI::EscMenu::d2lua_ov_2750, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_InitAutomapPartyItem", ::D2Client::UI::EscMenu::d2lua_ov_2751, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_InitAutomapParty", ::D2Client::UI::EscMenu::d2lua_ov_2752, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_GetItemIndexFromMouseY", ::D2Client::UI::EscMenu::d2lua_ov_2753, "nn");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.Unreferenced_0047d5b0", ::D2Client::UI::EscMenu::d2lua_ov_2754, "vn");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_ClickMenuItem", ::D2Client::UI::EscMenu::d2lua_ov_2755, "vp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_HandleSliderDrag", ::D2Client::UI::EscMenu::d2lua_ov_2756, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.INPUT_EscMenuMouseDown", ::D2Client::UI::EscMenu::d2lua_ov_2757, "vp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.INPUT_EscMenuMouseUp", ::D2Client::UI::EscMenu::d2lua_ov_2758, "vp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.INPUT_EscMenuNavigateNext", ::D2Client::UI::EscMenu::d2lua_ov_2759, "vp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.INPUT_EscMenuNavigatePrev", ::D2Client::UI::EscMenu::d2lua_ov_2760, "vp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.INPUT_EscMenuOptionDecrease", ::D2Client::UI::EscMenu::d2lua_ov_2761, "vp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.INPUT_EscMenuOptionIncrease", ::D2Client::UI::EscMenu::d2lua_ov_2762, "vp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.INPUT_EscMenuExecuteSelection", ::D2Client::UI::EscMenu::d2lua_ov_2763, "vp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_LoadLocalizedImages", ::D2Client::UI::EscMenu::d2lua_ov_2764, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_LoadLocalizedImages_HaltTail", ::D2Client::UI::EscMenu::d2lua_ov_2765, "vn");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_Initialize", ::D2Client::UI::EscMenu::d2lua_ov_2766, "v");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_FreeLoadedImages", ::D2Client::UI::EscMenu::d2lua_ov_2767, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_FreeLoadedImages_HaltTail", ::D2Client::UI::EscMenu::d2lua_ov_2768, "vn");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_Shutdown", ::D2Client::UI::EscMenu::d2lua_ov_2769, "v");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_ShowMenu", ::D2Client::UI::EscMenu::d2lua_ov_2770, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_RestoreUIState", ::D2Client::UI::EscMenu::d2lua_ov_2771, "vn");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_DrawProgressBar", ::D2Client::UI::EscMenu::d2lua_ov_2772, "vpnnn");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.DRAW_EscMenu", ::D2Client::UI::EscMenu::d2lua_ov_2773, "v");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_SwitchToMainMenu", ::D2Client::UI::EscMenu::d2lua_ov_2774, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_CloseWindowAndRestoreUI", ::D2Client::UI::EscMenu::d2lua_ov_2775, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_BackToGame", ::D2Client::UI::EscMenu::d2lua_ov_2776, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_SwitchToSaveExitMenu", ::D2Client::UI::EscMenu::d2lua_ov_2777, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_SwitchToDeleteCharMenu", ::D2Client::UI::EscMenu::d2lua_ov_2778, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_SwitchToExpansionSaveExitMenu", ::D2Client::UI::EscMenu::d2lua_ov_2779, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_ShowControlConfig", ::D2Client::UI::EscMenu::d2lua_ov_2780, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_SwitchToMainMenu_alt", ::D2Client::UI::EscMenu::d2lua_ov_2781, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_SwitchToOptionsMenu", ::D2Client::UI::EscMenu::d2lua_ov_2782, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_GetValueFromPosition", ::D2Client::UI::EscMenu::d2lua_ov_2716, "nnnpn");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_GetPositionFromValue", ::D2Client::UI::EscMenu::d2lua_ov_2717, "npnn");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyMasterVolumeFromSlider", ::D2Client::UI::EscMenu::d2lua_ov_2718, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyMasterVolume", ::D2Client::UI::EscMenu::d2lua_ov_2719, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyMusicVolumeFromSlider", ::D2Client::UI::EscMenu::d2lua_ov_2720, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyMusicVolume", ::D2Client::UI::EscMenu::d2lua_ov_2721, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_Init3DSoundItem", ::D2Client::UI::EscMenu::d2lua_ov_2722, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyPositionalBiasFromSlider", ::D2Client::UI::EscMenu::d2lua_ov_2723, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyPositionalBias", ::D2Client::UI::EscMenu::d2lua_ov_2724, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_InitEaxSoundItem", ::D2Client::UI::EscMenu::d2lua_ov_2725, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyNpcSpeech", ::D2Client::UI::EscMenu::d2lua_ov_2726, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_LoadAndApplyNpcSpeech", ::D2Client::UI::EscMenu::d2lua_ov_2727, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyLightQuality", ::D2Client::UI::EscMenu::d2lua_ov_2728, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_InitLightQuality", ::D2Client::UI::EscMenu::d2lua_ov_2729, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyBlendedShadows", ::D2Client::UI::EscMenu::d2lua_ov_2730, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_InitBlendedShadows", ::D2Client::UI::EscMenu::d2lua_ov_2731, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyResolution", ::D2Client::UI::EscMenu::d2lua_ov_2732, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_LoadAndApplyResolution", ::D2Client::UI::EscMenu::d2lua_ov_2733, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyPerspective", ::D2Client::UI::EscMenu::d2lua_ov_2734, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_LoadAndApplyPerspective", ::D2Client::UI::EscMenu::d2lua_ov_2735, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.StoreGamma", ::D2Client::UI::EscMenu::d2lua_ov_2736, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_InitGamma", ::D2Client::UI::EscMenu::d2lua_ov_2737, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyContrast", ::D2Client::UI::EscMenu::d2lua_ov_2738, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_InitContrast", ::D2Client::UI::EscMenu::d2lua_ov_2739, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyAutomapMode", ::D2Client::UI::EscMenu::d2lua_ov_2740, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_InitAutomapMode", ::D2Client::UI::EscMenu::d2lua_ov_2741, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyAutomapFade", ::D2Client::UI::EscMenu::d2lua_ov_2742, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_InitAutomapFade", ::D2Client::UI::EscMenu::d2lua_ov_2743, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyAutomapCenters", ::D2Client::UI::EscMenu::d2lua_ov_2744, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_InitAutomapCenterItem", ::D2Client::UI::EscMenu::d2lua_ov_2745, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_ApplyAutomapParty", ::D2Client::UI::EscMenu::d2lua_ov_2746, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_InitAutomapPartyItem", ::D2Client::UI::EscMenu::d2lua_ov_2747, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.UI_SLIDER_InitAutomapParty", ::D2Client::UI::EscMenu::d2lua_ov_2748, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_GetItemIndexFromMouseY", ::D2Client::UI::EscMenu::d2lua_ov_2749, "nn");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.Unreferenced_0047d5b0", ::D2Client::UI::EscMenu::d2lua_ov_2750, "vn");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_ClickMenuItem", ::D2Client::UI::EscMenu::d2lua_ov_2751, "vp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_HandleSliderDrag", ::D2Client::UI::EscMenu::d2lua_ov_2752, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.INPUT_EscMenuMouseDown", ::D2Client::UI::EscMenu::d2lua_ov_2753, "vp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.INPUT_EscMenuMouseUp", ::D2Client::UI::EscMenu::d2lua_ov_2754, "vp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.INPUT_EscMenuNavigateNext", ::D2Client::UI::EscMenu::d2lua_ov_2755, "vp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.INPUT_EscMenuNavigatePrev", ::D2Client::UI::EscMenu::d2lua_ov_2756, "vp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.INPUT_EscMenuOptionDecrease", ::D2Client::UI::EscMenu::d2lua_ov_2757, "vp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.INPUT_EscMenuOptionIncrease", ::D2Client::UI::EscMenu::d2lua_ov_2758, "vp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.INPUT_EscMenuExecuteSelection", ::D2Client::UI::EscMenu::d2lua_ov_2759, "vp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_LoadLocalizedImages", ::D2Client::UI::EscMenu::d2lua_ov_2760, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_LoadLocalizedImages_HaltTail", ::D2Client::UI::EscMenu::d2lua_ov_2761, "vn");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_Initialize", ::D2Client::UI::EscMenu::d2lua_ov_2762, "v");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_FreeLoadedImages", ::D2Client::UI::EscMenu::d2lua_ov_2763, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_FreeLoadedImages_HaltTail", ::D2Client::UI::EscMenu::d2lua_ov_2764, "vn");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_Shutdown", ::D2Client::UI::EscMenu::d2lua_ov_2765, "v");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_ShowMenu", ::D2Client::UI::EscMenu::d2lua_ov_2766, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_RestoreUIState", ::D2Client::UI::EscMenu::d2lua_ov_2767, "vn");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_DrawProgressBar", ::D2Client::UI::EscMenu::d2lua_ov_2768, "vpnnn");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.DRAW_EscMenu", ::D2Client::UI::EscMenu::d2lua_ov_2769, "v");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_SwitchToMainMenu", ::D2Client::UI::EscMenu::d2lua_ov_2770, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_CloseWindowAndRestoreUI", ::D2Client::UI::EscMenu::d2lua_ov_2771, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_BackToGame", ::D2Client::UI::EscMenu::d2lua_ov_2772, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_SwitchToSaveExitMenu", ::D2Client::UI::EscMenu::d2lua_ov_2773, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_SwitchToDeleteCharMenu", ::D2Client::UI::EscMenu::d2lua_ov_2774, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_SwitchToExpansionSaveExitMenu", ::D2Client::UI::EscMenu::d2lua_ov_2775, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_ShowControlConfig", ::D2Client::UI::EscMenu::d2lua_ov_2776, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_SwitchToMainMenu_alt", ::D2Client::UI::EscMenu::d2lua_ov_2777, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.EscMenu.ESCMENU_SwitchToOptionsMenu", ::D2Client::UI::EscMenu::d2lua_ov_2778, "vpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2720, "D2Client.UI.EscMenu.UI_SLIDER_GetValueFromPosition", ::D2Client::UI::EscMenu::d2lua_ov_2720, 4, "nnnpn", "D2EscMenuItemStrc"),
-    D2LUA_OV(2721, "D2Client.UI.EscMenu.UI_SLIDER_GetPositionFromValue", ::D2Client::UI::EscMenu::d2lua_ov_2721, 4, "npnn", "D2EscMenuItemStrc"),
-    D2LUA_OV(2722, "D2Client.UI.EscMenu.UI_SLIDER_ApplyMasterVolumeFromSlider", ::D2Client::UI::EscMenu::d2lua_ov_2722, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2723, "D2Client.UI.EscMenu.UI_SLIDER_ApplyMasterVolume", ::D2Client::UI::EscMenu::d2lua_ov_2723, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2724, "D2Client.UI.EscMenu.UI_SLIDER_ApplyMusicVolumeFromSlider", ::D2Client::UI::EscMenu::d2lua_ov_2724, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2725, "D2Client.UI.EscMenu.UI_SLIDER_ApplyMusicVolume", ::D2Client::UI::EscMenu::d2lua_ov_2725, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2726, "D2Client.UI.EscMenu.ESCMENU_Init3DSoundItem", ::D2Client::UI::EscMenu::d2lua_ov_2726, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2727, "D2Client.UI.EscMenu.UI_SLIDER_ApplyPositionalBiasFromSlider", ::D2Client::UI::EscMenu::d2lua_ov_2727, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2728, "D2Client.UI.EscMenu.UI_SLIDER_ApplyPositionalBias", ::D2Client::UI::EscMenu::d2lua_ov_2728, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2729, "D2Client.UI.EscMenu.ESCMENU_InitEaxSoundItem", ::D2Client::UI::EscMenu::d2lua_ov_2729, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2730, "D2Client.UI.EscMenu.UI_SLIDER_ApplyNpcSpeech", ::D2Client::UI::EscMenu::d2lua_ov_2730, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2731, "D2Client.UI.EscMenu.UI_SLIDER_LoadAndApplyNpcSpeech", ::D2Client::UI::EscMenu::d2lua_ov_2731, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2732, "D2Client.UI.EscMenu.UI_SLIDER_ApplyLightQuality", ::D2Client::UI::EscMenu::d2lua_ov_2732, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2733, "D2Client.UI.EscMenu.UI_SLIDER_InitLightQuality", ::D2Client::UI::EscMenu::d2lua_ov_2733, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2734, "D2Client.UI.EscMenu.UI_SLIDER_ApplyBlendedShadows", ::D2Client::UI::EscMenu::d2lua_ov_2734, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2735, "D2Client.UI.EscMenu.UI_SLIDER_InitBlendedShadows", ::D2Client::UI::EscMenu::d2lua_ov_2735, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2736, "D2Client.UI.EscMenu.UI_SLIDER_ApplyResolution", ::D2Client::UI::EscMenu::d2lua_ov_2736, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2737, "D2Client.UI.EscMenu.UI_SLIDER_LoadAndApplyResolution", ::D2Client::UI::EscMenu::d2lua_ov_2737, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2738, "D2Client.UI.EscMenu.UI_SLIDER_ApplyPerspective", ::D2Client::UI::EscMenu::d2lua_ov_2738, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2739, "D2Client.UI.EscMenu.UI_SLIDER_LoadAndApplyPerspective", ::D2Client::UI::EscMenu::d2lua_ov_2739, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2740, "D2Client.UI.EscMenu.StoreGamma", ::D2Client::UI::EscMenu::d2lua_ov_2740, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2741, "D2Client.UI.EscMenu.UI_SLIDER_InitGamma", ::D2Client::UI::EscMenu::d2lua_ov_2741, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2742, "D2Client.UI.EscMenu.UI_SLIDER_ApplyContrast", ::D2Client::UI::EscMenu::d2lua_ov_2742, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2743, "D2Client.UI.EscMenu.UI_SLIDER_InitContrast", ::D2Client::UI::EscMenu::d2lua_ov_2743, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2744, "D2Client.UI.EscMenu.UI_SLIDER_ApplyAutomapMode", ::D2Client::UI::EscMenu::d2lua_ov_2744, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2745, "D2Client.UI.EscMenu.UI_SLIDER_InitAutomapMode", ::D2Client::UI::EscMenu::d2lua_ov_2745, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2746, "D2Client.UI.EscMenu.UI_SLIDER_ApplyAutomapFade", ::D2Client::UI::EscMenu::d2lua_ov_2746, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2747, "D2Client.UI.EscMenu.UI_SLIDER_InitAutomapFade", ::D2Client::UI::EscMenu::d2lua_ov_2747, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2748, "D2Client.UI.EscMenu.UI_SLIDER_ApplyAutomapCenters", ::D2Client::UI::EscMenu::d2lua_ov_2748, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2749, "D2Client.UI.EscMenu.ESCMENU_InitAutomapCenterItem", ::D2Client::UI::EscMenu::d2lua_ov_2749, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2750, "D2Client.UI.EscMenu.UI_SLIDER_ApplyAutomapParty", ::D2Client::UI::EscMenu::d2lua_ov_2750, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2751, "D2Client.UI.EscMenu.ESCMENU_InitAutomapPartyItem", ::D2Client::UI::EscMenu::d2lua_ov_2751, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2752, "D2Client.UI.EscMenu.UI_SLIDER_InitAutomapParty", ::D2Client::UI::EscMenu::d2lua_ov_2752, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2753, "D2Client.UI.EscMenu.ESCMENU_GetItemIndexFromMouseY", ::D2Client::UI::EscMenu::d2lua_ov_2753, 4, "nn", ""),
-    D2LUA_OV(2754, "D2Client.UI.EscMenu.Unreferenced_0047d5b0", ::D2Client::UI::EscMenu::d2lua_ov_2754, 4, "vn", ""),
-    D2LUA_OV(2755, "D2Client.UI.EscMenu.ESCMENU_ClickMenuItem", ::D2Client::UI::EscMenu::d2lua_ov_2755, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2756, "D2Client.UI.EscMenu.ESCMENU_HandleSliderDrag", ::D2Client::UI::EscMenu::d2lua_ov_2756, 4, "vnn", ""),
-    D2LUA_OV(2757, "D2Client.UI.EscMenu.INPUT_EscMenuMouseDown", ::D2Client::UI::EscMenu::d2lua_ov_2757, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2758, "D2Client.UI.EscMenu.INPUT_EscMenuMouseUp", ::D2Client::UI::EscMenu::d2lua_ov_2758, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2759, "D2Client.UI.EscMenu.INPUT_EscMenuNavigateNext", ::D2Client::UI::EscMenu::d2lua_ov_2759, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2760, "D2Client.UI.EscMenu.INPUT_EscMenuNavigatePrev", ::D2Client::UI::EscMenu::d2lua_ov_2760, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2761, "D2Client.UI.EscMenu.INPUT_EscMenuOptionDecrease", ::D2Client::UI::EscMenu::d2lua_ov_2761, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2762, "D2Client.UI.EscMenu.INPUT_EscMenuOptionIncrease", ::D2Client::UI::EscMenu::d2lua_ov_2762, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2763, "D2Client.UI.EscMenu.INPUT_EscMenuExecuteSelection", ::D2Client::UI::EscMenu::d2lua_ov_2763, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2764, "D2Client.UI.EscMenu.ESCMENU_LoadLocalizedImages", ::D2Client::UI::EscMenu::d2lua_ov_2764, 4, "vpp", "int|D2EscMenuItemStrc"),
-    D2LUA_OV(2765, "D2Client.UI.EscMenu.ESCMENU_LoadLocalizedImages_HaltTail", ::D2Client::UI::EscMenu::d2lua_ov_2765, 4, "vn", ""),
-    D2LUA_OV(2766, "D2Client.UI.EscMenu.ESCMENU_Initialize", ::D2Client::UI::EscMenu::d2lua_ov_2766, 4, "v", ""),
-    D2LUA_OV(2767, "D2Client.UI.EscMenu.ESCMENU_FreeLoadedImages", ::D2Client::UI::EscMenu::d2lua_ov_2767, 4, "vpp", "int|D2EscMenuItemStrc"),
-    D2LUA_OV(2768, "D2Client.UI.EscMenu.ESCMENU_FreeLoadedImages_HaltTail", ::D2Client::UI::EscMenu::d2lua_ov_2768, 4, "vn", ""),
-    D2LUA_OV(2769, "D2Client.UI.EscMenu.ESCMENU_Shutdown", ::D2Client::UI::EscMenu::d2lua_ov_2769, 4, "v", ""),
-    D2LUA_OV(2770, "D2Client.UI.EscMenu.ESCMENU_ShowMenu", ::D2Client::UI::EscMenu::d2lua_ov_2770, 4, "vnn", ""),
-    D2LUA_OV(2771, "D2Client.UI.EscMenu.ESCMENU_RestoreUIState", ::D2Client::UI::EscMenu::d2lua_ov_2771, 4, "vn", ""),
-    D2LUA_OV(2772, "D2Client.UI.EscMenu.ESCMENU_DrawProgressBar", ::D2Client::UI::EscMenu::d2lua_ov_2772, 4, "vpnnn", "D2EscMenuItemStrc"),
-    D2LUA_OV(2773, "D2Client.UI.EscMenu.DRAW_EscMenu", ::D2Client::UI::EscMenu::d2lua_ov_2773, 4, "v", ""),
-    D2LUA_OV(2774, "D2Client.UI.EscMenu.ESCMENU_SwitchToMainMenu", ::D2Client::UI::EscMenu::d2lua_ov_2774, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2775, "D2Client.UI.EscMenu.ESCMENU_CloseWindowAndRestoreUI", ::D2Client::UI::EscMenu::d2lua_ov_2775, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2776, "D2Client.UI.EscMenu.ESCMENU_BackToGame", ::D2Client::UI::EscMenu::d2lua_ov_2776, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2777, "D2Client.UI.EscMenu.ESCMENU_SwitchToSaveExitMenu", ::D2Client::UI::EscMenu::d2lua_ov_2777, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2778, "D2Client.UI.EscMenu.ESCMENU_SwitchToDeleteCharMenu", ::D2Client::UI::EscMenu::d2lua_ov_2778, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2779, "D2Client.UI.EscMenu.ESCMENU_SwitchToExpansionSaveExitMenu", ::D2Client::UI::EscMenu::d2lua_ov_2779, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2780, "D2Client.UI.EscMenu.ESCMENU_ShowControlConfig", ::D2Client::UI::EscMenu::d2lua_ov_2780, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2781, "D2Client.UI.EscMenu.ESCMENU_SwitchToMainMenu_alt", ::D2Client::UI::EscMenu::d2lua_ov_2781, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
-    D2LUA_OV(2782, "D2Client.UI.EscMenu.ESCMENU_SwitchToOptionsMenu", ::D2Client::UI::EscMenu::d2lua_ov_2782, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2716, "D2Client.UI.EscMenu.UI_SLIDER_GetValueFromPosition", ::D2Client::UI::EscMenu::d2lua_ov_2716, 4, "nnnpn", "D2EscMenuItemStrc"),
+    D2LUA_OV(2717, "D2Client.UI.EscMenu.UI_SLIDER_GetPositionFromValue", ::D2Client::UI::EscMenu::d2lua_ov_2717, 4, "npnn", "D2EscMenuItemStrc"),
+    D2LUA_OV(2718, "D2Client.UI.EscMenu.UI_SLIDER_ApplyMasterVolumeFromSlider", ::D2Client::UI::EscMenu::d2lua_ov_2718, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2719, "D2Client.UI.EscMenu.UI_SLIDER_ApplyMasterVolume", ::D2Client::UI::EscMenu::d2lua_ov_2719, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2720, "D2Client.UI.EscMenu.UI_SLIDER_ApplyMusicVolumeFromSlider", ::D2Client::UI::EscMenu::d2lua_ov_2720, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2721, "D2Client.UI.EscMenu.UI_SLIDER_ApplyMusicVolume", ::D2Client::UI::EscMenu::d2lua_ov_2721, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2722, "D2Client.UI.EscMenu.ESCMENU_Init3DSoundItem", ::D2Client::UI::EscMenu::d2lua_ov_2722, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2723, "D2Client.UI.EscMenu.UI_SLIDER_ApplyPositionalBiasFromSlider", ::D2Client::UI::EscMenu::d2lua_ov_2723, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2724, "D2Client.UI.EscMenu.UI_SLIDER_ApplyPositionalBias", ::D2Client::UI::EscMenu::d2lua_ov_2724, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2725, "D2Client.UI.EscMenu.ESCMENU_InitEaxSoundItem", ::D2Client::UI::EscMenu::d2lua_ov_2725, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2726, "D2Client.UI.EscMenu.UI_SLIDER_ApplyNpcSpeech", ::D2Client::UI::EscMenu::d2lua_ov_2726, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2727, "D2Client.UI.EscMenu.UI_SLIDER_LoadAndApplyNpcSpeech", ::D2Client::UI::EscMenu::d2lua_ov_2727, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2728, "D2Client.UI.EscMenu.UI_SLIDER_ApplyLightQuality", ::D2Client::UI::EscMenu::d2lua_ov_2728, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2729, "D2Client.UI.EscMenu.UI_SLIDER_InitLightQuality", ::D2Client::UI::EscMenu::d2lua_ov_2729, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2730, "D2Client.UI.EscMenu.UI_SLIDER_ApplyBlendedShadows", ::D2Client::UI::EscMenu::d2lua_ov_2730, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2731, "D2Client.UI.EscMenu.UI_SLIDER_InitBlendedShadows", ::D2Client::UI::EscMenu::d2lua_ov_2731, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2732, "D2Client.UI.EscMenu.UI_SLIDER_ApplyResolution", ::D2Client::UI::EscMenu::d2lua_ov_2732, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2733, "D2Client.UI.EscMenu.UI_SLIDER_LoadAndApplyResolution", ::D2Client::UI::EscMenu::d2lua_ov_2733, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2734, "D2Client.UI.EscMenu.UI_SLIDER_ApplyPerspective", ::D2Client::UI::EscMenu::d2lua_ov_2734, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2735, "D2Client.UI.EscMenu.UI_SLIDER_LoadAndApplyPerspective", ::D2Client::UI::EscMenu::d2lua_ov_2735, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2736, "D2Client.UI.EscMenu.StoreGamma", ::D2Client::UI::EscMenu::d2lua_ov_2736, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2737, "D2Client.UI.EscMenu.UI_SLIDER_InitGamma", ::D2Client::UI::EscMenu::d2lua_ov_2737, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2738, "D2Client.UI.EscMenu.UI_SLIDER_ApplyContrast", ::D2Client::UI::EscMenu::d2lua_ov_2738, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2739, "D2Client.UI.EscMenu.UI_SLIDER_InitContrast", ::D2Client::UI::EscMenu::d2lua_ov_2739, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2740, "D2Client.UI.EscMenu.UI_SLIDER_ApplyAutomapMode", ::D2Client::UI::EscMenu::d2lua_ov_2740, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2741, "D2Client.UI.EscMenu.UI_SLIDER_InitAutomapMode", ::D2Client::UI::EscMenu::d2lua_ov_2741, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2742, "D2Client.UI.EscMenu.UI_SLIDER_ApplyAutomapFade", ::D2Client::UI::EscMenu::d2lua_ov_2742, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2743, "D2Client.UI.EscMenu.UI_SLIDER_InitAutomapFade", ::D2Client::UI::EscMenu::d2lua_ov_2743, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2744, "D2Client.UI.EscMenu.UI_SLIDER_ApplyAutomapCenters", ::D2Client::UI::EscMenu::d2lua_ov_2744, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2745, "D2Client.UI.EscMenu.ESCMENU_InitAutomapCenterItem", ::D2Client::UI::EscMenu::d2lua_ov_2745, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2746, "D2Client.UI.EscMenu.UI_SLIDER_ApplyAutomapParty", ::D2Client::UI::EscMenu::d2lua_ov_2746, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2747, "D2Client.UI.EscMenu.ESCMENU_InitAutomapPartyItem", ::D2Client::UI::EscMenu::d2lua_ov_2747, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2748, "D2Client.UI.EscMenu.UI_SLIDER_InitAutomapParty", ::D2Client::UI::EscMenu::d2lua_ov_2748, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2749, "D2Client.UI.EscMenu.ESCMENU_GetItemIndexFromMouseY", ::D2Client::UI::EscMenu::d2lua_ov_2749, 4, "nn", ""),
+    D2LUA_OV(2750, "D2Client.UI.EscMenu.Unreferenced_0047d5b0", ::D2Client::UI::EscMenu::d2lua_ov_2750, 4, "vn", ""),
+    D2LUA_OV(2751, "D2Client.UI.EscMenu.ESCMENU_ClickMenuItem", ::D2Client::UI::EscMenu::d2lua_ov_2751, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2752, "D2Client.UI.EscMenu.ESCMENU_HandleSliderDrag", ::D2Client::UI::EscMenu::d2lua_ov_2752, 4, "vnn", ""),
+    D2LUA_OV(2753, "D2Client.UI.EscMenu.INPUT_EscMenuMouseDown", ::D2Client::UI::EscMenu::d2lua_ov_2753, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2754, "D2Client.UI.EscMenu.INPUT_EscMenuMouseUp", ::D2Client::UI::EscMenu::d2lua_ov_2754, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2755, "D2Client.UI.EscMenu.INPUT_EscMenuNavigateNext", ::D2Client::UI::EscMenu::d2lua_ov_2755, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2756, "D2Client.UI.EscMenu.INPUT_EscMenuNavigatePrev", ::D2Client::UI::EscMenu::d2lua_ov_2756, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2757, "D2Client.UI.EscMenu.INPUT_EscMenuOptionDecrease", ::D2Client::UI::EscMenu::d2lua_ov_2757, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2758, "D2Client.UI.EscMenu.INPUT_EscMenuOptionIncrease", ::D2Client::UI::EscMenu::d2lua_ov_2758, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2759, "D2Client.UI.EscMenu.INPUT_EscMenuExecuteSelection", ::D2Client::UI::EscMenu::d2lua_ov_2759, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2760, "D2Client.UI.EscMenu.ESCMENU_LoadLocalizedImages", ::D2Client::UI::EscMenu::d2lua_ov_2760, 4, "vpp", "int|D2EscMenuItemStrc"),
+    D2LUA_OV(2761, "D2Client.UI.EscMenu.ESCMENU_LoadLocalizedImages_HaltTail", ::D2Client::UI::EscMenu::d2lua_ov_2761, 4, "vn", ""),
+    D2LUA_OV(2762, "D2Client.UI.EscMenu.ESCMENU_Initialize", ::D2Client::UI::EscMenu::d2lua_ov_2762, 4, "v", ""),
+    D2LUA_OV(2763, "D2Client.UI.EscMenu.ESCMENU_FreeLoadedImages", ::D2Client::UI::EscMenu::d2lua_ov_2763, 4, "vpp", "int|D2EscMenuItemStrc"),
+    D2LUA_OV(2764, "D2Client.UI.EscMenu.ESCMENU_FreeLoadedImages_HaltTail", ::D2Client::UI::EscMenu::d2lua_ov_2764, 4, "vn", ""),
+    D2LUA_OV(2765, "D2Client.UI.EscMenu.ESCMENU_Shutdown", ::D2Client::UI::EscMenu::d2lua_ov_2765, 4, "v", ""),
+    D2LUA_OV(2766, "D2Client.UI.EscMenu.ESCMENU_ShowMenu", ::D2Client::UI::EscMenu::d2lua_ov_2766, 4, "vnn", ""),
+    D2LUA_OV(2767, "D2Client.UI.EscMenu.ESCMENU_RestoreUIState", ::D2Client::UI::EscMenu::d2lua_ov_2767, 4, "vn", ""),
+    D2LUA_OV(2768, "D2Client.UI.EscMenu.ESCMENU_DrawProgressBar", ::D2Client::UI::EscMenu::d2lua_ov_2768, 4, "vpnnn", "D2EscMenuItemStrc"),
+    D2LUA_OV(2769, "D2Client.UI.EscMenu.DRAW_EscMenu", ::D2Client::UI::EscMenu::d2lua_ov_2769, 4, "v", ""),
+    D2LUA_OV(2770, "D2Client.UI.EscMenu.ESCMENU_SwitchToMainMenu", ::D2Client::UI::EscMenu::d2lua_ov_2770, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2771, "D2Client.UI.EscMenu.ESCMENU_CloseWindowAndRestoreUI", ::D2Client::UI::EscMenu::d2lua_ov_2771, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2772, "D2Client.UI.EscMenu.ESCMENU_BackToGame", ::D2Client::UI::EscMenu::d2lua_ov_2772, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2773, "D2Client.UI.EscMenu.ESCMENU_SwitchToSaveExitMenu", ::D2Client::UI::EscMenu::d2lua_ov_2773, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2774, "D2Client.UI.EscMenu.ESCMENU_SwitchToDeleteCharMenu", ::D2Client::UI::EscMenu::d2lua_ov_2774, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2775, "D2Client.UI.EscMenu.ESCMENU_SwitchToExpansionSaveExitMenu", ::D2Client::UI::EscMenu::d2lua_ov_2775, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2776, "D2Client.UI.EscMenu.ESCMENU_ShowControlConfig", ::D2Client::UI::EscMenu::d2lua_ov_2776, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2777, "D2Client.UI.EscMenu.ESCMENU_SwitchToMainMenu_alt", ::D2Client::UI::EscMenu::d2lua_ov_2777, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
+    D2LUA_OV(2778, "D2Client.UI.EscMenu.ESCMENU_SwitchToOptionsMenu", ::D2Client::UI::EscMenu::d2lua_ov_2778, 4, "vpp", "D2EscMenuItemStrc|D2UIMouseMsgStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_EscMenu = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

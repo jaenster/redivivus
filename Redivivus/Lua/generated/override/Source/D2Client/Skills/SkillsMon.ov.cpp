@@ -4,135 +4,135 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2185 = &Skills_CltDoFunc_Mon_ResetAnimSpeed; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2186 = &Skills_CltStFunc_MonInitAndSpawnCltMissile; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2187 = &Skills_CltStFunc_ClearTargetableAndCollision; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2188 = &Skills_CltDoFunc_Mon_AdvanceFrameMetrics; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2189 = &Skills_CltStFunc_SetParamsFromTargetPosition; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2190 = &Skills_CltDoFunc_Mon_CompositeDirMissile; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2191 = &Skills_CltStFunc_CalcPathToTargetSetFlag; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2192 = &Skills_CltDoFunc_Mon_SetSequenceFromCalc; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2193 = &Skills_CltStFunc_MonSummonSpawnSetCollision; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2194 = &Skills_CltDoFunc_Mon_RemoveCollisionAtParam; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2195 = &Skills_CltDoFunc_Mon_JumpMissileTowardTarget; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2196 = &Skills_CltStFunc_ClearTargetableFlags; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2197 = &Skills_CltDoFunc_Mon_AdvanceFrameMetrics2; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2198 = &Skills_CltDoFunc_Mon_SpawnMissilesInArea; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2199 = &SKILLSMON_SetMissileFrameAndSpeed; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2200 = &SKILLSMON_CreateMissileWithSeed; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2201 = &Skills_CltDoFunc_Mon_RandomDualMissile; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2202 = &Skills_CltStFunc_SetTargetableFlags; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2203 = &Skills_CltStFunc_CheckTargetClearNodrawFlag; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2204 = &Skills_CltDoFunc_Mon_RingMissileSpray; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2205 = &Skills_CltStFunc_SetParam1FromCltCalc; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2206 = &SKILLSMON_SetMonsterDeathFrame; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2207 = &Skills_CltDoFunc_Mon_PeriodicMissile; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2208 = &Skills_CltDoFunc_Mon_DirectionalBeam; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2209 = &SKILLSMON_SetMissilePathRandom; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2210 = &Skills_CltDoFunc_Mon_RandomScatterMissiles; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2211 = &Skills_CltStFunc_ClearSkillFlags; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2212 = &Skills_CltDoFunc_Mon_ChargeAnim; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2213 = &Skills_CltDoFunc_Mon_LineMissileSpread; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2214 = &Skills_CltDoFunc_Mon_RadialMissileExplosion; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2215 = &Skills_CltStFunc_SetRandomParamFromCalcRange; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2216 = &Skills_CltDoFunc_Mon_MeleeRepeat; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2217 = &Skills_CltStFunc_SpawnCltMissileA; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2218 = &Skills_CltDoFunc_Mon_ScatterDoubleMissile; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2219 = &Skills_CltDoFunc_Mon_QueenDeath; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2220 = &Skills_CltDoFunc_Mon_CurseCenter_StreamRange; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2221 = &Skills_CltStFunc_CastHellMeteorMissiles; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2222 = &Skills_CltDoFunc_Mon_ComponentOffset_Missile_A; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2223 = &Skills_CltDoFunc_Mon_ComponentOffset_Missile_B; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2224 = &Skills_CltDoFunc_Mon_ArrowModifier_MakeMissile; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2225 = &SKILLSMON_CltCreateSpiderLay; }
-namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2226 = &SKILLSMON_SetMissilePathLinear; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2181 = &Skills_CltDoFunc_Mon_ResetAnimSpeed; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2182 = &Skills_CltStFunc_MonInitAndSpawnCltMissile; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2183 = &Skills_CltStFunc_ClearTargetableAndCollision; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2184 = &Skills_CltDoFunc_Mon_AdvanceFrameMetrics; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2185 = &Skills_CltStFunc_SetParamsFromTargetPosition; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2186 = &Skills_CltDoFunc_Mon_CompositeDirMissile; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2187 = &Skills_CltStFunc_CalcPathToTargetSetFlag; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2188 = &Skills_CltDoFunc_Mon_SetSequenceFromCalc; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2189 = &Skills_CltStFunc_MonSummonSpawnSetCollision; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2190 = &Skills_CltDoFunc_Mon_RemoveCollisionAtParam; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2191 = &Skills_CltDoFunc_Mon_JumpMissileTowardTarget; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2192 = &Skills_CltStFunc_ClearTargetableFlags; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2193 = &Skills_CltDoFunc_Mon_AdvanceFrameMetrics2; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2194 = &Skills_CltDoFunc_Mon_SpawnMissilesInArea; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2195 = &SKILLSMON_SetMissileFrameAndSpeed; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2196 = &SKILLSMON_CreateMissileWithSeed; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2197 = &Skills_CltDoFunc_Mon_RandomDualMissile; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2198 = &Skills_CltStFunc_SetTargetableFlags; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2199 = &Skills_CltStFunc_CheckTargetClearNodrawFlag; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2200 = &Skills_CltDoFunc_Mon_RingMissileSpray; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2201 = &Skills_CltStFunc_SetParam1FromCltCalc; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2202 = &SKILLSMON_SetMonsterDeathFrame; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2203 = &Skills_CltDoFunc_Mon_PeriodicMissile; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2204 = &Skills_CltDoFunc_Mon_DirectionalBeam; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2205 = &SKILLSMON_SetMissilePathRandom; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2206 = &Skills_CltDoFunc_Mon_RandomScatterMissiles; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2207 = &Skills_CltStFunc_ClearSkillFlags; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2208 = &Skills_CltDoFunc_Mon_ChargeAnim; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2209 = &Skills_CltDoFunc_Mon_LineMissileSpread; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2210 = &Skills_CltDoFunc_Mon_RadialMissileExplosion; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2211 = &Skills_CltStFunc_SetRandomParamFromCalcRange; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2212 = &Skills_CltDoFunc_Mon_MeleeRepeat; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2213 = &Skills_CltStFunc_SpawnCltMissileA; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2214 = &Skills_CltDoFunc_Mon_ScatterDoubleMissile; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2215 = &Skills_CltDoFunc_Mon_QueenDeath; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2216 = &Skills_CltDoFunc_Mon_CurseCenter_StreamRange; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2217 = &Skills_CltStFunc_CastHellMeteorMissiles; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2218 = &Skills_CltDoFunc_Mon_ComponentOffset_Missile_A; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2219 = &Skills_CltDoFunc_Mon_ComponentOffset_Missile_B; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2220 = &Skills_CltDoFunc_Mon_ArrowModifier_MakeMissile; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2221 = &SKILLSMON_CltCreateSpiderLay; }
+namespace D2Client::SKILLS::SkillsMon { constexpr auto d2lua_ov_2222 = &SKILLSMON_SetMissilePathLinear; }
 
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ResetAnimSpeed", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2185, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_MonInitAndSpawnCltMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2186, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_ClearTargetableAndCollision", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2187, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_AdvanceFrameMetrics", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2188, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SetParamsFromTargetPosition", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2189, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_CompositeDirMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2190, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_CalcPathToTargetSetFlag", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2191, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_SetSequenceFromCalc", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2192, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_MonSummonSpawnSetCollision", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2193, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RemoveCollisionAtParam", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2194, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_JumpMissileTowardTarget", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2195, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_ClearTargetableFlags", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2196, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_AdvanceFrameMetrics2", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2197, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_SpawnMissilesInArea", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2198, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.SKILLSMON_SetMissileFrameAndSpeed", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2199, "nnwnw");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.SKILLSMON_CreateMissileWithSeed", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2200, "wpnnnnwn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RandomDualMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2201, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SetTargetableFlags", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2202, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_CheckTargetClearNodrawFlag", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2203, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RingMissileSpray", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2204, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SetParam1FromCltCalc", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2205, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.SKILLSMON_SetMonsterDeathFrame", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2206, "vpw");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_PeriodicMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2207, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_DirectionalBeam", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2208, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.SKILLSMON_SetMissilePathRandom", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2209, "vwn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RandomScatterMissiles", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2210, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_ClearSkillFlags", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2211, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ChargeAnim", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2212, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_LineMissileSpread", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2213, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RadialMissileExplosion", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2214, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SetRandomParamFromCalcRange", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2215, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_MeleeRepeat", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2216, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SpawnCltMissileA", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2217, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ScatterDoubleMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2218, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_QueenDeath", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2219, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_CurseCenter_StreamRange", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2220, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_CastHellMeteorMissiles", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2221, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ComponentOffset_Missile_A", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2222, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ComponentOffset_Missile_B", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2223, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ArrowModifier_MakeMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2224, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.SKILLSMON_CltCreateSpiderLay", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2225, "ww");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.SKILLSMON_SetMissilePathLinear", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2226, "vwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ResetAnimSpeed", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2181, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_MonInitAndSpawnCltMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2182, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_ClearTargetableAndCollision", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2183, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_AdvanceFrameMetrics", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2184, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SetParamsFromTargetPosition", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2185, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_CompositeDirMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2186, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_CalcPathToTargetSetFlag", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2187, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_SetSequenceFromCalc", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2188, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_MonSummonSpawnSetCollision", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2189, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RemoveCollisionAtParam", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2190, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_JumpMissileTowardTarget", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2191, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_ClearTargetableFlags", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2192, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_AdvanceFrameMetrics2", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2193, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_SpawnMissilesInArea", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2194, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.SKILLSMON_SetMissileFrameAndSpeed", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2195, "nnwnw");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.SKILLSMON_CreateMissileWithSeed", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2196, "wpnnnnwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RandomDualMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2197, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SetTargetableFlags", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2198, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_CheckTargetClearNodrawFlag", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2199, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RingMissileSpray", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2200, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SetParam1FromCltCalc", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2201, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.SKILLSMON_SetMonsterDeathFrame", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2202, "vpw");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_PeriodicMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2203, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_DirectionalBeam", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2204, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.SKILLSMON_SetMissilePathRandom", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2205, "vwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RandomScatterMissiles", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2206, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_ClearSkillFlags", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2207, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ChargeAnim", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2208, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_LineMissileSpread", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2209, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RadialMissileExplosion", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2210, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SetRandomParamFromCalcRange", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2211, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_MeleeRepeat", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2212, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SpawnCltMissileA", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2213, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ScatterDoubleMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2214, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_QueenDeath", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2215, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_CurseCenter_StreamRange", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2216, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltStFunc_CastHellMeteorMissiles", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2217, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ComponentOffset_Missile_A", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2218, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ComponentOffset_Missile_B", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2219, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ArrowModifier_MakeMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2220, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.SKILLSMON_CltCreateSpiderLay", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2221, "ww");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsMon.SKILLSMON_SetMissilePathLinear", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2222, "vwn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2185, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ResetAnimSpeed", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2185, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2186, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_MonInitAndSpawnCltMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2186, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2187, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_ClearTargetableAndCollision", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2187, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2188, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_AdvanceFrameMetrics", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2188, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2189, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SetParamsFromTargetPosition", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2189, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2190, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_CompositeDirMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2190, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2191, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_CalcPathToTargetSetFlag", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2191, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2192, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_SetSequenceFromCalc", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2192, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2193, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_MonSummonSpawnSetCollision", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2193, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2194, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RemoveCollisionAtParam", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2194, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2195, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_JumpMissileTowardTarget", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2195, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2196, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_ClearTargetableFlags", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2196, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2197, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_AdvanceFrameMetrics2", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2197, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2198, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_SpawnMissilesInArea", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2198, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2199, "D2Client.SKILLS.SkillsMon.SKILLSMON_SetMissileFrameAndSpeed", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2199, 4, "nnwnw", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2200, "D2Client.SKILLS.SkillsMon.SKILLSMON_CreateMissileWithSeed", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2200, 4, "wpnnnnwn", "D2UnitStrc|int32_t|D2UnitStrc"),
-    D2LUA_OV(2201, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RandomDualMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2201, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2202, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SetTargetableFlags", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2202, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2203, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_CheckTargetClearNodrawFlag", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2203, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2204, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RingMissileSpray", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2204, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2205, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SetParam1FromCltCalc", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2205, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2206, "D2Client.SKILLS.SkillsMon.SKILLSMON_SetMonsterDeathFrame", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2206, 4, "vpw", "D2SkillsTxt|D2UnitStrc"),
-    D2LUA_OV(2207, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_PeriodicMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2207, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2208, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_DirectionalBeam", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2208, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2209, "D2Client.SKILLS.SkillsMon.SKILLSMON_SetMissilePathRandom", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2209, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(2210, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RandomScatterMissiles", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2210, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2211, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_ClearSkillFlags", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2211, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2212, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ChargeAnim", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2212, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2213, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_LineMissileSpread", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2213, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2214, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RadialMissileExplosion", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2214, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2215, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SetRandomParamFromCalcRange", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2215, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2216, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_MeleeRepeat", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2216, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2217, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SpawnCltMissileA", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2217, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2218, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ScatterDoubleMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2218, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2219, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_QueenDeath", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2219, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2220, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_CurseCenter_StreamRange", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2220, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2221, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_CastHellMeteorMissiles", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2221, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2222, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ComponentOffset_Missile_A", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2222, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2223, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ComponentOffset_Missile_B", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2223, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2224, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ArrowModifier_MakeMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2224, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2225, "D2Client.SKILLS.SkillsMon.SKILLSMON_CltCreateSpiderLay", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2225, 4, "ww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2226, "D2Client.SKILLS.SkillsMon.SKILLSMON_SetMissilePathLinear", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2226, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(2181, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ResetAnimSpeed", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2181, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2182, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_MonInitAndSpawnCltMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2182, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2183, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_ClearTargetableAndCollision", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2183, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2184, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_AdvanceFrameMetrics", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2184, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2185, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SetParamsFromTargetPosition", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2185, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2186, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_CompositeDirMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2186, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2187, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_CalcPathToTargetSetFlag", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2187, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2188, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_SetSequenceFromCalc", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2188, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2189, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_MonSummonSpawnSetCollision", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2189, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2190, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RemoveCollisionAtParam", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2190, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2191, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_JumpMissileTowardTarget", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2191, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2192, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_ClearTargetableFlags", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2192, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2193, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_AdvanceFrameMetrics2", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2193, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2194, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_SpawnMissilesInArea", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2194, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2195, "D2Client.SKILLS.SkillsMon.SKILLSMON_SetMissileFrameAndSpeed", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2195, 4, "nnwnw", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2196, "D2Client.SKILLS.SkillsMon.SKILLSMON_CreateMissileWithSeed", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2196, 4, "wpnnnnwn", "D2UnitStrc|int32_t|D2UnitStrc"),
+    D2LUA_OV(2197, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RandomDualMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2197, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2198, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SetTargetableFlags", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2198, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2199, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_CheckTargetClearNodrawFlag", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2199, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2200, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RingMissileSpray", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2200, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2201, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SetParam1FromCltCalc", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2201, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2202, "D2Client.SKILLS.SkillsMon.SKILLSMON_SetMonsterDeathFrame", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2202, 4, "vpw", "D2SkillsTxt|D2UnitStrc"),
+    D2LUA_OV(2203, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_PeriodicMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2203, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2204, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_DirectionalBeam", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2204, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2205, "D2Client.SKILLS.SkillsMon.SKILLSMON_SetMissilePathRandom", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2205, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(2206, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RandomScatterMissiles", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2206, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2207, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_ClearSkillFlags", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2207, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2208, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ChargeAnim", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2208, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2209, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_LineMissileSpread", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2209, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2210, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_RadialMissileExplosion", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2210, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2211, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SetRandomParamFromCalcRange", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2211, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2212, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_MeleeRepeat", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2212, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2213, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_SpawnCltMissileA", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2213, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2214, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ScatterDoubleMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2214, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2215, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_QueenDeath", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2215, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2216, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_CurseCenter_StreamRange", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2216, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2217, "D2Client.SKILLS.SkillsMon.Skills_CltStFunc_CastHellMeteorMissiles", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2217, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2218, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ComponentOffset_Missile_A", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2218, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2219, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ComponentOffset_Missile_B", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2219, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2220, "D2Client.SKILLS.SkillsMon.Skills_CltDoFunc_Mon_ArrowModifier_MakeMissile", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2220, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2221, "D2Client.SKILLS.SkillsMon.SKILLSMON_CltCreateSpiderLay", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2221, 4, "ww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2222, "D2Client.SKILLS.SkillsMon.SKILLSMON_SetMissilePathLinear", ::D2Client::SKILLS::SkillsMon::d2lua_ov_2222, 4, "vwn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Skills_SkillsMon = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

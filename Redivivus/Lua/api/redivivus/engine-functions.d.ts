@@ -625,8 +625,6 @@ export interface NS_D2CMP_SRC_CelCmp<T extends Tier> {
     readonly "__GSHandlerCheck_EH_6ca286": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
 }
 export interface NS_D2CMP_SRC_CelCmp_CELLIST<T extends Tier> {
-    readonly "CopyConstructor": EngineFunction<(this: void, pThis: P<T, "CELLIST"> | undefined, pSource: P<T, "CELLIST"> | undefined) => P<T, "CELLIST"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, pThis: P<T, "CELLIST"> | undefined) => void>;
     readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "CELLIST"> | undefined, dwFlags: number) => P<T, "CELLIST"> | undefined>;
     readonly "Unreferenced_00602bd0": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined, pnLinkOffset: P<T, "int32_t"> | undefined) => void>;
 }
@@ -953,9 +951,7 @@ export interface NS_D2CMP_TSLink_CELLIST<T extends Tier> {
 }
 export interface NS_D2CMP_TSList_TCELENTRY_TSGetLink_TCELENTRY<T extends Tier> {
     readonly "Clear": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY">) => void>;
-    readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY">, pSource: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined) => P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined>;
     readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY">, ptr: P<T, "TCELENTRY"> | undefined) => P<T, "TCELENTRY"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY">) => void>;
     readonly "Link": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY">, ptr: P<T, "TCELENTRY"> | undefined) => P<T, "TSLink_TCELENTRY"> | undefined>;
     readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY">, ptr: P<T, "TCELENTRY"> | undefined, nLinkType: number, pExisting: P<T, "TCELENTRY"> | undefined) => void>;
     readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY">, nLinkType: number, nExtraBytes: number, dwFlags: number) => P<T, "TCELENTRY"> | undefined>;
@@ -16195,7 +16191,6 @@ export interface NS_Storm_TSList_BREAKCMD_TSGetLink_BREAKCMD<T extends Tier> {
 export interface NS_Storm_TSList_CMDDEF_TSGetLink_CMDDEF<T extends Tier> {
     readonly "Clear": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF">) => void>;
     readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF">, ptr: P<T, "CMDDEF"> | undefined) => P<T, "CMDDEF"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF">) => void>;
     readonly "Link": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF">, ptr: P<T, "CMDDEF"> | undefined) => P<T, "TSLink_CMDDEF"> | undefined>;
     readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF">, ptr: P<T, "CMDDEF"> | undefined, nLinkType: number, pExisting: P<T, "CMDDEF"> | undefined) => void>;
     readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF">, nLinkType: number, nExtraBytes: number, dwFlags: number) => P<T, "CMDDEF"> | undefined>;
