@@ -596,86 +596,29 @@ template<> void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Re
 }
 
 template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::ReallocData(uint32_t nAlloc) {
-    TSExplicitList<::MappingEntryNode, -572662307>* pBucket;
-    TSExplicitList<::MappingEntryNode, -572662307>* pNewList;
-    TSLink<::MappingEntryNode>** pPrevLink2;
-    TSLink<::MappingEntryNode>* pTVar2;
-    TSLink<::MappingEntryNode>* pNewTerminator;
-    TSLink<::MappingEntryNode>* uHeadEntry;
-    intptr_t uLinkOffset;
-    uint32_t uNewCount;
-    uint32_t uSavedSize = nAlloc;
-    TSExplicitList<::MappingEntryNode, -572662307>* pBlock = this->m_data;
-    if (nAlloc < this->m_count) {
-      TSLink<::MappingEntryNode>** pPrevLink;
-      pBucket = pBlock + nAlloc;
-      do {
-        pTVar2 = &pBucket->m_terminator;
-        ((TSExplicitList<::MappingEntryNode, -572662307>*)((char*)pTVar2 - offsetof(MappingEntrySlotList, m_terminator)))->UnlinkAll();
-        uHeadEntry = pTVar2->m_prevlink;
-        if (uHeadEntry) {
-          uLinkOffset = pTVar2->m_next;
-          pPrevLink = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pTVar2, -1);
-          *pPrevLink = uHeadEntry;
-          pTVar2->m_prevlink->m_next = pTVar2->m_next;
-          pTVar2->m_prevlink = 0;
-          pTVar2->m_next = 0;
+    TSExplicitList<::MappingEntryNode, -572662307>* pOldData = this->m_data;
+    for (uint32_t i = nAlloc; i < this->m_count; i++) {
+      STPL_DestructExplicitList(&pOldData[i]);
+    }
+
+    this->m_alloc = nAlloc;
+    this->m_data = (TSExplicitList<::MappingEntryNode, -572662307>*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pOldData, nAlloc * sizeof(TSExplicitList<::MappingEntryNode, -572662307>), D2Common::Chat::Ignorelist::s___AV__TSExplicitList_UMappingEnt_007436ac, -2, 0x10);
+    if (!this->m_data) {
+      this->m_data = (TSExplicitList<::MappingEntryNode, -572662307>*)Storm::Source::SMem::SMemAlloc(nAlloc * sizeof(TSExplicitList<::MappingEntryNode, -572662307>), D2Common::Chat::Ignorelist::s___AV__TSExplicitList_UMappingEnt_007436ac, -2, 0);
+      if (pOldData) {
+        uint32_t nSmallest = nAlloc >= this->m_count ? this->m_count : nAlloc;
+        for (uint32_t i = 0; i < nSmallest; i++) {
+          TSExplicitList<::MappingEntryNode, -572662307>* pNew = &this->m_data[i];
+          if (pNew) {
+            STPL_CopyConstructExplicitList(pNew, &pOldData[i]);
+          }
+
+          STPL_DestructExplicitList(&pOldData[i]);
         }
 
-        nAlloc++;
-        pBucket = (TSExplicitList<::MappingEntryNode, -572662307>*)(pTVar2 + 1);
-      } while (nAlloc < this->m_count);
+        Storm::Source::SMem::SMemFree(pOldData, D2Common::Chat::Ignorelist::s___AV__TSExplicitList_UMappingEnt_007436ac, -2, 0);
+      }
     }
-
-    this->m_alloc = uSavedSize;
-    pBucket = (TSExplicitList<::MappingEntryNode, -572662307>*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pBlock, uSavedSize * sizeof(TSExplicitList<::MappingEntryNode, -572662307>), D2Common::Chat::Ignorelist::s___AV__TSExplicitList_UMappingEnt_007436ac, -2, 0x10);
-    this->m_data = pBucket;
-    if (pBucket) {
-      return;
-    }
-
-    pBucket = (TSExplicitList<::MappingEntryNode, -572662307>*)Storm::Source::SMem::SMemAlloc(uSavedSize * sizeof(TSExplicitList<::MappingEntryNode, -572662307>), D2Common::Chat::Ignorelist::s___AV__TSExplicitList_UMappingEnt_007436ac, -2, 0);
-    this->m_data = pBucket;
-    if (!pBlock) {
-      return;
-    }
-
-    nAlloc = this->m_count;
-    if (uSavedSize < this->m_count) {
-      nAlloc = uSavedSize;
-    }
-    if (nAlloc > 0) {
-      pBucket = pBlock;
-      do {
-        uHeadEntry = &pBucket->m_terminator;
-        pNewList = (TSExplicitList<::MappingEntryNode, -572662307>*)((char*)this->m_data + ((char*)pBucket - (char*)pBlock));
-        if (pNewList) {
-          pNewTerminator = &pNewList->m_terminator;
-          pNewTerminator->m_prevlink = 0;
-          pNewTerminator->m_next = 0;
-          uNewCount = *(uint32_t*)((char*)uHeadEntry - offsetof(MappingEntrySlotList, m_terminator));
-          pNewTerminator->m_prevlink = pNewTerminator;
-          pNewList->m_linkoffset = uNewCount;
-          pNewTerminator->m_next = ~(intptr_t)pNewTerminator;
-        }
-
-        ((TSExplicitList<::MappingEntryNode, -572662307>*)((char*)uHeadEntry - offsetof(MappingEntrySlotList, m_terminator)))->UnlinkAll();
-        pTVar2 = uHeadEntry->m_prevlink;
-        if (pTVar2) {
-          uLinkOffset = uHeadEntry->m_next;
-          pPrevLink2 = (TSLink<::MappingEntryNode>**)D2_StormNextLink(uHeadEntry, -1);
-          *pPrevLink2 = pTVar2;
-          uHeadEntry->m_prevlink->m_next = uHeadEntry->m_next;
-          uHeadEntry->m_prevlink = 0;
-          uHeadEntry->m_next = 0;
-        }
-
-        pBucket = (TSExplicitList<::MappingEntryNode, -572662307>*)(uHeadEntry + 1);
-        nAlloc--;
-      } while (nAlloc);
-    }
-
-    Storm::Source::SMem::SMemFree(pBlock, D2Common::Chat::Ignorelist::s___AV__TSExplicitList_UMappingEnt_007436ac, -2, 0);
 }
 
 
