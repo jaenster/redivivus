@@ -232,7 +232,8 @@ type ClassIndex = Map<string, ClassInfo>;
 
 function readClasses(text: string, out: ClassIndex): void {
     const t = blank(text);
-    const re = /\b(?:class|struct)\s+(\w+)\s*(final\s*)?(?::([^{;]*))?\{/g;
+    // a packed record spells its attribute between the keyword and the name
+    const re = /\b(?:class|struct)\s+(?:__attribute__\s*\(\([^)]*\)\)\s*)?(\w+)\s*(final\s*)?(?::([^{;]*))?\{/g;
     let m: RegExpExecArray | null;
     while ((m = re.exec(t))) {
         let depth = 1;
@@ -536,7 +537,6 @@ function makeEntry(unit: string, module: string, head: FunctionHead, mf: MapFunc
     const qualifiedParts = head.qualified ? splitScope(head.name) : [head.name];
     const fname = qualifiedParts.pop()!;
     let nsParts = [...ns, ...qualifiedParts.map(sanitize)];
-    const pathParts = nsParts[0] === module ? nsParts.slice(1) : nsParts;
     // A qualified head of a class's member (not a namespace's function): self comes first unless
     // the class declares it static.
     let member: Entry["member"];
@@ -558,6 +558,7 @@ function makeEntry(unit: string, module: string, head: FunctionHead, mf: MapFunc
         const cls = normClass(qualifiedParts.join("::"));
         if (want !== normClass([...ns, ...qualifiedParts].join("::")) && want.endsWith(`::${cls}`)) nsParts = splitScope(mf.namespace).map(sanitize);
     }
+    const pathParts = nsParts[0] === module ? nsParts.slice(1) : nsParts;
     const types = [head.special ? "void" : head.ret, ...(member ? [""] : []), ...head.params.map((p) => p.type)];
     const records = new Map<number, { name: string; cpp: string; fields: Field[] }>();
     const kinds = types.map((t, i) => {

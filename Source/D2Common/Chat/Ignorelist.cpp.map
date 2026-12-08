@@ -869,7 +869,7 @@
           "address": "0060f500"
         }
       ],
-      "namespace": "IgnoreList",
+      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
       "calledFunctions": [
         "ClearAccountMappings",
         "InternalClear"
@@ -1075,7 +1075,7 @@
           "address": "0060f870"
         }
       ],
-      "namespace": "IgnoreList",
+      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
       "calledFunctions": [
         "GetMappedValue",
         "Ptr",
@@ -1250,7 +1250,7 @@
           "address": "0060fb20"
         }
       ],
-      "namespace": "IgnoreList",
+      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
       "calledFunctions": [
         "RemoveByPattern",
         "memset",
@@ -1286,7 +1286,7 @@
           "address": "0060fbe0"
         }
       ],
-      "namespace": "IgnoreList",
+      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
       "calledFunctions": [
         "RemoveByAccountName",
         "Ptr",
@@ -1319,7 +1319,7 @@
           "address": "0060fc40"
         }
       ],
-      "namespace": "IgnoreList",
+      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
       "calledFunctions": [
         "CheckAccountNameIgnored",
         "Ptr",
@@ -1728,7 +1728,7 @@
           "address": "00610380"
         }
       ],
-      "namespace": "IgnoreList",
+      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
       "calledFunctions": [
         "CheckIgnored",
         "memset",
@@ -2341,7 +2341,7 @@
           "address": "00610eb0"
         }
       ],
-      "namespace": "IgnoreList",
+      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
       "calledFunctions": [
         "AddByPattern",
         "memset",
@@ -2377,7 +2377,7 @@
           "address": "00610f90"
         }
       ],
-      "namespace": "IgnoreList",
+      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
       "calledFunctions": [
         "AddByAccountName",
         "Ptr",
@@ -2520,7 +2520,7 @@
           "address": "00611320"
         }
       ],
-      "namespace": "IgnoreList",
+      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
       "calledFunctions": [
         "AddAccountMapping",
         "SMemZero",
