@@ -211,7 +211,7 @@ static void __stdcall DRLGPATH_InsertWaypointsIntoBuffer(int32_t nInsertIdx, D2P
 
 // Main pathfinding function for PathTypeFunc_15. Uses a dual-scanner approach: two independent directional scanners advance from the start toward the path endpoints. Handles loop detection, waypoint insertion, and selects the better of the two scan results based on squared distance to the target. Returns the best path length found.
 // 1.14d mac: 0018289c
-int32_t __fastcall DRLGPATH_FindPathDualScan(D2PathTypeArg * pPathTypeArg, D2PathPointStrc * pPoints, D2PathPointStrc tStartPos, int * pnCurIndex, int * pnPointCount, int32_t nMaxSteps, uint32_t nInitDir) {
+int32_t __fastcall DRLGPATH_FindPathDualScan(D2PathTypeArg * pPathTypeArg, D2PathPointStrc tStartPos, D2PathPointStrc * pPoints, int * pnCurIndex, int * pnPointCount, int32_t nMaxSteps, uint32_t nInitDir) {
     // Static local variables (originally global data)
     static int gaPathDualScanDirTableY_B[16] = {
     0x6,
@@ -432,7 +432,7 @@ int32_t __fastcall DRLGPATH_FindPathDualScan(D2PathTypeArg * pPathTypeArg, D2Pat
 
 // Simplifies a path by removing redundant collinear waypoints. Iterates through the input path, comparing consecutive direction deltas. Points that continue in the same direction are skipped. Diagonal shortcuts (where both dx and dy change simultaneously) are also compressed. Returns the simplified point count.
 // 1.14d mac: 00182eb8
-int32_t __fastcall DRLGPATH_SimplifyCollinearWaypoints(D2PathPointStrc * pDstPoints, D2PathPointStrc * pSrcPoints, D2PathPointStrc tStart, int32_t nPointCount) {
+int32_t __fastcall DRLGPATH_SimplifyCollinearWaypoints(D2PathPointStrc tStart, D2PathPointStrc * pDstPoints, D2PathPointStrc * pSrcPoints, int32_t nPointCount) {
     if (nPointCount < 2) {
       if (nPointCount == 1) {
         *pDstPoints = *pSrcPoints;
@@ -506,8 +506,8 @@ int32_t __fastcall PATH_FindPathTowardFallback(D2PathTypeArg * pPathTypeArg) {
 
     for (; i < nPoints; ++i) {
       if (Collision::CheckCollision_BlockPlayer_Type(pRoom, aPathPoints[i].nX, aPathPoints[i].nY, nCollisionPattern, nCollisionMask)) {
-        if (!DRLGPATH_FindPathDualScan(pPathTypeArg, aPathPoints, tPrev, &i, &nPoints, nDistMax - i, nMajorDirection)) {
-          return DRLGPATH_SimplifyCollinearWaypoints(pDynamicPath->PathPoints, aPathPoints, tStart, i);
+        if (!DRLGPATH_FindPathDualScan(pPathTypeArg, tPrev, aPathPoints, &i, &nPoints, nDistMax - i, nMajorDirection)) {
+          return DRLGPATH_SimplifyCollinearWaypoints(tStart, pDynamicPath->PathPoints, aPathPoints, i);
         }
       }
 
@@ -518,7 +518,7 @@ int32_t __fastcall PATH_FindPathTowardFallback(D2PathTypeArg * pPathTypeArg) {
       return 0;
     }
 
-    return DRLGPATH_SimplifyCollinearWaypoints(pDynamicPath->PathPoints, aPathPoints, tStart, nPoints);
+    return DRLGPATH_SimplifyCollinearWaypoints(tStart, pDynamicPath->PathPoints, aPathPoints, nPoints);
 }
 
 static void * keep_0067bd70 = (0 ? (DRLGPATH_SwapPoints(*(D2PathPointStrc * *)0, *(D2PathPointStrc * *)0), (void *)0) : (void *)0);

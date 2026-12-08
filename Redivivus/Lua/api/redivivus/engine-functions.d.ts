@@ -6404,10 +6404,10 @@ export interface NS_D2Common_Drlg_Path<T extends Tier> {
         nY: number;
     }, pnDirTriplet: P<T, "int"> | undefined, pnChosenDir: P<T, "int"> | undefined, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;
     readonly "DRLGPATH_FindPathAStar": EngineFunction<(this: void, pRoomCoords: P<T, "D2DrlgRoomCoordsStrc"> | undefined, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;
-    readonly "DRLGPATH_FindPathDualScan": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined, pPoints: P<T, "D2PathPointStrc"> | undefined, tStartPos: {
+    readonly "DRLGPATH_FindPathDualScan": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined, tStartPos: {
         nX: number;
         nY: number;
-    }, pnCurIndex: P<T, "int"> | undefined, pnPointCount: P<T, "int"> | undefined, nMaxSteps: number, nInitDir: number) => number>;
+    }, pPoints: P<T, "D2PathPointStrc"> | undefined, pnCurIndex: P<T, "int"> | undefined, pnPointCount: P<T, "int"> | undefined, nMaxSteps: number, nInitDir: number) => number>;
     readonly "DRLGPATH_GetApproxDistance": EngineFunction<(this: void, nY1: number, nY2: number, nX2: number, nX1: number) => number>;
     readonly "DRLGPATH_GetApproxDistancePacked": EngineFunction<(this: void, nPackedCoord1: number, nPackedCoord2: number) => number>;
     readonly "DRLGPATH_GetDirection": EngineFunction<(this: void, nX1: number, nY1: number, nX2: number, nY2: number) => number>;
@@ -6442,10 +6442,10 @@ export interface NS_D2Common_Drlg_Path<T extends Tier> {
         nY: number;
     }, pDestination: P<T, "D2PathPointStrc"> | undefined) => number>;
     readonly "DRLGPATH_ScaleVelocityVector": EngineFunction<(this: void, nVelocityScale: number, pPoint: P<T, "POINT"> | undefined, nPackedSrc: number, nPackedDst: number) => void>;
-    readonly "DRLGPATH_SimplifyCollinearWaypoints": EngineFunction<(this: void, pDstPoints: P<T, "D2PathPointStrc"> | undefined, pSrcPoints: P<T, "D2PathPointStrc"> | undefined, tStart: {
+    readonly "DRLGPATH_SimplifyCollinearWaypoints": EngineFunction<(this: void, tStart: {
         nX: number;
         nY: number;
-    }, nPointCount: number) => number>;
+    }, pDstPoints: P<T, "D2PathPointStrc"> | undefined, pSrcPoints: P<T, "D2PathPointStrc"> | undefined, nPointCount: number) => number>;
     readonly "DRLGPATH_SmoothPathPoints": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;
     readonly "DRLGPATH_StepPathWithCollisionCheck": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined, pPath: P<T, "D2PathSegmentStrc"> | undefined) => number>;
     readonly "DRLGPATH_TryExpandNeighborNode": EngineFunction<(this: void, nOpenList: P<T, "D2DrlgPathSearchCtxStrc"> | undefined, tNeighbor: {
