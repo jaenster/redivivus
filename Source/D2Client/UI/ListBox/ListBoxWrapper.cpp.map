@@ -596,6 +596,28 @@
         }
       ],
       "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??0ListBoxWrapperClass@@QAE@HHHHHHHP6AXXZ_N@Z$0",
+      "address": "006ca250",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca250"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??0ListBoxWrapperClass@@QAE@HHHHHHHP6AXXZ_N@Z$1",
+      "address": "006ca258",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca258"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }
