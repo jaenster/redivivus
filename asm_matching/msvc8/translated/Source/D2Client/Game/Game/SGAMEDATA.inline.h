@@ -349,11 +349,7 @@ template<> inline void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::R
       if (pOldData) {
         uint32_t nCount = nAlloc >= this->m_count ? this->m_count : nAlloc;
         for (uint32_t i = 0; i < nCount; i++) {
-          TSExplicitList<::SGAMEDATA, -572662307>* pNew = &this->m_data[i];
-          if (pNew) {
-            pNew->CopyConstructor(&pOldData[i]);
-          }
-
+          this->CopyConstructElement(&this->m_data[i], &pOldData[i]);
           pOldData[i].Destructor();
         }
 
@@ -413,14 +409,7 @@ template<> inline void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::S
         int nRemaining = nCount - nOldCount;
         do {
           TSExplicitList<::SGAMEDATA, -572662307>* pInitSlot = reinterpret_cast<TSExplicitList<::SGAMEDATA, -572662307>*>(reinterpret_cast<char*>(this->m_data) + nByteOffset);
-          if (pInitSlot) {
-            TSLink<::SGAMEDATA>* pTerminator = &pInitSlot->m_terminator;
-            pTerminator->m_prevlink = 0;
-            pTerminator->m_next = 0;
-            pInitSlot->m_terminator.m_prevlink = pTerminator;
-            pInitSlot->m_linkoffset = -0x22222223;
-            pInitSlot->m_terminator.m_next = ~reinterpret_cast<intptr_t>(pTerminator);
-          }
+          this->ConstructElement(pInitSlot);
 
           nByteOffset += sizeof(*this->m_data);
           nRemaining--;

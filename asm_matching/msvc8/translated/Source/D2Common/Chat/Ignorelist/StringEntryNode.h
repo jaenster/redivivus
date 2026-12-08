@@ -22,6 +22,8 @@ struct StringEntryNode : public TSHashObject<StringEntryNode, HASHKEY_STRI> {
 namespace D2Common { namespace Chat { namespace Ignorelist { namespace StringEntryNode {
 
 // Function declarations
+void __fastcall Destructor(::StringEntryNode * pThis, int);
 ::StringEntryNode * __fastcall ScalarDeletingDestructor(::StringEntryNode * pThis, int, uint32_t dwFlags);
+::StringEntryNode * __fastcall Constructor(::StringEntryNode * pThis, int);
 
 }}}} // namespace D2Common::Chat::Ignorelist::StringEntryNode

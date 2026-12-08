@@ -144,11 +144,7 @@ template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<CELLI
       if (pOldData) {
         uint32_t nCount = nAlloc >= this->m_count ? this->m_count : nAlloc;
         for (uint32_t i = 0; i < nCount; i++) {
-          TSExplicitList<::CELLIST, -572662307>* pNew = &this->m_data[i];
-          if (pNew) {
-            pNew->CopyConstructor(&pOldData[i]);
-          }
-
+          this->CopyConstructElement(&this->m_data[i], &pOldData[i]);
           pOldData[i].Destructor();
         }
 
@@ -318,14 +314,7 @@ template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<CELLI
         int nRemaining = nCount - nOldCount;
         do {
           TSExplicitList<::CELLIST, -572662307>* pInitSlot = reinterpret_cast<TSExplicitList<::CELLIST, -572662307>*>(reinterpret_cast<char*>(this->m_data) + nByteOffset);
-          if (pInitSlot) {
-            TSLink<::CELLIST>* pTerminator = &pInitSlot->m_terminator;
-            pTerminator->m_prevlink = 0;
-            pTerminator->m_next = 0;
-            pInitSlot->m_terminator.m_prevlink = pTerminator;
-            pInitSlot->m_linkoffset = -0x22222223;
-            pInitSlot->m_terminator.m_next = ~reinterpret_cast<intptr_t>(pTerminator);
-          }
+          this->ConstructElement(pInitSlot);
 
           nByteOffset += sizeof(*this->m_data);
           nRemaining--;
@@ -433,42 +422,22 @@ template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::NewNode(uint32_t nLo
 
 // @blizzard TSHashTable<CELLIST,HASHKEY_NONE>::InternalNew (STORM.H)
 template<> ::CELLIST * __fastcall TSHashTable<CELLIST, HASHKEY_NONE>::InternalNew(TSHashTable<::CELLIST, HASHKEY_NONE>* pThis, int, TSExplicitList<::CELLIST, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
-    TSLink<::CELLIST>* pInsertPoint;
-    TSLink<::CELLIST>** pPrevLink;
-    ::CELLIST* pNewEntry = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, dwFlags | 8);
-    if (pNewEntry) {
-      pNewEntry->Constructor();
-      pInsertPoint = (TSLink<::CELLIST>*)((intptr_t)&pNewEntry->m_hashval + pList->m_linkoffset);
+    ::CELLIST* pAlloc = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, dwFlags | 8);
+    ::CELLIST* pNewEntry;
+    if (pAlloc) {
+      pAlloc->Constructor();
+      pNewEntry = pAlloc;
     } else {
       pNewEntry = 0;
-      pInsertPoint = &pList->m_terminator;
     }
 
-    TSLink<::CELLIST>* pActiveHead = pInsertPoint->m_prevlink;
-    if (pActiveHead) {
-      pPrevLink = (TSLink<::CELLIST>**)D2_StormNextLink(pInsertPoint, -1);
-      *pPrevLink = pActiveHead;
-      pInsertPoint->m_prevlink->m_next = pInsertPoint->m_next;
-      pInsertPoint->m_prevlink = 0;
-      pInsertPoint->m_next = 0;
-    }
-
-    pActiveHead = &pList->m_terminator;
-    pInsertPoint->m_prevlink = pActiveHead;
-    pInsertPoint->m_next = pList->m_terminator.m_next;
-    intptr_t pTailLink2 = pList->m_terminator.m_next;
-    intptr_t pNextLink = pList->m_linkoffset;
-    if (pTailLink2 < 0) {
-      *(TSLink<::CELLIST>**)~pTailLink2 = (TSLink<::CELLIST>*)pInsertPoint;
-    } else {
-      if (pNextLink < 0) {
-        pNextLink = (intptr_t)pActiveHead - pActiveHead->m_prevlink->m_next;
-      }
-
-      *(TSLink<::CELLIST>**)(pTailLink2 + pNextLink) = (TSLink<::CELLIST>*)pInsertPoint;
-    }
-
-    pActiveHead->m_next = (intptr_t)pNewEntry;
+    TSLink<::CELLIST>* pLink = pNewEntry ? (TSLink<::CELLIST>*)((intptr_t)pNewEntry + pList->m_linkoffset) : &pList->m_terminator;
+    pLink->Unlink();
+    TSLink<::CELLIST>* pTerminator = &pList->m_terminator;
+    pLink->m_prevlink = pTerminator;
+    pLink->m_next = pTerminator->m_next;
+    *(TSLink<::CELLIST>**)D2_StormNextLink(pTerminator, pList->m_linkoffset) = pLink;
+    pTerminator->m_next = (intptr_t)pNewEntry;
     return pNewEntry;
 }
 
@@ -539,6 +508,11 @@ void __fastcall SetCount_Unreferenced(TSGrowableArray<TSExplicitList<CELLIST, -5
     pThis->SetCount(nCount);
 }
 
+// 00604080 and 00604100 are out-of-line copies with no callers.
+template void __fastcall TSGrowableArray<CELLIST>::ConstructElement(::CELLIST * pElement);
+
+template void __fastcall TSGrowableArray<CELLIST>::CopyConstructElement(::CELLIST * pElement, ::CELLIST * pSource);
+
 // Free a pool node: flush its active CelList, unlink from free list, unlink both entries, then SMemFree
 // @blizzard TSHashTableReuse<CELLIST,HASHKEY_NONE,0>::InternalDelete (STORM.H)
 template<> void __fastcall TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDelete(TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* pThis, int, ::CELLIST * pNode) {
@@ -560,11 +534,7 @@ template<> __declspec(noinline) inline void TSGrowableArray<CELLIST>::ReallocDat
       if (pOldData) {
         uint32_t nCount = nAlloc >= this->m_count ? this->m_count : nAlloc;
         for (uint32_t i = 0; i < nCount; i++) {
-          ::CELLIST* pNew = &this->m_data[i];
-          if (pNew) {
-            pNew->CopyConstructor(&pOldData[i]);
-          }
-
+          this->CopyConstructElement(&this->m_data[i], &pOldData[i]);
           pOldData[i].Destructor();
         }
 
@@ -672,43 +642,23 @@ template<> TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* TSExplicitList<TSHashObje
 
 // @blizzard TSHashTableReuse<CELLIST,HASHKEY_NONE,0>::InternalNew (STORM.H)
 template<> ::CELLIST * __fastcall TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalNew(TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* pThis, int, TSExplicitList<::CELLIST, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
-    TSLink<::CELLIST>* ppInsertSlot;
-    TSLink<::CELLIST>** pBackLink;
-    ::CELLIST* pNewNode = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, dwFlags | 8);
-    if (pNewNode) {
-      pNewNode->Constructor();
-      ppInsertSlot = (TSLink<::CELLIST>*)((intptr_t)&pNewNode->m_hashval + pList->m_linkoffset);
+    ::CELLIST* pAlloc = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, dwFlags | 8);
+    ::CELLIST* pNewEntry;
+    if (pAlloc) {
+      pAlloc->Constructor();
+      pNewEntry = pAlloc;
     } else {
-      pNewNode = 0;
-      ppInsertSlot = &pList->m_terminator;
+      pNewEntry = 0;
     }
 
-    TSLink<::CELLIST>* pFreeListHead = ppInsertSlot->m_prevlink;
-    if (pFreeListHead) {
-      pBackLink = (TSLink<::CELLIST>**)D2_StormNextLink(ppInsertSlot, -1);
-      *pBackLink = pFreeListHead;
-      ppInsertSlot->m_prevlink->m_next = ppInsertSlot->m_next;
-      ppInsertSlot->m_prevlink = 0;
-      ppInsertSlot->m_next = 0;
-    }
-
-    pFreeListHead = &pList->m_terminator;
-    ppInsertSlot->m_prevlink = pFreeListHead;
-    ppInsertSlot->m_next = pList->m_terminator.m_next;
-    intptr_t pOldTail2 = pList->m_terminator.m_next;
-    intptr_t pListTail = pList->m_linkoffset;
-    if (pOldTail2 < 0) {
-      *(TSLink<::CELLIST>**)~pOldTail2 = (TSLink<::CELLIST>*)ppInsertSlot;
-    } else {
-      if (pListTail < 0) {
-        pListTail = (intptr_t)pFreeListHead - pFreeListHead->m_prevlink->m_next;
-      }
-
-      *(TSLink<::CELLIST>**)(pOldTail2 + pListTail) = (TSLink<::CELLIST>*)ppInsertSlot;
-    }
-
-    pFreeListHead->m_next = (intptr_t)pNewNode;
-    return pNewNode;
+    TSLink<::CELLIST>* pLink = pNewEntry ? (TSLink<::CELLIST>*)((intptr_t)pNewEntry + pList->m_linkoffset) : &pList->m_terminator;
+    pLink->Unlink();
+    TSLink<::CELLIST>* pTerminator = &pList->m_terminator;
+    pLink->m_prevlink = pTerminator;
+    pLink->m_next = pTerminator->m_next;
+    *(TSLink<::CELLIST>**)D2_StormNextLink(pTerminator, pList->m_linkoffset) = pLink;
+    pTerminator->m_next = (intptr_t)pNewEntry;
+    return pNewEntry;
 }
 
 // Check load factor; if chain too long trigger a rehash of the CelList hash table
