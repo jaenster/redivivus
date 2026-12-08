@@ -44,7 +44,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(635, "D2CMP.SRC.Codec.CODEC_BuildInversePalette", ::D2CMP::SRC::Codec::d2lua_ov_635, 6, "vppp", "uint8_t|uint8_t|uint8_t"),
     D2LUA_OV(636, "D2CMP.SRC.Codec.CODEC_BuildInversePaletteFromBitmask", ::D2CMP::SRC::Codec::d2lua_ov_636, 6, "vppp", "uint8_t|uint32_t|uint8_t"),
     D2LUA_OV(637, "D2CMP.SRC.Codec.CODEC_GetRunBits", ::D2CMP::SRC::Codec::d2lua_ov_637, 6, "np", "uint8_t"),
-    D2LUA_OV(638, "D2CMP.SRC.Codec.CODEC_DecodeFramePixels", ::D2CMP::SRC::Codec::d2lua_ov_638, 6, "vppppp", "uint8_t|D2CodecBitStateStrc|D2CodecBitStateStrc|D2CodecPixelBufferEntryStrc|D2CodecPixelBufferEntryStrc"),
+    D2LUA_OV(638, "D2CMP.SRC.Codec.CODEC_DecodeFramePixels", ::D2CMP::SRC::Codec::d2lua_ov_638, 6, "vppppp", "D2CodecPixelBufferEntryStrc|D2CodecBitStateStrc|D2CodecBitStateStrc|D2CodecPixelBufferEntryStrc|uint8_t"),
     D2LUA_OV(639, "D2CMP.SRC.Codec.CODEC_DecompressFrameData", ::D2CMP::SRC::Codec::d2lua_ov_639, 6, "vppppppppp", "D2CodecFrameBoundsStrc|D2CodecPixelBufferEntryStrc|D2CodecBitStateStrc|D2CodecBitStateStrc|D2CodecBitStateStrc|D2CodecBitStateStrc|D2CodecBitStateStrc|uint8_t|int"),
     D2LUA_OV(640, "D2CMP.SRC.Codec.CODEC_EncodeRLE", ::D2CMP::SRC::Codec::d2lua_ov_640, 6, "nppp", "D2CodecFrameComponentStrc|DC6Block|uint8_t"),
     D2LUA_OV(641, "D2CMP.SRC.Codec.CODEC_LoadPaletteFromFile", ::D2CMP::SRC::Codec::d2lua_ov_641, 6, "npp", "char|D2CelFileCacheEntryStrc"),
