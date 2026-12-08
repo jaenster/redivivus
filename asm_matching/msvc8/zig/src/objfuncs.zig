@@ -107,6 +107,17 @@ pub fn qualified(mangled: []const u8) ![]const u8 {
     }
     var body = mangled[1..];
     var special: []const u8 = "";
+    // ??__Ex@ns@@YAXXZ / ??__Fx@ns@@YAXXZ: the compiler's dynamic initializer and atexit
+    // destructor of the global x, spelt as undname does: ns::`dynamic initializer for 'x'`.
+    if (std.mem.startsWith(u8, body, "?__E") or std.mem.startsWith(u8, body, "?__F")) {
+        const what = if (body[3] == 'E') "dynamic initializer" else "dynamic atexit destructor";
+        const rest = body[4..];
+        const j = std.mem.indexOfScalar(u8, rest, '@') orelse rest.len;
+        const inner = try qualified(try std.fmt.allocPrint(gpa, "?X@{s}", .{rest[@min(j + 1, rest.len)..]}));
+        const scope = if (std.mem.lastIndexOf(u8, inner, "::")) |k| inner[0..k] else "";
+        const name = try std.fmt.allocPrint(gpa, "`{s} for '{s}'`", .{ what, rest[0..j] });
+        return if (scope.len > 0) try std.fmt.allocPrint(gpa, "{s}::{s}", .{ scope, name }) else name;
+    }
     if (body.len > 0 and body[0] == '?') {
         // ??0 ctor, ??1 dtor, ??_G scalar deleting dtor, ??4 operator=, ...
         if (body.len >= 3 and body[1] == '_' and isUpperOrDigit(body[2])) {
@@ -347,4 +358,9 @@ pub fn functions(d: *dec.Decoder, path: []const u8, data: []const u8, labels: bo
         try out.append(gpa, f);
     }
     return out.items;
+}
+
+test "qualified: dynamic initializers and atexit destructors" {
+    try std.testing.expectEqualStrings("`dynamic initializer for 'gLogMessageQueueHead'`", try qualified("??__EgLogMessageQueueHead@@YAXXZ"));
+    try std.testing.expectEqualStrings("D2CMP::SRC::CelCmp::`dynamic atexit destructor for 'gCelCmpCacheHandler'`", try qualified("??__FgCelCmpCacheHandler@CelCmp@SRC@D2CMP@@YAXXZ"));
 }

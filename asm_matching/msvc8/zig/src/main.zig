@@ -241,4 +241,5 @@ test {
     _ = compile;
     _ = @import("flagtable.zig");
     _ = @import("ltcg.zig");
+    _ = @import("objfuncs.zig");
 }
