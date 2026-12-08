@@ -319,7 +319,10 @@ void __stdcall SetCanBeSelectedToFalse() {
 
 // Returns 1 if the player has double-clicked a warp unit. Checks that pUnit2 is a UNIT_WARP, both click points land inside its click area, the player is in moving mode, a queued primary click exists, and the tick-count deadline has not expired. On a valid second click it resets the 500 ms deadline window and returns 1; otherwise records the first click in *pnDoubleClickState and returns 0.
 static BOOL __stdcall SELECT_IsWarpDoubleClicked(int32_t nClick1X, D2UnitStrc * pUnit, int32_t nClick1Y, int32_t nClick2X, int32_t nClick2Y, int * pnDoubleClickState, D2UnitStrc * pUnit2) {
-    if (!(pUnit2 && pUnit2->eUnitType == UNIT_WARP)) {
+    if (!pUnit2) {
+      return 0;
+    }
+    if (pUnit2->eUnitType != UNIT_WARP) {
       return 0;
     }
 
