@@ -227,7 +227,7 @@ static void __stdcall CreatesPresets(D2DrlgTileDataStrc * pTileData, int nWorldX
 }
 
 // All three call sites (0066dce9 in DRLGROOMTILE_CreateWallTileData, 0066e776 and 0066e92e in DRLGROOMTILE_UpdateTileType) do MOV ECX,ESI with ESI holding the room. nWorldX and nWorldY are forwarded to CreatesPresets.
-static D2_INLINE void __stdcall DRLGROOMTILE_SetWallTileFlags(D2DrlgTileDataStrc * pTileData, int nTileType, D2RoomExStrc * pRoomEx, int nWorldX, uint32_t nRawTileFlags, int nWorldY) {
+static D2_INLINE void __stdcall DRLGROOMTILE_SetWallTileFlags(D2RoomExStrc * pRoomEx, D2DrlgTileDataStrc * pTileData, uint32_t nRawTileFlags, int nTileType, int nWorldX, int nWorldY) {
     if (pRoomEx && (nTileType == 9 || nTileType == 8)) {
       CreatesPresets(pTileData, nWorldX, 0, pRoomEx, nRawTileFlags, nWorldY);
     }
@@ -321,12 +321,12 @@ D2DrlgTileDataStrc * __fastcall DRLGROOMTILE_CreateWallTileData(D2RoomExStrc * p
     pTileData->nAlphaEnd = 0xff;
     pTileData->nCurrentAlpha = 0xff;
 
-    DRLGROOMTILE_SetWallTileFlags(pTileData, nTileType, pRoomEx, nPosX, nGridFlags, nPosY);
+    DRLGROOMTILE_SetWallTileFlags(pRoomEx, pTileData, nGridFlags, nTileType, nPosX, nPosY);
 
     if (nTileType == 3) {
       D2TileLibraryEntryStrc* pCornerTileLibEntry = DRLG_FindHTile(pRoomEx, 4, nGridFlags);
       D2DrlgTileDataStrc* pCornerTileData = DRLGROOMTILE_CreateWallTileData(pRoomEx, ppTileHead, nPosX, nPosY, nGridFlags, pCornerTileLibEntry, 4);
-      DRLGROOMTILE_SetWallTileFlags(pCornerTileData, 4, pRoomEx, nPosX, nGridFlags, nPosY);
+      DRLGROOMTILE_SetWallTileFlags(pRoomEx, pCornerTileData, nGridFlags, 4, nPosX, nPosY);
     }
 
     return pTileData;
@@ -346,7 +346,7 @@ void __fastcall DRLGROOMTILE_FillTileData(D2RoomExStrc * pRoomEx, D2DrlgTileData
       DRLGROOMTILE_WorldToTileScreenPos(pTileData, pRoomEx, nPosX, nPosY);
     }
 
-    DRLGROOMTILE_SetWallTileFlags(pTileData, 0, pRoomEx, nPosX, nGridFlags, nPosY);
+    DRLGROOMTILE_SetWallTileFlags(pRoomEx, pTileData, nGridFlags, 0, nPosX, nPosY);
 }
 
 // Allocates from floor tile array, links into floor list, calls FillTileData.
@@ -387,7 +387,7 @@ D2DrlgTileDataStrc * __fastcall DRLGROOMTILE_CreateShadowTileData(D2RoomExStrc *
     pTileData->nTileType = 0xd;
     pTileData->nFlags = 0;
     pTileData->nTransitionFlags = 0;
-    DRLGROOMTILE_SetWallTileFlags(pTileData, 0xd, pRoomEx, nPosX, nGridFlags, nPosY);
+    DRLGROOMTILE_SetWallTileFlags(pRoomEx, pTileData, nGridFlags, 0xd, nPosX, nPosY);
     return pTileData;
 }
 
@@ -767,7 +767,7 @@ static void __stdcall DRLGROOMTILE_UpdateTileType(D2DrlgTileDataStrc * pTileData
         return;
       }
 
-      DRLGROOMTILE_SetWallTileFlags(pTileData, iVar1, pRoomExStrc, nPosX, nGridFlags, nPosY);
+      DRLGROOMTILE_SetWallTileFlags(pRoomExStrc, pTileData, nGridFlags, iVar1, nPosX, nPosY);
       return;
     }
     if (!(nGridFlags & 0x80)) {
@@ -827,7 +827,7 @@ static void __stdcall DRLGROOMTILE_UpdateTileType(D2DrlgTileDataStrc * pTileData
       pTileData->pTileLibraryEntry = nTileTypeMapping;
     }
 
-    DRLGROOMTILE_SetWallTileFlags(pTileData, pTileData->nTileType, pRoomExStrc, nPosX, nGridFlags, nPosY);
+    DRLGROOMTILE_SetWallTileFlags(pRoomExStrc, pTileData, nGridFlags, pTileData->nTileType, nPosX, nPosY);
 }
 
 // Searches near rooms for an existing tile at position nX. If found, updates the tile type via DRLGROOMTILE_UpdateTileType. If not found, creates a new tile via DRLGROOMTILE_AddTileData.

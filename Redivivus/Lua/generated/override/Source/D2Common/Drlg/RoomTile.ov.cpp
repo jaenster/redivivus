@@ -51,7 +51,7 @@ namespace D2Common::Drlg { constexpr auto d2lua_ov_5808 = &DoNotCheckAll; }
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGANIM_PropagateAnimationData", ::D2Common::Drlg::d2lua_ov_5766, "vpp");
 D2LUA_OV_CHECK("D2Common.Drlg.DRLG_FindHTile", ::D2Common::Drlg::d2lua_ov_5767, "ppnn");
 D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.CreatesPresets", ::D2Common::Drlg::RoomTile::d2lua_ov_5768, "vpnnpnn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_SetWallTileFlags", ::D2Common::Drlg::RoomTile::d2lua_ov_5769, "vpnpnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_SetWallTileFlags", ::D2Common::Drlg::RoomTile::d2lua_ov_5769, "vppnnnn");
 D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_MiniMapToTileScreen", ::D2Common::Drlg::RoomTile::d2lua_ov_5770, "vpp");
 D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_WorldToTileScreenPos", ::D2Common::Drlg::RoomTile::d2lua_ov_5771, "vppnn");
 D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateWallTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5772, "pppnnnpn");
@@ -96,7 +96,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(5766, "D2Common.Drlg.DRLGANIM_PropagateAnimationData", ::D2Common::Drlg::d2lua_ov_5766, 6, "vpp", "D2RoomExStrc|D2RoomExStrc"),
     D2LUA_OV(5767, "D2Common.Drlg.DRLG_FindHTile", ::D2Common::Drlg::d2lua_ov_5767, 6, "ppnn", "D2TileLibraryEntryStrc|D2RoomExStrc"),
     D2LUA_OV(5768, "D2Common.Drlg.RoomTile.CreatesPresets", ::D2Common::Drlg::RoomTile::d2lua_ov_5768, 6, "vpnnpnn", "D2DrlgTileDataStrc|D2RoomExStrc"),
-    D2LUA_OV(5769, "D2Common.Drlg.RoomTile.DRLGROOMTILE_SetWallTileFlags", ::D2Common::Drlg::RoomTile::d2lua_ov_5769, 6, "vpnpnnn", "D2DrlgTileDataStrc|D2RoomExStrc"),
+    D2LUA_OV(5769, "D2Common.Drlg.RoomTile.DRLGROOMTILE_SetWallTileFlags", ::D2Common::Drlg::RoomTile::d2lua_ov_5769, 6, "vppnnnn", "D2RoomExStrc|D2DrlgTileDataStrc"),
     D2LUA_OV(5770, "D2Common.Drlg.RoomTile.DRLGROOMTILE_MiniMapToTileScreen", ::D2Common::Drlg::RoomTile::d2lua_ov_5770, 6, "vpp", "int|int"),
     D2LUA_OV(5771, "D2Common.Drlg.RoomTile.DRLGROOMTILE_WorldToTileScreenPos", ::D2Common::Drlg::RoomTile::d2lua_ov_5771, 6, "vppnn", "D2DrlgTileDataStrc|D2RoomExStrc"),
     D2LUA_OV(5772, "D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateWallTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5772, 6, "pppnnnpn", "D2DrlgTileDataStrc|D2RoomExStrc|D2DrlgTileDataStrc|D2TileLibraryEntryStrc"),
