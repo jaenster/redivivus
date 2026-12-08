@@ -591,16 +591,17 @@ int __fastcall MONSTERAI_CommandWalkToDistance(::SGAMEDATA * pGame, D2UnitStrc *
 // 1.14d mac: 001a3dd2
 int32_t __fastcall MONSTERAI_WalkPartialTowardTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pAiGeneral, D2UnitStrc * pTarget, int32_t nDistanceFromTarget) {
     const int32_t nDistance = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
-    const int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
-    const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
+    D2CoordStrc sTargetCoord;
+    sTargetCoord.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
+    sTargetCoord.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
     if (nDistance) {
-      const int32_t nXOffset = nDistanceFromTarget * (D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - nTargetX) / nDistance;
+      const int32_t nXOffset = nDistanceFromTarget * (D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - sTargetCoord.nX) / nDistance;
       const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
       D2ModeChangeStrc sModeChange;
       MonsterMode::MONMODE_InitModeChange(pUnit, Walk, &sModeChange);
-      sModeChange.nTargetX = nTargetX + nXOffset;
-      const int32_t nYOffset = nDistanceFromTarget * (nUnitY - nTargetY) / nDistance;
-      sModeChange.nTargetY = nTargetY + nYOffset;
+      sModeChange.nTargetX = sTargetCoord.nX + nXOffset;
+      const int32_t nYOffset = nDistanceFromTarget * (nUnitY - sTargetCoord.nY) / nDistance;
+      sModeChange.nTargetY = sTargetCoord.nY + nYOffset;
       return MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sModeChange, 1);
     }
 
