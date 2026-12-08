@@ -61,6 +61,7 @@ public:
     HASHKEY_STRI(char * szKey);
     ~HASHKEY_STRI();
     ::HASHKEY_STRI * Constructor(char * szKey);
+    ::HASHKEY_STRI * Constructor();
     int32_t Equals(::HASHKEY_STRI * pOther);
     ::HASHKEY_STRI * Assign(::HASHKEY_STRI * pSource);
 };
@@ -169,6 +170,8 @@ public:
     void Destructor_UnwindThunk_Unref_00603270();
     void Destructor_UnwindThunk_Unref_00604460();
     void Destructor_UnwindThunk_Unref_00604800();
+    static void __fastcall ConstructElement(T* pElement);
+    static void __fastcall CopyConstructElement(T* pElement, T* pSource);
 };
 
 template<class T, class TKey>
@@ -179,6 +182,7 @@ public:
     /* 0x0C */ TSLink<T> m_linktofull;
     /* 0x14 */ TKey m_key;
 
+    TSHashObject<T, TKey>* Constructor();
     void Destructor();
 };
 
@@ -409,6 +413,38 @@ inline TSGrowableArray<T>* TSGrowableArray<T>::Constructor() {
     this->m_count = 0;
     this->m_data = 0;
     this->m_chunk = 0;
+    return this;
+}
+
+// The elements SetCount and ReallocData build in place (`new (pElement) T`,
+// `new (pElement) T(*pSource)`): the placement operator new does not throw, so a null element is
+// skipped. 1.14d's out-of-line copies take the element in ECX and the source in EDX.
+template<class T>
+inline void __fastcall TSGrowableArray<T>::ConstructElement(T* pElement) {
+    if (pElement) {
+      pElement->Constructor();
+    }
+}
+
+template<class T>
+inline void __fastcall TSGrowableArray<T>::CopyConstructElement(T* pElement, T* pSource) {
+    if (pElement) {
+      pElement->CopyConstructor(pSource);
+    }
+}
+
+// The string key's default constructor: no string.
+inline ::HASHKEY_STRI * HASHKEY_STRI::Constructor() {
+    this->szString = 0;
+    return this;
+}
+
+// A hash object starts unlinked from its slot and full lists, with a default key.
+template<class T, class TKey>
+inline TSHashObject<T, TKey>* TSHashObject<T, TKey>::Constructor() {
+    this->m_linktoslot.Constructor();
+    this->m_linktofull.Constructor();
+    this->m_key.Constructor();
     return this;
 }
 

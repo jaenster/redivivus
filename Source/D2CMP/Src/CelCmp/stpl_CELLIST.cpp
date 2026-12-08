@@ -144,11 +144,7 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<
       if (pOldData) {
         uint32_t nCount = nAlloc >= this->m_count ? this->m_count : nAlloc;
         for (uint32_t i = 0; i < nCount; i++) {
-          TSExplicitList<::CELLIST, -572662307>* pNew = &this->m_data[i];
-          if (pNew) {
-            pNew->CopyConstructor(&pOldData[i]);
-          }
-
+          this->CopyConstructElement(&this->m_data[i], &pOldData[i]);
           pOldData[i].Destructor();
         }
 
@@ -318,14 +314,7 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<
         int nRemaining = nCount - nOldCount;
         do {
           TSExplicitList<::CELLIST, -572662307>* pInitSlot = reinterpret_cast<TSExplicitList<::CELLIST, -572662307>*>(reinterpret_cast<char*>(this->m_data) + nByteOffset);
-          if (pInitSlot) {
-            TSLink<::CELLIST>* pTerminator = &pInitSlot->m_terminator;
-            pTerminator->m_prevlink = 0;
-            pTerminator->m_next = 0;
-            pInitSlot->m_terminator.m_prevlink = pTerminator;
-            pInitSlot->m_linkoffset = -0x22222223;
-            pInitSlot->m_terminator.m_next = ~reinterpret_cast<intptr_t>(pTerminator);
-          }
+          this->ConstructElement(pInitSlot);
 
           nByteOffset += sizeof(*this->m_data);
           nRemaining--;
@@ -539,6 +528,11 @@ void __thiscall SetCount_Unreferenced(TSGrowableArray<TSExplicitList<CELLIST, -5
     pThis->SetCount(nCount);
 }
 
+// 00604080 and 00604100 are out-of-line copies with no callers.
+template void __fastcall TSGrowableArray<CELLIST>::ConstructElement(::CELLIST * pElement);
+
+template void __fastcall TSGrowableArray<CELLIST>::CopyConstructElement(::CELLIST * pElement, ::CELLIST * pSource);
+
 // Free a pool node: flush its active CelList, unlink from free list, unlink both entries, then SMemFree
 // @blizzard TSHashTableReuse<CELLIST,HASHKEY_NONE,0>::InternalDelete (STORM.H)
 template<> void __thiscall TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDelete(TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* pThis, ::CELLIST * pNode) {
@@ -560,11 +554,7 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<CELLIST>::Reall
       if (pOldData) {
         uint32_t nCount = nAlloc >= this->m_count ? this->m_count : nAlloc;
         for (uint32_t i = 0; i < nCount; i++) {
-          ::CELLIST* pNew = &this->m_data[i];
-          if (pNew) {
-            pNew->CopyConstructor(&pOldData[i]);
-          }
-
+          this->CopyConstructElement(&this->m_data[i], &pOldData[i]);
           pOldData[i].Destructor();
         }
 

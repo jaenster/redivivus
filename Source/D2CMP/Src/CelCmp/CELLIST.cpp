@@ -32,14 +32,4 @@ void __fastcall Unreferenced_00602bd0(StormLinkedListStrc * pList, int32_t * pnL
     return pThis;
 }
 
-// The null-checked form of CopyConstructor.
-// 00604100 is an out-of-line COMDAT copy with no callers.
-void __fastcall Unreferenced_00604100(::CELLIST * pThis, ::CELLIST * pSource) {
-    if (!pThis) {
-      return;
-    }
-
-    pThis->CopyConstructor(pSource);
-}
-
 } // namespace D2CMP::SRC::CelCmp::CELLIST

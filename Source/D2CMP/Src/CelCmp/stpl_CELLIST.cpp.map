@@ -1382,6 +1382,28 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "ConstructElement",
+      "address": "00604080",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00604080"
+        }
+      ],
+      "namespace": "TSGrowableArray<CELLIST>"
+    },
+    {
+      "name": "CopyConstructElement",
+      "address": "00604100",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00604100"
+        }
+      ],
+      "namespace": "TSGrowableArray<CELLIST>"
     }
   ]
 }

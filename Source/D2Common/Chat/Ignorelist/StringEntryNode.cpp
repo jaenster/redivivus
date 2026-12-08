@@ -9,12 +9,24 @@
 
 namespace D2Common::Chat::Ignorelist::StringEntryNode {
 
+// The node's destructor: a string node owns nothing beyond its hash object, so it is the
+// TSHashObject destructor. 0060ee30 is an out-of-line copy with no callers.
+void __thiscall Destructor(::StringEntryNode * pThis) {
+    pThis->Destructor();
+}
+
 ::StringEntryNode * __thiscall ScalarDeletingDestructor(::StringEntryNode * pThis, uint32_t dwFlags) {
     pThis->Destructor();
     if (dwFlags & 1 && pThis) {
       Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
     }
 
+    return pThis;
+}
+
+// The node's constructor: its hash object's. 0060fe70 is an out-of-line copy with no callers.
+::StringEntryNode * __thiscall Constructor(::StringEntryNode * pThis) {
+    pThis->Constructor();
     return pThis;
 }
 
