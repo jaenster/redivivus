@@ -373,8 +373,7 @@ Source/D2Common/Chat/Ignorelist	HASHKEY_STRI::Constructor	3 insns
 Source/D2Common/Chat/Ignorelist	HASHKEY_STRI::HASHKEY_STRI	12 insns
 Source/D2Common/Chat/Ignorelist	D2_RoundUp	11 insns
 Source/D2Common/Chat/Ignorelist	D2_StormNextLink	12 insns
-Source/D2Common/Chat/Ignorelist	ChatIgnoreListBase::ChatIgnoreListBase	7 insns
-Source/D2Common/Chat/Ignorelist	ChatIgnoreListBase::~ChatIgnoreListBase	2 insns
+Source/D2Common/Chat/Ignorelist	ChatIgnoreList::operator?3	12 insns
 Source/D2Common/Chat/Ignorelist	TSLink<>::Unlink	20 insns
 Source/D2Common/Chat/Ignorelist	TSLink<>::Unlink	20 insns
 Source/D2Common/Chat/Ignorelist	TSLink<>::Constructor	3 insns
@@ -382,7 +381,6 @@ Source/D2Common/Chat/Ignorelist	IgnoreHashTable<>::~IgnoreHashTable<>	1 insns
 Source/D2Common/Chat/Ignorelist	IgnoreHashTable<>::~IgnoreHashTable<>	1 insns
 Source/D2Common/Chat/Ignorelist	UMappingEntryNode::TSGrowableArray<>::ConstructElement	10 insns
 Source/D2Common/Chat/Ignorelist	UStringEntryNode::TSGrowableArray<>::ConstructElement	10 insns
-Source/D2Common/Chat/Ignorelist	IgnoreListImpl::`scalar deleting dtor`	14 insns
 Source/D2Common/Chat/Ignorelist	IgnoreHashTable<>::IgnoreHashTable<>	6 insns
 Source/D2Common/Chat/Ignorelist	IgnoreHashTable<>::IgnoreHashTable<>	6 insns
 Source/D2Common/Collision	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
@@ -1004,8 +1002,8 @@ Source/D2Game/Skills/SkillBar	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Skills/SkillBar	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Game/Skills/SkillBar	D2Common::Skills::TXT_Skills_GetLineInline	10 insns
 Source/D2Game/Skills/SkillBar	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
-Source/D2Game/Skills/SkillDruid	D2Common::DATATBLS::DataTbls::TXT_States_GetLineInline	13 insns
 Source/D2Game/Skills/SkillDruid	D2_StormNextLink	12 insns
+Source/D2Game/Skills/SkillDruid	D2Common::DATATBLS::DataTbls::TXT_States_GetLineInline	13 insns
 Source/D2Game/Skills/SkillDruid	D2Game::SKILLS::SkillDruid::SKILLDRUID_IsValidPetType	9 insns
 Source/D2Game/Skills/SkillDruid	D2Game::SKILLS::SkillDruid::SKILLDRUID_Abs	4 insns
 Source/D2Game/Skills/SkillDruid	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns

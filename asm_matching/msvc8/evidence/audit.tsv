@@ -1760,7 +1760,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00442180	00442346	D2Multi::ChatDlg::OOGUTIL_HandleReplyCommand	Source/D2Multi/Src/ChatDlg	sourcemap	150	160	0	0.484	OUR+10		227	56
 00442350	0044236e	D2Multi::ChatDlg::CHATDLG_OnPressLadderClassicHardcore	Source/D2Multi/Src/ChatDlg	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	30	0
 00442370	004423a9	D2Multi::CHATDLG_DestroyFormsAndOpenChannelDialog	Source/D2Multi/Src/ChatDlg	sourcemap	13	13	0	1.000	MATCH	3 refs unverified	57	0
-004423b0	0044280e	D2Multi::ChatDlg::OOGUTIL_HandleChatCommands	Source/D2Multi/Src/ChatDlg	sourcemap	373	360	0	0.816	OUR-13		912	91
+004423b0	0044280e	D2Multi::ChatDlg::OOGUTIL_HandleChatCommands	Source/D2Multi/Src/ChatDlg	sourcemap	373	361	0	0.853	OUR-12		947	85
 00442810	004428a9	D2Multi::OOGUtilities::CHAT_SendOutOfGameMessage	Source/D2Multi/Src/ChatDlg	sourcemap	41	41	0	1.000	MATCH	10 refs unverified	153	0
 004428b0	004428c2	D2Multi::OOGUtilities::OOGUTIL_OnPressChatWarningOk	Source/D2Multi/Src/ChatDlg	sourcemap	4	4	0	1.000	MATCH		18	0
 004428d0	0044299f	D2Multi::ChatDlg::OOGUTIL_SendChatMessage	Source/D2Multi/Src/ChatDlg	sourcemap	70	70	0	1.000	MATCH	6 refs unverified	207	0
@@ -3520,7 +3520,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0047c100	0047c1e5	D2Client::UI::Chat::CHAT_HandleResignCommand	Source/D2Client/UI/Chat	sourcemap	83	83	0	1.000	MATCH		229	0
 0047c1f0	0047c3ee	D2Client::UI::Chat::CHAT_HandleWhisperCommand	Source/D2Client/UI/Chat	sourcemap	164	164	0	0.988	MATCH	3 refs unverified	500	0
 0047c3f0	0047c418	D2Client::UI::Chat::CHAT_ExtractCommandParameter	Source/D2Client/UI/Chat	sourcemap	18	18	0	1.000	MATCH		40	0
-0047c420	0047ca67	D2Client::UI::Chat::ChatCommandProcessor	Source/D2Client/UI/Chat	sourcemap	455	454	0	0.906	OUR-1		1571	20
+0047c420	0047ca67	D2Client::UI::Chat::ChatCommandProcessor	Source/D2Client/UI/Chat	sourcemap	455	455	0	1.000	MATCH	8 refs unverified	1607	0
 0047ca70	0047cc8c	D2Client::UI::Chat::INPUT_HandleChatCharInput	Source/D2Client/UI/Chat	sourcemap	152	152	0	1.000	MATCH	18 refs unverified	540	0
 0047cc90	0047cd00	D2Client::UI::EscMenu::UI_SLIDER_GetValueFromPosition	Source/D2Client/UI/EscMenu	sourcemap	39	39	0	1.000	MATCH	3 refs unverified	112	0
 0047cd00	0047cd7c	D2Client::UI::EscMenu::UI_SLIDER_GetPositionFromValue	Source/D2Client/UI/EscMenu	sourcemap	41	41	0	1.000	MATCH	4 refs unverified	124	0
@@ -5680,7 +5680,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004e84f0	004e85b7	D2Client::UI::SkillDesc::SKILLDESC_FormatSkillCalcValue	Source/D2Client/UI/SkillDesc	sourcemap	63	63	0	1.000	MATCH		199	0
 004e85c0	004e86e2	D2Client::UI::SkillDesc::SKILLDESC_DescLine1_SkillParams	Source/D2Client/UI/SkillDesc	sourcemap	113	114	0	0.643	OUR+1		176	45
 004e86f0	004e8993	D2Client::UI::SkillDesc::SKILLDESC_CalcWeaponDamageRange	Source/D2Client/UI/SkillDesc	sourcemap	262	261	0	0.876	OUR-1		619	45
-004e89a0	004e8d88	D2Client::UI::SkillDesc::SKILLDESC_CalcElemDamageRange	Source/D2Client/UI/SkillDesc	sourcemap	369	369	0	0.997	MATCH	4 refs unverified	1000	0
+004e89a0	004e8d88	D2Client::UI::SkillDesc::SKILLDESC_CalcElemDamageRange	Source/D2Client/UI/SkillDesc	sourcemap	369	369	4	0.995	INSN_MATCH	4 refs unverified	997	0
 004e8d90	004e8eb8	D2Client::UI::SkillDesc::AdjustDamageByType	Source/D2Client/UI/SkillDesc	sourcemap	103	103	0	1.000	MATCH		258	0
 004e8ec0	004e8fdf	D2Client::UI::SkillDesc::SKILLDESC_CalcAttackRateBonus	Source/D2Client/UI/SkillDesc	sourcemap	107	107	0	1.000	MATCH	1 refs unverified	287	0
 004e8fe0	004e9000	D2Client::UI::SkillDesc::SKILLDESC_CalcAttackRateForWeapon	Source/D2Client/UI/SkillDesc	sourcemap	16	16	0	1.000	MATCH		32	0
@@ -11770,14 +11770,14 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0060dcf0	0060dcf3	D2Common::Seed::GetSeed_nSeedLow_Unref_0060dcf0	Source/D2Common/Seed	sourcemap	2	2	0	1.000	MATCH		3	0
 0060dd00	0060dd18	HASHKEY_STRI::Constructor	Source/D2Common/stpl_HASHKEY_STRI	sourcemap	12	12	0	1.000	MATCH		24	0
 0060dd20	0060dd41	HASHKEY_STRI::Equals	Source/D2Common/stpl_HASHKEY_STRI	sourcemap	14	14	0	1.000	MATCH		33	0
-0060dd50	0060dd57	D2Common::Chat::Ignorelist::ChatIgnoreList::Destructor	Source/D2Common/Chat/Ignorelist/ChatIgnoreList	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
-0060dd60	0060dd88	D2Common::Chat::Ignorelist::ChatIgnoreList::ScalarDeletingDestructor	Source/D2Common/Chat/Ignorelist/ChatIgnoreList	sourcemap	16	16	0	1.000	MATCH	1 refs unverified	40	0
+0060dd50	0060dd57	ChatIgnoreList::~ChatIgnoreList	Source/D2Common/Chat/Ignorelist	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
+0060dd60	0060dd88	ChatIgnoreList::`scalar deleting dtor`	Source/D2Common/Chat/Ignorelist	sourcemap	16	16	0	1.000	MATCH	1 refs unverified	40	0
 0060dd90	0060dda9	HASHKEY_STRI::~HASHKEY_STRI	Source/D2Common/Chat/Ignorelist	exact	9	9	0	1.000	MATCH		25	0
 0060ddb0	0060ddce	D2Common::Chat::Ignorelist::IGNORELIST_Shutdown	Source/D2Common/Chat/Ignorelist	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	30	0
-0060ddd0	0060ddd9	D2Common::Chat::Ignorelist::ChatIgnoreList::Constructor	Source/D2Common/Chat/Ignorelist/ChatIgnoreList	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	9	0
+0060ddd0	0060ddd9	ChatIgnoreList::ChatIgnoreList	Source/D2Common/Chat/Ignorelist	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	9	0
 0060dde0	0060ddeb	D2Common::Chat::Ignorelist::IgnoreList::CloseAppendFile	Source/D2Common/Chat/Ignorelist	sourcemap	5	5	0	1.000	MATCH		11	0
-0060ddf0	0060ddf7	D2Common::Chat::Ignorelist::IgnoreList::GetPersistentSetting	Source/D2Common/Chat/Ignorelist/IgnoreList	sourcemap	2	2	0	1.000	MATCH		7	0
-0060de00	0060de22	D2Common::Chat::Ignorelist::IgnoreList::SavePersistentSetting	Source/D2Common/Chat/Ignorelist/IgnoreList	sourcemap	11	11	0	1.000	MATCH		34	0
+0060ddf0	0060ddf7	IgnoreList::GetPersistentSetting	Source/D2Common/Chat/Ignorelist/IgnoreList	sourcemap	2	2	0	1.000	MATCH		7	0
+0060de00	0060de22	IgnoreList::SavePersistentSetting	Source/D2Common/Chat/Ignorelist/IgnoreList	sourcemap	11	11	0	1.000	MATCH		34	0
 0060de30	0060de9b	D2Common::Chat::Ignorelist::IGNORELIST_ExtractPrefix	Source/D2Common/Chat/Ignorelist	sourcemap	47	47	0	1.000	MATCH		107	0
 0060dea0	0060df01	D2Common::Chat::Ignorelist::IGNORELIST_ExtractSuffix	Source/D2Common/Chat/Ignorelist	sourcemap	44	44	0	1.000	MATCH		97	0
 0060df10	0060dfea	D2Common::Chat::Ignorelist::IgnoreList::AppendLineToFile	Source/D2Common/Chat/Ignorelist/IgnoreList	sourcemap	75	75	0	1.000	MATCH	1 refs unverified	218	0
@@ -11877,23 +11877,23 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0060f360	0060f382	TSExplicitList<>::Unreferenced_0060f360	Source/D2Common/Chat/Ignorelist	sourcemap	10	10	0	1.000	MATCH		34	0
 0060f390	0060f4d5	UStringEntryNode::TSGrowableArray<>::ReallocData	Source/D2Common/Chat/Ignorelist	sourcemap	118	118	0	0.975	MATCH	3 refs unverified	325	0
 0060f4e0	0060f500	UMappingEntryNode::TSGrowableArray<>::CopyConstructElement	Source/D2Common/Chat/Ignorelist	sourcemap	11	11	0	1.000	MATCH		32	0
-0060f500	0060f50b	D2Common::Chat::Ignorelist::IgnoreList::ClearAccountMappings	Source/D2Common/Chat/Ignorelist	sourcemap	4	4	0	1.000	MATCH		11	0
+0060f500	0060f50b	IgnoreList::ClearAccountMappings	Source/D2Common/Chat/Ignorelist	sourcemap	4	4	0	1.000	MATCH		11	0
 0060f510	0060f590	TSHashTable<>::Ptr	Source/D2Common/Chat/Ignorelist	votes	48	48	0	1.000	MATCH	1 refs unverified	128	0
 0060f590	0060f607	TSHashTable<>::Ptr	Source/D2Common/Chat/Ignorelist	calls	54	51	0	0.857	OUR-3		95	15
 0060f610	0060f690	UStringEntryNode::TSGrowableArray<>::Destructor	Source/D2Common/Chat/Ignorelist	sourcemap	53	53	0	0.981	MATCH	1 refs unverified	128	0
 0060f690	0060f6cc	Destructor_UnreferencedCopy	Source/D2Common/Chat/Ignorelist	exact	23	23	0	1.000	MATCH		60	0
 0060f6d0	0060f716	UStringEntryNode::TSGrowableArray<>::Reserve	Source/D2Common/Chat/Ignorelist	sourcemap	33	33	0	1.000	MATCH		70	0
 0060f720	0060f865	UMappingEntryNode::TSGrowableArray<>::ReallocData	Source/D2Common/Chat/Ignorelist	sourcemap	118	118	0	0.975	MATCH	3 refs unverified	325	0
-0060f870	0060f8a3	D2Common::Chat::Ignorelist::IgnoreList::GetMappedValue	Source/D2Common/Chat/Ignorelist	sourcemap	21	21	0	1.000	MATCH		51	0
+0060f870	0060f8a3	IgnoreList::GetMappedValue	Source/D2Common/Chat/Ignorelist	sourcemap	21	21	0	1.000	MATCH		51	0
 0060f8b0	0060f930	TSHashTable<>::Ptr	Source/D2Common/Chat/Ignorelist	votes	48	48	0	1.000	MATCH	1 refs unverified	128	0
 0060f930	0060f935	thunk_Destructor	Source/D2Common/Chat/Ignorelist	exact	1	1	0	1.000	MATCH		5	0
 0060f940	0060f950	UStringEntryNode::TSGrowableArray<>::Constructor	Source/D2Common/Chat/Ignorelist	sourcemap	7	7	0	1.000	MATCH		16	0
 0060f950	0060f9d0	UMappingEntryNode::TSGrowableArray<>::Destructor	Source/D2Common/Chat/Ignorelist	sourcemap	53	53	0	0.981	MATCH	1 refs unverified	128	0
 0060f9d0	0060fac7	UStringEntryNode::TSGrowableArray<>::SetCount	Source/D2Common/Chat/Ignorelist	sourcemap	101	101	0	1.000	MATCH		247	0
 0060fad0	0060fb16	UMappingEntryNode::TSGrowableArray<>::Reserve	Source/D2Common/Chat/Ignorelist	sourcemap	33	33	0	1.000	MATCH		70	0
-0060fb20	0060fbdf	D2Common::Chat::Ignorelist::IgnoreList::RemoveByPattern	Source/D2Common/Chat/Ignorelist	sourcemap	64	64	0	1.000	MATCH	1 refs unverified	191	0
-0060fbe0	0060fc3a	D2Common::Chat::Ignorelist::IgnoreList::RemoveByAccountName	Source/D2Common/Chat/Ignorelist	sourcemap	44	44	0	1.000	MATCH		90	0
-0060fc40	0060fd4a	D2Common::Chat::Ignorelist::IgnoreList::CheckAccountNameIgnored	Source/D2Common/Chat/Ignorelist	sourcemap	95	95	0	1.000	MATCH	1 refs unverified	266	0
+0060fb20	0060fbdf	IgnoreList::RemoveByPattern	Source/D2Common/Chat/Ignorelist	sourcemap	64	64	0	1.000	MATCH	1 refs unverified	191	0
+0060fbe0	0060fc3a	IgnoreList::RemoveByAccountName	Source/D2Common/Chat/Ignorelist	sourcemap	44	44	0	1.000	MATCH		90	0
+0060fc40	0060fd4a	IgnoreList::CheckAccountNameIgnored	Source/D2Common/Chat/Ignorelist	sourcemap	95	95	0	1.000	MATCH	1 refs unverified	266	0
 0060fd50	0060fd8b	D2Common::Chat::Ignorelist::IgnoreList::CheckCharNameIgnored	Source/D2Common/Chat/Ignorelist	sourcemap	30	30	0	1.000	MATCH		59	0
 0060fd90	0060fe22	TSHashTable<>::Destructor	Source/D2Common/Chat/Ignorelist	sourcemap	49	50	0	0.364	OUR+1		54	23
 0060fe50	0060fe64	TSHashObject<>::Constructor	Source/D2Common/Chat/Ignorelist	sourcemap	8	8	0	1.000	MATCH		20	0
@@ -11910,7 +11910,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006100a0	006100b0	UMappingEntryNode::TSGrowableArray<>::Constructor	Source/D2Common/Chat/Ignorelist	sourcemap	7	7	0	1.000	MATCH		16	0
 006100b0	006101a7	UMappingEntryNode::TSGrowableArray<>::SetCount	Source/D2Common/Chat/Ignorelist	sourcemap	101	101	0	1.000	MATCH		247	0
 006101b0	00610373	TSHashTable<>::GrowListArray	Source/D2Common/Chat/Ignorelist	sourcemap	162	164	0	0.356	OUR+2		170	180
-00610380	0061049f	D2Common::Chat::Ignorelist::IgnoreList::CheckIgnored	Source/D2Common/Chat/Ignorelist	sourcemap	89	89	0	1.000	MATCH	1 refs unverified	287	0
+00610380	0061049f	IgnoreList::CheckIgnored	Source/D2Common/Chat/Ignorelist	sourcemap	89	89	0	1.000	MATCH	1 refs unverified	287	0
 006104a0	0061054b	TSHashTable<>::Constructor	Source/D2Common/Chat/Ignorelist	sourcemap	62	62	0	1.000	MATCH	1 refs unverified	171	0
 00610550	006105e2	TSHashTable<>::Destructor	Source/D2Common/Chat/Ignorelist	sourcemap	49	50	0	0.364	OUR+1		54	23
 006105f0	00610604	TSHashObject<>::Constructor	Source/D2Common/Chat/Ignorelist	sourcemap	8	8	0	1.000	MATCH		20	0
@@ -11925,19 +11925,19 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00610830	00610839	SetCount_Unreferenced	Source/D2Common/Chat/Ignorelist	exact	4	4	0	1.000	MATCH		9	0
 00610840	006108d0	TSHashTable<>::MonitorFullness	Source/D2Common/Chat/Ignorelist	sourcemap	54	49	0	0.738	OUR-5		107	14
 006108d0	00610a93	TSHashTable<>::GrowListArray	Source/D2Common/Chat/Ignorelist	sourcemap	162	164	0	0.356	OUR+2		170	180
-00610aa0	00610b2a	IgnoreListImpl::~IgnoreListImpl	Source/D2Common/Chat/Ignorelist	sourcemap	46	46	25	0.978	INSN_COUNT_MATCH	2 refs differ; 2 refs unverified	132	0
+00610aa0	00610b2a	IgnoreList::~IgnoreList	Source/D2Common/Chat/Ignorelist	sourcemap	46	46	0	1.000	MATCH	3 refs unverified	138	0
 00610b30	00610bdb	TSHashTable<>::Constructor	Source/D2Common/Chat/Ignorelist	sourcemap	62	62	0	1.000	MATCH	1 refs unverified	171	0
 00610be0	00610c9f	TSHashTable<>::New	Source/D2Common/Chat/Ignorelist	votes	78	78	0	1.000	MATCH		191	0
 00610ca0	00610d30	TSHashTable<>::MonitorFullness	Source/D2Common/Chat/Ignorelist	sourcemap	54	49	0	0.738	OUR-5		107	14
-00610d30	00610d5b	D2Common::Chat::Ignorelist::IgnoreList::ScalarDeletingDestructor	Source/D2Common/Chat/Ignorelist	sourcemap	18	18	0	1.000	MATCH		43	0
+00610d30	00610d5b	IgnoreList::`scalar deleting dtor`	Source/D2Common/Chat/Ignorelist	sourcemap	18	18	0	1.000	MATCH		43	0
 00610d60	00610de8	TSHashTable<>::New	Source/D2Common/Chat/Ignorelist	votes	52	52	0	1.000	MATCH	1 refs unverified	136	0
 00610df0	00610eaf	TSHashTable<>::New	Source/D2Common/Chat/Ignorelist	votes	78	78	0	1.000	MATCH		191	0
-00610eb0	00610f82	D2Common::Chat::Ignorelist::IgnoreList::AddByPattern	Source/D2Common/Chat/Ignorelist	sourcemap	69	69	0	1.000	MATCH	1 refs unverified	210	0
-00610f90	0061104a	D2Common::Chat::Ignorelist::IgnoreList::AddByAccountName	Source/D2Common/Chat/Ignorelist	sourcemap	68	68	0	1.000	MATCH	1 refs unverified	186	0
+00610eb0	00610f82	IgnoreList::AddByPattern	Source/D2Common/Chat/Ignorelist	sourcemap	69	69	0	1.000	MATCH	1 refs unverified	210	0
+00610f90	0061104a	IgnoreList::AddByAccountName	Source/D2Common/Chat/Ignorelist	sourcemap	68	68	0	1.000	MATCH	1 refs unverified	186	0
 00611050	00611168	D2Common::Chat::Ignorelist::IgnoreList::LoadFromFile	Source/D2Common/Chat/Ignorelist	sourcemap	87	87	0	1.000	MATCH	1 refs unverified	280	0
 00611170	006111f8	TSHashTable<>::New	Source/D2Common/Chat/Ignorelist	exact	52	52	0	1.000	MATCH	1 refs unverified	136	0
-00611200	00611320	IgnoreListImpl::IgnoreListImpl	Source/D2Common/Chat/Ignorelist	sourcemap	75	75	20	0.987	INSN_COUNT_MATCH	2 refs differ; 1 refs unverified	282	0
-00611320	006114d3	D2Common::Chat::Ignorelist::AddAccountMapping	Source/D2Common/Chat/Ignorelist	sourcemap	135	135	0	1.000	MATCH	1 refs unverified	435	0
+00611200	00611320	IgnoreList::IgnoreList	Source/D2Common/Chat/Ignorelist	sourcemap	75	75	0	1.000	MATCH	2 refs unverified	288	0
+00611320	006114d3	IgnoreList::AddAccountMapping	Source/D2Common/Chat/Ignorelist	sourcemap	135	135	0	1.000	MATCH	1 refs unverified	435	0
 006114e0	0061155a	D2Common::Chat::Ignorelist::MISC_InitIgnorelist	Source/D2Common/Chat/Ignorelist	sourcemap	39	39	0	1.000	MATCH	3 refs unverified	122	0
 00611560	006115e2	D2Common::Chat::Ignorelist::MISC_GetIgnorelist	Source/D2Common/Chat/Ignorelist	sourcemap	42	42	0	1.000	MATCH	4 refs unverified	130	0
 006115f0	006115f1	D2Common::Chat::Ignorelist::IGNORELIST_Initialize	Source/D2Common/Chat/Ignorelist	sourcemap	1	1	0	1.000	MATCH		1	0
@@ -12191,7 +12191,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0061fbf0	0061fc0e	D2Common::DATATBLS::LvlTbls::LVLTBLS_FreeLvlTypeTileLibraries	Source/D2Common/DataTbls/LvlTbls	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	30	0
 0061fc10	0061fc7d	D2Common::DATATBLS::LvlTbls::LVLTBLS_GetAutomapLevelId	Source/D2Common/DataTbls/LvlTbls	sourcemap	42	42	0	0.929	MATCH	3 refs unverified	109	0
 0061fc80	0061fced	D2Common::DATATBLS::LvlTbls::LVLTBLS_GetAutomapTileId	Source/D2Common/DataTbls/LvlTbls	sourcemap	42	42	0	0.929	MATCH	3 refs unverified	109	0
-0061fcf0	0061fff0	D2Common::DATATBLS::LvlTbls::TXT_AllocTxt_automap	Source/D2Common/DataTbls/LvlTbls	sourcemap	196	196	4	0.974	INSN_MATCH	9 refs unverified	750	12
+0061fcf0	0061fff0	D2Common::DATATBLS::LvlTbls::TXT_AllocTxt_automap	Source/D2Common/DataTbls/LvlTbls	sourcemap	196	196	0	0.995	MATCH	9 refs unverified	762	0
 0061fff0	006200ca	D2Common::DATATBLS::LvlTbls::GetRandomCellNo	Source/D2Common/DataTbls/LvlTbls	sourcemap	81	81	0	0.988	MATCH	6 refs unverified	218	0
 006200d0	006200f8	D2Common::DATATBLS::LvlTbls::FreeAutoMapLvlTbls	Source/D2Common/DataTbls/LvlTbls	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	40	0
 00620100	0062014c	D2Common::Units::GetDirection	Source/D2Common/Units/Units	sourcemap	27	27	0	0.963	MATCH	1 refs unverified	76	0
@@ -12674,7 +12674,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00633640	0063367d	D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine	Source/D2Common/DataTbls/ItemTbls	sourcemap	21	21	0	1.000	MATCH	2 refs unverified	61	0
 00633680	00633699	D2Common::DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId	Source/D2Common/DataTbls/ItemTbls	sourcemap	10	10	0	1.000	MATCH	1 refs unverified	25	0
 006336a0	0063372a	D2Common::DATATBLS::ItemTbls::ITEMTBLS_ParseSkillMonTypeOrStateId	Source/D2Common/DataTbls/ItemTbls	sourcemap	63	63	0	1.000	MATCH	4 refs unverified	138	0
-00633730	00633e96	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_MagicAffixes	Source/D2Common/DataTbls/ItemTbls	sourcemap	326	326	0	1.000	MATCH	18 refs unverified	1887	0
+00633730	00633e96	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_MagicAffixes	Source/D2Common/DataTbls/ItemTbls	sourcemap	326	326	2	0.994	INSN_MATCH	18 refs unverified	1881	6
 00633ea0	00633ec8	D2Common::DATATBLS::ItemTbls::ITEMTBLS_FreeMagicAffixes	Source/D2Common/DataTbls/ItemTbls	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	40	0
 00633ed0	00633ed6	D2Common::DATATBLS::ItemTbls::TXT_MagicAffixes_GetTableInfo	Source/D2Common/DataTbls/ItemTbls	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00633ee0	00633f32	D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine	Source/D2Common/DataTbls/ItemTbls	sourcemap	26	26	0	0.962	MATCH	3 refs unverified	82	0
@@ -12684,7 +12684,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00634260	006342ac	D2Common::DATATBLS::ItemTbls::TXT_RareAffixes_GetLine	Source/D2Common/DataTbls/ItemTbls	sourcemap	25	25	0	0.960	MATCH	3 refs unverified	76	0
 006342b0	00634d8e	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_uniqueitems	Source/D2Common/DataTbls/ItemTbls	sourcemap	422	422	0	0.998	MATCH	11 refs unverified	2782	0
 00634d90	00634db2	D2Common::DATATBLS::ItemTbls::ITEMTBLS_FreeUniqueItems	Source/D2Common/DataTbls/ItemTbls	sourcemap	8	8	0	1.000	MATCH	3 refs unverified	34	0
-00634dc0	00636726	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_setitems	Source/D2Common/DataTbls/ItemTbls	sourcemap	923	923	112	0.878	INSN_MATCH	4 refs differ; 19 refs unverified	5851	651
+00634dc0	00636726	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_setitems	Source/D2Common/DataTbls/ItemTbls	sourcemap	923	923	97	0.896	INSN_MATCH	4 refs differ; 19 refs unverified	5949	548
 00636730	0063676b	D2Common::DATATBLS::ItemTbls::ITEMTBLS_FreeSetsAndSetItems	Source/D2Common/DataTbls/ItemTbls	sourcemap	16	16	0	1.000	MATCH	6 refs unverified	59	0
 00636770	00636aff	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_qualityitems	Source/D2Common/DataTbls/ItemTbls	sourcemap	167	167	0	1.000	MATCH	9 refs unverified	911	0
 00636b00	00636b0c	D2Common::DATATBLS::ItemTbls::DATATBLS_UnloadQualityItemsTxt	Source/D2Common/DataTbls/ItemTbls	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	12	0
@@ -13469,7 +13469,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00656f90	00656fbe	D2Common::DATATBLS::MonsterTbls::TxtGetMonSoundsLine	Source/D2Common/DataTbls/MonsterTbls	sourcemap	17	17	0	1.000	MATCH	2 refs unverified	46	0
 00656fc0	0065700b	D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_GetMonSoundsTxtRecord	Source/D2Common/DataTbls/MonsterTbls	sourcemap	24	24	0	1.000	MATCH	4 refs unverified	75	0
 00657010	0065719c	D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_ParseMonStats2ComponentVariants	Source/D2Common/DataTbls/MonsterTbls	sourcemap	139	139	0	1.000	MATCH	1 refs unverified	394	0
-006571a0	00658433	D2Common::DATATBLS::MonsterTbls::TXT_AllocTxt_monstats2	Source/D2Common/DataTbls/MonsterTbls	sourcemap	669	669	6	0.991	INSN_MATCH	6 refs unverified	4727	28
+006571a0	00658433	D2Common::DATATBLS::MonsterTbls::TXT_AllocTxt_monstats2	Source/D2Common/DataTbls/MonsterTbls	sourcemap	669	669	0	1.000	MATCH	6 refs unverified	4755	0
 00658440	0065845b	D2Common::DATATBLS::MonsterTbls::Unreferenced_00658440	Source/D2Common/DataTbls/MonsterTbls	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	27	0
 00658460	00658520	D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_CheckNestedMonsterTypes	Source/D2Common/DataTbls/MonsterTbls	sourcemap	70	70	0	1.000	MATCH	2 refs unverified	192	0
 00658520	006586cf	D2Common::DATATBLS::MonsterTbls::TXT_AllocTxt_montype	Source/D2Common/DataTbls/MonsterTbls	sourcemap	118	118	0	0.992	MATCH	13 refs unverified	428	0
@@ -13664,7 +13664,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00661880	00661992	D2Common::DATATBLS::MissileTbls::MISSILETBLS_ValidateCalcCode	Source/D2Common/DataTbls/MissileTbls	sourcemap	104	104	0	1.000	MATCH	5 refs unverified	274	0
 006619a0	00661a2e	D2Common::DATATBLS::MissileTbls::MissileCalcLinker	Source/D2Common/DataTbls/MissileTbls	sourcemap	49	49	0	1.000	MATCH	4 refs unverified	142	0
 00661a30	00661b20	D2Common::DATATBLS::MissileTbls::MISSILETBLS_ValidateAndClampField	Source/D2Common/DataTbls/MissileTbls	sourcemap	72	72	0	1.000	MATCH	1 refs unverified	200	0
-00661b20	00663205	D2Common::DATATBLS::MissileTbls::TXT_AllocTxt_missiles	Source/D2Common/DataTbls/MissileTbls	sourcemap	821	822	0	0.981	OUR+1		5799	42
+00661b20	00663205	D2Common::DATATBLS::MissileTbls::TXT_AllocTxt_missiles	Source/D2Common/DataTbls/MissileTbls	sourcemap	821	822	0	0.975	OUR+1		5762	79
 00663210	00663267	D2Common::DATATBLS::MissileTbls::MISSILETBLS_FreeTxt	Source/D2Common/DataTbls/MissileTbls	sourcemap	26	26	0	1.000	MATCH	7 refs unverified	87	0
 00663270	006632b9	D2Common::DATATBLS::MissileTbls::MISSILETBLS_CalculateVelocity	Source/D2Common/DataTbls/MissileTbls	sourcemap	24	24	0	1.000	MATCH	2 refs unverified	73	0
 006632c0	00663303	D2Common::Merc::MERC_GetWeaponAnimIndex	Source/D2Common/Merc	sourcemap	27	27	0	1.000	MATCH	2 refs unverified	64	0
@@ -15505,24 +15505,24 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006ca2e8	006ca303	_ehhandler$?Ptr@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@PAD@Z	Source/D2Common/Chat/Ignorelist	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
 006ca326	006ca341	D2Common::Chat::__GSHandlerCheck_EH_6ca326	Source/D2Common/Chat/Chat	sourcemap	7	2	0	0.000	OUR-5		0	4
 006ca366	006ca381	D2Common::Chat::__GSHandlerCheck_EH_6ca366	Source/D2Common/Chat/Chat	sourcemap	7	2	0	0.000	OUR-5		0	4
-006ca390	006ca398	_unwindfunclet$??1IgnoreListImpl@@QAE@XZ$0	Source/D2Common/Chat/Ignorelist	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	8	0
-006ca398	006ca3a3	_unwindfunclet$??1IgnoreListImpl@@QAE@XZ$1	Source/D2Common/Chat/Ignorelist	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
-006ca3a3	006ca3ae	_unwindfunclet$??1IgnoreListImpl@@QAE@XZ$2	Source/D2Common/Chat/Ignorelist	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
-006ca3ae	006ca3b9	_unwindfunclet$??1IgnoreListImpl@@QAE@XZ$3	Source/D2Common/Chat/Ignorelist	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
-006ca3b9	006ca3d4	_ehhandler$??1IgnoreListImpl@@QAE@XZ	Source/D2Common/Chat/Ignorelist	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
+006ca390	006ca398	_unwindfunclet$??1IgnoreList@@UAE@XZ$0	Source/D2Common/Chat/Ignorelist	sourcemap	2	2	0	1.000	MATCH		8	0
+006ca398	006ca3a3	_unwindfunclet$??1IgnoreList@@UAE@XZ$1	Source/D2Common/Chat/Ignorelist	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
+006ca3a3	006ca3ae	_unwindfunclet$??1IgnoreList@@UAE@XZ$2	Source/D2Common/Chat/Ignorelist	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
+006ca3ae	006ca3b9	_unwindfunclet$??1IgnoreList@@UAE@XZ$3	Source/D2Common/Chat/Ignorelist	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
+006ca3b9	006ca3d4	_ehhandler$??1IgnoreList@@UAE@XZ	Source/D2Common/Chat/Ignorelist	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
 006ca3e0	006ca3e8	_unwindfunclet$?New@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@PADII@Z$0	Source/D2Common/Chat/Ignorelist	sourcemap	2	2	0	1.000	MATCH		8	0
 006ca3e8	006ca403	_ehhandler$?New@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@PADII@Z	Source/D2Common/Chat/Ignorelist	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
 006ca410	006ca418	_unwindfunclet$?New@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@PADII@Z$0	Source/D2Common/Chat/Ignorelist	sourcemap	2	2	0	1.000	MATCH		8	0
 006ca418	006ca433	_ehhandler$?New@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@PADII@Z	Source/D2Common/Chat/Ignorelist	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
-006ca440	006ca44b	_unwindfunclet$??0IgnoreListImpl@@QAE@XZ$0	Source/D2Common/Chat/Ignorelist	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
-006ca44b	006ca459	_unwindfunclet$??0IgnoreListImpl@@QAE@XZ$1	Source/D2Common/Chat/Ignorelist	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	14	0
-006ca459	006ca467	_unwindfunclet$??0IgnoreListImpl@@QAE@XZ$2	Source/D2Common/Chat/Ignorelist	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	14	0
-006ca467	006ca475	_unwindfunclet$??0IgnoreListImpl@@QAE@XZ$3	Source/D2Common/Chat/Ignorelist	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	14	0
-006ca475	006ca49d	_ehhandler$??0IgnoreListImpl@@QAE@XZ	Source/D2Common/Chat/Ignorelist	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	40	0
+006ca440	006ca44b	_unwindfunclet$??0IgnoreList@@QAE@XZ$0	Source/D2Common/Chat/Ignorelist	sourcemap	2	2	0	1.000	MATCH		11	0
+006ca44b	006ca459	_unwindfunclet$??0IgnoreList@@QAE@XZ$1	Source/D2Common/Chat/Ignorelist	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	14	0
+006ca459	006ca467	_unwindfunclet$??0IgnoreList@@QAE@XZ$2	Source/D2Common/Chat/Ignorelist	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	14	0
+006ca467	006ca475	_unwindfunclet$??0IgnoreList@@QAE@XZ$3	Source/D2Common/Chat/Ignorelist	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	14	0
+006ca475	006ca49d	_ehhandler$??0IgnoreList@@QAE@XZ	Source/D2Common/Chat/Ignorelist	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	40	0
 006ca4a0	006ca4b1	_unwindfunclet$?MISC_InitIgnorelist@Ignorelist@Chat@D2Common@@YGXXZ$0	Source/D2Common/Chat/Ignorelist	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	17	0
 006ca4b1	006ca4cc	_ehhandler$?MISC_InitIgnorelist@Ignorelist@Chat@D2Common@@YGXXZ	Source/D2Common/Chat/Ignorelist	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
-006ca4d0	006ca4e1	_unwindfunclet$?MISC_GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAUIgnoreList@@XZ$0	Source/D2Common/Chat/Ignorelist	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	17	0
-006ca4e1	006ca4fc	_ehhandler$?MISC_GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAUIgnoreList@@XZ	Source/D2Common/Chat/Ignorelist	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
+006ca4d0	006ca4e1	_unwindfunclet$?MISC_GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAVIgnoreList@@XZ$0	Source/D2Common/Chat/Ignorelist	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	17	0
+006ca4e1	006ca4fc	_ehhandler$?MISC_GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAVIgnoreList@@XZ	Source/D2Common/Chat/Ignorelist	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
 006ca520	006ca52a	_ehhandler$?Direct3DCallBack@Renderer@D2Direct3D@@YGHPAU_GUID@@PAD1PAX@Z	Source/D2Direct3D/Renderer/Direct3D	sourcemap	2	2	0	1.000	MATCH	2 refs unverified	10	0
 006ca530	006ca53a	_ehhandler$?BootDirect3d@Renderer@D2Direct3D@@YGHPAUHINSTANCE__@@@Z	Source/D2Direct3D/Renderer/Direct3D	sourcemap	2	2	0	1.000	MATCH	2 refs unverified	10	0
 006ca540	006ca548	_unwindfunclet$?CloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z$0	Source/Fog/Src/QServer/QServer	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	8	0

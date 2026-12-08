@@ -2,38 +2,38 @@
 <title>Bytes of the original game code by kind of match</title>
 <rect width="800" height="280" rx="6" fill="#ffffff"/>
 <text x="24" y="30" font-size="15" font-weight="600" fill="#1f2328">Original game code, C runtime, prebuilt PKWARE library and compiler EH stubs left out: 2,612,819 bytes</text>
-<rect x="24.00" y="52" width="670.46" height="30" fill="#1f6feb"/>
-<text x="359.23" y="71" font-size="12" text-anchor="middle" fill="#ffffff">89.2%</text>
-<rect x="694.46" y="52" width="58.65" height="30" fill="#79b8ff"/>
-<text x="723.79" y="71" font-size="12" text-anchor="middle" fill="#000000">7.8%</text>
-<rect x="753.11" y="52" width="10.94" height="30" fill="#e3b341"/>
-<rect x="764.05" y="52" width="10.28" height="30" fill="#d1d5da"/>
+<rect x="24.00" y="52" width="671.81" height="30" fill="#1f6feb"/>
+<text x="359.90" y="71" font-size="12" text-anchor="middle" fill="#ffffff">89.3%</text>
+<rect x="695.81" y="52" width="57.36" height="30" fill="#79b8ff"/>
+<text x="724.48" y="71" font-size="12" text-anchor="middle" fill="#000000">7.6%</text>
+<rect x="753.16" y="52" width="10.91" height="30" fill="#e3b341"/>
+<rect x="764.07" y="52" width="10.26" height="30" fill="#d1d5da"/>
 <rect x="774.33" y="52" width="1.45" height="30" fill="#eceff3"/>
 <rect x="775.78" y="52" width="0.22" height="30" fill="#9aa4ae"/>
 <rect x="24" y="52" width="752" height="30" fill="none" stroke="#d1d9e0"/>
 <rect x="24" y="101" width="14" height="14" rx="2" fill="#1f6feb" stroke="#d1d9e0"/>
 <text x="46" y="112" font-size="13" fill="#1f2328">Whole function identical</text>
-<text x="334" y="112" font-size="13" text-anchor="end" fill="#1f2328">2,329,522</text>
-<text x="398" y="112" font-size="13" text-anchor="end" fill="#1f2328">89.16%</text>
+<text x="334" y="112" font-size="13" text-anchor="end" fill="#1f2328">2,334,184</text>
+<text x="398" y="112" font-size="13" text-anchor="end" fill="#1f2328">89.34%</text>
 <text x="416" y="112" font-size="12" fill="#59636e">functions that compile to the original bytes (MATCH)</text>
 <rect x="24" y="127" width="14" height="14" rx="2" fill="#79b8ff" stroke="#d1d9e0"/>
 <text x="46" y="138" font-size="13" fill="#1f2328">Matching instructions</text>
-<text x="334" y="138" font-size="13" text-anchor="end" fill="#1f2328">203,774</text>
-<text x="398" y="138" font-size="13" text-anchor="end" fill="#1f2328">7.80%</text>
+<text x="334" y="138" font-size="13" text-anchor="end" fill="#1f2328">199,286</text>
+<text x="398" y="138" font-size="13" text-anchor="end" fill="#1f2328">7.63%</text>
 <text x="416" y="138" font-size="12" fill="#59636e">already right, but the function still differs elsewhere</text>
 <rect x="24" y="153" width="14" height="14" rx="2" fill="#e3b341" stroke="#d1d9e0"/>
 <text x="46" y="164" font-size="13" fill="#1f2328">Same instruction, other operands</text>
-<text x="334" y="164" font-size="13" text-anchor="end" fill="#1f2328">38,020</text>
-<text x="398" y="164" font-size="13" text-anchor="end" fill="#1f2328">1.46%</text>
+<text x="334" y="164" font-size="13" text-anchor="end" fill="#1f2328">37,894</text>
+<text x="398" y="164" font-size="13" text-anchor="end" fill="#1f2328">1.45%</text>
 <text x="416" y="164" font-size="12" fill="#59636e">same instruction, other registers or offsets</text>
 <rect x="24" y="179" width="14" height="14" rx="2" fill="#d1d5da" stroke="#d1d9e0"/>
 <text x="46" y="190" font-size="13" fill="#1f2328">Different instructions</text>
-<text x="334" y="190" font-size="13" text-anchor="end" fill="#1f2328">35,708</text>
-<text x="398" y="190" font-size="13" text-anchor="end" fill="#1f2328">1.37%</text>
+<text x="334" y="190" font-size="13" text-anchor="end" fill="#1f2328">35,659</text>
+<text x="398" y="190" font-size="13" text-anchor="end" fill="#1f2328">1.36%</text>
 <text x="416" y="190" font-size="12" fill="#59636e">instructions with no matching partner</text>
 <rect x="24" y="205" width="14" height="14" rx="2" fill="#eceff3" stroke="#d1d9e0"/>
 <text x="46" y="216" font-size="13" fill="#1f2328">Tables and padding</text>
-<text x="334" y="216" font-size="13" text-anchor="end" fill="#1f2328">5,041</text>
+<text x="334" y="216" font-size="13" text-anchor="end" fill="#1f2328">5,042</text>
 <text x="398" y="216" font-size="13" text-anchor="end" fill="#1f2328">0.19%</text>
 <text x="416" y="216" font-size="12" fill="#59636e">switch tables and padding in functions that still differ</text>
 <rect x="24" y="231" width="14" height="14" rx="2" fill="#9aa4ae" stroke="#d1d9e0"/>
