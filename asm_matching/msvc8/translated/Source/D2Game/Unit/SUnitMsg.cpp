@@ -490,8 +490,7 @@ void __fastcall PLAYER_SendStateDeltaToClient(D2UnitStrc * pUnit, D2ClientStrc *
     memcpy(aStateFlags, pGfxFlags, nFlagWordCount * sizeof(aStateFlags[0]));
     const eD2UnitType eUnitType = pUnit->eUnitType;
     const uint32_t nUnitGUID = pUnit->nUnitGUID;
-    int nStateBase = 0;
-    for (int i = 0; i < nFlagWordCount; i++, nStateBase += 32) {
+    for (int i = 0, nStateBase = 0; i < nFlagWordCount; i++, nStateBase += 32) {
       int nBit = Fog::SMem::FOG_GetLowestSetBitIndex(aStateFlags[i]);
       while (nBit >= 0) {
         aStateFlags[i + (nBit >> 5)] &= Fog::BitBuffer::gadwInvBitMasks[nBit & 0x1f];
@@ -516,7 +515,7 @@ void __fastcall PLAYER_SendStateDeltaToClient(D2UnitStrc * pUnit, D2ClientStrc *
                 sPacket.nStateId = (uint8_t)eState;
                 Fog::BitBuffer::InitBitBuffer(&sBitBuffer, sPacket.aBitStream, sizeof(sPacket.aBitStream));
                 for (int j = 0; j < nStatCount; j++) {
-                  const int nStatId = aStats[j].uKey.sKey.wStatIndex;
+                  const int nStatId = (uint32_t)aStats[j].uKey.sKey >> 16;
                   const uint16_t nLayer = aStats[j].uKey.sKey.wSubIndex;
                   int nValue = aStats[j].nStatValue;
                   D2ItemStatCostTxt* pItemStatCost = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline(nStatId);
