@@ -1535,6 +1535,7 @@ export interface NS_D2Client_Engine_Particle<T extends Tier> {
     readonly "PARTICLE_UpdatePosition": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "SetOffsetVector": EngineFunction<(this: void, pUnit: U<T> | undefined, nOffsetX: number, nOffsetY: number, nOffsetZ: number, bShifted: number) => void>;
     readonly "SetPosVectorShifted": EngineFunction<(this: void, pUnit: U<T> | undefined, nPosX: number, nPosY: number, nPosZ: number) => void>;
+    readonly "Unreferenced_004da700": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
 }
 export interface NS_D2Client_GAME<T extends Tier> {
     readonly "Draw": NS_D2Client_GAME_Draw<T>;

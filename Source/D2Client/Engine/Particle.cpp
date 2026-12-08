@@ -421,4 +421,15 @@ void __fastcall PARTICLE_SetReverseDirection(D2UnitStrc * pUnit, BOOL bReset) {
     pParticle->nFlags &= -33;
 }
 
+// Reads back the reverse-direction flag (0x20) PARTICLE_SetReverseDirection sets; 0 when the
+// unit has no particle.
+BOOL __fastcall Unreferenced_004da700(D2UnitStrc * pUnit) {
+    D2ParticleStrc* pParticle = Gfx::GetParticleFromUnit(pUnit);
+    if (pParticle) {
+      return ((uint8_t)pParticle->nFlags >> 5) & 1;
+    }
+
+    return 0;
+}
+
 } // namespace D2Client::Engine::Particle
