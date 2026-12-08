@@ -5224,6 +5224,17 @@
         }
       ],
       "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??1BigData@@QAE@XZ$0",
+      "address": "006c9f50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9f50"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }
