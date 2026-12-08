@@ -176,6 +176,43 @@ std::string StatDigest(D2UnitStrc * pItem) {
     return s;
 }
 
+// What the indestructible case reads from each item as it rolls: the line, and whether the client
+// writes "Indestructible" under it (SKILLDESC's item text): stat 152 from a property, or a base with
+// durability (items.txt durability, not nodurability) whose max durability is 0.
+struct ItemProbe {
+    std::string sLine;
+    int nAffixLevel = 0;
+    bool bIndestructibleStat = false;
+    bool bShowsIndestructible = false;
+    int nMaxDurability = 0;
+};
+std::vector<ItemProbe> * gpProbe = nullptr;
+
+void ProbeItem(const std::string & sLine, D2UnitStrc * pItem) {
+    ItemProbe t;
+    t.sLine = sLine;
+    t.bIndestructibleStat = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_item_indesctructible, 0) > 0;
+    t.nMaxDurability = D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pItem);
+    const D2ItemsTxt * pTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
+    const bool bDurableBase = pTxt && !pTxt->bNoDurability && pTxt->bDurability;
+    t.bShowsIndestructible = t.bIndestructibleStat || (bDurableBase && !t.nMaxDurability);
+    if (pTxt) {
+        // The affix level a magic affix's level is compared with (the magic affix roll in
+        // D2Game/Skills/Items.cpp).
+        const int nQualityLevel = pTxt->nLevel;
+        int nLevel = std::max<int>(CItems::ITEM_GetItemData_nItemLevel(pItem), nQualityLevel);
+        if (pTxt->bMagicLvl) {
+            nLevel += pTxt->bMagicLvl;
+        } else if (nLevel < 99 - nQualityLevel / 2) {
+            nLevel -= nQualityLevel / 2;
+        } else {
+            nLevel = 2 * nLevel - nQualityLevel / 2 - (99 - nQualityLevel / 2);
+        }
+        t.nAffixLevel = std::min(std::max(nLevel, 1), 99);
+    }
+    gpProbe->push_back(t);
+}
+
 std::string ItemLine(const std::string & sKey, D2UnitStrc * pItem) {
     if (!pItem) {
         return sKey + " none";
@@ -193,7 +230,11 @@ std::string ItemLine(const std::string & sKey, D2UnitStrc * pItem) {
         CItems::GetRarePrefix(pItem), CItems::GetRareSuffix(pItem),
         (unsigned)CItems::ITEM_GetItemData_eD2ItemFlag(pItem), (unsigned)CItems::ITEM_GetSocketsCount(pItem),
         (unsigned)pItem->nInitSeed, (unsigned)CItems::GetModSeed(pItem));
-    return sKey + sz + " stats=" + StatDigest(pItem) + " bits=" + (nBytes > 0 ? Hex(aBits, nBytes) : std::string("error"));
+    const std::string sLine = sKey + sz + " stats=" + StatDigest(pItem) + " bits=" + (nBytes > 0 ? Hex(aBits, nBytes) : std::string("error"));
+    if (gpProbe) {
+        ProbeItem(sLine, pItem);
+    }
+    return sLine;
 }
 
 void FreeItem(D2UnitStrc * pItem) {
@@ -396,11 +437,127 @@ void BuildTreasureClassCases(std::vector<ItemCase> & cases) {
     }
 }
 
+// Indestructible (item_indesctructible, stat 152) comes only from the Properties.txt code
+// "indestruct" (func 20, ITEMPROP_SetIndestructible). In 1.14d's tables that is: 16 uniques, 5 set
+// items, the magic suffix "of Ages" (alvl 50, weapons and armor except throwing and missile weapons),
+// the runewords Eternity, Oath and Death, and a socketed Zod rune. The cases below roll the ones the
+// item entry points can make, and bases that must never come out indestructible.
+//
+// The unique bases (UniqueItems.txt rows with indestruct) and the set bases (SetItems.txt).
+const char * const kIndestructibleUniqueBases[] = {
+    "9ax", "9gm", "uit", "7wh", "7gm", "7b7", "7gd", "7dg", "7wc", "uar", "uld", "7ba", "7bl", "7cs", "7p7", "urn",
+};
+const char * const kIndestructibleSetBases[] = { "xtb", "7m7", "uts", "9vo", "7ls" };
+// The UniqueItems.txt and SetItems.txt rows (by index) that carry indestruct.
+const char * const kIndestructibleUniques[] = {
+    "Butcher's Pupil", "The Gavel of Pain", "Stormshield", "Schaefer's Hammer", "The Cranium Basher", "Doombringer",
+    "The Grandfather", "Wizardspike", "Stormspire", "Tyrael's Might", "Leviathan", "Ethereal Edge", "Ghostflame",
+    "Shadowkiller", "Steelpillar", "Crown of Ages",
+};
+const char * const kIndestructibleSetItems[] = {
+    "Aldur's Advance", "Immortal King's Stone Crusher", "Heaven's Taebaek", "Hwanin's Justice", "Sazabi's Cobalt Redeemer",
+};
+// MagicSuffix.txt row of "of Ages", and template seeds (MixSeed(kAgesSalt, n)) that roll it on these
+// bases at these item levels. On the bases of quality level 1 to 3 the same seeds at item level 49
+// are below its alvl of 50 (the affix level is max(ilvl, qlvl) - qlvl / 2 there).
+constexpr int kSuffixOfAges = 404;
+constexpr int kAgesLevel = 50;
+constexpr uint32_t kAgesSalt = 0xa9e5;
+struct AgesRoll {
+    const char * szCode;
+    int nLevel;
+    uint32_t nSeed;
+};
+const AgesRoll kAgesRolls[] = {
+    { "uar", 50, 85 }, { "uar", 99, 422 }, { "cap", 50, 2 }, { "cap", 60, 19 }, { "cap", 85, 175 }, { "9vo", 85, 533 },
+    { "9vo", 99, 104 }, { "xtb", 99, 205 }, { "hax", 60, 149 }, { "hax", 85, 774 }, { "buc", 50, 8 }, { "buc", 99, 159 },
+};
+// Bases with durability (and the phase blade, which has none) for the qualities that can never
+// be indestructible: low, normal, superior, rare.
+const char * const kDurableBases[] = { "hax", "lsd", "7gd", "uar", "aar", "uit", "xtb", "9vo", "cap", "lbw", "7cr", "buc" };
+
+bool IsLowLevelAgesBase(const char * szCode) {
+    return !strcmp(szCode, "cap") || !strcmp(szCode, "hax") || !strcmp(szCode, "buc");
+}
+
+ItemCase TemplateCase(const char * szCode, int nQuality, int nLevel, uint32_t nInitSeed, const char * szKey) {
+    ItemCase c;
+    c.eKind = ItemCase::kTemplate;
+    c.nClassId = ClassIdOf(szCode);
+    c.nQuality = nQuality;
+    c.nLevel = nLevel;
+    c.nInitSeed = nInitSeed;
+    c.nModSeed = MixSeed(c.nInitSeed, 0x51ed270b);
+    c.nGameSeed = c.nInitSeed ^ c.nModSeed;
+    c.sKey = szKey;
+    return c;
+}
+
+void BuildIndestructibleCases(std::vector<ItemCase> & cases) {
+    char szKey[96];
+    uint32_t nCase = 0;
+    // Uniques and set items, from a template at item level 99 and at 75 (below some uniques' level).
+    for (const char * szCode : kIndestructibleUniqueBases) {
+        for (int nLevel : { 75, 99 }) {
+            for (uint32_t nSeed : kSeeds) {
+                snprintf(szKey, sizeof(szKey), "ind uni %s l%d s%08x", szCode, nLevel, (unsigned)nSeed);
+                cases.push_back(TemplateCase(szCode, QUALITY_UNIQUE, nLevel, MixSeed(nSeed, 0x1d0000 + ++nCase), szKey));
+            }
+        }
+    }
+    for (const char * szCode : kIndestructibleSetBases) {
+        for (int nLevel : { 75, 99 }) {
+            for (uint32_t nSeed : kSeeds) {
+                snprintf(szKey, sizeof(szKey), "ind set %s l%d s%08x", szCode, nLevel, (unsigned)nSeed);
+                cases.push_back(TemplateCase(szCode, QUALITY_SET, nLevel, MixSeed(nSeed, 0x1d0000 + ++nCase), szKey));
+            }
+        }
+    }
+    // The same through the drop context, on Hell, forced ethereal or not.
+    for (const char * szCode : { "uar", "7gd", "uit", "urn", "7m7", "xtb" }) {
+        for (int nQuality : { (int)QUALITY_SET, (int)QUALITY_UNIQUE }) {
+            for (int nVariant = 0; nVariant < 2; nVariant++) {
+                ItemCase c;
+                c.eKind = ItemCase::kInstance;
+                c.nGameSeed = MixSeed(0x1d1, ++nCase);
+                c.nDifficulty = 2;
+                c.nClassId = ClassIdOf(szCode);
+                c.nQuality = nQuality;
+                c.nLevel = 99;
+                c.nCtxFlags = nVariant ? 4 : 0;
+                snprintf(szKey, sizeof(szKey), "ind ctx %s q%d v%d", szCode, nQuality, nVariant);
+                c.sKey = szKey;
+                cases.push_back(c);
+            }
+        }
+    }
+    // "of Ages" where it rolls, and the same seed below its alvl.
+    for (const AgesRoll & t : kAgesRolls) {
+        for (int nLevel : { t.nLevel, 49 }) {
+            if (nLevel == 49 && !IsLowLevelAgesBase(t.szCode)) {
+                continue;
+            }
+            snprintf(szKey, sizeof(szKey), "ind ages %s l%d n%u", t.szCode, nLevel, (unsigned)t.nSeed);
+            cases.push_back(TemplateCase(t.szCode, QUALITY_MAGIC, nLevel, MixSeed(kAgesSalt, t.nSeed), szKey));
+        }
+    }
+    // Never indestructible.
+    for (const char * szCode : kDurableBases) {
+        for (int nQuality : { (int)QUALITY_LOW, (int)QUALITY_NORMAL, (int)QUALITY_SUPERIOR, (int)QUALITY_RARE }) {
+            for (uint32_t n = 0; n < 8; n++) {
+                snprintf(szKey, sizeof(szKey), "ind never %s q%d n%u", szCode, nQuality, (unsigned)n);
+                cases.push_back(TemplateCase(szCode, nQuality, 85, MixSeed(0x1d2, ++nCase), szKey));
+            }
+        }
+    }
+}
+
 std::vector<ItemCase> BuildCases() {
     std::vector<ItemCase> cases;
     BuildTemplateCases(cases);
     BuildInstanceCases(cases);
     BuildTreasureClassCases(cases);
+    BuildIndestructibleCases(cases);
     return cases;
 }
 
@@ -785,6 +942,97 @@ TEST_CASE("sweep: every item rolls as the i686 build rolls it") {
             << ", " << FirstDifference(g, a) << "\n  golden: " << g << "\n  actual: " << a);
     }
     CHECK(actual.size() == golden.size());
+}
+
+// A digest field of an item line ("q", "file", "suf", "stats", ...), or "" when it has none.
+std::string LineField(const std::string & sLine, const char * szName) {
+    const std::string sTag = std::string(" ") + szName + "=";
+    const size_t nAt = sLine.find(sTag);
+    if (nAt == std::string::npos) {
+        return std::string();
+    }
+    const size_t nStart = nAt + sTag.size();
+    const size_t nEnd = sLine.find(' ', nStart);
+    return sLine.substr(nStart, nEnd == std::string::npos ? std::string::npos : nEnd - nStart);
+}
+
+bool StartsWith(const std::string & s, const char * szPrefix) {
+    return s.compare(0, strlen(szPrefix), szPrefix) == 0;
+}
+
+template <size_t N>
+bool NamedIn(const char * const (&a)[N], const char * szIndex) {
+    for (const char * sz : a) {
+        if (!strcmp(sz, szIndex)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Whether the unique or set item row an item rolled is one of those with indestruct.
+bool RowCarriesIndestructible(int nQuality, int nFile) {
+    const D2DataTableTxtStrc * pTables = CItems::sgptDataTable;
+    if (nQuality == QUALITY_UNIQUE && nFile >= 0 && nFile < pTables->nTxtUniqueItemsSize) {
+        return NamedIn(kIndestructibleUniques, pTables->pTxtUniqueItems[nFile].index);
+    }
+    if (nQuality == QUALITY_SET && nFile >= 0 && nFile < pTables->nTxtSetItemsSize) {
+        return NamedIn(kIndestructibleSetItems, pTables->pTxtSetItems[nFile].index);
+    }
+    return false;
+}
+
+// Indestructible where 1.14d gives it and nowhere else. Every item of the matrix: stat 152 only on
+// a unique or set row that carries it, or a magic item with "of Ages". The "ind" cases: the uniques
+// and set items with it have it, "of Ages" has it at its alvl and not below, and the low, normal,
+// superior and rare bases never have it and keep their durability.
+TEST_CASE("indestructible: only the uniques, set items and affix that carry it") {
+    ITEM_TEST_REQUIRE_GAME();
+    std::vector<ItemCase> cases;
+    const char * szCases = getenv("RD_ITEMROLL_CASES");
+    if (szCases && *szCases) {
+        REQUIRE_MESSAGE(ParseCases(ReadLines(HostPath(szCases)), cases), "cannot read the case file " << std::string(szCases));
+    } else {
+        cases = BuildCases();
+    }
+    std::vector<ItemProbe> items;
+    gpProbe = &items;
+    RunAllCases(cases);
+    gpProbe = nullptr;
+    int nIndestructible = 0, nUniques = 0, nSets = 0, nAges = 0, nNever = 0;
+    for (const ItemProbe & t : items) {
+        const std::string & s = t.sLine;
+        const int nQuality = atoi(LineField(s, "q").c_str());
+        const int nFile = atoi(LineField(s, "file").c_str());
+        const int nSuffix = atoi(LineField(s, "suf").c_str());
+        const bool bHas = t.bShowsIndestructible;
+        const bool bCarries = RowCarriesIndestructible(nQuality, nFile) || (nQuality == QUALITY_MAGIC && nSuffix == kSuffixOfAges);
+        nIndestructible += bHas;
+        if (nQuality == QUALITY_MAGIC && nSuffix == kSuffixOfAges) {
+            CHECK_MESSAGE(t.nAffixLevel >= kAgesLevel, s);
+        }
+        CHECK_MESSAGE(bHas == bCarries, s);
+        CHECK_MESSAGE(t.bIndestructibleStat == bCarries, s);
+        if (StartsWith(s, "ind uni ") || StartsWith(s, "ind set ") || StartsWith(s, "ind ctx ")) {
+            nUniques += nQuality == QUALITY_UNIQUE && bHas;
+            nSets += nQuality == QUALITY_SET && bHas;
+        } else if (StartsWith(s, "ind ages ")) {
+            const bool bBelowAlvl = s.find(" l49 ") != std::string::npos;
+            CHECK_MESSAGE(bHas == !bBelowAlvl, s);
+            nAges += bHas;
+        } else if (StartsWith(s, "ind never ")) {
+            CHECK_MESSAGE(!bHas, s);
+            const bool bNoDurability = LineField(s, "code") == "7cr";
+            CHECK_MESSAGE((t.nMaxDurability > 0) == !bNoDurability, s);
+            nNever++;
+        }
+    }
+    MESSAGE(nIndestructible << " indestructible items: " << nUniques << " uniques, " << nSets << " set items, "
+        << nAges << " of Ages; " << nNever << " that must not be");
+    CHECK(nUniques > 0);
+    CHECK(nSets > 0);
+    CHECK(nAges == (int)(sizeof(kAgesRolls) / sizeof(kAgesRolls[0])));
+    CHECK(nNever > 0);
 }
 
 #if REDIVIVUS_LIBD2_ITEM

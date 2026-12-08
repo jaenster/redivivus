@@ -52,12 +52,27 @@ index, affixes, flags, sockets, seeds, the stat list) and the save file's bitstr
   ethereal and socketed or not, at four qualities.
 - Treasure classes (`SERVER_ITEM_RollItemAndGetTreasureClass`): every 13th treasure class from a
   monster, at magic find 0, 300 and 1000, on Normal and Hell, up to 16 drops each.
+- Indestructible (`ind` keys): the bases of the 16 uniques and 5 set items whose rows carry
+  `indestruct` (Properties.txt func 20, stat 152), from a template at item levels 75 and 99 and
+  through the drop context on Hell, ethereal or not; seeds that roll the magic suffix "of Ages"
+  (alvl 50), and the same seeds at item level 49 on bases where that is below its alvl; and 384
+  low, normal, superior and rare items on bases with durability (and the phase blade, which has
+  none) that must never be indestructible.
 
 The `sweep:` case compares every line with `Redivivus/Server/test/engine/itemroll.golden`.
-That file holds 4491 lines (about 3900 items, 938 KB, 199 KB gzipped). On a difference it names
+That file holds 5002 lines (4534 items, 1.1 MB, 224 KB gzipped). On a difference it names
 the first line that differs, the field, and for the bitstream the bit. The other cases
 check the seed generator, magic find's diminishing returns, two rolls of one seed, and that
 every template item reads back from its own bitstream bit for bit.
+
+The `indestructible:` case reads every item of the matrix as it rolls. An item is indestructible
+when the client would write "Indestructible" under it: stat 152, or a base with durability (items.txt
+`durability`, not `nodurability`) whose max durability is 0. That must hold exactly for the unique
+and set rows that carry `indestruct` and for "of Ages" at an affix level of 50 or more, and never
+for the `ind never` items, which keep their durability. The stat digest of a line lists the
+item's own stats, not its affixes', so stat 152 shows in the bitstream, not in `stats=`. Runewords
+(Eternity, Oath, Death) and a socketed Zod rune are the sources the matrix does not make: none of
+the three entry points sockets an item.
 
 |Variable|Meaning|
 |-|-|
@@ -89,14 +104,16 @@ The golden file is also what the original 1.14d `Game.exe` rolls. On 2026-12-08 
 (jaenster/d2-dedicated-server, branch `itemdump`, `tools/item-dump.sh`, `D2GS_ITEM_DUMP`) ran
 `itemroll.cases` inside the original engine under wine: the same fixture and seeds, the same entry
 points at their 1.14d addresses, the digest from the engine's own item accessors and the bitstream
-from its own `SerializeItem`. Its 4491 lines are byte for byte `itemroll.golden`:
+from its own `SerializeItem`. Its 4491 lines were byte for byte `itemroll.golden`. On the same
+day it ran the matrix with the indestructible cases, and its 5002 lines are byte for byte the
+golden file the i686 and the arm64 builds roll:
 
 |What|Value|
 |-|-|
 |`Game.exe` (1.14d)|md5 `2b3600c10ee0d6387675a2f6cf0ebed2`|
 |MPQs|`d2-clean-114d`, the ones `RD_TEST_DATA_DIR` names for the tree|
-|the original's lines = `itemroll.golden`|sha256 `4092d60adb02e4df640f65701a6116e619220b12393c3c07db80c9605f270bd9`|
-|the capture, kept outside git|`~/code/re/diablo2/oracle/captures/itemroll-114d/itemroll.original.lines.gz`|
+|the original's lines = `itemroll.golden`|sha256 `0ac14d6e43845033b69b9bf6ec392e9607ecfc56f98a3417f395fae4863e9954`|
+|the capture, kept outside git|`~/code/re/diablo2/oracle/captures/itemroll-114d/itemroll.original.lines.gz` (the 4491-line run beside it as `itemroll-4491.*`)|
 
 A change that alters the golden file has to show the original rolling the new lines too:
 `D2_INSTALL=<1.14d dir> tools/item-dump.sh <itemroll.cases> <out>` in d2gs, then compare.
