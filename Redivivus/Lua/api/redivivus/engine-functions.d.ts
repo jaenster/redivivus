@@ -8864,6 +8864,7 @@ export interface NS_D2Game_GAME_Server<T extends Tier> {
     readonly "Unreferenced_0052bfc0": EngineFunction<(this: void) => P<T, "uint8_t"> | undefined>;
     readonly "Unreferenced_0052bfe0": EngineFunction<(this: void) => number>;
     readonly "Unreferenced_0052db30": EngineFunction<(this: void) => number>;
+    readonly "Unreferenced_0060e0b0": EngineFunction<(this: void, pObject: P<T, "uint8_t"> | undefined) => P<T, "void"> | undefined>;
     readonly "Unreferenced_0060e250": EngineFunction<(this: void, pLink: P<T, "void"> | undefined) => number>;
     readonly "Unused_GetUnitList": EngineFunction<(this: void, nServerId: number, pStatRoot: P<T, "D2Game_Line0x13af"> | undefined, nUnitId: number) => void>;
     readonly "UpdateActEnvironments": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
