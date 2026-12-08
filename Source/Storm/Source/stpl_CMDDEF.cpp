@@ -126,21 +126,7 @@ template<> __attribute__((noinline)) inline void TSList<CMDDEF, TSGetLink<CMDDEF
     }
 }
 
-template<> void TSList<CMDDEF, TSGetLink<CMDDEF>>::Destructor() {
-    StormLinkStrc** piPrevLink;
-    this->UnlinkAll();
-    TSLink<CMDDEF>* pTVar1 = &this->m_terminator;
-    TSLink<CMDDEF>* pListHead = pTVar1->m_prevlink;
-    if (!pListHead) {
-      return;
-    }
-
-    piPrevLink = (StormLinkStrc**)D2_StormNextLink(pTVar1, -1);
-    *piPrevLink = (StormLinkStrc*)pListHead;
-    pTVar1->m_prevlink->m_next = pTVar1->m_next;
-    pTVar1->m_prevlink = 0;
-    pTVar1->m_next = 0;
-}
+template void TSList<CMDDEF, TSGetLink<CMDDEF>>::Destructor();
 
 template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::NewNode(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags) {
     CMDDEF* pNewNodeNew = (CMDDEF*)Storm::Source::SMem::SMemAlloc(nExtraBytes + (uint32_t)sizeof(CMDDEF), s___AUCMDDEF___0074c47c, -2, dwFlags | 8);

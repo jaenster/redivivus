@@ -91,6 +91,8 @@ public:
     T* RawNext(T* ptr);
     void Destructor();
     TSList<T, TGetLink>* CopyConstructor(TSList<T, TGetLink>* pSource);
+    void SetLinkOffset(int32_t nLinkOffset);
+    TSList<T, TGetLink>* Constructor();
     T* NewNode(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags);
     void Clear();
     T* DeleteNode(T* ptr);
@@ -353,6 +355,43 @@ inline void TSExplicitList<T, OFFSET>::ChangeLinkOffset(int32_t nLinkOffset) {
 // Destructor: unlinks every node, then the terminator unlinks itself (TSLink's destructor).
 template<class T, int OFFSET>
 inline void TSExplicitList<T, OFFSET>::Destructor() {
+    this->UnlinkAll();
+    TSLink<T>* pTerminator = &this->m_terminator;
+    if (pTerminator->m_prevlink) {
+      *(TSLink<T>**)D2_StormNextLink(pTerminator, -1) = pTerminator->m_prevlink;
+      pTerminator->m_prevlink->m_next = pTerminator->m_next;
+      pTerminator->m_prevlink = 0;
+      pTerminator->m_next = 0;
+    }
+}
+
+// Sets the link offset and resets the terminator to empty.
+template<class T, class TGetLink>
+inline void TSList<T, TGetLink>::SetLinkOffset(int32_t nLinkOffset) {
+    this->m_linkoffset = nLinkOffset;
+    this->m_terminator.m_prevlink = &this->m_terminator;
+    this->m_terminator.m_next = ~(uintptr_t)&this->m_terminator;
+}
+
+// An empty list that links its nodes at offset 0.
+template<class T, class TGetLink>
+inline TSList<T, TGetLink>* TSList<T, TGetLink>::Constructor() {
+    this->m_terminator.Constructor();
+    this->SetLinkOffset(0);
+    return this;
+}
+
+// Copy constructor: takes pSource's link offset and starts empty; returns this.
+template<class T, class TGetLink>
+inline TSList<T, TGetLink>* TSList<T, TGetLink>::CopyConstructor(TSList<T, TGetLink>* pSource) {
+    this->m_terminator.Constructor();
+    this->SetLinkOffset(pSource->m_linkoffset);
+    return this;
+}
+
+// Destructor: unlinks every node, then the terminator unlinks itself (TSLink's destructor).
+template<class T, class TGetLink>
+inline void TSList<T, TGetLink>::Destructor() {
     this->UnlinkAll();
     TSLink<T>* pTerminator = &this->m_terminator;
     if (pTerminator->m_prevlink) {
@@ -799,7 +838,6 @@ template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::Next(CMDDEF * ptr);
 template<> void TSList<CMDDEF, TSGetLink<CMDDEF>>::UnlinkNode(CMDDEF * ptr);
 template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::RawNext(CMDDEF * ptr);
 template<> __attribute__((noinline)) inline void TSList<CMDDEF, TSGetLink<CMDDEF>>::UnlinkAll();
-template<> void TSList<CMDDEF, TSGetLink<CMDDEF>>::Destructor();
 template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::NewNode(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags);
 template<> void TSList<CMDDEF, TSGetLink<CMDDEF>>::Clear();
 template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::DeleteNode(CMDDEF * ptr);
@@ -822,8 +860,6 @@ template<> ::TCELENTRY * TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Next(::TCELENT
 template<> void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::UnlinkNode(::TCELENTRY * ptr);
 template<> ::TCELENTRY * TSList<TCELENTRY, TSGetLink<TCELENTRY>>::RawNext(::TCELENTRY * ptr);
 template<> __attribute__((noinline)) inline void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::UnlinkAll();
-template<> void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Destructor();
-template<> TSList<::TCELENTRY, TSGetLink<TCELENTRY>>* TSList<TCELENTRY, TSGetLink<TCELENTRY>>::CopyConstructor(TSList<::TCELENTRY, TSGetLink<TCELENTRY>>* pSource);
 template<> ::TCELENTRY * TSList<TCELENTRY, TSGetLink<TCELENTRY>>::NewNode(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags);
 template<> void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Clear();
 template<> ::TCELENTRY * TSList<TCELENTRY, TSGetLink<TCELENTRY>>::DeleteNode(::TCELENTRY * ptr);

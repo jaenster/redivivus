@@ -528,17 +528,7 @@ void __thiscall Destructor_Unreferenced(TSExplicitList<::CELLIST, -572662307>* p
 
 template void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Destructor();
 
-// The list constructor: an empty list with link offset -572662307.
-// 00602910 is an out-of-line COMDAT copy with no callers.
-StormLinkedListStrc * __fastcall Unreferenced_00602910(StormLinkedListStrc * pList) {
-    StormLinkStrc* pSVar1 = &pList->head;
-    pSVar1->pPrevLink = 0;
-    pSVar1->pNext = 0;
-    pList->head.pPrevLink = pSVar1;
-    pList->nLinkOffset = -572662307;
-    pList->head.pNext = ~(uintptr_t)pSVar1;
-    return pList;
-}
+template TSExplicitList<::CELLIST, -572662307>* TSExplicitList<CELLIST, -572662307>::Constructor();
 
 template TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Constructor();
 

@@ -121,19 +121,6 @@ template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::DeleteNode(::CELLIST
 
     intptr_t uReturnLink = pLinkField->m_next;
     ::CELLIST* pNextNode = (::CELLIST*)(uReturnLink <= 0 ? 0 : uReturnLink); // steer-ok: the asm computes the returned node before UnlinkAll and keeps it in ebx
-    TSList<TCELENTRY, TSGetLink<TCELENTRY>>* pList = &pNode->m_frames;
-    pList->UnlinkAll();
-    TSLink<::TCELENTRY>* pTVar1 = &pList->m_terminator;
-    TSLink<::TCELENTRY>* nNext = pTVar1->m_prevlink;
-    if (nNext) {
-      TSLink<::TCELENTRY>** pBackLink;
-      pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(pTVar1, -1);
-      *pBackLink = nNext;
-      pTVar1->m_prevlink->m_next = pTVar1->m_next;
-      pTVar1->m_prevlink = 0;
-      pTVar1->m_next = 0;
-    }
-
     pNode->Destructor();
     Storm::Source::SMem::SMemFree(pNode, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
     return pNextNode;
@@ -141,19 +128,6 @@ template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::DeleteNode(::CELLIST
 
 // stpl-orphan: a COMDAT copy in D2CMP::SRC::CelCmp::CELLIST that no member owns
 void __thiscall Destructor_Unreferenced(::CELLIST * pThis) {
-    TSList<TCELENTRY, TSGetLink<TCELENTRY>>* pList = &pThis->m_frames;
-    pList->UnlinkAll();
-    TSLink<::TCELENTRY>* pTVar1 = &pList->m_terminator;
-    TSLink<::TCELENTRY>* nNext = pTVar1->m_prevlink;
-    if (nNext) {
-      TSLink<::TCELENTRY>** pBackLink;
-      pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(pTVar1, -1);
-      *pBackLink = nNext;
-      pTVar1->m_prevlink->m_next = pTVar1->m_next;
-      pTVar1->m_prevlink = 0;
-      pTVar1->m_next = 0;
-    }
-
     pThis->Destructor();
 }
 
@@ -230,18 +204,7 @@ template<> __attribute__((noinline)) inline ::CELLIST * TSHashTable<CELLIST, HAS
 
 template<> __attribute__((noinline)) inline void TSGrowableArray<CELLIST>::Destructor() {
     for (uint32_t nIdx = 0; nIdx < this->m_count; nIdx++) {
-      ::CELLIST* pEntry = &this->m_data[nIdx];
-      TSList<::TCELENTRY, TSGetLink<::TCELENTRY>>* pFrames = &pEntry->m_frames;
-      pFrames->UnlinkAll();
-      TSLink<::TCELENTRY>* pLink = &pFrames->m_terminator;
-      if (pLink->m_prevlink) {
-        *(TSLink<::TCELENTRY>**)D2_StormNextLink(pLink, -1) = pLink->m_prevlink;
-        pLink->m_prevlink->m_next = pLink->m_next;
-        pLink->m_prevlink = 0;
-        pLink->m_next = 0;
-      }
-
-      pEntry->Destructor();
+      this->m_data[nIdx].Destructor();
     }
 
     if (!this->m_data) {
@@ -474,16 +437,7 @@ template<> ::CELLIST * __thiscall TSHashTable<CELLIST, HASHKEY_NONE>::InternalNe
     TSLink<::CELLIST>** pPrevLink;
     ::CELLIST* pNewEntry = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, dwFlags | 8);
     if (pNewEntry) {
-      TSLink<::TCELENTRY>* pTVar1;
-      pNewEntry->m_linktoslot.m_prevlink = 0;
-      pNewEntry->m_linktoslot.m_next = 0;
-      pNewEntry->m_linktofull.m_prevlink = 0;
-      pNewEntry->m_linktofull.m_next = 0;
-      pNewEntry->m_frames.m_terminator.m_next = 0;
-      pTVar1 = &pNewEntry->m_frames.m_terminator;
-      pTVar1->m_prevlink = pTVar1;
-      pNewEntry->m_frames.m_terminator.m_next = ~(uintptr_t)pTVar1;
-      pNewEntry->m_frames.m_linkoffset = 0;
+      pNewEntry->Constructor();
       pInsertPoint = (TSLink<::CELLIST>*)((intptr_t)&pNewEntry->m_hashval + pList->m_linkoffset);
     } else {
       pNewEntry = 0;
@@ -520,19 +474,6 @@ template<> ::CELLIST * __thiscall TSHashTable<CELLIST, HASHKEY_NONE>::InternalNe
 
 // @blizzard TSHashTable<CELLIST,HASHKEY_NONE>::InternalDelete (STORM.H)
 template<> void __thiscall TSHashTable<CELLIST, HASHKEY_NONE>::InternalDelete(TSHashTable<::CELLIST, HASHKEY_NONE>* pThis, ::CELLIST * pNode) {
-    TSList<TCELENTRY, TSGetLink<TCELENTRY>>* pFrames = &pNode->m_frames;
-    pFrames->UnlinkAll();
-    TSLink<::TCELENTRY>* pTVar1 = &pFrames->m_terminator;
-    TSLink<::TCELENTRY>* nNext = pTVar1->m_prevlink;
-    if (nNext) {
-      TSLink<::TCELENTRY>** pBackLink;
-      pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(pTVar1, -1);
-      *pBackLink = nNext;
-      pTVar1->m_prevlink->m_next = pTVar1->m_next;
-      pTVar1->m_prevlink = 0;
-      pTVar1->m_next = 0;
-    }
-
     pNode->Destructor();
     Storm::Source::SMem::SMemFree(pNode, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
 }
@@ -601,120 +542,36 @@ void __thiscall SetCount_Unreferenced(TSGrowableArray<TSExplicitList<CELLIST, -5
 // Free a pool node: flush its active CelList, unlink from free list, unlink both entries, then SMemFree
 // @blizzard TSHashTableReuse<CELLIST,HASHKEY_NONE,0>::InternalDelete (STORM.H)
 template<> void __thiscall TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDelete(TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* pThis, ::CELLIST * pNode) {
-    TSList<TCELENTRY, TSGetLink<TCELENTRY>>* pFrames = &pNode->m_frames;
-    pFrames->UnlinkAll();
-    TSLink<::TCELENTRY>* pTVar1 = &pFrames->m_terminator;
-    TSLink<::TCELENTRY>* nNextEntry = pTVar1->m_prevlink;
-    if (nNextEntry) {
-      TSLink<::TCELENTRY>** pBackLink;
-      pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(pTVar1, -1);
-      *pBackLink = nNextEntry;
-      pTVar1->m_prevlink->m_next = pTVar1->m_next;
-      pTVar1->m_prevlink = 0;
-      pTVar1->m_next = 0;
-    }
-
     pNode->Destructor();
     Storm::Source::SMem::SMemFree(pNode, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
 }
 
 // Resize the pool block array to nNewCapacity slots; realloc or alloc+copy; re-init moved nodes
-// ReallocData walks the records by their m_frames.m_terminator link; the record holds pointers, so the distances differ on x64.
-#define CELLIST_TERM_OFFSET ((intptr_t)offsetof(::CELLIST, m_frames.m_terminator))
-#define CELLIST_OF_TERM(pLink) ((::CELLIST*)((char*)(pLink) - CELLIST_TERM_OFFSET))
-
 template<> __attribute__((noinline)) inline void TSGrowableArray<CELLIST>::ReallocData(uint32_t nAlloc) {
-    TSLink<::TCELENTRY>** pBackLinkR;
-    TSLink<::TCELENTRY>** pFreeListEntry;
-    TSLink<::TCELENTRY>* pFreeListSlot;
-    int nAllocPolicy;
-    intptr_t nCopyCount; // steer-ok: generated form, kept as emitted
-    TSLink<::TCELENTRY>* pActiveNext;
-    uint32_t nNewCapacityValue = nAlloc;
-    ::CELLIST* pOldBlock = this->m_data;
-    if (nAlloc < this->m_count) {
-      pFreeListSlot = &pOldBlock[nAlloc].m_frames.m_terminator;
-      do {
-        CELLIST_OF_TERM(pFreeListSlot)->m_frames.UnlinkAll();
-        pActiveNext = pFreeListSlot->m_prevlink;
-        if (pActiveNext) {
-          nCopyCount = pFreeListSlot->m_next;
-          pBackLinkR = (TSLink<::TCELENTRY>**)D2_StormNextLink(pFreeListSlot, -1);
-          *pBackLinkR = pActiveNext;
-          pFreeListSlot->m_prevlink->m_next = pFreeListSlot->m_next;
-          pFreeListSlot->m_prevlink = 0;
-          pFreeListSlot->m_next = 0;
+    ::CELLIST* pOldData = this->m_data;
+    for (uint32_t i = nAlloc; i < this->m_count; i++) {
+      pOldData[i].Destructor();
+    }
+
+    this->m_alloc = nAlloc;
+    this->m_data = (::CELLIST*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pOldData, nAlloc * sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0x10);
+    if (!this->m_data) {
+      this->m_data = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nAlloc * sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
+      if (pOldData) {
+        uint32_t nCount = nAlloc >= this->m_count ? this->m_count : nAlloc;
+        for (uint32_t i = 0; i < nCount; i++) {
+          ::CELLIST* pNew = &this->m_data[i];
+          if (pNew) {
+            pNew->CopyConstructor(&pOldData[i]);
+          }
+
+          pOldData[i].Destructor();
         }
 
-        ((TSHashObject<::CELLIST, HASHKEY_NONE>*)CELLIST_OF_TERM(pFreeListSlot))->Destructor();
-        nAlloc++;
-        pFreeListSlot = (TSLink<::TCELENTRY>*)((char*)pFreeListSlot + sizeof(::CELLIST));
-      } while (nAlloc < this->m_count);
+        Storm::Source::SMem::SMemFree(pOldData, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
+      }
     }
-
-    this->m_alloc = nNewCapacityValue;
-    ::CELLIST* pFallbackBlock = (::CELLIST*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pOldBlock, nNewCapacityValue * sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0x10);
-    this->m_data = pFallbackBlock;
-    if (pFallbackBlock) {
-      return;
-    }
-
-    pFallbackBlock = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nNewCapacityValue * sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
-    this->m_data = pFallbackBlock;
-    if (!pOldBlock) {
-      return;
-    }
-
-    nAlloc = this->m_count;
-    if (nNewCapacityValue < this->m_count) {
-      nAlloc = nNewCapacityValue;
-    }
-    if (nAlloc > 0) {
-      ::CELLIST* nNewNodeBase;
-      pFreeListSlot = &pOldBlock->m_frames.m_terminator;
-      do {
-        nNewNodeBase = (::CELLIST*)(-CELLIST_TERM_OFFSET - (intptr_t)pOldBlock + (intptr_t)pFreeListSlot + (intptr_t)this->m_data);
-        if (nNewNodeBase) {
-          nNewNodeBase->m_linktoslot.m_prevlink = 0;
-          nNewNodeBase->m_linktoslot.m_next = 0;
-          nNewNodeBase->m_linktofull.m_prevlink = 0;
-          nNewNodeBase->m_linktofull.m_next = 0;
-          nNewNodeBase->dwFlags = CELLIST_OF_TERM(pFreeListSlot)->dwFlags;
-          nNewNodeBase->nFormat = CELLIST_OF_TERM(pFreeListSlot)->nFormat;
-          nNewNodeBase->pRawData = CELLIST_OF_TERM(pFreeListSlot)->pRawData;
-          nNewNodeBase->nFrameCount = CELLIST_OF_TERM(pFreeListSlot)->nFrameCount;
-          nNewNodeBase->nDirections = CELLIST_OF_TERM(pFreeListSlot)->nDirections;
-          pActiveNext = &nNewNodeBase->m_frames.m_terminator;
-          pActiveNext->m_prevlink = 0;
-          nNewNodeBase->m_frames.m_terminator.m_next = 0;
-          nAllocPolicy = CELLIST_OF_TERM(pFreeListSlot)->m_frames.m_linkoffset;
-          pActiveNext->m_prevlink = pActiveNext;
-          nNewNodeBase->m_frames.m_linkoffset = nAllocPolicy;
-          nNewNodeBase->m_frames.m_terminator.m_next = ~(uintptr_t)pActiveNext;
-        }
-
-        CELLIST_OF_TERM(pFreeListSlot)->m_frames.UnlinkAll();
-        pActiveNext = pFreeListSlot->m_prevlink;
-        if (pActiveNext) {
-          nCopyCount = pFreeListSlot->m_next;
-          pFreeListEntry = (TSLink<::TCELENTRY>**)D2_StormNextLink(pFreeListSlot, -1);
-          *pFreeListEntry = pActiveNext;
-          pFreeListSlot->m_prevlink->m_next = pFreeListSlot->m_next;
-          pFreeListSlot->m_prevlink = 0;
-          pFreeListSlot->m_next = 0;
-        }
-
-        ((TSHashObject<::CELLIST, HASHKEY_NONE>*)CELLIST_OF_TERM(pFreeListSlot))->Destructor();
-        pFreeListSlot = (TSLink<::TCELENTRY>*)((char*)pFreeListSlot + sizeof(::CELLIST));
-        nAlloc--;
-      } while (nAlloc);
-    }
-
-    Storm::Source::SMem::SMemFree(pOldBlock, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
 }
-
-#undef CELLIST_OF_TERM
-#undef CELLIST_TERM_OFFSET
 
 
 template<> void TSGrowableArray<CELLIST>::Reserve(uint32_t nCount, int32_t bRound) {
@@ -819,16 +676,7 @@ template<> ::CELLIST * __thiscall TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::In
     TSLink<::CELLIST>** pBackLink;
     ::CELLIST* pNewNode = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, dwFlags | 8);
     if (pNewNode) {
-      TSLink<::TCELENTRY>* pTVar1;
-      pNewNode->m_linktoslot.m_prevlink = 0;
-      pNewNode->m_linktoslot.m_next = 0;
-      pNewNode->m_linktofull.m_prevlink = 0;
-      pNewNode->m_linktofull.m_next = 0;
-      pNewNode->m_frames.m_terminator.m_next = 0;
-      pTVar1 = &pNewNode->m_frames.m_terminator;
-      pTVar1->m_prevlink = pTVar1;
-      pNewNode->m_frames.m_terminator.m_next = ~(uintptr_t)pTVar1;
-      pNewNode->m_frames.m_linkoffset = 0;
+      pNewNode->Constructor();
       ppInsertSlot = (TSLink<::CELLIST>*)((intptr_t)&pNewNode->m_hashval + pList->m_linkoffset);
     } else {
       pNewNode = 0;
@@ -905,33 +753,11 @@ template<> __attribute__((noinline)) inline int32_t TSHashTable<CELLIST, HASHKEY
 
 // Destructor: free all chunk lists and pool nodes, unlink free lists, call base hash table dtor
 template<> __attribute__((noinline)) inline void TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Destructor() {
-    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>** pBackLink;
     this->pVtable = (TSHashTable<::CELLIST, HASHKEY_NONE>::Vtable*)(void*)TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>::vftable;
     this->tChunkList.Clear();
     this->tReuseList.Clear();
-    this->tChunkList.UnlinkAll();
-    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pPoolNext = this->tChunkList.m_terminator.m_prevlink;
-    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pTVar1 = &this->tChunkList.m_terminator;
-    if (pPoolNext) {
-      pBackLink = (TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>**)D2_StormNextLink(pTVar1, -1);
-      *pBackLink = pPoolNext;
-      pTVar1->m_prevlink->m_next = pTVar1->m_next;
-      pTVar1->m_prevlink = 0;
-      pTVar1->m_next = 0;
-    }
-
-    this->tReuseList.UnlinkAll();
-    TSLink<::CELLIST>* pCelListNext = this->tReuseList.m_terminator.m_prevlink;
-    TSLink<::CELLIST>* pTVar2 = &this->tReuseList.m_terminator;
-    if (pCelListNext) {
-      TSLink<::CELLIST>** pCelListBackLink;
-      pCelListBackLink = (TSLink<::CELLIST>**)D2_StormNextLink(pTVar2, -1);
-      *pCelListBackLink = pCelListNext;
-      pTVar2->m_prevlink->m_next = pTVar2->m_next;
-      pTVar2->m_prevlink = 0;
-      pTVar2->m_next = 0;
-    }
-
+    this->tChunkList.Destructor();
+    this->tReuseList.Destructor();
     this->TSHashTable<::CELLIST, HASHKEY_NONE>::Destructor();
 }
 

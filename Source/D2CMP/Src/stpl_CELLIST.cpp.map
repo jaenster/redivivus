@@ -965,6 +965,23 @@
     },
     {
       "name": "Constructor",
+      "address": "00602910",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00602910"
+        }
+      ],
+      "namespace": "TSExplicitList<CELLIST, -572662307>",
+      "calledFunctions": [
+        "Constructor"
+      ],
+      "usedTypes": [
+        "TSExplicitList<CELLIST, -572662307>"
+      ]
+    },
+    {
+      "name": "Constructor",
       "address": "00602930",
       "lines": [
         {

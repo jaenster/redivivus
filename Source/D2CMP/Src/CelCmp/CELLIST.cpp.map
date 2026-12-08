@@ -12,7 +12,7 @@
           "address": "00602b20"
         }
       ],
-      "namespace": "D2CMP::SRC::CelCmp::CELLIST",
+      "namespace": "CELLIST",
       "calledFunctions": [
         "Destructor",
         "UnlinkAll"
@@ -103,7 +103,7 @@
           "address": "006040b0"
         }
       ],
-      "namespace": "D2CMP::SRC::CelCmp::CELLIST",
+      "namespace": "CELLIST",
       "calledFunctions": [
         "CopyConstructor"
       ],

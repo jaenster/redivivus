@@ -590,33 +590,11 @@ template<> inline TSHashTable<::SGAMEDATA, HASHKEY_NONE>* TSHashTable<SGAMEDATA,
 }
 
 template<> inline void TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::Destructor() {
-    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>** pPrevLink;
     this->pVtable = (TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Vtable*)(void*)TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>::vftable;
     this->tChunkList.Clear();
     this->tReuseList.Clear();
-    this->tChunkList.UnlinkAll();
-    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pNode = this->tChunkList.m_terminator.m_prevlink;
-    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pTVar1 = &this->tChunkList.m_terminator;
-    if (pNode) {
-      pPrevLink = (TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>**)D2_StormNextLink(pTVar1, -1);
-      *pPrevLink = pNode;
-      pTVar1->m_prevlink->m_next = pTVar1->m_next;
-      pTVar1->m_prevlink = 0;
-      pTVar1->m_next = 0;
-    }
-
-    this->tReuseList.UnlinkAll();
-    TSLink<::SGAMEDATA>* pTVar3 = this->tReuseList.m_terminator.m_prevlink;
-    TSLink<::SGAMEDATA>* pTVar2 = &this->tReuseList.m_terminator;
-    if (pTVar3) {
-      TSLink<::SGAMEDATA>** pPrevLink2;
-      pPrevLink2 = (TSLink<::SGAMEDATA>**)D2_StormNextLink(pTVar2, -1);
-      *pPrevLink2 = pTVar3;
-      pTVar2->m_prevlink->m_next = pTVar2->m_next;
-      pTVar2->m_prevlink = 0;
-      pTVar2->m_next = 0;
-    }
-
+    this->tChunkList.Destructor();
+    this->tReuseList.Destructor();
     this->TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Destructor();
 }
 
