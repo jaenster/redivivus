@@ -1096,7 +1096,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ObjectsTxt {
     /* 0x1B4 */ eD2ObjectClientFn ClientFn;
     /* 0x1B5 */ bool Overlay;
     /* 0x1B6 */ char BlockMissile;
-    /* 0x1B7 */ bool DrawUnder;
+    /* 0x1B7 */ uint8_t DrawUnder;
     /* 0x1B8 */ bool OpenWarp;
     /* 0x1B9 */ uint8_t field_0x1b9;
     /* 0x1BA */ uint8_t field_0x1ba;

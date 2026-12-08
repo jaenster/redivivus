@@ -1013,7 +1013,7 @@ void __stdcall DRAW_EquipmentNeedArrows() {
 }; D2_STATIC_GUARD(gaInventoryWarningItems_nWarningKind_col, "D2Client::UI::Panel::DRAW_EquipmentNeedArrows::gaInventoryWarningItems_nWarningKind_col");
     static unsigned int gnInventoryWarningItemCount = 0x5; D2_STATIC_GUARD(gnInventoryWarningItemCount, "D2Client::UI::Panel::DRAW_EquipmentNeedArrows::gnInventoryWarningItemCount");
 
-    bool bQntWarning;
+    uint8_t bQntWarning;
     eInventoryPage eCarriedItemPage;
     int32_t bShoots;
     eD2ItemTypes eAmmoType;
