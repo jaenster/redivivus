@@ -5252,6 +5252,7 @@ export interface NS_D2Common<T extends Tier> {
     readonly "SetCount_Unreferenced_00610830": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined, nCount: number) => void>;
     readonly "thunk_Destructor_0060f930": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined) => void>;
     readonly "thunk_Destructor_00610080": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined) => void>;
+    readonly "thunk_Destructor_Unref_0060ee30": EngineFunction<(this: void, pThis: P<T, "TSHashObject_StringEntryNode_HASHKEY_STRI"> | undefined) => void>;
 }
 export interface NS_D2Common_COMPOSIT<T extends Tier> {
     readonly "Composit": NS_D2Common_COMPOSIT_Composit<T>;

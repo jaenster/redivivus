@@ -4,93 +4,93 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13792 = &SBMP_ValidateTGAHeader; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13793 = &SBMP_DecodeTGAPalette; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13794 = &SBMP_DecodeTGAPixels; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13795 = &SBMP_DecodeTgaFile; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13796 = &SBMP_LoadFromMemory; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13797 = &SBMP_WriteTGA; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13798 = &SBMP_FlipImage; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13799 = &SBMP_FlushPacket; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13800 = &SBMP_Output; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13801 = &SBMP_CompressPcxRow; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13802 = &SBMP_EncodePcx256File; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13803 = &SBMP_UncompressPcxImage; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13804 = &SBMP_FindExtension; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13805 = &SBMP_DetermineImageType; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13806 = &SBMP_DecodeBmpFile; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13807 = &SBMP_DecodeBmpMem; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13808 = &SBMP_EncodeBmp256File; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13809 = &SBMP_ClearBlock; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13810 = &SBMP_CompressGifByte; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13811 = &SBMP_CompressGifImage; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13812 = &SBMP_EncodeGif256File; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13813 = &SBMP_DecodePcxFile; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13814 = &SBMP_DecodePcxMem; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13815 = &SBmpDecodeImage; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13816 = &SBmpLoadImage; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13817 = &SBmpSaveImageEx; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13818 = &SBmpAllocLoadImage; }
-namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13819 = &SBmpSaveImage; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13793 = &SBMP_ValidateTGAHeader; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13794 = &SBMP_DecodeTGAPalette; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13795 = &SBMP_DecodeTGAPixels; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13796 = &SBMP_DecodeTgaFile; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13797 = &SBMP_LoadFromMemory; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13798 = &SBMP_WriteTGA; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13799 = &SBMP_FlipImage; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13800 = &SBMP_FlushPacket; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13801 = &SBMP_Output; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13802 = &SBMP_CompressPcxRow; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13803 = &SBMP_EncodePcx256File; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13804 = &SBMP_UncompressPcxImage; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13805 = &SBMP_FindExtension; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13806 = &SBMP_DetermineImageType; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13807 = &SBMP_DecodeBmpFile; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13808 = &SBMP_DecodeBmpMem; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13809 = &SBMP_EncodeBmp256File; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13810 = &SBMP_ClearBlock; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13811 = &SBMP_CompressGifByte; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13812 = &SBMP_CompressGifImage; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13813 = &SBMP_EncodeGif256File; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13814 = &SBMP_DecodePcxFile; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13815 = &SBMP_DecodePcxMem; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13816 = &SBmpDecodeImage; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13817 = &SBmpLoadImage; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13818 = &SBmpSaveImageEx; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13819 = &SBmpAllocLoadImage; }
+namespace Storm::Source::SBMP { constexpr auto d2lua_ov_13820 = &SBmpSaveImage; }
 
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_ValidateTGAHeader", ::Storm::Source::SBMP::d2lua_ov_13792, "np");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_DecodeTGAPalette", ::Storm::Source::SBMP::d2lua_ov_13793, "nppnp");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_DecodeTGAPixels", ::Storm::Source::SBMP::d2lua_ov_13794, "nppnpn");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_DecodeTgaFile", ::Storm::Source::SBMP::d2lua_ov_13795, "nppppnpp");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_LoadFromMemory", ::Storm::Source::SBMP::d2lua_ov_13796, "npnppnppp");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_WriteTGA", ::Storm::Source::SBMP::d2lua_ov_13797, "npppnnnn");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_FlipImage", ::Storm::Source::SBMP::d2lua_ov_13798, "vppnnnn");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_FlushPacket", ::Storm::Source::SBMP::d2lua_ov_13799, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_Output", ::Storm::Source::SBMP::d2lua_ov_13800, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_CompressPcxRow", ::Storm::Source::SBMP::d2lua_ov_13801, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_EncodePcx256File", ::Storm::Source::SBMP::d2lua_ov_13802, "npppnn");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_UncompressPcxImage", ::Storm::Source::SBMP::d2lua_ov_13803, "vppnnnnn");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_FindExtension", ::Storm::Source::SBMP::d2lua_ov_13804, "pp");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_DetermineImageType", ::Storm::Source::SBMP::d2lua_ov_13805, "nn");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_DecodeBmpFile", ::Storm::Source::SBMP::d2lua_ov_13806, "npppnppp");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_DecodeBmpMem", ::Storm::Source::SBMP::d2lua_ov_13807, "npppnppp");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_EncodeBmp256File", ::Storm::Source::SBMP::d2lua_ov_13808, "npnppn");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_ClearBlock", ::Storm::Source::SBMP::d2lua_ov_13809, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_CompressGifByte", ::Storm::Source::SBMP::d2lua_ov_13810, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_CompressGifImage", ::Storm::Source::SBMP::d2lua_ov_13811, "nnpp");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_EncodeGif256File", ::Storm::Source::SBMP::d2lua_ov_13812, "npppnn");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_DecodePcxFile", ::Storm::Source::SBMP::d2lua_ov_13813, "npppnppp");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_DecodePcxMem", ::Storm::Source::SBMP::d2lua_ov_13814, "npnppnppp");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBmpDecodeImage", ::Storm::Source::SBMP::d2lua_ov_13815, "nnpnppnppp");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBmpLoadImage", ::Storm::Source::SBMP::d2lua_ov_13816, "npppnppp");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBmpSaveImageEx", ::Storm::Source::SBMP::d2lua_ov_13817, "npppnnnn");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBmpAllocLoadImage", ::Storm::Source::SBMP::d2lua_ov_13818, "nppppppnp");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBmpSaveImage", ::Storm::Source::SBMP::d2lua_ov_13819, "npppnnn");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_ValidateTGAHeader", ::Storm::Source::SBMP::d2lua_ov_13793, "np");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_DecodeTGAPalette", ::Storm::Source::SBMP::d2lua_ov_13794, "nppnp");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_DecodeTGAPixels", ::Storm::Source::SBMP::d2lua_ov_13795, "nppnpn");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_DecodeTgaFile", ::Storm::Source::SBMP::d2lua_ov_13796, "nppppnpp");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_LoadFromMemory", ::Storm::Source::SBMP::d2lua_ov_13797, "npnppnppp");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_WriteTGA", ::Storm::Source::SBMP::d2lua_ov_13798, "npppnnnn");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_FlipImage", ::Storm::Source::SBMP::d2lua_ov_13799, "vppnnnn");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_FlushPacket", ::Storm::Source::SBMP::d2lua_ov_13800, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_Output", ::Storm::Source::SBMP::d2lua_ov_13801, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_CompressPcxRow", ::Storm::Source::SBMP::d2lua_ov_13802, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_EncodePcx256File", ::Storm::Source::SBMP::d2lua_ov_13803, "npppnn");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_UncompressPcxImage", ::Storm::Source::SBMP::d2lua_ov_13804, "vppnnnnn");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_FindExtension", ::Storm::Source::SBMP::d2lua_ov_13805, "pp");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_DetermineImageType", ::Storm::Source::SBMP::d2lua_ov_13806, "nn");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_DecodeBmpFile", ::Storm::Source::SBMP::d2lua_ov_13807, "npppnppp");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_DecodeBmpMem", ::Storm::Source::SBMP::d2lua_ov_13808, "npppnppp");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_EncodeBmp256File", ::Storm::Source::SBMP::d2lua_ov_13809, "npnppn");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_ClearBlock", ::Storm::Source::SBMP::d2lua_ov_13810, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_CompressGifByte", ::Storm::Source::SBMP::d2lua_ov_13811, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_CompressGifImage", ::Storm::Source::SBMP::d2lua_ov_13812, "nnpp");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_EncodeGif256File", ::Storm::Source::SBMP::d2lua_ov_13813, "npppnn");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_DecodePcxFile", ::Storm::Source::SBMP::d2lua_ov_13814, "npppnppp");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_DecodePcxMem", ::Storm::Source::SBMP::d2lua_ov_13815, "npnppnppp");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBmpDecodeImage", ::Storm::Source::SBMP::d2lua_ov_13816, "nnpnppnppp");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBmpLoadImage", ::Storm::Source::SBMP::d2lua_ov_13817, "npppnppp");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBmpSaveImageEx", ::Storm::Source::SBMP::d2lua_ov_13818, "npppnnnn");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBmpAllocLoadImage", ::Storm::Source::SBMP::d2lua_ov_13819, "nppppppnp");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBmpSaveImage", ::Storm::Source::SBMP::d2lua_ov_13820, "npppnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13792, "Storm.Source.SBMP.SBMP_ValidateTGAHeader", ::Storm::Source::SBMP::d2lua_ov_13792, 6, "np", "TGAHeaderStrc"),
-    D2LUA_OV(13793, "Storm.Source.SBMP.SBMP_DecodeTGAPalette", ::Storm::Source::SBMP::d2lua_ov_13793, 6, "nppnp", "D2TgaHeaderStrc|uint8_t|uint32_t"),
-    D2LUA_OV(13794, "Storm.Source.SBMP.SBMP_DecodeTGAPixels", ::Storm::Source::SBMP::d2lua_ov_13794, 6, "nppnpn", "D2TgaHeaderStrc|uint8_t|uint8_t"),
-    D2LUA_OV(13795, "Storm.Source.SBMP.SBMP_DecodeTgaFile", ::Storm::Source::SBMP::d2lua_ov_13795, 6, "nppppnpp", "D2MPQFileStrc|void|uint8_t|uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(13796, "Storm.Source.SBMP.SBMP_LoadFromMemory", ::Storm::Source::SBMP::d2lua_ov_13796, 6, "npnppnppp", "D2TgaHeaderStrc|uint32_t|uint8_t|uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(13797, "Storm.Source.SBMP.SBMP_WriteTGA", ::Storm::Source::SBMP::d2lua_ov_13797, 6, "npppnnnn", "HANDLE|uint8_t|PALETTEENTRY"),
-    D2LUA_OV(13798, "Storm.Source.SBMP.SBMP_FlipImage", ::Storm::Source::SBMP::d2lua_ov_13798, 6, "vppnnnn", "void|uint8_t"),
-    D2LUA_OV(13799, "Storm.Source.SBMP.SBMP_FlushPacket", ::Storm::Source::SBMP::d2lua_ov_13799, 6, "vpp", "D2GifLzwEncoderStrc|uint8_t"),
-    D2LUA_OV(13800, "Storm.Source.SBMP.SBMP_Output", ::Storm::Source::SBMP::d2lua_ov_13800, 6, "vppn", "D2GifLzwEncoderStrc|uint8_t"),
-    D2LUA_OV(13801, "Storm.Source.SBMP.SBMP_CompressPcxRow", ::Storm::Source::SBMP::d2lua_ov_13801, 6, "vppn", "uint8_t|uint8_t"),
-    D2LUA_OV(13802, "Storm.Source.SBMP.SBMP_EncodePcx256File", ::Storm::Source::SBMP::d2lua_ov_13802, 6, "npppnn", "HANDLE|PALETTEENTRY|uint8_t"),
-    D2LUA_OV(13803, "Storm.Source.SBMP.SBMP_UncompressPcxImage", ::Storm::Source::SBMP::d2lua_ov_13803, 6, "vppnnnnn", "uint8_t|uint8_t"),
-    D2LUA_OV(13804, "Storm.Source.SBMP.SBMP_FindExtension", ::Storm::Source::SBMP::d2lua_ov_13804, 6, "pp", "char|char"),
-    D2LUA_OV(13805, "Storm.Source.SBMP.SBMP_DetermineImageType", ::Storm::Source::SBMP::d2lua_ov_13805, 6, "nn", ""),
-    D2LUA_OV(13806, "Storm.Source.SBMP.SBMP_DecodeBmpFile", ::Storm::Source::SBMP::d2lua_ov_13806, 6, "npppnppp", "D2MPQFileStrc|void|void|int|int|uint32_t"),
-    D2LUA_OV(13807, "Storm.Source.SBMP.SBMP_DecodeBmpMem", ::Storm::Source::SBMP::d2lua_ov_13807, 6, "npppnppp", "uint8_t|uint8_t|void|int|int|uint32_t"),
-    D2LUA_OV(13808, "Storm.Source.SBMP.SBMP_EncodeBmp256File", ::Storm::Source::SBMP::d2lua_ov_13808, 6, "npnppn", "uint8_t|HANDLE|void"),
-    D2LUA_OV(13809, "Storm.Source.SBMP.SBMP_ClearBlock", ::Storm::Source::SBMP::d2lua_ov_13809, 6, "vpp", "D2GifLzwEncoderStrc|uint8_t"),
-    D2LUA_OV(13810, "Storm.Source.SBMP.SBMP_CompressGifByte", ::Storm::Source::SBMP::d2lua_ov_13810, 6, "vppn", "D2GifLzwEncoderStrc|uint8_t"),
-    D2LUA_OV(13811, "Storm.Source.SBMP.SBMP_CompressGifImage", ::Storm::Source::SBMP::d2lua_ov_13811, 6, "nnpp", "uint8_t|uint8_t"),
-    D2LUA_OV(13812, "Storm.Source.SBMP.SBMP_EncodeGif256File", ::Storm::Source::SBMP::d2lua_ov_13812, 6, "npppnn", "HANDLE|PALETTEENTRY|uint8_t"),
-    D2LUA_OV(13813, "Storm.Source.SBMP.SBMP_DecodePcxFile", ::Storm::Source::SBMP::d2lua_ov_13813, 6, "npppnppp", "D2MPQFileStrc|uint8_t|uint8_t|uint32_t|int|int"),
-    D2LUA_OV(13814, "Storm.Source.SBMP.SBMP_DecodePcxMem", ::Storm::Source::SBMP::d2lua_ov_13814, 6, "npnppnppp", "D2PcxHeaderStrc|uint8_t|uint8_t|uint32_t|int|int"),
-    D2LUA_OV(13815, "Storm.Source.SBMP.SBmpDecodeImage", ::Storm::Source::SBMP::d2lua_ov_13815, 6, "nnpnppnppp", "void|void|uint8_t|uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(13816, "Storm.Source.SBMP.SBmpLoadImage", ::Storm::Source::SBMP::d2lua_ov_13816, 6, "npppnppp", "char|void|void|uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(13817, "Storm.Source.SBMP.SBmpSaveImageEx", ::Storm::Source::SBMP::d2lua_ov_13817, 6, "npppnnnn", "LPCSTR|uint8_t|uint8_t"),
-    D2LUA_OV(13818, "Storm.Source.SBMP.SBmpAllocLoadImage", ::Storm::Source::SBMP::d2lua_ov_13818, 6, "nppppppnp", "char|void|void|uint32_t|uint32_t|uint32_t|pfnSBmpAllocCallback"),
-    D2LUA_OV(13819, "Storm.Source.SBMP.SBmpSaveImage", ::Storm::Source::SBMP::d2lua_ov_13819, 6, "npppnnn", "LPCSTR|uint8_t|uint8_t"),
+    D2LUA_OV(13793, "Storm.Source.SBMP.SBMP_ValidateTGAHeader", ::Storm::Source::SBMP::d2lua_ov_13793, 6, "np", "TGAHeaderStrc"),
+    D2LUA_OV(13794, "Storm.Source.SBMP.SBMP_DecodeTGAPalette", ::Storm::Source::SBMP::d2lua_ov_13794, 6, "nppnp", "D2TgaHeaderStrc|uint8_t|uint32_t"),
+    D2LUA_OV(13795, "Storm.Source.SBMP.SBMP_DecodeTGAPixels", ::Storm::Source::SBMP::d2lua_ov_13795, 6, "nppnpn", "D2TgaHeaderStrc|uint8_t|uint8_t"),
+    D2LUA_OV(13796, "Storm.Source.SBMP.SBMP_DecodeTgaFile", ::Storm::Source::SBMP::d2lua_ov_13796, 6, "nppppnpp", "D2MPQFileStrc|void|uint8_t|uint32_t|uint32_t|uint32_t"),
+    D2LUA_OV(13797, "Storm.Source.SBMP.SBMP_LoadFromMemory", ::Storm::Source::SBMP::d2lua_ov_13797, 6, "npnppnppp", "D2TgaHeaderStrc|uint32_t|uint8_t|uint32_t|uint32_t|uint32_t"),
+    D2LUA_OV(13798, "Storm.Source.SBMP.SBMP_WriteTGA", ::Storm::Source::SBMP::d2lua_ov_13798, 6, "npppnnnn", "HANDLE|uint8_t|PALETTEENTRY"),
+    D2LUA_OV(13799, "Storm.Source.SBMP.SBMP_FlipImage", ::Storm::Source::SBMP::d2lua_ov_13799, 6, "vppnnnn", "void|uint8_t"),
+    D2LUA_OV(13800, "Storm.Source.SBMP.SBMP_FlushPacket", ::Storm::Source::SBMP::d2lua_ov_13800, 6, "vpp", "D2GifLzwEncoderStrc|uint8_t"),
+    D2LUA_OV(13801, "Storm.Source.SBMP.SBMP_Output", ::Storm::Source::SBMP::d2lua_ov_13801, 6, "vppn", "D2GifLzwEncoderStrc|uint8_t"),
+    D2LUA_OV(13802, "Storm.Source.SBMP.SBMP_CompressPcxRow", ::Storm::Source::SBMP::d2lua_ov_13802, 6, "vppn", "uint8_t|uint8_t"),
+    D2LUA_OV(13803, "Storm.Source.SBMP.SBMP_EncodePcx256File", ::Storm::Source::SBMP::d2lua_ov_13803, 6, "npppnn", "HANDLE|PALETTEENTRY|uint8_t"),
+    D2LUA_OV(13804, "Storm.Source.SBMP.SBMP_UncompressPcxImage", ::Storm::Source::SBMP::d2lua_ov_13804, 6, "vppnnnnn", "uint8_t|uint8_t"),
+    D2LUA_OV(13805, "Storm.Source.SBMP.SBMP_FindExtension", ::Storm::Source::SBMP::d2lua_ov_13805, 6, "pp", "char|char"),
+    D2LUA_OV(13806, "Storm.Source.SBMP.SBMP_DetermineImageType", ::Storm::Source::SBMP::d2lua_ov_13806, 6, "nn", ""),
+    D2LUA_OV(13807, "Storm.Source.SBMP.SBMP_DecodeBmpFile", ::Storm::Source::SBMP::d2lua_ov_13807, 6, "npppnppp", "D2MPQFileStrc|void|void|int|int|uint32_t"),
+    D2LUA_OV(13808, "Storm.Source.SBMP.SBMP_DecodeBmpMem", ::Storm::Source::SBMP::d2lua_ov_13808, 6, "npppnppp", "uint8_t|uint8_t|void|int|int|uint32_t"),
+    D2LUA_OV(13809, "Storm.Source.SBMP.SBMP_EncodeBmp256File", ::Storm::Source::SBMP::d2lua_ov_13809, 6, "npnppn", "uint8_t|HANDLE|void"),
+    D2LUA_OV(13810, "Storm.Source.SBMP.SBMP_ClearBlock", ::Storm::Source::SBMP::d2lua_ov_13810, 6, "vpp", "D2GifLzwEncoderStrc|uint8_t"),
+    D2LUA_OV(13811, "Storm.Source.SBMP.SBMP_CompressGifByte", ::Storm::Source::SBMP::d2lua_ov_13811, 6, "vppn", "D2GifLzwEncoderStrc|uint8_t"),
+    D2LUA_OV(13812, "Storm.Source.SBMP.SBMP_CompressGifImage", ::Storm::Source::SBMP::d2lua_ov_13812, 6, "nnpp", "uint8_t|uint8_t"),
+    D2LUA_OV(13813, "Storm.Source.SBMP.SBMP_EncodeGif256File", ::Storm::Source::SBMP::d2lua_ov_13813, 6, "npppnn", "HANDLE|PALETTEENTRY|uint8_t"),
+    D2LUA_OV(13814, "Storm.Source.SBMP.SBMP_DecodePcxFile", ::Storm::Source::SBMP::d2lua_ov_13814, 6, "npppnppp", "D2MPQFileStrc|uint8_t|uint8_t|uint32_t|int|int"),
+    D2LUA_OV(13815, "Storm.Source.SBMP.SBMP_DecodePcxMem", ::Storm::Source::SBMP::d2lua_ov_13815, 6, "npnppnppp", "D2PcxHeaderStrc|uint8_t|uint8_t|uint32_t|int|int"),
+    D2LUA_OV(13816, "Storm.Source.SBMP.SBmpDecodeImage", ::Storm::Source::SBMP::d2lua_ov_13816, 6, "nnpnppnppp", "void|void|uint8_t|uint32_t|uint32_t|uint32_t"),
+    D2LUA_OV(13817, "Storm.Source.SBMP.SBmpLoadImage", ::Storm::Source::SBMP::d2lua_ov_13817, 6, "npppnppp", "char|void|void|uint32_t|uint32_t|uint32_t"),
+    D2LUA_OV(13818, "Storm.Source.SBMP.SBmpSaveImageEx", ::Storm::Source::SBMP::d2lua_ov_13818, 6, "npppnnnn", "LPCSTR|uint8_t|uint8_t"),
+    D2LUA_OV(13819, "Storm.Source.SBMP.SBmpAllocLoadImage", ::Storm::Source::SBMP::d2lua_ov_13819, 6, "nppppppnp", "char|void|void|uint32_t|uint32_t|uint32_t|pfnSBmpAllocCallback"),
+    D2LUA_OV(13820, "Storm.Source.SBMP.SBmpSaveImage", ::Storm::Source::SBMP::d2lua_ov_13820, 6, "npppnnn", "LPCSTR|uint8_t|uint8_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_Source_SBMP = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

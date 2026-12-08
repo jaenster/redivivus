@@ -648,6 +648,15 @@ void __fastcall thunk_Destructor(TSGrowableArray<TSExplicitList<StringEntryNode,
     pThis->Destructor();
 }
 
+// stpl-orphan: StringEntryNode's destructor, which only runs its TSHashObject base's
+// JMP thunk
+void __fastcall thunk_Destructor_Unref_0060ee30(TSHashObject<::StringEntryNode, ::HASHKEY_STRI>* pThis, int) {
+    pThis->Destructor();
+}
+
+;
+}
+
 template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Destructor() {
     TSExplicitList<::MappingEntryNode, -572662307>* pBucket;
     TSLink<::MappingEntryNode>* nHead;
