@@ -4,99 +4,99 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11592 = &BeginScene; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11593 = static_cast<BOOL (__fastcall *)(int32_t)>(&SetGamma); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11594 = &CheckGamma; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11595 = &EndScene1; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11596 = &EndScene2; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11597 = &GetBackBuffer; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11598 = &GetScreenSize; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11599 = &SetPalette; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11600 = &RENDERER_GLIDE_ScalePaletteValue; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11601 = &SetPaletteTable; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11602 = &ActivateWindow; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11603 = static_cast<BOOL (__fastcall *)(int32_t, intptr_t)>(&SetOption); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11604 = &RENDERER_GLIDE_SetTextureMode; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11605 = &RENDERER_GLIDE_SetColorCombine; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11606 = &RENDERER_GLIDE_SetAlphaBlendMode; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11607 = &RENDERER_GLIDE_SetTextureFiltering; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11608 = &GetRenderStatistics; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11609 = &RENDERER_GLIDE_IsPerspectiveMode; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11610 = &RENDERER_GLIDE_InitTextureMemory; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11611 = &Unreferenced_00509a70; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11612 = &RENDERER_GLIDE_DestroyWindow; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11613 = static_cast<void (__fastcall *)(char *, int32_t, void *)>(&PlayCutScene); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11614 = &RENDERER_GLIDE_InitWindow; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11615 = &Release; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11616 = static_cast<BOOL (__fastcall *)(HWND, int32_t)>(&CreateWindow); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11617 = static_cast<void (__fastcall *)(HWND, int32_t, int32_t)>(&EndCutScene); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11618 = &ResizeWindow; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11619 = &thunk_Release; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11620 = &BeginCutScene; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11621 = &InitPerspective; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11588 = &BeginScene; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11589 = static_cast<BOOL (__fastcall *)(int32_t)>(&SetGamma); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11590 = &CheckGamma; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11591 = &EndScene1; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11592 = &EndScene2; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11593 = &GetBackBuffer; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11594 = &GetScreenSize; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11595 = &SetPalette; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11596 = &RENDERER_GLIDE_ScalePaletteValue; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11597 = &SetPaletteTable; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11598 = &ActivateWindow; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11599 = static_cast<BOOL (__fastcall *)(int32_t, intptr_t)>(&SetOption); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11600 = &RENDERER_GLIDE_SetTextureMode; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11601 = &RENDERER_GLIDE_SetColorCombine; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11602 = &RENDERER_GLIDE_SetAlphaBlendMode; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11603 = &RENDERER_GLIDE_SetTextureFiltering; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11604 = &GetRenderStatistics; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11605 = &RENDERER_GLIDE_IsPerspectiveMode; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11606 = &RENDERER_GLIDE_InitTextureMemory; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11607 = &Unreferenced_00509a70; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11608 = &RENDERER_GLIDE_DestroyWindow; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11609 = static_cast<void (__fastcall *)(char *, int32_t, void *)>(&PlayCutScene); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11610 = &RENDERER_GLIDE_InitWindow; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11611 = &Release; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11612 = static_cast<BOOL (__fastcall *)(HWND, int32_t)>(&CreateWindow); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11613 = static_cast<void (__fastcall *)(HWND, int32_t, int32_t)>(&EndCutScene); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11614 = &ResizeWindow; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11615 = &thunk_Release; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11616 = &BeginCutScene; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11617 = &InitPerspective; }
 
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.BeginScene", ::D2Glide::Renderer::Glide::d2lua_ov_11592, "nnnnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.SetGamma", ::D2Glide::Renderer::Glide::d2lua_ov_11593, "nn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.CheckGamma", ::D2Glide::Renderer::Glide::d2lua_ov_11594, "n");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.EndScene1", ::D2Glide::Renderer::Glide::d2lua_ov_11595, "n");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.EndScene2", ::D2Glide::Renderer::Glide::d2lua_ov_11596, "n");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GetBackBuffer", ::D2Glide::Renderer::Glide::d2lua_ov_11597, "np");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GetScreenSize", ::D2Glide::Renderer::Glide::d2lua_ov_11598, "npp");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.SetPalette", ::D2Glide::Renderer::Glide::d2lua_ov_11599, "vp");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_ScalePaletteValue", ::D2Glide::Renderer::Glide::d2lua_ov_11600, "nn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.SetPaletteTable", ::D2Glide::Renderer::Glide::d2lua_ov_11601, "vp");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.ActivateWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11602, "n");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.SetOption", ::D2Glide::Renderer::Glide::d2lua_ov_11603, "nnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_SetTextureMode", ::D2Glide::Renderer::Glide::d2lua_ov_11604, "vn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_SetColorCombine", ::D2Glide::Renderer::Glide::d2lua_ov_11605, "vn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_SetAlphaBlendMode", ::D2Glide::Renderer::Glide::d2lua_ov_11606, "vn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_SetTextureFiltering", ::D2Glide::Renderer::Glide::d2lua_ov_11607, "vn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GetRenderStatistics", ::D2Glide::Renderer::Glide::d2lua_ov_11608, "p");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_IsPerspectiveMode", ::D2Glide::Renderer::Glide::d2lua_ov_11609, "n");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_InitTextureMemory", ::D2Glide::Renderer::Glide::d2lua_ov_11610, "n");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.Unreferenced_00509a70", ::D2Glide::Renderer::Glide::d2lua_ov_11611, "v");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DestroyWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11612, "n");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.PlayCutScene", ::D2Glide::Renderer::Glide::d2lua_ov_11613, "vpnp");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_InitWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11614, "nnp");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.Release", ::D2Glide::Renderer::Glide::d2lua_ov_11615, "n");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.CreateWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11616, "npn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.EndCutScene", ::D2Glide::Renderer::Glide::d2lua_ov_11617, "vpnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.ResizeWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11618, "npn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.thunk_Release", ::D2Glide::Renderer::Glide::d2lua_ov_11619, "n");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.BeginCutScene", ::D2Glide::Renderer::Glide::d2lua_ov_11620, "n");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.InitPerspective", ::D2Glide::Renderer::Glide::d2lua_ov_11621, "npp");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.BeginScene", ::D2Glide::Renderer::Glide::d2lua_ov_11588, "nnnnn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.SetGamma", ::D2Glide::Renderer::Glide::d2lua_ov_11589, "nn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.CheckGamma", ::D2Glide::Renderer::Glide::d2lua_ov_11590, "n");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.EndScene1", ::D2Glide::Renderer::Glide::d2lua_ov_11591, "n");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.EndScene2", ::D2Glide::Renderer::Glide::d2lua_ov_11592, "n");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GetBackBuffer", ::D2Glide::Renderer::Glide::d2lua_ov_11593, "np");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GetScreenSize", ::D2Glide::Renderer::Glide::d2lua_ov_11594, "npp");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.SetPalette", ::D2Glide::Renderer::Glide::d2lua_ov_11595, "vp");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_ScalePaletteValue", ::D2Glide::Renderer::Glide::d2lua_ov_11596, "nn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.SetPaletteTable", ::D2Glide::Renderer::Glide::d2lua_ov_11597, "vp");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.ActivateWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11598, "n");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.SetOption", ::D2Glide::Renderer::Glide::d2lua_ov_11599, "nnn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_SetTextureMode", ::D2Glide::Renderer::Glide::d2lua_ov_11600, "vn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_SetColorCombine", ::D2Glide::Renderer::Glide::d2lua_ov_11601, "vn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_SetAlphaBlendMode", ::D2Glide::Renderer::Glide::d2lua_ov_11602, "vn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_SetTextureFiltering", ::D2Glide::Renderer::Glide::d2lua_ov_11603, "vn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GetRenderStatistics", ::D2Glide::Renderer::Glide::d2lua_ov_11604, "p");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_IsPerspectiveMode", ::D2Glide::Renderer::Glide::d2lua_ov_11605, "n");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_InitTextureMemory", ::D2Glide::Renderer::Glide::d2lua_ov_11606, "n");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.Unreferenced_00509a70", ::D2Glide::Renderer::Glide::d2lua_ov_11607, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DestroyWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11608, "n");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.PlayCutScene", ::D2Glide::Renderer::Glide::d2lua_ov_11609, "vpnp");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_InitWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11610, "nnp");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.Release", ::D2Glide::Renderer::Glide::d2lua_ov_11611, "n");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.CreateWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11612, "npn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.EndCutScene", ::D2Glide::Renderer::Glide::d2lua_ov_11613, "vpnn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.ResizeWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11614, "npn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.thunk_Release", ::D2Glide::Renderer::Glide::d2lua_ov_11615, "n");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.BeginCutScene", ::D2Glide::Renderer::Glide::d2lua_ov_11616, "n");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.InitPerspective", ::D2Glide::Renderer::Glide::d2lua_ov_11617, "npp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11592, "D2Glide.Renderer.Glide.BeginScene", ::D2Glide::Renderer::Glide::d2lua_ov_11592, 4, "nnnnn", ""),
-    D2LUA_OV(11593, "D2Glide.Renderer.Glide.SetGamma", ::D2Glide::Renderer::Glide::d2lua_ov_11593, 4, "nn", ""),
-    D2LUA_OV(11594, "D2Glide.Renderer.Glide.CheckGamma", ::D2Glide::Renderer::Glide::d2lua_ov_11594, 4, "n", ""),
-    D2LUA_OV(11595, "D2Glide.Renderer.Glide.EndScene1", ::D2Glide::Renderer::Glide::d2lua_ov_11595, 4, "n", ""),
-    D2LUA_OV(11596, "D2Glide.Renderer.Glide.EndScene2", ::D2Glide::Renderer::Glide::d2lua_ov_11596, 4, "n", ""),
-    D2LUA_OV(11597, "D2Glide.Renderer.Glide.GetBackBuffer", ::D2Glide::Renderer::Glide::d2lua_ov_11597, 4, "np", "BYTE"),
-    D2LUA_OV(11598, "D2Glide.Renderer.Glide.GetScreenSize", ::D2Glide::Renderer::Glide::d2lua_ov_11598, 4, "npp", "int|int"),
-    D2LUA_OV(11599, "D2Glide.Renderer.Glide.SetPalette", ::D2Glide::Renderer::Glide::d2lua_ov_11599, 4, "vp", "LPPALETTEENTRY"),
-    D2LUA_OV(11600, "D2Glide.Renderer.Glide.RENDERER_GLIDE_ScalePaletteValue", ::D2Glide::Renderer::Glide::d2lua_ov_11600, 4, "nn", ""),
-    D2LUA_OV(11601, "D2Glide.Renderer.Glide.SetPaletteTable", ::D2Glide::Renderer::Glide::d2lua_ov_11601, 4, "vp", "BYTE"),
-    D2LUA_OV(11602, "D2Glide.Renderer.Glide.ActivateWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11602, 4, "n", ""),
-    D2LUA_OV(11603, "D2Glide.Renderer.Glide.SetOption", ::D2Glide::Renderer::Glide::d2lua_ov_11603, 4, "nnn", ""),
-    D2LUA_OV(11604, "D2Glide.Renderer.Glide.RENDERER_GLIDE_SetTextureMode", ::D2Glide::Renderer::Glide::d2lua_ov_11604, 4, "vn", ""),
-    D2LUA_OV(11605, "D2Glide.Renderer.Glide.RENDERER_GLIDE_SetColorCombine", ::D2Glide::Renderer::Glide::d2lua_ov_11605, 4, "vn", ""),
-    D2LUA_OV(11606, "D2Glide.Renderer.Glide.RENDERER_GLIDE_SetAlphaBlendMode", ::D2Glide::Renderer::Glide::d2lua_ov_11606, 4, "vn", ""),
-    D2LUA_OV(11607, "D2Glide.Renderer.Glide.RENDERER_GLIDE_SetTextureFiltering", ::D2Glide::Renderer::Glide::d2lua_ov_11607, 4, "vn", ""),
-    D2LUA_OV(11608, "D2Glide.Renderer.Glide.GetRenderStatistics", ::D2Glide::Renderer::Glide::d2lua_ov_11608, 4, "p", "int"),
-    D2LUA_OV(11609, "D2Glide.Renderer.Glide.RENDERER_GLIDE_IsPerspectiveMode", ::D2Glide::Renderer::Glide::d2lua_ov_11609, 4, "n", ""),
-    D2LUA_OV(11610, "D2Glide.Renderer.Glide.RENDERER_GLIDE_InitTextureMemory", ::D2Glide::Renderer::Glide::d2lua_ov_11610, 4, "n", ""),
-    D2LUA_OV(11611, "D2Glide.Renderer.Glide.Unreferenced_00509a70", ::D2Glide::Renderer::Glide::d2lua_ov_11611, 4, "v", ""),
-    D2LUA_OV(11612, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DestroyWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11612, 4, "n", ""),
-    D2LUA_OV(11613, "D2Glide.Renderer.Glide.PlayCutScene", ::D2Glide::Renderer::Glide::d2lua_ov_11613, 4, "vpnp", "char|void"),
-    D2LUA_OV(11614, "D2Glide.Renderer.Glide.RENDERER_GLIDE_InitWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11614, 4, "nnp", "HWND"),
-    D2LUA_OV(11615, "D2Glide.Renderer.Glide.Release", ::D2Glide::Renderer::Glide::d2lua_ov_11615, 4, "n", ""),
-    D2LUA_OV(11616, "D2Glide.Renderer.Glide.CreateWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11616, 4, "npn", "HWND"),
-    D2LUA_OV(11617, "D2Glide.Renderer.Glide.EndCutScene", ::D2Glide::Renderer::Glide::d2lua_ov_11617, 4, "vpnn", "HWND"),
-    D2LUA_OV(11618, "D2Glide.Renderer.Glide.ResizeWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11618, 4, "npn", "HWND"),
-    D2LUA_OV(11619, "D2Glide.Renderer.Glide.thunk_Release", ::D2Glide::Renderer::Glide::d2lua_ov_11619, 4, "n", ""),
-    D2LUA_OV(11620, "D2Glide.Renderer.Glide.BeginCutScene", ::D2Glide::Renderer::Glide::d2lua_ov_11620, 4, "n", ""),
-    D2LUA_OV(11621, "D2Glide.Renderer.Glide.InitPerspective", ::D2Glide::Renderer::Glide::d2lua_ov_11621, 4, "npp", "D2GfxSettingsStrc|D2GfxHelperStrc"),
+    D2LUA_OV(11588, "D2Glide.Renderer.Glide.BeginScene", ::D2Glide::Renderer::Glide::d2lua_ov_11588, 4, "nnnnn", ""),
+    D2LUA_OV(11589, "D2Glide.Renderer.Glide.SetGamma", ::D2Glide::Renderer::Glide::d2lua_ov_11589, 4, "nn", ""),
+    D2LUA_OV(11590, "D2Glide.Renderer.Glide.CheckGamma", ::D2Glide::Renderer::Glide::d2lua_ov_11590, 4, "n", ""),
+    D2LUA_OV(11591, "D2Glide.Renderer.Glide.EndScene1", ::D2Glide::Renderer::Glide::d2lua_ov_11591, 4, "n", ""),
+    D2LUA_OV(11592, "D2Glide.Renderer.Glide.EndScene2", ::D2Glide::Renderer::Glide::d2lua_ov_11592, 4, "n", ""),
+    D2LUA_OV(11593, "D2Glide.Renderer.Glide.GetBackBuffer", ::D2Glide::Renderer::Glide::d2lua_ov_11593, 4, "np", "BYTE"),
+    D2LUA_OV(11594, "D2Glide.Renderer.Glide.GetScreenSize", ::D2Glide::Renderer::Glide::d2lua_ov_11594, 4, "npp", "int|int"),
+    D2LUA_OV(11595, "D2Glide.Renderer.Glide.SetPalette", ::D2Glide::Renderer::Glide::d2lua_ov_11595, 4, "vp", "LPPALETTEENTRY"),
+    D2LUA_OV(11596, "D2Glide.Renderer.Glide.RENDERER_GLIDE_ScalePaletteValue", ::D2Glide::Renderer::Glide::d2lua_ov_11596, 4, "nn", ""),
+    D2LUA_OV(11597, "D2Glide.Renderer.Glide.SetPaletteTable", ::D2Glide::Renderer::Glide::d2lua_ov_11597, 4, "vp", "BYTE"),
+    D2LUA_OV(11598, "D2Glide.Renderer.Glide.ActivateWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11598, 4, "n", ""),
+    D2LUA_OV(11599, "D2Glide.Renderer.Glide.SetOption", ::D2Glide::Renderer::Glide::d2lua_ov_11599, 4, "nnn", ""),
+    D2LUA_OV(11600, "D2Glide.Renderer.Glide.RENDERER_GLIDE_SetTextureMode", ::D2Glide::Renderer::Glide::d2lua_ov_11600, 4, "vn", ""),
+    D2LUA_OV(11601, "D2Glide.Renderer.Glide.RENDERER_GLIDE_SetColorCombine", ::D2Glide::Renderer::Glide::d2lua_ov_11601, 4, "vn", ""),
+    D2LUA_OV(11602, "D2Glide.Renderer.Glide.RENDERER_GLIDE_SetAlphaBlendMode", ::D2Glide::Renderer::Glide::d2lua_ov_11602, 4, "vn", ""),
+    D2LUA_OV(11603, "D2Glide.Renderer.Glide.RENDERER_GLIDE_SetTextureFiltering", ::D2Glide::Renderer::Glide::d2lua_ov_11603, 4, "vn", ""),
+    D2LUA_OV(11604, "D2Glide.Renderer.Glide.GetRenderStatistics", ::D2Glide::Renderer::Glide::d2lua_ov_11604, 4, "p", "int"),
+    D2LUA_OV(11605, "D2Glide.Renderer.Glide.RENDERER_GLIDE_IsPerspectiveMode", ::D2Glide::Renderer::Glide::d2lua_ov_11605, 4, "n", ""),
+    D2LUA_OV(11606, "D2Glide.Renderer.Glide.RENDERER_GLIDE_InitTextureMemory", ::D2Glide::Renderer::Glide::d2lua_ov_11606, 4, "n", ""),
+    D2LUA_OV(11607, "D2Glide.Renderer.Glide.Unreferenced_00509a70", ::D2Glide::Renderer::Glide::d2lua_ov_11607, 4, "v", ""),
+    D2LUA_OV(11608, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DestroyWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11608, 4, "n", ""),
+    D2LUA_OV(11609, "D2Glide.Renderer.Glide.PlayCutScene", ::D2Glide::Renderer::Glide::d2lua_ov_11609, 4, "vpnp", "char|void"),
+    D2LUA_OV(11610, "D2Glide.Renderer.Glide.RENDERER_GLIDE_InitWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11610, 4, "nnp", "HWND"),
+    D2LUA_OV(11611, "D2Glide.Renderer.Glide.Release", ::D2Glide::Renderer::Glide::d2lua_ov_11611, 4, "n", ""),
+    D2LUA_OV(11612, "D2Glide.Renderer.Glide.CreateWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11612, 4, "npn", "HWND"),
+    D2LUA_OV(11613, "D2Glide.Renderer.Glide.EndCutScene", ::D2Glide::Renderer::Glide::d2lua_ov_11613, 4, "vpnn", "HWND"),
+    D2LUA_OV(11614, "D2Glide.Renderer.Glide.ResizeWindow", ::D2Glide::Renderer::Glide::d2lua_ov_11614, 4, "npn", "HWND"),
+    D2LUA_OV(11615, "D2Glide.Renderer.Glide.thunk_Release", ::D2Glide::Renderer::Glide::d2lua_ov_11615, 4, "n", ""),
+    D2LUA_OV(11616, "D2Glide.Renderer.Glide.BeginCutScene", ::D2Glide::Renderer::Glide::d2lua_ov_11616, 4, "n", ""),
+    D2LUA_OV(11617, "D2Glide.Renderer.Glide.InitPerspective", ::D2Glide::Renderer::Glide::d2lua_ov_11617, 4, "npp", "D2GfxSettingsStrc|D2GfxHelperStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Glide_Src_glCore = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

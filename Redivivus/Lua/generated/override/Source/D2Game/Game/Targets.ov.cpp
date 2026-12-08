@@ -4,27 +4,27 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::GAME::Targets { constexpr auto d2lua_ov_7953 = &TARGETS_AddTargetToTrackingList; }
-namespace D2Game::GAME::Targets { constexpr auto d2lua_ov_7954 = &CreateUnitNode; }
-namespace D2Game::GAME::Targets { constexpr auto d2lua_ov_7955 = &AddNodeToTable; }
-namespace D2Game::GAME::Targets { constexpr auto d2lua_ov_7956 = &UNIT_FreeUnitNodes; }
-namespace D2Game::GAME::Targets { constexpr auto d2lua_ov_7957 = &MONSTER_FreeUnitNodes; }
-namespace D2Game::GAME::Targets { constexpr auto d2lua_ov_7958 = &TARGETS_FreeAllUnitNodes; }
+namespace D2Game::GAME::Targets { constexpr auto d2lua_ov_7949 = &TARGETS_AddTargetToTrackingList; }
+namespace D2Game::GAME::Targets { constexpr auto d2lua_ov_7950 = &CreateUnitNode; }
+namespace D2Game::GAME::Targets { constexpr auto d2lua_ov_7951 = &AddNodeToTable; }
+namespace D2Game::GAME::Targets { constexpr auto d2lua_ov_7952 = &UNIT_FreeUnitNodes; }
+namespace D2Game::GAME::Targets { constexpr auto d2lua_ov_7953 = &MONSTER_FreeUnitNodes; }
+namespace D2Game::GAME::Targets { constexpr auto d2lua_ov_7954 = &TARGETS_FreeAllUnitNodes; }
 
-D2LUA_OV_CHECK("D2Game.GAME.Targets.TARGETS_AddTargetToTrackingList", ::D2Game::GAME::Targets::d2lua_ov_7953, "vpwp");
-D2LUA_OV_CHECK("D2Game.GAME.Targets.CreateUnitNode", ::D2Game::GAME::Targets::d2lua_ov_7954, "vpwpn");
-D2LUA_OV_CHECK("D2Game.GAME.Targets.AddNodeToTable", ::D2Game::GAME::Targets::d2lua_ov_7955, "vpwpn");
-D2LUA_OV_CHECK("D2Game.GAME.Targets.UNIT_FreeUnitNodes", ::D2Game::GAME::Targets::d2lua_ov_7956, "vpw");
-D2LUA_OV_CHECK("D2Game.GAME.Targets.MONSTER_FreeUnitNodes", ::D2Game::GAME::Targets::d2lua_ov_7957, "vpw");
-D2LUA_OV_CHECK("D2Game.GAME.Targets.TARGETS_FreeAllUnitNodes", ::D2Game::GAME::Targets::d2lua_ov_7958, "vp");
+D2LUA_OV_CHECK("D2Game.GAME.Targets.TARGETS_AddTargetToTrackingList", ::D2Game::GAME::Targets::d2lua_ov_7949, "vpwp");
+D2LUA_OV_CHECK("D2Game.GAME.Targets.CreateUnitNode", ::D2Game::GAME::Targets::d2lua_ov_7950, "vpwpn");
+D2LUA_OV_CHECK("D2Game.GAME.Targets.AddNodeToTable", ::D2Game::GAME::Targets::d2lua_ov_7951, "vpwpn");
+D2LUA_OV_CHECK("D2Game.GAME.Targets.UNIT_FreeUnitNodes", ::D2Game::GAME::Targets::d2lua_ov_7952, "vpw");
+D2LUA_OV_CHECK("D2Game.GAME.Targets.MONSTER_FreeUnitNodes", ::D2Game::GAME::Targets::d2lua_ov_7953, "vpw");
+D2LUA_OV_CHECK("D2Game.GAME.Targets.TARGETS_FreeAllUnitNodes", ::D2Game::GAME::Targets::d2lua_ov_7954, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7953, "D2Game.GAME.Targets.TARGETS_AddTargetToTrackingList", ::D2Game::GAME::Targets::d2lua_ov_7953, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2NodeUnkownStrc"),
-    D2LUA_OV(7954, "D2Game.GAME.Targets.CreateUnitNode", ::D2Game::GAME::Targets::d2lua_ov_7954, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2NodeUnkownStrc"),
-    D2LUA_OV(7955, "D2Game.GAME.Targets.AddNodeToTable", ::D2Game::GAME::Targets::d2lua_ov_7955, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2NodeUnkownStrc"),
-    D2LUA_OV(7956, "D2Game.GAME.Targets.UNIT_FreeUnitNodes", ::D2Game::GAME::Targets::d2lua_ov_7956, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7957, "D2Game.GAME.Targets.MONSTER_FreeUnitNodes", ::D2Game::GAME::Targets::d2lua_ov_7957, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7958, "D2Game.GAME.Targets.TARGETS_FreeAllUnitNodes", ::D2Game::GAME::Targets::d2lua_ov_7958, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(7949, "D2Game.GAME.Targets.TARGETS_AddTargetToTrackingList", ::D2Game::GAME::Targets::d2lua_ov_7949, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2NodeUnkownStrc"),
+    D2LUA_OV(7950, "D2Game.GAME.Targets.CreateUnitNode", ::D2Game::GAME::Targets::d2lua_ov_7950, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2NodeUnkownStrc"),
+    D2LUA_OV(7951, "D2Game.GAME.Targets.AddNodeToTable", ::D2Game::GAME::Targets::d2lua_ov_7951, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2NodeUnkownStrc"),
+    D2LUA_OV(7952, "D2Game.GAME.Targets.UNIT_FreeUnitNodes", ::D2Game::GAME::Targets::d2lua_ov_7952, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7953, "D2Game.GAME.Targets.MONSTER_FreeUnitNodes", ::D2Game::GAME::Targets::d2lua_ov_7953, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7954, "D2Game.GAME.Targets.TARGETS_FreeAllUnitNodes", ::D2Game::GAME::Targets::d2lua_ov_7954, 2, "vp", "SGAMEDATA"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Game_Targets = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

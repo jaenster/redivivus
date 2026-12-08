@@ -4,147 +4,147 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5484 = &DRLGMAZE_IsPresetSingleFile; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5485 = &DRLGMAZE_PlaceRoomAdjacent; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5486 = &DRLGMAZE_SetRoomPresetDirect; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5487 = &DRLGMAZE_PickRoomPreset; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5488 = &DRLGMAZE_FindAndReplacePreset; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5489 = &DRLGMAZE_PickRoomPresets; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5490 = &AllocateRoomEx; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5491 = &DRLGMAZE_AllocRoomExAndPickPreset; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5492 = &DRLGMAZE_AllocRoomAndPickPreset; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5493 = &DRLGMAZE_AddSpecialPreset; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5494 = &DRLGMAZE_BuildRoomGrid; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5495 = &GetRandomRoomExFromLevel; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5496 = &ActualLevelGeneration; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5497 = &DRLGMAZE_ExpandRoomsWithPresets; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5498 = &DRLGMAZE_PlaceAct5LavaPresets; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5499 = &DRLGMAZE_ExpandCatacombsLevel; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5500 = &GenerateWolrdstoneAndTombs; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5501 = &RollArcaneTypePath; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5502 = &DRLGMAZE_CanPlaceRoomInDirection; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5503 = &DRLGMAZE_FindTopMostRoom; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5504 = &DRLGMAZE_FindLeftMostRoom; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5505 = &DRLGMAZE_FindRightMostRoom; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5506 = &DRLGMAZE_FindBottomMostRoom; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5507 = &ReplaceRoom; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5508 = &Caves; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5509 = &Crypt; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5510 = &RollRooms; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5511 = &DRLGMAZE_ReplaceCatacombsRooms; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5512 = &DRLGMAZE_GenerateSewerLevel; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5513 = &ReplaceAreas; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5514 = &Lair; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5515 = &PickSummonerLocation; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5516 = &DungeonRoll; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5517 = &DRLGMAZE_ReplaceSewerRooms; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5518 = &DRLGMAZE_ReplaceDuranceRooms; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5519 = &ReplaceRooms; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5520 = &PutRedNextLevelAreasInPlace; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5521 = &DRLGMAZE_GenerateBarracksLayout; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5522 = &DRLGMAZE_GenerateRiverOfFlames; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5523 = &DRLGMAZE_ReplaceIceCavesRooms; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5524 = &ForAllButDenOfEvil; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5525 = &DRLGMAZE_SelectRandomPresetFile; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5526 = &InitAllRoomsEx; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5527 = &DRLGMAZE_InitializeLevel; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5528 = &DRLGMAZE_GenerateLevel; }
-namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5529 = &DRLGMAZE_ResetMazeRecord; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5480 = &DRLGMAZE_IsPresetSingleFile; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5481 = &DRLGMAZE_PlaceRoomAdjacent; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5482 = &DRLGMAZE_SetRoomPresetDirect; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5483 = &DRLGMAZE_PickRoomPreset; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5484 = &DRLGMAZE_FindAndReplacePreset; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5485 = &DRLGMAZE_PickRoomPresets; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5486 = &AllocateRoomEx; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5487 = &DRLGMAZE_AllocRoomExAndPickPreset; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5488 = &DRLGMAZE_AllocRoomAndPickPreset; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5489 = &DRLGMAZE_AddSpecialPreset; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5490 = &DRLGMAZE_BuildRoomGrid; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5491 = &GetRandomRoomExFromLevel; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5492 = &ActualLevelGeneration; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5493 = &DRLGMAZE_ExpandRoomsWithPresets; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5494 = &DRLGMAZE_PlaceAct5LavaPresets; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5495 = &DRLGMAZE_ExpandCatacombsLevel; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5496 = &GenerateWolrdstoneAndTombs; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5497 = &RollArcaneTypePath; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5498 = &DRLGMAZE_CanPlaceRoomInDirection; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5499 = &DRLGMAZE_FindTopMostRoom; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5500 = &DRLGMAZE_FindLeftMostRoom; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5501 = &DRLGMAZE_FindRightMostRoom; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5502 = &DRLGMAZE_FindBottomMostRoom; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5503 = &ReplaceRoom; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5504 = &Caves; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5505 = &Crypt; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5506 = &RollRooms; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5507 = &DRLGMAZE_ReplaceCatacombsRooms; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5508 = &DRLGMAZE_GenerateSewerLevel; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5509 = &ReplaceAreas; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5510 = &Lair; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5511 = &PickSummonerLocation; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5512 = &DungeonRoll; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5513 = &DRLGMAZE_ReplaceSewerRooms; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5514 = &DRLGMAZE_ReplaceDuranceRooms; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5515 = &ReplaceRooms; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5516 = &PutRedNextLevelAreasInPlace; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5517 = &DRLGMAZE_GenerateBarracksLayout; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5518 = &DRLGMAZE_GenerateRiverOfFlames; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5519 = &DRLGMAZE_ReplaceIceCavesRooms; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5520 = &ForAllButDenOfEvil; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5521 = &DRLGMAZE_SelectRandomPresetFile; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5522 = &InitAllRoomsEx; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5523 = &DRLGMAZE_InitializeLevel; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5524 = &DRLGMAZE_GenerateLevel; }
+namespace D2Common::Drlg::Maze { constexpr auto d2lua_ov_5525 = &DRLGMAZE_ResetMazeRecord; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGMAZE_IsPresetSingleFile", ::D2Common::Drlg::d2lua_ov_5484, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_PlaceRoomAdjacent", ::D2Common::Drlg::Maze::d2lua_ov_5485, "npnp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_SetRoomPresetDirect", ::D2Common::Drlg::Maze::d2lua_ov_5486, "ppnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_PickRoomPreset", ::D2Common::Drlg::Maze::d2lua_ov_5487, "ppn");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_FindAndReplacePreset", ::D2Common::Drlg::Maze::d2lua_ov_5488, "ppnnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_PickRoomPresets", ::D2Common::Drlg::Maze::d2lua_ov_5489, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.AllocateRoomEx", ::D2Common::Drlg::Maze::d2lua_ov_5490, "ppnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_AllocRoomExAndPickPreset", ::D2Common::Drlg::Maze::d2lua_ov_5491, "ppnnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_AllocRoomAndPickPreset", ::D2Common::Drlg::Maze::d2lua_ov_5492, "ppnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_AddSpecialPreset", ::D2Common::Drlg::Maze::d2lua_ov_5493, "pnnnp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_BuildRoomGrid", ::D2Common::Drlg::Maze::d2lua_ov_5494, "vnp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.GetRandomRoomExFromLevel", ::D2Common::Drlg::Maze::d2lua_ov_5495, "pp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.ActualLevelGeneration", ::D2Common::Drlg::Maze::d2lua_ov_5496, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_ExpandRoomsWithPresets", ::D2Common::Drlg::Maze::d2lua_ov_5497, "vpnp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_PlaceAct5LavaPresets", ::D2Common::Drlg::Maze::d2lua_ov_5498, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_ExpandCatacombsLevel", ::D2Common::Drlg::Maze::d2lua_ov_5499, "vpn");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.GenerateWolrdstoneAndTombs", ::D2Common::Drlg::Maze::d2lua_ov_5500, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.RollArcaneTypePath", ::D2Common::Drlg::Maze::d2lua_ov_5501, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_CanPlaceRoomInDirection", ::D2Common::Drlg::Maze::d2lua_ov_5502, "npn");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_FindTopMostRoom", ::D2Common::Drlg::Maze::d2lua_ov_5503, "pp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_FindLeftMostRoom", ::D2Common::Drlg::Maze::d2lua_ov_5504, "pp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_FindRightMostRoom", ::D2Common::Drlg::Maze::d2lua_ov_5505, "pp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_FindBottomMostRoom", ::D2Common::Drlg::Maze::d2lua_ov_5506, "pp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.ReplaceRoom", ::D2Common::Drlg::Maze::d2lua_ov_5507, "vppp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.Caves", ::D2Common::Drlg::Maze::d2lua_ov_5508, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.Crypt", ::D2Common::Drlg::Maze::d2lua_ov_5509, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.RollRooms", ::D2Common::Drlg::Maze::d2lua_ov_5510, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_ReplaceCatacombsRooms", ::D2Common::Drlg::Maze::d2lua_ov_5511, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_GenerateSewerLevel", ::D2Common::Drlg::Maze::d2lua_ov_5512, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.ReplaceAreas", ::D2Common::Drlg::Maze::d2lua_ov_5513, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.Lair", ::D2Common::Drlg::Maze::d2lua_ov_5514, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.PickSummonerLocation", ::D2Common::Drlg::Maze::d2lua_ov_5515, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DungeonRoll", ::D2Common::Drlg::Maze::d2lua_ov_5516, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_ReplaceSewerRooms", ::D2Common::Drlg::Maze::d2lua_ov_5517, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_ReplaceDuranceRooms", ::D2Common::Drlg::Maze::d2lua_ov_5518, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.ReplaceRooms", ::D2Common::Drlg::Maze::d2lua_ov_5519, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.PutRedNextLevelAreasInPlace", ::D2Common::Drlg::Maze::d2lua_ov_5520, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_GenerateBarracksLayout", ::D2Common::Drlg::Maze::d2lua_ov_5521, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_GenerateRiverOfFlames", ::D2Common::Drlg::Maze::d2lua_ov_5522, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_ReplaceIceCavesRooms", ::D2Common::Drlg::Maze::d2lua_ov_5523, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.ForAllButDenOfEvil", ::D2Common::Drlg::Maze::d2lua_ov_5524, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_SelectRandomPresetFile", ::D2Common::Drlg::Maze::d2lua_ov_5525, "vnpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.InitAllRoomsEx", ::D2Common::Drlg::Maze::d2lua_ov_5526, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_InitializeLevel", ::D2Common::Drlg::Maze::d2lua_ov_5527, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_GenerateLevel", ::D2Common::Drlg::Maze::d2lua_ov_5528, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_ResetMazeRecord", ::D2Common::Drlg::Maze::d2lua_ov_5529, "vpn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGMAZE_IsPresetSingleFile", ::D2Common::Drlg::d2lua_ov_5480, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_PlaceRoomAdjacent", ::D2Common::Drlg::Maze::d2lua_ov_5481, "npnp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_SetRoomPresetDirect", ::D2Common::Drlg::Maze::d2lua_ov_5482, "ppnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_PickRoomPreset", ::D2Common::Drlg::Maze::d2lua_ov_5483, "ppn");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_FindAndReplacePreset", ::D2Common::Drlg::Maze::d2lua_ov_5484, "ppnnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_PickRoomPresets", ::D2Common::Drlg::Maze::d2lua_ov_5485, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.AllocateRoomEx", ::D2Common::Drlg::Maze::d2lua_ov_5486, "ppnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_AllocRoomExAndPickPreset", ::D2Common::Drlg::Maze::d2lua_ov_5487, "ppnnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_AllocRoomAndPickPreset", ::D2Common::Drlg::Maze::d2lua_ov_5488, "ppnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_AddSpecialPreset", ::D2Common::Drlg::Maze::d2lua_ov_5489, "pnnnp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_BuildRoomGrid", ::D2Common::Drlg::Maze::d2lua_ov_5490, "vnp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.GetRandomRoomExFromLevel", ::D2Common::Drlg::Maze::d2lua_ov_5491, "pp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.ActualLevelGeneration", ::D2Common::Drlg::Maze::d2lua_ov_5492, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_ExpandRoomsWithPresets", ::D2Common::Drlg::Maze::d2lua_ov_5493, "vpnp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_PlaceAct5LavaPresets", ::D2Common::Drlg::Maze::d2lua_ov_5494, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_ExpandCatacombsLevel", ::D2Common::Drlg::Maze::d2lua_ov_5495, "vpn");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.GenerateWolrdstoneAndTombs", ::D2Common::Drlg::Maze::d2lua_ov_5496, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.RollArcaneTypePath", ::D2Common::Drlg::Maze::d2lua_ov_5497, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_CanPlaceRoomInDirection", ::D2Common::Drlg::Maze::d2lua_ov_5498, "npn");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_FindTopMostRoom", ::D2Common::Drlg::Maze::d2lua_ov_5499, "pp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_FindLeftMostRoom", ::D2Common::Drlg::Maze::d2lua_ov_5500, "pp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_FindRightMostRoom", ::D2Common::Drlg::Maze::d2lua_ov_5501, "pp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_FindBottomMostRoom", ::D2Common::Drlg::Maze::d2lua_ov_5502, "pp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.ReplaceRoom", ::D2Common::Drlg::Maze::d2lua_ov_5503, "vppp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.Caves", ::D2Common::Drlg::Maze::d2lua_ov_5504, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.Crypt", ::D2Common::Drlg::Maze::d2lua_ov_5505, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.RollRooms", ::D2Common::Drlg::Maze::d2lua_ov_5506, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_ReplaceCatacombsRooms", ::D2Common::Drlg::Maze::d2lua_ov_5507, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_GenerateSewerLevel", ::D2Common::Drlg::Maze::d2lua_ov_5508, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.ReplaceAreas", ::D2Common::Drlg::Maze::d2lua_ov_5509, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.Lair", ::D2Common::Drlg::Maze::d2lua_ov_5510, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.PickSummonerLocation", ::D2Common::Drlg::Maze::d2lua_ov_5511, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DungeonRoll", ::D2Common::Drlg::Maze::d2lua_ov_5512, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_ReplaceSewerRooms", ::D2Common::Drlg::Maze::d2lua_ov_5513, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_ReplaceDuranceRooms", ::D2Common::Drlg::Maze::d2lua_ov_5514, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.ReplaceRooms", ::D2Common::Drlg::Maze::d2lua_ov_5515, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.PutRedNextLevelAreasInPlace", ::D2Common::Drlg::Maze::d2lua_ov_5516, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_GenerateBarracksLayout", ::D2Common::Drlg::Maze::d2lua_ov_5517, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_GenerateRiverOfFlames", ::D2Common::Drlg::Maze::d2lua_ov_5518, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_ReplaceIceCavesRooms", ::D2Common::Drlg::Maze::d2lua_ov_5519, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.ForAllButDenOfEvil", ::D2Common::Drlg::Maze::d2lua_ov_5520, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_SelectRandomPresetFile", ::D2Common::Drlg::Maze::d2lua_ov_5521, "vnpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.InitAllRoomsEx", ::D2Common::Drlg::Maze::d2lua_ov_5522, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_InitializeLevel", ::D2Common::Drlg::Maze::d2lua_ov_5523, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_GenerateLevel", ::D2Common::Drlg::Maze::d2lua_ov_5524, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_ResetMazeRecord", ::D2Common::Drlg::Maze::d2lua_ov_5525, "vpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5484, "D2Common.Drlg.DRLGMAZE_IsPresetSingleFile", ::D2Common::Drlg::d2lua_ov_5484, 6, "np", "D2DrlgLevelStrc"),
-    D2LUA_OV(5485, "D2Common.Drlg.Maze.DRLGMAZE_PlaceRoomAdjacent", ::D2Common::Drlg::Maze::d2lua_ov_5485, 6, "npnp", "D2RoomExStrc|D2RoomExStrc"),
-    D2LUA_OV(5486, "D2Common.Drlg.Maze.DRLGMAZE_SetRoomPresetDirect", ::D2Common::Drlg::Maze::d2lua_ov_5486, 6, "ppnnn", "D2RoomExStrc|D2RoomExStrc"),
-    D2LUA_OV(5487, "D2Common.Drlg.Maze.DRLGMAZE_PickRoomPreset", ::D2Common::Drlg::Maze::d2lua_ov_5487, 6, "ppn", "D2RoomExStrc|D2RoomExStrc"),
-    D2LUA_OV(5488, "D2Common.Drlg.Maze.DRLGMAZE_FindAndReplacePreset", ::D2Common::Drlg::Maze::d2lua_ov_5488, 6, "ppnnnn", "D2RoomExStrc|D2DrlgLevelStrc"),
-    D2LUA_OV(5489, "D2Common.Drlg.Maze.DRLGMAZE_PickRoomPresets", ::D2Common::Drlg::Maze::d2lua_ov_5489, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5490, "D2Common.Drlg.Maze.AllocateRoomEx", ::D2Common::Drlg::Maze::d2lua_ov_5490, 6, "ppnn", "D2RoomExStrc|D2RoomExStrc"),
-    D2LUA_OV(5491, "D2Common.Drlg.Maze.DRLGMAZE_AllocRoomExAndPickPreset", ::D2Common::Drlg::Maze::d2lua_ov_5491, 6, "ppnnnn", "D2RoomExStrc|D2RoomExStrc"),
-    D2LUA_OV(5492, "D2Common.Drlg.Maze.DRLGMAZE_AllocRoomAndPickPreset", ::D2Common::Drlg::Maze::d2lua_ov_5492, 6, "ppnn", "D2RoomExStrc|D2RoomExStrc"),
-    D2LUA_OV(5493, "D2Common.Drlg.Maze.DRLGMAZE_AddSpecialPreset", ::D2Common::Drlg::Maze::d2lua_ov_5493, 6, "pnnnp", "D2RoomExStrc|D2DrlgLevelStrc"),
-    D2LUA_OV(5494, "D2Common.Drlg.Maze.DRLGMAZE_BuildRoomGrid", ::D2Common::Drlg::Maze::d2lua_ov_5494, 6, "vnp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5495, "D2Common.Drlg.Maze.GetRandomRoomExFromLevel", ::D2Common::Drlg::Maze::d2lua_ov_5495, 6, "pp", "D2RoomExStrc|D2DrlgLevelStrc"),
-    D2LUA_OV(5496, "D2Common.Drlg.Maze.ActualLevelGeneration", ::D2Common::Drlg::Maze::d2lua_ov_5496, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5497, "D2Common.Drlg.Maze.DRLGMAZE_ExpandRoomsWithPresets", ::D2Common::Drlg::Maze::d2lua_ov_5497, 6, "vpnp", "D2DrlgLevelStrc|D2RoomExStrc"),
-    D2LUA_OV(5498, "D2Common.Drlg.Maze.DRLGMAZE_PlaceAct5LavaPresets", ::D2Common::Drlg::Maze::d2lua_ov_5498, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5499, "D2Common.Drlg.Maze.DRLGMAZE_ExpandCatacombsLevel", ::D2Common::Drlg::Maze::d2lua_ov_5499, 6, "vpn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5500, "D2Common.Drlg.Maze.GenerateWolrdstoneAndTombs", ::D2Common::Drlg::Maze::d2lua_ov_5500, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5501, "D2Common.Drlg.Maze.RollArcaneTypePath", ::D2Common::Drlg::Maze::d2lua_ov_5501, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5502, "D2Common.Drlg.Maze.DRLGMAZE_CanPlaceRoomInDirection", ::D2Common::Drlg::Maze::d2lua_ov_5502, 6, "npn", "D2RoomExStrc"),
-    D2LUA_OV(5503, "D2Common.Drlg.Maze.DRLGMAZE_FindTopMostRoom", ::D2Common::Drlg::Maze::d2lua_ov_5503, 6, "pp", "D2RoomExStrc|D2DrlgLevelStrc"),
-    D2LUA_OV(5504, "D2Common.Drlg.Maze.DRLGMAZE_FindLeftMostRoom", ::D2Common::Drlg::Maze::d2lua_ov_5504, 6, "pp", "D2RoomExStrc|D2DrlgLevelStrc"),
-    D2LUA_OV(5505, "D2Common.Drlg.Maze.DRLGMAZE_FindRightMostRoom", ::D2Common::Drlg::Maze::d2lua_ov_5505, 6, "pp", "D2RoomExStrc|D2DrlgLevelStrc"),
-    D2LUA_OV(5506, "D2Common.Drlg.Maze.DRLGMAZE_FindBottomMostRoom", ::D2Common::Drlg::Maze::d2lua_ov_5506, 6, "pp", "D2RoomExStrc|D2DrlgLevelStrc"),
-    D2LUA_OV(5507, "D2Common.Drlg.Maze.ReplaceRoom", ::D2Common::Drlg::Maze::d2lua_ov_5507, 6, "vppp", "D2DrlgLevelStrc|D2DrlgReplaceRoomStrc|uint32_t"),
-    D2LUA_OV(5508, "D2Common.Drlg.Maze.Caves", ::D2Common::Drlg::Maze::d2lua_ov_5508, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5509, "D2Common.Drlg.Maze.Crypt", ::D2Common::Drlg::Maze::d2lua_ov_5509, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5510, "D2Common.Drlg.Maze.RollRooms", ::D2Common::Drlg::Maze::d2lua_ov_5510, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5511, "D2Common.Drlg.Maze.DRLGMAZE_ReplaceCatacombsRooms", ::D2Common::Drlg::Maze::d2lua_ov_5511, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5512, "D2Common.Drlg.Maze.DRLGMAZE_GenerateSewerLevel", ::D2Common::Drlg::Maze::d2lua_ov_5512, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5513, "D2Common.Drlg.Maze.ReplaceAreas", ::D2Common::Drlg::Maze::d2lua_ov_5513, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5514, "D2Common.Drlg.Maze.Lair", ::D2Common::Drlg::Maze::d2lua_ov_5514, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5515, "D2Common.Drlg.Maze.PickSummonerLocation", ::D2Common::Drlg::Maze::d2lua_ov_5515, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5516, "D2Common.Drlg.Maze.DungeonRoll", ::D2Common::Drlg::Maze::d2lua_ov_5516, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5517, "D2Common.Drlg.Maze.DRLGMAZE_ReplaceSewerRooms", ::D2Common::Drlg::Maze::d2lua_ov_5517, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5518, "D2Common.Drlg.Maze.DRLGMAZE_ReplaceDuranceRooms", ::D2Common::Drlg::Maze::d2lua_ov_5518, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5519, "D2Common.Drlg.Maze.ReplaceRooms", ::D2Common::Drlg::Maze::d2lua_ov_5519, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5520, "D2Common.Drlg.Maze.PutRedNextLevelAreasInPlace", ::D2Common::Drlg::Maze::d2lua_ov_5520, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5521, "D2Common.Drlg.Maze.DRLGMAZE_GenerateBarracksLayout", ::D2Common::Drlg::Maze::d2lua_ov_5521, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5522, "D2Common.Drlg.Maze.DRLGMAZE_GenerateRiverOfFlames", ::D2Common::Drlg::Maze::d2lua_ov_5522, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5523, "D2Common.Drlg.Maze.DRLGMAZE_ReplaceIceCavesRooms", ::D2Common::Drlg::Maze::d2lua_ov_5523, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5524, "D2Common.Drlg.Maze.ForAllButDenOfEvil", ::D2Common::Drlg::Maze::d2lua_ov_5524, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5525, "D2Common.Drlg.Maze.DRLGMAZE_SelectRandomPresetFile", ::D2Common::Drlg::Maze::d2lua_ov_5525, 6, "vnpp", "D2DrlgLevelStrc|D2DrlgMapStrc"),
-    D2LUA_OV(5526, "D2Common.Drlg.Maze.InitAllRoomsEx", ::D2Common::Drlg::Maze::d2lua_ov_5526, 6, "vpp", "D2RoomExStrc|D2DrlgLevelStrc"),
-    D2LUA_OV(5527, "D2Common.Drlg.Maze.DRLGMAZE_InitializeLevel", ::D2Common::Drlg::Maze::d2lua_ov_5527, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5528, "D2Common.Drlg.Maze.DRLGMAZE_GenerateLevel", ::D2Common::Drlg::Maze::d2lua_ov_5528, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5529, "D2Common.Drlg.Maze.DRLGMAZE_ResetMazeRecord", ::D2Common::Drlg::Maze::d2lua_ov_5529, 6, "vpn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5480, "D2Common.Drlg.DRLGMAZE_IsPresetSingleFile", ::D2Common::Drlg::d2lua_ov_5480, 6, "np", "D2DrlgLevelStrc"),
+    D2LUA_OV(5481, "D2Common.Drlg.Maze.DRLGMAZE_PlaceRoomAdjacent", ::D2Common::Drlg::Maze::d2lua_ov_5481, 6, "npnp", "D2RoomExStrc|D2RoomExStrc"),
+    D2LUA_OV(5482, "D2Common.Drlg.Maze.DRLGMAZE_SetRoomPresetDirect", ::D2Common::Drlg::Maze::d2lua_ov_5482, 6, "ppnnn", "D2RoomExStrc|D2RoomExStrc"),
+    D2LUA_OV(5483, "D2Common.Drlg.Maze.DRLGMAZE_PickRoomPreset", ::D2Common::Drlg::Maze::d2lua_ov_5483, 6, "ppn", "D2RoomExStrc|D2RoomExStrc"),
+    D2LUA_OV(5484, "D2Common.Drlg.Maze.DRLGMAZE_FindAndReplacePreset", ::D2Common::Drlg::Maze::d2lua_ov_5484, 6, "ppnnnn", "D2RoomExStrc|D2DrlgLevelStrc"),
+    D2LUA_OV(5485, "D2Common.Drlg.Maze.DRLGMAZE_PickRoomPresets", ::D2Common::Drlg::Maze::d2lua_ov_5485, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5486, "D2Common.Drlg.Maze.AllocateRoomEx", ::D2Common::Drlg::Maze::d2lua_ov_5486, 6, "ppnn", "D2RoomExStrc|D2RoomExStrc"),
+    D2LUA_OV(5487, "D2Common.Drlg.Maze.DRLGMAZE_AllocRoomExAndPickPreset", ::D2Common::Drlg::Maze::d2lua_ov_5487, 6, "ppnnnn", "D2RoomExStrc|D2RoomExStrc"),
+    D2LUA_OV(5488, "D2Common.Drlg.Maze.DRLGMAZE_AllocRoomAndPickPreset", ::D2Common::Drlg::Maze::d2lua_ov_5488, 6, "ppnn", "D2RoomExStrc|D2RoomExStrc"),
+    D2LUA_OV(5489, "D2Common.Drlg.Maze.DRLGMAZE_AddSpecialPreset", ::D2Common::Drlg::Maze::d2lua_ov_5489, 6, "pnnnp", "D2RoomExStrc|D2DrlgLevelStrc"),
+    D2LUA_OV(5490, "D2Common.Drlg.Maze.DRLGMAZE_BuildRoomGrid", ::D2Common::Drlg::Maze::d2lua_ov_5490, 6, "vnp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5491, "D2Common.Drlg.Maze.GetRandomRoomExFromLevel", ::D2Common::Drlg::Maze::d2lua_ov_5491, 6, "pp", "D2RoomExStrc|D2DrlgLevelStrc"),
+    D2LUA_OV(5492, "D2Common.Drlg.Maze.ActualLevelGeneration", ::D2Common::Drlg::Maze::d2lua_ov_5492, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5493, "D2Common.Drlg.Maze.DRLGMAZE_ExpandRoomsWithPresets", ::D2Common::Drlg::Maze::d2lua_ov_5493, 6, "vpnp", "D2DrlgLevelStrc|D2RoomExStrc"),
+    D2LUA_OV(5494, "D2Common.Drlg.Maze.DRLGMAZE_PlaceAct5LavaPresets", ::D2Common::Drlg::Maze::d2lua_ov_5494, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5495, "D2Common.Drlg.Maze.DRLGMAZE_ExpandCatacombsLevel", ::D2Common::Drlg::Maze::d2lua_ov_5495, 6, "vpn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5496, "D2Common.Drlg.Maze.GenerateWolrdstoneAndTombs", ::D2Common::Drlg::Maze::d2lua_ov_5496, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5497, "D2Common.Drlg.Maze.RollArcaneTypePath", ::D2Common::Drlg::Maze::d2lua_ov_5497, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5498, "D2Common.Drlg.Maze.DRLGMAZE_CanPlaceRoomInDirection", ::D2Common::Drlg::Maze::d2lua_ov_5498, 6, "npn", "D2RoomExStrc"),
+    D2LUA_OV(5499, "D2Common.Drlg.Maze.DRLGMAZE_FindTopMostRoom", ::D2Common::Drlg::Maze::d2lua_ov_5499, 6, "pp", "D2RoomExStrc|D2DrlgLevelStrc"),
+    D2LUA_OV(5500, "D2Common.Drlg.Maze.DRLGMAZE_FindLeftMostRoom", ::D2Common::Drlg::Maze::d2lua_ov_5500, 6, "pp", "D2RoomExStrc|D2DrlgLevelStrc"),
+    D2LUA_OV(5501, "D2Common.Drlg.Maze.DRLGMAZE_FindRightMostRoom", ::D2Common::Drlg::Maze::d2lua_ov_5501, 6, "pp", "D2RoomExStrc|D2DrlgLevelStrc"),
+    D2LUA_OV(5502, "D2Common.Drlg.Maze.DRLGMAZE_FindBottomMostRoom", ::D2Common::Drlg::Maze::d2lua_ov_5502, 6, "pp", "D2RoomExStrc|D2DrlgLevelStrc"),
+    D2LUA_OV(5503, "D2Common.Drlg.Maze.ReplaceRoom", ::D2Common::Drlg::Maze::d2lua_ov_5503, 6, "vppp", "D2DrlgLevelStrc|D2DrlgReplaceRoomStrc|uint32_t"),
+    D2LUA_OV(5504, "D2Common.Drlg.Maze.Caves", ::D2Common::Drlg::Maze::d2lua_ov_5504, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5505, "D2Common.Drlg.Maze.Crypt", ::D2Common::Drlg::Maze::d2lua_ov_5505, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5506, "D2Common.Drlg.Maze.RollRooms", ::D2Common::Drlg::Maze::d2lua_ov_5506, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5507, "D2Common.Drlg.Maze.DRLGMAZE_ReplaceCatacombsRooms", ::D2Common::Drlg::Maze::d2lua_ov_5507, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5508, "D2Common.Drlg.Maze.DRLGMAZE_GenerateSewerLevel", ::D2Common::Drlg::Maze::d2lua_ov_5508, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5509, "D2Common.Drlg.Maze.ReplaceAreas", ::D2Common::Drlg::Maze::d2lua_ov_5509, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5510, "D2Common.Drlg.Maze.Lair", ::D2Common::Drlg::Maze::d2lua_ov_5510, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5511, "D2Common.Drlg.Maze.PickSummonerLocation", ::D2Common::Drlg::Maze::d2lua_ov_5511, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5512, "D2Common.Drlg.Maze.DungeonRoll", ::D2Common::Drlg::Maze::d2lua_ov_5512, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5513, "D2Common.Drlg.Maze.DRLGMAZE_ReplaceSewerRooms", ::D2Common::Drlg::Maze::d2lua_ov_5513, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5514, "D2Common.Drlg.Maze.DRLGMAZE_ReplaceDuranceRooms", ::D2Common::Drlg::Maze::d2lua_ov_5514, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5515, "D2Common.Drlg.Maze.ReplaceRooms", ::D2Common::Drlg::Maze::d2lua_ov_5515, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5516, "D2Common.Drlg.Maze.PutRedNextLevelAreasInPlace", ::D2Common::Drlg::Maze::d2lua_ov_5516, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5517, "D2Common.Drlg.Maze.DRLGMAZE_GenerateBarracksLayout", ::D2Common::Drlg::Maze::d2lua_ov_5517, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5518, "D2Common.Drlg.Maze.DRLGMAZE_GenerateRiverOfFlames", ::D2Common::Drlg::Maze::d2lua_ov_5518, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5519, "D2Common.Drlg.Maze.DRLGMAZE_ReplaceIceCavesRooms", ::D2Common::Drlg::Maze::d2lua_ov_5519, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5520, "D2Common.Drlg.Maze.ForAllButDenOfEvil", ::D2Common::Drlg::Maze::d2lua_ov_5520, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5521, "D2Common.Drlg.Maze.DRLGMAZE_SelectRandomPresetFile", ::D2Common::Drlg::Maze::d2lua_ov_5521, 6, "vnpp", "D2DrlgLevelStrc|D2DrlgMapStrc"),
+    D2LUA_OV(5522, "D2Common.Drlg.Maze.InitAllRoomsEx", ::D2Common::Drlg::Maze::d2lua_ov_5522, 6, "vpp", "D2RoomExStrc|D2DrlgLevelStrc"),
+    D2LUA_OV(5523, "D2Common.Drlg.Maze.DRLGMAZE_InitializeLevel", ::D2Common::Drlg::Maze::d2lua_ov_5523, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5524, "D2Common.Drlg.Maze.DRLGMAZE_GenerateLevel", ::D2Common::Drlg::Maze::d2lua_ov_5524, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5525, "D2Common.Drlg.Maze.DRLGMAZE_ResetMazeRecord", ::D2Common::Drlg::Maze::d2lua_ov_5525, 6, "vpn", "D2DrlgLevelStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_Maze = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

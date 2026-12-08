@@ -4,63 +4,63 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-constexpr auto d2lua_ov_7985 = static_cast<void (TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::*)(int32_t)>(&TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::SyncLeaveLock);
-constexpr auto d2lua_ov_7986 = static_cast<void (TSHashTable<SGAMEDATA, HASHKEY_NONE>::*)(::SGAMEDATA *)>(&TSHashTable<SGAMEDATA, HASHKEY_NONE>::Unlink);
-constexpr auto d2lua_ov_7987 = static_cast<::SGAMEDATA * (TSExplicitList<SGAMEDATA, -572662307>::*)(::SGAMEDATA *)>(&TSExplicitList<SGAMEDATA, -572662307>::RawNext);
-constexpr auto d2lua_ov_7988 = static_cast<::SGAMEDATA * (TSExplicitList<SGAMEDATA, -572662307>::*)(::SGAMEDATA *)>(&TSExplicitList<SGAMEDATA, -572662307>::Next);
-constexpr auto d2lua_ov_7989 = static_cast<void (TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::*)(int32_t)>(&TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::Unlock);
-constexpr auto d2lua_ov_7990 = static_cast<void (TSHashTable<SGAMEDATA, HASHKEY_NONE>::*)(::SGAMEDATA *)>(&TSHashTable<SGAMEDATA, HASHKEY_NONE>::Delete);
-constexpr auto d2lua_ov_7991 = static_cast<void (TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::*)(::SGAMEDATA *)>(&TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::Delete);
-constexpr auto d2lua_ov_7992 = static_cast<void (TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::*)(::SGAMEDATA *, int32_t)>(&TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::DeleteUnlock);
-constexpr auto d2lua_ov_7993 = static_cast<::SGAMEDATA * (TSExplicitList<SGAMEDATA, -572662307>::*)(::SGAMEDATA *)>(&TSExplicitList<SGAMEDATA, -572662307>::DeleteNode);
-constexpr auto d2lua_ov_7994 = static_cast<::SGAMEDATA * (TSHashTable<SGAMEDATA, HASHKEY_NONE>::*)(uint32_t, HASHKEY_NONE *)>(&TSHashTable<SGAMEDATA, HASHKEY_NONE>::Ptr);
-constexpr auto d2lua_ov_7995 = static_cast<::SGAMEDATA * (TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::*)(uint32_t)>(&TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::Ptr);
-constexpr auto d2lua_ov_7996 = static_cast<uint32_t (TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::*)()>(&TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::GenerateUniqueHandle);
-constexpr auto d2lua_ov_7997 = static_cast<::SGAMEDATA * (TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::*)(uint32_t, int32_t *, int32_t)>(&TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::Lock);
-constexpr auto d2lua_ov_7998 = static_cast<void (TSHashTable<SGAMEDATA, HASHKEY_NONE>::*)()>(&TSHashTable<SGAMEDATA, HASHKEY_NONE>::GrowListArray);
-constexpr auto d2lua_ov_7999 = static_cast<int32_t (TSHashTable<SGAMEDATA, HASHKEY_NONE>::*)(uint32_t)>(&TSHashTable<SGAMEDATA, HASHKEY_NONE>::MonitorFullness);
-constexpr auto d2lua_ov_8000 = static_cast<::SGAMEDATA * (TSHashTable<SGAMEDATA, HASHKEY_NONE>::*)(uint32_t, HASHKEY_NONE *, uint32_t, uint32_t)>(&TSHashTable<SGAMEDATA, HASHKEY_NONE>::New);
-constexpr auto d2lua_ov_8001 = static_cast<::SGAMEDATA * (TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::*)(uint32_t *)>(&TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::New);
-constexpr auto d2lua_ov_8002 = static_cast<::SGAMEDATA * (TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::*)(uint32_t *, int32_t *)>(&TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::NewLock);
+constexpr auto d2lua_ov_7981 = static_cast<void (TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::*)(int32_t)>(&TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::SyncLeaveLock);
+constexpr auto d2lua_ov_7982 = static_cast<void (TSHashTable<SGAMEDATA, HASHKEY_NONE>::*)(::SGAMEDATA *)>(&TSHashTable<SGAMEDATA, HASHKEY_NONE>::Unlink);
+constexpr auto d2lua_ov_7983 = static_cast<::SGAMEDATA * (TSExplicitList<SGAMEDATA, -572662307>::*)(::SGAMEDATA *)>(&TSExplicitList<SGAMEDATA, -572662307>::RawNext);
+constexpr auto d2lua_ov_7984 = static_cast<::SGAMEDATA * (TSExplicitList<SGAMEDATA, -572662307>::*)(::SGAMEDATA *)>(&TSExplicitList<SGAMEDATA, -572662307>::Next);
+constexpr auto d2lua_ov_7985 = static_cast<void (TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::*)(int32_t)>(&TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::Unlock);
+constexpr auto d2lua_ov_7986 = static_cast<void (TSHashTable<SGAMEDATA, HASHKEY_NONE>::*)(::SGAMEDATA *)>(&TSHashTable<SGAMEDATA, HASHKEY_NONE>::Delete);
+constexpr auto d2lua_ov_7987 = static_cast<void (TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::*)(::SGAMEDATA *)>(&TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::Delete);
+constexpr auto d2lua_ov_7988 = static_cast<void (TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::*)(::SGAMEDATA *, int32_t)>(&TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::DeleteUnlock);
+constexpr auto d2lua_ov_7989 = static_cast<::SGAMEDATA * (TSExplicitList<SGAMEDATA, -572662307>::*)(::SGAMEDATA *)>(&TSExplicitList<SGAMEDATA, -572662307>::DeleteNode);
+constexpr auto d2lua_ov_7990 = static_cast<::SGAMEDATA * (TSHashTable<SGAMEDATA, HASHKEY_NONE>::*)(uint32_t, HASHKEY_NONE *)>(&TSHashTable<SGAMEDATA, HASHKEY_NONE>::Ptr);
+constexpr auto d2lua_ov_7991 = static_cast<::SGAMEDATA * (TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::*)(uint32_t)>(&TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::Ptr);
+constexpr auto d2lua_ov_7992 = static_cast<uint32_t (TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::*)()>(&TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::GenerateUniqueHandle);
+constexpr auto d2lua_ov_7993 = static_cast<::SGAMEDATA * (TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::*)(uint32_t, int32_t *, int32_t)>(&TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::Lock);
+constexpr auto d2lua_ov_7994 = static_cast<void (TSHashTable<SGAMEDATA, HASHKEY_NONE>::*)()>(&TSHashTable<SGAMEDATA, HASHKEY_NONE>::GrowListArray);
+constexpr auto d2lua_ov_7995 = static_cast<int32_t (TSHashTable<SGAMEDATA, HASHKEY_NONE>::*)(uint32_t)>(&TSHashTable<SGAMEDATA, HASHKEY_NONE>::MonitorFullness);
+constexpr auto d2lua_ov_7996 = static_cast<::SGAMEDATA * (TSHashTable<SGAMEDATA, HASHKEY_NONE>::*)(uint32_t, HASHKEY_NONE *, uint32_t, uint32_t)>(&TSHashTable<SGAMEDATA, HASHKEY_NONE>::New);
+constexpr auto d2lua_ov_7997 = static_cast<::SGAMEDATA * (TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::*)(uint32_t *)>(&TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::New);
+constexpr auto d2lua_ov_7998 = static_cast<::SGAMEDATA * (TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::*)(uint32_t *, int32_t *)>(&TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::NewLock);
 
-D2LUA_OV_CHECK("D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.SyncLeaveLock", ::d2lua_ov_7985, "vpn");
-D2LUA_OV_CHECK("D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.Unlink", ::d2lua_ov_7986, "vpp");
-D2LUA_OV_CHECK("D2Game.TSExplicitList_SGAMEDATA_572662307.RawNext", ::d2lua_ov_7987, "ppp");
-D2LUA_OV_CHECK("D2Game.TSExplicitList_SGAMEDATA_572662307.Next", ::d2lua_ov_7988, "ppp");
-D2LUA_OV_CHECK("D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.Unlock", ::d2lua_ov_7989, "vpn");
-D2LUA_OV_CHECK("D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.Delete", ::d2lua_ov_7990, "vpp");
-D2LUA_OV_CHECK("D2Game.TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0.Delete", ::d2lua_ov_7991, "vpp");
-D2LUA_OV_CHECK("D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.DeleteUnlock", ::d2lua_ov_7992, "vppn");
-D2LUA_OV_CHECK("D2Game.TSExplicitList_SGAMEDATA_572662307.DeleteNode", ::d2lua_ov_7993, "ppp");
-D2LUA_OV_CHECK("D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.Ptr", ::d2lua_ov_7994, "ppnp");
-D2LUA_OV_CHECK("D2Game.TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0.Ptr", ::d2lua_ov_7995, "ppn");
-D2LUA_OV_CHECK("D2Game.TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0.GenerateUniqueHandle", ::d2lua_ov_7996, "np");
-D2LUA_OV_CHECK("D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.Lock", ::d2lua_ov_7997, "ppnpn");
-D2LUA_OV_CHECK("D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.GrowListArray", ::d2lua_ov_7998, "vp");
-D2LUA_OV_CHECK("D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.MonitorFullness", ::d2lua_ov_7999, "npn");
-D2LUA_OV_CHECK("D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.New", ::d2lua_ov_8000, "ppnpnn");
-D2LUA_OV_CHECK("D2Game.TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0.New", ::d2lua_ov_8001, "ppp");
-D2LUA_OV_CHECK("D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.NewLock", ::d2lua_ov_8002, "pppp");
+D2LUA_OV_CHECK("D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.SyncLeaveLock", ::d2lua_ov_7981, "vpn");
+D2LUA_OV_CHECK("D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.Unlink", ::d2lua_ov_7982, "vpp");
+D2LUA_OV_CHECK("D2Game.TSExplicitList_SGAMEDATA_572662307.RawNext", ::d2lua_ov_7983, "ppp");
+D2LUA_OV_CHECK("D2Game.TSExplicitList_SGAMEDATA_572662307.Next", ::d2lua_ov_7984, "ppp");
+D2LUA_OV_CHECK("D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.Unlock", ::d2lua_ov_7985, "vpn");
+D2LUA_OV_CHECK("D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.Delete", ::d2lua_ov_7986, "vpp");
+D2LUA_OV_CHECK("D2Game.TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0.Delete", ::d2lua_ov_7987, "vpp");
+D2LUA_OV_CHECK("D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.DeleteUnlock", ::d2lua_ov_7988, "vppn");
+D2LUA_OV_CHECK("D2Game.TSExplicitList_SGAMEDATA_572662307.DeleteNode", ::d2lua_ov_7989, "ppp");
+D2LUA_OV_CHECK("D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.Ptr", ::d2lua_ov_7990, "ppnp");
+D2LUA_OV_CHECK("D2Game.TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0.Ptr", ::d2lua_ov_7991, "ppn");
+D2LUA_OV_CHECK("D2Game.TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0.GenerateUniqueHandle", ::d2lua_ov_7992, "np");
+D2LUA_OV_CHECK("D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.Lock", ::d2lua_ov_7993, "ppnpn");
+D2LUA_OV_CHECK("D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.GrowListArray", ::d2lua_ov_7994, "vp");
+D2LUA_OV_CHECK("D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.MonitorFullness", ::d2lua_ov_7995, "npn");
+D2LUA_OV_CHECK("D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.New", ::d2lua_ov_7996, "ppnpnn");
+D2LUA_OV_CHECK("D2Game.TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0.New", ::d2lua_ov_7997, "ppp");
+D2LUA_OV_CHECK("D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.NewLock", ::d2lua_ov_7998, "pppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7985, "D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.SyncLeaveLock", ::d2lua_ov_7985, 2, "vpn", "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"),
-    D2LUA_OV(7986, "D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.Unlink", ::d2lua_ov_7986, 2, "vpp", "TSHashTable_SGAMEDATA_HASHKEY_NONE|SGAMEDATA"),
-    D2LUA_OV(7987, "D2Game.TSExplicitList_SGAMEDATA_572662307.RawNext", ::d2lua_ov_7987, 2, "ppp", "SGAMEDATA|TSExplicitList_SGAMEDATA_572662307|SGAMEDATA"),
-    D2LUA_OV(7988, "D2Game.TSExplicitList_SGAMEDATA_572662307.Next", ::d2lua_ov_7988, 2, "ppp", "SGAMEDATA|TSExplicitList_SGAMEDATA_572662307|SGAMEDATA"),
-    D2LUA_OV(7989, "D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.Unlock", ::d2lua_ov_7989, 2, "vpn", "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"),
-    D2LUA_OV(7990, "D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.Delete", ::d2lua_ov_7990, 2, "vpp", "TSHashTable_SGAMEDATA_HASHKEY_NONE|SGAMEDATA"),
-    D2LUA_OV(7991, "D2Game.TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0.Delete", ::d2lua_ov_7991, 2, "vpp", "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0|SGAMEDATA"),
-    D2LUA_OV(7992, "D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.DeleteUnlock", ::d2lua_ov_7992, 2, "vppn", "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0|SGAMEDATA"),
-    D2LUA_OV(7993, "D2Game.TSExplicitList_SGAMEDATA_572662307.DeleteNode", ::d2lua_ov_7993, 2, "ppp", "SGAMEDATA|TSExplicitList_SGAMEDATA_572662307|SGAMEDATA"),
-    D2LUA_OV(7994, "D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.Ptr", ::d2lua_ov_7994, 2, "ppnp", "SGAMEDATA|TSHashTable_SGAMEDATA_HASHKEY_NONE|HASHKEY_NONE"),
-    D2LUA_OV(7995, "D2Game.TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0.Ptr", ::d2lua_ov_7995, 2, "ppn", "SGAMEDATA|TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"),
-    D2LUA_OV(7996, "D2Game.TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0.GenerateUniqueHandle", ::d2lua_ov_7996, 2, "np", "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"),
-    D2LUA_OV(7997, "D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.Lock", ::d2lua_ov_7997, 2, "ppnpn", "SGAMEDATA|TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0|int32_t"),
-    D2LUA_OV(7998, "D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.GrowListArray", ::d2lua_ov_7998, 2, "vp", "TSHashTable_SGAMEDATA_HASHKEY_NONE"),
-    D2LUA_OV(7999, "D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.MonitorFullness", ::d2lua_ov_7999, 2, "npn", "TSHashTable_SGAMEDATA_HASHKEY_NONE"),
-    D2LUA_OV(8000, "D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.New", ::d2lua_ov_8000, 2, "ppnpnn", "SGAMEDATA|TSHashTable_SGAMEDATA_HASHKEY_NONE|HASHKEY_NONE"),
-    D2LUA_OV(8001, "D2Game.TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0.New", ::d2lua_ov_8001, 2, "ppp", "SGAMEDATA|TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0|uint32_t"),
-    D2LUA_OV(8002, "D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.NewLock", ::d2lua_ov_8002, 2, "pppp", "SGAMEDATA|TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0|uint32_t|int32_t"),
+    D2LUA_OV(7981, "D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.SyncLeaveLock", ::d2lua_ov_7981, 2, "vpn", "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"),
+    D2LUA_OV(7982, "D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.Unlink", ::d2lua_ov_7982, 2, "vpp", "TSHashTable_SGAMEDATA_HASHKEY_NONE|SGAMEDATA"),
+    D2LUA_OV(7983, "D2Game.TSExplicitList_SGAMEDATA_572662307.RawNext", ::d2lua_ov_7983, 2, "ppp", "SGAMEDATA|TSExplicitList_SGAMEDATA_572662307|SGAMEDATA"),
+    D2LUA_OV(7984, "D2Game.TSExplicitList_SGAMEDATA_572662307.Next", ::d2lua_ov_7984, 2, "ppp", "SGAMEDATA|TSExplicitList_SGAMEDATA_572662307|SGAMEDATA"),
+    D2LUA_OV(7985, "D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.Unlock", ::d2lua_ov_7985, 2, "vpn", "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"),
+    D2LUA_OV(7986, "D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.Delete", ::d2lua_ov_7986, 2, "vpp", "TSHashTable_SGAMEDATA_HASHKEY_NONE|SGAMEDATA"),
+    D2LUA_OV(7987, "D2Game.TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0.Delete", ::d2lua_ov_7987, 2, "vpp", "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0|SGAMEDATA"),
+    D2LUA_OV(7988, "D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.DeleteUnlock", ::d2lua_ov_7988, 2, "vppn", "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0|SGAMEDATA"),
+    D2LUA_OV(7989, "D2Game.TSExplicitList_SGAMEDATA_572662307.DeleteNode", ::d2lua_ov_7989, 2, "ppp", "SGAMEDATA|TSExplicitList_SGAMEDATA_572662307|SGAMEDATA"),
+    D2LUA_OV(7990, "D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.Ptr", ::d2lua_ov_7990, 2, "ppnp", "SGAMEDATA|TSHashTable_SGAMEDATA_HASHKEY_NONE|HASHKEY_NONE"),
+    D2LUA_OV(7991, "D2Game.TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0.Ptr", ::d2lua_ov_7991, 2, "ppn", "SGAMEDATA|TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"),
+    D2LUA_OV(7992, "D2Game.TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0.GenerateUniqueHandle", ::d2lua_ov_7992, 2, "np", "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"),
+    D2LUA_OV(7993, "D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.Lock", ::d2lua_ov_7993, 2, "ppnpn", "SGAMEDATA|TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0|int32_t"),
+    D2LUA_OV(7994, "D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.GrowListArray", ::d2lua_ov_7994, 2, "vp", "TSHashTable_SGAMEDATA_HASHKEY_NONE"),
+    D2LUA_OV(7995, "D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.MonitorFullness", ::d2lua_ov_7995, 2, "npn", "TSHashTable_SGAMEDATA_HASHKEY_NONE"),
+    D2LUA_OV(7996, "D2Game.TSHashTable_SGAMEDATA_HASHKEY_NONE.New", ::d2lua_ov_7996, 2, "ppnpnn", "SGAMEDATA|TSHashTable_SGAMEDATA_HASHKEY_NONE|HASHKEY_NONE"),
+    D2LUA_OV(7997, "D2Game.TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0.New", ::d2lua_ov_7997, 2, "ppp", "SGAMEDATA|TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0|uint32_t"),
+    D2LUA_OV(7998, "D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.NewLock", ::d2lua_ov_7998, 2, "pppp", "SGAMEDATA|TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0|uint32_t|int32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Game_stpl_SGAMEDATA = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
