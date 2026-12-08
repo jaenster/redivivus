@@ -2075,6 +2075,28 @@
         }
       ],
       "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??0LogMessage@LogManager@Src@Fog@@QAE@XZ$0",
+      "address": "006c9d68",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9d68"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$??0LogMessage@LogManager@Src@Fog@@QAE@XZ$1",
+      "address": "006c9d60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9d60"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }
