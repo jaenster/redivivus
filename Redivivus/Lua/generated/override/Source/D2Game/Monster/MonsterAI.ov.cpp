@@ -4,75 +4,75 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8827 = &SendMercPackets; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8828 = &MERC_ApplyLevelStats; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8829 = &AllocMonsterAI; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8830 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2MonsterAiStrc *)>(&FreeMonsterAi); }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8831 = &NPC_BeginInteraction; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8832 = &CountMonstersByAi; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8833 = &HasAiSub; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8834 = &HasUnitInSubAi; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8835 = &FreeSpecificAiForUnit; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8836 = &NpcState_MoveState0To1; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8837 = &NpcState_MoveState1To2; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8838 = &NpcStateIs2; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8839 = &FreeAndResetAiSub; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8840 = &NPC_BeginInteractionFromUnit; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8841 = &UnitHasSwitchAiSet; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8842 = &AI_SetSwitchAiTargetParams; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8843 = &AI_GetSwitchAiParam1; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8844 = &AI_GetSwitchAiParam2; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8845 = &AI_ClearSwitchAiTargetParams; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8846 = &NpcStateIsntZero; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8847 = &ClearAISub; }
-namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8848 = &MERC_HireAndReplaceMerc; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8828 = &SendMercPackets; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8829 = &MERC_ApplyLevelStats; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8830 = &AllocMonsterAI; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8831 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2MonsterAiStrc *)>(&FreeMonsterAi); }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8832 = &NPC_BeginInteraction; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8833 = &CountMonstersByAi; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8834 = &HasAiSub; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8835 = &HasUnitInSubAi; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8836 = &FreeSpecificAiForUnit; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8837 = &NpcState_MoveState0To1; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8838 = &NpcState_MoveState1To2; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8839 = &NpcStateIs2; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8840 = &FreeAndResetAiSub; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8841 = &NPC_BeginInteractionFromUnit; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8842 = &UnitHasSwitchAiSet; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8843 = &AI_SetSwitchAiTargetParams; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8844 = &AI_GetSwitchAiParam1; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8845 = &AI_GetSwitchAiParam2; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8846 = &AI_ClearSwitchAiTargetParams; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8847 = &NpcStateIsntZero; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8848 = &ClearAISub; }
+namespace D2Game::Monster::MonsterAI { constexpr auto d2lua_ov_8849 = &MERC_HireAndReplaceMerc; }
 
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.SendMercPackets", ::D2Game::Monster::MonsterAI::d2lua_ov_8827, "vpwn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.MERC_ApplyLevelStats", ::D2Game::Monster::MonsterAI::d2lua_ov_8828, "vpwwn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.AllocMonsterAI", ::D2Game::Monster::MonsterAI::d2lua_ov_8829, "pp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.FreeMonsterAi", ::D2Game::Monster::MonsterAI::d2lua_ov_8830, "vpp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.NPC_BeginInteraction", ::D2Game::Monster::MonsterAI::d2lua_ov_8831, "nppnww");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.CountMonstersByAi", ::D2Game::Monster::MonsterAI::d2lua_ov_8832, "np");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.HasAiSub", ::D2Game::Monster::MonsterAI::d2lua_ov_8833, "np");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.HasUnitInSubAi", ::D2Game::Monster::MonsterAI::d2lua_ov_8834, "npw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.FreeSpecificAiForUnit", ::D2Game::Monster::MonsterAI::d2lua_ov_8835, "vpwp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.NpcState_MoveState0To1", ::D2Game::Monster::MonsterAI::d2lua_ov_8836, "vpwwp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.NpcState_MoveState1To2", ::D2Game::Monster::MonsterAI::d2lua_ov_8837, "vww");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.NpcStateIs2", ::D2Game::Monster::MonsterAI::d2lua_ov_8838, "nww");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.FreeAndResetAiSub", ::D2Game::Monster::MonsterAI::d2lua_ov_8839, "vpwwp");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.NPC_BeginInteractionFromUnit", ::D2Game::Monster::MonsterAI::d2lua_ov_8840, "vpwwpn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.UnitHasSwitchAiSet", ::D2Game::Monster::MonsterAI::d2lua_ov_8841, "nw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.AI_SetSwitchAiTargetParams", ::D2Game::Monster::MonsterAI::d2lua_ov_8842, "nwnn");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.AI_GetSwitchAiParam1", ::D2Game::Monster::MonsterAI::d2lua_ov_8843, "nw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.AI_GetSwitchAiParam2", ::D2Game::Monster::MonsterAI::d2lua_ov_8844, "nw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.AI_ClearSwitchAiTargetParams", ::D2Game::Monster::MonsterAI::d2lua_ov_8845, "vw");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.NpcStateIsntZero", ::D2Game::Monster::MonsterAI::d2lua_ov_8846, "nww");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.ClearAISub", ::D2Game::Monster::MonsterAI::d2lua_ov_8847, "vpwpb");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.MERC_HireAndReplaceMerc", ::D2Game::Monster::MonsterAI::d2lua_ov_8848, "vpwwnpn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.SendMercPackets", ::D2Game::Monster::MonsterAI::d2lua_ov_8828, "vpwn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.MERC_ApplyLevelStats", ::D2Game::Monster::MonsterAI::d2lua_ov_8829, "vpwwn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.AllocMonsterAI", ::D2Game::Monster::MonsterAI::d2lua_ov_8830, "pp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.FreeMonsterAi", ::D2Game::Monster::MonsterAI::d2lua_ov_8831, "vpp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.NPC_BeginInteraction", ::D2Game::Monster::MonsterAI::d2lua_ov_8832, "nppnww");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.CountMonstersByAi", ::D2Game::Monster::MonsterAI::d2lua_ov_8833, "np");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.HasAiSub", ::D2Game::Monster::MonsterAI::d2lua_ov_8834, "np");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.HasUnitInSubAi", ::D2Game::Monster::MonsterAI::d2lua_ov_8835, "npw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.FreeSpecificAiForUnit", ::D2Game::Monster::MonsterAI::d2lua_ov_8836, "vpwp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.NpcState_MoveState0To1", ::D2Game::Monster::MonsterAI::d2lua_ov_8837, "vpwwp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.NpcState_MoveState1To2", ::D2Game::Monster::MonsterAI::d2lua_ov_8838, "vww");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.NpcStateIs2", ::D2Game::Monster::MonsterAI::d2lua_ov_8839, "nww");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.FreeAndResetAiSub", ::D2Game::Monster::MonsterAI::d2lua_ov_8840, "vpwwp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.NPC_BeginInteractionFromUnit", ::D2Game::Monster::MonsterAI::d2lua_ov_8841, "vpwwpn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.UnitHasSwitchAiSet", ::D2Game::Monster::MonsterAI::d2lua_ov_8842, "nw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.AI_SetSwitchAiTargetParams", ::D2Game::Monster::MonsterAI::d2lua_ov_8843, "nwnn");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.AI_GetSwitchAiParam1", ::D2Game::Monster::MonsterAI::d2lua_ov_8844, "nw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.AI_GetSwitchAiParam2", ::D2Game::Monster::MonsterAI::d2lua_ov_8845, "nw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.AI_ClearSwitchAiTargetParams", ::D2Game::Monster::MonsterAI::d2lua_ov_8846, "vw");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.NpcStateIsntZero", ::D2Game::Monster::MonsterAI::d2lua_ov_8847, "nww");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.ClearAISub", ::D2Game::Monster::MonsterAI::d2lua_ov_8848, "vpwpb");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterAI.MERC_HireAndReplaceMerc", ::D2Game::Monster::MonsterAI::d2lua_ov_8849, "vpwwnpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8827, "D2Game.Monster.MonsterAI.SendMercPackets", ::D2Game::Monster::MonsterAI::d2lua_ov_8827, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8828, "D2Game.Monster.MonsterAI.MERC_ApplyLevelStats", ::D2Game::Monster::MonsterAI::d2lua_ov_8828, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8829, "D2Game.Monster.MonsterAI.AllocMonsterAI", ::D2Game::Monster::MonsterAI::d2lua_ov_8829, 2, "pp", "D2MonsterAiStrc|SGAMEDATA"),
-    D2LUA_OV(8830, "D2Game.Monster.MonsterAI.FreeMonsterAi", ::D2Game::Monster::MonsterAI::d2lua_ov_8830, 2, "vpp", "SGAMEDATA|D2MonsterAiStrc"),
-    D2LUA_OV(8831, "D2Game.Monster.MonsterAI.NPC_BeginInteraction", ::D2Game::Monster::MonsterAI::d2lua_ov_8831, 2, "nppnww", "SGAMEDATA|D2MonsterAiStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8832, "D2Game.Monster.MonsterAI.CountMonstersByAi", ::D2Game::Monster::MonsterAI::d2lua_ov_8832, 2, "np", "D2MonsterAiStrc"),
-    D2LUA_OV(8833, "D2Game.Monster.MonsterAI.HasAiSub", ::D2Game::Monster::MonsterAI::d2lua_ov_8833, 2, "np", "D2MonsterAiStrc"),
-    D2LUA_OV(8834, "D2Game.Monster.MonsterAI.HasUnitInSubAi", ::D2Game::Monster::MonsterAI::d2lua_ov_8834, 2, "npw", "D2MonsterAiStrc|D2UnitStrc"),
-    D2LUA_OV(8835, "D2Game.Monster.MonsterAI.FreeSpecificAiForUnit", ::D2Game::Monster::MonsterAI::d2lua_ov_8835, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2MonsterAiStrc"),
-    D2LUA_OV(8836, "D2Game.Monster.MonsterAI.NpcState_MoveState0To1", ::D2Game::Monster::MonsterAI::d2lua_ov_8836, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2MonsterAiStrc"),
-    D2LUA_OV(8837, "D2Game.Monster.MonsterAI.NpcState_MoveState1To2", ::D2Game::Monster::MonsterAI::d2lua_ov_8837, 2, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8838, "D2Game.Monster.MonsterAI.NpcStateIs2", ::D2Game::Monster::MonsterAI::d2lua_ov_8838, 2, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8839, "D2Game.Monster.MonsterAI.FreeAndResetAiSub", ::D2Game::Monster::MonsterAI::d2lua_ov_8839, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2MonsterAiStrc"),
-    D2LUA_OV(8840, "D2Game.Monster.MonsterAI.NPC_BeginInteractionFromUnit", ::D2Game::Monster::MonsterAI::d2lua_ov_8840, 2, "vpwwpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2MonsterAiStrc"),
-    D2LUA_OV(8841, "D2Game.Monster.MonsterAI.UnitHasSwitchAiSet", ::D2Game::Monster::MonsterAI::d2lua_ov_8841, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(8842, "D2Game.Monster.MonsterAI.AI_SetSwitchAiTargetParams", ::D2Game::Monster::MonsterAI::d2lua_ov_8842, 2, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(8843, "D2Game.Monster.MonsterAI.AI_GetSwitchAiParam1", ::D2Game::Monster::MonsterAI::d2lua_ov_8843, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(8844, "D2Game.Monster.MonsterAI.AI_GetSwitchAiParam2", ::D2Game::Monster::MonsterAI::d2lua_ov_8844, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(8845, "D2Game.Monster.MonsterAI.AI_ClearSwitchAiTargetParams", ::D2Game::Monster::MonsterAI::d2lua_ov_8845, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(8846, "D2Game.Monster.MonsterAI.NpcStateIsntZero", ::D2Game::Monster::MonsterAI::d2lua_ov_8846, 2, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8847, "D2Game.Monster.MonsterAI.ClearAISub", ::D2Game::Monster::MonsterAI::d2lua_ov_8847, 2, "vpwpb", "SGAMEDATA|D2UnitStrc|fpAiClear"),
-    D2LUA_OV(8848, "D2Game.Monster.MonsterAI.MERC_HireAndReplaceMerc", ::D2Game::Monster::MonsterAI::d2lua_ov_8848, 2, "vpwwnpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2MercForHire"),
+    D2LUA_OV(8828, "D2Game.Monster.MonsterAI.SendMercPackets", ::D2Game::Monster::MonsterAI::d2lua_ov_8828, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8829, "D2Game.Monster.MonsterAI.MERC_ApplyLevelStats", ::D2Game::Monster::MonsterAI::d2lua_ov_8829, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8830, "D2Game.Monster.MonsterAI.AllocMonsterAI", ::D2Game::Monster::MonsterAI::d2lua_ov_8830, 2, "pp", "D2MonsterAiStrc|SGAMEDATA"),
+    D2LUA_OV(8831, "D2Game.Monster.MonsterAI.FreeMonsterAi", ::D2Game::Monster::MonsterAI::d2lua_ov_8831, 2, "vpp", "SGAMEDATA|D2MonsterAiStrc"),
+    D2LUA_OV(8832, "D2Game.Monster.MonsterAI.NPC_BeginInteraction", ::D2Game::Monster::MonsterAI::d2lua_ov_8832, 2, "nppnww", "SGAMEDATA|D2MonsterAiStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8833, "D2Game.Monster.MonsterAI.CountMonstersByAi", ::D2Game::Monster::MonsterAI::d2lua_ov_8833, 2, "np", "D2MonsterAiStrc"),
+    D2LUA_OV(8834, "D2Game.Monster.MonsterAI.HasAiSub", ::D2Game::Monster::MonsterAI::d2lua_ov_8834, 2, "np", "D2MonsterAiStrc"),
+    D2LUA_OV(8835, "D2Game.Monster.MonsterAI.HasUnitInSubAi", ::D2Game::Monster::MonsterAI::d2lua_ov_8835, 2, "npw", "D2MonsterAiStrc|D2UnitStrc"),
+    D2LUA_OV(8836, "D2Game.Monster.MonsterAI.FreeSpecificAiForUnit", ::D2Game::Monster::MonsterAI::d2lua_ov_8836, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2MonsterAiStrc"),
+    D2LUA_OV(8837, "D2Game.Monster.MonsterAI.NpcState_MoveState0To1", ::D2Game::Monster::MonsterAI::d2lua_ov_8837, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2MonsterAiStrc"),
+    D2LUA_OV(8838, "D2Game.Monster.MonsterAI.NpcState_MoveState1To2", ::D2Game::Monster::MonsterAI::d2lua_ov_8838, 2, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8839, "D2Game.Monster.MonsterAI.NpcStateIs2", ::D2Game::Monster::MonsterAI::d2lua_ov_8839, 2, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8840, "D2Game.Monster.MonsterAI.FreeAndResetAiSub", ::D2Game::Monster::MonsterAI::d2lua_ov_8840, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2MonsterAiStrc"),
+    D2LUA_OV(8841, "D2Game.Monster.MonsterAI.NPC_BeginInteractionFromUnit", ::D2Game::Monster::MonsterAI::d2lua_ov_8841, 2, "vpwwpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2MonsterAiStrc"),
+    D2LUA_OV(8842, "D2Game.Monster.MonsterAI.UnitHasSwitchAiSet", ::D2Game::Monster::MonsterAI::d2lua_ov_8842, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(8843, "D2Game.Monster.MonsterAI.AI_SetSwitchAiTargetParams", ::D2Game::Monster::MonsterAI::d2lua_ov_8843, 2, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(8844, "D2Game.Monster.MonsterAI.AI_GetSwitchAiParam1", ::D2Game::Monster::MonsterAI::d2lua_ov_8844, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(8845, "D2Game.Monster.MonsterAI.AI_GetSwitchAiParam2", ::D2Game::Monster::MonsterAI::d2lua_ov_8845, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(8846, "D2Game.Monster.MonsterAI.AI_ClearSwitchAiTargetParams", ::D2Game::Monster::MonsterAI::d2lua_ov_8846, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(8847, "D2Game.Monster.MonsterAI.NpcStateIsntZero", ::D2Game::Monster::MonsterAI::d2lua_ov_8847, 2, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8848, "D2Game.Monster.MonsterAI.ClearAISub", ::D2Game::Monster::MonsterAI::d2lua_ov_8848, 2, "vpwpb", "SGAMEDATA|D2UnitStrc|fpAiClear"),
+    D2LUA_OV(8849, "D2Game.Monster.MonsterAI.MERC_HireAndReplaceMerc", ::D2Game::Monster::MonsterAI::d2lua_ov_8849, 2, "vpwwnpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2MercForHire"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Monster_MonsterAI = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

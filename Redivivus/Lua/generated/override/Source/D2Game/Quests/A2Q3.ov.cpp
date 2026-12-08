@@ -4,93 +4,93 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9909 = &Q11_NotifyTaintedSunComplete; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9910 = &Q11_Callback10_PlayerLeavesGame; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9911 = &Q11_SetCannotComplete; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9912 = &Q11_PropagateRewardToParty; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9913 = &Q11_SendDarknessPacket; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9914 = &Q11_SendSunRestoredPacket; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9915 = &Q11_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9916 = &Q11_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9917 = &Q11_BeginTaintedSun; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9918 = &Q11_EndTaintedSun; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9919 = &Q11_OnViperAmuletInit; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9920 = &Q11_SequenceFilter; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9921 = &Q11_UpdateQuestRecord; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9922 = &Q11_OnPlayerInteract; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9923 = &Q11_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9924 = &Q11_CheckViperAmuletRoomComplete; }
-namespace D2Game { constexpr auto d2lua_ov_9925 = &Q11_OnEndCallback; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9926 = &Q11_PlayCompletionSound; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9927 = &Q11_CountPlayersNeedingViperAmulet; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9928 = &OBJOP_A2Q3_ActivateTaintedSunAltar; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9929 = &Q11_IsTaintedSunComplete; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9930 = &Q11_InitTaintedSunForAct; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9931 = &Q11_GetTaintedSunFlag; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9932 = &Q11_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9933 = &Q11_TimerCheckDarkness; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9934 = &Q11_StartDarknessTimer; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9935 = &Q11_Callback03_ChangedLevel; }
-namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9936 = &Q11_InitData; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9910 = &Q11_NotifyTaintedSunComplete; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9911 = &Q11_Callback10_PlayerLeavesGame; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9912 = &Q11_SetCannotComplete; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9913 = &Q11_PropagateRewardToParty; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9914 = &Q11_SendDarknessPacket; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9915 = &Q11_SendSunRestoredPacket; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9916 = &Q11_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9917 = &Q11_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9918 = &Q11_BeginTaintedSun; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9919 = &Q11_EndTaintedSun; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9920 = &Q11_OnViperAmuletInit; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9921 = &Q11_SequenceFilter; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9922 = &Q11_UpdateQuestRecord; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9923 = &Q11_OnPlayerInteract; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9924 = &Q11_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9925 = &Q11_CheckViperAmuletRoomComplete; }
+namespace D2Game { constexpr auto d2lua_ov_9926 = &Q11_OnEndCallback; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9927 = &Q11_PlayCompletionSound; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9928 = &Q11_CountPlayersNeedingViperAmulet; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9929 = &OBJOP_A2Q3_ActivateTaintedSunAltar; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9930 = &Q11_IsTaintedSunComplete; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9931 = &Q11_InitTaintedSunForAct; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9932 = &Q11_GetTaintedSunFlag; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9933 = &Q11_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9934 = &Q11_TimerCheckDarkness; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9935 = &Q11_StartDarknessTimer; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9936 = &Q11_Callback03_ChangedLevel; }
+namespace D2Game::Quests::QUESTS::A2Q3 { constexpr auto d2lua_ov_9937 = &Q11_InitData; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_NotifyTaintedSunComplete", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9909, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9910, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_SetCannotComplete", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9911, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_PropagateRewardToParty", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9912, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_SendDarknessPacket", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9913, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_SendSunRestoredPacket", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9914, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_ActiveFilter", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9915, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9916, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_BeginTaintedSun", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9917, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_EndTaintedSun", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9918, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_OnViperAmuletInit", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9919, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_SequenceFilter", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9920, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_UpdateQuestRecord", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9921, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_OnPlayerInteract", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9922, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9923, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_CheckViperAmuletRoomComplete", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9924, "npwp");
-D2LUA_OV_CHECK("D2Game.Q11_OnEndCallback", ::D2Game::d2lua_ov_9925, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_PlayCompletionSound", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9926, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_CountPlayersNeedingViperAmulet", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9927, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.OBJOP_A2Q3_ActivateTaintedSunAltar", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9928, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_IsTaintedSunComplete", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9929, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_InitTaintedSunForAct", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9930, "vpn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_GetTaintedSunFlag", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9931, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9932, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_TimerCheckDarkness", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9933, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_StartDarknessTimer", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9934, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9935, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_InitData", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9936, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_NotifyTaintedSunComplete", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9910, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9911, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_SetCannotComplete", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9912, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_PropagateRewardToParty", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9913, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_SendDarknessPacket", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9914, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_SendSunRestoredPacket", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9915, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_ActiveFilter", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9916, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9917, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_BeginTaintedSun", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9918, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_EndTaintedSun", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9919, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_OnViperAmuletInit", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9920, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_SequenceFilter", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9921, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_UpdateQuestRecord", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9922, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_OnPlayerInteract", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9923, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9924, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_CheckViperAmuletRoomComplete", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9925, "npwp");
+D2LUA_OV_CHECK("D2Game.Q11_OnEndCallback", ::D2Game::d2lua_ov_9926, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_PlayCompletionSound", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9927, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_CountPlayersNeedingViperAmulet", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9928, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.OBJOP_A2Q3_ActivateTaintedSunAltar", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9929, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_IsTaintedSunComplete", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9930, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_InitTaintedSunForAct", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9931, "vpn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_GetTaintedSunFlag", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9932, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9933, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_TimerCheckDarkness", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9934, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_StartDarknessTimer", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9935, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9936, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q3.Q11_InitData", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9937, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(9909, "D2Game.Quests.QUESTS.A2Q3.Q11_NotifyTaintedSunComplete", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9909, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9910, "D2Game.Quests.QUESTS.A2Q3.Q11_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9910, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9911, "D2Game.Quests.QUESTS.A2Q3.Q11_SetCannotComplete", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9911, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9912, "D2Game.Quests.QUESTS.A2Q3.Q11_PropagateRewardToParty", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9912, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9913, "D2Game.Quests.QUESTS.A2Q3.Q11_SendDarknessPacket", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9913, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9914, "D2Game.Quests.QUESTS.A2Q3.Q11_SendSunRestoredPacket", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9914, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9915, "D2Game.Quests.QUESTS.A2Q3.Q11_ActiveFilter", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9915, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(9916, "D2Game.Quests.QUESTS.A2Q3.Q11_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9916, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9917, "D2Game.Quests.QUESTS.A2Q3.Q11_BeginTaintedSun", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9917, 2, "np", "D2QuestDataStrc"),
-    D2LUA_OV(9918, "D2Game.Quests.QUESTS.A2Q3.Q11_EndTaintedSun", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9918, 2, "vpp", "D2QuestDataStrc|SGAMEDATA"),
-    D2LUA_OV(9919, "D2Game.Quests.QUESTS.A2Q3.Q11_OnViperAmuletInit", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9919, 2, "vpp", "D2QuestDataStrc|D2ObjectInitFnArg"),
-    D2LUA_OV(9920, "D2Game.Quests.QUESTS.A2Q3.Q11_SequenceFilter", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9920, 2, "bp", "D2QuestDataStrc"),
-    D2LUA_OV(9921, "D2Game.Quests.QUESTS.A2Q3.Q11_UpdateQuestRecord", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9921, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9922, "D2Game.Quests.QUESTS.A2Q3.Q11_OnPlayerInteract", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9922, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
-    D2LUA_OV(9923, "D2Game.Quests.QUESTS.A2Q3.Q11_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9923, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9924, "D2Game.Quests.QUESTS.A2Q3.Q11_CheckViperAmuletRoomComplete", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9924, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9925, "D2Game.Q11_OnEndCallback", ::D2Game::d2lua_ov_9925, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
-    D2LUA_OV(9926, "D2Game.Quests.QUESTS.A2Q3.Q11_PlayCompletionSound", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9926, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9927, "D2Game.Quests.QUESTS.A2Q3.Q11_CountPlayersNeedingViperAmulet", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9927, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9928, "D2Game.Quests.QUESTS.A2Q3.OBJOP_A2Q3_ActivateTaintedSunAltar", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9928, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9929, "D2Game.Quests.QUESTS.A2Q3.Q11_IsTaintedSunComplete", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9929, 2, "bp", "SGAMEDATA"),
-    D2LUA_OV(9930, "D2Game.Quests.QUESTS.A2Q3.Q11_InitTaintedSunForAct", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9930, 2, "vpn", "SGAMEDATA"),
-    D2LUA_OV(9931, "D2Game.Quests.QUESTS.A2Q3.Q11_GetTaintedSunFlag", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9931, 2, "np", "D2QuestDataStrc"),
-    D2LUA_OV(9932, "D2Game.Quests.QUESTS.A2Q3.Q11_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9932, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9933, "D2Game.Quests.QUESTS.A2Q3.Q11_TimerCheckDarkness", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9933, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
-    D2LUA_OV(9934, "D2Game.Quests.QUESTS.A2Q3.Q11_StartDarknessTimer", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9934, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(9935, "D2Game.Quests.QUESTS.A2Q3.Q11_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9935, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9936, "D2Game.Quests.QUESTS.A2Q3.Q11_InitData", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9936, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(9910, "D2Game.Quests.QUESTS.A2Q3.Q11_NotifyTaintedSunComplete", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9910, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9911, "D2Game.Quests.QUESTS.A2Q3.Q11_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9911, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9912, "D2Game.Quests.QUESTS.A2Q3.Q11_SetCannotComplete", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9912, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9913, "D2Game.Quests.QUESTS.A2Q3.Q11_PropagateRewardToParty", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9913, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9914, "D2Game.Quests.QUESTS.A2Q3.Q11_SendDarknessPacket", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9914, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9915, "D2Game.Quests.QUESTS.A2Q3.Q11_SendSunRestoredPacket", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9915, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9916, "D2Game.Quests.QUESTS.A2Q3.Q11_ActiveFilter", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9916, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(9917, "D2Game.Quests.QUESTS.A2Q3.Q11_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9917, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9918, "D2Game.Quests.QUESTS.A2Q3.Q11_BeginTaintedSun", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9918, 2, "np", "D2QuestDataStrc"),
+    D2LUA_OV(9919, "D2Game.Quests.QUESTS.A2Q3.Q11_EndTaintedSun", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9919, 2, "vpp", "D2QuestDataStrc|SGAMEDATA"),
+    D2LUA_OV(9920, "D2Game.Quests.QUESTS.A2Q3.Q11_OnViperAmuletInit", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9920, 2, "vpp", "D2QuestDataStrc|D2ObjectInitFnArg"),
+    D2LUA_OV(9921, "D2Game.Quests.QUESTS.A2Q3.Q11_SequenceFilter", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9921, 2, "bp", "D2QuestDataStrc"),
+    D2LUA_OV(9922, "D2Game.Quests.QUESTS.A2Q3.Q11_UpdateQuestRecord", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9922, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9923, "D2Game.Quests.QUESTS.A2Q3.Q11_OnPlayerInteract", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9923, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
+    D2LUA_OV(9924, "D2Game.Quests.QUESTS.A2Q3.Q11_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9924, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9925, "D2Game.Quests.QUESTS.A2Q3.Q11_CheckViperAmuletRoomComplete", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9925, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9926, "D2Game.Q11_OnEndCallback", ::D2Game::d2lua_ov_9926, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
+    D2LUA_OV(9927, "D2Game.Quests.QUESTS.A2Q3.Q11_PlayCompletionSound", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9927, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9928, "D2Game.Quests.QUESTS.A2Q3.Q11_CountPlayersNeedingViperAmulet", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9928, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9929, "D2Game.Quests.QUESTS.A2Q3.OBJOP_A2Q3_ActivateTaintedSunAltar", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9929, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9930, "D2Game.Quests.QUESTS.A2Q3.Q11_IsTaintedSunComplete", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9930, 2, "bp", "SGAMEDATA"),
+    D2LUA_OV(9931, "D2Game.Quests.QUESTS.A2Q3.Q11_InitTaintedSunForAct", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9931, 2, "vpn", "SGAMEDATA"),
+    D2LUA_OV(9932, "D2Game.Quests.QUESTS.A2Q3.Q11_GetTaintedSunFlag", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9932, 2, "np", "D2QuestDataStrc"),
+    D2LUA_OV(9933, "D2Game.Quests.QUESTS.A2Q3.Q11_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9933, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9934, "D2Game.Quests.QUESTS.A2Q3.Q11_TimerCheckDarkness", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9934, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
+    D2LUA_OV(9935, "D2Game.Quests.QUESTS.A2Q3.Q11_StartDarknessTimer", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9935, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(9936, "D2Game.Quests.QUESTS.A2Q3.Q11_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9936, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9937, "D2Game.Quests.QUESTS.A2Q3.Q11_InitData", ::D2Game::Quests::QUESTS::A2Q3::d2lua_ov_9937, 2, "vp", "D2QuestDataStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A2Q3 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

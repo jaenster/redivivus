@@ -4,117 +4,117 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9937 = &Q12_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9938 = &Q12_Callback10_PlayerLeavesGame; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9939 = &Q12_NotifyArcaneComplete; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9940 = &Q12_UpdateQuestRecord; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9941 = &Q12_Callback02_NpcDeactivate; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9942 = &Q12_CheckJournalState; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9943 = &Q12_OnJournalActivate; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9944 = &Q12_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9945 = &Q12_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9946 = &Q12_SetCannotComplete; }
-namespace D2Game { constexpr auto d2lua_ov_9947 = &Q12_SetArcaneCompleteOnPartyMember; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9948 = &Q12_CheckArcaneAndReward; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9949 = &Q12_SequenceFilterInlined; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9950 = &Q12_SequenceFilter; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9951 = &Q12_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9952 = &Q12_OnHoradricStaffAssembled; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9953 = &A2Q4_OnJerhynCreated_NoOp; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9954 = &A2Q4_OnAct2Guard2Created_NoOp; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9955 = &Q12_CheckJerhynGateOpen; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9956 = &BlockHaremRoomForPlayerAccess; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9957 = &Objects_InitFn30_HaremBlocker; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9958 = &Q12_CheckDistanceToHaremBlocker; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9959 = &Q12_IsSanctuaryComplete; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9960 = &Q12_GetSummonerCoords; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9961 = &Q12_CheckJustCompleted; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9962 = &OBJOP_A2Q4_ReadHorazonsJournal; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9963 = &Objects_InitFn29_ArcaneSanctuaryPortal; }
-namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9964 = &Q12_SetObjectOperateState; }
-namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_9965 = &ReplaceJerhyn; }
-namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_9966 = &Q12_Callback03_ChangedLevel; }
-namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_9967 = &Q12_InitData; }
-namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_9968 = &PlaceJerhyn; }
-namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_9969 = &QUEST_PlaceGuardInFrontOfJerhyn; }
-namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_9970 = &QUEST_CheckJerhynShouldBlock; }
-namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_9971 = &QUEST_ShouldBlockJerhyn; }
-namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_9972 = &QUEST_JerhynNpcAILogic; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9938 = &Q12_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9939 = &Q12_Callback10_PlayerLeavesGame; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9940 = &Q12_NotifyArcaneComplete; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9941 = &Q12_UpdateQuestRecord; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9942 = &Q12_Callback02_NpcDeactivate; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9943 = &Q12_CheckJournalState; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9944 = &Q12_OnJournalActivate; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9945 = &Q12_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9946 = &Q12_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9947 = &Q12_SetCannotComplete; }
+namespace D2Game { constexpr auto d2lua_ov_9948 = &Q12_SetArcaneCompleteOnPartyMember; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9949 = &Q12_CheckArcaneAndReward; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9950 = &Q12_SequenceFilterInlined; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9951 = &Q12_SequenceFilter; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9952 = &Q12_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9953 = &Q12_OnHoradricStaffAssembled; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9954 = &A2Q4_OnJerhynCreated_NoOp; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9955 = &A2Q4_OnAct2Guard2Created_NoOp; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9956 = &Q12_CheckJerhynGateOpen; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9957 = &BlockHaremRoomForPlayerAccess; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9958 = &Objects_InitFn30_HaremBlocker; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9959 = &Q12_CheckDistanceToHaremBlocker; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9960 = &Q12_IsSanctuaryComplete; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9961 = &Q12_GetSummonerCoords; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9962 = &Q12_CheckJustCompleted; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9963 = &OBJOP_A2Q4_ReadHorazonsJournal; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9964 = &Objects_InitFn29_ArcaneSanctuaryPortal; }
+namespace D2Game::Quests::QUESTS::A2Q4 { constexpr auto d2lua_ov_9965 = &Q12_SetObjectOperateState; }
+namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_9966 = &ReplaceJerhyn; }
+namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_9967 = &Q12_Callback03_ChangedLevel; }
+namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_9968 = &Q12_InitData; }
+namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_9969 = &PlaceJerhyn; }
+namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_9970 = &QUEST_PlaceGuardInFrontOfJerhyn; }
+namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_9971 = &QUEST_CheckJerhynShouldBlock; }
+namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_9972 = &QUEST_ShouldBlockJerhyn; }
+namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_9973 = &QUEST_JerhynNpcAILogic; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_ActiveFilter", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9937, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9938, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_NotifyArcaneComplete", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9939, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_UpdateQuestRecord", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9940, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9941, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_CheckJournalState", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9942, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_OnJournalActivate", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9943, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9944, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9945, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_SetCannotComplete", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9946, "npwp");
-D2LUA_OV_CHECK("D2Game.Q12_SetArcaneCompleteOnPartyMember", ::D2Game::d2lua_ov_9947, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_CheckArcaneAndReward", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9948, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_SequenceFilterInlined", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9949, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_SequenceFilter", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9950, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9951, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_OnHoradricStaffAssembled", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9952, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.A2Q4_OnJerhynCreated_NoOp", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9953, "vppnn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.A2Q4_OnAct2Guard2Created_NoOp", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9954, "vppnn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_CheckJerhynGateOpen", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9955, "npw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.BlockHaremRoomForPlayerAccess", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9956, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Objects_InitFn30_HaremBlocker", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9957, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_CheckDistanceToHaremBlocker", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9958, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_IsSanctuaryComplete", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9959, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_GetSummonerCoords", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9960, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_CheckJustCompleted", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9961, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.OBJOP_A2Q4_ReadHorazonsJournal", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9962, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Objects_InitFn29_ArcaneSanctuaryPortal", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9963, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_SetObjectOperateState", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9964, "vpn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.ReplaceJerhyn", ::D2Game::Quests::QUESTS::d2lua_ov_9965, "vppp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Q12_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::d2lua_ov_9966, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Q12_InitData", ::D2Game::Quests::QUESTS::d2lua_ov_9967, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.PlaceJerhyn", ::D2Game::Quests::QUESTS::d2lua_ov_9968, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.QUEST_PlaceGuardInFrontOfJerhyn", ::D2Game::Quests::QUESTS::d2lua_ov_9969, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.QUEST_CheckJerhynShouldBlock", ::D2Game::Quests::QUESTS::d2lua_ov_9970, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.QUEST_ShouldBlockJerhyn", ::D2Game::Quests::QUESTS::d2lua_ov_9971, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.QUEST_JerhynNpcAILogic", ::D2Game::Quests::QUESTS::d2lua_ov_9972, "vpwpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_ActiveFilter", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9938, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9939, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_NotifyArcaneComplete", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9940, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_UpdateQuestRecord", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9941, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9942, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_CheckJournalState", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9943, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_OnJournalActivate", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9944, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9945, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9946, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_SetCannotComplete", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9947, "npwp");
+D2LUA_OV_CHECK("D2Game.Q12_SetArcaneCompleteOnPartyMember", ::D2Game::d2lua_ov_9948, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_CheckArcaneAndReward", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9949, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_SequenceFilterInlined", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9950, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_SequenceFilter", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9951, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9952, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_OnHoradricStaffAssembled", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9953, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.A2Q4_OnJerhynCreated_NoOp", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9954, "vppnn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.A2Q4_OnAct2Guard2Created_NoOp", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9955, "vppnn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_CheckJerhynGateOpen", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9956, "npw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.BlockHaremRoomForPlayerAccess", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9957, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Objects_InitFn30_HaremBlocker", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9958, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_CheckDistanceToHaremBlocker", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9959, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_IsSanctuaryComplete", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9960, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_GetSummonerCoords", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9961, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_CheckJustCompleted", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9962, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.OBJOP_A2Q4_ReadHorazonsJournal", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9963, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Objects_InitFn29_ArcaneSanctuaryPortal", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9964, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q4.Q12_SetObjectOperateState", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9965, "vpn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.ReplaceJerhyn", ::D2Game::Quests::QUESTS::d2lua_ov_9966, "vppp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Q12_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::d2lua_ov_9967, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.Q12_InitData", ::D2Game::Quests::QUESTS::d2lua_ov_9968, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.PlaceJerhyn", ::D2Game::Quests::QUESTS::d2lua_ov_9969, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.QUEST_PlaceGuardInFrontOfJerhyn", ::D2Game::Quests::QUESTS::d2lua_ov_9970, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.QUEST_CheckJerhynShouldBlock", ::D2Game::Quests::QUESTS::d2lua_ov_9971, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.QUEST_ShouldBlockJerhyn", ::D2Game::Quests::QUESTS::d2lua_ov_9972, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.QUEST_JerhynNpcAILogic", ::D2Game::Quests::QUESTS::d2lua_ov_9973, "vpwpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(9937, "D2Game.Quests.QUESTS.A2Q4.Q12_ActiveFilter", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9937, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(9938, "D2Game.Quests.QUESTS.A2Q4.Q12_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9938, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9939, "D2Game.Quests.QUESTS.A2Q4.Q12_NotifyArcaneComplete", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9939, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9940, "D2Game.Quests.QUESTS.A2Q4.Q12_UpdateQuestRecord", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9940, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9941, "D2Game.Quests.QUESTS.A2Q4.Q12_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9941, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9942, "D2Game.Quests.QUESTS.A2Q4.Q12_CheckJournalState", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9942, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(9943, "D2Game.Quests.QUESTS.A2Q4.Q12_OnJournalActivate", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9943, 2, "vpp", "D2QuestDataA2Q4Strc|D2QuestDataStrc"),
-    D2LUA_OV(9944, "D2Game.Quests.QUESTS.A2Q4.Q12_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9944, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9945, "D2Game.Quests.QUESTS.A2Q4.Q12_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9945, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9946, "D2Game.Quests.QUESTS.A2Q4.Q12_SetCannotComplete", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9946, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9947, "D2Game.Q12_SetArcaneCompleteOnPartyMember", ::D2Game::d2lua_ov_9947, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9948, "D2Game.Quests.QUESTS.A2Q4.Q12_CheckArcaneAndReward", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9948, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9949, "D2Game.Quests.QUESTS.A2Q4.Q12_SequenceFilterInlined", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9949, 2, "bp", "D2QuestDataStrc"),
-    D2LUA_OV(9950, "D2Game.Quests.QUESTS.A2Q4.Q12_SequenceFilter", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9950, 2, "bp", "D2QuestDataStrc"),
-    D2LUA_OV(9951, "D2Game.Quests.QUESTS.A2Q4.Q12_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9951, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9952, "D2Game.Quests.QUESTS.A2Q4.Q12_OnHoradricStaffAssembled", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9952, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(9953, "D2Game.Quests.QUESTS.A2Q4.A2Q4_OnJerhynCreated_NoOp", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9953, 2, "vppnn", "SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(9954, "D2Game.Quests.QUESTS.A2Q4.A2Q4_OnAct2Guard2Created_NoOp", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9954, 2, "vppnn", "SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(9955, "D2Game.Quests.QUESTS.A2Q4.Q12_CheckJerhynGateOpen", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9955, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9956, "D2Game.Quests.QUESTS.A2Q4.BlockHaremRoomForPlayerAccess", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9956, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
-    D2LUA_OV(9957, "D2Game.Quests.QUESTS.A2Q4.Objects_InitFn30_HaremBlocker", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9957, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(9958, "D2Game.Quests.QUESTS.A2Q4.Q12_CheckDistanceToHaremBlocker", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9958, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9959, "D2Game.Quests.QUESTS.A2Q4.Q12_IsSanctuaryComplete", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9959, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(9960, "D2Game.Quests.QUESTS.A2Q4.Q12_GetSummonerCoords", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9960, 2, "npp", "SGAMEDATA|D2CoordStrc"),
-    D2LUA_OV(9961, "D2Game.Quests.QUESTS.A2Q4.Q12_CheckJustCompleted", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9961, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9962, "D2Game.Quests.QUESTS.A2Q4.OBJOP_A2Q4_ReadHorazonsJournal", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9962, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9963, "D2Game.Quests.QUESTS.A2Q4.Objects_InitFn29_ArcaneSanctuaryPortal", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9963, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(9964, "D2Game.Quests.QUESTS.A2Q4.Q12_SetObjectOperateState", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9964, 2, "vpn", "SGAMEDATA"),
-    D2LUA_OV(9965, "D2Game.Quests.QUESTS.ReplaceJerhyn", ::D2Game::Quests::QUESTS::d2lua_ov_9965, 2, "vppp", "D2QuestDataStrc|D2RoomStrc|POINT"),
-    D2LUA_OV(9966, "D2Game.Quests.QUESTS.Q12_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::d2lua_ov_9966, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9967, "D2Game.Quests.QUESTS.Q12_InitData", ::D2Game::Quests::QUESTS::d2lua_ov_9967, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(9968, "D2Game.Quests.QUESTS.PlaceJerhyn", ::D2Game::Quests::QUESTS::d2lua_ov_9968, 2, "vpp", "D2QuestDataStrc|D2ObjectInitFnArg"),
-    D2LUA_OV(9969, "D2Game.Quests.QUESTS.QUEST_PlaceGuardInFrontOfJerhyn", ::D2Game::Quests::QUESTS::d2lua_ov_9969, 2, "vpp", "D2QuestDataStrc|D2ObjectInitFnArg"),
-    D2LUA_OV(9970, "D2Game.Quests.QUESTS.QUEST_CheckJerhynShouldBlock", ::D2Game::Quests::QUESTS::d2lua_ov_9970, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(9971, "D2Game.Quests.QUESTS.QUEST_ShouldBlockJerhyn", ::D2Game::Quests::QUESTS::d2lua_ov_9971, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(9972, "D2Game.Quests.QUESTS.QUEST_JerhynNpcAILogic", ::D2Game::Quests::QUESTS::d2lua_ov_9972, 2, "vpwpp", "SGAMEDATA|D2UnitStrc|BOOL|BOOL"),
+    D2LUA_OV(9938, "D2Game.Quests.QUESTS.A2Q4.Q12_ActiveFilter", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9938, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(9939, "D2Game.Quests.QUESTS.A2Q4.Q12_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9939, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9940, "D2Game.Quests.QUESTS.A2Q4.Q12_NotifyArcaneComplete", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9940, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9941, "D2Game.Quests.QUESTS.A2Q4.Q12_UpdateQuestRecord", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9941, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9942, "D2Game.Quests.QUESTS.A2Q4.Q12_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9942, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9943, "D2Game.Quests.QUESTS.A2Q4.Q12_CheckJournalState", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9943, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(9944, "D2Game.Quests.QUESTS.A2Q4.Q12_OnJournalActivate", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9944, 2, "vpp", "D2QuestDataA2Q4Strc|D2QuestDataStrc"),
+    D2LUA_OV(9945, "D2Game.Quests.QUESTS.A2Q4.Q12_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9945, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9946, "D2Game.Quests.QUESTS.A2Q4.Q12_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9946, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9947, "D2Game.Quests.QUESTS.A2Q4.Q12_SetCannotComplete", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9947, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9948, "D2Game.Q12_SetArcaneCompleteOnPartyMember", ::D2Game::d2lua_ov_9948, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9949, "D2Game.Quests.QUESTS.A2Q4.Q12_CheckArcaneAndReward", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9949, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9950, "D2Game.Quests.QUESTS.A2Q4.Q12_SequenceFilterInlined", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9950, 2, "bp", "D2QuestDataStrc"),
+    D2LUA_OV(9951, "D2Game.Quests.QUESTS.A2Q4.Q12_SequenceFilter", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9951, 2, "bp", "D2QuestDataStrc"),
+    D2LUA_OV(9952, "D2Game.Quests.QUESTS.A2Q4.Q12_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9952, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9953, "D2Game.Quests.QUESTS.A2Q4.Q12_OnHoradricStaffAssembled", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9953, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(9954, "D2Game.Quests.QUESTS.A2Q4.A2Q4_OnJerhynCreated_NoOp", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9954, 2, "vppnn", "SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(9955, "D2Game.Quests.QUESTS.A2Q4.A2Q4_OnAct2Guard2Created_NoOp", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9955, 2, "vppnn", "SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(9956, "D2Game.Quests.QUESTS.A2Q4.Q12_CheckJerhynGateOpen", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9956, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9957, "D2Game.Quests.QUESTS.A2Q4.BlockHaremRoomForPlayerAccess", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9957, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
+    D2LUA_OV(9958, "D2Game.Quests.QUESTS.A2Q4.Objects_InitFn30_HaremBlocker", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9958, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(9959, "D2Game.Quests.QUESTS.A2Q4.Q12_CheckDistanceToHaremBlocker", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9959, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9960, "D2Game.Quests.QUESTS.A2Q4.Q12_IsSanctuaryComplete", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9960, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(9961, "D2Game.Quests.QUESTS.A2Q4.Q12_GetSummonerCoords", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9961, 2, "npp", "SGAMEDATA|D2CoordStrc"),
+    D2LUA_OV(9962, "D2Game.Quests.QUESTS.A2Q4.Q12_CheckJustCompleted", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9962, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9963, "D2Game.Quests.QUESTS.A2Q4.OBJOP_A2Q4_ReadHorazonsJournal", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9963, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9964, "D2Game.Quests.QUESTS.A2Q4.Objects_InitFn29_ArcaneSanctuaryPortal", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9964, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(9965, "D2Game.Quests.QUESTS.A2Q4.Q12_SetObjectOperateState", ::D2Game::Quests::QUESTS::A2Q4::d2lua_ov_9965, 2, "vpn", "SGAMEDATA"),
+    D2LUA_OV(9966, "D2Game.Quests.QUESTS.ReplaceJerhyn", ::D2Game::Quests::QUESTS::d2lua_ov_9966, 2, "vppp", "D2QuestDataStrc|D2RoomStrc|POINT"),
+    D2LUA_OV(9967, "D2Game.Quests.QUESTS.Q12_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::d2lua_ov_9967, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9968, "D2Game.Quests.QUESTS.Q12_InitData", ::D2Game::Quests::QUESTS::d2lua_ov_9968, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(9969, "D2Game.Quests.QUESTS.PlaceJerhyn", ::D2Game::Quests::QUESTS::d2lua_ov_9969, 2, "vpp", "D2QuestDataStrc|D2ObjectInitFnArg"),
+    D2LUA_OV(9970, "D2Game.Quests.QUESTS.QUEST_PlaceGuardInFrontOfJerhyn", ::D2Game::Quests::QUESTS::d2lua_ov_9970, 2, "vpp", "D2QuestDataStrc|D2ObjectInitFnArg"),
+    D2LUA_OV(9971, "D2Game.Quests.QUESTS.QUEST_CheckJerhynShouldBlock", ::D2Game::Quests::QUESTS::d2lua_ov_9971, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(9972, "D2Game.Quests.QUESTS.QUEST_ShouldBlockJerhyn", ::D2Game::Quests::QUESTS::d2lua_ov_9972, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(9973, "D2Game.Quests.QUESTS.QUEST_JerhynNpcAILogic", ::D2Game::Quests::QUESTS::d2lua_ov_9973, 2, "vpwpp", "SGAMEDATA|D2UnitStrc|BOOL|BOOL"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A2Q4 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,39 +4,39 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4952 = &FIELDTBLS_InitFieldData; }
-namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4953 = &FIELDTBLS_FreeFieldData; }
-namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4954 = &FIELDTBLS_GetFieldCenterOffsets; }
-namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4955 = &FIELDTBLS_AllocPoint; }
-namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4956 = &FIELDTBLS_FreePoint; }
-namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4957 = &SetXY; }
-namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4958 = &FIELDTBLS_GetFieldValueAtCoords; }
-namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4959 = &FIELDTBLS_StepFieldTowardsPoint; }
-namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4960 = &FIELDTBLS_TracePathCheckCollision; }
-namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4961 = &FIELDTBLS_LoadExpFieldFile; }
+namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4953 = &FIELDTBLS_InitFieldData; }
+namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4954 = &FIELDTBLS_FreeFieldData; }
+namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4955 = &FIELDTBLS_GetFieldCenterOffsets; }
+namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4956 = &FIELDTBLS_AllocPoint; }
+namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4957 = &FIELDTBLS_FreePoint; }
+namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4958 = &SetXY; }
+namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4959 = &FIELDTBLS_GetFieldValueAtCoords; }
+namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4960 = &FIELDTBLS_StepFieldTowardsPoint; }
+namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4961 = &FIELDTBLS_TracePathCheckCollision; }
+namespace D2Common::DATATBLS::FieldTbls { constexpr auto d2lua_ov_4962 = &FIELDTBLS_LoadExpFieldFile; }
 
-D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_InitFieldData", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4952, "npn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_FreeFieldData", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4953, "n");
-D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_GetFieldCenterOffsets", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4954, "vpp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_AllocPoint", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4955, "p");
-D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_FreePoint", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4956, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.SetXY", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4957, "vpnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_GetFieldValueAtCoords", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4958, "npnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_StepFieldTowardsPoint", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4959, "nppp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_TracePathCheckCollision", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4960, "nppnnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_LoadExpFieldFile", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4961, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_InitFieldData", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4953, "npn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_FreeFieldData", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4954, "n");
+D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_GetFieldCenterOffsets", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4955, "vpp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_AllocPoint", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4956, "p");
+D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_FreePoint", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4957, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.SetXY", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4958, "vpnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_GetFieldValueAtCoords", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4959, "npnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_StepFieldTowardsPoint", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4960, "nppp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_TracePathCheckCollision", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4961, "nppnnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.FieldTbls.FIELDTBLS_LoadExpFieldFile", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4962, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4952, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_InitFieldData", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4952, 6, "npn", "uint8_t"),
-    D2LUA_OV(4953, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_FreeFieldData", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4953, 6, "n", ""),
-    D2LUA_OV(4954, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_GetFieldCenterOffsets", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4954, 6, "vpp", "uint32_t|uint32_t"),
-    D2LUA_OV(4955, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_AllocPoint", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4955, 6, "p", "POINT"),
-    D2LUA_OV(4956, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_FreePoint", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4956, 6, "vp", "POINT"),
-    D2LUA_OV(4957, "D2Common.DATATBLS.FieldTbls.SetXY", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4957, 6, "vpnn", "POINT"),
-    D2LUA_OV(4958, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_GetFieldValueAtCoords", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4958, 6, "npnn", "int"),
-    D2LUA_OV(4959, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_StepFieldTowardsPoint", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4959, 6, "nppp", "POINT|int|int"),
-    D2LUA_OV(4960, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_TracePathCheckCollision", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4960, 6, "nppnnn", "POINT|D2RoomStrc"),
-    D2LUA_OV(4961, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_LoadExpFieldFile", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4961, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(4953, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_InitFieldData", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4953, 6, "npn", "uint8_t"),
+    D2LUA_OV(4954, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_FreeFieldData", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4954, 6, "n", ""),
+    D2LUA_OV(4955, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_GetFieldCenterOffsets", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4955, 6, "vpp", "uint32_t|uint32_t"),
+    D2LUA_OV(4956, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_AllocPoint", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4956, 6, "p", "POINT"),
+    D2LUA_OV(4957, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_FreePoint", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4957, 6, "vp", "POINT"),
+    D2LUA_OV(4958, "D2Common.DATATBLS.FieldTbls.SetXY", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4958, 6, "vpnn", "POINT"),
+    D2LUA_OV(4959, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_GetFieldValueAtCoords", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4959, 6, "npnn", "int"),
+    D2LUA_OV(4960, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_StepFieldTowardsPoint", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4960, 6, "nppp", "POINT|int|int"),
+    D2LUA_OV(4961, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_TracePathCheckCollision", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4961, 6, "nppnnn", "POINT|D2RoomStrc"),
+    D2LUA_OV(4962, "D2Common.DATATBLS.FieldTbls.FIELDTBLS_LoadExpFieldFile", ::D2Common::DATATBLS::FieldTbls::d2lua_ov_4962, 6, "vp", "D2PoolManagerStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_DataTbls_FieldTbls = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

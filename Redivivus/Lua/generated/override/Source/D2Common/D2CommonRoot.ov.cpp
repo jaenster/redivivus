@@ -4,30 +4,30 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common { constexpr auto d2lua_ov_4872 = &DRLGROOMEX_SetFlagsFromNearCount; }
-namespace D2Common { constexpr auto d2lua_ov_4873 = &ITEMTBLS_CalcExpr_ParseTokenType; }
-namespace D2Common { constexpr auto d2lua_ov_4874 = &ITEMTBLS_CalcExpr_GetConstTwo; }
-namespace D2Common { constexpr auto d2lua_ov_4875 = &MISSILE_CalcVMCallback_GetSpecialParam; }
-namespace D2Common { constexpr auto d2lua_ov_4876 = &ITEMMOD_RollRandomInRange; }
-namespace D2Common { constexpr auto d2lua_ov_4877 = &DRLGPRESET_GetObjectTableActCount; }
-namespace D2Common { constexpr auto d2lua_ov_4878 = &DRLGPRESET_GetObjectIdFromActTable; }
+namespace D2Common { constexpr auto d2lua_ov_4873 = &DRLGROOMEX_SetFlagsFromNearCount; }
+namespace D2Common { constexpr auto d2lua_ov_4874 = &ITEMTBLS_CalcExpr_ParseTokenType; }
+namespace D2Common { constexpr auto d2lua_ov_4875 = &ITEMTBLS_CalcExpr_GetConstTwo; }
+namespace D2Common { constexpr auto d2lua_ov_4876 = &MISSILE_CalcVMCallback_GetSpecialParam; }
+namespace D2Common { constexpr auto d2lua_ov_4877 = &ITEMMOD_RollRandomInRange; }
+namespace D2Common { constexpr auto d2lua_ov_4878 = &DRLGPRESET_GetObjectTableActCount; }
+namespace D2Common { constexpr auto d2lua_ov_4879 = &DRLGPRESET_GetObjectIdFromActTable; }
 
-D2LUA_OV_CHECK("D2Common.DRLGROOMEX_SetFlagsFromNearCount", ::D2Common::d2lua_ov_4872, "vp");
-D2LUA_OV_CHECK("D2Common.ITEMTBLS_CalcExpr_ParseTokenType", ::D2Common::d2lua_ov_4873, "np");
-D2LUA_OV_CHECK("D2Common.ITEMTBLS_CalcExpr_GetConstTwo", ::D2Common::d2lua_ov_4874, "nn");
-D2LUA_OV_CHECK("D2Common.MISSILE_CalcVMCallback_GetSpecialParam", ::D2Common::d2lua_ov_4875, "nnp");
-D2LUA_OV_CHECK("D2Common.ITEMMOD_RollRandomInRange", ::D2Common::d2lua_ov_4876, "nnnw");
-D2LUA_OV_CHECK("D2Common.DRLGPRESET_GetObjectTableActCount", ::D2Common::d2lua_ov_4877, "nn");
-D2LUA_OV_CHECK("D2Common.DRLGPRESET_GetObjectIdFromActTable", ::D2Common::d2lua_ov_4878, "nnn");
+D2LUA_OV_CHECK("D2Common.DRLGROOMEX_SetFlagsFromNearCount", ::D2Common::d2lua_ov_4873, "vp");
+D2LUA_OV_CHECK("D2Common.ITEMTBLS_CalcExpr_ParseTokenType", ::D2Common::d2lua_ov_4874, "np");
+D2LUA_OV_CHECK("D2Common.ITEMTBLS_CalcExpr_GetConstTwo", ::D2Common::d2lua_ov_4875, "nn");
+D2LUA_OV_CHECK("D2Common.MISSILE_CalcVMCallback_GetSpecialParam", ::D2Common::d2lua_ov_4876, "nnp");
+D2LUA_OV_CHECK("D2Common.ITEMMOD_RollRandomInRange", ::D2Common::d2lua_ov_4877, "nnnw");
+D2LUA_OV_CHECK("D2Common.DRLGPRESET_GetObjectTableActCount", ::D2Common::d2lua_ov_4878, "nn");
+D2LUA_OV_CHECK("D2Common.DRLGPRESET_GetObjectIdFromActTable", ::D2Common::d2lua_ov_4879, "nnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4872, "D2Common.DRLGROOMEX_SetFlagsFromNearCount", ::D2Common::d2lua_ov_4872, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(4873, "D2Common.ITEMTBLS_CalcExpr_ParseTokenType", ::D2Common::d2lua_ov_4873, 6, "np", "char"),
-    D2LUA_OV(4874, "D2Common.ITEMTBLS_CalcExpr_GetConstTwo", ::D2Common::d2lua_ov_4874, 6, "nn", ""),
-    D2LUA_OV(4875, "D2Common.MISSILE_CalcVMCallback_GetSpecialParam", ::D2Common::d2lua_ov_4875, 6, "nnp", "D2MissileCalcContextStrc"),
-    D2LUA_OV(4876, "D2Common.ITEMMOD_RollRandomInRange", ::D2Common::d2lua_ov_4876, 6, "nnnw", "D2UnitStrc"),
-    D2LUA_OV(4877, "D2Common.DRLGPRESET_GetObjectTableActCount", ::D2Common::d2lua_ov_4877, 6, "nn", ""),
-    D2LUA_OV(4878, "D2Common.DRLGPRESET_GetObjectIdFromActTable", ::D2Common::d2lua_ov_4878, 6, "nnn", ""),
+    D2LUA_OV(4873, "D2Common.DRLGROOMEX_SetFlagsFromNearCount", ::D2Common::d2lua_ov_4873, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(4874, "D2Common.ITEMTBLS_CalcExpr_ParseTokenType", ::D2Common::d2lua_ov_4874, 6, "np", "char"),
+    D2LUA_OV(4875, "D2Common.ITEMTBLS_CalcExpr_GetConstTwo", ::D2Common::d2lua_ov_4875, 6, "nn", ""),
+    D2LUA_OV(4876, "D2Common.MISSILE_CalcVMCallback_GetSpecialParam", ::D2Common::d2lua_ov_4876, 6, "nnp", "D2MissileCalcContextStrc"),
+    D2LUA_OV(4877, "D2Common.ITEMMOD_RollRandomInRange", ::D2Common::d2lua_ov_4877, 6, "nnnw", "D2UnitStrc"),
+    D2LUA_OV(4878, "D2Common.DRLGPRESET_GetObjectTableActCount", ::D2Common::d2lua_ov_4878, 6, "nn", ""),
+    D2LUA_OV(4879, "D2Common.DRLGPRESET_GetObjectIdFromActTable", ::D2Common::d2lua_ov_4879, 6, "nnn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_D2CommonRoot = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

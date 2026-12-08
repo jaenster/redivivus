@@ -2910,6 +2910,14 @@ void * __fastcall MoveArgumentToEAX_Unref_004269b0(void * pParam) {
     return pParam;
 }
 
+uint32_t * __fastcall Unreferenced_00452070(uint32_t * pObject) {
+    for (int i = 0; i < 0x80; i++) {
+        pObject[i] = 0;
+    }
+
+    return pObject;
+}
+
 int UI_GoldInputCallback_ReturnZero_Unref_00437d10() {
     return 0;
 }

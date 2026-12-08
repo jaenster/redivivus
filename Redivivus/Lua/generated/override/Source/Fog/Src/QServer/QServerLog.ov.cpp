@@ -7,8 +7,8 @@
 
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV_REFUSED(13616, "Fog.Src._NullSubTrace", nullptr, 6, "vpp", 1),
-    D2LUA_OV_REFUSED(13617, "Fog.Src.QSERVER_LOG", nullptr, 6, "vpp", 1),
+    D2LUA_OV_REFUSED(13617, "Fog.Src._NullSubTrace", nullptr, 6, "vpp", 1),
+    D2LUA_OV_REFUSED(13618, "Fog.Src.QSERVER_LOG", nullptr, 6, "vpp", 1),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Src_QServer_QServerLog = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -3280,6 +3280,17 @@
         }
       ],
       "namespace": ""
+    },
+    {
+      "name": "Unreferenced_00452070",
+      "address": "00452070",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00452070"
+        }
+      ],
+      "namespace": "D2Client::UI::ui"
     }
   ]
 }
