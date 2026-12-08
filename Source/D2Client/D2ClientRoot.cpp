@@ -2955,7 +2955,6 @@ uint32_t __thiscall WARDEN_DecryptModule(D2WardenModuleStrc * pModule, uint32_t 
     HANDLE hProcess;
     uint32_t nAlignedSize;
     int nIterCount;
-    uint32_t* ppuVar1;
     uint32_t nHeaderSize;
     void* pImageWritePtr;
     uint8_t* ppSectionDataCursor;
@@ -2988,13 +2987,7 @@ uint32_t __thiscall WARDEN_DecryptModule(D2WardenModuleStrc * pModule, uint32_t 
       pModule->pLibrary = ppFVar7;
       if (ppFVar7) {
         HMODULE hModule;
-        ppuVar1 = pHeader;
-        for (nIterCount = 10; nIterCount; nIterCount--) {
-          *ppFVar7 = *ppuVar1;
-          ppuVar1++;
-          ppFVar7++;
-        }
-
+        memcpy(ppFVar7, pHeader, 0x28);
         ppFVar7 = (uint32_t*)ppInputSaved->pLibrary;
         pImageWritePtr = (void*)((intptr_t)pHeader[10] + (intptr_t)ppFVar7);
         nHeaderSize = *ppFVar7;
