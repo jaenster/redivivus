@@ -150,6 +150,12 @@ void __fastcall nullsub_B(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStr
 
 }
 
+void __fastcall Unreferenced_005347f0(uint8_t * pObject, uint32_t dwValue) {
+    if (pObject) {
+        *(uint32_t*)(pObject + 0xc) = dwValue;
+    }
+}
+
 int __stdcall QSERVER_CountClientsWithStatusFlag0x20() {
     D2ClientStrc* pClient;
     int nMatchCount = 0;
