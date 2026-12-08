@@ -4,54 +4,54 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14571 = &SSIG_InitBigNum; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14572 = &SSIG_FreeBigNum; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14573 = &Signature_HasMagic; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14574 = &SSIG_HashData; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14575 = &SSignatureVerifyStream_Begin; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14576 = &SSignatureVerifyStream_GetSignatureLength; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14577 = &SSignatureVerifyStream_ProvideData; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14578 = &SSIG_InitRSAPair; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14579 = &SSIG_FreeRSAPair; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14580 = &SSignatureGenerate; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14581 = &SSignatureVerifyStream_Finish; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14582 = &SSignatureVerify; }
-namespace Storm::Source::SFile { constexpr auto d2lua_ov_14583 = &CrcBuffer; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14584 = &SSIG_FreeBigNum_Unref_00518b80; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14585 = &__GSHandlerCheck_EH_6c9ef8; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14570 = &SSIG_InitBigNum; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14571 = &SSIG_FreeBigNum; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14572 = &Signature_HasMagic; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14573 = &SSIG_HashData; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14574 = &SSignatureVerifyStream_Begin; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14575 = &SSignatureVerifyStream_GetSignatureLength; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14576 = &SSignatureVerifyStream_ProvideData; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14577 = &SSIG_InitRSAPair; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14578 = &SSIG_FreeRSAPair; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14579 = &SSignatureGenerate; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14580 = &SSignatureVerifyStream_Finish; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14581 = &SSignatureVerify; }
+namespace Storm::Source::SFile { constexpr auto d2lua_ov_14582 = &CrcBuffer; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14583 = &SSIG_FreeBigNum_Unref_00518b80; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14584 = &__GSHandlerCheck_EH_6c9ef8; }
 
-D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_InitBigNum", ::Storm::Source::SSignature::d2lua_ov_14571, "pp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_FreeBigNum", ::Storm::Source::SSignature::d2lua_ov_14572, "vp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.Signature_HasMagic", ::Storm::Source::SSignature::d2lua_ov_14573, "nnnpp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_HashData", ::Storm::Source::SSignature::d2lua_ov_14574, "vnpp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SSignatureVerifyStream_Begin", ::Storm::Source::SSignature::d2lua_ov_14575, "vpnn");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SSignatureVerifyStream_GetSignatureLength", ::Storm::Source::SSignature::d2lua_ov_14576, "np");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SSignatureVerifyStream_ProvideData", ::Storm::Source::SSignature::d2lua_ov_14577, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_InitRSAPair", ::Storm::Source::SSignature::d2lua_ov_14578, "pp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_FreeRSAPair", ::Storm::Source::SSignature::d2lua_ov_14579, "vp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SSignatureGenerate", ::Storm::Source::SSignature::d2lua_ov_14580, "npppnpnpn");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SSignatureVerifyStream_Finish", ::Storm::Source::SSignature::d2lua_ov_14581, "nppp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SSignatureVerify", ::Storm::Source::SSignature::d2lua_ov_14582, "npnpnpn");
-D2LUA_OV_CHECK("Storm.Source.SFile.CrcBuffer", ::Storm::Source::SFile::d2lua_ov_14583, "vpnpn");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_FreeBigNum_Unref_00518b80", ::Storm::Source::SSignature::d2lua_ov_14584, "vp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.__GSHandlerCheck_EH_6c9ef8", ::Storm::Source::SSignature::d2lua_ov_14585, "npppp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_InitBigNum", ::Storm::Source::SSignature::d2lua_ov_14570, "pp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_FreeBigNum", ::Storm::Source::SSignature::d2lua_ov_14571, "vp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.Signature_HasMagic", ::Storm::Source::SSignature::d2lua_ov_14572, "nnnpp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_HashData", ::Storm::Source::SSignature::d2lua_ov_14573, "vnpp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SSignatureVerifyStream_Begin", ::Storm::Source::SSignature::d2lua_ov_14574, "vpnn");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SSignatureVerifyStream_GetSignatureLength", ::Storm::Source::SSignature::d2lua_ov_14575, "np");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SSignatureVerifyStream_ProvideData", ::Storm::Source::SSignature::d2lua_ov_14576, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_InitRSAPair", ::Storm::Source::SSignature::d2lua_ov_14577, "pp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_FreeRSAPair", ::Storm::Source::SSignature::d2lua_ov_14578, "vp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SSignatureGenerate", ::Storm::Source::SSignature::d2lua_ov_14579, "npppnpnpn");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SSignatureVerifyStream_Finish", ::Storm::Source::SSignature::d2lua_ov_14580, "nppp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SSignatureVerify", ::Storm::Source::SSignature::d2lua_ov_14581, "npnpnpn");
+D2LUA_OV_CHECK("Storm.Source.SFile.CrcBuffer", ::Storm::Source::SFile::d2lua_ov_14582, "vpnpn");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_FreeBigNum_Unref_00518b80", ::Storm::Source::SSignature::d2lua_ov_14583, "vp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.__GSHandlerCheck_EH_6c9ef8", ::Storm::Source::SSignature::d2lua_ov_14584, "npppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(14571, "Storm.Source.SSignature.SSIG_InitBigNum", ::Storm::Source::SSignature::d2lua_ov_14571, 6, "pp", "BigData|BigData"),
-    D2LUA_OV(14572, "Storm.Source.SSignature.SSIG_FreeBigNum", ::Storm::Source::SSignature::d2lua_ov_14572, 6, "vp", "void"),
-    D2LUA_OV(14573, "Storm.Source.SSignature.Signature_HasMagic", ::Storm::Source::SSignature::d2lua_ov_14573, 6, "nnnpp", "uint8_t|int"),
-    D2LUA_OV(14574, "Storm.Source.SSignature.SSIG_HashData", ::Storm::Source::SSignature::d2lua_ov_14574, 6, "vnpp", "uint8_t|uint8_t"),
-    D2LUA_OV(14575, "Storm.Source.SSignature.SSignatureVerifyStream_Begin", ::Storm::Source::SSignature::d2lua_ov_14575, 6, "vpnn", "D2SsigContextStrc"),
-    D2LUA_OV(14576, "Storm.Source.SSignature.SSignatureVerifyStream_GetSignatureLength", ::Storm::Source::SSignature::d2lua_ov_14576, 6, "np", "D2SsigContextStrc"),
-    D2LUA_OV(14577, "Storm.Source.SSignature.SSignatureVerifyStream_ProvideData", ::Storm::Source::SSignature::d2lua_ov_14577, 6, "vppn", "D2SsigContextStrc|uint8_t"),
-    D2LUA_OV(14578, "Storm.Source.SSignature.SSIG_InitRSAPair", ::Storm::Source::SSignature::d2lua_ov_14578, 6, "pp", "BigData|BigData"),
-    D2LUA_OV(14579, "Storm.Source.SSignature.SSIG_FreeRSAPair", ::Storm::Source::SSignature::d2lua_ov_14579, 6, "vp", "BigData"),
-    D2LUA_OV(14580, "Storm.Source.SSignature.SSignatureGenerate", ::Storm::Source::SSignature::d2lua_ov_14580, 6, "npppnpnpn", "uint8_t|uint32_t|void|void|void"),
-    D2LUA_OV(14581, "Storm.Source.SSignature.SSignatureVerifyStream_Finish", ::Storm::Source::SSignature::d2lua_ov_14581, 6, "nppp", "D2SsigContextStrc|void|void"),
-    D2LUA_OV(14582, "Storm.Source.SSignature.SSignatureVerify", ::Storm::Source::SSignature::d2lua_ov_14582, 6, "npnpnpn", "uint8_t|void|void"),
-    D2LUA_OV(14583, "Storm.Source.SFile.CrcBuffer", ::Storm::Source::SFile::d2lua_ov_14583, 6, "vpnpn", "uint8_t|uint32_t"),
-    D2LUA_OV(14584, "Storm.Source.SSignature.SSIG_FreeBigNum_Unref_00518b80", ::Storm::Source::SSignature::d2lua_ov_14584, 6, "vp", "uint32_t"),
-    D2LUA_OV(14585, "Storm.Source.SSignature.__GSHandlerCheck_EH_6c9ef8", ::Storm::Source::SSignature::d2lua_ov_14585, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(14570, "Storm.Source.SSignature.SSIG_InitBigNum", ::Storm::Source::SSignature::d2lua_ov_14570, 6, "pp", "BigData|BigData"),
+    D2LUA_OV(14571, "Storm.Source.SSignature.SSIG_FreeBigNum", ::Storm::Source::SSignature::d2lua_ov_14571, 6, "vp", "void"),
+    D2LUA_OV(14572, "Storm.Source.SSignature.Signature_HasMagic", ::Storm::Source::SSignature::d2lua_ov_14572, 6, "nnnpp", "uint8_t|int"),
+    D2LUA_OV(14573, "Storm.Source.SSignature.SSIG_HashData", ::Storm::Source::SSignature::d2lua_ov_14573, 6, "vnpp", "uint8_t|uint8_t"),
+    D2LUA_OV(14574, "Storm.Source.SSignature.SSignatureVerifyStream_Begin", ::Storm::Source::SSignature::d2lua_ov_14574, 6, "vpnn", "D2SsigContextStrc"),
+    D2LUA_OV(14575, "Storm.Source.SSignature.SSignatureVerifyStream_GetSignatureLength", ::Storm::Source::SSignature::d2lua_ov_14575, 6, "np", "D2SsigContextStrc"),
+    D2LUA_OV(14576, "Storm.Source.SSignature.SSignatureVerifyStream_ProvideData", ::Storm::Source::SSignature::d2lua_ov_14576, 6, "vppn", "D2SsigContextStrc|uint8_t"),
+    D2LUA_OV(14577, "Storm.Source.SSignature.SSIG_InitRSAPair", ::Storm::Source::SSignature::d2lua_ov_14577, 6, "pp", "BigData|BigData"),
+    D2LUA_OV(14578, "Storm.Source.SSignature.SSIG_FreeRSAPair", ::Storm::Source::SSignature::d2lua_ov_14578, 6, "vp", "BigData"),
+    D2LUA_OV(14579, "Storm.Source.SSignature.SSignatureGenerate", ::Storm::Source::SSignature::d2lua_ov_14579, 6, "npppnpnpn", "uint8_t|uint32_t|void|void|void"),
+    D2LUA_OV(14580, "Storm.Source.SSignature.SSignatureVerifyStream_Finish", ::Storm::Source::SSignature::d2lua_ov_14580, 6, "nppp", "D2SsigContextStrc|void|void"),
+    D2LUA_OV(14581, "Storm.Source.SSignature.SSignatureVerify", ::Storm::Source::SSignature::d2lua_ov_14581, 6, "npnpnpn", "uint8_t|void|void"),
+    D2LUA_OV(14582, "Storm.Source.SFile.CrcBuffer", ::Storm::Source::SFile::d2lua_ov_14582, 6, "vpnpn", "uint8_t|uint32_t"),
+    D2LUA_OV(14583, "Storm.Source.SSignature.SSIG_FreeBigNum_Unref_00518b80", ::Storm::Source::SSignature::d2lua_ov_14583, 6, "vp", "uint32_t"),
+    D2LUA_OV(14584, "Storm.Source.SSignature.__GSHandlerCheck_EH_6c9ef8", ::Storm::Source::SSignature::d2lua_ov_14584, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_Source_SSignature = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

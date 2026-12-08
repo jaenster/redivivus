@@ -261,46 +261,6 @@
           "ECX:4"
         ]
       ]
-    },
-    {
-      "name": "__GSHandlerCheck_EH_6ca548",
-      "address": "006ca548",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006ca548"
-        }
-      ],
-      "namespace": "Fog",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6ca548",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "28e696a1",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
     }
   ]
 }

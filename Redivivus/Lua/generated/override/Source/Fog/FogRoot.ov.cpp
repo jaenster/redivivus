@@ -18,7 +18,6 @@ namespace Fog { constexpr auto d2lua_ov_13238 = &MATH_sinTable_f32_Lookup; }
 namespace Fog { constexpr auto d2lua_ov_13239 = &THREADING_DeleteCriticalSection_Thunk; }
 namespace Fog { constexpr auto d2lua_ov_13240 = &THREADING_EnterCriticalSection_Thunk; }
 namespace Fog { constexpr auto d2lua_ov_13241 = &THREADING_LeaveCriticalSection_Thunk; }
-namespace Fog { constexpr auto d2lua_ov_13242 = &__GSHandlerCheck_EH_6ca548; }
 
 D2LUA_OV_CHECK("Fog.D2CheckExpansionGame", ::Fog::d2lua_ov_13228, "n");
 D2LUA_OV_CHECK("Fog.Return_Unref_00409c70", ::Fog::d2lua_ov_13229, "v");
@@ -34,7 +33,6 @@ D2LUA_OV_CHECK("Fog.MATH_sinTable_f32_Lookup", ::Fog::d2lua_ov_13238, "nn");
 D2LUA_OV_CHECK("Fog.THREADING_DeleteCriticalSection_Thunk", ::Fog::d2lua_ov_13239, "vp");
 D2LUA_OV_CHECK("Fog.THREADING_EnterCriticalSection_Thunk", ::Fog::d2lua_ov_13240, "vp");
 D2LUA_OV_CHECK("Fog.THREADING_LeaveCriticalSection_Thunk", ::Fog::d2lua_ov_13241, "vp");
-D2LUA_OV_CHECK("Fog.__GSHandlerCheck_EH_6ca548", ::Fog::d2lua_ov_13242, "npppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13228, "Fog.D2CheckExpansionGame", ::Fog::d2lua_ov_13228, 6, "n", ""),
@@ -51,7 +49,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13239, "Fog.THREADING_DeleteCriticalSection_Thunk", ::Fog::d2lua_ov_13239, 6, "vp", "void"),
     D2LUA_OV(13240, "Fog.THREADING_EnterCriticalSection_Thunk", ::Fog::d2lua_ov_13240, 6, "vp", "void"),
     D2LUA_OV(13241, "Fog.THREADING_LeaveCriticalSection_Thunk", ::Fog::d2lua_ov_13241, 6, "vp", "void"),
-    D2LUA_OV(13242, "Fog.__GSHandlerCheck_EH_6ca548", ::Fog::d2lua_ov_13242, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_FogRoot = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

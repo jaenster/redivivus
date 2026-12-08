@@ -608,9 +608,4 @@ void __fastcall THREADING_LeaveCriticalSection_Thunk(void * pElement) {
     LeaveCriticalSection((LPCRITICAL_SECTION)pElement);
 }
 
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca548(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
 } // namespace Fog
