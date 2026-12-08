@@ -376,8 +376,6 @@ struct D2TileLibraryEntryStrc * __fastcall DRLG_FindHTile(struct D2RoomExStrc * 
 void __fastcall FreeRoomEx(struct D2RoomExStrc * pRoomEx, BOOL bServerSide);
 // Loads DT1 tile files from LvlTypes.txt based on nDT1Mask, plus Blank/InvisWal/Warp.dt1.
 void __fastcall DRLGROOMEX_InitTileData(struct D2RoomExStrc * pRoomEx);
-// Applies a LvlSub DS1 patch to the outdoor room: copies floor/wall/shadow flags into the room’s grids, grows the room tile array for flagged shadow tiles, and spawns shadow tiles plus preset units from the sub file.
-void __stdcall DRLGOUTDOOR_ApplyLvlSubTileData(struct D2PoolManagerStrc * pMemory, int32_t baseX, int32_t baseY, struct D2DrlgWallLayerGridsStrc * pRoomCtx, int * pRect, struct D2LvlSubTxt * pSubTxt, int32_t rectOffsetY);
 // DRLG outdoor preset placement - place multiple preset objects without overlap checking all positions
 void __stdcall DoNotCheckAll(struct D2DrlgWallLayerGridsStrc * pRoomCtx, struct D2LvlSubTxt * pSubTxt);
 // Frees all grid and file data from a maze room's preset data.
