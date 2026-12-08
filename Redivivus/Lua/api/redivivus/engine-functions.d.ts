@@ -4412,6 +4412,7 @@ export interface NS_D2Client_UI_ui<T extends Tier> {
     readonly "UI_UpdateCursorAnimationTimer": EngineFunction<(this: void) => void>;
     readonly "UI_UpdateNewStatSkillIcons": EngineFunction<(this: void) => void>;
     readonly "UI_WrapStringWithColorCodes": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nStartColor: number, cEndColor: number) => P<T, "uint16_t"> | undefined>;
+    readonly "Unreferenced_00452070": EngineFunction<(this: void, pObject: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
     readonly "Unreferenced_004535d0": EngineFunction<(this: void) => void>;
     readonly "Unreferenced_00453900": EngineFunction<(this: void) => number>;
     readonly "Unreferenced_00454570": EngineFunction<(this: void) => number>;
