@@ -3524,7 +3524,7 @@ BOOL __fastcall SKILLDESC_GetSkillBonusText(D2UnitStrc * pUnit, int32_t bLeftSki
 }
 
 // 1.14d mac: 000e0c2d
-static uint32_t __stdcall SKILLDESC_FormatValueWithSign(int32_t pThis, uint16_t wStrId, int32_t bPrefixSign, uint16_t * wszText) {
+static uint32_t __stdcall SKILLDESC_FormatValueWithSign(uint16_t * wszText, uint16_t wStrId, int32_t nValue, int32_t bPrefixSign) {
     uint16_t* pLocalStr;
     uint16_t wStringId;
     uint16_t wszValueStr[32];
@@ -3535,9 +3535,9 @@ static uint32_t __stdcall SKILLDESC_FormatValueWithSign(int32_t pThis, uint16_t 
     }
 
     int nWholePart;
-    nWholePart = pThis / 0x19;
+    nWholePart = nValue / 0x19;
     int nFraction;
-    nFraction = pThis % 0x19 * 10 / 0x19;
+    nFraction = nValue % 0x19 * 10 / 0x19;
     if (!nWholePart && !nFraction) {
       return 0;
     }
@@ -3563,7 +3563,7 @@ static uint32_t __stdcall SKILLDESC_FormatValueWithSign(int32_t pThis, uint16_t 
 }
 
 static uint32_t SKILLDESC_FormatValueWithPlusSign(int32_t nValue, uint16_t wStrId, uint16_t * wszText) {
-    return SKILLDESC_FormatValueWithSign(nValue, wStrId, 1, wszText);
+    return SKILLDESC_FormatValueWithSign(wszText, wStrId, nValue, 1);
 }
 
 // Register params: nSkillLevel (EAX), nSkillId (ECX), pUnitStrc (EDX). Writes the signed synergy bonus line for cold/poison skills.
@@ -3582,7 +3582,7 @@ static uint32_t __fastcall SKILLDESC_DescLineB_SignedFormat(int32_t nSkillId, D2
         default:
           return 0;
       }
-      return SKILLDESC_FormatValueWithSign(nSynergy, nStrIndex, 0, wszText);
+      return SKILLDESC_FormatValueWithSign(wszText, nStrIndex, nSynergy, 0);
     }
 
     return 0;
@@ -3594,7 +3594,7 @@ static int __stdcall SKILLDESC_DescLineE_PerLevelBonus(D2UnitStrc * pUnit, uint1
     int32_t nMaxDamage = D2Common::Skills::SERVER_MaxDamage(pUnit, nSkillId, nSkillLevel, 1);
     nMinDamage = nMinDamage * nLength >> 8;
     nMaxDamage = nMaxDamage * nLength >> 8;
-    SKILLDESC_FormatValueWithSign(nLength, 0x2b0e, 0, wszText);
+    SKILLDESC_FormatValueWithSign(wszText, 0x2b0e, nLength, 0);
     DamgeTypeToText(wszText, nMinDamage, nMaxDamage, pSkillsTxt->EType, 0);
     return 1;
 }
@@ -3705,7 +3705,7 @@ BOOL __fastcall SKILLDESC_ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOut
         if ((uint16_t)nTextB != 0x1506) {
           D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
         }
-        SKILLDESC_FormatValueWithSign(nCalcA, nTextA, 0, pwszOutput);
+        SKILLDESC_FormatValueWithSign(pwszOutput, nTextA, nCalcA, 0);
         return 1;
       case 13:
         SKILLDESC_DescLineD_AppendDuration(pwszOutput, nCalcA, nCalcB, (int)pSkillsTxt->summon);
@@ -3771,7 +3771,7 @@ BOOL __fastcall SKILLDESC_ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOut
         }
 
         nFrames = pMissileTxt->LevRange * nSkillLevel + pMissileTxt->Range;
-        SKILLDESC_FormatValueWithSign(nFrames, nTextA, 0, pwszOutput);
+        SKILLDESC_FormatValueWithSign(pwszOutput, nTextA, nFrames, 0);
         return 1;
       case 24:
         if ((uint16_t)nTextB != 0x1506) {
@@ -3838,13 +3838,13 @@ BOOL __fastcall SKILLDESC_ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOut
         }
 
         nFrames = pMissileTxt->LevRange * nSkillLevel + pMissileTxt->Range;
-        SKILLDESC_FormatValueWithSign(nFrames, nTextA, 0, pwszOutput);
+        SKILLDESC_FormatValueWithSign(pwszOutput, nTextA, nFrames, 0);
         return 1;
       case 31:
       {
         D2DifficultyLevelsTxt* pDifficultyTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(GAME::Game::GetDificulity());
         int nDivisor = pDifficultyTxt->AiCurseDivisor;
-        SKILLDESC_FormatValueWithSign(nDivisor > 0 ? nCalcA / nDivisor : nCalcA, nTextA, 0, pwszOutput);
+        SKILLDESC_FormatValueWithSign(pwszOutput, nTextA, nDivisor > 0 ? nCalcA / nDivisor : nCalcA, 0);
         return 1;
       }
       case 32:
@@ -3952,7 +3952,7 @@ BOOL __fastcall SKILLDESC_ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOut
         SKILLDESC_DescLine35_BonusList(SpellSel::SPELLSEL_FindChargedSkill4(pUnit, eSkill), nTextA);
         return 1;
       case 57:
-        SKILLDESC_FormatValueWithSign(nCalcA, nTextA, 1, pwszOutput);
+        SKILLDESC_FormatValueWithSign(pwszOutput, nTextA, nCalcA, 1);
         return 1;
       case 58:
         SKILLDESC_FormatMinMaxRangeLabelsFirst(nCalcA, nCalcB, pwszOutput, 1, nTextA, nTextB);

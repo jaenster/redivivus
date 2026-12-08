@@ -3840,7 +3840,7 @@ export interface NS_D2Client_UI_SkillDesc<T extends Tier> {
     readonly "SKILLDESC_FormatValuePercentage": EngineFunction<(this: void, nValue: number, nSuffixLabelId: number, bPrefixSign: number, wszText: P<T, "uint16_t"> | undefined) => number>;
     readonly "SKILLDESC_FormatValueTwoStrings": EngineFunction<(this: void, nValue: number, nLabel1Id: number, nLabel2Id: number, bPrefixSign: number, wszText: P<T, "uint16_t"> | undefined) => number>;
     readonly "SKILLDESC_FormatValueWithPlusSign": EngineFunction<(this: void, nValue: number, wStrId: number, wszText: P<T, "uint16_t"> | undefined) => number>;
-    readonly "SKILLDESC_FormatValueWithSign": EngineFunction<(this: void, pThis: number, wStrId: number, bPrefixSign: number, wszText: P<T, "uint16_t"> | undefined) => number>;
+    readonly "SKILLDESC_FormatValueWithSign": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, wStrId: number, nValue: number, bPrefixSign: number) => number>;
     readonly "SKILLDESC_GetAuraBonusDamage": EngineFunction<(this: void) => number>;
     readonly "SKILLDESC_GetPrimaryWeapon": EngineFunction<(this: void, pUnit: U<T> | undefined) => U<T> | undefined>;
     readonly "SKILLDESC_GetSecondaryWeapon": EngineFunction<(this: void, pUnit: U<T> | undefined) => U<T> | undefined>;
