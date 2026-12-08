@@ -473,7 +473,7 @@ start	end	name	tu	symbol	method	detail
 00412e40	00412f2c	Storm::Source::SMem::SMEM_SatisfyAllocRequest	Source/Storm/Source/SMem	?SMEM_SatisfyAllocRequest@SMem@Source@Storm@@YGPAIPAUD2FogHeapDescStrc@@IIPAH@Z	sourcemap	sourcemap SMem.cpp.map
 00412f30	0041301a	Storm::Source::SMem::SMEM_SatisfyReAllocRequest	Source/Storm/Source/SMem	?SMEM_SatisfyReAllocRequest@SMem@Source@Storm@@YGPAIPAHPAUD2FogHeapDescStrc@@PAXPAUD2FogHeapBlockHdrStrc@@EI@Z	sourcemap	sourcemap SMem.cpp.map
 00413020	004130f2	Storm::Source::SMem::SMemAlloc	Source/Storm/Source/SMem	?SMemAlloc@SMem@Source@Storm@@YGPAXIPADII@Z	sourcemap	sourcemap SMem.cpp.map
-00413100	00413247	Storm::Source::SMem::SMemDumpState	Source/Storm/Source/SMem	?SMemDumpState@SMem@Source@Storm@@YGHP6GXIPAD@ZI@Z	sourcemap	sourcemap SMem.cpp.map
+00413100	00413247	Storm::Source::SMem::SMemDumpState	Source/Storm/Source/SMem	?SMemDumpState@SMem@Source@Storm@@YGHP6GXPAXPAD@Z0@Z	sourcemap	sourcemap SMem.cpp.map
 00413250	0041330c	Storm::Source::SMem::SMemHeapAlloc	Source/Storm/Source/SMem	?SMemHeapAlloc@SMem@Source@Storm@@YGPAIIII@Z	sourcemap	sourcemap SMem.cpp.map
 00413310	004133c4	Storm::Source::SMem::SMemHeapReAlloc	Source/Storm/Source/SMem	?SMemHeapReAlloc@SMem@Source@Storm@@YGPAIIIPAII@Z	sourcemap	sourcemap SMem.cpp.map
 004133d0	00413484	Storm::Source::SMem::SMemReAlloc	Source/Storm/Source/SMem	?SMemReAlloc@SMem@Source@Storm@@YGPAXPAXIPADHI@Z	sourcemap	sourcemap SMem.cpp.map
@@ -5746,7 +5746,7 @@ start	end	name	tu	symbol	method	detail
 004ed570	004eda15	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillInfo	Source/D2Client/UI/SkillDesc	?SKILLDESC_DrawSkillInfo@SkillDesc@UI@D2Client@@YIXPAUD2UnitStrc@@PAUD2SkillStrc@@H@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004eda20	004eda7d	D2Client::UI::SkillDesc::DRAW_UI_STAT_Damage	Source/D2Client/UI/SkillDesc	?DRAW_UI_STAT_Damage@SkillDesc@UI@D2Client@@YIXPAUD2UnitStrc@@@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004eda80	004edb2b	D2Client::UI::SkillDesc::SKILLDESC_GetSkillBonusText	Source/D2Client/UI/SkillDesc	?SKILLDESC_GetSkillBonusText@SkillDesc@UI@D2Client@@YIHPAUD2UnitStrc@@H@Z	sourcemap	sourcemap SkillDesc.cpp.map
-004edb30	004edc2c	D2Client::UI::SkillDesc::SKILLDESC_FormatValueWithSign	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatValueWithSign@SkillDesc@UI@D2Client@@YGIHGHPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
+004edb30	004edc2c	D2Client::UI::SkillDesc::SKILLDESC_FormatValueWithSign	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatValueWithSign@SkillDesc@UI@D2Client@@YGIPAGGHH@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004edc30	004edc39	D2Client::UI::SkillDesc::SKILLDESC_FormatValueWithPlusSign	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatValueWithPlusSign@SkillDesc@UI@D2Client@@YAIHGPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004edc40	004edc9b	D2Client::UI::SkillDesc::SKILLDESC_DescLineB_SignedFormat	Source/D2Client/UI/SkillDesc	?SKILLDESC_DescLineB_SignedFormat@SkillDesc@UI@D2Client@@YIIHPAUD2UnitStrc@@HPAGPAUD2SkillsTxt@@@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004edca0	004eddc1	D2Client::UI::SkillDesc::SKILLDESC_DescLineE_PerLevelBonus	Source/D2Client/UI/SkillDesc	?SKILLDESC_DescLineE_PerLevelBonus@SkillDesc@UI@D2Client@@YGHPAUD2UnitStrc@@PAGPAUD2SkillsTxt@@HH@Z	sourcemap	sourcemap SkillDesc.cpp.map
@@ -7722,7 +7722,7 @@ start	end	name	tu	symbol	method	detail
 0053cc10	0053cc3c	D2Game::GAME::SCmd::SCMD_ShouldSendLifeUpdate	Source/D2Game/Game/SCmd	?SCMD_ShouldSendLifeUpdate@SCmd@GAME@D2Game@@YAHPAUD2PartyDataStrc@@H@Z	sourcemap	sourcemap SCmd.cpp.map
 0053cc40	0053cc81	D2Game::GAME::SCmd::SCMD_ShouldSendPetLifeUpdate	Source/D2Game/Game/SCmd	?SCMD_ShouldSendPetLifeUpdate@SCmd@GAME@D2Game@@YGHPAUD2UnitStrc@@0H@Z	sourcemap	sourcemap SCmd.cpp.map
 0053cc90	0053cd7d	D2Game::GAME::SCmd::SCMD_ShouldSendPartyLifeUpdate	Source/D2Game/Game/SCmd	?SCMD_ShouldSendPartyLifeUpdate@SCmd@GAME@D2Game@@YGHPAUD2UnitStrc@@HI0@Z	sourcemap	sourcemap SCmd.cpp.map
-0053cd80	0053cde4	D2Game::GAME::SCmd::SCMD_DispatchUnitPartyData	Source/D2Game/Game/SCmd	?SCMD_DispatchUnitPartyData@SCmd@GAME@D2Game@@YGHPAUD2UnitStrc@@HI0@Z	sourcemap	sourcemap SCmd.cpp.map
+0053cd80	0053cde4	D2Game::GAME::SCmd::SCMD_DispatchUnitPartyData	Source/D2Game/Game/SCmd	?SCMD_DispatchUnitPartyData@SCmd@GAME@D2Game@@YGHPAUD2UnitStrc@@0HI@Z	sourcemap	sourcemap SCmd.cpp.map
 0053cdf0	0053cee6	D2Game::GAME::SCmd::NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo	Source/D2Game/Game/SCmd	?NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo@SCmd@GAME@D2Game@@YIXPAUD2ClientStrc@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap SCmd.cpp.map
 0053cef0	0053d00c	D2Game::GAME::SCmd::NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX	Source/D2Game/Game/SCmd	?NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX@SCmd@GAME@D2Game@@YIXPAUD2ClientStrc@@PAUD2UnitStrc@@1EHH@Z	sourcemap	sourcemap SCmd.cpp.map
 0053d010	0053d08a	D2Game::GAME::SCmd::Send0x9DRemoveItemFromContainer	Source/D2Game/Game/SCmd	?Send0x9DRemoveItemFromContainer@SCmd@GAME@D2Game@@YIXPAUD2ClientStrc@@PAUD2UnitStrc@@1H@Z	sourcemap	sourcemap SCmd.cpp.map
@@ -8970,7 +8970,7 @@ start	end	name	tu	symbol	method	detail
 0057a950	0057a975	D2Game::UNIT::SUnitDmg::DAMAGE_ApplyLifeDamage	Source/D2Game/Unit/SUnitDmg	?DAMAGE_ApplyLifeDamage@SUnitDmg@UNIT@D2Game@@YAXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap SUnitDmg.cpp.map
 0057a980	0057a9f3	D2Game::UNIT::SUnitDmg::DAMAGE_ApplyHealingToUnit	Source/D2Game/Unit/SUnitDmg	?DAMAGE_ApplyHealingToUnit@SUnitDmg@UNIT@D2Game@@YGHHPAUD2UnitStrc@@@Z	sourcemap	sourcemap SUnitDmg.cpp.map
 0057aa00	0057aa5c	D2Game::UNIT::SUnitDmg::DAMAGE_ApplyManaToUnit	Source/D2Game/Unit/SUnitDmg	?DAMAGE_ApplyManaToUnit@SUnitDmg@UNIT@D2Game@@YGHHPAUD2UnitStrc@@@Z	sourcemap	sourcemap SUnitDmg.cpp.map
-0057aa60	0057aa95	D2Game::UNIT::SUnitDmg::DAMAGE_DrainManaFromUnit	Source/D2Game/Unit/SUnitDmg	?DAMAGE_DrainManaFromUnit@SUnitDmg@UNIT@D2Game@@YAIIPAUD2UnitStrc@@@Z	sourcemap	sourcemap SUnitDmg.cpp.map
+0057aa60	0057aa95	D2Game::UNIT::SUnitDmg::DAMAGE_DrainManaFromUnit	Source/D2Game/Unit/SUnitDmg	?DAMAGE_DrainManaFromUnit@SUnitDmg@UNIT@D2Game@@YAIPAUD2UnitStrc@@I@Z	sourcemap	sourcemap SUnitDmg.cpp.map
 0057aaa0	0057aad7	D2Game::UNIT::SUnitDmg::DAMAGE_DrainStaminaFromUnit	Source/D2Game/Unit/SUnitDmg	?DAMAGE_DrainStaminaFromUnit@SUnitDmg@UNIT@D2Game@@YAIIPAUD2UnitStrc@@@Z	sourcemap	sourcemap SUnitDmg.cpp.map
 0057aae0	0057ac45	D2Game::UNIT::SUnitDmg::DAMAGE_ApplyStun	Source/D2Game/Unit/SUnitDmg	?DAMAGE_ApplyStun@SUnitDmg@UNIT@D2Game@@YGXPAUD2UnitStrc@@H0@Z	sourcemap	sourcemap SUnitDmg.cpp.map
 0057ac50	0057ad7e	D2Game::UNIT::SUnitDmg::DAMAGE_ApplyPoison	Source/D2Game/Unit/SUnitDmg	?DAMAGE_ApplyPoison@SUnitDmg@UNIT@D2Game@@YGXPAUD2UnitStrc@@0HH@Z	sourcemap	sourcemap SUnitDmg.cpp.map
@@ -13887,7 +13887,7 @@ start	end	name	tu	symbol	method	detail
 0066d820	0066d955	D2Common::Drlg::DRLG_FindHTile	Source/D2Common/Drlg/RoomTile	?DRLG_FindHTile@Drlg@D2Common@@YIPAUD2TileLibraryEntryStrc@@PAUD2RoomExStrc@@HI@Z	sourcemap	sourcemap RoomTile.cpp.map
 0066d960	0066d9d8	D2Common::Drlg::Preset::DRLGPRESET_FindPresetTypeIndex	Source/D2Common/Drlg/Preset	?DRLGPRESET_FindPresetTypeIndex@Preset@Drlg@D2Common@@YGHHII@Z	sourcemap	sourcemap Preset.cpp.map
 0066d9e0	0066db13	D2Common::Drlg::RoomTile::CreatesPresets	Source/D2Common/Drlg/RoomTile	?CreatesPresets@RoomTile@Drlg@D2Common@@YGXPAUD2DrlgTileDataStrc@@HHPAUD2RoomExStrc@@IH@Z	sourcemap	sourcemap RoomTile.cpp.map
-0066db20	0066dc0c	D2Common::Drlg::RoomTile::DRLGROOMTILE_SetWallTileFlags	Source/D2Common/Drlg/RoomTile	?DRLGROOMTILE_SetWallTileFlags@RoomTile@Drlg@D2Common@@YGXPAUD2DrlgTileDataStrc@@HPAUD2RoomExStrc@@HIH@Z	sourcemap	sourcemap RoomTile.cpp.map
+0066db20	0066dc0c	D2Common::Drlg::RoomTile::DRLGROOMTILE_SetWallTileFlags	Source/D2Common/Drlg/RoomTile	?DRLGROOMTILE_SetWallTileFlags@RoomTile@Drlg@D2Common@@YGXPAUD2RoomExStrc@@PAUD2DrlgTileDataStrc@@IHHH@Z	sourcemap	sourcemap RoomTile.cpp.map
 0066dc10	0066dc4c	D2Common::Drlg::RoomTile::DRLGROOMTILE_WorldToTileScreenPos	Source/D2Common/Drlg/RoomTile	?DRLGROOMTILE_WorldToTileScreenPos@RoomTile@Drlg@D2Common@@YGXPAUD2DrlgTileDataStrc@@PAUD2RoomExStrc@@HH@Z	sourcemap	sourcemap RoomTile.cpp.map
 0066dc50	0066dddd	D2Common::Drlg::RoomTile::DRLGROOMTILE_CreateWallTileData	Source/D2Common/Drlg/RoomTile	?DRLGROOMTILE_CreateWallTileData@RoomTile@Drlg@D2Common@@YIPAUD2DrlgTileDataStrc@@PAUD2RoomExStrc@@PAPAU4@HHIPAUD2TileLibraryEntryStrc@@H@Z	sourcemap	sourcemap RoomTile.cpp.map
 0066dde0	0066dee7	D2Common::Drlg::RoomTile::DRLGROOMTILE_FillTileData	Source/D2Common/Drlg/RoomTile	?DRLGROOMTILE_FillTileData@RoomTile@Drlg@D2Common@@YIXPAUD2RoomExStrc@@PAUD2DrlgTileDataStrc@@HHIPAUD2TileLibraryEntryStrc@@@Z	sourcemap	sourcemap RoomTile.cpp.map
@@ -14101,10 +14101,10 @@ start	end	name	tu	symbol	method	detail
 0067aea0	0067aed0	D2Common::Drlg::Path::DRLGPATH_AddNodeToClosedListInline	Source/D2Common/Drlg/Path	?DRLGPATH_AddNodeToClosedListInline@Path@Drlg@D2Common@@YAXPAUD2DrlgPathSearchCtxStrc@@PAUD2DrlgPathNodeStrc@@@Z	bracket	between 0067ae50 and 0067aed0
 0067aed0	0067af36	D2Common::Drlg::Path::DRLGPATH_InsertNodeSorted	Source/D2Common/Drlg/Path	?DRLGPATH_InsertNodeSorted@Path@Drlg@D2Common@@YAXPAUD2DrlgPathSearchCtxStrc@@PAUD2DrlgPathNodeStrc@@@Z	sourcemap	sourcemap Path.cpp.map
 0067af40	0067afd3	D2Common::Drlg::Path::DRLGPATH_PopBestNodeFromOpenList	Source/D2Common/Drlg/Path	?DRLGPATH_PopBestNodeFromOpenList@Path@Drlg@D2Common@@YAPAUD2DrlgPathNodeStrc@@PAUD2DrlgPathSearchCtxStrc@@@Z	sourcemap	sourcemap Path.cpp.map
-0067afe0	0067b1b8	D2Common::Drlg::Path::DRLGPATH_PropagateNodeCosts	Source/D2Common/Drlg/Path	?DRLGPATH_PropagateNodeCosts@Path@Drlg@D2Common@@YAXPAUD2DrlgPathNodeStrc@@PAUD2DrlgPathSearchCtxStrc@@@Z	sourcemap	sourcemap Path.cpp.map
+0067afe0	0067b1b8	D2Common::Drlg::Path::DRLGPATH_PropagateNodeCosts	Source/D2Common/Drlg/Path	?DRLGPATH_PropagateNodeCosts@Path@Drlg@D2Common@@YAXPAUD2DrlgPathSearchCtxStrc@@PAUD2DrlgPathNodeStrc@@@Z	sourcemap	sourcemap Path.cpp.map
 0067b1c0	0067b1fb	D2Common::Drlg::Path::DRLGPATH_AllocPathNode	Source/D2Common/Drlg/Path	?DRLGPATH_AllocPathNode@Path@Drlg@D2Common@@YIPAUD2DrlgPathNodeStrc@@PAUD2DrlgPathSearchCtxStrc@@@Z	sourcemap	sourcemap Path.cpp.map
 0067b200	0067b438	D2Common::Drlg::Path::DRLGPATH_TryExpandNeighborNode	Source/D2Common/Drlg/Path	?DRLGPATH_TryExpandNeighborNode@Path@Drlg@D2Common@@YGHPAUD2DrlgPathSearchCtxStrc@@UD2PathPointStrc@@1PAUD2DrlgPathNodeStrc@@@Z	sourcemap	sourcemap Path.cpp.map
-0067b440	0067b68d	D2Common::Drlg::Path::DRLGPATH_ExpandAllNeighbors	Source/D2Common/Drlg/Path	?DRLGPATH_ExpandAllNeighbors@Path@Drlg@D2Common@@YGHPAUD2DrlgPathNodeStrc@@PAUD2DrlgPathSearchCtxStrc@@UD2PathPointStrc@@PAUD2PathTypeArg@@@Z	sourcemap	sourcemap Path.cpp.map
+0067b440	0067b68d	D2Common::Drlg::Path::DRLGPATH_ExpandAllNeighbors	Source/D2Common/Drlg/Path	?DRLGPATH_ExpandAllNeighbors@Path@Drlg@D2Common@@YGHPAUD2PathTypeArg@@PAUD2DrlgPathSearchCtxStrc@@UD2PathPointStrc@@PAUD2DrlgPathNodeStrc@@@Z	sourcemap	sourcemap Path.cpp.map
 0067b690	0067b73b	D2Common::Drlg::Path::DRLGPATH_ExtractPathFromResult2	Source/D2Common/Drlg/Path	?DRLGPATH_ExtractPathFromResult2@Path@Drlg@D2Common@@YAHPAUD2PathTypeArg@@PAUD2DrlgPathNodeStrc@@@Z	sourcemap	sourcemap Path.cpp.map
 0067b740	0067b847	D2Common::Drlg::Path::DRLGPATH_CheckSurroundingCollisions	Source/D2Common/Drlg/Path	?DRLGPATH_CheckSurroundingCollisions@Path@Drlg@D2Common@@YAHPAUD2PathTypeArg@@@Z	sourcemap	sourcemap Path.cpp.map
 0067b850	0067b9b1	D2Common::Drlg::Path::PATH_FindPathAStarLocalPool	Source/D2Common/Drlg/Path	?PATH_FindPathAStarLocalPool@Path@Drlg@D2Common@@YIHPAUD2PathTypeArg@@@Z	sourcemap	sourcemap Path.cpp.map

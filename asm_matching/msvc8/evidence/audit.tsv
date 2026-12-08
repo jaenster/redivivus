@@ -473,7 +473,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00412e40	00412f2c	Storm::Source::SMem::SMEM_SatisfyAllocRequest	Source/Storm/Source/SMem	sourcemap	77	77	0	1.000	MATCH	3 refs unverified	236	0
 00412f30	0041301a	Storm::Source::SMem::SMEM_SatisfyReAllocRequest	Source/Storm/Source/SMem	sourcemap	103	103	0	1.000	MATCH	1 refs unverified	234	0
 00413020	004130f2	Storm::Source::SMem::SMemAlloc	Source/Storm/Source/SMem	sourcemap	69	69	0	1.000	MATCH	6 refs unverified	210	0
-00413100	00413247	Storm::Source::SMem::SMemDumpState	Source/Storm/Source/SMem	sourcemap	101	99	0	0.850	OUR-2		296	24
+00413100	00413247	Storm::Source::SMem::SMemDumpState	Source/Storm/Source/SMem	sourcemap	101	101	0	1.000	MATCH	3 refs unverified	327	0
 00413250	0041330c	Storm::Source::SMem::SMemHeapAlloc	Source/Storm/Source/SMem	sourcemap	61	61	0	1.000	MATCH	6 refs unverified	188	0
 00413310	004133c4	Storm::Source::SMem::SMemHeapReAlloc	Source/Storm/Source/SMem	sourcemap	72	72	0	1.000	MATCH	2 refs unverified	180	0
 004133d0	00413484	Storm::Source::SMem::SMemReAlloc	Source/Storm/Source/SMem	sourcemap	68	68	0	1.000	MATCH	3 refs unverified	180	0
@@ -1599,7 +1599,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0043ac00	0043ad01	D2Launch::CharSel::CHARSEL_OnPressPumpRealmCharListLoad	Source/D2Launch/Src/CharSel	sourcemap	64	64	0	1.000	MATCH	12 refs unverified	257	0
 0043ad10	0043adab	D2Launch::CharSel::CHARSEL_RequestRealmCharList	Source/D2Launch/Src/CharSel	sourcemap	48	48	0	0.979	MATCH	7 refs unverified	155	0
 0043adb0	0043ae22	D2Launch::CharSel::CHARSEL_LoadCharList	Source/D2Launch/Src/CharSel	sourcemap	31	31	0	1.000	MATCH	4 refs unverified	114	0
-0043ae30	0043b07a	D2Launch::CharSel::CHARSEL_InitCharSelScreen	Source/D2Launch/Src/CharSel	sourcemap	137	137	12	0.993	INSN_MATCH	2 refs differ; 41 refs unverified	578	0
+0043ae30	0043b07a	D2Launch::CharSel::CHARSEL_InitCharSelScreen	Source/D2Launch/Src/CharSel	sourcemap	137	137	0	1.000	MATCH	42 refs unverified	583	0
 0043b080	0043b48f	D2Launch::CharSel::UIMENU_CharacterSelectAllGameTypes	Source/D2Launch/Src/CharSel	sourcemap	245	245	0	0.992	MATCH	62 refs unverified	1033	0
 0043b490	0043b4bf	D2Launch::Launcher::CHARSEL_OnPressLoadCharListForPreferredRealm	Source/D2Launch/Src/CharSel	sourcemap	9	9	0	1.000	MATCH	3 refs unverified	47	0
 0043b4c0	0043b512	D2Launch::Launcher::CHARSEL_HandleRealmChange	Source/D2Launch/Src/CharSel	sourcemap	26	26	0	1.000	MATCH	3 refs unverified	82	0
@@ -5421,7 +5421,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004db1c0	004db1da	D2Client::Engine::GfxUtil::GFXUTIL_SetGfxInfoComponent	Source/D2Client/Engine/GfxUtil	sourcemap	12	12	0	1.000	MATCH		26	0
 004db1e0	004db285	D2Client::Engine::GfxUtil::GFXUTIL_UpdateDirectionForMode	Source/D2Client/Engine/GfxUtil	sourcemap	64	64	0	1.000	MATCH		165	0
 004db290	004db2df	D2Client::Engine::GfxUtil::GFXUTIL_ConvertDirectionBits	Source/D2Client/Engine/GfxUtil	sourcemap	34	34	0	1.000	MATCH		79	0
-004db2e0	004db35d	D2Client::Engine::GfxUtil::GFXUTIL_CalcDirectionAndFrame	Source/D2Client/Engine/GfxUtil	sourcemap	52	52	6	0.962	INSN_COUNT_MATCH		121	0
+004db2e0	004db35d	D2Client::Engine::GfxUtil::GFXUTIL_CalcDirectionAndFrame	Source/D2Client/Engine/GfxUtil	sourcemap	52	52	0	1.000	MATCH		125	0
 004db360	004db568	D2Client::Engine::GfxUtil::GFXUTIL_GetEtherealTransparency	Source/D2Client/Engine/GfxUtil	sourcemap	178	178	0	1.000	MATCH		517	0
 004db570	004db66e	D2Client::Engine::GfxUtil::GFXUTIL_GetItemColorForBodyLoc	Source/D2Client/Engine/GfxUtil	sourcemap	99	99	0	1.000	MATCH		254	0
 004db670	004db7ae	D2Client::Engine::GfxUtil::GFXUTIL_GetUnitCofDirectionOnScreen	Source/D2Client/Engine/GfxUtil	sourcemap	124	124	0	1.000	MATCH	2 refs unverified	318	0
@@ -5749,7 +5749,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004edb30	004edc2c	D2Client::UI::SkillDesc::SKILLDESC_FormatValueWithSign	Source/D2Client/UI/SkillDesc	sourcemap	94	94	0	1.000	MATCH		252	0
 004edc30	004edc39	D2Client::UI::SkillDesc::SKILLDESC_FormatValueWithPlusSign	Source/D2Client/UI/SkillDesc	sourcemap	4	4	0	1.000	MATCH		9	0
 004edc40	004edc9b	D2Client::UI::SkillDesc::SKILLDESC_DescLineB_SignedFormat	Source/D2Client/UI/SkillDesc	sourcemap	38	38	0	1.000	MATCH		91	0
-004edca0	004eddc1	D2Client::UI::SkillDesc::SKILLDESC_DescLineE_PerLevelBonus	Source/D2Client/UI/SkillDesc	sourcemap	106	107	0	0.864	OUR+1		262	18
+004edca0	004eddc1	D2Client::UI::SkillDesc::SKILLDESC_DescLineE_PerLevelBonus	Source/D2Client/UI/SkillDesc	sourcemap	106	106	0	1.000	MATCH		289	0
 004eddd0	004ede93	D2Client::UI::SkillDesc::SKILLDESC_DescLine30_DamageMinMax	Source/D2Client/UI/SkillDesc	sourcemap	84	84	0	1.000	MATCH		195	0
 004edea0	004eeef4	D2Client::UI::SkillDesc::SKILLDESC_ProcessDescLine	Source/D2Client/UI/SkillDesc	sourcemap	1403	1414	0	0.571	OUR+11	74 table entries differ	2098	518
 004eef00	004ef408	D2Client::UI::SkillDesc::SKILLDESC_BuildSkillTooltip	Source/D2Client/UI/SkillDesc	sourcemap	362	362	0	1.000	MATCH	3 refs unverified	1288	0
@@ -7723,7 +7723,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0053cc40	0053cc81	D2Game::GAME::SCmd::SCMD_ShouldSendPetLifeUpdate	Source/D2Game/Game/SCmd	sourcemap	29	29	0	1.000	MATCH		65	0
 0053cc90	0053cd7d	D2Game::GAME::SCmd::SCMD_ShouldSendPartyLifeUpdate	Source/D2Game/Game/SCmd	sourcemap	87	87	0	1.000	MATCH		237	0
 0053cd80	0053cde4	D2Game::GAME::SCmd::SCMD_DispatchUnitPartyData	Source/D2Game/Game/SCmd	sourcemap	41	41	0	0.976	MATCH	1 refs unverified	100	0
-0053cdf0	0053cee6	D2Game::GAME::SCmd::NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo	Source/D2Game/Game/SCmd	sourcemap	89	89	2	0.978	INSN_MATCH	1 refs unverified	244	0
+0053cdf0	0053cee6	D2Game::GAME::SCmd::NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo	Source/D2Game/Game/SCmd	sourcemap	89	89	0	0.989	MATCH	1 refs unverified	246	0
 0053cef0	0053d00c	D2Game::GAME::SCmd::NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX	Source/D2Game/Game/SCmd	sourcemap	94	94	0	0.989	MATCH	2 refs unverified	284	0
 0053d010	0053d08a	D2Game::GAME::SCmd::Send0x9DRemoveItemFromContainer	Source/D2Game/Game/SCmd	sourcemap	47	47	0	0.979	MATCH	1 refs unverified	122	0
 0053d090	0053d0a8	D2Game::GAME::SCmd::Send0x9DItemEquip	Source/D2Game/Game/SCmd	sourcemap	11	11	0	1.000	MATCH		24	0
@@ -8560,7 +8560,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00563840	00563bf8	D2Game::ITEMS::ItemMode::ITEMMODE_RemoveItemsFromCube	Source/D2Game/Items/ItemMode	sourcemap	320	320	0	0.997	MATCH	1 refs unverified	947	0
 00563c00	00563d12	D2Game::ITEMS::ItemMode::SERVER_DropItemFromPlayer	Source/D2Game/Items/ItemMode	sourcemap	96	96	0	0.990	MATCH	1 refs unverified	274	0
 00563d20	00563fd5	D2Game::ITEMS::ItemMode::ITEMMODE_EquipItemToSwapBodyLoc	Source/D2Game/Items/ItemMode	sourcemap	259	259	0	0.996	MATCH	1 refs unverified	693	0
-00563fe0	005641c0	D2Game::ITEMS::ItemMode::Transmorgify	Source/D2Game/Items/ItemMode	sourcemap	157	157	15	0.924	INSN_MATCH	2 refs unverified	450	25
+00563fe0	005641c0	D2Game::ITEMS::ItemMode::Transmorgify	Source/D2Game/Items/ItemMode	sourcemap	157	157	0	0.994	MATCH	2 refs unverified	480	0
 005641c0	005641c6	D2Game::ITEMS::ItemMode::Unreferenced_005641c0	Source/D2Game/Items/ItemMode	sourcemap	3	3	0	1.000	MATCH		6	0
 005641d0	005641d9	D2Game::GAME::Task::Unreferenced_005641d0	Source/D2Game/Game/Task	name	4	4	0	1.000	MATCH		9	0
 005641e0	005641e3	D2Client::Engine::GfxUtil::GFXUTIL_Identity_Unref_005641e0	Source/D2Client/Engine/GfxUtil	sourcemap	2	2	0	1.000	MATCH		3	0
@@ -8994,7 +8994,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0057c1e0	0057c3d3	D2Game::UNIT::SUnitDmg::DAMAGE_ApplyDefensiveReduction	Source/D2Game/Unit/SUnitDmg	sourcemap	170	170	0	1.000	MATCH	2 refs unverified	499	0
 0057c3e0	0057c41d	D2Game::UNIT::SUnitDmg::DAMAGE_GetMonsterDrainEffectiveness	Source/D2Game/Unit/SUnitDmg	sourcemap	24	24	0	1.000	MATCH		61	0
 0057c420	0057c6ba	D2Game::UNIT::SUnitDmg::DAMAGE_ApplyLifeAndManaLeech	Source/D2Game/Unit/SUnitDmg	sourcemap	240	240	0	1.000	MATCH		666	0
-0057c6c0	0057c97e	D2Game::UNIT::SUnitDmg::DAMAGE_ApplyDamageToUnit	Source/D2Game/Unit/SUnitDmg	sourcemap	266	266	5	0.981	INSN_MATCH	1 refs unverified	689	13
+0057c6c0	0057c97e	D2Game::UNIT::SUnitDmg::DAMAGE_ApplyDamageToUnit	Source/D2Game/Unit/SUnitDmg	sourcemap	266	266	0	1.000	MATCH	1 refs unverified	702	0
 0057c980	0057c9ef	D2Game::UNIT::SUnitDmg::FreeCombat	Source/D2Game/Unit/SUnitDmg	sourcemap	42	42	0	1.000	MATCH		105	0
 0057c9f0	0057ca76	D2Game::UNIT::SUnitDmg::DAMAGE_RemoveDamageListEntry	Source/D2Game/Unit/SUnitDmg	sourcemap	53	53	0	1.000	MATCH		134	0
 0057ca80	0057cb00	D2Game::UNIT::SUnitDmg::DAMAGE_AddDamageListEntry	Source/D2Game/Unit/SUnitDmg	sourcemap	46	46	0	1.000	MATCH		128	0
@@ -13904,10 +13904,10 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0066e580	0066e5dd	D2Common::Drlg::RoomTile::DRLGROOMTILE_FindTileInNearRooms	Source/D2Common/Drlg/RoomTile	sourcemap	42	42	0	1.000	MATCH		93	0
 0066e5e0	0066e616	D2Common::Drlg::RoomTile::DRLGROOMTILE_AllocTileLink	Source/D2Common/Drlg/RoomTile	sourcemap	17	17	0	1.000	MATCH		54	0
 0066e620	0066e731	D2Common::Drlg::RoomTile::DRLGROOMTILE_AddTileData	Source/D2Common/Drlg/RoomTile	sourcemap	120	141	0	0.690	OUR+21		225	16
-0066e740	0066e939	D2Common::Drlg::RoomTile::DRLGROOMTILE_UpdateTileType	Source/D2Common/Drlg/RoomTile	sourcemap	176	180	0	0.298	OUR+4		158	174
-0066e940	0066e9a5	D2Common::Drlg::RoomTile::DRLGROOMTILE_UpdateOrAddTile	Source/D2Common/Drlg/RoomTile	sourcemap	47	45	0	0.500	OUR-2		51	37
-0066e9b0	0066ec04	D2Common::Drlg::RoomTile::DRLGROOMTILE_ProcessTile	Source/D2Common/Drlg/RoomTile	sourcemap	235	239	0	0.675	OUR+4	5 table entries differ	431	137
-0066ec10	0066ecd1	D2Common::Drlg::RoomTile::InitRoomTiles	Source/D2Common/Drlg/RoomTile	sourcemap	77	77	7	0.961	INSN_COUNT_MATCH		183	8
+0066e740	0066e939	D2Common::Drlg::RoomTile::DRLGROOMTILE_UpdateTileType	Source/D2Common/Drlg/RoomTile	sourcemap	176	168	0	0.122	OUR-8		45	10
+0066e940	0066e9a5	D2Common::Drlg::RoomTile::DRLGROOMTILE_UpdateOrAddTile	Source/D2Common/Drlg/RoomTile	sourcemap	47	47	18	0.809	INSN_COUNT_MATCH		77	21
+0066e9b0	0066ec04	D2Common::Drlg::RoomTile::DRLGROOMTILE_ProcessTile	Source/D2Common/Drlg/RoomTile	sourcemap	235	235	20	0.906	INSN_COUNT_MATCH	1 refs differ; 1 table entries differ	548	29
+0066ec10	0066ecd1	D2Common::Drlg::RoomTile::InitRoomTiles	Source/D2Common/Drlg/RoomTile	sourcemap	77	77	0	1.000	MATCH		193	0
 0066ece0	0066eda7	D2Common::Drlg::RoomTile::DRLGROOMTILE_CountTilesFromGrid	Source/D2Common/Drlg/RoomTile	sourcemap	74	74	0	1.000	MATCH		199	0
 0066edb0	0066ee3c	D2Common::Drlg::RoomTile::DRLGROOMTILE_CountWallTilesFromGrid	Source/D2Common/Drlg/RoomTile	sourcemap	57	57	0	1.000	MATCH		140	0
 0066ee40	0066ee6d	D2Common::Drlg::RoomTile::InitGridCells	Source/D2Common/Drlg/RoomTile	sourcemap	18	18	0	1.000	MATCH		45	0
@@ -14103,11 +14103,11 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0067af40	0067afd3	D2Common::Drlg::Path::DRLGPATH_PopBestNodeFromOpenList	Source/D2Common/Drlg/Path	sourcemap	42	42	0	0.905	MATCH	4 refs unverified	147	0
 0067afe0	0067b1b8	D2Common::Drlg::Path::DRLGPATH_PropagateNodeCosts	Source/D2Common/Drlg/Path	sourcemap	126	126	0	1.000	MATCH		472	0
 0067b1c0	0067b1fb	D2Common::Drlg::Path::DRLGPATH_AllocPathNode	Source/D2Common/Drlg/Path	sourcemap	19	19	0	1.000	MATCH		59	0
-0067b200	0067b438	D2Common::Drlg::Path::DRLGPATH_TryExpandNeighborNode	Source/D2Common/Drlg/Path	sourcemap	206	206	167	0.816	INSN_COUNT_MATCH		486	73
+0067b200	0067b438	D2Common::Drlg::Path::DRLGPATH_TryExpandNeighborNode	Source/D2Common/Drlg/Path	sourcemap	206	206	0	1.000	MATCH		568	0
 0067b440	0067b68d	D2Common::Drlg::Path::DRLGPATH_ExpandAllNeighbors	Source/D2Common/Drlg/Path	sourcemap	228	228	0	1.000	MATCH		589	0
 0067b690	0067b73b	D2Common::Drlg::Path::DRLGPATH_ExtractPathFromResult2	Source/D2Common/Drlg/Path	sourcemap	70	70	0	1.000	MATCH	1 refs unverified	171	0
 0067b740	0067b847	D2Common::Drlg::Path::DRLGPATH_CheckSurroundingCollisions	Source/D2Common/Drlg/Path	sourcemap	123	123	0	1.000	MATCH		263	0
-0067b850	0067b9b1	D2Common::Drlg::Path::PATH_FindPathAStarLocalPool	Source/D2Common/Drlg/Path	sourcemap	123	124	0	0.842	OUR+1		322	26
+0067b850	0067b9b1	D2Common::Drlg::Path::PATH_FindPathAStarLocalPool	Source/D2Common/Drlg/Path	sourcemap	123	123	0	1.000	MATCH		353	0
 0067b9c0	0067b9e9	D2Common::Drlg::Path::DRLGPATH_GetSquaredDistancePacked	Source/D2Common/Path/PathWF	sourcemap	18	18	0	1.000	MATCH		41	0
 0067b9f0	0067bbb6	D2Common::Drlg::Path::DRLGPATH_BuildBresenhamPointList	Source/D2Common/Path/PathWF	sourcemap	161	161	0	1.000	MATCH		454	0
 0067bbc0	0067bbef	D2Common::Drlg::Path::DRLGPATH_GetDirectionLookupFromPacked	Source/D2Common/Path/PathWF	sourcemap	19	19	0	1.000	MATCH	1 refs unverified	47	0
