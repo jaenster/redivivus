@@ -23,7 +23,7 @@ start	end	name	tu	symbol	method	detail
 004016c0	00401738	Fog::_3rdparty::crashy::InternalCheckCorp	3rdparty/crashy/crashyRoot	?InternalCheckCorp@crashy@_3rdparty@Fog@@YG_NXZ	sourcemap	sourcemap crashyRoot.cpp.map
 00401740	0040178f	Fog::_3rdparty::crashy::SYSTEM_SetGlobalString	3rdparty/crashy/crashyRoot	?SYSTEM_SetGlobalString@crashy@_3rdparty@Fog@@YIXPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00401790	00401a26	Fog::_3rdparty::crashy::ErrorReportingLaunch	3rdparty/crashy/crashyRoot	?ErrorReportingLaunch@crashy@_3rdparty@Fog@@YI_NPADPAUD2BlizzardErrorArgument@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
-00401a30	00401a39	Fog::_3rdparty::crashy::ILT_strrchr	3rdparty/crashy/crashyRoot	?ILT_strrchr@crashy@_3rdparty@Fog@@YAPADPADH@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00401a30	00401a39	strrchr	3rdparty/crashy/crashyRoot	?strrchr@@YAPADPADH@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00401a40	00401a55	Fog::_3rdparty::crashy::SYSTEM_EnterCriticalSection	3rdparty/crashy/crashyRoot	?SYSTEM_EnterCriticalSection@crashy@_3rdparty@Fog@@YGPAU_RTL_CRITICAL_SECTION@@PAU4@@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00401a60	00401a6c	Fog::_3rdparty::crashy::LeaveCriticalSection_System	3rdparty/crashy/crashyRoot	?LeaveCriticalSection_System@crashy@_3rdparty@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
 00401a70	00401aff	Fog::Debug::DebugThread	3rdparty/crashy/crashyRoot	?DebugThread@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
@@ -38,7 +38,7 @@ start	end	name	tu	symbol	method	detail
 00402280	00402368	Fog::Debug::SetSymbolSearchPath	3rdparty/crashy/crashyRoot	?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00402370	00402375	Fog::Src::ErrorManager::FOG_ReturnZeroCallback	Source/Fog/Src/ErrorManager	?FOG_ReturnZeroCallback@ErrorManager@Src@Fog@@YGHPADPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
 00402380	0040245a	Fog::Debug::FindSymbolFile	3rdparty/crashy/crashyRoot	?FindSymbolFile@Debug@Fog@@YIHPAXHPAD10III10@Z	sourcemap	sourcemap crashyRoot.cpp.map
-00402460	0040252c	Fog::Debug::LoadModuleSymbols	3rdparty/crashy/crashyRoot	?LoadModuleSymbols@Debug@Fog@@YGHPAXPAD1III@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402460	0040252c	Fog::Debug::LoadModuleSymbols	3rdparty/crashy/crashyRoot	?LoadModuleSymbols@Debug@Fog@@YG_KPAXPAD1III@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00402530	004025e9	Fog::Debug::UnloadModuleSymbols	3rdparty/crashy/crashyRoot	?UnloadModuleSymbols@Debug@Fog@@YGIII@Z	sourcemap	sourcemap crashyRoot.cpp.map
 004025f0	004026c9	Fog::Debug::WalkStackFrame	3rdparty/crashy/crashyRoot	?WalkStackFrame@Debug@Fog@@YG_NPAX00@Z	sourcemap	sourcemap crashyRoot.cpp.map
 004026d0	004027b9	Fog::Debug::WriteCrashDumpViaThread	3rdparty/crashy/crashyRoot	?WriteCrashDumpViaThread@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
@@ -14845,15 +14845,25 @@ start	end	name	tu	symbol	method	detail
 006ca530	006ca53a	_ehhandler$?BootDirect3d@Renderer@D2Direct3D@@YGHPAUHINSTANCE__@@@Z	Source/D2Direct3D/Renderer/Direct3D	__ehhandler$?BootDirect3d@Renderer@D2Direct3D@@YGHPAUHINSTANCE__@@@Z	sourcemap	sourcemap Direct3D.cpp.map
 006ca548	006ca563	Fog::__GSHandlerCheck_EH_6ca548	Source/Fog/FogRoot	?__GSHandlerCheck_EH_6ca548@Fog@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAX@Z	sourcemap	sourcemap FogRoot.cpp.map
 006ca575	006ca590	_ehhandler$?CleanupDebugSymbols@Debug@Fog@@YGXXZ	3rdparty/crashy/crashyRoot	__ehhandler$?CleanupDebugSymbols@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
+006ca590	006ca595	_unwindfunclet$?WriteCrashDumpViaThread@Debug@Fog@@YGXXZ$0	3rdparty/crashy/crashyRoot	__unwindfunclet$?WriteCrashDumpViaThread@Debug@Fog@@YGXXZ$0	bracket	between 006ca575 and 006ca595
 006ca595	006ca5b0	_ehhandler$?WriteCrashDumpViaThread@Debug@Fog@@YGXXZ	3rdparty/crashy/crashyRoot	__ehhandler$?WriteCrashDumpViaThread@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
+006ca5b0	006ca5b5	_unwindfunclet$?EnumerateLoadedModules@Debug@Fog@@YG_NPAX0@Z$0	3rdparty/crashy/crashyRoot	__unwindfunclet$?EnumerateLoadedModules@Debug@Fog@@YG_NPAX0@Z$0	bracket	between 006ca595 and 006ca5b5
 006ca5b5	006ca5d0	_ehhandler$?EnumerateLoadedModules@Debug@Fog@@YG_NPAX0@Z	3rdparty/crashy/crashyRoot	__ehhandler$?EnumerateLoadedModules@Debug@Fog@@YG_NPAX0@Z	sourcemap	sourcemap crashyRoot.cpp.map
+006ca5d0	006ca5d5	_unwindfunclet$?WalkStackFrame@Debug@Fog@@YG_NPAX00@Z$0	3rdparty/crashy/crashyRoot	__unwindfunclet$?WalkStackFrame@Debug@Fog@@YG_NPAX00@Z$0	bracket	between 006ca5b5 and 006ca5d5
 006ca5d5	006ca5f0	_ehhandler$?WalkStackFrame@Debug@Fog@@YG_NPAX00@Z	3rdparty/crashy/crashyRoot	__ehhandler$?WalkStackFrame@Debug@Fog@@YG_NPAX00@Z	sourcemap	sourcemap crashyRoot.cpp.map
+006ca5f0	006ca5f5	_unwindfunclet$?UnloadModuleSymbols@Debug@Fog@@YGIII@Z$0	3rdparty/crashy/crashyRoot	__unwindfunclet$?UnloadModuleSymbols@Debug@Fog@@YGIII@Z$0	bracket	between 006ca5d5 and 006ca5f5
 006ca5f5	006ca610	_ehhandler$?UnloadModuleSymbols@Debug@Fog@@YGIII@Z	3rdparty/crashy/crashyRoot	__ehhandler$?UnloadModuleSymbols@Debug@Fog@@YGIII@Z	sourcemap	sourcemap crashyRoot.cpp.map
-006ca615	006ca630	_ehhandler$?LoadModuleSymbols@Debug@Fog@@YGHPAXPAD1III@Z	3rdparty/crashy/crashyRoot	__ehhandler$?LoadModuleSymbols@Debug@Fog@@YGHPAXPAD1III@Z	sourcemap	sourcemap crashyRoot.cpp.map
+006ca610	006ca615	_unwindfunclet$?LoadModuleSymbols@Debug@Fog@@YG_KPAXPAD1III@Z$0	3rdparty/crashy/crashyRoot	__unwindfunclet$?LoadModuleSymbols@Debug@Fog@@YG_KPAXPAD1III@Z$0	bracket	between 006ca5f5 and 006ca615
+006ca615	006ca630	_ehhandler$?LoadModuleSymbols@Debug@Fog@@YG_KPAXPAD1III@Z	3rdparty/crashy/crashyRoot	__ehhandler$?LoadModuleSymbols@Debug@Fog@@YG_KPAXPAD1III@Z	sourcemap	sourcemap crashyRoot.cpp.map
+006ca630	006ca635	_unwindfunclet$?FindSymbolFile@Debug@Fog@@YIHPAXHPAD10III10@Z$0	3rdparty/crashy/crashyRoot	__unwindfunclet$?FindSymbolFile@Debug@Fog@@YIHPAXHPAD10III10@Z$0	bracket	between 006ca615 and 006ca635
 006ca635	006ca650	_ehhandler$?FindSymbolFile@Debug@Fog@@YIHPAXHPAD10III10@Z	3rdparty/crashy/crashyRoot	__ehhandler$?FindSymbolFile@Debug@Fog@@YIHPAXHPAD10III10@Z	sourcemap	sourcemap crashyRoot.cpp.map
+006ca650	006ca655	_unwindfunclet$?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z$0	3rdparty/crashy/crashyRoot	__unwindfunclet$?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z$0	bracket	between 006ca635 and 006ca655
 006ca655	006ca670	_ehhandler$?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z	3rdparty/crashy/crashyRoot	__ehhandler$?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
+006ca670	006ca675	_unwindfunclet$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z$0	3rdparty/crashy/crashyRoot	__unwindfunclet$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z$0	bracket	between 006ca655 and 006ca675
 006ca675	006ca690	_ehhandler$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z	3rdparty/crashy/crashyRoot	__ehhandler$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z	sourcemap	sourcemap crashyRoot.cpp.map
+006ca690	006ca695	_unwindfunclet$?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z$0	3rdparty/crashy/crashyRoot	__unwindfunclet$?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z$0	bracket	between 006ca675 and 006ca695
 006ca695	006ca6bd	_ehhandler$?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z	3rdparty/crashy/crashyRoot	__ehhandler$?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z	sourcemap	sourcemap crashyRoot.cpp.map
+006ca6c0	006ca6c5	_unwindfunclet$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z$0	3rdparty/crashy/crashyRoot	__unwindfunclet$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z$0	bracket	between 006ca695 and 006ca6c5
 006ca6c5	006ca6ed	_ehhandler$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z	3rdparty/crashy/crashyRoot	__ehhandler$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
 006ca6f0	006ca6fc	Fog::_3rdparty::crashy::SetCurrentThreadId	3rdparty/crashy/crashyRoot	?SetCurrentThreadId@crashy@_3rdparty@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
 006ca700	006ca717	Fog::Src::LogManager::StaticInit_gLogMessageQueueCS	Source/Fog/Src/LogManager	?StaticInit_gLogMessageQueueCS@LogManager@Src@Fog@@YAXXZ	sourcemap	sourcemap LogManager.cpp.map
