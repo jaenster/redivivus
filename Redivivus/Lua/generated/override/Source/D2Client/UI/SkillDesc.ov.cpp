@@ -148,9 +148,9 @@ D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatRangeWithStrings", ::D2Cli
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatRangeDivided", ::D2Client::UI::SkillDesc::d2lua_ov_3322, "npnnnnn");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_AppendStringLine", ::D2Client::UI::SkillDesc::d2lua_ov_3323, "nnp");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatStringWithCalc", ::D2Client::UI::SkillDesc::d2lua_ov_3324, "nnnnp");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatSignedValue", ::D2Client::UI::SkillDesc::d2lua_ov_3325, "nnnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatSignedValue", ::D2Client::UI::SkillDesc::d2lua_ov_3325, "npnnn");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalWithStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3326, "nnnnnpn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalWithLabel", ::D2Client::UI::SkillDesc::d2lua_ov_3327, "nnnnnp");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalWithLabel", ::D2Client::UI::SkillDesc::d2lua_ov_3327, "npnnnn");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatValuePercentage", ::D2Client::UI::SkillDesc::d2lua_ov_3328, "nnnnp");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatValueTwoStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3329, "nnnnnp");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatTwoValuesSigned", ::D2Client::UI::SkillDesc::d2lua_ov_3330, "nnnnnp");
@@ -270,9 +270,9 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3322, "D2Client.UI.SkillDesc.SKILLDESC_FormatRangeDivided", ::D2Client::UI::SkillDesc::d2lua_ov_3322, 4, "npnnnnn", "uint16_t"),
     D2LUA_OV(3323, "D2Client.UI.SkillDesc.SKILLDESC_AppendStringLine", ::D2Client::UI::SkillDesc::d2lua_ov_3323, 4, "nnp", "uint16_t"),
     D2LUA_OV(3324, "D2Client.UI.SkillDesc.SKILLDESC_FormatStringWithCalc", ::D2Client::UI::SkillDesc::d2lua_ov_3324, 4, "nnnnp", "uint16_t"),
-    D2LUA_OV(3325, "D2Client.UI.SkillDesc.SKILLDESC_FormatSignedValue", ::D2Client::UI::SkillDesc::d2lua_ov_3325, 4, "nnnnp", "uint16_t"),
+    D2LUA_OV(3325, "D2Client.UI.SkillDesc.SKILLDESC_FormatSignedValue", ::D2Client::UI::SkillDesc::d2lua_ov_3325, 4, "npnnn", "uint16_t"),
     D2LUA_OV(3326, "D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalWithStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3326, 4, "nnnnnpn", "uint16_t"),
-    D2LUA_OV(3327, "D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalWithLabel", ::D2Client::UI::SkillDesc::d2lua_ov_3327, 4, "nnnnnp", "uint16_t"),
+    D2LUA_OV(3327, "D2Client.UI.SkillDesc.SKILLDESC_FormatDecimalWithLabel", ::D2Client::UI::SkillDesc::d2lua_ov_3327, 4, "npnnnn", "uint16_t"),
     D2LUA_OV(3328, "D2Client.UI.SkillDesc.SKILLDESC_FormatValuePercentage", ::D2Client::UI::SkillDesc::d2lua_ov_3328, 4, "nnnnp", "uint16_t"),
     D2LUA_OV(3329, "D2Client.UI.SkillDesc.SKILLDESC_FormatValueTwoStrings", ::D2Client::UI::SkillDesc::d2lua_ov_3329, 4, "nnnnnp", "uint16_t"),
     D2LUA_OV(3330, "D2Client.UI.SkillDesc.SKILLDESC_FormatTwoValuesSigned", ::D2Client::UI::SkillDesc::d2lua_ov_3330, 4, "nnnnnp", "uint16_t"),

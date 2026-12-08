@@ -654,7 +654,7 @@ static int __stdcall SKILLDESC_FormatStringWithCalc(uint32_t dwSkillCalcCtx, uin
 }
 
 // 1.14d mac: 000e0721
-static BOOL __stdcall SKILLDESC_FormatSignedValue(int32_t nSignedValue, uint16_t nStatLabelId, int32_t nValue, uint16_t * wszText) {
+static BOOL __stdcall SKILLDESC_FormatSignedValue(uint16_t * wszText, uint16_t nStatLabelId, int32_t nSignedValue, int32_t nValue) {
     uint16_t wszNumBuf[32];
     for (int iFill = 0; iFill < 32; iFill++) {
       wszNumBuf[iFill] = L'\0';
@@ -702,7 +702,7 @@ static BOOL __stdcall SKILLDESC_FormatDecimalWithStrings(uint16_t nPrefixLabelId
     return 1;
 }
 
-static BOOL __stdcall SKILLDESC_FormatDecimalWithLabel(int32_t nDecimalPart, uint16_t nLabelId, int32_t nIntPart, int32_t bPrefixSign, uint16_t * wszText) {
+static BOOL __stdcall SKILLDESC_FormatDecimalWithLabel(uint16_t * wszText, uint16_t nLabelId, int32_t nIntPart, int32_t nDecimalPart, int32_t bPrefixSign) {
     uint16_t wszNumBuf[32];
     int iFill = 0;
     while (iFill < 32) {
@@ -886,7 +886,7 @@ static int __stdcall SKILLDESC_FormatDamageMinMax(int32_t nMinDmg, int32_t nMaxD
     char szMinMaxA[32];
     if (nMinDmg == nMaxDmg) {
       int32_t nResult;
-      nResult = SKILLDESC_FormatSignedValue(nMinDmg, nLabelId, bPrefixSign, wszText);
+      nResult = SKILLDESC_FormatSignedValue(wszText, nLabelId, nMinDmg, bPrefixSign);
       return nResult;
     }
 
@@ -1051,23 +1051,21 @@ static BOOL __stdcall SKILLDESC_DescLine1_SkillParams(D2SkillsTxt * pSkillsTxt, 
     }
 
     uint16_t wStrIdMana = pSkillDescTxt->strMana;
-    uint8_t byShift = (uint8_t)pSkillsTxt->manashift;
-    uint32_t nManaCost = (nSkillLevel - 1) * (int)pSkillsTxt->lvlmana + (int)sManaCostBase << D2_SHIFT_COUNT(byShift);
-    uint32_t nManaCostMin = pSkillsTxt->minmana * 0x100;
-    if ((int)nManaCostMin > (int)nManaCost) {
+    int nManaPerLevel = pSkillsTxt->lvlmana << D2_SHIFT_COUNT(pSkillsTxt->manashift);
+    int nManaCost = (nSkillLevel - 1) * pSkillsTxt->lvlmana + sManaCostBase << D2_SHIFT_COUNT(pSkillsTxt->manashift);
+    int nManaCostMin = pSkillsTxt->minmana << 8;
+    if (nManaCostMin > nManaCost) {
       nManaCost = nManaCostMin;
     }
-    if (pSkillsTxt->manashift != 8 && (int)pSkillsTxt->lvlmana << D2_SHIFT_COUNT(byShift) <= 0x100 && (int)nManaCost <= 0x1900) {
-      uint32_t nManaCostFrac;
+    if (pSkillsTxt->manashift != 8 && nManaPerLevel <= 0x100 && nManaCost <= 0x1900) {
       if (nCalcA <= 0xa) {
-        nManaCostFrac = (int)nManaCost % 256;
-        return SKILLDESC_FormatDecimalWithLabel((int)(nManaCostFrac * 10) / 256, wStrIdMana, (int)nManaCost / 256, 0, wszText);
+        return SKILLDESC_FormatDecimalWithLabel(wszText, wStrIdMana, nManaCost / 256, nManaCost % 256 * 10 / 256, 0);
       }
 
       return SKILLDESC_FormatDecimalWithStrings(wStrIdMana, 0x1506, nCalcA, nManaCost, wszText, 0);
     }
 
-    return SKILLDESC_FormatSignedValue((int)nManaCost >> 8, wStrIdMana, 0, wszText);
+    return SKILLDESC_FormatSignedValue(wszText, wStrIdMana, nManaCost >> 8, 0);
 }
 
 // 1.14d mac: 000e7b1e
@@ -2794,7 +2792,7 @@ static void __stdcall SKILLDESC_DescLineD_AppendDuration(uint16_t * wszText, int
       return;
     }
 
-    SKILLDESC_FormatSignedValue(nLife, 0x10c6, 0, wszText);
+    SKILLDESC_FormatSignedValue(wszText, 0x10c6, nLife, 0);
 }
 
 // 1.14d mac: 000e1644
@@ -3654,10 +3652,10 @@ BOOL __fastcall SKILLDESC_ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOut
         SKILLDESC_FormatSignedRangeOrValue(nCalcA, nTextA, nTextB, 0, pwszOutput);
         return 1;
       case 4:
-        SKILLDESC_FormatSignedValue(nCalcA, nTextA, 1, pwszOutput);
+        SKILLDESC_FormatSignedValue(pwszOutput, nTextA, nCalcA, 1);
         return 1;
       case 5:
-        SKILLDESC_FormatSignedValue(nCalcA, nTextA, 0, pwszOutput);
+        SKILLDESC_FormatSignedValue(pwszOutput, nTextA, nCalcA, 0);
         return 1;
       case 6:
         SKILLDESC_FormatValuePercentage(nCalcA, nTextA, 1, pwszOutput);
@@ -4003,7 +4001,7 @@ BOOL __fastcall SKILLDESC_ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOut
         return 1;
       case 70:
         D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
-        SKILLDESC_FormatSignedValue(nCalcA, nTextB, 1, pwszOutput);
+        SKILLDESC_FormatSignedValue(pwszOutput, nTextB, nCalcA, 1);
         return 1;
       case 71:
         if ((uint16_t)nTextA == 0x1506) {

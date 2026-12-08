@@ -3820,7 +3820,7 @@ export interface NS_D2Client_UI_SkillDesc<T extends Tier> {
     readonly "SKILLDESC_FormatDecimalRange": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, bPrefixSign: number, nMinInt: number, nMinFrac: number, nMaxInt: number, nMaxFrac: number) => void>;
     readonly "SKILLDESC_FormatDecimalSigned": EngineFunction<(this: void, nValue: number, nLabelId: number, wszText: P<T, "uint16_t"> | undefined) => number>;
     readonly "SKILLDESC_FormatDecimalValue": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, bPrefixSign: number, nValue: number, nFraction: number) => number>;
-    readonly "SKILLDESC_FormatDecimalWithLabel": EngineFunction<(this: void, nDecimalPart: number, nLabelId: number, nIntPart: number, bPrefixSign: number, wszText: P<T, "uint16_t"> | undefined) => number>;
+    readonly "SKILLDESC_FormatDecimalWithLabel": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nLabelId: number, nIntPart: number, nDecimalPart: number, bPrefixSign: number) => number>;
     readonly "SKILLDESC_FormatDecimalWithStrings": EngineFunction<(this: void, nPrefixLabelId: number, nSuffixLabelId: number, nDivisor: number, nRawValue: number, wszText: P<T, "uint16_t"> | undefined, bPrefixSign: number) => number>;
     readonly "SKILLDESC_FormatIntValue": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, bPrefixSign: number, nValue: number) => number>;
     readonly "SKILLDESC_FormatItemStatLine": EngineFunction<(this: void, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined, nMaxBufferSize: number, nStatListFlags: number, nParam2: number) => void>;
@@ -3832,7 +3832,7 @@ export interface NS_D2Client_UI_SkillDesc<T extends Tier> {
     readonly "SKILLDESC_FormatRangeDivided": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nMinLabel: number, nMaxLabel: number, nMinValue: number, nMaxValue: number, nDivisor: number) => number>;
     readonly "SKILLDESC_FormatRangeWithStrings": EngineFunction<(this: void, nBonusRatio: number, wszText: P<T, "uint16_t"> | undefined, nStatNameId: number, nBonusValue: number) => number>;
     readonly "SKILLDESC_FormatSignedRangeOrValue": EngineFunction<(this: void, nValue: number, nPrefixLabelId: number, nSuffixLabelId: number, bPrefixSign: number, wszText: P<T, "uint16_t"> | undefined) => number>;
-    readonly "SKILLDESC_FormatSignedValue": EngineFunction<(this: void, nSignedValue: number, nStatLabelId: number, nValue: number, wszText: P<T, "uint16_t"> | undefined) => number>;
+    readonly "SKILLDESC_FormatSignedValue": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nStatLabelId: number, nSignedValue: number, nValue: number) => number>;
     readonly "SKILLDESC_FormatSkillCalcValue": EngineFunction<(this: void, nCalcValue: number, wszText: P<T, "uint16_t"> | undefined) => number>;
     readonly "SKILLDESC_FormatStringWithCalc": EngineFunction<(this: void, dwSkillCalcCtx: number, nFormatStringId: number, pStatValues: number, wszText: P<T, "uint16_t"> | undefined) => number>;
     readonly "SKILLDESC_FormatThreeValues": EngineFunction<(this: void, pThis: number, nLabel1Id: number, nLabel2Id: number, nLabel3Id: number, bPrefixSign: number, wszText: P<T, "uint16_t"> | undefined) => number>;
