@@ -199,8 +199,6 @@ Source/D2Client/UI/Automap	D2Client::UI::Automap::Unreferenced_00457450	4 insns
 Source/D2Client/UI/Automap	D2Client::UI::Automap::FlagBit_D2UnitStrc_eUnitFlags_21	7 insns
 Source/D2Client/UI/Button/ButtonImplementation	UIWidgetBase::`scalar deleting dtor`	14 insns
 Source/D2Client/UI/Button/ButtonWrapper	D2Client::UI::Button::ButtonWrapper::?2??Destructor::EhState0::EhState0	8 insns
-Source/D2Client/UI/Button/ButtonWrapper	_unwindfunclet$??0ButtonWrapperClass@@QAE@HHHP6AHXZ@Z$0	2 insns
-Source/D2Client/UI/Button/ButtonWrapper	_unwindfunclet$??0ButtonWrapperClass@@QAE@HHHP6AHXZ@Z$1	5 insns
 Source/D2Client/UI/Button/ButtonWrapper	D2Client::UI::Button::ButtonWrapper::?2??Destructor::EhState0::~EhState0	2 insns
 Source/D2Client/UI/Button/ButtonWrapper	_unwindfunclet$?Destructor@ButtonWrapper@Button@UI@D2Client@@YIXPAU1@H@Z$0	2 insns
 Source/D2Client/UI/Chat	D2Client::UI::Chat::UNICODE_IsWhitespace	10 insns
@@ -221,8 +219,6 @@ Source/D2Client/UI/Inv	D2Client::UI::Inv::INV_IsPointInBox	16 insns
 Source/D2Client/UI/ListBox/ListBoxImplementation	D2Client::UI::ListBox::ListBoxImplementation::IsMouseInBoundsInline	25 insns
 Source/D2Client/UI/ListBox/ListBoxWrapper	D2Client::UI::ListBox::ListBoxWrapper::?1??Destructor::EhState0::EhState0	8 insns
 Source/D2Client/UI/ListBox/ListBoxWrapper	D2Client::UI::ListBox::ListBoxWrapper::?1??Destructor::EhState0::~EhState0	3 insns
-Source/D2Client/UI/ListBox/ListBoxWrapper	_unwindfunclet$??0ListBoxWrapperClass@@QAE@HHHHHHHP6AXXZ_N@Z$0	2 insns
-Source/D2Client/UI/ListBox/ListBoxWrapper	_unwindfunclet$??0ListBoxWrapperClass@@QAE@HHHHHHHP6AXXZ_N@Z$1	5 insns
 Source/D2Client/UI/ListBox/ListBoxWrapper	_unwindfunclet$?Destructor@ListBoxWrapper@ListBox@UI@D2Client@@YIXPAU1@H@Z$0	2 insns
 Source/D2Client/UI/Panel	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Client/UI/Party	D2Client::UI::Party::PARTY_InitButton	16 insns
@@ -239,12 +235,9 @@ Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_GetMaxSkillLevel
 Source/D2Client/UI/SpellSel	D2Common::Skills::TXT_Skills_GetLineInline	10 insns
 Source/D2Client/UI/SpellSel	D2Common::Skills::GetSkillDescriptionInline	20 insns
 Source/D2Client/UI/Spinner/SpinnerImplementation	D2Client::UI::Spinner::SpinnerImplementation::?1??Destructor::EhState0::EhState0	8 insns
-Source/D2Client/UI/Spinner/SpinnerImplementation	_unwindfunclet$??0SpinnerImplementationClass@@QAE@HHHP6AXXZ@Z$0	2 insns
 Source/D2Client/UI/Spinner/SpinnerImplementation	D2Client::UI::Spinner::SpinnerImplementation::?1??Destructor::EhState0::~EhState0	2 insns
 Source/D2Client/UI/Spinner/SpinnerImplementation	_unwindfunclet$?Destructor@SpinnerImplementation@Spinner@UI@D2Client@@YIXPAU1@H@Z$0	2 insns
 Source/D2Client/UI/Spinner/SpinnerWrapper	D2Client::UI::Spinner::SpinnerWrapper::?1??Destructor::EhState0::EhState0	8 insns
-Source/D2Client/UI/Spinner/SpinnerWrapper	_unwindfunclet$??0SpinnerWrapperClass@@QAE@HHHP6AXXZ@Z$0	2 insns
-Source/D2Client/UI/Spinner/SpinnerWrapper	_unwindfunclet$??0SpinnerWrapperClass@@QAE@HHHP6AXXZ@Z$1	5 insns
 Source/D2Client/UI/Spinner/SpinnerWrapper	D2Client::UI::Spinner::SpinnerWrapper::?1??Destructor::EhState0::~EhState0	2 insns
 Source/D2Client/UI/Spinner/SpinnerWrapper	_unwindfunclet$?Destructor@SpinnerWrapper@Spinner@UI@D2Client@@YIXPAU1@H@Z$0	2 insns
 Source/D2Client/UI/Text	D2CoordStrc::D2CoordStrc	2 insns
@@ -277,10 +270,6 @@ Source/D2Client/UI/ui	D2_StormNextLink	12 insns
 Source/D2Client/UI/ui	UIWidgetBase::operator?2	10 insns
 Source/D2Client/UI/ui	D2Common::Units::GetTypeInline	6 insns
 Source/D2Client/UI/ui	D2Client::UI::ui::FlagBit_D2UnitStrc_eUnitFlags_2	7 insns
-Source/D2Client/UI/ui	_unwindfunclet$?UI_ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z$0	5 insns
-Source/D2Client/UI/ui	_unwindfunclet$?UI_ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z$1	5 insns
-Source/D2Client/UI/ui	_unwindfunclet$?UI_ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z$2	5 insns
-Source/D2Client/UI/ui	_unwindfunclet$?UI_ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z$3	5 insns
 Source/D2Client/Unit/CUnit	D2MercInitArgStrc::D2MercInitArgStrc	2 insns
 Source/D2Client/Unit/CUnit	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
 Source/D2Client/Unit/CUnit	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
@@ -383,10 +372,6 @@ Source/D2Common/Chat/Ignorelist	IgnoreHashTable<>::~IgnoreHashTable<>	1 insns
 Source/D2Common/Chat/Ignorelist	IgnoreHashTable<>::~IgnoreHashTable<>	1 insns
 Source/D2Common/Chat/Ignorelist	TSExplicitList<>::Constructor	9 insns
 Source/D2Common/Chat/Ignorelist	TSExplicitList<>::Constructor	9 insns
-Source/D2Common/Chat/Ignorelist	_unwindfunclet$??1IgnoreListImpl@@QAE@XZ$0	2 insns
-Source/D2Common/Chat/Ignorelist	_unwindfunclet$??1IgnoreListImpl@@QAE@XZ$1	3 insns
-Source/D2Common/Chat/Ignorelist	_unwindfunclet$??1IgnoreListImpl@@QAE@XZ$2	3 insns
-Source/D2Common/Chat/Ignorelist	_unwindfunclet$??1IgnoreListImpl@@QAE@XZ$3	3 insns
 Source/D2Common/Chat/Ignorelist	IgnoreListImpl::`scalar deleting dtor`	14 insns
 Source/D2Common/Chat/Ignorelist	IgnoreHashTable<>::IgnoreHashTable<>	6 insns
 Source/D2Common/Chat/Ignorelist	IgnoreHashTable<>::IgnoreHashTable<>	6 insns
@@ -1153,6 +1138,7 @@ Source/D2Game/Unit/SUnitInactive	D2Game::UNIT::SUnitInactive::GetAiGeneralInline
 Source/D2Game/Unit/SUnitInactive	D2Game::UNIT::SUnitInactive::FlagBit_D2UnitStrc_eUnitFlags_9	7 insns
 Source/D2Game/Unit/SUnitInactive	D2Game::UNIT::SUnitInactive::FlagBit_D2UnitStrc_eUnitFlags_31	6 insns
 Source/D2Game/Unit/SUnitInactive	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
+Source/D2Game/Unit/SUnitMsg	D2StatKeyStrc::operator?B	2 insns
 Source/D2Game/Unit/SUnitMsg	D2_StormNextLink	12 insns
 Source/D2Game/Unit/SUnitMsg	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Unit/SUnitMsg	D2Common::Units::GetGUIDInline	6 insns
@@ -1219,12 +1205,6 @@ Source/Fog/Src/LogManager	D2_StormNextLink	12 insns
 Source/Fog/Src/LogManager	Fog::Src::LogManager::LogNode<>::operator?3	12 insns
 Source/Fog/Src/LogManager	_J_J::$D2_AtomicCompareExchange::operator?	26 insns
 Source/Fog/Src/LogManager	Fog::Src::LogManager::LogLink::Unlink	20 insns
-Source/Fog/Src/LogManager	_unwindfunclet$??0?$LogNode@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ$0	2 insns
-Source/Fog/Src/LogManager	_unwindfunclet$??1?$LogNode@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ$0	2 insns
-Source/Fog/Src/LogManager	_unwindfunclet$??0LogMessage@LogManager@Src@Fog@@QAE@XZ$1	2 insns
-Source/Fog/Src/LogManager	_unwindfunclet$??0LogMessage@LogManager@Src@Fog@@QAE@XZ$0	2 insns
-Source/Fog/Src/LogManager	_unwindfunclet$??1LogMessage@LogManager@Src@Fog@@QAE@XZ$0	2 insns
-Source/Fog/Src/LogManager	_unwindfunclet$??_GLogMessage@LogManager@Src@Fog@@QAEPAXI@Z$0	2 insns
 Source/Fog/Src/LogManager	Fog::Src::LogManager::LogList<>::`scalar deleting dtor`	14 insns
 Source/Fog/Src/QServer/QServer	Fog::Src::WaitForEmptyEventInline	9 insns
 Source/Fog/Src/QServer/QServer	_struct_1227::operator?B	2 insns
@@ -1238,8 +1218,6 @@ Source/Fog/Src/QServer/QServer	in_addr::in_addr	7 insns
 Source/Fog/Src/QServer/QServer	in_addr::operator?B	2 insns
 Source/Fog/Src/QServer/QServer	Fog::Src::CQServerLock::CQServerLock	12 insns
 Source/Fog/Src/QServer/QServer	Fog::Src::CQServerLock::~CQServerLock	4 insns
-Source/Fog/Src/QServer/QServer	_unwindfunclet$?CloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z$0	2 insns
-Source/Fog/Src/QServer/QServer	_ehhandler$?CloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z	7 insns
 Source/Fog/Src/QServer/QServer	U_struct_1227::$d2_bits_as::operator?	2 insns
 Source/Fog/Src/QServer/QServer	U_struct_1227::$d2_bits_of::operator?	2 insns
 Source/Fog/Src/QServer/QServer	sockaddr_in::sockaddr_in	2 insns
@@ -1258,9 +1236,6 @@ Source/Storm/Source/Crypt	Storm::Source::SSignature::SBigScoped::~SBigScoped	4 i
 Source/Storm/Source/Crypt	Storm::Source::SSignature::SBigScoped::FromBinary	11 insns
 Source/Storm/Source/Crypt	Storm::Source::SSignature::SBigScoped::PowMod	20 insns
 Source/Storm/Source/Crypt	Storm::Source::SSignature::SBigScoped::ToBinaryZeroPadded	26 insns
-Source/Storm/Source/Crypt	_unwindfunclet$?CryptRSA_Process@SSignature@Source@Storm@@YIXPAPAUBigData@@HPAEI@Z$0	2 insns
-Source/Storm/Source/Crypt	_unwindfunclet$?CryptRSA_Process@SSignature@Source@Storm@@YIXPAPAUBigData@@HPAEI@Z$1	2 insns
-Source/Storm/Source/Crypt	_ehhandler$?CryptRSA_Process@SSignature@Source@Storm@@YIXPAPAUBigData@@HPAEI@Z	7 insns
 Source/Storm/Source/SBig	TSGrowableArray_Uc::TSGrowableArray_Uc	7 insns
 Source/Storm/Source/SBig	TSGrowableArray_Uc::~TSGrowableArray_Uc	9 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::D2_RoundUp	11 insns
@@ -1270,8 +1245,6 @@ Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_Get	9 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_Assign	13 insns
 Source/Storm/Source/SBig	BigStack::~BigStack	6 insns
 Source/Storm/Source/SBig	_allmul	20 insns
-Source/Storm/Source/SBig	_unwindfunclet$??1BigData@@QAE@XZ$0	2 insns
-Source/Storm/Source/SBig	_unwindfunclet$??0BigData@@QAE@XZ$0	2 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_Reserve	25 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_GrowToFit	43 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_At	13 insns
