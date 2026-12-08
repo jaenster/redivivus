@@ -106,7 +106,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3075, "D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_00645030", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_3075, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
     D2LUA_OV(3076, "D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_00645ff0", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_3076, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
     D2LUA_OV(3077, "D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_00646000", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_3077, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV_REFUSED(14646, "D2Client.ListBoxImplementationClass.Constructor", nullptr, 4, "vpnnnnnnnpb", 9),
+    D2LUA_OV_REFUSED(14644, "D2Client.ListBoxImplementationClass.Constructor", nullptr, 4, "vpnnnnnnnpb", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_ListBox_ListBoxImplementation = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

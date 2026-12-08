@@ -4,84 +4,84 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13681 = &deflateResetKeep; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13682 = &deflateSetHeader; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13683 = &deflatePending; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13684 = &deflatePrime; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13685 = &deflateTune; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13686 = &deflateBound; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13687 = &putShortMSB; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13688 = &flush_pending; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13689 = &deflateEnd; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13690 = &deflateCopy; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13691 = &read_buf; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13692 = &lm_init; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13693 = &longest_match; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13694 = &fill_window; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13695 = &deflate_stored; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13696 = &deflate_fast; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13697 = &deflate_slow; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13698 = &deflate_rle; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13699 = &deflate_huff; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13700 = &deflateSetDictionary; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13701 = &deflateReset; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13702 = &deflate; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13703 = &deflateInit2_; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13704 = &deflateParams; }
-namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13705 = &deflateInit_; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13677 = &deflateResetKeep; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13678 = &deflateSetHeader; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13679 = &deflatePending; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13680 = &deflatePrime; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13681 = &deflateTune; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13682 = &deflateBound; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13683 = &putShortMSB; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13684 = &flush_pending; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13685 = &deflateEnd; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13686 = &deflateCopy; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13687 = &read_buf; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13688 = &lm_init; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13689 = &longest_match; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13690 = &fill_window; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13691 = &deflate_stored; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13692 = &deflate_fast; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13693 = &deflate_slow; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13694 = &deflate_rle; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13695 = &deflate_huff; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13696 = &deflateSetDictionary; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13697 = &deflateReset; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13698 = &deflate; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13699 = &deflateInit2_; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13700 = &deflateParams; }
+namespace Storm::_3rdparty::zlib::deflate { constexpr auto d2lua_ov_13701 = &deflateInit_; }
 
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateResetKeep", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13681, "np");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateSetHeader", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13682, "npp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflatePending", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13683, "nppp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflatePrime", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13684, "npnn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateTune", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13685, "npnnnn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateBound", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13686, "npn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.putShortMSB", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13687, "vpn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.flush_pending", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13688, "vp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateEnd", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13689, "np");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateCopy", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13690, "npp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.read_buf", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13691, "nppn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.lm_init", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13692, "vp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.longest_match", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13693, "nnp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.fill_window", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13694, "vp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflate_stored", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13695, "npn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflate_fast", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13696, "npn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflate_slow", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13697, "npn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflate_rle", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13698, "nnp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflate_huff", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13699, "nnp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateSetDictionary", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13700, "nppn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateReset", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13701, "np");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflate", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13702, "npn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateInit2_", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13703, "npnnnnnpn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateParams", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13704, "npnn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateInit_", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13705, "npnpn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateResetKeep", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13677, "np");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateSetHeader", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13678, "npp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflatePending", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13679, "nppp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflatePrime", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13680, "npnn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateTune", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13681, "npnnnn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateBound", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13682, "npn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.putShortMSB", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13683, "vpn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.flush_pending", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13684, "vp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateEnd", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13685, "np");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateCopy", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13686, "npp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.read_buf", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13687, "nppn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.lm_init", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13688, "vp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.longest_match", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13689, "nnp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.fill_window", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13690, "vp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflate_stored", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13691, "npn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflate_fast", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13692, "npn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflate_slow", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13693, "npn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflate_rle", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13694, "nnp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflate_huff", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13695, "nnp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateSetDictionary", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13696, "nppn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateReset", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13697, "np");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflate", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13698, "npn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateInit2_", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13699, "npnnnnnpn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateParams", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13700, "npnn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.deflate.deflateInit_", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13701, "npnpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13681, "Storm._3rdparty.zlib.deflate.deflateResetKeep", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13681, 6, "np", "z_stream"),
-    D2LUA_OV(13682, "Storm._3rdparty.zlib.deflate.deflateSetHeader", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13682, 6, "npp", "z_stream|gz_header"),
-    D2LUA_OV(13683, "Storm._3rdparty.zlib.deflate.deflatePending", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13683, 6, "nppp", "z_stream|uint32_t|int"),
-    D2LUA_OV(13684, "Storm._3rdparty.zlib.deflate.deflatePrime", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13684, 6, "npnn", "z_stream"),
-    D2LUA_OV(13685, "Storm._3rdparty.zlib.deflate.deflateTune", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13685, 6, "npnnnn", "z_stream"),
-    D2LUA_OV(13686, "Storm._3rdparty.zlib.deflate.deflateBound", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13686, 6, "npn", "z_stream"),
-    D2LUA_OV(13687, "Storm._3rdparty.zlib.deflate.putShortMSB", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13687, 6, "vpn", "deflate_state"),
-    D2LUA_OV(13688, "Storm._3rdparty.zlib.deflate.flush_pending", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13688, 6, "vp", "z_stream"),
-    D2LUA_OV(13689, "Storm._3rdparty.zlib.deflate.deflateEnd", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13689, 6, "np", "z_stream"),
-    D2LUA_OV(13690, "Storm._3rdparty.zlib.deflate.deflateCopy", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13690, 6, "npp", "z_stream|z_stream"),
-    D2LUA_OV(13691, "Storm._3rdparty.zlib.deflate.read_buf", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13691, 6, "nppn", "z_stream|uint8_t"),
-    D2LUA_OV(13692, "Storm._3rdparty.zlib.deflate.lm_init", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13692, 6, "vp", "deflate_state"),
-    D2LUA_OV(13693, "Storm._3rdparty.zlib.deflate.longest_match", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13693, 6, "nnp", "deflate_state"),
-    D2LUA_OV(13694, "Storm._3rdparty.zlib.deflate.fill_window", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13694, 6, "vp", "deflate_state"),
-    D2LUA_OV(13695, "Storm._3rdparty.zlib.deflate.deflate_stored", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13695, 6, "npn", "deflate_state"),
-    D2LUA_OV(13696, "Storm._3rdparty.zlib.deflate.deflate_fast", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13696, 6, "npn", "deflate_state"),
-    D2LUA_OV(13697, "Storm._3rdparty.zlib.deflate.deflate_slow", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13697, 6, "npn", "deflate_state"),
-    D2LUA_OV(13698, "Storm._3rdparty.zlib.deflate.deflate_rle", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13698, 6, "nnp", "deflate_state"),
-    D2LUA_OV(13699, "Storm._3rdparty.zlib.deflate.deflate_huff", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13699, 6, "nnp", "deflate_state"),
-    D2LUA_OV(13700, "Storm._3rdparty.zlib.deflate.deflateSetDictionary", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13700, 6, "nppn", "z_stream|uint8_t"),
-    D2LUA_OV(13701, "Storm._3rdparty.zlib.deflate.deflateReset", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13701, 6, "np", "z_stream"),
-    D2LUA_OV(13702, "Storm._3rdparty.zlib.deflate.deflate", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13702, 6, "npn", "z_stream"),
-    D2LUA_OV(13703, "Storm._3rdparty.zlib.deflate.deflateInit2_", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13703, 6, "npnnnnnpn", "z_stream|char"),
-    D2LUA_OV(13704, "Storm._3rdparty.zlib.deflate.deflateParams", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13704, 6, "npnn", "z_stream"),
-    D2LUA_OV(13705, "Storm._3rdparty.zlib.deflate.deflateInit_", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13705, 6, "npnpn", "z_stream|char"),
+    D2LUA_OV(13677, "Storm._3rdparty.zlib.deflate.deflateResetKeep", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13677, 6, "np", "z_stream"),
+    D2LUA_OV(13678, "Storm._3rdparty.zlib.deflate.deflateSetHeader", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13678, 6, "npp", "z_stream|gz_header"),
+    D2LUA_OV(13679, "Storm._3rdparty.zlib.deflate.deflatePending", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13679, 6, "nppp", "z_stream|uint32_t|int"),
+    D2LUA_OV(13680, "Storm._3rdparty.zlib.deflate.deflatePrime", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13680, 6, "npnn", "z_stream"),
+    D2LUA_OV(13681, "Storm._3rdparty.zlib.deflate.deflateTune", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13681, 6, "npnnnn", "z_stream"),
+    D2LUA_OV(13682, "Storm._3rdparty.zlib.deflate.deflateBound", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13682, 6, "npn", "z_stream"),
+    D2LUA_OV(13683, "Storm._3rdparty.zlib.deflate.putShortMSB", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13683, 6, "vpn", "deflate_state"),
+    D2LUA_OV(13684, "Storm._3rdparty.zlib.deflate.flush_pending", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13684, 6, "vp", "z_stream"),
+    D2LUA_OV(13685, "Storm._3rdparty.zlib.deflate.deflateEnd", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13685, 6, "np", "z_stream"),
+    D2LUA_OV(13686, "Storm._3rdparty.zlib.deflate.deflateCopy", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13686, 6, "npp", "z_stream|z_stream"),
+    D2LUA_OV(13687, "Storm._3rdparty.zlib.deflate.read_buf", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13687, 6, "nppn", "z_stream|uint8_t"),
+    D2LUA_OV(13688, "Storm._3rdparty.zlib.deflate.lm_init", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13688, 6, "vp", "deflate_state"),
+    D2LUA_OV(13689, "Storm._3rdparty.zlib.deflate.longest_match", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13689, 6, "nnp", "deflate_state"),
+    D2LUA_OV(13690, "Storm._3rdparty.zlib.deflate.fill_window", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13690, 6, "vp", "deflate_state"),
+    D2LUA_OV(13691, "Storm._3rdparty.zlib.deflate.deflate_stored", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13691, 6, "npn", "deflate_state"),
+    D2LUA_OV(13692, "Storm._3rdparty.zlib.deflate.deflate_fast", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13692, 6, "npn", "deflate_state"),
+    D2LUA_OV(13693, "Storm._3rdparty.zlib.deflate.deflate_slow", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13693, 6, "npn", "deflate_state"),
+    D2LUA_OV(13694, "Storm._3rdparty.zlib.deflate.deflate_rle", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13694, 6, "nnp", "deflate_state"),
+    D2LUA_OV(13695, "Storm._3rdparty.zlib.deflate.deflate_huff", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13695, 6, "nnp", "deflate_state"),
+    D2LUA_OV(13696, "Storm._3rdparty.zlib.deflate.deflateSetDictionary", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13696, 6, "nppn", "z_stream|uint8_t"),
+    D2LUA_OV(13697, "Storm._3rdparty.zlib.deflate.deflateReset", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13697, 6, "np", "z_stream"),
+    D2LUA_OV(13698, "Storm._3rdparty.zlib.deflate.deflate", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13698, 6, "npn", "z_stream"),
+    D2LUA_OV(13699, "Storm._3rdparty.zlib.deflate.deflateInit2_", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13699, 6, "npnnnnnpn", "z_stream|char"),
+    D2LUA_OV(13700, "Storm._3rdparty.zlib.deflate.deflateParams", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13700, 6, "npnn", "z_stream"),
+    D2LUA_OV(13701, "Storm._3rdparty.zlib.deflate.deflateInit_", ::Storm::_3rdparty::zlib::deflate::d2lua_ov_13701, 6, "npnpn", "z_stream|char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_3rdparty_zlib_deflate = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

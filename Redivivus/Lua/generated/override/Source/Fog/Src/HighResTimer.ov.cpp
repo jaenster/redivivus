@@ -5,20 +5,20 @@
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
 #if D2_OS_MAC
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13437 = &InitHighResTimer; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13433 = &InitHighResTimer; }
 #endif
-namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13438 = &LOGMGR_GetHighResolutionTime; }
+namespace Fog::Src::LogManager { constexpr auto d2lua_ov_13434 = &LOGMGR_GetHighResolutionTime; }
 
 #if D2_OS_MAC
-D2LUA_OV_CHECK("Fog.Src.LogManager.InitHighResTimer", ::Fog::Src::LogManager::d2lua_ov_13437, "v");
+D2LUA_OV_CHECK("Fog.Src.LogManager.InitHighResTimer", ::Fog::Src::LogManager::d2lua_ov_13433, "v");
 #endif
-D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMGR_GetHighResolutionTime", ::Fog::Src::LogManager::d2lua_ov_13438, "n");
+D2LUA_OV_CHECK("Fog.Src.LogManager.LOGMGR_GetHighResolutionTime", ::Fog::Src::LogManager::d2lua_ov_13434, "n");
 
 static const D2LuaOvEntry s_aEntries[] = {
 #if D2_OS_MAC
-    D2LUA_OV(13437, "Fog.Src.LogManager.InitHighResTimer", ::Fog::Src::LogManager::d2lua_ov_13437, 6, "v", ""),
+    D2LUA_OV(13433, "Fog.Src.LogManager.InitHighResTimer", ::Fog::Src::LogManager::d2lua_ov_13433, 6, "v", ""),
 #endif
-    D2LUA_OV(13438, "Fog.Src.LogManager.LOGMGR_GetHighResolutionTime", ::Fog::Src::LogManager::d2lua_ov_13438, 6, "n", ""),
+    D2LUA_OV(13434, "Fog.Src.LogManager.LOGMGR_GetHighResolutionTime", ::Fog::Src::LogManager::d2lua_ov_13434, 6, "n", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Src_HighResTimer = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

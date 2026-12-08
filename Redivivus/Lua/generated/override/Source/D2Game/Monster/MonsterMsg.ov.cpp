@@ -4,15 +4,15 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Monster::MonsterMsg { constexpr auto d2lua_ov_8864 = &SendCastSkillMsg; }
-namespace D2Game::Monster::MonsterMsg { constexpr auto d2lua_ov_8865 = &MONSTER_SendUpdateToClient; }
+namespace D2Game::Monster::MonsterMsg { constexpr auto d2lua_ov_8860 = &SendCastSkillMsg; }
+namespace D2Game::Monster::MonsterMsg { constexpr auto d2lua_ov_8861 = &MONSTER_SendUpdateToClient; }
 
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMsg.SendCastSkillMsg", ::D2Game::Monster::MonsterMsg::d2lua_ov_8864, "vpww");
-D2LUA_OV_CHECK("D2Game.Monster.MonsterMsg.MONSTER_SendUpdateToClient", ::D2Game::Monster::MonsterMsg::d2lua_ov_8865, "vpwp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMsg.SendCastSkillMsg", ::D2Game::Monster::MonsterMsg::d2lua_ov_8860, "vpww");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterMsg.MONSTER_SendUpdateToClient", ::D2Game::Monster::MonsterMsg::d2lua_ov_8861, "vpwp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8864, "D2Game.Monster.MonsterMsg.SendCastSkillMsg", ::D2Game::Monster::MonsterMsg::d2lua_ov_8864, 2, "vpww", "D2ClientStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8865, "D2Game.Monster.MonsterMsg.MONSTER_SendUpdateToClient", ::D2Game::Monster::MonsterMsg::d2lua_ov_8865, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(8860, "D2Game.Monster.MonsterMsg.SendCastSkillMsg", ::D2Game::Monster::MonsterMsg::d2lua_ov_8860, 2, "vpww", "D2ClientStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8861, "D2Game.Monster.MonsterMsg.MONSTER_SendUpdateToClient", ::D2Game::Monster::MonsterMsg::d2lua_ov_8861, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Monster_MonsterMsg = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

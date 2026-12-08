@@ -7600,7 +7600,6 @@ export interface NS_D2Common_TSExplicitList_MappingEntryNode_572662307<T extends
     readonly "Next": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">, pNode: P<T, "MappingEntryNode"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
     readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">, pNode: P<T, "MappingEntryNode"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
     readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">, dwFlags: number) => P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined>;
-    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">) => void>;
     readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">, pNode: P<T, "MappingEntryNode"> | undefined) => void>;
     readonly "Unreferenced_0060f360": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">) => void>;
 }
@@ -7613,12 +7612,10 @@ export interface NS_D2Common_TSExplicitList_StringEntryNode_572662307<T extends 
     readonly "Next": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
     readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
     readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">, dwFlags: number) => P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined>;
-    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">) => void>;
     readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">, pNode: P<T, "StringEntryNode"> | undefined) => void>;
     readonly "Unreferenced_0060f020": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">) => void>;
 }
 export interface NS_D2Common_TSGrowableArray_TSExplicitList_MappingEntryNode_572662307<T extends Tier> {
-    readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307">, nCount: number) => number>;
     readonly "Clear": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307">) => void>;
     readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307">) => void>;
     readonly "OperatorIndex": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307">, nIndex: number) => P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined>;
@@ -7629,7 +7626,6 @@ export interface NS_D2Common_TSGrowableArray_TSExplicitList_MappingEntryNode_572
     readonly "SetCount": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307">, nCount: number) => void>;
 }
 export interface NS_D2Common_TSGrowableArray_TSExplicitList_StringEntryNode_572662307<T extends Tier> {
-    readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307">, nCount: number) => number>;
     readonly "Clear": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307">) => void>;
     readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307">) => void>;
     readonly "OperatorIndex": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307">, nIndex: number) => P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined>;

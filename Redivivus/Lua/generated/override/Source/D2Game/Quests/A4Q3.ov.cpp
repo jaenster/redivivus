@@ -4,72 +4,72 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10244 = &Q28_PlayerNotifyCompletedForge; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10245 = &Objects_InitFn48_HellForge; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10246 = &Q28_Callback04_ItemPickedUp; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10247 = &Q28_PlayerCompleteForgeInAct4; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10248 = &Q28_PartyMember_SetCannotComplete; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10249 = &OBJOP_A4Q3_HellforgeSmash; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10250 = &Q28_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10251 = &Q28_SequenceFilter; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10252 = &Q28_PlayerUpdateForgeState; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10253 = &Q28_Callback10_PlayerLeavesGame; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10254 = &Q28_Callback03_ChangedLevel; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10255 = &Q28_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10256 = &Q28_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10257 = &Q28_Callback02_NpcDeactivate; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10258 = &Q28_DecrementHellforgeWeaponCount; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10259 = &Q28_Callback_14_CheckIfGotHammer; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10260 = &Q28_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10261 = &Q28_Callback08_MonsterKilled; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10262 = &Q28_InitData; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10263 = &Q28_TimerCallback_DropForgeRunes; }
-namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10264 = &Q28_EmptyCallback; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10240 = &Q28_PlayerNotifyCompletedForge; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10241 = &Objects_InitFn48_HellForge; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10242 = &Q28_Callback04_ItemPickedUp; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10243 = &Q28_PlayerCompleteForgeInAct4; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10244 = &Q28_PartyMember_SetCannotComplete; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10245 = &OBJOP_A4Q3_HellforgeSmash; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10246 = &Q28_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10247 = &Q28_SequenceFilter; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10248 = &Q28_PlayerUpdateForgeState; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10249 = &Q28_Callback10_PlayerLeavesGame; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10250 = &Q28_Callback03_ChangedLevel; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10251 = &Q28_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10252 = &Q28_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10253 = &Q28_Callback02_NpcDeactivate; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10254 = &Q28_DecrementHellforgeWeaponCount; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10255 = &Q28_Callback_14_CheckIfGotHammer; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10256 = &Q28_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10257 = &Q28_Callback08_MonsterKilled; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10258 = &Q28_InitData; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10259 = &Q28_TimerCallback_DropForgeRunes; }
+namespace D2Game::Quests::QUESTS::A4Q3 { constexpr auto d2lua_ov_10260 = &Q28_EmptyCallback; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_PlayerNotifyCompletedForge", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10244, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Objects_InitFn48_HellForge", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10245, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10246, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_PlayerCompleteForgeInAct4", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10247, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_PartyMember_SetCannotComplete", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10248, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.OBJOP_A4Q3_HellforgeSmash", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10249, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_ActiveFilter", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10250, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_SequenceFilter", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10251, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_PlayerUpdateForgeState", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10252, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10253, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10254, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10255, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10256, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10257, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_DecrementHellforgeWeaponCount", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10258, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback_14_CheckIfGotHammer", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10259, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10260, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10261, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_InitData", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10262, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_TimerCallback_DropForgeRunes", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10263, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_EmptyCallback", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10264, "vpn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_PlayerNotifyCompletedForge", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10240, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Objects_InitFn48_HellForge", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10241, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10242, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_PlayerCompleteForgeInAct4", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10243, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_PartyMember_SetCannotComplete", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10244, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.OBJOP_A4Q3_HellforgeSmash", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10245, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_ActiveFilter", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10246, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_SequenceFilter", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10247, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_PlayerUpdateForgeState", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10248, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10249, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10250, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10251, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10252, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10253, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_DecrementHellforgeWeaponCount", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10254, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback_14_CheckIfGotHammer", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10255, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10256, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10257, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_InitData", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10258, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_TimerCallback_DropForgeRunes", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10259, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q3.Q28_EmptyCallback", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10260, "vpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10244, "D2Game.Quests.QUESTS.A4Q3.Q28_PlayerNotifyCompletedForge", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10244, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10245, "D2Game.Quests.QUESTS.A4Q3.Objects_InitFn48_HellForge", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10245, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10246, "D2Game.Quests.QUESTS.A4Q3.Q28_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10246, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10247, "D2Game.Quests.QUESTS.A4Q3.Q28_PlayerCompleteForgeInAct4", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10247, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10248, "D2Game.Quests.QUESTS.A4Q3.Q28_PartyMember_SetCannotComplete", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10248, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10249, "D2Game.Quests.QUESTS.A4Q3.OBJOP_A4Q3_HellforgeSmash", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10249, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(10250, "D2Game.Quests.QUESTS.A4Q3.Q28_ActiveFilter", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10250, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(10251, "D2Game.Quests.QUESTS.A4Q3.Q28_SequenceFilter", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10251, 2, "bp", "D2QuestDataStrc"),
-    D2LUA_OV(10252, "D2Game.Quests.QUESTS.A4Q3.Q28_PlayerUpdateForgeState", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10252, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10253, "D2Game.Quests.QUESTS.A4Q3.Q28_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10253, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10254, "D2Game.Quests.QUESTS.A4Q3.Q28_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10254, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10255, "D2Game.Quests.QUESTS.A4Q3.Q28_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10255, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10256, "D2Game.Quests.QUESTS.A4Q3.Q28_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10256, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10257, "D2Game.Quests.QUESTS.A4Q3.Q28_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10257, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10258, "D2Game.Quests.QUESTS.A4Q3.Q28_DecrementHellforgeWeaponCount", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10258, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10259, "D2Game.Quests.QUESTS.A4Q3.Q28_Callback_14_CheckIfGotHammer", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10259, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10260, "D2Game.Quests.QUESTS.A4Q3.Q28_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10260, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10261, "D2Game.Quests.QUESTS.A4Q3.Q28_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10261, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10262, "D2Game.Quests.QUESTS.A4Q3.Q28_InitData", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10262, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(10263, "D2Game.Quests.QUESTS.A4Q3.Q28_TimerCallback_DropForgeRunes", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10263, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
-    D2LUA_OV(10264, "D2Game.Quests.QUESTS.A4Q3.Q28_EmptyCallback", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10264, 2, "vpn", "SGAMEDATA"),
+    D2LUA_OV(10240, "D2Game.Quests.QUESTS.A4Q3.Q28_PlayerNotifyCompletedForge", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10240, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10241, "D2Game.Quests.QUESTS.A4Q3.Objects_InitFn48_HellForge", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10241, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10242, "D2Game.Quests.QUESTS.A4Q3.Q28_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10242, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10243, "D2Game.Quests.QUESTS.A4Q3.Q28_PlayerCompleteForgeInAct4", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10243, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10244, "D2Game.Quests.QUESTS.A4Q3.Q28_PartyMember_SetCannotComplete", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10244, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10245, "D2Game.Quests.QUESTS.A4Q3.OBJOP_A4Q3_HellforgeSmash", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10245, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(10246, "D2Game.Quests.QUESTS.A4Q3.Q28_ActiveFilter", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10246, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(10247, "D2Game.Quests.QUESTS.A4Q3.Q28_SequenceFilter", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10247, 2, "bp", "D2QuestDataStrc"),
+    D2LUA_OV(10248, "D2Game.Quests.QUESTS.A4Q3.Q28_PlayerUpdateForgeState", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10248, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10249, "D2Game.Quests.QUESTS.A4Q3.Q28_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10249, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10250, "D2Game.Quests.QUESTS.A4Q3.Q28_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10250, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10251, "D2Game.Quests.QUESTS.A4Q3.Q28_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10251, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10252, "D2Game.Quests.QUESTS.A4Q3.Q28_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10252, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10253, "D2Game.Quests.QUESTS.A4Q3.Q28_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10253, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10254, "D2Game.Quests.QUESTS.A4Q3.Q28_DecrementHellforgeWeaponCount", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10254, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10255, "D2Game.Quests.QUESTS.A4Q3.Q28_Callback_14_CheckIfGotHammer", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10255, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10256, "D2Game.Quests.QUESTS.A4Q3.Q28_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10256, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10257, "D2Game.Quests.QUESTS.A4Q3.Q28_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10257, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10258, "D2Game.Quests.QUESTS.A4Q3.Q28_InitData", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10258, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(10259, "D2Game.Quests.QUESTS.A4Q3.Q28_TimerCallback_DropForgeRunes", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10259, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
+    D2LUA_OV(10260, "D2Game.Quests.QUESTS.A4Q3.Q28_EmptyCallback", ::D2Game::Quests::QUESTS::A4Q3::d2lua_ov_10260, 2, "vpn", "SGAMEDATA"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A4Q3 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
