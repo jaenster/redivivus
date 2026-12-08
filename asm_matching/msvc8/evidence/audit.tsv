@@ -12659,7 +12659,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0062fdf0	0062fe5f	D2Common::ITEMS::Items::ITEMS_GetRequiredBodyType	Source/D2Common/Items/Items	sourcemap	42	42	0	1.000	MATCH	1 refs unverified	111	0
 0062fe60	0062ff65	D2Common::ITEMS::Items::ITEMS_CalculateRepairAllCost	Source/D2Common/Items/Items	sourcemap	104	104	0	1.000	MATCH		257	0
 0062ff70	0062ffeb	D2Common::ITEMS::Items::ITEM_IsActiveCharm	Source/D2Common/Items/Items	sourcemap	53	53	0	1.000	MATCH		123	0
-0062fff0	006312b0	D2Common::ITEMS::Items::SerializeComplexItem	Source/D2Common/Items/Items	sourcemap	1694	1621	0	0.554	OUR-73	19 table entries differ	2917	636
+0062fff0	006312b0	D2Common::ITEMS::Items::SerializeComplexItem	Source/D2Common/Items/Items	sourcemap	1694	1621	0	0.554	OUR-73	19 table entries differ	2917	639
 006312b0	006313db	D2Common::ITEMS::Items::SerializeItemToBitBuffer	Source/D2Common/Items/Items	sourcemap	110	110	0	0.991	MATCH	1 refs unverified	299	0
 006313e0	0063142b	D2Common::ITEMS::Items::SerializeItem	Source/D2Common/Items/Items	sourcemap	31	31	0	1.000	MATCH		75	0
 00631430	0063148f	D2Common::ITEMTBLS_CalcExpr_ParseTokenType	Source/D2Common/D2CommonRoot	sourcemap	38	38	0	1.000	MATCH		95	0
@@ -13948,7 +13948,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0066f690	0066f98b	D2Common::Drlg::Outdoors::DRLGOUTDOOR_PlaceRandomBorderSubTiles	Source/D2Common/Drlg/Outdoors	sourcemap	244	244	0	1.000	MATCH		760	0
 0066f990	0066fa0d	D2Common::Drlg::TileSub::DRLGOUTDOOR_ApplySubstitutionGroup	Source/D2Common/Drlg/TileSub	sourcemap	50	50	0	1.000	MATCH		125	0
 0066fa10	0066faca	D2Common::Drlg::DRLGOUTDOOR_CopyPresetUnitsFromSubTxt	Source/D2Common/Drlg/RoomTile	sourcemap	79	79	0	1.000	MATCH		186	0
-0066fad0	0066fcee	D2Common::Drlg::DRLGOUTDOOR_ApplyLvlSubTileData	Source/D2Common/Drlg/RoomTile	sourcemap	190	190	4	0.995	INSN_MATCH		539	0
+0066fad0	0066fcee	D2Common::Drlg::DRLGOUTDOOR_ApplyLvlSubTileData	Source/D2Common/Drlg/RoomTile	sourcemap	190	190	0	1.000	MATCH		542	0
 0066fcf0	0066fdf6	D2Common::Drlg::Outdoors::DRLGOUTDOOR_CheckSubTileOverlap	Source/D2Common/Drlg/Outdoors	sourcemap	97	97	0	1.000	MATCH		262	0
 0066fe00	0066ff43	D2Common::Drlg::DRLGOUTDOOR_MatchSubTileTypes	Source/D2Common/Drlg/RoomTile	sourcemap	109	109	0	1.000	MATCH		315	0
 0066ff50	0067016d	D2Common::Drlg::CheckAll	Source/D2Common/Drlg/RoomTile	sourcemap	193	193	0	1.000	MATCH		541	0
