@@ -1317,6 +1317,8 @@ void __fastcall MISSILE_SpawnAreaOfEffect(D2UnitStrc * pUnit, int32_t * pMissile
       return;
     }
 
+    int i = 0;
+    int j = 0;
     D2SeedStrc* pSeed = &pUnit->sSeed;
     if (!pSeed) {
       return;
@@ -1336,8 +1338,8 @@ void __fastcall MISSILE_SpawnAreaOfEffect(D2UnitStrc * pUnit, int32_t * pMissile
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     const int nRadiusSq = nRadius * nRadius;
-    for (int i = -nRadius; i <= nRadius; ++i) {
-      for (int j = -nRadius; j <= nRadius; ++j) {
+    for (i = -nRadius; i <= nRadius; ++i) {
+      for (j = -nRadius; j <= nRadius; ++j) {
         if (!MISSILE_CheckLineOfSight(i, D2Common::Units::UNITS_GetRoom(pUnit), nRadiusSq, nX + i, nY + j, j)) {
           continue;
         }
