@@ -262,12 +262,7 @@ template<> void TSExplicitList<CELLIST, -572662307>::UnlinkNode(::CELLIST * pNod
     pSlot->m_next = 0;
 }
 
-template<> void TSExplicitList<CELLIST, -572662307>::SetLinkOffset(int32_t nLinkOffset) {
-    this->m_linkoffset = nLinkOffset;
-    TSLink<::CELLIST>* pLink = &this->m_terminator;
-    pLink->m_prevlink = pLink;
-    this->m_terminator.m_next = ~(uintptr_t)pLink;
-}
+template void TSExplicitList<CELLIST, -572662307>::SetLinkOffset(int32_t nLinkOffset);
 
 template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::Next(::CELLIST * pNode) {
     TSLink<::CELLIST>* pLink = pNode ? (TSLink<::CELLIST>*)((char*)pNode + this->m_linkoffset) : &this->m_terminator;
@@ -283,16 +278,7 @@ void __fastcall SetLinkOffset_Unreferenced(TSExplicitList<::CELLIST, -572662307>
     pThis->m_terminator.m_next = ~(uintptr_t)pLink;
 }
 
-template<> TSExplicitList<::CELLIST, -572662307>* TSExplicitList<CELLIST, -572662307>::CopyConstructor(TSExplicitList<::CELLIST, -572662307>* pSource) {
-    TSLink<::CELLIST>* pLink = &this->m_terminator;
-    pLink->m_prevlink = 0;
-    pLink->m_next = 0;
-    int nSrcVal = pSource->m_linkoffset;
-    pLink->m_prevlink = pLink;
-    this->m_linkoffset = nSrcVal;
-    this->m_terminator.m_next = ~(uintptr_t)pLink;
-    return this;
-}
+template TSExplicitList<::CELLIST, -572662307>* TSExplicitList<CELLIST, -572662307>::CopyConstructor(TSExplicitList<::CELLIST, -572662307>* pSource);
 
 template<> void TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::SyncLeaveLock(int32_t nLockedHandle) {
     if (!nLockedHandle) {
@@ -446,17 +432,7 @@ template<> __declspec(noinline) inline void TSExplicitList<TSHashObjectChunk<CEL
     }
 }
 
-template<> void TSExplicitList<CELLIST, -572662307>::ChangeLinkOffset(int32_t nLinkOffset) {
-    if (nLinkOffset == this->m_linkoffset) {
-      return;
-    }
-
-    this->UnlinkAll();
-    TSLink<::CELLIST>* pTVar1 = &this->m_terminator;
-    pTVar1->m_prevlink = pTVar1;
-    this->m_linkoffset = nLinkOffset;
-    this->m_terminator.m_next = ~(uintptr_t)pTVar1;
-}
+template void TSExplicitList<CELLIST, -572662307>::ChangeLinkOffset(int32_t nLinkOffset);
 
 // The list constructor: an empty list with link offset 0.
 // 00602710 is an out-of-line COMDAT copy with no callers.
@@ -550,21 +526,7 @@ void __fastcall Destructor_Unreferenced(TSExplicitList<::CELLIST, -572662307>* p
     pTVar1->m_next = 0;
 }
 
-template<> void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Destructor() {
-    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>** pBackLink;
-    this->UnlinkAll();
-    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pTVar1 = &this->m_terminator;
-    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* nNext = pTVar1->m_prevlink;
-    if (!nNext) {
-      return;
-    }
-
-    pBackLink = (TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>**)D2_StormNextLink(pTVar1, -1);
-    *pBackLink = nNext;
-    pTVar1->m_prevlink->m_next = pTVar1->m_next;
-    pTVar1->m_prevlink = 0;
-    pTVar1->m_next = 0;
-}
+template void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Destructor();
 
 // The list constructor: an empty list with link offset -572662307.
 // 00602910 is an out-of-line COMDAT copy with no callers.
@@ -578,15 +540,7 @@ StormLinkedListStrc * __fastcall Unreferenced_00602910(StormLinkedListStrc * pLi
     return pList;
 }
 
-template<> TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Constructor() {
-    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pTVar1 = &this->m_terminator;
-    this->m_terminator.m_prevlink = 0;
-    pTVar1->m_next = 0;
-    pTVar1->m_prevlink = pTVar1;
-    this->m_linkoffset = offsetof(CELLISTCHUNK, m_link);
-    this->m_terminator.m_next = ~(uintptr_t)pTVar1;
-    return this;
-}
+template TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Constructor();
 
 template<> void TSExplicitList<CELLIST, -572662307>::Unreferenced_00602950() {
     if (!this) {
@@ -629,40 +583,15 @@ template<> __declspec(noinline) inline void TSExplicitList<TSHashObjectChunk<CEL
 
 template<> __declspec(noinline) inline TSHashTable<::CELLIST, HASHKEY_NONE>* TSHashTable<CELLIST, HASHKEY_NONE>::Constructor() {
     this->pVtable = (TSHashTable<::CELLIST, HASHKEY_NONE>::Vtable*)(void*)TSHashTable<::CELLIST, HASHKEY_NONE>::vftable;
-    TSExplicitList<::CELLIST, -572662307>* pBucketSlot = &this->tFullList;
-    this->tFullList.m_terminator.m_next = 0;
-    TSLink<::CELLIST>* pvSentinel = &this->tFullList.m_terminator;
-    pvSentinel->m_prevlink = pvSentinel;
-    pBucketSlot->m_linkoffset = -0x22222223;
-    this->tFullList.m_terminator.m_next = ~(uintptr_t)pvSentinel;
-    this->tSlotListArray.m_alloc = 0;
-    this->tSlotListArray.m_count = 0;
-    this->tSlotListArray.m_data = 0;
-    this->tSlotListArray.m_chunk = 0;
+    this->tFullList.Constructor();
+    this->tSlotListArray.Constructor();
     this->nFullnessIndicator = 0;
-    if (pBucketSlot->m_linkoffset != offsetof(::CELLIST, m_linktofull)) {
-      pBucketSlot->UnlinkAll();
-      pvSentinel = &this->tFullList.m_terminator;
-      pvSentinel->m_prevlink = pvSentinel;
-      pBucketSlot->m_linkoffset = offsetof(::CELLIST, m_linktofull);
-      this->tFullList.m_terminator.m_next = ~(uintptr_t)pvSentinel;
-    }
-
+    this->tFullList.ChangeLinkOffset(offsetof(::CELLIST, m_linktofull));
     this->nSlotMask = 3;
     this->tSlotListArray.SetCount(4);
-    uint32_t nBucketIdx = 0;
-    do {
-      pBucketSlot = &this->tSlotListArray.m_data[nBucketIdx];
-      if (pBucketSlot->m_linkoffset != offsetof(::CELLIST, m_linktoslot)) {
-        pBucketSlot->UnlinkAll();
-        pvSentinel = &pBucketSlot->m_terminator;
-        pvSentinel->m_prevlink = pvSentinel;
-        pBucketSlot->m_linkoffset = offsetof(::CELLIST, m_linktoslot);
-        pBucketSlot->m_terminator.m_next = ~(uintptr_t)pvSentinel;
-      }
-
-      nBucketIdx++;
-    } while (nBucketIdx <= this->nSlotMask);
+    for (uint32_t nSlot = 0; nSlot <= this->nSlotMask; nSlot++) {
+      this->tSlotListArray.m_data[nSlot].ChangeLinkOffset(offsetof(::CELLIST, m_linktoslot));
+    }
 
     return this;
 }
@@ -795,26 +724,10 @@ template<> void TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDestroy() {
 template<> TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Constructor() {
     this->TSHashTable<::CELLIST, HASHKEY_NONE>::Constructor();
     this->pVtable = (TSHashTable<::CELLIST, HASHKEY_NONE>::Vtable*)(void*)TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>::vftable;
-    TSExplicitList<::CELLIST, -572662307>* this_00 = &this->tReuseList;
-    this->tReuseList.m_terminator.m_next = 0;
-    TSLink<::CELLIST>* pTVar1 = &this->tReuseList.m_terminator;
-    pTVar1->m_prevlink = pTVar1;
-    this->tReuseList.m_terminator.m_next = ~(uintptr_t)pTVar1;
-    this_00->m_linkoffset = -0x22222223;
-    this->tChunkList.m_terminator.m_next = 0;
-    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pTVar2 = &this->tChunkList.m_terminator;
-    pTVar2->m_prevlink = pTVar2;
-    this->tChunkList.m_linkoffset = offsetof(CELLISTCHUNK, m_link);
-    this->tChunkList.m_terminator.m_next = ~(uintptr_t)pTVar2;
+    this->tReuseList.Constructor();
+    this->tChunkList.Constructor();
     this->nChunkSize = 0x10;
-    if (this_00->m_linkoffset != offsetof(::CELLIST, m_linktoslot)) {
-      this_00->UnlinkAll();
-      pTVar1 = &this->tReuseList.m_terminator;
-      pTVar1->m_prevlink = pTVar1;
-      this_00->m_linkoffset = offsetof(::CELLIST, m_linktoslot);
-      this->tReuseList.m_terminator.m_next = ~(uintptr_t)pTVar1;
-    }
-
+    this->tReuseList.ChangeLinkOffset(offsetof(::CELLIST, m_linktoslot));
     return this;
 }
 
@@ -879,16 +792,7 @@ StormLinkedListStrc * __fastcall Unreferenced_00603550(StormLinkedListStrc * pLi
 }
 
 // Init pool node: copy nHeadEntry from src, zero both list links
-template<> TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::CopyConstructor(TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* pSource) {
-    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pTVar1 = &this->m_terminator;
-    pTVar1->m_prevlink = 0;
-    pTVar1->m_next = 0;
-    int pNodeVal = pSource->m_linkoffset;
-    pTVar1->m_prevlink = pTVar1;
-    this->m_linkoffset = pNodeVal;
-    this->m_terminator.m_next = ~(uintptr_t)pTVar1;
-    return this;
-}
+template TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::CopyConstructor(TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* pSource);
 
 template<> void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::LinkNode(TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pNode, uint32_t nLinkType, TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pExisting) {
     TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pTVar1;

@@ -49,12 +49,7 @@ template<> TSLink<::StringEntryNode>* TSExplicitList<StringEntryNode, -572662307
     return &this->m_terminator;
 }
 
-template<> void TSExplicitList<StringEntryNode, -572662307>::SetLinkOffset(int32_t nLinkOffset) {
-    this->m_linkoffset = nLinkOffset;
-    TSLink<::StringEntryNode>* pNextPtr = &this->m_terminator;
-    pNextPtr->m_prevlink = pNextPtr;
-    this->m_terminator.m_next = ~(uintptr_t)pNextPtr;
-}
+template void TSExplicitList<StringEntryNode, -572662307>::SetLinkOffset(int32_t nLinkOffset);
 
 template<> void TSExplicitList<StringEntryNode, -572662307>::LinkNode(::StringEntryNode * pNode, uint32_t nLinkType, ::StringEntryNode * pExisting) {
     TSLink<::StringEntryNode>* pTVar1;
@@ -201,16 +196,7 @@ StormLinkedListStrc * __fastcall Unreferenced_0060e870(StormLinkedListStrc * pLi
     return pList;
 }
 
-template<> TSExplicitList<::StringEntryNode, -572662307>* TSExplicitList<StringEntryNode, -572662307>::CopyConstructor(TSExplicitList<::StringEntryNode, -572662307>* pSource) {
-    TSLink<::StringEntryNode>* pSentinelHead = &this->m_terminator;
-    pSentinelHead->m_prevlink = 0;
-    pSentinelHead->m_next = 0;
-    uint32_t dwCapacity = pSource->m_linkoffset;
-    pSentinelHead->m_prevlink = pSentinelHead;
-    this->m_linkoffset = dwCapacity;
-    this->m_terminator.m_next = ~(uintptr_t)pSentinelHead;
-    return this;
-}
+template TSExplicitList<::StringEntryNode, -572662307>* TSExplicitList<StringEntryNode, -572662307>::CopyConstructor(TSExplicitList<::StringEntryNode, -572662307>* pSource);
 
 // stpl-orphan: a COMDAT copy in TSExplicitList<StringEntryNode, -572662307> that no member owns
 TSExplicitList<::StringEntryNode, -572662307>* __fastcall CopyConstructor_Unreferenced(TSExplicitList<::StringEntryNode, -572662307>* pThis, int, TSExplicitList<::StringEntryNode, -572662307>* pSource) {
@@ -304,14 +290,4 @@ void __fastcall Destructor_Unreferenced(TSExplicitList<::StringEntryNode, -57266
     pTVar1->m_next = 0;
 }
 
-template<> void TSExplicitList<StringEntryNode, -572662307>::ChangeLinkOffset(int32_t nLinkOffset) {
-    if (nLinkOffset == this->m_linkoffset) {
-      return;
-    }
-
-    this->UnlinkAll();
-    TSLink<::StringEntryNode>* pTVar1 = &this->m_terminator;
-    pTVar1->m_prevlink = pTVar1;
-    this->m_linkoffset = nLinkOffset;
-    this->m_terminator.m_next = ~(uintptr_t)pTVar1;
-}
+template void TSExplicitList<StringEntryNode, -572662307>::ChangeLinkOffset(int32_t nLinkOffset);

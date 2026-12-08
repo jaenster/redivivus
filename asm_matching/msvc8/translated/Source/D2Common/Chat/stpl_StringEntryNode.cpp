@@ -42,10 +42,8 @@ template<> TSLink<::StringEntryNode>* TSLink<StringEntryNode>::NextLink(intptr_t
     return pLink->m_next <= 0 ? 0 : (::StringEntryNode*)pLink->m_next;
 }
 
-template<> void TSLink<StringEntryNode>::Unreferenced_0060e1b0() {
-    this->m_prevlink = 0;
-    this->m_next = 0;
-}
+// 0060e1b0 is the out-of-line copy, with no callers.
+template void TSLink<StringEntryNode>::Constructor();
 
 // Test a flag bit in nBucketMask field of the hash table
 template<> uint32_t TSHashTable<StringEntryNode, HASHKEY_STRI>::ComputeSlot(uint32_t dwHashVal) {

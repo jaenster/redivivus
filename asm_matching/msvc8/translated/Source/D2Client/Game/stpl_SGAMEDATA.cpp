@@ -191,12 +191,7 @@ template<> void TSExplicitList<SGAMEDATA, -572662307>::UnlinkNode(::SGAMEDATA * 
 
 // Sets the link offset and resets the terminator to empty.
 // Byte-identical to TSExplicitList<CELLIST,..>::SetLinkOffset 006022f0; T not proven (no xrefs), filed with the SGAMEDATA block.
-template<> void TSExplicitList<SGAMEDATA, -572662307>::SetLinkOffset(int32_t nLinkOffset) {
-    this->m_linkoffset = nLinkOffset;
-    TSLink<::SGAMEDATA>* pTVar1 = &this->m_terminator;
-    pTVar1->m_prevlink = pTVar1;
-    this->m_terminator.m_next = ~(uintptr_t)pTVar1;
-}
+template void TSExplicitList<SGAMEDATA, -572662307>::SetLinkOffset(int32_t nLinkOffset);
 
 // Unreferenced copy of SetLinkOffset: sets the link offset and resets the terminator.
 // Byte-identical to TSExplicitList<CELLIST,..>::SetLinkOffset 006022f0; T not proven (no xrefs), filed with the SGAMEDATA block.
@@ -210,16 +205,7 @@ void __fastcall SetLinkOffset_Unreferenced(TSExplicitList<::SGAMEDATA, -57266230
 
 // Copy constructor: takes pSource's link offset and starts with an empty terminator; returns this.
 // Byte-identical to TSExplicitList<CELLIST,..>::CopyConstructor 006023b0; T not proven (no xrefs), filed with the SGAMEDATA block.
-template<> TSExplicitList<::SGAMEDATA, -572662307>* TSExplicitList<SGAMEDATA, -572662307>::CopyConstructor(TSExplicitList<::SGAMEDATA, -572662307>* pSource) {
-    TSLink<::SGAMEDATA>* pTVar1 = &this->m_terminator;
-    pTVar1->m_prevlink = 0;
-    pTVar1->m_next = 0;
-    int nListId = pSource->m_linkoffset;
-    pTVar1->m_prevlink = pTVar1;
-    this->m_linkoffset = nListId;
-    this->m_terminator.m_next = ~(uintptr_t)pTVar1;
-    return this;
-}
+template TSExplicitList<::SGAMEDATA, -572662307>* TSExplicitList<SGAMEDATA, -572662307>::CopyConstructor(TSExplicitList<::SGAMEDATA, -572662307>* pSource);
 
 // Unreferenced copy of UnlinkNode: unlinks pNode and clears its link.
 // Byte-identical to TSExplicitList<CELLIST,..>::UnlinkNode 006022a0; T not proven (no xrefs), filed with the SGAMEDATA block.
@@ -247,17 +233,7 @@ void __fastcall UnlinkNode_Unreferenced(TSExplicitList<::SGAMEDATA, -572662307>*
 
 // Changes the link offset; when it differs, unlinks every node first and resets the terminator.
 // Same code as TSExplicitList<CELLIST,..>::ChangeLinkOffset 006026e0; T from its call to UnlinkAll 0044f8e0.
-template<> void TSExplicitList<SGAMEDATA, -572662307>::ChangeLinkOffset(int32_t nLinkOffset) {
-    if (nLinkOffset == this->m_linkoffset) {
-      return;
-    }
-
-    this->UnlinkAll();
-    TSLink<::SGAMEDATA>* pTVar1 = &this->m_terminator;
-    pTVar1->m_prevlink = pTVar1;
-    this->m_linkoffset = nLinkOffset;
-    this->m_terminator.m_next = ~(uintptr_t)pTVar1;
-}
+template void TSExplicitList<SGAMEDATA, -572662307>::ChangeLinkOffset(int32_t nLinkOffset);
 
 // The list constructor: an empty list with link offset 0; same code as Unreferenced_0044f9d0.
 // 0044f9b0 is an out-of-line COMDAT copy with no callers.
@@ -306,21 +282,7 @@ void __fastcall Destructor_Unreferenced(TSExplicitList<::SGAMEDATA, -572662307>*
 
 // Destructor: unlinks every chunk, then unlinks the terminator.
 // Same code as TSExplicitList<TSHashObjectChunk<CELLIST,..>,16>::Destructor 006028d0; T from its call to UnlinkAll 0044f930.
-template<> void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::Destructor() {
-    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>** pPrevLink;
-    this->UnlinkAll();
-    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pTVar1 = &this->m_terminator;
-    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pNext = pTVar1->m_prevlink;
-    if (!pNext) {
-      return;
-    }
-
-    pPrevLink = (TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>**)D2_StormNextLink(pTVar1, -1);
-    *pPrevLink = pNext;
-    pTVar1->m_prevlink->m_next = pTVar1->m_next;
-    pTVar1->m_prevlink = 0;
-    pTVar1->m_next = 0;
-}
+template void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::Destructor();
 
 // The TSExplicitList<SGAMEDATA, -572662307> constructor: an empty list with its template link offset.
 // 0044fb10 is an out-of-line COMDAT copy with no callers.
@@ -334,15 +296,7 @@ StormLinkedListStrc * __fastcall Unreferenced_0044fb10(StormLinkedListStrc * pLi
     return pList;
 }
 
-template<> TSExplicitList<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>, 16>* TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::Constructor() {
-    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pTVar1 = &this->m_terminator;
-    this->m_terminator.m_prevlink = 0;
-    pTVar1->m_next = 0;
-    pTVar1->m_prevlink = pTVar1;
-    this->m_linkoffset = offsetof(SGAMEDATAChunk, m_link);
-    this->m_terminator.m_next = ~(uintptr_t)pTVar1;
-    return this;
-}
+template TSExplicitList<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>, 16>* TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::Constructor();
 
 template<> void TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044fb50() {
     if (!this) {

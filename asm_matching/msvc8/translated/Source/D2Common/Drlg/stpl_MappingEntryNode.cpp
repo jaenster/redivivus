@@ -47,12 +47,7 @@ template<> void TSExplicitList<MappingEntryNode, -572662307>::Assign(TSExplicitL
     this->m_terminator.m_next = ~(uintptr_t)pNextPtr;
 }
 
-template<> void TSExplicitList<MappingEntryNode, -572662307>::SetLinkOffset(int32_t nLinkOffset) {
-    this->m_linkoffset = nLinkOffset;
-    TSLink<::MappingEntryNode>* pSentinelNext = &this->m_terminator;
-    pSentinelNext->m_prevlink = pSentinelNext;
-    this->m_terminator.m_next = ~(uintptr_t)pSentinelNext;
-}
+template void TSExplicitList<MappingEntryNode, -572662307>::SetLinkOffset(int32_t nLinkOffset);
 
 template<> TSLink<::MappingEntryNode>* TSExplicitList<MappingEntryNode, -572662307>::Link(::MappingEntryNode * pNode) {
     if (pNode) {
@@ -206,13 +201,4 @@ template<> void TSExplicitList<MappingEntryNode, -572662307>::UnlinkAll() {
     }
 }
 
-template<> TSExplicitList<::MappingEntryNode, -572662307>* TSExplicitList<MappingEntryNode, -572662307>::CopyConstructor(TSExplicitList<::MappingEntryNode, -572662307>* pSource) {
-    TSLink<::MappingEntryNode>* pSentinelHead = &this->m_terminator;
-    pSentinelHead->m_prevlink = 0;
-    pSentinelHead->m_next = 0;
-    uint32_t dwCapacity = pSource->m_linkoffset;
-    pSentinelHead->m_prevlink = pSentinelHead;
-    this->m_linkoffset = dwCapacity;
-    this->m_terminator.m_next = ~(uintptr_t)pSentinelHead;
-    return this;
-}
+template TSExplicitList<::MappingEntryNode, -572662307>* TSExplicitList<MappingEntryNode, -572662307>::CopyConstructor(TSExplicitList<::MappingEntryNode, -572662307>* pSource);
