@@ -108,4 +108,24 @@ void __fastcall Unreferenced_00604100(::CELLIST * pThis, ::CELLIST * pSource) {
     pThis->m_frames.m_terminator.m_next = ~(uintptr_t)pTVar1;
 }
 
+// CELLIST's default construction behind a null check: the hash links are cleared and the
+// frame list gets an empty terminator; the pool fields are left as they are.
+void __fastcall Unreferenced_00604080(::CELLIST * pThis) {
+    if (!pThis) {
+      return;
+    }
+
+    pThis->m_linktoslot.m_prevlink = 0;
+    pThis->m_linktoslot.m_next = 0;
+    pThis->m_linktofull.m_prevlink = 0;
+    pThis->m_linktofull.m_next = 0;
+    TSList<TCELENTRY, TSGetLink<TCELENTRY>>* pList = &pThis->m_frames;
+    TSLink<::TCELENTRY>* pTerminator = &pList->m_terminator;
+    pList->m_terminator.m_prevlink = 0;
+    pTerminator->m_next = 0;
+    pTerminator->m_prevlink = pTerminator;
+    pList->m_linkoffset = 0;
+    pList->m_terminator.m_next = ~(uintptr_t)pTerminator;
+}
+
 }}}} // namespace D2CMP::SRC::CelCmp::CELLIST

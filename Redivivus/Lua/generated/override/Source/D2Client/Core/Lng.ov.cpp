@@ -4,15 +4,15 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::Lng { constexpr auto d2lua_ov_880 = &LNG_FormatErrorMessageWithFallback; }
-namespace D2Client::Lng { constexpr auto d2lua_ov_881 = &CLIENT_LoadLNG; }
+namespace D2Client::Lng { constexpr auto d2lua_ov_881 = &LNG_FormatErrorMessageWithFallback; }
+namespace D2Client::Lng { constexpr auto d2lua_ov_882 = &CLIENT_LoadLNG; }
 
-D2LUA_OV_CHECK("D2Client.Lng.LNG_FormatErrorMessageWithFallback", ::D2Client::Lng::d2lua_ov_880, "nnpn");
-D2LUA_OV_CHECK("D2Client.Lng.CLIENT_LoadLNG", ::D2Client::Lng::d2lua_ov_881, "n");
+D2LUA_OV_CHECK("D2Client.Lng.LNG_FormatErrorMessageWithFallback", ::D2Client::Lng::d2lua_ov_881, "nnpn");
+D2LUA_OV_CHECK("D2Client.Lng.CLIENT_LoadLNG", ::D2Client::Lng::d2lua_ov_882, "n");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(880, "D2Client.Lng.LNG_FormatErrorMessageWithFallback", ::D2Client::Lng::d2lua_ov_880, 4, "nnpn", "char"),
-    D2LUA_OV(881, "D2Client.Lng.CLIENT_LoadLNG", ::D2Client::Lng::d2lua_ov_881, 4, "n", ""),
+    D2LUA_OV(881, "D2Client.Lng.LNG_FormatErrorMessageWithFallback", ::D2Client::Lng::d2lua_ov_881, 4, "nnpn", "char"),
+    D2LUA_OV(882, "D2Client.Lng.CLIENT_LoadLNG", ::D2Client::Lng::d2lua_ov_882, 4, "n", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Core_Lng = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

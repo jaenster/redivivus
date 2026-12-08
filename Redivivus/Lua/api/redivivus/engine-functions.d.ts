@@ -629,6 +629,7 @@ export interface NS_D2CMP_SRC_CelCmp_CELLIST<T extends Tier> {
     readonly "Destructor": EngineFunction<(this: void, pThis: P<T, "CELLIST"> | undefined) => void>;
     readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "CELLIST"> | undefined, dwFlags: number) => P<T, "CELLIST"> | undefined>;
     readonly "Unreferenced_00602bd0": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined, pnLinkOffset: P<T, "int32_t"> | undefined) => void>;
+    readonly "Unreferenced_00604080": EngineFunction<(this: void, pThis: P<T, "CELLIST"> | undefined) => void>;
 }
 export interface NS_D2CMP_SRC_CelCmp_TCELENTRY<T extends Tier> {
     readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "TCELENTRY"> | undefined, dwFlags: number) => P<T, "TCELENTRY"> | undefined>;

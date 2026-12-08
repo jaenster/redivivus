@@ -4,57 +4,57 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4561 = &INTERACT_AnyObject; }
-namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4562 = &ClickWithSkillOnUnitOrCoord; }
-namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4563 = &UNITMODE_CanInterruptSkill; }
-namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4564 = &HandleMessage; }
-namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4565 = &UNITMODE_IsTargetInActionRange; }
-namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4566 = &UNITMODE_ShowElementalHitOverlay; }
-namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4567 = &UNITMODE_SetModeAndLoadCof; }
-namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4568 = &UNITMODE_SetAnimMode; }
-namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4569 = &UNITMODE_SetAnimModeSilent; }
-namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4570 = &UNITMODE_SendWalkToPosition; }
-namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4571 = &UNITMODE_ExecuteSkillAction; }
-namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4572 = &UNITMODE_HandleMoveAction; }
-namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4573 = &UNITMODE_HandleItemOrObjectInteraction; }
-namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4574 = &UNITMODE_HandleSkillTargetInteraction; }
-namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4575 = &UNITMODE_TryInteractWithObject; }
-namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4576 = &UNITMODE_ExecuteDeferredAction; }
+namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4562 = &INTERACT_AnyObject; }
+namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4563 = &ClickWithSkillOnUnitOrCoord; }
+namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4564 = &UNITMODE_CanInterruptSkill; }
+namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4565 = &HandleMessage; }
+namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4566 = &UNITMODE_IsTargetInActionRange; }
+namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4567 = &UNITMODE_ShowElementalHitOverlay; }
+namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4568 = &UNITMODE_SetModeAndLoadCof; }
+namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4569 = &UNITMODE_SetAnimMode; }
+namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4570 = &UNITMODE_SetAnimModeSilent; }
+namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4571 = &UNITMODE_SendWalkToPosition; }
+namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4572 = &UNITMODE_ExecuteSkillAction; }
+namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4573 = &UNITMODE_HandleMoveAction; }
+namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4574 = &UNITMODE_HandleItemOrObjectInteraction; }
+namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4575 = &UNITMODE_HandleSkillTargetInteraction; }
+namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4576 = &UNITMODE_TryInteractWithObject; }
+namespace D2Client::UNIT::UnitMode { constexpr auto d2lua_ov_4577 = &UNITMODE_ExecuteDeferredAction; }
 
-D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.INTERACT_AnyObject", ::D2Client::UNIT::UnitMode::d2lua_ov_4561, "vnn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.ClickWithSkillOnUnitOrCoord", ::D2Client::UNIT::UnitMode::d2lua_ov_4562, "vnwnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_CanInterruptSkill", ::D2Client::UNIT::UnitMode::d2lua_ov_4563, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.HandleMessage", ::D2Client::UNIT::UnitMode::d2lua_ov_4564, "nnwpn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_IsTargetInActionRange", ::D2Client::UNIT::UnitMode::d2lua_ov_4565, "nwwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_ShowElementalHitOverlay", ::D2Client::UNIT::UnitMode::d2lua_ov_4566, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_SetModeAndLoadCof", ::D2Client::UNIT::UnitMode::d2lua_ov_4567, "nnw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_SetAnimMode", ::D2Client::UNIT::UnitMode::d2lua_ov_4568, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_SetAnimModeSilent", ::D2Client::UNIT::UnitMode::d2lua_ov_4569, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_SendWalkToPosition", ::D2Client::UNIT::UnitMode::d2lua_ov_4570, "vwnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_ExecuteSkillAction", ::D2Client::UNIT::UnitMode::d2lua_ov_4571, "vnwnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_HandleMoveAction", ::D2Client::UNIT::UnitMode::d2lua_ov_4572, "vwnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_HandleItemOrObjectInteraction", ::D2Client::UNIT::UnitMode::d2lua_ov_4573, "nnnnww");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_HandleSkillTargetInteraction", ::D2Client::UNIT::UnitMode::d2lua_ov_4574, "nnnwwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_TryInteractWithObject", ::D2Client::UNIT::UnitMode::d2lua_ov_4575, "nwnnwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_ExecuteDeferredAction", ::D2Client::UNIT::UnitMode::d2lua_ov_4576, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.INTERACT_AnyObject", ::D2Client::UNIT::UnitMode::d2lua_ov_4562, "vnn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.ClickWithSkillOnUnitOrCoord", ::D2Client::UNIT::UnitMode::d2lua_ov_4563, "vnwnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_CanInterruptSkill", ::D2Client::UNIT::UnitMode::d2lua_ov_4564, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.HandleMessage", ::D2Client::UNIT::UnitMode::d2lua_ov_4565, "nnwpn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_IsTargetInActionRange", ::D2Client::UNIT::UnitMode::d2lua_ov_4566, "nwwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_ShowElementalHitOverlay", ::D2Client::UNIT::UnitMode::d2lua_ov_4567, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_SetModeAndLoadCof", ::D2Client::UNIT::UnitMode::d2lua_ov_4568, "nnw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_SetAnimMode", ::D2Client::UNIT::UnitMode::d2lua_ov_4569, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_SetAnimModeSilent", ::D2Client::UNIT::UnitMode::d2lua_ov_4570, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_SendWalkToPosition", ::D2Client::UNIT::UnitMode::d2lua_ov_4571, "vwnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_ExecuteSkillAction", ::D2Client::UNIT::UnitMode::d2lua_ov_4572, "vnwnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_HandleMoveAction", ::D2Client::UNIT::UnitMode::d2lua_ov_4573, "vwnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_HandleItemOrObjectInteraction", ::D2Client::UNIT::UnitMode::d2lua_ov_4574, "nnnnww");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_HandleSkillTargetInteraction", ::D2Client::UNIT::UnitMode::d2lua_ov_4575, "nnnwwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_TryInteractWithObject", ::D2Client::UNIT::UnitMode::d2lua_ov_4576, "nwnnwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_ExecuteDeferredAction", ::D2Client::UNIT::UnitMode::d2lua_ov_4577, "vw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4561, "D2Client.UNIT.UnitMode.INTERACT_AnyObject", ::D2Client::UNIT::UnitMode::d2lua_ov_4561, 4, "vnn", ""),
-    D2LUA_OV(4562, "D2Client.UNIT.UnitMode.ClickWithSkillOnUnitOrCoord", ::D2Client::UNIT::UnitMode::d2lua_ov_4562, 4, "vnwnnn", "D2UnitStrc"),
-    D2LUA_OV(4563, "D2Client.UNIT.UnitMode.UNITMODE_CanInterruptSkill", ::D2Client::UNIT::UnitMode::d2lua_ov_4563, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4564, "D2Client.UNIT.UnitMode.HandleMessage", ::D2Client::UNIT::UnitMode::d2lua_ov_4564, 4, "nnwpn", "D2UnitStrc|D2ServerMessageHandleStrc"),
-    D2LUA_OV(4565, "D2Client.UNIT.UnitMode.UNITMODE_IsTargetInActionRange", ::D2Client::UNIT::UnitMode::d2lua_ov_4565, 4, "nwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4566, "D2Client.UNIT.UnitMode.UNITMODE_ShowElementalHitOverlay", ::D2Client::UNIT::UnitMode::d2lua_ov_4566, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4567, "D2Client.UNIT.UnitMode.UNITMODE_SetModeAndLoadCof", ::D2Client::UNIT::UnitMode::d2lua_ov_4567, 4, "nnw", "D2UnitStrc"),
-    D2LUA_OV(4568, "D2Client.UNIT.UnitMode.UNITMODE_SetAnimMode", ::D2Client::UNIT::UnitMode::d2lua_ov_4568, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4569, "D2Client.UNIT.UnitMode.UNITMODE_SetAnimModeSilent", ::D2Client::UNIT::UnitMode::d2lua_ov_4569, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4570, "D2Client.UNIT.UnitMode.UNITMODE_SendWalkToPosition", ::D2Client::UNIT::UnitMode::d2lua_ov_4570, 4, "vwnnn", "D2UnitStrc"),
-    D2LUA_OV(4571, "D2Client.UNIT.UnitMode.UNITMODE_ExecuteSkillAction", ::D2Client::UNIT::UnitMode::d2lua_ov_4571, 4, "vnwnnn", "D2UnitStrc"),
-    D2LUA_OV(4572, "D2Client.UNIT.UnitMode.UNITMODE_HandleMoveAction", ::D2Client::UNIT::UnitMode::d2lua_ov_4572, 4, "vwnnn", "D2UnitStrc"),
-    D2LUA_OV(4573, "D2Client.UNIT.UnitMode.UNITMODE_HandleItemOrObjectInteraction", ::D2Client::UNIT::UnitMode::d2lua_ov_4573, 4, "nnnnww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4574, "D2Client.UNIT.UnitMode.UNITMODE_HandleSkillTargetInteraction", ::D2Client::UNIT::UnitMode::d2lua_ov_4574, 4, "nnnwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4575, "D2Client.UNIT.UnitMode.UNITMODE_TryInteractWithObject", ::D2Client::UNIT::UnitMode::d2lua_ov_4575, 4, "nwnnwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4576, "D2Client.UNIT.UnitMode.UNITMODE_ExecuteDeferredAction", ::D2Client::UNIT::UnitMode::d2lua_ov_4576, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4562, "D2Client.UNIT.UnitMode.INTERACT_AnyObject", ::D2Client::UNIT::UnitMode::d2lua_ov_4562, 4, "vnn", ""),
+    D2LUA_OV(4563, "D2Client.UNIT.UnitMode.ClickWithSkillOnUnitOrCoord", ::D2Client::UNIT::UnitMode::d2lua_ov_4563, 4, "vnwnnn", "D2UnitStrc"),
+    D2LUA_OV(4564, "D2Client.UNIT.UnitMode.UNITMODE_CanInterruptSkill", ::D2Client::UNIT::UnitMode::d2lua_ov_4564, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4565, "D2Client.UNIT.UnitMode.HandleMessage", ::D2Client::UNIT::UnitMode::d2lua_ov_4565, 4, "nnwpn", "D2UnitStrc|D2ServerMessageHandleStrc"),
+    D2LUA_OV(4566, "D2Client.UNIT.UnitMode.UNITMODE_IsTargetInActionRange", ::D2Client::UNIT::UnitMode::d2lua_ov_4566, 4, "nwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4567, "D2Client.UNIT.UnitMode.UNITMODE_ShowElementalHitOverlay", ::D2Client::UNIT::UnitMode::d2lua_ov_4567, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4568, "D2Client.UNIT.UnitMode.UNITMODE_SetModeAndLoadCof", ::D2Client::UNIT::UnitMode::d2lua_ov_4568, 4, "nnw", "D2UnitStrc"),
+    D2LUA_OV(4569, "D2Client.UNIT.UnitMode.UNITMODE_SetAnimMode", ::D2Client::UNIT::UnitMode::d2lua_ov_4569, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4570, "D2Client.UNIT.UnitMode.UNITMODE_SetAnimModeSilent", ::D2Client::UNIT::UnitMode::d2lua_ov_4570, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4571, "D2Client.UNIT.UnitMode.UNITMODE_SendWalkToPosition", ::D2Client::UNIT::UnitMode::d2lua_ov_4571, 4, "vwnnn", "D2UnitStrc"),
+    D2LUA_OV(4572, "D2Client.UNIT.UnitMode.UNITMODE_ExecuteSkillAction", ::D2Client::UNIT::UnitMode::d2lua_ov_4572, 4, "vnwnnn", "D2UnitStrc"),
+    D2LUA_OV(4573, "D2Client.UNIT.UnitMode.UNITMODE_HandleMoveAction", ::D2Client::UNIT::UnitMode::d2lua_ov_4573, 4, "vwnnn", "D2UnitStrc"),
+    D2LUA_OV(4574, "D2Client.UNIT.UnitMode.UNITMODE_HandleItemOrObjectInteraction", ::D2Client::UNIT::UnitMode::d2lua_ov_4574, 4, "nnnnww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4575, "D2Client.UNIT.UnitMode.UNITMODE_HandleSkillTargetInteraction", ::D2Client::UNIT::UnitMode::d2lua_ov_4575, 4, "nnnwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4576, "D2Client.UNIT.UnitMode.UNITMODE_TryInteractWithObject", ::D2Client::UNIT::UnitMode::d2lua_ov_4576, 4, "nwnnwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4577, "D2Client.UNIT.UnitMode.UNITMODE_ExecuteDeferredAction", ::D2Client::UNIT::UnitMode::d2lua_ov_4577, 4, "vw", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Unit_UnitMode = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

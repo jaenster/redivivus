@@ -121,6 +121,17 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "Unreferenced_00604080",
+      "address": "00604080",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00604080"
+        }
+      ],
+      "namespace": "D2CMP::SRC::CelCmp::CELLIST"
     }
   ]
 }

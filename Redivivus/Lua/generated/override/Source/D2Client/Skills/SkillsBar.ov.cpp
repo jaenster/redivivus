@@ -4,81 +4,81 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2145 = &Skills_CltStFunc_CheckTargetCorpseForRevive; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2146 = &Skills_CltDoFunc_Bar_BloodParticlesOnTarget; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2147 = &Skills_CltStFunc_AllocStatListByCltCalc; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2148 = &Skills_CltDoFunc_Bar_DoubleSwing_Sound; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2149 = &Skills_CltDoFunc_Bar_ThrowItem; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2150 = &Skills_CltStFunc_CheckTargetIsSelectableCorpse; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2151 = &Skills_CltDoFunc_Bar_SoftMonster_BloodParticles; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2152 = &Skills_CltDoFunc_Bar_GrimWard; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2153 = &SKILL_ValidateTeleportDestination; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2154 = &SKILL_CanUseAtLocation; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2155 = &Skills_CltStFunc_SetupLeapTeleportDest; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2156 = &SKILL_SetupLeapPath; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2157 = &SKILL_CreateLeapArcParticle; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2158 = &CLIENT_UpdateSkillMissilePosition; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2159 = &PATH_ResetCollisionOnLanding; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2160 = &CLIENT_PlaySkillSound; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2161 = &SKILL_HandleTeleportLanding; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2162 = &Skills_CltDoFunc_Bar_Leap_ArcParticle; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2163 = &Skills_CltStFunc_FindTeleportPositionForTarget; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2164 = &Skills_CltDoFunc_Bar_LeapAttack_ArcParticle; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2165 = &SKILL_DrawUnitAtRotatedAngle; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2166 = &Skills_CltStFunc_CalcWhirlwindDestViaPathfind; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2167 = &Skills_CltDoFunc_Bar_Whirlwind_EndCollision; }
-namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2168 = &SKILL_StopAndClearSound; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2146 = &Skills_CltStFunc_CheckTargetCorpseForRevive; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2147 = &Skills_CltDoFunc_Bar_BloodParticlesOnTarget; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2148 = &Skills_CltStFunc_AllocStatListByCltCalc; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2149 = &Skills_CltDoFunc_Bar_DoubleSwing_Sound; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2150 = &Skills_CltDoFunc_Bar_ThrowItem; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2151 = &Skills_CltStFunc_CheckTargetIsSelectableCorpse; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2152 = &Skills_CltDoFunc_Bar_SoftMonster_BloodParticles; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2153 = &Skills_CltDoFunc_Bar_GrimWard; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2154 = &SKILL_ValidateTeleportDestination; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2155 = &SKILL_CanUseAtLocation; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2156 = &Skills_CltStFunc_SetupLeapTeleportDest; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2157 = &SKILL_SetupLeapPath; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2158 = &SKILL_CreateLeapArcParticle; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2159 = &CLIENT_UpdateSkillMissilePosition; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2160 = &PATH_ResetCollisionOnLanding; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2161 = &CLIENT_PlaySkillSound; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2162 = &SKILL_HandleTeleportLanding; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2163 = &Skills_CltDoFunc_Bar_Leap_ArcParticle; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2164 = &Skills_CltStFunc_FindTeleportPositionForTarget; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2165 = &Skills_CltDoFunc_Bar_LeapAttack_ArcParticle; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2166 = &SKILL_DrawUnitAtRotatedAngle; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2167 = &Skills_CltStFunc_CalcWhirlwindDestViaPathfind; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2168 = &Skills_CltDoFunc_Bar_Whirlwind_EndCollision; }
+namespace D2Client::SKILLS::SkillsBar { constexpr auto d2lua_ov_2169 = &SKILL_StopAndClearSound; }
 
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltStFunc_CheckTargetCorpseForRevive", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2145, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_BloodParticlesOnTarget", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2146, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltStFunc_AllocStatListByCltCalc", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2147, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_DoubleSwing_Sound", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2148, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_ThrowItem", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2149, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltStFunc_CheckTargetIsSelectableCorpse", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2150, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_SoftMonster_BloodParticles", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2151, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_GrimWard", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2152, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.SKILL_ValidateTeleportDestination", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2153, "nwnppn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.SKILL_CanUseAtLocation", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2154, "nwnnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltStFunc_SetupLeapTeleportDest", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2155, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.SKILL_SetupLeapPath", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2156, "nwp");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.SKILL_CreateLeapArcParticle", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2157, "vwp");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.CLIENT_UpdateSkillMissilePosition", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2158, "vpnnw");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.PATH_ResetCollisionOnLanding", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2159, "vwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.CLIENT_PlaySkillSound", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2160, "npnw");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.SKILL_HandleTeleportLanding", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2161, "vw");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_Leap_ArcParticle", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2162, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltStFunc_FindTeleportPositionForTarget", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2163, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_LeapAttack_ArcParticle", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2164, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.SKILL_DrawUnitAtRotatedAngle", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2165, "vwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltStFunc_CalcWhirlwindDestViaPathfind", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2166, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_Whirlwind_EndCollision", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2167, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.SKILL_StopAndClearSound", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2168, "vwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltStFunc_CheckTargetCorpseForRevive", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2146, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_BloodParticlesOnTarget", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2147, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltStFunc_AllocStatListByCltCalc", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2148, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_DoubleSwing_Sound", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2149, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_ThrowItem", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2150, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltStFunc_CheckTargetIsSelectableCorpse", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2151, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_SoftMonster_BloodParticles", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2152, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_GrimWard", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2153, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.SKILL_ValidateTeleportDestination", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2154, "nwnppn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.SKILL_CanUseAtLocation", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2155, "nwnnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltStFunc_SetupLeapTeleportDest", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2156, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.SKILL_SetupLeapPath", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2157, "nwp");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.SKILL_CreateLeapArcParticle", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2158, "vwp");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.CLIENT_UpdateSkillMissilePosition", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2159, "vpnnw");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.PATH_ResetCollisionOnLanding", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2160, "vwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.CLIENT_PlaySkillSound", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2161, "npnw");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.SKILL_HandleTeleportLanding", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2162, "vw");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_Leap_ArcParticle", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2163, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltStFunc_FindTeleportPositionForTarget", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2164, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_LeapAttack_ArcParticle", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2165, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.SKILL_DrawUnitAtRotatedAngle", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2166, "vwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltStFunc_CalcWhirlwindDestViaPathfind", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2167, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_Whirlwind_EndCollision", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2168, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsBar.SKILL_StopAndClearSound", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2169, "vwn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2145, "D2Client.SKILLS.SkillsBar.Skills_CltStFunc_CheckTargetCorpseForRevive", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2145, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2146, "D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_BloodParticlesOnTarget", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2146, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2147, "D2Client.SKILLS.SkillsBar.Skills_CltStFunc_AllocStatListByCltCalc", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2147, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2148, "D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_DoubleSwing_Sound", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2148, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2149, "D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_ThrowItem", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2149, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2150, "D2Client.SKILLS.SkillsBar.Skills_CltStFunc_CheckTargetIsSelectableCorpse", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2150, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2151, "D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_SoftMonster_BloodParticles", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2151, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2152, "D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_GrimWard", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2152, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2153, "D2Client.SKILLS.SkillsBar.SKILL_ValidateTeleportDestination", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2153, 4, "nwnppn", "D2UnitStrc|int|int"),
-    D2LUA_OV(2154, "D2Client.SKILLS.SkillsBar.SKILL_CanUseAtLocation", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2154, 4, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(2155, "D2Client.SKILLS.SkillsBar.Skills_CltStFunc_SetupLeapTeleportDest", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2155, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2156, "D2Client.SKILLS.SkillsBar.SKILL_SetupLeapPath", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2156, 4, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(2157, "D2Client.SKILLS.SkillsBar.SKILL_CreateLeapArcParticle", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2157, 4, "vwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(2158, "D2Client.SKILLS.SkillsBar.CLIENT_UpdateSkillMissilePosition", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2158, 4, "vpnnw", "D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(2159, "D2Client.SKILLS.SkillsBar.PATH_ResetCollisionOnLanding", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2159, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(2160, "D2Client.SKILLS.SkillsBar.CLIENT_PlaySkillSound", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2160, 4, "npnw", "D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(2161, "D2Client.SKILLS.SkillsBar.SKILL_HandleTeleportLanding", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2161, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2162, "D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_Leap_ArcParticle", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2162, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2163, "D2Client.SKILLS.SkillsBar.Skills_CltStFunc_FindTeleportPositionForTarget", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2163, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2164, "D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_LeapAttack_ArcParticle", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2164, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2165, "D2Client.SKILLS.SkillsBar.SKILL_DrawUnitAtRotatedAngle", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2165, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(2166, "D2Client.SKILLS.SkillsBar.Skills_CltStFunc_CalcWhirlwindDestViaPathfind", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2166, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2167, "D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_Whirlwind_EndCollision", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2167, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2168, "D2Client.SKILLS.SkillsBar.SKILL_StopAndClearSound", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2168, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(2146, "D2Client.SKILLS.SkillsBar.Skills_CltStFunc_CheckTargetCorpseForRevive", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2146, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2147, "D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_BloodParticlesOnTarget", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2147, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2148, "D2Client.SKILLS.SkillsBar.Skills_CltStFunc_AllocStatListByCltCalc", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2148, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2149, "D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_DoubleSwing_Sound", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2149, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2150, "D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_ThrowItem", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2150, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2151, "D2Client.SKILLS.SkillsBar.Skills_CltStFunc_CheckTargetIsSelectableCorpse", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2151, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2152, "D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_SoftMonster_BloodParticles", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2152, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2153, "D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_GrimWard", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2153, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2154, "D2Client.SKILLS.SkillsBar.SKILL_ValidateTeleportDestination", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2154, 4, "nwnppn", "D2UnitStrc|int|int"),
+    D2LUA_OV(2155, "D2Client.SKILLS.SkillsBar.SKILL_CanUseAtLocation", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2155, 4, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(2156, "D2Client.SKILLS.SkillsBar.Skills_CltStFunc_SetupLeapTeleportDest", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2156, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2157, "D2Client.SKILLS.SkillsBar.SKILL_SetupLeapPath", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2157, 4, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(2158, "D2Client.SKILLS.SkillsBar.SKILL_CreateLeapArcParticle", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2158, 4, "vwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(2159, "D2Client.SKILLS.SkillsBar.CLIENT_UpdateSkillMissilePosition", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2159, 4, "vpnnw", "D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(2160, "D2Client.SKILLS.SkillsBar.PATH_ResetCollisionOnLanding", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2160, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(2161, "D2Client.SKILLS.SkillsBar.CLIENT_PlaySkillSound", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2161, 4, "npnw", "D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(2162, "D2Client.SKILLS.SkillsBar.SKILL_HandleTeleportLanding", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2162, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2163, "D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_Leap_ArcParticle", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2163, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2164, "D2Client.SKILLS.SkillsBar.Skills_CltStFunc_FindTeleportPositionForTarget", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2164, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2165, "D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_LeapAttack_ArcParticle", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2165, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2166, "D2Client.SKILLS.SkillsBar.SKILL_DrawUnitAtRotatedAngle", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2166, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(2167, "D2Client.SKILLS.SkillsBar.Skills_CltStFunc_CalcWhirlwindDestViaPathfind", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2167, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2168, "D2Client.SKILLS.SkillsBar.Skills_CltDoFunc_Bar_Whirlwind_EndCollision", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2168, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2169, "D2Client.SKILLS.SkillsBar.SKILL_StopAndClearSound", ::D2Client::SKILLS::SkillsBar::d2lua_ov_2169, 4, "vwn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Skills_SkillsBar = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
