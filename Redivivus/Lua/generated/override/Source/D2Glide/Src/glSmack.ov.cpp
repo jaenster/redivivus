@@ -4,39 +4,39 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11673 = &GLSMACK_AllocBuffers; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11674 = &GLSMACK_FreeBuffers; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11675 = &GLSMACK_AllocTextureMemory; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11676 = &GLSMACK_DestroyNoop; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11677 = &CloseSmacker; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11678 = &GLSMACK_ConvertPaletteToRGB565; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11679 = &GLSMACK_UploadTextures; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11680 = &GLSMACK_DrawSmackerQuad; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11681 = static_cast<void (__fastcall *)(char *, D2SmackerContextStrc *, int32_t)>(&DecodeSmacker); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11682 = &PlayerSmacker; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11674 = &GLSMACK_AllocBuffers; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11675 = &GLSMACK_FreeBuffers; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11676 = &GLSMACK_AllocTextureMemory; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11677 = &GLSMACK_DestroyNoop; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11678 = &CloseSmacker; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11679 = &GLSMACK_ConvertPaletteToRGB565; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11680 = &GLSMACK_UploadTextures; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11681 = &GLSMACK_DrawSmackerQuad; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11682 = static_cast<void (__fastcall *)(char *, D2SmackerContextStrc *, int32_t)>(&DecodeSmacker); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11683 = &PlayerSmacker; }
 
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GLSMACK_AllocBuffers", ::D2Glide::Renderer::Glide::d2lua_ov_11673, "v");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GLSMACK_FreeBuffers", ::D2Glide::Renderer::Glide::d2lua_ov_11674, "v");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GLSMACK_AllocTextureMemory", ::D2Glide::Renderer::Glide::d2lua_ov_11675, "nnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GLSMACK_DestroyNoop", ::D2Glide::Renderer::Glide::d2lua_ov_11676, "v");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.CloseSmacker", ::D2Glide::Renderer::Glide::d2lua_ov_11677, "vp");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GLSMACK_ConvertPaletteToRGB565", ::D2Glide::Renderer::Glide::d2lua_ov_11678, "vp");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GLSMACK_UploadTextures", ::D2Glide::Renderer::Glide::d2lua_ov_11679, "v");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GLSMACK_DrawSmackerQuad", ::D2Glide::Renderer::Glide::d2lua_ov_11680, "vpnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DecodeSmacker", ::D2Glide::Renderer::Glide::d2lua_ov_11681, "vppn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.PlayerSmacker", ::D2Glide::Renderer::Glide::d2lua_ov_11682, "vp");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GLSMACK_AllocBuffers", ::D2Glide::Renderer::Glide::d2lua_ov_11674, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GLSMACK_FreeBuffers", ::D2Glide::Renderer::Glide::d2lua_ov_11675, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GLSMACK_AllocTextureMemory", ::D2Glide::Renderer::Glide::d2lua_ov_11676, "nnn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GLSMACK_DestroyNoop", ::D2Glide::Renderer::Glide::d2lua_ov_11677, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.CloseSmacker", ::D2Glide::Renderer::Glide::d2lua_ov_11678, "vp");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GLSMACK_ConvertPaletteToRGB565", ::D2Glide::Renderer::Glide::d2lua_ov_11679, "vp");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GLSMACK_UploadTextures", ::D2Glide::Renderer::Glide::d2lua_ov_11680, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GLSMACK_DrawSmackerQuad", ::D2Glide::Renderer::Glide::d2lua_ov_11681, "vpnn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DecodeSmacker", ::D2Glide::Renderer::Glide::d2lua_ov_11682, "vppn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.PlayerSmacker", ::D2Glide::Renderer::Glide::d2lua_ov_11683, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11673, "D2Glide.Renderer.Glide.GLSMACK_AllocBuffers", ::D2Glide::Renderer::Glide::d2lua_ov_11673, 4, "v", ""),
-    D2LUA_OV(11674, "D2Glide.Renderer.Glide.GLSMACK_FreeBuffers", ::D2Glide::Renderer::Glide::d2lua_ov_11674, 4, "v", ""),
-    D2LUA_OV(11675, "D2Glide.Renderer.Glide.GLSMACK_AllocTextureMemory", ::D2Glide::Renderer::Glide::d2lua_ov_11675, 4, "nnn", ""),
-    D2LUA_OV(11676, "D2Glide.Renderer.Glide.GLSMACK_DestroyNoop", ::D2Glide::Renderer::Glide::d2lua_ov_11676, 4, "v", ""),
-    D2LUA_OV(11677, "D2Glide.Renderer.Glide.CloseSmacker", ::D2Glide::Renderer::Glide::d2lua_ov_11677, 4, "vp", "D2SmackerContextStrc"),
-    D2LUA_OV(11678, "D2Glide.Renderer.Glide.GLSMACK_ConvertPaletteToRGB565", ::D2Glide::Renderer::Glide::d2lua_ov_11678, 4, "vp", "uint8_t"),
-    D2LUA_OV(11679, "D2Glide.Renderer.Glide.GLSMACK_UploadTextures", ::D2Glide::Renderer::Glide::d2lua_ov_11679, 4, "v", ""),
-    D2LUA_OV(11680, "D2Glide.Renderer.Glide.GLSMACK_DrawSmackerQuad", ::D2Glide::Renderer::Glide::d2lua_ov_11680, 4, "vpnn", "D2SmackerContextStrc"),
-    D2LUA_OV(11681, "D2Glide.Renderer.Glide.DecodeSmacker", ::D2Glide::Renderer::Glide::d2lua_ov_11681, 4, "vppn", "char|D2SmackerContextStrc"),
-    D2LUA_OV(11682, "D2Glide.Renderer.Glide.PlayerSmacker", ::D2Glide::Renderer::Glide::d2lua_ov_11682, 4, "vp", "D2SmackerContextStrc"),
+    D2LUA_OV(11674, "D2Glide.Renderer.Glide.GLSMACK_AllocBuffers", ::D2Glide::Renderer::Glide::d2lua_ov_11674, 4, "v", ""),
+    D2LUA_OV(11675, "D2Glide.Renderer.Glide.GLSMACK_FreeBuffers", ::D2Glide::Renderer::Glide::d2lua_ov_11675, 4, "v", ""),
+    D2LUA_OV(11676, "D2Glide.Renderer.Glide.GLSMACK_AllocTextureMemory", ::D2Glide::Renderer::Glide::d2lua_ov_11676, 4, "nnn", ""),
+    D2LUA_OV(11677, "D2Glide.Renderer.Glide.GLSMACK_DestroyNoop", ::D2Glide::Renderer::Glide::d2lua_ov_11677, 4, "v", ""),
+    D2LUA_OV(11678, "D2Glide.Renderer.Glide.CloseSmacker", ::D2Glide::Renderer::Glide::d2lua_ov_11678, 4, "vp", "D2SmackerContextStrc"),
+    D2LUA_OV(11679, "D2Glide.Renderer.Glide.GLSMACK_ConvertPaletteToRGB565", ::D2Glide::Renderer::Glide::d2lua_ov_11679, 4, "vp", "uint8_t"),
+    D2LUA_OV(11680, "D2Glide.Renderer.Glide.GLSMACK_UploadTextures", ::D2Glide::Renderer::Glide::d2lua_ov_11680, 4, "v", ""),
+    D2LUA_OV(11681, "D2Glide.Renderer.Glide.GLSMACK_DrawSmackerQuad", ::D2Glide::Renderer::Glide::d2lua_ov_11681, 4, "vpnn", "D2SmackerContextStrc"),
+    D2LUA_OV(11682, "D2Glide.Renderer.Glide.DecodeSmacker", ::D2Glide::Renderer::Glide::d2lua_ov_11682, 4, "vppn", "char|D2SmackerContextStrc"),
+    D2LUA_OV(11683, "D2Glide.Renderer.Glide.PlayerSmacker", ::D2Glide::Renderer::Glide::d2lua_ov_11683, 4, "vp", "D2SmackerContextStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Glide_Src_glSmack = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -681,6 +681,17 @@ void __fastcall CopyConstructor_Unref_0060f050(TSExplicitList<::StringEntryNode,
     pThis->m_terminator.m_next = ~(uintptr_t)pTerminator;
 }
 
+// stpl-orphan: an out-of-line copy of TSExplicitList<StringEntryNode, -572662307>'s constructor that nothing calls
+TSExplicitList<::StringEntryNode, -572662307>* __fastcall Constructor_Unref_0060f250(TSExplicitList<::StringEntryNode, -572662307>* pThis) {
+    TSLink<::StringEntryNode>* pTerminator = &pThis->m_terminator;
+    pThis->m_terminator.m_prevlink = 0;
+    pTerminator->m_next = 0;
+    pTerminator->m_prevlink = pTerminator;
+    pThis->m_linkoffset = -0x22222223;
+    pThis->m_terminator.m_next = ~(uintptr_t)pTerminator;
+    return pThis;
+}
+
 ;
 }
 

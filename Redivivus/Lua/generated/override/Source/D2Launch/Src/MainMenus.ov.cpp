@@ -5,713 +5,713 @@
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
 #if !D2_MAC_CARBON
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11955 = &FORMS_DestroyEncoderContext_Thunk_Unref_0041f930; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11956 = &FORMS_DestroyEncoderContext_Thunk_Unref_0041f930; }
 #endif
 #if !D2_MAC_CARBON
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11956 = &FORMS_DestroyEncoderContext_Thunk_Unref_0041f940; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11957 = &FORMS_DestroyEncoderContext_Thunk_Unref_0041f940; }
 #endif
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11957 = &Unreferenced_0042e5c0; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11958 = &CRYPTO_ByteSwap16Array; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11959 = &CRYPTO_ByteSwap32Array; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11960 = &Unreferenced_0042e610; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11961 = &Unreferenced_0042e620; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11962 = &Unreferenced_0042e630; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11963 = &CRYPTO_ByteSwap64Array; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11964 = &MAINMENU_SetGlobalValue1; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11965 = &MAINMENU_SetGlobalFlag; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11966 = &MAINMENU_GetMainMenuUIActive; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11967 = &IMAGE_LoadPredefinedImages; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11968 = &IMAGE_FreePredefinedImages; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11969 = &D2GFX_SetPaletteForDraw; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11970 = &Unreferenced_0042f370; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11971 = &FORMS_CreateAnyFormFromList; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11972 = &FORMS_DestroyList; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11973 = &FORMS_CreateAnyFormFromListExEx; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11974 = &FORMS_DestroyLists; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11975 = &MAINMENU_CreateMessageBox; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11976 = &MAINMENU_SetConnectFlag; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11977 = &MAINMENU_GetGlobalValue2; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11978 = &UIMENU_PleaseWaitWithCancelButton; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11979 = &MAINMENU_OnPressShowBnetConnectFailedPopup; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11980 = &UIMENU_PleaseWaitWithWorkingCancelButton; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11981 = &FORMS_DestroyListJmp; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11982 = &UIMENU_DownloadingPatch; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11983 = &MAINMENU_UpdateProgressBar; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11984 = &LAUNCHER_ClearPatchDownloadFlag; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11985 = &LAUNCHER_GetPatchDownloadFlag; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11986 = &MAINMENU_ReadBattleNetRegistry; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11987 = &MAINMENU_CheckBattleNetIPFlag; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11988 = &UIMENU_MainScreenBeforeMenu; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11989 = &MAINMENU_CheckFileExists; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11990 = &MAINMENU_GetLocalizedFilePath; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11991 = &MAINMENU_CloseAndLaunchCharSelect; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11992 = &MAINMENU_ValidateCharNameChar; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11993 = &MAINMENUS_EditBoxFilter_ReturnTrue_ForMainMenuAgain; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11994 = &MAINMENU_ValidateGameNameChar; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11995 = &MAINMENUS_EditBoxFilter_ValidateCharName_ForBnetDisconnect; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11996 = &MAINMENUS_EditBoxFilter_ReturnTrue_ForBnetAccountForms; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11997 = &MAINMENU_SetGlobalValue3; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11998 = &MAINMENU_UpdateIPAddressDisplay; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11999 = &MAINMENU_OnPressUpdateIpAddressDisplay; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12000 = &UIMENU_TCPIPOptions; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12001 = &MAINMENU_DisableControlIfDataNonZero; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12002 = &MAINMENU_DisableControlIfDataNonZero2; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12003 = &UIMENU_CreateBattleNetAccount; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12004 = &UIMENU_BackgroundAndExpansionText; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12005 = &MAINMENU_FilterNewlineKey; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12006 = &MAINMENU_PollRevisionCheckPump; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12007 = &MAINMENU_OnPressCreateBattleNetAccount; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12008 = &MAINMENU_ScrollListExUp; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12009 = &MAINMENU_ScrollListExDown; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12010 = &UIMENU_AreYouSureToCreateHardcoreCharacter; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12011 = &MAINMENU_ValidateCharacterName; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12012 = &MAINMENU_CountNameSeparators; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12013 = &MAINMENU_ValidateCharacterNameCallback; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12014 = &MAINMENU_ValidatePasswordChangeForm; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12015 = &MAINMENU_OnPressToggleLadderFlag; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12016 = &MAINMENU_OnPressToggleExpansionFlag; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12017 = &MAINMENU_SetClassDescriptionTooltip; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12018 = &MAINMENU_SetSorceressDescription; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12019 = &MAINMENU_SetAmazonDescription; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12020 = &MAINMENU_SetAssassinDescription; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12021 = &MAINMENU_SetDruidDescription; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12022 = &MAINMENU_SetNecromancerDescription; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12023 = &MAINMENU_SetBarbarianDescription; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12024 = &MAINMENU_SetPaladinDescription; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12025 = &LAUNCHER_SetExitAppModeResult; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12026 = &MAINMENU_AddRealmToList; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12027 = &MAINMENU_FreeRealmList; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12028 = &MAINMENU_CompareRealmNames; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12029 = &MAINMENU_GetRealmCount; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12030 = &MAINMENU_GetRealmName; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12031 = &MAINMENU_GetRealmDescription; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12032 = static_cast<int (__stdcall *)(int)>(&MAINMENU_ReturnTrue); }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12033 = &SAVEFILE_FindAllSaveFiles; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12034 = &MAINMENU_OnPressGotoCharacterSelect; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12035 = &Test; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12036 = &MAINMENU_AppendCreditsEnd; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12037 = &MAINMENU_LoadCreditsFile; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12038 = &MAINMENU_SyncCreditsColumns; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12039 = &Unreferenced_00431020; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12040 = &Unreferenced_00431040; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12041 = &MAINMENU_DisplayCredits; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12042 = &MAINMENU_InitCreditsScreen; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12043 = &MAINMENU_GetCinematicsLevel; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12044 = &UIMENU_SelectCinematics; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12045 = &UIMENU_PleaseInsertExpansionCdWithNotWorkingCancelButton; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12046 = &MAINMENU_ShowCinematicsMenu; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12047 = &GetAndDispatchAllPossible; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12048 = &UIMENU_PlayCutScene; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12049 = &MAINMENU_OnPressSetInsertPlayCd; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12050 = &MAINMENUS_OnPressSetInsertPlayCd_ForCinematicDisc; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12051 = &MAINMENU_ShowCinematicsMenuAndSetFlag; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12052 = &MAINMENU_PollDisconnectFlagPump; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12053 = &UIMENU_PleaseInsertCinematicDiscWithCancelAndNotWorkingOkButtons; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12054 = &fpRequiredUserAction; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12055 = &MAINMENU_OnPressTcpIpOptions; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12056 = &MAINMENU_DetectDoubleClick; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12057 = &UIMENU_ShowRealmNameOnButton; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12058 = &MAINMENU_CleanupSoundAndClearMessageLoop; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12059 = &Unreferenced_00431c60; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12060 = &MAINMENU_HandleNetworkPacket; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12061 = &MAINMENU_ClearLoopFlagPump; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12062 = &UIMENU_TCPIPAddressInput; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12063 = &MAINMENU_OnPressStartTcpIpTimer; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12064 = &MAINMENU_CreateGameServerThreadPump; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12065 = &MAINMENU_SetSelectedClassInINI; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12066 = &MAINMENU_OnPressGotoCharacterSelect_Unref_00431f50; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12067 = &MAINMENU_CheckCharacterSaveFileExists; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12068 = &MAINMENU_OnPressGotoCharacterSelect_Unref_00432020; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12069 = &MAINMENU_OnPressGotoCharacterSelect_Unref_00432040; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12070 = &MAINMENU_OnPressInvokeCurrentMenuInstance; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12071 = &MAINMENU_SaveAccountAndPasswordToINI; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12072 = &UIMENU_ChangePassword; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12073 = &MAINMENU_OnPressChangePassword_Unref_00432300; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12074 = &MAINMENU_OnPressSaveAccountNameAndShowDisconnected; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12075 = &MAINMENU_OnPressShowDisconnectedFromBattleNet2; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12076 = &MAINMENU_IsD2GSJoinErrorRecoverable; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12077 = &MAINMENU_PollMCPThreadStatus; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12078 = &MAINMENU_PollMCPThreadStatusPump; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12079 = &MAINMENU_ConnectToRealm; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12080 = &UIMENU_PleaseReadAfterCreatingAccount; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12081 = &IMAGE_LoadPredefinedImagesEx; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12082 = &MAINMENU_OnPressDestroyFormList; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12083 = &MAINMENU_AdjustFormsForKorean; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12084 = &MAINMENU_PollMCPConnectionPump; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12085 = &MAINMENU_PollMCPCharLogonPump; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12086 = &MAINMENU_PollMCPJoinGamePump; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12087 = &MAINMENU_PollMCPCreateGamePump; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12088 = &MAINMENU_SetMultilineText; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12089 = &UIMENU_CreatePopupWithContent; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12090 = &UIMENU_CreatePopupWithContentAndFooter; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12091 = &UIMENU_CrashingCantTestIt; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12092 = &MAINMENU_ShowPopupDialog; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12093 = &Unreferenced_00433440; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12094 = &MAINMENU_ShowPopupWithCancel; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12095 = &UIMENU_CreateSmallPopup; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12096 = &MAINMENU_DismissPopup; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12097 = &MAINMENU_PlayExpansionIntro; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12098 = &MAINMENU_PlayD2Intro; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12099 = &UIMENU_MainMenu; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12100 = &UIMENU_ShowTermsOfService; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12101 = &EDITBOX_Cb_MAINMENU_ValidateCharacterNameCallback; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12102 = &EDITBOX_Cb_MAINMENU_ValidatePasswordChangeForm; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12103 = &ClickOnClassCreate; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12104 = &MAINMENU_QueryAndBuildRealmList; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12105 = &MAINMENU_OnPressCreditsEndCheck; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12106 = &fpInsertPlayCd; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12107 = &fpInsertExpansionCd; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12108 = &MAINMENU_OnPressPlayIntroCinematic; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12109 = &MAINMENU_OnPressPlayAct2StartCinematic; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12110 = &MAINMENU_OnPressPlayAct3StartCinematic; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12111 = &MAINMENU_OnPressPlayAct4StartCinematic; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12112 = &MAINMENU_OnPressPlayAct4EndCinematic; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12113 = &MAINMENU_OnPressPlayExpansionIntroCinematic; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12114 = &MAINMENU_OnPressPlayExpansionOutroCinematic; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12115 = &MAINMENU_OnPressReloadMediaMpqAndReturnToMainMenu; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12116 = &MAINMENU_OnPressShowGatewaySelect; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12117 = &StorePreferedRealmAgain; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12118 = &MAINMENU_OnPressDestroyListsAndReturnToMainMenu; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12119 = &UIMENU_ConnectToServerCallback; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12120 = &MAINMENU_DeleteCharacterOnRealm; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12121 = &MAINMENU_UpgradeCharacterToExpansion; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12122 = &SelectedCharBnetSingleTcpIp; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12123 = &UIMENU_PlayIntroAndReturnToMainScreen; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12124 = &thunk_UIMENU_MainMenu; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12125 = &MAINMENU_OnPressReturnToMainMenu; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11958 = &Unreferenced_0042e5c0; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11959 = &CRYPTO_ByteSwap16Array; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11960 = &CRYPTO_ByteSwap32Array; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11961 = &Unreferenced_0042e610; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11962 = &Unreferenced_0042e620; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11963 = &Unreferenced_0042e630; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11964 = &CRYPTO_ByteSwap64Array; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11965 = &MAINMENU_SetGlobalValue1; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11966 = &MAINMENU_SetGlobalFlag; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11967 = &MAINMENU_GetMainMenuUIActive; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11968 = &IMAGE_LoadPredefinedImages; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11969 = &IMAGE_FreePredefinedImages; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11970 = &D2GFX_SetPaletteForDraw; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11971 = &Unreferenced_0042f370; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11972 = &FORMS_CreateAnyFormFromList; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11973 = &FORMS_DestroyList; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11974 = &FORMS_CreateAnyFormFromListExEx; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11975 = &FORMS_DestroyLists; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11976 = &MAINMENU_CreateMessageBox; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11977 = &MAINMENU_SetConnectFlag; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11978 = &MAINMENU_GetGlobalValue2; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11979 = &UIMENU_PleaseWaitWithCancelButton; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11980 = &MAINMENU_OnPressShowBnetConnectFailedPopup; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11981 = &UIMENU_PleaseWaitWithWorkingCancelButton; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11982 = &FORMS_DestroyListJmp; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11983 = &UIMENU_DownloadingPatch; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11984 = &MAINMENU_UpdateProgressBar; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11985 = &LAUNCHER_ClearPatchDownloadFlag; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11986 = &LAUNCHER_GetPatchDownloadFlag; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11987 = &MAINMENU_ReadBattleNetRegistry; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11988 = &MAINMENU_CheckBattleNetIPFlag; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11989 = &UIMENU_MainScreenBeforeMenu; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11990 = &MAINMENU_CheckFileExists; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11991 = &MAINMENU_GetLocalizedFilePath; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11992 = &MAINMENU_CloseAndLaunchCharSelect; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11993 = &MAINMENU_ValidateCharNameChar; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11994 = &MAINMENUS_EditBoxFilter_ReturnTrue_ForMainMenuAgain; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11995 = &MAINMENU_ValidateGameNameChar; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11996 = &MAINMENUS_EditBoxFilter_ValidateCharName_ForBnetDisconnect; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11997 = &MAINMENUS_EditBoxFilter_ReturnTrue_ForBnetAccountForms; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11998 = &MAINMENU_SetGlobalValue3; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_11999 = &MAINMENU_UpdateIPAddressDisplay; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12000 = &MAINMENU_OnPressUpdateIpAddressDisplay; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12001 = &UIMENU_TCPIPOptions; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12002 = &MAINMENU_DisableControlIfDataNonZero; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12003 = &MAINMENU_DisableControlIfDataNonZero2; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12004 = &UIMENU_CreateBattleNetAccount; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12005 = &UIMENU_BackgroundAndExpansionText; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12006 = &MAINMENU_FilterNewlineKey; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12007 = &MAINMENU_PollRevisionCheckPump; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12008 = &MAINMENU_OnPressCreateBattleNetAccount; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12009 = &MAINMENU_ScrollListExUp; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12010 = &MAINMENU_ScrollListExDown; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12011 = &UIMENU_AreYouSureToCreateHardcoreCharacter; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12012 = &MAINMENU_ValidateCharacterName; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12013 = &MAINMENU_CountNameSeparators; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12014 = &MAINMENU_ValidateCharacterNameCallback; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12015 = &MAINMENU_ValidatePasswordChangeForm; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12016 = &MAINMENU_OnPressToggleLadderFlag; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12017 = &MAINMENU_OnPressToggleExpansionFlag; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12018 = &MAINMENU_SetClassDescriptionTooltip; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12019 = &MAINMENU_SetSorceressDescription; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12020 = &MAINMENU_SetAmazonDescription; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12021 = &MAINMENU_SetAssassinDescription; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12022 = &MAINMENU_SetDruidDescription; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12023 = &MAINMENU_SetNecromancerDescription; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12024 = &MAINMENU_SetBarbarianDescription; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12025 = &MAINMENU_SetPaladinDescription; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12026 = &LAUNCHER_SetExitAppModeResult; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12027 = &MAINMENU_AddRealmToList; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12028 = &MAINMENU_FreeRealmList; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12029 = &MAINMENU_CompareRealmNames; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12030 = &MAINMENU_GetRealmCount; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12031 = &MAINMENU_GetRealmName; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12032 = &MAINMENU_GetRealmDescription; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12033 = static_cast<int (__stdcall *)(int)>(&MAINMENU_ReturnTrue); }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12034 = &SAVEFILE_FindAllSaveFiles; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12035 = &MAINMENU_OnPressGotoCharacterSelect; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12036 = &Test; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12037 = &MAINMENU_AppendCreditsEnd; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12038 = &MAINMENU_LoadCreditsFile; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12039 = &MAINMENU_SyncCreditsColumns; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12040 = &Unreferenced_00431020; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12041 = &Unreferenced_00431040; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12042 = &MAINMENU_DisplayCredits; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12043 = &MAINMENU_InitCreditsScreen; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12044 = &MAINMENU_GetCinematicsLevel; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12045 = &UIMENU_SelectCinematics; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12046 = &UIMENU_PleaseInsertExpansionCdWithNotWorkingCancelButton; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12047 = &MAINMENU_ShowCinematicsMenu; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12048 = &GetAndDispatchAllPossible; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12049 = &UIMENU_PlayCutScene; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12050 = &MAINMENU_OnPressSetInsertPlayCd; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12051 = &MAINMENUS_OnPressSetInsertPlayCd_ForCinematicDisc; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12052 = &MAINMENU_ShowCinematicsMenuAndSetFlag; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12053 = &MAINMENU_PollDisconnectFlagPump; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12054 = &UIMENU_PleaseInsertCinematicDiscWithCancelAndNotWorkingOkButtons; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12055 = &fpRequiredUserAction; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12056 = &MAINMENU_OnPressTcpIpOptions; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12057 = &MAINMENU_DetectDoubleClick; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12058 = &UIMENU_ShowRealmNameOnButton; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12059 = &MAINMENU_CleanupSoundAndClearMessageLoop; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12060 = &Unreferenced_00431c60; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12061 = &MAINMENU_HandleNetworkPacket; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12062 = &MAINMENU_ClearLoopFlagPump; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12063 = &UIMENU_TCPIPAddressInput; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12064 = &MAINMENU_OnPressStartTcpIpTimer; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12065 = &MAINMENU_CreateGameServerThreadPump; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12066 = &MAINMENU_SetSelectedClassInINI; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12067 = &MAINMENU_OnPressGotoCharacterSelect_Unref_00431f50; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12068 = &MAINMENU_CheckCharacterSaveFileExists; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12069 = &MAINMENU_OnPressGotoCharacterSelect_Unref_00432020; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12070 = &MAINMENU_OnPressGotoCharacterSelect_Unref_00432040; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12071 = &MAINMENU_OnPressInvokeCurrentMenuInstance; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12072 = &MAINMENU_SaveAccountAndPasswordToINI; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12073 = &UIMENU_ChangePassword; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12074 = &MAINMENU_OnPressChangePassword_Unref_00432300; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12075 = &MAINMENU_OnPressSaveAccountNameAndShowDisconnected; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12076 = &MAINMENU_OnPressShowDisconnectedFromBattleNet2; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12077 = &MAINMENU_IsD2GSJoinErrorRecoverable; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12078 = &MAINMENU_PollMCPThreadStatus; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12079 = &MAINMENU_PollMCPThreadStatusPump; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12080 = &MAINMENU_ConnectToRealm; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12081 = &UIMENU_PleaseReadAfterCreatingAccount; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12082 = &IMAGE_LoadPredefinedImagesEx; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12083 = &MAINMENU_OnPressDestroyFormList; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12084 = &MAINMENU_AdjustFormsForKorean; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12085 = &MAINMENU_PollMCPConnectionPump; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12086 = &MAINMENU_PollMCPCharLogonPump; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12087 = &MAINMENU_PollMCPJoinGamePump; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12088 = &MAINMENU_PollMCPCreateGamePump; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12089 = &MAINMENU_SetMultilineText; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12090 = &UIMENU_CreatePopupWithContent; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12091 = &UIMENU_CreatePopupWithContentAndFooter; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12092 = &UIMENU_CrashingCantTestIt; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12093 = &MAINMENU_ShowPopupDialog; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12094 = &Unreferenced_00433440; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12095 = &MAINMENU_ShowPopupWithCancel; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12096 = &UIMENU_CreateSmallPopup; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12097 = &MAINMENU_DismissPopup; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12098 = &MAINMENU_PlayExpansionIntro; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12099 = &MAINMENU_PlayD2Intro; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12100 = &UIMENU_MainMenu; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12101 = &UIMENU_ShowTermsOfService; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12102 = &EDITBOX_Cb_MAINMENU_ValidateCharacterNameCallback; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12103 = &EDITBOX_Cb_MAINMENU_ValidatePasswordChangeForm; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12104 = &ClickOnClassCreate; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12105 = &MAINMENU_QueryAndBuildRealmList; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12106 = &MAINMENU_OnPressCreditsEndCheck; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12107 = &fpInsertPlayCd; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12108 = &fpInsertExpansionCd; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12109 = &MAINMENU_OnPressPlayIntroCinematic; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12110 = &MAINMENU_OnPressPlayAct2StartCinematic; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12111 = &MAINMENU_OnPressPlayAct3StartCinematic; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12112 = &MAINMENU_OnPressPlayAct4StartCinematic; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12113 = &MAINMENU_OnPressPlayAct4EndCinematic; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12114 = &MAINMENU_OnPressPlayExpansionIntroCinematic; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12115 = &MAINMENU_OnPressPlayExpansionOutroCinematic; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12116 = &MAINMENU_OnPressReloadMediaMpqAndReturnToMainMenu; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12117 = &MAINMENU_OnPressShowGatewaySelect; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12118 = &StorePreferedRealmAgain; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12119 = &MAINMENU_OnPressDestroyListsAndReturnToMainMenu; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12120 = &UIMENU_ConnectToServerCallback; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12121 = &MAINMENU_DeleteCharacterOnRealm; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12122 = &MAINMENU_UpgradeCharacterToExpansion; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12123 = &SelectedCharBnetSingleTcpIp; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12124 = &UIMENU_PlayIntroAndReturnToMainScreen; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12125 = &thunk_UIMENU_MainMenu; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12126 = &MAINMENU_OnPressReturnToMainMenu; }
 #if D2_MAC_CARBON
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12126 = &UIMENU_AndOneMorePleaseWait; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12127 = &UIMENU_AndOneMorePleaseWait; }
 #endif
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12127 = &MAINMENUS_OnPressReturnToMainMenu_ForCreditsAndMainMenuAgain; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12128 = &MAINMENU_HandlePasswordChange; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12129 = &UIMENU_AnotherSmallPopupWithContentAndSomeKindofTypeSelection; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12130 = &MAINMENU_OnPressCancelTermsOfServiceDownload; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12131 = &PlaysBlizzardNorthCutScene; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12132 = &UIMENU_MainMenuAgain; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12133 = &UIMENU_CreateHeroSinglePlayer; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12134 = &fAPPMODE_launcher_ReturnAppMode_Caller; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12135 = &MAINMENU_OnPressSinglePlayer; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12136 = &MAINMENU_OnPressSelectOpenBattleNet; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12137 = &MAINMENU_OnPressSelectBattleNet; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12138 = &MAINMENU_OnPressRealmList; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12139 = &thunk_UIMENU_CreateHeroSinglePlayer; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12140 = &NET_MCP_CLIENT_HandleCharCreation; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12141 = &MAINMENU_OnPressLogIn; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12142 = &MAINMENU_OnPressReturnToMainMenuAgain; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12143 = &MAINMENU_OnPressNewAccountNoticeOk; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12144 = &MAINMENU_OnPressDestroyListAndReturnToMainMenuAgain; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12145 = &MAINMENU_SetUIActiveAndMainMenuAgain; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12146 = &Unreferenced_00436340; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12147 = &MAINMENU_OnPressCommitNewCharacterAndStartGame; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12148 = &MAINMENU_OnPressCreateHeroSinglePlayer; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12149 = &UIMENU_ConfirmCreateCharacter; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12150 = &MAINMENU_OnSubmitCreateBattleNetAccount; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12151 = &MAINMENU_OnPressCreateCharacterOk; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12152 = &MAINMENU_ClearBnetProgressBarAndTimer; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12153 = &MAINMENU_BnetConnectionProgress; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12154 = &MAINMENU_IsValidEmailAddress; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12155 = &MAINMENU_OnPressConfirmSkipEmailPopup; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12156 = &MAINMENU_OnPressAcceptEmailAddress; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12157 = &MAINMENU_EnterEmailCleanup; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12158 = &EDITBOX_Cb_MAINMENU_EnterEmailCleanup; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12159 = &UIMENU_EnterEmailAddress; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12160 = &MAINMENU_ReturnOnePump; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12161 = &MAINMENU_EnterEmailCallback; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12162 = &MAINMENU_ShowDisconnectMessage; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12163 = &EDITBOX_Cb_MAINMENU_ShowDisconnectMessage; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12164 = &UIMENU_YouWereDisconnectedFromBattleNet; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12165 = &UIMENU_YouWereDisconnectedFromBattleNet2; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12166 = &MAINMENU_OnPressChangePassword; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12167 = &MAINMENU_OnPressShowDisconnectedFromBattleNet; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12168 = &MAINMENU_OnPressReturnToMainMenuAgain_ForBnetDisconnected2; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12169 = &MAINMENU_ShowDisconnectMessage2; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12170 = &EDITBOX_Cb_MAINMENU_ShowDisconnectMessage2; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12171 = &UIMENU_YouWereDisconnectedFromBattleNet3; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12172 = &MAINMENU_OnPressShowDisconnectedFromBattleNet2_ForBnetDisconnected3; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12173 = &LAUNCHER_BnetConnectionPollCallback; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12174 = &UIMENU_ConnectinToBattleNetWitProgressDots; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12175 = &MAINMENU_OnPressSubmitEmailAddress; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12176 = &MAINMENU_OnPressShowDisconnectedFromBattleNet2Alt2; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12177 = &thunk_UIMENU_YouWereDisconnectedFromBattleNet3; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12178 = &MAINMENU_HandleEmailChange; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12179 = &MAINMENU_OnSubmitResetPassword; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12180 = &MAINMENU_GetTime32; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12181 = &MAINMENU_TestFlag0x20; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12182 = &MAINMENU_GetFlagBits8To12; }
-namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12183 = &LAUNCHER_PollBNConnectionPump; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12128 = &MAINMENUS_OnPressReturnToMainMenu_ForCreditsAndMainMenuAgain; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12129 = &MAINMENU_HandlePasswordChange; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12130 = &UIMENU_AnotherSmallPopupWithContentAndSomeKindofTypeSelection; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12131 = &MAINMENU_OnPressCancelTermsOfServiceDownload; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12132 = &PlaysBlizzardNorthCutScene; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12133 = &UIMENU_MainMenuAgain; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12134 = &UIMENU_CreateHeroSinglePlayer; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12135 = &fAPPMODE_launcher_ReturnAppMode_Caller; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12136 = &MAINMENU_OnPressSinglePlayer; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12137 = &MAINMENU_OnPressSelectOpenBattleNet; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12138 = &MAINMENU_OnPressSelectBattleNet; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12139 = &MAINMENU_OnPressRealmList; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12140 = &thunk_UIMENU_CreateHeroSinglePlayer; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12141 = &NET_MCP_CLIENT_HandleCharCreation; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12142 = &MAINMENU_OnPressLogIn; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12143 = &MAINMENU_OnPressReturnToMainMenuAgain; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12144 = &MAINMENU_OnPressNewAccountNoticeOk; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12145 = &MAINMENU_OnPressDestroyListAndReturnToMainMenuAgain; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12146 = &MAINMENU_SetUIActiveAndMainMenuAgain; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12147 = &Unreferenced_00436340; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12148 = &MAINMENU_OnPressCommitNewCharacterAndStartGame; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12149 = &MAINMENU_OnPressCreateHeroSinglePlayer; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12150 = &UIMENU_ConfirmCreateCharacter; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12151 = &MAINMENU_OnSubmitCreateBattleNetAccount; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12152 = &MAINMENU_OnPressCreateCharacterOk; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12153 = &MAINMENU_ClearBnetProgressBarAndTimer; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12154 = &MAINMENU_BnetConnectionProgress; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12155 = &MAINMENU_IsValidEmailAddress; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12156 = &MAINMENU_OnPressConfirmSkipEmailPopup; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12157 = &MAINMENU_OnPressAcceptEmailAddress; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12158 = &MAINMENU_EnterEmailCleanup; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12159 = &EDITBOX_Cb_MAINMENU_EnterEmailCleanup; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12160 = &UIMENU_EnterEmailAddress; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12161 = &MAINMENU_ReturnOnePump; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12162 = &MAINMENU_EnterEmailCallback; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12163 = &MAINMENU_ShowDisconnectMessage; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12164 = &EDITBOX_Cb_MAINMENU_ShowDisconnectMessage; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12165 = &UIMENU_YouWereDisconnectedFromBattleNet; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12166 = &UIMENU_YouWereDisconnectedFromBattleNet2; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12167 = &MAINMENU_OnPressChangePassword; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12168 = &MAINMENU_OnPressShowDisconnectedFromBattleNet; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12169 = &MAINMENU_OnPressReturnToMainMenuAgain_ForBnetDisconnected2; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12170 = &MAINMENU_ShowDisconnectMessage2; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12171 = &EDITBOX_Cb_MAINMENU_ShowDisconnectMessage2; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12172 = &UIMENU_YouWereDisconnectedFromBattleNet3; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12173 = &MAINMENU_OnPressShowDisconnectedFromBattleNet2_ForBnetDisconnected3; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12174 = &LAUNCHER_BnetConnectionPollCallback; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12175 = &UIMENU_ConnectinToBattleNetWitProgressDots; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12176 = &MAINMENU_OnPressSubmitEmailAddress; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12177 = &MAINMENU_OnPressShowDisconnectedFromBattleNet2Alt2; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12178 = &thunk_UIMENU_YouWereDisconnectedFromBattleNet3; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12179 = &MAINMENU_HandleEmailChange; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12180 = &MAINMENU_OnSubmitResetPassword; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12181 = &MAINMENU_GetTime32; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12182 = &MAINMENU_TestFlag0x20; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12183 = &MAINMENU_GetFlagBits8To12; }
+namespace D2Launch::MainMenus { constexpr auto d2lua_ov_12184 = &LAUNCHER_PollBNConnectionPump; }
 
 #if !D2_MAC_CARBON
-D2LUA_OV_CHECK("D2Launch.MainMenus.FORMS_DestroyEncoderContext_Thunk_Unref_0041f930", ::D2Launch::MainMenus::d2lua_ov_11955, "vp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.FORMS_DestroyEncoderContext_Thunk_Unref_0041f930", ::D2Launch::MainMenus::d2lua_ov_11956, "vp");
 #endif
 #if !D2_MAC_CARBON
-D2LUA_OV_CHECK("D2Launch.MainMenus.FORMS_DestroyEncoderContext_Thunk_Unref_0041f940", ::D2Launch::MainMenus::d2lua_ov_11956, "vp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.FORMS_DestroyEncoderContext_Thunk_Unref_0041f940", ::D2Launch::MainMenus::d2lua_ov_11957, "vp");
 #endif
-D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_0042e5c0", ::D2Launch::MainMenus::d2lua_ov_11957, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.CRYPTO_ByteSwap16Array", ::D2Launch::MainMenus::d2lua_ov_11958, "vpn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.CRYPTO_ByteSwap32Array", ::D2Launch::MainMenus::d2lua_ov_11959, "ppn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_0042e610", ::D2Launch::MainMenus::d2lua_ov_11960, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_0042e620", ::D2Launch::MainMenus::d2lua_ov_11961, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_0042e630", ::D2Launch::MainMenus::d2lua_ov_11962, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.CRYPTO_ByteSwap64Array", ::D2Launch::MainMenus::d2lua_ov_11963, "ppp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetGlobalValue1", ::D2Launch::MainMenus::d2lua_ov_11964, "vp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetGlobalFlag", ::D2Launch::MainMenus::d2lua_ov_11965, "vn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetMainMenuUIActive", ::D2Launch::MainMenus::d2lua_ov_11966, "n");
-D2LUA_OV_CHECK("D2Launch.MainMenus.IMAGE_LoadPredefinedImages", ::D2Launch::MainMenus::d2lua_ov_11967, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.IMAGE_FreePredefinedImages", ::D2Launch::MainMenus::d2lua_ov_11968, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.D2GFX_SetPaletteForDraw", ::D2Launch::MainMenus::d2lua_ov_11969, "npp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_0042f370", ::D2Launch::MainMenus::d2lua_ov_11970, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.FORMS_CreateAnyFormFromList", ::D2Launch::MainMenus::d2lua_ov_11971, "pn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.FORMS_DestroyList", ::D2Launch::MainMenus::d2lua_ov_11972, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.FORMS_CreateAnyFormFromListExEx", ::D2Launch::MainMenus::d2lua_ov_11973, "pn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.FORMS_DestroyLists", ::D2Launch::MainMenus::d2lua_ov_11974, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_CreateMessageBox", ::D2Launch::MainMenus::d2lua_ov_11975, "vppnnppnn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetConnectFlag", ::D2Launch::MainMenus::d2lua_ov_11976, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetGlobalValue2", ::D2Launch::MainMenus::d2lua_ov_11977, "n");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_PleaseWaitWithCancelButton", ::D2Launch::MainMenus::d2lua_ov_11978, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressShowBnetConnectFailedPopup", ::D2Launch::MainMenus::d2lua_ov_11979, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_PleaseWaitWithWorkingCancelButton", ::D2Launch::MainMenus::d2lua_ov_11980, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.FORMS_DestroyListJmp", ::D2Launch::MainMenus::d2lua_ov_11981, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_DownloadingPatch", ::D2Launch::MainMenus::d2lua_ov_11982, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_UpdateProgressBar", ::D2Launch::MainMenus::d2lua_ov_11983, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.LAUNCHER_ClearPatchDownloadFlag", ::D2Launch::MainMenus::d2lua_ov_11984, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.LAUNCHER_GetPatchDownloadFlag", ::D2Launch::MainMenus::d2lua_ov_11985, "n");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ReadBattleNetRegistry", ::D2Launch::MainMenus::d2lua_ov_11986, "n");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_CheckBattleNetIPFlag", ::D2Launch::MainMenus::d2lua_ov_11987, "n");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_MainScreenBeforeMenu", ::D2Launch::MainMenus::d2lua_ov_11988, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_CheckFileExists", ::D2Launch::MainMenus::d2lua_ov_11989, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetLocalizedFilePath", ::D2Launch::MainMenus::d2lua_ov_11990, "vppp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_CloseAndLaunchCharSelect", ::D2Launch::MainMenus::d2lua_ov_11991, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ValidateCharNameChar", ::D2Launch::MainMenus::d2lua_ov_11992, "npnp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENUS_EditBoxFilter_ReturnTrue_ForMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_11993, "npnp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ValidateGameNameChar", ::D2Launch::MainMenus::d2lua_ov_11994, "npnp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENUS_EditBoxFilter_ValidateCharName_ForBnetDisconnect", ::D2Launch::MainMenus::d2lua_ov_11995, "npnp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENUS_EditBoxFilter_ReturnTrue_ForBnetAccountForms", ::D2Launch::MainMenus::d2lua_ov_11996, "npnp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetGlobalValue3", ::D2Launch::MainMenus::d2lua_ov_11997, "vn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_UpdateIPAddressDisplay", ::D2Launch::MainMenus::d2lua_ov_11998, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressUpdateIpAddressDisplay", ::D2Launch::MainMenus::d2lua_ov_11999, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_TCPIPOptions", ::D2Launch::MainMenus::d2lua_ov_12000, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_DisableControlIfDataNonZero", ::D2Launch::MainMenus::d2lua_ov_12001, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_DisableControlIfDataNonZero2", ::D2Launch::MainMenus::d2lua_ov_12002, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_CreateBattleNetAccount", ::D2Launch::MainMenus::d2lua_ov_12003, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_BackgroundAndExpansionText", ::D2Launch::MainMenus::d2lua_ov_12004, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_FilterNewlineKey", ::D2Launch::MainMenus::d2lua_ov_12005, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PollRevisionCheckPump", ::D2Launch::MainMenus::d2lua_ov_12006, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressCreateBattleNetAccount", ::D2Launch::MainMenus::d2lua_ov_12007, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ScrollListExUp", ::D2Launch::MainMenus::d2lua_ov_12008, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ScrollListExDown", ::D2Launch::MainMenus::d2lua_ov_12009, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_AreYouSureToCreateHardcoreCharacter", ::D2Launch::MainMenus::d2lua_ov_12010, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ValidateCharacterName", ::D2Launch::MainMenus::d2lua_ov_12011, "npnp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_CountNameSeparators", ::D2Launch::MainMenus::d2lua_ov_12012, "npn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ValidateCharacterNameCallback", ::D2Launch::MainMenus::d2lua_ov_12013, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ValidatePasswordChangeForm", ::D2Launch::MainMenus::d2lua_ov_12014, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressToggleLadderFlag", ::D2Launch::MainMenus::d2lua_ov_12015, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressToggleExpansionFlag", ::D2Launch::MainMenus::d2lua_ov_12016, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetClassDescriptionTooltip", ::D2Launch::MainMenus::d2lua_ov_12017, "nnnnn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetSorceressDescription", ::D2Launch::MainMenus::d2lua_ov_12018, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetAmazonDescription", ::D2Launch::MainMenus::d2lua_ov_12019, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetAssassinDescription", ::D2Launch::MainMenus::d2lua_ov_12020, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetDruidDescription", ::D2Launch::MainMenus::d2lua_ov_12021, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetNecromancerDescription", ::D2Launch::MainMenus::d2lua_ov_12022, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetBarbarianDescription", ::D2Launch::MainMenus::d2lua_ov_12023, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetPaladinDescription", ::D2Launch::MainMenus::d2lua_ov_12024, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.LAUNCHER_SetExitAppModeResult", ::D2Launch::MainMenus::d2lua_ov_12025, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_AddRealmToList", ::D2Launch::MainMenus::d2lua_ov_12026, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_FreeRealmList", ::D2Launch::MainMenus::d2lua_ov_12027, "n");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_CompareRealmNames", ::D2Launch::MainMenus::d2lua_ov_12028, "npp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetRealmCount", ::D2Launch::MainMenus::d2lua_ov_12029, "n");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetRealmName", ::D2Launch::MainMenus::d2lua_ov_12030, "pn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetRealmDescription", ::D2Launch::MainMenus::d2lua_ov_12031, "pn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ReturnTrue", ::D2Launch::MainMenus::d2lua_ov_12032, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.SAVEFILE_FindAllSaveFiles", ::D2Launch::MainMenus::d2lua_ov_12033, "n");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressGotoCharacterSelect", ::D2Launch::MainMenus::d2lua_ov_12034, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.Test", ::D2Launch::MainMenus::d2lua_ov_12035, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_AppendCreditsEnd", ::D2Launch::MainMenus::d2lua_ov_12036, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_LoadCreditsFile", ::D2Launch::MainMenus::d2lua_ov_12037, "pp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SyncCreditsColumns", ::D2Launch::MainMenus::d2lua_ov_12038, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_00431020", ::D2Launch::MainMenus::d2lua_ov_12039, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_00431040", ::D2Launch::MainMenus::d2lua_ov_12040, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_DisplayCredits", ::D2Launch::MainMenus::d2lua_ov_12041, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_InitCreditsScreen", ::D2Launch::MainMenus::d2lua_ov_12042, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetCinematicsLevel", ::D2Launch::MainMenus::d2lua_ov_12043, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_SelectCinematics", ::D2Launch::MainMenus::d2lua_ov_12044, "vn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_PleaseInsertExpansionCdWithNotWorkingCancelButton", ::D2Launch::MainMenus::d2lua_ov_12045, "vn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ShowCinematicsMenu", ::D2Launch::MainMenus::d2lua_ov_12046, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.GetAndDispatchAllPossible", ::D2Launch::MainMenus::d2lua_ov_12047, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_PlayCutScene", ::D2Launch::MainMenus::d2lua_ov_12048, "vpp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressSetInsertPlayCd", ::D2Launch::MainMenus::d2lua_ov_12049, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENUS_OnPressSetInsertPlayCd_ForCinematicDisc", ::D2Launch::MainMenus::d2lua_ov_12050, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ShowCinematicsMenuAndSetFlag", ::D2Launch::MainMenus::d2lua_ov_12051, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PollDisconnectFlagPump", ::D2Launch::MainMenus::d2lua_ov_12052, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_PleaseInsertCinematicDiscWithCancelAndNotWorkingOkButtons", ::D2Launch::MainMenus::d2lua_ov_12053, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.fpRequiredUserAction", ::D2Launch::MainMenus::d2lua_ov_12054, "n");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressTcpIpOptions", ::D2Launch::MainMenus::d2lua_ov_12055, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_DetectDoubleClick", ::D2Launch::MainMenus::d2lua_ov_12056, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_ShowRealmNameOnButton", ::D2Launch::MainMenus::d2lua_ov_12057, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_CleanupSoundAndClearMessageLoop", ::D2Launch::MainMenus::d2lua_ov_12058, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_00431c60", ::D2Launch::MainMenus::d2lua_ov_12059, "vpn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_HandleNetworkPacket", ::D2Launch::MainMenus::d2lua_ov_12060, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ClearLoopFlagPump", ::D2Launch::MainMenus::d2lua_ov_12061, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_TCPIPAddressInput", ::D2Launch::MainMenus::d2lua_ov_12062, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressStartTcpIpTimer", ::D2Launch::MainMenus::d2lua_ov_12063, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_CreateGameServerThreadPump", ::D2Launch::MainMenus::d2lua_ov_12064, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetSelectedClassInINI", ::D2Launch::MainMenus::d2lua_ov_12065, "vn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressGotoCharacterSelect_Unref_00431f50", ::D2Launch::MainMenus::d2lua_ov_12066, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_CheckCharacterSaveFileExists", ::D2Launch::MainMenus::d2lua_ov_12067, "n");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressGotoCharacterSelect_Unref_00432020", ::D2Launch::MainMenus::d2lua_ov_12068, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressGotoCharacterSelect_Unref_00432040", ::D2Launch::MainMenus::d2lua_ov_12069, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressInvokeCurrentMenuInstance", ::D2Launch::MainMenus::d2lua_ov_12070, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SaveAccountAndPasswordToINI", ::D2Launch::MainMenus::d2lua_ov_12071, "vpp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_ChangePassword", ::D2Launch::MainMenus::d2lua_ov_12072, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressChangePassword_Unref_00432300", ::D2Launch::MainMenus::d2lua_ov_12073, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressSaveAccountNameAndShowDisconnected", ::D2Launch::MainMenus::d2lua_ov_12074, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressShowDisconnectedFromBattleNet2", ::D2Launch::MainMenus::d2lua_ov_12075, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_IsD2GSJoinErrorRecoverable", ::D2Launch::MainMenus::d2lua_ov_12076, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PollMCPThreadStatus", ::D2Launch::MainMenus::d2lua_ov_12077, "n");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PollMCPThreadStatusPump", ::D2Launch::MainMenus::d2lua_ov_12078, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ConnectToRealm", ::D2Launch::MainMenus::d2lua_ov_12079, "npn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_PleaseReadAfterCreatingAccount", ::D2Launch::MainMenus::d2lua_ov_12080, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.IMAGE_LoadPredefinedImagesEx", ::D2Launch::MainMenus::d2lua_ov_12081, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressDestroyFormList", ::D2Launch::MainMenus::d2lua_ov_12082, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_AdjustFormsForKorean", ::D2Launch::MainMenus::d2lua_ov_12083, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PollMCPConnectionPump", ::D2Launch::MainMenus::d2lua_ov_12084, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PollMCPCharLogonPump", ::D2Launch::MainMenus::d2lua_ov_12085, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PollMCPJoinGamePump", ::D2Launch::MainMenus::d2lua_ov_12086, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PollMCPCreateGamePump", ::D2Launch::MainMenus::d2lua_ov_12087, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetMultilineText", ::D2Launch::MainMenus::d2lua_ov_12088, "nppnb");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_CreatePopupWithContent", ::D2Launch::MainMenus::d2lua_ov_12089, "vppp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_CreatePopupWithContentAndFooter", ::D2Launch::MainMenus::d2lua_ov_12090, "vpppp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_CrashingCantTestIt", ::D2Launch::MainMenus::d2lua_ov_12091, "vppppp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ShowPopupDialog", ::D2Launch::MainMenus::d2lua_ov_12092, "vppn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_00433440", ::D2Launch::MainMenus::d2lua_ov_12093, "vpp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ShowPopupWithCancel", ::D2Launch::MainMenus::d2lua_ov_12094, "vpp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_CreateSmallPopup", ::D2Launch::MainMenus::d2lua_ov_12095, "vpp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_DismissPopup", ::D2Launch::MainMenus::d2lua_ov_12096, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PlayExpansionIntro", ::D2Launch::MainMenus::d2lua_ov_12097, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PlayD2Intro", ::D2Launch::MainMenus::d2lua_ov_12098, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_MainMenu", ::D2Launch::MainMenus::d2lua_ov_12099, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_ShowTermsOfService", ::D2Launch::MainMenus::d2lua_ov_12100, "n");
-D2LUA_OV_CHECK("D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_ValidateCharacterNameCallback", ::D2Launch::MainMenus::d2lua_ov_12101, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_ValidatePasswordChangeForm", ::D2Launch::MainMenus::d2lua_ov_12102, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.ClickOnClassCreate", ::D2Launch::MainMenus::d2lua_ov_12103, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_QueryAndBuildRealmList", ::D2Launch::MainMenus::d2lua_ov_12104, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressCreditsEndCheck", ::D2Launch::MainMenus::d2lua_ov_12105, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.fpInsertPlayCd", ::D2Launch::MainMenus::d2lua_ov_12106, "n");
-D2LUA_OV_CHECK("D2Launch.MainMenus.fpInsertExpansionCd", ::D2Launch::MainMenus::d2lua_ov_12107, "n");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressPlayIntroCinematic", ::D2Launch::MainMenus::d2lua_ov_12108, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressPlayAct2StartCinematic", ::D2Launch::MainMenus::d2lua_ov_12109, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressPlayAct3StartCinematic", ::D2Launch::MainMenus::d2lua_ov_12110, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressPlayAct4StartCinematic", ::D2Launch::MainMenus::d2lua_ov_12111, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressPlayAct4EndCinematic", ::D2Launch::MainMenus::d2lua_ov_12112, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressPlayExpansionIntroCinematic", ::D2Launch::MainMenus::d2lua_ov_12113, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressPlayExpansionOutroCinematic", ::D2Launch::MainMenus::d2lua_ov_12114, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressReloadMediaMpqAndReturnToMainMenu", ::D2Launch::MainMenus::d2lua_ov_12115, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressShowGatewaySelect", ::D2Launch::MainMenus::d2lua_ov_12116, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.StorePreferedRealmAgain", ::D2Launch::MainMenus::d2lua_ov_12117, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressDestroyListsAndReturnToMainMenu", ::D2Launch::MainMenus::d2lua_ov_12118, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_ConnectToServerCallback", ::D2Launch::MainMenus::d2lua_ov_12119, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_DeleteCharacterOnRealm", ::D2Launch::MainMenus::d2lua_ov_12120, "npp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_UpgradeCharacterToExpansion", ::D2Launch::MainMenus::d2lua_ov_12121, "npp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.SelectedCharBnetSingleTcpIp", ::D2Launch::MainMenus::d2lua_ov_12122, "npnnp");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_PlayIntroAndReturnToMainScreen", ::D2Launch::MainMenus::d2lua_ov_12123, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.thunk_UIMENU_MainMenu", ::D2Launch::MainMenus::d2lua_ov_12124, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressReturnToMainMenu", ::D2Launch::MainMenus::d2lua_ov_12125, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_0042e5c0", ::D2Launch::MainMenus::d2lua_ov_11958, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.CRYPTO_ByteSwap16Array", ::D2Launch::MainMenus::d2lua_ov_11959, "vpn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.CRYPTO_ByteSwap32Array", ::D2Launch::MainMenus::d2lua_ov_11960, "ppn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_0042e610", ::D2Launch::MainMenus::d2lua_ov_11961, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_0042e620", ::D2Launch::MainMenus::d2lua_ov_11962, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_0042e630", ::D2Launch::MainMenus::d2lua_ov_11963, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.CRYPTO_ByteSwap64Array", ::D2Launch::MainMenus::d2lua_ov_11964, "ppp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetGlobalValue1", ::D2Launch::MainMenus::d2lua_ov_11965, "vp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetGlobalFlag", ::D2Launch::MainMenus::d2lua_ov_11966, "vn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetMainMenuUIActive", ::D2Launch::MainMenus::d2lua_ov_11967, "n");
+D2LUA_OV_CHECK("D2Launch.MainMenus.IMAGE_LoadPredefinedImages", ::D2Launch::MainMenus::d2lua_ov_11968, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.IMAGE_FreePredefinedImages", ::D2Launch::MainMenus::d2lua_ov_11969, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.D2GFX_SetPaletteForDraw", ::D2Launch::MainMenus::d2lua_ov_11970, "npp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_0042f370", ::D2Launch::MainMenus::d2lua_ov_11971, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.FORMS_CreateAnyFormFromList", ::D2Launch::MainMenus::d2lua_ov_11972, "pn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.FORMS_DestroyList", ::D2Launch::MainMenus::d2lua_ov_11973, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.FORMS_CreateAnyFormFromListExEx", ::D2Launch::MainMenus::d2lua_ov_11974, "pn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.FORMS_DestroyLists", ::D2Launch::MainMenus::d2lua_ov_11975, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_CreateMessageBox", ::D2Launch::MainMenus::d2lua_ov_11976, "vppnnppnn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetConnectFlag", ::D2Launch::MainMenus::d2lua_ov_11977, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetGlobalValue2", ::D2Launch::MainMenus::d2lua_ov_11978, "n");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_PleaseWaitWithCancelButton", ::D2Launch::MainMenus::d2lua_ov_11979, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressShowBnetConnectFailedPopup", ::D2Launch::MainMenus::d2lua_ov_11980, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_PleaseWaitWithWorkingCancelButton", ::D2Launch::MainMenus::d2lua_ov_11981, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.FORMS_DestroyListJmp", ::D2Launch::MainMenus::d2lua_ov_11982, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_DownloadingPatch", ::D2Launch::MainMenus::d2lua_ov_11983, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_UpdateProgressBar", ::D2Launch::MainMenus::d2lua_ov_11984, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.LAUNCHER_ClearPatchDownloadFlag", ::D2Launch::MainMenus::d2lua_ov_11985, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.LAUNCHER_GetPatchDownloadFlag", ::D2Launch::MainMenus::d2lua_ov_11986, "n");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ReadBattleNetRegistry", ::D2Launch::MainMenus::d2lua_ov_11987, "n");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_CheckBattleNetIPFlag", ::D2Launch::MainMenus::d2lua_ov_11988, "n");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_MainScreenBeforeMenu", ::D2Launch::MainMenus::d2lua_ov_11989, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_CheckFileExists", ::D2Launch::MainMenus::d2lua_ov_11990, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetLocalizedFilePath", ::D2Launch::MainMenus::d2lua_ov_11991, "vppp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_CloseAndLaunchCharSelect", ::D2Launch::MainMenus::d2lua_ov_11992, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ValidateCharNameChar", ::D2Launch::MainMenus::d2lua_ov_11993, "npnp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENUS_EditBoxFilter_ReturnTrue_ForMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_11994, "npnp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ValidateGameNameChar", ::D2Launch::MainMenus::d2lua_ov_11995, "npnp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENUS_EditBoxFilter_ValidateCharName_ForBnetDisconnect", ::D2Launch::MainMenus::d2lua_ov_11996, "npnp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENUS_EditBoxFilter_ReturnTrue_ForBnetAccountForms", ::D2Launch::MainMenus::d2lua_ov_11997, "npnp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetGlobalValue3", ::D2Launch::MainMenus::d2lua_ov_11998, "vn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_UpdateIPAddressDisplay", ::D2Launch::MainMenus::d2lua_ov_11999, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressUpdateIpAddressDisplay", ::D2Launch::MainMenus::d2lua_ov_12000, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_TCPIPOptions", ::D2Launch::MainMenus::d2lua_ov_12001, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_DisableControlIfDataNonZero", ::D2Launch::MainMenus::d2lua_ov_12002, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_DisableControlIfDataNonZero2", ::D2Launch::MainMenus::d2lua_ov_12003, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_CreateBattleNetAccount", ::D2Launch::MainMenus::d2lua_ov_12004, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_BackgroundAndExpansionText", ::D2Launch::MainMenus::d2lua_ov_12005, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_FilterNewlineKey", ::D2Launch::MainMenus::d2lua_ov_12006, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PollRevisionCheckPump", ::D2Launch::MainMenus::d2lua_ov_12007, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressCreateBattleNetAccount", ::D2Launch::MainMenus::d2lua_ov_12008, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ScrollListExUp", ::D2Launch::MainMenus::d2lua_ov_12009, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ScrollListExDown", ::D2Launch::MainMenus::d2lua_ov_12010, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_AreYouSureToCreateHardcoreCharacter", ::D2Launch::MainMenus::d2lua_ov_12011, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ValidateCharacterName", ::D2Launch::MainMenus::d2lua_ov_12012, "npnp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_CountNameSeparators", ::D2Launch::MainMenus::d2lua_ov_12013, "npn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ValidateCharacterNameCallback", ::D2Launch::MainMenus::d2lua_ov_12014, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ValidatePasswordChangeForm", ::D2Launch::MainMenus::d2lua_ov_12015, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressToggleLadderFlag", ::D2Launch::MainMenus::d2lua_ov_12016, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressToggleExpansionFlag", ::D2Launch::MainMenus::d2lua_ov_12017, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetClassDescriptionTooltip", ::D2Launch::MainMenus::d2lua_ov_12018, "nnnnn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetSorceressDescription", ::D2Launch::MainMenus::d2lua_ov_12019, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetAmazonDescription", ::D2Launch::MainMenus::d2lua_ov_12020, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetAssassinDescription", ::D2Launch::MainMenus::d2lua_ov_12021, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetDruidDescription", ::D2Launch::MainMenus::d2lua_ov_12022, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetNecromancerDescription", ::D2Launch::MainMenus::d2lua_ov_12023, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetBarbarianDescription", ::D2Launch::MainMenus::d2lua_ov_12024, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetPaladinDescription", ::D2Launch::MainMenus::d2lua_ov_12025, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.LAUNCHER_SetExitAppModeResult", ::D2Launch::MainMenus::d2lua_ov_12026, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_AddRealmToList", ::D2Launch::MainMenus::d2lua_ov_12027, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_FreeRealmList", ::D2Launch::MainMenus::d2lua_ov_12028, "n");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_CompareRealmNames", ::D2Launch::MainMenus::d2lua_ov_12029, "npp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetRealmCount", ::D2Launch::MainMenus::d2lua_ov_12030, "n");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetRealmName", ::D2Launch::MainMenus::d2lua_ov_12031, "pn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetRealmDescription", ::D2Launch::MainMenus::d2lua_ov_12032, "pn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ReturnTrue", ::D2Launch::MainMenus::d2lua_ov_12033, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.SAVEFILE_FindAllSaveFiles", ::D2Launch::MainMenus::d2lua_ov_12034, "n");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressGotoCharacterSelect", ::D2Launch::MainMenus::d2lua_ov_12035, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.Test", ::D2Launch::MainMenus::d2lua_ov_12036, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_AppendCreditsEnd", ::D2Launch::MainMenus::d2lua_ov_12037, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_LoadCreditsFile", ::D2Launch::MainMenus::d2lua_ov_12038, "pp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SyncCreditsColumns", ::D2Launch::MainMenus::d2lua_ov_12039, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_00431020", ::D2Launch::MainMenus::d2lua_ov_12040, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_00431040", ::D2Launch::MainMenus::d2lua_ov_12041, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_DisplayCredits", ::D2Launch::MainMenus::d2lua_ov_12042, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_InitCreditsScreen", ::D2Launch::MainMenus::d2lua_ov_12043, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetCinematicsLevel", ::D2Launch::MainMenus::d2lua_ov_12044, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_SelectCinematics", ::D2Launch::MainMenus::d2lua_ov_12045, "vn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_PleaseInsertExpansionCdWithNotWorkingCancelButton", ::D2Launch::MainMenus::d2lua_ov_12046, "vn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ShowCinematicsMenu", ::D2Launch::MainMenus::d2lua_ov_12047, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.GetAndDispatchAllPossible", ::D2Launch::MainMenus::d2lua_ov_12048, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_PlayCutScene", ::D2Launch::MainMenus::d2lua_ov_12049, "vpp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressSetInsertPlayCd", ::D2Launch::MainMenus::d2lua_ov_12050, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENUS_OnPressSetInsertPlayCd_ForCinematicDisc", ::D2Launch::MainMenus::d2lua_ov_12051, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ShowCinematicsMenuAndSetFlag", ::D2Launch::MainMenus::d2lua_ov_12052, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PollDisconnectFlagPump", ::D2Launch::MainMenus::d2lua_ov_12053, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_PleaseInsertCinematicDiscWithCancelAndNotWorkingOkButtons", ::D2Launch::MainMenus::d2lua_ov_12054, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.fpRequiredUserAction", ::D2Launch::MainMenus::d2lua_ov_12055, "n");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressTcpIpOptions", ::D2Launch::MainMenus::d2lua_ov_12056, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_DetectDoubleClick", ::D2Launch::MainMenus::d2lua_ov_12057, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_ShowRealmNameOnButton", ::D2Launch::MainMenus::d2lua_ov_12058, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_CleanupSoundAndClearMessageLoop", ::D2Launch::MainMenus::d2lua_ov_12059, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_00431c60", ::D2Launch::MainMenus::d2lua_ov_12060, "vpn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_HandleNetworkPacket", ::D2Launch::MainMenus::d2lua_ov_12061, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ClearLoopFlagPump", ::D2Launch::MainMenus::d2lua_ov_12062, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_TCPIPAddressInput", ::D2Launch::MainMenus::d2lua_ov_12063, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressStartTcpIpTimer", ::D2Launch::MainMenus::d2lua_ov_12064, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_CreateGameServerThreadPump", ::D2Launch::MainMenus::d2lua_ov_12065, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetSelectedClassInINI", ::D2Launch::MainMenus::d2lua_ov_12066, "vn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressGotoCharacterSelect_Unref_00431f50", ::D2Launch::MainMenus::d2lua_ov_12067, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_CheckCharacterSaveFileExists", ::D2Launch::MainMenus::d2lua_ov_12068, "n");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressGotoCharacterSelect_Unref_00432020", ::D2Launch::MainMenus::d2lua_ov_12069, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressGotoCharacterSelect_Unref_00432040", ::D2Launch::MainMenus::d2lua_ov_12070, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressInvokeCurrentMenuInstance", ::D2Launch::MainMenus::d2lua_ov_12071, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SaveAccountAndPasswordToINI", ::D2Launch::MainMenus::d2lua_ov_12072, "vpp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_ChangePassword", ::D2Launch::MainMenus::d2lua_ov_12073, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressChangePassword_Unref_00432300", ::D2Launch::MainMenus::d2lua_ov_12074, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressSaveAccountNameAndShowDisconnected", ::D2Launch::MainMenus::d2lua_ov_12075, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressShowDisconnectedFromBattleNet2", ::D2Launch::MainMenus::d2lua_ov_12076, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_IsD2GSJoinErrorRecoverable", ::D2Launch::MainMenus::d2lua_ov_12077, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PollMCPThreadStatus", ::D2Launch::MainMenus::d2lua_ov_12078, "n");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PollMCPThreadStatusPump", ::D2Launch::MainMenus::d2lua_ov_12079, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ConnectToRealm", ::D2Launch::MainMenus::d2lua_ov_12080, "npn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_PleaseReadAfterCreatingAccount", ::D2Launch::MainMenus::d2lua_ov_12081, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.IMAGE_LoadPredefinedImagesEx", ::D2Launch::MainMenus::d2lua_ov_12082, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressDestroyFormList", ::D2Launch::MainMenus::d2lua_ov_12083, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_AdjustFormsForKorean", ::D2Launch::MainMenus::d2lua_ov_12084, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PollMCPConnectionPump", ::D2Launch::MainMenus::d2lua_ov_12085, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PollMCPCharLogonPump", ::D2Launch::MainMenus::d2lua_ov_12086, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PollMCPJoinGamePump", ::D2Launch::MainMenus::d2lua_ov_12087, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PollMCPCreateGamePump", ::D2Launch::MainMenus::d2lua_ov_12088, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetMultilineText", ::D2Launch::MainMenus::d2lua_ov_12089, "nppnb");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_CreatePopupWithContent", ::D2Launch::MainMenus::d2lua_ov_12090, "vppp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_CreatePopupWithContentAndFooter", ::D2Launch::MainMenus::d2lua_ov_12091, "vpppp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_CrashingCantTestIt", ::D2Launch::MainMenus::d2lua_ov_12092, "vppppp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ShowPopupDialog", ::D2Launch::MainMenus::d2lua_ov_12093, "vppn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_00433440", ::D2Launch::MainMenus::d2lua_ov_12094, "vpp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ShowPopupWithCancel", ::D2Launch::MainMenus::d2lua_ov_12095, "vpp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_CreateSmallPopup", ::D2Launch::MainMenus::d2lua_ov_12096, "vpp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_DismissPopup", ::D2Launch::MainMenus::d2lua_ov_12097, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PlayExpansionIntro", ::D2Launch::MainMenus::d2lua_ov_12098, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_PlayD2Intro", ::D2Launch::MainMenus::d2lua_ov_12099, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_MainMenu", ::D2Launch::MainMenus::d2lua_ov_12100, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_ShowTermsOfService", ::D2Launch::MainMenus::d2lua_ov_12101, "n");
+D2LUA_OV_CHECK("D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_ValidateCharacterNameCallback", ::D2Launch::MainMenus::d2lua_ov_12102, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_ValidatePasswordChangeForm", ::D2Launch::MainMenus::d2lua_ov_12103, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.ClickOnClassCreate", ::D2Launch::MainMenus::d2lua_ov_12104, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_QueryAndBuildRealmList", ::D2Launch::MainMenus::d2lua_ov_12105, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressCreditsEndCheck", ::D2Launch::MainMenus::d2lua_ov_12106, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.fpInsertPlayCd", ::D2Launch::MainMenus::d2lua_ov_12107, "n");
+D2LUA_OV_CHECK("D2Launch.MainMenus.fpInsertExpansionCd", ::D2Launch::MainMenus::d2lua_ov_12108, "n");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressPlayIntroCinematic", ::D2Launch::MainMenus::d2lua_ov_12109, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressPlayAct2StartCinematic", ::D2Launch::MainMenus::d2lua_ov_12110, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressPlayAct3StartCinematic", ::D2Launch::MainMenus::d2lua_ov_12111, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressPlayAct4StartCinematic", ::D2Launch::MainMenus::d2lua_ov_12112, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressPlayAct4EndCinematic", ::D2Launch::MainMenus::d2lua_ov_12113, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressPlayExpansionIntroCinematic", ::D2Launch::MainMenus::d2lua_ov_12114, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressPlayExpansionOutroCinematic", ::D2Launch::MainMenus::d2lua_ov_12115, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressReloadMediaMpqAndReturnToMainMenu", ::D2Launch::MainMenus::d2lua_ov_12116, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressShowGatewaySelect", ::D2Launch::MainMenus::d2lua_ov_12117, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.StorePreferedRealmAgain", ::D2Launch::MainMenus::d2lua_ov_12118, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressDestroyListsAndReturnToMainMenu", ::D2Launch::MainMenus::d2lua_ov_12119, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_ConnectToServerCallback", ::D2Launch::MainMenus::d2lua_ov_12120, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_DeleteCharacterOnRealm", ::D2Launch::MainMenus::d2lua_ov_12121, "npp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_UpgradeCharacterToExpansion", ::D2Launch::MainMenus::d2lua_ov_12122, "npp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.SelectedCharBnetSingleTcpIp", ::D2Launch::MainMenus::d2lua_ov_12123, "npnnp");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_PlayIntroAndReturnToMainScreen", ::D2Launch::MainMenus::d2lua_ov_12124, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.thunk_UIMENU_MainMenu", ::D2Launch::MainMenus::d2lua_ov_12125, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressReturnToMainMenu", ::D2Launch::MainMenus::d2lua_ov_12126, "np");
 #if D2_MAC_CARBON
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_AndOneMorePleaseWait", ::D2Launch::MainMenus::d2lua_ov_12126, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_AndOneMorePleaseWait", ::D2Launch::MainMenus::d2lua_ov_12127, "np");
 #endif
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENUS_OnPressReturnToMainMenu_ForCreditsAndMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12127, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_HandlePasswordChange", ::D2Launch::MainMenus::d2lua_ov_12128, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_AnotherSmallPopupWithContentAndSomeKindofTypeSelection", ::D2Launch::MainMenus::d2lua_ov_12129, "vppn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressCancelTermsOfServiceDownload", ::D2Launch::MainMenus::d2lua_ov_12130, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.PlaysBlizzardNorthCutScene", ::D2Launch::MainMenus::d2lua_ov_12131, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_MainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12132, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_CreateHeroSinglePlayer", ::D2Launch::MainMenus::d2lua_ov_12133, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.fAPPMODE_launcher_ReturnAppMode_Caller", ::D2Launch::MainMenus::d2lua_ov_12134, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressSinglePlayer", ::D2Launch::MainMenus::d2lua_ov_12135, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressSelectOpenBattleNet", ::D2Launch::MainMenus::d2lua_ov_12136, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressSelectBattleNet", ::D2Launch::MainMenus::d2lua_ov_12137, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressRealmList", ::D2Launch::MainMenus::d2lua_ov_12138, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.thunk_UIMENU_CreateHeroSinglePlayer", ::D2Launch::MainMenus::d2lua_ov_12139, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.NET_MCP_CLIENT_HandleCharCreation", ::D2Launch::MainMenus::d2lua_ov_12140, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressLogIn", ::D2Launch::MainMenus::d2lua_ov_12141, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressReturnToMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12142, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressNewAccountNoticeOk", ::D2Launch::MainMenus::d2lua_ov_12143, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressDestroyListAndReturnToMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12144, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetUIActiveAndMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12145, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_00436340", ::D2Launch::MainMenus::d2lua_ov_12146, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressCommitNewCharacterAndStartGame", ::D2Launch::MainMenus::d2lua_ov_12147, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressCreateHeroSinglePlayer", ::D2Launch::MainMenus::d2lua_ov_12148, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_ConfirmCreateCharacter", ::D2Launch::MainMenus::d2lua_ov_12149, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnSubmitCreateBattleNetAccount", ::D2Launch::MainMenus::d2lua_ov_12150, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressCreateCharacterOk", ::D2Launch::MainMenus::d2lua_ov_12151, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ClearBnetProgressBarAndTimer", ::D2Launch::MainMenus::d2lua_ov_12152, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_BnetConnectionProgress", ::D2Launch::MainMenus::d2lua_ov_12153, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_IsValidEmailAddress", ::D2Launch::MainMenus::d2lua_ov_12154, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressConfirmSkipEmailPopup", ::D2Launch::MainMenus::d2lua_ov_12155, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressAcceptEmailAddress", ::D2Launch::MainMenus::d2lua_ov_12156, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_EnterEmailCleanup", ::D2Launch::MainMenus::d2lua_ov_12157, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_EnterEmailCleanup", ::D2Launch::MainMenus::d2lua_ov_12158, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_EnterEmailAddress", ::D2Launch::MainMenus::d2lua_ov_12159, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ReturnOnePump", ::D2Launch::MainMenus::d2lua_ov_12160, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_EnterEmailCallback", ::D2Launch::MainMenus::d2lua_ov_12161, "n");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ShowDisconnectMessage", ::D2Launch::MainMenus::d2lua_ov_12162, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_ShowDisconnectMessage", ::D2Launch::MainMenus::d2lua_ov_12163, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_YouWereDisconnectedFromBattleNet", ::D2Launch::MainMenus::d2lua_ov_12164, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_YouWereDisconnectedFromBattleNet2", ::D2Launch::MainMenus::d2lua_ov_12165, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressChangePassword", ::D2Launch::MainMenus::d2lua_ov_12166, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressShowDisconnectedFromBattleNet", ::D2Launch::MainMenus::d2lua_ov_12167, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressReturnToMainMenuAgain_ForBnetDisconnected2", ::D2Launch::MainMenus::d2lua_ov_12168, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ShowDisconnectMessage2", ::D2Launch::MainMenus::d2lua_ov_12169, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_ShowDisconnectMessage2", ::D2Launch::MainMenus::d2lua_ov_12170, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_YouWereDisconnectedFromBattleNet3", ::D2Launch::MainMenus::d2lua_ov_12171, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressShowDisconnectedFromBattleNet2_ForBnetDisconnected3", ::D2Launch::MainMenus::d2lua_ov_12172, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.LAUNCHER_BnetConnectionPollCallback", ::D2Launch::MainMenus::d2lua_ov_12173, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_ConnectinToBattleNetWitProgressDots", ::D2Launch::MainMenus::d2lua_ov_12174, "v");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressSubmitEmailAddress", ::D2Launch::MainMenus::d2lua_ov_12175, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressShowDisconnectedFromBattleNet2Alt2", ::D2Launch::MainMenus::d2lua_ov_12176, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.thunk_UIMENU_YouWereDisconnectedFromBattleNet3", ::D2Launch::MainMenus::d2lua_ov_12177, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_HandleEmailChange", ::D2Launch::MainMenus::d2lua_ov_12178, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnSubmitResetPassword", ::D2Launch::MainMenus::d2lua_ov_12179, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetTime32", ::D2Launch::MainMenus::d2lua_ov_12180, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_TestFlag0x20", ::D2Launch::MainMenus::d2lua_ov_12181, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetFlagBits8To12", ::D2Launch::MainMenus::d2lua_ov_12182, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.LAUNCHER_PollBNConnectionPump", ::D2Launch::MainMenus::d2lua_ov_12183, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENUS_OnPressReturnToMainMenu_ForCreditsAndMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12128, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_HandlePasswordChange", ::D2Launch::MainMenus::d2lua_ov_12129, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_AnotherSmallPopupWithContentAndSomeKindofTypeSelection", ::D2Launch::MainMenus::d2lua_ov_12130, "vppn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressCancelTermsOfServiceDownload", ::D2Launch::MainMenus::d2lua_ov_12131, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.PlaysBlizzardNorthCutScene", ::D2Launch::MainMenus::d2lua_ov_12132, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_MainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12133, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_CreateHeroSinglePlayer", ::D2Launch::MainMenus::d2lua_ov_12134, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.fAPPMODE_launcher_ReturnAppMode_Caller", ::D2Launch::MainMenus::d2lua_ov_12135, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressSinglePlayer", ::D2Launch::MainMenus::d2lua_ov_12136, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressSelectOpenBattleNet", ::D2Launch::MainMenus::d2lua_ov_12137, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressSelectBattleNet", ::D2Launch::MainMenus::d2lua_ov_12138, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressRealmList", ::D2Launch::MainMenus::d2lua_ov_12139, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.thunk_UIMENU_CreateHeroSinglePlayer", ::D2Launch::MainMenus::d2lua_ov_12140, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.NET_MCP_CLIENT_HandleCharCreation", ::D2Launch::MainMenus::d2lua_ov_12141, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressLogIn", ::D2Launch::MainMenus::d2lua_ov_12142, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressReturnToMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12143, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressNewAccountNoticeOk", ::D2Launch::MainMenus::d2lua_ov_12144, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressDestroyListAndReturnToMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12145, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_SetUIActiveAndMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12146, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.Unreferenced_00436340", ::D2Launch::MainMenus::d2lua_ov_12147, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressCommitNewCharacterAndStartGame", ::D2Launch::MainMenus::d2lua_ov_12148, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressCreateHeroSinglePlayer", ::D2Launch::MainMenus::d2lua_ov_12149, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_ConfirmCreateCharacter", ::D2Launch::MainMenus::d2lua_ov_12150, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnSubmitCreateBattleNetAccount", ::D2Launch::MainMenus::d2lua_ov_12151, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressCreateCharacterOk", ::D2Launch::MainMenus::d2lua_ov_12152, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ClearBnetProgressBarAndTimer", ::D2Launch::MainMenus::d2lua_ov_12153, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_BnetConnectionProgress", ::D2Launch::MainMenus::d2lua_ov_12154, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_IsValidEmailAddress", ::D2Launch::MainMenus::d2lua_ov_12155, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressConfirmSkipEmailPopup", ::D2Launch::MainMenus::d2lua_ov_12156, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressAcceptEmailAddress", ::D2Launch::MainMenus::d2lua_ov_12157, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_EnterEmailCleanup", ::D2Launch::MainMenus::d2lua_ov_12158, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_EnterEmailCleanup", ::D2Launch::MainMenus::d2lua_ov_12159, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_EnterEmailAddress", ::D2Launch::MainMenus::d2lua_ov_12160, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ReturnOnePump", ::D2Launch::MainMenus::d2lua_ov_12161, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_EnterEmailCallback", ::D2Launch::MainMenus::d2lua_ov_12162, "n");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ShowDisconnectMessage", ::D2Launch::MainMenus::d2lua_ov_12163, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_ShowDisconnectMessage", ::D2Launch::MainMenus::d2lua_ov_12164, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_YouWereDisconnectedFromBattleNet", ::D2Launch::MainMenus::d2lua_ov_12165, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_YouWereDisconnectedFromBattleNet2", ::D2Launch::MainMenus::d2lua_ov_12166, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressChangePassword", ::D2Launch::MainMenus::d2lua_ov_12167, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressShowDisconnectedFromBattleNet", ::D2Launch::MainMenus::d2lua_ov_12168, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressReturnToMainMenuAgain_ForBnetDisconnected2", ::D2Launch::MainMenus::d2lua_ov_12169, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_ShowDisconnectMessage2", ::D2Launch::MainMenus::d2lua_ov_12170, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_ShowDisconnectMessage2", ::D2Launch::MainMenus::d2lua_ov_12171, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_YouWereDisconnectedFromBattleNet3", ::D2Launch::MainMenus::d2lua_ov_12172, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressShowDisconnectedFromBattleNet2_ForBnetDisconnected3", ::D2Launch::MainMenus::d2lua_ov_12173, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.LAUNCHER_BnetConnectionPollCallback", ::D2Launch::MainMenus::d2lua_ov_12174, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_ConnectinToBattleNetWitProgressDots", ::D2Launch::MainMenus::d2lua_ov_12175, "v");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressSubmitEmailAddress", ::D2Launch::MainMenus::d2lua_ov_12176, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressShowDisconnectedFromBattleNet2Alt2", ::D2Launch::MainMenus::d2lua_ov_12177, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.thunk_UIMENU_YouWereDisconnectedFromBattleNet3", ::D2Launch::MainMenus::d2lua_ov_12178, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_HandleEmailChange", ::D2Launch::MainMenus::d2lua_ov_12179, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnSubmitResetPassword", ::D2Launch::MainMenus::d2lua_ov_12180, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetTime32", ::D2Launch::MainMenus::d2lua_ov_12181, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_TestFlag0x20", ::D2Launch::MainMenus::d2lua_ov_12182, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetFlagBits8To12", ::D2Launch::MainMenus::d2lua_ov_12183, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.LAUNCHER_PollBNConnectionPump", ::D2Launch::MainMenus::d2lua_ov_12184, "nn");
 
 static const D2LuaOvEntry s_aEntries[] = {
 #if !D2_MAC_CARBON
-    D2LUA_OV(11955, "D2Launch.MainMenus.FORMS_DestroyEncoderContext_Thunk_Unref_0041f930", ::D2Launch::MainMenus::d2lua_ov_11955, 4, "vp", "uint32_t"),
+    D2LUA_OV(11956, "D2Launch.MainMenus.FORMS_DestroyEncoderContext_Thunk_Unref_0041f930", ::D2Launch::MainMenus::d2lua_ov_11956, 4, "vp", "uint32_t"),
 #endif
 #if !D2_MAC_CARBON
-    D2LUA_OV(11956, "D2Launch.MainMenus.FORMS_DestroyEncoderContext_Thunk_Unref_0041f940", ::D2Launch::MainMenus::d2lua_ov_11956, 4, "vp", "uint32_t"),
+    D2LUA_OV(11957, "D2Launch.MainMenus.FORMS_DestroyEncoderContext_Thunk_Unref_0041f940", ::D2Launch::MainMenus::d2lua_ov_11957, 4, "vp", "uint32_t"),
 #endif
-    D2LUA_OV(11957, "D2Launch.MainMenus.Unreferenced_0042e5c0", ::D2Launch::MainMenus::d2lua_ov_11957, 4, "nn", ""),
-    D2LUA_OV(11958, "D2Launch.MainMenus.CRYPTO_ByteSwap16Array", ::D2Launch::MainMenus::d2lua_ov_11958, 4, "vpn", "uint16_t"),
-    D2LUA_OV(11959, "D2Launch.MainMenus.CRYPTO_ByteSwap32Array", ::D2Launch::MainMenus::d2lua_ov_11959, 4, "ppn", "uint16_t|uint16_t"),
-    D2LUA_OV(11960, "D2Launch.MainMenus.Unreferenced_0042e610", ::D2Launch::MainMenus::d2lua_ov_11960, 4, "np", "uint16_t"),
-    D2LUA_OV(11961, "D2Launch.MainMenus.Unreferenced_0042e620", ::D2Launch::MainMenus::d2lua_ov_11961, 4, "np", "uint16_t"),
-    D2LUA_OV(11962, "D2Launch.MainMenus.Unreferenced_0042e630", ::D2Launch::MainMenus::d2lua_ov_11962, 4, "np", "uint16_t"),
-    D2LUA_OV(11963, "D2Launch.MainMenus.CRYPTO_ByteSwap64Array", ::D2Launch::MainMenus::d2lua_ov_11963, 4, "ppp", "uint16_t|uint16_t|uint16_t"),
-    D2LUA_OV(11964, "D2Launch.MainMenus.MAINMENU_SetGlobalValue1", ::D2Launch::MainMenus::d2lua_ov_11964, 4, "vp", "pfnUIMenuInstance"),
-    D2LUA_OV(11965, "D2Launch.MainMenus.MAINMENU_SetGlobalFlag", ::D2Launch::MainMenus::d2lua_ov_11965, 4, "vn", ""),
-    D2LUA_OV(11966, "D2Launch.MainMenus.MAINMENU_GetMainMenuUIActive", ::D2Launch::MainMenus::d2lua_ov_11966, 4, "n", ""),
-    D2LUA_OV(11967, "D2Launch.MainMenus.IMAGE_LoadPredefinedImages", ::D2Launch::MainMenus::d2lua_ov_11967, 4, "v", ""),
-    D2LUA_OV(11968, "D2Launch.MainMenus.IMAGE_FreePredefinedImages", ::D2Launch::MainMenus::d2lua_ov_11968, 4, "v", ""),
-    D2LUA_OV(11969, "D2Launch.MainMenus.D2GFX_SetPaletteForDraw", ::D2Launch::MainMenus::d2lua_ov_11969, 4, "npp", "char|char"),
-    D2LUA_OV(11970, "D2Launch.MainMenus.Unreferenced_0042f370", ::D2Launch::MainMenus::d2lua_ov_11970, 4, "v", ""),
-    D2LUA_OV(11971, "D2Launch.MainMenus.FORMS_CreateAnyFormFromList", ::D2Launch::MainMenus::d2lua_ov_11971, 4, "pn", "D2ControlStrc"),
-    D2LUA_OV(11972, "D2Launch.MainMenus.FORMS_DestroyList", ::D2Launch::MainMenus::d2lua_ov_11972, 4, "v", ""),
-    D2LUA_OV(11973, "D2Launch.MainMenus.FORMS_CreateAnyFormFromListExEx", ::D2Launch::MainMenus::d2lua_ov_11973, 4, "pn", "D2ControlStrc"),
-    D2LUA_OV(11974, "D2Launch.MainMenus.FORMS_DestroyLists", ::D2Launch::MainMenus::d2lua_ov_11974, 4, "v", ""),
-    D2LUA_OV(11975, "D2Launch.MainMenus.MAINMENU_CreateMessageBox", ::D2Launch::MainMenus::d2lua_ov_11975, 4, "vppnnppnn", "uint16_t|uint16_t|OnPress|OnPress"),
-    D2LUA_OV(11976, "D2Launch.MainMenus.MAINMENU_SetConnectFlag", ::D2Launch::MainMenus::d2lua_ov_11976, 4, "v", ""),
-    D2LUA_OV(11977, "D2Launch.MainMenus.MAINMENU_GetGlobalValue2", ::D2Launch::MainMenus::d2lua_ov_11977, 4, "n", ""),
-    D2LUA_OV(11978, "D2Launch.MainMenus.UIMENU_PleaseWaitWithCancelButton", ::D2Launch::MainMenus::d2lua_ov_11978, 4, "v", ""),
-    D2LUA_OV(11979, "D2Launch.MainMenus.MAINMENU_OnPressShowBnetConnectFailedPopup", ::D2Launch::MainMenus::d2lua_ov_11979, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11980, "D2Launch.MainMenus.UIMENU_PleaseWaitWithWorkingCancelButton", ::D2Launch::MainMenus::d2lua_ov_11980, 4, "v", ""),
-    D2LUA_OV(11981, "D2Launch.MainMenus.FORMS_DestroyListJmp", ::D2Launch::MainMenus::d2lua_ov_11981, 4, "v", ""),
-    D2LUA_OV(11982, "D2Launch.MainMenus.UIMENU_DownloadingPatch", ::D2Launch::MainMenus::d2lua_ov_11982, 4, "v", ""),
-    D2LUA_OV(11983, "D2Launch.MainMenus.MAINMENU_UpdateProgressBar", ::D2Launch::MainMenus::d2lua_ov_11983, 4, "v", ""),
-    D2LUA_OV(11984, "D2Launch.MainMenus.LAUNCHER_ClearPatchDownloadFlag", ::D2Launch::MainMenus::d2lua_ov_11984, 4, "v", ""),
-    D2LUA_OV(11985, "D2Launch.MainMenus.LAUNCHER_GetPatchDownloadFlag", ::D2Launch::MainMenus::d2lua_ov_11985, 4, "n", ""),
-    D2LUA_OV(11986, "D2Launch.MainMenus.MAINMENU_ReadBattleNetRegistry", ::D2Launch::MainMenus::d2lua_ov_11986, 4, "n", ""),
-    D2LUA_OV(11987, "D2Launch.MainMenus.MAINMENU_CheckBattleNetIPFlag", ::D2Launch::MainMenus::d2lua_ov_11987, 4, "n", ""),
-    D2LUA_OV(11988, "D2Launch.MainMenus.UIMENU_MainScreenBeforeMenu", ::D2Launch::MainMenus::d2lua_ov_11988, 4, "v", ""),
-    D2LUA_OV(11989, "D2Launch.MainMenus.MAINMENU_CheckFileExists", ::D2Launch::MainMenus::d2lua_ov_11989, 4, "np", "char"),
-    D2LUA_OV(11990, "D2Launch.MainMenus.MAINMENU_GetLocalizedFilePath", ::D2Launch::MainMenus::d2lua_ov_11990, 4, "vppp", "char|char|char"),
-    D2LUA_OV(11991, "D2Launch.MainMenus.MAINMENU_CloseAndLaunchCharSelect", ::D2Launch::MainMenus::d2lua_ov_11991, 4, "v", ""),
-    D2LUA_OV(11992, "D2Launch.MainMenus.MAINMENU_ValidateCharNameChar", ::D2Launch::MainMenus::d2lua_ov_11992, 4, "npnp", "D2WinEditBox|char"),
-    D2LUA_OV(11993, "D2Launch.MainMenus.MAINMENUS_EditBoxFilter_ReturnTrue_ForMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_11993, 4, "npnp", "D2WinEditBox|char"),
-    D2LUA_OV(11994, "D2Launch.MainMenus.MAINMENU_ValidateGameNameChar", ::D2Launch::MainMenus::d2lua_ov_11994, 4, "npnp", "D2WinEditBox|char"),
-    D2LUA_OV(11995, "D2Launch.MainMenus.MAINMENUS_EditBoxFilter_ValidateCharName_ForBnetDisconnect", ::D2Launch::MainMenus::d2lua_ov_11995, 4, "npnp", "D2WinEditBox|char"),
-    D2LUA_OV(11996, "D2Launch.MainMenus.MAINMENUS_EditBoxFilter_ReturnTrue_ForBnetAccountForms", ::D2Launch::MainMenus::d2lua_ov_11996, 4, "npnp", "D2WinEditBox|char"),
-    D2LUA_OV(11997, "D2Launch.MainMenus.MAINMENU_SetGlobalValue3", ::D2Launch::MainMenus::d2lua_ov_11997, 4, "vn", ""),
-    D2LUA_OV(11998, "D2Launch.MainMenus.MAINMENU_UpdateIPAddressDisplay", ::D2Launch::MainMenus::d2lua_ov_11998, 4, "v", ""),
-    D2LUA_OV(11999, "D2Launch.MainMenus.MAINMENU_OnPressUpdateIpAddressDisplay", ::D2Launch::MainMenus::d2lua_ov_11999, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12000, "D2Launch.MainMenus.UIMENU_TCPIPOptions", ::D2Launch::MainMenus::d2lua_ov_12000, 4, "v", ""),
-    D2LUA_OV(12001, "D2Launch.MainMenus.MAINMENU_DisableControlIfDataNonZero", ::D2Launch::MainMenus::d2lua_ov_12001, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12002, "D2Launch.MainMenus.MAINMENU_DisableControlIfDataNonZero2", ::D2Launch::MainMenus::d2lua_ov_12002, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12003, "D2Launch.MainMenus.UIMENU_CreateBattleNetAccount", ::D2Launch::MainMenus::d2lua_ov_12003, 4, "v", ""),
-    D2LUA_OV(12004, "D2Launch.MainMenus.UIMENU_BackgroundAndExpansionText", ::D2Launch::MainMenus::d2lua_ov_12004, 4, "v", ""),
-    D2LUA_OV(12005, "D2Launch.MainMenus.MAINMENU_FilterNewlineKey", ::D2Launch::MainMenus::d2lua_ov_12005, 4, "nn", ""),
-    D2LUA_OV(12006, "D2Launch.MainMenus.MAINMENU_PollRevisionCheckPump", ::D2Launch::MainMenus::d2lua_ov_12006, 4, "nn", ""),
-    D2LUA_OV(12007, "D2Launch.MainMenus.MAINMENU_OnPressCreateBattleNetAccount", ::D2Launch::MainMenus::d2lua_ov_12007, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12008, "D2Launch.MainMenus.MAINMENU_ScrollListExUp", ::D2Launch::MainMenus::d2lua_ov_12008, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12009, "D2Launch.MainMenus.MAINMENU_ScrollListExDown", ::D2Launch::MainMenus::d2lua_ov_12009, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12010, "D2Launch.MainMenus.UIMENU_AreYouSureToCreateHardcoreCharacter", ::D2Launch::MainMenus::d2lua_ov_12010, 4, "v", ""),
-    D2LUA_OV(12011, "D2Launch.MainMenus.MAINMENU_ValidateCharacterName", ::D2Launch::MainMenus::d2lua_ov_12011, 4, "npnp", "D2WinEditBox|char"),
-    D2LUA_OV(12012, "D2Launch.MainMenus.MAINMENU_CountNameSeparators", ::D2Launch::MainMenus::d2lua_ov_12012, 4, "npn", "char"),
-    D2LUA_OV(12013, "D2Launch.MainMenus.MAINMENU_ValidateCharacterNameCallback", ::D2Launch::MainMenus::d2lua_ov_12013, 4, "v", ""),
-    D2LUA_OV(12014, "D2Launch.MainMenus.MAINMENU_ValidatePasswordChangeForm", ::D2Launch::MainMenus::d2lua_ov_12014, 4, "v", ""),
-    D2LUA_OV(12015, "D2Launch.MainMenus.MAINMENU_OnPressToggleLadderFlag", ::D2Launch::MainMenus::d2lua_ov_12015, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12016, "D2Launch.MainMenus.MAINMENU_OnPressToggleExpansionFlag", ::D2Launch::MainMenus::d2lua_ov_12016, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12017, "D2Launch.MainMenus.MAINMENU_SetClassDescriptionTooltip", ::D2Launch::MainMenus::d2lua_ov_12017, 4, "nnnnn", ""),
-    D2LUA_OV(12018, "D2Launch.MainMenus.MAINMENU_SetSorceressDescription", ::D2Launch::MainMenus::d2lua_ov_12018, 4, "np", "D2WinAnimImageNotifyStrc"),
-    D2LUA_OV(12019, "D2Launch.MainMenus.MAINMENU_SetAmazonDescription", ::D2Launch::MainMenus::d2lua_ov_12019, 4, "np", "D2WinAnimImageNotifyStrc"),
-    D2LUA_OV(12020, "D2Launch.MainMenus.MAINMENU_SetAssassinDescription", ::D2Launch::MainMenus::d2lua_ov_12020, 4, "np", "D2WinAnimImageNotifyStrc"),
-    D2LUA_OV(12021, "D2Launch.MainMenus.MAINMENU_SetDruidDescription", ::D2Launch::MainMenus::d2lua_ov_12021, 4, "np", "D2WinAnimImageNotifyStrc"),
-    D2LUA_OV(12022, "D2Launch.MainMenus.MAINMENU_SetNecromancerDescription", ::D2Launch::MainMenus::d2lua_ov_12022, 4, "np", "D2WinAnimImageNotifyStrc"),
-    D2LUA_OV(12023, "D2Launch.MainMenus.MAINMENU_SetBarbarianDescription", ::D2Launch::MainMenus::d2lua_ov_12023, 4, "np", "D2WinAnimImageNotifyStrc"),
-    D2LUA_OV(12024, "D2Launch.MainMenus.MAINMENU_SetPaladinDescription", ::D2Launch::MainMenus::d2lua_ov_12024, 4, "np", "D2WinAnimImageNotifyStrc"),
-    D2LUA_OV(12025, "D2Launch.MainMenus.LAUNCHER_SetExitAppModeResult", ::D2Launch::MainMenus::d2lua_ov_12025, 4, "v", ""),
-    D2LUA_OV(12026, "D2Launch.MainMenus.MAINMENU_AddRealmToList", ::D2Launch::MainMenus::d2lua_ov_12026, 4, "np", "D2BNetRealmEntryStrc"),
-    D2LUA_OV(12027, "D2Launch.MainMenus.MAINMENU_FreeRealmList", ::D2Launch::MainMenus::d2lua_ov_12027, 4, "n", ""),
-    D2LUA_OV(12028, "D2Launch.MainMenus.MAINMENU_CompareRealmNames", ::D2Launch::MainMenus::d2lua_ov_12028, 4, "npp", "LPCVOID|LPCVOID"),
-    D2LUA_OV(12029, "D2Launch.MainMenus.MAINMENU_GetRealmCount", ::D2Launch::MainMenus::d2lua_ov_12029, 4, "n", ""),
-    D2LUA_OV(12030, "D2Launch.MainMenus.MAINMENU_GetRealmName", ::D2Launch::MainMenus::d2lua_ov_12030, 4, "pn", "char"),
-    D2LUA_OV(12031, "D2Launch.MainMenus.MAINMENU_GetRealmDescription", ::D2Launch::MainMenus::d2lua_ov_12031, 4, "pn", "char"),
-    D2LUA_OV(12032, "D2Launch.MainMenus.MAINMENU_ReturnTrue", ::D2Launch::MainMenus::d2lua_ov_12032, 4, "nn", ""),
-    D2LUA_OV(12033, "D2Launch.MainMenus.SAVEFILE_FindAllSaveFiles", ::D2Launch::MainMenus::d2lua_ov_12033, 4, "n", ""),
-    D2LUA_OV(12034, "D2Launch.MainMenus.MAINMENU_OnPressGotoCharacterSelect", ::D2Launch::MainMenus::d2lua_ov_12034, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12035, "D2Launch.MainMenus.Test", ::D2Launch::MainMenus::d2lua_ov_12035, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12036, "D2Launch.MainMenus.MAINMENU_AppendCreditsEnd", ::D2Launch::MainMenus::d2lua_ov_12036, 4, "v", ""),
-    D2LUA_OV(12037, "D2Launch.MainMenus.MAINMENU_LoadCreditsFile", ::D2Launch::MainMenus::d2lua_ov_12037, 4, "pp", "uint16_t|uint32_t"),
-    D2LUA_OV(12038, "D2Launch.MainMenus.MAINMENU_SyncCreditsColumns", ::D2Launch::MainMenus::d2lua_ov_12038, 4, "v", ""),
-    D2LUA_OV(12039, "D2Launch.MainMenus.Unreferenced_00431020", ::D2Launch::MainMenus::d2lua_ov_12039, 4, "v", ""),
-    D2LUA_OV(12040, "D2Launch.MainMenus.Unreferenced_00431040", ::D2Launch::MainMenus::d2lua_ov_12040, 4, "v", ""),
-    D2LUA_OV(12041, "D2Launch.MainMenus.MAINMENU_DisplayCredits", ::D2Launch::MainMenus::d2lua_ov_12041, 4, "nn", ""),
-    D2LUA_OV(12042, "D2Launch.MainMenus.MAINMENU_InitCreditsScreen", ::D2Launch::MainMenus::d2lua_ov_12042, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12043, "D2Launch.MainMenus.MAINMENU_GetCinematicsLevel", ::D2Launch::MainMenus::d2lua_ov_12043, 4, "nn", ""),
-    D2LUA_OV(12044, "D2Launch.MainMenus.UIMENU_SelectCinematics", ::D2Launch::MainMenus::d2lua_ov_12044, 4, "vn", ""),
-    D2LUA_OV(12045, "D2Launch.MainMenus.UIMENU_PleaseInsertExpansionCdWithNotWorkingCancelButton", ::D2Launch::MainMenus::d2lua_ov_12045, 4, "vn", ""),
-    D2LUA_OV(12046, "D2Launch.MainMenus.MAINMENU_ShowCinematicsMenu", ::D2Launch::MainMenus::d2lua_ov_12046, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12047, "D2Launch.MainMenus.GetAndDispatchAllPossible", ::D2Launch::MainMenus::d2lua_ov_12047, 4, "v", ""),
-    D2LUA_OV(12048, "D2Launch.MainMenus.UIMENU_PlayCutScene", ::D2Launch::MainMenus::d2lua_ov_12048, 4, "vpp", "char|D2ControlMsg"),
-    D2LUA_OV(12049, "D2Launch.MainMenus.MAINMENU_OnPressSetInsertPlayCd", ::D2Launch::MainMenus::d2lua_ov_12049, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12050, "D2Launch.MainMenus.MAINMENUS_OnPressSetInsertPlayCd_ForCinematicDisc", ::D2Launch::MainMenus::d2lua_ov_12050, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12051, "D2Launch.MainMenus.MAINMENU_ShowCinematicsMenuAndSetFlag", ::D2Launch::MainMenus::d2lua_ov_12051, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12052, "D2Launch.MainMenus.MAINMENU_PollDisconnectFlagPump", ::D2Launch::MainMenus::d2lua_ov_12052, 4, "nn", ""),
-    D2LUA_OV(12053, "D2Launch.MainMenus.UIMENU_PleaseInsertCinematicDiscWithCancelAndNotWorkingOkButtons", ::D2Launch::MainMenus::d2lua_ov_12053, 4, "v", ""),
-    D2LUA_OV(12054, "D2Launch.MainMenus.fpRequiredUserAction", ::D2Launch::MainMenus::d2lua_ov_12054, 4, "n", ""),
-    D2LUA_OV(12055, "D2Launch.MainMenus.MAINMENU_OnPressTcpIpOptions", ::D2Launch::MainMenus::d2lua_ov_12055, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12056, "D2Launch.MainMenus.MAINMENU_DetectDoubleClick", ::D2Launch::MainMenus::d2lua_ov_12056, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12057, "D2Launch.MainMenus.UIMENU_ShowRealmNameOnButton", ::D2Launch::MainMenus::d2lua_ov_12057, 4, "v", ""),
-    D2LUA_OV(12058, "D2Launch.MainMenus.MAINMENU_CleanupSoundAndClearMessageLoop", ::D2Launch::MainMenus::d2lua_ov_12058, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12059, "D2Launch.MainMenus.Unreferenced_00431c60", ::D2Launch::MainMenus::d2lua_ov_12059, 4, "vpn", "uint8_t"),
-    D2LUA_OV(12060, "D2Launch.MainMenus.MAINMENU_HandleNetworkPacket", ::D2Launch::MainMenus::d2lua_ov_12060, 4, "nn", ""),
-    D2LUA_OV(12061, "D2Launch.MainMenus.MAINMENU_ClearLoopFlagPump", ::D2Launch::MainMenus::d2lua_ov_12061, 4, "nn", ""),
-    D2LUA_OV(12062, "D2Launch.MainMenus.UIMENU_TCPIPAddressInput", ::D2Launch::MainMenus::d2lua_ov_12062, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12063, "D2Launch.MainMenus.MAINMENU_OnPressStartTcpIpTimer", ::D2Launch::MainMenus::d2lua_ov_12063, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12064, "D2Launch.MainMenus.MAINMENU_CreateGameServerThreadPump", ::D2Launch::MainMenus::d2lua_ov_12064, 4, "nn", ""),
-    D2LUA_OV(12065, "D2Launch.MainMenus.MAINMENU_SetSelectedClassInINI", ::D2Launch::MainMenus::d2lua_ov_12065, 4, "vn", ""),
-    D2LUA_OV(12066, "D2Launch.MainMenus.MAINMENU_OnPressGotoCharacterSelect_Unref_00431f50", ::D2Launch::MainMenus::d2lua_ov_12066, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12067, "D2Launch.MainMenus.MAINMENU_CheckCharacterSaveFileExists", ::D2Launch::MainMenus::d2lua_ov_12067, 4, "n", ""),
-    D2LUA_OV(12068, "D2Launch.MainMenus.MAINMENU_OnPressGotoCharacterSelect_Unref_00432020", ::D2Launch::MainMenus::d2lua_ov_12068, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12069, "D2Launch.MainMenus.MAINMENU_OnPressGotoCharacterSelect_Unref_00432040", ::D2Launch::MainMenus::d2lua_ov_12069, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12070, "D2Launch.MainMenus.MAINMENU_OnPressInvokeCurrentMenuInstance", ::D2Launch::MainMenus::d2lua_ov_12070, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12071, "D2Launch.MainMenus.MAINMENU_SaveAccountAndPasswordToINI", ::D2Launch::MainMenus::d2lua_ov_12071, 4, "vpp", "D2ControlStrc|D2ControlStrc"),
-    D2LUA_OV(12072, "D2Launch.MainMenus.UIMENU_ChangePassword", ::D2Launch::MainMenus::d2lua_ov_12072, 4, "v", ""),
-    D2LUA_OV(12073, "D2Launch.MainMenus.MAINMENU_OnPressChangePassword_Unref_00432300", ::D2Launch::MainMenus::d2lua_ov_12073, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12074, "D2Launch.MainMenus.MAINMENU_OnPressSaveAccountNameAndShowDisconnected", ::D2Launch::MainMenus::d2lua_ov_12074, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12075, "D2Launch.MainMenus.MAINMENU_OnPressShowDisconnectedFromBattleNet2", ::D2Launch::MainMenus::d2lua_ov_12075, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12076, "D2Launch.MainMenus.MAINMENU_IsD2GSJoinErrorRecoverable", ::D2Launch::MainMenus::d2lua_ov_12076, 4, "nn", ""),
-    D2LUA_OV(12077, "D2Launch.MainMenus.MAINMENU_PollMCPThreadStatus", ::D2Launch::MainMenus::d2lua_ov_12077, 4, "n", ""),
-    D2LUA_OV(12078, "D2Launch.MainMenus.MAINMENU_PollMCPThreadStatusPump", ::D2Launch::MainMenus::d2lua_ov_12078, 4, "nn", ""),
-    D2LUA_OV(12079, "D2Launch.MainMenus.MAINMENU_ConnectToRealm", ::D2Launch::MainMenus::d2lua_ov_12079, 4, "npn", "uint8_t"),
-    D2LUA_OV(12080, "D2Launch.MainMenus.UIMENU_PleaseReadAfterCreatingAccount", ::D2Launch::MainMenus::d2lua_ov_12080, 4, "v", ""),
-    D2LUA_OV(12081, "D2Launch.MainMenus.IMAGE_LoadPredefinedImagesEx", ::D2Launch::MainMenus::d2lua_ov_12081, 4, "v", ""),
-    D2LUA_OV(12082, "D2Launch.MainMenus.MAINMENU_OnPressDestroyFormList", ::D2Launch::MainMenus::d2lua_ov_12082, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12083, "D2Launch.MainMenus.MAINMENU_AdjustFormsForKorean", ::D2Launch::MainMenus::d2lua_ov_12083, 4, "v", ""),
-    D2LUA_OV(12084, "D2Launch.MainMenus.MAINMENU_PollMCPConnectionPump", ::D2Launch::MainMenus::d2lua_ov_12084, 4, "nn", ""),
-    D2LUA_OV(12085, "D2Launch.MainMenus.MAINMENU_PollMCPCharLogonPump", ::D2Launch::MainMenus::d2lua_ov_12085, 4, "nn", ""),
-    D2LUA_OV(12086, "D2Launch.MainMenus.MAINMENU_PollMCPJoinGamePump", ::D2Launch::MainMenus::d2lua_ov_12086, 4, "nn", ""),
-    D2LUA_OV(12087, "D2Launch.MainMenus.MAINMENU_PollMCPCreateGamePump", ::D2Launch::MainMenus::d2lua_ov_12087, 4, "nn", ""),
-    D2LUA_OV(12088, "D2Launch.MainMenus.MAINMENU_SetMultilineText", ::D2Launch::MainMenus::d2lua_ov_12088, 4, "nppnb", "uint16_t|D2WinTextBox"),
-    D2LUA_OV(12089, "D2Launch.MainMenus.UIMENU_CreatePopupWithContent", ::D2Launch::MainMenus::d2lua_ov_12089, 4, "vppp", "uint16_t|uint16_t|pfnUIMenuInstance"),
-    D2LUA_OV(12090, "D2Launch.MainMenus.UIMENU_CreatePopupWithContentAndFooter", ::D2Launch::MainMenus::d2lua_ov_12090, 4, "vpppp", "uint16_t|uint16_t|uint16_t|pfnUIMenuInstance"),
-    D2LUA_OV(12091, "D2Launch.MainMenus.UIMENU_CrashingCantTestIt", ::D2Launch::MainMenus::d2lua_ov_12091, 4, "vppppp", "uint16_t|uint16_t|uint16_t|uint16_t|pfnUIMenuInstance"),
-    D2LUA_OV(12092, "D2Launch.MainMenus.MAINMENU_ShowPopupDialog", ::D2Launch::MainMenus::d2lua_ov_12092, 4, "vppn", "uint16_t|pfnUIMenuInstance"),
-    D2LUA_OV(12093, "D2Launch.MainMenus.Unreferenced_00433440", ::D2Launch::MainMenus::d2lua_ov_12093, 4, "vpp", "uint16_t|pfnUIMenuInstance"),
-    D2LUA_OV(12094, "D2Launch.MainMenus.MAINMENU_ShowPopupWithCancel", ::D2Launch::MainMenus::d2lua_ov_12094, 4, "vpp", "uint16_t|pfnUIMenuInstance"),
-    D2LUA_OV(12095, "D2Launch.MainMenus.UIMENU_CreateSmallPopup", ::D2Launch::MainMenus::d2lua_ov_12095, 4, "vpp", "uint16_t|pfnUIMenuInstance"),
-    D2LUA_OV(12096, "D2Launch.MainMenus.MAINMENU_DismissPopup", ::D2Launch::MainMenus::d2lua_ov_12096, 4, "np", "D2ControlStrc"),
-    D2LUA_OV(12097, "D2Launch.MainMenus.MAINMENU_PlayExpansionIntro", ::D2Launch::MainMenus::d2lua_ov_12097, 4, "v", ""),
-    D2LUA_OV(12098, "D2Launch.MainMenus.MAINMENU_PlayD2Intro", ::D2Launch::MainMenus::d2lua_ov_12098, 4, "v", ""),
-    D2LUA_OV(12099, "D2Launch.MainMenus.UIMENU_MainMenu", ::D2Launch::MainMenus::d2lua_ov_12099, 4, "v", ""),
-    D2LUA_OV(12100, "D2Launch.MainMenus.UIMENU_ShowTermsOfService", ::D2Launch::MainMenus::d2lua_ov_12100, 4, "n", ""),
-    D2LUA_OV(12101, "D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_ValidateCharacterNameCallback", ::D2Launch::MainMenus::d2lua_ov_12101, 4, "np", "void"),
-    D2LUA_OV(12102, "D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_ValidatePasswordChangeForm", ::D2Launch::MainMenus::d2lua_ov_12102, 4, "np", "void"),
-    D2LUA_OV(12103, "D2Launch.MainMenus.ClickOnClassCreate", ::D2Launch::MainMenus::d2lua_ov_12103, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12104, "D2Launch.MainMenus.MAINMENU_QueryAndBuildRealmList", ::D2Launch::MainMenus::d2lua_ov_12104, 4, "v", ""),
-    D2LUA_OV(12105, "D2Launch.MainMenus.MAINMENU_OnPressCreditsEndCheck", ::D2Launch::MainMenus::d2lua_ov_12105, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12106, "D2Launch.MainMenus.fpInsertPlayCd", ::D2Launch::MainMenus::d2lua_ov_12106, 4, "n", ""),
-    D2LUA_OV(12107, "D2Launch.MainMenus.fpInsertExpansionCd", ::D2Launch::MainMenus::d2lua_ov_12107, 4, "n", ""),
-    D2LUA_OV(12108, "D2Launch.MainMenus.MAINMENU_OnPressPlayIntroCinematic", ::D2Launch::MainMenus::d2lua_ov_12108, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12109, "D2Launch.MainMenus.MAINMENU_OnPressPlayAct2StartCinematic", ::D2Launch::MainMenus::d2lua_ov_12109, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12110, "D2Launch.MainMenus.MAINMENU_OnPressPlayAct3StartCinematic", ::D2Launch::MainMenus::d2lua_ov_12110, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12111, "D2Launch.MainMenus.MAINMENU_OnPressPlayAct4StartCinematic", ::D2Launch::MainMenus::d2lua_ov_12111, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12112, "D2Launch.MainMenus.MAINMENU_OnPressPlayAct4EndCinematic", ::D2Launch::MainMenus::d2lua_ov_12112, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12113, "D2Launch.MainMenus.MAINMENU_OnPressPlayExpansionIntroCinematic", ::D2Launch::MainMenus::d2lua_ov_12113, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12114, "D2Launch.MainMenus.MAINMENU_OnPressPlayExpansionOutroCinematic", ::D2Launch::MainMenus::d2lua_ov_12114, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12115, "D2Launch.MainMenus.MAINMENU_OnPressReloadMediaMpqAndReturnToMainMenu", ::D2Launch::MainMenus::d2lua_ov_12115, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12116, "D2Launch.MainMenus.MAINMENU_OnPressShowGatewaySelect", ::D2Launch::MainMenus::d2lua_ov_12116, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12117, "D2Launch.MainMenus.StorePreferedRealmAgain", ::D2Launch::MainMenus::d2lua_ov_12117, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12118, "D2Launch.MainMenus.MAINMENU_OnPressDestroyListsAndReturnToMainMenu", ::D2Launch::MainMenus::d2lua_ov_12118, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12119, "D2Launch.MainMenus.UIMENU_ConnectToServerCallback", ::D2Launch::MainMenus::d2lua_ov_12119, 4, "np", "D2ControlStrc"),
-    D2LUA_OV(12120, "D2Launch.MainMenus.MAINMENU_DeleteCharacterOnRealm", ::D2Launch::MainMenus::d2lua_ov_12120, 4, "npp", "D2CharSelStrc|uint8_t"),
-    D2LUA_OV(12121, "D2Launch.MainMenus.MAINMENU_UpgradeCharacterToExpansion", ::D2Launch::MainMenus::d2lua_ov_12121, 4, "npp", "D2CharSelStrc|uint8_t"),
-    D2LUA_OV(12122, "D2Launch.MainMenus.SelectedCharBnetSingleTcpIp", ::D2Launch::MainMenus::d2lua_ov_12122, 4, "npnnp", "D2CharSelStrc|char"),
-    D2LUA_OV(12123, "D2Launch.MainMenus.UIMENU_PlayIntroAndReturnToMainScreen", ::D2Launch::MainMenus::d2lua_ov_12123, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12124, "D2Launch.MainMenus.thunk_UIMENU_MainMenu", ::D2Launch::MainMenus::d2lua_ov_12124, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12125, "D2Launch.MainMenus.MAINMENU_OnPressReturnToMainMenu", ::D2Launch::MainMenus::d2lua_ov_12125, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11958, "D2Launch.MainMenus.Unreferenced_0042e5c0", ::D2Launch::MainMenus::d2lua_ov_11958, 4, "nn", ""),
+    D2LUA_OV(11959, "D2Launch.MainMenus.CRYPTO_ByteSwap16Array", ::D2Launch::MainMenus::d2lua_ov_11959, 4, "vpn", "uint16_t"),
+    D2LUA_OV(11960, "D2Launch.MainMenus.CRYPTO_ByteSwap32Array", ::D2Launch::MainMenus::d2lua_ov_11960, 4, "ppn", "uint16_t|uint16_t"),
+    D2LUA_OV(11961, "D2Launch.MainMenus.Unreferenced_0042e610", ::D2Launch::MainMenus::d2lua_ov_11961, 4, "np", "uint16_t"),
+    D2LUA_OV(11962, "D2Launch.MainMenus.Unreferenced_0042e620", ::D2Launch::MainMenus::d2lua_ov_11962, 4, "np", "uint16_t"),
+    D2LUA_OV(11963, "D2Launch.MainMenus.Unreferenced_0042e630", ::D2Launch::MainMenus::d2lua_ov_11963, 4, "np", "uint16_t"),
+    D2LUA_OV(11964, "D2Launch.MainMenus.CRYPTO_ByteSwap64Array", ::D2Launch::MainMenus::d2lua_ov_11964, 4, "ppp", "uint16_t|uint16_t|uint16_t"),
+    D2LUA_OV(11965, "D2Launch.MainMenus.MAINMENU_SetGlobalValue1", ::D2Launch::MainMenus::d2lua_ov_11965, 4, "vp", "pfnUIMenuInstance"),
+    D2LUA_OV(11966, "D2Launch.MainMenus.MAINMENU_SetGlobalFlag", ::D2Launch::MainMenus::d2lua_ov_11966, 4, "vn", ""),
+    D2LUA_OV(11967, "D2Launch.MainMenus.MAINMENU_GetMainMenuUIActive", ::D2Launch::MainMenus::d2lua_ov_11967, 4, "n", ""),
+    D2LUA_OV(11968, "D2Launch.MainMenus.IMAGE_LoadPredefinedImages", ::D2Launch::MainMenus::d2lua_ov_11968, 4, "v", ""),
+    D2LUA_OV(11969, "D2Launch.MainMenus.IMAGE_FreePredefinedImages", ::D2Launch::MainMenus::d2lua_ov_11969, 4, "v", ""),
+    D2LUA_OV(11970, "D2Launch.MainMenus.D2GFX_SetPaletteForDraw", ::D2Launch::MainMenus::d2lua_ov_11970, 4, "npp", "char|char"),
+    D2LUA_OV(11971, "D2Launch.MainMenus.Unreferenced_0042f370", ::D2Launch::MainMenus::d2lua_ov_11971, 4, "v", ""),
+    D2LUA_OV(11972, "D2Launch.MainMenus.FORMS_CreateAnyFormFromList", ::D2Launch::MainMenus::d2lua_ov_11972, 4, "pn", "D2ControlStrc"),
+    D2LUA_OV(11973, "D2Launch.MainMenus.FORMS_DestroyList", ::D2Launch::MainMenus::d2lua_ov_11973, 4, "v", ""),
+    D2LUA_OV(11974, "D2Launch.MainMenus.FORMS_CreateAnyFormFromListExEx", ::D2Launch::MainMenus::d2lua_ov_11974, 4, "pn", "D2ControlStrc"),
+    D2LUA_OV(11975, "D2Launch.MainMenus.FORMS_DestroyLists", ::D2Launch::MainMenus::d2lua_ov_11975, 4, "v", ""),
+    D2LUA_OV(11976, "D2Launch.MainMenus.MAINMENU_CreateMessageBox", ::D2Launch::MainMenus::d2lua_ov_11976, 4, "vppnnppnn", "uint16_t|uint16_t|OnPress|OnPress"),
+    D2LUA_OV(11977, "D2Launch.MainMenus.MAINMENU_SetConnectFlag", ::D2Launch::MainMenus::d2lua_ov_11977, 4, "v", ""),
+    D2LUA_OV(11978, "D2Launch.MainMenus.MAINMENU_GetGlobalValue2", ::D2Launch::MainMenus::d2lua_ov_11978, 4, "n", ""),
+    D2LUA_OV(11979, "D2Launch.MainMenus.UIMENU_PleaseWaitWithCancelButton", ::D2Launch::MainMenus::d2lua_ov_11979, 4, "v", ""),
+    D2LUA_OV(11980, "D2Launch.MainMenus.MAINMENU_OnPressShowBnetConnectFailedPopup", ::D2Launch::MainMenus::d2lua_ov_11980, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11981, "D2Launch.MainMenus.UIMENU_PleaseWaitWithWorkingCancelButton", ::D2Launch::MainMenus::d2lua_ov_11981, 4, "v", ""),
+    D2LUA_OV(11982, "D2Launch.MainMenus.FORMS_DestroyListJmp", ::D2Launch::MainMenus::d2lua_ov_11982, 4, "v", ""),
+    D2LUA_OV(11983, "D2Launch.MainMenus.UIMENU_DownloadingPatch", ::D2Launch::MainMenus::d2lua_ov_11983, 4, "v", ""),
+    D2LUA_OV(11984, "D2Launch.MainMenus.MAINMENU_UpdateProgressBar", ::D2Launch::MainMenus::d2lua_ov_11984, 4, "v", ""),
+    D2LUA_OV(11985, "D2Launch.MainMenus.LAUNCHER_ClearPatchDownloadFlag", ::D2Launch::MainMenus::d2lua_ov_11985, 4, "v", ""),
+    D2LUA_OV(11986, "D2Launch.MainMenus.LAUNCHER_GetPatchDownloadFlag", ::D2Launch::MainMenus::d2lua_ov_11986, 4, "n", ""),
+    D2LUA_OV(11987, "D2Launch.MainMenus.MAINMENU_ReadBattleNetRegistry", ::D2Launch::MainMenus::d2lua_ov_11987, 4, "n", ""),
+    D2LUA_OV(11988, "D2Launch.MainMenus.MAINMENU_CheckBattleNetIPFlag", ::D2Launch::MainMenus::d2lua_ov_11988, 4, "n", ""),
+    D2LUA_OV(11989, "D2Launch.MainMenus.UIMENU_MainScreenBeforeMenu", ::D2Launch::MainMenus::d2lua_ov_11989, 4, "v", ""),
+    D2LUA_OV(11990, "D2Launch.MainMenus.MAINMENU_CheckFileExists", ::D2Launch::MainMenus::d2lua_ov_11990, 4, "np", "char"),
+    D2LUA_OV(11991, "D2Launch.MainMenus.MAINMENU_GetLocalizedFilePath", ::D2Launch::MainMenus::d2lua_ov_11991, 4, "vppp", "char|char|char"),
+    D2LUA_OV(11992, "D2Launch.MainMenus.MAINMENU_CloseAndLaunchCharSelect", ::D2Launch::MainMenus::d2lua_ov_11992, 4, "v", ""),
+    D2LUA_OV(11993, "D2Launch.MainMenus.MAINMENU_ValidateCharNameChar", ::D2Launch::MainMenus::d2lua_ov_11993, 4, "npnp", "D2WinEditBox|char"),
+    D2LUA_OV(11994, "D2Launch.MainMenus.MAINMENUS_EditBoxFilter_ReturnTrue_ForMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_11994, 4, "npnp", "D2WinEditBox|char"),
+    D2LUA_OV(11995, "D2Launch.MainMenus.MAINMENU_ValidateGameNameChar", ::D2Launch::MainMenus::d2lua_ov_11995, 4, "npnp", "D2WinEditBox|char"),
+    D2LUA_OV(11996, "D2Launch.MainMenus.MAINMENUS_EditBoxFilter_ValidateCharName_ForBnetDisconnect", ::D2Launch::MainMenus::d2lua_ov_11996, 4, "npnp", "D2WinEditBox|char"),
+    D2LUA_OV(11997, "D2Launch.MainMenus.MAINMENUS_EditBoxFilter_ReturnTrue_ForBnetAccountForms", ::D2Launch::MainMenus::d2lua_ov_11997, 4, "npnp", "D2WinEditBox|char"),
+    D2LUA_OV(11998, "D2Launch.MainMenus.MAINMENU_SetGlobalValue3", ::D2Launch::MainMenus::d2lua_ov_11998, 4, "vn", ""),
+    D2LUA_OV(11999, "D2Launch.MainMenus.MAINMENU_UpdateIPAddressDisplay", ::D2Launch::MainMenus::d2lua_ov_11999, 4, "v", ""),
+    D2LUA_OV(12000, "D2Launch.MainMenus.MAINMENU_OnPressUpdateIpAddressDisplay", ::D2Launch::MainMenus::d2lua_ov_12000, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12001, "D2Launch.MainMenus.UIMENU_TCPIPOptions", ::D2Launch::MainMenus::d2lua_ov_12001, 4, "v", ""),
+    D2LUA_OV(12002, "D2Launch.MainMenus.MAINMENU_DisableControlIfDataNonZero", ::D2Launch::MainMenus::d2lua_ov_12002, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12003, "D2Launch.MainMenus.MAINMENU_DisableControlIfDataNonZero2", ::D2Launch::MainMenus::d2lua_ov_12003, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12004, "D2Launch.MainMenus.UIMENU_CreateBattleNetAccount", ::D2Launch::MainMenus::d2lua_ov_12004, 4, "v", ""),
+    D2LUA_OV(12005, "D2Launch.MainMenus.UIMENU_BackgroundAndExpansionText", ::D2Launch::MainMenus::d2lua_ov_12005, 4, "v", ""),
+    D2LUA_OV(12006, "D2Launch.MainMenus.MAINMENU_FilterNewlineKey", ::D2Launch::MainMenus::d2lua_ov_12006, 4, "nn", ""),
+    D2LUA_OV(12007, "D2Launch.MainMenus.MAINMENU_PollRevisionCheckPump", ::D2Launch::MainMenus::d2lua_ov_12007, 4, "nn", ""),
+    D2LUA_OV(12008, "D2Launch.MainMenus.MAINMENU_OnPressCreateBattleNetAccount", ::D2Launch::MainMenus::d2lua_ov_12008, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12009, "D2Launch.MainMenus.MAINMENU_ScrollListExUp", ::D2Launch::MainMenus::d2lua_ov_12009, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12010, "D2Launch.MainMenus.MAINMENU_ScrollListExDown", ::D2Launch::MainMenus::d2lua_ov_12010, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12011, "D2Launch.MainMenus.UIMENU_AreYouSureToCreateHardcoreCharacter", ::D2Launch::MainMenus::d2lua_ov_12011, 4, "v", ""),
+    D2LUA_OV(12012, "D2Launch.MainMenus.MAINMENU_ValidateCharacterName", ::D2Launch::MainMenus::d2lua_ov_12012, 4, "npnp", "D2WinEditBox|char"),
+    D2LUA_OV(12013, "D2Launch.MainMenus.MAINMENU_CountNameSeparators", ::D2Launch::MainMenus::d2lua_ov_12013, 4, "npn", "char"),
+    D2LUA_OV(12014, "D2Launch.MainMenus.MAINMENU_ValidateCharacterNameCallback", ::D2Launch::MainMenus::d2lua_ov_12014, 4, "v", ""),
+    D2LUA_OV(12015, "D2Launch.MainMenus.MAINMENU_ValidatePasswordChangeForm", ::D2Launch::MainMenus::d2lua_ov_12015, 4, "v", ""),
+    D2LUA_OV(12016, "D2Launch.MainMenus.MAINMENU_OnPressToggleLadderFlag", ::D2Launch::MainMenus::d2lua_ov_12016, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12017, "D2Launch.MainMenus.MAINMENU_OnPressToggleExpansionFlag", ::D2Launch::MainMenus::d2lua_ov_12017, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12018, "D2Launch.MainMenus.MAINMENU_SetClassDescriptionTooltip", ::D2Launch::MainMenus::d2lua_ov_12018, 4, "nnnnn", ""),
+    D2LUA_OV(12019, "D2Launch.MainMenus.MAINMENU_SetSorceressDescription", ::D2Launch::MainMenus::d2lua_ov_12019, 4, "np", "D2WinAnimImageNotifyStrc"),
+    D2LUA_OV(12020, "D2Launch.MainMenus.MAINMENU_SetAmazonDescription", ::D2Launch::MainMenus::d2lua_ov_12020, 4, "np", "D2WinAnimImageNotifyStrc"),
+    D2LUA_OV(12021, "D2Launch.MainMenus.MAINMENU_SetAssassinDescription", ::D2Launch::MainMenus::d2lua_ov_12021, 4, "np", "D2WinAnimImageNotifyStrc"),
+    D2LUA_OV(12022, "D2Launch.MainMenus.MAINMENU_SetDruidDescription", ::D2Launch::MainMenus::d2lua_ov_12022, 4, "np", "D2WinAnimImageNotifyStrc"),
+    D2LUA_OV(12023, "D2Launch.MainMenus.MAINMENU_SetNecromancerDescription", ::D2Launch::MainMenus::d2lua_ov_12023, 4, "np", "D2WinAnimImageNotifyStrc"),
+    D2LUA_OV(12024, "D2Launch.MainMenus.MAINMENU_SetBarbarianDescription", ::D2Launch::MainMenus::d2lua_ov_12024, 4, "np", "D2WinAnimImageNotifyStrc"),
+    D2LUA_OV(12025, "D2Launch.MainMenus.MAINMENU_SetPaladinDescription", ::D2Launch::MainMenus::d2lua_ov_12025, 4, "np", "D2WinAnimImageNotifyStrc"),
+    D2LUA_OV(12026, "D2Launch.MainMenus.LAUNCHER_SetExitAppModeResult", ::D2Launch::MainMenus::d2lua_ov_12026, 4, "v", ""),
+    D2LUA_OV(12027, "D2Launch.MainMenus.MAINMENU_AddRealmToList", ::D2Launch::MainMenus::d2lua_ov_12027, 4, "np", "D2BNetRealmEntryStrc"),
+    D2LUA_OV(12028, "D2Launch.MainMenus.MAINMENU_FreeRealmList", ::D2Launch::MainMenus::d2lua_ov_12028, 4, "n", ""),
+    D2LUA_OV(12029, "D2Launch.MainMenus.MAINMENU_CompareRealmNames", ::D2Launch::MainMenus::d2lua_ov_12029, 4, "npp", "LPCVOID|LPCVOID"),
+    D2LUA_OV(12030, "D2Launch.MainMenus.MAINMENU_GetRealmCount", ::D2Launch::MainMenus::d2lua_ov_12030, 4, "n", ""),
+    D2LUA_OV(12031, "D2Launch.MainMenus.MAINMENU_GetRealmName", ::D2Launch::MainMenus::d2lua_ov_12031, 4, "pn", "char"),
+    D2LUA_OV(12032, "D2Launch.MainMenus.MAINMENU_GetRealmDescription", ::D2Launch::MainMenus::d2lua_ov_12032, 4, "pn", "char"),
+    D2LUA_OV(12033, "D2Launch.MainMenus.MAINMENU_ReturnTrue", ::D2Launch::MainMenus::d2lua_ov_12033, 4, "nn", ""),
+    D2LUA_OV(12034, "D2Launch.MainMenus.SAVEFILE_FindAllSaveFiles", ::D2Launch::MainMenus::d2lua_ov_12034, 4, "n", ""),
+    D2LUA_OV(12035, "D2Launch.MainMenus.MAINMENU_OnPressGotoCharacterSelect", ::D2Launch::MainMenus::d2lua_ov_12035, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12036, "D2Launch.MainMenus.Test", ::D2Launch::MainMenus::d2lua_ov_12036, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12037, "D2Launch.MainMenus.MAINMENU_AppendCreditsEnd", ::D2Launch::MainMenus::d2lua_ov_12037, 4, "v", ""),
+    D2LUA_OV(12038, "D2Launch.MainMenus.MAINMENU_LoadCreditsFile", ::D2Launch::MainMenus::d2lua_ov_12038, 4, "pp", "uint16_t|uint32_t"),
+    D2LUA_OV(12039, "D2Launch.MainMenus.MAINMENU_SyncCreditsColumns", ::D2Launch::MainMenus::d2lua_ov_12039, 4, "v", ""),
+    D2LUA_OV(12040, "D2Launch.MainMenus.Unreferenced_00431020", ::D2Launch::MainMenus::d2lua_ov_12040, 4, "v", ""),
+    D2LUA_OV(12041, "D2Launch.MainMenus.Unreferenced_00431040", ::D2Launch::MainMenus::d2lua_ov_12041, 4, "v", ""),
+    D2LUA_OV(12042, "D2Launch.MainMenus.MAINMENU_DisplayCredits", ::D2Launch::MainMenus::d2lua_ov_12042, 4, "nn", ""),
+    D2LUA_OV(12043, "D2Launch.MainMenus.MAINMENU_InitCreditsScreen", ::D2Launch::MainMenus::d2lua_ov_12043, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12044, "D2Launch.MainMenus.MAINMENU_GetCinematicsLevel", ::D2Launch::MainMenus::d2lua_ov_12044, 4, "nn", ""),
+    D2LUA_OV(12045, "D2Launch.MainMenus.UIMENU_SelectCinematics", ::D2Launch::MainMenus::d2lua_ov_12045, 4, "vn", ""),
+    D2LUA_OV(12046, "D2Launch.MainMenus.UIMENU_PleaseInsertExpansionCdWithNotWorkingCancelButton", ::D2Launch::MainMenus::d2lua_ov_12046, 4, "vn", ""),
+    D2LUA_OV(12047, "D2Launch.MainMenus.MAINMENU_ShowCinematicsMenu", ::D2Launch::MainMenus::d2lua_ov_12047, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12048, "D2Launch.MainMenus.GetAndDispatchAllPossible", ::D2Launch::MainMenus::d2lua_ov_12048, 4, "v", ""),
+    D2LUA_OV(12049, "D2Launch.MainMenus.UIMENU_PlayCutScene", ::D2Launch::MainMenus::d2lua_ov_12049, 4, "vpp", "char|D2ControlMsg"),
+    D2LUA_OV(12050, "D2Launch.MainMenus.MAINMENU_OnPressSetInsertPlayCd", ::D2Launch::MainMenus::d2lua_ov_12050, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12051, "D2Launch.MainMenus.MAINMENUS_OnPressSetInsertPlayCd_ForCinematicDisc", ::D2Launch::MainMenus::d2lua_ov_12051, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12052, "D2Launch.MainMenus.MAINMENU_ShowCinematicsMenuAndSetFlag", ::D2Launch::MainMenus::d2lua_ov_12052, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12053, "D2Launch.MainMenus.MAINMENU_PollDisconnectFlagPump", ::D2Launch::MainMenus::d2lua_ov_12053, 4, "nn", ""),
+    D2LUA_OV(12054, "D2Launch.MainMenus.UIMENU_PleaseInsertCinematicDiscWithCancelAndNotWorkingOkButtons", ::D2Launch::MainMenus::d2lua_ov_12054, 4, "v", ""),
+    D2LUA_OV(12055, "D2Launch.MainMenus.fpRequiredUserAction", ::D2Launch::MainMenus::d2lua_ov_12055, 4, "n", ""),
+    D2LUA_OV(12056, "D2Launch.MainMenus.MAINMENU_OnPressTcpIpOptions", ::D2Launch::MainMenus::d2lua_ov_12056, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12057, "D2Launch.MainMenus.MAINMENU_DetectDoubleClick", ::D2Launch::MainMenus::d2lua_ov_12057, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12058, "D2Launch.MainMenus.UIMENU_ShowRealmNameOnButton", ::D2Launch::MainMenus::d2lua_ov_12058, 4, "v", ""),
+    D2LUA_OV(12059, "D2Launch.MainMenus.MAINMENU_CleanupSoundAndClearMessageLoop", ::D2Launch::MainMenus::d2lua_ov_12059, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12060, "D2Launch.MainMenus.Unreferenced_00431c60", ::D2Launch::MainMenus::d2lua_ov_12060, 4, "vpn", "uint8_t"),
+    D2LUA_OV(12061, "D2Launch.MainMenus.MAINMENU_HandleNetworkPacket", ::D2Launch::MainMenus::d2lua_ov_12061, 4, "nn", ""),
+    D2LUA_OV(12062, "D2Launch.MainMenus.MAINMENU_ClearLoopFlagPump", ::D2Launch::MainMenus::d2lua_ov_12062, 4, "nn", ""),
+    D2LUA_OV(12063, "D2Launch.MainMenus.UIMENU_TCPIPAddressInput", ::D2Launch::MainMenus::d2lua_ov_12063, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12064, "D2Launch.MainMenus.MAINMENU_OnPressStartTcpIpTimer", ::D2Launch::MainMenus::d2lua_ov_12064, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12065, "D2Launch.MainMenus.MAINMENU_CreateGameServerThreadPump", ::D2Launch::MainMenus::d2lua_ov_12065, 4, "nn", ""),
+    D2LUA_OV(12066, "D2Launch.MainMenus.MAINMENU_SetSelectedClassInINI", ::D2Launch::MainMenus::d2lua_ov_12066, 4, "vn", ""),
+    D2LUA_OV(12067, "D2Launch.MainMenus.MAINMENU_OnPressGotoCharacterSelect_Unref_00431f50", ::D2Launch::MainMenus::d2lua_ov_12067, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12068, "D2Launch.MainMenus.MAINMENU_CheckCharacterSaveFileExists", ::D2Launch::MainMenus::d2lua_ov_12068, 4, "n", ""),
+    D2LUA_OV(12069, "D2Launch.MainMenus.MAINMENU_OnPressGotoCharacterSelect_Unref_00432020", ::D2Launch::MainMenus::d2lua_ov_12069, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12070, "D2Launch.MainMenus.MAINMENU_OnPressGotoCharacterSelect_Unref_00432040", ::D2Launch::MainMenus::d2lua_ov_12070, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12071, "D2Launch.MainMenus.MAINMENU_OnPressInvokeCurrentMenuInstance", ::D2Launch::MainMenus::d2lua_ov_12071, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12072, "D2Launch.MainMenus.MAINMENU_SaveAccountAndPasswordToINI", ::D2Launch::MainMenus::d2lua_ov_12072, 4, "vpp", "D2ControlStrc|D2ControlStrc"),
+    D2LUA_OV(12073, "D2Launch.MainMenus.UIMENU_ChangePassword", ::D2Launch::MainMenus::d2lua_ov_12073, 4, "v", ""),
+    D2LUA_OV(12074, "D2Launch.MainMenus.MAINMENU_OnPressChangePassword_Unref_00432300", ::D2Launch::MainMenus::d2lua_ov_12074, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12075, "D2Launch.MainMenus.MAINMENU_OnPressSaveAccountNameAndShowDisconnected", ::D2Launch::MainMenus::d2lua_ov_12075, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12076, "D2Launch.MainMenus.MAINMENU_OnPressShowDisconnectedFromBattleNet2", ::D2Launch::MainMenus::d2lua_ov_12076, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12077, "D2Launch.MainMenus.MAINMENU_IsD2GSJoinErrorRecoverable", ::D2Launch::MainMenus::d2lua_ov_12077, 4, "nn", ""),
+    D2LUA_OV(12078, "D2Launch.MainMenus.MAINMENU_PollMCPThreadStatus", ::D2Launch::MainMenus::d2lua_ov_12078, 4, "n", ""),
+    D2LUA_OV(12079, "D2Launch.MainMenus.MAINMENU_PollMCPThreadStatusPump", ::D2Launch::MainMenus::d2lua_ov_12079, 4, "nn", ""),
+    D2LUA_OV(12080, "D2Launch.MainMenus.MAINMENU_ConnectToRealm", ::D2Launch::MainMenus::d2lua_ov_12080, 4, "npn", "uint8_t"),
+    D2LUA_OV(12081, "D2Launch.MainMenus.UIMENU_PleaseReadAfterCreatingAccount", ::D2Launch::MainMenus::d2lua_ov_12081, 4, "v", ""),
+    D2LUA_OV(12082, "D2Launch.MainMenus.IMAGE_LoadPredefinedImagesEx", ::D2Launch::MainMenus::d2lua_ov_12082, 4, "v", ""),
+    D2LUA_OV(12083, "D2Launch.MainMenus.MAINMENU_OnPressDestroyFormList", ::D2Launch::MainMenus::d2lua_ov_12083, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12084, "D2Launch.MainMenus.MAINMENU_AdjustFormsForKorean", ::D2Launch::MainMenus::d2lua_ov_12084, 4, "v", ""),
+    D2LUA_OV(12085, "D2Launch.MainMenus.MAINMENU_PollMCPConnectionPump", ::D2Launch::MainMenus::d2lua_ov_12085, 4, "nn", ""),
+    D2LUA_OV(12086, "D2Launch.MainMenus.MAINMENU_PollMCPCharLogonPump", ::D2Launch::MainMenus::d2lua_ov_12086, 4, "nn", ""),
+    D2LUA_OV(12087, "D2Launch.MainMenus.MAINMENU_PollMCPJoinGamePump", ::D2Launch::MainMenus::d2lua_ov_12087, 4, "nn", ""),
+    D2LUA_OV(12088, "D2Launch.MainMenus.MAINMENU_PollMCPCreateGamePump", ::D2Launch::MainMenus::d2lua_ov_12088, 4, "nn", ""),
+    D2LUA_OV(12089, "D2Launch.MainMenus.MAINMENU_SetMultilineText", ::D2Launch::MainMenus::d2lua_ov_12089, 4, "nppnb", "uint16_t|D2WinTextBox"),
+    D2LUA_OV(12090, "D2Launch.MainMenus.UIMENU_CreatePopupWithContent", ::D2Launch::MainMenus::d2lua_ov_12090, 4, "vppp", "uint16_t|uint16_t|pfnUIMenuInstance"),
+    D2LUA_OV(12091, "D2Launch.MainMenus.UIMENU_CreatePopupWithContentAndFooter", ::D2Launch::MainMenus::d2lua_ov_12091, 4, "vpppp", "uint16_t|uint16_t|uint16_t|pfnUIMenuInstance"),
+    D2LUA_OV(12092, "D2Launch.MainMenus.UIMENU_CrashingCantTestIt", ::D2Launch::MainMenus::d2lua_ov_12092, 4, "vppppp", "uint16_t|uint16_t|uint16_t|uint16_t|pfnUIMenuInstance"),
+    D2LUA_OV(12093, "D2Launch.MainMenus.MAINMENU_ShowPopupDialog", ::D2Launch::MainMenus::d2lua_ov_12093, 4, "vppn", "uint16_t|pfnUIMenuInstance"),
+    D2LUA_OV(12094, "D2Launch.MainMenus.Unreferenced_00433440", ::D2Launch::MainMenus::d2lua_ov_12094, 4, "vpp", "uint16_t|pfnUIMenuInstance"),
+    D2LUA_OV(12095, "D2Launch.MainMenus.MAINMENU_ShowPopupWithCancel", ::D2Launch::MainMenus::d2lua_ov_12095, 4, "vpp", "uint16_t|pfnUIMenuInstance"),
+    D2LUA_OV(12096, "D2Launch.MainMenus.UIMENU_CreateSmallPopup", ::D2Launch::MainMenus::d2lua_ov_12096, 4, "vpp", "uint16_t|pfnUIMenuInstance"),
+    D2LUA_OV(12097, "D2Launch.MainMenus.MAINMENU_DismissPopup", ::D2Launch::MainMenus::d2lua_ov_12097, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(12098, "D2Launch.MainMenus.MAINMENU_PlayExpansionIntro", ::D2Launch::MainMenus::d2lua_ov_12098, 4, "v", ""),
+    D2LUA_OV(12099, "D2Launch.MainMenus.MAINMENU_PlayD2Intro", ::D2Launch::MainMenus::d2lua_ov_12099, 4, "v", ""),
+    D2LUA_OV(12100, "D2Launch.MainMenus.UIMENU_MainMenu", ::D2Launch::MainMenus::d2lua_ov_12100, 4, "v", ""),
+    D2LUA_OV(12101, "D2Launch.MainMenus.UIMENU_ShowTermsOfService", ::D2Launch::MainMenus::d2lua_ov_12101, 4, "n", ""),
+    D2LUA_OV(12102, "D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_ValidateCharacterNameCallback", ::D2Launch::MainMenus::d2lua_ov_12102, 4, "np", "void"),
+    D2LUA_OV(12103, "D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_ValidatePasswordChangeForm", ::D2Launch::MainMenus::d2lua_ov_12103, 4, "np", "void"),
+    D2LUA_OV(12104, "D2Launch.MainMenus.ClickOnClassCreate", ::D2Launch::MainMenus::d2lua_ov_12104, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12105, "D2Launch.MainMenus.MAINMENU_QueryAndBuildRealmList", ::D2Launch::MainMenus::d2lua_ov_12105, 4, "v", ""),
+    D2LUA_OV(12106, "D2Launch.MainMenus.MAINMENU_OnPressCreditsEndCheck", ::D2Launch::MainMenus::d2lua_ov_12106, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12107, "D2Launch.MainMenus.fpInsertPlayCd", ::D2Launch::MainMenus::d2lua_ov_12107, 4, "n", ""),
+    D2LUA_OV(12108, "D2Launch.MainMenus.fpInsertExpansionCd", ::D2Launch::MainMenus::d2lua_ov_12108, 4, "n", ""),
+    D2LUA_OV(12109, "D2Launch.MainMenus.MAINMENU_OnPressPlayIntroCinematic", ::D2Launch::MainMenus::d2lua_ov_12109, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12110, "D2Launch.MainMenus.MAINMENU_OnPressPlayAct2StartCinematic", ::D2Launch::MainMenus::d2lua_ov_12110, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12111, "D2Launch.MainMenus.MAINMENU_OnPressPlayAct3StartCinematic", ::D2Launch::MainMenus::d2lua_ov_12111, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12112, "D2Launch.MainMenus.MAINMENU_OnPressPlayAct4StartCinematic", ::D2Launch::MainMenus::d2lua_ov_12112, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12113, "D2Launch.MainMenus.MAINMENU_OnPressPlayAct4EndCinematic", ::D2Launch::MainMenus::d2lua_ov_12113, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12114, "D2Launch.MainMenus.MAINMENU_OnPressPlayExpansionIntroCinematic", ::D2Launch::MainMenus::d2lua_ov_12114, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12115, "D2Launch.MainMenus.MAINMENU_OnPressPlayExpansionOutroCinematic", ::D2Launch::MainMenus::d2lua_ov_12115, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12116, "D2Launch.MainMenus.MAINMENU_OnPressReloadMediaMpqAndReturnToMainMenu", ::D2Launch::MainMenus::d2lua_ov_12116, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12117, "D2Launch.MainMenus.MAINMENU_OnPressShowGatewaySelect", ::D2Launch::MainMenus::d2lua_ov_12117, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12118, "D2Launch.MainMenus.StorePreferedRealmAgain", ::D2Launch::MainMenus::d2lua_ov_12118, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12119, "D2Launch.MainMenus.MAINMENU_OnPressDestroyListsAndReturnToMainMenu", ::D2Launch::MainMenus::d2lua_ov_12119, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12120, "D2Launch.MainMenus.UIMENU_ConnectToServerCallback", ::D2Launch::MainMenus::d2lua_ov_12120, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(12121, "D2Launch.MainMenus.MAINMENU_DeleteCharacterOnRealm", ::D2Launch::MainMenus::d2lua_ov_12121, 4, "npp", "D2CharSelStrc|uint8_t"),
+    D2LUA_OV(12122, "D2Launch.MainMenus.MAINMENU_UpgradeCharacterToExpansion", ::D2Launch::MainMenus::d2lua_ov_12122, 4, "npp", "D2CharSelStrc|uint8_t"),
+    D2LUA_OV(12123, "D2Launch.MainMenus.SelectedCharBnetSingleTcpIp", ::D2Launch::MainMenus::d2lua_ov_12123, 4, "npnnp", "D2CharSelStrc|char"),
+    D2LUA_OV(12124, "D2Launch.MainMenus.UIMENU_PlayIntroAndReturnToMainScreen", ::D2Launch::MainMenus::d2lua_ov_12124, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12125, "D2Launch.MainMenus.thunk_UIMENU_MainMenu", ::D2Launch::MainMenus::d2lua_ov_12125, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12126, "D2Launch.MainMenus.MAINMENU_OnPressReturnToMainMenu", ::D2Launch::MainMenus::d2lua_ov_12126, 4, "np", "D2ControlMsg"),
 #if D2_MAC_CARBON
-    D2LUA_OV(12126, "D2Launch.MainMenus.UIMENU_AndOneMorePleaseWait", ::D2Launch::MainMenus::d2lua_ov_12126, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12127, "D2Launch.MainMenus.UIMENU_AndOneMorePleaseWait", ::D2Launch::MainMenus::d2lua_ov_12127, 4, "np", "D2ControlMsg"),
 #endif
-    D2LUA_OV(12127, "D2Launch.MainMenus.MAINMENUS_OnPressReturnToMainMenu_ForCreditsAndMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12127, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12128, "D2Launch.MainMenus.MAINMENU_HandlePasswordChange", ::D2Launch::MainMenus::d2lua_ov_12128, 4, "np", "D2ControlStrc"),
-    D2LUA_OV(12129, "D2Launch.MainMenus.UIMENU_AnotherSmallPopupWithContentAndSomeKindofTypeSelection", ::D2Launch::MainMenus::d2lua_ov_12129, 4, "vppn", "uint16_t|pfnUIMenuInstance"),
-    D2LUA_OV(12130, "D2Launch.MainMenus.MAINMENU_OnPressCancelTermsOfServiceDownload", ::D2Launch::MainMenus::d2lua_ov_12130, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12131, "D2Launch.MainMenus.PlaysBlizzardNorthCutScene", ::D2Launch::MainMenus::d2lua_ov_12131, 4, "v", ""),
-    D2LUA_OV(12132, "D2Launch.MainMenus.UIMENU_MainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12132, 4, "v", ""),
-    D2LUA_OV(12133, "D2Launch.MainMenus.UIMENU_CreateHeroSinglePlayer", ::D2Launch::MainMenus::d2lua_ov_12133, 4, "v", ""),
-    D2LUA_OV(12134, "D2Launch.MainMenus.fAPPMODE_launcher_ReturnAppMode_Caller", ::D2Launch::MainMenus::d2lua_ov_12134, 4, "np", "D2IniConfigStrc"),
-    D2LUA_OV(12135, "D2Launch.MainMenus.MAINMENU_OnPressSinglePlayer", ::D2Launch::MainMenus::d2lua_ov_12135, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12136, "D2Launch.MainMenus.MAINMENU_OnPressSelectOpenBattleNet", ::D2Launch::MainMenus::d2lua_ov_12136, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12137, "D2Launch.MainMenus.MAINMENU_OnPressSelectBattleNet", ::D2Launch::MainMenus::d2lua_ov_12137, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12138, "D2Launch.MainMenus.MAINMENU_OnPressRealmList", ::D2Launch::MainMenus::d2lua_ov_12138, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12139, "D2Launch.MainMenus.thunk_UIMENU_CreateHeroSinglePlayer", ::D2Launch::MainMenus::d2lua_ov_12139, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12140, "D2Launch.MainMenus.NET_MCP_CLIENT_HandleCharCreation", ::D2Launch::MainMenus::d2lua_ov_12140, 4, "v", ""),
-    D2LUA_OV(12141, "D2Launch.MainMenus.MAINMENU_OnPressLogIn", ::D2Launch::MainMenus::d2lua_ov_12141, 4, "np", "D2ControlStrc"),
-    D2LUA_OV(12142, "D2Launch.MainMenus.MAINMENU_OnPressReturnToMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12142, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12143, "D2Launch.MainMenus.MAINMENU_OnPressNewAccountNoticeOk", ::D2Launch::MainMenus::d2lua_ov_12143, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12144, "D2Launch.MainMenus.MAINMENU_OnPressDestroyListAndReturnToMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12144, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12145, "D2Launch.MainMenus.MAINMENU_SetUIActiveAndMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12145, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12146, "D2Launch.MainMenus.Unreferenced_00436340", ::D2Launch::MainMenus::d2lua_ov_12146, 4, "nn", ""),
-    D2LUA_OV(12147, "D2Launch.MainMenus.MAINMENU_OnPressCommitNewCharacterAndStartGame", ::D2Launch::MainMenus::d2lua_ov_12147, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12148, "D2Launch.MainMenus.MAINMENU_OnPressCreateHeroSinglePlayer", ::D2Launch::MainMenus::d2lua_ov_12148, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12149, "D2Launch.MainMenus.UIMENU_ConfirmCreateCharacter", ::D2Launch::MainMenus::d2lua_ov_12149, 4, "v", ""),
-    D2LUA_OV(12150, "D2Launch.MainMenus.MAINMENU_OnSubmitCreateBattleNetAccount", ::D2Launch::MainMenus::d2lua_ov_12150, 4, "np", "D2ControlStrc"),
-    D2LUA_OV(12151, "D2Launch.MainMenus.MAINMENU_OnPressCreateCharacterOk", ::D2Launch::MainMenus::d2lua_ov_12151, 4, "np", "D2ControlStrc"),
-    D2LUA_OV(12152, "D2Launch.MainMenus.MAINMENU_ClearBnetProgressBarAndTimer", ::D2Launch::MainMenus::d2lua_ov_12152, 4, "v", ""),
-    D2LUA_OV(12153, "D2Launch.MainMenus.MAINMENU_BnetConnectionProgress", ::D2Launch::MainMenus::d2lua_ov_12153, 4, "v", ""),
-    D2LUA_OV(12154, "D2Launch.MainMenus.MAINMENU_IsValidEmailAddress", ::D2Launch::MainMenus::d2lua_ov_12154, 4, "np", "char"),
-    D2LUA_OV(12155, "D2Launch.MainMenus.MAINMENU_OnPressConfirmSkipEmailPopup", ::D2Launch::MainMenus::d2lua_ov_12155, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12156, "D2Launch.MainMenus.MAINMENU_OnPressAcceptEmailAddress", ::D2Launch::MainMenus::d2lua_ov_12156, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12157, "D2Launch.MainMenus.MAINMENU_EnterEmailCleanup", ::D2Launch::MainMenus::d2lua_ov_12157, 4, "v", ""),
-    D2LUA_OV(12158, "D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_EnterEmailCleanup", ::D2Launch::MainMenus::d2lua_ov_12158, 4, "np", "void"),
-    D2LUA_OV(12159, "D2Launch.MainMenus.UIMENU_EnterEmailAddress", ::D2Launch::MainMenus::d2lua_ov_12159, 4, "v", ""),
-    D2LUA_OV(12160, "D2Launch.MainMenus.MAINMENU_ReturnOnePump", ::D2Launch::MainMenus::d2lua_ov_12160, 4, "nn", ""),
-    D2LUA_OV(12161, "D2Launch.MainMenus.MAINMENU_EnterEmailCallback", ::D2Launch::MainMenus::d2lua_ov_12161, 4, "n", ""),
-    D2LUA_OV(12162, "D2Launch.MainMenus.MAINMENU_ShowDisconnectMessage", ::D2Launch::MainMenus::d2lua_ov_12162, 4, "v", ""),
-    D2LUA_OV(12163, "D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_ShowDisconnectMessage", ::D2Launch::MainMenus::d2lua_ov_12163, 4, "np", "void"),
-    D2LUA_OV(12164, "D2Launch.MainMenus.UIMENU_YouWereDisconnectedFromBattleNet", ::D2Launch::MainMenus::d2lua_ov_12164, 4, "v", ""),
-    D2LUA_OV(12165, "D2Launch.MainMenus.UIMENU_YouWereDisconnectedFromBattleNet2", ::D2Launch::MainMenus::d2lua_ov_12165, 4, "v", ""),
-    D2LUA_OV(12166, "D2Launch.MainMenus.MAINMENU_OnPressChangePassword", ::D2Launch::MainMenus::d2lua_ov_12166, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12167, "D2Launch.MainMenus.MAINMENU_OnPressShowDisconnectedFromBattleNet", ::D2Launch::MainMenus::d2lua_ov_12167, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12168, "D2Launch.MainMenus.MAINMENU_OnPressReturnToMainMenuAgain_ForBnetDisconnected2", ::D2Launch::MainMenus::d2lua_ov_12168, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12169, "D2Launch.MainMenus.MAINMENU_ShowDisconnectMessage2", ::D2Launch::MainMenus::d2lua_ov_12169, 4, "v", ""),
-    D2LUA_OV(12170, "D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_ShowDisconnectMessage2", ::D2Launch::MainMenus::d2lua_ov_12170, 4, "np", "void"),
-    D2LUA_OV(12171, "D2Launch.MainMenus.UIMENU_YouWereDisconnectedFromBattleNet3", ::D2Launch::MainMenus::d2lua_ov_12171, 4, "v", ""),
-    D2LUA_OV(12172, "D2Launch.MainMenus.MAINMENU_OnPressShowDisconnectedFromBattleNet2_ForBnetDisconnected3", ::D2Launch::MainMenus::d2lua_ov_12172, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12173, "D2Launch.MainMenus.LAUNCHER_BnetConnectionPollCallback", ::D2Launch::MainMenus::d2lua_ov_12173, 4, "nn", ""),
-    D2LUA_OV(12174, "D2Launch.MainMenus.UIMENU_ConnectinToBattleNetWitProgressDots", ::D2Launch::MainMenus::d2lua_ov_12174, 4, "v", ""),
-    D2LUA_OV(12175, "D2Launch.MainMenus.MAINMENU_OnPressSubmitEmailAddress", ::D2Launch::MainMenus::d2lua_ov_12175, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12176, "D2Launch.MainMenus.MAINMENU_OnPressShowDisconnectedFromBattleNet2Alt2", ::D2Launch::MainMenus::d2lua_ov_12176, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12177, "D2Launch.MainMenus.thunk_UIMENU_YouWereDisconnectedFromBattleNet3", ::D2Launch::MainMenus::d2lua_ov_12177, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12178, "D2Launch.MainMenus.MAINMENU_HandleEmailChange", ::D2Launch::MainMenus::d2lua_ov_12178, 4, "nn", ""),
-    D2LUA_OV(12179, "D2Launch.MainMenus.MAINMENU_OnSubmitResetPassword", ::D2Launch::MainMenus::d2lua_ov_12179, 4, "nn", ""),
-    D2LUA_OV(12180, "D2Launch.MainMenus.MAINMENU_GetTime32", ::D2Launch::MainMenus::d2lua_ov_12180, 4, "np", "__time32_t"),
-    D2LUA_OV(12181, "D2Launch.MainMenus.MAINMENU_TestFlag0x20", ::D2Launch::MainMenus::d2lua_ov_12181, 4, "nn", ""),
-    D2LUA_OV(12182, "D2Launch.MainMenus.MAINMENU_GetFlagBits8To12", ::D2Launch::MainMenus::d2lua_ov_12182, 4, "nn", ""),
-    D2LUA_OV(12183, "D2Launch.MainMenus.LAUNCHER_PollBNConnectionPump", ::D2Launch::MainMenus::d2lua_ov_12183, 4, "nn", ""),
+    D2LUA_OV(12128, "D2Launch.MainMenus.MAINMENUS_OnPressReturnToMainMenu_ForCreditsAndMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12128, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12129, "D2Launch.MainMenus.MAINMENU_HandlePasswordChange", ::D2Launch::MainMenus::d2lua_ov_12129, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(12130, "D2Launch.MainMenus.UIMENU_AnotherSmallPopupWithContentAndSomeKindofTypeSelection", ::D2Launch::MainMenus::d2lua_ov_12130, 4, "vppn", "uint16_t|pfnUIMenuInstance"),
+    D2LUA_OV(12131, "D2Launch.MainMenus.MAINMENU_OnPressCancelTermsOfServiceDownload", ::D2Launch::MainMenus::d2lua_ov_12131, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12132, "D2Launch.MainMenus.PlaysBlizzardNorthCutScene", ::D2Launch::MainMenus::d2lua_ov_12132, 4, "v", ""),
+    D2LUA_OV(12133, "D2Launch.MainMenus.UIMENU_MainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12133, 4, "v", ""),
+    D2LUA_OV(12134, "D2Launch.MainMenus.UIMENU_CreateHeroSinglePlayer", ::D2Launch::MainMenus::d2lua_ov_12134, 4, "v", ""),
+    D2LUA_OV(12135, "D2Launch.MainMenus.fAPPMODE_launcher_ReturnAppMode_Caller", ::D2Launch::MainMenus::d2lua_ov_12135, 4, "np", "D2IniConfigStrc"),
+    D2LUA_OV(12136, "D2Launch.MainMenus.MAINMENU_OnPressSinglePlayer", ::D2Launch::MainMenus::d2lua_ov_12136, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12137, "D2Launch.MainMenus.MAINMENU_OnPressSelectOpenBattleNet", ::D2Launch::MainMenus::d2lua_ov_12137, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12138, "D2Launch.MainMenus.MAINMENU_OnPressSelectBattleNet", ::D2Launch::MainMenus::d2lua_ov_12138, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12139, "D2Launch.MainMenus.MAINMENU_OnPressRealmList", ::D2Launch::MainMenus::d2lua_ov_12139, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12140, "D2Launch.MainMenus.thunk_UIMENU_CreateHeroSinglePlayer", ::D2Launch::MainMenus::d2lua_ov_12140, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12141, "D2Launch.MainMenus.NET_MCP_CLIENT_HandleCharCreation", ::D2Launch::MainMenus::d2lua_ov_12141, 4, "v", ""),
+    D2LUA_OV(12142, "D2Launch.MainMenus.MAINMENU_OnPressLogIn", ::D2Launch::MainMenus::d2lua_ov_12142, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(12143, "D2Launch.MainMenus.MAINMENU_OnPressReturnToMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12143, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12144, "D2Launch.MainMenus.MAINMENU_OnPressNewAccountNoticeOk", ::D2Launch::MainMenus::d2lua_ov_12144, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12145, "D2Launch.MainMenus.MAINMENU_OnPressDestroyListAndReturnToMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12145, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12146, "D2Launch.MainMenus.MAINMENU_SetUIActiveAndMainMenuAgain", ::D2Launch::MainMenus::d2lua_ov_12146, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12147, "D2Launch.MainMenus.Unreferenced_00436340", ::D2Launch::MainMenus::d2lua_ov_12147, 4, "nn", ""),
+    D2LUA_OV(12148, "D2Launch.MainMenus.MAINMENU_OnPressCommitNewCharacterAndStartGame", ::D2Launch::MainMenus::d2lua_ov_12148, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12149, "D2Launch.MainMenus.MAINMENU_OnPressCreateHeroSinglePlayer", ::D2Launch::MainMenus::d2lua_ov_12149, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12150, "D2Launch.MainMenus.UIMENU_ConfirmCreateCharacter", ::D2Launch::MainMenus::d2lua_ov_12150, 4, "v", ""),
+    D2LUA_OV(12151, "D2Launch.MainMenus.MAINMENU_OnSubmitCreateBattleNetAccount", ::D2Launch::MainMenus::d2lua_ov_12151, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(12152, "D2Launch.MainMenus.MAINMENU_OnPressCreateCharacterOk", ::D2Launch::MainMenus::d2lua_ov_12152, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(12153, "D2Launch.MainMenus.MAINMENU_ClearBnetProgressBarAndTimer", ::D2Launch::MainMenus::d2lua_ov_12153, 4, "v", ""),
+    D2LUA_OV(12154, "D2Launch.MainMenus.MAINMENU_BnetConnectionProgress", ::D2Launch::MainMenus::d2lua_ov_12154, 4, "v", ""),
+    D2LUA_OV(12155, "D2Launch.MainMenus.MAINMENU_IsValidEmailAddress", ::D2Launch::MainMenus::d2lua_ov_12155, 4, "np", "char"),
+    D2LUA_OV(12156, "D2Launch.MainMenus.MAINMENU_OnPressConfirmSkipEmailPopup", ::D2Launch::MainMenus::d2lua_ov_12156, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12157, "D2Launch.MainMenus.MAINMENU_OnPressAcceptEmailAddress", ::D2Launch::MainMenus::d2lua_ov_12157, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12158, "D2Launch.MainMenus.MAINMENU_EnterEmailCleanup", ::D2Launch::MainMenus::d2lua_ov_12158, 4, "v", ""),
+    D2LUA_OV(12159, "D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_EnterEmailCleanup", ::D2Launch::MainMenus::d2lua_ov_12159, 4, "np", "void"),
+    D2LUA_OV(12160, "D2Launch.MainMenus.UIMENU_EnterEmailAddress", ::D2Launch::MainMenus::d2lua_ov_12160, 4, "v", ""),
+    D2LUA_OV(12161, "D2Launch.MainMenus.MAINMENU_ReturnOnePump", ::D2Launch::MainMenus::d2lua_ov_12161, 4, "nn", ""),
+    D2LUA_OV(12162, "D2Launch.MainMenus.MAINMENU_EnterEmailCallback", ::D2Launch::MainMenus::d2lua_ov_12162, 4, "n", ""),
+    D2LUA_OV(12163, "D2Launch.MainMenus.MAINMENU_ShowDisconnectMessage", ::D2Launch::MainMenus::d2lua_ov_12163, 4, "v", ""),
+    D2LUA_OV(12164, "D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_ShowDisconnectMessage", ::D2Launch::MainMenus::d2lua_ov_12164, 4, "np", "void"),
+    D2LUA_OV(12165, "D2Launch.MainMenus.UIMENU_YouWereDisconnectedFromBattleNet", ::D2Launch::MainMenus::d2lua_ov_12165, 4, "v", ""),
+    D2LUA_OV(12166, "D2Launch.MainMenus.UIMENU_YouWereDisconnectedFromBattleNet2", ::D2Launch::MainMenus::d2lua_ov_12166, 4, "v", ""),
+    D2LUA_OV(12167, "D2Launch.MainMenus.MAINMENU_OnPressChangePassword", ::D2Launch::MainMenus::d2lua_ov_12167, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12168, "D2Launch.MainMenus.MAINMENU_OnPressShowDisconnectedFromBattleNet", ::D2Launch::MainMenus::d2lua_ov_12168, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12169, "D2Launch.MainMenus.MAINMENU_OnPressReturnToMainMenuAgain_ForBnetDisconnected2", ::D2Launch::MainMenus::d2lua_ov_12169, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12170, "D2Launch.MainMenus.MAINMENU_ShowDisconnectMessage2", ::D2Launch::MainMenus::d2lua_ov_12170, 4, "v", ""),
+    D2LUA_OV(12171, "D2Launch.MainMenus.EDITBOX_Cb_MAINMENU_ShowDisconnectMessage2", ::D2Launch::MainMenus::d2lua_ov_12171, 4, "np", "void"),
+    D2LUA_OV(12172, "D2Launch.MainMenus.UIMENU_YouWereDisconnectedFromBattleNet3", ::D2Launch::MainMenus::d2lua_ov_12172, 4, "v", ""),
+    D2LUA_OV(12173, "D2Launch.MainMenus.MAINMENU_OnPressShowDisconnectedFromBattleNet2_ForBnetDisconnected3", ::D2Launch::MainMenus::d2lua_ov_12173, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12174, "D2Launch.MainMenus.LAUNCHER_BnetConnectionPollCallback", ::D2Launch::MainMenus::d2lua_ov_12174, 4, "nn", ""),
+    D2LUA_OV(12175, "D2Launch.MainMenus.UIMENU_ConnectinToBattleNetWitProgressDots", ::D2Launch::MainMenus::d2lua_ov_12175, 4, "v", ""),
+    D2LUA_OV(12176, "D2Launch.MainMenus.MAINMENU_OnPressSubmitEmailAddress", ::D2Launch::MainMenus::d2lua_ov_12176, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12177, "D2Launch.MainMenus.MAINMENU_OnPressShowDisconnectedFromBattleNet2Alt2", ::D2Launch::MainMenus::d2lua_ov_12177, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12178, "D2Launch.MainMenus.thunk_UIMENU_YouWereDisconnectedFromBattleNet3", ::D2Launch::MainMenus::d2lua_ov_12178, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12179, "D2Launch.MainMenus.MAINMENU_HandleEmailChange", ::D2Launch::MainMenus::d2lua_ov_12179, 4, "nn", ""),
+    D2LUA_OV(12180, "D2Launch.MainMenus.MAINMENU_OnSubmitResetPassword", ::D2Launch::MainMenus::d2lua_ov_12180, 4, "nn", ""),
+    D2LUA_OV(12181, "D2Launch.MainMenus.MAINMENU_GetTime32", ::D2Launch::MainMenus::d2lua_ov_12181, 4, "np", "__time32_t"),
+    D2LUA_OV(12182, "D2Launch.MainMenus.MAINMENU_TestFlag0x20", ::D2Launch::MainMenus::d2lua_ov_12182, 4, "nn", ""),
+    D2LUA_OV(12183, "D2Launch.MainMenus.MAINMENU_GetFlagBits8To12", ::D2Launch::MainMenus::d2lua_ov_12183, 4, "nn", ""),
+    D2LUA_OV(12184, "D2Launch.MainMenus.LAUNCHER_PollBNConnectionPump", ::D2Launch::MainMenus::d2lua_ov_12184, 4, "nn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Launch_Src_MainMenus = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
