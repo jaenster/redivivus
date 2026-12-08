@@ -9,7 +9,6 @@
 #include "Source/Bnclient/Debug.h"
 #include "Source/D2Client/D2BNetGatewayAccessStr.h"
 #include "Source/D2Common/D2Common.h"
-#include "Source/D2Common/Chat/Ignorelist/IgnoreList.h"
 #include "Source/Fog/Fog.h"
 #include "Source/globals/globals.h"
 #include "Source/Bnclient/Bnclient.globals.h"
