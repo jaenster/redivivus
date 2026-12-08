@@ -13903,10 +13903,10 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0066e4c0	0066e577	D2Common::Drlg::RoomTile::DRLGROOMTILE_FindTileAtPosition	Source/D2Common/Drlg/RoomTile	sourcemap	73	73	0	1.000	MATCH		183	0
 0066e580	0066e5dd	D2Common::Drlg::RoomTile::DRLGROOMTILE_FindTileInNearRooms	Source/D2Common/Drlg/RoomTile	sourcemap	42	42	0	1.000	MATCH		93	0
 0066e5e0	0066e616	D2Common::Drlg::RoomTile::DRLGROOMTILE_AllocTileLink	Source/D2Common/Drlg/RoomTile	sourcemap	17	17	0	1.000	MATCH		54	0
-0066e620	0066e731	D2Common::Drlg::RoomTile::DRLGROOMTILE_AddTileData	Source/D2Common/Drlg/RoomTile	sourcemap	120	141	0	0.690	OUR+21		225	16
+0066e620	0066e731	D2Common::Drlg::RoomTile::DRLGROOMTILE_AddTileData	Source/D2Common/Drlg/RoomTile	sourcemap	120	120	0	1.000	MATCH		273	0
 0066e740	0066e939	D2Common::Drlg::RoomTile::DRLGROOMTILE_UpdateTileType	Source/D2Common/Drlg/RoomTile	sourcemap	176	168	0	0.122	OUR-8		45	10
-0066e940	0066e9a5	D2Common::Drlg::RoomTile::DRLGROOMTILE_UpdateOrAddTile	Source/D2Common/Drlg/RoomTile	sourcemap	47	47	18	0.809	INSN_COUNT_MATCH		77	21
-0066e9b0	0066ec04	D2Common::Drlg::RoomTile::DRLGROOMTILE_ProcessTile	Source/D2Common/Drlg/RoomTile	sourcemap	235	235	20	0.906	INSN_COUNT_MATCH	1 refs differ; 1 table entries differ	548	29
+0066e940	0066e9a5	D2Common::Drlg::RoomTile::DRLGROOMTILE_UpdateOrAddTile	Source/D2Common/Drlg/RoomTile	sourcemap	47	47	0	1.000	MATCH		101	0
+0066e9b0	0066ec04	D2Common::Drlg::RoomTile::DRLGROOMTILE_ProcessTile	Source/D2Common/Drlg/RoomTile	sourcemap	235	235	0	1.000	MATCH		580	0
 0066ec10	0066ecd1	D2Common::Drlg::RoomTile::InitRoomTiles	Source/D2Common/Drlg/RoomTile	sourcemap	77	77	0	1.000	MATCH		193	0
 0066ece0	0066eda7	D2Common::Drlg::RoomTile::DRLGROOMTILE_CountTilesFromGrid	Source/D2Common/Drlg/RoomTile	sourcemap	74	74	0	1.000	MATCH		199	0
 0066edb0	0066ee3c	D2Common::Drlg::RoomTile::DRLGROOMTILE_CountWallTilesFromGrid	Source/D2Common/Drlg/RoomTile	sourcemap	57	57	0	1.000	MATCH		140	0
