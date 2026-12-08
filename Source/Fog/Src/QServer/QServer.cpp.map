@@ -2437,6 +2437,28 @@
           "EDX:4"
         ]
       ]
+    },
+    {
+      "name": "_unwindfunclet$?CloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z$0",
+      "address": "006ca540",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca540"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?CloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z",
+      "address": "006ca548",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca548"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }

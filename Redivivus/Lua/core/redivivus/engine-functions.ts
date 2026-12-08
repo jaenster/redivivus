@@ -14545,7 +14545,6 @@ export interface NS_Fog<T extends Tier> {
     readonly "THREADING_DeleteCriticalSection_Thunk": EngineFunction<(this: void, pElement: P<T, "void"> | undefined) => void>;
     readonly "THREADING_EnterCriticalSection_Thunk": EngineFunction<(this: void, pElement: P<T, "void"> | undefined) => void>;
     readonly "THREADING_LeaveCriticalSection_Thunk": EngineFunction<(this: void, pElement: P<T, "void"> | undefined) => void>;
-    readonly "__GSHandlerCheck_EH_6ca548": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
 }
 export interface NS_Fog_BitBuffer<T extends Tier> {
     readonly "BITBUFFER_ReadHuffmanValue": EngineFunction<(this: void, pBitBuffer: P<T, "D2BitBufferStrc"> | undefined, pHuffmanTree: P<T, "int32_t"> | undefined) => number>;
