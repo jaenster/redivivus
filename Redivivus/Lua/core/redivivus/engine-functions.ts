@@ -10274,7 +10274,7 @@ export interface NS_D2Game_PLAYER_PlayerMsg<T extends Tier> {
     readonly "CheckIfCanBeSkilled": EngineFunction<(this: void, pUnit: U<T> | undefined, eSkill: number) => number>;
     readonly "CheckIfCoordsAreInRange": EngineFunction<(this: void, pUnit: U<T> | undefined, nRange: number, nX: number, nY: number) => number>;
     readonly "CheckIfInrangeAndReassign": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit2: number, outNx: P<T, "uint16_t"> | undefined, outNy: P<T, "uint16_t"> | undefined, pUnit: U<T> | undefined, pPacket: P<T, "uint8_t"> | undefined) => number>;
-    readonly "CloseEnoughToInteract": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, eUnitType: number, pUnit: U<T> | undefined, nUid: number, nRange: number) => number>;
+    readonly "CloseEnoughToInteract": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eUnitType: number, nUid: number, nRange: number) => number>;
     readonly "DispatchPlayerModeNetMsg": EngineFunction<(this: void, pGameStrc: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pClient: P<T, "D2ClientStrc"> | undefined) => void>;
     readonly "EquipOrUnequipMercItem": EngineFunction<(this: void, pUnit: U<T> | undefined, eBodyLoc: number, pUnit2: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => number>;
     readonly "GetDualSwingSkill": EngineFunction<(this: void, pSkill: P<T, "D2SkillStrc"> | undefined, pPlayer: U<T> | undefined) => P<T, "D2SkillStrc"> | undefined>;

@@ -180,7 +180,7 @@ D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SERVER_InteractOrPick", ::D2Game::PLAYER
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLAYERMSG_GetMessageType", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9340, "nnn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLAYERMSG_GetMessagePriority", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9341, "nn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CheckIfCoordsAreInRange", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9342, "nwnnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CloseEnoughToInteract", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9343, "npnwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CloseEnoughToInteract", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9343, "npwnnn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_CheckLeftSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9344, "nw");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_CheckRightSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9345, "nw");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_CheckChatText", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9346, "np");
@@ -336,7 +336,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(9340, "D2Game.PLAYER.PlayerMsg.PLAYERMSG_GetMessageType", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9340, 2, "nnn", ""),
     D2LUA_OV(9341, "D2Game.PLAYER.PlayerMsg.PLAYERMSG_GetMessagePriority", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9341, 2, "nn", ""),
     D2LUA_OV(9342, "D2Game.PLAYER.PlayerMsg.CheckIfCoordsAreInRange", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9342, 2, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(9343, "D2Game.PLAYER.PlayerMsg.CloseEnoughToInteract", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9343, 2, "npnwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9343, "D2Game.PLAYER.PlayerMsg.CloseEnoughToInteract", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9343, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(9344, "D2Game.PLAYER.PlayerMsg.PLRMSG_CheckLeftSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9344, 2, "nw", "D2UnitStrc"),
     D2LUA_OV(9345, "D2Game.PLAYER.PlayerMsg.PLRMSG_CheckRightSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9345, 2, "nw", "D2UnitStrc"),
     D2LUA_OV(9346, "D2Game.PLAYER.PlayerMsg.PLRMSG_CheckChatText", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9346, 2, "np", "char"),

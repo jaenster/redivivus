@@ -1285,7 +1285,7 @@ static eD2ServerIncomingStatus __stdcall CheckIfCoordsAreInRange(D2UnitStrc * pU
 }
 
 // Checks whether pUnit is within nRange tiles (Chebyshev) of a target unit identified by (eUnitType, nUid). Also validates same-act placement and, for item targets, that the player is not already holding the item. Returns a non-zero status if in range, 0 (via CheckIfCoordsAreInRange) otherwise. Used to gate walk-to-entity and interact packet processing.
-static eD2ServerIncomingStatus __stdcall CloseEnoughToInteract(::SGAMEDATA * pGame, eD2UnitType eUnitType, D2UnitStrc * pUnit, uint32_t nUid, int32_t nRange) {
+static eD2ServerIncomingStatus __stdcall CloseEnoughToInteract(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2UnitType eUnitType, uint32_t nUid, int32_t nRange) {
     uint32_t wTargetX;
     int32_t iVar1;
     eD2ServerIncomingStatus eVar2;
@@ -1593,7 +1593,7 @@ static inline eD2ServerIncomingStatus PLRMSG_CheckOwnedSkill(D2UnitStrc * pUnit,
 
 static eD2ServerIncomingStatus __stdcall OrficeStaffCheck(uint32_t pUid, uint16_t nParam, D2UnitStrc * pUnit, uint32_t dwObjectGUID, ::SGAMEDATA * pGame) {
     uint32_t nItemCheck;
-    eD2ServerIncomingStatus nRangeStatus = CloseEnoughToInteract(pGame, UNIT_OBJECT, pUnit, dwObjectGUID, 0x32);
+    eD2ServerIncomingStatus nRangeStatus = CloseEnoughToInteract(pGame, pUnit, UNIT_OBJECT, dwObjectGUID, 0x32);
     if (nRangeStatus != SERVERSTATUS_OK) {
       return nRangeStatus;
     }
@@ -1767,7 +1767,7 @@ static eD2ServerIncomingStatus __stdcall AnyPacketClickOnMap(::SGAMEDATA * pGame
       return SERVERSTATUS_BAD_DATA;
     }
 
-    eD2ServerIncomingStatus eVar1 = CloseEnoughToInteract(pGame, eUnitType, pUnit, nClickUnitType, 0x32);
+    eD2ServerIncomingStatus eVar1 = CloseEnoughToInteract(pGame, pUnit, eUnitType, nClickUnitType, 0x32);
     if (eVar1 == SERVERSTATUS_OK) {
       *peUnitTypeOut = eUnitType;
       *nSizeEx = nClickUnitType;
@@ -3578,7 +3578,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x38_NpcMenuSelect(::SGAMEDATA * pGame, 
     uint32_t nNpcGUID = pPacket->eNpcGUID;
     uint32_t dwMenuId = pPacket->dwMenuId;
     uint32_t dwMenuParams = pPacket->dwParams;
-    eD2ServerIncomingStatus nRangeResult = CloseEnoughToInteract(pGame, UNIT_MONSTER, pUnit, dwMenuId, 0x32);
+    eD2ServerIncomingStatus nRangeResult = CloseEnoughToInteract(pGame, pUnit, UNIT_MONSTER, dwMenuId, 0x32);
     if (nRangeResult == SERVERSTATUS_OK) {
       nRangeResult = UNIT::SUNITNPC::UseMenu(pGame, pUnit, nNpcGUID, dwMenuId, dwMenuParams);
     }
@@ -3700,7 +3700,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x3D_ActivateObject(::SGAMEDATA * pGame,
     }
 
     uint32_t nUid = pPacket->dwObjectGUID;
-    eD2ServerIncomingStatus nInteractResult = CloseEnoughToInteract(pGame, UNIT_OBJECT, pUnit, nUid, 10);
+    eD2ServerIncomingStatus nInteractResult = CloseEnoughToInteract(pGame, pUnit, UNIT_OBJECT, nUid, 10);
     if (nInteractResult == SERVERSTATUS_OK) {
       Objects::ObjectsMode::OBJECT_UpdateCollisionOnModeChange(pGame, pUnit, nUid);
       nInteractResult = SERVERSTATUS_OK;
@@ -3987,7 +3987,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x46_NpcInteractMerc(::SGAMEDATA * pGame
       return SERVERSTATUS_BAD_DATA;
     }
 
-    eD2ServerIncomingStatus eStatus = CloseEnoughToInteract(pGame, eUnitType, pUnit, dwMercGUID, 0x32);
+    eD2ServerIncomingStatus eStatus = CloseEnoughToInteract(pGame, pUnit, eUnitType, dwMercGUID, 0x32);
     if (eStatus == SERVERSTATUS_OK) {
       eStatus = CanInteractWithMerc(pGame, pUnit, dwNpcGUID, dwMercGUID, eUnitType, 0xc);
     }
