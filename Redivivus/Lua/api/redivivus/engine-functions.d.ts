@@ -6929,11 +6929,11 @@ export interface NS_D2Common_ITEMS_Items<T extends Tier> {
     readonly "ITEM_GetItemData_wItemVersion": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "ITEM_GetItemData_wType": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "ITEM_GetItemsTxt_bComponent": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
-    readonly "ITEM_GetItemsTxt_bDurWarning": EngineFunction<(this: void, pUnit: U<T> | undefined) => boolean>;
+    readonly "ITEM_GetItemsTxt_bDurWarning": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "ITEM_GetItemsTxt_bGemApplyType": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "ITEM_GetItemsTxt_bHasInv": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "ITEM_GetItemsTxt_bHitClass": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
-    readonly "ITEM_GetItemsTxt_bQntWarning": EngineFunction<(this: void, pUnit: U<T> | undefined) => boolean>;
+    readonly "ITEM_GetItemsTxt_bQntWarning": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "ITEM_GetItemsTxt_dw2HandedWClass": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "ITEM_GetItemsTxt_dwAlternateGfxIfExists": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "ITEM_GetItemsTxt_dwMinStack": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;

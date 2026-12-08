@@ -2307,7 +2307,7 @@ V	D2ItemTypesTxt	084e15c6b7c39856	ok
 V	D2ItemWeaponClassCodeStrc	10f6817e4972eacb	ok
 V	D2ItemsEventMethodStrc	bc43e64d155fab9d	ok
 V	D2ItemsTableStrc	4e435d67cde6dd40	ok
-V	D2ItemsTxt	90076dcf6f3eb06c	ok
+V	D2ItemsTxt	68244ce1b59ed1ce	ok
 V	D2KeyBindStrc	328a419d954b409d	ok
 V	D2KeyFileHeaderStrc	848b7866c1ef7625	ok
 V	D2KeyFileStrc	680306e3934cf5e2	ok
@@ -2463,7 +2463,7 @@ V	D2ObjectRngArray	430073596854ad59	ok
 V	D2ObjectRngShrines	8e82d19a5d709a97	ok
 V	D2ObjectRngStrc	f2f6624926675716	ok
 V	D2ObjectSpawnOffsetGroupStrc	30c6c38a1db19279	ok
-V	D2ObjectsTxt	c20619038dc3a664	ok
+V	D2ObjectsTxt	ec614846656c1af9	ok
 V	D2OldSaveHeaderStrc	e738820bc641c32c	ok
 V	D2OnePacketClientStrc	29f0db74d400b6ef	ok
 V	D2OogErrorDataStrc	46b532357d43b6c7	ok

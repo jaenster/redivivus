@@ -278,8 +278,8 @@ D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_dwSpawnStack", ::D2Common:
 D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetMinStack", ::D2Common::ITEMS::Items::d2lua_ov_6231, "nn");
 D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_dwMinStack", ::D2Common::ITEMS::Items::d2lua_ov_6232, "nw");
 D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetBitFieldAnd0x08", ::D2Common::ITEMS::Items::d2lua_ov_6233, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_bDurWarning", ::D2Common::ITEMS::Items::d2lua_ov_6234, "bw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_bQntWarning", ::D2Common::ITEMS::Items::d2lua_ov_6235, "bw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_bDurWarning", ::D2Common::ITEMS::Items::d2lua_ov_6234, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_bQntWarning", ::D2Common::ITEMS::Items::d2lua_ov_6235, "nw");
 D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_wStrBonus", ::D2Common::ITEMS::Items::d2lua_ov_6236, "nw");
 D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_wDexBonus", ::D2Common::ITEMS::Items::d2lua_ov_6237, "nw");
 D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetHavInv", ::D2Common::ITEMS::Items::d2lua_ov_6238, "nn");
@@ -473,8 +473,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(6231, "D2Common.ITEMS.Items.TXT_Items_GetMinStack", ::D2Common::ITEMS::Items::d2lua_ov_6231, 6, "nn", ""),
     D2LUA_OV(6232, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_dwMinStack", ::D2Common::ITEMS::Items::d2lua_ov_6232, 6, "nw", "D2UnitStrc"),
     D2LUA_OV(6233, "D2Common.ITEMS.Items.TXT_Items_GetBitFieldAnd0x08", ::D2Common::ITEMS::Items::d2lua_ov_6233, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6234, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_bDurWarning", ::D2Common::ITEMS::Items::d2lua_ov_6234, 6, "bw", "D2UnitStrc"),
-    D2LUA_OV(6235, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_bQntWarning", ::D2Common::ITEMS::Items::d2lua_ov_6235, 6, "bw", "D2UnitStrc"),
+    D2LUA_OV(6234, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_bDurWarning", ::D2Common::ITEMS::Items::d2lua_ov_6234, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6235, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_bQntWarning", ::D2Common::ITEMS::Items::d2lua_ov_6235, 6, "nw", "D2UnitStrc"),
     D2LUA_OV(6236, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_wStrBonus", ::D2Common::ITEMS::Items::d2lua_ov_6236, 6, "nw", "D2UnitStrc"),
     D2LUA_OV(6237, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_wDexBonus", ::D2Common::ITEMS::Items::d2lua_ov_6237, 6, "nw", "D2UnitStrc"),
     D2LUA_OV(6238, "D2Common.ITEMS.Items.TXT_Items_GetHavInv", ::D2Common::ITEMS::Items::d2lua_ov_6238, 6, "nn", ""),
