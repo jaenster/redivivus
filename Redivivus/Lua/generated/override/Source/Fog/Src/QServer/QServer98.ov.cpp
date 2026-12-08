@@ -4,24 +4,24 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13618 = &QSERVER_CloseAllConnections; }
-namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13619 = &SendToClientOnline; }
-namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13620 = &QSERVER_AllocateConnectionStruct; }
-namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13621 = &SocketThreadMain; }
-namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13622 = &CreateSocketOnline; }
+namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13619 = &QSERVER_CloseAllConnections; }
+namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13620 = &SendToClientOnline; }
+namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13621 = &QSERVER_AllocateConnectionStruct; }
+namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13622 = &SocketThreadMain; }
+namespace Fog::Src::QServer::QServer98 { constexpr auto d2lua_ov_13623 = &CreateSocketOnline; }
 
-D2LUA_OV_CHECK("Fog.Src.QServer.QServer98.QSERVER_CloseAllConnections", ::Fog::Src::QServer::QServer98::d2lua_ov_13618, "vp");
-D2LUA_OV_CHECK("Fog.Src.QServer.QServer98.SendToClientOnline", ::Fog::Src::QServer::QServer98::d2lua_ov_13619, "npppn");
-static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::Fog::Src::QServer::QServer98::d2lua_ov_13620)::Kinds()), "Fog.Src.QServer.QServer98.QSERVER_AllocateConnectionStruct takes or returns a record by value");
-D2LUA_OV_CHECK("Fog.Src.QServer.QServer98.SocketThreadMain", ::Fog::Src::QServer::QServer98::d2lua_ov_13621, "np");
-D2LUA_OV_CHECK("Fog.Src.QServer.QServer98.CreateSocketOnline", ::Fog::Src::QServer::QServer98::d2lua_ov_13622, "npn");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServer98.QSERVER_CloseAllConnections", ::Fog::Src::QServer::QServer98::d2lua_ov_13619, "vp");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServer98.SendToClientOnline", ::Fog::Src::QServer::QServer98::d2lua_ov_13620, "npppn");
+static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::Fog::Src::QServer::QServer98::d2lua_ov_13621)::Kinds()), "Fog.Src.QServer.QServer98.QSERVER_AllocateConnectionStruct takes or returns a record by value");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServer98.SocketThreadMain", ::Fog::Src::QServer::QServer98::d2lua_ov_13622, "np");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServer98.CreateSocketOnline", ::Fog::Src::QServer::QServer98::d2lua_ov_13623, "npn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13618, "Fog.Src.QServer.QServer98.QSERVER_CloseAllConnections", ::Fog::Src::QServer::QServer98::d2lua_ov_13618, 6, "vp", "D2QServerStrc"),
-    D2LUA_OV(13619, "Fog.Src.QServer.QServer98.SendToClientOnline", ::Fog::Src::QServer::QServer98::d2lua_ov_13619, 6, "npppn", "D2QServerStrc|D2QServerClientConnectionStrc|char"),
-    D2LUA_OV_REFUSED(13620, "Fog.Src.QServer.QServer98.QSERVER_AllocateConnectionStruct", D2LuaOv::EntryOfBytes(&::Fog::Src::QServer::QServer98::d2lua_ov_13620, sizeof(::Fog::Src::QServer::QServer98::d2lua_ov_13620), std::is_member_function_pointer<decltype(::Fog::Src::QServer::QServer98::d2lua_ov_13620)>::value), 6, "vnxp", 2),
-    D2LUA_OV(13621, "Fog.Src.QServer.QServer98.SocketThreadMain", ::Fog::Src::QServer::QServer98::d2lua_ov_13621, 6, "np", "D2QServerStrc"),
-    D2LUA_OV(13622, "Fog.Src.QServer.QServer98.CreateSocketOnline", ::Fog::Src::QServer::QServer98::d2lua_ov_13622, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV(13619, "Fog.Src.QServer.QServer98.QSERVER_CloseAllConnections", ::Fog::Src::QServer::QServer98::d2lua_ov_13619, 6, "vp", "D2QServerStrc"),
+    D2LUA_OV(13620, "Fog.Src.QServer.QServer98.SendToClientOnline", ::Fog::Src::QServer::QServer98::d2lua_ov_13620, 6, "npppn", "D2QServerStrc|D2QServerClientConnectionStrc|char"),
+    D2LUA_OV_REFUSED(13621, "Fog.Src.QServer.QServer98.QSERVER_AllocateConnectionStruct", D2LuaOv::EntryOfBytes(&::Fog::Src::QServer::QServer98::d2lua_ov_13621, sizeof(::Fog::Src::QServer::QServer98::d2lua_ov_13621), std::is_member_function_pointer<decltype(::Fog::Src::QServer::QServer98::d2lua_ov_13621)>::value), 6, "vnxp", 2),
+    D2LUA_OV(13622, "Fog.Src.QServer.QServer98.SocketThreadMain", ::Fog::Src::QServer::QServer98::d2lua_ov_13622, 6, "np", "D2QServerStrc"),
+    D2LUA_OV(13623, "Fog.Src.QServer.QServer98.CreateSocketOnline", ::Fog::Src::QServer::QServer98::d2lua_ov_13623, 6, "npn", "D2QServerStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Src_QServer_QServer98 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

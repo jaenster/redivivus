@@ -4,129 +4,129 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9496 = &GetPetTypeTxtById; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9497 = &Send0x7aSummonLog; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9498 = &KillHandlerPet; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9499 = &GetPetListFromId; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9500 = &PETS_FreeOrKillPetList; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9501 = &FreePets; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9502 = &GetPetUidByIndex; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9503 = &Unreferenced_00574810; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9504 = &KillingPets; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9505 = &PLAYERPETS_SendPetUpdateCallback; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9506 = &PETS_UpdatePetData; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9507 = &GetOwnersPetType; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9508 = &PETS_ResummonPetByUnit; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9509 = &GetPlayersPetData; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9510 = &PLAYERPETS_FreeAllPetsInList; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9511 = &PETS_TeleportToRoom; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9512 = &ROOM_SpawnPetsFromSaveData; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9513 = &PetsForEach; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9514 = &SERVER_GetUnitPetByTypeId; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9515 = &PETS_GetTotalPetCount; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9516 = &PLAYERPETS_SendPetListToClient; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9517 = &PETS_HasMercenary; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9518 = &RemovePetByGuidAndNotify; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9519 = &SERVERUNIT_RemovePetFromUnit; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9520 = &PETS_HandleDeadPet; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9521 = &PETS_RemoveDistantPets; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9522 = &PETS_ManagePetsByType; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9523 = &PETS_RemoveDeadPets; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9524 = &SendAllyInfo; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9525 = &PLAYERPETS_RemoveConflictingPetsByGroup; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9526 = &PETS_SetMaxAndTrimExcess; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9527 = &PETS_RecalculateAllPetLimits; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9528 = &PETS_ResetAllPetLimitsToBase; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9529 = &AllocPets; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9530 = &PETS_FreeAllPetsByType; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9531 = &KillPetOnRecast; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9532 = &SKILL_ResummonPet; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9533 = &RecastPetAndAssign; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9534 = &GetCarry1FlagOfitem; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9535 = &GetHirelingNamesAndSize; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9497 = &GetPetTypeTxtById; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9498 = &Send0x7aSummonLog; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9499 = &KillHandlerPet; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9500 = &GetPetListFromId; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9501 = &PETS_FreeOrKillPetList; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9502 = &FreePets; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9503 = &GetPetUidByIndex; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9504 = &Unreferenced_00574810; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9505 = &KillingPets; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9506 = &PLAYERPETS_SendPetUpdateCallback; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9507 = &PETS_UpdatePetData; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9508 = &GetOwnersPetType; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9509 = &PETS_ResummonPetByUnit; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9510 = &GetPlayersPetData; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9511 = &PLAYERPETS_FreeAllPetsInList; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9512 = &PETS_TeleportToRoom; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9513 = &ROOM_SpawnPetsFromSaveData; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9514 = &PetsForEach; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9515 = &SERVER_GetUnitPetByTypeId; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9516 = &PETS_GetTotalPetCount; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9517 = &PLAYERPETS_SendPetListToClient; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9518 = &PETS_HasMercenary; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9519 = &RemovePetByGuidAndNotify; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9520 = &SERVERUNIT_RemovePetFromUnit; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9521 = &PETS_HandleDeadPet; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9522 = &PETS_RemoveDistantPets; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9523 = &PETS_ManagePetsByType; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9524 = &PETS_RemoveDeadPets; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9525 = &SendAllyInfo; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9526 = &PLAYERPETS_RemoveConflictingPetsByGroup; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9527 = &PETS_SetMaxAndTrimExcess; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9528 = &PETS_RecalculateAllPetLimits; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9529 = &PETS_ResetAllPetLimitsToBase; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9530 = &AllocPets; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9531 = &PETS_FreeAllPetsByType; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9532 = &KillPetOnRecast; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9533 = &SKILL_ResummonPet; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9534 = &RecastPetAndAssign; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9535 = &GetCarry1FlagOfitem; }
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_9536 = &GetHirelingNamesAndSize; }
 
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetPetTypeTxtById", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9496, "pn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.Send0x7aSummonLog", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9497, "vpwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.KillHandlerPet", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9498, "vnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetPetListFromId", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9499, "ppn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_FreeOrKillPetList", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9500, "vwpnnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.FreePets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9501, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetPetUidByIndex", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9502, "nnw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.Unreferenced_00574810", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9503, "nwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.KillingPets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9504, "vpnpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PLAYERPETS_SendPetUpdateCallback", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9505, "vpwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_UpdatePetData", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9506, "vwnnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetOwnersPetType", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9507, "nwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_ResummonPetByUnit", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9508, "npww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetPlayersPetData", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9509, "pwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PLAYERPETS_FreeAllPetsInList", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9510, "vpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_TeleportToRoom", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9511, "vwpnnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.ROOM_SpawnPetsFromSaveData", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9512, "vpnppn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PetsForEach", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9513, "vpwpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.SERVER_GetUnitPetByTypeId", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9514, "wpwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_GetTotalPetCount", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9515, "nw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PLAYERPETS_SendPetListToClient", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9516, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_HasMercenary", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9517, "npw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.RemovePetByGuidAndNotify", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9518, "vpwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.SERVERUNIT_RemovePetFromUnit", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9519, "vpww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_HandleDeadPet", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9520, "npww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_RemoveDistantPets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9521, "vpwnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_ManagePetsByType", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9522, "vpwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_RemoveDeadPets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9523, "vwpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.SendAllyInfo", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9524, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PLAYERPETS_RemoveConflictingPetsByGroup", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9525, "vnpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_SetMaxAndTrimExcess", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9526, "vpwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_RecalculateAllPetLimits", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9527, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_ResetAllPetLimitsToBase", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9528, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.AllocPets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9529, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_FreeAllPetsByType", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9530, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.KillPetOnRecast", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9531, "npwpwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.SKILL_ResummonPet", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9532, "vpwwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.RecastPetAndAssign", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9533, "vpwwnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetCarry1FlagOfitem", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9534, "nw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetHirelingNamesAndSize", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9535, "npnppp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetPetTypeTxtById", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9497, "pn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.Send0x7aSummonLog", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9498, "vpwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.KillHandlerPet", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9499, "vnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetPetListFromId", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9500, "ppn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_FreeOrKillPetList", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9501, "vwpnnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.FreePets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9502, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetPetUidByIndex", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9503, "nnw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.Unreferenced_00574810", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9504, "nwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.KillingPets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9505, "vpnpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PLAYERPETS_SendPetUpdateCallback", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9506, "vpwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_UpdatePetData", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9507, "vwnnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetOwnersPetType", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9508, "nwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_ResummonPetByUnit", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9509, "npww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetPlayersPetData", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9510, "pwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PLAYERPETS_FreeAllPetsInList", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9511, "vpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_TeleportToRoom", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9512, "vwpnnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.ROOM_SpawnPetsFromSaveData", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9513, "vpnppn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PetsForEach", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9514, "vpwpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.SERVER_GetUnitPetByTypeId", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9515, "wpwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_GetTotalPetCount", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9516, "nw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PLAYERPETS_SendPetListToClient", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9517, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_HasMercenary", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9518, "npw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.RemovePetByGuidAndNotify", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9519, "vpwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.SERVERUNIT_RemovePetFromUnit", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9520, "vpww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_HandleDeadPet", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9521, "npww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_RemoveDistantPets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9522, "vpwnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_ManagePetsByType", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9523, "vpwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_RemoveDeadPets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9524, "vwpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.SendAllyInfo", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9525, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PLAYERPETS_RemoveConflictingPetsByGroup", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9526, "vnpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_SetMaxAndTrimExcess", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9527, "vpwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_RecalculateAllPetLimits", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9528, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_ResetAllPetLimitsToBase", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9529, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.AllocPets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9530, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.PETS_FreeAllPetsByType", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9531, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.KillPetOnRecast", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9532, "npwpwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.SKILL_ResummonPet", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9533, "vpwwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.RecastPetAndAssign", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9534, "vpwwnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetCarry1FlagOfitem", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9535, "nw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetHirelingNamesAndSize", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9536, "npnppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(9496, "D2Game.PLAYER.PlayerPets.GetPetTypeTxtById", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9496, 2, "pn", "D2PetTypeTxt"),
-    D2LUA_OV(9497, "D2Game.PLAYER.PlayerPets.Send0x7aSummonLog", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9497, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2PetArgStrc"),
-    D2LUA_OV(9498, "D2Game.PLAYER.PlayerPets.KillHandlerPet", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9498, 2, "vnp", "SGAMEDATA"),
-    D2LUA_OV(9499, "D2Game.PLAYER.PlayerPets.GetPetListFromId", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9499, 2, "ppn", "D2PetListStrc|D2UnitDataPlayerPetsStrc"),
-    D2LUA_OV(9500, "D2Game.PLAYER.PlayerPets.PETS_FreeOrKillPetList", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9500, 2, "vwpnnp", "D2UnitStrc|D2PetListStrc|SGAMEDATA"),
-    D2LUA_OV(9501, "D2Game.PLAYER.PlayerPets.FreePets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9501, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9502, "D2Game.PLAYER.PlayerPets.GetPetUidByIndex", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9502, 2, "nnw", "D2UnitStrc"),
-    D2LUA_OV(9503, "D2Game.PLAYER.PlayerPets.Unreferenced_00574810", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9503, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(9504, "D2Game.PLAYER.PlayerPets.KillingPets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9504, 2, "vpnpn", "SGAMEDATA|D2PetListStrc"),
-    D2LUA_OV(9505, "D2Game.PLAYER.PlayerPets.PLAYERPETS_SendPetUpdateCallback", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9505, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2PetArgStrc"),
-    D2LUA_OV(9506, "D2Game.PLAYER.PlayerPets.PETS_UpdatePetData", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9506, 2, "vwnnp", "D2UnitStrc|D2PetDataStrc"),
-    D2LUA_OV(9507, "D2Game.PLAYER.PlayerPets.GetOwnersPetType", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9507, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(9508, "D2Game.PLAYER.PlayerPets.PETS_ResummonPetByUnit", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9508, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9509, "D2Game.PLAYER.PlayerPets.GetPlayersPetData", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9509, 2, "pwn", "D2PetDataStrc|D2UnitStrc"),
-    D2LUA_OV(9510, "D2Game.PLAYER.PlayerPets.PLAYERPETS_FreeAllPetsInList", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9510, 2, "vpp", "D2PetListStrc|SGAMEDATA"),
-    D2LUA_OV(9511, "D2Game.PLAYER.PlayerPets.PETS_TeleportToRoom", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9511, 2, "vwpnnp", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(9512, "D2Game.PLAYER.PlayerPets.ROOM_SpawnPetsFromSaveData", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9512, 2, "vpnppn", "D2RoomStrc|SGAMEDATA|uint8_t"),
-    D2LUA_OV(9513, "D2Game.PLAYER.PlayerPets.PetsForEach", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9513, 2, "vpwpp", "SGAMEDATA|D2UnitStrc|pfnPetForEachCallback|void"),
-    D2LUA_OV(9514, "D2Game.PLAYER.PlayerPets.SERVER_GetUnitPetByTypeId", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9514, 2, "wpwnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9515, "D2Game.PLAYER.PlayerPets.PETS_GetTotalPetCount", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9515, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(9516, "D2Game.PLAYER.PlayerPets.PLAYERPETS_SendPetListToClient", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9516, 2, "vpw", "D2ClientStrc|D2UnitStrc"),
-    D2LUA_OV(9517, "D2Game.PLAYER.PlayerPets.PETS_HasMercenary", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9517, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9518, "D2Game.PLAYER.PlayerPets.RemovePetByGuidAndNotify", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9518, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9519, "D2Game.PLAYER.PlayerPets.SERVERUNIT_RemovePetFromUnit", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9519, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9520, "D2Game.PLAYER.PlayerPets.PETS_HandleDeadPet", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9520, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9521, "D2Game.PLAYER.PlayerPets.PETS_RemoveDistantPets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9521, 2, "vpwnp", "SGAMEDATA|D2UnitStrc|uint8_t"),
-    D2LUA_OV(9522, "D2Game.PLAYER.PlayerPets.PETS_ManagePetsByType", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9522, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9523, "D2Game.PLAYER.PlayerPets.PETS_RemoveDeadPets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9523, 2, "vwpp", "D2UnitStrc|D2UnitDataPlayerPetsStrc|SGAMEDATA"),
-    D2LUA_OV(9524, "D2Game.PLAYER.PlayerPets.SendAllyInfo", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9524, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9525, "D2Game.PLAYER.PlayerPets.PLAYERPETS_RemoveConflictingPetsByGroup", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9525, 2, "vnpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9526, "D2Game.PLAYER.PlayerPets.PETS_SetMaxAndTrimExcess", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9526, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9527, "D2Game.PLAYER.PlayerPets.PETS_RecalculateAllPetLimits", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9527, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9528, "D2Game.PLAYER.PlayerPets.PETS_ResetAllPetLimitsToBase", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9528, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9529, "D2Game.PLAYER.PlayerPets.AllocPets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9529, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9530, "D2Game.PLAYER.PlayerPets.PETS_FreeAllPetsByType", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9530, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9531, "D2Game.PLAYER.PlayerPets.KillPetOnRecast", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9531, 2, "npwpwp", "SGAMEDATA|D2UnitStrc|D2PetListStrc|D2UnitStrc|D2PetArguments"),
-    D2LUA_OV(9532, "D2Game.PLAYER.PlayerPets.SKILL_ResummonPet", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9532, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9533, "D2Game.PLAYER.PlayerPets.RecastPetAndAssign", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9533, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2PetDataStrc"),
-    D2LUA_OV(9534, "D2Game.PLAYER.PlayerPets.GetCarry1FlagOfitem", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9534, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(9535, "D2Game.PLAYER.PlayerPets.GetHirelingNamesAndSize", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9535, 2, "npnppp", "SGAMEDATA|int|int|int"),
+    D2LUA_OV(9497, "D2Game.PLAYER.PlayerPets.GetPetTypeTxtById", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9497, 2, "pn", "D2PetTypeTxt"),
+    D2LUA_OV(9498, "D2Game.PLAYER.PlayerPets.Send0x7aSummonLog", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9498, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2PetArgStrc"),
+    D2LUA_OV(9499, "D2Game.PLAYER.PlayerPets.KillHandlerPet", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9499, 2, "vnp", "SGAMEDATA"),
+    D2LUA_OV(9500, "D2Game.PLAYER.PlayerPets.GetPetListFromId", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9500, 2, "ppn", "D2PetListStrc|D2UnitDataPlayerPetsStrc"),
+    D2LUA_OV(9501, "D2Game.PLAYER.PlayerPets.PETS_FreeOrKillPetList", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9501, 2, "vwpnnp", "D2UnitStrc|D2PetListStrc|SGAMEDATA"),
+    D2LUA_OV(9502, "D2Game.PLAYER.PlayerPets.FreePets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9502, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9503, "D2Game.PLAYER.PlayerPets.GetPetUidByIndex", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9503, 2, "nnw", "D2UnitStrc"),
+    D2LUA_OV(9504, "D2Game.PLAYER.PlayerPets.Unreferenced_00574810", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9504, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(9505, "D2Game.PLAYER.PlayerPets.KillingPets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9505, 2, "vpnpn", "SGAMEDATA|D2PetListStrc"),
+    D2LUA_OV(9506, "D2Game.PLAYER.PlayerPets.PLAYERPETS_SendPetUpdateCallback", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9506, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2PetArgStrc"),
+    D2LUA_OV(9507, "D2Game.PLAYER.PlayerPets.PETS_UpdatePetData", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9507, 2, "vwnnp", "D2UnitStrc|D2PetDataStrc"),
+    D2LUA_OV(9508, "D2Game.PLAYER.PlayerPets.GetOwnersPetType", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9508, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(9509, "D2Game.PLAYER.PlayerPets.PETS_ResummonPetByUnit", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9509, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9510, "D2Game.PLAYER.PlayerPets.GetPlayersPetData", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9510, 2, "pwn", "D2PetDataStrc|D2UnitStrc"),
+    D2LUA_OV(9511, "D2Game.PLAYER.PlayerPets.PLAYERPETS_FreeAllPetsInList", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9511, 2, "vpp", "D2PetListStrc|SGAMEDATA"),
+    D2LUA_OV(9512, "D2Game.PLAYER.PlayerPets.PETS_TeleportToRoom", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9512, 2, "vwpnnp", "D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(9513, "D2Game.PLAYER.PlayerPets.ROOM_SpawnPetsFromSaveData", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9513, 2, "vpnppn", "D2RoomStrc|SGAMEDATA|uint8_t"),
+    D2LUA_OV(9514, "D2Game.PLAYER.PlayerPets.PetsForEach", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9514, 2, "vpwpp", "SGAMEDATA|D2UnitStrc|pfnPetForEachCallback|void"),
+    D2LUA_OV(9515, "D2Game.PLAYER.PlayerPets.SERVER_GetUnitPetByTypeId", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9515, 2, "wpwnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9516, "D2Game.PLAYER.PlayerPets.PETS_GetTotalPetCount", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9516, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(9517, "D2Game.PLAYER.PlayerPets.PLAYERPETS_SendPetListToClient", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9517, 2, "vpw", "D2ClientStrc|D2UnitStrc"),
+    D2LUA_OV(9518, "D2Game.PLAYER.PlayerPets.PETS_HasMercenary", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9518, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9519, "D2Game.PLAYER.PlayerPets.RemovePetByGuidAndNotify", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9519, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9520, "D2Game.PLAYER.PlayerPets.SERVERUNIT_RemovePetFromUnit", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9520, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9521, "D2Game.PLAYER.PlayerPets.PETS_HandleDeadPet", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9521, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9522, "D2Game.PLAYER.PlayerPets.PETS_RemoveDistantPets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9522, 2, "vpwnp", "SGAMEDATA|D2UnitStrc|uint8_t"),
+    D2LUA_OV(9523, "D2Game.PLAYER.PlayerPets.PETS_ManagePetsByType", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9523, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9524, "D2Game.PLAYER.PlayerPets.PETS_RemoveDeadPets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9524, 2, "vwpp", "D2UnitStrc|D2UnitDataPlayerPetsStrc|SGAMEDATA"),
+    D2LUA_OV(9525, "D2Game.PLAYER.PlayerPets.SendAllyInfo", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9525, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9526, "D2Game.PLAYER.PlayerPets.PLAYERPETS_RemoveConflictingPetsByGroup", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9526, 2, "vnpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9527, "D2Game.PLAYER.PlayerPets.PETS_SetMaxAndTrimExcess", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9527, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9528, "D2Game.PLAYER.PlayerPets.PETS_RecalculateAllPetLimits", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9528, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9529, "D2Game.PLAYER.PlayerPets.PETS_ResetAllPetLimitsToBase", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9529, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9530, "D2Game.PLAYER.PlayerPets.AllocPets", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9530, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9531, "D2Game.PLAYER.PlayerPets.PETS_FreeAllPetsByType", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9531, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9532, "D2Game.PLAYER.PlayerPets.KillPetOnRecast", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9532, 2, "npwpwp", "SGAMEDATA|D2UnitStrc|D2PetListStrc|D2UnitStrc|D2PetArguments"),
+    D2LUA_OV(9533, "D2Game.PLAYER.PlayerPets.SKILL_ResummonPet", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9533, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9534, "D2Game.PLAYER.PlayerPets.RecastPetAndAssign", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9534, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2PetDataStrc"),
+    D2LUA_OV(9535, "D2Game.PLAYER.PlayerPets.GetCarry1FlagOfitem", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9535, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(9536, "D2Game.PLAYER.PlayerPets.GetHirelingNamesAndSize", ::D2Game::PLAYER::PlayerPets::d2lua_ov_9536, 2, "npnppp", "SGAMEDATA|int|int|int"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Player_PlayerPets = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

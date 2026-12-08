@@ -4,165 +4,165 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2565 = &CHAT_InitEmpty_Unref_00477970; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2566 = &CHAT_InitEmpty_Unref_00477970; }
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-namespace D2Client { constexpr auto d2lua_ov_2566 = &INPUT_HandleIMEComposition; }
+namespace D2Client { constexpr auto d2lua_ov_2567 = &INPUT_HandleIMEComposition; }
 #endif
-namespace D2Client { constexpr auto d2lua_ov_2567 = &INPUT_HandleIMEStartComposition; }
-namespace D2Client { constexpr auto d2lua_ov_2568 = &INPUT_HandleIMEEndComposition; }
+namespace D2Client { constexpr auto d2lua_ov_2568 = &INPUT_HandleIMEStartComposition; }
+namespace D2Client { constexpr auto d2lua_ov_2569 = &INPUT_HandleIMEEndComposition; }
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2569 = &CHAT_HandleIMECandidateList; }
-#endif
-#if !(!defined(_WIN32) && D2_MAC_CARBON)
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2570 = &INPUT_HandleIMENotify; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2570 = &CHAT_HandleIMECandidateList; }
 #endif
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2571 = &CHAT_CheckIMELanguage; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2571 = &INPUT_HandleIMENotify; }
 #endif
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2572 = &CHAT_ResetIMEState; }
+#if !(!defined(_WIN32) && D2_MAC_CARBON)
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2572 = &CHAT_CheckIMELanguage; }
+#endif
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2573 = &CHAT_ResetIMEState; }
 #if !defined(_WIN32) && D2_MAC_CARBON
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2573 = &CHAT_InitIME; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2574 = &CHAT_InitIME; }
 #endif
 #if !defined(_WIN32) && D2_MAC_CARBON
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2574 = &CHAT_ShutdownIME; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2575 = &CHAT_ShutdownIME; }
 #endif
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2575 = &CHAT_CompareCaseInsensitive; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2576 = &CHAT_DrawCursor; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2577 = &CHAT_InitEmpty; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2578 = &CHAT_ShutdownEmpty; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2579 = &CHAT_DrawIMEComposition; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2576 = &CHAT_CompareCaseInsensitive; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2577 = &CHAT_DrawCursor; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2578 = &CHAT_InitEmpty; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2579 = &CHAT_ShutdownEmpty; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2580 = &CHAT_DrawIMEComposition; }
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2580 = &CHAT_DrawIMECandidates; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2581 = &CHAT_DrawIMECandidates; }
 #endif
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2581 = &DRAW_UI_ChatInput; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2582 = &CHAT_RestoreFromHistory; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2583 = &CHAT_AddToHistory; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2584 = &CHAT_ScrollHistory; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2585 = &CHAT_ParseCommand; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2586 = &CHAT_CheckChatboxBounds; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2587 = &INPUT_HandleChatScroll; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2588 = &CHAT_IsWideStringASCII; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2589 = &CHAT_InitHistoryIndices; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2590 = &CHAT_ExtractWhisperTarget; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2591 = &CHAT_ExtractWhisperPrefix; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2592 = &CHAT_ClearInput; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2593 = &CHAT_ProcessBattleNetMessage; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2594 = &CHAT_HandleResignCommand; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2595 = &CHAT_HandleWhisperCommand; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2596 = &CHAT_ExtractCommandParameter; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2597 = &ChatCommandProcessor; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2598 = &INPUT_HandleChatCharInput; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2599 = &StaticInit_gwszChatInputText; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2600 = &StaticInit_gaChatHistoryBuffer; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2601 = &StaticInit_gwcIMECompositionString; }
-namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2602 = &StaticInit_gwcImeCompositionBuffer; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2582 = &DRAW_UI_ChatInput; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2583 = &CHAT_RestoreFromHistory; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2584 = &CHAT_AddToHistory; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2585 = &CHAT_ScrollHistory; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2586 = &CHAT_ParseCommand; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2587 = &CHAT_CheckChatboxBounds; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2588 = &INPUT_HandleChatScroll; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2589 = &CHAT_IsWideStringASCII; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2590 = &CHAT_InitHistoryIndices; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2591 = &CHAT_ExtractWhisperTarget; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2592 = &CHAT_ExtractWhisperPrefix; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2593 = &CHAT_ClearInput; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2594 = &CHAT_ProcessBattleNetMessage; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2595 = &CHAT_HandleResignCommand; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2596 = &CHAT_HandleWhisperCommand; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2597 = &CHAT_ExtractCommandParameter; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2598 = &ChatCommandProcessor; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2599 = &INPUT_HandleChatCharInput; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2600 = &StaticInit_gwszChatInputText; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2601 = &StaticInit_gaChatHistoryBuffer; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2602 = &StaticInit_gwcIMECompositionString; }
+namespace D2Client::UI::Chat { constexpr auto d2lua_ov_2603 = &StaticInit_gwcImeCompositionBuffer; }
 
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_InitEmpty_Unref_00477970", ::D2Client::UI::Chat::d2lua_ov_2565, "v");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_InitEmpty_Unref_00477970", ::D2Client::UI::Chat::d2lua_ov_2566, "v");
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-D2LUA_OV_CHECK("D2Client.INPUT_HandleIMEComposition", ::D2Client::d2lua_ov_2566, "vp");
+D2LUA_OV_CHECK("D2Client.INPUT_HandleIMEComposition", ::D2Client::d2lua_ov_2567, "vp");
 #endif
-D2LUA_OV_CHECK("D2Client.INPUT_HandleIMEStartComposition", ::D2Client::d2lua_ov_2567, "vp");
-D2LUA_OV_CHECK("D2Client.INPUT_HandleIMEEndComposition", ::D2Client::d2lua_ov_2568, "vp");
+D2LUA_OV_CHECK("D2Client.INPUT_HandleIMEStartComposition", ::D2Client::d2lua_ov_2568, "vp");
+D2LUA_OV_CHECK("D2Client.INPUT_HandleIMEEndComposition", ::D2Client::d2lua_ov_2569, "vp");
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_HandleIMECandidateList", ::D2Client::UI::Chat::d2lua_ov_2569, "vp");
-#endif
-#if !(!defined(_WIN32) && D2_MAC_CARBON)
-D2LUA_OV_CHECK("D2Client.UI.Chat.INPUT_HandleIMENotify", ::D2Client::UI::Chat::d2lua_ov_2570, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_HandleIMECandidateList", ::D2Client::UI::Chat::d2lua_ov_2570, "vp");
 #endif
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_CheckIMELanguage", ::D2Client::UI::Chat::d2lua_ov_2571, "n");
+D2LUA_OV_CHECK("D2Client.UI.Chat.INPUT_HandleIMENotify", ::D2Client::UI::Chat::d2lua_ov_2571, "vp");
 #endif
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ResetIMEState", ::D2Client::UI::Chat::d2lua_ov_2572, "vp");
+#if !(!defined(_WIN32) && D2_MAC_CARBON)
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_CheckIMELanguage", ::D2Client::UI::Chat::d2lua_ov_2572, "n");
+#endif
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ResetIMEState", ::D2Client::UI::Chat::d2lua_ov_2573, "vp");
 #if !defined(_WIN32) && D2_MAC_CARBON
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_InitIME", ::D2Client::UI::Chat::d2lua_ov_2573, "v");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_InitIME", ::D2Client::UI::Chat::d2lua_ov_2574, "v");
 #endif
 #if !defined(_WIN32) && D2_MAC_CARBON
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ShutdownIME", ::D2Client::UI::Chat::d2lua_ov_2574, "v");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ShutdownIME", ::D2Client::UI::Chat::d2lua_ov_2575, "v");
 #endif
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_CompareCaseInsensitive", ::D2Client::UI::Chat::d2lua_ov_2575, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_DrawCursor", ::D2Client::UI::Chat::d2lua_ov_2576, "vnnn");
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_InitEmpty", ::D2Client::UI::Chat::d2lua_ov_2577, "v");
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ShutdownEmpty", ::D2Client::UI::Chat::d2lua_ov_2578, "v");
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_DrawIMEComposition", ::D2Client::UI::Chat::d2lua_ov_2579, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_CompareCaseInsensitive", ::D2Client::UI::Chat::d2lua_ov_2576, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_DrawCursor", ::D2Client::UI::Chat::d2lua_ov_2577, "vnnn");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_InitEmpty", ::D2Client::UI::Chat::d2lua_ov_2578, "v");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ShutdownEmpty", ::D2Client::UI::Chat::d2lua_ov_2579, "v");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_DrawIMEComposition", ::D2Client::UI::Chat::d2lua_ov_2580, "vnn");
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_DrawIMECandidates", ::D2Client::UI::Chat::d2lua_ov_2580, "v");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_DrawIMECandidates", ::D2Client::UI::Chat::d2lua_ov_2581, "v");
 #endif
-D2LUA_OV_CHECK("D2Client.UI.Chat.DRAW_UI_ChatInput", ::D2Client::UI::Chat::d2lua_ov_2581, "v");
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_RestoreFromHistory", ::D2Client::UI::Chat::d2lua_ov_2582, "v");
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_AddToHistory", ::D2Client::UI::Chat::d2lua_ov_2583, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ScrollHistory", ::D2Client::UI::Chat::d2lua_ov_2584, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ParseCommand", ::D2Client::UI::Chat::d2lua_ov_2585, "nppp");
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_CheckChatboxBounds", ::D2Client::UI::Chat::d2lua_ov_2586, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Chat.INPUT_HandleChatScroll", ::D2Client::UI::Chat::d2lua_ov_2587, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_IsWideStringASCII", ::D2Client::UI::Chat::d2lua_ov_2588, "bp");
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_InitHistoryIndices", ::D2Client::UI::Chat::d2lua_ov_2589, "v");
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ExtractWhisperTarget", ::D2Client::UI::Chat::d2lua_ov_2590, "pp");
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ExtractWhisperPrefix", ::D2Client::UI::Chat::d2lua_ov_2591, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ClearInput", ::D2Client::UI::Chat::d2lua_ov_2592, "v");
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ProcessBattleNetMessage", ::D2Client::UI::Chat::d2lua_ov_2593, "n");
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_HandleResignCommand", ::D2Client::UI::Chat::d2lua_ov_2594, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_HandleWhisperCommand", ::D2Client::UI::Chat::d2lua_ov_2595, "nnpp");
-D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ExtractCommandParameter", ::D2Client::UI::Chat::d2lua_ov_2596, "vnpp");
-D2LUA_OV_CHECK("D2Client.UI.Chat.ChatCommandProcessor", ::D2Client::UI::Chat::d2lua_ov_2597, "vppn");
-D2LUA_OV_CHECK("D2Client.UI.Chat.INPUT_HandleChatCharInput", ::D2Client::UI::Chat::d2lua_ov_2598, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Chat.StaticInit_gwszChatInputText", ::D2Client::UI::Chat::d2lua_ov_2599, "v");
-D2LUA_OV_CHECK("D2Client.UI.Chat.StaticInit_gaChatHistoryBuffer", ::D2Client::UI::Chat::d2lua_ov_2600, "v");
-D2LUA_OV_CHECK("D2Client.UI.Chat.StaticInit_gwcIMECompositionString", ::D2Client::UI::Chat::d2lua_ov_2601, "v");
-D2LUA_OV_CHECK("D2Client.UI.Chat.StaticInit_gwcImeCompositionBuffer", ::D2Client::UI::Chat::d2lua_ov_2602, "v");
+D2LUA_OV_CHECK("D2Client.UI.Chat.DRAW_UI_ChatInput", ::D2Client::UI::Chat::d2lua_ov_2582, "v");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_RestoreFromHistory", ::D2Client::UI::Chat::d2lua_ov_2583, "v");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_AddToHistory", ::D2Client::UI::Chat::d2lua_ov_2584, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ScrollHistory", ::D2Client::UI::Chat::d2lua_ov_2585, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ParseCommand", ::D2Client::UI::Chat::d2lua_ov_2586, "nppp");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_CheckChatboxBounds", ::D2Client::UI::Chat::d2lua_ov_2587, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Chat.INPUT_HandleChatScroll", ::D2Client::UI::Chat::d2lua_ov_2588, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_IsWideStringASCII", ::D2Client::UI::Chat::d2lua_ov_2589, "bp");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_InitHistoryIndices", ::D2Client::UI::Chat::d2lua_ov_2590, "v");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ExtractWhisperTarget", ::D2Client::UI::Chat::d2lua_ov_2591, "pp");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ExtractWhisperPrefix", ::D2Client::UI::Chat::d2lua_ov_2592, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ClearInput", ::D2Client::UI::Chat::d2lua_ov_2593, "v");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ProcessBattleNetMessage", ::D2Client::UI::Chat::d2lua_ov_2594, "n");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_HandleResignCommand", ::D2Client::UI::Chat::d2lua_ov_2595, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_HandleWhisperCommand", ::D2Client::UI::Chat::d2lua_ov_2596, "nnpp");
+D2LUA_OV_CHECK("D2Client.UI.Chat.CHAT_ExtractCommandParameter", ::D2Client::UI::Chat::d2lua_ov_2597, "vnpp");
+D2LUA_OV_CHECK("D2Client.UI.Chat.ChatCommandProcessor", ::D2Client::UI::Chat::d2lua_ov_2598, "vppn");
+D2LUA_OV_CHECK("D2Client.UI.Chat.INPUT_HandleChatCharInput", ::D2Client::UI::Chat::d2lua_ov_2599, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Chat.StaticInit_gwszChatInputText", ::D2Client::UI::Chat::d2lua_ov_2600, "v");
+D2LUA_OV_CHECK("D2Client.UI.Chat.StaticInit_gaChatHistoryBuffer", ::D2Client::UI::Chat::d2lua_ov_2601, "v");
+D2LUA_OV_CHECK("D2Client.UI.Chat.StaticInit_gwcIMECompositionString", ::D2Client::UI::Chat::d2lua_ov_2602, "v");
+D2LUA_OV_CHECK("D2Client.UI.Chat.StaticInit_gwcImeCompositionBuffer", ::D2Client::UI::Chat::d2lua_ov_2603, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2565, "D2Client.UI.Chat.CHAT_InitEmpty_Unref_00477970", ::D2Client::UI::Chat::d2lua_ov_2565, 4, "v", ""),
+    D2LUA_OV(2566, "D2Client.UI.Chat.CHAT_InitEmpty_Unref_00477970", ::D2Client::UI::Chat::d2lua_ov_2566, 4, "v", ""),
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-    D2LUA_OV(2566, "D2Client.INPUT_HandleIMEComposition", ::D2Client::d2lua_ov_2566, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2567, "D2Client.INPUT_HandleIMEComposition", ::D2Client::d2lua_ov_2567, 4, "vp", "D2UIMouseMsgStrc"),
 #endif
-    D2LUA_OV(2567, "D2Client.INPUT_HandleIMEStartComposition", ::D2Client::d2lua_ov_2567, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2568, "D2Client.INPUT_HandleIMEEndComposition", ::D2Client::d2lua_ov_2568, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2568, "D2Client.INPUT_HandleIMEStartComposition", ::D2Client::d2lua_ov_2568, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2569, "D2Client.INPUT_HandleIMEEndComposition", ::D2Client::d2lua_ov_2569, 4, "vp", "D2UIMouseMsgStrc"),
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-    D2LUA_OV(2569, "D2Client.UI.Chat.CHAT_HandleIMECandidateList", ::D2Client::UI::Chat::d2lua_ov_2569, 4, "vp", "HIMC"),
-#endif
-#if !(!defined(_WIN32) && D2_MAC_CARBON)
-    D2LUA_OV(2570, "D2Client.UI.Chat.INPUT_HandleIMENotify", ::D2Client::UI::Chat::d2lua_ov_2570, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2570, "D2Client.UI.Chat.CHAT_HandleIMECandidateList", ::D2Client::UI::Chat::d2lua_ov_2570, 4, "vp", "HIMC"),
 #endif
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-    D2LUA_OV(2571, "D2Client.UI.Chat.CHAT_CheckIMELanguage", ::D2Client::UI::Chat::d2lua_ov_2571, 4, "n", ""),
+    D2LUA_OV(2571, "D2Client.UI.Chat.INPUT_HandleIMENotify", ::D2Client::UI::Chat::d2lua_ov_2571, 4, "vp", "D2UIMouseMsgStrc"),
 #endif
-    D2LUA_OV(2572, "D2Client.UI.Chat.CHAT_ResetIMEState", ::D2Client::UI::Chat::d2lua_ov_2572, 4, "vp", "D2UIMouseMsgStrc"),
+#if !(!defined(_WIN32) && D2_MAC_CARBON)
+    D2LUA_OV(2572, "D2Client.UI.Chat.CHAT_CheckIMELanguage", ::D2Client::UI::Chat::d2lua_ov_2572, 4, "n", ""),
+#endif
+    D2LUA_OV(2573, "D2Client.UI.Chat.CHAT_ResetIMEState", ::D2Client::UI::Chat::d2lua_ov_2573, 4, "vp", "D2UIMouseMsgStrc"),
 #if !defined(_WIN32) && D2_MAC_CARBON
-    D2LUA_OV(2573, "D2Client.UI.Chat.CHAT_InitIME", ::D2Client::UI::Chat::d2lua_ov_2573, 4, "v", ""),
+    D2LUA_OV(2574, "D2Client.UI.Chat.CHAT_InitIME", ::D2Client::UI::Chat::d2lua_ov_2574, 4, "v", ""),
 #endif
 #if !defined(_WIN32) && D2_MAC_CARBON
-    D2LUA_OV(2574, "D2Client.UI.Chat.CHAT_ShutdownIME", ::D2Client::UI::Chat::d2lua_ov_2574, 4, "v", ""),
+    D2LUA_OV(2575, "D2Client.UI.Chat.CHAT_ShutdownIME", ::D2Client::UI::Chat::d2lua_ov_2575, 4, "v", ""),
 #endif
-    D2LUA_OV(2575, "D2Client.UI.Chat.CHAT_CompareCaseInsensitive", ::D2Client::UI::Chat::d2lua_ov_2575, 4, "npp", "char|char"),
-    D2LUA_OV(2576, "D2Client.UI.Chat.CHAT_DrawCursor", ::D2Client::UI::Chat::d2lua_ov_2576, 4, "vnnn", ""),
-    D2LUA_OV(2577, "D2Client.UI.Chat.CHAT_InitEmpty", ::D2Client::UI::Chat::d2lua_ov_2577, 4, "v", ""),
-    D2LUA_OV(2578, "D2Client.UI.Chat.CHAT_ShutdownEmpty", ::D2Client::UI::Chat::d2lua_ov_2578, 4, "v", ""),
-    D2LUA_OV(2579, "D2Client.UI.Chat.CHAT_DrawIMEComposition", ::D2Client::UI::Chat::d2lua_ov_2579, 4, "vnn", ""),
+    D2LUA_OV(2576, "D2Client.UI.Chat.CHAT_CompareCaseInsensitive", ::D2Client::UI::Chat::d2lua_ov_2576, 4, "npp", "char|char"),
+    D2LUA_OV(2577, "D2Client.UI.Chat.CHAT_DrawCursor", ::D2Client::UI::Chat::d2lua_ov_2577, 4, "vnnn", ""),
+    D2LUA_OV(2578, "D2Client.UI.Chat.CHAT_InitEmpty", ::D2Client::UI::Chat::d2lua_ov_2578, 4, "v", ""),
+    D2LUA_OV(2579, "D2Client.UI.Chat.CHAT_ShutdownEmpty", ::D2Client::UI::Chat::d2lua_ov_2579, 4, "v", ""),
+    D2LUA_OV(2580, "D2Client.UI.Chat.CHAT_DrawIMEComposition", ::D2Client::UI::Chat::d2lua_ov_2580, 4, "vnn", ""),
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-    D2LUA_OV(2580, "D2Client.UI.Chat.CHAT_DrawIMECandidates", ::D2Client::UI::Chat::d2lua_ov_2580, 4, "v", ""),
+    D2LUA_OV(2581, "D2Client.UI.Chat.CHAT_DrawIMECandidates", ::D2Client::UI::Chat::d2lua_ov_2581, 4, "v", ""),
 #endif
-    D2LUA_OV(2581, "D2Client.UI.Chat.DRAW_UI_ChatInput", ::D2Client::UI::Chat::d2lua_ov_2581, 4, "v", ""),
-    D2LUA_OV(2582, "D2Client.UI.Chat.CHAT_RestoreFromHistory", ::D2Client::UI::Chat::d2lua_ov_2582, 4, "v", ""),
-    D2LUA_OV(2583, "D2Client.UI.Chat.CHAT_AddToHistory", ::D2Client::UI::Chat::d2lua_ov_2583, 4, "vp", "uint16_t"),
-    D2LUA_OV(2584, "D2Client.UI.Chat.CHAT_ScrollHistory", ::D2Client::UI::Chat::d2lua_ov_2584, 4, "vn", ""),
-    D2LUA_OV(2585, "D2Client.UI.Chat.CHAT_ParseCommand", ::D2Client::UI::Chat::d2lua_ov_2585, 4, "nppp", "char|uint8_t|char"),
-    D2LUA_OV(2586, "D2Client.UI.Chat.CHAT_CheckChatboxBounds", ::D2Client::UI::Chat::d2lua_ov_2586, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2587, "D2Client.UI.Chat.INPUT_HandleChatScroll", ::D2Client::UI::Chat::d2lua_ov_2587, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2588, "D2Client.UI.Chat.CHAT_IsWideStringASCII", ::D2Client::UI::Chat::d2lua_ov_2588, 4, "bp", "uint16_t"),
-    D2LUA_OV(2589, "D2Client.UI.Chat.CHAT_InitHistoryIndices", ::D2Client::UI::Chat::d2lua_ov_2589, 4, "v", ""),
-    D2LUA_OV(2590, "D2Client.UI.Chat.CHAT_ExtractWhisperTarget", ::D2Client::UI::Chat::d2lua_ov_2590, 4, "pp", "char|char"),
-    D2LUA_OV(2591, "D2Client.UI.Chat.CHAT_ExtractWhisperPrefix", ::D2Client::UI::Chat::d2lua_ov_2591, 4, "vpp", "char|char"),
-    D2LUA_OV(2592, "D2Client.UI.Chat.CHAT_ClearInput", ::D2Client::UI::Chat::d2lua_ov_2592, 4, "v", ""),
-    D2LUA_OV(2593, "D2Client.UI.Chat.CHAT_ProcessBattleNetMessage", ::D2Client::UI::Chat::d2lua_ov_2593, 4, "n", ""),
-    D2LUA_OV(2594, "D2Client.UI.Chat.CHAT_HandleResignCommand", ::D2Client::UI::Chat::d2lua_ov_2594, 4, "npp", "char|char"),
-    D2LUA_OV(2595, "D2Client.UI.Chat.CHAT_HandleWhisperCommand", ::D2Client::UI::Chat::d2lua_ov_2595, 4, "nnpp", "char|char"),
-    D2LUA_OV(2596, "D2Client.UI.Chat.CHAT_ExtractCommandParameter", ::D2Client::UI::Chat::d2lua_ov_2596, 4, "vnpp", "char|char"),
-    D2LUA_OV(2597, "D2Client.UI.Chat.ChatCommandProcessor", ::D2Client::UI::Chat::d2lua_ov_2597, 4, "vppn", "uint16_t|char"),
-    D2LUA_OV(2598, "D2Client.UI.Chat.INPUT_HandleChatCharInput", ::D2Client::UI::Chat::d2lua_ov_2598, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2599, "D2Client.UI.Chat.StaticInit_gwszChatInputText", ::D2Client::UI::Chat::d2lua_ov_2599, 4, "v", ""),
-    D2LUA_OV(2600, "D2Client.UI.Chat.StaticInit_gaChatHistoryBuffer", ::D2Client::UI::Chat::d2lua_ov_2600, 4, "v", ""),
-    D2LUA_OV(2601, "D2Client.UI.Chat.StaticInit_gwcIMECompositionString", ::D2Client::UI::Chat::d2lua_ov_2601, 4, "v", ""),
-    D2LUA_OV(2602, "D2Client.UI.Chat.StaticInit_gwcImeCompositionBuffer", ::D2Client::UI::Chat::d2lua_ov_2602, 4, "v", ""),
+    D2LUA_OV(2582, "D2Client.UI.Chat.DRAW_UI_ChatInput", ::D2Client::UI::Chat::d2lua_ov_2582, 4, "v", ""),
+    D2LUA_OV(2583, "D2Client.UI.Chat.CHAT_RestoreFromHistory", ::D2Client::UI::Chat::d2lua_ov_2583, 4, "v", ""),
+    D2LUA_OV(2584, "D2Client.UI.Chat.CHAT_AddToHistory", ::D2Client::UI::Chat::d2lua_ov_2584, 4, "vp", "uint16_t"),
+    D2LUA_OV(2585, "D2Client.UI.Chat.CHAT_ScrollHistory", ::D2Client::UI::Chat::d2lua_ov_2585, 4, "vn", ""),
+    D2LUA_OV(2586, "D2Client.UI.Chat.CHAT_ParseCommand", ::D2Client::UI::Chat::d2lua_ov_2586, 4, "nppp", "char|uint8_t|char"),
+    D2LUA_OV(2587, "D2Client.UI.Chat.CHAT_CheckChatboxBounds", ::D2Client::UI::Chat::d2lua_ov_2587, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2588, "D2Client.UI.Chat.INPUT_HandleChatScroll", ::D2Client::UI::Chat::d2lua_ov_2588, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2589, "D2Client.UI.Chat.CHAT_IsWideStringASCII", ::D2Client::UI::Chat::d2lua_ov_2589, 4, "bp", "uint16_t"),
+    D2LUA_OV(2590, "D2Client.UI.Chat.CHAT_InitHistoryIndices", ::D2Client::UI::Chat::d2lua_ov_2590, 4, "v", ""),
+    D2LUA_OV(2591, "D2Client.UI.Chat.CHAT_ExtractWhisperTarget", ::D2Client::UI::Chat::d2lua_ov_2591, 4, "pp", "char|char"),
+    D2LUA_OV(2592, "D2Client.UI.Chat.CHAT_ExtractWhisperPrefix", ::D2Client::UI::Chat::d2lua_ov_2592, 4, "vpp", "char|char"),
+    D2LUA_OV(2593, "D2Client.UI.Chat.CHAT_ClearInput", ::D2Client::UI::Chat::d2lua_ov_2593, 4, "v", ""),
+    D2LUA_OV(2594, "D2Client.UI.Chat.CHAT_ProcessBattleNetMessage", ::D2Client::UI::Chat::d2lua_ov_2594, 4, "n", ""),
+    D2LUA_OV(2595, "D2Client.UI.Chat.CHAT_HandleResignCommand", ::D2Client::UI::Chat::d2lua_ov_2595, 4, "npp", "char|char"),
+    D2LUA_OV(2596, "D2Client.UI.Chat.CHAT_HandleWhisperCommand", ::D2Client::UI::Chat::d2lua_ov_2596, 4, "nnpp", "char|char"),
+    D2LUA_OV(2597, "D2Client.UI.Chat.CHAT_ExtractCommandParameter", ::D2Client::UI::Chat::d2lua_ov_2597, 4, "vnpp", "char|char"),
+    D2LUA_OV(2598, "D2Client.UI.Chat.ChatCommandProcessor", ::D2Client::UI::Chat::d2lua_ov_2598, 4, "vppn", "uint16_t|char"),
+    D2LUA_OV(2599, "D2Client.UI.Chat.INPUT_HandleChatCharInput", ::D2Client::UI::Chat::d2lua_ov_2599, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2600, "D2Client.UI.Chat.StaticInit_gwszChatInputText", ::D2Client::UI::Chat::d2lua_ov_2600, 4, "v", ""),
+    D2LUA_OV(2601, "D2Client.UI.Chat.StaticInit_gaChatHistoryBuffer", ::D2Client::UI::Chat::d2lua_ov_2601, 4, "v", ""),
+    D2LUA_OV(2602, "D2Client.UI.Chat.StaticInit_gwcIMECompositionString", ::D2Client::UI::Chat::d2lua_ov_2602, 4, "v", ""),
+    D2LUA_OV(2603, "D2Client.UI.Chat.StaticInit_gwcImeCompositionBuffer", ::D2Client::UI::Chat::d2lua_ov_2603, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Chat = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

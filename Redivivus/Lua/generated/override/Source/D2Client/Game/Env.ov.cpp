@@ -4,138 +4,138 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1302 = &Abs; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1303 = &Abs2; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1304 = &WEATHER_Init; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1305 = static_cast<void (__stdcall *)()>(&Free); }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1306 = &LoadCustomSettingsPerAreaAct5; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1307 = &WEATHER_SetBlizzardState; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1308 = &WEATHER_ResetEnvironmentParticles; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1309 = &WEATHER_SetEnabledState; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1310 = &WEATHER_InitializeRngParams; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1311 = &WEATHER_UpdateStateAct5; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1312 = &MISC_PrepareWeatherOverlay; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1313 = &WEATHER_FreeDC6Graphics; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1314 = &WEATHER_ClearParticleArrays; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1315 = &WEATHER_InitBlizzardState; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1316 = &WEATHER_UpdateSplashes; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1317 = &WEATHER_UpdateBubbles; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1318 = &WEATHER_SpawnSplash; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1319 = &WEATHER_SpawnBubble; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1320 = &WEATHER_GetLightingTint; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1321 = &WEATHER_SpawnParticle; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1322 = &WEATHER_UpdateParticles; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1323 = &WEATHER_DrawParticles; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1324 = &WEATHER_DrawBlizzardWhiteout; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1325 = &Unreferenced_00473720; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1326 = &WEATHER_GetCurrentLevelWeatherFlags; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1327 = &WEATHER_UpdateParticleCount; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1328 = &DRAW_Overlay_Weather; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1329 = &WEATHER_DrawBubbles; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1330 = &DRAW_WORLD_RainEffectOnFloor; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1331 = &WEATHER_CanHaveRain; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1332 = &WEATHER_FloatPassthrough; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1333 = &WEATHER_SetGlobalFlag; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1334 = &ENV_Rcv0x54_NoOp; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1335 = &ENV_Rcv0x54_NoOp_Unref_00473cb0; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1336 = &ENV_Rcv0x54_NoOp_Unref_00473cc0; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1337 = &ENV_InitClientSide_NoOp_Unref_00473cd0; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1338 = &ENV_InitClientSide_NoOp; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1339 = &ENV_FreeClientSide_NoOp; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1340 = &WEATHER_TransitionState; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1341 = &WEATHER_ToggleTransitionLock; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1342 = &WEATHER_UpdateTransition; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1343 = &WeatherEffects; }
-namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1344 = &WEATHER_ApproximateDistance; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1303 = &Abs; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1304 = &Abs2; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1305 = &WEATHER_Init; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1306 = static_cast<void (__stdcall *)()>(&Free); }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1307 = &LoadCustomSettingsPerAreaAct5; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1308 = &WEATHER_SetBlizzardState; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1309 = &WEATHER_ResetEnvironmentParticles; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1310 = &WEATHER_SetEnabledState; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1311 = &WEATHER_InitializeRngParams; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1312 = &WEATHER_UpdateStateAct5; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1313 = &MISC_PrepareWeatherOverlay; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1314 = &WEATHER_FreeDC6Graphics; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1315 = &WEATHER_ClearParticleArrays; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1316 = &WEATHER_InitBlizzardState; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1317 = &WEATHER_UpdateSplashes; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1318 = &WEATHER_UpdateBubbles; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1319 = &WEATHER_SpawnSplash; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1320 = &WEATHER_SpawnBubble; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1321 = &WEATHER_GetLightingTint; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1322 = &WEATHER_SpawnParticle; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1323 = &WEATHER_UpdateParticles; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1324 = &WEATHER_DrawParticles; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1325 = &WEATHER_DrawBlizzardWhiteout; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1326 = &Unreferenced_00473720; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1327 = &WEATHER_GetCurrentLevelWeatherFlags; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1328 = &WEATHER_UpdateParticleCount; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1329 = &DRAW_Overlay_Weather; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1330 = &WEATHER_DrawBubbles; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1331 = &DRAW_WORLD_RainEffectOnFloor; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1332 = &WEATHER_CanHaveRain; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1333 = &WEATHER_FloatPassthrough; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1334 = &WEATHER_SetGlobalFlag; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1335 = &ENV_Rcv0x54_NoOp; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1336 = &ENV_Rcv0x54_NoOp_Unref_00473cb0; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1337 = &ENV_Rcv0x54_NoOp_Unref_00473cc0; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1338 = &ENV_InitClientSide_NoOp_Unref_00473cd0; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1339 = &ENV_InitClientSide_NoOp; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1340 = &ENV_FreeClientSide_NoOp; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1341 = &WEATHER_TransitionState; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1342 = &WEATHER_ToggleTransitionLock; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1343 = &WEATHER_UpdateTransition; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1344 = &WeatherEffects; }
+namespace D2Client::Draw::Weather { constexpr auto d2lua_ov_1345 = &WEATHER_ApproximateDistance; }
 
-D2LUA_OV_CHECK("D2Client.Draw.Weather.Abs", ::D2Client::Draw::Weather::d2lua_ov_1302, "nn");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.Abs2", ::D2Client::Draw::Weather::d2lua_ov_1303, "nn");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_Init", ::D2Client::Draw::Weather::d2lua_ov_1304, "v");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.Free", ::D2Client::Draw::Weather::d2lua_ov_1305, "v");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.LoadCustomSettingsPerAreaAct5", ::D2Client::Draw::Weather::d2lua_ov_1306, "v");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_SetBlizzardState", ::D2Client::Draw::Weather::d2lua_ov_1307, "vn");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_ResetEnvironmentParticles", ::D2Client::Draw::Weather::d2lua_ov_1308, "v");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_SetEnabledState", ::D2Client::Draw::Weather::d2lua_ov_1309, "vnn");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_InitializeRngParams", ::D2Client::Draw::Weather::d2lua_ov_1310, "v");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_UpdateStateAct5", ::D2Client::Draw::Weather::d2lua_ov_1311, "nn");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.MISC_PrepareWeatherOverlay", ::D2Client::Draw::Weather::d2lua_ov_1312, "vn");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_FreeDC6Graphics", ::D2Client::Draw::Weather::d2lua_ov_1313, "v");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_ClearParticleArrays", ::D2Client::Draw::Weather::d2lua_ov_1314, "vn");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_InitBlizzardState", ::D2Client::Draw::Weather::d2lua_ov_1315, "vn");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_UpdateSplashes", ::D2Client::Draw::Weather::d2lua_ov_1316, "vp");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_UpdateBubbles", ::D2Client::Draw::Weather::d2lua_ov_1317, "vp");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_SpawnSplash", ::D2Client::Draw::Weather::d2lua_ov_1318, "vnnnn");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_SpawnBubble", ::D2Client::Draw::Weather::d2lua_ov_1319, "vnnnn");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_GetLightingTint", ::D2Client::Draw::Weather::d2lua_ov_1320, "vnpp");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_SpawnParticle", ::D2Client::Draw::Weather::d2lua_ov_1321, "vp");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_UpdateParticles", ::D2Client::Draw::Weather::d2lua_ov_1322, "vp");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_DrawParticles", ::D2Client::Draw::Weather::d2lua_ov_1323, "v");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_DrawBlizzardWhiteout", ::D2Client::Draw::Weather::d2lua_ov_1324, "v");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.Unreferenced_00473720", ::D2Client::Draw::Weather::d2lua_ov_1325, "vpp");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_GetCurrentLevelWeatherFlags", ::D2Client::Draw::Weather::d2lua_ov_1326, "n");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_UpdateParticleCount", ::D2Client::Draw::Weather::d2lua_ov_1327, "vp");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.DRAW_Overlay_Weather", ::D2Client::Draw::Weather::d2lua_ov_1328, "v");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_DrawBubbles", ::D2Client::Draw::Weather::d2lua_ov_1329, "vpp");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.DRAW_WORLD_RainEffectOnFloor", ::D2Client::Draw::Weather::d2lua_ov_1330, "v");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_CanHaveRain", ::D2Client::Draw::Weather::d2lua_ov_1331, "n");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_FloatPassthrough", ::D2Client::Draw::Weather::d2lua_ov_1332, "n");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_SetGlobalFlag", ::D2Client::Draw::Weather::d2lua_ov_1333, "vn");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.ENV_Rcv0x54_NoOp", ::D2Client::Draw::Weather::d2lua_ov_1334, "vp");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.ENV_Rcv0x54_NoOp_Unref_00473cb0", ::D2Client::Draw::Weather::d2lua_ov_1335, "vp");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.ENV_Rcv0x54_NoOp_Unref_00473cc0", ::D2Client::Draw::Weather::d2lua_ov_1336, "vp");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.ENV_InitClientSide_NoOp_Unref_00473cd0", ::D2Client::Draw::Weather::d2lua_ov_1337, "v");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.ENV_InitClientSide_NoOp", ::D2Client::Draw::Weather::d2lua_ov_1338, "v");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.ENV_FreeClientSide_NoOp", ::D2Client::Draw::Weather::d2lua_ov_1339, "v");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_TransitionState", ::D2Client::Draw::Weather::d2lua_ov_1340, "vn");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_ToggleTransitionLock", ::D2Client::Draw::Weather::d2lua_ov_1341, "v");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_UpdateTransition", ::D2Client::Draw::Weather::d2lua_ov_1342, "vp");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WeatherEffects", ::D2Client::Draw::Weather::d2lua_ov_1343, "v");
-D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_ApproximateDistance", ::D2Client::Draw::Weather::d2lua_ov_1344, "nnn");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.Abs", ::D2Client::Draw::Weather::d2lua_ov_1303, "nn");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.Abs2", ::D2Client::Draw::Weather::d2lua_ov_1304, "nn");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_Init", ::D2Client::Draw::Weather::d2lua_ov_1305, "v");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.Free", ::D2Client::Draw::Weather::d2lua_ov_1306, "v");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.LoadCustomSettingsPerAreaAct5", ::D2Client::Draw::Weather::d2lua_ov_1307, "v");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_SetBlizzardState", ::D2Client::Draw::Weather::d2lua_ov_1308, "vn");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_ResetEnvironmentParticles", ::D2Client::Draw::Weather::d2lua_ov_1309, "v");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_SetEnabledState", ::D2Client::Draw::Weather::d2lua_ov_1310, "vnn");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_InitializeRngParams", ::D2Client::Draw::Weather::d2lua_ov_1311, "v");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_UpdateStateAct5", ::D2Client::Draw::Weather::d2lua_ov_1312, "nn");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.MISC_PrepareWeatherOverlay", ::D2Client::Draw::Weather::d2lua_ov_1313, "vn");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_FreeDC6Graphics", ::D2Client::Draw::Weather::d2lua_ov_1314, "v");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_ClearParticleArrays", ::D2Client::Draw::Weather::d2lua_ov_1315, "vn");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_InitBlizzardState", ::D2Client::Draw::Weather::d2lua_ov_1316, "vn");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_UpdateSplashes", ::D2Client::Draw::Weather::d2lua_ov_1317, "vp");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_UpdateBubbles", ::D2Client::Draw::Weather::d2lua_ov_1318, "vp");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_SpawnSplash", ::D2Client::Draw::Weather::d2lua_ov_1319, "vnnnn");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_SpawnBubble", ::D2Client::Draw::Weather::d2lua_ov_1320, "vnnnn");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_GetLightingTint", ::D2Client::Draw::Weather::d2lua_ov_1321, "vnpp");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_SpawnParticle", ::D2Client::Draw::Weather::d2lua_ov_1322, "vp");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_UpdateParticles", ::D2Client::Draw::Weather::d2lua_ov_1323, "vp");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_DrawParticles", ::D2Client::Draw::Weather::d2lua_ov_1324, "v");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_DrawBlizzardWhiteout", ::D2Client::Draw::Weather::d2lua_ov_1325, "v");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.Unreferenced_00473720", ::D2Client::Draw::Weather::d2lua_ov_1326, "vpp");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_GetCurrentLevelWeatherFlags", ::D2Client::Draw::Weather::d2lua_ov_1327, "n");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_UpdateParticleCount", ::D2Client::Draw::Weather::d2lua_ov_1328, "vp");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.DRAW_Overlay_Weather", ::D2Client::Draw::Weather::d2lua_ov_1329, "v");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_DrawBubbles", ::D2Client::Draw::Weather::d2lua_ov_1330, "vpp");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.DRAW_WORLD_RainEffectOnFloor", ::D2Client::Draw::Weather::d2lua_ov_1331, "v");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_CanHaveRain", ::D2Client::Draw::Weather::d2lua_ov_1332, "n");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_FloatPassthrough", ::D2Client::Draw::Weather::d2lua_ov_1333, "n");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_SetGlobalFlag", ::D2Client::Draw::Weather::d2lua_ov_1334, "vn");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.ENV_Rcv0x54_NoOp", ::D2Client::Draw::Weather::d2lua_ov_1335, "vp");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.ENV_Rcv0x54_NoOp_Unref_00473cb0", ::D2Client::Draw::Weather::d2lua_ov_1336, "vp");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.ENV_Rcv0x54_NoOp_Unref_00473cc0", ::D2Client::Draw::Weather::d2lua_ov_1337, "vp");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.ENV_InitClientSide_NoOp_Unref_00473cd0", ::D2Client::Draw::Weather::d2lua_ov_1338, "v");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.ENV_InitClientSide_NoOp", ::D2Client::Draw::Weather::d2lua_ov_1339, "v");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.ENV_FreeClientSide_NoOp", ::D2Client::Draw::Weather::d2lua_ov_1340, "v");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_TransitionState", ::D2Client::Draw::Weather::d2lua_ov_1341, "vn");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_ToggleTransitionLock", ::D2Client::Draw::Weather::d2lua_ov_1342, "v");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_UpdateTransition", ::D2Client::Draw::Weather::d2lua_ov_1343, "vp");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WeatherEffects", ::D2Client::Draw::Weather::d2lua_ov_1344, "v");
+D2LUA_OV_CHECK("D2Client.Draw.Weather.WEATHER_ApproximateDistance", ::D2Client::Draw::Weather::d2lua_ov_1345, "nnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1302, "D2Client.Draw.Weather.Abs", ::D2Client::Draw::Weather::d2lua_ov_1302, 4, "nn", ""),
-    D2LUA_OV(1303, "D2Client.Draw.Weather.Abs2", ::D2Client::Draw::Weather::d2lua_ov_1303, 4, "nn", ""),
-    D2LUA_OV(1304, "D2Client.Draw.Weather.WEATHER_Init", ::D2Client::Draw::Weather::d2lua_ov_1304, 4, "v", ""),
-    D2LUA_OV(1305, "D2Client.Draw.Weather.Free", ::D2Client::Draw::Weather::d2lua_ov_1305, 4, "v", ""),
-    D2LUA_OV(1306, "D2Client.Draw.Weather.LoadCustomSettingsPerAreaAct5", ::D2Client::Draw::Weather::d2lua_ov_1306, 4, "v", ""),
-    D2LUA_OV(1307, "D2Client.Draw.Weather.WEATHER_SetBlizzardState", ::D2Client::Draw::Weather::d2lua_ov_1307, 4, "vn", ""),
-    D2LUA_OV(1308, "D2Client.Draw.Weather.WEATHER_ResetEnvironmentParticles", ::D2Client::Draw::Weather::d2lua_ov_1308, 4, "v", ""),
-    D2LUA_OV(1309, "D2Client.Draw.Weather.WEATHER_SetEnabledState", ::D2Client::Draw::Weather::d2lua_ov_1309, 4, "vnn", ""),
-    D2LUA_OV(1310, "D2Client.Draw.Weather.WEATHER_InitializeRngParams", ::D2Client::Draw::Weather::d2lua_ov_1310, 4, "v", ""),
-    D2LUA_OV(1311, "D2Client.Draw.Weather.WEATHER_UpdateStateAct5", ::D2Client::Draw::Weather::d2lua_ov_1311, 4, "nn", ""),
-    D2LUA_OV(1312, "D2Client.Draw.Weather.MISC_PrepareWeatherOverlay", ::D2Client::Draw::Weather::d2lua_ov_1312, 4, "vn", ""),
-    D2LUA_OV(1313, "D2Client.Draw.Weather.WEATHER_FreeDC6Graphics", ::D2Client::Draw::Weather::d2lua_ov_1313, 4, "v", ""),
-    D2LUA_OV(1314, "D2Client.Draw.Weather.WEATHER_ClearParticleArrays", ::D2Client::Draw::Weather::d2lua_ov_1314, 4, "vn", ""),
-    D2LUA_OV(1315, "D2Client.Draw.Weather.WEATHER_InitBlizzardState", ::D2Client::Draw::Weather::d2lua_ov_1315, 4, "vn", ""),
-    D2LUA_OV(1316, "D2Client.Draw.Weather.WEATHER_UpdateSplashes", ::D2Client::Draw::Weather::d2lua_ov_1316, 4, "vp", "D2SeedStrc"),
-    D2LUA_OV(1317, "D2Client.Draw.Weather.WEATHER_UpdateBubbles", ::D2Client::Draw::Weather::d2lua_ov_1317, 4, "vp", "D2SeedStrc"),
-    D2LUA_OV(1318, "D2Client.Draw.Weather.WEATHER_SpawnSplash", ::D2Client::Draw::Weather::d2lua_ov_1318, 4, "vnnnn", ""),
-    D2LUA_OV(1319, "D2Client.Draw.Weather.WEATHER_SpawnBubble", ::D2Client::Draw::Weather::d2lua_ov_1319, 4, "vnnnn", ""),
-    D2LUA_OV(1320, "D2Client.Draw.Weather.WEATHER_GetLightingTint", ::D2Client::Draw::Weather::d2lua_ov_1320, 4, "vnpp", "uint8_t|uint8_t"),
-    D2LUA_OV(1321, "D2Client.Draw.Weather.WEATHER_SpawnParticle", ::D2Client::Draw::Weather::d2lua_ov_1321, 4, "vp", "D2SeedStrc"),
-    D2LUA_OV(1322, "D2Client.Draw.Weather.WEATHER_UpdateParticles", ::D2Client::Draw::Weather::d2lua_ov_1322, 4, "vp", "D2SeedStrc"),
-    D2LUA_OV(1323, "D2Client.Draw.Weather.WEATHER_DrawParticles", ::D2Client::Draw::Weather::d2lua_ov_1323, 4, "v", ""),
-    D2LUA_OV(1324, "D2Client.Draw.Weather.WEATHER_DrawBlizzardWhiteout", ::D2Client::Draw::Weather::d2lua_ov_1324, 4, "v", ""),
-    D2LUA_OV(1325, "D2Client.Draw.Weather.Unreferenced_00473720", ::D2Client::Draw::Weather::d2lua_ov_1325, 4, "vpp", "BOOL|BOOL"),
-    D2LUA_OV(1326, "D2Client.Draw.Weather.WEATHER_GetCurrentLevelWeatherFlags", ::D2Client::Draw::Weather::d2lua_ov_1326, 4, "n", ""),
-    D2LUA_OV(1327, "D2Client.Draw.Weather.WEATHER_UpdateParticleCount", ::D2Client::Draw::Weather::d2lua_ov_1327, 4, "vp", "D2SeedStrc"),
-    D2LUA_OV(1328, "D2Client.Draw.Weather.DRAW_Overlay_Weather", ::D2Client::Draw::Weather::d2lua_ov_1328, 4, "v", ""),
-    D2LUA_OV(1329, "D2Client.Draw.Weather.WEATHER_DrawBubbles", ::D2Client::Draw::Weather::d2lua_ov_1329, 4, "vpp", "D2DataArrayStrc|DC6"),
-    D2LUA_OV(1330, "D2Client.Draw.Weather.DRAW_WORLD_RainEffectOnFloor", ::D2Client::Draw::Weather::d2lua_ov_1330, 4, "v", ""),
-    D2LUA_OV(1331, "D2Client.Draw.Weather.WEATHER_CanHaveRain", ::D2Client::Draw::Weather::d2lua_ov_1331, 4, "n", ""),
-    D2LUA_OV(1332, "D2Client.Draw.Weather.WEATHER_FloatPassthrough", ::D2Client::Draw::Weather::d2lua_ov_1332, 4, "n", ""),
-    D2LUA_OV(1333, "D2Client.Draw.Weather.WEATHER_SetGlobalFlag", ::D2Client::Draw::Weather::d2lua_ov_1333, 4, "vn", ""),
-    D2LUA_OV(1334, "D2Client.Draw.Weather.ENV_Rcv0x54_NoOp", ::D2Client::Draw::Weather::d2lua_ov_1334, 4, "vp", "char"),
-    D2LUA_OV(1335, "D2Client.Draw.Weather.ENV_Rcv0x54_NoOp_Unref_00473cb0", ::D2Client::Draw::Weather::d2lua_ov_1335, 4, "vp", "char"),
-    D2LUA_OV(1336, "D2Client.Draw.Weather.ENV_Rcv0x54_NoOp_Unref_00473cc0", ::D2Client::Draw::Weather::d2lua_ov_1336, 4, "vp", "char"),
-    D2LUA_OV(1337, "D2Client.Draw.Weather.ENV_InitClientSide_NoOp_Unref_00473cd0", ::D2Client::Draw::Weather::d2lua_ov_1337, 4, "v", ""),
-    D2LUA_OV(1338, "D2Client.Draw.Weather.ENV_InitClientSide_NoOp", ::D2Client::Draw::Weather::d2lua_ov_1338, 4, "v", ""),
-    D2LUA_OV(1339, "D2Client.Draw.Weather.ENV_FreeClientSide_NoOp", ::D2Client::Draw::Weather::d2lua_ov_1339, 4, "v", ""),
-    D2LUA_OV(1340, "D2Client.Draw.Weather.WEATHER_TransitionState", ::D2Client::Draw::Weather::d2lua_ov_1340, 4, "vn", ""),
-    D2LUA_OV(1341, "D2Client.Draw.Weather.WEATHER_ToggleTransitionLock", ::D2Client::Draw::Weather::d2lua_ov_1341, 4, "v", ""),
-    D2LUA_OV(1342, "D2Client.Draw.Weather.WEATHER_UpdateTransition", ::D2Client::Draw::Weather::d2lua_ov_1342, 4, "vp", "D2SeedStrc"),
-    D2LUA_OV(1343, "D2Client.Draw.Weather.WeatherEffects", ::D2Client::Draw::Weather::d2lua_ov_1343, 4, "v", ""),
-    D2LUA_OV(1344, "D2Client.Draw.Weather.WEATHER_ApproximateDistance", ::D2Client::Draw::Weather::d2lua_ov_1344, 4, "nnn", ""),
+    D2LUA_OV(1303, "D2Client.Draw.Weather.Abs", ::D2Client::Draw::Weather::d2lua_ov_1303, 4, "nn", ""),
+    D2LUA_OV(1304, "D2Client.Draw.Weather.Abs2", ::D2Client::Draw::Weather::d2lua_ov_1304, 4, "nn", ""),
+    D2LUA_OV(1305, "D2Client.Draw.Weather.WEATHER_Init", ::D2Client::Draw::Weather::d2lua_ov_1305, 4, "v", ""),
+    D2LUA_OV(1306, "D2Client.Draw.Weather.Free", ::D2Client::Draw::Weather::d2lua_ov_1306, 4, "v", ""),
+    D2LUA_OV(1307, "D2Client.Draw.Weather.LoadCustomSettingsPerAreaAct5", ::D2Client::Draw::Weather::d2lua_ov_1307, 4, "v", ""),
+    D2LUA_OV(1308, "D2Client.Draw.Weather.WEATHER_SetBlizzardState", ::D2Client::Draw::Weather::d2lua_ov_1308, 4, "vn", ""),
+    D2LUA_OV(1309, "D2Client.Draw.Weather.WEATHER_ResetEnvironmentParticles", ::D2Client::Draw::Weather::d2lua_ov_1309, 4, "v", ""),
+    D2LUA_OV(1310, "D2Client.Draw.Weather.WEATHER_SetEnabledState", ::D2Client::Draw::Weather::d2lua_ov_1310, 4, "vnn", ""),
+    D2LUA_OV(1311, "D2Client.Draw.Weather.WEATHER_InitializeRngParams", ::D2Client::Draw::Weather::d2lua_ov_1311, 4, "v", ""),
+    D2LUA_OV(1312, "D2Client.Draw.Weather.WEATHER_UpdateStateAct5", ::D2Client::Draw::Weather::d2lua_ov_1312, 4, "nn", ""),
+    D2LUA_OV(1313, "D2Client.Draw.Weather.MISC_PrepareWeatherOverlay", ::D2Client::Draw::Weather::d2lua_ov_1313, 4, "vn", ""),
+    D2LUA_OV(1314, "D2Client.Draw.Weather.WEATHER_FreeDC6Graphics", ::D2Client::Draw::Weather::d2lua_ov_1314, 4, "v", ""),
+    D2LUA_OV(1315, "D2Client.Draw.Weather.WEATHER_ClearParticleArrays", ::D2Client::Draw::Weather::d2lua_ov_1315, 4, "vn", ""),
+    D2LUA_OV(1316, "D2Client.Draw.Weather.WEATHER_InitBlizzardState", ::D2Client::Draw::Weather::d2lua_ov_1316, 4, "vn", ""),
+    D2LUA_OV(1317, "D2Client.Draw.Weather.WEATHER_UpdateSplashes", ::D2Client::Draw::Weather::d2lua_ov_1317, 4, "vp", "D2SeedStrc"),
+    D2LUA_OV(1318, "D2Client.Draw.Weather.WEATHER_UpdateBubbles", ::D2Client::Draw::Weather::d2lua_ov_1318, 4, "vp", "D2SeedStrc"),
+    D2LUA_OV(1319, "D2Client.Draw.Weather.WEATHER_SpawnSplash", ::D2Client::Draw::Weather::d2lua_ov_1319, 4, "vnnnn", ""),
+    D2LUA_OV(1320, "D2Client.Draw.Weather.WEATHER_SpawnBubble", ::D2Client::Draw::Weather::d2lua_ov_1320, 4, "vnnnn", ""),
+    D2LUA_OV(1321, "D2Client.Draw.Weather.WEATHER_GetLightingTint", ::D2Client::Draw::Weather::d2lua_ov_1321, 4, "vnpp", "uint8_t|uint8_t"),
+    D2LUA_OV(1322, "D2Client.Draw.Weather.WEATHER_SpawnParticle", ::D2Client::Draw::Weather::d2lua_ov_1322, 4, "vp", "D2SeedStrc"),
+    D2LUA_OV(1323, "D2Client.Draw.Weather.WEATHER_UpdateParticles", ::D2Client::Draw::Weather::d2lua_ov_1323, 4, "vp", "D2SeedStrc"),
+    D2LUA_OV(1324, "D2Client.Draw.Weather.WEATHER_DrawParticles", ::D2Client::Draw::Weather::d2lua_ov_1324, 4, "v", ""),
+    D2LUA_OV(1325, "D2Client.Draw.Weather.WEATHER_DrawBlizzardWhiteout", ::D2Client::Draw::Weather::d2lua_ov_1325, 4, "v", ""),
+    D2LUA_OV(1326, "D2Client.Draw.Weather.Unreferenced_00473720", ::D2Client::Draw::Weather::d2lua_ov_1326, 4, "vpp", "BOOL|BOOL"),
+    D2LUA_OV(1327, "D2Client.Draw.Weather.WEATHER_GetCurrentLevelWeatherFlags", ::D2Client::Draw::Weather::d2lua_ov_1327, 4, "n", ""),
+    D2LUA_OV(1328, "D2Client.Draw.Weather.WEATHER_UpdateParticleCount", ::D2Client::Draw::Weather::d2lua_ov_1328, 4, "vp", "D2SeedStrc"),
+    D2LUA_OV(1329, "D2Client.Draw.Weather.DRAW_Overlay_Weather", ::D2Client::Draw::Weather::d2lua_ov_1329, 4, "v", ""),
+    D2LUA_OV(1330, "D2Client.Draw.Weather.WEATHER_DrawBubbles", ::D2Client::Draw::Weather::d2lua_ov_1330, 4, "vpp", "D2DataArrayStrc|DC6"),
+    D2LUA_OV(1331, "D2Client.Draw.Weather.DRAW_WORLD_RainEffectOnFloor", ::D2Client::Draw::Weather::d2lua_ov_1331, 4, "v", ""),
+    D2LUA_OV(1332, "D2Client.Draw.Weather.WEATHER_CanHaveRain", ::D2Client::Draw::Weather::d2lua_ov_1332, 4, "n", ""),
+    D2LUA_OV(1333, "D2Client.Draw.Weather.WEATHER_FloatPassthrough", ::D2Client::Draw::Weather::d2lua_ov_1333, 4, "n", ""),
+    D2LUA_OV(1334, "D2Client.Draw.Weather.WEATHER_SetGlobalFlag", ::D2Client::Draw::Weather::d2lua_ov_1334, 4, "vn", ""),
+    D2LUA_OV(1335, "D2Client.Draw.Weather.ENV_Rcv0x54_NoOp", ::D2Client::Draw::Weather::d2lua_ov_1335, 4, "vp", "char"),
+    D2LUA_OV(1336, "D2Client.Draw.Weather.ENV_Rcv0x54_NoOp_Unref_00473cb0", ::D2Client::Draw::Weather::d2lua_ov_1336, 4, "vp", "char"),
+    D2LUA_OV(1337, "D2Client.Draw.Weather.ENV_Rcv0x54_NoOp_Unref_00473cc0", ::D2Client::Draw::Weather::d2lua_ov_1337, 4, "vp", "char"),
+    D2LUA_OV(1338, "D2Client.Draw.Weather.ENV_InitClientSide_NoOp_Unref_00473cd0", ::D2Client::Draw::Weather::d2lua_ov_1338, 4, "v", ""),
+    D2LUA_OV(1339, "D2Client.Draw.Weather.ENV_InitClientSide_NoOp", ::D2Client::Draw::Weather::d2lua_ov_1339, 4, "v", ""),
+    D2LUA_OV(1340, "D2Client.Draw.Weather.ENV_FreeClientSide_NoOp", ::D2Client::Draw::Weather::d2lua_ov_1340, 4, "v", ""),
+    D2LUA_OV(1341, "D2Client.Draw.Weather.WEATHER_TransitionState", ::D2Client::Draw::Weather::d2lua_ov_1341, 4, "vn", ""),
+    D2LUA_OV(1342, "D2Client.Draw.Weather.WEATHER_ToggleTransitionLock", ::D2Client::Draw::Weather::d2lua_ov_1342, 4, "v", ""),
+    D2LUA_OV(1343, "D2Client.Draw.Weather.WEATHER_UpdateTransition", ::D2Client::Draw::Weather::d2lua_ov_1343, 4, "vp", "D2SeedStrc"),
+    D2LUA_OV(1344, "D2Client.Draw.Weather.WeatherEffects", ::D2Client::Draw::Weather::d2lua_ov_1344, 4, "v", ""),
+    D2LUA_OV(1345, "D2Client.Draw.Weather.WEATHER_ApproximateDistance", ::D2Client::Draw::Weather::d2lua_ov_1345, 4, "nnn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Game_Env = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

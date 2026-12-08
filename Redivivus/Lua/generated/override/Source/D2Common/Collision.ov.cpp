@@ -4,36 +4,36 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Collision { constexpr auto d2lua_ov_4801 = &DRLGROOM_FindBetterNearbyRoom; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4802 = &GetDistanceBetweenUnits; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4803 = &GetCollisionDistance; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4804 = &GetDistanceToXY; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4805 = &COLLISION_IsUnitInRange; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4806 = &CoordIsInRoom; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4807 = &COLLISION_FindNearbyUnitByCallback; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4808 = &CallCollisionFunction; }
-namespace D2Common::Collision { constexpr auto d2lua_ov_4809 = &Unreferenced_0064c8f0; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4802 = &DRLGROOM_FindBetterNearbyRoom; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4803 = &GetDistanceBetweenUnits; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4804 = &GetCollisionDistance; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4805 = &GetDistanceToXY; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4806 = &COLLISION_IsUnitInRange; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4807 = &CoordIsInRoom; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4808 = &COLLISION_FindNearbyUnitByCallback; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4809 = &CallCollisionFunction; }
+namespace D2Common::Collision { constexpr auto d2lua_ov_4810 = &Unreferenced_0064c8f0; }
 
-D2LUA_OV_CHECK("D2Common.Collision.DRLGROOM_FindBetterNearbyRoom", ::D2Common::Collision::d2lua_ov_4801, "ppnn");
-D2LUA_OV_CHECK("D2Common.Collision.GetDistanceBetweenUnits", ::D2Common::Collision::d2lua_ov_4802, "nww");
-D2LUA_OV_CHECK("D2Common.Collision.GetCollisionDistance", ::D2Common::Collision::d2lua_ov_4803, "nww");
-D2LUA_OV_CHECK("D2Common.Collision.GetDistanceToXY", ::D2Common::Collision::d2lua_ov_4804, "nwnn");
-D2LUA_OV_CHECK("D2Common.Collision.COLLISION_IsUnitInRange", ::D2Common::Collision::d2lua_ov_4805, "nwpn");
-D2LUA_OV_CHECK("D2Common.Collision.CoordIsInRoom", ::D2Common::Collision::d2lua_ov_4806, "npnnn");
-D2LUA_OV_CHECK("D2Common.Collision.COLLISION_FindNearbyUnitByCallback", ::D2Common::Collision::d2lua_ov_4807, "wwpp");
-D2LUA_OV_CHECK("D2Common.Collision.CallCollisionFunction", ::D2Common::Collision::d2lua_ov_4808, "wpnnppn");
-D2LUA_OV_CHECK("D2Common.Collision.Unreferenced_0064c8f0", ::D2Common::Collision::d2lua_ov_4809, "n");
+D2LUA_OV_CHECK("D2Common.Collision.DRLGROOM_FindBetterNearbyRoom", ::D2Common::Collision::d2lua_ov_4802, "ppnn");
+D2LUA_OV_CHECK("D2Common.Collision.GetDistanceBetweenUnits", ::D2Common::Collision::d2lua_ov_4803, "nww");
+D2LUA_OV_CHECK("D2Common.Collision.GetCollisionDistance", ::D2Common::Collision::d2lua_ov_4804, "nww");
+D2LUA_OV_CHECK("D2Common.Collision.GetDistanceToXY", ::D2Common::Collision::d2lua_ov_4805, "nwnn");
+D2LUA_OV_CHECK("D2Common.Collision.COLLISION_IsUnitInRange", ::D2Common::Collision::d2lua_ov_4806, "nwpn");
+D2LUA_OV_CHECK("D2Common.Collision.CoordIsInRoom", ::D2Common::Collision::d2lua_ov_4807, "npnnn");
+D2LUA_OV_CHECK("D2Common.Collision.COLLISION_FindNearbyUnitByCallback", ::D2Common::Collision::d2lua_ov_4808, "wwpp");
+D2LUA_OV_CHECK("D2Common.Collision.CallCollisionFunction", ::D2Common::Collision::d2lua_ov_4809, "wpnnppn");
+D2LUA_OV_CHECK("D2Common.Collision.Unreferenced_0064c8f0", ::D2Common::Collision::d2lua_ov_4810, "n");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4801, "D2Common.Collision.DRLGROOM_FindBetterNearbyRoom", ::D2Common::Collision::d2lua_ov_4801, 6, "ppnn", "D2RoomStrc|D2RoomStrc"),
-    D2LUA_OV(4802, "D2Common.Collision.GetDistanceBetweenUnits", ::D2Common::Collision::d2lua_ov_4802, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4803, "D2Common.Collision.GetCollisionDistance", ::D2Common::Collision::d2lua_ov_4803, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4804, "D2Common.Collision.GetDistanceToXY", ::D2Common::Collision::d2lua_ov_4804, 6, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(4805, "D2Common.Collision.COLLISION_IsUnitInRange", ::D2Common::Collision::d2lua_ov_4805, 6, "nwpn", "D2UnitStrc|int"),
-    D2LUA_OV(4806, "D2Common.Collision.CoordIsInRoom", ::D2Common::Collision::d2lua_ov_4806, 6, "npnnn", "D2RoomStrc"),
-    D2LUA_OV(4807, "D2Common.Collision.COLLISION_FindNearbyUnitByCallback", ::D2Common::Collision::d2lua_ov_4807, 6, "wwpp", "D2UnitStrc|D2UnitStrc|pfnUnitProximityTest|void"),
-    D2LUA_OV(4808, "D2Common.Collision.CallCollisionFunction", ::D2Common::Collision::d2lua_ov_4808, 6, "wpnnppn", "D2UnitStrc|D2RoomStrc|fpMissileSrvDoFuncData|void"),
-    D2LUA_OV(4809, "D2Common.Collision.Unreferenced_0064c8f0", ::D2Common::Collision::d2lua_ov_4809, 6, "n", ""),
+    D2LUA_OV(4802, "D2Common.Collision.DRLGROOM_FindBetterNearbyRoom", ::D2Common::Collision::d2lua_ov_4802, 6, "ppnn", "D2RoomStrc|D2RoomStrc"),
+    D2LUA_OV(4803, "D2Common.Collision.GetDistanceBetweenUnits", ::D2Common::Collision::d2lua_ov_4803, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4804, "D2Common.Collision.GetCollisionDistance", ::D2Common::Collision::d2lua_ov_4804, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(4805, "D2Common.Collision.GetDistanceToXY", ::D2Common::Collision::d2lua_ov_4805, 6, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(4806, "D2Common.Collision.COLLISION_IsUnitInRange", ::D2Common::Collision::d2lua_ov_4806, 6, "nwpn", "D2UnitStrc|int"),
+    D2LUA_OV(4807, "D2Common.Collision.CoordIsInRoom", ::D2Common::Collision::d2lua_ov_4807, 6, "npnnn", "D2RoomStrc"),
+    D2LUA_OV(4808, "D2Common.Collision.COLLISION_FindNearbyUnitByCallback", ::D2Common::Collision::d2lua_ov_4808, 6, "wwpp", "D2UnitStrc|D2UnitStrc|pfnUnitProximityTest|void"),
+    D2LUA_OV(4809, "D2Common.Collision.CallCollisionFunction", ::D2Common::Collision::d2lua_ov_4809, 6, "wpnnppn", "D2UnitStrc|D2RoomStrc|fpMissileSrvDoFuncData|void"),
+    D2LUA_OV(4810, "D2Common.Collision.Unreferenced_0064c8f0", ::D2Common::Collision::d2lua_ov_4810, 6, "n", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Collision = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,102 +4,102 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1899 = &SOUND_IsInitialized_ForSoundOptionsItem; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1900 = &SOUND_IsInitialized_ForSoundVolumeItem; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1901 = &SOUND_IsInitialized_ForMusicVolumeItem; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1902 = &SOUND_Is3DMixerActive_For3DBiasItem; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1903 = &SOUND_IsInitialized_ForNpcSpeechItem; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1904 = &SOUND_ParseStreamWavHeader; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1905 = &SOUND_SetEaxEnvironment; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1906 = &SOUND_MatchesSoundId; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1907 = &SOUND_DetachUnit; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1908 = &SOUND_StopAndDetach; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1909 = &CleanUpGame; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1910 = &SOUND_IsInitialized; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1911 = &SOUND_IsInitializedDup; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1912 = &SOUND_UpdateNonLoopingStreams; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1913 = &SOUND_GetStreamProgress; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1914 = &SOUND_GetSoundMixer_Thunk; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1915 = &SOUND_Is3DMixerActive; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1916 = &SOUND_IsEaxMixerActive; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1917 = &SOUND_FindPlayingByIdSafe; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1918 = &SOUND_GetPlaybackStatus; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1919 = &SOUND_ShutdownAudio; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1920 = &SOUND_InitStreamChannels; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1921 = &SOUND_FindAvailableChannel; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1922 = &SOUND_UpdateChannelParams; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1923 = &SOUND_SetSoundMixer; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1924 = &SOUND_SetBackgroundSoundsActive; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1925 = &SOUND_ShutdownAudio_Thunk; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1926 = &SOUND_PlaySoundWithPanning; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1927 = &SOUND_GetNpcGreetingSounds; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1928 = &SOUND_SelectNpcGreetingSound; }
-namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1929 = &SOUND_GetDialogDataInitialized; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1900 = &SOUND_IsInitialized_ForSoundOptionsItem; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1901 = &SOUND_IsInitialized_ForSoundVolumeItem; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1902 = &SOUND_IsInitialized_ForMusicVolumeItem; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1903 = &SOUND_Is3DMixerActive_For3DBiasItem; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1904 = &SOUND_IsInitialized_ForNpcSpeechItem; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1905 = &SOUND_ParseStreamWavHeader; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1906 = &SOUND_SetEaxEnvironment; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1907 = &SOUND_MatchesSoundId; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1908 = &SOUND_DetachUnit; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1909 = &SOUND_StopAndDetach; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1910 = &CleanUpGame; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1911 = &SOUND_IsInitialized; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1912 = &SOUND_IsInitializedDup; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1913 = &SOUND_UpdateNonLoopingStreams; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1914 = &SOUND_GetStreamProgress; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1915 = &SOUND_GetSoundMixer_Thunk; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1916 = &SOUND_Is3DMixerActive; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1917 = &SOUND_IsEaxMixerActive; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1918 = &SOUND_FindPlayingByIdSafe; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1919 = &SOUND_GetPlaybackStatus; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1920 = &SOUND_ShutdownAudio; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1921 = &SOUND_InitStreamChannels; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1922 = &SOUND_FindAvailableChannel; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1923 = &SOUND_UpdateChannelParams; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1924 = &SOUND_SetSoundMixer; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1925 = &SOUND_SetBackgroundSoundsActive; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1926 = &SOUND_ShutdownAudio_Thunk; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1927 = &SOUND_PlaySoundWithPanning; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1928 = &SOUND_GetNpcGreetingSounds; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1929 = &SOUND_SelectNpcGreetingSound; }
+namespace D2Client::GAME::Sound { constexpr auto d2lua_ov_1930 = &SOUND_GetDialogDataInitialized; }
 
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_IsInitialized_ForSoundOptionsItem", ::D2Client::GAME::Sound::d2lua_ov_1899, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_IsInitialized_ForSoundVolumeItem", ::D2Client::GAME::Sound::d2lua_ov_1900, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_IsInitialized_ForMusicVolumeItem", ::D2Client::GAME::Sound::d2lua_ov_1901, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_Is3DMixerActive_For3DBiasItem", ::D2Client::GAME::Sound::d2lua_ov_1902, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_IsInitialized_ForNpcSpeechItem", ::D2Client::GAME::Sound::d2lua_ov_1903, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_ParseStreamWavHeader", ::D2Client::GAME::Sound::d2lua_ov_1904, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_SetEaxEnvironment", ::D2Client::GAME::Sound::d2lua_ov_1905, "vn");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_MatchesSoundId", ::D2Client::GAME::Sound::d2lua_ov_1906, "nnn");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_DetachUnit", ::D2Client::GAME::Sound::d2lua_ov_1907, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_StopAndDetach", ::D2Client::GAME::Sound::d2lua_ov_1908, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.CleanUpGame", ::D2Client::GAME::Sound::d2lua_ov_1909, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_IsInitialized", ::D2Client::GAME::Sound::d2lua_ov_1910, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_IsInitializedDup", ::D2Client::GAME::Sound::d2lua_ov_1911, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_UpdateNonLoopingStreams", ::D2Client::GAME::Sound::d2lua_ov_1912, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_GetStreamProgress", ::D2Client::GAME::Sound::d2lua_ov_1913, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_GetSoundMixer_Thunk", ::D2Client::GAME::Sound::d2lua_ov_1914, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_Is3DMixerActive", ::D2Client::GAME::Sound::d2lua_ov_1915, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_IsEaxMixerActive", ::D2Client::GAME::Sound::d2lua_ov_1916, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_FindPlayingByIdSafe", ::D2Client::GAME::Sound::d2lua_ov_1917, "pn");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_GetPlaybackStatus", ::D2Client::GAME::Sound::d2lua_ov_1918, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_ShutdownAudio", ::D2Client::GAME::Sound::d2lua_ov_1919, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_InitStreamChannels", ::D2Client::GAME::Sound::d2lua_ov_1920, "nn");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_FindAvailableChannel", ::D2Client::GAME::Sound::d2lua_ov_1921, "ppn");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_UpdateChannelParams", ::D2Client::GAME::Sound::d2lua_ov_1922, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_SetSoundMixer", ::D2Client::GAME::Sound::d2lua_ov_1923, "nn");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_SetBackgroundSoundsActive", ::D2Client::GAME::Sound::d2lua_ov_1924, "vn");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_ShutdownAudio_Thunk", ::D2Client::GAME::Sound::d2lua_ov_1925, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_PlaySoundWithPanning", ::D2Client::GAME::Sound::d2lua_ov_1926, "pp");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_GetNpcGreetingSounds", ::D2Client::GAME::Sound::d2lua_ov_1927, "pw");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_SelectNpcGreetingSound", ::D2Client::GAME::Sound::d2lua_ov_1928, "nwn");
-D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_GetDialogDataInitialized", ::D2Client::GAME::Sound::d2lua_ov_1929, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_IsInitialized_ForSoundOptionsItem", ::D2Client::GAME::Sound::d2lua_ov_1900, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_IsInitialized_ForSoundVolumeItem", ::D2Client::GAME::Sound::d2lua_ov_1901, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_IsInitialized_ForMusicVolumeItem", ::D2Client::GAME::Sound::d2lua_ov_1902, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_Is3DMixerActive_For3DBiasItem", ::D2Client::GAME::Sound::d2lua_ov_1903, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_IsInitialized_ForNpcSpeechItem", ::D2Client::GAME::Sound::d2lua_ov_1904, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_ParseStreamWavHeader", ::D2Client::GAME::Sound::d2lua_ov_1905, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_SetEaxEnvironment", ::D2Client::GAME::Sound::d2lua_ov_1906, "vn");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_MatchesSoundId", ::D2Client::GAME::Sound::d2lua_ov_1907, "nnn");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_DetachUnit", ::D2Client::GAME::Sound::d2lua_ov_1908, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_StopAndDetach", ::D2Client::GAME::Sound::d2lua_ov_1909, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.CleanUpGame", ::D2Client::GAME::Sound::d2lua_ov_1910, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_IsInitialized", ::D2Client::GAME::Sound::d2lua_ov_1911, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_IsInitializedDup", ::D2Client::GAME::Sound::d2lua_ov_1912, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_UpdateNonLoopingStreams", ::D2Client::GAME::Sound::d2lua_ov_1913, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_GetStreamProgress", ::D2Client::GAME::Sound::d2lua_ov_1914, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_GetSoundMixer_Thunk", ::D2Client::GAME::Sound::d2lua_ov_1915, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_Is3DMixerActive", ::D2Client::GAME::Sound::d2lua_ov_1916, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_IsEaxMixerActive", ::D2Client::GAME::Sound::d2lua_ov_1917, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_FindPlayingByIdSafe", ::D2Client::GAME::Sound::d2lua_ov_1918, "pn");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_GetPlaybackStatus", ::D2Client::GAME::Sound::d2lua_ov_1919, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_ShutdownAudio", ::D2Client::GAME::Sound::d2lua_ov_1920, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_InitStreamChannels", ::D2Client::GAME::Sound::d2lua_ov_1921, "nn");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_FindAvailableChannel", ::D2Client::GAME::Sound::d2lua_ov_1922, "ppn");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_UpdateChannelParams", ::D2Client::GAME::Sound::d2lua_ov_1923, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_SetSoundMixer", ::D2Client::GAME::Sound::d2lua_ov_1924, "nn");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_SetBackgroundSoundsActive", ::D2Client::GAME::Sound::d2lua_ov_1925, "vn");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_ShutdownAudio_Thunk", ::D2Client::GAME::Sound::d2lua_ov_1926, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_PlaySoundWithPanning", ::D2Client::GAME::Sound::d2lua_ov_1927, "pp");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_GetNpcGreetingSounds", ::D2Client::GAME::Sound::d2lua_ov_1928, "pw");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_SelectNpcGreetingSound", ::D2Client::GAME::Sound::d2lua_ov_1929, "nwn");
+D2LUA_OV_CHECK("D2Client.GAME.Sound.SOUND_GetDialogDataInitialized", ::D2Client::GAME::Sound::d2lua_ov_1930, "n");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1899, "D2Client.GAME.Sound.SOUND_IsInitialized_ForSoundOptionsItem", ::D2Client::GAME::Sound::d2lua_ov_1899, 4, "n", ""),
-    D2LUA_OV(1900, "D2Client.GAME.Sound.SOUND_IsInitialized_ForSoundVolumeItem", ::D2Client::GAME::Sound::d2lua_ov_1900, 4, "n", ""),
-    D2LUA_OV(1901, "D2Client.GAME.Sound.SOUND_IsInitialized_ForMusicVolumeItem", ::D2Client::GAME::Sound::d2lua_ov_1901, 4, "n", ""),
-    D2LUA_OV(1902, "D2Client.GAME.Sound.SOUND_Is3DMixerActive_For3DBiasItem", ::D2Client::GAME::Sound::d2lua_ov_1902, 4, "n", ""),
-    D2LUA_OV(1903, "D2Client.GAME.Sound.SOUND_IsInitialized_ForNpcSpeechItem", ::D2Client::GAME::Sound::d2lua_ov_1903, 4, "n", ""),
-    D2LUA_OV(1904, "D2Client.GAME.Sound.SOUND_ParseStreamWavHeader", ::D2Client::GAME::Sound::d2lua_ov_1904, 4, "np", "D2SoundsTxt"),
-    D2LUA_OV(1905, "D2Client.GAME.Sound.SOUND_SetEaxEnvironment", ::D2Client::GAME::Sound::d2lua_ov_1905, 4, "vn", ""),
-    D2LUA_OV(1906, "D2Client.GAME.Sound.SOUND_MatchesSoundId", ::D2Client::GAME::Sound::d2lua_ov_1906, 4, "nnn", ""),
-    D2LUA_OV(1907, "D2Client.GAME.Sound.SOUND_DetachUnit", ::D2Client::GAME::Sound::d2lua_ov_1907, 4, "vp", "D2ClientSoundChannelStrc"),
-    D2LUA_OV(1908, "D2Client.GAME.Sound.SOUND_StopAndDetach", ::D2Client::GAME::Sound::d2lua_ov_1908, 4, "vp", "D2ClientSoundChannelStrc"),
-    D2LUA_OV(1909, "D2Client.GAME.Sound.CleanUpGame", ::D2Client::GAME::Sound::d2lua_ov_1909, 4, "v", ""),
-    D2LUA_OV(1910, "D2Client.GAME.Sound.SOUND_IsInitialized", ::D2Client::GAME::Sound::d2lua_ov_1910, 4, "n", ""),
-    D2LUA_OV(1911, "D2Client.GAME.Sound.SOUND_IsInitializedDup", ::D2Client::GAME::Sound::d2lua_ov_1911, 4, "n", ""),
-    D2LUA_OV(1912, "D2Client.GAME.Sound.SOUND_UpdateNonLoopingStreams", ::D2Client::GAME::Sound::d2lua_ov_1912, 4, "v", ""),
-    D2LUA_OV(1913, "D2Client.GAME.Sound.SOUND_GetStreamProgress", ::D2Client::GAME::Sound::d2lua_ov_1913, 4, "np", "D2ClientSoundChannelStrc"),
-    D2LUA_OV(1914, "D2Client.GAME.Sound.SOUND_GetSoundMixer_Thunk", ::D2Client::GAME::Sound::d2lua_ov_1914, 4, "v", ""),
-    D2LUA_OV(1915, "D2Client.GAME.Sound.SOUND_Is3DMixerActive", ::D2Client::GAME::Sound::d2lua_ov_1915, 4, "n", ""),
-    D2LUA_OV(1916, "D2Client.GAME.Sound.SOUND_IsEaxMixerActive", ::D2Client::GAME::Sound::d2lua_ov_1916, 4, "n", ""),
-    D2LUA_OV(1917, "D2Client.GAME.Sound.SOUND_FindPlayingByIdSafe", ::D2Client::GAME::Sound::d2lua_ov_1917, 4, "pn", "D2ClientSoundChannelStrc"),
-    D2LUA_OV(1918, "D2Client.GAME.Sound.SOUND_GetPlaybackStatus", ::D2Client::GAME::Sound::d2lua_ov_1918, 4, "np", "int"),
-    D2LUA_OV(1919, "D2Client.GAME.Sound.SOUND_ShutdownAudio", ::D2Client::GAME::Sound::d2lua_ov_1919, 4, "v", ""),
-    D2LUA_OV(1920, "D2Client.GAME.Sound.SOUND_InitStreamChannels", ::D2Client::GAME::Sound::d2lua_ov_1920, 4, "nn", ""),
-    D2LUA_OV(1921, "D2Client.GAME.Sound.SOUND_FindAvailableChannel", ::D2Client::GAME::Sound::d2lua_ov_1921, 4, "ppn", "D2ClientSoundChannelStrc|D2SoundChannelStrc"),
-    D2LUA_OV(1922, "D2Client.GAME.Sound.SOUND_UpdateChannelParams", ::D2Client::GAME::Sound::d2lua_ov_1922, 4, "vp", "D2ClientSoundChannelStrc"),
-    D2LUA_OV(1923, "D2Client.GAME.Sound.SOUND_SetSoundMixer", ::D2Client::GAME::Sound::d2lua_ov_1923, 4, "nn", ""),
-    D2LUA_OV(1924, "D2Client.GAME.Sound.SOUND_SetBackgroundSoundsActive", ::D2Client::GAME::Sound::d2lua_ov_1924, 4, "vn", ""),
-    D2LUA_OV(1925, "D2Client.GAME.Sound.SOUND_ShutdownAudio_Thunk", ::D2Client::GAME::Sound::d2lua_ov_1925, 4, "v", ""),
-    D2LUA_OV(1926, "D2Client.GAME.Sound.SOUND_PlaySoundWithPanning", ::D2Client::GAME::Sound::d2lua_ov_1926, 4, "pp", "D2ClientSoundChannelStrc|D2SoundChannelStrc"),
-    D2LUA_OV(1927, "D2Client.GAME.Sound.SOUND_GetNpcGreetingSounds", ::D2Client::GAME::Sound::d2lua_ov_1927, 4, "pw", "D2NpcGreetingSoundsStrc|D2UnitStrc"),
-    D2LUA_OV(1928, "D2Client.GAME.Sound.SOUND_SelectNpcGreetingSound", ::D2Client::GAME::Sound::d2lua_ov_1928, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(1929, "D2Client.GAME.Sound.SOUND_GetDialogDataInitialized", ::D2Client::GAME::Sound::d2lua_ov_1929, 4, "n", ""),
+    D2LUA_OV(1900, "D2Client.GAME.Sound.SOUND_IsInitialized_ForSoundOptionsItem", ::D2Client::GAME::Sound::d2lua_ov_1900, 4, "n", ""),
+    D2LUA_OV(1901, "D2Client.GAME.Sound.SOUND_IsInitialized_ForSoundVolumeItem", ::D2Client::GAME::Sound::d2lua_ov_1901, 4, "n", ""),
+    D2LUA_OV(1902, "D2Client.GAME.Sound.SOUND_IsInitialized_ForMusicVolumeItem", ::D2Client::GAME::Sound::d2lua_ov_1902, 4, "n", ""),
+    D2LUA_OV(1903, "D2Client.GAME.Sound.SOUND_Is3DMixerActive_For3DBiasItem", ::D2Client::GAME::Sound::d2lua_ov_1903, 4, "n", ""),
+    D2LUA_OV(1904, "D2Client.GAME.Sound.SOUND_IsInitialized_ForNpcSpeechItem", ::D2Client::GAME::Sound::d2lua_ov_1904, 4, "n", ""),
+    D2LUA_OV(1905, "D2Client.GAME.Sound.SOUND_ParseStreamWavHeader", ::D2Client::GAME::Sound::d2lua_ov_1905, 4, "np", "D2SoundsTxt"),
+    D2LUA_OV(1906, "D2Client.GAME.Sound.SOUND_SetEaxEnvironment", ::D2Client::GAME::Sound::d2lua_ov_1906, 4, "vn", ""),
+    D2LUA_OV(1907, "D2Client.GAME.Sound.SOUND_MatchesSoundId", ::D2Client::GAME::Sound::d2lua_ov_1907, 4, "nnn", ""),
+    D2LUA_OV(1908, "D2Client.GAME.Sound.SOUND_DetachUnit", ::D2Client::GAME::Sound::d2lua_ov_1908, 4, "vp", "D2ClientSoundChannelStrc"),
+    D2LUA_OV(1909, "D2Client.GAME.Sound.SOUND_StopAndDetach", ::D2Client::GAME::Sound::d2lua_ov_1909, 4, "vp", "D2ClientSoundChannelStrc"),
+    D2LUA_OV(1910, "D2Client.GAME.Sound.CleanUpGame", ::D2Client::GAME::Sound::d2lua_ov_1910, 4, "v", ""),
+    D2LUA_OV(1911, "D2Client.GAME.Sound.SOUND_IsInitialized", ::D2Client::GAME::Sound::d2lua_ov_1911, 4, "n", ""),
+    D2LUA_OV(1912, "D2Client.GAME.Sound.SOUND_IsInitializedDup", ::D2Client::GAME::Sound::d2lua_ov_1912, 4, "n", ""),
+    D2LUA_OV(1913, "D2Client.GAME.Sound.SOUND_UpdateNonLoopingStreams", ::D2Client::GAME::Sound::d2lua_ov_1913, 4, "v", ""),
+    D2LUA_OV(1914, "D2Client.GAME.Sound.SOUND_GetStreamProgress", ::D2Client::GAME::Sound::d2lua_ov_1914, 4, "np", "D2ClientSoundChannelStrc"),
+    D2LUA_OV(1915, "D2Client.GAME.Sound.SOUND_GetSoundMixer_Thunk", ::D2Client::GAME::Sound::d2lua_ov_1915, 4, "v", ""),
+    D2LUA_OV(1916, "D2Client.GAME.Sound.SOUND_Is3DMixerActive", ::D2Client::GAME::Sound::d2lua_ov_1916, 4, "n", ""),
+    D2LUA_OV(1917, "D2Client.GAME.Sound.SOUND_IsEaxMixerActive", ::D2Client::GAME::Sound::d2lua_ov_1917, 4, "n", ""),
+    D2LUA_OV(1918, "D2Client.GAME.Sound.SOUND_FindPlayingByIdSafe", ::D2Client::GAME::Sound::d2lua_ov_1918, 4, "pn", "D2ClientSoundChannelStrc"),
+    D2LUA_OV(1919, "D2Client.GAME.Sound.SOUND_GetPlaybackStatus", ::D2Client::GAME::Sound::d2lua_ov_1919, 4, "np", "int"),
+    D2LUA_OV(1920, "D2Client.GAME.Sound.SOUND_ShutdownAudio", ::D2Client::GAME::Sound::d2lua_ov_1920, 4, "v", ""),
+    D2LUA_OV(1921, "D2Client.GAME.Sound.SOUND_InitStreamChannels", ::D2Client::GAME::Sound::d2lua_ov_1921, 4, "nn", ""),
+    D2LUA_OV(1922, "D2Client.GAME.Sound.SOUND_FindAvailableChannel", ::D2Client::GAME::Sound::d2lua_ov_1922, 4, "ppn", "D2ClientSoundChannelStrc|D2SoundChannelStrc"),
+    D2LUA_OV(1923, "D2Client.GAME.Sound.SOUND_UpdateChannelParams", ::D2Client::GAME::Sound::d2lua_ov_1923, 4, "vp", "D2ClientSoundChannelStrc"),
+    D2LUA_OV(1924, "D2Client.GAME.Sound.SOUND_SetSoundMixer", ::D2Client::GAME::Sound::d2lua_ov_1924, 4, "nn", ""),
+    D2LUA_OV(1925, "D2Client.GAME.Sound.SOUND_SetBackgroundSoundsActive", ::D2Client::GAME::Sound::d2lua_ov_1925, 4, "vn", ""),
+    D2LUA_OV(1926, "D2Client.GAME.Sound.SOUND_ShutdownAudio_Thunk", ::D2Client::GAME::Sound::d2lua_ov_1926, 4, "v", ""),
+    D2LUA_OV(1927, "D2Client.GAME.Sound.SOUND_PlaySoundWithPanning", ::D2Client::GAME::Sound::d2lua_ov_1927, 4, "pp", "D2ClientSoundChannelStrc|D2SoundChannelStrc"),
+    D2LUA_OV(1928, "D2Client.GAME.Sound.SOUND_GetNpcGreetingSounds", ::D2Client::GAME::Sound::d2lua_ov_1928, 4, "pw", "D2NpcGreetingSoundsStrc|D2UnitStrc"),
+    D2LUA_OV(1929, "D2Client.GAME.Sound.SOUND_SelectNpcGreetingSound", ::D2Client::GAME::Sound::d2lua_ov_1929, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(1930, "D2Client.GAME.Sound.SOUND_GetDialogDataInitialized", ::D2Client::GAME::Sound::d2lua_ov_1930, 4, "n", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Game_Sound = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -2091,6 +2091,17 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "Unreferenced_004c0d00",
+      "address": "004c0d00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004c0d00"
+        }
+      ],
+      "namespace": "D2Client"
     }
   ]
 }

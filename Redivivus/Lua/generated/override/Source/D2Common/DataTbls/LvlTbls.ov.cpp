@@ -4,123 +4,123 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5086 = &TXT_AllocTxt_levels; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5087 = &TXT_Levels_GetLine; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5088 = &LEVEL_CanHaveRain; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5089 = &LVLTBLS_GetNoPer; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5090 = &LEVEL_CanHaveMud; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5091 = &LVLTBLS_FreeLevelsTxt; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5092 = &TXT_Levels_GetMonLvlForDifficulty; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5093 = &LVLTBLS_BuildPortalLevelArray; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5094 = static_cast<eD2LevelId * (__fastcall *)(uint32_t *)>(&GetPortalLevelArrayFromPortalFlags); }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5095 = &TXT_AllocTxt_leveldefs; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5096 = &LVLTBLS_FreeLevelDefsTxt; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5097 = &TXT_LevelDefs_GetLine; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5098 = &LVLTBLS_FixPathSlashes; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5099 = &TXT_AllocTxt_lvltypes; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5100 = &DATATBLS_UnloadLevelTypesTxt; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5101 = &TXT_LvlTypes_GetLine; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5102 = &TXT_LvlTypes_CheckIfTypeIsAssignedToAct; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5103 = &LVLTBLS_GetLvlTypeFilename; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5104 = &TXT_AllocTxt_lvlprest; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5105 = &TXT_LvlTbls_Free; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5106 = &TXT_LvlPrest_GetLine; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5107 = &TXT_LvlPrest_FindLineByLevelId; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5108 = &TXT_AllocTxt_lvlwarp; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5109 = &TXT_LvlWarp_Free; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5110 = &TXT_LvlWarp_Setup; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5111 = &TXT_AllocTxt_lvlmaze; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5112 = &TXT_FreeTxt_LvlMaze; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5113 = &TXT_LvlMaze_FindLineByLevelId; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5114 = &TXT_AllocTxt_lvlsub; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5115 = &TXT_FreeTxt_LvlSub; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5116 = &TXT_LvlSub_GetLineFromSubType; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5117 = &LVLTBLS_LoadLvlTypeTileLibraries; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5118 = &LVLTBLS_FreeLvlTypeTileLibraries; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5119 = &LVLTBLS_GetAutomapLevelId; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5120 = &LVLTBLS_GetAutomapTileId; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5121 = &TXT_AllocTxt_automap; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5122 = &GetRandomCellNo; }
-namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5123 = &FreeAutoMapLvlTbls; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5087 = &TXT_AllocTxt_levels; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5088 = &TXT_Levels_GetLine; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5089 = &LEVEL_CanHaveRain; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5090 = &LVLTBLS_GetNoPer; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5091 = &LEVEL_CanHaveMud; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5092 = &LVLTBLS_FreeLevelsTxt; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5093 = &TXT_Levels_GetMonLvlForDifficulty; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5094 = &LVLTBLS_BuildPortalLevelArray; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5095 = static_cast<eD2LevelId * (__fastcall *)(uint32_t *)>(&GetPortalLevelArrayFromPortalFlags); }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5096 = &TXT_AllocTxt_leveldefs; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5097 = &LVLTBLS_FreeLevelDefsTxt; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5098 = &TXT_LevelDefs_GetLine; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5099 = &LVLTBLS_FixPathSlashes; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5100 = &TXT_AllocTxt_lvltypes; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5101 = &DATATBLS_UnloadLevelTypesTxt; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5102 = &TXT_LvlTypes_GetLine; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5103 = &TXT_LvlTypes_CheckIfTypeIsAssignedToAct; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5104 = &LVLTBLS_GetLvlTypeFilename; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5105 = &TXT_AllocTxt_lvlprest; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5106 = &TXT_LvlTbls_Free; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5107 = &TXT_LvlPrest_GetLine; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5108 = &TXT_LvlPrest_FindLineByLevelId; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5109 = &TXT_AllocTxt_lvlwarp; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5110 = &TXT_LvlWarp_Free; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5111 = &TXT_LvlWarp_Setup; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5112 = &TXT_AllocTxt_lvlmaze; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5113 = &TXT_FreeTxt_LvlMaze; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5114 = &TXT_LvlMaze_FindLineByLevelId; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5115 = &TXT_AllocTxt_lvlsub; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5116 = &TXT_FreeTxt_LvlSub; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5117 = &TXT_LvlSub_GetLineFromSubType; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5118 = &LVLTBLS_LoadLvlTypeTileLibraries; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5119 = &LVLTBLS_FreeLvlTypeTileLibraries; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5120 = &LVLTBLS_GetAutomapLevelId; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5121 = &LVLTBLS_GetAutomapTileId; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5122 = &TXT_AllocTxt_automap; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5123 = &GetRandomCellNo; }
+namespace D2Common::DATATBLS::LvlTbls { constexpr auto d2lua_ov_5124 = &FreeAutoMapLvlTbls; }
 
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_levels", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5086, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_Levels_GetLine", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5087, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LEVEL_CanHaveRain", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5088, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_GetNoPer", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5089, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LEVEL_CanHaveMud", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5090, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_FreeLevelsTxt", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5091, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_Levels_GetMonLvlForDifficulty", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5092, "nnnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_BuildPortalLevelArray", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5093, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.GetPortalLevelArrayFromPortalFlags", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5094, "pp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_leveldefs", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5095, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_FreeLevelDefsTxt", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5096, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LevelDefs_GetLine", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5097, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_FixPathSlashes", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5098, "vpp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvltypes", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5099, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.DATATBLS_UnloadLevelTypesTxt", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5100, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LvlTypes_GetLine", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5101, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LvlTypes_CheckIfTypeIsAssignedToAct", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5102, "nnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_GetLvlTypeFilename", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5103, "vnnp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvlprest", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5104, "vpn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LvlTbls_Free", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5105, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LvlPrest_GetLine", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5106, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LvlPrest_FindLineByLevelId", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5107, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvlwarp", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5108, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LvlWarp_Free", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5109, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LvlWarp_Setup", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5110, "pnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvlmaze", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5111, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_FreeTxt_LvlMaze", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5112, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LvlMaze_FindLineByLevelId", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5113, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvlsub", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5114, "vpnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_FreeTxt_LvlSub", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5115, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LvlSub_GetLineFromSubType", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5116, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_LoadLvlTypeTileLibraries", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5117, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_FreeLvlTypeTileLibraries", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5118, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_GetAutomapLevelId", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5119, "np");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_GetAutomapTileId", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5120, "np");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_automap", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5121, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.GetRandomCellNo", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5122, "nnnnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.FreeAutoMapLvlTbls", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5123, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_levels", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5087, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_Levels_GetLine", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5088, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LEVEL_CanHaveRain", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5089, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_GetNoPer", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5090, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LEVEL_CanHaveMud", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5091, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_FreeLevelsTxt", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5092, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_Levels_GetMonLvlForDifficulty", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5093, "nnnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_BuildPortalLevelArray", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5094, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.GetPortalLevelArrayFromPortalFlags", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5095, "pp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_leveldefs", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5096, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_FreeLevelDefsTxt", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5097, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LevelDefs_GetLine", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5098, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_FixPathSlashes", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5099, "vpp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvltypes", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5100, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.DATATBLS_UnloadLevelTypesTxt", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5101, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LvlTypes_GetLine", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5102, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LvlTypes_CheckIfTypeIsAssignedToAct", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5103, "nnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_GetLvlTypeFilename", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5104, "vnnp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvlprest", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5105, "vpn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LvlTbls_Free", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5106, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LvlPrest_GetLine", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5107, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LvlPrest_FindLineByLevelId", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5108, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvlwarp", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5109, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LvlWarp_Free", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5110, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LvlWarp_Setup", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5111, "pnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvlmaze", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5112, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_FreeTxt_LvlMaze", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5113, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LvlMaze_FindLineByLevelId", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5114, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvlsub", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5115, "vpnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_FreeTxt_LvlSub", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5116, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_LvlSub_GetLineFromSubType", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5117, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_LoadLvlTypeTileLibraries", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5118, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_FreeLvlTypeTileLibraries", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5119, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_GetAutomapLevelId", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5120, "np");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.LVLTBLS_GetAutomapTileId", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5121, "np");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_automap", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5122, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.GetRandomCellNo", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5123, "nnnnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.LvlTbls.FreeAutoMapLvlTbls", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5124, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5086, "D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_levels", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5086, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5087, "D2Common.DATATBLS.LvlTbls.TXT_Levels_GetLine", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5087, 6, "pn", "D2LevelsTxt"),
-    D2LUA_OV(5088, "D2Common.DATATBLS.LvlTbls.LEVEL_CanHaveRain", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5088, 6, "nn", ""),
-    D2LUA_OV(5089, "D2Common.DATATBLS.LvlTbls.LVLTBLS_GetNoPer", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5089, 6, "nn", ""),
-    D2LUA_OV(5090, "D2Common.DATATBLS.LvlTbls.LEVEL_CanHaveMud", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5090, 6, "nn", ""),
-    D2LUA_OV(5091, "D2Common.DATATBLS.LvlTbls.LVLTBLS_FreeLevelsTxt", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5091, 6, "v", ""),
-    D2LUA_OV(5092, "D2Common.DATATBLS.LvlTbls.TXT_Levels_GetMonLvlForDifficulty", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5092, 6, "nnnn", ""),
-    D2LUA_OV(5093, "D2Common.DATATBLS.LvlTbls.LVLTBLS_BuildPortalLevelArray", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5093, 6, "vp", "D2LevelDefsTxt"),
-    D2LUA_OV(5094, "D2Common.DATATBLS.LvlTbls.GetPortalLevelArrayFromPortalFlags", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5094, 6, "pp", "eD2LevelId|uint32_t"),
-    D2LUA_OV(5095, "D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_leveldefs", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5095, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5096, "D2Common.DATATBLS.LvlTbls.LVLTBLS_FreeLevelDefsTxt", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5096, 6, "v", ""),
-    D2LUA_OV(5097, "D2Common.DATATBLS.LvlTbls.TXT_LevelDefs_GetLine", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5097, 6, "pn", "D2LevelDefsTxt"),
-    D2LUA_OV(5098, "D2Common.DATATBLS.LvlTbls.LVLTBLS_FixPathSlashes", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5098, 6, "vpp", "char|char"),
-    D2LUA_OV(5099, "D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvltypes", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5099, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5100, "D2Common.DATATBLS.LvlTbls.DATATBLS_UnloadLevelTypesTxt", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5100, 6, "v", ""),
-    D2LUA_OV(5101, "D2Common.DATATBLS.LvlTbls.TXT_LvlTypes_GetLine", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5101, 6, "pn", "D2LvlTypesTxt"),
-    D2LUA_OV(5102, "D2Common.DATATBLS.LvlTbls.TXT_LvlTypes_CheckIfTypeIsAssignedToAct", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5102, 6, "nnn", ""),
-    D2LUA_OV(5103, "D2Common.DATATBLS.LvlTbls.LVLTBLS_GetLvlTypeFilename", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5103, 6, "vnnp", "uint8_t"),
-    D2LUA_OV(5104, "D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvlprest", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5104, 6, "vpn", "D2PoolManagerStrc"),
-    D2LUA_OV(5105, "D2Common.DATATBLS.LvlTbls.TXT_LvlTbls_Free", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5105, 6, "v", ""),
-    D2LUA_OV(5106, "D2Common.DATATBLS.LvlTbls.TXT_LvlPrest_GetLine", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5106, 6, "pn", "D2LvlPrestTxt"),
-    D2LUA_OV(5107, "D2Common.DATATBLS.LvlTbls.TXT_LvlPrest_FindLineByLevelId", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5107, 6, "pn", "D2LvlPrestTxt"),
-    D2LUA_OV(5108, "D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvlwarp", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5108, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5109, "D2Common.DATATBLS.LvlTbls.TXT_LvlWarp_Free", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5109, 6, "v", ""),
-    D2LUA_OV(5110, "D2Common.DATATBLS.LvlTbls.TXT_LvlWarp_Setup", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5110, 6, "pnn", "D2LvlWarpTxt"),
-    D2LUA_OV(5111, "D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvlmaze", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5111, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5112, "D2Common.DATATBLS.LvlTbls.TXT_FreeTxt_LvlMaze", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5112, 6, "v", ""),
-    D2LUA_OV(5113, "D2Common.DATATBLS.LvlTbls.TXT_LvlMaze_FindLineByLevelId", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5113, 6, "pn", "D2LvlMazeTxt"),
-    D2LUA_OV(5114, "D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvlsub", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5114, 6, "vpnn", "D2PoolManagerStrc"),
-    D2LUA_OV(5115, "D2Common.DATATBLS.LvlTbls.TXT_FreeTxt_LvlSub", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5115, 6, "v", ""),
-    D2LUA_OV(5116, "D2Common.DATATBLS.LvlTbls.TXT_LvlSub_GetLineFromSubType", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5116, 6, "pn", "D2LvlSubTxt"),
-    D2LUA_OV(5117, "D2Common.DATATBLS.LvlTbls.LVLTBLS_LoadLvlTypeTileLibraries", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5117, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5118, "D2Common.DATATBLS.LvlTbls.LVLTBLS_FreeLvlTypeTileLibraries", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5118, 6, "v", ""),
-    D2LUA_OV(5119, "D2Common.DATATBLS.LvlTbls.LVLTBLS_GetAutomapLevelId", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5119, 6, "np", "char"),
-    D2LUA_OV(5120, "D2Common.DATATBLS.LvlTbls.LVLTBLS_GetAutomapTileId", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5120, 6, "np", "char"),
-    D2LUA_OV(5121, "D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_automap", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5121, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5122, "D2Common.DATATBLS.LvlTbls.GetRandomCellNo", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5122, 6, "nnnnn", ""),
-    D2LUA_OV(5123, "D2Common.DATATBLS.LvlTbls.FreeAutoMapLvlTbls", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5123, 6, "v", ""),
+    D2LUA_OV(5087, "D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_levels", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5087, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5088, "D2Common.DATATBLS.LvlTbls.TXT_Levels_GetLine", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5088, 6, "pn", "D2LevelsTxt"),
+    D2LUA_OV(5089, "D2Common.DATATBLS.LvlTbls.LEVEL_CanHaveRain", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5089, 6, "nn", ""),
+    D2LUA_OV(5090, "D2Common.DATATBLS.LvlTbls.LVLTBLS_GetNoPer", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5090, 6, "nn", ""),
+    D2LUA_OV(5091, "D2Common.DATATBLS.LvlTbls.LEVEL_CanHaveMud", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5091, 6, "nn", ""),
+    D2LUA_OV(5092, "D2Common.DATATBLS.LvlTbls.LVLTBLS_FreeLevelsTxt", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5092, 6, "v", ""),
+    D2LUA_OV(5093, "D2Common.DATATBLS.LvlTbls.TXT_Levels_GetMonLvlForDifficulty", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5093, 6, "nnnn", ""),
+    D2LUA_OV(5094, "D2Common.DATATBLS.LvlTbls.LVLTBLS_BuildPortalLevelArray", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5094, 6, "vp", "D2LevelDefsTxt"),
+    D2LUA_OV(5095, "D2Common.DATATBLS.LvlTbls.GetPortalLevelArrayFromPortalFlags", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5095, 6, "pp", "eD2LevelId|uint32_t"),
+    D2LUA_OV(5096, "D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_leveldefs", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5096, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5097, "D2Common.DATATBLS.LvlTbls.LVLTBLS_FreeLevelDefsTxt", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5097, 6, "v", ""),
+    D2LUA_OV(5098, "D2Common.DATATBLS.LvlTbls.TXT_LevelDefs_GetLine", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5098, 6, "pn", "D2LevelDefsTxt"),
+    D2LUA_OV(5099, "D2Common.DATATBLS.LvlTbls.LVLTBLS_FixPathSlashes", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5099, 6, "vpp", "char|char"),
+    D2LUA_OV(5100, "D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvltypes", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5100, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5101, "D2Common.DATATBLS.LvlTbls.DATATBLS_UnloadLevelTypesTxt", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5101, 6, "v", ""),
+    D2LUA_OV(5102, "D2Common.DATATBLS.LvlTbls.TXT_LvlTypes_GetLine", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5102, 6, "pn", "D2LvlTypesTxt"),
+    D2LUA_OV(5103, "D2Common.DATATBLS.LvlTbls.TXT_LvlTypes_CheckIfTypeIsAssignedToAct", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5103, 6, "nnn", ""),
+    D2LUA_OV(5104, "D2Common.DATATBLS.LvlTbls.LVLTBLS_GetLvlTypeFilename", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5104, 6, "vnnp", "uint8_t"),
+    D2LUA_OV(5105, "D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvlprest", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5105, 6, "vpn", "D2PoolManagerStrc"),
+    D2LUA_OV(5106, "D2Common.DATATBLS.LvlTbls.TXT_LvlTbls_Free", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5106, 6, "v", ""),
+    D2LUA_OV(5107, "D2Common.DATATBLS.LvlTbls.TXT_LvlPrest_GetLine", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5107, 6, "pn", "D2LvlPrestTxt"),
+    D2LUA_OV(5108, "D2Common.DATATBLS.LvlTbls.TXT_LvlPrest_FindLineByLevelId", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5108, 6, "pn", "D2LvlPrestTxt"),
+    D2LUA_OV(5109, "D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvlwarp", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5109, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5110, "D2Common.DATATBLS.LvlTbls.TXT_LvlWarp_Free", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5110, 6, "v", ""),
+    D2LUA_OV(5111, "D2Common.DATATBLS.LvlTbls.TXT_LvlWarp_Setup", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5111, 6, "pnn", "D2LvlWarpTxt"),
+    D2LUA_OV(5112, "D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvlmaze", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5112, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5113, "D2Common.DATATBLS.LvlTbls.TXT_FreeTxt_LvlMaze", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5113, 6, "v", ""),
+    D2LUA_OV(5114, "D2Common.DATATBLS.LvlTbls.TXT_LvlMaze_FindLineByLevelId", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5114, 6, "pn", "D2LvlMazeTxt"),
+    D2LUA_OV(5115, "D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_lvlsub", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5115, 6, "vpnn", "D2PoolManagerStrc"),
+    D2LUA_OV(5116, "D2Common.DATATBLS.LvlTbls.TXT_FreeTxt_LvlSub", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5116, 6, "v", ""),
+    D2LUA_OV(5117, "D2Common.DATATBLS.LvlTbls.TXT_LvlSub_GetLineFromSubType", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5117, 6, "pn", "D2LvlSubTxt"),
+    D2LUA_OV(5118, "D2Common.DATATBLS.LvlTbls.LVLTBLS_LoadLvlTypeTileLibraries", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5118, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5119, "D2Common.DATATBLS.LvlTbls.LVLTBLS_FreeLvlTypeTileLibraries", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5119, 6, "v", ""),
+    D2LUA_OV(5120, "D2Common.DATATBLS.LvlTbls.LVLTBLS_GetAutomapLevelId", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5120, 6, "np", "char"),
+    D2LUA_OV(5121, "D2Common.DATATBLS.LvlTbls.LVLTBLS_GetAutomapTileId", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5121, 6, "np", "char"),
+    D2LUA_OV(5122, "D2Common.DATATBLS.LvlTbls.TXT_AllocTxt_automap", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5122, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5123, "D2Common.DATATBLS.LvlTbls.GetRandomCellNo", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5123, 6, "nnnnn", ""),
+    D2LUA_OV(5124, "D2Common.DATATBLS.LvlTbls.FreeAutoMapLvlTbls", ::D2Common::DATATBLS::LvlTbls::d2lua_ov_5124, 6, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_DataTbls_LvlTbls = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

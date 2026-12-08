@@ -4,137 +4,137 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3674 = static_cast<void (__thiscall *)(::EditBoxImplementation *)>(&Destructor); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3675 = static_cast<void (__thiscall *)(::EditBoxImplementation *, BOOL)>(&SetNumericOnly); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3676 = static_cast<void (__thiscall *)(::EditBoxImplementation *)>(&Draw); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3677 = static_cast<void (__thiscall *)(::EditBoxImplementation *, int)>(&SetNumber); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3678 = static_cast<void (__thiscall *)(::EditBoxImplementation *, char *)>(&SetText); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3679 = static_cast<int (__thiscall *)(::EditBoxImplementation *)>(&GetValue); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3680 = static_cast<void (__thiscall *)(::EditBoxImplementation *, char *)>(&GetText); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3681 = static_cast<int (__thiscall *)(::EditBoxImplementation *)>(&GetRepeatDelta); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3682 = static_cast<int (__thiscall *)(::EditBoxImplementation *, D2UIMouseMsgStrc *)>(&OnMouseDown); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3683 = static_cast<int (__thiscall *)(::EditBoxImplementation *, D2UIMouseMsgStrc *)>(&OnMouseWheel); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3684 = static_cast<int (__thiscall *)(::EditBoxImplementation *, D2UIMouseMsgStrc *)>(&OnMouseUp); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3685 = static_cast<int (__thiscall *)(::EditBoxImplementation *, D2UIMouseMsgStrc *)>(&OnChar); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3686 = static_cast<int (__thiscall *)(::EditBoxImplementation *, D2UIMouseMsgStrc *)>(&OnMouseMove); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3687 = static_cast<int (__thiscall *)(::EditBoxImplementation *, D2UIMouseMsgStrc *)>(&OnUpArrow); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3688 = static_cast<int (__thiscall *)(::EditBoxImplementation *, D2UIMouseMsgStrc *)>(&OnDownArrow); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3689 = static_cast<void (__thiscall *)(::EditBoxImplementation *, fpUIWidgetCharFilter)>(&SetCharFilter); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3690 = static_cast<void (__thiscall *)(::EditBoxImplementation *, int)>(&SetWidth); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3691 = static_cast<void (__thiscall *)(::EditBoxImplementation *, BOOL)>(&SetKeyRepeat); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3692 = static_cast<int (__thiscall *)(::EditBoxImplementation *, D2UIMouseMsgStrc *)>(&OnRightArrow); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3693 = static_cast<int (__thiscall *)(::EditBoxImplementation *, D2UIMouseMsgStrc *)>(&OnLeftArrow); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3694 = static_cast<void (__thiscall *)(::EditBoxWrapper *)>(&Destructor); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3695 = static_cast<::EditBoxWrapper * (__thiscall *)(::EditBoxWrapper *, uint32_t)>(&ScalarDeletingDestructor); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3696 = static_cast<int (__thiscall *)(::EditBoxWrapper *, D2UIMouseMsgStrc *)>(&OnMouseWheel); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3697 = static_cast<int (__thiscall *)(::EditBoxWrapper *, D2UIMouseMsgStrc *)>(&OnMouseDown); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3698 = static_cast<int (__thiscall *)(::EditBoxWrapper *, D2UIMouseMsgStrc *)>(&OnMouseUp); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3699 = static_cast<int (__thiscall *)(::EditBoxWrapper *, D2UIMouseMsgStrc *)>(&OnMouseMove); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3700 = static_cast<void (__thiscall *)(::EditBoxWrapper *)>(&Draw); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3701 = static_cast<int (__thiscall *)(::EditBoxWrapper *, D2UIMouseMsgStrc *)>(&OnChar); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3702 = static_cast<int (__thiscall *)(::EditBoxWrapper *, D2UIMouseMsgStrc *)>(&OnDownArrow); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3703 = static_cast<int (__thiscall *)(::EditBoxWrapper *, D2UIMouseMsgStrc *)>(&OnUpArrow); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3704 = static_cast<int (__thiscall *)(::EditBoxWrapper *, D2UIMouseMsgStrc *)>(&OnRightArrow); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3705 = static_cast<int (__thiscall *)(::EditBoxWrapper *, D2UIMouseMsgStrc *)>(&OnLeftArrow); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3706 = static_cast<int (__thiscall *)(::EditBoxWrapper *)>(&GetValue); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3707 = static_cast<int (__thiscall *)(::EditBoxWrapper *, int)>(&GetRepeatDelta); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3708 = static_cast<void (__thiscall *)(::EditBoxWrapper *, int)>(&SetNumber); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3709 = static_cast<void (__thiscall *)(::EditBoxWrapper *, char *)>(&SetText); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3710 = static_cast<void (__thiscall *)(::EditBoxWrapper *, char *)>(&GetText); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3711 = static_cast<void (__thiscall *)(::EditBoxWrapper *, fpUIWidgetCharFilter)>(&SetCharFilter); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3712 = static_cast<void (__thiscall *)(::EditBoxWrapper *, int)>(&SetWidth); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3713 = static_cast<void (__thiscall *)(::EditBoxWrapper *, BOOL)>(&SetKeyRepeat); }
-namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3714 = static_cast<void (__thiscall *)(::EditBoxWrapper *, BOOL)>(&SetNumericOnly); }
-namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3715 = static_cast<::EditBoxImplementation * (__thiscall *)(::EditBoxImplementation *, uint32_t)>(&ScalarDeletingDestructor); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3675 = static_cast<void (__thiscall *)(::EditBoxImplementation *)>(&Destructor); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3676 = static_cast<void (__thiscall *)(::EditBoxImplementation *, BOOL)>(&SetNumericOnly); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3677 = static_cast<void (__thiscall *)(::EditBoxImplementation *)>(&Draw); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3678 = static_cast<void (__thiscall *)(::EditBoxImplementation *, int)>(&SetNumber); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3679 = static_cast<void (__thiscall *)(::EditBoxImplementation *, char *)>(&SetText); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3680 = static_cast<int (__thiscall *)(::EditBoxImplementation *)>(&GetValue); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3681 = static_cast<void (__thiscall *)(::EditBoxImplementation *, char *)>(&GetText); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3682 = static_cast<int (__thiscall *)(::EditBoxImplementation *)>(&GetRepeatDelta); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3683 = static_cast<int (__thiscall *)(::EditBoxImplementation *, D2UIMouseMsgStrc *)>(&OnMouseDown); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3684 = static_cast<int (__thiscall *)(::EditBoxImplementation *, D2UIMouseMsgStrc *)>(&OnMouseWheel); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3685 = static_cast<int (__thiscall *)(::EditBoxImplementation *, D2UIMouseMsgStrc *)>(&OnMouseUp); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3686 = static_cast<int (__thiscall *)(::EditBoxImplementation *, D2UIMouseMsgStrc *)>(&OnChar); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3687 = static_cast<int (__thiscall *)(::EditBoxImplementation *, D2UIMouseMsgStrc *)>(&OnMouseMove); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3688 = static_cast<int (__thiscall *)(::EditBoxImplementation *, D2UIMouseMsgStrc *)>(&OnUpArrow); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3689 = static_cast<int (__thiscall *)(::EditBoxImplementation *, D2UIMouseMsgStrc *)>(&OnDownArrow); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3690 = static_cast<void (__thiscall *)(::EditBoxImplementation *, fpUIWidgetCharFilter)>(&SetCharFilter); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3691 = static_cast<void (__thiscall *)(::EditBoxImplementation *, int)>(&SetWidth); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3692 = static_cast<void (__thiscall *)(::EditBoxImplementation *, BOOL)>(&SetKeyRepeat); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3693 = static_cast<int (__thiscall *)(::EditBoxImplementation *, D2UIMouseMsgStrc *)>(&OnRightArrow); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3694 = static_cast<int (__thiscall *)(::EditBoxImplementation *, D2UIMouseMsgStrc *)>(&OnLeftArrow); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3695 = static_cast<void (__thiscall *)(::EditBoxWrapper *)>(&Destructor); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3696 = static_cast<::EditBoxWrapper * (__thiscall *)(::EditBoxWrapper *, uint32_t)>(&ScalarDeletingDestructor); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3697 = static_cast<int (__thiscall *)(::EditBoxWrapper *, D2UIMouseMsgStrc *)>(&OnMouseWheel); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3698 = static_cast<int (__thiscall *)(::EditBoxWrapper *, D2UIMouseMsgStrc *)>(&OnMouseDown); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3699 = static_cast<int (__thiscall *)(::EditBoxWrapper *, D2UIMouseMsgStrc *)>(&OnMouseUp); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3700 = static_cast<int (__thiscall *)(::EditBoxWrapper *, D2UIMouseMsgStrc *)>(&OnMouseMove); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3701 = static_cast<void (__thiscall *)(::EditBoxWrapper *)>(&Draw); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3702 = static_cast<int (__thiscall *)(::EditBoxWrapper *, D2UIMouseMsgStrc *)>(&OnChar); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3703 = static_cast<int (__thiscall *)(::EditBoxWrapper *, D2UIMouseMsgStrc *)>(&OnDownArrow); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3704 = static_cast<int (__thiscall *)(::EditBoxWrapper *, D2UIMouseMsgStrc *)>(&OnUpArrow); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3705 = static_cast<int (__thiscall *)(::EditBoxWrapper *, D2UIMouseMsgStrc *)>(&OnRightArrow); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3706 = static_cast<int (__thiscall *)(::EditBoxWrapper *, D2UIMouseMsgStrc *)>(&OnLeftArrow); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3707 = static_cast<int (__thiscall *)(::EditBoxWrapper *)>(&GetValue); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3708 = static_cast<int (__thiscall *)(::EditBoxWrapper *, int)>(&GetRepeatDelta); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3709 = static_cast<void (__thiscall *)(::EditBoxWrapper *, int)>(&SetNumber); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3710 = static_cast<void (__thiscall *)(::EditBoxWrapper *, char *)>(&SetText); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3711 = static_cast<void (__thiscall *)(::EditBoxWrapper *, char *)>(&GetText); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3712 = static_cast<void (__thiscall *)(::EditBoxWrapper *, fpUIWidgetCharFilter)>(&SetCharFilter); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3713 = static_cast<void (__thiscall *)(::EditBoxWrapper *, int)>(&SetWidth); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3714 = static_cast<void (__thiscall *)(::EditBoxWrapper *, BOOL)>(&SetKeyRepeat); }
+namespace D2Client::UI::Editbox::EditBoxWrapper { constexpr auto d2lua_ov_3715 = static_cast<void (__thiscall *)(::EditBoxWrapper *, BOOL)>(&SetNumericOnly); }
+namespace D2Client::UI::Editbox::EditBoxImplementation { constexpr auto d2lua_ov_3716 = static_cast<::EditBoxImplementation * (__thiscall *)(::EditBoxImplementation *, uint32_t)>(&ScalarDeletingDestructor); }
 
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.Destructor", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3674, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.SetNumericOnly", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3675, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.Draw", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3676, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.SetNumber", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3677, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.SetText", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3678, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.GetValue", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3679, "np");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.GetText", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3680, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.GetRepeatDelta", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3681, "np");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.OnMouseDown", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3682, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.OnMouseWheel", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3683, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.OnMouseUp", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3684, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.OnChar", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3685, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.OnMouseMove", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3686, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.OnUpArrow", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3687, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.OnDownArrow", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3688, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.SetCharFilter", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3689, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.SetWidth", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3690, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.SetKeyRepeat", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3691, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.OnRightArrow", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3692, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.OnLeftArrow", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3693, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.Destructor", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3694, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.ScalarDeletingDestructor", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3695, "ppn");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.OnMouseWheel", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3696, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.OnMouseDown", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3697, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.OnMouseUp", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3698, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.OnMouseMove", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3699, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.Draw", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3700, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.OnChar", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3701, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.OnDownArrow", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3702, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.OnUpArrow", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3703, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.OnRightArrow", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3704, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.OnLeftArrow", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3705, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.GetValue", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3706, "np");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.GetRepeatDelta", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3707, "npn");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.SetNumber", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3708, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.SetText", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3709, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.GetText", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3710, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.SetCharFilter", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3711, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.SetWidth", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3712, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.SetKeyRepeat", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3713, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.SetNumericOnly", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3714, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.ScalarDeletingDestructor", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3715, "ppn");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.Destructor", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3675, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.SetNumericOnly", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3676, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.Draw", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3677, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.SetNumber", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3678, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.SetText", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3679, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.GetValue", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3680, "np");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.GetText", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3681, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.GetRepeatDelta", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3682, "np");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.OnMouseDown", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3683, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.OnMouseWheel", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3684, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.OnMouseUp", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3685, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.OnChar", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3686, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.OnMouseMove", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3687, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.OnUpArrow", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3688, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.OnDownArrow", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3689, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.SetCharFilter", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3690, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.SetWidth", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3691, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.SetKeyRepeat", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3692, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.OnRightArrow", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3693, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.OnLeftArrow", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3694, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.Destructor", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3695, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.ScalarDeletingDestructor", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3696, "ppn");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.OnMouseWheel", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3697, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.OnMouseDown", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3698, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.OnMouseUp", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3699, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.OnMouseMove", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3700, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.Draw", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3701, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.OnChar", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3702, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.OnDownArrow", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3703, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.OnUpArrow", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3704, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.OnRightArrow", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3705, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.OnLeftArrow", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3706, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.GetValue", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3707, "np");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.GetRepeatDelta", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3708, "npn");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.SetNumber", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3709, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.SetText", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3710, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.GetText", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3711, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.SetCharFilter", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3712, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.SetWidth", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3713, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.SetKeyRepeat", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3714, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxWrapper.SetNumericOnly", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3715, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Editbox.EditBoxImplementation.ScalarDeletingDestructor", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3716, "ppn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3674, "D2Client.UI.Editbox.EditBoxImplementation.Destructor", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3674, 4, "vp", "EditBoxImplementation"),
-    D2LUA_OV(3675, "D2Client.UI.Editbox.EditBoxImplementation.SetNumericOnly", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3675, 4, "vpn", "EditBoxImplementation"),
-    D2LUA_OV(3676, "D2Client.UI.Editbox.EditBoxImplementation.Draw", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3676, 4, "vp", "EditBoxImplementation"),
-    D2LUA_OV(3677, "D2Client.UI.Editbox.EditBoxImplementation.SetNumber", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3677, 4, "vpn", "EditBoxImplementation"),
-    D2LUA_OV(3678, "D2Client.UI.Editbox.EditBoxImplementation.SetText", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3678, 4, "vpp", "EditBoxImplementation|char"),
-    D2LUA_OV(3679, "D2Client.UI.Editbox.EditBoxImplementation.GetValue", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3679, 4, "np", "EditBoxImplementation"),
-    D2LUA_OV(3680, "D2Client.UI.Editbox.EditBoxImplementation.GetText", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3680, 4, "vpp", "EditBoxImplementation|char"),
-    D2LUA_OV(3681, "D2Client.UI.Editbox.EditBoxImplementation.GetRepeatDelta", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3681, 4, "np", "EditBoxImplementation"),
-    D2LUA_OV(3682, "D2Client.UI.Editbox.EditBoxImplementation.OnMouseDown", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3682, 4, "npp", "EditBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(3683, "D2Client.UI.Editbox.EditBoxImplementation.OnMouseWheel", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3683, 4, "npp", "EditBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(3684, "D2Client.UI.Editbox.EditBoxImplementation.OnMouseUp", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3684, 4, "npp", "EditBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(3685, "D2Client.UI.Editbox.EditBoxImplementation.OnChar", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3685, 4, "npp", "EditBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(3686, "D2Client.UI.Editbox.EditBoxImplementation.OnMouseMove", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3686, 4, "npp", "EditBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(3687, "D2Client.UI.Editbox.EditBoxImplementation.OnUpArrow", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3687, 4, "npp", "EditBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(3688, "D2Client.UI.Editbox.EditBoxImplementation.OnDownArrow", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3688, 4, "npp", "EditBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(3689, "D2Client.UI.Editbox.EditBoxImplementation.SetCharFilter", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3689, 4, "vpp", "EditBoxImplementation|fpUIWidgetCharFilter"),
-    D2LUA_OV(3690, "D2Client.UI.Editbox.EditBoxImplementation.SetWidth", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3690, 4, "vpn", "EditBoxImplementation"),
-    D2LUA_OV(3691, "D2Client.UI.Editbox.EditBoxImplementation.SetKeyRepeat", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3691, 4, "vpn", "EditBoxImplementation"),
-    D2LUA_OV(3692, "D2Client.UI.Editbox.EditBoxImplementation.OnRightArrow", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3692, 4, "npp", "EditBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(3693, "D2Client.UI.Editbox.EditBoxImplementation.OnLeftArrow", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3693, 4, "npp", "EditBoxImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(3694, "D2Client.UI.Editbox.EditBoxWrapper.Destructor", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3694, 4, "vp", "EditBoxWrapper"),
-    D2LUA_OV(3695, "D2Client.UI.Editbox.EditBoxWrapper.ScalarDeletingDestructor", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3695, 4, "ppn", "EditBoxWrapper|EditBoxWrapper"),
-    D2LUA_OV(3696, "D2Client.UI.Editbox.EditBoxWrapper.OnMouseWheel", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3696, 4, "npp", "EditBoxWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(3697, "D2Client.UI.Editbox.EditBoxWrapper.OnMouseDown", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3697, 4, "npp", "EditBoxWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(3698, "D2Client.UI.Editbox.EditBoxWrapper.OnMouseUp", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3698, 4, "npp", "EditBoxWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(3699, "D2Client.UI.Editbox.EditBoxWrapper.OnMouseMove", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3699, 4, "npp", "EditBoxWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(3700, "D2Client.UI.Editbox.EditBoxWrapper.Draw", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3700, 4, "vp", "EditBoxWrapper"),
-    D2LUA_OV(3701, "D2Client.UI.Editbox.EditBoxWrapper.OnChar", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3701, 4, "npp", "EditBoxWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(3702, "D2Client.UI.Editbox.EditBoxWrapper.OnDownArrow", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3702, 4, "npp", "EditBoxWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(3703, "D2Client.UI.Editbox.EditBoxWrapper.OnUpArrow", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3703, 4, "npp", "EditBoxWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(3704, "D2Client.UI.Editbox.EditBoxWrapper.OnRightArrow", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3704, 4, "npp", "EditBoxWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(3705, "D2Client.UI.Editbox.EditBoxWrapper.OnLeftArrow", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3705, 4, "npp", "EditBoxWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(3706, "D2Client.UI.Editbox.EditBoxWrapper.GetValue", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3706, 4, "np", "EditBoxWrapper"),
-    D2LUA_OV(3707, "D2Client.UI.Editbox.EditBoxWrapper.GetRepeatDelta", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3707, 4, "npn", "EditBoxWrapper"),
-    D2LUA_OV(3708, "D2Client.UI.Editbox.EditBoxWrapper.SetNumber", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3708, 4, "vpn", "EditBoxWrapper"),
-    D2LUA_OV(3709, "D2Client.UI.Editbox.EditBoxWrapper.SetText", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3709, 4, "vpp", "EditBoxWrapper|char"),
-    D2LUA_OV(3710, "D2Client.UI.Editbox.EditBoxWrapper.GetText", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3710, 4, "vpp", "EditBoxWrapper|char"),
-    D2LUA_OV(3711, "D2Client.UI.Editbox.EditBoxWrapper.SetCharFilter", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3711, 4, "vpp", "EditBoxWrapper|fpUIWidgetCharFilter"),
-    D2LUA_OV(3712, "D2Client.UI.Editbox.EditBoxWrapper.SetWidth", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3712, 4, "vpn", "EditBoxWrapper"),
-    D2LUA_OV(3713, "D2Client.UI.Editbox.EditBoxWrapper.SetKeyRepeat", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3713, 4, "vpn", "EditBoxWrapper"),
-    D2LUA_OV(3714, "D2Client.UI.Editbox.EditBoxWrapper.SetNumericOnly", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3714, 4, "vpn", "EditBoxWrapper"),
-    D2LUA_OV(3715, "D2Client.UI.Editbox.EditBoxImplementation.ScalarDeletingDestructor", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3715, 4, "ppn", "EditBoxImplementation|EditBoxImplementation"),
-    D2LUA_OV_REFUSED(14694, "D2Client.EditBoxImplementationClass.Constructor", nullptr, 4, "vpnnnnnnpn", 9),
-    D2LUA_OV_REFUSED(14695, "D2Client.EditBoxWrapperClass.Constructor", nullptr, 4, "vpnnnnnnpn", 9),
+    D2LUA_OV(3675, "D2Client.UI.Editbox.EditBoxImplementation.Destructor", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3675, 4, "vp", "EditBoxImplementation"),
+    D2LUA_OV(3676, "D2Client.UI.Editbox.EditBoxImplementation.SetNumericOnly", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3676, 4, "vpn", "EditBoxImplementation"),
+    D2LUA_OV(3677, "D2Client.UI.Editbox.EditBoxImplementation.Draw", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3677, 4, "vp", "EditBoxImplementation"),
+    D2LUA_OV(3678, "D2Client.UI.Editbox.EditBoxImplementation.SetNumber", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3678, 4, "vpn", "EditBoxImplementation"),
+    D2LUA_OV(3679, "D2Client.UI.Editbox.EditBoxImplementation.SetText", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3679, 4, "vpp", "EditBoxImplementation|char"),
+    D2LUA_OV(3680, "D2Client.UI.Editbox.EditBoxImplementation.GetValue", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3680, 4, "np", "EditBoxImplementation"),
+    D2LUA_OV(3681, "D2Client.UI.Editbox.EditBoxImplementation.GetText", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3681, 4, "vpp", "EditBoxImplementation|char"),
+    D2LUA_OV(3682, "D2Client.UI.Editbox.EditBoxImplementation.GetRepeatDelta", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3682, 4, "np", "EditBoxImplementation"),
+    D2LUA_OV(3683, "D2Client.UI.Editbox.EditBoxImplementation.OnMouseDown", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3683, 4, "npp", "EditBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(3684, "D2Client.UI.Editbox.EditBoxImplementation.OnMouseWheel", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3684, 4, "npp", "EditBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(3685, "D2Client.UI.Editbox.EditBoxImplementation.OnMouseUp", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3685, 4, "npp", "EditBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(3686, "D2Client.UI.Editbox.EditBoxImplementation.OnChar", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3686, 4, "npp", "EditBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(3687, "D2Client.UI.Editbox.EditBoxImplementation.OnMouseMove", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3687, 4, "npp", "EditBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(3688, "D2Client.UI.Editbox.EditBoxImplementation.OnUpArrow", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3688, 4, "npp", "EditBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(3689, "D2Client.UI.Editbox.EditBoxImplementation.OnDownArrow", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3689, 4, "npp", "EditBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(3690, "D2Client.UI.Editbox.EditBoxImplementation.SetCharFilter", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3690, 4, "vpp", "EditBoxImplementation|fpUIWidgetCharFilter"),
+    D2LUA_OV(3691, "D2Client.UI.Editbox.EditBoxImplementation.SetWidth", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3691, 4, "vpn", "EditBoxImplementation"),
+    D2LUA_OV(3692, "D2Client.UI.Editbox.EditBoxImplementation.SetKeyRepeat", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3692, 4, "vpn", "EditBoxImplementation"),
+    D2LUA_OV(3693, "D2Client.UI.Editbox.EditBoxImplementation.OnRightArrow", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3693, 4, "npp", "EditBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(3694, "D2Client.UI.Editbox.EditBoxImplementation.OnLeftArrow", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3694, 4, "npp", "EditBoxImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(3695, "D2Client.UI.Editbox.EditBoxWrapper.Destructor", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3695, 4, "vp", "EditBoxWrapper"),
+    D2LUA_OV(3696, "D2Client.UI.Editbox.EditBoxWrapper.ScalarDeletingDestructor", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3696, 4, "ppn", "EditBoxWrapper|EditBoxWrapper"),
+    D2LUA_OV(3697, "D2Client.UI.Editbox.EditBoxWrapper.OnMouseWheel", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3697, 4, "npp", "EditBoxWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(3698, "D2Client.UI.Editbox.EditBoxWrapper.OnMouseDown", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3698, 4, "npp", "EditBoxWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(3699, "D2Client.UI.Editbox.EditBoxWrapper.OnMouseUp", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3699, 4, "npp", "EditBoxWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(3700, "D2Client.UI.Editbox.EditBoxWrapper.OnMouseMove", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3700, 4, "npp", "EditBoxWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(3701, "D2Client.UI.Editbox.EditBoxWrapper.Draw", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3701, 4, "vp", "EditBoxWrapper"),
+    D2LUA_OV(3702, "D2Client.UI.Editbox.EditBoxWrapper.OnChar", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3702, 4, "npp", "EditBoxWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(3703, "D2Client.UI.Editbox.EditBoxWrapper.OnDownArrow", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3703, 4, "npp", "EditBoxWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(3704, "D2Client.UI.Editbox.EditBoxWrapper.OnUpArrow", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3704, 4, "npp", "EditBoxWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(3705, "D2Client.UI.Editbox.EditBoxWrapper.OnRightArrow", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3705, 4, "npp", "EditBoxWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(3706, "D2Client.UI.Editbox.EditBoxWrapper.OnLeftArrow", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3706, 4, "npp", "EditBoxWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(3707, "D2Client.UI.Editbox.EditBoxWrapper.GetValue", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3707, 4, "np", "EditBoxWrapper"),
+    D2LUA_OV(3708, "D2Client.UI.Editbox.EditBoxWrapper.GetRepeatDelta", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3708, 4, "npn", "EditBoxWrapper"),
+    D2LUA_OV(3709, "D2Client.UI.Editbox.EditBoxWrapper.SetNumber", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3709, 4, "vpn", "EditBoxWrapper"),
+    D2LUA_OV(3710, "D2Client.UI.Editbox.EditBoxWrapper.SetText", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3710, 4, "vpp", "EditBoxWrapper|char"),
+    D2LUA_OV(3711, "D2Client.UI.Editbox.EditBoxWrapper.GetText", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3711, 4, "vpp", "EditBoxWrapper|char"),
+    D2LUA_OV(3712, "D2Client.UI.Editbox.EditBoxWrapper.SetCharFilter", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3712, 4, "vpp", "EditBoxWrapper|fpUIWidgetCharFilter"),
+    D2LUA_OV(3713, "D2Client.UI.Editbox.EditBoxWrapper.SetWidth", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3713, 4, "vpn", "EditBoxWrapper"),
+    D2LUA_OV(3714, "D2Client.UI.Editbox.EditBoxWrapper.SetKeyRepeat", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3714, 4, "vpn", "EditBoxWrapper"),
+    D2LUA_OV(3715, "D2Client.UI.Editbox.EditBoxWrapper.SetNumericOnly", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3715, 4, "vpn", "EditBoxWrapper"),
+    D2LUA_OV(3716, "D2Client.UI.Editbox.EditBoxImplementation.ScalarDeletingDestructor", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3716, 4, "ppn", "EditBoxImplementation|EditBoxImplementation"),
+    D2LUA_OV_REFUSED(14695, "D2Client.EditBoxImplementationClass.Constructor", nullptr, 4, "vpnnnnnnpn", 9),
+    D2LUA_OV_REFUSED(14696, "D2Client.EditBoxWrapperClass.Constructor", nullptr, 4, "vpnnnnnnpn", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_editbox = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

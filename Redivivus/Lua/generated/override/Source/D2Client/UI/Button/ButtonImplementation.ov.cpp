@@ -4,56 +4,56 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2536 = &OnMouseMove_Unref_00446880; }
-namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2537 = static_cast<BOOL (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&IsMouseInBounds); }
-namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2538 = static_cast<int (__thiscall *)(::ButtonImplementation *)>(&GetValue); }
-namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2539 = static_cast<void (__thiscall *)(::ButtonImplementation *, BOOL)>(&SetAccelerator); }
-namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2540 = static_cast<int (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&OnMouseDown); }
-namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2541 = static_cast<int (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&OnMouseUp); }
-namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2542 = static_cast<int (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&OnChar); }
-namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2543 = static_cast<int (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&OnMouseMove); }
-namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2544 = static_cast<int (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&OnUpArrow); }
-namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2545 = static_cast<int (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&OnDownArrow); }
-namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2546 = static_cast<int (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&OnRightArrow); }
-namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2547 = static_cast<int (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&OnLeftArrow); }
-namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2548 = static_cast<int (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&OnMouseWheel); }
-namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2549 = static_cast<::ButtonImplementation * (__thiscall *)(::ButtonImplementation *, uint32_t)>(&ScalarDeletingDestructor); }
-namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2550 = static_cast<void (__thiscall *)(::ButtonImplementation *)>(&Draw); }
+namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2537 = &OnMouseMove_Unref_00446880; }
+namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2538 = static_cast<BOOL (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&IsMouseInBounds); }
+namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2539 = static_cast<int (__thiscall *)(::ButtonImplementation *)>(&GetValue); }
+namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2540 = static_cast<void (__thiscall *)(::ButtonImplementation *, BOOL)>(&SetAccelerator); }
+namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2541 = static_cast<int (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&OnMouseDown); }
+namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2542 = static_cast<int (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&OnMouseUp); }
+namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2543 = static_cast<int (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&OnChar); }
+namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2544 = static_cast<int (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&OnMouseMove); }
+namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2545 = static_cast<int (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&OnUpArrow); }
+namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2546 = static_cast<int (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&OnDownArrow); }
+namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2547 = static_cast<int (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&OnRightArrow); }
+namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2548 = static_cast<int (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&OnLeftArrow); }
+namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2549 = static_cast<int (__thiscall *)(::ButtonImplementation *, D2UIMouseMsgStrc *)>(&OnMouseWheel); }
+namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2550 = static_cast<::ButtonImplementation * (__thiscall *)(::ButtonImplementation *, uint32_t)>(&ScalarDeletingDestructor); }
+namespace D2Client::UI::Button::ButtonImplementation { constexpr auto d2lua_ov_2551 = static_cast<void (__thiscall *)(::ButtonImplementation *)>(&Draw); }
 
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnMouseMove_Unref_00446880", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2536, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.IsMouseInBounds", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2537, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.GetValue", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2538, "np");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.SetAccelerator", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2539, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnMouseDown", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2540, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnMouseUp", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2541, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnChar", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2542, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnMouseMove", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2543, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnUpArrow", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2544, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnDownArrow", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2545, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnRightArrow", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2546, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnLeftArrow", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2547, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnMouseWheel", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2548, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.ScalarDeletingDestructor", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2549, "ppn");
-D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.Draw", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2550, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnMouseMove_Unref_00446880", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2537, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.IsMouseInBounds", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2538, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.GetValue", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2539, "np");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.SetAccelerator", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2540, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnMouseDown", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2541, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnMouseUp", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2542, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnChar", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2543, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnMouseMove", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2544, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnUpArrow", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2545, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnDownArrow", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2546, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnRightArrow", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2547, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnLeftArrow", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2548, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.OnMouseWheel", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2549, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.ScalarDeletingDestructor", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2550, "ppn");
+D2LUA_OV_CHECK("D2Client.UI.Button.ButtonImplementation.Draw", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2551, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2536, "D2Client.UI.Button.ButtonImplementation.OnMouseMove_Unref_00446880", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2536, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2537, "D2Client.UI.Button.ButtonImplementation.IsMouseInBounds", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2537, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2538, "D2Client.UI.Button.ButtonImplementation.GetValue", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2538, 4, "np", "ButtonImplementation"),
-    D2LUA_OV(2539, "D2Client.UI.Button.ButtonImplementation.SetAccelerator", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2539, 4, "vpn", "ButtonImplementation"),
-    D2LUA_OV(2540, "D2Client.UI.Button.ButtonImplementation.OnMouseDown", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2540, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2541, "D2Client.UI.Button.ButtonImplementation.OnMouseUp", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2541, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2542, "D2Client.UI.Button.ButtonImplementation.OnChar", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2542, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2543, "D2Client.UI.Button.ButtonImplementation.OnMouseMove", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2543, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2544, "D2Client.UI.Button.ButtonImplementation.OnUpArrow", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2544, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2545, "D2Client.UI.Button.ButtonImplementation.OnDownArrow", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2545, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2546, "D2Client.UI.Button.ButtonImplementation.OnRightArrow", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2546, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2547, "D2Client.UI.Button.ButtonImplementation.OnLeftArrow", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2547, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2548, "D2Client.UI.Button.ButtonImplementation.OnMouseWheel", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2548, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
-    D2LUA_OV(2549, "D2Client.UI.Button.ButtonImplementation.ScalarDeletingDestructor", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2549, 4, "ppn", "ButtonImplementation|ButtonImplementation"),
-    D2LUA_OV(2550, "D2Client.UI.Button.ButtonImplementation.Draw", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2550, 4, "vp", "ButtonImplementation"),
-    D2LUA_OV_REFUSED(14686, "D2Client.ButtonImplementationClass.Destructor", nullptr, 4, "vp", 9),
-    D2LUA_OV_REFUSED(14687, "D2Client.ButtonImplementationClass.Constructor", nullptr, 4, "vpnnnp", 9),
+    D2LUA_OV(2537, "D2Client.UI.Button.ButtonImplementation.OnMouseMove_Unref_00446880", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2537, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2538, "D2Client.UI.Button.ButtonImplementation.IsMouseInBounds", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2538, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2539, "D2Client.UI.Button.ButtonImplementation.GetValue", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2539, 4, "np", "ButtonImplementation"),
+    D2LUA_OV(2540, "D2Client.UI.Button.ButtonImplementation.SetAccelerator", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2540, 4, "vpn", "ButtonImplementation"),
+    D2LUA_OV(2541, "D2Client.UI.Button.ButtonImplementation.OnMouseDown", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2541, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2542, "D2Client.UI.Button.ButtonImplementation.OnMouseUp", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2542, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2543, "D2Client.UI.Button.ButtonImplementation.OnChar", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2543, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2544, "D2Client.UI.Button.ButtonImplementation.OnMouseMove", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2544, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2545, "D2Client.UI.Button.ButtonImplementation.OnUpArrow", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2545, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2546, "D2Client.UI.Button.ButtonImplementation.OnDownArrow", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2546, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2547, "D2Client.UI.Button.ButtonImplementation.OnRightArrow", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2547, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2548, "D2Client.UI.Button.ButtonImplementation.OnLeftArrow", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2548, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2549, "D2Client.UI.Button.ButtonImplementation.OnMouseWheel", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2549, 4, "npp", "ButtonImplementation|D2UIMouseMsgStrc"),
+    D2LUA_OV(2550, "D2Client.UI.Button.ButtonImplementation.ScalarDeletingDestructor", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2550, 4, "ppn", "ButtonImplementation|ButtonImplementation"),
+    D2LUA_OV(2551, "D2Client.UI.Button.ButtonImplementation.Draw", ::D2Client::UI::Button::ButtonImplementation::d2lua_ov_2551, 4, "vp", "ButtonImplementation"),
+    D2LUA_OV_REFUSED(14687, "D2Client.ButtonImplementationClass.Destructor", nullptr, 4, "vp", 9),
+    D2LUA_OV_REFUSED(14688, "D2Client.ButtonImplementationClass.Constructor", nullptr, 4, "vpnnnp", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Button_ButtonImplementation = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

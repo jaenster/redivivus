@@ -4,52 +4,52 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3500 = static_cast<void (__thiscall *)(::SpinnerWrapper *)>(&Destructor); }
-namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3501 = static_cast<::SpinnerWrapper * (__thiscall *)(::SpinnerWrapper *, uint32_t)>(&ScalarDeletingDestructor); }
-namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3502 = static_cast<int (__thiscall *)(::SpinnerWrapper *, D2UIMouseMsgStrc *)>(&OnMouseWheel); }
-namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3503 = static_cast<int (__thiscall *)(::SpinnerWrapper *, D2UIMouseMsgStrc *)>(&OnMouseDown); }
-namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3504 = static_cast<int (__thiscall *)(::SpinnerWrapper *, D2UIMouseMsgStrc *)>(&OnMouseUp); }
-namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3505 = static_cast<int (__thiscall *)(::SpinnerWrapper *, D2UIMouseMsgStrc *)>(&OnMouseMove); }
-namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3506 = static_cast<void (__thiscall *)(::SpinnerWrapper *)>(&Draw); }
-namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3507 = static_cast<int (__thiscall *)(::SpinnerWrapper *, D2UIMouseMsgStrc *)>(&OnChar); }
-namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3508 = static_cast<int (__thiscall *)(::SpinnerWrapper *, D2UIMouseMsgStrc *)>(&OnDownArrow); }
-namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3509 = static_cast<int (__thiscall *)(::SpinnerWrapper *, D2UIMouseMsgStrc *)>(&OnUpArrow); }
-namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3510 = static_cast<int (__thiscall *)(::SpinnerWrapper *, D2UIMouseMsgStrc *)>(&OnRightArrow); }
-namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3511 = static_cast<int (__thiscall *)(::SpinnerWrapper *, D2UIMouseMsgStrc *)>(&OnLeftArrow); }
-namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3512 = static_cast<int (__thiscall *)(::SpinnerWrapper *)>(&GetValue); }
-namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3513 = static_cast<int (__thiscall *)(::SpinnerWrapper *, int)>(&GetRepeatDelta); }
+namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3501 = static_cast<void (__thiscall *)(::SpinnerWrapper *)>(&Destructor); }
+namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3502 = static_cast<::SpinnerWrapper * (__thiscall *)(::SpinnerWrapper *, uint32_t)>(&ScalarDeletingDestructor); }
+namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3503 = static_cast<int (__thiscall *)(::SpinnerWrapper *, D2UIMouseMsgStrc *)>(&OnMouseWheel); }
+namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3504 = static_cast<int (__thiscall *)(::SpinnerWrapper *, D2UIMouseMsgStrc *)>(&OnMouseDown); }
+namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3505 = static_cast<int (__thiscall *)(::SpinnerWrapper *, D2UIMouseMsgStrc *)>(&OnMouseUp); }
+namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3506 = static_cast<int (__thiscall *)(::SpinnerWrapper *, D2UIMouseMsgStrc *)>(&OnMouseMove); }
+namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3507 = static_cast<void (__thiscall *)(::SpinnerWrapper *)>(&Draw); }
+namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3508 = static_cast<int (__thiscall *)(::SpinnerWrapper *, D2UIMouseMsgStrc *)>(&OnChar); }
+namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3509 = static_cast<int (__thiscall *)(::SpinnerWrapper *, D2UIMouseMsgStrc *)>(&OnDownArrow); }
+namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3510 = static_cast<int (__thiscall *)(::SpinnerWrapper *, D2UIMouseMsgStrc *)>(&OnUpArrow); }
+namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3511 = static_cast<int (__thiscall *)(::SpinnerWrapper *, D2UIMouseMsgStrc *)>(&OnRightArrow); }
+namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3512 = static_cast<int (__thiscall *)(::SpinnerWrapper *, D2UIMouseMsgStrc *)>(&OnLeftArrow); }
+namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3513 = static_cast<int (__thiscall *)(::SpinnerWrapper *)>(&GetValue); }
+namespace D2Client::UI::Spinner::SpinnerWrapper { constexpr auto d2lua_ov_3514 = static_cast<int (__thiscall *)(::SpinnerWrapper *, int)>(&GetRepeatDelta); }
 
-D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.Destructor", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3500, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.ScalarDeletingDestructor", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3501, "ppn");
-D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.OnMouseWheel", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3502, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.OnMouseDown", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3503, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.OnMouseUp", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3504, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.OnMouseMove", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3505, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.Draw", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3506, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.OnChar", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3507, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.OnDownArrow", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3508, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.OnUpArrow", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3509, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.OnRightArrow", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3510, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.OnLeftArrow", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3511, "npp");
-D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.GetValue", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3512, "np");
-D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.GetRepeatDelta", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3513, "npn");
+D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.Destructor", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3501, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.ScalarDeletingDestructor", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3502, "ppn");
+D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.OnMouseWheel", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3503, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.OnMouseDown", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3504, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.OnMouseUp", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3505, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.OnMouseMove", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3506, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.Draw", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3507, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.OnChar", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3508, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.OnDownArrow", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3509, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.OnUpArrow", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3510, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.OnRightArrow", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3511, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.OnLeftArrow", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3512, "npp");
+D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.GetValue", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3513, "np");
+D2LUA_OV_CHECK("D2Client.UI.Spinner.SpinnerWrapper.GetRepeatDelta", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3514, "npn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3500, "D2Client.UI.Spinner.SpinnerWrapper.Destructor", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3500, 4, "vp", "SpinnerWrapper"),
-    D2LUA_OV(3501, "D2Client.UI.Spinner.SpinnerWrapper.ScalarDeletingDestructor", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3501, 4, "ppn", "SpinnerWrapper|SpinnerWrapper"),
-    D2LUA_OV(3502, "D2Client.UI.Spinner.SpinnerWrapper.OnMouseWheel", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3502, 4, "npp", "SpinnerWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(3503, "D2Client.UI.Spinner.SpinnerWrapper.OnMouseDown", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3503, 4, "npp", "SpinnerWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(3504, "D2Client.UI.Spinner.SpinnerWrapper.OnMouseUp", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3504, 4, "npp", "SpinnerWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(3505, "D2Client.UI.Spinner.SpinnerWrapper.OnMouseMove", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3505, 4, "npp", "SpinnerWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(3506, "D2Client.UI.Spinner.SpinnerWrapper.Draw", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3506, 4, "vp", "SpinnerWrapper"),
-    D2LUA_OV(3507, "D2Client.UI.Spinner.SpinnerWrapper.OnChar", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3507, 4, "npp", "SpinnerWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(3508, "D2Client.UI.Spinner.SpinnerWrapper.OnDownArrow", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3508, 4, "npp", "SpinnerWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(3509, "D2Client.UI.Spinner.SpinnerWrapper.OnUpArrow", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3509, 4, "npp", "SpinnerWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(3510, "D2Client.UI.Spinner.SpinnerWrapper.OnRightArrow", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3510, 4, "npp", "SpinnerWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(3511, "D2Client.UI.Spinner.SpinnerWrapper.OnLeftArrow", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3511, 4, "npp", "SpinnerWrapper|D2UIMouseMsgStrc"),
-    D2LUA_OV(3512, "D2Client.UI.Spinner.SpinnerWrapper.GetValue", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3512, 4, "np", "SpinnerWrapper"),
-    D2LUA_OV(3513, "D2Client.UI.Spinner.SpinnerWrapper.GetRepeatDelta", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3513, 4, "npn", "SpinnerWrapper"),
-    D2LUA_OV_REFUSED(14692, "D2Client.SpinnerWrapperClass.Constructor", nullptr, 4, "vpnnnp", 9),
+    D2LUA_OV(3501, "D2Client.UI.Spinner.SpinnerWrapper.Destructor", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3501, 4, "vp", "SpinnerWrapper"),
+    D2LUA_OV(3502, "D2Client.UI.Spinner.SpinnerWrapper.ScalarDeletingDestructor", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3502, 4, "ppn", "SpinnerWrapper|SpinnerWrapper"),
+    D2LUA_OV(3503, "D2Client.UI.Spinner.SpinnerWrapper.OnMouseWheel", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3503, 4, "npp", "SpinnerWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(3504, "D2Client.UI.Spinner.SpinnerWrapper.OnMouseDown", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3504, 4, "npp", "SpinnerWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(3505, "D2Client.UI.Spinner.SpinnerWrapper.OnMouseUp", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3505, 4, "npp", "SpinnerWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(3506, "D2Client.UI.Spinner.SpinnerWrapper.OnMouseMove", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3506, 4, "npp", "SpinnerWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(3507, "D2Client.UI.Spinner.SpinnerWrapper.Draw", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3507, 4, "vp", "SpinnerWrapper"),
+    D2LUA_OV(3508, "D2Client.UI.Spinner.SpinnerWrapper.OnChar", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3508, 4, "npp", "SpinnerWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(3509, "D2Client.UI.Spinner.SpinnerWrapper.OnDownArrow", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3509, 4, "npp", "SpinnerWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(3510, "D2Client.UI.Spinner.SpinnerWrapper.OnUpArrow", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3510, 4, "npp", "SpinnerWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(3511, "D2Client.UI.Spinner.SpinnerWrapper.OnRightArrow", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3511, 4, "npp", "SpinnerWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(3512, "D2Client.UI.Spinner.SpinnerWrapper.OnLeftArrow", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3512, 4, "npp", "SpinnerWrapper|D2UIMouseMsgStrc"),
+    D2LUA_OV(3513, "D2Client.UI.Spinner.SpinnerWrapper.GetValue", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3513, 4, "np", "SpinnerWrapper"),
+    D2LUA_OV(3514, "D2Client.UI.Spinner.SpinnerWrapper.GetRepeatDelta", ::D2Client::UI::Spinner::SpinnerWrapper::d2lua_ov_3514, 4, "npn", "SpinnerWrapper"),
+    D2LUA_OV_REFUSED(14693, "D2Client.SpinnerWrapperClass.Constructor", nullptr, 4, "vpnnnp", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Spinner_SpinnerWrapper = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
