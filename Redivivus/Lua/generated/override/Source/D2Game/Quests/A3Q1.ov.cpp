@@ -4,87 +4,87 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10022 = &Objects_InitFn49_HratliStart; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10023 = &Q17_GetHratliCoords; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10024 = &Objects_InitFn50_HratliEnd; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10025 = &Q17_SetupHratliMapAi; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10026 = &Q18_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10027 = &Q18_InitObjectMode; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10028 = &Q18_PlayerNotifyCompleted; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10029 = &Q18_PlayerUpdateTomeState; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10030 = &Q18_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10031 = &CompleteQuestStates; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10032 = &RewardStatPoints; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10033 = &LockCompletingQuest; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10034 = &Q18_Callback10_PlayerLeavesGame; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10035 = &Q18_Callback03_ChangedLevel; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10036 = &QUEST_StateHandler_PlayTomeHandInSound; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10037 = &Q18_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10038 = &Q18_Callback04_ItemPickedUp; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10039 = &Q18_Callback05_ItemDropped; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10040 = &OBJOP_A3Q1_ActivateLamEsensTome; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10041 = &Q18_Callback09_PlayerDroppedWithQuestItem; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10042 = &Q18_Callback14_PlayerJoinedGame; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10043 = &Q18_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10044 = &Q18_SequenceFilter; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10045 = &Q18_CheckPlayerHasTome; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10046 = &Q18_StatusFilter; }
-namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10047 = &Q18_InitData; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10024 = &Objects_InitFn49_HratliStart; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10025 = &Q17_GetHratliCoords; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10026 = &Objects_InitFn50_HratliEnd; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10027 = &Q17_SetupHratliMapAi; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10028 = &Q18_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10029 = &Q18_InitObjectMode; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10030 = &Q18_PlayerNotifyCompleted; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10031 = &Q18_PlayerUpdateTomeState; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10032 = &Q18_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10033 = &CompleteQuestStates; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10034 = &RewardStatPoints; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10035 = &LockCompletingQuest; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10036 = &Q18_Callback10_PlayerLeavesGame; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10037 = &Q18_Callback03_ChangedLevel; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10038 = &QUEST_StateHandler_PlayTomeHandInSound; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10039 = &Q18_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10040 = &Q18_Callback04_ItemPickedUp; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10041 = &Q18_Callback05_ItemDropped; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10042 = &OBJOP_A3Q1_ActivateLamEsensTome; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10043 = &Q18_Callback09_PlayerDroppedWithQuestItem; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10044 = &Q18_Callback14_PlayerJoinedGame; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10045 = &Q18_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10046 = &Q18_SequenceFilter; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10047 = &Q18_CheckPlayerHasTome; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10048 = &Q18_StatusFilter; }
+namespace D2Game::Quests::QUESTS::A3Q1 { constexpr auto d2lua_ov_10049 = &Q18_InitData; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Objects_InitFn49_HratliStart", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10022, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q17_GetHratliCoords", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10023, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Objects_InitFn50_HratliEnd", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10024, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q17_SetupHratliMapAi", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10025, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10026, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_InitObjectMode", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10027, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10028, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_PlayerUpdateTomeState", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10029, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10030, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.CompleteQuestStates", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10031, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.RewardStatPoints", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10032, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.LockCompletingQuest", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10033, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10034, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10035, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.QUEST_StateHandler_PlayTomeHandInSound", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10036, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10037, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10038, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_Callback05_ItemDropped", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10039, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.OBJOP_A3Q1_ActivateLamEsensTome", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10040, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10041, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10042, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10043, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10044, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_CheckPlayerHasTome", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10045, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_StatusFilter", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10046, "bpwppp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_InitData", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10047, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Objects_InitFn49_HratliStart", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10024, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q17_GetHratliCoords", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10025, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Objects_InitFn50_HratliEnd", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10026, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q17_SetupHratliMapAi", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10027, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10028, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_InitObjectMode", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10029, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10030, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_PlayerUpdateTomeState", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10031, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10032, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.CompleteQuestStates", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10033, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.RewardStatPoints", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10034, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.LockCompletingQuest", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10035, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10036, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10037, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.QUEST_StateHandler_PlayTomeHandInSound", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10038, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10039, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10040, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_Callback05_ItemDropped", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10041, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.OBJOP_A3Q1_ActivateLamEsensTome", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10042, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10043, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10044, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10045, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10046, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_CheckPlayerHasTome", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10047, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_StatusFilter", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10048, "bpwppp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q1.Q18_InitData", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10049, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10022, "D2Game.Quests.QUESTS.A3Q1.Objects_InitFn49_HratliStart", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10022, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10023, "D2Game.Quests.QUESTS.A3Q1.Q17_GetHratliCoords", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10023, 2, "npp", "SGAMEDATA|int32_t"),
-    D2LUA_OV(10024, "D2Game.Quests.QUESTS.A3Q1.Objects_InitFn50_HratliEnd", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10024, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10025, "D2Game.Quests.QUESTS.A3Q1.Q17_SetupHratliMapAi", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10025, 2, "vpp", "void|D2MapAIStrc"),
-    D2LUA_OV(10026, "D2Game.Quests.QUESTS.A3Q1.Q18_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10026, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(10027, "D2Game.Quests.QUESTS.A3Q1.Q18_InitObjectMode", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10027, 2, "vpp", "D2QuestDataStrc|D2ObjectInitFnArg"),
-    D2LUA_OV(10028, "D2Game.Quests.QUESTS.A3Q1.Q18_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10028, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10029, "D2Game.Quests.QUESTS.A3Q1.Q18_PlayerUpdateTomeState", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10029, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10030, "D2Game.Quests.QUESTS.A3Q1.Q18_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10030, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10031, "D2Game.Quests.QUESTS.A3Q1.CompleteQuestStates", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10031, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10032, "D2Game.Quests.QUESTS.A3Q1.RewardStatPoints", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10032, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10033, "D2Game.Quests.QUESTS.A3Q1.LockCompletingQuest", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10033, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10034, "D2Game.Quests.QUESTS.A3Q1.Q18_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10034, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10035, "D2Game.Quests.QUESTS.A3Q1.Q18_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10035, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10036, "D2Game.Quests.QUESTS.A3Q1.QUEST_StateHandler_PlayTomeHandInSound", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10036, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10037, "D2Game.Quests.QUESTS.A3Q1.Q18_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10037, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10038, "D2Game.Quests.QUESTS.A3Q1.Q18_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10038, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10039, "D2Game.Quests.QUESTS.A3Q1.Q18_Callback05_ItemDropped", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10039, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10040, "D2Game.Quests.QUESTS.A3Q1.OBJOP_A3Q1_ActivateLamEsensTome", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10040, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(10041, "D2Game.Quests.QUESTS.A3Q1.Q18_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10041, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10042, "D2Game.Quests.QUESTS.A3Q1.Q18_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10042, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10043, "D2Game.Quests.QUESTS.A3Q1.Q18_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10043, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10044, "D2Game.Quests.QUESTS.A3Q1.Q18_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10044, 2, "bp", "D2QuestDataStrc"),
-    D2LUA_OV(10045, "D2Game.Quests.QUESTS.A3Q1.Q18_CheckPlayerHasTome", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10045, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10046, "D2Game.Quests.QUESTS.A3Q1.Q18_StatusFilter", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10046, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
-    D2LUA_OV(10047, "D2Game.Quests.QUESTS.A3Q1.Q18_InitData", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10047, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(10024, "D2Game.Quests.QUESTS.A3Q1.Objects_InitFn49_HratliStart", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10024, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10025, "D2Game.Quests.QUESTS.A3Q1.Q17_GetHratliCoords", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10025, 2, "npp", "SGAMEDATA|int32_t"),
+    D2LUA_OV(10026, "D2Game.Quests.QUESTS.A3Q1.Objects_InitFn50_HratliEnd", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10026, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10027, "D2Game.Quests.QUESTS.A3Q1.Q17_SetupHratliMapAi", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10027, 2, "vpp", "void|D2MapAIStrc"),
+    D2LUA_OV(10028, "D2Game.Quests.QUESTS.A3Q1.Q18_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10028, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(10029, "D2Game.Quests.QUESTS.A3Q1.Q18_InitObjectMode", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10029, 2, "vpp", "D2QuestDataStrc|D2ObjectInitFnArg"),
+    D2LUA_OV(10030, "D2Game.Quests.QUESTS.A3Q1.Q18_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10030, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10031, "D2Game.Quests.QUESTS.A3Q1.Q18_PlayerUpdateTomeState", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10031, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10032, "D2Game.Quests.QUESTS.A3Q1.Q18_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10032, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10033, "D2Game.Quests.QUESTS.A3Q1.CompleteQuestStates", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10033, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10034, "D2Game.Quests.QUESTS.A3Q1.RewardStatPoints", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10034, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10035, "D2Game.Quests.QUESTS.A3Q1.LockCompletingQuest", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10035, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10036, "D2Game.Quests.QUESTS.A3Q1.Q18_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10036, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10037, "D2Game.Quests.QUESTS.A3Q1.Q18_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10037, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10038, "D2Game.Quests.QUESTS.A3Q1.QUEST_StateHandler_PlayTomeHandInSound", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10038, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10039, "D2Game.Quests.QUESTS.A3Q1.Q18_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10039, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10040, "D2Game.Quests.QUESTS.A3Q1.Q18_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10040, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10041, "D2Game.Quests.QUESTS.A3Q1.Q18_Callback05_ItemDropped", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10041, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10042, "D2Game.Quests.QUESTS.A3Q1.OBJOP_A3Q1_ActivateLamEsensTome", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10042, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(10043, "D2Game.Quests.QUESTS.A3Q1.Q18_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10043, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10044, "D2Game.Quests.QUESTS.A3Q1.Q18_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10044, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10045, "D2Game.Quests.QUESTS.A3Q1.Q18_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10045, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10046, "D2Game.Quests.QUESTS.A3Q1.Q18_SequenceFilter", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10046, 2, "bp", "D2QuestDataStrc"),
+    D2LUA_OV(10047, "D2Game.Quests.QUESTS.A3Q1.Q18_CheckPlayerHasTome", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10047, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10048, "D2Game.Quests.QUESTS.A3Q1.Q18_StatusFilter", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10048, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
+    D2LUA_OV(10049, "D2Game.Quests.QUESTS.A3Q1.Q18_InitData", ::D2Game::Quests::QUESTS::A3Q1::d2lua_ov_10049, 2, "vp", "D2QuestDataStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A3Q1 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

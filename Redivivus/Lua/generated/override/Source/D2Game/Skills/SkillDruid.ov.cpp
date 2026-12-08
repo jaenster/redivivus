@@ -4,99 +4,99 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10752 = &Skills_SrvDoFunc_114_SummonRaven; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10753 = &Skills_SrvDoFunc_115_SummonPoisonCreeper; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10754 = &SKILLDRUID_GetTransformGfx; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10755 = &SKILLDRUID_OnShapeshiftExpire; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10756 = &D2SetAurastatsFromSkills; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10757 = &D2SetPassiveStatsFromSkills; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10758 = &Skills_SrvDoFunc_116_Werewolf; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10759 = &SKILLDRUID_CastMultiMissile; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10760 = &Skills_SrvDoFunc_117_Firestorm; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10761 = &Skills_SrvDoFunc_118_Twister; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10762 = &Skills_SrvDoFunc_119_SummonDireWolf; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10763 = &SKILLDRUID_CreateSummon; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10764 = &SKILLDRUID_SrvStFn56_FeralRageMaul; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10765 = &Skills_SrvDoFunc_120_FeralRage; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10766 = &SKILLDRUID_SrvStFn57_Rabies; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10767 = &SKILLDRUID_ApplyTimedAuraBuff; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10768 = &SKILLDRUID_GetSummonDamageBonus; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10769 = &SKILLDRUID_CreateAuraMissile; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10770 = &SKILLDRUID_ApplyAuraWithMissile; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10771 = &SKILLDRUID_SrvStFn58_FireClaws; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10772 = &Skills_SrvDoFunc_122_Hunger; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10773 = &Skills_SrvDoFunc_123_Volcano; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10774 = &Skills_SrvDoFunc_124_Armageddon; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10775 = &Skills_SrvDoFunc_145_Hurricane; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10776 = &Skills_SrvDoFunc_146_ArmageddonTick; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10777 = &SKILLDRUID_GetSummonHealthBonus; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10778 = &ITEMEVENT_CycloneArmorAbsorb; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10779 = &SKILLDRUID_ApplyAccumulatedStateDamage; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10780 = &Skills_SrvDoFunc_121_Rabies; }
-namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10781 = &GetTxtTableParam6; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10754 = &Skills_SrvDoFunc_114_SummonRaven; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10755 = &Skills_SrvDoFunc_115_SummonPoisonCreeper; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10756 = &SKILLDRUID_GetTransformGfx; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10757 = &SKILLDRUID_OnShapeshiftExpire; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10758 = &D2SetAurastatsFromSkills; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10759 = &D2SetPassiveStatsFromSkills; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10760 = &Skills_SrvDoFunc_116_Werewolf; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10761 = &SKILLDRUID_CastMultiMissile; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10762 = &Skills_SrvDoFunc_117_Firestorm; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10763 = &Skills_SrvDoFunc_118_Twister; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10764 = &Skills_SrvDoFunc_119_SummonDireWolf; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10765 = &SKILLDRUID_CreateSummon; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10766 = &SKILLDRUID_SrvStFn56_FeralRageMaul; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10767 = &Skills_SrvDoFunc_120_FeralRage; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10768 = &SKILLDRUID_SrvStFn57_Rabies; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10769 = &SKILLDRUID_ApplyTimedAuraBuff; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10770 = &SKILLDRUID_GetSummonDamageBonus; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10771 = &SKILLDRUID_CreateAuraMissile; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10772 = &SKILLDRUID_ApplyAuraWithMissile; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10773 = &SKILLDRUID_SrvStFn58_FireClaws; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10774 = &Skills_SrvDoFunc_122_Hunger; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10775 = &Skills_SrvDoFunc_123_Volcano; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10776 = &Skills_SrvDoFunc_124_Armageddon; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10777 = &Skills_SrvDoFunc_145_Hurricane; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10778 = &Skills_SrvDoFunc_146_ArmageddonTick; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10779 = &SKILLDRUID_GetSummonHealthBonus; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10780 = &ITEMEVENT_CycloneArmorAbsorb; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10781 = &SKILLDRUID_ApplyAccumulatedStateDamage; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10782 = &Skills_SrvDoFunc_121_Rabies; }
+namespace D2Game::SKILLS::SkillDruid { constexpr auto d2lua_ov_10783 = &GetTxtTableParam6; }
 
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_114_SummonRaven", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10752, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_115_SummonPoisonCreeper", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10753, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_GetTransformGfx", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10754, "nwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_OnShapeshiftExpire", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10755, "vwnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.D2SetAurastatsFromSkills", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10756, "vwppnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.D2SetPassiveStatsFromSkills", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10757, "vwppnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_116_Werewolf", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10758, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_CastMultiMissile", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10759, "npwnnnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_117_Firestorm", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10760, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_118_Twister", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10761, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_119_SummonDireWolf", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10762, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_CreateSummon", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10763, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_SrvStFn56_FeralRageMaul", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10764, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_120_FeralRage", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10765, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_SrvStFn57_Rabies", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10766, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_ApplyTimedAuraBuff", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10767, "npwwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_GetSummonDamageBonus", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10768, "vppwnnnw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_CreateAuraMissile", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10769, "vpwwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_ApplyAuraWithMissile", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10770, "npwwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_SrvStFn58_FireClaws", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10771, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_122_Hunger", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10772, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_123_Volcano", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10773, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_124_Armageddon", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10774, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_145_Hurricane", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10775, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_146_ArmageddonTick", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10776, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_GetSummonHealthBonus", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10777, "npn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.ITEMEVENT_CycloneArmorAbsorb", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10778, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_ApplyAccumulatedStateDamage", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10779, "npwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_121_Rabies", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10780, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.GetTxtTableParam6", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10781, "nn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_114_SummonRaven", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10754, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_115_SummonPoisonCreeper", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10755, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_GetTransformGfx", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10756, "nwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_OnShapeshiftExpire", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10757, "vwnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.D2SetAurastatsFromSkills", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10758, "vwppnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.D2SetPassiveStatsFromSkills", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10759, "vwppnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_116_Werewolf", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10760, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_CastMultiMissile", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10761, "npwnnnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_117_Firestorm", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10762, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_118_Twister", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10763, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_119_SummonDireWolf", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10764, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_CreateSummon", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10765, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_SrvStFn56_FeralRageMaul", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10766, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_120_FeralRage", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10767, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_SrvStFn57_Rabies", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10768, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_ApplyTimedAuraBuff", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10769, "npwwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_GetSummonDamageBonus", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10770, "vppwnnnw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_CreateAuraMissile", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10771, "vpwwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_ApplyAuraWithMissile", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10772, "npwwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_SrvStFn58_FireClaws", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10773, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_122_Hunger", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10774, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_123_Volcano", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10775, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_124_Armageddon", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10776, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_145_Hurricane", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10777, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_146_ArmageddonTick", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10778, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_GetSummonHealthBonus", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10779, "npn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.ITEMEVENT_CycloneArmorAbsorb", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10780, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.SKILLDRUID_ApplyAccumulatedStateDamage", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10781, "npwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_121_Rabies", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10782, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillDruid.GetTxtTableParam6", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10783, "nn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10752, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_114_SummonRaven", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10752, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10753, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_115_SummonPoisonCreeper", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10753, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10754, "D2Game.SKILLS.SkillDruid.SKILLDRUID_GetTransformGfx", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10754, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(10755, "D2Game.SKILLS.SkillDruid.SKILLDRUID_OnShapeshiftExpire", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10755, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(10756, "D2Game.SKILLS.SkillDruid.D2SetAurastatsFromSkills", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10756, 2, "vwppnn", "D2UnitStrc|D2StatListExStrc|D2SkillsTxt"),
-    D2LUA_OV(10757, "D2Game.SKILLS.SkillDruid.D2SetPassiveStatsFromSkills", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10757, 2, "vwppnn", "D2UnitStrc|D2StatListExStrc|D2SkillsTxt"),
-    D2LUA_OV(10758, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_116_Werewolf", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10758, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10759, "D2Game.SKILLS.SkillDruid.SKILLDRUID_CastMultiMissile", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10759, 2, "npwnnnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10760, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_117_Firestorm", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10760, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10761, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_118_Twister", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10761, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10762, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_119_SummonDireWolf", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10762, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10763, "D2Game.SKILLS.SkillDruid.SKILLDRUID_CreateSummon", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10763, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10764, "D2Game.SKILLS.SkillDruid.SKILLDRUID_SrvStFn56_FeralRageMaul", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10764, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10765, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_120_FeralRage", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10765, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10766, "D2Game.SKILLS.SkillDruid.SKILLDRUID_SrvStFn57_Rabies", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10766, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10767, "D2Game.SKILLS.SkillDruid.SKILLDRUID_ApplyTimedAuraBuff", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10767, 2, "npwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10768, "D2Game.SKILLS.SkillDruid.SKILLDRUID_GetSummonDamageBonus", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10768, 2, "vppwnnnw", "D2SkillsTxt|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10769, "D2Game.SKILLS.SkillDruid.SKILLDRUID_CreateAuraMissile", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10769, 2, "vpwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10770, "D2Game.SKILLS.SkillDruid.SKILLDRUID_ApplyAuraWithMissile", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10770, 2, "npwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10771, "D2Game.SKILLS.SkillDruid.SKILLDRUID_SrvStFn58_FireClaws", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10771, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10772, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_122_Hunger", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10772, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10773, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_123_Volcano", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10773, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10774, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_124_Armageddon", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10774, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10775, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_145_Hurricane", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10775, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10776, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_146_ArmageddonTick", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10776, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10777, "D2Game.SKILLS.SkillDruid.SKILLDRUID_GetSummonHealthBonus", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10777, 2, "npn", "int"),
-    D2LUA_OV(10778, "D2Game.SKILLS.SkillDruid.ITEMEVENT_CycloneArmorAbsorb", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10778, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10779, "D2Game.SKILLS.SkillDruid.SKILLDRUID_ApplyAccumulatedStateDamage", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10779, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10780, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_121_Rabies", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10780, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10781, "D2Game.SKILLS.SkillDruid.GetTxtTableParam6", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10781, 2, "nn", ""),
+    D2LUA_OV(10754, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_114_SummonRaven", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10754, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10755, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_115_SummonPoisonCreeper", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10755, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10756, "D2Game.SKILLS.SkillDruid.SKILLDRUID_GetTransformGfx", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10756, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(10757, "D2Game.SKILLS.SkillDruid.SKILLDRUID_OnShapeshiftExpire", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10757, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(10758, "D2Game.SKILLS.SkillDruid.D2SetAurastatsFromSkills", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10758, 2, "vwppnn", "D2UnitStrc|D2StatListExStrc|D2SkillsTxt"),
+    D2LUA_OV(10759, "D2Game.SKILLS.SkillDruid.D2SetPassiveStatsFromSkills", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10759, 2, "vwppnn", "D2UnitStrc|D2StatListExStrc|D2SkillsTxt"),
+    D2LUA_OV(10760, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_116_Werewolf", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10760, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10761, "D2Game.SKILLS.SkillDruid.SKILLDRUID_CastMultiMissile", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10761, 2, "npwnnnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10762, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_117_Firestorm", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10762, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10763, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_118_Twister", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10763, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10764, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_119_SummonDireWolf", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10764, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10765, "D2Game.SKILLS.SkillDruid.SKILLDRUID_CreateSummon", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10765, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10766, "D2Game.SKILLS.SkillDruid.SKILLDRUID_SrvStFn56_FeralRageMaul", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10766, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10767, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_120_FeralRage", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10767, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10768, "D2Game.SKILLS.SkillDruid.SKILLDRUID_SrvStFn57_Rabies", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10768, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10769, "D2Game.SKILLS.SkillDruid.SKILLDRUID_ApplyTimedAuraBuff", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10769, 2, "npwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10770, "D2Game.SKILLS.SkillDruid.SKILLDRUID_GetSummonDamageBonus", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10770, 2, "vppwnnnw", "D2SkillsTxt|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10771, "D2Game.SKILLS.SkillDruid.SKILLDRUID_CreateAuraMissile", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10771, 2, "vpwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10772, "D2Game.SKILLS.SkillDruid.SKILLDRUID_ApplyAuraWithMissile", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10772, 2, "npwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10773, "D2Game.SKILLS.SkillDruid.SKILLDRUID_SrvStFn58_FireClaws", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10773, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10774, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_122_Hunger", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10774, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10775, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_123_Volcano", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10775, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10776, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_124_Armageddon", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10776, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10777, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_145_Hurricane", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10777, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10778, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_146_ArmageddonTick", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10778, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10779, "D2Game.SKILLS.SkillDruid.SKILLDRUID_GetSummonHealthBonus", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10779, 2, "npn", "int"),
+    D2LUA_OV(10780, "D2Game.SKILLS.SkillDruid.ITEMEVENT_CycloneArmorAbsorb", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10780, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10781, "D2Game.SKILLS.SkillDruid.SKILLDRUID_ApplyAccumulatedStateDamage", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10781, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10782, "D2Game.SKILLS.SkillDruid.Skills_SrvDoFunc_121_Rabies", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10782, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10783, "D2Game.SKILLS.SkillDruid.GetTxtTableParam6", ::D2Game::SKILLS::SkillDruid::d2lua_ov_10783, 2, "nn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Skills_SkillDruid = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,45 +4,45 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7259 = &RENDERER_D3D_CreateFontTextures; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7260 = &Unreferenced_006b74f0; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7261 = &RENDERER_D3D_DrawGlyph; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7262 = static_cast<void (__fastcall *)(int, int, char *, va_list)>(&DrawString); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7263 = &RENDERER_D3D_InitializeFontSystem; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7264 = &RENDERER_D3D_IsShadowBlendingEnabled; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7265 = static_cast<void (__fastcall *)(int, int, int, int, BYTE, int)>(&DrawSolidRectEx); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7266 = static_cast<void (__fastcall *)(int, int, int, int, DWORD, BYTE)>(&DrawSolidRectAlpha); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7267 = static_cast<void (__fastcall *)(int, int, int, int, BYTE, BYTE)>(&DrawLine); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7268 = static_cast<void (__fastcall *)(RECT *, DWORD)>(&DrawRect); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7269 = static_cast<void (__fastcall *)(RECT *, DWORD)>(&DrawRectEx); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7270 = static_cast<void (__fastcall *)(RECT *, BYTE)>(&DrawSolidRect); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7261 = &RENDERER_D3D_CreateFontTextures; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7262 = &Unreferenced_006b74f0; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7263 = &RENDERER_D3D_DrawGlyph; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7264 = static_cast<void (__fastcall *)(int, int, char *, va_list)>(&DrawString); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7265 = &RENDERER_D3D_InitializeFontSystem; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7266 = &RENDERER_D3D_IsShadowBlendingEnabled; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7267 = static_cast<void (__fastcall *)(int, int, int, int, BYTE, int)>(&DrawSolidRectEx); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7268 = static_cast<void (__fastcall *)(int, int, int, int, DWORD, BYTE)>(&DrawSolidRectAlpha); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7269 = static_cast<void (__fastcall *)(int, int, int, int, BYTE, BYTE)>(&DrawLine); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7270 = static_cast<void (__fastcall *)(RECT *, DWORD)>(&DrawRect); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7271 = static_cast<void (__fastcall *)(RECT *, DWORD)>(&DrawRectEx); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7272 = static_cast<void (__fastcall *)(RECT *, BYTE)>(&DrawSolidRect); }
 
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_CreateFontTextures", ::D2Direct3D::Renderer::d2lua_ov_7259, "v");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.Unreferenced_006b74f0", ::D2Direct3D::Renderer::d2lua_ov_7260, "vp");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_DrawGlyph", ::D2Direct3D::Renderer::d2lua_ov_7261, "nnnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawString", ::D2Direct3D::Renderer::d2lua_ov_7262, "vnnpp");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitializeFontSystem", ::D2Direct3D::Renderer::d2lua_ov_7263, "nn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_IsShadowBlendingEnabled", ::D2Direct3D::Renderer::d2lua_ov_7264, "n");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawSolidRectEx", ::D2Direct3D::Renderer::d2lua_ov_7265, "vnnnnnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawSolidRectAlpha", ::D2Direct3D::Renderer::d2lua_ov_7266, "vnnnnnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawLine", ::D2Direct3D::Renderer::d2lua_ov_7267, "vnnnnnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawRect", ::D2Direct3D::Renderer::d2lua_ov_7268, "vpn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawRectEx", ::D2Direct3D::Renderer::d2lua_ov_7269, "vpn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawSolidRect", ::D2Direct3D::Renderer::d2lua_ov_7270, "vpn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_CreateFontTextures", ::D2Direct3D::Renderer::d2lua_ov_7261, "v");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.Unreferenced_006b74f0", ::D2Direct3D::Renderer::d2lua_ov_7262, "vp");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_DrawGlyph", ::D2Direct3D::Renderer::d2lua_ov_7263, "nnnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawString", ::D2Direct3D::Renderer::d2lua_ov_7264, "vnnpp");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitializeFontSystem", ::D2Direct3D::Renderer::d2lua_ov_7265, "nn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_IsShadowBlendingEnabled", ::D2Direct3D::Renderer::d2lua_ov_7266, "n");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawSolidRectEx", ::D2Direct3D::Renderer::d2lua_ov_7267, "vnnnnnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawSolidRectAlpha", ::D2Direct3D::Renderer::d2lua_ov_7268, "vnnnnnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawLine", ::D2Direct3D::Renderer::d2lua_ov_7269, "vnnnnnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawRect", ::D2Direct3D::Renderer::d2lua_ov_7270, "vpn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawRectEx", ::D2Direct3D::Renderer::d2lua_ov_7271, "vpn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawSolidRect", ::D2Direct3D::Renderer::d2lua_ov_7272, "vpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7259, "D2Direct3D.Renderer.RENDERER_D3D_CreateFontTextures", ::D2Direct3D::Renderer::d2lua_ov_7259, 4, "v", ""),
-    D2LUA_OV(7260, "D2Direct3D.Renderer.Unreferenced_006b74f0", ::D2Direct3D::Renderer::d2lua_ov_7260, 4, "vp", "void"),
-    D2LUA_OV(7261, "D2Direct3D.Renderer.RENDERER_D3D_DrawGlyph", ::D2Direct3D::Renderer::d2lua_ov_7261, 4, "nnnn", ""),
-    D2LUA_OV(7262, "D2Direct3D.Renderer.DrawString", ::D2Direct3D::Renderer::d2lua_ov_7262, 4, "vnnpp", "char|va_list"),
-    D2LUA_OV(7263, "D2Direct3D.Renderer.RENDERER_D3D_InitializeFontSystem", ::D2Direct3D::Renderer::d2lua_ov_7263, 4, "nn", ""),
-    D2LUA_OV(7264, "D2Direct3D.Renderer.RENDERER_D3D_IsShadowBlendingEnabled", ::D2Direct3D::Renderer::d2lua_ov_7264, 4, "n", ""),
-    D2LUA_OV(7265, "D2Direct3D.Renderer.DrawSolidRectEx", ::D2Direct3D::Renderer::d2lua_ov_7265, 4, "vnnnnnn", ""),
-    D2LUA_OV(7266, "D2Direct3D.Renderer.DrawSolidRectAlpha", ::D2Direct3D::Renderer::d2lua_ov_7266, 4, "vnnnnnn", ""),
-    D2LUA_OV(7267, "D2Direct3D.Renderer.DrawLine", ::D2Direct3D::Renderer::d2lua_ov_7267, 4, "vnnnnnn", ""),
-    D2LUA_OV(7268, "D2Direct3D.Renderer.DrawRect", ::D2Direct3D::Renderer::d2lua_ov_7268, 4, "vpn", "RECT"),
-    D2LUA_OV(7269, "D2Direct3D.Renderer.DrawRectEx", ::D2Direct3D::Renderer::d2lua_ov_7269, 4, "vpn", "RECT"),
-    D2LUA_OV(7270, "D2Direct3D.Renderer.DrawSolidRect", ::D2Direct3D::Renderer::d2lua_ov_7270, 4, "vpn", "RECT"),
+    D2LUA_OV(7261, "D2Direct3D.Renderer.RENDERER_D3D_CreateFontTextures", ::D2Direct3D::Renderer::d2lua_ov_7261, 4, "v", ""),
+    D2LUA_OV(7262, "D2Direct3D.Renderer.Unreferenced_006b74f0", ::D2Direct3D::Renderer::d2lua_ov_7262, 4, "vp", "void"),
+    D2LUA_OV(7263, "D2Direct3D.Renderer.RENDERER_D3D_DrawGlyph", ::D2Direct3D::Renderer::d2lua_ov_7263, 4, "nnnn", ""),
+    D2LUA_OV(7264, "D2Direct3D.Renderer.DrawString", ::D2Direct3D::Renderer::d2lua_ov_7264, 4, "vnnpp", "char|va_list"),
+    D2LUA_OV(7265, "D2Direct3D.Renderer.RENDERER_D3D_InitializeFontSystem", ::D2Direct3D::Renderer::d2lua_ov_7265, 4, "nn", ""),
+    D2LUA_OV(7266, "D2Direct3D.Renderer.RENDERER_D3D_IsShadowBlendingEnabled", ::D2Direct3D::Renderer::d2lua_ov_7266, 4, "n", ""),
+    D2LUA_OV(7267, "D2Direct3D.Renderer.DrawSolidRectEx", ::D2Direct3D::Renderer::d2lua_ov_7267, 4, "vnnnnnn", ""),
+    D2LUA_OV(7268, "D2Direct3D.Renderer.DrawSolidRectAlpha", ::D2Direct3D::Renderer::d2lua_ov_7268, 4, "vnnnnnn", ""),
+    D2LUA_OV(7269, "D2Direct3D.Renderer.DrawLine", ::D2Direct3D::Renderer::d2lua_ov_7269, 4, "vnnnnnn", ""),
+    D2LUA_OV(7270, "D2Direct3D.Renderer.DrawRect", ::D2Direct3D::Renderer::d2lua_ov_7270, 4, "vpn", "RECT"),
+    D2LUA_OV(7271, "D2Direct3D.Renderer.DrawRectEx", ::D2Direct3D::Renderer::d2lua_ov_7271, 4, "vpn", "RECT"),
+    D2LUA_OV(7272, "D2Direct3D.Renderer.DrawSolidRect", ::D2Direct3D::Renderer::d2lua_ov_7272, 4, "vpn", "RECT"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Direct3D_Src_d3dEngine = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

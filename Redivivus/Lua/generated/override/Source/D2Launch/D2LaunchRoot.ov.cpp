@@ -4,36 +4,36 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Launch { constexpr auto d2lua_ov_11839 = &AppModeLauncherInit; }
-namespace D2Launch { constexpr auto d2lua_ov_11840 = &AppModeLauncherShutdown; }
-namespace D2Launch { constexpr auto d2lua_ov_11841 = &thunk__strstr; }
-namespace D2Launch { constexpr auto d2lua_ov_11842 = &MAINMENU_ShowBnetConnectionError; }
-namespace D2Launch { constexpr auto d2lua_ov_11843 = &UIMENU_ToggleHardcoreMode; }
-namespace D2Launch { constexpr auto d2lua_ov_11844 = &UIMENU_DisconnectAndReturnToMainMenu; }
-namespace D2Launch { constexpr auto d2lua_ov_11845 = &MAINMENU_ConnectViaTCPIPAndSelectChar; }
-namespace D2Launch { constexpr auto d2lua_ov_11846 = &MAINMENU_OnPressSkipEmailAddress; }
-namespace D2Launch { constexpr auto d2lua_ov_11847 = &thunk_UIMENU_MainMenuAgain; }
+namespace D2Launch { constexpr auto d2lua_ov_11841 = &AppModeLauncherInit; }
+namespace D2Launch { constexpr auto d2lua_ov_11842 = &AppModeLauncherShutdown; }
+namespace D2Launch { constexpr auto d2lua_ov_11843 = &thunk__strstr; }
+namespace D2Launch { constexpr auto d2lua_ov_11844 = &MAINMENU_ShowBnetConnectionError; }
+namespace D2Launch { constexpr auto d2lua_ov_11845 = &UIMENU_ToggleHardcoreMode; }
+namespace D2Launch { constexpr auto d2lua_ov_11846 = &UIMENU_DisconnectAndReturnToMainMenu; }
+namespace D2Launch { constexpr auto d2lua_ov_11847 = &MAINMENU_ConnectViaTCPIPAndSelectChar; }
+namespace D2Launch { constexpr auto d2lua_ov_11848 = &MAINMENU_OnPressSkipEmailAddress; }
+namespace D2Launch { constexpr auto d2lua_ov_11849 = &thunk_UIMENU_MainMenuAgain; }
 
-D2LUA_OV_CHECK("D2Launch.AppModeLauncherInit", ::D2Launch::d2lua_ov_11839, "pp");
-D2LUA_OV_CHECK("D2Launch.AppModeLauncherShutdown", ::D2Launch::d2lua_ov_11840, "v");
-D2LUA_OV_CHECK("D2Launch.thunk__strstr", ::D2Launch::d2lua_ov_11841, "vpp");
-D2LUA_OV_CHECK("D2Launch.MAINMENU_ShowBnetConnectionError", ::D2Launch::d2lua_ov_11842, "n");
-D2LUA_OV_CHECK("D2Launch.UIMENU_ToggleHardcoreMode", ::D2Launch::d2lua_ov_11843, "np");
-D2LUA_OV_CHECK("D2Launch.UIMENU_DisconnectAndReturnToMainMenu", ::D2Launch::d2lua_ov_11844, "np");
-D2LUA_OV_CHECK("D2Launch.MAINMENU_ConnectViaTCPIPAndSelectChar", ::D2Launch::d2lua_ov_11845, "np");
-D2LUA_OV_CHECK("D2Launch.MAINMENU_OnPressSkipEmailAddress", ::D2Launch::d2lua_ov_11846, "np");
-D2LUA_OV_CHECK("D2Launch.thunk_UIMENU_MainMenuAgain", ::D2Launch::d2lua_ov_11847, "np");
+D2LUA_OV_CHECK("D2Launch.AppModeLauncherInit", ::D2Launch::d2lua_ov_11841, "pp");
+D2LUA_OV_CHECK("D2Launch.AppModeLauncherShutdown", ::D2Launch::d2lua_ov_11842, "v");
+D2LUA_OV_CHECK("D2Launch.thunk__strstr", ::D2Launch::d2lua_ov_11843, "vpp");
+D2LUA_OV_CHECK("D2Launch.MAINMENU_ShowBnetConnectionError", ::D2Launch::d2lua_ov_11844, "n");
+D2LUA_OV_CHECK("D2Launch.UIMENU_ToggleHardcoreMode", ::D2Launch::d2lua_ov_11845, "np");
+D2LUA_OV_CHECK("D2Launch.UIMENU_DisconnectAndReturnToMainMenu", ::D2Launch::d2lua_ov_11846, "np");
+D2LUA_OV_CHECK("D2Launch.MAINMENU_ConnectViaTCPIPAndSelectChar", ::D2Launch::d2lua_ov_11847, "np");
+D2LUA_OV_CHECK("D2Launch.MAINMENU_OnPressSkipEmailAddress", ::D2Launch::d2lua_ov_11848, "np");
+D2LUA_OV_CHECK("D2Launch.thunk_UIMENU_MainMenuAgain", ::D2Launch::d2lua_ov_11849, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11839, "D2Launch.AppModeLauncherInit", ::D2Launch::d2lua_ov_11839, 4, "pp", "fnAppModeRun|HMODULE"),
-    D2LUA_OV(11840, "D2Launch.AppModeLauncherShutdown", ::D2Launch::d2lua_ov_11840, 4, "v", ""),
-    D2LUA_OV(11841, "D2Launch.thunk__strstr", ::D2Launch::d2lua_ov_11841, 4, "vpp", "char|char"),
-    D2LUA_OV(11842, "D2Launch.MAINMENU_ShowBnetConnectionError", ::D2Launch::d2lua_ov_11842, 4, "n", ""),
-    D2LUA_OV(11843, "D2Launch.UIMENU_ToggleHardcoreMode", ::D2Launch::d2lua_ov_11843, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11844, "D2Launch.UIMENU_DisconnectAndReturnToMainMenu", ::D2Launch::d2lua_ov_11844, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11845, "D2Launch.MAINMENU_ConnectViaTCPIPAndSelectChar", ::D2Launch::d2lua_ov_11845, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(11846, "D2Launch.MAINMENU_OnPressSkipEmailAddress", ::D2Launch::d2lua_ov_11846, 4, "np", "D2ControlStrc"),
-    D2LUA_OV(11847, "D2Launch.thunk_UIMENU_MainMenuAgain", ::D2Launch::d2lua_ov_11847, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(11841, "D2Launch.AppModeLauncherInit", ::D2Launch::d2lua_ov_11841, 4, "pp", "fnAppModeRun|HMODULE"),
+    D2LUA_OV(11842, "D2Launch.AppModeLauncherShutdown", ::D2Launch::d2lua_ov_11842, 4, "v", ""),
+    D2LUA_OV(11843, "D2Launch.thunk__strstr", ::D2Launch::d2lua_ov_11843, 4, "vpp", "char|char"),
+    D2LUA_OV(11844, "D2Launch.MAINMENU_ShowBnetConnectionError", ::D2Launch::d2lua_ov_11844, 4, "n", ""),
+    D2LUA_OV(11845, "D2Launch.UIMENU_ToggleHardcoreMode", ::D2Launch::d2lua_ov_11845, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11846, "D2Launch.UIMENU_DisconnectAndReturnToMainMenu", ::D2Launch::d2lua_ov_11846, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11847, "D2Launch.MAINMENU_ConnectViaTCPIPAndSelectChar", ::D2Launch::d2lua_ov_11847, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(11848, "D2Launch.MAINMENU_OnPressSkipEmailAddress", ::D2Launch::d2lua_ov_11848, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(11849, "D2Launch.thunk_UIMENU_MainMenuAgain", ::D2Launch::d2lua_ov_11849, 4, "np", "D2ControlStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Launch_D2LaunchRoot = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -5302,6 +5302,8 @@ export interface NS_D2Common_Chat_Ignorelist_MappingEntryNode<T extends Tier> {
     readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "MappingEntryNode"> | undefined, dwFlags: number) => P<T, "MappingEntryNode"> | undefined>;
 }
 export interface NS_D2Common_Chat_Ignorelist_StringEntryNode<T extends Tier> {
+    readonly "Constructor": EngineFunction<(this: void, pThis: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, pThis: P<T, "StringEntryNode"> | undefined) => void>;
     readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "StringEntryNode"> | undefined, dwFlags: number) => P<T, "StringEntryNode"> | undefined>;
 }
 export interface NS_D2Common_Collision<T extends Tier> {
