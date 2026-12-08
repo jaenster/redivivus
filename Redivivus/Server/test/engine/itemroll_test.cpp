@@ -913,6 +913,9 @@ TEST_CASE("libd2: the clean-room item port rolls the drops this tree rolls" * do
     int nDiffering = 0;
     int nItems = 0;
     std::vector<std::pair<std::string, int>> byField;
+    // The tree's side of every drop as a case of itemroll.cases' kind, for a run of the original
+    // engine to roll as well (RD_ITEMROLL_LIBD2_CASES_OUT=<file>).
+    std::vector<ItemCase> treeCases;
     for (const char * szTC : kLibd2TreasureClasses) {
         D2ParsedTreasureClassStrc * pTC = D2Common::DATATBLS::MonsterTbls::TC_LookupTreasureClassByName(const_cast<char *>(szTC));
         if (!pTC) {
@@ -930,6 +933,17 @@ TEST_CASE("libd2: the clean-room item port rolls the drops this tree rolls" * do
                     D2ItemDrop aLib[16];
                     const int32_t nLib = api.roll(pLibd2, nSeed, szTC, nLevel, nMagicFind, aLib, 16);
 
+                    ItemCase tCase;
+                    tCase.eKind = ItemCase::kTreasureClass;
+                    tCase.nGameSeed = nSeed ^ 0x5eed;
+                    tCase.nLevel = nLevel;
+                    tCase.nTC = nTC;
+                    tCase.nMagicFind = nMagicFind;
+                    tCase.nVictimSeed = nSeed;
+                    char szCaseKey[96];
+                    snprintf(szCaseKey, sizeof(szCaseKey), "libd2 %u mf%d l%d s%08x", (unsigned)nTC, nMagicFind, nLevel, nSeed);
+                    tCase.sKey = szCaseKey;
+                    treeCases.push_back(tCase);
                     ResetGameRolls(nSeed ^ 0x5eed, 0);
                     D2Game::GAME::Server::SetStat(gEngine.pVictim, UNITSTAT_level, nLevel);
                     D2Game::GAME::Server::SetStat(gEngine.pAttacker, UNITSTAT_item_magicbonus, nMagicFind);
@@ -980,6 +994,16 @@ TEST_CASE("libd2: the clean-room item port rolls the drops this tree rolls" * do
         MESSAGE(std::string(szTC) << ": " << nDiffering - nDifferingBefore << " of " << nCases - nCasesBefore << " drops differ");
     }
     api.destroy(pLibd2);
+    const char * szCasesOut = getenv("RD_ITEMROLL_LIBD2_CASES_OUT");
+    if (szCasesOut && *szCasesOut) {
+        FILE * f = fopen(HostPath(szCasesOut).c_str(), "wb");
+        REQUIRE(f != nullptr);
+        for (const std::string & s : CaseFileLines(treeCases)) {
+            fprintf(f, "%s\n", s.c_str());
+        }
+        fclose(f);
+        MESSAGE("wrote " << treeCases.size() << " cases to " << std::string(szCasesOut));
+    }
     for (const auto & e : byField) {
         MESSAGE("first difference in " << e.first << ": " << e.second << " drops");
     }

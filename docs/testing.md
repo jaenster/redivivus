@@ -83,6 +83,24 @@ RD_TEST_DATA_DIR=<MPQ dir> RD_ITEMROLL_OUT=Redivivus/Server/test/engine/itemroll
   wine build-i686/redivivus_engine_test.exe -tc='sweep*'
 ```
 
+### The original engine rolls the golden file
+
+The golden file is also what the original 1.14d `Game.exe` rolls. On 2026-12-08 d2gs
+(jaenster/d2-dedicated-server, branch `itemdump`, `tools/item-dump.sh`, `D2GS_ITEM_DUMP`) ran
+`itemroll.cases` inside the original engine under wine: the same fixture and seeds, the same entry
+points at their 1.14d addresses, the digest from the engine's own item accessors and the bitstream
+from its own `SerializeItem`. Its 4491 lines are byte for byte `itemroll.golden`:
+
+|What|Value|
+|-|-|
+|`Game.exe` (1.14d)|md5 `2b3600c10ee0d6387675a2f6cf0ebed2`|
+|MPQs|`d2-clean-114d`, the ones `RD_TEST_DATA_DIR` names for the tree|
+|the original's lines = `itemroll.golden`|sha256 `4092d60adb02e4df640f65701a6116e619220b12393c3c07db80c9605f270bd9`|
+|the capture, kept outside git|`~/code/re/diablo2/oracle/captures/itemroll-114d/itemroll.original.lines.gz`|
+
+A change that alters the golden file has to show the original rolling the new lines too:
+`D2_INSTALL=<1.14d dir> tools/item-dump.sh <itemroll.cases> <out>` in d2gs, then compare.
+
 ### Why the i686 build is the reference
 
 The golden file is only as good as the functions that rolled it. These figures show how much of
@@ -282,6 +300,15 @@ unique/set/superior/low-quality row, sockets, ethereal and quantity.
 The tree is the reference and libd2 the secondary, so the case reports its differences and does
 not fail the run. A difference is libd2's when every tree function it runs through is MATCH.
 Otherwise it stays undecided and names the tree function that is not MATCH.
+
+`RD_ITEMROLL_LIBD2_CASES_OUT=<file>` writes the case's tree drops as an `itemroll.cases` file, which
+the sweep (`RD_ITEMROLL_CASES=<file> RD_ITEMROLL_OUT=<lines>`) and d2gs's dump both run. On
+2026-12-08 the original 1.14d engine rolled those 1200 drops (2516 items, 3716 lines) exactly as the
+i686 and arm64 trees do, so libd2's differences from the tree are its differences from the original:
+940 of the 1200 drops differ (by first field: code 418, quantity 209, quality 117, prefix 77, suffix
+48, drop count 63, sockets 4, row 3, kind 1). Gold amounts differ per drop, not by a fixed factor:
+over the 48 drops of the "Gold" treasure class the original gives 7480 gold and libd2 8147, and one
+amount of the 48 is the same.
 
 The same `LIBD2_DIR` (packages/item, packages/drlg, or the libd2 checkout) also finds libd2's map
 generator (`packages/drlg`, `zig-out/lib/libd2drlg`), and the POSIX builds then compile the
