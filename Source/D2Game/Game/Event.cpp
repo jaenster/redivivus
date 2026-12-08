@@ -573,7 +573,7 @@ uint32_t __fastcall EVENT_GetTimerFrame(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 // Internal core function that allocates and enqueues a timer for immediate execution (nFrame=-1). Validates nTimerType < 15, allocates via EVENT_AllocTimerToUnit, sets flag 0x4, stores callback/args, then inserts at head of pTimerListByType bucket using aTimerIndexUnitTypeLookupTable to map unit type to bucket index.
 // @sourcefile .\GAME\Event.cpp
 // 1.14d mac: 001aba72
-static void __stdcall EVENT_TriggerTimerInternal(fpTimerFunctionUnit nfpTimerFunction, int32_t nArg1, int32_t nArg2, D2UnitStrc * pUnit, int32_t nTimerType, ::SGAMEDATA * pGame) {
+static void __stdcall EVENT_TriggerTimerInternal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nTimerType, fpTimerFunctionUnit nfpTimerFunction, int32_t nArg1, int32_t nArg2) {
     eD2UnitType eUnitType;
     D2TimerStrc* pPrevHead;
     D2TimerStrc** ppTimerListHead;
@@ -608,12 +608,12 @@ static void __stdcall EVENT_TriggerTimerInternal(fpTimerFunctionUnit nfpTimerFun
 // Triggers a timer for immediate execution without going through the scheduler. Calls EVENT_TriggerTimerInternal with NULL fpFunction (use default callback), nTimerType < 15 enforced. Used when animation ends or mode changes need instant callback invocation.
 // 1.14d mac: 001aba40
 void __fastcall EVENT_TriggerImmediate(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD nTimerType, int32_t nArg1, int32_t nArg2) {
-    EVENT_TriggerTimerInternal(nullptr, nArg1, nArg2, pUnit, nTimerType, pGame);
+    EVENT_TriggerTimerInternal(pGame, pUnit, nTimerType, nullptr, nArg1, nArg2);
 }
 
 // Triggers an immediate timer with a custom callback function. Calls EVENT_TriggerTimerInternal with the supplied fpTimerFunction. Unused in the codebase (0 call sites), but provided as API symmetry with EVENT_TriggerImmediate.
 void __fastcall EVENT_TriggerWithCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD nTimerType, fpTimerFunctionUnit pfnTimer, int32_t nArg1, int32_t nArg2) {
-    EVENT_TriggerTimerInternal(pfnTimer, nArg1, nArg2, pUnit, nTimerType, pGame);
+    EVENT_TriggerTimerInternal(pGame, pUnit, nTimerType, pfnTimer, nArg1, nArg2);
 }
 
 // Core timer scheduling. Returns at once for eTimerType >= 0xF. nFrame == -1 runs the
@@ -632,7 +632,7 @@ static void __stdcall SetEventInternal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       return;
     }
     if (nFrame == -1) {
-      EVENT_TriggerTimerInternal(nullptr, nArg1, nArg2, pUnit, eTimerType, pGame);
+      EVENT_TriggerTimerInternal(pGame, pUnit, eTimerType, nullptr, nArg1, nArg2);
       return;
     }
     if (nFrame <= pGame->dwGameFrame) {
