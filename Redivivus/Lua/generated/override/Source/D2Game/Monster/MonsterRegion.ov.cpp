@@ -16,7 +16,7 @@ namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8891 = &Incre
 namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8892 = &DecreaseMonKillCount; }
 namespace D2Game::Monster::MonsterRegion { constexpr auto d2lua_ov_8893 = &UpdateMonsterRegion; }
 
-D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.MONREGION_PopulateMonsterTypes", ::D2Game::Monster::MonsterRegion::d2lua_ov_8883, "vnppp");
+D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.MONREGION_PopulateMonsterTypes", ::D2Game::Monster::MonsterRegion::d2lua_ov_8883, "vpppn");
 D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.AllocMonsterRegion", ::D2Game::Monster::MonsterRegion::d2lua_ov_8884, "vpppnnn");
 D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.FreeMonsterRegion", ::D2Game::Monster::MonsterRegion::d2lua_ov_8885, "vpp");
 D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.ReturnMonsterRegionEntryForLevel", ::D2Game::Monster::MonsterRegion::d2lua_ov_8886, "ppn");
@@ -29,7 +29,7 @@ D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.DecreaseMonKillCount", ::D2Game::Mo
 D2LUA_OV_CHECK("D2Game.Monster.MonsterRegion.UpdateMonsterRegion", ::D2Game::Monster::MonsterRegion::d2lua_ov_8893, "vpnnnnnw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8883, "D2Game.Monster.MonsterRegion.MONREGION_PopulateMonsterTypes", ::D2Game::Monster::MonsterRegion::d2lua_ov_8883, 2, "vnppp", "D2MonsterRegionStrc|D2LevelsTxt|D2SeedStrc"),
+    D2LUA_OV(8883, "D2Game.Monster.MonsterRegion.MONREGION_PopulateMonsterTypes", ::D2Game::Monster::MonsterRegion::d2lua_ov_8883, 2, "vpppn", "D2SeedStrc|D2MonsterRegionStrc|D2LevelsTxt"),
     D2LUA_OV(8884, "D2Game.Monster.MonsterRegion.AllocMonsterRegion", ::D2Game::Monster::MonsterRegion::d2lua_ov_8884, 2, "vpppnnn", "D2PoolManagerStrc|D2MonsterRegionStrc|D2SeedStrc"),
     D2LUA_OV(8885, "D2Game.Monster.MonsterRegion.FreeMonsterRegion", ::D2Game::Monster::MonsterRegion::d2lua_ov_8885, 2, "vpp", "D2PoolManagerStrc|D2MonsterRegionStrc"),
     D2LUA_OV(8886, "D2Game.Monster.MonsterRegion.ReturnMonsterRegionEntryForLevel", ::D2Game::Monster::MonsterRegion::d2lua_ov_8886, 2, "ppn", "D2MonsterRegionStrc|D2MonsterRegionStrc"),

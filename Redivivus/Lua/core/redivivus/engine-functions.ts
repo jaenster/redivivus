@@ -9796,7 +9796,7 @@ export interface NS_D2Game_Monster_MonsterRegion<T extends Tier> {
     readonly "IncreaseMonKillCount": EngineFunction<(this: void, ppMonsterRegion: P<T, "D2MonsterRegionStrc"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "IncreaseMonsterSpawnCount": EngineFunction<(this: void, ppMonsterRegion: P<T, "D2MonsterRegionStrc"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, pUnit: U<T> | undefined, bIsSummoner: number) => void>;
     readonly "InitializeSpawnCount": EngineFunction<(this: void, ppMonsterRegion: P<T, "D2MonsterRegionStrc"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, pUnit: U<T> | undefined) => P<T, "D2MonsterRegionFieldStrc"> | undefined>;
-    readonly "MONREGION_PopulateMonsterTypes": EngineFunction<(this: void, bIsNotNormalDifficulty: number, pMonsterRegion: P<T, "D2MonsterRegionStrc"> | undefined, pTxtLevels: P<T, "D2LevelsTxt"> | undefined, pSeed: P<T, "D2SeedStrc"> | undefined) => void>;
+    readonly "MONREGION_PopulateMonsterTypes": EngineFunction<(this: void, pSeed: P<T, "D2SeedStrc"> | undefined, pMonsterRegion: P<T, "D2MonsterRegionStrc"> | undefined, pTxtLevels: P<T, "D2LevelsTxt"> | undefined, bIsNotNormalDifficulty: number) => void>;
     readonly "ReturnMonsterRegionEntryForLevel": EngineFunction<(this: void, ppMonsterRegion: P<T, "D2MonsterRegionStrc"> | undefined, eLevel: number) => P<T, "D2MonsterRegionStrc"> | undefined>;
     readonly "UpdateMonsterRegion": EngineFunction<(this: void, ppMonsterRegion: P<T, "D2MonsterRegionStrc"> | undefined, eLevel: number, eLevel2: number, nMonFlags: number, bIsDead: number, nParam: number, pUnit: U<T> | undefined) => void>;
 }
