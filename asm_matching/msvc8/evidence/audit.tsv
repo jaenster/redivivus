@@ -4426,7 +4426,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004af400	004af4bf	D2Client::UNIT::Monster::MONSTER_GetAnimModeDataEntry	Source/D2Client/Unit/Monster	sourcemap	69	69	0	1.000	MATCH	6 refs unverified	191	0
 004af4c0	004af69d	D2Client::UNIT::Monster::MONSTER_ProcessSkillAnimation	Source/D2Client/Unit/Monster	sourcemap	144	144	0	1.000	MATCH	1 refs unverified	477	0
 004af6a0	004af88c	D2Client::UNIT::Monster::MONSTER_HandleSkillAnimEnd	Source/D2Client/Unit/Monster	sourcemap	146	146	0	1.000	MATCH	1 refs unverified	440	0
-004af890	004afb5e	D2Client::UNIT::Monster::MONSTER_SpawnBloodParticles	Source/D2Client/Unit/Monster	sourcemap	247	247	1	0.996	INSN_MATCH	3 refs unverified	713	5
+004af890	004afb5e	D2Client::UNIT::Monster::MONSTER_SpawnBloodParticles	Source/D2Client/Unit/Monster	sourcemap	247	247	0	1.000	MATCH	3 refs unverified	718	0
 004afb60	004afbbe	D2Client::UNIT::Monster::MONSTER_PreloadSequenceAnimations	Source/D2Client/Unit/Monster	sourcemap	43	43	0	1.000	MATCH		94	0
 004afbc0	004afc02	D2Client::UNIT::Monster::MONSTER_IsModeMoveFlagSet	Source/D2Client/Unit/Monster	sourcemap	26	26	0	1.000	MATCH	1 refs unverified	66	0
 004afc10	004afcdf	D2Client::UNIT::Monster::MONSTER_SpawnDeathEffectMissiles	Source/D2Client/Unit/Monster	sourcemap	62	62	0	1.000	MATCH		207	0
