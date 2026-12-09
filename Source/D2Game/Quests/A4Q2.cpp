@@ -1068,12 +1068,27 @@ void __fastcall Q27_SpawnSealBoss(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
     D2QuestDataA4Q2Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA4Q2;
     D2UnitStrc* pBoss;
+    // codegen-chosen: the original tests the second seal's x alone and repeats the third seal's arm and the retry under it.
     if (sUnitCoords.x == pQuestSpecificData->sInfectorCoords.x && sUnitCoords.y == pQuestSpecificData->sInfectorCoords.y) {
       pBoss = QUEST_SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sInfectorCoords, 2, D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x24]);
-    } else if (sUnitCoords.x == pQuestSpecificData->sSeisCoords.x && sUnitCoords.y == pQuestSpecificData->sSeisCoords.y) {
-      pBoss = QUEST_SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sSeisCoords, 2, D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x25]);
+    } else if (sUnitCoords.x == pQuestSpecificData->sSeisCoords.x) {
+      if (sUnitCoords.y == pQuestSpecificData->sSeisCoords.y) {
+        pBoss = QUEST_SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sSeisCoords, 2, D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x25]);
+      } else if (sUnitCoords.x == pQuestSpecificData->sVisierCoords.x && sUnitCoords.y == pQuestSpecificData->sVisierCoords.y) {
+        const int nSuperUniqueId = D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x26];
+        pBoss = QUEST_SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sVisierCoords, 2, nSuperUniqueId);
+      } else {
+        return;
+      }
+
+      if (!pBoss) {
+        GAME::Event::SetEvent(pGame, pUnit, 7, pGame->dwGameFrame + 10, 0, 0);
+      }
+
+      return;
     } else if (sUnitCoords.x == pQuestSpecificData->sVisierCoords.x && sUnitCoords.y == pQuestSpecificData->sVisierCoords.y) {
-      pBoss = QUEST_SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sVisierCoords, 2, D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x26]);
+      const int nSuperUniqueId = D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x26];
+      pBoss = QUEST_SpawnSuperUniqueAtPoint(pGame, pUnit, &pQuestSpecificData->sVisierCoords, 2, nSuperUniqueId);
     } else {
       return;
     }
