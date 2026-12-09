@@ -1294,248 +1294,205 @@ int32_t __stdcall STATLIST_GetItemStatBonusValues(D2UnitStrc * pItem, uint32_t n
 // Calculates the combined value of a stat for a D2StatListExStrc, including all ItemStatCost formula operations (op types 1-13). Reads base value from CalcFullStatFromChildren, then applies complex stat formulas involving other stats, character class bonuses, and time-of-day modifiers.
 // 1.14d mac: 00193e18
 int32_t __fastcall STATLIST_CalcCombinedStatValue(D2StatListExStrc * pStatList, int32_t nStatShifted) {
-    int32_t nBaseValue;
-    int32_t nBaseStatLookup;
-    int32_t nSearchResult;
-    D2CharStatsTxt* pCharStatsTxt;
-    long int nRelatedStatIdx;
-    int32_t nRelatedStatVal;
-    int32_t nApplyResult;
-    int32_t nApplyResult2;
-    uint8_t byValShift;
-    int32_t nStatCount;
-    int nApplyResult3;
-    int32_t nRelatedStatShifted;
-    int32_t nPeriod2;
-    int32_t nPeriod;
-    D2ItemStatCostOpRelationStrc* pOpRelationSaved;
-    D2StatInfoStrc* pBaseStatInfo;
-    D2StatStrc* pBaseStatEntry;
-    eD2UnitType eOwnerType;
-    int32_t n100Percent;
-    D2DrlgActStrc* pDrlgAct;
-    D2StatInfoStrc* pListBaseStats;
-    D2UnitStrc* pOwner;
-    D2StatStrc* pRelatedStatEntry;
-    uint16_t wBaseStat;
-    eD2UnitStat eStatType;
-    eStatType = nStatShifted >> 0x10 & 0xffff;
-    D2ItemStatCostTxt* pItemStatCostLine;
-    pItemStatCostLine = !false && (int)eStatType < ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? ITEMS::Items::sgptDataTable->pTxtItemStatCost + eStatType : nullptr;
+    const int nStatId = nStatShifted >> 0x10 & 0xffff;
+    D2ItemStatCostTxt* pItemStatCostLine = ITEMS::Items::TXT_ItemStatCost_GetLineInline(nStatId);
     if (!pItemStatCostLine) {
       return 0;
     }
 
-    int32_t nCombinedValue;
-    nCombinedValue = STATLIST_CalcFullStatFromChildren(nStatShifted, pItemStatCostLine, pStatList);
+    int32_t nOwnerStat = STATLIST_CalcFullStatFromChildren(nStatShifted, pItemStatCostLine, pStatList);
+    int32_t nCombinedValue = nOwnerStat;
     if (!pItemStatCostLine->bReferencedByOpStat) {
       return nCombinedValue;
     }
 
-    D2ItemStatCostOpRelationStrc* pOpRelation;
-    pOpRelation = &pItemStatCostLine->aOpRelations[0];
-    int32_t nOpIdx;
-    nOpIdx = 0;
-    int32_t nOwnerStat;
-    nOwnerStat = nCombinedValue;
-    do {
+    for (int nOpIdx = 0; nOpIdx < 16; ++nOpIdx) {
+      D2ItemStatCostOpRelationStrc* pOpRelation = &pItemStatCostLine->aOpRelations[nOpIdx];
+      int32_t nPeriod;
+      int32_t nPeriod2;
       if (!pOpRelation->nSourceOp) {
-        return nCombinedValue;
+        break;
       }
 
-      pOpRelationSaved = pOpRelation;
       switch (pOpRelation->nSourceOp) {
         case 1:
-          pOwner = pStatList->pOwner;
-        if (pOwner) {
-          if (pOwner->eUnitType == UNIT_ITEM) {
-            nOwnerStat = SERVER_GetUnitStat(pOwner, eStatType, 0);
-          }
+          if (pStatList->pOwner) {
+            if (pStatList->pOwner->eUnitType == UNIT_ITEM) {
+              nOwnerStat = SERVER_GetUnitStat(pStatList->pOwner, nStatId, 0);
+            }
 
-          percent_if_nonzero:
-          if (nOwnerStat) {
-            goto add_opstat_percent;
+            if (nOwnerStat) {
+              const int32_t nOpStatValue = STATLIST_CalcCombinedStatValue(pStatList, (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10);
+              if (nOpStatValue) {
+                nCombinedValue += DATATBLS::DataTbls::D2ApplyPercent(nOwnerStat, nOpStatValue, 100);
+              }
+            }
           }
-        }
+          break;
 
-        break;
         case 2:
-          eOwnerType = pStatList->sStatList.eOwnerType;
-        if (eOwnerType == UNIT_PLAYER || eOwnerType == UNIT_MONSTER) {
-          wBaseStat = pOpRelation->nOpBaseStat;
-          if (wBaseStat != 0xffff) {
-            pItemStatCostLine = DATATBLS::ItemStats::TXT_ItemStatCost_GetLine((eD2UnitStat)wBaseStat);
-            if (pItemStatCostLine) {
-              nApplyResult3 = STATLIST_GetStatValueByKey(pStatList, (uint32_t)wBaseStat << 0x10, nullptr);
-              byValShift = pItemStatCostLine->valshift;
-              add_opbase_scaled:
-              nApplyResult3 >>= D2_SHIFT_COUNT(byValShift);
-              if (nApplyResult3 > 0) {
-                nRelatedStatVal = STATLIST_CalcCombinedStatValue(pStatList, (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10);
-                if (nRelatedStatVal) {
-                  nApplyResult2 = nRelatedStatVal * nApplyResult3 >> D2_SHIFT_COUNT(pOpRelation->nSourceOpParam);
-                  goto add_to_total;
+          if (pStatList->sStatList.eOwnerType == UNIT_PLAYER || pStatList->sStatList.eOwnerType == UNIT_MONSTER) {
+            const uint16_t wBaseStat = pOpRelation->nOpBaseStat;
+            if (wBaseStat != 0xffff) {
+              D2ItemStatCostTxt* pBaseStatCostLine = DATATBLS::ItemStats::TXT_ItemStatCost_GetLine((eD2UnitStat)wBaseStat);
+              if (pBaseStatCostLine) {
+                const int32_t nBaseValue = STATLIST_GetStatValueByKey(pStatList, (uint32_t)wBaseStat << 0x10, nullptr) >> D2_SHIFT_COUNT(pBaseStatCostLine->valshift);
+                if (nBaseValue > 0) {
+                  const int32_t nOpStatKey = (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10;
+                  const int32_t nOpStatValue = STATLIST_CalcCombinedStatValue(pStatList, nOpStatKey);
+                  if (nOpStatValue) {
+                    nCombinedValue += nBaseValue * nOpStatValue >> D2_SHIFT_COUNT(pOpRelation->nSourceOpParam);
+                  }
                 }
               }
             }
           }
-        }
+          break;
 
-        break;
         case 3:
-          eOwnerType = pStatList->sStatList.eOwnerType;
-        if (eOwnerType == UNIT_PLAYER || eOwnerType == UNIT_MONSTER) {
-          wBaseStat = pOpRelation->nOpBaseStat;
-          if (wBaseStat != 0xffff) {
-            pItemStatCostLine = DATATBLS::ItemStats::TXT_ItemStatCost_GetLine((eD2UnitStat)wBaseStat);
-            if (pItemStatCostLine) {
-              nApplyResult3 = STATLIST_GetStatValueByKey(pStatList, (uint32_t)wBaseStat << 0x10, nullptr);
-              byValShift = pItemStatCostLine->valshift;
-              add_opbase_scaled_percent:
-              nApplyResult3 >>= D2_SHIFT_COUNT(byValShift);
-              if (nApplyResult3 > 0) {
-                nRelatedStatVal = STATLIST_CalcCombinedStatValue(pStatList, (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10);
-                if (nRelatedStatVal) {
-                  nApplyResult = nRelatedStatVal * nApplyResult3 >> D2_SHIFT_COUNT(pOpRelation->nSourceOpParam);
-                  goto add_percent;
+          if (pStatList->sStatList.eOwnerType == UNIT_PLAYER || pStatList->sStatList.eOwnerType == UNIT_MONSTER) {
+            const uint16_t wBaseStat = pOpRelation->nOpBaseStat;
+            if (wBaseStat != 0xffff) {
+              D2ItemStatCostTxt* pBaseStatCostLine = DATATBLS::ItemStats::TXT_ItemStatCost_GetLine((eD2UnitStat)wBaseStat);
+              if (pBaseStatCostLine) {
+                const int32_t nBaseValue = STATLIST_GetStatValueByKey(pStatList, (uint32_t)wBaseStat << 0x10, nullptr) >> D2_SHIFT_COUNT(pBaseStatCostLine->valshift);
+                if (nBaseValue > 0) {
+                  const int32_t nOpStatKey = (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10;
+                  const int32_t nOpStatValue = STATLIST_CalcCombinedStatValue(pStatList, nOpStatKey);
+                  if (nOpStatValue) {
+                    nCombinedValue += DATATBLS::DataTbls::D2ApplyPercent(nOwnerStat, nBaseValue * nOpStatValue >> D2_SHIFT_COUNT(pOpRelation->nSourceOpParam), 100);
+                  }
                 }
               }
             }
           }
-        }
+          break;
 
-        break;
         case 4:
-          pOwner = pStatList->sStatList.pUnitAttached;
-        if (pOwner) {
-          eOwnerType = pOwner->eUnitType;
-          if (eOwnerType == UNIT_PLAYER || eOwnerType == UNIT_MONSTER) {
-            wBaseStat = pOpRelation->nOpBaseStat;
+          if (pStatList->sStatList.pUnitAttached && (pStatList->sStatList.pUnitAttached->eUnitType == UNIT_PLAYER || pStatList->sStatList.pUnitAttached->eUnitType == UNIT_MONSTER)) {
+            const uint16_t wBaseStat = pOpRelation->nOpBaseStat;
             if (wBaseStat != 0xffff) {
-              pItemStatCostLine = DATATBLS::ItemStats::TXT_ItemStatCost_GetLine((eD2UnitStat)wBaseStat);
-              if (pItemStatCostLine) {
-                nApplyResult3 = STATSEX_GetCurrentStat(pStatList->sStatList.pUnitAttached, (eD2UnitStat)wBaseStat, 0);
-                byValShift = pItemStatCostLine->valshift;
-                goto add_opbase_scaled;
+              D2ItemStatCostTxt* pBaseStatCostLine = DATATBLS::ItemStats::TXT_ItemStatCost_GetLine((eD2UnitStat)wBaseStat);
+              if (pBaseStatCostLine) {
+                D2UnitStrc* const pUnit = pStatList->sStatList.pUnitAttached;
+                const int32_t nBaseValue = STATSEX_GetCurrentStat(pUnit, (eD2UnitStat)wBaseStat, 0) >> D2_SHIFT_COUNT(pBaseStatCostLine->valshift);
+                if (nBaseValue > 0) {
+                  const int32_t nOpStatKey = (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10;
+                  const int32_t nOpStatValue = STATLIST_CalcCombinedStatValue(pStatList, nOpStatKey);
+                  if (nOpStatValue) {
+                    nCombinedValue += nBaseValue * nOpStatValue >> D2_SHIFT_COUNT(pOpRelation->nSourceOpParam);
+                  }
+                }
               }
             }
           }
-        }
+          break;
 
-        break;
         case 5:
-          pOwner = pStatList->sStatList.pUnitAttached;
-        if (pOwner) {
-          eOwnerType = pOwner->eUnitType;
-          if (eOwnerType == UNIT_PLAYER || eOwnerType == UNIT_MONSTER) {
-            wBaseStat = pOpRelation->nOpBaseStat;
+          if (pStatList->sStatList.pUnitAttached && (pStatList->sStatList.pUnitAttached->eUnitType == UNIT_PLAYER || pStatList->sStatList.pUnitAttached->eUnitType == UNIT_MONSTER)) {
+            const uint16_t wBaseStat = pOpRelation->nOpBaseStat;
             if (wBaseStat != 0xffff) {
-              pItemStatCostLine = DATATBLS::ItemStats::TXT_ItemStatCost_GetLine((eD2UnitStat)wBaseStat);
-              if (pItemStatCostLine) {
-                nApplyResult3 = STATSEX_GetCurrentStat(pStatList->sStatList.pUnitAttached, (eD2UnitStat)wBaseStat, 0);
-                byValShift = pItemStatCostLine->valshift;
-                goto add_opbase_scaled_percent;
+              D2ItemStatCostTxt* pBaseStatCostLine = DATATBLS::ItemStats::TXT_ItemStatCost_GetLine((eD2UnitStat)wBaseStat);
+              if (pBaseStatCostLine) {
+                D2UnitStrc* const pUnit = pStatList->sStatList.pUnitAttached;
+                const int32_t nBaseValue = STATSEX_GetCurrentStat(pUnit, (eD2UnitStat)wBaseStat, 0) >> D2_SHIFT_COUNT(pBaseStatCostLine->valshift);
+                if (nBaseValue > 0) {
+                  const int32_t nOpStatKey = (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10;
+                  const int32_t nOpStatValue = STATLIST_CalcCombinedStatValue(pStatList, nOpStatKey);
+                  if (nOpStatValue) {
+                    nCombinedValue += DATATBLS::DataTbls::D2ApplyPercent(nOwnerStat, nBaseValue * nOpStatValue >> D2_SHIFT_COUNT(pOpRelation->nSourceOpParam), 100);
+                  }
+                }
               }
             }
           }
-        }
+          break;
 
-        break;
         case 6:
-          if (pStatList->pOwner && (pDrlgAct = pStatList->pOwner->pDrlgAct , pDrlgAct != 0) && (nRelatedStatVal = STATLIST_CalcCombinedStatValue(pStatList, (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10) , nRelatedStatVal != 0)) {
-            nPeriod = 0;
-            nBaseStatLookup = Environment::DRLGENV_GetPeriodOfDayFromAct(pDrlgAct, &nPeriod);
-            nApplyResult2 = ITEMS::ItemMods::ITEMMODS_GetByTimeAdjustment(nRelatedStatVal, nBaseStatLookup, nPeriod, nullptr, nullptr, nullptr);
-            add_to_total:
-            nCombinedValue += nApplyResult2;
-          }
-        break;
-        case 7:
-          if (pStatList->pOwner && (pDrlgAct = pStatList->pOwner->pDrlgAct , pDrlgAct != 0) && (nRelatedStatVal = STATLIST_CalcCombinedStatValue(pStatList, (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10) , nRelatedStatVal != 0)) {
-            nPeriod2 = 0;
-            nBaseStatLookup = Environment::DRLGENV_GetPeriodOfDayFromAct(pDrlgAct, &nPeriod2);
-            n100Percent = 100;
-            nBaseStatLookup = ITEMS::ItemMods::ITEMMODS_GetByTimeAdjustment(nRelatedStatVal, nBaseStatLookup, nPeriod2, nullptr, nullptr, nullptr);
-            nRelatedStatVal = nCombinedValue;
-            nBaseStatLookup = DATATBLS::DataTbls::D2ApplyPercent(nCombinedValue, nBaseStatLookup, n100Percent);
-            nCombinedValue = nRelatedStatVal + nBaseStatLookup;
-          }
-        break;
-        case 8:
-          pOwner = pStatList->pOwner;
-        if (pOwner && pOwner->eUnitType == UNIT_PLAYER) {
-          pCharStatsTxt = DATATBLS::DataTbls::INV_GetCharStatsTxtLine(pOwner->nClassId);
-          if (pCharStatsTxt) {
-            wBaseStat = pOpRelation->nSourceStat;
-            pBaseStatInfo = &pStatList->sStatList.sBaseStats;
-            nSearchResult = STATLIST_BinarySearchStatById((uint32_t)wBaseStat << 0x10, pBaseStatInfo);
-            D2StatStrc* pStatInfoRecord = nSearchResult >= 0 ? pBaseStatInfo->pStatInfo + nSearchResult : nullptr;
-            if (!pStatInfoRecord) {
-              nApplyResult3 = 0;
-            } else {
-              nApplyResult3 = pStatInfoRecord->nStatValue;
-            }
-
-            nRelatedStatVal = STATLIST_CalcCombinedStatValue(pStatList, (uint32_t)wBaseStat << 0x10);
-            nApplyResult3 = nRelatedStatVal - nApplyResult3;
-            pOpRelation = pOpRelationSaved;
-            if (nApplyResult3) {
-              nCombinedValue += pCharStatsTxt->ManaPerMagic * nApplyResult3 << 6;
-            }
-          }
-        }
-
-        break;
-        case 9:
-          pOwner = pStatList->pOwner;
-        if (pOwner && pOwner->eUnitType == UNIT_PLAYER) {
-          pCharStatsTxt = DATATBLS::DataTbls::INV_GetCharStatsTxtLine(pOwner->nClassId);
-          if (pCharStatsTxt) {
-            pListBaseStats = &pStatList->sStatList.sBaseStats;
-            nRelatedStatShifted = (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10;
-            nRelatedStatIdx = STATLIST_BinarySearchStatById(nRelatedStatShifted, pListBaseStats);
-            if (nRelatedStatIdx < 0 || (pRelatedStatEntry = pListBaseStats->pStatInfo + nRelatedStatIdx , !pRelatedStatEntry)) {
-              nApplyResult3 = 0;
-            } else {
-              nApplyResult3 = pRelatedStatEntry->nStatValue;
-            }
-
-            nRelatedStatVal = STATLIST_CalcCombinedStatValue(pStatList, nRelatedStatShifted);
-            nApplyResult3 = nRelatedStatVal - nApplyResult3;
-            pOpRelation = pOpRelationSaved;
-            if (nApplyResult3) {
-              if (eStatType == UNITSTAT_maxstamina) {
-                nCombinedValue += pCharStatsTxt->StaminaPerVitality * nApplyResult3 << 6;
-              } else {
-                nCombinedValue += pCharStatsTxt->LifePerVitality * nApplyResult3 << 6;
+          if (pStatList->pOwner) {
+            if (D2DrlgActStrc* pDrlgAct = pStatList->pOwner->pDrlgAct) {
+              if (const int32_t nOpStatValue = STATLIST_CalcCombinedStatValue(pStatList, (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10)) {
+                nPeriod = 0;
+                const int32_t nPeriodOfDay = Environment::DRLGENV_GetPeriodOfDayFromAct(pDrlgAct, &nPeriod);
+                nCombinedValue += ITEMS::ItemMods::ITEMMODS_GetByTimeAdjustment(nOpStatValue, nPeriodOfDay, nPeriod, nullptr, nullptr, nullptr);
               }
             }
           }
-        }
+          break;
 
-        break;
-        case 0xb:
-          if (nOwnerStat && (pOwner = pStatList->pOwner , pOwner != 0) && (pOwner->eUnitType == UNIT_PLAYER || pOwner && pOwner->eUnitType == UNIT_MONSTER)) {
-            add_opstat_percent:
-            nApplyResult = STATLIST_CalcCombinedStatValue(pStatList, (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10);
-            if (nApplyResult) {
-              add_percent:
-              nApplyResult2 = DATATBLS::DataTbls::D2ApplyPercent(nOwnerStat, nApplyResult, 100);
-              goto add_to_total;
+        case 7:
+          if (pStatList->pOwner) {
+            if (D2DrlgActStrc* pDrlgAct = pStatList->pOwner->pDrlgAct) {
+              if (const int32_t nOpStatValue = STATLIST_CalcCombinedStatValue(pStatList, (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10)) {
+                nPeriod2 = 0;
+                const int32_t nPeriodOfDay = Environment::DRLGENV_GetPeriodOfDayFromAct(pDrlgAct, &nPeriod2);
+                nCombinedValue += DATATBLS::DataTbls::D2ApplyPercent(nCombinedValue, ITEMS::ItemMods::ITEMMODS_GetByTimeAdjustment(nOpStatValue, nPeriodOfDay, nPeriod2, nullptr, nullptr, nullptr), 100);
+              }
             }
           }
-        break;
-        case 0xd:
-          pOwner = pStatList->pOwner;
-        if (pOwner && pOwner->eUnitType == UNIT_ITEM) {
-          nOwnerStat = SERVER_GetUnitStat(pOwner, eStatType, 0);
-          goto percent_if_nonzero;
-        }
-      }
+          break;
 
-      nOpIdx++;
-      pOpRelation++;
-    } while (nOpIdx < 0x10);
+        case 8:
+          if (pStatList->pOwner && pStatList->pOwner->eUnitType == UNIT_PLAYER) {
+            if (D2CharStatsTxt* pCharStatsTxt = DATATBLS::DataTbls::INV_GetCharStatsTxtLine(pStatList->pOwner->nClassId)) {
+              const int32_t nIndex = STATLIST_BinarySearchStatById((uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10, &pStatList->sStatList.sBaseStats);
+              D2StatStrc* pBaseStat = nIndex < 0 ? nullptr : &pStatList->sStatList.sBaseStats.pStatInfo[nIndex];
+              const int32_t nBaseStatValue = !pBaseStat ? 0 : pBaseStat->nStatValue;
+
+              const int32_t nBonus = STATLIST_CalcCombinedStatValue(pStatList, (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10) - nBaseStatValue;
+              if (nBonus) {
+                nCombinedValue += nBonus * pCharStatsTxt->ManaPerMagic << 6;
+              }
+            }
+          }
+          break;
+
+        case 9:
+          if (pStatList->pOwner && pStatList->pOwner->eUnitType == UNIT_PLAYER) {
+            if (D2CharStatsTxt* pCharStatsTxt = DATATBLS::DataTbls::INV_GetCharStatsTxtLine(pStatList->pOwner->nClassId)) {
+              const int32_t nIndex = STATLIST_BinarySearchStatById((uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10, &pStatList->sStatList.sBaseStats);
+              D2StatStrc* pBaseStat = nIndex < 0 ? nullptr : &pStatList->sStatList.sBaseStats.pStatInfo[nIndex];
+              const int32_t nBaseStatValue = !pBaseStat ? 0 : pBaseStat->nStatValue;
+
+              const int32_t nBonus = STATLIST_CalcCombinedStatValue(pStatList, (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10) - nBaseStatValue;
+              if (nBonus) {
+                if (nStatId == UNITSTAT_maxstamina) {
+                  nCombinedValue += nBonus * pCharStatsTxt->StaminaPerVitality << 6;
+                } else {
+                  nCombinedValue += nBonus * pCharStatsTxt->LifePerVitality << 6;
+                }
+              }
+            }
+          }
+          break;
+
+        case 0xb:
+          if (nOwnerStat) {
+            if ((pStatList->pOwner && pStatList->pOwner->eUnitType == UNIT_PLAYER) || (pStatList->pOwner && pStatList->pOwner->eUnitType == UNIT_MONSTER)) {
+              const int32_t nOpStatValue = STATLIST_CalcCombinedStatValue(pStatList, (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10);
+              if (nOpStatValue) {
+                nCombinedValue += DATATBLS::DataTbls::D2ApplyPercent(nOwnerStat, nOpStatValue, 100);
+              }
+            }
+          }
+          break;
+
+        case 0xd:
+          if (pStatList->pOwner && pStatList->pOwner->eUnitType == UNIT_ITEM) {
+            nOwnerStat = SERVER_GetUnitStat(pStatList->pOwner, nStatId, 0);
+            if (nOwnerStat) {
+              const int32_t nOpStatValue = STATLIST_CalcCombinedStatValue(pStatList, (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10);
+              if (nOpStatValue) {
+                nCombinedValue += DATATBLS::DataTbls::D2ApplyPercent(nOwnerStat, nOpStatValue, 100);
+              }
+            }
+          }
+          break;
+
+        default:
+          break;
+      }
+    }
 
     return nCombinedValue;
 }
