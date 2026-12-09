@@ -233,7 +233,7 @@ WIN32MAC_LAYOUT(Win32MacMsgState_capture, offsetof(Win32MacMsgState, hWndCapture
 extern Win32MacMsgState* g_pMsgState;
 // The two message rings are at 0x000 and 0x468 of the state.
 void Msg_RemoveMsgsForHWnd(MsgRing* pRing, HWND hWnd);
-#define MSGSTATE_INPUT_RING(pState) ((MsgRing*)((BYTE*)(pState) + 0x468))
+#define MSGSTATE_INPUT_RING(pState) (&(pState)->tInput)
 
 // The desktop window (003f2504) of Win32_Window.cpp.
 extern HWND g_hDesktopWnd;
