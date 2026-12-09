@@ -1877,7 +1877,7 @@ void __stdcall SKILLTREE_FreeResources() {
     } while (nSkillIdx < nSkillCount);
 }
 
-void __stdcall SKILLTREE_DrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pSkillTxt, int32_t nDisplayLevel, int32_t nSkillIconState, GLOBALPALLETE nGlobalPaletteShift) {
+static void __stdcall SKILLTREE_DrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pSkillTxt, int32_t nDisplayLevel, int32_t nSkillIconState, GLOBALPALLETE nGlobalPaletteShift) {
     D2SkillDescTxt* pSkillDesc = D2Common::Skills::GetSkillDescriptionInline(eSkill);
     if (!pSkillDesc) {
       return;
@@ -1943,7 +1943,8 @@ void __stdcall SKILLTREE_DrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pSkillTxt
       }
 
       int32_t nColor = 0;
-      int32_t nLevelBonus = D2Common::Skills::GetSkillBonus(UNIT::Player::GetPlayerUnit_UI(), eSkill);
+      pPlayer = UNIT::Player::GetPlayerUnit_UI();
+      int32_t nLevelBonus = D2Common::Skills::GetSkillBonus(pPlayer, eSkill);
       if (nLevelBonus > 0) {
         nColor = 3;
       } else if (nLevelBonus < 0) {
