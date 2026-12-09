@@ -5903,6 +5903,19 @@ void __fastcall MISSILE_CltDoFn19_FrozenOrb(D2UnitStrc * pUnit) {
     return;
 }
 
+// The target offset turned by 45 degrees and halved, in place, as the frozen orb nova expands it.
+// codegen-chosen: forced-inline rotation through pointers, with an assumption that the negation
+// cannot overflow
+static D2_FORCEINLINE void MISSILE_RotateOffsetHalf(int * pnX, int * pnY) {
+    const int nOldX = *pnX;
+    const int nNegY = -*pnY;
+#if defined(_MSC_VER)
+    __assume(nNegY != INT_MIN);
+#endif
+    *pnX = (nNegY + nOldX) / 2;
+    *pnY = (nOldX + *pnY) / 2;
+}
+
 // Client-side per-frame tick for a curving/spiraling missile (e.g. Guided Arrow style). Every CltParam2 frames while remaining frames < CltParam1, recomputes the midpoint between the missile's stored target deltas and the unit's current position, updates SP1 to the new waypoint, recalculates the path, and stores the updated direction offsets. Falls through to CltDoFunc_001 for normal movement; removes the missile client-side if the txt record is invalid.
 // 1.14d mac: 0010a529
 void __fastcall MISSILE_CltDoFn20_FrozenOrbNova(D2UnitStrc * pUnit) {
@@ -5919,10 +5932,9 @@ void __fastcall MISSILE_CltDoFn20_FrozenOrbNova(D2UnitStrc * pUnit) {
     int nSpawnInterval = pMissileTxt->CltParam2 < 1 ? 1 : pMissileTxt->CltParam2;
     int nFrame = D2Common::Units::Missile::GetRemainingFrames(pUnit);
     if (nFrame < pMissileTxt->CltParam1 && !(nFrame % nSpawnInterval)) {
-      int nTargetX = D2Common::Units::Missile::GetTargetX(pUnit);
-      int nTargetY = D2Common::Units::Missile::GetTargetY(pUnit);
-      int nOffsetX = (nTargetX - nTargetY) / 2;
-      int nOffsetY = (nTargetX + nTargetY) / 2;
+      int nOffsetX = D2Common::Units::Missile::GetTargetX(pUnit);
+      int nOffsetY = D2Common::Units::Missile::GetTargetY(pUnit);
+      MISSILE_RotateOffsetHalf(&nOffsetX, &nOffsetY);
       D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nOffsetX, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nOffsetY);
       D2Common::PATH::DynamicPath::PATH_CalculatePath(pUnit->pPath.pDynamicPath, pUnit, 0);
       D2Common::Units::Missile::SetTargetX(pUnit, nOffsetX);
