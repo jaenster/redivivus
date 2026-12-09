@@ -300,21 +300,21 @@ static void __stdcall CODEC_CalculateFrameBounds(uint32_t * pFrameData, D2CodecF
     pOutBounds->nHeight = nMaxY - nMinY;
 }
 
-static inline void CODEC_BuildInversePalette(uint8_t * pInversePalette, const uint8_t * pUsedFlags, uint8_t * pPaletteData) {
+static inline void CODEC_BuildInversePalette(D2CodecPaletteMapStrc * pInversePalette, const uint8_t * pUsedFlags, D2CodecPaletteMapStrc * pPaletteData) {
     int i;
     int nMappedCount;
     for (i = 0, nMappedCount = 0; i < 0x100; ++i) {
       if (pUsedFlags[i]) {
-        pPaletteData[i] = (uint8_t)nMappedCount;
-        pInversePalette[nMappedCount] = (uint8_t)i;
+        pPaletteData->aMap[i] = (uint8_t)nMappedCount;
+        pInversePalette->aMap[nMappedCount] = (uint8_t)i;
         ++nMappedCount;
       }
     }
-    *(int*)(pPaletteData + 0x100) = 0x100;
-    *(int*)(pInversePalette + 0x100) = nMappedCount;
+    pPaletteData->nCount = 0x100;
+    pInversePalette->nCount = nMappedCount;
 }
 
-void __fastcall CODEC_BuildInversePaletteFromBitmask(uint8_t * pInversePalette, uint32_t * pUsedColourBits, uint8_t * pPaletteData) {
+static void __fastcall CODEC_BuildInversePaletteFromBitmask(D2CodecPaletteMapStrc * pPaletteData, uint32_t * pUsedColourBits, D2CodecPaletteMapStrc * pInversePalette) {
     uint8_t aUsedFlags[256];
     for (int i = 0; i < 0x100; ++i) {
       aUsedFlags[i] = (pUsedColourBits[i >> 5] & Fog::BitBuffer::gadwBitMasks[i & 0x1f]) != 0;
@@ -720,12 +720,6 @@ int __fastcall CODEC_LoadPaletteFromFile(char * szText, D2CelFileCacheEntryStrc 
     return 1;
 }
 
-// A palette map as CODEC_BuildInversePalette fills it: 256 entries, then the count of entries used.
-struct D2CodecPaletteMapStrc {
-    uint8_t aMap[0x100];
-    int nCount;
-};
-
 // The direction loop reads its fixed-width header fields through this copy of CODEC_ReadBits: VC8 expands it
 // there (no zero-count test) and calls the out-of-line reader for the table-driven frame fields.
 static D2_FORCEINLINE uint32_t CODEC_ReadBitsInline(D2CodecBitStateStrc * pBitState, int nNumBits) {
@@ -880,8 +874,8 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
         for (int j = 0; j < 8; ++j) {
           aUsedColourBits[j] = CODEC_ReadBitsInline(&sBitState, 32);
         }
-        uint8_t aPaletteData[260];
-        CODEC_BuildInversePaletteFromBitmask(sInversePalette.aMap, aUsedColourBits, aPaletteData);
+        D2CodecPaletteMapStrc sPaletteData;
+        CODEC_BuildInversePaletteFromBitmask(&sPaletteData, aUsedColourBits, &sInversePalette);
       }
 
       sEqualCellBits = sBitState;
@@ -968,7 +962,7 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
 
 static void * keep_0060b480 = (0 ? (CODEC_BeginFrameIterator(*(D2CodecFrameBoundsStrc * *)0, *(D2CodecFrameIterStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0060b280 = (0 ? (CODEC_ReadBitsWithTransparency(*(uint32_t *)0, *(D2CodecBitStateStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_0060b5f0 = (0 ? (CODEC_BuildInversePalette(*(uint8_t * *)0, *(const uint8_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
+static void * keep_0060b5f0 = (0 ? (CODEC_BuildInversePalette(*(D2CodecPaletteMapStrc * *)0, *(const uint8_t * *)0, *(D2CodecPaletteMapStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0060b780 = (0 ? (CODEC_GetRunBits(*(uint8_t * *)0), (void *)0) : (void *)0);
 
 static void * keep_0060bd90 = (0 ? (CODEC_RemapBytes(*(D2CodecRemapBufferStrc * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
