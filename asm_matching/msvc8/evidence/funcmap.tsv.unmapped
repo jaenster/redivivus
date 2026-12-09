@@ -37,6 +37,7 @@ Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_ReadBitsInline	48 insns
 Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_ReadSignedBits	10 insns
 Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_AlignBitStateToByte	11 insns
 Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_SkipBits	16 insns
+Source/D2CMP/Src/SpriteCache	D2CMP::SRC::SpriteCache::SPRITECACHE_ShouldLoadConverted	32 insns
 Source/D2CMP/Src/Tilecmp	D2PaletteEntryStrc::operator?B	2 insns
 Source/D2CMP/Src/Tilecmp	D2CMP::SRC::Tilecmp::TILECMP_FixupMinimalPointers_HaltTail	12 insns
 Source/D2CMP/Src/Tilecmp	d2_load24	8 insns
@@ -651,6 +652,7 @@ Source/D2Game/Ai/AiGeneral	D2Game::Ai::AiGeneral::GetAiGeneralFromUnitInline	11 
 Source/D2Game/Ai/AiGeneral	D2Game::Ai::AiGeneral::GetAiGeneralInline	9 insns
 Source/D2Game/Ai/AiGeneral	D2Game::Ai::AiGeneral::GetOwnerUnitInline	21 insns
 Source/D2Game/Ai/AiGeneral	D2Game::Ai::AiGeneral::GetMonsterDataInline	8 insns
+Source/D2Game/Ai/AiGeneral	D2Game::Ai::AiGeneral::GetAiGeneralFromMonsterInline	11 insns
 Source/D2Game/Ai/AiGeneral	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
 Source/D2Game/Ai/AiGeneral	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$1	3 insns
 Source/D2Game/Ai/AiGeneral	_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ	7 insns
@@ -686,6 +688,7 @@ Source/D2Game/Game/Event/Dispatch/Monster	D2Common::DATATBLS::MonsterTbls::TXT_M
 Source/D2Game/Game/Event/Dispatch/Monster	D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline	7 insns
 Source/D2Game/Game/Event/Dispatch/Monster	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Game/Event/Dispatch/Monster	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline	11 insns
+Source/D2Game/Game/Event/Dispatch/Monster	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetUnitBaseIdInline	23 insns
 Source/D2Game/Game/Event/Dispatch/Monster	D2Game::GAME::Event::Dispatch::Monster::MONSTER_GetClassBaseIdInline	11 insns
 Source/D2Game/Game/Event/Dispatch/Monster	D2Game::GAME::Event::Dispatch::Monster::FlagBit_D2UnitStrc_eUnitFlags_6	7 insns
 Source/D2Game/Game/Event/Dispatch/Monster	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
@@ -716,6 +719,7 @@ Source/D2Game/Game/SCmd	_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@
 Source/D2Game/Game/Server	D2_StormNextLink	12 insns
 Source/D2Game/Game/Server	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Game/Server	D2Common::Units::GetGUIDInline	6 insns
+Source/D2Game/Game/Server	D2Game::GAME::Server::UnlockInline	18 insns
 Source/D2Game/Game/Server	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Game/Server	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
 Source/D2Game/Game/Server	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$1	3 insns
@@ -742,6 +746,7 @@ Source/D2Game/Items/ItemMode	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Game/Items/ItemMode	D2Common::Units::GetAnimModeInline	5 insns
 Source/D2Game/Items/ItemMode	D2Game::ITEMS::ItemMode::FlagBit_D2UnitStrc_eUnitFlags_4	7 insns
 Source/D2Game/Items/ItemMode	D2Game::ITEMS::ItemMode::FlagBit_D2UnitStrc_eUnitFlags_12	7 insns
+Source/D2Game/Items/ItemMode	D2Game::ITEMS::ItemMode::ITEMMODE_GetInventoryInline	5 insns
 Source/D2Game/Items/ItemMode	D2Game::ITEMS::ItemMode::FlagBit_D2UnitStrc_eUnitFlags_9	7 insns
 Source/D2Game/Items/ItemMode	D2Game::ITEMS::ItemMode::ITEMMODE_GetAlternateBodyLocItemInline	14 insns
 Source/D2Game/Items/ItemMode	D2Game::ITEMS::ItemMode::ITEMMODE_ItemToInventoryInline	188 insns
@@ -833,7 +838,6 @@ Source/D2Game/Monster/Ai/AiTailB	D2Common::Units::GetYPosFromDynamicPathUnitInli
 Source/D2Game/Monster/Ai/AiTailB	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Monster/Ai/AiTailB	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Game/Monster/Ai/AiTailB	D2Common::Skills::TXT_Skills_GetLineInline	10 insns
-Source/D2Game/Monster/Ai/AiTailB	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Monster/Ai/AiTailB	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
 Source/D2Game/Monster/Ai/AiTailB	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$1	3 insns
 Source/D2Game/Monster/Ai/AiTailB	_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ	7 insns
@@ -1061,6 +1065,7 @@ Source/D2Game/Player/PlayerMsg	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Player/PlayerMsg	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Game/Player/PlayerMsg	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Game/Player/PlayerMsg	D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLineInline	10 insns
+Source/D2Game/Player/PlayerMsg	D2Game::PLAYER::PlayerMsg::GetHPRegenPerFrameInline	9 insns
 Source/D2Game/Player/PlayerMsg	D2Game::PLAYER::PlayerMsg::GetActMismatchInline	25 insns
 Source/D2Game/Player/PlayerMsg	D2Game::PLAYER::PlayerMsg::CastSkillOnLocation_Extern	13 insns
 Source/D2Game/Player/PlayerMsg	D2Game::PLAYER::PlayerMsg::IsBodyLocValidInline	6 insns
@@ -1352,6 +1357,8 @@ Source/D2Game/Skills/SkillAss	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Skills/SkillAss	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Game/Skills/SkillAss	D2Common::Skills::TXT_Skills_GetLineInline	10 insns
 Source/D2Game/Skills/SkillAss	D2Common::DATATBLS::DataTbls::D2ApplyPercentInline	50 insns
+Source/D2Game/Skills/SkillAss	D2Game::SKILLS::SkillAss::GetXPosFromDynamicPathUnitOneExit	18 insns
+Source/D2Game/Skills/SkillAss	D2Game::SKILLS::SkillAss::GetYPosFromDynamicPathUnitOneExit	18 insns
 Source/D2Game/Skills/SkillAss	D2Game::SKILLS::SkillAss::GetSkillParam4Inline	13 insns
 Source/D2Game/Skills/SkillAss	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Skills/SkillAss	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
@@ -1667,6 +1674,7 @@ Source/Fog/Src/QServer/QServer98	_Wrappers::accept	5 insns
 Source/Fog/Src/QServer/QServer98	_Wrappers::bind	5 insns
 Source/Fog/Src/QServer/QServer98	_Wrappers::listen	4 insns
 Source/Fog/Src/QServer/QServer98	_Wrappers::WSASetLastError	3 insns
+Source/Fog/Src/QServer/QServer98	Fog::Src::QServer::QServer98::?1??SocketThreadMain::<unnamed-tag>::<unnamed-tag>	2 insns
 Source/Fog/Src/QServer/QServerNT	_Wrappers::bind	5 insns
 Source/Fog/Src/QServer/QServerNT	_Wrappers::listen	4 insns
 Source/Game/Main	Game::Main::INI_ToLowerInline	13 insns
@@ -1683,6 +1691,7 @@ Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_Count	3 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_IsUsed	9 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_Get	9 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_Assign	13 insns
+Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_AssignView	13 insns
 Source/Storm/Source/SBig	BigStack::~BigStack	6 insns
 Source/Storm/Source/SBig	_allmul	20 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_Reserve	25 insns

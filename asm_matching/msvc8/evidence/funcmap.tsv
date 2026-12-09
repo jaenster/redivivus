@@ -1156,7 +1156,7 @@ start	end	name	tu	symbol	method	detail
 00425150	0042530b	Storm::Source::SBig::BigBuffer_PowMod	Source/Storm/Source/SBig	?BigBuffer_PowMod@SBig@Source@Storm@@YGXPAUBigBuffer@@000PAUBigStack@@@Z	sourcemap	sourcemap SBig.cpp.map
 00425310	0042532b	Storm::Source::SBig::SBigInvMod	Source/Storm/Source/SBig	?SBigInvMod@SBig@Source@Storm@@YGXPAUBigData@@00@Z	sourcemap	sourcemap SBig.cpp.map
 00425330	0042534f	Storm::Source::SBig::SBigPowMod	Source/Storm/Source/SBig	?SBigPowMod@SBig@Source@Storm@@YGXPAUBigData@@000@Z	sourcemap	sourcemap SBig.cpp.map
-00425350	004255b8	Storm::Source::SBig::BigBuffer_IsPrime	Source/Storm/Source/SBig	?BigBuffer_IsPrime@SBig@Source@Storm@@YGHPAUBigBuffer@@PAUBigStack@@@Z	sourcemap	sourcemap SBig.cpp.map
+00425350	004255b8	Storm::Source::SBig::BigBuffer_IsPrime	Source/Storm/Source/SBig	?BigBuffer_IsPrime@SBig@Source@Storm@@YGHPAUBigStack@@PAUBigBuffer@@@Z	sourcemap	sourcemap SBig.cpp.map
 004255c0	004255d5	Storm::Source::SBig::SBigIsPrime	Source/Storm/Source/SBig	?SBigIsPrime@SBig@Source@Storm@@YGHPAUBigData@@@Z	sourcemap	sourcemap SBig.cpp.map
 004255e0	004256fd	Storm::Source::SBig::BigBuffer_FindPrime	Source/Storm/Source/SBig	?BigBuffer_FindPrime@SBig@Source@Storm@@YGXHPAUBigBuffer@@0PAUBigStack@@0@Z	sourcemap	sourcemap SBig.cpp.map
 00425700	0042571f	Storm::Source::SBig::SBigFindPrime	Source/Storm/Source/SBig	?SBigFindPrime@SBig@Source@Storm@@YGXPAUBigData@@H00@Z	sourcemap	sourcemap SBig.cpp.map
@@ -5861,6 +5861,7 @@ start	end	name	tu	symbol	method	detail
 004f4d90	004f4ebc	D2Client::SKILLS::SkillsAma::Skills_CltDoFunc_Ama_PiercingShot	Source/D2Client/Skills/SkillsAma	?Skills_CltDoFunc_Ama_PiercingShot@SkillsAma@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z	sourcemap	sourcemap SkillsAma.cpp.map
 004f4ec0	004f4f39	D2Client::SKILLS::SKILLSCLT_ValidateSkillAndMissile	Source/D2Client/SKILLS	?SKILLSCLT_ValidateSkillAndMissile@SKILLS@D2Client@@YIIPAUD2UnitStrc@@HII@Z	sourcemap	sourcemap SKILLS.cpp.map
 004f4f40	004f4fe4	D2Client::SKILLS::SKILLSCLT_CalcChargeSkillDuration	Source/D2Client/SKILLS	?SKILLSCLT_CalcChargeSkillDuration@SKILLS@D2Client@@YIIPAUD2UnitStrc@@H@Z	sourcemap	sourcemap SKILLS.cpp.map
+004f4ff0	004f5017	D2gfx::D2GFX::D2GFX_SelectRendererInline	Source/D2gfx/Src/D2GFX	?D2GFX_SelectRendererInline@D2GFX@D2gfx@@YAHPBQAUD2RendererFunctionsStrc@@H@Z	refs	refs 14.8 (next 0.0)
 004f5020	004f5030	D2Win::Src::D2WinMain::D2WINMAIN_ClearCurrentRenderedFunctions	Source/D2Win/Src/D2WinMain	?D2WINMAIN_ClearCurrentRenderedFunctions@D2WinMain@Src@D2Win@@YGHXZ	sourcemap	sourcemap D2WinMain.cpp.map
 004f5030	004f5035	D2gfx::D2GFX::thunk_D2GFX_ResetViewport	Source/D2gfx/Src/D2GFX	?thunk_D2GFX_ResetViewport@D2GFX@D2gfx@@YAXXZ	sourcemap	sourcemap D2GFX.cpp.map
 004f5040	004f5045	D2gfx::D2GFX::Unreferenced_004f5040	Source/D2gfx/Src/D2GFX	?Unreferenced_004f5040@D2GFX@D2gfx@@YGHHHH@Z	sourcemap	sourcemap D2GFX.cpp.map
@@ -11379,7 +11380,7 @@ start	end	name	tu	symbol	method	detail
 005ffe30	005ffe88	D2CMP::SRC::SpriteCache::SPRITECACHE_Shutdown	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_Shutdown@SpriteCache@SRC@D2CMP@@YGXH@Z	sourcemap	sourcemap SpriteCache.cpp.map
 005ffe90	005fff9c	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadDCCAndCache	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_LoadDCCAndCache@SpriteCache@SRC@D2CMP@@YGIPAUD2CelFileCacheEntryStrc@@HHPADPAUD2GfxDataStrc@@@Z	sourcemap	sourcemap SpriteCache.cpp.map
 005fffa0	006000ab	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadCelAndCache	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_LoadCelAndCache@SpriteCache@SRC@D2CMP@@YGHPAUD2CelFileCacheEntryStrc@@HHPADPAUD2GfxDataStrc@@@Z	sourcemap	sourcemap SpriteCache.cpp.map
-006000b0	006001e9	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadSpriteWithConversion	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_LoadSpriteWithConversion@SpriteCache@SRC@D2CMP@@YGXPAUD2CelFileCacheEntryStrc@@PAUD2GfxDataStrc@@HIPADH2@Z	sourcemap	sourcemap SpriteCache.cpp.map
+006000b0	006001e9	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadSpriteWithConversion	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_LoadSpriteWithConversion@SpriteCache@SRC@D2CMP@@YGXHIPADHPAUD2GfxDataStrc@@PAUD2CelFileCacheEntryStrc@@0@Z	sourcemap	sourcemap SpriteCache.cpp.map
 006001f0	006004d8	D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_GetOrLoadSprite@SpriteCache@SRC@D2CMP@@YGHPAUD2GfxDataStrc@@HH@Z	sourcemap	sourcemap SpriteCache.cpp.map
 006004e0	006006a4	D2CMP::SRC::SpriteCache::SPRITECACHE_PrecacheSpriteSync	Source/D2CMP/Src/SpriteCache	?SPRITECACHE_PrecacheSpriteSync@SpriteCache@SRC@D2CMP@@YGHPAUD2GfxDataStrc@@@Z	sourcemap	sourcemap SpriteCache.cpp.map
 006006b0	00600709	D2CMP::SRC::TileProjects::Free	Source/D2CMP/Src/TileProjects	?Free@TileProjects@SRC@D2CMP@@YGXXZ	sourcemap	sourcemap TileProjects.cpp.map
@@ -11421,7 +11422,7 @@ start	end	name	tu	symbol	method	detail
 006019b0	006019e1	D2CMP::SRC::CelCmp::CELCMP_GetDC6DirectionCount	Source/D2CMP/Src/CelCmp	?CELCMP_GetDC6DirectionCount@CelCmp@SRC@D2CMP@@YGHPAH@Z	sourcemap	sourcemap CelCmp.cpp.map
 006019f0	00601a21	D2CMP::SRC::CelCmp::IMAGE_GetFramesCount	Source/D2CMP/Src/CelCmp	?IMAGE_GetFramesCount@CelCmp@SRC@D2CMP@@YGHPAUDC6@@@Z	sourcemap	sourcemap CelCmp.cpp.map
 00601a30	00601a3f	D2CMP::SRC::CelCmp::CELCMP_SetPixelDataFreeCallback	Source/D2CMP/Src/CelCmp	?CELCMP_SetPixelDataFreeCallback@CelCmp@SRC@D2CMP@@YGXP6IXPAH@Z@Z	sourcemap	sourcemap CelCmp.cpp.map
-00601a40	00601a46	D2CMP::SRC::CelCmp::CELCMP_GetPixelDataFreeCallback	Source/D2CMP/Src/CelCmp	?CELCMP_GetPixelDataFreeCallback@CelCmp@SRC@D2CMP@@YGP6IXPAH@ZXZ	sourcemap	sourcemap CelCmp.cpp.map
+00601a40	00601a46	D2CMP::SRC::CelCmp::CELCMP_GetPixelDataFreeCallback	Source/D2CMP/Src/CelCmp	?CELCMP_GetPixelDataFreeCallback@CelCmp@SRC@D2CMP@@YIP6IXPAH@ZPAX@Z	sourcemap	sourcemap CelCmp.cpp.map
 00601a50	00601b07	D2CMP::SRC::CelCmp::DeleteCellFile	Source/D2CMP/Src/CelCmp	?DeleteCellFile@CelCmp@SRC@D2CMP@@YGHPAUDC6@@@Z	sourcemap	sourcemap CelCmp.cpp.map
 00601b10	00601b40	D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockPixelData	Source/D2CMP/Src/CelCmp	?CELCMP_GetDC6BlockPixelData@CelCmp@SRC@D2CMP@@YGPAEPAUDC6Block@@@Z	sourcemap	sourcemap CelCmp.cpp.map
 00601b40	00601b41	D2CMP::SRC::CelCmp::Unreferenced_00601b40	Source/D2CMP/Src/CelCmp	?Unreferenced_00601b40@CelCmp@SRC@D2CMP@@YAXXZ	sourcemap	sourcemap CelCmp.cpp.map
@@ -11735,8 +11736,8 @@ start	end	name	tu	symbol	method	detail
 0060b480	0060b4a5	D2CMP::SRC::Codec::CODEC_BeginFrameIterator	Source/D2CMP/Src/Codec	?CODEC_BeginFrameIterator@Codec@SRC@D2CMP@@YAHPAUD2CodecFrameBoundsStrc@@PAUD2CodecFrameIterStrc@@@Z	sourcemap	sourcemap Codec.cpp.map
 0060b4b0	0060b527	D2CMP::SRC::Codec::CODEC_InitializeFrameIterator	Source/D2CMP/Src/Codec	?CODEC_InitializeFrameIterator@Codec@SRC@D2CMP@@YAXPAUD2CodecFrameBoundsStrc@@@Z	sourcemap	sourcemap Codec.cpp.map
 0060b530	0060b5e6	D2CMP::SRC::Codec::CODEC_CalculateFrameBounds	Source/D2CMP/Src/Codec	?CODEC_CalculateFrameBounds@Codec@SRC@D2CMP@@YGXPAIPAUD2CodecFrameComponentStrc@@PAUD2CodecFrameBoundsStrc@@H@Z	sourcemap	sourcemap Codec.cpp.map
-0060b5f0	0060b631	D2CMP::SRC::Codec::CODEC_BuildInversePalette	Source/D2CMP/Src/Codec	?CODEC_BuildInversePalette@Codec@SRC@D2CMP@@YAXPAEPBE0@Z	sourcemap	sourcemap Codec.cpp.map
-0060b640	0060b77e	D2CMP::SRC::Codec::CODEC_BuildInversePaletteFromBitmask	Source/D2CMP/Src/Codec	?CODEC_BuildInversePaletteFromBitmask@Codec@SRC@D2CMP@@YIXPAEPAI0@Z	sourcemap	sourcemap Codec.cpp.map
+0060b5f0	0060b631	D2CMP::SRC::Codec::CODEC_BuildInversePalette	Source/D2CMP/Src/Codec	?CODEC_BuildInversePalette@Codec@SRC@D2CMP@@YAXPAUD2CodecPaletteMapStrc@123@PBE0@Z	sourcemap	sourcemap Codec.cpp.map
+0060b640	0060b77e	D2CMP::SRC::Codec::CODEC_BuildInversePaletteFromBitmask	Source/D2CMP/Src/Codec	?CODEC_BuildInversePaletteFromBitmask@Codec@SRC@D2CMP@@YIXPAUD2CodecPaletteMapStrc@123@PAI0@Z	sourcemap	sourcemap Codec.cpp.map
 0060b780	0060b7a5	D2CMP::SRC::Codec::CODEC_GetRunBits	Source/D2CMP/Src/Codec	?CODEC_GetRunBits@Codec@SRC@D2CMP@@YAHPAE@Z	sourcemap	sourcemap Codec.cpp.map
 0060b7b0	0060b993	D2CMP::SRC::Codec::CODEC_DecodeFramePixels	Source/D2CMP/Src/Codec	?CODEC_DecodeFramePixels@Codec@SRC@D2CMP@@YGXPAUD2CodecPixelBufferEntryStrc@@PAUD2CodecBitStateStrc@@10PAPAE@Z	sourcemap	sourcemap Codec.cpp.map
 0060b9a0	0060bd87	D2CMP::SRC::Codec::CODEC_DecompressFrameData	Source/D2CMP/Src/Codec	?CODEC_DecompressFrameData@Codec@SRC@D2CMP@@YGXPAUD2CodecFrameBoundsStrc@@PAUD2CodecPixelBufferEntryStrc@@PAUD2CodecBitStateStrc@@2222PAPAEPAH@Z	sourcemap	sourcemap Codec.cpp.map
