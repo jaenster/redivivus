@@ -1264,7 +1264,6 @@ void __fastcall RENDERER_D3D_CopySurfacePixels(struct IDirectDrawSurface7 * pDes
 void __fastcall RENDERER_DIRECT3D_ErrorLog(char * szText, DWORD dwHResult);
 HRESULT __stdcall RENDERER_D3D_EnumDisplayModeCallback(int * pDisplayModeDesc, struct D2D3DDeviceSlotStrc * pModeList);
 BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char * lpDriverName, void * lpContext);
-int __stdcall BootDirect3d(HINSTANCE hInstance);
 int Unreferenced_006b5520();
 void __fastcall EndCutScene(HWND hWnd, int nResolutionMode, int nWindowState);
 void __fastcall PlayCutScene(char * szFile, int nResolutionMode, void * fpFrame);
