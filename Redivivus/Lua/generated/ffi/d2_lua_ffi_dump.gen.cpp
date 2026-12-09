@@ -403,6 +403,7 @@
 #include "Source/D2Game/Game/Event.h"
 #include "Source/D2Game/Game/Event/Dispatch/Monster.h"
 #include "Source/D2Game/Game/Event/Dispatch/Monster.inline.h"
+#include "Source/D2Game/Game/GameType.h"
 #include "Source/D2Game/Game/Level.h"
 #include "Source/D2Game/Game/SCmd.h"
 #include "Source/D2Game/Game/Server.h"
@@ -555,6 +556,7 @@
 #endif
 #include "Source/D2Headers/D2Arch.h"
 #include "Source/D2Headers/D2MinMax.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Headers/d2_enums.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Hell/D2Hell.h"
