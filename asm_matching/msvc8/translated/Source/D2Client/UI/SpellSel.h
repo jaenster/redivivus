@@ -99,7 +99,6 @@ int Unreferenced_004ab7b0();
 void __stdcall INPUT_SkillTreeLeftClick(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall ClickOnScreenSkillWindow(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall SKILLTREE_FreeResources();
-void __stdcall SKILLTREE_DrawSkillNode(eD2Skills eSkill, struct D2SkillsTxt * pSkillTxt, int32_t nDisplayLevel, int32_t nSkillIconState, GLOBALPALLETE nGlobalPaletteShift);
 void __stdcall DRAW_UI_SkillSkillsWithAvailableSkills();
 void __stdcall SKILLTREE_DrawAllSkillNodes();
 void __stdcall DRAW_UI_SkillWindow();

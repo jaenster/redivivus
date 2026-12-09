@@ -496,14 +496,16 @@ static BOOL __stdcall PATH_ComputeDirectMovementVector(int * pVelOut, D2DynamicP
 // Traces a straight-line path from the dynamic path's current position by (nStartX, nStartY) fixed-point steps, checking collision at each cell transition via PATH_CheckCollisionOnStep. On collision writes the last valid cell centre into pFinalCoords and step count into pNumStepsTraced and returns 1; if the endpoint is reached without collision returns 0 with the full target coords. Optionally records each crossed cell in pDynamicPath->SaveCoords (flag 0x20000).
 // Stack-slot reuse: the nStartY slot holds the packed next cell (nextCellY << 16 | nextCellX) passed to PATH_CheckCollisionOnStep.
 static BOOL __stdcall PATH_TraceCollisionPath(D2CoordStrc tDelta, POINT * pFinalCoords, uint32_t * pNumStepsTraced, D2DynamicPathStrc * pDynamicPath) {
+    uint32_t nCurPosX = 0;
+    uint32_t nCurPosY = 0;
     pDynamicPath->nSaveCoordsSize = 0;
     D2CoordStrc tStep;
     tStep.nX = tDelta.nX;
     tStep.nY = tDelta.nY;
     Drlg::Path::DRLGPATH_NormalizeFixedPointPair(&tStep.nX, &tStep.nY);
 
-    uint32_t nCurPosX = pDynamicPath->Coords.tFixed.x;
-    uint32_t nCurPosY = pDynamicPath->Coords.tFixed.y;
+    nCurPosX = pDynamicPath->Coords.tFixed.x;
+    nCurPosY = pDynamicPath->Coords.tFixed.y;
     D2PathPointStrc tCurCell;
     tCurCell.nX = (uint16_t)(nCurPosX >> 0x10);
     tCurCell.nY = (uint16_t)(nCurPosY >> 0x10);

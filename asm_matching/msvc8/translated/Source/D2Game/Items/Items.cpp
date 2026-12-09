@@ -10,6 +10,16 @@
 
 namespace D2Game { namespace ITEMS { namespace Items {
 
+// Clears a 0x7a00-byte region at offset 0x1920 of an object whose type is unknown.
+struct D2Unref0059f820Strc {
+    uint8_t aUnknown[0x1920];
+    uint8_t aCleared[0x7a00];
+};
+
+void __fastcall Unreferenced_0059f820(D2Unref0059f820Strc * pObject) {
+    memset(pObject->aCleared, 0, sizeof(pObject->aCleared));
+}
+
 void __fastcall MISSILES_RemoveAll(::SGAMEDATA * pGame) {
     D2UnitStrc** ppUnitSlot = pGame->pUnitList[4];
     for (int nRemainingSlots = 0; nRemainingSlots < 0x80; nRemainingSlots++) {

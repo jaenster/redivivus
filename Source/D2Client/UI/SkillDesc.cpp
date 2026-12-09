@@ -3265,7 +3265,7 @@ static int SKILLDESC_DescLine2D_SkillPassive(int32_t nSkillLevel, int32_t nSkill
     return 1;
 }
 
-BOOL __stdcall SKILLDESC_DescLine22_SkillSynergies(D2UnitStrc * pUnit, uint16_t * wszText, eD2Skills eSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel) {
+static BOOL __stdcall SKILLDESC_DescLine22_SkillSynergies(D2UnitStrc * pUnit, uint16_t * wszText, eD2Skills eSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel) {
     int nMonStatsId = pSkillsTxt->summon;
     D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {

@@ -4,39 +4,39 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8710 = &QUESTFX_KillMonstersAroundBoss; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8711 = &QUESTFX_BloodRavenDeath; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8712 = &AI_Mephisto_SpawnDeathMissile; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8713 = &QUESTFX_AndarielDeath; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8714 = &QUESTFX_RadamentDeath; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8715 = &AI_Boss_LaunchOrbAtObject; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8716 = &QUESTFX_IzualDeath; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8717 = &QUESTFX_ShenkDeath; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8718 = &MONSTERAI_Noop; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8719 = &AI_UberTristram_CheckDeathAndDropLoot; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8713 = &QUESTFX_KillMonstersAroundBoss; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8714 = &QUESTFX_BloodRavenDeath; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8715 = &AI_Mephisto_SpawnDeathMissile; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8716 = &QUESTFX_AndarielDeath; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8717 = &QUESTFX_RadamentDeath; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8718 = &AI_Boss_LaunchOrbAtObject; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8719 = &QUESTFX_IzualDeath; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8720 = &QUESTFX_ShenkDeath; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8721 = &MONSTERAI_Noop; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8722 = &AI_UberTristram_CheckDeathAndDropLoot; }
 
-D2LUA_OV_CHECK("D2Game.Monster.AI.QUESTFX_KillMonstersAroundBoss", ::D2Game::Monster::AI::d2lua_ov_8710, "vpwnnnn");
-D2LUA_OV_CHECK("D2Game.Monster.AI.QUESTFX_BloodRavenDeath", ::D2Game::Monster::AI::d2lua_ov_8711, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Mephisto_SpawnDeathMissile", ::D2Game::Monster::AI::d2lua_ov_8712, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.AI.QUESTFX_AndarielDeath", ::D2Game::Monster::AI::d2lua_ov_8713, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.AI.QUESTFX_RadamentDeath", ::D2Game::Monster::AI::d2lua_ov_8714, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Boss_LaunchOrbAtObject", ::D2Game::Monster::AI::d2lua_ov_8715, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.AI.QUESTFX_IzualDeath", ::D2Game::Monster::AI::d2lua_ov_8716, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.AI.QUESTFX_ShenkDeath", ::D2Game::Monster::AI::d2lua_ov_8717, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.AI.MONSTERAI_Noop", ::D2Game::Monster::AI::d2lua_ov_8718, "v");
-D2LUA_OV_CHECK("D2Game.Monster.AI.AI_UberTristram_CheckDeathAndDropLoot", ::D2Game::Monster::AI::d2lua_ov_8719, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.AI.QUESTFX_KillMonstersAroundBoss", ::D2Game::Monster::AI::d2lua_ov_8713, "vpwnnnn");
+D2LUA_OV_CHECK("D2Game.Monster.AI.QUESTFX_BloodRavenDeath", ::D2Game::Monster::AI::d2lua_ov_8714, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Mephisto_SpawnDeathMissile", ::D2Game::Monster::AI::d2lua_ov_8715, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.AI.QUESTFX_AndarielDeath", ::D2Game::Monster::AI::d2lua_ov_8716, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.AI.QUESTFX_RadamentDeath", ::D2Game::Monster::AI::d2lua_ov_8717, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Boss_LaunchOrbAtObject", ::D2Game::Monster::AI::d2lua_ov_8718, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.AI.QUESTFX_IzualDeath", ::D2Game::Monster::AI::d2lua_ov_8719, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.AI.QUESTFX_ShenkDeath", ::D2Game::Monster::AI::d2lua_ov_8720, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.AI.MONSTERAI_Noop", ::D2Game::Monster::AI::d2lua_ov_8721, "v");
+D2LUA_OV_CHECK("D2Game.Monster.AI.AI_UberTristram_CheckDeathAndDropLoot", ::D2Game::Monster::AI::d2lua_ov_8722, "vpw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8710, "D2Game.Monster.AI.QUESTFX_KillMonstersAroundBoss", ::D2Game::Monster::AI::d2lua_ov_8710, 2, "vpwnnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8711, "D2Game.Monster.AI.QUESTFX_BloodRavenDeath", ::D2Game::Monster::AI::d2lua_ov_8711, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8712, "D2Game.Monster.AI.AI_Mephisto_SpawnDeathMissile", ::D2Game::Monster::AI::d2lua_ov_8712, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8713, "D2Game.Monster.AI.QUESTFX_AndarielDeath", ::D2Game::Monster::AI::d2lua_ov_8713, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8714, "D2Game.Monster.AI.QUESTFX_RadamentDeath", ::D2Game::Monster::AI::d2lua_ov_8714, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8715, "D2Game.Monster.AI.AI_Boss_LaunchOrbAtObject", ::D2Game::Monster::AI::d2lua_ov_8715, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8716, "D2Game.Monster.AI.QUESTFX_IzualDeath", ::D2Game::Monster::AI::d2lua_ov_8716, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8717, "D2Game.Monster.AI.QUESTFX_ShenkDeath", ::D2Game::Monster::AI::d2lua_ov_8717, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8718, "D2Game.Monster.AI.MONSTERAI_Noop", ::D2Game::Monster::AI::d2lua_ov_8718, 2, "v", ""),
-    D2LUA_OV(8719, "D2Game.Monster.AI.AI_UberTristram_CheckDeathAndDropLoot", ::D2Game::Monster::AI::d2lua_ov_8719, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8713, "D2Game.Monster.AI.QUESTFX_KillMonstersAroundBoss", ::D2Game::Monster::AI::d2lua_ov_8713, 2, "vpwnnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8714, "D2Game.Monster.AI.QUESTFX_BloodRavenDeath", ::D2Game::Monster::AI::d2lua_ov_8714, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8715, "D2Game.Monster.AI.AI_Mephisto_SpawnDeathMissile", ::D2Game::Monster::AI::d2lua_ov_8715, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8716, "D2Game.Monster.AI.QUESTFX_AndarielDeath", ::D2Game::Monster::AI::d2lua_ov_8716, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8717, "D2Game.Monster.AI.QUESTFX_RadamentDeath", ::D2Game::Monster::AI::d2lua_ov_8717, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8718, "D2Game.Monster.AI.AI_Boss_LaunchOrbAtObject", ::D2Game::Monster::AI::d2lua_ov_8718, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8719, "D2Game.Monster.AI.QUESTFX_IzualDeath", ::D2Game::Monster::AI::d2lua_ov_8719, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8720, "D2Game.Monster.AI.QUESTFX_ShenkDeath", ::D2Game::Monster::AI::d2lua_ov_8720, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8721, "D2Game.Monster.AI.MONSTERAI_Noop", ::D2Game::Monster::AI::d2lua_ov_8721, 2, "v", ""),
+    D2LUA_OV(8722, "D2Game.Monster.AI.AI_UberTristram_CheckDeathAndDropLoot", ::D2Game::Monster::AI::d2lua_ov_8722, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Monster_Ai_QuestsFX = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

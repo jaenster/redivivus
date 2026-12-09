@@ -161,7 +161,7 @@ static void MINIPANEL_CalculateButtonPositions(int32_t bIsExpansion) {
 }
 
 // 1.14d mac: 000db05c
-void __stdcall MINIPANEL_DrawAllButtons(int32_t bVisible) {
+static void __stdcall MINIPANEL_DrawAllButtons(int32_t bVisible) {
     int nButtonCount = 8;
     if (!bVisible) {
       return;

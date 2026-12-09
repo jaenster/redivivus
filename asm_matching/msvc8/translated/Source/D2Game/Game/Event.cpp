@@ -667,13 +667,7 @@ static void __stdcall SetEventInternal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     }
 
     *ppDispatchBucket = pNewTimer;
-    int nTypeIndex = Dispatch::aTimerIndexUnitTypeLookupTable[pNewTimer->eUnitType];
-    D2TimerQueueStrc* pTimerQueue = pGame->pTimerQueue;
-    if (pNewTimer->nFrame == -1) {
-      ppDispatchBucket = pTimerQueue->pTimerListByType + nTypeIndex;
-    } else {
-      ppDispatchBucket = pTimerQueue->pActiveTimersByType[nTypeIndex] + pNewTimer->nFrame % 64;
-    }
+    ppDispatchBucket = EVENT_GetTimerListBucket(pNewTimer->eUnitType, pNewTimer->nFrame, pGame);
     if (*ppDispatchBucket) {
       return;
     }

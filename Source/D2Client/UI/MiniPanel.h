@@ -25,7 +25,6 @@ namespace D2Client::UI::MiniPanel {
 void __stdcall SetGlobalAlwaysRun();
 void __stdcall UpdateGlobalAlwaysRun();
 void __stdcall MINIPANEL_DrawButton(int32_t nFrameNumber, int32_t nPositionX, int32_t nPositionY);
-void __stdcall MINIPANEL_DrawAllButtons(int32_t bVisible);
 BOOL __stdcall IsLeftScreenOpen();
 BOOL __stdcall IsRightScreenOpen();
 int __fastcall Unreferenced_0047ec20(int param_1);

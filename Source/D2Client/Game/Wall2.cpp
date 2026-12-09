@@ -631,7 +631,7 @@ void __fastcall FreeWall2(D2GameViewStrc * pGameView) {
 }
 
 // Checks whether iso cell (nX,nY) falls inside the game view's current wall draw grid. nX arrives in EAX: the first instruction is SUB EAX,[EDX+0xea68].
-static D2_INLINE BOOL WALL2_IsInDrawGrid(int nX, int nY, D2Wall2DrawListStrc * pDrawList) {
+static D2_INLINE BOOL WALL2_IsInDrawGrid(D2Wall2DrawListStrc * pDrawList, int nX, int nY) {
     nX = nX - pDrawList->nWall2GridOriginX;
     int nRelY = nY - pDrawList->nWall2GridOriginY;
     if (nX < 0) {
@@ -644,12 +644,16 @@ static D2_INLINE BOOL WALL2_IsInDrawGrid(int nX, int nY, D2Wall2DrawListStrc * p
       return 0;
     }
 
-    return (uint32_t)(nRelY < pDrawList->nWall2GridDim);
+    if (!(nRelY < pDrawList->nWall2GridDim)) {
+      return 0;
+    }
+
+    return 1;
 }
 
 // Extern entry for hand-written callers: WALL2_IsInDrawGrid itself keeps its unit's linkage.
 BOOL WALL2_IsInDrawGrid_Extern(int nX, int nY, D2Wall2DrawListStrc * pDrawList) {
-    return ::D2Client::GAME::Wall2::WALL2_IsInDrawGrid(nX, nY, pDrawList);
+    return ::D2Client::GAME::Wall2::WALL2_IsInDrawGrid(pDrawList, nX, nY);
 }
 
 // Inserts a unit draw entry into the "draw below wall" linked list of a draw-list buffer. Allocates the next entry slot (capped at 3000), stores unit type 0, records the unit pointer, and resolves the unit's world X/Y position (in sub-tile units *8) from its dynamic path or static coordinates. Appends the entry to the tail of pWall2Cell->pUnitBelowList (+0x18). Does not touch the pass mask.
@@ -972,7 +976,7 @@ static void __stdcall WALL2_AddShadowPassTile(D2Wall2CellStrc * pWall2Cell, D2Ro
 
 // Inserts a unit draw entry (type 0) into the cell's shadow-pass list. Mirrors WALL2_InsertUnitDrawBelow but appends to pWall2Cell->pShadowPassList (+0x10) and sets pass-mask bit 3 (pDrawList->dwWall2PassMask). Resolves unit world position from its dynamic path (or its static path for object, item and tile units - types 2, 4, 5) and appends to the list tail.
 // 1.14d mac: 0007ecc3
-static void __stdcall WALL2_InsertUnitDraw(D2Wall2CellStrc * pWall2Cell, D2UnitStrc * pUnit, D2Wall2DrawListStrc * pDrawList) {
+static void __stdcall WALL2_InsertUnitDraw(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, D2UnitStrc * pUnit) {
     int nUnitPos;
     D2Wall2DrawEntryStrc* pDVar2;
     uint32_t nEntryIdx = pDrawList->nWall2EntryCount;
@@ -1018,7 +1022,7 @@ static void __stdcall WALL2_InsertUnitDraw(D2Wall2CellStrc * pWall2Cell, D2UnitS
 }
 
 // Inserts a unit shadow draw entry (type 2) into the draw list. Structurally identical to WALL2_InsertUnitDraw but marks the entry with kind=2 (shadow). Sets pass-mask bit 3 (pDrawList->dwWall2PassMask), resolves unit world X/Y from its path, and appends to pWall2Cell->pShadowPassList (+0x10).
-static void __stdcall WALL2_InsertUnitShadowDraw(D2Wall2CellStrc * pWall2Cell, D2UnitStrc * pUnit, D2Wall2DrawListStrc * pDrawList) {
+static void __stdcall WALL2_InsertUnitShadowDraw(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, D2UnitStrc * pUnit) {
     D2Wall2DrawEntryStrc* pDVar2;
     int nUnitPos;
     uint32_t nEntryIdx = pDrawList->nWall2EntryCount;
@@ -1124,7 +1128,7 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
       if (nScreenY - nHeight < pDrawContext->rcCull.top) {
         continue;
       }
-      if (!WALL2_IsInDrawGrid(nIsoX, nIsoY, pWall2)) {
+      if (!WALL2_IsInDrawGrid(pWall2, nIsoX, nIsoY)) {
         continue;
       }
       nIsoX -= pWall2->nWall2GridOriginX;
@@ -1171,7 +1175,7 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
       if (pTile->nScreenY - nHeight < pDrawContext->rcCull.top) {
         continue;
       }
-      if (!WALL2_IsInDrawGrid(nIsoX, nIsoY, pWall2)) {
+      if (!WALL2_IsInDrawGrid(pWall2, nIsoX, nIsoY)) {
         continue;
       }
       nIsoX -= pWall2->nWall2GridOriginX;
@@ -1187,7 +1191,7 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
       int nIsoX = D2Common::Units::GetScreenX(pUnit);
       int nIsoY = D2Common::Units::GetScreenY(pUnit);
       D2Common::Drlg::Transform::DRLG_OrthToIsoCoordsDiv160(nIsoX, nIsoY, &nIsoX, &nIsoY);
-      if (!WALL2_IsInDrawGrid(nIsoX, nIsoY, pWall2)) {
+      if (!WALL2_IsInDrawGrid(pWall2, nIsoX, nIsoY)) {
         continue;
       }
       nIsoX -= pWall2->nWall2GridOriginX;
@@ -1202,13 +1206,13 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
       }
       D2Wall2CellStrc* pCell = &pWall2->pWall2[nIsoX + pWall2->nWall2GridDim * nIsoY];
       if (UNIT::CUnit::IsAlive(pUnit)) {
-        WALL2_InsertUnitDraw(pCell, pUnit, pWall2);
+        WALL2_InsertUnitDraw(pWall2, pCell, pUnit);
       } else if (FlagBit_D2UnitStrc_eUnitFlags_20(pUnit)) {
-        WALL2_InsertUnitDraw(pCell, pUnit, pWall2);
+        WALL2_InsertUnitDraw(pWall2, pCell, pUnit);
       } else {
         WALL2_InsertUnitDrawBelow(pWall2, pUnit, pCell);
         if (FlagBit_D2UnitStrc_eUnitFlagsEx_7(pUnit)) {
-          WALL2_InsertUnitShadowDraw(pCell, pUnit, pWall2);
+          WALL2_InsertUnitShadowDraw(pWall2, pCell, pUnit);
         }
       }
     }

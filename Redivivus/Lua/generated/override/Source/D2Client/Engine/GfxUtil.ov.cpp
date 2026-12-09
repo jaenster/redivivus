@@ -4,135 +4,135 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1201 = &GFXUTIL_PadTokenString; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1202 = &GFXUTIL_GetCompositePaletteIndex; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1203 = &InitializeModeTokens; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1204 = &GFXUTIL_SetMissileCelFile; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1205 = &AllocGfxUtil; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1206 = &GFXUTIL_FindGfxNodeByTypeAndId; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1207 = &GFXUTIL_FreeGfxNodeList; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1208 = &GFXUTIL_GetUnitToken; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1209 = &GFXUTIL_NormalizeItemMode; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1210 = &GFXUTIL_GetArmorAppearanceFromTorso; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1211 = &GFXUTIL_IsDC6BlockOnScreen; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1212 = &GFXUTIL_SetItemGfxFile; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1213 = &GFXUTIL_SetOverlayGfxFile; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1214 = &GFXUTIL_GetOverlayNumDirections; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1215 = &GFXUTIL_GetBodyLocWeaponToken; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1216 = &GFXUTIL_UnitHasAnimMode; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1217 = &GFXUTIL_GetNumDirectionsForUnit; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1218 = &GFXUTIL_Identity; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1219 = &GFXUTIL_GetCofFrameCount; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1220 = &GFXUTIL_GetCofAnimSpeed; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1221 = &GFXUTIL_GetCofDirection; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1222 = &GFXUTIL_GetCofLayerData; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1223 = &GFXUTIL_GetCofDrawOrder; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1224 = &GFXUTIL_IsValidUnitType; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1225 = &GFXUTIL_GetGfxInfoComponent; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1226 = &GFXUTIL_SetGfxInfoComponent; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1227 = &GFXUTIL_UpdateDirectionForMode; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1228 = &GFXUTIL_ConvertDirectionBits; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1229 = &GFXUTIL_CalcDirectionAndFrame; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1230 = &GFXUTIL_GetEtherealTransparency; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1231 = &GFXUTIL_GetItemColorForBodyLoc; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1232 = &GFXUTIL_GetUnitCofDirectionOnScreen; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1233 = &GFXUTIL_BuildCofParams; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1234 = &DC6_AssignParams; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1235 = &GFXUTIL_BuildMonsterCofParams; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1236 = &GFXUTIL_InitAndBuildMonsterCofParams; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1237 = &GFXUTIL_CalcMaxSpriteHeight; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1238 = &GFXUTIL_GetOverlayFrameDelay; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1239 = &GFXUTIL_GetOverlayDimensions; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1240 = &GFXUTIL_IsUnitSpriteOnScreen; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1241 = &GFXUTIL_Identity_Unref_005641e0; }
-namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1242 = &GFXUTIL_Identity_Unref_006c40c0; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1202 = &GFXUTIL_PadTokenString; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1203 = &GFXUTIL_GetCompositePaletteIndex; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1204 = &InitializeModeTokens; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1205 = &GFXUTIL_SetMissileCelFile; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1206 = &AllocGfxUtil; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1207 = &GFXUTIL_FindGfxNodeByTypeAndId; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1208 = &GFXUTIL_FreeGfxNodeList; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1209 = &GFXUTIL_GetUnitToken; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1210 = &GFXUTIL_NormalizeItemMode; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1211 = &GFXUTIL_GetArmorAppearanceFromTorso; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1212 = &GFXUTIL_IsDC6BlockOnScreen; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1213 = &GFXUTIL_SetItemGfxFile; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1214 = &GFXUTIL_SetOverlayGfxFile; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1215 = &GFXUTIL_GetOverlayNumDirections; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1216 = &GFXUTIL_GetBodyLocWeaponToken; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1217 = &GFXUTIL_UnitHasAnimMode; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1218 = &GFXUTIL_GetNumDirectionsForUnit; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1219 = &GFXUTIL_Identity; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1220 = &GFXUTIL_GetCofFrameCount; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1221 = &GFXUTIL_GetCofAnimSpeed; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1222 = &GFXUTIL_GetCofDirection; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1223 = &GFXUTIL_GetCofLayerData; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1224 = &GFXUTIL_GetCofDrawOrder; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1225 = &GFXUTIL_IsValidUnitType; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1226 = &GFXUTIL_GetGfxInfoComponent; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1227 = &GFXUTIL_SetGfxInfoComponent; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1228 = &GFXUTIL_UpdateDirectionForMode; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1229 = &GFXUTIL_ConvertDirectionBits; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1230 = &GFXUTIL_CalcDirectionAndFrame; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1231 = &GFXUTIL_GetEtherealTransparency; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1232 = &GFXUTIL_GetItemColorForBodyLoc; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1233 = &GFXUTIL_GetUnitCofDirectionOnScreen; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1234 = &GFXUTIL_BuildCofParams; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1235 = &DC6_AssignParams; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1236 = &GFXUTIL_BuildMonsterCofParams; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1237 = &GFXUTIL_InitAndBuildMonsterCofParams; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1238 = &GFXUTIL_CalcMaxSpriteHeight; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1239 = &GFXUTIL_GetOverlayFrameDelay; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1240 = &GFXUTIL_GetOverlayDimensions; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1241 = &GFXUTIL_IsUnitSpriteOnScreen; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1242 = &GFXUTIL_Identity_Unref_005641e0; }
+namespace D2Client::Engine::GfxUtil { constexpr auto d2lua_ov_1243 = &GFXUTIL_Identity_Unref_006c40c0; }
 
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_PadTokenString", ::D2Client::Engine::GfxUtil::d2lua_ov_1201, "vpp");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetCompositePaletteIndex", ::D2Client::Engine::GfxUtil::d2lua_ov_1202, "nwn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.InitializeModeTokens", ::D2Client::Engine::GfxUtil::d2lua_ov_1203, "v");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_SetMissileCelFile", ::D2Client::Engine::GfxUtil::d2lua_ov_1204, "vpw");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.AllocGfxUtil", ::D2Client::Engine::GfxUtil::d2lua_ov_1205, "vpnnnpp");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_FindGfxNodeByTypeAndId", ::D2Client::Engine::GfxUtil::d2lua_ov_1206, "ppnn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_FreeGfxNodeList", ::D2Client::Engine::GfxUtil::d2lua_ov_1207, "vpp");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetUnitToken", ::D2Client::Engine::GfxUtil::d2lua_ov_1208, "nwnn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_NormalizeItemMode", ::D2Client::Engine::GfxUtil::d2lua_ov_1209, "vwp");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetArmorAppearanceFromTorso", ::D2Client::Engine::GfxUtil::d2lua_ov_1210, "vwpnp");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_IsDC6BlockOnScreen", ::D2Client::Engine::GfxUtil::d2lua_ov_1211, "npnnn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_SetItemGfxFile", ::D2Client::Engine::GfxUtil::d2lua_ov_1212, "vpw");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_SetOverlayGfxFile", ::D2Client::Engine::GfxUtil::d2lua_ov_1213, "vp");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetOverlayNumDirections", ::D2Client::Engine::GfxUtil::d2lua_ov_1214, "nn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetBodyLocWeaponToken", ::D2Client::Engine::GfxUtil::d2lua_ov_1215, "nnw");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_UnitHasAnimMode", ::D2Client::Engine::GfxUtil::d2lua_ov_1216, "nwn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetNumDirectionsForUnit", ::D2Client::Engine::GfxUtil::d2lua_ov_1217, "nwnnn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_Identity", ::D2Client::Engine::GfxUtil::d2lua_ov_1218, "pp");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetCofFrameCount", ::D2Client::Engine::GfxUtil::d2lua_ov_1219, "npn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetCofAnimSpeed", ::D2Client::Engine::GfxUtil::d2lua_ov_1220, "npn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetCofDirection", ::D2Client::Engine::GfxUtil::d2lua_ov_1221, "npn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetCofLayerData", ::D2Client::Engine::GfxUtil::d2lua_ov_1222, "ppnn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetCofDrawOrder", ::D2Client::Engine::GfxUtil::d2lua_ov_1223, "npn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_IsValidUnitType", ::D2Client::Engine::GfxUtil::d2lua_ov_1224, "nw");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetGfxInfoComponent", ::D2Client::Engine::GfxUtil::d2lua_ov_1225, "nwn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_SetGfxInfoComponent", ::D2Client::Engine::GfxUtil::d2lua_ov_1226, "vwnn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_UpdateDirectionForMode", ::D2Client::Engine::GfxUtil::d2lua_ov_1227, "vnnwnn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_ConvertDirectionBits", ::D2Client::Engine::GfxUtil::d2lua_ov_1228, "vnnp");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_CalcDirectionAndFrame", ::D2Client::Engine::GfxUtil::d2lua_ov_1229, "vwnnnpppnn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetEtherealTransparency", ::D2Client::Engine::GfxUtil::d2lua_ov_1230, "nwnpn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetItemColorForBodyLoc", ::D2Client::Engine::GfxUtil::d2lua_ov_1231, "pwnp");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetUnitCofDirectionOnScreen", ::D2Client::Engine::GfxUtil::d2lua_ov_1232, "nwn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_BuildCofParams", ::D2Client::Engine::GfxUtil::d2lua_ov_1233, "nwpnp");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.DC6_AssignParams", ::D2Client::Engine::GfxUtil::d2lua_ov_1234, "npwpnnpnn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_BuildMonsterCofParams", ::D2Client::Engine::GfxUtil::d2lua_ov_1235, "npnpnppn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_InitAndBuildMonsterCofParams", ::D2Client::Engine::GfxUtil::d2lua_ov_1236, "npnnnnnpppn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_CalcMaxSpriteHeight", ::D2Client::Engine::GfxUtil::d2lua_ov_1237, "nwpppnn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetOverlayFrameDelay", ::D2Client::Engine::GfxUtil::d2lua_ov_1238, "nwp");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetOverlayDimensions", ::D2Client::Engine::GfxUtil::d2lua_ov_1239, "vwnnpp");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_IsUnitSpriteOnScreen", ::D2Client::Engine::GfxUtil::d2lua_ov_1240, "nwnn");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_Identity_Unref_005641e0", ::D2Client::Engine::GfxUtil::d2lua_ov_1241, "pp");
-D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_Identity_Unref_006c40c0", ::D2Client::Engine::GfxUtil::d2lua_ov_1242, "pp");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_PadTokenString", ::D2Client::Engine::GfxUtil::d2lua_ov_1202, "vpp");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetCompositePaletteIndex", ::D2Client::Engine::GfxUtil::d2lua_ov_1203, "nwn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.InitializeModeTokens", ::D2Client::Engine::GfxUtil::d2lua_ov_1204, "v");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_SetMissileCelFile", ::D2Client::Engine::GfxUtil::d2lua_ov_1205, "vpw");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.AllocGfxUtil", ::D2Client::Engine::GfxUtil::d2lua_ov_1206, "vpnnnpp");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_FindGfxNodeByTypeAndId", ::D2Client::Engine::GfxUtil::d2lua_ov_1207, "ppnn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_FreeGfxNodeList", ::D2Client::Engine::GfxUtil::d2lua_ov_1208, "vpp");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetUnitToken", ::D2Client::Engine::GfxUtil::d2lua_ov_1209, "nwnn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_NormalizeItemMode", ::D2Client::Engine::GfxUtil::d2lua_ov_1210, "vwp");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetArmorAppearanceFromTorso", ::D2Client::Engine::GfxUtil::d2lua_ov_1211, "vwpnp");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_IsDC6BlockOnScreen", ::D2Client::Engine::GfxUtil::d2lua_ov_1212, "npnnn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_SetItemGfxFile", ::D2Client::Engine::GfxUtil::d2lua_ov_1213, "vpw");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_SetOverlayGfxFile", ::D2Client::Engine::GfxUtil::d2lua_ov_1214, "vp");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetOverlayNumDirections", ::D2Client::Engine::GfxUtil::d2lua_ov_1215, "nn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetBodyLocWeaponToken", ::D2Client::Engine::GfxUtil::d2lua_ov_1216, "nnw");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_UnitHasAnimMode", ::D2Client::Engine::GfxUtil::d2lua_ov_1217, "nwn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetNumDirectionsForUnit", ::D2Client::Engine::GfxUtil::d2lua_ov_1218, "nwnnn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_Identity", ::D2Client::Engine::GfxUtil::d2lua_ov_1219, "pp");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetCofFrameCount", ::D2Client::Engine::GfxUtil::d2lua_ov_1220, "npn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetCofAnimSpeed", ::D2Client::Engine::GfxUtil::d2lua_ov_1221, "npn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetCofDirection", ::D2Client::Engine::GfxUtil::d2lua_ov_1222, "npn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetCofLayerData", ::D2Client::Engine::GfxUtil::d2lua_ov_1223, "ppnn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetCofDrawOrder", ::D2Client::Engine::GfxUtil::d2lua_ov_1224, "npn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_IsValidUnitType", ::D2Client::Engine::GfxUtil::d2lua_ov_1225, "nw");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetGfxInfoComponent", ::D2Client::Engine::GfxUtil::d2lua_ov_1226, "nwn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_SetGfxInfoComponent", ::D2Client::Engine::GfxUtil::d2lua_ov_1227, "vwnn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_UpdateDirectionForMode", ::D2Client::Engine::GfxUtil::d2lua_ov_1228, "vnnwnn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_ConvertDirectionBits", ::D2Client::Engine::GfxUtil::d2lua_ov_1229, "vnnp");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_CalcDirectionAndFrame", ::D2Client::Engine::GfxUtil::d2lua_ov_1230, "vwnnnpppnn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetEtherealTransparency", ::D2Client::Engine::GfxUtil::d2lua_ov_1231, "nwnpn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetItemColorForBodyLoc", ::D2Client::Engine::GfxUtil::d2lua_ov_1232, "pwnp");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetUnitCofDirectionOnScreen", ::D2Client::Engine::GfxUtil::d2lua_ov_1233, "nwn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_BuildCofParams", ::D2Client::Engine::GfxUtil::d2lua_ov_1234, "nwpnp");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.DC6_AssignParams", ::D2Client::Engine::GfxUtil::d2lua_ov_1235, "npwpnnpnn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_BuildMonsterCofParams", ::D2Client::Engine::GfxUtil::d2lua_ov_1236, "npnpnppn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_InitAndBuildMonsterCofParams", ::D2Client::Engine::GfxUtil::d2lua_ov_1237, "npnnnnnpppn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_CalcMaxSpriteHeight", ::D2Client::Engine::GfxUtil::d2lua_ov_1238, "nwpppnn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetOverlayFrameDelay", ::D2Client::Engine::GfxUtil::d2lua_ov_1239, "nwp");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_GetOverlayDimensions", ::D2Client::Engine::GfxUtil::d2lua_ov_1240, "vwnnpp");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_IsUnitSpriteOnScreen", ::D2Client::Engine::GfxUtil::d2lua_ov_1241, "nwnn");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_Identity_Unref_005641e0", ::D2Client::Engine::GfxUtil::d2lua_ov_1242, "pp");
+D2LUA_OV_CHECK("D2Client.Engine.GfxUtil.GFXUTIL_Identity_Unref_006c40c0", ::D2Client::Engine::GfxUtil::d2lua_ov_1243, "pp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1201, "D2Client.Engine.GfxUtil.GFXUTIL_PadTokenString", ::D2Client::Engine::GfxUtil::d2lua_ov_1201, 4, "vpp", "char|char"),
-    D2LUA_OV(1202, "D2Client.Engine.GfxUtil.GFXUTIL_GetCompositePaletteIndex", ::D2Client::Engine::GfxUtil::d2lua_ov_1202, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(1203, "D2Client.Engine.GfxUtil.InitializeModeTokens", ::D2Client::Engine::GfxUtil::d2lua_ov_1203, 4, "v", ""),
-    D2LUA_OV(1204, "D2Client.Engine.GfxUtil.GFXUTIL_SetMissileCelFile", ::D2Client::Engine::GfxUtil::d2lua_ov_1204, 4, "vpw", "D2GfxDataStrc|D2UnitStrc"),
-    D2LUA_OV(1205, "D2Client.Engine.GfxUtil.AllocGfxUtil", ::D2Client::Engine::GfxUtil::d2lua_ov_1205, 4, "vpnnnpp", "void|int|int"),
-    D2LUA_OV(1206, "D2Client.Engine.GfxUtil.GFXUTIL_FindGfxNodeByTypeAndId", ::D2Client::Engine::GfxUtil::d2lua_ov_1206, 4, "ppnn", "D2GfxUtilNodeStrc|D2GfxUtilNodeStrc"),
-    D2LUA_OV(1207, "D2Client.Engine.GfxUtil.GFXUTIL_FreeGfxNodeList", ::D2Client::Engine::GfxUtil::d2lua_ov_1207, 4, "vpp", "D2GfxUtilNodeStrc|int"),
-    D2LUA_OV(1208, "D2Client.Engine.GfxUtil.GFXUTIL_GetUnitToken", ::D2Client::Engine::GfxUtil::d2lua_ov_1208, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(1209, "D2Client.Engine.GfxUtil.GFXUTIL_NormalizeItemMode", ::D2Client::Engine::GfxUtil::d2lua_ov_1209, 4, "vwp", "D2UnitStrc|uint32_t"),
-    D2LUA_OV(1210, "D2Client.Engine.GfxUtil.GFXUTIL_GetArmorAppearanceFromTorso", ::D2Client::Engine::GfxUtil::d2lua_ov_1210, 4, "vwpnp", "D2UnitStrc|D2InventoryStrc|uint8_t"),
-    D2LUA_OV(1211, "D2Client.Engine.GfxUtil.GFXUTIL_IsDC6BlockOnScreen", ::D2Client::Engine::GfxUtil::d2lua_ov_1211, 4, "npnnn", "DC6Block"),
-    D2LUA_OV(1212, "D2Client.Engine.GfxUtil.GFXUTIL_SetItemGfxFile", ::D2Client::Engine::GfxUtil::d2lua_ov_1212, 4, "vpw", "D2GfxDataStrc|D2UnitStrc"),
-    D2LUA_OV(1213, "D2Client.Engine.GfxUtil.GFXUTIL_SetOverlayGfxFile", ::D2Client::Engine::GfxUtil::d2lua_ov_1213, 4, "vp", "D2GfxDataStrc"),
-    D2LUA_OV(1214, "D2Client.Engine.GfxUtil.GFXUTIL_GetOverlayNumDirections", ::D2Client::Engine::GfxUtil::d2lua_ov_1214, 4, "nn", ""),
-    D2LUA_OV(1215, "D2Client.Engine.GfxUtil.GFXUTIL_GetBodyLocWeaponToken", ::D2Client::Engine::GfxUtil::d2lua_ov_1215, 4, "nnw", "D2UnitStrc"),
-    D2LUA_OV(1216, "D2Client.Engine.GfxUtil.GFXUTIL_UnitHasAnimMode", ::D2Client::Engine::GfxUtil::d2lua_ov_1216, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(1217, "D2Client.Engine.GfxUtil.GFXUTIL_GetNumDirectionsForUnit", ::D2Client::Engine::GfxUtil::d2lua_ov_1217, 4, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(1218, "D2Client.Engine.GfxUtil.GFXUTIL_Identity", ::D2Client::Engine::GfxUtil::d2lua_ov_1218, 4, "pp", "void|void"),
-    D2LUA_OV(1219, "D2Client.Engine.GfxUtil.GFXUTIL_GetCofFrameCount", ::D2Client::Engine::GfxUtil::d2lua_ov_1219, 4, "npn", "uint8_t"),
-    D2LUA_OV(1220, "D2Client.Engine.GfxUtil.GFXUTIL_GetCofAnimSpeed", ::D2Client::Engine::GfxUtil::d2lua_ov_1220, 4, "npn", "uint8_t"),
-    D2LUA_OV(1221, "D2Client.Engine.GfxUtil.GFXUTIL_GetCofDirection", ::D2Client::Engine::GfxUtil::d2lua_ov_1221, 4, "npn", "uint8_t"),
-    D2LUA_OV(1222, "D2Client.Engine.GfxUtil.GFXUTIL_GetCofLayerData", ::D2Client::Engine::GfxUtil::d2lua_ov_1222, 4, "ppnn", "uint8_t|uint8_t"),
-    D2LUA_OV(1223, "D2Client.Engine.GfxUtil.GFXUTIL_GetCofDrawOrder", ::D2Client::Engine::GfxUtil::d2lua_ov_1223, 4, "npn", "uint8_t"),
-    D2LUA_OV(1224, "D2Client.Engine.GfxUtil.GFXUTIL_IsValidUnitType", ::D2Client::Engine::GfxUtil::d2lua_ov_1224, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1225, "D2Client.Engine.GfxUtil.GFXUTIL_GetGfxInfoComponent", ::D2Client::Engine::GfxUtil::d2lua_ov_1225, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(1226, "D2Client.Engine.GfxUtil.GFXUTIL_SetGfxInfoComponent", ::D2Client::Engine::GfxUtil::d2lua_ov_1226, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(1227, "D2Client.Engine.GfxUtil.GFXUTIL_UpdateDirectionForMode", ::D2Client::Engine::GfxUtil::d2lua_ov_1227, 4, "vnnwnn", "D2UnitStrc"),
-    D2LUA_OV(1228, "D2Client.Engine.GfxUtil.GFXUTIL_ConvertDirectionBits", ::D2Client::Engine::GfxUtil::d2lua_ov_1228, 4, "vnnp", "uint32_t"),
-    D2LUA_OV(1229, "D2Client.Engine.GfxUtil.GFXUTIL_CalcDirectionAndFrame", ::D2Client::Engine::GfxUtil::d2lua_ov_1229, 4, "vwnnnpppnn", "D2UnitStrc|uint32_t|uint32_t|int"),
-    D2LUA_OV(1230, "D2Client.Engine.GfxUtil.GFXUTIL_GetEtherealTransparency", ::D2Client::Engine::GfxUtil::d2lua_ov_1230, 4, "nwnpn", "D2UnitStrc|uint32_t"),
-    D2LUA_OV(1231, "D2Client.Engine.GfxUtil.GFXUTIL_GetItemColorForBodyLoc", ::D2Client::Engine::GfxUtil::d2lua_ov_1231, 4, "pwnp", "uint8_t|D2UnitStrc|uint8_t"),
-    D2LUA_OV(1232, "D2Client.Engine.GfxUtil.GFXUTIL_GetUnitCofDirectionOnScreen", ::D2Client::Engine::GfxUtil::d2lua_ov_1232, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(1233, "D2Client.Engine.GfxUtil.GFXUTIL_BuildCofParams", ::D2Client::Engine::GfxUtil::d2lua_ov_1233, 4, "nwpnp", "D2UnitStrc|D2GfxDataStrc|int"),
-    D2LUA_OV(1234, "D2Client.Engine.GfxUtil.DC6_AssignParams", ::D2Client::Engine::GfxUtil::d2lua_ov_1234, 4, "npwpnnpnn", "D2GfxDataStrc|D2UnitStrc|DC6|int"),
-    D2LUA_OV(1235, "D2Client.Engine.GfxUtil.GFXUTIL_BuildMonsterCofParams", ::D2Client::Engine::GfxUtil::d2lua_ov_1235, 4, "npnpnppn", "D2CofTextureCacheEntryStrc|D2GfxDataStrc|short|D2MonStatsTxt"),
-    D2LUA_OV(1236, "D2Client.Engine.GfxUtil.GFXUTIL_InitAndBuildMonsterCofParams", ::D2Client::Engine::GfxUtil::d2lua_ov_1236, 4, "npnnnnnpppn", "D2GfxDataStrc|D2CofTextureCacheEntryStrc|short|D2MonStatsTxt"),
-    D2LUA_OV(1237, "D2Client.Engine.GfxUtil.GFXUTIL_CalcMaxSpriteHeight", ::D2Client::Engine::GfxUtil::d2lua_ov_1237, 4, "nwpppnn", "D2UnitStrc|uint8_t|uint8_t|int"),
-    D2LUA_OV(1238, "D2Client.Engine.GfxUtil.GFXUTIL_GetOverlayFrameDelay", ::D2Client::Engine::GfxUtil::d2lua_ov_1238, 4, "nwp", "D2UnitStrc|D2GfxUnknown_0xa8"),
-    D2LUA_OV(1239, "D2Client.Engine.GfxUtil.GFXUTIL_GetOverlayDimensions", ::D2Client::Engine::GfxUtil::d2lua_ov_1239, 4, "vwnnpp", "D2UnitStrc|uint32_t|uint32_t"),
-    D2LUA_OV(1240, "D2Client.Engine.GfxUtil.GFXUTIL_IsUnitSpriteOnScreen", ::D2Client::Engine::GfxUtil::d2lua_ov_1240, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(1241, "D2Client.Engine.GfxUtil.GFXUTIL_Identity_Unref_005641e0", ::D2Client::Engine::GfxUtil::d2lua_ov_1241, 4, "pp", "void|void"),
-    D2LUA_OV(1242, "D2Client.Engine.GfxUtil.GFXUTIL_Identity_Unref_006c40c0", ::D2Client::Engine::GfxUtil::d2lua_ov_1242, 4, "pp", "void|void"),
+    D2LUA_OV(1202, "D2Client.Engine.GfxUtil.GFXUTIL_PadTokenString", ::D2Client::Engine::GfxUtil::d2lua_ov_1202, 4, "vpp", "char|char"),
+    D2LUA_OV(1203, "D2Client.Engine.GfxUtil.GFXUTIL_GetCompositePaletteIndex", ::D2Client::Engine::GfxUtil::d2lua_ov_1203, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(1204, "D2Client.Engine.GfxUtil.InitializeModeTokens", ::D2Client::Engine::GfxUtil::d2lua_ov_1204, 4, "v", ""),
+    D2LUA_OV(1205, "D2Client.Engine.GfxUtil.GFXUTIL_SetMissileCelFile", ::D2Client::Engine::GfxUtil::d2lua_ov_1205, 4, "vpw", "D2GfxDataStrc|D2UnitStrc"),
+    D2LUA_OV(1206, "D2Client.Engine.GfxUtil.AllocGfxUtil", ::D2Client::Engine::GfxUtil::d2lua_ov_1206, 4, "vpnnnpp", "void|int|int"),
+    D2LUA_OV(1207, "D2Client.Engine.GfxUtil.GFXUTIL_FindGfxNodeByTypeAndId", ::D2Client::Engine::GfxUtil::d2lua_ov_1207, 4, "ppnn", "D2GfxUtilNodeStrc|D2GfxUtilNodeStrc"),
+    D2LUA_OV(1208, "D2Client.Engine.GfxUtil.GFXUTIL_FreeGfxNodeList", ::D2Client::Engine::GfxUtil::d2lua_ov_1208, 4, "vpp", "D2GfxUtilNodeStrc|int"),
+    D2LUA_OV(1209, "D2Client.Engine.GfxUtil.GFXUTIL_GetUnitToken", ::D2Client::Engine::GfxUtil::d2lua_ov_1209, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(1210, "D2Client.Engine.GfxUtil.GFXUTIL_NormalizeItemMode", ::D2Client::Engine::GfxUtil::d2lua_ov_1210, 4, "vwp", "D2UnitStrc|uint32_t"),
+    D2LUA_OV(1211, "D2Client.Engine.GfxUtil.GFXUTIL_GetArmorAppearanceFromTorso", ::D2Client::Engine::GfxUtil::d2lua_ov_1211, 4, "vwpnp", "D2UnitStrc|D2InventoryStrc|uint8_t"),
+    D2LUA_OV(1212, "D2Client.Engine.GfxUtil.GFXUTIL_IsDC6BlockOnScreen", ::D2Client::Engine::GfxUtil::d2lua_ov_1212, 4, "npnnn", "DC6Block"),
+    D2LUA_OV(1213, "D2Client.Engine.GfxUtil.GFXUTIL_SetItemGfxFile", ::D2Client::Engine::GfxUtil::d2lua_ov_1213, 4, "vpw", "D2GfxDataStrc|D2UnitStrc"),
+    D2LUA_OV(1214, "D2Client.Engine.GfxUtil.GFXUTIL_SetOverlayGfxFile", ::D2Client::Engine::GfxUtil::d2lua_ov_1214, 4, "vp", "D2GfxDataStrc"),
+    D2LUA_OV(1215, "D2Client.Engine.GfxUtil.GFXUTIL_GetOverlayNumDirections", ::D2Client::Engine::GfxUtil::d2lua_ov_1215, 4, "nn", ""),
+    D2LUA_OV(1216, "D2Client.Engine.GfxUtil.GFXUTIL_GetBodyLocWeaponToken", ::D2Client::Engine::GfxUtil::d2lua_ov_1216, 4, "nnw", "D2UnitStrc"),
+    D2LUA_OV(1217, "D2Client.Engine.GfxUtil.GFXUTIL_UnitHasAnimMode", ::D2Client::Engine::GfxUtil::d2lua_ov_1217, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(1218, "D2Client.Engine.GfxUtil.GFXUTIL_GetNumDirectionsForUnit", ::D2Client::Engine::GfxUtil::d2lua_ov_1218, 4, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(1219, "D2Client.Engine.GfxUtil.GFXUTIL_Identity", ::D2Client::Engine::GfxUtil::d2lua_ov_1219, 4, "pp", "void|void"),
+    D2LUA_OV(1220, "D2Client.Engine.GfxUtil.GFXUTIL_GetCofFrameCount", ::D2Client::Engine::GfxUtil::d2lua_ov_1220, 4, "npn", "uint8_t"),
+    D2LUA_OV(1221, "D2Client.Engine.GfxUtil.GFXUTIL_GetCofAnimSpeed", ::D2Client::Engine::GfxUtil::d2lua_ov_1221, 4, "npn", "uint8_t"),
+    D2LUA_OV(1222, "D2Client.Engine.GfxUtil.GFXUTIL_GetCofDirection", ::D2Client::Engine::GfxUtil::d2lua_ov_1222, 4, "npn", "uint8_t"),
+    D2LUA_OV(1223, "D2Client.Engine.GfxUtil.GFXUTIL_GetCofLayerData", ::D2Client::Engine::GfxUtil::d2lua_ov_1223, 4, "ppnn", "uint8_t|uint8_t"),
+    D2LUA_OV(1224, "D2Client.Engine.GfxUtil.GFXUTIL_GetCofDrawOrder", ::D2Client::Engine::GfxUtil::d2lua_ov_1224, 4, "npn", "uint8_t"),
+    D2LUA_OV(1225, "D2Client.Engine.GfxUtil.GFXUTIL_IsValidUnitType", ::D2Client::Engine::GfxUtil::d2lua_ov_1225, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1226, "D2Client.Engine.GfxUtil.GFXUTIL_GetGfxInfoComponent", ::D2Client::Engine::GfxUtil::d2lua_ov_1226, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(1227, "D2Client.Engine.GfxUtil.GFXUTIL_SetGfxInfoComponent", ::D2Client::Engine::GfxUtil::d2lua_ov_1227, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(1228, "D2Client.Engine.GfxUtil.GFXUTIL_UpdateDirectionForMode", ::D2Client::Engine::GfxUtil::d2lua_ov_1228, 4, "vnnwnn", "D2UnitStrc"),
+    D2LUA_OV(1229, "D2Client.Engine.GfxUtil.GFXUTIL_ConvertDirectionBits", ::D2Client::Engine::GfxUtil::d2lua_ov_1229, 4, "vnnp", "uint32_t"),
+    D2LUA_OV(1230, "D2Client.Engine.GfxUtil.GFXUTIL_CalcDirectionAndFrame", ::D2Client::Engine::GfxUtil::d2lua_ov_1230, 4, "vwnnnpppnn", "D2UnitStrc|uint32_t|uint32_t|int"),
+    D2LUA_OV(1231, "D2Client.Engine.GfxUtil.GFXUTIL_GetEtherealTransparency", ::D2Client::Engine::GfxUtil::d2lua_ov_1231, 4, "nwnpn", "D2UnitStrc|uint32_t"),
+    D2LUA_OV(1232, "D2Client.Engine.GfxUtil.GFXUTIL_GetItemColorForBodyLoc", ::D2Client::Engine::GfxUtil::d2lua_ov_1232, 4, "pwnp", "uint8_t|D2UnitStrc|uint8_t"),
+    D2LUA_OV(1233, "D2Client.Engine.GfxUtil.GFXUTIL_GetUnitCofDirectionOnScreen", ::D2Client::Engine::GfxUtil::d2lua_ov_1233, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(1234, "D2Client.Engine.GfxUtil.GFXUTIL_BuildCofParams", ::D2Client::Engine::GfxUtil::d2lua_ov_1234, 4, "nwpnp", "D2UnitStrc|D2GfxDataStrc|int"),
+    D2LUA_OV(1235, "D2Client.Engine.GfxUtil.DC6_AssignParams", ::D2Client::Engine::GfxUtil::d2lua_ov_1235, 4, "npwpnnpnn", "D2GfxDataStrc|D2UnitStrc|DC6|int"),
+    D2LUA_OV(1236, "D2Client.Engine.GfxUtil.GFXUTIL_BuildMonsterCofParams", ::D2Client::Engine::GfxUtil::d2lua_ov_1236, 4, "npnpnppn", "D2CofTextureCacheEntryStrc|D2GfxDataStrc|short|D2MonStatsTxt"),
+    D2LUA_OV(1237, "D2Client.Engine.GfxUtil.GFXUTIL_InitAndBuildMonsterCofParams", ::D2Client::Engine::GfxUtil::d2lua_ov_1237, 4, "npnnnnnpppn", "D2GfxDataStrc|D2CofTextureCacheEntryStrc|short|D2MonStatsTxt"),
+    D2LUA_OV(1238, "D2Client.Engine.GfxUtil.GFXUTIL_CalcMaxSpriteHeight", ::D2Client::Engine::GfxUtil::d2lua_ov_1238, 4, "nwpppnn", "D2UnitStrc|uint8_t|uint8_t|int"),
+    D2LUA_OV(1239, "D2Client.Engine.GfxUtil.GFXUTIL_GetOverlayFrameDelay", ::D2Client::Engine::GfxUtil::d2lua_ov_1239, 4, "nwp", "D2UnitStrc|D2GfxUnknown_0xa8"),
+    D2LUA_OV(1240, "D2Client.Engine.GfxUtil.GFXUTIL_GetOverlayDimensions", ::D2Client::Engine::GfxUtil::d2lua_ov_1240, 4, "vwnnpp", "D2UnitStrc|uint32_t|uint32_t"),
+    D2LUA_OV(1241, "D2Client.Engine.GfxUtil.GFXUTIL_IsUnitSpriteOnScreen", ::D2Client::Engine::GfxUtil::d2lua_ov_1241, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(1242, "D2Client.Engine.GfxUtil.GFXUTIL_Identity_Unref_005641e0", ::D2Client::Engine::GfxUtil::d2lua_ov_1242, 4, "pp", "void|void"),
+    D2LUA_OV(1243, "D2Client.Engine.GfxUtil.GFXUTIL_Identity_Unref_006c40c0", ::D2Client::Engine::GfxUtil::d2lua_ov_1243, 4, "pp", "void|void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Engine_GfxUtil = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

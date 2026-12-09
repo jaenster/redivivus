@@ -1435,6 +1435,7 @@ export interface NS_D2Client_Engine_Gfx<T extends Tier> {
     readonly "GFX_PrecacheMonsterAllModes": EngineFunction<(this: void, nMonsterClassId: number, nFlags: number) => void>;
     readonly "GFX_PrecacheMonsterCofSprites": EngineFunction<(this: void, pMonStatsTxt: P<T, "D2MonStatsTxt"> | undefined, nModeId: number, bSync: number, pComponentTable: P<T, "D2MonCofComponentTableStrc"> | undefined) => void>;
     readonly "GFX_PrecacheMonsterModeSprites": EngineFunction<(this: void, nAsyncBlockId: number, pUnit: U<T> | undefined) => void>;
+    readonly "GFX_PrecachePlayerModeSprites": EngineFunction<(this: void, nAsyncBlockId: number, pUnit: U<T> | undefined) => void>;
     readonly "GFX_RemoveAllOverlays": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "GFX_RemoveOverlayById": EngineFunction<(this: void, pUnit: U<T> | undefined, nPreDraw: number, nOverlayId: number) => void>;
     readonly "GFX_RemoveOverlayFromUnit": EngineFunction<(this: void, pUnit: U<T> | undefined, pOverlay: P<T, "D2GfxUnknown_0xa8"> | undefined) => void>;
@@ -2194,10 +2195,10 @@ export interface NS_D2Client_GAME_Wall2<T extends Tier> {
     readonly "WALL2_CollectRoomTilesAndUnits": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, pDrawContext: P<T, "D2Wall2DrawContextStrc"> | undefined) => number>;
     readonly "WALL2_DrawDebugUnitDiamond": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "WALL2_InitUnitGfx": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
-    readonly "WALL2_InsertUnitDraw": EngineFunction<(this: void, pWall2Cell: P<T, "D2Wall2CellStrc"> | undefined, pUnit: U<T> | undefined, pDrawList: P<T, "D2Wall2DrawListStrc"> | undefined) => void>;
+    readonly "WALL2_InsertUnitDraw": EngineFunction<(this: void, pDrawList: P<T, "D2Wall2DrawListStrc"> | undefined, pWall2Cell: P<T, "D2Wall2CellStrc"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "WALL2_InsertUnitDrawBelow": EngineFunction<(this: void, pDrawList: P<T, "D2Wall2DrawListStrc"> | undefined, pUnit: U<T> | undefined, pWall2Cell: P<T, "D2Wall2CellStrc"> | undefined) => void>;
-    readonly "WALL2_InsertUnitShadowDraw": EngineFunction<(this: void, pWall2Cell: P<T, "D2Wall2CellStrc"> | undefined, pUnit: U<T> | undefined, pDrawList: P<T, "D2Wall2DrawListStrc"> | undefined) => void>;
-    readonly "WALL2_IsInDrawGrid": EngineFunction<(this: void, nX: number, nY: number, pDrawList: P<T, "D2Wall2DrawListStrc"> | undefined) => number>;
+    readonly "WALL2_InsertUnitShadowDraw": EngineFunction<(this: void, pDrawList: P<T, "D2Wall2DrawListStrc"> | undefined, pWall2Cell: P<T, "D2Wall2CellStrc"> | undefined, pUnit: U<T> | undefined) => void>;
+    readonly "WALL2_IsInDrawGrid": EngineFunction<(this: void, pDrawList: P<T, "D2Wall2DrawListStrc"> | undefined, nX: number, nY: number) => number>;
     readonly "WALL2_IsTileOccludingPlayer": EngineFunction<(this: void, pTileData: P<T, "D2DrlgTileDataStrc"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined) => number>;
     readonly "WALL2_OnAllocGameView_NoOp": EngineFunction<(this: void, pPalPointerTable: P<T, "uint8_t"> | undefined, pPalByteTable32x16: P<T, "uint8_t"> | undefined) => void>;
     readonly "WALL2_OnAllocGameView_NoOp_Unref_004ddde0": EngineFunction<(this: void) => void>;
@@ -3452,6 +3453,7 @@ export interface NS_D2Client_UI_ListBox_ListBoxWrapper<T extends Tier> {
     readonly "OnRightArrow": EngineFunction<(this: void, pThis: P<T, "ListBoxWrapper"> | undefined, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => number>;
     readonly "OnUpArrow": EngineFunction<(this: void, pThis: P<T, "ListBoxWrapper"> | undefined, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => number>;
     readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "ListBoxWrapper"> | undefined, nFlags: number) => P<T, "ListBoxWrapper"> | undefined>;
+    readonly "Unreferenced_004bee30": EngineFunction<(this: void, pObject: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
 }
 export interface NS_D2Client_UI_MiniPanel<T extends Tier> {
     readonly "DRAW_UI_MiniPanel": EngineFunction<(this: void) => void>;
@@ -4570,7 +4572,7 @@ export interface NS_D2Client_UNIT_Missile<T extends Tier> {
     readonly "MISSILE_CalculatePierceCount": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
     readonly "MISSILE_CanHitTarget": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit1: U<T> | undefined, pMissileTxt: P<T, "D2MissilesTxt"> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "MISSILE_CheckAndDecrementPierce": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
-    readonly "MISSILE_CheckLineOfSight": EngineFunction<(this: void, nDeltaX: number, pRoom: P<T, "D2RoomStrc"> | undefined, nMaxDistSq: number, nSourceX: number, nSourceY: number, nDeltaY: number) => number>;
+    readonly "MISSILE_CheckLineOfSight": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, nMaxDistSq: number, nSourceX: number, nSourceY: number, nDeltaX: number, nDeltaY: number) => number>;
     readonly "MISSILE_ClientFrameUpdate": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "MISSILE_ClientHitExplode": EngineFunction<(this: void, pUnit: U<T> | undefined, pTarget: U<T> | undefined, bForceExplode: number) => U<T> | undefined>;
     readonly "MISSILE_CltDoFn01_BasicMissile": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
@@ -8961,6 +8963,7 @@ export interface NS_D2Game_ITEMS_ItemMode<T extends Tier> {
 export interface NS_D2Game_ITEMS_Items<T extends Tier> {
     readonly "Drop": NS_D2Game_ITEMS_Items_Drop<T>;
     readonly "MISSILES_RemoveAll": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "Unreferenced_0059f820": EngineFunction<(this: void, pObject: P<T, "D2Unref0059f820Strc"> | undefined) => void>;
 }
 export interface NS_D2Game_ITEMS_Items_Drop<T extends Tier> {
     readonly "AlreadyHoldingItem": EngineFunction<(this: void, punit: U<T> | undefined, pItem: U<T> | undefined, pInventory: P<T, "D2InventoryStrc"> | undefined) => number>;
@@ -12478,6 +12481,7 @@ export interface NS_D2Game_UNIT_SUnitDmg<T extends Tier> {
     readonly "DAMAGE_ApplyManaToUnit": EngineFunction<(this: void, nManaAmount: number, pUnit: U<T> | undefined) => number>;
     readonly "DAMAGE_ApplyMonsterTypeBonusDamage": EngineFunction<(this: void, pUnit: U<T> | undefined, pDamage: P<T, "D2DamageStrc"> | undefined, pTarget: U<T> | undefined) => void>;
     readonly "DAMAGE_ApplyPoison": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, nPoisonRate: number, nPoisonFrames: number) => void>;
+    readonly "DAMAGE_ApplyResistPierce": EngineFunction<(this: void, pEntry: P<T, "D2ResistTableEntry"> | undefined, pCtx: P<T, "D2DamageContext"> | undefined, nResist: number) => number>;
     readonly "DAMAGE_ApplyStun": EngineFunction<(this: void, pUnit: U<T> | undefined, nStunFrames: number, pUnit2: U<T> | undefined) => void>;
     /** Cannot be overridden: it is inlined (always_inline) at its call sites, so an override would miss them. */
     readonly "DAMAGE_ApplyTargetArmorClassReduction": RefusedFunction;
@@ -12489,6 +12493,7 @@ export interface NS_D2Game_UNIT_SUnitDmg<T extends Tier> {
     readonly "DAMAGE_CalculateOffensiveDamage": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pTarget: U<T> | undefined, pDmgStrc: P<T, "D2DamageStrc"> | undefined, bResetWeaponStats: number, byScale: number) => void>;
     readonly "DAMAGE_CalculatePhysicalDamage": EngineFunction<(this: void, pUnit: U<T> | undefined, bUseWeaponStats: number, pWeapon: U<T> | undefined, nMinDmg: number, nMaxDmg: number, nBonusPercent: number, nFlatDamage: number, byScale: number) => number>;
     readonly "DAMAGE_CalculateResistance": EngineFunction<(this: void, pEntry: P<T, "D2ResistTableEntry"> | undefined, pCtx: P<T, "D2DamageContext"> | undefined) => number>;
+    readonly "DAMAGE_CanShatter_Unref_0057af00": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "DAMAGE_CheckBlockAndEvasion": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pDefUnit: U<T> | undefined, bIsMissile: number, bRollBlock: number) => number>;
     readonly "DAMAGE_CheckDefenseEvasion": EngineFunction<(this: void, bIsMissile: number, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "DAMAGE_CheckMonsterTypeVsMonsterType": EngineFunction<(this: void, nMonTypeA: number, nMonTypeB: number) => number>;

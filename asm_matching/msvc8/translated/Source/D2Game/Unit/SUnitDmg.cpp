@@ -313,6 +313,16 @@ static void __stdcall DAMAGE_ApplyBurning(D2UnitStrc * pUnit, D2UnitStrc * pUnit
     }
 }
 
+// Whether a cold hit may shatter pUnit: a monster whose MonStats2 deadCol flag is clear. Unreferenced in 1.14d;
+// DAMAGE_ApplyCold spells out the same check before setting STATE_shatter.
+static inline BOOL DAMAGE_CanShatter_Unref_0057af00(D2UnitStrc * pUnit) {
+    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+      return FALSE;
+    }
+
+    return !D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), deadCol);
+}
+
 // 1.14d mac: 0027b58c
 int32_t __fastcall DAMAGE_GetMonsterColdEffect(::SGAMEDATA * pGame, D2UnitStrc * pMonster) {
     if (pMonster && pMonster->eUnitType == UNIT_MONSTER) {
@@ -822,6 +832,25 @@ void __fastcall DAMAGE_CalculateOffensiveDamage(::SGAMEDATA * pGame, D2UnitStrc 
     PLAYER::Player::WEAPON_ApplyEquippedWeaponStats(pUnit, bResetWeaponStats);
 }
 
+// Takes the attacker's pierce stat for pEntry off nResist. No pierce applies when the entry has no pierce stat or
+// when a monster defender is immune (resist 100 or more).
+static inline int32_t DAMAGE_ApplyResistPierce(D2ResistTableEntry * pEntry, D2DamageContext * pCtx, int32_t nResist) {
+    if (pEntry->ePierceStat == ~UNITSTAT_strength) {
+      return nResist;
+    }
+
+    if (nResist >= 100 && pCtx->bDefenderIsMonster) {
+      return nResist;
+    }
+
+    int32_t nPierce = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pAttacker, pEntry->ePierceStat, 0);
+    if (!nPierce) {
+      return nResist;
+    }
+
+    return nResist - nPierce;
+}
+
 // Computes the effective resistance value for one damage type given a resist-table entry and a damage context. Reads the defender's raw resistance stat, subtracts pierce from the attacker if applicable, applies the difficulty resistance penalty for players (hardcoded -20/-50 for classic, or DifficultyLevels.txt ResistPenalty for LoD). Clamps the result to [-100, maxResist] where maxResist is 75 (or stat-extended up to 95) for players. Special case: physical resistance (damageresist) against a Sanctuary-wielding attacker vs. undead defender is forced to 0. Returns the final clamped resist value.
 static int32_t DAMAGE_CalculateResistance(D2ResistTableEntry * pEntry, D2DamageContext * pCtx) {
     int32_t nResist = 0;
@@ -829,12 +858,7 @@ static int32_t DAMAGE_CalculateResistance(D2ResistTableEntry * pEntry, D2DamageC
       nResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pDefender, pEntry->eResistStat, 0);
     }
 
-    if (pEntry->ePierceStat != ~UNITSTAT_strength && (nResist < 100 || !pCtx->bDefenderIsMonster)) {
-      int32_t nPierce = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pAttacker, pEntry->ePierceStat, 0);
-      if (nPierce) {
-        nResist -= nPierce;
-      }
-    }
+    nResist = DAMAGE_ApplyResistPierce(pEntry, pCtx, nResist);
 
     if (!pCtx->bDefenderIsMonster && pEntry->eResistStat != UNITSTAT_damageresist && pEntry->eResistStat != UNITSTAT_magicresist) {
       if (pCtx->pGame->bExpansion) {
@@ -3354,5 +3378,7 @@ static void * keep_0057a950 = (0 ? (DAMAGE_ApplyLifeDamage(*(D2UnitStrc * *)0, *
 static void * keep_0057b7a0 = (0 ? (DAMAGE_ApplyTargetArmorClassReduction(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0057cea0 = (0 ? (DAMAGE_SetDefaultHitClass(*(D2UnitStrc * *)0, *(D2DamageStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0057cec0 = (0 ? (DAMAGE_SetElementalHitClass(*(D2DamageStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0057af00 = (0 ? (DAMAGE_CanShatter_Unref_0057af00(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0057bdd0 = (0 ? (DAMAGE_ApplyResistPierce(*(D2ResistTableEntry * *)0, *(D2DamageContext * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::UNIT::SUnitDmg

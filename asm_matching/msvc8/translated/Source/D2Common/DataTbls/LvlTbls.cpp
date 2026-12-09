@@ -1684,6 +1684,7 @@ void __fastcall TXT_AllocTxt_automap(D2PoolManagerStrc * pMemory) {
     // Static local variables (originally global data)
     static int nTxtAutoMapSize; D2_STATIC_GUARD_BSS(nTxtAutoMapSize, "D2Common::DATATBLS::LvlTbls::TXT_AllocTxt_automap::nTxtAutoMapSize");
 
+    D2AutoMapLvlTbls* pAutoMapLvlTbls_lcl = nullptr;
     int nTxtAutomapSize;
     Seed::SEED_InitDefault(psDataTableSeed);
     Seed::InitSeed_Param_666(psDataTableSeed, 0);
@@ -1700,7 +1701,7 @@ void __fastcall TXT_AllocTxt_automap(D2PoolManagerStrc * pMemory) {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     D2AutomapTxt* pTxtAutomap = (D2AutomapTxt*)DataTbls::CompileTxt(pMemory, "automap", automap, &nTxtAutomapSize, 0x2c);
-    D2AutoMapLvlTbls* pAutoMapLvlTbls_lcl = (D2AutoMapLvlTbls*)D2_ALLOC_POOL_AT(nullptr, nTxtAutomapSize * sizeof(D2AutoMapLvlTbls), ".\\DATATBLS\\LvlTbls.cpp", 0x4f7);
+    pAutoMapLvlTbls_lcl = (D2AutoMapLvlTbls*)D2_ALLOC_POOL_AT(nullptr, nTxtAutomapSize * sizeof(D2AutoMapLvlTbls), ".\\DATATBLS\\LvlTbls.cpp", 0x4f7);
     memset(pAutoMapLvlTbls_lcl, 0, nTxtAutomapSize * sizeof(D2AutoMapLvlTbls));
     for (int nTxtRow = 0; nTxtRow < nTxtAutomapSize; nTxtRow++) {
       D2AutomapTxt* pTxtRow = &pTxtAutomap[nTxtRow];

@@ -2999,6 +2999,7 @@ void * __stdcall LoadTxt(D2PoolManagerStrc * pMemory, char * szTxtName, D2BinFie
 
 // 1.14d mac: 00040a7f
 void __fastcall D2COMP_AllocTxt_Items(D2PoolManagerStrc * pMemory) {
+    D2ItemsTxt* pWeapons = nullptr;
     // Static local variables (originally global data)
     static D2ItemsTxt * pD2CompItemsCopy; D2_STATIC_GUARD_BSS(pD2CompItemsCopy, "D2Win::Src::D2Comp::D2COMP_AllocTxt_Items::pD2CompItemsCopy");
     static uint32_t nD2CompWeaponsSize; D2_STATIC_GUARD_BSS(nD2CompWeaponsSize, "D2Win::Src::D2Comp::D2COMP_AllocTxt_Items::nD2CompWeaponsSize");
@@ -3020,7 +3021,7 @@ void __fastcall D2COMP_AllocTxt_Items(D2PoolManagerStrc * pMemory) {
       {"Transform", FIELDTYPE_CHAR, 0, 0x141, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    D2ItemsTxt* pWeapons = (D2ItemsTxt*)LoadTxt(pMemory, "weapons", pBinItems, &nD2CompWeaponsSize, sizeof(D2ItemsTxt));
+    pWeapons = (D2ItemsTxt*)LoadTxt(pMemory, "weapons", pBinItems, &nD2CompWeaponsSize, sizeof(D2ItemsTxt));
     D2ItemsTxt* pArmor = (D2ItemsTxt*)LoadTxt(pMemory, "armor", pBinItems, &nD2CompArmorSize, sizeof(D2ItemsTxt));
     D2ItemsTxt* pMisc = (D2ItemsTxt*)LoadTxt(pMemory, "misc", pBinItems, &nD2CompMiscSize, sizeof(D2ItemsTxt));
 

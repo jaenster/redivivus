@@ -618,6 +618,17 @@
         }
       ],
       "namespace": ""
+    },
+    {
+      "name": "Unreferenced_004bee30",
+      "address": "004bee30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004bee30"
+        }
+      ],
+      "namespace": "D2Client::UI::ListBox::ListBoxWrapper"
     }
   ]
 }

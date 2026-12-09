@@ -3884,6 +3884,7 @@ void __stdcall INV_HandleShopMouseMove(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000b7515
 void __stdcall INV_HandleShopLeftClick(D2UIMouseMsgStrc * pMsg) {
+    int i = 0;
     const int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
     const int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     gbInvPanelButtonPressed = 0;
@@ -3896,7 +3897,7 @@ void __stdcall INV_HandleShopLeftClick(D2UIMouseMsgStrc * pMsg) {
     if (gShopTradeUIState == 1) {
       BOOL bButtonHandled = FALSE;
       if (nMouseX >= pNpcInventoryScreenCoordinates.nLeft && nMouseX <= pNpcInventoryScreenCoordinates.nRight && nMouseY >= ScreenSizeY + gnPanelOffsetY - 0x6d && nMouseY <= pNpcInventoryScreenCoordinates.nBottom) {
-        for (int i = 0; i < gaNpcShopButtonTable[0]; ++i) {
+        for (i = 0; i < gaNpcShopButtonTable[0]; ++i) {
           D2NpcShopButtonStrc* pButton = &gaNpcShopButtons[i];
           if (pButton->nSelectedState != 1) {
             continue;

@@ -2954,6 +2954,28 @@
           "Stack[0xc]:4"
         ]
       ]
+    },
+    {
+      "name": "DAMAGE_CanShatter_Unref_0057af00",
+      "address": "0057af00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0057af00"
+        }
+      ],
+      "namespace": "D2Game::UNIT::SUnitDmg"
+    },
+    {
+      "name": "DAMAGE_ApplyResistPierce",
+      "address": "0057bdd0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0057bdd0"
+        }
+      ],
+      "namespace": "D2Game::UNIT::SUnitDmg"
     }
   ]
 }

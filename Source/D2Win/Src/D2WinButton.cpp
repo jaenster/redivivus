@@ -496,7 +496,7 @@ BOOL __stdcall D2WINBUTTON_HandleHotkey(D2ControlMsg * pControlMsg) {
     int nColumns = nSizeX + 0xff >> 8;
     int nRows = nSizeY + 0xff >> 8;
     pNewButton->nFrameOffsetSecondary = nRows * nColumns;
-    pNewButton->nFrameOffsetDisabled = pNewButton->nButtonFlags & 0x20 ? 2 * pNewButton->nFrameOffsetSecondary : 0;
+    pNewButton->nFrameOffsetDisabled = pNewButton->nButtonFlags & 0x20 ? 2 * nRows * nColumns : 0;
     pNewButton->fpHoverCallback = pMouse;
     pNewButton->bMouseOver = 0;
     pNewButton->nHotkeyStringId = 0;

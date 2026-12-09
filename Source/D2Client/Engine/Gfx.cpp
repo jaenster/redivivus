@@ -224,6 +224,8 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2GfxInfoStrc) == 0x3c, "D2_NEW_AT(
 
 static_assert(sizeof(void*) != 4 || sizeof(::D2GfxUnknown_0xa8) == 0xa8, "D2_NEW_AT(D2GfxUnknown_0xa8): the 32-bit layout must be the 0xa8 bytes 1.14d allocates");
 
+static uint32_t gaNearbyPlayerCofUpdateQueue[8] = { 0x5, 0x6, 0x1, 0x2, 0x3, 0x7, 0xa, 0x4 }; D2_STATIC_GUARD(gaNearbyPlayerCofUpdateQueue, "gaNearbyPlayerCofUpdateQueue");
+static uint32_t gnNearbyPlayerCofCount = 0x8; D2_STATIC_GUARD(gnNearbyPlayerCofCount, "gnNearbyPlayerCofCount");
 static uint32_t gaMonsterModePrecacheEntries[15] = {
     0xc,
     0x0,
@@ -1958,14 +1960,17 @@ static void __stdcall GFX_AsyncLoadPlayerSprites(int32_t nAsyncBlockId, int32_t 
     }
 }
 
+// Starts the async sprite load of every precached player mode for pUnit.
+static inline void GFX_PrecachePlayerModeSprites(int32_t nAsyncBlockId, D2UnitStrc * pUnit) {
+    for (uint32_t nModeIdx = 0; nModeIdx < gnNearbyPlayerCofCount; ++nModeIdx) {
+      GFX_AsyncLoadPlayerSprites(nAsyncBlockId, gaNearbyPlayerCofUpdateQueue[nModeIdx], pUnit);
+    }
+}
+
 // Iterate units in adjacent rooms; update gfx/anim state, may show loading UI while streaming.
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 000678dd
 static void Gfx_UpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
-    // Static local variables (originally global data)
-    static uint32_t gaNearbyPlayerCofUpdateQueue[8] = { 0x5, 0x6, 0x1, 0x2, 0x3, 0x7, 0xa, 0x4 }; D2_STATIC_GUARD(gaNearbyPlayerCofUpdateQueue, "D2Client::Engine::Gfx::Gfx_UpdateNearbyUnitGfx::gaNearbyPlayerCofUpdateQueue");
-    static uint32_t gnNearbyPlayerCofCount = 0x8; D2_STATIC_GUARD(gnNearbyPlayerCofCount, "D2Client::Engine::Gfx::Gfx_UpdateNearbyUnitGfx::gnNearbyPlayerCofCount");
-
     D2RoomStrc* pPlayerRoom = D2Common::Units::UNITS_GetRoom(UNIT::Player::GetPlayerUnit_UI());
     if (!pPlayerRoom) {
       return;
@@ -2002,9 +2007,7 @@ static void Gfx_UpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
             bShowLoadingUi = 0;
           }
 
-          for (uint32_t nModeIdx = 0; nModeIdx < gnNearbyPlayerCofCount; ++nModeIdx) {
-            GFX_AsyncLoadPlayerSprites(bShowLoadingUi, gaNearbyPlayerCofUpdateQueue[nModeIdx], pUnit);
-          }
+          GFX_PrecachePlayerModeSprites(bShowLoadingUi, pUnit);
         }
 
         if (!gnGfxThrottleUpdateFrameCountDynamic && D2CMP::SRC::SpriteCache::SPRITECACHE_CountPendingLoads() >= 0x1e) {
@@ -3280,5 +3283,6 @@ static void * keep_0046ea80 = (0 ? (GFX_ClearPlayerGfxComponents(*(D2UnitStrc * 
 static void * keep_0046eaa0 = (0 ? (GFX_ClearMonsterGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0046eb50 = (0 ? (GFX_ClearObjectGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0046f090 = (0 ? (GFX_CanUnitShowOverlays(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00470040 = (0 ? (GFX_PrecachePlayerModeSprites(*(int32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Engine::Gfx

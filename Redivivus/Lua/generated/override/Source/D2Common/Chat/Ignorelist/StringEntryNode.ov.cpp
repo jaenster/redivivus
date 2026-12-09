@@ -4,18 +4,18 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Chat::Ignorelist::StringEntryNode { constexpr auto d2lua_ov_4734 = static_cast<void (__thiscall *)(::StringEntryNode *)>(&Destructor); }
-namespace D2Common::Chat::Ignorelist::StringEntryNode { constexpr auto d2lua_ov_4735 = static_cast<::StringEntryNode * (__thiscall *)(::StringEntryNode *, uint32_t)>(&ScalarDeletingDestructor); }
-namespace D2Common::Chat::Ignorelist::StringEntryNode { constexpr auto d2lua_ov_4736 = static_cast<::StringEntryNode * (__thiscall *)(::StringEntryNode *)>(&Constructor); }
+namespace D2Common::Chat::Ignorelist::StringEntryNode { constexpr auto d2lua_ov_4736 = static_cast<void (__thiscall *)(::StringEntryNode *)>(&Destructor); }
+namespace D2Common::Chat::Ignorelist::StringEntryNode { constexpr auto d2lua_ov_4737 = static_cast<::StringEntryNode * (__thiscall *)(::StringEntryNode *, uint32_t)>(&ScalarDeletingDestructor); }
+namespace D2Common::Chat::Ignorelist::StringEntryNode { constexpr auto d2lua_ov_4738 = static_cast<::StringEntryNode * (__thiscall *)(::StringEntryNode *)>(&Constructor); }
 
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.StringEntryNode.Destructor", ::D2Common::Chat::Ignorelist::StringEntryNode::d2lua_ov_4734, "vp");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.StringEntryNode.ScalarDeletingDestructor", ::D2Common::Chat::Ignorelist::StringEntryNode::d2lua_ov_4735, "ppn");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.StringEntryNode.Constructor", ::D2Common::Chat::Ignorelist::StringEntryNode::d2lua_ov_4736, "pp");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.StringEntryNode.Destructor", ::D2Common::Chat::Ignorelist::StringEntryNode::d2lua_ov_4736, "vp");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.StringEntryNode.ScalarDeletingDestructor", ::D2Common::Chat::Ignorelist::StringEntryNode::d2lua_ov_4737, "ppn");
+D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.StringEntryNode.Constructor", ::D2Common::Chat::Ignorelist::StringEntryNode::d2lua_ov_4738, "pp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4734, "D2Common.Chat.Ignorelist.StringEntryNode.Destructor", ::D2Common::Chat::Ignorelist::StringEntryNode::d2lua_ov_4734, 6, "vp", "StringEntryNode"),
-    D2LUA_OV(4735, "D2Common.Chat.Ignorelist.StringEntryNode.ScalarDeletingDestructor", ::D2Common::Chat::Ignorelist::StringEntryNode::d2lua_ov_4735, 6, "ppn", "StringEntryNode|StringEntryNode"),
-    D2LUA_OV(4736, "D2Common.Chat.Ignorelist.StringEntryNode.Constructor", ::D2Common::Chat::Ignorelist::StringEntryNode::d2lua_ov_4736, 6, "pp", "StringEntryNode|StringEntryNode"),
+    D2LUA_OV(4736, "D2Common.Chat.Ignorelist.StringEntryNode.Destructor", ::D2Common::Chat::Ignorelist::StringEntryNode::d2lua_ov_4736, 6, "vp", "StringEntryNode"),
+    D2LUA_OV(4737, "D2Common.Chat.Ignorelist.StringEntryNode.ScalarDeletingDestructor", ::D2Common::Chat::Ignorelist::StringEntryNode::d2lua_ov_4737, 6, "ppn", "StringEntryNode|StringEntryNode"),
+    D2LUA_OV(4738, "D2Common.Chat.Ignorelist.StringEntryNode.Constructor", ::D2Common::Chat::Ignorelist::StringEntryNode::d2lua_ov_4738, 6, "pp", "StringEntryNode|StringEntryNode"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Chat_Ignorelist_StringEntryNode = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
