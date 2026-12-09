@@ -2312,7 +2312,10 @@ BOOL __fastcall ITEMEVENT_ReviveMonster(::SGAMEDATA * pGame, uint32_t nUnitEvent
     while (pUnit) {
       if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
         const int32_t nOwnerGUID = UnitGetId(pUnit);
-        UNIT::SUnitEvent::SUNITEVENT_Alloc(pGame, pTarget, 0xd, (uint16_t)eSkill, nOwnerGUID, (D2ItemStatCostItemEventFunc)SKILLITEM_ReanimateMonsterCallback, 0, nOwnerGUID);
+        // codegen-chosen: volatile read-backs reload the target and the game from their frame slots, as the original does.
+        D2UnitStrc* pEventTarget = static_cast<D2UnitStrc* const volatile&>(pTarget);
+        ::SGAMEDATA* pEventGame = static_cast<::SGAMEDATA* const volatile&>(pGame);
+        UNIT::SUnitEvent::SUNITEVENT_Alloc(pEventGame, pEventTarget, 0xd, (uint16_t)eSkill, nOwnerGUID, (D2ItemStatCostItemEventFunc)SKILLITEM_ReanimateMonsterCallback, 0, nOwnerGUID);
         return 1;
       }
 
