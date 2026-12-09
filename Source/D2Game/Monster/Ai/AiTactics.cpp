@@ -989,13 +989,37 @@ int32_t __fastcall WalkTowardsUnitOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     return StartMonsterMove(pGame, pUnit, nullptr, Walk, nDestX, nDestY, 1, nMoveFlags);
 }
 
+// codegen-chosen: position reads as the original expands them here, the dynamic-path fallback as one conditional
+static D2_FORCEINLINE uint32_t RunAwayGetX(D2UnitStrc * pUnit) {
+    switch ((int32_t)pUnit->eUnitType) {
+      case UNIT_OBJECT:
+      case UNIT_ITEM:
+      case UNIT_WARP:
+        return pUnit->pPath.pStaticPath->nPosX;
+    }
+    return pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
+}
+
+static D2_FORCEINLINE uint32_t RunAwayGetY(D2UnitStrc * pUnit) {
+    switch ((int32_t)pUnit->eUnitType) {
+      case UNIT_OBJECT:
+      case UNIT_ITEM:
+      case UNIT_WARP:
+        return pUnit->pPath.pStaticPath->nPosY;
+    }
+    return pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath) : 0;
+}
+
 // Tail-calls StartMonsterMove (already fixed to return int32_t) as its final statement, dropping the result.
 // 1.14d mac: 001a3377
 int32_t __fastcall MONSTERAI_CommandRunAwayFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pFleeTarget, uint8_t nFleeDistance, int32_t nParam) {
-    uint32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    uint32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-    uint32_t nFleeTargetPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pFleeTarget);
-    uint32_t nFleeTargetPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pFleeTarget);
+    // codegen-chosen: the own position is declared ahead of its reads
+    uint32_t nPosX;
+    uint32_t nPosY;
+    nPosX = RunAwayGetX(pUnit);
+    nPosY = RunAwayGetY(pUnit);
+    uint32_t nFleeTargetPosX = RunAwayGetX(pFleeTarget);
+    uint32_t nFleeTargetPosY = RunAwayGetY(pFleeTarget);
     int nDeltaY = 0;
     int nDeltaX = 0;
     if (nFleeTargetPosX > nPosX) {
@@ -1011,12 +1035,32 @@ int32_t __fastcall MONSTERAI_CommandRunAwayFromUnit(::SGAMEDATA * pGame, D2UnitS
       nDeltaY = 1;
     }
     nPosX += nFleeDistance * nDeltaX;
-    nPosY += nFleeDistance * nDeltaY;
+    // codegen-chosen: the Y step is duplicated into both arms of the run-speed test
     if (nFleeDistance > 5) {
-      AITACTICS_SetPathOverrides(pUnit, 0, 0, nFleeDistance);
+      nPosY += nFleeDistance * nDeltaY;
+      // codegen-chosen: the path-override target is fetched in place, without the null-unit test
+      D2MonsterPathParamStrc* pPathParams;
+      if (UnitGetType(pUnit) == UNIT_MONSTER) {
+        if (pUnit->pUnitData.pUnitDataMonster) {
+          pPathParams = pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.pPathParam;
+        } else {
+          pPathParams = nullptr;
+        }
+      } else {
+        pPathParams = nullptr;
+      }
+      MonsterMode::MONSTERMODE_SetPathOverrides(pPathParams, 0, 0, nFleeDistance);
+    } else {
+      nPosY += nFleeDistance * nDeltaY;
     }
 
-    return StartMonsterMove(pGame, pUnit, nullptr, eD2MonsterAnimMode_ns::Run, nPosX, nPosY, '\x01', nParam ? 4 : 0);
+    int nMoveFlags;
+    if (nParam) {
+      nMoveFlags = 4;
+    } else {
+      nMoveFlags = 0;
+    }
+    return StartMonsterMove(pGame, pUnit, nullptr, eD2MonsterAnimMode_ns::Run, nPosX, nPosY, '\x01', nMoveFlags);
 }
 
 // Commands a monster to walk one step directly away from pFleeTarget. Reads both units' X/Y positions via path accessors, computes the flee direction sign in each axis, adds nFleeDistance in each axis to get a flee destination tile, sets the path step count to 1, then calls MONSTERAI_ExecuteLifecycleTransition with the Walk skill and the computed target coords to trigger the move animation and pathfinding.
