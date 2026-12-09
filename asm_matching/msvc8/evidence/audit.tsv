@@ -11930,12 +11930,12 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006107d0	006107f8	TSHashTable<>::Destroy	Source/D2Common/Chat/Ignorelist	sourcemap	17	17	0	1.000	MATCH		40	0
 00610800	0061082b	TSHashTable<>::ScalarDeletingDestructor	Source/D2Common/Chat/Ignorelist	sourcemap	18	18	0	1.000	MATCH		43	0
 00610830	00610839	SetCount_Unreferenced	Source/D2Common/Chat/Ignorelist	exact	4	4	0	1.000	MATCH		9	0
-00610840	006108d0	TSHashTable<>::MonitorFullness	Source/D2Common/Chat/Ignorelist	sourcemap	54	49	0	0.738	OUR-5		107	14
+00610840	006108d0	TSHashTable<>::MonitorFullness	Source/D2Common/Chat/Ignorelist	sourcemap	54	54	0	1.000	MATCH		144	0
 006108d0	00610a93	TSHashTable<>::GrowListArray	Source/D2Common/Chat/Ignorelist	sourcemap	162	208	0	0.378	OUR+46		209	157
 00610aa0	00610b2a	IgnoreList::~IgnoreList	Source/D2Common/Chat/Ignorelist	sourcemap	46	46	0	1.000	MATCH	3 refs unverified	138	0
 00610b30	00610bdb	TSHashTable<>::TSHashTable<>	Source/D2Common/Chat/Ignorelist	sourcemap	62	62	0	1.000	MATCH	1 refs unverified	171	0
 00610be0	00610c9f	TSHashTable<>::New	Source/D2Common/Chat/Ignorelist	votes	78	78	0	1.000	MATCH		191	0
-00610ca0	00610d30	TSHashTable<>::MonitorFullness	Source/D2Common/Chat/Ignorelist	sourcemap	54	49	0	0.738	OUR-5		107	14
+00610ca0	00610d30	TSHashTable<>::MonitorFullness	Source/D2Common/Chat/Ignorelist	sourcemap	54	54	0	1.000	MATCH		144	0
 00610d30	00610d5b	IgnoreList::`scalar deleting dtor`	Source/D2Common/Chat/Ignorelist	sourcemap	18	18	0	1.000	MATCH		43	0
 00610d60	00610de8	TSHashTable<>::New	Source/D2Common/Chat/Ignorelist	votes	52	52	0	1.000	MATCH	1 refs unverified	136	0
 00610df0	00610eaf	TSHashTable<>::New	Source/D2Common/Chat/Ignorelist	votes	78	78	0	1.000	MATCH		191	0
@@ -12026,7 +12026,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00619c40	00619cfa	D2Common::DUNGEON::Dungeon::DRLGROOM_GetMinimapRect	Source/D2Common/Dungeon/Dungeon	sourcemap	73	73	0	0.986	MATCH	1 refs unverified	186	0
 00619d00	00619d69	D2Common::DUNGEON::Dungeon::GetSubtileRect	Source/D2Common/Dungeon/Dungeon	sourcemap	36	36	0	0.972	MATCH	1 refs unverified	105	0
 00619d70	00619d91	D2Common::DUNGEON::Dungeon::GetRGB_IntensityFromRoom	Source/D2Common/Dungeon/Dungeon	sourcemap	14	14	0	1.000	MATCH		33	0
-00619da0	00619dec	D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates	Source/D2Common/Dungeon/Dungeon	sourcemap	36	37	0	0.822	OUR+1		74	2
+00619da0	00619dec	D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates	Source/D2Common/Dungeon/Dungeon	sourcemap	36	36	0	1.000	MATCH		76	0
 00619df0	00619e49	D2Common::DUNGEON::Dungeon::AreSubtileCoordinatesInsideRoom	Source/D2Common/Dungeon/Dungeon	sourcemap	35	35	0	0.971	MATCH	1 refs unverified	89	0
 00619e50	00619e94	D2Common::DUNGEON::Dungeon::FindActSpawnLocation	Source/D2Common/Dungeon/Dungeon	sourcemap	24	24	0	0.958	MATCH	1 refs unverified	68	0
 00619ea0	00619ed8	D2Common::DUNGEON::Dungeon::DRLGROOM_GetFirstUnitInRoom	Source/D2Common/Dungeon/Dungeon	sourcemap	20	20	0	0.950	MATCH	1 refs unverified	56	0
@@ -12141,7 +12141,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0061bb10	0061bb4b	D2Common::DUNGEON::Dungeon::DRLGROOMEX_DemoteIfReady	Source/D2Common/Drlg/Activate	sourcemap	20	20	0	1.000	MATCH		59	0
 0061bb50	0061bb5e	D2Common::DRLGROOMEX_SetFlagsFromNearCount	Source/D2Common/D2CommonRoot	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	14	0
 0061bb60	0061bb79	D2Common::DUNGEON::Dungeon::DRLGROOM_SetArreatSummitColors	Source/D2Common/Drlg/Activate	sourcemap	9	9	0	1.000	MATCH		25	0
-0061bb80	0061bcd8	D2Common::Environment::DRLGENV_UpdateLightIntensity	Source/D2Common/Environment	sourcemap	107	108	0	0.921	OUR+1		309	16
+0061bb80	0061bcd8	D2Common::Environment::DRLGENV_UpdateLightIntensity	Source/D2Common/Environment	sourcemap	107	107	0	1.000	MATCH	10 refs unverified	325	0
 0061bce0	0061bde7	D2Common::Environment::DRLGENV_UpdateLightColor	Source/D2Common/Environment	sourcemap	86	86	0	1.000	MATCH	9 refs unverified	263	0
 0061bdf0	0061be31	D2Common::Environment::DRLGENV_InitEnvironmentCycle	Source/D2Common/Environment	sourcemap	18	18	0	1.000	MATCH	4 refs unverified	65	0
 0061be40	0061bebd	D2Common::Environment::DRLGENV_AllocEnvironment	Source/D2Common/Environment	sourcemap	41	41	0	0.976	MATCH	3 refs unverified	125	0
@@ -12286,7 +12286,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00621ed0	00621f1d	D2Common::Units::GetBeltType	Source/D2Common/Units/Units	sourcemap	25	25	0	0.960	MATCH	1 refs unverified	77	0
 00621f20	00621f5a	D2Common::Units::GetCurrentLifePercentage	Source/D2Common/Units/Units	sourcemap	29	29	0	1.000	MATCH		58	0
 00621f60	00621f8e	D2Common::Units::IsSoftMonster	Source/D2Common/Units/Units	sourcemap	19	19	0	1.000	MATCH		46	0
-00621f90	00622052	D2Common::Units::AllocPlayerData	Source/D2Common/Units/Units	sourcemap	62	62	1	0.968	INSN_MATCH	1 refs unverified	190	4
+00621f90	00622052	D2Common::Units::AllocPlayerData	Source/D2Common/Units/Units	sourcemap	62	62	0	0.984	MATCH	1 refs unverified	194	0
 00622060	006220ef	D2Common::Units::FreePlayerData	Source/D2Common/Units/Units	sourcemap	49	49	0	0.980	MATCH	1 refs unverified	143	0
 006220f0	00622146	D2Common::Units::SetNameInPlayerData	Source/D2Common/Units/Units	sourcemap	29	29	0	0.966	MATCH	1 refs unverified	86	0
 00622150	00622197	D2Common::Units::GetPlayerName	Source/D2Common/Units/Units	sourcemap	24	24	0	0.958	MATCH	1 refs unverified	71	0
@@ -12536,7 +12536,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006287a0	006287ad	D2Common::ITEMS::Items::ITEMFLAG_CheckFlag	Source/D2Common/Items/Items	sourcemap	6	6	0	1.000	MATCH		13	0
 006287b0	006287d0	D2Common::ITEMS::Items::ITEM_SetServerSideFlag	Source/D2Common/Items/Items	sourcemap	14	14	0	1.000	MATCH		32	0
 006287d0	00628828	D2Common::ITEMS::Items::IITEM_GetItemsTxt_dwNormCode	Source/D2Common/Items/Items	sourcemap	29	29	0	0.966	MATCH	1 refs unverified	88	0
-00628830	0062885f	D2Common::ITEMS::Items::ITEMS_AccumulateAffixLevelRequirement	Source/D2Common/Items/Items	sourcemap	21	17	0	0.526	OUR-4		32	8
+00628830	0062885f	D2Common::ITEMS::Items::ITEMS_AccumulateAffixLevelRequirement	Source/D2Common/Items/Items	sourcemap	21	21	0	1.000	MATCH		47	0
 00628860	00628896	D2Common::ITEMS::Items::TXT_ItemTypes_CheckIfTypeIsThrowable	Source/D2Common/Items/Items	sourcemap	18	18	0	1.000	MATCH	1 refs unverified	54	0
 006288a0	006288ca	D2Common::ITEMS::Items::ITEM_GetItemsTxt_wMissileType	Source/D2Common/Items/Items	sourcemap	16	16	0	1.000	MATCH		42	0
 006288d0	006288f8	D2Common::ITEMS::Items::ITEM_GetItemsTxt_nRangeAdder	Source/D2Common/Items/Items	sourcemap	16	16	0	1.000	MATCH		40	0
@@ -12622,7 +12622,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0062b450	0062b4c7	D2Common::ITEMS::Items::ITEMS_SumSocketedItemStats	Source/D2Common/Items/Items	sourcemap	48	48	0	1.000	MATCH		119	0
 0062b4d0	0062b55a	D2Common::ITEMS::Items::ITEMS_CheckIfUpgradeable	Source/D2Common/Items/Items	sourcemap	49	49	0	0.980	MATCH	1 refs unverified	138	0
 0062b560	0062b5a2	D2Common::ITEMS::Items::ITEM_ValidateAndGetClass	Source/D2Common/Items/Items	sourcemap	22	22	0	0.955	MATCH	1 refs unverified	66	0
-0062b5b0	0062ba58	D2Common::ITEMS::Items::ITEM_CalcRequiredLevel	Source/D2Common/Items/Items	sourcemap	413	409	0	0.397	OUR-4	5 table entries differ	492	193
+0062b5b0	0062ba58	D2Common::ITEMS::Items::ITEM_CalcRequiredLevel	Source/D2Common/Items/Items	sourcemap	413	418	0	0.412	OUR+5	5 table entries differ	560	434
 0062ba60	0062ba72	D2Common::ITEMS::Items::ITEM_GetRequiredLevel	Source/D2Common/Items/Items	sourcemap	7	7	0	1.000	MATCH		18	0
 0062ba80	0062bac5	D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_throwable	Source/D2Common/Items/Items	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	69	0
 0062bad0	0062bb15	D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_beltable	Source/D2Common/Items/Items	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	69	0
@@ -12861,7 +12861,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0063d0f0	0063d18d	D2Common::INVENTORY::Inventory::INVENTORY_CountEquippedSetItems	Source/D2Common/Inventory/Inventory	sourcemap	67	67	0	1.000	MATCH	1 refs unverified	157	0
 0063d190	0063d1c8	D2Common::INVENTORY::Inventory::INVENTORY_SetOrClearCursorItem	Source/D2Common/Inventory/Inventory	sourcemap	21	21	0	1.000	MATCH		56	0
 0063d1d0	0063d2a6	D2Common::INVENTORY::Inventory::INVENTORY_UpdatePrimaryWeapon	Source/D2Common/Inventory/Inventory	sourcemap	80	80	0	1.000	MATCH		214	0
-0063d2b0	0063d33a	D2Common::INVENTORY::Inventory::INVENTORY_SwapPrimaryWeaponOnRemoval	Source/D2Common/Inventory/Inventory	sourcemap	55	54	0	0.716	OUR-1		129	7
+0063d2b0	0063d33a	D2Common::INVENTORY::Inventory::INVENTORY_SwapPrimaryWeaponOnRemoval	Source/D2Common/Inventory/Inventory	sourcemap	55	55	0	1.000	MATCH		138	0
 0063d340	0063d42c	D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness	Source/D2Common/Inventory/Inventory	sourcemap	100	100	0	1.000	MATCH	2 refs unverified	236	0
 0063d430	0063d44c	D2Common::INVENTORY::Inventory::INVENTORY_SetOwnerGUID	Source/D2Common/Inventory/Inventory	sourcemap	11	11	0	1.000	MATCH		28	0
 0063d450	0063d470	D2Common::INVENTORY::Inventory::INVENTORY_GetOwnerGUID	Source/D2Common/Inventory/Inventory	sourcemap	13	13	0	1.000	MATCH		32	0
@@ -12971,7 +12971,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00642be0	00642c26	D2Common::Drlg::ACTMISC_CountLevelRooms	Source/D2Common/Drlg/Drlg	sourcemap	25	25	0	1.000	MATCH		70	0
 00642c30	00642d0b	D2Common::Drlg::GetRoomOfCoords	Source/D2Common/Drlg/Drlg	sourcemap	90	90	0	1.000	MATCH		216	0
 00642d10	00642d91	D2Common::Drlg::DRLGLEVEL_SetLevelSizeAndAlignVsDependentLevel	Source/D2Common/Drlg/Drlg	sourcemap	47	47	0	1.000	MATCH		129	0
-00642da0	00642f6c	D2Common::Drlg::DRLG_AllocDrlgActMisc	Source/D2Common/Drlg/Drlg	sourcemap	148	151	0	0.803	OUR+3		390	53
+00642da0	00642f6c	D2Common::Drlg::DRLG_AllocDrlgActMisc	Source/D2Common/Drlg/Drlg	sourcemap	148	148	0	1.000	MATCH		453	0
 00642f70	00643015	D2Common::Drlg::AddActiveCountToDrlgLevel	Source/D2Common/Drlg/Drlg	sourcemap	55	55	0	1.000	MATCH		165	0
 00643020	0064305a	D2Common::Drlg::ChangeActiveRoomBetweenLevels	Source/D2Common/Drlg/Drlg	sourcemap	25	25	0	1.000	MATCH		58	0
 00643060	006431f5	D2Common::Drlg::DRLG_FreeAdjacentLevelRoomData	Source/D2Common/Drlg/Drlg	sourcemap	133	133	0	1.000	MATCH		405	0
@@ -13075,7 +13075,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00645160	00645182	D2Common::Skills::SKILLS_GetAnimModeIndex	Source/D2Common/Skills/Skills	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	34	0
 00645190	0064526f	D2Common::Skills::SKILLS_ValidateAnimModeForMonster	Source/D2Common/Skills/Skills	sourcemap	50	50	0	1.000	MATCH	3 refs unverified	182	0
 00645270	00645381	D2Common::Skills::SKILLS_GetStateTransformGfx	Source/D2Common/Skills/Skills	sourcemap	96	96	0	1.000	MATCH	3 refs unverified	267	0
-00645390	00645452	D2Common::Skills::SKILLS_InitSkillSequence	Source/D2Common/Skills/Skills	sourcemap	74	69	0	0.476	OUR-5		98	49
+00645390	00645452	D2Common::Skills::SKILLS_InitSkillSequence	Source/D2Common/Skills/Skills	sourcemap	74	74	0	0.986	MATCH	1 refs unverified	194	0
 00645460	006454bc	D2Common::Skills::SKILLS_GetSkillWeaponClass	Source/D2Common/Skills/Skills	sourcemap	41	41	0	1.000	MATCH		92	0
 006454c0	00645503	D2Common::Skills::SKILLS_CheckMonsterCorpseSelectable	Source/D2Common/Skills/Skills	sourcemap	28	28	0	1.000	MATCH		67	0
 00645510	0064558f	D2Common::Skills::D2CheckIfCorpseIsConsumable	Source/D2Common/Skills/Skills	sourcemap	49	49	0	1.000	MATCH	1 refs unverified	127	0
@@ -13240,7 +13240,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00649760	006497c9	D2Common::PATH::DynamicPath::PATH_CalculateMissilePath	Source/D2Common/Path/Path	sourcemap	37	37	0	0.973	MATCH	1 refs unverified	105	0
 006497d0	00649898	D2Common::PATH::DynamicPath::PATH_AimAtDoorSide	Source/D2Common/Path/Path	calls	79	79	0	0.987	MATCH	1 refs unverified	200	0
 006498a0	0064996c	D2Common::PATH::DynamicPath::PATH_ResolveTargetPosition	Source/D2Common/Path/Path	sourcemap	74	74	0	1.000	MATCH		181	0
-00649970	00649c92	D2Common::PATH::DynamicPath::PATH_CalculatePath	Source/D2Common/Path/Path	sourcemap	258	257	0	0.917	OUR-1		729	70
+00649970	00649c92	D2Common::PATH::DynamicPath::PATH_CalculatePath	Source/D2Common/Path/Path	sourcemap	258	258	0	0.996	MATCH	3 refs unverified	802	0
 00649ca0	00649cf3	D2Common::PATH::DynamicPath::PATH_UpdateCollisionWidth	Source/D2Common/Path/Path	sourcemap	37	37	0	1.000	MATCH		83	0
 00649d00	00649ee5	D2Common::PATH::DynamicPath::AllocDynamicPath	Source/D2Common/Path/Path	sourcemap	143	143	0	0.993	MATCH	2 refs unverified	485	0
 00649ef0	00649f41	D2Common::PATH::DynamicPath::PATH_SetDirectionToTarget	Source/D2Common/Path/Path	sourcemap	33	33	0	1.000	MATCH		81	0
@@ -13420,7 +13420,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00650ea0	00650ea1	D2Common::Txt::Cube::FIELDTBLS_FreePlayerData_STUB_Unref_00650ea0	Source/D2Common/Txt/Cube	sourcemap	1	1	0	1.000	MATCH		1	0
 00650eb0	00650efb	D2Common::DATATBLS::MonsterTbls::FilterNameString	Source/D2Common/DataTbls/MonsterTbls	sourcemap	32	32	0	1.000	MATCH		75	0
 00650f00	00651038	D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_AllocateTransformArrays	Source/D2Common/DataTbls/MonsterTbls	sourcemap	103	103	0	1.000	MATCH	4 refs unverified	305	0
-00651040	006510b1	D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_FreeTransformArrays	Source/D2Common/DataTbls/MonsterTbls	sourcemap	37	36	0	0.356	OUR-1		28	79
+00651040	006510b1	D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_FreeTransformArrays	Source/D2Common/DataTbls/MonsterTbls	sourcemap	37	37	0	1.000	MATCH	4 refs unverified	113	0
 006510c0	00651141	D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId	Source/D2Common/DataTbls/MonsterTbls	sourcemap	41	41	0	1.000	MATCH	4 refs unverified	129	0
 00651150	00651210	D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_ParseMonStatsField	Source/D2Common/DataTbls/MonsterTbls	sourcemap	64	64	0	1.000	MATCH	2 refs unverified	192	0
 00651210	00653899	D2Common::DATATBLS::MonsterTbls::TXT_AllocTxt_monstats	Source/D2Common/DataTbls/MonsterTbls	sourcemap	1326	1326	0	0.998	MATCH	44 refs unverified	9865	0
@@ -13442,7 +13442,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006543c0	006543e1	D2Common::DATATBLS::MonsterTbls::Unreferenced_006543c0	Source/D2Common/DataTbls/MonsterTbls	sourcemap	14	14	0	1.000	MATCH		33	0
 006543f0	00654410	D2Common::DATATBLS::MonsterTbls::TC_SplitNextToken	Source/D2Common/DataTbls/MonsterTbls	exact	15	15	0	1.000	MATCH		32	0
 00654410	00654437	D2Common::DATATBLS::MonsterTbls::TC_ExtractNextIntModifier	Source/D2Common/DataTbls/MonsterTbls	sourcemap	17	17	0	1.000	MATCH	1 refs unverified	39	0
-00654440	006547cf	D2Common::DATATBLS::MonsterTbls::TC_ParseTreasureClassEntry	Source/D2Common/DataTbls/MonsterTbls	sourcemap	309	308	0	0.885	OUR-1		906	2
+00654440	006547cf	D2Common::DATATBLS::MonsterTbls::TC_ParseTreasureClassEntry	Source/D2Common/DataTbls/MonsterTbls	sourcemap	309	309	0	1.000	MATCH	10 refs unverified	911	0
 006547d0	00654d44	D2Common::DATATBLS::MonsterTbls::TXT_AllocTxt_TreasureClassEx	Source/D2Common/DataTbls/MonsterTbls	sourcemap	254	254	0	1.000	MATCH	1 refs unverified	1395	0
 00654d50	00654dcf	D2Common::DATATBLS::MonsterTbls::FreeParsedTC	Source/D2Common/DataTbls/MonsterTbls	sourcemap	34	34	0	1.000	MATCH	7 refs unverified	127	0
 00654dd0	00654dfc	D2Common::DATATBLS::MonsterTbls::TC_LookupTreasureClassByName	Source/D2Common/DataTbls/MonsterTbls	sourcemap	17	17	0	1.000	MATCH	2 refs unverified	44	0
@@ -13597,7 +13597,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0065e8e0	0065e9a7	D2Common::ITEMS::ItemMods::ITEMMOD_RollGemRuneType	Source/D2Common/Items/ItemMods	sourcemap	83	83	0	1.000	MATCH	3 refs unverified	199	0
 0065e9b0	0065e9db	D2Common::ITEMS::ItemMods::Unreferenced_0065e9b0	Source/D2Common/Items/ItemMods	sourcemap	18	18	0	1.000	MATCH		43	0
 0065e9e0	0065ea42	D2Common::ITEMS::ItemMods::ITEMMOD_RollRandomValue	Source/D2Common/Items/ItemMods	sourcemap	47	47	0	1.000	MATCH		98	0
-0065ea50	0065eb2f	D2Common::ITEMS::ItemMods::ITEMMOD_AddStatToItem	Source/D2Common/Items/ItemMods	sourcemap	93	92	0	0.897	OUR-1		201	8
+0065ea50	0065eb2f	D2Common::ITEMS::ItemMods::ITEMMOD_AddStatToItem	Source/D2Common/Items/ItemMods	sourcemap	93	93	0	1.000	MATCH	1 refs unverified	223	0
 0065eb30	0065eb99	D2Common::ITEMS::ItemMods::ITEMPROP_AddStat_EnhancedIfItem	Source/D2Common/Items/ItemMods	sourcemap	50	50	0	1.000	MATCH		105	0
 0065eba0	0065ec04	D2Common::ITEMS::ItemMods::ITEMPROP_AddStat_EnhancedAlways	Source/D2Common/Items/ItemMods	sourcemap	48	48	0	1.000	MATCH		100	0
 0065ec10	0065ec80	D2Common::ITEMS::ItemMods::ITEMPROP_AddStat_PreserveRolledValue_EnhancedIfItem	Source/D2Common/Items/ItemMods	sourcemap	53	53	0	1.000	MATCH		112	0
@@ -14108,10 +14108,10 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00679fd0	00679ff4	D2Common::Drlg::Path::PATH_FindPathForceMove	Source/D2Common/Drlg/PathMisc	sourcemap	12	12	0	1.000	MATCH		36	0
 0067a000	0067a13d	D2Common::Drlg::Path::PATH_FindPathKnockback	Source/D2Common/Drlg/PathMisc	sourcemap	130	130	0	1.000	MATCH		317	0
 0067a140	0067a234	D2Common::Drlg::Path::DRLGPATH_BuildCircularPathPoints	Source/D2Common/Drlg/PathMisc	sourcemap	82	82	0	1.000	MATCH		234	0
-0067a240	0067a386	D2Common::Drlg::Path::DRLGPATH_BuildRandomizedPathPoints	Source/D2Common/Drlg/PathMisc	sourcemap	102	99	0	0.517	OUR-3		159	97
+0067a240	0067a386	D2Common::Drlg::Path::DRLGPATH_BuildRandomizedPathPoints	Source/D2Common/Drlg/PathMisc	sourcemap	102	102	0	1.000	MATCH	2 refs unverified	326	0
 0067a390	0067a411	D2Common::Drlg::Path::DRLGPATH_ScaleVelocityVector	Source/D2Common/Drlg/PathMisc	sourcemap	53	53	0	0.981	MATCH	1 refs unverified	129	0
 0067a420	0067a4a0	D2Common::Drlg::Path::DRLGPATH_CheckRayCollisionToTarget	Source/D2Common/Drlg/PathMisc	sourcemap	50	50	0	0.980	MATCH	1 refs unverified	128	0
-0067a4a0	0067a549	D2Common::Drlg::Path::DRLGPATH_ValidateFullPath	Source/D2Common/Drlg/PathMisc	sourcemap	76	79	0	0.645	OUR+3		111	45
+0067a4a0	0067a549	D2Common::Drlg::Path::DRLGPATH_ValidateFullPath	Source/D2Common/Drlg/PathMisc	sourcemap	76	76	0	1.000	MATCH		169	0
 0067a550	0067a587	D2Common::Drlg::Path::DRLGPATH_GetSimpleDistancePacked	Source/D2Common/Drlg/IDAstar	sourcemap	25	25	0	1.000	MATCH		55	0
 0067a590	0067a5ce	D2Common::Drlg::Path::DRLGPATH_AllocAStarNodeInline	Source/D2Common/Drlg/IDAstar	exact	19	19	0	1.000	MATCH		62	0
 0067a5d0	0067a5e5	D2Common::Drlg::Path::DRLGPATH_GetDirectionDeltaTable	Source/D2Common/Drlg/IDAstar	sourcemap	8	8	0	1.000	MATCH	1 refs unverified	21	0
@@ -14189,7 +14189,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0067d7a0	0067d7ac	D2Common::Drlg::DRLGOUTROOM_HasOutdoorBorderFlag	Source/D2Common/Drlg/Drlg	sourcemap	4	4	0	1.000	MATCH		12	0
 0067d7b0	0067d7d8	D2Common::Drlg::DRLGPLACE_SetOrientedSizeInline	Source/D2Common/Drlg/Drlg	exact	10	10	0	1.000	MATCH		40	0
 0067d7e0	0067d82f	D2Common::Drlg::DRLGOUTROOM_SetupRoomCoordsFromTable	Source/D2Common/Drlg/Drlg	sourcemap	22	25	0	0.553	OUR+3		60	19
-0067d830	0067d8d3	D2Common::Drlg::DRLGPLACE_OrientedFixedOffset	Source/D2Common/Drlg/Drlg	sourcemap	46	46	1	0.978	INSN_MATCH		159	4
+0067d830	0067d8d3	D2Common::Drlg::DRLGPLACE_OrientedFixedOffset	Source/D2Common/Drlg/Drlg	sourcemap	46	46	0	1.000	MATCH		163	0
 0067d8e0	0067d97f	D2Common::Drlg::DRLGPLACE_OrientedAbsolutePos	Source/D2Common/Drlg/Drlg	sourcemap	43	43	0	1.000	MATCH		159	0
 0067d980	0067da68	D2Common::Drlg::DRLGPLACE_OrientedTableLookup	Source/D2Common/Drlg/Drlg	sourcemap	64	64	0	1.000	MATCH	2 refs unverified	232	0
 0067da70	0067daf9	D2Common::Drlg::OutSiege::DRLGOUTROOM_PlaceAct5SpecialPresets	Source/D2Common/Drlg/OutSiege	sourcemap	53	53	0	1.000	MATCH	2 refs unverified	137	0
@@ -14269,7 +14269,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00681540	00681554	D2Common::Drlg::DRLGOUTROOM_GetDirectionDeltaLookup	Source/D2Common/Drlg/Drlg	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	20	0
 00681560	006815bf	D2Common::Drlg::DRLGOUTROOM_AdvancePathDirection	Source/D2Common/Drlg/Drlg	sourcemap	42	42	0	1.000	MATCH		95	0
 006815c0	00681626	D2Common::Drlg::DRLGOUTROOM_ValidatePathStep	Source/D2Common/Drlg/Drlg	sourcemap	42	42	0	1.000	MATCH		102	0
-00681630	006817c6	D2Common::Drlg::DRLGOUTROOM_PathSearchStep	Source/D2Common/Drlg/Drlg	sourcemap	147	148	0	0.841	OUR+1		342	43
+00681630	006817c6	D2Common::Drlg::DRLGOUTROOM_PathSearchStep	Source/D2Common/Drlg/Drlg	sourcemap	147	147	0	1.000	MATCH	3 refs unverified	406	0
 006817d0	00681a48	D2Common::Drlg::DRLGOUTROOM_FindPathBetweenExits	Source/D2Common/Drlg/Drlg	sourcemap	216	216	0	1.000	MATCH	1 refs unverified	625	0
 00681a48	00681a57	__security_check_cookie	libcmt.lib/secchk	lib-exact	4	4	0	1.000	MATCH	1 refs unverified	15	0
 00681a57	00681a7b	_amsg_exit	libcmt.lib/crt0dat	lib-exact	9	9	0	1.000	MATCH	1 refs unverified	36	0

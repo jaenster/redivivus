@@ -451,6 +451,8 @@ Source/D2Common/Chat/Ignorelist	TSLink<>::Unlink	20 insns
 Source/D2Common/Chat/Ignorelist	TSExplicitList<>::~TSExplicitList<>	23 insns
 Source/D2Common/Chat/Ignorelist	TSLink<>::Unlink	20 insns
 Source/D2Common/Chat/Ignorelist	TSExplicitList<>::~TSExplicitList<>	23 insns
+Source/D2Common/Chat/Ignorelist	UStringEntryNode::$IGNORELIST_FirstEntry::operator?	7 insns
+Source/D2Common/Chat/Ignorelist	UMappingEntryNode::$IGNORELIST_FirstEntry::operator?	7 insns
 Source/D2Common/Chat/Ignorelist	TSLink<>::Constructor	3 insns
 Source/D2Common/Chat/Ignorelist	UMappingEntryNode::TSGrowableArray<>::~TSGrowableArray<>	1 insns
 Source/D2Common/Chat/Ignorelist	UMappingEntryNode::TSGrowableArray<>::ConstructElement	10 insns
