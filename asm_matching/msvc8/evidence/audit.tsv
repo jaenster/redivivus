@@ -34,10 +34,10 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00401df0	00401f0e	Fog::Debug::GetModuleInfoForAddress	3rdparty/crashy/crashyRoot	sourcemap	80	80	0	1.000	MATCH	8 refs unverified	286	0
 00401f10	004020c2	Fog::Debug::GetSymbolNameForAddress	3rdparty/crashy/crashyRoot	sourcemap	111	108	0	0.603	OUR-3		259	125
 004020d0	004021cd	Fog::Debug::GetSourceLineForAddress	3rdparty/crashy/crashyRoot	sourcemap	77	79	0	0.936	OUR+2		243	10
-004021d0	00402274	Fog::Debug::EnumerateLoadedModules	3rdparty/crashy/crashyRoot	sourcemap	52	52	83	0.750	INSN_COUNT_MATCH	8 refs differ; 4 refs unverified	127	4
+004021d0	00402274	Fog::Debug::EnumerateLoadedModules	3rdparty/crashy/crashyRoot	sourcemap	52	52	0	1.000	MATCH	7 refs unverified	164	0
 00402280	00402368	Fog::Debug::SetSymbolSearchPath	3rdparty/crashy/crashyRoot	sourcemap	72	72	0	1.000	MATCH	11 refs unverified	232	0
 00402370	00402375	Fog::Src::ErrorManager::FOG_ReturnZeroCallback	Source/Fog/Src/ErrorManager	sourcemap	2	2	0	1.000	MATCH		5	0
-00402380	0040245a	Fog::Debug::FindSymbolFile	3rdparty/crashy/crashyRoot	sourcemap	74	73	0	0.680	OUR-1		159	46
+00402380	0040245a	Fog::Debug::FindSymbolFile	3rdparty/crashy/crashyRoot	sourcemap	74	74	0	0.986	MATCH	9 refs unverified	218	0
 00402460	0040252c	Fog::Debug::LoadModuleSymbols	3rdparty/crashy/crashyRoot	sourcemap	70	70	0	1.000	MATCH	8 refs unverified	204	0
 00402530	004025e9	Fog::Debug::UnloadModuleSymbols	3rdparty/crashy/crashyRoot	sourcemap	59	59	0	1.000	MATCH	8 refs unverified	185	0
 004025f0	004026c9	Fog::Debug::WalkStackFrame	3rdparty/crashy/crashyRoot	sourcemap	70	70	0	1.000	MATCH	10 refs unverified	217	0
@@ -9007,7 +9007,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0057c980	0057c9ef	D2Game::UNIT::SUnitDmg::FreeCombat	Source/D2Game/Unit/SUnitDmg	sourcemap	42	42	0	1.000	MATCH		105	0
 0057c9f0	0057ca76	D2Game::UNIT::SUnitDmg::DAMAGE_RemoveDamageListEntry	Source/D2Game/Unit/SUnitDmg	sourcemap	53	53	0	1.000	MATCH		134	0
 0057ca80	0057cb00	D2Game::UNIT::SUnitDmg::DAMAGE_AddDamageListEntry	Source/D2Game/Unit/SUnitDmg	sourcemap	46	46	0	1.000	MATCH		128	0
-0057cb00	0057cc28	D2Game::UNIT::SUnitDmg::DAMAGE_ShouldSkipHitRecovery	Source/D2Game/Unit/SUnitDmg	sourcemap	99	99	291	0.778	INSN_COUNT_MATCH	10 refs differ; 13 table entries differ	222	13
+0057cb00	0057cc28	D2Game::UNIT::SUnitDmg::DAMAGE_ShouldSkipHitRecovery	Source/D2Game/Unit/SUnitDmg	sourcemap	99	99	0	1.000	MATCH		248	0
 0057cc30	0057ccab	D2Game::UNIT::SUnitDmg::DAMAGE_RemoveObjectAtSameCoords	Source/D2Game/Unit/SUnitDmg	sourcemap	51	51	0	1.000	MATCH		123	0
 0057ccb0	0057ce27	D2Game::UNIT::SUnitDmg::SERVER_KillMonster	Source/D2Game/Unit/SUnitDmg	sourcemap	129	129	0	1.000	MATCH	1 refs unverified	375	0
 0057ce30	0057ce9b	D2Game::UNIT::SUnitDmg::DAMAGE_GetElementalDamageTypeFlags	Source/D2Game/Unit/SUnitDmg	sourcemap	37	37	0	0.946	MATCH	4 refs unverified	107	0
@@ -15224,7 +15224,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006c18a0	006c19b2	Fog::Skills::SKILLS_EmitFormulaBytecode	Source/Fog/Skills	sourcemap	100	100	0	1.000	MATCH	1 refs unverified	274	0
 006c19c0	006c1a4f	Fog::Skills::SKILLS_WriteValueToBuffer	Source/Fog/Skills	sourcemap	52	52	0	1.000	MATCH		143	0
 006c1a50	006c1adf	Fog::Skills::SKILLS_WriteValueToBuffer2	Source/Fog/Skills	sourcemap	52	52	0	1.000	MATCH		143	0
-006c1ae0	006c1f58	Fog::Skills::SKILLS_ParseCalcExpression	Source/Fog/Skills	sourcemap	315	315	8	0.990	INSN_COUNT_MATCH	1 refs unverified	1054	0
+006c1ae0	006c1f58	Fog::Skills::SKILLS_ParseCalcExpression	Source/Fog/Skills	sourcemap	315	315	0	1.000	MATCH	1 refs unverified	1060	0
 006c1f60	006c1f75	Fog::Src::D2QSQueue::D2QSQUEUE_Initialize	Source/Fog/Src/D2QSQueue	sourcemap	8	8	0	1.000	MATCH		21	0
 006c1f80	006c1fc6	Fog::Src::D2QSQueue::Free	Source/Fog/Src/D2QSQueue	sourcemap	24	24	0	1.000	MATCH		67	0
 006c1fd0	006c1fec	Fog::Src::D2QSQueue::GetAddress	Source/Fog/Src/D2QSQueue	sourcemap	13	13	0	1.000	MATCH		28	0
