@@ -745,29 +745,24 @@ void __fastcall UNITS_SetStaticPathRoomCoords(D2UnitStrc * pUnit, D2RoomStrc * p
 }
 
 D2UnitStrc * __fastcall UNITS_FindPortalOwnerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    eAct eActNo;
-    D2RoomStrc* pFoundRoom;
-    D2UnitStrc* pOwnerUnit;
-    int32_t nErrorLine;
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x78a);
       exit(-1);
     }
 
-    int32_t nX;
-    eActNo = D2Common::Drlg::GetActNoFromLevelNumber((eD2LevelId)pUnit->pUnitData.pUnitDataObject->nShrineId);
-    nErrorLine = pUnit->pUnitData.pUnitDataObject->nY;
-    nX = pUnit->pUnitData.pUnitDataObject->nX;
-    pFoundRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[eActNo], nX, nErrorLine);
-    if (!pFoundRoom) {
-      pFoundRoom = D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomFromActAndCoord(pGame->pAct[eActNo], nX, nErrorLine);
+    const uint8_t nDestLevelId = pUnit->pUnitData.pUnitDataObject->nShrineId;
+    // codegen-chosen: the act number as an int, so each lookup indexes the act table afresh as the original does.
+    const int32_t nActNo = D2Common::Drlg::GetActNoFromLevelNumber((eD2LevelId)nDestLevelId);
+    const int32_t nX = pUnit->pUnitData.pUnitDataObject->nX;
+    const int32_t nY = pUnit->pUnitData.pUnitDataObject->nY;
+    if (!D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[nActNo], nX, nY)) {
+      D2RoomStrc* pFoundRoom = D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomFromActAndCoord(pGame->pAct[nActNo], nX, nY);
       if (pFoundRoom) {
         GAME::Server::SetSomeRoomFlags(pGame, pFoundRoom);
       }
     }
 
-    pOwnerUnit = FindUnitFromTable(pGame, pUnit->eOwnerType, pUnit->nOwnerGUID);
-    return pOwnerUnit;
+    return FindUnitFromTable(pGame, pUnit->eOwnerType, pUnit->nOwnerGUID);
 }
 
 // Walks the game's player (eUnitType=0) or monster (eUnitType=1) hash table (128 slots), skipping dead/body units (STATE_playerbody check), and calls pfnCallback(pCallbackArg) for each live unit. Returns the first unit for which the callback returns 1, or NULL if none found or the unit type is unsupported. Validates pfnCallback with IsBadCodePtr before iterating.
