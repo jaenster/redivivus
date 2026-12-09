@@ -2060,7 +2060,19 @@ D2DrlgOutRoomPathNodeStrc * __stdcall DRLGOUTROOM_PathSearchStep(D2DrlgOutRoomPa
       }
 
       const int nGCost = pNode->nGCost + DRLGOUTROOM_GetDirectionChangeCost(pNode, nX, nY);
-      const int nHCost = DRLGOUTROOM_EstimatePathDistance(nX, nY, nTargetX, nTargetY);
+      // codegen-chosen: the distance estimate written out with branches at this site
+      const int nRawDx = nX - nTargetX;
+      int nDx = nRawDx < 0 ? -nRawDx : nRawDx;
+      const int nRawDy = nY - nTargetY;
+      int nDy = nRawDy < 0 ? -nRawDy : nRawDy;
+      int nShorter = nDx;
+      if (nDx >= nDy) {
+        nShorter = nDy;
+        if (nDx > nDy) {
+          nDy = nDx;
+        }
+      }
+      const int nHCost = nShorter + 2 * nDy;
       const int nFCost = nHCost + nGCost;
       if (nFCost > nMaxFCost) {
         pNode = DRLGOUTROOM_AdvancePathDirection(ppNodeList, pNode);
