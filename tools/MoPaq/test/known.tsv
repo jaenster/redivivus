@@ -1,0 +1,12 @@
+# Expected differences between the 2024 originals and the rebuild: <regex on the case or file key> TAB
+# <class> TAB <cause>. Classes: storm = linking the 1.14d Storm instead of the 2024 one; wine = only under wine; orig-bug = an
+# original defect that cannot come out the same; ours = a reconstruction defect (none open). README.md
+# explains each one.
+^c(0[1-35-79]|1[0-2])_	orig-bug	x64 original mpqcmp faults in s_ScanListFile (mpqcmp.cpp:704, be1->flags of block 0xFFFFFFFF); the i686 rebuild reads 16 bytes before the block table instead and goes on
+^c0[48]_	storm	names with / (mopaq stores them so): the 2024 SFile cannot open them, the 1.14d SFile can
+^(r_w\d+t?_moextract|e03_\w+)$	storm	names with /: the 2024 SFile reports "Can't find file", the 1.14d SFile opens it and moextract stops at creating the subdirectory
+^file:x/(r_w\d+t?_moextract|e03_\w+)/	storm	files moextract writes after the first / name, which the rebuild never reaches (see the moextract rows)
+^u(09|11|14)_	storm	the 2024 SFile turns / into \ before it hashes a name, the 1.14d SFile hashes the name as given: u09/u11 (stored with /) are found only by 1.14d, u14 (a Blizzard name stored with \, asked with /) only by 2024
+^(r_w36_mocheck|b_ver-IX86-1_mocheck)$	storm	SFileAuthenticateArchive: the 1.14d Storm loads the weak-signature key from a BLIZZARDKEY resource the tools do not carry, so it returns 0 (unable) where 2024 returns 2 (bad) or 5 (authentic)
+^file:out/w4[34]\.mpq$	orig-bug	non-ASCII name: Hash() indexes s_hashsource[hashtype][char] with a signed char, so hash type 0 (the slot) reads memory before the table, different in every build
+^(r_w11_modump|r_w41_modump|d10_ext_listfile)$	wine	both builds fault at modump.cpp:1390 (HashToName returns NULL); under wine only, the original loses its unflushed stdout and the rebuild (UCRT) does not. Identical on Windows

@@ -70,5 +70,10 @@ and the row below says so.
   key container and the file mapping are left behind; the 2024 build cleans them up.
 - On x86, `src/sign.cpp` gets `__cdecl` trampolines from `GetProcAddress` (`cdecl_procs.cpp`). The
   source declares its CryptoAPI pointers without a calling convention, which only works on x64.
-- The 1.14d SFile hashes `/` and `\` the same; the 2024 SFile does not. An archive that `mopaq -r`
-  built with `/` paths opens under both names here, but only under the `/` name in the originals.
+- The 2024 SFile turns `/` into `\` before it hashes a name; the 1.14d SFile hashes the name as given.
+  mopaq stores nested names with `/`, so the originals cannot open them by name and the rebuild can;
+  a Blizzard name stored with `\` opens under `/` in the originals only. Measured on Windows, see
+  ../test/README.md.
+- `SFileAuthenticateArchive` (1.14d) loads the weak-signature key from a `BLIZZARDKEY` resource the
+  tools do not carry, so it reports "unable to authenticate" where 2024 reports a bad or authentic
+  signature.
