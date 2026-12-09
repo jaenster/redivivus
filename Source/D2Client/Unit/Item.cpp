@@ -567,7 +567,9 @@ static void ITEM_RecalcAllEquippedItems_EBX(D2UnitStrc * pUnit) {
       }
 
       D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_DISABLED, 1);
-      ITEM_RemoveItemFromBodyAndRecalc(pUnit, pItem, D2Common::Units::GetItemComponent(pUnit, pItem));
+      // codegen-chosen: the component held in a local
+      const int nComponent = D2Common::Units::GetItemComponent(pUnit, pItem);
+      ITEM_RemoveItemFromBodyAndRecalc(pUnit, pItem, nComponent);
       bChanged = TRUE;
     }
 
