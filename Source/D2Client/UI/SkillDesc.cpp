@@ -2900,7 +2900,8 @@ static D2_INLINE BOOL SKILLDESC_DescLine8_AppendToHit(int32_t eSkill, D2UnitStrc
 }
 
 // 1.14d mac: 000e9347
-static int __stdcall SKILLDESC_FormatMissileDamage(int32_t nMinDamage, int32_t nMaxDamage, uint16_t wDmgTypeStringId, uint16_t * wszText) {
+// codegen-chosen: parameter order string id, text, min, max (the file-local register convention)
+static int __stdcall SKILLDESC_FormatMissileDamage(uint16_t wDmgTypeStringId, uint16_t * wszText, int32_t nMinDamage, int32_t nMaxDamage) {
     uint16_t wszNumBuf[32];
     char szFormattedA[32];
     for (int iFill = 0; iFill < 32; iFill++) {
@@ -2971,13 +2972,14 @@ static void __stdcall SKILLDESC_DescLine16_MissileDamage(D2UnitStrc * pOwner, D2
       break;
     }
 
-    SKILLDESC_FormatMissileDamage(nMaxDmgRaw, nMaxDamage, wElemLocaleId, wszText);
+    SKILLDESC_FormatMissileDamage(wElemLocaleId, wszText, nMaxDmgRaw, nMaxDamage);
 }
 
-static void __stdcall SKILLDESC_DescLine1B_AppendDamage(D2UnitStrc * pUnit, int32_t nSkillLevel, int32_t eSkillId, uint16_t * wszText) {
-    int32_t nMinDmgScaled = D2Common::Skills::SERVER_MinDamage(pUnit, eSkillId, nSkillLevel, 1);
-    int32_t nMaxDmgScaled = D2Common::Skills::SERVER_MaxDamage(pUnit, eSkillId, nSkillLevel, 1);
-    SKILLDESC_FormatMissileDamage(nMinDmgScaled * 0x4b >> 8, nMaxDmgScaled * 0x4b >> 8, 0x10a1, wszText);
+// codegen-chosen: parameter order unit, text, skill, level; each bound scaled as it is read
+static int __stdcall SKILLDESC_DescLine1B_AppendDamage(D2UnitStrc * pUnit, uint16_t * wszText, int32_t eSkillId, int32_t nSkillLevel) {
+    const int32_t nMinDmgScaled = D2Common::Skills::SERVER_MinDamage(pUnit, eSkillId, nSkillLevel, 1) * 0x4b >> 8;
+    const int32_t nMaxDmgScaled = D2Common::Skills::SERVER_MaxDamage(pUnit, eSkillId, nSkillLevel, 1) * 0x4b >> 8;
+    return SKILLDESC_FormatMissileDamage(0x10a1, wszText, nMinDmgScaled, nMaxDmgScaled);
 }
 
 static void __stdcall SKILLDESC_DescLine1A_SkillDamage(uint16_t * wszText, D2SkillsTxt * pSkillsTxt, D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkillLevel) {
@@ -3010,7 +3012,7 @@ static void __stdcall SKILLDESC_DescLine1A_SkillDamage(uint16_t * wszText, D2Ski
       break;
     }
 
-    SKILLDESC_FormatMissileDamage(nMinDmgRaw, nMaxDmgRaw, wDmgTypeStringId, wszText);
+    SKILLDESC_FormatMissileDamage(wDmgTypeStringId, wszText, nMinDmgRaw, nMaxDmgRaw);
 }
 
 // 1.14d mac: 000e1852
@@ -3810,7 +3812,7 @@ BOOL __fastcall SKILLDESC_ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOut
         if ((uint16_t)nTextB != 0x1506) {
           D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
         }
-        SKILLDESC_DescLine1B_AppendDamage(pUnit, nSkillLevel, eSkill, pwszOutput);
+        SKILLDESC_DescLine1B_AppendDamage(pUnit, pwszOutput, eSkill, nSkillLevel);
         break;
       case 28:
       {
