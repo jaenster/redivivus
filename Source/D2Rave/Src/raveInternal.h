@@ -24,7 +24,20 @@
 #include "Redivivus/Platform/MacClassic/MacClassicDrawSprocket.h"
 #include "Redivivus/Platform/MacClassic/MacClassicBink.h"
 #include "Source/D2Rave/D2Rave.h"
-#include "Source/D2Client/D2GfxSettingsStrc.h"
+
+// The settings D2gfx hands every renderer's InitPerspective (D2Client/D2GfxSettingsStrc.h; the
+// stub-only PowerPC check cannot include that header, so the same guarded definition is here).
+#ifndef D2_DEFINED_D2GfxSettingsStrc
+#define D2_DEFINED_D2GfxSettingsStrc
+struct D2GfxSettingsStrc {
+    /* 0x00 */ int32_t bPerspectiveEnabled;
+    /* 0x04 */ int32_t bPerspectiveCapable;
+    /* 0x08 */ int32_t bLowQuality;
+    /* 0x0C */ int nGamma;
+    /* 0x10 */ int32_t bVSync;
+    /* 0x14 */ int32_t bBlendedShadows;
+};
+#endif
 
 // Every D2Rave file ends with a 12-byte __sinit_<file> that copies +infinity into a file-local
 // float: a header-scope static initialised from MSL's __float_huge (HUGE_VALF is not a
