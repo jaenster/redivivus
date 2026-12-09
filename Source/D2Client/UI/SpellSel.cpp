@@ -1279,9 +1279,10 @@ static inline int32_t SPELLSEL_GetSkillTreeColumnOffset(char cSkillColumn) {
     return 0;
 }
 
-static inline void __thiscall SPELLSEL_DrawTabHeader(uint16_t * pThis, int32_t nYOffset) {
-    const int nRight = WindowSizeX - Inv::gnPanelOffsetX;
-    ui::UI_DrawTextCentered(nRight - 0x5a, Inv::gnPanelOffsetY + Inv::ScreenSizeY + nYOffset - 0x1e0, nRight, pThis, 0);
+// codegen-chosen: __stdcall, the row first into its own local, the right edge spelled twice
+static inline void __stdcall SPELLSEL_DrawTabHeader(uint16_t * pThis, int32_t nYOffset) {
+    const int nTextY = Inv::gnPanelOffsetY + Inv::ScreenSizeY + nYOffset - 0x1e0;
+    ui::UI_DrawTextCentered(WindowSizeX - Inv::gnPanelOffsetX - 0x5a, nTextY, WindowSizeX - Inv::gnPanelOffsetX, pThis, 0);
 }
 
 void __stdcall SPELLSEL_DrawSkilltreeBackground(DC6 * pDC6, int32_t nSkillTreeTab) {
