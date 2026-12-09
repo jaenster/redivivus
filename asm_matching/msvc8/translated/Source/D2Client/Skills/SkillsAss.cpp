@@ -28,7 +28,7 @@
 namespace D2Client { namespace SKILLS { namespace SkillsAss {
 
 // 1.14d mac: 00085ae9
-D2_INLINE BOOL __fastcall Skills_CltStFunc_CheckTargetLivingAndOutOfTown(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall Skills_CltStFunc_CheckTargetLivingAndOutOfTown(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2UnitStrc* pUnit_00 = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (!pUnit_00) {
       return 0;
@@ -53,7 +53,21 @@ D2_INLINE BOOL __fastcall Skills_CltStFunc_CheckTargetLivingAndOutOfTown(D2UnitS
 
 // 1.14d mac: 00085b50
 BOOL __fastcall Skills_CltDoFunc_Ass_Melee_TargetValidate(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    if (!Skills_CltStFunc_CheckTargetLivingAndOutOfTown(pUnit, eSkill, nSkillLvl)) {
+    // The target check as the original expands it here: a result flag set from a switch on the
+    // target's type.
+    // codegen-chosen: the expanded target check written in place with a result flag and a switch
+    BOOL bValid = 0;
+    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    if (pTarget && !D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit)) && !D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pTarget))) {
+      switch ((int32_t)pTarget->eUnitType) {
+        case UNIT_PLAYER:
+        case UNIT_MONSTER:
+          bValid = UNIT::CUnit::CanInteractWith(pUnit, pTarget);
+          break;
+      }
+    }
+
+    if (!bValid) {
       return 0;
     }
     if (pUnit) {

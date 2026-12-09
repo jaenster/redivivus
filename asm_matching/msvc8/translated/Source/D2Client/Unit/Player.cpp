@@ -521,7 +521,8 @@ static void __stdcall CLIENT_PlayIndexedUnitSound(D2UnitStrc * pUnit, int32_t nS
 }
 
 // 1.14d mac: 001244e2
-static uint32_t __stdcall PLAYER_CheckSkillUsability(int * pnUsabilityCode, D2UnitStrc * pUnit, D2SkillStrc * * ppSkill) {
+// codegen-chosen: parameter order skill slot, usability code, unit (it sets the file-local register convention)
+static uint32_t __stdcall PLAYER_CheckSkillUsability(D2SkillStrc * * ppSkill, int * pnUsabilityCode, D2UnitStrc * pUnit) {
     D2SkillsTxt* pSkillsTxt;
     D2SkillStrc* pSkill;
     D2UnitStrc* pPlayerUnit_lcl = GetPlayerUnit_UI();
@@ -555,9 +556,23 @@ static uint32_t __stdcall PLAYER_CheckSkillUsability(int * pnUsabilityCode, D2Un
     return 0;
 }
 
+// The skill check over an under-mouse record. Its callers expand it; the original also keeps an
+// uncalled copy, which VC8 gives the original's register convention only as a file-local function
+// it sees called, so that copy exists for VC8 with a keeper that calls it.
+// codegen-chosen: file-local under VC8 with an added caller
+#if defined(_MSC_VER) && _MSC_VER < 1800
+static __declspec(noinline) uint32_t __stdcall PLAYER_CheckUnderMouseSkill(D2UnderMouseStrc * pUnderMouse, int * pnUsabilityCode) {
+    return PLAYER_CheckSkillUsability(&pUnderMouse->pSkill, pnUsabilityCode, pUnderMouse->pPlayer);
+}
+
+void __fastcall PLAYER_KeepCheckUnderMouseSkill(D2UnderMouseStrc * pUnderMouse, int * pnUsabilityCode) {
+    PLAYER_CheckUnderMouseSkill(pUnderMouse, pnUsabilityCode);
+}
+#endif
+
 // Extern entry for hand-written callers: PLAYER_CheckSkillUsability itself keeps its unit's linkage.
 uint32_t __stdcall PLAYER_CheckSkillUsability_Extern(int * pnUsabilityCode, D2UnitStrc * pUnit, D2SkillStrc * * ppSkill) {
-    return ::D2Client::UNIT::Player::PLAYER_CheckSkillUsability(pnUsabilityCode, pUnit, ppSkill);
+    return ::D2Client::UNIT::Player::PLAYER_CheckSkillUsability(ppSkill, pnUsabilityCode, pUnit);
 }
 
 // @sourcefile .\UNIT\Player.cpp
@@ -568,7 +583,7 @@ static uint32_t __stdcall PLAYER_ValidateSkillMessage(int * pnUsabilityCode, D2U
       return 1;
     }
 
-    uint32_t bUsable = PLAYER_CheckSkillUsability(pnUsabilityCode, pUnit, &pSkill);
+    uint32_t bUsable = PLAYER_CheckSkillUsability(&pSkill, pnUsabilityCode, pUnit);
     if (!bUsable) {
       return 0;
     }
@@ -993,7 +1008,7 @@ static int PLAYER_ExecuteSkillWithAura(D2UnderMouseStrc * pUnderMouse, eD2UnitTy
 // 1.14d mac: 00123acd
 static void __stdcall PLAYER_ExecuteSkillAtUnit(eD2UnitType eTargetUnitType, int32_t nTargetGUID, D2UnderMouseStrc * pUnderMouse) {
     D2SkillStrc** ppSkill = &pUnderMouse->pSkill;
-    uint32_t bUsable = PLAYER_CheckSkillUsability(nullptr, pUnderMouse->pPlayer, ppSkill);
+    uint32_t bUsable = PLAYER_CheckSkillUsability(ppSkill, nullptr, pUnderMouse->pPlayer);
     if (!bUsable) {
       return;
     }
@@ -1517,7 +1532,7 @@ static void INPUT_ExecuteSkillCommand(D2UnderMouseStrc * pUnderMouse) {
       bIsInteractable = dwFlags & 0x20;
       if (bIsInteractable || dwFlags & 2 && nWeaponClass != 1) {
         nWeaponClass = 0;
-        bValid = PLAYER_CheckSkillUsability(&nWeaponClass, pUnderMouse->pPlayer, ppSkill);
+        bValid = PLAYER_CheckSkillUsability(ppSkill, &nWeaponClass, pUnderMouse->pPlayer);
         if (!bValid) {
           return;
         }
@@ -1544,7 +1559,7 @@ static void INPUT_ExecuteSkillCommand(D2UnderMouseStrc * pUnderMouse) {
           if (*ppSkill) {
             pSkillsTxt2 = D2Common::Skills::GetSkillsTxt(*ppSkill);
             if (pSkillsTxt2 && pSkillsTxt2->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
-              bValid = PLAYER_CheckSkillUsability(nullptr, pUnderMouse->pPlayer, ppSkill);
+              bValid = PLAYER_CheckSkillUsability(ppSkill, nullptr, pUnderMouse->pPlayer);
               if (!bValid) {
                 return;
               }
@@ -1601,7 +1616,7 @@ static void INPUT_ExecuteSkillCommand(D2UnderMouseStrc * pUnderMouse) {
             }
           }
           if (dwFlags & 0x20) {
-            bValid = PLAYER_CheckSkillUsability(nullptr, pUnderMouse->pPlayer, ppSkill);
+            bValid = PLAYER_CheckSkillUsability(ppSkill, nullptr, pUnderMouse->pPlayer);
             if (!bValid) {
               return;
             }

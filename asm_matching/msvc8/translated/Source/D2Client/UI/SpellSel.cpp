@@ -1279,9 +1279,10 @@ static inline int32_t SPELLSEL_GetSkillTreeColumnOffset(char cSkillColumn) {
     return 0;
 }
 
-static inline void __fastcall SPELLSEL_DrawTabHeader(uint16_t * pThis, int, int32_t nYOffset) {
-    const int nRight = WindowSizeX - Inv::gnPanelOffsetX;
-    ui::UI_DrawTextCentered(nRight - 0x5a, Inv::gnPanelOffsetY + Inv::ScreenSizeY + nYOffset - 0x1e0, nRight, pThis, 0);
+// codegen-chosen: __stdcall, the row first into its own local, the right edge spelled twice
+static inline void __stdcall SPELLSEL_DrawTabHeader(uint16_t * pThis, int32_t nYOffset) {
+    const int nTextY = Inv::gnPanelOffsetY + Inv::ScreenSizeY + nYOffset - 0x1e0;
+    ui::UI_DrawTextCentered(WindowSizeX - Inv::gnPanelOffsetX - 0x5a, nTextY, WindowSizeX - Inv::gnPanelOffsetX, pThis, 0);
 }
 
 void __stdcall SPELLSEL_DrawSkilltreeBackground(DC6 * pDC6, int32_t nSkillTreeTab) {
@@ -1309,72 +1310,72 @@ void __stdcall SPELLSEL_DrawSkilltreeBackground(DC6 * pDC6, int32_t nSkillTreeTa
 }
 
 void __stdcall DRAW_UI_SkillsWindow_II() {
-    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1083), 0, 0x19);
-    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1084), 0, 0x25);
-    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1085), 0, 0x31);
+    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1083), 0x19);
+    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1084), 0x25);
+    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1085), 0x31);
     if (nD2PlayerClassID == CLASS_AMAZON) {
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1088), 0, 0x96);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1089), 0, 0xa2);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0, 0xae);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108a), 0, 0x102);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108b), 0, 0x10e);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0, 0x11a);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108c), 0, 0x167);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108d), 0, 0x173);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0, 0x17f);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1088), 0x96);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1089), 0xa2);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0xae);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108a), 0x102);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108b), 0x10e);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0x11a);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108c), 0x167);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108d), 0x173);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0x17f);
       return;
     }
     if (nD2PlayerClassID == CLASS_PALADIN) {
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108e), 0, 0x9c);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108f), 0, 0xa8);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1090), 0, 0x108);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108f), 0, 0x114);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1091), 0, 0x172);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0, 0x17e);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108e), 0x9c);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108f), 0xa8);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1090), 0x108);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108f), 0x114);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1091), 0x172);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0x17e);
       return;
     }
     if (nD2PlayerClassID == CLASS_NECROMANCER) {
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1092), 0, 0x9c);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0, 0xa8);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1093), 0, 0x102);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1094), 0, 0x10e);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0, 0x11a);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1095), 0, 0x178);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1092), 0x9c);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0xa8);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1093), 0x102);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1094), 0x10e);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0x11a);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1095), 0x178);
       return;
     }
     if (nD2PlayerClassID == CLASS_BARBARIAN) {
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1096), 0, 0xa2);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1097), 0, 0x108);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1098), 0, 0x114);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1097), 0, 0x172);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0, 0x17e);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1096), 0xa2);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1097), 0x108);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1098), 0x114);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1097), 0x172);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0x17e);
       return;
     }
     if (nD2PlayerClassID == CLASS_SORCERESS) {
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1099), 0, 0x9c);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0, 0xa8);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x109a), 0, 0x108);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0, 0x114);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x109b), 0, 0x172);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0, 0x17e);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1099), 0x9c);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0xa8);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x109a), 0x108);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0x114);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x109b), 0x172);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0x17e);
       return;
     }
     if (nD2PlayerClassID == CLASS_ASSASSIN) {
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f4), 0, 0x96);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f5), 0, 0xa2);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f2), 0, 0x108);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f3), 0, 0x114);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f1), 0, 0x172);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f4), 0x96);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f5), 0xa2);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f2), 0x108);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f3), 0x114);
+      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f1), 0x172);
       return;
     }
     if (nD2PlayerClassID != CLASS_DRUID) {
       return;
     }
 
-    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f0), 0, 0xa2);
-    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57ee), 0, 0x108);
-    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57ef), 0, 0x114);
-    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57ed), 0, 0x172);
+    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f0), 0xa2);
+    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57ee), 0x108);
+    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57ef), 0x114);
+    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57ed), 0x172);
 }
 
 // 1.14d mac: 000e9eed

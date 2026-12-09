@@ -962,7 +962,9 @@ static uint8_t * __stdcall GFX_LoadCompositCof(uint8_t * * pnOutCofData, uint32_
       }
 
       pNewEntry->nAnimMode = nAnimMode;
-      pNewEntry->nWeaponParam = nWeaponParam;
+      // codegen-chosen: the store goes through a reference, which keeps it ahead of the next one
+      int& nEntryWeaponParam = pNewEntry->nWeaponParam;
+      nEntryWeaponParam = nWeaponParam;
       pNewEntry->pCofDataArray = pCofEntry;
       pNewEntry->pNext = pGfxInfo->pGfxInfoUnk;
       pGfxInfo->pGfxInfoUnk = pNewEntry;

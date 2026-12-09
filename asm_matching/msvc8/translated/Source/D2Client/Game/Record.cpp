@@ -109,40 +109,22 @@ void __stdcall AddGameEntry(uint32_t uMsg, WPARAM wParam, LPARAM lParam) {
 
 // Game-record WndProc filter: if recording is active (SettedUp != 0), accepts WM_CLOSE (0x10), WM_KEYDOWN (0x100), WM_KEYUP (0x101), WM_CHAR (0x102), WM_COMMAND (0x111), and mouse button/move messages (0x200–0x205), forwarding them to AddGameEntry for playback recording. All other messages are silently dropped.
 void __fastcall HandleWinProcMsg(uint32_t uMsg, WPARAM wParam, LPARAM lParam) {
-    if (!SettedUp) {
-      return;
-    }
-    if (uMsg <= 0x111) {
-      if (uMsg != 0x111) {
-        switch (uMsg) {
-          case 0x10:
-
-          case 0x100:
-
-          case 0x101:
-
-          case 0x102:
-            break;
-          default:
-            return;
-        }
-      }
-
-      record_message:
-      AddGameEntry(uMsg, wParam, lParam);
-    } else {
+    if (SettedUp) {
+      // codegen-chosen: one switch with two identical forwarding arms (return and break)
       switch (uMsg) {
+        case 0x100:
         case 0x200:
-
+          AddGameEntry(uMsg, wParam, lParam);
+          return;
+        case 0x10:
+        case 0x101:
+        case 0x102:
+        case 0x111:
         case 0x201:
-
         case 0x202:
-
         case 0x204:
-
         case 0x205:
-          goto record_message;
-        default:
+          AddGameEntry(uMsg, wParam, lParam);
           break;
       }
     }

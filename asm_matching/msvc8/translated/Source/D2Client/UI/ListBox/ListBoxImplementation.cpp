@@ -488,6 +488,20 @@ uint32_t __fastcall GetItemUserData(::ListBoxImplementation * pThis, int, int nI
     return 0;
 }
 
+// The scroll bar's middle tiles. The original addresses the scroll bar's three fields through
+// one base pointer here, which decides the operand order of the row address.
+// codegen-chosen: forced-inline tile loop over a pointer to nScrollBarX/nScrollBarY/nScrollBarTileCount
+static D2_FORCEINLINE int LISTBOX_DrawScrollBarTiles(int * pScrollBar, D2GfxDataStrc * pGfxData) {
+    // pScrollBar: nScrollBarX, nScrollBarY, nScrollBarTileCount
+    int nTile;
+    for (nTile = 0; nTile < pScrollBar[2]; nTile++) {
+      pGfxData->nFrameNumber = 13;
+      D2gfx::D2GFX::D2GFX_DrawImage(pGfxData, pScrollBar[0], pScrollBar[1] + 12 * (nTile + 1), -1, DRAW_SOLID, nullptr);
+    }
+
+    return nTile;
+}
+
 void __fastcall Draw(::ListBoxImplementation * pThis, int) {
     RECT rcFrame;
     rcFrame.top = pThis->nPosY;
@@ -505,11 +519,7 @@ void __fastcall Draw(::ListBoxImplementation * pThis, int) {
     sGfxData.nDirection = 0;
     D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pThis->nScrollBarX, pThis->nScrollBarY, -1, DRAW_SOLID, nullptr);
 
-    int nTile;
-    for (nTile = 0; nTile < (int)pThis->nScrollBarTileCount; nTile++) {
-      sGfxData.nFrameNumber = 13;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pThis->nScrollBarX, pThis->nScrollBarY + 12 * nTile + 12, -1, DRAW_SOLID, nullptr);
-    }
+    int nTile = LISTBOX_DrawScrollBarTiles(&pThis->nScrollBarX, &sGfxData);
 
     sGfxData.nFrameNumber = pThis->bScrollDownPressed ? 10 : 8;
     D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pThis->nScrollBarX, pThis->nScrollBarY + 12 * nTile, -1, DRAW_SOLID, nullptr);

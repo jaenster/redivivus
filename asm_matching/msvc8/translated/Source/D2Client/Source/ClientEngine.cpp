@@ -1121,8 +1121,15 @@ void __fastcall CLIENT_SpawnMonstersAroundUnit(D2UnitStrc * pUnit, int32_t nMons
     POINT ptCenter;
     D2Common::Units::GetCoords(pUnit, &ptCenter);
     for (int nAttempt = 0; nAttempt < 10; nAttempt++) {
-      const int nX = ptCenter.x + D2_SeedRoll(&pUnit->sSeed) % 5 - 2;
-      const int nY = ptCenter.y + D2_SeedRoll(&pUnit->sSeed) % 5 - 2;
+      // codegen-chosen: both seed steps written out, high word plus product, through one 64-bit local
+      uint64_t lSeed = (uint32_t)pUnit->sSeed.nSeedHigh + 0x6ac690c5LL * (uint32_t)pUnit->sSeed.nSeedLow;
+      pUnit->sSeed.nSeedHigh = (uint32_t)(lSeed >> 32);
+      pUnit->sSeed.nSeedLow = (uint32_t)lSeed;
+      const int nX = ptCenter.x + (uint32_t)lSeed % 5 - 2;
+      lSeed = (uint32_t)pUnit->sSeed.nSeedHigh + 0x6ac690c5LL * (uint32_t)pUnit->sSeed.nSeedLow;
+      pUnit->sSeed.nSeedHigh = (uint32_t)(lSeed >> 32);
+      pUnit->sSeed.nSeedLow = (uint32_t)lSeed;
+      const int nY = ptCenter.y + (uint32_t)lSeed % 5 - 2;
       pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
       if (D2Common::Collision::CheckCollision_BlockAll_Width(pRoom, nX, nY, (eD2CollisionUnitSize)pMonStats2->SizeX, 0x3f11) == COLLIDE_NONE) {
         UNIT::CUnit::CreateMissileOrMonster(nMonsterClassId, nX, nY, UNIT_MONSTER, 0);
@@ -1970,7 +1977,10 @@ static void CLIENT_SpawnWorldstoneChipDebris(D2UnitStrc * pUnit) {
     pUnit->sSeed.nSeedLow = sSeed.nSeedLow;
     if ((int)(sSeed.nSeedLow % 100) < 5) {
       sSeed = D2_SEED_NEXT(sSeed);
-      pUnit->sSeed = sSeed;
+      // codegen-chosen: the seed stored through a reference, low word first
+      D2SeedStrc& rSeed = pUnit->sSeed;
+      rSeed.nSeedLow = sSeed.nSeedLow;
+      rSeed.nSeedHigh = sSeed.nSeedHigh;
       nMissileId = (sSeed.nSeedLow & 3) + MISSILE_WorldStoneChip1;
       nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) + D2_SeedRoll(&pUnit->sSeed) % 60 - 30;
       nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) + D2_SeedRoll(&pUnit->sSeed) % 60 - 30;

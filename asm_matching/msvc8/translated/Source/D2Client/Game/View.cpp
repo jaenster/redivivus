@@ -390,6 +390,28 @@ void __fastcall GAMEVIEW_PrepareScene(D2GameViewStrc * pGameView, uint32_t nFlag
     pGameView->nFlags &= -2;
 }
 
+// One seed step from the given words, stored back high word first.
+static D2_FORCEINLINE uint32_t VIEW_SeedStepFrom(D2SeedStrc * pSeed, uint32_t nLow, uint32_t nHigh) {
+    const uint64_t lNext = nHigh + 0x6ac690c5LL * nLow;
+    pSeed->nSeedHigh = (uint32_t)(lNext >> 32);
+    pSeed->nSeedLow = (uint32_t)lNext;
+    return (uint32_t)lNext;
+}
+
+// A seeded roll below nMax (0 for an empty range); modulo for other sizes, a mask for powers of two.
+// codegen-chosen: forced-inline roll that reads both seed words before the power-of-two test
+static D2_FORCEINLINE uint32_t VIEW_SeedRollBelow(D2SeedStrc * pSeed, int32_t nMax) {
+    if (nMax <= 0) {
+      return 0;
+    }
+    const uint32_t nLow = pSeed->nSeedLow;
+    const uint32_t nHigh = pSeed->nSeedHigh;
+    if ((nMax - 1) & nMax) {
+      return VIEW_SeedStepFrom(pSeed, nLow, nHigh) % (uint32_t)nMax;
+    }
+    return VIEW_SeedStepFrom(pSeed, nLow, nHigh) & (uint32_t)(nMax - 1);
+}
+
 // 1.14d mac: 0007db33
 void __stdcall VIEW_GenerateRandomViewParams(int32_t nStarIndex, int32_t bRespawn) {
     int32_t* const pStarX = &gaArcaneStarXPos[nStarIndex];
@@ -397,7 +419,7 @@ void __stdcall VIEW_GenerateRandomViewParams(int32_t nStarIndex, int32_t bRespaw
     const int32_t nStarXPos = bRespawn ? (D2_SeedRoll(pStarSeed) & 7) + UI::SpellSel::WindowSizeX - 1 : D2Common::Seed::UNIT_GetModuloFromSeed(pStarSeed, UI::SpellSel::WindowSizeX);
     const int nWindowHeight = UI::ui::WindowSizeY;
     *pStarX = nStarXPos;
-    gaArcaneStarYPos[nStarIndex] = D2_SeedRollLimited(pStarSeed, nWindowHeight);
+    gaArcaneStarYPos[nStarIndex] = VIEW_SeedRollBelow(pStarSeed, nWindowHeight);
     gaArcaneStarXVelocity[nStarIndex] = -(int)(D2_SeedRoll(pStarSeed) % 5) - 1;
     gaArcaneStarColors[nStarIndex] = gaArcaneStarColorTable[D2_SeedRoll(pStarSeed) & 7];
 }
