@@ -3168,12 +3168,21 @@ int __fastcall _x44PacketHandler(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWORD 
       D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pPlayer, ".\\OBJECTS\\ObjMode.cpp", 0x1135);
       sPacket.nPacketId = 'X';
       sPacket.nUnitGUID = dwObjectGUID;
+      // codegen-chosen: the object's mode read ahead of the switch and two identical arms on it
+      const int nObjectMode = pObject->eAnimMode.eObjectMode;
       switch (nParam) {
         case 2:
-          sPacket.nUIType = 1;
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
-          D2Common::Units::ChangeAnimMode(pObject, 0);
-          UNIT::SUnit::ClearInteractInfo(pPlayer);
+          if (nObjectMode == eD2ObjectAnimMode_ns::Special1) {
+            sPacket.nUIType = 1;
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+            D2Common::Units::ChangeAnimMode(pObject, 0);
+            UNIT::SUnit::ClearInteractInfo(pPlayer);
+          } else {
+            sPacket.nUIType = 1;
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+            D2Common::Units::ChangeAnimMode(pObject, 0);
+            UNIT::SUnit::ClearInteractInfo(pPlayer);
+          }
           return 1;
 
         case 3: {
@@ -3201,7 +3210,7 @@ int __fastcall _x44PacketHandler(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWORD 
           GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
           if (sPacket.nUIState == 1) {
             D2Common::Units::ChangeAnimMode(pObject, 1);
-            D2ObjectsTxt* pTxtObjects = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(UnitGetClass(pObject));
+            D2ObjectsTxt* pTxtObjects = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(GetClassIdInline(pObject));
             if (UnitGetClass(pObject) == 0x98) {
               D2Common::Units::ChangeAnimMode(pObject, 2);
               Quests::QUESTS::A2Q6::Q14_OnStaffUsedInOrifice(pGame, pPlayer, pObject);
