@@ -31,7 +31,7 @@
 4	Source/D2Client/Engine/Gfx.cpp
 1	Source/D2Client/Engine/GfxUtil.cpp
 2	Source/D2Client/Game/Game/stpl_SGAMEDATA.cpp
-2	Source/D2Client/Game/PalShift.cpp
+1	Source/D2Client/Game/PalShift.cpp
 3	Source/D2Client/Game/Rendering.cpp
 2	Source/D2Client/Game/SCmd.cpp
 2	Source/D2Client/Game/Wall2.cpp
@@ -105,7 +105,7 @@
 1	Source/D2Glide/Src/glVertex.cpp
 1	Source/D2Headers/d2_platform.h
 9	Source/D2Hell/D2HellRoot.cpp
-1	Source/D2Lang/Unicode/UNISYS.cpp
+3	Source/D2Lang/Unicode/UNISYS.cpp
 8	Source/D2Launch/Launcher.cpp
 4	Source/D2Launch/Src/CharSel.cpp
 2	Source/D2Launch/Src/MainMenus.cpp
