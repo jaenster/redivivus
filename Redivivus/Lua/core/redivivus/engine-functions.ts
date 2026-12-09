@@ -12480,6 +12480,7 @@ export interface NS_D2Game_UNIT_SUnitDmg<T extends Tier> {
     readonly "DAMAGE_ApplyManaToUnit": EngineFunction<(this: void, nManaAmount: number, pUnit: U<T> | undefined) => number>;
     readonly "DAMAGE_ApplyMonsterTypeBonusDamage": EngineFunction<(this: void, pUnit: U<T> | undefined, pDamage: P<T, "D2DamageStrc"> | undefined, pTarget: U<T> | undefined) => void>;
     readonly "DAMAGE_ApplyPoison": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, nPoisonRate: number, nPoisonFrames: number) => void>;
+    readonly "DAMAGE_ApplyResistPierce": EngineFunction<(this: void, pEntry: P<T, "D2ResistTableEntry"> | undefined, pCtx: P<T, "D2DamageContext"> | undefined, nResist: number) => number>;
     readonly "DAMAGE_ApplyStun": EngineFunction<(this: void, pUnit: U<T> | undefined, nStunFrames: number, pUnit2: U<T> | undefined) => void>;
     /** Cannot be overridden: it is inlined (always_inline) at its call sites, so an override would miss them. */
     readonly "DAMAGE_ApplyTargetArmorClassReduction": RefusedFunction;
