@@ -2799,34 +2799,28 @@ static BOOL D2COMP_ValidateAndLoadCOFForUnit(D2CharSelCompStrc * pCompUnit) {
     }
 }
 
-void __fastcall D2COMP_UnlinkCompositeUnit(D2CharSelStrc * pCharSel) {
-#if D2_ARCH_X86
-    D2CharSelCompStrc* nNext = *(D2CharSelCompStrc**)(pCharSel->szCharname + 200); // steer-ok: the other store is in the other D2_ARCH arm
-    D2CharSelCompStrc* nPrev = *(D2CharSelCompStrc**)(pCharSel->szCharname + 0xc4); // steer-ok: the other store is in the other D2_ARCH arm
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-    // pCharSel is the composite unit (D2CharSelCompStrc); the x86 body reads its links at +0xc8/+0xc4.
-    D2CharSelCompStrc* nNext = ((D2CharSelCompStrc*)pCharSel)->pPrev;
-    D2CharSelCompStrc* nPrev = ((D2CharSelCompStrc*)pCharSel)->pNext;
-#endif
-    if (!nNext) {
-      gpCompositeUnitListHead = nPrev;
-      if (nPrev) {
-        nPrev->pPrev = 0;
-        D2_FREE_AT(pCharSel, ".\\Src\\D2Comp.cpp", 0x85a);
+void __fastcall D2COMP_UnlinkCompositeUnit(D2CharSelCompStrc * pCompUnit) {
+    D2CharSelCompStrc* pPrev = pCompUnit->pPrev;
+    D2CharSelCompStrc* pNext = pCompUnit->pNext;
+    if (!pPrev) {
+      gpCompositeUnitListHead = pNext;
+      if (pNext) {
+        pNext->pPrev = 0;
+        D2_FREE_AT(pCompUnit, ".\\Src\\D2Comp.cpp", 0x85a);
         return;
       }
     } else {
-      if (!nPrev) {
-        nNext->pNext = 0;
-        D2_FREE_AT(pCharSel, ".\\Src\\D2Comp.cpp", 0x85a);
+      if (!pNext) {
+        pPrev->pNext = 0;
+        D2_FREE_AT(pCompUnit, ".\\Src\\D2Comp.cpp", 0x85a);
         return;
       }
 
-      nNext->pNext = nPrev;
-      nPrev->pPrev = nNext;
+      pPrev->pNext = pNext;
+      pNext->pPrev = pPrev;
     }
 
-    D2_FREE_AT(pCharSel, ".\\Src\\D2Comp.cpp", 0x85a);
+    D2_FREE_AT(pCompUnit, ".\\Src\\D2Comp.cpp", 0x85a);
 }
 
 // 1.14d mac: 000414bf
@@ -2873,7 +2867,7 @@ void __stdcall D2COMP_DestroyCompositeUnit(D2CharSelCompStrc * pCharSel, int32_t
         return;
       }
 
-      D2COMP_UnlinkCompositeUnit((D2CharSelStrc*)pCharSel);
+      D2COMP_UnlinkCompositeUnit(pCharSel);
       return;
     }
 }

@@ -1429,13 +1429,15 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         int u = wsprintfA(cfOut, "{\"unit\":\"%08X\",\"cand\":[", (unsigned)(uintptr_t)pPl);
         for (int i = 0; i < (int)D2C_COUNTOF(apCand); i++) {
             char* p = (char*)apCand[i];
-            int ok = p && !IsBadReadPtr(p, 0xc0);
+            int ok = p && !IsBadReadPtr(p, offsetof(D2CharSelCompStrc, pGuildEmblemImage) + sizeof(void*));
             u += wsprintfA(cfOut + u, "%s{\"n\":\"%s\",\"p\":\"%08X\"", i ? "," : "",
                            aszName[i], (unsigned)(uintptr_t)p);
             if (ok) {
-                int cls = *(int*)(p + 0x1c), mode = *(int*)(p + 0x20), wc = *(int*)(p + 0x24);
+                // Read each candidate as the composite unit the COF loader takes (D2CharSelCompStrc).
+                const D2CharSelCompStrc* pComp = (const D2CharSelCompStrc*)p;
+                int cls = (int)pComp->nPlayerClassId, mode = pComp->nAnimMode, wc = pComp->nWeaponClass;
                 u += wsprintfA(cfOut + u, ",\"cls\":%d,\"mode\":%d,\"wc\":%d,\"cof\":\"%08X\",\"tok\":\"%08X\"",
-                               cls, mode, wc, (unsigned)*(uint32_t*)(p + 0xb8),
+                               cls, mode, wc, (unsigned)(uintptr_t)pComp->ppCofCacheEntries,
                                (wc >= 0 && wc < 15) ? (unsigned)D2Win::Src::D2Comp::gaCompWeaponClassTokens[wc] : 0xDEADBEEF);
             }
             u += wsprintfA(cfOut + u, "}");

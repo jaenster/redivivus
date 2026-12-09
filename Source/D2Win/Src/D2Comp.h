@@ -81,7 +81,7 @@ BOOL __fastcall D2COMP_DrawCompositeUnit(struct D2CharSelCompStrc * pCompUnit, i
 int32_t __stdcall D2COMP_TruncateStringToFitWidth(uint16_t * wszText, int32_t nMaxWidth);
 void __stdcall D2COMP_AddTextLineToLayout(uint16_t * wszText, uint8_t * pLayoutBase, int * pnLineCount, int * pnMaxWidth, int * pnTotalHeight);
 void * __fastcall D2COMP_ZeroBuffer512(void * pBuffer);
-void __fastcall D2COMP_UnlinkCompositeUnit(struct D2CharSelStrc * pCharSel);
+void __fastcall D2COMP_UnlinkCompositeUnit(struct D2CharSelCompStrc * pCompUnit);
 void __stdcall D2COMP_AllocSmallClientBlock();
 // Returns the code index (1..13) paired with the four-character weapon-class code nWeaponClassCode ('bow '..'ht2 ') in gaCompWeaponClassCodeMap, or 0 when the code is not in the map; the index selects gaCompWeaponClassByCodeIndex.
 // Provenance: 1.14d asm 00504370 (pair scan over gnCompWeaponClassCodeMapCount entries); no callers, the same scan is inlined in D2COMP_AllocTxt_EverythingItems.
