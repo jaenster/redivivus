@@ -255,10 +255,10 @@ void RaveDrawSolidRectEx(int nX1, int nY1, int nX2, int nY2, uint8_t nColor, int
     gpRaveDrawContext->drawVGouraud(gpRaveDrawContext, 4, kQAVertexMode_Fan, v, nullptr);
 }
 
-// Reads the D2Gfx settings dword at +0x14 (the caller is in raveFloor.cpp).
+// Reads the D2Gfx settings' bBlendedShadows (the caller is in raveSprite.cpp).
 // mac ppc classic/1.09d: 102b55f8 (1.00: 1007b764)
 int sRaveGetSettings14() {
-    return *(int *)((uint8_t *)gpRaveSettings + 0x14);
+    return gpRaveSettings->bBlendedShadows;
 }
 
 } // namespace D2Rave

@@ -24,6 +24,7 @@
 #include "Redivivus/Platform/MacClassic/MacClassicDrawSprocket.h"
 #include "Redivivus/Platform/MacClassic/MacClassicBink.h"
 #include "Source/D2Rave/D2Rave.h"
+#include "Source/D2Client/D2GfxSettingsStrc.h"
 
 // Every D2Rave file ends with a 12-byte __sinit_<file> that copies +infinity into a file-local
 // float: a header-scope static initialised from MSL's __float_huge (HUGE_VALF is not a
@@ -214,7 +215,7 @@ extern int gnRaveScreenWidth;                // 1052f114
 extern char gbRaveModeFlag;                  // 1052f118, per mode from gnRaveModeFlags
 extern uint8_t ** gpRavePaletteTable;        // 1052f11c
 extern void * gpRaveHelpers;                 // 1052f120, RaveInit's second argument
-extern void * gpRaveSettings;                // 1052f124, RaveInit's first argument
+extern D2GfxSettingsStrc * gpRaveSettings;   // 1052f124, RaveInit's first argument
 extern int gbRaveFastTexture;                // 1052f128, kQAFast_Texture (FastFeatures bit 2)
 extern CRaveTextures * gpRaveTextures;       // 1052efd4
 extern int gnRaveGamma;                      // 103f2794 = 155
@@ -287,7 +288,7 @@ int RaveCloseSurface();
 int RaveCreateSurface(void * hWindow, int nMode);
 int RaveRelease();
 void sRaveCloseAll();
-int RaveInit(void * pSettings, void * pHelpers);
+int RaveInit(D2GfxSettingsStrc * pSettings, void * pHelpers);
 int sInitRaveContext(int nMode);
 int sCloseRaveContext();
 int sInitRaveDrawSprocket(int nMode);

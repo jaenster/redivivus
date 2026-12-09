@@ -62,7 +62,8 @@ int gnRaveScreenWidth;
 char gbRaveModeFlag;
 uint8_t ** gpRavePaletteTable;
 void * gpRaveHelpers;
-void * gpRaveSettings;
+D2GfxSettingsStrc * gpRaveSettings;
+static_assert(sizeof(void*) != 4 || sizeof(D2GfxSettingsStrc) == 0x18, "D2GfxSettingsStrc is 0x18 bytes on 32-bit");
 int gbRaveFastTexture;
 CRaveTextures * gpRaveTextures;
 int gnRaveGamma = 155;
@@ -682,7 +683,7 @@ void sRaveCloseAll() {
 
 // Windows slot 1 (InitPerspective as 1.14d labels it; D2MOO's pfInit).
 // mac ppc classic/1.09d: 102b37c8 (1.00: 10079114)
-int RaveInit(void * pSettings, void * pHelpers) {
+int RaveInit(D2GfxSettingsStrc * pSettings, void * pHelpers) {
     gpRaveSettings = pSettings;
     gpRaveHelpers = pHelpers;
     LOGFILE_WriteStringToFile("RaveInit: Initializing for RAVE.");
@@ -796,7 +797,7 @@ int sInitRaveContext(int nMode) {
     }
     sRaveSpriteInit();
 
-    int nGamma = *(int *)((uint8_t *)gpRaveSettings + 0xc);
+    int nGamma = gpRaveSettings->nGamma;
     if (nGamma > 0xff) {
         nGamma = 0xff;
     }

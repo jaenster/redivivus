@@ -66,13 +66,12 @@ void RaveSetPerspectiveScale(int nCenterX, int nCenterY) {
     snRavePerspectiveCenterY = nCenterY;
 }
 
-// The D2Gfx settings' first dword when its second is set (the return is undefined otherwise;
+// The D2Gfx settings' bPerspectiveEnabled when bPerspectiveCapable is set (the return is undefined otherwise;
 // the caller only uses it in that case).
 // mac ppc classic/1.09d: 102b5f98 (1.00: 1007c31c)
 int sRaveGetCurrentTexture() {
-    const int * pSettings = (const int *)gpRaveSettings;
-    if (pSettings[1] != 0) {
-        return pSettings[0];
+    if (gpRaveSettings->bPerspectiveCapable != 0) {
+        return gpRaveSettings->bPerspectiveEnabled;
     }
     return 0;
 }
