@@ -722,7 +722,9 @@ int32_t __fastcall PLRSAVE_SerializeCorpseData(::SGAMEDATA * pGame, D2UnitStrc *
     pData += sizeof(sCorpse);
     nSize -= sizeof(sCorpse);
 
-    const int nWritten = SAVE_SerializeInventoryItems(pGame, pCorpseUnit, pCorpseUnit->pInventory, pData, nSize, 0, nParam, 0);
+    // codegen-chosen: the corpse's inventory is read into a temporary ahead of the call.
+    D2InventoryStrc* const pCorpseInventory = pCorpseUnit->pInventory;
+    const int nWritten = SAVE_SerializeInventoryItems(pGame, pCorpseUnit, pCorpseInventory, pData, nSize, 0, nParam, 0);
     if (nWritten <= 0) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x984);
       exit(-1);
@@ -1318,39 +1320,44 @@ static int Unreferenced_00532d90(uint32_t * pnBytesConsumed) {
 
 // 1.14d mac: 00208772
 int __fastcall _oldSaveGameLoadingPart5(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * pwStatData, int32_t nStatCount, uint32_t dwUnused, int * pnBytesConsumed) {
-    int32_t nStatValue;
     *pnBytesConsumed = 0;
-    if (*(short int*)pwStatData != 0x6667) {
+    if (*(uint16_t*)pwStatData != 0x6667) {
       return 4;
     }
 
-    int nStatValueCount = 0;
+    pwStatData += 2;
+    // codegen-chosen: the stat index and the stored-value count share one local struct, which fixes their frame slots.
+    struct {
+      int nStat;
+      int nStoredCount;
+    } frame;
+    frame.nStoredCount = 0;
+    frame.nStat = 0;
     if (nStatCount > 0) {
-      eD2UnitStat eUnitStat = UNITSTAT_strength;
       do {
-        if (pwStatData[(eUnitStat >> 3) + 2] & (uint8_t)(1 << ((uint8_t)eUnitStat & 7))) {
-          nStatValue = *(int32_t*)(pwStatData + (nStatValueCount * 4 + 5));
-          nStatValueCount++;
+        if (pwStatData[(uint32_t)frame.nStat >> 3] & (1 << (frame.nStat & 7))) {
+          const int32_t nStatValue = *(int32_t*)&pwStatData[4 * frame.nStoredCount + 3];
+          ++frame.nStoredCount;
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, (eD2UnitStat)frame.nStat, nStatValue, 0);
         } else {
-          nStatValue = 0;
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, (eD2UnitStat)frame.nStat, 0, 0);
         }
 
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, eUnitStat, nStatValue, 0);
-        eUnitStat += UNITSTAT_energy;
-      } while ((int)eUnitStat < nStatCount);
+        ++frame.nStat;
+      } while (frame.nStat < nStatCount);
     }
 
-    uint32_t bIsArena = GAME::Arena::ARENA_IsArenaLevel(pGame);
-    if (bIsArena) {
-      nStatValue = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nStatValue, 0);
-      nStatValue = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nStatValue, 0);
+    const int nBytesConsumed = frame.nStoredCount * 4 + 5;
+    if (GAME::Arena::ARENA_IsArenaLevel(pGame)) {
+      const int32_t nMaxLife = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nMaxLife, 0);
+      const int32_t nMaxMana = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nMaxMana, 0);
     }
 
-    nStatValue = D2Common::Stats::StatsEx::STATLIST_GetMaxStaminaFromUnit(pUnit);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_stamina, nStatValue, 0);
-    *pnBytesConsumed = nStatValueCount * 4 + 5;
+    const int32_t nMaxStamina = D2Common::Stats::StatsEx::STATLIST_GetMaxStaminaFromUnit(pUnit);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_stamina, nMaxStamina, 0);
+    *pnBytesConsumed = nBytesConsumed;
     return 0;
 }
 
