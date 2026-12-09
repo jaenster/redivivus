@@ -108,7 +108,7 @@ endif()
 file(GLOB_RECURSE _modern_headers CONFIGURE_DEPENDS LIST_DIRECTORIES false
     "${CMAKE_SOURCE_DIR}/Source/*.h")
 list(FILTER _modern_headers EXCLUDE REGEX
-    "^${CMAKE_SOURCE_DIR}/Source/(D2OpenGL|MacSpecific|StormMac|D2Rave|D2Uni|D2Server)/")
+    "^${CMAKE_SOURCE_DIR}/Source/(D2OpenGL|MacSpecific|StormMac|D2Rave|D2Uni|D2Server|D2VideoTest)/")
 set(D2_MODERN_INCLUDE_DIRS "${CMAKE_SOURCE_DIR}")
 foreach(h IN LISTS _modern_headers)
     get_filename_component(_dir "${h}" DIRECTORY)
