@@ -15,8 +15,8 @@ namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_TXT_MonStats
 namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_ValidateClassId = &ValidateClassId; static int d2lua_ovid_ValidateClassId = -1; }
 namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_MONSTERTBLS_FreeTransformArrays = &MONSTERTBLS_FreeTransformArrays; static int d2lua_ovid_MONSTERTBLS_FreeTransformArrays = -1; }
 namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_GetSomeMonsterStatFlag = &GetSomeMonsterStatFlag; static int d2lua_ovid_GetSomeMonsterStatFlag = -1; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_MONSTERTBLS_GetUpgradeDataByMonStatsId = &MONSTERTBLS_GetUpgradeDataByMonStatsId; static int d2lua_ovid_MONSTERTBLS_GetUpgradeDataByMonStatsId = -1; }
 namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_CheckMonStatId = &CheckMonStatId; static int d2lua_ovid_CheckMonStatId = -1; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_MONSTERTBLS_GetUpgradeDataByMonStatsId = &MONSTERTBLS_GetUpgradeDataByMonStatsId; static int d2lua_ovid_MONSTERTBLS_GetUpgradeDataByMonStatsId = -1; }
 namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_MONSTERTBLS_ParseMonStatsField = &MONSTERTBLS_ParseMonStatsField; static int d2lua_ovid_MONSTERTBLS_ParseMonStatsField = -1; }
 namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_TXT_AllocTxt_monstats = &TXT_AllocTxt_monstats; static int d2lua_ovid_TXT_AllocTxt_monstats = -1; }
 namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_MONSTER_CalculateLevelScaledStats = &MONSTER_CalculateLevelScaledStats; static int d2lua_ovid_MONSTER_CalculateLevelScaledStats = -1; }
@@ -105,8 +105,8 @@ D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_MonStats_MonStats2_GetFlagsByB
 D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.ValidateClassId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_ValidateClassId, "nn");
 D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_FreeTransformArrays", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_MONSTERTBLS_FreeTransformArrays, "v");
 D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.GetSomeMonsterStatFlag", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_GetSomeMonsterStatFlag, "nnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetUpgradeDataByMonStatsId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_MONSTERTBLS_GetUpgradeDataByMonStatsId, "nnpp");
 D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.CheckMonStatId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_CheckMonStatId, "nn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetUpgradeDataByMonStatsId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_MONSTERTBLS_GetUpgradeDataByMonStatsId, "nnpp");
 D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_ParseMonStatsField", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_MONSTERTBLS_ParseMonStatsField, "vppnnnn");
 D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monstats", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_TXT_AllocTxt_monstats, "vp");
 D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTER_CalculateLevelScaledStats", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_MONSTER_CalculateLevelScaledStats, "nnnnnnp");
@@ -196,8 +196,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Common::DATATBLS::MonsterTbls::d2lua_ovid_ValidateClassId, "D2Common.DATATBLS.MonsterTbls.ValidateClassId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_ValidateClassId, 6, "nn", ""),
     D2LUA_OV(::D2Common::DATATBLS::MonsterTbls::d2lua_ovid_MONSTERTBLS_FreeTransformArrays, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_FreeTransformArrays", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_MONSTERTBLS_FreeTransformArrays, 6, "v", ""),
     D2LUA_OV(::D2Common::DATATBLS::MonsterTbls::d2lua_ovid_GetSomeMonsterStatFlag, "D2Common.DATATBLS.MonsterTbls.GetSomeMonsterStatFlag", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_GetSomeMonsterStatFlag, 6, "nnn", ""),
-    D2LUA_OV(::D2Common::DATATBLS::MonsterTbls::d2lua_ovid_MONSTERTBLS_GetUpgradeDataByMonStatsId, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetUpgradeDataByMonStatsId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_MONSTERTBLS_GetUpgradeDataByMonStatsId, 6, "nnpp", "uint32_t|int32_t"),
     D2LUA_OV(::D2Common::DATATBLS::MonsterTbls::d2lua_ovid_CheckMonStatId, "D2Common.DATATBLS.MonsterTbls.CheckMonStatId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_CheckMonStatId, 6, "nn", ""),
+    D2LUA_OV(::D2Common::DATATBLS::MonsterTbls::d2lua_ovid_MONSTERTBLS_GetUpgradeDataByMonStatsId, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetUpgradeDataByMonStatsId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_MONSTERTBLS_GetUpgradeDataByMonStatsId, 6, "nnpp", "uint32_t|int32_t"),
     D2LUA_OV(::D2Common::DATATBLS::MonsterTbls::d2lua_ovid_MONSTERTBLS_ParseMonStatsField, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_ParseMonStatsField", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_MONSTERTBLS_ParseMonStatsField, 6, "vppnnnn", "char|char"),
     D2LUA_OV(::D2Common::DATATBLS::MonsterTbls::d2lua_ovid_TXT_AllocTxt_monstats, "D2Common.DATATBLS.MonsterTbls.TXT_AllocTxt_monstats", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_TXT_AllocTxt_monstats, 6, "vp", "D2PoolManagerStrc"),
     D2LUA_OV(::D2Common::DATATBLS::MonsterTbls::d2lua_ovid_MONSTER_CalculateLevelScaledStats, "D2Common.DATATBLS.MonsterTbls.MONSTER_CalculateLevelScaledStats", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_MONSTER_CalculateLevelScaledStats, 6, "nnnnnnp", "D2MonStatsInitStrc"),

@@ -49,7 +49,7 @@ D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathSingleStep", ::D2Common::Drlg::P
 D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathForceMove", ::D2Common::Drlg::Path::d2lua_ov_PATH_FindPathForceMove, "np");
 D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathKnockback", ::D2Common::Drlg::Path::d2lua_ov_PATH_FindPathKnockback, "np");
 D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_BuildCircularPathPoints", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_BuildCircularPathPoints, "npp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_BuildRandomizedPathPoints", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_BuildRandomizedPathPoints, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_BuildRandomizedPathPoints", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_BuildRandomizedPathPoints, "npp");
 D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_ScaleVelocityVector", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_ScaleVelocityVector, "vnpnn");
 D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_CheckRayCollisionToTarget", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_CheckRayCollisionToTarget, "nccp");
 D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_ValidateFullPath", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_ValidateFullPath, "np");
@@ -72,7 +72,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Common::Drlg::Path::d2lua_ovid_PATH_FindPathForceMove, "D2Common.Drlg.Path.PATH_FindPathForceMove", ::D2Common::Drlg::Path::d2lua_ov_PATH_FindPathForceMove, 6, "np", "D2PathTypeArg"),
     D2LUA_OV(::D2Common::Drlg::Path::d2lua_ovid_PATH_FindPathKnockback, "D2Common.Drlg.Path.PATH_FindPathKnockback", ::D2Common::Drlg::Path::d2lua_ov_PATH_FindPathKnockback, 6, "np", "D2PathTypeArg"),
     D2LUA_OV(::D2Common::Drlg::Path::d2lua_ovid_DRLGPATH_BuildCircularPathPoints, "D2Common.Drlg.Path.DRLGPATH_BuildCircularPathPoints", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_BuildCircularPathPoints, 6, "npp", "D2DynamicPathStrc|D2SeedStrc"),
-    D2LUA_OV(::D2Common::Drlg::Path::d2lua_ovid_DRLGPATH_BuildRandomizedPathPoints, "D2Common.Drlg.Path.DRLGPATH_BuildRandomizedPathPoints", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_BuildRandomizedPathPoints, 6, "vpp", "D2DynamicPathStrc|D2SeedStrc"),
+    D2LUA_OV(::D2Common::Drlg::Path::d2lua_ovid_DRLGPATH_BuildRandomizedPathPoints, "D2Common.Drlg.Path.DRLGPATH_BuildRandomizedPathPoints", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_BuildRandomizedPathPoints, 6, "npp", "D2DynamicPathStrc|D2SeedStrc"),
     D2LUA_OV(::D2Common::Drlg::Path::d2lua_ovid_DRLGPATH_ScaleVelocityVector, "D2Common.Drlg.Path.DRLGPATH_ScaleVelocityVector", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_ScaleVelocityVector, 6, "vnpnn", "POINT"),
     D2LUA_OV(::D2Common::Drlg::Path::d2lua_ovid_DRLGPATH_CheckRayCollisionToTarget, "D2Common.Drlg.Path.DRLGPATH_CheckRayCollisionToTarget", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_CheckRayCollisionToTarget, 6, "nccp", "D2DynamicPathStrc"),
     D2LUA_OV(::D2Common::Drlg::Path::d2lua_ovid_DRLGPATH_ValidateFullPath, "D2Common.Drlg.Path.DRLGPATH_ValidateFullPath", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_ValidateFullPath, 6, "np", "D2PathTypeArg"),
