@@ -830,101 +830,106 @@ void __stdcall UNICODE_FreeKamapTables() {
     gpUnicodeCodeToMapTable = 0;
 }
 
+// D2Lang's operator new[] is SMemAlloc with "new[]" (UNICODE_AllocBuffer). The tables below are
+// written `new (D2LANG_NEW_ARRAY) T[n]` so VC8 emits the checked count multiply (mul/seto/or) the
+// original's array news have.
+} // namespace D2Lang::Unicode::UNISYS
+
+namespace {
+enum D2LangNewArray { D2LANG_NEW_ARRAY };
+}
+inline void * operator new[](size_t nSize, D2LangNewArray) {
+    return Storm::Source::SMem::SMemAlloc((uint32_t)nSize, "new[]", -1, 0);
+}
+
+namespace D2Lang::Unicode::UNISYS {
+
 // @sourcefile .\Unicode\UNISYS.CPP
 // 1.14d mac: 002b804a
 BOOL __fastcall UNICODE_LoadKamapFile(D2PoolManagerStrc * pMemory, char * szFilename) {
     // Static local variables (originally global data)
     static uint8_t szUnicodeKamapVersion[40] = {}; D2_STATIC_GUARD(szUnicodeKamapVersion, "D2Lang::Unicode::UNISYS::UNICODE_LoadKamapFile::szUnicodeKamapVersion");
 
-    uint8_t szVersionBuf[40];
-    uint8_t cTmp;
-    char* pFileData = (char*)D2Hell::D2FILE_AllocAndLoadD2File(pMemory, szFilename, nullptr, ".\\Unicode\\UNISYS.CPP", 0x61);
-    int nOffset = strncmp(pFileData, "KAMAP\n", 5);
-    if (nOffset) {
+    char szVersionBuf[40];
+    uint8_t* pFileData = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(pMemory, szFilename, nullptr, ".\\Unicode\\UNISYS.CPP", 0x61);
+    if (strncmp((char*)pFileData, "KAMAP\n", 5)) {
       D2_FREE_AT(pFileData, ".\\Unicode\\UNISYS.CPP", 0x65);
       return 0;
     }
 
-    nOffset = 0;
+    // codegen-chosen: one cursor walks the file, and the tables are array news
+    uint8_t* pCursor = pFileData + 6;
+    int nVersionLen = 0;
     BOOL bFoundMarker = FALSE;
     do {
-      if ((pFileData + 6)[nOffset] != '\x1a') {
-        nOffset++;
+      if (pCursor[nVersionLen] != '\x1a') {
+        nVersionLen++;
       } else {
         bFoundMarker = TRUE;
       }
-      if (nOffset >= 0x28) {
+      if (nVersionLen >= 0x28) {
         D2_FREE_AT(pFileData, ".\\Unicode\\UNISYS.CPP", 0x79);
         return 0;
       }
     } while (!bFoundMarker);
 
-    strncpy((char*)szVersionBuf, pFileData + 6, nOffset + 1);
-    szVersionBuf[nOffset + 1] = 0;
-    strtok((char*)szVersionBuf, "\n");
-    uint8_t* pFilePtr = (uint8_t*)(pFileData + (nOffset + 0xb));
-    uint8_t* pGroupCount = pFilePtr + 2;
+    strncpy(szVersionBuf, (char*)pCursor, nVersionLen + 1);
+    szVersionBuf[nVersionLen + 1] = '\0';
+    strtok(szVersionBuf, "\n");
+
+    pCursor += nVersionLen + 5;
+    uint16_t* pnEntryCount = (uint16_t*)pCursor;
+    pCursor += 2;
+    uint8_t* pnGroupCount = pCursor;
+    pCursor += 1;
+
     if (g_pUnicodeKamapTable) {
       Storm::Source::SMem::SMemFree(g_pUnicodeKamapTable, "delete[]", -1, 0);
     }
-
-    g_pUnicodeKamapTable = (D2UnicodeKamapRangeStrc*)Storm::Source::SMem::SMemAlloc(sizeof(D2UnicodeKamapRangeStrc) * *pGroupCount, "new[]", -1, 0);
-    if (!g_pUnicodeKamapTable) {
+    D2UnicodeKamapRangeStrc* pRanges = new (D2LANG_NEW_ARRAY) D2UnicodeKamapRangeStrc[*pnGroupCount];
+    g_pUnicodeKamapTable = pRanges;
+    if (!pRanges) {
       D2_FREE_AT(pFileData, ".\\Unicode\\UNISYS.CPP", 0x91);
       return 0;
     }
 
-    memcpy(g_pUnicodeKamapTable, pFilePtr + 3, sizeof(D2UnicodeKamapRangeStrc) * *pGroupCount);
-    uint16_t* pEntryData = (uint16_t*)(pFilePtr + 3 + sizeof(D2UnicodeKamapRangeStrc) * *pGroupCount);
+    memcpy(pRanges, pCursor, *pnGroupCount * sizeof(D2UnicodeKamapRangeStrc));
+    pCursor += *pnGroupCount * sizeof(D2UnicodeKamapRangeStrc);
+
     if (gpUnicodeKamapToCodeTable) {
       Storm::Source::SMem::SMemFree(gpUnicodeKamapToCodeTable, "delete[]", -1, 0);
     }
-
-    D2UnicodeKamapEntryStrc* pAllocBuf = (D2UnicodeKamapEntryStrc*)Storm::Source::SMem::SMemAlloc(sizeof(D2UnicodeKamapEntryStrc) * *(uint16_t*)pFilePtr, "new[]", -1, 0);
-    gpUnicodeKamapToCodeTable = pAllocBuf;
-    if (!pAllocBuf) {
+    D2UnicodeKamapEntryStrc* pEntries = new (D2LANG_NEW_ARRAY) D2UnicodeKamapEntryStrc[*pnEntryCount];
+    gpUnicodeKamapToCodeTable = pEntries;
+    if (!pEntries) {
       D2_FREE_AT(pFileData, ".\\Unicode\\UNISYS.CPP", 0x9e);
       return 0;
     }
 
-    nOffset = 0;
-    if ((uint16_t)*(short int*)pFilePtr > 0) {
-      do {
-        pAllocBuf[nOffset].wCode = (uint16_t)(uint8_t)*pEntryData;
-        pAllocBuf[nOffset].wUnicode = (uint16_t)(uint8_t)pEntryData[1];
-        nOffset++;
-        pEntryData += 2;
-      } while (nOffset < (int)(uint32_t)*(uint16_t*)pFilePtr);
+    for (int i = 0; i < *pnEntryCount; ++i) {
+      pEntries[i].wCode = pCursor[0];
+      pEntries[i].wUnicode = pCursor[2];
+      pCursor += 4;
     }
+
     if (gpUnicodeCodeToMapTable) {
       Storm::Source::SMem::SMemFree(gpUnicodeCodeToMapTable, "delete[]", -1, 0);
     }
-
-    uint16_t* pwCodeToMapTable = (uint16_t*)Storm::Source::SMem::SMemAlloc(sizeof(uint16_t) * *(uint16_t*)pFilePtr, "new[]", -1, 0);
+    uint16_t* pwCodeToMapTable = new (D2LANG_NEW_ARRAY) uint16_t[*pnEntryCount];
     gpUnicodeCodeToMapTable = pwCodeToMapTable;
     if (!pwCodeToMapTable) {
       D2_FREE_AT(pFileData, ".\\Unicode\\UNISYS.CPP", 0xb0);
       return 0;
     }
 
-    nOffset = 0;
-    if ((uint16_t)*(short int*)pFilePtr > 0) {
-      do {
-        pwCodeToMapTable[nOffset] = *pEntryData;
-        nOffset++;
-        pEntryData++;
-      } while (nOffset < (int)(uint32_t)*(uint16_t*)pFilePtr);
+    for (int i = 0; i < *pnEntryCount; ++i) {
+      pwCodeToMapTable[i] = *(uint16_t*)pCursor;
+      pCursor += 2;
     }
 
-    gnUnicodeKamapEntryCount = *(uint16_t*)pFilePtr;
-    gnUnicodeKamapGroupCount = *pGroupCount;
-    nOffset = 0;
-    do {
-      cTmp = szVersionBuf[nOffset];
-      szUnicodeKamapVersion[nOffset] = cTmp;
-      nOffset++;
-    } while (cTmp);
-
+    gnUnicodeKamapEntryCount = *pnEntryCount;
+    gnUnicodeKamapGroupCount = *pnGroupCount;
+    strcpy((char*)szUnicodeKamapVersion, szVersionBuf);
     D2_FREE_AT(pFileData, ".\\Unicode\\UNISYS.CPP", 0xbe);
     return 1;
 }
