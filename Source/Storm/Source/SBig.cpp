@@ -624,6 +624,18 @@ static inline void BigBuffer_Assign(BigBuffer * pDest, BigBuffer * pSrc) {
     pDest->nStartWord = pSrc->nStartWord;
 }
 
+// The same assignment with the source limbs read into a {data, count} view first, which frees the
+// source pointer's register for the count. codegen-chosen: volatile view loads at the sites that need them
+static inline void BigBuffer_AssignView(BigBuffer * pDest, BigBuffer * pSrc) {
+    if (pDest != pSrc) {
+      uint32_t* const pData = *(uint32_t* const volatile*)&pSrc->pData;
+      const uint32_t nCount = *(const volatile uint32_t*)&pSrc->nCount;
+      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pDest, nCount, pData);
+    }
+    pDest->nGrowStep = pSrc->nGrowStep;
+    pDest->nStartWord = pSrc->nStartWord;
+}
+
 // @was SBIG_ArrayByteEnsureAdditional (pass 6, 2026.08.28)
 // @module-history Pass 5 established the module: this function sits in the contiguous COMDAT run 00420eb0-00421d80 that SBig.cpp instantiates, and it was moved out of D2Client::WindowHandle into Storm::Source::SBig with a mechanical WND_ -> SBIG_ prefix swap, its descriptive tail left unverified. Pass 6 bound the tail.
 // @oracle-method CONFIRMED. Compute n = arg + m_count; when m_alloc is below n, and only when the flag is set, call CalcChunkSize then round n up to that chunk, then call ReallocData with n - the oracle's .Reserve__34TSGrowableArray<3RGN,10TSCD<3RGN>>FUi,i at 10040af0, including the bool second parameter that selects chunk rounding. Byte instantiation, SMem tag 0x708880.
@@ -2392,7 +2404,7 @@ void __stdcall SBigXor(BigData * pResult, BigData * pBigA, BigData * pBigB) {
 
 void __thiscall SBIG_CopyBigNumToTemp(BigStack * pStack, BigBuffer * pDest, BigBuffer * pSrc) {
     if (pDest != pSrc) {
-      BigBuffer_Assign(pDest, pSrc);
+      BigBuffer_AssignView(pDest, pSrc);
       pStack->nUsed--;
     }
 }
@@ -2805,7 +2817,7 @@ static void __stdcall BigBuffer_Pow(BigBuffer * pnResult, BigBuffer * pnBase, ui
     }
 
     BigBuffer* pnAcc = pnResult == pnBase ? &pStack->aBuffers[pStack->nUsed++] : pnResult;
-    BigBuffer_Assign(pnAcc, pnBase);
+    BigBuffer_AssignView(pnAcc, pnBase);
     while (dwBitMask > 1) {
       BigBuffer_Mul(pnAcc, pnAcc, pnAcc, pStack);
       dwBitMask >>= 1;
