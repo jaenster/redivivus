@@ -109,13 +109,12 @@ static inline D2BeltsTxt * __stdcall TXT_Belts_GetLine(int nIndex) {
       exit(-1);
     }
 
-    D2BeltsTxt* pRecord = &pTxtBelts[nIndex];
-    if (!pRecord) {
+    if (!&pTxtBelts[nIndex]) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a);
       exit(-1);
     }
 
-    return pRecord;
+    return &pTxtBelts[nIndex];
 }
 
 // 1.14d mac: 0013b347
@@ -135,7 +134,13 @@ void __stdcall GetBeltsLine(int32_t nIndex, int32_t bHigherRes, D2BeltsTxt * pRe
 
 // 1.14d mac: 0013b3bb
 void __stdcall GetInvRectFromBeltsTxt(int32_t nIndex, int32_t bHigherRes, int32_t * pInvRect, int32_t nBoxId) {
-    D2BeltsEntryStrc* pBeltEntry = &TXT_Belts_GetLine(bHigherRes * 7 + nIndex)->beltBoxes[nBoxId];
+    D2BeltsTxt* pBeltsTxtRecord = TXT_Belts_GetLine(bHigherRes * 7 + nIndex);
+    if (!pBeltsTxtRecord) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x8d);
+      exit(-1);
+    }
+
+    D2BeltsEntryStrc* pBeltEntry = &pBeltsTxtRecord->beltBoxes[nBoxId];
     if (!pBeltEntry) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
       exit(-1);
