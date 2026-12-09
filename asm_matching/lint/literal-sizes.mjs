@@ -9,9 +9,16 @@
 //      and (T*)(n + 0x20) where this file declares n as a pointer-width integer (intptr_t n).
 //  (c) byte strides: (char*)p + i * 0x18, and `p += 0x18` on a pointer this file declares as a
 //      byte pointer (char/uint8_t/BYTE/unsigned char).
+//  (d) an integer used as a pointer, the 64-bit truncation class:
+//      (T*)(n + 0x18) / *(int32_t*)(nParam + 0x18) where n is integer-named (Hungarian n/dw/u/i/w/l
+//      prefix, or a Ghidra iVar/uVar/param_N) or declared in this file with an integer type and
+//      never as a pointer or an array (pointer-width intptr_t names stay in (b)); and a pointer loaded through
+//      a 32-bit integer: (T*)(uintptr_t)*(uint32_t*)(...) or (T*)*(DWORD*)(...). On 32-bit these
+//      are the same bytes; on 64-bit the address is cut to 32 bits. The fix is the real pointer
+//      type for the variable or the field it was loaded from.
 //
 // usage (from the repository root):
-//   node asm_matching/lint/literal-sizes.mjs [root] [--verbose] [--class a|b|c]
+//   node asm_matching/lint/literal-sizes.mjs [root] [--verbose] [--class a|b|c|d]
 //   node asm_matching/lint/literal-sizes.mjs --baseline asm_matching/lint/literal-sizes.baseline.tsv
 //       the gate: exit 1 if any file's count went above its baseline row (a file with no row
 //       has a baseline of 0), so the total can only go down
@@ -222,12 +229,36 @@ function lintFile(raw) {
     const re2 = new RegExp(`(?<![\\w.>])([A-Za-z_]\\w*)\\s*=\\s*\\1\\s*([+-])\\s*(${LIT})(?![\\w.])\\s*;`, 'g');
     while ((m = re2.exec(s))) if (bytePtrs.has(m[1]) && litVal(m[3]) >= 2) hit('c', m.index, m[3], `${m[1]} = ${m[1]} ${m[2]} ${m[3]}`);
   }
+  // (d) an integer used as a pointer
+  {
+    const intPtrs = new Set(), intVars = new Set(), ptrVars = new Set();
+    let m;
+    const pre = /\b(?:intptr_t|uintptr_t|INT_PTR|UINT_PTR|DWORD_PTR|LONG_PTR|ULONG_PTR)\s+([A-Za-z_]\w*)\s*(?=[=;,)])/g;
+    while ((m = pre.exec(s))) intPtrs.add(m[1]);
+    const ire = new RegExp(`\\b(?:const\\s+)?(?:${INT_T}|int16_t|uint16_t|short|WORD|BOOL)\\s+([A-Za-z_]\\w*)\\s*(?=[=;,)])`, 'g');
+    while ((m = ire.exec(s))) intVars.add(m[1]);
+    const pdre = /\b[A-Za-z_][\w:<>]*\s*\*+\s*(?:const\s+)?([A-Za-z_]\w*)\s*(?=[=;,)\[])/g;
+    while ((m = pdre.exec(s))) ptrVars.add(m[1]);
+    const arrVars = new Set();
+    const are = /\b[A-Za-z_][\w:<>]*\s+([A-Za-z_]\w*)\s*\[[^\]]*\]\s*(?=[=;,)\[])/g;
+    while ((m = are.exec(s))) arrVars.add(m[1]);
+    const ptrNamed = (n) => /^(?:p|pp|lp|a|ab|sz|wsz|psz|h)[A-Z0-9_]/.test(n);
+    const intNamed = (n) => /^(?:n|dw|u|i|w|l|ul)[A-Z0-9]/.test(n) || /^(?:[iu]Var\d+|param_\d+|in_E[A-Z]X|extraout_E[A-Z]X)$/.test(n);
+    const re = new RegExp(`\\(\\s*(?:const\\s+)?(?:struct\\s+|class\\s+)?[A-Za-z_][\\w:<>]*\\s*\\*+\\s*\\)\\s*\\(\\s*([A-Za-z_]\\w*)\\s*[+-]\\s*(${LIT})(?![\\w.])\\s*\\)`, 'g');
+    while ((m = re.exec(s))) {
+      const n = m[1];
+      if (intPtrs.has(n) || ptrVars.has(n) || arrVars.has(n) || ptrNamed(n) || litVal(m[2]) === 0) continue;
+      if (intNamed(n) || intVars.has(n)) hit('d', m.index, m[2], `integer ${n} + ${m[2]} as a pointer`);
+    }
+    const tre = new RegExp(`\\(\\s*(?:const\\s+)?(?:struct\\s+|class\\s+)?[A-Za-z_][\\w:<>]*\\s*\\*+\\s*\\)\\s*(?:\\(\\s*(?:uintptr_t|intptr_t|size_t|DWORD_PTR|ULONG_PTR|UINT_PTR|INT_PTR|LONG_PTR)\\s*\\)\\s*)?\\*\\s*\\(\\s*(?:const\\s+)?(?:uint32_t|int32_t|DWORD|int|unsigned\\s+int|UINT|ULONG|uint|undefined4)\\s*\\*\\s*\\)`, 'g');
+    while ((m = tre.exec(s))) hit('d', m.index, '-', 'pointer loaded through a 32-bit integer');
+  }
   return onlyCls ? hits.filter((h) => h.cls === onlyCls) : hits;
 }
 
 const files = walk(path.join(root, 'Source'), []).concat(walk(path.join(root, 'Redivivus'), [])).sort();
 const counts = {};
-const tot = { a: 0, b: 0, c: 0 };
+const tot = { a: 0, b: 0, c: 0, d: 0 };
 for (const f of files) {
   const rel = path.relative(root, f);
   const hits = lintFile(fs.readFileSync(f, 'utf8'));
@@ -236,9 +267,9 @@ for (const f of files) {
   for (const h of hits) tot[h.cls]++;
   if (verbose) for (const h of hits) console.log(`${rel}:${h.line}\t${h.cls}\t${h.lit}\t${h.what}`);
 }
-const total = tot.a + tot.b + tot.c;
+const total = tot.a + tot.b + tot.c + tot.d;
 if (!verbose && !baseline) for (const [f, n] of Object.entries(counts).sort((x, y) => y[1] - x[1])) console.log(`${n}\t${f}`);
-console.log(`TOTAL\t${total}\ta=${tot.a}\tb=${tot.b}\tc=${tot.c}\tfiles=${Object.keys(counts).length}`);
+console.log(`TOTAL\t${total}\ta=${tot.a}\tb=${tot.b}\tc=${tot.c}\td=${tot.d}\tfiles=${Object.keys(counts).length}`);
 
 if (writeBaseline) {
   fs.writeFileSync(writeBaseline, Object.entries(counts).sort().map(([f, n]) => `${n}\t${f}`).join('\n') + '\n');
