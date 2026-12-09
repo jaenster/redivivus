@@ -70,7 +70,7 @@ static uint32_t g_aCodecBitMaskLookupTable[48] = {
     0x40000000,
     0x80000000
 }; D2_STATIC_GUARD(g_aCodecBitMaskLookupTable, "g_aCodecBitMaskLookupTable");
-static int32_t gaCodecLookupTable[33] = {
+static const int32_t gaCodecLookupTable[33] = {
     0x0,
     0x1,
     0x3,
@@ -720,531 +720,248 @@ int __fastcall CODEC_LoadPaletteFromFile(char * szText, D2CelFileCacheEntryStrc 
     return 1;
 }
 
+// A palette map as CODEC_BuildInversePalette fills it: 256 entries, then the count of entries used.
+struct D2CodecPaletteMapStrc {
+    uint8_t aMap[0x100];
+    int nCount;
+};
+
+// The direction loop reads its fixed-width header fields through this copy of CODEC_ReadBits: VC8 expands it
+// there (no zero-count test) and calls the out-of-line reader for the table-driven frame fields.
+static D2_FORCEINLINE uint32_t CODEC_ReadBitsInline(D2CodecBitStateStrc * pBitState, int nNumBits) {
+    uint32_t nResult;
+    const int nBitsAvail = 32 - pBitState->nBitOffset;
+    if (nBitsAvail >= nNumBits) {
+      nResult = (*pBitState->pCurWord >> pBitState->nBitOffset) & gaCodecLookupTable[nNumBits];
+      pBitState->nBitOffset += nNumBits;
+      if (pBitState->nBitOffset == 32) {
+        ++pBitState->pCurWord;
+        pBitState->nBitOffset = 0;
+      }
+    } else {
+      nResult = (*pBitState->pCurWord >> pBitState->nBitOffset) & gaCodecLookupTable[nBitsAvail];
+      ++pBitState->pCurWord;
+      pBitState->nBitOffset = nNumBits - nBitsAvail;
+      nResult |= (*pBitState->pCurWord & gaCodecLookupTable[pBitState->nBitOffset]) << nBitsAvail;
+    }
+    return nResult;
+}
+
+// A signed frame field: the top bit of an nNumBits-wide value extends into the high bits.
+static D2_FORCEINLINE uint32_t CODEC_ReadSignedBits(int nNumBits, D2CodecBitStateStrc * pBitState) {
+    uint32_t nValue = CODEC_ReadBits(pBitState, nNumBits);
+    if (nNumBits && (nValue & g_aCodecBitMaskLookupTable[nNumBits + 0xf])) {
+      nValue |= gdwD2CMPCodecTab1[nNumBits];
+    }
+    return nValue;
+}
+
+// Rounds the bit position up to the next byte.
+static D2_FORCEINLINE void CODEC_AlignBitStateToByte(D2CodecBitStateStrc * pBitState) {
+    const uint32_t nPos = (pBitState->nBitOffset + 7) & ~7u;
+    pBitState->nBitOffset = nPos & 0x1f;
+    pBitState->pCurWord += nPos / 32;
+}
+
+static D2_FORCEINLINE void CODEC_SkipBits(D2CodecBitStateStrc * pBitState, int nNumBits) {
+    const int nPos = pBitState->nBitOffset + nNumBits;
+    pBitState->nBitOffset = nPos & 0x1f;
+    pBitState->pCurWord += nPos / 32;
+}
+
 // 1.14d mac: 0012ce1c
 void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManagerStrc * pMemory, int32_t nReadSize, uint8_t * pCelHeader, D2CelDecodeStateStrc * pDecodeState, int32_t nStartFrame, int32_t nFrameCount, size_t * pnSize, char * szFileName) {
     // Static local variables (originally global data)
     static uint8_t gaCodecFrameOutputBase[120000]; D2_STATIC_GUARD_BSS(gaCodecFrameOutputBase, "D2CMP::SRC::Codec::CODEC_DecompressAllFrames::gaCodecFrameOutputBase");
     static D2CodecFrameComponentStrc gCodecFrameWorkBuffer[256] = {}; D2_STATIC_GUARD(gCodecFrameWorkBuffer, "D2CMP::SRC::Codec::CODEC_DecompressAllFrames::gCodecFrameWorkBuffer");
 
-    // The values VC8 kept in local_318's one frame slot, one member each: a frame object reaches the slot.
-    union local_318_u {
-      uint8_t* pLocal_318;
-      uint32_t nLocal_318;
-      int nLocal_3182;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(local_318_u) == 4, "local_318_u must stay one 4-byte frame slot");
-    // The values VC8 kept in local_334's one frame slot, one member each: a frame object reaches the slot.
-    union local_334_u {
-      uint32_t nLocal_334;
-      D2CelDecodeStateStrc* pCelDecodeState;
-      DC6Block* pOutCursor;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(local_334_u) == 4, "local_334_u must stay one 4-byte frame slot");
-    // The values VC8 kept in local_330's one frame slot, one member each: the pool first, then the frame's decoded bit fields.
-    union local_330_u {
-      D2PoolManagerStrc* pMemory;
-      uint32_t nLocal_330;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(local_330_u) == 4, "local_330_u must stay one 4-byte frame slot");
-    // Frame slots -848..-808 are ONE object: &sRemapOutput is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      D2CodecRemapBufferStrc sRemapOutput;
-      uint32_t local_348;
-      int nEndFrame;
-      void* pComponentTableEnd;
-      uint32_t local_33c;
-      CODEC_DecompressAllFrames_Slotm338 uSlot338;
-      local_334_u local_334;
-      local_330_u local_330;
-      uint32_t local_32c;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 40, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    D2CodecPixelBufferEntryStrc* pPrevIterState;
-    uint32_t nNumBits;
-    uint32_t nNumBits_00;
-    uint32_t nFrameFlags;
-    int iVar2;
-    uint32_t uVar2;
-    uint32_t uVar3;
-    uint32_t uVar4;
-    BOOL BVar5;
-    BOOL BVar6;
-    uint8_t* pbVar7;
-    uint32_t nBitPos;
-    uint32_t nRawPixelBits;
-    D2CodecFrameComponentStrc* pComp;
-    uint8_t* pDataCursor;
-    int iVar6;
-    int iVar7;
-    uint32_t uVar9;
-    uint32_t uVar11;
-    DC6Block* puVar8;
-    uint32_t* pdwBitCursor;
-    D2CodecFrameIterStrc aFrameIterState;
-    D2CodecFrameBoundsStrc sFrameBounds;
-    uint32_t aFrameHeaderInfo[4];
+    D2CodecBitStateStrc sBitState;
     D2CodecBitStateStrc sEqualCellBits;
+    D2CodecRemapBufferStrc sRemapOutput;
+    D2CodecFrameBoundsStrc sFrameBounds;
+    uint32_t aFrameHeaderInfo[5];
+    D2CodecBitStateStrc sEqualCellBitsPass1;
     D2CodecBitStateStrc sEncodingTypeBits;
     D2CodecBitStateStrc sPixelMaskBits;
     D2CodecBitStateStrc sRawPixelBits;
     D2CodecBitStateStrc sPixelCodeBits;
-    union {
-      uint32_t aUsedColourBits[8];
-      struct {
-        uint32_t aColourSlotsLow[3];
-        D2CodecPixelBufferEntryStrc sPixelEntry;
-      } sPixelOverlay;
-    };
-    D2CodecBitStateStrc sEqualCellBitsPass2;
-    D2CodecBitStateStrc sBitState;
-    local_318_u local_318;
-    uint32_t local_314;
-    uint32_t local_310;
-    uint8_t aInversePaletteLUT[260];
-    char szErrorMsg[252];
-    uint8_t aPaletteData[260];
-    uint32_t nEncSize;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ __frame0.local_334.pCelDecodeState = pDecodeState;
-    __frame0.local_330.pMemory = pMemory;
-    EnterCriticalSection(&CelCmp::lpCriticalSection_008f03cc);
-    aFrameHeaderInfo[0] = ((D2CelFileCacheEntryStrc*)pCelHeader)->dwVersion;
-    aFrameHeaderInfo[2] = ((D2CelFileCacheEntryStrc*)pCelHeader)->nDirections;
-    aFrameHeaderInfo[3] = ((D2CelFileCacheEntryStrc*)pCelHeader)->nFramesPerDirection;
-    aFrameHeaderInfo[1] = ((D2CelFileCacheEntryStrc*)pCelHeader)->dwFlags;
-    sBitState.nReserved08 = nReadSize * 8;
-    __frame0.nEndFrame = nFrameCount + nStartFrame;
-    uint32_t uVar10 = 0;
-    *pnSize = 0;
-    if (nStartFrame < __frame0.nEndFrame) {
-      local_318.pLocal_318 = (uint8_t*)&((D2CelFileCacheEntryStrc*)pCelHeader)->adwDirectionOffsets[nStartFrame];
-      __frame0.uSlot338.pnDirSizeOut = (uint32_t*)&__frame0.local_334.pCelDecodeState->aDirOffsets[nStartFrame];
-      local_314 = __frame0.nEndFrame - nStartFrame;
-      pbVar7 = local_318.pLocal_318;
-      do {
-        __frame0.local_334.nLocal_334 = *(uint32_t*)((intptr_t)pdwCompressedData + (*(int*)pbVar7 - *(int*)local_318.pLocal_318));
-        *__frame0.uSlot338.pnDirSizeOut = (uint32_t)*pnSize;
-#if D2_ARCH_X86
-        *pnSize += __frame0.local_334.nLocal_334;
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-        // The stored direction size counts 0x20-byte frame headers; the native DC6Block is wider.
-        *pnSize += __frame0.local_334.nLocal_334 + aFrameHeaderInfo[3] * (sizeof(DC6Block) - 0x20);
-#endif
-        __frame0.uSlot338.pnDirSizeOut++;
-        pbVar7 += sizeof(uint32_t);
-        local_314--;
-      } while (local_314);
-    }
+    D2CodecFrameIterStrc sFrameIter;
+    D2CodecPaletteMapStrc sInversePalette;
 
+    D2CelFileCacheEntryStrc* pCelEntry = (D2CelFileCacheEntryStrc*)pCelHeader;
+    EnterCriticalSection(&CelCmp::lpCriticalSection_008f03cc);
+
+    aFrameHeaderInfo[0] = pCelEntry->dwVersion;
+    aFrameHeaderInfo[2] = pCelEntry->nDirections;
+    aFrameHeaderInfo[3] = pCelEntry->nFramesPerDirection;
+    aFrameHeaderInfo[1] = pCelEntry->dwFlags;
     sBitState.pStreamStart = pdwCompressedData;
     sBitState.pCurWord = pdwCompressedData;
-    void* pOutBuffer = D2_ALLOC_POOL_AT(__frame0.local_330.pMemory, *pnSize, ".\\SRC\\Codec.cpp", 0x561);
-    __frame0.local_334.pOutCursor = (DC6Block*)pOutBuffer;
-    __frame0.uSlot338.nFrameIndex = nStartFrame;
-    if (nStartFrame < __frame0.nEndFrame) {
-      do {
-        if ((int)(0x20 - uVar10) >= 0x20) {
-          iVar6 = uVar10 + 0x20;
-          if (iVar6 == 0x20) {
-            iVar6 = 0;
-            sBitState.pCurWord++;
-          }
-        } else {
-          iVar6 = 0x20 - (0x20 - uVar10);
-          sBitState.pCurWord++;
-        }
+    sBitState.nReserved08 = nReadSize * 8;
+    sBitState.nBitOffset = 0;
 
-        iVar2 = 0x20 - iVar6;
-        if (iVar2 >= 2) {
-          iVar7 = iVar6 + 2;
-          __frame0.local_330.nLocal_330 = *sBitState.pCurWord >> D2_SHIFT_COUNT(iVar6) & 3;
-          if (iVar7 == 0x20) {
-            iVar7 = 0;
-            sBitState.pCurWord++;
-          }
-        } else {
-          iVar7 = 2 - iVar2;
-          __frame0.local_330.nLocal_330 = gaCodecLookupTable[iVar2] & *sBitState.pCurWord >> D2_SHIFT_COUNT(iVar6) | (gaCodecLookupTable[iVar7] & sBitState.pCurWord[1]) << D2_SHIFT_COUNT(iVar2);
-          sBitState.pCurWord++;
-        }
-
-        iVar6 = 0x20 - iVar7;
-        if (iVar6 >= 0x1c) {
-          sBitState.nBitOffset = iVar7 + 0x1c;
-          uVar10 = *sBitState.pCurWord >> D2_SHIFT_COUNT(iVar7) & 0xfffffff;
-          if (sBitState.nBitOffset == 0x20) {
-            sBitState.nBitOffset = 0;
-            sBitState.pCurWord++;
-          }
-        } else {
-          sBitState.nBitOffset = 0x1c - iVar6;
-          uVar10 = gaCodecLookupTable[iVar6] & *sBitState.pCurWord >> D2_SHIFT_COUNT(iVar7) | (gaCodecLookupTable[sBitState.nBitOffset] & sBitState.pCurWord[1]) << D2_SHIFT_COUNT(iVar6);
-          sBitState.pCurWord++;
-        }
-
-        __frame0.local_32c = uVar10 >> 0xc & 0xf;
-        local_318.nLocal_3182 = uVar10 & 0xf;
-        __frame0.local_348 = uVar10 >> 0x10 & 0xf;
-        __frame0.pComponentTableEnd = gCodecFrameWorkBuffer + aFrameHeaderInfo[3];
-        local_314 = 0;
-        uVar11 = sBitState.nBitOffset;
-        if ((void*)gCodecFrameWorkBuffer < __frame0.pComponentTableEnd) {
-          uVar11 = g_aCodecBitMaskLookupTable[uVar10 >> 4 & 0xf];
-          uVar9 = g_aCodecBitMaskLookupTable[uVar10 >> 0x18 & 0xf];
-          nNumBits = g_aCodecBitMaskLookupTable[uVar10 >> 8 & 0xf];
-          nNumBits_00 = g_aCodecBitMaskLookupTable[__frame0.local_32c];
-          local_318.nLocal_3182 = (int)g_aCodecBitMaskLookupTable[local_318.nLocal_3182];
-          __frame0.local_348 = g_aCodecBitMaskLookupTable[__frame0.local_348];
-          uVar10 = g_aCodecBitMaskLookupTable[uVar10 >> 0x14 & 0xf];
-          __frame0.local_32c = (aFrameHeaderInfo[3] * 0x2c - 1) / 0x2c + 1;
-          pComp = gCodecFrameWorkBuffer;
-          local_310 = __frame0.local_32c;
-          do {
-            uVar2 = CODEC_ReadBits(&sBitState, local_318.nLocal_3182);
-            pComp->nXOffset = uVar2;
-            uVar2 = CODEC_ReadBits(&sBitState, uVar11);
-            pComp->nYOffset = uVar2;
-            uVar2 = CODEC_ReadBits(&sBitState, nNumBits);
-            pComp->nWidth = uVar2;
-            uVar3 = CODEC_ReadBits(&sBitState, nNumBits_00);
-            uVar2 = __frame0.local_348;
-            if (nNumBits_00 && g_aCodecBitMaskLookupTable[nNumBits_00 + 0xf] & uVar3) {
-              uVar3 |= gdwD2CMPCodecTab1[nNumBits_00];
-            }
-
-            pComp->nHeight = uVar3;
-            uVar3 = CODEC_ReadBits(&sBitState, __frame0.local_348);
-            if (uVar2 && g_aCodecBitMaskLookupTable[uVar2 + 0xf] & uVar3) {
-              uVar3 |= gdwD2CMPCodecTab1[uVar2];
-            }
-
-            pComp->nXOffset2 = uVar3;
-            uVar2 = CODEC_ReadBits(&sBitState, uVar10);
-            pComp->nDataOffset = uVar2;
-            pComp->pData = 0;
-            uVar4 = CODEC_ReadBits(&sBitState, uVar9);
-            pComp->nEncSize = uVar4;
-            pComp->pSrcRow = 0;
-            pComp->nStrideValue0 = 0;
-            iVar6 = 0x20 - sBitState.nBitOffset;
-            uVar4 = *sBitState.pCurWord >> D2_SHIFT_COUNT(sBitState.nBitOffset);
-            if (iVar6 >= 1) {
-              sBitState.nBitOffset++;
-              uVar3 = uVar4 & 1;
-              if (sBitState.nBitOffset == 0x20) {
-                sBitState.nBitOffset = 0;
-                sBitState.pCurWord++;
-              }
-            } else {
-              sBitState.nBitOffset = 1 - iVar6;
-              __frame0.local_33c = gaCodecLookupTable[sBitState.nBitOffset] & sBitState.pCurWord[1];
-              uVar3 = gaCodecLookupTable[iVar6] & uVar4 | __frame0.local_33c << D2_SHIFT_COUNT(iVar6);
-              sBitState.pCurWord++;
-            }
-
-            iVar6 = local_314 + uVar2;
-            pComp->nStride = uVar3;
-            pComp++;
-            __frame0.local_32c--;
-            local_314 = iVar6;
-          } while (__frame0.local_32c);
-
-          __frame0.local_32c = 0;
-          uVar11 = sBitState.nBitOffset;
-          if (iVar6) {
-            uVar10 = sBitState.nBitOffset + 7U & 0x18;
-            uVar9 = sBitState.nBitOffset + 7U >> 5;
-            pDataCursor = (uint8_t*)sBitState.pCurWord + (((int)(uVar10 + 7) >> 3) + uVar9 * 4);
-            pComp = gCodecFrameWorkBuffer;
-            local_314 = local_310;
-            do {
-              if (pComp->nDataOffset) {
-                pComp->pData = pDataCursor;
-                pDataCursor += pComp->nDataOffset;
-              }
-
-              pComp++;
-              local_314--;
-            } while (local_314);
-
-            uVar10 += iVar6 * 8;
-            uVar11 = uVar10 & 0x1f;
-            sBitState.pCurWord += uVar9 + (int)uVar10 / 32;
-            local_314 = 0;
-          }
-        }
-
-        CODEC_CalculateFrameBounds(aFrameHeaderInfo, gCodecFrameWorkBuffer, &sFrameBounds, __frame0.uSlot338.nFrameIndex);
-        CODEC_InitializeFrameIterator(&sFrameBounds);
-        memset(gaCodecFrameDecodeBuffer, 0, sFrameBounds.nBlockCount * sizeof(D2CodecPixelBufferEntryStrc));
-        nFrameFlags = __frame0.local_330.nLocal_330;
-        __frame0.local_32c = 0;
-        local_314 = 0;
-        local_318.pLocal_318 = 0;
-        pdwBitCursor = sBitState.pCurWord;
-        if (__frame0.local_330.nLocal_330 & 2) {
-          iVar6 = 0x20 - uVar11;
-          __frame0.local_32c = *sBitState.pCurWord >> D2_SHIFT_COUNT(uVar11);
-          if (iVar6 >= 0x14) {
-            uVar11 += 0x14;
-            __frame0.local_32c &= 0xfffff;
-            if (uVar11 == 0x20) {
-              pdwBitCursor = sBitState.pCurWord + 1;
-              uVar11 = 0;
-            }
-          } else {
-            uVar11 = 0x14 - iVar6;
-            local_310 = gaCodecLookupTable[uVar11] & sBitState.pCurWord[1];
-            pdwBitCursor = sBitState.pCurWord + 1;
-            __frame0.local_32c = gaCodecLookupTable[iVar6] & __frame0.local_32c | local_310 << D2_SHIFT_COUNT(iVar6);
-          }
-        }
-
-        iVar6 = 0x20 - uVar11;
-        if (iVar6 >= 0x14) {
-          iVar2 = uVar11 + 0x14;
-          __frame0.local_330.nLocal_330 = *pdwBitCursor >> D2_SHIFT_COUNT(uVar11) & 0xfffff;
-          if (iVar2 == 0x20) {
-            pdwBitCursor++;
-            iVar2 = 0;
-          }
-        } else {
-          uVar10 = *pdwBitCursor;
-          iVar2 = 0x14 - iVar6;
-          pdwBitCursor++;
-          local_310 = gaCodecLookupTable[iVar2] & *pdwBitCursor;
-          __frame0.local_330.nLocal_330 = gaCodecLookupTable[iVar6] & uVar10 >> D2_SHIFT_COUNT(uVar11) | local_310 << D2_SHIFT_COUNT(iVar6);
-        }
-        if (nFrameFlags & 1) {
-          iVar6 = 0x20 - iVar2;
-          if (iVar6 >= 0x14) {
-            iVar7 = iVar2 + 0x14;
-            local_314 = *pdwBitCursor >> D2_SHIFT_COUNT(iVar2) & 0xfffff;
-            if (iVar7 == 0x20) {
-              pdwBitCursor++;
-              iVar7 = 0;
-            }
-          } else {
-            uVar10 = *pdwBitCursor;
-            iVar7 = 0x14 - iVar6;
-            pdwBitCursor++;
-            local_314 = gaCodecLookupTable[iVar6] & uVar10 >> D2_SHIFT_COUNT(iVar2) | (gaCodecLookupTable[iVar7] & *pdwBitCursor) << D2_SHIFT_COUNT(iVar6);
-          }
-
-          iVar6 = 0x20 - iVar7;
-          if (iVar6 >= 0x14) {
-            iVar2 = iVar7 + 0x14;
-            local_318.nLocal_318 = *pdwBitCursor >> D2_SHIFT_COUNT(iVar7) & 0xfffff;
-            if (iVar2 == 0x20) {
-              pdwBitCursor++;
-              iVar2 = 0;
-            }
-          } else {
-            uVar10 = *pdwBitCursor;
-            iVar2 = 0x14 - iVar6;
-            pdwBitCursor++;
-            local_318.nLocal_318 = (gaCodecLookupTable[iVar6] & uVar10 >> D2_SHIFT_COUNT(iVar7) | (gaCodecLookupTable[iVar2] & *pdwBitCursor) << D2_SHIFT_COUNT(iVar6));
-          }
-        }
-
-        iVar6 = 0;
-        do {
-          iVar7 = 0x20 - iVar2;
-          uVar10 = *pdwBitCursor >> D2_SHIFT_COUNT(iVar2);
-          if (iVar7 >= 0x20) {
-            iVar2 += 0x20;
-            if (iVar2 == 0x20) {
-              pdwBitCursor++;
-              iVar2 = 0;
-            }
-          } else {
-            iVar2 = 0x20 - iVar7;
-            local_310 = gaCodecLookupTable[iVar2] & pdwBitCursor[1];
-            pdwBitCursor++;
-            uVar10 = gaCodecLookupTable[iVar7] & uVar10 | local_310 << D2_SHIFT_COUNT(iVar7);
-          }
-
-          uVar11 = *pdwBitCursor;
-          aUsedColourBits[iVar6] = uVar10;
-          iVar7 = 0x20 - iVar2;
-          uVar11 >>= D2_SHIFT_COUNT(iVar2);
-          if (iVar7 >= 0x20) {
-            iVar2 += 0x20;
-            if (iVar2 == 0x20) {
-              pdwBitCursor++;
-              iVar2 = 0;
-            }
-          } else {
-            iVar2 = 0x20 - iVar7;
-            local_310 = gaCodecLookupTable[iVar2] & pdwBitCursor[1];
-            pdwBitCursor++;
-            uVar11 = gaCodecLookupTable[iVar7] & uVar11 | local_310 << D2_SHIFT_COUNT(iVar7);
-          }
-
-          uVar10 = *pdwBitCursor;
-          aUsedColourBits[iVar6 + 1] = uVar11;
-          iVar7 = 0x20 - iVar2;
-          uVar10 >>= D2_SHIFT_COUNT(iVar2);
-          if (iVar7 >= 0x20) {
-            iVar2 += 0x20;
-            if (iVar2 == 0x20) {
-              pdwBitCursor++;
-              iVar2 = 0;
-            }
-          } else {
-            iVar2 = 0x20 - iVar7;
-            local_310 = gaCodecLookupTable[iVar2] & pdwBitCursor[1];
-            pdwBitCursor++;
-            uVar10 = gaCodecLookupTable[iVar7] & uVar10 | local_310 << D2_SHIFT_COUNT(iVar7);
-          }
-
-          uVar11 = *pdwBitCursor;
-          aUsedColourBits[iVar6 + 2] = uVar10;
-          iVar7 = 0x20 - iVar2;
-          uVar11 >>= D2_SHIFT_COUNT(iVar2);
-          if (iVar7 >= 0x20) {
-            iVar2 += 0x20;
-            if (iVar2 == 0x20) {
-              pdwBitCursor++;
-              iVar2 = 0;
-            }
-          } else {
-            iVar2 = 0x20 - iVar7;
-            local_310 = gaCodecLookupTable[iVar2] & pdwBitCursor[1];
-            pdwBitCursor++;
-            uVar11 = gaCodecLookupTable[iVar7] & uVar11 | local_310 << D2_SHIFT_COUNT(iVar7);
-          }
-
-          aUsedColourBits[iVar6 + 3] = uVar11;
-          iVar6 += 4;
-        } while (iVar6 < 8);
-
-        CODEC_BuildInversePaletteFromBitmask(aInversePaletteLUT, aUsedColourBits, aPaletteData);
-        nRawPixelBits = local_318.nLocal_318;
-        sEqualCellBitsPass2.pStreamStart = sBitState.pStreamStart;
-        sPixelMaskBits.nBitOffset = iVar2 + __frame0.local_32c;
-        sPixelMaskBits.pCurWord = pdwBitCursor + sPixelMaskBits.nBitOffset / 32;
-        sPixelMaskBits.nBitOffset &= 0x1f;
-        uVar10 = __frame0.local_330.nLocal_330 + 0x20 + (sPixelMaskBits.nBitOffset - 0x20U);
-        sEncodingTypeBits.nBitOffset = uVar10 & 0x1f;
-        sEncodingTypeBits.pCurWord = sPixelMaskBits.pCurWord + (int)uVar10 / 32;
-        uVar10 = local_314 + sEncodingTypeBits.nBitOffset;
-        sRawPixelBits.nBitOffset = uVar10 & 0x1f;
-        sPixelMaskBits.pStreamStart = sBitState.pStreamStart;
-        sEncodingTypeBits.pStreamStart = sBitState.pStreamStart;
-        sRawPixelBits.pStreamStart = sBitState.pStreamStart;
-        nBitPos = local_318.nLocal_318 + sRawPixelBits.nBitOffset;
-        sRawPixelBits.pCurWord = sEncodingTypeBits.pCurWord + (int)uVar10 / 32;
-        sPixelCodeBits.pCurWord = sRawPixelBits.pCurWord + ((intptr_t)(nBitPos + ((intptr_t)nBitPos >> 0x1f & 0x1f)) >> 5);
-        sEqualCellBitsPass2.nReserved08 = sBitState.nReserved08;
-        sPixelMaskBits.nReserved08 = sBitState.nReserved08;
-        sEncodingTypeBits.nReserved08 = sBitState.nReserved08;
-        sRawPixelBits.nReserved08 = sBitState.nReserved08;
-        sPixelCodeBits.pStreamStart = sBitState.pStreamStart;
-        sPixelCodeBits.nReserved08 = sBitState.nReserved08;
-        sEqualCellBits.pStreamStart = sBitState.pStreamStart;
-        local_318.nLocal_318 = 0x0;
-        __frame0.sRemapOutput.pData = gaCodecFrameWorkBuffer2;
-        __frame0.sRemapOutput.nSize = 0;
-        sEqualCellBits.nReserved08 = sBitState.nReserved08;
-        sEqualCellBits.pCurWord = pdwBitCursor;
-        sEqualCellBits.nBitOffset = iVar2;
-        sPixelCodeBits.nBitOffset = nBitPos & 0x1f;
-        sEqualCellBitsPass2.pCurWord = pdwBitCursor;
-        sEqualCellBitsPass2.nBitOffset = iVar2;
-        sBitState.pCurWord = sPixelCodeBits.pCurWord;
-        CODEC_DecompressFrameData(&sFrameBounds, gaCodecFrameDecodeBuffer, __frame0.local_32c ? (D2CodecBitStateStrc*)&sEqualCellBits : nullptr, &sPixelMaskBits, local_314 ? (D2CodecBitStateStrc*)&sEncodingTypeBits : nullptr, nRawPixelBits ? (D2CodecBitStateStrc*)&sRawPixelBits : nullptr, &sPixelCodeBits, &__frame0.sRemapOutput.pData, (int*)&local_318.nLocal_318);
-        local_318.nLocal_318 += nBitPos & 0x1f;
-        sBitState.pCurWord += (int)local_318.nLocal_318 / 32;
-        uVar10 = local_318.nLocal_318 & 0x1f;
-        CODEC_RemapBytes(&__frame0.sRemapOutput, aInversePaletteLUT);
-
-        if ((void*)gCodecFrameWorkBuffer < __frame0.pComponentTableEnd) {
-          pComp = gCodecFrameWorkBuffer;
-#if defined(D2_ARCH_X64) || defined(D2_ARCH_ARM64)
-          // pComponentTableEnd is gCodecFrameWorkBuffer + aFrameHeaderInfo[3] (set above for this frame): the 32-bit
-          // byte-difference form below divides by the x86 component size, so count the components directly.
-          iVar6 = aFrameHeaderInfo[3];
-#else
-          iVar6 = ((intptr_t)__frame0.pComponentTableEnd - ((uintptr_t)&gCodecFrameWorkBuffer[0].nXOffset + 1)) / 0x2c + 1;
+    *pnSize = 0;
+    const int nEndFrame = nStartFrame + nFrameCount;
+    for (int i = nStartFrame; i < nEndFrame; ++i) {
+      const uint32_t nDirSize = *(uint32_t*)((uint8_t*)pdwCompressedData + (pCelEntry->adwDirectionOffsets[i] - pCelEntry->adwDirectionOffsets[nStartFrame]));
+      pDecodeState->aDirOffsets[i] = (int32_t)*pnSize;
+#if D2_ARCH_X86
+      *pnSize += nDirSize;
+#elif D2_ARCH_X64 || D2_ARCH_ARM64
+      // The stored direction size counts 0x20-byte frame headers; the native DC6Block is wider.
+      *pnSize += nDirSize + aFrameHeaderInfo[3] * (sizeof(DC6Block) - 0x20);
 #endif
-          do {
-            if (pComp->nStride) {
-              uVar3 = 0;
-            } else {
-              uVar3 = pComp->nWidth;
-            }
+    }
 
-            pComp->pSrcRow = gaCodecFrameOutputBase + (int32_t)(pComp->nHeight - sFrameBounds.nMinX) + (int32_t)(pComp->nXOffset2 - uVar3 - sFrameBounds.nMinY) * sFrameBounds.nWidth;
-            pComp->nStrideValue0 = sFrameBounds.nWidth;
-            pComp++;
-            iVar6--;
-          } while (iVar6);
+    void* pOutBuffer = D2_ALLOC_POOL_AT(pMemory, *pnSize, ".\\SRC\\Codec.cpp", 0x561);
+    DC6Block* pOutCursor = (DC6Block*)pOutBuffer;
+    for (int nDirection = nStartFrame; nDirection < nEndFrame; ++nDirection) {
+      CODEC_ReadBitsInline(&sBitState, 32);
+      const uint32_t nDirFlags = CODEC_ReadBitsInline(&sBitState, 2);
+      const uint32_t nFieldWidths = CODEC_ReadBitsInline(&sBitState, 28);
+      D2CodecFrameComponentStrc* pCompEnd = &gCodecFrameWorkBuffer[aFrameHeaderInfo[3]];
+      const int nFlipBits = nFieldWidths & 0xf;
+      const int nWidthBits = (nFieldWidths >> 4) & 0xf;
+      const int nHeightBits = (nFieldWidths >> 8) & 0xf;
+      const int nXBits = (nFieldWidths >> 12) & 0xf;
+      const int nYBits = (nFieldWidths >> 16) & 0xf;
+      const int nOptBits = (nFieldWidths >> 20) & 0xf;
+      const int nCodedBits = (nFieldWidths >> 24) & 0xf;
+
+      int nOptTotal = 0;
+      D2CodecFrameComponentStrc* pComp;
+      for (pComp = gCodecFrameWorkBuffer; pComp < pCompEnd; ++pComp) {
+        pComp->nXOffset = CODEC_ReadBits(&sBitState, g_aCodecBitMaskLookupTable[nFlipBits]);
+        pComp->nYOffset = CODEC_ReadBits(&sBitState, g_aCodecBitMaskLookupTable[nWidthBits]);
+        pComp->nWidth = CODEC_ReadBits(&sBitState, g_aCodecBitMaskLookupTable[nHeightBits]);
+        pComp->nHeight = CODEC_ReadSignedBits(g_aCodecBitMaskLookupTable[nXBits], &sBitState);
+        pComp->nXOffset2 = CODEC_ReadSignedBits(g_aCodecBitMaskLookupTable[nYBits], &sBitState);
+        const uint32_t nOptBytes = CODEC_ReadBits(&sBitState, g_aCodecBitMaskLookupTable[nOptBits]);
+        pComp->nDataOffset = nOptBytes;
+        pComp->pData = nullptr;
+        pComp->nEncSize = CODEC_ReadBits(&sBitState, g_aCodecBitMaskLookupTable[nCodedBits]);
+        pComp->pSrcRow = nullptr;
+        pComp->nStrideValue0 = 0;
+        pComp->nStride = CODEC_ReadBitsInline(&sBitState, 1);
+        nOptTotal += nOptBytes;
+      }
+
+      if (nOptTotal) {
+        CODEC_AlignBitStateToByte(&sBitState);
+        uint8_t* pOptData = (uint8_t*)sBitState.pCurWord + (sBitState.nBitOffset + 7) / 8;
+        for (D2CodecFrameComponentStrc* pOptComp = gCodecFrameWorkBuffer; pOptComp < pCompEnd; ++pOptComp) {
+          if (pOptComp->nDataOffset) {
+            pOptComp->pData = pOptData;
+            pOptData += pOptComp->nDataOffset;
+          }
         }
+        CODEC_SkipBits(&sBitState, nOptTotal * 8);
+      }
 
-        local_318.pLocal_318 = __frame0.sRemapOutput.pData;
-        sBitState.nBitOffset = uVar10;
+      CODEC_CalculateFrameBounds(aFrameHeaderInfo, gCodecFrameWorkBuffer, &sFrameBounds, nDirection);
+      CODEC_InitializeFrameIterator(&sFrameBounds);
+      memset(gaCodecFrameDecodeBuffer, 0, sFrameBounds.nBlockCount * sizeof(D2CodecPixelBufferEntryStrc));
+
+      int nEqualCellSize = 0;
+      int nEncodingTypeSize = 0;
+      int nRawPixelSize = 0;
+      if (nDirFlags & 2) {
+        nEqualCellSize = CODEC_ReadBitsInline(&sBitState, 20);
+      }
+      const int nPixelMaskSize = CODEC_ReadBitsInline(&sBitState, 20);
+      if (nDirFlags & 1) {
+        nEncodingTypeSize = CODEC_ReadBitsInline(&sBitState, 20);
+        nRawPixelSize = CODEC_ReadBitsInline(&sBitState, 20);
+      }
+
+      {
+        uint32_t aUsedColourBits[8];
+        for (int j = 0; j < 8; ++j) {
+          aUsedColourBits[j] = CODEC_ReadBitsInline(&sBitState, 32);
+        }
+        uint8_t aPaletteData[260];
+        CODEC_BuildInversePaletteFromBitmask(sInversePalette.aMap, aUsedColourBits, aPaletteData);
+      }
+
+      sEqualCellBits = sBitState;
+      CODEC_SkipBits(&sBitState, nEqualCellSize);
+      sPixelMaskBits = sBitState;
+      CODEC_SkipBits(&sBitState, nPixelMaskSize);
+      sEncodingTypeBits = sBitState;
+      CODEC_SkipBits(&sBitState, nEncodingTypeSize);
+      sRawPixelBits = sBitState;
+      CODEC_SkipBits(&sBitState, nRawPixelSize);
+      sPixelCodeBits = sBitState;
+
+      {
+        int nBitsUsed = 0;
+        sRemapOutput.pData = gaCodecFrameWorkBuffer2;
+        sRemapOutput.nSize = 0;
+        sEqualCellBitsPass1 = sEqualCellBits;
+        CODEC_DecompressFrameData(&sFrameBounds, gaCodecFrameDecodeBuffer, nEqualCellSize ? &sEqualCellBitsPass1 : nullptr, &sPixelMaskBits, nEncodingTypeSize ? &sEncodingTypeBits : nullptr, nRawPixelSize ? &sRawPixelBits : nullptr, &sPixelCodeBits, &sRemapOutput.pData, &nBitsUsed);
+        CODEC_SkipBits(&sBitState, nBitsUsed);
+      }
+
+      CODEC_RemapBytes(&sRemapOutput, sInversePalette.aMap);
+
+      for (D2CodecFrameComponentStrc* pPosComp = gCodecFrameWorkBuffer; pPosComp < pCompEnd; ++pPosComp) {
+        const int nX = pPosComp->nHeight - sFrameBounds.nMinX;
+        const int nY = pPosComp->nXOffset2 - (pPosComp->nStride ? 0 : pPosComp->nWidth) - sFrameBounds.nMinY;
+        pPosComp->pSrcRow = &gaCodecFrameOutputBase[nY * sFrameBounds.nWidth + nX];
+        pPosComp->nStrideValue0 = sFrameBounds.nWidth;
+      }
+
+      {
+        uint8_t* pPixelValues = sRemapOutput.pData;
         if (sFrameBounds.nFrameCount) {
-          memset(&aFrameIterState, 0, sizeof(aFrameIterState));
-          aFrameIterState.nFrameIndex = -1;
-          BVar5 = CODEC_AdvanceFrameIterator(&sFrameBounds, &aFrameIterState);
-          if (BVar5) {
-            local_314 = 0;
+          memset(&sFrameIter, 0, sizeof(sFrameIter));
+          sFrameIter.nFrameIndex = -1;
+          if (CODEC_AdvanceFrameIterator(&sFrameBounds, &sFrameIter)) {
+            int nPrevFrame = 0;
             memset(gaCodecFrameDecodeBuffer, 0, sizeof(gaCodecFrameDecodeBuffer));
-            __frame0.pComponentTableEnd = __frame0.local_32c ? (void*)&sEqualCellBitsPass2 : nullptr;
-            puVar8 = __frame0.local_334.pOutCursor;
+            D2CodecBitStateStrc* pEqualCellStream = nEqualCellSize ? &sEqualCellBits : nullptr;
+            BOOL bMore;
             do {
-              uVar3 = aFrameIterState.nBlockIndex;
-              sPixelOverlay.sPixelEntry.pPrevPixels = local_318.pLocal_318;
-              sPixelOverlay.sPixelEntry.nPitch = aFrameIterState.nStride;
-              sPixelOverlay.sPixelEntry.nDstPixelAddress = aFrameIterState.pSrcRow + aFrameIterState.nRowOffset;
-              pPrevIterState = gaCodecFrameDecodeBuffer + aFrameIterState.nBlockIndex;
-              sPixelOverlay.sPixelEntry.nWidth = aFrameIterState.nBlockWidth;
-              sPixelOverlay.sPixelEntry.nHeight = aFrameIterState.nBlockHeight;
-              CODEC_DecodeFramePixels(&sPixelOverlay.sPixelEntry, (D2CodecBitStateStrc*)__frame0.pComponentTableEnd, &sBitState, pPrevIterState, &local_318.pLocal_318);
-              pPrevIterState->pPrevPixels = sPixelOverlay.sPixelEntry.pPrevPixels;
-              gaCodecFrameDecodeBuffer[uVar3].nDstPixelAddress = sPixelOverlay.sPixelEntry.nDstPixelAddress;
-              gaCodecFrameDecodeBuffer[uVar3].nPitch = sPixelOverlay.sPixelEntry.nPitch;
-              gaCodecFrameDecodeBuffer[uVar3].nWidth = sPixelOverlay.sPixelEntry.nWidth;
-              gaCodecFrameDecodeBuffer[uVar3].nHeight = sPixelOverlay.sPixelEntry.nHeight;
-              BVar5 = CODEC_AdvanceFrameIterator(&sFrameBounds, &aFrameIterState);
-              uVar3 = aFrameIterState.nFrameIndex;
-              if (aFrameIterState.nFrameIndex != local_314) {
-                puVar8->nFlip = gCodecFrameWorkBuffer[local_314].nXOffset;
-                puVar8->nWidth = gCodecFrameWorkBuffer[local_314].nYOffset;
-                puVar8->nHeight = gCodecFrameWorkBuffer[local_314].nWidth;
-                puVar8->nOffsetX = gCodecFrameWorkBuffer[local_314].nHeight;
-                puVar8->nOffsetY = gCodecFrameWorkBuffer[local_314].nXOffset2;
-                nEncSize = gCodecFrameWorkBuffer[local_314].nEncSize;
-                puVar8->nAllocSize = 0;
-                puVar8->nNextBlock = 0;
-                puVar8->nLength = nEncSize;
-                BVar6 = CODEC_EncodeRLE(gCodecFrameWorkBuffer + local_314, puVar8, (uint8_t*)(puVar8 + 1));
-                if (!BVar6) {
+              D2CodecPixelBufferEntryStrc sPixelEntry;
+              sPixelEntry.pPrevPixels = pPixelValues;
+              sPixelEntry.nDstPixelAddress = sFrameIter.pSrcRow + sFrameIter.nRowOffset;
+              sPixelEntry.nPitch = sFrameIter.nStride;
+              sPixelEntry.nWidth = sFrameIter.nBlockWidth;
+              sPixelEntry.nHeight = sFrameIter.nBlockHeight;
+              CODEC_DecodeFramePixels(&sPixelEntry, pEqualCellStream, &sBitState, &gaCodecFrameDecodeBuffer[sFrameIter.nBlockIndex], &pPixelValues);
+              gaCodecFrameDecodeBuffer[sFrameIter.nBlockIndex] = sPixelEntry;
+
+              bMore = CODEC_AdvanceFrameIterator(&sFrameBounds, &sFrameIter);
+              if (sFrameIter.nFrameIndex != nPrevFrame) {
+                D2CodecFrameComponentStrc* pDoneComp = &gCodecFrameWorkBuffer[nPrevFrame];
+                DC6Block* pBlock = pOutCursor;
+                pBlock->nFlip = pDoneComp->nXOffset;
+                pBlock->nWidth = pDoneComp->nYOffset;
+                pBlock->nHeight = pDoneComp->nWidth;
+                pBlock->nOffsetX = pDoneComp->nHeight;
+                pBlock->nOffsetY = pDoneComp->nXOffset2;
+                pBlock->nLength = pDoneComp->nEncSize;
+                pBlock->nAllocSize = 0;
+                pBlock->nNextBlock = 0;
+                if (!CODEC_EncodeRLE(pDoneComp, pBlock, (uint8_t*)(pBlock + 1))) {
+                  char szErrorMsg[0x200];
                   Fog::Src::LogManager::LOGFILE_WriteStringToFile("Sprite Decompression Error -- File:%s", szFileName);
                   sprintf(szErrorMsg, "Error decompressing sprite - Possible corruption in data file: %s", szFileName);
                   Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x660);
                   exit(-1);
                 }
-
-                local_314 = uVar3;
-                puVar8 = (DC6Block*)((intptr_t)&puVar8[1].nFlip + puVar8->nLength + puVar8->nAllocSize + 3);
-                __frame0.local_334.pOutCursor = puVar8;
+                pOutCursor = (DC6Block*)((uint8_t*)(pBlock + 1) + pBlock->nLength + pBlock->nAllocSize + 3);
+                nPrevFrame = sFrameIter.nFrameIndex;
               }
-
-              uVar10 = sBitState.nBitOffset;
-            } while (BVar5);
+            } while (bMore);
           }
         }
+      }
 
-        sBitState.pCurWord += uVar10 + 7 >> 5;
-        __frame0.uSlot338.nFrameIndex++;
-        uVar10 = uVar10 + 7 & 0x18;
-      } while (__frame0.uSlot338.nFrameIndex < __frame0.nEndFrame);
+      CODEC_AlignBitStateToByte(&sBitState);
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&CelCmp::lpCriticalSection_008f03cc);
+    LeaveCriticalSection(&CelCmp::lpCriticalSection_008f03cc);
     return pOutBuffer;
 }
 
