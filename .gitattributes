@@ -1,2 +1,17 @@
 # Vendored upstream source is kept byte for byte (LuaJIT ships CRLF .bat files).
 3rdparty/luajit/** -text
+
+# Outputs of node Redivivus/Lua/tools/src/gen.ts: collapsed in diffs and left out of language
+# statistics. A conflict in one is resolved by taking either side and running gen.ts again.
+Redivivus/Lua/generated/** linguist-generated=true
+Redivivus/Lua/test/generated/** linguist-generated=true
+Redivivus/Lua/core/redivivus/engine-functions.ts linguist-generated=true
+Redivivus/Lua/core/redivivus/engine-records.ts linguist-generated=true
+Redivivus/Lua/core/redivivus/engine-enums.ts linguist-generated=true
+Redivivus/Lua/api/redivivus/** linguist-generated=true
+Redivivus/Lua/api/native/** linguist-generated=true
+Redivivus/Lua/api/ui/** linguist-generated=true
+Redivivus/Lua/api/lua/** linguist-generated=true
+Redivivus/Lua/api/luals/** linguist-generated=true
+Redivivus/Lua/api/ls-plugin/** linguist-generated=true
+Redivivus/Lua/api/docs/reference.md linguist-generated=true
