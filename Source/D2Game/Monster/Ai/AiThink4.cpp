@@ -1591,7 +1591,9 @@ void __fastcall AITHINK_Fn1_Imp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
       D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(MonsterUnitImp4),
     };
     if (pAiGeneral->nArgs[0] != -1 && !D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit)) {
-      D2UnitStrc* pSwitchTarget = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, (uint32_t)pAiGeneral->nArgs[0]);
+      // codegen-chosen: the summoner GUID as its own temporary
+      const int nSwitchTargetGUID = pAiGeneral->nArgs[0];
+      D2UnitStrc* pSwitchTarget = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, (uint32_t)nSwitchTargetGUID);
       if (!pSwitchTarget || UNIT::SUnit::CheckForModeZeroDeath(pSwitchTarget) || UNIT::SUnit::GetOwnerUnit(pGame, pSwitchTarget) || D2Common::Stats::StatsEx::STATSEX_GetAlignment(pSwitchTarget)) {
         Ai::AiGeneral::GetAiGeneralFromUnitInline(pUnit)->nArgs[0] = -1;
       } else {
