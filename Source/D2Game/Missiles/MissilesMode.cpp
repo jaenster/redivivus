@@ -5156,10 +5156,15 @@ int __fastcall MISSMODE_SrvDoFn16_FrozenOrbNova(::SGAMEDATA * pGame, D2UnitStrc 
     int nFrequency = pMissilesTxt->Param2 < 1 ? 1 : pMissilesTxt->Param2;
     int nFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
     if (nFrames < pMissilesTxt->Param1 && !(nFrames % nFrequency)) {
-      int nTargetX = D2Common::Units::Missile::GetTargetX(pUnit);
-      int nTargetY = D2Common::Units::Missile::GetTargetY(pUnit);
-      int nOffsetX = (nTargetX - nTargetY) / 2;
-      int nOffsetY = (nTargetX + nTargetY) / 2;
+      // codegen-chosen: the offsets are rotated in place from a copy of the old X
+      int nOffsetX = D2Common::Units::Missile::GetTargetX(pUnit);
+      int nOffsetY = D2Common::Units::Missile::GetTargetY(pUnit);
+      const int nOldX = nOffsetX;
+      const int nNegY = -nOffsetY;
+      // codegen-chosen: the negated Y is known not to overflow, as the original's rotation assumes
+      D2_ASSUME(nNegY != (-2147483647 - 1));
+      nOffsetX = (nNegY + nOffsetX) / 2;
+      nOffsetY = (nOldX + nOffsetY) / 2;
       D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nOffsetX, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nOffsetY);
       D2Common::PATH::DynamicPath::PATH_CalculatePath(pUnit->pPath.pDynamicPath, pUnit, 0);
       D2Common::Units::Missile::SetTargetX(pUnit, nOffsetX);
@@ -5498,80 +5503,63 @@ int __fastcall MISSILESMODE_SrvDoFn27_Tornado(::SGAMEDATA * pGame, D2UnitStrc * 
 // Server per-frame tick for missile type 028 (periodic scatter spawner). Within a frame window [Param3, Param4], every Param1 (or aurarangecalc) frames, spawns a sub-missile (SubMissile1) at a random offset (±Param2 radius, or aura skill calc) around the missile's current position. Uses the missile's seed state for RNG. Delegates motion/hit to Missiles_SrvDoFunc_001.
 // 1.14d mac: 001cf32d
 int __fastcall MISSILESMODE_SrvDoFn28_Volcano(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    eD2Skills eSkill;
-    int32_t nRemainingFrames;
-    uint32_t nRandX;
-    uint32_t nTargetX;
-    D2SkillsTxt* pSkillTxt;
-    D2SkillArgStrc sSkillArg;
-    eD2Skills eSkillSaved;
-    D2UnitStrc* pOwner;
-    int32_t nSkillLevel;
-    ::SGAMEDATA* pGameSaved;
-    int nRandYThenRadius;
-    int nMissileId;
     D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
-    if (pMissileTxt && pMissileTxt->SubMissile1 >= 0) {
-      D2SeedStrc* pSeed;
-      pGameSaved = pGame;
-      eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-      pSkillTxt = TXT_Skills_GetLineInline(eSkill);
-      if (!pSkillTxt) {
-        return 2;
-      }
-
-      eSkillSaved = eSkill;
-      nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-      pOwner = UNIT::SUnit::GetOwnerUnit(pGameSaved, pUnit);
-      if (pOwner) {
-        nRandYThenRadius = pMissileTxt->Param2;
-        if (nRandYThenRadius <= 0) {
-          nRandYThenRadius = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillTxt->aurarangecalc, eSkill, nSkillLevel);
-          if (nRandYThenRadius < 1) {
-            nRandYThenRadius = 1;
-          }
-        }
-
-        nMissileId = pMissileTxt->Param1;
-        if (nMissileId <= 0) {
-          nMissileId = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillTxt->calc[3], eSkillSaved, nSkillLevel);
-          if (nMissileId < 1) {
-            nMissileId = 1;
-          }
-        }
-
-        nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
-        if (nRemainingFrames > pMissileTxt->Param3 && nRemainingFrames < pMissileTxt->Param4 && !(nRemainingFrames % nMissileId)) {
-          pSeed = &pUnit->sSeed;
-          nRemainingFrames = D2Common::Units::Missile::GetTargetX(pUnit);
-          D2Common::Seed::InitSeed_Param_666(pSeed, nRemainingFrames);
-          nRandX = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nRandYThenRadius * 2 + 1);
-          nMissileId = nRandX - nRandYThenRadius;
-          nRandX = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nRandYThenRadius * 2 + 1);
-          int nRandYThenRadius_2 = nRandX - nRandYThenRadius;
-          nTargetX = D2Common::Seed::GetSeed_nSeedLow(pSeed);
-          D2Common::Units::Missile::SetTargetX(pUnit, nTargetX);
-          memset(&sSkillArg, 0, sizeof(sSkillArg));
-          sSkillArg.nFlags = 0x520;
-          sSkillArg.pOwner = pOwner;
-          sSkillArg.pMissile = pUnit;
-          nRemainingFrames = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-          sSkillArg.nUnitX = nRemainingFrames + nMissileId;
-          nRemainingFrames = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-          sSkillArg.nUnitY = nRemainingFrames + nRandYThenRadius_2;
-          sSkillArg.nParticleParam = pMissileTxt->Param5;
-          sSkillArg.eSkillNo = eSkillSaved;
-          sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->SubMissile1;
-          sSkillArg.nSkillLevel = nSkillLevel;
-          Missiles::CreatingMissile(pGameSaved, &sSkillArg);
-        }
-      }
-
-      nMissileId = MISSMODE_SrvDoFn01_BasicMissile(pGameSaved, pUnit);
-      return nMissileId;
+    if (!pMissileTxt || pMissileTxt->SubMissile1 < 0) {
+      return 2;
     }
 
-    return 2;
+    const eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
+    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
+    if (!pSkillTxt) {
+      return 2;
+    }
+
+    const int32_t nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
+    D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
+    if (!pOwner) {
+      return MISSMODE_SrvDoFn01_BasicMissile(pGame, pUnit);
+    }
+
+    // codegen-chosen: the radius and the frequency are reused for the rolled offsets
+    int nRadius = pMissileTxt->Param2;
+    if (nRadius <= 0) {
+      nRadius = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillTxt->aurarangecalc, eSkill, nSkillLevel);
+      if (nRadius < 1) {
+        nRadius = 1;
+      }
+    }
+
+    int nFrequency = pMissileTxt->Param1;
+    if (nFrequency <= 0) {
+      nFrequency = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillTxt->calc[3], eSkill, nSkillLevel);
+      if (nFrequency < 1) {
+        nFrequency = 1;
+      }
+    }
+
+    const int32_t nFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
+    if (nFrames > pMissileTxt->Param3 && nFrames < pMissileTxt->Param4 && !(nFrames % nFrequency)) {
+      D2Common::Seed::InitSeed_Param_666(&pUnit->sSeed, D2Common::Units::Missile::GetTargetX(pUnit));
+      nFrequency = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 2 * nRadius + 1) - nRadius;
+      nRadius = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 2 * nRadius + 1) - nRadius;
+      const uint32_t nSeedLow = D2Common::Seed::GetSeed_nSeedLow(&pUnit->sSeed);
+      D2Common::Units::Missile::SetTargetX(pUnit, nSeedLow);
+
+      D2SkillArgStrc sSkillArg;
+      memset(&sSkillArg, 0, sizeof(sSkillArg));
+      sSkillArg.nFlags = 0x520;
+      sSkillArg.pOwner = pOwner;
+      sSkillArg.pMissile = pUnit;
+      sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nFrequency;
+      sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nRadius;
+      sSkillArg.nParticleParam = pMissileTxt->Param5;
+      sSkillArg.eSkillNo = eSkill;
+      sSkillArg.nSkillLevel = nSkillLevel;
+      sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->SubMissile1;
+      Missiles::CreatingMissile(pGame, &sSkillArg);
+    }
+
+    return MISSMODE_SrvDoFn01_BasicMissile(pGame, pUnit);
 }
 
 // Server missile per-frame function for life-regeneration missiles (e.g. life-tap / healing missile types). On the frame matching Param1 (the trigger frame from missiles.txt), if the owner is alive and their current HP is below max, computes a skill-calc percentage of max HP and adds it to current HP (capped at max). If a ProgOverlay is configured for the missile, applies it to the owner. Always forwards to Missiles_SrvDoFunc_001 for standard missile tick processing.
