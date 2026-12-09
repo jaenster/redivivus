@@ -3320,7 +3320,7 @@ start	end	name	tu	symbol	method	detail
 00476ea0	00476fa3	D2Client::GAME::PalShift::InitPal	Source/D2Client/Game/PalShift	?InitPal@PalShift@GAME@D2Client@@YGXXZ	sourcemap	sourcemap PalShift.cpp.map
 00476fb0	0047702f	D2Client::GAME::PalShift::FreeGamePalShift	Source/D2Client/Game/PalShift	?FreeGamePalShift@PalShift@GAME@D2Client@@YGXXZ	sourcemap	sourcemap PalShift.cpp.map
 00477030	00477051	D2Client::GAME::PalShift::PALSHIFT_FindPalShiftByToken	Source/D2Client/Game/PalShift	?PALSHIFT_FindPalShiftByToken@PalShift@GAME@D2Client@@YIPAUD2PalShiftEntryStrc@@H@Z	sourcemap	sourcemap PalShift.cpp.map
-00477060	00477161	D2Client::GAME::PalShift::PALSHIFT_ApplyGreenBloodPalette	Source/D2Client/Game/PalShift	?PALSHIFT_ApplyGreenBloodPalette@PalShift@GAME@D2Client@@YAXPAEH@Z	sourcemap	sourcemap PalShift.cpp.map
+00477060	00477161	D2Client::GAME::PalShift::PALSHIFT_ApplyGreenBloodPalette	Source/D2Client/Game/PalShift	?PALSHIFT_ApplyGreenBloodPalette@PalShift@GAME@D2Client@@YAXHPAE@Z	sourcemap	sourcemap PalShift.cpp.map
 00477170	0047746f	D2Client::GAME::PalShift::PALSHIFT_LoadMonsterPalShift	Source/D2Client/Game/PalShift	?PALSHIFT_LoadMonsterPalShift@PalShift@GAME@D2Client@@YIXH@Z	sourcemap	sourcemap PalShift.cpp.map
 00477470	00477524	D2Client::GAME::PalShift::PALSHIFT_InitPalShiftTable	Source/D2Client/Game/PalShift	?PALSHIFT_InitPalShiftTable@PalShift@GAME@D2Client@@YGXXZ	sourcemap	sourcemap PalShift.cpp.map
 00477530	00477618	D2Client::GAME::PalShift::PALSHIFT_GetMonsterTransform	Source/D2Client/Game/PalShift	?PALSHIFT_GetMonsterTransform@PalShift@GAME@D2Client@@YIPAPAUD2GamePalShiftRandTransformStrc@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap PalShift.cpp.map
