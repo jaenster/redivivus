@@ -1098,167 +1098,87 @@ int32_t __fastcall ITEMS_CalcChargedSkillPriceModifier(D2UnitStrc * pUnit, int32
 // Provenance: 1.14d asm 00628e70; sole caller ITEMS_CalcTransactionCost 0062f81a passes (pItem, &nSellPrice, &nBuyPrice, &nRepairPrice, nMaxStack).
 // 1.14d mac: 00171d23
 void __fastcall ITEM_AddStatCostsToPrices(D2UnitStrc * pItem, int * pnSellPrice, int * pnBuyPrice, int * pnRepairPrice, uint32_t nDivisor) {
-    int nCostAdd;
-    int nCostTmp;
-    int nRepairCostTmp;
-    int nCostResult;
-    uint32_t nAvgDmgCost;
-    D2SkillsTxt* pSkillsTxt;
-    eD2UnitStat eUnitStat;
-    D2ItemStatCostTxt* pStatCostTxt;
+    // One stat's cost: scale each incoming price by nValue, then by the cost multiplier. Large
+    // products divide before multiplying so they stay in range.
+#define ITEM_ADD_STAT_COST(nMultiply, nAdd, nValue, nBuyDivisor)                         \
+    if (*pnSellPrice * (nValue) > 0xffff && (nMultiply)) {                               \
+      nSellCostSum += *pnSellPrice * (nValue) / 1024 * (nMultiply) + (nAdd);             \
+      nBuyCostSum += *pnBuyPrice * (nValue) / (nBuyDivisor) * (nMultiply) + (nAdd);      \
+      tLoop.nRepairCostSum += *pnRepairPrice * (nValue) / 1024 * (nMultiply) + (nAdd);   \
+    } else {                                                                             \
+      nSellCostSum += (nMultiply) * *pnSellPrice * (nValue) / 1024 + (nAdd);             \
+      nBuyCostSum += *pnBuyPrice * (nMultiply) * (nValue) / (nBuyDivisor) + (nAdd);      \
+      tLoop.nRepairCostSum += *pnRepairPrice * (nMultiply) * (nValue) / 1024 + (nAdd);   \
+    }
+
+    D2ItemStatCostTxt* pStatCostTxt = nullptr;
     D2StatStrc aStatBuf[511];
-    uint32_t nRepairCost;
-    int nRepairMinDmg;
-    int nRepairMaxDmg;
-    int nSellPriceIn;
-    uint32_t nSellCostSum;
-    nSellCostSum = 0;
-    uint32_t nBuyCostSum;
-    nBuyCostSum = 0;
-    uint32_t nRepairCostSum;
-    nRepairCostSum = 0;
-    D2UnitStrc* pItemSaved;
-    pItemSaved = pItem;
-    int* pnSellPriceSaved;
-    pnSellPriceSaved = pnSellPrice;
-    int32_t nStatCount;
-    nStatCount = Stats::StatsEx::STATLIST_CopyStatsToBuffer(pItem, aStatBuf, 0x1ff);
-    int nStatIdx;
-    nStatIdx = 0;
-    if (nStatCount > 0) {
-      int32_t nStatVal;
-      for (; nStatIdx < nStatCount; nStatIdx++ , pItem = pItemSaved , pnSellPrice = pnSellPriceSaved) {
-        eUnitStat = (eD2UnitStat)aStatBuf[nStatIdx].uKey.sKey.wStatIndex;
-        nStatVal = Stats::StatsEx::STATLIST_GetStatBonusFromLists(pItem, eUnitStat, (uint32_t)(uint16_t)aStatBuf[nStatIdx].uKey.sKey.wSubIndex);
-        pStatCostTxt = nStatVal && (int)eUnitStat < sgptDataTable->nTxtItemStatCostSize ? sgptDataTable->pTxtItemStatCost + eUnitStat : nullptr;
-        if (pStatCostTxt) {
-          if (pStatCostTxt->valshift) {
-            nStatVal >>= D2_SHIFT_COUNT(pStatCostTxt->valshift);
+    struct {
+      uint32_t nPeriod;
+      int nMin;
+      int nMax;
+    } tTimeMod;
+    eD2UnitStat eUnitStat = (eD2UnitStat)0;
+    int nStatVal = 0;
+    int nStatCount = 0;
+    int nBuyCostSum = 0;
+    int nSellCostSum = 0;
+    struct {
+      int nStatIdx;
+      int nRepairCostSum;
+    } tLoop;
+    tLoop.nRepairCostSum = 0;
+
+    nStatCount = Stats::StatsEx::STATLIST_CopyStatsToBuffer(pItem, aStatBuf, 511);
+    for (tLoop.nStatIdx = 0; tLoop.nStatIdx < nStatCount; ++tLoop.nStatIdx) {
+      eUnitStat = (eD2UnitStat)aStatBuf[tLoop.nStatIdx].uKey.sKey.wStatIndex;
+      nStatVal = Stats::StatsEx::STATLIST_GetStatBonusFromLists(pItem, eUnitStat, (uint32_t)(uint16_t)aStatBuf[tLoop.nStatIdx].uKey.sKey.wSubIndex);
+      if (!nStatVal) {
+        continue;
+      }
+
+      pStatCostTxt = TXT_ItemStatCost_GetLineInline(eUnitStat);
+      if (!pStatCostTxt) {
+        continue;
+      }
+
+      if (pStatCostTxt->valshift) {
+        nStatVal >>= D2_SHIFT_COUNT(pStatCostTxt->valshift);
+      }
+
+      switch (pStatCostTxt->encode) {
+        case 1: {
+          D2SkillsTxt* pSkillsTxt = Skills::TXT_Skills_GetLineInline((eD2Skills)(uint16_t)aStatBuf[tLoop.nStatIdx].uKey.sKey.wSubIndex);
+          if (pSkillsTxt) {
+            ITEM_ADD_STAT_COST(pSkillsTxt->costmult, pSkillsTxt->costadd, nStatVal, 4096);
           }
-
-          switch (pStatCostTxt->encode) {
-            case '\x01':
-              nAvgDmgCost = (uint32_t)(uint16_t)aStatBuf[nStatIdx].uKey.sKey.wSubIndex;
-            if (false) {
-              continue;
-            }
-            if ((int)nAvgDmgCost >= sgptDataTable->nTxtSkillsCount) {
-              continue;
-            }
-
-            pSkillsTxt = sgptDataTable->pTxtSkills + nAvgDmgCost;
-            if (!pSkillsTxt) {
-              continue;
-            }
-
-            nCostTmp = *pnSellPriceSaved * nStatVal;
-            if (nCostTmp <= 0xffff || !pSkillsTxt->costmult) {
-              nCostTmp = pSkillsTxt->costmult;
-              nRepairCostTmp = pSkillsTxt->costadd;
-              nCostAdd = nCostTmp * *pnSellPriceSaved * nStatVal;
-              nSellCostSum = nSellCostSum + nCostAdd / 1024 + nRepairCostTmp;
-              nCostAdd = *pnBuyPrice * nCostTmp * nStatVal;
-              nBuyCostSum = nBuyCostSum + nCostAdd / 4096 + nRepairCostTmp;
-              nCostTmp = *pnRepairPrice * nCostTmp * nStatVal;
-              nRepairCostTmp = nCostTmp / 1024 + nRepairCostTmp;
-            } else {
-              nCostAdd = pSkillsTxt->costmult;
-              nRepairCostTmp = pSkillsTxt->costadd;
-              nSellCostSum = nSellCostSum + nCostTmp / 1024 * nCostAdd + nRepairCostTmp;
-              nBuyCostSum = nBuyCostSum + *pnBuyPrice * nStatVal / 4096 * nCostAdd + nRepairCostTmp;
-              nRepairCostTmp = *pnRepairPrice * nStatVal / 1024 * nCostAdd + nRepairCostTmp;
-            }
-
-            nRepairCostSum += nRepairCostTmp;
-            continue;
-            case '\x02':
-
-            case '\x03':
-              nAvgDmgCost = (uint32_t)(uint16_t)aStatBuf[nStatIdx].uKey.sKey.wSubIndex;
-            nCostTmp = (int)nAvgDmgCost >> D2_SHIFT_COUNT(sgptDataTable->nChargedSkillLevelBits);
-            nAvgDmgCost = sgptDataTable->dwChargedSkillLevelMask & nAvgDmgCost;
-            if (nCostTmp < 0 || nCostTmp >= sgptDataTable->nTxtSkillsCount) {
-              pSkillsTxt = 0;
-            } else {
-              pSkillsTxt = sgptDataTable->pTxtSkills + nCostTmp;
-            }
-
-            nSellPriceIn = *pnSellPriceSaved;
-            nCostTmp = nSellPriceIn * nAvgDmgCost;
-            if (nCostTmp > 0xffff && pSkillsTxt->costmult) {
-              nRepairCostTmp = pSkillsTxt->costmult;
-              nCostAdd = pSkillsTxt->costadd;
-              nCostTmp = nCostTmp / 1024 * nRepairCostTmp + nCostAdd;
-              nCostResult = (int)(*pnBuyPrice * nAvgDmgCost) / 4096;
-              goto add_costs_divide_first;
-            }
-
-            nCostTmp = pSkillsTxt->costmult;
-            nCostAdd = pSkillsTxt->costadd;
-            nRepairCostTmp = nCostTmp * nSellPriceIn * nAvgDmgCost;
-            nCostResult = nRepairCostTmp / 1024 + nCostAdd;
-            nRepairCostTmp = *pnBuyPrice * nCostTmp * nAvgDmgCost;
-            nRepairCostTmp = nRepairCostTmp / 4096;
-            add_costs_multiply_first:
-            nBuyCostSum += nRepairCostTmp + nCostAdd;
-            nCostTmp = *pnRepairPrice * nCostTmp * nAvgDmgCost;
-            nSellCostSum += nCostResult;
-            nRepairCostTmp = nCostTmp / 1024;
-            break;
-            case '\x04':
-              ItemMods::ITEMMODS_GetByTimeAdjustment(nStatVal, 0, 0, &nRepairCost, &nRepairMinDmg, &nRepairMaxDmg);
-            nAvgDmgCost = (nRepairMinDmg + nRepairMaxDmg) / 2;
-            nCostTmp = *pnSellPriceSaved * nAvgDmgCost;
-            if (nCostTmp <= 0xffff || !pStatCostTxt->multiply) {
-              nCostTmp = pStatCostTxt->multiply;
-              nCostAdd = pStatCostTxt->add;
-              nRepairCostTmp = nCostTmp * *pnSellPriceSaved * nAvgDmgCost;
-              nCostResult = nRepairCostTmp / 1024 + nCostAdd;
-              nRepairCostTmp = *pnBuyPrice * nCostTmp * nAvgDmgCost;
-              nRepairCostTmp = nRepairCostTmp / 1024;
-              goto add_costs_multiply_first;
-            }
-
-            nRepairCostTmp = pStatCostTxt->multiply;
-            nCostAdd = pStatCostTxt->add;
-            nCostTmp = nCostTmp / 1024 * nRepairCostTmp + nCostAdd;
-            nCostResult = (int)(*pnBuyPrice * nAvgDmgCost) / 1024;
-            add_costs_divide_first:
-            nSellCostSum += nCostTmp;
-            nBuyCostSum += nCostResult * nRepairCostTmp + nCostAdd;
-            nRepairCostTmp = (int)(*pnRepairPrice * nAvgDmgCost) / 1024 * nRepairCostTmp;
-            break;
-            default:
-              nCostTmp = *pnSellPriceSaved * nStatVal;
-            if (nCostTmp <= 0xffff || !pStatCostTxt->multiply) {
-              nCostTmp = pStatCostTxt->multiply;
-              nCostAdd = pStatCostTxt->add;
-              nRepairCostTmp = nCostTmp * *pnSellPriceSaved * nStatVal;
-              nCostResult = nRepairCostTmp / 1024 + nCostAdd;
-              nRepairCostTmp = *pnBuyPrice * nCostTmp * nStatVal;
-              nBuyCostSum = nBuyCostSum + nRepairCostTmp / 1024 + nCostAdd;
-              nCostTmp = *pnRepairPrice * nCostTmp * nStatVal;
-              nSellCostSum += nCostResult;
-              nRepairCostTmp = nCostTmp / 1024;
-              break;
-            }
-
-            nRepairCostTmp = pStatCostTxt->multiply;
-            nCostAdd = pStatCostTxt->add;
-            nSellCostSum = nSellCostSum + nCostTmp / 1024 * nRepairCostTmp + nCostAdd;
-            nBuyCostSum = nBuyCostSum + *pnBuyPrice * nStatVal / 1024 * nRepairCostTmp + nCostAdd;
-            nRepairCostTmp = *pnRepairPrice * nStatVal / 1024 * nRepairCostTmp;
-          }
-
-          nRepairCostTmp += nCostAdd;
-          nRepairCostSum += nRepairCostTmp;
+          break;
         }
+        case 2:
+        case 3: {
+          const int nLayer = (uint16_t)aStatBuf[tLoop.nStatIdx].uKey.sKey.wSubIndex;
+          const int nSkillId = nLayer >> D2_SHIFT_COUNT(sgptDataTable->nChargedSkillLevelBits);
+          const int nSkillLevel = nLayer & sgptDataTable->dwChargedSkillLevelMask;
+          D2SkillsTxt* pSkillsTxt = Skills::TXT_Skills_GetLineInline((eD2Skills)nSkillId);
+          ITEM_ADD_STAT_COST(pSkillsTxt->costmult, pSkillsTxt->costadd, nSkillLevel, 4096);
+          break;
+        }
+        case 4: {
+          ItemMods::ITEMMODS_GetByTimeAdjustment(nStatVal, 0, 0, &tTimeMod.nPeriod, &tTimeMod.nMin, &tTimeMod.nMax);
+          const int nAverage = (tTimeMod.nMax + tTimeMod.nMin) / 2;
+          ITEM_ADD_STAT_COST(pStatCostTxt->multiply, pStatCostTxt->add, nAverage, 1024);
+          break;
+        }
+        default:
+          ITEM_ADD_STAT_COST(pStatCostTxt->multiply, pStatCostTxt->add, nStatVal, 1024);
+          break;
       }
     }
 
     *pnSellPrice += nSellCostSum / nDivisor;
     *pnBuyPrice += nBuyCostSum / nDivisor;
-    *pnRepairPrice += nRepairCostSum / nDivisor;
+    *pnRepairPrice += tLoop.nRepairCostSum / nDivisor;
+#undef ITEM_ADD_STAT_COST
 }
 
 static void __stdcall ITEMS_AddInventoryValueToTotal(int * pTotal1, int * pTotal2, int * pTotal3, D2UnitStrc * pOwnerUnit) {
