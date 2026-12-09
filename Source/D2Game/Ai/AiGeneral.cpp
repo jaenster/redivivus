@@ -596,13 +596,31 @@ void __fastcall GetAndRemoveMinionList(D2UnitStrc * pUnit, int * pOwnerId, eD2Un
     pAiGeneral->pMinionList = 0;
 }
 
+// The monster's AI block, read the way ReplaceMinionList expands it: type test first, then the
+// monster data's null test.
+// codegen-chosen: forced-inline accessor copy at the expanded site
+static D2_FORCEINLINE D2AiGeneralStrc * GetAiGeneralFromMonsterInline(D2UnitStrc * pUnit) {
+    if (!pUnit || pUnit->eUnitType != UNIT_MONSTER) {
+      return nullptr;
+    }
+
+    D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+    if (!pMonsterData) {
+      return nullptr;
+    }
+
+    return pMonsterData->pAiGeneralOrClientFlags.pAiGeneral;
+}
+
 // 1.14d mac: 001a208c
 void __fastcall ReplaceMinionList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nUnitGUID, eD2UnitType eUnitType, int32_t nParam, BOOL bTransferBoss, D2MonsterDataMinionList * pMinionList) {
-    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
+    // codegen-chosen: the type test through a null-guarded temporary
+    const int nUnitType = !pUnit ? UNIT_COUNT : pUnit->eUnitType;
+    if (nUnitType != UNIT_MONSTER) {
       return;
     }
 
-    D2AiGeneralStrc* pAiGeneral = GetAiGeneralFromUnitInline(pUnit);
+    D2AiGeneralStrc* pAiGeneral = GetAiGeneralFromMonsterInline(pUnit);
     ClearMinionList(pGame, pAiGeneral->pMinionList);
     AssignMinionOwner(pGame, pUnit, nUnitGUID, eUnitType, nParam, bTransferBoss);
     pAiGeneral->pMinionList = pMinionList;
