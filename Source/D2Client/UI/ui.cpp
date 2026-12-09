@@ -5116,7 +5116,7 @@ void __stdcall DRAW_Overlay_EnteringAreaX() {
             }
 
             nQuestIdx++;
-            pnQuestEntry = (int*)((char*)pnQuestEntry + 0xd);
+            pnQuestEntry = (int*)((char*)pnQuestEntry + sizeof(D2QuestAreaIntroStrc));
           } while (nQuestIdx < gnQuestAreaIntroCount);
         }
         if (!DC6_EnteredAreaName) {
