@@ -1219,21 +1219,15 @@ static bool __stdcall GetSourceLineForAddress(uintptr_t dwQueryAddr, char * szFi
 
 #if defined(_WIN32)
 bool __stdcall EnumerateLoadedModules(void * pfnModuleCallback, void * pUserContext) {
-    BOOL bEnumOk;
     CDbgHelpLock tLock;
-    if (!hDbgHelpDll) {
-      bool bVar1;
-      bVar1 = DEBUG_LoadDbgHelp64Apis();
-      if (!bVar1) {
-        return false;
-      }
+    if (!hDbgHelpDll && !DEBUG_LoadDbgHelp64Apis()) {
+      return false;
     }
-    if (pEnumerateLoadedModules64) {
-      bEnumOk = (*pEnumerateLoadedModules64)(ghCurrentProcessHandle, pfnModuleCallback, pUserContext);
-      return bEnumOk;
+    if (!pEnumerateLoadedModules64) {
+      return false;
     }
 
-    return false;
+    return (*pEnumerateLoadedModules64)(ghCurrentProcessHandle, pfnModuleCallback, pUserContext) != 0;
 }
 #endif
 
