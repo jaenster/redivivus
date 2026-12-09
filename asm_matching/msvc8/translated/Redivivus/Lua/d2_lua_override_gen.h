@@ -52,12 +52,13 @@ struct D2LuaOvEntry {
     uint8_t nConv;
     uint8_t nSide;          // D2LUA_SIDE_SERVER | D2LUA_SIDE_CLIENT
     uint8_t nRefused;       // D2LuaOvRefusal
-    int nId;
+    int* pId;               // where the registry writes the entry's id, which its thunk reads (null when refused)
 };
 
 // One generated table (a Source unit's functions). Each adds itself to the registry from a static
 // constructor (D2LuaOvRegistrar), so the registry holds the tables of whatever units the target
-// compiles.
+// compiles. The ids are the registry's, handed out when it is built: a table holds no number that
+// depends on another unit's functions.
 struct D2LuaOvTable {
     const D2LuaOvEntry* pEntries;
     int nCount;
@@ -400,10 +401,10 @@ struct Sig;
         typedef R(CC* Fn)(A...);                                                                           \
         static constexpr int kConv = CONV;                                                                 \
         static constexpr const char* Kinds() { return D2LuaOv::Kinds<R, A...>::s; }                       \
-        template <R(CC* F)(A...), int ID> /* spelled out: a typedef here would lose the convention */       \
+        template <R(CC* F)(A...), int* ID> /* spelled out: a typedef here would lose the convention */      \
         static R CC Thunk(A... a) {                                                                        \
             D2LuaOvFrame f;                                                                                \
-            if (D2LuaOv_Begin(&f, ID)) {                                                                   \
+            if (D2LuaOv_Begin(&f, *ID)) {                                                                  \
                 if constexpr (std::is_void<R>::value) {                                                    \
                     if (Run<R, A...>(&f, (R*)nullptr, a...)) {                                             \
                         return;                                                                            \
@@ -417,9 +418,9 @@ struct Sig;
             }                                                                                              \
             return Skip(F)(a...);                                                                          \
         }                                                                                                  \
-        template <R(CC* F)(A...), int ID>                                                                  \
+        template <R(CC* F)(A...), int* ID>                                                                 \
         static int Call(lua_State* L) {                                                                    \
-            return CallOriginal<Fn, R, A...>(L, ID, Skip(F), std::index_sequence_for<A...>{});            \
+            return CallOriginal<Fn, R, A...>(L, *ID, Skip(F), std::index_sequence_for<A...>{});           \
         }                                                                                                  \
     };
 
@@ -512,10 +513,10 @@ using ClassOf = typename ClassOfPmf<typename std::remove_cv<P>::type>::type;
         typedef R (PCC C::*Pmf)(A...) CONST;                                                                   \
         static constexpr int kConv = CONV;                                                                     \
         static constexpr const char* Kinds() { return D2LuaOv::Kinds<R, CONST C*, A...>::s; }                 \
-        template <Pmf F, int ID, const void* const* VT = nullptr>                                              \
+        template <Pmf F, int* ID, const void* const* VT = nullptr>                                             \
         static R CC Thunk(CONST C* self, A... a) {                                                             \
             D2LuaOvFrame f;                                                                                    \
-            if (D2LuaOv_Begin(&f, ID)) {                                                                       \
+            if (D2LuaOv_Begin(&f, *ID)) {                                                                      \
                 if constexpr (std::is_void<R>::value) {                                                        \
                     if (Run<R, CONST C*, A...>(&f, (R*)nullptr, self, a...)) {                                 \
                         return;                                                                                \
@@ -530,10 +531,10 @@ using ClassOf = typename ClassOfPmf<typename std::remove_cv<P>::type>::type;
             Pmf pmf = F;                                                                                       \
             return reinterpret_cast<Fn>(Skip(EntryOfMember(&pmf, sizeof(pmf), VT)))(self, a...);               \
         }                                                                                                      \
-        template <Pmf F, int ID, const void* const* VT = nullptr>                                              \
+        template <Pmf F, int* ID, const void* const* VT = nullptr>                                             \
         static int Call(lua_State* L) {                                                                        \
             Pmf pmf = F;                                                                                       \
-            return CallOriginal<Fn, R, CONST C*, A...>(L, ID, reinterpret_cast<Fn>(Skip(EntryOfMember(&pmf, sizeof(pmf), VT))), \
+            return CallOriginal<Fn, R, CONST C*, A...>(L, *ID, reinterpret_cast<Fn>(Skip(EntryOfMember(&pmf, sizeof(pmf), VT))), \
                                                        std::index_sequence_for<CONST C*, A...>{});             \
         }                                                                                                      \
     };
@@ -561,18 +562,20 @@ inline void* Address(F f) {
 
 // One entry. FN is the function (&Namespace::Name, or a cast that picks one overload), KINDS the
 // kinds the generator read from the declaration: the build fails when the compiler sees others.
+// SLOT is the entry's own int (initialised to -1), named after the function: the registry writes the
+// entry's id there when it is built, and the thunk reads it.
 #define D2LUA_OV_SIGOF(FN) D2LuaOv::Sig<typename std::remove_const<decltype(FN)>::type>
-#define D2LUA_OV(ID, PATH, FN, SIDE, KINDS, POINTEES)                                                                  \
+#define D2LUA_OV(SLOT, PATH, FN, SIDE, KINDS, POINTEES)                                                                \
     { PATH, D2LuaOv::EntryOfBytes(&FN, sizeof(FN), std::is_member_function_pointer<decltype(FN)>::value),             \
-      D2LuaOv::Address(static_cast<typename D2LUA_OV_SIGOF(FN)::Fn>(&D2LUA_OV_SIGOF(FN)::template Thunk<FN, ID>)),   \
-      &D2LUA_OV_SIGOF(FN)::template Call<FN, ID>, KINDS, POINTEES, (uint8_t)D2LUA_OV_SIGOF(FN)::kConv, (uint8_t)(SIDE), 0, \
-      ID }
+      D2LuaOv::Address(static_cast<typename D2LUA_OV_SIGOF(FN)::Fn>(&D2LUA_OV_SIGOF(FN)::template Thunk<FN, &SLOT>)), \
+      &D2LUA_OV_SIGOF(FN)::template Call<FN, &SLOT>, KINDS, POINTEES, (uint8_t)D2LUA_OV_SIGOF(FN)::kConv, (uint8_t)(SIDE), 0, \
+      &SLOT }
 // A member of a polymorphic class: its entry found through VT, the vtable of the table's probe.
-#define D2LUA_OV_V(ID, PATH, FN, VT, SIDE, KINDS, POINTEES)                                                            \
-    { PATH, D2LuaOv::EntryOfVirtual(&FN, sizeof(FN), VT),                                                              \
-      D2LuaOv::Address(static_cast<typename D2LUA_OV_SIGOF(FN)::Fn>(&D2LUA_OV_SIGOF(FN)::template Thunk<FN, ID, VT>)), \
-      &D2LUA_OV_SIGOF(FN)::template Call<FN, ID, VT>, KINDS, POINTEES, (uint8_t)D2LUA_OV_SIGOF(FN)::kConv, (uint8_t)(SIDE), 0, \
-      ID }
+#define D2LUA_OV_V(SLOT, PATH, FN, VT, SIDE, KINDS, POINTEES)                                                               \
+    { PATH, D2LuaOv::EntryOfVirtual(&FN, sizeof(FN), VT),                                                                   \
+      D2LuaOv::Address(static_cast<typename D2LUA_OV_SIGOF(FN)::Fn>(&D2LUA_OV_SIGOF(FN)::template Thunk<FN, &SLOT, VT>)), \
+      &D2LUA_OV_SIGOF(FN)::template Call<FN, &SLOT, VT>, KINDS, POINTEES, (uint8_t)D2LUA_OV_SIGOF(FN)::kConv, (uint8_t)(SIDE), 0, \
+      &SLOT }
 // The assembler's name of a symbol of the given (mangled) name: with the target's prefix ("_" on
 // Mach-O and 32-bit Windows).
 #define D2LUA_OV_STR2(X) #X
@@ -582,6 +585,6 @@ inline void* Address(F f) {
     static_assert(D2LuaOv::StrEq(D2LUA_OV_SIGOF(FN)::Kinds(), KINDS),            \
                   "the override table and the declaration of " PATH " disagree on its kinds")
 // A function that is listed but cannot be overridden (the reason is D2LuaOvRefusal).
-#define D2LUA_OV_REFUSED(ID, PATH, ENTRY, SIDE, KINDS, WHY) \
-    { PATH, ENTRY, nullptr, nullptr, KINDS, nullptr, 0, (uint8_t)(SIDE), (uint8_t)(WHY), ID }
+#define D2LUA_OV_REFUSED(PATH, ENTRY, SIDE, KINDS, WHY) \
+    { PATH, ENTRY, nullptr, nullptr, KINDS, nullptr, 0, (uint8_t)(SIDE), (uint8_t)(WHY), nullptr }
 #endif

@@ -110,27 +110,26 @@ D2LuaOvTable* g_pFirstTable = nullptr;
 
 Registry* BuildRegistry() {
     Registry* r = new Registry;
-    int nMax = -1;
-    for (const D2LuaOvTable* t = g_pFirstTable; t; t = t->pNext) {
-        for (int i = 0; i < t->nCount; i++) {
-            nMax = std::max(nMax, t->pEntries[i].nId);
-        }
-    }
-    r->aById.assign((size_t)(nMax + 1), nullptr);
-    r->aRefused.assign((size_t)(nMax + 1), (uint8_t)D2LUA_OV_ABSENT);
+    // The ids: every entry of every table, in the order the tables registered. Each table's entries
+    // carry no id of their own (a unit's table must not depend on the others'); an overridable one
+    // has a slot its thunk reads the id from, written here before the registry is published.
     for (const D2LuaOvTable* t = g_pFirstTable; t; t = t->pNext) {
         for (int i = 0; i < t->nCount; i++) {
             const D2LuaOvEntry* e = &t->pEntries[i];
-            r->aById[(size_t)e->nId] = e;
+            int nId = (int)r->aById.size();
+            if (e->pId) {
+                *e->pId = nId;
+            }
+            r->aById.push_back(e);
             uint8_t nWhy = e->nRefused;
             if (nWhy == D2LUA_OV_OK && !HasPatchArea(e->pEntry)) {
                 nWhy = kCanPatch ? D2LUA_OV_NO_ENTRY : D2LUA_OV_OK;  // elsewhere a thunk runs when called directly
             }
-            r->aRefused[(size_t)e->nId] = nWhy;
+            r->aRefused.push_back(nWhy);
             if (nWhy == D2LUA_OV_OK) {
                 r->nOverridable++;
             }
-            r->aPaths.emplace_back(e->pszPath, e->nId);
+            r->aPaths.emplace_back(e->pszPath, nId);
         }
     }
     std::sort(r->aPaths.begin(), r->aPaths.end());
