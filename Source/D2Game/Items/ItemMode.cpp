@@ -4735,7 +4735,12 @@ BOOL __fastcall SERVER_UseItemAtCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       return 0;
     }
 
-    if (D2Common::Units::GetTypeInline(pItem) != UNIT_ITEM || D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory)) {
+    if (D2Common::Units::GetTypeInline(pItem) != UNIT_ITEM) {
+      return 0;
+    }
+
+    D2InventoryStrc* pInventory = pUnit->pInventory;
+    if (D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory)) {
       return 0;
     }
 
