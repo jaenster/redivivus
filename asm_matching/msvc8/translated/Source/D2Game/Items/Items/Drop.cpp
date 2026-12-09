@@ -289,13 +289,16 @@ static int32_t __stdcall ITEMDROP_RollItemClassByLevel(::SGAMEDATA * pGame, D2Se
 
     const int32_t nGoldChance = 0x41 - nItemLevel;
     const int32_t nHalfLevel = (int32_t)nItemLevel >> 1;
-    int32_t nWeaponChance = nHalfLevel + 10;
+    int32_t nWeaponSpan = nHalfLevel + 10;
     if ((int32_t)nItemLevel % 2) {
-      nWeaponChance += 1;
+      nWeaponSpan += 1;
     }
 
     const int32_t nArmorChance = nHalfLevel + nGoldChance + 5;
-    nWeaponChance += nArmorChance;
+    // codegen-chosen: the weapon bound written through a one-use reference
+    int32_t nWeaponChance;
+    int32_t& rWeaponChance = nWeaponChance;
+    rWeaponChance = nArmorChance + nWeaponSpan;
     const int32_t nRoll = Seed::RollBetweenMinAndMax(pSeed, 0, 100);
     if (nRoll < nGoldChance) {
       return gnItemClassIdGold;

@@ -1312,139 +1312,140 @@ uint32_t __stdcall SStrLen(char * szText) {
 // Control flow as in the 1997 Storm source (SOURCE/SSTR.CPP:314 SStrPack: the SKIPLEADINGBYTES/SKIPALIGNEDDWORDS
 // macros at :123-158, then SStrCopy's copy macros at :164-226): the gotos are the original's.
 uint32_t __stdcall SStrPack(LPSTR szText, char * szSource, uint32_t nBufferLength) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECK(szSource);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    // codegen-chosen: the check mask kept live to the return, seeded from the destination through a 64-bit
+    // test; the last destination byte held as an address integer; the scans as unbounded loops
+    int nValid = (int64_t)(uintptr_t)szText ? -1 : 0;
+    nValid &= szSource ? -1 : 0;
+    if (!nValid) {
+      SErr::SErrSetLastError(0x57);
+      return 0;
+    }
     if (!nBufferLength) {
       return 0;
     }
 
     uint32_t dwCarry = 0xffffffff;
-    uint32_t dwZeroMask;
-    uint32_t dwWord;
-    char* pDstLast = szText + nBufferLength - 1;
+    const char* pScan = szText;
+    uintptr_t uDstLast = (uintptr_t)szText + nBufferLength - 1;
     if (nBufferLength != 0x7fffffff) {
-      *pDstLast = '\0';
+      *(char*)uDstLast = '\0';
     }
 
-    char* pScan;
-    for (pScan = szText; (uintptr_t)pScan & 3; pScan++) {
-      if (*pScan == '\0') {
+    while ((uintptr_t)pScan & 3) {
+      if (!*pScan) {
         goto skip_done;
       }
+      ++pScan;
     }
-    do {
-      dwWord = *(uint32_t*)pScan;
-      pScan += sizeof(dwWord);
-      dwZeroMask = dwWord + 0x7efefeff;
+    for (;;) {
+      const uint32_t dwWord = *(const uint32_t*)pScan;
       dwCarry -= dwWord;
-      dwZeroMask ^= dwCarry;
+      uint32_t dwZeroMask = (dwWord + 0x7efefeff) ^ dwCarry;
+      pScan += sizeof(dwWord);
       dwCarry |= dwWord;
       dwZeroMask &= 0x81010101;
-      if (!dwZeroMask) {
-        continue;
-      }
-      if ((char)dwWord == '\0') {
-        pScan -= sizeof(dwWord);
-        goto skip_done;
-      }
-      if ((char)(dwWord >> 8) == '\0') {
-        pScan -= sizeof(dwWord) - 1;
-        goto skip_done;
-      }
-      if (!(dwWord & 0xff0000)) {
-        pScan -= sizeof(dwWord) - 2;
-        goto skip_done;
-      }
-      if (!(dwWord & 0xff000000)) {
-        pScan -= 1;
-        goto skip_done;
-      }
-      guStringAlignmentTemp = dwZeroMask;
-    } while (true);
-
-skip_done:
-    int nOffset = (int)(pScan - pDstLast);
-    for (; ((uintptr_t)szSource & 3) && nOffset; nOffset++) {
-      char cByte = *szSource++;
-      pDstLast[nOffset] = cByte;
-      if (cByte == '\0') {
-        goto copy_done;
+      if (dwZeroMask) {
+        if (!(char)dwWord) {
+          pScan -= 4;
+          break;
+        }
+        if (!(char)(dwWord >> 8)) {
+          pScan -= 3;
+          break;
+        }
+        if (!(dwWord & 0xff0000)) {
+          pScan -= 2;
+          break;
+        }
+        if (!(dwWord & 0xff000000)) {
+          pScan -= 1;
+          break;
+        }
+        guStringAlignmentTemp = dwZeroMask;
       }
     }
 
-    nOffset += sizeof(uint32_t) - 1;
+skip_done:
+    int nOffset = (int)((uintptr_t)pScan - uDstLast);
+    while ((uintptr_t)szSource & 3) {
+      if (!nOffset) {
+        break;
+      }
+      char cByte = *szSource++;
+      ((char*)uDstLast)[nOffset] = cByte;
+      if (!cByte) {
+        goto copy_done;
+      }
+      ++nOffset;
+    }
+
+    nOffset += 3;
     if (nOffset < 0) {
-      pDstLast -= sizeof(uint32_t) - 1;
-
-      dwWord = *(uint32_t*)szSource;
-      szSource += sizeof(dwWord);
-      while (true) {
-        dwZeroMask = dwWord + 0x7efefeff;
-        dwCarry -= dwWord;
-        dwZeroMask ^= dwCarry;
-        dwCarry |= dwWord;
-        dwZeroMask &= 0x81010101;
-        if (dwZeroMask) {
-          break;
-        }
-
-        *(uint32_t*)(pDstLast + nOffset) = dwWord;
-        nOffset += sizeof(dwWord);
+      uDstLast -= 3;
+      uint32_t dwWord = *(const uint32_t*)szSource;
+      szSource += 4;
+      dwCarry -= dwWord;
+      uint32_t dwZeroMask = (dwWord + 0x7efefeff) ^ dwCarry;
+      dwCarry |= dwWord;
+      dwZeroMask &= 0x81010101;
+      while (!dwZeroMask) {
+        *(uint32_t*)(uDstLast + nOffset) = dwWord;
+        nOffset += 4;
         if (nOffset >= 0) {
           goto aligned_done;
         }
-        dwWord = *(uint32_t*)szSource;
-        szSource += sizeof(dwWord);
+        dwWord = *(const uint32_t*)szSource;
+        szSource += 4;
+        dwCarry -= dwWord;
+        dwZeroMask = (dwWord + 0x7efefeff) ^ dwCarry;
+        dwCarry |= dwWord;
+        dwZeroMask &= 0x81010101;
       }
-
       for (;;) {
-        if ((char)dwWord == '\0') {
-          pDstLast[nOffset] = (char)dwWord;
+        if (!(uint8_t)dwWord) {
+          ((char*)uDstLast)[nOffset] = (char)dwWord;
           goto copy_done;
         }
-        if ((char)(dwWord >> 8) == '\0') {
-          *(uint16_t*)(pDstLast + nOffset) = (uint16_t)dwWord;
+        if (!(uint8_t)(dwWord >> 8)) {
+          *(uint16_t*)(uDstLast + nOffset) = (uint16_t)dwWord;
           nOffset += 1;
           goto copy_done;
         }
         if (!(dwWord & 0xff0000)) {
-          *(uint16_t*)(pDstLast + nOffset) = (uint16_t)dwWord;
-          pDstLast[nOffset + 2] = '\0';
+          *(uint16_t*)(uDstLast + nOffset) = (uint16_t)dwWord;
+          ((char*)uDstLast)[nOffset + 2] = '\0';
           nOffset += 2;
           goto copy_done;
         }
-        *(uint32_t*)(pDstLast + nOffset) = dwWord;
+        *(uint32_t*)(uDstLast + nOffset) = dwWord;
         if (!(dwWord & 0xff000000)) {
           nOffset += 3;
           goto copy_done;
         }
-        nOffset += sizeof(dwWord);
+        nOffset += 4;
         guStringAlignmentTemp = dwZeroMask;
         if (nOffset >= 0) {
-          goto aligned_done;
+          break;
         }
-        dwWord = *(uint32_t*)szSource;
-        szSource += sizeof(dwWord);
+        dwWord = *(const uint32_t*)szSource;
+        szSource += 4;
       }
-
 aligned_done:
-      pDstLast += sizeof(uint32_t) - 1;
+      uDstLast += 3;
     }
-    nOffset -= sizeof(uint32_t) - 1;
-
-    for (; nOffset; nOffset++) {
+    nOffset -= 3;
+    while (nOffset) {
       char cByte = *szSource++;
-      pDstLast[nOffset] = cByte;
-      if (cByte == '\0') {
+      ((char*)uDstLast)[nOffset] = cByte;
+      if (!cByte) {
         goto copy_done;
       }
+      ++nOffset;
     }
-    *pDstLast = '\0';
+    *(char*)uDstLast = '\0';
 
 copy_done:
-    return (uint32_t)(pDstLast + nOffset - szText);
+    return nValid ? (uint32_t)(nOffset - (uintptr_t)szText + uDstLast) : 0;
 }
 
 static uint32_t SSTR_ISStrVPrintf(char * szFormat, size_t nSize, char * pBuffer, va_list pArgs) {

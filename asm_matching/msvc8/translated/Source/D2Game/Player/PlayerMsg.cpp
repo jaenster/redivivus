@@ -876,6 +876,16 @@ void __fastcall SendAttributeUpdate(D2UnitStrc * pUnit, int nStatId, uint32_t dw
     GAME::SCmd::NET_D2GS_SERVER_Send_0x20_STATCHANGE_PLAYER(pClient, ' ', !pUnit ? -1 : UnitGetId(pUnit), nStatId, dwStatValue);
 }
 
+// The health-potion stat list's regen per frame, with the null guard the original's accessor keeps.
+// codegen-chosen: forced-inline null-guarded accessor at the expanded site
+static D2_FORCEINLINE int GetHPRegenPerFrameInline(D2StatListExStrc * pStatList) {
+    if (pStatList) {
+      return D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_hpregen, 0);
+    }
+
+    return 0;
+}
+
 static uint8_t GetHPRegen(D2UnitStrc * pUnit) {
     const int nHP = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
     const int nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit) >> 8;
@@ -886,8 +896,10 @@ static uint8_t GetHPRegen(D2UnitStrc * pUnit) {
 
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
     const int nFrames = D2Common::Stats::StatsEx::STATLIST_GetFullListPtr(pHpPotStatList) - pGame->dwGameFrame;
-    const uint8_t nPercent = (uint8_t)(((D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pHpPotStatList, UNITSTAT_hpregen, 0) * nFrames + nHP) >> 8) * 100 / nMaxHp);
-    return nPercent > 100 ? 100 : nPercent;
+    const uint8_t nPercent = (uint8_t)(((GetHPRegenPerFrameInline(pHpPotStatList) * nFrames + nHP) >> 8) * 100 / nMaxHp);
+    // codegen-chosen: the clamp through an int temporary
+    const int nClamped = nPercent > 100 ? 100 : nPercent;
+    return (uint8_t)nClamped;
 }
 
 using ::D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLineInline;
@@ -2762,6 +2774,10 @@ eD2ServerIncomingStatus __fastcall SCMD_0x19_PickUpToCursor(::SGAMEDATA * pGame,
     return SERVERSTATUS_OK;
 }
 
+static inline BOOL IsBodyLocValidInline(int nBodyLoc) {
+    return nBodyLoc >= BODYLOC_HEAD && nBodyLoc <= BODYLOC_GLOVES;
+}
+
 // C->S 0x1A Equip Item (9 bytes)
 // [op:1][itemGUID:u32][bodyLoc:u8][pad:3]
 // Cursor item to body location (1-10). Handles weapon swap, sockets.
@@ -2777,7 +2793,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x1A_EquipItem(::SGAMEDATA * pGame, D2Un
     if (eCursorStatus != SERVERSTATUS_OK) {
       return eCursorStatus;
     }
-    if (PLRMSG_CheckBodyLoc(nBodyLoc) != SERVERSTATUS_OK) {
+    if (!IsBodyLocValidInline(nBodyLoc)) {
       return SERVERSTATUS_BAD_DATA;
     }
 
@@ -2786,7 +2802,10 @@ eD2ServerIncomingStatus __fastcall SCMD_0x1A_EquipItem(::SGAMEDATA * pGame, D2Un
       return SERVERSTATUS_OK;
     }
 
-    UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
+    D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
+    char szName[32];
+    szName[0] = '\0';
+    D2_TRACE("sinsertitembody cheat detected for item %s (%p)\n", szName, pItem);
     return SERVERSTATUS_BAD_PARAMS;
 }
 
@@ -2794,10 +2813,6 @@ eD2ServerIncomingStatus __fastcall SCMD_0x1A_EquipItem(::SGAMEDATA * pGame, D2Un
 // [op:1][itemGUID:u32][bodyLoc:u8][pad:3]
 // Body location to cursor. Weapon swap logic, socket handling, sound events.
 // 1.14d mac: 002014e7
-static inline BOOL IsBodyLocValidInline(int nBodyLoc) {
-    return nBodyLoc >= BODYLOC_HEAD && nBodyLoc <= BODYLOC_GLOVES;
-}
-
 eD2ServerIncomingStatus __fastcall SCMD_0x1B_EquipToSwapSlot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2GSPacketClt0x1B_UnequipItem * pPacket, uint32_t nSize) {
     if (nSize != 9) {
       return SERVERSTATUS_BAD_PARAMS;
@@ -2925,7 +2940,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x1E_EquipToWeaponSwap(::SGAMEDATA * pGa
     }
 
     D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pUnit->pInventory, nGridOffset);
-    eStatus = (eD2ServerIncomingStatus)!pItem;
+    eStatus = (eD2ServerIncomingStatus)(1 + (pItem ? -1 : 0));
     if (eStatus != SERVERSTATUS_OK) {
       return (eD2ServerIncomingStatus)eStatus;
     }
@@ -2989,7 +3004,12 @@ eD2ServerIncomingStatus __fastcall SCMD_0x1F_SwapCursorAndGridItem(::SGAMEDATA *
       int nExchangeResult;
       nExchangeResult = ITEMS::ItemMode::ITEMMODE_ExchangeInventoryItem(pGame, pUnit, dwCursorItemGUID, nItemGid, dwTargetUnitGUID, nArg, &nUseResult);
       if (!nExchangeResult && nUseResult) {
-        UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwCursorGUIDSaved);
+        D2UnitStrc* pCursorItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwCursorGUIDSaved);
+        char szName[32];
+        char szCursorItemName[32];
+        szName[0] = '\0';
+        szCursorItemName[0] = '\0';
+        D2_TRACE("sSwapItemGrid Cheat detected of item in hand of %s (%p) and item inv %s (%p)\n", szCursorItemName, pCursorItem, szName, pItem);
         return SERVERSTATUS_BAD_PARAMS;
       }
     }
@@ -3025,7 +3045,10 @@ eD2ServerIncomingStatus __fastcall SCMD_0x20_UseItemAtLocation(::SGAMEDATA * pGa
       return SERVERSTATUS_OK;
     }
 
-    UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
+    D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
+    char szName[32];
+    szName[0] = '\0';
+    D2_TRACE("sUseItemGridXY Cheat detected for item %s (%p)\n", szName, pItem);
     return SERVERSTATUS_BAD_PARAMS;
 }
 

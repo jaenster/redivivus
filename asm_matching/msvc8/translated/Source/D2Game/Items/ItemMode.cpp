@@ -611,6 +611,18 @@ void __fastcall ITEMMODE_ApplyItemToOwner(D2UnitStrc * pOwner, D2UnitStrc * pIte
     }
 }
 
+// The unit's inventory with the null guard the original's accessor keeps; the equipped-weapon
+// lookups below expand it in place.
+// codegen-chosen: forced-inline null-guarded accessor at the expanded sites
+static D2_FORCEINLINE D2InventoryStrc* ITEMMODE_GetInventoryInline(D2UnitStrc * pUnit) {
+    D2InventoryStrc* pInventory = nullptr;
+    if (pUnit) {
+      pInventory = pUnit->pInventory;
+    }
+
+    return pInventory;
+}
+
 // Applies a socketed item (gem/rune/jewel) to its host item then refreshes the owner. If the inserted item is a Gem or Rune, looks up its gems.txt line and calls ApplyRuneAndGemStats (mode 2 for gems, 5 for runes); a quality-5 (set) item instead runs ITEM_ProcessSetItemEquip. Then re-applies the host item to the owner unit, handles dual-wield/broken-weapon checks to decide if the stats become active (STATLIST_SetItemStatActive), and updates anim speed. No-op unless pUnit is an ITEM and the owner is not a player with the playerbody state set.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // @blizzard sITEMSAddStatsList
@@ -663,7 +675,7 @@ void __fastcall ITEMMODE_AddStatsList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     const eD2UnitType eOwnerType = D2Common::Units::GetTypeInline(pUnit2);
     D2UnitStrc* pEquippedWeapon = nullptr;
     if (eOwnerType == UNIT_PLAYER) {
-      pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit2->pInventory);
+      pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(ITEMMODE_GetInventoryInline(pUnit2));
     }
 
     int32_t bActive = 1;
@@ -901,7 +913,7 @@ void __fastcall ITEMMODE_UnequipItemStats(::SGAMEDATA * pGame, D2UnitStrc * pIte
     const eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
     D2UnitStrc* pOffhandWeapon = 0;
     if (eUnitType == UNIT_PLAYER) {
-      pOffhandWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
+      pOffhandWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(ITEMMODE_GetInventoryInline(pUnit));
     }
     if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x3d8, ".\\ITEMS\\ItemMode.cpp") || nEquipState) {
       D2Common::Stats::StatsEx::STATLIST_RemoveFromOwnerAndRecalc(pUnit, pItem);
@@ -4735,7 +4747,12 @@ BOOL __fastcall SERVER_UseItemAtCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       return 0;
     }
 
-    if (D2Common::Units::GetTypeInline(pItem) != UNIT_ITEM || D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory)) {
+    if (D2Common::Units::GetTypeInline(pItem) != UNIT_ITEM) {
+      return 0;
+    }
+
+    D2InventoryStrc* pInventory = pUnit->pInventory;
+    if (D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory)) {
       return 0;
     }
 

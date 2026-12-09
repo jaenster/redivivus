@@ -933,18 +933,22 @@ void __stdcall RENDERER_D3D_InitGroundTileCache() {
     uint16_t aStripIndices[5][12];
     for (int nRow = 0; nRow < 5; nRow++) {
       for (int nCol = 0; nCol < 6; nCol++) {
-        aStripIndices[nRow][nCol * 2] = nRow * 6 + nCol;
-        aStripIndices[nRow][nCol * 2 + 1] = nRow * 6 + nCol + 6;
+        // codegen-chosen: pointers to both slots first, then the stores; the strips copied as six dwords
+        uint16_t* pTop = &aStripIndices[nRow][nCol * 2];
+        uint16_t* pBottom = &aStripIndices[nRow][nCol * 2 + 1];
+        *pTop = nRow * 6 + (uint16_t)nCol;
+        *pBottom = nRow * 6 + (uint16_t)nCol + 6;
       }
     }
 
     uint16_t* pStrip = gpD3DGroundTileVertexBuffer;
-    uint16_t* pSrcIndices = aStripIndices[0];
-    for (int nRow = 5; nRow; nRow--) {
-      memcpy(pStrip, pSrcIndices, sizeof(aStripIndices[0]));
+    for (int nRow = 0; nRow < 5; ++nRow) {
+      const uint16_t* pSrcIndices = aStripIndices[nRow];
+      for (int i = 0; i < 6; ++i) {
+        ((uint32_t*)pStrip)[i] = ((const uint32_t*)pSrcIndices)[i];
+      }
       pStrip[12] = pStrip[11];
       pStrip += 13;
-      pSrcIndices += 12;
     }
 }
 

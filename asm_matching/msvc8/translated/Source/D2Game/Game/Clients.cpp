@@ -942,12 +942,20 @@ uint32_t __fastcall CLIENT_TestFileFlags(D2ClientStrc * pClient, uint16_t fFileF
 
 // 1.14d mac: 001a9f3d
 void __fastcall SetClientStatus(D2ClientStrc * pClient, int32_t nQuestProgress, int32_t nDifficulty) {
-    uint32_t nDifficultyBase = (pClient->nCharacterStatus & 0x20 | 0x80) >> 5;
-    if ((int)(nDifficultyBase * nDifficulty + nQuestProgress) < (int)(pClient->nCharacterStatus >> 8 & 0x1f)) {
-      return;
+    // Acts per difficulty: 5 with the expansion flag (0x20), else 4.
+    int nActsPerDifficulty;
+    if (pClient->nCharacterStatus & 0x20) {
+      nActsPerDifficulty = 5;
+    } else {
+      nActsPerDifficulty = 4;
     }
 
-    pClient->nCharacterStatus = ((short int)nDifficulty * (short int)nDifficultyBase + (short int)nQuestProgress) * 0x100 | pClient->nCharacterStatus & 0xe0ff;
+    const int nNewProgress = nQuestProgress + nDifficulty * nActsPerDifficulty;
+    if (nNewProgress >= (int)((pClient->nCharacterStatus >> 8) & 0x1f)) {
+      // codegen-chosen: the packed status rewritten through a pointer, the progress recomputed in 16 bits
+      uint16_t* pStatus = &pClient->nCharacterStatus;
+      *pStatus = (*pStatus & 0xe0ff) | ((uint16_t)(nDifficulty * nActsPerDifficulty + nQuestProgress) << 8);
+    }
 }
 
 // Sets client connection state (0=Initial, 1=GameCreated, 2=LoadingAct, 3=WaitingRooms, 4=FullyPlaying, 5/6=ChangingAct teardown). Simple state machine transition with validation. Part of 6-state join flow from Initial through FullyPlaying.

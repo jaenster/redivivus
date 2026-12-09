@@ -53,9 +53,12 @@ DWORD __stdcall SocketThreadMain(D2QServerStrc * pQServer) {
     fd_set sExceptSet;
     timeval tvTimeout;
     int nAddrLen;
-    sockaddr_in sClientAddr;
-    char aDiscardBuf[1460];
-    char szErrBuf[100];
+    // codegen-chosen: the address and the two buffers as one block, as the original lays out and numbers them
+    struct {
+        sockaddr_in sClientAddr;
+        char aDiscardBuf[1460];
+        char szErrBuf[100];
+    } sBuffers;
     int nBucket = 0;
     int nSkip = 0;
     for (;;) {
@@ -160,18 +163,18 @@ DWORD __stdcall SocketThreadMain(D2QServerStrc * pQServer) {
           continue;
         }
         if (hSocket == pQServer->aListenSockets[0]) {
-          nAddrLen = sizeof(sClientAddr);
-          memset(&sClientAddr, 0, sizeof(sClientAddr));
+          nAddrLen = sizeof(sBuffers.sClientAddr);
+          memset(&sBuffers.sClientAddr, 0, sizeof(sBuffers.sClientAddr));
           uint32_t nRetries = 0;
           BOOL bDone = 0;
           while (!bDone) {
             _Wrappers::WSASetLastError(0);
             EnterCriticalSection(&pQServer->csClientLifecycle);
-            SOCKET hAccepted = _Wrappers::accept(hSocket, (sockaddr*)&sClientAddr, &nAddrLen);
+            SOCKET hAccepted = _Wrappers::accept(hSocket, (sockaddr*)&sBuffers.sClientAddr, &nAddrLen);
             if (hAccepted == INVALID_SOCKET) {
               int nError = WSAGetLastError();
               if (nError != 10035) { // WSAEWOULDBLOCK
-                sprintf(szErrBuf, "Accept failed.  Error %d", nError);
+                sprintf(sBuffers.szErrBuf, "Accept failed.  Error %d", nError);
                 OutputDebugStringA("Server thread close #2\n");
                 LeaveCriticalSection(&pQServer->csClientLifecycle);
                 ExitThread(0);
@@ -183,17 +186,17 @@ DWORD __stdcall SocketThreadMain(D2QServerStrc * pQServer) {
               LeaveCriticalSection(&pQServer->csClientLifecycle);
               continue;
             }
-            if (vc8_thiscall(HACKL_CheckAndResetHacklistEntry)(pQServer, sClientAddr.sin_addr)) {
+            if (vc8_thiscall(HACKL_CheckAndResetHacklistEntry)(pQServer, sBuffers.sClientAddr.sin_addr)) {
               Safesock::closeSocket(hAccepted);
-            } else if (IsPerIpLimitReached(pQServer, (in_addr*)&sClientAddr.sin_addr)) {
-              CheckIfPlayerIsBannedByAddress(pQServer, (in_addr*)&sClientAddr.sin_addr, ".\\Src\\QServer\\QServer98.cpp", 0x138);
+            } else if (IsPerIpLimitReached(pQServer, (in_addr*)&sBuffers.sClientAddr.sin_addr)) {
+              CheckIfPlayerIsBannedByAddress(pQServer, (in_addr*)&sBuffers.sClientAddr.sin_addr, ".\\Src\\QServer\\QServer98.cpp", 0x138);
               Safesock::closeSocket(hAccepted);
-            } else if (!CheckIpConnectionRate(pQServer, (in_addr*)&sClientAddr.sin_addr)) {
+            } else if (!CheckIpConnectionRate(pQServer, (in_addr*)&sBuffers.sClientAddr.sin_addr)) {
               LogManager::LOGMANAGER_TraceToModuleLog("HACK", "[HACKLIST] sServerThread(spamming server with reconnects)");
-              BanIpAddress(pQServer, ".\\Src\\QServer\\QServer98.cpp", sClientAddr.sin_addr, 0x142);
+              BanIpAddress(pQServer, ".\\Src\\QServer\\QServer98.cpp", sBuffers.sClientAddr.sin_addr, 0x142);
               Safesock::closeSocket(hAccepted);
             } else {
-              QSERVER_AllocateConnectionStruct(hAccepted, sClientAddr.sin_addr, pQServer);
+              QSERVER_AllocateConnectionStruct(hAccepted, sBuffers.sClientAddr.sin_addr, pQServer);
             }
             LeaveCriticalSection(&pQServer->csClientLifecycle);
             bDone = 1;
@@ -222,7 +225,7 @@ DWORD __stdcall SocketThreadMain(D2QServerStrc * pQServer) {
               CloseRemoteConnection(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServer98.cpp", 0x192);
             }
           } else {
-            recv(hSocket, aDiscardBuf, sizeof(aDiscardBuf), 0);
+            recv(hSocket, sBuffers.aDiscardBuf, sizeof(sBuffers.aDiscardBuf), 0);
           }
           LeaveCriticalSection(&pQServer->csClientLifecycle);
         }

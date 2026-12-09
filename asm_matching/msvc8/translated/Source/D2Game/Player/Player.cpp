@@ -281,9 +281,10 @@ static D2UnitStrc * __stdcall PLAYER_CreateStartItemUnit(::SGAMEDATA * pGame, in
         D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
       }
       if (!nItemIndex && pTemplateTxt->StartSkill >= 0 && (int)pTemplateTxt->StartSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+        // codegen-chosen: the unit's null guards spelled out on the allocation arguments
         pStatList = D2Common::Stats::StatsEx::GetStatList(pCreatedItem, STATE_none, 0x40);
         if (!pStatList) {
-          pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pCreatedItem->pMemory, 0x40, 0, UNIT_ITEM, UnitGetId(pCreatedItem));
+          pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!pCreatedItem ? nullptr : pCreatedItem->pMemory, 0x40, 0, UNIT_ITEM, !pCreatedItem ? -1 : UnitGetId(pCreatedItem));
           D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pCreatedItem, pStatList, 1);
         }
 

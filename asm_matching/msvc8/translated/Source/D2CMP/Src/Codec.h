@@ -123,7 +123,7 @@ namespace D2CMP { namespace SRC { namespace Codec {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
-void __fastcall CODEC_BuildInversePaletteFromBitmask(uint8_t * pInversePalette, uint32_t * pUsedColourBits, uint8_t * pPaletteData);
+struct D2CodecPaletteMapStrc;
 // Decompress frame pixel data from bit streams. Processes frame iterator list, decodes pixels via two bit buffers (one for pixel delta, one for colors). Fills output buffer row-by-row. Returns bits read into pBitsRead and buffer advance into pBitOffsets.
 void __stdcall CODEC_DecompressFrameData(struct D2CodecFrameBoundsStrc * nCodecState, struct D2CodecPixelBufferEntryStrc * pBitState1, struct D2CodecBitStateStrc * nBits1, struct D2CodecBitStateStrc * pBitState2, struct D2CodecBitStateStrc * nBits2, struct D2CodecBitStateStrc * pBitState3, struct D2CodecBitStateStrc * pBitOffsets, uint8_t * * ppOutBuffer, int * pBitsRead);
 BOOL __fastcall CODEC_EncodeRLE(struct D2CodecFrameComponentStrc * pSrcImage, struct DC6Block * pFrameHeader, uint8_t * pOutBuf);

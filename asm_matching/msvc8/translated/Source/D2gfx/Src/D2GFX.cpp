@@ -316,6 +316,18 @@ BOOL __fastcall D2GFX_SetOption(int32_t nOption, intptr_t nValue) {
     return bResult;
 }
 
+// The renderer selection as the original expands it into D2GFX_Initialize: log and fail on an empty
+// slot, else make it current. codegen-chosen: forced-inline selection step
+static D2_FORCEINLINE BOOL D2GFX_SelectRendererInline(D2RendererFunctionsStrc * const * ppTable, eD2RendererMode eMode) {
+    if (!ppTable[eMode]) {
+      Fog::Src::LogManager::LOGFILE_WriteStringToFile("Unsupported video mode - %d", eMode);
+      return 0;
+    }
+
+    RENDERER_CurrentRenderedFunctions = ppTable[eMode];
+    return 1;
+}
+
 BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2RendererMode eRenderedMode, BOOL bWindowed) {
     // Static local variables (originally global data)
     static ::D2GfxHelperStrc D2GfxHelperStrc_0072da60 = {
@@ -414,16 +426,13 @@ BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2Rende
 
     D2GFX_SetupRenderFunctions();
     atexit(thunk_D2GFX_ResetViewport);
-    D2RendererFunctionsStrc* pRendererFns = RENDERER_RenderedFunctionsSelector[eRenderedMode];
     eRendererMode = eRenderedMode;
     bD2GFX_Windowed = bWindowed;
-    if (!pRendererFns) {
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("Unsupported video mode - %d", eRenderedMode);
+    if (!D2GFX_SelectRendererInline(RENDERER_RenderedFunctionsSelector, eRenderedMode)) {
       return 0;
     }
 
-    RENDERER_CurrentRenderedFunctions = pRendererFns;
-    pRendererFns->nfpSetOption(8, (uint32_t)(bWindowed == 1));
+    RENDERER_CurrentRenderedFunctions->nfpSetOption(8, (uint32_t)(bWindowed == 1));
     if (!RENDERER_CurrentRenderedFunctions->nfpInitialize(hInstance)) {
 #if D2_OS_MAC
       // 1.14d mac: 002b4975 reports nothing when the first initialise fails.

@@ -626,9 +626,9 @@ BOOL __stdcall RENDERER_GLIDE_DestroyWindow() {
     glTextureCache::GLTEXCACHE_Destroy(gGlideVertex0.aTextureCache + 1, (GlTextureCacheStrc*)0x1);
     glTextureCache::GLTEXCACHE_Destroy(gGlideVertex0.aTextureCache + 2, (GlTextureCacheStrc*)0x1);
     RENDERER_GLIDE_FreeSpriteBuffers();
-    for (nCloseAttempt = 0; nCloseAttempt < 100; nCloseAttempt++) {
-      FxBool bCloseResult;
-      bCloseResult = (*_GLIDEDLL_grSstWinClose_4)(ghGlideSstWindow);
+    // codegen-chosen: the try limit folded into the close result, an unconditional loop
+    for (nCloseAttempt = 0; ; nCloseAttempt++) {
+      FxBool bCloseResult = nCloseAttempt < 100 ? (*_GLIDEDLL_grSstWinClose_4)(ghGlideSstWindow) : 1;
       if (bCloseResult == 1) {
         break;
       }

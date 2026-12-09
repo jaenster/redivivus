@@ -624,6 +624,18 @@ static inline void BigBuffer_Assign(BigBuffer * pDest, BigBuffer * pSrc) {
     pDest->nStartWord = pSrc->nStartWord;
 }
 
+// The same assignment with the source limbs read into a {data, count} view first, which frees the
+// source pointer's register for the count. codegen-chosen: volatile view loads at the sites that need them
+static inline void BigBuffer_AssignView(BigBuffer * pDest, BigBuffer * pSrc) {
+    if (pDest != pSrc) {
+      uint32_t* const pData = *(uint32_t* const volatile*)&pSrc->pData;
+      const uint32_t nCount = *(const volatile uint32_t*)&pSrc->nCount;
+      vc8_thiscall(TSBaseArray_Ui_Copy)((TSGrowableArray_Ui*)pDest, nCount, pData);
+    }
+    pDest->nGrowStep = pSrc->nGrowStep;
+    pDest->nStartWord = pSrc->nStartWord;
+}
+
 // @was SBIG_ArrayByteEnsureAdditional (pass 6, 2026.08.28)
 // @module-history Pass 5 established the module: this function sits in the contiguous COMDAT run 00420eb0-00421d80 that SBig.cpp instantiates, and it was moved out of D2Client::WindowHandle into Storm::Source::SBig with a mechanical WND_ -> SBIG_ prefix swap, its descriptive tail left unverified. Pass 6 bound the tail.
 // @oracle-method CONFIRMED. Compute n = arg + m_count; when m_alloc is below n, and only when the flag is set, call CalcChunkSize then round n up to that chunk, then call ReallocData with n - the oracle's .Reserve__34TSGrowableArray<3RGN,10TSCD<3RGN>>FUi,i at 10040af0, including the bool second parameter that selects chunk rounding. Byte instantiation, SMem tag 0x708880.
@@ -2392,7 +2404,7 @@ void __stdcall SBigXor(BigData * pResult, BigData * pBigA, BigData * pBigB) {
 
 void __fastcall SBIG_CopyBigNumToTemp(BigStack * pStack, int, BigBuffer * pDest, BigBuffer * pSrc) {
     if (pDest != pSrc) {
-      BigBuffer_Assign(pDest, pSrc);
+      BigBuffer_AssignView(pDest, pSrc);
       pStack->nUsed--;
     }
 }
@@ -2589,16 +2601,16 @@ static void __stdcall BigBuffer_Gcd(BigBuffer * pnA, BigStack * pStack, BigBuffe
     BigBuffer* pnRemainder = &pStack->aBuffers[pStack->nUsed++];
     BigBuffer* pnNext = &pStack->aBuffers[pStack->nUsed++];
     if (BigBuffer_Compare(pnA, pnB) > 0) {
-      BigBuffer_Assign(pnResult, pnA);
-      BigBuffer_Assign(pnNext, pnB);
+      BigBuffer_AssignView(pnResult, pnA);
+      BigBuffer_AssignView(pnNext, pnB);
     } else {
-      BigBuffer_Assign(pnResult, pnB);
-      BigBuffer_Assign(pnNext, pnA);
+      BigBuffer_AssignView(pnResult, pnB);
+      BigBuffer_AssignView(pnNext, pnA);
     }
     while (!BigBuffer_IsZero(pnNext)) {
       BigBuffer_Div(pnResult, pnRemainder, pnNext, pStack, pnResult);
-      BigBuffer_Assign(pnResult, pnNext);
-      BigBuffer_Assign(pnNext, pnRemainder);
+      BigBuffer_AssignView(pnResult, pnNext);
+      BigBuffer_AssignView(pnNext, pnRemainder);
     }
     pStack->nUsed -= 2;
 }
@@ -2805,7 +2817,7 @@ static void __stdcall BigBuffer_Pow(BigBuffer * pnResult, BigBuffer * pnBase, ui
     }
 
     BigBuffer* pnAcc = pnResult == pnBase ? &pStack->aBuffers[pStack->nUsed++] : pnResult;
-    BigBuffer_Assign(pnAcc, pnBase);
+    BigBuffer_AssignView(pnAcc, pnBase);
     while (dwBitMask > 1) {
       BigBuffer_Mul(pnAcc, pnAcc, pnAcc, pStack);
       dwBitMask >>= 1;
@@ -3288,8 +3300,8 @@ static void __stdcall BigBuffer_InvMod(BigBuffer * pnResult, BigBuffer * pnModul
     BigBuffer* pnDen = &pStack->aBuffers[pStack->nUsed++];
     BigBuffer* pnQuotient = &pStack->aBuffers[pStack->nUsed++];
     BigBuffer* pnRemainder = &pStack->aBuffers[pStack->nUsed++];
-    BigBuffer_Assign(pnNum, pnInput);
-    BigBuffer_Assign(pnDen, pnModulus);
+    BigBuffer_AssignView(pnNum, pnInput);
+    BigBuffer_AssignView(pnDen, pnModulus);
     BigBuffer_SetOne(pnResult);
     BigBuffer_SetZero(pnPrev);
     int nSign = 1;
@@ -3297,10 +3309,10 @@ static void __stdcall BigBuffer_InvMod(BigBuffer * pnResult, BigBuffer * pnModul
       BigBuffer_Div(pnQuotient, pnRemainder, pnDen, pStack, pnNum);
       BigBuffer_Mul(pnQuotient, pnQuotient, pnPrev, pStack);
       BigBuffer_Add(pnResult, pnQuotient, pnQuotient);
-      BigBuffer_Assign(pnResult, pnPrev);
-      BigBuffer_Assign(pnPrev, pnQuotient);
-      BigBuffer_Assign(pnNum, pnDen);
-      BigBuffer_Assign(pnDen, pnRemainder);
+      BigBuffer_AssignView(pnResult, pnPrev);
+      BigBuffer_AssignView(pnPrev, pnQuotient);
+      BigBuffer_AssignView(pnNum, pnDen);
+      BigBuffer_AssignView(pnDen, pnRemainder);
       nSign = -nSign;
     }
     if (nSign < 0) {
@@ -3332,9 +3344,11 @@ static void __stdcall BigBuffer_PowMod(BigBuffer * pnResult, BigBuffer * pnBase,
     if (BigBuffer_Count(pnExponent)) {
       do {
         i--;
+        // codegen-chosen: the limb count read ahead of the digit
+        const uint32_t nEnd = pnExponent->nCount;
         uint32_t dwDigit = BigBuffer_Get(pnExponent, i);
         uint32_t nBits = 32;
-        if (i + 1 == BigBuffer_Count(pnExponent)) {
+        if (i + 1 == nEnd - pnExponent->nStartWord) {
           while (!(dwDigit & 0xC0000000)) {
             dwDigit <<= 2;
             nBits -= 2;
@@ -3353,7 +3367,7 @@ static void __stdcall BigBuffer_PowMod(BigBuffer * pnResult, BigBuffer * pnBase,
       } while (i);
     }
     if (pnResult != pnAcc) {
-      BigBuffer_Assign(pnResult, pnAcc);
+      BigBuffer_AssignView(pnResult, pnAcc);
       pStack->nUsed--;
     }
     pStack->nUsed -= 3;
@@ -3376,7 +3390,8 @@ void __stdcall SBigPowMod(BigData * pResult, BigData * pBase, BigData * pExponen
 // @renamed-from SBIG_MillerRabinTest (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm mangled symbol .IsPrime__FRC9BigBufferR8BigStack @1009dbc0 -- 2 args; callee set {IsZero, Div_Ux, FromUnsigned, Div, IsOne, Sub_Ui, Shr, PowMod, Mul} matches .IsPrime one for one. Miller-Rabin is the algorithm, IsPrime is the name. Was SBIG_MillerRabinTest.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
-static int32_t __stdcall BigBuffer_IsPrime(BigBuffer * pnCandidate, BigStack * pStack) {
+// codegen-chosen: the stack parameter first, which leaves the candidate the register argument
+static int32_t __stdcall BigBuffer_IsPrime(BigStack * pStack, BigBuffer * pnCandidate) {
     // Static local variables (originally global data)
     static uint32_t gnSBigMillerRabinWitness[1] = { 0x2 }; D2_STATIC_GUARD(gnSBigMillerRabinWitness, "Storm::Source::SBig::BigBuffer_IsPrime::gnSBigMillerRabinWitness");
     static uint32_t gaSBigSmallPrimesTable[171] = {
@@ -3559,8 +3574,15 @@ static int32_t __stdcall BigBuffer_IsPrime(BigBuffer * pnCandidate, BigStack * p
     BigBuffer* pnWitness = &pStack->aBuffers[pStack->nUsed++];
     int bIsProbablePrime = 1;
     SBIG_TrimLeadingZeros(pnCandidate);
-    if (BigBuffer_IsZero(pnCandidate) || !(BigBuffer_Get(pnCandidate, 0) & 1)) {
+    if (BigBuffer_IsZero(pnCandidate)) {
       bIsProbablePrime = 0;
+    } else {
+      // codegen-chosen: the low limb read through a {count, start} range temporary, count loaded first
+      const uint32_t nCount = *(const volatile uint32_t*)&pnCandidate->nCount;
+      const uint32_t nStart = pnCandidate->nStartWord;
+      if (!((nStart < nCount ? pnCandidate->pData[nStart] : 0) & 1)) {
+        bIsProbablePrime = 0;
+      }
     }
     for (uint32_t i = 0; bIsProbablePrime && i < _countof(gaSBigSmallPrimesTable); i++) {
       // Widened to 64 bits: primes past 32 bits would take the long division.
@@ -3580,7 +3602,7 @@ static int32_t __stdcall BigBuffer_IsPrime(BigBuffer * pnCandidate, BigStack * p
       }
     }
     BigBuffer_Sub_Ui(pnNegOne, pnCandidate, 1);
-    BigBuffer_Assign(pnOddPart, pnNegOne);
+    BigBuffer_AssignView(pnOddPart, pnNegOne);
     uint32_t nShift = SBIG_BigBuffer_FindLowestBit(pnOddPart);
     if (nShift) {
       BigBuffer_Shr(pnOddPart, pnOddPart, nShift);
@@ -3621,7 +3643,7 @@ static int32_t __stdcall BigBuffer_IsPrime(BigBuffer * pnCandidate, BigStack * p
 // @oracle Mac PPC 1.10b Storm -- PPC SBigIsPrime -> 100999e0, single bl .IsPrime__FRC9BigBufferR8BigStack (2 args -> 1-arg C API). 1.14d: 1-arg forwarder onto BigBuffer_IsPrime 00425350.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
 BOOL __stdcall SBigIsPrime(BigData * pBigNum) {
-    return BigBuffer_IsPrime(&pBigNum->sPrimary, &pBigNum->sStack);
+    return BigBuffer_IsPrime(&pBigNum->sStack, &pBigNum->sPrimary);
 }
 
 // @renamed-from SBIG_GeneratePrime (2026-08-28, Storm PowerPC oracle pass 4)
@@ -3643,7 +3665,7 @@ static void __stdcall BigBuffer_FindPrime(int32_t nBitLength, BigBuffer * pnLowe
     BigBuffer_Add(pnLimit, pnStep, pnLimit);
     BigBuffer_Sub_Ui(pnLimit, pnLimit, 2);
     for (;;) {
-      if (BigBuffer_IsPrime(pnPrime, pStack)) {
+      if (BigBuffer_IsPrime(pStack, pnPrime)) {
         if (BigBuffer_IsOne(pnCoprimeWith)) {
           break;
         }

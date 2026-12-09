@@ -2010,7 +2010,9 @@ static void __stdcall SKILL_GetAttackRateForWeapon(D2UnitStrc * pUnit, D2SkillSt
       exit(-1);
     }
     if (!pUnit2) {
-      pUnit2 = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
+      // codegen-chosen: the inventory in a block local
+      D2InventoryStrc* pInventory = pUnit->pInventory;
+      pUnit2 = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
     }
     if (pUnit2 && D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit2) == ITEMTYPE_MissilePotion) {
       *pnToHit = 0;
@@ -2020,7 +2022,9 @@ static void __stdcall SKILL_GetAttackRateForWeapon(D2UnitStrc * pUnit, D2SkillSt
     D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
     const int nToHit = *pnToHit;
     *pnToHit = nToHit + nToHit * (pSkillsTxt->ToHit + (nSkillLevel - 1) * pSkillsTxt->LevToHit + nBonus) / 100;
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER)) {
+    // codegen-chosen: the unit type through its null-guarded read
+    const int nUnitType = !pUnit ? (int)UNIT_COUNT : (int)UnitGetType(pUnit);
+    if (nUnitType != UNIT_PLAYER) {
       return;
     }
 
@@ -3168,12 +3172,21 @@ int __fastcall _x44PacketHandler(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWORD 
       D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pPlayer, ".\\OBJECTS\\ObjMode.cpp", 0x1135);
       sPacket.nPacketId = 'X';
       sPacket.nUnitGUID = dwObjectGUID;
+      // codegen-chosen: the object's mode read ahead of the switch and two identical arms on it
+      const int nObjectMode = pObject->eAnimMode.eObjectMode;
       switch (nParam) {
         case 2:
-          sPacket.nUIType = 1;
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
-          D2Common::Units::ChangeAnimMode(pObject, 0);
-          UNIT::SUnit::ClearInteractInfo(pPlayer);
+          if (nObjectMode == eD2ObjectAnimMode_ns::Special1) {
+            sPacket.nUIType = 1;
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+            D2Common::Units::ChangeAnimMode(pObject, 0);
+            UNIT::SUnit::ClearInteractInfo(pPlayer);
+          } else {
+            sPacket.nUIType = 1;
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+            D2Common::Units::ChangeAnimMode(pObject, 0);
+            UNIT::SUnit::ClearInteractInfo(pPlayer);
+          }
           return 1;
 
         case 3: {
@@ -3201,7 +3214,7 @@ int __fastcall _x44PacketHandler(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWORD 
           GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
           if (sPacket.nUIState == 1) {
             D2Common::Units::ChangeAnimMode(pObject, 1);
-            D2ObjectsTxt* pTxtObjects = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(UnitGetClass(pObject));
+            D2ObjectsTxt* pTxtObjects = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(GetClassIdInline(pObject));
             if (UnitGetClass(pObject) == 0x98) {
               D2Common::Units::ChangeAnimMode(pObject, 2);
               Quests::QUESTS::A2Q6::Q14_OnStaffUsedInOrifice(pGame, pPlayer, pObject);

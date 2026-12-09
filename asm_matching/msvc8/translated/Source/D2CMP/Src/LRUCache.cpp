@@ -31,14 +31,15 @@ namespace D2CMP { namespace SRC { namespace LRUCache {
 // @sourcefile .\SRC\LRUCache.cpp
 // 1.14d mac: 00131b2c
 void __fastcall LRUCACHE_Init(D2LRUCacheStrc * pCache, D2PoolManagerStrc * pMemory, uint32_t dwBufSize, pfnLruFreeEntry pfnFreeEntry, uint32_t nMaxCount) {
+    pCache->pAllocator = pMemory;
     pCache->dwBufSize = dwBufSize;
+    pCache->nBytesUsed = 0;
     pCache->pfnFreeEntry = pfnFreeEntry;
     pCache->nMaxCount = nMaxCount;
-    pCache->pAllocator = pMemory;
-    pCache->nBytesUsed = 0;
-    D2LRUCacheNodeStrc* pEntryArray = (D2LRUCacheNodeStrc*)D2_ALLOC_POOL_AT(pMemory, nMaxCount * sizeof(D2LRUCacheNodeStrc), ".\\SRC\\LRUCache.cpp", 0x30);
-    pCache->pNodeBuffer = pEntryArray;
-    memset(pEntryArray, 0, nMaxCount * sizeof(D2LRUCacheNodeStrc));
+    // codegen-chosen: the size and pool are re-read through pCache, as the original orders its stores
+    uint32_t nBufferSize = pCache->nMaxCount * sizeof(D2LRUCacheNodeStrc);
+    pCache->pNodeBuffer = (D2LRUCacheNodeStrc*)D2_ALLOC_POOL_AT((D2PoolManagerStrc*)pCache->pAllocator, nBufferSize, ".\\SRC\\LRUCache.cpp", 0x30);
+    memset(pCache->pNodeBuffer, 0, nBufferSize);
     for (uint32_t nEntryIdx = 0; nEntryIdx < pCache->nMaxCount; ++nEntryIdx) {
       D2LRUCacheNodeStrc* pNode = &pCache->pNodeBuffer[nEntryIdx];
       if (nEntryIdx < pCache->nMaxCount - 1U) {

@@ -102,7 +102,8 @@ BOOL __fastcall SREG_InternalDeleteEntry(DWORD byFlags, char * pszSubKey, LPCSTR
       SetLastError(nMachineError);
     }
 
-    return bSuccess;
+    // codegen-chosen: the result reread from its stack slot
+    return *(volatile BOOL*)&bSuccess;
 }
 
 // @wasnamed SSTR_RegistryReadValue

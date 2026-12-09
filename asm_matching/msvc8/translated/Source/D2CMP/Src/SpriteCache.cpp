@@ -1593,7 +1593,7 @@ void __stdcall GFX_InitCelDataCache(D2PoolManagerStrc * nFlags, uint32_t dwCache
 // drops them, so its ClearCaches, which comes after the pool is freed, wrote into freed memory.
 // Win32Posix returns a freed pool block to the system, which made that write a fault.
 static void SPRITECACHE_ReleaseRendererRecords() {
-    pfnCelPixelDataFree pfnFreeCallback = CelCmp::CELCMP_GetPixelDataFreeCallback();
+    pfnCelPixelDataFree pfnFreeCallback = CelCmp::CELCMP_GetPixelDataFreeCallback(nullptr);
     if (!pfnFreeCallback) {
       return;
     }
@@ -1737,59 +1737,64 @@ static BOOL __stdcall SPRITECACHE_LoadCelAndCache(D2CelFileCacheEntryStrc * pCel
     return 0;
 }
 
-static void __stdcall SPRITECACHE_LoadSpriteWithConversion(D2CelFileCacheEntryStrc * pCelEntry, D2GfxDataStrc * pGfxData, int32_t nFrameGroupIndex, uint32_t nFrameStep, char * szText, int32_t bLoadAsCel, LPSTR szText2) {
-    uint32_t nPaletteShiftRatio;
-    if (!(pCelEntry && pGfxData)) {
+// Whether a sprite is loaded in a second, converted direction set: not for players in the plain modes
+// (or with conversion off), never for a frame group past the first or a single-frame sprite.
+// codegen-chosen: a forced-inline helper with an unsigned flag, as the original tests it
+static D2_FORCEINLINE int SPRITECACHE_ShouldLoadConverted(D2GfxDataStrc * pGfxData, int32_t nFrameGroupIndex, uint32_t nFrameStep) {
+    uint32_t bNeedsConversion = 1;
+    if (!(pGfxData->eUnitType == UNIT_COUNT && (pGfxData->dwFlags & 2))) {
+      if (pGfxData->eUnitType == UNIT_PLAYER && (!(pGfxData->dwFlags & 8) || !pGfxData->nMode || pGfxData->nMode == 0x11 || gbSpriteCacheConversionEnabled)) {
+        bNeedsConversion = 0;
+      }
+    }
+
+    if (nFrameGroupIndex || nFrameStep <= 1 || !bNeedsConversion) {
+      return 0;
+    }
+
+    return 1;
+}
+
+// codegen-chosen: parameter order; VC8 then gives the cel entry ECX in this static's register convention, as the original
+static void __stdcall SPRITECACHE_LoadSpriteWithConversion(int32_t nFrameGroupIndex, uint32_t nFrameStep, char * szText, int32_t bLoadAsCel, D2GfxDataStrc * pGfxData, D2CelFileCacheEntryStrc * pCelEntry, LPSTR szText2) {
+    if (!pCelEntry || !pGfxData) {
       return;
     }
 
-    bool bNeedsConversion = true;
-    if ((pGfxData->eUnitType != UNIT_COUNT || !(pGfxData->dwFlags & 2)) && pGfxData->eUnitType == UNIT_PLAYER && (!(pGfxData->dwFlags & 8) || !pGfxData->nMode || pGfxData->nMode == 0x11 || gbSpriteCacheConversionEnabled)) {
-      bNeedsConversion = false;
-    }
-    if (!(!nFrameGroupIndex && nFrameStep > 1 && bNeedsConversion)) {
+    if (!SPRITECACHE_ShouldLoadConverted(pGfxData, nFrameGroupIndex, nFrameStep)) {
       return;
     }
 
-    BOOL nConvertResult = CelCmp::CELCMP_CanConvertFormat(nFrameStep, nFrameStep * 2);
-    if (pCelEntry->nDirections > 1) {
-      nPaletteShiftRatio = (uint32_t)(nConvertResult << 6) / pCelEntry->nDirections;
-    } else {
-      nPaletteShiftRatio = 1;
-    }
+    const uint32_t nDoubledStep = nFrameStep * 2;
+    const uint32_t nConvertResult = CelCmp::CELCMP_CanConvertFormat(nFrameStep, nDoubledStep);
+    pGfxData->nDirection = pCelEntry->nDirections > 1 ? (nConvertResult << 6) / pCelEntry->nDirections : 1;
 
-    pGfxData->nDirection = nPaletteShiftRatio;
-    D2GfxHashEntryStrc* nHashLookup = GfxHash::GFXHASH_FindEntryByGfxData(&gaGfxHashTable, pGfxData, &nFrameGroupIndex, &nFrameStep, pCelEntry);
-    if (nHashLookup) {
+    if (GfxHash::GFXHASH_FindEntryByGfxData(&gaGfxHashTable, pGfxData, &nFrameGroupIndex, &nFrameStep, pCelEntry)) {
       return;
     }
+
     if (nFrameGroupIndex != 1) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x686);
       exit(-1);
     }
-    if (!(1 < nFrameStep)) {
+    if (!(nFrameStep > 1)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x687);
       exit(-1);
     }
-    if (*szText == '\0') {
-      nConvertResult = SPRITECACHE_FindOrLoad(szText, pGfxData);
-      if (!nConvertResult) {
-        return;
-      }
-    }
-    if (*szText2 == '\0') {
-      nConvertResult = SPRITECACHE_LoadDC6(szText, pGfxData, szText2);
-      if (!nConvertResult) {
-        return;
-      }
-    }
-    if (bLoadAsCel) {
-      SPRITECACHE_LoadCelAndCache(pCelEntry, nFrameGroupIndex, nFrameStep, szText2, pGfxData);
+
+    if (!*szText && !SPRITECACHE_FindOrLoad(szText, pGfxData)) {
       return;
     }
 
-    SPRITECACHE_LoadDCCAndCache(pCelEntry, nFrameGroupIndex, nFrameStep, szText2, pGfxData);
-    return;
+    if (!*szText2 && !SPRITECACHE_LoadDC6(szText, pGfxData, szText2)) {
+      return;
+    }
+
+    if (bLoadAsCel) {
+      SPRITECACHE_LoadCelAndCache(pCelEntry, nFrameGroupIndex, nFrameStep, szText2, pGfxData);
+    } else {
+      SPRITECACHE_LoadDCCAndCache(pCelEntry, nFrameGroupIndex, nFrameStep, szText2, pGfxData);
+    }
 }
 
 int __stdcall SPRITECACHE_GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bCheckOnly, int32_t bLoadAsCel) {
@@ -1824,7 +1829,12 @@ int __stdcall SPRITECACHE_GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bChe
       }
       if (!pHashEntry || !bAsyncDone) {
         if (!(pCodecHeader->byCacheFlags & 1)) {
-          uint32_t nDirection = CelCmp::CELCMP_GetPaletteShiftValue(pGfxData->nDirection * pCodecHeader->nDirections >> 6, pCodecHeader->nDirections, nFrames, pGfxData->dwFlags & 4);
+          // codegen-chosen: the arguments as temporaries in the original's evaluation order
+          const uint32_t nDirCount = pCodecHeader->nDirections;
+          uint32_t nScaledDirection = (uint32_t)pGfxData->nDirection * nDirCount;
+          const int nShiftFlags = *(uint8_t*)&pGfxData->dwFlags & 4;
+          nScaledDirection >>= 6;
+          uint32_t nDirection = CelCmp::CELCMP_GetPaletteShiftValue(nScaledDirection, nDirCount, nFrames, nShiftFlags);
           if (pCodecHeader->nDirections > 1) {
             nDirection = (nDirection << 6) / pCodecHeader->nDirections;
           } else {
@@ -1864,7 +1874,7 @@ int __stdcall SPRITECACHE_GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bChe
           return 0;
         }
 
-        SPRITECACHE_LoadSpriteWithConversion(pCodecHeader, pGfxData, nDirections, nFrames, szCelName, bLoadAsCel, szSpritePath);
+        SPRITECACHE_LoadSpriteWithConversion(nDirections, nFrames, szCelName, bLoadAsCel, pGfxData, pCodecHeader, szSpritePath);
       }
     } else {
       if (bCheckOnly) {
@@ -1876,7 +1886,7 @@ int __stdcall SPRITECACHE_GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bChe
 
       nResult = SPRITECACHE_LoadDCCAndCache(pCodecHeader, nDirections, nFrames, szSpritePath, pGfxData);
       if (nResult) {
-        SPRITECACHE_LoadSpriteWithConversion(pCodecHeader, pGfxData, nDirections, nFrames, szCelName, bLoadAsCel, szSpritePath);
+        SPRITECACHE_LoadSpriteWithConversion(nDirections, nFrames, szCelName, bLoadAsCel, pGfxData, pCodecHeader, szSpritePath);
       }
     }
     return nResult;

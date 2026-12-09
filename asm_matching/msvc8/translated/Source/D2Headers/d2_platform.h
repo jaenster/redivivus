@@ -798,6 +798,14 @@ static inline intptr_t D2_StormNextLink(const void* pLink, intptr_t nLinkOffset)
 #else
 #define D2_CHECKS_ASSUME_(c) ((void)0)
 #endif
+
+// A value-range fact for the optimiser, where VC8 needs it to lay a function out as the original.
+// Other compilers need no assumption.
+#if defined(_MSC_VER)
+#define D2_ASSUME(c) __assume(c)
+#else
+#define D2_ASSUME(c) ((void)0)
+#endif
 #define D2_CHECKS_BEGIN do { int d2Checks_ = -1
 #define D2_CHECK(c) d2Checks_ &= (c) ? -1 : 0
 #define D2_CHECKS_END(fail, r) if (!d2Checks_) { fail; return r; } D2_CHECKS_ASSUME_(d2Checks_); } while (0)
@@ -1105,6 +1113,16 @@ static_assert(sizeof(void*) != 4 || sizeof(EH4_EXCEPTION_REGISTRATION) == 16, "E
 #define D2_SEH_EXCEPT(filter) } if (0) {
 #define D2_SEH_FINALLY } {
 #define D2_SEH_END }
+#endif
+
+// A debug trace compiled out of the release build: its arguments are parsed but never
+// evaluated, so no code is left (MSVC's __noop). Locals that exist only for a trace (a name
+// buffer) still count as declared: under /GS a char buffer keeps every other local out of the
+// dead parameter homes even after the optimiser removes the buffer itself.
+#if defined(_MSC_VER)
+#define D2_TRACE __noop
+#else
+#define D2_TRACE(...) ((void)0)
 #endif
 
 // =============================================================================

@@ -1097,29 +1097,31 @@ void __stdcall RENDERER_GLIDE_DrawLightGradient() {
     0x0
 }; D2_STATIC_GUARD(gColorDebugGradientGlide, "D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawLightGradient::gColorDebugGradientGlide");
 
-    int nCurX;
-    int nColCount;
     (*GLIDEDLL_grColorCombine_20)(1, 0, 1, 2, 0);
     (*GLIDEDLL_grChromakeyMode_4)(0);
-    int nBandY = 0;
+    // codegen-chosen: the band counters and the point coordinates grouped in local structs (frame layout)
+    struct {
+      int nColCount;
+      int nBandX;
+      int nBandY;
+    } sBand;
+    sBand.nBandY = 0;
     uint32_t* pGradientIdx = gaGlideColorDebugGradientIndices;
-    int nBandX = 100;
-    do {
-      int nBaseX;
-      nColCount = 0x20;
-      nBaseX = (0x113 - nBandY) * 2;
-      nCurX = nBandX;
+    for (sBand.nBandX = 100; sBand.nBandX < 0xa4; sBand.nBandX += 2, ++sBand.nBandY) {
+      struct {
+        int nX;
+        int nY;
+      } sPoint;
+      sPoint.nX = (0x113 - sBand.nBandY) * 2;
+      sPoint.nY = sBand.nBandX;
+      sBand.nColCount = 0x20;
       do {
-        RENDERER_GLIDE_DrawLightRadialPoints(nBaseX, gColorDebugGradientGlide[*pGradientIdx], nCurX);
+        RENDERER_GLIDE_DrawLightRadialPoints(sPoint.nX, gColorDebugGradientGlide[*pGradientIdx], sPoint.nY);
         pGradientIdx++;
-        nCurX += 2;
-        nBaseX += 2;
-        nColCount--;
-      } while (nColCount);
-
-      nBandY++;
-      nBandX += 2;
-    } while (nBandX < 0xa4);
+        sPoint.nY += 2;
+        sPoint.nX += 2;
+      } while (--sBand.nColCount);
+    }
 
     (*GLIDEDLL_grColorCombine_20)(3, 1, 0, 1, 0);
     (*GLIDEDLL_grChromakeyMode_4)(1);
