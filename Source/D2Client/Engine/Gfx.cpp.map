@@ -3108,6 +3108,17 @@
         "GFX_GetWeatherCurrentTransitionState"
       ],
       "dh": "b938b8a2"
+    },
+    {
+      "name": "GFX_PrecachePlayerModeSprites",
+      "address": "00470040",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00470040"
+        }
+      ],
+      "namespace": "D2Client::Engine::Gfx"
     }
   ]
 }

@@ -1435,6 +1435,7 @@ export interface NS_D2Client_Engine_Gfx<T extends Tier> {
     readonly "GFX_PrecacheMonsterAllModes": EngineFunction<(this: void, nMonsterClassId: number, nFlags: number) => void>;
     readonly "GFX_PrecacheMonsterCofSprites": EngineFunction<(this: void, pMonStatsTxt: P<T, "D2MonStatsTxt"> | undefined, nModeId: number, bSync: number, pComponentTable: P<T, "D2MonCofComponentTableStrc"> | undefined) => void>;
     readonly "GFX_PrecacheMonsterModeSprites": EngineFunction<(this: void, nAsyncBlockId: number, pUnit: U<T> | undefined) => void>;
+    readonly "GFX_PrecachePlayerModeSprites": EngineFunction<(this: void, nAsyncBlockId: number, pUnit: U<T> | undefined) => void>;
     readonly "GFX_RemoveAllOverlays": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "GFX_RemoveOverlayById": EngineFunction<(this: void, pUnit: U<T> | undefined, nPreDraw: number, nOverlayId: number) => void>;
     readonly "GFX_RemoveOverlayFromUnit": EngineFunction<(this: void, pUnit: U<T> | undefined, pOverlay: P<T, "D2GfxUnknown_0xa8"> | undefined) => void>;

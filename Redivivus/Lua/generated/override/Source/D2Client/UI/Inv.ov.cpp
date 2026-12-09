@@ -4,573 +4,573 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2822 = &InitializeiInventoryPages; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2823 = &InitializeColors; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2824 = &DrawItemSolidBackground; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2825 = &INV_DrawBodySlotHighlight; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2826 = &IsInInventoryScreenRange; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2827 = &IsInTradepage1ScreenRange; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2828 = &IsInTradePage2ScreenRange; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2829 = &IsInBankPageScreenRange; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2830 = &IsInBankPageScreenRangeOpenTop; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2831 = &IsInTransmogrifyScreenRange; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2832 = &IsInTransmogrifyBoxScreenRange; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2833 = &INV_DrawGridPlacementHighlight; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2834 = &INV_IsPlayerInventoryMode; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2835 = &INV_DrawSocketedItems; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2836 = &INV_IsQuestItemConsumable; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2837 = &DRAW_UI_InventoryContent; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2838 = &ITEM_CanTheseBeSocketed; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2839 = &INV_DrawBodySlotCursorHighlight; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2840 = &InitInventory; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2841 = &INV_GetInventoryPageName; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2842 = &INV_FormatEtherealSocketedText; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2843 = &INV_FormatPlayerNameOnItem; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2844 = &INV_FormatPlayerNameWithBase; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2845 = &INV_FormatQuantityText; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2846 = &INV_FormatDurabilityText; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2847 = &INV_FormatStackCountText; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2848 = &INV_FormatReqStrText; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2849 = &INV_FormatReqDexText; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2850 = &INV_CalcWeaponDamageRange; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2851 = &szPrintfBuffer; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2852 = &INV_FormatBlockChanceText; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2853 = &INV_FormatDefenseRangeText; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2854 = &INV_FormatArmorClassText; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2855 = &AppendQuanity; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2856 = &INV_FormatAttackSpeedText; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2857 = &INV_FormatItemSpellDescText; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2858 = &INV_FormatSocketFillerDesc; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2859 = &INV_FormatCharmDesc; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2860 = &INV_FormatRunewordName; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2861 = &GetSetItem; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2862 = &INV_IsMouseInRect; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2863 = &INV_IsMouseOverWeaponSwapSlot; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2864 = &INV_LoadBodySlotImages; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2865 = &INV_FreeBodySlotImages; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2866 = &Unreferenced_00486ad0; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2867 = &INV_GetGoldButtonX; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2868 = &INV_GetGoldButtonY; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2869 = &INV_IsInteractiveMode; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2870 = &INV_IsInteractiveModeEx; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2871 = &INV_CalcGridCellFromMouse; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2872 = &INV_CheckActionThrottle; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2873 = &Unreferenced_00486d70; }
-namespace D2Client::UI::ui { constexpr auto d2lua_ov_2874 = &INV_IsCurrentInventoryPage1Or2; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2875 = &INV_IsMouseOverGoldButton; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2876 = &INV_IsMouseOverCloseButton; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2877 = &INV_HandleHighResDropClick; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2878 = &INV_HandleInventoryRightClick; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2879 = &INV_UpdateItemUnderCursor; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2880 = &INV_UpdateBodySlotUnderCursor; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2881 = &INV_HandleMouseMove; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2882 = &ClickItemRight; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2883 = &INV_ResetHoverAndContextState; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2884 = &INV_ClearItemDescription; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2885 = &INV_SetShopPageFromNpc; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2886 = &INV_ResetInventoryState; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2887 = &INV_SetRefreshFlag; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2888 = &INV_SetMercInventoryMode; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2889 = &INV_HandleShopAction; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2890 = &INV_EnterShopMode; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2891 = &INV_CanReturnToShop; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2892 = &INV_ReturnToShopFromRepair; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2893 = &INV_SetRepairMode; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2894 = &INV_TrySetRepairMode; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2895 = &INV_SelectDefaultNpcButton; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2896 = &INV_SetIdentifyMode; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2897 = &INV_ExitIdentifyMode; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2898 = &INV_SetNpcButtonRepairAll; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2899 = &INV_SetNpcButtonRepair; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2900 = &INV_SetNpcButtonBuy; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2901 = &INV_SetNpcButtonSell; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2902 = &INV_ClearNpcButton; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2903 = &INV_InitNpcButtonsByClass; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2904 = &PANEL_ClearInvMousePosition; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2905 = &DRAW_UI_INVENTORY_Gold; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2906 = &DRAW_UI_Inventory_DrawShop; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2907 = &INV_DrawNpcButtonTooltip; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2908 = &Unreferenced_00488890; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2909 = &INV_HandleShopEscapeKey; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2910 = &INV_HandleShopMouseMove; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2911 = &INV_HandleShopLeftClick; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2912 = &INV_ConsumeInputEvent; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2913 = &INV_UpdateNpcButtonHighlightState; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2914 = &INV_HandleShopEnterKey; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2915 = &INV_HandleShopRightClick; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2916 = &INV_HandleShopReturnAction; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2917 = &INV_HandleInventoryMouseMove; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2918 = &INV_HandleInventoryLeftClick; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2919 = &INV_HandleInventoryLeftDown; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2920 = &INV_LoadShopTabImages; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2921 = &INV_FreeShopTabImages; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2922 = &INV_InitTradeMode; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2923 = &INV_IsMouseOverAcceptTradeBtn; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2924 = &INV_IsMouseOverCancelTradeBtn; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2925 = &INV_HandleTradeMouseMove; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2926 = &INV_HandleTradeLeftClick; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2927 = &INV_HandleTradeRightClick; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2928 = &INV_HandleTradeEscapeKey; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2929 = &INV_PlayTradeStatusSound; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2930 = &INV_IsShopBuySellMode; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2931 = &INV_IsRepairMode; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2932 = &INV_GetGambleFlag; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2933 = &INV_StashOpened; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2934 = &INV_StashOpenedWithGold; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2935 = &INV_SetInventoryActive; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2936 = &INV_IsMouseOverStashCloseBtn; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2937 = &INV_IsMouseOverStashGoldBtn; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2938 = &Unreferenced_00489a10; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2939 = &INV_HandleStashMouseMove; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2940 = &INV_HandleStashLeftClick; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2941 = &INV_PanelKeyNoOp_Unref_00489cd0; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2942 = &INV_HandleStashEscapeKey; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2943 = &INV_HandleStashRightClick; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2944 = &INV_SetStashNpcGuid; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2945 = &CloseStash2; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2946 = &INV_LoadStashImages; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2947 = &INV_FreeStashImages; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2948 = &CloseStash; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2949 = &INV_IsMouseOverTransmuteBtn; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2950 = &CheckSomeCoords; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2951 = &CloseCube; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2952 = &Transmute; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2953 = &INV_HandleCubeMouseMove; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2954 = &INV_HandleCubeLeftClick; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2955 = &INV_HandleCubeRightClick; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2956 = &INV_HandleCubeEscapeKey; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2957 = &OpenCube; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2958 = &INV_LoadCubeImages; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2959 = &INV_FreeCubeImages; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2960 = &INV_StartCubeTransmuteAnim; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2961 = &INV_FreeItemGfxCache; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2962 = &INV_HandleGambleMessage; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2963 = &INV_ResetOverlayFlag; }
-namespace D2Client::UI::Panel { constexpr auto d2lua_ov_2964 = &INV_HasItemToDescribe; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2965 = &INV_ResetShopState; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2966 = &INV_SetItemDescPending; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2967 = &INV_ClearItemDescPending; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2968 = &INV_ToggleExpansionTab; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2969 = &INV_SwapWeaponSet; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2970 = &INV_IsMouseInRectLTRB; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2971 = &INV_DrawHirelingName; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2972 = &INV_DrawHirelingStatLabels; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2973 = &INV_DrawHirelingStats; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2974 = &INV_DrawHirelingEmptySlots; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2975 = &INV_CanHirelingEquipItem; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2976 = &INV_DrawHirelingCursorHighlight; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2977 = &INV_DrawHirelingEquippedItems; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2978 = &Unreferenced_0048b640; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2979 = &INV_HandleMercInvLeftDown; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2980 = &INV_HandleMercInvLeftClick; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2981 = &INV_HandleMercInvMouseMove; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2982 = &CloseScrollOfWhatever; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2983 = &INV_DrawRecipeScroll; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2984 = &INV_HandleRecipeScrollClick; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2985 = &INV_PanelKeyNoOp; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2986 = &INV_ExtractTextBetweenBrackets; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2988 = &GetItemName; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2989 = &INV_FormatItemTooltipWithCost; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2990 = &INV_ShowBookTooltip; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2991 = &ITEM_BuildSetItemTooltip; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2992 = &INV_ShowTransmogrifyTooltip; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2993 = &LoadItemDesc; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2994 = &DRAW_UI_Inventory; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2995 = &ClickItemLeft; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2996 = &EQUIP_ItemRight; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2997 = &EQUIP_ItemLeft; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2998 = &EQUIP_ItemDefault; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2999 = &ClickItemHandler; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3000 = &INPUT_InventoryRightClick; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3001 = &SelectDefaultTabForNPC; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3002 = &INV_HandleRightClick; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3003 = &INPUT_InventoryLeftClick; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3004 = &INPUT_InventoryMouseMove; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3005 = &INPUT_TradeScreenLeftClick; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3006 = &INPUT_StashLeftClick; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3007 = &INPUT_WeaponSwap; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3008 = &INPUT_CubeLeftClick; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3009 = &DrawMercInventory; }
-namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3010 = &StaticInit_gpInvRecipeScrollImage; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2823 = &InitializeiInventoryPages; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2824 = &InitializeColors; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2825 = &DrawItemSolidBackground; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2826 = &INV_DrawBodySlotHighlight; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2827 = &IsInInventoryScreenRange; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2828 = &IsInTradepage1ScreenRange; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2829 = &IsInTradePage2ScreenRange; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2830 = &IsInBankPageScreenRange; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2831 = &IsInBankPageScreenRangeOpenTop; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2832 = &IsInTransmogrifyScreenRange; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2833 = &IsInTransmogrifyBoxScreenRange; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2834 = &INV_DrawGridPlacementHighlight; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2835 = &INV_IsPlayerInventoryMode; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2836 = &INV_DrawSocketedItems; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2837 = &INV_IsQuestItemConsumable; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2838 = &DRAW_UI_InventoryContent; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2839 = &ITEM_CanTheseBeSocketed; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2840 = &INV_DrawBodySlotCursorHighlight; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2841 = &InitInventory; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2842 = &INV_GetInventoryPageName; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2843 = &INV_FormatEtherealSocketedText; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2844 = &INV_FormatPlayerNameOnItem; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2845 = &INV_FormatPlayerNameWithBase; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2846 = &INV_FormatQuantityText; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2847 = &INV_FormatDurabilityText; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2848 = &INV_FormatStackCountText; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2849 = &INV_FormatReqStrText; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2850 = &INV_FormatReqDexText; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2851 = &INV_CalcWeaponDamageRange; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2852 = &szPrintfBuffer; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2853 = &INV_FormatBlockChanceText; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2854 = &INV_FormatDefenseRangeText; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2855 = &INV_FormatArmorClassText; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2856 = &AppendQuanity; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2857 = &INV_FormatAttackSpeedText; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2858 = &INV_FormatItemSpellDescText; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2859 = &INV_FormatSocketFillerDesc; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2860 = &INV_FormatCharmDesc; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2861 = &INV_FormatRunewordName; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2862 = &GetSetItem; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2863 = &INV_IsMouseInRect; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2864 = &INV_IsMouseOverWeaponSwapSlot; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2865 = &INV_LoadBodySlotImages; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2866 = &INV_FreeBodySlotImages; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2867 = &Unreferenced_00486ad0; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2868 = &INV_GetGoldButtonX; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2869 = &INV_GetGoldButtonY; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2870 = &INV_IsInteractiveMode; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2871 = &INV_IsInteractiveModeEx; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2872 = &INV_CalcGridCellFromMouse; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2873 = &INV_CheckActionThrottle; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2874 = &Unreferenced_00486d70; }
+namespace D2Client::UI::ui { constexpr auto d2lua_ov_2875 = &INV_IsCurrentInventoryPage1Or2; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2876 = &INV_IsMouseOverGoldButton; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2877 = &INV_IsMouseOverCloseButton; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2878 = &INV_HandleHighResDropClick; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2879 = &INV_HandleInventoryRightClick; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2880 = &INV_UpdateItemUnderCursor; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2881 = &INV_UpdateBodySlotUnderCursor; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2882 = &INV_HandleMouseMove; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2883 = &ClickItemRight; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2884 = &INV_ResetHoverAndContextState; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2885 = &INV_ClearItemDescription; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2886 = &INV_SetShopPageFromNpc; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2887 = &INV_ResetInventoryState; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2888 = &INV_SetRefreshFlag; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2889 = &INV_SetMercInventoryMode; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2890 = &INV_HandleShopAction; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2891 = &INV_EnterShopMode; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2892 = &INV_CanReturnToShop; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2893 = &INV_ReturnToShopFromRepair; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2894 = &INV_SetRepairMode; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2895 = &INV_TrySetRepairMode; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2896 = &INV_SelectDefaultNpcButton; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2897 = &INV_SetIdentifyMode; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2898 = &INV_ExitIdentifyMode; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2899 = &INV_SetNpcButtonRepairAll; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2900 = &INV_SetNpcButtonRepair; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2901 = &INV_SetNpcButtonBuy; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2902 = &INV_SetNpcButtonSell; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2903 = &INV_ClearNpcButton; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2904 = &INV_InitNpcButtonsByClass; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2905 = &PANEL_ClearInvMousePosition; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2906 = &DRAW_UI_INVENTORY_Gold; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2907 = &DRAW_UI_Inventory_DrawShop; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2908 = &INV_DrawNpcButtonTooltip; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2909 = &Unreferenced_00488890; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2910 = &INV_HandleShopEscapeKey; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2911 = &INV_HandleShopMouseMove; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2912 = &INV_HandleShopLeftClick; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2913 = &INV_ConsumeInputEvent; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2914 = &INV_UpdateNpcButtonHighlightState; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2915 = &INV_HandleShopEnterKey; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2916 = &INV_HandleShopRightClick; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2917 = &INV_HandleShopReturnAction; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2918 = &INV_HandleInventoryMouseMove; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2919 = &INV_HandleInventoryLeftClick; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2920 = &INV_HandleInventoryLeftDown; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2921 = &INV_LoadShopTabImages; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2922 = &INV_FreeShopTabImages; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2923 = &INV_InitTradeMode; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2924 = &INV_IsMouseOverAcceptTradeBtn; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2925 = &INV_IsMouseOverCancelTradeBtn; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2926 = &INV_HandleTradeMouseMove; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2927 = &INV_HandleTradeLeftClick; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2928 = &INV_HandleTradeRightClick; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2929 = &INV_HandleTradeEscapeKey; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2930 = &INV_PlayTradeStatusSound; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2931 = &INV_IsShopBuySellMode; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2932 = &INV_IsRepairMode; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2933 = &INV_GetGambleFlag; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2934 = &INV_StashOpened; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2935 = &INV_StashOpenedWithGold; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2936 = &INV_SetInventoryActive; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2937 = &INV_IsMouseOverStashCloseBtn; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2938 = &INV_IsMouseOverStashGoldBtn; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2939 = &Unreferenced_00489a10; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2940 = &INV_HandleStashMouseMove; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2941 = &INV_HandleStashLeftClick; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2942 = &INV_PanelKeyNoOp_Unref_00489cd0; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2943 = &INV_HandleStashEscapeKey; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2944 = &INV_HandleStashRightClick; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2945 = &INV_SetStashNpcGuid; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2946 = &CloseStash2; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2947 = &INV_LoadStashImages; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2948 = &INV_FreeStashImages; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2949 = &CloseStash; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2950 = &INV_IsMouseOverTransmuteBtn; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2951 = &CheckSomeCoords; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2952 = &CloseCube; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2953 = &Transmute; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2954 = &INV_HandleCubeMouseMove; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2955 = &INV_HandleCubeLeftClick; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2956 = &INV_HandleCubeRightClick; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2957 = &INV_HandleCubeEscapeKey; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2958 = &OpenCube; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2959 = &INV_LoadCubeImages; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2960 = &INV_FreeCubeImages; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2961 = &INV_StartCubeTransmuteAnim; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2962 = &INV_FreeItemGfxCache; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2963 = &INV_HandleGambleMessage; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2964 = &INV_ResetOverlayFlag; }
+namespace D2Client::UI::Panel { constexpr auto d2lua_ov_2965 = &INV_HasItemToDescribe; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2966 = &INV_ResetShopState; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2967 = &INV_SetItemDescPending; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2968 = &INV_ClearItemDescPending; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2969 = &INV_ToggleExpansionTab; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2970 = &INV_SwapWeaponSet; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2971 = &INV_IsMouseInRectLTRB; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2972 = &INV_DrawHirelingName; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2973 = &INV_DrawHirelingStatLabels; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2974 = &INV_DrawHirelingStats; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2975 = &INV_DrawHirelingEmptySlots; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2976 = &INV_CanHirelingEquipItem; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2977 = &INV_DrawHirelingCursorHighlight; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2978 = &INV_DrawHirelingEquippedItems; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2979 = &Unreferenced_0048b640; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2980 = &INV_HandleMercInvLeftDown; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2981 = &INV_HandleMercInvLeftClick; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2982 = &INV_HandleMercInvMouseMove; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2983 = &CloseScrollOfWhatever; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2984 = &INV_DrawRecipeScroll; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2985 = &INV_HandleRecipeScrollClick; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2986 = &INV_PanelKeyNoOp; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2987 = &INV_ExtractTextBetweenBrackets; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2989 = &GetItemName; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2990 = &INV_FormatItemTooltipWithCost; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2991 = &INV_ShowBookTooltip; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2992 = &ITEM_BuildSetItemTooltip; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2993 = &INV_ShowTransmogrifyTooltip; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2994 = &LoadItemDesc; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2995 = &DRAW_UI_Inventory; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2996 = &ClickItemLeft; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2997 = &EQUIP_ItemRight; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2998 = &EQUIP_ItemLeft; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2999 = &EQUIP_ItemDefault; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3000 = &ClickItemHandler; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3001 = &INPUT_InventoryRightClick; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3002 = &SelectDefaultTabForNPC; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3003 = &INV_HandleRightClick; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3004 = &INPUT_InventoryLeftClick; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3005 = &INPUT_InventoryMouseMove; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3006 = &INPUT_TradeScreenLeftClick; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3007 = &INPUT_StashLeftClick; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3008 = &INPUT_WeaponSwap; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3009 = &INPUT_CubeLeftClick; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3010 = &DrawMercInventory; }
+namespace D2Client::UI::Inv { constexpr auto d2lua_ov_3011 = &StaticInit_gpInvRecipeScrollImage; }
 
-D2LUA_OV_CHECK("D2Client.UI.Inv.InitializeiInventoryPages", ::D2Client::UI::Inv::d2lua_ov_2822, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.InitializeColors", ::D2Client::UI::Inv::d2lua_ov_2823, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.DrawItemSolidBackground", ::D2Client::UI::Inv::d2lua_ov_2824, "vpnnnnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawBodySlotHighlight", ::D2Client::UI::Inv::d2lua_ov_2825, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.IsInInventoryScreenRange", ::D2Client::UI::Inv::d2lua_ov_2826, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.IsInTradepage1ScreenRange", ::D2Client::UI::Inv::d2lua_ov_2827, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.IsInTradePage2ScreenRange", ::D2Client::UI::Inv::d2lua_ov_2828, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.IsInBankPageScreenRange", ::D2Client::UI::Inv::d2lua_ov_2829, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.IsInBankPageScreenRangeOpenTop", ::D2Client::UI::Inv::d2lua_ov_2830, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.IsInTransmogrifyScreenRange", ::D2Client::UI::Inv::d2lua_ov_2831, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawGridPlacementHighlight", ::D2Client::UI::Inv::d2lua_ov_2833, "vpwnnp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsPlayerInventoryMode", ::D2Client::UI::Inv::d2lua_ov_2834, "n");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawSocketedItems", ::D2Client::UI::Inv::d2lua_ov_2835, "vwpnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsQuestItemConsumable", ::D2Client::UI::Inv::d2lua_ov_2836, "np");
-D2LUA_OV_CHECK("D2Client.UI.Inv.DRAW_UI_InventoryContent", ::D2Client::UI::Inv::d2lua_ov_2837, "vw");
-D2LUA_OV_CHECK("D2Client.UI.Inv.ITEM_CanTheseBeSocketed", ::D2Client::UI::Inv::d2lua_ov_2838, "nww");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawBodySlotCursorHighlight", ::D2Client::UI::Inv::d2lua_ov_2839, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.InitInventory", ::D2Client::UI::Inv::d2lua_ov_2840, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_GetInventoryPageName", ::D2Client::UI::Inv::d2lua_ov_2841, "pn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatEtherealSocketedText", ::D2Client::UI::Inv::d2lua_ov_2842, "vwp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatPlayerNameOnItem", ::D2Client::UI::Inv::d2lua_ov_2843, "nwp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatPlayerNameWithBase", ::D2Client::UI::Inv::d2lua_ov_2844, "nwpp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatQuantityText", ::D2Client::UI::Inv::d2lua_ov_2845, "vppw");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatDurabilityText", ::D2Client::UI::Inv::d2lua_ov_2846, "vpw");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatStackCountText", ::D2Client::UI::Inv::d2lua_ov_2847, "vnp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatReqStrText", ::D2Client::UI::Inv::d2lua_ov_2848, "vpnp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatReqDexText", ::D2Client::UI::Inv::d2lua_ov_2849, "vpnp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_CalcWeaponDamageRange", ::D2Client::UI::Inv::d2lua_ov_2850, "vwnnpppw");
-D2LUA_OV_CHECK("D2Client.UI.Inv.szPrintfBuffer", ::D2Client::UI::Inv::d2lua_ov_2851, "vwp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatBlockChanceText", ::D2Client::UI::Inv::d2lua_ov_2852, "vppw");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatDefenseRangeText", ::D2Client::UI::Inv::d2lua_ov_2853, "vwpp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatArmorClassText", ::D2Client::UI::Inv::d2lua_ov_2854, "vwwp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.AppendQuanity", ::D2Client::UI::Inv::d2lua_ov_2855, "vpw");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatAttackSpeedText", ::D2Client::UI::Inv::d2lua_ov_2856, "vpw");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatItemSpellDescText", ::D2Client::UI::Inv::d2lua_ov_2857, "vwpp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatSocketFillerDesc", ::D2Client::UI::Inv::d2lua_ov_2858, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatCharmDesc", ::D2Client::UI::Inv::d2lua_ov_2859, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatRunewordName", ::D2Client::UI::Inv::d2lua_ov_2860, "vpw");
-D2LUA_OV_CHECK("D2Client.UI.Inv.GetSetItem", ::D2Client::UI::Inv::d2lua_ov_2861, "wnp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseInRect", ::D2Client::UI::Inv::d2lua_ov_2862, "nnnnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseOverWeaponSwapSlot", ::D2Client::UI::Inv::d2lua_ov_2863, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_LoadBodySlotImages", ::D2Client::UI::Inv::d2lua_ov_2864, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FreeBodySlotImages", ::D2Client::UI::Inv::d2lua_ov_2865, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.Unreferenced_00486ad0", ::D2Client::UI::Inv::d2lua_ov_2866, "n");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_GetGoldButtonX", ::D2Client::UI::Inv::d2lua_ov_2867, "n");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_GetGoldButtonY", ::D2Client::UI::Inv::d2lua_ov_2868, "n");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsInteractiveMode", ::D2Client::UI::Inv::d2lua_ov_2869, "n");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsInteractiveModeEx", ::D2Client::UI::Inv::d2lua_ov_2870, "n");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_CalcGridCellFromMouse", ::D2Client::UI::Inv::d2lua_ov_2871, "vwnnppp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_CheckActionThrottle", ::D2Client::UI::Inv::d2lua_ov_2872, "n");
-D2LUA_OV_CHECK("D2Client.UI.Inv.Unreferenced_00486d70", ::D2Client::UI::Inv::d2lua_ov_2873, "n");
-D2LUA_OV_CHECK("D2Client.UI.ui.INV_IsCurrentInventoryPage1Or2", ::D2Client::UI::ui::d2lua_ov_2874, "n");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseOverGoldButton", ::D2Client::UI::Inv::d2lua_ov_2875, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseOverCloseButton", ::D2Client::UI::Inv::d2lua_ov_2876, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleHighResDropClick", ::D2Client::UI::Inv::d2lua_ov_2877, "vnpn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleInventoryRightClick", ::D2Client::UI::Inv::d2lua_ov_2878, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_UpdateItemUnderCursor", ::D2Client::UI::Inv::d2lua_ov_2879, "vwpwnnnp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_UpdateBodySlotUnderCursor", ::D2Client::UI::Inv::d2lua_ov_2880, "vnwp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleMouseMove", ::D2Client::UI::Inv::d2lua_ov_2881, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.ClickItemRight", ::D2Client::UI::Inv::d2lua_ov_2882, "nnnnwp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ResetHoverAndContextState", ::D2Client::UI::Inv::d2lua_ov_2883, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ClearItemDescription", ::D2Client::UI::Inv::d2lua_ov_2884, "vw");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetShopPageFromNpc", ::D2Client::UI::Inv::d2lua_ov_2885, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ResetInventoryState", ::D2Client::UI::Inv::d2lua_ov_2886, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetRefreshFlag", ::D2Client::UI::Inv::d2lua_ov_2887, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetMercInventoryMode", ::D2Client::UI::Inv::d2lua_ov_2888, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleShopAction", ::D2Client::UI::Inv::d2lua_ov_2889, "vnwwnnnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_EnterShopMode", ::D2Client::UI::Inv::d2lua_ov_2890, "n");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_CanReturnToShop", ::D2Client::UI::Inv::d2lua_ov_2891, "n");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ReturnToShopFromRepair", ::D2Client::UI::Inv::d2lua_ov_2892, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetRepairMode", ::D2Client::UI::Inv::d2lua_ov_2893, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_TrySetRepairMode", ::D2Client::UI::Inv::d2lua_ov_2894, "n");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SelectDefaultNpcButton", ::D2Client::UI::Inv::d2lua_ov_2895, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetIdentifyMode", ::D2Client::UI::Inv::d2lua_ov_2896, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ExitIdentifyMode", ::D2Client::UI::Inv::d2lua_ov_2897, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetNpcButtonRepairAll", ::D2Client::UI::Inv::d2lua_ov_2898, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetNpcButtonRepair", ::D2Client::UI::Inv::d2lua_ov_2899, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetNpcButtonBuy", ::D2Client::UI::Inv::d2lua_ov_2900, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetNpcButtonSell", ::D2Client::UI::Inv::d2lua_ov_2901, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ClearNpcButton", ::D2Client::UI::Inv::d2lua_ov_2902, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_InitNpcButtonsByClass", ::D2Client::UI::Inv::d2lua_ov_2903, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.PANEL_ClearInvMousePosition", ::D2Client::UI::Inv::d2lua_ov_2904, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.DRAW_UI_INVENTORY_Gold", ::D2Client::UI::Inv::d2lua_ov_2905, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.DRAW_UI_Inventory_DrawShop", ::D2Client::UI::Inv::d2lua_ov_2906, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawNpcButtonTooltip", ::D2Client::UI::Inv::d2lua_ov_2907, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.Unreferenced_00488890", ::D2Client::UI::Inv::d2lua_ov_2908, "n");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleShopEscapeKey", ::D2Client::UI::Inv::d2lua_ov_2909, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleShopMouseMove", ::D2Client::UI::Inv::d2lua_ov_2910, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleShopLeftClick", ::D2Client::UI::Inv::d2lua_ov_2911, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ConsumeInputEvent", ::D2Client::UI::Inv::d2lua_ov_2912, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_UpdateNpcButtonHighlightState", ::D2Client::UI::Inv::d2lua_ov_2913, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleShopEnterKey", ::D2Client::UI::Inv::d2lua_ov_2914, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleShopRightClick", ::D2Client::UI::Inv::d2lua_ov_2915, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleShopReturnAction", ::D2Client::UI::Inv::d2lua_ov_2916, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleInventoryMouseMove", ::D2Client::UI::Inv::d2lua_ov_2917, "np");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleInventoryLeftClick", ::D2Client::UI::Inv::d2lua_ov_2918, "np");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleInventoryLeftDown", ::D2Client::UI::Inv::d2lua_ov_2919, "np");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_LoadShopTabImages", ::D2Client::UI::Inv::d2lua_ov_2920, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FreeShopTabImages", ::D2Client::UI::Inv::d2lua_ov_2921, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_InitTradeMode", ::D2Client::UI::Inv::d2lua_ov_2922, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseOverAcceptTradeBtn", ::D2Client::UI::Inv::d2lua_ov_2923, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseOverCancelTradeBtn", ::D2Client::UI::Inv::d2lua_ov_2924, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleTradeMouseMove", ::D2Client::UI::Inv::d2lua_ov_2925, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleTradeLeftClick", ::D2Client::UI::Inv::d2lua_ov_2926, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleTradeRightClick", ::D2Client::UI::Inv::d2lua_ov_2927, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleTradeEscapeKey", ::D2Client::UI::Inv::d2lua_ov_2928, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_PlayTradeStatusSound", ::D2Client::UI::Inv::d2lua_ov_2929, "vnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsShopBuySellMode", ::D2Client::UI::Inv::d2lua_ov_2930, "n");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsRepairMode", ::D2Client::UI::Inv::d2lua_ov_2931, "n");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_GetGambleFlag", ::D2Client::UI::Inv::d2lua_ov_2932, "n");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_StashOpened", ::D2Client::UI::Inv::d2lua_ov_2933, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_StashOpenedWithGold", ::D2Client::UI::Inv::d2lua_ov_2934, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetInventoryActive", ::D2Client::UI::Inv::d2lua_ov_2935, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseOverStashCloseBtn", ::D2Client::UI::Inv::d2lua_ov_2936, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseOverStashGoldBtn", ::D2Client::UI::Inv::d2lua_ov_2937, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.Unreferenced_00489a10", ::D2Client::UI::Inv::d2lua_ov_2938, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleStashMouseMove", ::D2Client::UI::Inv::d2lua_ov_2939, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleStashLeftClick", ::D2Client::UI::Inv::d2lua_ov_2940, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_PanelKeyNoOp_Unref_00489cd0", ::D2Client::UI::Inv::d2lua_ov_2941, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleStashEscapeKey", ::D2Client::UI::Inv::d2lua_ov_2942, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleStashRightClick", ::D2Client::UI::Inv::d2lua_ov_2943, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetStashNpcGuid", ::D2Client::UI::Inv::d2lua_ov_2944, "vw");
-D2LUA_OV_CHECK("D2Client.UI.Inv.CloseStash2", ::D2Client::UI::Inv::d2lua_ov_2945, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_LoadStashImages", ::D2Client::UI::Inv::d2lua_ov_2946, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FreeStashImages", ::D2Client::UI::Inv::d2lua_ov_2947, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.CloseStash", ::D2Client::UI::Inv::d2lua_ov_2948, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseOverTransmuteBtn", ::D2Client::UI::Inv::d2lua_ov_2949, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.CheckSomeCoords", ::D2Client::UI::Inv::d2lua_ov_2950, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.CloseCube", ::D2Client::UI::Inv::d2lua_ov_2951, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.Transmute", ::D2Client::UI::Inv::d2lua_ov_2952, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleCubeMouseMove", ::D2Client::UI::Inv::d2lua_ov_2953, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleCubeLeftClick", ::D2Client::UI::Inv::d2lua_ov_2954, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleCubeRightClick", ::D2Client::UI::Inv::d2lua_ov_2955, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleCubeEscapeKey", ::D2Client::UI::Inv::d2lua_ov_2956, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.OpenCube", ::D2Client::UI::Inv::d2lua_ov_2957, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_LoadCubeImages", ::D2Client::UI::Inv::d2lua_ov_2958, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FreeCubeImages", ::D2Client::UI::Inv::d2lua_ov_2959, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_StartCubeTransmuteAnim", ::D2Client::UI::Inv::d2lua_ov_2960, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FreeItemGfxCache", ::D2Client::UI::Inv::d2lua_ov_2961, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleGambleMessage", ::D2Client::UI::Inv::d2lua_ov_2962, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ResetOverlayFlag", ::D2Client::UI::Inv::d2lua_ov_2963, "v");
-D2LUA_OV_CHECK("D2Client.UI.Panel.INV_HasItemToDescribe", ::D2Client::UI::Panel::d2lua_ov_2964, "n");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ResetShopState", ::D2Client::UI::Inv::d2lua_ov_2965, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetItemDescPending", ::D2Client::UI::Inv::d2lua_ov_2966, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ClearItemDescPending", ::D2Client::UI::Inv::d2lua_ov_2967, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ToggleExpansionTab", ::D2Client::UI::Inv::d2lua_ov_2968, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SwapWeaponSet", ::D2Client::UI::Inv::d2lua_ov_2969, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseInRectLTRB", ::D2Client::UI::Inv::d2lua_ov_2970, "nnnnn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawHirelingName", ::D2Client::UI::Inv::d2lua_ov_2971, "vw");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawHirelingStatLabels", ::D2Client::UI::Inv::d2lua_ov_2972, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawHirelingStats", ::D2Client::UI::Inv::d2lua_ov_2973, "vw");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawHirelingEmptySlots", ::D2Client::UI::Inv::d2lua_ov_2974, "vw");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_CanHirelingEquipItem", ::D2Client::UI::Inv::d2lua_ov_2975, "nwwp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawHirelingCursorHighlight", ::D2Client::UI::Inv::d2lua_ov_2976, "vw");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawHirelingEquippedItems", ::D2Client::UI::Inv::d2lua_ov_2977, "vw");
-D2LUA_OV_CHECK("D2Client.UI.Inv.Unreferenced_0048b640", ::D2Client::UI::Inv::d2lua_ov_2978, "w");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleMercInvLeftDown", ::D2Client::UI::Inv::d2lua_ov_2979, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleMercInvLeftClick", ::D2Client::UI::Inv::d2lua_ov_2980, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleMercInvMouseMove", ::D2Client::UI::Inv::d2lua_ov_2981, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.CloseScrollOfWhatever", ::D2Client::UI::Inv::d2lua_ov_2982, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawRecipeScroll", ::D2Client::UI::Inv::d2lua_ov_2983, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleRecipeScrollClick", ::D2Client::UI::Inv::d2lua_ov_2984, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_PanelKeyNoOp", ::D2Client::UI::Inv::d2lua_ov_2985, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ExtractTextBetweenBrackets", ::D2Client::UI::Inv::d2lua_ov_2986, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.GetItemName", ::D2Client::UI::Inv::d2lua_ov_2988, "vwpn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatItemTooltipWithCost", ::D2Client::UI::Inv::d2lua_ov_2989, "vpp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ShowBookTooltip", ::D2Client::UI::Inv::d2lua_ov_2990, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.ITEM_BuildSetItemTooltip", ::D2Client::UI::Inv::d2lua_ov_2991, "vw");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ShowTransmogrifyTooltip", ::D2Client::UI::Inv::d2lua_ov_2992, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.LoadItemDesc", ::D2Client::UI::Inv::d2lua_ov_2993, "vwn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.DRAW_UI_Inventory", ::D2Client::UI::Inv::d2lua_ov_2994, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.ClickItemLeft", ::D2Client::UI::Inv::d2lua_ov_2995, "nwpnnnpn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.EQUIP_ItemRight", ::D2Client::UI::Inv::d2lua_ov_2996, "nwpn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.EQUIP_ItemLeft", ::D2Client::UI::Inv::d2lua_ov_2997, "nwpn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.EQUIP_ItemDefault", ::D2Client::UI::Inv::d2lua_ov_2998, "nwpn");
-D2LUA_OV_CHECK("D2Client.UI.Inv.ClickItemHandler", ::D2Client::UI::Inv::d2lua_ov_2999, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INPUT_InventoryRightClick", ::D2Client::UI::Inv::d2lua_ov_3000, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.SelectDefaultTabForNPC", ::D2Client::UI::Inv::d2lua_ov_3001, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleRightClick", ::D2Client::UI::Inv::d2lua_ov_3002, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INPUT_InventoryLeftClick", ::D2Client::UI::Inv::d2lua_ov_3003, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INPUT_InventoryMouseMove", ::D2Client::UI::Inv::d2lua_ov_3004, "np");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INPUT_TradeScreenLeftClick", ::D2Client::UI::Inv::d2lua_ov_3005, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INPUT_StashLeftClick", ::D2Client::UI::Inv::d2lua_ov_3006, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INPUT_WeaponSwap", ::D2Client::UI::Inv::d2lua_ov_3007, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.INPUT_CubeLeftClick", ::D2Client::UI::Inv::d2lua_ov_3008, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.DrawMercInventory", ::D2Client::UI::Inv::d2lua_ov_3009, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.StaticInit_gpInvRecipeScrollImage", ::D2Client::UI::Inv::d2lua_ov_3010, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.InitializeiInventoryPages", ::D2Client::UI::Inv::d2lua_ov_2823, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.InitializeColors", ::D2Client::UI::Inv::d2lua_ov_2824, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.DrawItemSolidBackground", ::D2Client::UI::Inv::d2lua_ov_2825, "vpnnnnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawBodySlotHighlight", ::D2Client::UI::Inv::d2lua_ov_2826, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.IsInInventoryScreenRange", ::D2Client::UI::Inv::d2lua_ov_2827, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.IsInTradepage1ScreenRange", ::D2Client::UI::Inv::d2lua_ov_2828, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.IsInTradePage2ScreenRange", ::D2Client::UI::Inv::d2lua_ov_2829, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.IsInBankPageScreenRange", ::D2Client::UI::Inv::d2lua_ov_2830, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.IsInBankPageScreenRangeOpenTop", ::D2Client::UI::Inv::d2lua_ov_2831, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.IsInTransmogrifyScreenRange", ::D2Client::UI::Inv::d2lua_ov_2832, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawGridPlacementHighlight", ::D2Client::UI::Inv::d2lua_ov_2834, "vpwnnp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsPlayerInventoryMode", ::D2Client::UI::Inv::d2lua_ov_2835, "n");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawSocketedItems", ::D2Client::UI::Inv::d2lua_ov_2836, "vwpnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsQuestItemConsumable", ::D2Client::UI::Inv::d2lua_ov_2837, "np");
+D2LUA_OV_CHECK("D2Client.UI.Inv.DRAW_UI_InventoryContent", ::D2Client::UI::Inv::d2lua_ov_2838, "vw");
+D2LUA_OV_CHECK("D2Client.UI.Inv.ITEM_CanTheseBeSocketed", ::D2Client::UI::Inv::d2lua_ov_2839, "nww");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawBodySlotCursorHighlight", ::D2Client::UI::Inv::d2lua_ov_2840, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.InitInventory", ::D2Client::UI::Inv::d2lua_ov_2841, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_GetInventoryPageName", ::D2Client::UI::Inv::d2lua_ov_2842, "pn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatEtherealSocketedText", ::D2Client::UI::Inv::d2lua_ov_2843, "vwp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatPlayerNameOnItem", ::D2Client::UI::Inv::d2lua_ov_2844, "nwp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatPlayerNameWithBase", ::D2Client::UI::Inv::d2lua_ov_2845, "nwpp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatQuantityText", ::D2Client::UI::Inv::d2lua_ov_2846, "vppw");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatDurabilityText", ::D2Client::UI::Inv::d2lua_ov_2847, "vpw");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatStackCountText", ::D2Client::UI::Inv::d2lua_ov_2848, "vnp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatReqStrText", ::D2Client::UI::Inv::d2lua_ov_2849, "vpnp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatReqDexText", ::D2Client::UI::Inv::d2lua_ov_2850, "vpnp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_CalcWeaponDamageRange", ::D2Client::UI::Inv::d2lua_ov_2851, "vwnnpppw");
+D2LUA_OV_CHECK("D2Client.UI.Inv.szPrintfBuffer", ::D2Client::UI::Inv::d2lua_ov_2852, "vwp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatBlockChanceText", ::D2Client::UI::Inv::d2lua_ov_2853, "vppw");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatDefenseRangeText", ::D2Client::UI::Inv::d2lua_ov_2854, "vwpp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatArmorClassText", ::D2Client::UI::Inv::d2lua_ov_2855, "vwwp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.AppendQuanity", ::D2Client::UI::Inv::d2lua_ov_2856, "vpw");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatAttackSpeedText", ::D2Client::UI::Inv::d2lua_ov_2857, "vpw");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatItemSpellDescText", ::D2Client::UI::Inv::d2lua_ov_2858, "vwpp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatSocketFillerDesc", ::D2Client::UI::Inv::d2lua_ov_2859, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatCharmDesc", ::D2Client::UI::Inv::d2lua_ov_2860, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatRunewordName", ::D2Client::UI::Inv::d2lua_ov_2861, "vpw");
+D2LUA_OV_CHECK("D2Client.UI.Inv.GetSetItem", ::D2Client::UI::Inv::d2lua_ov_2862, "wnp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseInRect", ::D2Client::UI::Inv::d2lua_ov_2863, "nnnnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseOverWeaponSwapSlot", ::D2Client::UI::Inv::d2lua_ov_2864, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_LoadBodySlotImages", ::D2Client::UI::Inv::d2lua_ov_2865, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FreeBodySlotImages", ::D2Client::UI::Inv::d2lua_ov_2866, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.Unreferenced_00486ad0", ::D2Client::UI::Inv::d2lua_ov_2867, "n");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_GetGoldButtonX", ::D2Client::UI::Inv::d2lua_ov_2868, "n");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_GetGoldButtonY", ::D2Client::UI::Inv::d2lua_ov_2869, "n");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsInteractiveMode", ::D2Client::UI::Inv::d2lua_ov_2870, "n");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsInteractiveModeEx", ::D2Client::UI::Inv::d2lua_ov_2871, "n");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_CalcGridCellFromMouse", ::D2Client::UI::Inv::d2lua_ov_2872, "vwnnppp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_CheckActionThrottle", ::D2Client::UI::Inv::d2lua_ov_2873, "n");
+D2LUA_OV_CHECK("D2Client.UI.Inv.Unreferenced_00486d70", ::D2Client::UI::Inv::d2lua_ov_2874, "n");
+D2LUA_OV_CHECK("D2Client.UI.ui.INV_IsCurrentInventoryPage1Or2", ::D2Client::UI::ui::d2lua_ov_2875, "n");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseOverGoldButton", ::D2Client::UI::Inv::d2lua_ov_2876, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseOverCloseButton", ::D2Client::UI::Inv::d2lua_ov_2877, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleHighResDropClick", ::D2Client::UI::Inv::d2lua_ov_2878, "vnpn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleInventoryRightClick", ::D2Client::UI::Inv::d2lua_ov_2879, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_UpdateItemUnderCursor", ::D2Client::UI::Inv::d2lua_ov_2880, "vwpwnnnp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_UpdateBodySlotUnderCursor", ::D2Client::UI::Inv::d2lua_ov_2881, "vnwp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleMouseMove", ::D2Client::UI::Inv::d2lua_ov_2882, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.ClickItemRight", ::D2Client::UI::Inv::d2lua_ov_2883, "nnnnwp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ResetHoverAndContextState", ::D2Client::UI::Inv::d2lua_ov_2884, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ClearItemDescription", ::D2Client::UI::Inv::d2lua_ov_2885, "vw");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetShopPageFromNpc", ::D2Client::UI::Inv::d2lua_ov_2886, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ResetInventoryState", ::D2Client::UI::Inv::d2lua_ov_2887, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetRefreshFlag", ::D2Client::UI::Inv::d2lua_ov_2888, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetMercInventoryMode", ::D2Client::UI::Inv::d2lua_ov_2889, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleShopAction", ::D2Client::UI::Inv::d2lua_ov_2890, "vnwwnnnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_EnterShopMode", ::D2Client::UI::Inv::d2lua_ov_2891, "n");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_CanReturnToShop", ::D2Client::UI::Inv::d2lua_ov_2892, "n");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ReturnToShopFromRepair", ::D2Client::UI::Inv::d2lua_ov_2893, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetRepairMode", ::D2Client::UI::Inv::d2lua_ov_2894, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_TrySetRepairMode", ::D2Client::UI::Inv::d2lua_ov_2895, "n");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SelectDefaultNpcButton", ::D2Client::UI::Inv::d2lua_ov_2896, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetIdentifyMode", ::D2Client::UI::Inv::d2lua_ov_2897, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ExitIdentifyMode", ::D2Client::UI::Inv::d2lua_ov_2898, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetNpcButtonRepairAll", ::D2Client::UI::Inv::d2lua_ov_2899, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetNpcButtonRepair", ::D2Client::UI::Inv::d2lua_ov_2900, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetNpcButtonBuy", ::D2Client::UI::Inv::d2lua_ov_2901, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetNpcButtonSell", ::D2Client::UI::Inv::d2lua_ov_2902, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ClearNpcButton", ::D2Client::UI::Inv::d2lua_ov_2903, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_InitNpcButtonsByClass", ::D2Client::UI::Inv::d2lua_ov_2904, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.PANEL_ClearInvMousePosition", ::D2Client::UI::Inv::d2lua_ov_2905, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.DRAW_UI_INVENTORY_Gold", ::D2Client::UI::Inv::d2lua_ov_2906, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.DRAW_UI_Inventory_DrawShop", ::D2Client::UI::Inv::d2lua_ov_2907, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawNpcButtonTooltip", ::D2Client::UI::Inv::d2lua_ov_2908, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.Unreferenced_00488890", ::D2Client::UI::Inv::d2lua_ov_2909, "n");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleShopEscapeKey", ::D2Client::UI::Inv::d2lua_ov_2910, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleShopMouseMove", ::D2Client::UI::Inv::d2lua_ov_2911, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleShopLeftClick", ::D2Client::UI::Inv::d2lua_ov_2912, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ConsumeInputEvent", ::D2Client::UI::Inv::d2lua_ov_2913, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_UpdateNpcButtonHighlightState", ::D2Client::UI::Inv::d2lua_ov_2914, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleShopEnterKey", ::D2Client::UI::Inv::d2lua_ov_2915, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleShopRightClick", ::D2Client::UI::Inv::d2lua_ov_2916, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleShopReturnAction", ::D2Client::UI::Inv::d2lua_ov_2917, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleInventoryMouseMove", ::D2Client::UI::Inv::d2lua_ov_2918, "np");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleInventoryLeftClick", ::D2Client::UI::Inv::d2lua_ov_2919, "np");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleInventoryLeftDown", ::D2Client::UI::Inv::d2lua_ov_2920, "np");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_LoadShopTabImages", ::D2Client::UI::Inv::d2lua_ov_2921, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FreeShopTabImages", ::D2Client::UI::Inv::d2lua_ov_2922, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_InitTradeMode", ::D2Client::UI::Inv::d2lua_ov_2923, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseOverAcceptTradeBtn", ::D2Client::UI::Inv::d2lua_ov_2924, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseOverCancelTradeBtn", ::D2Client::UI::Inv::d2lua_ov_2925, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleTradeMouseMove", ::D2Client::UI::Inv::d2lua_ov_2926, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleTradeLeftClick", ::D2Client::UI::Inv::d2lua_ov_2927, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleTradeRightClick", ::D2Client::UI::Inv::d2lua_ov_2928, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleTradeEscapeKey", ::D2Client::UI::Inv::d2lua_ov_2929, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_PlayTradeStatusSound", ::D2Client::UI::Inv::d2lua_ov_2930, "vnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsShopBuySellMode", ::D2Client::UI::Inv::d2lua_ov_2931, "n");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsRepairMode", ::D2Client::UI::Inv::d2lua_ov_2932, "n");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_GetGambleFlag", ::D2Client::UI::Inv::d2lua_ov_2933, "n");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_StashOpened", ::D2Client::UI::Inv::d2lua_ov_2934, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_StashOpenedWithGold", ::D2Client::UI::Inv::d2lua_ov_2935, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetInventoryActive", ::D2Client::UI::Inv::d2lua_ov_2936, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseOverStashCloseBtn", ::D2Client::UI::Inv::d2lua_ov_2937, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseOverStashGoldBtn", ::D2Client::UI::Inv::d2lua_ov_2938, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.Unreferenced_00489a10", ::D2Client::UI::Inv::d2lua_ov_2939, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleStashMouseMove", ::D2Client::UI::Inv::d2lua_ov_2940, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleStashLeftClick", ::D2Client::UI::Inv::d2lua_ov_2941, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_PanelKeyNoOp_Unref_00489cd0", ::D2Client::UI::Inv::d2lua_ov_2942, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleStashEscapeKey", ::D2Client::UI::Inv::d2lua_ov_2943, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleStashRightClick", ::D2Client::UI::Inv::d2lua_ov_2944, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetStashNpcGuid", ::D2Client::UI::Inv::d2lua_ov_2945, "vw");
+D2LUA_OV_CHECK("D2Client.UI.Inv.CloseStash2", ::D2Client::UI::Inv::d2lua_ov_2946, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_LoadStashImages", ::D2Client::UI::Inv::d2lua_ov_2947, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FreeStashImages", ::D2Client::UI::Inv::d2lua_ov_2948, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.CloseStash", ::D2Client::UI::Inv::d2lua_ov_2949, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseOverTransmuteBtn", ::D2Client::UI::Inv::d2lua_ov_2950, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.CheckSomeCoords", ::D2Client::UI::Inv::d2lua_ov_2951, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.CloseCube", ::D2Client::UI::Inv::d2lua_ov_2952, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.Transmute", ::D2Client::UI::Inv::d2lua_ov_2953, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleCubeMouseMove", ::D2Client::UI::Inv::d2lua_ov_2954, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleCubeLeftClick", ::D2Client::UI::Inv::d2lua_ov_2955, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleCubeRightClick", ::D2Client::UI::Inv::d2lua_ov_2956, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleCubeEscapeKey", ::D2Client::UI::Inv::d2lua_ov_2957, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.OpenCube", ::D2Client::UI::Inv::d2lua_ov_2958, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_LoadCubeImages", ::D2Client::UI::Inv::d2lua_ov_2959, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FreeCubeImages", ::D2Client::UI::Inv::d2lua_ov_2960, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_StartCubeTransmuteAnim", ::D2Client::UI::Inv::d2lua_ov_2961, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FreeItemGfxCache", ::D2Client::UI::Inv::d2lua_ov_2962, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleGambleMessage", ::D2Client::UI::Inv::d2lua_ov_2963, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ResetOverlayFlag", ::D2Client::UI::Inv::d2lua_ov_2964, "v");
+D2LUA_OV_CHECK("D2Client.UI.Panel.INV_HasItemToDescribe", ::D2Client::UI::Panel::d2lua_ov_2965, "n");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ResetShopState", ::D2Client::UI::Inv::d2lua_ov_2966, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SetItemDescPending", ::D2Client::UI::Inv::d2lua_ov_2967, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ClearItemDescPending", ::D2Client::UI::Inv::d2lua_ov_2968, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ToggleExpansionTab", ::D2Client::UI::Inv::d2lua_ov_2969, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_SwapWeaponSet", ::D2Client::UI::Inv::d2lua_ov_2970, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_IsMouseInRectLTRB", ::D2Client::UI::Inv::d2lua_ov_2971, "nnnnn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawHirelingName", ::D2Client::UI::Inv::d2lua_ov_2972, "vw");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawHirelingStatLabels", ::D2Client::UI::Inv::d2lua_ov_2973, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawHirelingStats", ::D2Client::UI::Inv::d2lua_ov_2974, "vw");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawHirelingEmptySlots", ::D2Client::UI::Inv::d2lua_ov_2975, "vw");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_CanHirelingEquipItem", ::D2Client::UI::Inv::d2lua_ov_2976, "nwwp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawHirelingCursorHighlight", ::D2Client::UI::Inv::d2lua_ov_2977, "vw");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawHirelingEquippedItems", ::D2Client::UI::Inv::d2lua_ov_2978, "vw");
+D2LUA_OV_CHECK("D2Client.UI.Inv.Unreferenced_0048b640", ::D2Client::UI::Inv::d2lua_ov_2979, "w");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleMercInvLeftDown", ::D2Client::UI::Inv::d2lua_ov_2980, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleMercInvLeftClick", ::D2Client::UI::Inv::d2lua_ov_2981, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleMercInvMouseMove", ::D2Client::UI::Inv::d2lua_ov_2982, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.CloseScrollOfWhatever", ::D2Client::UI::Inv::d2lua_ov_2983, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawRecipeScroll", ::D2Client::UI::Inv::d2lua_ov_2984, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleRecipeScrollClick", ::D2Client::UI::Inv::d2lua_ov_2985, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_PanelKeyNoOp", ::D2Client::UI::Inv::d2lua_ov_2986, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ExtractTextBetweenBrackets", ::D2Client::UI::Inv::d2lua_ov_2987, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.GetItemName", ::D2Client::UI::Inv::d2lua_ov_2989, "vwpn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_FormatItemTooltipWithCost", ::D2Client::UI::Inv::d2lua_ov_2990, "vpp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ShowBookTooltip", ::D2Client::UI::Inv::d2lua_ov_2991, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.ITEM_BuildSetItemTooltip", ::D2Client::UI::Inv::d2lua_ov_2992, "vw");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_ShowTransmogrifyTooltip", ::D2Client::UI::Inv::d2lua_ov_2993, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.LoadItemDesc", ::D2Client::UI::Inv::d2lua_ov_2994, "vwn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.DRAW_UI_Inventory", ::D2Client::UI::Inv::d2lua_ov_2995, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.ClickItemLeft", ::D2Client::UI::Inv::d2lua_ov_2996, "nwpnnnpn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.EQUIP_ItemRight", ::D2Client::UI::Inv::d2lua_ov_2997, "nwpn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.EQUIP_ItemLeft", ::D2Client::UI::Inv::d2lua_ov_2998, "nwpn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.EQUIP_ItemDefault", ::D2Client::UI::Inv::d2lua_ov_2999, "nwpn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.ClickItemHandler", ::D2Client::UI::Inv::d2lua_ov_3000, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INPUT_InventoryRightClick", ::D2Client::UI::Inv::d2lua_ov_3001, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.SelectDefaultTabForNPC", ::D2Client::UI::Inv::d2lua_ov_3002, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleRightClick", ::D2Client::UI::Inv::d2lua_ov_3003, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INPUT_InventoryLeftClick", ::D2Client::UI::Inv::d2lua_ov_3004, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INPUT_InventoryMouseMove", ::D2Client::UI::Inv::d2lua_ov_3005, "np");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INPUT_TradeScreenLeftClick", ::D2Client::UI::Inv::d2lua_ov_3006, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INPUT_StashLeftClick", ::D2Client::UI::Inv::d2lua_ov_3007, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INPUT_WeaponSwap", ::D2Client::UI::Inv::d2lua_ov_3008, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.INPUT_CubeLeftClick", ::D2Client::UI::Inv::d2lua_ov_3009, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.DrawMercInventory", ::D2Client::UI::Inv::d2lua_ov_3010, "v");
+D2LUA_OV_CHECK("D2Client.UI.Inv.StaticInit_gpInvRecipeScrollImage", ::D2Client::UI::Inv::d2lua_ov_3011, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2822, "D2Client.UI.Inv.InitializeiInventoryPages", ::D2Client::UI::Inv::d2lua_ov_2822, 4, "v", ""),
-    D2LUA_OV(2823, "D2Client.UI.Inv.InitializeColors", ::D2Client::UI::Inv::d2lua_ov_2823, 4, "v", ""),
-    D2LUA_OV(2824, "D2Client.UI.Inv.DrawItemSolidBackground", ::D2Client::UI::Inv::d2lua_ov_2824, 4, "vpnnnnn", "D2GridScreenCoordinates"),
-    D2LUA_OV(2825, "D2Client.UI.Inv.INV_DrawBodySlotHighlight", ::D2Client::UI::Inv::d2lua_ov_2825, 4, "vpn", "D2InventoryEntryStrc"),
-    D2LUA_OV(2826, "D2Client.UI.Inv.IsInInventoryScreenRange", ::D2Client::UI::Inv::d2lua_ov_2826, 4, "nnn", ""),
-    D2LUA_OV(2827, "D2Client.UI.Inv.IsInTradepage1ScreenRange", ::D2Client::UI::Inv::d2lua_ov_2827, 4, "nnn", ""),
-    D2LUA_OV(2828, "D2Client.UI.Inv.IsInTradePage2ScreenRange", ::D2Client::UI::Inv::d2lua_ov_2828, 4, "nnn", ""),
-    D2LUA_OV(2829, "D2Client.UI.Inv.IsInBankPageScreenRange", ::D2Client::UI::Inv::d2lua_ov_2829, 4, "nnn", ""),
-    D2LUA_OV(2830, "D2Client.UI.Inv.IsInBankPageScreenRangeOpenTop", ::D2Client::UI::Inv::d2lua_ov_2830, 4, "nnn", ""),
-    D2LUA_OV(2831, "D2Client.UI.Inv.IsInTransmogrifyScreenRange", ::D2Client::UI::Inv::d2lua_ov_2831, 4, "nnn", ""),
-    D2LUA_OV_REFUSED(2832, "D2Client.UI.Inv.IsInTransmogrifyBoxScreenRange", D2LuaOv::EntryOfBytes(&::D2Client::UI::Inv::d2lua_ov_2832, sizeof(::D2Client::UI::Inv::d2lua_ov_2832), std::is_member_function_pointer<decltype(::D2Client::UI::Inv::d2lua_ov_2832)>::value), 4, "nnn", 3),
-    D2LUA_OV(2833, "D2Client.UI.Inv.INV_DrawGridPlacementHighlight", ::D2Client::UI::Inv::d2lua_ov_2833, 4, "vpwnnp", "D2InventoryStrc|D2UnitStrc|D2GridScreenCoordinates"),
-    D2LUA_OV(2834, "D2Client.UI.Inv.INV_IsPlayerInventoryMode", ::D2Client::UI::Inv::d2lua_ov_2834, 4, "n", ""),
-    D2LUA_OV(2835, "D2Client.UI.Inv.INV_DrawSocketedItems", ::D2Client::UI::Inv::d2lua_ov_2835, 4, "vwpnn", "D2UnitStrc|D2GridScreenCoordinates"),
-    D2LUA_OV(2836, "D2Client.UI.Inv.INV_IsQuestItemConsumable", ::D2Client::UI::Inv::d2lua_ov_2836, 4, "np", "D2ItemsTxt"),
-    D2LUA_OV(2837, "D2Client.UI.Inv.DRAW_UI_InventoryContent", ::D2Client::UI::Inv::d2lua_ov_2837, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2838, "D2Client.UI.Inv.ITEM_CanTheseBeSocketed", ::D2Client::UI::Inv::d2lua_ov_2838, 4, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2839, "D2Client.UI.Inv.INV_DrawBodySlotCursorHighlight", ::D2Client::UI::Inv::d2lua_ov_2839, 4, "vp", "D2InventoryStrc"),
-    D2LUA_OV(2840, "D2Client.UI.Inv.InitInventory", ::D2Client::UI::Inv::d2lua_ov_2840, 4, "v", ""),
-    D2LUA_OV(2841, "D2Client.UI.Inv.INV_GetInventoryPageName", ::D2Client::UI::Inv::d2lua_ov_2841, 4, "pn", "uint16_t"),
-    D2LUA_OV(2842, "D2Client.UI.Inv.INV_FormatEtherealSocketedText", ::D2Client::UI::Inv::d2lua_ov_2842, 4, "vwp", "D2UnitStrc|uint16_t"),
-    D2LUA_OV(2843, "D2Client.UI.Inv.INV_FormatPlayerNameOnItem", ::D2Client::UI::Inv::d2lua_ov_2843, 4, "nwp", "D2UnitStrc|uint16_t"),
-    D2LUA_OV(2844, "D2Client.UI.Inv.INV_FormatPlayerNameWithBase", ::D2Client::UI::Inv::d2lua_ov_2844, 4, "nwpp", "D2UnitStrc|uint16_t|uint16_t"),
-    D2LUA_OV(2845, "D2Client.UI.Inv.INV_FormatQuantityText", ::D2Client::UI::Inv::d2lua_ov_2845, 4, "vppw", "D2ItemsTxt|uint16_t|D2UnitStrc"),
-    D2LUA_OV(2846, "D2Client.UI.Inv.INV_FormatDurabilityText", ::D2Client::UI::Inv::d2lua_ov_2846, 4, "vpw", "uint16_t|D2UnitStrc"),
-    D2LUA_OV(2847, "D2Client.UI.Inv.INV_FormatStackCountText", ::D2Client::UI::Inv::d2lua_ov_2847, 4, "vnp", "uint16_t"),
-    D2LUA_OV(2848, "D2Client.UI.Inv.INV_FormatReqStrText", ::D2Client::UI::Inv::d2lua_ov_2848, 4, "vpnp", "D2ItemsTxt|uint16_t"),
-    D2LUA_OV(2849, "D2Client.UI.Inv.INV_FormatReqDexText", ::D2Client::UI::Inv::d2lua_ov_2849, 4, "vpnp", "D2ItemsTxt|uint16_t"),
-    D2LUA_OV(2850, "D2Client.UI.Inv.INV_CalcWeaponDamageRange", ::D2Client::UI::Inv::d2lua_ov_2850, 4, "vwnnpppw", "D2UnitStrc|int|int|int|D2UnitStrc"),
-    D2LUA_OV(2851, "D2Client.UI.Inv.szPrintfBuffer", ::D2Client::UI::Inv::d2lua_ov_2851, 4, "vwp", "D2UnitStrc|uint16_t"),
-    D2LUA_OV(2852, "D2Client.UI.Inv.INV_FormatBlockChanceText", ::D2Client::UI::Inv::d2lua_ov_2852, 4, "vppw", "uint16_t|D2ItemsTxt|D2UnitStrc"),
-    D2LUA_OV(2853, "D2Client.UI.Inv.INV_FormatDefenseRangeText", ::D2Client::UI::Inv::d2lua_ov_2853, 4, "vwpp", "D2UnitStrc|D2ItemsTxt|uint16_t"),
-    D2LUA_OV(2854, "D2Client.UI.Inv.INV_FormatArmorClassText", ::D2Client::UI::Inv::d2lua_ov_2854, 4, "vwwp", "D2UnitStrc|D2UnitStrc|uint16_t"),
-    D2LUA_OV(2855, "D2Client.UI.Inv.AppendQuanity", ::D2Client::UI::Inv::d2lua_ov_2855, 4, "vpw", "uint16_t|D2UnitStrc"),
-    D2LUA_OV(2856, "D2Client.UI.Inv.INV_FormatAttackSpeedText", ::D2Client::UI::Inv::d2lua_ov_2856, 4, "vpw", "uint16_t|D2UnitStrc"),
-    D2LUA_OV(2857, "D2Client.UI.Inv.INV_FormatItemSpellDescText", ::D2Client::UI::Inv::d2lua_ov_2857, 4, "vwpp", "D2UnitStrc|D2ItemsTxt|uint16_t"),
-    D2LUA_OV(2858, "D2Client.UI.Inv.INV_FormatSocketFillerDesc", ::D2Client::UI::Inv::d2lua_ov_2858, 4, "vp", "uint16_t"),
-    D2LUA_OV(2859, "D2Client.UI.Inv.INV_FormatCharmDesc", ::D2Client::UI::Inv::d2lua_ov_2859, 4, "vp", "uint16_t"),
-    D2LUA_OV(2860, "D2Client.UI.Inv.INV_FormatRunewordName", ::D2Client::UI::Inv::d2lua_ov_2860, 4, "vpw", "uint16_t|D2UnitStrc"),
-    D2LUA_OV(2861, "D2Client.UI.Inv.GetSetItem", ::D2Client::UI::Inv::d2lua_ov_2861, 4, "wnp", "D2UnitStrc|D2InventoryStrc"),
-    D2LUA_OV(2862, "D2Client.UI.Inv.INV_IsMouseInRect", ::D2Client::UI::Inv::d2lua_ov_2862, 4, "nnnnn", ""),
-    D2LUA_OV(2863, "D2Client.UI.Inv.INV_IsMouseOverWeaponSwapSlot", ::D2Client::UI::Inv::d2lua_ov_2863, 4, "nnn", ""),
-    D2LUA_OV(2864, "D2Client.UI.Inv.INV_LoadBodySlotImages", ::D2Client::UI::Inv::d2lua_ov_2864, 4, "v", ""),
-    D2LUA_OV(2865, "D2Client.UI.Inv.INV_FreeBodySlotImages", ::D2Client::UI::Inv::d2lua_ov_2865, 4, "v", ""),
-    D2LUA_OV(2866, "D2Client.UI.Inv.Unreferenced_00486ad0", ::D2Client::UI::Inv::d2lua_ov_2866, 4, "n", ""),
-    D2LUA_OV(2867, "D2Client.UI.Inv.INV_GetGoldButtonX", ::D2Client::UI::Inv::d2lua_ov_2867, 4, "n", ""),
-    D2LUA_OV(2868, "D2Client.UI.Inv.INV_GetGoldButtonY", ::D2Client::UI::Inv::d2lua_ov_2868, 4, "n", ""),
-    D2LUA_OV(2869, "D2Client.UI.Inv.INV_IsInteractiveMode", ::D2Client::UI::Inv::d2lua_ov_2869, 4, "n", ""),
-    D2LUA_OV(2870, "D2Client.UI.Inv.INV_IsInteractiveModeEx", ::D2Client::UI::Inv::d2lua_ov_2870, 4, "n", ""),
-    D2LUA_OV(2871, "D2Client.UI.Inv.INV_CalcGridCellFromMouse", ::D2Client::UI::Inv::d2lua_ov_2871, 4, "vwnnppp", "D2UnitStrc|int32_t|int32_t|D2InventoryLayout"),
-    D2LUA_OV(2872, "D2Client.UI.Inv.INV_CheckActionThrottle", ::D2Client::UI::Inv::d2lua_ov_2872, 4, "n", ""),
-    D2LUA_OV(2873, "D2Client.UI.Inv.Unreferenced_00486d70", ::D2Client::UI::Inv::d2lua_ov_2873, 4, "n", ""),
-    D2LUA_OV(2874, "D2Client.UI.ui.INV_IsCurrentInventoryPage1Or2", ::D2Client::UI::ui::d2lua_ov_2874, 4, "n", ""),
-    D2LUA_OV(2875, "D2Client.UI.Inv.INV_IsMouseOverGoldButton", ::D2Client::UI::Inv::d2lua_ov_2875, 4, "nnn", ""),
-    D2LUA_OV(2876, "D2Client.UI.Inv.INV_IsMouseOverCloseButton", ::D2Client::UI::Inv::d2lua_ov_2876, 4, "nnn", ""),
-    D2LUA_OV(2877, "D2Client.UI.Inv.INV_HandleHighResDropClick", ::D2Client::UI::Inv::d2lua_ov_2877, 4, "vnpn", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2878, "D2Client.UI.Inv.INV_HandleInventoryRightClick", ::D2Client::UI::Inv::d2lua_ov_2878, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2879, "D2Client.UI.Inv.INV_UpdateItemUnderCursor", ::D2Client::UI::Inv::d2lua_ov_2879, 4, "vwpwnnnp", "D2UnitStrc|D2InventoryStrc|D2UnitStrc|D2GridScreenCoordinates"),
-    D2LUA_OV(2880, "D2Client.UI.Inv.INV_UpdateBodySlotUnderCursor", ::D2Client::UI::Inv::d2lua_ov_2880, 4, "vnwp", "D2UnitStrc|D2InventoryStrc"),
-    D2LUA_OV(2881, "D2Client.UI.Inv.INV_HandleMouseMove", ::D2Client::UI::Inv::d2lua_ov_2881, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2882, "D2Client.UI.Inv.ClickItemRight", ::D2Client::UI::Inv::d2lua_ov_2882, 4, "nnnnwp", "D2UnitStrc|D2InventoryStrc"),
-    D2LUA_OV(2883, "D2Client.UI.Inv.INV_ResetHoverAndContextState", ::D2Client::UI::Inv::d2lua_ov_2883, 4, "v", ""),
-    D2LUA_OV(2884, "D2Client.UI.Inv.INV_ClearItemDescription", ::D2Client::UI::Inv::d2lua_ov_2884, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2885, "D2Client.UI.Inv.INV_SetShopPageFromNpc", ::D2Client::UI::Inv::d2lua_ov_2885, 4, "vn", ""),
-    D2LUA_OV(2886, "D2Client.UI.Inv.INV_ResetInventoryState", ::D2Client::UI::Inv::d2lua_ov_2886, 4, "v", ""),
-    D2LUA_OV(2887, "D2Client.UI.Inv.INV_SetRefreshFlag", ::D2Client::UI::Inv::d2lua_ov_2887, 4, "v", ""),
-    D2LUA_OV(2888, "D2Client.UI.Inv.INV_SetMercInventoryMode", ::D2Client::UI::Inv::d2lua_ov_2888, 4, "v", ""),
-    D2LUA_OV(2889, "D2Client.UI.Inv.INV_HandleShopAction", ::D2Client::UI::Inv::d2lua_ov_2889, 4, "vnwwnnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(2890, "D2Client.UI.Inv.INV_EnterShopMode", ::D2Client::UI::Inv::d2lua_ov_2890, 4, "n", ""),
-    D2LUA_OV(2891, "D2Client.UI.Inv.INV_CanReturnToShop", ::D2Client::UI::Inv::d2lua_ov_2891, 4, "n", ""),
-    D2LUA_OV(2892, "D2Client.UI.Inv.INV_ReturnToShopFromRepair", ::D2Client::UI::Inv::d2lua_ov_2892, 4, "v", ""),
-    D2LUA_OV(2893, "D2Client.UI.Inv.INV_SetRepairMode", ::D2Client::UI::Inv::d2lua_ov_2893, 4, "v", ""),
-    D2LUA_OV(2894, "D2Client.UI.Inv.INV_TrySetRepairMode", ::D2Client::UI::Inv::d2lua_ov_2894, 4, "n", ""),
-    D2LUA_OV(2895, "D2Client.UI.Inv.INV_SelectDefaultNpcButton", ::D2Client::UI::Inv::d2lua_ov_2895, 4, "v", ""),
-    D2LUA_OV(2896, "D2Client.UI.Inv.INV_SetIdentifyMode", ::D2Client::UI::Inv::d2lua_ov_2896, 4, "v", ""),
-    D2LUA_OV(2897, "D2Client.UI.Inv.INV_ExitIdentifyMode", ::D2Client::UI::Inv::d2lua_ov_2897, 4, "v", ""),
-    D2LUA_OV(2898, "D2Client.UI.Inv.INV_SetNpcButtonRepairAll", ::D2Client::UI::Inv::d2lua_ov_2898, 4, "vn", ""),
-    D2LUA_OV(2899, "D2Client.UI.Inv.INV_SetNpcButtonRepair", ::D2Client::UI::Inv::d2lua_ov_2899, 4, "vn", ""),
-    D2LUA_OV(2900, "D2Client.UI.Inv.INV_SetNpcButtonBuy", ::D2Client::UI::Inv::d2lua_ov_2900, 4, "vn", ""),
-    D2LUA_OV(2901, "D2Client.UI.Inv.INV_SetNpcButtonSell", ::D2Client::UI::Inv::d2lua_ov_2901, 4, "vn", ""),
-    D2LUA_OV(2902, "D2Client.UI.Inv.INV_ClearNpcButton", ::D2Client::UI::Inv::d2lua_ov_2902, 4, "vn", ""),
-    D2LUA_OV(2903, "D2Client.UI.Inv.INV_InitNpcButtonsByClass", ::D2Client::UI::Inv::d2lua_ov_2903, 4, "v", ""),
-    D2LUA_OV(2904, "D2Client.UI.Inv.PANEL_ClearInvMousePosition", ::D2Client::UI::Inv::d2lua_ov_2904, 4, "v", ""),
-    D2LUA_OV(2905, "D2Client.UI.Inv.DRAW_UI_INVENTORY_Gold", ::D2Client::UI::Inv::d2lua_ov_2905, 4, "vn", ""),
-    D2LUA_OV(2906, "D2Client.UI.Inv.DRAW_UI_Inventory_DrawShop", ::D2Client::UI::Inv::d2lua_ov_2906, 4, "v", ""),
-    D2LUA_OV(2907, "D2Client.UI.Inv.INV_DrawNpcButtonTooltip", ::D2Client::UI::Inv::d2lua_ov_2907, 4, "v", ""),
-    D2LUA_OV(2908, "D2Client.UI.Inv.Unreferenced_00488890", ::D2Client::UI::Inv::d2lua_ov_2908, 4, "n", ""),
-    D2LUA_OV(2909, "D2Client.UI.Inv.INV_HandleShopEscapeKey", ::D2Client::UI::Inv::d2lua_ov_2909, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2910, "D2Client.UI.Inv.INV_HandleShopMouseMove", ::D2Client::UI::Inv::d2lua_ov_2910, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2911, "D2Client.UI.Inv.INV_HandleShopLeftClick", ::D2Client::UI::Inv::d2lua_ov_2911, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2912, "D2Client.UI.Inv.INV_ConsumeInputEvent", ::D2Client::UI::Inv::d2lua_ov_2912, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2913, "D2Client.UI.Inv.INV_UpdateNpcButtonHighlightState", ::D2Client::UI::Inv::d2lua_ov_2913, 4, "vn", ""),
-    D2LUA_OV(2914, "D2Client.UI.Inv.INV_HandleShopEnterKey", ::D2Client::UI::Inv::d2lua_ov_2914, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2915, "D2Client.UI.Inv.INV_HandleShopRightClick", ::D2Client::UI::Inv::d2lua_ov_2915, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2916, "D2Client.UI.Inv.INV_HandleShopReturnAction", ::D2Client::UI::Inv::d2lua_ov_2916, 4, "v", ""),
-    D2LUA_OV(2917, "D2Client.UI.Inv.INV_HandleInventoryMouseMove", ::D2Client::UI::Inv::d2lua_ov_2917, 4, "np", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2918, "D2Client.UI.Inv.INV_HandleInventoryLeftClick", ::D2Client::UI::Inv::d2lua_ov_2918, 4, "np", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2919, "D2Client.UI.Inv.INV_HandleInventoryLeftDown", ::D2Client::UI::Inv::d2lua_ov_2919, 4, "np", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2920, "D2Client.UI.Inv.INV_LoadShopTabImages", ::D2Client::UI::Inv::d2lua_ov_2920, 4, "v", ""),
-    D2LUA_OV(2921, "D2Client.UI.Inv.INV_FreeShopTabImages", ::D2Client::UI::Inv::d2lua_ov_2921, 4, "v", ""),
-    D2LUA_OV(2922, "D2Client.UI.Inv.INV_InitTradeMode", ::D2Client::UI::Inv::d2lua_ov_2922, 4, "vn", ""),
-    D2LUA_OV(2923, "D2Client.UI.Inv.INV_IsMouseOverAcceptTradeBtn", ::D2Client::UI::Inv::d2lua_ov_2923, 4, "nnn", ""),
-    D2LUA_OV(2924, "D2Client.UI.Inv.INV_IsMouseOverCancelTradeBtn", ::D2Client::UI::Inv::d2lua_ov_2924, 4, "nnn", ""),
-    D2LUA_OV(2925, "D2Client.UI.Inv.INV_HandleTradeMouseMove", ::D2Client::UI::Inv::d2lua_ov_2925, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2926, "D2Client.UI.Inv.INV_HandleTradeLeftClick", ::D2Client::UI::Inv::d2lua_ov_2926, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2927, "D2Client.UI.Inv.INV_HandleTradeRightClick", ::D2Client::UI::Inv::d2lua_ov_2927, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2928, "D2Client.UI.Inv.INV_HandleTradeEscapeKey", ::D2Client::UI::Inv::d2lua_ov_2928, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2929, "D2Client.UI.Inv.INV_PlayTradeStatusSound", ::D2Client::UI::Inv::d2lua_ov_2929, 4, "vnn", ""),
-    D2LUA_OV(2930, "D2Client.UI.Inv.INV_IsShopBuySellMode", ::D2Client::UI::Inv::d2lua_ov_2930, 4, "n", ""),
-    D2LUA_OV(2931, "D2Client.UI.Inv.INV_IsRepairMode", ::D2Client::UI::Inv::d2lua_ov_2931, 4, "n", ""),
-    D2LUA_OV(2932, "D2Client.UI.Inv.INV_GetGambleFlag", ::D2Client::UI::Inv::d2lua_ov_2932, 4, "n", ""),
-    D2LUA_OV(2933, "D2Client.UI.Inv.INV_StashOpened", ::D2Client::UI::Inv::d2lua_ov_2933, 4, "v", ""),
-    D2LUA_OV(2934, "D2Client.UI.Inv.INV_StashOpenedWithGold", ::D2Client::UI::Inv::d2lua_ov_2934, 4, "vn", ""),
-    D2LUA_OV(2935, "D2Client.UI.Inv.INV_SetInventoryActive", ::D2Client::UI::Inv::d2lua_ov_2935, 4, "vn", ""),
-    D2LUA_OV(2936, "D2Client.UI.Inv.INV_IsMouseOverStashCloseBtn", ::D2Client::UI::Inv::d2lua_ov_2936, 4, "nnn", ""),
-    D2LUA_OV(2937, "D2Client.UI.Inv.INV_IsMouseOverStashGoldBtn", ::D2Client::UI::Inv::d2lua_ov_2937, 4, "nnn", ""),
-    D2LUA_OV(2938, "D2Client.UI.Inv.Unreferenced_00489a10", ::D2Client::UI::Inv::d2lua_ov_2938, 4, "v", ""),
-    D2LUA_OV(2939, "D2Client.UI.Inv.INV_HandleStashMouseMove", ::D2Client::UI::Inv::d2lua_ov_2939, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2940, "D2Client.UI.Inv.INV_HandleStashLeftClick", ::D2Client::UI::Inv::d2lua_ov_2940, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2941, "D2Client.UI.Inv.INV_PanelKeyNoOp_Unref_00489cd0", ::D2Client::UI::Inv::d2lua_ov_2941, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2942, "D2Client.UI.Inv.INV_HandleStashEscapeKey", ::D2Client::UI::Inv::d2lua_ov_2942, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2943, "D2Client.UI.Inv.INV_HandleStashRightClick", ::D2Client::UI::Inv::d2lua_ov_2943, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2944, "D2Client.UI.Inv.INV_SetStashNpcGuid", ::D2Client::UI::Inv::d2lua_ov_2944, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2945, "D2Client.UI.Inv.CloseStash2", ::D2Client::UI::Inv::d2lua_ov_2945, 4, "v", ""),
-    D2LUA_OV(2946, "D2Client.UI.Inv.INV_LoadStashImages", ::D2Client::UI::Inv::d2lua_ov_2946, 4, "v", ""),
-    D2LUA_OV(2947, "D2Client.UI.Inv.INV_FreeStashImages", ::D2Client::UI::Inv::d2lua_ov_2947, 4, "v", ""),
-    D2LUA_OV(2948, "D2Client.UI.Inv.CloseStash", ::D2Client::UI::Inv::d2lua_ov_2948, 4, "v", ""),
-    D2LUA_OV(2949, "D2Client.UI.Inv.INV_IsMouseOverTransmuteBtn", ::D2Client::UI::Inv::d2lua_ov_2949, 4, "nnn", ""),
-    D2LUA_OV(2950, "D2Client.UI.Inv.CheckSomeCoords", ::D2Client::UI::Inv::d2lua_ov_2950, 4, "nnn", ""),
-    D2LUA_OV(2951, "D2Client.UI.Inv.CloseCube", ::D2Client::UI::Inv::d2lua_ov_2951, 4, "v", ""),
-    D2LUA_OV(2952, "D2Client.UI.Inv.Transmute", ::D2Client::UI::Inv::d2lua_ov_2952, 4, "vn", ""),
-    D2LUA_OV(2953, "D2Client.UI.Inv.INV_HandleCubeMouseMove", ::D2Client::UI::Inv::d2lua_ov_2953, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2954, "D2Client.UI.Inv.INV_HandleCubeLeftClick", ::D2Client::UI::Inv::d2lua_ov_2954, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2955, "D2Client.UI.Inv.INV_HandleCubeRightClick", ::D2Client::UI::Inv::d2lua_ov_2955, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2956, "D2Client.UI.Inv.INV_HandleCubeEscapeKey", ::D2Client::UI::Inv::d2lua_ov_2956, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2957, "D2Client.UI.Inv.OpenCube", ::D2Client::UI::Inv::d2lua_ov_2957, 4, "v", ""),
-    D2LUA_OV(2958, "D2Client.UI.Inv.INV_LoadCubeImages", ::D2Client::UI::Inv::d2lua_ov_2958, 4, "v", ""),
-    D2LUA_OV(2959, "D2Client.UI.Inv.INV_FreeCubeImages", ::D2Client::UI::Inv::d2lua_ov_2959, 4, "v", ""),
-    D2LUA_OV(2960, "D2Client.UI.Inv.INV_StartCubeTransmuteAnim", ::D2Client::UI::Inv::d2lua_ov_2960, 4, "vn", ""),
-    D2LUA_OV(2961, "D2Client.UI.Inv.INV_FreeItemGfxCache", ::D2Client::UI::Inv::d2lua_ov_2961, 4, "v", ""),
-    D2LUA_OV(2962, "D2Client.UI.Inv.INV_HandleGambleMessage", ::D2Client::UI::Inv::d2lua_ov_2962, 4, "v", ""),
-    D2LUA_OV(2963, "D2Client.UI.Inv.INV_ResetOverlayFlag", ::D2Client::UI::Inv::d2lua_ov_2963, 4, "v", ""),
-    D2LUA_OV(2964, "D2Client.UI.Panel.INV_HasItemToDescribe", ::D2Client::UI::Panel::d2lua_ov_2964, 4, "n", ""),
-    D2LUA_OV(2965, "D2Client.UI.Inv.INV_ResetShopState", ::D2Client::UI::Inv::d2lua_ov_2965, 4, "v", ""),
-    D2LUA_OV(2966, "D2Client.UI.Inv.INV_SetItemDescPending", ::D2Client::UI::Inv::d2lua_ov_2966, 4, "v", ""),
-    D2LUA_OV(2967, "D2Client.UI.Inv.INV_ClearItemDescPending", ::D2Client::UI::Inv::d2lua_ov_2967, 4, "v", ""),
-    D2LUA_OV(2968, "D2Client.UI.Inv.INV_ToggleExpansionTab", ::D2Client::UI::Inv::d2lua_ov_2968, 4, "v", ""),
-    D2LUA_OV(2969, "D2Client.UI.Inv.INV_SwapWeaponSet", ::D2Client::UI::Inv::d2lua_ov_2969, 4, "v", ""),
-    D2LUA_OV(2970, "D2Client.UI.Inv.INV_IsMouseInRectLTRB", ::D2Client::UI::Inv::d2lua_ov_2970, 4, "nnnnn", ""),
-    D2LUA_OV(2971, "D2Client.UI.Inv.INV_DrawHirelingName", ::D2Client::UI::Inv::d2lua_ov_2971, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2972, "D2Client.UI.Inv.INV_DrawHirelingStatLabels", ::D2Client::UI::Inv::d2lua_ov_2972, 4, "v", ""),
-    D2LUA_OV(2973, "D2Client.UI.Inv.INV_DrawHirelingStats", ::D2Client::UI::Inv::d2lua_ov_2973, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2974, "D2Client.UI.Inv.INV_DrawHirelingEmptySlots", ::D2Client::UI::Inv::d2lua_ov_2974, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2975, "D2Client.UI.Inv.INV_CanHirelingEquipItem", ::D2Client::UI::Inv::d2lua_ov_2975, 4, "nwwp", "D2UnitStrc|D2UnitStrc|int32_t"),
-    D2LUA_OV(2976, "D2Client.UI.Inv.INV_DrawHirelingCursorHighlight", ::D2Client::UI::Inv::d2lua_ov_2976, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2977, "D2Client.UI.Inv.INV_DrawHirelingEquippedItems", ::D2Client::UI::Inv::d2lua_ov_2977, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2978, "D2Client.UI.Inv.Unreferenced_0048b640", ::D2Client::UI::Inv::d2lua_ov_2978, 4, "w", "D2UnitStrc"),
-    D2LUA_OV(2979, "D2Client.UI.Inv.INV_HandleMercInvLeftDown", ::D2Client::UI::Inv::d2lua_ov_2979, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2980, "D2Client.UI.Inv.INV_HandleMercInvLeftClick", ::D2Client::UI::Inv::d2lua_ov_2980, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2981, "D2Client.UI.Inv.INV_HandleMercInvMouseMove", ::D2Client::UI::Inv::d2lua_ov_2981, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2982, "D2Client.UI.Inv.CloseScrollOfWhatever", ::D2Client::UI::Inv::d2lua_ov_2982, 4, "vpn", "uint16_t"),
-    D2LUA_OV(2983, "D2Client.UI.Inv.INV_DrawRecipeScroll", ::D2Client::UI::Inv::d2lua_ov_2983, 4, "v", ""),
-    D2LUA_OV(2984, "D2Client.UI.Inv.INV_HandleRecipeScrollClick", ::D2Client::UI::Inv::d2lua_ov_2984, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2985, "D2Client.UI.Inv.INV_PanelKeyNoOp", ::D2Client::UI::Inv::d2lua_ov_2985, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(2986, "D2Client.UI.Inv.INV_ExtractTextBetweenBrackets", ::D2Client::UI::Inv::d2lua_ov_2986, 4, "vpp", "uint16_t|short"),
-    D2LUA_OV_REFUSED(2987, "D2Client.UI.Inv.wsprintf", nullptr, 4, "vpp", 1),
-    D2LUA_OV(2988, "D2Client.UI.Inv.GetItemName", ::D2Client::UI::Inv::d2lua_ov_2988, 4, "vwpn", "D2UnitStrc|uint16_t"),
-    D2LUA_OV(2989, "D2Client.UI.Inv.INV_FormatItemTooltipWithCost", ::D2Client::UI::Inv::d2lua_ov_2989, 4, "vpp", "uint16_t|uint16_t"),
-    D2LUA_OV(2990, "D2Client.UI.Inv.INV_ShowBookTooltip", ::D2Client::UI::Inv::d2lua_ov_2990, 4, "v", ""),
-    D2LUA_OV(2991, "D2Client.UI.Inv.ITEM_BuildSetItemTooltip", ::D2Client::UI::Inv::d2lua_ov_2991, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(2992, "D2Client.UI.Inv.INV_ShowTransmogrifyTooltip", ::D2Client::UI::Inv::d2lua_ov_2992, 4, "v", ""),
-    D2LUA_OV(2993, "D2Client.UI.Inv.LoadItemDesc", ::D2Client::UI::Inv::d2lua_ov_2993, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(2994, "D2Client.UI.Inv.DRAW_UI_Inventory", ::D2Client::UI::Inv::d2lua_ov_2994, 4, "v", ""),
-    D2LUA_OV(2995, "D2Client.UI.Inv.ClickItemLeft", ::D2Client::UI::Inv::d2lua_ov_2995, 4, "nwpnnnpn", "D2UnitStrc|D2InventoryStrc|D2InventoryLayout"),
-    D2LUA_OV(2996, "D2Client.UI.Inv.EQUIP_ItemRight", ::D2Client::UI::Inv::d2lua_ov_2996, 4, "nwpn", "D2UnitStrc|D2InventoryStrc"),
-    D2LUA_OV(2997, "D2Client.UI.Inv.EQUIP_ItemLeft", ::D2Client::UI::Inv::d2lua_ov_2997, 4, "nwpn", "D2UnitStrc|D2InventoryStrc"),
-    D2LUA_OV(2998, "D2Client.UI.Inv.EQUIP_ItemDefault", ::D2Client::UI::Inv::d2lua_ov_2998, 4, "nwpn", "D2UnitStrc|D2InventoryStrc"),
-    D2LUA_OV(2999, "D2Client.UI.Inv.ClickItemHandler", ::D2Client::UI::Inv::d2lua_ov_2999, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3000, "D2Client.UI.Inv.INPUT_InventoryRightClick", ::D2Client::UI::Inv::d2lua_ov_3000, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3001, "D2Client.UI.Inv.SelectDefaultTabForNPC", ::D2Client::UI::Inv::d2lua_ov_3001, 4, "v", ""),
-    D2LUA_OV(3002, "D2Client.UI.Inv.INV_HandleRightClick", ::D2Client::UI::Inv::d2lua_ov_3002, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3003, "D2Client.UI.Inv.INPUT_InventoryLeftClick", ::D2Client::UI::Inv::d2lua_ov_3003, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3004, "D2Client.UI.Inv.INPUT_InventoryMouseMove", ::D2Client::UI::Inv::d2lua_ov_3004, 4, "np", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3005, "D2Client.UI.Inv.INPUT_TradeScreenLeftClick", ::D2Client::UI::Inv::d2lua_ov_3005, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3006, "D2Client.UI.Inv.INPUT_StashLeftClick", ::D2Client::UI::Inv::d2lua_ov_3006, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3007, "D2Client.UI.Inv.INPUT_WeaponSwap", ::D2Client::UI::Inv::d2lua_ov_3007, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3008, "D2Client.UI.Inv.INPUT_CubeLeftClick", ::D2Client::UI::Inv::d2lua_ov_3008, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3009, "D2Client.UI.Inv.DrawMercInventory", ::D2Client::UI::Inv::d2lua_ov_3009, 4, "v", ""),
-    D2LUA_OV(3010, "D2Client.UI.Inv.StaticInit_gpInvRecipeScrollImage", ::D2Client::UI::Inv::d2lua_ov_3010, 4, "v", ""),
+    D2LUA_OV(2823, "D2Client.UI.Inv.InitializeiInventoryPages", ::D2Client::UI::Inv::d2lua_ov_2823, 4, "v", ""),
+    D2LUA_OV(2824, "D2Client.UI.Inv.InitializeColors", ::D2Client::UI::Inv::d2lua_ov_2824, 4, "v", ""),
+    D2LUA_OV(2825, "D2Client.UI.Inv.DrawItemSolidBackground", ::D2Client::UI::Inv::d2lua_ov_2825, 4, "vpnnnnn", "D2GridScreenCoordinates"),
+    D2LUA_OV(2826, "D2Client.UI.Inv.INV_DrawBodySlotHighlight", ::D2Client::UI::Inv::d2lua_ov_2826, 4, "vpn", "D2InventoryEntryStrc"),
+    D2LUA_OV(2827, "D2Client.UI.Inv.IsInInventoryScreenRange", ::D2Client::UI::Inv::d2lua_ov_2827, 4, "nnn", ""),
+    D2LUA_OV(2828, "D2Client.UI.Inv.IsInTradepage1ScreenRange", ::D2Client::UI::Inv::d2lua_ov_2828, 4, "nnn", ""),
+    D2LUA_OV(2829, "D2Client.UI.Inv.IsInTradePage2ScreenRange", ::D2Client::UI::Inv::d2lua_ov_2829, 4, "nnn", ""),
+    D2LUA_OV(2830, "D2Client.UI.Inv.IsInBankPageScreenRange", ::D2Client::UI::Inv::d2lua_ov_2830, 4, "nnn", ""),
+    D2LUA_OV(2831, "D2Client.UI.Inv.IsInBankPageScreenRangeOpenTop", ::D2Client::UI::Inv::d2lua_ov_2831, 4, "nnn", ""),
+    D2LUA_OV(2832, "D2Client.UI.Inv.IsInTransmogrifyScreenRange", ::D2Client::UI::Inv::d2lua_ov_2832, 4, "nnn", ""),
+    D2LUA_OV_REFUSED(2833, "D2Client.UI.Inv.IsInTransmogrifyBoxScreenRange", D2LuaOv::EntryOfBytes(&::D2Client::UI::Inv::d2lua_ov_2833, sizeof(::D2Client::UI::Inv::d2lua_ov_2833), std::is_member_function_pointer<decltype(::D2Client::UI::Inv::d2lua_ov_2833)>::value), 4, "nnn", 3),
+    D2LUA_OV(2834, "D2Client.UI.Inv.INV_DrawGridPlacementHighlight", ::D2Client::UI::Inv::d2lua_ov_2834, 4, "vpwnnp", "D2InventoryStrc|D2UnitStrc|D2GridScreenCoordinates"),
+    D2LUA_OV(2835, "D2Client.UI.Inv.INV_IsPlayerInventoryMode", ::D2Client::UI::Inv::d2lua_ov_2835, 4, "n", ""),
+    D2LUA_OV(2836, "D2Client.UI.Inv.INV_DrawSocketedItems", ::D2Client::UI::Inv::d2lua_ov_2836, 4, "vwpnn", "D2UnitStrc|D2GridScreenCoordinates"),
+    D2LUA_OV(2837, "D2Client.UI.Inv.INV_IsQuestItemConsumable", ::D2Client::UI::Inv::d2lua_ov_2837, 4, "np", "D2ItemsTxt"),
+    D2LUA_OV(2838, "D2Client.UI.Inv.DRAW_UI_InventoryContent", ::D2Client::UI::Inv::d2lua_ov_2838, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2839, "D2Client.UI.Inv.ITEM_CanTheseBeSocketed", ::D2Client::UI::Inv::d2lua_ov_2839, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2840, "D2Client.UI.Inv.INV_DrawBodySlotCursorHighlight", ::D2Client::UI::Inv::d2lua_ov_2840, 4, "vp", "D2InventoryStrc"),
+    D2LUA_OV(2841, "D2Client.UI.Inv.InitInventory", ::D2Client::UI::Inv::d2lua_ov_2841, 4, "v", ""),
+    D2LUA_OV(2842, "D2Client.UI.Inv.INV_GetInventoryPageName", ::D2Client::UI::Inv::d2lua_ov_2842, 4, "pn", "uint16_t"),
+    D2LUA_OV(2843, "D2Client.UI.Inv.INV_FormatEtherealSocketedText", ::D2Client::UI::Inv::d2lua_ov_2843, 4, "vwp", "D2UnitStrc|uint16_t"),
+    D2LUA_OV(2844, "D2Client.UI.Inv.INV_FormatPlayerNameOnItem", ::D2Client::UI::Inv::d2lua_ov_2844, 4, "nwp", "D2UnitStrc|uint16_t"),
+    D2LUA_OV(2845, "D2Client.UI.Inv.INV_FormatPlayerNameWithBase", ::D2Client::UI::Inv::d2lua_ov_2845, 4, "nwpp", "D2UnitStrc|uint16_t|uint16_t"),
+    D2LUA_OV(2846, "D2Client.UI.Inv.INV_FormatQuantityText", ::D2Client::UI::Inv::d2lua_ov_2846, 4, "vppw", "D2ItemsTxt|uint16_t|D2UnitStrc"),
+    D2LUA_OV(2847, "D2Client.UI.Inv.INV_FormatDurabilityText", ::D2Client::UI::Inv::d2lua_ov_2847, 4, "vpw", "uint16_t|D2UnitStrc"),
+    D2LUA_OV(2848, "D2Client.UI.Inv.INV_FormatStackCountText", ::D2Client::UI::Inv::d2lua_ov_2848, 4, "vnp", "uint16_t"),
+    D2LUA_OV(2849, "D2Client.UI.Inv.INV_FormatReqStrText", ::D2Client::UI::Inv::d2lua_ov_2849, 4, "vpnp", "D2ItemsTxt|uint16_t"),
+    D2LUA_OV(2850, "D2Client.UI.Inv.INV_FormatReqDexText", ::D2Client::UI::Inv::d2lua_ov_2850, 4, "vpnp", "D2ItemsTxt|uint16_t"),
+    D2LUA_OV(2851, "D2Client.UI.Inv.INV_CalcWeaponDamageRange", ::D2Client::UI::Inv::d2lua_ov_2851, 4, "vwnnpppw", "D2UnitStrc|int|int|int|D2UnitStrc"),
+    D2LUA_OV(2852, "D2Client.UI.Inv.szPrintfBuffer", ::D2Client::UI::Inv::d2lua_ov_2852, 4, "vwp", "D2UnitStrc|uint16_t"),
+    D2LUA_OV(2853, "D2Client.UI.Inv.INV_FormatBlockChanceText", ::D2Client::UI::Inv::d2lua_ov_2853, 4, "vppw", "uint16_t|D2ItemsTxt|D2UnitStrc"),
+    D2LUA_OV(2854, "D2Client.UI.Inv.INV_FormatDefenseRangeText", ::D2Client::UI::Inv::d2lua_ov_2854, 4, "vwpp", "D2UnitStrc|D2ItemsTxt|uint16_t"),
+    D2LUA_OV(2855, "D2Client.UI.Inv.INV_FormatArmorClassText", ::D2Client::UI::Inv::d2lua_ov_2855, 4, "vwwp", "D2UnitStrc|D2UnitStrc|uint16_t"),
+    D2LUA_OV(2856, "D2Client.UI.Inv.AppendQuanity", ::D2Client::UI::Inv::d2lua_ov_2856, 4, "vpw", "uint16_t|D2UnitStrc"),
+    D2LUA_OV(2857, "D2Client.UI.Inv.INV_FormatAttackSpeedText", ::D2Client::UI::Inv::d2lua_ov_2857, 4, "vpw", "uint16_t|D2UnitStrc"),
+    D2LUA_OV(2858, "D2Client.UI.Inv.INV_FormatItemSpellDescText", ::D2Client::UI::Inv::d2lua_ov_2858, 4, "vwpp", "D2UnitStrc|D2ItemsTxt|uint16_t"),
+    D2LUA_OV(2859, "D2Client.UI.Inv.INV_FormatSocketFillerDesc", ::D2Client::UI::Inv::d2lua_ov_2859, 4, "vp", "uint16_t"),
+    D2LUA_OV(2860, "D2Client.UI.Inv.INV_FormatCharmDesc", ::D2Client::UI::Inv::d2lua_ov_2860, 4, "vp", "uint16_t"),
+    D2LUA_OV(2861, "D2Client.UI.Inv.INV_FormatRunewordName", ::D2Client::UI::Inv::d2lua_ov_2861, 4, "vpw", "uint16_t|D2UnitStrc"),
+    D2LUA_OV(2862, "D2Client.UI.Inv.GetSetItem", ::D2Client::UI::Inv::d2lua_ov_2862, 4, "wnp", "D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(2863, "D2Client.UI.Inv.INV_IsMouseInRect", ::D2Client::UI::Inv::d2lua_ov_2863, 4, "nnnnn", ""),
+    D2LUA_OV(2864, "D2Client.UI.Inv.INV_IsMouseOverWeaponSwapSlot", ::D2Client::UI::Inv::d2lua_ov_2864, 4, "nnn", ""),
+    D2LUA_OV(2865, "D2Client.UI.Inv.INV_LoadBodySlotImages", ::D2Client::UI::Inv::d2lua_ov_2865, 4, "v", ""),
+    D2LUA_OV(2866, "D2Client.UI.Inv.INV_FreeBodySlotImages", ::D2Client::UI::Inv::d2lua_ov_2866, 4, "v", ""),
+    D2LUA_OV(2867, "D2Client.UI.Inv.Unreferenced_00486ad0", ::D2Client::UI::Inv::d2lua_ov_2867, 4, "n", ""),
+    D2LUA_OV(2868, "D2Client.UI.Inv.INV_GetGoldButtonX", ::D2Client::UI::Inv::d2lua_ov_2868, 4, "n", ""),
+    D2LUA_OV(2869, "D2Client.UI.Inv.INV_GetGoldButtonY", ::D2Client::UI::Inv::d2lua_ov_2869, 4, "n", ""),
+    D2LUA_OV(2870, "D2Client.UI.Inv.INV_IsInteractiveMode", ::D2Client::UI::Inv::d2lua_ov_2870, 4, "n", ""),
+    D2LUA_OV(2871, "D2Client.UI.Inv.INV_IsInteractiveModeEx", ::D2Client::UI::Inv::d2lua_ov_2871, 4, "n", ""),
+    D2LUA_OV(2872, "D2Client.UI.Inv.INV_CalcGridCellFromMouse", ::D2Client::UI::Inv::d2lua_ov_2872, 4, "vwnnppp", "D2UnitStrc|int32_t|int32_t|D2InventoryLayout"),
+    D2LUA_OV(2873, "D2Client.UI.Inv.INV_CheckActionThrottle", ::D2Client::UI::Inv::d2lua_ov_2873, 4, "n", ""),
+    D2LUA_OV(2874, "D2Client.UI.Inv.Unreferenced_00486d70", ::D2Client::UI::Inv::d2lua_ov_2874, 4, "n", ""),
+    D2LUA_OV(2875, "D2Client.UI.ui.INV_IsCurrentInventoryPage1Or2", ::D2Client::UI::ui::d2lua_ov_2875, 4, "n", ""),
+    D2LUA_OV(2876, "D2Client.UI.Inv.INV_IsMouseOverGoldButton", ::D2Client::UI::Inv::d2lua_ov_2876, 4, "nnn", ""),
+    D2LUA_OV(2877, "D2Client.UI.Inv.INV_IsMouseOverCloseButton", ::D2Client::UI::Inv::d2lua_ov_2877, 4, "nnn", ""),
+    D2LUA_OV(2878, "D2Client.UI.Inv.INV_HandleHighResDropClick", ::D2Client::UI::Inv::d2lua_ov_2878, 4, "vnpn", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2879, "D2Client.UI.Inv.INV_HandleInventoryRightClick", ::D2Client::UI::Inv::d2lua_ov_2879, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2880, "D2Client.UI.Inv.INV_UpdateItemUnderCursor", ::D2Client::UI::Inv::d2lua_ov_2880, 4, "vwpwnnnp", "D2UnitStrc|D2InventoryStrc|D2UnitStrc|D2GridScreenCoordinates"),
+    D2LUA_OV(2881, "D2Client.UI.Inv.INV_UpdateBodySlotUnderCursor", ::D2Client::UI::Inv::d2lua_ov_2881, 4, "vnwp", "D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(2882, "D2Client.UI.Inv.INV_HandleMouseMove", ::D2Client::UI::Inv::d2lua_ov_2882, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2883, "D2Client.UI.Inv.ClickItemRight", ::D2Client::UI::Inv::d2lua_ov_2883, 4, "nnnnwp", "D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(2884, "D2Client.UI.Inv.INV_ResetHoverAndContextState", ::D2Client::UI::Inv::d2lua_ov_2884, 4, "v", ""),
+    D2LUA_OV(2885, "D2Client.UI.Inv.INV_ClearItemDescription", ::D2Client::UI::Inv::d2lua_ov_2885, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2886, "D2Client.UI.Inv.INV_SetShopPageFromNpc", ::D2Client::UI::Inv::d2lua_ov_2886, 4, "vn", ""),
+    D2LUA_OV(2887, "D2Client.UI.Inv.INV_ResetInventoryState", ::D2Client::UI::Inv::d2lua_ov_2887, 4, "v", ""),
+    D2LUA_OV(2888, "D2Client.UI.Inv.INV_SetRefreshFlag", ::D2Client::UI::Inv::d2lua_ov_2888, 4, "v", ""),
+    D2LUA_OV(2889, "D2Client.UI.Inv.INV_SetMercInventoryMode", ::D2Client::UI::Inv::d2lua_ov_2889, 4, "v", ""),
+    D2LUA_OV(2890, "D2Client.UI.Inv.INV_HandleShopAction", ::D2Client::UI::Inv::d2lua_ov_2890, 4, "vnwwnnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(2891, "D2Client.UI.Inv.INV_EnterShopMode", ::D2Client::UI::Inv::d2lua_ov_2891, 4, "n", ""),
+    D2LUA_OV(2892, "D2Client.UI.Inv.INV_CanReturnToShop", ::D2Client::UI::Inv::d2lua_ov_2892, 4, "n", ""),
+    D2LUA_OV(2893, "D2Client.UI.Inv.INV_ReturnToShopFromRepair", ::D2Client::UI::Inv::d2lua_ov_2893, 4, "v", ""),
+    D2LUA_OV(2894, "D2Client.UI.Inv.INV_SetRepairMode", ::D2Client::UI::Inv::d2lua_ov_2894, 4, "v", ""),
+    D2LUA_OV(2895, "D2Client.UI.Inv.INV_TrySetRepairMode", ::D2Client::UI::Inv::d2lua_ov_2895, 4, "n", ""),
+    D2LUA_OV(2896, "D2Client.UI.Inv.INV_SelectDefaultNpcButton", ::D2Client::UI::Inv::d2lua_ov_2896, 4, "v", ""),
+    D2LUA_OV(2897, "D2Client.UI.Inv.INV_SetIdentifyMode", ::D2Client::UI::Inv::d2lua_ov_2897, 4, "v", ""),
+    D2LUA_OV(2898, "D2Client.UI.Inv.INV_ExitIdentifyMode", ::D2Client::UI::Inv::d2lua_ov_2898, 4, "v", ""),
+    D2LUA_OV(2899, "D2Client.UI.Inv.INV_SetNpcButtonRepairAll", ::D2Client::UI::Inv::d2lua_ov_2899, 4, "vn", ""),
+    D2LUA_OV(2900, "D2Client.UI.Inv.INV_SetNpcButtonRepair", ::D2Client::UI::Inv::d2lua_ov_2900, 4, "vn", ""),
+    D2LUA_OV(2901, "D2Client.UI.Inv.INV_SetNpcButtonBuy", ::D2Client::UI::Inv::d2lua_ov_2901, 4, "vn", ""),
+    D2LUA_OV(2902, "D2Client.UI.Inv.INV_SetNpcButtonSell", ::D2Client::UI::Inv::d2lua_ov_2902, 4, "vn", ""),
+    D2LUA_OV(2903, "D2Client.UI.Inv.INV_ClearNpcButton", ::D2Client::UI::Inv::d2lua_ov_2903, 4, "vn", ""),
+    D2LUA_OV(2904, "D2Client.UI.Inv.INV_InitNpcButtonsByClass", ::D2Client::UI::Inv::d2lua_ov_2904, 4, "v", ""),
+    D2LUA_OV(2905, "D2Client.UI.Inv.PANEL_ClearInvMousePosition", ::D2Client::UI::Inv::d2lua_ov_2905, 4, "v", ""),
+    D2LUA_OV(2906, "D2Client.UI.Inv.DRAW_UI_INVENTORY_Gold", ::D2Client::UI::Inv::d2lua_ov_2906, 4, "vn", ""),
+    D2LUA_OV(2907, "D2Client.UI.Inv.DRAW_UI_Inventory_DrawShop", ::D2Client::UI::Inv::d2lua_ov_2907, 4, "v", ""),
+    D2LUA_OV(2908, "D2Client.UI.Inv.INV_DrawNpcButtonTooltip", ::D2Client::UI::Inv::d2lua_ov_2908, 4, "v", ""),
+    D2LUA_OV(2909, "D2Client.UI.Inv.Unreferenced_00488890", ::D2Client::UI::Inv::d2lua_ov_2909, 4, "n", ""),
+    D2LUA_OV(2910, "D2Client.UI.Inv.INV_HandleShopEscapeKey", ::D2Client::UI::Inv::d2lua_ov_2910, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2911, "D2Client.UI.Inv.INV_HandleShopMouseMove", ::D2Client::UI::Inv::d2lua_ov_2911, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2912, "D2Client.UI.Inv.INV_HandleShopLeftClick", ::D2Client::UI::Inv::d2lua_ov_2912, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2913, "D2Client.UI.Inv.INV_ConsumeInputEvent", ::D2Client::UI::Inv::d2lua_ov_2913, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2914, "D2Client.UI.Inv.INV_UpdateNpcButtonHighlightState", ::D2Client::UI::Inv::d2lua_ov_2914, 4, "vn", ""),
+    D2LUA_OV(2915, "D2Client.UI.Inv.INV_HandleShopEnterKey", ::D2Client::UI::Inv::d2lua_ov_2915, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2916, "D2Client.UI.Inv.INV_HandleShopRightClick", ::D2Client::UI::Inv::d2lua_ov_2916, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2917, "D2Client.UI.Inv.INV_HandleShopReturnAction", ::D2Client::UI::Inv::d2lua_ov_2917, 4, "v", ""),
+    D2LUA_OV(2918, "D2Client.UI.Inv.INV_HandleInventoryMouseMove", ::D2Client::UI::Inv::d2lua_ov_2918, 4, "np", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2919, "D2Client.UI.Inv.INV_HandleInventoryLeftClick", ::D2Client::UI::Inv::d2lua_ov_2919, 4, "np", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2920, "D2Client.UI.Inv.INV_HandleInventoryLeftDown", ::D2Client::UI::Inv::d2lua_ov_2920, 4, "np", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2921, "D2Client.UI.Inv.INV_LoadShopTabImages", ::D2Client::UI::Inv::d2lua_ov_2921, 4, "v", ""),
+    D2LUA_OV(2922, "D2Client.UI.Inv.INV_FreeShopTabImages", ::D2Client::UI::Inv::d2lua_ov_2922, 4, "v", ""),
+    D2LUA_OV(2923, "D2Client.UI.Inv.INV_InitTradeMode", ::D2Client::UI::Inv::d2lua_ov_2923, 4, "vn", ""),
+    D2LUA_OV(2924, "D2Client.UI.Inv.INV_IsMouseOverAcceptTradeBtn", ::D2Client::UI::Inv::d2lua_ov_2924, 4, "nnn", ""),
+    D2LUA_OV(2925, "D2Client.UI.Inv.INV_IsMouseOverCancelTradeBtn", ::D2Client::UI::Inv::d2lua_ov_2925, 4, "nnn", ""),
+    D2LUA_OV(2926, "D2Client.UI.Inv.INV_HandleTradeMouseMove", ::D2Client::UI::Inv::d2lua_ov_2926, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2927, "D2Client.UI.Inv.INV_HandleTradeLeftClick", ::D2Client::UI::Inv::d2lua_ov_2927, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2928, "D2Client.UI.Inv.INV_HandleTradeRightClick", ::D2Client::UI::Inv::d2lua_ov_2928, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2929, "D2Client.UI.Inv.INV_HandleTradeEscapeKey", ::D2Client::UI::Inv::d2lua_ov_2929, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2930, "D2Client.UI.Inv.INV_PlayTradeStatusSound", ::D2Client::UI::Inv::d2lua_ov_2930, 4, "vnn", ""),
+    D2LUA_OV(2931, "D2Client.UI.Inv.INV_IsShopBuySellMode", ::D2Client::UI::Inv::d2lua_ov_2931, 4, "n", ""),
+    D2LUA_OV(2932, "D2Client.UI.Inv.INV_IsRepairMode", ::D2Client::UI::Inv::d2lua_ov_2932, 4, "n", ""),
+    D2LUA_OV(2933, "D2Client.UI.Inv.INV_GetGambleFlag", ::D2Client::UI::Inv::d2lua_ov_2933, 4, "n", ""),
+    D2LUA_OV(2934, "D2Client.UI.Inv.INV_StashOpened", ::D2Client::UI::Inv::d2lua_ov_2934, 4, "v", ""),
+    D2LUA_OV(2935, "D2Client.UI.Inv.INV_StashOpenedWithGold", ::D2Client::UI::Inv::d2lua_ov_2935, 4, "vn", ""),
+    D2LUA_OV(2936, "D2Client.UI.Inv.INV_SetInventoryActive", ::D2Client::UI::Inv::d2lua_ov_2936, 4, "vn", ""),
+    D2LUA_OV(2937, "D2Client.UI.Inv.INV_IsMouseOverStashCloseBtn", ::D2Client::UI::Inv::d2lua_ov_2937, 4, "nnn", ""),
+    D2LUA_OV(2938, "D2Client.UI.Inv.INV_IsMouseOverStashGoldBtn", ::D2Client::UI::Inv::d2lua_ov_2938, 4, "nnn", ""),
+    D2LUA_OV(2939, "D2Client.UI.Inv.Unreferenced_00489a10", ::D2Client::UI::Inv::d2lua_ov_2939, 4, "v", ""),
+    D2LUA_OV(2940, "D2Client.UI.Inv.INV_HandleStashMouseMove", ::D2Client::UI::Inv::d2lua_ov_2940, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2941, "D2Client.UI.Inv.INV_HandleStashLeftClick", ::D2Client::UI::Inv::d2lua_ov_2941, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2942, "D2Client.UI.Inv.INV_PanelKeyNoOp_Unref_00489cd0", ::D2Client::UI::Inv::d2lua_ov_2942, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2943, "D2Client.UI.Inv.INV_HandleStashEscapeKey", ::D2Client::UI::Inv::d2lua_ov_2943, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2944, "D2Client.UI.Inv.INV_HandleStashRightClick", ::D2Client::UI::Inv::d2lua_ov_2944, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2945, "D2Client.UI.Inv.INV_SetStashNpcGuid", ::D2Client::UI::Inv::d2lua_ov_2945, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2946, "D2Client.UI.Inv.CloseStash2", ::D2Client::UI::Inv::d2lua_ov_2946, 4, "v", ""),
+    D2LUA_OV(2947, "D2Client.UI.Inv.INV_LoadStashImages", ::D2Client::UI::Inv::d2lua_ov_2947, 4, "v", ""),
+    D2LUA_OV(2948, "D2Client.UI.Inv.INV_FreeStashImages", ::D2Client::UI::Inv::d2lua_ov_2948, 4, "v", ""),
+    D2LUA_OV(2949, "D2Client.UI.Inv.CloseStash", ::D2Client::UI::Inv::d2lua_ov_2949, 4, "v", ""),
+    D2LUA_OV(2950, "D2Client.UI.Inv.INV_IsMouseOverTransmuteBtn", ::D2Client::UI::Inv::d2lua_ov_2950, 4, "nnn", ""),
+    D2LUA_OV(2951, "D2Client.UI.Inv.CheckSomeCoords", ::D2Client::UI::Inv::d2lua_ov_2951, 4, "nnn", ""),
+    D2LUA_OV(2952, "D2Client.UI.Inv.CloseCube", ::D2Client::UI::Inv::d2lua_ov_2952, 4, "v", ""),
+    D2LUA_OV(2953, "D2Client.UI.Inv.Transmute", ::D2Client::UI::Inv::d2lua_ov_2953, 4, "vn", ""),
+    D2LUA_OV(2954, "D2Client.UI.Inv.INV_HandleCubeMouseMove", ::D2Client::UI::Inv::d2lua_ov_2954, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2955, "D2Client.UI.Inv.INV_HandleCubeLeftClick", ::D2Client::UI::Inv::d2lua_ov_2955, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2956, "D2Client.UI.Inv.INV_HandleCubeRightClick", ::D2Client::UI::Inv::d2lua_ov_2956, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2957, "D2Client.UI.Inv.INV_HandleCubeEscapeKey", ::D2Client::UI::Inv::d2lua_ov_2957, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2958, "D2Client.UI.Inv.OpenCube", ::D2Client::UI::Inv::d2lua_ov_2958, 4, "v", ""),
+    D2LUA_OV(2959, "D2Client.UI.Inv.INV_LoadCubeImages", ::D2Client::UI::Inv::d2lua_ov_2959, 4, "v", ""),
+    D2LUA_OV(2960, "D2Client.UI.Inv.INV_FreeCubeImages", ::D2Client::UI::Inv::d2lua_ov_2960, 4, "v", ""),
+    D2LUA_OV(2961, "D2Client.UI.Inv.INV_StartCubeTransmuteAnim", ::D2Client::UI::Inv::d2lua_ov_2961, 4, "vn", ""),
+    D2LUA_OV(2962, "D2Client.UI.Inv.INV_FreeItemGfxCache", ::D2Client::UI::Inv::d2lua_ov_2962, 4, "v", ""),
+    D2LUA_OV(2963, "D2Client.UI.Inv.INV_HandleGambleMessage", ::D2Client::UI::Inv::d2lua_ov_2963, 4, "v", ""),
+    D2LUA_OV(2964, "D2Client.UI.Inv.INV_ResetOverlayFlag", ::D2Client::UI::Inv::d2lua_ov_2964, 4, "v", ""),
+    D2LUA_OV(2965, "D2Client.UI.Panel.INV_HasItemToDescribe", ::D2Client::UI::Panel::d2lua_ov_2965, 4, "n", ""),
+    D2LUA_OV(2966, "D2Client.UI.Inv.INV_ResetShopState", ::D2Client::UI::Inv::d2lua_ov_2966, 4, "v", ""),
+    D2LUA_OV(2967, "D2Client.UI.Inv.INV_SetItemDescPending", ::D2Client::UI::Inv::d2lua_ov_2967, 4, "v", ""),
+    D2LUA_OV(2968, "D2Client.UI.Inv.INV_ClearItemDescPending", ::D2Client::UI::Inv::d2lua_ov_2968, 4, "v", ""),
+    D2LUA_OV(2969, "D2Client.UI.Inv.INV_ToggleExpansionTab", ::D2Client::UI::Inv::d2lua_ov_2969, 4, "v", ""),
+    D2LUA_OV(2970, "D2Client.UI.Inv.INV_SwapWeaponSet", ::D2Client::UI::Inv::d2lua_ov_2970, 4, "v", ""),
+    D2LUA_OV(2971, "D2Client.UI.Inv.INV_IsMouseInRectLTRB", ::D2Client::UI::Inv::d2lua_ov_2971, 4, "nnnnn", ""),
+    D2LUA_OV(2972, "D2Client.UI.Inv.INV_DrawHirelingName", ::D2Client::UI::Inv::d2lua_ov_2972, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2973, "D2Client.UI.Inv.INV_DrawHirelingStatLabels", ::D2Client::UI::Inv::d2lua_ov_2973, 4, "v", ""),
+    D2LUA_OV(2974, "D2Client.UI.Inv.INV_DrawHirelingStats", ::D2Client::UI::Inv::d2lua_ov_2974, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2975, "D2Client.UI.Inv.INV_DrawHirelingEmptySlots", ::D2Client::UI::Inv::d2lua_ov_2975, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2976, "D2Client.UI.Inv.INV_CanHirelingEquipItem", ::D2Client::UI::Inv::d2lua_ov_2976, 4, "nwwp", "D2UnitStrc|D2UnitStrc|int32_t"),
+    D2LUA_OV(2977, "D2Client.UI.Inv.INV_DrawHirelingCursorHighlight", ::D2Client::UI::Inv::d2lua_ov_2977, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2978, "D2Client.UI.Inv.INV_DrawHirelingEquippedItems", ::D2Client::UI::Inv::d2lua_ov_2978, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2979, "D2Client.UI.Inv.Unreferenced_0048b640", ::D2Client::UI::Inv::d2lua_ov_2979, 4, "w", "D2UnitStrc"),
+    D2LUA_OV(2980, "D2Client.UI.Inv.INV_HandleMercInvLeftDown", ::D2Client::UI::Inv::d2lua_ov_2980, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2981, "D2Client.UI.Inv.INV_HandleMercInvLeftClick", ::D2Client::UI::Inv::d2lua_ov_2981, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2982, "D2Client.UI.Inv.INV_HandleMercInvMouseMove", ::D2Client::UI::Inv::d2lua_ov_2982, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2983, "D2Client.UI.Inv.CloseScrollOfWhatever", ::D2Client::UI::Inv::d2lua_ov_2983, 4, "vpn", "uint16_t"),
+    D2LUA_OV(2984, "D2Client.UI.Inv.INV_DrawRecipeScroll", ::D2Client::UI::Inv::d2lua_ov_2984, 4, "v", ""),
+    D2LUA_OV(2985, "D2Client.UI.Inv.INV_HandleRecipeScrollClick", ::D2Client::UI::Inv::d2lua_ov_2985, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2986, "D2Client.UI.Inv.INV_PanelKeyNoOp", ::D2Client::UI::Inv::d2lua_ov_2986, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2987, "D2Client.UI.Inv.INV_ExtractTextBetweenBrackets", ::D2Client::UI::Inv::d2lua_ov_2987, 4, "vpp", "uint16_t|short"),
+    D2LUA_OV_REFUSED(2988, "D2Client.UI.Inv.wsprintf", nullptr, 4, "vpp", 1),
+    D2LUA_OV(2989, "D2Client.UI.Inv.GetItemName", ::D2Client::UI::Inv::d2lua_ov_2989, 4, "vwpn", "D2UnitStrc|uint16_t"),
+    D2LUA_OV(2990, "D2Client.UI.Inv.INV_FormatItemTooltipWithCost", ::D2Client::UI::Inv::d2lua_ov_2990, 4, "vpp", "uint16_t|uint16_t"),
+    D2LUA_OV(2991, "D2Client.UI.Inv.INV_ShowBookTooltip", ::D2Client::UI::Inv::d2lua_ov_2991, 4, "v", ""),
+    D2LUA_OV(2992, "D2Client.UI.Inv.ITEM_BuildSetItemTooltip", ::D2Client::UI::Inv::d2lua_ov_2992, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(2993, "D2Client.UI.Inv.INV_ShowTransmogrifyTooltip", ::D2Client::UI::Inv::d2lua_ov_2993, 4, "v", ""),
+    D2LUA_OV(2994, "D2Client.UI.Inv.LoadItemDesc", ::D2Client::UI::Inv::d2lua_ov_2994, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(2995, "D2Client.UI.Inv.DRAW_UI_Inventory", ::D2Client::UI::Inv::d2lua_ov_2995, 4, "v", ""),
+    D2LUA_OV(2996, "D2Client.UI.Inv.ClickItemLeft", ::D2Client::UI::Inv::d2lua_ov_2996, 4, "nwpnnnpn", "D2UnitStrc|D2InventoryStrc|D2InventoryLayout"),
+    D2LUA_OV(2997, "D2Client.UI.Inv.EQUIP_ItemRight", ::D2Client::UI::Inv::d2lua_ov_2997, 4, "nwpn", "D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(2998, "D2Client.UI.Inv.EQUIP_ItemLeft", ::D2Client::UI::Inv::d2lua_ov_2998, 4, "nwpn", "D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(2999, "D2Client.UI.Inv.EQUIP_ItemDefault", ::D2Client::UI::Inv::d2lua_ov_2999, 4, "nwpn", "D2UnitStrc|D2InventoryStrc"),
+    D2LUA_OV(3000, "D2Client.UI.Inv.ClickItemHandler", ::D2Client::UI::Inv::d2lua_ov_3000, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3001, "D2Client.UI.Inv.INPUT_InventoryRightClick", ::D2Client::UI::Inv::d2lua_ov_3001, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3002, "D2Client.UI.Inv.SelectDefaultTabForNPC", ::D2Client::UI::Inv::d2lua_ov_3002, 4, "v", ""),
+    D2LUA_OV(3003, "D2Client.UI.Inv.INV_HandleRightClick", ::D2Client::UI::Inv::d2lua_ov_3003, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3004, "D2Client.UI.Inv.INPUT_InventoryLeftClick", ::D2Client::UI::Inv::d2lua_ov_3004, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3005, "D2Client.UI.Inv.INPUT_InventoryMouseMove", ::D2Client::UI::Inv::d2lua_ov_3005, 4, "np", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3006, "D2Client.UI.Inv.INPUT_TradeScreenLeftClick", ::D2Client::UI::Inv::d2lua_ov_3006, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3007, "D2Client.UI.Inv.INPUT_StashLeftClick", ::D2Client::UI::Inv::d2lua_ov_3007, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3008, "D2Client.UI.Inv.INPUT_WeaponSwap", ::D2Client::UI::Inv::d2lua_ov_3008, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3009, "D2Client.UI.Inv.INPUT_CubeLeftClick", ::D2Client::UI::Inv::d2lua_ov_3009, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3010, "D2Client.UI.Inv.DrawMercInventory", ::D2Client::UI::Inv::d2lua_ov_3010, 4, "v", ""),
+    D2LUA_OV(3011, "D2Client.UI.Inv.StaticInit_gpInvRecipeScrollImage", ::D2Client::UI::Inv::d2lua_ov_3011, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Inv = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

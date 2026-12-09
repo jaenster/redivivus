@@ -9,90 +9,90 @@ template <> struct D2LuaOv::Record<::D2PathPointStrc> {
     template <class V> static void Each(::D2PathPointStrc& r, V&& v) { v("nX", r.nX); v("nY", r.nY); }
 };
 
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5627 = &DRLGPATH_GetApproxDistance; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5628 = &DRLGPATH_GetApproxDistancePacked; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5629 = &DRLGPATH_GetDirectionIndex; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5630 = &DRLGPATH_GetDirectionIndexPacked; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5631 = &DRLGPATH_GetDirection; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5632 = &DRLGPATH_GetDirectionPacked; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5633 = &DRLGPATH_GetPathDirection; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5634 = &DRLGPATH_GetPathDirectionPacked; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5635 = &DRLGPATH_GetPathDirectionTriplet; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5636 = &DRLGPATH_GetPathDirectionTripletPacked; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5637 = &DRLGPATH_GetDirectionTriplet; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5638 = &DRLGPATH_GetDirectionTripletPacked; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5639 = &DRLGPATH_UpdatePathVelocityAndDirection; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5640 = &DRLGPATH_NormalizeFixedPointPair; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5641 = &PATH_FindPathAStar; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5642 = &DRLGPATH_GetSimpleDistancePacked2; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5643 = &DRLGPATH_FindNodeInOpenList; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5644 = &DRLGPATH_FindNodeInClosedList; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5645 = &DRLGPATH_InsertNodeSorted; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5646 = &DRLGPATH_PopBestNodeFromOpenList; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5647 = &DRLGPATH_PropagateNodeCosts; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5648 = &DRLGPATH_AllocPathNode; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5649 = &DRLGPATH_TryExpandNeighborNode; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5650 = &DRLGPATH_ExpandAllNeighbors; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5651 = &DRLGPATH_ExtractPathFromResult2; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5652 = &DRLGPATH_CheckSurroundingCollisions; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5653 = &PATH_FindPathAStarLocalPool; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5628 = &DRLGPATH_GetApproxDistance; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5629 = &DRLGPATH_GetApproxDistancePacked; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5630 = &DRLGPATH_GetDirectionIndex; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5631 = &DRLGPATH_GetDirectionIndexPacked; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5632 = &DRLGPATH_GetDirection; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5633 = &DRLGPATH_GetDirectionPacked; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5634 = &DRLGPATH_GetPathDirection; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5635 = &DRLGPATH_GetPathDirectionPacked; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5636 = &DRLGPATH_GetPathDirectionTriplet; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5637 = &DRLGPATH_GetPathDirectionTripletPacked; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5638 = &DRLGPATH_GetDirectionTriplet; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5639 = &DRLGPATH_GetDirectionTripletPacked; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5640 = &DRLGPATH_UpdatePathVelocityAndDirection; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5641 = &DRLGPATH_NormalizeFixedPointPair; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5642 = &PATH_FindPathAStar; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5643 = &DRLGPATH_GetSimpleDistancePacked2; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5644 = &DRLGPATH_FindNodeInOpenList; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5645 = &DRLGPATH_FindNodeInClosedList; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5646 = &DRLGPATH_InsertNodeSorted; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5647 = &DRLGPATH_PopBestNodeFromOpenList; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5648 = &DRLGPATH_PropagateNodeCosts; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5649 = &DRLGPATH_AllocPathNode; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5650 = &DRLGPATH_TryExpandNeighborNode; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5651 = &DRLGPATH_ExpandAllNeighbors; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5652 = &DRLGPATH_ExtractPathFromResult2; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5653 = &DRLGPATH_CheckSurroundingCollisions; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5654 = &PATH_FindPathAStarLocalPool; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetApproxDistance", ::D2Common::Drlg::Path::d2lua_ov_5627, "nnnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetApproxDistancePacked", ::D2Common::Drlg::Path::d2lua_ov_5628, "nnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetDirectionIndex", ::D2Common::Drlg::Path::d2lua_ov_5629, "nnnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetDirectionIndexPacked", ::D2Common::Drlg::Path::d2lua_ov_5630, "nnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetDirection", ::D2Common::Drlg::Path::d2lua_ov_5631, "nnnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetDirectionPacked", ::D2Common::Drlg::Path::d2lua_ov_5632, "nnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetPathDirection", ::D2Common::Drlg::Path::d2lua_ov_5633, "nnnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetPathDirectionPacked", ::D2Common::Drlg::Path::d2lua_ov_5634, "nnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetPathDirectionTriplet", ::D2Common::Drlg::Path::d2lua_ov_5635, "vnnnnp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetPathDirectionTripletPacked", ::D2Common::Drlg::Path::d2lua_ov_5636, "vpnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetDirectionTriplet", ::D2Common::Drlg::Path::d2lua_ov_5637, "vnnnnp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetDirectionTripletPacked", ::D2Common::Drlg::Path::d2lua_ov_5638, "vpnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_UpdatePathVelocityAndDirection", ::D2Common::Drlg::Path::d2lua_ov_5639, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_NormalizeFixedPointPair", ::D2Common::Drlg::Path::d2lua_ov_5640, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathAStar", ::D2Common::Drlg::Path::d2lua_ov_5641, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetSimpleDistancePacked2", ::D2Common::Drlg::Path::d2lua_ov_5642, "nnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_FindNodeInOpenList", ::D2Common::Drlg::Path::d2lua_ov_5643, "ppc");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_FindNodeInClosedList", ::D2Common::Drlg::Path::d2lua_ov_5644, "ppc");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_InsertNodeSorted", ::D2Common::Drlg::Path::d2lua_ov_5645, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_PopBestNodeFromOpenList", ::D2Common::Drlg::Path::d2lua_ov_5646, "pp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_PropagateNodeCosts", ::D2Common::Drlg::Path::d2lua_ov_5647, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_AllocPathNode", ::D2Common::Drlg::Path::d2lua_ov_5648, "pp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_TryExpandNeighborNode", ::D2Common::Drlg::Path::d2lua_ov_5649, "npccp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_ExpandAllNeighbors", ::D2Common::Drlg::Path::d2lua_ov_5650, "nppcp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_ExtractPathFromResult2", ::D2Common::Drlg::Path::d2lua_ov_5651, "npp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_CheckSurroundingCollisions", ::D2Common::Drlg::Path::d2lua_ov_5652, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathAStarLocalPool", ::D2Common::Drlg::Path::d2lua_ov_5653, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetApproxDistance", ::D2Common::Drlg::Path::d2lua_ov_5628, "nnnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetApproxDistancePacked", ::D2Common::Drlg::Path::d2lua_ov_5629, "nnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetDirectionIndex", ::D2Common::Drlg::Path::d2lua_ov_5630, "nnnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetDirectionIndexPacked", ::D2Common::Drlg::Path::d2lua_ov_5631, "nnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetDirection", ::D2Common::Drlg::Path::d2lua_ov_5632, "nnnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetDirectionPacked", ::D2Common::Drlg::Path::d2lua_ov_5633, "nnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetPathDirection", ::D2Common::Drlg::Path::d2lua_ov_5634, "nnnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetPathDirectionPacked", ::D2Common::Drlg::Path::d2lua_ov_5635, "nnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetPathDirectionTriplet", ::D2Common::Drlg::Path::d2lua_ov_5636, "vnnnnp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetPathDirectionTripletPacked", ::D2Common::Drlg::Path::d2lua_ov_5637, "vpnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetDirectionTriplet", ::D2Common::Drlg::Path::d2lua_ov_5638, "vnnnnp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetDirectionTripletPacked", ::D2Common::Drlg::Path::d2lua_ov_5639, "vpnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_UpdatePathVelocityAndDirection", ::D2Common::Drlg::Path::d2lua_ov_5640, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_NormalizeFixedPointPair", ::D2Common::Drlg::Path::d2lua_ov_5641, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathAStar", ::D2Common::Drlg::Path::d2lua_ov_5642, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetSimpleDistancePacked2", ::D2Common::Drlg::Path::d2lua_ov_5643, "nnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_FindNodeInOpenList", ::D2Common::Drlg::Path::d2lua_ov_5644, "ppc");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_FindNodeInClosedList", ::D2Common::Drlg::Path::d2lua_ov_5645, "ppc");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_InsertNodeSorted", ::D2Common::Drlg::Path::d2lua_ov_5646, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_PopBestNodeFromOpenList", ::D2Common::Drlg::Path::d2lua_ov_5647, "pp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_PropagateNodeCosts", ::D2Common::Drlg::Path::d2lua_ov_5648, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_AllocPathNode", ::D2Common::Drlg::Path::d2lua_ov_5649, "pp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_TryExpandNeighborNode", ::D2Common::Drlg::Path::d2lua_ov_5650, "npccp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_ExpandAllNeighbors", ::D2Common::Drlg::Path::d2lua_ov_5651, "nppcp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_ExtractPathFromResult2", ::D2Common::Drlg::Path::d2lua_ov_5652, "npp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_CheckSurroundingCollisions", ::D2Common::Drlg::Path::d2lua_ov_5653, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathAStarLocalPool", ::D2Common::Drlg::Path::d2lua_ov_5654, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5627, "D2Common.Drlg.Path.DRLGPATH_GetApproxDistance", ::D2Common::Drlg::Path::d2lua_ov_5627, 6, "nnnnn", ""),
-    D2LUA_OV(5628, "D2Common.Drlg.Path.DRLGPATH_GetApproxDistancePacked", ::D2Common::Drlg::Path::d2lua_ov_5628, 6, "nnn", ""),
-    D2LUA_OV(5629, "D2Common.Drlg.Path.DRLGPATH_GetDirectionIndex", ::D2Common::Drlg::Path::d2lua_ov_5629, 6, "nnnnn", ""),
-    D2LUA_OV(5630, "D2Common.Drlg.Path.DRLGPATH_GetDirectionIndexPacked", ::D2Common::Drlg::Path::d2lua_ov_5630, 6, "nnn", ""),
-    D2LUA_OV(5631, "D2Common.Drlg.Path.DRLGPATH_GetDirection", ::D2Common::Drlg::Path::d2lua_ov_5631, 6, "nnnnn", ""),
-    D2LUA_OV(5632, "D2Common.Drlg.Path.DRLGPATH_GetDirectionPacked", ::D2Common::Drlg::Path::d2lua_ov_5632, 6, "nnn", ""),
-    D2LUA_OV(5633, "D2Common.Drlg.Path.DRLGPATH_GetPathDirection", ::D2Common::Drlg::Path::d2lua_ov_5633, 6, "nnnnn", ""),
-    D2LUA_OV(5634, "D2Common.Drlg.Path.DRLGPATH_GetPathDirectionPacked", ::D2Common::Drlg::Path::d2lua_ov_5634, 6, "nnn", ""),
-    D2LUA_OV(5635, "D2Common.Drlg.Path.DRLGPATH_GetPathDirectionTriplet", ::D2Common::Drlg::Path::d2lua_ov_5635, 6, "vnnnnp", "int"),
-    D2LUA_OV(5636, "D2Common.Drlg.Path.DRLGPATH_GetPathDirectionTripletPacked", ::D2Common::Drlg::Path::d2lua_ov_5636, 6, "vpnn", "int"),
-    D2LUA_OV(5637, "D2Common.Drlg.Path.DRLGPATH_GetDirectionTriplet", ::D2Common::Drlg::Path::d2lua_ov_5637, 6, "vnnnnp", "uint32_t"),
-    D2LUA_OV(5638, "D2Common.Drlg.Path.DRLGPATH_GetDirectionTripletPacked", ::D2Common::Drlg::Path::d2lua_ov_5638, 6, "vpnn", "uint32_t"),
-    D2LUA_OV(5639, "D2Common.Drlg.Path.DRLGPATH_UpdatePathVelocityAndDirection", ::D2Common::Drlg::Path::d2lua_ov_5639, 6, "np", "D2PathSegmentStrc"),
-    D2LUA_OV(5640, "D2Common.Drlg.Path.DRLGPATH_NormalizeFixedPointPair", ::D2Common::Drlg::Path::d2lua_ov_5640, 6, "vpp", "int|int"),
-    D2LUA_OV(5641, "D2Common.Drlg.Path.PATH_FindPathAStar", ::D2Common::Drlg::Path::d2lua_ov_5641, 6, "np", "D2PathTypeArg"),
-    D2LUA_OV(5642, "D2Common.Drlg.Path.DRLGPATH_GetSimpleDistancePacked2", ::D2Common::Drlg::Path::d2lua_ov_5642, 6, "nnn", ""),
-    D2LUA_OV(5643, "D2Common.Drlg.Path.DRLGPATH_FindNodeInOpenList", ::D2Common::Drlg::Path::d2lua_ov_5643, 6, "ppc", "D2DrlgPathNodeStrc|D2DrlgPathSearchCtxStrc"),
-    D2LUA_OV(5644, "D2Common.Drlg.Path.DRLGPATH_FindNodeInClosedList", ::D2Common::Drlg::Path::d2lua_ov_5644, 6, "ppc", "D2DrlgPathNodeStrc|D2DrlgPathSearchCtxStrc"),
-    D2LUA_OV(5645, "D2Common.Drlg.Path.DRLGPATH_InsertNodeSorted", ::D2Common::Drlg::Path::d2lua_ov_5645, 6, "vpp", "D2DrlgPathSearchCtxStrc|D2DrlgPathNodeStrc"),
-    D2LUA_OV(5646, "D2Common.Drlg.Path.DRLGPATH_PopBestNodeFromOpenList", ::D2Common::Drlg::Path::d2lua_ov_5646, 6, "pp", "D2DrlgPathNodeStrc|D2DrlgPathSearchCtxStrc"),
-    D2LUA_OV(5647, "D2Common.Drlg.Path.DRLGPATH_PropagateNodeCosts", ::D2Common::Drlg::Path::d2lua_ov_5647, 6, "vpp", "D2DrlgPathSearchCtxStrc|D2DrlgPathNodeStrc"),
-    D2LUA_OV(5648, "D2Common.Drlg.Path.DRLGPATH_AllocPathNode", ::D2Common::Drlg::Path::d2lua_ov_5648, 6, "pp", "D2DrlgPathNodeStrc|D2DrlgPathSearchCtxStrc"),
-    D2LUA_OV(5649, "D2Common.Drlg.Path.DRLGPATH_TryExpandNeighborNode", ::D2Common::Drlg::Path::d2lua_ov_5649, 6, "npccp", "D2DrlgPathSearchCtxStrc|D2DrlgPathNodeStrc"),
-    D2LUA_OV(5650, "D2Common.Drlg.Path.DRLGPATH_ExpandAllNeighbors", ::D2Common::Drlg::Path::d2lua_ov_5650, 6, "nppcp", "D2PathTypeArg|D2DrlgPathSearchCtxStrc|D2DrlgPathNodeStrc"),
-    D2LUA_OV(5651, "D2Common.Drlg.Path.DRLGPATH_ExtractPathFromResult2", ::D2Common::Drlg::Path::d2lua_ov_5651, 6, "npp", "D2PathTypeArg|D2DrlgPathNodeStrc"),
-    D2LUA_OV(5652, "D2Common.Drlg.Path.DRLGPATH_CheckSurroundingCollisions", ::D2Common::Drlg::Path::d2lua_ov_5652, 6, "np", "D2PathTypeArg"),
-    D2LUA_OV(5653, "D2Common.Drlg.Path.PATH_FindPathAStarLocalPool", ::D2Common::Drlg::Path::d2lua_ov_5653, 6, "np", "D2PathTypeArg"),
+    D2LUA_OV(5628, "D2Common.Drlg.Path.DRLGPATH_GetApproxDistance", ::D2Common::Drlg::Path::d2lua_ov_5628, 6, "nnnnn", ""),
+    D2LUA_OV(5629, "D2Common.Drlg.Path.DRLGPATH_GetApproxDistancePacked", ::D2Common::Drlg::Path::d2lua_ov_5629, 6, "nnn", ""),
+    D2LUA_OV(5630, "D2Common.Drlg.Path.DRLGPATH_GetDirectionIndex", ::D2Common::Drlg::Path::d2lua_ov_5630, 6, "nnnnn", ""),
+    D2LUA_OV(5631, "D2Common.Drlg.Path.DRLGPATH_GetDirectionIndexPacked", ::D2Common::Drlg::Path::d2lua_ov_5631, 6, "nnn", ""),
+    D2LUA_OV(5632, "D2Common.Drlg.Path.DRLGPATH_GetDirection", ::D2Common::Drlg::Path::d2lua_ov_5632, 6, "nnnnn", ""),
+    D2LUA_OV(5633, "D2Common.Drlg.Path.DRLGPATH_GetDirectionPacked", ::D2Common::Drlg::Path::d2lua_ov_5633, 6, "nnn", ""),
+    D2LUA_OV(5634, "D2Common.Drlg.Path.DRLGPATH_GetPathDirection", ::D2Common::Drlg::Path::d2lua_ov_5634, 6, "nnnnn", ""),
+    D2LUA_OV(5635, "D2Common.Drlg.Path.DRLGPATH_GetPathDirectionPacked", ::D2Common::Drlg::Path::d2lua_ov_5635, 6, "nnn", ""),
+    D2LUA_OV(5636, "D2Common.Drlg.Path.DRLGPATH_GetPathDirectionTriplet", ::D2Common::Drlg::Path::d2lua_ov_5636, 6, "vnnnnp", "int"),
+    D2LUA_OV(5637, "D2Common.Drlg.Path.DRLGPATH_GetPathDirectionTripletPacked", ::D2Common::Drlg::Path::d2lua_ov_5637, 6, "vpnn", "int"),
+    D2LUA_OV(5638, "D2Common.Drlg.Path.DRLGPATH_GetDirectionTriplet", ::D2Common::Drlg::Path::d2lua_ov_5638, 6, "vnnnnp", "uint32_t"),
+    D2LUA_OV(5639, "D2Common.Drlg.Path.DRLGPATH_GetDirectionTripletPacked", ::D2Common::Drlg::Path::d2lua_ov_5639, 6, "vpnn", "uint32_t"),
+    D2LUA_OV(5640, "D2Common.Drlg.Path.DRLGPATH_UpdatePathVelocityAndDirection", ::D2Common::Drlg::Path::d2lua_ov_5640, 6, "np", "D2PathSegmentStrc"),
+    D2LUA_OV(5641, "D2Common.Drlg.Path.DRLGPATH_NormalizeFixedPointPair", ::D2Common::Drlg::Path::d2lua_ov_5641, 6, "vpp", "int|int"),
+    D2LUA_OV(5642, "D2Common.Drlg.Path.PATH_FindPathAStar", ::D2Common::Drlg::Path::d2lua_ov_5642, 6, "np", "D2PathTypeArg"),
+    D2LUA_OV(5643, "D2Common.Drlg.Path.DRLGPATH_GetSimpleDistancePacked2", ::D2Common::Drlg::Path::d2lua_ov_5643, 6, "nnn", ""),
+    D2LUA_OV(5644, "D2Common.Drlg.Path.DRLGPATH_FindNodeInOpenList", ::D2Common::Drlg::Path::d2lua_ov_5644, 6, "ppc", "D2DrlgPathNodeStrc|D2DrlgPathSearchCtxStrc"),
+    D2LUA_OV(5645, "D2Common.Drlg.Path.DRLGPATH_FindNodeInClosedList", ::D2Common::Drlg::Path::d2lua_ov_5645, 6, "ppc", "D2DrlgPathNodeStrc|D2DrlgPathSearchCtxStrc"),
+    D2LUA_OV(5646, "D2Common.Drlg.Path.DRLGPATH_InsertNodeSorted", ::D2Common::Drlg::Path::d2lua_ov_5646, 6, "vpp", "D2DrlgPathSearchCtxStrc|D2DrlgPathNodeStrc"),
+    D2LUA_OV(5647, "D2Common.Drlg.Path.DRLGPATH_PopBestNodeFromOpenList", ::D2Common::Drlg::Path::d2lua_ov_5647, 6, "pp", "D2DrlgPathNodeStrc|D2DrlgPathSearchCtxStrc"),
+    D2LUA_OV(5648, "D2Common.Drlg.Path.DRLGPATH_PropagateNodeCosts", ::D2Common::Drlg::Path::d2lua_ov_5648, 6, "vpp", "D2DrlgPathSearchCtxStrc|D2DrlgPathNodeStrc"),
+    D2LUA_OV(5649, "D2Common.Drlg.Path.DRLGPATH_AllocPathNode", ::D2Common::Drlg::Path::d2lua_ov_5649, 6, "pp", "D2DrlgPathNodeStrc|D2DrlgPathSearchCtxStrc"),
+    D2LUA_OV(5650, "D2Common.Drlg.Path.DRLGPATH_TryExpandNeighborNode", ::D2Common::Drlg::Path::d2lua_ov_5650, 6, "npccp", "D2DrlgPathSearchCtxStrc|D2DrlgPathNodeStrc"),
+    D2LUA_OV(5651, "D2Common.Drlg.Path.DRLGPATH_ExpandAllNeighbors", ::D2Common::Drlg::Path::d2lua_ov_5651, 6, "nppcp", "D2PathTypeArg|D2DrlgPathSearchCtxStrc|D2DrlgPathNodeStrc"),
+    D2LUA_OV(5652, "D2Common.Drlg.Path.DRLGPATH_ExtractPathFromResult2", ::D2Common::Drlg::Path::d2lua_ov_5652, 6, "npp", "D2PathTypeArg|D2DrlgPathNodeStrc"),
+    D2LUA_OV(5653, "D2Common.Drlg.Path.DRLGPATH_CheckSurroundingCollisions", ::D2Common::Drlg::Path::d2lua_ov_5653, 6, "np", "D2PathTypeArg"),
+    D2LUA_OV(5654, "D2Common.Drlg.Path.PATH_FindPathAStarLocalPool", ::D2Common::Drlg::Path::d2lua_ov_5654, 6, "np", "D2PathTypeArg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_Path = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,12 +4,12 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::_3rdparty::zlib::inffast { constexpr auto d2lua_ov_13677 = &inflate_fast; }
+namespace Storm::_3rdparty::zlib::inffast { constexpr auto d2lua_ov_13678 = &inflate_fast; }
 
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inffast.inflate_fast", ::Storm::_3rdparty::zlib::inffast::d2lua_ov_13677, "vpn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inffast.inflate_fast", ::Storm::_3rdparty::zlib::inffast::d2lua_ov_13678, "vpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13677, "Storm._3rdparty.zlib.inffast.inflate_fast", ::Storm::_3rdparty::zlib::inffast::d2lua_ov_13677, 6, "vpn", "z_stream"),
+    D2LUA_OV(13678, "Storm._3rdparty.zlib.inffast.inflate_fast", ::Storm::_3rdparty::zlib::inffast::d2lua_ov_13678, 6, "vpn", "z_stream"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_3rdparty_zlib_inffast = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

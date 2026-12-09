@@ -4,84 +4,84 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10334 = &Q34_NotifyQuestState; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10335 = &Q34_StatusFilter; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10336 = &Q34_SpawnNihlathakPortal; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10337 = &Q34_Callback02_NpcDeactivate; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10338 = &Q34_UpdateQuestStep; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10339 = &Q34_SequenceFilter; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10340 = &Q34_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10341 = &Q34_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10342 = &Q34_Callback10_PlayerLeavesGame; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10343 = &Q34_CheckNearNihlathak; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10344 = &Q34_SetCompleteForPartyMember; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10345 = &Q34_PropagateCompleteToParty; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10346 = &Q34_SetCannotComplete; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10347 = &Q34_PlayCompletionSound; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10348 = &Q34_OnNihlathakSpeak; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10349 = &Q34_Callback08_MonsterKilled; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10350 = &Q34_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10351 = &Q34_SetAnyaTimerEvent; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10352 = &Q34_SpawnNihlathakPortalTimer; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10353 = &Q34_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10354 = &Q34_Callback03_ChangedLevel; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10355 = &Q34_InitData; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10356 = &Q34_ClaimReward; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10357 = &Q34_OnNihlathakAI; }
-namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10358 = &Q34_NpcSpawnPortalInAct5; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10335 = &Q34_NotifyQuestState; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10336 = &Q34_StatusFilter; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10337 = &Q34_SpawnNihlathakPortal; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10338 = &Q34_Callback02_NpcDeactivate; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10339 = &Q34_UpdateQuestStep; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10340 = &Q34_SequenceFilter; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10341 = &Q34_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10342 = &Q34_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10343 = &Q34_Callback10_PlayerLeavesGame; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10344 = &Q34_CheckNearNihlathak; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10345 = &Q34_SetCompleteForPartyMember; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10346 = &Q34_PropagateCompleteToParty; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10347 = &Q34_SetCannotComplete; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10348 = &Q34_PlayCompletionSound; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10349 = &Q34_OnNihlathakSpeak; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10350 = &Q34_Callback08_MonsterKilled; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10351 = &Q34_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10352 = &Q34_SetAnyaTimerEvent; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10353 = &Q34_SpawnNihlathakPortalTimer; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10354 = &Q34_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10355 = &Q34_Callback03_ChangedLevel; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10356 = &Q34_InitData; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10357 = &Q34_ClaimReward; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10358 = &Q34_OnNihlathakAI; }
+namespace D2Game::Quests::QUESTS::A5Q4 { constexpr auto d2lua_ov_10359 = &Q34_NpcSpawnPortalInAct5; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10334, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_StatusFilter", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10335, "bpwppp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_SpawnNihlathakPortal", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10336, "bpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10337, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10338, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10339, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10340, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10341, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10342, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_CheckNearNihlathak", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10343, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10344, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10345, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10346, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_PlayCompletionSound", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10347, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_OnNihlathakSpeak", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10348, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10349, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10350, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_SetAnyaTimerEvent", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10351, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_SpawnNihlathakPortalTimer", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10352, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10353, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10354, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_InitData", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10355, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_ClaimReward", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10356, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_OnNihlathakAI", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10357, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_NpcSpawnPortalInAct5", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10358, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10335, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_StatusFilter", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10336, "bpwppp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_SpawnNihlathakPortal", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10337, "bpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10338, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10339, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10340, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10341, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10342, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10343, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_CheckNearNihlathak", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10344, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10345, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10346, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10347, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_PlayCompletionSound", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10348, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_OnNihlathakSpeak", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10349, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10350, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10351, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_SetAnyaTimerEvent", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10352, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_SpawnNihlathakPortalTimer", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10353, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10354, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10355, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_InitData", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10356, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_ClaimReward", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10357, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_OnNihlathakAI", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10358, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q4.Q34_NpcSpawnPortalInAct5", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10359, "vpw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10334, "D2Game.Quests.QUESTS.A5Q4.Q34_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10334, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10335, "D2Game.Quests.QUESTS.A5Q4.Q34_StatusFilter", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10335, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
-    D2LUA_OV(10336, "D2Game.Quests.QUESTS.A5Q4.Q34_SpawnNihlathakPortal", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10336, 2, "bpw", "D2QuestDataStrc|D2UnitStrc"),
-    D2LUA_OV(10337, "D2Game.Quests.QUESTS.A5Q4.Q34_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10337, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10338, "D2Game.Quests.QUESTS.A5Q4.Q34_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10338, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10339, "D2Game.Quests.QUESTS.A5Q4.Q34_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10339, 2, "bp", "D2QuestDataStrc"),
-    D2LUA_OV(10340, "D2Game.Quests.QUESTS.A5Q4.Q34_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10340, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10341, "D2Game.Quests.QUESTS.A5Q4.Q34_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10341, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10342, "D2Game.Quests.QUESTS.A5Q4.Q34_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10342, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10343, "D2Game.Quests.QUESTS.A5Q4.Q34_CheckNearNihlathak", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10343, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10344, "D2Game.Quests.QUESTS.A5Q4.Q34_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10344, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10345, "D2Game.Quests.QUESTS.A5Q4.Q34_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10345, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10346, "D2Game.Quests.QUESTS.A5Q4.Q34_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10346, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10347, "D2Game.Quests.QUESTS.A5Q4.Q34_PlayCompletionSound", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10347, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10348, "D2Game.Quests.QUESTS.A5Q4.Q34_OnNihlathakSpeak", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10348, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
-    D2LUA_OV(10349, "D2Game.Quests.QUESTS.A5Q4.Q34_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10349, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10350, "D2Game.Quests.QUESTS.A5Q4.Q34_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10350, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(10351, "D2Game.Quests.QUESTS.A5Q4.Q34_SetAnyaTimerEvent", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10351, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10352, "D2Game.Quests.QUESTS.A5Q4.Q34_SpawnNihlathakPortalTimer", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10352, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10353, "D2Game.Quests.QUESTS.A5Q4.Q34_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10353, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10354, "D2Game.Quests.QUESTS.A5Q4.Q34_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10354, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10355, "D2Game.Quests.QUESTS.A5Q4.Q34_InitData", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10355, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(10356, "D2Game.Quests.QUESTS.A5Q4.Q34_ClaimReward", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10356, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10357, "D2Game.Quests.QUESTS.A5Q4.Q34_OnNihlathakAI", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10357, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10358, "D2Game.Quests.QUESTS.A5Q4.Q34_NpcSpawnPortalInAct5", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10358, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10335, "D2Game.Quests.QUESTS.A5Q4.Q34_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10335, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10336, "D2Game.Quests.QUESTS.A5Q4.Q34_StatusFilter", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10336, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
+    D2LUA_OV(10337, "D2Game.Quests.QUESTS.A5Q4.Q34_SpawnNihlathakPortal", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10337, 2, "bpw", "D2QuestDataStrc|D2UnitStrc"),
+    D2LUA_OV(10338, "D2Game.Quests.QUESTS.A5Q4.Q34_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10338, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10339, "D2Game.Quests.QUESTS.A5Q4.Q34_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10339, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10340, "D2Game.Quests.QUESTS.A5Q4.Q34_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10340, 2, "bp", "D2QuestDataStrc"),
+    D2LUA_OV(10341, "D2Game.Quests.QUESTS.A5Q4.Q34_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10341, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10342, "D2Game.Quests.QUESTS.A5Q4.Q34_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10342, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10343, "D2Game.Quests.QUESTS.A5Q4.Q34_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10343, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10344, "D2Game.Quests.QUESTS.A5Q4.Q34_CheckNearNihlathak", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10344, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10345, "D2Game.Quests.QUESTS.A5Q4.Q34_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10345, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10346, "D2Game.Quests.QUESTS.A5Q4.Q34_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10346, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10347, "D2Game.Quests.QUESTS.A5Q4.Q34_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10347, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10348, "D2Game.Quests.QUESTS.A5Q4.Q34_PlayCompletionSound", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10348, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10349, "D2Game.Quests.QUESTS.A5Q4.Q34_OnNihlathakSpeak", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10349, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
+    D2LUA_OV(10350, "D2Game.Quests.QUESTS.A5Q4.Q34_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10350, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10351, "D2Game.Quests.QUESTS.A5Q4.Q34_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10351, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(10352, "D2Game.Quests.QUESTS.A5Q4.Q34_SetAnyaTimerEvent", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10352, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10353, "D2Game.Quests.QUESTS.A5Q4.Q34_SpawnNihlathakPortalTimer", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10353, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10354, "D2Game.Quests.QUESTS.A5Q4.Q34_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10354, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10355, "D2Game.Quests.QUESTS.A5Q4.Q34_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10355, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10356, "D2Game.Quests.QUESTS.A5Q4.Q34_InitData", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10356, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(10357, "D2Game.Quests.QUESTS.A5Q4.Q34_ClaimReward", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10357, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10358, "D2Game.Quests.QUESTS.A5Q4.Q34_OnNihlathakAI", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10358, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10359, "D2Game.Quests.QUESTS.A5Q4.Q34_NpcSpawnPortalInAct5", ::D2Game::Quests::QUESTS::A5Q4::d2lua_ov_10359, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A5Q4 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,27 +4,27 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::ShowItems { constexpr auto d2lua_ov_3266 = &UI_DrawGroundItemTooltip; }
-namespace D2Client::UI::ShowItems { constexpr auto d2lua_ov_3267 = &DRAW_AltItems; }
-namespace D2Client::UI::ShowItems { constexpr auto d2lua_ov_3268 = &Unreferenced_004c0ce0; }
-namespace D2Client::UI::ShowItems { constexpr auto d2lua_ov_3269 = &StaticInit_gaGroundItemLabels; }
-namespace D2Client::UI::ShowItems { constexpr auto d2lua_ov_3270 = &StaticInit_6cade0; }
-namespace D2Client::UI::ShowItems { constexpr auto d2lua_ov_3271 = &StaticFini_Empty_6cb400; }
+namespace D2Client::UI::ShowItems { constexpr auto d2lua_ov_3267 = &UI_DrawGroundItemTooltip; }
+namespace D2Client::UI::ShowItems { constexpr auto d2lua_ov_3268 = &DRAW_AltItems; }
+namespace D2Client::UI::ShowItems { constexpr auto d2lua_ov_3269 = &Unreferenced_004c0ce0; }
+namespace D2Client::UI::ShowItems { constexpr auto d2lua_ov_3270 = &StaticInit_gaGroundItemLabels; }
+namespace D2Client::UI::ShowItems { constexpr auto d2lua_ov_3271 = &StaticInit_6cade0; }
+namespace D2Client::UI::ShowItems { constexpr auto d2lua_ov_3272 = &StaticFini_Empty_6cb400; }
 
-D2LUA_OV_CHECK("D2Client.UI.ShowItems.UI_DrawGroundItemTooltip", ::D2Client::UI::ShowItems::d2lua_ov_3266, "nppppnnn");
-D2LUA_OV_CHECK("D2Client.UI.ShowItems.DRAW_AltItems", ::D2Client::UI::ShowItems::d2lua_ov_3267, "v");
-D2LUA_OV_CHECK("D2Client.UI.ShowItems.Unreferenced_004c0ce0", ::D2Client::UI::ShowItems::d2lua_ov_3268, "pp");
-D2LUA_OV_CHECK("D2Client.UI.ShowItems.StaticInit_gaGroundItemLabels", ::D2Client::UI::ShowItems::d2lua_ov_3269, "v");
-D2LUA_OV_CHECK("D2Client.UI.ShowItems.StaticInit_6cade0", ::D2Client::UI::ShowItems::d2lua_ov_3270, "v");
-D2LUA_OV_CHECK("D2Client.UI.ShowItems.StaticFini_Empty_6cb400", ::D2Client::UI::ShowItems::d2lua_ov_3271, "v");
+D2LUA_OV_CHECK("D2Client.UI.ShowItems.UI_DrawGroundItemTooltip", ::D2Client::UI::ShowItems::d2lua_ov_3267, "nppppnnn");
+D2LUA_OV_CHECK("D2Client.UI.ShowItems.DRAW_AltItems", ::D2Client::UI::ShowItems::d2lua_ov_3268, "v");
+D2LUA_OV_CHECK("D2Client.UI.ShowItems.Unreferenced_004c0ce0", ::D2Client::UI::ShowItems::d2lua_ov_3269, "pp");
+D2LUA_OV_CHECK("D2Client.UI.ShowItems.StaticInit_gaGroundItemLabels", ::D2Client::UI::ShowItems::d2lua_ov_3270, "v");
+D2LUA_OV_CHECK("D2Client.UI.ShowItems.StaticInit_6cade0", ::D2Client::UI::ShowItems::d2lua_ov_3271, "v");
+D2LUA_OV_CHECK("D2Client.UI.ShowItems.StaticFini_Empty_6cb400", ::D2Client::UI::ShowItems::d2lua_ov_3272, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3266, "D2Client.UI.ShowItems.UI_DrawGroundItemTooltip", ::D2Client::UI::ShowItems::d2lua_ov_3266, 4, "nppppnnn", "int|int|int|int"),
-    D2LUA_OV(3267, "D2Client.UI.ShowItems.DRAW_AltItems", ::D2Client::UI::ShowItems::d2lua_ov_3267, 4, "v", ""),
-    D2LUA_OV(3268, "D2Client.UI.ShowItems.Unreferenced_004c0ce0", ::D2Client::UI::ShowItems::d2lua_ov_3268, 4, "pp", "D2GroundItemLabelStrc|D2GroundItemLabelStrc"),
-    D2LUA_OV(3269, "D2Client.UI.ShowItems.StaticInit_gaGroundItemLabels", ::D2Client::UI::ShowItems::d2lua_ov_3269, 4, "v", ""),
-    D2LUA_OV(3270, "D2Client.UI.ShowItems.StaticInit_6cade0", ::D2Client::UI::ShowItems::d2lua_ov_3270, 4, "v", ""),
-    D2LUA_OV(3271, "D2Client.UI.ShowItems.StaticFini_Empty_6cb400", ::D2Client::UI::ShowItems::d2lua_ov_3271, 4, "v", ""),
+    D2LUA_OV(3267, "D2Client.UI.ShowItems.UI_DrawGroundItemTooltip", ::D2Client::UI::ShowItems::d2lua_ov_3267, 4, "nppppnnn", "int|int|int|int"),
+    D2LUA_OV(3268, "D2Client.UI.ShowItems.DRAW_AltItems", ::D2Client::UI::ShowItems::d2lua_ov_3268, 4, "v", ""),
+    D2LUA_OV(3269, "D2Client.UI.ShowItems.Unreferenced_004c0ce0", ::D2Client::UI::ShowItems::d2lua_ov_3269, 4, "pp", "D2GroundItemLabelStrc|D2GroundItemLabelStrc"),
+    D2LUA_OV(3270, "D2Client.UI.ShowItems.StaticInit_gaGroundItemLabels", ::D2Client::UI::ShowItems::d2lua_ov_3270, 4, "v", ""),
+    D2LUA_OV(3271, "D2Client.UI.ShowItems.StaticInit_6cade0", ::D2Client::UI::ShowItems::d2lua_ov_3271, 4, "v", ""),
+    D2LUA_OV(3272, "D2Client.UI.ShowItems.StaticFini_Empty_6cb400", ::D2Client::UI::ShowItems::d2lua_ov_3272, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_ShowItems = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

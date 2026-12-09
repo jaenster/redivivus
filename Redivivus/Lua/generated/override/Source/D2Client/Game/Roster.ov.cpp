@@ -4,249 +4,249 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1596 = &ROSTER_HasLinkedGUID; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1597 = &GetRosterPlayerByGUID; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1598 = &GetPlayerRoster; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1599 = &GetRosterByGuidOrName; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1600 = &ROSTER_InitializeFields; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1601 = &FreeRosterLinkList; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1602 = &ClearBothRosterLists; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1603 = &GetNextRosterPlayer; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1604 = &GetRosterName; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1605 = &ROSTER_SortByName; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1606 = &Unreferenced_004796b0; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1607 = &ROSTER_SortByLevel; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1608 = &Unreferenced_00479740; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1609 = &Unreferenced_00479750; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1610 = &AllocRosterPartyList; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1611 = &FreeRosterPartyList; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1612 = &ROSTER_CollectPartiesIntoPartyList; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1613 = &ROSTER_SortPartyListsByPartyId; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1614 = &ROSTER_MoveRosterPlayerToFrontOfParty; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1615 = &ROSTER_GroupPlayersIntoParties; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1616 = &ROSTER_SortAllParties; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1617 = &ROSTER_FlattenPartyListsIntoSingleRosterChain; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1618 = &ROSTER_MoveRosterPlayerToFront; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1619 = &ROSTER_RebuildPlayerParty; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1620 = &ROSTER_SetArenaScore; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1621 = &Unreferenced_00479b50; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1622 = &Unreferenced_00479b60; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1623 = &Unreferenced_00479b70; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1624 = &ROSTER_GetArenaScore; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1625 = &GetRosterLevel; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1626 = &GetRosterCharType; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1627 = &GetRosterByGUID; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1628 = &GetRosterPartyId; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1629 = &GetUnitPartyId; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1630 = &ROSTER_GetLootFlag; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1631 = &ROSTER_GetListenFlag; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1632 = &ROSTER_GetMuteFlag; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1633 = &ROSTER_GetHostileFlag; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1634 = &GetRosterInPartyBool; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1635 = &ROSTER_TogglePlayerFlag; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1636 = &ROSTER_ToggleLootAndSend; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1637 = &ROSTER_ToggleListenAndSend; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1638 = &ROSTER_ToggleMuteAndSend; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1639 = &ClickParty_i; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1640 = &ROSTER_LeaveParty; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1641 = &LeaveParty; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1642 = &ROSTER_ToggleHostileAndSend; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1643 = &CheckRostersArePartied; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1644 = &GetRosterGUID; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1645 = &SetRosterHpAndArea; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1646 = &SetRosterPosition; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1647 = &ROSTER_CheckPlayerInSameParty; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1648 = &GetRosterHP; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1649 = &ROSTER_CheckPlayerNotHostile; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1650 = &GetRosterPosition; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1651 = &GetRosterArea; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1652 = &GetRosterNameByGUID; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1653 = &GetPlayerRosterName; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1654 = &SetRosterPortalGuidAndDestArea; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1655 = &GetPortalOwnerName; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1656 = &CheckIfUnitHasPartiedRosters; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1657 = &GetPlayerList; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1658 = &SetRosterPartyId; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1659 = &SetRosterInParty; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1660 = &ROSTER_SetPlayerHostileFlag; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1661 = &AllocRosterOther; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1662 = &FreeAllRosterPlayer; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1663 = &ROSTER_CheckPlayerCanLoot; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1664 = &ROSTER_CheckPlayersInSameParty; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1665 = &ROSTER_CheckAnyPlayerHostileToMe; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1666 = &ROSTER_HasIncomingHostile; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1667 = &ROSTER_HasOutgoingHostile; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1668 = &ROSTER_HasIncomingLoot; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1669 = &ROSTER_HasOutgoingLoot; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1670 = &RosterIsFemale; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1671 = &SetRosterPlayerHpPercent; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1672 = &GetRosterPlayerHpPercent; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1673 = &ROSTER_AllocOrUpdatePlayer; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1674 = &ROSTER_UpdatePlayerPartyInfo; }
-namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1675 = &PlayerLeft; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1597 = &ROSTER_HasLinkedGUID; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1598 = &GetRosterPlayerByGUID; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1599 = &GetPlayerRoster; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1600 = &GetRosterByGuidOrName; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1601 = &ROSTER_InitializeFields; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1602 = &FreeRosterLinkList; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1603 = &ClearBothRosterLists; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1604 = &GetNextRosterPlayer; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1605 = &GetRosterName; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1606 = &ROSTER_SortByName; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1607 = &Unreferenced_004796b0; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1608 = &ROSTER_SortByLevel; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1609 = &Unreferenced_00479740; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1610 = &Unreferenced_00479750; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1611 = &AllocRosterPartyList; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1612 = &FreeRosterPartyList; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1613 = &ROSTER_CollectPartiesIntoPartyList; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1614 = &ROSTER_SortPartyListsByPartyId; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1615 = &ROSTER_MoveRosterPlayerToFrontOfParty; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1616 = &ROSTER_GroupPlayersIntoParties; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1617 = &ROSTER_SortAllParties; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1618 = &ROSTER_FlattenPartyListsIntoSingleRosterChain; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1619 = &ROSTER_MoveRosterPlayerToFront; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1620 = &ROSTER_RebuildPlayerParty; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1621 = &ROSTER_SetArenaScore; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1622 = &Unreferenced_00479b50; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1623 = &Unreferenced_00479b60; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1624 = &Unreferenced_00479b70; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1625 = &ROSTER_GetArenaScore; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1626 = &GetRosterLevel; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1627 = &GetRosterCharType; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1628 = &GetRosterByGUID; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1629 = &GetRosterPartyId; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1630 = &GetUnitPartyId; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1631 = &ROSTER_GetLootFlag; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1632 = &ROSTER_GetListenFlag; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1633 = &ROSTER_GetMuteFlag; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1634 = &ROSTER_GetHostileFlag; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1635 = &GetRosterInPartyBool; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1636 = &ROSTER_TogglePlayerFlag; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1637 = &ROSTER_ToggleLootAndSend; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1638 = &ROSTER_ToggleListenAndSend; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1639 = &ROSTER_ToggleMuteAndSend; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1640 = &ClickParty_i; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1641 = &ROSTER_LeaveParty; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1642 = &LeaveParty; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1643 = &ROSTER_ToggleHostileAndSend; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1644 = &CheckRostersArePartied; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1645 = &GetRosterGUID; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1646 = &SetRosterHpAndArea; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1647 = &SetRosterPosition; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1648 = &ROSTER_CheckPlayerInSameParty; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1649 = &GetRosterHP; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1650 = &ROSTER_CheckPlayerNotHostile; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1651 = &GetRosterPosition; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1652 = &GetRosterArea; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1653 = &GetRosterNameByGUID; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1654 = &GetPlayerRosterName; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1655 = &SetRosterPortalGuidAndDestArea; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1656 = &GetPortalOwnerName; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1657 = &CheckIfUnitHasPartiedRosters; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1658 = &GetPlayerList; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1659 = &SetRosterPartyId; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1660 = &SetRosterInParty; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1661 = &ROSTER_SetPlayerHostileFlag; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1662 = &AllocRosterOther; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1663 = &FreeAllRosterPlayer; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1664 = &ROSTER_CheckPlayerCanLoot; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1665 = &ROSTER_CheckPlayersInSameParty; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1666 = &ROSTER_CheckAnyPlayerHostileToMe; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1667 = &ROSTER_HasIncomingHostile; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1668 = &ROSTER_HasOutgoingHostile; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1669 = &ROSTER_HasIncomingLoot; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1670 = &ROSTER_HasOutgoingLoot; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1671 = &RosterIsFemale; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1672 = &SetRosterPlayerHpPercent; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1673 = &GetRosterPlayerHpPercent; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1674 = &ROSTER_AllocOrUpdatePlayer; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1675 = &ROSTER_UpdatePlayerPartyInfo; }
+namespace D2Client::GAME::Roster { constexpr auto d2lua_ov_1676 = &PlayerLeft; }
 
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_HasLinkedGUID", ::D2Client::GAME::Roster::d2lua_ov_1596, "npn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterPlayerByGUID", ::D2Client::GAME::Roster::d2lua_ov_1597, "pn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetPlayerRoster", ::D2Client::GAME::Roster::d2lua_ov_1598, "p");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterByGuidOrName", ::D2Client::GAME::Roster::d2lua_ov_1599, "ppn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_InitializeFields", ::D2Client::GAME::Roster::d2lua_ov_1600, "vpppnnnnnnp");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.FreeRosterLinkList", ::D2Client::GAME::Roster::d2lua_ov_1601, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ClearBothRosterLists", ::D2Client::GAME::Roster::d2lua_ov_1602, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetNextRosterPlayer", ::D2Client::GAME::Roster::d2lua_ov_1603, "pp");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterName", ::D2Client::GAME::Roster::d2lua_ov_1604, "pp");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_SortByName", ::D2Client::GAME::Roster::d2lua_ov_1605, "pp");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.Unreferenced_004796b0", ::D2Client::GAME::Roster::d2lua_ov_1606, "p");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_SortByLevel", ::D2Client::GAME::Roster::d2lua_ov_1607, "pp");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.Unreferenced_00479740", ::D2Client::GAME::Roster::d2lua_ov_1608, "p");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.Unreferenced_00479750", ::D2Client::GAME::Roster::d2lua_ov_1609, "pn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.AllocRosterPartyList", ::D2Client::GAME::Roster::d2lua_ov_1610, "vn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.FreeRosterPartyList", ::D2Client::GAME::Roster::d2lua_ov_1611, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_CollectPartiesIntoPartyList", ::D2Client::GAME::Roster::d2lua_ov_1612, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_SortPartyListsByPartyId", ::D2Client::GAME::Roster::d2lua_ov_1613, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_MoveRosterPlayerToFrontOfParty", ::D2Client::GAME::Roster::d2lua_ov_1614, "vnn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_GroupPlayersIntoParties", ::D2Client::GAME::Roster::d2lua_ov_1615, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_SortAllParties", ::D2Client::GAME::Roster::d2lua_ov_1616, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_FlattenPartyListsIntoSingleRosterChain", ::D2Client::GAME::Roster::d2lua_ov_1617, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_MoveRosterPlayerToFront", ::D2Client::GAME::Roster::d2lua_ov_1618, "vn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_RebuildPlayerParty", ::D2Client::GAME::Roster::d2lua_ov_1619, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_SetArenaScore", ::D2Client::GAME::Roster::d2lua_ov_1620, "vnn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.Unreferenced_00479b50", ::D2Client::GAME::Roster::d2lua_ov_1621, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.Unreferenced_00479b60", ::D2Client::GAME::Roster::d2lua_ov_1622, "nn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.Unreferenced_00479b70", ::D2Client::GAME::Roster::d2lua_ov_1623, "nn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_GetArenaScore", ::D2Client::GAME::Roster::d2lua_ov_1624, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterLevel", ::D2Client::GAME::Roster::d2lua_ov_1625, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterCharType", ::D2Client::GAME::Roster::d2lua_ov_1626, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterByGUID", ::D2Client::GAME::Roster::d2lua_ov_1627, "pn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterPartyId", ::D2Client::GAME::Roster::d2lua_ov_1628, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetUnitPartyId", ::D2Client::GAME::Roster::d2lua_ov_1629, "nw");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_GetLootFlag", ::D2Client::GAME::Roster::d2lua_ov_1630, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_GetListenFlag", ::D2Client::GAME::Roster::d2lua_ov_1631, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_GetMuteFlag", ::D2Client::GAME::Roster::d2lua_ov_1632, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_GetHostileFlag", ::D2Client::GAME::Roster::d2lua_ov_1633, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterInPartyBool", ::D2Client::GAME::Roster::d2lua_ov_1634, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_TogglePlayerFlag", ::D2Client::GAME::Roster::d2lua_ov_1635, "vpn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_ToggleLootAndSend", ::D2Client::GAME::Roster::d2lua_ov_1636, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_ToggleListenAndSend", ::D2Client::GAME::Roster::d2lua_ov_1637, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_ToggleMuteAndSend", ::D2Client::GAME::Roster::d2lua_ov_1638, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ClickParty_i", ::D2Client::GAME::Roster::d2lua_ov_1639, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_LeaveParty", ::D2Client::GAME::Roster::d2lua_ov_1640, "p");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.LeaveParty", ::D2Client::GAME::Roster::d2lua_ov_1641, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_ToggleHostileAndSend", ::D2Client::GAME::Roster::d2lua_ov_1642, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.CheckRostersArePartied", ::D2Client::GAME::Roster::d2lua_ov_1643, "nnn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterGUID", ::D2Client::GAME::Roster::d2lua_ov_1644, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.SetRosterHpAndArea", ::D2Client::GAME::Roster::d2lua_ov_1645, "vnnn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.SetRosterPosition", ::D2Client::GAME::Roster::d2lua_ov_1646, "vnnn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_CheckPlayerInSameParty", ::D2Client::GAME::Roster::d2lua_ov_1647, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterHP", ::D2Client::GAME::Roster::d2lua_ov_1648, "nn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_CheckPlayerNotHostile", ::D2Client::GAME::Roster::d2lua_ov_1649, "nn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterPosition", ::D2Client::GAME::Roster::d2lua_ov_1650, "vppp");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterArea", ::D2Client::GAME::Roster::d2lua_ov_1651, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterNameByGUID", ::D2Client::GAME::Roster::d2lua_ov_1652, "pn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetPlayerRosterName", ::D2Client::GAME::Roster::d2lua_ov_1653, "pw");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.SetRosterPortalGuidAndDestArea", ::D2Client::GAME::Roster::d2lua_ov_1654, "vnnn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetPortalOwnerName", ::D2Client::GAME::Roster::d2lua_ov_1655, "pn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.CheckIfUnitHasPartiedRosters", ::D2Client::GAME::Roster::d2lua_ov_1656, "nw");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetPlayerList", ::D2Client::GAME::Roster::d2lua_ov_1657, "pn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.SetRosterPartyId", ::D2Client::GAME::Roster::d2lua_ov_1658, "vnn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.SetRosterInParty", ::D2Client::GAME::Roster::d2lua_ov_1659, "vnn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_SetPlayerHostileFlag", ::D2Client::GAME::Roster::d2lua_ov_1660, "vnnn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.AllocRosterOther", ::D2Client::GAME::Roster::d2lua_ov_1661, "vnn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.FreeAllRosterPlayer", ::D2Client::GAME::Roster::d2lua_ov_1662, "vnn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_CheckPlayerCanLoot", ::D2Client::GAME::Roster::d2lua_ov_1663, "nnn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_CheckPlayersInSameParty", ::D2Client::GAME::Roster::d2lua_ov_1664, "nnn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_CheckAnyPlayerHostileToMe", ::D2Client::GAME::Roster::d2lua_ov_1665, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_HasIncomingHostile", ::D2Client::GAME::Roster::d2lua_ov_1666, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_HasOutgoingHostile", ::D2Client::GAME::Roster::d2lua_ov_1667, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_HasIncomingLoot", ::D2Client::GAME::Roster::d2lua_ov_1668, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_HasOutgoingLoot", ::D2Client::GAME::Roster::d2lua_ov_1669, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.RosterIsFemale", ::D2Client::GAME::Roster::d2lua_ov_1670, "np");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.SetRosterPlayerHpPercent", ::D2Client::GAME::Roster::d2lua_ov_1671, "vnn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterPlayerHpPercent", ::D2Client::GAME::Roster::d2lua_ov_1672, "nn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_AllocOrUpdatePlayer", ::D2Client::GAME::Roster::d2lua_ov_1673, "vnnpnnnnnpp");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_UpdatePlayerPartyInfo", ::D2Client::GAME::Roster::d2lua_ov_1674, "vnnnnn");
-D2LUA_OV_CHECK("D2Client.GAME.Roster.PlayerLeft", ::D2Client::GAME::Roster::d2lua_ov_1675, "vn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_HasLinkedGUID", ::D2Client::GAME::Roster::d2lua_ov_1597, "npn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterPlayerByGUID", ::D2Client::GAME::Roster::d2lua_ov_1598, "pn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetPlayerRoster", ::D2Client::GAME::Roster::d2lua_ov_1599, "p");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterByGuidOrName", ::D2Client::GAME::Roster::d2lua_ov_1600, "ppn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_InitializeFields", ::D2Client::GAME::Roster::d2lua_ov_1601, "vpppnnnnnnp");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.FreeRosterLinkList", ::D2Client::GAME::Roster::d2lua_ov_1602, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ClearBothRosterLists", ::D2Client::GAME::Roster::d2lua_ov_1603, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetNextRosterPlayer", ::D2Client::GAME::Roster::d2lua_ov_1604, "pp");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterName", ::D2Client::GAME::Roster::d2lua_ov_1605, "pp");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_SortByName", ::D2Client::GAME::Roster::d2lua_ov_1606, "pp");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.Unreferenced_004796b0", ::D2Client::GAME::Roster::d2lua_ov_1607, "p");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_SortByLevel", ::D2Client::GAME::Roster::d2lua_ov_1608, "pp");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.Unreferenced_00479740", ::D2Client::GAME::Roster::d2lua_ov_1609, "p");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.Unreferenced_00479750", ::D2Client::GAME::Roster::d2lua_ov_1610, "pn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.AllocRosterPartyList", ::D2Client::GAME::Roster::d2lua_ov_1611, "vn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.FreeRosterPartyList", ::D2Client::GAME::Roster::d2lua_ov_1612, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_CollectPartiesIntoPartyList", ::D2Client::GAME::Roster::d2lua_ov_1613, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_SortPartyListsByPartyId", ::D2Client::GAME::Roster::d2lua_ov_1614, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_MoveRosterPlayerToFrontOfParty", ::D2Client::GAME::Roster::d2lua_ov_1615, "vnn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_GroupPlayersIntoParties", ::D2Client::GAME::Roster::d2lua_ov_1616, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_SortAllParties", ::D2Client::GAME::Roster::d2lua_ov_1617, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_FlattenPartyListsIntoSingleRosterChain", ::D2Client::GAME::Roster::d2lua_ov_1618, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_MoveRosterPlayerToFront", ::D2Client::GAME::Roster::d2lua_ov_1619, "vn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_RebuildPlayerParty", ::D2Client::GAME::Roster::d2lua_ov_1620, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_SetArenaScore", ::D2Client::GAME::Roster::d2lua_ov_1621, "vnn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.Unreferenced_00479b50", ::D2Client::GAME::Roster::d2lua_ov_1622, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.Unreferenced_00479b60", ::D2Client::GAME::Roster::d2lua_ov_1623, "nn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.Unreferenced_00479b70", ::D2Client::GAME::Roster::d2lua_ov_1624, "nn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_GetArenaScore", ::D2Client::GAME::Roster::d2lua_ov_1625, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterLevel", ::D2Client::GAME::Roster::d2lua_ov_1626, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterCharType", ::D2Client::GAME::Roster::d2lua_ov_1627, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterByGUID", ::D2Client::GAME::Roster::d2lua_ov_1628, "pn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterPartyId", ::D2Client::GAME::Roster::d2lua_ov_1629, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetUnitPartyId", ::D2Client::GAME::Roster::d2lua_ov_1630, "nw");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_GetLootFlag", ::D2Client::GAME::Roster::d2lua_ov_1631, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_GetListenFlag", ::D2Client::GAME::Roster::d2lua_ov_1632, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_GetMuteFlag", ::D2Client::GAME::Roster::d2lua_ov_1633, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_GetHostileFlag", ::D2Client::GAME::Roster::d2lua_ov_1634, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterInPartyBool", ::D2Client::GAME::Roster::d2lua_ov_1635, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_TogglePlayerFlag", ::D2Client::GAME::Roster::d2lua_ov_1636, "vpn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_ToggleLootAndSend", ::D2Client::GAME::Roster::d2lua_ov_1637, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_ToggleListenAndSend", ::D2Client::GAME::Roster::d2lua_ov_1638, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_ToggleMuteAndSend", ::D2Client::GAME::Roster::d2lua_ov_1639, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ClickParty_i", ::D2Client::GAME::Roster::d2lua_ov_1640, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_LeaveParty", ::D2Client::GAME::Roster::d2lua_ov_1641, "p");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.LeaveParty", ::D2Client::GAME::Roster::d2lua_ov_1642, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_ToggleHostileAndSend", ::D2Client::GAME::Roster::d2lua_ov_1643, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.CheckRostersArePartied", ::D2Client::GAME::Roster::d2lua_ov_1644, "nnn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterGUID", ::D2Client::GAME::Roster::d2lua_ov_1645, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.SetRosterHpAndArea", ::D2Client::GAME::Roster::d2lua_ov_1646, "vnnn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.SetRosterPosition", ::D2Client::GAME::Roster::d2lua_ov_1647, "vnnn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_CheckPlayerInSameParty", ::D2Client::GAME::Roster::d2lua_ov_1648, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterHP", ::D2Client::GAME::Roster::d2lua_ov_1649, "nn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_CheckPlayerNotHostile", ::D2Client::GAME::Roster::d2lua_ov_1650, "nn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterPosition", ::D2Client::GAME::Roster::d2lua_ov_1651, "vppp");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterArea", ::D2Client::GAME::Roster::d2lua_ov_1652, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterNameByGUID", ::D2Client::GAME::Roster::d2lua_ov_1653, "pn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetPlayerRosterName", ::D2Client::GAME::Roster::d2lua_ov_1654, "pw");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.SetRosterPortalGuidAndDestArea", ::D2Client::GAME::Roster::d2lua_ov_1655, "vnnn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetPortalOwnerName", ::D2Client::GAME::Roster::d2lua_ov_1656, "pn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.CheckIfUnitHasPartiedRosters", ::D2Client::GAME::Roster::d2lua_ov_1657, "nw");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetPlayerList", ::D2Client::GAME::Roster::d2lua_ov_1658, "pn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.SetRosterPartyId", ::D2Client::GAME::Roster::d2lua_ov_1659, "vnn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.SetRosterInParty", ::D2Client::GAME::Roster::d2lua_ov_1660, "vnn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_SetPlayerHostileFlag", ::D2Client::GAME::Roster::d2lua_ov_1661, "vnnn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.AllocRosterOther", ::D2Client::GAME::Roster::d2lua_ov_1662, "vnn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.FreeAllRosterPlayer", ::D2Client::GAME::Roster::d2lua_ov_1663, "vnn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_CheckPlayerCanLoot", ::D2Client::GAME::Roster::d2lua_ov_1664, "nnn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_CheckPlayersInSameParty", ::D2Client::GAME::Roster::d2lua_ov_1665, "nnn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_CheckAnyPlayerHostileToMe", ::D2Client::GAME::Roster::d2lua_ov_1666, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_HasIncomingHostile", ::D2Client::GAME::Roster::d2lua_ov_1667, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_HasOutgoingHostile", ::D2Client::GAME::Roster::d2lua_ov_1668, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_HasIncomingLoot", ::D2Client::GAME::Roster::d2lua_ov_1669, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_HasOutgoingLoot", ::D2Client::GAME::Roster::d2lua_ov_1670, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.RosterIsFemale", ::D2Client::GAME::Roster::d2lua_ov_1671, "np");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.SetRosterPlayerHpPercent", ::D2Client::GAME::Roster::d2lua_ov_1672, "vnn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.GetRosterPlayerHpPercent", ::D2Client::GAME::Roster::d2lua_ov_1673, "nn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_AllocOrUpdatePlayer", ::D2Client::GAME::Roster::d2lua_ov_1674, "vnnpnnnnnpp");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.ROSTER_UpdatePlayerPartyInfo", ::D2Client::GAME::Roster::d2lua_ov_1675, "vnnnnn");
+D2LUA_OV_CHECK("D2Client.GAME.Roster.PlayerLeft", ::D2Client::GAME::Roster::d2lua_ov_1676, "vn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1596, "D2Client.GAME.Roster.ROSTER_HasLinkedGUID", ::D2Client::GAME::Roster::d2lua_ov_1596, 4, "npn", "D2RosterStrc"),
-    D2LUA_OV(1597, "D2Client.GAME.Roster.GetRosterPlayerByGUID", ::D2Client::GAME::Roster::d2lua_ov_1597, 4, "pn", "D2RosterStrc"),
-    D2LUA_OV(1598, "D2Client.GAME.Roster.GetPlayerRoster", ::D2Client::GAME::Roster::d2lua_ov_1598, 4, "p", "D2RosterStrc"),
-    D2LUA_OV(1599, "D2Client.GAME.Roster.GetRosterByGuidOrName", ::D2Client::GAME::Roster::d2lua_ov_1599, 4, "ppn", "D2RosterStrc|char"),
-    D2LUA_OV(1600, "D2Client.GAME.Roster.ROSTER_InitializeFields", ::D2Client::GAME::Roster::d2lua_ov_1600, 4, "vpppnnnnnnp", "D2RosterStrc|char|char|char"),
-    D2LUA_OV(1601, "D2Client.GAME.Roster.FreeRosterLinkList", ::D2Client::GAME::Roster::d2lua_ov_1601, 4, "vp", "D2RosterStrc"),
-    D2LUA_OV(1602, "D2Client.GAME.Roster.ClearBothRosterLists", ::D2Client::GAME::Roster::d2lua_ov_1602, 4, "v", ""),
-    D2LUA_OV(1603, "D2Client.GAME.Roster.GetNextRosterPlayer", ::D2Client::GAME::Roster::d2lua_ov_1603, 4, "pp", "D2RosterStrc|D2RosterStrc"),
-    D2LUA_OV(1604, "D2Client.GAME.Roster.GetRosterName", ::D2Client::GAME::Roster::d2lua_ov_1604, 4, "pp", "char|D2RosterStrc"),
-    D2LUA_OV(1605, "D2Client.GAME.Roster.ROSTER_SortByName", ::D2Client::GAME::Roster::d2lua_ov_1605, 4, "pp", "D2RosterStrc|D2RosterStrc"),
-    D2LUA_OV(1606, "D2Client.GAME.Roster.Unreferenced_004796b0", ::D2Client::GAME::Roster::d2lua_ov_1606, 4, "p", "D2RosterStrc"),
-    D2LUA_OV(1607, "D2Client.GAME.Roster.ROSTER_SortByLevel", ::D2Client::GAME::Roster::d2lua_ov_1607, 4, "pp", "D2RosterStrc|D2RosterStrc"),
-    D2LUA_OV(1608, "D2Client.GAME.Roster.Unreferenced_00479740", ::D2Client::GAME::Roster::d2lua_ov_1608, 4, "p", "D2RosterStrc"),
-    D2LUA_OV(1609, "D2Client.GAME.Roster.Unreferenced_00479750", ::D2Client::GAME::Roster::d2lua_ov_1609, 4, "pn", "D2RosterPartyListStrc"),
-    D2LUA_OV(1610, "D2Client.GAME.Roster.AllocRosterPartyList", ::D2Client::GAME::Roster::d2lua_ov_1610, 4, "vn", ""),
-    D2LUA_OV(1611, "D2Client.GAME.Roster.FreeRosterPartyList", ::D2Client::GAME::Roster::d2lua_ov_1611, 4, "v", ""),
-    D2LUA_OV(1612, "D2Client.GAME.Roster.ROSTER_CollectPartiesIntoPartyList", ::D2Client::GAME::Roster::d2lua_ov_1612, 4, "vp", "D2RosterPartyListStrc"),
-    D2LUA_OV(1613, "D2Client.GAME.Roster.ROSTER_SortPartyListsByPartyId", ::D2Client::GAME::Roster::d2lua_ov_1613, 4, "v", ""),
-    D2LUA_OV(1614, "D2Client.GAME.Roster.ROSTER_MoveRosterPlayerToFrontOfParty", ::D2Client::GAME::Roster::d2lua_ov_1614, 4, "vnn", ""),
-    D2LUA_OV(1615, "D2Client.GAME.Roster.ROSTER_GroupPlayersIntoParties", ::D2Client::GAME::Roster::d2lua_ov_1615, 4, "v", ""),
-    D2LUA_OV(1616, "D2Client.GAME.Roster.ROSTER_SortAllParties", ::D2Client::GAME::Roster::d2lua_ov_1616, 4, "v", ""),
-    D2LUA_OV(1617, "D2Client.GAME.Roster.ROSTER_FlattenPartyListsIntoSingleRosterChain", ::D2Client::GAME::Roster::d2lua_ov_1617, 4, "v", ""),
-    D2LUA_OV(1618, "D2Client.GAME.Roster.ROSTER_MoveRosterPlayerToFront", ::D2Client::GAME::Roster::d2lua_ov_1618, 4, "vn", ""),
-    D2LUA_OV(1619, "D2Client.GAME.Roster.ROSTER_RebuildPlayerParty", ::D2Client::GAME::Roster::d2lua_ov_1619, 4, "v", ""),
-    D2LUA_OV(1620, "D2Client.GAME.Roster.ROSTER_SetArenaScore", ::D2Client::GAME::Roster::d2lua_ov_1620, 4, "vnn", ""),
-    D2LUA_OV(1621, "D2Client.GAME.Roster.Unreferenced_00479b50", ::D2Client::GAME::Roster::d2lua_ov_1621, 4, "np", "D2RosterStrc"),
-    D2LUA_OV(1622, "D2Client.GAME.Roster.Unreferenced_00479b60", ::D2Client::GAME::Roster::d2lua_ov_1622, 4, "nn", ""),
-    D2LUA_OV(1623, "D2Client.GAME.Roster.Unreferenced_00479b70", ::D2Client::GAME::Roster::d2lua_ov_1623, 4, "nn", ""),
-    D2LUA_OV(1624, "D2Client.GAME.Roster.ROSTER_GetArenaScore", ::D2Client::GAME::Roster::d2lua_ov_1624, 4, "np", "D2RosterStrc"),
-    D2LUA_OV(1625, "D2Client.GAME.Roster.GetRosterLevel", ::D2Client::GAME::Roster::d2lua_ov_1625, 4, "np", "D2RosterStrc"),
-    D2LUA_OV(1626, "D2Client.GAME.Roster.GetRosterCharType", ::D2Client::GAME::Roster::d2lua_ov_1626, 4, "np", "D2RosterStrc"),
-    D2LUA_OV(1627, "D2Client.GAME.Roster.GetRosterByGUID", ::D2Client::GAME::Roster::d2lua_ov_1627, 4, "pn", "D2RosterStrc"),
-    D2LUA_OV(1628, "D2Client.GAME.Roster.GetRosterPartyId", ::D2Client::GAME::Roster::d2lua_ov_1628, 4, "np", "D2RosterStrc"),
-    D2LUA_OV(1629, "D2Client.GAME.Roster.GetUnitPartyId", ::D2Client::GAME::Roster::d2lua_ov_1629, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1630, "D2Client.GAME.Roster.ROSTER_GetLootFlag", ::D2Client::GAME::Roster::d2lua_ov_1630, 4, "np", "D2RosterStrc"),
-    D2LUA_OV(1631, "D2Client.GAME.Roster.ROSTER_GetListenFlag", ::D2Client::GAME::Roster::d2lua_ov_1631, 4, "np", "D2RosterStrc"),
-    D2LUA_OV(1632, "D2Client.GAME.Roster.ROSTER_GetMuteFlag", ::D2Client::GAME::Roster::d2lua_ov_1632, 4, "np", "D2RosterStrc"),
-    D2LUA_OV(1633, "D2Client.GAME.Roster.ROSTER_GetHostileFlag", ::D2Client::GAME::Roster::d2lua_ov_1633, 4, "np", "D2RosterStrc"),
-    D2LUA_OV(1634, "D2Client.GAME.Roster.GetRosterInPartyBool", ::D2Client::GAME::Roster::d2lua_ov_1634, 4, "np", "D2RosterStrc"),
-    D2LUA_OV(1635, "D2Client.GAME.Roster.ROSTER_TogglePlayerFlag", ::D2Client::GAME::Roster::d2lua_ov_1635, 4, "vpn", "D2RosterStrc"),
-    D2LUA_OV(1636, "D2Client.GAME.Roster.ROSTER_ToggleLootAndSend", ::D2Client::GAME::Roster::d2lua_ov_1636, 4, "vp", "D2RosterStrc"),
-    D2LUA_OV(1637, "D2Client.GAME.Roster.ROSTER_ToggleListenAndSend", ::D2Client::GAME::Roster::d2lua_ov_1637, 4, "vp", "D2RosterStrc"),
-    D2LUA_OV(1638, "D2Client.GAME.Roster.ROSTER_ToggleMuteAndSend", ::D2Client::GAME::Roster::d2lua_ov_1638, 4, "vp", "D2RosterStrc"),
-    D2LUA_OV(1639, "D2Client.GAME.Roster.ClickParty_i", ::D2Client::GAME::Roster::d2lua_ov_1639, 4, "vp", "D2RosterStrc"),
-    D2LUA_OV(1640, "D2Client.GAME.Roster.ROSTER_LeaveParty", ::D2Client::GAME::Roster::d2lua_ov_1640, 4, "p", "D2RosterStrc"),
-    D2LUA_OV(1641, "D2Client.GAME.Roster.LeaveParty", ::D2Client::GAME::Roster::d2lua_ov_1641, 4, "v", ""),
-    D2LUA_OV(1642, "D2Client.GAME.Roster.ROSTER_ToggleHostileAndSend", ::D2Client::GAME::Roster::d2lua_ov_1642, 4, "vp", "D2RosterStrc"),
-    D2LUA_OV(1643, "D2Client.GAME.Roster.CheckRostersArePartied", ::D2Client::GAME::Roster::d2lua_ov_1643, 4, "nnn", ""),
-    D2LUA_OV(1644, "D2Client.GAME.Roster.GetRosterGUID", ::D2Client::GAME::Roster::d2lua_ov_1644, 4, "np", "D2RosterStrc"),
-    D2LUA_OV(1645, "D2Client.GAME.Roster.SetRosterHpAndArea", ::D2Client::GAME::Roster::d2lua_ov_1645, 4, "vnnn", ""),
-    D2LUA_OV(1646, "D2Client.GAME.Roster.SetRosterPosition", ::D2Client::GAME::Roster::d2lua_ov_1646, 4, "vnnn", ""),
-    D2LUA_OV(1647, "D2Client.GAME.Roster.ROSTER_CheckPlayerInSameParty", ::D2Client::GAME::Roster::d2lua_ov_1647, 4, "np", "D2RosterStrc"),
-    D2LUA_OV(1648, "D2Client.GAME.Roster.GetRosterHP", ::D2Client::GAME::Roster::d2lua_ov_1648, 4, "nn", ""),
-    D2LUA_OV(1649, "D2Client.GAME.Roster.ROSTER_CheckPlayerNotHostile", ::D2Client::GAME::Roster::d2lua_ov_1649, 4, "nn", ""),
-    D2LUA_OV(1650, "D2Client.GAME.Roster.GetRosterPosition", ::D2Client::GAME::Roster::d2lua_ov_1650, 4, "vppp", "D2RosterStrc|int|int"),
-    D2LUA_OV(1651, "D2Client.GAME.Roster.GetRosterArea", ::D2Client::GAME::Roster::d2lua_ov_1651, 4, "np", "D2RosterStrc"),
-    D2LUA_OV(1652, "D2Client.GAME.Roster.GetRosterNameByGUID", ::D2Client::GAME::Roster::d2lua_ov_1652, 4, "pn", "char"),
-    D2LUA_OV(1653, "D2Client.GAME.Roster.GetPlayerRosterName", ::D2Client::GAME::Roster::d2lua_ov_1653, 4, "pw", "char|D2UnitStrc"),
-    D2LUA_OV(1654, "D2Client.GAME.Roster.SetRosterPortalGuidAndDestArea", ::D2Client::GAME::Roster::d2lua_ov_1654, 4, "vnnn", ""),
-    D2LUA_OV(1655, "D2Client.GAME.Roster.GetPortalOwnerName", ::D2Client::GAME::Roster::d2lua_ov_1655, 4, "pn", "char"),
-    D2LUA_OV(1656, "D2Client.GAME.Roster.CheckIfUnitHasPartiedRosters", ::D2Client::GAME::Roster::d2lua_ov_1656, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1657, "D2Client.GAME.Roster.GetPlayerList", ::D2Client::GAME::Roster::d2lua_ov_1657, 4, "pn", "D2PlayerListStrc"),
-    D2LUA_OV(1658, "D2Client.GAME.Roster.SetRosterPartyId", ::D2Client::GAME::Roster::d2lua_ov_1658, 4, "vnn", ""),
-    D2LUA_OV(1659, "D2Client.GAME.Roster.SetRosterInParty", ::D2Client::GAME::Roster::d2lua_ov_1659, 4, "vnn", ""),
-    D2LUA_OV(1660, "D2Client.GAME.Roster.ROSTER_SetPlayerHostileFlag", ::D2Client::GAME::Roster::d2lua_ov_1660, 4, "vnnn", ""),
-    D2LUA_OV(1661, "D2Client.GAME.Roster.AllocRosterOther", ::D2Client::GAME::Roster::d2lua_ov_1661, 4, "vnn", ""),
-    D2LUA_OV(1662, "D2Client.GAME.Roster.FreeAllRosterPlayer", ::D2Client::GAME::Roster::d2lua_ov_1662, 4, "vnn", ""),
-    D2LUA_OV(1663, "D2Client.GAME.Roster.ROSTER_CheckPlayerCanLoot", ::D2Client::GAME::Roster::d2lua_ov_1663, 4, "nnn", ""),
-    D2LUA_OV(1664, "D2Client.GAME.Roster.ROSTER_CheckPlayersInSameParty", ::D2Client::GAME::Roster::d2lua_ov_1664, 4, "nnn", ""),
-    D2LUA_OV(1665, "D2Client.GAME.Roster.ROSTER_CheckAnyPlayerHostileToMe", ::D2Client::GAME::Roster::d2lua_ov_1665, 4, "n", ""),
-    D2LUA_OV(1666, "D2Client.GAME.Roster.ROSTER_HasIncomingHostile", ::D2Client::GAME::Roster::d2lua_ov_1666, 4, "np", "D2RosterStrc"),
-    D2LUA_OV(1667, "D2Client.GAME.Roster.ROSTER_HasOutgoingHostile", ::D2Client::GAME::Roster::d2lua_ov_1667, 4, "np", "D2RosterStrc"),
-    D2LUA_OV(1668, "D2Client.GAME.Roster.ROSTER_HasIncomingLoot", ::D2Client::GAME::Roster::d2lua_ov_1668, 4, "np", "D2RosterStrc"),
-    D2LUA_OV(1669, "D2Client.GAME.Roster.ROSTER_HasOutgoingLoot", ::D2Client::GAME::Roster::d2lua_ov_1669, 4, "np", "D2RosterStrc"),
-    D2LUA_OV(1670, "D2Client.GAME.Roster.RosterIsFemale", ::D2Client::GAME::Roster::d2lua_ov_1670, 4, "np", "D2RosterStrc"),
-    D2LUA_OV(1671, "D2Client.GAME.Roster.SetRosterPlayerHpPercent", ::D2Client::GAME::Roster::d2lua_ov_1671, 4, "vnn", ""),
-    D2LUA_OV(1672, "D2Client.GAME.Roster.GetRosterPlayerHpPercent", ::D2Client::GAME::Roster::d2lua_ov_1672, 4, "nn", ""),
-    D2LUA_OV(1673, "D2Client.GAME.Roster.ROSTER_AllocOrUpdatePlayer", ::D2Client::GAME::Roster::d2lua_ov_1673, 4, "vnnpnnnnnpp", "char|char|char"),
-    D2LUA_OV(1674, "D2Client.GAME.Roster.ROSTER_UpdatePlayerPartyInfo", ::D2Client::GAME::Roster::d2lua_ov_1674, 4, "vnnnnn", ""),
-    D2LUA_OV(1675, "D2Client.GAME.Roster.PlayerLeft", ::D2Client::GAME::Roster::d2lua_ov_1675, 4, "vn", ""),
+    D2LUA_OV(1597, "D2Client.GAME.Roster.ROSTER_HasLinkedGUID", ::D2Client::GAME::Roster::d2lua_ov_1597, 4, "npn", "D2RosterStrc"),
+    D2LUA_OV(1598, "D2Client.GAME.Roster.GetRosterPlayerByGUID", ::D2Client::GAME::Roster::d2lua_ov_1598, 4, "pn", "D2RosterStrc"),
+    D2LUA_OV(1599, "D2Client.GAME.Roster.GetPlayerRoster", ::D2Client::GAME::Roster::d2lua_ov_1599, 4, "p", "D2RosterStrc"),
+    D2LUA_OV(1600, "D2Client.GAME.Roster.GetRosterByGuidOrName", ::D2Client::GAME::Roster::d2lua_ov_1600, 4, "ppn", "D2RosterStrc|char"),
+    D2LUA_OV(1601, "D2Client.GAME.Roster.ROSTER_InitializeFields", ::D2Client::GAME::Roster::d2lua_ov_1601, 4, "vpppnnnnnnp", "D2RosterStrc|char|char|char"),
+    D2LUA_OV(1602, "D2Client.GAME.Roster.FreeRosterLinkList", ::D2Client::GAME::Roster::d2lua_ov_1602, 4, "vp", "D2RosterStrc"),
+    D2LUA_OV(1603, "D2Client.GAME.Roster.ClearBothRosterLists", ::D2Client::GAME::Roster::d2lua_ov_1603, 4, "v", ""),
+    D2LUA_OV(1604, "D2Client.GAME.Roster.GetNextRosterPlayer", ::D2Client::GAME::Roster::d2lua_ov_1604, 4, "pp", "D2RosterStrc|D2RosterStrc"),
+    D2LUA_OV(1605, "D2Client.GAME.Roster.GetRosterName", ::D2Client::GAME::Roster::d2lua_ov_1605, 4, "pp", "char|D2RosterStrc"),
+    D2LUA_OV(1606, "D2Client.GAME.Roster.ROSTER_SortByName", ::D2Client::GAME::Roster::d2lua_ov_1606, 4, "pp", "D2RosterStrc|D2RosterStrc"),
+    D2LUA_OV(1607, "D2Client.GAME.Roster.Unreferenced_004796b0", ::D2Client::GAME::Roster::d2lua_ov_1607, 4, "p", "D2RosterStrc"),
+    D2LUA_OV(1608, "D2Client.GAME.Roster.ROSTER_SortByLevel", ::D2Client::GAME::Roster::d2lua_ov_1608, 4, "pp", "D2RosterStrc|D2RosterStrc"),
+    D2LUA_OV(1609, "D2Client.GAME.Roster.Unreferenced_00479740", ::D2Client::GAME::Roster::d2lua_ov_1609, 4, "p", "D2RosterStrc"),
+    D2LUA_OV(1610, "D2Client.GAME.Roster.Unreferenced_00479750", ::D2Client::GAME::Roster::d2lua_ov_1610, 4, "pn", "D2RosterPartyListStrc"),
+    D2LUA_OV(1611, "D2Client.GAME.Roster.AllocRosterPartyList", ::D2Client::GAME::Roster::d2lua_ov_1611, 4, "vn", ""),
+    D2LUA_OV(1612, "D2Client.GAME.Roster.FreeRosterPartyList", ::D2Client::GAME::Roster::d2lua_ov_1612, 4, "v", ""),
+    D2LUA_OV(1613, "D2Client.GAME.Roster.ROSTER_CollectPartiesIntoPartyList", ::D2Client::GAME::Roster::d2lua_ov_1613, 4, "vp", "D2RosterPartyListStrc"),
+    D2LUA_OV(1614, "D2Client.GAME.Roster.ROSTER_SortPartyListsByPartyId", ::D2Client::GAME::Roster::d2lua_ov_1614, 4, "v", ""),
+    D2LUA_OV(1615, "D2Client.GAME.Roster.ROSTER_MoveRosterPlayerToFrontOfParty", ::D2Client::GAME::Roster::d2lua_ov_1615, 4, "vnn", ""),
+    D2LUA_OV(1616, "D2Client.GAME.Roster.ROSTER_GroupPlayersIntoParties", ::D2Client::GAME::Roster::d2lua_ov_1616, 4, "v", ""),
+    D2LUA_OV(1617, "D2Client.GAME.Roster.ROSTER_SortAllParties", ::D2Client::GAME::Roster::d2lua_ov_1617, 4, "v", ""),
+    D2LUA_OV(1618, "D2Client.GAME.Roster.ROSTER_FlattenPartyListsIntoSingleRosterChain", ::D2Client::GAME::Roster::d2lua_ov_1618, 4, "v", ""),
+    D2LUA_OV(1619, "D2Client.GAME.Roster.ROSTER_MoveRosterPlayerToFront", ::D2Client::GAME::Roster::d2lua_ov_1619, 4, "vn", ""),
+    D2LUA_OV(1620, "D2Client.GAME.Roster.ROSTER_RebuildPlayerParty", ::D2Client::GAME::Roster::d2lua_ov_1620, 4, "v", ""),
+    D2LUA_OV(1621, "D2Client.GAME.Roster.ROSTER_SetArenaScore", ::D2Client::GAME::Roster::d2lua_ov_1621, 4, "vnn", ""),
+    D2LUA_OV(1622, "D2Client.GAME.Roster.Unreferenced_00479b50", ::D2Client::GAME::Roster::d2lua_ov_1622, 4, "np", "D2RosterStrc"),
+    D2LUA_OV(1623, "D2Client.GAME.Roster.Unreferenced_00479b60", ::D2Client::GAME::Roster::d2lua_ov_1623, 4, "nn", ""),
+    D2LUA_OV(1624, "D2Client.GAME.Roster.Unreferenced_00479b70", ::D2Client::GAME::Roster::d2lua_ov_1624, 4, "nn", ""),
+    D2LUA_OV(1625, "D2Client.GAME.Roster.ROSTER_GetArenaScore", ::D2Client::GAME::Roster::d2lua_ov_1625, 4, "np", "D2RosterStrc"),
+    D2LUA_OV(1626, "D2Client.GAME.Roster.GetRosterLevel", ::D2Client::GAME::Roster::d2lua_ov_1626, 4, "np", "D2RosterStrc"),
+    D2LUA_OV(1627, "D2Client.GAME.Roster.GetRosterCharType", ::D2Client::GAME::Roster::d2lua_ov_1627, 4, "np", "D2RosterStrc"),
+    D2LUA_OV(1628, "D2Client.GAME.Roster.GetRosterByGUID", ::D2Client::GAME::Roster::d2lua_ov_1628, 4, "pn", "D2RosterStrc"),
+    D2LUA_OV(1629, "D2Client.GAME.Roster.GetRosterPartyId", ::D2Client::GAME::Roster::d2lua_ov_1629, 4, "np", "D2RosterStrc"),
+    D2LUA_OV(1630, "D2Client.GAME.Roster.GetUnitPartyId", ::D2Client::GAME::Roster::d2lua_ov_1630, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1631, "D2Client.GAME.Roster.ROSTER_GetLootFlag", ::D2Client::GAME::Roster::d2lua_ov_1631, 4, "np", "D2RosterStrc"),
+    D2LUA_OV(1632, "D2Client.GAME.Roster.ROSTER_GetListenFlag", ::D2Client::GAME::Roster::d2lua_ov_1632, 4, "np", "D2RosterStrc"),
+    D2LUA_OV(1633, "D2Client.GAME.Roster.ROSTER_GetMuteFlag", ::D2Client::GAME::Roster::d2lua_ov_1633, 4, "np", "D2RosterStrc"),
+    D2LUA_OV(1634, "D2Client.GAME.Roster.ROSTER_GetHostileFlag", ::D2Client::GAME::Roster::d2lua_ov_1634, 4, "np", "D2RosterStrc"),
+    D2LUA_OV(1635, "D2Client.GAME.Roster.GetRosterInPartyBool", ::D2Client::GAME::Roster::d2lua_ov_1635, 4, "np", "D2RosterStrc"),
+    D2LUA_OV(1636, "D2Client.GAME.Roster.ROSTER_TogglePlayerFlag", ::D2Client::GAME::Roster::d2lua_ov_1636, 4, "vpn", "D2RosterStrc"),
+    D2LUA_OV(1637, "D2Client.GAME.Roster.ROSTER_ToggleLootAndSend", ::D2Client::GAME::Roster::d2lua_ov_1637, 4, "vp", "D2RosterStrc"),
+    D2LUA_OV(1638, "D2Client.GAME.Roster.ROSTER_ToggleListenAndSend", ::D2Client::GAME::Roster::d2lua_ov_1638, 4, "vp", "D2RosterStrc"),
+    D2LUA_OV(1639, "D2Client.GAME.Roster.ROSTER_ToggleMuteAndSend", ::D2Client::GAME::Roster::d2lua_ov_1639, 4, "vp", "D2RosterStrc"),
+    D2LUA_OV(1640, "D2Client.GAME.Roster.ClickParty_i", ::D2Client::GAME::Roster::d2lua_ov_1640, 4, "vp", "D2RosterStrc"),
+    D2LUA_OV(1641, "D2Client.GAME.Roster.ROSTER_LeaveParty", ::D2Client::GAME::Roster::d2lua_ov_1641, 4, "p", "D2RosterStrc"),
+    D2LUA_OV(1642, "D2Client.GAME.Roster.LeaveParty", ::D2Client::GAME::Roster::d2lua_ov_1642, 4, "v", ""),
+    D2LUA_OV(1643, "D2Client.GAME.Roster.ROSTER_ToggleHostileAndSend", ::D2Client::GAME::Roster::d2lua_ov_1643, 4, "vp", "D2RosterStrc"),
+    D2LUA_OV(1644, "D2Client.GAME.Roster.CheckRostersArePartied", ::D2Client::GAME::Roster::d2lua_ov_1644, 4, "nnn", ""),
+    D2LUA_OV(1645, "D2Client.GAME.Roster.GetRosterGUID", ::D2Client::GAME::Roster::d2lua_ov_1645, 4, "np", "D2RosterStrc"),
+    D2LUA_OV(1646, "D2Client.GAME.Roster.SetRosterHpAndArea", ::D2Client::GAME::Roster::d2lua_ov_1646, 4, "vnnn", ""),
+    D2LUA_OV(1647, "D2Client.GAME.Roster.SetRosterPosition", ::D2Client::GAME::Roster::d2lua_ov_1647, 4, "vnnn", ""),
+    D2LUA_OV(1648, "D2Client.GAME.Roster.ROSTER_CheckPlayerInSameParty", ::D2Client::GAME::Roster::d2lua_ov_1648, 4, "np", "D2RosterStrc"),
+    D2LUA_OV(1649, "D2Client.GAME.Roster.GetRosterHP", ::D2Client::GAME::Roster::d2lua_ov_1649, 4, "nn", ""),
+    D2LUA_OV(1650, "D2Client.GAME.Roster.ROSTER_CheckPlayerNotHostile", ::D2Client::GAME::Roster::d2lua_ov_1650, 4, "nn", ""),
+    D2LUA_OV(1651, "D2Client.GAME.Roster.GetRosterPosition", ::D2Client::GAME::Roster::d2lua_ov_1651, 4, "vppp", "D2RosterStrc|int|int"),
+    D2LUA_OV(1652, "D2Client.GAME.Roster.GetRosterArea", ::D2Client::GAME::Roster::d2lua_ov_1652, 4, "np", "D2RosterStrc"),
+    D2LUA_OV(1653, "D2Client.GAME.Roster.GetRosterNameByGUID", ::D2Client::GAME::Roster::d2lua_ov_1653, 4, "pn", "char"),
+    D2LUA_OV(1654, "D2Client.GAME.Roster.GetPlayerRosterName", ::D2Client::GAME::Roster::d2lua_ov_1654, 4, "pw", "char|D2UnitStrc"),
+    D2LUA_OV(1655, "D2Client.GAME.Roster.SetRosterPortalGuidAndDestArea", ::D2Client::GAME::Roster::d2lua_ov_1655, 4, "vnnn", ""),
+    D2LUA_OV(1656, "D2Client.GAME.Roster.GetPortalOwnerName", ::D2Client::GAME::Roster::d2lua_ov_1656, 4, "pn", "char"),
+    D2LUA_OV(1657, "D2Client.GAME.Roster.CheckIfUnitHasPartiedRosters", ::D2Client::GAME::Roster::d2lua_ov_1657, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1658, "D2Client.GAME.Roster.GetPlayerList", ::D2Client::GAME::Roster::d2lua_ov_1658, 4, "pn", "D2PlayerListStrc"),
+    D2LUA_OV(1659, "D2Client.GAME.Roster.SetRosterPartyId", ::D2Client::GAME::Roster::d2lua_ov_1659, 4, "vnn", ""),
+    D2LUA_OV(1660, "D2Client.GAME.Roster.SetRosterInParty", ::D2Client::GAME::Roster::d2lua_ov_1660, 4, "vnn", ""),
+    D2LUA_OV(1661, "D2Client.GAME.Roster.ROSTER_SetPlayerHostileFlag", ::D2Client::GAME::Roster::d2lua_ov_1661, 4, "vnnn", ""),
+    D2LUA_OV(1662, "D2Client.GAME.Roster.AllocRosterOther", ::D2Client::GAME::Roster::d2lua_ov_1662, 4, "vnn", ""),
+    D2LUA_OV(1663, "D2Client.GAME.Roster.FreeAllRosterPlayer", ::D2Client::GAME::Roster::d2lua_ov_1663, 4, "vnn", ""),
+    D2LUA_OV(1664, "D2Client.GAME.Roster.ROSTER_CheckPlayerCanLoot", ::D2Client::GAME::Roster::d2lua_ov_1664, 4, "nnn", ""),
+    D2LUA_OV(1665, "D2Client.GAME.Roster.ROSTER_CheckPlayersInSameParty", ::D2Client::GAME::Roster::d2lua_ov_1665, 4, "nnn", ""),
+    D2LUA_OV(1666, "D2Client.GAME.Roster.ROSTER_CheckAnyPlayerHostileToMe", ::D2Client::GAME::Roster::d2lua_ov_1666, 4, "n", ""),
+    D2LUA_OV(1667, "D2Client.GAME.Roster.ROSTER_HasIncomingHostile", ::D2Client::GAME::Roster::d2lua_ov_1667, 4, "np", "D2RosterStrc"),
+    D2LUA_OV(1668, "D2Client.GAME.Roster.ROSTER_HasOutgoingHostile", ::D2Client::GAME::Roster::d2lua_ov_1668, 4, "np", "D2RosterStrc"),
+    D2LUA_OV(1669, "D2Client.GAME.Roster.ROSTER_HasIncomingLoot", ::D2Client::GAME::Roster::d2lua_ov_1669, 4, "np", "D2RosterStrc"),
+    D2LUA_OV(1670, "D2Client.GAME.Roster.ROSTER_HasOutgoingLoot", ::D2Client::GAME::Roster::d2lua_ov_1670, 4, "np", "D2RosterStrc"),
+    D2LUA_OV(1671, "D2Client.GAME.Roster.RosterIsFemale", ::D2Client::GAME::Roster::d2lua_ov_1671, 4, "np", "D2RosterStrc"),
+    D2LUA_OV(1672, "D2Client.GAME.Roster.SetRosterPlayerHpPercent", ::D2Client::GAME::Roster::d2lua_ov_1672, 4, "vnn", ""),
+    D2LUA_OV(1673, "D2Client.GAME.Roster.GetRosterPlayerHpPercent", ::D2Client::GAME::Roster::d2lua_ov_1673, 4, "nn", ""),
+    D2LUA_OV(1674, "D2Client.GAME.Roster.ROSTER_AllocOrUpdatePlayer", ::D2Client::GAME::Roster::d2lua_ov_1674, 4, "vnnpnnnnnpp", "char|char|char"),
+    D2LUA_OV(1675, "D2Client.GAME.Roster.ROSTER_UpdatePlayerPartyInfo", ::D2Client::GAME::Roster::d2lua_ov_1675, 4, "vnnnnn", ""),
+    D2LUA_OV(1676, "D2Client.GAME.Roster.PlayerLeft", ::D2Client::GAME::Roster::d2lua_ov_1676, 4, "vn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Game_Roster = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
