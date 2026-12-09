@@ -3390,7 +3390,8 @@ void __stdcall SBigPowMod(BigData * pResult, BigData * pBase, BigData * pExponen
 // @renamed-from SBIG_MillerRabinTest (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm mangled symbol .IsPrime__FRC9BigBufferR8BigStack @1009dbc0 -- 2 args; callee set {IsZero, Div_Ux, FromUnsigned, Div, IsOne, Sub_Ui, Shr, PowMod, Mul} matches .IsPrime one for one. Miller-Rabin is the algorithm, IsPrime is the name. Was SBIG_MillerRabinTest.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
-static int32_t __stdcall BigBuffer_IsPrime(BigBuffer * pnCandidate, BigStack * pStack) {
+// codegen-chosen: the stack parameter first, which leaves the candidate the register argument
+static int32_t __stdcall BigBuffer_IsPrime(BigStack * pStack, BigBuffer * pnCandidate) {
     // Static local variables (originally global data)
     static uint32_t gnSBigMillerRabinWitness[1] = { 0x2 }; D2_STATIC_GUARD(gnSBigMillerRabinWitness, "Storm::Source::SBig::BigBuffer_IsPrime::gnSBigMillerRabinWitness");
     static uint32_t gaSBigSmallPrimesTable[171] = {
@@ -3573,8 +3574,15 @@ static int32_t __stdcall BigBuffer_IsPrime(BigBuffer * pnCandidate, BigStack * p
     BigBuffer* pnWitness = &pStack->aBuffers[pStack->nUsed++];
     int bIsProbablePrime = 1;
     SBIG_TrimLeadingZeros(pnCandidate);
-    if (BigBuffer_IsZero(pnCandidate) || !(BigBuffer_Get(pnCandidate, 0) & 1)) {
+    if (BigBuffer_IsZero(pnCandidate)) {
       bIsProbablePrime = 0;
+    } else {
+      // codegen-chosen: the low limb read through a {count, start} range temporary, count loaded first
+      const uint32_t nCount = *(const volatile uint32_t*)&pnCandidate->nCount;
+      const uint32_t nStart = pnCandidate->nStartWord;
+      if (!((nStart < nCount ? pnCandidate->pData[nStart] : 0) & 1)) {
+        bIsProbablePrime = 0;
+      }
     }
     for (uint32_t i = 0; bIsProbablePrime && i < _countof(gaSBigSmallPrimesTable); i++) {
       // Widened to 64 bits: primes past 32 bits would take the long division.
@@ -3594,7 +3602,7 @@ static int32_t __stdcall BigBuffer_IsPrime(BigBuffer * pnCandidate, BigStack * p
       }
     }
     BigBuffer_Sub_Ui(pnNegOne, pnCandidate, 1);
-    BigBuffer_Assign(pnOddPart, pnNegOne);
+    BigBuffer_AssignView(pnOddPart, pnNegOne);
     uint32_t nShift = SBIG_BigBuffer_FindLowestBit(pnOddPart);
     if (nShift) {
       BigBuffer_Shr(pnOddPart, pnOddPart, nShift);
@@ -3635,7 +3643,7 @@ static int32_t __stdcall BigBuffer_IsPrime(BigBuffer * pnCandidate, BigStack * p
 // @oracle Mac PPC 1.10b Storm -- PPC SBigIsPrime -> 100999e0, single bl .IsPrime__FRC9BigBufferR8BigStack (2 args -> 1-arg C API). 1.14d: 1-arg forwarder onto BigBuffer_IsPrime 00425350.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
 BOOL __stdcall SBigIsPrime(BigData * pBigNum) {
-    return BigBuffer_IsPrime(&pBigNum->sPrimary, &pBigNum->sStack);
+    return BigBuffer_IsPrime(&pBigNum->sStack, &pBigNum->sPrimary);
 }
 
 // @renamed-from SBIG_GeneratePrime (2026-08-28, Storm PowerPC oracle pass 4)
@@ -3657,7 +3665,7 @@ static void __stdcall BigBuffer_FindPrime(int32_t nBitLength, BigBuffer * pnLowe
     BigBuffer_Add(pnLimit, pnStep, pnLimit);
     BigBuffer_Sub_Ui(pnLimit, pnLimit, 2);
     for (;;) {
-      if (BigBuffer_IsPrime(pnPrime, pStack)) {
+      if (BigBuffer_IsPrime(pStack, pnPrime)) {
         if (BigBuffer_IsOne(pnCoprimeWith)) {
           break;
         }
