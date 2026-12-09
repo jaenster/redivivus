@@ -557,8 +557,8 @@ start	end	name	tu	symbol	method	detail
 00416030	0041609e	Storm::Source::SFile::SFileGetArchiveName	Source/Storm/Source/SFile	?SFileGetArchiveName@SFile@Source@Storm@@YGHPAUD2ArchiveStrc@@PADH@Z	sourcemap	sourcemap SFile.cpp.map
 004160a0	004160e2	Storm::Source::SFile::SFileGetBasePath	Source/Storm/Source/SFile	?SFileGetBasePath@SFile@Source@Storm@@YGHPADH@Z	sourcemap	sourcemap SFile.cpp.map
 004160f0	00416156	Storm::Source::SFile::SFILE_GetFileTime	Source/Storm/Source/SFile	?SFILE_GetFileTime@SFile@Source@Storm@@YGHPAUD2MPQFileStrc@@PAX@Z	sourcemap	sourcemap SFile.cpp.map
-00416160	004161b6	Storm::Source::SFile::SFILE_GetFileLocale	Source/Storm/Source/SFile	?SFILE_GetFileLocale@SFile@Source@Storm@@YGHPAUD2ArchiveStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
-004161c0	0041622c	Storm::Source::SFile::SFILE_GetFilePlatform	Source/Storm/Source/SFile	?SFILE_GetFilePlatform@SFile@Source@Storm@@YGHPAUD2ArchiveStrc@@PAI@Z	sourcemap	sourcemap SFile.cpp.map
+00416160	004161b6	Storm::Source::SFile::SFileGetFileCrc	Source/Storm/Source/SFile	?SFileGetFileCrc@SFile@Source@Storm@@YGHPAUD2MPQFileStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
+004161c0	0041622c	Storm::Source::SFile::SFileGetFileMD5	Source/Storm/Source/SFile	?SFileGetFileMD5@SFile@Source@Storm@@YGHPAUD2MPQFileStrc@@PAI@Z	sourcemap	sourcemap SFile.cpp.map
 00416230	0041629e	Storm::Source::SFile::SFileGetFileName	Source/Storm/Source/SFile	?SFileGetFileName@SFile@Source@Storm@@YGHPAUD2MPQFileStrc@@PADH@Z	sourcemap	sourcemap SFile.cpp.map
 004162a0	0041631f	Storm::Source::SFile::SFILE_CopyFileRecordNameOrAlias	Source/Storm/Source/SFile	?SFILE_CopyFileRecordNameOrAlias@SFile@Source@Storm@@YGHPAUD2MPQFileStrc@@PADH@Z	sourcemap	sourcemap SFile.cpp.map
 00416320	00416370	Storm::Source::SFile::SFileGetFileCompressedSize	Source/Storm/Source/SFile	?SFileGetFileCompressedSize@SFile@Source@Storm@@YGHPAUD2MPQFileStrc@@PAX@Z	sourcemap	sourcemap SFile.cpp.map
