@@ -2361,6 +2361,15 @@ D2_INLINE void __stdcall TEXT_FreeTextBox(D2TextBoxStrc * pTextBox) {
     D2_FREE_AT(pTextBox, ".\\UI\\text.cpp", 0x68e);
 }
 
+static D2_FORCEINLINE void __stdcall TEXT_FreeTextBoxInline(D2TextBoxStrc * pTextBox) {
+    if (!pTextBox) {
+      return;
+    }
+
+    TEXT_FreeTextLineList(pTextBox->pLineList);
+    D2_FREE_AT(pTextBox, ".\\UI\\text.cpp", 0x68e);
+}
+
 // 1.14d mac: 000eeff4
 void __stdcall TEXT_InitTextDisplaySettings() {
     int32_t nDisplayMode;
@@ -6853,7 +6862,7 @@ void __fastcall TEXT_ShowNpcDialog(D2UnitStrc * pUnit, uint16_t wDialogStringId,
     if (!pUnit) {
       if (gTextState.bTextStaticPopupActive) {
         if (gpStaticTextPopup) {
-          TEXT_FreeTextBox(gpStaticTextPopup);
+          TEXT_FreeTextBoxInline(gpStaticTextPopup);
           gpStaticTextPopup = 0;
         }
 
