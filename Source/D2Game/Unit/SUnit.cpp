@@ -593,7 +593,7 @@ void __fastcall InitAnimFrame(D2UnitStrc * pUnit) {
     if (pUnit->pPath.pStaticPath) {
       D2Common::Units::UpdateAnimSpeed(pUnit, ".\\UNIT\\SUnit.cpp", 0x578);
     } else {
-      D2Common::Units::SetAnimData(pUnit, UnitGetType(pUnit), pUnit->nClassId, pUnit->eAnimMode.ePlayerMode);
+      D2Common::Units::SetAnimData(pUnit, UnitGetType(pUnit), UnitGetClass(pUnit), pUnit->eAnimMode.ePlayerMode);
     }
 
     pUnit->nFrameCount = pUnit->pAnimData->nFrames << 8;
@@ -1136,7 +1136,7 @@ void __fastcall GetTypeAndMode(D2UnitStrc * pUnit, D2QServerUnitRecordStrc * pOu
       }
 
       pOutRecord->eUnitType = UnitGetType(pUnit);
-      pOutRecord->nClassId = pUnit->nClassId;
+      pOutRecord->nClassId = UnitGetClass(pUnit);
       pOutRecord->nUnitGUID = pUnit->nUnitGUID;
       pOutRecord->eAnimMode = pUnit->eAnimMode;
       eUnitType = UnitGetType(pUnit);
@@ -1386,7 +1386,7 @@ void __fastcall SetAlignment(D2UnitStrc * pUnit, uint8_t nAlignment, int32_t nOl
       exit(-1);
     }
 
-    int nClassId = pUnit->nClassId;
+    int nClassId = UnitGetClass(pUnit);
     if (!(nClassId == 0x15f || nClassId == 0x160 || nClassId == 0x161 || nValue_00 != 0 || (_bIsRevive = D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISREVIVE) , !_bIsRevive))) {
       return;
     }
@@ -1638,7 +1638,7 @@ void __fastcall UNITS_PlaceUnitInRoom(D2UnitStrc * pUnit, int32_t nX, int32_t nY
 
       break;
       case UNIT_OBJECT:
-        pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
+        pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(UnitGetClass(pUnit));
       D2Common::Units::InitializeStaticPath(pUnit, pRoom, nX, nY);
       if (pObjectsTxt->HasCollision[pUnit->eAnimMode.eObjectMode]) {
         D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
@@ -1735,7 +1735,7 @@ void __fastcall UNITS_RelocateUnitToRoom(::SGAMEDATA * pGame, D2UnitStrc * pUnit
         }
         break;
       case UNIT_OBJECT: {
-        D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
+        D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(UnitGetClass(pUnit));
         D2Common::Units::InitializeStaticPath(pUnit, pRoom, nX, nY);
         if (pObjectsTxt->HasCollision[pUnit->eAnimMode.eObjectMode]) {
           D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
@@ -2004,7 +2004,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc *
     if (!pObject) {
       nId = -1;
     } else {
-      nId = pObject->nClassId;
+      nId = UnitGetClass(pObject);
     }
 
     pStaircaseUnit = D2Common::DUNGEON::Dungeon::TakeStairsInternal(pRoom, nId, &sD2SUnitStairs.pRoomEx);

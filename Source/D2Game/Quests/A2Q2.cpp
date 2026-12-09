@@ -12,6 +12,7 @@
 #include "Source/D2Game/Quests/A2Q1.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -471,7 +472,7 @@ void __fastcall Q10_Callback05_ItemDropped(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pTarget) {
       nItemClassId = -1;
     } else {
-      nItemClassId = pQuestArgs->pTarget->nClassId;
+      nItemClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);

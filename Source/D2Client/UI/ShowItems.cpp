@@ -413,7 +413,7 @@ void __stdcall DRAW_AltItems() {
                     }
                   }
 
-                  pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
+                  pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pItem));
                   if (pItemTxt->bQuest != '\0' && pItemTxt->dwCode != 0x2067656c) {
                     nColorIdx = 4;
                   }

@@ -11,6 +11,7 @@
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -242,7 +243,7 @@ void __fastcall Q23_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pTarget) {
       nTargetClassId = -1;
     } else {
-      nTargetClassId = pQuestArgs->pTarget->nClassId;
+      nTargetClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
     _bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x11);
@@ -287,7 +288,7 @@ void __fastcall Q23_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
 // and disarms itself. Advances the Mephisto-quest dialog past acceptance.
 // 1.14d mac: 00233f79
 void __fastcall Q23_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(pQuestArgs->pTarget && (short int)pQuestArgs->pTarget->nClassId == 0xff)) {
+    if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0xff)) {
       return;
     }
 
@@ -626,7 +627,7 @@ void __fastcall Q23_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
       uSlot8.pBridgeObject = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pQuestSpecificData->nBridgeObjectGUID);
       if (uSlot8.pBridgeObject) {
         D2Common::Units::ChangeAnimMode(uSlot8.pBridgeObject, 1);
-        pBridgeObjectTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(uSlot8.pBridgeObject->nClassId);
+        pBridgeObjectTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(UnitGetClass(uSlot8.pBridgeObject));
         GAME::Event::SetEvent(pQuestData->pGame, uSlot8.pBridgeObject, 1, (pBridgeObjectTxt->FrameCnt[1] >> 8) + pQuestData->pGame->dwGameFrame, 0, 0);
       }
     }

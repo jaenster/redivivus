@@ -529,7 +529,7 @@ BOOL __fastcall Skills_SrvDoFunc_075_GrimWard(::SGAMEDATA * pGame, D2UnitStrc * 
     }
 
     eMissilesId eMissileId = (eMissilesId)pSkillsTxt->srvmissile[1];
-    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pCorpse->nClassId);
+    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pCorpse));
     if (!pMonStats2) {
       return 0;
     }
@@ -1325,14 +1325,14 @@ static BOOL __stdcall SKILL_InitTransportPath(::SGAMEDATA * pGame, D2UnitStrc * 
     D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 9);
     int nVelocity;
     if ((!pUnit ? UNIT_COUNT : UnitGetType(pUnit)) == UNIT_MONSTER) {
-      D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(!pUnit ? -1 : pUnit->nClassId);
+      D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(!pUnit ? -1 : UnitGetClass(pUnit));
       if (!pMonStats) {
         return 0;
       }
 
       nVelocity = pMonStats->Run << 8;
     } else {
-      nVelocity = D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLine(!pUnit ? -1 : pUnit->nClassId)->RunVelocity << 8;
+      nVelocity = D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLine(!pUnit ? -1 : UnitGetClass(pUnit))->RunVelocity << 8;
     }
 
     D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, nVelocity, ".\\SKILLS\\SkillBar.cpp", 0x6c2);

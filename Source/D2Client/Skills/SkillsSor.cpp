@@ -111,7 +111,7 @@ void __fastcall SKILLSSOR_SetInfernoFrames(D2UnitStrc * pUnit, int32_t nTotalFra
       return;
     }
 
-    int nMissileClassId = pUnit->nClassId;
+    int nMissileClassId = UnitGetClass(pUnit);
     D2MissilesTxt* pMissilesTxt = nMissileClassId >= 0 && nMissileClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileClassId : nullptr;
     if (!pMissilesTxt) {
       return;
@@ -615,7 +615,7 @@ int32_t __fastcall SKILLSSOR_StateCltEventFn01_ChillingArmor(int32_t nParam1, D2
         return 0;
       }
 
-      pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(pMissile->nClassId);
+      pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(UnitGetClass(pMissile));
       if (!(pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
         return 0;
       }

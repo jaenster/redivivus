@@ -172,7 +172,7 @@ uint32_t __stdcall GetComponentsData(D2UnitStrc * pUnit, uint32_t nIndex) {
         return 0;
       }
 
-      pMonStats2 = MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
+      pMonStats2 = MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
       if (!pMonStats2) {
         return 0;
       }
@@ -242,7 +242,7 @@ uint32_t __stdcall MONSTER_GetComponentOverlay(D2UnitStrc * pUnit, uint32_t nCom
 }; D2_STATIC_GUARD(gnOverlayTblsMaxId, "D2Common::DATATBLS::OverlayTbls::MONSTER_GetComponentOverlay::gnOverlayTblsMaxId");
 
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER) {
-      D2MonStats2Txt* pMonStats2 = nComponentIdx < 0x10 ? MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId) : 0;
+      D2MonStats2Txt* pMonStats2 = nComponentIdx < 0x10 ? MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit)) : 0;
       if (!pMonStats2) {
         return 0;
       }

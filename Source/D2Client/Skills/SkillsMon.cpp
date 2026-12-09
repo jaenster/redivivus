@@ -651,7 +651,7 @@ static BOOL __stdcall SKILLSMON_SetMissileFrameAndSpeed(eD2Skills eSkill, D2Unit
     }
 
     int nTotalFrames;
-    D2MissilesTxt* pMissileTxt = pUnit2 && (nTotalFrames = pUnit2->nClassId) >= 0 && nTotalFrames < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nTotalFrames : nullptr;
+    D2MissilesTxt* pMissileTxt = pUnit2 && (nTotalFrames = UnitGetClass(pUnit2)) >= 0 && nTotalFrames < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nTotalFrames : nullptr;
     if (!pMissileTxt) {
       return 0;
     }
@@ -935,7 +935,7 @@ void __fastcall SKILLSMON_SetMonsterDeathFrame(D2SkillsTxt * pSkillsTxt, D2UnitS
     D2MonStats2Txt* pMonStats2Txt;
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER) {
       int nMonStatsEx;
-      nMonStatsEx = pUnit->nClassId;
+      nMonStatsEx = UnitGetClass(pUnit);
       if (!(nMonStatsEx >= 0 && nMonStatsEx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
         return;
       }

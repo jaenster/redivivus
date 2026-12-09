@@ -1063,7 +1063,7 @@ static BOOL __stdcall SERVER_CreatePlayerUnit(::SGAMEDATA * pGameStrc, D2ClientS
     pPlayerData->eLeftSkillId = SKILL_Attack;
     pPlayerData->eRightSkillId = SKILL_Attack;
     if (!byAct && pUnit) {
-      nClassIdCheck = pUnit->nClassId;
+      nClassIdCheck = UnitGetClass(pUnit);
       D2CharStatsTxt* pCharStatsTxt = nClassIdCheck >= 0 && nClassIdCheck < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nClassIdCheck : nullptr;
       if (pCharStatsTxt && pCharStatsTxt->StartSkill) {
         pDVar1 = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, (int)pCharStatsTxt->StartSkill);
@@ -1773,7 +1773,7 @@ static int32_t __stdcall _oldSaveGameLoadingPart7_part1(uint8_t * pCorpseData, u
     *pnBytesConsumed = 0;
     pCorpseData += 0xc;
     nSize -= 0xc;
-    D2UnitStrc* pCorpseUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, !pUnit ? -1 : pUnit->nClassId, 0, 0, pGame, nullptr, 1, 0x11, 0);
+    D2UnitStrc* pCorpseUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, !pUnit ? -1 : UnitGetClass(pUnit), 0, 0, pGame, nullptr, 1, 0x11, 0);
     if (!pCorpseUnit) {
       return 8;
     }
@@ -2228,7 +2228,7 @@ int32_t __fastcall SEVER_loadFrom_Old_Savegame(::SGAMEDATA * pGame, D2ClientStrc
     if (!pUnit) {
       nClassId = -1;
     } else {
-      nClassId = pUnit->nClassId;
+      nClassId = UnitGetClass(pUnit);
     }
 
     const int32_t nLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);

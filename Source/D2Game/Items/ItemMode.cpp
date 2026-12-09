@@ -275,7 +275,7 @@ void __fastcall STATSLISTEX_FunctionCallback(::SGAMEDATA * pGame, D2UnitStrc * p
       case UNITSTAT_item_singleskill: {
         eD2Skills eItemSkill = (eD2Skills)(uint16_t)eSkill;
         D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLine(eItemSkill);
-        if (eItemSkill != SKILL_Attack && (eStat != UNITSTAT_item_singleskill || UnitGetType(pUnit) == UNIT_PLAYER && (!pUnit ? -1 : pUnit->nClassId) == (int)pSkillsTxt->charclass)) {
+        if (eItemSkill != SKILL_Attack && (eStat != UNITSTAT_item_singleskill || UnitGetType(pUnit) == UNIT_PLAYER && (!pUnit ? -1 : UnitGetClass(pUnit)) == (int)pSkillsTxt->charclass)) {
           D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eItemSkill, -1);
           if (!pSkill) {
             pSkill = D2Common::Skills::AllocSkill(pUnit, eItemSkill);
@@ -313,13 +313,13 @@ void __fastcall STATSLISTEX_FunctionCallback(::SGAMEDATA * pGame, D2UnitStrc * p
         break;
       }
       case UNITSTAT_item_addclassskills:
-        if (UnitGetType(pUnit) == UNIT_PLAYER && (!pUnit ? -1 : pUnit->nClassId) == (uint16_t)eSkill) {
+        if (UnitGetType(pUnit) == UNIT_PLAYER && (!pUnit ? -1 : UnitGetClass(pUnit)) == (uint16_t)eSkill) {
           SKILLS::SkillsServer::SKILLS_ApplyAllPassiveStates(pUnit);
         } else if (D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit)) {
           SKILLS::SkillsServer::SKILLS_ApplyAllPassiveStates(pUnit);
         } else {
           eD2UnitType eUnitType = UnitGetType(pUnit);
-          int nClassId = pUnit->nClassId;
+          int nClassId = UnitGetClass(pUnit);
           int nAnimMode = (int)pUnit->eAnimMode.ePlayerMode;
           D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ITEMS\\ItemMode.cpp", 0x130);
           if (eUnitType == UNIT_PLAYER && nClassId == (uint16_t)eSkill) {
@@ -328,13 +328,13 @@ void __fastcall STATSLISTEX_FunctionCallback(::SGAMEDATA * pGame, D2UnitStrc * p
         }
         break;
       case UNITSTAT_item_addskill_tab:
-        if (UnitGetType(pUnit) == UNIT_PLAYER && (!pUnit ? -1 : pUnit->nClassId) == (uint16_t)eSkill >> 3) {
+        if (UnitGetType(pUnit) == UNIT_PLAYER && (!pUnit ? -1 : UnitGetClass(pUnit)) == (uint16_t)eSkill >> 3) {
           SKILLS::SkillsServer::SKILLS_ApplyAllPassiveStates(pUnit);
         } else if (D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit)) {
           SKILLS::SkillsServer::SKILLS_ApplyAllPassiveStates(pUnit);
         } else {
           eD2UnitType eUnitType = UnitGetType(pUnit);
-          int nClassId = pUnit->nClassId;
+          int nClassId = UnitGetClass(pUnit);
           int nAnimMode = (int)pUnit->eAnimMode.ePlayerMode;
           D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ITEMS\\ItemMode.cpp", 0x145);
           if (eUnitType == UNIT_PLAYER && nClassId == (uint16_t)eSkill >> 3) {
@@ -1014,7 +1014,7 @@ static BOOL __stdcall ITEMMODE_CheckDuplicateQuestItem(D2UnitStrc * pUnit, D2Ite
         return 1;
       }
 
-      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pInvItem->nClassId);
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pInvItem));
       if (pItemsTxt->bQuest && D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pInvItem) != INVPAGE_TRADEGRID1 && pItemsTxt->bQuest == pOtherItemsTxt->bQuest) {
         if (pOtherItemsTxt->dwCode == pItemsTxt->dwCode
           || ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x2034336a, 0x20343367)
@@ -1418,10 +1418,10 @@ static void ITEMMODE_GetItemTypeFlags(D2UnitStrc * pUnit, int32_t * pnTypeFlags,
     }
 
     memset(pnTypeFlags, 0, 10 * sizeof(pnTypeFlags[0]));
-    if (GetTypeInline(pOwner) == UNIT_PLAYER && pOwner->nClassId == 4) {
+    if (GetTypeInline(pOwner) == UNIT_PLAYER && UnitGetClass(pOwner) == 4) {
       pnTypeFlags[7] = 1;
     }
-    if (GetTypeInline(pOwner) == UNIT_PLAYER && pOwner->nClassId == 6) {
+    if (GetTypeInline(pOwner) == UNIT_PLAYER && UnitGetClass(pOwner) == 6) {
       bIsOfType = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_HandtoHand);
       if (bIsOfType) {
         pnTypeFlags[7] = 1;
@@ -2092,7 +2092,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
       return 1;
     }
 
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pItem));
     D2BitBufferStrc* pQuestRecord = Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit);
     if (pItemTxt->dwCode == 0x20737361) {
       SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10d5);
@@ -2849,7 +2849,7 @@ uint32_t __fastcall ITEMMODE_ResolveEquipConflict(D2UnitStrc * pUnit, D2UnitStrc
                 return 1;
               }
 
-              switch (pUnit->nClassId) {
+              switch (UnitGetClass(pUnit)) {
                 case 4:
                   return 1;
                 case 6:
@@ -5579,7 +5579,7 @@ static void __stdcall ITEMMODE_RemoveItemsFromCube(::SGAMEDATA * pGame, D2UnitSt
     if (!pCube) {
       nClassId = -1;
     } else {
-      nClassId = pCube->nClassId;
+      nClassId = UnitGetClass(pCube);
     }
 
     D2ItemsTxt* pItemTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
@@ -5836,7 +5836,7 @@ BOOL __fastcall Transmorgify(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc
       exit(-1);
     }
 
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pItem));
     if (!pItemTxt) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1622);
       exit(-1);

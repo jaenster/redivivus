@@ -85,7 +85,7 @@ static void __stdcall CalculatePierce(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
       return;
     }
 
-    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(pUnit->nClassId);
+    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(UnitGetClass(pUnit));
     if (!(pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
       return;
     }
@@ -338,7 +338,7 @@ void __fastcall MISSILES_SendMissilePacket(D2ClientStrc * pClient, ::SGAMEDATA *
       return;
     }
 
-    int nMissileClassId = pUnit->nClassId;
+    int nMissileClassId = UnitGetClass(pUnit);
     D2MissilesTxt* pMissilesTxt;
     if (!((pMissilesTxt = nMissileClassId >= 0 && nMissileClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileClassId : nullptr) && pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5])) {
       return;

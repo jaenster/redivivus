@@ -7,6 +7,7 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 static_assert(sizeof(void*) != 4 || sizeof(D2QuestDataA1Q1Strc) == 0x8c, "the A1Q1 quest data is 0x8c bytes");
 
@@ -48,7 +49,7 @@ BOOL __fastcall MarkCompleteQuest(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void 
 // A1Q1 (Den of Evil) state-2 callback (Q01_Callback_02). Fires when the player talks to Akara (nClassId 0x94) after having accepted the quest (bAcceptedQuest). It re-broadcasts quest state 1 (quest active / "go clear the Den") to the player via QUEST_SetStateAndBroadcast(MarkCompleteQuest), clears bAcceptedQuest, and unhooks itself (state-handler slot 2 = null) so the accept-acknowledgement only runs once.
 // 1.14d mac: 00218027
 void __fastcall Q01_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    /* When talking to akara */ if (!(pQuestArgs->pTarget && (short int)pQuestArgs->pTarget->nClassId == 0x94)) {
+    /* When talking to akara */ if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0x94)) {
       return;
     }
 
@@ -206,7 +207,7 @@ void __fastcall Q01_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pTarget) {
       iTargetClassId = -1;
     } else {
-      iTargetClassId = pQuestArgs->pTarget->nClassId;
+      iTargetClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
     BOOL bRewardAwaits = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);

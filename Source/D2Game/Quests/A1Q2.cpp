@@ -7,6 +7,7 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -112,7 +113,7 @@ BOOL __fastcall Q02_SyncQuestStepToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // re-syncs every player's quest step (Q02_SyncQuestStepToPlayer).
 // 1.14d mac: 00218cf3
 void __fastcall Q02_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(pQuestArgs->pTarget && (short int)pQuestArgs->pTarget->nClassId == 0x96)) {
+    if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0x96)) {
       return;
     }
 
@@ -201,7 +202,7 @@ void __fastcall Q02_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     static int32_t gdwQuestCallbackAddressQ38[6] = { -0x1, 0x0, 0x1, 0x2, 0x3, 0x4 }; D2_STATIC_GUARD(gdwQuestCallbackAddressQ38, "D2Game::Quests::QUESTS::A1Q2::Q02_Callback00_NpcActivate::gdwQuestCallbackAddressQ38");
 
     int32_t nPlayerId;
-    int32_t iTargetId = !pQuestArgs->pTarget ? -1 : pQuestArgs->pTarget->nClassId;
+    int32_t iTargetId = !pQuestArgs->pTarget ? -1 : UnitGetClass(pQuestArgs->pTarget);
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pQuestArgs->pPlayer);
     BOOL bQuestState0 = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);

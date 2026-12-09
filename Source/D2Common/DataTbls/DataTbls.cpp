@@ -497,19 +497,19 @@ char * __stdcall GetUnitClassIdToName(D2UnitStrc * pUnit, char * szResult, uint3
 
     switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
-        GetPlayerClassIdToName(szResult, nSize, pUnit->nClassId);
+        GetPlayerClassIdToName(szResult, nSize, UnitGetClass(pUnit));
         break;
       case UNIT_MONSTER:
-        GetMonsterClassIdToName(szResult, nSize, pUnit->nClassId);
+        GetMonsterClassIdToName(szResult, nSize, UnitGetClass(pUnit));
         break;
       case UNIT_OBJECT:
-        GetObjectClassIdToName(szResult, nSize, pUnit->nClassId);
+        GetObjectClassIdToName(szResult, nSize, UnitGetClass(pUnit));
         break;
       case UNIT_MISSILE:
-        GetMissileClassIdToName(szResult, nSize, pUnit->nClassId);
+        GetMissileClassIdToName(szResult, nSize, UnitGetClass(pUnit));
         break;
       case UNIT_ITEM:
-        GetItemClassIdToName(szResult, nSize, pUnit->nClassId);
+        GetItemClassIdToName(szResult, nSize, UnitGetClass(pUnit));
         break;
       default:
         printf(szResult, "Invalid Unit");

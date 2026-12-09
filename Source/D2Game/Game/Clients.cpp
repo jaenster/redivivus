@@ -1877,7 +1877,7 @@ void __fastcall CLIENTS_FillCharacterPreviewInfo(D2ClientStrc * pClient, uint8_t
       char aComponents[16];
       char aGfx[16];
       const uint8_t nLevel = (uint8_t)D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-      const uint32_t nClassId = pUnit->nClassId;
+      const uint32_t nClassId = UnitGetClass(pUnit);
 
       memset(aComponents, 0xff, sizeof(aComponents));
       D2Common::INVENTORY::Inventory::SaveCharAppearance(pUnit, aComponents, aGfx);
@@ -2028,7 +2028,7 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
     D2UnitStrc* pUnit = CLIENTS_GetControlUnit(pClient, 0);
     if (pUnit) {
       const int64_t nExperience = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
-      const int nClassId = pUnit->nClassId;
+      const int nClassId = UnitGetClass(pUnit);
       const int nLevel = (uint16_t)D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
       UNIT::Party::PARTY_RemoveUnitFromParty(pGame, pUnit);
       PLAYER::PlayerPets::FreePets(pGame, pUnit);

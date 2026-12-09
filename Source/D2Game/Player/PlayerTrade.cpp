@@ -108,7 +108,7 @@ static void __stdcall GOLD_HandleStashGoldTransaction(int32_t nGoldAmount, ::SGA
     eD2UnitType eInteractUnitType;
     uint32_t nInteractGUID;
     D2UnitStrc* pStashUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, nUnitGUID);
-    if (!(pStashUnit && pStashUnit->nClassId == 0x10b)) {
+    if (!(pStashUnit && UnitGetClass(pStashUnit) == 0x10b)) {
       return;
     }
 
@@ -272,7 +272,7 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
       }
 
       ++nCubeItems;
-      const int32_t nItemClassId = pCubeItem->nClassId;
+      const int32_t nItemClassId = UnitGetClass(pCubeItem);
       pCubeItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
       if (!pCubeItemTxt) {
         continue;
@@ -297,7 +297,7 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
             } else {
               continue;
             }
-          } else if (pRecord->pInputItem[nInputSlotIndex].nItemClassId != (!pCubeItem ? -1 : pCubeItem->nClassId)) {
+          } else if (pRecord->pInputItem[nInputSlotIndex].nItemClassId != (!pCubeItem ? -1 : UnitGetClass(pCubeItem))) {
             continue;
           }
         }
@@ -1029,7 +1029,7 @@ D2UnitStrc * __fastcall CUBE_GenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pU
           UNIT::SUnit::FreeServerUnit(pGame, pItem);
         } else {
           D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_IDENTIFIED, 1);
-          D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pItem ? -1 : pItem->nClassId);
+          D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pItem ? -1 : UnitGetClass(pItem));
           if (pItemTxt->bQuest) {
             if (pItemTxt->dwCode == 0x20747368) {
               Quests::QUESTS::A2Q2::Q10_OnStaffAssembledViaCube(pGame, pUnit);

@@ -1139,7 +1139,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x5B_PlayerJoin(D2ClientStrc * pClient, D2U
     if (!pUnit) {
       nClassId = -1;
     } else {
-      nClassId = pUnit->nClassId;
+      nClassId = UnitGetClass(pUnit);
     }
 
     packet.nCharType = nClassId;

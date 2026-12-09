@@ -6,6 +6,7 @@
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -42,7 +43,7 @@ void __fastcall Q00_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (bQuestState0) {
       return;
     }
-    /* If state is 0, play Wariv's welcome message */ /* Class ID 3 is Paladin */ if (pQuestArgs->pPlayer && pQuestArgs->pPlayer->nClassId == 3) {
+    /* If state is 0, play Wariv's welcome message */ /* Class ID 3 is Paladin */ if (pQuestArgs->pPlayer && UnitGetClass(pQuestArgs->pPlayer) == 3) {
       /* Paladin class has a specific dialog contrary to others */ AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x9b, 1);
       return;
     }

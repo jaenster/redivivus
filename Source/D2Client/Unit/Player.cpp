@@ -1085,7 +1085,7 @@ static void __stdcall PLAYER_InteractWithUnitByType(eD2UnitType eTargetUnitType,
       use_default_range:
       nInteractRange = 5;
       approach_or_interact:
-      if (pTargetUnit && UnitGetType(pTargetUnit) == UNIT_MONSTER && pTargetUnit && (nClassId = pTargetUnit->nClassId , nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) && D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId && (uVar2 = (uint32_t)(uint8_t)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].aFlagBytes[1] , Fog::BitBuffer::gadwBitMasks[1] & uVar2 && Fog::BitBuffer::gadwBitMasks[0] & uVar2)) {
+      if (pTargetUnit && UnitGetType(pTargetUnit) == UNIT_MONSTER && pTargetUnit && (nClassId = UnitGetClass(pTargetUnit) , nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) && D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId && (uVar2 = (uint32_t)(uint8_t)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].aFlagBytes[1] , Fog::BitBuffer::gadwBitMasks[1] & uVar2 && Fog::BitBuffer::gadwBitMasks[0] & uVar2)) {
         if (pTargetUnit->pPath.pDynamicPath) {
           D2Common::PATH::DynamicPath::ZeroPathPointsSize(pTargetUnit->pPath.pDynamicPath);
         }
@@ -1140,12 +1140,12 @@ static void __stdcall PLAYER_InteractWithUnitByType(eD2UnitType eTargetUnitType,
             if (!pTargetUnit) {
               nClassId = -1;
             } else {
-              nClassId = pTargetUnit->nClassId;
+              nClassId = UnitGetClass(pTargetUnit);
             }
 
             D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
             bCanInteract = TRUE;
-            if (pUnderMouse->pTarget && pUnderMouse->pTarget->nClassId == 0x3b) {
+            if (pUnderMouse->pTarget && UnitGetClass(pUnderMouse->pTarget) == 0x3b) {
               eCurseState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_just_portaled);
               if (eCurseState != STATE_none) {
                 bCanInteract = FALSE;
@@ -1227,7 +1227,7 @@ static void __stdcall PLAYER_InteractWithUnitByType(eD2UnitType eTargetUnitType,
           if (!pTargetUnit) {
             nClassId = -1;
           } else {
-            nClassId = pTargetUnit->nClassId;
+            nClassId = UnitGetClass(pTargetUnit);
           }
         pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
         if (!pMonStatsTxt) {
@@ -1619,7 +1619,7 @@ static void INPUT_ExecuteSkillCommand(D2UnderMouseStrc * pUnderMouse) {
           return;
         }
         if ((uint8_t)dwFlags & 4) {
-          pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit->nClassId);
+          pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit));
           if (pMonStatsTxt && pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
             PLAYER_InteractWithUnitByType(UNIT_MONSTER, nTargetUnitGUID, pUnderMouse);
             return;
@@ -1739,7 +1739,7 @@ static uint32_t WalkToCoordOrUnit(D2UnderMouseStrc * pMouse) {
     if (!pPlayerUnit_lcl) {
       nClassId = -1;
     } else {
-      nClassId = pPlayerUnit_lcl->nClassId;
+      nClassId = UnitGetClass(pPlayerUnit_lcl);
     }
 
     D2Common::Units::GetRunAndWalkVelocityForPlayer(pPlayerUnit_lcl, nClassId, &nWalkVelocity, &nRunVelocity);

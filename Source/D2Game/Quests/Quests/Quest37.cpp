@@ -5,6 +5,7 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -49,14 +50,14 @@ void __fastcall Q37_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pTarget) {
       nMonStatsId = -1;
     } else {
-      nMonStatsId = pQuestArgs->pTarget->nClassId;
+      nMonStatsId = UnitGetClass(pQuestArgs->pTarget);
     }
 
     D2UnitStrc* pUnit = pQuestArgs->pPlayer;
     if (!pUnit) {
       nPlayerClassId = -1;
     } else {
-      nPlayerClassId = pUnit->nClassId;
+      nPlayerClassId = UnitGetClass(pUnit);
     }
 
     switch (nMonStatsId) {

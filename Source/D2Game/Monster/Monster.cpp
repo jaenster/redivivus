@@ -144,7 +144,7 @@ void __fastcall MONSTER_SetVelocityAndTransition(::SGAMEDATA * pGame, D2UnitStrc
       nUnitMode = Death;
     } else {
       int32_t nClassId;
-      nClassId = pUnit->nClassId;
+      nClassId = UnitGetClass(pUnit);
       nUnitMode = pUnit->eAnimMode.eMonsterMode;
       if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
         pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
@@ -186,7 +186,7 @@ void __fastcall MONSTER_FreeAllResources(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     UNIT::SUnitDmg::FreeCombat(pGame, pUnit);
     D2MonStatsTxt* pMonStatsTxt = nullptr;
     if (pUnit) {
-      int nClassId = pUnit->nClassId;
+      int nClassId = UnitGetClass(pUnit);
       pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     }
     if (!D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(pMonStatsTxt, interact)) {
@@ -436,7 +436,7 @@ void __fastcall MONSTER_KillAllInLevel(::SGAMEDATA * pGame, int32_t nAltMonClass
         pNextUnit = pRoom->pUnitList;
         while (pUnit = pNextUnit) {
           pNextUnit = pUnit->pRoomNext;
-          if (UnitGetType(pUnit) == UNIT_MONSTER && (pUnit->nClassId == nTargetClassId || pUnit->nClassId == nAltMonClassId2)) {
+          if (UnitGetType(pUnit) == UNIT_MONSTER && (UnitGetClass(pUnit) == nTargetClassId || UnitGetClass(pUnit) == nAltMonClassId2)) {
             BVar1 = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
             if (!BVar1) {
               nMonAlignment = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit);
@@ -485,7 +485,7 @@ static void __stdcall MONSTER_InitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom,
     }
 
     eD2UnitType eUnitType = MONSTER_GetUnitType(pUnit);
-    int nClassId = pUnit->nClassId;
+    int nClassId = UnitGetClass(pUnit);
     if (eUnitType != UNIT_MONSTER) {
       return;
     }
@@ -500,7 +500,7 @@ static void __stdcall MONSTER_InitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom,
       return;
     }
 
-    D2MonStats2Txt* pMonStats2Txt = MONSTER_GetMonStats2Txt(pUnit->nClassId);
+    D2MonStats2Txt* pMonStats2Txt = MONSTER_GetMonStats2Txt(UnitGetClass(pUnit));
     if (!pMonStats2Txt) {
       return;
     }
@@ -553,7 +553,7 @@ static void __stdcall MONSTER_InitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom,
     BOOL bMultiplayer = pGame->nGameType != SGAMETYPE_BNET_HOST || pGame->eGameType != GAMETYPE_SINGLEPLAYER;
     D2MonStatsInitStrc sMonStats;
     memset(&sMonStats, 0, sizeof(sMonStats));
-    D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats(!pUnit ? -1 : pUnit->nClassId, bMultiplayer, nDifficulty, nMonLevel, 7, &sMonStats);
+    D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats(!pUnit ? -1 : UnitGetClass(pUnit), bMultiplayer, nDifficulty, nMonLevel, 7, &sMonStats);
     int nHitpoints = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, sMonStats.nMaxHP - sMonStats.nMinHP + 1) + sMonStats.nMinHP;
     nHitpoints += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nHitpoints, monLevelData.nPlayerMultiplyer, 100);
     if (nHitpoints >= 0x800000) {
@@ -618,7 +618,7 @@ static void __stdcall MONSTER_InitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom,
       pUnit->eUnitFlags |= UNITFLAG_PETIGNORE;
     }
 
-    D2MonPropTxt* pMonPropTxt = MONSTER_GetMonPropTxtRecord(pUnit->nClassId);
+    D2MonPropTxt* pMonPropTxt = MONSTER_GetMonPropTxtRecord(UnitGetClass(pUnit));
     if (pMonPropTxt) {
       for (int i = 0; i < 6; i++) {
         D2MonPropTxtEntry* pPropEntry = &pMonPropTxt->entry[nDifficulty][i];
@@ -660,7 +660,7 @@ void __fastcall STRUCT_FillDataMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, 
     pUnitDataMonster->pPathParamOrName.pPathParam = pMonsterAiParam;
     D2MonsterAiStrc* pMonsterAi = MonsterAI::AllocMonsterAI(pGame);
     pUnitDataMonster->pMonsterAi = pMonsterAi;
-    if (!pUnit || (nClassId = pUnit->nClassId , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (!pUnit || (nClassId = UnitGetClass(pUnit) , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       pMonStatsTxt = 0;
     } else {
       pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;

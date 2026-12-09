@@ -20,6 +20,7 @@
 #include "Source/D2Client/UI/npcmenu.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -85,7 +86,7 @@ void __fastcall NPCMENU_SetSelectedMercIndex(uint16_t wMercNameId) {
 
 // 1.14d mac: 000c8d6b
 void __fastcall NPCMENU_MercItemFoundCb(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->nClassId == 0x13e && pUnit->eAnimMode.ePlayerMode == Walk)) {
+    if (!(pUnit && UnitGetClass(pUnit) == 0x13e && pUnit->eAnimMode.ePlayerMode == Walk)) {
       return;
     }
 
@@ -98,7 +99,7 @@ void __fastcall NPCMENU_HandleMercListPacket(D2GSPacketSrv0x8A * pPacket) {
     if (!pUnit) {
       return;
     }
-    /* act5pow */ if (pUnit->nClassId == 0x216) {
+    /* act5pow */ if (UnitGetClass(pUnit) == 0x216) {
       int32_t nOwnerGUID;
       nOwnerGUID = UNIT::Monster::GetOwnerGUID(pUnit);
       if (nOwnerGUID != -1) {
@@ -119,7 +120,7 @@ void __fastcall NPCMENU_HandleMercListPacket(D2GSPacketSrv0x8A * pPacket) {
     }
 
     Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_npcalert, 3, 0, 0, 0, 0, 0);
-    if (pUnit->nClassId != 0x14b) {
+    if (UnitGetClass(pUnit) != 0x14b) {
       return;
     }
 

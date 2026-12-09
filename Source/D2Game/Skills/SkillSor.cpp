@@ -46,7 +46,7 @@ static void SKILLSOR_OnInfernoExpire(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_MODECHANGE, 0);
     if (pUnit) {
       int nMonStatIdx;
-      nMonStatIdx = pUnit->nClassId;
+      nMonStatIdx = UnitGetClass(pUnit);
       if (nMonStatIdx >= 0 && nMonStatIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
         nMonStatIdx = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatIdx].MonStatsEx;
         D2MonStats2Txt* pMonStatsExTxt = nMonStatIdx >= 0 && nMonStatIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatIdx : nullptr;

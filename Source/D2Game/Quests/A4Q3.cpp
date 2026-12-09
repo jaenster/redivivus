@@ -7,6 +7,7 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -190,7 +191,7 @@ BOOL __fastcall OBJOP_A4Q3_HellforgeSmash(D2ObjectOperateFnArg * pOperation) {
         if (!pQuestItem) {
           nForgeObjClassId = -1;
         } else {
-          nForgeObjClassId = pQuestItem->nClassId;
+          nForgeObjClassId = UnitGetClass(pQuestItem);
         }
 
         pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nForgeObjClassId);
@@ -239,7 +240,7 @@ BOOL __fastcall OBJOP_A4Q3_HellforgeSmash(D2ObjectOperateFnArg * pOperation) {
 
                 pQuestItem = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pOperation->pAttacker->pInventory);
                 if (pQuestItem) {
-                  if (D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pQuestItem ? -1 : pQuestItem->nClassId)->dwCode == 0x20686668) {
+                  if (D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pQuestItem ? -1 : UnitGetClass(pQuestItem))->dwCode == 0x20686668) {
                     pA4Q3Data->nHammerStrikeCount++;
                     if (pA4Q3Data->nHammerStrikeCount <= 2) {
                       return 0;
@@ -489,7 +490,7 @@ void __fastcall Q28_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pTarget) {
       nTargetClassId = -1;
     } else {
-      nTargetClassId = pQuestArgs->pTarget->nClassId;
+      nTargetClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
     BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
@@ -564,7 +565,7 @@ void __fastcall Q28_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
 // A4Q3 Hell's Forge — Q28_Callback_02 (state-handler slot 2): on Cain (monstats 0xf6) interaction, if the quest was accepted (bForgeQuestAccepted): broadcast internal state 4 if hammer already obtained else 1, clear bForgeQuestAccepted+eFlags, null out the slot-2 handler (one-shot), and re-sync all players via Q28_PlayerUpdateForgeState.
 // 1.14d mac: 002388fb
 void __fastcall Q28_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(pQuestArgs->pTarget && (short int)pQuestArgs->pTarget->nClassId == 0xf6)) {
+    if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0xf6)) {
       return;
     }
 

@@ -55,7 +55,7 @@ namespace D2Game::SKILLS::SkillNec {
 // 1.14d mac: 002625ea
 void __fastcall SKILLNEC_ApplyBloodCost(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nSkillId, uint32_t nSkillLvl) {
     D2DamageStrc sDamage;
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->nClassId == 3)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetClass(pUnit) == 3)) {
       return;
     }
 
@@ -207,7 +207,7 @@ BOOL __fastcall Skills_SrvStFunc_20_IsGroundItemForIronGolem(::SGAMEDATA * pGame
       return 0;
     }
 
-    uint32_t nItemType = D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x02(pTarget->nClassId);
+    uint32_t nItemType = D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x02(UnitGetClass(pTarget));
     if (!nItemType) {
       return 0;
     }
@@ -227,7 +227,7 @@ static BOOL CorpseConsumedCheck(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    BOOL bIsCorpse = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, TXTMonStats2Field0x04DWORD_ns::revive);
+    BOOL bIsCorpse = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit), TXTMonStats2Field0x04DWORD_ns::revive);
     if (!bIsCorpse) {
       return 0;
     }
@@ -333,7 +333,7 @@ uint32_t __fastcall SKILLNEC_ValidateAttackableTarget(::SGAMEDATA * pGame, D2Uni
       return 0;
     }
     if (GetTypeInline(pTarget) == UNIT_MONSTER) {
-      if (!D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(pTarget->nClassId, 2)) {
+      if (!D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(UnitGetClass(pTarget), 2)) {
         return 0;
       }
       if (Monsters::CheckMonsterType(pTarget, 0x20)) {
@@ -1268,7 +1268,7 @@ BOOL __fastcall Skills_SrvDoFunc_055_CorpseExplosion(::SGAMEDATA * pGame, D2Unit
 
       D2MonStatsInitStrc sMonStats;
       memset(&sMonStats, 0, sizeof(sMonStats));
-      const int nMonsterId = pCorpseTarget->nClassId;
+      const int nMonsterId = UnitGetClass(pCorpseTarget);
       D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats(nMonsterId, nGameType, (uint32_t)pGame->nDifficulty, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCorpseTarget, UNITSTAT_level, 0), 1, &sMonStats);
       nLife = (sMonStats.nMinHP + sMonStats.nMaxHP) << 7;
     }
@@ -1520,7 +1520,7 @@ BOOL __fastcall Skills_SrvDoFunc_058_ReviveCorpseCheck(::SGAMEDATA * pGame, D2Un
     }
 
     memset(&local_4c, 0, sizeof(local_4c));
-    int32_t iVar3 = pTarget->nClassId;
+    int32_t iVar3 = UnitGetClass(pTarget);
     D2MonStatsInitStrc* pOutStats = &local_4c;
     D2Common::DATATBLS::MonsterTbls::MONSTER_CalculateLevelScaledStats(iVar3, local_14, (uint32_t)pGame->nDifficulty, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_level, 0), 1, pOutStats);
     int nValue = D2Common::Seed::RANDOM_RandomNumberSelector(&pTarget->sSeed, local_4c.nMaxHP - local_4c.nMinHP + 1) + local_4c.nMinHP << 8;
@@ -1846,7 +1846,7 @@ BOOL __fastcall ITEMEVENT_AuraThornsWithLifeSteal(::SGAMEDATA * pGame, uint32_t 
     sDamage.dwHitClass = pSkillTxt->HitClass;
     UNIT::SUnitDmg::DAMAGE_ApplyDamageToUnit(pGame, pTarget, pUnit, 1, &sDamage);
     UNIT::SUnitDmg::SERVER_GetHitCalculation(pGame, pTarget, pUnit, &sDamage);
-    if (GetTypeInline(pTarget) != UNIT_MONSTER || pTarget->nClassId != 0x122) {
+    if (GetTypeInline(pTarget) != UNIT_MONSTER || UnitGetClass(pTarget) != 0x122) {
       return 1;
     }
 
@@ -2165,7 +2165,7 @@ BOOL __fastcall ITEMEVENT_BloodGolemShareDamage(::SGAMEDATA * pGame, uint32_t nU
       return 0;
     }
 
-    D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit->nClassId);
+    D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit));
     if (pMonStatsTxt && pMonStatsTxt->aSkill[0] >= 0) {
       int32_t nLeechAmt;
       nLeechAmt = D2Common::DATATBLS::DataTbls::D2ApplyPercent(pDamage->dwDmgTotal, D2Common::DATATBLS::DataTbls::GetSkillParam4((int)pMonStatsTxt->aSkill[0]), 100);
@@ -2239,7 +2239,7 @@ BOOL __fastcall ITEMEVENT_ItemSlowTarget(::SGAMEDATA * pGame, uint32_t nUnitEven
 }
 
 static inline int SKILLNEC_IsBloodGolem(D2UnitStrc * pUnit) {
-    return pUnit && UnitGetType(pUnit) == UNIT_MONSTER && (!pUnit ? -1 : pUnit->nClassId) == 0x122;
+    return pUnit && UnitGetType(pUnit) == UNIT_MONSTER && (!pUnit ? -1 : UnitGetClass(pUnit)) == 0x122;
 }
 
 // 1.14d mac: 00267a19
@@ -2253,7 +2253,7 @@ int32_t __fastcall BloodGolemLifeLeech(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       return nHealAmount;
     }
     if (nHealAmount) {
-      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pGolem->nClassId);
+      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pGolem));
       if (pMonStatsTxt && pMonStatsTxt->aSkill[0] >= 0) {
         const int nParam = D2Common::Skills::GetTxtSkillParam5((int)pMonStatsTxt->aSkill[0]);
         const int nResult = nHealAmount - SKILLNEC_AddHitpoints(pGolem, nParam * nHealAmount / 100);

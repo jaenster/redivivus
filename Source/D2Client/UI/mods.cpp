@@ -1497,7 +1497,7 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
           pPlayer = UNIT::Player::GetPlayerUnit_UI();
         }
 
-        const int nPlayerClass = !pPlayer ? -1 : pPlayer->nClassId;
+        const int nPlayerClass = !pPlayer ? -1 : UnitGetClass(pPlayer);
         if (uSkillSlot.pSkillsTxt->charclass == nPlayerClass && nGroupValue > 3) {
           nGroupValue = 3;
         }
@@ -1946,7 +1946,7 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
       } while ((int)eState2 < pDataTable->nItemStatCostDescPrioritySize);
     }
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-      pItemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId);
+      pItemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pUnit));
       if (pItemsTxtLine->bNoDurability == '\0' && pItemsTxtLine->bDurability != '\0') {
         nStatBonusCount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_indesctructible, 0);
         if (nStatBonusCount <= 0) {
@@ -2178,7 +2178,7 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
       if (!pUnit) {
         bIsSocketFiller = -1;
       } else {
-        bIsSocketFiller = pUnit->nClassId;
+        bIsSocketFiller = UnitGetClass(pUnit);
       }
 
       pItemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(bIsSocketFiller);

@@ -607,7 +607,7 @@ void __fastcall OBJECT_InitializeObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     }
 
     pUnit->pUnitData.pUnitDataObject->nShrineId = 0;
-    const int32_t nClassId = pUnit->nClassId;
+    const int32_t nClassId = UnitGetClass(pUnit);
     GAME::Event::EVENT_ClearTimerList(pGame, pUnit);
     if ((uint16_t)nClassId >= 0x23d) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x260);
@@ -2209,7 +2209,7 @@ uint8_t __stdcall OBJECT_GetDefaultSize() {
 }
 
 static void OBJECT_RemapClassIdFromParm(D2UnitStrc * pUnit) {
-    int32_t nClassId = !pUnit ? -1 : pUnit->nClassId;
+    int32_t nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
     int nParmClassId = pObjectsTxt->Parm[1];
     int nNewClassId = 0x54;

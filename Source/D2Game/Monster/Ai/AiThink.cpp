@@ -346,7 +346,7 @@ uint32_t __fastcall AI_CanSwitchAi(D2UnitStrc * pUnit, D2MonStatsTxt * pMonStats
       return bCanSwitch;
     }
 
-    bCanSwitch = D2Common::Units::CanSwitchAI(pUnit->nClassId);
+    bCanSwitch = D2Common::Units::CanSwitchAI(UnitGetClass(pUnit));
     return bCanSwitch;
 }
 
@@ -361,7 +361,7 @@ void __fastcall AttachCorrectAiFunctionToMonster(::SGAMEDATA * pGame, D2UnitStrc
       return;
     }
 
-    const int nMonsterClassId = pUnit->nClassId;
+    const int nMonsterClassId = UnitGetClass(pUnit);
     if (nMonsterClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       nFunctionId = 1;
     }
@@ -442,7 +442,7 @@ BOOL __fastcall SUMMON_CheckOwnerAlive(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     if (!pUnit) {
       nMonsterId = -1;
     } else {
-      nMonsterId = pUnit->nClassId;
+      nMonsterId = UnitGetClass(pUnit);
     }
 
     uint32_t bHasOwnerFlag = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nMonsterId, 2);
@@ -523,7 +523,7 @@ BOOL __fastcall MonsterIsBossHasCloseByPlayerTarget(::SGAMEDATA * pGame, D2UnitS
 
     isBoss = TRUE;
     react_to_close_player:
-    /* 0xfa == 250 == summoner */ if ((pUnit && (nClassId = pUnit->nClassId , nClassId >= 0) && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nClassId == 0xfa || isBoss) && (uint32_t)pAiParam->nDistanceToTarget < 0x14 && pAiParam->pTarget && UnitGetType(pAiParam->pTarget) == UNIT_PLAYER) {
+    /* 0xfa == 250 == summoner */ if ((pUnit && (nClassId = UnitGetClass(pUnit) , nClassId >= 0) && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nClassId == 0xfa || isBoss) && (uint32_t)pAiParam->nDistanceToTarget < 0x14 && pAiParam->pTarget && UnitGetType(pAiParam->pTarget) == UNIT_PLAYER) {
       bBossCheck = GetFlagBit(pAiParam->pMonsterAiGeneral, 0x10);
       if (!bBossCheck) {
         UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x10, nullptr);
@@ -552,7 +552,7 @@ BOOL __fastcall CheckIfBossNeedsToTeleport(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
     const int nId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pUnit);
     const int nBaseMonId = nId >= 0 && nId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? nId : -1;
-    BOOL bNoHeal = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(!pUnit ? -1 : pUnit->nClassId, isMelee);
+    BOOL bNoHeal = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(!pUnit ? -1 : UnitGetClass(pUnit), isMelee);
     if (nBaseMonId == 10 || nBaseMonId == 0x159 || nBaseMonId == 0x22d) {
       bNoHeal = 1;
     }
@@ -626,7 +626,7 @@ BOOL __fastcall DistanceAndCollisionChecks(::SGAMEDATA * pGame, D2UnitStrc * pUn
     if (!pUnit) {
       nClassId = -1;
     } else {
-      nClassId = pUnit->nClassId;
+      nClassId = UnitGetClass(pUnit);
     }
 
     bBossTeleported = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(nClassId, isMelee);
@@ -636,7 +636,7 @@ BOOL __fastcall DistanceAndCollisionChecks(::SGAMEDATA * pGame, D2UnitStrc * pUn
     if (!pUnit) {
       nClassId = -1;
     } else {
-      nClassId = pUnit->nClassId;
+      nClassId = UnitGetClass(pUnit);
     }
 
     _bHasSpecialFlag = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nClassId, 2);
@@ -1738,7 +1738,7 @@ D2AiListStrc * __fastcall MONSTERAI_GetAiFunctionFromTable(D2UnitStrc * pUnit, i
         if (!pUnit) {
           nClassId = -1;
         } else {
-          nClassId = pUnit->nClassId;
+          nClassId = UnitGetClass(pUnit);
         }
 
         _bCanSwitchAI = D2Common::Units::CanSwitchAI(nClassId);

@@ -655,7 +655,7 @@ BOOL __fastcall Skills_SrvDoFunc_132_FireClassUpgradedMissile(::SGAMEDATA * pGam
       }
 
       int32_t nChainId;
-      D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(!pUnit ? -1 : pUnit->nClassId, nullptr, &nChainId);
+      D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(!pUnit ? -1 : UnitGetClass(pUnit), nullptr, &nChainId);
       SkillsServer::CreatingAMissile(pGame, nChainId + nMissile, pUnit, eSkill, nSkillLvl, 0, 0, 0, 0, 0);
       return 1;
     }

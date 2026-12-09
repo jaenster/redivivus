@@ -134,7 +134,7 @@ BOOL __fastcall Q04_SyncQuestStepToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // are sub-struct byte flags, not real GUIDs.
 // 1.14d mac: 0021cafe
 void __fastcall Q04_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    int32_t nTargetClassId = !pQuestArgs->pTarget ? -1 : pQuestArgs->pTarget->nClassId;
+    int32_t nTargetClassId = !pQuestArgs->pTarget ? -1 : UnitGetClass(pQuestArgs->pTarget);
     D2QuestDataA1Q4Strc* pA5Q3Data = pQuestData->pQuestSpecificData.pA1Q4;
     if ((short int)nTargetClassId == 0x94) {
       if (pA5Q3Data->sSub.bNpcDialogState2 == 1) {
@@ -281,7 +281,7 @@ void __fastcall Q04_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pTarget) {
       nTargetClassId = -1;
     } else {
-      nTargetClassId = pQuestArgs->pTarget->nClassId;
+      nTargetClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
@@ -403,7 +403,7 @@ using ::D2Common::Units::GetTypeInline;
 BOOL __fastcall Q04_RemoveCainFromTristram(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2MonsterAiStrc* pMonsterAi;
     D2ModeChangeStrc sKill;
-    if (!pUnit || pUnit->nClassId != 0x92) {
+    if (!pUnit || UnitGetClass(pUnit) != 0x92) {
       return 0;
     }
     if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
@@ -568,7 +568,7 @@ static void __stdcall Q04_DeactivateCairnStones(D2QuestDataStrc * pQuestData) {
     if (pQuestSpecific->sSub.bTreeObjectSaved == '\x01') {
       D2UnitStrc* pUnit;
       pUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pQuestSpecific->sSub.nTreeObjectGUID);
-      if (pUnit && pUnit->nClassId == 0x1e) {
+      if (pUnit && UnitGetClass(pUnit) == 0x1e) {
         D2Common::Units::ChangeAnimMode(pUnit, 0);
       }
 
@@ -1233,7 +1233,7 @@ BOOL __fastcall OBJOP_A1Q4_ActivateCairnStone(D2ObjectOperateFnArg * pOperation)
     __frame0.pExistingPortal = 0;
     if (pA1Q4Data->sSub.bRescueArmed == '\x01') {
       __frame0.pExistingPortal = UNIT::SUnit::FindUnitFromTable(pOperation->sArg.pGame, UNIT_OBJECT, pA1Q4Data->sSub.nUnitGUID);
-      if (!pA1Q4Data->sSub.bScrollDeciphered && __frame0.pExistingPortal && __frame0.pExistingPortal->nClassId == 0x3d) {
+      if (!pA1Q4Data->sSub.bScrollDeciphered && __frame0.pExistingPortal && UnitGetClass(__frame0.pExistingPortal) == 0x3d) {
         if (!pGame->nStateFlag && pGame->bIsNotIntroduction == '\x01') {
           QuestStartDebugNotify(pGame);
           QUEST_SetStateFlag(pGame, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x793);
@@ -1307,7 +1307,7 @@ BOOL __fastcall OBJOP_A1Q4_ActivateCairnStone(D2ObjectOperateFnArg * pOperation)
     do {
       if (pSubData->aStones[nStoneClassId] == 0x15) {
         pRoomListEnd = UNIT::SUnit::FindUnitFromTable(pOperation->sArg.pGame, UNIT_OBJECT, UnitGetType(__frame0.pExistingPortal));
-        if (pRoomListEnd && pRoomListEnd->nClassId == 0x15) {
+        if (pRoomListEnd && UnitGetClass(pRoomListEnd) == 0x15) {
           D2Common::Units::GetCoords(pRoomListEnd, &ptStonePos);
         }
       }
@@ -1332,7 +1332,7 @@ BOOL __fastcall OBJOP_A1Q4_ActivateCairnStone(D2ObjectOperateFnArg * pOperation)
             }
 
             pMissileUnit = pRoomUnitIter->pRoomNext;
-          } while (UnitGetType(pRoomUnitIter) != UNIT_OBJECT || pRoomUnitIter->nClassId != 0x15);
+          } while (UnitGetType(pRoomUnitIter) != UNIT_OBJECT || UnitGetClass(pRoomUnitIter) != 0x15);
 
           D2Common::Units::GetCoords(pRoomUnitIter, &ptStonePos);
           pRoomListEnd = (D2UnitStrc*)(intptr_t)__frame0.nNumRooms;
@@ -2036,7 +2036,7 @@ void __thiscall Q04_SetCainUnitGUID(::SGAMEDATA * pThis, int32_t nCainGUID) {
 static void __stdcall Q04_ActivateCairnStonesAndTree(char bDeferGuardDespawn, char bStartQuest, D2QuestDataStrc * pQuestData) {
     D2UnitStrc* pTreeUnit;
     D2QuestDataA1Q4Strc* pA1Q4Sub = pQuestData->pQuestSpecificData.pA1Q4;
-    if (pA1Q4Sub->sSub.bCairnStonesObjectSaved == '\x01' && (pTreeUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pA1Q4Sub->sSub.nCairnStonesObjectGUID) , pTreeUnit != 0) && pTreeUnit->nClassId == 0x1a) {
+    if (pA1Q4Sub->sSub.bCairnStonesObjectSaved == '\x01' && (pTreeUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pA1Q4Sub->sSub.nCairnStonesObjectGUID) , pTreeUnit != 0) && UnitGetClass(pTreeUnit) == 0x1a) {
       uD2UnitMode t2_c8 = pTreeUnit->eAnimMode;
       if (t2_c8.ePlayerMode != eD2PlayerAnimMode_ns::Run) {
         D2Common::Units::ChangeAnimMode(pTreeUnit, 3);

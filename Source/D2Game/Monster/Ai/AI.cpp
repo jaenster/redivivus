@@ -1686,7 +1686,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindMonsterToResurrect(::SGAMEDATA * dwUnused,
       return 0;
     }
 
-    D2MonStatsTxt* pMonStatTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pCandidate->nClassId);
+    D2MonStatsTxt* pMonStatTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pCandidate));
     if (pScan->bUndeadOnly) {
       nAlignmentScratch = D2Common::Monsters::MONSTERS::MONSTER_IsMonsterUndead(pCandidate);
       if (!nAlignmentScratch) {
@@ -4255,7 +4255,7 @@ D2UnitStrc * __fastcall AI_BAAL_FindRandomTargetPlayer(::SGAMEDATA * pGame, D2Un
             }
 
             const int32_t aClassWeight[7] = { 35, 40, 30, 20, 0, 25, 10 };
-            const int32_t nClassId = pPlayer->nClassId;
+            const int32_t nClassId = UnitGetClass(pPlayer);
             const uint32_t nRoll = D2_SeedRoll(&pUnit->sSeed);
             if (aClassWeight[nClassId] + (int32_t)(nRoll % 20) > -1) {
               pFoundPlayer = pPlayer;
@@ -5177,7 +5177,7 @@ void __fastcall AI_Fn1_VileMother(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     if (!pUnit) {
       nAlignment = -1;
     } else {
-      nAlignment = pUnit->nClassId;
+      nAlignment = UnitGetClass(pUnit);
     }
 
     int nDifficulty = D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(nAlignment, nullptr, nullptr);
@@ -5372,7 +5372,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindCorpseForRaising(int pGame, D2UnitStrc * p
         if (!bHasPassiveState) {
           nAlignmentResult = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pCandidate);
           if (!nAlignmentResult) {
-            bIsDead = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pCandidate->nClassId, TXTMonStats2Field0x04DWORD_ns::soft);
+            bIsDead = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pCandidate), TXTMonStats2Field0x04DWORD_ns::soft);
             if (bIsDead) {
               pDistToUnit = GetDistanceBetween(pUnit, pCandidate);
               if ((int)pDistToUnit <= (int)ppSearchParams->nBestDistance) {
@@ -5864,7 +5864,7 @@ void __fastcall AI_Fn1_EvilHole(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
           if (pSpawnedUnit) {
             pAiGeneral->nArgs[1]--;
             pSpawnedUnit->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
-            if (pUnit && pUnit->nClassId == 0x2c7) {
+            if (pUnit && UnitGetClass(pUnit) == 0x2c7) {
               D2Common::DATATBLS::ItemStats::SetState(pSpawnedUnit, STATE_uberminion, 1);
               D2Common::Units::SetOverlay(pSpawnedUnit, 0xca, 0);
             }

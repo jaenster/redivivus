@@ -25,6 +25,7 @@
 #include "Source/D2Client/Game/Game.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Skills/Skills.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1566,7 +1567,7 @@ void __stdcall INPUT_SkillTreeLeftClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    uint32_t nClassId = pPlayer->nClassId;
+    uint32_t nClassId = UnitGetClass(pPlayer);
     if (nClickY > Inv::ScreenSizeY - 0x30) {
       return;
     }
@@ -1731,7 +1732,7 @@ void __stdcall ClickOnScreenSkillWindow(D2UIMouseMsgStrc * pMsg) {
     }
 
     uint32_t classId;
-    classId = pUnit->nClassId;
+    classId = UnitGetClass(pUnit);
     Cursor::UI_HandleCursorMouseUp(pMsg);
     BOOL nSkillIdx;
     nSkillIdx = Panel::PANEL_CalculateBeltSlotIndex(pMsg);
@@ -1962,7 +1963,7 @@ void __stdcall DRAW_UI_SkillSkillsWithAvailableSkills() {
       return;
     }
 
-    int nClassId = pPlayer->nClassId;
+    int nClassId = UnitGetClass(pPlayer);
     char szNewSkills[12];
     uint16_t wszNewSkills[10];
     wszNewSkills[0] = L'\0';

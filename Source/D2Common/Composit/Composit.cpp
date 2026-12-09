@@ -309,7 +309,7 @@ uint32_t __stdcall COMPOSIT_GetWeaponClassWithTransform(D2UnitStrc * pUnit, D2In
     }
 
     eD2UnitType eUnitType = UnitGetType(pUnit);
-    int32_t nUnit = pUnit->nClassId;
+    int32_t nUnit = UnitGetClass(pUnit);
     if (nMode == -1) {
       nMode = Units::GetAnimOrSeqMode(pOrigUnit);
     }
@@ -342,7 +342,7 @@ BOOL __stdcall COMPOSIT_HasWeaponDrawn(D2UnitStrc * pUnit) {
     int32_t nAnimMode = -1;
     eD2UnitType eUnitType = UnitGetType(pUnit);
     D2InventoryStrc* pInventory = pUnit->pInventory;
-    int32_t nUnit = pUnit->nClassId;
+    int32_t nUnit = UnitGetClass(pUnit);
     nAnimMode = Units::GetAnimOrSeqMode(pOrigUnit);
     if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pOrigUnit)) {
       Skills::SKILLS_GetStateTransformGfx(pOrigUnit, &eUnitType, &nUnit, &nAnimMode, ".\\COMPOSIT\\Composit.cpp", 0x236);
@@ -521,7 +521,7 @@ void __stdcall COMPOSIT_GetCofPathWithTransform(D2UnitStrc * pUnit, LPSTR szText
     }
 
     eD2UnitType eUnitType = UnitGetType(pUnit);
-    uint32_t nClassId = pUnit->nClassId;
+    uint32_t nClassId = UnitGetClass(pUnit);
     uint32_t nUnit = (uint32_t)Units::GetAnimOrSeqMode(pUnit);
     Skills::SKILLS_GetStateTransformGfx(pOrigUnit, &eUnitType, (int*)&nClassId, (int*)&nUnit, ".\\COMPOSIT\\Composit.cpp", 0x10c);
     uint32_t nEffectiveMode = nModeOverride;

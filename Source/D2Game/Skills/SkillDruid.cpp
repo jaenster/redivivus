@@ -150,7 +150,7 @@ int32_t __fastcall SKILLDRUID_GetTransformGfx(D2UnitStrc * pUnit, int32_t nDefau
     }
 
     nUnitType = nTypeValue;
-    const int nClassValue = !pUnit ? -1 : pUnit->nClassId;
+    const int nClassValue = !pUnit ? -1 : UnitGetClass(pUnit);
     nMonClassId = nClassValue;
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, (eD2UnitType*)&nUnitType, &nMonClassId, &nGfxId, ".\\SKILLS\\SkillDruid.cpp", 0x9c);
     return nGfxId;

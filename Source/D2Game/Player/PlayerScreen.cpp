@@ -106,7 +106,7 @@ void __fastcall PARTYSCREEN_SetCorpseLootPermission(::SGAMEDATA * pGame, D2UnitS
     }
 
     SendPlayerInfo(1, bNewState, pUnit, pGame, pTarget);
-    if (!pUnit || (uint32_t)pUnit->nClassId > 1 && pUnit->nClassId != 6) {
+    if (!pUnit || (uint32_t)UnitGetClass(pUnit) > 1 && UnitGetClass(pUnit) != 6) {
       nPartyEventCode = bNewState ? 0x1 : 0xa;
     } else {
       nPartyEventCode = bNewState ? 0x2 : 0xb;

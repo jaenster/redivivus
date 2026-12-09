@@ -101,7 +101,7 @@ D2GameNpcStrc * __fastcall GetGameNpcByUnit(::SGAMEDATA * pGame, D2UnitStrc * pU
       return pDVar1;
     }
 
-    pDVar1 = GetGameNpcbyClassId(pGame, pUnit->nClassId, pNpcIndex);
+    pDVar1 = GetGameNpcbyClassId(pGame, UnitGetClass(pUnit), pNpcIndex);
     return pDVar1;
 }
 
@@ -114,7 +114,7 @@ void __fastcall SUNITPROXY_AddItemToNpcProxy(D2UnitStrc * pNpcUnit, ::SGAMEDATA 
     if (!pNpcUnit) {
       nLookupNpcClassId = -1;
     } else {
-      nLookupNpcClassId = pNpcUnit->nClassId;
+      nLookupNpcClassId = UnitGetClass(pNpcUnit);
     }
 
     D2GameNpcStrc* pGameNpc = GetGameNpcbyClassId(pGame, nLookupNpcClassId, (int*)&nNpcIndex);
@@ -766,7 +766,7 @@ void __fastcall SUNITPROXY_QueueTradeAction(D2UnitStrc * pNpcUnit, ::SGAMEDATA *
     int nNpcIndex;
     D2NpcTradeStateStrc* pTrade;
     DWORD dwTickCount = GetTickCount();
-    D2GameNpcStrc* pNpc = GetGameNpcbyClassId(pGame, !pNpcUnit ? -1 : pNpcUnit->nClassId, &nNpcIndex);
+    D2GameNpcStrc* pNpc = GetGameNpcbyClassId(pGame, !pNpcUnit ? -1 : UnitGetClass(pNpcUnit), &nNpcIndex);
     if (pNpc) {
       pTrade = &pNpc->sTrade;
       if (pTrade && pTrade->bHasStore == 1 && pTrade->bStoreFilled == 1 && pNpc->bTrading == 1) {
@@ -838,7 +838,7 @@ void __fastcall SUNITPROXY_ProcessNpcItemQueue(::SGAMEDATA * pGame, D2UnitStrc *
     if (!pUnit) {
       nGambleRefillCount = -1;
     } else {
-      nGambleRefillCount = pUnit->nClassId;
+      nGambleRefillCount = UnitGetClass(pUnit);
     }
 
     D2UnitStrc* pNpcUnit;
@@ -955,7 +955,7 @@ void __fastcall SUNITPROXY_RemovePlayerFromNpc(::SGAMEDATA * pGame, D2UnitStrc *
     if (!pNpcUnit) {
       nPlayerClassId = -1;
     } else {
-      nPlayerClassId = pNpcUnit->nClassId;
+      nPlayerClassId = UnitGetClass(pNpcUnit);
     }
 
     D2GameNpcStrc* pNpc = GetGameNpcbyClassId(pGame, nPlayerClassId, (int*)&pNpcUnit);
@@ -1026,7 +1026,7 @@ D2InventoryStrc * __fastcall SUNITPROXY_GetPlayerProxyInventory(::SGAMEDATA * pG
     if (!pNpcUnit) {
       nNpcClassId = -1;
     } else {
-      nNpcClassId = pNpcUnit->nClassId;
+      nNpcClassId = UnitGetClass(pNpcUnit);
     }
 
     D2GameNpcStrc* pNpc = GetGameNpcbyClassId(pGame, nNpcClassId, (int*)&pNpcUnit);
@@ -1227,7 +1227,7 @@ void __fastcall SUNITPROXY_RemovePlayerProxyInventory(::SGAMEDATA * pGame, D2Uni
     if (!pProxyUnit) {
       nPlayerUnitId = -1;
     } else {
-      nPlayerUnitId = pProxyUnit->nClassId;
+      nPlayerUnitId = UnitGetClass(pProxyUnit);
     }
 
     D2GameNpcStrc* pNpc = GetGameNpcbyClassId(pGame, nPlayerUnitId, (int*)&pGameTmp);

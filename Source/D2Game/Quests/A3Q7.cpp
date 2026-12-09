@@ -8,6 +8,7 @@
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Quests/A3Q6.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -36,7 +37,7 @@ void __fastcall Objects_InitFn52_NatalyaStart(D2ObjectInitFnArg * pInitArg) {
 
     D2QuestDataStrc* pGuardianUnit = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheGuardian);
     D2QuestDataA3Q6Strc* pQuestSpecific = pGuardianUnit->pQuestSpecificData.pA3Q6;
-    if (!(pQuestSpecific->nDarkWandererMapAiState == '\0' || (pGuardianQuest = UNIT::SUnit::FindUnitFromTable(pInitArg->pGame, UNIT_MONSTER, pQuestSpecific->nDarkWandererGUID) , !pGuardianQuest) || pGuardianQuest->nClassId != 0x129)) {
+    if (!(pQuestSpecific->nDarkWandererMapAiState == '\0' || (pGuardianQuest = UNIT::SUnit::FindUnitFromTable(pInitArg->pGame, UNIT_MONSTER, pQuestSpecific->nDarkWandererGUID) , !pGuardianQuest) || UnitGetClass(pGuardianQuest) != 0x129)) {
       return;
     }
 

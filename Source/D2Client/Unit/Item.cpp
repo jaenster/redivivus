@@ -633,7 +633,7 @@ static int32_t ITEM_GetItemDropSound(uint32_t * pnDropSfxFrame, D2UnitStrc * pUn
     if (!pUnit) {
       nItemClassId = -1;
     } else {
-      nItemClassId = pUnit->nClassId;
+      nItemClassId = UnitGetClass(pUnit);
     }
 
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
@@ -687,7 +687,7 @@ static int32_t ITEM_GetItemUseSound(D2UnitStrc * pUnit) {
     if (!pUnit) {
       nItemClassId = -1;
     } else {
-      nItemClassId = pUnit->nClassId;
+      nItemClassId = UnitGetClass(pUnit);
     }
 
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
@@ -978,7 +978,7 @@ int32_t __fastcall SOUND_GetIdFromUnit(D2UnitStrc * pUnit) {
     if (!pUnit) {
       nItemClassId = -1;
     } else {
-      nItemClassId = pUnit->nClassId;
+      nItemClassId = UnitGetClass(pUnit);
     }
 
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);

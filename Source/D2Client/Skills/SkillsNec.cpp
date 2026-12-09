@@ -494,7 +494,7 @@ BOOL __fastcall Skills_CltStFunc_CheckTargetIsUnclaimedGroundItem(D2UnitStrc * p
       return 0;
     }
 
-    uint32_t nItemBitField = D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x02(pTargetItem->nClassId);
+    uint32_t nItemBitField = D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x02(UnitGetClass(pTargetItem));
     if (!nItemBitField) {
       return 0;
     }
@@ -525,7 +525,7 @@ D2UnitStrc * __fastcall Unreferenced_004f3fb0(D2UnitStrc * pUnit) {
       return nullptr;
     }
 
-    BOOL BVar1 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit_00->nClassId, TXTMonStats2Field0x04DWORD_ns::revive);
+    BOOL BVar1 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit_00), TXTMonStats2Field0x04DWORD_ns::revive);
     if (!BVar1) {
       return nullptr;
     }
@@ -552,7 +552,7 @@ BOOL __fastcall Skills_CltStFunc_SelectReviveMissileByMonsterSize(D2UnitStrc * p
       return 0;
     }
 
-    BOOL bCanRevive = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pCorpse->nClassId, TXTMonStats2Field0x04DWORD_ns::revive);
+    BOOL bCanRevive = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pCorpse), TXTMonStats2Field0x04DWORD_ns::revive);
     if (!bCanRevive) {
       return 0;
     }
@@ -567,7 +567,7 @@ BOOL __fastcall Skills_CltStFunc_SelectReviveMissileByMonsterSize(D2UnitStrc * p
       return 0;
     }
 
-    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pCorpse->nClassId);
+    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pCorpse));
     if (!pMonStats2) {
       return 0;
     }

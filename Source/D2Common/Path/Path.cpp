@@ -649,7 +649,7 @@ void __stdcall STRUCT_FreePath(D2PoolManagerStrc * pMemory, void * pPath) {
 static int32_t PATH_GetMoveTestCollisionMaskFromMonStats(D2UnitStrc * pUnit) {
     D2MonStatsTxt* pMonStatsTxt;
     int nMonStatsIdx;
-    if (!pUnit || (nMonStatsIdx = pUnit->nClassId , nMonStatsIdx < 0) || nMonStatsIdx >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (!pUnit || (nMonStatsIdx = UnitGetClass(pUnit) , nMonStatsIdx < 0) || nMonStatsIdx >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       pMonStatsTxt = 0;
     } else {
       pMonStatsTxt = ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsIdx;
@@ -696,7 +696,7 @@ int32_t __stdcall GetInteractSize(D2UnitStrc * pUnit, int32_t nSizeX) {
     int nSize;
     if ((uint32_t)nSizeX <= 3) {
       nSize = gaUnitTypeInteractSizes[nSizeX];
-      if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && Monsters::MONSTERS::MONSTER_CanBeInTown(pUnit) && !DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(pUnit->nClassId, interact)) {
+      if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && Monsters::MONSTERS::MONSTER_CanBeInTown(pUnit) && !DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(UnitGetClass(pUnit), interact)) {
         switch (nSize) {
           case 1:
             nSize = 3;

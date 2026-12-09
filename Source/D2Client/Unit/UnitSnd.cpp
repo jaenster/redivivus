@@ -2512,7 +2512,7 @@ static DWORD GetSndUnitClassId(D2UnitStrc * pUnit) {
       eTypeValue = UnitGetType(pUnit);
     }
     eUnitType = eTypeValue;
-    const int nClassValue = !pUnit ? -1 : pUnit->nClassId;
+    const int nClassValue = !pUnit ? -1 : UnitGetClass(pUnit);
     nClassId = nClassValue;
     nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     if (!eUnitType) {
@@ -2531,7 +2531,7 @@ static eD2UnitType GetSndUnitType(D2UnitStrc * pUnit) {
       eTypeValue = UnitGetType(pUnit);
     }
     eUnitType = eTypeValue;
-    const int nClassValue = !pUnit ? -1 : pUnit->nClassId;
+    const int nClassValue = !pUnit ? -1 : UnitGetClass(pUnit);
     nClassId = nClassValue;
     nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     if (!eUnitType) {

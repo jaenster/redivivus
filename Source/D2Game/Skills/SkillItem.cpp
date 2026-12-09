@@ -1079,7 +1079,7 @@ BOOL __fastcall ITEM_ApplyTimedBuffStats(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     if (!pItem) {
       nItemDuration = -1;
     } else {
-      nItemDuration = pItem->nClassId;
+      nItemDuration = UnitGetClass(pItem);
     }
 
     D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemDuration);
@@ -1160,7 +1160,7 @@ BOOL __fastcall ITEM_RefreshBuffStates(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     if (!pItem) {
       nItemClassId = -1;
     } else {
-      nItemClassId = pItem->nClassId;
+      nItemClassId = UnitGetClass(pItem);
     }
 
     D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
@@ -1237,7 +1237,7 @@ BOOL __fastcall SKILLITEM_pSpell07_OpenCube(::SGAMEDATA * pGame, D2UnitStrc * pU
       if (UnitGetType(pNpc) != UNIT_OBJECT) {
         return 0;
       }
-      if (pNpc->nClassId != 0x10b) {
+      if (UnitGetClass(pNpc) != 0x10b) {
         return 0;
       }
 
@@ -1270,7 +1270,7 @@ BOOL __fastcall ITEM_CastFireballOnTarget(::SGAMEDATA * pGame, D2UnitStrc * pUni
     if (!pItem) {
       nItemClassId = -1;
     } else {
-      nItemClassId = pItem->nClassId;
+      nItemClassId = UnitGetClass(pItem);
     }
 
     D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
@@ -1293,7 +1293,7 @@ BOOL __fastcall ITEM_CastFireballOnTarget(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // 1.14d mac: 0025c585
 BOOL __fastcall SKILLITEM_CastExplosivePotionSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, D2UnitStrc * pTarget, int nX, int nY, eD2Skills eSkill) {
-    uint32_t nItemClassId = !pItem ? -1 : pItem->nClassId;
+    uint32_t nItemClassId = !pItem ? -1 : UnitGetClass(pItem);
     D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
     if (!pItemTxt) {
       return 0;
@@ -2354,7 +2354,7 @@ BOOL __fastcall ITEMEVENT_LaunchMissileOnOwner(::SGAMEDATA * pGame, uint32_t nUn
       nUnit = 0x1;
     }
 
-    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(pTarget->nClassId);
+    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(UnitGetClass(pTarget));
     if (pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
       D2SkillArgStrc sSkillArg;
       memset(&sSkillArg, 0, sizeof(sSkillArg));

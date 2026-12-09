@@ -523,7 +523,7 @@ void __fastcall CLIENT_SpawnAncientDeathMissile(D2UnitStrc * pUnit) {
       return;
     }
 
-    int nClassId = pUnit->nClassId;
+    int nClassId = UnitGetClass(pUnit);
     switch (nClassId) {
       case 0x21c:
         {
@@ -1213,7 +1213,7 @@ int32_t __fastcall CLIENT_ForEachUnitInAdjacentRooms(D2UnitStrc * pUnit, D2UnitS
 // 1.14d mac: 001178c0
 int __fastcall CLIENT_FindClosestDeadUnitCallback(D2UnitStrc * pSourceUnit, D2UnitStrc * pCandidate, D2UnitStrc * * ppBestUnit, int * pnBestDistance) {
     int32_t nDistance;
-    if (pSourceUnit != pCandidate && pCandidate && (UnitGetType(pCandidate) == UNIT_PLAYER || UnitGetType(pCandidate) == UNIT_MONSTER && pCandidate->nClassId != 0x95 && pCandidate->nClassId != 0x22c)) {
+    if (pSourceUnit != pCandidate && pCandidate && (UnitGetType(pCandidate) == UNIT_PLAYER || UnitGetType(pCandidate) == UNIT_MONSTER && UnitGetClass(pCandidate) != 0x95 && UnitGetClass(pCandidate) != 0x22c)) {
       int bIsActive;
       bIsActive = UNIT::CUnit::IsActive(pSourceUnit);
       if (!bIsActive) {
@@ -2015,7 +2015,7 @@ static void MONSTER_ProcessPathCallback(D2UnitStrc * pUnit, D2UnitStrc * pTarget
     if (!pUnit) {
       nClassId = -1;
     } else {
-      nClassId = pUnit->nClassId;
+      nClassId = UnitGetClass(pUnit);
     }
 
     uint32_t nStatFlag = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nClassId, 2);
@@ -2098,12 +2098,12 @@ void __fastcall CLIENT_DispatchMonsterAiBehavior(D2UnitStrc * pUnit) {
       return;
     }
 
-    if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(pUnit->nClassId, zoo)) {
+    if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(UnitGetClass(pUnit), zoo)) {
       MONSTER_ProcessPathCallback(pUnit, pTarget);
       return;
     }
 
-    switch (pUnit->nClassId) {
+    switch (UnitGetClass(pUnit)) {
       case 0x95:
       case 0x10c:
         MONSTER_FindAndChaseNearestEnemy(pUnit);
@@ -2174,7 +2174,7 @@ eD2UnitType __fastcall CLIENT_GetEffectiveUnitType(D2UnitStrc * pUnit) {
     }
 
     eD2UnitType eEffectiveType = UnitGetType(pUnit);
-    int nClassId = pUnit->nClassId;
+    int nClassId = UnitGetClass(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eEffectiveType, &nClassId, &nAnimMode, "d:\\diablo2\\Diablo2\\Source\\D2Client/Engine.h", 0xf2);
     return eEffectiveType;
@@ -2189,7 +2189,7 @@ int __fastcall CLIENT_GetEffectiveAnimMode(D2UnitStrc * pUnit) {
 
     eD2UnitType eUnitType;
     eUnitType = UnitGetType(pUnit);
-    nClassId = pUnit->nClassId;
+    nClassId = UnitGetClass(pUnit);
     pnEffectiveAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &pnEffectiveAnimMode, "d:\\diablo2\\Diablo2\\Source\\D2Client/Engine.h", 0x104);
     return pnEffectiveAnimMode;
@@ -2197,7 +2197,7 @@ int __fastcall CLIENT_GetEffectiveAnimMode(D2UnitStrc * pUnit) {
 
 DWORD __fastcall CLIENT_GetEffectiveClassId(D2UnitStrc * pUnit) {
     if (pUnit && !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit)) {
-      return pUnit->nClassId;
+      return UnitGetClass(pUnit);
     }
 
     if (!pUnit) {
@@ -2205,7 +2205,7 @@ DWORD __fastcall CLIENT_GetEffectiveClassId(D2UnitStrc * pUnit) {
     }
 
     eD2UnitType eUnitType = UnitGetType(pUnit);
-    DWORD nEffectiveClassId = pUnit->nClassId;
+    DWORD nEffectiveClassId = UnitGetClass(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, (int*)&nEffectiveClassId, &nAnimMode, "d:\\diablo2\\Diablo2\\Source\\D2Client/Engine.h", 0x116);
     return nEffectiveClassId;

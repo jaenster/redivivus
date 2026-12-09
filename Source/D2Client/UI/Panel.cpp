@@ -871,7 +871,7 @@ void __stdcall PANEL_DrawExperienceBar() {
     if (!gpPanelBeltHoverItem) {
       nItemClassId = -1;
     } else {
-      nItemClassId = gpPanelBeltHoverItem->nClassId;
+      nItemClassId = UnitGetClass(gpPanelBeltHoverItem);
     }
 
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
@@ -1083,7 +1083,7 @@ void __stdcall DRAW_EquipmentNeedArrows() {
                         if (!pUnit) {
                           nItemClassId = -1;
                         } else {
-                          nItemClassId = pUnit->nClassId;
+                          nItemClassId = UnitGetClass(pUnit);
                         }
 
                         pOtherItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
@@ -1479,7 +1479,7 @@ static void __stdcall ClickBeltRight(uint32_t nBeltSlot, D2UnitStrc * pUnit, D2I
       return;
     }
 
-    const int nClassId = pItem->nClassId;
+    const int nClassId = UnitGetClass(pItem);
     D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
     if (!pItemTxt) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa64);
@@ -1637,7 +1637,7 @@ void __stdcall PANEL_DrawGoldAmount() {
     uint32_t nExpIntoLevel;
     int32_t nClassId;
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
-    nClassId = !pUnit ? -1 : pUnit->nClassId;
+    nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     int32_t ePlayerClass = nClassId;
     int32_t nCurrentLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
     int32_t nCurrentExp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_experience, 0);

@@ -10,6 +10,7 @@
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 using ::D2Common::Units::GetGUIDInline;
 
@@ -65,7 +66,7 @@ BOOL __fastcall Q32_NotifyQuestState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, vo
 // clears field_0x84 and detaches itself (handler[2]=null) so it runs once. Broadcasts via Q32_NotifyQuestState.
 // 1.14d mac: 0023b9c5
 void __fastcall Q32_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(pQuestArgs->pTarget && (short int)pQuestArgs->pTarget->nClassId == 0x203)) {
+    if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0x203)) {
       return;
     }
 
@@ -430,7 +431,7 @@ void __fastcall Q32_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
       return;
     }
 
-    if (pQuestArgs->pTarget && pQuestArgs->pTarget->nClassId == 0x1b2) {
+    if (pQuestArgs->pTarget && UnitGetClass(pQuestArgs->pTarget) == 0x1b2) {
       D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UNITS_GetRoom(pQuestArgs->pTarget), 0);
       D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pQuestArgs->pTarget);
       if (pRoom) {
@@ -439,7 +440,7 @@ void __fastcall Q32_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
         D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, &nAdjacentRooms);
         for (uint32_t i = 0; i < (uint32_t)nAdjacentRooms; ++i) {
           for (D2UnitStrc* pUnit = ppAdjacentRooms[i]->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-            if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->nClassId == MonsterUnitPOW && pUnit->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Dead && pUnit->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Death && D2Common::Collision::GetCollisionDistance(pUnit, pQuestArgs->pTarget) < 15) {
+            if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && UnitGetClass(pUnit) == MonsterUnitPOW && pUnit->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Dead && pUnit->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Death && D2Common::Collision::GetCollisionDistance(pUnit, pQuestArgs->pTarget) < 15) {
               pA5Q2Data->anWussieMonsterGUIDs[pA5Q2Data->nWussieMonsterCount] = D2Common::Units::GetGUIDInline(pUnit);
               pA5Q2Data->nWussieMonsterCount++;
               pA5Q2Data->nPrisonersFreed++;
@@ -860,7 +861,7 @@ void __fastcall Q32_OnBarricadeDestroyed(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       for (uint32_t nRoom = 0; nRoom < nRoomCount; ++nRoom) {
         D2UnitStrc* pPrisoner = ppAdjacentRooms[nRoom]->pUnitList;
         while (pPrisoner) {
-          if (D2Common::Units::GetTypeInline(pPrisoner) == UNIT_MONSTER && pPrisoner->nClassId == 0x1b2 && pPrisoner->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && D2Common::Collision::GetCollisionDistance(pPrisoner, pBarricadeUnit) < 15) {
+          if (D2Common::Units::GetTypeInline(pPrisoner) == UNIT_MONSTER && UnitGetClass(pPrisoner) == 0x1b2 && pPrisoner->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && D2Common::Collision::GetCollisionDistance(pPrisoner, pBarricadeUnit) < 15) {
             break;
           }
 

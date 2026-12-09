@@ -200,7 +200,7 @@ void __fastcall INTERACT_AnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
           int aSkillCastMsg[7];
           memset(aSkillCastMsg, 0, sizeof(aSkillCastMsg));
           aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::SKILLS_GetSkillByEnum(pPlayerUnit, SKILL_Kick), ".\\UNIT\\UnitMode.cpp", 525);
-          if (pTargetUnit->nClassId == 0x194) {
+          if (UnitGetClass(pTargetUnit) == 0x194) {
             if (pTargetUnit->eAnimMode.ePlayerMode == Death) {
               D2UnitStrc* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pPlayerUnit->pInventory);
               if (!pWeapon || D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pWeapon) != 0x20326671) {
@@ -210,7 +210,7 @@ void __fastcall INTERACT_AnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
 
               aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::GetSkillByIdAndOwner(pPlayerUnit, SKILL_Attack, -1), ".\\UNIT\\UnitMode.cpp", 536);
             }
-          } else if (pTargetUnit->nClassId == 0x178) {
+          } else if (UnitGetClass(pTargetUnit) == 0x178) {
             if (pTargetUnit->eAnimMode.ePlayerMode == Death) {
               GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x13, eUnitType, nUnitGUID);
               return;
@@ -541,7 +541,7 @@ void __fastcall UNITMODE_SendWalkToPosition(D2UnitStrc * pUnit, int32_t nTargetX
     eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_MONSTER) {
       uint32_t bCanMove;
-      bCanMove = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(pUnit->nClassId, 2);
+      bCanMove = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(UnitGetClass(pUnit), 2);
       if (!bCanMove) {
         goto clear_path_flag;
       }

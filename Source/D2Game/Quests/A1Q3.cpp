@@ -8,6 +8,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -84,7 +85,7 @@ BOOL __fastcall Q03_SyncQuestProgress(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
 // Q03_Callback_02 (A1Q3) — state-2 handler; fires when interacting with Charsi (nClassId 0x9a). Drives the two completion paths: if bRewardGiven -> sync progress to all units, broadcast state 1 (RewardAwaits/intro) via Q03_NpcGossipHandler, clear bRewardGiven. Else if bAcceptedQuest -> broadcast state 0xd (JustCompleted), clear bAcceptedQuest. No direct quest-record bit writes here (state pushed via QUEST_SetStateAndBroadcast).
 // 1.14d mac: 00219f8e
 void __fastcall Q03_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    /* Custom registers! */ if (!(pQuestArgs->pTarget && (short int)pQuestArgs->pTarget->nClassId == 0x9a)) {
+    /* Custom registers! */ if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0x9a)) {
       return;
     }
 
@@ -200,7 +201,7 @@ void __fastcall Q03_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pTarget) {
       nTargetClassId = -1;
     } else {
-      nTargetClassId = pQuestArgs->pTarget->nClassId;
+      nTargetClassId = UnitGetClass(pQuestArgs->pTarget);
     }
     if (!(bJustCompleted != 1 || bCompleted)) {
       return;
@@ -318,7 +319,7 @@ static bool __stdcall MallusHandler(D2QuestDataStrc * pQuestData) {
     }
 
     D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pA1Q3Data->nMalusGUID);
-    if (pUnit && pUnit->nClassId == 0x6c) {
+    if (pUnit && UnitGetClass(pUnit) == 0x6c) {
       D2Common::Units::ChangeAnimMode(pUnit, 0);
       return true;
     }

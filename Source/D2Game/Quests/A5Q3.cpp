@@ -101,7 +101,7 @@ BOOL __fastcall Q33_UpdateQuestStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
 // -> advance to stateFlag 4 (Anya freed / scroll obtained), broadcasting via Q33_NotifyQuestState.
 // 1.14d mac: 0023d951
 void __fastcall Q33_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    int32_t nTargetClassId = !pQuestArgs->pTarget ? -1 : pQuestArgs->pTarget->nClassId;
+    int32_t nTargetClassId = !pQuestArgs->pTarget ? -1 : UnitGetClass(pQuestArgs->pTarget);
     D2QuestDataA5Q3Strc* pA5Q3Data = pQuestData->pQuestSpecificData.pA5Q3;
     if ((short int)nTargetClassId != 0x201) {
       return;
@@ -184,7 +184,7 @@ using ::D2Common::Units::GetTypeInline;
 BOOL __fastcall Q33_OnFrozenAnyaKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2MonsterAiStrc* pMonsterAi;
     D2ModeChangeStrc sKillInfo;
-    if (!pUnit || pUnit->nClassId != 0x20f) {
+    if (!pUnit || UnitGetClass(pUnit) != 0x20f) {
       return 0;
     }
     if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
@@ -627,7 +627,7 @@ void __fastcall Q33_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
         return;
       }
 
-      int nPlayerClassId = !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nClassId;
+      int nPlayerClassId = !pQuestArgs->pPlayer ? -1 : UnitGetClass(pQuestArgs->pPlayer);
       uint32_t nRandIndex = D2Common::Seed::UNIT_GetModuloFromSeed(GetQuestControlSeed(pQuestArgs->pGame), pClassRewards->sClassRewads[nPlayerClassId].nPriceCount);
       int32_t nItemCode = ((const int32_t*)pClassRewards->sClassRewads[nPlayerClassId].szPriceList)[nRandIndex];
       D2UnitStrc* pItem = ITEM_RewardItemInInventory(pQuestArgs->pGame, pQuestArgs->pPlayer, nItemCode, ITEMS::Items::Drop::GetLevel(pQuestArgs->pPlayer, LEVEL_None), QUALITY_RARE, 1);
@@ -635,7 +635,7 @@ void __fastcall Q33_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
         return;
       }
 
-      int32_t nItemClassId = pItem->nClassId;
+      int32_t nItemClassId = UnitGetClass(pItem);
       D2GSPacketSrv0x5D sPacket;
       memset(&sPacket, 0, sizeof(sPacket));
       sPacket.nPacketId = 0x5d;
@@ -738,7 +738,7 @@ void __fastcall Q33_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pTargetUnit) {
       nTargetClassId = -1;
     } else {
-      nTargetClassId = pTargetUnit->nClassId;
+      nTargetClassId = UnitGetClass(pTargetUnit);
     }
 
     D2QuestDataA5Q3Strc* pQuestSpecificData;

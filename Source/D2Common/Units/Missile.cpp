@@ -190,7 +190,7 @@ int32_t __stdcall GetRemainingFrames(D2UnitStrc * pUnit) {
 // 1.14d mac: 0018b23a
 int32_t __stdcall GetClassId(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE) {
-      return pUnit->nClassId;
+      return UnitGetClass(pUnit);
     }
 
     return 0;
@@ -202,7 +202,7 @@ void __stdcall SetOwner(D2UnitStrc * pUnit, D2UnitStrc * pOwner) {
       return;
     }
 
-    int nClassId = pUnit->nClassId;
+    int nClassId = UnitGetClass(pUnit);
     D2MissilesTxt* pMissilesTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMissilesSize ? ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr;
     if (!pMissilesTxt || !(pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
       return;
@@ -228,7 +228,7 @@ BOOL __stdcall CheckUnitIfOwner(D2UnitStrc * pMissile, D2UnitStrc * pUnit) {
     int nClassId;
     if (pMissile && pUnit && UnitGetType(pMissile) == UNIT_MISSILE) {
       D2UnitDataMissileStrc* pDVar1;
-      nClassId = pMissile->nClassId;
+      nClassId = UnitGetClass(pMissile);
       D2MissilesTxt* pMissilesTxt;
       if ((pMissilesTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMissilesSize ? ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr) && pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
         pDVar1 = pMissile->pUnitData.pUnitDataMissile;
@@ -281,7 +281,7 @@ int32_t __stdcall GetStreamRange(D2UnitStrc * pUnit) {
 int32_t __stdcall GetHitClass(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE) {
       int nMissileClassId;
-      nMissileClassId = pUnit->nClassId;
+      nMissileClassId = UnitGetClass(pUnit);
       D2MissilesTxt* pMissilesTxt = nMissileClassId >= 0 && nMissileClassId < ITEMS::Items::sgptDataTable->nTxtMissilesSize ? ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileClassId : nullptr;
       if (pMissilesTxt) {
         return (uint32_t)(uint8_t)pMissilesTxt->HitClass;
@@ -669,7 +669,7 @@ int32_t __stdcall GetMinDamage(D2UnitStrc * pUnit, D2UnitStrc * pOwner, int32_t 
       return 0;
     }
     if (nMissileId < 0 && pUnit) {
-      nMissileId = pUnit->nClassId;
+      nMissileId = UnitGetClass(pUnit);
     }
     int32_t nMissileLevel = nLevel;
     if (nLevel <= 0 && pUnit) {
@@ -704,7 +704,7 @@ int32_t __stdcall GetMaxDamage(D2UnitStrc * pUnit, D2UnitStrc * pOwner, int32_t 
       return 0;
     }
     if (nMissileId < 0 && pUnit) {
-      nMissileId = pUnit->nClassId;
+      nMissileId = UnitGetClass(pUnit);
     }
     int32_t nMissileLevel = nLevel;
     if (nLevel <= 0 && pUnit) {
@@ -748,7 +748,7 @@ int32_t __stdcall GetMinElemDamage(D2UnitStrc * pUnit, D2UnitStrc * pOwner, int3
       return 0;
     }
     if (nMissileId < 0 && pUnit) {
-      nMissileId = pUnit->nClassId;
+      nMissileId = UnitGetClass(pUnit);
     }
     int32_t nMissileLevel = nLevel;
     if (nLevel <= 0 && pUnit) {
@@ -782,7 +782,7 @@ int32_t __stdcall GetMaxElemDamage(D2UnitStrc * pUnit, D2UnitStrc * pOwner, int3
       return 0;
     }
     if (nMissileId < 0 && pUnit) {
-      nMissileId = pUnit->nClassId;
+      nMissileId = UnitGetClass(pUnit);
     }
     int32_t nMissileLevel = nLevel;
     if (nLevel <= 0 && pUnit) {
@@ -1070,7 +1070,7 @@ int32_t __stdcall MISSILE_EvalMissileCalc(D2UnitStrc * pMissile, D2UnitStrc * pO
         return 0;
       }
       if (nMissileId < 0) {
-        nMissileId = pMissile->nClassId;
+        nMissileId = UnitGetClass(pMissile);
       }
       if (nMissileLevel < 0) {
         if (!GetMissileDataInline(pMissile)) {
@@ -1109,7 +1109,7 @@ void __stdcall EvaluateMissileFormula(D2MissileDamageDataStrc * pMissileDamageDa
       return;
     }
 
-    int nMissileId = pMissile->nClassId;
+    int nMissileId = UnitGetClass(pMissile);
     D2MissilesTxt* pMissileTxt = DATATBLS::MissileTbls::GetMissleByIdInline(nMissileId);
     if (!pMissileTxt) {
       return;

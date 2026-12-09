@@ -1101,7 +1101,7 @@ BOOL __fastcall Skills_CltDoFunc_AuraLevel_ProjectileMissile(D2UnitStrc * pUnit,
 uint32_t __fastcall SKILLSCLT_ValidateSkillAndMissile(D2UnitStrc * pUnit, int32_t nMonId, uint32_t nMissileId, uint32_t dwUnused) {
     uint32_t nResult = nMissileId;
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-      int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(pUnit->nClassId);
+      int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(UnitGetClass(pUnit));
       if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nBaseId == MonsterUnitBloodraven && nMonId == SKILL_Nest) {
         Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_brraiseback, 2, 0, 0, 0, 0, 0);
         nResult = 0x54;
@@ -1117,7 +1117,7 @@ uint32_t __fastcall SKILLSCLT_CalcChargeSkillDuration(D2UnitStrc * pMonUnit, int
     int nSkillSlot;
     D2MonStatsTxt* pMonStats = nullptr;
     if (pMonUnit) {
-      nSkillSlot = pMonUnit->nClassId;
+      nSkillSlot = UnitGetClass(pMonUnit);
       if (nSkillSlot >= 0 && nSkillSlot < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
         pMonStats = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nSkillSlot;
       }

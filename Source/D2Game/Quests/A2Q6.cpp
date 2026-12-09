@@ -224,7 +224,7 @@ void __fastcall Q14_PlayCompletionSoundAll(::SGAMEDATA * pGame) {
 // 1.14d mac: 002292ed
 void __fastcall Q14_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame;
-    int32_t nNpcClassId = !pQuestArgs->pTarget ? -1 : pQuestArgs->pTarget->nClassId;
+    int32_t nNpcClassId = !pQuestArgs->pTarget ? -1 : UnitGetClass(pQuestArgs->pTarget);
     D2QuestDataA2Q6Strc* pDVar1 = pQuestData->pQuestSpecificData.pA2Q6;
     if ((short int)nNpcClassId == 0xfb) {
       if (pDVar1->bTyraelPortalFlag == 1) {
@@ -716,7 +716,7 @@ void __fastcall Q14_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
       pUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pDurielRoom->nTyraelObjectGUID);
       if (pUnit) {
         D2Common::Units::ChangeAnimMode(pUnit, 1);
-        int t2_c13 = pUnit->nClassId;
+        int t2_c13 = UnitGetClass(pUnit);
         pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(t2_c13);
         GAME::Event::SetEvent(pQuestData->pGame, pUnit, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pQuestData->pGame->dwGameFrame, 0, 0);
       }

@@ -237,18 +237,18 @@ BOOL __fastcall QUEST_AttachToUnitByQuestId(::SGAMEDATA * pGame, D2UnitStrc * pU
         eUnitType = UnitGetType(pUnit);
       }
       if (nQuestNoInternal == QUESTINT_TheSearchForCain) {
-        if (eUnitType == UNIT_OBJECT && pUnit && pUnit->nClassId == 0x3d) {
+        if (eUnitType == UNIT_OBJECT && pUnit && UnitGetClass(pUnit) == 0x3d) {
           A1Q4::Q04_SetRescueTrigger(pGame, pQuestData, pUnit);
           bAttached = QUEST_AttachToUnit(pGame, pQuestData, pUnit);
           return bAttached;
         }
       } else if (nQuestNoInternal == QUESTINT_RadamentsLair) {
-        if (eUnitType == UNIT_MONSTER && pUnit && pUnit->nClassId == 0xe5) {
+        if (eUnitType == UNIT_MONSTER && pUnit && UnitGetClass(pUnit) == 0xe5) {
           A2Q1::Q09_OnPlayerJoinNoop(pGame, pQuestData, pUnit);
           bAttached = QUEST_AttachToUnit(pGame, pQuestData, pUnit);
           return bAttached;
         }
-      } else if (nQuestNoInternal == QUESTINT_TheSummoner && eUnitType == UNIT_MONSTER && pUnit && pUnit->nClassId == 0xfa) {
+      } else if (nQuestNoInternal == QUESTINT_TheSummoner && eUnitType == UNIT_MONSTER && pUnit && UnitGetClass(pUnit) == 0xfa) {
         A2Q6::Q14_OnPlayerJoinNoop(pGame, pQuestData, pUnit);
       }
 
@@ -434,7 +434,7 @@ void __fastcall QUEST_OnMonsterKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       }
     }
 
-    switch ((uint32_t)pUnit->nClassId) {
+    switch ((uint32_t)UnitGetClass(pUnit)) {
       case 0xf2:
       case 0xf3:
       case 0x187:
@@ -811,7 +811,7 @@ void __fastcall QUEST_OnNpcGossip(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, uin
     } else {
       questArg.pTarget = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
       if (questArg.pTarget) {
-        questArg.sQuestArgs.sNpcActivate.pTextControl = (D2GSPacketSrv0x27_TextStrc*)(intptr_t)questArg.pTarget->nClassId; // the slot carries the npc class id here, like the 1 / 0x28 sentinels
+        questArg.sQuestArgs.sNpcActivate.pTextControl = (D2GSPacketSrv0x27_TextStrc*)(intptr_t)UnitGetClass(questArg.pTarget); // the slot carries the npc class id here, like the 1 / 0x28 sentinels
       }
     }
 
@@ -911,7 +911,7 @@ uint32_t __fastcall QUEST_NpcWantsInteract(::SGAMEDATA * pGame, D2UnitStrc * pUn
       exit(-1);
     }
 
-    const int32_t nNpcClassId = pNpcUnit->nClassId;
+    const int32_t nNpcClassId = UnitGetClass(pNpcUnit);
     if (!D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nNpcClassId), TxtMonStatsField0x0c_ns::interact)) {
       return 0;
     }
@@ -1034,7 +1034,7 @@ void __fastcall QUEST_HandleClientQuestMessage(::SGAMEDATA * pGame, D2UnitStrc *
       return;
     }
 
-    int t2_c0 = pItemUnit->nClassId;
+    int t2_c0 = UnitGetClass(pItemUnit);
     D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(t2_c0);
     if (!pItemTxt) {
       return;
@@ -1150,7 +1150,7 @@ void __fastcall QUESTS_DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pOb
     eD2LevelId eLevelId;
     eAct eActNo;
     D2QuestDataStrc* pQuestData;
-    int nObjectClassId = !pObject ? -1 : pObject->nClassId;
+    int nObjectClassId = !pObject ? -1 : UnitGetClass(pObject);
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pObject);
     switch (nObjectClassId) {
       case 0x1a:
@@ -1335,8 +1335,8 @@ void __fastcall QUEST_CheckGoldenBirdDrop(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return;
     }
 
-    D2MonStatsTxt* pMonStatsTxt = TXT_MonStats_GetLineInline(pUnit->nClassId);
-    if (pMonStatsTxt && pQuestData && pQuestData->bIsNotIntroduction == 1 && pUnit->nClassId != 0x197 && !(pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6])) {
+    D2MonStatsTxt* pMonStatsTxt = TXT_MonStats_GetLineInline(UnitGetClass(pUnit));
+    if (pMonStatsTxt && pQuestData && pQuestData->bIsNotIntroduction == 1 && UnitGetClass(pUnit) != 0x197 && !(pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6])) {
       A3Q5::Q21_CheckGoldenBirdDropConditions(pQuestData, pUnit);
     }
 }
@@ -1495,7 +1495,7 @@ uint32_t __fastcall Unreferenced_005451b0(D2UnitStrc * pUnit) {
       if (!pDVar1) {
         nItemClassId = -1;
       } else {
-        nItemClassId = pDVar1->nClassId;
+        nItemClassId = UnitGetClass(pDVar1);
       }
 
       pDVar2 = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
@@ -1987,7 +1987,7 @@ void __fastcall QUEST_DispatchPresetObjectLoad(::SGAMEDATA * pGame, D2UnitStrc *
       return;
     }
 
-    int nClassId = pUnit->nClassId;
+    int nClassId = UnitGetClass(pUnit);
     switch (nClassId) {
       case 0x1cb:
         {
@@ -2455,7 +2455,7 @@ void __fastcall QUEST_ProcessActTransition(::SGAMEDATA * pGame, D2UnitStrc * pUn
     }
 
     pPlayerDataSaved = D2Common::Units::GetPlayerData(pUnit);
-    eD2MonsterClassId nMonsterClassId = pMonster->nClassId;
+    eD2MonsterClassId nMonsterClassId = UnitGetClass(pMonster);
     switch (nMonsterClassId) {
       case MonsterUnitWarrivAct1:
         {

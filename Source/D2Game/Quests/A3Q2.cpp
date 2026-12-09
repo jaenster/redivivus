@@ -12,6 +12,7 @@
 #include "Source/D2Game/Quests/A2Q6.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -65,7 +66,7 @@ void __fastcall Q19_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
 // Q19_Callback_02 (Khalim's Will). State-2 handler installed after the player commits to the quest (NPC 0xf5 dialog). When that NPC's relic-pedestal interaction fires and bQuestCompleted is set, flips quest to RewardAwaits via QUEST_SetStateAndBroadcast(state=1, Q19_PlayerNotifyKhalimsWill) and clears its own slot (one-shot). Drives the transition into the reward/turn-in phase.
 // 1.14d mac: 00234e5e
 void __fastcall Q19_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(pQuestArgs->pTarget && (short int)pQuestArgs->pTarget->nClassId == 0xf5 && pQuestData->pQuestSpecificData.pA3Q2->bQuestCompleted == '\x01')) {
+    if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0xf5 && pQuestData->pQuestSpecificData.pA3Q2->bQuestCompleted == '\x01')) {
       return;
     }
 
@@ -352,7 +353,7 @@ void __fastcall Q19_UpdateSewerStairsObject(D2QuestDataStrc * pQuestData, D2Unit
     }
 
     pA1Q2Data->nSewerStairsUpdateMode = 2;
-    int t2_c6 = pUnit->nClassId;
+    int t2_c6 = UnitGetClass(pUnit);
     D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(t2_c6);
     GAME::Event::SetEvent(pQuestData->pGame, pUnit, 1, (pObjTxt->FrameCnt[1] >> 8) + pQuestData->pGame->dwGameFrame, 0, 0);
 }

@@ -251,7 +251,7 @@ void __fastcall Objects_InitFn17_Waypoint(D2ObjectInitFnArg * pInitArg) {
             if (!pInitArg->pObject) {
               dwUnitClassId = -1;
             } else {
-              dwUnitClassId = pInitArg->pObject->nClassId;
+              dwUnitClassId = UnitGetClass(pInitArg->pObject);
             }
 
             pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(dwUnitClassId);

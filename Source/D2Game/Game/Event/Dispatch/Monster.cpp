@@ -104,6 +104,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.twin.inline.h"
 #include "Source/D2Game/Game/Event/Dispatch/Monster.inline.h"
 #include "Source/D2Game/D2ObjectOperateFnArg.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -218,7 +219,7 @@ void __fastcall MONSTER_EndOfFrameAiDispatch(::SGAMEDATA * pGame, D2UnitStrc * p
 }; D2_STATIC_GUARD(UnknownModeValueArray, "D2Game::GAME::Event::Dispatch::Monster::MONSTER_EndOfFrameAiDispatch::UnknownModeValueArray");
 
     const eD2MonsterAnimMode eAnimMode = !pUnit ? eD2MonsterAnimMode_ns::Death : pUnit->eAnimMode.eMonsterMode;
-    const int32_t nClassBaseId = D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER ? MONSTER_GetClassBaseIdInline(pUnit->nClassId) : -1;
+    const int32_t nClassBaseId = D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER ? MONSTER_GetClassBaseIdInline(UnitGetClass(pUnit)) : -1;
     const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(nClassBaseId);
     const D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassBaseId);
     if (pMonStatsTxt->SplEndGeneric) {
@@ -286,7 +287,7 @@ void __fastcall MONMODE_EndTrappedSoulAttack(::SGAMEDATA * pGame, D2UnitStrc * p
     int32_t byAnimMode2 = 'd';
     if (pUnit) {
       D2MonStats2Txt* pMonStats2;
-      pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
+      pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
       if (pMonStats2 ? (uint32_t)pMonStats2->A1mv[1] & Fog::BitBuffer::gadwBitMasks[0] : 0) {
         byAnimMode2 = 'e';
       }
@@ -319,7 +320,7 @@ void __fastcall MONMODE_EndTrappedSoulSkill(::SGAMEDATA * pGame, D2UnitStrc * pU
     int32_t byAnimMode2 = 'd';
     if (pUnit) {
       D2MonStats2Txt* pMonStats2;
-      pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
+      pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
       if (pMonStats2 ? (uint32_t)pMonStats2->A1mv[1] & Fog::BitBuffer::gadwBitMasks[0] : 0) {
         byAnimMode2 = 'e';
       }
@@ -377,7 +378,7 @@ BOOL __fastcall MONMODE_ProcessRunMovement(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // 1.14d mac: 001dcf53
 void __fastcall MONMODE_EndKnockback(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2Common::PATH::DynamicPath::PATH_RestoreVelocityAndPathType(pUnit->pPath.pDynamicPath);
-    const int32_t nClassId = pUnit->nClassId;
+    const int32_t nClassId = UnitGetClass(pUnit);
     if (!D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nClassId, eD2MonsterAnimMode_ns::GetHit)) {
       SetEvent(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, pGame->dwGameFrame + 1, 0, 0);
       return;

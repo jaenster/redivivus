@@ -534,7 +534,7 @@ uint32_t __fastcall MONSTERAI_GetThreatLevel(D2UnitStrc * pUnit) {
     switch (UnitGetType(pUnit)) {
       case UNIT_MONSTER:
         {
-          int pAiGeneral = pUnit->nClassId;
+          int pAiGeneral = UnitGetClass(pUnit);
           D2MonStatsTxt* pMonStatsTxt = pAiGeneral >= 0 && pAiGeneral < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + pAiGeneral : nullptr;
           if (!pMonStatsTxt) {
             return 0;
@@ -833,7 +833,7 @@ D2UnitStrc * __fastcall AI_ForEachFn12_CountClassInRange(::SGAMEDATA * pGame, D2
     if ((pOther ? UnitGetType(pOther) : UNIT_COUNT) != UNIT_MONSTER) {
       return 0;
     }
-    if (pOther->nClassId != pScan->nClassId) {
+    if (UnitGetClass(pOther) != pScan->nClassId) {
       return 0;
     }
 
@@ -1086,7 +1086,7 @@ uint32_t __fastcall AI_CountNearbyMinionsByClass(uint32_t nUnused, D2UnitStrc * 
       return 0;
     }
 
-    int nClassId = pOther->nClassId;
+    int nClassId = UnitGetClass(pOther);
     if (nClassId == 0x2c0) {
       (*pCountBuf)++;
       return 0;
@@ -1177,7 +1177,7 @@ BOOL __fastcall MONSTERAI_IsMonsterAttacking(D2UnitStrc * pUnit) {
 BOOL __fastcall MONSTERAI_HasSkillInSlots(D2UnitStrc * pUnit, int32_t nSkillId) {
     D2MonStatsTxt* pMonStatsTxt = nullptr;
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER) {
-      int nClassId = pUnit->nClassId;
+      int nClassId = UnitGetClass(pUnit);
       pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     }
     if (!pMonStatsTxt) {
@@ -1236,8 +1236,8 @@ D2UnitStrc * __fastcall AI_FindUnitAtPositionByBaseId(uint32_t nUnused, D2RoomSt
       if (D2Common::Units::GetTypeInline(pUnitIter) != UNIT_MONSTER) {
         continue;
       }
-      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(pUnitIter->nClassId);
-      const int nBaseId = pMonStatsTxt ? pMonStatsTxt->BaseId : pUnitIter->nClassId;
+      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(UnitGetClass(pUnitIter));
+      const int nBaseId = pMonStatsTxt ? pMonStatsTxt->BaseId : UnitGetClass(pUnitIter);
       if (nBaseId != nBaseIdFilter) {
         continue;
       }
@@ -1268,7 +1268,7 @@ BOOL __fastcall MONSTERAI_CanSwitchAi(D2UnitStrc * pUnit, int32_t nAiSpecialStat
       return 0;
     }
 
-    if (!D2Common::Units::CanSwitchAI(pUnit->nClassId)) {
+    if (!D2Common::Units::CanSwitchAI(UnitGetClass(pUnit))) {
       return 0;
     }
 
@@ -1281,7 +1281,7 @@ BOOL __fastcall MONSTERAI_CanSwitchAi(D2UnitStrc * pUnit, int32_t nAiSpecialStat
     }
 
     if (nAiSpecialState != 0x13) {
-      D2MonStatsTxt* pMonStatsTxtRecord = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit->nClassId);
+      D2MonStatsTxt* pMonStatsTxtRecord = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit));
       if (!AI_CanSwitchAi(pUnit, pMonStatsTxtRecord, nAiSpecialState, 1)) {
         return 0;
       }
@@ -1729,7 +1729,7 @@ void __fastcall MONSTERAI_ApplyTerrorToMonster(::SGAMEDATA * pGame, D2UnitStrc *
       return;
     }
 
-    bIsDead = D2Common::Units::CanSwitchAI(pTargetMonster->nClassId);
+    bIsDead = D2Common::Units::CanSwitchAI(UnitGetClass(pTargetMonster));
     if (!bIsDead) {
       return;
     }
@@ -1747,7 +1747,7 @@ void __fastcall MONSTERAI_ApplyTerrorToMonster(::SGAMEDATA * pGame, D2UnitStrc *
       return;
     }
 
-    D2MonStatsTxt* pMonStatsTxtRecord = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pTargetMonster->nClassId);
+    D2MonStatsTxt* pMonStatsTxtRecord = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pTargetMonster));
     nCheckResult = AI_CanSwitchAi(pTargetMonster, pMonStatsTxtRecord, 0xb, 1);
     if (!nCheckResult) {
       return;

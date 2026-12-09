@@ -3088,7 +3088,7 @@ BOOL __fastcall AI_Monster_TryCastRateLimitedSkill(::SGAMEDATA * pGame, D2UnitSt
       if (nMapAiIdxOrFrameDiff > 700) {
         pAiGeneral->nArgs[0] = 0;
       }
-    } else if (pUnit && (nClassId = pUnit->nClassId , pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr) && (eSkill = (eD2Skills)pMonStatsTxt->aSkill[0] , (int)eSkill >= 0) && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    } else if (pUnit && (nClassId = UnitGetClass(pUnit) , pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr) && (eSkill = (eD2Skills)pMonStatsTxt->aSkill[0] , (int)eSkill >= 0) && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
       SERVER_UNIT_CastSkill(pGame, pUnit, 4, eSkill, nullptr, pDVar1->pPosition[nMapAiIdxOrFrameDiff].nXpos, pDVar1->pPosition[nMapAiIdxOrFrameDiff].nYpos);
       pAiGeneral->nArgs[0]++;
       pAiGeneral->nArgs[1] = pGame->dwGameFrame;
@@ -3708,16 +3708,16 @@ bool __fastcall AI_Monster_ExecuteAiCommands(::SGAMEDATA * pGame, D2UnitStrc * p
       }
     }
     if (pUnit) {
-      if (pUnit->nClassId == 0x9a) {
+      if (UnitGetClass(pUnit) == 0x9a) {
         D2Common::PATH::DynamicPath::PATH_SetNewDirection(pUnit->pPath.pDynamicPath, 0x38);
       }
-      if ((!pUnit ? -1 : pUnit->nClassId) == 0x9b) {
+      if ((!pUnit ? -1 : UnitGetClass(pUnit)) == 0x9b) {
         D2Common::PATH::DynamicPath::PATH_SetNewDirection(pUnit->pPath.pDynamicPath, 0x34);
       }
-      if (pUnit->nClassId == 0xb2) {
+      if (UnitGetClass(pUnit) == 0xb2) {
         D2Common::PATH::DynamicPath::PATH_SetNewDirection(pUnit->pPath.pDynamicPath, 4);
       }
-      if (pUnit->nClassId == 0x195) {
+      if (UnitGetClass(pUnit) == 0x195) {
         if (pCmd->nCmdArg[1] == 8) {
           D2Common::PATH::DynamicPath::PATH_SetNewDirection(pUnit->pPath.pDynamicPath, 0x34);
         }
@@ -3725,7 +3725,7 @@ bool __fastcall AI_Monster_ExecuteAiCommands(::SGAMEDATA * pGame, D2UnitStrc * p
           D2Common::PATH::DynamicPath::PATH_SetNewDirection(pUnit->pPath.pDynamicPath, 0x30);
         }
       }
-      if (pUnit->nClassId == 0x1ff) {
+      if (UnitGetClass(pUnit) == 0x1ff) {
         nRandPercent = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
         if ((int)nRandPercent > 4) {
           pCmd->nCmdArg[1] = 0;
@@ -3747,7 +3747,7 @@ bool __fastcall AI_Monster_ExecuteAiCommands(::SGAMEDATA * pGame, D2UnitStrc * p
       pCmd->nCmdArg[1] = 0;
       return true;
     }
-    if (pUnit && pUnit->nClassId == 0xb2) {
+    if (pUnit && UnitGetClass(pUnit) == 0xb2) {
       nRandPercent = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
       if ((int)nRandPercent < 0x42) {
         pCmd->nCmdArg[1] = 8;
@@ -3808,7 +3808,7 @@ bool __fastcall AI_Monster_WalkToPositionAndFace(::SGAMEDATA * pGame, D2UnitStrc
       bVar1 = AI_Monster_WalkToStoredPosition(pGame, pUnit, pAiParam, pPathPos);
       pFaceCmd = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 7, 0);
       if (pFaceCmd) {
-        bHasSpecialFlag = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(pUnit->nClassId, 8);
+        bHasSpecialFlag = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(UnitGetClass(pUnit), 8);
         pFaceCmd->nCmdArg[1] = bHasSpecialFlag ? 0x8 : 0x1;
         pFaceCmd->nCmdArg[2] = pPathPos->nXpos;
         pFaceCmd->nCmdArg[3] = pPathPos->nYpos;
@@ -3836,7 +3836,7 @@ bool __fastcall AITHINK4_WalkToPositionAndFace_MonStatFlag9(::SGAMEDATA * pGame,
       bVar1 = AI_Monster_WalkToStoredPosition(pGame, pUnit, pAiParam, pPathPos);
       pFaceCmd = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 7, 0);
       if (pFaceCmd) {
-        nHasSpecialAnim = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(pUnit->nClassId, interact);
+        nHasSpecialAnim = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(UnitGetClass(pUnit), interact);
         pFaceCmd->nCmdArg[1] = 1 + (nHasSpecialAnim ? 8 : 0);
         pFaceCmd->nCmdArg[2] = pPathPos->nXpos;
         pFaceCmd->nCmdArg[3] = pPathPos->nYpos;
@@ -4009,13 +4009,13 @@ void __fastcall AITHINK_Fn1_NpcStationary(::SGAMEDATA * pGame, D2UnitStrc * pUni
         --pAiGeneral->nArgs[1];
       }
     } else if (pUnit) {
-      if (pUnit->nClassId == MonsterUnitTyrael2) {
+      if (UnitGetClass(pUnit) == MonsterUnitTyrael2) {
         if (Quests::QUESTS::A2Q7::Q14_IsNpcStationary(pGame, pUnit) && AI_Monster_TryDefaultIdleIfNoSub(pGame, pUnit)) {
           MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 0, 0, 0);
           Quests::QUESTS::A2Q6::Q14_PlayCompletionSoundAll(pGame);
           return;
         }
-      } else if (pUnit->nClassId == MonsterUnitIzual2) {
+      } else if (UnitGetClass(pUnit) == MonsterUnitIzual2) {
         if (Quests::QUESTS::A4Q2::Q26_CheckIzualNearPlayer(pGame, pUnit) && AI_Monster_TryDefaultIdleIfNoSub(pGame, pUnit)) {
           MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 0, 0, 0);
           Quests::QUESTS::A4Q2::Q26_PlayIzualCompleteSoundToAll(pGame);
@@ -4138,7 +4138,7 @@ uint32_t __fastcall AI_QuestNpc_InitializeQuestPhase(::SGAMEDATA * pGame, D2Unit
       pPhaseCmd->nCmdArg[2] = nPos + 3;
       pfnStoreCoordsFunc = Quests::QUESTS::A1Q4::Q04_StoreCairnStonesPosition;
       pfnInitFunc = Quests::QUESTS::A1Q4::Q04_InitializeTristramObjects;
-      if (pUnit && pUnit->nClassId == 0x20f) {
+      if (pUnit && UnitGetClass(pUnit) == 0x20f) {
         pfnStoreCoordsFunc = Quests::QUESTS::A5Q3::Q33_StoreAnyaPosition;
         pfnInitFunc = Quests::QUESTS::A5Q3::Q33_StartAnyaRescuePhase;
       }
@@ -4168,7 +4168,7 @@ void __fastcall AITHINK_Fn1_NpcOutOfTown(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     POINT ptDest;
     fpGameMechanicQuest pfnGameMechanicQuest;
     bool bIsAnya = false;
-    if (pUnit && pUnit->nClassId == 0x20f) {
+    if (pUnit && UnitGetClass(pUnit) == 0x20f) {
       bIsAnya = true;
     }
 
@@ -4287,7 +4287,7 @@ void __fastcall AITHINK_Fn1_GoodNpcRanged(::SGAMEDATA * pGame, D2UnitStrc * pUni
         D2UnitStrc* pAttacker = FindTargetAndDistance(pGame, pUnit, &nDistToAttacker, &bTargetInCombat);
         if (pAttacker && (int)nDistToAttacker < 0x14) {
           if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 0x1e) {
-            if (pUnit->nClassId == 0x10f) {
+            if (UnitGetClass(pUnit) == 0x10f) {
               SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pAttacker, 0, 0);
               return;
             }
@@ -4492,7 +4492,7 @@ void __fastcall AITHINK_Fn1_MinionReset(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 // 1.14d mac: 002a6773
 void __fastcall AITHINK_Fn1_SpecialDimVision(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2UnitStrc* pTarget = pAiParam->pTarget;
-    if (pAiParam->bEngagedInCombat && !MonStatsFlagBit(!pUnit ? -1 : pUnit->nClassId, interact) && D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(!pUnit ? -1 : pUnit->nClassId, 4)) {
+    if (pAiParam->bEngagedInCombat && !MonStatsFlagBit(!pUnit ? -1 : UnitGetClass(pUnit), interact) && D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(!pUnit ? -1 : UnitGetClass(pUnit), 4)) {
       AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
       return;
     }
@@ -4575,7 +4575,7 @@ void __fastcall AITHINK_Fn1_SpecialTerror(::SGAMEDATA * pGame, D2UnitStrc * pUni
       MonsterAI::AI_ClearSwitchAiTargetParams(pUnit);
       GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
       AITACTICS_SetPathOverrides(pUnit, 2, nRunBonus, 0);
-      if (D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(!pUnit ? -1 : pUnit->nClassId, 0xf)) {
+      if (D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(!pUnit ? -1 : UnitGetClass(pUnit), 0xf)) {
         MONSTERAI_CommandRunAwayFromUnit(pGame, pUnit, pTarget, 0x1e, 0);
         return;
       }
@@ -4584,14 +4584,14 @@ void __fastcall AITHINK_Fn1_SpecialTerror(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return;
     }
 
-    if (bEngaged && !D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(!pUnit ? -1 : pUnit->nClassId, interact) && D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(!pUnit ? -1 : pUnit->nClassId, 4)) {
+    if (bEngaged && !D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(!pUnit ? -1 : UnitGetClass(pUnit), interact) && D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(!pUnit ? -1 : UnitGetClass(pUnit), 4)) {
       AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
       return;
     }
 
     AITACTICS_SetPathOverrides(pUnit, 2, nRunBonus, 0);
     BOOL bMoved;
-    if (D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(!pUnit ? -1 : pUnit->nClassId, 0xf)) {
+    if (D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(!pUnit ? -1 : UnitGetClass(pUnit), 0xf)) {
       bMoved = MONSTERAI_CommandRunAwayFromUnit(pGame, pUnit, pTarget, 0x1e, 1);
     } else {
       bMoved = WalkTowardsUnitOffset(pGame, pUnit, pTarget, 0x1e, 1);
@@ -4753,7 +4753,7 @@ int32_t __fastcall CalculateRiskAncientsAndDiablo(::SGAMEDATA * pGameStrc, D2Uni
     }
     // A monster target that is not in MonStats, or is harmless (npcs, critters, traps, hydras), carries no risk.
     if (pTargetUnit && UnitGetType(pTargetUnit) == UNIT_MONSTER) {
-      nMonClassId = pTargetUnit->nClassId;
+      nMonClassId = UnitGetClass(pTargetUnit);
       pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
       if (!pMonStatsTxt) {
         return 0;
@@ -6153,7 +6153,7 @@ BOOL __fastcall MONSTERAI_CanSummonPetType(::SGAMEDATA * pGame, D2UnitStrc * pOw
     if (!pTarget) {
       nExistingPetClass = -1;
     } else {
-      nExistingPetClass = pTarget->nClassId;
+      nExistingPetClass = UnitGetClass(pTarget);
     }
     if ((int)pDVar1->summon == (uint16_t)nExistingPetClass) {
       return 0;
@@ -6234,7 +6234,7 @@ BOOL __fastcall MONSTERAI_ShouldCastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUni
     if (pSkill && pTarget && pAiParam) {
       D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
       if (pAiGeneral) {
-        int nTargetClassId = pTarget->nClassId;
+        int nTargetClassId = UnitGetClass(pTarget);
         if (D2Common::Skills::SKILLS_GetCharClassFromSkillId(nSkillId) != nTargetClassId) {
           return 0;
         }
@@ -6525,7 +6525,7 @@ uint32_t __fastcall MONSTERAI_IsValidResurrectionTarget(D2UnitStrc * pUnit, D2Un
       return 0;
     }
 
-    D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit2->nClassId);
+    D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit2));
     if (!pMonStats) {
       return 0;
     }
@@ -7305,7 +7305,7 @@ void __fastcall AITHINK_Fn1_CycleOfLife(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       return;
     }
 
-    switch (!pUnit ? -1 : pUnit->nClassId) {
+    switch (!pUnit ? -1 : UnitGetClass(pUnit)) {
       case 0x1aa: {
         int nLife = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_hitpoints, 0); // steer-ok: the original reads the owner's life before its maximum
         if (nLife >= D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pOwner)) {
@@ -7698,7 +7698,7 @@ void __fastcall AITHINK_Fn1_DruidWolf_Fenris(::SGAMEDATA * pGame, D2UnitStrc * p
 
 // 1.14d mac: 002ada4c
 void __fastcall AITHINK_Fn1_DruidWolf(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    if (pUnit && pUnit->nClassId == 0x1a4) {
+    if (pUnit && UnitGetClass(pUnit) == 0x1a4) {
       AITHINK_Fn1_DruidWolf_SpiritWolf(pGame, pUnit, pAiParam);
       return;
     }
@@ -7949,7 +7949,7 @@ int32_t __fastcall AI_Monster_FindDeadMonsterNearby(::SGAMEDATA * pGame, D2UnitS
     nDirX = -nDirX;
     nDirY = -nDirY;
     BOOL bFound = FALSE;
-    const int nClassIdMod = (!pUnit ? -1 : pUnit->nClassId) - 0x13;
+    const int nClassIdMod = (!pUnit ? -1 : UnitGetClass(pUnit)) - 0x13;
     for (int i = 0; !bFound && i < 3; ++i) {
       nX += roomCoords.dwXSize * nDirX;
       nY += roomCoords.dwYSize * nDirY;
@@ -8430,7 +8430,7 @@ void __fastcall AITHINK_AncientMadawc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 
 // 1.14d mac: 002afdd8
 void __fastcall AITHINK_Fn1_Ancient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    int nClassId = !pUnit ? -1 : pUnit->nClassId;
+    int nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     switch (nClassId) {
       case 0x21c:
         {
@@ -8605,7 +8605,7 @@ namespace D2Game::Monster::AI::Baal {
 
 // 1.14d mac: 002b0375
 D2UnitStrc * __fastcall AI_Baal_IsPortalInRange(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * portal, D2MonsterAiParameterStruct * pAiParam) {
-    if (portal && UnitGetType(portal) == UNIT_OBJECT && portal->nClassId == 0x233) {
+    if (portal && UnitGetType(portal) == UNIT_OBJECT && UnitGetClass(portal) == 0x233) {
       int32_t nCollisionDist;
       nCollisionDist = D2Common::Collision::GetCollisionDistance(portal, pUnit);
       return nCollisionDist > (int)pAiParam->nBestDistance ? nullptr : portal;

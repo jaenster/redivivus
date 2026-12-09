@@ -212,12 +212,12 @@ static BOOL PLRMODES_CanInterruptCurrentMode(uint32_t nNewMode, ::SGAMEDATA * pG
       case Kick:
         return PLRMODES_HasAnimEventLastOrComing5Frames(pGame, pUnit) ? 1 : 0;
       case eD2PlayerAnimMode_ns::Skill1:
-        if (!pUnit->nClassId) {
+        if (!UnitGetClass(pUnit)) {
           return 0;
         }
         break;
       case eD2PlayerAnimMode_ns::Skill3:
-        if (pUnit->nClassId == 5) {
+        if (UnitGetClass(pUnit) == 5) {
           return 0;
         }
         break;
@@ -419,7 +419,7 @@ static BOOL PLRMODES_DrainStamina(D2UnitStrc * pUnit) {
       return 1;
     }
 
-    int nStaminaDrain = pUnit->nClassId;
+    int nStaminaDrain = UnitGetClass(pUnit);
     D2CharStatsTxt* pCharStatsTxt = nStaminaDrain >= 0 && nStaminaDrain < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nStaminaDrain : nullptr;
     if (!pCharStatsTxt) {
       return 0;
@@ -656,7 +656,7 @@ D2UnitStrc * __fastcall PLRMODES_CreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc 
       exit(-1);
     }
 
-    D2UnitStrc* pCorpse = UNIT::SUnit::CreateUnit(UNIT_PLAYER, pUnit->nClassId, nX, nY, pGame, pCorpseRoom, 1, eD2PlayerAnimMode_ns::Dead, 0);
+    D2UnitStrc* pCorpse = UNIT::SUnit::CreateUnit(UNIT_PLAYER, UnitGetClass(pUnit), nX, nY, pGame, pCorpseRoom, 1, eD2PlayerAnimMode_ns::Dead, 0);
     if (!pCorpse) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x304);
       exit(-1);
@@ -1036,7 +1036,7 @@ static void __stdcall PLRMODES_HandleDepletedAmmoOrThrowable(::SGAMEDATA * pGame
         }
 
         if (pReloadItem) {
-          if (D2Common::Units::GetClassIdInline(pUnit) == pReloadItem->nClassId && !D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pWeaponOwner->pInventory, nBodyLoc) && ITEMS::ItemMode::ITEMMODE_EquipStoredItem(pGame, pWeaponOwner, D2Common::Units::GetGUIDInline(pReloadItem), nBodyLoc)) {
+          if (D2Common::Units::GetClassIdInline(pUnit) == UnitGetClass(pReloadItem) && !D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pWeaponOwner->pInventory, nBodyLoc) && ITEMS::ItemMode::ITEMMODE_EquipStoredItem(pGame, pWeaponOwner, D2Common::Units::GetGUIDInline(pReloadItem), nBodyLoc)) {
             return;
           }
         }
@@ -1350,7 +1350,7 @@ static void PLRMODES_RegenMana(D2UnitStrc * pUnit) {
     int32_t nMaxMana = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
     int32_t nRegen = 0;
     if (!D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_nomanaregen)) {
-      int nClassId = pUnit->nClassId;
+      int nClassId = UnitGetClass(pUnit);
       D2CharStatsTxt* pCharStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nClassId : nullptr;
       if (!pCharStats) {
         return;
@@ -1752,7 +1752,7 @@ void __fastcall PLRMODES_Death(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nM
     D2UnitStrc* pOwnerOrCursorItem;
     bool bIsNecro;
     bIsNecro = false;
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->nClassId == 5) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetClass(pUnit) == 5) {
       bIsNecro = true;
     }
 
@@ -1889,12 +1889,12 @@ void __fastcall PLRMODES_OnModeComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
               }
               return;
             case eD2PlayerAnimMode_ns::Skill1:
-              if (!pUnit->nClassId) {
+              if (!UnitGetClass(pUnit)) {
                 return;
               }
               break;
             case eD2PlayerAnimMode_ns::Skill3:
-              if (pUnit->nClassId == 5) {
+              if (UnitGetClass(pUnit) == 5) {
                 return;
               }
               break;

@@ -207,7 +207,7 @@ static void __stdcall DAMAGE_ApplyStun(D2UnitStrc * pUnit, int32_t nStunFrames, 
       if (D2Common::Monsters::MONSTERS::UnitIsMarkedBoss(nullptr, pUnit2)) {
         return;
       }
-      if (!D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit2->nClassId)->Velocity) {
+      if (!D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit2))->Velocity) {
         return;
       }
       if (D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit2) && nStunFrames >= 0xd) {
@@ -328,7 +328,7 @@ static inline BOOL DAMAGE_CanShatter_Unref_0057af00(D2UnitStrc * pUnit) {
 int32_t __fastcall DAMAGE_GetMonsterColdEffect(::SGAMEDATA * pGame, D2UnitStrc * pMonster) {
     if (pMonster && UnitGetType(pMonster) == UNIT_MONSTER) {
       int nVictimClassId;
-      nVictimClassId = pMonster->nClassId;
+      nVictimClassId = UnitGetClass(pMonster);
       D2MonStatsTxt* pMonStatsTxt = nVictimClassId >= 0 && nVictimClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nVictimClassId : nullptr;
       if (pMonStatsTxt) {
         return (int)pMonStatsTxt->aColdEffect[pGame->nDifficulty];
@@ -352,7 +352,7 @@ static void __stdcall DAMAGE_ApplyCold(D2UnitStrc * pUnit, int32_t nColdLength, 
     if (!pUnit2 || UnitGetType(pUnit2) != UNIT_MONSTER) {
       nColdEffectPct = -0x32;
     } else {
-      const int nMonClassId = pUnit2->nClassId;
+      const int nMonClassId = UnitGetClass(pUnit2);
       D2MonStatsTxt* pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
       if (!pMonStatsTxt) {
         nColdEffectPct = -0x32;
@@ -388,7 +388,7 @@ static void __stdcall DAMAGE_ApplyCold(D2UnitStrc * pUnit, int32_t nColdLength, 
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nExpireFrame, 0, 0);
     }
 
-    if ((int)(D2_SeedRoll(&pUnit2->sSeed) % 100) < 0x14 && pUnit2 && UnitGetType(pUnit2) == UNIT_MONSTER && !D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit2->nClassId, deadCol)) {
+    if ((int)(D2_SeedRoll(&pUnit2->sSeed) % 100) < 0x14 && pUnit2 && UnitGetType(pUnit2) == UNIT_MONSTER && !D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit2), deadCol)) {
       D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_shatter, 1);
       return;
     }
@@ -455,7 +455,7 @@ static void __stdcall DAMAGE_ApplyFreeze(D2UnitStrc * pUnit, int32_t nFreezeFram
         if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit2, STATE_uninterruptable)) {
           return;
         }
-        if (D2Common::Monsters::MONSTERS::UnitIsMarkedBoss(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(!pUnit2 ? -1 : pUnit2->nClassId), pUnit2) || Monsters::CheckMonsterType(pUnit2, 8)) {
+        if (D2Common::Monsters::MONSTERS::UnitIsMarkedBoss(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(!pUnit2 ? -1 : UnitGetClass(pUnit2)), pUnit2) || Monsters::CheckMonsterType(pUnit2, 8)) {
           DAMAGE_ApplyCold(pUnit, nFreezeFrames, pUnit2);
           return;
         }
@@ -629,7 +629,7 @@ static void DAMAGE_ApplyUndeadBonusDamage(D2DamageStrc * pDamage, D2UnitStrc * p
 
 static inline D2MonStatsTxt * DAMAGE_GetUnitMonStatsTxt(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-      const int nClassId = pUnit->nClassId;
+      const int nClassId = UnitGetClass(pUnit);
       return nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     }
     return nullptr;
@@ -1474,7 +1474,7 @@ void __fastcall DAMAGE_ApplyDamageToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
         return;
       }
 
-      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit->nClassId);
+      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit));
       if (!pMonStatsTxt || !(pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
         pDamage->wResultFlags &= 0xfffd;
         return;
@@ -1493,7 +1493,7 @@ void __fastcall DAMAGE_ApplyDamageToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       eVictimType = UNIT_COUNT;
     } else {
       eVictimType = UnitGetType(pVictim);
-      if (eVictimType == UNIT_MONSTER && !D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(pVictim->nClassId, killable)) {
+      if (eVictimType == UNIT_MONSTER && !D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(UnitGetClass(pVictim), killable)) {
         return;
       }
     }
@@ -1616,7 +1616,7 @@ void __fastcall DAMAGE_RemoveDamageListEntry(::SGAMEDATA * pGame, D2UnitStrc * p
 // @sourcefile .\UNIT\SUnitDmg.cpp
 static void __stdcall DAMAGE_AddDamageListEntry(::SGAMEDATA * nGamePtr, D2DamageStrc * pDamage, D2UnitStrc * pAttacker, D2UnitStrc * pDefender) {
     int i;
-    if (!((!pDefender || UnitGetType(pDefender) != UNIT_OBJECT || pDefender->nClassId != 7 && pDefender->nClassId != 0xb) && (UnitGetType(pDefender) == UNIT_MONSTER || UnitGetType(pDefender) == UNIT_PLAYER))) {
+    if (!((!pDefender || UnitGetType(pDefender) != UNIT_OBJECT || UnitGetClass(pDefender) != 7 && UnitGetClass(pDefender) != 0xb) && (UnitGetType(pDefender) == UNIT_MONSTER || UnitGetType(pDefender) == UNIT_PLAYER))) {
       return;
     }
 
@@ -1699,7 +1699,7 @@ static BOOL __stdcall DAMAGE_ShouldSkipHitRecovery(D2UnitStrc * pUnit, D2DamageS
       return 1;
     }
 
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && !D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(pUnit->nClassId, 3)) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && !D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(UnitGetClass(pUnit), 3)) {
       return 1;
     }
 
@@ -1723,7 +1723,7 @@ static void __stdcall DAMAGE_RemoveObjectAtSameCoords(int32_t nClassId, D2UnitSt
     do {
       D2UnitStrc* pNextUnit;
       pNextUnit = pCurObj->pRoomNext;
-      if (UnitGetType(pCurObj) == UNIT_OBJECT && pCurObj->nClassId == nClassId) {
+      if (UnitGetType(pCurObj) == UNIT_OBJECT && UnitGetClass(pCurObj) == nClassId) {
         D2Common::Units::GetCoords(pCurObj, &ptUnitPos);
         D2Common::Units::GetCoords(pUnit, &ptObjPos);
         if (ptUnitPos.x == ptObjPos.x && ptUnitPos.y == ptObjPos.y) {
@@ -1793,7 +1793,7 @@ void __fastcall SERVER_KillMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
             return;
           }
 
-          bMonStats2_objCol = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(pUnit->nClassId, killable);
+          bMonStats2_objCol = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(UnitGetClass(pUnit), killable);
           if (!bMonStats2_objCol) {
             return;
           }
@@ -1810,8 +1810,8 @@ void __fastcall SERVER_KillMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
     if (pAttacker) {
       Monsters::SERVER_AwardKillExperience(pAttacker, pUnit, pGame);
       GAME::Arena::SERVER_ARENA_KillHandler(pGame, pAttacker, pUnit);
-      if ((uint32_t)pUnit->nClassId < (uint32_t)D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && UnitGetType(pAttacker) == UNIT_PLAYER) {
-        D2Common::Txt::Cube::nullsub(pAttacker, pUnit->nClassId);
+      if ((uint32_t)UnitGetClass(pUnit) < (uint32_t)D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && UnitGetType(pAttacker) == UNIT_PLAYER) {
+        D2Common::Txt::Cube::nullsub(pAttacker, UnitGetClass(pUnit));
       }
     }
     if (UnitGetType(pUnit) != UNIT_MONSTER) {
@@ -1834,7 +1834,7 @@ void __fastcall SERVER_KillMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
       Quests::QUESTS::QUEST_OnMonsterKilled(pGame, pUnit, pAttacker);
     }
 
-    int32_t nMonStatsId = pUnit->nClassId;
+    int32_t nMonStatsId = UnitGetClass(pUnit);
     /* objCol: boolean, 
                          The explanation in the old guide is unclear,
                          I don't know what to look for when testing self.
@@ -1933,7 +1933,7 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
         return;
       }
 
-      D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit->nClassId);
+      D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit));
       if (!pMonStats || !(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
         return;
       }
@@ -2065,7 +2065,7 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
         }
 
         uint16_t wFlags = pDamage->wResultFlags;
-        if (wFlags & 8 && !D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(pVictim->nClassId, 0xd)) {
+        if (wFlags & 8 && !D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(UnitGetClass(pVictim), 0xd)) {
           // A monster without a knockback mode (monstats2 mKB) takes a plain hit instead.
           pDamage->wResultFlags = wFlags & 0xfff7 | 4;
         }
@@ -2089,7 +2089,7 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
           // Only a monster with a block mode (monstats2 mBL), outside the three excluded classes, blocks.
           BOOL bBlock = FALSE;
           if (!(wFlags & 0x4000)) {
-            int nClassId = pVictim->nClassId;
+            int nClassId = UnitGetClass(pVictim);
             if (nClassId != 0xf3 && nClassId != 0x14d && nClassId != 0x2c1 && D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nClassId, 6)) {
               bBlock = TRUE;
             }
@@ -2390,7 +2390,7 @@ static void DAMAGE_CheckPreventHealAndSetState(D2UnitStrc * pDefender, D2UnitStr
     }
 
     int32_t nPreventHeal = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pAttacker, UNITSTAT_item_preventheal, 0);
-    if (!(nPreventHeal && (pDefender->nClassId < 0x2c0 || pDefender->nClassId > 0x2c5))) {
+    if (!(nPreventHeal && (UnitGetClass(pDefender) < 0x2c0 || UnitGetClass(pDefender) > 0x2c5))) {
       return;
     }
 
@@ -2485,7 +2485,7 @@ static inline int DAMAGE_GetUnitType(D2UnitStrc * pUnit) {
 
 static inline D2MonStatsTxt * DAMAGE_GetMonStatsTxt(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-      return D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit->nClassId);
+      return D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit));
     }
     return nullptr;
 }
@@ -2979,7 +2979,7 @@ static uint32_t __stdcall SERVER_CalculateExperienceForUnit(::SGAMEDATA * pGame,
       return 1;
     }
 
-    const int nClassId = (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) ? pUnit->nClassId : 0;
+    const int nClassId = (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) ? UnitGetClass(pUnit) : 0;
     if (nPlayerLevel >= D2Common::DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(nClassId)) {
       return 0;
     }
@@ -3002,7 +3002,7 @@ static void __stdcall SERVER_PlayerUpdateExperience(::SGAMEDATA * pGame, D2UnitS
     }
 
     int32_t nCurrentXp = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
-    int32_t ePlayerClass_00 = pUnit->nClassId;
+    int32_t ePlayerClass_00 = UnitGetClass(pUnit);
     uint32_t nValue = nCurrentXp + nXpGain;
     DWORD nMaxXp = D2Common::DATATBLS::DataTbls::TXT_Experience_GetLineLevel(ePlayerClass_00, D2Common::DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(ePlayerClass_00) - 1);
     if ((uint32_t)(nCurrentXp + nXpGain) > nMaxXp) {
@@ -3252,7 +3252,7 @@ void __fastcall DAMAGE_SetUnitToLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
     }
 
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
-      const int32_t nClassId = pUnit->nClassId;
+      const int32_t nClassId = UnitGetClass(pUnit);
       const uint32_t nCurrentXp = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
       const uint32_t nTargetXp = D2Common::DATATBLS::DataTbls::TXT_Experience_GetLineLevel(nClassId, nTargetLevel);
       if (nTargetXp > nCurrentXp) {

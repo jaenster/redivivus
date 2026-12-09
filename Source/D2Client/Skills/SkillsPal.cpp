@@ -355,12 +355,12 @@ BOOL __fastcall Skills_CltStFunc_SetupHolyChargeMovement(D2UnitStrc * pUnit, eD2
     int32_t nVelocity = 0x100;
     D2Common::Skills::SKILL_SetParam4(pSkill, 7);
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
-      D2CharStatsTxt* pCharStatsTxt = D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLine(pUnit->nClassId);
+      D2CharStatsTxt* pCharStatsTxt = D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLine(UnitGetClass(pUnit));
       if (pCharStatsTxt) {
         nVelocity = pCharStatsTxt->RunVelocity << 8;
       }
     } else {
-      int32_t nClassId = pUnit->nClassId;
+      int32_t nClassId = UnitGetClass(pUnit);
       D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
       if (pMonStatsTxt) {
         nVelocity = pMonStatsTxt->Run << 8;

@@ -255,7 +255,7 @@ static void SetSelectedUnit_I(D2UnitStrc * pUnit) {
     if (!bSameUnitAsLast && _Selection::bHasSelectedUnit && _Selection::eSelectedUnitType == UNIT_WARP) {
       D2UnitStrc* pPrevWarp = UNIT::CUnit::UNITS_FindClientSideUnit(_Selection::nSelectedUnitGUID, UNIT_WARP);
       if (pPrevWarp) {
-        D2Common::DUNGEON::Dungeon::UpdateWarpRoomDeselect(D2Common::Units::UNITS_GetRoom(pPrevWarp), pPrevWarp->nClassId);
+        D2Common::DUNGEON::Dungeon::UpdateWarpRoomDeselect(D2Common::Units::UNITS_GetRoom(pPrevWarp), UnitGetClass(pPrevWarp));
         View::SetFlag0x1(Game::D2GameView);
       }
     }
@@ -291,7 +291,7 @@ static void SetSelectedUnit_I(D2UnitStrc * pUnit) {
         break;
       case UNIT_MONSTER:
         if (!bSameUnitAsLast) {
-          const int nClassId = pUnit->nClassId;
+          const int nClassId = UnitGetClass(pUnit);
           D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
           if (pMonStats) {
             D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nClassId);
@@ -574,7 +574,7 @@ static D2UnitStrc * __stdcall SKILL_FindTargetInRange(D2SkillStrc * pSkill, D2Un
     eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\GAME\\Select.cpp", 0x301);
     if (eSkillId == SKILL_IronGolem) {
       if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-        int32_t nItemClassId = pUnit->nClassId;
+        int32_t nItemClassId = UnitGetClass(pUnit);
         bHitTest = D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x02(nItemClassId);
         if (bHitTest) {
           return pUnit;
@@ -668,7 +668,7 @@ static D2UnitStrc * __stdcall SELECT_FindTargetInFacingDirection(D2UnitStrc * pP
       if (D2Common::Collision::CheckCollision_BlockAll_Width(pRoom, nX, nY, COLLISION_UNIT_SIZE_POINT, 0x180) != COLLIDE_NONE) {
         pTargetUnit = D2Common::Collision::CallCollisionFunction(pRoom, nX, nY, (fpMissileSrvDoFuncData)UnitIsOfTypeMonster, nullptr, 1);
         if (pTargetUnit && FlagBit_D2UnitStrc_eUnitFlags_2(pTargetUnit)) {
-          if (!(pSkillsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) || UnitGetType(pTargetUnit) == UNIT_MONSTER && D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pTargetUnit->nClassId, shiftSel) || UNIT::CUnit::CanInteractWith(pPlayerUnit_lcl, pTargetUnit)) {
+          if (!(pSkillsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) || UnitGetType(pTargetUnit) == UNIT_MONSTER && D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pTargetUnit), shiftSel) || UNIT::CUnit::CanInteractWith(pPlayerUnit_lcl, pTargetUnit)) {
             D2Common::Units::SetTargetUnitForDynamicUnit(pPlayerUnit_lcl, pTargetUnit);
             return pTargetUnit;
           }

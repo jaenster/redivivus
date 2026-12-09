@@ -493,7 +493,7 @@ static void __fastcall DRAW_UI_StatWindow_III(int32_t nX, int32_t nY, int32_t nV
 static int32_t __stdcall CHAR_AddClassToHitFactor(D2UnitStrc * pUnit, int32_t nValue) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       int nCharClassId;
-      nCharClassId = pUnit->nClassId;
+      nCharClassId = UnitGetClass(pUnit);
       D2CharStatsTxt* pCharStatsTxt = nCharClassId >= 0 && nCharClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nCharClassId : nullptr;
       if (pCharStatsTxt) {
         nValue += pCharStatsTxt->ToHitFactor;
@@ -1098,7 +1098,7 @@ void __stdcall DRAW_UI_StatWindow_I() {
     }
 
     if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER) {
-      int nClassId = pPlayer->nClassId;
+      int nClassId = UnitGetClass(pPlayer);
       D2CharStatsTxt* pCharStatsTxt;
       if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize) {
         pCharStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nClassId;

@@ -1860,7 +1860,7 @@ void __fastcall SKILLASS_EquipSummonItems(::SGAMEDATA * pGame, D2UnitStrc * pOwn
       return;
     }
 
-    int32_t nMonStatsId = pUnit->nClassId;
+    int32_t nMonStatsId = UnitGetClass(pUnit);
     D2MonEquipTxt* pEquipTableRow = SKILLBAR_GetVelocityAndSpreadForMissile(nMonStatsId);
     if (!pEquipTableRow || (bOnInit && !pEquipTableRow->oninit)) {
       return;

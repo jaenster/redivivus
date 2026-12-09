@@ -286,7 +286,7 @@ void __fastcall MONUNIQUE_ApplyModifierBishbosh(D2UnitStrc * pUnit, int32_t eMod
         goto attach_light;
       }
 
-      nClassId = !pUnit ? -1 : pUnit->nClassId;
+      nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     }
 
     D2MonStats2Txt* pMonStats2;
@@ -619,7 +619,7 @@ void __fastcall MONUNIQUE_DispatchDeathEffect(D2UnitStrc * pUnit, int32_t nUMod,
       return;
     }
 
-    uint32_t nClassId = pUnit->nClassId;
+    uint32_t nClassId = UnitGetClass(pUnit);
     switch (nClassId) {
       case 0x9c:
         if (pUnit->eAnimMode.ePlayerMode == Death) {
@@ -860,7 +860,7 @@ void __fastcall MONUNIQUE_ApplyModifierNihlathak(D2UnitStrc * pUnit, int32_t nUM
       return;
     }
 
-    eMissilesId eMissileClass = pUnit->nClassId;
+    eMissilesId eMissileClass = UnitGetClass(pUnit);
     eMissilesId eMissileId = eMissileClass;
     D2UnitStrc* pMissileSelf = pUnit;
     D2UnitStrc* pOwnerUnit = CUnit::MISSILE_GetOwnerUnit(pUnit);
@@ -965,7 +965,7 @@ void __fastcall MONUNIQUE_SpawnSuicideExplosion(D2UnitStrc * pUnit, int32_t nUMo
     int nCurrentFrame;
     eD2Skills eSkill;
     eD2UnitType eUnitType;
-    if (!pUnit || (nClassId = pUnit->nClassId , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (!pUnit || (nClassId = UnitGetClass(pUnit) , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       pMonStatsTxt = 0;
     } else {
       pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
@@ -1433,7 +1433,7 @@ void __fastcall MONSTER_BuildUniqueName(D2UnitStrc * pUnit, uint16_t * wszText, 
       nTotalPixelWidth = D2Win::Src::D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString(nSuffixId));
     }
 
-    switch (pUnit->nClassId) {
+    switch (UnitGetClass(pUnit)) {
       case 0x2c0:
       case 0x2c1:
       case 0x2c2:

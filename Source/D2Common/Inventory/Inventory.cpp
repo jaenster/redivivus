@@ -1773,7 +1773,7 @@ BOOL __stdcall INVENTORY_CheckBeltSlotAndGetItem(D2InventoryStrc * pInventory, D
       return 0;
     }
 
-    int t2_c0 = pCurItem->nClassId;
+    int t2_c0 = UnitGetClass(pCurItem);
     D2ItemsTxt* pItemsTxtLine = DATATBLS::ItemTbls::TXT_Items_GetLine(t2_c0);
     if (pItemsTxtLine && pItemsTxtLine->bUseable == '\x01' && pItemsTxtLine->bBelt == '\x01') {
       pCurItem = INVENTORY_GetItemInBeltSlot(pInventory, nBeltSlot);
@@ -2784,7 +2784,7 @@ struct D2ItemComponentsStrc {
 
 static void ITEM_GetBodyComponents(D2UnitStrc * pUnit, D2ItemComponentsStrc * pComponents) {
     if (pUnit) {
-      int nClassId = pUnit->nClassId;
+      int nClassId = UnitGetClass(pUnit);
       D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
       if (!pItemsTxt) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x121e);
@@ -4055,7 +4055,7 @@ static void __stdcall INVENTORY_UpdateCompositeWeaponGfx(char * pComponentGfx, c
       if ((bHasComponent == '\x05' || bHasComponent == '\x06') && pInventory) {
         pOffhandItem = INVENTORY_FindWornItemByType(pInventory, 5);
         if (pOffhandItem) {
-          pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pOffhandItem->nClassId);
+          pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pOffhandItem));
           if (!pItemsTxt) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13cf);
             exit(-1);
@@ -4099,7 +4099,7 @@ static void __stdcall INVENTORY_SetEquippedItemAppearance(D2UnitStrc * pUnit, ch
     if (!pItem) {
       nAltGfxIdx = -1;
     } else {
-      nAltGfxIdx = pItem->nClassId;
+      nAltGfxIdx = UnitGetClass(pItem);
     }
 
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nAltGfxIdx);
@@ -4179,7 +4179,7 @@ static BOOL INVENTORY_CanDualWieldItems(D2UnitStrc * pUnit, D2UnitStrc * pItem1,
       }
 
       if (UnitGetType(pCharUnit) == UNIT_MONSTER) {
-        switch (DATATBLS::MonsterTbls::ValidateClassId(pCharUnit->nClassId)) {
+        switch (DATATBLS::MonsterTbls::ValidateClassId(UnitGetClass(pCharUnit))) {
           case 0x1a1:
           case 0x1a2:
             return ITEMS::Items::ITEMS_IsA(pItem1, ITEMTYPE_HandtoHand) && ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_HandtoHand);
@@ -4196,11 +4196,11 @@ static BOOL INVENTORY_CanDualWieldItems(D2UnitStrc * pUnit, D2UnitStrc * pItem1,
         return 0;
       }
 
-      if (pCharUnit->nClassId == 4) {
+      if (UnitGetClass(pCharUnit) == 4) {
         return 1;
       }
 
-      if (pCharUnit->nClassId == 6 && ITEMS::Items::ITEMS_IsA(pItem1, ITEMTYPE_HandtoHand) && ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_HandtoHand)) {
+      if (UnitGetClass(pCharUnit) == 6 && ITEMS::Items::ITEMS_IsA(pItem1, ITEMTYPE_HandtoHand) && ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_HandtoHand)) {
         return 1;
       }
 

@@ -1435,7 +1435,7 @@ int32_t __fastcall STATLIST_CalcCombinedStatValue(D2StatListExStrc * pStatList, 
 
         case 8:
           if (pStatList->pOwner && UnitGetType(pStatList->pOwner) == UNIT_PLAYER) {
-            if (D2CharStatsTxt* pCharStatsTxt = DATATBLS::DataTbls::INV_GetCharStatsTxtLine(pStatList->pOwner->nClassId)) {
+            if (D2CharStatsTxt* pCharStatsTxt = DATATBLS::DataTbls::INV_GetCharStatsTxtLine(UnitGetClass(pStatList->pOwner))) {
               const int32_t nIndex = STATLIST_BinarySearchStatById((uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10, &pStatList->sStatList.sBaseStats);
               D2StatStrc* pBaseStat = nIndex < 0 ? nullptr : &pStatList->sStatList.sBaseStats.pStatInfo[nIndex];
               const int32_t nBaseStatValue = !pBaseStat ? 0 : pBaseStat->nStatValue;
@@ -1450,7 +1450,7 @@ int32_t __fastcall STATLIST_CalcCombinedStatValue(D2StatListExStrc * pStatList, 
 
         case 9:
           if (pStatList->pOwner && UnitGetType(pStatList->pOwner) == UNIT_PLAYER) {
-            if (D2CharStatsTxt* pCharStatsTxt = DATATBLS::DataTbls::INV_GetCharStatsTxtLine(pStatList->pOwner->nClassId)) {
+            if (D2CharStatsTxt* pCharStatsTxt = DATATBLS::DataTbls::INV_GetCharStatsTxtLine(UnitGetClass(pStatList->pOwner))) {
               const int32_t nIndex = STATLIST_BinarySearchStatById((uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10, &pStatList->sStatList.sBaseStats);
               D2StatStrc* pBaseStat = nIndex < 0 ? nullptr : &pStatList->sStatList.sBaseStats.pStatInfo[nIndex];
               const int32_t nBaseStatValue = !pBaseStat ? 0 : pBaseStat->nStatValue;

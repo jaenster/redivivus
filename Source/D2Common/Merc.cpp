@@ -151,7 +151,7 @@ static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(D2UnitStrc * pUni
       if (!pUnit) {
         nWeaponClass = -1;
       } else {
-        nWeaponClass = pUnit->nClassId;
+        nWeaponClass = UnitGetClass(pUnit);
       }
 
       pMonStatsTxt = DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nWeaponClass);

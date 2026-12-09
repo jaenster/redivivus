@@ -3227,7 +3227,7 @@ static void UI_BuildUberBossImmunityString(D2UnitStrc * pUnit) {
     int nResist;
     uint16_t* pWszFill;
     uint16_t wszBuffer[256];
-    if (!(!pUnit || pUnit->nClassId < 0x2c0 || pUnit->nClassId > 0x2c5)) {
+    if (!(!pUnit || UnitGetClass(pUnit) < 0x2c0 || UnitGetClass(pUnit) > 0x2c5)) {
       return;
     }
 
@@ -3303,7 +3303,7 @@ void __fastcall UI_FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszT
         break;
     }
 
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId);
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pUnit));
     if (pItemTxt->bQuest && pItemTxt->dwCode != 0x2067656c) {
       nColor = 4;
     }
@@ -4709,7 +4709,7 @@ void __stdcall DRAW_MonsterUnderCursorImmunites() {
 
 void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
     const int32_t nFontId = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-    const int nClassId = !pUnit ? -1 : pUnit->nClassId;
+    const int nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     BOOL bDead = 0;
     D2MonStats2Txt* pMonStats2;
@@ -4718,7 +4718,7 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
       wszNameBuf[i] = 0;
     }
     if (!(Fog::BitBuffer::gadwBitMasks[1] & pMonStats->aFlagBytes[1]) && (Fog::BitBuffer::gadwBitMasks[7] & pMonStats->aFlagBytes[1]) && pMonStats->NameStr) {
-      pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(!pUnit ? -1 : pUnit->nClassId);
+      pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(!pUnit ? -1 : UnitGetClass(pUnit));
       if (pMonStats2) {
         gnMercenaryHealthBarScreenY -= pMonStats2->pixHeight;
       }
@@ -4766,7 +4766,7 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
         const int nX = ((anViewportBounds[2] + anViewportBounds[0]) >> 1) - (D2Win::Src::D2WinFont::DRAW_text0(wszNameBuf) >> 1);
         D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField(wszNameBuf, nX, 0x20, nNameColor, 0, nHpBarValue);
         if (!bDead) {
-          D2MonStatsTxt* pMonStatsLine = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(!pUnit ? -1 : pUnit->nClassId);
+          D2MonStatsTxt* pMonStatsLine = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(!pUnit ? -1 : UnitGetClass(pUnit));
           uint16_t wMonTypeStrId = 0;
           if (D2Common::Monsters::MONSTERS::IsDemon(pUnit)) {
             wMonTypeStrId = 0x275e;
@@ -4796,7 +4796,7 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
       gnMonsterHealthBarValue[0] = 0;
       int nInteractGuid;
       if (!npcmenu::GetInteractedUnitGuid(&nInteractGuid) && !Text::TEXT_IsScrollingTextActive()) {
-        pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(!pUnit ? -1 : pUnit->nClassId);
+        pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(!pUnit ? -1 : UnitGetClass(pUnit));
         if (pMonStats2) {
           gnMercenaryHealthBarScreenY -= pMonStats2->pixHeight;
         }
@@ -4864,7 +4864,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
         UI_FormatItemNameWithQuality(pUnit, nullptr, 0);
         return;
       case UNIT_MONSTER: {
-        int nClassId = pUnit->nClassId;
+        int nClassId = UnitGetClass(pUnit);
         if (nClassId != 0x1a1 && nClassId != 0x1a2) {
           if (!D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC)) {
             if (nClassId == 0x164) {
@@ -4917,7 +4917,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
         }
 
         uint16_t* pwszName = UNIT::CUnit::GetName(pUnit);
-        int nObjectClassId = pUnit->nClassId;
+        int nObjectClassId = UnitGetClass(pUnit);
         int nNameOffset = D2Common::Units::GetNameOffsetFromObject(pUnit);
         uint8_t nSubClass = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine((uint16_t)nObjectClassId)->SubClass;
         if (nSubClass & 4) {
@@ -4965,7 +4965,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
       }
       case UNIT_WARP: {
         D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-        int nWarpClassId = pUnit->nClassId;
+        int nWarpClassId = UnitGetClass(pUnit);
         eD2LevelId eDestLevel = D2Common::DUNGEON::Dungeon::GetWarpDestinationLevel(pRoom, nWarpClassId);
         D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eDestLevel);
         if (!pLevelsTxt) {

@@ -250,7 +250,7 @@ BOOL __fastcall Skills_SrvDoFunc_085_FireUpgradedMissile(::SGAMEDATA * pGame, D2
     }
 
     int32_t nChainId;
-    D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(!pUnit ? -1 : pUnit->nClassId, nullptr, &nChainId);
+    D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(!pUnit ? -1 : UnitGetClass(pUnit), nullptr, &nChainId);
     nMissile += nChainId;
     if (nMissile >= 0 && nMissile < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       SkillsServer::CreatingAMissile(pGame, nMissile, pUnit, eSkill, nSkillLvl, 0, 0, 0, 0, 0);
@@ -981,7 +981,7 @@ static BOOL __stdcall SKILLMONST_UpdateInfernoAnimationParameters(eD2Skills eSki
     }
 
     int nLifetime;
-    D2MissilesTxt* pMissileTxt = pMissileUnit && (nLifetime = pMissileUnit->nClassId) >= 0 && nLifetime < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nLifetime : nullptr;
+    D2MissilesTxt* pMissileTxt = pMissileUnit && (nLifetime = UnitGetClass(pMissileUnit)) >= 0 && nLifetime < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nLifetime : nullptr;
     if (!pMissileTxt) {
       return 0;
     }
@@ -1004,7 +1004,7 @@ static int SKILLMONST_TriggerModeChange(D2UnitStrc * pUnit, ::SGAMEDATA * pGame)
     uint32_t nEventDelay = 0xb;
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       int nMonStatsExIdx;
-      nMonStatsExIdx = pUnit->nClassId;
+      nMonStatsExIdx = UnitGetClass(pUnit);
       if (nMonStatsExIdx >= 0 && nMonStatsExIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
         nMonStatsExIdx = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsExIdx].MonStatsEx;
         D2MonStats2Txt* pMonStatsExTxt = nMonStatsExIdx >= 0 && nMonStatsExIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsExIdx : nullptr;
@@ -1024,7 +1024,7 @@ void __fastcall SKILLS_SetInfernoFrame(D2SkillsTxt * pSkillsTxt, D2UnitStrc * pU
     D2MonStats2Txt* pMonStatsEx;
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER) {
       int nMonStats2Idx;
-      nMonStats2Idx = pUnit->nClassId;
+      nMonStats2Idx = UnitGetClass(pUnit);
       if (!(nMonStats2Idx >= 0 && nMonStats2Idx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
         return;
       }
@@ -2456,7 +2456,7 @@ BOOL __fastcall Skills_SrvDoFunc_111_ApplyFetishAura(::SGAMEDATA * pGame, D2Unit
         pFoundUnit = pFindData->pUnitsArray->aFoundUnitsList[nUnitIdx];
         bCanAttack = UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGameSaved, pUnit, pFoundUnit);
         if (!bCanAttack && pFoundUnit) {
-          nClassId = pFoundUnit->nClassId;
+          nClassId = UnitGetClass(pFoundUnit);
           if (nClassId <= 0x190 && (nClassId >= 0x18c || nClassId - 0x8d <= 4)) {
             bCanAttack = SkillNec::SKILLNEC_ValidateAttackableTarget(pGameSaved, pUnit, pFoundUnit);
             if (bCanAttack) {

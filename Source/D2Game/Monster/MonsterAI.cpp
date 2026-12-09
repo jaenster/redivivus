@@ -238,11 +238,11 @@ static uint32_t __stdcall NPC_BeginInteraction(::SGAMEDATA * pGame, D2MonsterAiS
       return 0;
     }
 
-    BOOL bInteractable = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(pNpcUnit->nClassId, interact);
+    BOOL bInteractable = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(UnitGetClass(pNpcUnit), interact);
     if (!bInteractable) {
       return 1;
     }
-    /* DeckardCain1 */ if (!(pNpcUnit->nClassId != 0x92 || (dwTmp = Quests::QUESTS::A1Q4::Q04_IsTristramActive(pGame) , !dwTmp))) {
+    /* DeckardCain1 */ if (!(UnitGetClass(pNpcUnit) != 0x92 || (dwTmp = Quests::QUESTS::A1Q4::Q04_IsTristramActive(pGame) , !dwTmp))) {
       return 0;
     }
 
@@ -489,7 +489,7 @@ void __fastcall NPC_BeginInteractionFromUnit(::SGAMEDATA * pGame, D2UnitStrc * p
 
 static BOOL __stdcall UnitHasSwitchAiSet(D2UnitStrc * pMonster) {
     if ((pMonster ? UnitGetType(pMonster) : UNIT_COUNT) == UNIT_MONSTER) {
-      int32_t nClassId = pMonster->nClassId;
+      int32_t nClassId = UnitGetClass(pMonster);
       D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
       if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(pMonStatsTxt, switchai)) {
         return 1;

@@ -19,6 +19,7 @@
 #include "Source/D2Common/Drlg/RoomTile.h"
 #include "Source/D2Common/Skills/Skills.h"
 #include "Source/Fog/Fog.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -100,7 +101,7 @@ D2LvlWarpTxt * __fastcall DRLGROOM_GetLvlWarpTxtForWarpUnit(D2RoomExStrc * pRoom
     if (!pUnit) {
       nClassId = -1;
     } else {
-      nClassId = pUnit->nClassId;
+      nClassId = UnitGetClass(pUnit);
     }
 
     while (pTileGrid) {

@@ -185,7 +185,7 @@ static void KillHandlerPet(DWORD nUid, ::SGAMEDATA * pGame) {
       exit(-1);
     }
 
-    int32_t nClassId = pUnit->nClassId;
+    int32_t nClassId = UnitGetClass(pUnit);
     pUnit->eUnitFlags |= UNITFLAG_NOXP;
     D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     uint32_t nKillable = 0;
@@ -738,7 +738,7 @@ void __fastcall PLAYERPETS_SendPetListToClient(D2ClientStrc * pClient, D2UnitStr
           if (!(pPetNode->nFlags & 1)) {
             pPetUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pPetNode->nPetGUID);
             if (pPetUnit) {
-              nClassId = pPetUnit->nClassId;
+              nClassId = UnitGetClass(pPetUnit);
               if (nPetTypeIdx != 7) {
                 GAME::SCmd::NET_D2GS_SERVER_Send_0x7A_UPDATEPET(pClient, '\x01', nPetTypeIdx, pPetNode->nPetGUID, nOwnerGUID, (uint16_t)nClassId);
               } else {
@@ -1423,7 +1423,7 @@ void __fastcall RecastPetAndAssign(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2
     if (!pPet) {
       nPetClassIdValue = -1;
     } else {
-      nPetClassIdValue = pPet->nClassId;
+      nPetClassIdValue = UnitGetClass(pPet);
     }
 
     sPetArgs.nPetClassId = nPetClassIdValue;

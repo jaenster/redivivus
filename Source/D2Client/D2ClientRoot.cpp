@@ -151,7 +151,7 @@ int __fastcall SKILL_SelectProc_IsSelectableCorpse(D2UnitStrc * pUnit, D2UnitStr
 BOOL __fastcall ITEM_IsQuestItem(D2UnitStrc * pItem, D2UnitFindArgStrc * pUnitFindArg) {
     if (pItem && UnitGetType(pItem) == UNIT_ITEM) {
       uint32_t bIsQuest;
-      int nClassId = pItem->nClassId;
+      int nClassId = UnitGetClass(pItem);
       bIsQuest = D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x02(nClassId);
       if (bIsQuest) {
         return 1;

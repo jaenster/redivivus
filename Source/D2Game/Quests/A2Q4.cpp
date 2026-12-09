@@ -148,7 +148,7 @@ BOOL __fastcall Q12_UpdateQuestRecord(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
 // A2Q4 - Callback_02 (quest state 2 handler). Fires when target is Drognan (classId 177) and the Tainted-Sun-failed flag is set: clears flags, broadcasts quest state 2 via QUEST_SetStateAndBroadcast(NotifyArcaneComplete), clears the failed flag, detaches the state-2 handler, then iterates players running UpdateQuestRecord to persist step bits.
 // 1.14d mac: 0022650d
 void __fastcall Q12_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(pQuestArgs->pTarget && (short int)pQuestArgs->pTarget->nClassId == 177)) {
+    if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 177)) {
       return;
     }
 
@@ -283,7 +283,7 @@ void __fastcall Q12_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       nTargetClassId = -1;
     } else {
       D2SeedStrc* pA2Q4Specific;
-      nTargetClassId = pQuestArgs->pTarget->nClassId;
+      nTargetClassId = UnitGetClass(pQuestArgs->pTarget);
       if (nTargetClassId == 0x14b) {
         pA2Q4Specific = GetQuestControlSeed(pQuestData->pGame);
         if (pQuestData->pQuestSpecificData.pA2Q4->bDrognanSummonerHint) {
@@ -745,7 +745,7 @@ void __fastcall Objects_InitFn29_ArcaneSanctuaryPortal(D2ObjectInitFnArg * pInit
       }
 
       pA1Q4Data->nObjectOperateState1 = 2;
-      pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pInitArg->pObject ? -1 : pInitArg->pObject->nClassId);
+      pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pInitArg->pObject ? -1 : UnitGetClass(pInitArg->pObject));
       GAME::Event::SetEvent(pInitArg->pGame, pInitArg->pObject, 1, (pObjectsTxt->FrameCnt[1] >> 8) + 1 + pInitArg->pGame->dwGameFrame, 0, 0);
     } else {
       if (eLevelId != LEVEL_PalaceCellarLevel3) {
@@ -758,7 +758,7 @@ void __fastcall Objects_InitFn29_ArcaneSanctuaryPortal(D2ObjectInitFnArg * pInit
       }
 
       pA1Q4Data->nObjectOperateState2 = 2;
-      pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pInitArg->pObject ? -1 : pInitArg->pObject->nClassId);
+      pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pInitArg->pObject ? -1 : UnitGetClass(pInitArg->pObject));
       GAME::Event::SetEvent(pInitArg->pGame, pInitArg->pObject, 1, (pObjectsTxt->FrameCnt[1] >> 8) + 1 + pInitArg->pGame->dwGameFrame, 0, 0);
     }
 

@@ -888,7 +888,7 @@ static int32_t __stdcall SKILL_GetLevelBonus(D2SkillStrc * pSkill, D2UnitStrc * 
     nSkillLevel += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_allskills, 0);
 
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
-      int32_t nClassId = pUnit->nClassId;
+      int32_t nClassId = UnitGetClass(pUnit);
       if (pSkillsTxt->charclass == nClassId) {
         nSkillLevel += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_addclassskills, nClassId);
 
@@ -1790,7 +1790,7 @@ static uint32_t __stdcall SKILLS_CheckMonsterCorpseSelectable(int32_t bCheckDead
       return 0;
     }
 
-    BOOL bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel);
+    BOOL bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel);
     return (uint32_t)(bCorpseSelFlag != 0);
 }
 
@@ -1798,7 +1798,7 @@ uint32_t __stdcall D2CheckIfCorpseIsConsumable(D2UnitStrc * pUnit, int32_t bChec
     int32_t nMonStatsId;
     BOOL bCorpseSelFlag = 0;
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && (pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead || (bCheckDead && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Death)) && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit)) {
-      nMonStatsId = pUnit->nClassId;
+      nMonStatsId = UnitGetClass(pUnit);
       bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(nMonStatsId, corpseSel);
     }
     if (!bCorpseSelFlag) {
@@ -1813,7 +1813,7 @@ uint32_t __stdcall D2CheckIfCorpseIsConsumable(D2UnitStrc * pUnit, int32_t bChec
 uint32_t __stdcall SKILLS_IsCorpseValidForRevive(D2UnitStrc * pUnit) {
     BOOL bCorpseSelFlag = 0;
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit)) {
-      bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel);
+      bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel);
     }
 
     if (!bCorpseSelFlag) {
@@ -1824,7 +1824,7 @@ uint32_t __stdcall SKILLS_IsCorpseValidForRevive(D2UnitStrc * pUnit) {
 }
 
 int __stdcall SKILLS_IsSelectableCorpse(D2UnitStrc * pUnit) {
-    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel) : 0;
+    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel) : 0;
     if (!bCorpseSel) {
       return 0;
     }
@@ -1835,7 +1835,7 @@ int __stdcall SKILLS_IsSelectableCorpse(D2UnitStrc * pUnit) {
 uint32_t __stdcall SKILL_CanReviveMonster(D2UnitStrc * pUnit) {
     BOOL bCorpseSelFlag = 0;
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit)) {
-      bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel);
+      bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel);
     }
 
     if (!bCorpseSelFlag) {
@@ -1847,7 +1847,7 @@ uint32_t __stdcall SKILL_CanReviveMonster(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 001890f5
 int __stdcall SKILLS_IsSelectableCorpse2(D2UnitStrc * pUnit) {
-    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel) : 0;
+    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel) : 0;
     if (!bCorpseSel) {
       return 0;
     }
@@ -1856,7 +1856,7 @@ int __stdcall SKILLS_IsSelectableCorpse2(D2UnitStrc * pUnit) {
 }
 
 int __stdcall SKILLS_IsSelectableCorpse3(D2UnitStrc * pUnit) {
-    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel) : 0;
+    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel) : 0;
     if (!bCorpseSel) {
       return 0;
     }
@@ -2970,7 +2970,7 @@ D2SkillStrc * __stdcall AllocSkill(D2UnitStrc * pUnit, eD2Skills eSkill) {
       pNewSkill->pRecord = pSkillListStrc;
       if (UnitGetType(pUnit) == UNIT_MONSTER) {
         pNewSkill->nMode = pSkillListStrc->monanim;
-      } else if (UnitGetType(pUnit) == UNIT_PLAYER && pUnit->nClassId == 6 && eSkill == SKILL_LeftHandSwing) {
+      } else if (UnitGetType(pUnit) == UNIT_PLAYER && UnitGetClass(pUnit) == 6 && eSkill == SKILL_LeftHandSwing) {
         pNewSkill->nMode = 0x10;
       } else {
         pNewSkill->nMode = pSkillListStrc->anim;
@@ -3595,7 +3595,7 @@ void __stdcall STRUCT_FillSkillsList(D2UnitStrc * pUnit) {
     }
 
     int nUnitClassId;
-    nUnitClassId = pUnit->nClassId;
+    nUnitClassId = UnitGetClass(pUnit);
     if (!(nUnitClassId >= 0 && nUnitClassId < ITEMS::Items::sgptDataTable->nTxtCharStatsSize)) {
       return;
     }

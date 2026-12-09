@@ -298,7 +298,7 @@ void __fastcall Q05_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pTarget) {
       nNpcClassId = -1;
     } else {
-      nNpcClassId = pQuestArgs->pTarget->nClassId;
+      nNpcClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
     int nPlayerGUID;

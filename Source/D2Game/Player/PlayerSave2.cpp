@@ -521,7 +521,7 @@ BOOL __fastcall SaveGolemItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, char * *
     D2UnitStrc* pGolem = PlayerPets::SERVER_GetUnitPetByTypeId(pGame, pUnit, PETTYPE_golem, 1);
     D2UnitStrc* pGolemItem = nullptr;
     D2UnitStrc* pFirstItem;
-    if (pGolem && pGolem->nClassId == 0x123 && D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_IronGolem, -1) && pGolem->pInventory
+    if (pGolem && UnitGetClass(pGolem) == 0x123 && D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_IronGolem, -1) && pGolem->pInventory
         && (pFirstItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pGolem->pInventory)) != nullptr
         && (pGolemItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pFirstItem)) != nullptr) {
       bHasGolemItem = TRUE;
@@ -702,7 +702,7 @@ static int32_t __stdcall PLAYERSAVE_CreateNewCharacter(D2ClientStrc * pSaveConte
     pPlayerData->eLeftSkillId = SKILL_Attack;
     pPlayerData->eRightSkillId = SKILL_Attack;
     if (!byAct && pUnit) {
-      nClassIdx = pUnit->nClassId;
+      nClassIdx = UnitGetClass(pUnit);
       D2CharStatsTxt* pCharStatsTxt = nClassIdx >= 0 && nClassIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nClassIdx : nullptr;
       if (pCharStatsTxt && pCharStatsTxt->StartSkill) {
         pDVar1 = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, (int)pCharStatsTxt->StartSkill);
@@ -1461,7 +1461,7 @@ void __fastcall SetStatsAndHotkeys(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, 
     if (!pUnit) {
       iHotkey = -1;
     } else {
-      iHotkey = pUnit->nClassId;
+      iHotkey = UnitGetClass(pUnit);
     }
 
     nScratch = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);

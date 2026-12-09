@@ -10,6 +10,7 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -81,7 +82,7 @@ BOOL __fastcall Q06_NotifyQuestStateToPlayer(::SGAMEDATA * pGame, D2UnitStrc * p
 // A1Q6 state-callback 02 ("quest accepted"). When target is Cain (classId 0x109) and bQuestAccepted set: advances quest stateFlag to 1 via QUEST_SetStateAndBroadcast (broadcasts Q06_NotifyQuestStateToPlayer to all), clears bQuestAccepted, and unhooks itself (handler slot 2 = null) so it fires once.
 // 1.14d mac: 0022011f
 void __fastcall Q06_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(pQuestArgs->pTarget && (short int)pQuestArgs->pTarget->nClassId == 0x109)) {
+    if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0x109)) {
       return;
     }
 
@@ -225,7 +226,7 @@ void __fastcall Q06_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pTarget) {
       nNPCClassId = -1;
     } else {
-      nNPCClassId = pQuestArgs->pTarget->nClassId;
+      nNPCClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
     D2QuestDataA1Q6Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA1Q6;

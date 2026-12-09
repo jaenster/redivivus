@@ -354,7 +354,7 @@ void __fastcall PLAYER_CreateStarterItems(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // 1.14d mac: 001f7760
 void __fastcall PLAYER_CreateAllStarterItems(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, uint8_t byAct) {
     int i;
-    D2CharStatsTxt* pCharStatsTxt = pUnit && (i = pUnit->nClassId) >= 0 && i < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + i : nullptr;
+    D2CharStatsTxt* pCharStatsTxt = pUnit && (i = UnitGetClass(pUnit)) >= 0 && i < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + i : nullptr;
     if (!pCharStatsTxt) {
       return;
     }
@@ -462,7 +462,7 @@ void __fastcall PLAYER_EndInteraction(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
           Quests::QUESTS::A5Q5::Q35_OnPlayerLeavesSummit(pGame, pUnit);
           return;
           case UNIT_ITEM:
-            pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pInteractUnit->nClassId);
+            pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pInteractUnit));
           /* Box == cube */ if (pItemTxt->dwCode == 0x20786f62) {
             PlayerTrade::CUBE_OnCubeInteractionEnd(pGame, pUnit);
           }
@@ -495,7 +495,7 @@ void __fastcall PLAYER_CancelInteraction(::SGAMEDATA * pGame, D2UnitStrc * pUnit
             PlayerTrade::ClickButton(pGame, pUnit, 6, 0);
             return;
           case UNIT_ITEM:
-            if (D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pInteractUnit->nClassId)->dwCode != 0x20786f62) {
+            if (D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pInteractUnit))->dwCode != 0x20786f62) {
               return;
             }
 
@@ -593,7 +593,7 @@ void __fastcall PLAYER_DestroyPortalPair(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       }
 
       pPortal = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pPlayerData->dwUniqueId);
-      if (!(pPortal && pPortal->nClassId == 0x3b)) {
+      if (!(pPortal && UnitGetClass(pPortal) == 0x3b)) {
         return;
       }
 
@@ -878,7 +878,7 @@ static void __stdcall EXP_ApplyDeathExpPenalty(::SGAMEDATA * pGame, D2UnitStrc *
     if (!pUnit) {
       eClassId = -1;
     } else {
-      eClassId = pUnit->nClassId;
+      eClassId = UnitGetClass(pUnit);
     }
 
     int nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);

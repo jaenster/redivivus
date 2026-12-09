@@ -251,7 +251,7 @@ void __fastcall MONSTER_SetMonStatsTxtAndType(D2UnitStrc * pUnit, uint16_t wPara
     }
 
     pDVar1->pAiGeneralOrClientFlags.wClientFlags = wParam;
-    int nClassId = pUnit->nClassId;
+    int nClassId = UnitGetClass(pUnit);
     pDVar1->pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : 0;
 }
 
@@ -357,7 +357,7 @@ void __fastcall MONSTER_InitLightMap(D2UnitStrc * pUnit) {
       return;
     }
 
-    int nClassId = pUnit->nClassId;
+    int nClassId = UnitGetClass(pUnit);
     D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     if (!pMonStatsTxt) {
       return;
@@ -563,7 +563,7 @@ uint32_t __fastcall MONSTER_CheckCatapultFiringPosition(D2UnitStrc * pUnit, D2Un
       return 0;
     }
 
-    int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(pUnit2->nClassId);
+    int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(UnitGetClass(pUnit2));
     if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || nBaseId != MonsterUnitFleshSpawner1) {
       return 0;
     }
@@ -668,13 +668,13 @@ void __fastcall MONSTER_InitMonsterUnit(D2UnitStrc * pUnit, D2RoomStrc * pRoom, 
     }
 
     D2Common::Monsters::MONSTERS::MONSTERS_OnInitMonster_NoOp(pUnit, nSkillBonus);
-    if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(pUnit->nClassId), TxtMonStatsField0x0c_ns::npc)) {
+    if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(UnitGetClass(pUnit)), TxtMonStatsField0x0c_ns::npc)) {
       return;
     }
 
     uint8_t nDirection = 0;
     const int nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetUnitBaseIdInline(pUnit);
-    if (D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(pUnit->nClassId, 2)) {
+    if (D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(UnitGetClass(pUnit), 2)) {
       nDirection = D2_SeedRoll(&pUnit->sSeed) & 0x3f;
     }
     if (nBaseId == 0x60) {
@@ -831,7 +831,7 @@ void __fastcall MONSTER_TransformToClassId(D2UnitStrc * pUnit, int32_t nClassId)
       nPalShiftIdx = pMonStatsTxt->TransLvl + 2;
     }
 
-    const int nValidClassId = pUnit->nClassId >= 0 && pUnit->nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? pUnit->nClassId : -1;
+    const int nValidClassId = UnitGetClass(pUnit) >= 0 && UnitGetClass(pUnit) < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? UnitGetClass(pUnit) : -1;
     switch (nValidClassId) {
       case 0x9c:
       case 0xd3:
@@ -871,12 +871,12 @@ void __stdcall MONSTER_SpawnFetishMissileSpread(D2UnitStrc * pUnit, eMissilesId 
       return;
     }
 
-    int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(pUnit->nClassId);
+    int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(UnitGetClass(pUnit));
     if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || nBaseId != MonsterUnitQuillRat1) {
       return;
     }
 
-    int nClassId = pUnit->nClassId;
+    int nClassId = UnitGetClass(pUnit);
     D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     if (!pMonStatsTxt) {
       return;
@@ -1129,15 +1129,15 @@ static D2ClientMonAnimModeEntryStrc * MONSTER_GetAnimModeDataEntry(D2UnitStrc * 
       return nullptr;
     }
 
-    if (pUnit->nClassId == 0xf3 && nMode == eD2MonsterAnimMode_ns::Skill4 || pUnit->nClassId == 0x14d && nMode == eD2MonsterAnimMode_ns::Skill4) {
+    if (UnitGetClass(pUnit) == 0xf3 && nMode == eD2MonsterAnimMode_ns::Skill4 || UnitGetClass(pUnit) == 0x14d && nMode == eD2MonsterAnimMode_ns::Skill4) {
       return gaMonsterAnimModeData + 6;
     }
 
-    if (pUnit->nClassId == 0x21f && nMode == eD2MonsterAnimMode_ns::Skill3 || pUnit->nClassId == 0x220 && nMode == eD2MonsterAnimMode_ns::Skill3 || pUnit->nClassId == 0x23a && nMode == eD2MonsterAnimMode_ns::Skill3) {
+    if (UnitGetClass(pUnit) == 0x21f && nMode == eD2MonsterAnimMode_ns::Skill3 || UnitGetClass(pUnit) == 0x220 && nMode == eD2MonsterAnimMode_ns::Skill3 || UnitGetClass(pUnit) == 0x23a && nMode == eD2MonsterAnimMode_ns::Skill3) {
       return gaMonsterAnimModeData + 7;
     }
 
-    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
+    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
     if (!pMonStats2) {
       return nullptr;
     }
@@ -1187,7 +1187,7 @@ static void MONSTER_ProcessSkillAnimation(D2UnitStrc * pUnit) {
       if (!bCheckFrame || D2Common::Units::CheckFlags(pUnit, UNITFLAG_SKSRVDOFUNC) || nActionFrame != 1 && nActionFrame != 2 && nActionFrame != 3) {
         switch (pSkillTxt->srvdofunc) {
           case 0x5f: {
-            D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
+            D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
             if (!pMonStats2) {
               return;
             }
@@ -1358,8 +1358,8 @@ void __fastcall MONSTER_SpawnBloodParticles(D2UnitStrc * pUnit, int nDefaultCoun
 
     D2MonStats2Txt* pMonStats2 = nullptr;
     if (pUnit) {
-      if (pUnit->nClassId >= 0 && pUnit->nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-        int nMonStatsEx = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[pUnit->nClassId].MonStatsEx;
+      if (UnitGetClass(pUnit) >= 0 && UnitGetClass(pUnit) < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+        int nMonStatsEx = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[UnitGetClass(pUnit)].MonStatsEx;
         pMonStats2 = nMonStatsEx >= 0 && nMonStatsEx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsEx : nullptr;
       }
     }
@@ -1436,7 +1436,7 @@ static uint32_t MONSTER_IsModeMoveFlagSet(D2UnitStrc * pUnit, D2MonMsgAnimModeSt
           return 0;
         }
 
-        pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
+        pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
         if (pMonStats2) {
           return (uint32_t)pMonStats2->A1mv[nMode >> 3] & Fog::BitBuffer::gadwBitMasks[nMode & 7];
         }
@@ -1468,7 +1468,7 @@ static void MONSTER_SpawnDeathEffectMissiles(D2UnitStrc * pUnit) {
       return;
     }
 
-    int nMissileId = (uint8_t)D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId)->Height + MISSILE_Monglacialspike;
+    int nMissileId = (uint8_t)D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit))->Height + MISSILE_Monglacialspike;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x2020;
     sSkillArg.pOwner = pUnit;
@@ -1662,11 +1662,11 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
       MONUNIQUE_DispatchModIdle(pUnit);
     }
 
-    if (!MONSTER_GetMonStatsTxt(pUnit->nClassId)) {
+    if (!MONSTER_GetMonStatsTxt(UnitGetClass(pUnit))) {
       return;
     }
 
-    pMonStats2 = MONSTER_GetMonStats2Txt(pUnit->nClassId);
+    pMonStats2 = MONSTER_GetMonStats2Txt(UnitGetClass(pUnit));
     if (!pMonStats2) {
       return;
     }
@@ -1755,11 +1755,11 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
           D2Common::PATH::DynamicPath::PATH_SetNewDirection(pUnit->pPath.pDynamicPath, 0x38);
         }
 
-        if ((!pUnit ? -1 : pUnit->nClassId) == 0x195 && nMessageType == 0xd) {
+        if ((!pUnit ? -1 : UnitGetClass(pUnit)) == 0x195 && nMessageType == 0xd) {
           D2Common::PATH::DynamicPath::PATH_SetNewDirection(pUnit->pPath.pDynamicPath, 0x34);
         }
 
-        if (pUnit->nClassId == 0x195 && nMessageType == 0xf) {
+        if (UnitGetClass(pUnit) == 0x195 && nMessageType == 0xf) {
           D2Common::PATH::DynamicPath::PATH_SetNewDirection(pUnit->pPath.pDynamicPath, 0x30);
         }
 
@@ -1924,7 +1924,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
           D2Common::PATH::DynamicPath::PATH_SetCorpseCollision(pUnit, 0);
         }
 
-        nValue = pUnit->nClassId;
+        nValue = UnitGetClass(pUnit);
         D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nValue);
         if (!pMonStats) {
           return;
@@ -2004,7 +2004,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
           case 0x160:
           case 0x161:
             Engine::Gfx::GFX_RemoveAllOverlays(pUnit);
-            CUnit::UnitDoOverlay(pUnit, (!pUnit ? -1 : pUnit->nClassId) - OVERLAY_hydra_start2, 0);
+            CUnit::UnitDoOverlay(pUnit, (!pUnit ? -1 : UnitGetClass(pUnit)) - OVERLAY_hydra_start2, 0);
             goto set_death_mode;
 
           case 0x11c: {
@@ -2083,7 +2083,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
 
           case 0x1f1: {
             eOverlayId eOverlay;
-            switch (pUnit->nClassId) {
+            switch (UnitGetClass(pUnit)) {
               case 0x1f1:
               case 0x1f3:
                 eOverlay = OVERLAY_burning;
@@ -2143,7 +2143,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
           CUnit::SetDeadFlag(pUnit);
         }
 
-        if (pUnit->nClassId != 0xd3 && nMonId != 0x1f1 && nMonId != 0x1a1 && nMonId != 0x1a2) {
+        if (UnitGetClass(pUnit) != 0xd3 && nMonId != 0x1f1 && nMonId != 0x1a1 && nMonId != 0x1a2) {
           Engine::Gfx::GFX_RemoveAllOverlays(pUnit);
         }
 
@@ -2208,7 +2208,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
           }
         }
 
-        if (!MONSTER_GetNameModifierStringId(pUnit, 1) && Path::PATH_SetTargetAndCalculate(pUnit, pMessage->nSkillId, pMessage->nItemId) && !D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_attached) && D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(pUnit->nClassId, 2)) {
+        if (!MONSTER_GetNameModifierStringId(pUnit, 1) && Path::PATH_SetTargetAndCalculate(pUnit, pMessage->nSkillId, pMessage->nItemId) && !D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_attached) && D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(UnitGetClass(pUnit), 2)) {
           UnitMode::UNITMODE_SetAnimMode(pUnit, eD2MonsterAnimMode_ns::Walk);
         } else {
           MONSTER_ResetToNeutralFacingTarget(pUnit);
@@ -2380,7 +2380,7 @@ int __fastcall MONSTER_CanBeConverted(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    BOOL bCanSwitch = D2Common::Units::CanSwitchAI(pUnit->nClassId);
+    BOOL bCanSwitch = D2Common::Units::CanSwitchAI(UnitGetClass(pUnit));
     if (!bCanSwitch) {
       return 0;
     }
@@ -2425,7 +2425,7 @@ uint32_t __fastcall CLIENT_UpdateMonsterAnimByMode(D2UnitStrc * pUnit, D2ClientM
       return 0;
     }
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
-      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(pUnit->nClassId);
+      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(UnitGetClass(pUnit));
       if (!pMonStatsTxt) {
         return 0;
       }
@@ -2547,7 +2547,7 @@ void __fastcall CLIENT_UpdateUnitNameplate(D2UnitStrc * pDynamicPath) {
     }
 
     after_path_recalc:
-    nClassId = pDynamicPath->nClassId;
+    nClassId = UnitGetClass(pDynamicPath);
     D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
     if (!pMonStats) {
       return;
@@ -2599,7 +2599,7 @@ void __fastcall CLIENT_UpdateUnitNameplate(D2UnitStrc * pDynamicPath) {
     if (nCheckResult) {
       MONSTER_HandleSkillAnimEnd(pDynamicPath);
     }
-    if (pDynamicPath->eAnimMode.ePlayerMode == Death && pDynamicPath->nClassId == 0x210) {
+    if (pDynamicPath->eAnimMode.ePlayerMode == Death && UnitGetClass(pDynamicPath) == 0x210) {
       nCheckResult = D2Common::Units::CheckFlags(pDynamicPath, UNITFLAG_DOUPDATE);
       if (nCheckResult) {
         pDynamicPath->eUnitFlags &= ~UNITFLAG_DOUPDATE;

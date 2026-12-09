@@ -183,7 +183,7 @@ BOOL __fastcall Skills_SrvDoFunc_150_Smite(::SGAMEDATA * pGame, D2UnitStrc * pUn
       if (!pDStack_1c) {
         nItemClassId = -1;
       } else {
-        nItemClassId = pDStack_1c->nClassId;
+        nItemClassId = UnitGetClass(pDStack_1c);
       }
 
       D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
@@ -664,12 +664,12 @@ BOOL __fastcall SKILPAL_SrvStFn31_Charge(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     D2Common::Skills::SKILL_SetParam4(pSkill, 7);
     int nBaseVel = 0x100;
     if (UnitGetType(pUnit) == UNIT_PLAYER) {
-      D2CharStatsTxt* pCharStatsTxt = D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLine(pUnit->nClassId);
+      D2CharStatsTxt* pCharStatsTxt = D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLine(UnitGetClass(pUnit));
       if (pCharStatsTxt) {
         nBaseVel = (uint32_t)pCharStatsTxt->RunVelocity << 8;
       }
     } else {
-      int32_t nClassId = pUnit->nClassId;
+      int32_t nClassId = UnitGetClass(pUnit);
       D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
       if (pMonStatsTxt) {
         nBaseVel = (int)pMonStatsTxt->Run << 8;
@@ -821,7 +821,7 @@ BOOL __fastcall Skills_SrvDoFunc_067_Charge(::SGAMEDATA * pGame, D2UnitStrc * pU
       SkillsServer::SetDamageOnEvent(pUnit, &sDamage, eSkill, nSkillLvl);
       if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
         eD2MonsterAnimMode eMode;
-        switch (D2Common::DATATBLS::MonsterTbls::ValidateClassId(pUnit->nClassId)) {
+        switch (D2Common::DATATBLS::MonsterTbls::ValidateClassId(UnitGetClass(pUnit))) {
           case 0x49:
             eMode = eD2MonsterAnimMode_ns::Skill1;
             break;
@@ -1249,7 +1249,7 @@ uint32_t __fastcall SKILL_HitTargetApplyDamageAndShatter(D2SkillCallbackContextS
     D2SkillAuraArgStrc* pAuraArgs = (D2SkillAuraArgStrc*)pContext->pCallbackArg;
     D2UnitStrc* pCaster = pContext->pUnit;
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-      int nClassId = pUnit->nClassId;
+      int nClassId = UnitGetClass(pUnit);
       D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
       if (!pMonStatsTxt) {
         return 0;

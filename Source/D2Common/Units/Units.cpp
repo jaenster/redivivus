@@ -548,7 +548,7 @@ int32_t __stdcall GetUnitSizeX(D2UnitStrc * pUnit) {
       case UNIT_PLAYER:
         return 2;
       case UNIT_MONSTER:
-        pMonStats2Txt = DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
+        pMonStats2Txt = DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
       if (pMonStats2Txt) {
         return (int)pMonStats2Txt->SizeX;
       }
@@ -559,7 +559,7 @@ int32_t __stdcall GetUnitSizeX(D2UnitStrc * pUnit) {
       case UNIT_ITEM:
         return 1;
       case UNIT_MISSILE:
-        pMissilesTxt = DATATBLS::MissileTbls::GetMissleById(pUnit->nClassId);
+        pMissilesTxt = DATATBLS::MissileTbls::GetMissleById(UnitGetClass(pUnit));
       if (pMissilesTxt) {
         return (uint32_t)pMissilesTxt->Size;
       }
@@ -585,7 +585,7 @@ int32_t __stdcall GetUnitSizeY(D2UnitStrc * pUnit) {
       case UNIT_PLAYER:
         return 2;
       case UNIT_MONSTER:
-        pMonStats2Txt = DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
+        pMonStats2Txt = DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
       if (pMonStats2Txt) {
         return (int)pMonStats2Txt->SizeY;
       }
@@ -596,7 +596,7 @@ int32_t __stdcall GetUnitSizeY(D2UnitStrc * pUnit) {
       case UNIT_ITEM:
         return 1;
       case UNIT_MISSILE:
-        pMissilesTxt = DATATBLS::MissileTbls::GetMissleById(pUnit->nClassId);
+        pMissilesTxt = DATATBLS::MissileTbls::GetMissleById(UnitGetClass(pUnit));
       if (pMissilesTxt) {
         return (uint32_t)pMissilesTxt->Size;
       }
@@ -986,7 +986,7 @@ void __stdcall SetAnimSpeedForMonster(D2UnitStrc * pUnit) {
     switch (UnitGetType(pUnit)) {
       case UNIT_MONSTER:
         {
-          int nClassId = pUnit->nClassId;
+          int nClassId = UnitGetClass(pUnit);
           D2MonStatsTxt* pMonStatsTxt = nullptr;
           if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
             pMonStatsTxt = &ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
@@ -1145,7 +1145,7 @@ int32_t __stdcall UNITS_GetInventoryRecordId(D2UnitStrc * pUnit, uint8_t nInvPag
               return 9;
           }
 
-          int nClassId = pUnit->nClassId; // steer-ok: the original reads the class id before the page table loop
+          int nClassId = UnitGetClass(pUnit); // steer-ok: the original reads the class id before the page table loop
           for (uint32_t i = 0; i < nPlayerInventoryPageSize; i++) {
             if (nClassId == aPlayerInventoryPage[i * 2]) {
               nPageResult = aPlayerInventoryPage[i * 2 + 1];
@@ -1161,7 +1161,7 @@ int32_t __stdcall UNITS_GetInventoryRecordId(D2UnitStrc * pUnit, uint8_t nInvPag
         }
       case UNIT_OBJECT:
         {
-          /* Guild Vault */ switch (pUnit->nClassId) {
+          /* Guild Vault */ switch (UnitGetClass(pUnit)) {
             case 0x152:
               {
                 return 10;
@@ -1884,7 +1884,7 @@ int32_t __stdcall GetBeltType(D2UnitStrc * pUnit) {
       exit(-1);
     } else {
       D2ItemsTxt* pItemsTxt;
-      int nClassId = pUnit->nClassId;
+      int nClassId = UnitGetClass(pUnit);
       pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
       if (!pItemsTxt) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf24);
@@ -2144,7 +2144,7 @@ int32_t __stdcall GetOverlayHeight(D2UnitStrc * pUnit) {
           if (!pUnit) {
             nClassId = -1;
           } else {
-            nClassId = pUnit->nClassId;
+            nClassId = UnitGetClass(pUnit);
           }
 
           pMonStats2Txt = DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nClassId);
@@ -2214,7 +2214,7 @@ static D2_INLINE int32_t GetToHitFactor(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    const int nClassId = pUnit->nClassId;
+    const int nClassId = UnitGetClass(pUnit);
     D2CharStatsTxt* pCharStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? ITEMS::Items::sgptDataTable->pTxtCharStats + nClassId : nullptr;
     if (!pCharStatsTxt) {
       return 0;
@@ -2292,7 +2292,7 @@ int32_t __stdcall GetBlockRate(D2UnitStrc * pUnit, BOOL bExpansion) {
       case UNIT_PLAYER:
         if (INVENTORY::Inventory::INVENTORY_GetEquippedShield(pUnit->pInventory, nullptr)) {
           nToBlock = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_toblock, 0);
-          nClassId = pUnit->nClassId;
+          nClassId = UnitGetClass(pUnit);
           nToBlock += (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? ITEMS::Items::sgptDataTable->pTxtCharStats + nClassId : nullptr)->BlockFactor;
           if (bExpansion) {
             nDexterity = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
@@ -2308,7 +2308,7 @@ int32_t __stdcall GetBlockRate(D2UnitStrc * pUnit, BOOL bExpansion) {
       case UNIT_MONSTER:
         nShieldFlag = 0;
         if (pUnit) {
-          nClassId = pUnit->nClassId;
+          nClassId = UnitGetClass(pUnit);
           pMonStats = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
           if (pMonStats) {
             nShieldFlag = (uint32_t)pMonStats->aFlagBytes[3] & Fog::BitBuffer::gadwBitMasks[2];
@@ -2370,7 +2370,7 @@ int32_t __stdcall GetMeleeRange(D2UnitStrc * pUnit) {
         }
       case UNIT_MONSTER:
         {
-          pMonStats2 = DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
+          pMonStats2 = DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
           if (pMonStats2) {
             int nMeleeRng = pMonStats2->MeleeRng;
             if (nMeleeRng == 0xff) {
@@ -3030,7 +3030,7 @@ BOOL __stdcall CanDualWield(D2UnitStrc * pUnit) {
       nClassId = -1;
     } else {
       eUnitType = UnitGetType(pUnit);
-      nClassId = pUnit->nClassId;
+      nClassId = UnitGetClass(pUnit);
     }
     switch (eUnitType) {
       case UNIT_MONSTER:
@@ -3068,7 +3068,7 @@ BOOL __stdcall IsCorpseUseable(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    D2MonStats2Txt* pMonStats2 = DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
+    D2MonStats2Txt* pMonStats2 = DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
     if (!pMonStats2) {
       return 0;
     }
@@ -3434,7 +3434,7 @@ uint32_t __fastcall GetHitClassForPlayerOrMonster(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    D2MonStats2Txt* pMonStats2 = DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
+    D2MonStats2Txt* pMonStats2 = DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
     if (pMonStats2) {
       return (uint32_t)(uint8_t)pMonStats2->HitClass;
     }
@@ -3683,7 +3683,7 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
       return;
     }
 
-    int32_t nClassId = pUnit->nClassId;
+    int32_t nClassId = UnitGetClass(pUnit);
     int32_t nAnimMode = pUnit->eAnimMode.ePlayerMode;
     Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNITS\\Units.cpp", 0xcb9);
     SetAnimData(pUnit, eUnitType, nClassId, nAnimMode);
@@ -3837,7 +3837,7 @@ BOOL __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
           switch (nAnimMode) {
             case 0xd:
             case 0xf:
-              UNITS_AddRunVelocityBonus(pUnitArg, pUnitArg->nClassId);
+              UNITS_AddRunVelocityBonus(pUnitArg, UnitGetClass(pUnitArg));
               break;
           }
         }
@@ -3858,7 +3858,7 @@ BOOL __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
           exit(-1);
         }
 
-        D2ObjectsTxt* pObjTxt = DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnitArg->nClassId);
+        D2ObjectsTxt* pObjTxt = DATATBLS::ObjectTbls::TXT_Objects_GetLine(UnitGetClass(pUnitArg));
         pUnitArg->nFrameCount = pObjTxt->FrameCnt[nObjectMode];
         short wFrameDelta = pObjTxt->FrameDelta[nObjectMode];
         pUnitArg->nGfxCurrentFrame = (uint32_t)pObjTxt->Start[nObjectMode] << 8;
@@ -3891,7 +3891,7 @@ BOOL __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
         }
         break;
       case UNIT_MISSILE: {
-        D2MissilesTxt* pMissileTxt = DATATBLS::MissileTbls::GetMissleById(pUnitArg->nClassId);
+        D2MissilesTxt* pMissileTxt = DATATBLS::MissileTbls::GetMissleById(UnitGetClass(pUnitArg));
         if (!pMissileTxt) {
           return 0;
         }

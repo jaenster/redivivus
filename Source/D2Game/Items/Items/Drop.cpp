@@ -95,7 +95,7 @@ void __fastcall ITEM_InitializeDroppedItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGa
     if (!pUnit) {
       nItemClassId = -1;
     } else {
-      nItemClassId = pUnit->nClassId;
+      nItemClassId = UnitGetClass(pUnit);
     }
 
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
@@ -319,7 +319,7 @@ static void ITEM_RollBaseArmorClass(D2UnitStrc * pUnit) {
     if (!pUnit) {
       nClassId = -1;
     } else {
-      nClassId = pUnit->nClassId;
+      nClassId = UnitGetClass(pUnit);
     }
 
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
@@ -346,7 +346,7 @@ static void ITEM_SetBaseDamageStats(D2UnitStrc * pUnit) {
     if (!pUnit) {
       nItemClassId = -1;
     } else {
-      nItemClassId = pUnit->nClassId;
+      nItemClassId = UnitGetClass(pUnit);
     }
 
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
@@ -397,7 +397,7 @@ uint32_t __fastcall ITEM_IsUniqueAlreadyDropped(::SGAMEDATA * pGame, D2UnitStrc 
 }
 
 static BOOL __stdcall ITEM_MarkUniqueAsDropped(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    uint32_t nClassId = !pUnit ? -1 : pUnit->nClassId;
+    uint32_t nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
     if (!pItemsTxt) {
       return 0;
@@ -467,7 +467,7 @@ static BOOL __stdcall ITEM_RollMagicPrefixSuffix(D2ItemGenContextStrc * pItemGen
 
 // Drop-time roller that promotes an item to a Unique. Looks up the item's itemstxt line; if durability-bearing and version 0, scales current/max durability x5 (capped 255). For modern items, scans uniqueitems.txt building a weighted candidate list (matching item code, enabled flag, qlvl<=ilvl, ladder/version gating), then picks one via seeded RollBetweenMinAndMax over the rarity-weight total (or a forced index from pItemGenCtx+0x40). Records the unique into the player's found-uniques bitmask (ITEM_MarkUniqueAsDropped) unless quest/already-found, sets the item's nFileIndex, clears IDENTIFIED, and applies unique mods via ApplyRuneAndGemStats. Returns 1 if the item became unique, 0 otherwise.
 BOOL __stdcall ITEM_RollUniqueItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
-    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pUnit ? -1 : pUnit->nClassId);
+    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pUnit ? -1 : UnitGetClass(pUnit));
     if (!pItemsTxt) {
       return 0;
     }
@@ -744,7 +744,7 @@ static void __stdcall ITEM_ApplySpecialTypeProperties(D2UnitStrc * pUnit, ::SGAM
       case ITEMTYPE_BodyPart:
         dwFileIndex_00 = pItemGenContext->dwFileIndex;
       if (pItemGenContext->pUnit) {
-        dwFileIndex_00 = pItemGenContext->pUnit->nClassId;
+        dwFileIndex_00 = UnitGetClass(pItemGenContext->pUnit);
       }
 
       D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pUnit, dwFileIndex_00);
@@ -752,7 +752,7 @@ static void __stdcall ITEM_ApplySpecialTypeProperties(D2UnitStrc * pUnit, ::SGAM
       case ITEMTYPE_PlayerBodyPart:
         dwFileIndex = pItemGenContext->dwFileIndex;
       if (pItemGenContext->pUnit) {
-        dwFileIndex = pItemGenContext->pUnit->nClassId;
+        dwFileIndex = UnitGetClass(pItemGenContext->pUnit);
       }
 
       D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pUnit, dwFileIndex);
@@ -785,7 +785,7 @@ static void ITEM_ApplySpecialTypePropertiesExp(D2UnitStrc * pUnit, D2ItemGenCont
       DWORD dwFileIndex_00;
       dwFileIndex_00 = pItemGenContext->dwFileIndex;
       if (pItemGenContext->pUnit) {
-        dwFileIndex_00 = pItemGenContext->pUnit->nClassId;
+        dwFileIndex_00 = UnitGetClass(pItemGenContext->pUnit);
       }
 
       D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pUnit, dwFileIndex_00);
@@ -795,7 +795,7 @@ static void ITEM_ApplySpecialTypePropertiesExp(D2UnitStrc * pUnit, D2ItemGenCont
     if (bTypeCheck) {
       dwFileIndex = pItemGenContext->dwFileIndex;
       if (pItemGenContext->pUnit) {
-        dwFileIndex = pItemGenContext->pUnit->nClassId;
+        dwFileIndex = UnitGetClass(pItemGenContext->pUnit);
       }
 
       D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pUnit, dwFileIndex);
@@ -843,13 +843,13 @@ uint32_t __stdcall ITEM_RollItemQuality(D2UnitStrc * pUnit, D2ItemGenContextStrc
     }
 
     uint16_t nQualityTier = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit) >= 1 ? 100 : 0;
-    D2ItemRatioTxt* pQualityRatioRow = D2Common::DATATBLS::ItemTbls::TXT_QualityRatio_GetLine(!pUnit ? -1 : pUnit->nClassId, pGame->nDifficulty, nQualityTier);
+    D2ItemRatioTxt* pQualityRatioRow = D2Common::DATATBLS::ItemTbls::TXT_QualityRatio_GetLine(!pUnit ? -1 : UnitGetClass(pUnit), pGame->nDifficulty, nQualityTier);
     if (!pQualityRatioRow) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x486);
       exit(-1);
     }
 
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pUnit ? -1 : pUnit->nClassId);
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pUnit ? -1 : UnitGetClass(pUnit));
     if (!pItemTxt) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x489);
       exit(-1);
@@ -1039,7 +1039,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
       return 0;
     }
 
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pItem ? -1 : pItem->nClassId);
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pItem ? -1 : UnitGetClass(pItem));
     if (!pItemTxt) {
       return 0;
     }
@@ -1474,7 +1474,7 @@ D2UnitStrc * __fastcall HasQuestItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
     if (pItem) {
       nItemClassId = D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pItem);
       if (dwItemCode == nItemClassId) {
-        pItemData = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
+        pItemData = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pItem));
         if (!pItemData) {
           /* Iterate over all items in inventory and check them one by one: do code and
                          mode (norm, nightmare, hell) match ? */ return pItem;
@@ -1507,7 +1507,7 @@ D2UnitStrc * __fastcall HasQuestItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
           if (!pCarriedItem) {
             nItemClassId = -1;
           } else {
-            nItemClassId = pCarriedItem->nClassId;
+            nItemClassId = UnitGetClass(pCarriedItem);
           }
 
           pItemData = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
@@ -1589,7 +1589,7 @@ void __fastcall ITEMS_FillItemGenerationData(::SGAMEDATA * pGame, D2ItemGenConte
     if (!pUnit) {
       nClassId = -1;
     } else {
-      nClassId = pUnit->nClassId;
+      nClassId = UnitGetClass(pUnit);
     }
 
     pItemGenCtx->nItemClassid = nClassId;
@@ -2966,7 +2966,7 @@ static D2UnitStrc * __stdcall ITEMGEN_CreateItemFromClassIdAndQuality(int32_t nI
 
     sItemGenCtx.nItemLevel = nItemLevel;
     sItemGenCtx.dwFileIndex = dwFileIndex;
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->nClassId == 0x187) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && UnitGetClass(pUnit) == 0x187) {
       sItemGenCtx.nFlags = ITEMFLAG_RELOAD;
     }
 
@@ -3268,7 +3268,7 @@ void __fastcall SERVER_ITEM_RollItemAndGetTreasureClass(::SGAMEDATA * pGame, D2U
     int pnMonsterLevel = 0;
     if (pGame->bExpansion && pGame->nDifficulty > 0 && pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       D2MonStatsTxt* pMonStatsTxt;
-      pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit->nClassId);
+      pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit));
       if (pMonStatsTxt && !(Fog::BitBuffer::gadwBitMasks[2] & pMonStatsTxt->aFlagBytes[0]) && !(Fog::BitBuffer::gadwBitMasks[6] & pMonStatsTxt->aFlagBytes[0])) {
         pnMonsterLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
       }

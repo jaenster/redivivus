@@ -653,7 +653,7 @@ uint32_t __fastcall IsSelected(D2UnitStrc * pUnit) {
     D2UnitStrc* pSelectedUnit = GAME::Select::GetSelectedUnit();
     if (pSelectedUnit && UnitGetType(pSelectedUnit) == UNIT_OBJECT) {
       D2ObjectsTxt* pObjectsTxt;
-      pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pSelectedUnit->nClassId);
+      pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(UnitGetClass(pSelectedUnit));
       if (pObjectsTxt->SubClass & 0x80U) {
         return 0;
       }
@@ -795,19 +795,19 @@ BOOL __fastcall PlayerCanBeInterrupted(D2UnitStrc * pUnit, D2SkillStrc * pSkill)
       case eD2PlayerAnimMode_ns::Sequence:
         return SKILL_IsSequenceInputReady(pUnit, pSkill);
       case eD2PlayerAnimMode_ns::Skill1:
-        if (pUnit->nClassId == CLASS_PALADIN) {
+        if (UnitGetClass(pUnit) == CLASS_PALADIN) {
           return 0;
         }
       break;
       case eD2PlayerAnimMode_ns::Skill2:
-        if (pUnit->nClassId == CLASS_ASSASSIN) {
+        if (UnitGetClass(pUnit) == CLASS_ASSASSIN) {
           return 0;
         }
       break;
       case eD2PlayerAnimMode_ns::Skill3:
 
       case eD2PlayerAnimMode_ns::Skill4:
-        if (pUnit->nClassId == CLASS_BARBARIAN || pUnit->nClassId == CLASS_ASSASSIN || pUnit->nClassId == CLASS_DRUID) {
+        if (UnitGetClass(pUnit) == CLASS_BARBARIAN || UnitGetClass(pUnit) == CLASS_ASSASSIN || UnitGetClass(pUnit) == CLASS_DRUID) {
           return 0;
         }
       break;
@@ -900,7 +900,7 @@ void __fastcall CUNIT_ClearDeadSetAttackable(D2UnitStrc * pUnit) {
     pUnit->eUnitFlags = eUnitFlags;
     if (UnitGetType(pUnit) == UNIT_MONSTER) {
       BOOL bCanAttack;
-      bCanAttack = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, TXTMonStats2Field0x04DWORD_ns::isAtt);
+      bCanAttack = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit), TXTMonStats2Field0x04DWORD_ns::isAtt);
       if (!bCanAttack) {
         return;
       }
@@ -962,7 +962,7 @@ int32_t __fastcall IsAlive(D2UnitStrc * pUnit) {
       case UNIT_ITEM:
         return (uint32_t)(nAnimMode == Special1);
       case UNIT_MONSTER:
-        _bIsUnflatDead = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, unflatDead);
+        _bIsUnflatDead = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit), unflatDead);
       if (!_bIsUnflatDead && nAnimMode == 0xc) {
         return 1;
       }
@@ -1054,7 +1054,7 @@ static D2UnitStrc * CUNIT_IterateUntilWarp(int * pUnit) {
 
 // 1.14d mac: 0010007e
 uint16_t * __fastcall ROOM_GetWarpDestinationName(D2RoomStrc * pRoom, D2UnitStrc * pWarpUnit) {
-    eD2LevelId eDestLevel = !pWarpUnit ? ~LEVEL_None : pWarpUnit->nClassId;
+    eD2LevelId eDestLevel = !pWarpUnit ? ~LEVEL_None : UnitGetClass(pWarpUnit);
     eDestLevel = D2Common::DUNGEON::Dungeon::GetWarpDestinationLevel(pRoom, eDestLevel);
     if (eDestLevel != LEVEL_None) {
       D2LevelsTxt* pLevelsTxt;
@@ -1125,7 +1125,7 @@ uint16_t * __fastcall GetName(D2UnitStrc * pUnit) {
       case UNIT_MONSTER: {
         uint16_t* pwszName = Player::PLAYER_GetMonsterOwnerId(pUnit);
         if (!D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszName)) {
-          return D2Lang::StrTable::strtable::GetLocaleString(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit->nClassId)->NameStr);
+          return D2Lang::StrTable::strtable::GetLocaleString(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit))->NameStr);
         }
 
         return pwszName;
@@ -1135,7 +1135,7 @@ uint16_t * __fastcall GetName(D2UnitStrc * pUnit) {
       case UNIT_WARP:
         return nullptr;
       case UNIT_ITEM: {
-        const uint32_t nClassId = pUnit->nClassId; // steer-ok: the asm keeps the class id in esi (a named local), not a scratch register
+        const uint32_t nClassId = UnitGetClass(pUnit); // steer-ok: the asm keeps the class id in esi (a named local), not a scratch register
         return D2Lang::StrTable::strtable::GetLocaleString(D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId)->wNameStr);
       }
     }
@@ -1719,7 +1719,7 @@ static void CLIENT_PlaySkillVisualEffect(D2UnitStrc * pUnit, int32_t nEffectId) 
       case 0x15f:
       case 0x160:
       case 0x161:
-        nHydraOverlay = (!pUnit ? -1 : pUnit->nClassId) - OVERLAY_hydra_end2;
+        nHydraOverlay = (!pUnit ? -1 : UnitGetClass(pUnit)) - OVERLAY_hydra_end2;
         Engine::Gfx::GFX_AddOverlayToUnit(pUnit, nHydraOverlay, 4, 0, nHydraOverlay + 3, 0, 0, 0);
         break;
       case 0x196:
@@ -2023,7 +2023,7 @@ uint32_t __fastcall CanInteractWith(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
         if (!pUnit2) {
           nClassId2 = -1;
         } else {
-          nClassId2 = pUnit2->nClassId;
+          nClassId2 = UnitGetClass(pUnit2);
         }
 
         bCheckResult = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(nClassId2, alSel);
@@ -2033,7 +2033,7 @@ uint32_t __fastcall CanInteractWith(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
         if (!pUnit2) {
           nClassId2 = -1;
         } else {
-          nClassId2 = pUnit2->nClassId;
+          nClassId2 = UnitGetClass(pUnit2);
         }
 
         bCheckResult = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(nClassId2, noSel);
@@ -2567,7 +2567,7 @@ uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t n
     }
 
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    int nClassId = pUnit->nClassId;
+    int nClassId = UnitGetClass(pUnit);
     eD2UnitType eUnitType = UnitGetType(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNIT\\CUnit.cpp", 0x6ed);
     D2ObjectsTxt* pObjectTxt = nullptr;
@@ -2650,7 +2650,7 @@ uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t n
     rcBounds.top = 0;
     rcBounds.right = 0;
     rcBounds.bottom = 0;
-    if (UnitGetType(pUnit) == UNIT_PLAYER && pUnit->nClassId == 4 && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Sequence) {
+    if (UnitGetType(pUnit) == UNIT_PLAYER && UnitGetClass(pUnit) == 4 && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Sequence) {
       return 1;
     }
 

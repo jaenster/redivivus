@@ -1093,7 +1093,7 @@ static BOOL __stdcall SKILLDESC_CalcWeaponDamageRange(D2UnitStrc * pUnit, int * 
       pUnit2 = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
     }
     if (pUnit2) {
-      D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit2->nClassId);
+      D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pUnit2));
       if (bUseWeaponStatList) {
         nMinDmg = D2Common::Stats::StatsEx::STATLIST_GetStatForDamageCalc(pUnit, pUnit2, UNITSTAT_mindamage);
         nMaxDmg = D2Common::Stats::StatsEx::STATLIST_GetStatForDamageCalc(pUnit, pUnit2, UNITSTAT_maxdamage);
@@ -2446,7 +2446,7 @@ void __fastcall SKILLDESC_DrawSkillDmgThrow(D2UnitStrc * pUnit, D2SkillStrc * pS
       return;
     }
 
-    D2ItemsTxt* pShieldTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pShield ? -1 : pShield->nClassId);
+    D2ItemsTxt* pShieldTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pShield ? -1 : UnitGetClass(pShield));
     int nMaxDamage = pShieldTxt->nMaxDam;
     int nMinDamage = pShieldTxt->nMinDam;
     D2SkillStrc* pHolyShield = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_HolyShield, -1);
@@ -4440,7 +4440,7 @@ void __fastcall SKILLDESC_BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills e
       D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
     }
 
-    if (eSkill == SKILL_Attack && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->nClassId == 6) {
+    if (eSkill == SKILL_Attack && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetClass(pUnit) == 6) {
       pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x5722);
       D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
     }

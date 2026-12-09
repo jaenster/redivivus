@@ -11,6 +11,7 @@
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -257,7 +258,7 @@ void __fastcall Q18_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pTarget) {
       nTargetClassId = -1;
     } else {
-      nTargetClassId = pQuestArgs->pTarget->nClassId;
+      nTargetClassId = UnitGetClass(pQuestArgs->pTarget);
     }
     if (bIsCompleted == 1 && !bIsJustCompleted) {
       return;
@@ -428,7 +429,7 @@ void __fastcall Q18_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
 
 void __fastcall QUEST_StateHandler_PlayTomeHandInSound(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int nPlayerGUID;
-    if (!(pQuestArgs->pTarget && (short int)pQuestArgs->pTarget->nClassId == 0xfe)) {
+    if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0xfe)) {
       return;
     }
 
@@ -446,7 +447,7 @@ void __fastcall QUEST_StateHandler_PlayTomeHandInSound(D2QuestDataStrc * pQuestD
     if (nPlayerGUID != pA3Q1Data->nTomePickerGUID) {
       return;
     }
-    if (!pPlayerUnit || pPlayerUnit->nClassId != 6 && pPlayerUnit->nClassId != 5) {
+    if (!pPlayerUnit || UnitGetClass(pPlayerUnit) != 6 && UnitGetClass(pPlayerUnit) != 5) {
       UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pQuestArgs->pPlayer, 0x43, pQuestArgs->pPlayer);
     }
 

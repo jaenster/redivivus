@@ -698,11 +698,11 @@ int32_t __fastcall PropertyFunc_AllMaxResistances(int32_t nType, D2UnitStrc * pU
 // 1.14d mac: 0016be52
 D2_INLINE D2ItemsTxt * __fastcall Unreferenced_0065e9b0(D2UnitStrc * pUnit, D2UnitStrc * pFallback) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-      int nClassId = pUnit->nClassId;
+      int nClassId = UnitGetClass(pUnit);
       return DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
     }
 
-    return DATATBLS::ItemTbls::TXT_Items_GetLine(!pFallback ? -1 : pFallback->nClassId);
+    return DATATBLS::ItemTbls::TXT_Items_GetLine(!pFallback ? -1 : UnitGetClass(pFallback));
 }
 
 // Item-property callback that rolls and applies minimum-damage stats (UNITSTAT_mindamage, UNITSTAT_secondary_mindamage, UNITSTAT_item_throw_mindamage) to a unit. Reads min/max range from pPropData[8/12], rolls a random value in [min,max] via RANDOM_RandomNumberSelector on the item seed (range is exclusive for older item versions). Looks up the item's Items.txt row to decide which damage stats apply: one-hand vs. two-hand min damage are written separately for weapons; throw-min is applied for throwable weapons or non-weapons. Calls PropertyFunc_SimpleStat for each applicable stat. Halts with an internal error if pPropData is null.
@@ -1828,7 +1828,7 @@ uint32_t __fastcall ITEMPROP_AddEnhancedDamage(uint32_t nType, D2UnitStrc * pUni
       return 1;
     }
 
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit && UnitGetType(pUnit) == UNIT_ITEM ? pUnit->nClassId : pItem->nClassId);
+    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit && UnitGetType(pUnit) == UNIT_ITEM ? UnitGetClass(pUnit) : UnitGetClass(pItem));
     if (!pItemsTxt) {
       return 0;
     }

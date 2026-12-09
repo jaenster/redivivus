@@ -271,7 +271,7 @@ D2UnitStrc * __fastcall MONSTERAI_TargetCallback_FindNearbyPlayer(::SGAMEDATA * 
       return nullptr;
     }
 
-    if (!MonStatsFlagBit(!pUnit ? -1 : pUnit->nClassId, interact)) {
+    if (!MonStatsFlagBit(!pUnit ? -1 : UnitGetClass(pUnit), interact)) {
       pSearchData->nBestDistance = nDistance;
       pSearchData->pBestUnit = pPlayerCandidate;
       return pPlayerCandidate;
@@ -648,7 +648,7 @@ D2UnitStrc * __fastcall MONSTERAI_GetTarget_WithWander(::SGAMEDATA * pGame, D2Un
       return pFoundTarget;
     }
 
-    if (MONSTERAI_IsMonsterAttacking(pUnit) && D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(!pUnit ? -1 : pUnit->nClassId, 2)) {
+    if (MONSTERAI_IsMonsterAttacking(pUnit) && D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(!pUnit ? -1 : UnitGetClass(pUnit), 2)) {
       WalkRandomOffset(pGame, pUnit, 5);
       return nullptr;
     }
@@ -675,7 +675,7 @@ D2UnitStrc * __fastcall MONSTERAI_GetTarget_WithWander(::SGAMEDATA * pGame, D2Un
     }
 
     if (D2Common::Collision::CheckCollision_BlockPlayer_Type(D2Common::Units::UNITS_GetRoom(pUnit), nX, nY, nType, 0x40)
-        && D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(pUnit->nClassId, 2)) {
+        && D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(UnitGetClass(pUnit), 2)) {
       WalkRandomOffset(pGame, pUnit, 5);
       return nullptr;
     }

@@ -309,7 +309,7 @@ static void __stdcall QUESTFX_KillMonstersAroundBoss(::SGAMEDATA * pGame, D2Unit
               bIsNeutral = FALSE;
             }
           }
-          if (pUnit_00->nClassId != 0x14d && bIsNeutral) {
+          if (UnitGetClass(pUnit_00) != 0x14d && bIsNeutral) {
             nRandDelay = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nMaxDelay - nMinDelay) + nMinDelay;
             GAME::Event::SetEvent(pGame, pUnit_00, 7, pGame->dwGameFrame + nRandDelay, 0, 0);
             Monsters::InitUmods(pGame, pUnit_00, 0x15, 0);
@@ -456,7 +456,7 @@ void __fastcall AI_UberTristram_CheckDeathAndDropLoot(::SGAMEDATA * pGame, D2Uni
     if (!pUnit) {
       nClassId = -1;
     } else {
-      nClassId = pUnit->nClassId;
+      nClassId = UnitGetClass(pUnit);
     }
 
     switch (nClassId) {

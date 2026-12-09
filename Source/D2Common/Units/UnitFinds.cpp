@@ -99,7 +99,7 @@ D2UnitStrc * __stdcall FindUnitInNeighboredRooms(D2RoomStrc * pRoom, eD2UnitType
     DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoom);
     for (int nAdjacentRoomIdx = 0; nAdjacentRoomIdx < nRoom; nAdjacentRoomIdx++) {
       for (D2UnitStrc* pUnitIter = ppAdjacentRooms[nAdjacentRoomIdx]->pUnitList; pUnitIter; pUnitIter = pUnitIter->pRoomNext) {
-        if ((!pUnitIter ? UNIT_COUNT : UnitGetType(pUnitIter)) == eUnitType && (!pUnitIter ? -1 : pUnitIter->nClassId) == nClassId) {
+        if ((!pUnitIter ? UNIT_COUNT : UnitGetType(pUnitIter)) == eUnitType && (!pUnitIter ? -1 : UnitGetClass(pUnitIter)) == nClassId) {
           return pUnitIter;
         }
       }
@@ -371,7 +371,7 @@ int32_t __stdcall TestUnit(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg)
         if (!(pArgs->nFlags & 8)) {
           return 0;
         }
-      pMissileTxt = DATATBLS::MissileTbls::GetMissleById(pTestUnit->nClassId);
+      pMissileTxt = DATATBLS::MissileTbls::GetMissleById(UnitGetClass(pTestUnit));
       if (!pMissileTxt) {
         return 0;
       }

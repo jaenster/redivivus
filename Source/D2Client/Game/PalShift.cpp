@@ -260,7 +260,7 @@ void __stdcall PALSHIFT_InitPalShiftTable() {
 // 1.14d mac: 0007428f
 D2GamePalShiftRandTransformStrc * * __fastcall PALSHIFT_GetMonsterTransform(D2UnitStrc * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER) {
-      D2PalShiftEntryStrc* pPalShiftEntry = gpMonsterPalShiftList[pUnit->nClassId].pPalShift;
+      D2PalShiftEntryStrc* pPalShiftEntry = gpMonsterPalShiftList[UnitGetClass(pUnit)].pPalShift;
       if (!pPalShiftEntry) {
         return nullptr;
       }
@@ -269,7 +269,7 @@ D2GamePalShiftRandTransformStrc * * __fastcall PALSHIFT_GetMonsterTransform(D2Un
       switch (nPalShiftIndex) {
         case 0:
         case 1:
-          switch (pUnit->nClassId) {
+          switch (UnitGetClass(pUnit)) {
             case 0x16b:
             case 0x16c:
               return (D2GamePalShiftRandTransformStrc**)&pPalShiftEntry->aPalShifts[nPalShiftIndex * 0x100];
@@ -296,7 +296,7 @@ D2GamePalShiftRandTransformStrc * * __fastcall PALSHIFT_GetMonsterTransform(D2Un
       }
 
       if (Game::GAMEDATA_GetBloodFlag()) {
-        D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
+        D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
         if (pMonStats2 && pMonStats2->byLocalBlood == 2) {
           return (D2GamePalShiftRandTransformStrc**)&pPalShiftEntry->aPalShifts[nPalShiftIndex * 0x100 + 0x800];
         }

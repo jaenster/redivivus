@@ -103,7 +103,7 @@ static int32_t __stdcall RiskAssignmentBaal(D2UnitStrc * pUnit, D2UnitStrc * pTa
       nMeleeScore = 0x4b;
     }
     if (pTarget && UnitGetType(pTarget) == UNIT_MONSTER) {
-      int nMonClassId = pTarget->nClassId;
+      int nMonClassId = UnitGetClass(pTarget);
       D2MonStatsTxt* pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
       if (!pMonStatsTxt) {
         return 0;
@@ -677,7 +677,7 @@ static bool __stdcall AI_Baal_SpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * 
 void __fastcall AI_Baal_ExecuteAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * nParam, D2UnitStrc * pTarget, int nAction, D2MonsterAiCmdStrc * pClientSideData) {
     D2MonStatsTxt* pMonStats = nullptr;
     if (pUnit) {
-      pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(pUnit->nClassId);
+      pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(UnitGetClass(pUnit));
     }
 
     if (!pMonStats) {
@@ -749,12 +749,12 @@ void __fastcall AI_Baal_ExecuteAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 
           int nDestX = nUnitX + 25 * (nUnitX - nTargetX) / nDistance;
           int nDestY = nUnitY + 25 * (nUnitY - nTargetY) / nDistance;
-          if (pUnit->nClassId == MonsterUnitUberBaal) {
+          if (UnitGetClass(pUnit) == MonsterUnitUberBaal) {
             SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[4], pMonStats->aSkill[4], nullptr, nTargetX, nTargetY);
             return;
           }
 
-          if (Monsters::Spawn::SPAWN_FindRandomPositionForMonster(pGame, D2Common::Units::UNITS_GetRoom(pUnit), 0, pUnit->nClassId, &nDestX, &nDestY, 0)) {
+          if (Monsters::Spawn::SPAWN_FindRandomPositionForMonster(pGame, D2Common::Units::UNITS_GetRoom(pUnit), 0, UnitGetClass(pUnit), &nDestX, &nDestY, 0)) {
             SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[4], pMonStats->aSkill[4], nullptr, nDestX, nDestY);
           } else {
             AI_Baal_ExecuteAction(pGame, pUnit, nParam, pTarget, 0, pClientSideData);

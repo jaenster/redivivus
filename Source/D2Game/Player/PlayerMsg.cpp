@@ -900,7 +900,7 @@ static uint8_t GetMPRegen(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    D2CharStatsTxt* pCharStatsTxt = INV_GetCharStatsTxtLineInline(pUnit ? pUnit->nClassId : -1);
+    D2CharStatsTxt* pCharStatsTxt = INV_GetCharStatsTxtLineInline(pUnit ? UnitGetClass(pUnit) : -1);
     if (!pCharStatsTxt) {
       return 0;
     }
@@ -1184,7 +1184,7 @@ eD2ServerIncomingStatus __fastcall SERVER_InteractOrPick(D2UnitStrc * pUnit, eD2
           return SERVERSTATUS_BAD_TARGET;
         }
 
-        D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pMonster->nClassId);
+        D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pMonster));
         if (pMonStatsTxt && pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1] && pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[0]) {
           D2Common::PATH::DynamicPath::ZeroPathPointsSize(pMonster->pPath.pDynamicPath);
           Ai::AiGeneral::SetAiArgument(pMonster, 1, 0x28);
@@ -1663,7 +1663,7 @@ static int32_t __stdcall PlayerCanInteractWithWaypoint(::SGAMEDATA * pGame, uint
     }
 
     nRangeOrStatus = 10;
-    if (pUnit && pUnit->nClassId == 1) {
+    if (pUnit && UnitGetClass(pUnit) == 1) {
       nRangeOrStatus = 0x16;
     }
 
@@ -4262,7 +4262,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x59_CommandNPC(::SGAMEDATA * pGame, D2U
       return SERVERSTATUS_BAD_TARGET;
     }
 
-    D2MonStatsTxt* pMonStat = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pMonster->nClassId);
+    D2MonStatsTxt* pMonStat = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pMonster));
     /* is NPC and interactable */ if (pMonStat && Fog::BitBuffer::gadwBitMasks[1] & pMonStat->aFlagBytes[1] && Fog::BitBuffer::gadwBitMasks[0] & pMonStat->aFlagBytes[1]) {
       if (pMonster->pPath.pDynamicPath) {
         D2Common::PATH::DynamicPath::ZeroPathPointsSize(pMonster->pPath.pDynamicPath);
@@ -4508,7 +4508,7 @@ static BOOL __stdcall MERC_SwapEquippedItem(D2UnitStrc * pUnit, D2UnitStrc * pUn
 
     D2UnitStrc* pOldItem;
     int nBodyLoc;
-    /* Iron wolf, merc */ if (pUnit2->nClassId == 0x167 && D2Common::ITEMS::Items::ITEMS_IsA(pUnit1, ITEMTYPE_Shield)) {
+    /* Iron wolf, merc */ if (UnitGetClass(pUnit2) == 0x167 && D2Common::ITEMS::Items::ITEMS_IsA(pUnit1, ITEMTYPE_Shield)) {
       pOldItem = pItem2;
       nBodyLoc = eBodyLoc2;
     } else {
@@ -4916,7 +4916,7 @@ void __fastcall PLAYERMSG_BroadcastPlayerSlain(::SGAMEDATA * pGame, D2UnitStrc *
     if (!pUnit) {
       nArgValue = -1;
     } else {
-      nArgValue = pUnit->nClassId;
+      nArgValue = UnitGetClass(pUnit);
     }
 
     packet0x5a.nArg = nArgValue;
