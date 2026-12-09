@@ -1282,13 +1282,7 @@ int __thiscall FindSymbolFile(void * pfnFindCallback, char * szSearchPath, char 
       }
     }
     if (pSymFindFileInPath) {
-      BOOL bFound;
-      if (!pfnFindCallback) {
-        pfnFindCallback = (void*)Src::ErrorManager::FOG_ReturnZeroCallback;
-      }
-
-      bFound = (*pSymFindFileInPath)(ghCurrentProcessHandle, szSearchPath, szFileName, nId, dwTimestamp, nThree, dwFlags, szFoundFile, pfnFindCallback, pUserContext);
-      return bFound;
+      return (*pSymFindFileInPath)(ghCurrentProcessHandle, szSearchPath, szFileName, nId, dwTimestamp, nThree, dwFlags, szFoundFile, pfnFindCallback ? pfnFindCallback : (void*)Src::ErrorManager::FOG_ReturnZeroCallback, pUserContext);
     }
     return 0;
 }
