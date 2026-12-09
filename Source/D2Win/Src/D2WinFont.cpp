@@ -898,9 +898,26 @@ void __fastcall D2WINFONT_FreeWordWrapList(void * * ppNodeList) {
     }
 }
 
+// codegen-chosen: a forced-inline copy of D2WINFONT_AllocWordWrapNode for the two word-wrap sites the original expands
+static D2_FORCEINLINE D2TextLineStrc * D2WINFONT_AllocWordWrapNodeInl(uint16_t * pwszText, uint32_t nSize, int32_t bTrimLeadingSpace) {
+    D2TextLineStrc* pNode = D2_NEW_AT(D2TextLineStrc, ".\\Src\\D2WinFont.cpp", 0x588);
+    int nLen = nSize;
+    uint16_t* pText = pwszText;
+    if (bTrimLeadingSpace && (uint16_t)*pText < 0x100 && isspace((uint32_t)(uint16_t)*pText)) {
+      nLen--;
+      pText++;
+    }
+
+    pNode->wszLine = (uint16_t*)D2_ALLOC_AT(nLen * sizeof(uint16_t) + sizeof(uint16_t), ".\\Src\\D2WinFont.cpp", 0x591);
+    pNode->pNext = 0;
+    D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pNode->wszLine, pText, nLen);
+    pNode->wszLine[nLen] = L'\0';
+    return pNode;
+}
+
 // @sourcefile .\Src\D2WinFont.cpp
 // 1.14d mac: 00048d48
-D2_INLINE D2TextLineStrc * __stdcall D2WINFONT_AllocWordWrapNode(uint16_t * pwszText, uint32_t nSize, int32_t bTrimLeadingSpace) {
+D2TextLineStrc * __stdcall D2WINFONT_AllocWordWrapNode(uint16_t * pwszText, uint32_t nSize, int32_t bTrimLeadingSpace) {
     uint16_t* pText = pwszText;
     D2TextLineStrc* pNode = D2_NEW_AT(D2TextLineStrc, ".\\Src\\D2WinFont.cpp", 0x588);
     int nLen = nSize;
@@ -930,7 +947,7 @@ D2TextLineStrc * __fastcall D2WINFONT_WordWrapString(uint16_t * wszText, int * p
     *pnLineCount = 0;
     if (D2WINFONT_GetStringPixelWidthN(wszText, nStrLen) <= nMaxWidth) {
       *pnLineCount = 1;
-      return D2WINFONT_AllocWordWrapNode(wszText, nStrLen + 1, 0);
+      return D2WINFONT_AllocWordWrapNodeInl(wszText, nStrLen + 1, 0);
     }
 
     int nSegStart = 0;
@@ -956,7 +973,7 @@ D2TextLineStrc * __fastcall D2WINFONT_WordWrapString(uint16_t * wszText, int * p
           }
         }
 
-        D2TextLineStrc* pNode = D2WINFONT_AllocWordWrapNode(&wszText[nSegStart], nSegEnd - nSegStart + 1, 1);
+        D2TextLineStrc* pNode = D2WINFONT_AllocWordWrapNodeInl(&wszText[nSegStart], nSegEnd - nSegStart + 1, 1);
         ++*pnLineCount;
         if (pTail) {
           pTail->pNext = pNode;
