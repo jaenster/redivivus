@@ -3727,7 +3727,7 @@ export interface NS_D2Client_UI_SkillDesc<T extends Tier> {
     readonly "SKILLDESC_CalcWeaponDamageRange": EngineFunction<(this: void, pUnit: U<T> | undefined, pnMinDamage: P<T, "int"> | undefined, pnMaxDamage: P<T, "int"> | undefined, pnColor: P<T, "int32_t"> | undefined, nFlatDamageBonus: number, pSkill: P<T, "D2SkillStrc"> | undefined, nSrcDamage: number, pUnit2: U<T> | undefined, bUseWeaponStatList: number, nDamagePctBonus: number) => number>;
     readonly "SKILLDESC_DescLine16_MissileDamage": EngineFunction<(this: void, pOwner: U<T> | undefined, pSkillsTxt: P<T, "D2SkillsTxt"> | undefined, nMissileId: number, nLevel: number, wszText: P<T, "uint16_t"> | undefined) => void>;
     readonly "SKILLDESC_DescLine1A_SkillDamage": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, pSkillsTxt: P<T, "D2SkillsTxt"> | undefined, pUnit: U<T> | undefined, eSkillId: number, nSkillLevel: number) => void>;
-    readonly "SKILLDESC_DescLine1B_AppendDamage": EngineFunction<(this: void, pUnit: U<T> | undefined, nSkillLevel: number, eSkillId: number, wszText: P<T, "uint16_t"> | undefined) => void>;
+    readonly "SKILLDESC_DescLine1B_AppendDamage": EngineFunction<(this: void, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined, eSkillId: number, nSkillLevel: number) => number>;
     readonly "SKILLDESC_DescLine1_SkillParams": EngineFunction<(this: void, pSkillsTxt: P<T, "D2SkillsTxt"> | undefined, wszText: P<T, "uint16_t"> | undefined, nSkillId: number, nSkillLevel: number, nCalcA: number, nCalcValue: number) => number>;
     readonly "SKILLDESC_DescLine22_SkillSynergies": EngineFunction<(this: void, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined, eSkill: number, pSkillsTxt: P<T, "D2SkillsTxt"> | undefined, nSkillLevel: number) => number>;
     readonly "SKILLDESC_DescLine27_SkillElemCalc": EngineFunction<(this: void, pUnit: U<T> | undefined, pOutText: P<T, "uint16_t"> | undefined, eSkill: number, nCalcInputA: number, pSkillsTxt: P<T, "D2SkillsTxt"> | undefined) => number>;
@@ -3786,7 +3786,7 @@ export interface NS_D2Client_UI_SkillDesc<T extends Tier> {
     readonly "SKILLDESC_FormatDecimalRange": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, bPrefixSign: number, nMinInt: number, nMinFrac: number, nMaxInt: number, nMaxFrac: number) => void>;
     readonly "SKILLDESC_FormatDecimalSigned": EngineFunction<(this: void, nValue: number, nLabelId: number, wszText: P<T, "uint16_t"> | undefined) => number>;
     readonly "SKILLDESC_FormatDecimalValue": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, bPrefixSign: number, nValue: number, nFraction: number) => number>;
-    readonly "SKILLDESC_FormatDecimalWithLabel": EngineFunction<(this: void, nDecimalPart: number, nLabelId: number, nIntPart: number, bPrefixSign: number, wszText: P<T, "uint16_t"> | undefined) => number>;
+    readonly "SKILLDESC_FormatDecimalWithLabel": EngineFunction<(this: void, nLabelId: number, wszText: P<T, "uint16_t"> | undefined, bPrefixSign: number, nIntPart: number, nDecimalPart: number) => number>;
     readonly "SKILLDESC_FormatDecimalWithStrings": EngineFunction<(this: void, nPrefixLabelId: number, nSuffixLabelId: number, nDivisor: number, nRawValue: number, wszText: P<T, "uint16_t"> | undefined, bPrefixSign: number) => number>;
     readonly "SKILLDESC_FormatIntValue": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, bPrefixSign: number, nValue: number) => number>;
     readonly "SKILLDESC_FormatItemStatLine": EngineFunction<(this: void, pUnit: U<T> | undefined, wszText: P<T, "uint16_t"> | undefined, nMaxBufferSize: number, nStatListFlags: number, nParam2: number) => void>;
@@ -3794,11 +3794,11 @@ export interface NS_D2Client_UI_SkillDesc<T extends Tier> {
     readonly "SKILLDESC_FormatMagicSuffixDesc": EngineFunction<(this: void, pUnit: U<T> | undefined, pD2MagicAffixTxt: P<T, "D2GemsTxt"> | undefined, nMagicAffixId: number, wszText1: P<T, "uint16_t"> | undefined, nMaxBufferSize: number, wszText2: P<T, "uint16_t"> | undefined) => void>;
     readonly "SKILLDESC_FormatMinMaxRange": EngineFunction<(this: void, nMinVal: number, nMaxVal: number, wszText: P<T, "uint16_t"> | undefined, bPrefixSign: number, nPrefixLabelId: number, nSuffixLabelId: number) => number>;
     readonly "SKILLDESC_FormatMinMaxRangeLabelsFirst": EngineFunction<(this: void, nMinVal: number, nMaxVal: number, wszText: P<T, "uint16_t"> | undefined, bPrefixSign: number, nPrefixLabelId: number, nSuffixLabelId: number) => number>;
-    readonly "SKILLDESC_FormatMissileDamage": EngineFunction<(this: void, nMinDamage: number, nMaxDamage: number, wDmgTypeStringId: number, wszText: P<T, "uint16_t"> | undefined) => number>;
+    readonly "SKILLDESC_FormatMissileDamage": EngineFunction<(this: void, wDmgTypeStringId: number, wszText: P<T, "uint16_t"> | undefined, nMinDamage: number, nMaxDamage: number) => number>;
     readonly "SKILLDESC_FormatRangeDivided": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nMinLabel: number, nMaxLabel: number, nMinValue: number, nMaxValue: number, nDivisor: number) => number>;
     readonly "SKILLDESC_FormatRangeWithStrings": EngineFunction<(this: void, nBonusRatio: number, wszText: P<T, "uint16_t"> | undefined, nStatNameId: number, nBonusValue: number) => number>;
     readonly "SKILLDESC_FormatSignedRangeOrValue": EngineFunction<(this: void, nValue: number, nPrefixLabelId: number, nSuffixLabelId: number, bPrefixSign: number, wszText: P<T, "uint16_t"> | undefined) => number>;
-    readonly "SKILLDESC_FormatSignedValue": EngineFunction<(this: void, nSignedValue: number, nStatLabelId: number, nValue: number, wszText: P<T, "uint16_t"> | undefined) => number>;
+    readonly "SKILLDESC_FormatSignedValue": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nStatLabelId: number, nSignedValue: number, nValue: number) => number>;
     readonly "SKILLDESC_FormatSkillCalcValue": EngineFunction<(this: void, nCalcValue: number, wszText: P<T, "uint16_t"> | undefined) => number>;
     readonly "SKILLDESC_FormatStringWithCalc": EngineFunction<(this: void, dwSkillCalcCtx: number, nFormatStringId: number, pStatValues: number, wszText: P<T, "uint16_t"> | undefined) => number>;
     readonly "SKILLDESC_FormatThreeValues": EngineFunction<(this: void, pThis: number, nLabel1Id: number, nLabel2Id: number, nLabel3Id: number, bPrefixSign: number, wszText: P<T, "uint16_t"> | undefined) => number>;
@@ -4383,7 +4383,7 @@ export interface NS_D2Client_UI_ui<T extends Tier> {
     readonly "UI_SetTooltipAttributesWithCustomField": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nX: number, nY: number, nColor: number, nAlignment: number, nBarFill: number) => void>;
     readonly "UI_ShowGoldTransactionDialog": EngineFunction<(this: void, nTransactionType: number) => void>;
     readonly "UI_ShowHoradricCubeTransmuteDialog": EngineFunction<(this: void) => void>;
-    readonly "UI_ShowMonsterNameBar": EngineFunction<(this: void, bStoreMode: number, pUnit: U<T> | undefined) => void>;
+    readonly "UI_ShowMonsterNameBar": EngineFunction<(this: void, pUnit: U<T> | undefined, bStoreMode: number) => void>;
     readonly "UI_StoreGlobalTooltipText": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nScreenX: number, nScreenY: number, nHpBarValue: number) => void>;
     readonly "UI_StoreGlobalUIText": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, dwTextColor: number) => void>;
     readonly "UI_StoreGlobalUIText_Unref_00452550": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, dwTextColor: number) => void>;
@@ -4928,7 +4928,7 @@ export interface NS_D2Client_UNIT_Player<T extends Tier> {
     readonly "PLAYER_ApplyCurrentSkillFlags": EngineFunction<(this: void, bIsLocalPlayer: number, pUnit: U<T> | undefined) => void>;
     readonly "PLAYER_CalculateMovementTarget": EngineFunction<(this: void, pPlayerUnit: U<T> | undefined, pMouseCtx: P<T, "D2UnderMouseStrc"> | undefined) => number>;
     readonly "PLAYER_CheckPendingInteraction": EngineFunction<(this: void, nTargetType: number, nTargetGUID: number) => number>;
-    readonly "PLAYER_CheckSkillUsability": EngineFunction<(this: void, pnUsabilityCode: P<T, "int"> | undefined, pUnit: U<T> | undefined, ppSkill: P<T, "D2SkillStrc"> | undefined) => number>;
+    readonly "PLAYER_CheckSkillUsability": EngineFunction<(this: void, ppSkill: P<T, "D2SkillStrc"> | undefined, pnUsabilityCode: P<T, "int"> | undefined, pUnit: U<T> | undefined) => number>;
     readonly "PLAYER_ClearRecursionClick": EngineFunction<(this: void) => void>;
     readonly "PLAYER_ExecuteModeBasedAction": EngineFunction<(this: void, nActionContext: number, pUnderMouse: P<T, "D2UnderMouseStrc"> | undefined) => void>;
     readonly "PLAYER_ExecuteSkillAtUnit": EngineFunction<(this: void, eTargetUnitType: number, nTargetGUID: number, pUnderMouse: P<T, "D2UnderMouseStrc"> | undefined) => void>;

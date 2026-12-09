@@ -157,7 +157,7 @@ D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetMonsterHpBarValue", ::D2Client::UI::ui::d2l
 D2LUA_OV_CHECK("D2Client.UI.ui.UI_BuildUberBossImmunityString", ::D2Client::UI::ui::d2lua_ov_UI_BuildUberBossImmunityString, "vw");
 D2LUA_OV_CHECK("D2Client.UI.ui.UI_FormatItemNameWithQuality", ::D2Client::UI::ui::d2lua_ov_UI_FormatItemNameWithQuality, "vwpn");
 D2LUA_OV_CHECK("D2Client.UI.ui.UI_FormatPlayerNameAndStatus", ::D2Client::UI::ui::d2lua_ov_UI_FormatPlayerNameAndStatus, "vwpnpp");
-D2LUA_OV_CHECK("D2Client.UI.ui.UI_ShowMonsterNameBar", ::D2Client::UI::ui::d2lua_ov_UI_ShowMonsterNameBar, "vnw");
+D2LUA_OV_CHECK("D2Client.UI.ui.UI_ShowMonsterNameBar", ::D2Client::UI::ui::d2lua_ov_UI_ShowMonsterNameBar, "vwn");
 D2LUA_OV_CHECK("D2Client.UI.ui.UI_GetRosterPlayerInfoForDisplay", ::D2Client::UI::ui::d2lua_ov_UI_GetRosterPlayerInfoForDisplay, "nppwp");
 D2LUA_OV_CHECK("D2Client.UI.ui.UI_DrawMercenaryHealthBar", ::D2Client::UI::ui::d2lua_ov_UI_DrawMercenaryHealthBar, "v");
 D2LUA_OV_CHECK("D2Client.UI.ui.DRAW_Direct_RectFrame", ::D2Client::UI::ui::d2lua_ov_DRAW_Direct_RectFrame, "vp");
@@ -274,7 +274,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Client::UI::ui::d2lua_ovid_UI_BuildUberBossImmunityString, "D2Client.UI.ui.UI_BuildUberBossImmunityString", ::D2Client::UI::ui::d2lua_ov_UI_BuildUberBossImmunityString, 4, "vw", "D2UnitStrc"),
     D2LUA_OV(::D2Client::UI::ui::d2lua_ovid_UI_FormatItemNameWithQuality, "D2Client.UI.ui.UI_FormatItemNameWithQuality", ::D2Client::UI::ui::d2lua_ov_UI_FormatItemNameWithQuality, 4, "vwpn", "D2UnitStrc|uint16_t"),
     D2LUA_OV(::D2Client::UI::ui::d2lua_ovid_UI_FormatPlayerNameAndStatus, "D2Client.UI.ui.UI_FormatPlayerNameAndStatus", ::D2Client::UI::ui::d2lua_ov_UI_FormatPlayerNameAndStatus, 4, "vwpnpp", "D2UnitStrc|uint16_t|int|BOOL"),
-    D2LUA_OV(::D2Client::UI::ui::d2lua_ovid_UI_ShowMonsterNameBar, "D2Client.UI.ui.UI_ShowMonsterNameBar", ::D2Client::UI::ui::d2lua_ov_UI_ShowMonsterNameBar, 4, "vnw", "D2UnitStrc"),
+    D2LUA_OV(::D2Client::UI::ui::d2lua_ovid_UI_ShowMonsterNameBar, "D2Client.UI.ui.UI_ShowMonsterNameBar", ::D2Client::UI::ui::d2lua_ov_UI_ShowMonsterNameBar, 4, "vwn", "D2UnitStrc"),
     D2LUA_OV(::D2Client::UI::ui::d2lua_ovid_UI_GetRosterPlayerInfoForDisplay, "D2Client.UI.ui.UI_GetRosterPlayerInfoForDisplay", ::D2Client::UI::ui::d2lua_ov_UI_GetRosterPlayerInfoForDisplay, 4, "nppwp", "uint16_t|int|D2UnitStrc|int32_t"),
     D2LUA_OV(::D2Client::UI::ui::d2lua_ovid_UI_DrawMercenaryHealthBar, "D2Client.UI.ui.UI_DrawMercenaryHealthBar", ::D2Client::UI::ui::d2lua_ov_UI_DrawMercenaryHealthBar, 4, "v", ""),
     D2LUA_OV(::D2Client::UI::ui::d2lua_ovid_DRAW_Direct_RectFrame, "D2Client.UI.ui.DRAW_Direct_RectFrame", ::D2Client::UI::ui::d2lua_ov_DRAW_Direct_RectFrame, 4, "vp", "RECT"),

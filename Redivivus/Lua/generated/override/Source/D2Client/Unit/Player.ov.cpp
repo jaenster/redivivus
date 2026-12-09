@@ -61,7 +61,7 @@ D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_ResolvePlayerCollision", ::D2Client:
 D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_FreeUnitLightMap", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_FreeUnitLightMap, "vw");
 D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_HandlePlayerDeath", ::D2Client::UNIT::Player::d2lua_ov_CLIENT_HandlePlayerDeath, "vw");
 D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_PlayIndexedUnitSound", ::D2Client::UNIT::Player::d2lua_ov_CLIENT_PlayIndexedUnitSound, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_CheckSkillUsability", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_CheckSkillUsability, "npwp");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_CheckSkillUsability", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_CheckSkillUsability, "nppw");
 D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ValidateSkillMessage", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_ValidateSkillMessage, "npwp");
 D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ApplyCurrentSkillFlags", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_ApplyCurrentSkillFlags, "vnw");
 D2LUA_OV_CHECK("D2Client.UNIT.Player.PlayerMessage", ::D2Client::UNIT::Player::d2lua_ov_PlayerMessage, "nnwpn");
@@ -108,7 +108,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Client::UNIT::Player::d2lua_ovid_PLAYER_FreeUnitLightMap, "D2Client.UNIT.Player.PLAYER_FreeUnitLightMap", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_FreeUnitLightMap, 4, "vw", "D2UnitStrc"),
     D2LUA_OV(::D2Client::UNIT::Player::d2lua_ovid_CLIENT_HandlePlayerDeath, "D2Client.UNIT.Player.CLIENT_HandlePlayerDeath", ::D2Client::UNIT::Player::d2lua_ov_CLIENT_HandlePlayerDeath, 4, "vw", "D2UnitStrc"),
     D2LUA_OV(::D2Client::UNIT::Player::d2lua_ovid_CLIENT_PlayIndexedUnitSound, "D2Client.UNIT.Player.CLIENT_PlayIndexedUnitSound", ::D2Client::UNIT::Player::d2lua_ov_CLIENT_PlayIndexedUnitSound, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(::D2Client::UNIT::Player::d2lua_ovid_PLAYER_CheckSkillUsability, "D2Client.UNIT.Player.PLAYER_CheckSkillUsability", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_CheckSkillUsability, 4, "npwp", "int|D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(::D2Client::UNIT::Player::d2lua_ovid_PLAYER_CheckSkillUsability, "D2Client.UNIT.Player.PLAYER_CheckSkillUsability", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_CheckSkillUsability, 4, "nppw", "D2SkillStrc|int|D2UnitStrc"),
     D2LUA_OV(::D2Client::UNIT::Player::d2lua_ovid_PLAYER_ValidateSkillMessage, "D2Client.UNIT.Player.PLAYER_ValidateSkillMessage", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_ValidateSkillMessage, 4, "npwp", "int|D2UnitStrc|D2ServerMessageHandleStrc"),
     D2LUA_OV(::D2Client::UNIT::Player::d2lua_ovid_PLAYER_ApplyCurrentSkillFlags, "D2Client.UNIT.Player.PLAYER_ApplyCurrentSkillFlags", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_ApplyCurrentSkillFlags, 4, "vnw", "D2UnitStrc"),
     D2LUA_OV(::D2Client::UNIT::Player::d2lua_ovid_PlayerMessage, "D2Client.UNIT.Player.PlayerMessage", ::D2Client::UNIT::Player::d2lua_ov_PlayerMessage, 4, "nnwpn", "D2UnitStrc|D2ServerMessageHandleStrc"),
