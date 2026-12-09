@@ -16,6 +16,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 using ::D2Common::Units::GetClassIdInline;
 
@@ -640,7 +641,7 @@ uint8_t __fastcall Q04_SpawnTristramPortal(::SGAMEDATA * pGame, D2QuestDataStrc 
     D2QuestDataA1Q4Strc* pDVar1 = pQuestData->pQuestSpecificData.pA1Q4;
     D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pDVar1->sSub.nPortalGUID);
     if (pUnit) {
-      eD2UnitType eUnitType = pUnit->eUnitType;
+      eD2UnitType eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nStonesY = pUnit->pPath.pStaticPath->nPosY;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -649,7 +650,7 @@ uint8_t __fastcall Q04_SpawnTristramPortal(::SGAMEDATA * pGame, D2QuestDataStrc 
         nStonesY = 0;
       }
 
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nStonesX = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -1305,7 +1306,7 @@ BOOL __fastcall OBJOP_A1Q4_ActivateCairnStone(D2ObjectOperateFnArg * pOperation)
     ptStonePos.y = 0;
     do {
       if (pSubData->aStones[nStoneClassId] == 0x15) {
-        pRoomListEnd = UNIT::SUnit::FindUnitFromTable(pOperation->sArg.pGame, UNIT_OBJECT, __frame0.pExistingPortal->eUnitType);
+        pRoomListEnd = UNIT::SUnit::FindUnitFromTable(pOperation->sArg.pGame, UNIT_OBJECT, UnitGetType(__frame0.pExistingPortal));
         if (pRoomListEnd && pRoomListEnd->nClassId == 0x15) {
           D2Common::Units::GetCoords(pRoomListEnd, &ptStonePos);
         }
@@ -1331,7 +1332,7 @@ BOOL __fastcall OBJOP_A1Q4_ActivateCairnStone(D2ObjectOperateFnArg * pOperation)
             }
 
             pMissileUnit = pRoomUnitIter->pRoomNext;
-          } while (pRoomUnitIter->eUnitType != UNIT_OBJECT || pRoomUnitIter->nClassId != 0x15);
+          } while (UnitGetType(pRoomUnitIter) != UNIT_OBJECT || pRoomUnitIter->nClassId != 0x15);
 
           D2Common::Units::GetCoords(pRoomUnitIter, &ptStonePos);
           pRoomListEnd = (D2UnitStrc*)(intptr_t)__frame0.nNumRooms;

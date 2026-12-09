@@ -21,6 +21,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -68,7 +69,7 @@ static uint8_t gbaNpcItemTableBuilt[17] = {}; D2_STATIC_GUARD(gbaNpcItemTableBui
 namespace D2Game::UNIT::sunitproxy {
 
 D2MonsterAiStrc * __fastcall GetMonsterAI(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       return pUnit->pUnitData.pUnitDataMonster->pMonsterAi;
     }
 

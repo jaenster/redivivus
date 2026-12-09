@@ -27,6 +27,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/MonsterAI.inline.h"
 #include "Source/D2Game/Unit/Monster.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -106,7 +107,7 @@ void __fastcall MERC_ApplyLevelStats(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, 
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe1);
       exit(-1);
     }
-    if (pPlayer->eUnitType != UNIT_PLAYER) {
+    if (UnitGetType(pPlayer) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe2);
       exit(-1);
     }
@@ -487,7 +488,7 @@ void __fastcall NPC_BeginInteractionFromUnit(::SGAMEDATA * pGame, D2UnitStrc * p
 }
 
 static BOOL __stdcall UnitHasSwitchAiSet(D2UnitStrc * pMonster) {
-    if ((pMonster ? pMonster->eUnitType : UNIT_COUNT) == UNIT_MONSTER) {
+    if ((pMonster ? UnitGetType(pMonster) : UNIT_COUNT) == UNIT_MONSTER) {
       int32_t nClassId = pMonster->nClassId;
       D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
       if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(pMonStatsTxt, switchai)) {
@@ -520,7 +521,7 @@ BOOL __fastcall AI_SetSwitchAiTargetParams(D2UnitStrc * pUnit, int32_t nSwitchAi
 }
 
 static inline D2UnitDataMonsterStrc * GetMonsterDataInline(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
         return pUnit->pUnitData.pUnitDataMonster;
     }
     return nullptr;
@@ -601,7 +602,7 @@ void __fastcall ClearAISub(::SGAMEDATA * pGame, D2UnitStrc * pUnit, fpAiClear fp
     uint32_t nUnitGUID;
     eD2UnitType eUnitType;
     D2MonsterAiSubStrc* pNext;
-    if (!((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
 
@@ -633,7 +634,7 @@ void __fastcall ClearAISub(::SGAMEDATA * pGame, D2UnitStrc * pUnit, fpAiClear fp
 // @sourcefile .\MONSTER\MonsterAI.cpp
 // 1.14d mac: 001d8214
 void __fastcall MERC_HireAndReplaceMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pMinion, uint16_t nMercLevelOverride, D2MercForHire * pHireInfo, BOOL bSkipUnitNodeCreate) {
-    if (!pUnit || !pMinion || !pHireInfo || pUnit->eUnitType != UNIT_PLAYER) {
+    if (!pUnit || !pMinion || !pHireInfo || UnitGetType(pUnit) != UNIT_PLAYER) {
       return;
     }
 
@@ -664,7 +665,7 @@ void __fastcall MERC_HireAndReplaceMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     sPetData.nType = sMercHireData.nId;
     PLAYER::PlayerPets::RecastPetAndAssign(pGame, pUnit, pMinion, 7, &sPetData);
     pMinion->eUnitFlags |= UNITFLAG_ISREVIVE;
-    Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, pUnit->nUnitGUID, pUnit->eUnitType, 0, 0);
+    Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, pUnit->nUnitGUID, UnitGetType(pUnit), 0, 0);
     if (nMercLevelOverride == 0xffff) {
       const int32_t nLevel = sMercHireData.nLevel;
       if (!D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, (uint16_t)sMercHireData.nId, nLevel)) {

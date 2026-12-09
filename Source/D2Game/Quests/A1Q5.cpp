@@ -8,6 +8,7 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -792,7 +793,7 @@ void __stdcall Q05_SpawnCountessDeathEffect(D2QuestDataStrc * pQuestData, D2Ques
         }
 
         pA1Q5Data->bDeathEffectPlayed = true;
-        eUnitType = pChestUnit->eUnitType;
+        eUnitType = UnitGetType(pChestUnit);
         if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
           nPosY = pChestUnit->pPath.pStaticPath->nPosY;
         } else if (pChestUnit->pPath.pDynamicPath) {
@@ -801,7 +802,7 @@ void __stdcall Q05_SpawnCountessDeathEffect(D2QuestDataStrc * pQuestData, D2Ques
           nPosY = 0;
         }
 
-        eUnitType = pChestUnit->eUnitType;
+        eUnitType = UnitGetType(pChestUnit);
         if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
           nPosX = pChestUnit->pPath.pStaticPath->nPosX;
         } else if (pChestUnit->pPath.pDynamicPath) {

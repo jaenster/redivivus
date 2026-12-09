@@ -42,6 +42,7 @@
 #include "Source/Storm/H/stpl.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #ifndef D2_DEFINED_D2CofPathOverrideStrc
 #define D2_DEFINED_D2CofPathOverrideStrc
@@ -163,7 +164,7 @@ uint32_t __stdcall COMPOSIT_ResolveWeaponClass(D2UnitStrc * pUnit, int32_t nUnit
             if (pEquippedItem) {
               bItemValid = ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pEquippedItem);
               if (bItemValid) {
-                if (pEquippedItem->eUnitType != UNIT_ITEM) {
+                if (UnitGetType(pEquippedItem) != UNIT_ITEM) {
                   return 0;
                 }
 
@@ -307,7 +308,7 @@ uint32_t __stdcall COMPOSIT_GetWeaponClassWithTransform(D2UnitStrc * pUnit, D2In
       return 0x20687468;
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     int32_t nUnit = pUnit->nClassId;
     if (nMode == -1) {
       nMode = Units::GetAnimOrSeqMode(pOrigUnit);
@@ -339,7 +340,7 @@ BOOL __stdcall COMPOSIT_HasWeaponDrawn(D2UnitStrc * pUnit) {
     D2UnitStrc* pOrigUnit = pUnit;
     int32_t nWeaponClassIndex = 0;
     int32_t nAnimMode = -1;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     D2InventoryStrc* pInventory = pUnit->pInventory;
     int32_t nUnit = pUnit->nClassId;
     nAnimMode = Units::GetAnimOrSeqMode(pOrigUnit);
@@ -519,7 +520,7 @@ void __stdcall COMPOSIT_GetCofPathWithTransform(D2UnitStrc * pUnit, LPSTR szText
       exit(-1);
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     uint32_t nClassId = pUnit->nClassId;
     uint32_t nUnit = (uint32_t)Units::GetAnimOrSeqMode(pUnit);
     Skills::SKILLS_GetStateTransformGfx(pOrigUnit, &eUnitType, (int*)&nClassId, (int*)&nUnit, ".\\COMPOSIT\\Composit.cpp", 0x10c);

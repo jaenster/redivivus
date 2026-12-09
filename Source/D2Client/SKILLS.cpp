@@ -16,6 +16,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -55,7 +56,7 @@ BOOL __fastcall Skills_CltDoFunc_BaalCorpseExplosion(D2UnitStrc * pUnit, eD2Skil
       nExplosionRadius = (nSkillLvl - 1) * pSkillTxt->Param[5] + pSkillTxt->Param[4];
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     eD2Skills eSavedSkillNo = eSkill;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nCorpseIdx = pUnit->pPath.pStaticPath->nPosX;
@@ -65,7 +66,7 @@ BOOL __fastcall Skills_CltDoFunc_BaalCorpseExplosion(D2UnitStrc * pUnit, eD2Skil
       nCorpseIdx = 0;
     }
 
-    eD2UnitType eUnitTypeTmp = pUnit->eUnitType;
+    eD2UnitType eUnitTypeTmp = UnitGetType(pUnit);
     if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -90,7 +91,7 @@ BOOL __fastcall Skills_CltDoFunc_BaalCorpseExplosion(D2UnitStrc * pUnit, eD2Skil
       int32_t nCorpsePosX;
       nPosY = nCorpseIdx;
       pCorpse = sUnitFindData.pUnitsArray->aFoundUnitsList[nCorpseIdx];
-      eUnitTypeTmp = pCorpse->eUnitType;
+      eUnitTypeTmp = UnitGetType(pCorpse);
       if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
         nCorpsePosY = pCorpse->pPath.pStaticPath->nPosY;
       } else if (pCorpse->pPath.pDynamicPath) {
@@ -100,7 +101,7 @@ BOOL __fastcall Skills_CltDoFunc_BaalCorpseExplosion(D2UnitStrc * pUnit, eD2Skil
       }
 
       pCorpse = sUnitFindData.pUnitsArray->aFoundUnitsList[nPosY];
-      eUnitTypeTmp = pCorpse->eUnitType;
+      eUnitTypeTmp = UnitGetType(pCorpse);
       if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
         nCorpsePosX = pCorpse->pPath.pStaticPath->nPosX;
       } else if (pCorpse->pPath.pDynamicPath) {
@@ -348,7 +349,7 @@ BOOL __fastcall Skills_CltStFunc_CheckTargetIsMonsterOrPlayer(D2UnitStrc * pUnit
     if (!pTargetUnit) {
       return 0;
     }
-    if (!(pTargetUnit->eUnitType == UNIT_MONSTER || pTargetUnit->eUnitType == UNIT_PLAYER)) {
+    if (!(UnitGetType(pTargetUnit) == UNIT_MONSTER || UnitGetType(pTargetUnit) == UNIT_PLAYER)) {
       return 0;
     }
 
@@ -638,7 +639,7 @@ void __fastcall SKILLSCLT_SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nI
     D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 10);
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, (uint8_t)nTotalFrames);
     D2Common::PATH::DynamicPath::GetPathPoint(pDynamicPath, &pPathPoints);
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nCurX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -647,7 +648,7 @@ void __fastcall SKILLSCLT_SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nI
       nCurX = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nCurY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1099,7 +1100,7 @@ BOOL __fastcall Skills_CltDoFunc_AuraLevel_ProjectileMissile(D2UnitStrc * pUnit,
 
 uint32_t __fastcall SKILLSCLT_ValidateSkillAndMissile(D2UnitStrc * pUnit, int32_t nMonId, uint32_t nMissileId, uint32_t dwUnused) {
     uint32_t nResult = nMissileId;
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(pUnit->nClassId);
       if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nBaseId == MonsterUnitBloodraven && nMonId == SKILL_Nest) {
         Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_brraiseback, 2, 0, 0, 0, 0, 0);

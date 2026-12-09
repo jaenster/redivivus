@@ -43,6 +43,7 @@
 #include "Source/D2Client/UI/Panel.data.h"
 #include "Source/D2Client/UI/npcmenu.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -1013,7 +1014,7 @@ void __stdcall DRAW_UI_InventoryContent(D2UnitStrc * pUnit) {
     InitializeiInventoryPages();
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     D2GridScreenCoordinates* pCoords;
-    switch (!pUnit ? UNIT_COUNT : pUnit->eUnitType) {
+    switch (!pUnit ? UNIT_COUNT : UnitGetType(pUnit)) {
       case UNIT_MONSTER:
         pCoords = &pNpcInventoryGridScreenCoordinates;
         break;
@@ -1053,7 +1054,7 @@ void __stdcall DRAW_UI_InventoryContent(D2UnitStrc * pUnit) {
       }
 
       int nX;
-      switch (pItem->eUnitType) {
+      switch (UnitGetType(pItem)) {
         case UNIT_OBJECT:
         case UNIT_ITEM:
         case UNIT_WARP:
@@ -1065,7 +1066,7 @@ void __stdcall DRAW_UI_InventoryContent(D2UnitStrc * pUnit) {
       }
 
       int nY;
-      switch (pItem->eUnitType) {
+      switch (UnitGetType(pItem)) {
         case UNIT_OBJECT:
         case UNIT_ITEM:
         case UNIT_WARP:
@@ -1114,7 +1115,7 @@ void __stdcall DRAW_UI_InventoryContent(D2UnitStrc * pUnit) {
       Engine::Gfx::DrawItemGfx(pItem, (uint32_t)pCoords->nCellWidth * nX + pCoords->nPixelLeft, (uint32_t)pCoords->nCellHeight * nY + pCoords->nTop);
     }
 
-    if (pUnit->eUnitType == UNIT_MONSTER) {
+    if (UnitGetType(pUnit) == UNIT_MONSTER) {
       return;
     }
 
@@ -3204,7 +3205,7 @@ static int32_t __stdcall ClickItemRight(int32_t nMouseX, int32_t nMouseY, uint8_
 
     if (D2Common::ITEMS::Items::IsUseable(pItem)) {
       int32_t nPosX;
-      eD2UnitType eUnitType = pPlayer->eUnitType;
+      eD2UnitType eUnitType = UnitGetType(pPlayer);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosX = pPlayer->pPath.pStaticPath->nPosX;
       } else if (pPlayer->pPath.pDynamicPath) {
@@ -3214,7 +3215,7 @@ static int32_t __stdcall ClickItemRight(int32_t nMouseX, int32_t nMouseY, uint8_
       }
 
       int32_t nPosY;
-      eUnitType = pPlayer->eUnitType;
+      eUnitType = UnitGetType(pPlayer);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosY = pPlayer->pPath.pStaticPath->nPosY;
       } else if (pPlayer->pPath.pDynamicPath) {
@@ -6658,7 +6659,7 @@ void __fastcall ITEM_BuildSetItemTooltip(D2UnitStrc * pUnit) {
     uint16_t* pwszNewLine = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
 
     D2UnitStrc* pOwner = pUnit;
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && !D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit)) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && !D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit)) {
       pOwner = UNIT::Player::GetPlayerUnit_UI();
     }
 
@@ -6746,7 +6747,7 @@ void __fastcall ITEM_BuildSetItemTooltip(D2UnitStrc * pUnit) {
     if (eItemClass != CLASS_COUNT) {
       D2Lang::Unicode::UNISYS::AppendToBuffer(wszClassReq, D2Lang::StrTable::strtable::GetLocaleString((short int)eItemClass + 0x2aa5));
       D2Lang::Unicode::UNISYS::AppendToBuffer(wszClassReq, pwszNewLine);
-      if (pOwner && pOwner->eUnitType == UNIT_PLAYER && pOwner->nClassId != eItemClass) {
+      if (pOwner && UnitGetType(pOwner) == UNIT_PLAYER && pOwner->nClassId != eItemClass) {
         nClassReqColor = 1;
       }
 
@@ -6767,7 +6768,7 @@ void __fastcall ITEM_BuildSetItemTooltip(D2UnitStrc * pUnit) {
     }
 
     if (D2Common::ITEMS::Items::ITEMS_IsA(pItemToDescribe, ITEMTYPE_AnyShield)) {
-      if (pOwner && pOwner->eUnitType == UNIT_PLAYER) {
+      if (pOwner && UnitGetType(pOwner) == UNIT_PLAYER) {
         const uint32_t nOwnerClass = pOwner->nClassId;
         if (nOwnerClass == CLASS_PALADIN && (!D2Common::ITEMS::Items::TXT_ItemTypes_CheckClass(pItemToDescribe) || D2Common::ITEMS::Items::TXT_ItemTypes_GetClass(pItemToDescribe) == nOwnerClass)) {
           INV_FormatDefenseRangeText(pItemToDescribe, pItemsTxt, wszDefenseRange);

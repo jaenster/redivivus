@@ -194,6 +194,7 @@
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -499,7 +500,7 @@ BOOL __fastcall GetCooordinates(D2UnitStrc * pUnit, int32_t * pX, int32_t * pY) 
     D2UnitStrc* pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (pTargetUnit) {
       int nBuffer2;
-      eUnitType = pTargetUnit->eUnitType;
+      eUnitType = UnitGetType(pTargetUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nBuffer2 = pTargetUnit->pPath.pStaticPath->nPosX;
       } else if (pTargetUnit->pPath.pDynamicPath) {
@@ -509,7 +510,7 @@ BOOL __fastcall GetCooordinates(D2UnitStrc * pUnit, int32_t * pX, int32_t * pY) 
       }
 
       *pX = nBuffer2;
-      eUnitType = pTargetUnit->eUnitType;
+      eUnitType = UnitGetType(pTargetUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nBuffer = pTargetUnit->pPath.pStaticPath->nPosY;
       } else if (pTargetUnit->pPath.pDynamicPath) {
@@ -617,7 +618,7 @@ BOOL __fastcall SKILLS_CltCheckThrowableAmmo(D2UnitStrc * pUnit) {
     /* Attack / Left Hand Swing / Power Strike / Impale /  */ if (!pUnit) {
       return 0;
     }
-    if (pUnit->eUnitType != UNIT_PLAYER) {
+    if (UnitGetType(pUnit) != UNIT_PLAYER) {
       return 1;
     }
 
@@ -720,7 +721,7 @@ static int PLAYER_ChooseAttackAnimation(D2UnitStrc * pUnit) {
     int eAnimMode = eD2PlayerAnimMode_ns::Attack1;
     D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     BOOL bTargetIsSmall = TRUE;
-    if (pTarget && pTarget->eUnitType == UNIT_MONSTER) {
+    if (pTarget && UnitGetType(pTarget) == UNIT_MONSTER) {
       D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pTarget->nClassId);
       if (pMonStats2->Height == 2) {
         eAnimMode = eD2PlayerAnimMode_ns::Attack2;
@@ -758,7 +759,7 @@ D2UnitStrc * __fastcall MakeMissile(eMissilesId neMissilesId, D2UnitStrc * pUnit
     int nOwnerPos;
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
-    eD2UnitType eOwnerUnitType = pUnit->eUnitType;
+    eD2UnitType eOwnerUnitType = UnitGetType(pUnit);
     sSkillArg.nFlags = 0x21;
     sSkillArg.pOwner = pUnit;
     if (eOwnerUnitType == UNIT_OBJECT || (int)eOwnerUnitType > 3 && (int)eOwnerUnitType <= 5) {
@@ -770,7 +771,7 @@ D2UnitStrc * __fastcall MakeMissile(eMissilesId neMissilesId, D2UnitStrc * pUnit
     }
 
     sSkillArg.nX = nOwnerPos + nOffsetX;
-    eOwnerUnitType = pUnit->eUnitType;
+    eOwnerUnitType = UnitGetType(pUnit);
     if (eOwnerUnitType == UNIT_OBJECT || (int)eOwnerUnitType > 3 && (int)eOwnerUnitType <= 5) {
       nOwnerPos = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -813,7 +814,7 @@ static int32_t SKILL_CanTargetDeadMonster(D2UnitStrc * pUnit, eD2Skills eSkills)
     }
 
     if (pSkillTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
-      const eD2UnitType eUnitType = pTarget->eUnitType;
+      const eD2UnitType eUnitType = UnitGetType(pTarget);
       if (eUnitType == UNIT_MONSTER && pTarget->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead) {
         return (uint32_t)((pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) != 0);
       }
@@ -834,7 +835,7 @@ uint32_t __fastcall SKILLS_GetTargetTypeForSkill(D2UnitStrc * pUnit, D2UnitStrc 
       nResolvedTargetGUID = -1;
     } else {
       nResolvedTargetGUID = pTargetUnit->nUnitGUID;
-      if (pTargetUnit->eUnitType == UNIT_MONSTER) {
+      if (UnitGetType(pTargetUnit) == UNIT_MONSTER) {
         nResolvedTargetGUID = GAME::RosterPets::GetRosterOwnerGUID(nResolvedTargetGUID);
         if (nResolvedTargetGUID == -1) {
           return 0;
@@ -980,7 +981,7 @@ uint32_t __fastcall SKILL_ValidateTarget(D2UnitStrc * pUnit, D2UnitStrc * pUnit2
           return 0;
         }
       }
-      if ((!(nTargetFlags & 0x10000) || (bTargetCheck = SKILLS_GetTargetTypeForSkill(pUnit, pUnit2) , bTargetCheck && (pUnit2->eUnitType != UNIT_MONSTER || (pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit2->nClassId) , pMonStats && !(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]))))) && (!(nTargetFlags & 0x8000) || (bTargetCheck = UNIT::CUnit::CanInteractWith(pUnit, pUnit2) , bTargetCheck != 0)) && (!(nTargetFlags & 0x20000) || (bInTown = D2Common::Units::IsInMeleeRange(pUnit, pUnit2, 0) , bInTown != 0)) && (!(nTargetFlags & 0x80000) || (bInTown = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit2, STATE_justhit) , !bInTown))) {
+      if ((!(nTargetFlags & 0x10000) || (bTargetCheck = SKILLS_GetTargetTypeForSkill(pUnit, pUnit2) , bTargetCheck && (UnitGetType(pUnit2) != UNIT_MONSTER || (pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit2->nClassId) , pMonStats && !(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]))))) && (!(nTargetFlags & 0x8000) || (bTargetCheck = UNIT::CUnit::CanInteractWith(pUnit, pUnit2) , bTargetCheck != 0)) && (!(nTargetFlags & 0x20000) || (bInTown = D2Common::Units::IsInMeleeRange(pUnit, pUnit2, 0) , bInTown != 0)) && (!(nTargetFlags & 0x80000) || (bInTown = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit2, STATE_justhit) , !bInTown))) {
         if (!(nTargetFlags & 0x200)) {
           return 1;
         }
@@ -1064,7 +1065,7 @@ void __fastcall SKILL_ForEachUnitInRadius(D2UnitStrc * pUnit, int32_t nCenterX, 
         if (pTarget != pUnit
             && nRadiusSq >= D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nCenterX, nCenterY, D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget), D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget))
             && Skills::SKILL_ValidateTarget(pUnit, pTarget, nTargetFlags)
-            && (!bExcludeAuraImmune || pTarget->eUnitType != UNIT_MONSTER || !D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(pTarget->nClassId, noaura))
+            && (!bExcludeAuraImmune || UnitGetType(pTarget) != UNIT_MONSTER || !D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(pTarget->nClassId, noaura))
             && (*fpCallback)(&sCallbackArg, pTarget)) {
           sCallbackArg.nSize++;
         }
@@ -1177,7 +1178,7 @@ BOOL __fastcall Skills_CltStFunc_CheckTargetIsPetWithFlag(D2UnitStrc * pUnit, eD
     if (!pTargetUnit) {
       return 0;
     }
-    if (pTargetUnit->eUnitType != UNIT_MONSTER) {
+    if (UnitGetType(pTargetUnit) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -1438,7 +1439,7 @@ static int32_t __stdcall SKILLS_CastSkillClient(D2UnitStrc * pUnit, eD2Skills eS
     }
 
     eD2PlayerAnimMode eAnimMode;
-    if (pUnit && (char)pUnit->eUnitType == UNIT_PLAYER && eSkill == SKILL_Attack) {
+    if (pUnit && (char)UnitGetType(pUnit) == UNIT_PLAYER && eSkill == SKILL_Attack) {
       eAnimMode = PLAYER_ChooseAttackAnimation(pUnit);
     } else {
       eAnimMode = D2Common::Skills::GetSkillMode(pUnit, pSkill);
@@ -1447,7 +1448,7 @@ static int32_t __stdcall SKILLS_CastSkillClient(D2UnitStrc * pUnit, eD2Skills eS
     if (eAnimMode != Death) {
       UNIT::UnitMode::UNITMODE_SetAnimMode(pUnit, eAnimMode);
     } else if (!D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno) || !(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3])) {
-      if (pUnit && (pUnit->eUnitType == UNIT_PLAYER || pUnit->eUnitType == UNIT_MONSTER)) {
+      if (pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER)) {
         UNIT::UnitMode::UNITMODE_SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
       }
     }
@@ -1458,7 +1459,7 @@ static int32_t __stdcall SKILLS_CastSkillClient(D2UnitStrc * pUnit, eD2Skills eS
       eSkillResult = (*SKILLCLTSTFUNCS[nCltFuncIdx])(pUnit, eSkill, nSkillLevel);
       if (eSkillResult == SKILL_Attack) {
         D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-        if (pUnit && (pUnit->eUnitType == UNIT_PLAYER || pUnit->eUnitType == UNIT_MONSTER)) {
+        if (pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER)) {
           UNIT::UnitMode::UNITMODE_SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Neutral);
         }
       }
@@ -1886,7 +1887,7 @@ static void __stdcall SKILLS_HandleDualWieldWeaponSwap(int * pSwapState, D2UnitS
 // 1.14d mac: 00083486
 int32_t __fastcall SKILLS_CltStartSkillCast(D2UnitStrc * pUnit, int * pnCastArgs) {
     BOOL bCanDualWield = D2Common::Units::CanDualWield(pUnit);
-    if (bCanDualWield && (!pUnit || pUnit->eUnitType != UNIT_MONSTER)) {
+    if (bCanDualWield && (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER)) {
       SKILLS_HandleDualWieldWeaponSwap(pnCastArgs, pUnit);
     }
 
@@ -1915,7 +1916,7 @@ int32_t __fastcall SKILL_ProcessCastFromPacket(D2UnitStrc * pUnit, int * pnCastA
     D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nX, nY);
     D2Common::Units::UpdateDirectionAndSpeed(pUnit, nX, nY);
     D2MonStatsTxt* pMonStatsTxt = nullptr;
-    const eD2UnitType eUnitType = pUnit->eUnitType;
+    const eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_MONSTER) {
       pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(pUnit->nClassId);
     } else if (eUnitType == UNIT_PLAYER) {
@@ -1980,7 +1981,7 @@ void __fastcall SKILL_SpawnMissilesAtTarget(D2UnitStrc * pUnit, D2UnitStrc * pUn
     D2SkillArgStrc* pArgDst;
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
-    eD2UnitType eTargetUnitType = pUnit2->eUnitType;
+    eD2UnitType eTargetUnitType = UnitGetType(pUnit2);
     sSkillArg.nFlags = 3;
     int nXValue;
     if (eTargetUnitType == UNIT_OBJECT || (int)eTargetUnitType > 3 && (int)eTargetUnitType <= 5) {
@@ -1992,7 +1993,7 @@ void __fastcall SKILL_SpawnMissilesAtTarget(D2UnitStrc * pUnit, D2UnitStrc * pUn
     }
 
     sSkillArg.nX = nXValue;
-    eTargetUnitType = pUnit2->eUnitType;
+    eTargetUnitType = UnitGetType(pUnit2);
     int nYValue;
     if (eTargetUnitType == UNIT_OBJECT || (int)eTargetUnitType > 3 && (int)eTargetUnitType <= 5) {
       nYValue = pUnit2->pPath.pStaticPath->nPosY;
@@ -2197,7 +2198,7 @@ BOOL __fastcall CLIENT_HandleUnitMessage0x16(D2UnitStrc * pUnit, D2UnitStrc * pT
     nMsgHandle.nItemId = -1;
     eD2UnitType eTargetType = UNIT_COUNT;
     if (pTargetUnit) {
-      eTargetType = pTargetUnit->eUnitType;
+      eTargetType = UnitGetType(pTargetUnit);
     }
 
     nMsgHandle.nTargetUnitType = eTargetType;
@@ -2292,7 +2293,7 @@ void __fastcall SKILLS_CltProcessActiveSkill(D2UnitStrc * pUnit, eD2Skills eExpi
 
 // 1.14d mac: 00083fa5
 void __fastcall SKILL_CreateActiveSkillStatList(D2UnitStrc * pUnit) {
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 6, 0x32, !pUnit ? UNIT_COUNT : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID);
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 6, 0x32, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
     if (!pStatsEx) {
       return;
     }
@@ -2388,7 +2389,7 @@ int32_t __fastcall GetMeleeRangePlusFour(D2UnitStrc * pUnit) {
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 00084411
 void __fastcall SKILLS_CltAllocStatListForSkill(D2UnitStrc * pUnit, int32_t nAttackRate) {
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 4, 0, !pUnit ? UNIT_COUNT : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID);
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 4, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
     if (!pStatsEx) {
       return;
     }

@@ -66,6 +66,7 @@
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Unit.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -194,7 +195,7 @@ static inline D2StatListExStrc * __stdcall SKILLS_GetOrAllocStateStatList(int32_
     D2StatListExStrc* pStateStatList = Stats::StatsEx::GetStatsByState(pUnit, eState);
     if (bAlloc) {
       if (!pStateStatList) {
-        pStateStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(!pUnit ? 0 : pUnit->pMemory, 0, 0, !pUnit ? UNIT_COUNT : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID);
+        pStateStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(!pUnit ? 0 : pUnit->pMemory, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
         Stats::StatsEx::SetState(pStateStatList, eState);
         Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStateStatList, 1);
       }
@@ -837,7 +838,7 @@ static int SKILLS_CheckRestriction(D2UnitStrc * pUnitStrc, D2SkillStrc * pSkillT
 static BOOL SKILLS_CheckStartMana(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
     BOOL eInfernoState;
     int32_t nManaCost;
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pSkill->pRecord->startmana > 0) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pSkill->pRecord->startmana > 0) {
       int32_t nCurrentMana;
       nCurrentMana = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
       nManaCost = pSkill->pRecord->startmana * 0x100;
@@ -886,7 +887,7 @@ static int32_t __stdcall SKILL_GetLevelBonus(D2SkillStrc * pSkill, D2UnitStrc * 
     nSkillLevel += GetShrineBonus(pUnit);
     nSkillLevel += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_allskills, 0);
 
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       int32_t nClassId = pUnit->nClassId;
       if (pSkillsTxt->charclass == nClassId) {
         nSkillLevel += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_addclassskills, nClassId);
@@ -1373,7 +1374,7 @@ int32_t __fastcall SKILLS_GetValueByLevelBreakpoints(int32_t nLevel, int * pLeve
 // 1.14d mac: 001887da
 static int32_t __stdcall SKILLS_CalculateBaseDamageFromStats(int32_t nType, D2UnitStrc * pUnit) {
     int nDamage;
-    if (!pUnit || pUnit->eUnitType != UNIT_PLAYER) {
+    if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER) {
       nDamage = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
       nDamage *= 3;
     } else {
@@ -1679,7 +1680,7 @@ void __stdcall SKILLS_GetStateTransformGfx(D2UnitStrc * pUnit, eD2UnitType * pUn
               *pUnitType = UNIT_PLAYER;
               int32_t nGfxClass = pStatesTxt->gfxclass;
               *pGfxClass = nGfxClass;
-              if (pUnit->eUnitType == UNIT_MONSTER) {
+              if (UnitGetType(pUnit) == UNIT_MONSTER) {
                 int32_t nAnimMode = *pAnimMode;
                 *pAnimMode = nGfxClass == 6 && nAnimMode == 4 ? 12 : INT_ARRAY_006eb308[nAnimMode];
               }
@@ -1690,7 +1691,7 @@ void __stdcall SKILLS_GetStateTransformGfx(D2UnitStrc * pUnit, eD2UnitType * pUn
               *pUnitType = UNIT_MONSTER;
               int32_t nMonsterId = pStatesTxt->gfxclass;
               *pGfxClass = nMonsterId;
-              if (pUnit->eUnitType == UNIT_PLAYER) {
+              if (UnitGetType(pUnit) == UNIT_PLAYER) {
                 *pAnimMode = SKILLS_ValidateAnimModeForMonster(*pAnimMode, nMonsterId);
               }
               return;
@@ -1724,7 +1725,7 @@ void __stdcall SKILLS_InitSkillSequence(D2UnitStrc * pUnit, int32_t bIsPlayerUni
       nPosSeed = uXSP1 + uYSP1 * 2;
     } else {
       uYSP1 = pUnit->nUnitGUID;
-      nPosSeed = pUnit->eUnitType << 0x10;
+      nPosSeed = UnitGetType(pUnit) << 0x10;
     }
     nPosSeed += uYSP1;
     if (!pSeqEntry) {
@@ -1760,7 +1761,7 @@ int32_t __stdcall SKILLS_GetSkillWeaponClass(D2UnitStrc * pUnit, D2SkillStrc * p
 
     BOOL bHasWeaponDrawn = COMPOSIT::Composit::COMPOSIT_HasWeaponDrawn(pUnit);
     nRange = bHasWeaponDrawn != 0 ? 2 : 1;
-    if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER && nRange != 1)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER && nRange != 1)) {
       return nRange;
     }
 
@@ -1777,7 +1778,7 @@ static uint32_t __stdcall SKILLS_CheckMonsterCorpseSelectable(int32_t bCheckDead
     if (!pUnit) {
       return 0;
     }
-    if (pUnit->eUnitType != UNIT_MONSTER) {
+    if (UnitGetType(pUnit) != UNIT_MONSTER) {
       return 0;
     }
     if (!(pUnit->eAnimMode.ePlayerMode == Kick || bCheckDead && pUnit->eAnimMode.ePlayerMode == Death)) {
@@ -1796,7 +1797,7 @@ static uint32_t __stdcall SKILLS_CheckMonsterCorpseSelectable(int32_t bCheckDead
 uint32_t __stdcall D2CheckIfCorpseIsConsumable(D2UnitStrc * pUnit, int32_t bCheckDead) {
     int32_t nMonStatsId;
     BOOL bCorpseSelFlag = 0;
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && (pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead || (bCheckDead && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Death)) && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit)) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && (pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead || (bCheckDead && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Death)) && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit)) {
       nMonStatsId = pUnit->nClassId;
       bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(nMonStatsId, corpseSel);
     }
@@ -1811,7 +1812,7 @@ uint32_t __stdcall D2CheckIfCorpseIsConsumable(D2UnitStrc * pUnit, int32_t bChec
 // 1.14d mac: 00189072
 uint32_t __stdcall SKILLS_IsCorpseValidForRevive(D2UnitStrc * pUnit) {
     BOOL bCorpseSelFlag = 0;
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit)) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit)) {
       bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel);
     }
 
@@ -1823,7 +1824,7 @@ uint32_t __stdcall SKILLS_IsCorpseValidForRevive(D2UnitStrc * pUnit) {
 }
 
 int __stdcall SKILLS_IsSelectableCorpse(D2UnitStrc * pUnit) {
-    BOOL bCorpseSel = (pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel) : 0;
+    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel) : 0;
     if (!bCorpseSel) {
       return 0;
     }
@@ -1833,7 +1834,7 @@ int __stdcall SKILLS_IsSelectableCorpse(D2UnitStrc * pUnit) {
 
 uint32_t __stdcall SKILL_CanReviveMonster(D2UnitStrc * pUnit) {
     BOOL bCorpseSelFlag = 0;
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit)) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit)) {
       bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel);
     }
 
@@ -1846,7 +1847,7 @@ uint32_t __stdcall SKILL_CanReviveMonster(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 001890f5
 int __stdcall SKILLS_IsSelectableCorpse2(D2UnitStrc * pUnit) {
-    BOOL bCorpseSel = (pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel) : 0;
+    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel) : 0;
     if (!bCorpseSel) {
       return 0;
     }
@@ -1855,7 +1856,7 @@ int __stdcall SKILLS_IsSelectableCorpse2(D2UnitStrc * pUnit) {
 }
 
 int __stdcall SKILLS_IsSelectableCorpse3(D2UnitStrc * pUnit) {
-    BOOL bCorpseSel = (pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel) : 0;
+    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel) : 0;
     if (!bCorpseSel) {
       return 0;
     }
@@ -2010,7 +2011,7 @@ uint32_t __stdcall SKILLS_HasLineOfSightToUnit(LONG nSrcX, LONG nSrcY, D2UnitStr
     int32_t nUnitY;
     POINT ptSrc;
     POINT ptUnitPos;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -2019,7 +2020,7 @@ uint32_t __stdcall SKILLS_HasLineOfSightToUnit(LONG nSrcX, LONG nSrcY, D2UnitStr
       nUnitY = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     long xValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       xValue = pUnit->pPath.pStaticPath->nPosX;
@@ -2205,7 +2206,7 @@ int __stdcall SKILL_GetArrowModifierSkill(D2UnitStrc * pUnit, int * pnStatLevel)
       return 0;
     }
 
-    if (pUnit->eUnitType != UNIT_PLAYER) {
+    if (UnitGetType(pUnit) != UNIT_PLAYER) {
       nStatLevel = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_magicarrow, 0);
       if (nStatLevel > 0) {
         if (pnStatLevel) {
@@ -2330,7 +2331,7 @@ int32_t __stdcall AmountOfSkillsByClassId(uint32_t nClassId) {
 
 // 1.14d mac: 00189a9b
 int __stdcall SKILL_CalcAttackFrames(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER)) {
       return 0;
     }
     if (!DATATBLS::ItemStats::UNITS_IsShapeshifted(pUnit)) {
@@ -2400,7 +2401,7 @@ void __stdcall SKILL_CalcKickDamage(D2UnitStrc * pUnit, int * pnMinDamage, int *
     }
 
     D2UnitStrc* pBoots = INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_FEET);
-    if (pBoots && pBoots->eUnitType == UNIT_ITEM) {
+    if (pBoots && UnitGetType(pBoots) == UNIT_ITEM) {
       D2ItemsTxt* pBootsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(GetClassIdInline(pBoots));
       if (pBootsTxt) {
         int32_t nMinDamage = nKickDamage + pBootsTxt->nMinDam;
@@ -2967,9 +2968,9 @@ D2SkillStrc * __stdcall AllocSkill(D2UnitStrc * pUnit, eD2Skills eSkill) {
       D2SkillStrc* pNewSkill = D2_NEW_POOL_AT(pSkillsList->pMemory, D2SkillStrc, ".\\SKILLS\\Skills.cpp", 0x539);
       memset(pNewSkill, 0, sizeof(D2SkillStrc));
       pNewSkill->pRecord = pSkillListStrc;
-      if (pUnit->eUnitType == UNIT_MONSTER) {
+      if (UnitGetType(pUnit) == UNIT_MONSTER) {
         pNewSkill->nMode = pSkillListStrc->monanim;
-      } else if (pUnit->eUnitType == UNIT_PLAYER && pUnit->nClassId == 6 && eSkill == SKILL_LeftHandSwing) {
+      } else if (UnitGetType(pUnit) == UNIT_PLAYER && pUnit->nClassId == 6 && eSkill == SKILL_LeftHandSwing) {
         pNewSkill->nMode = 0x10;
       } else {
         pNewSkill->nMode = pSkillListStrc->anim;
@@ -2995,7 +2996,7 @@ D2SkillStrc * __stdcall AllocSkill(D2UnitStrc * pUnit, eD2Skills eSkill) {
 
     nCurrentLevel = pSkill->nLevel;
     nMaxLevel = SKILL_GetMaxLevelForSkill(eSkill);
-    if (nCurrentLevel < nMaxLevel || pUnit->eUnitType == UNIT_MONSTER) {
+    if (nCurrentLevel < nMaxLevel || UnitGetType(pUnit) == UNIT_MONSTER) {
       pSkill->nLevel = nCurrentLevel + 1;
     }
 
@@ -3038,7 +3039,7 @@ D2_INLINE void __stdcall AddSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t 
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 0018702b
 void __stdcall SKILLS_AddOrRemoveItemSkill(D2UnitStrc * pUnit, int32_t nOwnerGUID, eD2Skills eSkill, int32_t nLevel, int32_t nCharges, int32_t bRemove) {
-    if (!pUnit || pUnit->eUnitType != UNIT_PLAYER) {
+    if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER) {
       return;
     }
 
@@ -3321,7 +3322,7 @@ static uint32_t SKILLS_CheckItemChargesRemaining(D2UnitStrc * pUnit, D2SkillStrc
 }
 
 static uint32_t __stdcall SKILL_IsDelayExpired(D2SkillStrc * pSkill, D2UnitStrc * pUnit) {
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_PLAYER) {
+    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_PLAYER) {
       return 1;
     }
 
@@ -3456,7 +3457,7 @@ int32_t __stdcall SKILL_CalcMinDamage(D2UnitStrc * pUnit, int32_t nSkillId, int3
 
     if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
       int32_t nDamage;
-      if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+      if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
         nDamage = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0) + Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0) - 20;
       } else {
         nDamage = 3 * Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);

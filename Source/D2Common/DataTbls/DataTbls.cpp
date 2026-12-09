@@ -23,6 +23,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Logging/ProfCore.data.h"
 #include "Source/D2Headers/D2Arch.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -494,7 +495,7 @@ char * __stdcall GetUnitClassIdToName(D2UnitStrc * pUnit, char * szResult, uint3
       return szResult;
     }
 
-    switch (pUnit->eUnitType) {
+    switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
         GetPlayerClassIdToName(szResult, nSize, pUnit->nClassId);
         break;

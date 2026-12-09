@@ -39,6 +39,7 @@
 #include "Source/D2Game/Game/Server.data.h"
 #include "Source/D2Game/Objects/Objects.data.h"
 #include "Redivivus/Lua/d2_lua_hooks.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 using ::D2Common::Units::GetTypeInline;
 
@@ -1360,7 +1361,7 @@ static void __stdcall GAME_SendPlayerVitalStats(D2ClientStrc * pClient) {
     if (pClient->dwRoomTicker >= 0x14) {
       bForceUpdate = 1;
     }
-    if (pPlayerUnit_lcl->eUnitType != UNIT_PLAYER) {
+    if (UnitGetType(pPlayerUnit_lcl) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf05);
       exit(-1);
     }
@@ -1385,7 +1386,7 @@ static void GAME_SendNearbyUnitPositions(D2ClientStrc * pClient) {
     if (!pPlayerUnit_lcl || pClient->dwRoomTicker < 10) {
       return;
     }
-    if (pPlayerUnit_lcl->eUnitType != UNIT_PLAYER) {
+    if (UnitGetType(pPlayerUnit_lcl) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf19);
       exit(-1);
     }
@@ -3276,7 +3277,7 @@ void __fastcall SetStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nValu
       D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, eUnitStat, 0, 0);
       return;
     }
-    if (pUnit->eUnitType == UNIT_PLAYER) {
+    if (UnitGetType(pUnit) == UNIT_PLAYER) {
       uint32_t nGoldLimit;
       switch (eUnitStat) {
         case UNITSTAT_gold:

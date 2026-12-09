@@ -144,6 +144,7 @@
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -186,7 +187,7 @@ void __fastcall ITEMMODE_NullSub_Unref_00558990(::SGAMEDATA * pGame, D2UnitStrc 
 }
 
 D2MonStatsTxt * __fastcall GetMonsterData(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       return pUnit->pUnitData.pUnitDataMonster->pMonStatsTxt;
     }
 
@@ -235,7 +236,7 @@ void __fastcall STATSLISTEX_FunctionCallback(::SGAMEDATA * pGame, D2UnitStrc * p
             float fScaled = (float)nNewValue / nOldValue * nHitpoints;
             int32_t nScaled = (int)fScaled;
             D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, min(max(nScaled, 1), nNewValue), 0);
-            if (pUnit->eUnitType == UNIT_MONSTER) {
+            if (UnitGetType(pUnit) == UNIT_MONSTER) {
               D2MonStatsTxt* pMonStatsTxt = GetMonsterData(pUnit);
               if (pMonStatsTxt && pMonStatsTxt->DamageRegen) {
                 D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hpregen, (nNewValue >> 8) * pMonStatsTxt->DamageRegen >> 4, 0);
@@ -274,13 +275,13 @@ void __fastcall STATSLISTEX_FunctionCallback(::SGAMEDATA * pGame, D2UnitStrc * p
       case UNITSTAT_item_singleskill: {
         eD2Skills eItemSkill = (eD2Skills)(uint16_t)eSkill;
         D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLine(eItemSkill);
-        if (eItemSkill != SKILL_Attack && (eStat != UNITSTAT_item_singleskill || pUnit->eUnitType == UNIT_PLAYER && (!pUnit ? -1 : pUnit->nClassId) == (int)pSkillsTxt->charclass)) {
+        if (eItemSkill != SKILL_Attack && (eStat != UNITSTAT_item_singleskill || UnitGetType(pUnit) == UNIT_PLAYER && (!pUnit ? -1 : pUnit->nClassId) == (int)pSkillsTxt->charclass)) {
           D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eItemSkill, -1);
           if (!pSkill) {
             pSkill = D2Common::Skills::AllocSkill(pUnit, eItemSkill);
             D2Common::Skills::AddSkill(pUnit, eItemSkill, 0, 0, ".\\ITEMS\\ItemMode.cpp", 0xf9);
             D2ClientStrc* pClient;
-            if (pUnit->eUnitType == UNIT_PLAYER) {
+            if (UnitGetType(pUnit) == UNIT_PLAYER) {
               pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xfd);
             } else {
               pClient = 0;
@@ -312,12 +313,12 @@ void __fastcall STATSLISTEX_FunctionCallback(::SGAMEDATA * pGame, D2UnitStrc * p
         break;
       }
       case UNITSTAT_item_addclassskills:
-        if (pUnit->eUnitType == UNIT_PLAYER && (!pUnit ? -1 : pUnit->nClassId) == (uint16_t)eSkill) {
+        if (UnitGetType(pUnit) == UNIT_PLAYER && (!pUnit ? -1 : pUnit->nClassId) == (uint16_t)eSkill) {
           SKILLS::SkillsServer::SKILLS_ApplyAllPassiveStates(pUnit);
         } else if (D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit)) {
           SKILLS::SkillsServer::SKILLS_ApplyAllPassiveStates(pUnit);
         } else {
-          eD2UnitType eUnitType = pUnit->eUnitType;
+          eD2UnitType eUnitType = UnitGetType(pUnit);
           int nClassId = pUnit->nClassId;
           int nAnimMode = (int)pUnit->eAnimMode.ePlayerMode;
           D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ITEMS\\ItemMode.cpp", 0x130);
@@ -327,12 +328,12 @@ void __fastcall STATSLISTEX_FunctionCallback(::SGAMEDATA * pGame, D2UnitStrc * p
         }
         break;
       case UNITSTAT_item_addskill_tab:
-        if (pUnit->eUnitType == UNIT_PLAYER && (!pUnit ? -1 : pUnit->nClassId) == (uint16_t)eSkill >> 3) {
+        if (UnitGetType(pUnit) == UNIT_PLAYER && (!pUnit ? -1 : pUnit->nClassId) == (uint16_t)eSkill >> 3) {
           SKILLS::SkillsServer::SKILLS_ApplyAllPassiveStates(pUnit);
         } else if (D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit)) {
           SKILLS::SkillsServer::SKILLS_ApplyAllPassiveStates(pUnit);
         } else {
-          eD2UnitType eUnitType = pUnit->eUnitType;
+          eD2UnitType eUnitType = UnitGetType(pUnit);
           int nClassId = pUnit->nClassId;
           int nAnimMode = (int)pUnit->eAnimMode.ePlayerMode;
           D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ITEMS\\ItemMode.cpp", 0x145);
@@ -517,7 +518,7 @@ static void __stdcall ITEMMODE_UpdateBookSkillQuantity(int32_t nQuantityDelta, D
       nQuantity += nQuantityDelta;
       D2Common::Skills::SKILL_SetQuantity(pSkill, nQuantity);
       nUnitGuid = pUnit->nUnitGUID;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       GAME::SCmd::NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x20b), (uint8_t)eUnitType, nUnitGuid, eSkill, (uint8_t)nQuantity);
       return;
     }
@@ -570,7 +571,7 @@ static BOOL __stdcall ITEMMODE_UpdateItemSkill(int32_t bAddCharges, D2UnitStrc *
           eUnitType = UNIT_COUNT;
         } else {
           nUnitGUID = pUnit2->nUnitGUID;
-          eUnitType = pUnit2->eUnitType;
+          eUnitType = UnitGetType(pUnit2);
         }
 
         GAME::SCmd::NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(UNIT::SUnit::SUNIT_GetClient(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x234), (uint8_t)eUnitType, nUnitGUID, eSkill, (uint8_t)nNewQuantity);
@@ -601,7 +602,7 @@ void __fastcall ITEMMODE_ApplyItemToOwner(D2UnitStrc * pOwner, D2UnitStrc * pIte
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24e);
         exit(-1);
       }
-      if (pOwner->eUnitType != UNIT_PLAYER) {
+      if (UnitGetType(pOwner) != UNIT_PLAYER) {
         return;
       }
 
@@ -618,12 +619,12 @@ void __fastcall ITEMMODE_AddStatsList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     if (!pUnit2 || D2Common::Units::GetTypeInline(pUnit) != UNIT_ITEM) {
       return;
     }
-    if (pUnit2->eUnitType == UNIT_PLAYER && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit2, STATE_playerbody)) {
+    if (UnitGetType(pUnit2) == UNIT_PLAYER && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit2, STATE_playerbody)) {
       return;
     }
 
     if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Gem)) {
-      if (pUnit2->eUnitType != UNIT_ITEM) {
+      if (UnitGetType(pUnit2) != UNIT_ITEM) {
         return;
       }
 
@@ -639,7 +640,7 @@ void __fastcall ITEMMODE_AddStatsList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 
       D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(2, nullptr, pUnit, (D2MagicAffixTxt*)pGemsTxt, D2Common::ITEMS::Items::ITEM_GetItemsTxt_bGemApplyType(pUnit2), 0);
     } else if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Rune)) {
-      if (pUnit2->eUnitType != UNIT_ITEM) {
+      if (UnitGetType(pUnit2) != UNIT_ITEM) {
         return;
       }
 
@@ -796,7 +797,7 @@ static void ITEMMODE_ValidateWeaponSkills(D2UnitStrc * pUnit) {
     D2UnitStrc* pRightWeapon;
     D2UnitStrc* pLeftWeapon;
     BOOL bIsThrownOnly;
-    if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER)) {
       return;
     }
 
@@ -869,7 +870,7 @@ void __fastcall ITEMMODE_RemoveItemStates(D2UnitStrc * pOwner, D2UnitStrc * pIte
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x395);
         exit(-1);
       }
-      if (pOwner->eUnitType != UNIT_PLAYER) {
+      if (UnitGetType(pOwner) != UNIT_PLAYER) {
         return;
       }
 
@@ -882,10 +883,10 @@ void __fastcall ITEMMODE_RemoveItemStates(D2UnitStrc * pOwner, D2UnitStrc * pIte
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001b6b17
 void __fastcall ITEMMODE_UnequipItemStats(::SGAMEDATA * pGame, D2UnitStrc * pItem, D2UnitStrc * pUnit, int32_t nEquipState, int32_t bUpdateResourceStats) {
-    if (!pUnit || !pItem || pItem->eUnitType != UNIT_ITEM) {
+    if (!pUnit || !pItem || UnitGetType(pItem) != UNIT_ITEM) {
       return;
     }
-    if (pUnit->eUnitType == UNIT_PLAYER && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody)) {
+    if (UnitGetType(pUnit) == UNIT_PLAYER && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody)) {
       return;
     }
 
@@ -933,7 +934,7 @@ static void __stdcall PickingGold(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
     }
 
     D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    if (pOwner && pOwner->eUnitType == UNIT_PLAYER) {
+    if (pOwner && UnitGetType(pOwner) == UNIT_PLAYER) {
       UNIT::Party::ChangeGoldForPlayer(pUnit2, UNITSTAT_gold, nPicked);
     } else if (UNIT::SUnit::GetPartyId(pUnit2) != 0xffff) {
       nOverflow = UNIT::Party::PARTY_SplitGoldToPartyMembers(pGame, pUnit2, nPileGold);
@@ -941,7 +942,7 @@ static void __stdcall PickingGold(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
       const int32_t nNewGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_gold, 0) + nPicked;
       if (nNewGold < 0) {
         D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_gold, 0, 0);
-      } else if (pUnit2->eUnitType == UNIT_PLAYER && nNewGold > D2Common::Units::GetInventoryGoldLimit(pUnit2)) {
+      } else if (UnitGetType(pUnit2) == UNIT_PLAYER && nNewGold > D2Common::Units::GetInventoryGoldLimit(pUnit2)) {
         D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_gold, 0, 0);
       } else {
         D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit2, UNITSTAT_gold, nPicked, 0);
@@ -964,7 +965,7 @@ static void __stdcall PickingGold(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
 
 // 1.14d mac: 001b75f8
 static void __stdcall ITEMMODE_GetItemPageForUnit(int32_t nUpdateType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit2), !pUnit2 ? UNIT_COUNT : pUnit2->eUnitType, !pUnit2 ? -1 : pUnit2->nUnitGUID);
+    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit2), !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2), !pUnit2 ? -1 : pUnit2->nUnitGUID);
     D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pUnit2, INVPAGE_None);
     if (pUnit2) {
       pUnit2->eUnitFlags |= UNITFLAG_SENDREFRESHMSG;
@@ -989,7 +990,7 @@ D2_INLINE uint32_t __fastcall ITEMMODE_CheckQuestItemCodePair(D2ItemsTxt * pItem
 // 1.14d mac: 001b70a4
 static BOOL __stdcall ITEMMODE_CheckDuplicateQuestItem(D2UnitStrc * pUnit, D2ItemsTxt * pOtherItemsTxt, D2UnitStrc * pUnit2) {
     int32_t nUniqueId = -1;
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && D2Common::ITEMS::Items::GetItemQuality(pUnit) == QUALITY_UNIQUE && D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit) >= 0) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && D2Common::ITEMS::Items::GetItemQuality(pUnit) == QUALITY_UNIQUE && D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit) >= 0) {
       const int32_t nFileIndex = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
       D2UniqueItemsTxt* pUniqueTxt = nFileIndex >= 0 && nFileIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems[nFileIndex] : nullptr;
       if (pUniqueTxt && pUniqueTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
@@ -1004,7 +1005,7 @@ static BOOL __stdcall ITEMMODE_CheckDuplicateQuestItem(D2UnitStrc * pUnit, D2Ite
         break;
       }
 
-      if (!pInvItem || pInvItem->eUnitType != UNIT_ITEM) {
+      if (!pInvItem || UnitGetType(pInvItem) != UNIT_ITEM) {
         pUnit2 = pNext;
         continue;
       }
@@ -1073,7 +1074,7 @@ BOOL __fastcall SERVER_CheckIfPickable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       return 0;
     }
 
-    if (pItem && pItem->eUnitType == UNIT_ITEM && D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_UNIQUE && D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pItem) >= 0) {
+    if (pItem && UnitGetType(pItem) == UNIT_ITEM && D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_UNIQUE && D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pItem) >= 0) {
       D2UniqueItemsTxt* pUniqueTxt = D2Common::DATATBLS::ItemTbls::INV_GetUniqueItemsTxtLine(D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pItem));
       if (pUniqueTxt && pUniqueTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2] && ITEMMODE_CheckDuplicateQuestItem(pItem, pItemsTxt, pFirstItem)) {
         return 0;
@@ -1188,7 +1189,7 @@ void __fastcall SERVER_PickToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
 
       SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x56e);
       pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
-      if (!(pItem && pItem->eUnitType == UNIT_ITEM)) {
+      if (!(pItem && UnitGetType(pItem) == UNIT_ITEM)) {
         return;
       }
       if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Ground) {
@@ -1203,7 +1204,7 @@ void __fastcall SERVER_PickToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
       }
 
       nUnitGUID = pItem->nUnitGUID;
-      eUnitType = pItem->eUnitType;
+      eUnitType = UnitGetType(pItem);
       D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pItem), eUnitType, nUnitGUID);
       eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem);
       if (eItemType == ITEMTYPE_Gold) {
@@ -1384,7 +1385,7 @@ BOOL __stdcall ITEMMODE_CheckAutoStack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
           ITEMMODE_UpdateBookSkillQuantity(nSrcQty, pUnit, pDstBook);
           pRoom = D2Common::Units::UNITS_GetRoom(pUnit2);
           if (pRoom) {
-            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, !pUnit2 ? UNIT_COUNT : pUnit2->eUnitType, !pUnit2 ? -1 : pUnit2->nUnitGUID);
+            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2), !pUnit2 ? -1 : pUnit2->nUnitGUID);
             D2Common::Units::RemoveCollision_Vector(pUnit2);
             D2Common::Unit::RemoveUnitFromRoom(pUnit2);
           }
@@ -1749,13 +1750,13 @@ int32_t __fastcall ITEMMODE_CheckItemRequirements(D2UnitStrc * pUnit, D2UnitStrc
 // 1.14d mac: 001b9abb
 D2ClientStrc * __fastcall Unreferenced_0055db80(D2UnitStrc * pUnit) {
     D2ClientStrc* pDVar1;
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       pDVar1 = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xa44);
       return pDVar1;
     }
 
     D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
-    if (pOwner && pOwner->eUnitType == UNIT_PLAYER) {
+    if (pOwner && UnitGetType(pOwner) == UNIT_PLAYER) {
       pDVar1 = UNIT::SUnit::SUNIT_GetClient(pOwner, ".\\ITEMS\\ItemMode.cpp", 0xa49);
       return pDVar1;
     }
@@ -1875,11 +1876,11 @@ void __fastcall ITEMS_RecalcEquippedItemStates(::SGAMEDATA * pGame, D2UnitStrc *
     D2Common::Units::RefreshInventory(pUnit, 1);
     if (bSendPacket) {
       D2ClientStrc* pClient;
-      if (pUnit->eUnitType == UNIT_PLAYER) {
+      if (UnitGetType(pUnit) == UNIT_PLAYER) {
         pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xa44);
       } else {
         D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
-        if (!pOwner || pOwner->eUnitType != UNIT_PLAYER) {
+        if (!pOwner || UnitGetType(pOwner) != UNIT_PLAYER) {
           return;
         }
 
@@ -2004,7 +2005,7 @@ static void __stdcall ITEMMODE_DecrementBookSkillQuantity(eD2Skills eSkill, D2Un
       }
 
       D2Common::Skills::SKILL_SetQuantity(pSkill, nRemainingQty);
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xfc2), !pUnit ? 6 : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID, eSkill, (uint8_t)nRemainingQty);
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xfc2), !pUnit ? 6 : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID, eSkill, (uint8_t)nRemainingQty);
       return;
     }
 
@@ -2034,7 +2035,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
       return 0;
     }
 
-    if (pItem->eUnitType != UNIT_ITEM || D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory)) {
+    if (UnitGetType(pItem) != UNIT_ITEM || D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory)) {
       return 0;
     }
 
@@ -2058,7 +2059,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
           D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pItem, UNITSTAT_quantity, -1, 0);
           GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10b2), pItem, 1, UNITSTAT_quantity, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_quantity, 0), 0);
           int nItemGUID = pItem->nUnitGUID;
-          eD2UnitType eItemUnitType = pItem->eUnitType;
+          eD2UnitType eItemUnitType = UnitGetType(pItem);
           GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10b3), 0x7c, eItemUnitType, nItemGUID);
           ITEMMODE_DecrementBookSkillQuantity(eCastSkill, pUnit);
           return 1;
@@ -2079,7 +2080,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
 
             D2Common::Skills::SKILL_SetQuantity(pSkill, nQuantity);
             int32_t nOwnerGUID = pUnit->nUnitGUID;
-            eD2UnitType eOwnerUnitType = pUnit->eUnitType;
+            eD2UnitType eOwnerUnitType = UnitGetType(pUnit);
             GAME::SCmd::NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10c6), eOwnerUnitType, nOwnerGUID, eCastSkill, nQuantity);
           }
         }
@@ -2265,13 +2266,13 @@ BOOL __fastcall StackItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nItemGU
           *pbBadParams = 1;
           return 0;
         }
-        if (pSrcItem->eUnitType == UNIT_ITEM) {
+        if (UnitGetType(pSrcItem) == UNIT_ITEM) {
           pDstItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nScrollGUID);
           if (!pDstItem) {
             *pbBadParams = 1;
             return 0;
           }
-          if (pDstItem->eUnitType == UNIT_ITEM) {
+          if (UnitGetType(pDstItem) == UNIT_ITEM) {
             eInvPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pDstItem);
             if (eInvPage == INVPAGE_TRADEGRID2) {
               *pbBadParams = 1;
@@ -2308,7 +2309,7 @@ static void __stdcall ITEMMODE_InitItemCreateContext(int nItemClassId, ::SGAMEDA
     pItemGenContext->wItemFormat = pGame->wItemFormat;
     pItemGenContext->nItemClassid = nItemClassId;
     pItemGenContext->dwMode = 4;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nModSeed = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -2318,7 +2319,7 @@ static void __stdcall ITEMMODE_InitItemCreateContext(int nItemClassId, ::SGAMEDA
     }
 
     pItemGenContext->nPosX = nModSeed;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -2370,7 +2371,7 @@ BOOL __fastcall ITEM_TryPlaceInBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
         *pbResultSaved = 1;
         return 0;
       }
-      if (pBeltItem->eUnitType != UNIT_ITEM) {
+      if (UnitGetType(pBeltItem) != UNIT_ITEM) {
         return 0;
       }
       if (pBeltItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
@@ -2446,7 +2447,7 @@ BOOL __fastcall SERVER_BeltSwapItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
       *pbBadParams = 0;
       SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1290);
       pNewItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
-      if (!(pNewItem && pNewItem->eUnitType == UNIT_ITEM && pNewItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Cursor)) {
+      if (!(pNewItem && UnitGetType(pNewItem) == UNIT_ITEM && pNewItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Cursor)) {
         return 0;
       }
 
@@ -2456,7 +2457,7 @@ BOOL __fastcall SERVER_BeltSwapItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
       }
 
       pExistingBeltItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nBeltSlot);
-      if (!(pExistingBeltItem && pExistingBeltItem->eUnitType == UNIT_ITEM)) {
+      if (!(pExistingBeltItem && UnitGetType(pExistingBeltItem) == UNIT_ITEM)) {
         return 0;
       }
       const eD2ItemAnimMode eBeltMode = pExistingBeltItem->eAnimMode.eItemMode;
@@ -2535,7 +2536,7 @@ void __fastcall ITEMMODE_RemoveInventoryItem(::SGAMEDATA * pGame, D2UnitStrc * p
         exit(-1);
       }
 
-      eUnitType = pItem->eUnitType;
+      eUnitType = UnitGetType(pItem);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosX = pItem->pPath.pStaticPath->nPosX;
       } else if (pItem->pPath.pDynamicPath) {
@@ -2639,7 +2640,7 @@ BOOL __fastcall ITEM_InsertScrollIntoBook(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return 0;
     }
 
-    if (pScroll->eUnitType != UNIT_ITEM) {
+    if (UnitGetType(pScroll) != UNIT_ITEM) {
       return 0;
     }
 
@@ -2654,7 +2655,7 @@ BOOL __fastcall ITEM_InsertScrollIntoBook(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return 0;
     }
 
-    if (pBook->eUnitType != UNIT_ITEM) {
+    if (UnitGetType(pBook) != UNIT_ITEM) {
       return 0;
     }
 
@@ -2677,7 +2678,7 @@ BOOL __fastcall ITEM_InsertScrollIntoBook(::SGAMEDATA * pGame, D2UnitStrc * pUni
       if (!ITEMMODE_RemoveItemIfOnCursor(pGame, pUnit, pScroll)) {
         D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pScroll);
         if (pRoom) {
-          D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, pScroll->eUnitType, pScroll->nUnitGUID);
+          D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UnitGetType(pScroll), pScroll->nUnitGUID);
           D2Common::Units::RemoveCollision_Vector(pScroll);
           D2Common::Unit::RemoveUnitFromRoom(pScroll);
         }
@@ -2900,7 +2901,7 @@ void __fastcall ITEMMODE_RecalcAllEquippedStats(::SGAMEDATA * pGameStrc, D2UnitS
       pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pCurItem);
       nStatOwnerFlags = 0;
       D2UnitStrc* pNextItem2;
-      if (pCarriedItem && pCarriedItem->eUnitType == UNIT_ITEM) {
+      if (pCarriedItem && UnitGetType(pCarriedItem) == UNIT_ITEM) {
         pNextItem2 = D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pCarriedItem, &nStatOwnerFlags);
         if (pNextItem2) {
           D2Common::Stats::StatsEx::STATLIST_RemoveFromOwnerAndRecalc(pUnit, pCarriedItem);
@@ -2916,7 +2917,7 @@ void __fastcall ITEMMODE_RecalcAllEquippedStats(::SGAMEDATA * pGameStrc, D2UnitS
 
 // 1.14d mac: 001b92f5
 BOOL __fastcall ITEMMODE_HasSocketedItems(D2UnitStrc * pUnit, char * szFile, int32_t nLine) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       int32_t nSocketedCount;
       nSocketedCount = D2Common::ITEMS::Items::ITEM_GetItemsTxt_bHasInv(pUnit);
       if (nSocketedCount && pUnit->pInventory) {
@@ -3098,7 +3099,7 @@ void __fastcall ITEMMODE_ResetBookScrollSkillQuantity(D2UnitStrc * pUnit, D2Unit
 
     D2Common::Skills::SKILL_SetQuantity(pSkill, 0);
     nOwnerGUID = !pUnit ? -1 : pUnit->nUnitGUID; // steer-ok: the original tests pUnit once for the GUID and the type, before the GetClient call
-    byUnitType = !pUnit ? 6 : pUnit->eUnitType;
+    byUnitType = !pUnit ? 6 : UnitGetType(pUnit);
 
     GAME::SCmd::NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1962), (uint8_t)byUnitType, nOwnerGUID, eSkill, '\0');
 }
@@ -3302,12 +3303,12 @@ void __fastcall ITEMMODE_ApplyItemStats(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bef3f
 BOOL __fastcall ITEMMODE_RechargeItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem) {
-    if (!pGame || !pItem || pItem->eUnitType != UNIT_ITEM) {
+    if (!pGame || !pItem || UnitGetType(pItem) != UNIT_ITEM) {
       return 0;
     }
 
     D2ClientStrc* pClient = 0;
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1a99);
     }
 
@@ -3406,7 +3407,7 @@ static BOOL __stdcall ITEMMODE_PlaceItemInInventoryPage(::SGAMEDATA * pGame, int
           if (bRemoveFromRoom) {
             pRoom = D2Common::Units::UNITS_GetRoom(pUnit2);
             if (pRoom) {
-              D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, !pUnit2 ? UNIT_COUNT : pUnit2->eUnitType, !pUnit2 ? -1 : pUnit2->nUnitGUID);
+              D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2), !pUnit2 ? -1 : pUnit2->nUnitGUID);
               D2Common::Units::RemoveCollision_Vector(pUnit2);
               D2Common::Unit::RemoveUnitFromRoom(pUnit2);
             }
@@ -3459,7 +3460,7 @@ static D2_FORCEINLINE int ITEMMODE_ItemToInventoryInline(char* szSourceFile, int
 
     SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x87b);
     D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
-    if (!pItem || pItem->eUnitType != UNIT_ITEM || pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
+    if (!pItem || UnitGetType(pItem) != UNIT_ITEM || pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
       return 0;
     }
 
@@ -3474,7 +3475,7 @@ static D2_FORCEINLINE int ITEMMODE_ItemToInventoryInline(char* szSourceFile, int
     BOOL bAddToTrade = FALSE;
     BOOL bClearCursor = TRUE;
     int32_t nInvRecord = D2Common::Units::UNITS_GetInventoryRecordId(pUnit, eSrcPage, pGame->bExpansion);
-    if (pUnit->eUnitType == UNIT_PLAYER) {
+    if (UnitGetType(pUnit) == UNIT_PLAYER) {
       switch (eSrcPage) {
         case INVPAGE_TRADEGRID1:
           bClearCursor = FALSE;
@@ -3594,10 +3595,10 @@ BOOL __fastcall SERVER_TakeItemToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       *pdwResult = 1;
       return 0;
     }
-    if (pItem->eUnitType != UNIT_ITEM) {
+    if (UnitGetType(pItem) != UNIT_ITEM) {
       return 0;
     }
-    if (pUnit->eUnitType == UNIT_PLAYER) {
+    if (UnitGetType(pUnit) == UNIT_PLAYER) {
       bTradeBusy = PLAYER::Player::GetPlayerTradeTickOrBusy(pUnit);
       if (!bTradeBusy) {
         eSrcPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem);
@@ -3636,7 +3637,7 @@ BOOL __fastcall SERVER_TakeItemToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       nPageResult = D2Common::Units::UNITS_GetInventoryRecordId(pUnit, eSrcPage, pGame->bExpansion);
       bIsMercPage = false;
       bCopyInv = true;
-      if (pUnit->eUnitType == UNIT_PLAYER) {
+      if (UnitGetType(pUnit) == UNIT_PLAYER) {
         switch (eSrcPage) {
           case INVPAGE_TRADEGRID1:
             bCopyInv = false;
@@ -3717,7 +3718,7 @@ BOOL __fastcall SERVER_EquipItemToBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return 0;
     }
 
-    if (pItem->eUnitType != UNIT_ITEM) {
+    if (UnitGetType(pItem) != UNIT_ITEM) {
       return 0;
     }
 
@@ -3976,7 +3977,7 @@ BOOL __fastcall SERVER_Swap2HandItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DW
       return 0;
     }
 
-    if (pItem->eUnitType != UNIT_ITEM) {
+    if (UnitGetType(pItem) != UNIT_ITEM) {
       return 0;
     }
     if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
@@ -4088,7 +4089,7 @@ BOOL __fastcall ITEMMODE_EquipItemToBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pU
 
     *pOutToken = 0;
     D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
-    if (!pItem || pItem->eUnitType != UNIT_ITEM || pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
+    if (!pItem || UnitGetType(pItem) != UNIT_ITEM || pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
       return 0;
     }
 
@@ -4419,12 +4420,12 @@ int __fastcall ITEMMODE_ExchangeInventoryItem(::SGAMEDATA * pGame, D2UnitStrc * 
     *pbBadParams = 0;
     SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xec6);
     D2UnitStrc* pSrcItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nCursorItemGUID);
-    if (!pSrcItem || pSrcItem->eUnitType != UNIT_ITEM || pSrcItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
+    if (!pSrcItem || UnitGetType(pSrcItem) != UNIT_ITEM || pSrcItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
       return 0;
     }
 
     D2UnitStrc* pDestItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGridItemGUID);
-    if (!pDestItem || pDestItem->eUnitType != UNIT_ITEM) {
+    if (!pDestItem || UnitGetType(pDestItem) != UNIT_ITEM) {
       return 0;
     }
 
@@ -4567,7 +4568,7 @@ BOOL __fastcall ITEMMODE_UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       *bResult = 0;
       return 0;
     }
-    if (D2Common::Units::GetTypeInline(pTargetItem) != UNIT_ITEM || pScrollItem->eUnitType != UNIT_ITEM) {
+    if (D2Common::Units::GetTypeInline(pTargetItem) != UNIT_ITEM || UnitGetType(pScrollItem) != UNIT_ITEM) {
       return 0;
     }
     if (D2Common::Units::GetTypeInline(pTargetItem) != D2Common::Units::GetTypeInline(pScrollItem)) {
@@ -4687,7 +4688,7 @@ BOOL __fastcall SERVER_BeltTakeItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
         *pdwResult = 1;
         return 0;
       }
-      if (pItem->eUnitType == UNIT_ITEM) {
+      if (UnitGetType(pItem) == UNIT_ITEM) {
         if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Belt) {
           *pdwResult = 1;
           return 0;
@@ -4748,7 +4749,7 @@ BOOL __fastcall SERVER_UseItemAtCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     }
 
     D2UnitStrc* pTarget = pUnit;
-    if (bUseMerc && pUnit->eUnitType == UNIT_PLAYER && pGame->bExpansion) {
+    if (bUseMerc && UnitGetType(pUnit) == UNIT_PLAYER && pGame->bExpansion) {
       if (!D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_HealingPotion) && !D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_ThawingPotion) && !D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_AntidotePotion)) {
         return 0;
       }
@@ -4779,7 +4780,7 @@ BOOL __fastcall SERVER_UseItemAtCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 
         D2Common::Skills::SKILL_SetQuantity(pSkill, nQuantity);
         const int32_t nOwnerGUID = pUnit->nUnitGUID;
-        const eD2UnitType eOwnerUnitType = pUnit->eUnitType;
+        const eD2UnitType eOwnerUnitType = UnitGetType(pUnit);
         GAME::SCmd::NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x136d), eOwnerUnitType, nOwnerGUID, eSkill, nQuantity);
       }
     }
@@ -4840,7 +4841,7 @@ BOOL __fastcall PutItemInItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIt
       return 0;
     }
 
-    if (pSocketable->eUnitType != UNIT_ITEM) {
+    if (UnitGetType(pSocketable) != UNIT_ITEM) {
       return 0;
     }
 
@@ -4855,7 +4856,7 @@ BOOL __fastcall PutItemInItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIt
       return 0;
     }
 
-    if (pContainer->eUnitType != UNIT_ITEM) {
+    if (UnitGetType(pContainer) != UNIT_ITEM) {
       return 0;
     }
 
@@ -4867,7 +4868,7 @@ BOOL __fastcall PutItemInItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIt
       return 0;
     }
 
-    if (pSocketable->eUnitType != UNIT_ITEM || pContainer->eUnitType != UNIT_ITEM || !D2Common::ITEMS::Items::ITEM_IsSocketable(pSocketable)
+    if (UnitGetType(pSocketable) != UNIT_ITEM || UnitGetType(pContainer) != UNIT_ITEM || !D2Common::ITEMS::Items::ITEM_IsSocketable(pSocketable)
       || !D2Common::ITEMS::Items::CheckItemFlag(pSocketable, ITEMFLAG_IDENTIFIED, 0x13ea, ".\\ITEMS\\ItemMode.cpp")
       || !D2Common::ITEMS::Items::CheckItemFlag(pContainer, ITEMFLAG_SOCKETED, 0x13eb, ".\\ITEMS\\ItemMode.cpp") || !D2Common::ITEMS::Items::ITEM_GetItemsTxt_bHasInv(pContainer)) {
       return 0;
@@ -4966,7 +4967,7 @@ BOOL __fastcall ITEMMODE_PlaceItemInCube(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       return 0;
     }
 
-    if (pCursorItem->eUnitType != UNIT_ITEM) {
+    if (UnitGetType(pCursorItem) != UNIT_ITEM) {
       return 0;
     }
 
@@ -5014,7 +5015,7 @@ BOOL __fastcall ITEMMODE_EquipStoredItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     if (!pItem) {
       return 0;
     }
-    if (pItem->eUnitType != UNIT_ITEM) {
+    if (UnitGetType(pItem) != UNIT_ITEM) {
       return 0;
     }
     if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Container) {
@@ -5333,7 +5334,7 @@ int32_t __fastcall ITEMMODE_EquipCorpseItems(::SGAMEDATA * pGame, D2UnitStrc * p
               Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24e);
               exit(-1);
             }
-            if (pUnit->eUnitType == UNIT_PLAYER) {
+            if (UnitGetType(pUnit) == UNIT_PLAYER) {
               ITEMMODE_UpdateItemSkill(1, pItem, pUnit);
             }
 
@@ -5386,7 +5387,7 @@ BOOL __fastcall ITEMMODE_ProcessCorpsePickup(::SGAMEDATA * pGame, D2UnitStrc * p
         D2UnitStrc* pNewItem = Items::Drop::ITEM_CloneFromSerializedData(pGame, pClonedItem, nullptr, 1);
         D2Common::Units::ChangeAnimMode(pNewItem, 4);
         int nCoord;
-        eD2UnitType eUnitType = pClonedItem->eUnitType;
+        eD2UnitType eUnitType = UnitGetType(pClonedItem);
         if (eUnitType != UNIT_OBJECT && ((int)eUnitType <= 3 || (int)eUnitType > 5)) {
           nCoord = pClonedItem->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetXPos(pClonedItem->pPath.pDynamicPath) : 0;
         } else {
@@ -5394,7 +5395,7 @@ BOOL __fastcall ITEMMODE_ProcessCorpsePickup(::SGAMEDATA * pGame, D2UnitStrc * p
         }
 
         D2Common::Units::SetXForStaticUnit(pNewItem, nCoord);
-        eUnitType = pClonedItem->eUnitType;
+        eUnitType = UnitGetType(pClonedItem);
         if (eUnitType != UNIT_OBJECT && ((int)eUnitType <= 3 || (int)eUnitType > 5)) {
           nCoord = pClonedItem->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetYPos(pClonedItem->pPath.pDynamicPath) : 0;
         } else {
@@ -5491,7 +5492,7 @@ BOOL __fastcall SERVER_PickToInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       return 0;
     }
 
-    if (pItem->eUnitType == UNIT_ITEM) {
+    if (UnitGetType(pItem) == UNIT_ITEM) {
       if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Ground) {
         *pbResult = 1;
         return 0;
@@ -5661,7 +5662,7 @@ void __fastcall SERVER_DropItemFromPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
       SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x837);
       pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
-      if (!(pItem && pItem->eUnitType == UNIT_ITEM && pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Cursor)) {
+      if (!(pItem && UnitGetType(pItem) == UNIT_ITEM && pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Cursor)) {
         return;
       }
 
@@ -5713,7 +5714,7 @@ BOOL __fastcall ITEMMODE_EquipItemToSwapBodyLoc(::SGAMEDATA * pGame, D2UnitStrc 
       return 0;
     }
 
-    if (pItem->eUnitType != UNIT_ITEM) {
+    if (UnitGetType(pItem) != UNIT_ITEM) {
       return 0;
     }
 
@@ -5830,7 +5831,7 @@ BOOL __fastcall Transmorgify(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x161b);
       exit(-1);
     }
-    if (pItem->eUnitType != UNIT_ITEM) {
+    if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x161c);
       exit(-1);
     }

@@ -160,6 +160,7 @@
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 using ::D2Common::Units::GetGUIDInline;
 
@@ -703,7 +704,7 @@ void __fastcall UpgradeLifeAndHitClass(D2UnitStrc * pUnit, D2ClientStrc * pClien
     uint32_t wPosX;
     uint8_t dwLastHitClass = pUnit->dwLastHitClass;
     uint8_t nPlayerLife = D2Common::Units::GetCurrentLifePercentage(pUnit);
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       wPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -712,7 +713,7 @@ void __fastcall UpgradeLifeAndHitClass(D2UnitStrc * pUnit, D2ClientStrc * pClien
       wPosY = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       wPosX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -732,7 +733,7 @@ using ::D2Common::Units::GetTypeInline;
 void __fastcall SendReassignPlayer(D2UnitStrc * pUnitStrc, D2ClientStrc * pClient, uint8_t bWarpFade) {
     uint32_t wPosY;
     uint32_t wPosX;
-    eD2UnitType eUnitType = pUnitStrc->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnitStrc);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       wPosY = pUnitStrc->pPath.pStaticPath->nPosY;
     } else if (pUnitStrc->pPath.pDynamicPath) {
@@ -741,7 +742,7 @@ void __fastcall SendReassignPlayer(D2UnitStrc * pUnitStrc, D2ClientStrc * pClien
       wPosY = 0;
     }
 
-    eUnitType = pUnitStrc->eUnitType;
+    eUnitType = UnitGetType(pUnitStrc);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       wPosX = pUnitStrc->pPath.pStaticPath->nPosX;
     } else if (pUnitStrc->pPath.pDynamicPath) {
@@ -788,7 +789,7 @@ void __fastcall SendPlayerMoveOrObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
       if (pTarget && GAME::Clients::IsUnitNearClient(pTarget, pClient)) {
         int nTargetGUID = pTarget->nUnitGUID;
-        eD2UnitType eTargetType = pTarget->eUnitType;
+        eD2UnitType eTargetType = UnitGetType(pTarget);
         int nUnitGUID = GetGUIDInline(pUnit);
         GAME::SCmd::NET_D2GS_SERVER_Send_0x10_UNITCHANGE_IDPOS(pClient, '\x10', '\0', nUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nObjModeByte, (uint8_t)eTargetType, nTargetGUID, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
       } else {
@@ -1249,7 +1250,7 @@ int32_t __stdcall PLAYERMSG_GetMessagePriority(uint32_t nParam) {
 static eD2ServerIncomingStatus __stdcall CheckIfCoordsAreInRange(D2UnitStrc * pUnit, int32_t nRange, uint16_t nX, uint16_t nY) {
     int nUnitX;
     int nUnitY;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1258,7 +1259,7 @@ static eD2ServerIncomingStatus __stdcall CheckIfCoordsAreInRange(D2UnitStrc * pU
       nUnitX = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1311,7 +1312,7 @@ static eD2ServerIncomingStatus __stdcall CloseEnoughToInteract(::SGAMEDATA * pGa
       return SERVERSTATUS_BAD_DATA;
     }
 
-    eD2UnitType eTargetType = pTargetUnit->eUnitType;
+    eD2UnitType eTargetType = UnitGetType(pTargetUnit);
     if (eTargetType == UNIT_OBJECT || (int)eTargetType > 3 && (int)eTargetType <= 5) {
       wTargetX = pTargetUnit->pPath.pStaticPath->nPosX;
     } else if (pTargetUnit->pPath.pDynamicPath) {
@@ -1320,7 +1321,7 @@ static eD2ServerIncomingStatus __stdcall CloseEnoughToInteract(::SGAMEDATA * pGa
       wTargetX = 0;
     }
 
-    eTargetType = pTargetUnit->eUnitType;
+    eTargetType = UnitGetType(pTargetUnit);
     if (eTargetType == UNIT_OBJECT || (int)eTargetType > 3 && (int)eTargetType <= 5) {
       iVar1 = pTargetUnit->pPath.pStaticPath->nPosY;
     } else if (pTargetUnit->pPath.pDynamicPath) {
@@ -1526,7 +1527,7 @@ static int32_t __stdcall MONSTER_FindNearbyAllyUnit(::SGAMEDATA * pGame, int32_t
     if (!pAllyUnit) {
       return 1;
     }
-    if (!(pAllyUnit->eUnitType == UNIT_MONSTER && pAllyUnit->pUnitData.pUnitDataMonster ? pAllyUnit->pUnitData.pUnitDataMonster->pMonsterAi : 0)) {
+    if (!(UnitGetType(pAllyUnit) == UNIT_MONSTER && pAllyUnit->pUnitData.pUnitDataMonster ? pAllyUnit->pUnitData.pUnitDataMonster->pMonsterAi : 0)) {
       return 3;
     }
 
@@ -1642,7 +1643,7 @@ static int32_t __stdcall PlayerCanInteractWithWaypoint(::SGAMEDATA * pGame, uint
       return 2;
     }
 
-    eD2UnitType eWpUnitType = pWaypointObj->eUnitType;
+    eD2UnitType eWpUnitType = UnitGetType(pWaypointObj);
     if (eWpUnitType == UNIT_OBJECT || (int)eWpUnitType > 3 && (int)eWpUnitType <= 5) {
       nWpX = pWaypointObj->pPath.pStaticPath->nPosX;
     } else if (pWaypointObj->pPath.pDynamicPath) {
@@ -1651,7 +1652,7 @@ static int32_t __stdcall PlayerCanInteractWithWaypoint(::SGAMEDATA * pGame, uint
       nWpX = 0;
     }
 
-    eWpUnitType = pWaypointObj->eUnitType;
+    eWpUnitType = UnitGetType(pWaypointObj);
     if (eWpUnitType == UNIT_OBJECT || (int)eWpUnitType > 3 && (int)eWpUnitType <= 5) {
       nWpY = pWaypointObj->pPath.pStaticPath->nPosY;
     } else if (pWaypointObj->pPath.pDynamicPath) {
@@ -1964,7 +1965,7 @@ static int __stdcall PLAYER_ProcessSkillOnEntity(::SGAMEDATA * pGame, D2UnitStrc
       if (bDualWieldOrMeleeCheck) {
         pOwnerUnit = UNIT::SUnit::GetOwnerUnit(pGame, pTargetUnit);
         if (pOwnerUnit) {
-          eUnitType = pOwnerUnit->eUnitType;
+          eUnitType = UnitGetType(pOwnerUnit);
           pTargetUnit = pOwnerUnit;
           nTargetGUID = pOwnerUnit->nUnitGUID;
         }
@@ -2485,7 +2486,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x15_ChatMessage(::SGAMEDATA * pGame, D2
     g_bWhisperSquelched = 0;
     replyPacket.pPacketData = &sPacket;
     replyPacket.pChatMessage = &sChatMsg;
-    replyPacket.nSenderGUID = !pUnit || pUnit->eUnitType != UNIT_PLAYER ? -1 : pUnit->nUnitGUID;
+    replyPacket.nSenderGUID = !pUnit || UnitGetType(pUnit) != UNIT_PLAYER ? -1 : pUnit->nUnitGUID;
     GAME::Server::ForEachClient(pGame, pfnChatCallback, &replyPacket);
     if (sPacket.nMessageType == '\x02') {
       if (g_bWhisperSquelched) {
@@ -2671,7 +2672,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x18_ItemToInventory(::SGAMEDATA * pGame
     if (eVar1 != SERVERSTATUS_OK) {
       return (eD2ServerIncomingStatus)eVar1;
     }
-    if (!pUnit || pUnit->eUnitType != UNIT_PLAYER) {
+    if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER) {
       if (bufferId < 5) {
         place_item:
         pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
@@ -3213,7 +3214,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x26_UseItemAtPlayerCoords(::SGAMEDATA *
 
     DWORD nItemGid = pPacket->dwItemGUID;
     int32_t nUseMercArg = pPacket->nArg; // steer-ok: generated form, kept as emitted
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nSize = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -3222,7 +3223,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x26_UseItemAtPlayerCoords(::SGAMEDATA *
       nSize = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -3276,7 +3277,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x28_SocketItem(::SGAMEDATA * pGame, D2U
     }
 
     BOOL bHasInteract = UNIT::SUnit::GetInteractInfo(pUnit, &eInteractUnitType, (uint32_t*)&nPacket);
-    if (!bHasInteract || (pInteractUnit = UNIT::SUnit::FindUnitFromTable(pGame, eInteractUnitType, nPacket) , !pInteractUnit || pInteractUnit->eUnitType != UNIT_PLAYER)) {
+    if (!bHasInteract || (pInteractUnit = UNIT::SUnit::FindUnitFromTable(pGame, eInteractUnitType, nPacket) , !pInteractUnit || UnitGetType(pInteractUnit) != UNIT_PLAYER)) {
       nSize = 0;
       bHasInteract = ITEMS::ItemMode::PutItemInItem(pGame, pUnit, dwItemGUID, nItemGid, (int32_t*)&nSize, 1, 1, 1, 1);
       if (!bHasInteract && nSize) {
@@ -3407,7 +3408,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x2F_NpcInteract(::SGAMEDATA * pGame, D2
     if (!pNpc) {
       return SERVERSTATUS_BAD_TARGET;
     }
-    if (!(pNpc->eUnitType == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster ? pNpc->pUnitData.pUnitDataMonster->pMonsterAi : 0)) {
+    if (!(UnitGetType(pNpc) == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster ? pNpc->pUnitData.pUnitDataMonster->pMonsterAi : 0)) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
@@ -3418,7 +3419,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x2F_NpcInteract(::SGAMEDATA * pGame, D2
       nNpcPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pNpc);
       nRangeResult = CheckIfCoordsAreInRange(pUnit, 10, (uint16_t)nNpcPosX, (uint16_t)nNpcPosY);
       if (nRangeResult == SERVERSTATUS_OK) {
-        if (pNpc->eUnitType == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster) {
+        if (UnitGetType(pNpc) == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster) {
           pNpcAi = pNpc->pUnitData.pUnitDataMonster->pMonsterAi;
         } else {
           pNpcAi = 0;
@@ -3444,7 +3445,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x30_NpcCancelDialog(::SGAMEDATA * pGame
     if (!pNpc) {
       return SERVERSTATUS_BAD_TARGET;
     }
-    if (!(pNpc->eUnitType == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster ? pNpc->pUnitData.pUnitDataMonster->pMonsterAi : 0)) {
+    if (!(UnitGetType(pNpc) == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster ? pNpc->pUnitData.pUnitDataMonster->pMonsterAi : 0)) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
@@ -3453,7 +3454,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x30_NpcCancelDialog(::SGAMEDATA * pGame
       return (eD2ServerIncomingStatus)nActCheckResult;
     }
 
-    Monster::MonsterAI::FreeAndResetAiSub(pGame, pUnit, pNpc, (pNpc->eUnitType == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster ? pNpc->pUnitData.pUnitDataMonster->pMonsterAi : nullptr));
+    Monster::MonsterAI::FreeAndResetAiSub(pGame, pUnit, pNpc, (UnitGetType(pNpc) == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster ? pNpc->pUnitData.pUnitDataMonster->pMonsterAi : nullptr));
     return SERVERSTATUS_OK;
 }
 
@@ -3742,7 +3743,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x3E_QuestItemPickup(::SGAMEDATA * pGame
         return SERVERSTATUS_BAD_DATA;
       }
 
-      eUnitType = pQuestItem->eUnitType;
+      eUnitType = UnitGetType(pQuestItem);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosX = pQuestItem->pPath.pStaticPath->nPosX;
       } else if (pQuestItem->pPath.pDynamicPath) {
@@ -3751,7 +3752,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x3E_QuestItemPickup(::SGAMEDATA * pGame
         nPosX = 0;
       }
 
-      eUnitType = pQuestItem->eUnitType;
+      eUnitType = UnitGetType(pQuestItem);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosY = pQuestItem->pPath.pStaticPath->nPosY;
       } else if (pQuestItem->pPath.pDynamicPath) {
@@ -4194,7 +4195,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x53_StartRunning(::SGAMEDATA * pGame, D
     if (nSize != 1) {
       return SERVERSTATUS_BAD_PARAMS;
     }
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == Walk) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == Walk) {
       int nStamina;
       nStamina = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_stamina, 0);
       if (nStamina) {
@@ -4211,7 +4212,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x54_StopRunning(::SGAMEDATA * pGame, D2
     if (nSize != 1) {
       return SERVERSTATUS_BAD_PARAMS;
     }
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run) {
       D2Common::Units::ChangeAnimMode(pUnit, 2);
     }
 
@@ -4379,7 +4380,7 @@ static BOOL __stdcall RelocateAndApplySyncWarp(::SGAMEDATA * pGame, D2UnitStrc *
 
     int32_t nExpireFrame = pGame->dwGameFrame + nDelayFrames;
     D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_sync_warped, 1);
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? UNIT_COUNT : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID);
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
     D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_sync_warped);
     D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pStatsEx, PLRMODES_StatExpireCallback_ClearState);
     D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatsEx, 1);
@@ -4895,14 +4896,14 @@ eD2ServerIncomingStatus __fastcall NET_D2GS_SERVER_HandleIncomingPacketAfterClie
 void __fastcall PLAYERMSG_BroadcastPlayerSlain(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pVictim) {
     D2Packet0x5aEventStructure packet0x5a;
     char szKillerName[16];
-    if ((pVictim ? pVictim->eUnitType : UNIT_COUNT) != UNIT_PLAYER) {
+    if ((pVictim ? UnitGetType(pVictim) : UNIT_COUNT) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19b4);
       exit(-1);
     }
 
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       D2UnitStrc* pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
-      if (pOwnerUnit && pOwnerUnit->eUnitType == UNIT_PLAYER) {
+      if (pOwnerUnit && UnitGetType(pOwnerUnit) == UNIT_PLAYER) {
         pUnit = pOwnerUnit;
       }
     }
@@ -4921,7 +4922,7 @@ void __fastcall PLAYERMSG_BroadcastPlayerSlain(::SGAMEDATA * pGame, D2UnitStrc *
     packet0x5a.nArg = nArgValue;
     eD2UnitType eUnitType = UNIT_COUNT;
     if (pUnit) {
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
     }
 
     packet0x5a.nArgTypes = eUnitType;
@@ -4935,7 +4936,7 @@ void __fastcall PLAYERMSG_BroadcastPlayerSlain(::SGAMEDATA * pGame, D2UnitStrc *
 
     eUnitType = UNIT_COUNT;
     if (pUnit) {
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
     }
 
     switch (eUnitType) {

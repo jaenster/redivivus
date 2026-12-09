@@ -54,6 +54,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -148,7 +149,7 @@ int __fastcall SKILL_SelectProc_IsSelectableCorpse(D2UnitStrc * pUnit, D2UnitStr
 }
 
 BOOL __fastcall ITEM_IsQuestItem(D2UnitStrc * pItem, D2UnitFindArgStrc * pUnitFindArg) {
-    if (pItem && pItem->eUnitType == UNIT_ITEM) {
+    if (pItem && UnitGetType(pItem) == UNIT_ITEM) {
       uint32_t bIsQuest;
       int nClassId = pItem->nClassId;
       bIsQuest = D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x02(nClassId);
@@ -773,7 +774,7 @@ void __stdcall CMD_StopRun() {
     }
 
     _bAlwaysRun = GAME::Game::GetGlobalAlwaysRun();
-    if (!(!_bAlwaysRun && pUnit->eUnitType == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run)) {
+    if (!(!_bAlwaysRun && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run)) {
       return;
     }
 

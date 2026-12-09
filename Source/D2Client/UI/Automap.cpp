@@ -199,6 +199,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -2547,7 +2548,7 @@ static void AUTOMAP_DrawUnitMarker(D2UnitStrc * pUnit) {
     if (!pUnit) {
       eUnitType = UNIT_COUNT;
     } else {
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
     }
 
     uint8_t nColor = 0;
@@ -2607,7 +2608,7 @@ static void AUTOMAP_DrawUnitMarker(D2UnitStrc * pUnit) {
           }
 
           D2UnitStrc* pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
-          if (!pOwner || pOwner->eUnitType != UNIT_PLAYER) {
+          if (!pOwner || UnitGetType(pOwner) != UNIT_PLAYER) {
             break;
           }
 

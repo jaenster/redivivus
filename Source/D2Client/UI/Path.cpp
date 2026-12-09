@@ -12,6 +12,7 @@
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -119,7 +120,7 @@ void __fastcall DRAW_DrawRoomUnits(D2RoomStrc * pRoom) {
         const int nX = D2Common::Units::GetScreenX(pUnit) - MouseXOffset;
         const int nY = D2Common::Units::GetScreenY(pUnit) - MouseYOffset;
         D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nX, nY, nX + 4, nY + 4, 0xff, DRAW_SOLID);
-        if (pUnit && pUnit->eUnitType == UNIT_WARP) {
+        if (pUnit && UnitGetType(pUnit) == UNIT_WARP) {
           // The walk reads the dword at 0x20 as the next node, but 0x20..0x27 are the flags of
           // components 16..19 (Gfx.cpp sets 0x14 of them); AllocGfxInfo zeroes them, so the walk
           // stops after the first node. It reads 4 bytes, as the 32-bit pointer did.
@@ -191,7 +192,7 @@ void __stdcall DEBUG_DrawWarpUnitBounds() {
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
     for (i = 0; i < nRoomCount; i++) {
       for (pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-        if (pUnit->eUnitType == UNIT_WARP) {
+        if (UnitGetType(pUnit) == UNIT_WARP) {
           DEBUG_DrawUnitShadowBounds(pUnit);
         }
       }
@@ -348,7 +349,7 @@ void __stdcall DEBUG_DrawLogicalRoomOverlay() {
     }
 
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_Net();
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -357,7 +358,7 @@ void __stdcall DEBUG_DrawLogicalRoomOverlay() {
       nX = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {

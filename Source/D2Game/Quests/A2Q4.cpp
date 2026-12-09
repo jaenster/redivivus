@@ -17,6 +17,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/A2Q7.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -800,7 +801,7 @@ static void __stdcall ReplaceJerhyn(D2QuestDataStrc * pQuestData, D2RoomStrc * p
       D2MonsterAiStrc* pMonsterAi;
       pSevenTombsData = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pQuestSpecificData->nJerhynMonsterGUID);
       if (pSevenTombsData) {
-        if (pSevenTombsData->eUnitType == UNIT_MONSTER && pSevenTombsData->pUnitData.pUnitDataMonster) {
+        if (UnitGetType(pSevenTombsData) == UNIT_MONSTER && pSevenTombsData->pUnitData.pUnitDataMonster) {
           pMonsterAi = pSevenTombsData->pUnitData.pUnitDataMonster->pMonsterAi;
         } else {
           pMonsterAi = 0;
@@ -885,7 +886,7 @@ void __fastcall Q12_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
         pA2Q4->bJerhynAiActive = '\0';
       } else {
         D2MonsterAiStrc* pMonsterAi;
-        if (pJerhyn->eUnitType == UNIT_MONSTER && pJerhyn->pUnitData.pUnitDataMonster) {
+        if (UnitGetType(pJerhyn) == UNIT_MONSTER && pJerhyn->pUnitData.pUnitDataMonster) {
           pMonsterAi = pJerhyn->pUnitData.pUnitDataMonster->pMonsterAi;
         } else {
           pMonsterAi = 0;

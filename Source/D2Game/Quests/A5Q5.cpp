@@ -14,6 +14,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Quests/A2Q6.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -682,7 +683,7 @@ static void __stdcall Q35_FireAncientDeathMissile(D2QuestArgStrc * pQuestArg, D2
     sSkillArg.nMissileTxtNo = MISSILE_AncientDeathCenter;
     sSkillArg.pOwner = pQuestArg->pTarget;
     sSkillArg.pMissile = sSkillArg.pOwner;
-    eD2UnitType eUnitType = pAncientUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pAncientUnit);
     int nUnitXValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitXValue = pAncientUnit->pPath.pStaticPath->nPosX;
@@ -693,7 +694,7 @@ static void __stdcall Q35_FireAncientDeathMissile(D2QuestArgStrc * pQuestArg, D2
     }
 
     sSkillArg.nUnitX = nUnitXValue;
-    eUnitType = pAncientUnit->eUnitType;
+    eUnitType = UnitGetType(pAncientUnit);
     int nUnitYValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitYValue = pAncientUnit->pPath.pStaticPath->nPosY;

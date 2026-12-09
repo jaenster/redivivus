@@ -16,6 +16,7 @@
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/Game/Roster.data.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1024,7 +1025,7 @@ char * __fastcall GetPlayerRosterName(D2UnitStrc * pUnit) {
       exit(-1);
     } else {
       D2RosterStrc* pRoster;
-      if (pUnit->eUnitType != UNIT_PLAYER) {
+      if (UnitGetType(pUnit) != UNIT_PLAYER) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5dc);
         exit(-1);
       }

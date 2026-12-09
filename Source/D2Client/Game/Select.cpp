@@ -170,6 +170,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -243,7 +244,7 @@ static void SetSelectedUnit_I(D2UnitStrc * pUnit) {
         exit(-1);
       }
 
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       nUnitGUID = pUnit->nUnitGUID;
     }
 
@@ -264,7 +265,7 @@ static void SetSelectedUnit_I(D2UnitStrc * pUnit) {
       return;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     nUnitGUID = GetGUIDInline(pUnit);
     _Selection::eSelectedUnitType = eUnitType;
     _Selection::nSelectedUnitGUID = nUnitGUID;
@@ -322,7 +323,7 @@ static BOOL __stdcall SELECT_IsWarpDoubleClicked(int32_t nClick1X, D2UnitStrc * 
     if (!pUnit2) {
       return 0;
     }
-    if (pUnit2->eUnitType != UNIT_WARP) {
+    if (UnitGetType(pUnit2) != UNIT_WARP) {
       return 0;
     }
 
@@ -546,7 +547,7 @@ static D2UnitStrc * __stdcall SKILL_FindTargetInRange(D2SkillStrc * pSkill, D2Un
         }
       }
 
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nRadius = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -556,7 +557,7 @@ static D2UnitStrc * __stdcall SKILL_FindTargetInRange(D2SkillStrc * pSkill, D2Un
       }
 
       *pX = nRadius;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nRadius = pUnit->pPath.pStaticPath->nPosY;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -572,7 +573,7 @@ static D2UnitStrc * __stdcall SKILL_FindTargetInRange(D2SkillStrc * pSkill, D2Un
     UNITFINDTEST nfpUnitTest = 0;
     eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\GAME\\Select.cpp", 0x301);
     if (eSkillId == SKILL_IronGolem) {
-      if (pUnit && pUnit->eUnitType == UNIT_ITEM) {
+      if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
         int32_t nItemClassId = pUnit->nClassId;
         bHitTest = D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x02(nItemClassId);
         if (bHitTest) {
@@ -614,7 +615,7 @@ static D2UnitStrc * __stdcall SKILL_FindTargetInRange(D2SkillStrc * pSkill, D2Un
 }
 
 int __fastcall UnitIsOfTypeMonster(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -644,7 +645,7 @@ static D2UnitStrc * __stdcall SELECT_FindTargetInFacingDirection(D2UnitStrc * pP
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl);
     for (int i = 0; i < (int)_countof(gaTargetSelectionAngleTable); i++) {
       uint32_t nDirIdx = gaTargetSelectionAngleTable[i] + nDirBase & 7;
-      eUnitType = pPlayerUnit_lcl->eUnitType;
+      eUnitType = UnitGetType(pPlayerUnit_lcl);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nUnitX = pPlayerUnit_lcl->pPath.pStaticPath->nPosX;
       } else if (pPlayerUnit_lcl->pPath.pDynamicPath) {
@@ -654,7 +655,7 @@ static D2UnitStrc * __stdcall SELECT_FindTargetInFacingDirection(D2UnitStrc * pP
       }
 
       int nX = gnGameSelectPathState[nDirIdx] + nUnitX;
-      eUnitType = pPlayerUnit_lcl->eUnitType;
+      eUnitType = UnitGetType(pPlayerUnit_lcl);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nUnitY = pPlayerUnit_lcl->pPath.pStaticPath->nPosY;
       } else if (pPlayerUnit_lcl->pPath.pDynamicPath) {
@@ -667,7 +668,7 @@ static D2UnitStrc * __stdcall SELECT_FindTargetInFacingDirection(D2UnitStrc * pP
       if (D2Common::Collision::CheckCollision_BlockAll_Width(pRoom, nX, nY, COLLISION_UNIT_SIZE_POINT, 0x180) != COLLIDE_NONE) {
         pTargetUnit = D2Common::Collision::CallCollisionFunction(pRoom, nX, nY, (fpMissileSrvDoFuncData)UnitIsOfTypeMonster, nullptr, 1);
         if (pTargetUnit && FlagBit_D2UnitStrc_eUnitFlags_2(pTargetUnit)) {
-          if (!(pSkillsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) || pTargetUnit->eUnitType == UNIT_MONSTER && D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pTargetUnit->nClassId, shiftSel) || UNIT::CUnit::CanInteractWith(pPlayerUnit_lcl, pTargetUnit)) {
+          if (!(pSkillsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) || UnitGetType(pTargetUnit) == UNIT_MONSTER && D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pTargetUnit->nClassId, shiftSel) || UNIT::CUnit::CanInteractWith(pPlayerUnit_lcl, pTargetUnit)) {
             D2Common::Units::SetTargetUnitForDynamicUnit(pPlayerUnit_lcl, pTargetUnit);
             return pTargetUnit;
           }
@@ -684,7 +685,7 @@ static D2UnitStrc * __stdcall SELECT_GetTargetCoords(int * pnOutX, D2UnitStrc * 
     eD2UnitType eUnitType;
     if (pUnit) {
       eD2UnitType eUnitTypeForY;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       long xValue;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         xValue = pUnit->pPath.pStaticPath->nPosX;
@@ -695,7 +696,7 @@ static D2UnitStrc * __stdcall SELECT_GetTargetCoords(int * pnOutX, D2UnitStrc * 
       }
 
       ptCoord.x = xValue;
-      eUnitTypeForY = pUnit->eUnitType;
+      eUnitTypeForY = UnitGetType(pUnit);
       long yValue;
       if (eUnitTypeForY == UNIT_OBJECT || (int)eUnitTypeForY > 3 && (int)eUnitTypeForY <= 5) {
         yValue = pUnit->pPath.pStaticPath->nPosY;
@@ -743,7 +744,7 @@ D2UnitStrc * __fastcall SKILL_ValidateTarget(D2SkillStrc * pSkill, D2UnitStrc * 
     D2UnitStrc* pPlayerUnit_lcl;
     pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
     if (pUnit) {
-      if (pUnit->eUnitType == UNIT_PLAYER) {
+      if (UnitGetType(pUnit) == UNIT_PLAYER) {
         nUnitCoord = UNIT::CUnit::IsActive(pUnit);
         if (nUnitCoord) {
           return pUnit;
@@ -762,7 +763,7 @@ D2UnitStrc * __fastcall SKILL_ValidateTarget(D2SkillStrc * pSkill, D2UnitStrc * 
     }
 
     eD2UnitType eUnitType;
-    eUnitType = pPlayerUnit_lcl->eUnitType;
+    eUnitType = UnitGetType(pPlayerUnit_lcl);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitCoord = pPlayerUnit_lcl->pPath.pStaticPath->nPosX;
     } else if (pPlayerUnit_lcl->pPath.pDynamicPath) {
@@ -771,7 +772,7 @@ D2UnitStrc * __fastcall SKILL_ValidateTarget(D2SkillStrc * pSkill, D2UnitStrc * 
       nUnitCoord = 0;
     }
     if (*pX == nUnitCoord) {
-      eUnitType = pPlayerUnit_lcl->eUnitType;
+      eUnitType = UnitGetType(pPlayerUnit_lcl);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nUnitCoord = pPlayerUnit_lcl->pPath.pStaticPath->nPosY;
       } else if (pPlayerUnit_lcl->pPath.pDynamicPath) {
@@ -896,7 +897,7 @@ void __stdcall SELECT_UpdateSelectedUnit() {
     pSelectedUnit = GetSelectedUnit();
     if (pSelectedUnit) {
       bHitTest = UNIT::CUnit::HitTestScreen(pSelectedUnit, nMouseX, nMouseY, (D2ObjectsTxt*)0x1);
-      if (bHitTest && (pSelectedUnit->eUnitType != UNIT_ITEM || !gbSuppressItemSelection)) {
+      if (bHitTest && (UnitGetType(pSelectedUnit) != UNIT_ITEM || !gbSuppressItemSelection)) {
         SetSelectedUnit_I(pSelectedUnit);
         return;
       }
@@ -949,7 +950,7 @@ void __stdcall SELECT_UpdateSelectedUnit() {
           if (pIterUnit != pPlayerUnitLocal) {
             bIsDeadOrDoor = SELECT_IsWarpDoubleClicked(nPlayerScreenX, pPlayerUnitLocal, nPlayerScreenY, nMouseX, nMouseY, &gnSelectedUnitId, pIterUnit);
             pCandidate = pBestUnit;
-            if (!bIsDeadOrDoor && (!pIterUnit || pIterUnit->eUnitType != UNIT_ITEM || !gbSuppressItemSelection)) {
+            if (!bIsDeadOrDoor && (!pIterUnit || UnitGetType(pIterUnit) != UNIT_ITEM || !gbSuppressItemSelection)) {
               bHitTest = UNIT::CUnit::HitTestScreen(pIterUnit, nMouseX, nMouseY, (D2ObjectsTxt*)0x1);
               pCandidate = pBestUnit;
               if (bHitTest) {
@@ -963,7 +964,7 @@ void __stdcall SELECT_UpdateSelectedUnit() {
 
                 pCandidate = pIterUnit;
                 if (pBestUnit) {
-                  eBestUnitType = pBestUnit->eUnitType;
+                  eBestUnitType = UnitGetType(pBestUnit);
                   nBestPriority = gnSelectTimeout[eBestUnitType];
                   nPriority = gnSelectTimeout[eCurUnitType];
                   if (eCurUnitType == UNIT_PLAYER) {
@@ -1046,7 +1047,7 @@ void __stdcall SELECT_UpdateSelectedUnit() {
             }
           }
         } else {
-          eCurUnitType = pIterUnit->eUnitType;
+          eCurUnitType = UnitGetType(pIterUnit);
           if (eCurUnitType != UNIT_MISSILE) {
             goto consider_candidate;
           }

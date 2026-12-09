@@ -17,6 +17,7 @@
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -484,7 +485,7 @@ void __fastcall Q36_Callback_08_CompleteQuest(D2QuestDataStrc * pQuestData, D2Qu
     }
 
     D2UnitStrc* pTargetUnit = pQuestArgs->pTarget;
-    eD2UnitType eUnitType = pTargetUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pTargetUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pTargetUnit->pPath.pStaticPath->nPosY;
     } else if (pTargetUnit->pPath.pDynamicPath) {
@@ -494,7 +495,7 @@ void __fastcall Q36_Callback_08_CompleteQuest(D2QuestDataStrc * pQuestData, D2Qu
     }
 
     pTargetUnit = pQuestArgs->pTarget;
-    eD2UnitType eTargetUnitType = pTargetUnit->eUnitType;
+    eD2UnitType eTargetUnitType = UnitGetType(pTargetUnit);
     if (eTargetUnitType == UNIT_OBJECT || (int)eTargetUnitType > 3 && (int)eTargetUnitType <= 5) {
       nPosX = pTargetUnit->pPath.pStaticPath->nPosX;
     } else if (pTargetUnit->pPath.pDynamicPath) {

@@ -7,6 +7,7 @@
 #include "Source/Fog/Fog.h"
 #include "Source/D2Common/D2Common.globals.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -29,7 +30,7 @@ BOOL __stdcall UNIT_GetUnitState(D2UnitStrc * pUnit, eD2States eState) {
     eD2UnitType eUnitType;
     if (pUnit) {
       eD2States eStateResult;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if ((int)eUnitType >= 0 && ((int)eUnitType <= 1 || eUnitType == UNIT_MISSILE) && (int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
         eStateResult = Stats::StatsEx::GetStateBitFlag(pUnit, eState);
         return eStateResult;
@@ -124,7 +125,7 @@ void __stdcall STATES_FilterStatesByContext(D2UnitStrc * pUnit, int32_t bIsBoss)
         
         pStateFlags[i] &= ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0xf]->nStateBitmask[i];
       }
-    } else if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+    } else if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       for (int i = 0; i < nDwordCount; ++i) {
         pGfxFlags[i] |= ~ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0xd]->nStateBitmask[i] & pStateFlags[i];
         
@@ -290,7 +291,7 @@ uint32_t __stdcall STATES_DoesStateStayOnDeath(D2UnitStrc * pUnit, int nStateId)
     if (nStateId < 0 || nStateId >= ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       return 0;
     }
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER) {
       return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0xe]->nStateBitmask[nStateId >> 5] & Fog::BitBuffer::gadwBitMasks[nStateId & 0x1f];
     }
 

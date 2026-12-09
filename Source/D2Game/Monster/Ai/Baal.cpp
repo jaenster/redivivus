@@ -18,6 +18,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -101,7 +102,7 @@ static int32_t __stdcall RiskAssignmentBaal(D2UnitStrc * pUnit, D2UnitStrc * pTa
     } else if (CollisionWithWall(pUnit, pTarget)) {
       nMeleeScore = 0x4b;
     }
-    if (pTarget && pTarget->eUnitType == UNIT_MONSTER) {
+    if (pTarget && UnitGetType(pTarget) == UNIT_MONSTER) {
       int nMonClassId = pTarget->nClassId;
       D2MonStatsTxt* pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
       if (!pMonStatsTxt) {
@@ -139,7 +140,7 @@ static D2UnitStrc * __stdcall SelectTargetBaal(::SGAMEDATA * pGame, int * pBestS
     const eAct eUnitAct = pUnit2->nAct;
     for (int nNodeListIdx = 0; nNodeListIdx < 8; ++nNodeListIdx) {
       if (pNode) {
-        if (!pNode->pUnit || pNode->pUnit->eUnitType != UNIT_PLAYER) {
+        if (!pNode->pUnit || UnitGetType(pNode->pUnit) != UNIT_PLAYER) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb3);
           exit(-1);
         }
@@ -539,7 +540,7 @@ static int32_t __stdcall AI_BaalEvaluateCombatAction(D2UnitStrc * pUnit, ::SGAME
     }
     if (!pUnit2) {
       uint32_t DVar1;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nAction = pUnit->pPath.pStaticPath->nPosY;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -548,7 +549,7 @@ static int32_t __stdcall AI_BaalEvaluateCombatAction(D2UnitStrc * pUnit, ::SGAME
         nAction = 0;
       }
 
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nDistToAnchorPt = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -724,9 +725,9 @@ void __fastcall AI_Baal_ExecuteAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
           return;
         }
 
-        if (pMonStats->aSkill[5] > 0 && (D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pTarget) > D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pTarget) || pTarget->eUnitType != UNIT_PLAYER)) {
+        if (pMonStats->aSkill[5] > 0 && (D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pTarget) > D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pTarget) || UnitGetType(pTarget) != UNIT_PLAYER)) {
           SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[5], pMonStats->aSkill[5], pTarget, 0, 0);
-        } else if (pMonStats->aSkill[6] > 0 && pTarget->eUnitType == UNIT_PLAYER) {
+        } else if (pMonStats->aSkill[6] > 0 && UnitGetType(pTarget) == UNIT_PLAYER) {
           SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[6], pMonStats->aSkill[6], pTarget, 0, 0);
         }
         return;
@@ -825,7 +826,7 @@ void __fastcall AI_Fn1_BaalCrab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     D2MonsterAiCmdStrc* pAnchorCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     if (!pAnchorCmd) {
       D2MonsterAiCmdStrc anchorCmdArgs;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       anchorCmdArgs.nCmdArg[0] = 10;
       int nCmdArg1Value;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -837,7 +838,7 @@ void __fastcall AI_Fn1_BaalCrab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
       }
 
       anchorCmdArgs.nCmdArg[1] = nCmdArg1Value;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       int nCmdArg2Value;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nCmdArg2Value = pUnit->pPath.pStaticPath->nPosY;
@@ -864,7 +865,7 @@ void __fastcall AI_Baal_SpawnTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     uint32_t aTentacleClassIds[3];
     eD2MonsterAnimMode aeAnimModes[3];
     POINT ptSpawn;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     long xValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       xValue = pUnit->pPath.pStaticPath->nPosX;
@@ -875,7 +876,7 @@ void __fastcall AI_Baal_SpawnTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     }
 
     ptSpawn.x = xValue;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     long yValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       yValue = pUnit->pPath.pStaticPath->nPosY;

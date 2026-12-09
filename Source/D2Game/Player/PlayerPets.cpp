@@ -117,6 +117,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Game/Player/PlayerPets.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 static_assert(sizeof(void*) != 4 || sizeof(D2PetListStrc) == 0xc, "D2_ALLOC_POOL_AT(n * sizeof(D2PetListStrc)): the 32-bit layout must be the 0xc bytes 1.14d allocates per pet type");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -920,7 +921,7 @@ static void __stdcall PETS_RemoveDistantPets(::SGAMEDATA * pGame, D2UnitStrc * p
       if (!(pCurPetNode->nFlags & 1)) {
         pPetUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pCurPetNode->nPetGUID);
         if (pPetUnit) {
-          eUnitType = pPetUnit->eUnitType;
+          eUnitType = UnitGetType(pPetUnit);
           if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
             nPetPosY = pPetUnit->pPath.pStaticPath->nPosY;
           } else if (pPetUnit->pPath.pDynamicPath) {
@@ -929,7 +930,7 @@ static void __stdcall PETS_RemoveDistantPets(::SGAMEDATA * pGame, D2UnitStrc * p
             nPetPosY = 0;
           }
 
-          eCurUnitType = pPetUnit->eUnitType;
+          eCurUnitType = UnitGetType(pPetUnit);
           if (eCurUnitType == UNIT_OBJECT || (int)eCurUnitType > 3 && (int)eCurUnitType <= 5) {
             nPetPosX = pPetUnit->pPath.pStaticPath->nPosX;
           } else if (pPetUnit->pPath.pDynamicPath) {
@@ -938,7 +939,7 @@ static void __stdcall PETS_RemoveDistantPets(::SGAMEDATA * pGame, D2UnitStrc * p
             nPetPosX = 0;
           }
 
-          eCurUnitType = pUnit->eUnitType;
+          eCurUnitType = UnitGetType(pUnit);
           if (eCurUnitType == UNIT_OBJECT || (int)eCurUnitType > 3 && (int)eCurUnitType <= 5) {
             nDist = pUnit->pPath.pStaticPath->nPosY;
           } else if (pUnit->pPath.pDynamicPath) {
@@ -947,7 +948,7 @@ static void __stdcall PETS_RemoveDistantPets(::SGAMEDATA * pGame, D2UnitStrc * p
             nDist = 0;
           }
 
-          eCurUnitType = pUnit->eUnitType;
+          eCurUnitType = UnitGetType(pUnit);
           if (eCurUnitType == UNIT_OBJECT || (int)eCurUnitType > 3 && (int)eCurUnitType <= 5) {
             nOwnerX = pUnit->pPath.pStaticPath->nPosX;
           } else if (pUnit->pPath.pDynamicPath) {
@@ -1073,7 +1074,7 @@ void __fastcall SendAllyInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // Removes all existing pets that share the same PetType group as the incoming pet type nParam. Iterates every PetType entry; for each whose group field matches and whose index differs from nParam, calls SERVER_GetUnitPetByTypeId and then RemovePetByGuidAndNotify in a loop until no more pets of that type remain. Enforces the "only one pet per group" constraint before a new summon is registered.
 static void __stdcall PLAYERPETS_RemoveConflictingPetsByGroup(ePetType nPetType, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    if (!pUnit || pUnit->eUnitType != UNIT_PLAYER) {
+    if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER) {
       return;
     }
 
@@ -1139,7 +1140,7 @@ void __fastcall PETS_RecalculateAllPetLimits(::SGAMEDATA * pGame, D2UnitStrc * p
     int nPetMaxByType[256];
     D2SkillStrc* pNextSkillIter;
     D2UnitStrc* pUnitOwner;
-    if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER)) {
       return;
     }
 
@@ -1433,7 +1434,7 @@ void __fastcall RecastPetAndAssign(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2
 }
 
 uint32_t __fastcall GetCarry1FlagOfitem(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_ITEM)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return 0;
     }
 

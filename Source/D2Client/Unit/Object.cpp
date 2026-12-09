@@ -24,6 +24,7 @@
 #include "Source/D2Client/Unit/Object.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -765,7 +766,7 @@ void __fastcall OBJECT_SpawnExplosivePotionGrid(D2UnitStrc * pUnit, D2UnitStrc *
     for (int i = 0; i < (int)_countof(anXOffsets); i++) {
       int nLevel;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       sSkillArg.nFlags = 0x520;
       int nXValue;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -777,7 +778,7 @@ void __fastcall OBJECT_SpawnExplosivePotionGrid(D2UnitStrc * pUnit, D2UnitStrc *
       }
 
       sSkillArg.nX = nXValue;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       int nYValue;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nYValue = pUnit->pPath.pStaticPath->nPosY;
@@ -817,7 +818,7 @@ void __fastcall OBJECT_SpawnChokingGasGrid(D2UnitStrc * pUnit, D2UnitStrc * pPla
     do {
       int nLevel;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       sSkillArg.nFlags = 0x520;
       int nXValue;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -829,7 +830,7 @@ void __fastcall OBJECT_SpawnChokingGasGrid(D2UnitStrc * pUnit, D2UnitStrc * pPla
       }
 
       sSkillArg.nX = nXValue;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       int nYValue;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nYValue = pUnit->pPath.pStaticPath->nPosY;
@@ -1346,7 +1347,7 @@ bool __fastcall OBJECT_ClientFn_Zoo(D2UnitStrc * pUnit) {
       return true;
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nSpawnY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1356,7 +1357,7 @@ bool __fastcall OBJECT_ClientFn_Zoo(D2UnitStrc * pUnit) {
     }
 
     int nSpawnX;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nSpawnX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {

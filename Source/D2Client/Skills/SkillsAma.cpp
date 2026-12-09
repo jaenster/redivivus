@@ -13,6 +13,7 @@
 #include "Source/D2Client/Skills/SkillsMon.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -130,7 +131,7 @@ BOOL __fastcall Skills_CltStFunc_FindClosestMeleeTargetSetParams(D2UnitStrc * pU
     }
 
     D2Common::Skills::SKILL_SetParam1(pSkill, pFoundTarget);
-    eD2UnitType eUnitType = pConfirmedTarget->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pConfirmedTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nSkillLvl = pConfirmedTarget->pPath.pStaticPath->nPosY;
     } else if (pConfirmedTarget->pPath.pDynamicPath) {
@@ -139,7 +140,7 @@ BOOL __fastcall Skills_CltStFunc_FindClosestMeleeTargetSetParams(D2UnitStrc * pU
       nSkillLvl = 0;
     }
 
-    eUnitType = pConfirmedTarget->eUnitType;
+    eUnitType = UnitGetType(pConfirmedTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nTargetX = pConfirmedTarget->pPath.pStaticPath->nPosX;
     } else if (pConfirmedTarget->pPath.pDynamicPath) {
@@ -182,7 +183,7 @@ BOOL __fastcall Skills_CltStFunc_FindMeleeTargetSetCalcParam(D2UnitStrc * pUnit,
     }
 
     D2Common::Skills::SKILL_SetParam1(pSkill, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl));
-    eD2UnitType eUnitType = pConfirmedTarget->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pConfirmedTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nSkillLvl = pConfirmedTarget->pPath.pStaticPath->nPosY;
     } else if (pConfirmedTarget->pPath.pDynamicPath) {
@@ -191,7 +192,7 @@ BOOL __fastcall Skills_CltStFunc_FindMeleeTargetSetCalcParam(D2UnitStrc * pUnit,
       nSkillLvl = 0;
     }
 
-    eUnitType = pConfirmedTarget->eUnitType;
+    eUnitType = UnitGetType(pConfirmedTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nTargetX = pConfirmedTarget->pPath.pStaticPath->nPosX;
     } else if (pConfirmedTarget->pPath.pDynamicPath) {
@@ -216,10 +217,10 @@ BOOL __fastcall Skills_CltDoFunc_Ama_PlayDoSound(D2UnitStrc * pUnit, eD2Skills e
       if (!pSkillTxt) {
         return 0;
       }
-      if (pUnit->eUnitType == UNIT_PLAYER && pSkillTxt->dosounda > 0) {
+      if (UnitGetType(pUnit) == UNIT_PLAYER && pSkillTxt->dosounda > 0) {
         Sound::SOUND_PlaySound((int)pSkillTxt->dosounda, pUnit, 0, 0, 0);
       }
-      if (pUnit->eUnitType == UNIT_MONSTER && pSkillTxt->dosoundb > 0) {
+      if (UnitGetType(pUnit) == UNIT_MONSTER && pSkillTxt->dosoundb > 0) {
         Sound::SOUND_PlaySound((int)pSkillTxt->dosoundb, pUnit, 0, 0, 0);
       }
     }
@@ -460,7 +461,7 @@ BOOL __fastcall Skills_CltDoFunc_Ama_Strafe(D2UnitStrc * pUnit, eD2Skills eSkill
     }
 
     D2Common::PATH::DynamicPath::PATH_SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pNextTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pNextTarget), 0);
-    D2Common::Skills::SKILL_SetParam2(pSkill, pNextTarget->eUnitType);
+    D2Common::Skills::SKILL_SetParam2(pSkill, UnitGetType(pNextTarget));
     D2Common::Skills::SKILL_SetParam3(pSkill, GetGUIDInline(pNextTarget));
     nShotsLeft = D2Common::Skills::GetTxtSkillParam5(eCurrentSkill);
     Skills::SKILLS_ApplyDamageReduction(pUnit, nShotsLeft);

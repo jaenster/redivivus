@@ -14,6 +14,7 @@
 #include "Source/D2Common/Items/Items.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #ifndef RECON_FPTD_fpProperties
 #define RECON_FPTD_fpProperties
@@ -146,7 +147,7 @@ int __stdcall ITEMMOD_FindChargedSkill(D2UnitStrc * pUnit, int32_t nSkillId, int
     if (ppStatList) {
       *ppStatList = nullptr;
     }
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_ITEM) {
       return 0;
     }
     if (nSkillId < 0 || nSkillId >= Items::sgptDataTable->nTxtSkillsCount || nSkillLevel <= 0 || nSkillLevel > 63) {
@@ -187,7 +188,7 @@ BOOL __stdcall ITEMMOD_SetChargedSkillCharges(D2UnitStrc * pUnit, int32_t nSkill
     D2UnitStrc* pUnit_01;
     BOOL bSubFound;
     uint32_t nMaxCharges;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_ITEM) {
       return 0;
     }
 
@@ -598,7 +599,7 @@ int32_t __fastcall ITEMMOD_ApplySocketCount(int32_t nType, D2UnitStrc * pUnit, D
 // durability loss from use or being hit.
 // 1.14d mac: 0016f0a5
 int32_t __fastcall ITEMMOD_ApplyIndestructible(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
-    if (!pContextUnit || pContextUnit->eUnitType != UNIT_ITEM) {
+    if (!pContextUnit || UnitGetType(pContextUnit) != UNIT_ITEM) {
       pContextUnit = pItemUnit;
     }
 
@@ -696,7 +697,7 @@ int32_t __fastcall PropertyFunc_AllMaxResistances(int32_t nType, D2UnitStrc * pU
 
 // 1.14d mac: 0016be52
 D2_INLINE D2ItemsTxt * __fastcall Unreferenced_0065e9b0(D2UnitStrc * pUnit, D2UnitStrc * pFallback) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       int nClassId = pUnit->nClassId;
       return DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
     }
@@ -1585,7 +1586,7 @@ int32_t __fastcall ITEMMOD_RollRandomValue(D2UnitStrc * pUnit, int32_t nMin, int
       nMax = nMin;
       nMin = nSwap;
     }
-    if (!pUnit || pUnit->eUnitType != UNIT_ITEM) {
+    if (!pUnit || UnitGetType(pUnit) != UNIT_ITEM) {
       if (nMin >= nMax) {
         return nMin;
       }
@@ -1646,7 +1647,7 @@ uint32_t __fastcall ITEMPROP_AddStat_EnhancedIfItem(int32_t nType, D2UnitStrc * 
     if (!pProperty) {
       return 0;
     }
-    if (pUnit2 && pUnit2->eUnitType == UNIT_ITEM && nType == 1) {
+    if (pUnit2 && UnitGetType(pUnit2) == UNIT_ITEM && nType == 1) {
       ITEMMOD_MaximizeStatForEnhanced((int)(short int)nStatId, pUnit2);
     }
 
@@ -1660,7 +1661,7 @@ uint32_t __fastcall ITEMPROP_AddStat_EnhancedAlways(uint32_t nType, D2UnitStrc *
     if (!pProperty) {
       return 0;
     }
-    if (pUnit2 && pUnit2->eUnitType == UNIT_ITEM) {
+    if (pUnit2 && UnitGetType(pUnit2) == UNIT_ITEM) {
       ITEMMOD_MaximizeStatForEnhanced((int)(short int)nStatId, pUnit2);
     }
 
@@ -1674,7 +1675,7 @@ uint32_t __fastcall ITEMPROP_AddStat_PreserveRolledValue_EnhancedIfItem(int32_t 
     if (!pProperty) {
       return 0;
     }
-    if (pUnit2 && pUnit2->eUnitType == UNIT_ITEM && nType == 1) {
+    if (pUnit2 && UnitGetType(pUnit2) == UNIT_ITEM && nType == 1) {
       ITEMMOD_MaximizeStatForEnhanced((int)(short int)nStatId, pUnit2);
     }
     if (!nRolledValue) {
@@ -1690,7 +1691,7 @@ uint32_t __fastcall ITEMPROP_AddStat_PreserveRolledValue(uint32_t nType, D2UnitS
     if (!pProperty) {
       return 0;
     }
-    if (pUnit2 && pUnit2->eUnitType == UNIT_ITEM) {
+    if (pUnit2 && UnitGetType(pUnit2) == UNIT_ITEM) {
       ITEMMOD_MaximizeStatForEnhanced((int)(short int)nStatId, pUnit2);
     }
     if (!nRolledValue) {
@@ -1707,7 +1708,7 @@ uint32_t __fastcall ITEMPROP_AddMinDamage(uint32_t nType, D2UnitStrc * pUnit, D2
     if (!pProperty) {
       return 0;
     }
-    if ((pUnit2 ? pUnit2->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pUnit2 ? UnitGetType(pUnit2) : UNIT_COUNT) != UNIT_ITEM) {
       return 0;
     }
 
@@ -1761,7 +1762,7 @@ uint32_t __fastcall ITEMPROP_AddMaxDamage(uint32_t nType, D2UnitStrc * pUnit, D2
     if (!pProperty) {
       return 0;
     }
-    if ((pUnit2 ? pUnit2->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pUnit2 ? UnitGetType(pUnit2) : UNIT_COUNT) != UNIT_ITEM) {
       return 0;
     }
 
@@ -1821,13 +1822,13 @@ uint32_t __fastcall ITEMPROP_AddEnhancedDamage(uint32_t nType, D2UnitStrc * pUni
       nPercent = ITEMMOD_RollRandomValue(pItem, pProperty->fmin, pProperty->fmax);
     }
 
-    if ((pItem ? pItem->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pItem ? UnitGetType(pItem) : UNIT_COUNT) != UNIT_ITEM) {
       ITEMMOD_AddStatToItem(pItem, dwFlags, pUnit, pProperty, nSet, 0x12, 0, nPercent, nState);
       ITEMMOD_AddStatToItem(pItem, dwFlags, pUnit, pProperty, nSet, 0x11, 0, nPercent, nState);
       return 1;
     }
 
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit && pUnit->eUnitType == UNIT_ITEM ? pUnit->nClassId : pItem->nClassId);
+    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit && UnitGetType(pUnit) == UNIT_ITEM ? pUnit->nClassId : pItem->nClassId);
     if (!pItemsTxt) {
       return 0;
     }
@@ -1992,7 +1993,7 @@ uint32_t __fastcall ITEMPROP_SetSockets(uint32_t dwParam1, D2UnitStrc * pUnit, D
     if (!pProperty) {
       return 0;
     }
-    if (!pUnit2 || pUnit2->eUnitType != UNIT_ITEM) {
+    if (!pUnit2 || UnitGetType(pUnit2) != UNIT_ITEM) {
       return 0;
     }
 
@@ -2034,7 +2035,7 @@ uint32_t __fastcall ITEMPROP_AddSkillCharges(uint32_t nType, D2UnitStrc * pUnit,
     if (!pUnit2) {
       return 0;
     }
-    if (pUnit2->eUnitType != UNIT_ITEM) {
+    if (UnitGetType(pUnit2) != UNIT_ITEM) {
       return 0;
     }
 
@@ -2163,7 +2164,7 @@ uint32_t __fastcall ITEMPROP_AddStat_FixedOrRolledMaxDamageAware(uint32_t nType,
 
 // 1.14d mac: 0016d624
 uint32_t __fastcall ITEMPROP_SetIndestructible(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
-    if ((pUnit2 ? pUnit2->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pUnit2 ? UnitGetType(pUnit2) : UNIT_COUNT) != UNIT_ITEM) {
       return 0;
     }
     if (!pProperty) {
@@ -2231,7 +2232,7 @@ uint32_t __fastcall ITEMPROP_AddStat_WithMaxDurabilityReset(int32_t nType, D2Uni
     if (!(nPropPtr && pUnit2)) {
       return 0;
     }
-    if (pUnit2->eUnitType == UNIT_ITEM && nType == 1) {
+    if (UnitGetType(pUnit2) == UNIT_ITEM && nType == 1) {
       ITEMMOD_MaximizeStatForEnhanced((int)(short int)nStatId, pUnit2);
     }
 
@@ -2251,7 +2252,7 @@ uint32_t __fastcall ITEMPROP_AddStat_WithMaxDurabilityReset(int32_t nType, D2Uni
 
 // 1.14d mac: 0016d943
 uint32_t __fastcall ITEMPROP_ApplyEthereal(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
-    if (!(pProperty && pUnit2 && pUnit2->eUnitType == UNIT_ITEM)) {
+    if (!(pProperty && pUnit2 && UnitGetType(pUnit2) == UNIT_ITEM)) {
       return 0;
     }
 
@@ -3446,7 +3447,7 @@ int __stdcall RollRunewordMostlikely(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, ui
 // Applies set-item partial and full set bonus properties to pUnit when equipping set item pUnit2 (nApplyFlags nonzero). Only acts on UNIT_ITEM of quality 5 (set). Resolves the item's SetItems/Sets txt lines, computes how many set pieces are equipped (ITEMS_GetEquippedSetItemsMask -> count via ITEMMOD_CountEquippedSetPieces), then iterates the set's partial-bonus property list up to that piece count and, if the full set is worn, its full-set property block, applying each valid property via ITEMMOD_ApplyPropertyToUnitStats(type 4). No return.
 // 1.14d mac: 0016b81f
 void __fastcall ITEMMOD_ApplySetBonuses(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nApplyFlags) {
-    if (!(nApplyFlags && (pUnit2 ? pUnit2->eUnitType : UNIT_COUNT) == UNIT_ITEM)) {
+    if (!(nApplyFlags && (pUnit2 ? UnitGetType(pUnit2) : UNIT_COUNT) == UNIT_ITEM)) {
       return;
     }
 

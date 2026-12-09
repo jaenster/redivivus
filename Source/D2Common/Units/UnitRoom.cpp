@@ -11,6 +11,7 @@
 #include "Source/D2Common/Units/Units.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -24,7 +25,7 @@ static BOOL __stdcall DRLGROOM_ValidateUnitPosition(int32_t bHaltIfPresent, D2Ro
     D2DrlgRoomCoordsStrc roomCoords;
     int nRoomXStart;
     DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &roomCoords);
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -33,7 +34,7 @@ static BOOL __stdcall DRLGROOM_ValidateUnitPosition(int32_t bHaltIfPresent, D2Ro
       nUnitX = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -244,7 +245,7 @@ BOOL __stdcall DRLGROOM_AddUnitToRoomList(D2UnitStrc * pUnit, D2RoomStrc * pRoom
           pUnit->pRoomNext = *ppUnitList;
           *ppUnitList = pUnit;
           ROOM_LinkUnitToUpdateList(pUnit);
-          switch (pUnit->eUnitType) {
+          switch (UnitGetType(pUnit)) {
             default:
               {
                 return 1;
@@ -307,7 +308,7 @@ void __stdcall RemoveUnitFromRoom(D2UnitStrc * pUnit) {
             }
 
             pNext->pRoomNext = 0;
-            switch (pUnit->eUnitType) {
+            switch (UnitGetType(pUnit)) {
             case UNIT_PLAYER:
               DUNGEON::Dungeon::DRLGROOM_DecreaseAlliedCount(pRoom);
               break;
@@ -342,7 +343,7 @@ void __stdcall DRLGROOM_ClearUnitRoomLink(D2UnitStrc * pUnit) {
       exit(-1);
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType != UNIT_OBJECT && ((int)eUnitType <= 3 || (int)eUnitType > 5)) {
       PATH::Path::DRLGPATH_ClearPathPosition(pUnit->pPath.pDynamicPath);
       return;

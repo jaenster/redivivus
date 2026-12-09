@@ -15,6 +15,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Quests/A2Q5.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1099,7 +1100,7 @@ void __fastcall TakeStairs(D2ObjectOperateFnArg * pOperateArg) {
     D2UnitStrc* pObject;
     D2RoomStrc* pDVar1 = D2Common::Units::UNITS_GetRoom(pOperateArg->sArg.pVictim);
     for (pObject = pDVar1->pUnitList; pObject; pObject = pObject->pRoomNext) {
-      if (pObject->eUnitType == UNIT_WARP) {
+      if (UnitGetType(pObject) == UNIT_WARP) {
         UNIT::SUnit::TakeStairs(pOperateArg->sArg.pGame, pOperateArg->pAttacker, pObject);
       }
     }
@@ -1358,7 +1359,7 @@ void __fastcall Q14_OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       exit(-1);
     }
 
-    eD2UnitType eUnitType = pUnit2->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit2);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit2->pPath.pStaticPath->nPosY;
     } else if (pUnit2->pPath.pDynamicPath) {
@@ -1367,7 +1368,7 @@ void __fastcall Q14_OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       nPosY = 0;
     }
 
-    eUnitType = pUnit2->eUnitType;
+    eUnitType = UnitGetType(pUnit2);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosX = pUnit2->pPath.pStaticPath->nPosX;
     } else if (pUnit2->pPath.pDynamicPath) {

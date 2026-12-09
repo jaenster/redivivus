@@ -20,6 +20,7 @@
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #ifndef min
 #define min(a, b) (((a) < (b)) ? (a) : (b))
@@ -4439,7 +4440,7 @@ void __fastcall SKILLDESC_BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills e
       D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
     }
 
-    if (eSkill == SKILL_Attack && pUnit->eUnitType == UNIT_PLAYER && pUnit->nClassId == 6) {
+    if (eSkill == SKILL_Attack && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->nClassId == 6) {
       pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x5722);
       D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
     }

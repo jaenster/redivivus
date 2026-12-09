@@ -194,6 +194,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Skills/SkillAss.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -231,7 +232,7 @@ char * gaLanguageNames_007251e0[15] = {
 namespace D2Client::UNIT::Monster {
 
 uint32_t __fastcall MONSTER_GetNameModifierStringId(D2UnitStrc * pUnit, uint16_t wMask) {
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       return (uint32_t)(pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags & wMask);
     }
 
@@ -240,7 +241,7 @@ uint32_t __fastcall MONSTER_GetNameModifierStringId(D2UnitStrc * pUnit, uint16_t
 
 // 1.14d mac: 00117e70
 void __fastcall MONSTER_SetMonStatsTxtAndType(D2UnitStrc * pUnit, uint16_t wParam) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
 
@@ -260,7 +261,7 @@ namespace D2Client {
 
 // 1.14d mac: 00117ebf
 void __fastcall MONSTER_FreeMonsterPath(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
 
@@ -281,7 +282,7 @@ namespace D2Client::UNIT::Monster {
 // Provenance: 1.14d asm 004ae123 LEA EAX,[ECX+0x30]; all 13 callers store small integers through it.
 // 1.14d mac: 00117f15
 int32_t * __fastcall GetMonsterAi(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
       return nullptr;
     }
 
@@ -289,7 +290,7 @@ int32_t * __fastcall GetMonsterAi(D2UnitStrc * pUnit) {
 }
 
 int32_t __fastcall GetOwnerGUID(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
       return -1;
     }
 
@@ -298,7 +299,7 @@ int32_t __fastcall GetOwnerGUID(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 00117f54
 void __fastcall SetOwnerGUID(D2UnitStrc * pUnit, int32_t nOwnerGUID) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
 
@@ -307,7 +308,7 @@ void __fastcall SetOwnerGUID(D2UnitStrc * pUnit, int32_t nOwnerGUID) {
 
 // 1.14d mac: 00117f72
 int * __fastcall MONSTER_GetAiDataPtr(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
       return nullptr;
     }
 
@@ -315,7 +316,7 @@ int * __fastcall MONSTER_GetAiDataPtr(D2UnitStrc * pUnit) {
 }
 
 void __fastcall Unreferenced_004ae190(D2UnitStrc * pUnit, int nNecroPetGUID) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
 
@@ -324,7 +325,7 @@ void __fastcall Unreferenced_004ae190(D2UnitStrc * pUnit, int nNecroPetGUID) {
 
 // The GUID of the necromancer who raised the monster, or -1 for a unit that is not a monster.
 int __fastcall MONSTER_GetNecroPetGUID(D2UnitStrc * pUnit) {
-    D2UnitDataMonsterStrc* pMonsterData = pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+    D2UnitDataMonsterStrc* pMonsterData = pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
     if (!pMonsterData) {
       return -1;
     }
@@ -333,7 +334,7 @@ int __fastcall MONSTER_GetNecroPetGUID(D2UnitStrc * pUnit) {
 }
 
 static void MONSTER_ResetToNeutralFacingTarget(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
 
@@ -352,7 +353,7 @@ static void MONSTER_ResetToNeutralFacingTarget(D2UnitStrc * pUnit) {
 void __fastcall MONSTER_InitLightMap(D2UnitStrc * pUnit) {
     uint32_t bResult;
     uint8_t cAlign;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
       return;
     }
 
@@ -392,7 +393,7 @@ void __fastcall MONSTER_InitLightMap(D2UnitStrc * pUnit) {
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 // 1.14d mac: 00118117
 BOOL __fastcall IsMonsterChampion(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       BOOL bIsChampion;
       bIsChampion = MonUnique::CheckMonTypeForMonster(pUnit, 4);
       return bIsChampion;
@@ -403,7 +404,7 @@ BOOL __fastcall IsMonsterChampion(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 00118142
 int32_t __fastcall IsMonsterGhostly(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       BOOL bIsGhostly;
       bIsGhostly = MonUnique::CheckMonTypeForMonster(pUnit, 0x40);
       return bIsGhostly;
@@ -415,7 +416,7 @@ int32_t __fastcall IsMonsterGhostly(D2UnitStrc * pUnit) {
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 // 1.14d mac: 0011816d
 BOOL __fastcall IsMonsterUnique(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       BOOL bIsUnique;
       bIsUnique = MonUnique::CheckMonTypeForMonster(pUnit, 8);
       return bIsUnique;
@@ -426,7 +427,7 @@ BOOL __fastcall IsMonsterUnique(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 00118198
 int32_t __fastcall IsMonsterMinion(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       BOOL bIsMinion;
       bIsMinion = MonUnique::CheckMonTypeForMonster(pUnit, 0x10);
       return bIsMinion;
@@ -437,7 +438,7 @@ int32_t __fastcall IsMonsterMinion(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 001181c3
 BOOL __fastcall IsMonsterSuperUnique(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       BOOL bIsSuperUnique;
       bIsSuperUnique = MonUnique::CheckMonTypeForMonster(pUnit, 2);
       return bIsSuperUnique;
@@ -452,7 +453,7 @@ void __fastcall MONSTER_ExplodeOwnerMissile(D2UnitStrc * pUnit) {
     if (!pOwnerUnit) {
       return;
     }
-    if (pOwnerUnit->eUnitType != UNIT_MISSILE) {
+    if (UnitGetType(pOwnerUnit) != UNIT_MISSILE) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x161);
       exit(-1);
     }
@@ -475,7 +476,7 @@ static void MONSTER_SpawnRandomAttachedMissile(D2UnitStrc * pUnit) {
       exit(-1);
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     eMissilesId nMissileId = INT_ARRAY_006da5dc[nRandMissileIdx];
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nRandMissileIdx = pUnit->pPath.pStaticPath->nPosY;
@@ -485,7 +486,7 @@ static void MONSTER_SpawnRandomAttachedMissile(D2UnitStrc * pUnit) {
       nRandMissileIdx = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nErrLine = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -716,7 +717,7 @@ void __fastcall FreeMonster(D2UnitStrc * pUnit) {
     if (pLightMap) {
       Draw::LightMap::FreeLightMap(pLightMap);
     }
-    if (pUnit->eUnitType != UNIT_MONSTER) {
+    if (UnitGetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 
@@ -903,7 +904,7 @@ void __stdcall MONSTER_SpawnFetishMissileSpread(D2UnitStrc * pUnit, eMissilesId 
 // Fires a missile from a monster toward its confirmed target (or waypoint if no target). Resolves the missile ID via MONSTER_GetMissileForAnimEvent. Dispatches to MISSILE_CreateFromUnitWithOffset for panther pots, MONSTER_ExplodeOwnerMissile+SpawnRandomAttachedMissile for catapult charged balls, or MakeMissile for all others. Always calls MONSTER_SpawnFetishMissileSpread after.
 static void MONSTER_CastMissileAtTarget(D2UnitStrc * pUnit) {
     D2SkillArgStrc sSkillArg;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
       return;
     }
 
@@ -1119,7 +1120,7 @@ static D2ClientMonAnimModeEntryStrc * MONSTER_GetAnimModeDataEntry(D2UnitStrc * 
       return nullptr;
     }
 
-    if (pUnit->eUnitType != UNIT_MONSTER) {
+    if (UnitGetType(pUnit) != UNIT_MONSTER) {
       return nullptr;
     }
 
@@ -1345,7 +1346,7 @@ void __fastcall MONSTER_SpawnBloodParticles(D2UnitStrc * pUnit, int nDefaultCoun
       return;
     }
 
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run && D2_SeedRoll(&pUnit->sSeed) % 3) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run && D2_SeedRoll(&pUnit->sSeed) % 3) {
       return;
     }
 
@@ -1450,7 +1451,7 @@ static uint32_t MONSTER_IsModeMoveFlagSet(D2UnitStrc * pUnit, D2MonMsgAnimModeSt
 // Spawns death-effect missiles for a monster. Uber minions that are not frozen emit MISSILE_Suicidefireexplode + MISSILE_Suicidecorpseexplode. All other monsters emit a glacial spike missile (offset by MonStats2 Height into the missile table) plus MISSILE_Icebreaksmoke.
 static void MONSTER_SpawnDeathEffectMissiles(D2UnitStrc * pUnit) {
     D2SkillArgStrc sSkillArg;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
       return;
     }
 
@@ -1491,7 +1492,7 @@ static void MONSTER_HandleBurrowTransition(D2UnitStrc * pUnit, int32_t nMsgType)
         pUnit->eUnitFlags &= ~(UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE);
       }
 
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosY = pUnit->pPath.pStaticPath->nPosY;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -1500,7 +1501,7 @@ static void MONSTER_HandleBurrowTransition(D2UnitStrc * pUnit, int32_t nMsgType)
         nPosY = 0;
       }
 
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosX = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -1510,7 +1511,7 @@ static void MONSTER_HandleBurrowTransition(D2UnitStrc * pUnit, int32_t nMsgType)
       }
 
       D2Common::Collision::RemoveCollision(D2Common::Units::UNITS_GetRoom(pUnit), nPosX, nPosY, 0x1000);
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosY = pUnit->pPath.pStaticPath->nPosY;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -1519,7 +1520,7 @@ static void MONSTER_HandleBurrowTransition(D2UnitStrc * pUnit, int32_t nMsgType)
         nPosY = 0;
       }
 
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosX = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -1545,7 +1546,7 @@ static void MONSTER_HandleBurrowTransition(D2UnitStrc * pUnit, int32_t nMsgType)
         pUnit->eUnitFlags |= UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
       }
 
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosY = pUnit->pPath.pStaticPath->nPosY;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -1554,7 +1555,7 @@ static void MONSTER_HandleBurrowTransition(D2UnitStrc * pUnit, int32_t nMsgType)
         nPosY = 0;
       }
 
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosX = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -1565,7 +1566,7 @@ static void MONSTER_HandleBurrowTransition(D2UnitStrc * pUnit, int32_t nMsgType)
 
       eAddCollisionFlag = COLLIDE_UNIT_RELATED;
       D2Common::Collision::AddCollision(D2Common::Units::UNITS_GetRoom(pUnit), nPosX, nPosY, eAddCollisionFlag);
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosY = pUnit->pPath.pStaticPath->nPosY;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -1574,7 +1575,7 @@ static void MONSTER_HandleBurrowTransition(D2UnitStrc * pUnit, int32_t nMsgType)
         nPosY = 0;
       }
 
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosX = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -1620,7 +1621,7 @@ static inline D2MonStats2Txt * MONSTER_GetMonStats2Txt(int32_t nClassId) {
 
 // Nonzero when the monster's client type-flag word (the same word MONSTER_GetNameModifierStringId tests) has bit 0 set.
 static inline uint32_t MONSTER_HasTypeFlag1(D2UnitStrc * pUnit) {
-    if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       return pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags & 1;
     }
 
@@ -2290,7 +2291,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
 
 D2UnitStrc * __fastcall Unreferenced_004b1030(D2UnitStrc * pUnit) {
     D2UnitStrc* pDVar1;
-    if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       int nUnitGUID;
       nUnitGUID = pUnit->pUnitData.pUnitDataMonster->nOwnerGUID;
       if (nUnitGUID != -1) {
@@ -2305,7 +2306,7 @@ D2UnitStrc * __fastcall Unreferenced_004b1030(D2UnitStrc * pUnit) {
 uint32_t __fastcall NPCMENU_ParseSpeechData(D2UnitStrc * pUnit, uint8_t * pParam, int * pnSpeechResult) {
     *pParam = 1;
     *pnSpeechResult = -1;
-    if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       int nSpeechId;
       nSpeechId = pUnit->pUnitData.pUnitDataMonster->nOwnerGUID;
       if (nSpeechId != -1) {
@@ -2383,12 +2384,12 @@ int __fastcall MONSTER_CanBeConverted(D2UnitStrc * pUnit) {
     if (!bCanSwitch) {
       return 0;
     }
-    if (pUnit->eUnitType == UNIT_MONSTER) {
+    if (UnitGetType(pUnit) == UNIT_MONSTER) {
       bCanSwitch = MonUnique::CheckMonTypeForMonster(pUnit, 8);
       if (bCanSwitch) {
         return 0;
       }
-      if (pUnit->eUnitType == UNIT_MONSTER) {
+      if (UnitGetType(pUnit) == UNIT_MONSTER) {
         bCanSwitch = MonUnique::CheckMonTypeForMonster(pUnit, 2);
         if (bCanSwitch) {
           return 0;
@@ -2410,7 +2411,7 @@ void __fastcall CMONSTERS_SetSpawnerMonsterClass(D2GSPacketSrv0x98 * pPacket) {
     } else {
       nNecroPetGUID = (uint32_t)pPacket->wValue;
     }
-    if (!(pMonsterUnit->eUnitType == UNIT_MONSTER && pMonsterUnit->pUnitData.pUnitDataMonster)) {
+    if (!(UnitGetType(pMonsterUnit) == UNIT_MONSTER && pMonsterUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
 

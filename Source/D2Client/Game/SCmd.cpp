@@ -235,6 +235,7 @@
 #include "Source/D2Game/Game/Arena.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1170,7 +1171,7 @@ int32_t __stdcall GetTxtMonStatsSize() {
 }
 
 void __fastcall SCMD_ClearPlayerTradeFields(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
       return;
     }
 
@@ -1451,7 +1452,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x04_STARTACT(char * pBytes) {
       eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
       /* timing */ Engine::Gfx::GFX_UpdateGfxThrottled((uint32_t)eActNo);
       pUnit = UNIT::Player::GetPlayerUnit_UI();
-      if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
+      if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
         return;
       }
 
@@ -1539,7 +1540,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x09_AssignLevelWarp(D2GSPacketSrv0x09 *
     const int32_t dwUnitGUID = pBytes->dwUnitGUID; // steer-ok: the original loads wY, wX, GUID and type into registers before the first push
     const int nUnitType = pBytes->nUnitType; // steer-ok: the original loads wY, wX, GUID and type into registers before the first push
     D2UnitStrc* pUnit = UNIT::CUnit::UNIT_CreateWarp(dwUnitGUID, (uint32_t)pBytes->nClassId, wX, wY, (eD2UnitType)nUnitType, 0);
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
 
@@ -1831,10 +1832,10 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x15_WarpXY(D2GSPacketSrv0x15 * pBytes) 
       pUnit->pDrlgAct = Game::sgpDrlgAct;
       if (pUnit->pPath.pStaticPath) {
         BOOL bIsDead;
-        if (pUnit->eUnitType == UNIT_PLAYER) {
+        if (UnitGetType(pUnit) == UNIT_PLAYER) {
           D2Common::PATH::DynamicPath::PATH_UpdateCollisionWidth(pUnit);
           D2Common::PATH::DynamicPath::PATH_SetMoveTestCollisionMask(pUnit->pPath.pDynamicPath, 0x1c09);
-        } else if (pUnit->eUnitType == UNIT_MONSTER) {
+        } else if (UnitGetType(pUnit) == UNIT_MONSTER) {
           bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit);
           if (!bIsDead) {
             D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pUnit->pPath.pDynamicPath, 0x100);
@@ -1980,7 +1981,7 @@ void __fastcall SCMD_RecalcInventoryItemStats(D2UnitStrc * pUnit) {
       pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
       nStatFlag = 0;
       D2UnitStrc* pNextItem2;
-      if (pCarriedItem && pCarriedItem->eUnitType == UNIT_ITEM) {
+      if (pCarriedItem && UnitGetType(pCarriedItem) == UNIT_ITEM) {
         pNextItem2 = D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pCarriedItem, &nStatFlag);
         if (pNextItem2) {
           D2Common::Stats::StatsEx::STATLIST_RemoveFromOwnerAndRecalc(pUnit, pCarriedItem);
@@ -3383,7 +3384,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0xAB(D2GSPacketSrv0xAB * pBytes) {
     if (!(pUnit != pPlayerUnit_lcl && !FlagBit_D2UnitStrc_eUnitFlags_9(pUnit))) {
       return;
     }
-    if (pUnit->eUnitType == UNIT_MONSTER) {
+    if (UnitGetType(pUnit) == UNIT_MONSTER) {
       D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, (uint32_t)pBytes->nHpPercent128 << 8, 0);
       return;
     }

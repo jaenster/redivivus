@@ -19,6 +19,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -291,7 +292,7 @@ static void __stdcall Q33_SpawnAnyaAndPortal(D2QuestDataStrc * pQuestData, D2Que
 static void __fastcall A5Q3_KillMonsterInstantly(D2UnitStrc * pUnitStrc, ::SGAMEDATA * * pGameStrc) {
     D2MonsterAiStrc* pMonsterAi;
     D2ModeChangeStrc sKillInfo;
-    if (!pUnitStrc || pUnitStrc->eUnitType != UNIT_MONSTER || !pUnitStrc->pUnitData.pUnitDataMonster) {
+    if (!pUnitStrc || UnitGetType(pUnitStrc) != UNIT_MONSTER || !pUnitStrc->pUnitData.pUnitDataMonster) {
       pMonsterAi = 0;
     } else {
       pMonsterAi = pUnitStrc->pUnitData.pUnitDataMonster->pMonsterAi;
@@ -327,7 +328,7 @@ static void Q33_CleanupQuestMonsters(D2QuestDataStrc * pQuestData) {
       D2MonsterAiStrc* pMonsterAi;
       pAnyaUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pSpecificData->nFrozenAnyaGUID);
       if (pAnyaUnit) {
-        if (pAnyaUnit->eUnitType == UNIT_MONSTER && pAnyaUnit->pUnitData.pUnitDataMonster) {
+        if (UnitGetType(pAnyaUnit) == UNIT_MONSTER && pAnyaUnit->pUnitData.pUnitDataMonster) {
           pMonsterAi = pAnyaUnit->pUnitData.pUnitDataMonster->pMonsterAi;
         } else {
           pMonsterAi = 0;
@@ -340,7 +341,7 @@ static void Q33_CleanupQuestMonsters(D2QuestDataStrc * pQuestData) {
 
         Monster::MonsterMode::MONMODE_InitModeChange(pAnyaUnit, eD2MonsterAnimMode_ns::Dead, &sMonsterKill);
         Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pQuestData->pGame, &sMonsterKill, 1);
-        eUnitType = pAnyaUnit->eUnitType;
+        eUnitType = UnitGetType(pAnyaUnit);
         D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pAnyaUnit), eUnitType, pSpecificData->nFrozenAnyaGUID);
         D2Common::Units::RemoveCollision_Vector(pAnyaUnit);
         D2Common::Unit::RemoveUnitFromRoom(pAnyaUnit);
@@ -954,7 +955,7 @@ bool __fastcall Q33_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
 // (fire/light/cold/poison) on the player, then sends the four attribute updates. This is the Scroll of Resistance reward.
 // 1.14d mac: 0023cfdb
 void __fastcall AddBonusResistances(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nBonusValue) {
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, !pUnit ? UNIT_COUNT : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID);
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
     if (!pStatsEx) {
       return;
     }
@@ -1583,7 +1584,7 @@ uint8_t __fastcall Q33_TransformFrozenAnya(::SGAMEDATA * pGame, D2QuestDataStrc 
         pAnyaMonster = QUEST_SpawnMonsterNearCoords(pGame, pA1Q4Specific->nTransformX, pA1Q4Specific->nTransformY, D2Common::Units::UNITS_GetRoom(pFrozenAnyaObj), nFrozenAnyaGUID, 0x20f);
         if (pAnyaMonster) {
           nFrozenAnyaGUID = pFrozenAnyaObj->nUnitGUID;
-          eUnitType = pFrozenAnyaObj->eUnitType;
+          eUnitType = UnitGetType(pFrozenAnyaObj);
           D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pFrozenAnyaObj), eUnitType, nFrozenAnyaGUID);
           D2Common::Unit::RemoveUnitFromRoom(pFrozenAnyaObj);
           ppMapAi = Ai::AiGeneral::GetMonsterMapAi(pAnyaMonster);

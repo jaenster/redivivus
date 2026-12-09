@@ -15,6 +15,7 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -491,7 +492,7 @@ eD2ServerIncomingStatus __fastcall PARTYSCREEN_DispatchAction(::SGAMEDATA * pGam
 
 // 1.14d mac: 00276564
 int __fastcall PARTYSCREEN_ClearHostileRelation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    if ((pUnit && pUnit->eUnitType == UNIT_PLAYER) == 0) {
+    if ((pUnit && UnitGetType(pUnit) == UNIT_PLAYER) == 0) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15);
       exit(-1);
     } else {
@@ -503,7 +504,7 @@ int __fastcall PARTYSCREEN_ClearHostileRelation(::SGAMEDATA * pGame, D2UnitStrc 
 
 // 1.14d mac: 002765e1
 void __fastcall PARTYSCREEN_SetHostileRelation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_PLAYER) {
+    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24);
       exit(-1);
     }
@@ -517,7 +518,7 @@ uint32_t __fastcall PLAYERSCREEN_CheckUnitsCanSeeEachOther(uint32_t dwUnused, D2
     uint32_t nFlags;
     eD2UnitType eUnitTypeA = UNIT_COUNT;
     if (pUnit) {
-      eUnitTypeA = pUnit->eUnitType;
+      eUnitTypeA = UnitGetType(pUnit);
     }
 
     D2UnitStrc* pUnitA = pUnit;
@@ -532,7 +533,7 @@ uint32_t __fastcall PLAYERSCREEN_CheckUnitsCanSeeEachOther(uint32_t dwUnused, D2
         {
           eUnitTypeA = UNIT_COUNT;
           if (pOtherUnit) {
-            eUnitTypeA = pOtherUnit->eUnitType;
+            eUnitTypeA = UnitGetType(pOtherUnit);
           }
 
           pUnitA = pOtherUnit;

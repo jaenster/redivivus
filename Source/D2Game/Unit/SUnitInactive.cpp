@@ -129,6 +129,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 using ::D2Common::Units::GetTypeInline;
 
@@ -427,7 +428,7 @@ static inline int GetMonBaseIdInline(int nMonsterId) {
 }
 
 static inline uint8_t GetComponent10Inline(D2UnitStrc * pUnit) {
-    if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       return pUnit->pUnitData.pUnitDataMonster->Components[10];
     }
 
@@ -435,7 +436,7 @@ static inline uint8_t GetComponent10Inline(D2UnitStrc * pUnit) {
 }
 
 static inline D2UnitDataMonsterStrc * GetMonsterDataInline(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       return pUnit->pUnitData.pUnitDataMonster;
     }
 
@@ -480,7 +481,7 @@ static void __stdcall SUNITINACTIVE_RestoreMonsterStateFromInactive(::SGAMEDATA 
 
     eD2UnitType eUnitType = UNIT_COUNT;
     if (pUnit) {
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
     }
 
     if (eUnitType == UNIT_MONSTER) {
@@ -565,7 +566,7 @@ static void SUNITINACTIVE_SaveMonsterStateToInactive(D2InactiveMonsterRecordStrc
       }
     }
 
-    if (pUnit->eUnitType == UNIT_MONSTER) {
+    if (UnitGetType(pUnit) == UNIT_MONSTER) {
       const int nBaseId = GetMonBaseIdInline(pUnit->nClassId);
       if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
         if (nBaseId == 0x44) {
@@ -588,7 +589,7 @@ using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 
 static inline D2AiGeneralStrc * GetAiGeneralInline(D2UnitStrc * pUnit) {
-    if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       return pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     }
 
@@ -1042,7 +1043,7 @@ void __fastcall SUNITINACTIVE_RoomInit(::SGAMEDATA * pGame, D2RoomStrc * pRoom) 
 // @sourcefile .\UNIT\SUnitInactive.cpp
 // 1.14d mac: 00282b50
 static void __stdcall SUNITINACTIVE_SaveInactiveUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    if (pUnit->eUnitType == UNIT_MONSTER) {
+    if (UnitGetType(pUnit) == UNIT_MONSTER) {
       SUNITINACTIVE_DeactivateMonster(pGame, pUnit);
       return;
     }
@@ -1082,7 +1083,7 @@ static void __stdcall SUNITINACTIVE_SaveInactiveUnit(::SGAMEDATA * pGame, D2Unit
       pList = pNewList;
     }
 
-    const eD2UnitType eUnitType = pUnit->eUnitType;
+    const eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_ITEM) {
       SUNITINACTIVE_SerializeAndDeactivateItem(pGame, pUnit, pList, nullptr);
       return;
@@ -1288,7 +1289,7 @@ static void __stdcall UNITS_ProcessDeadOrInactiveMonster(::SGAMEDATA * pGame, D2
     }
     if (FlagBit_D2UnitStrc_eUnitFlags_31(pUnit)) {
       pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
-      if (pOwnerUnit && pOwnerUnit->eUnitType == UNIT_PLAYER) {
+      if (pOwnerUnit && UnitGetType(pOwnerUnit) == UNIT_PLAYER) {
         pPetRecord = PLAYER::PlayerPets::PETS_HandleDeadPet(pGame, pOwnerUnit, pUnit);
       }
       bShouldSave = FALSE;
@@ -1329,7 +1330,7 @@ void __fastcall SUNITINACTIVE_SaveOrFreeUnit(::SGAMEDATA * pGame, D2UnitStrc * p
     D2RoomStrc* pRoom;
     pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     eD2UnitType eUnitType;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     int nClassId;
     nClassId = pUnit->nClassId;
     BOOL bShouldSave;

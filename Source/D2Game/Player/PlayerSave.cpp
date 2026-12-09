@@ -145,6 +145,7 @@
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -562,7 +563,7 @@ int __fastcall SAVE_SerializeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pU
           return -1;
         }
       }
-      if (pCursorItem && pCursorItem->eUnitType == UNIT_ITEM && D2Common::ITEMS::Items::SerializeItem(pCursorItem, aSerialBuf, sizeof(aSerialBuf), (D2StatListExStrc*)1, 1, 0) < 0) {
+      if (pCursorItem && UnitGetType(pCursorItem) == UNIT_ITEM && D2Common::ITEMS::Items::SerializeItem(pCursorItem, aSerialBuf, sizeof(aSerialBuf), (D2StatListExStrc*)1, 1, 0) < 0) {
         return -1;
       }
 
@@ -643,7 +644,7 @@ int __fastcall SAVE_SerializeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pU
           }
         }
       }
-      if (pCursorItem && pCursorItem->eUnitType == UNIT_ITEM) {
+      if (pCursorItem && UnitGetType(pCursorItem) == UNIT_ITEM) {
         const int32_t nSize = SAVE_SerializeItemIfValid(pGame, pUnit, pCursorItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
         if (nSize < 0) {
           return -1;
@@ -662,7 +663,7 @@ int __fastcall SAVE_SerializeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pU
 
 // 1.14d mac: 00207f3e
 int32_t __fastcall GetCopyInventory(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, uint16_t * pBuffer, int32_t nBufSize, int32_t bParam1, int32_t bParam2, int32_t bParam3) {
-    if (bParam1 && pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+    if (bParam1 && pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       int32_t pCopiedInventory;
       pCopiedInventory = PlayerTrade::CopyInventory(pUnit, (uint8_t*)pBuffer, nBufSize);
       if (pCopiedInventory) {
@@ -2164,7 +2165,7 @@ int32_t __fastcall SEVER_loadFrom_Old_Savegame(::SGAMEDATA * pGame, D2ClientStrc
     int32_t nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
     if (nGold < 0 || nGold > D2Common::Units::GetInventoryGoldLimit(pUnit)) {
       if (pUnit) {
-        if (pUnit->eUnitType == UNIT_PLAYER) {
+        if (UnitGetType(pUnit) == UNIT_PLAYER) {
           D2Common::Units::GetInventoryGoldLimit(pUnit);
         }
         D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
@@ -2174,7 +2175,7 @@ int32_t __fastcall SEVER_loadFrom_Old_Savegame(::SGAMEDATA * pGame, D2ClientStrc
     nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_goldbank, 0);
     if (nGold < 0 || nGold > (int32_t)D2Common::Units::GetStashGoldLimit(pUnit)) {
       if (pUnit) {
-        if (pUnit->eUnitType == UNIT_PLAYER) {
+        if (UnitGetType(pUnit) == UNIT_PLAYER) {
           D2Common::Units::GetStashGoldLimit(pUnit);
         }
         D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_goldbank, 0, 0);

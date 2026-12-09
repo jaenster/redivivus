@@ -166,6 +166,7 @@
 #include "Source/D2Common/Unit.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Win/Src/D2WinFont.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -212,7 +213,7 @@ void __fastcall WALL2_InitUnitGfx(D2UnitStrc * pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x16);
       exit(-1);
     } else {
-      switch (pUnit->eUnitType) {
+      switch (UnitGetType(pUnit)) {
         case UNIT_PLAYER:
 
         case UNIT_OBJECT:
@@ -260,7 +261,7 @@ static uint32_t __stdcall DRAW_WORLD_IsUnitInLineOfSight(D2UnitStrc * pOtherUnit
     int32_t nLOSDraw;
     BOOL bIsBlocked;
     if (pOtherUnit) {
-      switch (pOtherUnit->eUnitType) {
+      switch (UnitGetType(pOtherUnit)) {
         case UNIT_PLAYER:
           pUnit = UNIT::Player::GetPlayerUnit_Net();
         if (pUnit == pOtherUnit || pOtherUnit->eAnimMode.ePlayerMode == Death || pOtherUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
@@ -329,11 +330,11 @@ void __fastcall DRAW_WORLD_Unit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bF
       return;
     }
 
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead && !D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody)) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead && !D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody)) {
       return;
     }
 
-    if (!bForce && pUnit && (int)pUnit->eUnitType > 0 && (int)pUnit->eUnitType <= 2) {
+    if (!bForce && pUnit && (int)UnitGetType(pUnit) > 0 && (int)UnitGetType(pUnit) <= 2) {
       if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_attached)) {
         return;
       }
@@ -356,7 +357,7 @@ void __fastcall DRAW_WORLD_Unit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bF
     const eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
     if (bPerspective) {
       BOOL bOrder = 0;
-      if (pUnit && pUnit->eUnitType == UNIT_OBJECT) {
+      if (pUnit && UnitGetType(pUnit) == UNIT_OBJECT) {
         D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(D2Common::Units::GetClassIdInline(pUnit));
         const int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
         if (pObjectsTxt->OrderFlag[nAnimMode] == 2) {
@@ -669,7 +670,7 @@ static void WALL2_InsertUnitDrawBelow(D2Wall2DrawListStrc * pDrawList, D2UnitStr
     pDVar1->dwType = 0;
     pDVar1->pData = pUnit;
     pDVar1->pNext = 0;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPos = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -679,7 +680,7 @@ static void WALL2_InsertUnitDrawBelow(D2Wall2DrawListStrc * pDrawList, D2UnitStr
     }
 
     pDVar1->nX = nUnitPos * 8;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPos = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -989,7 +990,7 @@ static void __stdcall WALL2_InsertUnitDraw(D2Wall2DrawListStrc * pDrawList, D2Wa
     pDVar1->dwType = 0;
     pDVar1->pData = pUnit;
     pDVar1->pNext = 0;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPos = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -999,7 +1000,7 @@ static void __stdcall WALL2_InsertUnitDraw(D2Wall2DrawListStrc * pDrawList, D2Wa
     }
 
     pDVar1->nX = nUnitPos * 8;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPos = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1035,7 +1036,7 @@ static void __stdcall WALL2_InsertUnitShadowDraw(D2Wall2DrawListStrc * pDrawList
     pDVar1->dwType = 2;
     pDVar1->pData = pUnit;
     pDVar1->pNext = 0;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPos = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1045,7 +1046,7 @@ static void __stdcall WALL2_InsertUnitShadowDraw(D2Wall2DrawListStrc * pDrawList
     }
 
     pDVar1->nX = nUnitPos * 8;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPos = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {

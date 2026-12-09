@@ -11,6 +11,7 @@
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -28,7 +29,7 @@ static void __stdcall SendCastSkillMsg(D2ClientStrc * pClient, D2UnitStrc * pTar
     uint8_t nSkillLevel = (uint8_t)D2Common::Skills::GetSkillLevel(pMonster, pSkill, 1);
     uint32_t nMonsterGUID = !pMonster ? -1 : pMonster->nUnitGUID;
     if (pTarget && GAME::Clients::IsUnitNearClient(pTarget, pClient)) {
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x4C_UnitCastSkill_Target_0x4D_UnitCastSkill_XY(pClient, 1, nMonsterGUID, !pTarget ? UNIT_COUNT : pTarget->eUnitType, !pTarget ? -1 : pTarget->nUnitGUID, eSkillId, 0, nSkillLevel, 0);
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x4C_UnitCastSkill_Target_0x4D_UnitCastSkill_XY(pClient, 1, nMonsterGUID, !pTarget ? UNIT_COUNT : UnitGetType(pTarget), !pTarget ? -1 : pTarget->nUnitGUID, eSkillId, 0, nSkillLevel, 0);
     } else {
       GAME::SCmd::NET_D2GS_SERVER_Send_0x4D_SKILL_XY(pClient, 1, nMonsterGUID, D2Common::PATH::DynamicPath::GetXSP1(pMonster->pPath.pDynamicPath), D2Common::PATH::DynamicPath::GetYSP1(pMonster->pPath.pDynamicPath), (uint16_t)eSkillId, 0, nSkillLevel, 0);
     }
@@ -173,7 +174,7 @@ void __fastcall MONSTER_SendUpdateToClient(::SGAMEDATA * pGame, D2UnitStrc * pUn
     uint32_t dwTmp;
     if (pTargetUnit) {
       byMoveParam2 = pModeFields[5];
-      wTargetX = pTargetUnit->eUnitType;
+      wTargetX = UnitGetType(pTargetUnit);
       nTargetY = pTargetUnit->nUnitGUID;
       dwTmp = 0x68;
       switch (eAnimMode) {

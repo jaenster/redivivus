@@ -6,6 +6,7 @@
 #include "Source/Fog/Fog.h"
 #include "Source/Storm/Storm.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -43,7 +44,7 @@ void __fastcall Unreferenced_0053b140(D2BitBufferStrc * pBitBuffer, uint16_t nVa
 }
 
 int * __fastcall Unreferenced_0053b180(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       return &pUnit->pUnitData.pUnitDataMonster->nOwnerGUID;
     }
 

@@ -166,6 +166,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -314,7 +315,7 @@ uint32_t UNITMODE_CanInterruptSkill_Extern(D2UnitStrc * pUnit) {
 // 1.14d mac: 001279ca
 BOOL __fastcall HandleMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2ServerMessageHandleStrc * pMessage, int32_t eNeutralMode) {
     BOOL nResult;
-    switch (pUnit->eUnitType) {
+    switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
         nResult = Player::PlayerMessage(nMessageType, pUnit, pMessage, eNeutralMode);
       return nResult;
@@ -358,7 +359,7 @@ static BOOL UNITMODE_IsTargetInActionRange(D2UnitStrc * pUnit, D2UnitStrc * pUni
     }
 
     check_interact_range:
-    if (pUnit && pUnit->eUnitType == UNIT_OBJECT) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_OBJECT) {
       bResult = D2Common::Units::IsObjectInInteractRange(pUnit2, pUnit);
       if (bResult) {
         bResult = D2Common::Units::TestCollisionBetweenInteractingUnits(pUnit2, pUnit, 0x804);
@@ -382,7 +383,7 @@ void __fastcall UNITMODE_ShowElementalHitOverlay(D2UnitStrc * pUnit, int32_t nAn
     if (!pUnit) {
       return;
     }
-    if (pUnit->eUnitType == UNIT_PLAYER) {
+    if (UnitGetType(pUnit) == UNIT_PLAYER) {
       if (!nAnimMode || nAnimMode == 4) {
         goto add_hit_overlay;
       }
@@ -392,7 +393,7 @@ void __fastcall UNITMODE_ShowElementalHitOverlay(D2UnitStrc * pUnit, int32_t nAn
         bIsHitMode = true;
       }
     } else {
-      if (pUnit->eUnitType != UNIT_MONSTER) {
+      if (UnitGetType(pUnit) != UNIT_MONSTER) {
         return;
       }
       if (!nAnimMode || nAnimMode == 3) {
@@ -499,7 +500,7 @@ void __fastcall UNITMODE_SendWalkToPosition(D2UnitStrc * pUnit, int32_t nTargetX
     int32_t nWalkMsgId;
     D2ServerMessageHandleStrc msg;
     eD2UnitType eUnitType;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     int bMoved;
     bMoved = 0;
     int32_t nPosX;
@@ -520,7 +521,7 @@ void __fastcall UNITMODE_SendWalkToPosition(D2UnitStrc * pUnit, int32_t nTargetX
       bMoved = 1;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosDelta = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -537,7 +538,7 @@ void __fastcall UNITMODE_SendWalkToPosition(D2UnitStrc * pUnit, int32_t nTargetX
       bMoved = 1;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_MONSTER) {
       uint32_t bCanMove;
       bCanMove = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(pUnit->nClassId, 2);
@@ -615,7 +616,7 @@ void __fastcall UNITMODE_ExecuteSkillAction(eD2UnitModeAction nActionType, D2Uni
       case UNITMODEACTION_ITEM_INTERACT:
         if (nTargetOrX == UNIT_ITEM) {
           D2UnitStrc* pItemUnit = CUnit::UNITS_FindClientSideUnit(nTargetGUIDOrY, UNIT_ITEM);
-          if (pItemUnit && pItemUnit->eUnitType == UNIT_ITEM && !D2Common::Units::CheckFlags(pItemUnit, UNITFLAG_TARGETABLE)) {
+          if (pItemUnit && UnitGetType(pItemUnit) == UNIT_ITEM && !D2Common::Units::CheckFlags(pItemUnit, UNITFLAG_TARGETABLE)) {
             return;
           }
         }
@@ -668,7 +669,7 @@ void __fastcall UNITMODE_ExecuteSkillAction(eD2UnitModeAction nActionType, D2Uni
     }
 
     if (nMessageType == 1 || nMessageType == 0x17) {
-      if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer && pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId == UNITMODEACTION_ITEM_INTERACT) {
+      if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer && pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId == UNITMODEACTION_ITEM_INTERACT) {
         return;
       }
     }
@@ -694,7 +695,7 @@ void __fastcall UNITMODE_ExecuteSkillAction(eD2UnitModeAction nActionType, D2Uni
       ClickWithSkillOnUnitOrCoord(nActionType, pUnit, nTargetOrX, nTargetGUIDOrY, dwUnused);
     }
 
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
       pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
       pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = 0;
@@ -870,7 +871,7 @@ static void UNITMODE_ExecuteAttackAndQueueSkill(D2UnitStrc * pUnit, int32_t eQue
     } else {
       UNITMODE_ExecuteSkillAction(UNITMODEACTION_ATTACK, pUnit, eTargetType, nTargetGUID, 0);
     }
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       D2UnitDataPlayerStrc* pPlayerData = pUnit->pUnitData.pUnitDataPlayer;
       pPlayerData->bHasPendingInteract = 1;
       pPlayerData->eQueuedSkillId = eQueuedSkill;
@@ -889,7 +890,7 @@ void __fastcall UNITMODE_ExecuteDeferredAction(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return;
     }
-    if (pUnit->eUnitType != UNIT_PLAYER) {
+    if (UnitGetType(pUnit) != UNIT_PLAYER) {
       return;
     }
 
@@ -905,7 +906,7 @@ void __fastcall UNITMODE_ExecuteDeferredAction(D2UnitStrc * pUnit) {
     eD2UnitModeAction nActionType = pPlayerData->eQueuedSkillId;
     eD2UnitType eTargetType = pPlayerData->eTargetUnitType;
     D2UnitStrc* pTargetUnit = CUnit::UNITS_FindClientSideUnit(nUnitGUID, eTargetType);
-    if (pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+    if (UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       D2UnitDataPlayerStrc* pClearData = pUnit->pUnitData.pUnitDataPlayer;
       pClearData->eQueuedSkillId = 0;
       pClearData->bHasPendingInteract = 0;

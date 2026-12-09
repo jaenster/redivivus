@@ -67,6 +67,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/A2Q7.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 using ::D2Common::Units::GetTypeInline;
 
@@ -233,7 +234,7 @@ BOOL __fastcall QUEST_AttachToUnitByQuestId(::SGAMEDATA * pGame, D2UnitStrc * pU
     if (pQuestData) {
       eUnitType = UNIT_COUNT;
       if (pUnit) {
-        eUnitType = pUnit->eUnitType;
+        eUnitType = UnitGetType(pUnit);
       }
       if (nQuestNoInternal == QUESTINT_TheSearchForCain) {
         if (eUnitType == UNIT_OBJECT && pUnit && pUnit->nClassId == 0x3d) {
@@ -398,11 +399,11 @@ void __fastcall QUEST_OnMonsterKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     questArg2.pGame = pGame;
     questArg2.nEvent = 8;
     questArg2.pTarget = pUnit;
-    if (pKiller && pKiller->eUnitType == UNIT_PLAYER) {
+    if (pKiller && UnitGetType(pKiller) == UNIT_PLAYER) {
       questArg2.pPlayer = pKiller;
     } else {
       questArg2.pPlayer = nullptr;
-      if (pKiller && pKiller->eUnitType == UNIT_MONSTER) {
+      if (pKiller && UnitGetType(pKiller) == UNIT_MONSTER) {
         int32_t nOwnerType;
         uint32_t nOwnerGUID;
         Ai::AiGeneral::AIGENERAL_GetOwnerData(pKiller, &nOwnerGUID, &nOwnerType);
@@ -899,7 +900,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD_Prepare(::SGAMEDATA * 
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00214e8a
 uint32_t __fastcall QUEST_NpcWantsInteract(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pNpcUnit) {
-    const bool bIsPlayer = pUnit && pUnit->eUnitType == UNIT_PLAYER;
+    const bool bIsPlayer = pUnit && UnitGetType(pUnit) == UNIT_PLAYER;
     if (!bIsPlayer) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ec);
       exit(-1);
@@ -1638,7 +1639,7 @@ void __fastcall FindSpawnableLocation(D2RoomStrc * pRoom, POINT * pPoint, uint32
 }
 
 void __fastcall Unreferenced_005454e0(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), !pUnit ? UNIT_COUNT : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID);
+    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
     D2Common::Units::RemoveCollision_Vector(pUnit);
     D2Common::Unit::RemoveUnitFromRoom(pUnit);
     if (pUnit) {
@@ -1982,7 +1983,7 @@ D2UnitStrc * __fastcall QUEST_SpawnSuperUniqueAtPoint(::SGAMEDATA * pGame, D2Uni
 
 // 1.14d mac: 00217143
 void __fastcall QUEST_DispatchPresetObjectLoad(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2MapAIStrc * pMapAI) {
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_OBJECT) {
+    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_OBJECT) {
       return;
     }
 
@@ -2449,7 +2450,7 @@ void __fastcall QUEST_ProcessActTransition(::SGAMEDATA * pGame, D2UnitStrc * pUn
     D2QuestDataStrc* pQuestDataIter;
     D2QuestArgStrc pQuestCallback;
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
-    if ((pMonster ? pMonster->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pMonster ? UnitGetType(pMonster) : UNIT_COUNT) != UNIT_MONSTER) {
       return;
     }
 

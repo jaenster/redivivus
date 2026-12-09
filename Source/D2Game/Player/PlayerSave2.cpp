@@ -26,6 +26,7 @@
 #include "Source/D2Game/Game/Server.data.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Common/Items/Items.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -551,7 +552,7 @@ int __fastcall MakeSaveFile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * p
     uint8_t* pBuffer = aBuffer;
     *nStartOffset = 0;
     int nResult;
-    if (!pUnit || pUnit->eUnitType != UNIT_PLAYER) {
+    if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER) {
       nResult = 2;
     } else if (!(nResult = SaveHeader(pGame, pUnit, &pSection, pEnd))
         && !(nResult = SaveQuests(pGame, pUnit, &pSection, pEnd))
@@ -1392,7 +1393,7 @@ void __fastcall SetStatsAndHotkeys(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, 
     int iHotkey;
     iHotkey = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
     if ((iHotkey < 0 || (nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit) , iHotkey > (int)nGoldLimit)) && pUnit) {
-      if (pUnit->eUnitType == UNIT_PLAYER) {
+      if (UnitGetType(pUnit) == UNIT_PLAYER) {
         D2Common::Units::GetInventoryGoldLimit(pUnit);
       }
 
@@ -1407,7 +1408,7 @@ void __fastcall SetStatsAndHotkeys(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, 
       }
     }
     if (pUnit) {
-      if (pUnit->eUnitType == UNIT_PLAYER) {
+      if (UnitGetType(pUnit) == UNIT_PLAYER) {
         D2Common::Units::GetStashGoldLimit(pUnit);
       }
 
@@ -1571,7 +1572,7 @@ int32_t __fastcall PLAYERSAVE_LoadModernFormat(::SGAMEDATA * pGame, D2ClientStrc
       if (pUnit) {
         if (D2Common::Units::UNITS_GetRoom(pUnit)) {
           const int32_t nUnitGUID = pUnit->nUnitGUID;
-          const eD2UnitType eUnitType = pUnit->eUnitType;
+          const eD2UnitType eUnitType = UnitGetType(pUnit);
           D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), eUnitType, nUnitGUID);
         }
 

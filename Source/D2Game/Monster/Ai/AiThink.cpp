@@ -240,6 +240,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 #endif
 
 #include "Source/D2Game/Monster/Ai/AI.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 namespace D2Game::Monster::AI {
 
@@ -282,7 +283,7 @@ D2UnitStrc * __fastcall AI_FindClosestAllyOfSameType(int nUnusedCtx, D2UnitStrc 
     int32_t nBaseIdCandidate;
     BOOL BVar1;
     uint32_t pDistSqAsPtr;
-    if (pCandidate && pCandidate->eUnitType == UNIT_MONSTER && pUnit != pCandidate) {
+    if (pCandidate && UnitGetType(pCandidate) == UNIT_MONSTER && pUnit != pCandidate) {
       int32_t nBaseIdUnit;
       nBaseIdUnit = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pUnit);
       nBaseIdCandidate = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pCandidate);
@@ -522,7 +523,7 @@ BOOL __fastcall MonsterIsBossHasCloseByPlayerTarget(::SGAMEDATA * pGame, D2UnitS
 
     isBoss = TRUE;
     react_to_close_player:
-    /* 0xfa == 250 == summoner */ if ((pUnit && (nClassId = pUnit->nClassId , nClassId >= 0) && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nClassId == 0xfa || isBoss) && (uint32_t)pAiParam->nDistanceToTarget < 0x14 && pAiParam->pTarget && pAiParam->pTarget->eUnitType == UNIT_PLAYER) {
+    /* 0xfa == 250 == summoner */ if ((pUnit && (nClassId = pUnit->nClassId , nClassId >= 0) && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nClassId == 0xfa || isBoss) && (uint32_t)pAiParam->nDistanceToTarget < 0x14 && pAiParam->pTarget && UnitGetType(pAiParam->pTarget) == UNIT_PLAYER) {
       bBossCheck = GetFlagBit(pAiParam->pMonsterAiGeneral, 0x10);
       if (!bBossCheck) {
         UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x10, nullptr);
@@ -1720,7 +1721,7 @@ D2AiListStrc * __fastcall MONSTERAI_GetAiFunctionFromTable(D2UnitStrc * pUnit, i
 
     BOOL _bCanSwitchAI;
     bool bCanSwitchAI;
-    D2MonStatsTxt* pMonStatsTxt = !pUnit || pUnit->eUnitType != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster ? 0 : pUnit->pUnitData.pUnitDataMonster->pMonStatsTxt;
+    D2MonStatsTxt* pMonStatsTxt = !pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster ? 0 : pUnit->pUnitData.pUnitDataMonster->pMonStatsTxt;
     if (!nFunctionId) {
       short int wAiIndex = pMonStatsTxt->AI;
       D2LUA_AI_OVERLAY(pUnit, wAiIndex);

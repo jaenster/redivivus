@@ -152,6 +152,7 @@
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 using ::D2Common::Units::GetGUIDInline;
 
@@ -360,7 +361,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x68_UNITCHANGE_MONSTERIDPATH(D2ClientStrc 
     sPacket.dwTargetGUID = dwTargetGUID;
     D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(Clients::CLIENT_GetGame(pClient), UNIT_MONSTER, nMonsterGUID);
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitCoord = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -370,7 +371,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x68_UNITCHANGE_MONSTERIDPATH(D2ClientStrc 
     }
 
     sPacket.wX = (uint16_t)nUnitCoord;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitCoord = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -923,7 +924,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x21_SETSKILLLEVEL(D2ClientStrc * pClient, 
     }
     if (!pClient) {
       D2UnitStrc* pOwnerUnit;
-      if (pUnit->eUnitType != UNIT_MONSTER) {
+      if (UnitGetType(pUnit) != UNIT_MONSTER) {
         return;
       }
 
@@ -1154,7 +1155,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x5B_PlayerJoin(D2ClientStrc * pClient, D2U
     size_t nPacketSize = offsetof(D2GSPacketSrv0x5B, szGuildTag) + (szGuildName - packet.szGuildTag) + strlen(szGuildName) + 1;
     packet.nPacketLength = (short int)nPacketSize;
     SCMD_QueuePacketForClient(pClient, &packet.nPacketId, nPacketSize);
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       PLAYER::PlayerPets::PLAYERPETS_SendPetListToClient(pClient, pUnit);
     }
 }
@@ -1319,7 +1320,7 @@ static BOOL __stdcall SCMD_DispatchUnitPartyData(D2UnitStrc * pUnit, D2UnitStrc 
       exit(-1);
     }
 
-    switch (pUnit2->eUnitType) {
+    switch (UnitGetType(pUnit2)) {
       case UNIT_PLAYER:
         return SCMD_ShouldSendPartyLifeUpdate(pUnit2, nUnitLife, eLevel, pUnit);
       case UNIT_MONSTER:
@@ -1343,7 +1344,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo(D2
     D2GSPacketSrv0x7F tPacket7F;
     memset(&tPacket7F, 0, sizeof(tPacket7F));
     tPacket7F.nPacketId = 0x7f;
-    if (pUnit->eUnitType == UNIT_PLAYER) {
+    if (UnitGetType(pUnit) == UNIT_PLAYER) {
       tPacket7F.nUnitType = 1;
     }
     tPacket7F.nUnitGUID = pUnit->nUnitGUID;
@@ -1390,7 +1391,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX(D2ClientStrc * pClient, D2U
     sPacket.nItemGUID = nItemGUIDValue;
     eD2UnitType eOwnerType = UNIT_COUNT;
     if (pUnit) {
-      eOwnerType = pUnit->eUnitType;
+      eOwnerType = UnitGetType(pUnit);
     }
 
     sPacket.nOwnerUnitType = eOwnerType;
@@ -1543,7 +1544,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x42_DESTROYHANDITEM(D2ClientStrc * pClient
     aPacket.nPacketId = 'B';
     eD2UnitType eType = UNIT_COUNT;
     if (pUnit) {
-      eType = pUnit->eUnitType;
+      eType = UnitGetType(pUnit);
     }
     aPacket.nUnitType = static_cast<uint8_t>(eType);
     int32_t nGuid;
@@ -1573,7 +1574,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x47_ITEMUPDATEMODIFIERS(D2ClientStrc * pCl
     sPacket.nPacketId = 0x47;
     eD2UnitType eType = UNIT_COUNT;
     if (pUnit) {
-      eType = pUnit->eUnitType;
+      eType = UnitGetType(pUnit);
     }
     sPacket.eUnitType = static_cast<uint8_t>(eType);
     int32_t nGuid;
@@ -1596,7 +1597,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x48_ITEMUPDATEREQUIREMENTSMET(D2ClientStrc
     sPacket.nPacketId = 0x48;
     eD2UnitType eType = UNIT_COUNT;
     if (pUnit) {
-      eType = pUnit->eUnitType;
+      eType = UnitGetType(pUnit);
     }
     sPacket.eUnitType = static_cast<uint8_t>(eType);
     int32_t nGuid;
@@ -1620,7 +1621,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x7D_SETITEMBROKEN(D2ClientStrc * pClient, 
     aPacket.nPacketId = 0x7d;
     int32_t nOwnerType = UNIT_COUNT;
     if (pUnit) {
-      nOwnerType = pUnit->eUnitType;
+      nOwnerType = UnitGetType(pUnit);
     }
     aPacket.nOwnerUnitType = static_cast<uint8_t>(nOwnerType);
     uint32_t dwOwnerGUID;
@@ -2253,7 +2254,7 @@ static_assert(sizeof(D2GSPacketSrv0xAC) == 0x101, "D2GSPacketSrv0xAC is 0x101 by
 void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = UNIT_COUNT;
     if (pUnit) {
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
     }
     if (eUnitType != UNIT_MONSTER) {
       return;
@@ -2264,7 +2265,7 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
     tPacket.nUnitGUID = pUnit->nUnitGUID;
     tPacket.nClassId = (uint16_t)D2Common::Units::GetClassIdInline(pUnit);
     int nPosX;
-    switch ((int)pUnit->eUnitType) {
+    switch ((int)UnitGetType(pUnit)) {
       case UNIT_OBJECT:
       case UNIT_ITEM:
       case UNIT_WARP:
@@ -2277,7 +2278,7 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
 
     tPacket.nPosX = (uint16_t)nPosX;
     int nPosY;
-    switch ((int)pUnit->eUnitType) {
+    switch ((int)UnitGetType(pUnit)) {
       case UNIT_OBJECT:
       case UNIT_ITEM:
       case UNIT_WARP:
@@ -2305,7 +2306,7 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
     if (Monster::CheckComponents(pUnit)) {
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
       uint8_t* pComponents = nullptr;
-      if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+      if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
         pComponents = pUnit->pUnitData.pUnitDataMonster->Components;
       }
       if (pComponents) {
@@ -2348,7 +2349,7 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 8);
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, Monsters::GetNameSeed(pUnit), 16);
       D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
-      if (pOwner && pOwner->eUnitType == UNIT_PLAYER && PLAYER::PlayerPets::GetOwnersPetType(pOwner, tPacket.nUnitGUID) == 7) {
+      if (pOwner && UnitGetType(pOwner) == UNIT_PLAYER && PLAYER::PlayerPets::GetOwnersPetType(pOwner, tPacket.nUnitGUID) == 7) {
         Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
         Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, pOwner->nUnitGUID, 32);
       } else {

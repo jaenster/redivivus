@@ -24,6 +24,7 @@
 #include "Source/D2Client/UI/EscMenu.data.h"
 #include "Source/D2Client/UI/MiniPanel.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -580,7 +581,7 @@ void __stdcall INPUT_MiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
     }
 
     if (gnMiniPanelButtonFrame[nButtonIndex] != 7) {
-      if (pPlayer->eUnitType != UNIT_PLAYER || pPlayer->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
+      if (UnitGetType(pPlayer) != UNIT_PLAYER || pPlayer->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
         goto consume_click;
       }
 

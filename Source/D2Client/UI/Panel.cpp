@@ -37,6 +37,7 @@
 #include "Source/D2Client/UI/Party.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -473,7 +474,7 @@ void __stdcall PANEL_DrawHealthOrb() {
     int nPercentHideFromBottom = nLife * 0x50 / nMaxLife;
     if (nPercentHideFromBottom >= 0x1 && nPercentHideFromBottom <= 0x2) {
       pUnit = UNIT::Player::GetPlayerUnit_UI();
-      if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
+      if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
         nPercentHideFromBottom = 2;
       }
     }
@@ -1186,7 +1187,7 @@ void __stdcall PANEL_DrawPanelLayout() {
       int nLife = PANEL_GetSmoothedStatValue(UNITSTAT_hitpoints) >> 8;
       int nMaxLife = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pPlayer) >> 8;
       D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
-      if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead && nLife >= 0 && nLife <= 1) {
+      if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead && nLife >= 0 && nLife <= 1) {
         nLife = 1;
       }
 
@@ -1783,7 +1784,7 @@ void __stdcall PANEL_DrawBottomPanel() {
 
         pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemInBeltSlot(pInventory, nSlotIndex);
         if (pItem) {
-          eUnitType = pItem->eUnitType;
+          eUnitType = UnitGetType(pItem);
           if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
             nBeltState = pItem->pPath.pStaticPath->nPosX;
           } else if (pItem->pPath.pDynamicPath) {

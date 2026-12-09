@@ -19,6 +19,7 @@
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Quests/A4Q1.h"
 #include "Source/D2Game/Quests/A4Q3.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -808,7 +809,7 @@ static void __stdcall Q27_ActivateAllSealsKillChaos(D2QuestDataA4Q2Strc * pQuest
         pNextUnit = pRoom->pUnitList;
         while (pUnit = pNextUnit) {
           pNextUnit = pUnit->pRoomNext;
-          if (pUnit->eUnitType == UNIT_MONSTER && pUnit->nClassId != 0xf3) {
+          if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->nClassId != 0xf3) {
             bMonDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
             if (!bMonDead) {
               nMonAlignment = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit);

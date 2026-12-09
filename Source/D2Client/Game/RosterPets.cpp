@@ -11,6 +11,7 @@
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -303,8 +304,8 @@ uint32_t __fastcall ROSTER_AreUnitsHostile(D2UnitStrc * pUnit, D2UnitStrc * pRos
 
     const int nUnitGUID = pUnit->nUnitGUID;
     if (!pPet) {
-      const eD2UnitType eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_MONSTER && pRosterUnit->eUnitType == eUnitType && D2Common::PATH::Path::IsAllyOf(pUnit, pRosterUnit)) {
+      const eD2UnitType eUnitType = UnitGetType(pUnit);
+      if (eUnitType == UNIT_MONSTER && UnitGetType(pRosterUnit) == eUnitType && D2Common::PATH::Path::IsAllyOf(pUnit, pRosterUnit)) {
         return 0;
       }
 

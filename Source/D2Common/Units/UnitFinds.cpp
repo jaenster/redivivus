@@ -14,6 +14,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -98,7 +99,7 @@ D2UnitStrc * __stdcall FindUnitInNeighboredRooms(D2RoomStrc * pRoom, eD2UnitType
     DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoom);
     for (int nAdjacentRoomIdx = 0; nAdjacentRoomIdx < nRoom; nAdjacentRoomIdx++) {
       for (D2UnitStrc* pUnitIter = ppAdjacentRooms[nAdjacentRoomIdx]->pUnitList; pUnitIter; pUnitIter = pUnitIter->pRoomNext) {
-        if ((!pUnitIter ? UNIT_COUNT : pUnitIter->eUnitType) == eUnitType && (!pUnitIter ? -1 : pUnitIter->nClassId) == nClassId) {
+        if ((!pUnitIter ? UNIT_COUNT : UnitGetType(pUnitIter)) == eUnitType && (!pUnitIter ? -1 : pUnitIter->nClassId) == nClassId) {
           return pUnitIter;
         }
       }
@@ -303,7 +304,7 @@ int32_t __stdcall TestUnit(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg)
       return 0;
     }
 
-    switch (pTestUnit->eUnitType) {
+    switch (UnitGetType(pTestUnit)) {
       case UNIT_PLAYER:
         if (!(pArgs->nFlags & 1U)) {
           return 0;

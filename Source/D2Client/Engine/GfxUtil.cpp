@@ -186,6 +186,7 @@ static int gArmTypeTokens[3] = {}; D2_STATIC_GUARD(gArmTypeTokens, "gArmTypeToke
 // The shared unit getters, included beside their only users: the header's own note explains why
 // its unused statics stay out of the rest of the TU.
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 namespace D2Client::Engine::GfxUtil {
 
@@ -224,7 +225,7 @@ static void GFXUTIL_PadTokenString(char * szText1, char * szText2) {
 }
 
 uint8_t __fastcall GFXUTIL_GetCompositePaletteIndex(D2UnitStrc * pUnit, uint8_t byComponent) {
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && byComponent < 0x10 && pUnit->pUnitData.pUnitDataMonster) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && byComponent < 0x10 && pUnit->pUnitData.pUnitDataMonster) {
       return pUnit->pUnitData.pUnitDataMonster->Components[byComponent];
     }
 
@@ -850,7 +851,7 @@ uint32_t __fastcall GFXUTIL_GetCofDrawOrder(uint8_t * pbCof, uint32_t nComponent
 
 // 1.14d mac: 0006af54
 int __fastcall GFXUTIL_IsValidUnitType(D2UnitStrc * pUnit) {
-    if (pUnit && (int)pUnit->eUnitType >= 0 && (int)pUnit->eUnitType <= 2) {
+    if (pUnit && (int)UnitGetType(pUnit) >= 0 && (int)UnitGetType(pUnit) <= 2) {
       return 1;
     }
 
@@ -1229,7 +1230,7 @@ static BOOL __stdcall GFXUTIL_BuildCofParams(D2UnitStrc * pUnit, D2GfxDataStrc *
     eD2UnitType eEffectiveUnitType;
     eEffectiveUnitType = UNIT_COUNT;
     if (pUnit) {
-      eEffectiveUnitType = pUnit->eUnitType;
+      eEffectiveUnitType = UnitGetType(pUnit);
       uSlotC.nEffectiveClassId = pUnit->nClassId;
       nEffectiveMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
       D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eEffectiveUnitType, &uSlotC.nEffectiveClassId, &nEffectiveMode, ".\\ENGINE\\GfxUtil.cpp", 0x2f0);

@@ -134,6 +134,7 @@
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Player/PlayerModes.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -265,7 +266,7 @@ void __fastcall SERVER_LinkServerPlayerUnitToClient(D2ClientStrc * pClient, D2Un
       exit(-1);
     }
     if (pUnit) {
-      pClient->nPlayerType = pUnit->eUnitType;
+      pClient->nPlayerType = UnitGetType(pUnit);
       pClient->dwPlayerGUID = pUnit->nUnitGUID;
       pClient->pPlayer = pUnit;
       return;
@@ -277,7 +278,7 @@ void __fastcall SERVER_LinkServerPlayerUnitToClient(D2ClientStrc * pClient, D2Un
 using ::D2Common::Units::GetGUIDInline;
 
 static void __stdcall CLIENT_SendHandshakePacket0x0B(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
-    SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(pClient, 0xb, !pUnit ? 6 : pUnit->eUnitType, GetGUIDInline(pUnit));
+    SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(pClient, 0xb, !pUnit ? 6 : UnitGetType(pUnit), GetGUIDInline(pUnit));
 }
 
 // 1.14d mac: 001a8442
@@ -543,7 +544,7 @@ static void __stdcall CLIENT_PopulateVisibilityPacketBuffer(D2UnitProximityNodeS
       int32_t wCoord;
       byUnitType = '\x06';
       if (ppnSlotCursor->pUnit) {
-        byUnitType = ppnSlotCursor->pUnit->eUnitType;
+        byUnitType = UnitGetType(ppnSlotCursor->pUnit);
       }
 
       pClient->nPacketBuffer.aEntries[pClient->nPacketBuffer.nCount].nUnitType = (uint8_t)byUnitType;
@@ -555,7 +556,7 @@ static void __stdcall CLIENT_PopulateVisibilityPacketBuffer(D2UnitProximityNodeS
 
       pClient->nPacketBuffer.aEntries[pClient->nPacketBuffer.nCount].nUnitGUID = nCoord;
       pSlotUnit = ppnSlotCursor->pUnit;
-      eUnitType = pSlotUnit->eUnitType;
+      eUnitType = UnitGetType(pSlotUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         wCoord = pSlotUnit->pPath.pStaticPath->nPosX;
       } else if (pSlotUnit->pPath.pDynamicPath) {
@@ -566,7 +567,7 @@ static void __stdcall CLIENT_PopulateVisibilityPacketBuffer(D2UnitProximityNodeS
 
       pClient->nPacketBuffer.aEntries[pClient->nPacketBuffer.nCount].nX = (uint16_t)wCoord;
       pSlotUnit = ppnSlotCursor->pUnit;
-      eUnitType = pSlotUnit->eUnitType;
+      eUnitType = UnitGetType(pSlotUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosY = pSlotUnit->pPath.pStaticPath->nPosY;
       } else if (pSlotUnit->pPath.pDynamicPath) {
@@ -1617,7 +1618,7 @@ void __fastcall CLIENT_PlacePlayerInRoom(D2ClientStrc * pClient, D2UnitStrc * pU
     UNIT::SUnit::UNITS_PlaceUnitInRoom(pUnit, nSpawnX, nSpawnY, pGame, pRoom, 0);
     pClient->fClientFlags &= -2;
     const uint32_t nUnitGUID = pUnit->nUnitGUID;
-    const eD2UnitType eUnitType = pUnit ? pUnit->eUnitType : UNIT_COUNT;
+    const eD2UnitType eUnitType = pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
     SCmd::NET_D2GS_SERVER_Send_0x15_WarpXY(pClient, '\x15', eUnitType, nUnitGUID, (uint16_t)nSpawnX, (uint16_t)nSpawnY, '\x01');
     SCmd::NET_D2GS_SERVER_Send_0x7E_LoadMonsterCof(pClient, pGame->dwMonSeed);
 
@@ -1768,11 +1769,11 @@ int32_t __fastcall CLIENT_LoadCharacterAndSendGameData(D2ClientStrc * pClient, :
       pPlayerData = D2Common::Units::GetPlayerData(pPlayerUnitOut);
       if (pPlayerData) {
         uPortalFlags = !pPlayerUnitOut ? -1 : pPlayerUnitOut->nUnitGUID;
-        byUnitType = !pPlayerUnitOut ? '\x06' : pPlayerUnitOut->eUnitType;
+        byUnitType = !pPlayerUnitOut ? '\x06' : UnitGetType(pPlayerUnitOut);
 
         SCmd::NET_D2GS_SERVER_Send_0x23_SetSkill(pClient, byUnitType, uPortalFlags, '\x01', (short int)pPlayerData->eLeftSkillId, pPlayerData->nLeftSkillOwnerGUID);
         uPortalFlags = !pPlayerUnitOut ? -1 : pPlayerUnitOut->nUnitGUID;
-        byUnitType = !pPlayerUnitOut ? '\x06' : pPlayerUnitOut->eUnitType;
+        byUnitType = !pPlayerUnitOut ? '\x06' : UnitGetType(pPlayerUnitOut);
 
         SCmd::NET_D2GS_SERVER_Send_0x23_SetSkill(pClient, byUnitType, uPortalFlags, '\0', (short int)pPlayerData->eRightSkillId, pPlayerData->nRightSkillOwnerGUID);
       }
@@ -2036,7 +2037,7 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
       PLAYER::PlayerTrade::PLRTRADE_AbortTrade(pGame, pUnit);
       D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
       if (pRoom) {
-        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, pUnit->eUnitType, pUnit->nUnitGUID);
+        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UnitGetType(pUnit), pUnit->nUnitGUID);
       }
 
       UNIT::SUnit::FreeServerUnit(pClient->pGame, pUnit);
@@ -2122,7 +2123,7 @@ void __fastcall UnusedClientJoinGame(D2ClientStrc * pClient, int nClass) {
     pUnit = CLIENTS_GetControlUnit(pClient, 0);
     pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     pClient->nClass = (uint8_t)nClass;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nSpawnX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -2131,7 +2132,7 @@ void __fastcall UnusedClientJoinGame(D2ClientStrc * pClient, int nClass) {
       nSpawnX = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nSpawnY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -2141,7 +2142,7 @@ void __fastcall UnusedClientJoinGame(D2ClientStrc * pClient, int nClass) {
     }
 
     nOldUnitGUID = pUnit->nUnitGUID;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     pGame = pClient->pGame;
     D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), eUnitType, nOldUnitGUID);
     UNIT::SUnit::FreeServerUnit(pGame, pUnit);

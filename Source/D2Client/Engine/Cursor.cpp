@@ -16,6 +16,7 @@
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/Engine/Cursor.data.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -446,7 +447,7 @@ void __stdcall DrawCursor() {
     if (!gnCursorInitialized) {
       return;
     }
-    if (!pCursorItem || pCursorItem->eUnitType != UNIT_ITEM || ItemTypeOnHand >= 6 || ItemTypeOnHand >= 8) {
+    if (!pCursorItem || UnitGetType(pCursorItem) != UNIT_ITEM || ItemTypeOnHand >= 6 || ItemTypeOnHand >= 8) {
       CursorData[nCursorDataIndex].pFunction();
     } else {
       int32_t nResult;
@@ -477,7 +478,7 @@ void __stdcall UI_DrawCursorWithItem() {
     }
 
     D2GfxDataStrc sGfxData;
-    if (pCursorItem && pCursorItem->eUnitType == UNIT_ITEM) {
+    if (pCursorItem && UnitGetType(pCursorItem) == UNIT_ITEM) {
       memset(&sGfxData, 0, sizeof(sGfxData));
       int nOutValue;
       if (Engine::GfxUtil::DC6_AssignParams(&sGfxData, pCursorItem, nullptr, 0, 0, &nOutValue, '\x01', -1) && D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1)) {

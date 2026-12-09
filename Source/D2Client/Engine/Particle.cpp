@@ -8,6 +8,7 @@
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -280,9 +281,9 @@ void __stdcall PARTICLE_UpdatePosition(D2UnitStrc * pUnit) {
         int32_t nSpriteOffsetX = 0;
         int32_t nSpriteOffsetY = 0;
         int nSpriteLayer = 8;
-        switch (!pUnit ? UNIT_COUNT : pUnit->eUnitType) {
+        switch (!pUnit ? UNIT_COUNT : UnitGetType(pUnit)) {
           case UNIT_MISSILE:
-            if (pOwner->eUnitType != UNIT_MONSTER) {
+            if (UnitGetType(pOwner) != UNIT_MONSTER) {
               Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a9);
               exit(-1);
             }
@@ -297,7 +298,7 @@ void __stdcall PARTICLE_UpdatePosition(D2UnitStrc * pUnit) {
         Gfx::GFX_GetUnitSpriteOffset(pOwner, nSpriteLayer, &nSpriteOffsetX, &nSpriteOffsetY);
         pParticle->nX = nSpriteOffsetX;
         pParticle->nScreenOffsetZ = nSpriteOffsetY;
-        if (pUnit && pUnit->eUnitType == UNIT_MISSILE) {
+        if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE) {
           pParticle->nScreenOffsetZ += 10;
         }
         pParticle->nX += PARTICLE_GetX(pOwner);

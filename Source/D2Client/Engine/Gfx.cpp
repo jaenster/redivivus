@@ -193,6 +193,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Win/Src/D2WinFont.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -718,10 +719,10 @@ void __stdcall DRAW_UNIT_States(D2UnitStrc * pUnit, int32_t nBlendMode, int32_t 
 
     int nDrawX;
     int nDrawY;
-    if (!bPerspective || pUnit && pUnit->eUnitType == UNIT_ITEM && D2Common::Units::GetAnimOrSeqMode(pUnit) != 3) {
+    if (!bPerspective || pUnit && UnitGetType(pUnit) == UNIT_ITEM && D2Common::Units::GetAnimOrSeqMode(pUnit) != 3) {
       nDrawX = D2Common::Units::GetScreenX(pUnit) - UI::Path::DRAW_GetWorldOffsetX();
       nDrawY = D2Common::Units::GetScreenY(pUnit) - UI::Path::DRAW_GetWorldOffsetY();
-      if (pUnit && pUnit->eUnitType == UNIT_ITEM && nScreenX != -1 && nScreenY != -1) {
+      if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && nScreenX != -1 && nScreenY != -1) {
         nDrawX = nScreenX;
         nDrawY = nScreenY;
       }
@@ -1268,7 +1269,7 @@ uint32_t __fastcall DrawItemGfx(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
     D2GfxDataStrc sGfxData;
     int nPalShiftIndex;
     char byColorOut;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
+    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_ITEM) {
       return 0;
     }
 
@@ -1702,7 +1703,7 @@ namespace D2Client::Units {
 // 1.14d mac: 00068bfe
 void __fastcall IfPlayer(D2UnitStrc * pUnit) {
     int bIsActive = UNIT::CUnit::IsActive(pUnit);
-    if (!(!bIsActive && pUnit && pUnit->eUnitType == UNIT_PLAYER)) {
+    if (!(!bIsActive && pUnit && UnitGetType(pUnit) == UNIT_PLAYER)) {
       return;
     }
 
@@ -1745,7 +1746,7 @@ static void GFX_LoadMonsterModeCofByState(D2UnitStrc * pUnit, uint32_t nAnimMode
 
     eD2UnitType eTypeValue = UNIT_COUNT;
     if (pUnit) {
-      eTypeValue = pUnit->eUnitType;
+      eTypeValue = UnitGetType(pUnit);
     }
 
     eUnitType = eTypeValue;
@@ -1852,7 +1853,7 @@ static int __stdcall GFX_AsyncLoadUnitSprites(int32_t nAsyncBlockId, D2UnitStrc 
     const uint32_t nNumDirs = pCofHeader[2];
     nFrame = 0;
     uint32_t nDirection = D2Common::Units::GetDirection(pUnit);
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     int nClassId = pUnit->nClassId;
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x6cd);
@@ -2108,7 +2109,7 @@ void __fastcall GFX_AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, in
       if (FlagBit_D2UnitStrc_eUnitFlagsEx_18(pUnit)) {
         return;
       }
-      if (pUnit->eUnitType == UNIT_MONSTER) {
+      if (UnitGetType(pUnit) == UNIT_MONSTER) {
         bResultFlag = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, noOvly);
         if (bResultFlag) {
           return;
@@ -2256,7 +2257,7 @@ void __fastcall GFX_GetUnitSpriteOffset(D2UnitStrc * pUnit, int byComponent, int
     D2InventoryStrc* pInventoryUsed;
     D2GfxDataStrc sSpriteParams;
     uPathUnion = pUnit->pPath;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     int nClassId = pUnit->nClassId;
     int32_t pSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &pSeqMode, ".\\ENGINE\\Gfx.cpp", 0xd4d);
@@ -2317,7 +2318,7 @@ BOOL __fastcall GFX_IsUnitInsideBounds(D2UnitStrc * pUnit, int32_t nOriginX, int
       GFX_EnsureUnitCofLoaded(pUnit, nWeaponClass, -1);
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     int nClassId = pUnit->nClassId;
     int pSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &pSeqMode, ".\\ENGINE\\Gfx.cpp", 0xd90);
@@ -2354,7 +2355,7 @@ BOOL __fastcall GFX_IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t
       GFX_EnsureUnitCofLoaded(pUnit, nWeaponClass, -1);
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     int nClassId = pUnit->nClassId;
     int nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0xdc2);
@@ -2577,7 +2578,7 @@ static inline uint8_t* GFX_FindCofDataByMode(D2UnitStrc* pUnit, int32_t nAnimMod
 static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightColor, int32_t bTransparent, int32_t bDrawStates, int32_t nWorldY, D2UnitStrc * pUnit) {
     eD2UnitType eType = UNIT_COUNT;
     if (pUnit) {
-      eType = pUnit->eUnitType;
+      eType = UnitGetType(pUnit);
     }
     eD2UnitType eUnitType = eType;
     const int nBaseClassId = !pUnit ? -1 : pUnit->nClassId;
@@ -2688,7 +2689,7 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
         }
       } else if (nComponent == 0xe) {
         D2UnitStrc* pAttached = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
-        if (pAttached && (pAttached->eUnitType == UNIT_MISSILE || D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pAttached, STATE_attached))) {
+        if (pAttached && (UnitGetType(pAttached) == UNIT_MISSILE || D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pAttached, STATE_attached))) {
           GAME::Wall2::DRAW_WORLD_Unit(pAttached, nLightColor, 1);
         }
         continue;
@@ -2893,7 +2894,7 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
     nScreenY += Particle::PARTICLE_GetY(pUnit);
     nDrawX = nScreenX - UI::Path::DRAW_GetWorldOffsetX() - 2;
     nDrawY = nScreenY - UI::Path::DRAW_GetWorldOffsetY();
-    if (pUnit && pUnit->eUnitType == UNIT_OBJECT) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_OBJECT) {
       D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(D2Common::Units::GetClassIdInline(pUnit));
       nDrawX += pObjectsTxt->Xoffset;
       nDrawY += pObjectsTxt->Yoffset;
@@ -3043,7 +3044,7 @@ BOOL __fastcall GFX_DrawUnitSelectionShape(D2UnitStrc * pUnit) {
     int nX;
     int nY;
     uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
-    if (pUnit && (int)pUnit->eUnitType >= 0 && (int)pUnit->eUnitType <= 2) {
+    if (pUnit && (int)UnitGetType(pUnit) >= 0 && (int)UnitGetType(pUnit) <= 2) {
       if (bPerspective) {
         int32_t nZ = Particle::PARTICLE_GetScreenZ(pUnit);
         D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(D2Common::Units::GetPrecisionX(pUnit), D2Common::Units::GetPrecisionY(pUnit), nZ, &nX, &nY);
@@ -3070,7 +3071,7 @@ BOOL __fastcall GFX_DrawUnitSelectionShape(D2UnitStrc * pUnit) {
       }
 
       uint8_t nColor = GFX_GetUnitHealthBarColor(pUnit);
-      eD2UnitType eUnitType = pUnit->eUnitType;
+      eD2UnitType eUnitType = UnitGetType(pUnit);
       int nClassId = pUnit->nClassId;
       int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
       D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0xa2f);
@@ -3135,7 +3136,7 @@ BOOL __fastcall GFX_DrawUnitSelectionShape(D2UnitStrc * pUnit) {
 // 1.14d mac: 00066a50
 BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t nX, int32_t nY, int32_t pPalShift, int32_t bDrawStates) {
     const uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
-    if (pUnit && pUnit->eUnitType == UNIT_WARP) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_WARP) {
       return 0;
     }
 

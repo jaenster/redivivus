@@ -26,6 +26,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1772,7 +1773,7 @@ uint32_t __fastcall PLRTRADE_ValidateAndInitiateTrade(::SGAMEDATA * pGame, D2Uni
         if (pSelfData->dwTradeState == 4) {
           bTradeAllowed = 0;
         }
-        if (pItemUnit && pItemUnit->eUnitType == UNIT_ITEM) {
+        if (pItemUnit && UnitGetType(pItemUnit) == UNIT_ITEM) {
           pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(GetClassIdInline(pItemUnit));
           if (pItemTxt->bQuest != '\0') {
             /* box */ if (pItemTxt->dwCode == 0x20786f62) {
@@ -1869,7 +1870,7 @@ void __fastcall RemoveTradeItemMabye(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
     for (D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory); pNode; pNode = pNext) {
       D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
       pNext = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pNode);
-      if (pItem && pItem->eUnitType == UNIT_ITEM) {
+      if (pItem && UnitGetType(pItem) == UNIT_ITEM) {
         if (pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Container) {
           ITEMS::ItemMode::ITEMMODE_ResetBookScrollSkillQuantity(pUnit, pItem);
         }
@@ -1880,7 +1881,7 @@ void __fastcall RemoveTradeItemMabye(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
     }
 
     D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory);
-    if (pCursorItem && pCursorItem->eUnitType == UNIT_ITEM) {
+    if (pCursorItem && UnitGetType(pCursorItem) == UNIT_ITEM) {
       D2Common::INVENTORY::Inventory::UpsertToUpdateList(pUnit->pInventory, pCursorItem);
       D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pCursorItem, ITEMCMD_DELETE, 1);
     }

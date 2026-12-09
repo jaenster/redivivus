@@ -194,6 +194,7 @@
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Game/Seed.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -391,7 +392,7 @@ static void __stdcall MISSILE_SetupHoming(D2UnitStrc * pUnit, D2UnitStrc * pUnit
       int nTargetX;
       uint32_t nTargetOffset = D2Common::Units::Missile::GetTargetY(pUnit2);
       uint32_t nOffsetY = nTargetOffset >> 0x10; // steer-ok: the original shifts the target offset right after GetTargetY, before the X position fetch
-      eUnitType = pUnit2->eUnitType;
+      eUnitType = UnitGetType(pUnit2);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPos = pUnit2->pPath.pStaticPath->nPosX;
       } else if (pUnit2->pPath.pDynamicPath) {
@@ -401,7 +402,7 @@ static void __stdcall MISSILE_SetupHoming(D2UnitStrc * pUnit, D2UnitStrc * pUnit
       }
 
       nTargetX = (short int)nTargetOffset + nPos;
-      eUnitType = pUnit2->eUnitType;
+      eUnitType = UnitGetType(pUnit2);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPos = pUnit2->pPath.pStaticPath->nPosY;
       } else if (pUnit2->pPath.pDynamicPath) {
@@ -650,7 +651,7 @@ static uint32_t __stdcall MISSILE_CanHitTarget(D2UnitStrc * pUnit, D2UnitStrc * 
 
 // 1.14d mac: 00116163
 int32_t __fastcall Missiles_SrvDoFuncData_02(D2UnitStrc * pUnit, D2MissileCltCollideCtxStrc * pCtx) {
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -660,7 +661,7 @@ int32_t __fastcall Missiles_SrvDoFuncData_02(D2UnitStrc * pUnit, D2MissileCltCol
 
 // 1.14d mac: 00116113
 int32_t __fastcall Missiles_SrvDoFuncData_01(D2UnitStrc * pUnit, D2MissileCltCollideCtxStrc * pCtx) {
-    const int nUnitType = pUnit ? (int)pUnit->eUnitType : -1;
+    const int nUnitType = pUnit ? (int)UnitGetType(pUnit) : -1;
     if (nUnitType == UNIT_MONSTER && D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit) == 2) {
       return 1;
     }
@@ -673,7 +674,7 @@ int32_t __fastcall Missiles_SrvDoFuncData_01(D2UnitStrc * pUnit, D2MissileCltCol
 
 // 1.14d mac: 0011619d
 int32_t __fastcall Missiles_SrvDoFuncData_03(D2UnitStrc * pUnit, D2MissileCltCollideCtxStrc * pCtx) {
-    if ((pUnit && (pUnit->eUnitType == UNIT_PLAYER || pUnit->eUnitType == UNIT_MONSTER)) == 0) {
+    if ((pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER)) == 0) {
       return 0;
     }
 
@@ -683,7 +684,7 @@ int32_t __fastcall Missiles_SrvDoFuncData_03(D2UnitStrc * pUnit, D2MissileCltCol
 
 // 1.14d mac: 001161d9
 int32_t __fastcall Missiles_SrvDoFuncData_07(D2UnitStrc * pUnit, D2MissileCltCollideCtxStrc * pCtx) {
-    if (pUnit && pUnit->eUnitType == UNIT_MISSILE) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE) {
       int nClassId;
       nClassId = pUnit->nClassId;
       D2MissilesTxt* pMissilesTxt;
@@ -775,10 +776,10 @@ int32_t __fastcall MISSILE_CltHitFn40_HealingBolt(D2UnitStrc * pUnit, D2UnitStrc
     if (!pOwner) {
       return 1;
     }
-    if (pOwner->eUnitType != UNIT_PLAYER) {
+    if (UnitGetType(pOwner) != UNIT_PLAYER) {
       return 0;
     }
-    if (pTarget->eUnitType != UNIT_MONSTER) {
+    if (UnitGetType(pTarget) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -884,11 +885,11 @@ void __fastcall MISSILE_RemoveClientSide(D2UnitStrc * pUnit) {
       Draw::LightMap::LIGHTMAP_ValidateAndReset(pLightMap);
     }
     if (FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
-      CUnit::UNITS_RemoveFromClientHashTable(pUnit->nUnitGUID, pUnit->eUnitType);
+      CUnit::UNITS_RemoveFromClientHashTable(pUnit->nUnitGUID, UnitGetType(pUnit));
       return;
     }
 
-    CUnit::RemoveObjectFromServerObjectTable(pUnit->nUnitGUID, pUnit->eUnitType);
+    CUnit::RemoveObjectFromServerObjectTable(pUnit->nUnitGUID, UnitGetType(pUnit));
 }
 
 // Computes and stores the pierce count for missile pUnit against target pUnit2 (player or monster only). Checks MissilesTxt pierce flag (bit 2); if set, sums UNITSTAT_skill_pierce + UNITSTAT_item_pierce on the target, then runs a seeded RNG loop (up to 4 iterations) comparing random%100 against pierce chance to count successful pierces. Writes the result to missile's UNITSTAT_pierce_idx stat. Uses UNITSTAT_pierce_idx on the target as the RNG seed index for non-local players.
@@ -897,7 +898,7 @@ static void __stdcall MISSILE_CalculatePierceCount(D2UnitStrc * pUnit, D2UnitStr
     D2UnitStrc* pLocalPlayer;
     D2SeedStrc sSeed;
     int32_t nPierceCount = 0;
-    if (!(!pUnit2 || pUnit2->eUnitType == UNIT_PLAYER || pUnit2->eUnitType == UNIT_MONSTER)) {
+    if (!(!pUnit2 || UnitGetType(pUnit2) == UNIT_PLAYER || UnitGetType(pUnit2) == UNIT_MONSTER)) {
       return;
     }
 
@@ -915,7 +916,7 @@ static void __stdcall MISSILE_CalculatePierceCount(D2UnitStrc * pUnit, D2UnitStr
     if (!nPierceChance) {
       return;
     }
-    if (pUnit2 && pUnit2->eUnitType == UNIT_PLAYER && Player::GetPlayerUnit_UI() != pUnit2) {
+    if (pUnit2 && UnitGetType(pUnit2) == UNIT_PLAYER && Player::GetPlayerUnit_UI() != pUnit2) {
       nPierceChance = 100;
       D2Common::Seed::InitSeed_Param_666(&sSeed, 0);
     } else {
@@ -1091,7 +1092,7 @@ D2UnitStrc * __fastcall MakeMissile(D2SkillArgStrc * pSkillArg) {
 
     D2DynamicPathStrc* pDynamicPath = pMissile->pPath.pDynamicPath;
     if (!pDynamicPath) {
-      CUnit::UNITS_RemoveFromClientHashTable(pMissile->nUnitGUID, pMissile->eUnitType);
+      CUnit::UNITS_RemoveFromClientHashTable(pMissile->nUnitGUID, UnitGetType(pMissile));
       return nullptr;
     }
 
@@ -1207,7 +1208,7 @@ D2UnitStrc * __fastcall MakeMissileAtXY(D2UnitStrc * pUnit, eMissilesId neMissil
     }
 
     D2UnitStrc* pOwnerUnit = pUnit;
-    if (pUnit->eUnitType != UNIT_PLAYER && pUnit->eUnitType != UNIT_MONSTER) {
+    if (UnitGetType(pUnit) != UNIT_PLAYER && UnitGetType(pUnit) != UNIT_MONSTER) {
       pOwnerUnit = CUnit::MISSILE_GetOwnerUnit(pUnit);
       if (!pOwnerUnit) {
         return nullptr;
@@ -1236,7 +1237,7 @@ D2UnitStrc * __fastcall MISSILE_CreateFromUnitWithOffset(D2UnitStrc * pUnit, eMi
     }
 
     D2UnitStrc* pOwner = pUnit;
-    if (pUnit->eUnitType != UNIT_PLAYER && pUnit->eUnitType != UNIT_MONSTER) {
+    if (UnitGetType(pUnit) != UNIT_PLAYER && UnitGetType(pUnit) != UNIT_MONSTER) {
       pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
       if (!pOwner) {
         return nullptr;
@@ -1285,7 +1286,7 @@ D2UnitStrc * __fastcall MISSILE_CreateAtOwnerCoords(D2UnitStrc * pUnit, eMissile
     }
 
     D2UnitStrc* pOwner = pUnit;
-    if (pUnit->eUnitType != UNIT_PLAYER && pUnit->eUnitType != UNIT_MONSTER) {
+    if (UnitGetType(pUnit) != UNIT_PLAYER && UnitGetType(pUnit) != UNIT_MONSTER) {
       pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
       if (!pOwner) {
         return nullptr;
@@ -1383,7 +1384,7 @@ void __fastcall MISSILE_CreateTrailMissile(D2UnitStrc * pUnit, eMissilesId nMiss
     }
 
     sSkillArg.pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     sSkillArg.pMissile = pUnit;
     sSkillArg.nMissileTxtNo = nMissileId;
     int nXValue;
@@ -1396,7 +1397,7 @@ void __fastcall MISSILE_CreateTrailMissile(D2UnitStrc * pUnit, eMissilesId nMiss
     }
 
     sSkillArg.nX = nXValue;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     int nYValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nYValue = pUnit->pPath.pStaticPath->nPosY;
@@ -1669,7 +1670,7 @@ void __fastcall MISSILE_CreateSubWithSound(D2UnitStrc * pUnit, D2UnitStrc * pUni
     sSkillArg.pOwner = pUnit;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit2);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit2);
-    eD2UnitType eUnitType = pUnit2->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit2);
     sSkillArg.nMissileTxtNo = nMissileId;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosX = pUnit2->pPath.pStaticPath->nPosX;
@@ -1680,7 +1681,7 @@ void __fastcall MISSILE_CreateSubWithSound(D2UnitStrc * pUnit, D2UnitStrc * pUni
     }
 
     sSkillArg.nX = nPosX + nOffsetX;
-    eUnitType = pUnit2->eUnitType;
+    eUnitType = UnitGetType(pUnit2);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nOffsetX = pUnit2->pPath.pStaticPath->nPosY;
     } else if (pUnit2->pPath.pDynamicPath) {
@@ -1788,7 +1789,7 @@ void __fastcall MISSILE_SpawnMissilesInArea(D2UnitStrc * pUnit, int32_t nCenterX
     D2MissilesTxt* pMissilesTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(nMissileId);
 
     D2UnitStrc* pOwnerUnit = pUnit;
-    if (!pUnit || (pUnit->eUnitType != UNIT_PLAYER && pUnit->eUnitType != UNIT_MONSTER)) {
+    if (!pUnit || (UnitGetType(pUnit) != UNIT_PLAYER && UnitGetType(pUnit) != UNIT_MONSTER)) {
       pOwnerUnit = CUnit::MISSILE_GetOwnerUnit(pUnit);
       if (!pOwnerUnit) {
         return;
@@ -1830,7 +1831,7 @@ void __fastcall MISSILE_SpawnMissilesInArea(D2UnitStrc * pUnit, int32_t nCenterX
 void __fastcall MISSILE_CreatePatternAtUnitPos(D2UnitStrc * pUnit, int32_t nRadius, eMissilesId nMissileId, eD2Skills eSkill, int32_t nSkillLevel, uint32_t nChance, int32_t nStep) {
     int nPosY;
     int32_t nPosX;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1839,7 +1840,7 @@ void __fastcall MISSILE_CreatePatternAtUnitPos(D2UnitStrc * pUnit, int32_t nRadi
       nPosY = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1911,7 +1912,7 @@ void __fastcall MISSILE_CreateRadialBurst(D2UnitStrc * pUnit, eMissilesId nMissi
     }
 
     sSkillArg.pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     sSkillArg.pMissile = pUnit;
     sSkillArg.nMissileTxtNo = nMissileId;
     int nXValue;
@@ -1924,7 +1925,7 @@ void __fastcall MISSILE_CreateRadialBurst(D2UnitStrc * pUnit, eMissilesId nMissi
     }
 
     sSkillArg.nX = nXValue;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     int nYValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nYValue = pUnit->pPath.pStaticPath->nPosY;
@@ -2089,7 +2090,7 @@ int32_t __fastcall MISSILE_CltHitFn09_HolyBolt(D2UnitStrc * pUnit, D2UnitStrc * 
       return 1;
     }
 
-    switch (pTarget->eUnitType) {
+    switch (UnitGetType(pTarget)) {
       case UNIT_PLAYER:
         if (pMissileTxt->cHitPar2) {
           return 0;
@@ -2211,7 +2212,7 @@ int32_t __fastcall MISSILE_CltHitFn14_IceShatter(D2UnitStrc * pUnit, D2UnitStrc 
       return 1;
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -2220,7 +2221,7 @@ int32_t __fastcall MISSILE_CltHitFn14_IceShatter(D2UnitStrc * pUnit, D2UnitStrc 
       nPosX = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -2493,7 +2494,7 @@ BOOL __fastcall MISSILE_SkillFuncCreateAtTarget(D2fpSkillFuncArg * pArg, D2UnitS
     sSkillArg.eSkillNo = pSub->eSkillNo;
     sSkillArg.nSkillLevel = pSub->nSkillLevel;
     sSkillArg.nMissileTxtNo = pSub->nMissileTxtNo;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     int nUnitXValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitXValue = pUnit->pPath.pStaticPath->nPosX;
@@ -2504,7 +2505,7 @@ BOOL __fastcall MISSILE_SkillFuncCreateAtTarget(D2fpSkillFuncArg * pArg, D2UnitS
     }
 
     sSkillArg.nUnitX = nUnitXValue;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     int nUnitYValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitYValue = pUnit->pPath.pStaticPath->nPosY;
@@ -2589,7 +2590,7 @@ BOOL __fastcall MISSILE_SkillFuncCreateAtTargetB(D2fpSkillFuncArg * pArg, D2Unit
     sSkillArg.eSkillNo = pSub->eSkillNo;
     sSkillArg.nSkillLevel = pSub->nSkillLevel;
     sSkillArg.nMissileTxtNo = pSub->nMissileTxtNo;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     int nUnitXValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitXValue = pUnit->pPath.pStaticPath->nPosX;
@@ -2600,7 +2601,7 @@ BOOL __fastcall MISSILE_SkillFuncCreateAtTargetB(D2fpSkillFuncArg * pArg, D2Unit
     }
 
     sSkillArg.nUnitX = nUnitXValue;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     int nUnitYValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitYValue = pUnit->pPath.pStaticPath->nPosY;
@@ -2683,7 +2684,7 @@ uint32_t __fastcall MISSILE_Create8DirectionalClient(D2UnitStrc * pUnit, D2UnitS
     }
 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
-    eD2UnitType eUnitType = pUnit2->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit2);
     sSkillArg.nFlags = 0x1f;
     sSkillArg.pOwner = pUnit;
     sSkillArg.pMissile = pUnit2;
@@ -2698,7 +2699,7 @@ uint32_t __fastcall MISSILE_Create8DirectionalClient(D2UnitStrc * pUnit, D2UnitS
     }
 
     sSkillArg.nX = nXValue;
-    eUnitType = pUnit2->eUnitType;
+    eUnitType = UnitGetType(pUnit2);
     int nYValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nYValue = pUnit2->pPath.pStaticPath->nPosY;
@@ -3248,7 +3249,7 @@ int32_t __fastcall MISSILE_CltHitFn36_HellMeteorDown(D2UnitStrc * pUnit, D2UnitS
       return 0;
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -3257,7 +3258,7 @@ int32_t __fastcall MISSILE_CltHitFn36_HellMeteorDown(D2UnitStrc * pUnit, D2UnitS
       nPosY = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -3407,7 +3408,7 @@ static void __stdcall MISSILE_CreateFlyingRockDebris(D2UnitStrc * pMissileUnit, 
 
     eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pMissileUnit);
     int32_t nSkillLevel = D2Common::Units::Missile::GetLevel(pMissileUnit);
-    eD2UnitType eUnitType = pMissileUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pMissileUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosX = pMissileUnit->pPath.pStaticPath->nPosX;
     } else if (pMissileUnit->pPath.pDynamicPath) {
@@ -3416,7 +3417,7 @@ static void __stdcall MISSILE_CreateFlyingRockDebris(D2UnitStrc * pMissileUnit, 
       nPosX = 0;
     }
 
-    eUnitType = pMissileUnit->eUnitType;
+    eUnitType = UnitGetType(pMissileUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pMissileUnit->pPath.pStaticPath->nPosY;
     } else if (pMissileUnit->pPath.pDynamicPath) {
@@ -3487,7 +3488,7 @@ int32_t __fastcall MISSILE_CltHitFn52_MoltenBoulder(D2UnitStrc * pUnit, D2UnitSt
       return 1;
     }
 
-    if (!pTarget || pTarget->eUnitType == UNIT_MONSTER && D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pTarget->nClassId, TXTMonStats2Field0x04DWORD_ns::large)) {
+    if (!pTarget || UnitGetType(pTarget) == UNIT_MONSTER && D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pTarget->nClassId, TXTMonStats2Field0x04DWORD_ns::large)) {
       if (pMissileTxt->CltHitSubMissile1 >= 0) {
         CastAttack(CUnit::MISSILE_GetOwnerUnit(pUnit), pMissileTxt->CltHitSubMissile1, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
       }
@@ -3512,7 +3513,7 @@ int32_t __fastcall MISSILE_CltHitFn53_MoltenBoulderEmerge(D2UnitStrc * pUnit, D2
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x21;
     sSkillArg.pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     int nXValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nXValue = pUnit->pPath.pStaticPath->nPosX;
@@ -3523,7 +3524,7 @@ int32_t __fastcall MISSILE_CltHitFn53_MoltenBoulderEmerge(D2UnitStrc * pUnit, D2
     }
 
     sSkillArg.nX = nXValue;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     int nYValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nYValue = pUnit->pPath.pStaticPath->nPosY;
@@ -3696,7 +3697,7 @@ static void __stdcall MISSILE_CreateRandomOffsetHit(int32_t nRadius, eMissilesId
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x21;
     sSkillArg.pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     int nXValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nXValue = pUnit->pPath.pStaticPath->nPosX;
@@ -3707,7 +3708,7 @@ static void __stdcall MISSILE_CreateRandomOffsetHit(int32_t nRadius, eMissilesId
     }
 
     sSkillArg.nX = nXValue;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     int nYValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nYValue = pUnit->pPath.pStaticPath->nPosY;
@@ -3718,7 +3719,7 @@ static void __stdcall MISSILE_CreateRandomOffsetHit(int32_t nRadius, eMissilesId
     }
 
     sSkillArg.nY = nYValue;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosXorY = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -3728,7 +3729,7 @@ static void __stdcall MISSILE_CreateRandomOffsetHit(int32_t nRadius, eMissilesId
     }
 
     sSkillArg.nUnitX = nPosXorY + nOffsetX;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosXorY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -3767,7 +3768,7 @@ int32_t __fastcall MISSILE_CltHitFn31_IceBreak(D2UnitStrc * pUnit, D2UnitStrc * 
         eMeltMissileId = MISSILE_Icebreaklargemelt;
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -3776,7 +3777,7 @@ int32_t __fastcall MISSILE_CltHitFn31_IceBreak(D2UnitStrc * pUnit, D2UnitStrc * 
       nPosY = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -3900,7 +3901,7 @@ int32_t __fastcall MISSILE_CltHitFn43_HfFragment2(D2UnitStrc * pUnit, D2UnitStrc
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
       sSkillArg.nVelocityOverride = 0;
       sSkillArg.nTotalFrames = (int)pMissileTxt->Range;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       int nXValue;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nXValue = pUnit->pPath.pStaticPath->nPosX;
@@ -3911,7 +3912,7 @@ int32_t __fastcall MISSILE_CltHitFn43_HfFragment2(D2UnitStrc * pUnit, D2UnitStrc
       }
 
       sSkillArg.nX = nXValue;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       int nYValue;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nYValue = pUnit->pPath.pStaticPath->nPosY;
@@ -3991,7 +3992,7 @@ int32_t __fastcall MISSILE_CltHitFn37_RadamentHandOfGod(D2UnitStrc * pUnit, D2Un
     D2SeedStrc* pSeed = &pUnit->sSeed;
     D2Common::Seed::InitSeed_Param_666(pSeed, D2Common::Units::Missile::GetTargetY(pUnit));
     int32_t nMissileCount = D2Common::Units::Missile::GetTargetX(pUnit);
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -4000,7 +4001,7 @@ int32_t __fastcall MISSILE_CltHitFn37_RadamentHandOfGod(D2UnitStrc * pUnit, D2Un
       nPosX = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -4063,7 +4064,7 @@ int32_t __fastcall MISSILE_CltHitFn38_TaintedSunFlash(D2UnitStrc * pUnit, D2Unit
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
       sSkillArg.nTotalFrames = D2Common::Units::Missile::GetCurrentFrame(pSunBallMissile);
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       int nXValue;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nXValue = pUnit->pPath.pStaticPath->nPosX;
@@ -4074,7 +4075,7 @@ int32_t __fastcall MISSILE_CltHitFn38_TaintedSunFlash(D2UnitStrc * pUnit, D2Unit
       }
 
       sSkillArg.nX = nXValue;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       int nYValue;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nYValue = pUnit->pPath.pStaticPath->nPosY;
@@ -4085,7 +4086,7 @@ int32_t __fastcall MISSILE_CltHitFn38_TaintedSunFlash(D2UnitStrc * pUnit, D2Unit
       }
 
       sSkillArg.nY = nYValue;
-      eUnitType = pSunBallMissile->eUnitType;
+      eUnitType = UnitGetType(pSunBallMissile);
       int nUnitXValue;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nUnitXValue = pSunBallMissile->pPath.pStaticPath->nPosX;
@@ -4096,7 +4097,7 @@ int32_t __fastcall MISSILE_CltHitFn38_TaintedSunFlash(D2UnitStrc * pUnit, D2Unit
       }
 
       sSkillArg.nUnitX = nUnitXValue;
-      eUnitType = pSunBallMissile->eUnitType;
+      eUnitType = UnitGetType(pSunBallMissile);
       int nUnitYValue;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nUnitYValue = pSunBallMissile->pPath.pStaticPath->nPosY;
@@ -4604,7 +4605,7 @@ void __fastcall MISSILE_ClientFrameUpdate(D2UnitStrc * pUnit) {
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     if (!pRoom) {
       int32_t nX;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosY = pUnit->pPath.pStaticPath->nPosY;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -4613,7 +4614,7 @@ void __fastcall MISSILE_ClientFrameUpdate(D2UnitStrc * pUnit) {
         nPosY = 0;
       }
 
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nX = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -4754,7 +4755,7 @@ D2UnitStrc * __fastcall MISSILE_ClientHitExplode(D2UnitStrc * pUnit, D2UnitStrc 
         }
       }
 
-      if (pOwner && pTarget && (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) && pOwner->eUnitType <= UNIT_MONSTER) {
+      if (pOwner && pTarget && (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) && UnitGetType(pOwner) <= UNIT_MONSTER) {
         if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pOwner, STATE_pierce) || D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pOwner, UNITSTAT_item_pierce, 0)) {
           nPierceResult = MISSILE_CheckAndDecrementPierce(pUnit);
         }
@@ -4819,7 +4820,7 @@ D2UnitStrc * __fastcall MISSILE_ClientHitExplode(D2UnitStrc * pUnit, D2UnitStrc 
 
       if (nPierceResult & 1) {
         const uint32_t bClientOnly = FlagBit_D2UnitStrc_eUnitFlags_21(pUnit); // steer-ok: the original reads the flag before the type and GUID
-        const eD2UnitType eUnitType = pUnit->eUnitType;
+        const eD2UnitType eUnitType = UnitGetType(pUnit);
         const uint32_t nUnitGUID = pUnit->nUnitGUID;
         if (bClientOnly) {
           CUnit::UNITS_RemoveFromClientHashTable(nUnitGUID, eUnitType);
@@ -4841,7 +4842,7 @@ void __fastcall MISSILE_CltDoFn43_FollowOwner(D2UnitStrc * pUnit) {
       MISSILE_RemoveClientSide(pUnit);
       return;
     }
-    if (pOwner->eUnitType <= UNIT_MONSTER) {
+    if (UnitGetType(pOwner) <= UNIT_MONSTER) {
       int bIsActive;
       bIsActive = CUnit::IsActive(pOwner);
       if (bIsActive) {
@@ -6072,7 +6073,7 @@ void __fastcall MISSILE_CltDoFn24_CairnStones(D2UnitStrc * pUnit) {
         if (!pStone) {
           break;
         }
-        if (pStone->eUnitType == UNIT_OBJECT && (uint32_t)pStone->nClassId >= 0x11 && (uint32_t)pStone->nClassId < 0x16) {
+        if (UnitGetType(pStone) == UNIT_OBJECT && (uint32_t)pStone->nClassId >= 0x11 && (uint32_t)pStone->nClassId < 0x16) {
           if (pMissileTxt->CltSubMissile1 > 0) {
             const int32_t nLevel = D2Common::Units::Missile::GetLevel(pUnit);
             D2UnitStrc* pSubMissile = CastAttack(pOwner, (eMissilesId)pMissileTxt->CltSubMissile1, D2Common::Units::GetXPosFromDynamicPathUnit(pStone), D2Common::Units::GetYPosFromDynamicPathUnit(pStone), D2Common::Units::Missile::GetSkillId(pUnit), nLevel);
@@ -6430,7 +6431,7 @@ void __fastcall MISSILE_CltDoFn44_Distraction(D2UnitStrc * pUnit) {
       }
     }
 
-    CUnit::UNITS_RemoveFromClientHashTable(!pUnit ? -1 : pUnit->nUnitGUID, !pUnit ? UNIT_COUNT : pUnit->eUnitType);
+    CUnit::UNITS_RemoveFromClientHashTable(!pUnit ? -1 : pUnit->nUnitGUID, !pUnit ? UNIT_COUNT : UnitGetType(pUnit));
 }
 
 // 1.14d mac: 0010c876
@@ -6500,7 +6501,7 @@ void __fastcall MISSILE_CltDoFn46_LightningTrailingJavelin(D2UnitStrc * pUnit) {
       }
     }
 
-    CUnit::UNITS_RemoveFromClientHashTable(!pUnit ? -1 : pUnit->nUnitGUID, !pUnit ? UNIT_COUNT : pUnit->eUnitType);
+    CUnit::UNITS_RemoveFromClientHashTable(!pUnit ? -1 : pUnit->nUnitGUID, !pUnit ? UNIT_COUNT : UnitGetType(pUnit));
 }
 
 // 1.14d mac: 0010cae5
@@ -7288,7 +7289,7 @@ void __fastcall MISSILE_CltDoFn32_RadamentDeath(D2UnitStrc * pUnit) {
 
     if (!(nCurrentFrame % gaMissile032SpreadConstData[nSpreadIdx].nModulus)) {
       int32_t nLevel;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosY = pUnit->pPath.pStaticPath->nPosY;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -7297,7 +7298,7 @@ void __fastcall MISSILE_CltDoFn32_RadamentDeath(D2UnitStrc * pUnit) {
         nPosY = 0;
       }
 
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosX = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -7640,7 +7641,7 @@ void __fastcall MISSILE_CltDoFn62_NehlithakControl(D2UnitStrc * pUnit) {
         MISSILE_CreateBaalLightningBolt(pOwner, pUnit);
       }
       if (nRemainingFrames == 0x19) {
-        eUnitType = pUnit->eUnitType;
+        eUnitType = UnitGetType(pUnit);
         if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
           nPosY = pUnit->pPath.pStaticPath->nPosY;
         } else if (pUnit->pPath.pDynamicPath) {
@@ -7649,7 +7650,7 @@ void __fastcall MISSILE_CltDoFn62_NehlithakControl(D2UnitStrc * pUnit) {
           nPosY = 0;
         }
 
-        eUnitType = pUnit->eUnitType;
+        eUnitType = UnitGetType(pUnit);
         if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
           nPosX = pUnit->pPath.pStaticPath->nPosX;
         } else if (pUnit->pPath.pDynamicPath) {
@@ -7660,7 +7661,7 @@ void __fastcall MISSILE_CltDoFn62_NehlithakControl(D2UnitStrc * pUnit) {
 
         nLevel = D2Common::Units::Missile::GetLevel(pUnit);
         CastAttack(pOwner, MISSILE_Nehlithakholelight, nPosX + 2, nPosY + 2, D2Common::Units::Missile::GetSkillId(pUnit), nLevel);
-        eUnitType = pUnit->eUnitType;
+        eUnitType = UnitGetType(pUnit);
         if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
           nHolePosY = pUnit->pPath.pStaticPath->nPosY;
         } else if (pUnit->pPath.pDynamicPath) {
@@ -7669,7 +7670,7 @@ void __fastcall MISSILE_CltDoFn62_NehlithakControl(D2UnitStrc * pUnit) {
           nHolePosY = 0;
         }
 
-        eUnitType = pUnit->eUnitType;
+        eUnitType = UnitGetType(pUnit);
         if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
           nHolePosX = pUnit->pPath.pStaticPath->nPosX;
         } else if (pUnit->pPath.pDynamicPath) {
@@ -7951,7 +7952,7 @@ void __fastcall MISSILE_CltDoFn55_AncientDeathCenter(D2UnitStrc * pUnit) {
       nSeedRaw1 = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
       sSeedStage2 = D2_SEED_NEXT_VAL(nSeedRaw1);
       pUnit->sSeed = sSeedStage2;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosXTmp = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -7962,7 +7963,7 @@ void __fastcall MISSILE_CltDoFn55_AncientDeathCenter(D2UnitStrc * pUnit) {
 
       sOriginSeed = D2_SeedRoll(&pUnit->sSeed);
       nDestXFinal = (sOriginSeed & 1) - 1 + nPosXTmp;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosXTmp = pUnit->pPath.pStaticPath->nPosY;
       } else if (pUnit->pPath.pDynamicPath) {

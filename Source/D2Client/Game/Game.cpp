@@ -54,6 +54,7 @@
 #include "Source/D2Client/Engine.h"
 #include "Source/D2Client/Game/Game.data.h"
 #include "Source/D2Client/Game/Server.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 #if !defined(_WIN32) && D2_MAC_CARBON
 #include "Source/MacSpecific/Source/MacShell/MacShell.h"
 #endif
@@ -381,7 +382,7 @@ void __stdcall UnderMouse_PrimaryClick(D2UIMouseMsgStrc * pMsg) {
     if (gClickModifierDown) {
       mouseEventFlags |= 4;
     }
-    if (pPlayer && pPlayer->eUnitType == UNIT_PLAYER) {
+    if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER) {
       gQueuedPrimaryClick = UNIT::Player::ClickMap(0, (uint32_t)pMsg->uLParam.sMousePos.nMouseX, (uint32_t)pMsg->uLParam.sMousePos.nMouseY, mouseEventFlags);
     }
 
@@ -411,7 +412,7 @@ void __stdcall ProcessQueuedPrimaryClick() {
     D2UnitStrc* pDVar1 = UNIT::Player::GetPlayerUnit_UI();
     uint32_t dwClickFlags = GetMouseClickFlags();
     uint16_t mouseEventFlags = (uint16_t)dwClickFlags;
-    if (!(pDVar1 && pDVar1->eUnitType == UNIT_PLAYER)) {
+    if (!(pDVar1 && UnitGetType(pDVar1) == UNIT_PLAYER)) {
       return;
     }
 
@@ -430,7 +431,7 @@ void __stdcall ProcessPrimaryClickImmediate() {
     }
 
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
-    if (!(pPlayer && pPlayer->eUnitType == UNIT_PLAYER)) {
+    if (!(pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER)) {
       return;
     }
 
@@ -497,7 +498,7 @@ void __stdcall INPUT_HandleRightClick(D2UIMouseMsgStrc * pMsg) {
     gQueuedSecondaryClick = 1;
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     int32_t nFlags = GetMouseClickFlags();
-    if (pPlayer && pPlayer->eUnitType == UNIT_PLAYER) {
+    if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER) {
       gQueuedSecondaryClick = UNIT::Player::ClickMap(3, (uint32_t)pMsg->uLParam.sMousePos.nMouseX, (uint32_t)pMsg->uLParam.sMousePos.nMouseY, (uint16_t)nFlags);
     }
 
@@ -525,7 +526,7 @@ void __stdcall ProcessQueuedSecondaryClick() {
     if (gClickModifierDown) {
       mouseEventFlags |= 4;
     }
-    if (!(pPlayer && pPlayer->eUnitType == UNIT_PLAYER)) {
+    if (!(pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER)) {
       return;
     }
 
@@ -552,7 +553,7 @@ void __stdcall INPUT_HandleSecondaryClick(D2UIMouseMsgStrc * pMsg) {
     }
 
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
-    if (pPlayer && pPlayer->eUnitType == UNIT_PLAYER) {
+    if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER) {
       gQueuedSecondaryClick = UNIT::Player::ClickMap(5, (uint32_t)pMsg->uLParam.sMousePos.nMouseX, (uint32_t)pMsg->uLParam.sMousePos.nMouseY, (uint16_t)pMsg->nWParam);
     }
 

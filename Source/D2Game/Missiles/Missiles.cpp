@@ -16,6 +16,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Missiles/MissilesMode.data.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -76,11 +77,11 @@ static void __stdcall MISSILES_EvalDamageAndSetStats(D2UnitStrc * pUnit, D2UnitS
 
 static void __stdcall CalculatePierce(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     D2SeedStrc sSeedState;
-    if (!pUnit2 || !pUnit || pUnit->eUnitType != UNIT_MISSILE) {
+    if (!pUnit2 || !pUnit || UnitGetType(pUnit) != UNIT_MISSILE) {
       return;
     }
 
-    if (pUnit2->eUnitType != UNIT_PLAYER && pUnit2->eUnitType != UNIT_MONSTER) {
+    if (UnitGetType(pUnit2) != UNIT_PLAYER && UnitGetType(pUnit2) != UNIT_MONSTER) {
       return;
     }
 
@@ -328,7 +329,7 @@ using ::D2Common::Units::GetTypeInline;
 // Sends packet 0x73 (MissileData) to the given client for a missile unit, but only if the missile's txt-row has the network-visible flag (0x20) set. Packs classId, current position, optional target coords, animation frame, owner type/GUID, missile level, and pierce index into the packet buffer.
 // 1.14d mac: 001cb225
 void __fastcall MISSILES_SendMissilePacket(D2ClientStrc * pClient, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nVelocity) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MISSILE)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE)) {
       return;
     }
 

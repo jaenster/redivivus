@@ -248,6 +248,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Lang/Unicode/UNISYS.inline.h"
 #include "Source/D2Launch/Src/MainMenus.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #ifndef min
 #define min(a, b) (((a) < (b)) ? (a) : (b))
@@ -3970,7 +3971,7 @@ static D2_INLINE uint32_t UI_HandleKeyInputAndDismiss(int32_t nKeyAction, int32_
         if (!pPlayerUnit_lcl) {
           return 0;
         }
-        if (pPlayerUnit_lcl->eUnitType == UNIT_PLAYER && pPlayerUnit_lcl->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
+        if (UnitGetType(pPlayerUnit_lcl) == UNIT_PLAYER && pPlayerUnit_lcl->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
           UNIT::CUnit::CUNIT_ClearDeadSetAttackable(pPlayerUnit_lcl);
           GAME::Msg::NET_D2GS_CLIENT_Send_CMD(0x41);
           bTextScrolling = ClientModeInGame::CLIENTMODE_IsHardcoreCharacter();
@@ -4691,7 +4692,7 @@ static void __stdcall DRAW_CenteredText(int32_t nFontId, int32_t nY, DWORD dwCol
 // 1.14d mac: 000f5771
 void __stdcall DRAW_MonsterUnderCursorImmunites() {
     D2UnitStrc* pSelected = GAME::Select::GetSelectedUnit();
-    if (!(pSelected && pSelected->eUnitType == UNIT_MONSTER)) {
+    if (!(pSelected && UnitGetType(pSelected) == UNIT_MONSTER)) {
       return;
     }
 
@@ -4815,7 +4816,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
       return;
     }
 
-    int nUnitType = pUnit ? pUnit->eUnitType : UNIT_COUNT;
+    int nUnitType = pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
     if (nUnitType == UNIT_WARP && D2Common::Collision::GetCollisionDistance(pUnit, UNIT::Player::GetPlayerUnit_UI()) > 100) {
       return;
     }
@@ -4845,7 +4846,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
       gnMercenaryHealthBarScreenY = D2Common::Units::GetScreenY(pUnit) - Path::DRAW_GetWorldOffsetY();
     }
 
-    switch (pUnit->eUnitType) {
+    switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER: {
         uint16_t wszName[0x80];
         Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
@@ -5005,7 +5006,7 @@ void __stdcall DRAW_UnitUModsUnderCursor() {
     }
 
     D2UnitStrc* pUnit = GAME::Select::GetSelectedUnit();
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
 
@@ -5534,7 +5535,7 @@ D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsS
     switch (neD2UIvarsSetType) {
       case UI_SET:
         {
-          if (!pUnit || pUnit->eUnitType == UNIT_PLAYER && (iVar1 = UNIT::CUnit::IsActive(pUnit) , !iVar1)) {
+          if (!pUnit || UnitGetType(pUnit) == UNIT_PLAYER && (iVar1 = UNIT::CUnit::IsActive(pUnit) , !iVar1)) {
             (&Draw::GFX_bShowUIFlag.Game)[eUI] = 1;
           }
 
@@ -5548,7 +5549,7 @@ D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsS
       case UI_TOGGLE:
         {
           if (pUnit) {
-            if (pUnit->eUnitType == UNIT_PLAYER && (iVar1 = UNIT::CUnit::IsActive(pUnit) , !iVar1)) {
+            if (UnitGetType(pUnit) == UNIT_PLAYER && (iVar1 = UNIT::CUnit::IsActive(pUnit) , !iVar1)) {
               (&Draw::GFX_bShowUIFlag.Game)[eUI] = (uint32_t)!(&Draw::GFX_bShowUIFlag.Game)[eUI];
             } else if (eUI == UI_CHATBOX) {
               Draw::GFX_bShowUIFlag.ChatInput = (BOOL)!Draw::GFX_bShowUIFlag.ChatInput;
@@ -5909,7 +5910,7 @@ void __stdcall UI_ToggleMiniPanel() {
 
     D2UnitStrc* pUnit;
     pUnit = UNIT::Player::GetPlayerUnit_UI();
-    if (!pUnit || pUnit->eUnitType == UNIT_PLAYER && (_bRegistryRead = UNIT::CUnit::IsActive(pUnit) , !_bRegistryRead)) {
+    if (!pUnit || UnitGetType(pUnit) == UNIT_PLAYER && (_bRegistryRead = UNIT::CUnit::IsActive(pUnit) , !_bRegistryRead)) {
       GFX_bShowUIFlag.MiniPanel = (BOOL)!GFX_bShowUIFlag.MiniPanel;
     }
     if (!bWasMiniPanelOpen) {
@@ -6032,7 +6033,7 @@ void __stdcall InitializeUI() {
         }
 
         pPlayer = UNIT::Player::GetPlayerUnit_UI();
-        if (!pPlayer || pPlayer->eUnitType == UNIT_PLAYER && (bIsActive = UNIT::CUnit::IsActive(pPlayer) , !bIsActive)) {
+        if (!pPlayer || UnitGetType(pPlayer) == UNIT_PLAYER && (bIsActive = UNIT::CUnit::IsActive(pPlayer) , !bIsActive)) {
           GFX_bShowUIFlag.Game = 1;
         }
         if (GFX_bShowUIFlag.Game) {
@@ -6080,7 +6081,7 @@ void __stdcall InitializeUI() {
           }
 
           pPlayer = UNIT::Player::GetPlayerUnit_UI();
-          if (!pPlayer || pPlayer->eUnitType == UNIT_PLAYER && (bIsActive = UNIT::CUnit::IsActive(pPlayer) , !bIsActive)) {
+          if (!pPlayer || UnitGetType(pPlayer) == UNIT_PLAYER && (bIsActive = UNIT::CUnit::IsActive(pPlayer) , !bIsActive)) {
             GFX_bShowUIFlag.HelpScreenRedButton = 1;
           }
           if (!bResult) {
@@ -6374,7 +6375,7 @@ void __fastcall DRAW_UI(D2GameViewStrc * pGameView) {
       } else {
         toggle_help_menu:
         pUnit = UNIT::Player::GetPlayerUnit_UI();
-        if (!pUnit || pUnit->eUnitType == UNIT_PLAYER && (bIsActive = UNIT::CUnit::IsActive(pUnit) , !bIsActive)) {
+        if (!pUnit || UnitGetType(pUnit) == UNIT_PLAYER && (bIsActive = UNIT::CUnit::IsActive(pUnit) , !bIsActive)) {
           GFX_bShowUIFlag.HelpMenu = (BOOL)!GFX_bShowUIFlag.HelpMenu;
         }
         if (!bWasHelpOpen) {

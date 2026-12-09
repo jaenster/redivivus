@@ -12,6 +12,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/D2ClientRoot.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -41,7 +42,7 @@ D2_INLINE BOOL __fastcall Skills_CltStFunc_CheckTargetLivingAndOutOfTown(D2UnitS
 
     pRoom = D2Common::Units::UNITS_GetRoom(pUnit_00);
     bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-    if (!bIsInTown && pUnit_00->eUnitType <= UNIT_MONSTER) {
+    if (!bIsInTown && UnitGetType(pUnit_00) <= UNIT_MONSTER) {
       uint32_t bCanInteract;
       bCanInteract = UNIT::CUnit::CanInteractWith(pUnit, pUnit_00);
       return (uint32_t)(bCanInteract != 0);
@@ -220,7 +221,7 @@ BOOL __fastcall SKILLSASS_CltSetChargeUpState(D2UnitStrc * pUnit, eD2Skills eSki
 
     D2StatListExStrc* pStatListEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_inferno);
     if (!pStatListEx) {
-      pStatListEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 2, 0x14, !pUnit ? UNIT_COUNT : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID);
+      pStatListEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 2, 0x14, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
       if (!pStatListEx) {
         return 0;
       }

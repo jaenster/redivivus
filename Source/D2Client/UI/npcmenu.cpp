@@ -40,6 +40,7 @@
 #include "Source/D2Client/D2ClientRoot.h"
 #include "Source/D2Client/UI/npcmenu.data.h"
 #include "Source/D2Client/UI/UIWidgetClasses.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -4529,7 +4530,7 @@ void __fastcall NPCMENU_OnItemInShop(int32_t nUnitGUID) {
     }
 
     D2UnitStrc* pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
-    if (!(pNpcUnit && pSelectedUnit->eUnitType == UNIT_ITEM && pSelectedUnit->nUnitGUID == nUnitGUID)) {
+    if (!(pNpcUnit && UnitGetType(pSelectedUnit) == UNIT_ITEM && pSelectedUnit->nUnitGUID == nUnitGUID)) {
       return;
     }
 
@@ -5082,7 +5083,7 @@ void __fastcall NPCMENU_CloseNpcInteraction(int32_t nNpcGUID) {
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     if (pPlayer) {
       pPlayer = UNIT::Player::GetPlayerUnit_UI();
-      if (pPlayer && pPlayer->eUnitType == UNIT_PLAYER && pPlayer->pUnitData.pUnitDataPlayer) {
+      if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER && pPlayer->pUnitData.pUnitDataPlayer) {
         pPlayer->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
         pPlayer->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
         pPlayer->pUnitData.pUnitDataPlayer->eTargetUnitType = 0;
@@ -5112,7 +5113,7 @@ void __fastcall NPCMENU_CloseNpcInteraction(int32_t nNpcGUID) {
     if (!pPlayer) {
       return;
     }
-    if (pPlayer->eUnitType == UNIT_MONSTER && pPlayer->pUnitData.pUnitDataMonster) {
+    if (UnitGetType(pPlayer) == UNIT_MONSTER && pPlayer->pUnitData.pUnitDataMonster) {
       pPlayer->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags &= 0xfffe;
     }
 
@@ -7003,7 +7004,7 @@ void __fastcall UI_HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnit
     D2UnitStrc* pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nUnitGUID, (eD2UnitType)nUpdateType);
     if (!pNpcUnit) {
       pNpcUnit = UNIT::Player::GetPlayerUnit_UI();
-      if (pNpcUnit && pNpcUnit->eUnitType == UNIT_PLAYER && pNpcUnit->pUnitData.pUnitDataPlayer) {
+      if (pNpcUnit && UnitGetType(pNpcUnit) == UNIT_PLAYER && pNpcUnit->pUnitData.pUnitDataPlayer) {
         pNpcUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
         pNpcUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
         pNpcUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = 0;

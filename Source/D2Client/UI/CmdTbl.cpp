@@ -27,6 +27,7 @@
 #include "Source/D2Client/UI/CmdTbl.data.h"
 #include "Source/D2Client/UI/Hireables.h"
 #include "Source/D2Common/D2UnitStrc.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -674,7 +675,7 @@ void __stdcall CMD_ToggleRunMode() {
     }
 
     uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (!(!bIsDead && pUnit->eUnitType == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == Walk)) {
+    if (!(!bIsDead && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == Walk)) {
       return;
     }
 

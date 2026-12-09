@@ -153,6 +153,7 @@
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Game/Skills/SkillItem.data.h"
 #include "Source/Fog/Src/Safesock.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #ifndef min
 #define min(a, b) (((a) < (b)) ? (a) : (b))
@@ -652,7 +653,7 @@ BOOL __fastcall SKILLITEM_TownPortalScrollSpell(::SGAMEDATA * pGame, D2UnitStrc 
     int nItemGUID;
     int32_t nPortalObjId;
     D2UnitStrc** ppNewPortal;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_PLAYER) {
+    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_PLAYER) {
       return 0;
     }
 
@@ -694,7 +695,7 @@ BOOL __fastcall SKILLITEM_TownPortalScrollSpell(::SGAMEDATA * pGame, D2UnitStrc 
         }
         if (pItem) {
           nItemGUID = pItem->nUnitGUID;
-          nArg1 = pItem->eUnitType;
+          nArg1 = UnitGetType(pItem);
           GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0xda), 0x7c, nArg1, nItemGUID);
         }
 
@@ -836,7 +837,7 @@ BOOL __fastcall ITEM_ApplyConsumableEffects(::SGAMEDATA * pGame, D2UnitStrc * pU
       }
     }
 
-    if (bLifeRestored && pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+    if (bLifeRestored && pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       const uint8_t nLastSentPercent = (uint8_t)D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_last_sent_hp_pct, 0);
       const uint8_t nHpPercent = PLAYER::PlayerModes::PLRMODES_GetHpPercent128(pUnit);
       int nDelta = nLastSentPercent - nHpPercent;
@@ -954,7 +955,7 @@ BOOL __fastcall ITEM_ApplyConsumableEffectsSimple(::SGAMEDATA * pGame, D2UnitStr
       }
     }
 
-    if (bLifeRestored && pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+    if (bLifeRestored && pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       const uint8_t nLastSentPercent = (uint8_t)D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_last_sent_hp_pct, 0);
       const uint8_t nHpPercent = PLAYER::PlayerModes::PLRMODES_GetHpPercent128(pUnit);
       int nDelta = nLastSentPercent - nHpPercent;
@@ -1059,7 +1060,7 @@ BOOL __fastcall ITEM_ApplyPercentRestoration(::SGAMEDATA * pGame, D2UnitStrc * p
       }
     }
 
-    if (bHpModified && pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+    if (bHpModified && pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       const uint8_t nHpPercent128 = PLAYER::PlayerModes::PLRMODES_GetHpPercent128(pUnit);
       UNIT::SUnitMsg::UnitQueuePacket0xAB(pUnit, nHpPercent128);
       D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_last_sent_hp_pct, nHpPercent128, 0);
@@ -1107,7 +1108,7 @@ BOOL __fastcall ITEM_ApplyTimedBuffStats(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
     int nStatValue = pGame->dwGameFrame + nPrevBuffFrames + nItemDuration;
     if (!pStatList) {
-      pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, 0, !pUnit ? UNIT_COUNT : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID);
+      pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
       if (!pStatList) {
         return 0;
       }
@@ -1222,7 +1223,7 @@ BOOL __fastcall SKILLITEM_pSpell08_AddItemValueToStat(::SGAMEDATA * pGame, D2Uni
 BOOL __fastcall SKILLITEM_pSpell07_OpenCube(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, D2UnitStrc * pTarget, int nX, int nY, eD2Skills eSkill) {
     D2ClientStrc* pClient;
     int32_t nInteractGUID;
-    if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER)) {
       return 0;
     }
 
@@ -1233,7 +1234,7 @@ BOOL __fastcall SKILLITEM_pSpell07_OpenCube(::SGAMEDATA * pGame, D2UnitStrc * pU
       if (!pNpc) {
         return 0;
       }
-      if (pNpc->eUnitType != UNIT_OBJECT) {
+      if (UnitGetType(pNpc) != UNIT_OBJECT) {
         return 0;
       }
       if (pNpc->nClassId != 0x10b) {
@@ -1319,7 +1320,7 @@ int32_t __fastcall SKILLITEM_DispatchItemSpell(::SGAMEDATA * pGame, D2UnitStrc *
     if (!pUnit) {
       return 0;
     }
-    if (pUnit->eUnitType != UNIT_PLAYER && pUnit->eUnitType != UNIT_MONSTER) {
+    if (UnitGetType(pUnit) != UNIT_PLAYER && UnitGetType(pUnit) != UNIT_MONSTER) {
       return 0;
     }
     if (!pItem || GetTypeInline(pItem) != UNIT_ITEM) {
@@ -1362,7 +1363,7 @@ int32_t __fastcall SKILLITEM_DispatchItemSpell(::SGAMEDATA * pGame, D2UnitStrc *
 
           SKILLITEM_ClearCursorFlagAndNotifyClient(pUnit);
           nSpellIdx = pUnit_00->nUnitGUID;
-          eVar2 = pUnit_00->eUnitType;
+          eVar2 = UnitGetType(pUnit_00);
           GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x46f), 0x7c, eVar2, nSpellIdx);
           return 0;
         }
@@ -1373,7 +1374,7 @@ int32_t __fastcall SKILLITEM_DispatchItemSpell(::SGAMEDATA * pGame, D2UnitStrc *
         if (!_bHasCursorFlag) {
           SKILLITEM_ClearCursorFlagAndNotifyClient(pUnit);
           nSpellIdx = pUnit_00->nUnitGUID;
-          eVar2 = pUnit_00->eUnitType;
+          eVar2 = UnitGetType(pUnit_00);
           GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x47f), 0x7c, eVar2, nSpellIdx);
         }
 
@@ -1657,7 +1658,7 @@ BOOL __fastcall ITEMEVENT_Knockback(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2
 BOOL __fastcall ITEMEVENT_ChanceToFear(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
     uint32_t _bIsUndead;
     bool bIsUndead;
-    if ((pUnit && (pTarget ? pTarget->eUnitType : UNIT_COUNT) == UNIT_MONSTER) == 0) {
+    if ((pUnit && (pTarget ? UnitGetType(pTarget) : UNIT_COUNT) == UNIT_MONSTER) == 0) {
       return 0;
     }
 
@@ -1683,7 +1684,7 @@ BOOL __fastcall ITEMEVENT_ChanceToFear(::SGAMEDATA * pGame, uint32_t nUnitEvent,
 // Item hit-event handler for "Chance to cast Dim Vision on striking". Only applies to monster targets. Reads the item's proc chance stat, computes an effective % from attacker/target levels, rolls the unit seed; on success calls SKILLNEC_ApplyDimVision with a duration scaled by how much the roll was beaten. Halves effective % when param1==6 (ranged hit). Returns 1 if Dim Vision was applied.
 // 1.14d mac: 002596af
 BOOL __fastcall ITEMEVENT_ChanceToDimVision(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
-    if ((pUnit && (pTarget ? pTarget->eUnitType : UNIT_COUNT) == UNIT_MONSTER) == 0) {
+    if ((pUnit && (pTarget ? UnitGetType(pTarget) : UNIT_COUNT) == UNIT_MONSTER) == 0) {
       return 0;
     }
 
@@ -1829,12 +1830,12 @@ BOOL __fastcall ITEMEVENT_OpenWounds(::SGAMEDATA * pGame, uint32_t nUnitEvent, D
 
     int nRegenTable[] = { 9, 18, 27, 36, 45 };
     int nHpRegen = SKILLITEM_CalculateOpenWoundsHpRegen(nLevel, nRegenTable) + 40;
-    if (pTarget->eUnitType == UNIT_PLAYER) {
+    if (UnitGetType(pTarget) == UNIT_PLAYER) {
       nHpRegen /= 4;
       if (nUnitEvent == 6) {
         nHpRegen /= 2;
       }
-    } else if (pTarget->eUnitType == UNIT_MONSTER && Monsters::CheckMonsterType(pTarget, 0xc)) {
+    } else if (UnitGetType(pTarget) == UNIT_MONSTER && Monsters::CheckMonsterType(pTarget, 0xc)) {
       nHpRegen /= 2;
     }
 
@@ -1875,9 +1876,9 @@ BOOL __fastcall ITEMEVENT_CrushingBlow(::SGAMEDATA * pGame, uint32_t nUnitEvent,
 
     int nCrushDivisor;
     nCrushDivisor = 4;
-    if (pTarget->eUnitType == UNIT_PLAYER) {
+    if (UnitGetType(pTarget) == UNIT_PLAYER) {
       nCrushDivisor = 10;
-    } else if (pTarget->eUnitType == UNIT_MONSTER) {
+    } else if (UnitGetType(pTarget) == UNIT_MONSTER) {
       bIsBoss = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pTarget);
       if (bIsBoss) {
         nCrushDivisor = 10;
@@ -1933,7 +1934,7 @@ BOOL __fastcall ITEMEVENT_CrushingBlow(::SGAMEDATA * pGame, uint32_t nUnitEvent,
 
 // 1.14d mac: 0025a009
 BOOL __fastcall ITEMEVENT_ReplenishManaFlat(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
-    if (!pUnit || !pTarget || pUnit->eUnitType != UNIT_PLAYER) {
+    if (!pUnit || !pTarget || UnitGetType(pUnit) != UNIT_PLAYER) {
       return 0;
     }
 
@@ -2015,13 +2016,13 @@ BOOL __fastcall ITEMEVENT_SlowTarget(::SGAMEDATA * pGame, uint32_t nUnitEvent, D
     if (!nSlowAmount) {
       return 0;
     }
-    if (pTarget->eUnitType == UNIT_PLAYER) {
+    if (UnitGetType(pTarget) == UNIT_PLAYER) {
       if (nSlowAmount >= 0x32) {
         nSlowAmount = 0x32;
       }
     } else {
       uint32_t bIsSpecialMon;
-      if (pTarget->eUnitType != UNIT_MONSTER) {
+      if (UnitGetType(pTarget) != UNIT_MONSTER) {
         return 0;
       }
 
@@ -2221,7 +2222,7 @@ using ::D2Common::Units::GetGUIDInline;
 BOOL __fastcall SKILLITEM_ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pAttacker, D2UnitStrc * pTarget, D2DamageStrc * pDamage, int32_t nMonsterClassId, int32_t nOwnerGUID) {
     D2ModeChangeStrc sKillStrc;
     D2UnitStrc* pOwnerUnit = nullptr;
-    if ((pAttacker ? pAttacker->eUnitType : UNIT_COUNT) == UNIT_MONSTER) {
+    if ((pAttacker ? UnitGetType(pAttacker) : UNIT_COUNT) == UNIT_MONSTER) {
       pOwnerUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nOwnerGUID);
     }
     if (!pOwnerUnit) {
@@ -2379,7 +2380,7 @@ BOOL __fastcall ITEMEVENT_ApplyFreezeDamage(::SGAMEDATA * pGame, uint32_t nUnitE
     if (!pUnit || !pTarget) {
       return 0;
     }
-    if (pTarget->eUnitType != UNIT_PLAYER && pTarget->eUnitType != UNIT_MONSTER) {
+    if (UnitGetType(pTarget) != UNIT_PLAYER && UnitGetType(pTarget) != UNIT_MONSTER) {
       return 0;
     }
     if (pDamage && pDamage->dwPhysDamage <= 0) {
@@ -2415,7 +2416,7 @@ BOOL __fastcall ITEMEVENT_ApplyHitDamage(::SGAMEDATA * pGame, uint32_t nUnitEven
     if (!pUnit || !pTarget) {
       return 0;
     }
-    if (pTarget->eUnitType != UNIT_PLAYER && pTarget->eUnitType != UNIT_MONSTER) {
+    if (UnitGetType(pTarget) != UNIT_PLAYER && UnitGetType(pTarget) != UNIT_MONSTER) {
       return 0;
     }
 

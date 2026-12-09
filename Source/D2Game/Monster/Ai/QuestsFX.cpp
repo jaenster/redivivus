@@ -237,6 +237,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 #endif
 
 #include "Source/D2Game/Monster/Ai/AI.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 namespace D2Game::Monster::AI {
 
@@ -259,7 +260,7 @@ static void __stdcall QUESTFX_KillMonstersAroundBoss(::SGAMEDATA * pGame, D2Unit
     int32_t nErrorLine;
     D2UnitStrc* pUnit_00;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -268,7 +269,7 @@ static void __stdcall QUESTFX_KillMonstersAroundBoss(::SGAMEDATA * pGame, D2Unit
       nPosX = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nTargetPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -296,7 +297,7 @@ static void __stdcall QUESTFX_KillMonstersAroundBoss(::SGAMEDATA * pGame, D2Unit
       D2Common::Units::UnitFinds::UNITFINDS_FindCullRange(&sUnitFindData);
       for (nPosX = 0; nPosX < sUnitFindData.nCountedUnits; nPosX++) {
         pUnit_00 = sUnitFindData.pUnitsArray->aFoundUnitsList[nPosX];
-        if (pUnit_00 && pUnit_00->eUnitType == UNIT_MONSTER) {
+        if (pUnit_00 && UnitGetType(pUnit_00) == UNIT_MONSTER) {
           nErrorLine = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit_00);
           bIsNeutral = FALSE;
           if (!nErrorLine) {
@@ -356,7 +357,7 @@ void __fastcall QUESTFX_RadamentDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
     int32_t nMissileRange = pDVar2->Range - 100 >= 100 ? pDVar2->Range - 100 : 100;
     QUESTFX_KillMonstersAroundBoss(pGame, pUnit, 0x23, 0x28, nMissileRange, 0);
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -365,7 +366,7 @@ void __fastcall QUESTFX_RadamentDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       nPosY = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -394,7 +395,7 @@ void __fastcall AI_Boss_LaunchOrbAtObject(::SGAMEDATA * pGame, D2UnitStrc * pUni
     sSkillArg.nMissileTxtNo = MISSILE_Orbmist;
     sSkillArg.pOwner = pUnit;
     sSkillArg.pMissile = pUnit;
-    eObjectUnitType = pUnit_00->eUnitType;
+    eObjectUnitType = UnitGetType(pUnit_00);
     int nUnitXValue;
     if (eObjectUnitType == UNIT_OBJECT || (int)eObjectUnitType > 3 && (int)eObjectUnitType <= 5) {
       nUnitXValue = pUnit_00->pPath.pStaticPath->nPosX;
@@ -405,7 +406,7 @@ void __fastcall AI_Boss_LaunchOrbAtObject(::SGAMEDATA * pGame, D2UnitStrc * pUni
     }
 
     sSkillArg.nUnitX = nUnitXValue;
-    eObjectUnitType = pUnit_00->eUnitType;
+    eObjectUnitType = UnitGetType(pUnit_00);
     int nUnitYValue;
     if (eObjectUnitType == UNIT_OBJECT || (int)eObjectUnitType > 3 && (int)eObjectUnitType <= 5) {
       nUnitYValue = pUnit_00->pPath.pStaticPath->nPosY;

@@ -15,6 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -236,7 +237,7 @@ int32_t __stdcall GetDistanceToXY(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
 uint32_t __stdcall COLLISION_IsUnitInRange(D2UnitStrc * pUnit, int * pnPosition, int32_t nRange) {
     int32_t nDx;
     int32_t nDy;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nDx = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -248,7 +249,7 @@ uint32_t __stdcall COLLISION_IsUnitInRange(D2UnitStrc * pUnit, int * pnPosition,
     int nDiffX = *pnPosition - nDx;
     int nAbsDx = nDiffX < 0 ? -nDiffX : nDiffX;
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nDy = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -334,7 +335,7 @@ D2UnitStrc * __stdcall COLLISION_FindNearbyUnitByCallback(D2UnitStrc * pUnit, pf
       if (_bCandidateInRoom) {
         for (pCandidate = ppAdjacentRooms[iVar1]->pUnitList; pCandidate; pCandidate = pCandidate->pRoomNext) {
           if (!false) {
-            switch (pCandidate->eUnitType) {
+            switch (UnitGetType(pCandidate)) {
               case UNIT_PLAYER:
                 if (pCandidate->eAnimMode.ePlayerMode != Death && pCandidate->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
                   goto case_UNIT_MISSILE;
@@ -356,7 +357,7 @@ D2UnitStrc * __stdcall COLLISION_FindNearbyUnitByCallback(D2UnitStrc * pUnit, pf
                 }
               }
 
-              eUnitType = pCandidate->eUnitType;
+              eUnitType = UnitGetType(pCandidate);
               if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
                 nRoomIdx = pCandidate->pPath.pStaticPath->nPosX;
               } else if (pCandidate->pPath.pDynamicPath) {
@@ -365,7 +366,7 @@ D2UnitStrc * __stdcall COLLISION_FindNearbyUnitByCallback(D2UnitStrc * pUnit, pf
                 nRoomIdx = 0;
               }
 
-              eUnitType = pCandidate->eUnitType;
+              eUnitType = UnitGetType(pCandidate);
               if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
                 nCandidatePosY = pCandidate->pPath.pStaticPath->nPosY;
               } else if (pCandidate->pPath.pDynamicPath) {
