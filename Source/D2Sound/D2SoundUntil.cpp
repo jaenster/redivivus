@@ -162,36 +162,61 @@ int * __fastcall SOUNDSMP_ParseWavHeader(int * pWavData, uint32_t * pDataSize, W
     return nullptr;
 }
 
+// 006deb10, the 100.0f the distance is clamped to (D2SoundSmp.cpp): read from memory, so VC8 does not fold the clamp into the near test
+extern float gnSoundQuality_Low;
+
+// codegen-chosen: the distance, attenuation and float math helpers are forced-inline, as the original expands them here
+static D2_FORCEINLINE float SOUNDSMP_SqrtF(float fValue) {
+    return (float)sqrt((double)fValue);
+}
+
+static D2_FORCEINLINE float SOUNDSMP_LogF(float fValue) {
+    return log(fValue);
+}
+
+static D2_FORCEINLINE float SOUNDSMP_Log2F(float fValue) {
+    return SOUNDSMP_LogF(fValue) / 0.6931472f;
+}
+
+static D2_FORCEINLINE float SOUNDSMP_PowF(float fBase, float fExponent) {
+    return pow(fBase, fExponent);
+}
+
+static D2_FORCEINLINE float SOUNDSMP_GetDistance(float fDeltaX, float fDeltaY, float fDeltaZ) {
+    return SOUNDSMP_SqrtF(fDeltaX * fDeltaX + fDeltaY * fDeltaY + fDeltaZ * fDeltaZ);
+}
+
+static D2_FORCEINLINE float SOUNDSMP_GetAttenuation(float fDistance) {
+    if (fDistance > 100.0) {
+      fDistance = gnSoundQuality_Low;
+    }
+    if (fDistance < 2.0f) {
+      return 0.0f;
+    }
+
+    return SOUNDSMP_Log2F(fDistance * 0.5f) * 6.0f;
+}
+
 // 1.14d mac: 002e9ee5
 void __fastcall SOUNDSMP_CalculateVolumeAndPan(uint32_t * pnVolume, uint32_t * pnPan, float fDeltaX, float fDeltaY, float fDeltaZ) {
-    float fDistance = sqrt(fDeltaX * fDeltaX + fDeltaY * fDeltaY + fDeltaZ * fDeltaZ);
-    if (fDistance > 100.0) {
-      fDistance = 100.0f;
-    }
+    // codegen-chosen: volatile stores through the parameter slots, which the original reuses for the distance and the pan
+    *(volatile float*)&fDeltaY = SOUNDSMP_GetDistance(fDeltaX, fDeltaY, fDeltaZ);
+    const float fAttenuation = SOUNDSMP_GetAttenuation(*(volatile float*)&fDeltaY);
 
-    if (fDistance < 2.0f) {
-      fDistance = 0.0f;
-    } else {
-      fDistance = log(fDistance * 0.5f) / 0.6931472;
-      fDistance = fDistance * 6.0;
-    }
-
-    fDistance = fDistance / 20.0;
-    float fDivisor = pow(10.0f, fDistance);
-    int nVolume = (int)(255.0 / fDivisor);
-    nVolume = nVolume <= 0 ? 0 : nVolume;
+    int nVolume = (int)(255.0f / SOUNDSMP_PowF(10.0f, fAttenuation / 20.0f));
+    nVolume = nVolume > 0 ? nVolume : 0;
     if (nVolume >= 0xff) {
       nVolume = 0xff;
     }
 
-    float fPan = fDeltaX * 127.0 / 1.25 + 128.0;
-    int nPan = (int)fPan;
-    *pnVolume = nVolume;
-    nPan = nPan <= 0 ? 0 : nPan;
+    *(volatile float*)&fDeltaX = fDeltaX * 127.0f / 1.25f + 128.0f;
+    int nPan = (int)*(volatile float*)&fDeltaX;
+    nPan = nPan > 0 ? nPan : 0;
     if (nPan >= 0xff) {
       nPan = 0xff;
     }
 
+    *pnVolume = nVolume;
     *pnPan = nPan;
 }
 
@@ -214,7 +239,8 @@ void __fastcall SOUND_sD2SoundSmp_Alloc(void * pListHead, intptr_t pItem) {
 D2_INLINE void __fastcall SOUND_sD2SoundSmp_Free(D2SoundListNodeStrc * * ppListHead, intptr_t nSearchValue) {
     D2SoundListNodeStrc* pPrev = nullptr;
     for (D2SoundListNodeStrc* pNode = *ppListHead; pNode; pNode = pNode->pNext) {
-      if (pNode->nItemKey == nSearchValue) {
+      // the loop condition already holds pNode; the repeated test is what VC8 needs to lay the loop out as the original
+      if (pNode && pNode->nItemKey == nSearchValue) {
         if (*ppListHead == pNode) {
           *ppListHead = pNode->pNext;
         }
@@ -286,41 +312,64 @@ BOOL __fastcall SOUNDUTIL_ReadVersionResource(LPCSTR szText, uint32_t * pnBuffer
     LPVOID pView = nullptr;
     BOOL bSuccess = FALSE;
     // __try / __finally: scope table 007011b0; the termination handler 00516bfc and the normal path both run 00516c01
+    // codegen-chosen: each failed step leaves the __try by __leave, as the original's scope table shows
+#if defined(_MSC_VER)
+#define SOUNDUTIL_LEAVE __leave
+#else
+#define SOUNDUTIL_LEAVE goto leave_try
+#endif
     D2_SEH_TRY
       hFile = CreateFileA(szText, GENERIC_READ, FILE_SHARE_READ, (LPSECURITY_ATTRIBUTES)nullptr, OPEN_EXISTING, 0, (HANDLE)nullptr);
-      if (hFile != INVALID_HANDLE_VALUE) {
-        hMapping = CreateFileMappingA(hFile, (LPSECURITY_ATTRIBUTES)nullptr, PAGE_READONLY, 0, 0, (LPCSTR)nullptr);
-        if (hMapping) {
-          pView = MapViewOfFile(hMapping, FILE_MAP_READ, 0, 0, 0);
-          if (pView) {
-            if (((IMAGE_DOS_HEADER*)pView)->e_magic != IMAGE_DOS_SIGNATURE) {
-              SetLastError(ERROR_BAD_FORMAT);
-            } else {
-              int* pHeader = (int*)((char*)pView + ((IMAGE_DOS_HEADER*)pView)->e_lfanew);
-              if (*pHeader != 0x454c) {
-                SetLastError(ERROR_BAD_FORMAT);
-              } else if (!pHeader[0x2f]) {
-                *pnBufferSize = 0;
-                SetLastError(ERROR_RESOURCE_DATA_NOT_FOUND);
-              } else {
-                char* pResource = (char*)pView + pHeader[0x2e];
-                uint32_t nResourceSize = *(uint32_t*)(pResource + 8);
-                void* pResourceData = pResource + 0xc;
-                if (pBuffer && *pnBufferSize >= nResourceSize) {
-                  memset(pBuffer, 0, *pnBufferSize);
-                  memcpy(pBuffer, pResourceData, nResourceSize);
-                  *pnBufferSize = nResourceSize;
-                  SetLastError(ERROR_SUCCESS);
-                  bSuccess = TRUE;
-                } else {
-                  *pnBufferSize = nResourceSize;
-                  SetLastError(ERROR_INSUFFICIENT_BUFFER);
-                }
-              }
-            }
-          }
+      if (hFile == INVALID_HANDLE_VALUE) {
+        SOUNDUTIL_LEAVE;
+      }
+
+      hMapping = CreateFileMappingA(hFile, (LPSECURITY_ATTRIBUTES)nullptr, PAGE_READONLY, 0, 0, (LPCSTR)nullptr);
+      if (!hMapping) {
+        SOUNDUTIL_LEAVE;
+      }
+
+      pView = MapViewOfFile(hMapping, FILE_MAP_READ, 0, 0, 0);
+      if (!pView) {
+        SOUNDUTIL_LEAVE;
+      }
+
+      if (((IMAGE_DOS_HEADER*)pView)->e_magic != IMAGE_DOS_SIGNATURE) {
+        SetLastError(ERROR_BAD_FORMAT);
+        SOUNDUTIL_LEAVE;
+      }
+
+      {
+        int* pHeader = (int*)((char*)pView + ((IMAGE_DOS_HEADER*)pView)->e_lfanew);
+        if (*pHeader != 0x454c) {
+          SetLastError(ERROR_BAD_FORMAT);
+          SOUNDUTIL_LEAVE;
+        }
+
+        if (!pHeader[0x2f]) {
+          *pnBufferSize = 0;
+          SetLastError(ERROR_RESOURCE_DATA_NOT_FOUND);
+          SOUNDUTIL_LEAVE;
+        }
+
+        char* pResource = (char*)pView + pHeader[0x2e];
+        uint32_t nResourceSize = *(uint32_t*)(pResource + 8);
+        void* pResourceData = pResource + 0xc;
+        if (pBuffer && *pnBufferSize >= nResourceSize) {
+          memset(pBuffer, 0, *pnBufferSize);
+          memcpy(pBuffer, pResourceData, nResourceSize);
+          *pnBufferSize = nResourceSize;
+          SetLastError(ERROR_SUCCESS);
+          bSuccess = TRUE;
+        } else {
+          *pnBufferSize = nResourceSize;
+          SetLastError(ERROR_INSUFFICIENT_BUFFER);
         }
       }
+#if !defined(_MSC_VER)
+leave_try:;
+#endif
+#undef SOUNDUTIL_LEAVE
     D2_SEH_FINALLY
       DWORD dwErrCode = GetLastError();
       if (pView) {

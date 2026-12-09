@@ -84,7 +84,7 @@ static uint8_t gaEAXPropertyGuid_ObstructionParams[9] = {
     0xb7
 }; D2_STATIC_GUARD(gaEAXPropertyGuid_ObstructionParams, "gaEAXPropertyGuid_ObstructionParams");
 static float gnSoundFrequency_22kHz = 2; D2_STATIC_GUARD(gnSoundFrequency_22kHz, "gnSoundFrequency_22kHz");
-static float gnSoundQuality_Low = 100; D2_STATIC_GUARD(gnSoundQuality_Low, "gnSoundQuality_Low");
+float gnSoundQuality_Low = 100; D2_STATIC_GUARD(gnSoundQuality_Low, "gnSoundQuality_Low");
 static double gnSoundAttenuation_Max = 0.00009999999747378752; D2_STATIC_GUARD(gnSoundAttenuation_Max, "gnSoundAttenuation_Max");
 static int32_t gnSoundGlobalVolume = 0xff; D2_STATIC_GUARD(gnSoundGlobalVolume, "gnSoundGlobalVolume");
 static uint32_t g_nSoundSampleParam = 0; D2_STATIC_GUARD(g_nSoundSampleParam, "g_nSoundSampleParam");
@@ -388,13 +388,16 @@ void __fastcall SOUNDSMP_SetVolume(D2SoundSmpStrc * ppSoundSmp, int nVolume) {
       exit(-1);
     }
 
+    // the product is formed before the store and divided after it: that is the original's instruction order
+    int nScaledVolume = nVolume * gnSoundGlobalVolume;
     ppSoundSmp->nVolume = nVolume;
-    int nScaledVolume = gnSoundGlobalVolume * nVolume / 0xff;
+    nScaledVolume /= 0xff;
     if (!(ppSoundSmp->dwFlags & 4) || SOUND_GetSoundQualityFlag() != 2) {
-      nScaledVolume = (int)((1.0 - ppSoundSmp->fEaxObstruction) * (float)nScaledVolume);
+      nScaledVolume = (int)((1.0f - ppSoundSmp->fEaxObstruction) * nScaledVolume);
     }
 
-    ppSoundSmp->pDSBuffer->SetVolume((int)SOUNDSMP_ClampVolume(0.0, 255.0, (float)nScaledVolume));
+    const int nAttenuation = (int)SOUNDSMP_ClampVolume(0.0, 255.0, (float)nScaledVolume);
+    ppSoundSmp->pDSBuffer->SetVolume(nAttenuation);
 }
 
 // Returns pSoundSmp->nVolume, the value SOUNDSMP_SetVolume stores; halts (line 740) on NULL.
@@ -902,7 +905,9 @@ DWORD __stdcall D2SOUNDSMP_SoundUpdateThreadProc(void * lpThreadParam) {
 
             pSoundSmp->field_08 = nPosition + dwPlayCursor;
             if (!pSoundSmp->bAtEnd) {
-              if (pSoundSmp->nWritePos - pSoundSmp->field_08 < pSoundSmp->nHalfBufSize || pSoundSmp->field_08 > pSoundSmp->nWritePos) {
+              // codegen-chosen: the play position read through a pointer, so VC8 keeps the original's register order
+              const uint32_t* const pnPlayPos = &pSoundSmp->field_08;
+              if (pSoundSmp->nWritePos - *pnPlayPos < pSoundSmp->nHalfBufSize || *pnPlayPos > pSoundSmp->nWritePos) {
                 const uint32_t nFillOffset = pSoundSmp->nWritePos & nBufMask;
                 SOUNDSMP_WriteToBuffer(pSoundSmp, pSoundSmp->nWritePos, nFillOffset, pSoundSmp->nHalfBufSize);
                 pSoundSmp->nLoopEnd = -1;
