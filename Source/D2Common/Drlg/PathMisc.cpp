@@ -830,7 +830,7 @@ int32_t __fastcall DRLGPATH_BuildCircularPathPoints(D2DynamicPathStrc * pStaticP
 
 // Builds a set of randomized path waypoints using a seed-based random direction offset. Computes direction triplets and applies random perturbations to create organic-looking movement paths.
 // 1.14d mac: 00182231
-void __fastcall DRLGPATH_BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc, D2SeedStrc * pSeed) {
+int __fastcall DRLGPATH_BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc, D2SeedStrc * pSeed) {
     int aDirOffsets[32] = {
       -1, 0, 1,
       -1, 0, 1,
@@ -865,6 +865,7 @@ void __fastcall DRLGPATH_BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc
     pPathStrc->PathPoints[nPointIndex] = tPoint;
     nPointIndex++;
     pPathStrc->dwPathPoints = nPointIndex;
+    return nPointIndex;
 }
 
 // Scales a direction vector by a velocity factor (fixed-point). Computes a normalized velocity direction and validates the resulting magnitude does not exceed 0x200000.
