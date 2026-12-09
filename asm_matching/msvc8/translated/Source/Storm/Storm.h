@@ -1409,3 +1409,11 @@ __declspec(noinline) inline void MISC_OperatorDeleteShim(void * p) {
 }}} // namespace Storm::Source::SMem
 namespace Storm { namespace Source { namespace SSignature {
 }}} // namespace Storm::Source::SSignature
+
+// Storm's shared-exit macros, as the 1997 Storm public header defines them (refs/hellfire
+// Storm/H/STORM.H:1607-1609). TRY { ... LEAVE; ... } FINALLY { ... } gives a function one shared
+// exit: LEAVE jumps to the FINALLY block, which the TRY block also falls into when it does not
+// return. The labels are function-scope, so a function has at most one TRY.
+#define TRY goto trylabel; trylabel:
+#define LEAVE goto finallylabel
+#define FINALLY goto finallylabel; finallylabel:
