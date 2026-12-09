@@ -849,6 +849,7 @@ void __fastcall IMAGE_DrawDC6ImageOnScreen(DC6 * pDC6, int32_t nPosX, int32_t nP
 
 // Draws text with background progress bar. If nProgressPercent is non-zero, draws filled portion in dark color. Calculates text dimensions, clamps to screen, draws layered rectangles (filled + unfilled), renders centered text.
 void __fastcall D2WINFONT_DrawTextWithProgressBar(uint16_t * wszText, int nX, int32_t nY, GLOBALPALLETE eGlobalPalette, uint32_t nAlignMode, int32_t nProgressPercent) {
+    int nRest = 0;
     if (!D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText)) {
       return;
     }
@@ -856,7 +857,6 @@ void __fastcall D2WINFONT_DrawTextWithProgressBar(uint16_t * wszText, int nX, in
     int nWidth = TEXT_CalculateTextWidth(wszText) + 8;
     int nScreenWidth;
     int nScreenHeight;
-    int nRest;
     int nHeight = TEXT_CalculateTextHeight(wszText);
     if (nAlignMode == 1) {
       nX -= nWidth >> 1;
