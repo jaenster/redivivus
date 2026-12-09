@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1401 records, arm64: 1369 records; none on any other target.
+// i686: 1404 records, arm64: 1372 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -306,6 +306,7 @@ static const char kPart0[] =
     "struct D2CompCodeTxt;\n"
     "struct D2CompCofCacheEntryStrc;\n"
     "struct D2CompCofListNodeStrc;\n"
+    "struct D2CompTextLineStrc;\n"
     "struct D2CompositListStrc;\n"
     "struct D2CompositTxt;\n"
     "struct D2CompressEncoderStrc;\n"
@@ -738,6 +739,8 @@ static const char kPart0[] =
     "struct D2InventoryTxt;\n"
     "struct D2ItemCalcContextStrc;\n"
     "struct D2ItemClassCandidateStrc;\n"
+    "struct D2ItemCodePoolStrc;\n"
+    "struct D2ItemCodeTableStrc;\n"
     "struct D2ItemDupeCacheEntryStrc;\n"
     "struct D2ItemGenContextStrc;\n"
     "struct D2ItemInventoryNodeStrc;\n"
@@ -2050,7 +2053,7 @@ static const char kPart1[] =
     "HANDLE hFile;\n"
     "int nArchiveType;\n"
     "int nFlags;\n"
-    "struct D2MPQFileStrc *pMpqFileRecord;\n"
+    "int nArchivePriority;\n"
     "struct D2MPQFileStrc *pLastReadFile;\n"
     "uint32_t nLastReadOffset;\n"
     "uint32_t nSectorSize;\n"
@@ -3241,6 +3244,11 @@ static const char kPart1[] =
     "struct D2CompCofListNodeStrc {\n"
     "struct D2CompCofCacheEntryStrc *pCacheEntry;\n"
     "struct D2CompCofListNodeStrc *pNext;\n"
+    "};\n"
+    "struct D2CompTextLineStrc {\n"
+    "uint16_t wszText[256];\n"
+    "int nWidth;\n"
+    "int nHeight;\n"
     "};\n"
     "struct D2CompositListStrc {\n"
     "char iItemType[4];\n"
@@ -18066,7 +18074,13 @@ static const char kPart7[] =
     "char szGameDescription[256];\n"
     "bool bSKIPTOBNET;\n"
     "uint8_t nScreenToShow;\n"
-    "uint8_t padding_0x35F[99];\n"
+    "bool bMainMenuEntered;\n"
+    "uint8_t padding_0x360;\n"
+    "char szChannel[32];\n"
+    "char szFirstChannel[32];\n"
+    "uint8_t abSelCharEquip1[16];\n"
+    "uint8_t abSelCharEquip2[16];\n"
+    "uint8_t nSelCharLevel;\n"
     "uint8_t isLadder;\n"
     "uint8_t padding_0x3C3[8];\n"
     "eD2PlayerStatus neD2PlayerStatus;\n"
@@ -18203,6 +18217,14 @@ static const char kPart7[] =
     "struct D2ItemClassCandidateStrc {\n"
     "int32_t nItemsTxtIdx;\n"
     "struct D2ItemsTxt *pItemsTxt;\n"
+    "};\n"
+    "struct D2ItemCodePoolStrc {\n"
+    "uint8_t nCount;\n"
+    "uint8_t pad0x01[3];\n"
+    "uint32_t adwCodes[30];\n"
+    "};\n"
+    "struct D2ItemCodeTableStrc {\n"
+    "struct D2ItemCodePoolStrc aPools[2];\n"
     "};\n"
     "struct D2ItemDupeCacheEntryStrc {\n"
     "uint32_t dwCode;\n"
@@ -30796,7 +30818,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1401;
+static const int kRecords = 1404;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -31098,6 +31120,7 @@ static const char kPart0[] =
     "struct D2CompCodeTxt;\n"
     "struct D2CompCofCacheEntryStrc;\n"
     "struct D2CompCofListNodeStrc;\n"
+    "struct D2CompTextLineStrc;\n"
     "struct D2CompositListStrc;\n"
     "struct D2CompositTxt;\n"
     "struct D2CompressEncoderStrc;\n"
@@ -31520,6 +31543,8 @@ static const char kPart0[] =
     "struct D2InventoryTxt;\n"
     "struct D2ItemCalcContextStrc;\n"
     "struct D2ItemClassCandidateStrc;\n"
+    "struct D2ItemCodePoolStrc;\n"
+    "struct D2ItemCodeTableStrc;\n"
     "struct D2ItemDupeCacheEntryStrc;\n"
     "struct D2ItemGenContextStrc;\n"
     "struct D2ItemInventoryNodeStrc;\n"
@@ -32806,7 +32831,7 @@ static const char kPart1[] =
     "HANDLE hFile;\n"
     "int nArchiveType;\n"
     "int nFlags;\n"
-    "struct D2MPQFileStrc *pMpqFileRecord;\n"
+    "int nArchivePriority;\n"
     "struct D2MPQFileStrc *pLastReadFile;\n"
     "uint32_t nLastReadOffset;\n"
     "uint32_t nSectorSize;\n"
@@ -34002,6 +34027,11 @@ static const char kPart1[] =
     "struct D2CompCofListNodeStrc {\n"
     "struct D2CompCofCacheEntryStrc *pCacheEntry;\n"
     "struct D2CompCofListNodeStrc *pNext;\n"
+    "};\n"
+    "struct D2CompTextLineStrc {\n"
+    "uint16_t wszText[256];\n"
+    "int nWidth;\n"
+    "int nHeight;\n"
     "};\n"
     "struct D2CompositListStrc {\n"
     "char iItemType[4];\n"
@@ -48742,7 +48772,13 @@ static const char kPart7[] =
     "char szGameDescription[256];\n"
     "bool bSKIPTOBNET;\n"
     "uint8_t nScreenToShow;\n"
-    "uint8_t padding_0x35F[99];\n"
+    "bool bMainMenuEntered;\n"
+    "uint8_t padding_0x360;\n"
+    "char szChannel[32];\n"
+    "char szFirstChannel[32];\n"
+    "uint8_t abSelCharEquip1[16];\n"
+    "uint8_t abSelCharEquip2[16];\n"
+    "uint8_t nSelCharLevel;\n"
     "uint8_t isLadder;\n"
     "uint8_t padding_0x3C3[8];\n"
     "eD2PlayerStatus neD2PlayerStatus;\n"
@@ -48879,6 +48915,14 @@ static const char kPart7[] =
     "struct D2ItemClassCandidateStrc {\n"
     "int32_t nItemsTxtIdx;\n"
     "struct D2ItemsTxt *pItemsTxt;\n"
+    "};\n"
+    "struct D2ItemCodePoolStrc {\n"
+    "uint8_t nCount;\n"
+    "uint8_t pad0x01[3];\n"
+    "uint32_t adwCodes[30];\n"
+    "};\n"
+    "struct D2ItemCodeTableStrc {\n"
+    "struct D2ItemCodePoolStrc aPools[2];\n"
     "};\n"
     "struct D2ItemDupeCacheEntryStrc {\n"
     "uint32_t dwCode;\n"
@@ -61123,7 +61167,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1369;
+static const int kRecords = 1372;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;

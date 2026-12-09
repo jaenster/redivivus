@@ -506,6 +506,7 @@ C	D2CompCharacterCompositeItemStrc	0	struct
 C	D2CompCodeTxt	0	struct
 C	D2CompCofCacheEntryStrc	0	struct
 C	D2CompCofListNodeStrc	0	struct
+C	D2CompTextLineStrc	0	struct
 C	D2CompositListStrc	0	struct
 C	D2CompositTxt	0	struct
 C	D2CompressEncoderStrc	0	struct
@@ -938,6 +939,8 @@ C	D2InventoryToBeUpdatedStrc	0	struct
 C	D2InventoryTxt	0	struct
 C	D2ItemCalcContextStrc	0	struct
 C	D2ItemClassCandidateStrc	0	struct
+C	D2ItemCodePoolStrc	0	struct
+C	D2ItemCodeTableStrc	0	struct
 C	D2ItemDupeCacheEntryStrc	0	struct
 C	D2ItemGenContextStrc	0	struct
 C	D2ItemInventoryNodeStrc	0	struct
@@ -1801,7 +1804,7 @@ V	D2AnimDataBucketStrc	31a1b13f7f55c2ed	ok
 V	D2AnimDataRecordStrc	2585c67e965ee1dc	ok
 V	D2AnimDataStrc	25f43bbc0060645b	ok
 V	D2AppModeBootstrapStrc	f92a29267088dc08	ok
-V	D2ArchiveStrc	7c714bcd07f0a616	ok
+V	D2ArchiveStrc	ef9436d52c4eb27a	ok
 V	D2AreaHitNearestCtx	c17d5875cb8be48a	ok
 V	D2AreaHitNextGUIDCtx	c81308432fb414b9	ok
 V	D2ArenaControlStrc	1ad5c6baba4052f0	ok
@@ -1913,6 +1916,7 @@ V	D2CompCharacterCompositeItemStrc	fcd4d8ff1c2358ba	ok
 V	D2CompCodeTxt	f924adbb3b1543d6	ok
 V	D2CompCofCacheEntryStrc	36a8a91bdbd1262d	ok
 V	D2CompCofListNodeStrc	8e01bf276a31c5c1	ok
+V	D2CompTextLineStrc	e764d6f731afe9bc	ok
 V	D2CompositListStrc	47ac0746cd23d94c	ok
 V	D2CompositTxt	ef3538783048bf73	ok
 V	D2CompressEncoderStrc	0a6752c9c24faade	ok
@@ -2328,7 +2332,7 @@ V	D2InactiveItemRecordStrc	ea26bbcaa442f739	ok
 V	D2InactiveMonsterRecordStrc	6c3f2be66ff24ca8	ok
 V	D2InactiveUnitListStrc	2faac58e1658ce95	ok
 V	D2InactiveUnitRecordStrc	be8e9b85b278d37c	ok
-V	D2IniConfigStrc	b10f829593e546f8	ok
+V	D2IniConfigStrc	fe3a845f0e0262fd	ok
 V	D2IniConfigValuesStrc	cee54cb49d8aafbf	ok
 V	D2InvClassIdOverwrite	2d71009c7a7942e8	ok
 V	D2InventoryBodyStrc	c015dc1a66da5c77	ok
@@ -2345,6 +2349,8 @@ V	D2InventoryToBeUpdatedStrc	9c2ca7e73bf05409	ok
 V	D2InventoryTxt	ac4cdfc3104a2ddd	ok
 V	D2ItemCalcContextStrc	8f882d0236f255e7	ok
 V	D2ItemClassCandidateStrc	4477f574f4695fef	ok
+V	D2ItemCodePoolStrc	671a2c5ae1f8b4b8	ok
+V	D2ItemCodeTableStrc	c78bd09e987f90fb	ok
 V	D2ItemDupeCacheEntryStrc	1d0978689d9e3c78	ok
 V	D2ItemGenContextStrc	4707f2e5a9e61107	ok
 V	D2ItemInventoryNodeStrc	a62de62a759c014f	ok

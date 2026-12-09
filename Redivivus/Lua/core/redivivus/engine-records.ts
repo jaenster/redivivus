@@ -572,7 +572,7 @@ export interface D2ArchiveStrc {
     hFile: Pointer<"void">;
     nArchiveType: number;
     nFlags: number;
-    pMpqFileRecord: Pointer<"D2MPQFileStrc">;
+    nArchivePriority: number;
     pLastReadFile: Pointer<"D2MPQFileStrc">;
     nLastReadOffset: number;
     nSectorSize: number;
@@ -1822,6 +1822,12 @@ export interface D2CompCofCacheEntryStrc {
 export interface D2CompCofListNodeStrc {
     pCacheEntry: Pointer<"D2CompCofCacheEntryStrc">;
     pNext: Pointer<"D2CompCofListNodeStrc">;
+}
+/** struct D2CompTextLineStrc (Source/D2Win/Src/D2Comp.h). */
+export interface D2CompTextLineStrc {
+    wszText: CArray<number>;
+    nWidth: number;
+    nHeight: number;
 }
 /** struct D2CompositListStrc (Source/D2Common/Composit/Composit.h). */
 export interface D2CompositListStrc {
@@ -16820,7 +16826,13 @@ export interface D2IniConfigStrc {
     szGameDescription: CArray<number>;
     bSKIPTOBNET: boolean;
     nScreenToShow: number;
-    padding_0x35F: CArray<number>;
+    bMainMenuEntered: boolean;
+    padding_0x360: number;
+    szChannel: CArray<number>;
+    szFirstChannel: CArray<number>;
+    abSelCharEquip1: CArray<number>;
+    abSelCharEquip2: CArray<number>;
+    nSelCharLevel: number;
     isLadder: number;
     padding_0x3C3: CArray<number>;
     neD2PlayerStatus: number;
@@ -16973,6 +16985,16 @@ export interface D2ItemCalcContextStrc {
 export interface D2ItemClassCandidateStrc {
     nItemsTxtIdx: number;
     pItemsTxt: Pointer<"D2ItemsTxt">;
+}
+/** struct D2ItemCodePoolStrc (Source/D2Game/Items/ItemMode.h). */
+export interface D2ItemCodePoolStrc {
+    nCount: number;
+    pad0x01: CArray<number>;
+    adwCodes: CArray<number>;
+}
+/** struct D2ItemCodeTableStrc (Source/D2Game/Items/ItemMode.h). */
+export interface D2ItemCodeTableStrc {
+    aPools: CArray<D2ItemCodePoolStrc>;
 }
 /** struct D2ItemDupeCacheEntryStrc (Source/D2Game/Player/PlayerSave.h). */
 export interface D2ItemDupeCacheEntryStrc {
@@ -30001,6 +30023,7 @@ export interface EngineRecords {
     D2CompCodeTxt: D2CompCodeTxt;
     D2CompCofCacheEntryStrc: D2CompCofCacheEntryStrc;
     D2CompCofListNodeStrc: D2CompCofListNodeStrc;
+    D2CompTextLineStrc: D2CompTextLineStrc;
     D2CompositListStrc: D2CompositListStrc;
     D2CompositTxt: D2CompositTxt;
     D2CompressEncoderStrc: D2CompressEncoderStrc;
@@ -30422,6 +30445,8 @@ export interface EngineRecords {
     D2InventoryTxt: D2InventoryTxt;
     D2ItemCalcContextStrc: D2ItemCalcContextStrc;
     D2ItemClassCandidateStrc: D2ItemClassCandidateStrc;
+    D2ItemCodePoolStrc: D2ItemCodePoolStrc;
+    D2ItemCodeTableStrc: D2ItemCodeTableStrc;
     D2ItemDupeCacheEntryStrc: D2ItemDupeCacheEntryStrc;
     D2ItemGenContextStrc: D2ItemGenContextStrc;
     D2ItemInventoryNodeStrc: D2ItemInventoryNodeStrc;

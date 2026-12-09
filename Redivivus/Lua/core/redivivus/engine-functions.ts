@@ -8882,7 +8882,7 @@ export interface NS_D2Game_ITEMS_ItemMode<T extends Tier> {
     readonly "ITEMMODE_GetItemTypeFlags": EngineFunction<(this: void, pUnit: U<T> | undefined, pnTypeFlags: P<T, "int32_t"> | undefined, pOwner: U<T> | undefined) => void>;
     readonly "ITEMMODE_GetSocketCount": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "ITEMMODE_HandleItemDurability": EngineFunction<(this: void, dwParam: number, pUnit: U<T> | undefined, pScroll: U<T> | undefined, bDryRun: number) => U<T> | undefined>;
-    readonly "ITEMMODE_HandleItemPickup": EngineFunction<(this: void, nParam: P<T, "SGAMEDATA"> | undefined, pItemCodeTable: P<T, "uint8_t"> | undefined, pUnit: U<T> | undefined, bPreferGood: number) => number>;
+    readonly "ITEMMODE_HandleItemPickup": EngineFunction<(this: void, nParam: P<T, "SGAMEDATA"> | undefined, pItemCodeTable: P<T, "D2ItemCodeTableStrc"> | undefined, pUnit: U<T> | undefined, bPreferGood: number) => number>;
     readonly "ITEMMODE_HasSocketedItems": EngineFunction<(this: void, pUnit: U<T> | undefined, szFile: P<T, "char"> | undefined, nLine: number) => number>;
     readonly "ITEMMODE_IdentifyItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pItem: U<T> | undefined) => void>;
     readonly "ITEMMODE_InitItemCreateContext": EngineFunction<(this: void, nItemClassId: number, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined) => void>;
@@ -9634,8 +9634,8 @@ export interface NS_D2Game_Monster_AI_Baal<T extends Tier> {
     readonly "AI_Fn1_BaalCrabClone": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pAiParam: P<T, "D2AiParamStrc"> | undefined) => void>;
     readonly "AI_Fn1_UberBaal": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pAiParam: P<T, "D2AiParamStrc"> | undefined) => void>;
     readonly "BaalCrabAi_ResetInfernoAndReattach": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pAiParam: P<T, "D2AiParamStrc"> | undefined) => void>;
-    readonly "RiskAssignmentBaal": EngineFunction<(this: void, pUnit: U<T> | undefined, pTarget: U<T> | undefined, pAnchorData: P<T, "void"> | undefined) => number>;
-    readonly "SelectTargetBaal": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pBestScore: P<T, "int"> | undefined, pCandidateCount: P<T, "int"> | undefined, pAnchorData: P<T, "void"> | undefined, pUnit: P<T, "fpAiTargetPredicate"> | undefined, pUnit2: U<T> | undefined) => U<T> | undefined>;
+    readonly "RiskAssignmentBaal": EngineFunction<(this: void, pUnit: U<T> | undefined, pTarget: U<T> | undefined, pAnchorData: P<T, "D2MonsterAiCmdStrc"> | undefined) => number>;
+    readonly "SelectTargetBaal": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pBestScore: P<T, "int"> | undefined, pCandidateCount: P<T, "int"> | undefined, pAnchorData: P<T, "D2MonsterAiCmdStrc"> | undefined, pUnit: P<T, "fpAiTargetPredicate"> | undefined, pUnit2: U<T> | undefined) => U<T> | undefined>;
 }
 export interface NS_D2Game_Monster_AI_BloodRaven<T extends Tier> {
     readonly "AI_BloodRaven_MoveRandomNearTarget": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pTarget: U<T> | undefined, nRadius: number) => number>;
@@ -13569,7 +13569,7 @@ export interface NS_D2Multi_ChatDlg<T extends Tier> {
     readonly "FORMS_DestroyListEx": EngineFunction<(this: void) => void>;
     readonly "FORMS_DisplayBattleNetNews": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined) => number>;
     readonly "IMAGE_LoadPredefinedImagesExEx": EngineFunction<(this: void) => void>;
-    readonly "LAUNCHER_AllocCharSelectComponent": EngineFunction<(this: void, pCharInfo: P<T, "uint8_t"> | undefined) => void>;
+    readonly "LAUNCHER_AllocCharSelectComponent": EngineFunction<(this: void, pCharInfo: P<T, "D2IniConfigStrc"> | undefined) => void>;
     readonly "LAUNCHER_DestroyLauncherForms": EngineFunction<(this: void) => void>;
     readonly "LAUNCHER_FreeLauncherImages": EngineFunction<(this: void) => void>;
     readonly "LAUNCHER_GenerateJoinGameRequestId": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
@@ -14003,7 +14003,7 @@ export interface NS_D2Win_Src<T extends Tier> {
 }
 export interface NS_D2Win_Src_D2Comp<T extends Tier> {
     readonly "AllocCharSelectComponent": EngineFunction<(this: void, nPlayerClassId: number, nAnimMode: number, pbyEquipSlots: P<T, "uint8_t"> | undefined, szText: P<T, "char"> | undefined) => P<T, "D2CharSelCompStrc"> | undefined>;
-    readonly "D2COMP_AddTextLineToLayout": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, pLayoutBase: P<T, "uint8_t"> | undefined, pnLineCount: P<T, "int"> | undefined, pnMaxWidth: P<T, "int"> | undefined, pnTotalHeight: P<T, "int"> | undefined) => void>;
+    readonly "D2COMP_AddTextLineToLayout": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, pLines: P<T, "D2CompTextLineStrc"> | undefined, pnLineCount: P<T, "int"> | undefined, pnMaxWidth: P<T, "int"> | undefined, pnTotalHeight: P<T, "int"> | undefined) => void>;
     readonly "D2COMP_AllocSmallClientBlock": EngineFunction<(this: void) => void>;
     readonly "D2COMP_AllocTxt_EverythingItems": EngineFunction<(this: void) => void>;
     readonly "D2COMP_AllocTxt_Items": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined) => void>;
@@ -14052,7 +14052,7 @@ export interface NS_D2Win_Src_D2Comp<T extends Tier> {
     readonly "D2COMP_SetSelectionAndAuraImages": EngineFunction<(this: void, pDC6: P<T, "DC6"> | undefined, pDC62: P<T, "DC6"> | undefined) => void>;
     readonly "D2COMP_SetUnitDisplayStrings": EngineFunction<(this: void, pCompUnit: P<T, "D2CharSelCompStrc"> | undefined, wszText1: P<T, "uint16_t"> | undefined, wszText2: P<T, "uint16_t"> | undefined, wszText3: P<T, "uint16_t"> | undefined, wszText4: P<T, "uint16_t"> | undefined, nDisplayFlags: number, nExtraData: number) => void>;
     readonly "D2COMP_TruncateStringToFitWidth": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nMaxWidth: number) => number>;
-    readonly "D2COMP_UnlinkCompositeUnit": EngineFunction<(this: void, pCharSel: P<T, "D2CharSelStrc"> | undefined) => void>;
+    readonly "D2COMP_UnlinkCompositeUnit": EngineFunction<(this: void, pCompUnit: P<T, "D2CharSelCompStrc"> | undefined) => void>;
     readonly "D2COMP_ValidateAndLoadCOFForUnit": EngineFunction<(this: void, pCompUnit: P<T, "D2CharSelCompStrc"> | undefined) => number>;
     readonly "D2COMP_ValidateCOFLayerData": EngineFunction<(this: void, nLayerIndex: number, nFrameIndex: number, pbyCofData: P<T, "uint8_t"> | undefined) => P<T, "uint8_t"> | undefined>;
     readonly "D2COMP_ValidateComponentType": EngineFunction<(this: void, dwComponentMask: number, bComponentType: number) => number>;
@@ -15712,7 +15712,7 @@ export interface NS_Storm_Source_SFile<T extends Tier> {
     readonly "SFILE_DeleteAsyncRequestGetNext": EngineFunction<(this: void, pListContext: P<T, "StormLinkedListStrc"> | undefined, pAsyncOp: P<T, "D2StormAsyncOpStrc"> | undefined) => P<T, "D2StormAsyncOpStrc"> | undefined>;
     readonly "SFILE_DeleteAudioStream": EngineFunction<(this: void, pAudioStream: P<T, "D2StormAudioStreamRec"> | undefined, bDelete: number) => P<T, "D2StormAudioStreamRec"> | undefined>;
     readonly "SFILE_DestroyFileRecord": EngineFunction<(this: void, pMPQFile: P<T, "D2MPQFileStrc"> | undefined) => void>;
-    readonly "SFILE_EnumFilesInternal": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, szText: P<T, "char"> | undefined, pFileRecord: P<T, "void"> | undefined, nParam: number, ppArchive: P<T, "D2ArchiveStrc"> | undefined) => number>;
+    readonly "SFILE_EnumFilesInternal": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, szText: P<T, "char"> | undefined, nPriority: number, nParam: number, ppArchive: P<T, "D2ArchiveStrc"> | undefined) => number>;
     readonly "SFILE_FindChunk": EngineFunction<(this: void, nChunkId: number, pMPQFile: P<T, "D2MPQFileStrc"> | undefined, pnChunkSize: P<T, "int"> | undefined) => number>;
     readonly "SFILE_FreeArchiveRecord": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined) => void>;
     readonly "SFILE_FreeArchiveRecord1": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, byFlags: number) => P<T, "D2ArchiveStrc"> | undefined>;
