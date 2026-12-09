@@ -1221,7 +1221,7 @@ void __stdcall SaveCharacter() {
         return;
       }
 
-      ClientModeInGame::D2IniData_client->eCTEMP_eD2PlayerStatus = *(eD2PlayerStatus*)(pBuffer + 0x24);
+      ClientModeInGame::D2IniData_client->eCTEMP_eD2PlayerStatus = (eD2PlayerStatus)((D2SaveFileHeaderStrc*)pBuffer)->dwCharacterStatus;
     }
 
     Fog::Source::SFile::GetAndCreateSavePath(szFilePath, 0x400);
