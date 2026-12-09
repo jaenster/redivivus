@@ -2213,10 +2213,10 @@ export interface NS_D2Client_GAME_Wall2<T extends Tier> {
     readonly "WALL2_CollectRoomTilesAndUnits": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, pDrawContext: P<T, "D2Wall2DrawContextStrc"> | undefined) => number>;
     readonly "WALL2_DrawDebugUnitDiamond": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "WALL2_InitUnitGfx": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
-    readonly "WALL2_InsertUnitDraw": EngineFunction<(this: void, pWall2Cell: P<T, "D2Wall2CellStrc"> | undefined, pUnit: U<T> | undefined, pDrawList: P<T, "D2Wall2DrawListStrc"> | undefined) => void>;
+    readonly "WALL2_InsertUnitDraw": EngineFunction<(this: void, pDrawList: P<T, "D2Wall2DrawListStrc"> | undefined, pWall2Cell: P<T, "D2Wall2CellStrc"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "WALL2_InsertUnitDrawBelow": EngineFunction<(this: void, pDrawList: P<T, "D2Wall2DrawListStrc"> | undefined, pUnit: U<T> | undefined, pWall2Cell: P<T, "D2Wall2CellStrc"> | undefined) => void>;
-    readonly "WALL2_InsertUnitShadowDraw": EngineFunction<(this: void, pWall2Cell: P<T, "D2Wall2CellStrc"> | undefined, pUnit: U<T> | undefined, pDrawList: P<T, "D2Wall2DrawListStrc"> | undefined) => void>;
-    readonly "WALL2_IsInDrawGrid": EngineFunction<(this: void, nX: number, nY: number, pDrawList: P<T, "D2Wall2DrawListStrc"> | undefined) => number>;
+    readonly "WALL2_InsertUnitShadowDraw": EngineFunction<(this: void, pDrawList: P<T, "D2Wall2DrawListStrc"> | undefined, pWall2Cell: P<T, "D2Wall2CellStrc"> | undefined, pUnit: U<T> | undefined) => void>;
+    readonly "WALL2_IsInDrawGrid": EngineFunction<(this: void, pDrawList: P<T, "D2Wall2DrawListStrc"> | undefined, nX: number, nY: number) => number>;
     readonly "WALL2_IsTileOccludingPlayer": EngineFunction<(this: void, pTileData: P<T, "D2DrlgTileDataStrc"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined) => number>;
     readonly "WALL2_OnAllocGameView_NoOp": EngineFunction<(this: void, pPalPointerTable: P<T, "uint8_t"> | undefined, pPalByteTable32x16: P<T, "uint8_t"> | undefined) => void>;
     readonly "WALL2_OnAllocGameView_NoOp_Unref_004ddde0": EngineFunction<(this: void) => void>;
