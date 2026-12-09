@@ -129,14 +129,10 @@ void InitHighResTimer();
 void __stdcall LOGMANAGER_UnwindDestructor_NoOp_Unref_00413740();
 void __stdcall LOGMANAGER_UnwindDestructor_NoOp_Unref_00416750();
 void __stdcall LOGMANAGER_UnwindDestructor_NoOp_Unref_00416760();
-int SehHandler_6c9e6a(struct EHExceptionRecord * pExceptionRecord, struct EHRegistrationNode * pRegistrationNode, struct _CONTEXT * pContext, void * pDispatcherContext);
 void StaticInit_gLogMessageQueueCS();
 void StaticInit_gLogFileCS();
-void __stdcall LOGMGR_InitMessageQueue();
 void StaticFini_gLogMessageQueueCS();
 void StaticFini_gLogFileCS();
-// Runs at exit: removes every element still on the log message queue gLogMessageQueueHead, then unlinks the list head itself.
-void StaticFini_gLogMessageQueueHead();
 #endif // D2_MODULE_Fog
 // 2 internal functions (defined in .cpp)
 

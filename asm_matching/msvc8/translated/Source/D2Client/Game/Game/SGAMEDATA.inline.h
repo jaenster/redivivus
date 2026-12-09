@@ -20,8 +20,8 @@
 // VC8 /Ob1 or by the gcc build, which the audit confirms).
 //
 // Moved verbatim from Source/D2Client/Game/stpl_SGAMEDATA.cpp,
-// Source/D2Client/Game/Game/stpl_SGAMEDATA.cpp, Source/D2Client/Game/Game.cpp
-// (the EH handler stub of TSHashTable::Destructor) and Source/globals/D2Client.cpp.
+// Source/D2Client/Game/Game/stpl_SGAMEDATA.cpp and Source/globals/D2Client.cpp. The tables'
+// destructors are real ones, so VC8 writes their EH handlers and unwind funclets itself.
 #pragma once
 
 #include "Source/D2Headers/d2_platform.h"
@@ -49,14 +49,6 @@ struct EHRegistrationNode;
 typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext);
 #endif
 
-namespace D2Client { namespace GAME { namespace Game {
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-inline _EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca026(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-}}} // namespace D2Client::GAME::Game
 
 namespace D2Client { namespace GAME { namespace Game {
 
@@ -442,27 +434,9 @@ template<> inline void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::S
     this->m_count = nCount;
 }
 
-template<> inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Destructor() {
-    pfnEHHandlerRoutine pSehHandler = D2Client::GAME::Game::__GSHandlerCheck_EH_6ca026;
-    void* pSehFrame = ExceptionList;
-    ExceptionList = &pSehFrame;
+template<> inline TSHashTable<SGAMEDATA, HASHKEY_NONE>::~TSHashTable() {
     this->pVtable = (TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Vtable*)(void*)TSHashTable<::SGAMEDATA, HASHKEY_NONE>::vftable;
-    uint32_t nEHState = 1;
     this->InternalClear(1);
-    this->tSlotListArray.Destructor();
-    this->tFullList.UnlinkAll();
-    TSLink<::SGAMEDATA>* pNext = this->tFullList.m_terminator.m_prevlink;
-    TSLink<::SGAMEDATA>* pTVar1 = &this->tFullList.m_terminator;
-    if (pNext) {
-      TSLink<::SGAMEDATA>** pPrevLink;
-      pPrevLink = (TSLink<::SGAMEDATA>**)D2_StormNextLink(pTVar1, -1);
-      *pPrevLink = pNext;
-      pTVar1->m_prevlink->m_next = pTVar1->m_next;
-      pTVar1->m_prevlink = 0;
-      pTVar1->m_next = 0;
-    }
-
-    ExceptionList = pSehFrame;
 }
 
 // @blizzard TSHashTable<SGAMEDATA,HASHKEY_NONE>::InternalDelete (STORM.H)
@@ -516,7 +490,7 @@ template<> inline void __fastcall TSHashTable<SGAMEDATA, HASHKEY_NONE>::Destroy(
 
 // @blizzard TSHashTable<SGAMEDATA,HASHKEY_NONE> scalar deleting destructor (STORM.H)
 template<> inline TSHashTable<::SGAMEDATA, HASHKEY_NONE>* __fastcall TSHashTable<SGAMEDATA, HASHKEY_NONE>::ScalarDeletingDestructor(TSHashTable<::SGAMEDATA, HASHKEY_NONE>* pThis, int, uint32_t dwFlags) {
-    pThis->Destructor();
+    pThis->~TSHashTable();
     if (dwFlags & 1 && pThis) {
       Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
     }
@@ -563,7 +537,7 @@ template<> inline void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>
     }
 }
 
-template<> inline TSHashTable<::SGAMEDATA, HASHKEY_NONE>* TSHashTable<SGAMEDATA, HASHKEY_NONE>::Constructor() {
+template<> inline TSHashTable<SGAMEDATA, HASHKEY_NONE>::TSHashTable() {
     this->pVtable = (TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Vtable*)(void*)TSHashTable<::SGAMEDATA, HASHKEY_NONE>::vftable;
     this->tFullList.Constructor();
     this->tSlotListArray.Constructor();
@@ -574,17 +548,12 @@ template<> inline TSHashTable<::SGAMEDATA, HASHKEY_NONE>* TSHashTable<SGAMEDATA,
     for (uint32_t nSlot = 0; nSlot <= this->nSlotMask; nSlot++) {
       this->tSlotListArray.m_data[nSlot].ChangeLinkOffset(offsetof(::SGAMEDATA, m_linktoslot));
     }
-
-    return this;
 }
 
-template<> inline void TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::Destructor() {
+template<> inline TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::~TSHashTableReuse() {
     this->pVtable = (TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Vtable*)(void*)TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>::vftable;
     this->tChunkList.Clear();
     this->tReuseList.Clear();
-    this->tChunkList.Destructor();
-    this->tReuseList.Destructor();
-    this->TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Destructor();
 }
 
 // @blizzard TSHashTableReuse<SGAMEDATA,HASHKEY_NONE,0>::InternalDelete (STORM.H)
@@ -650,7 +619,7 @@ template<> inline void __fastcall TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::
 
 // @blizzard TSHashTableReuse<SGAMEDATA,HASHKEY_NONE,0> scalar deleting destructor (STORM.H)
 template<> inline TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>* __fastcall TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::ScalarDeletingDestructor(TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>* pThis, int, uint32_t dwFlags) {
-    pThis->Destructor();
+    pThis->~TSHashTableReuse();
     if (dwFlags & 1 && pThis) {
       Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
     }
@@ -658,20 +627,27 @@ template<> inline TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>* __fastcall TSH
     return pThis;
 }
 
-template<> inline TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>* TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::Constructor() {
-    this->TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Constructor();
+template<> inline TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::TSHashTableReuse() {
     this->pVtable = (TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Vtable*)(void*)TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>::vftable;
     this->tReuseList.Constructor();
     this->tChunkList.Constructor();
     this->nChunkSize = 0x10;
     this->tReuseList.ChangeLinkOffset(offsetof(::SGAMEDATA, m_linktoslot));
-    return this;
+}
+
+// 1.14d mac: 00072b0c TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::ScalarDeletingDestructor
+template<> inline TSExportTableSimple<::SGAMEDATA, HSGAMEDATA__*, 0>* __fastcall TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::ScalarDeletingDestructor(TSExportTableSimple<::SGAMEDATA, HSGAMEDATA__*, 0>* pThis, int, uint32_t dwFlags) {
+    pThis->~TSExportTableSimple();
+    if (dwFlags & 1 && pThis) {
+      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
+    }
+
+    return pThis;
 }
 
 // @blizzard TSExportTableSync<SGAMEDATA,HSGAMEDATA__*,HSGAMEDATALOCK__*,CCritSect,0> scalar deleting destructor (STORM.H)
 template<> inline TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* __fastcall TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::ScalarDeletingDestructor(TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* pThis, int, uint32_t dwFlags) {
-    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&pThis->tSync.m_critsect);
-    pThis->TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>::Destructor();
+    pThis->~TSExportTableSync();
     if (dwFlags & 1 && pThis) {
       Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
     }
@@ -686,3 +662,5 @@ template<> D2_SELECTANY void * TSHashTable<SGAMEDATA, HASHKEY_NONE>::vftable[4] 
 template<> D2_SELECTANY void * TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::vftable[4] = { (void*)&TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::InternalDelete, (void*)&TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::InternalNew, (void*)&TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::ScalarDeletingDestructor, (void*)&TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::Destroy };
 
 template<> D2_SELECTANY void * TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::vftable[4] = { (void*)&TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::InternalDelete, (void*)&TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::InternalNew, (void*)&TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::ScalarDeletingDestructor, (void*)&TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::Destroy };
+
+template<> D2_SELECTANY void * TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::vftable[4] = { (void*)&TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::InternalDelete, (void*)&TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::InternalNew, (void*)&TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::ScalarDeletingDestructor, (void*)&TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::Destroy };

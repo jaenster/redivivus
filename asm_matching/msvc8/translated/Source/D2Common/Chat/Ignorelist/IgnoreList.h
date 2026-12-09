@@ -73,25 +73,12 @@ typedef ::IgnoreList * (__fastcall *IgnoreList_ScalarDeletingDestructor)(::Ignor
 // implementation of the ChatIgnoreList interface. Its three TSHashTable members are built after the
 // base and destroyed before it, so VC8 writes the vfptr stores, EH states and unwind funclets of its
 // constructor (00611200) and destructor (00610aa0).
-//
-// IgnoreHashTable: a TSHashTable member as the class it is, with the real constructor and destructor
-// (Storm's TSHashTable constructs and destroys itself; the stpl.h view spells those as members).
-template<class T>
-struct IgnoreHashTable : TSHashTable<T, HASHKEY_STRI> {
-    IgnoreHashTable() {
-      this->Constructor();
-    }
-
-    ~IgnoreHashTable() {
-      this->Destructor();
-    }
-};
 
 D2_PACKED_BEGIN __pragma(pack(push, 1)) class IgnoreList : public ChatIgnoreList {
 public:
-    /* 0x004 */ IgnoreHashTable<StringEntryNode> tIgnoredPatterns;
-    /* 0x02C */ IgnoreHashTable<StringEntryNode> tIgnoredAccounts;
-    /* 0x054 */ IgnoreHashTable<MappingEntryNode> tAccountMappings;
+    /* 0x004 */ TSHashTable<StringEntryNode, HASHKEY_STRI> tIgnoredPatterns;
+    /* 0x02C */ TSHashTable<StringEntryNode, HASHKEY_STRI> tIgnoredAccounts;
+    /* 0x054 */ TSHashTable<MappingEntryNode, HASHKEY_STRI> tAccountMappings;
     /* 0x07C */ FILE * pAppendFile;
     /* 0x080 */ char szIgnoreFilePath[260]; // MAX_PATH ignore-list file path; ctor memsets 0x104 then STRING_CopyStringWithSetLength(exe dir + filename, 0x104)
     /* 0x184 */ int32_t nPersistentIgnore; // "Persistent Ignore" registry value; returned by GetPersistentSetting 0060ddf0 and written by SavePersistentSetting 0060de00

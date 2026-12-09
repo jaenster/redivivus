@@ -2663,24 +2663,9 @@ void __fastcall CELCMP_ApplyColorKeyToAllPixels(void * pFrameData, pfnTilecmpPix
     }
 }
 
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca286(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-void StaticInit_gCelCmpCacheHandler() {
-    gCelCmpCacheHandler.TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>::Constructor();
-    gCelCmpCacheHandler.nSequence = ~(uint32_t)(uintptr_t)&gCelCmpCacheHandler & 0xfffffff;
-    gCelCmpCacheHandler.bWrapped = 0;
-    gCelCmpCacheHandler.pVtable = (TSHashTable<::CELLIST, HASHKEY_NONE>::Vtable*)(void*)TSExportTableSync<::CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::vftable;
-    InitializeCriticalSection(&gCelCmpCacheHandler.tSync.m_critsect);
-    atexit(StaticFini_gCelCmpCacheHandler);
-}
-
-void StaticFini_gCelCmpCacheHandler() {
-    DeleteCriticalSection(&gCelCmpCacheHandler.tSync.m_critsect);
-    gCelCmpCacheHandler.TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>::Destructor();
-}
+// The cel-list cache: a real object, built by the compiler's dynamic initializer (006cafc0) and
+// destroyed by its atexit destructor (006cb4c0).
+TSExportTableSync<::CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0> gCelCmpCacheHandler; D2_GLOBAL_GUARD(gCelCmpCacheHandler, "D2CMP::SRC::CelCmp::gCelCmpCacheHandler");
 
 static void * keep_0060b140 = (0 ? (BITSTREAM_InitWriter(*(uint32_t * *)0, *(int32_t *)0, *(D2CodecBitStateStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0060b160 = (0 ? (BITSTREAM_CopyState(*(D2CodecBitStateStrc * *)0, *(D2CodecBitStateStrc * *)0), (void *)0) : (void *)0);

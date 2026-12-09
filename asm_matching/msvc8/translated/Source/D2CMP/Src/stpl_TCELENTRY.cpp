@@ -93,28 +93,6 @@ template<> ::TCELENTRY * TSList<TCELENTRY, TSGetLink<TCELENTRY>>::RawNext(::TCEL
     return (::TCELENTRY*)this->m_terminator.m_next;
 }
 
-// 1.14d mac: 0012bf30 TSList<TCELENTRY, TSGetLink<TCELENTRY>>::UnlinkAll
-template<> __declspec(noinline) inline void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::UnlinkAll() {
-    TSLink<::TCELENTRY>** pBackLink;
-    TSLink<::TCELENTRY>* pNext;
-    while (true) {
-      TSLink<::TCELENTRY>* pNode;
-      pNode = (intptr_t)(TSLink<::TCELENTRY>*)this->m_terminator.m_next > 0 ? (TSLink<::TCELENTRY>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      pNext = pNode->m_prevlink;
-      if (pNext) {
-        pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(pNode, -1);
-        *pBackLink = pNext;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
-
 template void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Destructor();
 
 template TSList<::TCELENTRY, TSGetLink<TCELENTRY>>* TSList<TCELENTRY, TSGetLink<TCELENTRY>>::CopyConstructor(TSList<::TCELENTRY, TSGetLink<TCELENTRY>>* pSource);

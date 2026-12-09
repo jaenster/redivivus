@@ -92,8 +92,6 @@ uint32_t __stdcall CLIENTMODE_WaitForServerShutdown(uint32_t dwUnused);
 eD2ClientAppMode __stdcall NET_QServer_ShutdownServer();
 void StaticInit_gpszCmdLineCaptionStr();
 void StaticInit_gpszDiabloIICaptionCopy();
-void __stdcall QSERVER_InitGlobalGameState();
-void QSERVER_DestroyGlobalGameState();
 #endif // D2_MODULE_D2Client
 
 }} // namespace D2Client::ClientModeInGame
