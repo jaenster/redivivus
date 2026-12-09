@@ -386,8 +386,8 @@ start	end	name	tu	symbol	method	detail
 004101c0	0041033a	Fog::Src::LogManager::LOGMANAGER_LogWriterThreadProc	Source/Fog/Src/LogManager	?LOGMANAGER_LogWriterThreadProc@LogManager@Src@Fog@@YGKPAX@Z	sourcemap	sourcemap LogManager.cpp.map
 00410340	0041053c	Fog::Src::LogManager::EnqueueFormattedLogMessage	Source/Fog/Src/LogManager	?EnqueueFormattedLogMessage@LogManager@Src@Fog@@YIXPADHH00@Z	sourcemap	sourcemap LogManager.cpp.map
 00410540	00410604	Fog::Src::LogManager::StartLogWriterThread	Source/Fog/Src/LogManager	?StartLogWriterThread@LogManager@Src@Fog@@YGXXZ	sourcemap	sourcemap LogManager.cpp.map
-00410610	00410651	Fog::Src::LogManager::LOGFILE_WriteStringToFile	Source/Fog/Src/LogManager	?LOGFILE_WriteStringToFile@LogManager@Src@Fog@@YAXPADZZ	sourcemap	sourcemap LogManager.cpp.map
-00410660	004106a8	Fog::Src::LogManager::LOGMANAGER_TraceToModuleLog	Source/Fog/Src/LogManager	?LOGMANAGER_TraceToModuleLog@LogManager@Src@Fog@@YAXPAD0ZZ	sourcemap	sourcemap LogManager.cpp.map
+00410610	00410651	LOGFILE_WriteStringToFile	Source/Fog/Src/LogManager	_LOGFILE_WriteStringToFile	sourcemap	sourcemap LogManager.cpp.map
+00410660	004106a8	LOGMANAGER_TraceToModuleLog	Source/Fog/Src/LogManager	_LOGMANAGER_TraceToModuleLog	sourcemap	sourcemap LogManager.cpp.map
 004106b0	004106f8	Fog::Src::LogManager::LogWithCategory	Source/Fog/Src/LogManager	?LogWithCategory@LogManager@Src@Fog@@YAXPAD0ZZ	sourcemap	sourcemap LogManager.cpp.map
 00410700	0041073e	Fog::Src::LogManager::LogSimple	Source/Fog/Src/LogManager	?LogSimple@LogManager@Src@Fog@@YAXPADZZ	sourcemap	sourcemap LogManager.cpp.map
 00410740	00410785	Fog::Src::LogManager::LogWithCategoryVarArgs	Source/Fog/Src/LogManager	?LogWithCategoryVarArgs@LogManager@Src@Fog@@YAXPAD0ZZ	sourcemap	sourcemap LogManager.cpp.map

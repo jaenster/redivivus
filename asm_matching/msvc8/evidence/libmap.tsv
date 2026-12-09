@@ -282,7 +282,7 @@ start	end	name	tu	symbol	method	detail
 0068f07b	0068f0ad	__CxxCallUnwindStdDelDtor	libcmt.lib/frame	___CxxCallUnwindStdDelDtor	lib-exact	
 0068f0ad	0068f0e8	__CxxCallUnwindVecDtor	libcmt.lib/frame	___CxxCallUnwindVecDtor	lib-exact	
 0068f0e8	0068f161	IsInExceptionSpec	libcmt.lib/frame	?IsInExceptionSpec@@YAEPAUEHExceptionRecord@@PBU_s_ESTypeList@@@Z	lib-exact	
-0068f161	0068f1aa	CallUnexpected	libcmt.lib/frame	?CallUnexpected@@YAXPBU_s_ESTypeList@@@Z	lib-order	after IsInExceptionSpec 0.76
+0068f161	0068f1aa	CallUnexpected	libcmt.lib/frame	?CallUnexpected@@YAXPBU_s_ESTypeList@@@Z	lib-exact	
 0068f25c	0068f3f8	CallCatchBlock	libcmt.lib/frame	?CallCatchBlock@@YAPAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PBU_s_FuncInfo@@PAXHK@Z	lib-exact	
 0068f3f8	0068f577	__BuildCatchObjectHelper	libcmt.lib/frame	___BuildCatchObjectHelper	lib-exact	
 0068f577	0068f608	__BuildCatchObject	libcmt.lib/frame	___BuildCatchObject	lib-exact	
