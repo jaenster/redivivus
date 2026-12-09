@@ -1941,7 +1941,8 @@ void __stdcall AllocPlayerData(D2UnitStrc * pUnit) {
       pUnit->pUnitData.pUnitDataPlayer->szCharName[0] = '\0';
       for (iActIdx = 0; iActIdx < 3; iActIdx++) {
         pQuestBuf = (D2BitBufferStrc*)QuestRecord::CreateBitBuffer(GetMemPool(pUnit));
-        pUnit->pUnitData.pUnitDataPlayer->pQuestRecord[iActIdx] = pQuestBuf;
+        // codegen-chosen: a volatile read makes the player data reload for the quest store
+        (*(D2UnitDataPlayerStrc* volatile*)&pUnit->pUnitData.pUnitDataPlayer)->pQuestRecord[iActIdx] = pQuestBuf;
         pWaypoint = (D2WaypointStrc*)Waypoints::Alloc(GetMemPool(pUnit));
         pUnit->pUnitData.pUnitDataPlayer->pWaypoint[iActIdx] = pWaypoint;
       }
