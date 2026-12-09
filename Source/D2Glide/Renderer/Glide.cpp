@@ -1406,7 +1406,7 @@ BOOL __fastcall DrawShadowTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, in
     return bResult;
 }
 
-BOOL __thiscall RENDERER_GLIDE_DrawWallTileSimple(int32_t nScreenPanels, D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pColorTable) {
+static BOOL __thiscall RENDERER_GLIDE_DrawWallTileSimple(int32_t nScreenPanels, D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pColorTable) {
     BOOL bDrawn = 0;
     RECT tBounds;
     RENDERER_GLIDE_CalculateScreenBounds(0, nScreenPanels, &tBounds, nullptr);

@@ -1609,7 +1609,7 @@ static void __stdcall DAMAGE_AddDamageListEntry(::SGAMEDATA * nGamePtr, D2Damage
 
 // Returns 1 (no knockback) if unit is frozen, damage is pure poison, or total damage is below 256. Otherwise tests whether damage meets a fraction of max HP threshold (divisor varies by elemental type: physical=16, lightning/drain/burn=8, cold=32, poison=64) with probabilistic fallback rolls. Also checks a monster stat flag (index 3) to allow knockback immunity on specific monster types. Returns 0 if knockback should be applied.
 // 1.14d mac: 0027f333
-BOOL __stdcall DAMAGE_ShouldSkipHitRecovery(D2UnitStrc * pUnit, D2DamageStrc * pDamage, int32_t nHitClass) {
+static BOOL __stdcall DAMAGE_ShouldSkipHitRecovery(D2UnitStrc * pUnit, D2DamageStrc * pDamage, int32_t nHitClass) {
     if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_freeze)
         || (pDamage->dwPoisDamage && pDamage->dwPoisDamage == pDamage->dwDmgTotal)
         || pDamage->dwDmgTotal < 0x100) {
